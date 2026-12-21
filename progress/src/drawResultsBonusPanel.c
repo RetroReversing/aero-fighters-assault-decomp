@@ -1,10 +1,10 @@
-s32 update_rgba();
+s32 setTextRgba();
 s32 drawTextAt();
 s32 flushSpriteDrawRequests();
 s32 strLen();
 s32 func_8023072C();
-s32 func_8023413C();
-s32 func_802344F4();
+s32 uvSprtDraw();
+s32 applySpriteProps();
 extern s32 sExtraBonusCounter;
 extern s32 sBestFighterCounter;
 extern char D_80328770[];
@@ -19,51 +19,51 @@ extern char D_80328784[];
   
   s32 bestCounter;
   s32 bestCap;
-  func_802344F4(*((s32 *) (((char *) results) + 0xC)), 9, 0x13, 0xB, 1, 2, 0x7F, 0x4D, 0);
-  func_802344F4(*((s32 *) (((char *) results) + 0x10)), 9, 0x13, 0xB, 1, 2, 0x97, 0x4D, 0);
-  func_802344F4(*((s32 *) (((char *) results) + 0x14)), 9, 0x13, 0xB, 1, 2, 0xAF, 0x4D, 0);
-  func_802344F4(*((s32 *) (((char *) results) + 0x18)), 9, 0x13, 0xB, 1, 2, 0x7F, 0xB5, 0);
-  func_802344F4(*((s32 *) (((char *) results) + 0x1C)), 9, 0x13, 0xB, 1, 2, 0x97, 0xB5, 0);
-  func_802344F4(*((s32 *) (((char *) results) + 0x20)), 9, 0x13, 0xB, 1, 2, 0xAF, 0xB5, 0);
+  applySpriteProps(*((s32 *) (((char *) results) + 0xC)), 9, 0x13, 0xB, 1, 2, 0x7F, 0x4D, 0);
+  applySpriteProps(*((s32 *) (((char *) results) + 0x10)), 9, 0x13, 0xB, 1, 2, 0x97, 0x4D, 0);
+  applySpriteProps(*((s32 *) (((char *) results) + 0x14)), 9, 0x13, 0xB, 1, 2, 0xAF, 0x4D, 0);
+  applySpriteProps(*((s32 *) (((char *) results) + 0x18)), 9, 0x13, 0xB, 1, 2, 0x7F, 0xB5, 0);
+  applySpriteProps(*((s32 *) (((char *) results) + 0x1C)), 9, 0x13, 0xB, 1, 2, 0x97, 0xB5, 0);
+  applySpriteProps(*((s32 *) (((char *) results) + 0x20)), 9, 0x13, 0xB, 1, 2, 0xAF, 0xB5, 0);
   if ((*((s32 *) (((char *) results) + 0x90))) == 0x4E20)
   {
-    func_802344F4(*((s32 *) (((char *) results) + 0x14)), 9, 0, 2, 0xAF, 0x4D, 0);
+    applySpriteProps(*((s32 *) (((char *) results) + 0x14)), 9, 0, 2, 0xAF, 0x4D, 0);
   }
   if ((*((s32 *) (((char *) results) + 0x8C))) == 0x2710)
   {
-    func_802344F4(*((s32 *) (((char *) results) + 0x10)), 9, 0, 2, 0x97, 0x4D, 0);
+    applySpriteProps(*((s32 *) (((char *) results) + 0x10)), 9, 0, 2, 0x97, 0x4D, 0);
   }
   if ((*((s32 *) (((char *) results) + 0x88))) == 0xC350)
   {
-    func_802344F4(*((s32 *) (((char *) results) + 0xC)), 9, 0, 2, 0x7F, 0x4D, 0);
+    applySpriteProps(*((s32 *) (((char *) results) + 0xC)), 9, 0, 2, 0x7F, 0x4D, 0);
   }
   if ((*((s32 *) (((char *) results) + 0x6C))) == 0x4E20)
   {
-    func_802344F4(*((s32 *) (((char *) results) + 0x20)), 9, 0, 2, 0xAF, 0xB5, 0);
+    applySpriteProps(*((s32 *) (((char *) results) + 0x20)), 9, 0, 2, 0xAF, 0xB5, 0);
   }
   if ((*((s32 *) (((char *) results) + 0x68))) == 0x2710)
   {
-    func_802344F4(*((s32 *) (((char *) results) + 0x1C)), 9, 0, 2, 0x97, 0xB5, 0);
+    applySpriteProps(*((s32 *) (((char *) results) + 0x1C)), 9, 0, 2, 0x97, 0xB5, 0);
   }
   if ((*((s32 *) (((char *) results) + 0x64))) == 0xC350)
   {
-    func_802344F4(*((s32 *) (((char *) results) + 0x18)), 9, 0, 2, 0x7F, 0xB5, 0);
+    applySpriteProps(*((s32 *) (((char *) results) + 0x18)), 9, 0, 2, 0x7F, 0xB5, 0);
   }
-  func_8023413C(*((s32 *) (((char *) results) + 0xC)));
-  func_8023413C(*((s32 *) (((char *) results) + 0x10)));
-  func_8023413C(*((s32 *) (((char *) results) + 0x14)));
-  func_8023413C(*((0, (s32 *) (((char *) results) + 0x18))));
-  func_8023413C(*((s32 *) (((char *) results) + 0x1C)));
-  func_8023413C(*((s32 *) (((char *) results) + 0x20)));
+  uvSprtDraw(*((s32 *) (((char *) results) + 0xC)));
+  uvSprtDraw(*((s32 *) (((char *) results) + 0x10)));
+  uvSprtDraw(*((s32 *) (((char *) results) + 0x14)));
+  uvSprtDraw(*((0, (s32 *) (((char *) results) + 0x18))));
+  uvSprtDraw(*((s32 *) (((char *) results) + 0x1C)));
+  uvSprtDraw(*((s32 *) (((char *) results) + 0x20)));
   sExtraBonusCounter += __repair_constant; do {
   rightPad = *((s32 *) (((char *) results) + 0xB4)); if (rightPad < sExtraBonusCounter) {
     sExtraBonusCounter = rightPad;
   } } while (0);
   rightPad = 8 - (strLen(&numBuf) % 8);
   func_8023072C(&numBuf, D_80328770, sExtraBonusCounter);
-  update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+  setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
   drawTextAt((rightPad * 8) + 0xC8, 0x59, &numBuf);
-  update_rgba(0x58, 0x80, 0xF8, 0xFF);
+  setTextRgba(0x58, 0x80, 0xF8, 0xFF);
   do
   {
     drawTextAt(0x28, 0xC1, D_80328774);
@@ -79,9 +79,9 @@ extern char D_80328784[];
   }
   func_8023072C(&numBuf, D_80328780, bestCounter);
   rightPad = 8 - (strLen(&numBuf) % 8);
-  update_rgba(0x58, 0x80, 0xF8, 0xFF);
+  setTextRgba(0x58, 0x80, 0xF8, 0xFF);
   drawTextAt(0x28, 0x59, D_80328784);
-  update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+  setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
   drawTextAt((rightPad * 8) + 0xC8, 0xC1, &numBuf);
   flushSpriteDrawRequests();
 }

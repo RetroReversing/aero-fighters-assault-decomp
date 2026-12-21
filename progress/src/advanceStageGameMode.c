@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80223E48();                            /* extern */
+M2C_UNK updateControllerChannels();                            /* extern */
 M2C_UNK teardownStageState(void *);                      /* extern */
 M2C_UNK initGameplayState(void *);                      /* extern */
 M2C_UNK initMenuState(void *, void *, void *, void *); /* extern */
@@ -67,14 +67,14 @@ extern u8 sGameMode;
     case 33:
         if (M2C_FIELD(stage, f32 *, 0x32AC) <= M2C_FIELD(stage, f32 *, 0x32A8)) {
             teardownStageState(stage);
-            func_80223E48();
+            updateControllerChannels();
             M2C_FIELD(stage, s32 *, 0x32A4) = 0x1E;
             sGameMode = 0x1E;
             initGameplayState(stage);
         }
         if (busy == 0) {
             teardownStageState(stage);
-            func_80223E48();
+            updateControllerChannels();
             sGameMode = 0x10;
             M2C_FIELD(stage, s32 *, 0x32A4) = 2;
             initMenuState(stage + 0x32BC, stage, stage + 0x3350, stage + 0x340C);

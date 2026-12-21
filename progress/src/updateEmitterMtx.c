@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 M2C_UNK setEmitterMtx(u8, s32);                     /* extern */
 s32 isEmitterRefValid();                                /* extern */
 
-void updateEmitterMtx(s32 arg0, void *arg1, s32 arg2) {
+/* If the emitter reference is still valid, copies mtx into the emitter and clears the slot's status byte at +0x1E. */ void updateEmitterMtx(s32 slotTable, void *ref, s32 mtx) {
     if (isEmitterRefValid() != 0) {
-        setEmitterMtx(M2C_FIELD(arg1, u8 *, 4), arg2);
-        M2C_FIELD((arg0 + (M2C_FIELD(arg1, u8 *, 4) << 5)), s8 *, 0x1E) = 0;
+        setEmitterMtx(M2C_FIELD(ref, u8 *, 4), mtx);
+        M2C_FIELD((slotTable + (M2C_FIELD(ref, u8 *, 4) << 5)), s8 *, 0x1E) = 0;
     }
 }

@@ -29,7 +29,7 @@ typedef double f64;
 
 
 
-extern u32 D_80000308;
+extern u32 osRomBase;
 
 
 

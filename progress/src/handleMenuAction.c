@@ -1,14 +1,14 @@
 s32 isButtonJustPressed();
 void playMenuClickSound();
 s32 setMenuState();
-u8 func_8030990C();
-s32 func_8030A2A8();
-s32 func_8030BF18();
+u8 getStartingCoinCount();
+s32 getFurthestStageIndex();
+s32 resetMenuCursorState();
 s32 debugPrintf();
 s32 initMenuModelPreview();
 s32 func_802CA010();
-s32 func_802CA05C();
-s32 func_802CA21C();
+s32 initMenuPanelState();
+s32 initMusicMenuState();
 s32 func_802CA300();
 s32 func_802CA350();
 s32 updateMenuNavigation();
@@ -17,10 +17,10 @@ extern char D_803276A0[];
 extern char D_803276E0[];
 extern s32 gSlotBase;
 extern s8 sGameMode;
-extern u8 D_8032AA90;
-extern u8 D_80348B98;
+extern u8 gMenuCheatEnabled;
+extern u8 gCoinCount;
 extern u8 D_80348B99;
-extern u16 D_80348BA2;
+extern u16 gStageProgressFlags;
 /* Runs the selected menu action when the player presses A or Start: dispatches on the menu item kind at +0x1B (start game, save/load checks, and so on) and returns 0 once it has left the menu. */ u8 handleMenuAction(void *menu)
 {
   u8 keepMenuOpen;
@@ -38,13 +38,13 @@ extern u16 D_80348BA2;
         break;
 
       case 1:
-        if (((D_80348BA2 == 0) || (D_80348BA2 & 0x400)) || ((D_80348BA2 & 0x40) && (!(D_80348BA2 & 0x200))))
+        if (((gStageProgressFlags == 0) || (gStageProgressFlags & 0x400)) || ((gStageProgressFlags & 0x40) && (!(gStageProgressFlags & 0x200))))
       {
-        D_80348B98 = func_8030990C();
-        D_80348B99 = func_8030990C();
-        func_8030BF18();
+        gCoinCount = getStartingCoinCount();
+        D_80348B99 = getStartingCoinCount();
+        resetMenuCursorState();
         func_8030BFA0(0);
-        if (D_8032AA90 != 0)
+        if (gMenuCheatEnabled != 0)
         {
           func_802CA300(menu);
         }
@@ -56,7 +56,7 @@ extern u16 D_80348BA2;
         }
       }
       else
-        if (D_8032AA90 != 0)
+        if (gMenuCheatEnabled != 0)
       {
         func_802CA300(menu);
       }
@@ -69,7 +69,7 @@ extern u16 D_80348BA2;
       case 2:
         if ((*((u8 *) (((char *) menu) + 0x7C))) != 0)
       {
-        func_802CA05C(menu);
+        initMenuPanelState(menu);
       }
       else
       {
@@ -82,13 +82,13 @@ extern u16 D_80348BA2;
         break;
 
       case 4:
-        func_802CA21C(menu);
+        initMusicMenuState(menu);
         break;
 
       case 5:
-        if ((((u32)D_80348BA2) != 0) && !(D_80348BA2 & 0x400) && (D_8032AA90 == 0) && ((((D_80348BA2 & 0x40) != 0) && !((D_80348BA2 & 0x200) != 0)) == 0))
+        if ((((u32)gStageProgressFlags) != 0) && !(gStageProgressFlags & 0x400) && (gMenuCheatEnabled == 0) && ((((gStageProgressFlags & 0x40) != 0) && !((gStageProgressFlags & 0x200) != 0)) == 0))
         {
-          sGameMode = func_8030A2A8();
+          sGameMode = getFurthestStageIndex();
           *((s8 *) (((char *) menu) + 0x18)) = 0;
           *((s8 *) (((char *) menu) + 0x88)) = 1;
           keepMenuOpen = 0;

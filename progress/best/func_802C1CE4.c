@@ -2,15 +2,15 @@ typedef struct { s32 w[6]; } Blk;
 
 void mtxTranslateBy(void *, f32, f32, f32);
 f32 randomUnitFloat(void);
-void func_80295794(s32, s32);
+void refreshObjDobjState(s32, s32);
 void func_802957F8(s32, f32);
-void func_80295804(s32, f32);
-void func_8029583C(s32, s32, s32);
+void scaleChildObjIfKind1(s32, f32);
+void setObjEffectKind(s32, s32, s32);
 void func_80295898(s32, s32, f32, s32);
 void func_802958C0(s32, f32);
 void func_802958CC(s32, f32);
 void func_802958D8(s32, f32, f32, f32);
-s32 func_802AA674(s32, s32 *, f32, f32, f32, f32, s32, s32, s32);
+s32 spawnEffectDobj(s32, s32 *, f32, f32, f32, f32, s32, s32, s32);
 void getActorWorldMatrix(u8 *, void *);
 extern Blk D_80326A94;
 extern Blk D_80326AAC;
@@ -35,21 +35,21 @@ void func_802C1CE4(u8 *arg0, s32 arg1, s32 arg2) {
     spA4 = D_80326AAC;
     getActorWorldMatrix(arg0, &spF0);
     mtxTranslateBy(&spF0, 0.0f, -5.0f, -0.5f);
-    temp_v0 = func_802AA674(*(s32 *)arg0, (s32 *)&spF0, *(f32 *)(arg0 + 0xE0) / fs3, 1.0f, 1.0f, 2.0f, *(s32 *)(arg0 + 0x8C), 0xD, 1);
+    temp_v0 = spawnEffectDobj(*(s32 *)arg0, (s32 *)&spF0, *(f32 *)(arg0 + 0xE0) / fs3, 1.0f, 1.0f, 2.0f, *(s32 *)(arg0 + 0x8C), 0xD, 1);
     if (temp_v0 != 0) {
-        func_8029583C(temp_v0, 0x1A7, 0);
-        func_80295804(temp_v0, 0.0f);
+        setObjEffectKind(temp_v0, 0x1A7, 0);
+        scaleChildObjIfKind1(temp_v0, 0.0f);
         func_802957F8(temp_v0, 7.0f);
     }
     fs2 = 0.05f;
     for (i = 0; i < 6; i++) {
-        temp_v0_2 = func_802AA674(*(s32 *)arg0, (s32 *)&spF0, *(f32 *)(arg0 + 0xE0), 7.0f, 160.0f, randomUnitFloat() + 5.0f, *(s32 *)(arg0 + 0x8C), 0xF, 2);
+        temp_v0_2 = spawnEffectDobj(*(s32 *)arg0, (s32 *)&spF0, *(f32 *)(arg0 + 0xE0), 7.0f, 160.0f, randomUnitFloat() + 5.0f, *(s32 *)(arg0 + 0x8C), 0xF, 2);
         spD4[i] = temp_v0_2;
         if (temp_v0_2 != 0) {
             if (*(s32 *)(arg0 + 0x8C) == 1) {
-                func_80295794(temp_v0_2, 0x5F);
+                refreshObjDobjState(temp_v0_2, 0x5F);
             } else {
-                func_80295794(spD4[i], 0x5D);
+                refreshObjDobjState(spD4[i], 0x5D);
             }
             func_80295898(spD4[i], spA4.w[i], 0.0f, spBC.w[i]);
             func_802958C0(spD4[i], 7.0f);

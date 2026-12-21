@@ -1,5 +1,5 @@
 s32 debugPrintf();
-unsigned short func_802A4C7C();
+unsigned short allocSpriteObj();
 extern char D_80324970[];
 extern char D_80324990[];
 s32 func_802A1A30(s32 arg0, u8 *arg1, volatile unsigned char arg2, u8 *arg3, s32 arg4)
@@ -68,7 +68,7 @@ s32 func_802A1A30(s32 arg0, u8 *arg1, volatile unsigned char arg2, u8 *arg3, s32
     ;
     temp_a0 = (void *) (((char *) temp_a0) + ((s32) (var_t0 * 4)));
     sp24 = temp_a0;
-    func_802A4C7C(temp_a0);
+    allocSpriteObj(temp_a0);
     __repair_phase_temp_v1_2_b1 = *temp_a0;
     sp30 = __repair_phase_temp_v1_2_b1;
     if (__repair_phase_temp_v1_2_b1 == 0)

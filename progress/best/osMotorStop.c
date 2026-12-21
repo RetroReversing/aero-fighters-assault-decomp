@@ -4,8 +4,8 @@ extern u8 gContPifBuffer[];
 extern s8 __osContLastCmd;
 extern u8 gContChannelDmaBuffers[];
 s32 __osSiRawStartDma(s32 direction, void *dramAddr);
-void func_80245AD0(void);
-void func_80245B14(s32);
+void osSiGetAccess(void);
+void osSiRelAccess(s32);
 s32 osRecvMesg(void *mq, void *msg, s32 flags);
 
 s32 osMotorStop(void *arg0) {
@@ -14,7 +14,7 @@ s32 osMotorStop(void *arg0) {
     u8 *src;
     s32 *temp;
 
-    func_80245AD0();
+    osSiGetAccess();
     __osContLastCmd = 3;
     temp = (s32 *)arg0;
     __osSiRawStartDma(1, (u8 *)gContChannelDmaBuffers + (temp[2] << 6));
@@ -36,6 +36,6 @@ s32 osMotorStop(void *arg0) {
     if (mode == 0 && src[0x26] != 0) {
         mode = 4;
     }
-    func_80245B14(mode);
+    osSiRelAccess(mode);
     return mode;
 } }

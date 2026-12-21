@@ -1,11 +1,11 @@
 f32 randomFloat();
 s32 actorDispatchMode(void *, f32, f32);
-s32 actorPartAActive(void *);
-s32 actorPartBActive(void *);
+s32 tryQueueSpeakerThirdSentence(void *);
+s32 tryQueueSpeakerFourthSentence(void *);
 f32 actorDistanceToObject(void *, s32);
 f32 getStatCurrent(s32);
 f32 getStatMax(void *);
-f32 func_80318490(void *, s32);
+f32 getApproxActorDistance(void *, s32);
 extern f32 D_80343B78;
 extern f32 D_80343B7C;
 extern f32 D_80343B80[];
@@ -30,12 +30,12 @@ extern f32 D_80343B88[];
     mode = *(s32 *)(actor + 0x29C);
     if (((mode == 5) || (mode == 6)) && (*(f32 *)(actor + 0x50) == 0.0f)) {
         distA = actorDistanceToObject(actor, *(s32 *)(actor + 0xD8));
-        distB = func_80318490(actor, *(s32 *)(actor + 0xD8));
+        distB = getApproxActorDistance(actor, *(s32 *)(actor + 0xD8));
         if ((*(s32 *)(actor + 0x664) > 0) && (*(f32 *)(actor + 0x7C4) < now)) {
             *(f32 *)(actor + 0x7C4) = now + 2.0f;
             if ((D_80343B78 < randomFloat()) && (aimError < D_80343B7C) && (distA < (*(f32 *)(actor + 0x84) * D_80343B80[0])) && (distB < *(f32 *)(actor + 0x80)) && ((((mode2 = *(s32 *)(actor + 0x29C)) == 6) && (*(s32 *)(actor + 0x2C) >= 2)) || ((mode2 == 5) && (*(s32 *)(actor + 0x30) >= 2))) && (randomFloat() < *(f32 *)(actor + 0x38))) {
                 actorDispatchMode(actor + 0x1398, now, aimError);
-                actorPartAActive(actor);
+                tryQueueSpeakerThirdSentence(actor);
                 *(s32 *)(actor + 0x664) = *(s32 *)(actor + 0x664) - 1;
             }
         }
@@ -47,7 +47,7 @@ extern f32 D_80343B88[];
             if (*(s32 *)(actor + 0xD8) != 0) {
                 ratio = getStatMax(actor);
                 if (getStatCurrent(*(s32 *)(actor + 0xD8)) < (ratio * 0.25f)) {
-                    actorPartBActive(actor);
+                    tryQueueSpeakerFourthSentence(actor);
                 }
             }
         }

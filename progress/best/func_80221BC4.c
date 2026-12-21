@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK dispatchAudioEvent(M2C_UNK, M2C_UNK);            /* extern */
 f64 getTimerSeconds(M2C_UNK);                         /* extern */
-M2C_UNK func_80207210(M2C_UNK);                     /* extern */
+M2C_UNK sampleClockRecord(M2C_UNK);                     /* extern */
 s32 func_8022CA28(M2C_UNK *);                       /* extern */
 M2C_UNK rspLogEvent(); /* extern */
-M2C_UNK func_80230F68(M2C_UNK);                     /* extern */
+M2C_UNK waitSyncMesg(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 s32 uvSysPropsCheckCapacity(s32, M2C_UNK *, M2C_UNK *);       /* extern */
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);           /* extern */
@@ -32,9 +32,9 @@ extern f32 gFrameTimeByBuf[];
 extern s32 gCurFrameBufferAddr;
 extern s32 gFrameSubmittedFlag;
 extern s32 gGfxBeginFlag;
-extern u16 gActiveBufferIdx;
+extern u16 gActiveDrawBuf;
 extern s32 gFrameDlCmdCount[2];
-extern s16 gDrawSlotIndex;
+extern s16 gDrawCmdIndex;
 extern M2C_UNK (*gFrameEndCallback)(s32, s32);
 extern M2C_UNK D_802508F0;
 extern M2C_UNK sUvGfxEndNotBegunMsg;
@@ -83,17 +83,17 @@ void *temp_v0_3;
     M2C_FIELD(__repair_phase_temp_v0, s32 *, 4) = 0;
     M2C_FIELD(__repair_phase_temp_v0, s32 *, 0) = 0xB8000000;
     p80273B90 = gDisplayListPtr;
-    gFrameDlCmdCount[0] = (s32) (p80273B90 - *((M2C_UNK *)((s8 *)&gDisplayListBufs + (gActiveBufferIdx * 4)))) >> 3;
+    gFrameDlCmdCount[0] = (s32) (p80273B90 - *((M2C_UNK *)((s8 *)&gDisplayListBufs + (gActiveDrawBuf * 4)))) >> 3;
     if (uvSysPropsCheckCapacity(gFrameDlCmdCount[0], "DL_NELEMENTS", &gDlQueryValues) != 0) {
         *(s32 *)0 = (s32)(0);
     }
-    temp2 = gActiveBufferIdx * 4;
+    temp2 = gActiveDrawBuf * 4;
     M2C_FIELD(gCurFrameTask, s32 *, 0xC) = (s32) *((M2C_UNK *)((s8 *)&gPerBufferWorkPtrs + temp2));
     M2C_FIELD(gCurFrameTask, s32 *, 0) = 0;
     M2C_FIELD(gCurFrameTask, M2C_UNK **, 0x50) = &gFrameDoneMesgQueue;
     M2C_FIELD(gCurFrameTask, M2C_UNK **, 0x54) = &D_802508F0;
     M2C_FIELD(gCurFrameTask, s32 *, 8) = 0x53;
-    temp_v0_3 = (((gActiveBufferIdx * 11) << 3)) + 0x10 + (u8 *)&gFrameTaskDescs;
+    temp_v0_3 = (((gActiveDrawBuf * 11) << 3)) + 0x10 + (u8 *)&gFrameTaskDescs;
     M2C_FIELD(temp_v0_3, s32 *, 0) = 1;
     M2C_FIELD(temp_v0_3, s32 *, 4) = 0;
     M2C_FIELD(temp_v0_3, M2C_UNK **, 8) = &func_8024AE70;
@@ -102,7 +102,7 @@ void *temp_v0_3;
     M2C_FIELD(temp_v0_3, s32 *, 0x1C) = 0x800;
     M2C_FIELD(temp_v0_3, M2C_UNK **, 0x20) = &gFrameTaskScratch;
     M2C_FIELD(temp_v0_3, s32 *, 0x24) = 0x400;
-    M2C_FIELD(temp_v0_3, s32 *, 0x30) = (s32) *((M2C_UNK *)((s8 *)&gDisplayListBufs + (gActiveBufferIdx * 4)));
+    M2C_FIELD(temp_v0_3, s32 *, 0x30) = (s32) *((M2C_UNK *)((s8 *)&gDisplayListBufs + (gActiveDrawBuf * 4)));
     M2C_FIELD(temp_v0_3, s32 *, 0x34) = (s32) (gFrameDlCmdCount[0] * 8);
     M2C_FIELD(temp_v0_3, M2C_UNK **, 0x38) = &gFrameTaskDataBuf;
     M2C_FIELD(temp_v0_3, s32 *, 0x3C) = 0xBA0;
@@ -116,23 +116,23 @@ void *temp_v0_3;
     if (gFrameDlCmdCount[1] == 0) {
         osViBlack(0);
     } else if (gFrameSubmittedFlag != 0) {
-        func_80230F68(4);
+        waitSyncMesg(4);
     }
     gFrameSubmittedFlag = 1;
-    temp_a0_2 = *((M2C_UNK *)((s8 *)&gPerBufferWorkPtrs + ((gActiveBufferIdx ^ 1) * 4)));
+    temp_a0_2 = *((M2C_UNK *)((s8 *)&gPerBufferWorkPtrs + ((gActiveDrawBuf ^ 1) * 4)));
     if (gFrameEndCallback != NULL) {
         sp20 = temp_a0_2;
         gFrameEndCallback(temp_a0_2, gAuxFrameBufferAddr);
         osWritebackDCache(temp_a0_2, 0x25800);
     }
-    gFrameTimeByBuf[gActiveBufferIdx] = (f32) getTimerSeconds(0x67);
-    func_80207210(0x67);
+    gFrameTimeByBuf[gActiveDrawBuf] = (f32) getTimerSeconds(0x67);
+    sampleClockRecord(0x67);
     rspLogEvent(0, 0x2A);
-    do { gActiveBufferIdx ^= 1; } while (0);
-    gDrawSlotIndex = -1;
-    temp_v1 = gActiveBufferIdx * 4;
-    gCurFrameTask = (((gActiveBufferIdx * 11) << 3)) + (u8 *)&gFrameTaskDescs;
-    gCurFrameBufferAddr = *((M2C_UNK *)((s8 *)&gPerBufferWorkPtrs + (gActiveBufferIdx * 4)));
+    do { gActiveDrawBuf ^= 1; } while (0);
+    gDrawCmdIndex = -1;
+    temp_v1 = gActiveDrawBuf * 4;
+    gCurFrameTask = (((gActiveDrawBuf * 11) << 3)) + (u8 *)&gFrameTaskDescs;
+    gCurFrameBufferAddr = *((M2C_UNK *)((s8 *)&gPerBufferWorkPtrs + (gActiveDrawBuf * 4)));
     gDisplayListPtr = *((M2C_UNK *)((s8 *)&gDisplayListBufs + temp_v1));
     gFrameDlCmdCount[1] += 1;
 }

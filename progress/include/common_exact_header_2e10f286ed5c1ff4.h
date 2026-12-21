@@ -5180,7 +5180,7 @@ void spColor (Sprite *sp, u8 red, u8 green, u8 blue, u8 alpha);
 Gfx *spDraw (Sprite *sp);
 void spInit( Gfx **glistp );
 void spScissor( s32 xmin, s32 xmax, s32 ymin, s32 ymax );
-void func_8023A700( Gfx **glistp );
+void emitSpriteRenderState( Gfx **glistp );
 
 
 

@@ -2,12 +2,12 @@ typedef struct { s32 w[16]; } Blk16;
 
 void func_80228CE0(void);
 s32 func_80228CF0(void);
-void func_80228D9C(void);
-s16 func_80216534(f32, f32, s32, s32, void *);
-void func_80228D0C(void *);
+void popMstack(void);
+s16 checkPointInZoneBox(f32, f32, s32, s32, void *);
+void dbMstackPush(void *);
 void mtxFixedToFloat(void *, s32, Blk16);
 void scaleMatrix(void *, f32, f32, f32);
-extern void *gChanState;
+extern void *chanState;
 extern s32 gLastHitPacked;
 
 struct __table_1C_s32 { char pad[0x1C]; s32 a[1]; };
@@ -33,7 +33,7 @@ s16 func_80216BD8(f32 arg0, f32 arg1, s32 arg2, u16 *arg3, f32 arg4) {
     void *temp_t4;
     void *temp_v0;
 
-    temp_v0 = ((struct __table_1C_s32 *)(gChanState))->a[arg3[0]];
+    temp_v0 = ((struct __table_1C_s32 *)(chanState))->a[arg3[0]];
     temp_s7 = *(s32 **)((s8 *)temp_v0 + 8);
     temp_fp = *(u8 *)((s8 *)temp_s7 + 4);
     spE0 = temp_v0;
@@ -65,11 +65,11 @@ spCC[2] = var_ft2;
             
 spCC[2] = var_ft2;
 }
-            func_80228D0C(sp9C);
+            dbMstackPush(sp9C);
             var_s2 += 1;
             if (var_s0 != 0) {
                 gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (var_s3 << 0x18);
-                var_v1 = func_80216534(arg0, arg1, arg2, func_80228CF0(), temp_s4);
+                var_v1 = checkPointInZoneBox(arg0, arg1, arg2, func_80228CF0(), temp_s4);
             } else {
                 var_v1 = -1;
             }
@@ -83,7 +83,7 @@ spCC[2] = var_ft2;
             temp_s1 = *(u8 *)((s8 *)temp_s4 + 6) - *(u8 *)((s8 *)*temp_s7 + temp_s5 + 0x2A);
             if (temp_s1 >= 0) {
                 do {
-                    func_80228D9C();
+                    popMstack();
                     var_s0_2 += 1;
                     var_s2 -= 1;
                 } while (temp_s1 >= var_s0_2);
@@ -103,7 +103,7 @@ block_22:
 block_23:
     if (var_s2 > 0) {
         do {
-            func_80228D9C();
+            popMstack();
             var_s3 += 1;
         } while (var_s3 < var_s2);
     }

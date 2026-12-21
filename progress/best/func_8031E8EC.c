@@ -21,7 +21,7 @@ s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched ca
 void uvVtxSavePos(void); /* matched callee */
 void gfxPopMatrix(void); /* matched callee */
 void uvGfxStatePush(void); /* matched callee */
-f32 func_80320150(void *); /* matched callee */
+f32 normalizeVec3(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_80221F44(f32, f32, f32, f32);          /* extern */
@@ -45,8 +45,8 @@ extern f32 D_803478F8;
 extern f32 D_803478FC;
 extern f32 D_80347900;
 extern f32 D_80347904;
-extern u8 D_80348BC0;
-extern u8 D_80349440[];
+extern u8 gFxPaused;
+extern u8 sRandomVecs[];
 
 typedef struct { float field_0; float field_4; } __repair_record_temp_v0_5;
 typedef struct {
@@ -259,7 +259,7 @@ s32 __repair_phase_temp_ft0;
                 uvGfxStateClearFlags(0x200000);
             }
             func_80221F44((f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m7E) * D_803478DC, (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m80) * D_803478DC, (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m82) * D_803478DC, (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m84) * D_803478DC);
-            if (D_80348BC0 == 0) {
+            if (gFxPaused == 0) {
       s16 temp_v0;
                 temp_v0 = (((Rec_func_8031E8EC_arg0 *) arg0)->mA4);
                 if (0 == temp_v0) {
@@ -322,7 +322,7 @@ s32 __repair_phase_temp_ft0;
                         }
                         temp_lo = (s16) __repair_phase_temp_ft0 * 0xC;
                         temp_v0_6 = (((Rec_func_8031E8EC_arg0 *) arg0)->mDC) + temp_lo;
-                        temp_v1 = (var_s5 * 0xC) + D_80349440;
+                        temp_v1 = (var_s5 * 0xC) + sRandomVecs;
                         temp_ft1 = (((((Rec_func_8031E8EC_temp_v0_6 *) temp_v0_6)->m0) * temp_fa0) + ((((Rec_func_8031E8EC_temp_v0_6 *) temp_v0_6)->mC) * (var_fs4 - (f32) (s16) __repair_phase_temp_ft0)) + (((Rec_func_8031E8EC_arg0 *) arg0)->m50)) * (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m70);
                         sp1D8[3] = temp_ft1;
                         temp_v0_7 = (((Rec_func_8031E8EC_arg0 *) arg0)->mDC) + temp_lo;
@@ -342,7 +342,7 @@ s32 __repair_phase_temp_ft0;
                         sp1D8[1] = (((Rec_func_8031E8EC_temp_v0_9 *) temp_v0_9)->m4) - (((Rec_func_8031E8EC_temp_t0 *) temp_v1)->m4);
                         sp1D8[2] = (((Rec_func_8031E8EC_temp_v0_9 *) temp_v0_9)->m8) - (((Rec_func_8031E8EC_temp_t0 *) temp_v1)->m8);
                         func_803201F0(temp_fa0, sp1B4, sp1D8);
-                        func_80320150(sp1B4);
+                        normalizeVec3(sp1B4);
                     }
                     temp_ft0_2 = sp1D8[0] * (D_803478EC * (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->mD8) * (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m70));
                     temp_ft3_2 = sp1D8[1] * (D_803478EC * (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->mD8) * (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m70));

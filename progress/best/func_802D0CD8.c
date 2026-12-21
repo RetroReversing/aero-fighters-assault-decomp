@@ -16,21 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 f32 math_mtx4Mult(void *, void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void scaleMatrix(void *, f32, f32, f32); /* matched callee */
 void setObjScale(void *, f32); /* matched callee */
-s32 func_802AA268(u8 *, s32, s32, f32); /* matched callee */
-void * func_802AAA80(s32, s32); /* matched callee */
-void func_802CF8D4(void *, void *); /* matched callee */
-void func_802D0600(s32, s32); /* matched callee */
+s32 spawnEffectObj(u8 *, s32, s32, f32); /* matched callee */
+void * vehicleAllocSecondarySlot(s32, s32); /* matched callee */
+void approxPosDistance(void *, void *); /* matched callee */
+void spawnEffectAtMtx(s32, s32); /* matched callee */
 f32 getTargetRange(void *); /* matched callee */
 f32 func_802D2620(void *); /* matched callee */
 void func_802D2768(void *, unsigned short); /* matched callee */
-void func_802D2890(void *, f32); /* matched callee */
-void func_802D2910(void *, f32); /* matched callee */
-void func_802D4018(void *, s32); /* matched callee */
+void setSubObjectTimer(void *, f32); /* matched callee */
+void setVehicleVelocity(void *, f32); /* matched callee */
+void setSubObjectValue(void *, s32); /* matched callee */
 void func_802D4034(void *, s32); /* matched callee */
 void func_802D4050(void *, char); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, f32, M2C_UNK *);     /* extern */
@@ -44,15 +44,15 @@ M2C_UNK func_802D405C(u8 *, void *, s32, f32);            /* extern */
 s32 startSoundEmitter(u8 *, void *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK updateEmitterMtx(u8 *, void *, M2C_UNK *);     /* extern */
 M2C_UNK setEmitterPitch(u8 *, void *, f32);       /* extern */
-M2C_UNK func_803026EC(u8 *, void *, M2C_UNK);       /* extern */
-s32 func_80305E10(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-s32 func_80309D2C();                             /* extern */
-s32 func_8030A9B0(u8 **, M2C_UNK *);                /* extern */
-s32 func_80318350(s32);                             /* extern */
-M2C_UNK objGetPosition(s32, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK setVehicleSlotFlag(u8 *, void *, M2C_UNK);       /* extern */
+s32 sumVarArgs(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+s32 isSlotStateFour();                             /* extern */
+s32 isGameplayMode(u8 **, M2C_UNK *);                /* extern */
+s32 getVehicleObj(s32);                             /* extern */
+M2C_UNK vehicleGetPosition(s32, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_80318C84(s32, void *);                 /* extern */
 s32 func_80319210(s32);                             /* extern */
-M2C_UNK func_8031F780(void *, f32);             /* extern */
+M2C_UNK removeObjFxRecord(void *, f32);             /* extern */
 M2C_UNK setObjRadius(s32, f32, f32, f32); /* extern */
 M2C_UNK updateObjSoundEmitter(void *, M2C_UNK);             /* extern */
 M2C_UNK updateActorShadow(void *, s32, M2C_UNK *);      /* extern */
@@ -173,9 +173,9 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
         getEntityPartMatrix((((Rec_func_802D0CD8_arg0 *) arg0)->m4), 0.0f, &sp1EC);
     }
     updateEmitterMtx(sGameState + 0x8F4, arg0 + 0x64, &sp2F0);
-    copy_matrix(&sp270, &sp2F0);
+    mtxCopy(&sp270, &sp2F0);
     mtxTranslateBy(&sp270, 0.0f, -5.0f, 0.0f);
-    copy_matrix(arg0 + 0x1C4, &sp270);
+    mtxCopy(arg0 + 0x1C4, &sp270);
     temp_v0 = arg0 + 0x1C0;
     sp34 = temp_v0;
     (((Rec_func_802D0CD8_temp_v0 *) temp_v0)->mAC) = 1;
@@ -185,7 +185,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
         if (temp_t3 == 0) {
             if (D_80327864 == 0) {
                 temp_t6 = (((Rec_func_802D0CD8_arg0 *) arg0)->m60);
-                temp_a3 = func_80305E10(0x1388, 0x1F4, 0);
+                temp_a3 = sumVarArgs(0x1388, 0x1F4, 0);
                 switch (temp_t6 - 30) {
                 case 0:
                 case 1:
@@ -193,14 +193,14 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
                 case 3:
                     sp30 = (arg0 + 0x3A0);
                     if (startSoundEmitter(sGameState + 0x8F4, (arg0 + 0x3A0), 0x32, temp_a3, 0x30) != 0) {
-                        func_803026EC(sGameState + 0x8F4, sp30, 0);
+                        setVehicleSlotFlag(sGameState + 0x8F4, sp30, 0);
                         setEmitterPitch(sGameState + 0x8F4, sp30, 0.5f);
                     }
                     break;
                 default:
                     sp30 = (arg0 + 0x3A8);
                     if (startSoundEmitter(sGameState + 0x8F4, (arg0 + 0x3A8), 0x2C, temp_a3, 0x30) != 0) {
-                        func_803026EC(sGameState + 0x8F4, sp30, 0);
+                        setVehicleSlotFlag(sGameState + 0x8F4, sp30, 0);
                         setEmitterPitch(sGameState + 0x8F4, sp30, 0.5f);
                     }
                     break;
@@ -211,8 +211,8 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
             math_mtx4Identity(&sp198);
             temp_v0_2 = (((Rec_func_802D0CD8_arg0 *) arg0)->m8);
             M2C_FIELD((((Rec_func_802D0CD8_temp_v0_2 *) temp_v0_2)->mD8), M2C_UNK (**)(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *), 0x54)((((Rec_func_802D0CD8_temp_v1_3 *) (((Rec_func_802D0CD8_temp_v0_2 *) temp_v0_2)->mD8))->m50) + temp_v0_2, &sp1C8, &sp1CC, &sp1D0);
-            objGetPosition(getObjectSlot(sGameState, 1), &sp188, &sp18C, &sp190);
-            func_802CF8D4(&sp158, &sp198);
+            vehicleGetPosition(getObjectSlot(sGameState, 1), &sp188, &sp18C, &sp190);
+            approxPosDistance(&sp158, &sp198);
             (((Rec_func_802D0CD8_arg0 *) arg0)->m1A0) = (s32) (unset_f0 * 0.5f);
         }
     } else {
@@ -227,16 +227,16 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
     if ((((((Rec_func_802D0CD8_arg0 *) arg0)->m5C) >= 0.5f) && ((((Rec_func_802D0CD8_arg0 *) arg0)->m1A8) == 1)) || ((((Rec_func_802D0CD8_arg0 *) arg0)->m1B1) != 0)) {
         if ((((Rec_func_802D0CD8_arg0 *) arg0)->m1A8) == 1) {
             (((Rec_func_802D0CD8_arg0 *) arg0)->m1A8) = 2;
-            func_802D2890(sp38, (((Rec_func_802D0CD8_arg0 *) arg0)->m1AC));
-            func_802D2910(sp38, (((Rec_func_802D0CD8_arg0 *) arg0)->m1AC));
+            setSubObjectTimer(sp38, (((Rec_func_802D0CD8_arg0 *) arg0)->m1AC));
+            setVehicleVelocity(sp38, (((Rec_func_802D0CD8_arg0 *) arg0)->m1AC));
             func_802D2768(sp38, 0U);
         }
         if ((((Rec_func_802D0CD8_arg0 *) arg0)->m19C) != 0) {
             func_80318C84((((Rec_func_802D0CD8_arg0 *) arg0)->m19C), arg0);
-            func_802D4034(sp38, func_80318350((((Rec_func_802D0CD8_arg0 *) arg0)->m19C)));
+            func_802D4034(sp38, getVehicleObj((((Rec_func_802D0CD8_arg0 *) arg0)->m19C)));
         } else {
             if ((((Rec_func_802D0CD8_arg0 *) arg0)->m1A4) != 0) {
-                func_802D4018(sp38, (((Rec_func_802D0CD8_arg0 *) arg0)->m1A4));
+                setSubObjectValue(sp38, (((Rec_func_802D0CD8_arg0 *) arg0)->m1A4));
             }
         }
         (((Rec_func_802D0CD8_arg0 *) arg0)->m1B1) = 0U;
@@ -259,21 +259,21 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
         if (var_v0 != 0) {
             var_v1 = var_v0 == 5;
             if (var_v1 != 0) {
-                var_v1 = func_80309D2C(var_v0 ^ 5) != 0;
+                var_v1 = isSlotStateFour(var_v0 ^ 5) != 0;
                 if (var_v1 != 0) {
                     var_v1 = sGameMode != 7;
                 }
             }
             if (var_v1 == 0) {
-                func_8031F780(sp34, 0.0f);
+                removeObjFxRecord(sp34, 0.0f);
                 updateObjSoundEmitter(arg0, 0);
                 updateActorShadow(arg0, sp330, &sp2F0);
                 sp337 = 0;
                 if ((((Rec_func_802D0CD8_arg0 *) arg0)->m60) == 8) {
-                    func_802D0600((s32) arg0, (s32) &sp2B0);
+                    spawnEffectAtMtx((s32) arg0, (s32) &sp2B0);
                 } else {
                     math_mtx4Identity(&sp110);
-                    temp_v0_3 = func_802AA268(sGameState, (s32) &sp110, 0, 0.9f);
+                    temp_v0_3 = spawnEffectObj(sGameState, (s32) &sp110, 0, 0.9f);
                     if (temp_v0_3 != 0) {
                         var_fv0_2 = ((((Rec_func_802D0CD8_arg0 *) arg0)->m50) / 1600.0f) * 30.0f;
                         if (var_fv0_2 < 12.5f) {
@@ -297,12 +297,12 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
 block_52:
             if (sGameMode == 6) {
                 if (getTargetRange(sp38) <= 0.0f) {
-                    func_8031F780(sp34, 0);
+                    removeObjFxRecord(sp34, 0);
                     updateObjSoundEmitter(arg0, 0);
                     updateActorShadow(arg0, sp330, &sp2F0);
                     sp337 = 0;
                     math_mtx4Identity(&spC8);
-                    temp_v0_4 = func_802AA268(sGameState, (s32) &spC8, 0, 0.9f);
+                    temp_v0_4 = spawnEffectObj(sGameState, (s32) &spC8, 0, 0.9f);
                     if (temp_v0_4 != 0) {
                         var_fv0_3 = ((((Rec_func_802D0CD8_arg0 *) arg0)->m50) / 1600.0f) * 30.0f;
                         if (var_fv0_3 < 12.5f) {
@@ -317,7 +317,7 @@ block_52:
                 }
                 if (sp328 <= 0.0f) {
                     sp337 = 0;
-                    func_8031F780(sp34, 0);
+                    removeObjFxRecord(sp34, 0);
                     updateObjSoundEmitter(arg0, 0);
                     updateActorShadow(arg0, sp330, &sp2F0);
                     math_mtx4Identity(&sp84);
@@ -327,17 +327,17 @@ block_52:
                         setObjRadius(temp_v0_5, 30.0f, 30.0f, 30.0f);
                     }
                 }
-            } else if ((getTargetRange(sp38) <= 0.0f) && (func_80309D2C() == 0) && (sGameMode != 7)) {
-                func_8031F780(sp34, 0);
+            } else if ((getTargetRange(sp38) <= 0.0f) && (isSlotStateFour() == 0) && (sGameMode != 7)) {
+                removeObjFxRecord(sp34, 0);
                 if ((((Rec_func_802D0CD8_arg0 *) arg0)->m60) == 8) {
-                    func_802D0600((s32) arg0, (s32) &sp2B0);
+                    spawnEffectAtMtx((s32) arg0, (s32) &sp2B0);
                 } else {
                     math_mtx4Identity(&sp40);
                     sp78 = func_802D2620(sp38);
                     scaleMatrix(&sp40, 30.0f, 30.0f, 30.0f);
                     if (sGameMode == 3) {
-                        func_802AAA80((s32) sGameState, (s32) &sp40);
-                    } else if ((func_8030A9B0(&sGameState, &sp40) != 0) || (sGameMode == 1)) {
+                        vehicleAllocSecondarySlot((s32) sGameState, (s32) &sp40);
+                    } else if ((isGameplayMode(&sGameState, &sp40) != 0) || (sGameMode == 1)) {
                         if (sp78 > 24.0f) {
                             spawnBlastIfClear(sGameState, &sp40);
                         } else {
@@ -373,9 +373,9 @@ block_52:
             func_80318C84((((Rec_func_802D0CD8_arg0 *) arg0)->m19C), NULL);
         }
         func_802D4050(sp38, 0);
-        func_8031F780(sp34, 0);
+        removeObjFxRecord(sp34, 0);
         if ((((Rec_func_802D0CD8_arg0 *) arg0)->m60) == 8) {
-            func_802D0600((s32) arg0, (s32) &sp2B0);
+            spawnEffectAtMtx((s32) arg0, (s32) &sp2B0);
         }
     }
     return sp337;

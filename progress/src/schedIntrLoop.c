@@ -17,21 +17,21 @@ M2C_UNK startRspTask(s32);                         /* extern */
 M2C_UNK osSpTaskStartGo(s32);                       /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 extern M2C_UNK sDbgMsgRunNoAudioTask;
-extern s32 gRspTaskPending;
+extern s32 gPendingAudioTask;
 extern u8 gRspTaskStateChar;
 extern s32 gRspTaskBusy;
 
-void func_8022C620(void) {
+void runPendingAudioTask(void) {
     if (gRspTaskBusy == 0) {
-        if (gRspTaskPending == 0) {
+        if (gPendingAudioTask == 0) {
             debugPrintf(&sDbgMsgRunNoAudioTask);
             return;
         }
         gRspTaskStateChar = 0x61;
         rspLogEvent(1, 0x29);
         osWritebackDCacheAll();
-        startRspTask(gRspTaskPending + 0x10);
-        osSpTaskStartGo(gRspTaskPending + 0x10);
+        startRspTask(gPendingAudioTask + 0x10);
+        osSpTaskStartGo(gPendingAudioTask + 0x10);
     }
 }
 
@@ -51,8 +51,8 @@ void func_8022C620(void) {
 
                                /* extern */
 M2C_UNK startRspTask(s32);                         /* extern */
-s32 func_8023DAE0();                                /* extern */
-s32 func_8023DB20();                                /* extern */
+s32 osViGetNextFramebuffer();                                /* extern */
+s32 osViGetCurrentFramebuffer();                                /* extern */
 M2C_UNK osSpTaskStartGo(s32);                       /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 extern M2C_UNK sDbgMsgRunNoGfxTask;
@@ -79,8 +79,8 @@ void uvScRunGfx(void) {
         }
         if ((gRspTaskStateChar != 0x67) && ((gRspTaskYieldFlag != 0) || (gRspTaskPendingFlag != 0x67))) {
             sp24 = sp20;
-            t1 = func_8023DAE0();
-            if (func_8023DB20() == t1) {
+            t1 = osViGetNextFramebuffer();
+            if (osViGetCurrentFramebuffer() == t1) {
                 gRspTaskStateChar = 0x67;
                 if (gRspTaskYieldFlag == 0) {
                     gRspTaskSubmitCount += 1;
@@ -121,7 +121,7 @@ extern u8 gRspTaskPendingFlag;
 extern M2C_UNK sSchedIntrQueue;
 extern s32 D_A4040010;
 
-void func_8022C7C8(void) {
+void recoverFromBadDisplayList(void) {
     debugPrintf(&sDbgMsgRecoveredBadDL);
     *(volatile s32 *)0xA4040010 = 0x2902;
     if (gRspTaskStateChar != 0) {
@@ -132,8 +132,8 @@ void func_8022C7C8(void) {
     }
 }
 
-void func_80207210(s32);
-void func_8022D4EC(void);
+void sampleClockRecord(s32);
+void advanceRspLog(void);
 void osCreateMesgQueue(void *, void *, s32);
 void osCreateThread(void *, s32, void *, void *, s32, s32);
 void osCreateViManager(s32);
@@ -145,7 +145,7 @@ void osViSetMode(void *);
 void osViSwapBuffer(s32);
 typedef struct { u8 pad[0x50]; } OSViMode;
 extern OSViMode gViModeTable[];
-extern s32 gRspTaskPending;
+extern s32 gPendingAudioTask;
 extern M2C_UNK gRspTaskPtrs;
 extern s8 gRspTaskSentFlag;
 extern u8 gRspTaskStateChar;
@@ -164,11 +164,11 @@ extern s32 gRspLogRingValid;
 extern s32 gRspLogEnabled;
 void schedIntrLoop(s32 arg0);
 
-/* Resets the RSP task state, creates the message queues, VI manager and graphics thread, then starts that thread and runs the follow-up init (func_80207210, func_8022D4EC). */ void initGfxSystem(u8 *gfxState, s32 stackTop, s32 priority, u8 viModeIndex, u8 retraceCount) {
+/* Resets the RSP task state, creates the message queues, VI manager and graphics thread, then starts that thread and runs the follow-up init (sampleClockRecord, advanceRspLog). */ void initGfxSystem(u8 *gfxState, s32 stackTop, s32 priority, u8 viModeIndex, u8 retraceCount) {
     void *eventQueue;
     void *gfxThread;
 
-    gRspTaskPending = *(s32 *)((s8 *)((s32 (*)) &gRspTaskPtrs) + 0) = *(s32 *)((s8 *)((s32 (*)) &gRspTaskPtrs) + 4) = 0;
+    gPendingAudioTask = *(s32 *)((s8 *)((s32 (*)) &gRspTaskPtrs) + 0) = *(s32 *)((s8 *)((s32 (*)) &gRspTaskPtrs) + 4) = 0;
     gRspTaskSentFlag = 0;
     gRspTaskStateChar = 0;
     gRspTaskPendingFlag = 0;
@@ -208,8 +208,8 @@ void schedIntrLoop(s32 arg0);
     gfxThread = gfxState + 0xB0;
     osCreateThread(gfxThread, 4, schedIntrLoop, gfxState, stackTop, priority);
     osStartThread(gfxThread);
-    func_80207210(0x69);
-    func_8022D4EC();
+    sampleClockRecord(0x69);
+    advanceRspLog();
 }
 
 
@@ -253,9 +253,9 @@ s32 func_8022CA28(s32 arg0) {
 }
 
 
-s32 func_8022CB48();
+s32 handleRetraceRspTasks();
 s32 uvScHandleRsp();
-s32 func_8022CFAC();
+s32 rspOnTaskDone();
 s32 func_8022D00C(void);
 
 s32 osRecvMesg(s32 *, s32 *, s32);
@@ -271,13 +271,13 @@ extern M2C_UNK sSchedIntrQueue;
     osRecvMesg(((s32 (*)) &sSchedIntrQueue), &intrMesg, 1);
     switch (intrMesg) {
     case 0x29A:
-      func_8022CB48();
+      handleRetraceRspTasks();
       break;
     case 0x29B:
       uvScHandleRsp();
       break;
     case 0x29C:
-      func_8022CFAC();
+      rspOnTaskDone();
       break;
     case 0x29D:
       func_8022D00C();

@@ -1,4 +1,4 @@
-void func_802011EC(void);
+void initEmitterPool(void);
 s32 calcPoolReserveBytes(void);
 void freeStreamCursor(s32);
 s32 allocPoolBlock(s32);
@@ -7,10 +7,10 @@ extern void *alHeapDBAlloc();
 extern s32 alHeapInit();
 extern s32 alSeqFileNew();
 extern s32 alSndpNew();
-extern s32 func_802000A0();
+extern s32 resetAllObjXforms();
 extern s32 initAudioEventCallbacks();
 extern s32 func_802048EC();
-extern s32 allocStreamCursor();
+extern s32 allocIffFileSlot();
 extern s32 readStreamSegments();
 extern s32 copyStreamData();
 extern s32 memsetBytes();
@@ -59,8 +59,8 @@ void func_8020455C(void) {
     memsetBytes(gAudioDmaIoMesgPool, 0, gAudioDmaSlotCount * 0x18);
     gAudioTaskMesgBuf = allocPoolBlock(gAudioDmaSlotCount * 4);
     memsetBytes(gAudioTaskMesgBuf, 0, gAudioDmaSlotCount * 4);
-    func_802011EC();
-    func_802000A0();
+    initEmitterPool();
+    resetAllObjXforms();
     initAudioEventCallbacks();
     memsetBytes(gAudioHeapBase, 0, calcPoolReserveBytes());
     alHeapInit(gAudioHeap, gAudioHeapBase, calcPoolReserveBytes());
@@ -85,7 +85,7 @@ void func_8020455C(void) {
     alCSPNew(gMusicSeqPlayer, gMusicPlayerConfig, gMusicPlayerConfig);
     osSendMesg(gAudioSyncMesgQueue, 0, 1);
     if (gSeqFormDataPtr != 0) {
-        sp54 = allocStreamCursor(gSeqFormDataPtr);
+        sp54 = allocIffFileSlot(gSeqFormDataPtr);
         readStreamSegments(sp54, 0, &sp16C, 0x53455153, 0, 2);
         freeStreamCursor(sp54);
         copyStreamData(sp48, sp16C, 8);

@@ -1,11 +1,11 @@
 s32 func_8028FAFC(void *); /* extern */
-void func_8028E0E0(void *, s32); /* extern */
+void setPartActive(void *, s32); /* extern */
 void setEnemyActive(void *, s32); /* extern */
-s32 func_8021B240(s32, s32, s32, s32); /* extern */
-void func_8028E18C(void *); /* extern */
-void func_80290790(void *); /* extern */
-void func_802344F4(s32, s32, s32, s32, s32, s32, s32); /* extern */
-void func_8028C3E0(void *); /* extern */
+s32 setDobjProps(s32, s32, s32, s32); /* extern */
+void setSubStateEnabled(void *); /* extern */
+void smoothEntityPartTilt(void *); /* extern */
+void applySpriteProps(s32, s32, s32, s32, s32, s32, s32); /* extern */
+void setObjPoseFromRec(void *); /* extern */
 void buildEnemyMatrix(void *); /* extern */
 extern u8 sGameMode;
 
@@ -45,7 +45,7 @@ int *__repair_home1 = &arg1;
             if (sGameMode == 0x1A) {
                 arg0->unkC = 19.0f;
             } else {
-                func_8028E0E0((u8 *)arg0->unk0 + 0x78, 1);
+                setPartActive((u8 *)arg0->unk0 + 0x78, 1);
                 arg0->unkC = 0.0f;
             }
         }
@@ -53,12 +53,12 @@ int *__repair_home1 = &arg1;
     case 1:
         if (arg0->unkC > 18.0f) {
             if (sGameMode != 0x1A) {
-                func_8028E0E0((u8 *)arg0->unk0 + 0x78, 0);
+                setPartActive((u8 *)arg0->unk0 + 0x78, 0);
                 arg0->unkC = 0.0f;
                 arg0->unk8 = 3;
                 setEnemyActive(arg0, 1);
                 if (arg0->unk22C != -1) {
-                    func_8021B240(arg0->unk22C, 2, 0, 0);
+                    setDobjProps(arg0->unk22C, 2, 0, 0);
                 }
             } else {
                 goto case2;
@@ -75,7 +75,7 @@ int *__repair_home1 = &arg1;
         }
         break;
     case 2:
-        func_80290790((u8 *)arg0->unk0 + 0x78);
+        smoothEntityPartTilt((u8 *)arg0->unk0 + 0x78);
         break;
     case 3:
         arg0->unk12C = arg0->unk12C + arg2;
@@ -88,9 +88,9 @@ int *__repair_home1 = &arg1;
                 arg0->unk228++;
                 if (arg0->unk228 == 4) arg0->unk228 = 0;
                 if (arg0->unk230 != 0) {
-                    func_802344F4(arg0->unk234, 9, arg0->unk228 + 0x22, 2, 0xE5, 0, 0xBB);
+                    applySpriteProps(arg0->unk234, 9, arg0->unk228 + 0x22, 2, 0xE5, 0, 0xBB);
                 } else {
-                    func_8028C3E0(arg0);
+                    setObjPoseFromRec(arg0);
                 }
             }
         } else {
@@ -110,7 +110,7 @@ int *__repair_home1 = &arg1;
     case 5:
         if (arg0->unkC > 5.0f) {
             arg0->unk8 = 0;
-            func_8028E18C((u8 *)arg0->unk0 + 0x78);
+            setSubStateEnabled((u8 *)arg0->unk0 + 0x78);
         }
         break;
     }

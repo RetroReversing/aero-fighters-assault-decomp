@@ -1,7 +1,7 @@
 s32 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 uvVtxSavePos(void);
 s32 uvVtxEndPoly(s32 arg0);
-f32 func_8022AA40(f32);
+f32 f32Sqrt(f32);
 f32 approxAtan2(f32, f32);
 f32 fastSin(f32);
 extern f64 D_80341660;
@@ -53,7 +53,7 @@ void func_802B459C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 
   {
     sp60 = temp_fv1;
     sp5C = temp_ft4;
-    temp_fv0 = func_8022AA40(temp_fs0);
+    temp_fv0 = f32Sqrt(temp_fs0);
     temp_fa0 = approxAtan2(temp_ft4 / temp_fv0, temp_fv1 / temp_fv0) - D_80341668;
     sp78 = fastSin(temp_fa0);
     temp_fv0_2 = fastSin(temp_fa0 + D_8034166C);

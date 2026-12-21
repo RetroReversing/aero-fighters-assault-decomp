@@ -1,9 +1,9 @@
 s32 isButtonJustPressed(s32, s32);
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void math_mtx4Identity(f32 *);
 void mtxTranslateBy(void *, f32, f32, f32);
-f32 func_8022AA40(f32);
-void func_8030DC9C(void *, s16);
+f32 f32Sqrt(f32);
+void checkCodeSequenceInput(void *, s16);
 extern f32 D_803468B0;
 extern f32 D_803468B4;
 
@@ -26,16 +26,16 @@ s32 updateViewOffset(UnkArg0 *view, f32 progress, f32 dt) {
     f32 eased;
 
     if (isButtonJustPressed(0, 2) != 0) {
-        func_8030DC9C(view, 4);
+        checkCodeSequenceInput(view, 4);
     }
     if (isButtonJustPressed(0, 1) != 0) {
-        func_8030DC9C(view, 2);
+        checkCodeSequenceInput(view, 2);
     }
     if (isButtonJustPressed(0, 4) != 0) {
-        func_8030DC9C(view, 3);
+        checkCodeSequenceInput(view, 3);
     }
     if (isButtonJustPressed(0, 8) != 0) {
-        func_8030DC9C(view, 1);
+        checkCodeSequenceInput(view, 1);
     }
     view->field_B4 += view->field_B8 * dt;
     if (view->field_B8 == -1.0f) {
@@ -49,7 +49,7 @@ s32 updateViewOffset(UnkArg0 *view, f32 progress, f32 dt) {
     }
     math_mtx4Identity(offsetMtx);
     if (progress <= 1.0f) {
-        eased = func_8022AA40(1.0f - progress);
+        eased = f32Sqrt(1.0f - progress);
         offsetY = (eased * 130.0f) - 130.0f;
         offsetZ = (eased * 15.0f) + D_803468B0;
     } else {
@@ -58,6 +58,6 @@ s32 updateViewOffset(UnkArg0 *view, f32 progress, f32 dt) {
     }
     mtxTranslateBy(offsetMtx, 0.0f, offsetY, offsetZ);
     matrixBase = view->field_14;
-    copy_matrix((void *)(matrixBase + 0x4DD4), offsetMtx);
+    mtxCopy((void *)(matrixBase + 0x4DD4), offsetMtx);
     return 1;
 }

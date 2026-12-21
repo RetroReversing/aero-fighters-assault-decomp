@@ -1,12 +1,12 @@
 extern struct { f32 value; } sTuningCurve[];
 extern u8 sTuningIndex;
-s32 func_80205AA0(s32, s32);
-s32 func_80205E0C(s32, s32);
-s32 func_80205EBC(s32, s32);
+s32 setChanRecordState(s32, s32);
+s32 setChanEnvId(s32, s32);
+s32 setChanTerraId(s32, s32);
 s32 loadLevelDs(s32);
 s32 playMusicTrack(void *, s32, f32);
 s32 fillTileMap(s32, s32, s32);
-s32 func_8030D710(void *);
+s32 initBossModel(void *);
 
 typedef struct { f32 a[7]; } F32x7;
 
@@ -20,11 +20,11 @@ typedef struct { f32 a[7]; } F32x7;
     (*(s32 *)((s8 *)bossCopy + 0xD0)) = (*(s32 *)((s8 *)stage + 0x7168));
     loadLevelDs(0x41);
     loadLevelDs(0x2E);
-    func_80205AA0(0, 3);
+    setChanRecordState(0, 3);
     { void *p = *(void **)((s8 *)bossCopy + 0x14); (*(s32 *)((s8 *)p + 0x7168)) = 4; }
-    func_80205E0C(0, 4);
-    func_80205EBC(0, (*(s32 *)((s8 *)bossCopy + 0x24)));
-    func_8030D710(bossCopy);
+    setChanEnvId(0, 4);
+    setChanTerraId(0, (*(s32 *)((s8 *)bossCopy + 0x24)));
+    initBossModel(bossCopy);
     (*(u8 *)((s8 *)bossCopy + 0xD4)) = 1;
     (*(s16 *)((s8 *)bossCopy + 0xC0)) = 4;
     (*(s16 *)((s8 *)bossCopy + 0xC2)) = 3;

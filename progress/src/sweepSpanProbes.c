@@ -1,4 +1,4 @@
-void copy_matrix(void *arg0, void *arg1);
+void mtxCopy(void *arg0, void *arg1);
 void mtxTranslateBy(void *arg0, f32 arg1, f32 arg2, f32 arg3);
 s32 checkObjectContact(s32, void *, f32, s32, f32, s32, s32);
 extern s32 sGameState;
@@ -14,7 +14,7 @@ s32 sweepSpanProbes(u8 *obj) {
 
     radius = *(f32 *)(obj + 0x304) * 0.125f;
     offsetX = -*(f32 *)(obj + 0x304) * 0.5f;
-    copy_matrix(sp64, obj + 0x80);
+    mtxCopy(sp64, obj + 0x80);
     mtxTranslateBy(sp64, offsetX, 0.0f, 0.0f);
     offsetX = *(f32 *)(obj + 0x304) * 0.125f;
     for (i = 0; i != 7; i++) {

@@ -13,20 +13,20 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_802879C0(void *, s32, s32);                /* extern */
-M2C_UNK func_80287C54(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjActiveState(void *, M2C_UNK);             /* extern */
 s32 func_8028A038(void *, s32, s32);                /* extern */
-s32 func_8028A7EC(u8 *, s32, s32);                  /* extern */
+s32 updateTumblingPart(u8 *, s32, s32);                  /* extern */
 s32 updateFallingParts(void *, s32, s32);                /* extern */
 s32 updateTargetReticle(void *, s32, s32);                /* extern */
 s32 updateSlotTrajectories(void *, s32, s32);                /* extern */
 s32 func_802B34D4(void *, s32, s32);                /* extern */
-s32 func_802B3A6C(void *, s32, s32);                /* extern */
+s32 updateVehicleReset(void *, s32, s32);                /* extern */
 s32 func_802C6438(void *, s32, s32);                /* extern */
 s32 func_802D7128(void *, s32, s32);                /* extern */
-s32 func_802D7BFC(void *, s32, s32);                /* extern */
+s32 tickTimedObject(void *, s32, s32);                /* extern */
 s32 updateTimedEffect(void *, s32, s32);                /* extern */
 s32 func_802E9A60(void *, s32, s32);                /* extern */
-s32 func_80308C40(void *, s32, s32);                /* extern */
+s32 updatePartTransform(void *, s32, s32);                /* extern */
 s32 func_80316528(void *, s32, s32);                /* extern */
 s32 func_80320614(void *, s32, s32);                /* extern */
 
@@ -90,7 +90,7 @@ void func_802A6B2C(u8 *arg0) {
         do {
             temp_s0 = (void *)(arg0); temp_s0 = (void *)((char *)temp_s0 + (s32)((var_s1 * 4)));
             temp_a0 = M2C_FIELD(temp_s0, u8 **, 0x676C);
-            if ((temp_a0 != NULL) && (*temp_a0 != 0) && !(func_8028A7EC(temp_a0, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
+            if ((temp_a0 != NULL) && (*temp_a0 != 0) && !(updateTumblingPart(temp_a0, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
                 *M2C_FIELD(temp_s0, u8 **, 0x676C) = 0;
             }
             temp_t0 = (var_s1 + 1);
@@ -204,7 +204,7 @@ void func_802A6B2C(u8 *arg0) {
         do {
             temp_s0_10 = (void *) ((s32) arg0 + ((var_s1 * 4)));
             temp_a0_10 = M2C_FIELD(temp_s0_10, M2C_UNK **, 0x664C);
-            if ((temp_a0_10 != NULL) && (M2C_FIELD(temp_a0_10, u8 *, 0x14) != 0) && !(func_802D7BFC(temp_a0_10, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
+            if ((temp_a0_10 != NULL) && (M2C_FIELD(temp_a0_10, u8 *, 0x14) != 0) && !(tickTimedObject(temp_a0_10, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
                 M2C_FIELD(M2C_FIELD(temp_s0_10, M2C_UNK **, 0x664C), u8 *, 0x14) = 0U;
             }
             temp_t7 = (var_s1 + 1) & 0xFF;
@@ -217,7 +217,7 @@ void func_802A6B2C(u8 *arg0) {
             temp_s0_11 = (void *) ((s32) arg0 + ((var_s1 * 4)));
             temp_a0_11 = M2C_FIELD(temp_s0_11, M2C_UNK **, 0x6678);
             if ((temp_a0_11 != NULL) && (M2C_FIELD(temp_a0_11, u8 *, 0x18) != 0) && !(func_802879C0(temp_a0_11, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
-                func_80287C54(M2C_FIELD(temp_s0_11, M2C_UNK **, 0x6678), 0);
+                setObjActiveState(M2C_FIELD(temp_s0_11, M2C_UNK **, 0x6678), 0);
             }
             temp_t3_2 = (var_s1 + 1) & 0xFF;
             var_s1 = temp_t3_2 | 0; var_s1 &= 0xFF;
@@ -240,7 +240,7 @@ void func_802A6B2C(u8 *arg0) {
         do {
             temp_s0_13 = (void *) ((s32) arg0 + ((var_s1 * 4)));
             temp_a0_13 = M2C_FIELD(temp_s0_13, M2C_UNK **, 0x68A4);
-            if ((temp_a0_13 != NULL) && (M2C_FIELD(temp_a0_13, u8 *, 0x1591) != 0) && !(func_802B3A6C(temp_a0_13, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
+            if ((temp_a0_13 != NULL) && (M2C_FIELD(temp_a0_13, u8 *, 0x1591) != 0) && !(updateVehicleReset(temp_a0_13, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
                 M2C_FIELD(M2C_FIELD(temp_s0_13, M2C_UNK **, 0x68A4), s16 *, 0x1590) = 0;
             }
             temp_t5 = (var_s1 + 1) & 0xFF;
@@ -276,7 +276,7 @@ void func_802A6B2C(u8 *arg0) {
         do {
             temp_s0_16 = (void *) ((s32) arg0 + ((var_s1 * 4)));
             temp_a0_16 = M2C_FIELD(temp_s0_16, M2C_UNK **, 0x71C4);
-            if ((temp_a0_16 != NULL) && (M2C_FIELD(temp_a0_16, u8 *, 0xF1) != 0) && !(func_80308C40(temp_a0_16, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
+            if ((temp_a0_16 != NULL) && (M2C_FIELD(temp_a0_16, u8 *, 0xF1) != 0) && !(updatePartTransform(temp_a0_16, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
                 M2C_FIELD(M2C_FIELD(temp_s0_16, M2C_UNK **, 0x71C4), s16 *, 0xF0) = 0;
             }
             temp_t3_3 = (var_s1 + 1) & 0xFF;

@@ -10,7 +10,7 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-s32 func_80230F68();
+s32 waitSyncMesg();
 s32 debugPrintf();
 s32 osInvalDCache();
 s32 osPiStartDma();
@@ -49,7 +49,7 @@ extern char gPiDmaMesgQueue[];
     osPiStartDma(gPiDmaIoMesg, 0, 0, romAddr, ramAddr, nbytes, gPiDmaMesgQueue);
     osInvalDCache(ramAddr, nbytes);
     {
-      func_80230F68(0);
+      waitSyncMesg(0);
     }
   }
 }

@@ -1,4 +1,4 @@
-s32 func_8028C3E0();
+s32 setObjPoseFromRec();
 
 void func_8028DB0C(s8 *arg0, f32 *arg1) {
     s8 *a2 = arg0;
@@ -43,5 +43,5 @@ void func_8028DB0C(s8 *arg0, f32 *arg1) {
     *(f32 *)(v0 + 0x1DC) = v1[2];
     t2 += 5;
     *(f32 *)(v0 + 0x1E0) = v1[3];
-    func_8028C3E0(arg0, 1, a2, a3);
+    setObjPoseFromRec(arg0, 1, a2, a3);
 }

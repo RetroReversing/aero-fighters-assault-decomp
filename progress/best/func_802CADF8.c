@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 void setTextFontIndex(s32); /* matched callee */
-void func_8021E83C(s32); /* matched callee */
+void getCurFontTextWidth(s32); /* matched callee */
 void uvGfxStatePush(void); /* matched callee */
-void func_802CB8A0(s32, s32, s32); /* matched callee */
-void func_802CB914(s32, s32); /* matched callee */
-void update_rgba(u8, u8, u8, u8); /* matched callee */
+void drawMenuBars(s32, s32, s32); /* matched callee */
+void drawMenuTitleBar(s32, s32); /* matched callee */
+void setTextRgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK func_802001AC(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, s32, s32);               /* extern */
 M2C_UNK func_8021F6F8(M2C_UNK, s32, M2C_UNK, M2C_UNK, f32, f32, f32, f32); /* extern */
@@ -32,9 +32,9 @@ M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
 s32 strLen(s32);                             /* extern */
 M2C_UNK func_8023072C(s32, M2C_UNK *, u8);          /* extern */
 M2C_UNK debugPrintf();               /* extern */
-M2C_UNK func_802CB730(s32, s32, s32, s32, u32, s32); /* extern */
+M2C_UNK drawSaveListEntry(s32, s32, s32, s32, u32, s32); /* extern */
 M2C_UNK updateMusicVolume(s32, M2C_UNK32);              /* extern */
-M2C_UNK func_8030382C(s32, s32, M2C_UNK32, s32 *);  /* extern */
+M2C_UNK changeMusicTrack(s32, s32, M2C_UNK32, s32 *);  /* extern */
 extern s32 D_803273EC;
 extern M2C_UNK D_8032740C;
 extern M2C_UNK D_8032750C;
@@ -48,7 +48,7 @@ extern M2C_UNK D_803275C0;
 extern M2C_UNK D_803275DC;
 extern s32 gCurrentMusicTrack;
 extern f32 D_80342770;
-extern M2C_UNK D_80348B50;
+extern M2C_UNK menuCursorFlags;
 
 typedef struct { s32 w[6]; } __repair_block6;
 void func_802CADF8(s32 arg0) {
@@ -86,8 +86,8 @@ void func_802CADF8(s32 arg0) {
     void *temp_v1;
     void *temp_v1_2;
 
-    func_802CB914(arg0, (s32) &D_8032750C);
-    func_802CB8A0(arg0, 0x72, 0x1E);
+    drawMenuTitleBar(arg0, (s32) &D_8032750C);
+    drawMenuBars(arg0, 0x72, 0x1E);
     uvGfxStatePush();
     uvGfxStateSetFlags(0x04C20000);
     uvGfxStateClearFlags(0x100000);
@@ -122,11 +122,11 @@ void func_802CADF8(s32 arg0) {
         var_s5 = 0x77;
         if (var_s3 == M2C_FIELD(arg0, u8 *, 0x1B))
         {
-            update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+            setTextRgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
         }
         else
         {
-            update_rgba(0x80U, 0x80U, 0x80U, 0xFFU);
+            setTextRgba(0x80U, 0x80U, 0x80U, 0xFFU);
         }
         drawTextAt(0x1C, var_s6, *sp5C);
         var_s2 = 0;
@@ -144,19 +144,19 @@ loop_11:
                 {
                     if (var_s2 == M2C_FIELD(arg0, u8 **, 0x28)[__repair_entry_var_s3])
                     {
-                        update_rgba(0xFFU, 0U, 0U, 0xFFU);
+                        setTextRgba(0xFFU, 0U, 0U, 0xFFU);
                     }
                     else
                     {
-                        update_rgba(0x80U, 0U, 0U, 0xFFU);
+                        setTextRgba(0x80U, 0U, 0U, 0xFFU);
                     }
                     drawTextAt(var_s5, var_s6, *temp_s1);
-                    func_8021E83C(*temp_s1);
+                    getCurFontTextWidth(*temp_s1);
                     var_s5 = var_s5 + arg0 + 0xA;
                 }
                 else
                 {
-                    func_802CB730(arg0, *temp_s1, var_s5, var_s6, __repair_entry_var_s3, var_s2);
+                    drawSaveListEntry(arg0, *temp_s1, var_s5, var_s6, __repair_entry_var_s3, var_s2);
                     goto block_22;
                 }
             }
@@ -168,7 +168,7 @@ block_22:
                 {
                     
                 }
-                func_8021E83C((var_s0 = 5, *temp_s1));
+                getCurFontTextWidth((var_s0 = 5, *temp_s1));
                 var_s5 = var_s5 + arg0 + var_s0;
             }
             break;
@@ -194,16 +194,16 @@ block_22:
             }
             M2C_FIELD(temp_v1_2, u8 *, 4) = var_v0;
             func_8023072C(*temp_s0, &D_80327518, M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 4));
-            func_802CB730(arg0, *temp_s0, 0x77, 0x5A, 4U, (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 4));
+            drawSaveListEntry(arg0, *temp_s0, 0x77, 0x5A, 4U, (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 4));
             break;
         case 3:
-            func_802CB730(arg0, *((M2C_UNK *)((s8 *)&D_8032740C + (__repair_entry_var_s3 << 5) + (var_s2 * 4))), (var_s2 * 0x12) + 0x77, 0x6C, __repair_entry_var_s3, var_s2);
+            drawSaveListEntry(arg0, *((M2C_UNK *)((s8 *)&D_8032740C + (__repair_entry_var_s3 << 5) + (var_s2 * 4))), (var_s2 * 0x12) + 0x77, 0x6C, __repair_entry_var_s3, var_s2);
             break;
         default:
             temp_s1_2 = &D_8032740C + (__repair_entry_var_s3 << 5) + (var_s2 * 4);
             if (strLen(*temp_s1_2) != 0)
             {
-                func_802CB730(arg0, *temp_s1_2, (var_s2 * 0x38) + 0x77, var_s6, __repair_entry_var_s3, var_s2);
+                drawSaveListEntry(arg0, *temp_s1_2, (var_s2 * 0x38) + 0x77, var_s6, __repair_entry_var_s3, var_s2);
             }
             break;
         }
@@ -216,12 +216,12 @@ block_22:
         var_s6 -= 0x12;
         sp5C += 1;
     } while (var_s3 != 8);
-    M2C_FIELD(&D_80348B50, s8 *, 0x4A) = (s8) (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 0) + 1);
-    M2C_FIELD(&D_80348B50, u8 *, 0x4B) = (u8) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 1);
+    M2C_FIELD(&menuCursorFlags, s8 *, 0x4A) = (s8) (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 0) + 1);
+    M2C_FIELD(&menuCursorFlags, u8 *, 0x4B) = (u8) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 1);
     temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 2);
-    if (temp_v0 != M2C_FIELD(&D_80348B50, u8 *, 0x4E))
+    if (temp_v0 != M2C_FIELD(&menuCursorFlags, u8 *, 0x4E))
     {
-        M2C_FIELD(&D_80348B50, u8 *, 0x4E) = temp_v0;
+        M2C_FIELD(&menuCursorFlags, u8 *, 0x4E) = temp_v0;
         if (temp_v0 == 0)
         {
             func_802001AC(0, 8, 2, 0);
@@ -231,8 +231,8 @@ block_22:
             func_802001AC(0, 8, 1, 0);
         }
     }
-    M2C_FIELD(&D_80348B50, u8 *, 0x4F) = (u8) (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 3));
-    temp_v0_2 = M2C_FIELD(&D_80348B50, u8 *, 0x4F) & 0xFF;
+    M2C_FIELD(&menuCursorFlags, u8 *, 0x4F) = (u8) (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 3));
+    temp_v0_2 = M2C_FIELD(&menuCursorFlags, u8 *, 0x4F) & 0xFF;
     M2C_FIELD(&spD8[0], f32 *, 0) = M2C_FIELD(&D_80327520, f32 *, 0);
     *(__repair_block6 *) ((char *) &spD8[0] + 0x4) = *(__repair_block6 *) ((char *) &D_80327520 + 0x4);
     if (((&spD8[0])[temp_v0_2] >= 0.0f) && (M2C_FIELD(&spBC[0], f32 *, 0) = M2C_FIELD(&D_8032753C, f32 *, 0), M2C_FIELD(&spBC[0], s32 *, 4) = (s32) M2C_FIELD(&D_8032753C, s32 *, 4), M2C_FIELD(&spBC[0], s32 *, 8) = (s32) M2C_FIELD(&D_8032753C, s32 *, 8), M2C_FIELD(&spBC[0], s32 *, 0xC) = (s32) M2C_FIELD(&D_8032753C, s32 *, 0xC), M2C_FIELD(&spBC[0], s32 *, 0x10) = (s32) M2C_FIELD(&D_8032753C, s32 *, 0x10), M2C_FIELD(&spBC[0], s32 *, 0x14) = (s32) M2C_FIELD(&D_8032753C, s32 *, 0x14), M2C_FIELD(&spBC[0], s32 *, 0x18) = (s32) M2C_FIELD(&D_8032753C, s32 *, 0x18), ((&spBC[0])[temp_v0_2] <= 1.0f)))
@@ -254,7 +254,7 @@ block_22:
     {
         M2C_FIELD(&sp64[0], f32 *, 0) = M2C_FIELD(&D_803275C0, f32 *, 0);
         *(__repair_block6 *) ((char *) &sp64[0] + 0x4) = *(__repair_block6 *) ((char *) &D_803275C0 + 0x4);
-        func_8030382C(M2C_FIELD(arg0, s32 *, 8) + 0x6B8, __repair_temp_t1_1 & 0xFF, (&sp64[0])[M2C_FIELD(&D_80348B50, u8 *, 0x4F)], &gCurrentMusicTrack);
+        changeMusicTrack(M2C_FIELD(arg0, s32 *, 8) + 0x6B8, __repair_temp_t1_1 & 0xFF, (&sp64[0])[M2C_FIELD(&menuCursorFlags, u8 *, 0x4F)], &gCurrentMusicTrack);
         return;
     }
     debugPrintf(&D_803275DC, temp_a1_3);

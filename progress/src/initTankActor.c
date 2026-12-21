@@ -1,4 +1,4 @@
-s32 uvDobjAllocId(void); /* matched callee */
+s32 allocEntityId(void); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
@@ -7,10 +7,10 @@ void setMountRange(void *, f32); /* matched callee */
 void func_802D2704(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
 void func_802D2904(void *, f32); /* matched callee */
-void func_802D2910(void *, f32); /* matched callee */
+void setVehicleVelocity(void *, f32); /* matched callee */
 void func_802D5068(void *, f32); /* matched callee */
 void func_80318E00(void *, f32); /* matched callee */
-void func_80318E74(void *, s32); /* matched callee */
+void setVehicleState(void *, s32); /* matched callee */
 void func_80318E7C(void *, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 uvDobjSetModel(s32, s32);                    /* extern */
@@ -29,7 +29,7 @@ extern s32 D_8032AB68;
     f32 mtx[16];
 
     if (*(s32 *)(tank + 4) == 0xFFFF) {
-        *(s32 *)(tank + 4) = uvDobjAllocId();
+        *(s32 *)(tank + 4) = allocEntityId();
         if (*(s32 *)(tank + 4) == 0xFFFF) {
             debugPrintf(&D_8032AB34, &D_8032AB48, &D_8032AB68, 0x48);
         }
@@ -66,7 +66,7 @@ extern s32 D_8032AB68;
     *(void **)(tank + 0xC) = tank + 0x1A4;
     (*(void (**)(void *))(*(u8 **)(tank + 0x27C) + 0x1C))(tank + 0x1A4 + *(s16 *)(*(u8 **)(tank + 0x27C) + 0x18));
     (*(void (**)(void *, s32))(*(u8 **)(tank + 0x27C) + 0xA4))(tank + 0x1A4 + *(s16 *)(*(u8 **)(tank + 0x27C) + 0xA0), *(s32 *)(tank + 4));
-    func_802D2910(tank + 0x1A4, 4.0f);
+    setVehicleVelocity(tank + 0x1A4, 4.0f);
     func_802D2704(tank + 0x1A4, 2.0f);
     func_802D2904(tank + 0x1A4, 0.5f);
     func_802D2774(tank + 0x1A4, 1);
@@ -75,5 +75,5 @@ extern s32 D_8032AB68;
     func_80318E00(tank, speed);
     (*(void (**)(void *, s32))(*(u8 **)(tank + 0x1A0) + 0xBC))(tank + *(s16 *)(*(u8 **)(tank + 0x1A0) + 0xB8), kind);
     func_80318E7C(tank, 0);
-    func_80318E74(tank, 2);
+    setVehicleState(tank, 2);
 }

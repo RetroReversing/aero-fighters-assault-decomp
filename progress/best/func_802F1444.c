@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 void setTextFontIndex();
 void func_8021E6EC(f64, f64); /* matched callee */
-s32 func_8030A36C();
-void update_rgba(u8, u8, u8, u8); /* matched callee */
+s32 getEntityTypeCode();
+void setTextRgba(u8, u8, u8, u8); /* matched callee */
 s32 drawTextAt();
 extern char D_803285F4[];
 extern char D_80328624[];
@@ -69,11 +69,11 @@ void func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         var_s0 = M2C_FIELD(D_80329044, s32 **, 4);
     }
     setTextFontIndex(2);
-    update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    setTextRgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     if (sGameMode != 0xE) {
         if (sGameMode != 0xD) {
             drawTextAt(arg1, arg2, var_s0);
-            drawTextAt(arg1, arg2 - 8, M2C_FIELD((sp + (func_8030A36C(arg3) * 4)), s32 **, 0x30));
+            drawTextAt(arg1, arg2 - 8, M2C_FIELD((sp + (getEntityTypeCode(arg3) * 4)), s32 **, 0x30));
             return;
         }
         switch (D_80348B97) {

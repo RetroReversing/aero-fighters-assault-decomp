@@ -1,8 +1,0 @@
-/* identical to func_80299510 (matched), with its names changed by decompdecomp */
-void uvDobjFreeId(s32);
-void func_8028D608(void *);
-
-void func_802B3034(void *arg0) {
-    uvDobjFreeId(*(s32 *)((char *)arg0 + 0x2A8));
-    func_8028D608((char *)arg0 + 0x70);
-}

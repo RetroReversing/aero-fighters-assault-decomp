@@ -1,4 +1,4 @@
-extern void *gChanState;
+extern void *chanState;
 s32 func_80208E78(s32 arg0_in, s32 arg1, s8 arg2, s32 arg3)
 {
   s32 arg0;
@@ -26,13 +26,13 @@ s32 func_80208E78(s32 arg0_in, s32 arg1, s8 arg2, s32 arg3)
   var_v0_2 = &arg2;
   if (arg0 & 0x80000000)
   {
-    var_v1 = (*((s32 *) (*((s32 *) ((*((s32 *) (((char *) gChanState) + 0x24))) + ((((u32) (arg0 & 0x7FFF0000)) >> 0x10) * 4)))))) + ((arg0 & 0xFFFF) * 0x10);
+    var_v1 = (*((s32 *) (*((s32 *) ((*((s32 *) (((char *) chanState) + 0x24))) + ((((u32) (arg0 & 0x7FFF0000)) >> 0x10) * 4)))))) + ((arg0 & 0xFFFF) * 0x10);
   }
   else
   {
     s32 temp;
     s32 temp2;
-    temp2 = ((((((((*((s32 *) (((char *) gChanState) + 0x1C))) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF;
+    temp2 = ((((((((*((s32 *) (((char *) chanState) + 0x1C))) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF;
     temp = ((temp2 & 0xFFFF) & 0xFFFF) & 0xFFFF;
     var_v1 = (*((s32 *) (*((s32 *) ((temp & 0xFFFF) + ((((u32) (arg0 & 0x7FFF0000)) >> 0x10) * 4)))))) + ((arg0 & 0xFFFF) * 0x10);
   }

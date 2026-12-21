@@ -1,7 +1,7 @@
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
 s32 debugPrintf();
-s32 func_802A5090();
+s32 allocSubsystemStateObj();
 extern char D_80324BF8[];
 extern char D_80324C18[];
 
@@ -47,7 +47,7 @@ loop_1:
     } else {
         temp_a0 = (void *)(arg0); temp_a0 = (void *)((char *)temp_a0 + (s32)((var_t0 * 4)));
         sp24 = temp_a0;
-        func_802A5090(temp_a0);
+        allocSubsystemStateObj(temp_a0);
         temp_t6 = *temp_a0;
         var_t2 = temp_t6;
         if (temp_t6 == 0) {

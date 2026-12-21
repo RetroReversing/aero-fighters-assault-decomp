@@ -16,33 +16,33 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8029025C(void *, unsigned short); /* matched callee */
-void * func_802AAC48(s32, s32); /* matched callee */
+void setSubSlotState(void *, unsigned short); /* matched callee */
+void * initNamedSinglePart(s32, s32); /* matched callee */
 void func_802AFFF8(void *, f32); /* matched callee */
 void setSubObjectLink(void *); /* matched callee */
 void func_802FA278(s32); /* matched callee */
 void func_802FA298(s32); /* matched callee */
-void func_802FD440(u8 *); /* matched callee */
-void func_802FEA78(s32); /* matched callee */
-void func_802FFF68(void *); /* matched callee */
+void playLowStatWarning(u8 *); /* matched callee */
+void resetActiveVehicleStates(s32); /* matched callee */
+void startVehicleMoveToGoal(void *); /* matched callee */
 void func_803096C0(f32); /* matched callee */
-M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK mtxTranslateBy(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK buildFacingMatrix(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK sobjSetProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 void *getAuxSlot(s32, M2C_UNK);                  /* extern */
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
-M2C_UNK func_802AFFA4(s32, M2C_UNK, M2C_UNK *);     /* extern */
+M2C_UNK setupStageSlot(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_802F71A0(s32, M2C_UNK);                /* extern */
 M2C_UNK func_802F9668(s32, M2C_UNK);                /* extern */
-M2C_UNK func_802FA148(s32, M2C_UNK);                /* extern */
-s32 func_802FA208(s32);                             /* extern */
+M2C_UNK processScriptById(s32, M2C_UNK);                /* extern */
+s32 anyScriptTrackActive(s32);                             /* extern */
 M2C_UNK updateSpawnZones(u8 *);                        /* extern */
 s32 func_802FFF38(u8 *);                       /* extern */
 M2C_UNK setModeFlagBit(u8);                          /* extern */
 s32 getVehicleActive(u8 *);                            /* extern */
-s32 func_803183A0(u8 *);                            /* extern */
+s32 getVehicleEntityId(u8 *);                            /* extern */
 M2C_UNK func_80318E00(u8 *, f32);               /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern u8 sGameMode;
@@ -138,7 +138,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
 
     (((Rec_func_802FEF48_arg0 *) arg0)->m1C) = (f32) ((((Rec_func_802FEF48_arg0 *) arg0)->m1C) + arg2);
     if ((((Rec_func_802FEF48_arg0 *) arg0)->m9AFC) == 0) {
-        func_802FD440(arg0);
+        playLowStatWarning(arg0);
     }
     if ((((Rec_func_802FEF48_arg0 *) arg0)->m3DC) != 0) {
         if ((((Rec_func_802FEF48_arg0 *) arg0)->m9B2A) == 0) {
@@ -148,18 +148,18 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(u8 *, M2C_UNK *), 0x64)(&arg0[(((Rec_func_802FEF48_temp_v0 *) temp_v0)->m60)] + 0x70, spCC);
         if ((((Rec_func_802FEF48_arg0 *) arg0)->m9B29) == 0) {
             temp_s0 = getObjectSlot((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
-            (((Rec_func_802FEF48_arg0 *) arg0)->m9B2C) = func_802AAC48((((Rec_func_802FEF48_arg0 *) arg0)->m14), (s32) spCC);
+            (((Rec_func_802FEF48_arg0 *) arg0)->m9B2C) = initNamedSinglePart((((Rec_func_802FEF48_arg0 *) arg0)->m14), (s32) spCC);
             func_802F9668((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10, 0xA);
-            func_802FA148((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10, 0xA);
-            func_8029025C((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x78, 6U);
-            func_8021B240(func_803183A0(arg0 + 0x70), 3, 0, 0);
+            processScriptById((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10, 0xA);
+            setSubSlotState((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x78, 6U);
+            setDobjProps(getVehicleEntityId(arg0 + 0x70), 3, 0, 0);
             sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 2, 0);
             sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 1, 0);
             sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 4, 0);
             sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 5, 0);
             sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 6, 0);
             sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 2, 3, 0);
-            func_802FEA78((s32) arg0);
+            resetActiveVehicleStates((s32) arg0);
             temp_a0 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
             func_802AFFF8((void *) temp_a0, (((Rec_func_802FEF48_temp_a0 *) temp_a0)->m32AC) + 60.0f);
             temp_v0_2 = getAuxSlot((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
@@ -172,10 +172,10 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
         func_802FA278((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10);
         buildFacingMatrix(sp8C, spCC, &sp10C);
         func_802FA298((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10);
-        if (func_802FA208((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10) == 0) {
+        if (anyScriptTrackActive((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10) == 0) {
             func_80318E00(arg0 + 0x70, 0.0f);
             (((Rec_func_802FEF48_arg0 *) arg0)->m410) = 1;
-            func_8029025C((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x78, 3U);
+            setSubSlotState((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x78, 3U);
         }
     }
     updateSpawnZones(arg0);
@@ -191,7 +191,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
                 temp_v0_4 = getAuxSlot((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
                 (((Rec_func_802FEF48_temp_v0_4 *) temp_v0_4)->m78) = (s32) ((((Rec_func_802FEF48_temp_v0_4 *) temp_v0_4)->m78) & ~4);
                 setSubObjectLink(temp_v0_4);
-                func_802FEA78((s32) arg0);
+                resetActiveVehicleStates((s32) arg0);
             } else {
                 var_v1 = 0;
                 if ((((Rec_func_802FEF48_arg0 *) arg0)->m9B08) >= 5.0f) {
@@ -237,7 +237,7 @@ var_v1 += 1;
                         M2C_FIELD((temp_a0_4 + 0x6D0), f32 *, 0x170) = (f32) ((((Rec_func_802FEF48_temp_a0_4 *) temp_a0_4)->m32AC) - arg1);
                         temp_a0_4 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
                         func_802AFFF8((void *) temp_a0_4, (((Rec_func_802FEF48_temp_a0_5 *) temp_a0_4)->m32AC) + 60.0f);
-                        func_802FFF68(arg0 + 0x70);
+                        startVehicleMoveToGoal(arg0 + 0x70);
                         (((Rec_func_802FEF48_arg0 *) arg0)->m9B28) = 1U;
                     } else {
                         (((Rec_func_802FEF48_arg0 *) arg0)->m9B08) = 0.0f;
@@ -254,7 +254,7 @@ var_v1 += 1;
             mtxTranslateBy(sp2C, 0xC53C8000, 0x43FDB5C3, 0x435787AE);
             mtxRotateAxis(sp2C, 0xBAB702D8, 0x7A);
             mtxRotateAxis(sp2C, 0xBD83E58D, 0x78);
-            func_802AFFA4((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1, sp2C);
+            setupStageSlot((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1, sp2C);
         }
     }
     return 1;

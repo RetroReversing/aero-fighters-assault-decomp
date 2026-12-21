@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_8021CD80(f32);         /* extern */
 M2C_UNK setFadeFog(f32);         /* extern */
 M2C_UNK debugPrintf(); /* extern */
-extern void *gChanState;
+extern void *chanState;
 extern M2C_UNK sUvEnvNotInDatasetMsg;
 extern M2C_UNK sUvEnvFogFactOutOfRangeMsg;
 extern M2C_UNK sUvEnvFogStartOutOfRangeMsg;
@@ -49,7 +49,7 @@ void func_8021CEF8(u32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     u32 temp_a1;
     void *temp_s1;
 
-    temp_s1 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x14) + (arg0 * 4));
+    temp_s1 = *(s32 *)(M2C_FIELD(chanState, s32 *, 0x14) + (arg0 * 4));
     var_s0 = &arg1;
     if (temp_s1 == NULL) {
         debugPrintf(&sUvEnvNotInDatasetMsg, arg0);

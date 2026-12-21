@@ -1,4 +1,4 @@
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void seedSlotVelocities(void *, s32);
 void setSlotColors(void *, f32, f32, f32, f32, f32, f32);
 extern s32 D_803246E4;
@@ -33,7 +33,7 @@ extern s32 gSlotBase;
         fn = *(void (**)(void *, f32)) (s2 + 0x1C);
         ((void (*)(void *, f32))(*(s32 *)(s2 + 0x1C)))(slot + *(s16 *) (s2 + 0x18), zeroF);
         s2 = slot;
-        copy_matrix(slotMtx, templateMtxPtr);
+        mtxCopy(slotMtx, templateMtxPtr);
         s2[0xAC] = 1;
         fc = *(f32 *) (templateMtxPtr + 0x30); fb = *(f32 *) (templateMtxPtr + 0x34); fa = *(f32 *) (templateMtxPtr + 0x38);
         offset += 0x1DC;

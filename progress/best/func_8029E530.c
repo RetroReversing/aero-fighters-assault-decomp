@@ -1,5 +1,5 @@
 s32 checkObjectContact(s32, void *, f32, f32, f32, s32, s32);
-s32 func_80309D2C(void);
+s32 isSlotStateFour(void);
 extern s32 sGameState;
 
 s32 func_8029E530(u8 *arg0, f32 arg1, f32 arg2) {
@@ -18,7 +18,7 @@ s32 func_8029E530(u8 *arg0, f32 arg1, f32 arg2) {
     if (temp_v0 == 5) {
         return var_s0;
     }
-    if (func_80309D2C() != 0) {
+    if (isSlotStateFour() != 0) {
         return var_s0;
     }
     return var_s0;

@@ -1,14 +1,14 @@
-u16 __osSumcalc(u8 *ptr, s32 length) {
+/* Returns the 16-bit byte-sum checksum of len bytes starting at data (libultra). */ u16 __osSumcalc(u8 *data, s32 len) {
     s32 i;
-    u32 sum;
-    u8 *tmp;
+    u32 checksum;
+    u8 *cursor;
 
-    sum = 0;
-    tmp = ptr;
+    checksum = 0;
+    cursor = data;
 
-    for (i = 0; i < length; i++) {
-        sum += *tmp++;
-        sum &= 0xffff;
+    for (i = 0; i < len; i++) {
+        checksum += *cursor++;
+        checksum &= 0xffff;
     }
-    return sum;
+    return checksum;
 }

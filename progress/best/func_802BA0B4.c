@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 f32 func_802E6E74(void *); /* matched callee */
 f32 getStatCurrent(void *); /* matched callee */
 f32 getStatMax(void *); /* matched callee */
-void objGetPosition(void *, s32, s32, s32); /* matched callee */
+void vehicleGetPosition(void *, s32, s32, s32); /* matched callee */
 s32 func_8031877C(void *); /* matched callee */
 s32 getVehicleState(void *); /* matched callee */
 u8 func_80319218(void *); /* matched callee */
-f32 func_80318490(void *, void *);             /* extern */
+f32 getApproxActorDistance(void *, void *);             /* extern */
 extern f32 D_80341764;
 
 s32 func_802BA0B4(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8) {
@@ -44,7 +44,7 @@ s32 func_802BA0B4(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 
     f32 temp;
     f32 sp20;
 
-    objGetPosition(arg2, (s32) &sp54, (s32) &sp50, (s32) &sp4C);
+    vehicleGetPosition(arg2, (s32) &sp54, (s32) &sp50, (s32) &sp4C);
     temp = (sp54 * M2C_FIELD(arg1, f32 *, 0xC)) + (sp50 * M2C_FIELD(arg1, f32 *, 0x1C)) + (sp4C * M2C_FIELD(arg1, f32 *, 0x2C)) + M2C_FIELD(arg1, f32 *, 0x3C);
     temp = temp;
     sp34 = (M2C_FIELD(arg1, f32 *, 0x30) + ((sp54 * M2C_FIELD(arg1, f32 *, 0)) + (sp50 * M2C_FIELD(arg1, f32 *, 0x10)) + (sp4C * M2C_FIELD(arg1, f32 *, 0x20)))); temp_fv1 = sp34 / temp;
@@ -75,7 +75,7 @@ s32 func_802BA0B4(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 
         }
         sp2C = var_a2_2;
         sp34 = var_v1;
-        sp28 = func_80318490(M2C_FIELD(arg0, M2C_UNK **, 4), arg2);
+        sp28 = getApproxActorDistance(M2C_FIELD(arg0, M2C_UNK **, 4), arg2);
         temp_fa0 = sp28;
         temp = func_802E6E74(M2C_FIELD(arg0, M2C_UNK **, 4));
         var_a2 = var_a2_2;

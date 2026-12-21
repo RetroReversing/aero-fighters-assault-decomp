@@ -1,4 +1,4 @@
-s32 func_80238B80();
+s32 osGetCount();
 s32 __osIdCheckSum();
 s32 __osPfsSelectBank();
 s32 func_80245710();
@@ -23,7 +23,7 @@ s32 __osRepairPackId(u8 *arg0, u8 *arg1, u8 *arg2) {
         }
     }
     *(s32 *)arg2 = -1;
-    *(s32 *)(arg2 + 4) = func_80238B80();
+    *(s32 *)(arg2 + 4) = osGetCount();
     a = *(s32 *)(arg1 + 0xC);
     b = *(s32 *)(arg1 + 8);
     *(s32 *)(arg2 + 0xC) = a;

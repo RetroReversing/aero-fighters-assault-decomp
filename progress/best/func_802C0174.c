@@ -16,20 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 void setObjScale(void *, f32); /* matched callee */
-s32 func_802AA268(u8 *, s32, s32, f32); /* matched callee */
-void * func_802AAD18(s32, s32); /* matched callee */
+s32 spawnEffectObj(u8 *, s32, s32, f32); /* matched callee */
+void * initNamedEffectPool(s32, s32); /* matched callee */
 void setSubObjectLink(void *); /* matched callee */
-s32 func_80318350(void *); /* matched callee */
+s32 getVehicleObj(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK mtxTranslateBy(f32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 f32 randomUnitFloat();                                /* extern */
 void *getAuxSlot(s32, M2C_UNK);                  /* extern */
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK startSoundEmitter(s32, void *, M2C_UNK, s32, s32); /* extern */
-s32 func_80305E10(M2C_UNK, M2C_UNK, f32);       /* extern */
+s32 sumVarArgs(M2C_UNK, M2C_UNK, f32);       /* extern */
 f32 scaleByLevelGap(M2C_UNK, f32, void *, s32, M2C_UNK, f32); /* extern */
 extern u8 D_803268D0;
 extern s32 gSlotBase;
@@ -138,10 +138,10 @@ case 0: break;
             sp21C = temp_fv0;
             M2C_FIELD(arg0, f32 *, 0x2C0) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C0) - temp_fv0);
             if (M2C_FIELD(arg0, f32 *, 0x2C0) <= 0.0f) {
-                func_8021B240(M2C_FIELD(arg0, s32 *, 0xE14), 3, 1, 0);
-                func_8021B240(M2C_FIELD(arg0, s32 *, 0xE14), 3, 3, 0);
-                func_8021B240(M2C_FIELD(arg0, s32 *, 0xE14), 3, 4, 0);
-                func_8021B240(M2C_FIELD(arg0, s32 *, 0xE14), 3, 2, 0);
+                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 1, 0);
+                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 3, 0);
+                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 4, 0);
+                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 2, 0);
                 sp1BC = (randomUnitFloat() * 50.0f) + 100.0f;
                 temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_2, s16 *, 0x60) + arg0, &sp1CC);
@@ -153,7 +153,7 @@ case 0: break;
                 sp1FC = sp1C8;
                 sp200 = sp1C4;
                 sp204 = sp1C0;
-                temp_v0_3 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp1CC, 0, 1.0f);
+                temp_v0_3 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp1CC, 0, 1.0f);
                 if (temp_v0_3 != 0) {
                     setObjScale((void *) temp_v0_3, sp1BC);
                 }
@@ -168,7 +168,7 @@ case 0: break;
                 sp1FC = sp1C8;
                 sp200 = sp1C4;
                 sp204 = sp1C0;
-                temp_v0_5 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp1CC, 0, 1.0f);
+                temp_v0_5 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp1CC, 0, 1.0f);
                 if (temp_v0_5 != 0) {
                     setObjScale((void *) temp_v0_5, sp1BC);
                 }
@@ -183,7 +183,7 @@ case 0: break;
                 sp1FC = sp1C8;
                 sp200 = sp1C4;
                 sp204 = sp1C0;
-                temp_v0_7 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp1CC, 0, 1.0f);
+                temp_v0_7 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp1CC, 0, 1.0f);
                 if (temp_v0_7 != 0) {
                     setObjScale((void *) temp_v0_7, sp1BC);
                 }
@@ -197,10 +197,10 @@ case 0: break;
             sp21C = temp_fv0;
             M2C_FIELD(arg0, f32 *, 0x2C4) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C4) - temp_fv0);
             if (M2C_FIELD(arg0, f32 *, 0x2C4) <= 0.0f) {
-                func_8021B240(M2C_FIELD(arg0, s32 *, 0xE14), 3, 5, 0);
-                func_8021B240(M2C_FIELD(arg0, s32 *, 0xE14), 3, 7, 0);
-                func_8021B240(M2C_FIELD(arg0, s32 *, 0xE14), 3, 8, 0);
-                func_8021B240(M2C_FIELD(arg0, s32 *, 0xE14), 3, 6, 0);
+                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 5, 0);
+                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 7, 0);
+                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 8, 0);
+                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 6, 0);
                 sp168 = (randomUnitFloat() * 50.0f) + 100.0f;
                 temp_v0_8 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_8, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_8, s16 *, 0x60) + arg0, &sp178);
@@ -212,7 +212,7 @@ case 0: break;
                 sp1A8 = sp174;
                 sp1AC = sp170;
                 sp1B0 = sp16C;
-                temp_v0_9 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp178, 0, 1.0f);
+                temp_v0_9 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp178, 0, 1.0f);
                 if (temp_v0_9 != 0) {
                     setObjScale((void *) temp_v0_9, sp168);
                 }
@@ -227,7 +227,7 @@ case 0: break;
                 sp1A8 = sp174;
                 sp1AC = sp170;
                 sp1B0 = sp16C;
-                temp_v0_11 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp178, 0, 1.0f);
+                temp_v0_11 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp178, 0, 1.0f);
                 if (temp_v0_11 != 0) {
                     setObjScale((void *) temp_v0_11, sp168);
                 }
@@ -242,7 +242,7 @@ case 0: break;
                 sp1A8 = sp174;
                 sp1AC = sp170;
                 sp1B0 = sp16C;
-                temp_v0_13 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp178, 0, 1.0f);
+                temp_v0_13 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp178, 0, 1.0f);
                 if (temp_v0_13 != 0) {
                     setObjScale((void *) temp_v0_13, sp168);
                 }
@@ -257,7 +257,7 @@ case 0: break;
             sp21C = temp_fv0;
             M2C_FIELD(arg0, f32 *, 0x2C8) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C8) - temp_fv0);
             if (M2C_FIELD(arg0, f32 *, 0x2C8) <= 0.0f) {
-                func_8021B240(M2C_FIELD(arg0, s32 *, 0xE18), 3, 1, 0);
+                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE18), 3, 1, 0);
                 sp114 = (randomUnitFloat() * 50.0f) + 100.0f;
                 temp_v0_20 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_20, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_20, s16 *, 0x60) + arg0, &sp124);
@@ -269,7 +269,7 @@ case 0: break;
                 sp154 = sp120;
                 sp158 = sp11C;
                 sp15C = sp118;
-                temp_v0_21 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp124, 0, 1.0f);
+                temp_v0_21 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp124, 0, 1.0f);
                 if (temp_v0_21 != 0) {
                     setObjScale((void *) temp_v0_21, sp114);
                 }
@@ -284,7 +284,7 @@ case 0: break;
                 sp154 = sp120;
                 sp158 = sp11C;
                 sp15C = sp118;
-                temp_v0_23 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp124, 0, 1.0f);
+                temp_v0_23 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp124, 0, 1.0f);
                 if (temp_v0_23 != 0) {
                     setObjScale((void *) temp_v0_23, sp114);
                 }
@@ -299,7 +299,7 @@ case 0: break;
                 sp154 = sp120;
                 sp158 = sp11C;
                 sp15C = sp118;
-                temp_v0_25 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp124, 0, 1.0f);
+                temp_v0_25 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp124, 0, 1.0f);
                 if (temp_v0_25 != 0) {
                     setObjScale((void *) temp_v0_25, sp114);
                 }
@@ -311,7 +311,7 @@ case 0: break;
             sp21C = temp_fv0;
             M2C_FIELD(arg0, f32 *, 0x2CC) = (f32) (M2C_FIELD(arg0, f32 *, 0x2CC) - temp_fv0);
             if (M2C_FIELD(arg0, f32 *, 0x2CC) <= 0.0f) {
-                func_8021B240(M2C_FIELD(arg0, s32 *, 0xE18), 3, 2, 0);
+                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE18), 3, 2, 0);
                 spC0 = (randomUnitFloat() * 50.0f) + 100.0f;
                 temp_v0_14 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_14, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_14, s16 *, 0x60) + arg0, &spD0);
@@ -325,7 +325,7 @@ case 0: break;
                 sp100[0] = spCC_1;
                 sp100[record_index] = spC8;
                 sp100[2] = spC4;
-                temp_v0_15 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &spD0, 0, 1.0f);
+                temp_v0_15 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &spD0, 0, 1.0f);
                 if (temp_v0_15 != 0) {
                     setObjScale((void *) temp_v0_15, spC0);
                 }
@@ -340,7 +340,7 @@ case 0: break;
                 sp100[0] = spCC_2;
                 sp100[record_index] = spC8;
                 sp100[2] = spC4;
-                temp_v0_17 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &spD0, 0, 1.0f);
+                temp_v0_17 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &spD0, 0, 1.0f);
                 if (temp_v0_17 != 0) {
                     setObjScale((void *) temp_v0_17, spC0);
                 }
@@ -355,7 +355,7 @@ case 0: break;
                 sp100[0] = spCC_3;
                 sp100[record_index] = spC8;
                 sp100[2] = spC4;
-                temp_v0_19 = func_802AA268(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &spD0, 0, 1.0f);
+                temp_v0_19 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &spD0, 0, 1.0f);
                 if (temp_v0_19 != 0) {
                     setObjScale((void *) temp_v0_19, spC0);
                 }
@@ -378,21 +378,21 @@ block_43:
         temp_v0_27 = getAuxSlot(spBC, 1);
         M2C_FIELD(temp_v0_27, s32 *, 0x78) = 0;
         setSubObjectLink(temp_v0_27);
-        M2C_FIELD(arg0, M2C_UNK **, 0xF18) = func_802AAD18(spBC, (s32) &sp7C);
-        setObjScale(func_802AA268((u8 *) spBC, (s32) &sp7C, 2, 3.0f), 600.0f);
+        M2C_FIELD(arg0, M2C_UNK **, 0xF18) = initNamedEffectPool(spBC, (s32) &sp7C);
+        setObjScale(spawnEffectObj((u8 *) spBC, (s32) &sp7C, 2, 3.0f), 600.0f);
         temp_v0_28 = M2C_FIELD(arg0, M2C_UNK **, 0xED8);
         M2C_FIELD(temp_v0_28, M2C_UNK (**)(void *, f32), 0x1C)(M2C_FIELD(temp_v0_28, s16 *, 0x18) + arg0 + 0xE28, 0.0f);
-        copy_matrix(arg0 + 0xE2C, &sp7C);
+        mtxCopy(arg0 + 0xE2C, &sp7C);
         M2C_FIELD(arg0, s8 *, 0xED4) = 1;
         M2C_FIELD(arg0, s8 *, 0xF1C) = 1;
         M2C_FIELD(arg0, f32 *, 0x4C) = 2.0f;
         sp218 = M2C_FIELD(arg0, s32 *, 0);
         M2C_FIELD(arg0, s32 *, 0) = 0;
         if (D_803268D0 == 0) {
-            temp_v0_29 = func_80318350(getObjectSlot(spBC, 1));
+            temp_v0_29 = getVehicleObj(getObjectSlot(spBC, 1));
             temp_v1 = M2C_FIELD(temp_v0_29, M2C_UNK **, 0xD8);
             M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0_29, &sp30);
-            startSoundEmitter(spBC + 0x8F4, arg0 + 0x2E0, 0x31, func_80305E10(0x1F4, 0xFA, 0.0f), 0x38);
+            startSoundEmitter(spBC + 0x8F4, arg0 + 0x2E0, 0x31, sumVarArgs(0x1F4, 0xFA, 0.0f), 0x38);
             D_803268D0 = 1;
         }
     }

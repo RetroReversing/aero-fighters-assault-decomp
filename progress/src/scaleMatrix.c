@@ -17,25 +17,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
-void scaleMatrix(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    f32 sp18[18];
+void mtxCopy(void *, void *); /* matched callee */
+/* Scales the first three rows of the 4x4 matrix mtx by sx, sy and sz (each group of four floats), leaving the translation row alone, then writes it back. */ void scaleMatrix(void *mtx, f32 sx, f32 sy, f32 sz) {
+    f32 scaled[18];
 
-    sp18[0] = M2C_FIELD(arg0, f32 *, 0) * arg1;
-    sp18[1] = M2C_FIELD(arg0, f32 *, 4) * arg1;
-    sp18[2] = M2C_FIELD(arg0, f32 *, 8) * arg1;
-    sp18[3] = M2C_FIELD(arg0, f32 *, 0xC) * arg1;
-    sp18[4] = M2C_FIELD(arg0, f32 *, 0x10) * arg2;
-    sp18[5] = M2C_FIELD(arg0, f32 *, 0x14) * arg2;
-    sp18[6] = M2C_FIELD(arg0, f32 *, 0x18) * arg2;
-    sp18[7] = M2C_FIELD(arg0, f32 *, 0x1C) * arg2;
-    sp18[8] = M2C_FIELD(arg0, f32 *, 0x20) * arg3;
-    sp18[9] = M2C_FIELD(arg0, f32 *, 0x24) * arg3;
-    sp18[10] = M2C_FIELD(arg0, f32 *, 0x28) * arg3;
-    sp18[11] = M2C_FIELD(arg0, f32 *, 0x2C) * arg3;
-    sp18[12] = M2C_FIELD(arg0, f32 *, 0x30);
-    sp18[13] = M2C_FIELD(arg0, f32 *, 0x34);
-    sp18[14] = M2C_FIELD(arg0, f32 *, 0x38);
-    sp18[15] = M2C_FIELD(arg0, f32 *, 0x3C);
-    copy_matrix(arg0, sp18);
+    scaled[0] = M2C_FIELD(mtx, f32 *, 0) * sx;
+    scaled[1] = M2C_FIELD(mtx, f32 *, 4) * sx;
+    scaled[2] = M2C_FIELD(mtx, f32 *, 8) * sx;
+    scaled[3] = M2C_FIELD(mtx, f32 *, 0xC) * sx;
+    scaled[4] = M2C_FIELD(mtx, f32 *, 0x10) * sy;
+    scaled[5] = M2C_FIELD(mtx, f32 *, 0x14) * sy;
+    scaled[6] = M2C_FIELD(mtx, f32 *, 0x18) * sy;
+    scaled[7] = M2C_FIELD(mtx, f32 *, 0x1C) * sy;
+    scaled[8] = M2C_FIELD(mtx, f32 *, 0x20) * sz;
+    scaled[9] = M2C_FIELD(mtx, f32 *, 0x24) * sz;
+    scaled[10] = M2C_FIELD(mtx, f32 *, 0x28) * sz;
+    scaled[11] = M2C_FIELD(mtx, f32 *, 0x2C) * sz;
+    scaled[12] = M2C_FIELD(mtx, f32 *, 0x30);
+    scaled[13] = M2C_FIELD(mtx, f32 *, 0x34);
+    scaled[14] = M2C_FIELD(mtx, f32 *, 0x38);
+    scaled[15] = M2C_FIELD(mtx, f32 *, 0x3C);
+    mtxCopy(mtx, scaled);
 }

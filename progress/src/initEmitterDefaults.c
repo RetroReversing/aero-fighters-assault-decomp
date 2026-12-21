@@ -1,49 +1,61 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+void mtxCopy(void *, void *);
+void math_mtx4Identity(float *);
 
-s32 copy_matrix();
-s32 math_mtx4Identity();
+typedef struct Emitter {
+    f32 mtx[16];
+    f32 unk40[6];
+    u8 unk58[0x18];
+    f32 volume;
+    f32 unk74;
+    f32 pan;
+    f32 unk7C[3];
+    s32 unk88;
+    u8 unk8C;
+    u8 unk8D[3];
+    f32 unk90;
+    f32 maxDist;
+    s32 unk98;
+    f32 unk9C;
+    s32 unkA0;
+    s32 unkA4;
+    s32 unkA8;
+    s8 unkAC;
+    s8 unkAD;
+    s8 unkAE;
+    s8 unkAF;
+    s8 unkB0;
+} Emitter;
 
-void initEmitterDefaults(void *arg0) {
-    char sp18[0x40];
+/* Resets an emitter to its default state: identity matrix, full volume, centered pan and default flags. */
+void initEmitterDefaults(Emitter *emitter) {
+    f32 mtx[16];
 
-    math_mtx4Identity(sp18);
-    M2C_FIELD(arg0, s8 *, 0xAD) = 0x11;
-    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA4) = 0x7FFF;
-    M2C_FIELD(arg0, s8 *, 0xAE) = 0x40;
-    M2C_FIELD(arg0, s8 *, 0xAF) = 0;
-    M2C_FIELD(arg0, s8 *, 0xB0) = 0;
-    M2C_FIELD(arg0, s8 *, 0xAC) = 0;
-    M2C_FIELD(arg0, f32 *, 0x9C) = 1.0f;
-    copy_matrix(arg0, sp18);
-    M2C_FIELD(arg0, u8 *, 0x8C) = 0xFF;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
-    M2C_FIELD(arg0, s32 *, 0x98) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA8) = 0;
-    M2C_FIELD(arg0, f32 *, 0x40) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x44) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x48) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x4C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x78) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x7C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x80) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x84) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x90) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x70) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x74) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x94) = 1000.0f;
+    math_mtx4Identity(mtx);
+    emitter->unkAD = 0x11;
+    emitter->unkA0 = 0;
+    emitter->unkA4 = 0x7FFF;
+    emitter->unkAE = 0x40;
+    emitter->unkAF = 0;
+    emitter->unkB0 = 0;
+    emitter->unkAC = 0;
+    emitter->unk9C = 1.0f;
+    mtxCopy(emitter, mtx);
+    emitter->unk8C = 0xFF;
+    emitter->unk88 = 0;
+    emitter->unk98 = 0;
+    emitter->unkA8 = 0;
+    emitter->unk40[0] = 0.0f;
+    emitter->unk40[1] = 0.0f;
+    emitter->unk40[2] = 0.0f;
+    emitter->unk40[3] = 0.0f;
+    emitter->unk40[4] = 0.0f;
+    emitter->unk40[5] = 0.0f;
+    emitter->pan = 0.0f;
+    emitter->unk7C[0] = 0.0f;
+    emitter->unk7C[1] = 0.0f;
+    emitter->unk7C[2] = 0.0f;
+    emitter->unk90 = 0.0f;
+    emitter->volume = 1.0f;
+    emitter->unk74 = 1.0f;
+    emitter->maxDist = 1000.0f;
 }

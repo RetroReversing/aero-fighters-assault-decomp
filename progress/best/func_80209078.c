@@ -20,7 +20,7 @@ s32 testFieldCompare(void *, s32, s32, s32); /* matched callee */
 s32 func_802086CC(void *, void *, s32, s32, s32);   /* extern */
 s32 hasMatchingEntry(void *, void *, s32, s32, s32);   /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-extern void *gChanState;
+extern void *chanState;
 extern M2C_UNK sUvVattrFindMaxAttrErrorMsg;
 extern M2C_UNK sUvVtxFindTooManyHitsMsg;
 extern M2C_UNK sUvVtxFindTooManyHitsMsgCopy;
@@ -119,7 +119,7 @@ loop_3:
     if (var_v1 >= var_v0) {
 sp5C = var_v0 * 4; sp48 = var_v1 + 1;
         do {
-            temp_s7 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x24) + sp5C);
+            temp_s7 = *(s32 *)(M2C_FIELD(chanState, s32 *, 0x24) + sp5C);
             if (temp_s7 != NULL) {
                 sp210[0] = 0;
                 if ((s32) M2C_FIELD(temp_s7, u16 *, 4) > 0) {
@@ -180,7 +180,7 @@ sp5C = var_v0 * 4; sp48 = var_v1 + 1;
         sp5C = var_v0_3 * 4;
         sp48 = var_v1_2 + 1;
         do {
-            temp_s7_2 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + sp5C);
+            temp_s7_2 = *(s32 *)(M2C_FIELD(chanState, s32 *, 0x1C) + sp5C);
             if (temp_s7_2 != NULL) {
                 sp210[0] = 0;
                 if ((s32) M2C_FIELD(temp_s7_2, u16 *, 4) > 0) {

@@ -1,4 +1,4 @@
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void func_802FA298(s32);
 s32 getEntityPartMatrix(s32, s32, void *);
@@ -62,7 +62,7 @@ s32 func_80298F68(u8 *arg0, s32 arg1, s32 arg2) {
         temp_s0 = arg0 + 0xB8C;
         mtxTranslateBy(temp_s0, 0.0f, spB8[*(s16 *)(arg0 + 0xC24)], 0.0f);
         getEntityPartMatrix(*(s32 *)(arg0 + 0xBD0), 0, temp_s0);
-        copy_matrix(sp70, temp_s0);
+        mtxCopy(sp70, temp_s0);
         temp_v0_2 = *(s16 *)(arg0 + 0xC22);
         if (temp_v0_2 < 8) {
             mtxRotateAxis(temp_s0, sp178[temp_v0_2] * D_8033FF44[0], 0x78);
@@ -83,7 +83,7 @@ s32 func_80298F68(u8 *arg0, s32 arg1, s32 arg2) {
         sp24 = spB0 + 0x10;
         mtxRotateAxis(temp_s0_2, -0.349066f, 0x78);
         mtxTranslateBy(temp_s0_2, 0.0f, 6.0f, 0.0f);
-        copy_matrix(sp28, temp_s0_2);
+        mtxCopy(sp28, temp_s0_2);
         mtxRotateAxis(sp28, 3.141594f, 0x7A);
         mtxTranslateBy(sp28, 0.0f, -30.0f, 0.0f);
         func_802FA298(sp24);

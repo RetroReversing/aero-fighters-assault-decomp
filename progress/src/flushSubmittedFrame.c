@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80230F68(M2C_UNK);                     /* extern */
+M2C_UNK waitSyncMesg(M2C_UNK);                     /* extern */
 extern s32 gFrameSubmittedFlag;
 
 void flushSubmittedFrame(void) {
     if (gFrameSubmittedFlag != 0) {
-        func_80230F68(4);
+        waitSyncMesg(4);
         gFrameSubmittedFlag = 0;
     }
 }

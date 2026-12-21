@@ -16,8 +16,8 @@ M2C_UNK uvDobjSetModel(s32, s32);                    /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);        /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK mtxRotateAxis(void *, M2C_UNK, M2C_UNK);    /* extern */
-s32 func_80304978();                                /* extern */
-M2C_UNK func_803049E4(s32, M2C_UNK *);              /* extern */
+s32 claimFreeSlot();                                /* extern */
+M2C_UNK spathAddPoint(s32, M2C_UNK *);              /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern M2C_UNK D_80326BC8;
 extern f32 D_80341FBC;
@@ -44,10 +44,10 @@ void func_802C8FA0(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x9504) = (f32) D_80341FC0;
     M2C_FIELD(arg0, f32 *, 0x9508) = (f32) D_80341FC4;
     M2C_FIELD(arg0, f32 *, 0x950C) = (f32) D_80341FC8;
-    M2C_FIELD(arg0, s32 *, 0x9524) = func_80304978();
+    M2C_FIELD(arg0, s32 *, 0x9524) = claimFreeSlot();
     var_s0 = &sp34;
     do {
-        func_803049E4(M2C_FIELD(arg0, s32 *, 0x9524), var_s0);
+        spathAddPoint(M2C_FIELD(arg0, s32 *, 0x9524), var_s0);
         var_s0 += 0x18;
     } while (var_s0 != &sp1E4);
     getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x94CC), 0, temp_s3);

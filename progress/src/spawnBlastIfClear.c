@@ -1,7 +1,7 @@
 void *func_802A2FF0(void *, void *, s32, void *, s32 *);
-void func_802B33C8(void *, s32);
+void setObjectMatrices(void *, s32);
 s32 func_802B344C(void *, s32 *);
-f32 func_802CF8D4(s32 *, s32);
+f32 approxPosDistance(s32 *, s32);
 extern s32 D_80326154;
 
 /* Spawns a blast from the owner's pool of five, using the blast name table, unless one of the live blasts is still within 30 units of the target; returns the new blast or NULL. */ void *spawnBlastIfClear(u8 *owner, s32 target) {
@@ -21,7 +21,7 @@ extern s32 D_80326154;
             active = *(void **)(slot + 0x6794);
             if ((active != NULL) && (*(u8 *)((u8 *)active + 0x1E1) == 1)) {
                 func_802B344C(active, info);
-                if (func_802CF8D4(info, target) < 30.0f) {
+                if (approxPosDistance(info, target) < 30.0f) {
                     return NULL;
                 }
                 count = *(u8 *)(owner + 0x67A8);
@@ -33,7 +33,7 @@ extern s32 D_80326154;
     names = &D_80326154;
     blast = func_802A2FF0(owner + 0x6794, owner + 0x67A8, 5, owner + 0x67A9, names);
     if (blast != NULL) {
-        func_802B33C8(blast, target);
+        setObjectMatrices(blast, target);
         *(s16 *)((u8 *)blast + 0x1E0) = 1;
     }
     return blast;

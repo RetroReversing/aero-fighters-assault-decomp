@@ -1,13 +1,13 @@
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void func_802FA278();
 void func_802FA298();
 void math_mtx4Identity(float *);
-s32 func_80200B20(s32, s32, f32);
+s32 applyAnimLine(s32, s32, f32);
 s32 getEntityPartMatrix();
 s32 buildFacingMatrix();
 s32 drawStaffRoll();
-s32 func_80304B04(f32 *, s32, f32);
+s32 setSpathPosmtx(f32 *, s32, f32);
 extern s32 gSlotBase;
 extern f32 D_8033FB00;
 extern f32 D_8033FB04;
@@ -41,8 +41,8 @@ extern char D_803481A0[];
             *(f32 *)(vehicle + 0x11C) = D_8033FB08;
         }
         math_mtx4Identity(rotorMtx);
-        func_80304B04(rotorMtx, *(s32 *)(vehicle + 0x124), *(f32 *)(vehicle + 0x118));
-        copy_matrix(sp6C, rotorMtx);
+        setSpathPosmtx(rotorMtx, *(s32 *)(vehicle + 0x124), *(f32 *)(vehicle + 0x118));
+        mtxCopy(sp6C, rotorMtx);
         mtxTranslateBy(sp6C, 0.0f, -50.0f, 0.0f);
         func_802FA298(stateBase + 0x10, sp6C);
         partStateCopy = stateBase + 0x10;
@@ -65,7 +65,7 @@ extern char D_803481A0[];
         } else if (*(f32 *)(vehicle + 0xC4) > 1.0f) {
             *(f32 *)(vehicle + 0xC4) = 1.0f;
         }
-        func_80200B20(*(s32 *)(vehicle + 0x78), 0x24, *(f32 *)(vehicle + 0xC4));
+        applyAnimLine(*(s32 *)(vehicle + 0x78), 0x24, *(f32 *)(vehicle + 0xC4));
     }
     if (vehicle[0x12F] != 0) {
         sideMtx = (f32 *)(vehicle + 0x80);

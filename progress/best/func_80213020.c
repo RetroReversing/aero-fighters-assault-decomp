@@ -15,11 +15,11 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void func_8022AA40(void); /* matched callee */
+void f32Sqrt(void); /* matched callee */
 void func_80234C14(void *, void *); /* matched callee */
 void vec3Cross(void *, void *, void *); /* matched callee */
 s32 vec3Normalize(void *, void *); /* matched callee */
-f32 snoweffects_uso_func_00000000(void *, void *); /* matched callee */
+f32 vec3Dot(void *, void *); /* matched callee */
 extern f32 sPlaneDistEpsilon;
 extern f32 sFarDistSentinel;
 s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, void *arg13, f32 *arg14) {
@@ -51,7 +51,7 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     sp68[0] = arg0 - arg4;
     sp68[1] = arg1 - arg5;
     sp68[2] = arg2 - arg6;
-    temp_fv = snoweffects_uso_func_00000000(sp68, sp8C);
+    temp_fv = vec3Dot(sp68, sp8C);
     if (temp_fv > 0.0f) {
         var_fv1 = temp_fv;
     } else {
@@ -70,11 +70,11 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     sp38[1] = temp_fv;
     sp28[1] = temp_fv * temp_fv;
     sp38[2] = unset_f0;
-    func_8022AA40();
+    f32Sqrt();
     vec3Cross(&sp5C, sp8C, sp74);
     vec3Normalize(&sp5C, &sp5C);
     var_fs0 = sFarDistSentinel;
-    var_fv1_2 = snoweffects_uso_func_00000000(sp68, &sp5C);
+    var_fv1_2 = vec3Dot(sp68, &sp5C);
     if (var_fv1_2 < 0.0f) {
         var_fs0 = var_fv1_2;
         sp38[0] = var_fv1_2;
@@ -94,7 +94,7 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     sp68[2] = arg2 - arg9;
     vec3Cross(&sp5C, sp8C, sp50);
     vec3Normalize(&sp5C, &sp5C);
-    var_fv1_2 = snoweffects_uso_func_00000000(sp68, &sp5C);
+    var_fv1_2 = vec3Dot(sp68, &sp5C);
     if ((var_fv1_2 < var_fs0) && (var_fv1_2 < 0.0f)) {
         var_fs0 = var_fv1_2;
         sp38[0] = var_fv1_2;
@@ -112,7 +112,7 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     sp68[2] = arg2 - arg12;
     vec3Cross(&sp5C, sp8C, sp50);
     vec3Normalize(&sp5C, &sp5C);
-    var_fv1_2 = snoweffects_uso_func_00000000(sp68, &sp5C);
+    var_fv1_2 = vec3Dot(sp68, &sp5C);
     if ((var_fv1_2 < var_fs0) && (var_fv1_2 < 0.0f)) {
         var_fs0 = var_fv1_2;
         do {
@@ -123,7 +123,7 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         return 0;
     }
     if (var_fs0 < 0.0f) {
-        func_8022AA40();
+        f32Sqrt();
         *arg14 = -unset_f0;
         temp_fv = -sp38[1];
         sp8C[0] = (sp8C[0] * temp_fv) - (sp44[0] * (&var_fs0)[0]);

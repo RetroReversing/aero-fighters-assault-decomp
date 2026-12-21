@@ -28,7 +28,7 @@ extern char gPiManagerMesgQueue[];
 extern char gGameThread[];
 extern char gBootThread[];
 extern s32 func_80231584;
-extern s32 func_80231630;
+extern s32 gameThreadEntry;
 
 void func_8023169C(s32 arg0) {
     s32 *__base_func_80231584;
@@ -38,7 +38,7 @@ void func_8023169C(s32 arg0) {
     osCreateThread(gBootThread, 0, __base_func_80231584, 0, gHighPriThreadStack, 0xFA);
     osStartThread(gBootThread);
     initVideoSystem();
-    osCreateThread(gGameThread, 6, &func_80231630, arg0, gGameThreadStackTop, 0xA);
+    osCreateThread(gGameThread, 6, &gameThreadEntry, arg0, gGameThreadStackTop, 0xA);
     if (gBootAltModeFlag == 0) {
         osStartThread(gGameThread);
     }

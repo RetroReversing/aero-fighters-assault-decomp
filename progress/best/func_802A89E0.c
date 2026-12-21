@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 debugPrintf();
 s32 initStageObject();
-s32 func_8029E4CC();
+s32 setObjStatus();
 s32 func_802F71A0();
 s32 animQueueBegin();
 s32 queueAnimClip();
@@ -60,7 +60,7 @@ s32 func_802A89E0(u8 *arg0_in) {
             sp24 = temp_v0_2;
             initStageObject(temp_v0_2, arg0 + 0x4DD4);
             M2C_FIELD(arg0, u8 *, 0x3624) = 2;
-            func_8029E4CC(temp_v0_2, 1); }
+            setObjStatus(temp_v0_2, 1); }
             M2C_FIELD(arg0, u8 *, 0x3628) = 3;
             return 1;
         } } while (0);
@@ -72,7 +72,7 @@ s32 func_802A89E0(u8 *arg0_in) {
             sp24 = temp_a0_3;
             initStageObject(temp_a0_3, arg0 + 0x4DD4);
             M2C_FIELD(arg0, u8 *, 0x3624) = 2;
-            func_8029E4CC(temp_a0_3, 1);
+            setObjStatus(temp_a0_3, 1);
             M2C_FIELD(arg0, u8 *, 0x3628) = 3;
             return 1;
         }
@@ -97,7 +97,7 @@ s32 func_802A89E0(u8 *arg0_in) {
                 temp_a0_5 = arg0 + 0x3570;
                 sp24 = temp_a0_5;
                 initStageObject(temp_a0_5, arg0 + 0x4DD4);
-                func_8029E4CC(temp_a0_5, 1);
+                setObjStatus(temp_a0_5, 1);
             }
               }
         }

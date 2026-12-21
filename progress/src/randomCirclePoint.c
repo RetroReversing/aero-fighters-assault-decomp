@@ -1,4 +1,4 @@
-f32 func_8022AA40(f32, f32);
+f32 f32Sqrt(f32, f32);
 f32 randomUnitFloat();
 typedef struct 
 {
@@ -29,6 +29,6 @@ typedef struct
     sign = -1.0f;
   }
   sp1C = sign;
-  *outY = (func_8022AA40((sp24 * radius) - (dx * dx), dx) * sign) + ((__repair_record_arg0 *) spread)->field_C;
+  *outY = (f32Sqrt((sp24 * radius) - (dx * dx), dx) * sign) + ((__repair_record_arg0 *) spread)->field_C;
 }
 

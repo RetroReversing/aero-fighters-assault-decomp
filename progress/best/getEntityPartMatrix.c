@@ -2,14 +2,14 @@ typedef struct { u8 pad0[8]; u8 *f8; u8 padC[0x14]; f32 f20; } Rec20;
 
 extern u8 gPoolConfig[];
 extern u8 *gEntityTable;
-extern u8 *gChanState;
+extern u8 *chanState;
 extern u8 *gResourceDataBase;
 extern char sDobjPosmInvalidIdMsg[];
 extern char sDobjPosmBadModelMsg[];
 extern char sDobjPosmModelNotInDatasetMsg[];
 extern char sDobjPosmPartUndefinedMsg[];
 void debugPrintf(char *msg, s32 val);
-void copy_matrix(u8 *dst, s32 src);
+void mtxCopy(u8 *dst, s32 src);
 void scaleMatrix(u8 *dst, f32 a, f32 b, f32 c);
 
 void getEntityPartMatrix(s32 arg0, s32 arg1, s32 arg2)
@@ -29,7 +29,7 @@ void getEntityPartMatrix(s32 arg0, s32 arg1, s32 arg2)
         debugPrintf(sDobjPosmBadModelMsg, (s32)idx);
         return;
     }
-    rec = ((Rec20 **)(*(u8 **)(gChanState + 0x1C)))[idx];
+    rec = ((Rec20 **)(*(u8 **)(chanState + 0x1C)))[idx];
     if (rec == 0) {
         debugPrintf(sDobjPosmModelNotInDatasetMsg, (s32)idx);
         return;
@@ -39,7 +39,7 @@ void getEntityPartMatrix(s32 arg0, s32 arg1, s32 arg2)
         return;
     }
     off = arg1 * 2;
-    copy_matrix(gResourceDataBase + (*(u16 *)(*(u8 **)(entry + 4) + off) << 6), arg2);
+    mtxCopy(gResourceDataBase + (*(u16 *)(*(u8 **)(entry + 4) + off) << 6), arg2);
     if (off == 0) {
         if (rec->f20 != 1.0f) {
             scaleMatrix(gResourceDataBase + (*(u16 *)(*(u8 **)(entry + 4) + off) << 6),

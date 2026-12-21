@@ -1,7 +1,7 @@
-s32 func_802C5364(void *, f32, f32, s32 *, f32);
+s32 updateObjectBursts(void *, f32, f32, s32 *, f32);
 s32 actorDispatchMode(void *, f32, f32);
 s32 func_802C572C(void *, s32 *);
-s32 func_80314640(void *, s32 *, s32, s32);
+s32 concatDobjPosmRange(void *, s32 *, s32, s32);
 extern s32 D_8032B6AC[3];
 
 void func_80315764(u8 *arg0, f32 arg1, f32 arg2) {
@@ -20,22 +20,22 @@ void func_80315764(u8 *arg0, f32 arg1, f32 arg2) {
         if ((arg0[0xDB8] == 1 && arg0[0xDB9] == 0) || (arg0[0xDB8] == 3 && arg0[0xDB9] == 1)) {
             vt = *(s32 **)(arg0 + 0x1A0);
             (*(void (**)(void *, s32 *))((u8 *)vt + 0x64))(arg0 + *(s16 *)((u8 *)vt + 0x60), sp1EC);
-            func_802C5364(arg0 + 0x2AC, arg1, arg2, sp1EC, 0.0f);
+            updateObjectBursts(arg0 + 0x2AC, arg1, arg2, sp1EC, 0.0f);
             actorDispatchMode(arg0 + 0x2AC, arg1, arg2);
         }
         if (arg0[0xDB8] == 1 && arg0[0xDB9] == 2) {
             vt = *(s32 **)(arg0 + 0x1A0);
             (*(void (**)(void *, s32 *))((u8 *)vt + 0x64))(arg0 + *(s16 *)((u8 *)vt + 0x60), sp1A8);
-            func_802C5364(arg0 + 0x768, arg1, arg2, sp1A8, 0.0f);
+            updateObjectBursts(arg0 + 0x768, arg1, arg2, sp1A8, 0.0f);
             actorDispatchMode(arg0 + 0x768, arg1, arg2);
         }
         if (arg0[0xDB8] == 2 && arg0[0xDB9] == 4) {
             vt = *(s32 **)(arg0 + 0x1A0);
             (*(void (**)(void *, s32 *))((u8 *)vt + 0x64))(arg0 + *(s16 *)((u8 *)vt + 0x60), sp168);
             for (i = 0; i != 3; i++) {
-                func_80314640(arg0, sp128, i * 2 + 2, 2);
+                concatDobjPosmRange(arg0, sp128, i * 2 + 2, 2);
                 func_802C572C(arg0 + 0x768 + i * 0x194, sp128);
-                func_802C5364(arg0 + 0x768 + i * 0x194, arg1, arg2, sp168, 0.0f);
+                updateObjectBursts(arg0 + 0x768 + i * 0x194, arg1, arg2, sp168, 0.0f);
                 actorDispatchMode(arg0 + 0x768 + i * 0x194, arg1, arg2);
             }
         }
@@ -46,16 +46,16 @@ void func_80315764(u8 *arg0, f32 arg1, f32 arg2) {
             vt = *(s32 **)(arg0 + 0x1A0);
             (*(void (**)(void *, s32 *))((u8 *)vt + 0x64))(arg0 + *(s16 *)((u8 *)vt + 0x60), spA8);
             for (i = 0; i < 3; i++) {
-                func_80314640(arg0, spE8, sp9C[i], 4);
+                concatDobjPosmRange(arg0, spE8, sp9C[i], 4);
                 func_802C572C(arg0 + 0x2AC + i * 0x194, spE8);
-                func_802C5364(arg0 + 0x2AC + i * 0x194, arg1, arg2, spA8, 0.0f);
+                updateObjectBursts(arg0 + 0x2AC + i * 0x194, arg1, arg2, spA8, 0.0f);
                 actorDispatchMode(arg0 + 0x2AC + i * 0x194, arg1, arg2);
             }
         }
         if (arg0[0xDB8] == 3 && arg0[0xDB9] == 3) {
             vt = *(s32 **)(arg0 + 0x1A0);
             (*(void (**)(void *, s32 *))((u8 *)vt + 0x64))(arg0 + *(s16 *)((u8 *)vt + 0x60), sp5C);
-            func_802C5364(arg0 + 0xC24, arg1, arg2, sp5C, 0.0f);
+            updateObjectBursts(arg0 + 0xC24, arg1, arg2, sp5C, 0.0f);
             actorDispatchMode(arg0 + 0xC24, arg1, arg2);
         }
     }

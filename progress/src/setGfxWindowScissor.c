@@ -14,18 +14,18 @@ typedef union
   long long force_structure_alignment;
 } Gfx;
 extern Gfx *gDisplayListPtr;
-extern s32 gGfxWindowTable;
+extern s32 gfxWindowTable;
 extern s16 gDrawRectLeft;
 extern s16 gDrawRectRight;
 extern s16 gDrawRectTop;
 extern s16 gDrawRectBottom;
 typedef struct { unsigned char pad_0[8]; short field_8; short field_A; short field_C; short field_E; } __repair_record_temp_v0;
-/* Looks up window windowIndex in gGfxWindowTable, emits a scissor command for its rectangle, and stores the rectangle in gDrawRect*. */ void setGfxWindowScissor(s32 windowIndex)
+/* Looks up window windowIndex in gfxWindowTable, emits a scissor command for its rectangle, and stores the rectangle in gDrawRect*. */ void setGfxWindowScissor(s32 windowIndex)
 {
   u8 *unusedPtr;
   u8 *window;
   s16 unusedRect;
-  window = (windowIndex << 5) + gGfxWindowTable;
+  window = (windowIndex << 5) + gfxWindowTable;
   gRawWords(gDisplayListPtr++, 0x03800010, window + 0x80000010);
   gRawWords(gDisplayListPtr++, (0xED000000 | ((((s32) (((f32) (((__repair_record_temp_v0*)window)->field_8)) * 4.0f)) & 0xFFF) << 0xC)) | (((s32) (((f32) (0xF0 - (((__repair_record_temp_v0*)window)->field_E))) * 4.0f)) & 0xFFF), (((((s32) (((f32) (((__repair_record_temp_v0*)window)->field_A)) * 4.0f))) & 0xFFF) << 0xC) | (((s32) (((f32) (0xF0 - (((__repair_record_temp_v0*)window)->field_C))) * 4.0f)) & 0xFFF));
   gDrawRectLeft = ((__repair_record_temp_v0*)window)->field_8;

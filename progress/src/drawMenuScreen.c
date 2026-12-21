@@ -1,20 +1,20 @@
 s32 flushSpriteDrawRequests();
-s32 func_8022149C(s32 *);
+s32 drawRotatedViewMatrix(s32 *);
 s32 uploadModelMtx(s32 *);
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
 s32 uvGfxStateSetFlags(s32);
 s32 math_mtx4Ortho(s32 *, f32, f32, f32, f32);
-s32 func_802CA400(void *);
+s32 drawBossAttackScreen(void *);
 s32 drawControllerConfigMenu(void *);
 s32 drawDeleteSaveScreen(void *);
 s32 drawEraseSaveConfirm(void *);
 s32 func_802CAA44(void *);
 s32 func_802CAC54(void *);
 s32 func_802CADF8(void *);
-s32 func_802CB4E4(void *);
-s32 func_802CB5A8(void *);
-s32 func_802CB66C(void *);
+s32 drawStageSelectMenu(void *);
+s32 drawPracticeMenu(void *);
+s32 drawBossSelectMenu(void *);
 s32 drawPilotSelectScreen(s32);
 s32 drawFighterSelectMenu(s32);
 s32 math_mtx4Identity(s32 *);
@@ -27,7 +27,7 @@ s32 math_mtx4Identity(s32 *);
     math_mtx4Ortho(&projMtx, 16.0f, 304.0f, 16.0f, 224.0f);
     uploadModelMtx(&projMtx);
     math_mtx4Identity(&viewMtx);
-    func_8022149C(&viewMtx);
+    drawRotatedViewMatrix(&viewMtx);
     uvGfxStateSetFlags(0xC20000);
     switch (((*(u8 *)((s8 *)menu + 0x18)))) {
     case 1:
@@ -49,16 +49,16 @@ s32 math_mtx4Identity(s32 *);
         func_802CAA44(menu);
         break;
     case 5:
-        func_802CA400(menu);
+        drawBossAttackScreen(menu);
         break;
     case 6:
-        func_802CB5A8(menu);
+        drawPracticeMenu(menu);
         break;
     case 7:
-        func_802CB66C(menu);
+        drawBossSelectMenu(menu);
         break;
     case 10:
-        func_802CB4E4(menu);
+        drawStageSelectMenu(menu);
         break;
     case 8:
         drawPilotSelectScreen((*(s32 *)((s8 *)menu + 0xC)));

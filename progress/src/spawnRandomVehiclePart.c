@@ -1,7 +1,7 @@
 f32 randomUnitFloat();
 f32 randomFloat();
 u8 func_80295900(s32, u8);
-u8 func_80295AF0(s32);
+u8 pickRandomSide(s32);
 void *spawnVehiclePart(s32, u8, u8, u8, s32, s32, s32, f32, f32, f32, f32);
 
 /* Spawns a vehicle part at a random offset around its owner, with random model and parameter bytes and a random yaw, then clears the part's field at 0x7DC. */ void spawnRandomVehiclePart(s32 owner, u8 partIndex, u8 partFlags) {
@@ -15,9 +15,9 @@ void *spawnVehiclePart(s32, u8, u8, u8, s32, s32, s32, f32, f32, f32, f32);
     f32 offsetY;
 
     partModel[0] = func_80295900(owner, partIndex);
-    partParamB[0] = func_80295AF0(owner);
-    partParamC[0] = func_80295AF0(owner);
-    partParamD[0] = func_80295AF0(owner);
+    partParamB[0] = pickRandomSide(owner);
+    partParamC[0] = pickRandomSide(owner);
+    partParamD[0] = pickRandomSide(owner);
     offsetX = randomFloat();
     offsetZ = randomFloat();
     offsetY = randomUnitFloat();

@@ -8797,7 +8797,7 @@ s32 __osSpSetPc(void* pc);
 #endif
 
 
-void Runtime_Init(void* start, u32 size);
+void runtimeInit(void* start, u32 size);
 
 #endif
 
@@ -9036,7 +9036,7 @@ void func_800FCA18(void* blk, u32 nBlk, u32 blkSize, arg3_800FCA18 arg3, s32 arg
                          
  
 
-void func_802C6A1C(void) ;
+void runGlobalCtors(void) ;
                                                            
                                            
                                 
@@ -9056,7 +9056,7 @@ void func_802C6A1C(void) ;
                                    
  
 
-void Runtime_Init(void* start, u32 size) ;
+void runtimeInit(void* start, u32 size) ;
                 
                                                
      

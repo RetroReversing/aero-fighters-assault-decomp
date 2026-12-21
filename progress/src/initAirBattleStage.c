@@ -16,7 +16,7 @@ M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK initBossStage(void *, M2C_UNK, M2C_UNK, void *, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8028DB0C(void *, M2C_UNK *);           /* extern */
 M2C_UNK setObjValueList(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_8028DE50(void *, M2C_UNK, M2C_UNK *);  /* extern */
+M2C_UNK setObjVec3Table(void *, M2C_UNK, M2C_UNK *);  /* extern */
 extern M2C_UNK D_803293F4;
 extern M2C_UNK D_80329408;
 extern M2C_UNK D_80329434;
@@ -24,21 +24,21 @@ extern M2C_UNK D_80329448;
 extern M2C_UNK D_80329498;
 extern M2C_UNK D_803294C8;
 
-s32 initAirBattleStage(void *arg0, s32 arg1, M2C_UNK arg2) {
-    void *temp_s0;
+/* Sets up the AIR BATTLE stage: stores the stage id, loads the level's data blocks, and initialises its object and boss tables. */ s32 initAirBattleStage(void *stage, s32 stageId, M2C_UNK arg2) {
+    void *stageObjs;
 
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    M2C_FIELD(stage, s32 *, 0x14) = stageId;
     loadLevelDs(0x41);
     loadLevelDs(0x2E);
     loadLevelDs(0x25);
     loadLevelDs(0x19);
     loadLevelDs(0x20);
-    temp_s0 = (unsigned char *) arg0 + 0x70;
-    initBossStage(temp_s0, 7, 4, arg0, &D_803294C8, 4);
-    setObjValueList(temp_s0, 1, 5, &D_803293F4);
-    setObjValueList(temp_s0, 2, 0xB, &D_80329408);
-    setObjValueList(temp_s0, 3, 5, &D_80329434);
-    func_8028DB0C(temp_s0, &D_80329448);
-    func_8028DE50(temp_s0, 4, &D_80329498);
+    stageObjs = (unsigned char *) stage + 0x70;
+    initBossStage(stageObjs, 7, 4, stage, &D_803294C8, 4);
+    setObjValueList(stageObjs, 1, 5, &D_803293F4);
+    setObjValueList(stageObjs, 2, 0xB, &D_80329408);
+    setObjValueList(stageObjs, 3, 5, &D_80329434);
+    func_8028DB0C(stageObjs, &D_80329448);
+    setObjVec3Table(stageObjs, 4, &D_80329498);
     return 1;
 }

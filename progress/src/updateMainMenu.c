@@ -6,7 +6,7 @@ s32 resetMainMenu();
 s32 updateMenuNavigation();
 u8 setMenuState();
 extern s8 sGameMode;
-extern u8 sMenuSelectedMode;
+extern u8 menuSelectedMode;
 
 /* Per-frame main menu update: moves the cursor, starts the selected mode on A/Start (sets game mode 0xC), resets the menu on B, and otherwise updates the menu state. */ u8 updateMainMenu(void *menu) {
     u8 stillActive;
@@ -28,7 +28,7 @@ extern u8 sMenuSelectedMode;
             break;
         }
         sGameMode = 0xC;
-        sMenuSelectedMode = (*(u8 *)((char *)(menu) + 0x85));
+        menuSelectedMode = (*(u8 *)((char *)(menu) + 0x85));
         stillActive = 0;
     } else if (isButtonJustPressed(0, 0x4000) != 0) {
         playMenuClickSound((*(s32 *)((char *)(menu) + 8)));

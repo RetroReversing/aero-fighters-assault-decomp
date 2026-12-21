@@ -1,6 +1,6 @@
-void __ull_divremi(u64 *quot, u64 *rem, u64 val, u16 d) {
-    *quot = val / d;
-    *rem = val % d;
+/* Unsigned 64-by-16-bit division helper: writes the quotient and remainder of value / divisor. */ void __ull_divremi(u64 *quotient, u64 *remainder, u64 value, u16 divisor) {
+    *quotient = value / divisor;
+    *remainder = value % divisor;
 }
 s64 k___ll_mod(s64 a, s64 b) {                    
     s64 r = a % b;

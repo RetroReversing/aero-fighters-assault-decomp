@@ -17,18 +17,18 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8020672C(M2C_UNK, f32, void *, s32, f32, f32, f64, f64, void *, s32, s32, f64); /* extern */
-s32 func_8020802C(void *, f32, f32, f32, f32);      /* extern */
-M2C_UNK func_80218C74(s16, f32 *, f32 *);           /* extern */
-f32 func_8022AA40(f32);                             /* extern */
+s32 allPointsAbovePlane(void *, f32, f32, f32, f32);      /* extern */
+M2C_UNK rotateVec2ByQuarterTurns(s16, f32 *, f32 *);           /* extern */
+f32 f32Sqrt(f32);                             /* extern */
 s32 findThresholdIndex(void *, f32);                     /* extern */
 M2C_UNK func_8022F490(void *, void *, s32, void *); /* extern */
 M2C_UNK func_8022F7F4(void *, void *, s32, f32, f32, f32); /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-extern void *gChanState;
+extern void *chanState;
 extern s32 gSobjDrawOverflowWarnPending;
 extern M2C_UNK sUvSobjsDrawModelNotInDatasetFmt;
 extern M2C_UNK sNinviewSobjsLabelStr;
-extern s32 gChanRecords;
+extern s32 chanRecords;
 extern M2C_UNK gUvSobjDrawList;
 extern s32 gUvSobjDrawCount;
 
@@ -63,7 +63,7 @@ void func_8022EFE0(u8 *arg0_in, void *arg1, u16 arg2, u16 arg3, s32 arg4) {
   arg0_in = 0;
   do
   {
-    spC8 = (s32) ((s32) arg0 - (s32) gChanRecords) / 728;
+    spC8 = (s32) ((s32) arg0 - (s32) chanRecords) / 728;
   }
   while (0);
   temp_v0 = M2C_FIELD(arg1, M2C_UNK **, 0x40);
@@ -76,10 +76,10 @@ void func_8022EFE0(u8 *arg0_in, void *arg1, u16 arg2, u16 arg3, s32 arg4) {
   spD8 = M2C_FIELD(arg0, f32 *, 0x108) - M2C_FIELD(arg1, f32 *, 0x30);
   spD4 = M2C_FIELD(arg0, f32 *, 0x10C) - M2C_FIELD(arg1, f32 *, 0x34);
   temp_fs4 = M2C_FIELD(arg0, f32 *, 0x110) - M2C_FIELD(arg1, f32 *, 0x38);
-  func_80218C74((s16) temp_v1, &spD8, &spD4);
+  rotateVec2ByQuarterTurns((s16) temp_v1, &spD8, &spD4);
   spA4 = temp_s0;
   var_s3 = 0;
-  spF8 = M2C_FIELD(gChanState, s32 *, 0x1C);
+  spF8 = M2C_FIELD(chanState, s32 *, 0x1C);
   if ((s32) temp_s0 > 0)
   {
     __repair_rows:
@@ -101,9 +101,9 @@ void func_8022EFE0(u8 *arg0_in, void *arg1, u16 arg2, u16 arg3, s32 arg4) {
             temp_fs1 = M2C_FIELD(temp_s0_2, f32 *, 0xC) - spD8;
             temp_fs2 = M2C_FIELD(temp_s0_2, f32 *, 0x10) - spD4;
             temp_fs0 = M2C_FIELD(temp_s0_2, f32 *, 0x14) - temp_fs4;
-            if (((M2C_FIELD(temp_s0_2, u16 *, 0x18)) & arg3) || (spE0 = temp_fs1, spDC = temp_fs2, func_80218C74((s16) ((s16) temp_v1 * -1), &spE0, &spDC), (func_8020802C(arg0 + 0x218, spE0, spDC, temp_fs0, M2C_FIELD(temp_s1, f32 *, 0x1C)) != 0)))
+            if (((M2C_FIELD(temp_s0_2, u16 *, 0x18)) & arg3) || (spE0 = temp_fs1, spDC = temp_fs2, rotateVec2ByQuarterTurns((s16) ((s16) temp_v1 * -1), &spE0, &spDC), (allPointsAbovePlane(arg0 + 0x218, spE0, spDC, temp_fs0, M2C_FIELD(temp_s1, f32 *, 0x1C)) != 0)))
             {
-              temp_fv0 = func_8022AA40((temp_fs1 * temp_fs1) + (temp_fs2 * temp_fs2) + (temp_fs0 * temp_fs0));
+              temp_fv0 = f32Sqrt((temp_fs1 * temp_fs1) + (temp_fs2 * temp_fs2) + (temp_fs0 * temp_fs0));
               if ((M2C_FIELD(arg0, f32 *, 0x138)) == 1.0f)
               {
                 var_v0 = findThresholdIndex(temp_s1, temp_fv0);

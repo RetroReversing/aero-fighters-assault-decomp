@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8023413C(s32); /* matched callee */
-M2C_UNK func_802344F4(s32, M2C_UNK, s32, M2C_UNK);  /* extern */
+void uvSprtDraw(s32); /* matched callee */
+M2C_UNK applySpriteProps(s32, M2C_UNK, s32, M2C_UNK);  /* extern */
 f32 randomUnitFloat();                                /* extern */
 extern M2C_UNK D_80323610;
 
@@ -33,7 +33,7 @@ extern M2C_UNK D_80323610;
         }
         elapsed = time - M2C_FIELD(hud, f32 *, 0x18C);
         sp24 = elapsed;
-        func_8023413C(M2C_FIELD(hud, s32 *, 0x358));
+        uvSprtDraw(M2C_FIELD(hud, s32 *, 0x358));
         if (M2C_FIELD(hud, f32 *, 0x194) > 0.0f) {
             if (M2C_FIELD(hud, f32 *, 0x190) < 0.0f) {
                 M2C_FIELD(hud, f32 *, 0x190) = elapsed;
@@ -51,8 +51,8 @@ extern M2C_UNK D_80323610;
                 M2C_FIELD(hud, s16 *, 0x17C) = (s16) ((s16) M2C_FIELD(hud, s16 *, 0x17C) % 12);
             }
             sp24 = elapsed;
-            func_802344F4(M2C_FIELD(hud, s32 *, 0x360), 9, *((M2C_UNK *)((s8 *)&D_80323610 + (M2C_FIELD(hud, s16 *, 0x17C) * 4))) + 0xB, 0);
-            func_8023413C(M2C_FIELD(hud, s32 *, 0x360));
+            applySpriteProps(M2C_FIELD(hud, s32 *, 0x360), 9, *((M2C_UNK *)((s8 *)&D_80323610 + (M2C_FIELD(hud, s16 *, 0x17C) * 4))) + 0xB, 0);
+            uvSprtDraw(M2C_FIELD(hud, s32 *, 0x360));
             goto block_13;
         }
 block_13:
@@ -68,12 +68,12 @@ block_13:
                 M2C_FIELD(hud, f32 *, 0x134) = elapsed;
                 if (phase == 4) {
                     M2C_FIELD(hud, s32 *, 0x130) = 2;
-                    func_802344F4(M2C_FIELD(hud, s32 *, 0x35C), 9, 0x10, 0);
+                    applySpriteProps(M2C_FIELD(hud, s32 *, 0x35C), 9, 0x10, 0);
                     goto block_24;
                 }
                 if (phase == 2) {
                     M2C_FIELD(hud, s32 *, 0x130) = 3;
-                    func_802344F4(M2C_FIELD(hud, s32 *, 0x35C), 9, 0xF, 0);
+                    applySpriteProps(M2C_FIELD(hud, s32 *, 0x35C), 9, 0xF, 0);
                     goto block_24;
                 }
                 if (phase == 3) {
@@ -83,7 +83,7 @@ block_13:
                 goto block_24;
             }
 block_24:
-            func_8023413C(M2C_FIELD(hud, s32 *, 0x35C));
+            uvSprtDraw(M2C_FIELD(hud, s32 *, 0x35C));
         }
     }
 }

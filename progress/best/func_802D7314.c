@@ -39,9 +39,9 @@ s32 mtxRotateAxis();
 f32 fastSin(u8 *, u8 *, f32);                             /* extern */
 extern f32 D_80343488;
 extern f32 D_8034348C;
-extern f32 D_803481E0;
+extern f32 sWaveTableA;
 extern f32 D_803481E4;
-extern f32 D_80348208;
+extern f32 sWaveTableB;
 extern char D_8034820C[];
 extern char D_8034822C[];
 
@@ -122,9 +122,9 @@ void func_802D7314(u8 *arg0_in) {
             var_s0 = var_s7 + 0xC;
             var_a0 = var_t2 + 0xC;
             var_a1 = var_t3 + 0xC;
-            *(f32 *)var_ra = D_803481E0 * (*(f32 *)var_t0 * temp_fv0) * 50.0f;
+            *(f32 *)var_ra = sWaveTableA * (*(f32 *)var_t0 * temp_fv0) * 50.0f;
             temp_fa0 = *(f32 *)var_t1 * sp2AC * 50.0f;
-            *(f32 *)var_s1 = D_80348208 * (*(f32 *)var_t0 * temp_fv0) * 50.0f;
+            *(f32 *)var_s1 = sWaveTableB * (*(f32 *)var_t0 * temp_fv0) * 50.0f;
             *(f32 *)var_a3 = temp_fa0;
             var_v0 = D_8034820C + 0x10;
             var_ft5 = D_803481E4;

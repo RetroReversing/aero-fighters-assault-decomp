@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
-M2C_UNK update_rgba(u8, u8, u8, u8);              /* extern */
+M2C_UNK setTextRgba(u8, u8, u8, u8);              /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK uvVtxSavePos();                            /* extern */
@@ -27,7 +27,7 @@ s32 textCenteredX(s32, M2C_UNK, M2C_UNK);           /* extern */
     geomVtxRecAppend(0x126, 0x31, 0, 0, 0, 0, 0, 0, 0xFF);
     geomVtxRecAppend(0x19, 0x31, 0, 0, 0, 0, 0, 0, 0xFF);
     uvVtxEndPoly();
-    update_rgba(red, green, blue, alpha);
+    setTextRgba(red, green, blue, alpha);
     setTextFontIndex(0);
     drawTextAt(textCenteredX(text, 0x19, 0x126), 0x22, text);
 }

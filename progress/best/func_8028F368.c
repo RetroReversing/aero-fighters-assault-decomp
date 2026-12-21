@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
 void uvVtxSavePos(void); /* matched callee */
-f32 func_802AED5C(void *); /* matched callee */
+f32 getVehicleFrameTime(void *); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
 
@@ -160,7 +160,7 @@ f32 __repair_phase_sp48;                                       /* compiler-manag
     geomVtxRecAppend(temp_a0, temp_s0, 0, -0x400, 0x400, 0xFF, 0, 0, __repair_phase_sp54);
     uvVtxEndPoly();
     gfxSetRenderMode(0xFFF);
-    temp_fv0 = func_802AED5C(M2C_FIELD(arg0, M2C_UNK **, 0));
+    temp_fv0 = getVehicleFrameTime(M2C_FIELD(arg0, M2C_UNK **, 0));
     M2C_FIELD(arg0, f32 *, 0x30C) = (f32) (M2C_FIELD(arg0, f32 *, 0x30C) + temp_fv0);
     if (M2C_FIELD(arg0, f32 *, 0x30C) > 1.0f) {
         M2C_FIELD(arg0, f32 *, 0x30C) = 0.0f;

@@ -5,16 +5,17 @@ extern char sDobjFreeIdAlreadyFreeMsg[];
 extern s32 gEntityTable;
 extern u16 gEntityCount;
 
-void uvDobjFreeId(s32 arg0) {
+/* Frees dobj id dobjId: logs and returns if the id is out of range or already free; otherwise clears its model and marks its entry (0x24 bytes, flag at +9) free. */
+void uvDobjFreeId(s32 dobjId) {
 
-    if (arg0 >= (s32) gEntityCount) {
-        debugPrintf(sDobjFreeIdNoDobjMsg, arg0);
+    if (dobjId >= (s32) gEntityCount) {
+        debugPrintf(sDobjFreeIdNoDobjMsg, dobjId);
         return;
     }
-    if (*(u8 *)((u8 *)gEntityTable + (arg0 * 0x24) + 9) == 0) {
-        debugPrintf(sDobjFreeIdAlreadyFreeMsg, arg0);
+    if (*(u8 *)((u8 *)gEntityTable + (dobjId * 0x24) + 9) == 0) {
+        debugPrintf(sDobjFreeIdAlreadyFreeMsg, dobjId);
         return;
     }
-    uvDobjSetModel(arg0, 0xFFFF);
-    *(u8 *)((u8 *)gEntityTable + (arg0 * 0x24) + 9) = 0;
+    uvDobjSetModel(dobjId, 0xFFFF);
+    *(u8 *)((u8 *)gEntityTable + (dobjId * 0x24) + 9) = 0;
 }

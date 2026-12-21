@@ -12,19 +12,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8022AA40(f32, f32);                        /* extern */
+f32 f32Sqrt(f32, f32);                        /* extern */
 f32 approxAtan2(f32, f32);                        /* extern */
 
-void mtxGetPosAndAngles(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6) {
-    f32 temp_fa1;
-    f32 temp_fv1;
+/* Splits a 4x4 matrix into its translation (column 3) and three approximate Euler angles. */ void mtxGetPosAndAngles(void *mtx, f32 *outPosX, f32 *outPosY, f32 *outPosZ, f32 *outYaw, f32 *outPitch, f32 *outRoll) {
+    f32 col1y;
+    f32 col1x;
 
-    *arg4 = approxAtan2(-M2C_FIELD(arg0, f32 *, 0x10), M2C_FIELD(arg0, f32 *, 0x14));
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0x10);
-    temp_fa1 = M2C_FIELD(arg0, f32 *, 0x14);
-    *arg5 = approxAtan2(M2C_FIELD(arg0, f32 *, 0x18), func_8022AA40((temp_fv1 * temp_fv1) + (temp_fa1 * temp_fa1), temp_fa1));
-    *arg6 = approxAtan2(-M2C_FIELD(arg0, f32 *, 8), M2C_FIELD(arg0, f32 *, 0x28));
-    *arg1 = M2C_FIELD(arg0, f32 *, 0x30);
-    *arg2 = M2C_FIELD(arg0, f32 *, 0x34);
-    *arg3 = M2C_FIELD(arg0, f32 *, 0x38);
+    *outYaw = approxAtan2(-M2C_FIELD(mtx, f32 *, 0x10), M2C_FIELD(mtx, f32 *, 0x14));
+    col1x = M2C_FIELD(mtx, f32 *, 0x10);
+    col1y = M2C_FIELD(mtx, f32 *, 0x14);
+    *outPitch = approxAtan2(M2C_FIELD(mtx, f32 *, 0x18), f32Sqrt((col1x * col1x) + (col1y * col1y), col1y));
+    *outRoll = approxAtan2(-M2C_FIELD(mtx, f32 *, 8), M2C_FIELD(mtx, f32 *, 0x28));
+    *outPosX = M2C_FIELD(mtx, f32 *, 0x30);
+    *outPosY = M2C_FIELD(mtx, f32 *, 0x34);
+    *outPosZ = M2C_FIELD(mtx, f32 *, 0x38);
 }

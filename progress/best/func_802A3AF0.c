@@ -1,5 +1,5 @@
 s32 debugPrintf();
-s32 func_802A58B8();
+s32 allocMediumObj();
 extern char D_80325108[];
 extern char D_80325128[];
 s32 func_802A3AF0(s32 arg0, u8 *arg1_in, u8 arg2, u8 *arg3, s32 arg4)
@@ -32,7 +32,7 @@ s32 func_802A3AF0(s32 arg0, u8 *arg1_in, u8 arg2, u8 *arg3, s32 arg4)
         *arg3 = *arg3 + 1;
     } else {
         p = (s32 *)(arg0 + i * 4);
-        func_802A58B8(p);
+        allocMediumObj(p);
         ret = *p;
         if (ret == 0) {
             debugPrintf(D_80325128, 4, arg4);

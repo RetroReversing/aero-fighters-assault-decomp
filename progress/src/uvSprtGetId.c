@@ -14,15 +14,15 @@ extern char sSprtNsprtsLabel[];
 extern Sprite *gSpritePool;
 extern PoolConfig gPoolConfig;
 
-s32 uvSprtGetId(void) {
-    s32 i;
+/* Claims the first free sprite in the pool, marks it active and returns its index; reports a capacity error and returns -1 when the pool is full. */ s32 uvSprtGetId(void) {
+    s32 spriteId;
 
-    for (i = 0; i < gPoolConfig.nsprts; i++) {
-        if (gSpritePool[i].active == 0) {
-            gSpritePool[i].active = 1;
-            return i;
+    for (spriteId = 0; spriteId < gPoolConfig.nsprts; spriteId++) {
+        if (gSpritePool[spriteId].active == 0) {
+            gSpritePool[spriteId].active = 1;
+            return spriteId;
         }
     }
-    uvSysPropsCheckCapacity(i, sSprtNsprtsLabel, &gPoolConfig.nsprts);
+    uvSysPropsCheckCapacity(spriteId, sSprtNsprtsLabel, &gPoolConfig.nsprts);
     return -1;
 }

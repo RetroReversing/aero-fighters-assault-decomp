@@ -1,5 +1,5 @@
 s32 debugPrintf();
-s32 func_802A5178();
+s32 allocSubObjectHost();
 extern char D_80324C88[];
 extern char D_80324CA8[];
 s32 func_802A2750(s32 arg0_in, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
@@ -67,7 +67,7 @@ s32 __repair_phase_sp30;
   else
   {
     temp_a0 = arg0 + (var_t0 * 4);
-    func_802A5178(temp_a0);
+    allocSubObjectHost(temp_a0);
     var_t2 = temp_t6;
     temp_t6 = *temp_a0;
     if (!temp_t6)

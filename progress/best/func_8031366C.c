@@ -7,14 +7,14 @@ extern char D_8032B4F8[];
 extern char D_8032B504[];
 extern char D_8032B510[];
 void setTextFontIndex();
-void func_8021E83C();
+void getCurFontTextWidth();
 f32 getActorDistSq();
-void func_80312714();
+void drawShadowedText();
 s32 flushSpriteDrawRequests();
 s32 func_8023072C();
 s32 getAuxSlot();
 s32 func_802AFD20();
-s32 func_802BCE4C();
+s32 setEmitterActive();
 s32 drawPlayfieldOverlay();
 s32 func_80311EA8();
 
@@ -42,7 +42,7 @@ void func_8031366C(u8 *arg0) {
                 break;
             case 3:
                 sp54 = (s32 *)D_8032B4D8;
-                func_802BCE4C(arg0);
+                setEmitterActive(arg0);
                 drawPlayfieldOverlay(0, 0, 0, *(s16 *)(arg0 + 0x46A));
                 do { do { do { do { temp_v0 = *(s32 *)(arg0 + 0x468) + 3; } while (0); } while (0); } while (0); } while (0);
                 *(s32 *)(arg0 + 0x468) = temp_v0;
@@ -65,28 +65,28 @@ void func_8031366C(u8 *arg0) {
                 case 4:
                     func_80311EA8(arg0 + 0x70);
                     func_8023072C(sp38, D_8032B4E8, *(u8 *)(arg0 + 0x3EB));
-                    func_80312714((s32)arg0, 0xD7, 0xD5, (s32)sp38);
+                    drawShadowedText((s32)arg0, 0xD7, 0xD5, (s32)sp38);
                     break;
                 case 6:
                     func_8023072C(sp38, D_8032B4F8, *(s16 *)(arg0 + 0x400) - *(u8 *)((s8 *)sp5C + 0x898));
-                    func_80312714((s32)arg0, 0xE6, 0xD5, (s32)sp38);
+                    drawShadowedText((s32)arg0, 0xE6, 0xD5, (s32)sp38);
                     break;
                 case 7:
                     func_8023072C(sp38, D_8032B504, 5 - *(s16 *)(arg0 + 0x3F4));
-                    func_80312714((s32)arg0, 0xE1, 0xD5, (s32)sp38);
+                    drawShadowedText((s32)arg0, 0xE1, 0xD5, (s32)sp38);
                     break;
                 }
                 break;
             case 11:
                 func_8023072C(sp38, D_8032B510, (u8)(s32)(getActorDistSq(sp5C) - *(f32 *)((s8 *)sp5C + 0x32A8)));
-                func_80312714((s32)arg0, 0x1A, 0xD5, (s32)sp38);
+                drawShadowedText((s32)arg0, 0x1A, 0xD5, (s32)sp38);
                 break;
             }
         }
         if (sp54 != NULL) {
             setTextFontIndex(0);
-            func_8021E83C((s32)sp54);
-            func_80312714((s32)arg0, (s32)(0x140 - unset_v0) >> 1, 0x74, (s32)sp54);
+            getCurFontTextWidth((s32)sp54);
+            drawShadowedText((s32)arg0, (s32)(0x140 - unset_v0) >> 1, 0x74, (s32)sp54);
         }
         flushSpriteDrawRequests();
     }

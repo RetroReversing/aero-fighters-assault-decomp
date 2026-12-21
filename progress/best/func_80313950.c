@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80223FA8(s32); /* matched callee */
-f32 func_802AED10(void *); /* matched callee */
-void func_802AFF60(s32, s32); /* matched callee */
+f32 getSlotBaseFloat(void *); /* matched callee */
+void setupDefaultStageSlot(s32, s32); /* matched callee */
 void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *); /* matched callee */
 void animQueueBegin(s32); /* matched callee */
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
@@ -140,10 +140,10 @@ s32 func_80313950(u8 *arg0, f32 arg1, f32 arg2) {
         break;
     case 3:
         if ((((Rec_func_80313950_arg0 *) arg0)->m1C) > 4.0f) {
-            func_802AFF60((((Rec_func_80313950_arg0 *) arg0)->m14), 2);
+            setupDefaultStageSlot((((Rec_func_80313950_arg0 *) arg0)->m14), 2);
         }
         if (((((Rec_func_80313950_arg0 *) arg0)->m1C) > 2.0f) && (func_80223FA8(0) != 0)) {
-            func_802AFF60((((Rec_func_80313950_arg0 *) arg0)->m14), 2);
+            setupDefaultStageSlot((((Rec_func_80313950_arg0 *) arg0)->m14), 2);
         }
         break;
     case 5:
@@ -155,7 +155,7 @@ s32 func_80313950(u8 *arg0, f32 arg1, f32 arg2) {
                     func_802F71A0((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x6D0, 1);
                     temp_v0_2 = (((Rec_func_80313950_arg0 *) arg0)->m14);
                     func_802F6BA4(temp_v0_2 + 0x6D0, (((Rec_func_80313950_temp_v0_2 *) temp_v0_2)->m8A4) + (((Rec_func_80313950_temp_v0_2 *) temp_v0_2)->m8A0) + (((Rec_func_80313950_temp_v0_2 *) temp_v0_2)->m89C));
-                    func_802AFF60((((Rec_func_80313950_arg0 *) arg0)->m14), 1);
+                    setupDefaultStageSlot((((Rec_func_80313950_arg0 *) arg0)->m14), 1);
                 } else {
                     getObjectSlot(gSlotBase, 1);
                     func_80312838(arg0);
@@ -166,16 +166,16 @@ s32 func_80313950(u8 *arg0, f32 arg1, f32 arg2) {
                 func_802F71A0(M2C_BITWISE(s32, arg2), (((Rec_func_80313950_arg0 *) arg0)->m14) + 0x6D0, 1);
                 temp_v0_3 = (((Rec_func_80313950_arg0 *) arg0)->m14);
                 func_802F6BA4(temp_v0_3 + 0x6D0, (((Rec_func_80313950_temp_v0_3 *) temp_v0_3)->m8A4) + (((Rec_func_80313950_temp_v0_3 *) temp_v0_3)->m8A0) + (((Rec_func_80313950_temp_v0_3 *) temp_v0_3)->m89C));
-                func_802AFF60((((Rec_func_80313950_arg0 *) arg0)->m14), 1);
+                setupDefaultStageSlot((((Rec_func_80313950_arg0 *) arg0)->m14), 1);
             }
             if (((M2C_FIELD((((Rec_func_80313950_arg0 *) arg0)->m14), f32 *, 0x32AC) - arg1) < 1.0f) && (getStatCurrent(arg0 + 0x70) < 2.0f)) {
                 func_802F71A0((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x6D0, 1);
                 temp_v0_4 = (((Rec_func_80313950_arg0 *) arg0)->m14);
                 func_802F6BA4(temp_v0_4 + 0x6D0, (((Rec_func_80313950_temp_v0_4 *) temp_v0_4)->m8A4) + (((Rec_func_80313950_temp_v0_4 *) temp_v0_4)->m8A0) + (((Rec_func_80313950_temp_v0_4 *) temp_v0_4)->m89C));
-                func_802AFF60((((Rec_func_80313950_arg0 *) arg0)->m14), 1);
+                setupDefaultStageSlot((((Rec_func_80313950_arg0 *) arg0)->m14), 1);
             }
         } else {
-            temp_fv0 = func_802AED10((void *) (((Rec_func_80313950_arg0 *) arg0)->m14));
+            temp_fv0 = getSlotBaseFloat((void *) (((Rec_func_80313950_arg0 *) arg0)->m14));
             temp_v1 = arg0 + 0xC4;
             temp_v0_5 = (((Rec_func_80313950_temp_v1 *) temp_v1)->m550);
             sp38 = temp_v1;
@@ -185,7 +185,7 @@ s32 func_80313950(u8 *arg0, f32 arg1, f32 arg2) {
                 func_802F71A0((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x6D0, 1);
                 temp_v0_6 = (((Rec_func_80313950_arg0 *) arg0)->m14);
                 func_802F6BA4(temp_v0_6 + 0x6D0, (((Rec_func_80313950_temp_v0_6 *) temp_v0_6)->m8A4) + (((Rec_func_80313950_temp_v0_6 *) temp_v0_6)->m8A0) + (((Rec_func_80313950_temp_v0_6 *) temp_v0_6)->m89C));
-                func_802AFF60((((Rec_func_80313950_arg0 *) arg0)->m14), 1);
+                setupDefaultStageSlot((((Rec_func_80313950_arg0 *) arg0)->m14), 1);
             }
         }
         break;

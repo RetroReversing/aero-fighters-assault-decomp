@@ -9,10 +9,11 @@ typedef struct {
     s32 pad4;
 } ALEvent;
 
-void alSeqpSetVol(s32 seqp, s16 vol) {
-    ALEvent evt;
+/* Posts a volume-change event (type 0xA) to the sequence player's event queue. */
+void alSeqpSetVol(s32 seqPlayer, s16 volume) {
+    ALEvent volEvent;
 
-    evt.type = 0xA;
-    evt.vol = vol;
-    alEvtqPostEvent(seqp + 0x48, &evt, 0);
+    volEvent.type = 0xA;
+    volEvent.vol = volume;
+    alEvtqPostEvent(seqPlayer + 0x48, &volEvent, 0);
 }

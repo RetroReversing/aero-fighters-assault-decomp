@@ -14,8 +14,8 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 func_80208650();
-s32 func_802331E0();
+s32 addrInRangeList();
+s32 getChanIdByIndex();
 typedef struct { unsigned char pad_0[8]; int field_8; unsigned char pad_C[4]; unsigned char field_10; } __repair_record_arg0;
 s32 func_802086CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
@@ -61,7 +61,7 @@ s32 func_802086CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
           {
             if (temp_t7 != 0xFFF)
             {
-              temp_v0 = func_802331E0(temp_t7);
+              temp_v0 = getChanIdByIndex(temp_t7);
               if ((arg3 & 1) && (temp_v0 != arg4))
               {
                 goto block_27;
@@ -100,7 +100,7 @@ s32 func_802086CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
           }
 
           block_25:
-          if (func_80208650(arg1, *((s32 *) (((char *) temp_s3) + 0xC))) != 0)
+          if (addrInRangeList(arg1, *((s32 *) (((char *) temp_s3) + 0xC))) != 0)
           {
             return 1;
           }

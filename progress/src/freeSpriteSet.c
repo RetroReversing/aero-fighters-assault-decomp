@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK clearSpriteSlot(s32);                         /* extern */
-M2C_UNK func_802BCE4C(void *, M2C_UNK);             /* extern */
+M2C_UNK setEmitterActive(void *, M2C_UNK);             /* extern */
 extern u8 sGameMode;
 
 /* Clears the sprite slots held by a sprite set (the 0xC game mode releases fewer) and marks each slot as unused (-1). */ void freeSpriteSet(void *spriteSet) {
@@ -75,6 +75,6 @@ extern u8 sGameMode;
     M2C_FIELD(spriteSet, s32 *, 0x60) = -1;
     M2C_FIELD(spriteSet, s32 *, 0x64) = -1;
     M2C_FIELD(spriteSet, s32 *, 0x68) = -1;
-    func_802BCE4C(spriteSet, 0);
+    setEmitterActive(spriteSet, 0);
     M2C_FIELD(spriteSet, s32 *, 0x78) = 0;
 }

@@ -1,5 +1,5 @@
 s32 debugPrintf();
-s32 func_802A4D64();
+s32 allocLargeObj();
 extern char D_80324A00[];
 extern char D_80324A20[];
 s32 func_802A1CA0(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
@@ -64,7 +64,7 @@ s32 func_802A1CA0(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
   {
     temp_a0 = arg0 + (var_t0 * 4);
     sp24 = temp_a0;
-    func_802A4D64(temp_a0);
+    allocLargeObj(temp_a0);
     temp_t6 = *temp_a0;
     var_t2 = temp_t6;
     if (temp_t6 == 0)

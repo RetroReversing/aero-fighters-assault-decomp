@@ -1,5 +1,5 @@
 void *SystemHeap_Malloc(s32);
-s32 SystemHeap_RunBlockFunc8(void *, s32, s32, void *);
+s32 systemHeapForEachBlock(void *, s32, s32, void *);
 s32 initHudBase(void *);
 extern s32 func_8028A440;
 
@@ -31,7 +31,7 @@ void *func_8031FA08(void *arg0)
         lit_0p5 = 0.5f;
         lit_0p25 = 0.25f;
         sp20 = var_s0 + 0xEC;
-        SystemHeap_RunBlockFunc8(sp20, 4, 0xC, &func_8028A440);
+        systemHeapForEachBlock(sp20, 4, 0xC, &func_8028A440);
         *(s16 *) (var_s0 + 0x0) = 1; do { do { do { do { temp_v1_2 = *(void **) (var_s0 + 0xB0); temp_v1=(void *)temp_v1_2; } while (0); } while (0); } while (0); } while (0); *(s16 *) (var_s0 + 0xB4) = 4;
         *(s16 *) (var_s0 + 0xD6) = 8;
         *(s16 *) (var_s0 + 0xA6) = 0xE;

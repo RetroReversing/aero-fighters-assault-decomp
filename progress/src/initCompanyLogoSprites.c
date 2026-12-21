@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 s32 uvSprtGetId();                                /* extern */
-M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK applySpriteProps(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK D_803238A4;
 extern M2C_UNK sSpriteIdExprA;
 extern M2C_UNK sLogoFileA;
@@ -37,11 +37,11 @@ extern M2C_UNK sLogoFileB;
     if (spriteA == -1) {
         debugPrintf(&D_803238A4, &sSpriteIdExprA, &sLogoFileA, 0xEE);
     }
-    func_802344F4(M2C_FIELD(logo, s32 *, 0x7C), 9, 0x11, 2, 0x14, 0x86, 7, 0, 0, 0, 0, 0);
+    applySpriteProps(M2C_FIELD(logo, s32 *, 0x7C), 9, 0x11, 2, 0x14, 0x86, 7, 0, 0, 0, 0, 0);
     spriteB = uvSprtGetId();
     M2C_FIELD(logo, s32 *, 0x80) = spriteB;
     if (spriteB == -1) {
         debugPrintf(&D_803238E8, &sSpriteIdExprB, &sLogoFileB, 0xF8);
     }
-    func_802344F4(M2C_FIELD(logo, s32 *, 0x80), 9, 0x12, 2, 0x14, 0xD2, 7, 0, 0, 0, 0, 0);
+    applySpriteProps(M2C_FIELD(logo, s32 *, 0x80), 9, 0x12, 2, 0x14, 0xD2, 7, 0, 0, 0, 0, 0);
 }

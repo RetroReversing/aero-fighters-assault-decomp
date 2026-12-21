@@ -16,18 +16,18 @@ M2C_UNK initVehicleParts(void *, s32);                 /* extern */
 void *func_802A1CA0(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326164;
 
-void *vehicleAllocSlot(s32 arg0, s32 arg1) {
-    void *temp_v0;
-    void *var_a0;
-    void *sp24;
+/* Allocates a weapon slot for the vehicle from its table at 0x6800, initialises its parts, marks it active (field 0x1890) and returns it, or NULL if none is free. */ void *vehicleAllocSlot(s32 vehicle, s32 partKind) {
+    void *slot;
+    void *result;
+    void *slotCopy;
 
-    temp_v0 = func_802A1CA0(arg0 + 0x6800, arg0 + 0x680C, 3, arg0 + 0x680D, &D_80326164);
-    var_a0 = temp_v0;
-    if (temp_v0 != NULL) {
-        sp24 = temp_v0;
-        initVehicleParts(var_a0, arg1);
-        var_a0 = sp24;
-        M2C_FIELD(var_a0, s16 *, 0x1890) = 1;
+    slot = func_802A1CA0(vehicle + 0x6800, vehicle + 0x680C, 3, vehicle + 0x680D, &D_80326164);
+    result = slot;
+    if (slot != NULL) {
+        slotCopy = slot;
+        initVehicleParts(result, partKind);
+        result = slotCopy;
+        M2C_FIELD(result, s16 *, 0x1890) = 1;
     }
-    return var_a0;
+    return result;
 }

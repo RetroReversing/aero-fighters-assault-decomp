@@ -1,5 +1,5 @@
-void * func_802AAD80(s32);
-void func_80312410(void *);
+void * spawnDustFx(s32);
+void initEnemyAuxObjects(void *);
 void setObjectPosition(void *, s32, s32, s32);
 void setObjectAngle(void *, s32);
 void *getAuxSlot(s32, s32);
@@ -73,7 +73,7 @@ extern f32 D_80347124;
     case 2:
     case 3:
     case 4:
-        func_80312410(enemy);
+        initEnemyAuxObjects(enemy);
         break;
     case 6:
         initEnemyFormation(enemy, entry);
@@ -85,7 +85,7 @@ extern f32 D_80347124;
         break;
     }
     if ((*(s32 *)((s8 *)enemy + 0x3F8) == 7) || (*(s32 *)((s8 *)enemy + 0x3F8) == 2) || (*(s32 *)((s8 *)enemy + 0x3F8) == 4)) {
-        func_802AAD80(*(s32 *)((s8 *)enemy + 0x14));
+        spawnDustFx(*(s32 *)((s8 *)enemy + 0x14));
     }
     setFireBaseChanceMode1();
     return 1;

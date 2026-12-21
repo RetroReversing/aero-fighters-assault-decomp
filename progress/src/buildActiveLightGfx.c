@@ -1,9 +1,9 @@
 s32 uvSysPropsCheckCapacity(s32, s32 *, s32 *);
-extern u16 gActiveBufferIdx;
-extern s32 gRecordPool32;
+extern u16 gActiveDrawBuf;
+extern s32 gLightPool;
 extern u8 (*gLightGfxBuffer0[])[0x10];
 extern s32 gLightGfxCount;
-extern u16 gRecordPoolCapacity;
+extern u16 gLightPoolCapacity;
 extern s32 gLightGfxCapacity;
 typedef struct {
   unsigned char field_0;
@@ -20,10 +20,10 @@ typedef struct {
   s32 i;
   u8 *gfx;
   __repair_record_temp_s1 *rec;
-  for (i = 0; i < (s32)gRecordPoolCapacity; i++) {
-    rec = (__repair_record_temp_s1 *)((i << 5) + gRecordPool32);
+  for (i = 0; i < (s32)gLightPoolCapacity; i++) {
+    rec = (__repair_record_temp_s1 *)((i << 5) + gLightPool);
     if (rec->field_0 != 0) {
-      gfx = gLightGfxBuffer0[gActiveBufferIdx][gLightGfxCount++];
+      gfx = gLightGfxBuffer0[gActiveDrawBuf][gLightGfxCount++];
       if (uvSysPropsCheckCapacity(gLightGfxCount, (s32 *)"LIGHT_NLGFXS", &gLightGfxCapacity) != 0) {
         gLightGfxCount--;
       }

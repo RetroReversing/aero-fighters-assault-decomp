@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8022ADA8(f32, f32); /* matched callee */
+f32 vec2Dist(f32, f32); /* matched callee */
 f32 approxAtan2(f32, f32);                        /* extern */
 f32 angleDelta(f32, f32);                        /* extern */
 f32 approxLength3(f32, f32, f32, void *);           /* extern */
@@ -69,7 +69,7 @@ void func_802E256C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
               var_fv1 = D_80343D84;
           }
           sp7C = var_fv1;
-          unset_f0 = func_8022ADA8(M2C_FIELD(arg0, f32 *, 0x8D8) - sp84[1], M2C_FIELD(arg0, f32 *, 0x8DC) - sp84[0]);
+          unset_f0 = vec2Dist(M2C_FIELD(arg0, f32 *, 0x8D8) - sp84[1], M2C_FIELD(arg0, f32 *, 0x8DC) - sp84[0]);
           var_fv1_2 = unset_f0;
           if (unset_f0 <= 0.0f) {
               var_fv1_2 = D_80343D88;

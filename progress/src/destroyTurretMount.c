@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK uvDobjFreeId(s32);                         /* extern */
-M2C_UNK func_802C4950(void *, M2C_UNK);             /* extern */
+M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
-M2C_UNK func_802D6644(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8031426C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8031731C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8031DCE0(void *, M2C_UNK);             /* extern */
-extern M2C_UNK D_80341930;
+M2C_UNK releaseTurretPartObj(void *, M2C_UNK);             /* extern */
+M2C_UNK destroySubObjectAndFree(void *, M2C_UNK);             /* extern */
+M2C_UNK teardownObjBase(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyOwnedSubObjAndFree(void *, M2C_UNK);             /* extern */
+extern M2C_UNK gObjectVtable;
 
 /* Tears down a turret mount: unregisters its display objects (0xFFFF means none), clears its sub-objects, and frees the struct if freeFlags bit 0 is set. */ void destroyTurretMount(u8 *self, s32 freeFlags) {
     s32 dobjId;
@@ -32,7 +32,7 @@ extern M2C_UNK D_80341930;
     void *subObj;
 
     if (self != NULL) {
-        M2C_FIELD(self, M2C_UNK **, 0x1A0) = &D_80341930;
+        M2C_FIELD(self, M2C_UNK **, 0x1A0) = &gObjectVtable;
         uvDobjFreeId(M2C_FIELD(self, s32 *, 4));
         dobjId = M2C_FIELD(self, s32 *, 0xE10);
         if (dobjId != 0xFFFF) {
@@ -64,16 +64,16 @@ extern M2C_UNK D_80341930;
         }
         subObj = M2C_FIELD(self, M2C_UNK **, 0xED8);
         M2C_FIELD(subObj, M2C_UNK (**)(void *, f32), 0x54)(M2C_FIELD(subObj, s16 *, 0x50) + self + 0xE28, 0.0f);
-        func_8031DCE0(self + 0xE28, 2);
-        func_802C4950(self + 0xC74, 2);
-        func_802C4950(self + 0xAE0, 2);
-        func_802C4950(self + 0x94C, 2);
-        func_802C4950(self + 0x7B8, 2);
-        func_802C4950(self + 0x624, 2);
-        func_802C4950(self + 0x490, 2);
-        func_8031426C(self + 0x2F0, 2);
-        func_802D6644(self + 0x1A4, 2);
-        func_8031731C(self, 0);
+        destroyOwnedSubObjAndFree(self + 0xE28, 2);
+        destroySubObject(self + 0xC74, 2);
+        destroySubObject(self + 0xAE0, 2);
+        destroySubObject(self + 0x94C, 2);
+        destroySubObject(self + 0x7B8, 2);
+        destroySubObject(self + 0x624, 2);
+        destroySubObject(self + 0x490, 2);
+        destroySubObjectAndFree(self + 0x2F0, 2);
+        releaseTurretPartObj(self + 0x1A4, 2);
+        teardownObjBase(self, 0);
         if (freeFlags & 1) {
             SystemHeap_Free(self);
         }

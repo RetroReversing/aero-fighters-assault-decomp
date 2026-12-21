@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 uvDobjFreeId(s32);                         /* extern */
-s32 func_80318BFC(u8 *arg0, u8);                          /* extern */
+s32 setDobjHandleActiveFlag(u8 *arg0, u8);                          /* extern */
 
 void func_802E756C(u8 *arg0, u8 arg1) {
     s32 temp_a0;
@@ -24,7 +24,7 @@ void func_802E756C(u8 *arg0, u8 arg1) {
     void *temp_v1;
     void *temp_v1_2;
 
-    func_80318BFC(arg0, arg1);
+    setDobjHandleActiveFlag(arg0, arg1);
     if (arg1 == 0) {
         temp_a0 = (*(s32 *)((s8 *)arg0 + 4));
         if (temp_a0 != 0xFFFF) {

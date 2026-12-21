@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
-s32 uvDobjAllocId();                                /* extern */
+s32 allocEntityId();                                /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_80324100;
 extern M2C_UNK D_80324114;
@@ -33,28 +33,28 @@ extern M2C_UNK D_803241F4;
 void initStageDobjs(s32 *ids) {
     s32 id;
 
-    id = uvDobjAllocId();
+    id = allocEntityId();
     ids[0] = id;
     if (id == 0xFFFF) {
         debugPrintf(&D_80324100, &D_80324114, &D_80324134, 0x3C);
     }
     uvDobjSetModel(ids[0], 0x8A);
     uvDobjSetFlags(ids[0], 2);
-    id = uvDobjAllocId();
+    id = allocEntityId();
     ids[1] = id;
     if (id == 0xFFFF) {
         debugPrintf(&D_80324140, &D_80324154, &D_80324174, 0x43);
     }
     uvDobjSetModel(ids[1], 0x8A);
     uvDobjSetFlags(ids[1], 2);
-    id = uvDobjAllocId();
+    id = allocEntityId();
     ids[2] = id;
     if (id == 0xFFFF) {
         debugPrintf(&D_80324180, &D_80324194, &D_803241B4, 0x4A);
     }
     uvDobjSetModel(ids[2], 0x8A);
     uvDobjSetFlags(ids[2], 2);
-    id = uvDobjAllocId();
+    id = allocEntityId();
     ids[3] = id;
     if (id == 0xFFFF) {
         debugPrintf(&D_803241C0, &D_803241D4, &D_803241F4, 0x51);

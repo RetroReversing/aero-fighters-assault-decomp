@@ -13,29 +13,29 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 debugPrintf();
-s32 func_802CF698();
-void *func_80318350();
-extern char D_8032B798[];
-extern char D_8032B7AC[];
+s32 calcAngularDistance();
+void *getVehicleObj();
+extern char sNullPtrAtMsg[];
+extern char sVehicleCalcTargetAngleName[];
 
-void actorDistanceToObject(void *arg0, s32 arg1) {
-    s32 sp68[16];
-    s32 sp28[16];
-    void *temp_v0;
-    u8 *temp_v0_2;
-    void *temp_v1;
-    u8 *var_v1;
+/* Gets the actor's and the vehicle's positions through their vtables, then computes the angular distance between them. Prints an error if the actor has no owner. */ void actorDistanceToObject(void *actor, s32 vehicleIdx) {
+    s32 actorPos[16];
+    s32 vehiclePos[16];
+    void *ownerVt;
+    u8 *vehicle;
+    void *vehicleVt;
+    u8 *owner;
 
-    var_v1 = M2C_FIELD(arg0, s32 **, 0xC);
-    if (var_v1 == NULL) {
-        debugPrintf(D_8032B798, D_8032B7AC, arg0);
+    owner = M2C_FIELD(actor, s32 **, 0xC);
+    if (owner == NULL) {
+        debugPrintf(sNullPtrAtMsg, sVehicleCalcTargetAngleName, actor);
         *(s32 *)NULL = 0x29A;
-        var_v1 = M2C_FIELD(arg0, s32 **, 0xC);
+        owner = M2C_FIELD(actor, s32 **, 0xC);
     }
-    temp_v0 = M2C_FIELD(var_v1, s32 **, 0xD8);
-    M2C_FIELD(temp_v0, s32 (**)(void *, s32 *, void *), 0x14)(M2C_FIELD(temp_v0, s16 *, 0x10) + var_v1, sp68, arg0);
-    temp_v0_2 = func_80318350(arg1);
-    temp_v1 = M2C_FIELD(temp_v0_2, s32 **, 0xD8);
-    M2C_FIELD(temp_v1, s32 (**)(void *, s32 *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0_2, sp28);
-    func_802CF698(sp68, sp28);
+    ownerVt = M2C_FIELD(owner, s32 **, 0xD8);
+    M2C_FIELD(ownerVt, s32 (**)(void *, s32 *, void *), 0x14)(M2C_FIELD(ownerVt, s16 *, 0x10) + owner, actorPos, actor);
+    vehicle = getVehicleObj(vehicleIdx);
+    vehicleVt = M2C_FIELD(vehicle, s32 **, 0xD8);
+    M2C_FIELD(vehicleVt, s32 (**)(void *, s32 *), 0x14)(M2C_FIELD(vehicleVt, s16 *, 0x10) + vehicle, vehiclePos);
+    calcAngularDistance(actorPos, vehiclePos);
 }

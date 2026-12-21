@@ -5,12 +5,12 @@ extern "C" {
 void uvDobjSetModel(s32, s32);
 s32 getEntityPartMatrix(s32, s32, s32 *);
 s32 uvDobjSetFlags(s32, s32);
-s32 uvDobjAllocId(void);
+s32 allocEntityId(void);
 s32 mtxTranslateBy(s32 *, s32, s32, s32);
 void *getAuxSlot(void *, s32);
 void *getObjectSlot(void *, s32);
 s32 setSubObjectLink(void *);
-s32 func_802BCEAC(void *, s32);
+s32 setObjFlags(void *, s32);
 s32 mtxRotateAxis(s32 *, f32, s32);
 s32 func_80313D8C(void *, s32);
 s32 math_mtx4Identity(s32 *);
@@ -25,7 +25,7 @@ extern f32 sDegToRad;
   u8 *unitSlot;
 
   leadObj = getAuxSlot((*(s32 **)((s8 *)enemyGroup + 0x14)), 1);
-  func_802BCEAC(leadObj, -1);
+  setObjFlags(leadObj, -1);
   (*(s32 *)((s8 *)leadObj + 0x78)) = (s32) ((*(s32 *)((s8 *)leadObj + 0x78)) & 0xFFFF7FE7);
   setSubObjectLink(leadObj);
   sUnitListCount = 0;
@@ -44,7 +44,7 @@ extern f32 sDegToRad;
   unitSlot = enemyGroup;
   do
   {
-    (*(s32 *)((s8 *)(*(s32 **)((s8 *)unitSlot + 0x550)) + 0x1C)) = uvDobjAllocId();
+    (*(s32 *)((s8 *)(*(s32 **)((s8 *)unitSlot + 0x550)) + 0x1C)) = allocEntityId();
     if ((*(u8 *)((s8 *)((*(s32 **)((s8 *)unitSlot + 0x550))) + 0x18)) == 0)
     {
       uvDobjSetModel((*(s32 *)((s8 *)((*(s32 **)((s8 *)unitSlot + 0x550))) + 0x1C)), 0xBF);

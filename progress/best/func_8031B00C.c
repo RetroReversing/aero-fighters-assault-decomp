@@ -26,12 +26,12 @@ void uvGfxStateClearFlags(s32); /* matched callee */
 void math_mtx4Mult(void *, void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void scaleMatrix(void *, f32, f32, f32); /* matched callee */
-f32 func_80320150(void *); /* matched callee */
-void func_80320264(void *, void *, void *); /* matched callee */
+f32 normalizeVec3(void *); /* matched callee */
+void transformVec3ByMtx(void *, void *, void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_80221F44(f32, f32, f32, f32);          /* extern */
-M2C_UNK func_80222F30(f32 *, M2C_UNK);              /* extern */
+M2C_UNK gfxAddMatrixCmd(f32 *, M2C_UNK);              /* extern */
 M2C_UNK gfxMatrixHandleCreate(void *);                      /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK gfxSetRenderMode(f32, f32, s32);               /* extern */
@@ -46,7 +46,7 @@ extern f32 D_8034778C;
 extern f32 D_80347790;
 extern f32 D_80347794;
 extern f32 D_80347798;
-extern u8 D_80348BC0;
+extern u8 gFxPaused;
 extern M2C_UNK D_803493C8;
 extern M2C_UNK D_803493F0;
 extern M2C_UNK D_80349418;
@@ -195,8 +195,8 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
             sp264[0] = 0.0f;
             sp264[1] = 0.0f;
             sp264[2] = 1.0f;
-            func_80320264(sp264, sp264, &sp190);
-            func_80320150(sp264);
+            transformVec3ByMtx(sp264, sp264, &sp190);
+            normalizeVec3(sp264);
             sp240[2] = 0.0f;
             temp_fv1_2 = (f32) M2C_FIELD(arg0, s16 *, 0x70);
             sp240[1] = 0.0f;
@@ -204,8 +204,8 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
             sp264[0] *= temp_fv1_2;
             sp264[1] *= temp_fv1_2;
             sp264[2] *= temp_fv1_2;
-            func_80320264(sp240, sp240, &sp190);
-            func_80320150(sp240);
+            transformVec3ByMtx(sp240, sp240, &sp190);
+            normalizeVec3(sp240);
             temp_fv1_3 = (f32) M2C_FIELD(arg0, s16 *, 0x70);
             sp240[0] *= temp_fv1_3;
             sp240[1] *= temp_fv1_3;
@@ -216,8 +216,8 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
             mtxTranslateBy(&sp108, M2C_FIELD(arg0, f32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54), M2C_FIELD(arg0, f32 *, 0x58));
             scaleMatrix(&sp108, M2C_FIELD(arg0, f32 *, 0x44) * temp_fs0, M2C_FIELD(arg0, f32 *, 0x48) * temp_fs0, M2C_FIELD(arg0, f32 *, 0x4C) * temp_fs0);
             gfxMatrixHandleCreate(temp_s2);
-            func_80222F30(&sp108, 0);
-            if (D_80348BC0 == 0) {
+            gfxAddMatrixCmd(&sp108, 0);
+            if (gFxPaused == 0) {
                 temp_v0 = M2C_FIELD(arg0, s16 *, 0xA4);
                 if (temp_v0 == 0) {
                     M2C_FIELD(arg0, f32 *, 0xA8) = 0.0f;
@@ -406,7 +406,7 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
                             sp234[0] = temp_ft0_3 - M2C_FIELD(temp_v0_14, f32 *, 0);
                             sp234[1] = temp_ft1_2 - M2C_FIELD(temp_v0_14, f32 *, 4);
                             sp234[2] = temp_ft2_2 - M2C_FIELD(temp_v0_14, f32 *, 8);
-                            func_80320150(sp234);
+                            normalizeVec3(sp234);
                             temp_fv1_6 = var_fs0 * (f32) M2C_FIELD(arg0, s16 *, 0x70);
                             sp264[0] = sp234[0] * temp_fv1_6;
                             sp264[1] = sp234[1] * temp_fv1_6;
@@ -420,7 +420,7 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
                                 spA8[2] = 1.0f;
                                 func_803201F0(sp240, sp234, spA8);
                             }
-                            func_80320150(sp240);
+                            normalizeVec3(sp240);
                             temp_fv1_7 = (f32) M2C_FIELD(arg0, s16 *, 0x70);
                             sp240[0] *= temp_fv1_7;
                             sp240[1] *= temp_fv1_7;

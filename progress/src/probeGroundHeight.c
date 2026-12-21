@@ -2,19 +2,19 @@
 extern "C" {
 #endif
 s32 func_802141C8(s32, f32, f32, f32, f32, f32, f32, s32 *, f32 **, s32 *);
-f32 probeGroundHeight(s32 arg0, f32 arg1, f32 arg2) {
-    s32 sp44;
-    f32 *sp40;
-    s32 sp3C;
-    s32 ret;
-    f32 var_fv1;
+/* Probes a vertical line at (x, z) from height 200 through terrain and returns the ground height (200 minus the hit depth fraction, plus 3.5), or 0 when nothing is hit. */ f32 probeGroundHeight(s32 arg0, f32 x, f32 z) {
+    s32 hitId;
+    f32 *hitFracPtr;
+    s32 hitData;
+    s32 hit;
+    f32 height;
 
-    var_fv1 = 0.0f;
-    ret = func_802141C8(4, arg1, arg2, 200.0f, arg1, arg2, 10.0f, &sp44, &sp40, &sp3C);
-    if (ret) {
-        var_fv1 = 200.0f - 200.0f * *sp40 + 3.5f;
+    height = 0.0f;
+    hit = func_802141C8(4, x, z, 200.0f, x, z, 10.0f, &hitId, &hitFracPtr, &hitData);
+    if (hit) {
+        height = 200.0f - 200.0f * *hitFracPtr + 3.5f;
     }
-    return var_fv1;
+    return height;
 }
 #ifdef __cplusplus
 }

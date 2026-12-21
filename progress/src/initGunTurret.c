@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 uvDobjAllocId(void); /* matched callee */
+s32 allocEntityId(void); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
@@ -34,7 +34,7 @@ typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
     f32 mtx[16];
     void *mount;
 
-    M2C_FIELD(obj, s32 *, 4) = uvDobjAllocId();
+    M2C_FIELD(obj, s32 *, 4) = allocEntityId();
     uvDobjSetModel(M2C_FIELD(obj, s32 *, 4), 0x107);
     uvDobjSetFlags(M2C_FIELD(obj, s32 *, 4), 3);
     M2C_FIELD(obj, M2C_UNK **, 0xC) = (void *)(obj + 0x1A4);

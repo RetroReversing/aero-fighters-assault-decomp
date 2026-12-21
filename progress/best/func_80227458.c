@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022BE54(s32); /* matched callee */
+void allocAligned8(s32); /* matched callee */
 s32 __ull_rshift(s32, u32);       /* extern */
 void readStreamBytes(void *, s32 *, s32);          /* extern */
 s32 copyStreamData();    /* extern */
@@ -150,7 +150,7 @@ void *func_80227458(s32 arg0) {
     sp3C = temp_hi;
     sp74 = var_t0;
     sp44 = (s32) sp90;
-    func_8022BE54((*(s16 *)((s8 *)temp_v0 + 0xE)) * 0x10);
+    allocAligned8((*(s16 *)((s8 *)temp_v0 + 0xE)) * 0x10);
     (*(s32 *)((s8 *)temp_v0 + 0x14)) = (s32) unset_v0;
     var_a1 = (*(s32 **)((s8 *)temp_v0 + 0x10));
     if (var_t5 > 0) {

@@ -1,5 +1,5 @@
-u16 func_802331E0(s32);
-s32 func_80208650(s32, s32);
+u16 getChanIdByIndex(s32);
+s32 addrInRangeList(s32, s32);
 
 typedef struct {
     s32 field_0;
@@ -28,7 +28,7 @@ typedef struct {
             if (entryId == 0xFFF) {
                 continue;
             }
-            value = func_802331E0(entryId);
+            value = getChanIdByIndex(entryId);
             if ((cmpMode & 1) && (value != cmpValue)) {
                 continue;
             }
@@ -50,7 +50,7 @@ typedef struct {
                 continue;
             }
         }
-        if (func_80208650(target, entry->field_C) != 0) {
+        if (addrInRangeList(target, entry->field_C) != 0) {
             return 1;
         }
     }

@@ -2,9 +2,9 @@ s32 osVirtualToPhysical(s32);
 s32 alAudioFrame(s32, s32 *, s32, s16);
 void fault_assert(s32, s32, s32);
 s32 func_8022CA28(s32);
-s32 func_80237720(void);
+s32 aiReadStatus(void);
 void audioServiceFrame(void);
-void func_80237670(s32, s32);
+void aiSetNextBuffer(s32, s32);
 void rspLogEvent(s32, s32, s32 *, s32);
 void osSendMesg(s32, void *, s32);
 extern s32 gAudioRspUcodeText;
@@ -27,9 +27,9 @@ s32 func_80204E0C(u8 *arg0, void *arg1) {
     audioServiceFrame();
     sp3C = osVirtualToPhysical(*(s32 *)arg0);
     if (arg1 != NULL) {
-        func_80237670(*(s32 *)arg1, *(s16 *)((u8 *)arg1 + 4) * 4);
+        aiSetNextBuffer(*(s32 *)arg1, *(s16 *)((u8 *)arg1 + 4) * 4);
     }
-    *(s16 *)(arg0 + 4) = (s16)(((gAudioSamplesPerFrame - ((u32)func_80237720() >> 2)) + 0x74) & 0xFFF0);
+    *(s16 *)(arg0 + 4) = (s16)(((gAudioSamplesPerFrame - ((u32)aiReadStatus() >> 2)) + 0x74) & 0xFFF0);
     if (*(s16 *)(arg0 + 4) < gAudioMinSamplesPerFrame) {
         *(s16 *)(arg0 + 4) = (s16)gAudioMinSamplesPerFrame;
     }

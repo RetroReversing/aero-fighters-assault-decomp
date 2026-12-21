@@ -15,7 +15,7 @@ void *getAuxSlot(s32, M2C_UNK);
 s32 func_802AEE80(s32);
 M2C_UNK setSubObjectLink(void *);
 M2C_UNK playMusicTrack(s32, M2C_UNK, M2C_UNK32);
-M2C_UNK func_80308F78(s32, M2C_UNK, f32);
+M2C_UNK initPartObj(s32, M2C_UNK, f32);
 M2C_UNK setFireBaseChanceMode1();
 M2C_UNK setFireBaseChanceMode2();
 M2C_UNK spawnVehicleAltPartSet(void *);
@@ -66,6 +66,6 @@ s32 func_803106A8(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setSubObjectLink(temp_v0_2);
     setFireBaseChanceMode2();
     setFireBaseChanceMode1();
-    do { do { func_80308F78(func_802AEE80(M2C_FIELD(arg0, s32 *, 0x14)), 0x4096CBE8, 0.0f); } while (0); } while (0);
+    do { do { initPartObj(func_802AEE80(M2C_FIELD(arg0, s32 *, 0x14)), 0x4096CBE8, 0.0f); } while (0); } while (0);
     return 1;
 }

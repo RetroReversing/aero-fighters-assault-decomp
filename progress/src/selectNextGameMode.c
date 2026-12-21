@@ -1,6 +1,6 @@
 extern u8 D_8032AA04;
 extern u8 sGameMode;
-extern s32 D_80348B50;
+extern s32 menuCursorFlags;
 
 /* Chooses the next game mode from the current one, using progress and unlock flags, and stores it in sGameMode. */
 void selectNextGameMode(void *gameState) {
@@ -70,7 +70,7 @@ void selectNextGameMode(void *gameState) {
     case 5:
     {
         s32 var_v0;
-        if ((*(u16 *)((s8 *)&D_80348B50 + 0x52) & 0x80) && (*(u16 *)((s8 *)&D_80348B50 + 0x52) & 0x100))
+        if ((*(u16 *)((s8 *)&menuCursorFlags + 0x52) & 0x80) && (*(u16 *)((s8 *)&menuCursorFlags + 0x52) & 0x100))
         {
             var_v0 = 0x19;
             nextMode = var_v0;
@@ -89,10 +89,10 @@ void selectNextGameMode(void *gameState) {
         nextMode = 0x16;
         break;
     case 7:
-        nextMode = (*(u16 *)((s8 *)&D_80348B50 + 0x52) & 0x200) ? 0x1A : 0x22;
+        nextMode = (*(u16 *)((s8 *)&menuCursorFlags + 0x52) & 0x200) ? 0x1A : 0x22;
         break;
     case 11:
-        *(u8 *)((s8 *)&D_80348B50 + 0x5C) |= 0x20;
+        *(u8 *)((s8 *)&menuCursorFlags + 0x5C) |= 0x20;
         do { nextMode = 0xF; } while (0);
         break;
     case 34:

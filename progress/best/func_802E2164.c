@@ -1,8 +1,8 @@
 f32 randomFloat();
 f32 angleDelta(f32, f32);
 f32 func_802D25D8(s32);
-f32 func_80317E40(void *, s32);
-f32 func_8031801C(void *, s32);
+f32 getTargetBearing(void *, s32);
+f32 getVehicleElevation(void *, s32);
 f32 objDistanceToTarget(void *, s32);
 extern f32 gFireBaseChanceMode2;
 extern f32 gFireBaseChanceMode1;
@@ -36,7 +36,7 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
   f32 temp_fv1;
   sp3C = objDistanceToTarget(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
   temp_v0 = *((s32 *) (((char *) arg0) + 0x14));
-  temp_fa1 = func_80317E40(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
+  temp_fa1 = getTargetBearing(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
   if ((*((s32 *) (((char *) arg0) + 0x14))) == 2)
   {
     *((f32 *) (((char *) arg0) + 0x38)) = (f32) ((gFireBaseChanceMode2 * 0.5f) + (((f32) ((__repair_field_30 *) arg0)->value) * 0.25f));
@@ -82,7 +82,7 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
     if (var_v1)
     {
       *((s32 *) (((char *) arg0) + 0x40)) = 1;
-      temp_fa1_2 = -func_8031801C(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
+      temp_fa1_2 = -getVehicleElevation(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
       *((f32 *) (((char *) arg0) + 0x114)) = angleDelta(*((f32 *) (((char *) arg0) + 0xB4)), temp_fa1_2);
       sp20 = temp_fa1_2;
       *((f32 *) (((char *) arg0) + 0xA0)) = temp_fa1_2;

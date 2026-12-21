@@ -1,10 +1,10 @@
 s32 func_80213020(f32, f32, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-s32 func_802164C8(f32, f32, f32, f32, s32, s32, s32, s32);
-s32 func_80218C74();
+s32 spheresOverlap(f32, f32, f32, f32, s32, s32, s32, s32);
+s32 rotateVec2ByQuarterTurns();
 s32 func_80218D34(f32, f32, f32, s32, s32, s32, s32);
 s32 debugPrintf();
 s32 uvSysPropsCheckCapacity();
-extern void *gChanState;
+extern void *chanState;
 extern char sUvTerraGetSphNotDefinedMsg[];
 extern u32 gHitCount;
 extern s32 gHitIdArray;
@@ -68,7 +68,7 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
   void *temp_t0;
   void *temp_v0_2;
   void *temp_v1_3;
-  temp_t1 = *((s32 *) ((*((s32 *) (((char *) gChanState) + 4))) + (arg0 * 4)));
+  temp_t1 = *((s32 *) ((*((s32 *) (((char *) chanState) + 4))) + (arg0 * 4)));
   spE8 = temp_t1;
   if (temp_t1 == NULL)
   {
@@ -168,7 +168,7 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
                 spE4 = temp_v1_3;
                 do
                 {
-                  func_80218C74((s16) temp_v0, &sp104, &sp100);
+                  rotateVec2ByQuarterTurns((s16) temp_v0, &sp104, &sp100);
                 }
                 while (0);
               }
@@ -187,7 +187,7 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
                   if ((*((u16 *) (((char *) temp_s4) + 0x16))) & spB0)
                   {
                     temp_t4_2 = var_v0_2;
-                    if (func_802164C8(sp104, sp100, spFC, arg4, *((f32 *) (((char *) temp_s4) + 0x1C)), *((f32 *) (((char *) temp_s4) + 0x20)), *((f32 *) (((char *) temp_s4) + 0x24)), *((f32 *) (((char *) temp_s4) + 0x28))) == 0)
+                    if (spheresOverlap(sp104, sp100, spFC, arg4, *((f32 *) (((char *) temp_s4) + 0x1C)), *((f32 *) (((char *) temp_s4) + 0x20)), *((f32 *) (((char *) temp_s4) + 0x24)), *((f32 *) (((char *) temp_s4) + 0x28))) == 0)
                     {
                     }
                     else
@@ -213,7 +213,7 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
                               if (temp_v0_3 != 0)
                               {
                                 temp_a1_2 = (gHitCount * 0xC) + gHitPosArray;
-                                func_80218C74((s16) (((s32) temp_v0_3) * (-1)), temp_a1_2, ((s8 *) temp_a1_2) + 4);
+                                rotateVec2ByQuarterTurns((s16) (((s32) temp_v0_3) * (-1)), temp_a1_2, ((s8 *) temp_a1_2) + 4);
                               }
                               temp_v0_4 = gHitScoreArray + (gHitCount * 4);
                               *temp_v0_4 /= (-arg4) * (*((f32 *) (((char *) temp_s5) + 0x2C)));

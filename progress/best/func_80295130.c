@@ -1,18 +1,18 @@
-void copy_matrix(void *, void *);
-void func_8022A590(void *, void *, void *);
-void func_8022AA40(void);
+void mtxCopy(void *, void *);
+void mtxRotateVec3(void *, void *, void *);
+void f32Sqrt(void);
 void func_80234D04(void *, void *, f32);
 void func_80287DC8(s8 *);
 void setObjScale(void *, f32);
 void func_802957F8(void *, f32);
-void func_80295804(void *, f32);
-s32 func_802AA268(u8 *, s32, s32, f32);
+void scaleChildObjIfKind1(void *, f32);
+s32 spawnEffectObj(u8 *, s32, s32, f32);
 void updateEmitterMtx(s32, void *, s32);
 s32 getEntityPartMatrix(s32, s32, void *);
 s32 mtxTranslateBy(void *, s32, f32, s32);
 f32 randomUnitFloat();
-s32 func_8029583C(void *, s32, s32);
-void *func_802AA674(u8 *, void *, f32, s32, f32, f32, s32, s32, s32);
+s32 setObjEffectKind(void *, s32, s32);
+void *spawnEffectDobj(u8 *, void *, f32, s32, f32, f32, s32, s32, s32);
 f32 getStageMaxValue(u8 *, f32, f32);
 s32 checkObjectContact(u8 *, void *, s32, s32, f32, s32, s32);
 s32 mtxRotateAxis(void *, f32, s32);
@@ -47,7 +47,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
         *(f32 *)(arg0 + 0x84) = temp_fv0 - (50.0f * arg2);
     }
     sp40 = temp_a1;
-    copy_matrix(sp90, temp_a1);
+    mtxCopy(sp90, temp_a1);
     mtxTranslateBy(sp40, 0, *(f32 *)(arg0 + 0x84) * arg2, 0);
     updateEmitterMtx((s32) (sGameState + 0x8F4), arg0 + 0x64, (s32) sp40);
     temp_v0 = *(s16 *)(arg0 + 0x80);
@@ -67,12 +67,12 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
               switch (temp_v0_4) {
                 case 0xD:
                   func_80287DC8(*(s8 **)(arg0 + 0xF0));
-                  func_8022AA40();
+                  f32Sqrt();
                   setObjScale(*(s8 **)(arg0 + 0xF0), *(f32 *)(arg0 + 0xC8) * arg2);
                   break;
                 case 0x16:
                   func_80287DC8(*(s8 **)(arg0 + 0xF0));
-                  func_8022AA40();
+                  f32Sqrt();
                   setObjScale(*(s8 **)(arg0 + 0xF0), *(f32 *)(arg0 + 0xC8) * arg2);
                   spD0 = checkObjectContact(sGameState, sp40, 0x42000000, *(s32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);
                   break;
@@ -85,16 +85,16 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                   spD7 = 0;
                   temp_v0_2 = *(s32 *)(arg0 + 0x60);
                   if (temp_v0_2 == 0xE) {
-                      temp_v0_3 = func_802AA674(sGameState, sp40, *(f32 *)(arg0 + 0x84), 0x40C00000, 50.0f, 3.0f, *(s32 *)(arg0 + 0x4C), 0x16, 1);
+                      temp_v0_3 = spawnEffectDobj(sGameState, sp40, *(f32 *)(arg0 + 0x84), 0x40C00000, 50.0f, 3.0f, *(s32 *)(arg0 + 0x4C), 0x16, 1);
                       if (temp_v0_3 != NULL) {
                           sp58 = temp_v0_3;
-                          func_8029583C(temp_v0_3, 0, 1);
-                          func_80295804(sp58, 23.0f);
+                          setObjEffectKind(temp_v0_3, 0, 1);
+                          scaleChildObjIfKind1(sp58, 23.0f);
                           func_802957F8(sp58, 15.0f);
                       }
                   }
               }
-              copy_matrix(sp40, sp90);
+              mtxCopy(sp40, sp90);
               sp60 = *(f32 *)(arg0 + 0xB8);
               sp64 = *(f32 *)(arg0 + 0xBC);
               sp68 = *(f32 *)(arg0 + 0xC0);
@@ -118,12 +118,12 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                   sp78[2] = *(f32 *)(arg0 + 0xD4);
                   *(f32 *)(arg0 + 0xD8) = *(f32 *)(arg0 + 0xD8) + *(f32 *)(arg0 + 0xE0);
                   sp78[1] = *(f32 *)(arg0 + 0x84) * arg2;
-                  func_8022A590(arg0 + 0xC, sp6C, sp78);
+                  mtxRotateVec3(arg0 + 0xC, sp6C, sp78);
               } else {
                   sp78[0] = 0.0f;
                   sp78[2] = 0.0f;
                   sp78[1] = *(f32 *)(arg0 + 0x84) * arg2;
-                  func_8022A590(arg0 + 0xC, sp6C, sp78);
+                  mtxRotateVec3(arg0 + 0xC, sp6C, sp78);
               }
               func_80234D04(&sp84, sp6C, -*(f32 *)(arg0 + 0xD8));
               *(f32 *)(arg0 + 0xB8) = *(f32 *)(arg0 + 0xB8) + sp84;
@@ -137,16 +137,16 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                   temp_v0_9 = *(s32 *)(arg0 + 0x60);
                   switch (temp_v0_9) {
                       case 0xe:
-                          temp_v0_7 = func_802AA674(sGameState, sp40, *(f32 *)(arg0 + 0x84), 0x40C00000, 50.0f, 3.0f, *(s32 *)(arg0 + 0x4C), 0x16, 1);
+                          temp_v0_7 = spawnEffectDobj(sGameState, sp40, *(f32 *)(arg0 + 0x84), 0x40C00000, 50.0f, 3.0f, *(s32 *)(arg0 + 0x4C), 0x16, 1);
                           if (temp_v0_7 != NULL) {
                               sp58 = temp_v0_7;
-                              func_8029583C(temp_v0_7, 0x1A7, 0);
-                              func_80295804(sp58, 0.0f);
+                              setObjEffectKind(temp_v0_7, 0x1A7, 0);
+                              scaleChildObjIfKind1(sp58, 0.0f);
                               func_802957F8(sp58, 7.0f);
                           }
                           break;
                       case 0xf:
-                          temp_v0_6 = func_802AA268(sGameState, (s32) sp40, 0, 0.7f);
+                          temp_v0_6 = spawnEffectObj(sGameState, (s32) sp40, 0, 0.7f);
                           if (temp_v0_6 != 0) {
                               setObjScale((void *) temp_v0_6, 12.0f + (randomUnitFloat(*(s32 *)(arg0 + 0x4)) * 2.0f));
                           }

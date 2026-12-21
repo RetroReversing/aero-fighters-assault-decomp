@@ -1,9 +1,9 @@
-void copy_matrix(void *, void *);
-void func_8022A4F4(void *, void *, void *);
-s32 func_8020765C(void *, void *, void *, void *);
+void mtxCopy(void *, void *);
+void mtxTransformPoint(void *, void *, void *);
+s32 pickNearestOfFour(void *, void *, void *, void *);
 void emitQuadItemsInRange(s32, void *, void *, void *, void *, void *);
 void func_80207C20(void **, u8 *);
-extern void *gChanState;
+extern void *chanState;
 extern f32 sNearZeroEpsilon;
 
 void func_802073D8(u8 *arg0) {
@@ -17,10 +17,10 @@ void func_802073D8(u8 *arg0) {
     u8 *v;
     s32 *tbl;
 
-    copy_matrix(mtx, arg0 + 0x88);
+    mtxCopy(mtx, arg0 + 0x88);
     i = 0;
     do {
-        func_8022A4F4(mtx, arg0 + i * 0xC + 0x188, arg0 + i * 0xC + 0x140);
+        mtxTransformPoint(mtx, arg0 + i * 0xC + 0x188, arg0 + i * 0xC + 0x140);
         i = (i + 1) & 0xFF;
     } while (i < 6);
     mtx[12] = 0.0f;
@@ -28,11 +28,11 @@ void func_802073D8(u8 *arg0) {
     mtx[14] = 0.0f;
     i = 0;
     do {
-        func_8022A4F4(mtx, arg0 + i * 0xC + 0x218, arg0 + i * 0xC + 0x1D0);
+        mtxTransformPoint(mtx, arg0 + i * 0xC + 0x218, arg0 + i * 0xC + 0x1D0);
         i = (i + 1) & 0xFF;
     } while (i < 6);
 
-    tbl = *(s32 **)((u8 *)gChanState + 4);
+    tbl = *(s32 **)((u8 *)chanState + 4);
     if (tbl[*(u16 *)(arg0 + 4)] != 0) {
         fv1 = *(f32 *)(arg0 + 0xE0);
         v = arg0 + 0x188;
@@ -42,7 +42,7 @@ void func_802073D8(u8 *arg0) {
             fv = -fv1;
         }
         if (fv <= sNearZeroEpsilon) {
-            r = func_8020765C(v, v + 0xC, v + 0x18, v + 0x24);
+            r = pickNearestOfFour(v, v + 0xC, v + 0x18, v + 0x24);
             switch (r) {
                 case 0:
                     pts[0] = v + 0x3C;

@@ -2,11 +2,11 @@ typedef struct Rec { f32 x; f32 y; f32 z; } Rec;
 
 void gfxPopMatrix(void);
 f32 uvGfxStatePush(void);
-f32 func_8022ADA8(f32, f32);
+f32 vec2Dist(f32, f32);
 s32 func_802AECE0(u8 *, s32);
-f32 getTargetAngle(void *);
+f32 getVehicleHeading(void *);
 void math_mtx4Identity(f32 *);
-void func_8022149C(f32 *);
+void drawRotatedViewMatrix(f32 *);
 void uploadModelMtx(void *);
 void uvGfxStatePop(void);
 void uvGfxStateSetFlags(s32);
@@ -39,7 +39,7 @@ void func_80311EA8(u8 *arg0) {
     math_mtx4Ortho(sp158, 16.0f, 0x43980000, 16.0f, 224.0f);
     uploadModelMtx(sp158);
     math_mtx4Identity(sp118);
-    func_8022149C(sp118);
+    drawRotatedViewMatrix(sp118);
     uvGfxStateSetFlags(0x04E20000);
     obj = getObjectSlot(gVehicleManager, 1);
     type = func_802AECE0(gVehicleManager, (s32)obj);
@@ -47,7 +47,7 @@ void func_80311EA8(u8 *arg0) {
         sp108 = getAuxSlot(gVehicleManager, 1);
         sub = *(u8 **)(obj + 0x1A0);
         (*(void (**)(void *, void *))(sub + 0x64))(obj + *(s16 *)(sub + 0x60), sp78);
-        sp104 = getTargetAngle(obj);
+        sp104 = getVehicleHeading(obj);
         idx = 0;
         if (*(s32 *)(arg0 + 0x370) > 0) {
             thr = D_80346FC0;
@@ -55,7 +55,7 @@ void func_80311EA8(u8 *arg0) {
                 if (((s32 *)(arg0 + 0x304))[idx] == 0xFFFF) goto skip_join_1;
                  {
                     rec = (Rec *)(*(u8 **)(arg0 + 0x37C) + idx * 12);
-                    d = func_8022ADA8(rec->x - pos[0], rec->y - pos[1]);
+                    d = vec2Dist(rec->x - pos[0], rec->y - pos[1]);
                     if (d < thr) {
                         flag = 0;
                         if (pos[2] < rec->z) {

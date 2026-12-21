@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 
 void setTextFontIndex(s32); /* matched callee */
 void func_8021E6EC(f64, f64); /* matched callee */
-void func_8023413C(s32); /* matched callee */
-void func_802F61B0(void *, s32); /* matched callee */
-void update_rgba(u8, u8, u8, u8); /* matched callee */
+void uvSprtDraw(s32); /* matched callee */
+void setupSpriteStack(void *, s32); /* matched callee */
+void setTextRgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 s32 strLen(M2C_UNK *);                       /* extern */
 M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32, s32); /* extern */
-M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK applySpriteProps(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK drawMissionResultPanel();                            /* extern */
 M2C_UNK drawBannerQuad(void *);                      /* extern */
 M2C_UNK drawCountLabel(void *, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
@@ -234,41 +234,41 @@ void func_802F45CC(void *arg0) {
 
             func_8023072C(&sp40, &D_803287DC, temp_a3, temp_a3);
             __repair_branch_sp4C_0 = 8 - (strLen(&sp40) % 8);
-            update_rgba(0U, 0U, 0U, 0xFFU);
+            setTextRgba(0U, 0U, 0U, 0xFFU);
             drawTextAt((__repair_branch_sp4C_0 * 8) + 0xC8, 0x26, &sp40);
             (((Rec_func_802F45CC_arg0 *) arg0)->mC0) = 0;
         } else {
 
             func_8023072C(&sp40, &D_803287E0, temp_a2_24, temp_a3);
             __repair_branch_sp4C_0 = 8 - (strLen(&sp40) % 8);
-            update_rgba(0U, 0U, 0U, 0xFFU);
+            setTextRgba(0U, 0U, 0U, 0xFFU);
             drawTextAt((__repair_branch_sp4C_0 * 8) + 0xC8, 0x26, &sp40);
         }
         flushSpriteDrawRequests();
         updateFighterSelectRows(arg0, 4);
-        func_802F61B0(arg0, 4);
+        setupSpriteStack(arg0, 4);
         setTextFontIndex(1);
-        update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+        setTextRgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
         drawTextAt(0x28, 0xB0, &D_803287E4);
         drawTextAt(0x28, 0x98, &D_803287F4);
         drawTextAt(0x28, 0x80, &D_80328800);
         drawTextAt(0x28, 0x68, &D_80328810);
         setTextFontIndex(0);
         func_8021E6EC(0.8999999761581421, 0.8999999761581421);
-        update_rgba(0U, 0U, 0U, 0xFFU);
+        setTextRgba(0U, 0U, 0U, 0xFFU);
         drawTextAt(0x28, 0x26, &D_80328820);
         flushSpriteDrawRequests();
         return;
     }
     uvGfxStateSetFlags(0x800000);
-    func_802344F4((((Rec_func_802F45CC_arg0 *) arg0)->m38), 9, 0x14, 0xB, 1, 2, 0x9C, 0xB4, 0);
-    func_8023413C((((Rec_func_802F45CC_arg0 *) arg0)->m38));
-    func_802344F4((((Rec_func_802F45CC_arg0 *) arg0)->m3C), 9, 0x14, 0xB, 1, 2, 0x9C, 0x9C, 0);
-    func_8023413C((((Rec_func_802F45CC_arg0 *) arg0)->m3C));
-    func_802344F4((((Rec_func_802F45CC_arg0 *) arg0)->m40), 9, 0x14, 0xB, 1, 2, 0x9C, 0x84, 0);
-    func_8023413C((((Rec_func_802F45CC_arg0 *) arg0)->m40));
-    func_802344F4((((Rec_func_802F45CC_arg0 *) arg0)->m44), 9, 0x14, 0xB, 1, 2, 0x9C, 0x6C, 0);
-    func_8023413C((((Rec_func_802F45CC_arg0 *) arg0)->m44));
+    applySpriteProps((((Rec_func_802F45CC_arg0 *) arg0)->m38), 9, 0x14, 0xB, 1, 2, 0x9C, 0xB4, 0);
+    uvSprtDraw((((Rec_func_802F45CC_arg0 *) arg0)->m38));
+    applySpriteProps((((Rec_func_802F45CC_arg0 *) arg0)->m3C), 9, 0x14, 0xB, 1, 2, 0x9C, 0x9C, 0);
+    uvSprtDraw((((Rec_func_802F45CC_arg0 *) arg0)->m3C));
+    applySpriteProps((((Rec_func_802F45CC_arg0 *) arg0)->m40), 9, 0x14, 0xB, 1, 2, 0x9C, 0x84, 0);
+    uvSprtDraw((((Rec_func_802F45CC_arg0 *) arg0)->m40));
+    applySpriteProps((((Rec_func_802F45CC_arg0 *) arg0)->m44), 9, 0x14, 0xB, 1, 2, 0x9C, 0x6C, 0);
+    uvSprtDraw((((Rec_func_802F45CC_arg0 *) arg0)->m44));
     switch (((((Rec_func_802F45CC_arg0 *) arg0)->m1CA))) {                              /* switch 2 */
     case 0:                                         /* switch 2 */
         temp_lo = (((Rec_func_802F45CC_arg0 *) arg0)->m1C0) * 0x3E8;
@@ -370,28 +370,28 @@ s32 __repair_branch_sp4C_2;
         (((Rec_func_802F45CC_arg0 *) arg0)->mC0) = 0;
         func_8023072C(&sp40, &D_80328828, temp_a3_9, temp_a3_9);
         __repair_branch_sp4C_2 = 8 - (strLen(&sp40) % 8);
-        update_rgba(0U, 0U, 0U, 0xFFU);
+        setTextRgba(0U, 0U, 0U, 0xFFU);
         drawTextAt((__repair_branch_sp4C_2 * 8) + 0xC8, 0x26, &sp40);
     } else {
 s32 __repair_branch_sp4C_3;
 
         func_8023072C(&sp40, &D_8032882C, temp_a2_43, temp_a3_9);
         __repair_branch_sp4C_3 = 8 - (strLen(&sp40) % 8);
-        update_rgba(0U, 0U, 0U, 0xFFU);
+        setTextRgba(0U, 0U, 0U, 0xFFU);
         drawTextAt((__repair_branch_sp4C_3 * 8) + 0xC8, 0x26, &sp40);
     }
     flushSpriteDrawRequests();
     updateFighterSelectRows(arg0, 3);
-    func_802F61B0(arg0, 4);
+    setupSpriteStack(arg0, 4);
     setTextFontIndex(1);
-    update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    setTextRgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     drawTextAt(0x28, 0xB0, &D_80328830);
     drawTextAt(0x28, 0x98, &D_8032883C);
     drawTextAt(0x28, 0x80, &D_8032884C);
     drawTextAt(0x28, 0x68, &D_8032885C);
     setTextFontIndex(0);
     func_8021E6EC(D_80344440, D_80344440);
-    update_rgba(0U, 0U, 0U, 0xFFU);
+    setTextRgba(0U, 0U, 0U, 0xFFU);
     drawTextAt(0x28, 0x26, &D_80328868);
     flushSpriteDrawRequests();
 }

@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK mtxTranslateBy(M2C_UNK *, f32, M2C_UNK, M2C_UNK); /* extern */
-f32 func_8022AA40(f32);                             /* extern */
-f32 func_802AED10(s32);                             /* extern */
+f32 f32Sqrt(f32);                             /* extern */
+f32 getSlotBaseFloat(s32);                             /* extern */
 f32 func_802D2554(void *);                          /* extern */
 f32 func_802D2574(void *);                          /* extern */
 f32 func_802D25D0(void *);                     /* extern */
@@ -57,7 +57,7 @@ void func_802DF5EC(void *arg0) {
     void *temp_v1_2;
 
     { long long phantom_wide = var_t0; }
-    sp34 = func_802AED10(gSlotBase);
+    sp34 = getSlotBaseFloat(gSlotBase);
     temp_fv0 = func_802D2574(M2C_FIELD(arg0, M2C_UNK **, 0xC));
     sp5C = temp_fv0;
     sp58 = temp_fv0 * D_80343CA8;
@@ -69,7 +69,7 @@ void func_802DF5EC(void *arg0) {
     } else {
         var_fv1 = temp_fv0_2;
     }
-    temp_fv1 = sp5C / (func_8022AA40((var_fv1 * var_fv1) - 1.0f) * D_80343CB0);
+    temp_fv1 = sp5C / (f32Sqrt((var_fv1 * var_fv1) - 1.0f) * D_80343CB0);
     temp_fa0_2 = 1.0f / temp_fv1;
     sp30 = temp_fv1;
     sp3C[3] = temp_fa0_2;

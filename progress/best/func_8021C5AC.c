@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80220C44(s32);                         /* extern */
+M2C_UNK emitGfxStateDl(s32);                         /* extern */
 M2C_UNK uvGfxAddLookat(s32);                         /* extern */
-s32 func_80222F30(s32, M2C_UNK);                    /* extern */
+s32 gfxAddMatrixCmd(s32, M2C_UNK);                    /* extern */
 M2C_UNK gfxPopMatrix();                            /* extern */
 s32 gfxMatrixHandleCreate(s32);                             /* extern */
 M2C_UNK func_80223648();                            /* extern */
@@ -172,7 +172,7 @@ loop_6:
             if (var_s6 == 0) {
                 *(s32 *)(gResourceHandleTable + temp_s0) = gfxMatrixHandleCreate(gResourceDataBase[0] + (temp_s2 << 6));
             } else {
-                *(s32 *)(gResourceHandleTable + temp_s0) = func_80222F30(gResourceDataBase[0] + (temp_s2 << 6), 1);
+                *(s32 *)(gResourceHandleTable + temp_s0) = gfxAddMatrixCmd(gResourceDataBase[0] + (temp_s2 << 6), 1);
             }
         }
         var_s4 += 1;
@@ -189,10 +189,10 @@ loop_6:
                         temp_s2_2 = *temp_v0_3;
                         *temp_v0_3 = temp_s2_2 | 0x10000000;
                         temp_index = temp_a0 * 0x4;
-                        func_80220C44((((__repair_field_0 *)temp_s3)->value) + temp_index * 4);
+                        emitGfxStateDl((((__repair_field_0 *)temp_s3)->value) + temp_index * 4);
                         *(s32 *)(((__repair_field_0 *)temp_s3)->value + temp_s1_2) = temp_s2_2;
                     } else {
-                        func_80220C44(((__repair_field_0 *)temp_s3)->value + (temp_a0 * 0x10));
+                        emitGfxStateDl(((__repair_field_0 *)temp_s3)->value + (temp_a0 * 0x10));
                     }
                     temp_a0 += 1;
                 } while (temp_a0 < (s32) (((Rec_func_8021C5AC_temp_s3 *) temp_s3)->m4));

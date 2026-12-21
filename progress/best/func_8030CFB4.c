@@ -1,4 +1,4 @@
-extern u8 D_80348B50[];
+extern u8 menuCursorFlags[];
 extern u8 D_80348B58[];
 extern u8 D_80348B64[];
 extern u8 D_80348B6D[];
@@ -25,7 +25,7 @@ void func_8030CFB4(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, u
         setEntityFlag(arg4, arg1);
         return;
     case 1:
-        temp_v0 = D_80348B50;
+        temp_v0 = menuCursorFlags;
         *(s32 *)(temp_v0 + 0x28) = arg0;
         *(u8 *)(temp_v0 + 0x2F) = arg2;
         temp_v1 = D_80348B7C;
@@ -34,7 +34,7 @@ void func_8030CFB4(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, u
         temp_v1[2] = arg7;
         return;
     case 2:
-        temp_v0 = D_80348B50;
+        temp_v0 = menuCursorFlags;
         *(s32 *)(temp_v0 + 0x30) = arg0;
         *(u8 *)(temp_v0 + 0x37) = arg2;
         temp_v1 = D_80348B84;
@@ -43,7 +43,7 @@ void func_8030CFB4(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, u
         temp_v1[2] = arg7;
         return;
     case 3:
-        temp_v0 = D_80348B50;
+        temp_v0 = menuCursorFlags;
         *(s32 *)(temp_v0 + 0x38) = arg0;
         *(u8 *)(temp_v0 + 0x3F) = arg2;
         temp_v1 = D_80348B8C;
@@ -52,7 +52,7 @@ void func_8030CFB4(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, u
         temp_v1[2] = arg7;
         return;
     case 4:
-        temp_v0 = D_80348B50;
+        temp_v0 = menuCursorFlags;
         *(s32 *)(temp_v0 + 0x40) = arg0;
         *(u8 *)(temp_v0 + 0x47) = arg2;
         temp_v1 = D_80348B94;

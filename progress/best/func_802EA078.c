@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
-f32 func_802AED10();                      /* extern */
+f32 getSlotBaseFloat();                      /* extern */
 s32 func_802E6DAC();                  /* extern */
 s32 func_802E6E54();                  /* extern */
-s32 func_802F6B00();  /* extern */
+s32 calcRecordScore();  /* extern */
 s32 func_803173BC(s32,  s32);       /* extern */
 f32 getStatCurrent(s32);                             /* extern */
 f32 getStatMax();       /* extern */
@@ -252,7 +252,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
         } else {
             (((Rec_func_802EA078_arg0 *) arg0)->mF8) = 0;
         }
-        temp_v0_2 = func_802F6B00(arg0, D_80328244 + 0x8B4, arg4, &D_80328244);
+        temp_v0_2 = calcRecordScore(arg0, D_80328244 + 0x8B4, arg4, &D_80328244);
         (((Rec_func_802EA078_arg0 *) arg0)->m1CC) = temp_v0_2;
         (((Rec_func_802EA078_arg0 *) arg0)->mA0) = temp_v0_2;
         if ((sGameMode == 0xB) || (sGameMode == 8) || (sGameMode == 0xA) || (sGameMode == 0xD) || (sGameMode == 7)) {
@@ -340,12 +340,12 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             *arg7 += 0x4E20;
             sp54 |= 2;
         }
-        temp_t9 = (s32) ((((Rec_func_802EA078_D_80328244 *) D_80328244)->m32AC) - func_802AED10(D_80328244)) * 0x64;
+        temp_t9 = (s32) ((((Rec_func_802EA078_D_80328244 *) D_80328244)->m32AC) - getSlotBaseFloat(D_80328244)) * 0x64;
         *arg5 = temp_t9;
         if (temp_t9 < 0) {
             *arg5 = 0;
         }
-        temp_v0_5 = func_802F6B00(arg0, D_80328244 + 0x8B4);
+        temp_v0_5 = calcRecordScore(arg0, D_80328244 + 0x8B4);
         (((Rec_func_802EA078_arg0 *) arg0)->m1CC) = temp_v0_5;
         (((Rec_func_802EA078_arg0 *) arg0)->mA0) = temp_v0_5;
         *arg6 = *arg5 + *arg1 + *arg2 + *arg3;
@@ -366,7 +366,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
         s32 sp4C;
         *arg7 = 0;
         sp4C = (s32) temp_a1;
-        temp_t8 = (s32) ((((Rec_func_802EA078_D_80328244 *) D_80328244)->m32AC) - func_802AED10(D_80328244, temp_a1)) * 0x64;
+        temp_t8 = (s32) ((((Rec_func_802EA078_D_80328244 *) D_80328244)->m32AC) - getSlotBaseFloat(D_80328244, temp_a1)) * 0x64;
         *arg5 = temp_t8;
         if (temp_t8 < 0) {
             *arg5 = 0;

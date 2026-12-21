@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802230E4(void); /* matched callee */
-void func_8022AA40(void); /* matched callee */
-M2C_UNK func_80220C44(s32);                         /* extern */
-M2C_UNK func_80222F30(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80223108(s32);                         /* extern */
+void gfxPopMatrix(void); /* matched callee */
+void f32Sqrt(void); /* matched callee */
+M2C_UNK emitGfxStateDl(s32);                         /* extern */
+M2C_UNK gfxAddMatrixCmd(s32, M2C_UNK);                /* extern */
+M2C_UNK gfxMatrixHandleCreate(s32);                         /* extern */
 extern s32 gEntityTable;
 extern s32 gResourceDataBase;
 extern s32 gProcessedEntityIndices;
@@ -77,12 +77,12 @@ void func_8021C9C0(u8 *arg0, void *arg1, u8 arg2, f32 arg3, f32 arg4) {
     sp60 = temp_v1;
     sp4C = M2C_FIELD(temp_v1, f32 *, 0x14);
     sp44 = (arg3 * arg3) + (arg4 * arg4);
-    func_8022AA40();
+    f32Sqrt();
     if (unset_f0 < 1.0f) {
         var_fv1 = 1.0f;
     } else {
         sp5C = temp_ft4;
-        func_8022AA40();
+        f32Sqrt();
         var_fv1 = unset_f0;
     }
     var_s3 = 0;
@@ -113,7 +113,7 @@ loop_6:
                 if (temp_a0_a1 > 0) {
                     loop_0: {
                         var_s0_2 += 1;
-                        func_802230E4();
+                        gfxPopMatrix();
                         var_s3 -= 1;
                     } if (var_s0_2 != temp_a0_a1) { goto loop_0; }
                 }
@@ -121,9 +121,9 @@ loop_6:
             goto block_26;
         }
         switch (var_s4){case 0:{
-            func_80223108(gResourceDataBase + (*(M2C_FIELD(arg0, u16 **, 4) + (var_s4 * 2)) << 6));
+            gfxMatrixHandleCreate(gResourceDataBase + (*(M2C_FIELD(arg0, u16 **, 4) + (var_s4 * 2)) << 6));
         }break;default:{
-            func_80222F30(gResourceDataBase + (*(M2C_FIELD(arg0, u16 **, 4) + (var_s4 * 2)) << 6), 1);
+            gfxAddMatrixCmd(gResourceDataBase + (*(M2C_FIELD(arg0, u16 **, 4) + (var_s4 * 2)) << 6), 1);
         }break;}
         var_s3 += 1;
         if (var_s0 != 0) {
@@ -131,7 +131,7 @@ loop_6:
             if ((s32) M2C_FIELD(temp_s1, u8 *, 4) > 0) {
                 loop_1: {
                     temp_base = M2C_FIELD(temp_s1, s32 *, 0);
-                    func_80220C44(temp_base + (var_s0_3 * 0x4) * 4);
+                    emitGfxStateDl(temp_base + (var_s0_3 * 0x4) * 4);
                     var_s0_3 += 1;
                 } if (var_s0_3 < (s32) M2C_FIELD(temp_s1, u8 *, 4)) { goto loop_1; }
             }
@@ -145,7 +145,7 @@ loop_6:
             temp_s2_2 = temp_s2_2 - M2C_FIELD(temp_v0_4, u8 *, 0x2A);
             if (temp_s2_2 >= 0) {
                 do {
-                    func_802230E4();
+                    gfxPopMatrix();
                     var_s0_4 += 1;
                     var_s3 -= 1;
                 } while ((temp_s2_2 + 1) != var_s0_4);
@@ -162,7 +162,7 @@ block_26:
     }
     if (var_s3 > 0) {
         do {
-            func_802230E4();
+            gfxPopMatrix();
             var_s4 += 1;
         } while (var_s4 != var_s3);
     }

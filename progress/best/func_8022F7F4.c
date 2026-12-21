@@ -1,9 +1,9 @@
 typedef struct { s32 w[16]; } Buf64;
 
-s32 func_80220C44(s32);
+s32 emitGfxStateDl(s32);
 s32 func_80222FE0(s32, s32, s32, s32, s32);
-s32 func_802230E4(void);
-f32 func_8022AA40(f32, f32);
+s32 gfxPopMatrix(void);
+f32 f32Sqrt(f32, f32);
 
 void func_8022F7F4(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     Buf64 sp;
@@ -35,7 +35,7 @@ void func_8022F7F4(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg
     spB8 = *(s32 *)((u8 *)temp_fp + 0x20);
     spC0 = *(s32 *)((u8 *)temp_fp + 0x28);
     temp_s6 = (u8 *)*(s32 *)((u8 *)arg1 + 8) + ((arg2 & 0xFF) * 8);
-    temp_fv0 = func_8022AA40(arg3 * arg3 + arg4 * arg4, arg3);
+    temp_fv0 = f32Sqrt(arg3 * arg3 + arg4 * arg4, arg3);
     var_ft4 = arg4;
     if (temp_fv0 != 0.0f) {
         arg3 /= temp_fv0;
@@ -66,7 +66,7 @@ void func_8022F7F4(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg
             temp_s2 = *((u8 *)temp_s1 + 6) - *((u8 *)temp_s1 + 0x2A);
             if (i < *(u8 *)((u8 *)temp_s6 + 4) - 1) {
                 for (j = 0; j < temp_s2; j++) {
-                    func_802230E4();
+                    gfxPopMatrix();
                     var_s3 -= 1;
                 }
             }
@@ -77,7 +77,7 @@ void func_8022F7F4(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg
         func_80222FE0(sp.w[0], sp.w[1], sp.w[2], sp.w[3], 1);
         if (var_s0 != 0) {
             for (k = 0; k < *(u8 *)((u8 *)temp_s1 + 4); k++) {
-                func_80220C44(*(s32 *)((u8 *)temp_s1 + 0) + k * 0x10);
+                emitGfxStateDl(*(s32 *)((u8 *)temp_s1 + 0) + k * 0x10);
             }
         }
         if (i + 1 == *(u8 *)((u8 *)temp_s6 + 4)) {
@@ -86,13 +86,13 @@ void func_8022F7F4(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg
         temp_s2 = *((u8 *)temp_s1 + 6) - *((u8 *)temp_s1 + 0x2A);
         var_s3 = (var_s3 - temp_s2) - 1;
         for (j = 0; j <= temp_s2; j++) {
-            func_802230E4();
+            gfxPopMatrix();
         }
         var_s5 += 0x24;
     }
     if (var_s3 > 0) {
         for (i = 0; i < var_s3; i++) {
-            func_802230E4();
+            gfxPopMatrix();
         }
     }
     *(s32 *)((u8 *)temp_fp + 0) = sp98;

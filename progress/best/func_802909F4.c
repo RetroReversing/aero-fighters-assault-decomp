@@ -1,9 +1,9 @@
-void copy_matrix(void *, void *);
-void func_80205AA0(s32, s32);
-void func_80205E0C(s32, s32);
-void func_80290E78(void *);
+void mtxCopy(void *, void *);
+void setChanRecordState(s32, s32);
+void setChanEnvId(s32, s32);
+void playDoorSounds(void *);
 void startLaunchSounds(void *);
-void * func_802AADE0(s32);
+void * spawnFxObj(s32);
 void math_mtx4Identity(float *);
 s32 getEntityPartMatrix(s32, s32, f32 *);
 s32 uvDobjSetFlags(s32, s32);
@@ -37,7 +37,7 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             break;
         case 5:
             *(s16 *)(arg0 + 0x1A) = 3;
-            func_80290E78(arg0);
+            playDoorSounds(arg0);
             *(f32 *)(arg0 + 0xC) = 0.0f;
             getEntityPartMatrix(*(s32 *)(arg0 + 0x63C), 0, (f32 *)(arg0 + 0x418));
             *(s8 *)(arg0 + 0x80) = 1;
@@ -69,15 +69,15 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             *(s16 *)(arg0 + 0x34) = 0;
             *(f32 *)(arg0 + 0xC) = 5.0f;
             temp_v0 = *(u8 **)(sp6C + 0x71C4);
-            copy_matrix(temp_v0 + 4, sp2C);
+            mtxCopy(temp_v0 + 4, sp2C);
             *(s8 *)(temp_v0 + 0xAC) = 1;
             func_80308C0C(*(void **)(sp6C + 0x71C4));
             uvDobjSetFlags(*(s32 *)(arg0 + 0x63C), 0);
             uvDobjSetFlags(*(s32 *)(arg0 + 0x414), 0);
             uvDobjSetFlags(*(s32 *)(arg0 + 0x638), 0);
             *(s32 *)(sp6C + 0x7168) = 9;
-            func_80205E0C(0, 9);
-            func_80205AA0(0, 0);
+            setChanEnvId(0, 9);
+            setChanRecordState(0, 0);
             break;
         case 0xa:
             startDoorSound(arg0);
@@ -114,7 +114,7 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             startLaunchSounds(arg0);
             *(s16 *)(arg0 + 0x1A) = 5;
             *(f32 *)(arg0 + 0xC) = 0.0f;
-            func_802AADE0(sp6C);
+            spawnFxObj(sp6C);
             break;
         case 0x13:
             *(s16 *)(arg0 + 0x1A) = 6;

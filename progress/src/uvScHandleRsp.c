@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK uvScDoneGfx();                            /* extern */
-M2C_UNK func_8022C584();                            /* extern */
-M2C_UNK func_8022C620();                            /* extern */
+M2C_UNK uvScDoneAudioTask();                            /* extern */
+M2C_UNK runPendingAudioTask();                            /* extern */
 M2C_UNK uvScRunGfx();                            /* extern */
 M2C_UNK rspLogEvent(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 s32 osSpTaskYielded(s32);                           /* extern */
 extern M2C_UNK sUvScHandleRspStateErrorMsg;
-extern s32 gRspTaskPending;
+extern s32 gPendingAudioTask;
 extern M2C_UNK gRspTaskPtrs;
 extern u8 gRspTaskStateChar;
 extern u8 gRspTaskPendingFlag;
@@ -38,7 +38,7 @@ extern s32 gRspTaskBusy;
     gRspTaskTimeoutFrames = 0;
     if (gRspTaskStateChar == 0x61) {
         gRspTaskStateChar = 0;
-        func_8022C584();
+        uvScDoneAudioTask();
         return;
     }
     gRspTaskStateChar = 0;
@@ -47,7 +47,7 @@ extern s32 gRspTaskBusy;
             gRspTaskYieldFlag = 1;
             rspLogEvent(1, 0x2D);
             if (gRspTaskBusy != 0) {
-                gRspTaskPending = 0;
+                gPendingAudioTask = 0;
                 gRspTaskStartedFlag = 0;
                 uvScRunGfx();
                 return;
@@ -57,8 +57,8 @@ extern s32 gRspTaskBusy;
         rspLogEvent(1, 0x2B);
 block_9:
         gRspTaskStartedFlag = 0;
-        if (gRspTaskPending != 0) {
-            func_8022C620();
+        if (gPendingAudioTask != 0) {
+            runPendingAudioTask();
         }
         goto block_12;
     }

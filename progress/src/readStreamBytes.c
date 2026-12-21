@@ -1,34 +1,34 @@
 s32 copyStreamData(void *, s32);
 u64 readStreamValue(s32, u32);
-void readStreamBytes(void *arg0, s32 *arg1, u32 arg2)
+/* Reads size bytes from the stream at *streamPos into dst and advances the position: small sizes (1, 2, 4, 8) are read as integers, larger ones are copied. */ void readStreamBytes(void *dst, s32 *streamPos, u32 size)
 {
-  u64 temp_ret;
-  if (arg2 < 9U)
+  u64 value;
+  if (size < 9U)
   {
-    temp_ret = readStreamValue(*arg1, arg2);
-    *arg1 += arg2;
-    switch (arg2)
+    value = readStreamValue(*streamPos, size);
+    *streamPos += size;
+    switch (size)
     {
       case 1:
-        *((u8 *) arg0) = (u8) temp_ret;
+        *((u8 *) dst) = (u8) value;
         return;
 
       case 2:
-        *((u16 *) arg0) = (u16) temp_ret;
+        *((u16 *) dst) = (u16) value;
         return;
 
       case 4:
-        *((u32 *) arg0) = (u32) temp_ret;
+        *((u32 *) dst) = (u32) value;
         return;
 
       case 8:
-        *((u64 *) arg0) = temp_ret;
+        *((u64 *) dst) = value;
         return;
     }
   }
   else
   {
-    copyStreamData(arg0, *arg1);
-    *arg1 += arg2;
+    copyStreamData(dst, *streamPos);
+    *streamPos += size;
   }
 }

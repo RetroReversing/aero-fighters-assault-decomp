@@ -1,5 +1,5 @@
 s32 debugPrintf();
-s32 func_802A54A4();
+s32 allocSubObject();
 extern char D_80324E80[];
 extern char D_80324EA0[];
 s32 func_802A2FF0(s32 arg0, u8 *arg1, volatile unsigned long arg2, u8 *arg3, s32 arg4)
@@ -62,7 +62,7 @@ s32 func_802A2FF0(s32 arg0, u8 *arg1, volatile unsigned long arg2, u8 *arg3, s32
   {
     temp_a0 = arg0 + (temp_t1 * 4);
     sp24 = temp_a0;
-    func_802A54A4(temp_a0);
+    allocSubObject(temp_a0);
     temp_v1_2 = *temp_a0;
     var_t2 = temp_v1_2;
     if (temp_v1_2 == 0)

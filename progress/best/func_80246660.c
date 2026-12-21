@@ -1,6 +1,6 @@
 s32 __osPfsGetStatus(s32, s32);
-void func_80245AD0(void);
-void func_80245B14(void);
+void osSiGetAccess(void);
+void osSiRelAccess(void);
 s32 __osSiRawStartDma(s32, void *);
 s32 __osPackRamWriteData(s32, s32, s32);
 s32 func_8024A640(s32);
@@ -22,7 +22,7 @@ s32 func_80246660(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg4 != 1 && (arg2 & 0xFFFF) < 7 && (arg2 & 0xFFFF) != 0) {
         return 0;
     }
-    func_80245AD0();
+    osSiGetAccess();
     __osContLastCmd = 3;
     __osPackRamWriteData(arg1, arg2 & 0xFFFF, arg3);
     __osSiRawStartDma(1, gContPifBuffer);
@@ -43,7 +43,7 @@ s32 func_80246660(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             }
             st = __osPfsGetStatus(arg0, arg1);
             if (st != 0) {
-                func_80245B14();
+                osSiRelAccess();
                 return st;
             }
             st = 4;
@@ -54,6 +54,6 @@ s32 func_80246660(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             break;
         }
     }
-    func_80245B14();
+    osSiRelAccess();
     return st;
 }

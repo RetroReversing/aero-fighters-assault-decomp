@@ -1,4 +1,4 @@
-s32 allocStreamCursor(s32 arg0);
+s32 allocIffFileSlot(s32 arg0);
 void freeStreamCursor(s32);
 s32 loadUserFile(s32, s32);
 s32 readStreamSegments(s32, s32 *, s32 *, s32, s32, s32);
@@ -21,7 +21,7 @@ void func_80313D8C(u8 *arg0_in, s16 arg1) {
     u8 *end;
     s32 i;
 
-    sp88 = allocStreamCursor(loadUserFile(arg1, 2));
+    sp88 = allocIffFileSlot(loadUserFile(arg1, 2));
     if (readStreamSegments(sp88, &sp7C, &sp74, 0x47415445, 0, 0) == 0x47415445) {
         count = (s16) ((s16) readStreamValue(sp74, 2));
         sp74 += 2;

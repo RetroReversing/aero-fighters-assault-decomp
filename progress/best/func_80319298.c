@@ -20,7 +20,7 @@ s32 func_802AECD8(void *); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
 f32 getStatCurrent(void *); /* matched callee */
-f32 func_80318490(void *, s32);                     /* extern */
+f32 getApproxActorDistance(void *, s32);                     /* extern */
 extern u8 sGameMode;
 extern u8 *gVehicleManager;
 extern f32 D_80347604;
@@ -80,7 +80,7 @@ s32 __block_var_s1;
             do {
                 temp_a0 = M2C_FIELD((gVehicleManager + __block_var_s0), M2C_UNK **, 0x6F94);
                 if ((temp_a0 != NULL) && (getVehicleActive(temp_a0) != 0) && (getStatCurrent(M2C_FIELD((gVehicleManager + __block_var_s0), M2C_UNK **, 0x6F94)) > 0.0f)) {
-                    temp_fv0 = func_80318490(arg0, M2C_FIELD((gVehicleManager + __block_var_s0), s32 *, 0x6F94));
+                    temp_fv0 = getApproxActorDistance(arg0, M2C_FIELD((gVehicleManager + __block_var_s0), s32 *, 0x6F94));
                     if (temp_fv0 < var_fs0) {
                         k_1 = 1;
                         var_fs0 = temp_fv0;
@@ -109,7 +109,7 @@ s32 __block_var_s1;
     do {
             temp_a1 = M2C_FIELD((gVehicleManager + var_s0_2), M2C_UNK **, 0x7050);
             if ((temp_a1 != NULL) && (getStatCurrent(temp_a1) > 0.0f)) {
-                temp_fv0_2 = func_80318490(arg0, M2C_FIELD((gVehicleManager + var_s0_2), s32 *, 0x7050));
+                temp_fv0_2 = getApproxActorDistance(arg0, M2C_FIELD((gVehicleManager + var_s0_2), s32 *, 0x7050));
                 if (temp_fv0_2 < var_fs0_2) {
                     var_fs0_2 = temp_fv0_2;
                     var_s4 = M2C_FIELD((gVehicleManager + var_s0_2), M2C_UNK **, 0x7050);
@@ -127,7 +127,7 @@ s32 __block_var_s1;
             do {
                 temp_a0_2 = M2C_FIELD((gVehicleManager + var_s0_3), M2C_UNK **, 0x6F94);
                 if ((temp_a0_2 != NULL) && (getVehicleActive(temp_a0_2) != 0)) {
-                    temp_fv0_3 = func_80318490(arg0, M2C_FIELD((gVehicleManager + var_s0_3), s32 *, 0x6F94));
+                    temp_fv0_3 = getApproxActorDistance(arg0, M2C_FIELD((gVehicleManager + var_s0_3), s32 *, 0x6F94));
                     if (temp_fv0_3 < var_fs0_3) {
                         var_fs0_3 = temp_fv0_3;
                         var_s4 = M2C_FIELD((gVehicleManager + var_s0_3), M2C_UNK **, 0x6F94);
@@ -146,7 +146,7 @@ s32 __block_var_s1;
             var_s1 = M2C_FIELD((gVehicleManager + var_s0_4), s32 *, 0x7050);
             if (var_s1 != 0) {
                 sp3C = var_fv1;
-                temp_fv0_4 = func_80318490(arg0, var_s1);
+                temp_fv0_4 = getApproxActorDistance(arg0, var_s1);
                 if (temp_fv0_4 < var_fv1) {
                     var_fv1 = temp_fv0_4;
                     var_s4 = M2C_FIELD((gVehicleManager + var_s0_4), M2C_UNK **, 0x7050);

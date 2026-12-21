@@ -16,7 +16,7 @@ M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK initBossStage(void *, M2C_UNK, M2C_UNK, void *, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8028DB0C(void *, M2C_UNK *);           /* extern */
 M2C_UNK setObjValueList(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_8028DE50(void *, M2C_UNK, M2C_UNK *);  /* extern */
+M2C_UNK setObjVec3Table(void *, M2C_UNK, M2C_UNK *);  /* extern */
 extern M2C_UNK D_80324844;
 extern M2C_UNK D_80324868;
 extern M2C_UNK D_8032488C;
@@ -39,6 +39,6 @@ extern M2C_UNK D_8032494C;
     setObjValueList(bossParts, 2, 9, &D_80324868);
     setObjValueList(bossParts, 3, 0xD, &D_8032488C);
     func_8028DB0C(bossParts, &D_803248C0);
-    func_8028DE50(bossParts, 5, &D_80324910);
+    setObjVec3Table(bossParts, 5, &D_80324910);
     return 1;
 }

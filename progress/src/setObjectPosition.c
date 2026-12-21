@@ -20,18 +20,18 @@ M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, void *); /* extern */
 extern M2C_UNK D_8032BC48;
 extern M2C_UNK D_8032BC5C;
 
-void setObjectPosition(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Forwards a position update to the owner's vehicle sub-object through its vtable; if the vehicle is missing it prints a null-pointer message and crashes on purpose. */ void setObjectPosition(void *owner, s32 arg1, s32 arg2, s32 arg3) {
 int *__repair_home2 = &arg2;
 
-    void *temp_v0;
-    u8 *var_v1;
+    void *subObj;
+    u8 *vehicle;
 
-    var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
-    if (var_v1 == NULL) {
-        debugPrintf(&D_8032BC48, &D_8032BC5C, arg0);
+    vehicle = M2C_FIELD(owner, M2C_UNK **, 0xC);
+    if (vehicle == NULL) {
+        debugPrintf(&D_8032BC48, &D_8032BC5C, owner);
         *(s32 *)0 = (s32)(0x29A);
-        var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
+        vehicle = M2C_FIELD(owner, M2C_UNK **, 0xC);
     }
-    temp_v0 = M2C_FIELD(var_v1, M2C_UNK **, 0xD8);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, s32, s32, s32), 0x94)(M2C_FIELD(temp_v0, s16 *, 0x90) + var_v1, arg1, (*__repair_home2), arg3);
+    subObj = M2C_FIELD(vehicle, M2C_UNK **, 0xD8);
+    M2C_FIELD(subObj, M2C_UNK (**)(void *, s32, s32, s32), 0x94)(M2C_FIELD(subObj, s16 *, 0x90) + vehicle, arg1, (*__repair_home2), arg3);
 }

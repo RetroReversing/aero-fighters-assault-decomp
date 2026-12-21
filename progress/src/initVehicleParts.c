@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK copy_matrix(void *, M2C_UNK *);
+M2C_UNK mtxCopy(void *, M2C_UNK *);
 M2C_UNK randomizeVehicleJitter(void *, M2C_UNK);
 M2C_UNK rescaleTimingPair(void *, M2C_UNK);
 void math_mtx4Identity(f32 *);
@@ -34,7 +34,7 @@ s8 *__repair_phase_var_s1;
     *(f32 *)&mtx[13] = M2C_FIELD(pos, f32 *, 0x34);
     *(f32 *)&mtx[14] = M2C_FIELD(pos, f32 *, 0x38);
     M2C_FIELD((M2C_FIELD(vehicleBase, void **, 0xB0)), M2C_UNK (**)(void *, f32), 0x1C)(M2C_FIELD((M2C_FIELD(vehicleBase, void **, 0xB0)), s16 *, 0x18) + vehicleBase, 0.0f);
-    copy_matrix(vehicleBase + 4, mtx);
+    mtxCopy(vehicleBase + 4, mtx);
     M2C_FIELD(vehicleBase, s8 *, 0xAC) = 1;
     i = 0;
     part = vehicleBase;
@@ -54,7 +54,7 @@ s8 *__repair_phase_var_s1;
         M2C_FIELD(partPos, f32 *, 0x180C) = __repair_pin_0;
     } while (i < 5);
     M2C_FIELD((M2C_FIELD(vehicleBase, void **, 0xD58)), M2C_UNK (**)(void *, f32), 0x1C)(M2C_FIELD((M2C_FIELD(vehicleBase, void **, 0xD58)), s16 *, 0x18) + vehicleBase + 0xCA8, 0.0f);
-    copy_matrix(vehicleBase + 0xCAC, mtx);
+    mtxCopy(vehicleBase + 0xCAC, mtx);
     M2C_FIELD(vehicleBase, s8 *, 0xD54) = 1;
     i = 0;
     __repair_phase_var_s1 = vehicleBase;

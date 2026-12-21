@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK sMemFreeScratchNotScratchMsg;
-extern s32 gFixedBufSlot0InUse;
+extern s32 gScratchBufInUse;
 extern s32 gFixedBufSlot1InUse;
 extern s32 gFixedBufSlot2InUse;
 
-void freeScratchBuf(s32 arg0) {
-    switch (arg0) {
+/* Marks the scratch or fixed buffer at the given address as free; reports an error for any other address. */ void freeScratchBuf(s32 buf) {
+    switch (buf) {
         case 0x803da800:
-            gFixedBufSlot0InUse = 0;
+            gScratchBufInUse = 0;
             return;
         case 0x800da800:
             gFixedBufSlot1InUse = 0;
@@ -30,6 +30,6 @@ void freeScratchBuf(s32 arg0) {
             gFixedBufSlot2InUse = 0;
             return;
     }
-    debugPrintf(&sMemFreeScratchNotScratchMsg, arg0);
+    debugPrintf(&sMemFreeScratchNotScratchMsg, buf);
     return;
 }

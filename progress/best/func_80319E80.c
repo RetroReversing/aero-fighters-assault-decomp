@@ -1,16 +1,16 @@
 s32 func_802AB800(void *, void *);
 s32 getObjectSlot(void *, s32);
 s32 isVehicleFlagClear(void *);
-void func_802E809C(void *);
-void func_802E8138(void *);
-void func_802E81D4(void *);
-void func_802E8270(void *);
+void queueStartAnims(void *);
+void queueStartAnimsOnce(void *);
+void queueStartAnimsAlt(void *);
+void queueStartAnimsAlt2(void *);
 void animQueueBegin(void *);
 void queueAnimClip(void *, s32, f32, f32);
 void animQueueEnd(void *);
 s32 getVehicleActive(void *);
 s32 getVehicleState(s32);
-s32 func_8031A2EC(void *);
+s32 getDefeatedFlag(void *);
 extern u8 D_8032B724;
 extern u8 D_8032B728;
 extern u8 D_8032B72C;
@@ -50,23 +50,23 @@ s32 func_80319E80(void *arg0) {
                                 case 3:
                                     if (D_8032B724 == 0) {
                                         if (func_802AB800(gVehicleManager, arg0) != 0) {
-                                            if (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
+                                            if (getDefeatedFlag(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
                                                 if (*(u8 *)(*(s8 **)(gVehicleManager + 0x6EEC + var_s3) + 0x7D0) != 0) {
-                                                    func_802E809C(*(void **)(gVehicleManager + 0x6EEC + var_s3));
+                                                    queueStartAnims(*(void **)(gVehicleManager + 0x6EEC + var_s3));
                                                 } else {
 chain_0:
                                                 if (*(u8 *)(*(s8 **)(gVehicleManager + 0x6EEC + var_s3) + 0x7D1) != 0) {
-                                                    func_802E8138(*(void **)(gVehicleManager + 0x6EEC + var_s3));
+                                                    queueStartAnimsOnce(*(void **)(gVehicleManager + 0x6EEC + var_s3));
                                                 } else if (*(u8 *)(*(s8 **)(gVehicleManager + 0x6EEC + var_s3) + 0x7D2) != 0) {
-                                                    func_802E81D4(*(void **)(gVehicleManager + 0x6EEC + var_s3));
+                                                    queueStartAnimsAlt(*(void **)(gVehicleManager + 0x6EEC + var_s3));
                                                 } else if (*(u8 *)(*(s8 **)(gVehicleManager + 0x6EEC + var_s3) + 0x7D3) != 0) {
-                                                    func_802E8270(*(void **)(gVehicleManager + 0x6EEC + var_s3));
+                                                    queueStartAnimsAlt2(*(void **)(gVehicleManager + 0x6EEC + var_s3));
                                                 }
                                                 }
                                                 do { chain_once_0 = 0; } while (0);
                                                 if (chain_once_0) goto chain_0;
                                             }
-                                        } else if (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
+                                        } else if (getDefeatedFlag(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
                                             animQueueBegin(gVehicleManager + 0x8F4);
                                             queueAnimClip(gVehicleManager + 0x8F4, 0x46, 0.05f, 1.0f);
                                             animQueueEnd(gVehicleManager + 0x8F4);
@@ -76,7 +76,7 @@ chain_0:
                                     }
                                     return 1;
                                 case 2:
-                                    if ((D_8032B728 == 0) && (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0)) {
+                                    if ((D_8032B728 == 0) && (getDefeatedFlag(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0)) {
                                         animQueueBegin(gVehicleManager + 0x8F4);
                                         queueAnimClip(gVehicleManager + 0x8F4, 0x62, 0.05f, 1.0f);
                                         animQueueEnd(gVehicleManager + 0x8F4);
@@ -87,12 +87,12 @@ chain_0:
                                 case 1:
                                     if (D_8032B72C == 0) {
                                         if (func_802AB800(gVehicleManager, arg0) != 0) {
-                                            if (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
+                                            if (getDefeatedFlag(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
                                                 animQueueBegin(gVehicleManager + 0x8F4);
                                                 queueAnimClip(gVehicleManager + 0x8F4, 0x51, 0.05f, 1.0f);
                                                 animQueueEnd(gVehicleManager + 0x8F4);
                                             }
-                                        } else if (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
+                                        } else if (getDefeatedFlag(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
                                             animQueueBegin(gVehicleManager + 0x8F4);
                                             queueAnimClip(gVehicleManager + 0x8F4, 0x50, 0.05f, 1.0f);
                                             animQueueEnd(gVehicleManager + 0x8F4);
@@ -102,7 +102,7 @@ chain_0:
                                     }
                                     return 1;
                                 case 4:
-                                    if ((D_8032B730 == 0) && (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0)) {
+                                    if ((D_8032B730 == 0) && (getDefeatedFlag(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0)) {
                                         animQueueBegin(gVehicleManager + 0x8F4);
                                         queueAnimClip(gVehicleManager + 0x8F4, 0x3D, 0.05f, 1.0f);
                                         animQueueEnd(gVehicleManager + 0x8F4);

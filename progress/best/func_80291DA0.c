@@ -22,7 +22,7 @@ void math_mtx4Identity(float *); /* matched callee */
 s32 func_80214E7C(f32, f32, M2C_UNK32, M2C_UNK, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK uvDobjGetPosm(s32, M2C_UNK, f32 *);         /* extern */
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
-M2C_UNK func_802C5364(void *, f32, f32, f32 *, f32); /* extern */
+M2C_UNK updateObjectBursts(void *, f32, f32, f32 *, f32); /* extern */
 M2C_UNK actorDispatchMode(void *, f32, f32);    /* extern */
 M2C_UNK mtxRotateAxis(f32 *, s32, M2C_UNK);         /* extern */
 M2C_UNK func_803142F8(void *, f32, f32);    /* extern */
@@ -58,7 +58,7 @@ void func_80291DA0(u8 *arg0, f32 arg1, f32 arg2) {
             if (M2C_FIELD(var_s2, f32 *, 0x2B8) > 0.0f) {
                 temp_s0 = (void *) (((var_s1 * 0x194) + 0x2CC) + (s32) arg0);
                 uvDobjGetPosm(M2C_FIELD(var_s2, s32 *, 0x2A4), 0, &sp1C0);
-                do { func_802C5364(temp_s0, arg1, arg2, &sp1C0, 0.0f); } while (0);
+                do { updateObjectBursts(temp_s0, arg1, arg2, &sp1C0, 0.0f); } while (0);
                 actorDispatchMode(temp_s0, arg1, arg2);
             }
             var_s1 = var_s1 + 1;
@@ -70,7 +70,7 @@ void func_80291DA0(u8 *arg0, f32 arg1, f32 arg2) {
             sp1C0[12] = 500.0f;
             sp1C0[13] = 500.0f;
             sp1C0[14] = 50.0f;
-            func_802C5364(temp_s0_2, arg1, arg2, &sp1C0, 0.0f);
+            updateObjectBursts(temp_s0_2, arg1, arg2, &sp1C0, 0.0f);
             func_803142F8(temp_s0_2, arg1, arg2);
             uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0, &sp13C);
             uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 1, &spFC);
@@ -78,7 +78,7 @@ void func_80291DA0(u8 *arg0, f32 arg1, f32 arg2) {
             uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 2, &spBC);
             math_mtx4Mult(&sp1C0, &sp17C, &spBC);
             temp_s0_3 = (void *) ((0xC84) + (s32) arg0);
-            func_802C5364(temp_s0_3, arg1, arg2, &sp1C0, 0.0f);
+            updateObjectBursts(temp_s0_3, arg1, arg2, &sp1C0, 0.0f);
             actorDispatchMode(temp_s0_3, arg1, arg2);
         }
         if (M2C_FIELD(arg0, u8 *, 0xAC8) == 0) {

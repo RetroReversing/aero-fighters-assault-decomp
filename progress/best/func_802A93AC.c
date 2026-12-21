@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 void *findPoolObjectByKind();
 s32 func_802AB800();
-s32 func_802B0884();
-s32 func_802B0954();
+s32 handleTargetDefeat();
+s32 handleVehicleEvent();
 s32 func_802D258C();
 s32 func_802D2594();
 s32 getVehicleActive();
-s32 func_80318350();
+s32 getVehicleObj();
 s32 func_8031877C();
 
 s32 func_802A93AC(u8 *arg0, s32 arg1, u32 *arg2, f32 arg3, s32 arg4, s32 arg5, u8 arg6) {
@@ -141,8 +141,8 @@ loop_3:
                             }
                             if ((func_8031877C(temp_v0_6) == 1) && ((arg5 == 2) || (arg5 == 4)))
                             {
-                                func_802B0954(arg0, temp_v0_6, arg5);
-                                func_802B0884(arg0, temp_v0_6, arg5);
+                                handleVehicleEvent(arg0, temp_v0_6, arg5);
+                                handleTargetDefeat(arg0, temp_v0_6, arg5);
                             }
                             if (arg5 == 4)
                             {
@@ -153,7 +153,7 @@ loop_3:
                                     M2C_FIELD(temp_v0_7, s32 *, 0x8B4) += 1;
                                 }
                             }
-                            if ((func_802D258C(func_80318350(temp_v0_6)) != 0) || (func_802D2594(func_80318350(temp_v0_6)) != 0))
+                            if ((func_802D258C(getVehicleObj(temp_v0_6)) != 0) || (func_802D2594(getVehicleObj(temp_v0_6)) != 0))
                             {
                                 temp_v0_3 = 3;
                             }

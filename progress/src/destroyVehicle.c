@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C4950(void *, M2C_UNK);             /* extern */
+M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
-M2C_UNK func_802D5108(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802E54E4();                            /* extern */
-M2C_UNK func_802FD0CC(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80302F24(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8031731C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8031C6DC(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyVehicleSubObj(void *, M2C_UNK);             /* extern */
+M2C_UNK resetVehicleSubObjects();                            /* extern */
+M2C_UNK releaseObjHandlers(void *, M2C_UNK);             /* extern */
+M2C_UNK destroySelectTwoPlayerAlt2(void *, M2C_UNK);             /* extern */
+M2C_UNK teardownObjBase(void *, M2C_UNK);             /* extern */
+M2C_UNK destroySubObj(void *, M2C_UNK);             /* extern */
 extern M2C_UNK gVehicleVtable;
 
 /**
@@ -28,52 +28,52 @@ extern M2C_UNK gVehicleVtable;
 void destroyVehicle(u8 *vehicle, s32 flags) {
     if (vehicle != NULL) {
         M2C_FIELD(vehicle, M2C_UNK **, 0x1A0) = &gVehicleVtable;
-        func_802E54E4();
-        func_802C4950(vehicle + 0x1398, 2);
-        func_802C4950(vehicle + 0x1204, 2);
-        func_802C4950(vehicle + 0x1070, 2);
-        func_802C4950(vehicle + 0xEDC, 2);
+        resetVehicleSubObjects();
+        destroySubObject(vehicle + 0x1398, 2);
+        destroySubObject(vehicle + 0x1204, 2);
+        destroySubObject(vehicle + 0x1070, 2);
+        destroySubObject(vehicle + 0xEDC, 2);
         if (vehicle != (void *)-0xE68) {
-            func_80302F24(vehicle + 0xEC0, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0xEC0, 2);
         }
         if (vehicle != (void *)-0xDF4) {
-            func_80302F24(vehicle + 0xE4C, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0xE4C, 2);
         }
         if (vehicle != (void *)-0xD80) {
-            func_80302F24(vehicle + 0xDD8, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0xDD8, 2);
         }
         if (vehicle != (void *)-0xD0C) {
-            func_80302F24(vehicle + 0xD64, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0xD64, 2);
         }
         if (vehicle != (void *)-0xC98) {
-            func_80302F24(vehicle + 0xCF0, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0xCF0, 2);
         }
         if (vehicle != (void *)-0xC24) {
-            func_80302F24(vehicle + 0xC7C, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0xC7C, 2);
         }
         if (vehicle != (void *)-0xBB0) {
-            func_80302F24(vehicle + 0xC08, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0xC08, 2);
         }
         if (vehicle != (void *)-0xB3C) {
-            func_80302F24(vehicle + 0xB94, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0xB94, 2);
         }
         if (vehicle != (void *)-0xAC8) {
-            func_80302F24(vehicle + 0xB20, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0xB20, 2);
         }
         if (vehicle != (void *)-0xA54) {
-            func_80302F24(vehicle + 0xAAC, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0xAAC, 2);
         }
         if (vehicle != (void *)-0x9E0) {
-            func_80302F24(vehicle + 0xA38, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0xA38, 2);
         }
         if (vehicle != (void *)-0x96C) {
-            func_80302F24(vehicle + 0x9C4, 2);
+            destroySelectTwoPlayerAlt2(vehicle + 0x9C4, 2);
         }
-        func_802FD0CC(vehicle + 0x498, 2);
-        func_8031C6DC(vehicle + 0x3A8, 2);
-        func_8031C6DC(vehicle + 0x2B8, 2);
-        func_802D5108(vehicle + 0x1A4, 2);
-        func_8031731C(vehicle, 0);
+        releaseObjHandlers(vehicle + 0x498, 2);
+        destroySubObj(vehicle + 0x3A8, 2);
+        destroySubObj(vehicle + 0x2B8, 2);
+        destroyVehicleSubObj(vehicle + 0x1A4, 2);
+        teardownObjBase(vehicle, 0);
         if (flags & 1) {
             SystemHeap_Free(vehicle);
         }

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C65D8(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_803481D0;
+M2C_UNK heapAllocBlock(M2C_UNK *, s32);              /* extern */
+extern M2C_UNK gHeapHead;
 
 void SystemHeap_Malloc(s32 arg0) {
     s32 var_a1;
@@ -22,5 +22,5 @@ void SystemHeap_Malloc(s32 arg0) {
     if (arg0 == 0) {
         var_a1 = 1;
     }
-    func_802C65D8(&D_803481D0, var_a1);
+    heapAllocBlock(&gHeapHead, var_a1);
 }

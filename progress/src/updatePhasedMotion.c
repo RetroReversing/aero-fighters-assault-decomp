@@ -1,7 +1,7 @@
 extern s32 sGameState;
 void getEntityPartMatrix(s32, s32, void *);
 void uvDobjGetPosm(s32, s32, void *);
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void scaleMatrix(void *, f32, f32, f32);
 s32 lockOnTarget(s32, void *, void *, s32, f32, s32, s32);
@@ -58,7 +58,7 @@ void updateActorShadow(void *, s32, void *);
     }
   }
   actorMtx = (s8 *)actor + 0x88;
-  copy_matrix(mtx, actorMtx);
+  mtxCopy(mtx, actorMtx);
   mtxTranslateBy(mtx, 0, *(f32 *)((s8 *)actor + 0xD8), 0.0f);
   shadowId = checkObjectContact(sGameState, mtx, *(s32 *)((s8 *)actor + 0xDC), *(s32 *)((s8 *)actor + 0x50), *(f32 *)((s8 *)actor + 0x54), *(s32 *)((s8 *)actor + 0x4C), 1);
   if (shadowId != 0) {

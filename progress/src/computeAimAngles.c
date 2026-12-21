@@ -1,25 +1,25 @@
 void mtxTranslateBy(s32 *, f32, f32, f32);
 void getActorWorldMatrix(s32, void *);
-f32 func_802CF768(void *, void *);
-f32 func_802CF808(void *, void *);
-f32 func_802CF8D4(void *, void *);
+f32 getPlanarAngleBetween(void *, void *);
+f32 getVertAngleBetween(void *, void *);
+f32 approxPosDistance(void *, void *);
 f32 updateTargetLink(void *);
-void computeAimAngles(s32 arg0, u8 *arg1, f32 *arg2, f32 *arg3, f32 arg4)
+/* Computes the yaw and pitch an actor must aim at to hit a target, leading the target by its travel time over speed. */ void computeAimAngles(s32 actor, u8 *target, f32 *yawOut, f32 *pitchOut, f32 speed)
 {
-  s32 sp70[16];
-  s32 sp30[16];
+  s32 actorMtx[16];
+  s32 targetMtx[16];
   f32 temp;
-  f32 sp28;
+  f32 dist;
   f64 pad;
-  void *temp_v0;
-  getActorWorldMatrix(arg0, sp70);
-  temp_v0 = *((void **) (arg1 + 0x1A0));
-  ((void (*)(void *, void *)) (*((s32 *) (((s8 *) temp_v0) + 0x64))))(arg1 + (*((s16 *) (((s8 *) temp_v0) + 0x60))), sp30);
-  sp28 = func_802CF8D4(sp70, sp30) / arg4;
-  mtxTranslateBy(sp30, 0.0f, updateTargetLink(arg1) * sp28, 0.0f);
+  void *ctrl;
+  getActorWorldMatrix(actor, actorMtx);
+  ctrl = *((void **) (target + 0x1A0));
+  ((void (*)(void *, void *)) (*((s32 *) (((s8 *) ctrl) + 0x64))))(target + (*((s16 *) (((s8 *) ctrl) + 0x60))), targetMtx);
+  dist = approxPosDistance(actorMtx, targetMtx) / speed;
+  mtxTranslateBy(targetMtx, 0.0f, updateTargetLink(target) * dist, 0.0f);
   ;
-  *((f32 *) (&sp30[14])) += 4.0f * sp28;
-  *arg2 = func_802CF768(sp70, sp30);
-  *arg3 = -func_802CF808(sp70, sp30);
+  *((f32 *) (&targetMtx[14])) += 4.0f * dist;
+  *yawOut = getPlanarAngleBetween(actorMtx, targetMtx);
+  *pitchOut = -getVertAngleBetween(actorMtx, targetMtx);
 }
 

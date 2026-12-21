@@ -1,5 +1,5 @@
 s32 debugPrintf();
-s32 func_802A56E8();
+s32 allocSpriteEffectBlockObj();
 extern char D_80324FE8[];
 extern char D_80325008[];
 s32 func_802A3610(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
@@ -60,7 +60,7 @@ s32 func_802A3610(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   {
     do { temp_a0 = ((unsigned) arg0) + (var_t0 * 4); } while (0);
     sp24 = temp_a0;
-    func_802A56E8(temp_a0);
+    allocSpriteEffectBlockObj(temp_a0);
     temp_t6 = *temp_a0;
     var_t3 = temp_t6;
     if (temp_t6 == 0)

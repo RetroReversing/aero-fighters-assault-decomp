@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
 void copyActorVector();
-void func_8022A4F4();
+void mtxTransformPoint();
 s32 func_80213020(f32, f32, void *, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32); /* extern */
 s32 mtxInvertRigid();
 s32 uvSysPropsCheckCapacity();
@@ -82,7 +82,7 @@ s16 func_80217940(f32 arg0, f32 arg1, f32 arg2, f32 arg3, void *arg4, u8 *arg5, 
     sp134[2] = arg2;
     sp124 = gHitCount;
     mtxInvertRigid(&sp140, arg4);
-    func_8022A4F4(&sp140, sp134, sp134);
+    mtxTransformPoint(&sp140, sp134, sp134);
     temp_v1 = (*(u8 *)((s8 *)arg6 + 0x11));
     { s8 *__loop_base = (s8 *)arg5 + 8;
     if (temp_v1 & 2) {
@@ -293,7 +293,7 @@ loop_59:
                         (*(f32 *)((s8 *)arg4 + 0x38)) = 0.0f;
                         temp_a1_2 = (void *)(s32)gHitCount;
                         temp_a1_2 = (((s32)temp_a1_2 * 0xC) + gHitPosArray);
-                        func_8022A4F4(arg4, temp_a1_2, temp_a1_2);
+                        mtxTransformPoint(arg4, temp_a1_2, temp_a1_2);
                         temp_v0_4 = gHitScoreArray + (gHitCount * 4);
                         *temp_v0_4 /= -temp_fs2;
                         *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;

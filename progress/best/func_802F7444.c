@@ -1,11 +1,11 @@
-s32 func_802344F4(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 applySpriteProps(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_802333A0(s32);
-s32 func_802EB090(void *);
-s32 func_802EB16C(void *);
+s32 allocObjSpriteIds(void *);
+s32 initPlainSpriteIds(void *);
 s32 func_802EB210(void *);
 s32 initSpriteIds(void *);
 s32 func_802F62C8(void *, s32);
-s32 func_803031EC(void *, s32, s32, f32);
+s32 initObjSubWithTimer(void *, s32, s32, f32);
 s32 func_80303238(void *, s32, s32, f32, f32, s32);
 s32 playMusicTrack(void *, s32, s32);
 s32 fillTileMap(s32, s32, s32);
@@ -26,7 +26,7 @@ s32 func_802F7444(u8 *arg0, s32 arg1) {
 
     (*(temp2 = (s8 *)((s8 *)arg0 + 0xC0))) = 1;
     sp74_1 = gSlotBase;
-    do { func_803031EC(((void *)(arg0 + 0x180)), gSlotBase + 0x3228, gSlotBase + 0x8F4, 0.25f); } while (0);
+    do { initObjSubWithTimer(((void *)(arg0 + 0x180)), gSlotBase + 0x3228, gSlotBase + 0x8F4, 0.25f); } while (0);
     lit_0p0 = 0.0f;
     func_80303238(((void *)(arg0 + 0x180)), 0x2D, 0x30, 1.0f, 1.0f, 0x3E8);
     (*(s8 *)((s8 *)arg0 + 0xBD)) = 0;
@@ -52,10 +52,10 @@ s32 func_802F7444(u8 *arg0, s32 arg1) {
     case 8:
         break;
     case 3:
-        func_802EB090(arg0);
+        allocObjSpriteIds(arg0);
         break;
     case 4:
-        func_802EB16C(arg0);
+        initPlainSpriteIds(arg0);
         break;
     case 1:
         func_802EB210(arg0);
@@ -65,10 +65,10 @@ s32 func_802F7444(u8 *arg0, s32 arg1) {
         break;
     }
     (*(s8 *)((s8 *)arg0 + 5)) = 1;
-    func_802344F4((*(s32 *)((s8 *)arg0 + 0xC)), 9, 0x13, 2, 0x112, 0x73, 0xB, 1, 0);
-    func_802344F4((*(s32 *)((s8 *)arg0 + 0x10)), 9, 0x13, 2, 0x112, 0x8B, 0xB, 1, 0);
-    func_802344F4((*(s32 *)((s8 *)arg0 + 0x14)), 9, 0x13, 2, 0x112, 0xA3, 0xB, 1, 0);
-    func_802344F4((*(s32 *)((s8 *)arg0 + 0x18)), 9, 0x13, 2, 0x112, 0xBB, 0xB, 1, 0);
+    applySpriteProps((*(s32 *)((s8 *)arg0 + 0xC)), 9, 0x13, 2, 0x112, 0x73, 0xB, 1, 0);
+    applySpriteProps((*(s32 *)((s8 *)arg0 + 0x10)), 9, 0x13, 2, 0x112, 0x8B, 0xB, 1, 0);
+    applySpriteProps((*(s32 *)((s8 *)arg0 + 0x14)), 9, 0x13, 2, 0x112, 0xA3, 0xB, 1, 0);
+    applySpriteProps((*(s32 *)((s8 *)arg0 + 0x18)), 9, 0x13, 2, 0x112, 0xBB, 0xB, 1, 0);
     (*(s32 **)((s8 *)arg0 + 0x118)) = &D_80328AF4[0];
     (*(s32 **)((s8 *)arg0 + 0x11C)) = &D_80328AF4[1];
     (*(s32 **)((s8 *)arg0 + 0x120)) = &D_80328AF4[2];

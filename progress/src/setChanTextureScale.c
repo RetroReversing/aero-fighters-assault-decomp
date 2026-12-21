@@ -1,9 +1,9 @@
-extern void *gChanState;
+extern void *chanState;
 extern u8 *gDisplayListPtr;
-extern s32 gDisplayStateFlags;
+extern s32 gGfxStateFlags;
 /* Emits a 2-word texture-scale display command for channel chanId. A nonzero scale is written
    into bits 16-23 of the channel's cached command word; a zero scale copies that word unchanged,
-   but only while the toggle bit in gDisplayStateFlags is set. chanId 0xFFF emits a reset command. */
+   but only while the toggle bit in gGfxStateFlags is set. chanId 0xFFF emits a reset command. */
 void setChanTextureScale(unsigned long chanId, s32 scale)
 {
     unsigned long chan;
@@ -12,7 +12,7 @@ void setChanTextureScale(unsigned long chanId, s32 scale)
     s32 *srcEntry;
 
     chan = chanId;
-    toggle = gDisplayStateFlags & 0x01000000;
+    toggle = gGfxStateFlags & 0x01000000;
     if (scale != 0)
     {
         toggle ^= 0x01000000;
@@ -20,7 +20,7 @@ void setChanTextureScale(unsigned long chanId, s32 scale)
     if (chan == 0xFFF)
     {
         s32 curChan;
-        curChan = gDisplayStateFlags & 0xFFF;
+        curChan = gGfxStateFlags & 0xFFF;
         if (curChan == 0xFFF)
         {
             if (toggle == 0)
@@ -38,7 +38,7 @@ void setChanTextureScale(unsigned long chanId, s32 scale)
     {
         s32 *cmd;
         cmd = (s32 *)gDisplayListPtr;
-        cmd[0] = ((dl = *(s32 **)(*(s32 *)(((char *)(*(s32 *)((s8 *)gChanState + 0x2C) + chan * 4))) + 4))[0] & 0xFF00FFFF) | ((scale & 0xFF) << 16);
+        cmd[0] = ((dl = *(s32 **)(*(s32 *)(((char *)(*(s32 *)((s8 *)chanState + 0x2C) + chan * 4))) + 4))[0] & 0xFF00FFFF) | ((scale & 0xFF) << 16);
         cmd[1] = dl[1];
         gDisplayListPtr += 8;
         return;
@@ -46,7 +46,7 @@ void setChanTextureScale(unsigned long chanId, s32 scale)
     if (toggle != 0)
     {
         s32 *cmd;
-        srcEntry = *(s32 **)(*(s32 *)(*(s32 *)((s8 *)gChanState + 0x2C) + chan * 4) + 4);
+        srcEntry = *(s32 **)(*(s32 *)(*(s32 *)((s8 *)chanState + 0x2C) + chan * 4) + 4);
         dl = srcEntry;
         cmd = (s32 *)gDisplayListPtr;
         cmd[0] = srcEntry[0] & 0xFF00FFFF;

@@ -13,28 +13,28 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK destroyTurretMount(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802C4950(void *, M2C_UNK);             /* extern */
+M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
-M2C_UNK func_802C78E0();                            /* extern */
-M2C_UNK func_80308654(void *, M2C_UNK);             /* extern */
+M2C_UNK releaseObjDobjId();                            /* extern */
+M2C_UNK destroyBaseObj(void *, M2C_UNK);             /* extern */
 extern M2C_UNK D_80341DC0;
-extern void func_80292CF8(void);
-extern M2C_UNK func_802B3E60;
+extern void destroyObjBlock(void);
+extern M2C_UNK destroyVehicleBase;
 
 /* Destroys an HVR tank's sub-objects (turret mounts and part blocks), clears its vtable, and frees the tank itself when bit 0 of freeFlags is set. */ void destroyHvrTank(u8 *tank, s32 freeFlags) {
 
     if (tank != NULL) {
         M2C_FIELD(tank, M2C_UNK **, 0x6C) = &D_80341DC0;
-        do { func_802C78E0(); } while (0);
-        SystemHeap_RunBlockFunc1Reverse(tank + 0x3EAC, 0xD, 0x6A0, &func_802B3E60, 0, 0);
-        SystemHeap_RunBlockFunc1Reverse(tank + 0x2634, 6, 0x414, &func_80292CF8, 0, 0);
-        SystemHeap_RunBlockFunc1Reverse(tank + 0x15E4, 4, 0x414, &func_80292CF8, 0, 0);
-        func_802C4950(tank + 0x1450, 2);
-        func_802C4950(tank + 0x12BC, 2);
-        func_802C4950(tank + 0x1128, 2);
+        do { releaseObjDobjId(); } while (0);
+        SystemHeap_RunBlockFunc1Reverse(tank + 0x3EAC, 0xD, 0x6A0, &destroyVehicleBase, 0, 0);
+        SystemHeap_RunBlockFunc1Reverse(tank + 0x2634, 6, 0x414, &destroyObjBlock, 0, 0);
+        SystemHeap_RunBlockFunc1Reverse(tank + 0x15E4, 4, 0x414, &destroyObjBlock, 0, 0);
+        destroySubObject(tank + 0x1450, 2);
+        destroySubObject(tank + 0x12BC, 2);
+        destroySubObject(tank + 0x1128, 2);
         destroyTurretMount(tank + 0x70, 2);
-        func_80308654(tank, 0);
+        destroyBaseObj(tank, 0);
         if (freeFlags & 1) {
             SystemHeap_Free(tank);
         }

@@ -1,11 +1,11 @@
-s32 func_802AB22C(s32, void *);
+s32 addToSlotTable(s32, void *);
 f32 fastSin(f32);
 f32 func_803096D8(s32, s32, s32);
 s32 func_80318C08(void *, s32);
 s32 setObjectAngle(void *, s32);
 s32 setObjectPosition(void *, f32, f32, s32);
 s32 func_80318E00(void *, f32);
-s32 func_80318F88(void *, s32);
+s32 setVehicleVelocityChecked(void *, s32);
 extern s32 gSlotBase;
 extern f32 D_8034356C;
 extern f32 D_80343570;
@@ -42,8 +42,8 @@ void initRadialEffects(u8 *arg0) {
         func_80318C08(var_s2, 0x40E00000);
         setObjectPosition(var_s2, temp_fs1, temp_fs0_2, 0);
         setObjectAngle(var_s2, 0);
-        func_80318F88(var_s2, 0x41000000);
-        func_802AB22C(*(s32 *)(arg0 + 0x14), var_s2);
+        setVehicleVelocityChecked(var_s2, 0x41000000);
+        addToSlotTable(*(s32 *)(arg0 + 0x14), var_s2);
         var_s3 += 1;
         var_s1 += 0x618;
         var_s2 += 0x618;
@@ -66,8 +66,8 @@ void initRadialEffects(u8 *arg0) {
         func_80318C08(var_s2_2, 0x40800000);
         setObjectPosition(var_s2_2, temp_fs1_2, temp_fs0_4, 0xC0000000);
         setObjectAngle(var_s2_2, 0);
-        func_80318F88(var_s2_2, 0x41000000);
-        func_802AB22C(*(s32 *)(arg0 + 0x14), var_s2_2);
+        setVehicleVelocityChecked(var_s2_2, 0x41000000);
+        addToSlotTable(*(s32 *)(arg0 + 0x14), var_s2_2);
         var_s3_2 += 1;
         var_s1_2 += 0x484;
         var_s2_2 += 0x484;

@@ -1,23 +1,23 @@
 void func_80307D64(s32); /* extern */
 void releaseStageResources(s32, s32); /* extern */
-void func_80305904(s32); /* extern */
-void func_80288DE4(s32); /* extern */
+void enableDobjParts(s32); /* extern */
+void zeroDobjProps(s32); /* extern */
 extern u8 sGameMode;
 
-void releaseEnemyModel(void *arg0) {
-    s32 mode = sGameMode;
-    switch (mode) {
+/* Frees the enemy's model handle at +0x1B0 using the release routine for the current game mode (modes 0x10..0x13); other modes free nothing. */ void releaseEnemyModel(void *enemy) {
+    s32 gameMode = sGameMode;
+    switch (gameMode) {
     case 0x10:
-        func_80307D64(*(s32 *)((u8 *)arg0 + 0x1B0));
+        func_80307D64(*(s32 *)((u8 *)enemy + 0x1B0));
         break;
     case 0x11:
-        releaseStageResources(*(s32 *)((u8 *)arg0 + 0x1B0), 0x28);
+        releaseStageResources(*(s32 *)((u8 *)enemy + 0x1B0), 0x28);
         break;
     case 0x12:
-        func_80305904(*(s32 *)((u8 *)arg0 + 0x1B0));
+        enableDobjParts(*(s32 *)((u8 *)enemy + 0x1B0));
         break;
     case 0x13:
-        func_80288DE4(*(s32 *)((u8 *)arg0 + 0x1B0));
+        zeroDobjProps(*(s32 *)((u8 *)enemy + 0x1B0));
         break;
     }
 }

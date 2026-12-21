@@ -1,5 +1,5 @@
 s32 debugPrintf();
-s32 func_802A4EC0();
+s32 allocPoolBlockMem();
 extern char D_80324AD8[];
 extern char D_80324AF8[];
 s32 func_802A2030(s32 arg0, u8 *arg1, volatile unsigned char arg2, u8 *arg3, s32 arg4)
@@ -68,7 +68,7 @@ s32 func_802A2030(s32 arg0, u8 *arg1, volatile unsigned char arg2, u8 *arg3, s32
     ;
     temp_a0 = (void *) (((char *) temp_a0) + ((s32) (var_t0 * 4)));
     sp24 = temp_a0;
-    func_802A4EC0(temp_a0);
+    allocPoolBlockMem(temp_a0);
     __repair_phase_temp_v1_2_b1 = *temp_a0;
     sp30 = __repair_phase_temp_v1_2_b1;
     if (__repair_phase_temp_v1_2_b1 == 0)

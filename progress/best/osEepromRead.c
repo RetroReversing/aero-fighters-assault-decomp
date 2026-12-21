@@ -12,8 +12,8 @@ s32 __osEepStatus(void *mq, u8 *status);
 s32 __osSiRawStartDma(s32 dir, void *buf);
 void __osPackEepReadData(u8 address);
 s32 osRecvMesg(void *mq, void *msg, s32 flags);
-void func_80245AD0(void);
-void func_80245B14(void);
+void osSiGetAccess(void);
+void osSiRelAccess(void);
 
 s32 osEepromRead(void * volatile mq, u8 address, u8 * volatile buffer, f32 unused_parameter) {
     s32 ret;
@@ -29,7 +29,7 @@ s32 osEepromRead(void * volatile mq, u8 address, u8 * volatile buffer, f32 unuse
     if (address >= 0x41) {
         return -1;
     }
-    func_80245AD0();
+    osSiGetAccess();
     ret = __osEepStatus(mq, st);
     if (ret != 0 || *(u16 *) st != 0x8000) {
         return 8;
@@ -63,6 +63,6 @@ s32 osEepromRead(void * volatile mq, u8 address, u8 * volatile buffer, f32 unuse
             { s32 old, add, sum; do { do { do { do { old = buffer; } while (0); } while (0); } while (0); } while (0);add = 1;sum = old + add;do { do { buffer = sum; } while (0); } while (0); }
         } while (++i < 8);
     }
-    func_80245B14();
+    osSiRelAccess();
     return ret;
 } }

@@ -26,7 +26,7 @@ s32 func_8021D44C(s32, u16);                    /* extern */
 s32 func_8021D9E0(s32, u16);                        /* extern */
 s32 setFadeFog(s32);                     /* extern */
 s32 resetRdpDisplayState();                            /* extern */
-s32 func_8022149C(void *);                      /* extern */
+s32 drawRotatedViewMatrix(void *);                      /* extern */
 s32 uploadModelMtx(void *);                      /* extern */
 s32 func_802223E0(s32);                         /* extern */
 s32 setGfxWindowScissor(s32);                         /* extern */
@@ -36,13 +36,13 @@ s32 func_80231EE0(); /* extern */
 s32 func_80232004(void *, void *, f32);         /* extern */
 s32 func_802320B4(void *, u8);                  /* extern */
 s32 drawSpritePool();                            /* extern */
-extern void *gChanState;
+extern void *chanState;
 extern f32 gFadeBlendAmount;
 extern f32 sFadeBlendThreshold;
 extern f32 sFadeBlendTolerance;
 extern f32 sBlendSizeScale;
 extern f32 sBlendSizeFallback;
-extern s32 gChanRecords;
+extern s32 chanRecords;
 extern s32 gPendingEntryCountA;
 extern s32 gPendingEntryCountB;
 extern s32 gPendingCellFlags;
@@ -92,7 +92,7 @@ void func_80205FA0(s32 arg0) {
     u8 *temp_v0_8;
     u8 *temp_v0_9;
 
-    temp_s0 = (arg0 * 0x2D8) + gChanRecords;
+    temp_s0 = (arg0 * 0x2D8) + chanRecords;
     if ((*(u8 *)((s8 *)temp_s0 + 0)) != 0) {
         func_802073D8(temp_s0);
         temp_v0 = (*(s32 (**)())((s8 *)temp_s0 + 0x2D0));
@@ -102,7 +102,7 @@ void func_80205FA0(s32 arg0) {
         temp_a0 = temp_s0 + 8;
         sp30 = temp_a0;
         uploadModelMtx(temp_a0);
-        func_8022149C(temp_s0 + 0xC8);
+        drawRotatedViewMatrix(temp_s0 + 0xC8);
         temp_v0_2 = gDisplayListPtr;
         gDisplayListPtr = temp_v0_2 + 8;
         (((Rec_func_80205FA0 *) temp_v0_2)->m0) = 0xBC00000E;
@@ -175,7 +175,7 @@ void func_80205FA0(s32 arg0) {
         }
         if ((*(u8 *)((s8 *)temp_s0 + 0)) & 2) {
             func_802320B4(temp_s0, (*(u8 *)((s8 *)temp_s0 + 5)));
-            temp_t4 = *(s32 *)((((Rec_func_80205FA0 *) gChanState)->m4) + ((*(u16 *)((s8 *)temp_s0 + 4)) * 4));
+            temp_t4 = *(s32 *)((((Rec_func_80205FA0 *) chanState)->m4) + ((*(u16 *)((s8 *)temp_s0 + 4)) * 4));
             spA0 = temp_t4;
             if (temp_t4 != NULL) {
                 memsetBytes(&gPendingCellFlags, 0, (((Rec_func_80205FA0 *) temp_t4)->m18) * (((Rec_func_80205FA0 *) temp_t4)->m19));
@@ -211,7 +211,7 @@ void func_80205FA0(s32 arg0) {
             sp80[6] = var_fa1;
             sp80[5] = temp_ft4;
             sp80[4] = temp_ft5;
-            setChanRegion((s32) ((s32) temp_s0 - (s32) gChanRecords) / 728, temp_ft4 * temp_fv1, temp_ft5 * temp_fv1, sp80[3] * (&temp_fv1)[0], sp80[2] * temp_fv1, temp_fa0 * temp_fv1, sp80[0]);
+            setChanRegion((s32) ((s32) temp_s0 - (s32) chanRecords) / 728, temp_ft4 * temp_fv1, temp_ft5 * temp_fv1, sp80[3] * (&temp_fv1)[0], sp80[2] * temp_fv1, temp_fa0 * temp_fv1, sp80[0]);
             uploadModelMtx(sp30);
             func_80231EE0(temp_s0, spA0, sp80[6]);
             setFadeFog(0);
@@ -221,7 +221,7 @@ void func_80205FA0(s32 arg0) {
             drawPendingEntries(temp_s0, 1, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24), 1e12f);
             resetRdpDisplayState();
             func_802223E0(arg0);
-            setChanRegion((s32) ((s32) temp_s0 - (s32) gChanRecords) / 728, sp80[5], sp80[4], sp80[3], sp80[2], sp80[1], sp80[0]);
+            setChanRegion((s32) ((s32) temp_s0 - (s32) chanRecords) / 728, sp80[5], sp80[4], sp80[3], sp80[2], sp80[1], sp80[0]);
             uploadModelMtx(sp30);
             func_80232004(temp_s0, spA0, sp80[6]);
             if (sp74[1] != gPendingEntryCountA) {

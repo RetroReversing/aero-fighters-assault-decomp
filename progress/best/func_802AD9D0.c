@@ -21,11 +21,11 @@
     }
 
 u8 getSlotState(u8 *);
-void func_8028C240(void *, f32 *, f32 *, f32 *);
+void getPartWorldPos(void *, f32 *, f32 *, f32 *);
 u8 func_8028C3D0(void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-f32 func_802CF698(s32, s32);
-f32 func_802CF8D4(void *, void *);
+f32 calcAngularDistance(s32, s32);
+f32 approxPosDistance(void *, void *);
 u8 getVehicleActive(void *);
 s32 func_8031877C(void *);
 u8 func_80319218(void *);
@@ -129,13 +129,13 @@ block_5:
         if (func_8031877C(temp_s3) == 3) {
             temp_v1 = FLD(arg0, void *, 0x37FC);
             ((void (*)(void *, f32 *))FLD(temp_v1, void *, 0x64))(arg0 + FLD(temp_v1, s16, 0x60) + 0x365C, spE0);
-            d_arm = func_802CF8D4(arg1, spE0);
+            d_arm = approxPosDistance(arg1, spE0);
             lim = arg6;
             if (func_80319218(temp_s3) != 0) {
                 lim = 500.0f;
             }
             if (d_arm < lim) {
-                d2 = func_802CF698((s32) arg1, (s32) spE0);
+                d2 = calcAngularDistance((s32) arg1, (s32) spE0);
                 if (d2 < (D_80340EB4 * arg7)) {
                     *arg2 = temp_s3;
                     spB8[0] = d2;
@@ -155,14 +155,14 @@ block_5:
                     obj = FLD(var_s3, void *, 0x6F94);
                     vt = FLD(obj, void *, 0x1A0);
                     ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, obj);
-                    d_arm = func_802CF8D4(arg1, spE0);
+                    d_arm = approxPosDistance(arg1, spE0);
                     lim = arg6;
                     if (func_80319218(FLD(var_s3, void *, 0x6F94)) != 0) {
                         lim = 500.0f;
                     }
                     if (d_arm < lim) {
                         thr = D_80340EB8 * arg7;
-                        d2 = func_802CF698((s32) arg1, (s32) spE0);
+                        d2 = calcAngularDistance((s32) arg1, (s32) spE0);
                         if (d2 < thr) {
                             idx = var_s1 * 4;
                             if (d2 < var_fs0) {
@@ -189,14 +189,14 @@ block_5:
                 vt = FLD(obj, void *, 0x1A0);
                 sp6C = (void *) var_a2;
                 ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, (void *) var_a2);
-                d_arm = func_802CF8D4(arg1, spE0);
+                d_arm = approxPosDistance(arg1, spE0);
                 lim = arg6;
                 if (func_80319218(FLD(var_s3_2, void *, 0x7050)) != 0) {
                     lim = 500.0f;
                 }
                 if (d_arm < lim) {
                     thr = D_80340EBC * arg7;
-                    d2 = func_802CF698((s32) arg1, (s32) spE0);
+                    d2 = calcAngularDistance((s32) arg1, (s32) spE0);
                     if (d2 < thr) {
                         idx = var_s1 * 4;
                         if (d2 < var_fs0) {
@@ -220,14 +220,14 @@ block_5:
         if (getVehicleActive(a0) != 0) {
             vt = FLD(arg0, void *, 0x4FDC);
             ((void (*)(void *, f32 *))FLD(vt, void *, 0x64))(arg0 + FLD(vt, s16, 0x60) + 0x4E3C, spE0);
-            d_arm = func_802CF8D4(arg1, spE0);
+            d_arm = approxPosDistance(arg1, spE0);
             lim = arg6;
             if (func_80319218(sp6C) != 0) {
                 lim = 500.0f;
             }
             if (d_arm < lim) {
                 thr = D_80340EC0 * arg7;
-                d2 = func_802CF698((s32) arg1, (s32) spE0);
+                d2 = calcAngularDistance((s32) arg1, (s32) spE0);
                 if (d2 < thr) {
                     idx = var_s1 * 4;
                     if (d2 < var_fs0) {
@@ -248,19 +248,19 @@ block_5:
             do {
                 a0 = FLD(var_s3_3, void *, 0x6FC0);
                 if ((a0 != NULL) && (getSlotState((u8 *) a0) != 0)) {
-                    func_8028C240(FLD(var_s3_3, void *, 0x6FC0), &spA4, &spA0, &sp9C);
+                    getPartWorldPos(FLD(var_s3_3, void *, 0x6FC0), &spA4, &spA0, &sp9C);
                     math_mtx4Identity(spE0);
                     spE0[12] = spA4;
                     spE0[13] = spA0;
                     spE0[14] = sp9C;
-                    d_arm = func_802CF8D4(arg1, spE0);
+                    d_arm = approxPosDistance(arg1, spE0);
                     lim = arg6;
                     if (func_8028C3D0(FLD(var_s3_3, void *, 0x6FC0)) != 0) {
                         lim = 500.0f;
                     }
                     if (d_arm < lim) {
                         thr = D_80340EC4 * arg7;
-                        d2 = func_802CF698((s32) arg1, (s32) spE0);
+                        d2 = calcAngularDistance((s32) arg1, (s32) spE0);
                         if (d2 < thr) {
                             idx = var_s1 * 4;
                             if (d2 < var_fs0) {
@@ -288,10 +288,10 @@ block_5:
         if (obj != NULL) {
             vt = FLD(obj, void *, 0x1A0);
             ((void (*)(void *, f32 *, s32))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, arg8);
-            d = func_802CF8D4(arg1, spE0);
+            d = approxPosDistance(arg1, spE0);
             if (d < arg6) {
                 thr = D_80340EC8 * arg7;
-                d2 = func_802CF698((s32) arg1, (s32) spE0);
+                d2 = calcAngularDistance((s32) arg1, (s32) spE0);
                 idx = var_s0_2 * 4;
                 if (d2 < thr) {
                     *(void **)((s8 *)arg2 + idx) = FLD(arg0, void *, 0x6F00);
@@ -306,14 +306,14 @@ block_5:
         if (func_8031877C(temp_s3) == 4) {
             temp_v1 = FLD(arg0, void *, 0x37FC);
             ((void (*)(void *, f32 *))FLD(temp_v1, void *, 0x64))(arg0 + FLD(temp_v1, s16, 0x60) + 0x365C, spE0);
-            d = func_802CF8D4(arg1, spE0);
+            d = approxPosDistance(arg1, spE0);
             lim = arg6;
             if (func_80319218(temp_s3) != 0) {
                 lim = 500.0f;
             }
             if (d < lim) {
                 thr = D_80340ECC * arg7;
-                d2 = func_802CF698((s32) arg1, (s32) spE0);
+                d2 = calcAngularDistance((s32) arg1, (s32) spE0);
                 if (d2 < thr) {
                     idx = var_s1 * 4;
                     if (d2 < var_fs0_2) {
@@ -336,14 +336,14 @@ block_5:
                     obj = FLD(var_s3_4, void *, 0x6EEC);
                     vt = FLD(obj, void *, 0x1A0);
                     ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, obj);
-                    d = func_802CF8D4(arg1, spE0);
+                    d = approxPosDistance(arg1, spE0);
                     lim = arg6;
                     if (func_80319218(FLD(var_s3_4, void *, 0x6EEC)) != 0) {
                         lim = 500.0f;
                     }
                     if (d < lim) {
                         thr = D_80340ED0 * arg7;
-                        d2 = func_802CF698((s32) arg1, (s32) spE0);
+                        d2 = calcAngularDistance((s32) arg1, (s32) spE0);
                         if (d2 < thr) {
                             idx = var_s1 * 4;
                             if (d2 < var_fs0_2) {
@@ -368,14 +368,14 @@ block_5:
         if (func_8031877C(arg0 + 0x365C) == 4) {
             temp_v1 = FLD(arg0, void *, 0x37FC);
             ((void (*)(void *, f32 *))FLD(temp_v1, void *, 0x64))(arg0 + FLD(temp_v1, s16, 0x60) + 0x365C, spE0);
-            d = func_802CF8D4(arg1, spE0);
+            d = approxPosDistance(arg1, spE0);
             lim = arg6;
             if (func_80319218(arg0 + 0x365C) != 0) {
                 lim = 500.0f;
             }
             if (d < lim) {
                 thr = D_80340ED4 * arg7;
-                d2 = func_802CF698((s32) arg1, (s32) spE0);
+                d2 = calcAngularDistance((s32) arg1, (s32) spE0);
                 idx = var_s0_2 * 4;
                 if (d2 < thr) {
                     *(void **)((s8 *)arg2 + idx) = arg0 + 0x365C;
@@ -392,14 +392,14 @@ block_5:
                     obj = FLD(var_s3_5, void *, 0x6EEC);
                     vt = FLD(obj, void *, 0x1A0);
                     ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, obj);
-                    d = func_802CF8D4(arg1, spE0);
+                    d = approxPosDistance(arg1, spE0);
                     lim = arg6;
                     if (func_80319218(FLD(var_s3_5, void *, 0x6EEC)) != 0) {
                         lim = 500.0f;
                     }
                     if (d < lim) {
                         thr = D_80340ED8 * arg7;
-                        d2 = func_802CF698((s32) arg1, (s32) spE0);
+                        d2 = calcAngularDistance((s32) arg1, (s32) spE0);
                         if (d2 < thr) {
                             idx = var_s1 * 4;
                             if (d2 < var_fs0_2) {

@@ -1,5 +1,5 @@
 s32 debugPrintf();
-extern void *gChanState;
+extern void *chanState;
 extern char sUvSobjGetIdsNotInMemFmt[];
 extern char gUvSobjIdList[];
 typedef struct 
@@ -23,7 +23,7 @@ s32 uvSobjGetIds(s32 arg0, s32 arg1, s32 **arg2)
   void *temp_a2;
   void *temp_t3;
   void *temp_v1;
-  temp_t3 = *((s32 *) ((*((s32 *) (((char *) gChanState) + 4))) + (arg0 * 4)));
+  temp_t3 = *((s32 *) ((*((s32 *) (((char *) chanState) + 4))) + (arg0 * 4)));
   var_a3 = 0;
   if (temp_t3 == NULL)
   {

@@ -2,7 +2,7 @@
 
 s32 debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
 s32 uvSprtGetId();                                /* extern */
-s32 func_802344F4(s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 applySpriteProps(s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_802F62C8(void *, s32);             /* extern */
 extern s32 D_803282B8;
 extern s32 D_803282CC;
@@ -42,7 +42,7 @@ extern void *gSlotBase;
     if (temp_v0 == -1) {
         debugPrintf(&D_803282B8, &D_803282CC, &D_803282EC, 0x3BB);
     }
-    func_802344F4((*(s32 *)((char *)(arg0) + 0xC)), 9, 0, 2, 0x14, 0xE1, 0);
+    applySpriteProps((*(s32 *)((char *)(arg0) + 0xC)), 9, 0, 2, 0x14, 0xE1, 0);
     temp_v0_2 = uvSprtGetId();
     (*(s32 *)((char *)(arg0) + 0x10)) = temp_v0_2;
     if (temp_v0_2 == -1) {

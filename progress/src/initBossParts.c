@@ -8,7 +8,7 @@ typedef struct
 {
   Vec3f v[3];
 } Vec3Block;
-s32 uvDobjAllocId(void);
+s32 allocEntityId(void);
 void mtxTranslateBy(void *, f32, f32, f32);
 void setMountYawRange(void *, f32);
 void setMountPitchRange(void *, f32);
@@ -29,11 +29,11 @@ extern Vec3Block D_80327B14;
   Vec3Block posTable;
   s32 i;
   void *obj;
-  i = uvDobjAllocId();
+  i = allocEntityId();
   *((s32 *) (boss + 4)) = i;
   uvDobjSetModel(i, 0x11D);
   uvDobjSetFlags(*((s32 *) (boss + 4)), 3);
-  i = uvDobjAllocId();
+  i = allocEntityId();
   *((s32 *) (boss + 0x280)) = i;
   uvDobjSetModel(i, 0x11E);
   uvDobjSetFlags(*((s32 *) (boss + 0x280)), 3);

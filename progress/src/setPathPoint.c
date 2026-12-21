@@ -1,6 +1,6 @@
-/* identical to func_802B21A4 (matched), with its names changed by decompdecomp */
-void func_802D4F90(void *, s32, f32, f32, f32);
+/* identical to storeSubPathPoint (matched), with its names changed by decompdecomp */
+void storePathPoint(void *, s32, f32, f32, f32);
 
-void setPathPoint(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
-    func_802D4F90((char *)arg0 + 0x1A4, arg1, arg2, arg3, arg4);
+/* Stores a point into the sub-path at +0x1A4 of the given path block (see storePathPoint). */ void setPathPoint(void *path, s32 index, f32 x, f32 y, f32 z) {
+    storePathPoint((char *)path + 0x1A4, index, x, y, z);
 }

@@ -1,5 +1,5 @@
 void *SystemHeap_Malloc(s32);
-char func_8031C3FC(void *);
+char initSubObjectBlock(void *);
 extern s32 D_8032C6C0;
 extern f32 D_80347838;
 extern f32 D_8034783C;
@@ -12,7 +12,7 @@ void *func_8031E3DC(void *arg0)
     s32 c20;
     s8 *temp;
     if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xF0)) != NULL)) {
-        do { func_8031C3FC(arg0); } while (0);
+        do { initSubObjectBlock(arg0); } while (0);
         c255 = 255.0f;
         half = 0.5f;
         temp = (s8 *)arg0;

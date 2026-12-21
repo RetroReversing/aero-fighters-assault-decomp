@@ -11,18 +11,18 @@ s32 uvGfxStatePop();
 s32 uvGfxStateSetFlags(s32);
 s32 uvGfxStateClearFlags(s32);
 s32 gfxSetRenderMode(s32);
-s32 copy_matrix(f32 *, s32);
+s32 mtxCopy(f32 *, s32);
 s32 math_mtx4Ortho(void *, f32, f32, f32, f32);
 s32 func_8023072C(void *, void *, u8);
-s32 func_8023413C(s32);
+s32 uvSprtDraw(s32);
 s32 getObjectSlot();
-u8 func_802AEE08(s32, s32);
+u8 getResultScore(s32, s32);
 s32 func_802B8708(void *, f32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, s32);
 f32 getPhaseProgress(s32);
 f32 getStatCurrent(s32);
 f32 getStatMax(s32);
 s32 math_mtx4Identity(f32 *);
-s32 update_rgba(s32, s32, s32, s32);
+s32 setTextRgba(s32, s32, s32, s32);
 extern s32 D_80326838;
 extern s32 D_80326840;
 extern s32 D_80326848;
@@ -35,7 +35,7 @@ extern f64 D_80341710;
 extern f64 D_80341718;
 typedef struct { f32 field_0; f32 field_1; } __repair_tentative_D_80341720;
 __repair_tentative_D_80341720 D_80341720;
-extern u8 D_80348B98;
+extern u8 gCoinCount;
 
 void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
     __repair_tentative_D_80341720 *__ptr_D_80341720 = &D_80341720;
@@ -96,7 +96,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
         uploadModelMtx(&spC8);
         uvGfxStateClearFlags(0x400000);
         uvGfxStateSetFlags(0x800000);
-        copy_matrix(&sp174, *(s32 *)((u8 *)arg0 + 0) + 0x7174);
+        mtxCopy(&sp174, *(s32 *)((u8 *)arg0 + 0) + 0x7174);
         math_mtx4Identity(&sp134);
         sp134 = sp174;
         func_80222E98(&sp134, 1);
@@ -257,7 +257,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
         if (var_v0_4 != 0) {
             var_s4_4 = 0x189;
         } else {
-            func_8023413C(*(s32 *)((u8 *)arg0 + 0x1C));
+            uvSprtDraw(*(s32 *)((u8 *)arg0 + 0x1C));
             var_s4_4 = 0xED;
         }
         func_802B8708(arg0, temp_fs0_2, var_s4_4, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, __ptr_D_80341720->field_0, 0.0f, 0.0f, 0.0f, __ptr_D_80341720->field_0, 3);
@@ -270,17 +270,17 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
         if (var_v0_5 != 0) {
             var_s4_5 = 0xF0;
         } else {
-            func_8023413C(*(s32 *)((u8 *)arg0 + 0x18));
+            uvSprtDraw(*(s32 *)((u8 *)arg0 + 0x18));
             var_s4_5 = 0x4E;
         }
         func_802B8708(arg0, temp_fs0_3, var_s4_5, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, __ptr_D_80341720->field_1, 0.0f, 0.0f, 0.0f, __ptr_D_80341720->field_1, 3);
         if (*(s32 *)((u8 *)arg0 + 0x78) & 0x4000) {
-            func_8023072C(&sp7C, &D_80326858, D_80348B98);
-            update_rgba(0, 0xFF, 0, 0x64);
+            func_8023072C(&sp7C, &D_80326858, gCoinCount);
+            setTextRgba(0, 0xFF, 0, 0x64);
             setTextFontIndex(7);
             drawTextAt(0x16, 0x45, &sp7C);
-            func_8023072C(&sp7C, &D_80326860, func_802AEE08(*(s32 *)((u8 *)arg0 + 0), 1));
-            update_rgba(0xFF, 0xFF, 0xFF, 0x64);
+            func_8023072C(&sp7C, &D_80326860, getResultScore(*(s32 *)((u8 *)arg0 + 0), 1));
+            setTextRgba(0xFF, 0xFF, 0xFF, 0x64);
             setTextFontIndex(4);
             drawTextAt(0x16, 0x12, &sp7C);
         }

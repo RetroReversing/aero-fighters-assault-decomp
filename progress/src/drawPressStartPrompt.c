@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
-M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK setTextRgba(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK flushSpriteDrawRequests();                            /* extern */
 s32 textCenteredX(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
@@ -25,10 +25,10 @@ extern M2C_UNK sStrPressStart;
     f32 timer;
 
     setTextFontIndex(1);
-    update_rgba(0, 0xFF, 0, 0xFF);
+    setTextRgba(0, 0xFF, 0, 0xFF);
     drawTextAt(0xFA, 0xB4, &sStrTmPressStart);
     setTextFontIndex(1);
-    update_rgba(0, 0xFF, 0, (s32) (M2C_FIELD(screen, f32 *, 0xB4) * 255.0f) & 0xFF);
+    setTextRgba(0, 0xFF, 0, (s32) (M2C_FIELD(screen, f32 *, 0xB4) * 255.0f) & 0xFF);
     drawTextAt(textCenteredX(&sStrPressStart, 0, 0x140), 0x19, &sStrPressStart);
     timer = M2C_FIELD(screen, f32 *, 0xBC);
     if (timer >= 6.0f) {

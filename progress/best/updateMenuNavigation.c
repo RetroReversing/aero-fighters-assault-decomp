@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 func_80223F4C(s32, s32); /* matched callee */
-void func_802B17F4(s32); /* matched callee */
+void playMenuSound(s32); /* matched callee */
 extern f32 D_8034278C;
 extern f32 D_80342790;
 extern f32 D_80342794;
@@ -231,6 +231,6 @@ switch_1_10:
         (*(s32 *)((s8 *)arg0 + 0x90)) = 3;
     }
     if (var_t0 != 0) {
-        func_802B17F4((*(s32 *)((s8 *)arg0 + 8)));
+        playMenuSound((*(s32 *)((s8 *)arg0 + 8)));
     }
 }

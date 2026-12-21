@@ -1,5 +1,5 @@
 u8 getVehicleActive(void *);
-s32 func_803183A0(void *);
+s32 getVehicleEntityId(void *);
 
 typedef struct {
     u8 pad_0[0x6EEC];
@@ -12,13 +12,13 @@ typedef struct {
     void *arr3[40];
 } Arg0Struct;
 
-/* Returns the first object in the first, second or third pool whose kind (from func_803183A0) matches; the first two pools must also pass the active check. */ void *findPoolObjectByKind(Arg0Struct *pools, s32 kind) {
+/* Returns the first object in the first, second or third pool whose kind (from getVehicleEntityId) matches; the first two pools must also pass the active check. */ void *findPoolObjectByKind(Arg0Struct *pools, s32 kind) {
     Arg0Struct *arg0_2 = pools;
     void *found = NULL;
     s32 i;
 
     for (i = 0; i < (s32)pools->count1; i++) {
-        if (arg0_2->arr1[i] != NULL && getVehicleActive(pools->arr1[i]) != 0 && func_803183A0(pools->arr1[i]) == kind) {
+        if (arg0_2->arr1[i] != NULL && getVehicleActive(pools->arr1[i]) != 0 && getVehicleEntityId(pools->arr1[i]) == kind) {
             found = pools->arr1[i];
             break;
         }
@@ -28,7 +28,7 @@ typedef struct {
     }
 
     for (i = 0; i < (s32)pools->count2; i++) {
-        if (pools->arr2[i] != NULL && getVehicleActive(pools->arr2[i]) != 0 && func_803183A0(pools->arr2[i]) == kind) {
+        if (pools->arr2[i] != NULL && getVehicleActive(pools->arr2[i]) != 0 && getVehicleEntityId(pools->arr2[i]) == kind) {
             found = pools->arr2[i];
             break;
         }
@@ -38,7 +38,7 @@ typedef struct {
     }
 
     for (i = 0; i < 40; i++) {
-        if (pools->arr3[i] == NULL || func_803183A0(pools->arr3[i]) != kind) {
+        if (pools->arr3[i] == NULL || getVehicleEntityId(pools->arr3[i]) != kind) {
             continue;
         }
         found = pools->arr3[i];

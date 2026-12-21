@@ -8797,7 +8797,7 @@ s32 __osSpSetPc(void* pc);
 #endif
 
 
-void Runtime_Init(void* start, u32 size);
+void runtimeInit(void* start, u32 size);
 
 #endif
 
@@ -9056,7 +9056,7 @@ void Runtime_ExecuteGlobalCtors(void) ;
                                    
  
 
-void Runtime_Init(void* start, u32 size) ;
+void runtimeInit(void* start, u32 size) ;
                 
                                                
      

@@ -12,40 +12,40 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-void resetSelectorBank(void *arg0) {
-    s32 var_v0;
-    void *var_v1;
+/* Resets the bank's 64 selector entries (0x24 bytes each, 4 per row) to defaults, then copies the field at +0x2928 into +0x2924. */ void resetSelectorBank(void *bank) {
+    s32 entryIndex;
+    void *entry;
 
-    var_v0 = 0;
-    var_v1 = arg0;
+    entryIndex = 0;
+    entry = bank;
     __repair_rows: {
-        var_v0 += 4;
-        M2C_FIELD(var_v1, s32 *, 0x202C) = 0;
-        M2C_FIELD(var_v1, f32 *, 0x2030) = 1.0f;
-        M2C_FIELD(var_v1, f32 *, 0x2034) = 1.0f;
-        M2C_FIELD(var_v1, u8 *, 0x2028) = 0xFF;
-        M2C_FIELD(var_v1, f32 *, 0x2024) = -1.0f;
-        M2C_FIELD(var_v1, s8 *, 0x2038) = 0;
-        M2C_FIELD(var_v1, s32 *, 0x2050) = 0;
-        M2C_FIELD(var_v1, f32 *, 0x2054) = 1.0f;
-        M2C_FIELD(var_v1, f32 *, 0x2058) = 1.0f;
-        M2C_FIELD(var_v1, u8 *, 0x204C) = 0xFF;
-        M2C_FIELD(var_v1, f32 *, 0x2048) = -1.0f;
-        M2C_FIELD(var_v1, s8 *, 0x205C) = 0;
-        M2C_FIELD(var_v1, s32 *, 0x2074) = 0;
-        M2C_FIELD(var_v1, f32 *, 0x2078) = 1.0f;
-        M2C_FIELD(var_v1, f32 *, 0x207C) = 1.0f;
-        M2C_FIELD(var_v1, u8 *, 0x2070) = 0xFF;
-        M2C_FIELD(var_v1, f32 *, 0x206C) = -1.0f;
-        M2C_FIELD(var_v1, s8 *, 0x2080) = 0;
-        M2C_FIELD(var_v1, s32 *, 0x2098) = 0;
-        M2C_FIELD(var_v1, f32 *, 0x209C) = 1.0f;
-        M2C_FIELD(var_v1, f32 *, 0x20A0) = 1.0f;
-        M2C_FIELD(var_v1, u8 *, 0x2094) = 0xFF;
-        M2C_FIELD(var_v1, f32 *, 0x2090) = -1.0f;
-        M2C_FIELD(var_v1, s8 *, 0x20A4) = 0;
-        var_v1 = (unsigned char *) var_v1 + 0x90;
+        entryIndex += 4;
+        M2C_FIELD(entry, s32 *, 0x202C) = 0;
+        M2C_FIELD(entry, f32 *, 0x2030) = 1.0f;
+        M2C_FIELD(entry, f32 *, 0x2034) = 1.0f;
+        M2C_FIELD(entry, u8 *, 0x2028) = 0xFF;
+        M2C_FIELD(entry, f32 *, 0x2024) = -1.0f;
+        M2C_FIELD(entry, s8 *, 0x2038) = 0;
+        M2C_FIELD(entry, s32 *, 0x2050) = 0;
+        M2C_FIELD(entry, f32 *, 0x2054) = 1.0f;
+        M2C_FIELD(entry, f32 *, 0x2058) = 1.0f;
+        M2C_FIELD(entry, u8 *, 0x204C) = 0xFF;
+        M2C_FIELD(entry, f32 *, 0x2048) = -1.0f;
+        M2C_FIELD(entry, s8 *, 0x205C) = 0;
+        M2C_FIELD(entry, s32 *, 0x2074) = 0;
+        M2C_FIELD(entry, f32 *, 0x2078) = 1.0f;
+        M2C_FIELD(entry, f32 *, 0x207C) = 1.0f;
+        M2C_FIELD(entry, u8 *, 0x2070) = 0xFF;
+        M2C_FIELD(entry, f32 *, 0x206C) = -1.0f;
+        M2C_FIELD(entry, s8 *, 0x2080) = 0;
+        M2C_FIELD(entry, s32 *, 0x2098) = 0;
+        M2C_FIELD(entry, f32 *, 0x209C) = 1.0f;
+        M2C_FIELD(entry, f32 *, 0x20A0) = 1.0f;
+        M2C_FIELD(entry, u8 *, 0x2094) = 0xFF;
+        M2C_FIELD(entry, f32 *, 0x2090) = -1.0f;
+        M2C_FIELD(entry, s8 *, 0x20A4) = 0;
+        entry = (unsigned char *) entry + 0x90;
     }
-if (var_v0 != 0x40) goto __repair_rows;
-    M2C_FIELD(arg0, s32 *, 0x2924) = (s32) M2C_FIELD(arg0, s32 *, 0x2928);
+if (entryIndex != 0x40) goto __repair_rows;
+    M2C_FIELD(bank, s32 *, 0x2924) = (s32) M2C_FIELD(bank, s32 *, 0x2928);
 }

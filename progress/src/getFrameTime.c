@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK gFrameTimeByBuf;
-extern u16 gActiveBufferIdx;
+extern u16 gActiveDrawBuf;
 extern f32 gFrameTimeOverride;
 
-f32 getFrameTime(void) {
+/* Returns the frame-time override if set, otherwise the frame time for the buffer not currently being drawn. */ f32 getFrameTime(void) {
     if (gFrameTimeOverride > 0.0f) {
         return gFrameTimeOverride;
     }
-    return *((f32 *)((s8 *)&gFrameTimeByBuf + ((gActiveBufferIdx ^ 1) * 4)));
+    return *((f32 *)((s8 *)&gFrameTimeByBuf + ((gActiveDrawBuf ^ 1) * 4)));
 }

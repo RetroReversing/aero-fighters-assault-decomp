@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 uvDobjAllocId();
+s32 allocEntityId();
 void mtxTranslateBy(void *, f32, f32, f32);
 void func_802C5708();
 void setMountYawRange(void *, f32);
@@ -25,7 +25,7 @@ void math_mtx4Identity(float *);
 s32 uvDobjSetModel();
 s32 uvDobjSetFlags();
 s32 debugPrintf();
-s32 func_802AA424();
+s32 spawnBossPart();
 s32 initWeaponMount();
 f32 func_803096D8();
 extern u8 D_8032B564[];
@@ -94,7 +94,7 @@ void func_80315DDC(u8 *arg0_in) {
   arg0 = arg0_in;
   arg0_in = 0;
 
-    temp_v0 = uvDobjAllocId();
+    temp_v0 = allocEntityId();
     (((Rec_func_80315DDC_arg0 *) arg0)->m4) = temp_v0;
     if (temp_v0 == 0xFFFF) {
         debugPrintf(D_8032B6B8, D_8032B6CC, D_8032B6EC, 0x97);
@@ -114,8 +114,8 @@ void func_80315DDC(u8 *arg0_in) {
     M2C_FIELD(temp_s0, s32 (**)(void *, s32), 0xB4)((((Rec_func_80315DDC_temp_s0 *) temp_s0)->mB0) + arg0, 1);
     (((Rec_func_80315DDC_arg0 *) arg0)->m44) = 9.0f;
     func_80318E00(arg0, func_803096D8(0x45480000, (((Rec_func_80315DDC_arg0 *) arg0)->m14), 1));
-    func_802AA424(gVehicleManager, (((Rec_func_80315DDC_arg0 *) arg0)->m4), 1, (((Rec_func_80315DDC_arg0 *) arg0)->m14));
-    func_802AA424(gVehicleManager, (((Rec_func_80315DDC_arg0 *) arg0)->m4), 2, (((Rec_func_80315DDC_arg0 *) arg0)->m14));
+    spawnBossPart(gVehicleManager, (((Rec_func_80315DDC_arg0 *) arg0)->m4), 1, (((Rec_func_80315DDC_arg0 *) arg0)->m14));
+    spawnBossPart(gVehicleManager, (((Rec_func_80315DDC_arg0 *) arg0)->m4), 2, (((Rec_func_80315DDC_arg0 *) arg0)->m14));
     math_mtx4Identity(&sp5C);
     mtxTranslateBy(&sp5C, 0.0f, 0.0f, 35.0f);
     var_s0 = arg0 + 0x2AC;

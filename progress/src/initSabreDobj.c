@@ -14,36 +14,36 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
-s32 uvDobjAllocId();                                /* extern */
+s32 allocEntityId();                                /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern M2C_UNK D_80328204;
 extern M2C_UNK D_80328218;
 extern M2C_UNK D_80328238;
 
-void initSabreDobj(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_t6;
-    s32 temp_v0;
+/* Gives a sabre object a display-object id (allocating one if it has none), sets its model and flags, resets its transform, and initialises its state fields. */ void initSabreDobj(u8 *obj, s32 arg1, s32 arg2, s32 arg3) {
+    s32 dobjId;
+    s32 newId;
 
-    temp_t6 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_t6 == 0xFFFF) {
-        temp_v0 = uvDobjAllocId();
-        M2C_FIELD(arg0, s32 *, 4) = temp_v0;
-        if (temp_v0 == 0xFFFF) {
+    dobjId = M2C_FIELD(obj, s32 *, 4);
+    if (dobjId == 0xFFFF) {
+        newId = allocEntityId();
+        M2C_FIELD(obj, s32 *, 4) = newId;
+        if (newId == 0xFFFF) {
             debugPrintf(&D_80328204, &D_80328218, &D_80328238, 0x45);
         }
-        temp_t6 = M2C_FIELD(arg0, s32 *, 4);
+        dobjId = M2C_FIELD(obj, s32 *, 4);
     }
-    uvDobjSetModel(temp_t6, 0x64);
-    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 2);
-    math_mtx4Identity(arg0 + 0xC);
-    M2C_FIELD(arg0, s32 *, 0x84) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x60) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x4C) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x58) = 2.0f;
-    M2C_FIELD(arg0, f32 *, 0x50) = 1000.0f;
-    M2C_FIELD(arg0, s8 *, 0x80) = 1;
-    M2C_FIELD(arg0, f32 *, 0x5C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0xC8) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x54) = 4.0f;
+    uvDobjSetModel(dobjId, 0x64);
+    uvDobjSetFlags(M2C_FIELD(obj, s32 *, 4), 2);
+    math_mtx4Identity(obj + 0xC);
+    M2C_FIELD(obj, s32 *, 0x84) = arg1;
+    M2C_FIELD(obj, s32 *, 0x60) = arg3;
+    M2C_FIELD(obj, s32 *, 0x4C) = arg2;
+    M2C_FIELD(obj, f32 *, 0x58) = 2.0f;
+    M2C_FIELD(obj, f32 *, 0x50) = 1000.0f;
+    M2C_FIELD(obj, s8 *, 0x80) = 1;
+    M2C_FIELD(obj, f32 *, 0x5C) = 0.0f;
+    M2C_FIELD(obj, f32 *, 0xC8) = 0.0f;
+    M2C_FIELD(obj, f32 *, 0x54) = 4.0f;
 }

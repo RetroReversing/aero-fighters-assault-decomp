@@ -1,7 +1,7 @@
 s32 math_mtx4Identity(f32 *);
-s32 func_8029F9FC(s32,  f32,  f32,  f32,  f32);
-s32 func_8029FAB4(s32, f32);
-s32 func_802AB448(s32, f32 *, s32, f32, f32, f32, f32, s32, s32);
+s32 setActorColors(s32,  f32,  f32,  f32,  f32);
+s32 stepObjBehaviour(s32, f32);
+s32 spawnPooledShot(s32, f32 *, s32, f32, f32, f32, f32, s32, s32);
 s32 findAimTargets(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
 s32 func_802C47B8(void *);
 s32 computeAimAngles(void *, s32, f32 *, f32 *, f32);
@@ -31,11 +31,11 @@ void func_802C403C(void *arg0, f32 arg1) {
         func_802C47B8(arg0);
         mtxRotateAxis(sp4C, sp98 + *(f32 *)((s8 *)arg0 + 0x104), 0x7A);
         mtxRotateAxis(sp4C, sp90 + *(f32 *)((s8 *)arg0 + 0x108), 0x78);
-        temp_v0 = func_802AB448(*(s32 *)arg0, sp4C, *(s32 *)((s8 *)arg0 + 0xE0), 600.0f, 3.0f, 100.0f, 5.0f, *(s32 *)((s8 *)arg0 + 0x8C), 0x11);
+        temp_v0 = spawnPooledShot(*(s32 *)arg0, sp4C, *(s32 *)((s8 *)arg0 + 0xE0), 600.0f, 3.0f, 100.0f, 5.0f, *(s32 *)((s8 *)arg0 + 0x8C), 0x11);
         if (temp_v0 != 0) {
             *(s32 *)&sp3C[3] = temp_v0;
-            func_8029FAB4(temp_v0, 10.0f);
-            func_8029F9FC(*(s32 *)&sp3C[3],  1.0f,  1.0f,  1.0f,  0.5f);
+            stepObjBehaviour(temp_v0, 10.0f);
+            setActorColors(*(s32 *)&sp3C[3],  1.0f,  1.0f,  1.0f,  0.5f);
         }
         *(f32 *)((s8 *)arg0 + 0xF4) = arg1;
         *(s32 *)((s8 *)arg0 + 0x18C) = *(s32 *)((s8 *)arg0 + 0x18C) - 1;

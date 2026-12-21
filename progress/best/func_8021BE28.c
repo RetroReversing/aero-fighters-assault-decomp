@@ -1,13 +1,13 @@
 void func_8020672C(s32, f32, u8 *, s32, f32, f32, s32, f64, f64);
-s32 func_8020802C(void *, f32, f32, f32, f32);
+s32 allPointsAbovePlane(void *, f32, f32, f32, f32);
 void uvModelGetProps(u16, s32, u8 *, s32);
-s32 func_8021C52C(void *, f32);
+s32 searchFloatTableBelow(void *, f32);
 void func_8021C5AC(void *, void *, s32);
-f32 func_8022AA40(f32);
+f32 f32Sqrt(f32);
 s32 debugPrintf(void *, u16, u8 *);
-extern void *gChanState;
+extern void *chanState;
 extern s32 sDobjsDrawModelNotInDatasetMsg;
-extern s32 gChanRecords;
+extern s32 chanRecords;
 extern s32 gEntityTable;
 extern s32 gResourceDataBase;
 extern s16 gProcessedEntityCount;
@@ -24,7 +24,7 @@ void func_8021BE28(u8 *arg0, s32 arg1) {
     f32 x, y, z, dx, dy, dz, d, w;
     s32 r;
 
-    s5 = ((s32)arg0 - gChanRecords) / 728;
+    s5 = ((s32)arg0 - chanRecords) / 728;
     if (arg1 == 0) {
         gProcessedEntityCount = 0;
     }
@@ -39,7 +39,7 @@ void func_8021BE28(u8 *arg0, s32 arg1) {
             if (id == 0xFFFF) goto next;
             if (!(e[8] & 2)) goto next;
             if (e[8] & 4) goto next;
-            s1 = *(void **)(*(u8 **)((u8 *)gChanState + 0x1C) + id * 4);
+            s1 = *(void **)(*(u8 **)((u8 *)chanState + 0x1C) + id * 4);
             if (s1 == NULL) {
                 u8 spC7b;
                 debugPrintf(&sDobjsDrawModelNotInDatasetMsg, id, &spC7b);
@@ -54,14 +54,14 @@ void func_8021BE28(u8 *arg0, s32 arg1) {
             dx = x - spA0[2];
             dy = y - spA0[1];
             dz = z - spA0[0];
-            d = func_8022AA40(dx * dx + dy * dy + dz * dz);
+            d = f32Sqrt(dx * dx + dy * dy + dz * dz);
             if (d < (*(f32 *)(arg0 + 0x134) + *(f32 *)(e + 0xC))) {
-                if ((e[8] & 0x40) || func_8020802C(arg0 + 0x218, dx, dy, dz, *(f32 *)(e + 0xC)) != 0) {
+                if ((e[8] & 0x40) || allPointsAbovePlane(arg0 + 0x218, dx, dy, dz, *(f32 *)(e + 0xC)) != 0) {
                     w = *(f32 *)(arg0 + 0x13C);
                     if (w == 1.0f) {
-                        r = func_8021C52C(s1, d);
+                        r = searchFloatTableBelow(s1, d);
                     } else {
-                        r = func_8021C52C(s1, w * d);
+                        r = searchFloatTableBelow(s1, w * d);
                     }
                     if (r == 0xFF) goto next;
                     if (arg1 != 0) {

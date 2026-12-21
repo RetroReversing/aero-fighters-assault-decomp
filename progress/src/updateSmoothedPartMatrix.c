@@ -16,11 +16,11 @@ extern "C" {
 #endif
 
 void scaleMatrix(f32 *, f32, f32, f32);
-f32 func_802AED10(void *);
-f32 func_802AED5C(void *);
+f32 getSlotBaseFloat(void *);
+f32 getVehicleFrameTime(void *);
 void mtxGetPosAndAngles(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void getEntityPartMatrix(s32, M2C_UNK, f32 *);
-void func_802CF03C(M2C_UNK, f32 *, f32 *, f32 *);
+void getChanPosition(M2C_UNK, f32 *, f32 *, f32 *);
 extern void *gSlotBase;
 extern void *gVehicleManager;
 extern f32 D_80341920[];
@@ -37,12 +37,12 @@ extern f32 D_80341924;
     f32 sp3C;
     void *temp_v0;
 
-    func_802AED5C(gVehicleManager);
-    func_802AED10(gSlotBase);
+    getVehicleFrameTime(gVehicleManager);
+    getSlotBaseFloat(gSlotBase);
     temp_v0 = M2C_FIELD(obj, void **, 0x1A0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32 *), 0x64)((void *)((s32)M2C_FIELD(temp_v0, s16 *, 0x60) + (s32)obj), partMtx);
     mtxGetPosAndAngles(partMtx, &posX, &posY, &posZ, (f32 *)((s8 *)obj + 0xB0), (f32 *)((s8 *)obj + 0xB4), &sp3C);
-    func_802CF03C(0, &targetX, &targetY, &targetZ);
+    getChanPosition(0, &targetX, &targetY, &targetZ);
     partMtx[12] = posX + (D_80341920[0] * (targetX - posX));
     partMtx[13] = posY + (D_80341920[0] * (targetY - posY));
     partMtx[14] = posZ + (D_80341920[0] * (targetZ - posZ));

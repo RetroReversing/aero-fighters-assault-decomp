@@ -1,5 +1,5 @@
 s32 setTextFontIndex();
-s32 update_rgba();
+s32 setTextRgba();
 s32 drawTextAt();
 s32 func_8023072C();
 f32 getActorDistSq();
@@ -43,10 +43,10 @@ extern u8 sGameMode[];
       }
       if (gameMode == 0xE)
       {
-        update_rgba(0, 0, 0, 0x96);
+        setTextRgba(0, 0, 0, 0x96);
         drawTextAt(textCenteredX(text, 0, 0x140) + 1, 0xD3, text);
       }
-      update_rgba(0, 0xFF, 0, 0x96);
+      setTextRgba(0, 0xFF, 0, 0x96);
       drawTextAt(textCenteredX(text, 0, 0x140), 0xD3, text);
     }
   }

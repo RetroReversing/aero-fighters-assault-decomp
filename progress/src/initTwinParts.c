@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 f32 randomUnitFloat();                                /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 M2C_UNK startSoundEmitter(s32, void *, M2C_UNK, s32, s32); /* extern */
-s32 func_80305E10(M2C_UNK, M2C_UNK);                /* extern */
+s32 sumVarArgs(M2C_UNK, M2C_UNK);                /* extern */
 extern s32 gSlotBase;
 extern f32 D_80343470;
 
@@ -40,10 +40,10 @@ extern f32 D_80343470;
     do { M2C_FIELD(subObj, M2C_UNK (**)(void *, M2C_UNK, void *), 0x1C)(M2C_FIELD(subObj, s16 *, 0x18) + obj, 0xBECCCCCD, pos); } while (0);
     subObj = M2C_FIELD(obj, M2C_UNK **, 0x308);
     M2C_FIELD(subObj, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(subObj, s16 *, 0x18) + obj + 0x258, 0xBF4CCCCD);
-    copy_matrix(obj + 4, mtx);
+    mtxCopy(obj + 4, mtx);
     M2C_FIELD(obj, s8 *, 0xAC) = 1;
     { f32 roll = randomUnitFloat(); mtxRotateAxis((f32 *)mtx, D_80343470 * roll, 0x7A); }
-    copy_matrix(obj + 0x25C, mtx);
+    mtxCopy(obj + 0x25C, mtx);
     M2C_FIELD(obj, s8 *, 0x304) = 1;
-    startSoundEmitter(slotBase + 0x8F4, obj + 0x34C, 0x13, func_80305E10(0x2710, 0), 0x38);
+    startSoundEmitter(slotBase + 0x8F4, obj + 0x34C, 0x13, sumVarArgs(0x2710, 0), 0x38);
 }

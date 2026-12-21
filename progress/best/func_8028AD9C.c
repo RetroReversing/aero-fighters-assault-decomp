@@ -19,7 +19,7 @@ void getChanMatrix();
 f32 randomUnitFloat();
 void func_8028ACF4();
 f32 fastSin(f32);
-s32 func_80320264();
+s32 transformVec3ByMtx();
 extern char D_80323490[];
 extern f64 D_8033EB28;
 extern f32 D_8033EB30;
@@ -78,7 +78,7 @@ void func_8028AD9C(s8 *arg0, f32 arg1) {
         M2C_FIELD(var_s1, f32 *, 0x1194) = (f32) ((temp_fs0 + 1.0f) * temp_fs1);
     M2C_FIELD(var_s1, f32 *, 0x1198) = 0.0f;
         M2C_FIELD(var_s1, f32 *, 0x119C) = temp_ft0;
-        func_80320264((limit = 0xF, var_s4), var_s4, &sp100);
+        transformVec3ByMtx((limit = 0xF, var_s4), var_s4, &sp100);
         temp_fs0 = M2C_FIELD(arg0, f32 *, 0x1300);
         M2C_FIELD(var_s1, f32 *, 0x1194) = (f32) (M2C_FIELD(var_s1, f32 *, 0x1194) * temp_fs0);
         M2C_FIELD(var_s1, f32 *, 0x1198) = (f32) (M2C_FIELD(var_s1, f32 *, 0x1198) * temp_fs0);

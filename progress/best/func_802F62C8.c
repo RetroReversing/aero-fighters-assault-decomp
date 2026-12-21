@@ -20,7 +20,7 @@ s32 getVehicleState(void *); /* matched callee */
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf();        /* extern */
 u8 *uvSprtGetId();                                /* extern */
-M2C_UNK func_802344F4(u8 *, M2C_UNK, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK applySpriteProps(u8 *, M2C_UNK, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 extern M2C_UNK D_803288A0;
 extern M2C_UNK D_803288E8;
@@ -35,7 +35,7 @@ extern M2C_UNK D_80328A74;
 extern M2C_UNK D_80328A90;
 extern M2C_UNK D_80328AD4;
 extern s32 gSlotBase;
-extern M2C_UNK D_80348B50;
+extern M2C_UNK menuCursorFlags;
 extern u8 D_80348B6D;
 extern u8 D_80348BB7;
 
@@ -107,7 +107,7 @@ switch_1_12:
             M2C_FIELD(arg0, u8 **, 0x50) = uvSprtGetId();
             M2C_FIELD(arg0, u8 **, 0x54) = uvSprtGetId();
             M2C_FIELD(arg0, u8 **, 0x58) = uvSprtGetId();
-            var_a0 = M2C_FIELD(&D_80348B50, u8 *, 0x67);
+            var_a0 = M2C_FIELD(&menuCursorFlags, u8 *, 0x67);
             var_a1 = &D_80348B6D;
             if ((s32) var_a0 > 0) {
                 var_v1_3 = &sp54[0];
@@ -147,7 +147,7 @@ switch_1_12:
                 temp_t7 = M2C_FIELD(arg0, u8 **, 0x50);
                 sp38 = temp_t7;
                 if (temp_t7 != (u8 *)-1) {
-                    func_802344F4(temp_t7, 9, sp54[0], 2, 0x2D, 0xBE, 0xB, 0, 0);
+                    applySpriteProps(temp_t7, 9, sp54[0], 2, 0x2D, 0xBE, 0xB, 0, 0);
                     var_a0 = D_80348BB7;
                 }
             }
@@ -155,14 +155,14 @@ switch_1_12:
                 temp_t2 = M2C_FIELD(arg0, u8 **, 0x54);
                 sp38 = temp_t2;
                 if (temp_t2 != (u8 *)-1) {
-                    func_802344F4(temp_t2, 9, sp58, 2, 0x2D, 0x8E, 0xB, 0, 0);
+                    applySpriteProps(temp_t2, 9, sp58, 2, 0x2D, 0x8E, 0xB, 0, 0);
                     var_a0 = D_80348BB7;
                 }
             }
             if ((s32) var_a0 >= 3) {
                 temp_a0 = M2C_FIELD(arg0, u8 **, 0x58);
                 if (temp_a0 != (u8 *)-1) {
-                    func_802344F4(temp_a0, 9, sp5C, 2, 0x2D, 0x5E, 0xB, 0, 0);
+                    applySpriteProps(temp_a0, 9, sp5C, 2, 0x2D, 0x5E, 0xB, 0, 0);
                     return;
                 }
             }
@@ -171,18 +171,18 @@ switch_1_12:
         case 1:                                     /* switch 2 */
 switch_1_13:
             M2C_FIELD(arg0, u8 **, 0x50) = uvSprtGetId();
-            if ((s32) M2C_FIELD(&D_80348B50, u8 *, 0x68) > 0) {
-                if (M2C_FIELD(&D_80348B50, u8 *, 0x2F) & 1) {
+            if ((s32) M2C_FIELD(&menuCursorFlags, u8 *, 0x68) > 0) {
+                if (M2C_FIELD(&menuCursorFlags, u8 *, 0x2F) & 1) {
                     sp54[0] = 0x17;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x2F) & 2) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x2F) & 2) {
                     sp54[0] = 0x18;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x2F) & 4) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x2F) & 4) {
                     sp54[0] = 0x19;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x2F) & 8) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x2F) & 8) {
                     sp54[0] = 0x16;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x2F) & 0x10) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x2F) & 0x10) {
                     sp54[0] = 0x1A;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x2F) & 0x20) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x2F) & 0x20) {
                     sp54[0] = 0x1B;
                 } else {
                     sp54[0] = 0x17;
@@ -191,7 +191,7 @@ switch_1_13:
                 }
                 temp_a0_2 = M2C_FIELD(arg0, u8 **, 0x50);
                 if (temp_a0_2 != (u8 *)-1) {
-                    func_802344F4(temp_a0_2, 9, sp54[0], 2, 0x2A, 0x8E, 0xB, 0, 0);
+                    applySpriteProps(temp_a0_2, 9, sp54[0], 2, 0x2A, 0x8E, 0xB, 0, 0);
                     return;
                 }
             }
@@ -199,18 +199,18 @@ switch_1_13:
         case 2:                                     /* switch 2 */
 switch_1_14:
             M2C_FIELD(arg0, u8 **, 0x50) = uvSprtGetId();
-            if ((s32) M2C_FIELD(&D_80348B50, u8 *, 0x69) > 0) {
-                if (M2C_FIELD(&D_80348B50, u8 *, 0x37) & 1) {
+            if ((s32) M2C_FIELD(&menuCursorFlags, u8 *, 0x69) > 0) {
+                if (M2C_FIELD(&menuCursorFlags, u8 *, 0x37) & 1) {
                     sp54[0] = 0x17;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x37) & 2) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x37) & 2) {
                     sp54[0] = 0x18;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x37) & 4) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x37) & 4) {
                     sp54[0] = 0x19;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x37) & 8) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x37) & 8) {
                     sp54[0] = 0x16;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x37) & 0x10) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x37) & 0x10) {
                     sp54[0] = 0x1A;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x37) & 0x20) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x37) & 0x20) {
                     sp54[0] = 0x1B;
                 } else {
                     sp54[0] = 0x17;
@@ -219,7 +219,7 @@ switch_1_14:
                 }
                 temp_a0_3 = M2C_FIELD(arg0, u8 **, 0x50);
                 if (temp_a0_3 != (u8 *)-1) {
-                    func_802344F4(temp_a0_3, 9, sp54[0], 2, 0x2A, 0x8E, 0xB, 0, 0);
+                    applySpriteProps(temp_a0_3, 9, sp54[0], 2, 0x2A, 0x8E, 0xB, 0, 0);
                     return;
                 }
             }
@@ -227,18 +227,18 @@ switch_1_14:
         case 3:                                     /* switch 2 */
 switch_1_15:
             M2C_FIELD(arg0, u8 **, 0x50) = uvSprtGetId();
-            if ((s32) M2C_FIELD(&D_80348B50, u8 *, 0x6A) > 0) {
-                if (M2C_FIELD(&D_80348B50, u8 *, 0x3F) & 1) {
+            if ((s32) M2C_FIELD(&menuCursorFlags, u8 *, 0x6A) > 0) {
+                if (M2C_FIELD(&menuCursorFlags, u8 *, 0x3F) & 1) {
                     sp54[0] = 0x17;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x3F) & 2) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x3F) & 2) {
                     sp54[0] = 0x18;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x3F) & 4) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x3F) & 4) {
                     sp54[0] = 0x19;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x3F) & 8) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x3F) & 8) {
                     sp54[0] = 0x16;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x3F) & 0x10) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x3F) & 0x10) {
                     sp54[0] = 0x1A;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x3F) & 0x20) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x3F) & 0x20) {
                     sp54[0] = 0x1B;
                 } else {
                     sp54[0] = 0x17;
@@ -247,7 +247,7 @@ switch_1_15:
                 }
                 temp_a0_4 = M2C_FIELD(arg0, u8 **, 0x50);
                 if (temp_a0_4 != (u8 *)-1) {
-                    func_802344F4(temp_a0_4, 9, sp54[0], 2, 0x2A, 0x8E, 0xB, 0, 0);
+                    applySpriteProps(temp_a0_4, 9, sp54[0], 2, 0x2A, 0x8E, 0xB, 0, 0);
                     return;
                 }
             }
@@ -255,18 +255,18 @@ switch_1_15:
         case 4:                                     /* switch 2 */
 switch_1_16:
             M2C_FIELD(arg0, u8 **, 0x50) = uvSprtGetId();
-            if ((s32) M2C_FIELD(&D_80348B50, u8 *, 0x6B) > 0) {
-                if (M2C_FIELD(&D_80348B50, u8 *, 0x47) & 1) {
+            if ((s32) M2C_FIELD(&menuCursorFlags, u8 *, 0x6B) > 0) {
+                if (M2C_FIELD(&menuCursorFlags, u8 *, 0x47) & 1) {
                     sp54[0] = 0x17;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x47) & 2) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x47) & 2) {
                     sp54[0] = 0x18;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x47) & 4) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x47) & 4) {
                     sp54[0] = 0x19;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x47) & 8) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x47) & 8) {
                     sp54[0] = 0x16;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x47) & 0x10) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x47) & 0x10) {
                     sp54[0] = 0x1A;
-                } else if (M2C_FIELD(&D_80348B50, u8 *, 0x47) & 0x20) {
+                } else if (M2C_FIELD(&menuCursorFlags, u8 *, 0x47) & 0x20) {
                     sp54[0] = 0x1B;
                 } else {
                     sp54[0] = 0x17;
@@ -275,7 +275,7 @@ switch_1_16:
                 }
                 temp_a0_5 = M2C_FIELD(arg0, u8 **, 0x50);
                 if (temp_a0_5 != (u8 *)-1) {
-                    func_802344F4(temp_a0_5, 9, sp54[0], 2, 0x2A, 0x8E, 0xB, 0, 0);
+                    applySpriteProps(temp_a0_5, 9, sp54[0], 2, 0x2A, 0x8E, 0xB, 0, 0);
                     return;
                 }
             }
@@ -304,7 +304,7 @@ switch_1_17:
             }
             temp_a0_6 = M2C_FIELD(arg0, u8 **, 0x5C);
             if (temp_a0_6 != (u8 *)-1) {
-                func_802344F4(temp_a0_6, 9, sp54[0], 2, 0x30, 0xAA, 0xB, 0, 0);
+                applySpriteProps(temp_a0_6, 9, sp54[0], 2, 0x30, 0xAA, 0xB, 0, 0);
             }
             break;
         }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 f32 func_802D2574(void *); /* matched callee */
@@ -92,7 +92,7 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
         sp30 = temp_fv0_2;
         mtxRotateAxis(&spD8, temp_fv0_2, 0x78);
         mtxTranslateBy(&spD8, 0.0f, M2C_FIELD(arg0, f32 *, 0xA8) * 2.0f, 0.0f);
-        copy_matrix(sp98, &spD8);
+        mtxCopy(sp98, &spD8);
         mtxRotateAxis(sp98, sp2C, 0x7A);
         mtxRotateAxis(sp98, sp30, 0x78);
         mtxTranslateBy(sp98, 0.0f, M2C_FIELD(arg0, f32 *, 0xA8) * 2.0f, 0.0f);
@@ -132,7 +132,7 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
         mtxRotateAxis(&spD8, sp15C * 3.0f, 0x7A);
         mtxRotateAxis(&spD8, sp158 * 3.0f, 0x78);
         mtxTranslateBy(&spD8, 0.0f, M2C_FIELD(arg0, f32 *, 0xA8) * 3.0f, 0.0f);
-        copy_matrix(&sp34, &spD8);
+        mtxCopy(&sp34, &spD8);
         sp6C -= 50.0f;
         M2C_FIELD(arg0, s8 *, 0x5F8) = 0;
         if ((sp78 == 5) && (sp7C != 7)) {

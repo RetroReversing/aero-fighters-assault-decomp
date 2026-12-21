@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 extern char gChannelRecords[];
 
-s32 isButtonJustPressed(s32 arg0, s32 arg1) {
-    void *temp_v0;
+/* Returns 1 if any button in buttonMask went down this frame on the controller channel (held now, not held last frame), else 0. */ s32 isButtonJustPressed(s32 channel, s32 buttonMask) {
+    void *record;
 
-    temp_v0 = (arg0 * 0x1C) + gChannelRecords;
-    if ((M2C_FIELD(temp_v0, s32 *, 0x10) & arg1) && !(M2C_FIELD(temp_v0, s32 *, 0x14) & arg1)) {
+    record = (channel * 0x1C) + gChannelRecords;
+    if ((M2C_FIELD(record, s32 *, 0x10) & buttonMask) && !(M2C_FIELD(record, s32 *, 0x14) & buttonMask)) {
         return 1;
     }
     return 0;

@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 
 s32 func_80212E24(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK sobjSetProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_802AAD80(s32);                         /* extern */
+M2C_UNK spawnDustFx(s32);                         /* extern */
 void *getAuxSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK setSubObjectLink(void *);                      /* extern */
-M2C_UNK func_802FD654();                            /* extern */
-M2C_UNK func_802FD6C0(void *);                      /* extern */
+M2C_UNK initShuttleStats();                            /* extern */
+M2C_UNK queueObjResources(void *);                      /* extern */
 M2C_UNK initTrackPaths(void *);                      /* extern */
 M2C_UNK func_802FDC3C(void *);                      /* extern */
 M2C_UNK setFireBaseChanceMode1();                            /* extern */
@@ -40,10 +40,10 @@ s32 func_802FED98(u8 *arg0_in_in, s32 arg1, M2C_UNK arg2, f32 unused_parameter, 
   arg0 = arg0_in;
   arg0_in = 0;
 
-    func_802FD654();
+    initShuttleStats();
     initTrackPaths(arg0);
     func_802FDC3C(arg0);
-    do { func_802FD6C0(arg0); } while (0);
+    do { queueObjResources(arg0); } while (0);
     temp_v0 = M2C_FIELD(arg3, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + arg3, 4);
     setObjectPosition(arg3, 0x44F3C000, 0xC4F3C000, 0x42C80000);
@@ -53,7 +53,7 @@ s32 func_802FED98(u8 *arg0_in_in, s32 arg1, M2C_UNK arg2, f32 unused_parameter, 
     setSubObjectLink(temp_v0_2);
     setFireBaseChanceMode2();
     setFireBaseChanceMode1();
-    func_802AAD80(arg1);
+    spawnDustFx(arg1);
     temp_v0_3 = func_80212E24(0xB, 0xC3480000, 0xC3870000, 0x42C80000);
     M2C_FIELD(arg0, s32 *, 0x9B30) = temp_v0_3;
     sobjSetProps(temp_v0_3, 2, 2, 0);

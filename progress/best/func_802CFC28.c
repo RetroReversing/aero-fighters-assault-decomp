@@ -1,7 +1,7 @@
 s32 math_mtx4Identity(void *);
 s32 mtxTranslateBy(void *, s32, s32, s32);
-f32 func_8022AA40(f32);
-f32 func_8022ADA8(f32, f32);
+f32 f32Sqrt(f32);
+f32 vec2Dist(f32, f32);
 f32 approxAtan2(f32, f32);
 s32 mtxRotateAxis(void *, f32, s32);
 f32 approxLength3(f32, f32, f32);
@@ -32,7 +32,7 @@ void func_802CFC28(void *arg0, void *arg1, void *arg2)
   f32 temp_ft2;
   temp_fv0 = *((f32 *) (((char *) arg1) + 0x10));
   temp_fv1 = *((f32 *) (((char *) arg1) + 0x14));
-  sp2C = func_8022AA40((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1));
+  sp2C = f32Sqrt((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1));
   approxAtan2(-(*((f32 *) (((char *) arg1) + 0x10))), *((f32 *) (((char *) arg1) + 0x14)));
   approxAtan2(*((f32 *) (((char *) arg1) + 0x18)), sp2C);
   approxAtan2(-(*((f32 *) (((char *) arg1) + 8))), *((f32 *) (((char *) arg1) + 0x28)));
@@ -46,7 +46,7 @@ void func_802CFC28(void *arg0, void *arg1, void *arg2)
   sp24 = temp_fa1;
   sp28 = temp_fa0;
   sp34 = approxLength3(temp_fa0, temp_fa1, temp_ft0);
-  temp_fv1_2 = func_8022ADA8(temp_fa0, temp_fa1);
+  temp_fv1_2 = vec2Dist(temp_fa0, temp_fa1);
   if ((sp24 == 0.0f) && (sp28 >= 0.0f))
   {
     var_ft5 = 0.0f;

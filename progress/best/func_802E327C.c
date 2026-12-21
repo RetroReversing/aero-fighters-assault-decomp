@@ -18,10 +18,10 @@ s32 mtxSetFromPosAngles(f32, f32, f32, s32, f32, f32, s32 *); /* extern */
 f32 approxLength3(f32, f32, f32);                   /* extern */
 s32 func_802D254C(void *);                      /* extern */
 f32 func_802D2574(void *);                          /* extern */
-f32 func_802D25E0(void *);                          /* extern */
+f32 getSubObjectF32(void *);                          /* extern */
 f32 func_802D25E8(void *);                          /* extern */
 s32 func_802D273C(void *, f32, f32, s32);   /* extern */
-s32 func_802D2910(void *, f32);                 /* extern */
+s32 setVehicleVelocity(void *, f32);                 /* extern */
 s32 func_802D6440(void *, f32);                 /* extern */
 s32 func_802D644C(void *, s32);             /* extern */
 s32 func_802D6454(void *);                          /* extern */
@@ -29,7 +29,7 @@ f32 fastSin(f32);                             /* extern */
 s32 startSoundEmitter(s32, s32 *, s32, s32, s32); /* extern */
 s32 setEmitterPitch(s32, s32 *, s32);     /* extern */
 s32 setMixerChannelGain(s32, s32 *, s32);     /* extern */
-s32 func_80305E10(s32, s32);                /* extern */
+s32 sumVarArgs(s32, s32);                /* extern */
 extern u8 sGameMode;
 extern s32 D_8032AA94;
 extern s32 D_8032AA98;
@@ -225,7 +225,7 @@ void func_802E327C(u8 *arg0_in, f32 arg1, f32 arg2) {
   arg0 = arg0_in;
 
     func_802D254C((((Rec_func_802E327C_arg0 *) arg0)->mC));
-    sp144 = func_802D25E0((((Rec_func_802E327C_arg0 *) arg0)->mC));
+    sp144 = getSubObjectF32((((Rec_func_802E327C_arg0 *) arg0)->mC));
     sp140 = func_802D25E8((((Rec_func_802E327C_arg0 *) arg0)->mC));
     sp130 = func_802D2574((((Rec_func_802E327C_arg0 *) arg0)->mC));
     temp = (((Rec_func_802E327C_arg0 *) arg0)->mC);
@@ -534,7 +534,7 @@ block_65:
             if (((((Rec_func_802E327C_arg0 *) arg0)->m18) == 2) && (sGameMode == 0xE) && ((((Rec_func_802E327C_arg0 *) arg0)->m941) == 0) && ((temp_s0_7 = (((Rec_func_802E327C_arg0 *) arg0)->m1A0), (*(s32 (**)(void *, s32 *))((s8 *)temp_s0_7 + 0x64))((((Rec_func_802E327C_temp_s0_7 *) temp_s0_7)->m60) + arg0, &sp84), sp78 = spBC, sp80 = spB4, sp7C = spB8, sp50 = approxLength3(spB4 - D_80343E00, spB8 - D_80343E04, spBC - 177.0f), temp_fv1_3 = sp78 - 177.0f, sp38 = temp_fv1_3, sp4C = approxLength3(sp80 - D_80343E08, sp7C - D_80343E0C, temp_fv1_3), temp_fv0_4 = approxLength3(sp80 - D_80343E10, sp7C - D_80343E14, sp38), (sp50 < 35.0f)) || (sp4C < 35.0f) || (temp_fv0_4 < 35.0f)))
             {
                 stackBlock40.sp44 = 0xFF;
-                startSoundEmitter(gVehicleManager + 0x8F4, &stackBlock40, 0x69, func_80305E10(0x1F40, 0), 0x30);
+                startSoundEmitter(gVehicleManager + 0x8F4, &stackBlock40, 0x69, sumVarArgs(0x1F40, 0), 0x30);
                 setEmitterPitch(gVehicleManager + 0x8F4, &stackBlock40, 0x3F800000);
                 setMixerChannelGain(gVehicleManager + 0x8F4, &stackBlock40, 0x3F800000);
                 (((Rec_func_802E327C_arg0 *) arg0)->m941) = 1U;
@@ -649,5 +649,5 @@ if (((((Rec_func_802E327C_arg0 *) arg0)->m20) & 0xFF) == 1)
     sp150 = temp_ft0;
     func_802D273C((((Rec_func_802E327C_arg0 *) arg0)->mC), sp154, temp_ft0, 0);
     func_802D6440(sp30, (((Rec_func_802E327C_arg0 *) arg0)->m7BC) + (((Rec_func_802E327C_arg0 *) arg0)->m7C0));
-    func_802D2910((((Rec_func_802E327C_arg0 *) arg0)->mC), sp148);
+    setVehicleVelocity((((Rec_func_802E327C_arg0 *) arg0)->mC), sp148);
 }

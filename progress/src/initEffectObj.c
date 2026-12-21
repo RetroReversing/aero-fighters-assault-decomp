@@ -1,6 +1,6 @@
 extern f32 D_8033E910;
 extern "C" {
-void copy_matrix(s8 *arg0, s32 arg1);
+void mtxCopy(s8 *arg0, s32 arg1);
 void setObjFlag6(s8 *obj, u8 on);
 void setObjFlag4(s8 *obj, u8 on);
 void setObjFlag5(s8 *obj, u16 on);
@@ -23,7 +23,7 @@ struct SubObj : public SubData {
     virtual void v2(f32);
     virtual void v3(s32, f32);
     inline void set_mtx(s32 arg1) {
-        copy_matrix(mtx, arg1);
+        mtxCopy(mtx, arg1);
         dirty = 1;
     }
     inline SubObj *self() { return this; }

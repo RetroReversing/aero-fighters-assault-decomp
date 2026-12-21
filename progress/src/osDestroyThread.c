@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK __osDequeueThread(s32, void *);             /* extern */
-s32 func_80241760();                                /* extern */
-M2C_UNK func_80241780(s32);                         /* extern */
+s32 osDisableInt();                                /* extern */
+M2C_UNK osRestoreInt(s32);                         /* extern */
 M2C_UNK func_80241F54();                            /* extern */
 extern void *__osActiveQueue;
 extern void *__osRunningThread;
@@ -24,7 +24,7 @@ extern void *__osRunningThread;
     register void *prevThread;
     register void *curThread;
 
-    savedIntMask = func_80241760();
+    savedIntMask = osDisableInt();
     if (thread == NULL) {
         thread = __osRunningThread;
     } else if (M2C_FIELD(thread, u16 *, 0x10) != 1) {
@@ -51,5 +51,5 @@ loop_7:
     if (thread == __osRunningThread) {
         func_80241F54();
     }
-    func_80241780(savedIntMask);
+    osRestoreInt(savedIntMask);
 }

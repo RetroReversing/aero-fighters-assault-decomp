@@ -1,7 +1,7 @@
-extern void *gChanState;
+extern void *chanState;
 extern u8 sMsgAnimGetLinePoseNotDefined[];
 void debugPrintf(void *);
-f32 func_8022AA40(f32, f32, s32, s32, s32);
+f32 f32Sqrt(f32, f32, s32, s32, s32);
 
 void func_80200C28(u8 *arg0, s32 arg1, f32 arg2) {
     u8 *s7;
@@ -35,7 +35,7 @@ void func_80200C28(u8 *arg0, s32 arg1, f32 arg2) {
     s32 n;
     s32 t5;
 
-    s7 = ((u8 **)(*(u8 **)((u8 *)gChanState + 0x3C)))[arg1];
+    s7 = ((u8 **)(*(u8 **)((u8 *)chanState + 0x3C)))[arg1];
     if (s7 == NULL) {
         debugPrintf(sMsgAnimGetLinePoseNotDefined);
         return;
@@ -117,7 +117,7 @@ void func_80200C28(u8 *arg0, s32 arg1, f32 arg2) {
                 o[3] = vj[3] * fs0 + vi[3] * ft5;
                 if ((*(u8 **)(node + 0x1C))[i] != 0) {
                     sq = (o[3] * o[3]) + (((o[0] * o[0]) + (o[1] * o[1])) + (o[2] * o[2]));
-                    ret = func_8022AA40(sq, o[1], (s32)tab, i, j);
+                    ret = f32Sqrt(sq, o[1], (s32)tab, i, j);
                     if (ret != 0.0f) {
                         inv = 1.0f / ret;
                         o[0] = o[0] * inv;

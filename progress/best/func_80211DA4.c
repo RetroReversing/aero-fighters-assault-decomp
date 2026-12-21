@@ -25,7 +25,7 @@ s32 func_802160EC();
 s32 func_80218884(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
 u16 func_80218EAC(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
 s32 debugPrintf();
-extern void *gChanState;
+extern void *chanState;
 extern char sUvTerraGetSegTerraUndefinedMsg[];
 extern f32 sSpatialEdgeEpsilon;
 extern f32 sSpatialEdgeEpsilonAlt;
@@ -163,7 +163,7 @@ s32 func_80211DA4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         *arg8 = 0;
         return 0;
     }
-    temp_v0 = *(s32 *)((((Rec_func_80211DA4_D_8024E710 *) gChanState)->m4) + (arg0 * 4));
+    temp_v0 = *(s32 *)((((Rec_func_80211DA4_D_8024E710 *) chanState)->m4) + (arg0 * 4));
     sp184 = temp_v0;
     if (temp_v0 == NULL) {
         sp184 = temp_v0;

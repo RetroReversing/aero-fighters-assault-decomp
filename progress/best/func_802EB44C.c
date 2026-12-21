@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 void setTextFontIndex(s32); /* matched callee */
 void func_8021E6EC(f64, f64); /* matched callee */
-void func_802F61B0(void *, s32); /* matched callee */
-void update_rgba(u8, u8, u8, u8); /* matched callee */
+void setupSpriteStack(void *, s32); /* matched callee */
+void setTextRgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
@@ -233,7 +233,7 @@ void func_802EB44C(void *arg0) {
             break;
         }
     }
-    update_rgba(0U, 0U, 0U, 0xFFU);
+    setTextRgba(0U, 0U, 0U, 0xFFU);
     setTextFontIndex(7);
     temp_t0 = (((Rec_func_802EB44C_arg0 *) arg0)->m1D4);
     temp_t1 = (((Rec_func_802EB44C_arg0 *) arg0)->m1CC);
@@ -252,16 +252,16 @@ void func_802EB44C(void *arg0) {
     flushSpriteDrawRequests();
     updateFighterSelectRows(arg0, 3);
     if (((((Rec_func_802EB44C_arg0 *) arg0)->m1BC) == 7) && (sGameMode != 0xD)) {
-        func_802F61B0(arg0, 4);
-        update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+        setupSpriteStack(arg0, 4);
+        setTextRgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
         setTextFontIndex(1);
         drawTextAt(0x28, 0xB0, &D_80328428);
         drawTextAt(0x28, 0x98, &D_80328434);
         drawTextAt(0x28, 0x80, &D_80328444);
         drawTextAt(0x28, 0x68, &D_80328454);
     } else {
-        func_802F61B0(arg0, 3);
-        update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+        setupSpriteStack(arg0, 3);
+        setTextRgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
         setTextFontIndex(1);
         drawTextAt(0x28, 0xB0, &D_80328460);
         drawTextAt(0x28, 0x98, &D_8032846C);
@@ -269,7 +269,7 @@ void func_802EB44C(void *arg0) {
     }
     setTextFontIndex(0);
     func_8021E6EC(D_803442C0, D_803442C0);
-    update_rgba(0U, 0U, 0U, 0xFFU);
+    setTextRgba(0U, 0U, 0U, 0xFFU);
     drawTextAt(0x28, 0x26, &D_8032848C);
     flushSpriteDrawRequests();
 }

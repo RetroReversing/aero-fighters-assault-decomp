@@ -1,33 +1,33 @@
 s32 setEmitterVolume(u8, f32, void *);
 s32 isEmitterRefValid();
-void scaleMixerChannelLevel(s32 arg0, void *arg1, f32 arg2)
+/* Scales the level stored in the emitter's channel record by scale, clamps it to 0..1, and pushes it to the emitter volume when the emitter reference is valid. */ void scaleMixerChannelLevel(s32 channelBase, void *emitter, f32 scale)
 {
-  f32 var_fv0;
-  f32 var_fv1;
-  void *temp_v0;
-  int temp;
+  f32 level;
+  f32 bound;
+  void *channel;
+  int channelOffset;
   if (isEmitterRefValid() != 0)
   {
-    u8 temp2;
-    temp2 = *((u8 *) (((char *) arg1) + 4));
-    temp = (temp2 << 3) << 2;
-    do { temp_v0 = arg0 + temp; } while (0);
-    var_fv1 = 0.0f;
-    var_fv0 = (*((f32 *) (((char *) temp_v0) + 0x10))) * arg2;
-    if (var_fv0 < 0.0f)
+    u8 emitterIdx;
+    emitterIdx = *((u8 *) (((char *) emitter) + 4));
+    channelOffset = (emitterIdx << 3) << 2;
+    do { channel = channelBase + channelOffset; } while (0);
+    bound = 0.0f;
+    level = (*((f32 *) (((char *) channel) + 0x10))) * scale;
+    if (level < 0.0f)
     {
-      var_fv0 = var_fv1;
+      level = bound;
     }
     else
     {
-      var_fv1 = 1.0f;
-      if (var_fv0 > 1.0f)
+      bound = 1.0f;
+      if (level > 1.0f)
       {
-        var_fv0 = var_fv1;
+        level = bound;
       }
     }
-    *((f32 *) (((char *) temp_v0) + 0x10)) = var_fv0;
-    setEmitterVolume(*((u8 *) (((char *) arg1) + 4)), var_fv0, arg1);
+    *((f32 *) (((char *) channel) + 0x10)) = level;
+    setEmitterVolume(*((u8 *) (((char *) emitter) + 4)), level, emitter);
   }
 }
 

@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C66AC(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_803481D0;
+M2C_UNK heapFreeBlock(M2C_UNK *, s32);              /* extern */
+extern M2C_UNK gHeapHead;
 
 void SystemHeap_Free(s32 arg0) {
     if (arg0 != 0) {
-        func_802C66AC(&D_803481D0, arg0);
+        heapFreeBlock(&gHeapHead, arg0);
     }
 }

@@ -25,10 +25,10 @@ typedef struct {
 } ChanState;
 
 extern PoolConfig gPoolConfig;
-void copy_matrix(Mtx4F, Mtx4F);
+void mtxCopy(Mtx4F, Mtx4F);
 void scaleMatrix(Mtx4F, f32, f32, f32);
 void debugPrintf(char *, ...);
-extern ChanState *gChanState;
+extern ChanState *chanState;
 extern char sDobjPosmInvalidIdMsgCopy[];
 extern char sDobjGetPosmNullIdMsg[];
 extern Dobj *gEntityTable;
@@ -48,8 +48,8 @@ extern Mtx4F *gResourceDataBase;
         debugPrintf(sDobjGetPosmNullIdMsg, objId);
         return;
     }
-    copy_matrix(arg2, gResourceDataBase[dobj->mtxIds[part]]);
-    model = gChanState->models[dobj->id];
+    mtxCopy(arg2, gResourceDataBase[dobj->mtxIds[part]]);
+    model = chanState->models[dobj->id];
     if (part == 0) {
         if (model->scale != 1.0f) {
             scaleMatrix(arg2, model->scale, model->scale, model->scale);

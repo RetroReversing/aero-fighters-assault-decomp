@@ -1,7 +1,7 @@
 s32 alSndpGetState();
 s32 debugPrint();
 s32 initEmitterDefaults();
-s32 func_80202E78();
+s32 removeEmitterFromPlaylist();
 s32 stopSoundVoice();
 s32 fault_assert();
 s32 func_80234E90();
@@ -159,7 +159,7 @@ void func_8020292C(u8 arg0)
             debugPrint(sFmtObjectHadVoice, arg0);
             var_a0 = *((u8 *) (((char *) (&gActiveEmitterIds[gActiveEmitterCount])) + (-1)));
           }
-          func_80202E78(var_a0);
+          removeEmitterFromPlaylist(var_a0);
         }
         var_v0 = &gActiveEmitterIds[temp_a2];
         if (((s32) var_s0) < temp_a2)
@@ -204,7 +204,7 @@ void func_8020292C(u8 arg0)
       {
         *(gVoiceSlotEmitterMap + temp_v0_4) = 0xFF;
       }
-      func_80202E78(arg0);
+      removeEmitterFromPlaylist(arg0);
       return;
     }
     if ((sp50 == 0) && (var_s0 == var_a2))

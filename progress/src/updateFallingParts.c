@@ -1,5 +1,5 @@
 extern "C" {
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void math_mtx4Identity(float *);
 }
 
@@ -13,7 +13,7 @@ struct Sub {
     u8 pad3[0x11C - 0xAD];
 
     inline void setMatrix(f32 *mtx) {
-        copy_matrix(m, mtx);
+        mtxCopy(m, mtx);
         dirty = 1;
     }
 };

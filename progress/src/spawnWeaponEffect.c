@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void *func_802A3740(void *, void *, M2C_UNK, void *, M2C_UNK *); /* extern */
-f32 func_802CF8D4(M2C_UNK *, M2C_UNK);              /* extern */
+f32 approxPosDistance(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK func_802E9864(void *, M2C_UNK *);           /* extern */
 M2C_UNK initTintedEffect(void *, s32, M2C_UNK, s32);   /* extern */
 extern M2C_UNK sWeaponNames;
@@ -39,7 +39,7 @@ loop_2:
         handle = M2C_FIELD(slot, M2C_UNK **, 0x67C0);
         if ((handle != NULL) && (M2C_FIELD(handle, u8 *, 0x275) != 0)) {
             func_802E9864(handle, record);
-            if (func_802CF8D4(record, target) < 5.0f) {
+            if (approxPosDistance(record, target) < 5.0f) {
                 return NULL;
             }
             count = M2C_FIELD(vehicle, u8 *, 0x67FC);

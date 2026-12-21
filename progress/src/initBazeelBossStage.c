@@ -2,8 +2,8 @@
 typedef s32 M2C_UNK;
 typedef s32 M2C_UNK32;
 M2C_UNK initBazeelBoss(void *);
-M2C_UNK func_802AA418(s32, M2C_UNK, void *);
-M2C_UNK func_802AAD80(s32);
+M2C_UNK setSlotPoolEntry(s32, M2C_UNK, void *);
+M2C_UNK spawnDustFx(s32);
 void *getAuxSlot(s32, M2C_UNK);
 M2C_UNK setSubObjectLink(void *);
 M2C_UNK playMusicTrack(s32, M2C_UNK, f32);
@@ -47,7 +47,7 @@ typedef struct { s32 w[7]; } __repair_block7;
     bossData = bossCtl;
     bossDataSave = bossData;
     initBazeelBoss(bossData);
-    func_802AA418(M2C_FIELD(boss, s32 *, 0x14), 0, bossData);
+    setSlotPoolEntry(M2C_FIELD(boss, s32 *, 0x14), 0, bossData);
     if (M2C_FIELD(boss, u8 *, 0x28) == 0) {
         M2C_UNK sp24[12];
         ctl = M2C_FIELD(boss, M2C_UNK **, 0x210);
@@ -68,6 +68,6 @@ typedef struct { s32 w[7]; } __repair_block7;
     setObjectAngle(cam, 0x43870000);
     setFireBaseChanceMode2();
     setFireBaseChanceMode1();
-    func_802AAD80(M2C_FIELD(boss, s32 *, 0x14));
+    spawnDustFx(M2C_FIELD(boss, s32 *, 0x14));
     return 1;
 }

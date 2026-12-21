@@ -1,7 +1,7 @@
 s32 __osPfsRequestData(s32);
 s32 func_8023D6E4(s32 arg0, s32 *);
-s32 func_80245AD0();
-s32 func_80245B14();
+s32 osSiGetAccess();
+s32 osSiRelAccess();
 s32 __osSiRawStartDma(s32, s32 *);
 s32 osRecvMesg(s32, s32 *, s32);
 extern s32 gContPifBuffer;
@@ -18,7 +18,7 @@ s32 osPfsIsPlug(s32 arg0, s8 *arg1)
   register u8 var_s5;
   var_s5 = 0;
   var_s1 = 3;
-  func_80245AD0();
+  osSiGetAccess();
   do
   {
     __osPfsRequestData((var_s0 = 0, 0));
@@ -73,7 +73,7 @@ s32 osPfsIsPlug(s32 arg0, s8 *arg1)
     }
     while ((var_s0 + 1) < (((s32) __osMaxControllers) + 1));
   }
-  func_80245B14();
+  osSiRelAccess();
   *arg1 = var_s5;
   return sp6C;
 }

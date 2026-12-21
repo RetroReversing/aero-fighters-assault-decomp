@@ -1,17 +1,17 @@
 u16 func_8021E3D0(u16);
 s32 geomVtxRecAppend(s32, s32, s16, u16, s32, s32, s32, s32, s32);
-s32 func_8021F48C(s32, s32, s16);
+s32 setVtxLoadRange(s32, s32, s16);
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
 s32 gfxPopMatrix();
 s32 gfxMatrixHandleCreate(s32 *);
 s32 uvGfxStateSetFlags(s32, void *);
 s32 gfxSetRenderMode(u16, void *);
-s32 copy_matrix(s32 *, void *);
+s32 mtxCopy(s32 *, void *);
 s32 scaleMatrix(s32 *, s32, s32, s32);
 f32 mathSinf(f32, void *);
 f32 func_8022AC20(f32);
-extern void *gChanState;
+extern void *chanState;
 extern f32 kDegToRad;
 extern s32 gPendingListCount;
 extern s32 gPendingRecordList;
@@ -78,7 +78,7 @@ void func_8022D794(u8 *arg0) {
                 }
             }
             if (var_a0 != 0xFFF) {
-                var_a1 = ((void **)(*(s32 *)((u8 *)gChanState + 0x2C)))[var_a0];
+                var_a1 = ((void **)(*(s32 *)((u8 *)chanState + 0x2C)))[var_a0];
             } else {
                 var_a1 = NULL;
             }
@@ -152,7 +152,7 @@ void func_8022D794(u8 *arg0) {
             if ((s32)arg0[0x27] < 0xFF) {
                 uvGfxStateSetFlags(0x04800000, var_a1);
             }
-            copy_matrix(&sp60, arg0 + 0x30);
+            mtxCopy(&sp60, arg0 + 0x30);
             scaleMatrix(&sp60, *(s32 *)(arg0 + 0x14), *(s32 *)(arg0 + 0x18), *(s32 *)(arg0 + 0x1C));
             gfxMatrixHandleCreate(&sp60);
             uvVtxSavePos();
@@ -165,7 +165,7 @@ void func_8022D794(u8 *arg0) {
             }
             temp_v0_4 = *(s16 *)(arg0 + 0x2C);
             if (temp_v0_4 != 0) {
-                func_8021F48C(temp_v0_4 - 1, 4, var_a2);
+                setVtxLoadRange(temp_v0_4 - 1, 4, var_a2);
             } else {
                 spB8 = var_a2;
                 *(s16 *)(arg0 + 0x2C) = (s16)(geomVtxRecAppend(-1, 0, var_a2, spCA, (s32)spC8, arg0[0x24], arg0[0x25], arg0[0x26], arg0[0x27]) + 1);

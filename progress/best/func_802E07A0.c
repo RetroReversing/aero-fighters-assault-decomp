@@ -20,22 +20,22 @@ s32 func_802AECD8(void *); /* matched callee */
 s32 getObjectSlot(s32, s32); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
 void updateSwayTarget(void *, s32, s32); /* matched callee */
-s32 func_802E8344(u8 *); /* matched callee */
-s32 func_802E852C(u8 *, s32); /* matched callee */
-void func_803173C4(void *, s32); /* matched callee */
+s32 tryQueueSpeakerSixthSentence(u8 *); /* matched callee */
+s32 setAnimSetIfChanged(u8 *, s32); /* matched callee */
+void calcTargetAspect(void *, s32); /* matched callee */
 void actorDistanceToObject(void *, s32); /* matched callee */
-void func_80317594(s32, s32, s32); /* matched callee */
+void calcTargetAngle(s32, s32, s32); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
 f32 getStatCurrent(void *); /* matched callee */
-void func_80318490(void *, s32); /* matched callee */
-void func_80318544(s32, s32, s32); /* matched callee */
+void getApproxActorDistance(void *, s32); /* matched callee */
+void vehicleGetRange(s32, s32, s32); /* matched callee */
 s32 func_80318764(void *); /* matched callee */
 s32 func_80318774(void *); /* matched callee */
 s32 func_8031877C(void *); /* matched callee */
 void func_80318E8C(void *, s32); /* matched callee */
 M2C_UNK func_802DF5EC();                            /* extern */
 M2C_UNK func_802E1D30(u8 *, f32, s32);              /* extern */
-M2C_UNK func_802E20A0(u8 *, f32, s32);              /* extern */
+M2C_UNK updateTargetLock(u8 *, f32, s32);              /* extern */
 M2C_UNK func_802E2164(u8 *, f32, s32);              /* extern */
 M2C_UNK func_802E256C(u8 *, f32, s32);              /* extern */
 M2C_UNK func_802E2D28(u8 *, f32, s32, void *, u8 *); /* extern */
@@ -163,38 +163,38 @@ void func_802E07A0(u8 *arg0, f32 arg1, s32 arg2) {
     } else {
         temp_a1 = M2C_FIELD(arg0, s32 *, 0xDC);
         if (temp_a1 != 0) {
-            func_80318490(arg0, temp_a1);
+            getApproxActorDistance(arg0, temp_a1);
             if (unset_f0 < 500.0f) {
-                func_803173C4(arg0, M2C_FIELD(arg0, s32 *, 0xDC));
+                calcTargetAspect(arg0, M2C_FIELD(arg0, s32 *, 0xDC));
                 if (D_80343CD8 < unset_f0) {
                     temp_a0 = M2C_FIELD(arg0, s32 *, 0xDC);
                     var_s1 = 1;
                     M2C_FIELD(arg0, s32 *, 0xE0) = temp_a0;
-                    func_802E852C((u8 *) temp_a0, (s32) arg0);
+                    setAnimSetIfChanged((u8 *) temp_a0, (s32) arg0);
                 }
             }
         }
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
         if (temp_v0 == 2) {
             if (func_8031877C(getObjectSlot(gVehicleManager, 1)) == 3) {
-                func_80318490(arg0, getObjectSlot(gVehicleManager, 1));
+                getApproxActorDistance(arg0, getObjectSlot(gVehicleManager, 1));
                 if (unset_f0 < 500.0f) {
-                    func_803173C4(arg0, getObjectSlot(gVehicleManager, 1));
+                    calcTargetAspect(arg0, getObjectSlot(gVehicleManager, 1));
                     if (D_80343CDC < unset_f0) {
                         var_s1 = 1;
                         M2C_FIELD(arg0, s32 *, 0xE0) = getObjectSlot(gVehicleManager, 1);
-                        func_802E8344(arg0);
+                        tryQueueSpeakerSixthSentence(arg0);
                     }
                 }
             }
         } else if ((temp_v0 == 1) && (func_8031877C(getObjectSlot(gVehicleManager, 1)) == 4)) {
-            func_80318490(arg0, getObjectSlot(gVehicleManager, 1));
+            getApproxActorDistance(arg0, getObjectSlot(gVehicleManager, 1));
             if (unset_f0 < 500.0f) {
-                func_803173C4(arg0, getObjectSlot(gVehicleManager, 1));
+                calcTargetAspect(arg0, getObjectSlot(gVehicleManager, 1));
                 if (D_80343CE0 < unset_f0) {
                     var_s1 = 1;
                     M2C_FIELD(arg0, s32 *, 0xE0) = getObjectSlot(gVehicleManager, 1);
-                    func_802E8344(arg0);
+                    tryQueueSpeakerSixthSentence(arg0);
                 }
             }
         }
@@ -251,13 +251,13 @@ block_21:
                                 if ((temp_a0_3 != NULL) && (getVehicleActive(temp_a0_3) != 0)) {
                                     temp_v0_5 = M2C_FIELD(arg0, s32 *, 0x18);
                                     if ((temp_v0_5 != 0xE) && (temp_v0_5 != 0xF) && (temp_v0_5 != 0x10)) {
-                                        func_80318544((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94), M2C_FIELD(arg0, s32 *, 0xD4));
+                                        vehicleGetRange((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94), M2C_FIELD(arg0, s32 *, 0xD4));
                                         if ((unset_f0 < 1000.0f) && (getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_2), M2C_UNK **, 0x6F94)) > 0.0f) && (func_80318764(M2C_FIELD((gVehicleManager + var_s1_2), M2C_UNK **, 0x6F94)) == 0) && (func_80318774(M2C_FIELD((gVehicleManager + var_s1_2), M2C_UNK **, 0x6F94)) == M2C_FIELD(arg0, s32 *, 0xD4))) {
                                             actorDistanceToObject(arg0, M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94));
                                             sp7C = unset_f0;
-                                            func_803173C4(arg0, M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94));
+                                            calcTargetAspect(arg0, M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94));
                                             sp80 = unset_f0;
-                                            func_80317594((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94), M2C_FIELD(arg0, s32 *, 0xD4));
+                                            calcTargetAngle((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94), M2C_FIELD(arg0, s32 *, 0xD4));
                                             temp_fa0 = unset_f0 / temp_fs0;
                                             temp_fv1 = (sp7C / temp_fs0) + (sp80 / temp_fs0);
                                             temp_fa1 = (temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0);
@@ -282,13 +282,13 @@ block_21:
                         }
                         temp_fs0_2 = D_80343D04;
                         if (func_8031877C(gVehicleManager + 0x365C) == 3) {
-                            func_80318544((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
+                            vehicleGetRange((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
                             if ((unset_f0 < 1000.0f) && (getStatCurrent(gVehicleManager + 0x365C) > 0.0f) && (func_80318764(gVehicleManager + 0x365C) == 0)) {
                                 actorDistanceToObject(arg0, gVehicleManager + 0x365C);
                                 sp7C = unset_f0;
-                                func_803173C4(arg0, gVehicleManager + 0x365C);
+                                calcTargetAspect(arg0, gVehicleManager + 0x365C);
                                 sp80 = unset_f0;
-                                func_80317594((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
+                                calcTargetAngle((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
                                 temp_fa0_2 = unset_f0 / temp_fs0_2;
                                 temp_fv1_2 = (sp7C / temp_fs0_2) + (sp80 / temp_fs0_2);
                                 if (((temp_fv1_2 * temp_fv1_2) + (temp_fa0_2 * temp_fa0_2)) < sp68) {
@@ -311,13 +311,13 @@ block_21:
                             do {
                                 temp_a0_8 = M2C_FIELD((gVehicleManager + var_s1_3), M2C_UNK **, 0x6EEC);
                                 if ((temp_a0_8 != NULL) && (getVehicleActive(temp_a0_8) != 0)) {
-                                    func_80318544((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC), M2C_FIELD(arg0, s32 *, 0xD4));
+                                    vehicleGetRange((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC), M2C_FIELD(arg0, s32 *, 0xD4));
                                     if ((unset_f0 < 1000.0f) && (getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_3), M2C_UNK **, 0x6EEC)) > 0.0f) && (func_80318764(M2C_FIELD((gVehicleManager + var_s1_3), M2C_UNK **, 0x6EEC)) == 0) && (func_80318774(M2C_FIELD((gVehicleManager + var_s1_3), M2C_UNK **, 0x6EEC)) == M2C_FIELD(arg0, s32 *, 0xD4))) {
                                         actorDistanceToObject(arg0, M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC));
                                         sp7C = unset_f0;
-                                        func_803173C4(arg0, M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC));
+                                        calcTargetAspect(arg0, M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC));
                                         sp80 = unset_f0;
-                                        func_80317594((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC), M2C_FIELD(arg0, s32 *, 0xD4));
+                                        calcTargetAngle((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC), M2C_FIELD(arg0, s32 *, 0xD4));
                                         temp_fa0_3 = unset_f0 / temp_fs0_3;
                                         temp_fv1_3 = (sp7C / temp_fs0_3) + (sp80 / temp_fs0_3);
                                         temp_fa1_2 = (temp_fv1_3 * temp_fv1_3) + (temp_fa0_3 * temp_fa0_3);
@@ -341,13 +341,13 @@ block_21:
                         }
                         temp_fs0_4 = D_80343D0C;
                         if (func_8031877C(gVehicleManager + 0x365C) == 4) {
-                            func_80318544((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
+                            vehicleGetRange((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
                             if ((unset_f0 < 1000.0f) && (getStatCurrent(gVehicleManager + 0x365C) > 0.0f) && (func_80318764(gVehicleManager + 0x365C) == 0)) {
                                 actorDistanceToObject(arg0, gVehicleManager + 0x365C);
                                 sp7C = unset_f0;
-                                func_803173C4(arg0, gVehicleManager + 0x365C);
+                                calcTargetAspect(arg0, gVehicleManager + 0x365C);
                                 sp80 = unset_f0;
-                                func_80317594((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
+                                calcTargetAngle((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
                                 temp_fa0_4 = unset_f0 / temp_fs0_4;
                                 temp_fv1_4 = (sp7C / temp_fs0_4) + (sp80 / temp_fs0_4);
                                 if (((temp_fv1_4 * temp_fv1_4) + (temp_fa0_4 * temp_fa0_4)) < sp68) {
@@ -394,7 +394,7 @@ block_103:
                                 if ((temp_a0_13 != NULL) && (getVehicleActive(temp_a0_13) != 0) && (isVehicleFlagClear(M2C_FIELD((gVehicleManager + var_s1_4), s32 *, 0x6F94)) != 0)) {
                                     temp_v0_7 = M2C_FIELD(arg0, s32 *, 0x18);
                                     if ((temp_v0_7 != 0xE) && (temp_v0_7 != 0xF) && (temp_v0_7 != 0x10) && (func_80318764(M2C_FIELD((gVehicleManager + var_s1_4), M2C_UNK **, 0x6F94)) == 0) && (getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_4), M2C_UNK **, 0x6F94)) > 0.0f)) {
-                                        func_80318490(arg0, M2C_FIELD((gVehicleManager + var_s1_4), s32 *, 0x6F94));
+                                        getApproxActorDistance(arg0, M2C_FIELD((gVehicleManager + var_s1_4), s32 *, 0x6F94));
                                         sp64 = unset_f0;
                                         if (unset_f0 < var_fs0) {
                                             temp_a0_14 = M2C_FIELD(arg0, s32 *, 0xD8);
@@ -414,7 +414,7 @@ block_103:
                             } while (var_s3_3 < (s32) M2C_FIELD(gVehicleManager, u8 *, 0x6FB8));
                         }
                         if ((func_8031877C(gVehicleManager + 0x365C) == 3) && (func_80318764(gVehicleManager + 0x365C) == 0) && (getStatCurrent(gVehicleManager + 0x365C) > 0.0f)) {
-                            func_80318490(arg0, gVehicleManager + 0x365C);
+                            getApproxActorDistance(arg0, gVehicleManager + 0x365C);
                             if (unset_f0 < var_fs0) {
                                 temp_a0_16 = M2C_FIELD(arg0, s32 *, 0xD8);
                                 M2C_FIELD(arg0, s32 *, 0x29C) = 6;
@@ -433,7 +433,7 @@ block_103:
                             do {
                                 temp_a0_18 = M2C_FIELD((gVehicleManager + var_s1_5), M2C_UNK **, 0x6EEC);
                                 if ((temp_a0_18 != NULL) && (getVehicleActive(temp_a0_18) != 0) && (isVehicleFlagClear(M2C_FIELD((gVehicleManager + var_s1_5), s32 *, 0x6EEC)) != 0) && (func_80318764(M2C_FIELD((gVehicleManager + var_s1_5), M2C_UNK **, 0x6EEC)) == 0) && (getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_5), M2C_UNK **, 0x6EEC)) > 0.0f)) {
-                                    func_80318490(arg0, M2C_FIELD((gVehicleManager + var_s1_5), s32 *, 0x6EEC));
+                                    getApproxActorDistance(arg0, M2C_FIELD((gVehicleManager + var_s1_5), s32 *, 0x6EEC));
                                     sp64 = unset_f0;
                                     if (unset_f0 < var_fs0) {
                                         temp_a0_19 = M2C_FIELD(arg0, s32 *, 0xD8);
@@ -452,7 +452,7 @@ block_103:
                             } while (var_s3_4 < (s32) M2C_FIELD(gVehicleManager, u8 *, 0x6EFC));
                         }
                         if ((func_8031877C(gVehicleManager + 0x365C) == 4) && (func_80318764(gVehicleManager + 0x365C) == 0) && (getStatCurrent(gVehicleManager + 0x365C) > 0.0f)) {
-                            func_80318490(arg0, gVehicleManager + 0x365C);
+                            getApproxActorDistance(arg0, gVehicleManager + 0x365C);
                             if (unset_f0 < var_fs0) {
                                 temp_a0_21 = M2C_FIELD(arg0, s32 *, 0xD8);
                                 M2C_FIELD(arg0, s32 *, 0x29C) = 6;
@@ -615,7 +615,7 @@ block_214:
             break;
         case 7:                                     /* switch 2 */
             if (M2C_FIELD(arg0, s32 *, 0xD8) != 0) {
-                func_802E20A0(arg0, arg1, arg2);
+                updateTargetLock(arg0, arg1, arg2);
             }
             break;
         case 3:                                     /* switch 2 */

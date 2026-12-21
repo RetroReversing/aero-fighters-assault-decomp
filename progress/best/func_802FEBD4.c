@@ -1,13 +1,13 @@
 typedef struct { s32 v[7]; } Blk7;
-s32 func_80205AA0(s32, s32);
-s32 func_80205E0C(s32, s32);
-void func_80205EBC(s32, s32);
+s32 setChanRecordState(s32, s32);
+s32 setChanEnvId(s32, s32);
+void setChanTerraId(s32, s32);
 s32 loadLevelDs(s32);
 void func_802AFFF8(void *, f32);
 s32 playMusicTrack(void *, s32, f32);
 s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 s32 fillTileMap(s32, s32, s32);
-s32 func_8030A92C();
+s32 loadCraftSideLevels();
 extern s32 D_803291F4[];
 extern u8 sTuningIndex;
 
@@ -24,7 +24,7 @@ s32 func_802FEBD4(void *arg0, void *arg1, f32 arg2) {
     do { { do { q = (s8 *)arg0 + 0x7FFF; } while (0); q[0x1B2A] = 0; } } while (0);
     loadLevelDs(0x46);
     loadLevelDs(0x31);
-    func_8030A92C();
+    loadCraftSideLevels();
     loadLevelDs(0x20);
     loadLevelDs(0x1F);
     loadLevelDs(0x15);
@@ -32,12 +32,12 @@ s32 func_802FEBD4(void *arg0, void *arg1, f32 arg2) {
     loadLevelDs(0x11);
     loadLevelDs(0x13);
     loadLevelDs(0x23);
-    func_80205AA0(0, 3);
+    setChanRecordState(0, 3);
     do { { q = (s8 *)arg0 + 0x7FFF; q[0x1B2B] = 0; } } while (0);
     *((s8 *)arg0 + 0x9B2A) = 0;
-    func_80205EBC(0, *(s32 *)((s8 *)arg0 + 0x24));
+    setChanTerraId(0, *(s32 *)((s8 *)arg0 + 0x24));
     *(s32 *)((s8 *)((0, *(s32 **)((s8 *)arg0 + 0x14))) + 0x7168) = 7;
-    func_80205E0C(0, 7);
+    setChanEnvId(0, 7);
     func_802AFFF8(*(s32 **)((s8 *)arg0 + 0x14), 315.0f);
     *(s8 *)((s8 *)((0, *(s32 **)((s8 *)arg0 + 0x14))) + 0x716C) = 1;
     *(s8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x716D) = 0x64;

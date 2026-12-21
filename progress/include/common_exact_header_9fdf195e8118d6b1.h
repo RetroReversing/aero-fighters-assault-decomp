@@ -197,7 +197,7 @@ extern OSMesgQueue D_8007D310;
 extern OSMesg D_8007D258[1];
 extern OSMesgQueue D_8007D260;
 extern void bzero(void* address, s32 size);
-extern u32 D_80000308;
+extern u32 osRomBase;
 extern OSPiHandle* D_80074DF0[2];
 extern s32 D_80074DD0;
 extern u32 __osDisableInt(void);

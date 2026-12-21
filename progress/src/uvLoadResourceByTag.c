@@ -1,16 +1,16 @@
 s32 func_802003C0(s32);
 s32 func_8021E400(s32);
-s32 func_802279FC(s32);
-s32 func_80227ABC(s32);
-s32 func_80227B38(s32);
-s32 func_80227BB4(s32);
-s32 func_80227C30(s32);
-s32 func_80227CAC(s32);
-s32 func_80227D6C(s32);
-s32 func_80227DE8(s32);
-s32 func_80227E9C(s32);
-s32 func_80227F50(s32);
-s32 func_80228004(s32);
+s32 findAndLoadCommChunk(s32);
+s32 loadCommResource(s32);
+s32 readIffCommChunk(s32);
+s32 loadIffCommTable(s32);
+s32 loadCommWordResource(s32);
+s32 loadModelFromStream(s32);
+s32 loadCommChunkResource(s32);
+s32 loadResourceComm(s32);
+s32 loadResourceTextures(s32);
+s32 loadResourceImages(s32);
+s32 loadCommTableResource(s32);
 s32 uvJumpHeapPtr(s32 *);
 extern s32 gHeapCurPtr;
 /* Loads one resource chunk by its 4-char tag, retrying the whole dispatch while uvJumpHeapPtr moves the heap pointer, and returns the loader's result. */ s32 uvLoadResourceByTag(u32 tag, s32 resIndex)
@@ -28,42 +28,42 @@ extern s32 gHeapCurPtr;
     switch (tag)
     {
       case 0x55565351:
-        __repair_phase_sp24 = func_80228004(resIndex);
+        __repair_phase_sp24 = loadCommTableResource(resIndex);
         block_30:
       result = __repair_phase_sp24;
 
         break;
 
       case 0x5556454E:
-        __repair_phase_sp24 = func_80227ABC(resIndex);
+        __repair_phase_sp24 = loadCommResource(resIndex);
         goto block_30;
 
       case 0x55565452:
-        __repair_phase_sp24 = func_80227D6C(resIndex);
+        __repair_phase_sp24 = loadCommChunkResource(resIndex);
         goto block_30;
 
       case 0x55564354:
-        __repair_phase_sp24 = func_802279FC(resIndex);
+        __repair_phase_sp24 = findAndLoadCommChunk(resIndex);
         goto block_30;
 
       case 0x55564C56:
-        __repair_phase_sp24 = func_80227B38(resIndex);
+        __repair_phase_sp24 = readIffCommChunk(resIndex);
         goto block_30;
 
       case 0x55564D44:
-        __repair_phase_sp24 = func_80227CAC(resIndex);
+        __repair_phase_sp24 = loadModelFromStream(resIndex);
         goto block_30;
 
       case 0x55565458:
-        __repair_phase_sp24 = func_80227DE8(resIndex);
+        __repair_phase_sp24 = loadResourceComm(resIndex);
         goto block_30;
 
       case 0x55565449:
-        __repair_phase_sp24 = func_80227E9C(resIndex);
+        __repair_phase_sp24 = loadResourceTextures(resIndex);
         goto block_30;
 
       case 0x55564C54:
-        __repair_phase_sp24 = func_80227C30(resIndex);
+        __repair_phase_sp24 = loadCommWordResource(resIndex);
         goto block_30;
 
       case 0x5556414E:
@@ -75,11 +75,11 @@ extern s32 gHeapCurPtr;
         goto block_30;
 
       case 0x55564254:
-        __repair_phase_sp24 = func_80227F50(resIndex);
+        __repair_phase_sp24 = loadResourceImages(resIndex);
         goto block_30;
 
       case 0x55565450:
-        __repair_phase_sp24 = func_80227BB4(resIndex);
+        __repair_phase_sp24 = loadIffCommTable(resIndex);
         goto block_30;
 
     }

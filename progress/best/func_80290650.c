@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80323650;
+extern s8 sPartSoundStarted;
 
 void func_80290650(u8 *arg0_in) {
   u8 * arg0;
@@ -34,7 +34,7 @@ void func_80290650(u8 *arg0_in) {
         temp_v1 = M2C_FIELD(arg0, s16 *, 0x1D8);
         if (temp_v1 < (M2C_FIELD(arg0, s16 *, 0x1A2) - 1)) {
             M2C_FIELD(arg0, s16 *, 0x1D8) = (s16) (temp_v1 + 1);
-            D_80323650 = 0;
+            sPartSoundStarted = 0;
         }
     }
     if (M2C_FIELD(arg0, u8 *, 0x215) != 0) {
@@ -44,7 +44,7 @@ void func_80290650(u8 *arg0_in) {
         temp_v1 = M2C_FIELD(arg0, s16 *, 0x212);
         if (temp_v1 < temp) {
             M2C_FIELD(arg0, s16 *, 0x212) = (s16) (temp_v1 + 1);
-            D_80323650 = 0;
+            sPartSoundStarted = 0;
         }
       temp_v1_3 = arg0 + (2 * 0x3A);
     }
@@ -56,28 +56,28 @@ void func_80290650(u8 *arg0_in) {
         temp_v1_2 = M2C_FIELD(temp_v1_3, s16 *, 0x1D8);
         if (temp_v1_2 < (M2C_FIELD(temp_v1_3, s16 *, 0x1A2) - 1)) {
             M2C_FIELD(temp_v1_3, s16 *, 0x1D8) = (s16) (temp_v1_2 + 1);
-            D_80323650 = 0;
+            sPartSoundStarted = 0;
         }
     }
     if (M2C_FIELD(temp_v1_3, u8 *, 0x215) != 0) {
         temp_v0_2 = M2C_FIELD(temp_v1_3, s16 *, 0x212);
         if (temp_v0_2 < (M2C_FIELD(temp_v1_3, s16 *, 0x1DC) - 1)) {
             M2C_FIELD(temp_v1_3, s16 *, 0x212) = (s16) (temp_v0_2 + 1);
-            D_80323650 = 0;
+            sPartSoundStarted = 0;
         }
     }
     if (M2C_FIELD(temp_v1_3, u8 *, 0x24F) != 0) {
         temp_v0_3 = M2C_FIELD(temp_v1_3, s16 *, 0x24C);
         if (temp_v0_3 < (M2C_FIELD(temp_v1_3, s16 *, 0x216) - 1)) {
             M2C_FIELD(temp_v1_3, s16 *, 0x24C) = (s16) (temp_v0_3 + 1);
-            D_80323650 = 0;
+            sPartSoundStarted = 0;
         }
     }
     if (M2C_FIELD(temp_v1_3, u8 *, 0x289) != 0) {
         temp_v0_4 = M2C_FIELD(temp_v1_3, s16 *, 0x286);
         if (temp_v0_4 < (M2C_FIELD(temp_v1_3, s16 *, 0x250) - 1)) {
             M2C_FIELD(temp_v1_3, s16 *, 0x286) = (s16) (temp_v0_4 + 1);
-            D_80323650 = 0;
+            sPartSoundStarted = 0;
         }
     }
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *, s32, void *);      /* extern */
-extern void *gChanState;
+extern void *chanState;
 extern M2C_UNK sUvTxtDrawBadTextureIdMsg;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
@@ -123,7 +123,7 @@ void func_80233748(s32 arg0) {
     u8 *temp_v0_4;
     u8 *temp_v0_6;
 
-    _cur1 = gChanState;
+    _cur1 = chanState;
     temp_a2 = *(s32 *)((M2C_FIELD(_cur1, s32 *, 0x2C)) + (arg0 * 4));
     if (temp_a2 == NULL) {
         debugPrintf(&sUvTxtDrawBadTextureIdMsg, arg0, temp_a2);
@@ -143,7 +143,7 @@ void func_80233748(s32 arg0) {
     }
     temp_a0 = (((Rec_func_80233748_temp_a2 *) temp_a2)->m1C);
     if ((temp_a0 != NULL) && ((((Rec_func_80233748_temp_v0_3 *) temp_a0)->m1A) != 0)) {
-        temp_t0 = *(s32 *)((M2C_FIELD((gChanState), s32 *, 0x2C)) + ((((Rec_func_80233748_temp_a2 *) temp_a2)->m14) * 4));
+        temp_t0 = *(s32 *)((M2C_FIELD((chanState), s32 *, 0x2C)) + ((((Rec_func_80233748_temp_a2 *) temp_a2)->m14) * 4));
         temp_a3 = (((Rec_func_80233748_temp_t0 *) temp_t0)->mA);
         temp_t1 = (((Rec_func_80233748_temp_t0 *) temp_t0)->mC);
         temp_ft0_3 = (s32) ((((Rec_func_80233748_temp_v0_3 *) temp_a0)->m14) * (f32) temp_t1 * 4.0f);

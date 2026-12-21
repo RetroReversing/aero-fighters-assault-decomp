@@ -3,18 +3,18 @@ typedef struct {
     u8 pad[0xB4 - 0x40];
 } Emitter;
 
-void copy_matrix(void *, s32);
+void mtxCopy(void *, s32);
 s32 fault_assert(char *, char *, s32);
 extern Emitter *gEmitterPool;
 extern u16 gNumEmitters;
 extern char sMsgAssertEmitIdLimitCopy2[];
 extern char sStrSourceFileAobjCopy2[];
 
-void setEmitterMtx(u8 arg0, s32 arg1) {
-    if (!(arg0 < gNumEmitters)) {
+/* Copies the matrix at mtx into the emitter's own matrix; asserts when emitterId is out of range. */ /* Copies the matrix at mtx into the emitter's own matrix; asserts when emitterId is out of range. */ void setEmitterMtx(u8 emitterId, s32 mtx) {
+    if (!(emitterId < gNumEmitters)) {
         fault_assert(sMsgAssertEmitIdLimitCopy2, sStrSourceFileAobjCopy2, 0x13F);
     }
-    if (arg0 < gNumEmitters) {
-        copy_matrix(gEmitterPool[arg0].mat, arg1);
+    if (emitterId < gNumEmitters) {
+        mtxCopy(gEmitterPool[emitterId].mat, mtx);
     }
 }

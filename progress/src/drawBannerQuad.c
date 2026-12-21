@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK uvVtxSavePos();                            /* extern */
 M2C_UNK uvVtxEndPoly();                            /* extern */
-M2C_UNK func_8022149C(M2C_UNK *);                   /* extern */
+M2C_UNK drawRotatedViewMatrix(M2C_UNK *);                   /* extern */
 M2C_UNK uploadModelMtx(M2C_UNK *);                   /* extern */
 M2C_UNK gfxPopMatrix();                            /* extern */
 M2C_UNK uvGfxStatePush();                            /* extern */
@@ -34,7 +34,7 @@ int *__repair_home0 = &arg0;
     math_mtx4Ortho(sp30, 16.0f, 304.0f, 16.0f, 224.0f);
     uploadModelMtx(sp30);
     math_mtx4Identity(sp30);
-    func_8022149C(sp30);
+    drawRotatedViewMatrix(sp30);
     uvGfxStateSetFlags(0x20000);
     uvVtxSavePos();
     geomVtxRecAppend(0x19, 0x24, 0, 0, 0, 0xFF, 0xCA, 7, 0xFF);

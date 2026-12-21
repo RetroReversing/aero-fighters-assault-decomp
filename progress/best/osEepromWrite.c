@@ -12,8 +12,8 @@ s32 __osEepStatus(void *mq, u8 *status);
 s32 __osSiRawStartDma(s32 dir, void *buf);
 void __osPackEepWriteData(u8 address, u8 *buf);
 s32 osRecvMesg(void *mq, void *msg, s32 flags);
-void func_80245AD0(void);
-void func_80245B14(void);
+void osSiGetAccess(void);
+void osSiRelAccess(void);
 
 s32 osEepromWrite(void * volatile mq, u8 address, u8 * volatile buffer, f32 unused_parameter) {
     EepBlk blk;
@@ -26,7 +26,7 @@ s32 osEepromWrite(void * volatile mq, u8 address, u8 * volatile buffer, f32 unus
     if (address >= 0x41) {
         return -1;
     }
-    func_80245AD0();
+    osSiGetAccess();
     ret = __osEepStatus(mq, st);
     if (ret != 0 || *(u16 *) st != 0x8000) {
         return 8;
@@ -52,7 +52,7 @@ s32 osEepromWrite(void * volatile mq, u8 address, u8 * volatile buffer, f32 unus
     do {
         ptr++;
     } while (++i < 4);
-    func_80245B14();
+    osSiRelAccess();
     blk = *(EepBlk *) ptr;
     ret = (blk.b[1] & 0xC0) >> 4;
     return ret;

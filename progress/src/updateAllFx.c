@@ -22,7 +22,7 @@ s32 debugPrintf();
 s32 getFxCount();
 void *getFxRecord();
 s32 updateFxTimers();
-extern f32 gFxTimerSeconds;
+extern f32 fxTimerSeconds;
 extern char D_8032BCDC[];
 extern u8 gFxPaused;
 
@@ -36,7 +36,7 @@ void updateAllFx(void) {
     void *fxBehavior;
 
     getChanMatrix(0, 1, viewMatrix);
-    gFxTimerSeconds = (f32) getTimerSeconds(0);
+    fxTimerSeconds = (f32) getTimerSeconds(0);
     fxIndex = 0;
     if (getFxCount() > 0) {
         do {

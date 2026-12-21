@@ -1,10 +1,10 @@
-extern u8 D_80348B9A;
+extern u8 gCoinPresetIndex;
 
 f32 func_803096D8(f32 arg0, s32 arg1, u8 arg2) {
     f32 var_fv1;
 
     var_fv1 = 1.0f;
-    switch (D_80348B9A) {
+    switch (gCoinPresetIndex) {
         case 1:
             if ((arg1 == 2) || (arg1 == 4) || (arg1 == 3)) {
                 if (arg2 != 0) {

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK getChanMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK flushSpriteDrawRequests();                            /* extern */
-M2C_UNK func_8022149C(M2C_UNK *);                   /* extern */
+M2C_UNK drawRotatedViewMatrix(M2C_UNK *);                   /* extern */
 M2C_UNK uploadModelMtx(M2C_UNK *);                   /* extern */
 M2C_UNK gfxPopMatrix();                            /* extern */
 M2C_UNK uvGfxStatePush();                            /* extern */
@@ -39,11 +39,11 @@ M2C_UNK func_802BAE3C(void *, s32);                 /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK); /* extern */
 s32 func_802E6DAC(void *);                          /* extern */
 s32 func_802E6E54(void *);                          /* extern */
-M2C_UNK func_80302394(s32, void *);                 /* extern */
-f32 func_80317D28(void *);                          /* extern */
+M2C_UNK stopEmitterSlot(s32, void *);                 /* extern */
+f32 getVehicleAltitude(void *);                          /* extern */
 f32 updateTargetLink(void *);                          /* extern */
-f32 getTargetAngle(void *);                          /* extern */
-f32 func_803186F4(void *);                          /* extern */
+f32 getVehicleHeading(void *);                          /* extern */
+f32 getVehicleRoll(void *);                          /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 
 /* Draws the target HUD overlay: sets up the channel transforms and a 2D ortho projection, draws the distance label, and when showTargetHud is set also draws the lock-on marker elements. */ void drawTargetHud(u8 *hud, s32 distOffset, M2C_UNK unused2, u8 showTargetHud) {
@@ -65,26 +65,26 @@ M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
     math_mtx4Ortho(chanViewMtx, 16.0f, 304.0f, 16.0f, 224.0f);
     uploadModelMtx(chanViewMtx);
     math_mtx4Identity(chanModelMtx);
-    func_8022149C(chanModelMtx);
+    drawRotatedViewMatrix(chanModelMtx);
     uvGfxStateSetFlags(0xC20FFF);
     func_802B4C6C(hud);
     drawTargetDistanceLabel(hud, distOffset);
     if (showTargetHud != 0) {
         func_802B8B98(hud, targetMtx);
-        func_802B5064(hud, getTargetAngle(M2C_FIELD(hud, M2C_UNK **, 4)));
+        func_802B5064(hud, getVehicleHeading(M2C_FIELD(hud, M2C_UNK **, 4)));
         func_802B6664(hud, targetMtx);
         do { screenX = func_802E6DAC(M2C_FIELD(hud, M2C_UNK **, 4)); } while (0);
         func_802B7B80(hud, screenX, func_802E6E54(M2C_FIELD(hud, M2C_UNK **, 4)));
         targetValue = M2C_FIELD(M2C_FIELD(M2C_FIELD(hud, u8 **, 4), u8 **, 0x1A0), f32 (**)(void *, void *), 0x7C)(M2C_FIELD(hud, u8 **, 4) + M2C_FIELD(M2C_FIELD(M2C_FIELD(hud, u8 **, 4), u8 **, 0x1A0), s16 *, 0x78), M2C_FIELD(M2C_FIELD(hud, u8 **, 4), u8 **, 0x1A0));
-        func_802B5A88(hud, targetValue, func_803186F4(M2C_FIELD(hud, M2C_UNK **, 4)));
+        func_802B5A88(hud, targetValue, getVehicleRoll(M2C_FIELD(hud, M2C_UNK **, 4)));
         func_802B76F4(hud, updateTargetLink(M2C_FIELD(hud, M2C_UNK **, 4)) * 2);
-        func_802B4848(hud, func_80317D28(M2C_FIELD(hud, M2C_UNK **, 4)));
+        func_802B4848(hud, getVehicleAltitude(M2C_FIELD(hud, M2C_UNK **, 4)));
         func_802BAE3C(hud, distOffset);
     } else {
-        func_80302394(M2C_FIELD(hud, s32 *, 0) + 0x8F4, hud + 0x22C);
+        stopEmitterSlot(M2C_FIELD(hud, s32 *, 0) + 0x8F4, hud + 0x22C);
     }
     if (!(M2C_FIELD(hud, s32 *, 0x78) & 1)) {
-        func_80302394(M2C_FIELD(hud, s32 *, 0) + 0x8F4, hud + 0x22C);
+        stopEmitterSlot(M2C_FIELD(hud, s32 *, 0) + 0x8F4, hud + 0x22C);
     }
     flushSpriteDrawRequests();
     gfxPopMatrix();

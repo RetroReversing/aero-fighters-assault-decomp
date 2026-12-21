@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 uvDobjAllocId(void); /* matched callee */
+s32 allocEntityId(void); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-s32 func_802AA424(s32, s32, s32, s32); /* matched callee */
+s32 spawnBossPart(s32, s32, s32, s32); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
-void func_8030717C(s32, s32); /* matched callee */
+void updateVehicleEmitterMtxs(s32, s32); /* matched callee */
 void func_80307D64(s32); /* matched callee */
 void func_80318E00(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
@@ -33,8 +33,8 @@ s32 debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
 s32 func_8028C384(s32, s32, s32, s32);          /* extern */
 s32 initWeaponMount(void *, s32, f32 *, s32); /* extern */
 s32 mtxRotateAxis(f32 *, s32, s32);     /* extern */
-s32 func_803070F0(void *, s32); /* extern */
-s32 func_80307368(void *, s32);             /* extern */
+s32 setVehicleAlertSound(void *, s32); /* extern */
+s32 setObjSoundEmitter(void *, s32);             /* extern */
 f32 func_803096D8(float, s32, s32);           /* extern */
 extern s32 D_8032A9C0;
 extern s32 D_8032A9D4;
@@ -81,7 +81,7 @@ void func_8030758C(u8 *arg0) {
 
     (*(s8 *)((s8 *)arg0 + 0x380)) = 0x37;
     (*(s8 *)((s8 *)arg0 + 0x381)) = 0x37;
-    temp_v0 = uvDobjAllocId();
+    temp_v0 = allocEntityId();
     (*(s32 *)((s8 *)arg0 + 4)) = temp_v0;
     if (temp_v0 == 0xFFFF) {
         debugPrintf(&D_8032A9C0, &D_8032A9D4, &D_8032A9F4, 0x5D);
@@ -139,44 +139,44 @@ void func_8030758C(u8 *arg0) {
         (*(s8 *)((s8 *)arg0 + 0x47E)) = 1;
         (*(s8 *)((s8 *)arg0 + 0x47F)) = 1;
         (*(s8 *)((s8 *)arg0 + 0x480)) = 1;
-        func_803070F0(arg0, 1);
-        func_80307368(arg0, 1);
+        setVehicleAlertSound(arg0, 1);
+        setObjSoundEmitter(arg0, 1);
         temp_v0_6 = (*(s32 **)((s8 *)arg0 + 0x1A0));
         (*(s32 (**)(void *, s32 *))((s8 *)temp_v0_6 + 0x64))((*(s16 *)((s8 *)temp_v0_6 + 0x60)) + arg0, &sp30);
-        func_8030717C((s32) arg0, (s32) &sp30);
+        updateVehicleEmitterMtxs((s32) arg0, (s32) &sp30);
     } else {
         (*(s8 *)((s8 *)arg0 + 0x47D)) = 0;
         (*(s8 *)((s8 *)arg0 + 0x47E)) = 0;
         (*(s8 *)((s8 *)arg0 + 0x47F)) = 0;
         (*(s8 *)((s8 *)arg0 + 0x480)) = 0;
     }
-    temp_v0_7 = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0xE, (*(s32 *)((s8 *)arg0 + 0x14)));
+    temp_v0_7 = spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0xE, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1FC = 30.0f;
     sp1F8 = 0;
     sp200 = 60.0f;
     func_8028C384(temp_v0_7, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
-    func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 1, (*(s32 *)((s8 *)arg0 + 0x14)));
-    (*(s32 *)((s8 *)arg0 + 0x478)) = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 2, (*(s32 *)((s8 *)arg0 + 0x14)));
+    spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 1, (*(s32 *)((s8 *)arg0 + 0x14)));
+    (*(s32 *)((s8 *)arg0 + 0x478)) = spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 2, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1FC = 0.0f;
     sp1F8 = 0;
     sp200 = 60.0f;
     func_8028C384((*(s32 *)((s8 *)arg0 + 0x478)), subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
-    temp_v0_8 = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x13, (*(s32 *)((s8 *)arg0 + 0x14)));
+    temp_v0_8 = spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x13, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0x41F00000;
     sp200 = 50.0f;
     sp1FC = -20.0f;
     func_8028C384(temp_v0_8, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
-    temp_v0_9 = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x1F, (*(s32 *)((s8 *)arg0 + 0x14)));
+    temp_v0_9 = spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x1F, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0xC1F00000;
     sp200 = 50.0f;
     sp1FC = -20.0f;
     func_8028C384(temp_v0_9, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
-    temp_v0_10 = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x19, (*(s32 *)((s8 *)arg0 + 0x14)));
+    temp_v0_10 = spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x19, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0x41F00000;
     sp200 = 50.0f;
     sp1FC = 20.0f;
     func_8028C384(temp_v0_10, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
-    temp_v0_11 = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x25, (*(s32 *)((s8 *)arg0 + 0x14)));
+    temp_v0_11 = spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x25, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0xC1F00000;
     sp200 = 50.0f;
     sp1FC = 20.0f;

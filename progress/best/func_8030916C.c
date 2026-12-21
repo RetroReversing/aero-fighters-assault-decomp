@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void getChanMatrix(s32, s32, s32); /* matched callee */
 void math_mtx4Mult(void *, void *, void *); /* matched callee */
-void func_8022A4F4(void *, void *, void *); /* matched callee */
+void mtxTransformPoint(void *, void *, void *); /* matched callee */
 s32 lockOnTarget(void *, void *, void *, s32, f32, s32, u8); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);        /* extern */
@@ -107,7 +107,7 @@ void func_8030916C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     sp9C[0] = M2C_FIELD(arg0, f32 *, 0x34);
     sp9C[1] = M2C_FIELD(arg0, f32 *, 0x38);
     sp9C[2] = M2C_FIELD(arg0, f32 *, 0x3C);
-    func_8022A4F4(&spE8, sp9C, sp9C);
+    mtxTransformPoint(&spE8, sp9C, sp9C);
     temp_fv1 = M2C_FIELD(arg0, f32 *, 0x4C);
     temp_ft0 = sp9C[0] / temp_fv1;
     sp98 = temp_ft0;

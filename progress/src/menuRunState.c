@@ -6,7 +6,7 @@ s32 updateMainMenuInput(void *);
 s32 updateMainMenu(void *);
 s32 handleMenuAction(void *);
 s32 func_802CC8B8(void *);
-s32 func_802CCAD0(void *);
+s32 stepMenuState(void *);
 s32 updateVehicleSelectInput(void *);
 s32 menuHandleInput(void *);
 s32 updateModeSelectMenu(void *);
@@ -49,7 +49,7 @@ s32 updateModeSelectMenu(void *);
         break;
     case 8:
     case 9:
-        result = func_802CCAD0(menu);
+        result = stepMenuState(menu);
         break;
     }
     return result;

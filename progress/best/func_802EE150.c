@@ -1,12 +1,12 @@
 f32 setTextFontIndex(s32);
 void func_8021E6EC(f64, f64);
-void func_802F61B0(void *, s32);
-void update_rgba(u8, u8, u8, u8);
+void setupSpriteStack(void *, s32);
+void setTextRgba(u8, u8, u8, u8);
 void drawTextAt(s32, s32, s32 *);
 void flushSpriteDrawRequests();
 s32 strLen(s32 *);
 void func_8023072C();
-void func_802344F4(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void applySpriteProps(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawMissionResultPanel(void *);
 void drawBannerQuad();
 void drawCountLabel(void *, s32, s32, s32, s32, s32, s32);
@@ -521,7 +521,7 @@ void func_802EE150(void *arg0)
       func_8023072C(&sp40, &D_80328564, temp_a3);
     }
     __repair_phase_sp4C = 0xA - (strLen(&sp40) % 10);
-    update_rgba(0U, 0U, 0U, 0xFFU);
+    setTextRgba(0U, 0U, 0U, 0xFFU);
     drawTextAt((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);
     ((Rec_func_802EE150_arg0 *) arg0)->mC0 = 0;
   }
@@ -529,44 +529,44 @@ void func_802EE150(void *arg0)
   {
     func_8023072C(&sp40, &D_80328568);
     __repair_phase_sp4C = 0xA - (strLen(&sp40) % 10);
-    update_rgba(0U, 0U, 0U, 0xFFU);
+    setTextRgba(0U, 0U, 0U, 0xFFU);
     drawTextAt((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);
   }
   flushSpriteDrawRequests();
   setTextFontIndex(1);
-  func_802344F4(((Rec_func_802EE150_arg0 *) arg0)->mC, 9, 0x13, 2, 0x112, 0x73, 0xB, 1, 0);
-  func_802344F4(((Rec_func_802EE150_arg0 *) arg0)->m10, 9, 0x13, 2, 0x112, 0x8B, 0xB, 1, 0);
-  func_802344F4(((Rec_func_802EE150_arg0 *) arg0)->m14, 9, 0x13, 2, 0x112, 0xA3, 0xB, 1, 0);
-  func_802344F4(((Rec_func_802EE150_arg0 *) arg0)->m18, 9, 0x13, 2, 0x112, 0xBB, 0xB, 1, 0);
+  applySpriteProps(((Rec_func_802EE150_arg0 *) arg0)->mC, 9, 0x13, 2, 0x112, 0x73, 0xB, 1, 0);
+  applySpriteProps(((Rec_func_802EE150_arg0 *) arg0)->m10, 9, 0x13, 2, 0x112, 0x8B, 0xB, 1, 0);
+  applySpriteProps(((Rec_func_802EE150_arg0 *) arg0)->m14, 9, 0x13, 2, 0x112, 0xA3, 0xB, 1, 0);
+  applySpriteProps(((Rec_func_802EE150_arg0 *) arg0)->m18, 9, 0x13, 2, 0x112, 0xBB, 0xB, 1, 0);
   if (((((((sGameMode != 9) && (sGameMode != 8)) && (sGameMode != 2)) && (sGameMode != 6)) && (sGameMode != 7)) && (sGameMode != 0xA)) && (sGameMode != 0xB))
   {
     updateFighterSelectRows(arg0, 4);
-    func_802F61B0(arg0, 5);
+    setupSpriteStack(arg0, 5);
   }
   else
     if (sGameMode == 9)
   {
-    func_802F61B0(arg0, 5);
+    setupSpriteStack(arg0, 5);
   }
   else
     if (sGameMode == 8)
   {
     updateFighterSelectRows(arg0, 3);
-    func_802F61B0(arg0, 4);
+    setupSpriteStack(arg0, 4);
   }
   else
     if (((sGameMode == 7) || (sGameMode == 0xA)) || (sGameMode == 0xB))
   {
     updateFighterSelectRows(arg0, 3);
-    func_802F61B0(arg0, 4);
+    setupSpriteStack(arg0, 4);
   }
   else
     if ((sGameMode == 2) || (sGameMode == 6))
   {
     updateFighterSelectRows(arg0, 4);
-    func_802F61B0(arg0, 4);
+    setupSpriteStack(arg0, 4);
   }
-  update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+  setTextRgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
   if (sGameMode != 9)
   {
     drawTextAt(0x28, 0xB0, &D_8032856C);
@@ -595,7 +595,7 @@ void func_802EE150(void *arg0)
   }
   setTextFontIndex(0);
   func_8021E6EC(D_80344390, D_80344390);
-  update_rgba(0U, 0U, 0U, 0xFFU);
+  setTextRgba(0U, 0U, 0U, 0xFFU);
   drawTextAt(0x28, 0x26, &D_803285EC);
   flushSpriteDrawRequests();
 }

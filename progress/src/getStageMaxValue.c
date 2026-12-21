@@ -1,7 +1,7 @@
 s32 func_80211B08(s32, f32, f32, void *);
 s32 func_802129F4(s32, s32, f32, f32, void *, void *);
 s32 debugPrintf();
-s32 func_80308728();
+s32 getStageEntryValue();
 extern char D_803265D0[];
 
 /* Returns the largest value reported for the current stage at (xPos, zPos): the stage index is looked up from obj+0x65FC, each entry is queried with func_802129F4, and 0 is returned when there is no current stage or an invalid stage index. */ f32 getStageMaxValue(void *obj, f32 xPos, f32 zPos) {
@@ -21,7 +21,7 @@ extern char D_803265D0[];
         debugPrintf(D_803265D0);
         return 0.0f;
     }
-    stageIdx = func_80308728(curStage);
+    stageIdx = getStageEntryValue(curStage);
     if (stageIdx != -1) {
         count = func_80211B08(stageIdx, xPos, zPos, &list);
         if (count != 0) {

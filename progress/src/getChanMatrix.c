@@ -12,25 +12,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 copy_matrix();
+s32 mtxCopy();
 s32 uvSysPropsCheckCapacity();
-extern s32 gChanRecords;
-extern char gChanCount[];
+extern s32 chanRecords;
+extern char chanCount[];
 
-void getChanMatrix(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
+/* Copies one of channel chanIndex's stored matrices (kind 1, 2 or 3) into dst, if the channel index is valid. */ void getChanMatrix(s32 chanIndex, s32 kind, s32 dst) {
+    s32 chan;
 
-    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", gChanCount, arg1) == 0) {
-        temp_v0 = (arg0 * 0x2D8) + gChanRecords;
-        switch (arg1) {                             /* irregular */
+    if (uvSysPropsCheckCapacity(chanIndex, "CHAN_NCHANS", chanCount, kind) == 0) {
+        chan = (chanIndex * 0x2D8) + chanRecords;
+        switch (kind) {                             /* irregular */
         case 1:
-            copy_matrix(arg2, temp_v0 + 0x88);
+            mtxCopy(dst, chan + 0x88);
             return;
         case 2:
-            copy_matrix(arg2, temp_v0 + 8);
+            mtxCopy(dst, chan + 8);
             return;
         case 3:
-            copy_matrix(arg2, temp_v0 + 0xC8);
+            mtxCopy(dst, chan + 0xC8);
             break;
         }
     }

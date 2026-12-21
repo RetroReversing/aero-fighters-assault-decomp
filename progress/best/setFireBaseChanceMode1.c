@@ -7,7 +7,7 @@ extern u8 sGameMode;
 extern f32 D_803465C0;
 extern f32 D_803465C4;
 extern f32 D_803465C8;
-extern u8 D_80348B9A;
+extern u8 gCoinPresetIndex;
 void setFireBaseChanceMode1(void)
 {
     s32 once_0;
@@ -26,7 +26,7 @@ void setFireBaseChanceMode1(void)
         v0 = 6;
     }
     sp1C = (f32)(v0 - 1) * D_803465C0;
-    sp40 = (f32)(D_80348B9A - 1);
+    sp40 = (f32)(gCoinPresetIndex - 1);
     sp40 *= 0.5f;
     if (once_0 < 0xF) {
 s32 __repair_branch_sp30_0;

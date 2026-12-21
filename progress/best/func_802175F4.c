@@ -1,11 +1,11 @@
 typedef struct { s32 w[16]; } Buf64;
-extern void *gChanState;
+extern void *chanState;
 extern s32 gLastHitPacked;
 void func_80228CE0(void);
 s32 func_80228CF0(void);
-void func_80228D9C(void);
+void popMstack(void);
 void func_80219500(f32, f32, f32, f32, f32, f32, s32, void *, void *);
-void func_80228D0C(f32 *);
+void dbMstackPush(f32 *);
 void mtxFixedToFloat(f32 *);
 void scaleMatrix(f32 *, f32, f32, f32);
 
@@ -28,7 +28,7 @@ s32 func_802175F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u1
     s16 var_s0_2;
     s32 *temp_v0;
 
-    temp_s7 = *(s32 *)((u8 *)gChanState + 0x1C) + (arg6[0] * 4);
+    temp_s7 = *(s32 *)((u8 *)chanState + 0x1C) + (arg6[0] * 4);
     temp_v0 = *(s32 **)((u8 *)temp_s7 + 8);
     sp116 = *(u8 *)((u8 *)temp_v0 + 4);
     sp108 = temp_v0;
@@ -60,7 +60,7 @@ loop_2:
                 spF0[1] *= temp_fs1;
             }
             spF0[2] = var_ft2;
-            func_80228D0C(spC0);
+            dbMstackPush(spC0);
             var_s2 += 1;
             if (var_s0 != 0) {
                 gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (var_s3 << 0x18);
@@ -72,7 +72,7 @@ loop_2:
                 temp_s1 = *((u8 *)temp_s4 + 6) - *((u8 *)(*sp108 + temp_s5) + 0x2A);
                 if (temp_s1 >= 0) {
                     do {
-                        func_80228D9C();
+                        popMstack();
                         var_s0_2 += 1;
                         var_s2 -= 1;
                     } while (temp_s1 >= var_s0_2);
@@ -90,7 +90,7 @@ block_18:
     }
     if (var_s2 > 0) {
         do {
-            func_80228D9C();
+            popMstack();
             var_s3 += 1;
         } while (var_s3 < var_s2);
     }

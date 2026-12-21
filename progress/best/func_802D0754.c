@@ -13,20 +13,20 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK uvDobjSetModel(s32, s32);                    /* extern */
-M2C_UNK func_8021BA1C(s32, M2C_UNK);                /* extern */
-s32 uvDobjAllocId();                                /* extern */
-M2C_UNK copy_matrix();        /* extern */
-f32 func_8022AA40(f32);                             /* extern */
+M2C_UNK clearEntityFlags(s32, M2C_UNK);                /* extern */
+s32 allocEntityId();                                /* extern */
+M2C_UNK mtxCopy();        /* extern */
+f32 f32Sqrt(f32);                             /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK mtxGetPosAndAngles(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f32 *, f32 *, M2C_UNK *); /* extern */
-M2C_UNK func_802CF948(M2C_UNK *);                   /* extern */
+M2C_UNK orientMtxFromForward(M2C_UNK *);                   /* extern */
 M2C_UNK func_802D2704(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802D2768(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802D2774(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802D2890(void *, f32);                 /* extern */
+M2C_UNK setSubObjectTimer(void *, f32);                 /* extern */
 M2C_UNK func_802D2904(void *, f32);                 /* extern */
-M2C_UNK func_802D2910(void *, f32);                 /* extern */
-M2C_UNK func_802D3ECC(void *, f32);             /* extern */
+M2C_UNK setVehicleVelocity(void *, f32);                 /* extern */
+M2C_UNK initHudGaugeState(void *, f32);             /* extern */
 extern M2C_UNK D_80327868;
 extern M2C_UNK D_8032787C;
 extern M2C_UNK D_8032789C;
@@ -61,13 +61,13 @@ void func_802D0754(u8 *arg0, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f
     void *temp_v0_2;
     f32 k_255p0;
     arg2 = 0x5E;
-    copy_matrix(&sp48);
-    func_802CF948(&sp48);
+    mtxCopy(&sp48);
+    orientMtxFromForward(&sp48);
     M2C_FIELD(arg0, s32 *, 0x19C) = 0;
     M2C_FIELD(arg0, s32 *, 0x1A0) = 1;
     M2C_FIELD(arg0, s32 *, 0x1A4) = 0;
     if (M2C_FIELD(arg0, s32 *, 4) == 0xFFFF) {
-        temp_v0 = uvDobjAllocId();
+        temp_v0 = allocEntityId();
         M2C_FIELD(arg0, s32 *, 4) = temp_v0;
         if (temp_v0 == 0xFFFF) {
             debugPrintf(&D_80327868, &D_8032787C, &D_8032789C, 0x63);
@@ -78,13 +78,13 @@ void func_802D0754(u8 *arg0, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f
     temp_a0 = arg0 + 0xC;
     sp34 = temp_a0;
     sp38 = temp_v0_2;
-    copy_matrix(temp_a0, &sp48);
+    mtxCopy(temp_a0, &sp48);
     if (((arg8 == 1) || (arg8 == 3)) && (arg2 == 0x5C)) {
     }
     uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4), arg2);
-    func_8021BA1C(M2C_FIELD(arg0, s32 *, 4), 1);
+    clearEntityFlags(M2C_FIELD(arg0, s32 *, 4), 1);
     mtxGetPosAndAngles(&sp48, &sp9C, &sp98, &sp94, &sp90, &sp8C, &sp88);
-    func_802D3ECC(sp38, 0.0f);
+    initHudGaugeState(sp38, 0.0f);
     temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x158);
     M2C_FIELD(temp_s0, M2C_UNK (**)(void *, s32), 0xA4)(M2C_FIELD(temp_s0, s16 *, 0xA0) + arg0 + 0x80, M2C_FIELD(arg0, s32 *, 4));
     temp_s0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x158);
@@ -95,15 +95,15 @@ void func_802D0754(u8 *arg0, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f
     M2C_FIELD(temp_s0_4, M2C_UNK (**)(void *, f32), 0x84)(M2C_FIELD(temp_s0_4, s16 *, 0x80) + arg0 + 0x80, D_80342AAC * sp8C);
     temp_s0_5 = M2C_FIELD(arg0, M2C_UNK **, 0x158);
     M2C_FIELD(temp_s0_5, M2C_UNK (**)(void *, f32), 0x9C)(M2C_FIELD(temp_s0_5, s16 *, 0x98) + arg0 + 0x80, arg3);
-    func_802D2890(sp38, arg4);
-    func_802D2910(sp38, arg3);
+    setSubObjectTimer(sp38, arg4);
+    setVehicleVelocity(sp38, arg3);
     func_802D2704(sp38, 0x43160000);
     func_802D2774(sp38, 0);
     var_fv0 = 35.0f;
     if (arg9 == 0x13) {
         var_fv0 = 200.0f;
     }
-    func_802D2904(sp38, func_8022AA40((var_fv0 * var_fv0) - 1.0f) * (D_80342AB0 / arg4));
+    func_802D2904(sp38, f32Sqrt((var_fv0 * var_fv0) - 1.0f) * (D_80342AB0 / arg4));
     if (arg10 != 0) {
         func_802D2768(sp38, 1);
         M2C_FIELD(arg0, s32 *, 0x19C) = 0;
@@ -114,8 +114,8 @@ void func_802D0754(u8 *arg0, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f
         M2C_FIELD(arg0, s8 *, 0x1B1) = 0;
     } else {
         func_802D2768(sp38, 0);
-        func_802D2890(sp38, arg4);
-        func_802D2910(sp38, arg4);
+        setSubObjectTimer(sp38, arg4);
+        setVehicleVelocity(sp38, arg4);
         M2C_FIELD(arg0, s16 *, 0x1A8) = 2;
         M2C_FIELD(arg0, s8 *, 0x1B1) = 1;
     }

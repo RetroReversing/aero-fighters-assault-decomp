@@ -1,21 +1,21 @@
-void func_8028E18C();
-void func_8028E1D0();
-void func_8028ECA4();
+void setSubStateEnabled();
+void initStageActor();
+void releaseObjPart();
 s16 func_8028FAFC();
-void func_8029166C();
+void setSpathObjActive();
 void func_802916C8();
 void func_80291724();
 void func_802917CC();
 void func_80291800(void *, f32);
 void func_8029180C();
-s32 func_802AED18();
+s32 getActiveVehicle();
 void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *);
 f64 getTimerSeconds();
 s32 debugPrintf();
-s32 func_8028E0E0(s32, f32, u8);
+s32 setPartActive(s32, f32, u8);
 s32 func_8029022C();
 s32 func_80290294();
-s32 func_802903BC();
+s32 setTableEntryPair();
 s32 setObjTotalDuration(s32, f32, s32);
 s32 func_802909F4();
 s32 func_802F8ABC();
@@ -78,7 +78,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
     case 8:
         func_803048F0();
     case 9:
-        func_8029166C(temp_s2 + 0x20, arg1[7]);
+        setSpathObjActive(temp_s2 + 0x20, arg1[7]);
         return 1;
     case 10:
         func_80291800(temp_s2 + 0x20, *(f32 *)(arg1 + 4));
@@ -106,17 +106,17 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         return 1;
     case 16:
         *(s8 *)((s8 *)arg0 + 0x34) = 1;
-        func_8028E1D0(temp_s2 + 0x78, temp_s2);
+        initStageActor(temp_s2 + 0x78, temp_s2);
         return 1;
     case 17:
         *(s8 *)((s8 *)arg0 + 0x34) = 0;
-        func_8028ECA4(temp_s2 + 0x78);
+        releaseObjPart(temp_s2 + 0x78);
         return 1;
     case 18:
-        func_8028E0E0(temp_s2 + 0x78, (f32)(getTimerSeconds(0) - (f64) *(f32 *)((s8 *)arg0 + 4)), arg1[7]);
+        setPartActive(temp_s2 + 0x78, (f32)(getTimerSeconds(0) - (f64) *(f32 *)((s8 *)arg0 + 4)), arg1[7]);
         return 1;
     case 19:
-        func_8028E18C(temp_s2 + 0x78, arg1[7]);
+        setSubStateEnabled(temp_s2 + 0x78, arg1[7]);
         return 1;
     case 20:
         setObjTotalDuration(temp_s2 + 0x78, (f32)(getTimerSeconds(0) - (f64) *(f32 *)((s8 *)arg0 + 0)), *(s16 *)(arg1 + 4));
@@ -125,7 +125,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         *(f32 *)((s8 *)arg0 + 0x3C) = (f32) *(s16 *)(arg1 + 4);
         return 1;
     case 23:
-        func_802903BC(temp_s2 + 0x78, *(s16 *)(arg1 + 4), (s16) ((*(s32 *)&(*(f32 *)(arg1 + 8))) >> 0x10), (s16)(*(s32 *)&(*(f32 *)(arg1 + 8))));
+        setTableEntryPair(temp_s2 + 0x78, *(s16 *)(arg1 + 4), (s16) ((*(s32 *)&(*(f32 *)(arg1 + 8))) >> 0x10), (s16)(*(s32 *)&(*(f32 *)(arg1 + 8))));
         return 1;
     case 24:
         func_80290294(temp_s2 + 0x78, *(u8 *)((s8 *)arg0 + 0x60), *(u8 *)(arg1 + 0x1D), *(u8 *)(arg1 + 0x1C), arg1 + 4);
@@ -142,7 +142,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         setMusicFadeMode(temp_s2 + 0x6B8, 0);
         return 1;
     case 26:
-        temp_v0 = func_802AED18(temp_s2);
+        temp_v0 = getActiveVehicle(temp_s2);
         if (temp_v0 != 0) {
             temp_a0 = (void *)(temp_s2 + 0x78);
             sp3C = temp_a0;

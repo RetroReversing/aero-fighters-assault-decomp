@@ -1,4 +1,4 @@
-s32 func_8028C240(s32, f32 *, f32 *, f32 *);
+s32 getPartWorldPos(s32, f32 *, f32 *, f32 *);
 
 /**
  * Names and comment for projectNodeToScreen.
@@ -12,7 +12,7 @@ s32 projectNodeToScreen(s32 unused, f32 *viewProj, s32 nodeId, s32 *screenX, s32
     f32 clipZ;
     f32 clipW;
 
-    func_8028C240(nodeId, &nodeX, &nodeY, &nodeZ);
+    getPartWorldPos(nodeId, &nodeX, &nodeY, &nodeZ);
     clipX = nodeX * viewProj[0] + nodeY * viewProj[4] + nodeZ * viewProj[8] + viewProj[12];
     clipY = nodeX * viewProj[1] + nodeY * viewProj[5] + nodeZ * viewProj[9] + viewProj[13];
     clipZ = nodeX * viewProj[2] + nodeY * viewProj[6] + nodeZ * viewProj[10] + viewProj[14];

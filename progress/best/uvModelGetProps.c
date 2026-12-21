@@ -1,5 +1,5 @@
 s32 debugPrintf();
-extern void *gChanState;
+extern void *chanState;
 extern char sUvModelGetPropsModelUndefinedMsg[];
 extern char sUvModelGetPropsUnknownTypeMsg[];
 typedef struct { unsigned char pad_0[8]; void * field_8; unsigned char pad_C[4]; unsigned char field_10; unsigned char field_11; unsigned char pad_12[10]; float field_1C; float field_20; } __repair_record_temp_s2;
@@ -29,7 +29,7 @@ void uvModelGetProps(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
   if (arg0 != 0xFFFF)
   {
     var_s0 = &arg1;
-    temp_s2 = *((s32 *) ((*((s32 *) (((char *) gChanState) + 0x1C))) + (arg0 * 4)));
+    temp_s2 = *((s32 *) ((*((s32 *) (((char *) chanState) + 0x1C))) + (arg0 * 4)));
     if (temp_s2 == NULL)
     {
       debugPrintf(sUvModelGetPropsModelUndefinedMsg);

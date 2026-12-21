@@ -1,16 +1,16 @@
-void func_80205AA0(s32, s32);
+void setChanRecordState(s32, s32);
 void setChanRegion(s32, f32, f32, f32, f32, f32, f32);
-void func_80205D70(s32, s32, s32, s32, s32);
-void func_80205E0C(s32, s32);
-void func_80205EBC(s32, s32);
-s32 uvDobjAllocId(void);
+void setChanRect(s32, s32, s32, s32, s32);
+void setChanEnvId(s32, s32);
+void setChanTerraId(s32, s32);
+s32 allocEntityId(void);
 void uvDobjSetModel(s32, s32);
 void uvDobjSetFlags(s32, s32);
 void loadLevelDs(s32);
 s32 uvSprtGetId(void);
-void func_802344F4(s32, s32, s32, s32, s32, s32, s32);
-void func_8028E18C(void *, u8);
-void func_8028E1D0(s32 *, s32);
+void applySpriteProps(s32, s32, s32, s32, s32, s32, s32);
+void setSubStateEnabled(void *, u8);
+void initStageActor(s32 *, s32);
 void setSelectorParams(s32, s32, s32, s32, s32);
 void playMusicTrack(void *, s32, f32);
 void func_8030888C(s32, s32, s32, s32, s32, s32, f32, s32);
@@ -68,14 +68,14 @@ extern u8 sTuningIndex;
     boss->fC = 0.0f;
     boss->f10 = arg4;
     { SubObj *s = boss->f0; boss->f58 = s->f7168; }
-    func_80205AA0(0, 9);
+    setChanRecordState(0, 9);
     loadLevelDs(0x4E);
     loadLevelDs(0xB);
     {
         SubObj *p = boss->f0;
-        func_8028E1D0(&p->f78, (s32)p);
+        initStageActor(&p->f78, (s32)p);
     }
-    func_8028E18C(&boss->f0->f78, 1);
+    setSubStateEnabled(&boss->f0->f78, 1);
     { UnkF32 sp34; sp34 = D_803235A8;
     {
         f32 fv = sp34.f[sTuningIndex];
@@ -86,21 +86,21 @@ extern u8 sTuningIndex;
         loadLevelDs(0xE);
         arg3 = uvSprtGetId();
         boss->f234 = arg3;
-        func_802344F4(arg3, 9, 0x22, 2, 0xE5, 0xBB, 0);
+        applySpriteProps(arg3, 9, 0x22, 2, 0xE5, 0xBB, 0);
     } else {
         boss->f230 = 0;
     }
     if (boss->f230 == 0) {
-        func_80205EBC(1, arg1);
-        func_80205E0C(1, arg2);
-        func_80205AA0(1, 0xA);
+        setChanTerraId(1, arg1);
+        setChanEnvId(1, arg2);
+        setChanRecordState(1, 0xA);
         setChanRegion(1, -3.0f, 3.0f, -3.0f, 3.0f, 10.0f, D_8033EDFC);
-        func_80205D70(1, 0xE5, 0x125, 0x7D, 0xB9);
-        func_80205AA0(1, 0);
+        setChanRect(1, 0xE5, 0x125, 0x7D, 0xB9);
+        setChanRecordState(1, 0);
     }
     boss->f12A = 0;
     boss->f12C = 0.0f;
-    arg3 = uvDobjAllocId();
+    arg3 = allocEntityId();
     boss->f1B0 = arg3;
     uvDobjSetModel(arg3, 0xFFFF);
     uvDobjSetFlags(boss->f1B0, 0);
@@ -112,19 +112,19 @@ extern u8 sTuningIndex;
     func_8030888C(boss->f4, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     arg3 = uvSprtGetId();
     boss->f68 = arg3;
-    func_802344F4(arg3, 9, 0x20, 2, 0xE5, 0xC0, 0);
+    applySpriteProps(arg3, 9, 0x20, 2, 0xE5, 0xC0, 0);
     arg3 = uvSprtGetId();
     boss->f5C = arg3;
-    func_802344F4(arg3, 9, 0x1D, 2, 0xCC, 0xC0, 0);
+    applySpriteProps(arg3, 9, 0x1D, 2, 0xCC, 0xC0, 0);
     arg3 = uvSprtGetId();
     boss->f64 = arg3;
-    func_802344F4(arg3, 9, 0x1E, 2, 0xE5, 0x7D, 0);
+    applySpriteProps(arg3, 9, 0x1E, 2, 0xE5, 0x7D, 0);
     arg3 = uvSprtGetId();
     boss->f60 = arg3;
-    func_802344F4(arg3, 9, 0x1F, 2, 0x125, 0xC0, 0);
+    applySpriteProps(arg3, 9, 0x1F, 2, 0x125, 0xC0, 0);
     arg3 = uvSprtGetId();
     boss->f6C = arg3;
-    func_802344F4(arg3, 9, 0x1C, 2, 0xE5, 0x1B, 0);
+    applySpriteProps(arg3, 9, 0x1C, 2, 0xE5, 0x1B, 0);
     fillTileMap(0, 0, 0);
     setSelectorParams(3, 0, 1, 0, 0);
 } }

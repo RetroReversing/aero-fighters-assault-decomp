@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 f32 getTargetRange(void *); /* matched callee */
 void updateTargetLink(void *); /* matched callee */
-f32 getTargetAngle(void *); /* matched callee */
-void objGetPosition(void *, s32, s32, s32); /* matched callee */
+f32 getVehicleHeading(void *); /* matched callee */
+void vehicleGetPosition(void *, s32, s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
@@ -46,7 +46,7 @@ extern f32 kReticleFadeStart;
     slot = getObjectSlot(gSlotBase, 1);
     target = slot;
     updateTargetLink(slot);
-    objGetPosition(target, (s32) &posX, (s32) &posY, (s32) &posZ);
+    vehicleGetPosition(target, (s32) &posX, (s32) &posY, (s32) &posZ);
     value = getTargetRange(M2C_FIELD(target, M2C_UNK **, 0xC));
     if ((value < 60.0f) && (value > 0.0f)) {
         float falloff;
@@ -57,13 +57,13 @@ extern f32 kReticleFadeStart;
         }
         alpha = fade;
         math_mtx4Identity(&mtx);
-        value = getTargetAngle(target);
+        value = getVehicleHeading(target);
         mtxRotateAxis(&mtx, value, 0x7A);
         pos[0] = posX;
         pos[1] = posY;
         pos[2] = posZ;
         mtxTranslateBy(&mtx, 0.0f, -15.0f, 0.0f);
-        copy_matrix(actor + 4, &mtx);
+        mtxCopy(actor + 4, &mtx);
         M2C_FIELD(actor, s8 *, 0xAC) = 1;
     } else {
         alpha = 0.0f;

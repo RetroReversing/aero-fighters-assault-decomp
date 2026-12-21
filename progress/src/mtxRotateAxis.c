@@ -1,7 +1,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 copy_matrix(void *, f32 *);
+s32 mtxCopy(void *, f32 *);
 f32 fastSin(f32);
 /* Rotates the 4x4 matrix mtx by angle radians about the x, y or z axis (axis is the char 'x', 'y' or 'z') and writes it back; a zero angle leaves mtx alone. */ void mtxRotateAxis(void *mtx, f32 angle, u8 axis)
 {
@@ -71,7 +71,7 @@ f32 fastSin(f32);
         break;
     }
 
-    copy_matrix(mtx, rotated);
+    mtxCopy(mtx, rotated);
   }
 }
 #ifdef __cplusplus

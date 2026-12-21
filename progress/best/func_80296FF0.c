@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
 void uvVtxSavePos(void); /* matched callee */
 void gfxPopMatrix(void); /* matched callee */
@@ -91,7 +91,7 @@ void func_80296FF0(u8 *arg0) {
     uvGfxStatePush();
     uvGfxStateSetFlags(0xE00000);
     setStateRenderMode(arg0, 0);
-    copy_matrix(&sp60, arg0 + 4);
+    mtxCopy(&sp60, arg0 + 4);
     scaleMatrix(&sp60, ((((__repair_record_arg0*)arg0)->field_88 * 0.5f) + D_8033FDB0[0]) - (sp58 * 0.5f), ((__repair_record_arg0*)arg0)->field_8C - sp5C, 0x3F800000);
     gfxMatrixHandleCreate(&sp60);
     var_fv1_2 = 0.0f;

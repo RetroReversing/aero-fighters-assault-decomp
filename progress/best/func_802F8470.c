@@ -20,7 +20,7 @@ f64 getTimerSeconds(M2C_UNK);                         /* extern */
 M2C_UNK geomVtxRecAppend(); /* extern */
 f32 uvVtxSavePos(f32);                             /* extern */
 M2C_UNK uvVtxEndPoly();                            /* extern */
-M2C_UNK func_8022149C(M2C_UNK *);                   /* extern */
+M2C_UNK drawRotatedViewMatrix(M2C_UNK *);                   /* extern */
 M2C_UNK uploadModelMtx(M2C_UNK *);                   /* extern */
 M2C_UNK gfxPopMatrix();                            /* extern */
 M2C_UNK uvGfxStatePush(f32);                         /* extern */
@@ -72,7 +72,7 @@ void func_802F8470(void *arg0) {
         __repair_point = &sp58; math_mtx4Ortho(__repair_point, 16.0f, 304.0f, 16.0f, 224.0f);
         __repair_point = &sp58; uploadModelMtx(__repair_point);
         __repair_point = &sp58; math_mtx4Identity(__repair_point);
-        func_8022149C(__repair_point);
+        drawRotatedViewMatrix(__repair_point);
         uvGfxStateSetFlags(0x800000);
         if (sp50[0] <= (M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), f32 *, 8)))
         {

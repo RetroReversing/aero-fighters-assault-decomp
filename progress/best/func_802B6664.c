@@ -22,17 +22,17 @@ M2C_UNK uvGfxStatePush();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
-M2C_UNK copy_matrix(f32 *, s32);                  /* extern */
-M2C_UNK func_8023413C(s32);                         /* extern */
-M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK mtxCopy(f32 *, s32);                  /* extern */
+M2C_UNK uvSprtDraw(s32);                         /* extern */
+M2C_UNK applySpriteProps(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 s32 getObjectSlot(void *, M2C_UNK);                 /* extern */
 M2C_UNK func_802B70F0(void *, M2C_UNK *, M2C_UNK *, f32 *, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_802BA0B4(void *, s32, s32, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-f32 func_80317D28(void *);                          /* extern */
+f32 getVehicleAltitude(void *);                          /* extern */
 s32 getVehicleActive(void *);                          /* extern */
-f32 getTargetAngle(void *);                          /* extern */
+f32 getVehicleHeading(void *);                          /* extern */
 f32 getStatCurrent(void *);                          /* extern */
-f32 func_80318490(void *, void *);                  /* extern */
+f32 getApproxActorDistance(void *, void *);                  /* extern */
 M2C_UNK math_mtx4Identity(f32 *);                   /* extern */
 extern u8 sGameMode;
 extern f32 D_803416C4;
@@ -114,13 +114,13 @@ void func_802B6664(void *arg0_in, s32 arg1) {
         uvGfxStatePush();
         uvGfxStateSetFlags(0x800000);
         uvGfxStateClearFlags(0x400000);
-        copy_matrix(&sp90, M2C_FIELD(arg0, s8 **, 0) + 0x7174);
+        mtxCopy(&sp90, M2C_FIELD(arg0, s8 **, 0) + 0x7174);
         math_mtx4Identity(&spD0);
         spD0 = sp90;
         uvGfxStateSetFlags(0xFFF);
         func_80222E98(&spD0, 1);
         temp_v1 = sGameMode;
-        sp114 = func_80317D28(M2C_FIELD(arg0, M2C_UNK **, 4));
+        sp114 = getVehicleAltitude(M2C_FIELD(arg0, M2C_UNK **, 4));
         if (temp_v1 == 0xC)
         {
             var_v0 = 1;
@@ -144,13 +144,13 @@ void func_802B6664(void *arg0_in, s32 arg1) {
             var_v0_2 = (s32) ((83.0f * spA4) + (f32) var_v0_2);
             if (M2C_FIELD(arg0, u8 *, 0x235) != 0)
             {
-                func_802344F4(M2C_FIELD(arg0, s32 *, 0x6C), 9, 0x3C, 0xB, 1, 2, ((s32) ((232.0f * spD0) + sp100 + 1.0f)), var_v0_2, 0);
-                func_8023413C(M2C_FIELD(arg0, s32 *, 0x6C));
+                applySpriteProps(M2C_FIELD(arg0, s32 *, 0x6C), 9, 0x3C, 0xB, 1, 2, ((s32) ((232.0f * spD0) + sp100 + 1.0f)), var_v0_2, 0);
+                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x6C));
             }
             else
             {
-                func_802344F4(M2C_FIELD(arg0, s32 *, 0x70), 9, 0x38, 0xB, 1, 2, temp_ft1, var_v0_2, 0);
-                func_8023413C(M2C_FIELD(arg0, s32 *, 0x70));
+                applySpriteProps(M2C_FIELD(arg0, s32 *, 0x70), 9, 0x38, 0xB, 1, 2, temp_ft1, var_v0_2, 0);
+                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x70));
             }
         }
         if (temp_v1 == 0xC)
@@ -165,13 +165,13 @@ void func_802B6664(void *arg0_in, s32 arg1) {
         {
             if (M2C_FIELD(arg0, u8 *, 0x235) != 0)
             {
-                func_802344F4(M2C_FIELD(arg0, s32 *, 0x70), 9, 0x3B, 2, 0xE8, 0x53, 0xB, 1, 0);
-                func_8023413C(M2C_FIELD(arg0, s32 *, 0x70));
+                applySpriteProps(M2C_FIELD(arg0, s32 *, 0x70), 9, 0x3B, 2, 0xE8, 0x53, 0xB, 1, 0);
+                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x70));
             }
             else
             {
-                func_802344F4(M2C_FIELD(arg0, s32 *, 0x6C), 9, 0x37, 2, 0xE8, 0x53, 0xB, 1, 0);
-                func_8023413C(M2C_FIELD(arg0, s32 *, 0x6C));
+                applySpriteProps(M2C_FIELD(arg0, s32 *, 0x6C), 9, 0x37, 2, 0xE8, 0x53, 0xB, 1, 0);
+                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x6C));
             }
         }
         temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 4);
@@ -179,12 +179,12 @@ void func_802B6664(void *arg0_in, s32 arg1) {
         {
             temp_a2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
             M2C_FIELD(temp_a2, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_a2, s16 *, 0x60) + temp_v0, sp120, temp_a2);
-            sp118 = getTargetAngle(M2C_FIELD(arg0, M2C_UNK **, 4));
+            sp118 = getVehicleHeading(M2C_FIELD(arg0, M2C_UNK **, 4));
         }
         if (M2C_FIELD(arg0, s32 *, 0x78) & 0x2000)
         {
             temp_a3 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), M2C_UNK **, 0x6F00);
-            if ((temp_a3 != NULL) && (func_80318490(temp_a3, M2C_FIELD(arg0, M2C_UNK **, 4)) < (f32) M2C_FIELD(arg0, s32 *, 0x238)))
+            if ((temp_a3 != NULL) && (getApproxActorDistance(temp_a3, M2C_FIELD(arg0, M2C_UNK **, 4)) < (f32) M2C_FIELD(arg0, s32 *, 0x238)))
             {
                 temp_a3_2 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), M2C_UNK **, 0x6F00);
                 temp_a2_2 = M2C_FIELD(temp_a3_2, M2C_UNK **, 0x1A0);
@@ -200,8 +200,8 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                 temp_a3_3 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC);
                 if ((temp_a3_3 != NULL) && (getVehicleActive(temp_a3_3) != 0) && (D_803416C4 < getStatCurrent(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC))))
                 {
-                    temp_fs0 = func_80318490(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC), M2C_FIELD(arg0, M2C_UNK **, 4));
-                    if (func_80317D28(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC)) < sp114)
+                    temp_fs0 = getApproxActorDistance(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC), M2C_FIELD(arg0, M2C_UNK **, 4));
+                    if (getVehicleAltitude(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC)) < sp114)
                     {
                         var_s1 = 0;
                     }
@@ -226,7 +226,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
             temp_a3_5 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), M2C_UNK **, 0x6FBC);
             if (temp_a3_5 != NULL)
             {
-                if (func_80318490(temp_a3_5, M2C_FIELD(arg0, M2C_UNK **, 4)) < (f32) M2C_FIELD(arg0, s32 *, 0x238))
+                if (getApproxActorDistance(temp_a3_5, M2C_FIELD(arg0, M2C_UNK **, 4)) < (f32) M2C_FIELD(arg0, s32 *, 0x238))
                 {
                     temp_a3_6 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), M2C_UNK **, 0x6FBC);
                     temp_a2_4 = M2C_FIELD(temp_a3_6, M2C_UNK **, 0x1A0);
@@ -244,14 +244,14 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                 if ((temp_a3_7 != NULL) && (getVehicleActive(temp_a3_7) != 0) && (D_803416C8 < getStatCurrent(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94))))
                 {
                     s32 var_s1_2_c;
-                    temp_fs0 = func_80318490(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94), M2C_FIELD(arg0, M2C_UNK **, 4));
+                    temp_fs0 = getApproxActorDistance(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94), M2C_FIELD(arg0, M2C_UNK **, 4));
                     do
                     {
                       var_s1_2 = 1;
                     }
                     while (0);
                     var_s1_2_c = var_s1_2;
-                    if (func_80317D28(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94)) < sp114)
+                    if (getVehicleAltitude(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94)) < sp114)
                     {
                         var_s1_2_c = 0;
                     }
@@ -274,9 +274,9 @@ void func_802B6664(void *arg0_in, s32 arg1) {
             temp_a3_9 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050);
             if ((temp_a3_9 != NULL) && (D_803416CC < getStatCurrent(temp_a3_9)))
             {
-                temp_fs0 = func_80318490(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050), M2C_FIELD(arg0, M2C_UNK **, 4));
+                temp_fs0 = getApproxActorDistance(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050), M2C_FIELD(arg0, M2C_UNK **, 4));
                 var_s1_3 = 1;
-                if (func_80317D28(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050)) < sp114)
+                if (getVehicleAltitude(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050)) < sp114)
                 {
                     var_s1_3 = 0;
                 }
@@ -303,9 +303,9 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                 if ((temp_a0 != M2C_FIELD(arg0, M2C_UNK **, 4)) && (D_803416D0 < getStatCurrent(temp_a0)))
                 {
                     temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0);
-                    temp_fs0 = func_80318490(temp_v0_2 + 0x365C, temp_v0_2 + 0x4E3C);
+                    temp_fs0 = getApproxActorDistance(temp_v0_2 + 0x365C, temp_v0_2 + 0x4E3C);
                     var_s1_4 = 1;
-                    if (func_80317D28(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C) < sp114)
+                    if (getVehicleAltitude(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C) < sp114)
                     {
                         var_s1_4 = 0;
                     }
@@ -317,7 +317,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                         temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0);
                         temp_a2_8 = M2C_FIELD(temp_v0_3, M2C_UNK **, 0x37FC);
                         M2C_FIELD(temp_a2_8, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_a2_8, s16 *, 0x60) + temp_v0_3 + 0x365C, &sp160, temp_a2_8);
-                        sp118 = getTargetAngle(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C);
+                        sp118 = getVehicleHeading(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C);
                         func_802B70F0(arg0, sp120, &sp160, &sp118, 0xC0, 0, 0xC0, 0, 1, var_s1_4);
                     }
                 }
@@ -328,10 +328,10 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                 if ((temp_a0_2 != M2C_FIELD(arg0, M2C_UNK **, 4)) && (D_803416D4 < getStatCurrent(temp_a0_2)))
                 {
                     temp_v0_5 = M2C_FIELD(arg0, M2C_UNK **, 0);
-                    temp_fs0 = func_80318490(temp_v0_5 + 0x4E3C, temp_v0_5 + 0x365C);
+                    temp_fs0 = getApproxActorDistance(temp_v0_5 + 0x4E3C, temp_v0_5 + 0x365C);
                     
                     var_s1_5 = 1;
-                    if (func_80317D28(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C) < func_80317D28(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C))
+                    if (getVehicleAltitude(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C) < getVehicleAltitude(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C))
                     {
                         var_s1_5 = 0;
                     }
@@ -343,7 +343,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                         temp_v0_6 = M2C_FIELD(arg0, M2C_UNK **, 0);
                         temp_a2_10 = M2C_FIELD(temp_v0_6, M2C_UNK **, 0x4FDC);
                         M2C_FIELD(temp_a2_10, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_a2_10, s16 *, 0x60) + temp_v0_6 + 0x4E3C, &sp160, temp_a2_10);
-                        sp118 = getTargetAngle(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C);
+                        sp118 = getVehicleHeading(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C);
                         func_802B70F0(arg0, sp120, &sp160, &sp118, 0xC0, 0, 0xC0, 0, 1, var_s1_5);
                     }
                 }

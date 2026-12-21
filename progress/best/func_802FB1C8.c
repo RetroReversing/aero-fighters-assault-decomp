@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 f32 getFrameTime(void); /* matched callee */
 s32 isButtonJustPressed(s32, s32); /* matched callee */
-void func_802B17F4(s32); /* matched callee */
+void playMenuSound(s32); /* matched callee */
 void playMenuClickSound(s32); /* matched callee */
 void func_802D0140(s32, s32); /* matched callee */
-void func_802FA4D0(void *, u8); /* matched callee */
-s32 func_802FB134(void *, s32); /* matched callee */
+void initMenuRowLayout(void *, u8); /* matched callee */
+s32 lookupVehicleStateCode(void *, s32); /* matched callee */
 void animQueueBegin(s32); /* matched callee */
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void animQueueEnd(s32); /* matched callee */
@@ -31,7 +31,7 @@ void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvDobjSetModel(s32, s16);                    /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK uvDobjGetPosm(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_802344F4(M2C_UNK, s32, M2C_UNK, s32, M2C_UNK); /* extern */
+M2C_UNK applySpriteProps(M2C_UNK, s32, M2C_UNK, s32, M2C_UNK); /* extern */
 s8 updateSelectorChannel(M2C_UNK);                          /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 extern M2C_UNK D_80328E64;
@@ -45,7 +45,7 @@ extern M2C_UNK D_80328F0C;
 extern M2C_UNK D_80328F24;
 extern s8 gCraftSideFlag;
 extern f32 D_8034485C;
-extern M2C_UNK D_80348B50;
+extern M2C_UNK menuCursorFlags;
 
 s32 func_802FB1C8(void *arg0) {
     f32 spC0[3];
@@ -77,14 +77,14 @@ s32 func_802FB1C8(void *arg0) {
     temp_v0 = M2C_FIELD(arg0, s8 *, 4);
     M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) + temp_fv0);
     if (temp_v0 == 1) {
-        if (M2C_FIELD(&D_80348B50, u16 *, 0x52) & 0x400) {
-            M2C_FIELD(&D_80348B50, u8 *, 0x5C) = (u8) (M2C_FIELD(&D_80348B50, u8 *, 0x5C) | 0x20);
+        if (M2C_FIELD(&menuCursorFlags, u16 *, 0x52) & 0x400) {
+            M2C_FIELD(&menuCursorFlags, u8 *, 0x5C) = (u8) (M2C_FIELD(&menuCursorFlags, u8 *, 0x5C) | 0x20);
         }
         if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0)) {
             sp88[1] = 0;
             M2C_FIELD(arg0, s32 *, 0x50) = 1;
             playMenuClickSound(M2C_FIELD(arg0, s32 *, 0));
-            temp_v0_2 = func_802FB134(arg0, 1);
+            temp_v0_2 = lookupVehicleStateCode(arg0, 1);
             switch (temp_v0_2) {
             case 3:
                 var_v0 = (M2C_FIELD(arg0, s8 *, 0xD) == 0) ? 0x6D : 0x72;
@@ -133,7 +133,7 @@ s32 func_802FB1C8(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x50) = 0;
             playMenuClickSound(M2C_FIELD(arg0, s32 *, 0));
         } else if (isButtonJustPressed(0, 0x10) != 0) {
-            func_802B17F4(M2C_FIELD(arg0, s32 *, 0));
+            playMenuSound(M2C_FIELD(arg0, s32 *, 0));
             var_v0_5 = 0;
             if (M2C_FIELD(arg0, s8 *, 0xD) == 0) {
                 M2C_FIELD(arg0, s8 *, 0xD) = 1;
@@ -212,7 +212,7 @@ s32 func_802FB1C8(void *arg0) {
                         M2C_FIELD(arg0, u8 *, 0x7C) = 0U;
                         M2C_FIELD(arg0, f32 *, 0x74) = 0.0f;
                         M2C_FIELD(arg0, f32 *, 0x78) = 1.0f;
-                        func_802FA4D0(arg0, 1U);
+                        initMenuRowLayout(arg0, 1U);
                         M2C_FIELD(arg0, f32 *, 0x9C) = (f32) ((M2C_FIELD(arg0, f32 *, 0x98) - M2C_FIELD(arg0, f32 *, 0x64)) * 2.0f);
                     }
                 } else if (M2C_FIELD(arg0, s8 *, 0xC) >= 0) {
@@ -220,14 +220,14 @@ s32 func_802FB1C8(void *arg0) {
                     M2C_FIELD(arg0, u8 *, 0x7C) = 0U;
                     M2C_FIELD(arg0, f32 *, 0x74) = 0.0f;
                     M2C_FIELD(arg0, f32 *, 0x78) = 1.0f;
-                    func_802FA4D0(arg0, 2U);
+                    initMenuRowLayout(arg0, 2U);
                     M2C_FIELD(arg0, f32 *, 0x9C) = (f32) ((M2C_FIELD(arg0, f32 *, 0x98) - M2C_FIELD(arg0, f32 *, 0x64)) * 2.0f);
                 }
             }
         }
     } else if (temp_v0 == 2) {
         if (M2C_FIELD(arg0, f32 *, 8) > 0.25f) {
-            func_802344F4(0x3E800000, M2C_FIELD(arg0, s32 *, 0x48), 9, *(&D_80328E64 + (M2C_FIELD(arg0, s8 *, 0xC) * 4)), 0);
+            applySpriteProps(0x3E800000, M2C_FIELD(arg0, s32 *, 0x48), 9, *(&D_80328E64 + (M2C_FIELD(arg0, s8 *, 0xC) * 4)), 0);
             temp_t5 = M2C_FIELD(arg0, s8 *, 0xC) * 4;
             M2C_FIELD(arg0, s32 *, 0x2C) = (s32) *(&D_80328E7C + temp_t5);
             M2C_FIELD(arg0, s32 *, 0x30) = (s32) *(&D_80328E94 + temp_t5);
@@ -280,6 +280,6 @@ s32 func_802FB1C8(void *arg0) {
     mtxRotateAxis(&sp90, M2C_FIELD(arg0, f32 *, 0x64), 0x7A);
     mtxRotateAxis(&sp90, M2C_FIELD(arg0, f32 *, 0x68), 0x78);
     mtxRotateAxis(&sp90, M2C_FIELD(arg0, f32 *, 0x6C), 0x79);
-    copy_matrix(M2C_FIELD(arg0, s32 *, 0) + 0x4DD4, &sp90);
+    mtxCopy(M2C_FIELD(arg0, s32 *, 0) + 0x4DD4, &sp90);
     return sp88[1];
 }

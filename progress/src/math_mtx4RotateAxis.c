@@ -1,4 +1,4 @@
-s32 copy_matrix(void *, f32 *);
+s32 mtxCopy(void *, f32 *);
 f32 mathSinf(f32);
 f32 func_8022AC20(f32);
 s32 debugPrintf(s32 *);
@@ -78,7 +78,7 @@ extern s32 sUvFMtxRotUnknownAxisMsg;
 
     }
 
-    copy_matrix(mtx, result);
+    mtxCopy(mtx, result);
   }
 }
 

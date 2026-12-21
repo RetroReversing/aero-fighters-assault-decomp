@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8020802C(void *, f32, f32, f32, f32);      /* extern */
-M2C_UNK func_80218C74(s16, f32 *, f32 *);           /* extern */
+s32 allPointsAbovePlane(void *, f32, f32, f32, f32);      /* extern */
+M2C_UNK rotateVec2ByQuarterTurns(s16, f32 *, f32 *);           /* extern */
 M2C_UNK func_8022363C(M2C_UNK);                     /* extern */
-f32 func_8022AA40(f32);                             /* extern */
+f32 f32Sqrt(f32);                             /* extern */
 M2C_UNK func_802331C0(void *);                      /* extern */
 extern f32 sRadiusRatioThreshold;
 
@@ -48,13 +48,13 @@ do { } while (0);
                 spA4 = M2C_FIELD(arg0, f32 *, 0x108) - M2C_FIELD(arg2, f32 *, 0x30);
                 spA0 = M2C_FIELD(arg0, f32 *, 0x10C) - M2C_FIELD(arg2, f32 *, 0x34);
                 temp_fs3 = M2C_FIELD(arg0, f32 *, 0x110) - M2C_FIELD(arg2, f32 *, 0x38);
-                func_80218C74((s16) arg5, &spA4, &spA0);
+                rotateVec2ByQuarterTurns((s16) arg5, &spA4, &spA0);
                 temp_fs0 = ((__repair_record_var_s0*)var_s0)->field_1C - spA4;
                 temp_fs1 = ((__repair_record_var_s0*)var_s0)->field_20 - spA0;
                 temp_fs2 = ((__repair_record_var_s0*)var_s0)->field_24 - temp_fs3;
-                func_80218C74((s16) ((s16) arg5 * -1), (spA4 = temp_fs0, spA8 = temp_fs1, &spA4), &spA8);
-                if (func_8020802C(arg0 + 0x218, spA4, spA8, temp_fs2, ((__repair_record_var_s0*)var_s0)->field_28) != 0) {
-                    if (((((__repair_record_var_s0*)var_s0)->field_28) / (func_8022AA40((temp_fs0 * temp_fs0) + (temp_fs1 * temp_fs1) + (temp_fs2 * temp_fs2)) + (((__repair_record_var_s0*)var_s0)->field_28))) < temp_fs4) {
+                rotateVec2ByQuarterTurns((s16) ((s16) arg5 * -1), (spA4 = temp_fs0, spA8 = temp_fs1, &spA4), &spA8);
+                if (allPointsAbovePlane(arg0 + 0x218, spA4, spA8, temp_fs2, ((__repair_record_var_s0*)var_s0)->field_28) != 0) {
+                    if (((((__repair_record_var_s0*)var_s0)->field_28) / (f32Sqrt((temp_fs0 * temp_fs0) + (temp_fs1 * temp_fs1) + (temp_fs2 * temp_fs2)) + (((__repair_record_var_s0*)var_s0)->field_28))) < temp_fs4) {
                         func_8022363C(1);
                     } else {
                         func_8022363C(0);

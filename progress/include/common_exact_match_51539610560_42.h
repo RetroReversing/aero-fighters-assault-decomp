@@ -29,7 +29,7 @@ typedef double f64;
 
 
 
-extern s32 D_80000308;
+extern s32 osRomBase;
 extern s32 gPiDramAddrReg;
 extern s32 gPiCartAddrReg;
 extern s32 gPiRdLenReg;

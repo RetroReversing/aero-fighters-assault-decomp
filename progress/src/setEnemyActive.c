@@ -18,7 +18,7 @@ typedef struct {
     u8 unk230;
 } StructA;
 
-s32 func_80205AA0(s32, s32);
+s32 setChanRecordState(s32, s32);
 s32 uvDobjSetFlags(s32, s32);
 void initEnemyDisplay(StructA *, Arg1);
 s32 setSelectorParams(u8, s32, s32, s32, s32);
@@ -27,7 +27,7 @@ s32 setSelectorParams(u8, s32, s32, s32, s32);
     enemy->unk14 = active;
     if (enemy->unk14) {
         if (enemy->unk230 == 0) {
-            func_80205AA0(1, 0xB);
+            setChanRecordState(1, 0xB);
         }
         uvDobjSetFlags(enemy->unk1B0, 0);
         enemy->unk12C = 1.0f;
@@ -35,7 +35,7 @@ s32 setSelectorParams(u8, s32, s32, s32, s32);
         return;
     }
     if (enemy->unk230 == 0) {
-        func_80205AA0(1, 0);
+        setChanRecordState(1, 0);
     }
     initEnemyDisplay(enemy, enemy->unk138[enemy->unk1B4]);
     uvDobjSetFlags(enemy->unk1B0, 2);

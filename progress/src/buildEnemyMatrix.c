@@ -6,15 +6,15 @@ s32 mtxTranslateBy(s32 *, s32, s32, s32);    /* extern */
 s32 scaleMatrix(s32 *, f32, f32, f32);    /* extern */
 s32 mtxRotateAxis(s32 *, f32, s32);     /* extern */
 
-void buildEnemyMatrix(void *arg0, f32 arg1) {
-    f32 temp_fv0;
-    s32 sp20[15];
+/* Builds an enemy's model matrix from its translation, rotation and scale fields, then applies the part matrix. */ void buildEnemyMatrix(void *enemy, f32 bank) {
+    f32 scale;
+    s32 mtx[15];
 
-    math_mtx4Identity(sp20);
-    mtxTranslateBy(sp20, (*(s32 *)((char *)(arg0) + 0x1C4)), (*(s32 *)((char *)(arg0) + 0x1C8)), (*(s32 *)((char *)(arg0) + 0x1CC)));
-    mtxRotateAxis(sp20, (*(f32 *)((char *)(arg0) + 0x1D0)), 0x78);
-    mtxRotateAxis(sp20, arg1 * -0.5f, 0x7A);
-    temp_fv0 = (*(f32 *)((char *)(arg0) + 0x1B8));
-    scaleMatrix(sp20, temp_fv0, temp_fv0, temp_fv0);
-    getEntityPartMatrix((*(s32 *)((char *)(arg0) + 0x1B0)), 0, sp20);
+    math_mtx4Identity(mtx);
+    mtxTranslateBy(mtx, (*(s32 *)((char *)(enemy) + 0x1C4)), (*(s32 *)((char *)(enemy) + 0x1C8)), (*(s32 *)((char *)(enemy) + 0x1CC)));
+    mtxRotateAxis(mtx, (*(f32 *)((char *)(enemy) + 0x1D0)), 0x78);
+    mtxRotateAxis(mtx, bank * -0.5f, 0x7A);
+    scale = (*(f32 *)((char *)(enemy) + 0x1B8));
+    scaleMatrix(mtx, scale, scale, scale);
+    getEntityPartMatrix((*(s32 *)((char *)(enemy) + 0x1B0)), 0, mtx);
 }

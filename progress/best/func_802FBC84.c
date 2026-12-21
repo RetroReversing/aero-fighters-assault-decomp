@@ -1,6 +1,6 @@
-s32 func_802FBE2C(void *, s32, s32);
-u32 func_8030A0C8();
-s32 func_8030A814(s32);
+s32 initObjSlotFromTables(void *, s32, s32);
+u32 getMenuCursorIndex();
+s32 getCraftSideExtraFlag(s32);
 
 void func_802FBC84(void *arg0) {
     u32 sp44;
@@ -12,30 +12,30 @@ void func_802FBC84(void *arg0) {
     s32 var_s1;
     s32 var_s2;
 
-    sp44 = func_8030A0C8();
-    temp_s0 = func_8030A814(0xA) & 0xFF;
-    temp_s3 = func_8030A814(0xB) & 0xFF;
-    func_802FBE2C(arg0, 0, 0);
+    sp44 = getMenuCursorIndex();
+    temp_s0 = getCraftSideExtraFlag(0xA) & 0xFF;
+    temp_s3 = getCraftSideExtraFlag(0xB) & 0xFF;
+    initObjSlotFromTables(arg0, 0, 0);
     var_s1 = 1;
     var_s2 = 1;
-    func_802FBE2C(arg0, var_s1, var_s2);
+    initObjSlotFromTables(arg0, var_s1, var_s2);
     var_s1++;
     var_s2++;
-    func_802FBE2C(arg0, var_s1, var_s2);
+    initObjSlotFromTables(arg0, var_s1, var_s2);
     var_s1++;
     var_s2++;
-    func_802FBE2C(arg0, var_s1, var_s2);
+    initObjSlotFromTables(arg0, var_s1, var_s2);
     var_s1++;
     var_s2++;
     if (temp_s0 != 0) {
-        func_802FBE2C(arg0, var_s1, var_s2);
+        initObjSlotFromTables(arg0, var_s1, var_s2);
         var_s1++;
         var_s2++;
     } else {
         var_s1++;
     }
     if (temp_s3 != 0) {
-        func_802FBE2C(arg0, var_s1, var_s2);
+        initObjSlotFromTables(arg0, var_s1, var_s2);
         var_s1++;
         var_s2++;
     } else {
@@ -72,7 +72,7 @@ void func_802FBC84(void *arg0) {
     var_s0 = 0;
     if (sp34 > 0) {
         do {
-            func_802FBE2C(arg0, var_s1, var_s2);
+            initObjSlotFromTables(arg0, var_s1, var_s2);
             var_s0++;
             var_s1++;
             var_s2++;

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
-M2C_UNK SystemHeap_RunBlockFunc8(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK systemHeapForEachBlock(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK initHudBase(void *);                      /* extern */
 extern M2C_UNK D_8033D990;
 extern f32 D_80347914;
@@ -39,7 +39,7 @@ void *func_8031FD00(void *arg0, f32 unused_parameter) {
         }
         sp20 = temp_a0;
         M2C_FIELD(var_s0, s16 *, 0) = 3;
-        SystemHeap_RunBlockFunc8(temp_a0, 0x14, 0xC, &func_8028A440);
+        systemHeapForEachBlock(temp_a0, 0x14, 0xC, &func_8028A440);
         temp_s1 = M2C_FIELD(var_s0, M2C_UNK **, 0xB0);
         M2C_FIELD(var_s0, s16 *, 0xB4) = 0x14;
         M2C_FIELD(var_s0, s16 *, 0xD6) = 0xF;

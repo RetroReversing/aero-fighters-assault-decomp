@@ -16,12 +16,12 @@ s32 uvMemAlloc();
 extern s32 gHeapCurPtr;
 extern s32 gHeapResetMark;
 
-s32 allocPoolBlock(s32 arg0) {
-    s32 temp_v0;
+/* Allocates an 8-byte aligned block from the heap; on success, records the current heap top as the reset mark. */ s32 allocPoolBlock(s32 size) {
+    s32 block;
 
-    temp_v0 = uvMemAlloc(arg0, 8);
-    if (temp_v0 != 0) {
+    block = uvMemAlloc(size, 8);
+    if (block != 0) {
         gHeapResetMark = gHeapCurPtr;
     }
-    return temp_v0;
+    return block;
 }

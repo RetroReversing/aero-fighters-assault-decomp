@@ -2924,8 +2924,8 @@ extern u32 __osPiAccessQueueEnabled;
 int __osPiDeviceBusy(void);
 void __osDevMgrMain(void *);
 void __osPiCreateAccessQueue(void);
-void func_80246C44(void);
-void func_80246C00(void);
+void osPiReleaseAccess(void);
+void osPiGetAccess(void);
 OSMesgQueue *osPiGetCmdQueue(void);
 
 #define OS_RAMROM_STACKSIZE 1024

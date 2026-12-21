@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 allocStreamCursor();
+s32 allocIffFileSlot();
 s32 freeStreamCursor();
 s32 readStreamChunk();
 s32 readStreamBytes();
@@ -49,7 +49,7 @@ u8 *func_802003C0(s32 arg0) {
 
     var_s6 = NULL;
     temp = arg0 * 4;
-    temp_v0 = allocStreamCursor(*(s32 *)(gResStreamPtrTableH + temp));
+    temp_v0 = allocIffFileSlot(*(s32 *)(gResStreamPtrTableH + temp));
     sp78[4] = temp_v0;
     temp = readStreamChunk(temp_v0, &sp78[6], &sp78[5], 1);
     if (temp != 0) {

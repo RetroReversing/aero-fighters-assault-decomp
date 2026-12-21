@@ -16,23 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8031A360(void); /* matched callee */
-s32 func_8031A36C(int); /* matched callee */
+s16 getFxCount(void); /* matched callee */
+s32 getFxRecord(int); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK debugPrintf(); /* extern */
 f32 randomUnitFloat();                                /* extern */
 s8 func_802AFD20(s32);                              /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
-M2C_UNK func_80320264(f32 *, f32 *, f32 *);         /* extern */
+M2C_UNK transformVec3ByMtx(f32 *, f32 *, f32 *);         /* extern */
 extern s32 gSlotBase;
 extern u8 D_8032BCD8;
 extern M2C_UNK D_8032BD0C;
 extern f32 D_803476A4[3];
-extern s8 D_80348BC0;
+extern s8 gFxPaused;
 extern M2C_UNK D_803493C8;
 extern M2C_UNK D_803493F0;
 extern M2C_UNK D_80349418;
-extern M2C_UNK D_80349440;
+extern M2C_UNK sRandomVecs;
 
 void func_8031A79C(s32 arg0) {
     f32 temp_fs2;
@@ -74,32 +74,32 @@ void func_8031A79C(s32 arg0) {
             record_index = 1;
             unused_choice = arg0 ? 1 : 2;
             sp7C[record_index] = 1.0f;
-            func_80320264(sp7C, sp7C, sp88);
+            transformVec3ByMtx(sp7C, sp7C, sp88);
             temp_ft4 = sp7C[record_index];
             sp7C[2] = 0.0f;
             sp7C[record_index] = -0.5f;
             M2C_FIELD(var_s3, f32 *, 0) = (f32) (sp7C[0] + 0.5f);
             M2C_FIELD(var_s3, f32 *, 4) = (f32) (temp_ft4 + 0.5f);
             sp7C[0] = D_803476A4[record_index];
-            func_80320264(sp7C, sp7C, sp88);
+            transformVec3ByMtx(sp7C, sp7C, sp88);
             temp_ft3 = sp7C[record_index];
             sp7C[2] = 0.0f;
             sp7C[record_index] = -0.5f;
             M2C_FIELD(var_s4, f32 *, 0) = (f32) (sp7C[0] + 0.5f);
             M2C_FIELD(var_s4, f32 *, 4) = (f32) (temp_ft3 + 0.5f);
             sp7C[0] = D_803476A4[2];
-            func_80320264(sp7C, sp7C, sp88);
+            transformVec3ByMtx(sp7C, sp7C, sp88);
             var_s1 += 2;
             var_s3 += 2;
             var_s4 += 2;
             M2C_FIELD(var_s1, f32 *, -8) = (f32) (sp7C[0] + 0.5f);
             M2C_FIELD(var_s1, f32 *, -4) = (f32) (sp7C[record_index] + 0.5f);
-        } while (var_s1 != &D_80349440);
+        } while (var_s1 != &sRandomVecs);
     }
     var_s0 = 0;
-    if (func_8031A360() > 0) {
+    if (getFxCount() > 0) {
         do {
-            temp_v0 = func_8031A36C(var_s0);
+            temp_v0 = getFxRecord(var_s0);
             temp_v1 = M2C_FIELD(temp_v0, s16 *, 0);
             if ((temp_v1 < 0) || (temp_v1 >= 0x21)) {
                 debugPrintf(&D_8032BD0C, temp_v0, M2C_FIELD(temp_v0, s16 *, 0));
@@ -108,7 +108,7 @@ void func_8031A79C(s32 arg0) {
                 M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, s32), 0x14)(M2C_FIELD(temp_v0_2, s16 *, 0x10) + temp_v0, arg0_late);
             }
             var_s0 += 1;
-        } while (var_s0 < func_8031A360());
+        } while (var_s0 < getFxCount());
     }
-    D_80348BC0 = func_802AFD20(spD4);
+    gFxPaused = func_802AFD20(spD4);
 }

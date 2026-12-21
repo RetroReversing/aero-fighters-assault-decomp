@@ -1,5 +1,5 @@
-void func_80205640(u8);
-void func_80205708(void);
+void loadMusicSequence(u8);
+void restartMusicSequence(void);
 void stopMusicSequence(void);
 
 s32 setMusicFadeMode(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
@@ -12,8 +12,8 @@ s32 setMusicFadeMode(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
         }
         *(u8 *)((s8 *)arg0 + 0x10) = 1;
         *(f32 *)((s8 *)arg0 + 0xC) = 0.0f;
-        func_80205640(*(u8 *)((s8 *)arg0 + 4));
-        func_80205708();
+        loadMusicSequence(*(u8 *)((s8 *)arg0 + 4));
+        restartMusicSequence();
         break;
     case 1:
         if (*(u8 *)((s8 *)arg0 + 0x10) != 0) {
@@ -27,8 +27,8 @@ s32 setMusicFadeMode(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
         *(f32 *)((s8 *)arg0 + 0xC) = 0.5f;
         if (*(u8 *)((s8 *)arg0 + 0x10) == 0) {
             *(f32 *)((s8 *)arg0 + 0x8) = 0.0f;
-            func_80205640(*(u8 *)((s8 *)arg0 + 4));
-            func_80205708();
+            loadMusicSequence(*(u8 *)((s8 *)arg0 + 4));
+            restartMusicSequence();
             *(u8 *)((s8 *)arg0 + 0x10) = 1;
         }
         break;

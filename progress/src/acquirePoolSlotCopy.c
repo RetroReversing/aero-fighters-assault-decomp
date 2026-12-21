@@ -1,7 +1,7 @@
 /* identical to acquirePoolSlot (matched), with its names changed by decompdecomp */
 s32 debugPrintf();
 s32 getSlotState();
-s32 func_802A5260();
+s32 allocPoolSlot();
 extern char D_80324D18[];
 extern char D_80324D38[];
 
@@ -30,7 +30,7 @@ extern char D_80324D38[];
         *failCount += 1;
     } else {
         slotPtr = (s32 *)((u32)slots + (u32)i * 4);
-        func_802A5260(slotPtr);
+        allocPoolSlot(slotPtr);
         handle = *slotPtr;
         result = handle;
         if (handle == 0) {

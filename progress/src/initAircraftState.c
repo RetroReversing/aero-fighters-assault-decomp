@@ -2,7 +2,7 @@ typedef struct { s32 w[7]; } Blk7;
 extern Blk7 D_803293B4;
 extern Blk7 D_803293D0;
 extern u8 sTuningIndex;
-void func_802AA418(void *, s32, void *);
+void setSlotPoolEntry(void *, s32, void *);
 void playMusicTrack(u8 *, s32, f32);
 void initAircraftModelState(void *, s32);
 void setObjectAngle(void *, s32);
@@ -31,5 +31,5 @@ void setObjectPosition(void *, s32, f32, s32);
     ((void (*)(void *, s32))(*(void **)(modelPtr + 0xB4)))((aircraft + *(s16 *)(modelPtr + 0xB0)) + 0x1B4, 1);
     setObjectPosition(modelObj, 0xC5BB8000, 0.0f, 0x43C80000);
     setObjectAngle(modelObj, 0x43870000);
-    func_802AA418(*(void **)(aircraft + 0x14), 0, modelObj);
+    setSlotPoolEntry(*(void **)(aircraft + 0x14), 0, modelObj);
 }

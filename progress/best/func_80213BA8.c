@@ -1,12 +1,12 @@
-s32 func_802164C8(f32, f32, f32, f32, f32, f32, f32, f32);
+s32 spheresOverlap(f32, f32, f32, f32, f32, f32, f32, f32);
 s32 func_802168C4(f32, f32, f32, f32, void *, f32);
-s32 func_80218C74();
+s32 rotateVec2ByQuarterTurns();
 s32 func_80218D34(f32, f32, f32, f32, f32, f32, f32);
-f32 func_8022AA40(void);
+f32 f32Sqrt(void);
 s32 debugPrintf();
 s32 uvSysPropsCheckCapacity();
 s32 vec3Normalize();
-extern void *gChanState;
+extern void *chanState;
 extern char sUvSobjGetSphNotDefinedMsg[];
 extern s32 gLastHitPacked;
 extern s32 gHitCount;
@@ -61,7 +61,7 @@ s32 func_80213BA8(s32 arg0, f32 arg1_in, f32 arg2, f32 arg3, f32 arg4, s32 *arg5
   void *temp_t0;
   arg1 = arg1_in;
   arg1_in = 0;
-  spB4 = *((s32 *) ((*((s32 *) (((char *) gChanState) + 4))) + (arg0 * 4)));
+  spB4 = *((s32 *) ((*((s32 *) (((char *) chanState) + 4))) + (arg0 * 4)));
   if (spB4 == ((s32) NULL))
   {
     debugPrintf(sUvSobjGetSphNotDefinedMsg);
@@ -143,7 +143,7 @@ s32 func_80213BA8(s32 arg0, f32 arg1_in, f32 arg2, f32 arg3, f32 arg4, s32 *arg5
               temp_fs0_2 = arg3 - (*((f32 *) (((char *) temp_s4) + 0x38)));
               if (temp_v0)
               {
-                func_80218C74((s16) temp_v0, &spD8, &spD4);
+                rotateVec2ByQuarterTurns((s16) temp_v0, &spD8, &spD4);
               }
               var_s1 = func_80218D34(spD8, spD4, arg4, temp_fs5, spC8, temp_fs3, temp_fs4) & 0xFFFF;
               if (((s32) (*((u16 *) (((char *) temp_fp) + 0x14)))) > 0)
@@ -155,8 +155,8 @@ s32 func_80213BA8(s32 arg0, f32 arg1_in, f32 arg2, f32 arg3, f32 arg4, s32 *arg5
                   if (!((*((u16 *) (((char *) temp_s2) + 0x18))) & sp98)) goto skip_join_1;
                   
                   {
-                    temp_s5 = *((s32 *) ((*((s32 *) (((char *) gChanState) + 0x1C))) + ((*((u16 *) (((char *) temp_s2) + 0))) * 4)));
-                    if (func_802164C8(spD8, spD4, temp_fs0_2, arg4, *((f32 *) (((char *) temp_s2) + 0xC)), *((f32 *) (((char *) temp_s2) + 0x10)), *((f32 *) (((char *) temp_s2) + 0x14)), *((f32 *) (((char *) temp_s5) + 0x1C))) == 0)
+                    temp_s5 = *((s32 *) ((*((s32 *) (((char *) chanState) + 0x1C))) + ((*((u16 *) (((char *) temp_s2) + 0))) * 4)));
+                    if (spheresOverlap(spD8, spD4, temp_fs0_2, arg4, *((f32 *) (((char *) temp_s2) + 0xC)), *((f32 *) (((char *) temp_s2) + 0x10)), *((f32 *) (((char *) temp_s2) + 0x14)), *((f32 *) (((char *) temp_s5) + 0x1C))) == 0)
                     {
                     }
                     else
@@ -182,7 +182,7 @@ s32 func_80213BA8(s32 arg0, f32 arg1_in, f32 arg2, f32 arg3, f32 arg4, s32 *arg5
                         temp_fv0_2 = *((f32 *) (((char *) temp_s0) + 0));
                         temp_fv1_2 = *((f32 *) (((char *) temp_s0) + 4));
                         temp_fa1_2 = *((f32 *) (((char *) temp_s0) + 8));
-                        temp_fv1_3 = ((*((f32 *) (((char *) temp_s5) + 0x1C))) - func_8022AA40()) / arg4;
+                        temp_fv1_3 = ((*((f32 *) (((char *) temp_s5) + 0x1C))) - f32Sqrt()) / arg4;
                         if (temp_fv1_3 < 0.0f)
                         {
                           *((f32 *) (gHitScoreArray + (((u32) gHitCount) * 4))) = temp_fv1_3;
@@ -211,7 +211,7 @@ s32 func_80213BA8(s32 arg0, f32 arg1_in, f32 arg2, f32 arg3, f32 arg4, s32 *arg5
                           {
                             temp_a1 = temp_t5 + ((unsigned) gHitPosArray);
                             {
-                              func_80218C74((s16) (((s32) (*((u8 *) (((char *) temp_s4) + 0x48)))) * (-1)), temp_a1, ((s8 *) temp_a1) + 4);
+                              rotateVec2ByQuarterTurns((s16) (((s32) (*((u8 *) (((char *) temp_s4) + 0x48)))) * (-1)), temp_a1, ((s8 *) temp_a1) + 4);
                             }
                             { s32 old, add, sum; do { do { do { do { old = var_s1; } while (0); } while (0); } while (0); } while (0);add = 1;sum = old + add;do { do { var_s1 = sum; } while (0); } while (0); }
                             temp_t5 += 0xC;

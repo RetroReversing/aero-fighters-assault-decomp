@@ -2,11 +2,11 @@
 
 s32 uvDobjSetModel(s32, s32);                /* extern */
 s32 uvDobjSetFlags(s32, s32);                /* extern */
-s32 uvDobjAllocId();                                /* extern */
+s32 allocEntityId();                                /* extern */
 s32 mtxTranslateBy(s32 *, f32, f32, f32); /* extern */
 s32 debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
-s32 func_80288DE4(s32);                         /* extern */
-s32 func_802AA424(s32, s32, s32, s32);  /* extern */
+s32 zeroDobjProps(s32);                         /* extern */
+s32 spawnBossPart(s32, s32, s32, s32);  /* extern */
 s32 initWeaponMount(void *, s32, s32 *, s32); /* extern */
 s32 func_802C5708(void *, s32);             /* extern */
 s32 setMountYawRange(void *, f32);             /* extern */
@@ -14,10 +14,10 @@ s32 setMountPitchRange(void *, f32);             /* extern */
 s32 setMountRollRange(void *, f32);             /* extern */
 s32 func_802C57BC(void *, s32);             /* extern */
 s32 func_802D2774(void *, s32);             /* extern */
-s32 func_802D4F90(void *, s32, f32, f32, f32); /* extern */
+s32 storePathPoint(void *, s32, f32, f32, f32); /* extern */
 s32 func_802D5068(void *, f32);             /* extern */
 f32 func_803096D8(f32, s32, s32);           /* extern */
-s32 func_803142B4(void *, s32, s32 *, s32, s32, s32, s32, s32); /* extern */
+s32 initWeaponMountParts(void *, s32, s32 *, s32, s32, s32, s32, s32); /* extern */
 s32 func_80318E00(void *, f32);                 /* extern */
 s32 math_mtx4Identity(s32 *);               /* extern */
 extern s8 sWarningPlayed;
@@ -48,14 +48,14 @@ extern f32 D_8033EA4C;
     s32 partMtx;
     void *subObj;
 
-    temp_v0 = uvDobjAllocId();
+    temp_v0 = allocEntityId();
     (*(s32 *)((char *)(boss) + 4)) = temp_v0;
     if ((int)temp_v0 == 0xFFFF) {
         debugPrintf(&D_803233EC, &D_80323400, &D_80323420, 0x46);
     }
     uvDobjSetModel((*(s32 *)((char *)(boss) + 4)), 0xEB);
     uvDobjSetFlags((*(s32 *)((char *)(boss) + 4)), 3);
-    func_80288DE4((*(s32 *)((char *)(boss) + 4)));
+    zeroDobjProps((*(s32 *)((char *)(boss) + 4)));
     do { temp_v0_2 = (*(void **)((char *)(boss) + 0x27C));        dead_count_0++;
         dead_count_1++;
         dead_count_2++;
@@ -71,9 +71,9 @@ extern f32 D_8033EA4C;
     (*(s32 (**)(void *, s32))((char *)(temp_v0_4) + 0x9C))((*(s16 *)((char *)(temp_v0_4) + 0x98)) + boss + 0x1A4, 0x40A00000);
     func_802D2774(partObj, 1);
     func_802D5068(partObj, 2.0f);
-    do { do { do { do { func_802D4F90(partObj, 0, 30.0f, -3700.0f, 175.0f);
-    func_802D4F90(partObj, 1, 100.0f, 1400.0f, 175.0f);
-    func_802D4F90(partObj, 2, 80.0f, 3700.0f, 175.0f); } while (0); } while (0); } while (0); } while (0);
+    do { do { do { do { storePathPoint(partObj, 0, 30.0f, -3700.0f, 175.0f);
+    storePathPoint(partObj, 1, 100.0f, 1400.0f, 175.0f);
+    storePathPoint(partObj, 2, 80.0f, 3700.0f, 175.0f); } while (0); } while (0); } while (0); } while (0);
     temp_v0_5 = (*(void **)((char *)(boss) + 0x27C));
     (*(void (**)(void *, f32))((char *)(temp_v0_5) + 0x7C))((*(s16 *)((char *)(temp_v0_5) + 0x78)) + boss + 0x1A4, 0.0f);
     temp_v0_6 = (*(void **)((char *)(boss) + 0x1A0));
@@ -83,21 +83,21 @@ extern f32 D_8033EA4C;
     func_80318E00(boss, func_803096D8(D_8033EA4C, 1, 1));
     (*(f32 *)((char *)(boss) + 0xB88)) = func_803096D8(500.0f, 1, 1);
     (*(f32 *)((char *)(boss) + 0xB8C)) = func_803096D8(500.0f, 1, 1);
-    func_802AA424(gVehicleManager, (*(s32 *)((char *)(boss) + 4)), 6, 1);
-    func_802AA424(gVehicleManager, (*(s32 *)((char *)(boss) + 4)), 8, 1);
+    spawnBossPart(gVehicleManager, (*(s32 *)((char *)(boss) + 4)), 6, 1);
+    spawnBossPart(gVehicleManager, (*(s32 *)((char *)(boss) + 4)), 8, 1);
     (*(s8 *)((char *)(boss) + 0xB98)) = 0;
     math_mtx4Identity(&partMtx);
     mtxTranslateBy(&partMtx, -15.7f, -9.8f, 35.4f);
     temp_a0 = boss + 0x380;
     partObj = temp_a0;
-    func_803142B4(temp_a0, 0x2E, &partMtx, 1, (*(s32 *)((char *)(boss) + 4)), 6, 7, 0);
+    initWeaponMountParts(temp_a0, 0x2E, &partMtx, 1, (*(s32 *)((char *)(boss) + 4)), 6, 7, 0);
     setMountYawRange(partObj, 180.0f);
     setMountPitchRange(partObj, 90.0f);
     setMountRollRange(partObj, 0.0f);
     math_mtx4Identity(&partMtx);
     mtxTranslateBy(&partMtx, 16.3f, -9.8f, 35.4f);
     temp_a0_2 = boss + 0x520;
-    func_803142B4(temp_a0_2, 0x2E, &partMtx, 1, (*(s32 *)((char *)(boss) + 4)), 8, 9, 0);
+    initWeaponMountParts(temp_a0_2, 0x2E, &partMtx, 1, (*(s32 *)((char *)(boss) + 4)), 8, 9, 0);
     partObj = temp_a0_2;
     setMountYawRange(partObj, 180.0f);
     setMountPitchRange(partObj, 90.0f);
@@ -106,7 +106,7 @@ extern f32 D_8033EA4C;
     mtxTranslateBy(&partMtx, 0.0f, -7.5f, 50.0f);
     temp_a0_3 = boss + 0x6C0;
     partObj = temp_a0_3;
-    func_803142B4(temp_a0_3, 0x32, &partMtx, 1, (*(s32 *)((char *)(boss) + 4)), 1, 4, 2);
+    initWeaponMountParts(temp_a0_3, 0x32, &partMtx, 1, (*(s32 *)((char *)(boss) + 4)), 1, 4, 2);
     setMountYawRange(partObj, 180.0f);
     setMountPitchRange(partObj, 70.0f);
     setMountRollRange(partObj, 4.0f);

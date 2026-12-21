@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8024A840(s32);                     /* extern */
-s32 func_8024A8A0(void *, s32, s32);        /* extern */
+s32 osPiRawWriteIo(void *, s32, s32);        /* extern */
 s32 func_8024A8F0();                            /* extern */
 s32 osRecvMesg(s32, s32 **, s32);          /* extern */
 s32 osSendMesg(s32, void *, s32);           /* extern */
@@ -62,7 +62,7 @@ loop_1:
         }
         osRecvMesg((*(s32 *)((s8 *)sp2C + 0x10)), &sp34, 1);
         func_8024A840(0x100401);
-        func_8024A8A0((*(s32 **)((s8 *)sp3C + 0x14)), 0x05000510, (*(s32 *)((s8 *)sp20 + 0x10)) | 0x80000000);
+        osPiRawWriteIo((*(s32 **)((s8 *)sp3C + 0x14)), 0x05000510, (*(s32 *)((s8 *)sp20 + 0x10)) | 0x80000000);
 loop_12:
         osRecvMesg((*(s32 *)((s8 *)sp2C + 0xC)), &sp38, 1);
         osSendMesg((*(s32 *)((s8 *)m + 4)), m, 0);

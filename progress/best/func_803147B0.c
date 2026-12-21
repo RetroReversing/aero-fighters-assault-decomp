@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void scaleMatrix(void *, f32, f32, f32); /* matched callee */
 void * spawnBlastIfClear(u8 *, s32); /* matched callee */
-f32 func_802AED5C(void *); /* matched callee */
-void func_80315C0C(s32, s32); /* matched callee */
+f32 getVehicleFrameTime(void *); /* matched callee */
+void updateVehicleEmitterPair(s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_80200B20(s32, M2C_UNK, f32);           /* extern */
+M2C_UNK applyAnimLine(s32, M2C_UNK, f32);           /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
 M2C_UNK uvDobjGetPosm(s32, M2C_UNK, f32 *);         /* extern */
 f32 randomUnitFloat();                                /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
-M2C_UNK func_803146E0(void *);                      /* extern */
-M2C_UNK func_80315A84(void *, M2C_UNK, u8);         /* extern */
-M2C_UNK func_80315B5C(void *, M2C_UNK);             /* extern */
+M2C_UNK updateAimedPartMatrix(void *);                      /* extern */
+M2C_UNK playVehicleSound(void *, M2C_UNK, u8);         /* extern */
+M2C_UNK setObjAltSoundEmitter(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern u8 *gVehicleManager;
 extern f32 D_803472F0;
@@ -63,7 +63,7 @@ void func_803147B0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     f32 sp34;
     f32 sp30;
 
-    sp250[3] = func_802AED5C(gVehicleManager);
+    sp250[3] = getVehicleFrameTime(gVehicleManager);
     do { if (M2C_FIELD(arg0, u8 *, 0xDB8) == 1) {
         temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
         temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0xD8);
@@ -87,26 +87,26 @@ void func_803147B0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
         case 0:
             temp_fv0 = M2C_FIELD(arg0, f32 *, 0xDBC) / M2C_FIELD(arg0, f32 *, 0xDC0);
             M2C_FIELD(arg0, f32 *, 0xDD0) = temp_fv0;
-            func_80200B20(M2C_FIELD(arg0, s32 *, 4), 0x59, temp_fv0);
-            func_80200B20(M2C_FIELD(arg0, s32 *, 4), 0x5A, M2C_FIELD(arg0, f32 *, 0xDD0));
+            applyAnimLine(M2C_FIELD(arg0, s32 *, 4), 0x59, temp_fv0);
+            applyAnimLine(M2C_FIELD(arg0, s32 *, 4), 0x5A, M2C_FIELD(arg0, f32 *, 0xDD0));
             func_80317114(arg0, 0xFF, 0x3F800000, 0xFF, 0xFF);
             temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
             M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + arg0, sp20C);
-            func_80315C0C((s32) arg0, (s32) sp20C);
-            func_80315B5C(arg0, 1);
-            func_80315A84(arg0, 1, M2C_FIELD(arg0, u8 *, 0xDD4));
+            updateVehicleEmitterPair((s32) arg0, (s32) sp20C);
+            setObjAltSoundEmitter(arg0, 1);
+            playVehicleSound(arg0, 1, M2C_FIELD(arg0, u8 *, 0xDD4));
             break;
         case 2:
             temp_fv0 = 1.0f - (M2C_FIELD(arg0, f32 *, 0xDBC) / M2C_FIELD(arg0, f32 *, 0xDC0));
             M2C_FIELD(arg0, f32 *, 0xDD0) = temp_fv0;
-            func_80200B20(M2C_FIELD(arg0, s32 *, 4), 0x59, temp_fv0);
-            func_80200B20(M2C_FIELD(arg0, s32 *, 4), 0x5A, M2C_FIELD(arg0, f32 *, 0xDD0));
+            applyAnimLine(M2C_FIELD(arg0, s32 *, 4), 0x59, temp_fv0);
+            applyAnimLine(M2C_FIELD(arg0, s32 *, 4), 0x5A, M2C_FIELD(arg0, f32 *, 0xDD0));
             func_80317114(arg0, 0xFF, 0x3F800000, 0xFF, 0xFF);
             temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
             M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + arg0, sp1CC);
-            func_80315C0C((s32) arg0, (s32) sp1CC);
-            func_80315B5C(arg0, 1);
-            func_80315A84(arg0, 1, M2C_FIELD(arg0, u8 *, 0xDD4));
+            updateVehicleEmitterPair((s32) arg0, (s32) sp1CC);
+            setObjAltSoundEmitter(arg0, 1);
+            playVehicleSound(arg0, 1, M2C_FIELD(arg0, u8 *, 0xDD4));
             break;
         case 3:
         case 4:
@@ -117,11 +117,11 @@ void func_803147B0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
             mtxRotateAxis(sp260, M2C_FIELD(arg0, f32 *, 0xDC8), 0x79);
             getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 4), 0, sp260);
             func_80317114(arg0, 0x3A, 0x3F800000, 0xFF, 0xFF);
-            func_80315A84(arg0, 0, M2C_FIELD(arg0, u8 *, 0xDD4));
-            func_80315B5C(arg0, 0);
+            playVehicleSound(arg0, 0, M2C_FIELD(arg0, u8 *, 0xDD4));
+            setObjAltSoundEmitter(arg0, 0);
             break;
         }
-        func_803146E0(arg0);
+        updateAimedPartMatrix(arg0);
     }
     {
 if (M2C_FIELD(arg0, u8 *, 0xDB8) == 1) {
@@ -155,16 +155,16 @@ ladder_done_4:;
         if (M2C_FIELD(arg0, f32 *, 0xDD0) > 1.0f) {
             M2C_FIELD(arg0, f32 *, 0xDD0) = 0.0f;
         }
-        func_80200B20(M2C_FIELD(arg0, s32 *, 4), 0x57, M2C_FIELD(arg0, f32 *, 0xDD0));
+        applyAnimLine(M2C_FIELD(arg0, s32 *, 4), 0x57, M2C_FIELD(arg0, f32 *, 0xDD0));
         if ((M2C_FIELD(arg0, u8 *, 0xDB9) == 1) || (M2C_FIELD(arg0, u8 *, 0xDB9) == 3)) {
-            func_80200B20(M2C_FIELD(arg0, s32 *, 4), 0x56, M2C_FIELD(arg0, f32 *, 0xDBC) / M2C_FIELD(arg0, f32 *, 0xDC0));
+            applyAnimLine(M2C_FIELD(arg0, s32 *, 4), 0x56, M2C_FIELD(arg0, f32 *, 0xDBC) / M2C_FIELD(arg0, f32 *, 0xDC0));
             M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), s16 *, 0x60) + arg0, sp104);
-            func_80315C0C((s32) arg0, (s32) sp104);
-            func_80315A84(arg0, 1, M2C_FIELD(arg0, u8 *, 0xDD5));
+            updateVehicleEmitterPair((s32) arg0, (s32) sp104);
+            playVehicleSound(arg0, 1, M2C_FIELD(arg0, u8 *, 0xDD5));
         } else {
-            func_80315A84(arg0, 0, M2C_FIELD(arg0, u8 *, 0xDD5));
+            playVehicleSound(arg0, 0, M2C_FIELD(arg0, u8 *, 0xDD5));
         }
-        func_803146E0(arg0);
+        updateAimedPartMatrix(arg0);
     }
     if ((M2C_FIELD(arg0, u8 *, 0xDB8) == 4) && ((temp_v0_7 = M2C_FIELD(arg0, u8 *, 0xDB9), (temp_v0_7 == 1)) || (temp_v0_7 == 2))) {
         temp_fv0_4 = M2C_FIELD(arg0, f32 *, 0xDD0);
@@ -186,7 +186,7 @@ ladder_done_4:;
         if (M2C_FIELD(arg0, f32 *, 0xDD0) > 1.0f) {
             M2C_FIELD(arg0, f32 *, 0xDD0) = 0.0f;
         }
-        func_80200B20(M2C_FIELD(arg0, s32 *, 4), 0x57, M2C_FIELD(arg0, f32 *, 0xDD0));
+        applyAnimLine(M2C_FIELD(arg0, s32 *, 4), 0x57, M2C_FIELD(arg0, f32 *, 0xDD0));
         M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x27C), M2C_UNK (**)(void *, f32 *, f32 *, f32 *), 0x54)(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x27C), s16 *, 0x50) + arg0 + 0x1A4, &sp38, &sp34, &sp30);
         math_mtx4Identity(sp3C);
         sp6C[0] = sp38;
@@ -195,6 +195,6 @@ ladder_done_4:;
         mtxRotateAxis(sp3C, 1.7935011f, 0x7A);
         mtxTranslateBy(sp3C, 0.0f, M2C_FIELD(arg0, f32 *, 0xDBC) * 20.0f * sp250[3], 0.0f);
         M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x27C), M2C_UNK (**)(void *, f32 *), 0xAC)(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x27C), s16 *, 0xA8) + arg0 + 0x1A4, sp3C);
-        func_803146E0(arg0);
+        updateAimedPartMatrix(arg0);
     }
 }

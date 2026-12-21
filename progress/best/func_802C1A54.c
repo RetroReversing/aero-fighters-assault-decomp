@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void func_802957F8(void *, f32); /* matched callee */
-void func_80295804(void *, f32); /* matched callee */
-void * func_802AA674(s32, s32, s32, f32, f32, f32, s32, s32, s32); /* matched callee */
+void scaleChildObjIfKind1(void *, f32); /* matched callee */
+void * spawnEffectDobj(s32, s32, s32, f32, f32, f32, s32, s32, s32); /* matched callee */
 s32 func_8031877C();
-s32 func_8029583C();
+s32 setObjEffectKind();
 s32 func_802AB668();
 void *getObjectSlot();
 s32 getActorWorldMatrix();
@@ -36,19 +36,19 @@ void func_802C1A54(void *arg0, f32 arg1, s32 arg2) {
 
     getActorWorldMatrix(arg0, sp48);
     mtxTranslateBy(&sp48, 0.0f, -18.0f, -0.5f);
-    sp44 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, 2.0f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
+    sp44 = spawnEffectDobj(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, 2.0f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
     mtxTranslateBy(&sp48, 1.0f, 0.0f, 1.0f);
-    sp40 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, 1.5f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
+    sp40 = spawnEffectDobj(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, 1.5f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
     mtxTranslateBy(&sp48, -1.5f, 0.0f, -1.5f);
     
-    sp3C = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, D_80341AE8, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
+    sp3C = spawnEffectDobj(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, D_80341AE8, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
     if ((sp44 != NULL) && (sp40 != NULL) && (sp3C != NULL)) {
-        func_8029583C(sp44, 0x1A7, 0);
-        func_8029583C(sp40, 0x1CC, 0);
-        func_8029583C(sp3C, 0x1CC, 0);
-        func_80295804(sp44, 0.0f);
-        func_80295804(sp40, 0.0f);
-        func_80295804(sp3C, 0.0f);
+        setObjEffectKind(sp44, 0x1A7, 0);
+        setObjEffectKind(sp40, 0x1CC, 0);
+        setObjEffectKind(sp3C, 0x1CC, 0);
+        scaleChildObjIfKind1(sp44, 0.0f);
+        scaleChildObjIfKind1(sp40, 0.0f);
+        scaleChildObjIfKind1(sp3C, 0.0f);
         k_7p0 = 7.0f;
         func_802957F8(sp44, k_7p0);
         func_802957F8(sp40, 3.0f);

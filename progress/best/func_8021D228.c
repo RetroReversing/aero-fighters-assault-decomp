@@ -1,5 +1,5 @@
 s32 debugPrintf();
-extern void *gChanState;
+extern void *chanState;
 extern char sUvEnvNotInDatasetMsgAlt[];
 extern char sUvEnvUnknownPropertyMsgAlt[];
 
@@ -17,7 +17,7 @@ void func_8021D228(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
     s8 **temp;
 
     zero = 0.0f;
-    temp = (s8 **)(*(s32 *)((s8 *)gChanState + 0x14) + arg0_entry * 4);
+    temp = (s8 **)(*(s32 *)((s8 *)chanState + 0x14) + arg0_entry * 4);
     s1 = *temp;
     ap = (u32)&arg1_entry;
     if (s1 == NULL) {

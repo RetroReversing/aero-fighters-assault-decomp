@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80228894(void); /* matched callee */
+void computeActiveRecordCentroid(void); /* matched callee */
 s32 vec3Normalize(s32); /* matched callee */
 M2C_UNK debugPrintf(M2C_UNK *);              /* extern */
 extern M2C_UNK sLightPropsInvalidIdFmt;
 extern M2C_UNK sLightPropsColorRangeFmt;
 extern M2C_UNK sLightPropsUnknownTokenFmt;
 extern s32 gActiveLightCount;
-extern s32 gRecordPool32[];
-extern u16 gRecordPoolCapacity;
+extern s32 gLightPool[];
+extern u16 gLightPoolCapacity;
 
 void func_80228950(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_UNK *var_s0;
@@ -51,11 +51,11 @@ void func_80228950(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *var_v1_4;
     void *var_v1_5;
 
-    if ((arg0 < 0) || (var_s0 = &arg1, (((s32) gRecordPoolCapacity < arg0) != 0))) {
+    if ((arg0 < 0) || (var_s0 = &arg1, (((s32) gLightPoolCapacity < arg0) != 0))) {
         debugPrintf(&sLightPropsInvalidIdFmt);
         return;
     }
-    temp_s1 = (arg0 << 5) + gRecordPool32[0];
+    temp_s1 = (arg0 << 5) + gLightPool[0];
 loop_4:
     temp_s0 = (s32) ((s8 *) var_s0 + 3) & ~3;
     temp_a1 = *(s32 *)temp_s0;
@@ -171,7 +171,7 @@ loop_4:
                 if ((temp_fv0 < 0.0f) || (temp_fv0 > 1.0f) || (temp_fv0_2 = M2C_FIELD(temp_s1, f32 *, 8), (temp_fv0_2 < 0.0f)) || (temp_fv0_2 > 1.0f) || (temp_fv0_3 = M2C_FIELD(temp_s1, f32 *, 0xC), (temp_fv0_3 < 0.0f)) || (temp_fv0_3 > 1.0f)) {
                     debugPrintf(&sLightPropsColorRangeFmt);
                 }
-                func_80228894();
+                computeActiveRecordCentroid();
                 break;
             default:
                 debugPrintf(&sLightPropsUnknownTokenFmt);

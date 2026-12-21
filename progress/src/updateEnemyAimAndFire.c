@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 f32 func_802D2554(void *); /* matched callee */
 f32 func_802D25D8(void *); /* matched callee */
-f32 func_802D25E0(void *); /* matched callee */
+f32 getSubObjectF32(void *); /* matched callee */
 f32 updateTargetLink(void *); /* matched callee */
-s32 func_80318350(void *); /* matched callee */
+s32 getVehicleObj(void *); /* matched callee */
 f32 randomFloat();                                /* extern */
 f32 angleDelta(f32, f32);                        /* extern */
-f32 func_803173C4(void *, void *);                  /* extern */
+f32 calcTargetAspect(void *, void *);                  /* extern */
 f32 actorDistanceToObject(void *, void *);         /* extern */
-f32 func_80317E40(void *, void *);                  /* extern */
-f32 func_8031801C(void *, void *);                  /* extern */
-f32 func_80318490(void *, void *);                  /* extern */
+f32 getTargetBearing(void *, void *);                  /* extern */
+f32 getVehicleElevation(void *, void *);                  /* extern */
+f32 getApproxActorDistance(void *, void *);                  /* extern */
 extern f32 gFireBaseChanceMode2;
 extern f32 gFireBaseChanceMode1;
 extern f32 D_80343D98;
@@ -100,12 +100,12 @@ typedef struct {
         (((Rec_func_802E2868_arg0 *) enemy)->m38) = (f32) ((gFireBaseChanceMode1 * 0.5f) + ((f32) (((Rec_func_802E2868_arg0 *) enemy)->m2C) * 0.25f));
     }
     (((Rec_func_802E2868_arg0 *) enemy)->m3C) = (f32) (((((Rec_func_802E2868_arg0 *) enemy)->m38) * D_80343D98) + D_80343D9C);
-    targetDist = func_80318490(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
-    targetAngle = func_80317E40(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
+    targetDist = getApproxActorDistance(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
+    targetAngle = getTargetBearing(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
     (((Rec_func_802E2868_arg0 *) enemy)->m118) = targetDist;
     (((Rec_func_802E2868_arg0 *) enemy)->m10C) = angleDelta((((Rec_func_802E2868_arg0 *) enemy)->mB0), targetAngle);
     (((Rec_func_802E2868_arg0 *) enemy)->m40) = 1;
-    negPitch = -func_8031801C(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
+    negPitch = -getVehicleElevation(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
     pitchInput = negPitch;
     (((Rec_func_802E2868_arg0 *) enemy)->m114) = angleDelta((((Rec_func_802E2868_arg0 *) enemy)->mB4), negPitch);
     (((Rec_func_802E2868_arg0 *) enemy)->mA0) = pitchInput;
@@ -143,13 +143,13 @@ typedef struct {
     }
     if ((((Rec_func_802E2868_arg0 *) enemy)->m938) < now) {
         (((Rec_func_802E2868_arg0 *) enemy)->m938) = (f32) (now + 3.0f);
-        lockRatio = ((((Rec_func_802E2868_arg0 *) enemy)->m8C) / (func_802D25E0(func_80318350((((Rec_func_802E2868_arg0 *) enemy)->mD8))) * D_80343DA8)) - 1.0f;
+        lockRatio = ((((Rec_func_802E2868_arg0 *) enemy)->m8C) / (getSubObjectF32(getVehicleObj((((Rec_func_802E2868_arg0 *) enemy)->mD8))) * D_80343DA8)) - 1.0f;
         if (lockRatio < 0.0f) {
             lockRatio = 0.0f;
         }
         __repair_sp24_1 = lockRatio;
         if (randomFloat() < (lockRatio * (((Rec_func_802E2868_arg0 *) enemy)->m38))) {
-            angleDiff = func_803173C4(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
+            angleDiff = calcTargetAspect(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
             yawRate = (((Rec_func_802E2868_arg0 *) enemy)->m10C);
             if (yawRate > 0.0f) {
                 absYawRate = yawRate;

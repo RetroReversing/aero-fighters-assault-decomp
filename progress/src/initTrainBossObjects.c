@@ -1,10 +1,10 @@
 s32 uvDobjSetModel(s32, s32);
 s32 getEntityPartMatrix(s32, s32, void *);
 s32 uvDobjSetFlags(s32, s32);
-s32 uvDobjAllocId(void);
+s32 allocEntityId(void);
 void mtxTranslateBy(void *, s32, s32, s32);
 void debugPrintf(void *, void *, void *, s32);
-s32 func_802AA424(s32, s32, s32, s32);
+s32 spawnBossPart(s32, s32, s32, s32);
 f32 func_803096D8(f32, s32, s32);
 void math_mtx4Identity(void *);
 extern s32 D_8032B314;
@@ -27,7 +27,7 @@ extern s32 gVehicleManager;
   s32 i;
   u8 *slot;
   s32 *pos;
-  objId = uvDobjAllocId();
+  objId = allocEntityId();
   *((s32 *) (boss + 4)) = objId;
   if (objId == 0xFFFF)
   {
@@ -38,9 +38,9 @@ extern s32 gVehicleManager;
   i = 0;
   if ((*((s32 *) (boss + 0x300))) > 0)
   {
- do { pos = partPos; slot = boss; do { objId = uvDobjAllocId(); *((s32 *) (slot + 0x290)) = objId; if (objId == 0xFFFF) { debugPrintf(&D_8032B354, &D_8032B368, &D_8032B388, 0x153); } uvDobjSetModel(*((s32 *) (slot + 0x290)), 0xC5); uvDobjSetFlags(*((s32 *) (slot + 0x290)), 3); math_mtx4Identity(mtx); mtxTranslateBy(mtx, pos[0], pos[1], pos[2]); getEntityPartMatrix(*((s32 *) (slot + 0x290)), 0, mtx); *((f32 *) (slot + 0x2AC)) = func_803096D8(256.0f, *((s32 *) (boss + 0x14)), 1); *((f32 *) (slot + (0x2C8 ^ 0))) = 5.0f; *((s32 *) (slot + 0x2E4)) = func_802AA424(gVehicleManager, *((s32 *) (slot + 0x290)), 1, 1); i += 1; slot += 4; pos += 3; } while (i < (*((s32 *) (boss + 0x300)))); i = 0; } while (0);
+ do { pos = partPos; slot = boss; do { objId = allocEntityId(); *((s32 *) (slot + 0x290)) = objId; if (objId == 0xFFFF) { debugPrintf(&D_8032B354, &D_8032B368, &D_8032B388, 0x153); } uvDobjSetModel(*((s32 *) (slot + 0x290)), 0xC5); uvDobjSetFlags(*((s32 *) (slot + 0x290)), 3); math_mtx4Identity(mtx); mtxTranslateBy(mtx, pos[0], pos[1], pos[2]); getEntityPartMatrix(*((s32 *) (slot + 0x290)), 0, mtx); *((f32 *) (slot + 0x2AC)) = func_803096D8(256.0f, *((s32 *) (boss + 0x14)), 1); *((f32 *) (slot + (0x2C8 ^ 0))) = 5.0f; *((s32 *) (slot + 0x2E4)) = spawnBossPart(gVehicleManager, *((s32 *) (slot + 0x290)), 1, 1); i += 1; slot += 4; pos += 3; } while (i < (*((s32 *) (boss + 0x300)))); i = 0; } while (0);
   }
-  objId = uvDobjAllocId();
+  objId = allocEntityId();
   *((s32 *) (boss + 0x280)) = objId;
   if (objId == 0xFFFF)
   {
@@ -53,14 +53,14 @@ extern s32 gVehicleManager;
   getEntityPartMatrix(*((s32 *) (boss + 0x280)), 0, mtx);
   *((f32 *) (boss + 0x284)) = func_803096D8(512.0f, *((s32 *) (boss + 0x14)), 1);
   *((f32 *) (boss + 0x288)) = 5.0f;
-  *((s32 *) (boss + 0x28C)) = func_802AA424(gVehicleManager, *((s32 *) (boss + 0x280)), 1, 1);
+  *((s32 *) (boss + 0x28C)) = spawnBossPart(gVehicleManager, *((s32 *) (boss + 0x280)), 1, 1);
   pos = subPos;
   slot = boss;
   if ((*((s32 *) (boss + 0x370))) > 0)
   {
     do
     {
-      objId = uvDobjAllocId();
+      objId = allocEntityId();
       *((s32 *) (slot + 0x304)) = objId;
       if (objId == 0xFFFF)
       {

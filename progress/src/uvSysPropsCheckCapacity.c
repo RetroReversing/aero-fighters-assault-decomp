@@ -14,10 +14,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK debugPrintf(M2C_UNK *, s32, s32, s32);         /* extern */
 extern M2C_UNK sUvSysPropsErrorFmt;
 
-s32 uvSysPropsCheckCapacity(s32 arg0, s32 arg1, u16 *arg2) {
-    if (arg0 < (s32) *arg2) {
+/* Returns 0 if index is below the u16 capacity at maxCount. Otherwise logs a capacity error for the named caller and returns 1. */
+s32 uvSysPropsCheckCapacity(s32 index, s32 callerName, u16 *maxCount) {
+    if (index < (s32) *maxCount) {
         return 0;
     }
-    debugPrintf(&sUvSysPropsErrorFmt, arg1, arg0 + 1, arg0);
+    debugPrintf(&sUvSysPropsErrorFmt, callerName, index + 1, index);
     return 1;
 }

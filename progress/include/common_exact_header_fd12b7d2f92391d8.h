@@ -200,7 +200,7 @@ extern OSMesgQueue D_8007D310;
 extern OSMesg D_8007D258[1];
 extern OSMesgQueue D_8007D260;
 extern void bzero(void* address, s32 size);
-extern u32 D_80000308;
+extern u32 osRomBase;
 extern OSPiHandle* D_80074DF0[2];
 extern s32 D_80074DD0;
 extern u32 __osDisableInt(void);
@@ -332,7 +332,7 @@ extern s32 osSetTimer(OSTimer* timer, OSTime countdown, OSTime interval,
                       OSMesgQueue* queue, OSMesg message);
 extern void __osSiCreateAccessQueue(void);
 extern void __osPackRequestData(u8 command);
-extern void func_8023EBF8(u8* pattern, OSContStatus* data);
+extern void __osContGetInitData(u8* pattern, OSContStatus* data);
 extern void __osPfsRequestData(u8 command);
 extern void __osPfsGetInitData(u8* pattern, OSContStatus* data);
 extern u8 __osContAddressCrc(u16 address);

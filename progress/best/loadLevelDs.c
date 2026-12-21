@@ -23,13 +23,13 @@ extern int D_80280BA0;
 extern int gPoolBlockH;
 extern int gPoolBlockI;
 extern int gPoolBlockJ;
-s32 func_80207210();
+s32 sampleClockRecord();
 s32 flushSubmittedFrame();
 void *uvLoadResourceByTag();
-s32 func_8022BBAC();
+s32 recordImgMemBlock();
 s32 func_8022D040();
 s32 debugPrintf();
-s32 func_80234800();
+s32 addObjPtrsToList();
 extern char sMemLoadDsLevelMissingMsg[];
 extern char sMemLoadDsTooManyLightsMsg[];
 extern char sMemLoadDsTooManyEnvironmentsMsg[];
@@ -112,7 +112,7 @@ void loadLevelDs(s32 arg0)
   void *temp_a2_3;
   void *temp_v0;
   flushSubmittedFrame();
-  func_80207210(0x68);
+  sampleClockRecord(0x68);
   func_8022D040(0);
   gResLoadBufCursor = gResLoadScratchBuf;
   gResLoadChunkRecPtr = &sp58;
@@ -222,7 +222,7 @@ void loadLevelDs(s32 arg0)
     while (var_s2 < ((s32) (*((u16 *) (((char *) temp_v0) + 0x2C)))));
     var_s2 = 0;
   }
-  func_8022BBAC(temp_s0_6, temp_a1_6);
+  recordImgMemBlock(temp_s0_6, temp_a1_6);
   if (((s32) (*((u16 *) (((char *) temp_v0) + 0xC)))) > 0)
   {
     do
@@ -349,7 +349,7 @@ void loadLevelDs(s32 arg0)
       if ((*((s32 *) (gPoolBlockF + temp_s0_6))) == 0)
       {
         *((s32 *) (gPoolBlockF + temp_s0_6)) = uvLoadResourceByTag(0x55565458, var_s3_2, gResRemapTable, temp_a3_6);
-        func_80234800(*((s32 *) (gPoolBlockF + temp_s0_6)));
+        addObjPtrsToList(*((s32 *) (gPoolBlockF + temp_s0_6)));
       }
       var_s2 += 1;
       var_s1_6 += 2;

@@ -1,13 +1,13 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-extern f32 func_802AED10(s32 arg0);
-extern f32 func_802AED5C(s32 arg0);
-extern void copy_matrix(void *arg0, void *arg1);
+extern f32 getSlotBaseFloat(s32 arg0);
+extern f32 getVehicleFrameTime(s32 arg0);
+extern void mtxCopy(void *arg0, void *arg1);
 extern void mtxGetPosAndAngles(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6);
-extern void func_802CF03C(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3);
+extern void getChanPosition(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3);
 extern void scaleMatrix(void *arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void getEntityPartMatrix(s32 arg0, s32 arg1, void *arg2);
-extern void func_8021B240(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern void setDobjProps(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void math_mtx4Identity(f32 *arg0);
 extern void mtxRotateAxis(void *arg0, f32 arg1, s32 arg2);
 extern f32 getStatCurrent(void *arg0);
@@ -28,13 +28,13 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
   void *temp_v0;
   f32 *temp;
   f32 *temp2;
-  sp50 = func_802AED10(gSlotBase);
-  sp4C = func_802AED5C(gSlotBase);
-  copy_matrix(sp70, arg1);
+  sp50 = getSlotBaseFloat(gSlotBase);
+  sp4C = getVehicleFrameTime(gSlotBase);
+  mtxCopy(sp70, arg1);
   temp2 = (f32 *)(arg0 + 0xB0);
   temp = temp2;
   mtxGetPosAndAngles(sp70, &sp6C, &sp68, &sp64, temp, (f32 *)(arg0 + 0xB4), &sp54);
-  func_802CF03C(0, &sp60, &sp5C, &sp58);
+  getChanPosition(0, &sp60, &sp5C, &sp58);
   if (sp64 > -50.0f)
   {
     sp70[12] = sp6C + (D_8033EC60 * (sp60 - sp6C));
@@ -80,7 +80,7 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
       ((__repair_record_arg0*)arg0)->field_2DC = 250.0f;
       sp6C += ((__repair_record_arg0*)arg0)->field_2DC * fastSin(-((__repair_record_arg0*)arg0)->field_B0);
       sp68 += ((__repair_record_arg0*)arg0)->field_2DC * fastSin(((__repair_record_arg0*)arg0)->field_B0 + D_8033EC78);
-      func_8021B240(((__repair_record_arg0*)arg0)->field_2D4, 1, 0x40140000, 0, 0);
+      setDobjProps(((__repair_record_arg0*)arg0)->field_2D4, 1, 0x40140000, 0, 0);
       if ((((__repair_record_arg0*)arg0)->field_2D8) == -1.0f)
       {
         temp_fv1 = D_8033EC7C;
@@ -88,12 +88,12 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
         if (temp_fv1 <= 0.0f)
         {
           var_fv1 = 0.0f;
-          func_8021B240(((__repair_record_arg0*)arg0)->field_2D4, 3, 0, 0, 0);
+          setDobjProps(((__repair_record_arg0*)arg0)->field_2D4, 3, 0, 0, 0);
         }
         else
         {
           var_fv1 = temp_fv1;
-          func_8021B240(((__repair_record_arg0*)arg0)->field_2D4, 2, 0, 0, 0);
+          setDobjProps(((__repair_record_arg0*)arg0)->field_2D4, 2, 0, 0, 0);
         }
         if (D_8033EC84 <= var_fv1)
         {

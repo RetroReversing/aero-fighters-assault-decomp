@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gChanState;
+extern void *chanState;
 typedef struct { s32 w0; s32 w1; } CursorRec8;
 extern CursorRec8 *gDisplayListPtr;
 
@@ -73,7 +73,7 @@ void func_8021D44C(s32 arg0, s32 arg1) {
     CursorRec8 *temp_v0_9;
     s32 temp;
 
-    do { temp_s0 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x14) + (arg1 * 4)); } while (0);
+    do { temp_s0 = *(s32 *)(M2C_FIELD(chanState, s32 *, 0x14) + (arg1 * 4)); } while (0);
     temp_v0 = gDisplayListPtr++;
     temp_v0->w0 = 0xE7000000;
     temp_v0->w1 = 0;

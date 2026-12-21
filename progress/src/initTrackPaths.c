@@ -28,12 +28,12 @@ typedef struct {
 } MainObj;
 
 void setPathPoint(void *, s32, f32, f32, f32);
-void func_80318E74(void *, s32);
+void setVehicleState(void *, s32);
 void func_80318E7C(void *, s32);
 void func_80318E84(void *, s32);
 void func_80318E94(void *, s32);
-void func_80318F88(void *, f32);
-s32 func_802AB22C(s32, void *);
+void setVehicleVelocityChecked(void *, f32);
+s32 addToSlotTable(s32, void *);
 s32 setupActorMotion(void *, s32);
 s32 setObjectAngle(void *, f32);
 
@@ -88,11 +88,11 @@ s32 setObjectAngle(void *, f32);
         v->fnAC(v->offA8 + (u8 *)&stage->objs[i], 1);
         v = stage->objs[i].vtbl;
         v->fnB4(v->offB0 + (u8 *)&stage->objs[i], 5);
-        func_80318F88(&stage->objs[i], 10.5f);
+        setVehicleVelocityChecked(&stage->objs[i], 10.5f);
         func_80318E7C(&stage->objs[i], 0);
         func_80318E84(&stage->objs[i], 0);
         func_80318E94(&stage->objs[i], 2);
-        func_80318E74(&stage->objs[i], 2);
-        func_802AB22C(stage->field_14, &stage->objs[i]);
+        setVehicleState(&stage->objs[i], 2);
+        addToSlotTable(stage->field_14, &stage->objs[i]);
     }
 }

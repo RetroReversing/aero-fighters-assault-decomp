@@ -4,7 +4,7 @@ s32 func_802171F0(f32, f32, f32, f32, f32, f32, void *);
 s32 func_80219210(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *);
 s32 calcDirToLerpedPoint(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *);
 s32 uvSysPropsCheckCapacity(s32, s32 *, u16 *);
-extern void *gChanState;
+extern void *chanState;
 extern s32 gLastHitPacked;
 extern s32 gHitCount;
 extern s32 *gHitIdArray;
@@ -51,7 +51,7 @@ s32 func_802151B8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
             temp_s1 = (s32)gEntityTable + (u8 *)(var_s3 * 0x24);
             temp_v0_2 = *(u16 *)temp_s1;
             if ((temp_v0_2 != 0xFFFF) && (temp_s1[8] & 1)) {
-                temp_s4 = *(u8 **)(*(s32 *)((u8 *)gChanState + 0x1C) + (temp_v0_2 * 4));
+                temp_s4 = *(u8 **)(*(s32 *)((u8 *)chanState + 0x1C) + (temp_v0_2 * 4));
                 temp_s0 = (u8 *)((*(u16 **)(temp_s1 + 4))[0] << 6) + (s32)gResourceDataBase;
                 if (func_80219210(arg0, arg1, arg2, arg3, arg4, arg5, *(f32 *)(temp_s0 + 0x30), *(f32 *)(temp_s0 + 0x34), *(f32 *)(temp_s0 + 0x38), *(f32 *)(temp_s1 + 0xC), &sp98) != 0) {
                     if (!(temp_s4[0x11] & 6)) {

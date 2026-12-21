@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 s32 isButtonJustPressed(s32, s32); /* matched callee */
 void func_802333A0(u8); /* matched callee */
 void playMenuClickSound(s32); /* matched callee */
@@ -55,6 +55,6 @@ extern s32 gSlotBase;
     if (stillActive == 0) {
         playMenuClickSound(slotBase);
     }
-    copy_matrix(slotBase + 0x4DD4, prompt + 0x74);
+    mtxCopy(slotBase + 0x4DD4, prompt + 0x74);
     return stillActive;
 }

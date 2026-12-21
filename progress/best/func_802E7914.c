@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
-M2C_UNK copy_matrix(void *, M2C_UNK *);           /* extern */
-void *func_802AED18(s32);                           /* extern */
+M2C_UNK mtxCopy(void *, M2C_UNK *);           /* extern */
+void *getActiveVehicle(s32);                           /* extern */
 M2C_UNK func_802AFEC8(s32, void *, M2C_UNK);        /* extern */
 M2C_UNK func_802D2950(void *);                      /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
@@ -79,12 +79,12 @@ void func_802E7914(u8 *arg0_in) {
     uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3);
     M2C_FIELD(arg0, s8 *, 0x77D) = 1;
     do { if (((M2C_FIELD(arg0, u8 *, 0x1D)) != 0) && (sp44 == 7)) {
-        temp_v0_2 = func_802AED18(gVehicleManager);
+        temp_v0_2 = getActiveVehicle(gVehicleManager);
         temp_v1 = M2C_FIELD(temp_v0_2, M2C_UNK **, 0x6C);
         M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x9C)(M2C_FIELD(temp_v1, s16 *, 0x98) + temp_v0_2, &sp58);
         sp57 = 1;
     } else if (sp44 == 0xE) {
-        temp_v0_3 = func_802AED18(gVehicleManager);
+        temp_v0_3 = getActiveVehicle(gVehicleManager);
         temp_v1_3 = M2C_FIELD(temp_v0_3, M2C_UNK **, 0x6C);
         sp38 = temp_v0_3;
         if (M2C_FIELD(temp_v1_3, s32 (**)(void *), 0x6C)(M2C_FIELD(temp_v1_3, s16 *, 0x68) + temp_v0_3) == 6) {
@@ -93,7 +93,7 @@ void func_802E7914(u8 *arg0_in) {
             sp57 = 1;
         }
     } else if (((M2C_FIELD(arg0, u8 *, 0x1D)) != 0) && (sp44 == 0xB)) {
-        temp_v0_4 = func_802AED18(gVehicleManager);
+        temp_v0_4 = getActiveVehicle(gVehicleManager);
         temp_v1_5 = M2C_FIELD(temp_v0_4, M2C_UNK **, 0x6C);
         M2C_FIELD(temp_v1_5, M2C_UNK (**)(void *, M2C_UNK *), 0x9C)(M2C_FIELD(temp_v1_5, s16 *, 0x98) + temp_v0_4, &sp58);
         sp57 = 1;
@@ -121,7 +121,7 @@ void func_802E7914(u8 *arg0_in) {
     temp_v0_7 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
     temp_v1_6 = M2C_FIELD(temp_v0_7, M2C_UNK **, 0xD8);
     M2C_FIELD(temp_v1_6, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_6, s16 *, 0xA8) + temp_v0_7, &sp58);
-    copy_matrix(arg0 + 0x8F4, &sp58);
+    mtxCopy(arg0 + 0x8F4, &sp58);
     if (M2C_FIELD(arg0, s32 *, 0xF0) == 5) {
         func_802AFEC8(gVehicleManager, arg0, 5);
     } else {

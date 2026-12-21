@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK mtxTranslateBy(M2C_UNK *, f32, M2C_UNK, f32); /* extern */
 s32 spawnPooledProjectile(s32, M2C_UNK *, M2C_UNK, M2C_UNK, f32, f32, s32, s32, s32); /* extern */
 M2C_UNK getActorWorldMatrix(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_802E9710(s32, M2C_UNK);                /* extern */
+M2C_UNK updateMarkerDobj(s32, M2C_UNK);                /* extern */
 
 /* Spawns one spark from a marker: alternates left/right offset each call, places it at the marker's world matrix, launches a pooled projectile, and stores its life value. */ void spawnMarkerSpark(void *marker, f32 life, M2C_UNK unused2) {
     f32 sideOffset;
@@ -36,9 +36,9 @@ M2C_UNK func_802E9710(s32, M2C_UNK);                /* extern */
     if (spark != 0) {
         seq = M2C_FIELD(marker, s32 *, 0x8C);
         if ((seq == 1) || (seq == 3)) {
-            func_802E9710(spark, 0x60);
+            updateMarkerDobj(spark, 0x60);
         } else {
-            func_802E9710(spark, 0x5A);
+            updateMarkerDobj(spark, 0x5A);
         }
     }
     M2C_FIELD(marker, f32 *, 0xF4) = life;

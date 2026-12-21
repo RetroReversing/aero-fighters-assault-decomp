@@ -8797,7 +8797,7 @@ s32 __osSpSetPc(void* pc);
 #endif
 
 
-void Runtime_Init(void* start, u32 size);
+void runtimeInit(void* start, u32 size);
 
 #endif
 
@@ -8988,7 +8988,7 @@ void func_800FC8D8(void* blk, u32 nBlk, s32 blkSize, arg3_800FC8D8 arg3) ;
                          
  
 
-void* SystemHeap_RunBlockFunc8(void* blk, u32 nBlk, u32 blkSize, arg3_800FC948 arg3) ;
+void* systemHeapForEachBlock(void* blk, u32 nBlk, u32 blkSize, arg3_800FC948 arg3) ;
                           
             
 
@@ -9056,7 +9056,7 @@ void Runtime_ExecuteGlobalCtors(void) ;
                                    
  
 
-void Runtime_Init(void* start, u32 size) ;
+void runtimeInit(void* start, u32 size) ;
                 
                                                
      

@@ -6,7 +6,7 @@ extern f32 kBeamParam2;
 extern f32 kBeamParam3;
 extern f32 kBeamParam4;
 
-s32 uvDobjAllocId(void);
+s32 allocEntityId(void);
 void debugPrintf(s32, ...);
 void uvDobjSetModel(s32, s32);
 void uvDobjSetFlags(s32, s32);
@@ -46,7 +46,7 @@ void initBeamShot(BeamShot *shot, s32 tag, f32 speed, u8 kind, s32 modelKind, s3
     s32 id;
 
     if (s0->dobjId == 0xFFFF) {
-        id = uvDobjAllocId();
+        id = allocEntityId();
         s0->dobjId = id;
         if (id == 0xFFFF) {
             debugPrintf((s32)&sAssertFormat, (s32)&sAssertExpr, (s32)&sBeamFileName, 0x4A);

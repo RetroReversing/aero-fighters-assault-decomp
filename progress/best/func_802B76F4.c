@@ -1,6 +1,6 @@
 s32 setTextFontIndex();
-s32 update_rgba();
-s32 func_8021E83C();
+s32 setTextRgba();
+s32 getCurFontTextWidth();
 s32 drawTextAt();
 s32 func_8021F6F8();
 s32 func_80221F44();
@@ -9,10 +9,10 @@ s32 uvGfxStatePop(void);
 s32 uvGfxStateSetFlags();
 s32 uvGfxStateClearFlags();
 s32 gfxSetRenderMode();
-s32 copy_matrix();
+s32 mtxCopy();
 s32 func_8023072C();
-s32 func_8023413C();
-s32 func_802344F4();
+s32 uvSprtDraw();
+s32 applySpriteProps();
 f32 func_80234B48();
 extern char D_80326834[];
 extern u8 sGameMode;
@@ -91,7 +91,7 @@ void func_802B76F4(void *arg0, f32 arg1)
   {
     s32 var_v0_3_c;
     uvGfxStatePush();
-    copy_matrix(&m2c_initial_frame.view_sp7C.value, (*((s32 *) (((char *) arg0) + 0))) + 0x7174);
+    mtxCopy(&m2c_initial_frame.view_sp7C.value, (*((s32 *) (((char *) arg0) + 0))) + 0x7174);
     arg1 = (f32) (((f64) arg1) * D_803416F8);
     if (sGameMode == 0xC)
     {
@@ -140,7 +140,7 @@ void func_802B76F4(void *arg0, f32 arg1)
     while (0);
     if (((temp_v0 = sGameMode) != 0xC) && ((*((s32 *) (((char *) arg0) + 0x78))) & 0x100))
     {
-      func_8023413C(*((s32 *) (((char *) arg0) + 0x10)));
+      uvSprtDraw(*((s32 *) (((char *) arg0) + 0x10)));
     }
     var_fs1_2 = m2c_initial_frame.view_sp90.value;
     m2c_initial_frame.view_sp78.value = m2c_initial_frame.view_sp7C.value;
@@ -165,8 +165,8 @@ void func_802B76F4(void *arg0, f32 arg1)
     {
       var_a2 = temp_ft0 - 0xA;
     }
-    func_802344F4(*((s32 *) (((char *) arg0) + 0x20)), 2, var_a2, (s32) ((126.0f * var_fs1_2) + m2c_initial_frame.view_spB0.value), 0);
-    func_8023413C(*((s32 *) (((char *) arg0) + 0x20)));
+    applySpriteProps(*((s32 *) (((char *) arg0) + 0x20)), 2, var_a2, (s32) ((126.0f * var_fs1_2) + m2c_initial_frame.view_spB0.value), 0);
+    uvSprtDraw(*((s32 *) (((char *) arg0) + 0x20)));
     uvGfxStateSetFlags(0x400000);
     if (sGameMode == 0xC)
     {
@@ -192,7 +192,7 @@ void func_802B76F4(void *arg0, f32 arg1)
     {
       setTextFontIndex(4);
     }
-    update_rgba(0xFF, 0xFF, 0xFF, 0x64);
+    setTextRgba(0xFF, 0xFF, 0xFF, 0x64);
     m2c_initial_frame.view_sp4C.value = temp_ft3 - 0xD5;
     var_s0 = 0;
     do
@@ -200,7 +200,7 @@ void func_802B76F4(void *arg0, f32 arg1)
       if ((var_s0 >= m2c_initial_frame.view_sp4C.value) && ((temp_ft3 + 0xE1) >= var_s0))
       {
         func_8023072C(&m2c_initial_frame.view_spCC.value, D_80326834, var_s0);
-        drawTextAt((s32) ((((f32) (0x43 - ((s32) (((f32) func_8021E83C(&m2c_initial_frame.view_spCC.value)) * (1.0f / var_fs1_2))))) * m2c_initial_frame.view_sp78.value) + m2c_initial_frame.view_spAC.value), (s32) (((119.0f + ((((f32) (var_s0 - temp_ft3)) * 16.0f) * D_80341700[1])) * var_fs1_2) + m2c_initial_frame.view_spB0.value), &m2c_initial_frame.view_spCC.value);
+        drawTextAt((s32) ((((f32) (0x43 - ((s32) (((f32) getCurFontTextWidth(&m2c_initial_frame.view_spCC.value)) * (1.0f / var_fs1_2))))) * m2c_initial_frame.view_sp78.value) + m2c_initial_frame.view_spAC.value), (s32) (((119.0f + ((((f32) (var_s0 - temp_ft3)) * 16.0f) * D_80341700[1])) * var_fs1_2) + m2c_initial_frame.view_spB0.value), &m2c_initial_frame.view_spCC.value);
       }
       var_s0 += 0x64;
     }

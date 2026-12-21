@@ -20,7 +20,7 @@ s32 setEmitterMtx();
 s32 isEmitterActive();
 s32 getChanMatrix();
 s32 resetEmitterSlot();
-s32 func_80302A04();
+s32 advanceSoundQueue();
 
 /* Per-frame pass over the 255 emitter slots: refreshes the active slots' matrices and recycles dead ones. */ void updateEmitterSlots(u8 *pool) {
     f32 __repair_pin_0;
@@ -30,7 +30,7 @@ s32 func_80302A04();
     void *entry;
     int temp;
 
-    func_80302A04();
+    advanceSoundQueue();
     mtx = pool + 0x1FE0;
     getChanMatrix(0, 1, mtx);
     slot = 0;

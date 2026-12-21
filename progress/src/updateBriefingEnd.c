@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
-M2C_UNK func_8022BD80();                            /* extern */
+M2C_UNK resetGameMemory();                            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_8029025C(void *, M2C_UNK);             /* extern */
+M2C_UNK setSubSlotState(void *, M2C_UNK);             /* extern */
 M2C_UNK initGameplayState(void *);                      /* extern */
-void *func_802AED18(void *);                        /* extern */
+void *getActiveVehicle(void *);                        /* extern */
 extern M2C_UNK D_80326F18;
 extern M2C_UNK D_80326F58;
 extern M2C_UNK D_80326F78;
@@ -37,7 +37,7 @@ extern s8 sGameMode;
         fenceObj = M2C_FIELD(slot, M2C_UNK **, 0x65FC);
         { u8 *__fence_temp_v1; do { __fence_temp_v1 = fenceObj; } while (0); vtblEntry = M2C_FIELD(__fence_temp_v1, M2C_UNK **, 0x6C); }
         M2C_FIELD(vtblEntry, M2C_UNK (**)(void *), 0x54)(M2C_FIELD(vtblEntry, s16 *, 0x50) + fenceObj);
-        subObj = func_802AED18(slot);
+        subObj = getActiveVehicle(slot);
         if (subObj != NULL) {
             subVtbl = M2C_FIELD(subObj, M2C_UNK **, 0x6C);
             M2C_FIELD(subVtbl, M2C_UNK (**)(void *, M2C_UNK), 0xC)(M2C_FIELD(subVtbl, s16 *, 8) + subObj, 3);
@@ -47,10 +47,10 @@ extern s8 sGameMode;
             debugPrintf(&D_80326F18, &D_80326F58);
         }
         debugPrintf(&D_80326F78, &D_80326F90);
-        func_8022BD80();
+        resetGameMemory();
         loadLevelDs(0x14);
         M2C_FIELD(slot, s32 *, 0x32A4) = 0x1F;
-        func_8029025C(slot + 0x78, 3);
+        setSubSlotState(slot + 0x78, 3);
         sGameMode = 0x1F;
         initGameplayState(slot);
     }

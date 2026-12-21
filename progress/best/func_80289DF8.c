@@ -1,4 +1,4 @@
-f32 func_8022AA40(f32);
+f32 f32Sqrt(f32);
 void func_80289DF8(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6)
 {
   f32 temp_fs1;
@@ -66,9 +66,9 @@ void func_80289DF8(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     if (0)
     {
     }
-    temp_fs1 = func_8022AA40(arg1);
-    temp_fs2 = func_8022AA40(arg2);
-    temp_fv0 = func_8022AA40(arg3);
+    temp_fs1 = f32Sqrt(arg1);
+    temp_fs2 = f32Sqrt(arg2);
+    temp_fv0 = f32Sqrt(arg3);
     var_s1_2 += 1;
     *((s16 *) (((char *) var_s0) + 0x17A)) = 3;
     *((f32 *) (((char *) var_s0) + 0x17C)) = 0.5f;

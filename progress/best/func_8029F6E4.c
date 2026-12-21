@@ -8,14 +8,14 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_80234B48(f32);
 s32 func_802AEFE8(void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void updateEmitterMtx(s32, void *, s32);
-s32 func_80309D2C(void);
-M2C_UNK func_8029F3C0(void *, s32, M2C_UNK *);
+s32 isSlotStateFour(void);
+M2C_UNK spawnAimedWeaponEffect(void *, s32, M2C_UNK *);
 f32 getStageMaxValue(void *, s32, s32);
 s32 lockOnTarget(void *, M2C_UNK *, M2C_UNK *, s32, f32, s32, s32);
 f32 fastSin(f32);
@@ -42,7 +42,7 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     float limit;
 
     spB7 = 1;
-    copy_matrix(sp68, ((M2C_UNK *)(arg0 + 0xC)));
+    mtxCopy(sp68, ((M2C_UNK *)(arg0 + 0xC)));
     temp_v0 = ((__repair_record_arg0*)arg0)->field_4C;
     if ((temp_v0 == 4) || (temp_v0 == 3)) {
         f32 temp;
@@ -60,7 +60,7 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         var_fa1 *= ((((__repair_record_arg0*)arg0)->field_19C));
     }
     mtxTranslateBy(((M2C_UNK *)(arg0 + 0xC)), 0.0f, var_fa1, var_ft4);
-    copy_matrix(arg0 + 0x84, ((M2C_UNK *)(arg0 + 0xC)));
+    mtxCopy(arg0 + 0x84, ((M2C_UNK *)(arg0 + 0xC)));
     ((__repair_record_arg0*)arg0)->field_12C = 1;
     updateEmitterMtx((s32) (sGameState + 0x8F4), arg0 + 0x64, (s32) sp68);
     temp_v0 = lockOnTarget(sGameState, sp68, ((M2C_UNK *)(arg0 + 0xC)), ((__repair_record_arg0*)arg0)->field_50, ((__repair_record_arg0*)arg0)->field_54, ((__repair_record_arg0*)arg0)->field_4C, 0);
@@ -68,13 +68,13 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     if (temp_v0 != 0) {
         var_a0 = temp_v0 == 5;
         if (var_a0 != 0) {
-            var_a0 = func_80309D2C() != 0;
+            var_a0 = isSlotStateFour() != 0;
         }
         if (var_a0 == 0) {
             if (spB0 == 1) {
-                func_8029F3C0(arg0, 0, sp68);
+                spawnAimedWeaponEffect(arg0, 0, sp68);
             } else {
-                func_8029F3C0(arg0, func_802AEFE8(sGameState), sp68);
+                spawnAimedWeaponEffect(arg0, func_802AEFE8(sGameState), sp68);
             }
             spB7 = 0;
             updateObjSoundEmitter(arg0, 0);
@@ -82,8 +82,8 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         }
     }
     do { do { limit = 0.0f; } while (0); } while (0);
-    if ((func_80309D2C() == 0) && (sGameMode != 7) && ((((__repair_record_arg0*)arg0)->field_44 - getStageMaxValue(sGameState, ((__repair_record_arg0*)arg0)->field_3C, ((__repair_record_arg0*)arg0)->field_40)) <= limit)) {
-        func_8029F3C0(arg0, 0, ((M2C_UNK *)(arg0 + 0xC)));
+    if ((isSlotStateFour() == 0) && (sGameMode != 7) && ((((__repair_record_arg0*)arg0)->field_44 - getStageMaxValue(sGameState, ((__repair_record_arg0*)arg0)->field_3C, ((__repair_record_arg0*)arg0)->field_40)) <= limit)) {
+        spawnAimedWeaponEffect(arg0, 0, ((M2C_UNK *)(arg0 + 0xC)));
         updateObjSoundEmitter(arg0, 0);
         spB7 = 0;
         updateActorShadow(arg0, 5, ((M2C_UNK *)(arg0 + 0xC)));

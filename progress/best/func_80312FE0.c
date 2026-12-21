@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80205AA0(s32, s32); /* matched callee */
-void func_80205E0C(s32, s32); /* matched callee */
-void func_80205EBC(s32, s32); /* matched callee */
+void setChanRecordState(s32, s32); /* matched callee */
+void setChanEnvId(s32, s32); /* matched callee */
+void setChanTerraId(s32, s32); /* matched callee */
 void func_802AFFF8(void *, f32); /* matched callee */
-f32 func_80312494(s32); /* matched callee */
+f32 getTuningLimit(s32); /* matched callee */
 M2C_UNK loadLevelDs();          /* extern */
 void *getObjectSlot(void *, M2C_UNK);      /* extern */
 M2C_UNK playMusicTrack(void *, s32, M2C_UNK32);      /* extern */
 M2C_UNK func_8030888C(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, f32, s32); /* extern */
 M2C_UNK fillTileMap(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8030A92C();                            /* extern */
+M2C_UNK loadCraftSideLevels();                            /* extern */
 extern void *gSlotBase;
 extern M2C_UNK D_8032B4B4;
 extern u8 sTuningIndex;
@@ -74,7 +74,7 @@ s32 func_80312FE0(u8 *arg0, void *arg1, M2C_UNK32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x24) = 5;
         sp84 = 0x3A;
         var_t4 = 0x16;
-        sp78 = func_80312494((s32) arg0);
+        sp78 = getTuningLimit((s32) arg0);
         sp80 = 0x35;
         sp7C = 0xB;
         sp74 = var_t4;
@@ -83,7 +83,7 @@ s32 func_80312FE0(u8 *arg0, void *arg1, M2C_UNK32 arg2) {
     case 4:
         M2C_FIELD(arg0, s32 *, 0x24) = 0xC;
         sp84 = 0x47;
-        sp78 = func_80312494((s32) arg0);
+        sp78 = getTuningLimit((s32) arg0);
         sp74 = 0x16;
         break;
     case 6:
@@ -105,17 +105,17 @@ s32 func_80312FE0(u8 *arg0, void *arg1, M2C_UNK32 arg2) {
     loadLevelDs(sp84);
     loadLevelDs(sp80);
     loadLevelDs(0x40);
-    func_8030A92C();
+    loadCraftSideLevels();
     loadLevelDs(0x15);
     loadLevelDs(0x13);
     loadLevelDs(0x11);
     loadLevelDs(0x23);
     loadLevelDs(0x3F);
-    func_80205AA0(0, 3);
-    func_80205EBC(0, M2C_FIELD(arg0, s32 *, 0x24));
+    setChanRecordState(0, 3);
+    setChanTerraId(0, M2C_FIELD(arg0, s32 *, 0x24));
     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), s32 *, 0x7168) = sp7C;
     if (sp7C >= 0) {
-        func_80205E0C(0, sp7C);
+        setChanEnvId(0, sp7C);
     }
     func_802AFFF8(M2C_FIELD(arg0, M2C_UNK **, 0x14), sp78);
     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), s8 *, 0x716C) = 1;

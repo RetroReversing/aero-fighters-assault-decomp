@@ -16,63 +16,63 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-void copy_matrix(void *, void *); /* matched callee */
-void func_8021BA1C();
+void mtxCopy(void *, void *); /* matched callee */
+void clearEntityFlags();
 void math_mtx4Mult();
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void setObjScale(void *, f32); /* matched callee */
-s32 func_802AA268(u8 *, s32, s32, f32); /* matched callee */
+s32 spawnEffectObj(u8 *, s32, s32, f32); /* matched callee */
 s32 func_802AECE0();
-s32 func_802AED18();
+s32 getActiveVehicle();
 void func_802AFEC8();
-void func_802AFEF0(u8 *, s32, f32, f32, f32); /* matched callee */
+void setVehicleMoveTarget(u8 *, s32, f32, f32, f32); /* matched callee */
 s32 classifyAbsDistanceBand(s32, f32); /* matched callee */
-void func_802BCE4C();
+void setEmitterActive();
 f32 func_802D2574();
 s32 func_802AB0D4();
-s32 func_802AB150();
-s32 func_802AB584();
+s32 spawnUniqueWeapon();
+s32 triggerVehicleRumble();
 u8 *getAuxSlot();
 u8 *getObjectSlot();
 f32 getStageMaxValue(u8 *, s32, f32);            /* extern */
 s32 lockOnTarget(u8 *, s32 *, s32 *, s32, f32, s32, s32); /* extern */
 s32 func_802B01E0(u8 *, f32);                       /* extern */
 s32 classifyOffsetBand(u8 *, f32, s32 *, s32 *);     /* extern */
-s32 func_802C5364(u8 *, f32, s32, s32 *, f32); /* extern */
+s32 updateObjectBursts(u8 *, f32, s32, s32 *, f32); /* extern */
 s32 mtxRotateAxis(s32 *, f32, s32);     /* extern */
-f32 func_802D25E0();
+f32 getSubObjectF32();
 s32 func_802D2968();
 s32 jitterObjAngles(u8 *, f32);                   /* extern */
-s32 func_802DAB10();
-s32 func_802DABD0();
+s32 setVehicleEngineSound();
+s32 setVehicleSecondEngineSound();
 s32 func_802DFB18();
 s32 updateVehicleAimPoint();
 s32 func_802E7914();
-s32 func_802E7DF8();
-s32 func_802E7E30();
-s32 func_802E7E68();
-s32 func_802E8628();
-s32 func_802FD264();
+s32 tryQueueSpeakerSentence();
+s32 checkAndQueueSentence();
+s32 tryQueueSpeakerSecondSentence();
+s32 setActorAnimState();
+s32 updateShadowObj();
 s32 startSoundEmitter();
-s32 func_80302394();
+s32 stopEmitterSlot();
 s32 updateEmitterMtx();
-s32 func_803026EC();
+s32 setVehicleSlotFlag();
 s32 queueAnimClip(u8 *, s32, f32, s32);     /* extern */
 s32 playMusicTrack();
-s32 func_80305E10();
-s32 func_80309D2C();
+s32 sumVarArgs();
+s32 isSlotStateFour();
 s32 func_8030A56C();
 s32 func_8030C9EC();
 s32 setObjSoundActive();
-f32 func_803173C4();
+f32 calcTargetAspect();
 s32 getVehicleActive();
-f32 func_80318100();
+f32 getTargetElevation();
 f32 updateTargetLink();
-f32 func_803181E8();
-f32 func_80318490();
+f32 updateTargetLinkAlt();
+f32 getApproxActorDistance();
 s32 getVehicleState();
 s32 func_803187BC(u8 *, f32, s32);                  /* extern */
-f32 func_80319220();
+f32 computeHeadingDeltaToTarget();
 s32 math_mtx4Identity();
 extern char D_80327C38[];
 extern u8 sGameMode;
@@ -100,7 +100,7 @@ extern f32 D_80343F58[];
 extern f32 D_80343F5C;
 extern f32 D_80343F60[];
 extern f32 D_80343F64[];
-extern u8 D_80348B9A;
+extern u8 gCoinPresetIndex;
 extern u8 sTuningIndex;
 
 typedef struct {
@@ -448,10 +448,10 @@ s32 __repair_phase_temp_s0;
     sp3DC = func_803187BC(arg0, arg1, arg2);
     temp_a3_2 = (((Rec_func_802E557C_arg0 *) arg0)->m1A0);
     M2C_FIELD(temp_a3_2, s32 (**)(u8 *, s32 *), 0x64)(&arg0[(((Rec_func_802E557C_temp_a3_2 *) temp_a3_2)->m60)], &sp39C);
-    func_802DABD0(arg0, ((((Rec_func_802E557C_arg0 *) arg0)->m60) == 1) & 0xFF);
-    func_802DAB10(arg0, ((((Rec_func_802E557C_arg0 *) arg0)->m60) == 3) & 0xFF);
+    setVehicleSecondEngineSound(arg0, ((((Rec_func_802E557C_arg0 *) arg0)->m60) == 1) & 0xFF);
+    setVehicleEngineSound(arg0, ((((Rec_func_802E557C_arg0 *) arg0)->m60) == 3) & 0xFF);
     temp_v0 = (((Rec_func_802E557C_arg0 *) arg0)->mC);
-    (((Rec_func_802E557C_arg0 *) arg0)->m8C) = func_802D25E0((((Rec_func_802E557C_arg0 *) arg0)->mC));
+    (((Rec_func_802E557C_arg0 *) arg0)->m8C) = getSubObjectF32((((Rec_func_802E557C_arg0 *) arg0)->mC));
     temp_a3_3 = (((Rec_func_802E557C_temp_v0 *) temp_v0)->mD8);
     temp_fv1 = (((Rec_func_802E557C_arg0 *) arg0)->m8C);
     (((Rec_func_802E557C_arg0 *) arg0)->m90) = M2C_FIELD(temp_a3_3, f32 (**)(void *), 0x5C)((((Rec_func_802E557C_temp_a3_3 *) temp_a3_3)->m58) + temp_v0);
@@ -479,16 +479,16 @@ s32 __repair_phase_temp_s0;
     mtxRotateAxis(&sp2DC, temp_fs0, 0x7A);
     mtxRotateAxis(&sp2DC, (((Rec_func_802E557C_arg0 *) arg0)->m5E0) + (((Rec_func_802E557C_arg0 *) arg0)->m658), 0x78);
     mtxRotateAxis(&sp2DC, ((((Rec_func_802E557C_arg0 *) arg0)->m5E4) - temp_fs0) - temp_fs1, 0x79);
-    func_802C5364(arg0 + 0xEDC, arg1, arg2, &sp2DC, sp2D8);
-    func_802C5364(arg0 + 0x1070, arg1, arg2, &sp2DC, sp2D8);
-    func_802C5364(arg0 + 0x1204, arg1, arg2, &sp2DC, sp2D8);
-    func_802C5364(arg0 + 0x1398, arg1, arg2, &sp2DC, sp2D8);
+    updateObjectBursts(arg0 + 0xEDC, arg1, arg2, &sp2DC, sp2D8);
+    updateObjectBursts(arg0 + 0x1070, arg1, arg2, &sp2DC, sp2D8);
+    updateObjectBursts(arg0 + 0x1204, arg1, arg2, &sp2DC, sp2D8);
+    updateObjectBursts(arg0 + 0x1398, arg1, arg2, &sp2DC, sp2D8);
     temp_a2 = gVehicleManager;
     sp4C[1] = (s32) temp_s1;
     sp218 = (((Rec_func_802E557C_temp_a2 *) temp_a2)->m7168);
     if (temp_s1 == 7)
     {
-        temp_v0_2 = func_802AED18(temp_a2);
+        temp_v0_2 = getActiveVehicle(temp_a2);
         temp_a3_8 = (((Rec_func_802E557C_temp_v0_2 *) temp_v0_2)->m6C);
         M2C_FIELD(temp_a3_8, s32 (**)(void *, s32 *), 0xA4)((((Rec_func_802E557C_temp_a3_8 *) temp_a3_8)->mA0) + temp_v0_2, &sp39C);
         if ((sp3D0 < D_80343F10) || ((sp3D0 < D_80343F14) && (sp3D4 > 250.0f)))
@@ -497,10 +497,10 @@ s32 __repair_phase_temp_s0;
             (((Rec_func_802E557C_arg0 *) arg0)->m24) = 1U;
             temp_a3_9 = (((Rec_func_802E557C_temp_v0_3 *) temp_v0_3)->mD8);
             M2C_FIELD(temp_a3_9, s32 (**)(void *, s32), 0xC4)((((Rec_func_802E557C_temp_a3_9 *) temp_a3_9)->mC0) + temp_v0_3, 0x3F800000);
-            func_802AB584(gVehicleManager, arg0, 0x3DCCCCCD);
+            triggerVehicleRumble(gVehicleManager, arg0, 0x3DCCCCCD);
             if ((((Rec_func_802E557C_arg0 *) arg0)->m50) == 0.0f)
             {
-                func_802AB150(gVehicleManager, arg0);
+                spawnUniqueWeapon(gVehicleManager, arg0);
             }
         }
     }
@@ -510,11 +510,11 @@ s32 __repair_phase_temp_s0;
         if ((((Rec_func_802E557C_arg0 *) arg0)->m4C) <= 1.0f)
         {
             s16 var_s1;
-            func_802E7DF8(arg0);
+            tryQueueSpeakerSentence(arg0);
             var_s1 = 0;
             if (((((Rec_func_802E557C_arg0 *) arg0)->m14) == 2) && (sp3DC == 0))
             {
-                func_802E8628(arg0, 1);
+                setActorAnimState(arg0, 1);
                 temp_s0 = 0;
                 do
                 {
@@ -547,19 +547,19 @@ s32 __repair_phase_temp_s0;
             s32 temp_v0_4;
             if (getObjectSlot(gVehicleManager, 1) == arg0)
             {
-                func_802E7E30(arg0);
+                checkAndQueueSentence(arg0);
             }
             else if ((((Rec_func_802E557C_arg0 *) arg0)->m968) != 0)
             {
                 s32 temp_v0_4;
-                temp_s0 = func_802B01E0(gVehicleManager, func_80319220(getObjectSlot(gVehicleManager, 1), arg0));
+                temp_s0 = func_802B01E0(gVehicleManager, computeHeadingDeltaToTarget(getObjectSlot(gVehicleManager, 1), arg0));
                 if (getVehicleState(arg0) != 2)
                 {
-                    func_802E7E30(arg0);
+                    checkAndQueueSentence(arg0);
                 }
                 if (temp_s1_2 != 0)
                 {
-                    func_802E7E68(arg0);
+                    tryQueueSpeakerSecondSentence(arg0);
                 }
                 temp_fs0 = D_80343F24;
                 queueAnimClip(gVehicleManager + 0x8F4, 0x3B, temp_fs0, 0x3F800000);
@@ -579,16 +579,16 @@ s32 __repair_phase_temp_s0;
                     queueAnimClip(gVehicleManager + 0x8F4, temp_s0, temp_fs0, 0x3F800000);
                     queueAnimClip(gVehicleManager + 0x8F4, 0x96, temp_fs0, 0x3F800000);
                 }
-                if (D_80343F28 < func_80318490(getObjectSlot(gVehicleManager, 1), arg0))
+                if (D_80343F28 < getApproxActorDistance(getObjectSlot(gVehicleManager, 1), arg0))
                 {
-                    temp_v0_4 = classifyAbsDistanceBand((s32) gVehicleManager, func_80318490(getObjectSlot(gVehicleManager, 1), arg0));
+                    temp_v0_4 = classifyAbsDistanceBand((s32) gVehicleManager, getApproxActorDistance(getObjectSlot(gVehicleManager, 1), arg0));
                     if (temp_v0_4 != 0xFF)
                     {
                         queueAnimClip(gVehicleManager + 0x8F4, 0x97, temp_fs0, 0x3F800000);
                         queueAnimClip(gVehicleManager + 0x8F4, temp_v0_4, temp_fs0, 0x3F800000);
                     }
                 }
-                classifyOffsetBand(gVehicleManager, func_80318100(getObjectSlot(gVehicleManager, 1), arg0), &sp2CC, &sp2C8);
+                classifyOffsetBand(gVehicleManager, getTargetElevation(getObjectSlot(gVehicleManager, 1), arg0), &sp2CC, &sp2C8);
                 if (sp2CC != 0x3B)
                 {
                     queueAnimClip(gVehicleManager + 0x8F4, 0x98, temp_fs0, 0x3F800000);
@@ -602,7 +602,7 @@ s32 __repair_phase_temp_s0;
                 }
                 if (getVehicleState(arg0) == 2)
                 {
-                    func_802E7E30(arg0);
+                    checkAndQueueSentence(arg0);
                 }
             }
             (((Rec_func_802E557C_arg0 *) arg0)->m959) = 1U;
@@ -626,8 +626,8 @@ s32 __repair_phase_temp_s0;
       s32 sp1C0[16];
                     temp_s0_2 = getAuxSlot(gVehicleManager, 1);
                     temp_s1_3 = getAuxSlot(gVehicleManager, 2);
-                    func_802BCE4C(temp_s0_2, 0);
-                    func_802BCE4C(temp_s1_3, 0);
+                    setEmitterActive(temp_s0_2, 0);
+                    setEmitterActive(temp_s1_3, 0);
                     (((Rec_func_802E557C_arg0 *) arg0)->m940) = 1U;
                     hoist_D_80327C38 = D_80327C38;
                     M2C_FIELD(&sp1C0[0], s32 *, 0) = (((Rec_func_802E557C_hoist_D_80327C38 *) hoist_D_80327C38)->m0);
@@ -644,13 +644,13 @@ s32 __repair_phase_temp_s0;
                     temp_v0_5 = getObjectSlot(gVehicleManager, 1);
                     temp_a3_10 = (((Rec_func_802E557C_temp_v0_5 *) temp_v0_5)->m1A0);
                     M2C_FIELD(temp_a3_10, s32 (**)(void *, s32 *), 0x64)((((Rec_func_802E557C_temp_a3_10 *) temp_a3_10)->m60) + temp_v0_5, &sp140);
-                    copy_matrix(&sp180, &sp140);
+                    mtxCopy(&sp180, &sp140);
                     sp1E4 = sp1B8;
                     math_mtx4Identity(&sp180);
                     sp1B8 = sp1E4;
                     mtxRotateAxis(&sp180, (((Rec_func_802E557C_arg0 *) arg0)->m7D4), 0x7A);
                     mtxTranslateBy(&sp180, 0.0f, 50.0f, 0.0f);
-                    func_802AFEF0(gVehicleManager, getObjectSlot(gVehicleManager, 1), sp1B0, sp1B4, sp1B8);
+                    setVehicleMoveTarget(gVehicleManager, getObjectSlot(gVehicleManager, 1), sp1B0, sp1B4, sp1B8);
                     (((Rec_func_802E557C_arg0 *) arg0)->m7D4) += D_80343F2C;
                 }
                 if (getObjectSlot(gVehicleManager, 2) != arg0)
@@ -658,13 +658,13 @@ s32 __repair_phase_temp_s0;
                     temp_v0_6 = getObjectSlot(gVehicleManager, 2);
                     temp_a3_11 = (((Rec_func_802E557C_temp_v0_6 *) temp_v0_6)->m1A0);
                     M2C_FIELD(temp_a3_11, s32 (**)(void *, s32 *), 0x64)((((Rec_func_802E557C_temp_a3_11 *) temp_a3_11)->m60) + temp_v0_6, &spBC);
-                    copy_matrix(&spFC, &spBC);
+                    mtxCopy(&spFC, &spBC);
                     sp1E4 = sp134;
                     math_mtx4Identity(&spFC);
                     sp134 = sp1E4;
                     mtxRotateAxis(&spFC, (((Rec_func_802E557C_arg0 *) arg0)->m7D4), 0x7A);
                     mtxTranslateBy(&spFC, 0.0f, 50.0f, 0.0f);
-                    func_802AFEF0(gVehicleManager, getObjectSlot(gVehicleManager, 2), sp12C, sp130, sp134);
+                    setVehicleMoveTarget(gVehicleManager, getObjectSlot(gVehicleManager, 2), sp12C, sp130, sp134);
                     (((Rec_func_802E557C_arg0 *) arg0)->m7D4) += D_80343F30;
                 }
             }
@@ -675,7 +675,7 @@ s32 __repair_phase_temp_s0;
         temp_s0 = lockOnTarget(gVehicleManager, &sp230, &sp31C, 0, 2.0f, (((Rec_func_802E557C_arg0 *) arg0)->m14), 1);
         temp_v0_7 = lockOnTarget(gVehicleManager, &sp39C, sp58, 0, 2.0f, (((Rec_func_802E557C_arg0 *) arg0)->m14), 1);
         temp_t3 = sp228 != 0;
-        if (((temp_t3 != 0) || (temp_s0 != 0) || (temp_v0_7 != 0)) && ((sp4C[2] = temp_t3, (func_80309D2C() == 0)) || ((sp228 != 5) && (temp_s0 != 5) && (temp_v0_7 != 5))) && ((sp4C[1] == 3) || ((temp_t3 != 0) && (sp228 != 2)) || ((temp_s0 != 0) && (temp_s0 != 2)) || ((temp_v0_7 != 0) && (temp_v0_7 != 2))))
+        if (((temp_t3 != 0) || (temp_s0 != 0) || (temp_v0_7 != 0)) && ((sp4C[2] = temp_t3, (isSlotStateFour() == 0)) || ((sp228 != 5) && (temp_s0 != 5) && (temp_v0_7 != 5))) && ((sp4C[1] == 3) || ((temp_t3 != 0) && (sp228 != 2)) || ((temp_s0 != 0) && (temp_s0 != 2)) || ((temp_v0_7 != 0) && (temp_v0_7 != 2))))
         {
             (((Rec_func_802E557C_arg0 *) arg0)->m24) = 1U;
             if ((temp_v0_7 != 0) && (temp_v0_7 != 2))
@@ -711,13 +711,13 @@ s32 __repair_phase_temp_s0;
                 temp_a0_2 = M2C_FIELD(&temp_a2_2[temp_s0], u8 **, 0x6F94);
                 if ((temp_a0_2 != NULL) && (getVehicleActive(temp_a0_2) != 0))
                 {
-                    temp_fs1_2 = func_80318490(arg0, M2C_FIELD(&gVehicleManager[temp_s0], u8 **, 0x6F94));
+                    temp_fs1_2 = getApproxActorDistance(arg0, M2C_FIELD(&gVehicleManager[temp_s0], u8 **, 0x6F94));
                     temp_fs0 = updateTargetLink(M2C_FIELD(&gVehicleManager[temp_s0], u8 **, 0x6F94));
-                    temp_fv0_2 = func_803181E8(M2C_FIELD(&gVehicleManager[temp_s0], u8 **, 0x6F94));
-                    if ((temp_fs1_2 < (temp_fs0 * temp_fv0_2 * temp_fv0_2 * D_80343F34[0])) && (func_803173C4(arg0, M2C_FIELD(&gVehicleManager[temp_s0], u8 **, 0x6F94)) < D_80343F38))
+                    temp_fv0_2 = updateTargetLinkAlt(M2C_FIELD(&gVehicleManager[temp_s0], u8 **, 0x6F94));
+                    if ((temp_fs1_2 < (temp_fs0 * temp_fv0_2 * temp_fv0_2 * D_80343F34[0])) && (calcTargetAspect(arg0, M2C_FIELD(&gVehicleManager[temp_s0], u8 **, 0x6F94)) < D_80343F38))
                     {
                         jitterObjAngles(arg0 + 0x1A4, (temp_fs0 * D_80343F3C[0]) / temp_fs1_2);
-                        func_802AB584(gVehicleManager, arg0, 0x3DCCCCCD);
+                        triggerVehicleRumble(gVehicleManager, arg0, 0x3DCCCCCD);
                     }
                 }
                 var_s1_2 += 1;
@@ -733,13 +733,13 @@ s32 __repair_phase_temp_s0;
                 temp_a0_3 = M2C_FIELD(&temp_a2_2[__repair_phase_temp_s0], u8 **, 0x6EEC);
                 if ((temp_a0_3 != NULL) && (getVehicleActive(temp_a0_3) != 0))
                 {
-                    temp_fs1_3 = func_80318490(arg0, M2C_FIELD(&gVehicleManager[__repair_phase_temp_s0], u8 **, 0x6EEC));
+                    temp_fs1_3 = getApproxActorDistance(arg0, M2C_FIELD(&gVehicleManager[__repair_phase_temp_s0], u8 **, 0x6EEC));
                     temp_fs0 = updateTargetLink(M2C_FIELD(&gVehicleManager[__repair_phase_temp_s0], u8 **, 0x6EEC));
-                    temp_fv0_3 = func_803181E8(M2C_FIELD(&gVehicleManager[__repair_phase_temp_s0], u8 **, 0x6EEC));
-                    if ((temp_fs1_3 < (temp_fs0 * temp_fv0_3 * temp_fv0_3 * D_80343F40[0])) && (func_803173C4(arg0, M2C_FIELD(&gVehicleManager[__repair_phase_temp_s0], u8 **, 0x6EEC)) < D_80343F44))
+                    temp_fv0_3 = updateTargetLinkAlt(M2C_FIELD(&gVehicleManager[__repair_phase_temp_s0], u8 **, 0x6EEC));
+                    if ((temp_fs1_3 < (temp_fs0 * temp_fv0_3 * temp_fv0_3 * D_80343F40[0])) && (calcTargetAspect(arg0, M2C_FIELD(&gVehicleManager[__repair_phase_temp_s0], u8 **, 0x6EEC)) < D_80343F44))
                     {
                         jitterObjAngles(arg0 + 0x1A4, (temp_fs0 * D_80343F48[0]) / temp_fs1_3);
-                        func_802AB584(gVehicleManager, arg0, 0x3DCCCCCD);
+                        triggerVehicleRumble(gVehicleManager, arg0, 0x3DCCCCCD);
                     }
                 }
                 var_s1_2 += 1;
@@ -752,25 +752,25 @@ s32 __repair_phase_temp_s0;
             temp_a0_5 = temp_a2_2 + 0x4E3C;
             if ((temp_a0_5 != NULL) && (getVehicleActive(temp_a0_5) != 0))
             {
-                temp_fs1_4 = func_80318490(arg0, gVehicleManager + 0x4E3C);
+                temp_fs1_4 = getApproxActorDistance(arg0, gVehicleManager + 0x4E3C);
                 temp_fs0 = updateTargetLink(gVehicleManager + 0x4E3C);
-                temp_fv0_4 = func_803181E8(gVehicleManager + 0x4E3C);
-                if ((temp_fs1_4 < (temp_fs0 * temp_fv0_4 * temp_fv0_4 * D_80343F4C[0])) && (func_803173C4(arg0, gVehicleManager + 0x4E3C) < D_80343F50))
+                temp_fv0_4 = updateTargetLinkAlt(gVehicleManager + 0x4E3C);
+                if ((temp_fs1_4 < (temp_fs0 * temp_fv0_4 * temp_fv0_4 * D_80343F4C[0])) && (calcTargetAspect(arg0, gVehicleManager + 0x4E3C) < D_80343F50))
                 {
                     jitterObjAngles(arg0 + 0x1A4, (temp_fs0 * D_80343F54[0]) / temp_fs1_4);
-                    func_802AB584(gVehicleManager, arg0, 0x3DCCCCCD);
+                    triggerVehicleRumble(gVehicleManager, arg0, 0x3DCCCCCD);
                 }
             }
         }
         else if ((arg0 == (temp_a2_2 + 0x4E3C)) && (temp_a0_4 != NULL) && (getVehicleActive(temp_a0_4) != 0))
         {
-            temp_fs1_5 = func_80318490(arg0, gVehicleManager + 0x365C);
+            temp_fs1_5 = getApproxActorDistance(arg0, gVehicleManager + 0x365C);
             temp_fs0 = updateTargetLink(gVehicleManager + 0x365C);
-            temp_fv0_5 = func_803181E8(gVehicleManager + 0x365C);
-            if ((temp_fs1_5 < (temp_fs0 * temp_fv0_5 * temp_fv0_5 * D_80343F58[0])) && (func_803173C4(arg0, gVehicleManager + 0x365C) < D_80343F5C))
+            temp_fv0_5 = updateTargetLinkAlt(gVehicleManager + 0x365C);
+            if ((temp_fs1_5 < (temp_fs0 * temp_fv0_5 * temp_fv0_5 * D_80343F58[0])) && (calcTargetAspect(arg0, gVehicleManager + 0x365C) < D_80343F5C))
             {
                 jitterObjAngles(arg0 + 0x1A4, (temp_fs0 * D_80343F60[0]) / temp_fs1_5);
-                func_802AB584(gVehicleManager, arg0, 0x3DCCCCCD);
+                triggerVehicleRumble(gVehicleManager, arg0, 0x3DCCCCCD);
             }
         }
     }
@@ -778,7 +778,7 @@ s32 __repair_phase_temp_s0;
     {
         s32 temp_v0_9;
         temp_v0_9 = lockOnTarget(gVehicleManager, sp58, &sp39C, 0, 2.0f, (((Rec_func_802E557C_arg0 *) arg0)->m14), 1);
-        if ((temp_v0_9 != 0) && ((func_80309D2C() == 0) || (temp_v0_9 != 5)) && ((sp4C[1] == 3) || ((temp_v0_9 != 0) && (temp_v0_9 != 2))))
+        if ((temp_v0_9 != 0) && ((isSlotStateFour() == 0) || (temp_v0_9 != 5)) && ((sp4C[1] == 3) || ((temp_v0_9 != 0) && (temp_v0_9 != 2))))
         {
             temp_v0_10 = (((Rec_func_802E557C_arg0 *) arg0)->mC);
             (((Rec_func_802E557C_arg0 *) arg0)->m24) = 1U;
@@ -799,10 +799,10 @@ s32 __repair_phase_temp_s0;
     } } while (0);
     if ((((Rec_func_802E557C_arg0 *) arg0)->m24) != 0)
     {
-        func_80302394(gVehicleManager + 0x8F4, arg0 + 0x788);
+        stopEmitterSlot(gVehicleManager + 0x8F4, arg0 + 0x788);
         if ((func_802D2574((((Rec_func_802E557C_arg0 *) arg0)->mC)) == 0.0f) && ((((Rec_func_802E557C_arg0 *) arg0)->m77D) != 0))
         {
-            func_8021BA1C((((Rec_func_802E557C_arg0 *) arg0)->m4), 3);
+            clearEntityFlags((((Rec_func_802E557C_arg0 *) arg0)->m4), 3);
             temp_a3_14 = (((Rec_func_802E557C_arg0 *) arg0)->m368);
             (((Rec_func_802E557C_arg0 *) arg0)->m77D) = 0U;
             M2C_FIELD(temp_a3_14, s32 (**)(u8 *, s32), 0x54)(&arg0[(((Rec_func_802E557C_temp_a3_14 *) temp_a3_14)->m50)] + 0x2B8, 0);
@@ -827,7 +827,7 @@ s32 __repair_phase_temp_s0;
                 M2C_FIELD(temp_a2_4, s32 (**)(void *), 0x7C)((((Rec_func_802E557C_temp_a2_4 *) temp_a2_4)->m78) + temp_a3_17 + 0x50);
                 setObjSoundActive((((Rec_func_802E557C_arg0 *) arg0)->m774), 0);
                 temp_s0_4 = arg0 + 0x780;
-                startSoundEmitter(gVehicleManager + 0x8F4, temp_s0_4, 0x23, func_80305E10(0x1388, 0), 0x38);
+                startSoundEmitter(gVehicleManager + 0x8F4, temp_s0_4, 0x23, sumVarArgs(0x1388, 0), 0x38);
                 updateEmitterMtx(gVehicleManager + 0x8F4, temp_s0_4, &sp39C);
                 (((Rec_func_802E557C_arg0 *) arg0)->m790) = 1U;
             }
@@ -851,7 +851,7 @@ s32 __repair_phase_temp_s0;
                 sp90 = sp3D0;
                 sp8C = sp3CC;
                 sp94 = sp3D4;
-                temp_v0_12 = func_802AA268(gVehicleManager, (s32) &sp5C, 2, 0.1f);
+                temp_v0_12 = spawnEffectObj(gVehicleManager, (s32) &sp5C, 2, 0.1f);
                 if (temp_v0_12 != 0)
                 {
                     setObjScale((void *) temp_v0_12, (((Rec_func_802E557C_arg0 *) arg0)->mA8) * 0.5f);
@@ -859,11 +859,11 @@ s32 __repair_phase_temp_s0;
             }
             if ((sp4C[0] == 0) || ((((Rec_func_802E557C_arg0 *) arg0)->m5F0) < arg1))
             {
-                if (D_80348B9A == 2)
+                if (gCoinPresetIndex == 2)
                 {
                     (((Rec_func_802E557C_arg0 *) arg0)->m4C) -= ((((Rec_func_802E557C_arg0 *) arg0)->m48) * D_80343F64[0]);
                 }
-                else if (D_80348B9A == 3)
+                else if (gCoinPresetIndex == 3)
                 {
                     (((Rec_func_802E557C_arg0 *) arg0)->m4C) -= ((((Rec_func_802E557C_arg0 *) arg0)->m48) * 0.25f);
                 }
@@ -881,11 +881,11 @@ s32 __repair_phase_temp_s0;
         }
         else if (sp4C[0] == 0)
         {
-            if (D_80348B9A == 2)
+            if (gCoinPresetIndex == 2)
             {
                 (((Rec_func_802E557C_arg0 *) arg0)->m4C) -= ((((Rec_func_802E557C_arg0 *) arg0)->m48) * 0.25f);
             }
-            else if (D_80348B9A == 3)
+            else if (gCoinPresetIndex == 3)
             {
                 (((Rec_func_802E557C_arg0 *) arg0)->m4C) -= ((((Rec_func_802E557C_arg0 *) arg0)->m48) * 0.5f);
             }
@@ -910,9 +910,9 @@ s32 __repair_phase_temp_s0;
             {
                 s32 var_a2;
                 temp_s0_5 = arg0 + 0x788;
-                if (startSoundEmitter(gVehicleManager + 0x8F4, temp_s0_5, 0x27, func_80305E10(0x1388, 0), 0x38) != 0)
+                if (startSoundEmitter(gVehicleManager + 0x8F4, temp_s0_5, 0x27, sumVarArgs(0x1388, 0), 0x38) != 0)
                 {
-                    func_803026EC(gVehicleManager + 0x8F4, temp_s0_5, 0);
+                    setVehicleSlotFlag(gVehicleManager + 0x8F4, temp_s0_5, 0);
                 }
                 updateEmitterMtx(gVehicleManager + 0x8F4, temp_s0_5, &sp39C);
                 if ((((Rec_func_802E557C_arg0 *) arg0)->mF0) == 5)
@@ -928,16 +928,16 @@ s32 __repair_phase_temp_s0;
             else if (((((Rec_func_802E557C_arg0 *) arg0)->m5F9) != 0) && ((((Rec_func_802E557C_arg0 *) arg0)->m5EC) < arg1))
             {
                 temp_s0_6 = arg0 + 0x788;
-                if (startSoundEmitter(gVehicleManager + 0x8F4, temp_s0_6, 0x27, func_80305E10(0x1388, 0), 0x38) != 0)
+                if (startSoundEmitter(gVehicleManager + 0x8F4, temp_s0_6, 0x27, sumVarArgs(0x1388, 0), 0x38) != 0)
                 {
-                    func_803026EC(gVehicleManager + 0x8F4, temp_s0_6, 0);
+                    setVehicleSlotFlag(gVehicleManager + 0x8F4, temp_s0_6, 0);
                 }
                 updateEmitterMtx(gVehicleManager + 0x8F4, temp_s0_6, &sp39C);
                 (((Rec_func_802E557C_arg0 *) arg0)->m5EC) = (f32) (arg1 + 5.0f);
             }
         }
     }
-    func_802FD264(arg0 + 0x498, arg0);
+    updateShadowObj(arg0 + 0x498, arg0);
     if ((sp4C[0] == 0) && ((((Rec_func_802E557C_arg0 *) arg0)->m14) == 2) && ((((Rec_func_802E557C_arg0 *) arg0)->m1D) == 0))
     {
         func_8030C9EC((((Rec_func_802E557C_arg0 *) arg0)->m1B));

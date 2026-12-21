@@ -1,4 +1,4 @@
-void func_80207B64(void *, f32, void *);
+void clipSegmentToZPlane(void *, f32, void *);
 /* Emits the four items into sink in order along the bounds' lo/hi range, depending on which side of the range their keys fall. */ void emitQuadItemsInRange(void *bounds, void *sink, void *item0, void *item1, void *item2, void *item3)
 {
   s32 aboveLoCount;
@@ -57,20 +57,20 @@ void func_80207B64(void *, f32, void *);
     {
       if (key0 <= hi)
       {
-        func_80207B64(sink, hi, item0);
+        clipSegmentToZPlane(sink, hi, item0);
         key1 = *((f32 *) (((char *) item1) + 8));
       }
       if (key1 <= hi)
       {
-        func_80207B64(sink, hi, item1);
+        clipSegmentToZPlane(sink, hi, item1);
       }
       if ((*((f32 *) (((char *) item2) + 8))) <= hi)
       {
-        func_80207B64(sink, hi, item2);
+        clipSegmentToZPlane(sink, hi, item2);
       }
       if ((*((f32 *) (((char *) item3) + 8))) <= hi)
       {
-        func_80207B64(sink, hi, item3);
+        clipSegmentToZPlane(sink, hi, item3);
       }
     }
   }
@@ -80,20 +80,20 @@ void func_80207B64(void *, f32, void *);
     {
       if (lo <= key0)
       {
-        func_80207B64(sink, lo, item0);
+        clipSegmentToZPlane(sink, lo, item0);
         key1 = *((f32 *) (((char *) item1) + 8));
       }
       if (lo <= key1)
       {
-        func_80207B64(sink, lo, item1);
+        clipSegmentToZPlane(sink, lo, item1);
       }
       if (lo <= (*((f32 *) (((char *) item2) + 8))))
       {
-        func_80207B64(sink, lo, item2);
+        clipSegmentToZPlane(sink, lo, item2);
       }
       if (lo <= (*((f32 *) (((char *) item3) + 8))))
       {
-        func_80207B64(sink, lo, item3);
+        clipSegmentToZPlane(sink, lo, item3);
       }
     }
   }
@@ -103,40 +103,40 @@ void func_80207B64(void *, f32, void *);
     {
       if (lo <= key0)
       {
-        func_80207B64(sink, lo, item0);
+        clipSegmentToZPlane(sink, lo, item0);
         key1 = *((f32 *) (((char *) item1) + 8));
       }
       if (lo <= key1)
       {
-        func_80207B64(sink, lo, item1);
+        clipSegmentToZPlane(sink, lo, item1);
       }
       if (lo <= (*((f32 *) (((char *) item2) + 8))))
       {
-        func_80207B64(sink, lo, item2);
+        clipSegmentToZPlane(sink, lo, item2);
       }
       if (lo <= (*((f32 *) (((char *) item3) + 8))))
       {
-        func_80207B64(sink, lo, item3);
+        clipSegmentToZPlane(sink, lo, item3);
       }
     }
     else if (belowHiCount == 4)
     {
       if (key0 <= hi)
       {
-        func_80207B64(sink, hi, item0);
+        clipSegmentToZPlane(sink, hi, item0);
         key1 = *((f32 *) (((char *) item1) + 8));
       }
       if (key1 <= hi)
       {
-        func_80207B64(sink, hi, item1);
+        clipSegmentToZPlane(sink, hi, item1);
       }
       if ((*((f32 *) (((char *) item2) + 8))) <= hi)
       {
-        func_80207B64(sink, hi, item2);
+        clipSegmentToZPlane(sink, hi, item2);
       }
       if ((*((f32 *) (((char *) item3) + 8))) <= hi)
       {
-        func_80207B64(sink, hi, item3);
+        clipSegmentToZPlane(sink, hi, item3);
       }
     }
   }

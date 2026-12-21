@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 uvDobjAllocId(void); /* matched callee */
+s32 allocEntityId(void); /* matched callee */
 void func_802FA298(s32, f32 *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
@@ -56,7 +56,7 @@ extern f32 D_8033EF78;
     M2C_FIELD(actor, s8 *, 0xC4) = 0;
     M2C_FIELD(actor, s8 *, 0x129) = 0;
     M2C_FIELD(actor, f32 *, 0x188) = 90.0f;
-    dobjId = uvDobjAllocId();
+    dobjId = allocEntityId();
     M2C_FIELD(actor, s32 *, 0xC8) = dobjId;
     uvDobjSetModel(dobjId, 0x55);
     uvDobjSetFlags(M2C_FIELD(actor, s32 *, 0xC8), 0);

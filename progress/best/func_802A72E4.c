@@ -6,32 +6,32 @@ extern u8 sTuningIndex[];
 extern f64 D_80340D48[];
 extern void *gSlotBase[];
 extern u8 D_80325EB0[], D_80325EF0[], D_80325F10[], D_80325F28[];
-extern u8 D_80348B98[], D_80348B99[];
-void func_80205AA0(s32, s32);
+extern u8 gCoinCount[], D_80348B99[];
+void setChanRecordState(s32, s32);
 s32 isButtonJustPressed(s32, s32);
-void func_80223E48(void);
-void func_8022C314(void);
-void func_8022BD80(void);
+void updateControllerChannels(void);
+void stopAllPortRumble(void);
+void resetGameMemory(void);
 void loadLevelDs(s32);
 void func_802333A0(s32);
 void playMenuClickSound(void *);
-void func_802B0AC4(void *);
+void clearObjectLists(void *);
 void setSelectorParams(s32, u8, s32, s32, s32);
 void func_802CFEC0(s32);
 u8 updateSelectorChannel(u8);
-s32 func_802FA208(void *);
+s32 anyScriptTrackActive(void *);
 void initSelectorTable(u8 *, void *);
-void func_80302418(void *, s32, void *);
+void updateAudioListener(void *, s32, void *);
 void updateEmitterSlots(void *);
 void resetSelectorBank(void *);
 void updateMusicVolume(void *, f32);
 void func_8030BFA0(s32);
-void func_8030CDE0(s32);
-s32 func_802AED98(void *);
+void setCraftSelectCodeFromKey(s32);
+s32 getObjModelId(void *);
 void getObjectSlot(void *, s32);
 void setupStageViewport(void *);
 void initMenuState(void *, void *, void *, void *);
-void func_802BCE4C(void *, s32);
+void setEmitterActive(void *, s32);
 void math_mtx4Identity(void *);
 void debugPrintf(void *, void *);
 
@@ -45,7 +45,7 @@ void func_802A72E4(u8 *arg0) {
     void *temp_v0_2;
 
     if ((*(u8 *)(arg0 + 0x3343) == 0) && (*(u8 *)(arg0 + 0x35E0) == 0)) {
-        if ((func_802FA208(arg0 + 0x10) == 0) && (*(s32 *)(arg0 + 0x4E18) != 0xD)) {
+        if ((anyScriptTrackActive(arg0 + 0x10) == 0) && (*(s32 *)(arg0 + 0x4E18) != 0xD)) {
             if ((isButtonJustPressed(0, 0x1000) != 0) || ((isButtonJustPressed(0, 0x8000) != 0) && (*(u8 *)(arg0 + 0x4E38) != 0))) {
                 *(u8 *)(arg0 + 0x8DE) = 0;
                 *(u8 *)(arg0 + 0x4E38) = (*(u8 *)(arg0 + 0x4E38) != 0) == 0;
@@ -67,7 +67,7 @@ void func_802A72E4(u8 *arg0) {
             setSelectorParams(2, *(u8 *)(arg0 + 0x8DE), 1, 0, 1);
             func_802333A0(0);
             playMenuClickSound(arg0);
-            func_8022C314();
+            stopAllPortRumble();
         }
         if ((*(u8 *)(arg0 + 0x4E38) == 0) && (D_80325E74[0] != 0)) {
       W8 sp3C;
@@ -77,13 +77,13 @@ void func_802A72E4(u8 *arg0) {
             temp_v0 = *(u8 *)(arg0 + 0x8DD);
             if (temp_v0 == 1) {
                 if (sGameMode[0] == 0xC) {
-                    func_80205AA0(0, 0);
-                    func_80205AA0(1, 0);
-                    func_802BCE4C(arg0 + 0x6368, 0);
+                    setChanRecordState(0, 0);
+                    setChanRecordState(1, 0);
+                    setEmitterActive(arg0 + 0x6368, 0);
                 }
                 math_mtx4Identity(sp80);
                 updateEmitterSlots(arg0 + 0x8F4);
-                func_80302418(arg0 + 0x8F4, 0, sp80);
+                updateAudioListener(arg0 + 0x8F4, 0, sp80);
                 temp_v1 = *(void **)(arg0 + 0x65FC);
                 { void *__fence_temp_v1; do { __fence_temp_v1 = temp_v1; } while (0); temp_v0_2 = *(void **)((s8 *)__fence_temp_v1 + 0x6C); }
                 ((void (*)(void *))(*(s32 *)((s8 *)temp_v0_2 + 0x54)))((s8 *)temp_v1 + *(s16 *)((s8 *)temp_v0_2 + 0x50));
@@ -92,33 +92,33 @@ void func_802A72E4(u8 *arg0) {
                     {  temp_v0_2 = *(void **)((s8 *)temp_v1_2 + 0x6C);
                     ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_v0_2 + 0xC)))((s8 *)temp_v1_2 + *(s16 *)((s8 *)temp_v0_2 + 8), 3); }
                 }
-                func_8022C314();
+                stopAllPortRumble();
                 *(void **)(arg0 + 0x65FC) = NULL;
-                func_802B0AC4(arg0);
+                clearObjectLists(arg0);
                 if (*(u8 *)((s8 *)gSlotBase[0] + 0x8F0) != 0) {
                     debugPrintf(D_80325EB0, D_80325EF0);
                 }
                 debugPrintf(D_80325F10, D_80325F28);
-                func_8022BD80();
+                resetGameMemory();
                 loadLevelDs(0x14);
                 getObjectSlot(gSlotBase[0], 1);
                 if ((sGameMode[0] != 0xC) && (sGameMode[0] != 0xE) && (sGameMode[0] != 0xD)) {
-                    D_80348B99[0] = D_80348B98[0];
-                    func_8030CDE0(func_802AED98(arg0));
+                    D_80348B99[0] = gCoinCount[0];
+                    setCraftSelectCodeFromKey(getObjModelId(arg0));
                 }
                 func_8030BFA0(0);
                 *(s32 *)(arg0 + 0x32A4) = 2;
                 setupStageViewport(arg0);
                 initMenuState(arg0 + 0x32BC, arg0, arg0 + 0x3350, arg0 + 0x340C);
                 *(u8 *)(arg0 + 0x3343) = 1;
-                func_80223E48();
+                updateControllerChannels();
             }
             func_802CFEC0(0);
             playMenuClickSound(arg0);
             func_802333A0(1);
         }
         if (*(u8 *)(arg0 + 0x4E38) != 0) {
-            func_80223E48();
+            updateControllerChannels();
             *(u8 *)(arg0 + 0x8DD) = updateSelectorChannel(*(u8 *)(arg0 + 0x8DE));
         }
     }

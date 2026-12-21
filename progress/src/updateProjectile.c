@@ -1,10 +1,10 @@
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_80234B48(f32);
-void * func_802AA800(s32, s32, f32, s32, f32, f32, s32);
+void * spawnBlastEffect(s32, s32, f32, s32, f32, f32, s32);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void updateEmitterMtx(s32, void *, s32);
-s32 func_80309D2C(void);
+s32 isSlotStateFour(void);
 void getEntityPartMatrix(s32, s32, void *);
 f32 func_802AEE88(s32, s32, s32);
 s32 lockOnTarget(s32, void *, void *, s32, f32, s32, s32);
@@ -37,7 +37,7 @@ extern f32 D_80344088;
 
     prevMtx = proj + 0xC8;
     alive = 1;
-    copy_matrix(prevMtx, (proj + 0x88));
+    mtxCopy(prevMtx, (proj + 0x88));
     if ((*(s32 *)(proj + 0x4C) == 4) || (*(s32 *)(proj + 0x4C) == 3)) {
         mtxGetPosAndAngles((proj + 0x88), &sp68, &sp68, &sp68, &sp64, &sp60, &sp5C);
         *(f32 *)(proj + 0x10C) = *(f32 *)(proj + 0x10C) + (4.0f * dt);
@@ -62,11 +62,11 @@ extern f32 D_80344088;
     if (hitType != 0) {
         var_a0 = hitType == 5;
         if (var_a0 != 0) {
-            var_a0 = func_80309D2C() != 0;
+            var_a0 = isSlotStateFour() != 0;
         }
         if (var_a0 == 0) {
             if (*(s32 *)(proj + 0x60) == 0x18) {
-                func_802AA800(sGameState, (s32)prevMtx, 0.0f, 0x40400000, 2000.0f, 1.0f, *(s32 *)(proj + 0x4C));
+                spawnBlastEffect(sGameState, (s32)prevMtx, 0.0f, 0x40400000, 2000.0f, 1.0f, *(s32 *)(proj + 0x4C));
             } else {
                 func_802E8AB0(proj, 0);
             }
@@ -76,11 +76,11 @@ extern f32 D_80344088;
         }
     }
     gameMode = (s32)sGameMode;
-    if ((func_80309D2C() == 0) && (gameMode != 7) && ((limit = *(f32 *)(proj + 0xC0) - func_802AEE88(sGameState, *(s32 *)(proj + 0xB8), *(s32 *)(proj + 0xBC))) <= 0.0f)) {
+    if ((isSlotStateFour() == 0) && (gameMode != 7) && ((limit = *(f32 *)(proj + 0xC0) - func_802AEE88(sGameState, *(s32 *)(proj + 0xB8), *(s32 *)(proj + 0xBC))) <= 0.0f)) {
         var_a0 = *(s32 *)(proj + 0x60);
         alive = 0;
         if (var_a0 == 0x18) {
-            func_802AA800(sGameState, (s32)prevMtx, 0, 0x40400000, 2000.0f, 1.0f, *(s32 *)(proj + 0x4C));
+            spawnBlastEffect(sGameState, (s32)prevMtx, 0, 0x40400000, 2000.0f, 1.0f, *(s32 *)(proj + 0x4C));
         } else {
             func_802E8AB0(proj, 0);
         }
@@ -91,7 +91,7 @@ extern f32 D_80344088;
     if (*(f32 *)(proj + 0x58) < *(f32 *)(proj + 0x5C)) {
         alive = 0;
         if (*(s32 *)(proj + 0x60) == 0x18) {
-            func_802AA800(sGameState, (s32)prevMtx, 0, 0x40400000, 2000.0f, 1.0f, *(s32 *)(proj + 0x4C));
+            spawnBlastEffect(sGameState, (s32)prevMtx, 0, 0x40400000, 2000.0f, 1.0f, *(s32 *)(proj + 0x4C));
         }
         updateObjSoundEmitter(proj, 0);
         updateActorShadow(proj, 0, (proj + 0x88));

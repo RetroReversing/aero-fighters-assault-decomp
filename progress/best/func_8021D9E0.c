@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 void gfxPopMatrix(void); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK setFadeFog(); /* extern */
-M2C_UNK func_80220C44(s32);                         /* extern */
+M2C_UNK emitGfxStateDl(s32);                         /* extern */
 M2C_UNK uploadModelMtx(void *);                      /* extern */
 M2C_UNK func_80222228(u8, u8, u8);                  /* extern */
 M2C_UNK gfxMatrixHandleCreate(f32 *);                       /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, u16, void *); /* extern */
-extern void *gChanState;
+extern void *chanState;
 extern M2C_UNK sUvEnvDrawModelNotInDatasetMsg;
-extern s32 gChanRecords;
+extern s32 chanRecords;
 extern void *gDisplayListPtr;
 
 typedef struct {
@@ -112,8 +112,8 @@ s32 func_8021D9E0(s32 arg0_in, s32 arg1) {
     if (arg1 == 0xFFFF) {
         return 0;
     }
-    temp_s7 = *(s32 *)((((Rec_func_8021D9E0_D_8024E710 *) gChanState)->m14) + (arg1 * 4));
-    temp_fp = (arg0 * 0x2D8) + gChanRecords;
+    temp_s7 = *(s32 *)((((Rec_func_8021D9E0_D_8024E710 *) chanState)->m14) + (arg1 * 4));
+    temp_fp = (arg0 * 0x2D8) + chanRecords;
     if (temp_s7 == NULL) {
         func_80222228(0U, 0U, 0U);
         return 0;
@@ -134,7 +134,7 @@ s32 func_8021D9E0(s32 arg0_in, s32 arg1) {
 loop_11:
         temp_a2 = (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m30) + sp60;
         temp_v0 = (((Rec_func_8021D9E0_temp_a2 *) temp_a2)->m0);
-        temp_s0 = *(s32 *)((((Rec_func_8021D9E0_D_8024E710 *) gChanState)->m1C) + (temp_v0 * 4));
+        temp_s0 = *(s32 *)((((Rec_func_8021D9E0_D_8024E710 *) chanState)->m1C) + (temp_v0 * 4));
         temp_t4 = 0;
         if (temp_s0 == NULL) {
             debugPrintf(&sUvEnvDrawModelNotInDatasetMsg, temp_v0, temp_a2);
@@ -175,7 +175,7 @@ loop_11:
                     *temp_v1_2 = temp_a0 & 0xFFDFFFFF;
                 }
                 do { old = temp_t4; } while (0);
-                func_80220C44((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + (temp_t4 * 0x10));
+                emitGfxStateDl((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + (temp_t4 * 0x10));
                 temp_t4 = old + 1;
                 *(s32 *)((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + var_s0) = temp_a0;
                 var_s0 += 0x10;

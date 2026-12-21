@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
 M2C_UNK func_8021E6EC(f64, f64);                    /* extern */
-M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setTextRgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, s32, M2C_UNK *);         /* extern */
 M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK uvVtxSavePos();                            /* extern */
 M2C_UNK uvVtxEndPoly();                            /* extern */
-M2C_UNK func_8022149C(M2C_UNK *);                   /* extern */
+M2C_UNK drawRotatedViewMatrix(M2C_UNK *);                   /* extern */
 M2C_UNK uploadModelMtx(M2C_UNK *);                   /* extern */
 M2C_UNK gfxPopMatrix();                            /* extern */
 M2C_UNK uvGfxStatePush();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
-M2C_UNK func_8023413C(s32);                         /* extern */
+M2C_UNK uvSprtDraw(s32);                         /* extern */
 M2C_UNK drawBannerQuad(void *);                      /* extern */
 M2C_UNK func_802F1444(void *, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
@@ -56,7 +56,7 @@ void func_802F26BC(void *arg0_in) {
     math_mtx4Ortho(&sp64, 16.0f, 304.0f, 16.0f, 224.0f);
     uploadModelMtx(&sp64);
     math_mtx4Identity(&sp64);
-    func_8022149C(&sp64);
+    drawRotatedViewMatrix(&sp64);
     uvGfxStateSetFlags(0x20000);
     uvVtxSavePos();
     geomVtxRecAppend(0x19, 0xC8, 0, 0, 0, 0xFF, 0xCA, 7, 0xFF);
@@ -86,23 +86,23 @@ void func_802F26BC(void *arg0_in) {
     uvGfxStatePop();
     setTextFontIndex(0);
     func_8021E6EC(D_803443A8, D_803443A8);
-    update_rgba(0, 0, 0, 0xFF);
+    setTextRgba(0, 0, 0, 0xFF);
     drawTextAt(0x55, 0xCC, &D_80328730);
     drawTextAt(0x64, 0x26, &D_80328740);
     flushSpriteDrawRequests();
     setTextFontIndex(0);
-    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     M2C_FIELD(arg0, s16 *, 0x12A) = 0;
     var_s1 = 0xAA;
     do {
         var_s0 = 0xA0;
 loop_2:
         if (M2C_FIELD(arg0, s16 *, 0x12A) == M2C_FIELD(arg0, s16 *, 0x110)) {
-            update_rgba(0xFF, 0xCA, 7, 0xFF);
+            setTextRgba(0xFF, 0xCA, 7, 0xFF);
         }
         drawTextAt(var_s0, var_s1, (&spA8[0])[M2C_FIELD(arg0, s16 *, 0x12A)]);
         M2C_FIELD(arg0, s16 *, 0x12A) = (s16) (M2C_FIELD(arg0, s16 *, 0x12A) + 1);
-        update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+        setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
         var_s0 += 0x14;
         if (var_s0 != 0x118) {
             goto loop_2;
@@ -114,12 +114,12 @@ loop_2:
     var_s1_2 = 0;
     var_s3 = arg0;
     do {
-        update_rgba(0xFF, 0xCA, 7, 0xFF);
+        setTextRgba(0xFF, 0xCA, 7, 0xFF);
         drawTextAt(var_s0_2, 0x42, M2C_FIELD(var_s3, M2C_UNK **, 0x118));
         var_s1_2 += 4;
         var_s0_2 += 0xF;
         var_s3 += 4;
     } while (var_s1_2 != 0x10);
-    func_8023413C(M2C_FIELD(arg0, s32 *, 0x5C));
+    uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x5C));
     func_802F1444(arg0, 0x23, 0x4B, M2C_FIELD(arg0, s32 *, 0x114));
 }

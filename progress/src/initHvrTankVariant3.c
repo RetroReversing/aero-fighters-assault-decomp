@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK mtxTranslateBy(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
@@ -47,7 +47,7 @@ extern u8 gCraftSideFlag;
     }
     uvDobjSetModel(M2C_FIELD(hvrTank, s32 *, 4), modelId);
     uvDobjSetFlags(M2C_FIELD(hvrTank, s32 *, 4), 3);
-    func_8021B240(M2C_FIELD(hvrTank, s32 *, 4), 3, 6, 0);
+    setDobjProps(M2C_FIELD(hvrTank, s32 *, 4), 3, 6, 0);
     motionObj = M2C_FIELD(hvrTank, M2C_UNK **, 0x1A0);
     M2C_FIELD(hvrTank, s32 *, 0x14) = 2;
     M2C_FIELD(hvrTank, f32 *, 0x44) = 7.0f;

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void gfxPopMatrix(void); /* matched callee */
-M2C_UNK func_80220C44(s32);                         /* extern */
+M2C_UNK emitGfxStateDl(s32);                         /* extern */
 M2C_UNK uvGfxAddLookat(M2C_UNK *);                   /* extern */
 s32 func_80222FE0(s32, s32, s32, s32, s32);         /* extern */
 M2C_UNK mtxFixedToFloat(M2C_UNK *);                   /* extern */
@@ -158,7 +158,7 @@ loop_2:
             }
             if ((s32) (((Rec_func_8022F490_temp_s1 *) temp_s1)->m4) > 0) {
                 do {
-                    func_80220C44((((Rec_func_8022F490_temp_s1 *) temp_s1)->m0) + (var_s0_2 * 0x10));
+                    emitGfxStateDl((((Rec_func_8022F490_temp_s1 *) temp_s1)->m0) + (var_s0_2 * 0x10));
                     var_s0_2 += 1;
                 } while (var_s0_2 < (s32) (((Rec_func_8022F490_temp_s1 *) temp_s1)->m4));
             }

@@ -1,7 +1,7 @@
 extern s32 *gDisplayListPtr;
 extern s32 gCurFrameBufferAddr;
 extern s32 gAuxFrameBufferAddr;
-extern u16 gActiveBufferIdx;
+extern u16 gActiveDrawBuf;
 extern s32 gDrawBufferAccumA[];
 extern s32 gDrawBufferAccumB[];
 s32 osVirtualToPhysical(s32 addr, s32 **dlp);
@@ -38,7 +38,7 @@ void func_802209A4(s32 *arg0) {
     DL_CMD(0xB6000000, 0x1000);
     DL_CMD(0xB7000000, 0x2000);
     DL_CMD(0x06000000, arg0[3]);
-    idx = gActiveBufferIdx;
+    idx = gActiveDrawBuf;
     gDrawBufferAccumA[idx] += ((s16 *)arg0)[2] * 2;
     gDrawBufferAccumB[idx] += ((s16 *)arg0)[3] * 2;
 }

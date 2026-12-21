@@ -1310,7 +1310,7 @@ extern s32 osMotorStart(OSPfs *);
 /* Enhanced PI interface */
 
 extern OSPiHandle *osCartRomInit(void);
-extern OSPiHandle *func_8024A750(void);
+extern OSPiHandle *initLeoDiskHandle(void);
 extern OSPiHandle *osDriveRomInit(void);
 
 extern s32 osEPiDeviceType(OSPiHandle *, OSPiInfo *);
@@ -10154,7 +10154,7 @@ extern OSPiHandle *gPiHandleListHead;
 OSPiHandle LeoDiskHandle;
 OSPiHandle *__osDiskHandle;
 
-OSPiHandle *func_8024A750(void) ;
+OSPiHandle *initLeoDiskHandle(void) ;
              
                            
                                                           

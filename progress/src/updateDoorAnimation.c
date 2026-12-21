@@ -1,6 +1,6 @@
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_802AFEF0(void *, void *, f32, f32, f32);
+void setVehicleMoveTarget(void *, void *, f32, f32, f32);
 void func_802AFFF8(void *, f32);
 void animQueueBegin(s32);
 void queueAnimClip(void *, s32, f32, f32);
@@ -28,10 +28,10 @@ extern f32 doorTimerLimit;
     if (*(u8 *)(state + 0xC08) != 0) {
         anim = *(void **)(state + 0x210);
         ((void (*)(void *, void *))(*(s32 **)((s8 *)anim + 0x64)))((s8 *)(*(s16 *)((s8 *)anim + 0x60)) + (s32)state + 0x70, baseMtx);
-        copy_matrix(doorMtx, baseMtx);
+        mtxCopy(doorMtx, baseMtx);
         mtxRotateAxis(doorMtx, *(f32 *)(state + 0x544C), 0x7A);
         mtxTranslateBy(doorMtx, 0.0f, 500.0f, 200.0f);
-        func_802AFEF0(*(void **)(state + 0x14), state + 0x70, spB4, spB8, spBC);
+        setVehicleMoveTarget(*(void **)(state + 0x14), state + 0x70, spB4, spB8, spBC);
         *(f32 *)(state + 0x544C) = *(f32 *)(state + 0x544C) + doorSpinStep;
         if ((doorOpenAngle <= *(f32 *)(state + 0x544C)) && (doorSoundPlayed == 0)) {
             doorSoundPlayed = 1;

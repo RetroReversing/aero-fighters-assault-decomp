@@ -2,7 +2,7 @@ void freeStreamCursor(s32);
 void *alBnkfNew(void *, s32);
 void *alHeapDBAlloc(s32, s32, void *, s32, s32);
 s16 alSndpAllocate(void *, s32);
-s32 allocStreamCursor(s32, s32, u16);
+s32 allocIffFileSlot(s32, s32, u16);
 s32 readStreamSegments(s32, s32 *, s32 *, s32, s32, s32);
 s32 copyStreamData(void *, s32, s32);
 s32 debugPrintf(void *, s32, u16);
@@ -30,7 +30,7 @@ extern u16 gSfxBankCount;
         debugPrintf(sFmtUvBankLoadSfxIdxRange, bankIdx, gSfxBankCount);
         return;
     }
-    streamHandle = allocStreamCursor(streamPtr, bankIdx, gSfxBankCount);
+    streamHandle = allocIffFileSlot(streamPtr, bankIdx, gSfxBankCount);
     readStreamSegments(streamHandle, &bankSize, &bankData, 0x2E43544C, 0, 2);
     readStreamSegments(streamHandle, NULL, &bankOffset, 0x2E54424C, 0, 2);
     freeStreamCursor(streamHandle);

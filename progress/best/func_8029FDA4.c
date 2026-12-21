@@ -1,12 +1,12 @@
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void setObjFlag4(void *, unsigned char);
 void setObjFlag5(void *, unsigned short);
 void func_80287DC8(s8 *);
-void func_80287E1C(void *, f32, f32, f32);
-s32 func_802AA268(u8 *,  s32, s32);
+void setObjDoubledVec(void *, f32, f32, f32);
+s32 spawnEffectObj(u8 *,  s32, s32);
 void updateEmitterMtx(s32, void *, s32);
-s32 func_80309D2C(void);
+s32 isSlotStateFour(void);
 f32 randomUnitFloat();
 s32 sweepSpanProbes(void *);
 f32 getStageMaxValue(u8 *, s32, s32);
@@ -103,7 +103,7 @@ s32 __repair_phase_sp7C;
     __repair_phase_sp7C = 0;
     var_s0 = arg0;
     do {
-        copy_matrix(spA0, sp6C);
+        mtxCopy(spA0, sp6C);
         sp7C = __repair_phase_sp7C;
         (((Rec_func_8029FDA4_arg0 *) arg0)->m304) = (f32) ((__repair_pin_0 = 20.0f) + ((((Rec_func_8029FDA4_arg0 *) arg0)->m5C) * 200.0f));
         if ((__repair_phase_sp7C >= 4) && (__repair_phase_sp7C < 8)) {
@@ -118,7 +118,7 @@ s32 __repair_phase_sp7C;
             var_fv0 = -var_fv0;
         }
         mtxTranslateBy(spA0, var_fv0 + (((Rec_func_8029FDA4_var_s0 *) var_s0)->m1E0), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m240), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m2A0));
-        if ((func_80309D2C() == 0) && (sGameMode != 7)) {
+        if ((isSlotStateFour() == 0) && (sGameMode != 7)) {
             temp_fv0 = getStageMaxValue(sGameState, (((Rec_func_8029FDA4_arg0 *) arg0)->mB0), (((Rec_func_8029FDA4_arg0 *) arg0)->mB4));
             temp_fs0 = (((Rec_func_8029FDA4_arg0 *) arg0)->m5C);
             if (((((Rec_func_8029FDA4_arg0 *) arg0)->mB8) - temp_fv0) <= ((__repair_pin_1 = 10.0f) + ((__repair_pin_2 = 5.0f) * temp_fs0))) {
@@ -133,12 +133,12 @@ s32 __repair_phase_sp7C;
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->m240) = (f32) ((randomUnitFloat() * ((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_1 = 10.0f)) - (((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_2 = 5.0f)));
             temp_fs0_4 = (((Rec_func_8029FDA4_arg0 *) arg0)->m5C);
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->m2A0) = (f32) ((randomUnitFloat() * temp_fs0_4 * (__repair_pin_1 = 10.0f)) - (temp_fs0_4 * (__repair_pin_2 = 5.0f)));
-            do { temp_v0 = func_802AA268(sGameState,  (s32) spA0, 3); } while (0);
+            do { temp_v0 = spawnEffectObj(sGameState,  (s32) spA0, 3); } while (0);
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0) = temp_v0;
             if (temp_v0 != 0) {
                 setObjFlag4((void *) temp_v0, 1U);
                 setObjFlag5((void *) (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0), 1U);
-                func_80287E1C((void *) (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0), temp_fs1, temp_fs1, temp_fs1 * 0.75f);
+                setObjDoubledVec((void *) (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0), temp_fs1, temp_fs1, temp_fs1 * 0.75f);
             }
         }
         if (((((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0)) != 0) {

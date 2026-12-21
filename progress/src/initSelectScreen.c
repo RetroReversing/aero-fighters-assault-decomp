@@ -16,26 +16,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80205AA0(s32, s32); /* matched callee */
-void func_80205E0C(s32, s32); /* matched callee */
-void func_80205EBC(s32, s32); /* matched callee */
+void setChanRecordState(s32, s32); /* matched callee */
+void setChanEnvId(s32, s32); /* matched callee */
+void setChanTerraId(s32, s32); /* matched callee */
 s32 func_80223E1C(s32); /* matched callee */
 void func_80234990(s32); /* matched callee */
-void func_8029166C(void *, u8); /* matched callee */
+void setSpathObjActive(void *, u8); /* matched callee */
 void func_802AFFF8(void *, f32); /* matched callee */
 void setPathPoint(void *, s32, f32, f32, f32); /* matched callee */
 void func_802B4490(s32, s32); /* matched callee */
 void setObjectAngle(void *, f32); /* matched callee */
 void func_80318E00(void *, f32); /* matched callee */
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
-M2C_UNK func_802AB22C(void *, void *);              /* extern */
+M2C_UNK addToSlotTable(void *, void *);              /* extern */
 M2C_UNK setupActorMotion(void *, M2C_UNK);             /* extern */
 M2C_UNK setFireBaseChanceMode2();                            /* extern */
 M2C_UNK fillTileMap(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK initSelectScreenObjects(void *);                      /* extern */
 M2C_UNK runSelectScreenLoop(void *);                      /* extern */
 extern s8 gCraftSideFlag;
-extern M2C_UNK D_80348B50;
+extern M2C_UNK menuCursorFlags;
 
 /* Resets the select-screen state at arg0 (sound/controller flags, timers, camera start values), then builds
  * the select-screen objects and the four actor slots (+0x80, +0x720, +0xDC0, +0x1460) and their motion. */
@@ -73,17 +73,17 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     loadLevelDs(0x23);
     loadLevelDs(5);
     gCraftSideFlag = 0;
-    func_80205AA0(0, 3);
+    setChanRecordState(0, 3);
     temp_a1 = M2C_FIELD(state, s32 *, 0x24);
     sp2C = M2C_FIELD(state, M2C_UNK **, 0x14);
     M2C_FIELD(sp2C, s32 *, 0x7168) = temp_a1;
     if (temp_a1 >= 0) {
-        func_80205E0C(0, temp_a1);
+        setChanEnvId(0, temp_a1);
     }
-    func_80205EBC(0, M2C_FIELD(state, s32 *, 0x24));
+    setChanTerraId(0, M2C_FIELD(state, s32 *, 0x24));
     temp_v0_4 = M2C_FIELD(state, M2C_UNK **, 0x14);
     M2C_FIELD(temp_v0_4, s32 *, 0x7168) = 4;
-    func_80205E0C(0, 4);
+    setChanEnvId(0, 4);
     func_802AFFF8(M2C_FIELD(state, M2C_UNK **, 0x14), 14.5f);
     temp_v0_2 = M2C_FIELD(state, M2C_UNK **, 0x14);
     M2C_FIELD(temp_v0_2, s8 *, 0x716C) = 1;
@@ -91,8 +91,8 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     M2C_FIELD(temp_v0_2, s8 *, 0x716D) = 0x64;
     temp_v0_2 = M2C_FIELD(state, M2C_UNK **, 0x14);
     M2C_FIELD(temp_v0_2, f32 *, 0x7160) = 9.0f;
-    M2C_FIELD(state, s32 *, 0x1C30) = (s32) M2C_FIELD(&D_80348B50, u8 *, 0x4A);
-    M2C_FIELD(&D_80348B50, u8 *, 0x4A) = 3U;
+    M2C_FIELD(state, s32 *, 0x1C30) = (s32) M2C_FIELD(&menuCursorFlags, u8 *, 0x4A);
+    M2C_FIELD(&menuCursorFlags, u8 *, 0x4A) = 3U;
     setFireBaseChanceMode2();
     initSelectScreenObjects(state);
 
@@ -104,7 +104,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     temp_v0 = M2C_FIELD(state, M2C_UNK **, 0x220);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + state + 0x80, 5);
     func_80318E00(sp2C, 9000.0f);
-    func_802AB22C(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
+    addToSlotTable(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
 
     sp2C = state + 0x720;
     setupActorMotion(sp2C, 0x54);
@@ -114,7 +114,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     temp_v0_2 = M2C_FIELD(state, M2C_UNK **, 0x8C0);
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_2, s16 *, 0xB0) + state + 0x720, 5);
     func_80318E00(sp2C, 9000.0f);
-    func_802AB22C(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
+    addToSlotTable(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
 
     sp2C = state + 0xDC0;
     setupActorMotion(sp2C, 0x54);
@@ -124,7 +124,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     temp_v0_3 = M2C_FIELD(state, M2C_UNK **, 0xF60);
     M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_3, s16 *, 0xB0) + state + 0xDC0, 5);
     func_80318E00(sp2C, 9000.0f);
-    func_802AB22C(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
+    addToSlotTable(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
 
     sp2C = state + 0x1460;
     setupActorMotion(sp2C, 0x54);
@@ -134,7 +134,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     temp_v0_4 = M2C_FIELD(state, M2C_UNK **, 0x1600);
     M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_4, s16 *, 0xB0) + state + 0x1460, 5);
     func_80318E00(sp2C, 9000.0f);
-    func_802AB22C(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
+    addToSlotTable(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
     func_80234990(0);
     M2C_FIELD(state, s8 *, 0x1BF4) = 1;
     M2C_FIELD(state, s8 *, 0x1C2C) = 0;
@@ -146,7 +146,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     M2C_FIELD(state, s8 *, 0x1BF5) = 0;
     M2C_FIELD(state, s8 *, 0x1BF6) = 0;
     M2C_FIELD(state, f32 *, 0x1BF0) = 255.0f;
-    func_8029166C(M2C_FIELD(state, s8 **, 0x14) + 0x20, 1U);
+    setSpathObjActive(M2C_FIELD(state, s8 **, 0x14) + 0x20, 1U);
     fillTileMap(0, 0, 0);
     return 1;
 }

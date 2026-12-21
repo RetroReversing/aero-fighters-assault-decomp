@@ -1,6 +1,6 @@
 s32 isPointInSphere(f32, f32, f32, s32, f32, f32, f32);
 s32 findHitInChannel(f32, f32, f32, u8 *);
-extern u8 *gChanState;
+extern u8 *chanState;
 extern s32 gLastHitPacked;
 extern u8 *gEntityTable;
 extern u8 *gResourceDataBase;
@@ -22,7 +22,7 @@ extern u16 gEntityCount;
             chanId = *(u16 *)ent;
             do { do { if (noChan != chanId && (ent[8] & 1)) {
                 res = gResourceDataBase + ((*(u16 *)*(u8 **)(ent + 4)) << 6);
-                chan = *(u8 **)(*(u8 **)((u8 *)gChanState + 0x1C) + chanId * 4);
+                chan = *(u8 **)(*(u8 **)((u8 *)chanState + 0x1C) + chanId * 4);
                 do { if (isPointInSphere(px, py, pz, *(s32 *)(res + 0x30), *(f32 *)(res + 0x34), *(f32 *)(res + 0x38), *(f32 *)(ent + 0xC)) != 0) {
                     if (!(chan[0x11] & 2)) {
                         return entIndex;

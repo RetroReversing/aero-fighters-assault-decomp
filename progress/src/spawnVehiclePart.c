@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802AA384(void *, s32);                   /* extern */
-void *func_802AB4F0(void *, s32);                   /* extern */
+void *spawnBluePlanePart(void *, s32);                   /* extern */
+void *spawnPlaneObj(void *, s32);                   /* extern */
 s32 getObjectSlot(void *, M2C_UNK);                 /* extern */
 s32 getVehicleState(s32);                             /* extern */
 M2C_UNK setObjectAngle(void *, s32);                 /* extern */
 M2C_UNK setObjectPosition(void *, s32, s32, s32);       /* extern */
-M2C_UNK func_80318E74(void *, s32);                 /* extern */
+M2C_UNK setVehicleState(void *, s32);                 /* extern */
 M2C_UNK func_80318E7C(void *, s32);                 /* extern */
 M2C_UNK func_80318E84(void *, s32);                 /* extern */
 M2C_UNK func_80318E94(void *, s32);                 /* extern */
@@ -43,14 +43,14 @@ extern void *gSlotBase;
     }
 block_7:
     if (spawnMode == 2) {
-        part = func_802AA384(slots, partId);
+        part = spawnBluePlanePart(slots, partId);
     } else {
-        part = func_802AB4F0(slots, partId);
+        part = spawnPlaneObj(slots, partId);
     }
     if (part != NULL) {
         partVtbl = M2C_FIELD(part, M2C_UNK **, 0x1A0);
         M2C_FIELD(partVtbl, M2C_UNK (**)(void *, s32), 0xB4)(M2C_FIELD(partVtbl, s16 *, 0xB0) + part, spawnMode);
-        func_80318E74(part, arg3);
+        setVehicleState(part, arg3);
         func_80318E7C(part, arg4);
         func_80318E84(part, arg5);
         func_80318E94(part, arg6);

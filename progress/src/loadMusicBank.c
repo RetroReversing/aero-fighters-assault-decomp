@@ -1,6 +1,6 @@
 void alBnkfNew();
 void *alHeapDBAlloc();
-s32 allocStreamCursor();
+s32 allocIffFileSlot();
 void freeStreamCursor();
 void readStreamSegments();
 void copyStreamData();
@@ -24,7 +24,7 @@ extern u16 gMusicBankCount;
     debugPrintf(sStrBankLoadMidiIdxRange, bankIdx, gMusicBankCount);
     return;
   }
-  stream = allocStreamCursor(gMusicBankStreamPtrTable[bankIdx]);
+  stream = allocIffFileSlot(gMusicBankStreamPtrTable[bankIdx]);
   readStreamSegments(stream, &ctlSize, &ctlOffset, 0x2E43544C, 0, 2);
   readStreamSegments(stream, NULL, &tblSize, 0x2E54424C, 0, 2);
   freeStreamCursor(stream);

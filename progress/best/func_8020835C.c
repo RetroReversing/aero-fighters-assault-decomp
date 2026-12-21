@@ -10,7 +10,7 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-s32 func_80208230();
+s32 initSaveFileSystem();
 u32 func_8020833C();
 s32 osPfsFindFile();
 s32 osPfsFileState();
@@ -47,7 +47,7 @@ void func_8020835C(s32 arg0, u8 *arg1_in, s32 arg2, s32 *arg3)
     arg3 = &sp84;
   }
   
-  if (func_80208230(arg0) != 0)
+  if (initSaveFileSystem(arg0) != 0)
   {
     *arg3 = 0;
     return;

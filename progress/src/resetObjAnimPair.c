@@ -1,0 +1,10 @@
+/* Clears the object's word at 0x348, then resets the animation time of two sub-objects (at +0xB0 and +0x308). */ void resetObjAnimPair(u8 *obj)
+{
+  void *anim;
+  void *anim2;
+  anim = *((void **) (obj + 0xB0));
+  *((s16 *) (obj + 0x348)) = 0;
+  ((void (*)(void *, f32, void *)) *((s32 *) ((s8 *) anim + 0x54)))(*((s16 *) ((s8 *) anim + 0x50)) + obj, 0.0f, obj);
+  anim2 = *((void **) (obj + 0x308));
+  ((void (*)(void *, f32, void *)) *((s32 *) ((s8 *) anim2 + 0x54)))(*((s16 *) ((s8 *) anim2 + 0x50)) + obj + 0x258, 0.0f, obj);
+}

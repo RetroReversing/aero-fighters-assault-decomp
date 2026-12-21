@@ -1,5 +1,5 @@
 f32 scaleByLevelGap(void *, f32, f32, f32);
-void func_8021B240(s32, s32, s32, s32);
+void setDobjProps(s32, s32, s32, s32);
 
 /* Applies one hit of the given kind to an actor: drains the per-part health for that hit kind (and fires the part-break calls at zero) and the body gauge at 0x4C, returning the actor's owner id when the body is defeated. */ s32 applyHitDamageToActor(void *actor, f32 timeStep, f32 levelScale, u32 hitKind) {
     f32 damage = 0.0f;
@@ -15,8 +15,8 @@ void func_8021B240(s32, s32, s32, s32);
             damage = scaleByLevelGap(actor, 4.0f, levelScale, timeStep);
             *(f32 *)((s8 *)actor + 0xC30) -= damage;
             if (*(f32 *)((s8 *)actor + 0xC30) <= 0.0f) {
-                func_8021B240(*(s32 *)((s8 *)actor + 4), 3, 8, 0);
-                func_8021B240(*(s32 *)((s8 *)actor + 4), 2, 9, 0);
+                setDobjProps(*(s32 *)((s8 *)actor + 4), 3, 8, 0);
+                setDobjProps(*(s32 *)((s8 *)actor + 4), 2, 9, 0);
             }
         }
         break;
@@ -25,8 +25,8 @@ void func_8021B240(s32, s32, s32, s32);
             damage = scaleByLevelGap(actor, 4.0f, levelScale, timeStep);
             *(f32 *)((s8 *)actor + 0xC2C) -= damage;
             if (*(f32 *)((s8 *)actor + 0xC2C) <= 0.0f) {
-                func_8021B240(*(s32 *)((s8 *)actor + 4), 3, 0xA, 0);
-                func_8021B240(*(s32 *)((s8 *)actor + 4), 2, 0xB, 0);
+                setDobjProps(*(s32 *)((s8 *)actor + 4), 3, 0xA, 0);
+                setDobjProps(*(s32 *)((s8 *)actor + 4), 2, 0xB, 0);
             }
         }
         break;
@@ -35,8 +35,8 @@ void func_8021B240(s32, s32, s32, s32);
             damage = scaleByLevelGap(actor, 3.0f, levelScale, timeStep);
             *(f32 *)((s8 *)actor + 0xC38) -= damage;
             if (*(f32 *)((s8 *)actor + 0xC38) <= 0.0f) {
-                func_8021B240(*(s32 *)((s8 *)actor + 4), 3, 3, 0);
-                func_8021B240(*(s32 *)((s8 *)actor + 4), 2, 4, 0);
+                setDobjProps(*(s32 *)((s8 *)actor + 4), 3, 3, 0);
+                setDobjProps(*(s32 *)((s8 *)actor + 4), 2, 4, 0);
             }
         }
         break;
@@ -45,8 +45,8 @@ void func_8021B240(s32, s32, s32, s32);
             damage = scaleByLevelGap(actor, 3.0f, levelScale, timeStep);
             *(f32 *)((s8 *)actor + 0xC34) -= damage;
             if (*(f32 *)((s8 *)actor + 0xC34) <= 0.0f) {
-                func_8021B240(*(s32 *)((s8 *)actor + 4), 3, 6, 0);
-                func_8021B240(*(s32 *)((s8 *)actor + 4), 2, 7, 0);
+                setDobjProps(*(s32 *)((s8 *)actor + 4), 3, 6, 0);
+                setDobjProps(*(s32 *)((s8 *)actor + 4), 2, 7, 0);
             }
         }
         break;

@@ -1,8 +1,8 @@
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void setTextFontIndex(s32);
 void uvGfxStatePush(void);
-void func_8023413C(s32);
-void update_rgba(u8, u8, u8, u8);
+void uvSprtDraw(s32);
+void setTextRgba(u8, u8, u8, u8);
 s32 drawTextAt(s32, s32, void *);
 s32 func_8021F6F8(s32, s32, s32, s32, f32, f32, f32, f32);
 s32 func_80221F44(s32, f32, f32, s32);
@@ -11,7 +11,7 @@ s32 uvGfxStateSetFlags(s32);
 s32 uvGfxStateClearFlags(s32);
 s32 gfxSetRenderMode(s32);
 s32 func_8023072C(void *, void *, s32);
-s32 func_802344F4(s32, s32, s32, s32, s32, s32, s32);
+s32 applySpriteProps(s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_80326804;
 extern u8 sGameMode;
 extern f32 D_80341670;
@@ -52,7 +52,7 @@ void func_802B4848(void *arg0_in, f32 arg1) {
             arg1 += D_80341670;
         }
         uvGfxStatePush();
-        copy_matrix(sp78, (s8 *)*(void **)arg0 + 0x7174);
+        mtxCopy(sp78, (s8 *)*(void **)arg0 + 0x7174);
         temp = 0;
         if (sGameMode == 0xC)
         {
@@ -97,7 +97,7 @@ void func_802B4848(void *arg0_in, f32 arg1) {
         sp70[1] = sp78[0][0];
         if ((sGameMode != 0xC) && (*(s32 *)((s8 *)arg0 + 0x78) & 0x40))
         {
-            func_8023413C(*(s32 *)((s8 *)arg0 + 0x14));
+            uvSprtDraw(*(s32 *)((s8 *)arg0 + 0x14));
         }
         sp40 = (s32) ((D_80341674 * sp70[1]) + spA8 + 3.0f);
         var_t0 = sp40;
@@ -112,8 +112,8 @@ void func_802B4848(void *arg0_in, f32 arg1) {
         }
         if (*(s32 *)((s8 *)arg0 + 0x78) & 0x20)
         {
-            func_802344F4(*(s32 *)((s8 *)arg0 + 0x24), 9, 0x29, 2, var_t0, (s32) ((126.0f * sp70[0]) + var_t0), 0);
-            func_8023413C(*(s32 *)((s8 *)arg0 + 0x24));
+            applySpriteProps(*(s32 *)((s8 *)arg0 + 0x24), 9, 0x29, 2, var_t0, (s32) ((126.0f * sp70[0]) + var_t0), 0);
+            uvSprtDraw(*(s32 *)((s8 *)arg0 + 0x24));
         }
         if (!(*(s32 *)((s8 *)arg0 + 0x78) & 0x40))
         {
@@ -137,7 +137,7 @@ void func_802B4848(void *arg0_in, f32 arg1) {
             setTextFontIndex(4);
         }
         uvGfxStatePop();
-        update_rgba(0xFF, 0xFF, 0xFF, 0x64);
+        setTextRgba(0xFF, 0xFF, 0xFF, 0x64);
         var_s0 = 0;
         temp_ft1 = (s32) arg1;
         sp40 = temp_ft1 - 0xD5;

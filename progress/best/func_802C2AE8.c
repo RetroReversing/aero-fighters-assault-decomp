@@ -16,11 +16,11 @@ s32 mtxTranslateBy(s32 *, f32, s32, f32); /* extern */
 s32 spawnMissile(s32, s32 *, s32, f32, f32, f32, f32, f32, s32, s32, s32, s32); /* extern */
 s32 func_802AD9D0(s32, s32 *, s32 *, s32 *, s32 *, s32, f32, f32, s32); /* extern */
 s32 getActorWorldMatrix();
-s32 func_802C57C4();
+s32 setMarkerMode();
 s32 mtxRotateAxis(s32 *, f32, s32);     /* extern */
-s32 func_802D0BFC();
+s32 setObjActiveValue();
 s32 setMissileTarget();
-s32 func_802D1854();
+s32 setRandomSwayState();
 extern f32 D_80341B04;
 extern f32 D_80341B08;
 extern f32 D_80341B0C;
@@ -51,10 +51,10 @@ s32 func_802C2AE8(s32 *arg0, f32 arg1, s32 arg2) {
     if (temp_s6 == 0) {
         temp_v0 = spawnMissile(M2C_FIELD(arg0, s32 *, 0), &spAC, 0x5C, var_fs1, D_80341B04, 4.0f, 300.0f, 6.0f, M2C_FIELD(arg0, s32 *, 0x8C), 7, 1, 0);
         if (temp_v0 != 0) {
-            func_802D1854(temp_v0, 1);
+            setRandomSwayState(temp_v0, 1);
         }
     } else {
-        func_802C57C4(arg0, 2);
+        setMarkerMode(arg0, 2);
         temp_fs4 = D_80341B08;
         temp_v0 = 0;
         do {
@@ -77,7 +77,7 @@ s32 func_802C2AE8(s32 *arg0, f32 arg1, s32 arg2) {
                 if (temp_v1 == k_) {
                     setMissileTarget(temp_v0_2, (&sp108[0])[var_s1]);
                 } else if (temp_v1 == 2) {
-                    func_802D0BFC(temp_v0_2, (&sp100[0])[var_s1]);
+                    setObjActiveValue(temp_v0_2, (&sp100[0])[var_s1]);
                 }
             }
             var_s1 += 1;

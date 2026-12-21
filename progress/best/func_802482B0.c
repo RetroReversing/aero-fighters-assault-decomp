@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80248994();                            /* extern */
+M2C_UNK ddResumeCmd();                            /* extern */
 M2C_UNK __osLeoResume();                            /* extern */
 M2C_UNK func_80248C50(void *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern s32 gDdStatusFlags;
@@ -69,7 +69,7 @@ int __repair_load_C;
             D_A5000510 |= 0x01000000;
         }
         ((__repair_field_0 *)sp2C)->value = 0x4B;
-        func_80248994();
+        ddResumeCmd();
         { return 1; }
     }
     sp34[1] = D_A4600010;
@@ -101,7 +101,7 @@ int __repair_load_C;
         if (!(sp34[2] & 0x40000000)) {
             if ((M2C_FIELD(sp30, s32 *, 8) + 1) != (M2C_FIELD(sp30, u16 *, 4) * 0x55)) {
                 ((__repair_field_0 *)sp2C)->value = 6;
-                func_80248994();
+                ddResumeCmd();
             } else {
                 D_A4600010 = 2;
                 gDdStatusFlags |= 0x100401;
@@ -119,12 +119,12 @@ int __repair_load_C;
         if (M2C_FIELD(sp30, u16 *, 4) == 3) {
             if ((((__repair_field_10 *)sp2C)->value + 0x11) < M2C_FIELD(sp30, s32 *, 8)) {
                 ((__repair_field_0 *)sp2C)->value = 0;
-                func_80248994();
+                ddResumeCmd();
                 { return 1; }
             }
             if (!(sp34[2] & 0x40000000)) {
                 ((__repair_field_0 *)sp2C)->value = 0x11;
-                func_80248994();
+                ddResumeCmd();
                 { return 1; }
             }
             goto block_31;
@@ -136,7 +136,7 @@ block_31:
             if ((u32) ((__repair_field_10 *)sp2C)->value >= 4U) {
                 if ((M2C_FIELD(sp30, u16 *, 4) != 3) || (M2C_FIELD(sp30, s32 *, 8) >= 0x53)) {
                     ((__repair_field_0 *)sp2C)->value = 0x11;
-                    func_80248994();
+                    ddResumeCmd();
                     { return 1; }
                 }
                 goto block_39;
@@ -151,7 +151,7 @@ block_40:
         if (sp34[2] & 0x10000000) {
             if (M2C_FIELD(sp30, s32 *, 8) != 0x57) {
                 ((__repair_field_0 *)sp2C)->value = 6;
-                func_80248994();
+                ddResumeCmd();
             M2C_FIELD(sp30, s32 *, 8) = -1;
                 }
             if ((M2C_FIELD(sp30, u16 *, 4) == 2) && (M2C_FIELD(sp30, u16 *, 6) == 0)) {
@@ -172,7 +172,7 @@ block_40:
                 __repair_load_C = M2C_FIELD(temp_t9, s32 *, 0xC);
 if ((__repair_load_C | (((__repair_field_0 *)temp_t9)->value | (M2C_FIELD(temp_t9, s32 *, 4) | M2C_FIELD(temp_t9, s32 *, 8)))) != 0) {
                     ((__repair_field_0 *)sp2C)->value = 6;
-                    func_80248994();
+                    ddResumeCmd();
                     { return 1; }
                 }
             }
@@ -185,7 +185,7 @@ block_55:
         if (sp34[2] & 0x40000000) {
             if (M2C_FIELD(sp30, s32 *, 8) >= 0x55) {
                 ((__repair_field_0 *)sp2C)->value = 6;
-                func_80248994();
+                ddResumeCmd();
                 { return 1; }
             }
             func_80248C50(gDdStatePtr, 0, 0x05000400, M2C_FIELD(sp2C, s32 *, 4), M2C_FIELD(sp2C, s32 *, 0xC));
@@ -194,11 +194,11 @@ block_55:
         }
         if (M2C_FIELD(sp30, s32 *, 8) < 0x55) {
             ((__repair_field_0 *)sp2C)->value = 6;
-            func_80248994();
+            ddResumeCmd();
         }
         { return 1; }
     }
     ((__repair_field_0 *)sp2C)->value = 0x4B;
-    func_80248994();
+    ddResumeCmd();
     return 1;
 }

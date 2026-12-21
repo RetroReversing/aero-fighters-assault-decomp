@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 uvDobjAllocId(void); /* matched callee */
+s32 allocEntityId(void); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-void func_80291820(void *); /* matched callee */
-s32 func_802AA424(s32, s32, s32, s32); /* matched callee */
+void hideObjDobjParts(void *); /* matched callee */
+s32 spawnBossPart(s32, s32, s32, s32); /* matched callee */
 void func_802C5708(void *, unsigned char); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
@@ -28,10 +28,10 @@ void setMountRange(void *, f32); /* matched callee */
 void func_802C57BC(void *, s32); /* matched callee */
 void func_802C57CC(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
-void func_803142B4(void *, s32, s32, s32, s32, s16, s16, s16); /* matched callee */
+void initWeaponMountParts(void *, s32, s32, s32, s32, s16, s16, s16); /* matched callee */
 void func_80318E00(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_80200B20(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK applyAnimLine(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK uvDobjSetModel(s32, s32);                    /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
@@ -69,7 +69,7 @@ void func_802921A4(u8 *arg0) {
     u8 *var_s1;
     u8 *var_s1_2;
 
-    temp_v0 = uvDobjAllocId();
+    temp_v0 = allocEntityId();
     M2C_FIELD(arg0, s32 *, 4) = temp_v0;
     uvDobjSetModel(temp_v0, 0x11A);
     uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3);
@@ -102,7 +102,7 @@ void func_802921A4(u8 *arg0) {
     var_s2 = &spC0; do { } while (0);
     var_s0 = &sp9C;
     do {
-        temp_v0_2 = uvDobjAllocId();
+        temp_v0_2 = allocEntityId();
         M2C_FIELD(var_s1, s32 *, 0x28C) = temp_v0_2;
         uvDobjSetModel(temp_v0_2, *var_s2);
         uvDobjSetFlags(M2C_FIELD(var_s1, s32 *, 0x28C), 3);
@@ -120,7 +120,7 @@ void func_802921A4(u8 *arg0) {
     var_s4 = 0;
     var_s0_2 = arg0 + 0x2CC;
     do {
-        temp_v0_3 = uvDobjAllocId();
+        temp_v0_3 = allocEntityId();
         M2C_FIELD(var_s1_2, s32 *, 0x2A4) = temp_v0_3;
         uvDobjSetModel(temp_v0_3, 0x116);
         uvDobjSetFlags(M2C_FIELD(var_s1_2, s32 *, 0x2A4), 3);
@@ -137,24 +137,24 @@ void func_802921A4(u8 *arg0) {
         func_802C57CC(var_s0_2, 5.0f);
         M2C_FIELD(var_s1_2, f32 *, 0x2B8) = func_803096D8(300.0f, 1, 1);
         var_s4 += 0x194;
-        M2C_FIELD(var_s1_2, s32 *, 0xAB0) = func_802AA424(gVehicleManager, M2C_FIELD(var_s1_2, s32 *, 0x2A4), 1, 1);
+        M2C_FIELD(var_s1_2, s32 *, 0xAB0) = spawnBossPart(gVehicleManager, M2C_FIELD(var_s1_2, s32 *, 0x2A4), 1, 1);
         var_s1_2 += 4;
         var_s2_2 += 3;
         var_s0_2 += 0x194;
     } while (var_s4 != 0x7E4);
-    temp_v0_4 = uvDobjAllocId();
+    temp_v0_4 = allocEntityId();
     M2C_FIELD(arg0, s32 *, 0x284) = temp_v0_4;
     uvDobjSetModel(temp_v0_4, 0x115);
     uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x284), 2);
     math_mtx4Identity(&spD0);
     mtxTranslateBy(&spD0, 486.5f, 500.0f, 257.0f);
     getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x284), 0, &spD0);
-    func_80291820(arg0);
-    func_80200B20(M2C_FIELD(arg0, s32 *, 4), 0x55, 0);
+    hideObjDobjParts(arg0);
+    applyAnimLine(M2C_FIELD(arg0, s32 *, 4), 0x55, 0);
     math_mtx4Identity(&spD0);
     mtxTranslateBy(&spD0, 0.0f, 0.0f, 202.703f);
     temp_s0_6 = arg0 + 0xAE4;
-    func_803142B4(temp_s0_6, 0x32, (s32) &spD0, 1, M2C_FIELD(arg0, s32 *, 4), 1, 2, 0);
+    initWeaponMountParts(temp_s0_6, 0x32, (s32) &spD0, 1, M2C_FIELD(arg0, s32 *, 4), 1, 2, 0);
     setMountYawRange(temp_s0_6, 180.0f);
     setMountPitchRange(temp_s0_6, 90.0f);
     setMountRollRange(temp_s0_6, 0.0f);

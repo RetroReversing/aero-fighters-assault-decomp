@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 void uvGfxStatePush(void); /* matched callee */
 f32 func_8028C3B0(void *); /* matched callee */
 void func_8028C3B8(void *, f32); /* matched callee */
-f32 func_802AED10(void *); /* matched callee */
-s32 func_802BCEBC(void *, s32); /* matched callee */
-s32 func_802BCF98(void *); /* matched callee */
+f32 getSlotBaseFloat(void *); /* matched callee */
+s32 isTargetInRange(void *, s32); /* matched callee */
+s32 isTargetAimedAt(void *); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
 f32 getStatCurrent(void *); /* matched callee */
 s32 func_8031877C(void *); /* matched callee */
@@ -31,7 +31,7 @@ M2C_UNK uvGfxStatePop();                            /* extern */
 s32 func_802AD9D0(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32 *, s32, f32, f32, s32); /* extern */
 s32 func_802BA0B4(void *, s32, void *, M2C_UNK **, void **, M2C_UNK **, void **, M2C_UNK **, void **); /* extern */
 s32 projectNodeToScreen(void *, s32, s32, M2C_UNK **, void **); /* extern */
-M2C_UNK func_802BA8A4(); /* extern */
+M2C_UNK drawHudIconQuads(); /* extern */
 extern void *gSlotBase;
 extern u8 sGameMode;
 extern f32 D_80341728;
@@ -146,7 +146,7 @@ void func_802B8B98(void *arg0, s32 arg1) {
     void *temp_a2;
     u8 *temp_v0;
 
-    temp_fs1 = func_802AED10(gSlotBase);
+    temp_fs1 = getSlotBaseFloat(gSlotBase);
     if (M2C_FIELD(arg0, s32 *, 0x78) & 0x10000)
     {
         uvGfxStatePush();
@@ -166,7 +166,7 @@ void func_802B8B98(void *arg0, s32 arg1) {
                     spD4 = temp_a0_2;
                     if ((0.01f < getStatCurrent(temp_a0_2)) && (func_802BA0B4(arg0, arg1, spD4, &sp170, &sp16C, &sp168, &sp164, &sp160, &sp15C) != 0))
                     {
-                        func_802BA8A4(arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, NULL, 0, 0xFF, 0x80, 0x3F800000);
+                        drawHudIconQuads(arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, NULL, 0, 0xFF, 0x80, 0x3F800000);
                     }
                 }
                 var_s1 += 1;
@@ -270,19 +270,19 @@ block_46:
                         if (var_fa0 > (__repair_pin_3 = 1.0f))
                         {
                             sp158 = var_fa0;
-                            do { func_802BA8A4(*(void **)&var_fa0, arg0, sp170, sp16C, (void *)0x71, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, 1.0f); } while (0);
+                            do { drawHudIconQuads(*(void **)&var_fa0, arg0, sp170, sp16C, (void *)0x71, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, 1.0f); } while (0);
                         }
-                        if ((sp168 == (void *)0x72) && (sp158 = var_fa0, (func_802BCEBC(arg0, M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), s32 *, 0x6F94)) != 0)))
+                        if ((sp168 == (void *)0x72) && (sp158 = var_fa0, (isTargetInRange(arg0, M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), s32 *, 0x6F94)) != 0)))
                         {
                             temp_fv0_2 = temp_fs1 - (f32) (s32) temp_fs1;
                             if ((temp_fv0_2 < D_80341730) || ((temp_fv0_2 > (__repair_pin_4 = 0.5f)) && (temp_fv0_2 < D_80341734)))
                             {
-                                func_802BA8A4(*(void **)&var_fa0, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0);
+                                drawHudIconQuads(*(void **)&var_fa0, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0);
                             }
                         }
                         else
                         {
-                            func_802BA8A4(*(void **)&var_fa0, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0);
+                            drawHudIconQuads(*(void **)&var_fa0, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0);
                         }
                     }
                 }
@@ -380,19 +380,19 @@ block_91:
                 if (var_fa0_2 > (__repair_pin_3 = 1.0f))
                 {
                     sp158 = var_fa0_2;
-                    func_802BA8A4(*(void **)&var_fa0_2, arg0, sp170, sp16C, (void *)0x71, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, 1.0f);
+                    drawHudIconQuads(*(void **)&var_fa0_2, arg0, sp170, sp16C, (void *)0x71, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, 1.0f);
                 }
-                if ((sp168 == (void *)0x72) && (sp158 = var_fa0_2, (func_802BCEBC(arg0, M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), s32 *, 0x7050)) != 0)))
+                if ((sp168 == (void *)0x72) && (sp158 = var_fa0_2, (isTargetInRange(arg0, M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), s32 *, 0x7050)) != 0)))
                 {
                     temp_fv0_4 = temp_fs1 - (f32) (s32) temp_fs1;
                     if ((temp_fv0_4 < D_8034173C) || ((temp_fv0_4 > (__repair_pin_4 = 0.5f)) && (temp_fv0_4 < D_80341740)))
                     {
-                        func_802BA8A4(*(void **)&var_fa0_2, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_2);
+                        drawHudIconQuads(*(void **)&var_fa0_2, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_2);
                     }
                 }
                 else
                 {
-                    func_802BA8A4(*(void **)&var_fa0_2, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_2);
+                    drawHudIconQuads(*(void **)&var_fa0_2, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_2);
                 }
             }
             var_s0_3 += 4;
@@ -487,17 +487,17 @@ block_135:
                 if ((sp168 == (void *)0x72) || (sp168 == (void *)0x73))
                 {
                     sp158 = var_fa0_3;
-                    if (func_802BCF98(arg0) != 0)
+                    if (isTargetAimedAt(arg0) != 0)
                     {
                         temp_fv0_6 = temp_fs1 - (f32) (s32) temp_fs1;
                         if ((temp_fv0_6 < D_80341744) || ((temp_fv0_6 > (__repair_pin_4 = 0.5f)) && (temp_fv0_6 < D_80341748)))
                         {
-                            func_802BA8A4(*(void **)&var_fa0_3, arg0, sp170, sp16C, sp168, (void *)0xFFF, (void *)0xFFF, (void *)0xFFF, 0xFF, 0, 0, 0x80, var_fa0_3);
+                            drawHudIconQuads(*(void **)&var_fa0_3, arg0, sp170, sp16C, sp168, (void *)0xFFF, (void *)0xFFF, (void *)0xFFF, 0xFF, 0, 0, 0x80, var_fa0_3);
                         }
                     }
                     else
                     {
-                        func_802BA8A4(*(void **)&var_fa0_3, arg0, sp170, sp16C, sp168, (void *)0xFFF, (void *)0xFFF, (void *)0xFFF, 0xFF, 0, 0, 0x80, var_fa0_3);
+                        drawHudIconQuads(*(void **)&var_fa0_3, arg0, sp170, sp16C, sp168, (void *)0xFFF, (void *)0xFFF, (void *)0xFFF, 0xFF, 0, 0, 0x80, var_fa0_3);
                     }
                 }
             }
@@ -605,19 +605,19 @@ block_182:
                         if (var_fa0_4 > 1.0f)
                         {
                             sp158 = var_fa0_4;
-                            func_802BA8A4(*(void **)&var_fa0_4, arg0, sp170, sp16C, (void *)0x71, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, 1.0f);
+                            drawHudIconQuads(*(void **)&var_fa0_4, arg0, sp170, sp16C, (void *)0x71, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, 1.0f);
                         }
-                        if ((sp168 == (void *)0x72) && (sp158 = var_fa0_4, (func_802BCEBC(arg0, (s32) (M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C)) != 0)))
+                        if ((sp168 == (void *)0x72) && (sp158 = var_fa0_4, (isTargetInRange(arg0, (s32) (M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C)) != 0)))
                         {
                             temp_fv0_8 = temp_fs1 - (f32) (s32) temp_fs1;
                             if ((temp_fv0_8 < D_80341750) || ((temp_fv0_8 > 0.5f) && (temp_fv0_8 < D_80341754)))
                             {
-                                func_802BA8A4(*(void **)&var_fa0_4, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_4);
+                                drawHudIconQuads(*(void **)&var_fa0_4, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_4);
                             }
                         }
                         else
                         {
-                            func_802BA8A4(*(void **)&var_fa0_4, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_4);
+                            drawHudIconQuads(*(void **)&var_fa0_4, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_4);
                         }
                     }
                 }
@@ -714,19 +714,19 @@ block_226:
                         if (var_fa0_5 > 1.0f)
                         {
                             sp158 = var_fa0_5;
-                            func_802BA8A4(*(void **)&var_fa0_5, arg0, sp170, sp16C, (void *)0x71, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, 1.0f);
+                            drawHudIconQuads(*(void **)&var_fa0_5, arg0, sp170, sp16C, (void *)0x71, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, 1.0f);
                         }
-                        if ((sp168 == (void *)0x72) && (sp158 = var_fa0_5, (func_802BCEBC(arg0, (s32) (M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C)) != 0)))
+                        if ((sp168 == (void *)0x72) && (sp158 = var_fa0_5, (isTargetInRange(arg0, (s32) (M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C)) != 0)))
                         {
                             temp_fv0_10 = temp_fs1 - (f32) (s32) temp_fs1;
                             if ((temp_fv0_10 < D_8034175C) || ((temp_fv0_10 > 0.5f) && (temp_fv0_10 < D_80341760)))
                             {
-                                func_802BA8A4(*(void **)&var_fa0_5, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_5);
+                                drawHudIconQuads(*(void **)&var_fa0_5, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_5);
                             }
                         }
                         else
                         {
-                            func_802BA8A4(*(void **)&var_fa0_5, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_5);
+                            drawHudIconQuads(*(void **)&var_fa0_5, arg0, sp170, sp16C, sp168, sp164, sp160, sp15C, 0xFF, 0, 0, 0x80, var_fa0_5);
                         }
                     }
                 }

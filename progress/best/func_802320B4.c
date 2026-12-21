@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8020802C(void *, f32, f32, f32, f32);      /* extern */
-s32 func_802080BC(void *, void *, f32, f32, f32, f32); /* extern */
+s32 allPointsAbovePlane(void *, f32, f32, f32, f32);      /* extern */
+s32 isPointWithinPlane(void *, void *, f32, f32, f32, f32); /* extern */
 s32 computeVertexBounds();
-s32 func_80218C74();
-f32 func_8022AA40(f32, f32);                        /* extern */
+s32 rotateVec2ByQuarterTurns();
+f32 f32Sqrt(f32, f32);                        /* extern */
 s32 debugPrintf();
 s32 func_802326D0();
 s32 func_8023288C(s16 *, s16 *, u16 *, f32, f32, f32, f32, f32, f32, f32, s32, f32, f32); /* extern */
-extern void *gChanState;
+extern void *chanState;
 extern char sUvTerraDrawNqsAssertMsg[];
 extern f32 sParallelEdgeSentinel;
 extern char gPendingRecordTable[];
@@ -105,7 +105,7 @@ void func_802320B4(u8 *arg0, u8 arg1) {
     char *var_v1;
 
     gPendingRecordCount = 0;
-    temp_v0 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 4) + ((arg1 & 0xFF) * 4));
+    temp_v0 = *(s32 *)(M2C_FIELD(chanState, s32 *, 4) + ((arg1 & 0xFF) * 4));
     if (temp_v0 != NULL) {
         spC8 = temp_v0;
         computeVertexBounds(arg0, arg0 + 0x2AC);
@@ -200,7 +200,7 @@ void func_802320B4(u8 *arg0, u8 arg1) {
                                 sp148 = M2C_FIELD(temp_s0, f32 *, 0x1C);
                                 temp_v0_4 = M2C_FIELD(temp_s2, u8 *, 0x48);
                                 if (temp_v0_4 != 0) {
-                                    do { func_80218C74((s16) ((s32) temp_v0_4 * -1), &sp14C, &sp148); } while (0);
+                                    do { rotateVec2ByQuarterTurns((s16) ((s32) temp_v0_4 * -1), &sp14C, &sp148); } while (0);
                                 }
                                 sp14C += M2C_FIELD(temp_s2, f32 *, 0x30);
                                 sp148 += M2C_FIELD(temp_s2, f32 *, 0x34);
@@ -208,9 +208,9 @@ void func_802320B4(u8 *arg0, u8 arg1) {
                                 temp_fs0 = sp14C - M2C_FIELD(arg0, f32 *, 0x108);
                                 temp_fs1 = sp148 - M2C_FIELD(arg0, f32 *, 0x10C);
                                 temp_fs2 = temp_fv0_3 - M2C_FIELD(arg0, f32 *, 0x110);
-                                if (func_802080BC(arg0 + 0x188, temp_s3, sp14C, sp148, temp_fv0_3, M2C_FIELD(temp_s0, f32 *, 0x24)) == 0) {
+                                if (isPointWithinPlane(arg0 + 0x188, temp_s3, sp14C, sp148, temp_fv0_3, M2C_FIELD(temp_s0, f32 *, 0x24)) == 0) {
 
-                                } else if (func_8020802C(temp_s3, temp_fs0, temp_fs1, temp_fs2, M2C_FIELD(temp_s0, f32 *, 0x24)) == 0) {
+                                } else if (allPointsAbovePlane(temp_s3, temp_fs0, temp_fs1, temp_fs2, M2C_FIELD(temp_s0, f32 *, 0x24)) == 0) {
 
                                 } else {
                                     temp_fv0_4 = M2C_FIELD(temp_s2, f32 *, 0x30);
@@ -261,7 +261,7 @@ loop_38:
                                         temp_fv0_5 = M2C_FIELD(arg0, f32 *, 0x110) - M2C_FIELD(temp_s2, f32 *, 0x38);
                                         temp_fv1_4 = M2C_FIELD(arg0, f32 *, 0x108) - M2C_FIELD(temp_s2, f32 *, 0x30);
                                         temp_fa1_3 = M2C_FIELD(arg0, f32 *, 0x10C) - M2C_FIELD(temp_s2, f32 *, 0x34);
-                                        M2C_FIELD(temp_s0_3, f32 *, 8) = func_8022AA40((temp_fv0_5 * temp_fv0_5) + ((temp_fv1_4 * temp_fv1_4) + (temp_fa1_3 * temp_fa1_3)), temp_fa1_3);
+                                        M2C_FIELD(temp_s0_3, f32 *, 8) = f32Sqrt((temp_fv0_5 * temp_fv0_5) + ((temp_fv1_4 * temp_fv1_4) + (temp_fa1_3 * temp_fa1_3)), temp_fa1_3);
                                         temp_t5 = gPendingRecordCount + 1;
                                         gPendingRecordCount = temp_t5;
                                         if (temp_t5 >= 0x40) {

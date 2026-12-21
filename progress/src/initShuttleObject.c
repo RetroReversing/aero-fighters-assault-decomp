@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
-s32 uvDobjAllocId();                                /* extern */
+s32 allocEntityId();                                /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_802D2774(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802D2890(void *, M2C_UNK);             /* extern */
-void func_802D4F90(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32); /* extern */
+M2C_UNK setSubObjectTimer(void *, M2C_UNK);             /* extern */
+void storePathPoint(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32); /* extern */
 f32 func_803096D8(f32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK func_80318E00(void *, f32);                 /* extern */
 extern M2C_UNK D_80329318;
@@ -38,7 +38,7 @@ extern f32 D_80344E24;
     void *temp_v0_4;
     void *temp_v0_5;
 
-    dobjId = uvDobjAllocId();
+    dobjId = allocEntityId();
     dobjId = dobjId;
     M2C_FIELD(shuttle, s32 *, 4) = dobjId;
     if (dobjId == 0xFFFF) {
@@ -54,10 +54,10 @@ extern f32 D_80344E24;
     M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, s32), 0xA4)(M2C_FIELD(temp_v0_3, s16 *, 0xA0) + shuttle + 0x1A4, M2C_FIELD(shuttle, s32 *, 4));
     do { temp_v0_4 = M2C_FIELD(shuttle, M2C_UNK **, 0x27C); } while (0);
     M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, f32), 0x9C)(M2C_FIELD(temp_v0_4, s16 *, 0x98) + shuttle + 0x1A4, 0.0f);
-    func_802D2890(subObj, 0x447A0000);
+    setSubObjectTimer(subObj, 0x447A0000);
     func_802D2774(subObj, 0);
-    func_802D4F90(subObj, 0, 0xC3480000, 0xC3870000, 100.0f);
-    func_802D4F90(subObj, 1, 0xC3480000, 0xC3870000, D_80344E24);
+    storePathPoint(subObj, 0, 0xC3480000, 0xC3870000, 100.0f);
+    storePathPoint(subObj, 1, 0xC3480000, 0xC3870000, D_80344E24);
     temp_v0_5 = M2C_FIELD(shuttle, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0_5, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_5, s16 *, 0xB0) + shuttle, 2);
     M2C_FIELD(shuttle, f32 *, 0x44) = 2.0f;

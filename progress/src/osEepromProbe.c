@@ -12,24 +12,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80245AD0();                            /* extern */
-M2C_UNK func_80245B14();                            /* extern */
+M2C_UNK osSiGetAccess();                            /* extern */
+M2C_UNK osSiRelAccess();                            /* extern */
 s32 __osEepStatus(s32, u16 *);                      /* extern */
 
-s32 osEepromProbe(s32 arg0) {
+/* Returns 1 if an EEPROM answers a status query on the SI queue (type bit 0x8000 set), else 0. */ s32 osEepromProbe(s32 mq) {
     struct {
         u16 f18;
         s32 f1C;
     } __repair_frame;
 
     __repair_frame.f1C = 0;
-    func_80245AD0();
-    __repair_frame.f1C = __osEepStatus(arg0, &__repair_frame);
+    osSiGetAccess();
+    __repair_frame.f1C = __osEepStatus(mq, &__repair_frame);
     if ((__repair_frame.f1C == 0) && (__repair_frame.f18 & 0x8000)) {
         __repair_frame.f1C = 1;
     } else {
         __repair_frame.f1C = 0;
     }
-    func_80245B14();
+    osSiRelAccess();
     return __repair_frame.f1C;
 }

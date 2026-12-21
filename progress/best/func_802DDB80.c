@@ -16,22 +16,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 f32 func_80223F4C(s32, s32); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-s32 func_802AED18(void *); /* matched callee */
+s32 getActiveVehicle(void *); /* matched callee */
 void func_802BCE94(void *); /* matched callee */
 f32 func_802D2574(void *); /* matched callee */
 f32 func_802D25E8(void *); /* matched callee */
 u8 func_802D26F0(void *); /* matched callee */
-s32 func_802D2994(void *); /* matched callee */
-s32 func_80318350(void *); /* matched callee */
+s32 isSlotFieldInRange(void *); /* matched callee */
+s32 getVehicleObj(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void *getAuxSlot(void *, M2C_UNK);               /* extern */
 s32 getObjectSlot();            /* extern */
 s32 func_802AFD20(void *);                          /* extern */
-f32 func_802CF768(f32 *, f32);                      /* extern */
-f32 func_802CF808(f32 *, f32);                      /* extern */
+f32 getPlanarAngleBetween(f32 *, f32);                      /* extern */
+f32 getVertAngleBetween(f32 *, f32);                      /* extern */
 M2C_UNK func_802CF9F8(f32, M2C_UNK *, M2C_UNK *);   /* extern */
 M2C_UNK func_802CFC28(f32, M2C_UNK *, M2C_UNK *);   /* extern */
 M2C_UNK mtxRotateAxis();      /* extern */
@@ -116,7 +116,7 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
             var_a3 = 0xC;
         } else {
             sp104 = var_fv0;
-            temp_v0 = func_802AED18(gVehicleManager);
+            temp_v0 = getActiveVehicle(gVehicleManager);
             temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x6C);
             
             if (M2C_FIELD(temp_v1, s32 (**)(void *), 0xAC)(M2C_FIELD(temp_v1, s16 *, 0xA8) + temp_v0) != 6) {
@@ -143,7 +143,7 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
         M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, f32), 0x64)(M2C_FIELD(temp_v0_3, s16 *, 0x60) + arg0, arg2);
         spE8 = func_802D2574(M2C_FIELD(arg0, M2C_UNK **, 0xC));
         spE0 = D_80343BC0 - (0.25f * (spE8 - func_802D25E8(M2C_FIELD(arg0, M2C_UNK **, 0xC))));
-        temp_v0_4 = func_802AED18(gVehicleManager);
+        temp_v0_4 = getActiveVehicle(gVehicleManager);
         temp_v1_2 = M2C_FIELD(temp_v0_4, M2C_UNK **, 0x6C);
         M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, f32, f32), 0xB4)(M2C_FIELD(temp_v1_2, s16 *, 0xB0) + temp_v0_4, arg2, spE0);
         return;
@@ -243,13 +243,13 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
         } else {
             M2C_FIELD(spF8, s32 *, 0x78) = (s32) (M2C_FIELD(spF8, s32 *, 0x78) & ~0xFF3);
         }
-        if (func_802D2994(func_80318350(M2C_FIELD(arg0, M2C_UNK **, 0xE8))) != 0) {
+        if (isSlotFieldInRange(getVehicleObj(M2C_FIELD(arg0, M2C_UNK **, 0xE8))) != 0) {
             M2C_FIELD(arg0, M2C_UNK **, 0xE8) = func_80319298(arg0);
         }
         temp_v1_3 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
         temp_v0_7 = M2C_FIELD(temp_v1_3, M2C_UNK **, 0xD8);
         M2C_FIELD(temp_v0_7, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v0_7, s16 *, 0x10) + temp_v1_3, &sp8C);
-        temp_v0_8 = func_80318350(M2C_FIELD(arg0, M2C_UNK **, 0xE8));
+        temp_v0_8 = getVehicleObj(M2C_FIELD(arg0, M2C_UNK **, 0xE8));
         temp_v1_4 = M2C_FIELD(temp_v0_8, M2C_UNK **, 0xD8);
         M2C_FIELD(temp_v1_4, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v1_4, s16 *, 0x10) + temp_v0_8, &sp4C);
         if (spF4 == 0) {
@@ -268,11 +268,11 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
         M2C_FIELD(arg0, f32 *, 0x634) = sp3C;
         M2C_FIELD(arg0, f32 *, 0x638) = sp38;
         M2C_FIELD(arg0, f32 *, 0x63C) = sp34;
-        sp44 = func_802CF768(temp_a0, arg2);
-        sp40 = func_802CF808(sp24, arg2);
+        sp44 = getPlanarAngleBetween(temp_a0, arg2);
+        sp40 = getVertAngleBetween(sp24, arg2);
         mtxRotateAxis(M2C_BITS_F32(sp24), sp44, M2C_BITS_F32(122U));
         mtxRotateAxis(M2C_BITS_F32(sp24), -sp40 * D_80343BD8, M2C_BITS_F32(120U));
-        copy_matrix(*(void **)&arg2, sp24);
+        mtxCopy(*(void **)&arg2, sp24);
         return;
     case 12:
         temp_v0_9 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);

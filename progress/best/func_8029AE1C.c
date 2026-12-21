@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK mtxTranslateBy(M2C_UNK *, M2C_UNK, f32, f32); /* extern */
-M2C_UNK func_802C5364(void *, f32, M2C_UNK, M2C_UNK *, f32); /* extern */
+M2C_UNK updateObjectBursts(void *, f32, M2C_UNK, M2C_UNK *, f32); /* extern */
 M2C_UNK actorDispatchMode(void *, f32, M2C_UNK);        /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK); /* extern */
 M2C_UNK func_802E78FC(s32);                         /* extern */
 M2C_UNK func_803142F8(void *, f32, M2C_UNK);        /* extern */
 f32 updateTargetLink(void *);                          /* extern */
-void *func_80318350(s32);                           /* extern */
+void *getVehicleObj(s32);                           /* extern */
 
 void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
   u8 * arg0;
@@ -62,7 +62,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
         do {
             if (M2C_FIELD(var_s1, f32 *, 0x1484) > 0.0f) {
                 temp_s2 = (void *)(arg0); temp_s2 = (void *)((char *)temp_s2 + (s32)((var_s0 * 0x194) + 0x300));
-                func_802C5364(temp_s2, arg1, arg2, &sp170, updateTargetLink(arg0));
+                updateObjectBursts(temp_s2, arg1, arg2, &sp170, updateTargetLink(arg0));
                 actorDispatchMode(temp_s2, arg1, arg2);
             }
             var_s0 += 1;
@@ -78,7 +78,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
             do {
                 if (M2C_FIELD(((u8 *) (arg0) + var_s0 * 4), f32 *, 0x14A4) > 0.0f) {
                     temp_s2_2 = arg0 + (var_s0 * 0x1A0) + 0xFA0;
-                    func_802C5364(temp_s2_2, arg1, arg2, &sp170, updateTargetLink(arg0));
+                    updateObjectBursts(temp_s2_2, arg1, arg2, &sp170, updateTargetLink(arg0));
                     func_803142F8(temp_s2_2, arg1, arg2);
                 }
                 var_s0 += 1;
@@ -89,7 +89,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
         do {
             if (M2C_FIELD(var_s1, f32 *, 0x149C) > 0.0f) {
                 temp_s2_3 = arg0 + (var_s0 * 0x194) + 0xC78;
-                func_802C5364(temp_s2_3, arg1, arg2, &sp170, updateTargetLink(arg0));
+                updateObjectBursts(temp_s2_3, arg1, arg2, &sp170, updateTargetLink(arg0));
                 actorDispatchMode(temp_s2_3, arg1, arg2);
             }
             var_s0 += 1;
@@ -102,7 +102,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
                 M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v0, s16 *, 0x10) + var_s1_b1, &sp120);
                 mtxRotateAxis(&sp120, 3.141594f, 0x7A);
                 mtxTranslateBy(&sp120, 0, 60.0f, 40.0f);
-                temp_v0_3 = func_80318350(M2C_FIELD(arg0, s32 *, 0x14D0));
+                temp_v0_3 = getVehicleObj(M2C_FIELD(arg0, s32 *, 0x14D0));
                 temp_v1_2 = M2C_FIELD(temp_v0_3, M2C_UNK **, 0xD8);
                 M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_2, s16 *, 0xA8) + temp_v0_3, &sp120);
                 func_802E78FC(M2C_FIELD(arg0, s32 *, 0x14D0));
@@ -115,7 +115,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
                 M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v0, s16 *, 0x10) + temp_v1_3, &spDC);
                 mtxRotateAxis(&spDC, 3.141594f, 0x7A);
                 mtxTranslateBy(&spDC, 0, 60.0f, 40.0f);
-                temp_v0_5 = func_80318350(M2C_FIELD(arg0, s32 *, 0x14D4));
+                temp_v0_5 = getVehicleObj(M2C_FIELD(arg0, s32 *, 0x14D4));
                 temp_v1_4 = M2C_FIELD(temp_v0_5, M2C_UNK **, 0xD8);
                 M2C_FIELD(temp_v1_4, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_4, s16 *, 0xA8) + temp_v0_5, &spDC);
                 func_802E78FC(M2C_FIELD(arg0, s32 *, 0x14D4));
@@ -128,7 +128,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
                 M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v0, s16 *, 0x10) + temp_v1_5, &sp9C);
                 mtxRotateAxis(&sp9C, 3.141594f, 0x7A);
                 mtxTranslateBy(&sp9C, 0, 60.0f, 40.0f);
-                temp_v0_7 = func_80318350(M2C_FIELD(arg0, s32 *, 0x14D8));
+                temp_v0_7 = getVehicleObj(M2C_FIELD(arg0, s32 *, 0x14D8));
                 temp_v1_6 = M2C_FIELD(temp_v0_7, M2C_UNK **, 0xD8);
                 M2C_FIELD(temp_v1_6, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_6, s16 *, 0xA8) + temp_v0_7, &sp9C);
                 func_802E78FC(M2C_FIELD(arg0, s32 *, 0x14D8));
@@ -141,7 +141,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
                 M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v0, s16 *, 0x10) + temp_v1_7, &sp5C);
                 mtxRotateAxis(&sp5C, 3.141594f, 0x7A);
                 mtxTranslateBy(&sp5C, 0, 60.0f, 40.0f);
-                temp_v0_9 = func_80318350(M2C_FIELD(arg0, s32 *, 0x14DC));
+                temp_v0_9 = getVehicleObj(M2C_FIELD(arg0, s32 *, 0x14DC));
                 temp_v1_8 = M2C_FIELD(temp_v0_9, M2C_UNK **, 0xD8);
                 M2C_FIELD(temp_v1_8, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_8, s16 *, 0xA8) + temp_v0_9, &sp5C);
                 func_802E78FC(M2C_FIELD(arg0, s32 *, 0x14DC));

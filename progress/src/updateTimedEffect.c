@@ -1,7 +1,7 @@
-s32 copy_matrix(void *, s32 *);
+s32 mtxCopy(void *, s32 *);
 f32 randomUnitFloat(void);
 s32 setObjScale(s32, f32);
-s32 func_802AA268(s32, s32 *, s32, s32);
+s32 spawnEffectObj(s32, s32 *, s32, s32);
 s32 math_mtx4Identity(s32 *);
 extern s32 gSlotBase;
 
@@ -19,7 +19,7 @@ extern s32 gSlotBase;
         objPtr = *(s32 **)effect;
         (*(void (**)(void *, void *))((s8 *)vtbl + 0x64))((s8 *)objPtr + *(s16 *)((s8 *)vtbl + 0x60), worldMtx);
     }
-    copy_matrix(effect + 0xC, (s32 *)worldMtx);
+    mtxCopy(effect + 0xC, (s32 *)worldMtx);
     effect[0xB4] = 1;
     do { if (*(f32 *)(effect + 0xF8) <= 5.0f && effect[0x104] != 0 && *(f32 *)(effect + 0x100) <= *(f32 *)(effect + 0xF8)) {
       f32 burstDelay;
@@ -32,7 +32,7 @@ extern s32 gSlotBase;
         localMtx[12] = worldMtx[12];
         localMtx[13] = worldMtx[13];
         localMtx[14] = worldMtx[14];
-        burstHandle = func_802AA268(burstSfxId, (s32 *)worldMtx, 0, 0x3F666666);
+        burstHandle = spawnEffectObj(burstSfxId, (s32 *)worldMtx, 0, 0x3F666666);
         do { if (burstHandle != 0) {
             setObjScale(burstHandle, burstDelay);
         } } while (0);

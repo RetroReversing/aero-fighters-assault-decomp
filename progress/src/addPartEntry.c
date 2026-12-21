@@ -1,11 +1,11 @@
-void addPartEntry(u8 *arg0, s32 arg1, f32 arg2, f32 arg3) {
-    u8 temp_v0;
+/* Appends a part id to the object's entry list (up to five entries, count at +0x48) and stores two float values in parallel arrays for that entry. */ void addPartEntry(u8 *obj, s32 partId, f32 valueAt30, f32 valueAt18) {
+    u8 count;
 
-    temp_v0 = *(u8 *)(arg0 + 0x48);
-    if ((s32) temp_v0 < 5) {
-        *(s32 *)(arg0 + (temp_v0 * 4)) = arg1;
-        *(f32 *)(arg0 + (*(u8 *)(arg0 + 0x48) * 4) + 0x18) = arg3;
-        *(f32 *)(arg0 + (*(u8 *)(arg0 + 0x48) * 4) + 0x30) = arg2;
-        *(u8 *)(arg0 + 0x48) = *(u8 *)(arg0 + 0x48) + 1;
+    count = *(u8 *)(obj + 0x48);
+    if ((s32) count < 5) {
+        *(s32 *)(obj + (count * 4)) = partId;
+        *(f32 *)(obj + (*(u8 *)(obj + 0x48) * 4) + 0x18) = valueAt18;
+        *(f32 *)(obj + (*(u8 *)(obj + 0x48) * 4) + 0x30) = valueAt30;
+        *(u8 *)(obj + 0x48) = *(u8 *)(obj + 0x48) + 1;
     }
 }

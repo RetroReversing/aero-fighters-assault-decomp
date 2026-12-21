@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 s32 memsetBytes(u8 *, s32, s32);      /* extern */
 s32 eepromFileWrite(u8 *, s32, s32);      /* extern */
 s32 debugPrintf(s32 *, s8); /* extern */
-s32 func_802AED98(s32);                             /* extern */
-s32 func_8030CDE0(s32);                         /* extern */
+s32 getObjModelId(s32);                             /* extern */
+s32 setCraftSelectCodeFromKey(s32);                         /* extern */
 extern s32 gSlotBase;
 extern u8 sGameMode;
-extern u8 D_8032AA90;
+extern u8 gMenuCheatEnabled;
 extern s32 D_8032AA94;
 extern s32 D_8032AAC8;
 extern s32 D_8032AB04;
@@ -62,7 +62,7 @@ extern u8 D_80348A18;
 extern s8 D_80348A20;
 extern s8 D_80348A4C;
 extern s8 D_80348A4E;
-extern s32 D_80348B50;
+extern s32 menuCursorFlags;
 extern s32 D_80348B58;
 extern s32 D_80348B64;
 extern u8 D_80348B6D;
@@ -93,7 +93,7 @@ s32 func_8030BFA0(s32 arg0) {
     u8 temp_v1;
 
     if ((sGameMode != 0xC) && (sGameMode != 0xD) && (sGameMode != 0xE)) {
-        func_8030CDE0(func_802AED98(gSlotBase));
+        setCraftSelectCodeFromKey(getObjModelId(gSlotBase));
     }
     memsetBytes(&D_80348950, 0, 0xFE);
     D_80348A4C = 0x6C;
@@ -127,49 +127,49 @@ s32 func_8030BFA0(s32 arg0) {
         var_a0_2 += 1;
         (*(u8 *)((s8 *)var_v0_2 + 0x14)) = temp_v1;
     } while ((u32) var_v0_2 < (u32) &D_80348953);
-    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x28)) >> 0x18);
-    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x28)) >> 0x10);
-    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x28)) >> 8);
-    D_80348968 = (u8) (*(s32 *)((s8 *)&D_80348B50 + 0x28));
-    D_80348968 = (*(u8 *)((s8 *)&D_80348B50 + 0x2F));
-    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x30)) >> 0x18);
-    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x30)) >> 0x10);
-    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x30)) >> 8);
-    D_80348970 = (u8) (*(s32 *)((s8 *)&D_80348B50 + 0x30));
-    D_80348970 = (*(u8 *)((s8 *)&D_80348B50 + 0x37));
-    D_80348970 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x38)) >> 0x18);
-    D_80348970 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x38)) >> 0x10);
-    D_80348970 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x38)) >> 8);
-    D_80348970 = (u8) (*(s32 *)((s8 *)&D_80348B50 + 0x38));
-    D_80348970 = (*(u8 *)((s8 *)&D_80348B50 + 0x3F));
-    D_80348970 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x40)) >> 0x18);
-    D_80348978 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x40)) >> 0x10);
-    D_80348978 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x40)) >> 8);
-    D_80348978 = (u8) (*(s32 *)((s8 *)&D_80348B50 + 0x40));
-    D_80348978 = (*(u8 *)((s8 *)&D_80348B50 + 0x47));
-    D_80348978 = (*(u8 *)((s8 *)&D_80348B50 + 0x48));
-    D_80348978 = (*(u8 *)((s8 *)&D_80348B50 + 0x4A));
-    D_80348978 = (*(u8 *)((s8 *)&D_80348B50 + 0x4B));
-    D_80348978 = (*(u8 *)((s8 *)&D_80348B50 + 0x4E));
-    D_80348980 = (*(u8 *)((s8 *)&D_80348B50 + 0x4F));
-    D_80348980 = (*(u8 *)((s8 *)&D_80348B50 + 0x51));
-    D_80348980 = (u8) ((s32) (*(u16 *)((s8 *)&D_80348B50 + 0x52)) >> 8);
-    D_80348980 = (u8) (*(u16 *)((s8 *)&D_80348B50 + 0x52));
-    (*(s32 *)((s8 *)&D_80348B50 + 0x54)) = (s32) (*(s32 *)((s8 *)&D_80348B50 + 4));
-    D_80348980 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 4)) >> 0x18);
-    D_80348980 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x54)) >> 0x10);
-    D_80348980 = (u8) ((s32) (*(s32 *)((s8 *)&D_80348B50 + 0x54)) >> 8);
-    D_80348980 = (u8) (*(s32 *)((s8 *)&D_80348B50 + 0x54));
-    D_8034898C = (*(u8 *)((s8 *)&D_80348B50 + 0x5C));
-    D_8034898C = (*(u8 *)((s8 *)&D_80348B50 + 0x5D));
-    D_8034898C = (*(u8 *)((s8 *)&D_80348B50 + 0x5E));
-    D_8034898C = (*(u8 *)((s8 *)&D_80348B50 + 0x5F));
-    D_80348990 = (*(u8 *)((s8 *)&D_80348B50 + 0x60));
-    D_80348990 = (*(u8 *)((s8 *)&D_80348B50 + 0x61));
-    D_80348990 = (*(u8 *)((s8 *)&D_80348B50 + 0x62));
-    D_80348990 = (*(u8 *)((s8 *)&D_80348B50 + 0x63));
-    D_80348990 = (*(u8 *)((s8 *)&D_80348B50 + 0x64));
-    D_80348990 = (*(u8 *)((s8 *)&D_80348B50 + 0x66));
+    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x28)) >> 0x18);
+    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x28)) >> 0x10);
+    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x28)) >> 8);
+    D_80348968 = (u8) (*(s32 *)((s8 *)&menuCursorFlags + 0x28));
+    D_80348968 = (*(u8 *)((s8 *)&menuCursorFlags + 0x2F));
+    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x30)) >> 0x18);
+    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x30)) >> 0x10);
+    D_80348968 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x30)) >> 8);
+    D_80348970 = (u8) (*(s32 *)((s8 *)&menuCursorFlags + 0x30));
+    D_80348970 = (*(u8 *)((s8 *)&menuCursorFlags + 0x37));
+    D_80348970 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x38)) >> 0x18);
+    D_80348970 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x38)) >> 0x10);
+    D_80348970 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x38)) >> 8);
+    D_80348970 = (u8) (*(s32 *)((s8 *)&menuCursorFlags + 0x38));
+    D_80348970 = (*(u8 *)((s8 *)&menuCursorFlags + 0x3F));
+    D_80348970 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x40)) >> 0x18);
+    D_80348978 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x40)) >> 0x10);
+    D_80348978 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x40)) >> 8);
+    D_80348978 = (u8) (*(s32 *)((s8 *)&menuCursorFlags + 0x40));
+    D_80348978 = (*(u8 *)((s8 *)&menuCursorFlags + 0x47));
+    D_80348978 = (*(u8 *)((s8 *)&menuCursorFlags + 0x48));
+    D_80348978 = (*(u8 *)((s8 *)&menuCursorFlags + 0x4A));
+    D_80348978 = (*(u8 *)((s8 *)&menuCursorFlags + 0x4B));
+    D_80348978 = (*(u8 *)((s8 *)&menuCursorFlags + 0x4E));
+    D_80348980 = (*(u8 *)((s8 *)&menuCursorFlags + 0x4F));
+    D_80348980 = (*(u8 *)((s8 *)&menuCursorFlags + 0x51));
+    D_80348980 = (u8) ((s32) (*(u16 *)((s8 *)&menuCursorFlags + 0x52)) >> 8);
+    D_80348980 = (u8) (*(u16 *)((s8 *)&menuCursorFlags + 0x52));
+    (*(s32 *)((s8 *)&menuCursorFlags + 0x54)) = (s32) (*(s32 *)((s8 *)&menuCursorFlags + 4));
+    D_80348980 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 4)) >> 0x18);
+    D_80348980 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x54)) >> 0x10);
+    D_80348980 = (u8) ((s32) (*(s32 *)((s8 *)&menuCursorFlags + 0x54)) >> 8);
+    D_80348980 = (u8) (*(s32 *)((s8 *)&menuCursorFlags + 0x54));
+    D_8034898C = (*(u8 *)((s8 *)&menuCursorFlags + 0x5C));
+    D_8034898C = (*(u8 *)((s8 *)&menuCursorFlags + 0x5D));
+    D_8034898C = (*(u8 *)((s8 *)&menuCursorFlags + 0x5E));
+    D_8034898C = (*(u8 *)((s8 *)&menuCursorFlags + 0x5F));
+    D_80348990 = (*(u8 *)((s8 *)&menuCursorFlags + 0x60));
+    D_80348990 = (*(u8 *)((s8 *)&menuCursorFlags + 0x61));
+    D_80348990 = (*(u8 *)((s8 *)&menuCursorFlags + 0x62));
+    D_80348990 = (*(u8 *)((s8 *)&menuCursorFlags + 0x63));
+    D_80348990 = (*(u8 *)((s8 *)&menuCursorFlags + 0x64));
+    D_80348990 = (*(u8 *)((s8 *)&menuCursorFlags + 0x66));
     D_80348990 = (u8) ((s32) (*(s32 *)((s8 *)&D_8032AA94 + 0)) >> 0x18);
     D_80348998 = (s8) ((s32) (*(s32 *)((s8 *)&D_8032AA94 + 0)) >> 0x10);
     D_80348998 = (s8) ((s32) (*(s32 *)((s8 *)&D_8032AA94 + 0)) >> 8);
@@ -276,12 +276,12 @@ s32 func_8030BFA0(s32 arg0) {
     D_80348A00 = (u8) ((s32) (*(s32 *)((s8 *)&D_8032AAC8 + 0x30)) >> 0x10);
     D_80348A00 = (u8) ((s32) (*(s32 *)((s8 *)&D_8032AAC8 + 0x30)) >> 8);
     D_80348A00 = (u8) (*(s32 *)((s8 *)&D_8032AAC8 + 0x30));
-    D_80348A00 = (*(u8 *)((s8 *)&D_80348B50 + 0x65));
-    D_80348A08 = (*(u8 *)((s8 *)&D_80348B50 + 0x67));
-    D_80348A08 = (*(u8 *)((s8 *)&D_80348B50 + 0x68));
-    D_80348A08 = (*(u8 *)((s8 *)&D_80348B50 + 0x69));
-    D_80348A08 = (*(u8 *)((s8 *)&D_80348B50 + 0x6A));
-    D_80348A08 = (*(u8 *)((s8 *)&D_80348B50 + 0x6B));
+    D_80348A00 = (*(u8 *)((s8 *)&menuCursorFlags + 0x65));
+    D_80348A08 = (*(u8 *)((s8 *)&menuCursorFlags + 0x67));
+    D_80348A08 = (*(u8 *)((s8 *)&menuCursorFlags + 0x68));
+    D_80348A08 = (*(u8 *)((s8 *)&menuCursorFlags + 0x69));
+    D_80348A08 = (*(u8 *)((s8 *)&menuCursorFlags + 0x6A));
+    D_80348A08 = (*(u8 *)((s8 *)&menuCursorFlags + 0x6B));
     do {
         temp_t4_2 = *var_a0_3;
         var_v0_3 += 2;
@@ -301,16 +301,16 @@ s32 func_8030BFA0(s32 arg0) {
     D_80348A18 = (*(u8 *)((s8 *)&D_80348B94 + 0));
     D_80348A18 = (*(u8 *)((s8 *)&D_80348B94 + 1));
     D_80348A18 = (*(u8 *)((s8 *)&D_80348B94 + 2));
-    D_80348A18 = (*(u8 *)((s8 *)&D_80348B50 + 0x4C));
-    D_80348A18 = (*(u8 *)((s8 *)&D_80348B50 + 0x4D));
+    D_80348A18 = (*(u8 *)((s8 *)&menuCursorFlags + 0x4C));
+    D_80348A18 = (*(u8 *)((s8 *)&menuCursorFlags + 0x4D));
     D_80348A18 = (u8) ((s32) D_80348BA8 >> 0x18);
     D_80348A18 = (u8) ((s32) D_80348BA8 >> 0x10);
-    D_80348A18 = (*(u8 *)((s8 *)&D_80348B50 + 0x49));
+    D_80348A18 = (*(u8 *)((s8 *)&menuCursorFlags + 0x49));
     D_80348A20 = (s8) ((s32) D_80348BA8 >> 8);
     D_80348A20 = (s8) D_80348BA8;
     var_v0_4 = &D_80348952;
-    D_80348A20 = (s8) ((s32) (*(u16 *)((s8 *)&D_80348B50 + 0)) >> 8);
-    D_80348A20 = (s8) (*(u16 *)((s8 *)&D_80348B50 + 0));
+    D_80348A20 = (s8) ((s32) (*(u16 *)((s8 *)&menuCursorFlags + 0)) >> 8);
+    D_80348A20 = (s8) (*(u16 *)((s8 *)&menuCursorFlags + 0));
     var_a1 = D_80348950 + D_80348951;
     do {
         temp_v0 = (*(u8 *)((s8 *)var_v0_4 + 2));
@@ -322,7 +322,7 @@ s32 func_8030BFA0(s32 arg0) {
     temp_t1 = var_a1 & 0xFF;
     D_80348A4E = temp_t1 | 0; D_80348A4E &= 0xFF;
     debugPrintf(&D_8032AB04, temp_t1);
-    if (D_8032AA90 != 0) {
+    if (gMenuCheatEnabled != 0) {
 
     } else {
         eepromFileWrite(&D_80348950, 0, 0x100);

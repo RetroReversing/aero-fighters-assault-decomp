@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern M2C_UNK sUvGfxStatePushStackFullMsg;
-extern s32 gDisplayStateFlags;
+extern s32 gGfxStateFlags;
 extern M2C_UNK gDisplayStateStack;
 extern u8 gDisplayStateStackDepth;
 
-void uvGfxStatePush(void) {
+/* Pushes the current display state flags onto the display state stack; logs and returns without pushing when the stack holds 0x1F entries. */ void uvGfxStatePush(void) {
     if ((s32) gDisplayStateStackDepth >= 0x1F) {
         debugPrintf(&sUvGfxStatePushStackFullMsg);
         return;
     }
-    *((M2C_UNK *)((s8 *)&gDisplayStateStack + (gDisplayStateStackDepth * 4))) = gDisplayStateFlags;
+    *((M2C_UNK *)((s8 *)&gDisplayStateStack + (gDisplayStateStackDepth * 4))) = gGfxStateFlags;
     gDisplayStateStackDepth += 1;
 }

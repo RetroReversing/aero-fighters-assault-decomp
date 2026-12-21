@@ -1,6 +1,6 @@
 void memsetBytes(s32, s32, s32);
 s32 allocPoolBlock(s32);
-extern u16 gActiveBufferIdx;
+extern u16 gActiveDrawBuf;
 extern s32 gGeomVtxRecBufs;
 extern s32 gGeomVtxRecBuf;
 extern u16 gGeomVtxBufIdx;
@@ -23,7 +23,7 @@ void func_8021F1B0(void)
   *((s32 *) (((char *) (&gGeomVtxRecBufs)) + 4)) = allocPoolBlock((*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
   memsetBytes(*((s32 *) (((char *) (&gGeomVtxRecBufs)) + 0)), 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
   memsetBytes(*((s32 *) (((char *) (&gGeomVtxRecBufs)) + 4)), 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
-  gGeomVtxBufIdx = gActiveBufferIdx;
+  gGeomVtxBufIdx = gActiveDrawBuf;
   var_a0 = 0;
   gGeomVtxRecBuf = *((&gGeomVtxRecBufs) + ((s16) gGeomVtxBufIdx));
   if (((s32) ((unsigned long long) (*((u16 *) (((char *) (&gPoolConfig)) + 0x24))))) > 0)

@@ -23,13 +23,13 @@ void func_8022331C(void); /* matched callee */
 s32 textCenteredX(s32, s32, s32); /* matched callee */
 void drawLabelBox(s32, u8, u8, u8, u8); /* matched callee */
 void drawTitleBanner(s32, u8, u8, u8, u8); /* matched callee */
-void func_802CED5C(void); /* matched callee */
+void drawOverlayPanel(void); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-void update_rgba(u8, u8, u8, u8); /* matched callee */
+void setTextRgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK uvVtxEndPoly();                            /* extern */
-M2C_UNK func_8022149C(f32 *);                       /* extern */
+M2C_UNK drawRotatedViewMatrix(f32 *);                       /* extern */
 M2C_UNK uploadModelMtx(M2C_UNK *);                   /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
@@ -69,7 +69,7 @@ void drawPauseMenu(PauseMenuState *pause, u8 mode) {
     math_mtx4Ortho(projMtx, 16.0f, 304.0f, 16.0f, 224.0f);
     uploadModelMtx(projMtx);
     math_mtx4Identity(viewMtx);
-    func_8022149C(viewMtx);
+    drawRotatedViewMatrix(viewMtx);
     uvGfxStateSetFlags(0x04C20000);
     setTextFontIndex(0);
     if (pause->cursor == 0) {
@@ -93,14 +93,14 @@ void drawPauseMenu(PauseMenuState *pause, u8 mode) {
             geomVtxRecAppend(0x126, 0x85, 0, 0, 0, 0, 0, 0, 0xCC);
             geomVtxRecAppend(0x19, 0x85, 0, 0, 0, 0, 0, 0, 0xCC);
             uvVtxEndPoly();
-            update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+            setTextRgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
             textX = textCenteredX((s32) &D_803263F4, 0, 0x140);
             if (pause->playerTwo != 0) {
                 drawTextAt(textX, 0xC4, &D_80326404);
             } else {
                 drawTextAt(textX, 0xC4, &D_80326418);
             }
-            update_rgba(0U, (u8) rowColours[1], 0U, 0xFFU);
+            setTextRgba(0U, (u8) rowColours[1], 0U, 0xFFU);
             textX = textCenteredX((s32) &D_8032642C, 0, 0x140);
             drawTextAt(textX, 0x79, &D_80326440);
         } else {
@@ -116,21 +116,21 @@ void drawPauseMenu(PauseMenuState *pause, u8 mode) {
             geomVtxRecAppend(0x126, 0xF0, 0, 0, 0, 0, 0, 0, 0xCC);
             geomVtxRecAppend(0x19, 0xF0, 0, 0, 0, 0, 0, 0, 0xCC);
             uvVtxEndPoly();
-            update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+            setTextRgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
             textX = textCenteredX((s32) &D_80326454, 0, 0x140);
             drawTextAt(textX, 0x22, &D_80326460);
-            update_rgba(0U, (u8) rowColours[0], 0U, 0xFFU);
+            setTextRgba(0U, (u8) rowColours[0], 0U, 0xFFU);
             textX = textCenteredX((s32) &D_8032646C, 0, 0x140);
             drawTextAt(textX, 0x6C, &D_8032647C);
         }
     } else {
         drawLabelBox((s32) &D_8032648C, 0xFFU, 0xFFU, 0xFFU, 0xFFU);
-        func_802CED5C();
-        update_rgba(0U, (u8) rowColours[1], 0U, 0xFFU);
+        drawOverlayPanel();
+        setTextRgba(0U, (u8) rowColours[1], 0U, 0xFFU);
         rowY = 0x7D;
         textX = textCenteredX((s32) &D_80326494, 0, 0x140);
         drawTextAt(textX, rowY, &D_803264A8);
-        update_rgba(0U, (u8) rowColours[0], 0U, 0xFFU);
+        setTextRgba(0U, (u8) rowColours[0], 0U, 0xFFU);
         textX = textCenteredX((s32) &D_803264BC, 0, 0x140);
         rowY -= 0xD;
         drawTextAt(textX, rowY, &D_803264CC);

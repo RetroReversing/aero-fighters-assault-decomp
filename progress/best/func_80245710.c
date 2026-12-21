@@ -1,7 +1,7 @@
 typedef struct { u8 b[0x28]; } Blk;
 void __osSiRawStartDma(s32, void *);
-void func_80245AD0(void);
-void func_80245B14(void);
+void osSiGetAccess(void);
+void osSiRelAccess(void);
 s32 __osPfsGetStatus(s32, s32);
 s32 __osPackRamReadData(s32, u16);
 s32 func_8024A640(void *);
@@ -21,7 +21,7 @@ s32 func_80245710(s32 arg0, s32 arg1, u16 arg2, u8 *arg3) {
     pad[0] = 0;
     __osContLastCmd = 2;
     s5 = 2;
-    func_80245AD0();
+    osSiGetAccess();
     __osPackRamReadData(arg1, arg2);
     __osSiRawStartDma(1, gContPifBuffer);
     osRecvMesg(arg0, 0, 1);
@@ -38,7 +38,7 @@ loop_1:
         if (sp54[0x26] != func_8024A640(&sp54[6])) {
             s4 = __osPfsGetStatus(arg0, arg1);
             if (s4 != 0) {
-                func_80245B14();
+                osSiRelAccess();
                 return s4;
             }
             s4 = 4;
@@ -64,6 +64,6 @@ loop_1:
             goto loop_1;
         }
     }
-    func_80245B14();
+    osSiRelAccess();
     return s4;
 }

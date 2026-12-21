@@ -1,7 +1,7 @@
 void uvDobjGetPosm(s32, s32, void *);
 void math_mtx4Mult(void *, void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_802C5364(void *, f32, f32, void *, f32);
+void updateObjectBursts(void *, f32, f32, void *, f32);
 void actorDispatchMode(void *, f32, f32);
 void func_803142F8(void *, f32, f32);
 
@@ -17,27 +17,27 @@ void func_803142F8(void *, f32, f32);
     math_mtx4Mult(partMtx, baseMtx, partMtx);
 
     if (0.0f < *(f32 *)((char *)vehicle + 0xB88)) {
-        func_802C5364((char *)vehicle + 0x380, drawX, drawY, partMtx, 0.0f);
+        updateObjectBursts((char *)vehicle + 0x380, drawX, drawY, partMtx, 0.0f);
         func_803142F8((char *)vehicle + 0x380, drawX, drawY);
     }
     if (0.0f < *(f32 *)((char *)vehicle + 0xB8C)) {
-        func_802C5364((char *)vehicle + 0x520, drawX, drawY, partMtx, 0.0f);
+        updateObjectBursts((char *)vehicle + 0x520, drawX, drawY, partMtx, 0.0f);
         func_803142F8((char *)vehicle + 0x520, drawX, drawY);
     }
     if (*(u8 *)((char *)vehicle + 0x366) != 0) {
-        func_802C5364((char *)vehicle + 0x6C0, drawX, drawY, baseMtx, 0.0f);
+        updateObjectBursts((char *)vehicle + 0x6C0, drawX, drawY, baseMtx, 0.0f);
         func_803142F8((char *)vehicle + 0x6C0, drawX, drawY);
 
         uvDobjGetPosm(*(s32 *)((char *)vehicle + 4), 2, sideMtx);
         mtxTranslateBy(sideMtx, 3.0f, 0.0f, 0.5f);
         math_mtx4Mult(sideMtx, partMtx, sideMtx);
-        func_802C5364((char *)vehicle + 0x860, drawX, drawY, sideMtx, 0.0f);
+        updateObjectBursts((char *)vehicle + 0x860, drawX, drawY, sideMtx, 0.0f);
         actorDispatchMode((char *)vehicle + 0x860, drawX, drawY);
 
         uvDobjGetPosm(*(s32 *)((char *)vehicle + 4), 4, sideMtx);
         mtxTranslateBy(sideMtx, -3.0f, 0.0f, 0.5f);
         math_mtx4Mult(sideMtx, partMtx, sideMtx);
-        func_802C5364((char *)vehicle + 0x9F4, drawX, drawY, sideMtx, 0.0f);
+        updateObjectBursts((char *)vehicle + 0x9F4, drawX, drawY, sideMtx, 0.0f);
         actorDispatchMode((char *)vehicle + 0x9F4, drawX, drawY);
     }
 }

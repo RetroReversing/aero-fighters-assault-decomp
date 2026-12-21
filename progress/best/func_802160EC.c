@@ -1,4 +1,4 @@
-s32 func_80218C74(void *, f32, u8);
+s32 rotateVec2ByQuarterTurns(void *, f32, u8);
 s32 func_802160EC(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5, f32 *arg6, u16 *arg7, s16 *arg8, u8 arg9)
 {
   int __repair_constant = 3;
@@ -94,7 +94,7 @@ s32 func_802160EC(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5
   sp20 = temp_fa0;
   sp27 = var_v0_2;
   __repair_addr = (char *) ((*((s32 *) (((char *) arg0) + 0x28))) + ((*arg7) * 0x4C));
-  func_80218C74(arg0, temp_fa1, *((u8 *) (((char *) __repair_addr) + 0x48)));
+  rotateVec2ByQuarterTurns(arg0, temp_fa1, *((u8 *) (((char *) __repair_addr) + 0x48)));
   if (var_v0_2 != 0)
   {
     *arg8 = 0;

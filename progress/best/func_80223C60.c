@@ -1,4 +1,4 @@
-s32 func_80231790(s32, u32);
+s32 initControllers(s32, u32);
 extern s8 gChannelRecords;
 extern s8 D_80275148;
 extern s8 D_8027514C;
@@ -41,7 +41,7 @@ void func_80223C60(void)
     *((s32 *) (((char *) var_a1) + (-8))) = 0;
   }
   while ((((u32) var_a1) < ((u32) __base_D_802751D8)) != 0);
-  temp_v0 = func_80231790(3, var_a1);
+  temp_v0 = initControllers(3, var_a1);
   if (temp_v0 & 1)
   {
     *__base_D_80275148 = 1;

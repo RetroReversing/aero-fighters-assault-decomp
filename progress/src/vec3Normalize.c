@@ -12,25 +12,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8022AA40(f32, f32);                        /* extern */
+f32 f32Sqrt(f32, f32);                        /* extern */
 
-s32 vec3Normalize(void *arg0, void *arg1) {
-    f32 temp_fa1;
-    f32 temp_ft4;
-    f32 temp_ft5;
-    f32 temp_fv0;
-    f32 temp_fv1;
+/* Normalizes the 3-float vector v into out; returns 0 and leaves out unchanged if v has zero length, otherwise 1. */ s32 vec3Normalize(void *out, void *v) {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 len;
+    f32 invLen;
 
-    temp_fa1 = M2C_FIELD(arg1, f32 *, 0);
-    temp_ft4 = M2C_FIELD(arg1, f32 *, 4);
-    temp_ft5 = M2C_FIELD(arg1, f32 *, 8);
-    temp_fv0 = func_8022AA40((temp_fa1 * temp_fa1) + (temp_ft4 * temp_ft4) + (temp_ft5 * temp_ft5), temp_fa1);
-    if (temp_fv0 == 0.0f) {
+    x = M2C_FIELD(v, f32 *, 0);
+    y = M2C_FIELD(v, f32 *, 4);
+    z = M2C_FIELD(v, f32 *, 8);
+    len = f32Sqrt((x * x) + (y * y) + (z * z), x);
+    if (len == 0.0f) {
         return 0;
     }
-    temp_fv1 = 1.0f / temp_fv0;
-    M2C_FIELD(arg0, f32 *, 0) = (f32) (temp_fa1 * temp_fv1);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) (temp_ft4 * temp_fv1);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) (temp_ft5 * temp_fv1);
+    invLen = 1.0f / len;
+    M2C_FIELD(out, f32 *, 0) = (f32) (x * invLen);
+    M2C_FIELD(out, f32 *, 4) = (f32) (y * invLen);
+    M2C_FIELD(out, f32 *, 8) = (f32) (z * invLen);
     return 1;
 }

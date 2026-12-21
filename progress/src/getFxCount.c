@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 gFxCount;
+extern s16 fxRecordCount;
 
 s16 getFxCount(void) {
-    return gFxCount;
+    return fxRecordCount;
 }

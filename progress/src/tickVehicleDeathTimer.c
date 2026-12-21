@@ -1,7 +1,7 @@
 s32 uvDobjSetModel(s32, s32);
 s32 getEntityPartMatrix(s32, s32, s32 *);
 s32 func_8028AD9C(s32, s32);
-s32 func_802AAA80(s32, s32 *);
+s32 vehicleAllocSecondarySlot(s32, s32 *);
 f32 scaleByLevelGap(u8 *, s32, f32, f32);
 extern s32 gVehicleManager;
 extern f32 D_8033F3A4;
@@ -28,7 +28,7 @@ extern f32 D_8033F3A8;
     }
     while (0);
     *((f32 *) (vehicle + 0x4C)) = D_8033F3A8;
-    mgrResult = func_802AAA80(gVehicleManager, partBuf);
+    mgrResult = vehicleAllocSecondarySlot(gVehicleManager, partBuf);
     if (mgrResult != 0)
     {
       func_8028AD9C(mgrResult, 0x41700000);

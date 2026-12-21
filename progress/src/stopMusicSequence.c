@@ -13,23 +13,23 @@ typedef s32 M2C_UNK32;
 #endif
 
 f64 getTimerSeconds(M2C_UNK);                         /* extern */
-M2C_UNK func_80207210(M2C_UNK);                     /* extern */
+M2C_UNK sampleClockRecord(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-s32 func_80237F60(s32);                             /* extern */
+s32 getMusicSeqpState(s32);                             /* extern */
 M2C_UNK alSeqpStop(s32);                         /* extern */
 extern s32 gMusicSeqPlayer;
 extern M2C_UNK sStrMSeqStopTimedOut;
 
-void stopMusicSequence(void) {
+/* Stops the music sequence player and waits up to 2 seconds for it to go idle, logging a timeout message if it does not. */ void stopMusicSequence(void) {
     alSeqpStop(gMusicSeqPlayer);
-    func_80207210(0x6A);
-    if (func_80237F60(gMusicSeqPlayer) != 0) {
+    sampleClockRecord(0x6A);
+    if (getMusicSeqpState(gMusicSeqPlayer) != 0) {
 loop_2:
         if (getTimerSeconds(0x6A) > 2.0) {
             debugPrintf(&sStrMSeqStopTimedOut);
             return;
         }
-        if (func_80237F60(gMusicSeqPlayer) == 0) {
+        if (getMusicSeqpState(gMusicSeqPlayer) == 0) {
 
         } else {
             goto loop_2;

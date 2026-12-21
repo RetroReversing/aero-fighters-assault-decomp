@@ -3,9 +3,9 @@ s32 getEntityPartMatrix();
 s32 uvDobjGetPosm();
 s32 uvDobjSetFlags();
 s32 mtxTranslateBy();
-s32 func_802AA424();
+s32 spawnBossPart();
 s32 func_802C572C();
-s32 func_802D6DC4();
+s32 setBossPattern();
 s32 func_802D6EA0();
 s32 math_mtx4Identity();
 extern char D_8032B594[];
@@ -43,7 +43,7 @@ void func_80314FC4(u8 *arg0_in)
       getEntityPartMatrix(*(s32 *)(arg0 + 4), 0, sp34);
       for (i = 4; i != 9; i++)
       {
-        func_802AA424(gVehicleManager, *(s32 *)(arg0 + 4), i + 2, *(s32 *)(arg0 + 0x14));
+        spawnBossPart(gVehicleManager, *(s32 *)(arg0 + 4), i + 2, *(s32 *)(arg0 + 0x14));
       }
       math_mtx4Identity(sp34);
       mtxTranslateBy(sp34, 0, 0x41200000, 0xC0A00000);
@@ -54,7 +54,7 @@ void func_80314FC4(u8 *arg0_in)
     }
     arg0[0xDB9] = D_8032B594[idx];
     if (arg0[0xDB9] == 7)
-      func_802D6DC4(arg0 + 0x1A4, 3, 0, 0);
+      setBossPattern(arg0 + 0x1A4, 3, 0, 0);
     else
       func_802D6EA0(arg0 + 0x1A4);
 

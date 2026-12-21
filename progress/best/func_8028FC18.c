@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void func_802FA278(s32); /* matched callee */
 void func_802FA298(s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_80200B20(M2C_UNK, s32, M2C_UNK, f32);  /* extern */
+M2C_UNK applyAnimLine(M2C_UNK, s32, M2C_UNK, f32);  /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);        /* extern */
 M2C_UNK uvDobjGetPosm(s32, M2C_UNK, void *);        /* extern */
 M2C_UNK buildFacingMatrix(M2C_UNK *, void *, M2C_UNK *); /* extern */
@@ -125,7 +125,7 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         } else if (temp_fv0 > 1.0f) {
             M2C_FIELD(arg0, f32 *, 0x30) = 1.0f;
         }
-        func_80200B20(0, M2C_FIELD(arg0, s32 *, 0x414), 0xF, M2C_FIELD(arg0, f32 *, 0x30));
+        applyAnimLine(0, M2C_FIELD(arg0, s32 *, 0x414), 0xF, M2C_FIELD(arg0, f32 *, 0x30));
     }
     temp_v0_2 = M2C_FIELD(arg0, s16 *, 0x34);
     if (temp_v0_2 != 0) {
@@ -141,7 +141,7 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         } else if (temp_fv0_2 > 1.0f) {
             M2C_FIELD(arg0, f32 *, 0x38) = 1.0f;
         }
-        func_80200B20(0, M2C_FIELD(arg0, s32 *, 0x414), 0x10, M2C_FIELD(arg0, f32 *, 0x38));
+        applyAnimLine(0, M2C_FIELD(arg0, s32 *, 0x414), 0x10, M2C_FIELD(arg0, f32 *, 0x38));
         temp_a2 = arg0 + 0x418;
         sp34 = temp_a2;
         uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 0x414), 1, temp_a2);
@@ -156,7 +156,7 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
         temp_a2_2 = arg0 + 0x13C;
         sp2C = temp_a2_2;
-        copy_matrix(temp_a2_2, sp34);
+        mtxCopy(temp_a2_2, sp34);
         temp_fv0_3 = M2C_FIELD(arg0, f32 *, 0xC);
         if (temp_fv0_3 < 1.0f) {
             M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_fv0_3 + D_8033F08C);
@@ -231,11 +231,11 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
               M2C_FIELD(M2C_FIELD(sp17C, M2C_UNK **, 0x71C4), s16 *, 0xF2) = 1;
           }
       }
-      copy_matrix(&sp104, sp34);
+      mtxCopy(&sp104, sp34);
       initAttachedObj(arg0 + 0x364, sp34);
-      copy_matrix(arg0 + 0x45C, &sp104);
+      mtxCopy(arg0 + 0x45C, &sp104);
       M2C_FIELD(arg0, s8 *, 0x504) = 1;
-      copy_matrix(arg0 + 0x54C, &sp104);
+      mtxCopy(arg0 + 0x54C, &sp104);
       M2C_FIELD(arg0, s8 *, 0x5F4) = 1;
       updatePulseIntensity(arg0, M2C_FIELD(arg0, s16 *, 0x19E));
       return 1;

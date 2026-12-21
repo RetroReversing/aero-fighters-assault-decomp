@@ -3,15 +3,15 @@ s32 func_802C1660(void *, f32, f32);
 s32 spawnTwinEffectPair(void *, f32, f32);
 s32 func_802C1A54(void *, f32, f32);
 s32 func_802C1CE4(void *, f32, f32);
-s32 func_802C1FE8(void *, f32, f32);
+s32 fireSabre(void *, f32, f32);
 s32 updateActorEmitter(void *, f32, f32);
 s32 func_802C2410(void *, f32, f32);
 s32 func_802C26D0(void *, f32, f32);
 s32 func_802C2AE8(void *, f32, f32);
-u8 func_802C2DF8(void *, f32, f32);
-u8 func_802C2EB8(void *, f32, f32);
+u8 fireActorProjectile(void *, f32, f32);
+u8 dropOverheadBomb(void *, f32, f32);
 u8 spawnTriColorEffect(void *, f32, f32);
-s32 func_802C3564(void *, f32);
+s32 fireBeamShot(void *, f32);
 s32 spawnMuzzleFlash(void *, f32);
 s32 updateTwinMuzzleFlash(void *, f32);
 s32 spawnDamageSmoke(void *, f32);
@@ -61,10 +61,10 @@ u8 actorDispatchMode(void *arg0, f32 arg1, f32 arg2)
         updateActorEmitter(arg0, arg1, arg2);
         break;
       case 0xE:
-        func_802C1FE8(arg0, arg1, arg2);
+        fireSabre(arg0, arg1, arg2);
         break;
       case 0x14:
-        sp1F = func_802C2DF8(arg0, arg1, arg2);
+        sp1F = fireActorProjectile(arg0, arg1, arg2);
         break;
       case 0x15:
         ((__repair_record_arg0*)arg0)->field_EC = 5;
@@ -74,7 +74,7 @@ u8 actorDispatchMode(void *arg0, f32 arg1, f32 arg2)
         sp1F = spawnTriColorEffect(arg0, arg1, arg2);
         break;
       case 0x17:
-        sp1F = func_802C2EB8(arg0, arg1, arg2);
+        sp1F = dropOverheadBomb(arg0, arg1, arg2);
         break;
       case 0x1E:
         ((__repair_record_arg0*)arg0)->field_E8 = 4;
@@ -89,7 +89,7 @@ u8 actorDispatchMode(void *arg0, f32 arg1, f32 arg2)
         func_802C2410(arg0, arg1, arg2);
         break;
       case 0x28:
-        func_802C3564(arg0, arg1);
+        fireBeamShot(arg0, arg1);
         break;
       case 0x29:
         spawnMuzzleFlash(arg0, arg1);

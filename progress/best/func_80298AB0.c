@@ -1,11 +1,11 @@
-void func_8029025C(u8 *, unsigned short);
+void setSubSlotState(u8 *, unsigned short);
 void initItemPickup(u8 *);
 s32 func_802AECD8(u8 *);
-void func_802AFF60(s32, s32);
+void setupDefaultStageSlot(s32, s32);
 void setSubObjectLink(u8 *);
 void mtxGetPosAndAngles(u8 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-void func_802FA148(u8 *, s16);
-void func_802FA1D4(u8 *);
+void processScriptById(u8 *, s16);
+void resetSlotPair(u8 *);
 void func_803096C0(f32);
 void setModeFlagBit(s32);
 void debugPrintf();
@@ -113,8 +113,8 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
                 setSubObjectLink(temp_v0_4);
                 initItemPickup(arg0_in);
                 func_802F9668(*(u8 **)(arg0_in + 0x14) + 0x10, 8);
-                func_802FA148(*(u8 **)(arg0_in + 0x14) + 0x10, 8);
-                func_8029025C(*(u8 **)(arg0_in + 0x14) + 0x78, 2);
+                processScriptById(*(u8 **)(arg0_in + 0x14) + 0x10, 8);
+                setSubSlotState(*(u8 **)(arg0_in + 0x14) + 0x78, 2);
                 fillTileMap(0, 0, 0);
                 *(arg0_in + 0xB75) = 1;
             }
@@ -129,10 +129,10 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
     }
     *(f32 *)(arg0_in + 0x1C) = *(f32 *)(arg0_in + 0x1C) + arg2;
     if (*(arg0_in + 0xC26) != 0) {
-        func_8029025C(*(u8 **)(arg0_in + 0x14) + 0x78, 3);
-        func_802FA1D4(*(u8 **)(arg0_in + 0x14) + 0x10);
+        setSubSlotState(*(u8 **)(arg0_in + 0x14) + 0x78, 3);
+        resetSlotPair(*(u8 **)(arg0_in + 0x14) + 0x10);
         setModeFlagBit((s32)sGameMode);
-        func_802AFF60((s32)*(u8 **)(arg0_in + 0x14), 1);
+        setupDefaultStageSlot((s32)*(u8 **)(arg0_in + 0x14), 1);
     }
     return 1;
 }

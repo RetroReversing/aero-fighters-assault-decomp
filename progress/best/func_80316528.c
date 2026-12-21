@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 func_802AECE0(u8 *, s32); /* matched callee */
 f32 func_802E6E2C(void *); /* matched callee */
-f32 func_803163B0(s32, f32); /* matched callee */
+f32 calcRampWeight(s32, f32); /* matched callee */
 u8 func_803173BC(void *); /* matched callee */
 void updateTargetLink(void *); /* matched callee */
-void func_803181E8(void *); /* matched callee */
+void updateTargetLinkAlt(void *); /* matched callee */
 u8 func_80318410(void *); /* matched callee */
-void func_803186F4(void *); /* matched callee */
+void getVehicleRoll(void *); /* matched callee */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 M2C_UNK setObjSoundActive(void *, u8);                  /* extern */
 extern u8 *gSlotBase;
@@ -63,11 +63,11 @@ s32 func_80316528(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
     
   arg0 = arg0_in;
 
-    func_803181E8(M2C_FIELD(arg0, M2C_UNK **, 0));
+    updateTargetLinkAlt(M2C_FIELD(arg0, M2C_UNK **, 0));
     sp58 = 0.0f;
     sp54 = gSlotBase;
     if (unset_f0 > 2.75f) {
-        M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0x100)), M2C_UNK (**)(void *, f32), 0x54)(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0x100)), s16 *, 0x50) + arg0 + 0x50, func_803163B0((s32) arg0, unset_f0));
+        M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0x100)), M2C_UNK (**)(void *, f32), 0x54)(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0x100)), s16 *, 0x50) + arg0 + 0x50, calcRampWeight((s32) arg0, unset_f0));
         M2C_FIELD(arg0, s16 *, 0xC6) = (s16) ((s16) (s32) (M2C_FIELD(arg0, f32 *, 0x44) * 255.0f));
         M2C_FIELD(arg0, s16 *, 0xC8) = (s16) (s32) (M2C_FIELD(arg0, f32 *, 0x48) * 255.0f);
         M2C_FIELD(arg0, s16 *, 0xCA) = (s16) (s32) (M2C_FIELD(arg0, f32 *, 0x4C) * 255.0f);
@@ -92,7 +92,7 @@ s32 func_80316528(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
     temp_a2 = M2C_FIELD(arg0, M2C_UNK **, 0);
     M2C_FIELD((M2C_FIELD(temp_a2, M2C_UNK **, 0x1A0)), M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD((M2C_FIELD(temp_a2, M2C_UNK **, 0x1A0)), s16 *, 0x60) + temp_a2, &sp70, temp_a2);
     if ((M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0)), u16 *, 0x10) == 0) || (M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0)), u16 *, 0x10) == 1)) {
-        func_803186F4((M2C_FIELD(arg0, M2C_UNK **, 0)));
+        getVehicleRoll((M2C_FIELD(arg0, M2C_UNK **, 0)));
         temp_a2 = M2C_FIELD(arg0, M2C_UNK **, 0);
         mtxRotateAxis(&sp70, M2C_FIELD((M2C_FIELD(temp_a2, M2C_UNK **, 0x1A0)), f32 (**)(void *), 0x84)(M2C_FIELD((M2C_FIELD(temp_a2, M2C_UNK **, 0x1A0)), s16 *, 0x80) + temp_a2) - unset_f0, 0x79);
     }
@@ -127,7 +127,7 @@ s32 func_80316528(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
         var_ft4 = sp68;
     }
     mtxTranslateBy(&sp70, var_fa1, var_ft4, sp64);
-    copy_matrix(arg0 + 0x54, &sp70);
+    mtxCopy(arg0 + 0x54, &sp70);
     M2C_FIELD(arg0, s8 *, 0xFC) = 1;
     if ((func_80318410(M2C_FIELD(arg0, M2C_UNK **, 0)) != 0) && (func_803173BC(M2C_FIELD(arg0, M2C_UNK **, 0)) == 0)) {
         setObjSoundActive(arg0, M2C_FIELD(arg0, u8 *, 0x1B7));

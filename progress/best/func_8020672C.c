@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 s32 uvSysPropsCheckCapacity(s32, M2C_UNK *, u16 *, s32);      /* extern */
-extern void *gChanState;
+extern void *chanState;
 extern M2C_UNK sStrSortAddBadChannelId;
-extern s32 gChanRecords;
+extern s32 chanRecords;
 extern s32 gPendingEntryCountA;
 extern s32 gPendingEntryCountB;
 extern s32 gPendingEntryListA;
 extern s32 gPendingEntryListB;
-extern u16 gChanCount;
+extern u16 chanCount;
 extern u16 gPendingEntryCapacityA;
 extern u16 gPendingEntryCapacityB;
 
@@ -85,10 +85,10 @@ int *__repair_home2 = &arg2;
     void *var_v1_5;
     s32 upd1;
 
-    if ((arg3 < 0) || ((s32) gChanCount < arg3)) {
+    if ((arg3 < 0) || ((s32) chanCount < arg3)) {
         debugPrintf(&sStrSortAddBadChannelId);
     }
-    temp_v1 = (arg3 * 0x2D8) + gChanRecords;
+    temp_v1 = (arg3 * 0x2D8) + chanRecords;
     if (arg0 > 0) {
         temp_t1 = gPendingEntryCountA * 0x24;
         if (gPendingEntryCountA >= (s32) gPendingEntryCapacityA) {
@@ -112,7 +112,7 @@ block_10:
     (((Rec_func_8020672C_var_a1 *) var_a1)->m4) = arg1;
     (((Rec_func_8020672C_var_a1 *) var_a1)->m14) = (*__repair_home2);
     if ((((Rec_func_8020672C_temp_v1 *) temp_v1)->m0) & 2) {
-        var_v0_2 = *(s32 *)((((Rec_func_8020672C_D_8024E710 *) gChanState)->m4) + ((((Rec_func_8020672C_temp_v1 *) temp_v1)->m4) * 4));
+        var_v0_2 = *(s32 *)((((Rec_func_8020672C_D_8024E710 *) chanState)->m4) + ((((Rec_func_8020672C_temp_v1 *) temp_v1)->m4) * 4));
     } else {
         var_v0_2 = NULL;
     }

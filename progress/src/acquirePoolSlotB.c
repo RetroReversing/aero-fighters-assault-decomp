@@ -1,7 +1,7 @@
 /* identical to acquirePoolSlot (matched), with its names changed by decompdecomp */
 s32 debugPrintf();
 s32 func_80320CE0();
-s32 func_802A5518();
+s32 allocVtblBlockMem();
 extern char D_80324EC8[];
 extern char D_80324EE8[];
 
@@ -30,7 +30,7 @@ extern char D_80324EE8[];
         *failCount += 1;
     } else {
         slotPtr = (s32 *)((u32)slots + (u32)i * 4);
-        func_802A5518(slotPtr);
+        allocVtblBlockMem(slotPtr);
         handle = *slotPtr;
         result = handle;
         if (handle == 0) {

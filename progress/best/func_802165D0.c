@@ -1,11 +1,11 @@
 s32 func_80217940(f32, f32, s32, s32, s32, s32, void *);
 s32 func_80228CE0();
 s32 func_80228CF0();
-s32 func_80228D0C();
-s32 func_80228D9C();
-s32 copy_matrix();
+s32 dbMstackPush();
+s32 popMstack();
+s32 mtxCopy();
 s32 scaleMatrix(s32, f32, f32, f32);
-extern void *gChanState;
+extern void *chanState;
 extern s32 gLastHitPacked;
 extern s32 gResourceDataBase;
 typedef struct 
@@ -38,7 +38,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
   u8 sp80[0x30];
   void *temp_s7;
   void *temp_v0;
-  temp_s7 = *((s32 *) ((unsigned long long) ((*((s32 *) (((char *) gChanState) + 0x1C))) + (((__repair_record_arg4 *) arg4)->field_0 * 4))));
+  temp_s7 = *((s32 *) ((unsigned long long) ((*((s32 *) (((char *) chanState) + 0x1C))) + (((__repair_record_arg4 *) arg4)->field_0 * 4))));
   temp_s5 = *((s32 **) (((char *) temp_s7) + 8));
   temp_fv0 = (*((f32 *) (((char *) temp_s7) + 0x1C))) / ((__repair_record_arg4 *) arg4)->field_C;
   temp_fp = *((u8 *) (((char *) temp_s5) + 4));
@@ -68,7 +68,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
     }
     if ((var_s0 != 0) || (!((*((u8 *) (((char *) temp_v0) + 7))) & 2)))
     {
-      copy_matrix(sp80, gResourceDataBase + ((*((s32 *) (((__repair_record_arg4 *) arg4)->field_4 + (var_s3 * 2)))) << 6));
+      mtxCopy(sp80, gResourceDataBase + ((*((s32 *) (((__repair_record_arg4 *) arg4)->field_4 + (var_s3 * 2)))) << 6));
       if (var_s3 == 0)
       {
         temp_fv0_2 = (*((f32 *) (((char *) temp_s7) + 0x20))) * temp_fv0;
@@ -95,7 +95,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
         spB4 *= temp_fs0;
         spB8 *= temp_fs0;
       }
-      func_80228D0C(sp80);
+      dbMstackPush(sp80);
       do
       {
         var_s2 += 1;
@@ -118,7 +118,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
         {
           do
           {
-            func_80228D9C();
+            popMstack();
             var_s0_2 += 1;
             var_s2 -= 1;
           }
@@ -149,7 +149,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
   {
     do
     {
-      func_80228D9C();
+      popMstack();
       var_s3 += 1;
     }
     while (var_s3 < var_s2);

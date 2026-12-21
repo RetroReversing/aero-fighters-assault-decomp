@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802233EC(f32, f32, M2C_UNK);   /* extern */
+M2C_UNK uvGfxStateSetFlags(f32, f32, M2C_UNK);   /* extern */
 typedef struct { u32 w0; u32 w1; } __repair_cmd;
-extern void *gChanState;
+extern void *chanState;
 extern void *gDisplayListPtr;
-extern s32 gDisplayStateFlags;
+extern s32 gGfxStateFlags;
 
 void func_8021F6F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
     s16 sp2A;
@@ -70,13 +70,13 @@ void func_8021F6F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f
     u8 *temp_v0_5;
   s32 __repair_narrow_temp_ft1;
 
-    temp_v1 = gDisplayStateFlags & 0xFFF;
+    temp_v1 = gGfxStateFlags & 0xFFF;
     temp_t1 = arg1 - arg0;
     do { if (temp_t1 > 0) {
         temp_a0 = arg3 - arg2;
         if (temp_a0 > 0) {
             if (temp_v1 < 0xFFE) {
-                temp_v0 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x2C) + (temp_v1 * 4));
+                temp_v0 = *(s32 *)(M2C_FIELD(chanState, s32 *, 0x2C) + (temp_v1 * 4));
                 temp_t9 = M2C_FIELD(temp_v0, u16 *, 0xA);
                 var_fv1 = (f32) temp_t9;
                 if ((s32) temp_t9 < 0) {
@@ -95,13 +95,13 @@ void func_8021F6F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f
                 temp_ft1 = (s32) ((1024.0f * var_fa0 * (arg7 - arg6)) / temp_fa1);
                 __repair_narrow_temp_ft1 = (s16) temp_ft1;
                 var_t4 = __repair_narrow_temp_ft1;
-                if ((M2C_FIELD(temp_v0, u16 *, 0x12) & 0x8000) && !(gDisplayStateFlags & 0x04000000)) {
+                if ((M2C_FIELD(temp_v0, u16 *, 0x12) & 0x8000) && !(gGfxStateFlags & 0x04000000)) {
                     sp28 = var_ra;
                     sp18 = temp_v0;
                     sp26 = var_t2;
                     sp24 = __repair_narrow_temp_ft1;
                     sp2A = var_t5;
-                    func_802233EC(var_fa0, temp_fa1, 0x04800000);
+                    uvGfxStateSetFlags(var_fa0, temp_fa1, 0x04800000);
                     var_t4 = sp24;
                 }
                 { __repair_cmd *_g = (*(__repair_cmd **) &gDisplayListPtr)++; _g->w0 = 0xE7000000; _g->w1 = (u32) (0); }

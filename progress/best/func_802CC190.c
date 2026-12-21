@@ -1,7 +1,7 @@
 s32 isButtonJustPressed(s32, s32);
 void playMenuClickSound(s32);
-void func_8030AA50(void *);
-s32 func_802CA21C(void *);
+void initPadButtonMasks(void *);
+s32 initMusicMenuState(void *);
 s32 updateMenuNavigation(u8 *, u8);
 s32 func_802CCF54(void *);
 s32 func_8030BFA0(s32, void *);
@@ -50,10 +50,10 @@ if (var_a3 != 0xF) {
             func_8030BFA0(0, var_a1);
         }
         playMenuClickSound(*(s32 *)(arg0 + 8));
-        func_802CA21C(arg0);
+        initMusicMenuState(arg0);
     }
         else {
-            func_8030AA50(arg0 + 0x38);
+            initPadButtonMasks(arg0 + 0x38);
             playMenuClickSound(*(s32 *)(arg0 + 8));
             return 1;
         }} else {
@@ -63,7 +63,7 @@ block_18:
         }
     }
     return 1;
-    func_8030AA50(arg0 + 0x38);
+    initPadButtonMasks(arg0 + 0x38);
             playMenuClickSound(*(s32 *)(arg0 + 8));
             return 1;
 }

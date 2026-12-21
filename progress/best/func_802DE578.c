@@ -16,29 +16,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80200B20();
-s32 func_8021B240(f32, f32, s32, s32, s32); /* extern */
+s32 applyAnimLine();
+s32 setDobjProps(f32, f32, s32, s32, s32); /* extern */
 s32 getEntityPartMatrix(f32, s32, s32 *);     /* extern */
 s32 uvDobjGetPosm(f32, s32, s32 *);     /* extern */
 f32 func_80223F4C();
-s32 copy_matrix();
+s32 mtxCopy();
 s32 mtxTranslateBy(s32 *, f32, f32, f32);    /* extern */
 f32 randomUnitFloat();
 f32 randomFloat();
-s32 func_802AB584();
-f32 func_802AED10();
-f32 func_802AED5C();
+s32 triggerVehicleRumble();
+f32 getSlotBaseFloat();
+f32 getVehicleFrameTime();
 f32 angleDelta(f32, f32);                        /* extern */
 s32 mtxRotateAxis();
 s32 func_802D2518();
 f32 func_802D2574();
-s32 func_802D25E0();
+s32 getSubObjectF32();
 f32 func_802D25E8();
 s32 func_802D26F0();
 s32 func_802D28FC(f32, s32);                        /* extern */
 s32 func_802D298C(f32);                             /* extern */
 s32 updateEffectRamp(f32, void *);                 /* extern */
-f32 func_803181E8();
+f32 updateTargetLinkAlt();
 s32 math_mtx4Identity();
 extern s32 gSlotBase;
 extern u8 sGameMode;
@@ -186,20 +186,20 @@ f32 __repair_operand;
     void *temp_v1_3;
     void *temp_v1_4;
 
-    sp140 = func_802AED5C(gVehicleManager);
+    sp140 = getVehicleFrameTime(gVehicleManager);
     sp13F = sGameMode;
-    copy_matrix(&sp160, arg1);
+    mtxCopy(&sp160, arg1);
     temp_a0 = arg0 + 0x1A4;
     sp2C = temp_a0;
     temp_fv0 = func_802D2574(temp_a0);
     sp154 = temp_fv0;
     if (temp_fv0 == 0.0f) {
-        copy_matrix(&sp160, arg1);
+        mtxCopy(&sp160, arg1);
         getEntityPartMatrix(M2C_FIELD(arg0, f32 *, 4), 0, &sp160);
     } else {
-        sp120 = (func_803181E8(arg0) - 1.0f) * D_80343C0C;
+        sp120 = (updateTargetLinkAlt(arg0) - 1.0f) * D_80343C0C;
         sp11C = func_802D25E8(sp2C);
-        func_802D25E0(sp2C);
+        getSubObjectF32(sp2C);
         temp_fv0_2 = M2C_FIELD(arg0, f32 *, 0x5E0);
         temp_fa0 = temp_fv0_2 + ((sp120 - temp_fv0_2) * D_80343C10);
         M2C_FIELD(arg0, f32 *, 0x5E0) = temp_fa0;
@@ -301,7 +301,7 @@ f32 __repair_operand;
         if (var_fa0 > 1.0f) {
             var_fa0 = 1.0f;
         }
-        func_80200B20(var_fa0, M2C_FIELD(arg0, f32 *, 4), M2C_BITS_F32(19U), var_fa0);
+        applyAnimLine(var_fa0, M2C_FIELD(arg0, f32 *, 4), M2C_BITS_F32(19U), var_fa0);
     }
     if ((M2C_FIELD(arg0, u8 *, 0x1D) != 0) || (sp13F == 0x1E)) {
         if ((M2C_FIELD(arg0, u16 *, 0x10) != 2) || (sp13F == 0x1E) || (func_802D26F0(M2C_FIELD(arg0, s32 **, 0xC)) != 0)) {
@@ -331,7 +331,7 @@ f32 __repair_operand;
             M2C_FIELD(arg0, f32 *, 0x5D8) = var_fa1;
             if (temp_a1 >= 0) {
                 sp14C = var_fa1;
-                func_80200B20(temp_fa0_2, var_fa1, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1), var_fa1);
+                applyAnimLine(temp_fa0_2, var_fa1, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1), var_fa1);
             }
             if (arg2 > 0.0f) {
                 var_fv1_3 = arg2;
@@ -351,7 +351,7 @@ f32 __repair_operand;
                     sp144 = var_ft5;
                     sp148 = var_ft4;
                     sp150 = var_fa0_2;
-                    func_80200B20(var_fa0_2, var_fa1, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_2), -var_fa1);
+                    applyAnimLine(var_fa0_2, var_fa1, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_2), -var_fa1);
                 }
             }
             if (var_ft4 > 1.0f) {
@@ -370,12 +370,12 @@ f32 __repair_operand;
             if (temp_a1_3 >= 0) {
                 sp144 = var_ft5;
                 sp150 = var_fa0_2;
-                func_80200B20(var_fa0_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_3), var_ft4);
+                applyAnimLine(var_fa0_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_3), var_ft4);
             }
             temp_a1_4 = M2C_FIELD(arg0, s32 *, 0x2A8);
             if (temp_a1_4 >= 0) {
                 sp150 = var_fa0_2;
-                func_80200B20(var_fa0_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_4), var_ft5);
+                applyAnimLine(var_fa0_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_4), var_ft5);
                 goto block_101;
             }
         } else {
@@ -403,7 +403,7 @@ f32 __repair_operand;
                     sp148 = var_ft4_2;
                     sp14C = var_fa1_2;
                     sp150 = var_fa0_2;
-                    func_80200B20(var_fa0_2, var_fa1_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_5), -(var_fa1_2 + 1.0f) * 0.5f);
+                    applyAnimLine(var_fa0_2, var_fa1_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_5), -(var_fa1_2 + 1.0f) * 0.5f);
                 }
                 var_fv0 = var_fa1_2 + 1.0f;
             }
@@ -413,18 +413,18 @@ f32 __repair_operand;
                 sp144 = var_ft5_2;
                 sp148 = var_ft4_2;
                 sp150 = var_fa0_2;
-                func_80200B20(var_fa0_2, temp_fa1_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_6), temp_fa1_2);
+                applyAnimLine(var_fa0_2, temp_fa1_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_6), temp_fa1_2);
             }
             temp_a1_7 = M2C_FIELD(arg0, s32 *, 0x2A4);
             if (temp_a1_7 >= 0) {
                 sp144 = var_ft5_2;
                 sp150 = var_fa0_2;
-                func_80200B20(var_fa0_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_7), var_ft4_2);
+                applyAnimLine(var_fa0_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_7), var_ft4_2);
             }
             temp_a1_8 = M2C_FIELD(arg0, s32 *, 0x2A8);
             if (temp_a1_8 >= 0) {
                 sp150 = var_fa0_2;
-                func_80200B20(var_fa0_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_8), var_ft5_2);
+                applyAnimLine(var_fa0_2, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_8), var_ft5_2);
 block_101:
                 var_fa0_2 = sp150;
             }
@@ -451,7 +451,7 @@ block_101:
             temp_a1_9 = M2C_FIELD(arg0, s32 *, 0x2AC);
             if (temp_a1_9 >= 0) {
                 sp150 = var_fa0_4;
-                func_80200B20(var_fa0_4, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_9), var_fa0_4);
+                applyAnimLine(var_fa0_4, M2C_FIELD(arg0, f32 *, 4), M2C_BITWISE(f32, temp_a1_9), var_fa0_4);
             }
             sp150 = var_fa0_4;
             updateEffectRamp(var_fa0_4, arg0);
@@ -459,16 +459,16 @@ block_101:
         }
         if (M2C_FIELD(arg0, s32 *, 0x18) == 2) {
             if (var_fa0_3 > 0.0f) {
-                func_8021B240(var_fa0_3, M2C_FIELD(arg0, f32 *, 4), 2, 6, 0);
+                setDobjProps(var_fa0_3, M2C_FIELD(arg0, f32 *, 4), 2, 6, 0);
             } else {
-                func_8021B240(var_fa0_3, M2C_FIELD(arg0, f32 *, 4), 3, 6, 0);
+                setDobjProps(var_fa0_3, M2C_FIELD(arg0, f32 *, 4), 3, 6, 0);
             }
         }
         if ((func_802D298C(sp2C) > 0) && (M2C_FIELD(arg0, u8 *, 0x19C) == 0) && (randomUnitFloat() < D_80343C88)) {
-            func_802AB584(gVehicleManager, arg0, 0x3F000000);
+            triggerVehicleRumble(gVehicleManager, arg0, 0x3F000000);
         }
     } else {
-        temp_fv0_9 = func_802AED10(gSlotBase);
+        temp_fv0_9 = getSlotBaseFloat(gSlotBase);
         if ((sGameMode != 0x20) && (temp_fv0_9 < 60.0f)) {
             temp_fa1_3 = 50.0f / (temp_fv0_9 + 1.0f);
             temp_fa0_3 = D_80343C8C * (temp_fa1_3 - M2C_FIELD(arg0, f32 *, 0x7A0));
@@ -536,13 +536,13 @@ block_101:
     M2C_FIELD(&sp124, s32 *, 8) = (s32) M2C_FIELD(&sp8C, s32 *, 8);
     mtxTranslateBy(&sp160, sp130 * D_80343CA0, sp134 * D_80343CA0, sp138 * D_80343CA0);
     mtxTranslateBy(&sp160, sp124 * D_80343CA4, sp128 * D_80343CA4, sp12C * D_80343CA4);
-    copy_matrix(arg0 + 0x2BC, &sp160);
+    mtxCopy(arg0 + 0x2BC, &sp160);
     M2C_FIELD(arg0, s8 *, 0x364) = 1;
-    copy_matrix(arg0 + 0x3AC, &sp160);
+    mtxCopy(arg0 + 0x3AC, &sp160);
     M2C_FIELD(arg0, s8 *, 0x454) = 1;
     if (M2C_FIELD(arg0, s32 *, 0x18) == 0x11) {
         sp3C = M2C_FIELD(gVehicleManager, f32 *, 0x32A8) * -2.0f;
-        copy_matrix(&sp40, arg1);
+        mtxCopy(&sp40, arg1);
         mtxRotateAxis(&sp40, -0.174533f, (s32 *)0x78);
         getEntityPartMatrix(M2C_FIELD(arg0, f32 *, 4), 0, &sp40);
         uvDobjGetPosm(M2C_FIELD(arg0, f32 *, 4), 1, &sp40);

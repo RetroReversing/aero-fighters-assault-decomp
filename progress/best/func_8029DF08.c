@@ -5,11 +5,11 @@ typedef s32 M2C_UNK;
 
 void func_8021CEF8(s32, s32, s32, s32, s32);
 void setTextFontIndex(s32);
-void update_rgba(s32, s32, s32, s32);
-s32 func_8021E83C(void *);
+void setTextRgba(s32, s32, s32, s32);
+s32 getCurFontTextWidth(void *);
 void drawTextAt(s32, s32, void *);
 void flushSpriteDrawRequests(void);
-void func_8022149C(void *);
+void drawRotatedViewMatrix(void *);
 void uploadModelMtx(void *);
 void uvGfxStatePush(void);
 void uvGfxStatePop(void);
@@ -19,8 +19,8 @@ void func_8023072C(void *, void *, s32);
 s32 textCenteredX(void *, s32, s32);
 void drawTitleBanner(void *, s32, s32, s32, s32);
 void drawLabelBox(void *, s32, s32, s32, s32);
-void func_802CED5C(void);
-s32 func_80309D2C(void);
+void drawOverlayPanel(void);
+s32 isSlotStateFour(void);
 void drawPlayfieldOverlay(s32, s32, s32, s32);
 void math_mtx4Identity(void *);
 extern void *D_80324614;
@@ -39,7 +39,7 @@ extern s32 D_803246B0;
 extern s32 D_803246C0;
 extern u8 sGameMode;
 extern s32 D_803406A0;
-extern u8 D_80348B98;
+extern u8 gCoinCount;
 
 void func_8029DF08(u8 *arg0) {
     s32 sp88[16];
@@ -49,14 +49,14 @@ void func_8029DF08(u8 *arg0) {
     s32 sp24[6];
 
     sp47 = sGameMode;
-    if (func_80309D2C() != 0) {
+    if (isSlotStateFour() != 0) {
         func_8021CEF8(4, 3, 0, 0, 0);
     }
     uvGfxStatePush();
     math_mtx4Ortho(&sp88, 16.0f, 304.0f, 16.0f, 224.0f);
     uploadModelMtx(&sp88);
     math_mtx4Identity(&sp48);
-    func_8022149C(&sp48);
+    drawRotatedViewMatrix(&sp48);
     uvGfxStateSetFlags(0x04C20000);
     setTextFontIndex(0);
 
@@ -71,17 +71,17 @@ void func_8029DF08(u8 *arg0) {
             drawPlayfieldOverlay(0xFF, 0xFF, 0xFF, 0xFF);
         }
         drawLabelBox(&D_80324630, 0xFF, 0xFF, 0xFF, 0xFF);
-        if ((*(f32 *)(arg0 + 0x1C) < 11.0f) && ((s32) D_80348B98 > 0)) {
-            func_802CED5C();
-            update_rgba(0, 0xFF, 0, 0xFF);
+        if ((*(f32 *)(arg0 + 0x1C) < 11.0f) && ((s32) gCoinCount > 0)) {
+            drawOverlayPanel();
+            setTextRgba(0, 0xFF, 0, 0xFF);
             drawTextAt(textCenteredX(&D_8032463C, 0, 0x140), 0x7D, &D_8032463C);
             func_8023072C(&sp24, &D_80324648, 0xA - (s32) *(f32 *)(arg0 + 0x1C));
             drawTextAt(textCenteredX(&sp24, 0, 0x140), 0x70, &sp24);
-            update_rgba(0, 0x80, 0, 0xFF);
-            t = D_80348B98;
+            setTextRgba(0, 0x80, 0, 0xFF);
+            t = gCoinCount;
             arg0[0xB6] = t;
             func_8023072C(&sp24, &D_8032464C, t & 0xFF);
-            drawTextAt(0x121 - func_8021E83C(&sp24), 0x41, &sp24);
+            drawTextAt(0x121 - getCurFontTextWidth(&sp24), 0x41, &sp24);
         } else {
             arg0[0xB4] = 5;
         }
@@ -115,7 +115,7 @@ void func_8029DF08(u8 *arg0) {
     }
     uvGfxStatePop();
     flushSpriteDrawRequests();
-    if (func_80309D2C() != 0) {
+    if (isSlotStateFour() != 0) {
         func_8021CEF8(4, 3, D_803406A0, D_803406A0, 0);
     }
 }

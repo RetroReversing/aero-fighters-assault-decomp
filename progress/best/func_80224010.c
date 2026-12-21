@@ -1,8 +1,8 @@
 void freeStreamCursor(s32);
-void func_802245B8(void);
+void loadPoolConfig(void);
 void initResourcePools(void);
 s32 allocPoolBlock(s32);
-s32 allocStreamCursor(void *);
+s32 allocIffFileSlot(void *);
 s32 readStreamChunk(s32, u32 *, void **, s32);
 s32 memsetBytes(void *, s32, s32);
 s32 debugPrintf(void *);
@@ -29,7 +29,7 @@ void func_80224010(void) {
     s32 temp_v0;
 
     sp50[0] = sp50[1] = sp50[2] = sp50[3] = 0;
-    temp_v0 = allocStreamCursor(D_118690);
+    temp_v0 = allocIffFileSlot(D_118690);
     cur = D_119530;
     v0 = readStreamChunk(temp_v0, &sp6C, &sp68, 1);
     t0 = sp50[3];
@@ -71,7 +71,7 @@ void func_80224010(void) {
             sp50[2] = t1;
             sp50[1] = t2;
             sp50[0] = t3;
-            func_802245B8();
+            loadPoolConfig();
             PCB16(0x16) = t0;
             PCB16(0x1C) = t1;
             PCB16(0x1A) = t2;

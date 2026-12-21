@@ -1,11 +1,11 @@
 s32 func_80222AA8(s32, s16, s16, s16, s32);
-s32 func_80223600(s32);
+s32 viSetGammaEnabled(s32);
 s32 math_mtx4Identity(s32 *);
 s32 memsetBytes(s32, s32, s32);
 s32 allocPoolBlock(s32);
 extern s32 gFrameTimeByBuf;
 extern s32 gCurFrameBufferAddr;
-extern volatile unsigned int gActiveBufferIdx;
+extern volatile unsigned int gActiveDrawBuf;
 extern s32 D_80271B80;
 extern s32 gDrawWorkBuf;
 extern s32 *gDrawWorkBufBase;
@@ -20,12 +20,12 @@ extern u8 gPerBufferWorkPtrs[];
 extern s32 gAuxFrameBufferAddr;
 extern s32 gDisplayListBufs;
 extern s32 gDisplayListAuxBuf;
-extern s32 gGfxWindowTable;
+extern s32 gfxWindowTable;
 extern s16 gDrawRectLeft;
 extern s16 gDrawRectRight;
 extern s16 gDrawRectTop;
 extern s16 gDrawRectBottom;
-extern s32 gDrawSlotBuffers;
+extern s32 gDrawCmdBuffers;
 extern s32 gViewMatrix;
 extern s32 gModelMatrix;
 extern s8 gDisplayStateStackDepth;
@@ -48,13 +48,13 @@ void func_8021FFB4(void)
   memsetBytes(*((s32 *) (((char *) (&gDisplayListBufs)) + 0)), 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x20))) * 8);
   memsetBytes(gDisplayListAuxBuf, 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x20))) * 8);
   temp_s1 = ((*((u16 *) (((char *) (&gPoolConfig)) + 0x2E))) + 0x21) << 5;
-  gGfxWindowTable = allocPoolBlock(temp_s1);
-  memsetBytes(gGfxWindowTable, 0, temp_s1);
-  *((s32 *) (((char *) (&gDrawSlotBuffers)) + 0)) = allocPoolBlock((*((u16 *) (((char *) (&gPoolConfig)) + 0x22))) << 6);
-  *((s32 *) (((char *) (&gDrawSlotBuffers)) + 4)) = allocPoolBlock(((*((u16 *) (((char *) (&gPoolConfig)) + 0x22))) << 5) << 1);
+  gfxWindowTable = allocPoolBlock(temp_s1);
+  memsetBytes(gfxWindowTable, 0, temp_s1);
+  *((s32 *) (((char *) (&gDrawCmdBuffers)) + 0)) = allocPoolBlock((*((u16 *) (((char *) (&gPoolConfig)) + 0x22))) << 6);
+  *((s32 *) (((char *) (&gDrawCmdBuffers)) + 4)) = allocPoolBlock(((*((u16 *) (((char *) (&gPoolConfig)) + 0x22))) << 5) << 1);
   gPendingRecordList = allocPoolBlock((*((u16 *) (((char *) (&gPoolConfig)) + 0x22))) * 4);
-  memsetBytes(*((s32 *) (((char *) (&gDrawSlotBuffers)) + 0)), 0, ((*((u16 *) (((char *) (&gPoolConfig)) + 0x22))) << 1) << 5);
-  memsetBytes(*((s32 *) (((char *) (&gDrawSlotBuffers)) + 4)), 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x22))) << 6);
+  memsetBytes(*((s32 *) (((char *) (&gDrawCmdBuffers)) + 0)), 0, ((*((u16 *) (((char *) (&gPoolConfig)) + 0x22))) << 1) << 5);
+  memsetBytes(*((s32 *) (((char *) (&gDrawCmdBuffers)) + 4)), 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x22))) << 6);
   memsetBytes(gPendingRecordList, 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x22))) * 4);
   temp_v0_2 = allocPoolBlock(((*((u16 *) (((char *) (&gPoolConfig)) + 0x28))) << 1) << 5);
   gEntityMatrixArray = temp_v0_2;
@@ -73,7 +73,7 @@ void func_8021FFB4(void)
   temp_v0_3 = 0 & 0xFFFF;
   *((s32 *) (((char *) gPerBufferWorkPtrs) + 4)) = 0x80100000;
   gAuxFrameBufferAddr = 0x803DA800;
-  gActiveBufferIdx = (short) 0;
+  gActiveDrawBuf = (short) 0;
   temp_v1 = temp_v0_3 * 4;
   gCurFrameBufferAddr = *(gPerBufferWorkPtrs + temp_v1);
   gDisplayListPtr = *((&gDisplayListBufs) + temp_v1);
@@ -106,7 +106,7 @@ void func_8021FFB4(void)
   *((f32 *) (((char *) (&gFrameTimeByBuf)) + 0)) = (f32) (*((f32 *) (((char *) (&gFrameTimeByBuf)) + 4)));
   do
   {
-    func_80223600(0);
+    viSetGammaEnabled(0);
   }
   while (0);
   gPendingListCount = 0;

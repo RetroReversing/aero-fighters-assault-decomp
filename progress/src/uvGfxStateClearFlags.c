@@ -1,15 +1,15 @@
-s32 func_80220C44(s32 *);
-extern s32 gDisplayStateFlags;
+s32 emitGfxStateDl(s32 *);
+extern s32 gGfxStateFlags;
 typedef struct { s32 a; s32 b; s32 c; s32 d; } Msg;
-void uvGfxStateClearFlags(s32 arg0)
+/* Clears the given bits in the gfx state flags; if any changed, emits a display-list state command with the new flags. */ void uvGfxStateClearFlags(s32 clearMask)
 {
-    s32 temp_v1;
-    Msg sp1C;
-    temp_v1 = (~arg0) & gDisplayStateFlags;
-    if (temp_v1 != gDisplayStateFlags)
+    s32 newFlags;
+    Msg cmd;
+    newFlags = (~clearMask) & gGfxStateFlags;
+    if (newFlags != gGfxStateFlags)
     {
-        sp1C.a = temp_v1;
-        sp1C.d = 0;
-        func_80220C44((s32 *)&sp1C);
+        cmd.a = newFlags;
+        cmd.d = 0;
+        emitGfxStateDl((s32 *)&cmd);
     }
 }

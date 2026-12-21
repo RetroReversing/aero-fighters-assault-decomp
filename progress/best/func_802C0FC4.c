@@ -1,5 +1,5 @@
-void copy_matrix(void *, void *);
-void func_802C11F8(void *, f32, f32, f32);
+void mtxCopy(void *, void *);
+void setObjExtents(void *, f32, f32, f32);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void math_mtx4Identity(float *);
 f64 getTimerSeconds();
@@ -23,7 +23,7 @@ void func_802C0FC4(u8 *arg0, void *arg1) {
     *(f32 *) (arg0 + 0x6C8) = *(f32 *) ((u8 *) arg1 + 0x30);
     *(f32 *) (arg0 + 0x6CC) = *(f32 *) ((u8 *) arg1 + 0x34);
     *(f32 *) (arg0 + 0x6D0) = *(f32 *) ((u8 *) arg1 + 0x38);
-    copy_matrix(arg0 + 0x658, arg1);
+    mtxCopy(arg0 + 0x658, arg1);
     *(f32 *) (arg0 + 0x75C) = (f32) getTimerSeconds(0);
     mtxGetPosAndAngles(arg1, &sp54, &sp54, &sp54, (f32 *) &sp50, &sp4C, &sp48);
     *(s8 *) (arg0 + 0x438) = 0;
@@ -37,7 +37,7 @@ void func_802C0FC4(u8 *arg0, void *arg1) {
     zero = 0.0f;
     *(s16 *) (arg0 + 0x76) = *(s16 *) (arg0 + 0x78) = (s16) (sp54 * 255.0f);
     *(s16 *) (arg0 + 0x7A) = (s16) (zero * 255.0f);
-    copy_matrix(arg0 + 4, temp_s2);
+    mtxCopy(arg0 + 4, temp_s2);
     *(s8 *) (arg0 + 0xAC) = 1;
-    func_802C11F8(arg0, 200.0f, 200.0f, 200.0f);
+    setObjExtents(arg0, 200.0f, 200.0f, 200.0f);
 }

@@ -6,7 +6,7 @@ extern u8 sStrPandoraSwitching[];
 extern u8 *gVehicleManager;
 
 void debugPrintf(void *a0);
-void func_802D6DC4(void *a0, s32 a1, f32 a2, void *a3);
+void setBossPattern(void *a0, s32 a1, f32 a2, void *a3);
 void func_802D6EA0(void *a0);
 void animQueueBegin(void *a0);
 void queueAnimClip(void *a0, s32 a1, f32 a2, f32 a3);
@@ -31,9 +31,9 @@ void animQueueEnd(void *a0);
         }
         boss[0xDB9] = (u8)(sPhaseModeTable[phase]);
         if (boss[0xDB9] == 2) {
-            func_802D6DC4(boss + 0x1A4, 1, 480.0f, D_8032B618);
+            setBossPattern(boss + 0x1A4, 1, 480.0f, D_8032B618);
         } else if (boss[0xDB9] == 4) {
-            func_802D6DC4(boss + 0x1A4, 2, 1000.0f, D_8032B630);
+            setBossPattern(boss + 0x1A4, 2, 1000.0f, D_8032B630);
         } else {
             func_802D6EA0(boss + 0x1A4);
         }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 void setTextFontIndex(s32); /* matched callee */
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
 void uvVtxSavePos(void); /* matched callee */
@@ -26,7 +26,7 @@ void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 func_802AECE0(u8 *, s32); /* matched callee */
 f32 func_802E6E2C(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-void update_rgba(u8, u8, u8, u8); /* matched callee */
+void setTextRgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_80222E98(f32 *, M2C_UNK);              /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
@@ -99,7 +99,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
     __builtin_memcpy((char *) ((char *) (&spA8[0]) + 0x10), (char *) ((char *) (&D_80326818) + 0x10), 4);
     if (M2C_FIELD(arg0, s32 *, 0x78) & 1) {
         uvGfxStatePush();
-        copy_matrix(&sp5C, M2C_FIELD(arg0, u8 **, 0) + 0x7174);
+        mtxCopy(&sp5C, M2C_FIELD(arg0, u8 **, 0) + 0x7174);
         temp_a2 = M2C_FIELD(arg0, M2C_UNK **, 4);
         temp_a1 = M2C_FIELD(temp_a2, M2C_UNK **, 0x1A0);
         sp58 = M2C_FIELD(temp_a1, f32 (**)(void *, void *, void *), 0x84)(M2C_FIELD(temp_a1, s16 *, 0x80) + temp_a2, temp_a1, temp_a2);
@@ -263,7 +263,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
             func_802B63A4(arg0, &spE0, var_v1, &spC0, sp3C);
             var_v1 = sp9C + 1;
         } while (var_v1 != 3);
-        update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+        setTextRgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
         gfxPopMatrix();
         uvGfxStatePop();
     }

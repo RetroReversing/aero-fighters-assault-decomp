@@ -3,10 +3,10 @@ typedef struct
   f32 w[7];
 } Copy7;
 void loadLevelDs(s32);
-void func_8030A92C(void);
-void func_80205AA0(s32, s32);
-void func_80205EBC(s32, s32);
-void func_80205E0C(s32, s32);
+void loadCraftSideLevels(void);
+void setChanRecordState(s32, s32);
+void setChanTerraId(s32, s32);
+void setChanEnvId(s32, s32);
 void func_802AFFF8(void *, f32);
 u8 playMusicTrack(void *, s32, f32);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
@@ -41,7 +41,7 @@ typedef struct
   ((Rec_func_802B28E4 *) actor)->m18 = startValue;
   ((Rec_func_802B28E4 *) actor)->m1C = 0.0f;
   loadLevelDs(0x30);
-  func_8030A92C();
+  loadCraftSideLevels();
   loadLevelDs(0x22);
   loadLevelDs(0x20);
   loadLevelDs(0x15);
@@ -50,11 +50,11 @@ typedef struct
   loadLevelDs(0x13);
   loadLevelDs(0x23);
   loadLevelDs(0x2A);
-  func_80205AA0(0, 3);
-  func_80205EBC(0, ((Rec_func_802B28E4 *) actor)->m24);
+  setChanRecordState(0, 3);
+  setChanTerraId(0, ((Rec_func_802B28E4 *) actor)->m24);
   m14 = ((Rec_func_802B28E4 *) actor)->m14;
   ((Rec_func_802B28E4 *) m14)->m7168 = 6;
-  func_80205E0C(0, 6);
+  setChanEnvId(0, 6);
   func_802AFFF8(((Rec_func_802B28E4 *) actor)->m14, 300.0f);
   m14 = ((Rec_func_802B28E4 *) actor)->m14;
   ((Rec_func_802B28E4 *) m14)->m716C = 1;

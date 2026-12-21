@@ -8,8 +8,9 @@ f32 approxAtan2(f32 arg0, f32 arg1)
 {
   volatile s32 sp0;
   volatile s32 sp0b[4];
-  volatile f32 sp4;
   volatile f32 sp8;
+  volatile f32 sp4;
+  f32 ratio;
   f32 temp_ft5;
   f32 var_ft4;
   f32 var_fv0;
@@ -37,20 +38,20 @@ f32 approxAtan2(f32 arg0, f32 arg1)
     var_v0 = 1;
   }
   sp4 = var_ft4_2 / var_fv0;
+  ratio = sp4;
   if (var_fv0 < var_ft4_2) {
     sp8 = var_ft4_2 - var_fv0;
   } else {
     sp8 = -(var_ft4_2 - var_fv0);
   }
-  var_ft4 = sp4 * sPiOver4F32;
-  var_ft4 = var_ft4 + ((sAtan2CorrectionCoeffF32 * sp8) * sp4);
+  var_ft4 = (sp4 * sPiOver4F32) + ((sAtan2CorrectionCoeffF32 * sp8) * ratio);
   if (arg1 >= 0.0f) {
     if (var_v0 != 0) {
       var_ft4 = sAtan2HalfPiF32 - var_ft4;
     }
   } else {
     if (var_v0 != 0) {
-      var_ft4 += sAtan2HalfPiNegSideF32;
+      var_ft4 = sAtan2HalfPiNegSideF32 + var_ft4;
     } else {
       var_ft4 = sPiF32 - var_ft4;
     }

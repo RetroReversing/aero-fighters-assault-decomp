@@ -1,28 +1,28 @@
-s32 uvDobjAllocId(void);
+s32 allocEntityId(void);
 void mtxTranslateBy(void *, f32, f32, f32);
 void clearSpriteSlot(s32);
-s32 func_8030A0C8(void);
+s32 getMenuCursorIndex(void);
 void math_mtx4Identity(float *);
 s32 uvDobjSetModel(s32, s32);
 s32 getEntityPartMatrix(s32, s32, f32 *);
 s32 uvDobjSetFlags(s32, s32);
 s32 loadLevelDs(s32);
 s32 uvSprtGetId();
-s32 func_802344F4(s32, s32, s32, s32, s32, s32, s32);
+s32 applySpriteProps(s32, s32, s32, s32, s32, s32, s32);
 s32 mtxRotateAxis(f32 *, f32, s32);
 s32 fillTileMap(s32, s32, s32);
 extern s32 D_80327008;
 extern s32 D_80327050;
 extern s32 D_80327098;
-extern s8 D_80348B98;
+extern s8 gCoinCount;
 
-/* Sets up the menu's rotating model preview: picks a frame count from func_8030A0C8 (clamped to 1..4), allocates a sprite and display object for it, positions the model, and marks the preview active. */ void initMenuModelPreview(void *preview) {
+/* Sets up the menu's rotating model preview: picks a frame count from getMenuCursorIndex (clamped to 1..4), allocates a sprite and display object for it, positions the model, and marks the preview active. */ void initMenuModelPreview(void *preview) {
     s32 oldSpriteId;
     s32 mtx[15];
     s32 id;
     s32 frameCount;
 
-    id = func_8030A0C8();
+    id = getMenuCursorIndex();
     frameCount = id;
     if (id <= 0) {
         frameCount = 1;
@@ -45,12 +45,12 @@ extern s8 D_80348B98;
     }
     id = uvSprtGetId();
     *(s32 *)((s8 *)preview + 0x14) = id;
-    func_802344F4(id, 9, 0x15, 2, 0x10, 0xE0, 0);
+    applySpriteProps(id, 9, 0x15, 2, 0x10, 0xE0, 0);
     loadLevelDs(3);
     loadLevelDs(0x3D);
     loadLevelDs(0x29);
     loadLevelDs(0x4B);
-    id = uvDobjAllocId();
+    id = allocEntityId();
     *(s32 *)((s8 *)preview + 0x78) = id;
     uvDobjSetModel(id, 0x10);
     uvDobjSetFlags(*(s32 *)((s8 *)preview + 0x78), 2);
@@ -59,7 +59,7 @@ extern s8 D_80348B98;
     mtxTranslateBy(mtx, 0.0f, 400.0f, *(f32 *)((s8 *)preview + 0x80));
     mtxRotateAxis(mtx, *(f32 *)preview / (f32) 2.0, 0x7A);
     getEntityPartMatrix(*(s32 *)((s8 *)preview + 0x78), 0, mtx);
-    D_80348B98 = 0;
+    gCoinCount = 0;
     fillTileMap(0, 0, 0);
     *(s8 *)((s8 *)preview + 0x34) = 1;
 }

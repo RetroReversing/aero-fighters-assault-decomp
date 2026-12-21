@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 s32 isButtonJustPressed();
 void playMenuClickSound();
 s32 setMenuState();
-s32 func_8030BF18();
+s32 resetMenuCursorState();
 s32 resetMainMenu();
 s32 func_802CA300();
 s32 updateMenuNavigation();
 s32 func_8030BFA0();
 extern s8 sGameMode;
-extern u8 D_8032AA90;
+extern u8 gMenuCheatEnabled;
 
 /* Per-frame input handling for the main menu: A/Start runs the highlighted entry, B returns to the previous menu. Returns 1 while the menu stays open. */ u8 updateMainMenuInput(void *menu) {
     u8 result;
@@ -36,9 +36,9 @@ extern u8 D_8032AA90;
     if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0)) {
         do { do { do { do { action = *M2C_FIELD(menu, u8 **, 0x28); } while (0); } while (0); } while (0); } while (0);
         if (action == 0) {
-            func_8030BF18();
+            resetMenuCursorState();
             func_8030BFA0(0);
-            if (D_8032AA90 != 0) {
+            if (gMenuCheatEnabled != 0) {
                 func_802CA300(menu);
             } else {
                 sGameMode = 0x10;

@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 void rspLogEvent(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 M2C_UNK startRspTask(s32);                         /* extern */
-s32 func_8023DAE0();                                /* extern */
-s32 func_8023DB20();                                /* extern */
+s32 osViGetNextFramebuffer();                                /* extern */
+s32 osViGetCurrentFramebuffer();                                /* extern */
 M2C_UNK osSpTaskStartGo(s32);                       /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 extern M2C_UNK sDbgMsgRunNoGfxTask;
@@ -43,8 +43,8 @@ extern s32 gRspTaskBusy;
         }
         if ((gRspTaskStateChar != 0x67) && ((gRspTaskYieldFlag != 0) || (gRspTaskPendingFlag != 0x67))) {
             taskRef = gfxTask;
-            frame = func_8023DAE0();
-            if (func_8023DB20() == frame) {
+            frame = osViGetNextFramebuffer();
+            if (osViGetCurrentFramebuffer() == frame) {
                 gRspTaskStateChar = 0x67;
                 if (gRspTaskYieldFlag == 0) {
                     gRspTaskSubmitCount += 1;

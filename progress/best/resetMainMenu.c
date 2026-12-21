@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 uvSprtGetId();
 s32 clearSpriteSlot();
-void func_802344F4();
+void applySpriteProps();
 s32 playMusicTrack();
 extern s32 D_80326FE4;
 extern s32 D_8032702C;
@@ -54,7 +54,7 @@ void resetMainMenu(void *arg0_in) {
     }
     temp_v0 = uvSprtGetId();
     (((__repair_record_arg0*)arg0)->field_14) = temp_v0;
-    func_802344F4(temp_v0, 9, 9, 2, 0x10, 0xE0, 0);
+    applySpriteProps(temp_v0, 9, 9, 2, 0x10, 0xE0, 0);
     *(__repair_blk7 *)sp38 = *(__repair_blk7 *)&D_803270F0;
     do { playMusicTrack((((__repair_record_arg0*)arg0)->field_8) + 0x6B8, 0, (&sp38[0])[sTuningIndex]); } while (0);
     (*(s8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x28)) + 4)) = 7;

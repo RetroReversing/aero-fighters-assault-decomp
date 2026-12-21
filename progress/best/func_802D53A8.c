@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80228E64(void *, void *); /* matched callee */
+void copyRotation3x3(void *, void *); /* matched callee */
 void math_mtx4Mult(void *, void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-void func_8022A47C(s32 *, void *); /* matched callee */
-void func_8022AA40(void); /* matched callee */
+void transposeRotMtx(s32 *, void *); /* matched callee */
+void f32Sqrt(void); /* matched callee */
 f32 func_80234B48(f32); /* matched callee */
-void func_80234B80(void *); /* matched callee */
+void vec3Length(void *); /* matched callee */
 void func_80234D04(void *, void *, f32); /* matched callee */
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *); /* matched callee */
@@ -338,13 +338,13 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         (((Rec_func_802D53A8_arg0 *) arg0)->m10) = (f32) (temp_fv1_4 + (temp_fa1_2 * D_80343214));
         if (((((Rec_func_802D53A8_arg0 *) arg0)->mAA) != 2) || ((((Rec_func_802D53A8_arg0 *) arg0)->m1F) != 0)) {
             sp44 = (sp180 * sp180) - 1.0f;
-            func_8022AA40();
+            f32Sqrt();
             temp_fv1_5 = (((Rec_func_802D53A8_arg0 *) arg0)->m10);
             temp_fa1_3 = (f32) (((f64) unset_f0 * D_80343218) / (f64) temp_fv1_5);
             (((Rec_func_802D53A8_arg0 *) arg0)->m6C) = temp_fa1_3;
             temp_ft5_2 = temp_fv1_5 * (temp_fa1_3 * (((Rec_func_802D53A8_arg0 *) arg0)->m7C)) * D_80343220;
             sp158 = temp_ft5_2;
-            func_8022AA40();
+            f32Sqrt();
             temp_fa1_4 = 1.0f / unset_f0;
             temp_ft5_3 = (((Rec_func_802D53A8_arg0 *) arg0)->m28);
             temp_fa0_4 = (((Rec_func_802D53A8_arg0 *) arg0)->mA4);
@@ -378,13 +378,13 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             (((Rec_func_802D53A8_arg0 *) arg0)->m70) = temp_fa0_6;
             if (temp_ft4_4 < temp_fa0_6) {
                 (((Rec_func_802D53A8_arg0 *) arg0)->m70) = temp_ft4_4;
-                func_8022AA40();
+                f32Sqrt();
             } else {
                 temp_fv0_8 = -temp_ft4_4;
                 if ((((Rec_func_802D53A8_arg0 *) arg0)->m70) < temp_fv0_8) {
                     (((Rec_func_802D53A8_arg0 *) arg0)->m70) = temp_fv0_8;
                 }
-                func_8022AA40();
+                f32Sqrt();
             }
             (((Rec_func_802D53A8_arg0 *) arg0)->m90) = (f32) unset_f0;
             if (sp180 < unset_f0) {
@@ -408,7 +408,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             } else {
                 (((Rec_func_802D53A8_arg0 *) arg0)->m78) = temp_fv1_8;
             }
-            func_8022AA40();
+            f32Sqrt();
             temp_fa0_8 = (((Rec_func_802D53A8_arg0 *) arg0)->m78);
             var_fa1_4 = (f32) (((f64) unset_f0 * D_80343230) / (f64) (((Rec_func_802D53A8_arg0 *) arg0)->m10));
             if (var_fa1_4 < temp_fa0_8) {
@@ -519,7 +519,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             spF0 = (f32) sp120;
             sp184 = (((Rec_func_802D53A8_arg0 *) arg0)->m64);
             sp188 = (((Rec_func_802D53A8_arg0 *) arg0)->m60);
-            func_80234B80(&spE8);
+            vec3Length(&spE8);
             if (unset_f0 != 0.0f) {
                 spFC = unset_f0;
                 func_80234D04(spDC, &spE8, 1.0f / unset_f0);
@@ -534,16 +534,16 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 sp78 = 0.0f;
                 sp88 = 0.0f;
                 sp98 = 1.0f;
-                func_8022A47C(&sp5C, &sp9C);
+                transposeRotMtx(&sp5C, &sp9C);
                 math_mtx4Mult(&sp5C, sp4C, &sp5C);
-                func_80228E64(sp4C, &sp5C);
+                copyRotation3x3(sp4C, &sp5C);
             }
             mtxGetPosAndAngles(sp4C, &sp10C, &sp10C, &sp10C, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
             if (sp184 > 2000.0f) {
                 sp184 = 2000.0f;
             }
             if (sp184 > 1000.0f) {
-                func_8022AA40();
+                f32Sqrt();
                 var_fv1_5 = unset_f0 * D_80343270;
             } else {
                 var_fv1_5 = D_80343274;
@@ -557,7 +557,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                     sp184 = 1.0f;
                 }
                 if (sp184 < 500.0f) {
-                    func_8022AA40();
+                    f32Sqrt();
                     var_ft4_2 = unset_f0 * D_8034327C;
                 } else {
                     var_ft4_2 = D_80343280;

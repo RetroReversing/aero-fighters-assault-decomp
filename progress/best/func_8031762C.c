@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 s32 isButtonJustPressed(s32, s32, s32, s32);               /* extern */
 M2C_UNK mtxTranslateBy(s32, s32, s32, s32);          /* extern */
 s32 func_802AECD8(s32);                             /* extern */
-void *func_802AED18(s32);                           /* extern */
+void *getActiveVehicle(s32);                           /* extern */
 s32 func_802AEE00(s32);                             /* extern */
 M2C_UNK mtxGetPosAndAngles(s32, s32 *, s32 *, s32 *, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK mtxRotateAxis(s32, s32, M2C_UNK);           /* extern */
 s32 func_80319298(void);            /* extern */
-s32 func_803195E0(void *);                          /* extern */
-s32 func_803198D0(void *);                          /* extern */
+s32 findNearestActiveVehicle(void *);                          /* extern */
+s32 findNearestVehicle(void *);                          /* extern */
 M2C_UNK math_mtx4Identity(s32);                     /* extern */
 extern u8 sGameMode;
 extern M2C_UNK D_8032AA94;
@@ -153,7 +153,7 @@ block_27:
             }
         } else if (sp66 != 0) {
             if (*arg2 == 9) {
-                temp_v0_3 = func_803195E0(arg0);
+                temp_v0_3 = findNearestActiveVehicle(arg0);
                 if (temp_v0_3 != 0) {
                     M2C_FIELD(arg0, s32 *, 0xE8) = temp_v0_3;
                 }
@@ -181,7 +181,7 @@ block_27:
             }
         } else if (temp_t2 != 0) {
             if (*arg2 == 9) {
-                temp_v0_5 = func_803198D0(arg0);
+                temp_v0_5 = findNearestVehicle(arg0);
                 if (temp_v0_5 != 0) {
                     M2C_FIELD(arg0, s32 *, 0xE8) = temp_v0_5;
                 }
@@ -204,7 +204,7 @@ block_65:
             }
         }
         if (sGameMode == 7) {
-            temp_v0_6 = func_802AED18(gVehicleManager);
+            temp_v0_6 = getActiveVehicle(gVehicleManager);
             temp_v1 = M2C_FIELD(temp_v0_6, M2C_UNK **, 0x6C);
             if (M2C_FIELD(temp_v1, s32 (**)(void *), 0xAC)(M2C_FIELD(temp_v1, s16 *, 0xA8) + temp_v0_6) != 6) {
                 temp_a1_3 = *arg2;

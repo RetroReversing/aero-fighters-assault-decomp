@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_802AECE0(u8 *, s32);
-f32 func_802AED10(void *);
+f32 getSlotBaseFloat(void *);
 s32 func_802AEE00(void *);
 void func_802AFEC8(u8 *, s32, s32);
 s32 func_802E7904(void *);
 f32 actorCheckPlayerSmallerThanAttacker(f32, f32, f32, void *);
 s32 getObjectSlot(u8 *, M2C_UNK, void *);
-f32 func_80318490(s32, s32);
+f32 getApproxActorDistance(s32, s32);
 
 typedef struct {
     char pad0[0x14];
@@ -67,11 +67,11 @@ void func_802C815C(s32 temp_v0_2, void *arg1, s32 arg2) {
 
     arg0_in = (u8 *)(s32)temp_v0_2;
     sp20 = getObjectSlot((((Rec_func_802C815C_arg0 *) arg0_in)->m14), 1, arg2);
-    if (func_80318490(sp20, func_802AEE00((((Rec_func_802C815C_arg0 *) arg0_in)->m14))) < 1920.0f) {
+    if (getApproxActorDistance(sp20, func_802AEE00((((Rec_func_802C815C_arg0 *) arg0_in)->m14))) < 1920.0f) {
         u8 *arg0_in_a1;
         arg0_in_a1 = (u8 *)(s32)temp_v0_2;
         if ((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m95AD) == 0) {
-            temp_fv1 = func_802AED10((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m14));
+            temp_fv1 = getSlotBaseFloat((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m14));
             if ((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m95AC) == 0) {
                 func_802AFEC8((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m14), sp20, 1);
                 (((Rec_func_802C815C_arg0 *) arg0_in_a1)->m95AC) = 1U;

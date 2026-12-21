@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 f64 getTimerSeconds(M2C_UNK);                         /* extern */
 void setTextFontIndex(M2C_UNK);                     /* extern */
 void func_8021E6EC(f64, f64);                    /* extern */
-M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setTextRgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 s32 strLen(M2C_UNK *);                       /* extern */
 M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 M2C_UNK func_802ED694(void *);                      /* extern */
 M2C_UNK drawMissionResultPanel(void *);                      /* extern */
 M2C_UNK drawBannerQuad();                            /* extern */
-M2C_UNK func_803032A8(void *, s32 *);               /* extern */
+M2C_UNK tickSoundEmitter(void *, s32 *);               /* extern */
 extern M2C_UNK D_8032874C;
 extern M2C_UNK D_80328750;
 extern M2C_UNK D_8032875C;
@@ -143,7 +143,7 @@ int __repair_literal;
             (((Rec_func_802F2CE4_arg0 *) arg0)->m160) = (s32) (temp_v1);
             (((Rec_func_802F2CE4_arg0 *) arg0)->m164) = (s32) ((((Rec_func_802F2CE4_arg0 *) arg0)->m164) + temp_v0_4);
             D_80348238 += temp_v0_4;
-            func_803032A8(arg0 + 0x180, &D_80348238);
+            tickSoundEmitter(arg0 + 0x180, &D_80348238);
         } else {
             (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) = (u8) (temp_v0_2 + 1);
             (((Rec_func_802F2CE4_arg0 *) arg0)->m160) = 0;
@@ -165,12 +165,12 @@ int __repair_literal;
     }
     func_8023072C(sp30, &D_8032874C, var_a2);
     sp3C = 8 - (strLen(sp30) % 8);
-    update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
+    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt((sp3C * 8) + 0xBE, 0x7A, sp30);
     setTextFontIndex(1);
-    update_rgba(0x58, 0x80, 0xF8, 0xFF);
+    setTextRgba(0x58, 0x80, 0xF8, 0xFF);
     drawTextAt(0x30, 0x7A, &D_80328750);
-    update_rgba(0, 0, 0, 0xFF);
+    setTextRgba(0, 0, 0, 0xFF);
     setTextFontIndex(7);
     func_8021E6EC(0.0, 0.0);
     temp_v0_6 = (((Rec_func_802F2CE4_arg0 *) arg0)->m1D4) + (((Rec_func_802F2CE4_arg0 *) arg0)->m1CC) + (((Rec_func_802F2CE4_arg0 *) arg0)->m1D0);

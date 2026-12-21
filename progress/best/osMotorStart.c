@@ -3,8 +3,8 @@ extern u8 gContPifBuffer[];
 extern s8 __osContLastCmd;
 extern u8 gContMotorStartDmaBuffers[];
 s32 __osSiRawStartDma(s32 direction, void *dramAddr);
-void func_80245AD0(void);
-void func_80245B14(s32);
+void osSiGetAccess(void);
+void osSiRelAccess(s32);
 s32 osRecvMesg(void *mq, void *msg, s32 flags);
 
 s32 osMotorStart(void *arg0) {
@@ -13,7 +13,7 @@ s32 osMotorStart(void *arg0) {
     s32 i;
     u8 *src;
 
-    func_80245AD0();
+    osSiGetAccess();
     __osContLastCmd = 3;
     __osSiRawStartDma(1, (u8 *)gContMotorStartDmaBuffers + (*(s32 *)((s8 *)arg0 + 8) << 6));
     osRecvMesg(*(void **)((s8 *)arg0 + 4), NULL, 1);
@@ -33,6 +33,6 @@ s32 osMotorStart(void *arg0) {
     do { if (mode == 0 && rec.bytes[0x26] != 0xEB) {
         mode = 4;
     } } while (0);
-    func_80245B14(mode);
+    osSiRelAccess(mode);
     return mode;
 }

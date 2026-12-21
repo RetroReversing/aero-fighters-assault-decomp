@@ -1,11 +1,11 @@
 s32 __ll_mul(u32, s32);
-volatile long long __ull_div(s32, u32, s32, s32);
+volatile long long ullDiv(s32, u32, s32, s32);
 s32 osPiRawReadIo(s32, u32 *);
 s32 func_80248010(s32);
 s32 func_80248020();
 s32 func_80248030(s32);
-s32 func_80248040(s32, s32 *);
-s32 func_80248090(char, s32);
+s32 osSiRawReadIo(s32, s32 *);
+s32 osSiRawWriteIo(char, s32);
 s32 func_802480E0(int, s32);
 s32 func_80248160();
 s32 func_802481C0(s32 *, s32);
@@ -44,19 +44,19 @@ void func_8023E3A0(void)
   }
   while (0);
   func_80248030(0x01000800);
-  if (func_80248040(0x1FC007FC, &sp3C) != 0)
+  if (osSiRawReadIo(0x1FC007FC, &sp3C) != 0)
   {
     do
     {
     }
-    while (func_80248040(0x1FC007FC, &sp3C) != 0);
+    while (osSiRawReadIo(0x1FC007FC, &sp3C) != 0);
   }
-  if (func_80248090((float) 0x1FC007FC, sp3C | 8) != 0)
+  if (osSiRawWriteIo((float) 0x1FC007FC, sp3C | 8) != 0)
   {
     do
     {
     }
-    while (func_80248090(0x1FC007FC, sp3C | 8) != 0);
+    while (osSiRawWriteIo(0x1FC007FC, sp3C | 8) != 0);
   }
   D_80000000 = *((s32 *) (((char *) (&func_802417E0)) + 0));
   D_80000000 = *((s32 *) (((char *) (&func_802417E0)) + 4));
@@ -88,7 +88,7 @@ void func_8023E3A0(void)
   temp_ret = __ll_mul(*__base_D_80251680, gOsClockRate);
   sp20[sp38 * 0] = temp_ret;
   sp20[1] = (u32) ((u64) temp_ret);
-  temp_ret_2 = __ull_div(sp20[0], sp20[1], 0, 4);
+  temp_ret_2 = ullDiv(sp20[0], sp20[1], 0, 4);
   *((0, &gTimerScaleFactor)) = temp_ret_2;
   *__base_D_80251680 = (u32) ((u64) temp_ret_2);
   if (D_8000030C == 0)

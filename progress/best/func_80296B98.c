@@ -1,5 +1,5 @@
 #define FLD(p, t, o) (*(t *)((s8 *)(p) + (o)))
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 u8 getVehicleActive(void *);
 f32 getStatCurrent(void *);
@@ -42,7 +42,7 @@ s32 func_80296B98(u8 *arg0_in, f32 arg1, f32 arg2) {
         mtxRotateAxis(spC0, 0x3DB2B8C7, 0x78);
         mtxTranslateBy(spC0, 0.0f, 20.0f, -4.0f);
         mtxRotateAxis(spC0, 0xBDB2B8C7, 0x78);
-        copy_matrix(FLD(arg0, s8 *, 0x5B34) + 0x4DD4, spC0);
+        mtxCopy(FLD(arg0, s8 *, 0x5B34) + 0x4DD4, spC0);
         if (FLD(arg0, u8, 0x5B41) == 0) {
             if ((getStatCurrent(FLD(arg0, void *, 0x5B18)) <= 0.0f) && (getStatCurrent(FLD(arg0, void *, 0x5B1C)) <= 0.0f)) {
                 FLD(FLD(arg0, void *, 0x5B34), f32, 0x32A8) = 118.0f;

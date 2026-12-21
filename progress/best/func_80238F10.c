@@ -19,8 +19,8 @@ s32 __osRepairPackId(void *, u8 *, u8 *);              /* extern */
 s32 __osCheckPackId(void *, u8 *);                    /* extern */
 s32 __osPfsSelectBank(void *);                          /* extern */
 s32 func_80245710(s32, s32, M2C_UNK, void *);       /* extern */
-M2C_UNK func_80245AD0();                            /* extern */
-M2C_UNK func_80245B14();                            /* extern */
+M2C_UNK osSiGetAccess();                            /* extern */
+M2C_UNK osSiRelAccess();                            /* extern */
 s32 osPfsChecker(void *);                          /* extern */
 
 s32 func_80238F10(s32 arg0, u8 *arg1, s32 arg2) {
@@ -52,9 +52,9 @@ s32 func_80238F10(s32 arg0, u8 *arg1, s32 arg2) {
     u8 temp_t5;
     u8 *var_v0;
 
-    func_80245AD0();
+    osSiGetAccess();
     sp80 = __osPfsGetStatus(arg0, arg2);
-    func_80245B14();
+    osSiRelAccess();
     if (sp80 != 0) {
         return sp80;
     }

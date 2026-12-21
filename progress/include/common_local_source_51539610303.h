@@ -22,4 +22,4 @@ typedef int s32_bool;
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 
-s32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);
+s32 tickEnemyState(void *arg0, f32 arg1, f32 arg2);

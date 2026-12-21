@@ -21,8 +21,8 @@ s32 uvDobjFreeId();
 s32 mtxTranslateBy();
 s32 mtxRotateAxis(s32 *, f32, s32);     /* extern */
 s32 startSoundEmitter();
-s32 func_80305E10();
-s32 func_803138B4();
+s32 sumVarArgs();
+s32 isIdInList();
 s32 math_mtx4Identity();
 extern f32 D_803470BC;
 
@@ -50,7 +50,7 @@ loop_2:
                 M2C_FIELD(M2C_FIELD(var_s0, s32 **, 0x550), s32 *, 0x20) = 1;
                 if (M2C_FIELD(M2C_FIELD(var_s0, s32 **, 0x550), s32 *, 0x20) != 0) {
                     temp_s2 = var_s1 + 1;
-                    startSoundEmitter(M2C_FIELD(arg0, s8 **, 0x14) + 0x8F4, arg0 + 0x470, 0x2F, func_80305E10(0x1388, 0), 0x38);
+                    startSoundEmitter(M2C_FIELD(arg0, s8 **, 0x14) + 0x8F4, arg0 + 0x470, 0x2F, sumVarArgs(0x1388, 0), 0x38);
                     if (temp_s2 < 0x32) {
                         temp_s0 = (void *) ((s32) arg0 + ((temp_s2 * 4)));
                         if (M2C_FIELD((M2C_FIELD(temp_s0, s32 **, 0x550)), s32 *, 0x20) == 0) {
@@ -67,7 +67,7 @@ loop_2:
                     }
                 }
                 if (arg2 != 0) {
-                    if (func_803138B4(arg0, var_s1) != 0) {
+                    if (isIdInList(arg0, var_s1) != 0) {
                         M2C_FIELD((M2C_FIELD(arg0, s32 **, 0x14)), s32 *, 0x890) += 1;
                     }
                     M2C_FIELD(arg0, s16 *, 0x3FC) = var_s1;

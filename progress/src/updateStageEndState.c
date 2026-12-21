@@ -1,4 +1,4 @@
-void func_80205AA0(s32, s32);
+void setChanRecordState(s32, s32);
 void func_8029DEDC(void *);
 void teardownStageState(void *);
 void debugPrintf(void *);
@@ -11,7 +11,7 @@ void func_8030BFA0(s32);
 extern u8 D_80325D70;
 extern u8 D_80325D88;
 extern u8 sGameMode;
-extern u8 D_80348B50;
+extern u8 menuCursorFlags;
 
 /* Per-frame stage-end handling: when the stage is not already ending and is active, sets the end-of-stage state from the game mode and the sub-state at +0x3624, then runs the end-state step. A won stage logs its result, a credit state goes to the credit screen, and otherwise it moves on to the next stage or finishes the stage. */ void updateStageEndState(u8 *arg0) {
     u8 mode;
@@ -19,10 +19,10 @@ extern u8 D_80348B50;
         u8 remaining;
         *(s32 *)(arg0 + 0x4C00) = 0;
         mode = sGameMode;
-        remaining = *(u8 *)(&D_80348B50 + 0x48);
+        remaining = *(u8 *)(&menuCursorFlags + 0x48);
         if (mode == 0xC) {
             *(s32 *)(arg0 + 0x65B4) = 5;
-            func_80205AA0(1, 0);
+            setChanRecordState(1, 0);
             setupStageViewport(arg0);
         }
         
@@ -35,13 +35,13 @@ extern u8 D_80348B50;
                 }
             } else {
                 if (mode != 0xE || mode != 0xD) {
-                    *(s16 *)(&D_80348B50 + 0x52) = 0;
+                    *(s16 *)(&menuCursorFlags + 0x52) = 0;
                 }
                 *(u8 *)(arg0 + 0x3628) = 8;
                 *(u8 *)(arg0 + 0x3624) = 5;
             }
         }
-        if (updateStageEndPrompt((arg0 + 0x3570), *(s32 *)(arg0 + 0x32A8), *(s32 *)(arg0 + 0x32B0), &D_80348B50) == 0) {
+        if (updateStageEndPrompt((arg0 + 0x3570), *(s32 *)(arg0 + 0x32A8), *(s32 *)(arg0 + 0x32B0), &menuCursorFlags) == 0) {
             s32 resultState = *(u8 *)(arg0 + 0x3624);
             switch (resultState) {
                 case 1:
@@ -55,10 +55,10 @@ extern u8 D_80348B50;
                 default:
                     *(s32 *)(arg0 + 0x32A4) = 8;
                     if (sGameMode != 0xC && sGameMode != 0xE && sGameMode != 0xD) {
-                        *(s8 *)(&D_80348B50 + 0x49) = *(u8 *)(&D_80348B50 + 0x48) - 1;
-                        *(s32 *)(&D_80348B50 + 4) = *(s32 *)(&D_80348B50 + 4) + 1;
+                        *(s8 *)(&menuCursorFlags + 0x49) = *(u8 *)(&menuCursorFlags + 0x48) - 1;
+                        *(s32 *)(&menuCursorFlags + 4) = *(s32 *)(&menuCursorFlags + 4) + 1;
                     }
-                    if ((s32)*(u8 *)(&D_80348B50 + 0x48) <= 0) {
+                    if ((s32)*(u8 *)(&menuCursorFlags + 0x48) <= 0) {
                         func_802F6BA4(arg0 + 0x6D0, *(s32 *)(arg0 + 0x8A0) + *(s32 *)(arg0 + 0x8A4));
                     } else {
                         func_8030BFA0(0);

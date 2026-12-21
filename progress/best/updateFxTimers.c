@@ -1,4 +1,4 @@
-extern f32 gFxTimerSeconds;
+extern f32 fxTimerSeconds;
 s32 updateFxTimers(void *arg0, u8 arg1)
 {
   f32 temp_fa0;
@@ -6,11 +6,11 @@ s32 updateFxTimers(void *arg0, u8 arg1)
   int temp_v0;
   if (arg1 & 0xFF)
   {
-    *((f32 *) (((char *) arg0) + 0x60)) = (f32) (gFxTimerSeconds - (*((f32 *) (((char *) arg0) + 0x5C))));
+    *((f32 *) (((char *) arg0) + 0x60)) = (f32) (fxTimerSeconds - (*((f32 *) (((char *) arg0) + 0x5C))));
   }
   else
   {
-    *((f32 *) (((char *) arg0) + 0x5C)) = (f32) (gFxTimerSeconds - (*((f32 *) (((char *) arg0) + 0x60))));
+    *((f32 *) (((char *) arg0) + 0x5C)) = (f32) (fxTimerSeconds - (*((f32 *) (((char *) arg0) + 0x60))));
   }
   if ((*((f32 *) (((char *) arg0) + 0x5C))) < 0.0f)
   {

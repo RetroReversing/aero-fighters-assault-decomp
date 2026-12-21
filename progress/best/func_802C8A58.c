@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-void copy_matrix(void *, void *); /* matched callee */
-void func_80205AA0();
-void func_80205E0C();
-void func_80205EBC();
-void func_8029025C();
-void * func_802AAA80();
-void * func_802AADE0();
-s16 func_802AED98();
-void func_802FA1D4();
+void mtxCopy(void *, void *); /* matched callee */
+void setChanRecordState();
+void setChanEnvId();
+void setChanTerraId();
+void setSubSlotState();
+void * vehicleAllocSecondarySlot();
+void * spawnFxObj();
+s16 getObjModelId();
+void resetSlotPair();
 void func_80318E00(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 uvDobjSetModel();
@@ -88,13 +88,13 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         temp_a0 = arg0 + 0x94D4;
         sp28 = temp_a0;
         math_mtx4Identity(temp_a0);
-        temp_v0 = func_802AED98((*(s32 **)((s8 *)arg0 + 0x14)));
+        temp_v0 = getObjModelId((*(s32 **)((s8 *)arg0 + 0x14)));
         (*(s32 *)((s8 *)arg0 + 0x94D0)) = temp_v0;
         uvDobjSetModel((*(s32 *)((s8 *)arg0 + 0x94CC)), temp_v0);
         uvDobjSetFlags((*(s32 *)((s8 *)arg0 + 0x94CC)), 2);
         { f32 *m = sp28;
         getEntityPartMatrix((*(s32 *)((s8 *)arg0 + 0x94CC)), 0, m);
-        copy_matrix((*(s32 **)((s8 *)arg0 + 0x14)) + 0x490, m);
+        mtxCopy((*(s32 **)((s8 *)arg0 + 0x14)) + 0x490, m);
         }
         fillTileMap(0, 0, 0);
         (*(s8 *)((s8 *)arg0 + 0x9518)) = 0;
@@ -111,10 +111,10 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         lit_255p0 = 255.0f;
         lit_0p5 = lit_0p5_2;
         lit_50p0 = lit_50p0_2;
-        func_802AADE0((s32) (*(s32 **)((s8 *)arg0 + 0x14)));
-        func_802AADE0((s32) (*(s32 **)((s8 *)arg0 + 0x14)));
-        func_802AADE0((s32) (*(s32 **)((s8 *)arg0 + 0x14)));
-        func_802AADE0((s32) (*(s32 **)((s8 *)arg0 + 0x14)));
+        spawnFxObj((s32) (*(s32 **)((s8 *)arg0 + 0x14)));
+        spawnFxObj((s32) (*(s32 **)((s8 *)arg0 + 0x14)));
+        spawnFxObj((s32) (*(s32 **)((s8 *)arg0 + 0x14)));
+        spawnFxObj((s32) (*(s32 **)((s8 *)arg0 + 0x14)));
         temp_v1 = (*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71C4));
         (*(s16 *)((s8 *)temp_v1 + 0x8A)) = 0xC8;
         (*(f32 *)((s8 *)temp_v1 + 0x8C)) = lit_0p5;
@@ -158,11 +158,11 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         loadLevelDs(0x2F);
         loadLevelDs(0x3E);
         fillTileMap(0, 0, 0);
-        func_80205AA0(0, 3);
+        setChanRecordState(0, 3);
         fillTileMap(0, 0, 0);
-        func_80205EBC(0, 6);
+        setChanTerraId(0, 6);
         (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x7168)) = 5;
-        func_80205E0C(0, 5);
+        setChanEnvId(0, 5);
         (*(s8 *)((s8 *)arg0 + 0x9528)) = 1;
         func_802C9108(arg0);
         return;
@@ -172,7 +172,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         sp90[1] = D_80341F9C;
         sp90[2] = D_80341FA0;
         mtxRotateAxis(&sp60, 1.570797f, 0x78);
-        temp_v1 = func_802AAA80((s32) (*(s32 **)((s8 *)arg0 + 0x14)), (s32) &sp60);
+        temp_v1 = vehicleAllocSecondarySlot((s32) (*(s32 **)((s8 *)arg0 + 0x14)), (s32) &sp60);
         if (temp_v1 != NULL) {
             func_8028AD9C(temp_v1, 100.0f);
             return;
@@ -182,8 +182,8 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
     case 5:
         func_80318E00(arg0 + 0x70, 0.0f);
         uvDobjFreeId((*(s32 *)((s8 *)arg0 + 0x94CC)));
-        func_8029025C((*(s32 **)((s8 *)arg0 + 0x14)) + 0x78, 3U);
-        func_802FA1D4((*(s32 **)((s8 *)arg0 + 0x14)) + 0x10);
+        setSubSlotState((*(s32 **)((s8 *)arg0 + 0x14)) + 0x78, 3U);
+        resetSlotPair((*(s32 **)((s8 *)arg0 + 0x14)) + 0x10);
         break;
     }
 }

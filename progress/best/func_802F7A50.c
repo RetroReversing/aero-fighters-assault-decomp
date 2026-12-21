@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 f32 func_80223F4C(s32, s32); /* matched callee */
 s32 isButtonJustPressed(s32, s32); /* matched callee */
-f32 func_802AED10(void *); /* matched callee */
-M2C_UNK func_80223E48();                     /* extern */
+f32 getSlotBaseFloat(void *); /* matched callee */
+M2C_UNK updateControllerChannels();                     /* extern */
 extern M2C_UNK D_80328B20;
 extern M2C_UNK D_80328B88;
 extern u8 D_80328B8C;
@@ -30,7 +30,7 @@ extern u8 sGameMode;
 extern f32 D_8034453C;
 extern f64 D_80344540;
 extern f64 D_80344548;
-extern M2C_UNK D_80348B50;
+extern M2C_UNK menuCursorFlags;
 extern M2C_UNK D_80348B64;
 extern M2C_UNK D_80348B8C;
 extern M2C_UNK D_80348B84;
@@ -193,11 +193,11 @@ chain_0:
         }
         if ((isButtonJustPressed(0, 0x1000) != 0) || ((isButtonJustPressed(0, 0x8000) != 0) && (M2C_FIELD(arg0, s16 *, 0x110) == 0x1A))) {
             if ((sGameMode != 0xE) && (sGameMode != 0xD)) {
-                temp_v1 = M2C_FIELD(&D_80348B50, u8 *, 0x67);
+                temp_v1 = M2C_FIELD(&menuCursorFlags, u8 *, 0x67);
                 temp_t9 = temp_v1 + 1;
-                M2C_FIELD(&D_80348B50, u8 *, 0x67) = temp_t9;
+                M2C_FIELD(&menuCursorFlags, u8 *, 0x67) = temp_t9;
                 if ((temp_t9 & 0xFF) >= 4) {
-                    M2C_FIELD(&D_80348B50, u8 *, 0x67) = 3U;
+                    M2C_FIELD(&menuCursorFlags, u8 *, 0x67) = 3U;
                 }
                 temp_a0 = ((__repair_field_114 *)arg0)->value;
                 switch (temp_a0) {
@@ -256,7 +256,7 @@ chain_0:
             }
         }
     } else if (temp_v0 == 8) {
-        M2C_FIELD(arg0, f32 *, 0xC4) = func_802AED10(gSlotBase);
+        M2C_FIELD(arg0, f32 *, 0xC4) = getSlotBaseFloat(gSlotBase);
         if (((__repair_field_114 *)arg0)->value != -1) {
             M2C_FIELD(arg0, u8 *, 4) = 0xCU;
             M2C_FIELD(arg0, u8 **, 0x118) = &D_80328B8C;
@@ -264,7 +264,7 @@ chain_0:
             M2C_FIELD(arg0, u8 **, 0x120) = &D_80328B94;
         } else {
             spA4 = 0;
-            func_80223E48();
+            updateControllerChannels();
         }
     } else {
         if (isButtonJustPressed(0, 0x8000) != 0) {
@@ -286,16 +286,16 @@ chain_0:
                 M2C_FIELD(arg0, u8 *, 4) = 0xAU;
                 break;
             case 4:
-                M2C_FIELD(arg0, f32 *, 0xC4) = func_802AED10(gSlotBase);
+                M2C_FIELD(arg0, f32 *, 0xC4) = getSlotBaseFloat(gSlotBase);
                 if (sGameMode != 9) {
                     M2C_FIELD(arg0, u8 *, 4) = 5U;
                 } else {
                     spA4 = 0;
-                    func_80223E48();
+                    updateControllerChannels();
                 }
                 break;
             case 5:
-                if ((sGameMode == 0xB) || ((sGameMode == 7) && !(M2C_FIELD(&D_80348B50, u16 *, 0x52) & 0x200))) {
+                if ((sGameMode == 0xB) || ((sGameMode == 7) && !(M2C_FIELD(&menuCursorFlags, u16 *, 0x52) & 0x200))) {
                     if (((__repair_field_114 *)arg0)->value != -1) {
                         M2C_FIELD(arg0, u8 *, 4) = 0xCU;
                     } else {
@@ -303,21 +303,21 @@ chain_0:
                     }
                 } else {
                     spA4 = 0;
-                    func_80223E48();
+                    updateControllerChannels();
                 }
                 break;
             case 1:
                 spA4 = 0;
-                func_80223E48();
+                updateControllerChannels();
                 break;
             case 10:
                 spA4 = 0;
-                func_80223E48();
+                updateControllerChannels();
                 break;
             case 9:
                 M2C_FIELD(arg0, s8 *, 0x1C8) = 0;
                 spA4 = 0;
-                func_80223E48();
+                updateControllerChannels();
                 break;
             case 2:
                 if (((__repair_field_114 *)arg0)->value != -1) {

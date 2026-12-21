@@ -20,7 +20,7 @@ typedef struct {
     u8 pad2[0x12];
 } MySprite;
 
-s16 func_8021EAB4(MySprite *, void *, void *);       /* extern */
+s16 buildStringBitmaps(MySprite *, void *, void *);       /* extern */
 M2C_UNK func_8023CD40(MySprite *, s32, s32);         /* extern */
 M2C_UNK func_8023CD60(MySprite *, u8, u8, u8, s32);  /* extern */
 s32 spDraw(MySprite *);                              /* extern */
@@ -34,7 +34,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
 extern Gfx *gDisplayListPtr;
-extern s32 gDisplayStateFlags;
+extern s32 gGfxStateFlags;
 extern s32 gDisplayStateFlagsShadow;
 
 /* Fills the shared sprite from a draw request (size, format, position, scale), draws it, and writes the sprite's texture command to the display list, then resets the display state flags. */ void drawSpriteRequest(u8 *request) {
@@ -42,7 +42,7 @@ extern s32 gDisplayStateFlagsShadow;
     MySprite *sprite = &gSpriteDrawObj;
 
     sprite->height = (s16) M2C_FIELD(M2C_FIELD(M2C_FIELD(request, M2C_UNK **, 0x48), M2C_UNK **, 0xC), s16 *, 0x1C);
-    sprite->width = func_8021EAB4(sprite, request + 0x14, M2C_FIELD(request, M2C_UNK **, 0x48));
+    sprite->width = buildStringBitmaps(sprite, request + 0x14, M2C_FIELD(request, M2C_UNK **, 0x48));
     sprite->bmfmt = M2C_FIELD(M2C_FIELD(request, M2C_UNK **, 0x48), u8 *, 8);
     sprite->bmsiz = M2C_FIELD(M2C_FIELD(request, M2C_UNK **, 0x48), u8 *, 9);
     func_8023CD40(sprite, M2C_FIELD(request, s32 *, 0), M2C_FIELD(request, s32 *, 4));
@@ -52,6 +52,6 @@ extern s32 gDisplayStateFlagsShadow;
     if (dlWord != 0) {
         gRawWords(gDisplayListPtr++, 0x06000000, dlWord);
     }
-    gDisplayStateFlags = (gDisplayStateFlags & ~0xFFF) | 0xFFE;
+    gGfxStateFlags = (gGfxStateFlags & ~0xFFF) | 0xFFE;
     gDisplayStateFlagsShadow = 0xFFE;
 }

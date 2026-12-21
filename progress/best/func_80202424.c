@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
-f32 func_80234C30(s32, s32); /* matched callee */
-f32 snoweffects_uso_func_00000000(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
+f32 vec3CosAngle(s32, s32); /* matched callee */
+f32 vec3Dot(void *, void *); /* matched callee */
 extern f32 sPlayVolumeScale;
 extern M2C_UNK gObjXformTable;
 extern s32 gEmitterPool;
@@ -119,7 +119,7 @@ void func_80202424(u8 arg0, u16 arg1) {
     sp24 = temp_v1;
     sp2C = temp_v0;
     sp28 = (((Rec_func_80202424_temp_v0 *) temp_v0)->m98);
-    copy_matrix(&sp3C, temp_a1);
+    mtxCopy(&sp3C, temp_a1);
     if (sp28 & 8) {
         temp_t2 = sp28 & 2;
         spA0 = sp3C;
@@ -132,7 +132,7 @@ void func_80202424(u8 arg0, u16 arg1) {
             spB0 = sp70;
             spAC = sp6C;
             sp9C = sp74 - (((Rec_func_80202424_sp2C *) sp2C)->m48);
-            if (snoweffects_uso_func_00000000(&sp94, sp2C + 0x58) < 0.0f) {
+            if (vec3Dot(&sp94, sp2C + 0x58) < 0.0f) {
                 var_fa1 = (sp94 * sp94) + (sp98 * sp98) + (sp9C * sp9C);
             } else {
                 sp88 = -(((Rec_func_80202424_sp2C *) sp2C)->m58);
@@ -141,7 +141,7 @@ void func_80202424(u8 arg0, u16 arg1) {
                 sp94 = spAC - (((Rec_func_80202424_sp2C *) sp2C)->m4C);
                 sp98 = spB0 - (((Rec_func_80202424_sp2C *) sp2C)->m50);
                 sp9C = spB4 - (((Rec_func_80202424_sp2C *) sp2C)->m54);
-                temp_fv0 = snoweffects_uso_func_00000000(&sp94, &sp88);
+                temp_fv0 = vec3Dot(&sp94, &sp88);
                 if (temp_fv0 < 0.0f) {
                     var_fa1 = (sp94 * sp94) + (sp98 * sp98) + (sp9C * sp9C);
                 } else {
@@ -185,7 +185,7 @@ void func_80202424(u8 arg0, u16 arg1) {
         if ((sp30 != 1.0f) && (var_fa1 != 0.0f)) {
             sp84 = var_fa1;
             spB8 = var_ft4;
-            temp_fv0_3 = func_80234C30((s32) &sp94, (s32) &spA0);
+            temp_fv0_3 = vec3CosAngle((s32) &sp94, (s32) &spA0);
             var_ft4 = spB8;
             spB8 = (((Rec_func_80202424_sp2C *) sp2C)->m90);
             var_fa0 = temp_fv0_3;

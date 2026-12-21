@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 void func_80228CE0(void); /* matched callee */
 s32 func_80228CF0(void); /* matched callee */
-void func_80228D9C(void); /* matched callee */
+void popMstack(void); /* matched callee */
 void scaleMatrix(void *, f32, f32, f32); /* matched callee */
 M2C_UNK func_80219500(f32, f32, s32, s32, f32, f32, s32, s32, void *); /* extern */
-M2C_UNK func_80228D0C(f32 *);                       /* extern */
-extern void *gChanState;
+M2C_UNK dbMstackPush(f32 *);                       /* extern */
+extern void *chanState;
 extern s32 gLastHitPacked;
 extern s32 gResourceDataBase;
 
@@ -58,7 +58,7 @@ char *__repair_addr;
     
 
     { long long phantom_wide = arg2; }
-    temp_fp = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (((__repair_record_arg6*)arg6)->field_0 * 4));
+    temp_fp = *(s32 *)(M2C_FIELD(chanState, s32 *, 0x1C) + (((__repair_record_arg6*)arg6)->field_0 * 4));
     temp_s6 = M2C_FIELD(temp_fp, M2C_UNK **, 8);
     spFE = (s16) M2C_FIELD(temp_s6, u8 *, 4);
     func_80228CE0();
@@ -80,7 +80,7 @@ loop_2:
       f32 spA8[3];
 __repair_addr = (char *)(((__repair_record_arg6*)arg6)->field_4 + (var_s3 * 2));
 
-            copy_matrix(spA8, gResourceDataBase + (*(s32 *)(__repair_addr) << 6));
+            mtxCopy(spA8, gResourceDataBase + (*(s32 *)(__repair_addr) << 6));
             if (var_s3 == 0) {
                 f32 temp;
                 temp = (spA8[2] * spA8[2]) + ((spA8[0] * spA8[0]) + (spA8[1] * spA8[1]));
@@ -95,7 +95,7 @@ __repair_addr = (char *)(((__repair_record_arg6*)arg6)->field_4 + (var_s3 * 2));
                 spD8[2] *= var_fs3;
                 scaleMatrix(spA8, (__repair_pin_0 = 1.0f) / (((spA8[0] * spA8[0]) + (spA8[1] * spA8[1])) + (spA8[2] * spA8[2])), (__repair_pin_0 = 1.0f) / ((spC0 * spC0) + ((spB8 * spB8) + (spBC * spBC))), (__repair_pin_0 = 1.0f) / ((spD0 * spD0) + ((spC8 * spC8) + (spCC * spCC))));
             }
-            func_80228D0C(spA8);
+            dbMstackPush(spA8);
             var_s2 += 1;
             if (var_s0 != 0) {
                 spC0 = (gLastHitPacked & 0xFFFFFF); gLastHitPacked = spC0 | (var_s3 << 0x18);
@@ -109,7 +109,7 @@ __repair_addr = (char *)(((__repair_record_arg6*)arg6)->field_4 + (var_s3 * 2));
                 temp_s1 = M2C_FIELD(temp_v0_2, u8 *, 6) - M2C_FIELD(temp_v0_2, u8 *, 0x2A); }
                 if (temp_s1 >= 0) {
                     do {
-                        func_80228D9C();
+                        popMstack();
                         var_s0_2 += 1;
                         var_s2 -= 1;
                     } while (temp_s1 >= var_s0_2);
@@ -131,7 +131,7 @@ block_18:
     }
     if (var_s2 > 0) {
         do {
-            func_80228D9C();
+            popMstack();
             var_s3 += 1;
         } while (var_s3 < var_s2);
     }

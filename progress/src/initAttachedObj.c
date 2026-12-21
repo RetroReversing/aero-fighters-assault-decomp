@@ -1,5 +1,5 @@
 void math_mtx4Identity(void *);
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, void *, void *, void *);
 void mtxRotateAxis(void *, void *, s32);
 extern s32 gSlotBase;
@@ -14,7 +14,7 @@ extern f32 D_8033FDC4;
   s32 aboveGround;
   *(s32 *)obj = gSlotBase;
   math_mtx4Identity(obj + 0x44);
-  copy_matrix(obj + 0x44, parentMtx);
+  mtxCopy(obj + 0x44, parentMtx);
   mtxGetPosAndAngles(obj + 0x44, &posX, &posY, &posZ, obj + 0x98, obj + 0x9C, obj + 0xA0);
   *(f32 *)(obj + 0xA4) = *(f32 *)(parentMtx + 0x38) - 1.0f;
   offset = *(f32 *)(obj + 0xA4);

@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK flushSpriteDrawRequests();
-M2C_UNK func_8022149C(M2C_UNK *);
+M2C_UNK drawRotatedViewMatrix(M2C_UNK *);
 M2C_UNK uploadModelMtx(M2C_UNK *);
 M2C_UNK uvGfxStatePush();
 M2C_UNK uvGfxStatePop();
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);
 M2C_UNK math_mtx4Ortho(f32 *, f32, f32, f32, f32);
-M2C_UNK func_8023413C(s32);
+M2C_UNK uvSprtDraw(s32);
 M2C_UNK drawBriefingScreen(void *);
 M2C_UNK drawThreatPanel(void *);
 M2C_UNK drawCoordPanel(s32);
@@ -40,7 +40,7 @@ extern u8 sGameMode;
     math_mtx4Ortho(projMtx, 16.0f, 304.0f, 16.0f, 224.0f);
     uploadModelMtx(projMtx);
     math_mtx4Identity(viewMtx);
-    func_8022149C(viewMtx);
+    drawRotatedViewMatrix(viewMtx);
     uvGfxStateSetFlags(0x04C20000);
     uvGfxStateClearFlags(0x200000);
     if ((M2C_FIELD(hud, s16 *, 8) == 2) || (M2C_FIELD(hud, s16 *, 8) == 3) || (M2C_FIELD(hud, s16 *, 8) == 4) || (M2C_FIELD(hud, s16 *, 8) == 5) || (M2C_FIELD(hud, s16 *, 8) == 6)) {
@@ -66,10 +66,10 @@ extern u8 sGameMode;
         { f32 panelScale = M2C_FIELD(panel, f32 *, 0x32A8); updateHudAlarm(panel + 0x78, panelScale); }
     }
     if (M2C_FIELD(hud, s16 *, 8) != 0) {
-        func_8023413C(M2C_FIELD(hud, s32 *, 0x5C));
-        func_8023413C(M2C_FIELD(hud, s32 *, 0x60));
-        func_8023413C(M2C_FIELD(hud, s32 *, 0x64));
-        func_8023413C(M2C_FIELD(hud, s32 *, 0x68));
-        func_8023413C(M2C_FIELD(hud, s32 *, 0x6C));
+        uvSprtDraw(M2C_FIELD(hud, s32 *, 0x5C));
+        uvSprtDraw(M2C_FIELD(hud, s32 *, 0x60));
+        uvSprtDraw(M2C_FIELD(hud, s32 *, 0x64));
+        uvSprtDraw(M2C_FIELD(hud, s32 *, 0x68));
+        uvSprtDraw(M2C_FIELD(hud, s32 *, 0x6C));
     }
 }

@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802344F4(float, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 applySpriteProps(float, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 playMusicTrack(s32, s32, s32);     /* extern */
 extern s32 D_80323950;
-extern f32 D_80347DA0[];
+extern f32 fadeCurveTable[];
 extern u8 sTuningIndex;
 
 typedef struct { s32 w[7]; } __repair_block7;
@@ -51,9 +51,9 @@ s32 func_802934B8(void *arg0_in, f32 arg1, s32 arg2) {
         } else {
             var_fv0 = 254.0f;
         }
-        ((__repair_record_arg0*)arg0_in)->field_78 = (s32) D_80347DA0[(s32) var_fv0];
+        ((__repair_record_arg0*)arg0_in)->field_78 = (s32) fadeCurveTable[(s32) var_fv0];
         ((__repair_record_arg0*)arg0_in)->field_8C = var_fv0;
-        func_802344F4(254.0f, ((__repair_record_arg0*)arg0_in)->field_7C, 7, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, 0xFF, 0);
+        applySpriteProps(254.0f, ((__repair_record_arg0*)arg0_in)->field_7C, 7, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, 0xFF, 0);
     }
     if (((__repair_record_arg0*)arg0_in)->field_89 != 0) {
         temp_fv1_2 = ((__repair_record_arg0*)arg0_in)->field_90 + 2.0f;
@@ -63,8 +63,8 @@ s32 func_802934B8(void *arg0_in, f32 arg1, s32 arg2) {
             var_fv0_2 = 254.0f;
         }
         ((__repair_record_arg0*)arg0_in)->field_90 = var_fv0_2;
-        ((__repair_record_arg0*)arg0_in)->field_78 = (s32) D_80347DA0[(s32) var_fv0_2];
-        func_802344F4(254.0f, ((__repair_record_arg0*)arg0_in)->field_80, 7, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, 0xFF, 0);
+        ((__repair_record_arg0*)arg0_in)->field_78 = (s32) fadeCurveTable[(s32) var_fv0_2];
+        applySpriteProps(254.0f, ((__repair_record_arg0*)arg0_in)->field_80, 7, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, 0xFF, 0);
     }
     if ((arg1 > 1.5f) && (((__repair_record_arg0*)arg0_in)->field_B4 == 0)) {
       s32 sp38[16];

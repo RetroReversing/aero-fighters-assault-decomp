@@ -14,8 +14,8 @@ s32 mtxTranslateBy(s32 *, f32, s32, f32);
 s32 spawnMissile(s32, s32 *, s32, f32, f32, f32, f32, f32, s32, s32, s32, s32);
 s32 func_802AD9D0(s32, s32 *, s32 *, s32 *, s32 *, s32, f32, f32, s32);
 s32 getActorWorldMatrix(void *, s32 *);
-s32 func_802C57C4(void *, s32);
-s32 func_802D0BFC(s32, s32);
+s32 setMarkerMode(void *, s32);
+s32 setObjActiveValue(s32, s32);
 s32 setMissileTarget(s32, s32);
 extern f32 D_80341AF8;
 extern f32 D_80341AFC;
@@ -60,7 +60,7 @@ s32 func_802C26D0(void *arg0, f32 arg1, s32 arg2)
   }
   else
   {
-    func_802C57C4(arg0, 4);
+    setMarkerMode(arg0, 4);
     do
     {
       temp_fs3 = 650.0f;
@@ -96,7 +96,7 @@ s32 func_802C26D0(void *arg0, f32 arg1, s32 arg2)
         else
           if (var_fp == 2)
         {
-          func_802D0BFC(temp_v0_2, *((s32 *) (((s8 *) (&sp + temp_v0_3)) + 0x110)));
+          setObjActiveValue(temp_v0_2, *((s32 *) (((s8 *) (&sp + temp_v0_3)) + 0x110)));
         }
         var_s1 += 1;
       }

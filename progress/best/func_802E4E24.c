@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 uvDobjAllocId(void); /* matched callee */
-void func_802D2730(void *, unsigned short); /* matched callee */
+s32 allocEntityId(void); /* matched callee */
+void setVehicleStateWord(void *, unsigned short); /* matched callee */
 void initVehicleWithWeaponMounts(u8 *); /* matched callee */
 void initTurretMountsA(u8 *); /* matched callee */
 void initTurretMountsB(u8 *); /* matched callee */
 void initItemSubParts(u8 *); /* matched callee */
-void func_802E5488(void *); /* matched callee */
+void initVehicleVaporTrails(void *); /* matched callee */
 void initObjectState(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
@@ -39,7 +39,7 @@ M2C_UNK initHvrTankVariant2(u8 *);                        /* extern */
 M2C_UNK initHvrTankVariant3(u8 *);                        /* extern */
 M2C_UNK initHvrTankVariant(u8 *);                        /* extern */
 M2C_UNK initHvrTankMounts(u8 *);                        /* extern */
-M2C_UNK func_802DCCBC(u8 *);                        /* extern */
+M2C_UNK initWeaponActor(u8 *);                        /* extern */
 extern M2C_UNK D_80327BFC;
 extern M2C_UNK D_80327C10;
 extern M2C_UNK D_80327C30;
@@ -225,7 +225,7 @@ int *__repair_home1 = &arg1;
 
     initObjectState(arg0);
     if ((((Rec_func_802E4E24_arg0 *) arg0)->m4) == 0xFFFF) {
-        temp_v0 = uvDobjAllocId();
+        temp_v0 = allocEntityId();
         (((Rec_func_802E4E24_arg0 *) arg0)->m4) = temp_v0;
         if (temp_v0 == 0xFFFF) {
             debugPrintf(&D_80327BFC, &D_80327C10, &D_80327C30, 0x20D);
@@ -283,7 +283,7 @@ int *__repair_home1 = &arg1;
     if ((((Rec_func_802E4E24_arg0 *) arg0)->m1D) == 0) {
         (((Rec_func_802E4E24_arg0 *) arg0)->m10) = 1U;
     }
-    func_802D2730(sp28, (((Rec_func_802E4E24_arg0 *) arg0)->m10));
+    setVehicleStateWord(sp28, (((Rec_func_802E4E24_arg0 *) arg0)->m10));
     (((Rec_func_802E4E24_arg0 *) arg0)->m648) = 0;
     (((Rec_func_802E4E24_arg0 *) arg0)->m64C) = 0;
     (((Rec_func_802E4E24_arg0 *) arg0)->m658) = 0.0f;
@@ -294,7 +294,7 @@ int *__repair_home1 = &arg1;
     math_mtx4Identity((f32 *) (arg0 + 0x6E8));
     math_mtx4Identity((f32 *) (arg0 + 0x728));
     if ((*__repair_home1) != 0x11) {
-        func_802E5488(arg0);
+        initVehicleVaporTrails(arg0);
     }
     (((Rec_func_802E4E24_arg0 *) arg0)->m7E0) = 0;
     (((Rec_func_802E4E24_arg0 *) arg0)->m7E4) = 0;
@@ -359,7 +359,7 @@ case 28: goto switch_1_28;
             initHvrTankMounts(arg0);
             goto block_28;
         case 13:                                    /* switch 1 */
-            func_802DCCBC(arg0);
+            initWeaponActor(arg0);
             goto block_28;
         }
     } else {

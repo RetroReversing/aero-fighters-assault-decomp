@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 setTextFontIndex();
-s32 update_rgba();
-s32 func_8021E83C();
+s32 setTextRgba();
+s32 getCurFontTextWidth();
 s32 drawTextAt();
 s32 flushSpriteDrawRequests();
 s32 strLen();
-s32 func_8023413C();
-s32 func_802344F4();
+s32 uvSprtDraw();
+s32 applySpriteProps();
 s32 textCenteredX();
 extern s32 D_803240E0;
 extern f64 D_8033FD78;
@@ -58,10 +58,10 @@ u32 __repair_phase_temp_a0;
                     var_fv0 = var_fv1;
                 }
             }
-            { func_802344F4(temp_s0, 7, 0xFF, 0xFF, 0xFF, (s32) var_fv0, 0); }
+            { applySpriteProps(temp_s0, 7, 0xFF, 0xFF, 0xFF, (s32) var_fv0, 0); }
         }
     }
-    func_8023413C(M2C_FIELD(arg0, s32 *, 0x5B44));
+    uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x5B44));
     temp_fv0 = (f32) 0x12 * 2.0f;
     var_s0 = 0;
     M2C_FIELD(arg0, f32 *, 0x5B4C) += 0.5f;
@@ -84,17 +84,17 @@ u32 __repair_phase_temp_a0;
         } else {
             var_fs0 = 0.0;
         }
-        do { update_rgba(temp_fa0, 0, 0U, 0); } while (0);
+        do { setTextRgba(temp_fa0, 0, 0U, 0); } while (0);
         drawTextAt(var_s2 + 1, (s32) (25.0f - 1.0f));
         if (M2C_FIELD(arg0, u8 *, 0) != 0) {
             temp_a0 = (u32) (f32) var_fs0;
-            update_rgba(M2C_BITWISE(f32, temp_a0), 0xFF, temp_a0, (s32) (255.0f - M2C_FIELD(arg0, f32 *, 8)) & 0xFF);
+            setTextRgba(M2C_BITWISE(f32, temp_a0), 0xFF, temp_a0, (s32) (255.0f - M2C_FIELD(arg0, f32 *, 8)) & 0xFF);
         } else {
             __repair_phase_temp_a0 = (u32) (f32) var_fs0;
-            update_rgba(M2C_BITWISE(f32, __repair_phase_temp_a0), 0xFF, __repair_phase_temp_a0);
+            setTextRgba(M2C_BITWISE(f32, __repair_phase_temp_a0), 0xFF, __repair_phase_temp_a0);
         }
         drawTextAt(var_s2, (s32) 25.0f, spBC);
-        var_s2 += func_8021E83C(spBC);
+        var_s2 += getCurFontTextWidth(spBC);
         flushSpriteDrawRequests();
         temp_s0 = (var_s0 + 1) & 0xFF;
         var_s0 = (u32) temp_s0;

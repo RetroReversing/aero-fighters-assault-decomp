@@ -1,7 +1,7 @@
 s32 strFindChar();
 s32 strLen();
 s32 debugPrintf();
-extern void *gChanState;
+extern void *chanState;
 extern u8 gRgbaRed;
 extern u8 gRgbaGreen;
 extern u8 gRgbaBlue;
@@ -29,7 +29,7 @@ void drawTextAt(s32 arg0, s32 arg1, u8 *arg2)
   u8 *temp_v0_4;
   __index_D_802710E0 = (gPendingDrawCount * 0x4C); temp_v0 = gPendingDrawRequests + __index_D_802710E0;
   __base_D_802710E0 = 0;
-  temp_s3 = *((s32 *) ((*((s32 *) (((char *) gChanState) + 0x44))) + (gCurFontIndex[0] * 4)));
+  temp_s3 = *((s32 *) ((*((s32 *) (((char *) chanState) + 0x44))) + (gCurFontIndex[0] * 4)));
   *((s32 *) (((char *) temp_v0) + 0)) = arg0;
   do
   {
@@ -89,7 +89,7 @@ void drawTextAt(s32 arg0, s32 arg1, u8 *arg2)
   }
   temp_v0_3 = (gPendingDrawCount * 0x4C); temp_v0_4 = gPendingDrawRequests + temp_v0_3;
   *((s16 *) (((char *) (temp_v0_4 + ((var_s7 *= 2)))) + 0x14)) = -1;
-  *((s32 *) (((char *) temp_v0_4) + 0x48)) = (s32) (*((s32 *) ((*((s32 *) (((char *) gChanState) + 0x44))) + (gCurFontIndex[0] * 4))));
+  *((s32 *) (((char *) temp_v0_4) + 0x48)) = (s32) (*((s32 *) ((*((s32 *) (((char *) chanState) + 0x44))) + (gCurFontIndex[0] * 4))));
   if (gPendingDrawCount >= 0x22)
   {
     debugPrintf(sFontTooManyStringsErrMsg);

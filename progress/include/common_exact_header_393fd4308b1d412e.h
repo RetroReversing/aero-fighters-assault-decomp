@@ -8644,7 +8644,7 @@ void osCreateThread(OSThread* thread, OSId id, void (*entry)(void*), void* arg, 
 void __osSetSR(u32);
 u32 __osGetSR(void);
 void osWritebackDCache(void* vaddr, s32 nbytes);
-void* func_8023DAE0(void);
+void* osViGetNextFramebuffer(void);
 void osCreatePiManager(OSPri pri, OSMesgQueue* cmdQueue, OSMesg* cmdBuf, s32 cmdMsgCnt);
 void __osDevMgrMain(void* arg);
 s32 __osPiRawStartDma(s32 dir, u32 cartAddr, void* dramAddr, size_t size);
@@ -8675,8 +8675,8 @@ void __osSetTimerIntr(OSTime time);
 OSTime __osInsertTimer(OSTimer* timer);
 u32 osGetCount(void);
 void __osSetCompare(u32);
-s32 func_80241760(void);
-void func_80241780(s32);
+s32 osDisableInt(void);
+void osRestoreInt(s32);
 void __osViInit(void);
 void __osViSwapContext(void);
 OSMesgQueue* osPiGetCmdQueue(void);
@@ -8794,7 +8794,7 @@ s32 __osSpSetPc(void* pc);
 #endif
 
 
-void* func_8023DAE0(void) ;
+void* osViGetNextFramebuffer(void) ;
                                             
                                       
 

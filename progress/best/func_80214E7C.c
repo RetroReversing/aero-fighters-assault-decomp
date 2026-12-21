@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802164C8(f32, f32, f32, f32, f32, f32, f32, f32); /* extern */
+s32 spheresOverlap(f32, f32, f32, f32, f32, f32, f32, f32); /* extern */
 M2C_UNK func_802165D0(f32, f32, f32, f32, void *);  /* extern */
-f32 func_8022AA40(f32, f32);                        /* extern */
+f32 f32Sqrt(f32, f32);                        /* extern */
 M2C_UNK uvSysPropsCheckCapacity(s32, M2C_UNK *, M2C_UNK *);   /* extern */
 M2C_UNK vec3Normalize(void *, void *);              /* extern */
-extern void *gChanState;
+extern void *chanState;
 extern s32 gLastHitPacked;
 extern s32 gHitCount;
 extern s32 gHitIdArray;
@@ -57,11 +57,11 @@ char *__repair_addr;
 loop_2:
         temp_s0 = (((var_s4 * 9) << 2)) + gEntityTable;
         temp_v0 = M2C_FIELD(temp_s0, u16 *, 0);
-        if ((temp_v0 != 0xFFFF) && (M2C_FIELD(temp_s0, u8 *, 8) & 1) && (temp_s2 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (temp_v0 * 4)), (temp_s2 != NULL))) {
+        if ((temp_v0 != 0xFFFF) && (M2C_FIELD(temp_s0, u8 *, 8) & 1) && (temp_s2 = *(s32 *)(M2C_FIELD(chanState, s32 *, 0x1C) + (temp_v0 * 4)), (temp_s2 != NULL))) {
             temp_fv0 = M2C_FIELD(temp_s0, f32 *, 0xC);
             temp_s1 = (*M2C_FIELD(temp_s0, u16 **, 4) << 6) + D_8025C3E4;
             var_fs0 *= M2C_FIELD(temp_s2, f32 *, 0x1C) / temp_fv0;
-            if (func_802164C8(arg0, arg1, arg2, var_fs0, M2C_FIELD(temp_s1, f32 *, 0x30), M2C_FIELD(temp_s1, f32 *, 0x34), M2C_FIELD(temp_s1, f32 *, 0x38), temp_fv0) != 0) {
+            if (spheresOverlap(arg0, arg1, arg2, var_fs0, M2C_FIELD(temp_s1, f32 *, 0x30), M2C_FIELD(temp_s1, f32 *, 0x34), M2C_FIELD(temp_s1, f32 *, 0x38), temp_fv0) != 0) {
                 gLastHitPacked = var_s4;
                 if (M2C_FIELD(temp_s2, u8 *, 0x11) & 6) {
                     func_802165D0(arg0, arg1, arg2, var_fs0, temp_s0);
@@ -80,7 +80,7 @@ loop_2:
                     temp_fv0_2 = M2C_FIELD(temp_s0_2, f32 *, 0);
                     temp_fv1 = M2C_FIELD(temp_s0_2, f32 *, 4);
                     temp_fa1 = M2C_FIELD(temp_s0_2, f32 *, 8);
-                    temp_fv1_2 = (M2C_FIELD(temp_s2, f32 *, 0x1C) - func_8022AA40((temp_fv0_2 * temp_fv0_2) + (temp_fv1 * temp_fv1) + (temp_fa1 * temp_fa1), temp_fa1)) / var_fs0;
+                    temp_fv1_2 = (M2C_FIELD(temp_s2, f32 *, 0x1C) - f32Sqrt((temp_fv0_2 * temp_fv0_2) + (temp_fv1 * temp_fv1) + (temp_fa1 * temp_fa1), temp_fa1)) / var_fs0;
                     if (temp_fv1_2 < 0.0f) {
 
                         *(s32 *)(((char *)(gHitScoreArray + (gHitCount * 4)))) = temp_fv1_2;

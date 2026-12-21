@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80205D70(void *);     /* extern */
+s32 setChanRect(void *);     /* extern */
 s32 memsetBytes(s32, s32, s32);           /* extern */
 s32 allocPoolBlock(s32);                             /* extern */
 s32 math_mtx4Identity(void *);                  /* extern */
-extern s32 gChanRecords;
+extern s32 chanRecords;
 extern s32 gPendingSortOrder;
 extern s32 gPendingEntryListA;
 extern s32 gPendingEntryListB;
@@ -31,11 +31,11 @@ void func_80205890(void) {
     s32 var_s2;
     u8 *temp_s0;
 
-    gChanRecords = allocPoolBlock((*(u16 *)((s8 *)&gPoolConfig + 0x2E)) * 0x2D8);
+    chanRecords = allocPoolBlock((*(u16 *)((s8 *)&gPoolConfig + 0x2E)) * 0x2D8);
     gPendingSortOrder = allocPoolBlock((*(u16 *)((s8 *)&gPoolConfig + 0x30)));
     gPendingEntryListA = allocPoolBlock((*(u16 *)((s8 *)&gPoolConfig + 0x30)) * 0x24);
     gPendingEntryListB = allocPoolBlock((*(u16 *)((s8 *)&gPoolConfig + 0x32)) * 0x24);
-    memsetBytes(gChanRecords, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x2E)) * 0x2D8);
+    memsetBytes(chanRecords, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x2E)) * 0x2D8);
     memsetBytes(gPendingSortOrder, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x30)));
     memsetBytes(gPendingEntryListA, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x30)) * 0x24);
     memsetBytes(gPendingEntryListB, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x32)) * 0x24);
@@ -43,7 +43,7 @@ void func_80205890(void) {
     var_s2 = 0;
     if ((s32) (*(u16 *)((s8 *)&gPoolConfig + 0x2E)) > 0) {
         do {
-            temp_s0 = var_s2 + gChanRecords;
+            temp_s0 = var_s2 + chanRecords;
             (*(s8 *)((s8 *)temp_s0 + 0)) = 0;
             (*(s16 *)((s8 *)temp_s0 + 2)) = 0;
             (*(s16 *)((s8 *)temp_s0 + 4)) = 0;
@@ -68,7 +68,7 @@ void func_80205890(void) {
             (*(s16 *)((s8 *)temp_s0 + 0x2CA)) = 0xF0;
             (*(s32 *)((s8 *)temp_s0 + 0x2CC)) = 0;
             var_s2 += 0x2D8;
-            func_80205D70(0 & 0xFFFF);
+            setChanRect(0 & 0xFFFF);
             var_s1 += 1;
         } while (var_s1 < (s32) (*(u16 *)((s8 *)&gPoolConfig + 0x2E)));
     }

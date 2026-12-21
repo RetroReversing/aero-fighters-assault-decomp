@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-void func_8022ADA8(f32, f32); /* matched callee */
-void func_802CF8D4(void *, void *); /* matched callee */
-void func_802D19EC(void *, f32); /* matched callee */
+void vec2Dist(f32, f32); /* matched callee */
+void approxPosDistance(void *, void *); /* matched callee */
+void stepValueTowardTarget(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
 f32 approxAtan2(f32, f32);                        /* extern */
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 f32 getStageMaxValue(s32, f32, f32);                   /* extern */
 f32 angleDelta(f32, f32);                        /* extern */
-f32 func_802CF768(f32 *, f32 *);                    /* extern */
+f32 getPlanarAngleBetween(f32 *, f32 *);                    /* extern */
 M2C_UNK mtxRotateAxis();    /* extern */
 f32 approxLength3(f32, f32, f32);                   /* extern */
 extern s32 D_803278B4;
@@ -80,7 +80,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     void *temp_v1;
 
     if (M2C_FIELD(arg0, u8 *, 0x194) == 0) {
-        func_802D19EC(arg0, arg2);
+        stepValueTowardTarget(arg0, arg2);
         spAC[5] = M2C_FIELD(arg0, f32 *, 0x5C);
         spAC[4] = M2C_FIELD(arg0, f32 *, 0x60);
         sp68 = 0.0f;
@@ -90,12 +90,12 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             temp_v0 = getObjectSlot(D_803278B4, 1);
             temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
             M2C_FIELD(temp_v1, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v1, s16 *, 0x60) + temp_v0, &sp6C);
-            func_802CF8D4(arg0 + 0x2C, &sp6C);
+            approxPosDistance(arg0 + 0x2C, &sp6C);
             sp68 = unset_f0;
         }
         sp34 = arg0 + 0x2C;
         if (((M2C_FIELD(arg0, u8 *, 0x195) != 0) && (sp68 < 1000.0f)) || ((temp_v0_2 = M2C_FIELD(arg0, u8 *, 0x196), (temp_v0_2 != 0)) && (sp68 < 500.0f))) {
-            var_fa1 = func_802CF768(sp34, &sp6C);
+            var_fa1 = getPlanarAngleBetween(sp34, &sp6C);
             if ((M2C_FIELD(arg0, u8 *, 0x196) != 0) && (M2C_FIELD(arg0, u8 *, 0x197) == 0)) {
                 M2C_FIELD(arg0, u8 *, 0x197) = 1U;
                 M2C_FIELD(arg0, f32 *, 0x1B4) = (f32) M2C_FIELD(arg0, f32 *, 0x20);
@@ -128,7 +128,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 var_fv1_2 = D_803430FC;
             }
             spAC[2] = var_fv1_2;
-            func_8022ADA8(M2C_FIELD(arg0, f32 *, 0x1A4) - spAC[5], M2C_FIELD(arg0, f32 *, 0x1A8) - spAC[4]);
+            vec2Dist(M2C_FIELD(arg0, f32 *, 0x1A4) - spAC[5], M2C_FIELD(arg0, f32 *, 0x1A8) - spAC[4]);
             var_ft4 = unset_f0;
             if (unset_f0 <= 0.0f) {
                 var_ft4 = D_80343100;

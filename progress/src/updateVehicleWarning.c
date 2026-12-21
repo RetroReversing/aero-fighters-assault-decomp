@@ -24,10 +24,10 @@ extern s32 gVehicleManager;
 extern f32 D_8033EA40;
 extern f32 sWarnDistance;
 extern f32 sWarnRate;
-extern void func_802886B4(void *, s32);
-extern void func_80288740(void *, s32);
-extern void func_802887CC(void *, void *);
-extern void func_80200B20(s32, s32, f32);
+extern void setVehicleWarningSound(void *, s32);
+extern void setVehicleSecondWarningSound(void *, s32);
+extern void updateVehicleEmitters(void *, void *);
+extern void applyAnimLine(s32, s32, f32);
 extern void animQueueBegin(s32);
 extern void queueAnimClip(void *, s32, f32, f32);
 extern void animQueueEnd(s32);
@@ -70,15 +70,15 @@ extern void animQueueEnd(s32);
         if (*(f32 *)(vehicle + 0x368) >= 1.0f) {
             *(s16 *)(vehicle + 0x364) = 0;
             *(u8 *)(vehicle + 0x366) = 1;
-            func_80288740(vehicle, 0);
-            func_802886B4(vehicle, 0);
+            setVehicleSecondWarningSound(vehicle, 0);
+            setVehicleWarningSound(vehicle, 0);
         } else {
-            func_80200B20(*(s32 *)(vehicle + 4), 0x4A, *(f32 *)(vehicle + 0x368));
-            func_802886B4(vehicle, 1);
+            applyAnimLine(*(s32 *)(vehicle + 4), 0x4A, *(f32 *)(vehicle + 0x368));
+            setVehicleWarningSound(vehicle, 1);
         }
     }
 
     motionDef = *(Unk1A0 **)(vehicle + 0x1A0);
     motionDef->unk64(vehicle + motionDef->unk60, tmpMtx);
-    func_802887CC(vehicle, tmpMtx);
+    updateVehicleEmitters(vehicle, tmpMtx);
 }

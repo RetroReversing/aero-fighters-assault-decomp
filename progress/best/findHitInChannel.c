@@ -1,11 +1,11 @@
-s16 func_80216534(f32, f32, s32, s32, s32);
+s16 checkPointInZoneBox(f32, f32, s32, s32, s32);
 s32 func_80228CE0();
 s32 func_80228CF0();
-s32 func_80228D0C();
-s32 func_80228D9C();
-s32 copy_matrix();
+s32 dbMstackPush();
+s32 popMstack();
+s32 mtxCopy();
 s32 scaleMatrix(s32, f32, f32, f32);
-extern void *gChanState;
+extern void *chanState;
 extern s32 gLastHitPacked;
 extern s32 gResourceDataBase;
 typedef struct 
@@ -40,7 +40,7 @@ s16 findHitInChannel(f32 arg0, f32 arg1, s32 arg2, void *arg3)
   s32 var_s0;
   register void *temp_v0_2;
   s32 sp6C;
-  temp_v0 = (*((s32 *) ((*((s32 *) (((char *) gChanState) + 0x1C))) + (((__repair_record_arg3 *) arg3)->field_0 * 4)))) & 0xFFFFFFFFFFFFFFFF;
+  temp_v0 = (*((s32 *) ((*((s32 *) (((char *) chanState) + 0x1C))) + (((__repair_record_arg3 *) arg3)->field_0 * 4)))) & 0xFFFFFFFFFFFFFFFF;
   temp_s5 = *((s32 **) (((char *) temp_v0) + 8));
   temp_fv0 = (*((f32 *) (((char *) temp_v0) + 0x1C))) / ((__repair_record_arg3 *) arg3)->field_C;
   temp_fp = *((u8 *) (((char *) temp_s5) + 4));
@@ -62,7 +62,7 @@ s16 findHitInChannel(f32 arg0, f32 arg1, s32 arg2, void *arg3)
     }
     if (var_s0 || (!((*((u8 *) (((char *) temp_v0_2) + 7))) & 2)))
     {
-      copy_matrix(&sp6C, gResourceDataBase + (((*((s32 *) (((__repair_record_arg3 *) arg3)->field_4 + (var_s3 * 2)))) << 5) << 1));
+      mtxCopy(&sp6C, gResourceDataBase + (((*((s32 *) (((__repair_record_arg3 *) arg3)->field_4 + (var_s3 * 2)))) << 5) << 1));
       if (!var_s3)
       {
         temp_fv0_2 = (*((f32 *) (((char *) spB0) + 0x20))) * temp_fv0;
@@ -74,7 +74,7 @@ s16 findHitInChannel(f32 arg0, f32 arg1, s32 arg2, void *arg3)
         spA0 *= temp_fs0;
         spA4 *= temp_fs0;
       }
-      func_80228D0C(&sp6C);
+      dbMstackPush(&sp6C);
       do
       {
         do
@@ -91,7 +91,7 @@ s16 findHitInChannel(f32 arg0, f32 arg1, s32 arg2, void *arg3)
       if (var_s0 != 0)
       {
         gLastHitPacked = (((s32) gLastHitPacked) & 0xFFFFFF) | (var_s3 << 0x18);
-        var_v1 = func_80216534(arg0, arg1, arg2, func_80228CF0(), (*((s32 *) (((char *) temp_s5) + 0))) + temp_s4);
+        var_v1 = checkPointInZoneBox(arg0, arg1, arg2, func_80228CF0(), (*((s32 *) (((char *) temp_s5) + 0))) + temp_s4);
       }
       else
       {
@@ -112,7 +112,7 @@ s16 findHitInChannel(f32 arg0, f32 arg1, s32 arg2, void *arg3)
       {
         do
         {
-          func_80228D9C();
+          popMstack();
           ++var_s0_2;
           var_s2--;
         }
@@ -137,7 +137,7 @@ s16 findHitInChannel(f32 arg0, f32 arg1, s32 arg2, void *arg3)
   {
     do
     {
-      func_80228D9C();
+      popMstack();
       ++var_s3;
     }
     while (var_s3 < var_s2);

@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021C52C(void *, f32);                     /* extern */
+s32 searchFloatTableBelow(void *, f32);                     /* extern */
 M2C_UNK func_8021C5AC(void *, void *, s32);         /* extern */
 M2C_UNK func_8021C9C0(void *, void *, s32, f32, f32); /* extern */
 M2C_UNK uploadModelMtx(M2C_UNK *);                   /* extern */
 M2C_UNK func_802223E0(u16);                         /* extern */
-M2C_UNK func_80222818(M2C_UNK);                     /* extern */
-M2C_UNK func_8022A784(f32, f32, M2C_UNK *, f32, f32, f32, f32, f32, f32); /* extern */
-f32 func_8022AA40(f32, u16);                        /* extern */
+M2C_UNK setDisplayModeEnabled(M2C_UNK);                     /* extern */
+M2C_UNK setFrustumMatrix(f32, f32, M2C_UNK *, f32, f32, f32, f32, f32, f32); /* extern */
+f32 f32Sqrt(f32, u16);                        /* extern */
 typedef struct { u32 w0; u32 w1; } __repair_cmd;
-extern void *gChanState;
+extern void *chanState;
 extern f32 sMinEntityRadiusF;
 extern s32 gEntityTable;
 extern s32 gResourceDataBase;
@@ -62,7 +62,7 @@ char *__repair_addr;
 
     if (gActiveEntityCount != 0) {
         func_802223E0(M2C_FIELD(arg0, u16 *, 6));
-        func_80222818(1);
+        setDisplayModeEnabled(1);
         var_s3 = 0;
         if ((s32) gActiveEntityCount > 0) {
             temp_fs5 = 0.1f;
@@ -81,8 +81,8 @@ __repair_addr = (char *)(gActiveEntityIds + var_s3);
                     temp_fs3 = M2C_FIELD(temp_v0, f32 *, 0x30) - M2C_FIELD(arg0, f32 *, 0xB8);
                     temp_fs4 = M2C_FIELD(temp_v0, f32 *, 0x34) - M2C_FIELD(arg0, f32 *, 0xBC);
                     temp_fv0 = M2C_FIELD(temp_v0, f32 *, 0x38) - M2C_FIELD(arg0, f32 *, 0xC0);
-                    temp_s1 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (temp_v1 * 4));
-                    temp_fv0_2 = func_8022AA40((temp_fs3 * temp_fs3) + (temp_fs4 * temp_fs4) + (temp_fv0 * temp_fv0), gActiveEntityCount);
+                    temp_s1 = *(s32 *)(M2C_FIELD(chanState, s32 *, 0x1C) + (temp_v1 * 4));
+                    temp_fv0_2 = f32Sqrt((temp_fs3 * temp_fs3) + (temp_fs4 * temp_fs4) + (temp_fv0 * temp_fv0), gActiveEntityCount);
                     temp_fv1 = M2C_FIELD(temp_s0, f32 *, 0xC);
                     temp_fa0 = temp_fv0_2 - temp_fv1;
                     temp_fs2 = temp_fv1 + temp_fv0_2;
@@ -94,15 +94,15 @@ __repair_addr = (char *)(gActiveEntityIds + var_s3);
                     temp_fv0_3 = var_fs0 / M2C_FIELD(arg0, f32 *, 0x130);
                     temp_fa0_2 = M2C_FIELD(arg0, f32 *, 0x124) * temp_fv0_3;
                     temp_fa1 = M2C_FIELD(arg0, f32 *, 0x12C) * temp_fv0_3;
-                    func_8022A784(temp_fa0_2, temp_fa1, &spC8, M2C_FIELD(arg0, f32 *, 0x120) * temp_fv0_3, temp_fa0_2, M2C_FIELD(arg0, f32 *, 0x128) * temp_fv0_3, temp_fa1, var_fs0, temp_fs2);
+                    setFrustumMatrix(temp_fa0_2, temp_fa1, &spC8, M2C_FIELD(arg0, f32 *, 0x120) * temp_fv0_3, temp_fa0_2, M2C_FIELD(arg0, f32 *, 0x128) * temp_fv0_3, temp_fa1, var_fs0, temp_fs2);
                     uploadModelMtx(&spC8);
                     { __repair_cmd *_g = (*(__repair_cmd **) &gDisplayListPtr)++; _g->w0 = 0xBC00000E; do { do { _g->w1 = (u32) ((s32) (s16) (s32) (131072.0f / (temp_fs2 + var_fs0))); } while (0); } while (0); }
                     temp_fv0_4 = M2C_FIELD(arg0, f32 *, 0x13C);
                     if (temp_fv0_4 == 1.0f) {
-                        var_v0 = func_8021C52C(temp_s1, temp_fv0_2);
+                        var_v0 = searchFloatTableBelow(temp_s1, temp_fv0_2);
                         temp_a2_a1 = var_v0 & 0xFF;
                     } else {
-                        var_v0 = func_8021C52C(temp_s1, temp_fv0_4 * temp_fv0_2);
+                        var_v0 = searchFloatTableBelow(temp_s1, temp_fv0_4 * temp_fv0_2);
                         temp_a2_a1 = var_v0 & 0xFF;
                     }
                     switch (var_v0){case 0xFF:{

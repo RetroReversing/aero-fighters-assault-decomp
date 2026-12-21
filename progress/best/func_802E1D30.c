@@ -20,9 +20,9 @@ f32 func_802D2554(void *); /* matched callee */
 f32 randomFloat();                                /* extern */
 s32 actorDispatchMode(void *, f32, s32);                /* extern */
 f32 angleDelta(f32, f32);                        /* extern */
-M2C_UNK func_802E83B4(void *);                      /* extern */
-f32 func_80317E40(void *, s32);                     /* extern */
-f32 func_80318490(void *, s32);                     /* extern */
+M2C_UNK tryQueueSpeakerSeventhSentence(void *);                      /* extern */
+f32 getTargetBearing(void *, s32);                     /* extern */
+f32 getApproxActorDistance(void *, s32);                     /* extern */
 extern f32 gFireBaseChanceMode2;
 extern f32 gFireBaseChanceMode1;
 extern f32 D_80343D34;
@@ -96,8 +96,8 @@ s32 __repair_phase_temp_v0;
   (((Rec_func_802E1D30_arg0 *) arg0)->m40) = 0;
   if (((((Rec_func_802E1D30_arg0 *) arg0)->mE0)) != 0)
   {
-    sp74 = func_80318490(arg0, ((((Rec_func_802E1D30_arg0 *) arg0)->mE0)));
-    temp_fv0 = func_80317E40(arg0, (((Rec_func_802E1D30_arg0 *) arg0)->mE0));
+    sp74 = getApproxActorDistance(arg0, ((((Rec_func_802E1D30_arg0 *) arg0)->mE0)));
+    temp_fv0 = getTargetBearing(arg0, (((Rec_func_802E1D30_arg0 *) arg0)->mE0));
     (((Rec_func_802E1D30_arg0 *) arg0)->m118) = sp74;
     if (((((Rec_func_802E1D30_arg0 *) arg0)->m68) + (1.0f + (2.0f * (1.0f - (((Rec_func_802E1D30_arg0 *) arg0)->m38))))) < arg1)
     {
@@ -158,7 +158,7 @@ s32 __repair_phase_temp_v0;
             case 4:
             case 10:
             case 11:
-            func_802E83B4(arg0);
+            tryQueueSpeakerSeventhSentence(arg0);
             break;
           }
         }

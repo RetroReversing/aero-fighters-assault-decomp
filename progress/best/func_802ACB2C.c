@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 u8 func_802BCC2C(void *); /* matched callee */
 void func_802E555C(s32); /* matched callee */
-void func_802FA45C(s32 *); /* matched callee */
+void drawScriptTrackHuds(s32 *); /* matched callee */
 u8 func_803096B0(void *); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
 u8 func_80320CE0(u8 *); /* matched callee */
@@ -32,9 +32,9 @@ M2C_UNK drawTargetHud(void *, s32, s32, M2C_UNK);   /* extern */
 M2C_UNK drawMenuScreen(void *);                      /* extern */
 M2C_UNK func_802D7314(void *);                      /* extern */
 M2C_UNK drawResultsScreenByMode(void *);                      /* extern */
-s32 func_802FA208(s32 *);                           /* extern */
+s32 anyScriptTrackActive(s32 *);                           /* extern */
 M2C_UNK updateScreenFade(void *, void *);              /* extern */
-M2C_UNK func_80309088(void *);                      /* extern */
+M2C_UNK drawSquareMarker(void *);                      /* extern */
 M2C_UNK func_8030916C(void *, s32, s32);            /* extern */
 M2C_UNK func_8031A79C(M2C_UNK);                     /* extern */
 extern u8 sGameMode;
@@ -214,7 +214,7 @@ void func_802ACB2C(u8 *arg0) {
     if (func_803096B0(temp_s0_3) != 0)
     {
         func_8030916C(temp_s0_3, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0));
-        func_80309088(temp_s0_3);
+        drawSquareMarker(temp_s0_3);
     }
     M2C_FIELD(arg0, f32 *, 0x7174) = (f32) M2C_FIELD(arg0, f32 *, 0x71B4);
     M2C_FIELD(arg0, f32 *, 0x7188) = (f32) M2C_FIELD(arg0, f32 *, 0x71B8);
@@ -293,9 +293,9 @@ void func_802ACB2C(u8 *arg0) {
         func_8029DF08(arg0 + 0x3570);
     }
     temp_s0_5 = arg0 + 0x10;
-    if (func_802FA208(temp_s0_5) != 0)
+    if (anyScriptTrackActive(temp_s0_5) != 0)
     {
-        func_802FA45C(temp_s0_5);
+        drawScriptTrackHuds(temp_s0_5);
     }
     if (M2C_FIELD(arg0, s32 *, 0x32A4) != 5)
     {

@@ -1,6 +1,6 @@
 s32 readStreamChunk(s32, s32, s32, s32);
 s32 func_80223C3C(s32, s32, s32, s32);
-extern char gStreamCursorTable[];
+extern char iffFileSlots[];
 
 /* Reads stream chunks on a channel until a read returns 0, treating the end marker as a segment boundary that repeats markerCount times before the final mode applies; the channel's cursor entry is restored at the end. */ s32 readStreamSegments(s32 channel, s32 romOff, s32 dstAddr, s32 endMarker, s32 markerCount, s32 lastMode) {
     s32 mode;
@@ -10,8 +10,8 @@ extern char gStreamCursorTable[];
     s32 result;
 
     markers = 0;
-    cursor = ((channel * 0x10) + gStreamCursorTable);
-    savedCount = (*(s32 *)((char *)(((channel * 0x10) + gStreamCursorTable)) + 0xC));
+    cursor = ((channel * 0x10) + iffFileSlots);
+    savedCount = (*(s32 *)((char *)(((channel * 0x10) + iffFileSlots)) + 0xC));
     func_80223C3C(channel, romOff, dstAddr, endMarker);
     if (markerCount <= 0) {
         mode = lastMode;

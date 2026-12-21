@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 allocStreamCursor(s32); /* matched callee */
+s32 allocIffFileSlot(s32); /* matched callee */
 void freeStreamCursor(s32); /* matched callee */
 u32 readStreamChunk(s32, u32 *, s32 *, s32); /* matched callee */
 void copyStreamData(u8 *, s32, u32); /* matched callee */
@@ -49,7 +49,7 @@ s32 func_8021E400(s32 arg0) {
 
     var_s2 = 0;
     temp_s0 = uvMemAlloc(0xB0, 4);
-    temp_v0 = allocStreamCursor(*(s32 *)(gResStreamPtrTableI + (arg0 * 4)));
+    temp_v0 = allocIffFileSlot(*(s32 *)(gResStreamPtrTableI + (arg0 * 4)));
     var_v0 = readStreamChunk(temp_v0, &sp64, &sp60, 1);
     var_fp = sp54;
     if (var_v0 != 0) {

@@ -23,7 +23,7 @@ s32 func_80219210(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *); /* e
 M2C_UNK calcDirToLerpedPoint(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
 M2C_UNK uvSysPropsCheckCapacity(s32, M2C_UNK *, M2C_UNK *);   /* extern */
-extern void *gChanState;
+extern void *chanState;
 extern M2C_UNK sUvSobjGetSegErrFmt;
 extern f32 sDegenerateRangeScale;
 extern f32 sDegenerateRangeNudge;
@@ -163,7 +163,7 @@ s32 func_802141C8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     void *temp_v0;
 
     gHitCount = 0;
-    temp_v0 = *(s32 *)((((Rec_func_802141C8_D_8024E710 *) gChanState)->m4) + (arg0 * 4));
+    temp_v0 = *(s32 *)((((Rec_func_802141C8_D_8024E710 *) chanState)->m4) + (arg0 * 4));
     if (temp_v0 == NULL) {
         do { do { debugPrintf(&sUvSobjGetSegErrFmt, arg0); } while (0); } while (0);
         return 0;
@@ -319,7 +319,7 @@ block_34:
                                 do {
                                     temp_s0_2 = M2C_FIELD((((Rec_func_802141C8_temp_s2 *) temp_s2)->m40), s32 *, 0x10) + (var_s3 << 5);
                                     if (sp138 & (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m18)) {
-                                        temp_s1 = *(s32 *)((((Rec_func_802141C8_D_8024E710 *) gChanState)->m1C) + ((((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m0) * 4));
+                                        temp_s1 = *(s32 *)((((Rec_func_802141C8_D_8024E710 *) chanState)->m1C) + ((((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m0) * 4));
                                         if (func_80219210(temp_fs0_2, temp_fs2_2, spE4, temp_fs1_2, temp_fs3, spE0, (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->mC), (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m10), (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m14), (((Rec_func_802141C8_temp_s1 *) temp_s1)->m1C), &sp108) != 0) {
                                             gLastHitPacked = ((((Rec_func_802141C8_temp_s2 *) temp_s2)->m4A) << 0xC) | var_s3;
                                             if (!((((Rec_func_802141C8_temp_s1 *) temp_s1)->m11) & 6)) {

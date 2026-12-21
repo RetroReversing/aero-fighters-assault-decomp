@@ -1,13 +1,13 @@
-void func_80205AA0();
+void setChanRecordState();
 void setChanRegion(s32, s32, s32, s32, f32, f32, f32);
-void func_80205D70();
-void func_80205E0C();
-void func_80205EBC();
+void setChanRect();
+void setChanEnvId();
+void setChanTerraId();
 void loadLevelDs();
 void debugPrintf();
 void playMusicTrack();
 void fillTileMap();
-void func_8030A92C();
+void loadCraftSideLevels();
 extern s32 D_80323FA4;
 extern s32 D_80323FB8;
 extern f32 D_8033FC00;
@@ -47,7 +47,7 @@ s32 func_80294724(void *arg0, void *arg1, f32 arg2) {
             loadLevelDs(0x2E);
             break;
     }
-    func_8030A92C();
+    loadCraftSideLevels();
     loadLevelDs(0x11);
     loadLevelDs(0x12);
     loadLevelDs(0x13);
@@ -57,24 +57,24 @@ s32 func_80294724(void *arg0, void *arg1, f32 arg2) {
     loadLevelDs(0x2B);
     loadLevelDs(0x24);
     loadLevelDs(0x23);
-    func_80205AA0(0, 0xB);
-    do { func_80205EBC(0, (*(s32 *)((s8 *)arg0 + 0x24))); } while (0);
+    setChanRecordState(0, 0xB);
+    do { setChanTerraId(0, (*(s32 *)((s8 *)arg0 + 0x24))); } while (0);
     (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x7168)) = sp5C;
     if (sp5C >= 0) {
-        func_80205E0C(0, sp5C);
+        setChanEnvId(0, sp5C);
     }
     setChanRegion(0, 0xC0800000, 0x40800000, 0xBFE00000, 1.75f, 10.0f, D_8033FC00);
-    func_80205D70(0, 0x10, 0x130, 0x78, 0xE0);
+    setChanRect(0, 0x10, 0x130, 0x78, 0xE0);
     (*(f32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71B4)) = 0.5f;
     (*(f32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71B8)) = 0.5f;
-    func_80205AA0(1, 0xB);
-    func_80205EBC(1, (*(s32 *)((s8 *)arg0 + 0x24)));
+    setChanRecordState(1, 0xB);
+    setChanTerraId(1, (*(s32 *)((s8 *)arg0 + 0x24)));
     (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x7168)) = sp5C;
     if (sp5C >= 0) {
-        func_80205E0C(1, sp5C);
+        setChanEnvId(1, sp5C);
     }
     setChanRegion(1, 0xC0800000, 0x40800000, 0xBFE00000, 1.75f, 10.0f, D_8033FC04);
-    func_80205D70(1, 0x10, 0x130, 0x10, 0x78);
+    setChanRect(1, 0x10, 0x130, 0x10, 0x78);
     (*(f32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71BC)) = 0.5f;
     (*(f32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71C0)) = 0.5f;
     (*(s8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x716C)) = 1;

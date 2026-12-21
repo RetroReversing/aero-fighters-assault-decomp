@@ -1,7 +1,7 @@
 s32 calcPoolReserveBytes();
 extern u32 gHeapResetMark;
 extern char D_80349530[];
-extern s32 func_802000A0;
+extern s32 resetAllObjXforms;
 /* Zeroes the heap words from gHeapResetMark up to the end of the heap regions it falls in, so allocations start clean. */ void zeroHeapFromResetMark(void)
 {
   u32 addr;
@@ -38,11 +38,11 @@ extern s32 func_802000A0;
     }
   }
   addr = *__base_D_80275F84;
-  if ((addr >= 0x80125801U) && (addr < ((u32) (&func_802000A0))))
+  if ((addr >= 0x80125801U) && (addr < ((u32) (&resetAllObjXforms))))
   {
     __base_D_80275F84 = &gHeapResetMark;
     __repair_phase_var_a1 = addr;
-    if (addr < ((u32) (&func_802000A0)))
+    if (addr < ((u32) (&resetAllObjXforms)))
     {
       __base_D_80275F84 = &gHeapResetMark;
       do
@@ -50,13 +50,13 @@ extern s32 func_802000A0;
         __repair_phase_var_a1 += 4;
         *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;
       }
-      while (__repair_phase_var_a1 < ((u32) (&func_802000A0)));
+      while (__repair_phase_var_a1 < ((u32) (&resetAllObjXforms)));
       addr = *__base_D_80275F84;
     }
   }
   else
   {
-    if ((u32)(&func_802000A0) != ((__repair_phase_var_a1 = 0x80125800), 0U))
+    if ((u32)(&resetAllObjXforms) != ((__repair_phase_var_a1 = 0x80125800), 0U))
     {
       __base_D_80275F84 = &gHeapResetMark;
       do
@@ -64,7 +64,7 @@ extern s32 func_802000A0;
         __repair_phase_var_a1 += 4;
         *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;
       }
-      while (__repair_phase_var_a1 < ((u32) (&func_802000A0)));
+      while (__repair_phase_var_a1 < ((u32) (&resetAllObjXforms)));
       addr = *__base_D_80275F84;
     }
   }

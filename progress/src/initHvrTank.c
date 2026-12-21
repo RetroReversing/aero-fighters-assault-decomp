@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 uvDobjAllocId(void); /* matched callee */
+s32 allocEntityId(void); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
@@ -39,7 +39,7 @@ typedef struct { s16 off; s16 pad; void (*fn)(); } M2C_VTableEntry;
 /* Sets up a hover tank actor: allocates its model object, attaches the two vtable-driven sub-objects and three weapon mounts, and starts its idle motion. */ void initHvrTank(u8 *hvrTank) {
     f32 mtx[16];
 
-    if (((*(s32 *)((s8 *)hvrTank + 4)) = uvDobjAllocId()) == 0xFFFF) {
+    if (((*(s32 *)((s8 *)hvrTank + 4)) = allocEntityId()) == 0xFFFF) {
         debugPrintf(D_80326874, &sNoModelAssertExpr, &sHvrTankFileName, 0x42);
     }
     uvDobjSetModel((*(s32 *)((s8 *)hvrTank + 4)), 0x7F);

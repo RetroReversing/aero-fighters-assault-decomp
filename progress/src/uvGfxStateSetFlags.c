@@ -1,10 +1,10 @@
-s32 func_80220C44(void *);
-extern s32 gDisplayStateFlags;
-void uvGfxStateSetFlags(s32 arg0)
+s32 emitGfxStateDl(void *);
+extern s32 gGfxStateFlags;
+/* ORs flags into gGfxStateFlags, and if that changes them, emits the matching RDP state commands via emitGfxStateDl. */ /* ORs flags into gGfxStateFlags, and if that changes them, sends a state update message to emitGfxStateDl. */ void uvGfxStateSetFlags(s32 flags)
 {
-  s32 temp;
-  temp = arg0 | gDisplayStateFlags;
-  if (temp != gDisplayStateFlags)
+  s32 newFlags;
+  newFlags = flags | gGfxStateFlags;
+  if (newFlags != gGfxStateFlags)
   {
     struct 
     {
@@ -14,10 +14,10 @@ void uvGfxStateSetFlags(s32 arg0)
       u16 p2;
       s32 c;
     } loc;
-    loc.a = temp;
+    loc.a = newFlags;
     loc.b = 0xFFFF;
     loc.c = 0;
-    func_80220C44(&loc);
+    emitGfxStateDl(&loc);
   }
 }
 

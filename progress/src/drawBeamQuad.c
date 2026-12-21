@@ -26,7 +26,7 @@ M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
-M2C_UNK copy_matrix(M2C_UNK *, void *);           /* extern */
+M2C_UNK mtxCopy(M2C_UNK *, void *);           /* extern */
 M2C_UNK scaleMatrix(M2C_UNK *, s32, s32, M2C_UNK); /* extern */
 
 /* Draws a beam as a quad between two stored points when the beam is active (flag at 0x80 is 1), saving and restoring the GFX state and matrix around it. */ void drawBeamQuad(u8 *beam) {
@@ -36,7 +36,7 @@ M2C_UNK scaleMatrix(M2C_UNK *, s32, s32, M2C_UNK); /* extern */
         uvGfxStatePush();
         uvGfxStateSetFlags(0xE20FFF);
         uvGfxStateClearFlags(0x100000);
-        copy_matrix(sp38, beam + 0x88);
+        mtxCopy(sp38, beam + 0x88);
         scaleMatrix(sp38, M2C_FIELD(beam, s32 *, 0x110), M2C_FIELD(beam, s32 *, 0x108), 0x3F800000);
         gfxMatrixHandleCreate(sp38);
         gfxSetRenderMode(0x1CE);

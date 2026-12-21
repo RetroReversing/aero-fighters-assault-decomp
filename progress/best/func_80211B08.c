@@ -2,13 +2,13 @@
 s32 isPointInTriangle(f32, f32, s32, u16, s32, s32, f32); /* extern */
 s32 func_802160EC(void *, f32, s32, f32, f32 *, f32 *, f32 *, u16 *, u16 *, s32); /* extern */
 s32 debugPrintf(void *, s32);
-extern void *gChanState;
+extern void *chanState;
 extern s32 sUvTerraGetPtTerraUndefinedMsg;
 extern s32 gHitIdArray;
 extern u16 gPoolConfig;
 
 u32 func_80211B08(s32 arg0, f32 arg1, s32 arg2, s32 *arg3) {
-    void *__repair_hdr_gChanState = gChanState;
+    void *__repair_hdr_gChanState = chanState;
     u16 sp6E;
     u16 sp76;
     f32 sp8C;

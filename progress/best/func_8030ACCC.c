@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK eepromFileRead(u8 *, M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK func_8030AA50();        /* extern */
+M2C_UNK initPadButtonMasks();        /* extern */
 M2C_UNK func_8030BEE8();                            /* extern */
-M2C_UNK func_8030BF18();                        /* extern */
+M2C_UNK resetMenuCursorState();                        /* extern */
 M2C_UNK func_8030BFA0(M2C_UNK);                     /* extern */
 extern s8 gCraftSideFlag;
 extern M2C_UNK D_8032AA94;
@@ -216,7 +216,7 @@ extern u8 D_80348A23;
 extern u8 D_80348A4C;
 extern u8 D_80348A4D;
 extern u8 D_80348A4E;
-extern M2C_UNK D_80348B50;
+extern M2C_UNK menuCursorFlags;
 extern s32 D_80348B58;
 extern M2C_UNK D_80348B64;
 extern M2C_UNK D_80348B6D;
@@ -229,10 +229,10 @@ extern s32 D_80348B88;
 extern u8 D_80348B8C;
 extern s32 D_80348B90;
 extern u8 D_80348B94;
-extern u8 D_80348B98;
+extern u8 gCoinCount;
 extern u8 D_80348B99;
 extern u8 gCraftSelectCode;
-extern u8 D_80348BAC;
+extern u8 gCraftSideExtraFlags;
 extern u8 D_80348BB0;
 extern u8 D_80348BB7;
 extern u8 D_80348BB8;
@@ -377,15 +377,15 @@ s32 func_8030ACCC(s32 arg0) {
         var_v1 += temp_t9 + temp_t0;
     } if ((s32)var_v0 != (s32)&D_80348A4E) { goto loop_0; }
     if ((D_80348A4C != 0x6C) || (D_80348A4D != 0x68) || (D_80348A4E != (var_v1 & 0xFF & 0xFF))) {
-        func_8030BF18(&D_80348A4E, &D_80348B58);
+        resetMenuCursorState(&D_80348A4E, &D_80348B58);
         func_8030BEE8();
-        M2C_FIELD(&D_80348B50, s8 *, 0x67) = 0;
-        M2C_FIELD(&D_80348B50, s8 *, 0x68) = 0;
-        M2C_FIELD(&D_80348B50, s8 *, 0x69) = 0;
-        M2C_FIELD(&D_80348B50, s8 *, 0x6A) = 0;
-        M2C_FIELD(&D_80348B50, s8 *, 0x6B) = 0;
-        func_8030AA50(&D_8032AA94);
-        func_8030AA50(&D_8032AAC8);
+        M2C_FIELD(&menuCursorFlags, s8 *, 0x67) = 0;
+        M2C_FIELD(&menuCursorFlags, s8 *, 0x68) = 0;
+        M2C_FIELD(&menuCursorFlags, s8 *, 0x69) = 0;
+        M2C_FIELD(&menuCursorFlags, s8 *, 0x6A) = 0;
+        M2C_FIELD(&menuCursorFlags, s8 *, 0x6B) = 0;
+        initPadButtonMasks(&D_8032AA94);
+        initPadButtonMasks(&D_8032AAC8);
         func_8030BFA0(0);
         return 0;
     }
@@ -433,75 +433,75 @@ s32 func_8030ACCC(s32 arg0) {
         M2C_FIELD(var_v1_4, u8 *, -1) = temp_t4;
     } while ((u32) var_v0_4 < (u32) &D_80348953);
     D_80348B78 = (s32) D_80348968;
-    temp_t8_3 = M2C_FIELD(&D_80348B50, s32 *, 0x28) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x28) = temp_t8_3;
+    temp_t8_3 = M2C_FIELD(&menuCursorFlags, s32 *, 0x28) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x28) = temp_t8_3;
     D_80348B78 = temp_t8_3 | D_80348969;
-    temp_t3_3 = M2C_FIELD(&D_80348B50, s32 *, 0x28) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x28) = temp_t3_3;
+    temp_t3_3 = M2C_FIELD(&menuCursorFlags, s32 *, 0x28) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x28) = temp_t3_3;
     var_v1_2 = &D_80348950;
     D_80348B78 = temp_t3_3 | D_8034896A;
-    temp_t8_4 = M2C_FIELD(&D_80348B50, s32 *, 0x28) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x28) = temp_t8_4;
+    temp_t8_4 = M2C_FIELD(&menuCursorFlags, s32 *, 0x28) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x28) = temp_t8_4;
     D_80348B78 = temp_t8_4 | D_8034896B;
     D_80348B78 = (u8) D_8034896C;
     D_80348B80 = (s32) D_8034896D;
-    temp_t5_2 = M2C_FIELD(&D_80348B50, s32 *, 0x30) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x30) = temp_t5_2;
+    temp_t5_2 = M2C_FIELD(&menuCursorFlags, s32 *, 0x30) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x30) = temp_t5_2;
     D_80348B80 = temp_t5_2 | D_8034896E;
-    temp_t0_3 = M2C_FIELD(&D_80348B50, s32 *, 0x30) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x30) = temp_t0_3;
+    temp_t0_3 = M2C_FIELD(&menuCursorFlags, s32 *, 0x30) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x30) = temp_t0_3;
     D_80348B80 = temp_t0_3 | D_8034896F;
-    temp_t5_3 = M2C_FIELD(&D_80348B50, s32 *, 0x30) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x30) = temp_t5_3;
+    temp_t5_3 = M2C_FIELD(&menuCursorFlags, s32 *, 0x30) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x30) = temp_t5_3;
     D_80348B80 = temp_t5_3 | D_80348970;
     D_80348B80 = (u8) D_80348971;
     D_80348B88 = (s32) D_80348972;
-    temp_t2_2 = M2C_FIELD(&D_80348B50, s32 *, 0x38) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x38) = temp_t2_2;
+    temp_t2_2 = M2C_FIELD(&menuCursorFlags, s32 *, 0x38) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x38) = temp_t2_2;
     D_80348B88 = temp_t2_2 | D_80348973;
-    temp_t7 = M2C_FIELD(&D_80348B50, s32 *, 0x38) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x38) = temp_t7;
+    temp_t7 = M2C_FIELD(&menuCursorFlags, s32 *, 0x38) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x38) = temp_t7;
     D_80348B88 = temp_t7 | D_80348974;
-    temp_t2_3 = M2C_FIELD(&D_80348B50, s32 *, 0x38) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x38) = temp_t2_3;
+    temp_t2_3 = M2C_FIELD(&menuCursorFlags, s32 *, 0x38) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x38) = temp_t2_3;
     D_80348B88 = temp_t2_3 | D_80348975;
     D_80348B88 = (u8) D_80348976;
     D_80348B90 = (s32) D_80348977;
-    temp_t9_2 = M2C_FIELD(&D_80348B50, s32 *, 0x40) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x40) = temp_t9_2;
+    temp_t9_2 = M2C_FIELD(&menuCursorFlags, s32 *, 0x40) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x40) = temp_t9_2;
     D_80348B90 = temp_t9_2 | D_80348978;
-    temp_t4_2 = M2C_FIELD(&D_80348B50, s32 *, 0x40) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x40) = temp_t4_2;
+    temp_t4_2 = M2C_FIELD(&menuCursorFlags, s32 *, 0x40) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x40) = temp_t4_2;
     D_80348B90 = temp_t4_2 | D_80348979;
-    temp_t9_3 = M2C_FIELD(&D_80348B50, s32 *, 0x40) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x40) = temp_t9_3;
+    temp_t9_3 = M2C_FIELD(&menuCursorFlags, s32 *, 0x40) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x40) = temp_t9_3;
     D_80348B90 = temp_t9_3 | D_8034897A;
     D_80348B90 = (u8) D_8034897B;
-    D_80348B98 = D_8034897C;
-    D_80348B98 = D_8034897D;
-    D_80348B98 = D_8034897E;
-    D_80348B98 = D_8034897F;
-    D_80348B98 = D_80348980;
+    gCoinCount = D_8034897C;
+    gCoinCount = D_8034897D;
+    gCoinCount = D_8034897E;
+    gCoinCount = D_8034897F;
+    gCoinCount = D_80348980;
     gCraftSelectCode = D_80348981;
     gCraftSelectCode = (s16) D_80348982;
-    temp_t3_4 = M2C_FIELD(&D_80348B50, u16 *, 0x52) << 8;
-    M2C_FIELD(&D_80348B50, u16 *, 0x52) = temp_t3_4;
+    temp_t3_4 = M2C_FIELD(&menuCursorFlags, u16 *, 0x52) << 8;
+    M2C_FIELD(&menuCursorFlags, u16 *, 0x52) = temp_t3_4;
     gCraftSelectCode = (s16) (temp_t3_4 | D_80348983);
     gCraftSelectCode = (s32) D_80348984;
-    temp_t8_5 = M2C_FIELD(&D_80348B50, s32 *, 0x54) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x54) = temp_t8_5;
+    temp_t8_5 = M2C_FIELD(&menuCursorFlags, s32 *, 0x54) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x54) = temp_t8_5;
     gCraftSelectCode = (s32) (temp_t8_5 | D_80348985);
-    temp_t3_5 = M2C_FIELD(&D_80348B50, s32 *, 0x54) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x54) = temp_t3_5;
+    temp_t3_5 = M2C_FIELD(&menuCursorFlags, s32 *, 0x54) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x54) = temp_t3_5;
     gCraftSelectCode = (s32) (temp_t3_5 | D_80348986);
-    temp_t8_6 = M2C_FIELD(&D_80348B50, s32 *, 0x54) << 8;
-    M2C_FIELD(&D_80348B50, s32 *, 0x54) = temp_t8_6;
+    temp_t8_6 = M2C_FIELD(&menuCursorFlags, s32 *, 0x54) << 8;
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x54) = temp_t8_6;
     gCraftSelectCode = (s32) (temp_t8_6 | D_80348987);
-    M2C_FIELD(&D_80348B50, s32 *, 4) = (s32) M2C_FIELD(&D_80348B50, s32 *, 0x54);
-    D_80348BAC = D_8034898C;
-    D_80348BAC = D_8034898D;
-    D_80348BAC = D_8034898E;
-    D_80348BAC = D_8034898F;
+    M2C_FIELD(&menuCursorFlags, s32 *, 4) = (s32) M2C_FIELD(&menuCursorFlags, s32 *, 0x54);
+    gCraftSideExtraFlags = D_8034898C;
+    gCraftSideExtraFlags = D_8034898D;
+    gCraftSideExtraFlags = D_8034898E;
+    gCraftSideExtraFlags = D_8034898F;
     D_80348BB0 = D_80348990;
     D_80348BB0 = D_80348991;
     D_80348BB0 = D_80348992;
@@ -768,59 +768,59 @@ s32 func_8030ACCC(s32 arg0) {
     M2C_FIELD(&D_8032AAC8, s32 *, 0x30) = temp_t5_15;
     D_8032AAF0 = temp_t5_15 | D_80348A02;
     D_80348BB7 = D_80348A08;
-    D_80348BB7 = M2C_FIELD(&D_80348B50, u8 *, 0x65) | D_80348A07;
+    D_80348BB7 = M2C_FIELD(&menuCursorFlags, u8 *, 0x65) | D_80348A07;
     D_80348BB8 = D_80348A09;
     D_80348BB8 = D_80348A0A;
     D_80348BB8 = D_80348A0B;
     D_80348BB8 = D_80348A0C;
-    if (M2C_FIELD(&D_80348B50, u8 *, 0x51) != 0x41) {
-        if (0x81 == M2C_FIELD(&D_80348B50, u8 *, 0x51)) {
+    if (M2C_FIELD(&menuCursorFlags, u8 *, 0x51) != 0x41) {
+        if (0x81 == M2C_FIELD(&menuCursorFlags, u8 *, 0x51)) {
             gCraftSideFlag = 1;
-            M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 3;
+            M2C_FIELD(&menuCursorFlags, s8 *, 0x6C) = 3;
         } else {
-            if (M2C_FIELD(&D_80348B50, u8 *, 0x51) != 0x42) {
-                if (M2C_FIELD(&D_80348B50, u8 *, 0x51) != 0x82) {
-                    if (M2C_FIELD(&D_80348B50, u8 *, 0x51) != 0x44) {
-                        if (M2C_FIELD(&D_80348B50, u8 *, 0x51) != 0x84) {
-                            if (M2C_FIELD(&D_80348B50, u8 *, 0x51) != 0x48) {
-                                if (M2C_FIELD(&D_80348B50, u8 *, 0x51) != 0x88) {
-                                    if (M2C_FIELD(&D_80348B50, u8 *, 0x51) != 0x10) {
-                                        if (M2C_FIELD(&D_80348B50, u8 *, 0x51) != 0x20) {
+            if (M2C_FIELD(&menuCursorFlags, u8 *, 0x51) != 0x42) {
+                if (M2C_FIELD(&menuCursorFlags, u8 *, 0x51) != 0x82) {
+                    if (M2C_FIELD(&menuCursorFlags, u8 *, 0x51) != 0x44) {
+                        if (M2C_FIELD(&menuCursorFlags, u8 *, 0x51) != 0x84) {
+                            if (M2C_FIELD(&menuCursorFlags, u8 *, 0x51) != 0x48) {
+                                if (M2C_FIELD(&menuCursorFlags, u8 *, 0x51) != 0x88) {
+                                    if (M2C_FIELD(&menuCursorFlags, u8 *, 0x51) != 0x10) {
+                                        if (M2C_FIELD(&menuCursorFlags, u8 *, 0x51) != 0x20) {
 
                                         } else {
-                                            M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 0xB;
+                                            M2C_FIELD(&menuCursorFlags, s8 *, 0x6C) = 0xB;
                                         }
                                     } else {
-                                        M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 0xA;
+                                        M2C_FIELD(&menuCursorFlags, s8 *, 0x6C) = 0xA;
                                     }
                                 } else {
                                     gCraftSideFlag = 1;
-                                    M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 4;
+                                    M2C_FIELD(&menuCursorFlags, s8 *, 0x6C) = 4;
                                 }
                             } else {
                                 gCraftSideFlag = 0;
-                                M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 4;
+                                M2C_FIELD(&menuCursorFlags, s8 *, 0x6C) = 4;
                             }
                         } else {
                             gCraftSideFlag = 1;
-                            M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 1;
+                            M2C_FIELD(&menuCursorFlags, s8 *, 0x6C) = 1;
                         }
                     } else {
                         gCraftSideFlag = 0;
-                        M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 1;
+                        M2C_FIELD(&menuCursorFlags, s8 *, 0x6C) = 1;
                     }
                 } else {
                     gCraftSideFlag = 1;
-                    M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 2;
+                    M2C_FIELD(&menuCursorFlags, s8 *, 0x6C) = 2;
                 }
             } else {
                 gCraftSideFlag = 0;
-                M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 2;
+                M2C_FIELD(&menuCursorFlags, s8 *, 0x6C) = 2;
             }
         }
     } else {
         gCraftSideFlag = 0;
-        M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 3;
+        M2C_FIELD(&menuCursorFlags, s8 *, 0x6C) = 3;
     }
     var_v0_5 = &gEntityFlags;
     do {
@@ -856,10 +856,10 @@ s32 func_8030ACCC(s32 arg0) {
     sp18 = temp_t3_16;
     sp18_b3 = temp_t3_16 | D_80348A21;
     D_80348B99 = D_80348A1C;
-    M2C_FIELD(&D_80348B50, s32 *, 0x58) = sp18_b3;
-    M2C_FIELD(&D_80348B50, u16 *, 0) = (u16) D_80348A22;
-    temp_t0_10 = M2C_FIELD(&D_80348B50, u16 *, 0) << 8;
-    M2C_FIELD(&D_80348B50, u16 *, 0) = temp_t0_10;
-    M2C_FIELD(&D_80348B50, u16 *, 0) = (u16) (temp_t0_10 | D_80348A23);
+    M2C_FIELD(&menuCursorFlags, s32 *, 0x58) = sp18_b3;
+    M2C_FIELD(&menuCursorFlags, u16 *, 0) = (u16) D_80348A22;
+    temp_t0_10 = M2C_FIELD(&menuCursorFlags, u16 *, 0) << 8;
+    M2C_FIELD(&menuCursorFlags, u16 *, 0) = temp_t0_10;
+    M2C_FIELD(&menuCursorFlags, u16 *, 0) = (u16) (temp_t0_10 | D_80348A23);
     return 1;
 }

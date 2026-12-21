@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
-s32 uvDobjAllocId();                                /* extern */
+s32 allocEntityId();                                /* extern */
 M2C_UNK mtxTranslateBy(M2C_UNK *, f32, f32, f32); /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_8028C384(s32, s32, s32, s32);          /* extern */
 M2C_UNK releaseStageResources(s32, s32);                    /* extern */
-s32 func_802AA424(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
-void *func_802AB4F0(s32, M2C_UNK);                  /* extern */
+s32 spawnBossPart(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
+void *spawnPlaneObj(s32, M2C_UNK);                  /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK setMountYawRange(void *, f32);             /* extern */
 M2C_UNK setMountPitchRange(void *, f32);             /* extern */
@@ -30,11 +30,11 @@ M2C_UNK func_802C57CC(void *, f32);             /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK); /* extern */
 M2C_UNK func_802E7868(void *);                      /* extern */
 f32 func_803096D8(M2C_UNK, s32, M2C_UNK);           /* extern */
-M2C_UNK func_803142B4(void *, M2C_UNK, M2C_UNK *, M2C_UNK, s32, s32, s32, s32); /* extern */
+M2C_UNK initWeaponMountParts(void *, M2C_UNK, M2C_UNK *, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK setObjectAngle(void *, f32);             /* extern */
 M2C_UNK setObjectPosition(void *, f32, f32, f32);   /* extern */
 M2C_UNK func_80318E00(void *, f32);                 /* extern */
-M2C_UNK func_80318E74(void *, M2C_UNK);             /* extern */
+M2C_UNK setVehicleState(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80318E7C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80318E84(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80318E94(void *, M2C_UNK);             /* extern */
@@ -74,7 +74,7 @@ void func_8029B2F0(u8 *arg0) {
     void *temp_v1_4;
 
     do { if (M2C_FIELD(arg0, u8 *, 0x151C) == 0) {
-        temp_v0 = uvDobjAllocId();
+        temp_v0 = allocEntityId();
         M2C_FIELD(arg0, s32 *, 0x1518) = temp_v0;
         if (temp_v0 == 0xFFFF) {
             debugPrintf(&D_803245B4, &D_803245C8, &D_803245E8, 0x181);
@@ -83,21 +83,21 @@ void func_8029B2F0(u8 *arg0) {
         if (temp_v0_2 == 0x28) {
       f32 sp40[3];
             uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x1518), 0xAE);
-            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 7, 1);
-            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 5, 1);
-            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 2, 1);
-            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 3, 1);
-            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 8, 1);
-            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 6, 1);
-            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 1, 1);
-            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 4, 1);
-            temp_v0_3 = func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0xF, 1);
+            spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 7, 1);
+            spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 5, 1);
+            spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 2, 1);
+            spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 3, 1);
+            spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 8, 1);
+            spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 6, 1);
+            spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 1, 1);
+            spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 4, 1);
+            temp_v0_3 = spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0xF, 1);
             sp40[0] = 0.0f;
             sp40[1] = 0.0f;
             sp40[2] = 15.0f;
             func_8028C384(temp_v0_3, *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
-            func_8028C384(func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0x10, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
-            func_8028C384(func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0x11, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
+            func_8028C384(spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0x10, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
+            func_8028C384(spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0x11, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
             uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x1518), 2);
         } else if (temp_v0_2 == 0x29) {
             uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x1518), 0xAF);
@@ -170,59 +170,59 @@ void func_8029B2F0(u8 *arg0) {
     if (temp_v0_4 == 0x28) {
         math_mtx4Identity(&sp50);
         mtxTranslateBy(&sp50, 0.0f, 30.0f, 18.0f);
-        func_803142B4(arg0 + 0xFA0, 0x2F, &sp50, 1, M2C_FIELD(arg0, s32 *, 0x1518), 0x14, 0x15, 0);
+        initWeaponMountParts(arg0 + 0xFA0, 0x2F, &sp50, 1, M2C_FIELD(arg0, s32 *, 0x1518), 0x14, 0x15, 0);
         math_mtx4Identity(&sp50);
         mtxTranslateBy(&sp50, 0.0f, 10.0f, 26.0f);
-        func_803142B4(arg0 + 0x1140, 0x2F, &sp50, 1, M2C_FIELD(arg0, s32 *, 0x1518), 0x18, 0x19, 0);
+        initWeaponMountParts(arg0 + 0x1140, 0x2F, &sp50, 1, M2C_FIELD(arg0, s32 *, 0x1518), 0x18, 0x19, 0);
         math_mtx4Identity(&sp50);
         mtxTranslateBy(&sp50, 0.0f, -50.0f, 18.0f);
         mtxRotateAxis(&sp50, 3.141594f, 0x7A);
-        func_803142B4(arg0 + 0x12E0, 0x2F, &sp50, 1, M2C_FIELD(arg0, s32 *, 0x1518), 0x1C, 0x1D, 0);
+        initWeaponMountParts(arg0 + 0x12E0, 0x2F, &sp50, 1, M2C_FIELD(arg0, s32 *, 0x1518), 0x1C, 0x1D, 0);
     } else if (temp_v0_4 == 0x29) {
         math_mtx4Identity(&sp50);
         mtxTranslateBy(&sp50, 0.0f, 30.0f, 18.0f);
-        func_803142B4(arg0 + 0xFA0, 0x2F, &sp50, 1, M2C_FIELD(arg0, s32 *, 0x1518), 0x16, 0x17, 0);
+        initWeaponMountParts(arg0 + 0xFA0, 0x2F, &sp50, 1, M2C_FIELD(arg0, s32 *, 0x1518), 0x16, 0x17, 0);
         math_mtx4Identity(&sp50);
         mtxTranslateBy(&sp50, 0.0f, 10.0f, 26.0f);
-        func_803142B4(arg0 + 0x1140, 0x2F, &sp50, 1, M2C_FIELD(arg0, s32 *, 0x1518), 0x1A, 0x1B, 0);
-        temp_v0_5 = func_802AB4F0(gVehicleManager, 0x11);
+        initWeaponMountParts(arg0 + 0x1140, 0x2F, &sp50, 1, M2C_FIELD(arg0, s32 *, 0x1518), 0x1A, 0x1B, 0);
+        temp_v0_5 = spawnPlaneObj(gVehicleManager, 0x11);
         M2C_FIELD(arg0, M2C_UNK **, 0x14D0) = temp_v0_5;
         temp_v1 = M2C_FIELD(temp_v0_5, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1, s16 *, 0xB0) + temp_v0_5, 1);
-        func_80318E74(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 4);
+        setVehicleState(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 4);
         func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
         func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
         func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
         setObjectPosition(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 20000.0f, 0.0f, 20000.0f);
         setObjectAngle(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 0.0f);
         func_802E7868(M2C_FIELD(arg0, M2C_UNK **, 0x14D0));
-        temp_v0_6 = func_802AB4F0(gVehicleManager, 0x11);
+        temp_v0_6 = spawnPlaneObj(gVehicleManager, 0x11);
         M2C_FIELD(arg0, M2C_UNK **, 0x14D4) = temp_v0_6;
         temp_v1_2 = M2C_FIELD(temp_v0_6, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1_2, s16 *, 0xB0) + temp_v0_6, 1);
-        func_80318E74(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 4);
+        setVehicleState(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 4);
         func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
         func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
         func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
         setObjectPosition(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 20000.0f, 0, 20000.0f);
         setObjectAngle(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 0);
         func_802E7868(M2C_FIELD(arg0, M2C_UNK **, 0x14D4));
-        temp_v0_7 = func_802AB4F0(gVehicleManager, 0x11);
+        temp_v0_7 = spawnPlaneObj(gVehicleManager, 0x11);
         M2C_FIELD(arg0, M2C_UNK **, 0x14D8) = temp_v0_7;
         temp_v1_3 = M2C_FIELD(temp_v0_7, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1_3, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1_3, s16 *, 0xB0) + temp_v0_7, 1);
-        func_80318E74(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 4);
+        setVehicleState(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 4);
         func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
         func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
         func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
         setObjectPosition(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 20000.0f, 0, 20000.0f);
         setObjectAngle(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 0);
         func_802E7868(M2C_FIELD(arg0, M2C_UNK **, 0x14D8));
-        temp_v0_8 = func_802AB4F0(gVehicleManager, 0x11);
+        temp_v0_8 = spawnPlaneObj(gVehicleManager, 0x11);
         M2C_FIELD(arg0, M2C_UNK **, 0x14DC) = temp_v0_8;
         temp_v1_4 = M2C_FIELD(temp_v0_8, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1_4, s16 *, 0xB0) + temp_v0_8, 1);
-        func_80318E74(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 4);
+        setVehicleState(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 4);
         func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);
         func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);
         func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);

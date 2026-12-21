@@ -2,7 +2,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gDPPipeSync(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xE7000000; _g->words.w1 = 0; }
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 extern Gfx *gDisplayListPtr;
-extern s32 gDisplayStateFlags;
+extern s32 gGfxStateFlags;
 
 /* Clamps a screen rectangle to the 320x240 frame and queues an RDP fill-rectangle with the current display state. */ void drawFillRect(s32 x0, s32 y0, s32 x1, s32 y1) {
     if (x0 < 0) {
@@ -31,5 +31,5 @@ extern s32 gDisplayStateFlags;
     gRawWords(gDisplayListPtr++, ((x1 & 0x3FF) << 0xE) | 0xF6000000 | (((0xF0 - y0) & 0x3FF) * 4), ((x0 & 0x3FF) << 0xE) | (((0xF0 - y1) & 0x3FF) * 4));
     gDPPipeSync(gDisplayListPtr++);
     gRawWords(gDisplayListPtr++, 0xBA001402, 0x100000);
-    gDisplayStateFlags = (gDisplayStateFlags & ~0xFFF) | 0xFFE;
+    gGfxStateFlags = (gGfxStateFlags & ~0xFFF) | 0xFFE;
 }

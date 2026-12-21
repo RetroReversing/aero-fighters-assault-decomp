@@ -16,8 +16,8 @@ typedef struct {
     void *unk78;
 } Outer;
 
-void func_80205AA0(s32, s32);
-void func_802AFFA4(s8 *, s32, s32);
+void setChanRecordState(s32, s32);
+void setupStageSlot(s8 *, s32, s32);
 u8 getVehicleActive(void *);
 f32 getStatCurrent(void *);
 f32 getStatMax(void *);
@@ -42,8 +42,8 @@ s32 func_802F71A0(s8 *, s32);
         mountCopy->unk14->mtx2[12] = -1000.0f;
         mountCopy->unk14->mtx2[13] = 0.0f;
         mountCopy->unk14->mtx2[14] = 400.0f;
-        func_802AFFA4((s8 *)mountCopy->unk14, 6, (s32)mountCopy->unk14->mtx2);
-        func_80205AA0(1, 0);
+        setupStageSlot((s8 *)mountCopy->unk14, 6, (s32)mountCopy->unk14->mtx2);
+        setChanRecordState(1, 0);
         setupStageViewport((s8 *)mountCopy->unk14);
     } else if (getVehicleActive(mountCopy->unk78) == 0) {
         func_802F71A0((s8 *)mountCopy->unk14 + 0x6D0, 0);
@@ -52,8 +52,8 @@ s32 func_802F71A0(s8 *, s32);
         mountCopy->unk14->mtx1[12] = -1000.0f;
         mountCopy->unk14->mtx1[13] = 0.0f;
         mountCopy->unk14->mtx1[14] = 400.0f;
-        func_802AFFA4((s8 *)mountCopy->unk14, 7, (s32)mountCopy->unk14->mtx1);
-        func_80205AA0(1, 0);
+        setupStageSlot((s8 *)mountCopy->unk14, 7, (s32)mountCopy->unk14->mtx1);
+        setChanRecordState(1, 0);
         setupStageViewport((s8 *)mountCopy->unk14);
     } else {
         Inner *inner = mountCopy->unk14;
@@ -64,12 +64,12 @@ s32 func_802F71A0(s8 *, s32);
             ratioB = getStatCurrent(mountCopy->unk78) / denom;
             func_802F71A0((s8 *)mountCopy->unk14 + 0x6D0, 0);
             if (ratioB < ratioA) {
-                func_802AFFA4((s8 *)mountCopy->unk14, 7, (s32)mountCopy->unk14->mtx1);
-                func_80205AA0(1, 0);
+                setupStageSlot((s8 *)mountCopy->unk14, 7, (s32)mountCopy->unk14->mtx1);
+                setChanRecordState(1, 0);
             } else if (ratioA < ratioB) {
-                func_802AFFA4((s8 *)mountCopy->unk14, 6, (s32)mountCopy->unk14->mtx2);
+                setupStageSlot((s8 *)mountCopy->unk14, 6, (s32)mountCopy->unk14->mtx2);
             } else {
-                func_802AFFA4((s8 *)mountCopy->unk14, 8, (s32)mountCopy->unk14->mtx1);
+                setupStageSlot((s8 *)mountCopy->unk14, 8, (s32)mountCopy->unk14->mtx1);
             }
         }
     }

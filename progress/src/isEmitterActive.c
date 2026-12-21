@@ -14,8 +14,9 @@ typedef s32 M2C_UNK32;
 
 extern s8 gEmitterPool;
 
-s32 isEmitterActive(u8 arg0) {
-    if (M2C_FIELD(((*(s32 *)&gEmitterPool) + (arg0 * 0xB4)), u8 *, 0xAC) == 0) {
+/* Returns 1 if the emitter in the given slot is active (its flag at +0xAC is set), 0 otherwise. Each slot is 0xB4 bytes. */
+s32 isEmitterActive(u8 slot) {
+    if (M2C_FIELD(((*(s32 *)&gEmitterPool) + (slot * 0xB4)), u8 *, 0xAC) == 0) {
         return 0;
     }
     return 1;

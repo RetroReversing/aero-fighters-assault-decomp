@@ -18,7 +18,7 @@ s32 func_802CA3A8();
 s32 updateMenuNavigation();
 u8 setMenuState();
 extern s8 sGameMode;
-extern u8 sMenuSelectedMode;
+extern u8 menuSelectedMode;
 
 /* Handles one frame of menu input: A or Start picks the highlighted item (game modes 6 or 7, or a submenu), B goes back; returns whether the menu stays open. */ u8 menuHandleInput(void *menu) {
     u8 keepOpen;
@@ -32,13 +32,13 @@ extern u8 sMenuSelectedMode;
         case 0:
             sGameMode = 0xE;
             M2C_FIELD(menu, u8 *, 0x86) = 6;
-            sMenuSelectedMode = M2C_FIELD(menu, u8 *, 0x86);
+            menuSelectedMode = M2C_FIELD(menu, u8 *, 0x86);
             keepOpen = 0;
             break;
         case 1:
             sGameMode = 0xE;
             M2C_FIELD(menu, u8 *, 0x86) = 7;
-            sMenuSelectedMode = M2C_FIELD(menu, u8 *, 0x86);
+            menuSelectedMode = M2C_FIELD(menu, u8 *, 0x86);
             keepOpen = 0;
             break;
         case 2:

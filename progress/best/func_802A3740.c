@@ -1,5 +1,5 @@
 s32 debugPrintf();
-s32 func_802A575C();
+s32 allocSpriteObjBlock();
 extern char D_80325030[];
 extern char D_80325050[];
 s32 func_802A3740(s32 arg0, u8 *arg1_in, u8 arg2, u8 *arg3, s32 arg4)
@@ -32,7 +32,7 @@ s32 func_802A3740(s32 arg0, u8 *arg1_in, u8 arg2, u8 *arg3, s32 arg4)
         *arg3 = *arg3 + 1;
     } else {
         p = (s32 *)(arg0 + i * 4);
-        func_802A575C(p);
+        allocSpriteObjBlock(p);
         ret = *p;
         if (ret == 0) {
             debugPrintf(D_80325050, 4, arg4);

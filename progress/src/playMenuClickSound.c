@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK startSoundEmitter(s32, s32, M2C_UNK, s32, s32); /* extern */
-s32 func_80305E10(M2C_UNK, M2C_UNK);                /* extern */
+s32 sumVarArgs(M2C_UNK, M2C_UNK);                /* extern */
 
-void playMenuClickSound(s32 arg0) {
-    startSoundEmitter(arg0 + 0x8F4, arg0 + 0x8E8, 0x2B, func_80305E10(0x2710, 0), 0x38);
+/* Plays the menu click sound (0x2B) on the menu's own emitter, at +0x8E8 within its sound pool at +0x8F4. */ void playMenuClickSound(s32 menu) {
+    startSoundEmitter(menu + 0x8F4, menu + 0x8E8, 0x2B, sumVarArgs(0x2710, 0), 0x38);
 }

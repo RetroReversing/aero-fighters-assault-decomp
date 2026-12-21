@@ -17,36 +17,36 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80294E30(void *, s32); /* matched callee */
-void func_802A3C20(s32 *); /* matched callee */
-void func_802A3C94(s32 *); /* matched callee */
-void func_802A3D08(s32 *); /* matched callee */
-void func_802A3D7C(s32 *); /* matched callee */
+void allocPoolObj(s32 *); /* matched callee */
+void allocPartPool(s32 *); /* matched callee */
+void allocPoolObjD8(s32 *); /* matched callee */
+void allocStagePool(s32 *); /* matched callee */
 void func_802A3DF0(void **); /* matched callee */
-void func_802A3E98(s32 *); /* matched callee */
-void func_802A3F0C(void **); /* matched callee */
-void func_802A3FB4(s32 *); /* matched callee */
-void func_802A4028(void **); /* matched callee */
-void func_802A40D0(s32 *); /* matched callee */
-void func_802A4144(void **); /* matched callee */
-void func_802A41EC(s32 *); /* matched callee */
-void func_802A4260(void **); /* matched callee */
-void func_802A4308(s32 *); /* matched callee */
-void func_802A437C(void **); /* matched callee */
-void func_802A4424(s32 *); /* matched callee */
-void func_802A449C(void **); /* matched callee */
-void func_802A4544(s32 *); /* matched callee */
-void func_802A45B8(void **); /* matched callee */
-void func_802A4660(s32 *); /* matched callee */
+void allocBigPoolObj(s32 *); /* matched callee */
+void allocPoolObject(void **); /* matched callee */
+void allocWorldPool(s32 *); /* matched callee */
+void allocPoolObject2(void **); /* matched callee */
+void allocAuxPool(s32 *); /* matched callee */
+void allocPoolObject3(void **); /* matched callee */
+void allocVehiclePool(s32 *); /* matched callee */
+void allocPoolObject4(void **); /* matched callee */
+void allocVehicleObjMem(s32 *); /* matched callee */
+void allocPoolObject5(void **); /* matched callee */
+void allocLargeObject(s32 *); /* matched callee */
+void allocPoolObject6(void **); /* matched callee */
+void allocMiscPool(s32 *); /* matched callee */
+void allocPoolObjectB(void **); /* matched callee */
+void allocWorldStateInto(s32 *); /* matched callee */
 void func_802A46D8(void **); /* matched callee */
-void func_802A4780(s32 *); /* matched callee */
-void func_802A47F8(void **); /* matched callee */
-M2C_UNK func_802A48A0(s32 *, void *);               /* extern */
-M2C_UNK func_802A4914(s32 *, void *);               /* extern */
-M2C_UNK func_802A4988(s32 *, void *);               /* extern */
-M2C_UNK func_802A4A30(s32 *, void *);               /* extern */
-M2C_UNK func_802A4AA4(s32 *, void *);               /* extern */
-M2C_UNK func_802A4B18(void **, void *);             /* extern */
-M2C_UNK func_802A4B8C(s32 *, void *);               /* extern */
+void allocWorldStateLargeInto(s32 *); /* matched callee */
+void allocPoolObjectC(void **); /* matched callee */
+M2C_UNK allocSmallPool(s32 *, void *);               /* extern */
+M2C_UNK allocCraftObjMem(s32 *, void *);               /* extern */
+M2C_UNK allocPoolObjectD(s32 *, void *);               /* extern */
+M2C_UNK allocTinyPool(s32 *, void *);               /* extern */
+M2C_UNK allocCraftObj(s32 *, void *);               /* extern */
+M2C_UNK allocSmallPoolObj(void **, void *);             /* extern */
+M2C_UNK allocParticlePoolMem(s32 *, void *);               /* extern */
 s32 func_802CD7A0(void *, void *);                  /* extern */
 s32 func_802CD7C8(void *);                          /* extern */
 s32 func_802CD7D0(void *);                          /* extern */
@@ -100,22 +100,22 @@ case 36: goto switch_1_36;
 case 37: goto switch_1_37;
 case 38: goto switch_1_38;
         case 31:                                    /* switch 1 */
-            func_802A3C20(&spA8);
+            allocPoolObj(&spA8);
             spBC = spA8;
             func_80308774(spA8, 0);
             break;
         case 32:                                    /* switch 1 */
-            func_802A3C94(&spA0);
+            allocPartPool(&spA0);
             spBC = spA0;
             func_80308774(spA0, 0);
             break;
         case 33:                                    /* switch 1 */
-            func_802A3D08(&sp9C);
+            allocPoolObjD8(&sp9C);
             spBC = sp9C;
             func_80308774(sp9C, 0);
             break;
         case 30:                                    /* switch 1 */
-            func_802A3D7C(&sp98);
+            allocStagePool(&sp98);
             spBC = sp98;
             func_80308774(sp98, 0);
             break;
@@ -125,77 +125,77 @@ case 38: goto switch_1_38;
             func_80308774((s32) sp94, 0);
             break;
         case 1:                                     /* switch 1 */
-            func_802A3E98(&sp90);
+            allocBigPoolObj(&sp90);
             spBC = sp90;
             func_80308774(sp90, 0);
             break;
         case 17:                                    /* switch 1 */
-            func_802A3F0C(&sp8C);
+            allocPoolObject(&sp8C);
             spBC = sp8C;
             func_80308774((s32) sp8C, 0);
             break;
         case 2:                                     /* switch 1 */
-            func_802A3FB4(&sp88);
+            allocWorldPool(&sp88);
             spBC = sp88;
             func_80308774(sp88, 0);
             break;
         case 18:                                    /* switch 1 */
-            func_802A4028(&sp84);
+            allocPoolObject2(&sp84);
             spBC = sp84;
             func_80308774((s32) sp84, 0);
             break;
         case 3:                                     /* switch 1 */
-            func_802A40D0(&sp80);
+            allocAuxPool(&sp80);
             spBC = sp80;
             func_80308774(sp80, 0);
             break;
         case 19:                                    /* switch 1 */
-            func_802A4144(&sp7C);
+            allocPoolObject3(&sp7C);
             spBC = sp7C;
             func_80308774((s32) sp7C, 0);
             break;
         case 4:                                     /* switch 1 */
-            func_802A41EC(&sp78);
+            allocVehiclePool(&sp78);
             spBC = sp78;
             func_80308774(sp78, 0);
             break;
         case 20:                                    /* switch 1 */
-            func_802A4260(&sp74);
+            allocPoolObject4(&sp74);
             spBC = sp74;
             func_80308774((s32) sp74, 0);
             break;
         case 5:                                     /* switch 1 */
-            func_802A4308(&sp70);
+            allocVehicleObjMem(&sp70);
             spBC = sp70;
             func_80308774(sp70, 0);
             break;
         case 25:                                    /* switch 1 */
-            func_802A437C(&sp6C);
+            allocPoolObject5(&sp6C);
             spBC = sp6C;
             func_80308774((s32) sp6C, 0);
             break;
         case 10:                                    /* switch 1 */
-            func_802A4424(&sp68);
+            allocLargeObject(&sp68);
             spBC = sp68;
             func_80308774(sp68, 0);
             break;
         case 21:                                    /* switch 1 */
-            func_802A449C(&sp64);
+            allocPoolObject6(&sp64);
             spBC = sp64;
             func_80308774((s32) sp64, 0);
             break;
         case 6:                                     /* switch 1 */
-            func_802A4544(&sp60);
+            allocMiscPool(&sp60);
             spBC = sp60;
             func_80308774(sp60, 0);
             break;
         case 22:                                    /* switch 1 */
-            func_802A45B8(&sp5C);
+            allocPoolObjectB(&sp5C);
             spBC = sp5C;
             func_80308774((s32) sp5C, 0);
             break;
         case 7:                                     /* switch 1 */
-            func_802A4660(&sp58);
+            allocWorldStateInto(&sp58);
             spBC = sp58;
             func_80308774(sp58, 0);
             break;
@@ -205,42 +205,42 @@ case 38: goto switch_1_38;
             func_80308774((s32) sp54, 0);
             break;
         case 8:                                     /* switch 1 */
-            func_802A4780(&sp50);
+            allocWorldStateLargeInto(&sp50);
             spBC = sp50;
             func_80308774(sp50, 0);
             break;
         case 24:                                    /* switch 1 */
-            func_802A47F8(&sp4C);
+            allocPoolObjectC(&sp4C);
             spBC = sp4C;
             func_80308774((s32) sp4C, 0);
             break;
         case 9:                                     /* switch 1 */
-            func_802A48A0(&sp48, arg0);
+            allocSmallPool(&sp48, arg0);
             spBC = sp48;
             func_80308774(sp48, 0);
             break;
         case 11:                                    /* switch 1 */
-            func_802A4914(&sp44, arg0);
+            allocCraftObjMem(&sp44, arg0);
             spBC = sp44;
             func_80308774(sp44, 0);
             break;
         case 26:                                    /* switch 1 */
-            func_802A4988(&sp40, arg0);
+            allocPoolObjectD(&sp40, arg0);
             spBC = sp40;
             func_80308774(sp40, 0);
             break;
         case 34:                                    /* switch 1 */
-            func_802A4A30(&sp3C, arg0);
+            allocTinyPool(&sp3C, arg0);
             spBC = sp3C;
             func_80308774(sp3C, 0);
             break;
         case 15:                                    /* switch 1 */
-            func_802A4AA4(&spB4, arg0);
+            allocCraftObj(&spB4, arg0);
             spBC = spB4;
             func_80308774(spB4, 0);
             break;
         case 12:                                    /* switch 1 */
-            func_802A4B18(&sp38, arg0);
+            allocSmallPoolObj(&sp38, arg0);
             func_80294E30(sp38, func_802CD7C8(arg0 + 0x32BC));
             spBC = sp38;
             func_80308774((s32) sp38, 0);
@@ -263,25 +263,25 @@ case 38: goto switch_1_38;
 case 16:
 switch_1_35:
             case 1:                                 /* switch 2 */
-                func_802A40D0(&sp34);
+                allocAuxPool(&sp34);
                 spBC = sp34;
                 (*__base_D_8032AA80) = 0xD;
                 break;
 switch_1_36:
             case 2:                                 /* switch 2 */
-                func_802A41EC(&sp30);
+                allocVehiclePool(&sp30);
                 spBC = sp30;
                 (*__base_D_8032AA80) = 0xD;
                 break;
 switch_1_37:
             case 3:                                 /* switch 2 */
-                func_802A3FB4(&sp2C);
+                allocWorldPool(&sp2C);
                 spBC = sp2C;
                 (*__base_D_8032AA80) = 0xD;
                 break;
 switch_1_38:
             case 4:                                 /* switch 2 */
-                func_802A3E98(&sp28);
+                allocBigPoolObj(&sp28);
                 spBC = sp28;
                 (*__base_D_8032AA80) = 0xD;
                 break;
@@ -289,7 +289,7 @@ switch_1_38:
             func_80308774(spBC, 1);
             break;
         case 14:                                    /* switch 1 */
-            func_802A4B8C(&sp24, arg0);
+            allocParticlePoolMem(&sp24, arg0);
             func_80313D84(sp24, func_802CD7D0(arg0 + 0x32BC));
             spBC = sp24;
             break;

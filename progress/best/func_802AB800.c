@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-f32 func_802CF8D4(M2C_UNK *, M2C_UNK *);            /* extern */
-M2C_UNK func_802E7F48(void *);                      /* extern */
+f32 approxPosDistance(M2C_UNK *, M2C_UNK *);            /* extern */
+M2C_UNK queueAltSentenceIfEnabled(void *);                      /* extern */
 M2C_UNK updateObjPartEntries(void *, s32);                 /* extern */
-M2C_UNK func_802E809C(void *);                      /* extern */
+M2C_UNK queueStartAnims(void *);                      /* extern */
 s32 func_8030A56C(M2C_UNK, u8);                     /* extern */
 M2C_UNK maskFlagByMode(M2C_UNK);                     /* extern */
 s32 getVehicleActive(void *);                          /* extern */
@@ -25,13 +25,13 @@ void *func_80318764(void *);                        /* extern */
 s32 func_80318774(void *);                          /* extern */
 s32 func_8031877C(u8 *, void *);                          /* extern */
 s32 getVehicleState(void *);                          /* extern */
-M2C_UNK func_80318E74(void *, M2C_UNK);             /* extern */
+M2C_UNK setVehicleState(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80318E7C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80318E84(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80318E8C(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80318E94(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80318E9C(void *, M2C_UNK);             /* extern */
-s32 func_8031A2EC(void *);                          /* extern */
+s32 getDefeatedFlag(void *);                          /* extern */
 extern M2C_UNK D_8032628C;
 extern M2C_UNK D_803262C0;
 extern M2C_UNK D_803262F0;
@@ -61,29 +61,29 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
     temp_v0 = func_80318764(arg1);
     if ((temp_v0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x7170) == 0)) {
         if (getVehicleState(temp_v0) == 1) {
-            func_80318E74(temp_v0, 5);
+            setVehicleState(temp_v0, 5);
             if (func_80318774(temp_v0) != 0) {
                 func_80318E8C(func_80318774(temp_v0), 0);
                 func_80318E9C(temp_v0, 0);
             }
             func_80318E7C(temp_v0, 2);
             func_80318E94(temp_v0, 2);
-            if (func_8031A2EC(temp_v0) == 0) {
-                func_802E7F48(temp_v0);
+            if (getDefeatedFlag(temp_v0) == 0) {
+                queueAltSentenceIfEnabled(temp_v0);
                 sp143 = 1;
             }
             maskFlagByMode(1);
             debugPrintf(&D_8032628C);
         } else if (getVehicleState(temp_v0) == 2) {
-            func_80318E74(temp_v0, 4);
+            setVehicleState(temp_v0, 4);
             if (func_80318774(temp_v0) != 0) {
                 func_80318E8C(func_80318774(temp_v0), 0);
                 func_80318E9C(temp_v0, 0);
             }
             func_80318E7C(temp_v0, 2);
             func_80318E94(temp_v0, 2);
-            if (func_8031A2EC(temp_v0) == 0) {
-                func_802E7F48(temp_v0);
+            if (getDefeatedFlag(temp_v0) == 0) {
+                queueAltSentenceIfEnabled(temp_v0);
                 sp143 = 1;
             }
             maskFlagByMode(2);
@@ -93,12 +93,12 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
                 M2C_FIELD(temp_s0, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_s0, s16 *, 0x60) + arg0 + 0x365C, spFC);
                 temp_s0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_s0_2, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_s0_2, s16 *, 0x60) + temp_v0, spBC);
-                if (func_802CF8D4(spFC, spBC) <= 200.0f) {
+                if (approxPosDistance(spFC, spBC) <= 200.0f) {
                     updateObjPartEntries(temp_v0, 1);
                 }
             }
         } else if (getVehicleState(temp_v0) == 3) {
-            func_80318E74(temp_v0, 6);
+            setVehicleState(temp_v0, 6);
             if (func_80318774(temp_v0) != 0) {
                 func_80318E8C(func_80318774(temp_v0), 0);
                 func_80318E9C(temp_v0, 0);
@@ -107,21 +107,21 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
             func_80318E94(temp_v0, 2);
             maskFlagByMode(3);
             debugPrintf(&D_803262F0);
-            if (func_8031A2EC(temp_v0) == 0) {
+            if (getDefeatedFlag(temp_v0) == 0) {
                 if (M2C_FIELD(temp_v0, u8 *, 0x7D0) == 0) {
-                    func_802E809C(temp_v0);
+                    queueStartAnims(temp_v0);
                 }
                 sp143 = 1;
             }
         } else if ((getVehicleState(temp_v0) == 4) && (M2C_FIELD(arg0, s32 *, 0x6FBC) != 0)) {
-            func_80318E74(temp_v0, 2);
+            setVehicleState(temp_v0, 2);
             if (func_80318774(temp_v0) != 0) {
                 func_80318E8C(func_80318774(temp_v0), 0);
                 func_80318E9C(temp_v0, 0);
             }
             maskFlagByMode(4);
-            if (func_8031A2EC(temp_v0) == 0) {
-                func_802E7F48(temp_v0);
+            if (getDefeatedFlag(temp_v0) == 0) {
+                queueAltSentenceIfEnabled(temp_v0);
                 debugPrintf(&D_80326324);
                 sp143 = 1;
             }
@@ -131,7 +131,7 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
                 M2C_FIELD(temp_s0_3, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_s0_3, s16 *, 0x60) + arg0 + 0x365C, sp7C);
                 temp_s0_4 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_s0_4, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_s0_4, s16 *, 0x60) + temp_v0, sp3C);
-                if (func_802CF8D4(sp7C, sp3C) <= 200.0f) {
+                if (approxPosDistance(sp7C, sp3C) <= 200.0f) {
                     updateObjPartEntries(temp_s1, 0);
                 }
             }
@@ -153,7 +153,7 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
                             func_80318E84(temp_s0_5, 2);
                             func_80318E94(temp_s0_5, 2);
                             M2C_FIELD(arg0, s32 *, 0x7170) = (s32) (M2C_FIELD(arg0, s32 *, 0x7170) + 1);
-                            if (func_8031A2EC(temp_s0_5) == 0) {
+                            if (getDefeatedFlag(temp_s0_5) == 0) {
                                 sp143 = 1;
                                 updateObjPartEntries(temp_s0_5, func_8030A56C(4, sGameMode) & 0xFF);
                                 debugPrintf(&D_8032635C);

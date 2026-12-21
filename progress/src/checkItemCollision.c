@@ -17,7 +17,7 @@ struct List {
     Item items[1];
 };
 
-f32 func_8022ADA8(f32, f32);
+f32 vec2Dist(f32, f32);
 
 /* Returns 1 if the item at obj overlaps any other item in its list (distance under the sum of half-radii), 0 otherwise. */
 s32 checkItemCollision(void *obj, f32 x, f32 y) {
@@ -43,7 +43,7 @@ s32 checkItemCollision(void *obj, f32 x, f32 y) {
                 sp54[1] = item->x;
                 sp54[0] = item->y;
                 otherHalfRadius = item->radius * 0.5f;
-                if (func_8022ADA8(sp54[1] - x, sp54[0] - y) < (selfHalfRadius + otherHalfRadius)) {
+                if (vec2Dist(sp54[1] - x, sp54[0] - y) < (selfHalfRadius + otherHalfRadius)) {
                     return 1;
                 }
             }

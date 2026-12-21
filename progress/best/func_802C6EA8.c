@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802AA418(void *, s32, s32, u8 *); /* matched callee */
+void setSlotPoolEntry(void *, s32, s32, u8 *); /* matched callee */
 void setPathPoint(void *, s32, f32, f32, f32); /* matched callee */
 void func_802B4490(s32, s32); /* matched callee */
 void setSubObjectLink(void *); /* matched callee */
@@ -29,7 +29,7 @@ void setObjectAngle(void *, f32); /* matched callee */
 void setObjectPosition(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK initGunTurret(void *);                      /* extern */
-M2C_UNK func_802AB22C(void *, void *);              /* extern */
+M2C_UNK addToSlotTable(void *, void *);              /* extern */
 void *getAuxSlot(void *, M2C_UNK);               /* extern */
 M2C_UNK setupActorMotion(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802BF998(void *);                      /* extern */
@@ -112,7 +112,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     temp_s1 = arg0 + 0x70;
     M2C_FIELD(arg0, M2C_UNK **, 0x14) = tmp_d;
     func_802BF998(temp_s1);
-    func_802AA418(M2C_FIELD(arg0, M2C_UNK **, 0x14), 0, (s32) temp_s1, arg3);
+    setSlotPoolEntry(M2C_FIELD(arg0, M2C_UNK **, 0x14), 0, (s32) temp_s1, arg3);
     temp_v0 = M2C_FIELD(arg3, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + arg3, 4);
     setObjectPosition(arg3, -1400.0f, -2700.0f, 40.0f);
@@ -149,14 +149,14 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     var_s1 = arg0 + 0x2634;
     do {
         do { initGunTurret((var_s0 = 0, var_s1)); } while (0);
-        func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), var_s1);
+        addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), var_s1);
         var_s0 += 0x414;
         do { do { do { var_s1 += 0x414; } while (0); } while (0); } while (0);
     } while (var_s0 < 0x1878);
     
     loop_1: {
         do { initGunTurret((var_s0_2 = 0, var_s1_2)); } while (0);
-        func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), var_s1_2);
+        addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), var_s1_2);
         var_s0_2 += 0x414;
         var_s1_2 += 0x414;
     } if (var_s0_2 != 0x1050) { goto loop_1; }
@@ -205,7 +205,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_5, 188.0f);
     temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0x404C);
     M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_3, s16 *, 0xB0) + arg0 + 0x3EAC, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_5);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_5);
     temp_s0_6 = arg0 + 0x454C;
     setupActorMotion(temp_s0_6, 0x68);
     setPathPoint(temp_s0_6, 0, -1574.0f, 1532.0f, -215.0f);
@@ -213,7 +213,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_6, 200.0f);
     temp_v0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x46EC);
     M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_4, s16 *, 0xB0) + arg0 + 0x454C, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_6);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_6);
     temp_s0_7 = arg0 + 0x4BEC;
     setupActorMotion(temp_s0_7, 0x68);
     setPathPoint(temp_s0_7, 0, -2432.0f, 345.0f, D_80341EA4);
@@ -221,7 +221,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_7, 97.0f);
     temp_v0_5 = M2C_FIELD(arg0, M2C_UNK **, 0x4D8C);
     M2C_FIELD(temp_v0_5, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_5, s16 *, 0xB0) + arg0 + 0x4BEC, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_7);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_7);
     temp_s0_8 = arg0 + 0x528C;
     setupActorMotion(temp_s0_8, 0x68);
     setPathPoint(temp_s0_8, 0, -2352.0f, 385.0f, 440.0f);
@@ -229,7 +229,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_8, 100.0f);
     temp_v0_6 = M2C_FIELD(arg0, M2C_UNK **, 0x542C);
     M2C_FIELD(temp_v0_6, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_6, s16 *, 0xB0) + arg0 + 0x528C, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_8);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_8);
     temp_s0_9 = arg0 + 0x592C;
     setupActorMotion(temp_s0_9, 0x68);
     setPathPoint(temp_s0_9, 0, 459.0f, 1019.0f, D_80341EA8);
@@ -237,7 +237,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_9, 104.0f);
     temp_v0_7 = M2C_FIELD(arg0, M2C_UNK **, 0x5ACC);
     M2C_FIELD(temp_v0_7, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_7, s16 *, 0xB0) + arg0 + 0x592C, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_9);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_9);
     temp_s0_10 = arg0 + 0x5FCC;
     setupActorMotion(temp_s0_10, 0x68);
     setPathPoint(temp_s0_10, 0, 521.0f, 1075.0f, 456.0f);
@@ -245,7 +245,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_10, 100.0f);
     temp_v0_8 = M2C_FIELD(arg0, M2C_UNK **, 0x616C);
     M2C_FIELD(temp_v0_8, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_8, s16 *, 0xB0) + arg0 + 0x5FCC, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_10);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_10);
     temp_s0_11 = arg0 + 0x666C;
     setupActorMotion(temp_s0_11, 0x68);
     setPathPoint(temp_s0_11, 0, 523.0f, 989.0f, D_80341EAC);
@@ -253,7 +253,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_11, 108.0f);
     temp_v0_9 = M2C_FIELD(arg0, M2C_UNK **, 0x680C);
     M2C_FIELD(temp_v0_9, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_9, s16 *, 0xB0) + arg0 + 0x666C, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_11);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_11);
     temp_s0_12 = arg0 + 0x6D0C;
     setupActorMotion(temp_s0_12, 0x68);
     setPathPoint(temp_s0_12, 0, -2296.0f, 1136.0f, D_80341EB0);
@@ -261,7 +261,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_12, 83.0f);
     temp_v0_10 = M2C_FIELD(arg0, M2C_UNK **, 0x6EAC);
     M2C_FIELD(temp_v0_10, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_10, s16 *, 0xB0) + arg0 + 0x6D0C, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_12);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_12);
     temp_s0_13 = arg0 + 0x73AC;
     setupActorMotion(temp_s0_13, 0x68);
     setPathPoint(temp_s0_13, 0, -2107.0f, 1103.0f, -400.0f);
@@ -269,7 +269,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_13, 83.0f);
     temp_v0_11 = M2C_FIELD(arg0, M2C_UNK **, 0x754C);
     M2C_FIELD(temp_v0_11, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_11, s16 *, 0xB0) + arg0 + 0x73AC, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_13);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_13);
     temp_s0_14 = arg0 + 0x7A4C;
     setupActorMotion(temp_s0_14, 0x68);
     setPathPoint(temp_s0_14, 0, -1828.0f, -337.0f, D_80341EB4);
@@ -277,7 +277,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_14, -8.0f);
     temp_v0_12 = M2C_FIELD(arg0, M2C_UNK **, 0x7BEC);
     M2C_FIELD(temp_v0_12, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_12, s16 *, 0xB0) + arg0 + 0x7A4C, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_14);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_14);
     temp_s0_15 = arg0 + 0x80EC;
     setupActorMotion(temp_s0_15, 0x68);
     setPathPoint(temp_s0_15, 0, -1728.0f, -336.0f, D_80341EB8);
@@ -285,7 +285,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_15, 5.0f);
     temp_v0_13 = M2C_FIELD(arg0, M2C_UNK **, 0x828C);
     M2C_FIELD(temp_v0_13, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_13, s16 *, 0xB0) + arg0 + 0x80EC, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_15);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_15);
     temp_s0_16 = arg0 + 0x878C;
     setupActorMotion(temp_s0_16, 0x68);
     setPathPoint(temp_s0_16, 0, -1728.0f, -336.0f, D_80341EBC);
@@ -293,7 +293,7 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_16, 140.0f);
     temp_v0_14 = M2C_FIELD(arg0, M2C_UNK **, 0x892C);
     M2C_FIELD(temp_v0_14, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_14, s16 *, 0xB0) + arg0 + 0x878C, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_16);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_16);
     temp_s0_17 = arg0 + 0x8E2C;
     setupActorMotion(temp_s0_17, 0x68);
     setPathPoint(temp_s0_17, 0, -236.0f, 713.0f, -101.0f);
@@ -301,6 +301,6 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     setObjectAngle(temp_s0_17, 139.0f);
     temp_v0_15 = M2C_FIELD(arg0, M2C_UNK **, 0x8FCC);
     M2C_FIELD(temp_v0_15, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_15, s16 *, 0xB0) + arg0 + 0x8E2C, 5);
-    func_802AB22C(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_17);
+    addToSlotTable(M2C_FIELD(arg0, M2C_UNK **, 0x14), temp_s0_17);
     return 1;
 }

@@ -60,7 +60,7 @@ do {
                     if (!(c >= '0' && c < ':')) break;
                 }
                 buf[n] = 0;
-                w = func_80230AF4(buf);
+                w = parseDecimalString(buf);
             }
             if (c == 0) {
                 goto end;

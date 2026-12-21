@@ -1,4 +1,4 @@
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 f32 func_802D2574(void *);
 void math_mtx4Identity(float *);
 s32 mtxRotateAxis(f32 *, s32, s32);
@@ -29,9 +29,9 @@ extern u8 sGameMode;
         sp6C[1] = sp34;
         sp6C[2] = sp30;
         mtxRotateAxis((f32 *)sp3C, 0x40490FE0, 0x7A);
-        copy_matrix(obj + 0x45C, sp3C);
+        mtxCopy(obj + 0x45C, sp3C);
         *(s8 *)(obj + 0x504) = 1;
-        copy_matrix(obj + 0x36C, sp3C);
+        mtxCopy(obj + 0x36C, sp3C);
         *(s8 *)(obj + 0x414) = 1;
     }
     if ((*(u8 *)(obj + 0x555) != 0) && (sGameMode != 9)) {

@@ -2,14 +2,14 @@ extern s32 gVehicleManager;
 extern f32 D_8033F27C;
 extern f32 D_8033F280;
 f32 scaleByLevelGap(void *a, s32 b, f32 c, f32 d);
-s32 func_8021B240(s32, s32, s32, s32);
+s32 setDobjProps(s32, s32, s32, s32);
 s32 uvDobjGetPosm(s32, s32, void *);
-s32 func_8021BA1C(s32, s32);
+s32 clearEntityFlags(s32, s32);
 s32 scaleMatrix(void *, f32, f32, f32);
 s32 seedSlotVelocities(s32, f32);
 s32 setSlotColors(s32, f32, f32, f32, f32, f32, f32);
 s32 spawnBlastIfClear(s32, void *);
-s32 func_802AAA18(s32, void *);
+s32 initNamedSlotPool(s32, void *);
 s32 releaseObjectSlots(s32, s32, s32);
 
 s32 func_802927D8(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
@@ -44,14 +44,14 @@ s32 func_802927D8(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
                     *(f32 *)(p + 0x2B8) = 0.0f;
                     releaseObjectSlots(gVehicleManager, *(s32 *)(p + 0xAB0), 1);
                     uvDobjGetPosm(*(s32 *)(p + 0x2A4), 0, spC8);
-                    v0 = func_802AAA18(gVehicleManager, spC8);
+                    v0 = initNamedSlotPool(gVehicleManager, spC8);
                     if (v0 != 0)
                     {
                         seedSlotVelocities(v0, 30.0f);
                         setSlotColors(v0, 1.0f, 1.0f, 0.5f, D_8033F27C, D_8033F280, 0.0f);
                     }
-                    func_8021B240(*(s32 *)(p + 0x2A4), 2, 2, 0);
-                    func_8021B240(*(s32 *)(p + 0x2A4), 3, 1, 0);
+                    setDobjProps(*(s32 *)(p + 0x2A4), 2, 2, 0);
+                    setDobjProps(*(s32 *)(p + 0x2A4), 3, 1, 0);
                 }
             }
         }
@@ -75,8 +75,8 @@ s32 func_802927D8(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
                             uvDobjGetPosm(*(s32 *)(p + 0x28C), 0, sp80);
                             scaleMatrix(sp80, 40.0f, 40.0f, 40.0f);
                             spawnBlastIfClear(gVehicleManager, sp80);
-                            func_8021B240(*(s32 *)(p + 0x28C), 2, 2, 0);
-                            func_8021B240(*(s32 *)(p + 0x28C), 3, 1, 0);
+                            setDobjProps(*(s32 *)(p + 0x28C), 2, 2, 0);
+                            setDobjProps(*(s32 *)(p + 0x28C), 3, 1, 0);
                         }
                     }
                 }
@@ -98,7 +98,7 @@ s32 func_802927D8(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
         {
             *(u8 *)(arg0 + 0xE18) = 2;
             *(f32 *)(arg0 + 0xACC) = 0.0f;
-            func_8021BA1C(*(s32 *)(arg0 + 0x284), 2);
+            clearEntityFlags(*(s32 *)(arg0 + 0x284), 2);
             *(s8 *)(arg0 + 0xE20) = 1;
             ret = *(s32 *)arg0;
             *(s32 *)arg0 = 0;

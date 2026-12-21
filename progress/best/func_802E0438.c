@@ -2,10 +2,10 @@
 
 f32 func_802D254C(void *);
 f32 func_802D2574(void *);
-f32 func_802D25E0(void *);
+f32 getSubObjectF32(void *);
 f32 func_802D25E8(void *);
 void func_802D273C(void *, f32, f32, f32);
-void func_802D2910(void *, f32);
+void setVehicleVelocity(void *, f32);
 void func_802E07A0(void *, s32, s32);
 extern f32 D_80343CD0;
 extern f32 D_80343CD4[];
@@ -24,7 +24,7 @@ void func_802E0438(void *arg0, s32 arg1, s32 arg2) {
     void *v1;
 
     F(arg0, f32, 0x94) = func_802D254C(F(arg0, void *, 0xC));
-    F(arg0, f32, 0x8C) = func_802D25E0(F(arg0, void *, 0xC));
+    F(arg0, f32, 0x8C) = getSubObjectF32(F(arg0, void *, 0xC));
     F(arg0, f32, 0xA8) = func_802D2574(F(arg0, void *, 0xC));
     mc = F(arg0, void *, 0xC);
     v1 = F(mc, void *, 0xD8);
@@ -78,11 +78,11 @@ void func_802E0438(void *arg0, s32 arg1, s32 arg2) {
     }
     sp50 = var_ft4;
     sp34[1] = func_802D25E8(F(arg0, void *, 0xC));
-    sp34[0] = func_802D25E0(F(arg0, void *, 0xC));
+    sp34[0] = getSubObjectF32(F(arg0, void *, 0xC));
     if (F(arg0, s32, 0x28) != 0 && F(arg0, u8, 0x934) == 0) {
         temp_fv0_2 = func_802D25E8(F(arg0, void *, 0xC));
         do { do { temp_fa0 = temp_fv0_2 + ((temp_ft4 = (sp34[0] - sp34[1]) * 0.5f) * (1.0f - F(arg0, f32, 0x38))); } while (0); } while (0);
-        temp_fa1 = func_802D25E0(F(arg0, void *, 0xC)) - (temp_ft4 * (1.0f - F(arg0, f32, 0x38)));
+        temp_fa1 = getSubObjectF32(F(arg0, void *, 0xC)) - (temp_ft4 * (1.0f - F(arg0, f32, 0x38)));
         if (F(arg0, f32, 0x98) < temp_fa0) {
             F(arg0, f32, 0x98) = temp_fa0;
         }
@@ -95,5 +95,5 @@ void func_802E0438(void *arg0, s32 arg1, s32 arg2) {
         F(arg0, f32, 0x94) = sp34[0];
     }
     func_802D273C(F(arg0, void *, 0xC), F(arg0, f32, 0x9C), sp50, 0.0f);
-    func_802D2910(F(arg0, void *, 0xC), F(arg0, f32, 0x94));
+    setVehicleVelocity(F(arg0, void *, 0xC), F(arg0, f32, 0x94));
 }

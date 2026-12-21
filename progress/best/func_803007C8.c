@@ -1,5 +1,5 @@
 s32 func_8028C0CC(s32, s32);
-s32 func_802AB22C(s32, s32);
+s32 addToSlotTable(s32, s32);
 f32 func_803096D8(f32, s32, s32);
 void func_80318C08(s32, f32);
 void setObjectAngle(s32, f32);
@@ -83,7 +83,7 @@ void func_803007C8(u8 *arg0_in_in) {
         func_80318C08(var_s2, 4.0f);
         setObjectPosition(var_s2, *var_s4, *var_s5, *var_s1);
         setObjectAngle(var_s2, 270.0f);
-        func_802AB22C(*(s32 *)sum, var_s2);
+        addToSlotTable(*(s32 *)sum, var_s2);
         if ((var_s1 == (u32 *)arr1_hi) || (var_s1 == (u32 *)&arr1_hi[3]) || (var_s1 == (u32 *)&arr1_hi[6]) || (var_s1 == (u32 *)&arr1_hi[9])) {{
 s32 __repair_call_arg0;
 int __repair_call_arg1;

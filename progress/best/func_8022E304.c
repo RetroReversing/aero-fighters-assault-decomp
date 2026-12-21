@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8022AA40(f32);                        /* extern */
+f32 f32Sqrt(f32);                        /* extern */
 M2C_UNK debugPrintf();              /* extern */
 extern s32 gEntryPool;
 extern M2C_UNK sUvBillPropsInvalidIdFmt;
@@ -156,7 +156,7 @@ loop_4:
             var_fs0 = 2.0f * M2C_FIELD(temp_s1, f32 *, 0x1C);
         }
         temp_fv0 = M2C_FIELD(temp_s1, f32 *, 0x14);
-        M2C_FIELD(temp_s1, f32 *, 0xC) = func_8022AA40((temp_fv0 * temp_fv0) + (var_fs0 * var_fs0));
+        M2C_FIELD(temp_s1, f32 *, 0xC) = f32Sqrt((temp_fv0 * temp_fv0) + (var_fs0 * var_fs0));
         goto loop_4;
     case 7:
         if (temp_s0 & 1) {
@@ -207,7 +207,7 @@ loop_4:
             var_fs0 = 2.0f * M2C_FIELD(temp_s1, f32 *, 0x1C);
         }
         temp_fv0 = M2C_FIELD(temp_s1, f32 *, 0x14);
-        M2C_FIELD(temp_s1, f32 *, 0xC) = func_8022AA40((temp_fv0 * temp_fv0) + (var_fs0 * var_fs0));
+        M2C_FIELD(temp_s1, f32 *, 0xC) = f32Sqrt((temp_fv0 * temp_fv0) + (var_fs0 * var_fs0));
         goto loop_4;
     case 9:
         temp_s0 = (temp_s0 + 3) & ~3;

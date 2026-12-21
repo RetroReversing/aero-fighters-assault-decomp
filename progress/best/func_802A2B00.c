@@ -1,5 +1,5 @@
 s32 debugPrintf();
-s32 func_802A52D4();
+s32 allocSmallBlockMem();
 extern char D_80324D60[];
 extern char D_80324D80[];
 s32 func_802A2B00(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
@@ -56,7 +56,7 @@ s32 func_802A2B00(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   else
   {
     temp_a0 = arg0 + ((var_t0 * 4) & 0xFFFFFFFFFFFFFFFF);
-    func_802A52D4(temp_a0);
+    allocSmallBlockMem(temp_a0);
     sp24 = temp_a0;
     arg2 = *temp_a0;
     var_t3 = arg2;

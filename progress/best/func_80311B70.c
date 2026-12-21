@@ -1,4 +1,4 @@
-f32 func_803116F0(void *);
+f32 sumEntryWeights(void *);
 s32 initTrainBossObjects(void *, void *, s32, s32, s32, void *, s32);
 s32 func_80318E00(void *, f32);
 extern s32 D_8032AD74[];
@@ -58,5 +58,5 @@ case 3:
     temp_v0_3 = *(void **)(arg0 + 0x1A0);
     ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_v0_3 + 0xB4)))((s8 *)arg0 + *(s16 *)((s8 *)temp_v0_3 + 0xB0), 1);
     *(f32 *)(arg0 + 0x44) = 5.0f;
-    func_80318E00(arg0, func_803116F0(arg0));
+    func_80318E00(arg0, sumEntryWeights(arg0));
 }

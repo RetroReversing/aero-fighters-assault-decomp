@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 getTargetAngle(void *); /* matched callee */
+f32 getVehicleHeading(void *); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *); /* extern */
 M2C_UNK uvDobjGetPosm(s32, M2C_UNK, void *); /* extern */
 f32 getStageMaxValue(f32, f32, s32, f32, f32, void *); /* extern */
@@ -123,7 +123,7 @@ f32 __repair_cmp_l; f32 __repair_cmp_r;
             __repair_cmp_l = (((Rec_func_802D697C_arg0 *) arg0)->mF4);
 __repair_cmp_r = (((Rec_func_802D697C_arg0 *) arg0)->mF0);
 if (__repair_cmp_l < __repair_cmp_r) {
-                unset_f0 = getTargetAngle((((Rec_func_802D697C_arg0 *) arg0)->mDC));
+                unset_f0 = getVehicleHeading((((Rec_func_802D697C_arg0 *) arg0)->mDC));
                 temp_fv1 = unset_f0 * D_80343454;
                 sp28 = (unset_f0 * D_80343454);
                 (((Rec_func_802D697C_arg0 *) arg0)->mFC) = (f32) (sp88[0] - (fastSin(D_80343458 * (temp_fv1 + *(f32 *)((((Rec_func_802D697C_arg0 *) arg0)->mE8) + ((((Rec_func_802D697C_arg0 *) arg0)->mE4) * 4)))) * (((Rec_func_802D697C_arg0 *) arg0)->mEC)));

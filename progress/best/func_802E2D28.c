@@ -1,7 +1,7 @@
 f32 angleDelta();
-f32 func_80317E40();
-f32 func_8031801C();
-f32 func_80318490();
+f32 getTargetBearing();
+f32 getVehicleElevation();
+f32 getApproxActorDistance();
 extern f32 gFireBaseChanceMode2;
 extern f32 gFireBaseChanceMode1;
 extern f32 D_80343DB4;
@@ -35,7 +35,7 @@ void func_802E2D28(void *arg0, s32 arg1, f32 arg2, s32 arg3, f32 *arg4)
   f32 var_ft0;
   f32 *__base_D_80343DB4;
   __base_D_80343DB4 = &D_80343DB4;
-  temp_fv0 = func_80318490(arg0, arg3);
+  temp_fv0 = getApproxActorDistance(arg0, arg3);
   sp44 = temp_fv0;
   if (temp_fv0 < 300.0f)
   {
@@ -76,7 +76,7 @@ void func_802E2D28(void *arg0, s32 arg1, f32 arg2, s32 arg3, f32 *arg4)
           ((__repair_record_arg0 *) arg0)->field_9C = (f32) (((__repair_record_arg0 *) arg0)->field_9C - var_fv1);
         }
         sp24 = var_fv1;
-        if (func_8031801C(0x3E800000, arg0, arg3) >= 0)
+        if (getVehicleElevation(0x3E800000, arg0, arg3) >= 0)
         {
           ((__repair_record_arg0 *) arg0)->field_A0 = (f32) (((__repair_record_arg0 *) arg0)->field_A0 + var_fv1);
         }

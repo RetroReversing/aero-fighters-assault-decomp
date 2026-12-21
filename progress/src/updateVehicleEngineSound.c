@@ -1,9 +1,9 @@
 s32 startSoundEmitter(s32, void *, s32, s32, s32);
-void func_803026EC(s32, void *, s32);
+void setVehicleSlotFlag(s32, void *, s32);
 void setMixerChannelGain(s32, void *, f32);
 void setEmitterPitch(s32, void *, f32);
 void updateEmitterMtx(s32, void *, s32);
-s32 func_80305E10(s32, s32, s32);
+s32 sumVarArgs(s32, s32, s32);
 s32 func_80305E70(s32);
 extern s32 gVehicleManager;
 extern f32 D_8034753C;
@@ -19,9 +19,9 @@ extern f32 D_80347544;
 
     if (vehicle[0xB8] != 0xFF) {
         do { if (*(s32 *)vehicle == 5) {
-            soundId = func_80305E10(func_80305E70(6), 0x1F4, 0);
+            soundId = sumVarArgs(func_80305E70(6), 0x1F4, 0);
         } else {
-            soundId = func_80305E10(func_80305E70(7), 0x1F4, 0);
+            soundId = sumVarArgs(func_80305E70(7), 0x1F4, 0);
             pitchRaw = D_80347544 + D_80347540 * speed;
             pitch = pitchRaw;
             if (pitchRaw < 0.0001f) {
@@ -33,7 +33,7 @@ extern f32 D_80347544;
         emitter = vehicle + 0xBC;
         vehicleBaseRef = &gVehicleManager;
         if (startSoundEmitter((*vehicleBaseRef) + 0x8F4, emitter, vehicle[0xB8], soundId, 8) != 0) {
-            func_803026EC((*vehicleBaseRef) + 0x8F4, emitter, 0);
+            setVehicleSlotFlag((*vehicleBaseRef) + 0x8F4, emitter, 0);
         }
         setMixerChannelGain((*vehicleBaseRef) + 0x8F4, emitter, pitch);
         setEmitterPitch((*vehicleBaseRef) + 0x8F4, emitter, 0.5f);

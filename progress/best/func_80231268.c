@@ -1,7 +1,7 @@
 s32 geomVtxRecAppend();
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
-s32 func_8022149C();
+s32 drawRotatedViewMatrix();
 s32 uploadModelMtx();
 s32 gfxPopMatrix();
 s32 uvGfxStatePush();
@@ -30,7 +30,7 @@ void func_80231268(void)
   math_mtx4Ortho(sp74, 0, 0x43A00000, 0, 240.0f);
   uploadModelMtx(sp74);
   func_8022970C(sp74);
-  func_8022149C(sp74);
+  drawRotatedViewMatrix(sp74);
   uvVtxSavePos();
   geomVtxRecAppend(0xF, 0xF, 0, 0, 0, 0, 0x80, 0, 0xFF);
   geomVtxRecAppend(0x50, 0xF, 0, 0, 0, 0, 0x80, 0, 0xFF);

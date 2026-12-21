@@ -17,14 +17,14 @@ s32 func_802D2574();
 extern char D_8032B92C[];
 extern char D_8032B940[];
 
-void updateTargetLink(void *arg0) {
-    s32 var_a1;
+/* Passes the object's linked target (at +0xC) to the link update routine; if the link is null it logs the error and faults deliberately. */ void updateTargetLink(void *obj) {
+    s32 linkedObj;
 
-    var_a1 = M2C_FIELD(arg0, s32 *, 0xC);
-    if (var_a1 == 0) {
-        debugPrintf(D_8032B92C, D_8032B940, arg0);
+    linkedObj = M2C_FIELD(obj, s32 *, 0xC);
+    if (linkedObj == 0) {
+        debugPrintf(D_8032B92C, D_8032B940, obj);
         *(s32 *)NULL = 0x29A;
-        var_a1 = M2C_FIELD(arg0, s32 *, 0xC);
+        linkedObj = M2C_FIELD(obj, s32 *, 0xC);
     }
-    func_802D2574(var_a1);
+    func_802D2574(linkedObj);
 }

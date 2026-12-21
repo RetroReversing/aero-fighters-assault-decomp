@@ -1,5 +1,5 @@
 unsigned char isPointInSphere(f32, f32, f32);
-f32 func_8022AA40(f32, f32);
+f32 f32Sqrt(f32, f32);
 s32 func_80219210(f32 arg0_in, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 *arg10)
 {
   f32 arg0;
@@ -53,14 +53,14 @@ s32 __repair_phase___repair_phase_var_v0_2;
   sp64 = temp_fa0_2 - (arg9 * arg9);
   var_v0_2 = __repair_phase___repair_phase_var_v0_2;
   temp_fv0_2 = arg3 - arg6;
-  if (func_8022AA40(temp_fa0_2, temp_fa1) < arg9)
+  if (f32Sqrt(temp_fa0_2, temp_fa1) < arg9)
   {
     var_v0_2 = 1;
   }
   temp_fv1 = arg4 - arg7;
   __repair_phase_var_v0_2 = var_v0_2;
   temp_fa1_2 = arg5 - arg8;
-  if ((func_8022AA40(((temp_fv0_2 * temp_fv0_2) + (temp_fv1 * temp_fv1)) + (temp_fa1_2 * temp_fa1_2), temp_fa1_2) < arg9) && (var_v0_2 != 0))
+  if ((f32Sqrt(((temp_fv0_2 * temp_fv0_2) + (temp_fv1 * temp_fv1)) + (temp_fa1_2 * temp_fa1_2), temp_fa1_2) < arg9) && (var_v0_2 != 0))
   {
     *arg10 = __repair_fzero;
     return 1;
@@ -72,7 +72,7 @@ s32 __repair_phase___repair_phase_var_v0_2;
     return 0;
   }
   __repair_phase___repair_phase_var_v0_2 = 0;
-  temp_fv0_2 = func_8022AA40(temp_fv0_2 - temp_fv1_4, sp68);
+  temp_fv0_2 = f32Sqrt(temp_fv0_2 - temp_fv1_4, sp68);
   temp_fv1 = -sp68;
   temp_fa0_3 = 2.0f * sp6C;
   var_v0_2 = __repair_phase___repair_phase_var_v0_2;

@@ -20,8 +20,8 @@ void uvDobjSetModel(s32, s32);
 void getEntityPartMatrix(s32, s32);
 void uvDobjSetFlags(s32, s32);
 void mtxRotateAxis(void *, s32, s32);
-s32 func_80304978(void);
-void func_803049E4(s32, Ent *);
+s32 claimFreeSlot(void);
+void spathAddPoint(s32, Ent *);
 void math_mtx4Identity(void *);
 extern Blk D_80326D78;
 extern f32 D_80341FCC;
@@ -48,11 +48,11 @@ void func_802C9108(Ctx *arg0) {
     self->f9504 = D_80341FD0;
     self->f9508 = D_80341FD4;
     self->f950C = D_80341FD8;
-    self->f9524 = func_80304978();
+    self->f9524 = claimFreeSlot();
     var_s0 = (Ent *)&sp34;
     end = (Ent *)((u8 *)&sp34 + 0x78);
     do {
-        func_803049E4(self->f9524, var_s0);
+        spathAddPoint(self->f9524, var_s0);
         var_s0++;
     } while (var_s0 != end);
     getEntityPartMatrix(self->f94CC, 0);

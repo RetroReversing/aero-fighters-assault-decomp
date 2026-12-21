@@ -16,7 +16,7 @@ s32 func_80215AA8(f32, f32, M2C_UNK *, M2C_UNK32, f32, f32, f32, s32, s32, s32, 
 u8 func_80219B84(f32, f32, M2C_UNK32, f32, f32, f32, s32, f32 *, f32 *, s16 *, s16 *);
 M2C_UNK copyActorVector(M2C_UNK *, s16, s32);
 M2C_UNK mtxInvertRigid(M2C_UNK *, M2C_UNK *);
-M2C_UNK func_8022A4F4(M2C_UNK *, f32 *, f32 *);
+M2C_UNK mtxTransformPoint(M2C_UNK *, f32 *, f32 *);
 M2C_UNK uvSysPropsCheckCapacity(s32, M2C_UNK *, u16 *);
 extern M2C_UNK D_80000000;
 extern s32 gLastHitPacked;
@@ -72,8 +72,8 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
     spF8 = arg3;
     spFC = arg4;
     sp100 = arg5;
-    func_8022A4F4(&sp110, &sp104, &sp104);
-    func_8022A4F4(&sp110, &spF8, &spF8);
+    mtxTransformPoint(&sp110, &sp104, &sp104);
+    mtxTransformPoint(&sp110, &spF8, &spF8);
     spE4[1] = (s16) gHitCount;
     if (M2C_FIELD(arg8, u8 *, 0x11) & 2) {
         temp_v0 = func_80219B84(sp104, sp108, sp10C, spF8, spFC, sp100, (f32 *)(arg7 + 8), &spEC, &spE8, spE0, &spDE);
@@ -153,7 +153,7 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
                         M2C_FIELD(arg6, f32 *, 0x34) = 0.0f;
                         M2C_FIELD(arg6, f32 *, 0x38) = 0.0f;
                         temp_a1_2 = (f32 *)((gHitCount * 0xC) + gHitPosArray);
-                        func_8022A4F4(arg6, temp_a1_2, temp_a1_2);
+                        mtxTransformPoint(arg6, temp_a1_2, temp_a1_2);
                         temp_t3 = gHitCount + 1;
                         gHitCount = temp_t3;
                         if (temp_t3 >= (s32) (*__g_D_80280BD8)) {

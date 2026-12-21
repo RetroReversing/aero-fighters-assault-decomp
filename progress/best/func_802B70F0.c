@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
 void uvVtxSavePos(void); /* matched callee */
 void uvGfxStatePush(void); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-void func_8022AA40(void); /* matched callee */
+void f32Sqrt(void); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
@@ -79,7 +79,7 @@ __repair_addr = (char *)(M2C_FIELD(arg0, M2C_UNK **, 0));
         }
         temp_ft4 = var_ft2 / 76.0f;
         var_ft2 = var_fv1;
-        func_8022AA40();
+        f32Sqrt();
         var_ft5 = unset_f0;
         if (unset_f0 <= 0.0f) {
             var_ft5 = D_803416DC;
@@ -98,7 +98,7 @@ __repair_addr = (char *)(M2C_FIELD(arg0, M2C_UNK **, 0));
             arg6 = 0x60;
         }
         spDC = var_fv1_2;
-        copy_matrix(&sp48, M2C_FIELD(arg0, s8 **, 0) + 0x7174);
+        mtxCopy(&sp48, M2C_FIELD(arg0, s8 **, 0) + 0x7174);
         math_mtx4Identity(sp90);
         mtxRotateAxis(sp90, spDC, 0x7A);
         mtxTranslateBy(sp90, 0.0f, spD8, 0.0f);

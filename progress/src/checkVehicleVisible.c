@@ -1,4 +1,4 @@
-void copy_matrix(void *, void *);
+void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_802D2574(void *);
 f32 getStageMaxValue(void *, s32, s32);
@@ -32,8 +32,8 @@ extern void *gVehicleManager;
     sp2C[1] = sGameMode;
     
     sp2C[0] = *(s32 *)((s8 *)gVehicleManager + 0x7168);
-    copy_matrix((visible = 1, sp90), camMtx);
-    copy_matrix(sp50, sp90);
+    mtxCopy((visible = 1, sp90), camMtx);
+    mtxCopy(sp50, sp90);
     mtxRotateAxis(sp50, -sp40[1], 0x79);
     mtxRotateAxis(sp50, rotA * 3.0f, 0x7A);
     mtxRotateAxis(sp50, rotB * 3.0f, 0x78);

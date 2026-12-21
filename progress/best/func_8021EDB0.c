@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80230AF4(u8 *); /* matched callee */
+s32 parseDecimalString(u8 *); /* matched callee */
 M2C_UNK drawTextAt(s32, s32, M2C_UNK *, u8);     /* extern */
 M2C_UNK func_80230164(s32, M2C_UNK, s32 *, M2C_UNK *, s32, s32, s32); /* extern */
 M2C_UNK func_802304A0(f32, s32 *, M2C_UNK *, u8);   /* extern */
@@ -121,7 +121,7 @@ loop_17:
                                 (&sp88)[var_a2] = 0;
                                 sp5C = (s32) var_a3;
                                 var_a3 = (u8) sp5C;
-                                var_s3 = func_80230AF4(&sp88);
+                                var_s3 = parseDecimalString(&sp88);
                             }
                             if (var_a3 != 0) {
                                 if (var_a3 == 0x2E) {

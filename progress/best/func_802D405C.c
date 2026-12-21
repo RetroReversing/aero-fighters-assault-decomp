@@ -1,9 +1,9 @@
 extern f32 D_80343000, D_80343004, D_80343008, D_8034300C, D_80343010, D_80343014, D_80343018;
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_8022ADA8(f32, f32);
-void func_8028C240(void *, f32 *, f32 *, f32 *);
+void vec2Dist(f32, f32);
+void getPartWorldPos(void *, f32 *, f32 *, f32 *);
 f32 angleDelta(f32, f32);
-void func_802D19EC(void *, f32);
+void stepValueTowardTarget(void *, f32);
 f32 approxLength3(f32, f32, f32);
 f32 approxAtan2(f32, f32);
 
@@ -18,21 +18,21 @@ void func_802D405C(u8 *arg0_in, f32 arg1, f32 arg2) {
   arg0_in = 0;
 
     if (((*(void **)(arg0 + 0xDC) != 0) || (*(void **)(arg0 + 0xE0) != 0)) && (*(u8 *)(arg0 + 0x100) == 0)) {
-        func_802D19EC(arg0, arg2);
+        stepValueTowardTarget(arg0, arg2);
         temp_a0 = *(void **)(arg0 + 0xE0);
         if (temp_a0 != 0) {
-            func_8028C240(temp_a0, &sp88, &sp84, &sp80);
+            getPartWorldPos(temp_a0, &sp88, &sp84, &sp80);
         } else {
             temp_v0 = *(u8 **)(arg0 + 0xDC);
             temp_v1 = *(void **)(temp_v0 + 0xD8);
-            func_8028C240(temp_v1, &sp88, &sp84, &sp80);
+            getPartWorldPos(temp_v1, &sp88, &sp84, &sp80);
         }
         temp_fa1 = *(f32 *)(arg0 + 0x5C) - sp88;
         sp78 = temp_fa1;
         temp_fa0 = -(*(f32 *)(arg0 + 0x60) - sp84);
         sp74 = *(f32 *)(arg0 + 0x64) - sp80;
         sp7C = temp_fa0;
-        func_8022ADA8(temp_fa0, temp_fa1);
+        vec2Dist(temp_fa0, temp_fa1);
         temp_fv0 = approxLength3(temp_fa0, temp_fa1, sp74);
         sp70 = temp_fv0;
         if (temp_fv0 == 0.0f) {

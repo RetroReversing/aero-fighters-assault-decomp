@@ -1,5 +1,5 @@
 s32 debugPrintf();
-unsigned int func_802A501C();
+unsigned int allocPoolBlockMemB();
 extern char D_80324BB0[];
 extern char D_80324BD0[];
 s32 func_802A23C0(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
@@ -62,7 +62,7 @@ s32 func_802A23C0(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4)
   {
     temp_a0 = ((unsigned) arg0) + (var_t0 * 4);
     sp24 = temp_a0;
-    func_802A501C(temp_a0);
+    allocPoolBlockMemB(temp_a0);
     temp_t6 = *temp_a0;
     var_t2 = temp_t6;
     if (temp_t6 == 0)

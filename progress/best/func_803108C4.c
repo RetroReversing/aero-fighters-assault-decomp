@@ -16,21 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix(void *, void *); /* matched callee */
+void mtxCopy(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 func_802AECD8(void *); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
-void func_802AFEF0(u8 *, s32, f32, f32, f32); /* matched callee */
+void setVehicleMoveTarget(u8 *, s32, f32, f32, f32); /* matched callee */
 s32 classifyAbsDistanceBand(s32, f32); /* matched callee */
 void animQueueBegin(s32); /* matched callee */
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void animQueueEnd(s32); /* matched callee */
 void func_803096C0(f32); /* matched callee */
-void func_80318100(void *, s32); /* matched callee */
-s32 func_80318350(void *); /* matched callee */
-void func_80318490(void *, s32); /* matched callee */
+void getTargetElevation(void *, s32); /* matched callee */
+s32 getVehicleObj(void *); /* matched callee */
+void getApproxActorDistance(void *, s32); /* matched callee */
 s32 func_80318C8C(void *); /* matched callee */
-void func_80319220(s32, s32); /* matched callee */
+void computeHeadingDeltaToTarget(s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 func_80214E7C(f32,  f32,  s32,  M2C_UNK,  s32 *); /* extern */
 f32 randomUnitFloat();                                /* extern */
@@ -93,13 +93,13 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
     if ((M2C_FIELD(arg0, f32 *, 0x1C) >= 15.0f) && (D_8032ABF4 == 0)) {
         if (func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
             sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            func_80318100(sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            getTargetElevation(sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
             classifyOffsetBand(M2C_FIELD(arg0, u8 **, 0x14), unset_f0, &sp164, &sp160);
             sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            func_80319220((s32) sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            computeHeadingDeltaToTarget((s32) sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_s1 = func_802B01E0(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            func_80318490(sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            getApproxActorDistance(sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_s0 = classifyAbsDistanceBand((s32) M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             animQueueBegin((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             temp_fs0 = D_80346B10;
@@ -140,7 +140,7 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
     if (D_8032ABFC == 0) {
         math_mtx4Identity(&sp114);
         if (func_802AECD8(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
-            temp_v0 = func_80318350(func_802AECD8(M2C_FIELD(arg0, u8 **, 0x14)));
+            temp_v0 = getVehicleObj(func_802AECD8(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0xD8);
             M2C_FIELD(temp_v1, M2C_UNK (**)(void *, f32 *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0, &sp114);
             temp_v0_2 = func_80214E7C(sp144,  sp148,  sp14C,  0x43C80000,  &spF8);
@@ -204,10 +204,10 @@ loop_24:
     if (M2C_FIELD(arg0, u8 *, 0xB98) != 0) {
         temp_a2_3 = M2C_FIELD(arg0, M2C_UNK **, 0x8BC);
         M2C_FIELD(temp_a2_3, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_a2_3, s16 *, 0x60) + arg0 + 0x71C, &sp68, temp_a2_3);
-        copy_matrix(&spA8, &sp68);
+        mtxCopy(&spA8, &sp68);
         mtxRotateAxis(&spA8, M2C_FIELD(arg0, f32 *, 0x4A2C), 0x7A);
         mtxTranslateBy(&spA8, 0.0f, 500.0f, 200.0f);
-        func_802AFEF0(M2C_FIELD(arg0, u8 **, 0x14), (s32) (arg0 + 0x71C), spD8, spD8, spE0);
+        setVehicleMoveTarget(M2C_FIELD(arg0, u8 **, 0x14), (s32) (arg0 + 0x71C), spD8, spD8, spE0);
         M2C_FIELD(arg0, f32 *, 0x4A2C) = (f32) (M2C_FIELD(arg0, f32 *, 0x4A2C) + D_80346B20);
         if ((D_80346B24 <= M2C_FIELD(arg0, f32 *, 0x4A2C)) && (D_8032AC38 == 0)) {
             D_8032AC38 = 1;

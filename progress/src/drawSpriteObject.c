@@ -6,10 +6,10 @@ typedef struct Gfx {
 void func_8023CD40(void *, s32, s32);
 s32 spDraw(void *);
 void spScale(void *, f32, f32);
-extern void *gChanState;
-extern u16 gActiveBufferIdx;
+extern void *chanState;
+extern u16 gActiveDrawBuf;
 extern Gfx *gDisplayListPtr;
-extern s32 gDisplayStateFlags;
+extern s32 gGfxStateFlags;
 extern s32 gDisplayStateFlagsShadow;
 
 /* Draws one sprite object: scales it from its reference object's size, copies its colour and position bytes into the sprite state, and appends its display-list word; then resets the display state flags. */ void drawSpriteObject(u8 *sprite) {
@@ -21,11 +21,11 @@ extern s32 gDisplayStateFlagsShadow;
     s32 dlWord;
     Gfx *gfx;
 
-    *(s32 *)(sprite + 0x50) = *(s32 *)((sprite + 0x5C) + (gActiveBufferIdx * 4));
+    *(s32 *)(sprite + 0x50) = *(s32 *)((sprite + 0x5C) + (gActiveDrawBuf * 4));
     *(s32 *)(sprite + 0x54) = *(s32 *)(sprite + 0x50);
     refIndex = *(u16 *)(sprite + 0xC);
     if (refIndex != 0xFFFF) {
-        refObj = ((void **)(*(s32 *)((s8 *)gChanState + 0x2C)))[refIndex];
+        refObj = ((void **)(*(s32 *)((s8 *)chanState + 0x2C)))[refIndex];
         scaleX = (f32)*(s16 *)(sprite + 4) / (f32)*(u16 *)((u8 *)refObj + 0xA);
         scaleY = (f32)*(s16 *)(sprite + 6) / (f32)*(u16 *)((u8 *)refObj + 0xC);
         spriteState = sprite + 0x18;
@@ -45,6 +45,6 @@ extern s32 gDisplayStateFlagsShadow;
         gfx->w1 = dlWord;
         gfx->w0 = 0x06000000;
     }
-    gDisplayStateFlags = (gDisplayStateFlags & ~0xFFF) | 0xFFE;
+    gGfxStateFlags = (gGfxStateFlags & ~0xFFF) | 0xFFE;
     gDisplayStateFlagsShadow = 0xFFE;
 }
