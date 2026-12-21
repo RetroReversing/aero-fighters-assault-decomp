@@ -5,9 +5,9 @@ void func_802E809C(void *);
 void func_802E8138(void *);
 void func_802E81D4(void *);
 void func_802E8270(void *);
-void func_80302900(void *);
-void func_80302908(void *, s32, f32, f32);
-void func_803029FC(void *);
+void animQueueBegin(void *);
+void queueAnimClip(void *, s32, f32, f32);
+void animQueueEnd(void *);
 s32 getVehicleActive(void *);
 s32 getVehicleState(s32);
 s32 func_8031A2EC(void *);
@@ -67,9 +67,9 @@ chain_0:
                                                 if (chain_once_0) goto chain_0;
                                             }
                                         } else if (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
-                                            func_80302900(gVehicleManager + 0x8F4);
-                                            func_80302908(gVehicleManager + 0x8F4, 0x46, 0.05f, 1.0f);
-                                            func_803029FC(gVehicleManager + 0x8F4);
+                                            animQueueBegin(gVehicleManager + 0x8F4);
+                                            queueAnimClip(gVehicleManager + 0x8F4, 0x46, 0.05f, 1.0f);
+                                            animQueueEnd(gVehicleManager + 0x8F4);
                                         }
                                         D_8032B724 = 1;
                                         return 1;
@@ -77,9 +77,9 @@ chain_0:
                                     return 1;
                                 case 2:
                                     if ((D_8032B728 == 0) && (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0)) {
-                                        func_80302900(gVehicleManager + 0x8F4);
-                                        func_80302908(gVehicleManager + 0x8F4, 0x62, 0.05f, 1.0f);
-                                        func_803029FC(gVehicleManager + 0x8F4);
+                                        animQueueBegin(gVehicleManager + 0x8F4);
+                                        queueAnimClip(gVehicleManager + 0x8F4, 0x62, 0.05f, 1.0f);
+                                        animQueueEnd(gVehicleManager + 0x8F4);
                                         D_8032B728 = 1;
                                         return 1;
                                     }
@@ -88,14 +88,14 @@ chain_0:
                                     if (D_8032B72C == 0) {
                                         if (func_802AB800(gVehicleManager, arg0) != 0) {
                                             if (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
-                                                func_80302900(gVehicleManager + 0x8F4);
-                                                func_80302908(gVehicleManager + 0x8F4, 0x51, 0.05f, 1.0f);
-                                                func_803029FC(gVehicleManager + 0x8F4);
+                                                animQueueBegin(gVehicleManager + 0x8F4);
+                                                queueAnimClip(gVehicleManager + 0x8F4, 0x51, 0.05f, 1.0f);
+                                                animQueueEnd(gVehicleManager + 0x8F4);
                                             }
                                         } else if (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
-                                            func_80302900(gVehicleManager + 0x8F4);
-                                            func_80302908(gVehicleManager + 0x8F4, 0x50, 0.05f, 1.0f);
-                                            func_803029FC(gVehicleManager + 0x8F4);
+                                            animQueueBegin(gVehicleManager + 0x8F4);
+                                            queueAnimClip(gVehicleManager + 0x8F4, 0x50, 0.05f, 1.0f);
+                                            animQueueEnd(gVehicleManager + 0x8F4);
                                         }
                                         D_8032B72C = 1;
                                         return 1;
@@ -103,9 +103,9 @@ chain_0:
                                     return 1;
                                 case 4:
                                     if ((D_8032B730 == 0) && (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0)) {
-                                        func_80302900(gVehicleManager + 0x8F4);
-                                        func_80302908(gVehicleManager + 0x8F4, 0x3D, 0.05f, 1.0f);
-                                        func_803029FC(gVehicleManager + 0x8F4);
+                                        animQueueBegin(gVehicleManager + 0x8F4);
+                                        queueAnimClip(gVehicleManager + 0x8F4, 0x3D, 0.05f, 1.0f);
+                                        animQueueEnd(gVehicleManager + 0x8F4);
                                         D_8032B730 = 1;
                                     }
                                     return 1;

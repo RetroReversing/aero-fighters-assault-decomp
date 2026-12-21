@@ -1,4 +1,4 @@
-s32 func_8022FF90(u8 *s);
+s32 strLen(u8 *s);
 
 s32 func_8022FFC8(u8 *arg0, u8 *arg1) {
     s32 len0;
@@ -7,8 +7,8 @@ s32 func_8022FFC8(u8 *arg0, u8 *arg1) {
     u8 *p;
     u8 *q;
 
-    len0 = func_8022FF90(arg0);
-    len1 = func_8022FF90(arg1);
+    len0 = strLen(arg0);
+    len1 = strLen(arg1);
     if (len0 < len1) {
         return -1;
     }

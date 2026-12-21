@@ -1,4 +1,4 @@
-void func_80315544(void);
+void updateBossPatternStep(void);
 void func_80314FC4(void);
 void advanceBossPhase(void);
 void func_80315224(void);
@@ -7,7 +7,7 @@ void func_80314F38(u8 *arg0, s32 arg1, f32 arg2) {
     *(f32 *)(arg0 + 0xDBC) = *(f32 *)(arg0 + 0xDBC) + arg2;
     switch (arg0[0xDB8]) {
     case 1:
-        func_80315544();
+        updateBossPatternStep();
         return;
     case 2:
         func_80314FC4();

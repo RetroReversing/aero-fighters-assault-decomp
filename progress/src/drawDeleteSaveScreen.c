@@ -2,7 +2,7 @@ void setTextFontIndex(s32);
 void update_rgba(u8, u8, u8, u8);
 s32 func_8021E83C(char *);
 void drawTextAt(s32, s32, char *);
-s32 func_8022FF90(char *);
+s32 strLen(char *);
 void func_802CB730(void *, char *, s32, s32, s32, s32);
 void func_802CB860(void *, s32);
 void func_802CB914(void *, char *);
@@ -31,7 +31,7 @@ extern char D_80327264[];
     textX = 0x7B; y -= 0x36;
     for (col = 0; col < 2; col++) {
         if (row != 0) continue;
-        if (func_8022FF90(D_80327250[row][col]) != 0) {
+        if (strLen(D_80327250[row][col]) != 0) {
             func_802CB730(menu, D_80327250[row][col], textX, y, row, col);
         }
         textX += func_8021E83C(D_80327250[row][col]) + 5;

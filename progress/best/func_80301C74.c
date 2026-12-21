@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80301C20(s32, u8); /* matched callee */
-f32 func_80302D48(s32, s32); /* matched callee */
+f32 getParamTableValue(s32, s32); /* matched callee */
 s32 func_80201388();                                /* extern */
 f64 getTimerSeconds(M2C_UNK);                         /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
@@ -68,7 +68,7 @@ block_5:
     (((Rec_func_80301C74_temp_v1 *) temp_v1)->m0) = (f32) getTimerSeconds(0);
     (((Rec_func_80301C74_temp_v1 *) temp_v1)->m1C) = (s16) arg2;
     (((Rec_func_80301C74_temp_v1 *) temp_v1)->m18) = (*__repair_home3);
-    (((Rec_func_80301C74_temp_v1 *) temp_v1)->m8) = func_80302D48((s32) arg0, arg2);
+    (((Rec_func_80301C74_temp_v1 *) temp_v1)->m8) = getParamTableValue((s32) arg0, arg2);
     (((Rec_func_80301C74_temp_v1 *) temp_v1)->m14) = arg4;
     (((Rec_func_80301C74_arg1 *) arg1)->m4) = var_s0;
     (((Rec_func_80301C74_arg1 *) arg1)->m0) = (f32) (((Rec_func_80301C74_temp_v1 *) temp_v1)->m0);

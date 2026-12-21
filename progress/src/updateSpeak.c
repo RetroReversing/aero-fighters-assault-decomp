@@ -2,9 +2,9 @@ extern s32 gSlotBase;
 extern s32 D_80328BA4;
 extern s32 D_80328BD8;
 extern f32 D_80344580;
-void func_80302900(s32);
-void func_80302908(void *, s32, f32, f32);
-void func_803029FC(s32);
+void animQueueBegin(s32);
+void queueAnimClip(void *, s32, f32, f32);
+void animQueueEnd(s32);
 f64 getTimerSeconds(s32);
 void debugPrintf();
 
@@ -27,13 +27,13 @@ void debugPrintf();
     }
     debugPrintf(&D_80328BD8);
     speakObj = slotBase + 0x8F4;
-    func_80302900(speakObj);
+    animQueueBegin(speakObj);
     for (i = 0; i < 12; i++) {
         entry = ((s16 *)(*(s8 **)(speak + 0x48)))[i];
         if (entry < 0) {
             break;
         }
-        func_80302908((void *)speakObj, (s32)entry, 0.05f, 1.0f);
+        queueAnimClip((void *)speakObj, (s32)entry, 0.05f, 1.0f);
     }
-    func_803029FC(speakObj);
+    animQueueEnd(speakObj);
 }

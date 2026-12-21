@@ -57,7 +57,7 @@ s32 startSoundEmitter();
 s32 func_80302394();
 s32 updateEmitterMtx();
 s32 func_803026EC();
-s32 func_80302908(u8 *, s32, f32, s32);     /* extern */
+s32 queueAnimClip(u8 *, s32, f32, s32);     /* extern */
 s32 playMusicTrack();
 s32 func_80305E10();
 s32 func_80309D2C();
@@ -527,10 +527,10 @@ s32 __repair_phase_temp_s0;
                 } while (temp_s0 != 0xC);
                 if (var_s1 == 2)
                 {
-                    func_80302908(gVehicleManager + 0x8F4, 0x3B, 0.5f, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, 0x3B, 0.5f, 0x3F800000);
                     temp_fs0 = D_80343F18;
-                    func_80302908(gVehicleManager + 0x8F4, 0x90, temp_fs0, 0x3F800000);
-                    func_80302908(gVehicleManager + 0x8F4, 0x91, temp_fs0, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, 0x90, temp_fs0, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, 0x91, temp_fs0, 0x3F800000);
                 }
             }
         }
@@ -538,7 +538,7 @@ s32 __repair_phase_temp_s0;
         {
             if ((((Rec_func_802E557C_arg0 *) arg0)->m1D) != 0)
             {
-                func_80302908(gVehicleManager + 0x8F4, 0x27, D_80343F20, 0x3F800000);
+                queueAnimClip(gVehicleManager + 0x8F4, 0x27, D_80343F20, 0x3F800000);
             }
             (((Rec_func_802E557C_arg0 *) arg0)->m95A) = 1U;
         }
@@ -562,43 +562,43 @@ s32 __repair_phase_temp_s0;
                     func_802E7E68(arg0);
                 }
                 temp_fs0 = D_80343F24;
-                func_80302908(gVehicleManager + 0x8F4, 0x3B, temp_fs0, 0x3F800000);
+                queueAnimClip(gVehicleManager + 0x8F4, 0x3B, temp_fs0, 0x3F800000);
                 temp_a1 = (((Rec_func_802E557C_arg0 *) arg0)->m944);
                 if (((((Rec_func_802E557C_arg0 *) arg0)->m944)) != 0xFF)
                 {
-                    func_80302908(gVehicleManager + 0x8F4, temp_a1, temp_fs0, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, temp_a1, temp_fs0, 0x3F800000);
                 }
                 temp_a1 = (((Rec_func_802E557C_arg0 *) arg0)->m948);
                 if (((((Rec_func_802E557C_arg0 *) arg0)->m948)) != 0xFF)
                 {
-                    func_80302908(gVehicleManager + 0x8F4, temp_a1, temp_fs0, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, temp_a1, temp_fs0, 0x3F800000);
                 }
-                func_80302908(gVehicleManager + 0x8F4, 0x94, temp_fs0, 0x3F800000);
+                queueAnimClip(gVehicleManager + 0x8F4, 0x94, temp_fs0, 0x3F800000);
                 if ((temp_s0 != 0xFF) && (temp_s0 != 0x3B))
                 {
-                    func_80302908(gVehicleManager + 0x8F4, temp_s0, temp_fs0, 0x3F800000);
-                    func_80302908(gVehicleManager + 0x8F4, 0x96, temp_fs0, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, temp_s0, temp_fs0, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, 0x96, temp_fs0, 0x3F800000);
                 }
                 if (D_80343F28 < func_80318490(getObjectSlot(gVehicleManager, 1), arg0))
                 {
                     temp_v0_4 = classifyAbsDistanceBand((s32) gVehicleManager, func_80318490(getObjectSlot(gVehicleManager, 1), arg0));
                     if (temp_v0_4 != 0xFF)
                     {
-                        func_80302908(gVehicleManager + 0x8F4, 0x97, temp_fs0, 0x3F800000);
-                        func_80302908(gVehicleManager + 0x8F4, temp_v0_4, temp_fs0, 0x3F800000);
+                        queueAnimClip(gVehicleManager + 0x8F4, 0x97, temp_fs0, 0x3F800000);
+                        queueAnimClip(gVehicleManager + 0x8F4, temp_v0_4, temp_fs0, 0x3F800000);
                     }
                 }
                 classifyOffsetBand(gVehicleManager, func_80318100(getObjectSlot(gVehicleManager, 1), arg0), &sp2CC, &sp2C8);
                 if (sp2CC != 0x3B)
                 {
-                    func_80302908(gVehicleManager + 0x8F4, 0x98, temp_fs0, 0x3F800000);
-                    func_80302908(gVehicleManager + 0x8F4, sp2CC, temp_fs0, 0x3F800000);
-                    func_80302908(gVehicleManager + 0x8F4, 0x95, temp_fs0, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, 0x98, temp_fs0, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, sp2CC, temp_fs0, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, 0x95, temp_fs0, 0x3F800000);
                 }
                 if (sp2C8 != 0x3B)
                 {
-                    func_80302908(gVehicleManager + 0x8F4, sp2C8, temp_fs0, 0x3F800000);
-                    func_80302908(gVehicleManager + 0x8F4, 0x3B, temp_fs0, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, sp2C8, temp_fs0, 0x3F800000);
+                    queueAnimClip(gVehicleManager + 0x8F4, 0x3B, temp_fs0, 0x3F800000);
                 }
                 if (getVehicleState(arg0) == 2)
                 {

@@ -1,6 +1,6 @@
 s32 func_8028FAFC(void *); /* extern */
 void func_8028E0E0(void *, s32); /* extern */
-void func_8028DA14(void *, s32); /* extern */
+void setEnemyActive(void *, s32); /* extern */
 s32 func_8021B240(s32, s32, s32, s32); /* extern */
 void func_8028E18C(void *); /* extern */
 void func_80290790(void *); /* extern */
@@ -56,7 +56,7 @@ int *__repair_home1 = &arg1;
                 func_8028E0E0((u8 *)arg0->unk0 + 0x78, 0);
                 arg0->unkC = 0.0f;
                 arg0->unk8 = 3;
-                func_8028DA14(arg0, 1);
+                setEnemyActive(arg0, 1);
                 if (arg0->unk22C != -1) {
                     func_8021B240(arg0->unk22C, 2, 0, 0);
                 }
@@ -98,7 +98,7 @@ int *__repair_home1 = &arg1;
         }
         break;
     case 4:
-        func_8028DA14(arg0, 1);
+        setEnemyActive(arg0, 1);
         {
             s32 *v1 = arg0->unk4;
             s32 *v0 = (s32 *)v1[0x1B];

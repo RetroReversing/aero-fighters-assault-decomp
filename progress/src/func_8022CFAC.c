@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022C480();                            /* extern */
+M2C_UNK uvScDoneGfx();                            /* extern */
 M2C_UNK rspLogEvent(M2C_UNK, M2C_UNK);            /* extern */
 extern u8 gRspTaskStateChar;
 extern s8 gRspTaskPendingFlag;
@@ -24,6 +24,6 @@ void func_8022CFAC(void) {
     gRspTaskAckFlag = 0;
     rspLogEvent(1, 0x30);
     if ((gRspTaskStateChar != 0x67) && (gRspTaskYieldFlag == 0)) {
-        func_8022C480();
+        uvScDoneGfx();
     }
 }

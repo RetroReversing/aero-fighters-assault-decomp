@@ -4,7 +4,7 @@ void func_802F61B0(void *, s32);
 void update_rgba(u8, u8, u8, u8);
 void drawTextAt(s32, s32, s32 *);
 void flushSpriteDrawRequests();
-s32 func_8022FF90(s32 *);
+s32 strLen(s32 *);
 void func_8023072C();
 void func_802344F4(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawMissionResultPanel(void *);
@@ -520,7 +520,7 @@ void func_802EE150(void *arg0)
     {
       func_8023072C(&sp40, &D_80328564, temp_a3);
     }
-    __repair_phase_sp4C = 0xA - (func_8022FF90(&sp40) % 10);
+    __repair_phase_sp4C = 0xA - (strLen(&sp40) % 10);
     update_rgba(0U, 0U, 0U, 0xFFU);
     drawTextAt((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);
     ((Rec_func_802EE150_arg0 *) arg0)->mC0 = 0;
@@ -528,7 +528,7 @@ void func_802EE150(void *arg0)
   else
   {
     func_8023072C(&sp40, &D_80328568);
-    __repair_phase_sp4C = 0xA - (func_8022FF90(&sp40) % 10);
+    __repair_phase_sp4C = 0xA - (strLen(&sp40) % 10);
     update_rgba(0U, 0U, 0U, 0xFFU);
     drawTextAt((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);
   }

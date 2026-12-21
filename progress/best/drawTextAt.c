@@ -1,5 +1,5 @@
-s32 func_8022FF40();
-s32 func_8022FF90();
+s32 strFindChar();
+s32 strLen();
 s32 debugPrintf();
 extern void *gChanState;
 extern u8 gRgbaRed;
@@ -44,7 +44,7 @@ void drawTextAt(s32 arg0, s32 arg1, u8 *arg2)
   *((u8 *) (((char *) temp_v0) + 0x13)) = (u8) gRgbaAlpha;
   *((f32 *) (((char *) temp_v0) + 0xC)) = (f32) gTextScaleY;
   *((f32 *) (((char *) temp_v0) + 8)) = (f32) gTextScaleX;
-  temp_v0_2 = func_8022FF90(arg2);
+  temp_v0_2 = strLen(arg2);
   do
   {
     var_s7 = temp_v0_2;
@@ -62,7 +62,7 @@ void drawTextAt(s32 arg0, s32 arg1, u8 *arg2)
     var_s0 = 0;
     do
     {
-      temp_v0_3 = func_8022FF40(*((s32 *) (((char *) temp_s3) + 0)), *((u8 *) var_s2));
+      temp_v0_3 = strFindChar(*((s32 *) (((char *) temp_s3) + 0)), *((u8 *) var_s2));
       var_s1 += 1;
       if (temp_v0_3 != 0)
       {

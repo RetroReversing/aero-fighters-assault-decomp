@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK resetMainMenu(void *);                      /* extern */
-M2C_UNK func_802FAAA8(s32);                         /* extern */
+M2C_UNK freeObjResources(s32);                         /* extern */
 s32 func_802FB1C0(s32);                             /* extern */
 M2C_UNK func_802FC294(s32);                         /* extern */
 s32 func_802FC90C(s32);                             /* extern */
@@ -28,7 +28,7 @@ u8 func_802CD2D8(void *arg0) {
     temp_v0 = M2C_FIELD(arg0, u8 *, 0x18);
     switch (temp_v0) {                              /* irregular */
     case 8:
-        func_802FAAA8(M2C_FIELD(arg0, s32 *, 0xC));
+        freeObjResources(M2C_FIELD(arg0, s32 *, 0xC));
         if (func_802FB1C0(M2C_FIELD(arg0, s32 *, 0xC)) != 0) {
             M2C_FIELD(arg0, u8 *, 0x18) = 0U;
             sp27 = 0;

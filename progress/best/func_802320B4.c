@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 func_8020802C(void *, f32, f32, f32, f32);      /* extern */
 s32 func_802080BC(void *, void *, f32, f32, f32, f32); /* extern */
-s32 func_80208128();
+s32 computeVertexBounds();
 s32 func_80218C74();
 f32 func_8022AA40(f32, f32);                        /* extern */
 s32 debugPrintf();
@@ -108,7 +108,7 @@ void func_802320B4(u8 *arg0, u8 arg1) {
     temp_v0 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 4) + ((arg1 & 0xFF) * 4));
     if (temp_v0 != NULL) {
         spC8 = temp_v0;
-        func_80208128(arg0, arg0 + 0x2AC);
+        computeVertexBounds(arg0, arg0 + 0x2AC);
         var_v1 = arg0;
         var_s3 = &sp110;
         temp_ft0 = M2C_FIELD(spC8, f32 *, 0x1C);

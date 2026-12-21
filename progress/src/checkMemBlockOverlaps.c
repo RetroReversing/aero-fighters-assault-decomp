@@ -9,29 +9,29 @@ typedef struct {
     u32 b;
 } Range;
 
-void checkMemBlockOverlaps(void) {
-    u32 i;
-    u32 j;
+/* Debug check: reports the first pair of memory blocks whose address ranges overlap. */ void checkMemBlockOverlaps(void) {
+    u32 blockA;
+    u32 blockB;
     s32 n;
 
-    i = 0;
+    blockA = 0;
     if (gMemBlockCount > 0) {
         do {
-            j = 0;
+            blockB = 0;
             if (gMemBlockCount > 0) {
                 for (;;) {
-                    if (i != j && ((Range *) gMemBlockRanges)[j].a < ((Range *) gMemBlockRanges)[i].b && ((Range *) gMemBlockRanges)[i].a < ((Range *) gMemBlockRanges)[j].b) {
-                        debugPrintf(sMemBlockOverlapMsg, i, j);
-                        debugPrintf(sMemBlockOverlapDetailMsg, ((Range *) gMemBlockRanges)[i].a, ((Range *) gMemBlockRanges)[i].b, ((Range *) gMemBlockRanges)[j].a, ((Range *) gMemBlockRanges)[j].b);
+                    if (blockA != blockB && ((Range *) gMemBlockRanges)[blockB].a < ((Range *) gMemBlockRanges)[blockA].b && ((Range *) gMemBlockRanges)[blockA].a < ((Range *) gMemBlockRanges)[blockB].b) {
+                        debugPrintf(sMemBlockOverlapMsg, blockA, blockB);
+                        debugPrintf(sMemBlockOverlapDetailMsg, ((Range *) gMemBlockRanges)[blockA].a, ((Range *) gMemBlockRanges)[blockA].b, ((Range *) gMemBlockRanges)[blockB].a, ((Range *) gMemBlockRanges)[blockB].b);
                         break;
                     }
-                    j++;
-                    if ((s32) j >= gMemBlockCount) {
+                    blockB++;
+                    if ((s32) blockB >= gMemBlockCount) {
                         break;
                     }
                 }
             }
-            i++;
-        } while ((s32) i < gMemBlockCount);
+            blockA++;
+        } while ((s32) blockA < gMemBlockCount);
     }
 }

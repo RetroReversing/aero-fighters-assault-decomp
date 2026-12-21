@@ -29,7 +29,7 @@ M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
-s32 func_8022FF90(s32);                             /* extern */
+s32 strLen(s32);                             /* extern */
 M2C_UNK func_8023072C(s32, M2C_UNK *, u8);          /* extern */
 M2C_UNK debugPrintf();               /* extern */
 M2C_UNK func_802CB730(s32, s32, s32, s32, u32, s32); /* extern */
@@ -138,7 +138,7 @@ loop_11:
         case 2:
         case 5:
             temp_s1 = (void *)(((__repair_entry_var_s3 << 5) + (var_s2 * 4))); temp_s1 = (void *)((char *)temp_s1 + (s32)((&D_8032740C)));
-            if (func_8022FF90(*temp_s1) != 0)
+            if (strLen(*temp_s1) != 0)
             {
                 if ((__repair_entry_var_s3 == 5) && (var_s2 == 1) && (M2C_FIELD(arg0, u8 *, 0x7C) == 0))
                 {
@@ -201,7 +201,7 @@ block_22:
             break;
         default:
             temp_s1_2 = &D_8032740C + (__repair_entry_var_s3 << 5) + (var_s2 * 4);
-            if (func_8022FF90(*temp_s1_2) != 0)
+            if (strLen(*temp_s1_2) != 0)
             {
                 func_802CB730(arg0, *temp_s1_2, (var_s2 * 0x38) + 0x77, var_s6, __repair_entry_var_s3, var_s2);
             }

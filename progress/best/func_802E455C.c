@@ -25,7 +25,7 @@ u8 func_802D26F0(void *); /* matched callee */
 void func_802D26F8(void *, unsigned short); /* matched callee */
 void func_802D273C(void *, f32, f32, f32); /* matched callee */
 void func_802D2910(void *, f32); /* matched callee */
-void func_80302908(void *, s32, f32, f32); /* matched callee */
+void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void func_80319220(s32, s32); /* matched callee */
 s32 getObjectSlot(void *, M2C_UNK);                 /* extern */
 s32 classifyAbsDistanceBand(void *, f32);                     /* extern */
@@ -168,17 +168,17 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
                     sp58 = classifyAbsDistanceBand(gVehicleManager, func_80318490(temp_t7, func_802AEE00(gVehicleManager)));
                     temp_t7 = getObjectSlot(gVehicleManager, 1);
                     classifyOffsetBand(gVehicleManager, func_80318100(temp_t7, func_802AEE00(gVehicleManager)), &sp54, &sp50);
-                    func_80302908(gVehicleManager + 0x8F4, 0x88, 0.05f, 1.0f);
-                    func_80302908(gVehicleManager + 0x8F4, sp5C, 0.05f, 1.0f);
-                    func_80302908(gVehicleManager + 0x8F4, 0x96, 0.05f, 1.0f);
+                    queueAnimClip(gVehicleManager + 0x8F4, 0x88, 0.05f, 1.0f);
+                    queueAnimClip(gVehicleManager + 0x8F4, sp5C, 0.05f, 1.0f);
+                    queueAnimClip(gVehicleManager + 0x8F4, 0x96, 0.05f, 1.0f);
                     if (sp58 != 0xFF) {
-                        func_80302908(gVehicleManager + 0x8F4, 0x97, 0.05f, 1.0f);
-                        func_80302908(gVehicleManager + 0x8F4, sp58, 0.05f, 1.0f);
+                        queueAnimClip(gVehicleManager + 0x8F4, 0x97, 0.05f, 1.0f);
+                        queueAnimClip(gVehicleManager + 0x8F4, sp58, 0.05f, 1.0f);
                     }
                     if ((sp54 != 0x3B) || (sp50 != 0x3B)) {
-                        func_80302908(gVehicleManager + 0x8F4, 0x98, 0.05f, 1.0f);
-                        func_80302908(gVehicleManager + 0x8F4, sp54, 0.05f, 1.0f);
-                        func_80302908(gVehicleManager + 0x8F4, sp50, 0.05f, 1.0f);
+                        queueAnimClip(gVehicleManager + 0x8F4, 0x98, 0.05f, 1.0f);
+                        queueAnimClip(gVehicleManager + 0x8F4, sp54, 0.05f, 1.0f);
+                        queueAnimClip(gVehicleManager + 0x8F4, sp50, 0.05f, 1.0f);
                     }
                 }
                 D_80327BB4 = 0;
@@ -218,8 +218,8 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
             M2C_FIELD(arg0, f32 *, 0x5CC) = 800.0f;
         }
         if ((M2C_FIELD(arg0, u8 *, 0x1D) != 0) && (D_80327BB4 != 1)) {
-            func_80302908(gVehicleManager + 0x8F4, 0x8D, 0.05f, 1.0f);
-            func_80302908(gVehicleManager + 0x8F4, 0x8E, 0.05f, 1.0f);
+            queueAnimClip(gVehicleManager + 0x8F4, 0x8D, 0.05f, 1.0f);
+            queueAnimClip(gVehicleManager + 0x8F4, 0x8E, 0.05f, 1.0f);
             D_80327BB4 = 1;
         }
     }

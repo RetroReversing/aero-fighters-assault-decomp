@@ -24,9 +24,9 @@ void playMenuClickSound(s32); /* matched callee */
 void func_802D0140(s32, s32); /* matched callee */
 void func_802FA4D0(void *, u8); /* matched callee */
 s32 func_802FB134(void *, s32); /* matched callee */
-void func_80302900(s32); /* matched callee */
-void func_80302908(void *, s32, f32, f32); /* matched callee */
-void func_803029FC(s32); /* matched callee */
+void animQueueBegin(s32); /* matched callee */
+void queueAnimClip(void *, s32, f32, f32); /* matched callee */
+void animQueueEnd(s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvDobjSetModel(s32, s16);                    /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
@@ -89,42 +89,42 @@ s32 func_802FB1C8(void *arg0) {
             case 3:
                 var_v0 = (M2C_FIELD(arg0, s8 *, 0xD) == 0) ? 0x6D : 0x72;
                 M2C_FIELD(arg0, s16 *, 0x54) = var_v0;
-                func_80302900(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
-                func_80302908(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x46, 0.05f, 1.0f);
-                func_803029FC(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                animQueueBegin(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                queueAnimClip(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x46, 0.05f, 1.0f);
+                animQueueEnd(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
                 break;
             case 1:
                 var_v0_2 = (M2C_FIELD(arg0, s8 *, 0xD) == 0) ? 0x74 : 0x6E;
                 M2C_FIELD(arg0, s16 *, 0x54) = var_v0_2;
-                func_80302900(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
-                func_80302908(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x50, 0.05f, 1.0f);
-                func_803029FC(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                animQueueBegin(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                queueAnimClip(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x50, 0.05f, 1.0f);
+                animQueueEnd(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
                 break;
             case 2:
                 var_v0_3 = (M2C_FIELD(arg0, s8 *, 0xD) == 0) ? 0x71 : 0x6F;
                 M2C_FIELD(arg0, s16 *, 0x54) = var_v0_3;
-                func_80302900(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
-                func_80302908(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x62, 0.05f, 1.0f);
-                func_803029FC(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                animQueueBegin(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                queueAnimClip(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x62, 0.05f, 1.0f);
+                animQueueEnd(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
                 break;
             case 4:
                 var_v0_4 = (M2C_FIELD(arg0, s8 *, 0xD) == 0) ? 0x70 : 0x73;
                 M2C_FIELD(arg0, s16 *, 0x54) = var_v0_4;
-                func_80302900(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
-                func_80302908(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x3C, 0.05f, 1.0f);
-                func_803029FC(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                animQueueBegin(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                queueAnimClip(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x3C, 0.05f, 1.0f);
+                animQueueEnd(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
                 break;
             case 10:
                 M2C_FIELD(arg0, s16 *, 0x54) = 0x7C;
-                func_80302900(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
-                func_80302908(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x5A, 0.05f, 1.0f);
-                func_803029FC(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                animQueueBegin(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                queueAnimClip(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x5A, 0.05f, 1.0f);
+                animQueueEnd(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
                 break;
             case 11:
                 M2C_FIELD(arg0, s16 *, 0x54) = 0x75;
-                func_80302900(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
-                func_80302908(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x6F, 0.05f, 1.0f);
-                func_803029FC(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                animQueueBegin(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
+                queueAnimClip(M2C_FIELD(arg0, s32 *, 0) + 0x8F4, 0x6F, 0.05f, 1.0f);
+                animQueueEnd(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
                 break;
             }
             gCraftSideFlag = M2C_FIELD(arg0, s8 *, 0xD);

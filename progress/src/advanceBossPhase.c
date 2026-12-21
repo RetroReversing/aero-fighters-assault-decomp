@@ -8,9 +8,9 @@ extern u8 *gVehicleManager;
 void debugPrintf(void *a0);
 void func_802D6DC4(void *a0, s32 a1, f32 a2, void *a3);
 void func_802D6EA0(void *a0);
-void func_80302900(void *a0);
-void func_80302908(void *a0, s32 a1, f32 a2, f32 a3);
-void func_803029FC(void *a0);
+void animQueueBegin(void *a0);
+void queueAnimClip(void *a0, s32 a1, f32 a2, f32 a3);
+void animQueueEnd(void *a0);
 
 /* When the phase timer has run out, advances the boss to its next phase, plays that phase's attack pattern, and resets the timers using the phase's duration. */ void advanceBossPhase(u8 *boss) {
     u8 phase;
@@ -22,10 +22,10 @@ void func_803029FC(void *a0);
             debugPrintf(sStrPandoraSwitching);
             if (boss[0xDF1] == 0) {
                 boss[0xDF1] = 1;
-                func_80302900(gVehicleManager + 0x8F4);
-                func_80302908(gVehicleManager + 0x8F4, 0x85, 0.05f, 1.0f);
-                func_80302908(gVehicleManager + 0x8F4, 0x86, 0.05f, 1.0f);
-                func_803029FC(gVehicleManager + 0x8F4);
+                animQueueBegin(gVehicleManager + 0x8F4);
+                queueAnimClip(gVehicleManager + 0x8F4, 0x85, 0.05f, 1.0f);
+                queueAnimClip(gVehicleManager + 0x8F4, 0x86, 0.05f, 1.0f);
+                animQueueEnd(gVehicleManager + 0x8F4);
             }
             phase = boss[0xDBA];
         }

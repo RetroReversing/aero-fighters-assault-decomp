@@ -2,7 +2,7 @@ s32 setTextFontIndex(s32);
 s32 update_rgba(s32, s32, s32, s32);
 s32 drawTextAt(s32, s32, s32 *);
 s32 flushSpriteDrawRequests();
-s32 func_8022FF90(s32 *);
+s32 strLen(s32 *);
 s32 func_8023072C(s32 *, s32 *, s32);
 extern s32 D_80328790;
 /* Formats a clamped count with the %d format and draws it in font 7 at (x, y), offset by the text length. */ void drawCountLabel(s32 arg0, u8 x, u8 y, s32 count, s32 countCap, s32 divisor, s32 limit)
@@ -28,7 +28,7 @@ extern s32 D_80328790;
     labelValue = count / divisor;
   }
   func_8023072C(&text, &D_80328790, labelValue);
-{u8 shift = 6 - func_8022FF90(&text) % 6; drawTextAt(x + shift * 8, y + 8, &text);}
+{u8 shift = 6 - strLen(&text) % 6; drawTextAt(x + shift * 8, y + 8, &text);}
   flushSpriteDrawRequests();
 }
 

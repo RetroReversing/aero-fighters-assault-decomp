@@ -5,9 +5,9 @@ void *getObjectSlot(s32, s32);
 s32 setSubObjectLink(void *);
 s32 func_802BCEAC(void *, s32);
 f32 fastSin(f32);
-s32 func_80302900(s32);
-s32 func_80302908(s32, s32, s32, s32);
-s32 func_803029FC(s32);
+s32 animQueueBegin(s32);
+s32 queueAnimClip(s32, s32, s32, s32);
+s32 animQueueEnd(s32);
 f32 getTargetAngle(void *);
 s32 setObjectAngle(void *, f32);
 s32 setObjectPosition(void *, f32, f32, f32);
@@ -84,8 +84,8 @@ void func_80312838(void *arg0) {
     setObjectPosition(*(void **)((s8 *)arg0 + 0x3F0), sp48[2], sp48[1], sp48[0]);
     setObjectAngle(*(void **)((s8 *)arg0 + 0x3F0), sp34[0] + 180.0f);
     *(s8 *)((s8 *)*(void **)((s8 *)arg0 + 0x3F0) + 0x968) = 0;
-    func_80302900(*(s32 *)((s8 *)arg0 + 0x14) + 0x8F4);
-    func_80302908(*(s32 *)((s8 *)arg0 + 0x14) + 0x8F4, 0x3B, 0x3D4CCCCD, 0x3F800000);
-    func_80302908(*(s32 *)((s8 *)arg0 + 0x14) + 0x8F4, 0x88, 0x3D4CCCCD, 0x3F800000);
-    func_803029FC(*(s32 *)((s8 *)arg0 + 0x14) + 0x8F4);
+    animQueueBegin(*(s32 *)((s8 *)arg0 + 0x14) + 0x8F4);
+    queueAnimClip(*(s32 *)((s8 *)arg0 + 0x14) + 0x8F4, 0x3B, 0x3D4CCCCD, 0x3F800000);
+    queueAnimClip(*(s32 *)((s8 *)arg0 + 0x14) + 0x8F4, 0x88, 0x3D4CCCCD, 0x3F800000);
+    animQueueEnd(*(s32 *)((s8 *)arg0 + 0x14) + 0x8F4);
 }

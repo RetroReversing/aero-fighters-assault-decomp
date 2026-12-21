@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80212E24(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8022FBDC(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK sobjSetProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_802AAD80(s32);                         /* extern */
 void *getAuxSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK setSubObjectLink(void *);                      /* extern */
@@ -56,12 +56,12 @@ s32 func_802FED98(u8 *arg0_in_in, s32 arg1, M2C_UNK arg2, f32 unused_parameter, 
     func_802AAD80(arg1);
     temp_v0_3 = func_80212E24(0xB, 0xC3480000, 0xC3870000, 0x42C80000);
     M2C_FIELD(arg0, s32 *, 0x9B30) = temp_v0_3;
-    func_8022FBDC(temp_v0_3, 2, 2, 0);
-    func_8022FBDC(M2C_FIELD(arg0, s32 *, 0x9B30), 2, 1, 0);
-    func_8022FBDC(M2C_FIELD(arg0, s32 *, 0x9B30), 2, 4, 0);
-    func_8022FBDC(M2C_FIELD(arg0, s32 *, 0x9B30), 2, 5, 0);
-    func_8022FBDC(M2C_FIELD(arg0, s32 *, 0x9B30), 2, 6, 0);
-    func_8022FBDC(M2C_FIELD(arg0, s32 *, 0x9B30), 3, 3, 0);
+    sobjSetProps(temp_v0_3, 2, 2, 0);
+    sobjSetProps(M2C_FIELD(arg0, s32 *, 0x9B30), 2, 1, 0);
+    sobjSetProps(M2C_FIELD(arg0, s32 *, 0x9B30), 2, 4, 0);
+    sobjSetProps(M2C_FIELD(arg0, s32 *, 0x9B30), 2, 5, 0);
+    sobjSetProps(M2C_FIELD(arg0, s32 *, 0x9B30), 2, 6, 0);
+    sobjSetProps(M2C_FIELD(arg0, s32 *, 0x9B30), 3, 3, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0x9B0C) = (void *) (arg0 + 0x6684);
     M2C_FIELD(arg0, M2C_UNK **, 0x9B10) = (void *) (arg0 + 0x17F4);
     M2C_FIELD(arg0, M2C_UNK **, 0x9B14) = (void *) (arg0 + 0x8740);

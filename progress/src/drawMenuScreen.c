@@ -8,7 +8,7 @@ s32 math_mtx4Ortho(s32 *, f32, f32, f32, f32);
 s32 func_802CA400(void *);
 s32 drawControllerConfigMenu(void *);
 s32 drawDeleteSaveScreen(void *);
-s32 func_802CA8E4(void *);
+s32 drawEraseSaveConfirm(void *);
 s32 func_802CAA44(void *);
 s32 func_802CAC54(void *);
 s32 func_802CADF8(void *);
@@ -43,7 +43,7 @@ s32 math_mtx4Identity(s32 *);
         drawDeleteSaveScreen(menu);
         break;
     case 12:
-        func_802CA8E4(menu);
+        drawEraseSaveConfirm(menu);
         break;
     case 4:
         func_802CAA44(menu);

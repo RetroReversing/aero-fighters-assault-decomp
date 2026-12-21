@@ -1,9 +1,9 @@
 s32 startSoundEmitter(s32, void *, u8, s32, s32);
 void updateEmitterMtx(s32, void *, f32 *);
 void func_803026EC(s32, void *, u8);
-void func_80302900(s32);
-void func_80302908(s32, s32, f32, f32);
-void func_803029FC(s32);
+void animQueueBegin(s32);
+void queueAnimClip(s32, s32, f32, f32);
+void animQueueEnd(s32);
 s32 func_80305E10(s32, s32, s32);
 void math_mtx4Identity(f32 *);
 extern u8 gSpeedWarnLatch;
@@ -17,10 +17,10 @@ void updateVehicleSoundState(void *vehicle, f32 speed, s32 unused)
   if (((!((*((u8 *) (((char *) vehicle) + 0xAC8))) != 0)) != 0) && (894.0f < speed) && ((*((u8 *) (((char *) vehicle) + 0xAC9))) == 0) && (gSpeedWarnLatch == 0))
   {
     gSpeedWarnLatch = 1;
-    func_80302900(gVehicleManager + 0x8F4);
-    func_80302908(gVehicleManager + 0x8F4, 0x85, 0.05f, 1.0f);
-    func_80302908(gVehicleManager + 0x8F4, 0x84, 0.05f, 1.0f);
-    func_803029FC(gVehicleManager + 0x8F4);
+    animQueueBegin(gVehicleManager + 0x8F4);
+    queueAnimClip(gVehicleManager + 0x8F4, 0x85, 0.05f, 1.0f);
+    queueAnimClip(gVehicleManager + 0x8F4, 0x84, 0.05f, 1.0f);
+    animQueueEnd(gVehicleManager + 0x8F4);
   }
   if (((!((*((u8 *) (((char *) vehicle) + 0xAC8))) != 0)) != 0) && (899.0f <= speed) && ((*((u8 *) (((char *) vehicle) + 0xAC9))) == 0))
   {

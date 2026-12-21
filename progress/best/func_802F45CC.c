@@ -24,7 +24,7 @@ void update_rgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
-s32 func_8022FF90(M2C_UNK *);                       /* extern */
+s32 strLen(M2C_UNK *);                       /* extern */
 M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32, s32); /* extern */
 M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK drawMissionResultPanel();                            /* extern */
@@ -233,14 +233,14 @@ void func_802F45CC(void *arg0) {
         if ((temp_a2_24 >= temp_a3) || ((((Rec_func_802F45CC_arg0 *) arg0)->m1CA) == 5)) {
 
             func_8023072C(&sp40, &D_803287DC, temp_a3, temp_a3);
-            __repair_branch_sp4C_0 = 8 - (func_8022FF90(&sp40) % 8);
+            __repair_branch_sp4C_0 = 8 - (strLen(&sp40) % 8);
             update_rgba(0U, 0U, 0U, 0xFFU);
             drawTextAt((__repair_branch_sp4C_0 * 8) + 0xC8, 0x26, &sp40);
             (((Rec_func_802F45CC_arg0 *) arg0)->mC0) = 0;
         } else {
 
             func_8023072C(&sp40, &D_803287E0, temp_a2_24, temp_a3);
-            __repair_branch_sp4C_0 = 8 - (func_8022FF90(&sp40) % 8);
+            __repair_branch_sp4C_0 = 8 - (strLen(&sp40) % 8);
             update_rgba(0U, 0U, 0U, 0xFFU);
             drawTextAt((__repair_branch_sp4C_0 * 8) + 0xC8, 0x26, &sp40);
         }
@@ -369,14 +369,14 @@ s32 __repair_branch_sp4C_2;
 
         (((Rec_func_802F45CC_arg0 *) arg0)->mC0) = 0;
         func_8023072C(&sp40, &D_80328828, temp_a3_9, temp_a3_9);
-        __repair_branch_sp4C_2 = 8 - (func_8022FF90(&sp40) % 8);
+        __repair_branch_sp4C_2 = 8 - (strLen(&sp40) % 8);
         update_rgba(0U, 0U, 0U, 0xFFU);
         drawTextAt((__repair_branch_sp4C_2 * 8) + 0xC8, 0x26, &sp40);
     } else {
 s32 __repair_branch_sp4C_3;
 
         func_8023072C(&sp40, &D_8032882C, temp_a2_43, temp_a3_9);
-        __repair_branch_sp4C_3 = 8 - (func_8022FF90(&sp40) % 8);
+        __repair_branch_sp4C_3 = 8 - (strLen(&sp40) % 8);
         update_rgba(0U, 0U, 0U, 0xFFU);
         drawTextAt((__repair_branch_sp4C_3 * 8) + 0xC8, 0x26, &sp40);
     }

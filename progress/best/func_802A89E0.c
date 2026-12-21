@@ -20,9 +20,9 @@ s32 debugPrintf();
 s32 initStageObject();
 s32 func_8029E4CC();
 s32 func_802F71A0();
-s32 func_80302900();
-s32 func_80302908();
-s32 func_803029FC();
+s32 animQueueBegin();
+s32 queueAnimClip();
+s32 animQueueEnd();
 s32 getVehicleActive();
 extern char D_80325F48[];
 extern char D_80325F7C[];
@@ -87,9 +87,9 @@ s32 func_802A89E0(u8 *arg0_in) {
                     M2C_FIELD(arg0, u8 *, 0x3628) = 5;
                 } else {
                     sp24 = temp_a0_4;
-                    func_80302900(temp_a0_4);
-                    func_80302908(temp_a0_4, 0x91, 0x3D4CCCCD, 0x3F800000);
-                    func_803029FC(temp_a0_4);
+                    animQueueBegin(temp_a0_4);
+                    queueAnimClip(temp_a0_4, 0x91, 0x3D4CCCCD, 0x3F800000);
+                    animQueueEnd(temp_a0_4);
                     M2C_FIELD(arg0, u8 *, 0x3624) = 2;
                     M2C_FIELD(arg0, u8 *, 0x3628) = 5;
                 }

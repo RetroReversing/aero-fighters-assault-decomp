@@ -16,7 +16,7 @@ s32 func_8028E0E0(s32, f32, u8);
 s32 func_8029022C();
 s32 func_80290294();
 s32 func_802903BC();
-s32 func_802903F4(s32, f32, s32);
+s32 setObjTotalDuration(s32, f32, s32);
 s32 func_802909F4();
 s32 func_802F8ABC();
 s32 setMusicFadeMode();
@@ -119,7 +119,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         func_8028E18C(temp_s2 + 0x78, arg1[7]);
         return 1;
     case 20:
-        func_802903F4(temp_s2 + 0x78, (f32)(getTimerSeconds(0) - (f64) *(f32 *)((s8 *)arg0 + 0)), *(s16 *)(arg1 + 4));
+        setObjTotalDuration(temp_s2 + 0x78, (f32)(getTimerSeconds(0) - (f64) *(f32 *)((s8 *)arg0 + 0)), *(s16 *)(arg1 + 4));
         return 1;
     case 22:
         *(f32 *)((s8 *)arg0 + 0x3C) = (f32) *(s16 *)(arg1 + 4);

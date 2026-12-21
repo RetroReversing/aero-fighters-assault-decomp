@@ -4,7 +4,7 @@ s32 spawnTwinEffectPair(void *, f32, f32);
 s32 func_802C1A54(void *, f32, f32);
 s32 func_802C1CE4(void *, f32, f32);
 s32 func_802C1FE8(void *, f32, f32);
-s32 func_802C2048(void *, f32, f32);
+s32 updateActorEmitter(void *, f32, f32);
 s32 func_802C2410(void *, f32, f32);
 s32 func_802C26D0(void *, f32, f32);
 s32 func_802C2AE8(void *, f32, f32);
@@ -58,7 +58,7 @@ u8 actorDispatchMode(void *arg0, f32 arg1, f32 arg2)
         ((__repair_record_arg0*)arg0)->field_F8 = 0;
         break;
       case 0xD:
-        func_802C2048(arg0, arg1, arg2);
+        updateActorEmitter(arg0, arg1, arg2);
         break;
       case 0xE:
         func_802C1FE8(arg0, arg1, arg2);

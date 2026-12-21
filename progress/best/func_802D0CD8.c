@@ -35,7 +35,7 @@ void func_802D4034(void *, s32); /* matched callee */
 void func_802D4050(void *, char); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, f32, M2C_UNK *);     /* extern */
 M2C_UNK spawnBlastIfClear(u8 *, M2C_UNK *);             /* extern */
-s32 func_802AAB50(u8 *, M2C_UNK *);                 /* extern */
+s32 spawnWeaponIfClear(u8 *, M2C_UNK *);                 /* extern */
 s32 getObjectSlot(u8 *, M2C_UNK);                   /* extern */
 s32 lockOnTarget(u8 *, M2C_UNK *, M2C_UNK *, f32, f32, s32, s32); /* extern */
 s32 func_802AF580(u8 *, M2C_UNK *, f32, f32, f32, s32, s32); /* extern */
@@ -53,7 +53,7 @@ M2C_UNK objGetPosition(s32, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_80318C84(s32, void *);                 /* extern */
 s32 func_80319210(s32);                             /* extern */
 M2C_UNK func_8031F780(void *, f32);             /* extern */
-M2C_UNK func_803205B4(s32, f32, f32, f32); /* extern */
+M2C_UNK setObjRadius(s32, f32, f32, f32); /* extern */
 M2C_UNK updateObjSoundEmitter(void *, M2C_UNK);             /* extern */
 M2C_UNK updateActorShadow(void *, s32, M2C_UNK *);      /* extern */
 M2C_UNK math_mtx4Identity();      /* extern */
@@ -322,9 +322,9 @@ block_52:
                     updateActorShadow(arg0, sp330, &sp2F0);
                     math_mtx4Identity(&sp84);
                     scaleMatrix(&sp84, 30.0f, 30.0f, 30.0f);
-                    temp_v0_5 = func_802AAB50(sGameState, &sp84);
+                    temp_v0_5 = spawnWeaponIfClear(sGameState, &sp84);
                     if (temp_v0_5 != 0) {
-                        func_803205B4(temp_v0_5, 30.0f, 30.0f, 30.0f);
+                        setObjRadius(temp_v0_5, 30.0f, 30.0f, 30.0f);
                     }
                 }
             } else if ((getTargetRange(sp38) <= 0.0f) && (func_80309D2C() == 0) && (sGameMode != 7)) {
@@ -341,9 +341,9 @@ block_52:
                         if (sp78 > 24.0f) {
                             spawnBlastIfClear(sGameState, &sp40);
                         } else {
-                            temp_v0_6 = func_802AAB50(sGameState, &sp40);
+                            temp_v0_6 = spawnWeaponIfClear(sGameState, &sp40);
                             if (temp_v0_6 != 0) {
-                                func_803205B4(temp_v0_6, 30.0f, 30.0f, 30.0f);
+                                setObjRadius(temp_v0_6, 30.0f, 30.0f, 30.0f);
                             }
                         }
                     } else {

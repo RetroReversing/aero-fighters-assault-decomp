@@ -2,7 +2,7 @@ typedef struct { s32 w[0xF]; } Blk;
 
 void scaleMatrix(void *, f32, f32, f32);
 s32 mtxFixedToFloat(void *, s32, s32, s32);
-void *func_8022FB4C(void);
+void *sobjFromId(void);
 extern void *gChanState;
 
 struct __table_0_void_p { void * a[1]; };
@@ -18,7 +18,7 @@ char *__repair_addr;
     f32 fv0;
     f32 fv1;
 
-    temp_v0 = func_8022FB4C();
+    temp_v0 = sobjFromId();
     if (temp_v0 != NULL) {
       s32 sp[0x12];
         temp_t4 = arg1 << 6;

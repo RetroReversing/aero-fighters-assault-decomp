@@ -17,7 +17,7 @@ s32 update_rgba();
 s32 func_8021E83C();
 s32 drawTextAt();
 s32 flushSpriteDrawRequests();
-s32 func_8022FF90();
+s32 strLen();
 s32 func_8023413C();
 s32 func_802344F4();
 s32 textCenteredX();
@@ -43,7 +43,7 @@ u32 __repair_phase_temp_a0;
     u32 var_s0;
 
     setTextFontIndex(1);
-    func_8022FF90(D_803240E0);
+    strLen(D_803240E0);
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x5B44);
     var_s2 = textCenteredX(D_803240E0, 0, 0x140);
     if ((temp_s0 >= 0)) {

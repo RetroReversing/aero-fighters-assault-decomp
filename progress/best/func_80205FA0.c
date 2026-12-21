@@ -35,7 +35,7 @@ s32 func_8022E044(void *);                      /* extern */
 s32 func_80231EE0(); /* extern */
 s32 func_80232004(void *, void *, f32);         /* extern */
 s32 func_802320B4(void *, u8);                  /* extern */
-s32 func_8023403C();                            /* extern */
+s32 drawSpritePool();                            /* extern */
 extern void *gChanState;
 extern f32 gFadeBlendAmount;
 extern f32 sFadeBlendThreshold;
@@ -241,7 +241,7 @@ void func_80205FA0(s32 arg0) {
             func_8021D44C(arg0, (*(u16 *)((s8 *)temp_s0 + 2)));
         }
         func_8021BE28(temp_s0, 1);
-        func_8023403C();
+        drawSpritePool();
         func_8021C1F0(temp_s0);
         resetRdpDisplayState();
         temp_v0_17 = (*(s32 (**)())((s8 *)temp_s0 + 0x2D4));

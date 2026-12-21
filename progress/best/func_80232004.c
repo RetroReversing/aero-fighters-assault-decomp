@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_80232EE0();
+s32 drawObjWithMatrix();
 extern char gPendingRecordTable[];
 extern s32 gPendingRecordCount;
 
@@ -30,7 +30,7 @@ void func_80232004(s32 arg0, s32 arg1, f32 arg2) {
             if (arg2 <= M2C_FIELD(var_s0, f32 *, 8)) {
                 var_v0 = (temp_v1 * 0x10) + gPendingRecordTable;
             } else {
-                func_80232EE0(arg0, M2C_FIELD(var_s0, s32 *, 0), M2C_FIELD(var_s0, u16 *, 6), M2C_FIELD(var_s0, u8 *, 4), 0);
+                drawObjWithMatrix(arg0, M2C_FIELD(var_s0, s32 *, 0), M2C_FIELD(var_s0, u16 *, 6), M2C_FIELD(var_s0, u8 *, 4), 0);
                 var_v0 = ((*__base_D_80283930) * 0x10) + gPendingRecordTable;
             }
             var_s0 += 0x10;

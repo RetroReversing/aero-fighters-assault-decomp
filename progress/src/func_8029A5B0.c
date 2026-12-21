@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 f32 func_802AED10(void *); /* matched callee */
 f32 func_802AED5C(void *); /* matched callee */
 s32 func_802D2544(void *); /* matched callee */
-void func_803205B4(void *, f32, f32, f32); /* matched callee */
+void setObjRadius(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_80200B20(s32, M2C_UNK, f32);           /* extern */
 M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -28,7 +28,7 @@ M2C_UNK func_8028B1F8(void *, s32, s32, s32, f32);  /* extern */
 M2C_UNK setVehicleSoundActive(void *, M2C_UNK);             /* extern */
 M2C_UNK syncVehicleEmitters(void *, M2C_UNK *, f32 *);    /* extern */
 M2C_UNK initVehicleEffectSlots(void *);                      /* extern */
-void *func_802AAB50(s32, M2C_UNK *);                /* extern */
+void *spawnWeaponIfClear(s32, M2C_UNK *);                /* extern */
 f32 fastSin(f32);                             /* extern */
 s32 startSoundEmitter(s32, void *, M2C_UNK, s32, s32);  /* extern */
 M2C_UNK setMixerChannelGain(s32, void *, f32);        /* extern */
@@ -270,9 +270,9 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
             temp_v0_5 = (((Rec_func_8029A5B0_arg0 *) arg0_in)->mC);
             temp_v1 = (((Rec_func_8029A5B0_temp_v0_9 *) temp_v0_5)->mD8);
             spA0[13] += 200.0f * sp44 * fastSin(M2C_FIELD(temp_v1, f32 (**)(void *), 0x44)((((Rec_func_8029A5B0_temp_v1_7 *) temp_v1)->m40) + temp_v0_5) + D_8034051C);
-            temp_v0_3 = func_802AAB50(gVehicleManager, spA0);
+            temp_v0_3 = spawnWeaponIfClear(gVehicleManager, spA0);
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m2F8) = temp_v0_3;
-            func_803205B4(temp_v0_3, 100.0f, 150.0f, 150.0f);
+            setObjRadius(temp_v0_3, 100.0f, 150.0f, 150.0f);
             func_80320520((((Rec_func_8029A5B0_arg0 *) arg0_in)->m2F8), 0.3f);
         }
         if (((((Rec_func_8029A5B0_arg0 *) arg0_in)->m2FC) == NULL) && (spA0[14] > 0.0f) && (sp4C < 0.0f)) {
@@ -289,9 +289,9 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
             temp_v1 = (((Rec_func_8029A5B0_temp_v0_14 *) temp_v0_5)->mD8);
             spA0[13] += 200.0f * sp44 * fastSin(M2C_FIELD(temp_v1, f32 (**)(void *), 0x44)((((Rec_func_8029A5B0_temp_v1_11 *) temp_v1)->m40) + temp_v0_5) + D_80340528);
             spA0[14] -= 50.0f;
-            temp_v0_3 = func_802AAB50(gVehicleManager, spA0);
+            temp_v0_3 = spawnWeaponIfClear(gVehicleManager, spA0);
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m2FC) = temp_v0_3;
-            func_803205B4(temp_v0_3, 100.0f, 200.0f, 50.0f);
+            setObjRadius(temp_v0_3, 100.0f, 200.0f, 50.0f);
             func_80320520((((Rec_func_8029A5B0_arg0 *) arg0_in)->m2FC), 0.5f);
         }
     }

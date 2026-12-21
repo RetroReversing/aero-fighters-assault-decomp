@@ -3,9 +3,9 @@
 void copy_matrix(void *, void *); /* matched callee */
 void func_8021BA1C(s32, s32); /* matched callee */
 void func_802D68AC(void *, unsigned short); /* matched callee */
-void func_80302900(s32); /* matched callee */
-void func_80302908(void *, s32, f32, f32); /* matched callee */
-void func_803029FC(s32); /* matched callee */
+void animQueueBegin(s32); /* matched callee */
+void queueAnimClip(void *, s32, f32, f32); /* matched callee */
+void animQueueEnd(s32); /* matched callee */
 s32 func_80318350(void *); /* matched callee */
 void func_80200B20(s32, s32, f32);           /* extern */
 void func_80205C7C(s32, f32, f32, f32, f32, f32, f32); /* extern */
@@ -153,10 +153,10 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
 
     if (((arg1 > 296.0f) || ((((Rec_func_802BEAD0_arg0 *) arg0)->m4C) < (0.5f * (((Rec_func_802BEAD0_arg0 *) arg0)->m2EC)))) && ((((Rec_func_802BEAD0_arg0 *) arg0)->m28E) == 0) && (D_803268D4 == 0)) {
         D_803268D4 = 1;
-        func_80302900((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4);
-        func_80302908((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, 0x89, 0.05f, 1.0f);
-        func_80302908((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, 0x85, 0.05f, 1.0f);
-        func_803029FC((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4);
+        animQueueBegin((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4);
+        queueAnimClip((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, 0x89, 0.05f, 1.0f);
+        queueAnimClip((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, 0x85, 0.05f, 1.0f);
+        animQueueEnd((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4);
     }
     temp_v0_4 = (((Rec_func_802BEAD0_arg0 *) arg0)->m28E);
     if ((((((Rec_func_802BEAD0_arg0 *) arg0)->mE24) < arg1) || ((((Rec_func_802BEAD0_arg0 *) arg0)->m4C) < (0.5f * (((Rec_func_802BEAD0_arg0 *) arg0)->m2EC)))) && (temp_v0_4 == 0)) {
@@ -277,10 +277,10 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
     }
     if ((D_80341A54 < arg1) && (temp_v0_4 == 3) && (D_803268D8 == 0)) {
         D_803268D8 = 1;
-        func_80302900((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4);
-        func_80302908((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, 0x85, 0.05f, 1.0f);
-        func_80302908((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, 0x84, 0.05f, 1.0f);
-        func_803029FC((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4);
+        animQueueBegin((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4);
+        queueAnimClip((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, 0x85, 0.05f, 1.0f);
+        queueAnimClip((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, 0x84, 0.05f, 1.0f);
+        animQueueEnd((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4);
         temp_v0_4 = (((Rec_func_802BEAD0_arg0 *) arg0)->m28E);
     }
     if (arg1 > 600.0f) {

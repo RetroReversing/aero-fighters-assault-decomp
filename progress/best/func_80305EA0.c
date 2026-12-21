@@ -26,7 +26,7 @@ void mtxGetPosAndAngles();
 void func_8030717C();
 void func_803083BC(u8 *, s32, s32, f32); /* matched callee */
 void objGetPosition();
-void func_803205B4(void *, f32, f32, f32); /* matched callee */
+void setObjRadius(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 func_80200B20(s32, s32, f32);               /* extern */
 s32 func_80213BA8(s32, f32, f32, f32, f32, s32 *, s32 *, s32 *); /* extern */
@@ -34,7 +34,7 @@ s32 func_8021B240();
 s32 uvDobjGetPosm();
 s32 randomizeVehicleJitter();
 s32 func_80289DF8(s8 *, s32, s32, f32, f32, f32, f32); /* extern */
-void *func_802AAB50();
+void *spawnWeaponIfClear();
 s32 func_803070F0();
 s32 func_80307368();
 s32 func_80317114();
@@ -271,10 +271,10 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
             M2C_FIELD(arg0, u8 *, 0x364) = 7U;
             M2C_FIELD(arg0, f32 *, 0x368) = 1.0f;
             M2C_FIELD(D_8032A9A4, s16 *, 0x1890) = 0;
-            temp_v0_11 = func_802AAB50(gVehicleManager, &sp154);
+            temp_v0_11 = spawnWeaponIfClear(gVehicleManager, &sp154);
             D_8032A9A8 = temp_v0_11;
             if (temp_v0_11 != NULL) {
-                func_803205B4(temp_v0_11, 75.0f, 75.0f, 50.0f);
+                setObjRadius(temp_v0_11, 75.0f, 75.0f, 50.0f);
             }
         }
     } else if (var_v0 == 7) {
@@ -341,10 +341,10 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     if ((D_8032A9B0 == NULL) && (sp10C < 10.0f)) {
         mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
-        temp_v0_13 = func_802AAB50(gVehicleManager, &spD4);
+        temp_v0_13 = spawnWeaponIfClear(gVehicleManager, &spD4);
         D_8032A9B0 = temp_v0_13;
         if (temp_v0_13 != NULL) {
-            func_803205B4(temp_v0_13, 15.0f, 20.0f, 10.0f);
+            setObjRadius(temp_v0_13, 15.0f, 20.0f, 10.0f);
         }
     }
     temp_v0_14 = M2C_FIELD(arg0, s32 **, 0x1A0);
@@ -363,10 +363,10 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     if ((D_8032A9B4 == NULL) && (sp10C < 10.0f)) {
         mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
-        temp_v0_15 = func_802AAB50(gVehicleManager, &spD4);
+        temp_v0_15 = spawnWeaponIfClear(gVehicleManager, &spD4);
         D_8032A9B4 = temp_v0_15;
         if (temp_v0_15 != NULL) {
-            func_803205B4(temp_v0_15, 15.0f, 20.0f, 10.0f);
+            setObjRadius(temp_v0_15, 15.0f, 20.0f, 10.0f);
         }
     }
     temp_v0_16 = M2C_FIELD(arg0, s32 **, 0x1A0);
@@ -385,10 +385,10 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     if ((D_8032A9B8 == NULL) && (sp10C < 10.0f)) {
         mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
-        temp_v0_17 = func_802AAB50(gVehicleManager, &spD4);
+        temp_v0_17 = spawnWeaponIfClear(gVehicleManager, &spD4);
         D_8032A9B8 = temp_v0_17;
         if (temp_v0_17 != NULL) {
-            func_803205B4(temp_v0_17, 15.0f, 20.0f, 10.0f);
+            setObjRadius(temp_v0_17, 15.0f, 20.0f, 10.0f);
         }
     }
     temp_v0_18 = M2C_FIELD(arg0, s32 **, 0x1A0);
@@ -407,10 +407,10 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     if ((D_8032A9BC == NULL) && (sp10C < 10.0f)) {
         mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
-        temp_v0_19 = func_802AAB50(gVehicleManager, &spD4);
+        temp_v0_19 = spawnWeaponIfClear(gVehicleManager, &spD4);
         D_8032A9BC = temp_v0_19;
         if (temp_v0_19 != NULL) {
-            func_803205B4(temp_v0_19, 15.0f, 20.0f, 10.0f);
+            setObjRadius(temp_v0_19, 15.0f, 20.0f, 10.0f);
         }
     }
     temp_fv0_4 = M2C_FIELD(arg0, f32 *, 0x490);

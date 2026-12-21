@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022C480();                            /* extern */
+M2C_UNK uvScDoneGfx();                            /* extern */
 M2C_UNK func_8022C584();                            /* extern */
 M2C_UNK func_8022C620();                            /* extern */
 M2C_UNK uvScRunGfx();                            /* extern */
@@ -65,6 +65,6 @@ block_9:
     rspLogEvent(1, 0x2B);
 block_12:
     if ((gRspTaskStateChar != 0x67) && (gRspTaskPendingFlag == 0)) {
-        func_8022C480();
+        uvScDoneGfx();
     }
 }

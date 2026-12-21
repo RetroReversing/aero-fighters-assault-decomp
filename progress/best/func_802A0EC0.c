@@ -20,9 +20,9 @@ s32 uvDobjAllocId(void); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
 void func_802AFEF0(u8 *,  s32,  f32); /* matched callee */
 void func_802AFFF8(void *, f32); /* matched callee */
-void func_80302900(s32); /* matched callee */
-void func_80302908(void *, s32, f32, f32); /* matched callee */
-void func_803029FC(s32); /* matched callee */
+void animQueueBegin(s32); /* matched callee */
+void queueAnimClip(void *, s32, f32, f32); /* matched callee */
+void animQueueEnd(s32); /* matched callee */
 void func_803096C0(f32); /* matched callee */
 u8 func_803173BC(void *); /* matched callee */
 void func_80318100(void *, s32); /* matched callee */
@@ -79,18 +79,18 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
             temp_s0 = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             func_80318100((void *) temp_s0, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
             classifyOffsetBand(M2C_FIELD(arg0, u8 **, 0x14), unset_f0, &spE4, &spE0);
-            func_80302900((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
-            func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x88, 0.05f, 1.0f);
-            func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, temp_s2, 0.05f, 1.0f);
-            func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x96, 0.05f, 1.0f);
+            animQueueBegin((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+            queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x88, 0.05f, 1.0f);
+            queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, temp_s2, 0.05f, 1.0f);
+            queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x96, 0.05f, 1.0f);
             if (__repair_phase_temp_s0 != 0xFF) {
-                func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x97, 0.05f, 1.0f);
-                func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, __repair_phase_temp_s0, 0.05f, 1.0f);
+                queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x97, 0.05f, 1.0f);
+                queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, __repair_phase_temp_s0, 0.05f, 1.0f);
             }
-            func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x98, 0.05f, 1.0f);
-            func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, spE4, 0.05f, 1.0f);
-            func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, spE0, 0.05f, 1.0f);
-            func_803029FC((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+            queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x98, 0.05f, 1.0f);
+            queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, spE4, 0.05f, 1.0f);
+            queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, spE0, 0.05f, 1.0f);
+            animQueueEnd((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
         }
         D_80324724 = 1;
     }
@@ -115,17 +115,17 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
         if ((M2C_FIELD(arg0, f32 *, 0x5AD8) >= 2.5f) && (M2C_FIELD(arg0, u8 *, 0x5AD5) == 0)) {
             M2C_FIELD(arg0, u8 *, 0x5AD5) = 1U;
             if (arg1 > 900.0f) {
-                func_80302900((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
-                func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xCC, 0.05f, 1.0f);
-                func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC7, 0.05f, 1.0f);
-                func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x8F, 0.05f, 1.0f);
-                func_803029FC((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                animQueueBegin((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xCC, 0.05f, 1.0f);
+                queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC7, 0.05f, 1.0f);
+                queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x8F, 0.05f, 1.0f);
+                animQueueEnd((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             } else {
-                func_80302900((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
-                func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xCC, 0.05f, 1.0f);
-                func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC7, 0.05f, 1.0f);
-                func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xCA, 0.05f, 1.0f);
-                func_803029FC((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                animQueueBegin((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xCC, 0.05f, 1.0f);
+                queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC7, 0.05f, 1.0f);
+                queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xCA, 0.05f, 1.0f);
+                animQueueEnd((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             }
         }
         M2C_FIELD(arg0, f32 *, 0x5AD8) = (f32) (M2C_FIELD(arg0, f32 *, 0x5AD8) + arg2);

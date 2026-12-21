@@ -20,9 +20,9 @@ s32 func_80223FA8(s32); /* matched callee */
 f32 func_802AED10(void *); /* matched callee */
 void func_802AFF60(s32, s32); /* matched callee */
 void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *); /* matched callee */
-void func_80302900(s32); /* matched callee */
-void func_80302908(void *, s32, f32, f32); /* matched callee */
-void func_803029FC(s32); /* matched callee */
+void animQueueBegin(s32); /* matched callee */
+void queueAnimClip(void *, s32, f32, f32); /* matched callee */
+void animQueueEnd(s32); /* matched callee */
 u8 func_803173BC(void *); /* matched callee */
 f32 func_80318340(void *); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
@@ -117,11 +117,11 @@ s32 func_80313950(u8 *arg0, f32 arg1, f32 arg2) {
         break;
     case 0:
         if ((((Rec_func_80313950_arg0 *) arg0)->m548) == 0) {
-            func_80302900((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x8F4);
-            func_80302908((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x8F4, 0x3B, 0.05f, 1.0f);
-            func_80302908((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x8F4, 0xCB, 0.05f, 1.0f);
-            func_80302908((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x8F4, 0xC8, 0.05f, 1.0f);
-            func_803029FC((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x8F4);
+            animQueueBegin((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x8F4);
+            queueAnimClip((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x8F4, 0x3B, 0.05f, 1.0f);
+            queueAnimClip((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x8F4, 0xCB, 0.05f, 1.0f);
+            queueAnimClip((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x8F4, 0xC8, 0.05f, 1.0f);
+            animQueueEnd((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x8F4);
             (((Rec_func_80313950_arg0 *) arg0)->m548) = 1U;
         }
         if ((((Rec_func_80313950_arg0 *) arg0)->m1C) > 2.0f) {

@@ -29,7 +29,7 @@ void func_803096C0(f32); /* matched callee */
 M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK mtxTranslateBy(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK buildFacingMatrix(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_8022FBDC(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK sobjSetProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 void *getAuxSlot(s32, M2C_UNK);                  /* extern */
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK func_802AFFA4(s32, M2C_UNK, M2C_UNK *);     /* extern */
@@ -153,12 +153,12 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
             func_802FA148((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10, 0xA);
             func_8029025C((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x78, 6U);
             func_8021B240(func_803183A0(arg0 + 0x70), 3, 0, 0);
-            func_8022FBDC((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 2, 0);
-            func_8022FBDC((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 1, 0);
-            func_8022FBDC((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 4, 0);
-            func_8022FBDC((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 5, 0);
-            func_8022FBDC((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 6, 0);
-            func_8022FBDC((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 2, 3, 0);
+            sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 2, 0);
+            sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 1, 0);
+            sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 4, 0);
+            sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 5, 0);
+            sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 6, 0);
+            sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 2, 3, 0);
             func_802FEA78((s32) arg0);
             temp_a0 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
             func_802AFFF8((void *) temp_a0, (((Rec_func_802FEF48_temp_a0 *) temp_a0)->m32AC) + 60.0f);

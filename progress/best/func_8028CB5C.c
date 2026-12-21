@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 s32 isButtonJustPressed(s32, s32);
 void resetSelectorBank(s8 *);
 void initSelectorTable(s8 *);
-void func_8028DA14(s8 *, s32);
+void setEnemyActive(s8 *, s32);
 s32 updateSelectorChannel(s32);
 void initEnemyDisplay(s8 *, s32, s32, s32);
 extern f32 D_8033EDD0;
@@ -69,12 +69,12 @@ void func_8028CB5C(s8 *arg0) {
         case 3:
             if (M2C_FIELD(arg0, u8 *, 0x1B5) > 0) {
                 M2C_FIELD(arg0, s16 *, 8) = 4;
-                func_8028DA14(arg0, 0);
+                setEnemyActive(arg0, 0);
             }
             break;
         case 4:
             M2C_FIELD(arg0, s16 *, 8) = 3;
-            func_8028DA14(arg0, 1);
+            setEnemyActive(arg0, 1);
             break;
         }
     }

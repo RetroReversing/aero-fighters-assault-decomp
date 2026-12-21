@@ -7,9 +7,9 @@ s32 setPathPoint(void *, s32, f32, f32, f32);
 s32 func_802B4438(void *, s32);
 s32 func_802B4464(void *, s32);
 s32 mtxRotateAxis(f32 *, s32, s32);
-s32 func_80302900(s32);
-s32 func_80302908(s32, s32, f32, f32);
-s32 func_803029FC(s32);
+s32 animQueueBegin(s32);
+s32 queueAnimClip(s32, s32, f32, f32);
+s32 animQueueEnd(s32);
 s32 setObjectAngle(void *, f32);
 s32 func_80318F88(void *, f32);
 extern f32 D_80341210[];
@@ -60,8 +60,8 @@ void func_802B23C8(u8 *arg0) {
             s0 += 0x6A0;
         } while (i < q[0x6DAD] * 5 + 5);
     }
-    func_80302900(*(s32 *)(arg0 + 0x14) + 0x8F4);
-    func_80302908(*(s32 *)(arg0 + 0x14) + 0x8F4, 0x3B, D_80341218, 1.0f);
-    func_80302908(*(s32 *)(arg0 + 0x14) + 0x8F4, 0x88, D_80341218, 1.0f);
-    func_803029FC(*(s32 *)(arg0 + 0x14) + 0x8F4);
+    animQueueBegin(*(s32 *)(arg0 + 0x14) + 0x8F4);
+    queueAnimClip(*(s32 *)(arg0 + 0x14) + 0x8F4, 0x3B, D_80341218, 1.0f);
+    queueAnimClip(*(s32 *)(arg0 + 0x14) + 0x8F4, 0x88, D_80341218, 1.0f);
+    animQueueEnd(*(s32 *)(arg0 + 0x14) + 0x8F4);
 }

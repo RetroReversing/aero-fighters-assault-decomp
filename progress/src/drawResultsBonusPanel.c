@@ -1,7 +1,7 @@
 s32 update_rgba();
 s32 drawTextAt();
 s32 flushSpriteDrawRequests();
-s32 func_8022FF90();
+s32 strLen();
 s32 func_8023072C();
 s32 func_8023413C();
 s32 func_802344F4();
@@ -59,7 +59,7 @@ extern char D_80328784[];
   rightPad = *((s32 *) (((char *) results) + 0xB4)); if (rightPad < sExtraBonusCounter) {
     sExtraBonusCounter = rightPad;
   } } while (0);
-  rightPad = 8 - (func_8022FF90(&numBuf) % 8);
+  rightPad = 8 - (strLen(&numBuf) % 8);
   func_8023072C(&numBuf, D_80328770, sExtraBonusCounter);
   update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
   drawTextAt((rightPad * 8) + 0xC8, 0x59, &numBuf);
@@ -78,7 +78,7 @@ extern char D_80328784[];
     bestCounter = bestCap;
   }
   func_8023072C(&numBuf, D_80328780, bestCounter);
-  rightPad = 8 - (func_8022FF90(&numBuf) % 8);
+  rightPad = 8 - (strLen(&numBuf) % 8);
   update_rgba(0x58, 0x80, 0xF8, 0xFF);
   drawTextAt(0x28, 0x59, D_80328784);
   update_rgba(0xFF, 0xFF, 0xFF, 0xFF);

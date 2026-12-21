@@ -13,7 +13,7 @@ void setObjectPosition(void *, s32, s32, s32);
 void func_80318E00(void *, f32);
 s32 loadLevelDs(s32);
 f32 randomUnitFloat(void);
-void *func_80295B30(void *, s32, u8);
+void *spawnRandomVehiclePart(void *, s32, u8);
 s32 initVehicleEffectSlots(void *);
 s32 func_802AB22C(void *, void *);
 s32 initMetgovVehicle(void *);
@@ -118,7 +118,7 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         sp97 = 4;
         break;
     }
-    temp_v0 = func_80295B30(arg0, 1, 4U);
+    temp_v0 = spawnRandomVehiclePart(arg0, 1, 4U);
     *(void **)(arg0 + 0x5B1C) = temp_v0;
     ((void (*)(void *, s32 *))(*(void **)((s8 *)(*(void **)((s8 *)temp_v0 + 0x1A0)) + 0x64)))((s8 *)temp_v0 + *(s16 *)((s8 *)(*(void **)((s8 *)temp_v0 + 0x1A0)) + 0x60), &sp98);
     if (randomUnitFloat() > 0.5f)
@@ -130,7 +130,7 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
       var_t0 = 0;
     }
     gCraftSideFlag = var_t0;
-    *(void **)(arg0 + 0x5B18) = func_80295B30(arg0, 2, sp97);
+    *(void **)(arg0 + 0x5B18) = spawnRandomVehiclePart(arg0, 2, sp97);
     fillTileMap(0, 0, 0);
     return 1;
 }

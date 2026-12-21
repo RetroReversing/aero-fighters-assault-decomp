@@ -1,7 +1,7 @@
 f32 func_802AED5C(void *);
-void func_803205B4(void *, f32, f32, f32);
+void setObjRadius(void *, f32, f32, f32);
 void math_mtx4Identity(f32 *);
-s32 func_802AAB50(s32, f32 *);
+s32 spawnWeaponIfClear(s32, f32 *);
 void mtxRotateAxis(f32 *, f32, s32, void *);
 void func_80320520(s32, s32);
 extern void *gSlotBase;
@@ -34,8 +34,8 @@ struct __table_54C_void_p { char pad[0x54C]; void * a[1]; };
             mtx[12] = 0.0f;
             mtx[13] = 0.0f;
             mtx[14] = 10.0f;
-            ((struct __table_54C_s32 *)(vehicle))->a[*(u8 *)(vehicle + 0x554)] = func_802AAB50(gVehicleManager, mtx);
-            func_803205B4(((struct __table_54C_void_p *)(vehicle))->a[*(u8 *)(vehicle + 0x554)], 150.0f, 300.0f, 75.0f);
+            ((struct __table_54C_s32 *)(vehicle))->a[*(u8 *)(vehicle + 0x554)] = spawnWeaponIfClear(gVehicleManager, mtx);
+            setObjRadius(((struct __table_54C_void_p *)(vehicle))->a[*(u8 *)(vehicle + 0x554)], 150.0f, 300.0f, 75.0f);
             func_80320520(((struct __table_54C_s32 *)(vehicle))->a[*(u8 *)(vehicle + 0x554)], 0x3F000000);
             *(u8 *)(vehicle + 0x554) = *(u8 *)(vehicle + 0x554) + 1;
         }

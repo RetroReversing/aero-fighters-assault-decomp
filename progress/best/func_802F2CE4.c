@@ -17,7 +17,7 @@ void setTextFontIndex(M2C_UNK);                     /* extern */
 void func_8021E6EC(f64, f64);                    /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
-s32 func_8022FF90(M2C_UNK *);                       /* extern */
+s32 strLen(M2C_UNK *);                       /* extern */
 M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 M2C_UNK func_802ED694(void *);                      /* extern */
 M2C_UNK drawMissionResultPanel(void *);                      /* extern */
@@ -164,7 +164,7 @@ int __repair_literal;
         var_a2 = temp_v0_5;
     }
     func_8023072C(sp30, &D_8032874C, var_a2);
-    sp3C = 8 - (func_8022FF90(sp30) % 8);
+    sp3C = 8 - (strLen(sp30) % 8);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt((sp3C * 8) + 0xBE, 0x7A, sp30);
     setTextFontIndex(1);
@@ -180,7 +180,7 @@ int __repair_literal;
     func_8023072C(sp30, &D_8032875C, D_80348238);
 __repair_literal = 8;
 
-    drawTextAt(((0xA - (func_8022FF90(sp30) % 10)) * __repair_literal) + 0xBE, 0x26, sp30);
+    drawTextAt(((0xA - (strLen(sp30) % 10)) * __repair_literal) + 0xBE, 0x26, sp30);
     setTextFontIndex(0);
     func_8021E6EC(D_803443D0, D_803443D0);
     drawTextAt(0x28, 0x26, &D_80328760);

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK initBossStage(void *, M2C_UNK, M2C_UNK, void *, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8028DB0C(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_8028DD58(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK setObjValueList(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8028DE50(void *, M2C_UNK, M2C_UNK *);  /* extern */
 extern M2C_UNK D_80324844;
 extern M2C_UNK D_80324868;
@@ -35,9 +35,9 @@ s32 func_802A1660(void *arg0, s32 arg1, M2C_UNK arg2) {
     loadLevelDs(0x50);
     temp_s0 = (unsigned char *) arg0 + 0x70;
     initBossStage(temp_s0, 0xF, 8, arg0, &D_8032494C, 4);
-    func_8028DD58(temp_s0, 1, 9, &D_80324844);
-    func_8028DD58(temp_s0, 2, 9, &D_80324868);
-    func_8028DD58(temp_s0, 3, 0xD, &D_8032488C);
+    setObjValueList(temp_s0, 1, 9, &D_80324844);
+    setObjValueList(temp_s0, 2, 9, &D_80324868);
+    setObjValueList(temp_s0, 3, 0xD, &D_8032488C);
     func_8028DB0C(temp_s0, &D_803248C0);
     func_8028DE50(temp_s0, 5, &D_80324910);
     return 1;

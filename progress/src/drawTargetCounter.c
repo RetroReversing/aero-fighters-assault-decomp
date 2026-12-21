@@ -4,7 +4,7 @@ s32 func_803032A8(s32);
 void update_rgba(u8, u8, u8, u8);
 s32 drawTextAt(s32, s32, u8 *);
 s32 flushSpriteDrawRequests();
-s32 func_8022FF90(u8 *);
+s32 strLen(u8 *);
 s32 func_8023072C(u8 *, u8 *, s32);
 extern u8 D_803287D4[];
 extern u8 D_803287D8[];
@@ -32,7 +32,7 @@ extern u8 D_803287D8[];
     } else {
         func_8023072C(text, D_803287D8, shownCount);
     }
-    textPad = 8 - (func_8022FF90(text) % 8);
+    textPad = 8 - (strLen(text) % 8);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt(x + (textPad * 9), y - 7, text);
     flushSpriteDrawRequests();

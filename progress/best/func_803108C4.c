@@ -22,9 +22,9 @@ s32 func_802AECD8(void *); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
 void func_802AFEF0(u8 *, s32, f32, f32, f32); /* matched callee */
 s32 classifyAbsDistanceBand(s32, f32); /* matched callee */
-void func_80302900(s32); /* matched callee */
-void func_80302908(void *, s32, f32, f32); /* matched callee */
-void func_803029FC(s32); /* matched callee */
+void animQueueBegin(s32); /* matched callee */
+void queueAnimClip(void *, s32, f32, f32); /* matched callee */
+void animQueueEnd(s32); /* matched callee */
 void func_803096C0(f32); /* matched callee */
 void func_80318100(void *, s32); /* matched callee */
 s32 func_80318350(void *); /* matched callee */
@@ -101,39 +101,39 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
             sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             func_80318490(sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_s0 = classifyAbsDistanceBand((s32) M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
-            func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+            animQueueBegin((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             temp_fs0 = D_80346B10;
             { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                do { func_80302908(sum, 0x88, temp_fs0, 1.0f); } while (0); }
+                do { queueAnimClip(sum, 0x88, temp_fs0, 1.0f); } while (0); }
             { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                do { func_80302908(sum, temp_s1, temp_fs0, 1.0f); } while (0); }
+                do { queueAnimClip(sum, temp_s1, temp_fs0, 1.0f); } while (0); }
             { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                do { func_80302908(sum, 0x96, temp_fs0, 1.0f); } while (0); }
+                do { queueAnimClip(sum, 0x96, temp_fs0, 1.0f); } while (0); }
             if (temp_s0 != 0xFF) {
                 { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                    do { func_80302908(sum, 0x97, temp_fs0, 1.0f); } while (0); }
+                    do { queueAnimClip(sum, 0x97, temp_fs0, 1.0f); } while (0); }
                 { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                    do { func_80302908(sum, temp_s0, temp_fs0, 1.0f); } while (0); }
+                    do { queueAnimClip(sum, temp_s0, temp_fs0, 1.0f); } while (0); }
             }
             { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                do { func_80302908(sum, 0x98, temp_fs0, 1.0f); } while (0); }
+                do { queueAnimClip(sum, 0x98, temp_fs0, 1.0f); } while (0); }
             { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                do { func_80302908(sum, sp164, temp_fs0, 1.0f); } while (0); }
+                do { queueAnimClip(sum, sp164, temp_fs0, 1.0f); } while (0); }
             { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                do { func_80302908(sum, sp160, temp_fs0, 1.0f); } while (0); }
-            func_803029FC((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                do { queueAnimClip(sum, sp160, temp_fs0, 1.0f); } while (0); }
+            animQueueEnd((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
         }
         D_8032ABF4 = 1;
     }
     temp_fs0_2 = D_80346B1C;
     if (D_8032ABF8 == 0) {
         if (func_80318C8C(getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1)) == 1) {
-            func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+            animQueueBegin((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                do { func_80302908(sum, 0x83, temp_fs0_2, 1.0f); } while (0); }
+                do { queueAnimClip(sum, 0x83, temp_fs0_2, 1.0f); } while (0); }
             { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                do { func_80302908(sum, 0x84, temp_fs0_2, 1.0f); } while (0); }
-            func_803029FC((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                do { queueAnimClip(sum, 0x84, temp_fs0_2, 1.0f); } while (0); }
+            animQueueEnd((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
         }
         D_8032ABF8 = 1;
     }
@@ -156,12 +156,12 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
                             for (;;) {
                                 temp_v0_3 = M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x14) + var_s0), M2C_UNK **, 0x6F94);
                                 if ((temp_v0_3 != NULL) && (temp_a2 = M2C_FIELD(temp_v0_3, M2C_UNK **, 0x1A0), (M2C_FIELD(temp_a2, s32 (**)(void *, s32, void *), 0x8C)(M2C_FIELD(temp_a2, s16 *, 0x88) + temp_v0_3, ((struct __table_0_s32 *)(spF8))->a[var_s3], temp_a2) != 0))) {
-                                    func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                                    animQueueBegin((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
                                     { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                                        do { func_80302908(sum, 0x89, temp_fs0_2, 1.0f); } while (0); }
+                                        do { queueAnimClip(sum, 0x89, temp_fs0_2, 1.0f); } while (0); }
                                     { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
-                                        do { func_80302908(sum, 0x8A, temp_fs0_2, 1.0f); } while (0); }
-                                    func_803029FC((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                                        do { queueAnimClip(sum, 0x8A, temp_fs0_2, 1.0f); } while (0); }
+                                    animQueueEnd((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
                                     D_8032ABFC = 1;
                                     var_v0 = 1 & 0xFF;
                                 } else {
@@ -184,10 +184,10 @@ loop_24:
                         sp15C = M2C_FIELD(var_s0_2, M2C_UNK **, 0x16CC);
                         var_s1_2 += 0x6A0;
                         if (M2C_FIELD(sp15C, s32 (**)(void *, s32, void *), 0x8C)(M2C_FIELD(sp15C, s16 *, 0x88) + var_s0_2 + 0x152C, ((struct __table_0_s32 *)(spF8))->a[var_s3], sp15C) != 0) {
-                            func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
-                            func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x89, temp_fs0_2, 1.0f);
-                            func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x8A, temp_fs0_2, 1.0f);
-                            func_803029FC((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                            animQueueBegin((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                            queueAnimClip(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x89, temp_fs0_2, 1.0f);
+                            queueAnimClip(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x8A, temp_fs0_2, 1.0f);
+                            animQueueEnd((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
                             D_8032ABFC = 1;
                         } else {
                             var_s0_2 += 0x6A0;
@@ -212,18 +212,18 @@ loop_24:
         if ((D_80346B24 <= M2C_FIELD(arg0, f32 *, 0x4A2C)) && (D_8032AC38 == 0)) {
             D_8032AC38 = 1;
             if (randomUnitFloat() > 0.5f) {
-                func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
-                func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xCC, temp_fs0_2, 1.0f);
-                func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC6, temp_fs0_2, 1.0f);
-                func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC7, temp_fs0_2, 1.0f);
-                func_803029FC((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                animQueueBegin((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                queueAnimClip(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xCC, temp_fs0_2, 1.0f);
+                queueAnimClip(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC6, temp_fs0_2, 1.0f);
+                queueAnimClip(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC7, temp_fs0_2, 1.0f);
+                animQueueEnd((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             } else {
-                func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
-                func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xCC, temp_fs0_2, 1.0f);
-                func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC6, temp_fs0_2, 1.0f);
-                func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC7, temp_fs0_2, 1.0f);
-                func_80302908(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x8F, temp_fs0_2, 1.0f);
-                func_803029FC((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                animQueueBegin((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
+                queueAnimClip(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xCC, temp_fs0_2, 1.0f);
+                queueAnimClip(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC6, temp_fs0_2, 1.0f);
+                queueAnimClip(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0xC7, temp_fs0_2, 1.0f);
+                queueAnimClip(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x8F, temp_fs0_2, 1.0f);
+                animQueueEnd((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             }
         }
         if (M2C_FIELD(arg0, u8 *, 0x4A31) == 0) {

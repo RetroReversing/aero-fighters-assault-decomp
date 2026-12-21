@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK uvSurfGetNorm(s32, s32, s32, s32, s32);
 s32 func_80215AA8(f32, f32, M2C_UNK *, M2C_UNK32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *);
 u8 func_80219B84(f32, f32, M2C_UNK32, f32, f32, f32, s32, f32 *, f32 *, s16 *, s16 *);
-M2C_UNK func_8021A528(M2C_UNK *, s16, s32);
+M2C_UNK copyActorVector(M2C_UNK *, s16, s32);
 M2C_UNK mtxInvertRigid(M2C_UNK *, M2C_UNK *);
 M2C_UNK func_8022A4F4(M2C_UNK *, f32 *, f32 *);
 M2C_UNK uvSysPropsCheckCapacity(s32, M2C_UNK *, u16 *);
@@ -84,7 +84,7 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
     }
     var_v0_2 = 0;
     if (!(M2C_FIELD(arg8, u8 *, 0x11) & 4)) {
-        func_8021A528(arg6, spE0[0], (gHitCount * 0xC) + gHitPosArray);
+        copyActorVector(arg6, spE0[0], (gHitCount * 0xC) + gHitPosArray);
         *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
         if (spF7 == 1) {
             *(s32 *)(gHitScoreArray + (gHitCount * 4)) = spEC;
@@ -98,7 +98,7 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
                 gHitCount = var_s1_2;
             }
             *(s32 *)(gHitIdArray + (var_s1_2 * 4)) = gLastHitPacked;
-            func_8021A528(arg6, spDE, (gHitCount * 0xC) + gHitPosArray);
+            copyActorVector(arg6, spDE, (gHitCount * 0xC) + gHitPosArray);
             *(s32 *)(gHitScoreArray + (gHitCount * 4)) = spE8;
         } else if (spF7 == 3) {
             *(s32 *)(gHitScoreArray + (gHitCount * 4)) = 1.0f;

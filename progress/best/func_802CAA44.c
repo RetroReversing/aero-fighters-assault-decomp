@@ -3,7 +3,7 @@
 s32 setTextFontIndex();
 s32 update_rgba();
 s32 drawTextAt();
-s32 func_8022FF90();
+s32 strLen();
 s32 func_802CB730();
 s32 func_802CB7C8();
 s32 func_802CB8A0();
@@ -36,7 +36,7 @@ void func_802CAA44(void *arg0) {
         var_s0 = 2;
         var_s1 = var_s7 + 8;
 loop_2:
-        if (func_8022FF90(*(s32 *)var_s1) != 0) {
+        if (strLen(*(s32 *)var_s1) != 0) {
             func_802CB7C8(arg0, *(s32 *)var_s1, (var_s0 * 0x28) + 0x8B, var_s3, var_s2, var_s0 - 2);
         }
         var_s0 += 1;
@@ -68,7 +68,7 @@ loop_2:
         var_s0_2 = 0;
         var_s7 = var_fp;
 loop_15:
-        if (func_8022FF90(*(s32 *)var_s7) != 0) {
+        if (strLen(*(s32 *)var_s7) != 0) {
             func_802CB730(arg0,  *(s32 *)var_s7,  (var_s0_2 * 0x28) + 0x8B,  var_s3);
         }
         var_s0_2 += 1;

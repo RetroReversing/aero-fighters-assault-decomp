@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-void func_8021A528();
+void copyActorVector();
 void func_8022A4F4();
 s32 func_80213020(f32, f32, void *, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32); /* extern */
 s32 mtxInvertRigid();
@@ -128,7 +128,7 @@ block_13:
             var_fv0 = -spE8[5];
         }
         if (var_fv0 < arg3) {
-            func_8021A528(arg4, -1, (gHitCount * 0xC) + gHitPosArray);
+            copyActorVector(arg4, -1, (gHitCount * 0xC) + gHitPosArray);
             *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
             *(s32 *)(gHitScoreArray + (gHitCount * 4)) = -spE8[5] / arg3;
             temp_t5 = gHitCount + 1;
@@ -145,7 +145,7 @@ block_13:
             var_fv0_2 = -spE8[4];
         }
         if (var_fv0_2 < arg3) {
-            func_8021A528(arg4, 1, (var_s4 * 0xC) + gHitPosArray);
+            copyActorVector(arg4, 1, (var_s4 * 0xC) + gHitPosArray);
             *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
             *(s32 *)(gHitScoreArray + (gHitCount * 4)) = -spE8[4] / arg3;
             temp_t8 = gHitCount + 1;
@@ -163,7 +163,7 @@ block_13:
             var_fv0_3 = -spE8[3];
         }
         if (var_fv0_3 < arg3) {
-            func_8021A528(arg4, -2, (var_s4 * 0xC) + gHitPosArray);
+            copyActorVector(arg4, -2, (var_s4 * 0xC) + gHitPosArray);
             *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
             *(s32 *)(gHitScoreArray + (gHitCount * 4)) = -spE8[3] / arg3;
             temp_t4 = gHitCount + 1;
@@ -181,7 +181,7 @@ block_13:
             var_fv0_4 = -spE8[2];
         }
         if (var_fv0_4 < arg3) {
-            func_8021A528(arg4, 2, (var_s4 * 0xC) + gHitPosArray);
+            copyActorVector(arg4, 2, (var_s4 * 0xC) + gHitPosArray);
             *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
             *(s32 *)(gHitScoreArray + (gHitCount * 4)) = -spE8[2] / arg3;
             temp_t6 = gHitCount + 1;
@@ -199,7 +199,7 @@ block_13:
             var_fv0_5 = -spE8[1];
         }
         if (var_fv0_5 < arg3) {
-            func_8021A528(arg4, -3, (var_s4 * 0xC) + gHitPosArray);
+            copyActorVector(arg4, -3, (var_s4 * 0xC) + gHitPosArray);
             *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
             *(s32 *)(gHitScoreArray + (gHitCount * 4)) = -spE8[1] / arg3;
             temp_t5_2 = gHitCount + 1;
@@ -217,7 +217,7 @@ block_13:
             var_fv0_6 = -spE8[0];
         }
         if (var_fv0_6 < arg3) {
-            func_8021A528(arg4, 3, (var_s4 * 0xC) + gHitPosArray);
+            copyActorVector(arg4, 3, (var_s4 * 0xC) + gHitPosArray);
             *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
             *(s32 *)(gHitScoreArray + (gHitCount * 4)) = -spE8[0] / arg3;
             temp_t8_2 = gHitCount + 1;

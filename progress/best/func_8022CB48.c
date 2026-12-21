@@ -2,7 +2,7 @@ s32 func_802070D4();
 s32 func_8022C620();
 s32 uvScRunGfx();
 s32 func_8022C7C8();
-s32 func_8022D3F0();
+s32 dumpRspLogRings();
 s32 func_8022D4EC();
 s32 rspLogEvent();
 s32 debugPrintf();
@@ -64,7 +64,7 @@ void func_8022CB48(void) {
         if ((gRspTaskTimeoutFrames + 0x32) < (s32) gRspTaskAckFlag) {
             gRspTaskAckFlag = 0;
             debugPrintf(sDbgMsgRdpTimeoutWakeup, gRspTaskPendingFlag, gRspTaskPendingFlag);
-            func_8022D3F0();
+            dumpRspLogRings();
             osSendMesg(sSchedIntrQueue, (s32 *)0x29C, 0);
             return;
         }
