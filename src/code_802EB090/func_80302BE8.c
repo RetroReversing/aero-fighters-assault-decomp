@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *, void *);           /* extern */
-s32 func_803021B8(void *, void *, s32, M2C_UNK, s32); /* extern */
-M2C_UNK func_803025E4(void *, void *, s32);         /* extern */
+s32 startSoundEmitter(void *, void *, s32, M2C_UNK, s32); /* extern */
+M2C_UNK setMixerChannelGain(void *, void *, s32);         /* extern */
 extern M2C_UNK D_8032A404;
 
 void func_80302BE8(void *arg0) {
@@ -28,8 +28,8 @@ void func_80302BE8(void *arg0) {
         debugPrintf(&D_8032A404, var_a1);
         var_a1 = M2C_FIELD(arg0, void **, 0x2924);
     }
-    if (func_803021B8(arg0, var_a1, M2C_FIELD(var_a1, s32 *, 8), 0x7FFF, 0x30) != 0) {
+    if (startSoundEmitter(arg0, var_a1, M2C_FIELD(var_a1, s32 *, 8), 0x7FFF, 0x30) != 0) {
         temp_a1 = M2C_FIELD(arg0, void **, 0x2924);
-        func_803025E4(arg0, temp_a1, M2C_FIELD(temp_a1, s32 *, 0x10));
+        setMixerChannelGain(arg0, temp_a1, M2C_FIELD(temp_a1, s32 *, 0x10));
     }
 }

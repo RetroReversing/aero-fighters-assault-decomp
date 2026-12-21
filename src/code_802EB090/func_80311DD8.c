@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_8021BAE0(s32);
+s32 uvDobjFreeId(s32);
 void func_80311DD8(void *arg0)
 {
   s32 temp_a0;
@@ -10,11 +10,11 @@ void func_80311DD8(void *arg0)
   s32 var_s0;
   void *var_s1;
   void *var_s1_2;
-  func_8021BAE0(*((s32 *) (((char *) arg0) + 4)));
+  uvDobjFreeId(*((s32 *) (((char *) arg0) + 4)));
   temp_a0 = *((s32 *) (((char *) arg0) + 0x280));
   if ((*((s32 *) (((char *) arg0) + 0x280))) != 0xFFFF)
   {
-    func_8021BAE0(temp_a0);
+    uvDobjFreeId(temp_a0);
   }
   var_s0 = 0;
   var_s1 = arg0;
@@ -24,7 +24,7 @@ void func_80311DD8(void *arg0)
     {
       if (((*((s32 *) (((char *) var_s1) + 0x290))) ^ 0) != 0xFFFF)
       {
-        func_8021BAE0((*((s32 *) (((char *) var_s1) + 0x290))));
+        uvDobjFreeId((*((s32 *) (((char *) var_s1) + 0x290))));
       }
       var_s0 += 1;
       var_s1 = ((unsigned char *) var_s1) + 4;
@@ -39,7 +39,7 @@ void func_80311DD8(void *arg0)
     {
       if ((*((s32 *) (((char *) var_s1_2) + 0x304))) != 0xFFFF)
       {
-        func_8021BAE0((*((s32 *) (((char *) var_s1_2) + 0x304))));
+        uvDobjFreeId((*((s32 *) (((char *) var_s1_2) + 0x304))));
       }
       var_s0 += 1;
       var_s1_2 = ((unsigned char *) var_s1_2) + 4;

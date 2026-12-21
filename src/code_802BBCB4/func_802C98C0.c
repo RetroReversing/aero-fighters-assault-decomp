@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
-extern s32 D_8032AA74;
+void *getObjectSlot(s32, M2C_UNK);                  /* extern */
+extern s32 gSlotBase;
 
 void func_802C98C0(s32 arg0) {
     u8 *temp_v0;
     void *temp_v1;
 
-    temp_v0 = func_802AEDD4(D_8032AA74, 1);
+    temp_v0 = getObjectSlot(gSlotBase, 1);
     temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(temp_v1, s16 *, 0xB8) + temp_v0, 0xFFFF);
 }

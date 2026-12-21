@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021BAE0(s32);                         /* extern */
+M2C_UNK uvDobjFreeId(s32);                         /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK func_802D4828(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80302394(s32, void *);                 /* extern */
 M2C_UNK func_8031731C(void *, M2C_UNK);             /* extern */
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern M2C_UNK D_80344D10;
 
 void func_802FFCE4(u8 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, M2C_UNK **, 0x1A0) = &D_80344D10;
-        func_8021BAE0(M2C_FIELD(arg0, s32 *, 4));
-        func_80302394(D_8032B734 + 0x8F4, arg0 + 0x370);
-        func_80302394(D_8032B734 + 0x8F4, arg0 + 0x378);
-        func_80302394(D_8032B734 + 0x8F4, arg0 + 0x380);
-        func_80302394(D_8032B734 + 0x8F4, arg0 + 0x388);
-        func_80302394(D_8032B734 + 0x8F4, arg0 + 0x390);
-        func_80302394(D_8032B734 + 0x8F4, arg0 + 0x398);
+        uvDobjFreeId(M2C_FIELD(arg0, s32 *, 4));
+        func_80302394(gVehicleManager + 0x8F4, arg0 + 0x370);
+        func_80302394(gVehicleManager + 0x8F4, arg0 + 0x378);
+        func_80302394(gVehicleManager + 0x8F4, arg0 + 0x380);
+        func_80302394(gVehicleManager + 0x8F4, arg0 + 0x388);
+        func_80302394(gVehicleManager + 0x8F4, arg0 + 0x390);
+        func_80302394(gVehicleManager + 0x8F4, arg0 + 0x398);
         func_802D4828(arg0 + 0x1A4, 2);
         func_8031731C(arg0, 0);
         if (arg1 & 1) {

@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 copy_matrix();
-s32 func_80231C58();
+s32 uvSysPropsCheckCapacity();
 extern s32 gChanRecords;
 extern char gChanCount[];
 
 void func_8020664C(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
 
-    if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount, arg1) == 0) {
+    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", gChanCount, arg1) == 0) {
         temp_v0 = (arg0 * 0x2D8) + gChanRecords;
         switch (arg1) {                             /* irregular */
         case 1:

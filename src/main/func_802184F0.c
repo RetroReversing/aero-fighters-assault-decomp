@@ -14,37 +14,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802184F0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
-    if (arg0 < arg2) {
-        if (arg2 < arg4) {
+/* Returns 1 when the 2D box (ax0,ay0)-(ax1,ay1) overlaps the box (bx0,by0)-(bx1,by1), in either axis order; 0 when they are apart. */ s32 func_802184F0(f32 ax0, f32 ay0, f32 ax1, f32 ay1, f32 bx0, f32 bx1, f32 by0, f32 by1) {
+    if (ax0 < ax1) {
+        if (ax1 < bx0) {
             return 0;
         }
-        if (arg5 < arg0) {
+        if (bx1 < ax0) {
             return 0;
         }
         goto block_9;
     }
-    if (arg0 < arg4) {
+    if (ax0 < bx0) {
         return 0;
     }
-    if (arg5 < arg2) {
+    if (bx1 < ax1) {
         return 0;
     }
 block_9:
-    if (arg1 < arg3) {
-        if (arg3 < arg6) {
+    if (ay0 < ay1) {
+        if (ay1 < by0) {
             return 0;
         }
-        if (arg7 < arg1) {
+        if (by1 < ay0) {
             return 0;
         }
         /* Duplicate return node #18. Try simplifying control flow for better match */
         goto __shared_return_1;
     }
-    if (arg1 < arg6) {
+    if (ay0 < by0) {
         return 0;
     }
-    if (arg7 < arg3) {
+    if (by1 < ay1) {
         return 0;
     }
     __shared_return_1:

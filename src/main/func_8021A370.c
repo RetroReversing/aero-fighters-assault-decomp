@@ -2,15 +2,15 @@
 #line 1 "func.c"
 f32 func_8022AA40(f32);
 
-void func_8021A370(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 *arg10) {
+/* Writes the unit direction from the target to the point at fraction t along start→end into outDir (defaults to +Z when the distance is zero). */ void func_8021A370(f32 startX, f32 startY, f32 startZ, f32 endX, f32 endY, f32 endZ, f32 t, f32 targetX, f32 targetY, f32 targetZ, f32 *outDir) {
     f32 dx;
     f32 dy;
     f32 dz;
     f32 len;
 
-    dx = (((arg3 - arg0) * arg6) + arg0) - arg7;
-    dy = (((arg4 - arg1) * arg6) + arg1) - arg8;
-    dz = (((arg5 - arg2) * arg6) + arg2) - arg9;
+    dx = (((endX - startX) * t) + startX) - targetX;
+    dy = (((endY - startY) * t) + startY) - targetY;
+    dz = (((endZ - startZ) * t) + startZ) - targetZ;
     len = func_8022AA40((dx * dx) + (dy * dy) + (dz * dz));
     if (len != 0.0f) {
         dx /= len;
@@ -21,8 +21,8 @@ void func_8021A370(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
         dy = 0.0f;
         dz = 1.0f;
     }
-    arg10[0] = dx;
-    arg10[1] = dy;
-    arg10[2] = dz;
+    outDir[0] = dx;
+    outDir[1] = dy;
+    outDir[2] = dz;
 }
 

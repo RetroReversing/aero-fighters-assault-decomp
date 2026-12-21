@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8028987C(void *, s32);                 /* extern */
+M2C_UNK initVehicleParts(void *, s32);                 /* extern */
 void *func_802A1CA0(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326164;
 
@@ -27,7 +27,7 @@ void *func_802AA9B0(s32 arg0, s32 arg1) {
     var_a0 = temp_v0;
     if (temp_v0 != NULL) {
         sp24 = temp_v0;
-        func_8028987C(var_a0, arg1);
+        initVehicleParts(var_a0, arg1);
         var_a0 = sp24;
         M2C_FIELD(var_a0, s16 *, 0x1890) = 1;
     }

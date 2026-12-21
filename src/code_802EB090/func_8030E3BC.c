@@ -25,18 +25,18 @@ s32 func_80223E1C(s32); /* matched callee */
 void func_80234990(s32); /* matched callee */
 void func_8029166C(void *, u8); /* matched callee */
 void func_802AFFF8(void *, f32); /* matched callee */
-void func_802B43FC(void *, s32, f32, f32, f32); /* matched callee */
+void setPathPoint(void *, s32, f32, f32, f32); /* matched callee */
 void func_802B4490(s32, s32); /* matched callee */
-void func_80318C1C(void *, f32); /* matched callee */
+void setObjectAngle(void *, f32); /* matched callee */
 void func_80318E00(void *, f32); /* matched callee */
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK func_802AB22C(void *, void *);              /* extern */
 M2C_UNK setupActorMotion(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80309A98();                            /* extern */
-M2C_UNK func_80309B08(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK setFireBaseChanceMode2();                            /* extern */
+M2C_UNK fillTileMap(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK initSelectScreenObjects(void *);                      /* extern */
-M2C_UNK func_8030F150(void *);                      /* extern */
-extern s8 D_8032AA88;
+M2C_UNK runSelectScreenLoop(void *);                      /* extern */
+extern s8 gCraftSideFlag;
 extern M2C_UNK D_80348B50;
 
 /* Resets the select-screen state at arg0 (sound/controller flags, timers, camera start values), then builds
@@ -65,16 +65,16 @@ s32 func_8030E3BC(u8 *state, void *owner, f32 startValue) {
     M2C_FIELD(state, f32 *, 0x18) = startValue;
     M2C_FIELD(state, f32 *, 0x1C) = 0.0f;
     if (func_80223E1C(0) == 0) {
-        func_8030F150(state);
+        runSelectScreenLoop(state);
     }
-    func_80224CA8(0x41);
-    func_80224CA8(0x2E);
-    func_80224CA8(0x1D);
-    func_80224CA8(0x15);
-    func_80224CA8(0x3F);
-    func_80224CA8(0x23);
-    func_80224CA8(5);
-    D_8032AA88 = 0;
+    loadLevelDs(0x41);
+    loadLevelDs(0x2E);
+    loadLevelDs(0x1D);
+    loadLevelDs(0x15);
+    loadLevelDs(0x3F);
+    loadLevelDs(0x23);
+    loadLevelDs(5);
+    gCraftSideFlag = 0;
     func_80205AA0(0, 3);
     temp_a1 = M2C_FIELD(state, s32 *, 0x24);
     sp2C = M2C_FIELD(state, M2C_UNK **, 0x14);
@@ -95,14 +95,14 @@ s32 func_8030E3BC(u8 *state, void *owner, f32 startValue) {
     M2C_FIELD(temp_v0_2, f32 *, 0x7160) = 9.0f;
     M2C_FIELD(state, s32 *, 0x1C30) = (s32) M2C_FIELD(&D_80348B50, u8 *, 0x4A);
     M2C_FIELD(&D_80348B50, u8 *, 0x4A) = 3U;
-    func_80309A98();
+    setFireBaseChanceMode2();
     initSelectScreenObjects(state);
 
     sp2C = state + 0x80;
     setupActorMotion(sp2C, 0x54);
-    func_802B43FC(sp2C, 0, 0.0f, -1500.0f, 900.0f);
+    setPathPoint(sp2C, 0, 0.0f, -1500.0f, 900.0f);
     func_802B4490((s32) sp2C, 1);
-    func_80318C1C(sp2C, 0.0f);
+    setObjectAngle(sp2C, 0.0f);
     temp_v0 = M2C_FIELD(state, M2C_UNK **, 0x220);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + state + 0x80, 5);
     func_80318E00(sp2C, 9000.0f);
@@ -110,9 +110,9 @@ s32 func_8030E3BC(u8 *state, void *owner, f32 startValue) {
 
     sp2C = state + 0x720;
     setupActorMotion(sp2C, 0x54);
-    func_802B43FC(sp2C, 0, 0.0f, -1500.0f, 900.0f);
+    setPathPoint(sp2C, 0, 0.0f, -1500.0f, 900.0f);
     func_802B4490((s32) sp2C, 1);
-    func_80318C1C(sp2C, 0);
+    setObjectAngle(sp2C, 0);
     temp_v0_2 = M2C_FIELD(state, M2C_UNK **, 0x8C0);
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_2, s16 *, 0xB0) + state + 0x720, 5);
     func_80318E00(sp2C, 9000.0f);
@@ -120,9 +120,9 @@ s32 func_8030E3BC(u8 *state, void *owner, f32 startValue) {
 
     sp2C = state + 0xDC0;
     setupActorMotion(sp2C, 0x54);
-    func_802B43FC(sp2C, 0, 0.0f, -1500.0f, 900.0f);
+    setPathPoint(sp2C, 0, 0.0f, -1500.0f, 900.0f);
     func_802B4490((s32) sp2C, 1);
-    func_80318C1C(sp2C, 0);
+    setObjectAngle(sp2C, 0);
     temp_v0_3 = M2C_FIELD(state, M2C_UNK **, 0xF60);
     M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_3, s16 *, 0xB0) + state + 0xDC0, 5);
     func_80318E00(sp2C, 9000.0f);
@@ -130,9 +130,9 @@ s32 func_8030E3BC(u8 *state, void *owner, f32 startValue) {
 
     sp2C = state + 0x1460;
     setupActorMotion(sp2C, 0x54);
-    func_802B43FC(sp2C, 0, 0.0f, -1500.0f, 900.0f);
+    setPathPoint(sp2C, 0, 0.0f, -1500.0f, 900.0f);
     func_802B4490((s32) sp2C, 1);
-    func_80318C1C(sp2C, 0);
+    setObjectAngle(sp2C, 0);
     temp_v0_4 = M2C_FIELD(state, M2C_UNK **, 0x1600);
     M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_4, s16 *, 0xB0) + state + 0x1460, 5);
     func_80318E00(sp2C, 9000.0f);
@@ -149,6 +149,6 @@ s32 func_8030E3BC(u8 *state, void *owner, f32 startValue) {
     M2C_FIELD(state, s8 *, 0x1BF6) = 0;
     M2C_FIELD(state, f32 *, 0x1BF0) = 255.0f;
     func_8029166C(M2C_FIELD(state, s8 **, 0x14) + 0x20, 1U);
-    func_80309B08(0, 0, 0);
+    fillTileMap(0, 0, 0);
     return 1;
 }

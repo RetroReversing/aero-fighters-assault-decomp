@@ -17,24 +17,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80303428(u8 *, s32, f32, f32); /* matched callee */
+void addPartEntry(u8 *, s32, f32, f32); /* matched callee */
 extern f32 D_80343B64;
 
-void func_802DD03C(u8 *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x968) = 1;
-    M2C_FIELD(arg0, s32 *, 0x944) = 0x82;
-    M2C_FIELD(arg0, s32 *, 0x948) = 0xB4;
-    M2C_FIELD(arg0, s32 *, 0x94C) = 0x8B;
-    func_80303428(arg0 + 0x96C, 0x52, 0.1f, 1.0f);
-    func_80303428(arg0 + 0x9E0, 0x53, 0.1f, 1.0f);
-    func_80303428(arg0 + 0xA54, 0x59, 0.1f, 1.0f);
-    func_80303428(arg0 + 0xAC8, 0x55, 0.1f, 1.0f);
-    func_80303428(arg0 + 0xB3C, 0x51, 0.1f, 1.0f);
-    func_80303428(arg0 + 0xBB0, 0x50, 0.1f, 1.0f);
-    func_80303428(arg0 + 0xC24, 0x58, 0.1f, 1.0f);
-    func_80303428(arg0 + 0xC24, 0x51, 0.1f, 1.0f);
-    func_80303428(arg0 + 0xD0C, 0x57, 0.25f, 1.0f);
-    func_80303428(arg0 + 0xDF4, 0x56, 0.1f, 1.0f);
-    func_80303428(arg0 + 0xE68, 0x54, 0.1f, 1.0f);
+/* Sets the twin-engine vehicle's state fields and registers its part entries (ids 0x50-0x59) with addPartEntry. */ void func_802DD03C(u8 *vehicle) {
+    M2C_FIELD(vehicle, s8 *, 0x968) = 1;
+    M2C_FIELD(vehicle, s32 *, 0x944) = 0x82;
+    M2C_FIELD(vehicle, s32 *, 0x948) = 0xB4;
+    M2C_FIELD(vehicle, s32 *, 0x94C) = 0x8B;
+    addPartEntry(vehicle + 0x96C, 0x52, 0.1f, 1.0f);
+    addPartEntry(vehicle + 0x9E0, 0x53, 0.1f, 1.0f);
+    addPartEntry(vehicle + 0xA54, 0x59, 0.1f, 1.0f);
+    addPartEntry(vehicle + 0xAC8, 0x55, 0.1f, 1.0f);
+    addPartEntry(vehicle + 0xB3C, 0x51, 0.1f, 1.0f);
+    addPartEntry(vehicle + 0xBB0, 0x50, 0.1f, 1.0f);
+    addPartEntry(vehicle + 0xC24, 0x58, 0.1f, 1.0f);
+    addPartEntry(vehicle + 0xC24, 0x51, 0.1f, 1.0f);
+    addPartEntry(vehicle + 0xD0C, 0x57, 0.25f, 1.0f);
+    addPartEntry(vehicle + 0xDF4, 0x56, 0.1f, 1.0f);
+    addPartEntry(vehicle + 0xE68, 0x54, 0.1f, 1.0f);
 }
 

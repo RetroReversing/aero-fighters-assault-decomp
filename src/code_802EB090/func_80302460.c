@@ -18,43 +18,43 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8020164C();
-s32 func_8020372C();
-s32 func_8020664C();
-s32 func_80301D60();
+s32 setEmitterMtx();
+s32 isEmitterActive();
+s32 getChanMatrix();
+s32 resetEmitterSlot();
 s32 func_80302A04();
 
-void func_80302460(u8 *arg0) {
+/* Per-frame pass over the 255 emitter slots: refreshes the active slots' matrices and recycles dead ones. */ void func_80302460(u8 *pool) {
     f32 __repair_pin_0;
-    s32 temp_s3;
+    s32 mtx;
     s32 temp_t0;
-    s32 var_s1;
-    void *temp_s0;
+    s32 slot;
+    void *entry;
     int temp;
 
     func_80302A04();
-    temp_s3 = arg0 + 0x1FE0;
-    func_8020664C(0, 1, temp_s3);
-    var_s1 = 0;
+    mtx = pool + 0x1FE0;
+    getChanMatrix(0, 1, mtx);
+    slot = 0;
     do {
-        temp = var_s1 << 5;
-        temp_s0 = arg0 + temp;
-        if (!(M2C_FIELD(temp_s0, f32 *, 0) < (__repair_pin_0 = 0.0f))) {
-            if (func_8020372C(var_s1) == 0) {
-                if (M2C_FIELD(temp_s0, f32 *, 0) >= (__repair_pin_0 = 0.0f)) {
-                    func_80301D60(arg0, var_s1);
+        temp = slot << 5;
+        entry = pool + temp;
+        if (!(M2C_FIELD(entry, f32 *, 0) < (__repair_pin_0 = 0.0f))) {
+            if (isEmitterActive(slot) == 0) {
+                if (M2C_FIELD(entry, f32 *, 0) >= (__repair_pin_0 = 0.0f)) {
+                    resetEmitterSlot(pool, slot);
                 }
             } else {
-                if (M2C_FIELD(temp_s0, u8 *, 0x1E) != 0) {
-                    func_8020164C(var_s1, temp_s3);
+                if (M2C_FIELD(entry, u8 *, 0x1E) != 0) {
+                    setEmitterMtx(slot, mtx);
                 }
-                if (M2C_FIELD(temp_s0, s32 *, 0x18) < (s32) M2C_FIELD(arg0, u8 *, 0x2020)) {
-                    M2C_FIELD(arg0, u8 *, 0x2020) = var_s1;
+                if (M2C_FIELD(entry, s32 *, 0x18) < (s32) M2C_FIELD(pool, u8 *, 0x2020)) {
+                    M2C_FIELD(pool, u8 *, 0x2020) = slot;
                 }
             }
         }
-        var_s1 = (u8) (var_s1 + 1);
-        temp_t0 = var_s1;
+        slot = (u8) (slot + 1);
+        temp_t0 = slot;
     } while (temp_t0 < 0xFF);
 }
 

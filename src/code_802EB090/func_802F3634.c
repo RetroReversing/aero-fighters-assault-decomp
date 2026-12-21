@@ -3,35 +3,35 @@
 s32 setTextFontIndex(s32);
 s32 update_rgba(s32, s32, s32, s32);
 s32 drawTextAt(s32, s32, s32 *);
-s32 func_8021EC9C();
-s32 func_8022FF90(s32 *);
+s32 flushSpriteDrawRequests();
+s32 strLen(s32 *);
 s32 func_8023072C(s32 *, s32 *, s32);
 extern s32 D_80328790;
-void func_802F3634(s32 arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6)
+/* Formats a clamped count with the %d format and draws it in font 7 at (x, y), offset by the text length. */ void func_802F3634(s32 arg0, u8 x, u8 y, s32 count, s32 countCap, s32 divisor, s32 limit)
 {
-  register s32 var_v1;
-  s32 temp_lo;
-  register s32 var_a2;
-  s32 sp20;
+  register s32 shownCount;
+  s32 scaledCount;
+  register s32 labelValue;
+  s32 text;
   setTextFontIndex(7);
   update_rgba(0xFF, 0xCA, 7, 0xFF);
-  var_v1 = arg4;
-  if (arg3 < var_v1)
+  shownCount = countCap;
+  if (count < shownCount)
   {
-    var_v1 = arg3;
+    shownCount = count;
     if (1)
     {
     }
   }
-  temp_lo = (0, var_v1 / arg5);
-  var_a2 = temp_lo;
-  if ((arg6 / arg5) < temp_lo)
+  scaledCount = (0, shownCount / divisor);
+  labelValue = scaledCount;
+  if ((limit / divisor) < scaledCount)
   {
-    var_a2 = arg3 / arg5;
+    labelValue = count / divisor;
   }
-  func_8023072C(&sp20, &D_80328790, var_a2);
-{u8 k = 6 - func_8022FF90(&sp20) % 6; drawTextAt(arg1 + k * 8, arg2 + 8, &sp20);}
-  func_8021EC9C();
+  func_8023072C(&text, &D_80328790, labelValue);
+{u8 shift = 6 - strLen(&text) % 6; drawTextAt(x + shift * 8, y + 8, &text);}
+  flushSpriteDrawRequests();
 }
 
 

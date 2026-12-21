@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_803021B8(s32, s32, M2C_UNK, s32, s32); /* extern */
+M2C_UNK startSoundEmitter(s32, s32, M2C_UNK, s32, s32); /* extern */
 s32 func_80305E10(M2C_UNK, M2C_UNK);                /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
 void func_802F6270(s32 arg0) {
     s32 sp24;
 
-    sp24 = D_8032AA74;
-    func_803021B8(sp24 + 0x8F4, arg0 + 0x168, 0x2F, func_80305E10(0x2710, 0), 0x38);
+    sp24 = gSlotBase;
+    startSoundEmitter(sp24 + 0x8F4, arg0 + 0x168, 0x2F, func_80305E10(0x2710, 0), 0x38);
 }

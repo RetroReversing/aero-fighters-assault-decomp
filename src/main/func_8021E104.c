@@ -11,22 +11,22 @@ typedef struct {
     u16 nseqobjs;
 } PoolConfig;
 
-s32 func_80231C58(s32, char *, u16 *);
+s32 uvSysPropsCheckCapacity(s32, char *, u16 *);
 extern char sSeqNObjsLabel[];
-extern SeqObj *gRecordPool24;
+extern SeqObj *uvTSeqRecords;
 extern PoolConfig gPoolConfig;
 
 s32 func_8021E104(void) {
     s32 i;
 
     for (i = 0; i < gPoolConfig.nseqobjs; i++) {
-        if (gRecordPool24[i].active == 0) {
-            gRecordPool24[i].active = 1;
-            gRecordPool24[i].field0 = 1;
+        if (uvTSeqRecords[i].active == 0) {
+            uvTSeqRecords[i].active = 1;
+            uvTSeqRecords[i].field0 = 1;
             return i;
         }
     }
-    func_80231C58(i, sSeqNObjsLabel, &gPoolConfig.nseqobjs);
+    uvSysPropsCheckCapacity(i, sSeqNObjsLabel, &gPoolConfig.nseqobjs);
     return 0xFF;
 }
 

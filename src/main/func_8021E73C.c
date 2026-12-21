@@ -1,40 +1,40 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_8022FF40();
-s32 func_8022FF90();
+s32 strFindChar();
+s32 strLen();
 extern f32 gTextScaleX;
 extern s32 gCurFontSpacing;
 
-s32 func_8021E73C(s32 *arg0, u8 *arg1) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_s0;
-    s32 var_s1;
-    u8 *var_s2;
-    u8 temp_a1;
+/* Returns the pixel width of a string: sums each glyph's advance from the font table (newlines skipped, unknown chars use gCurFontSpacing), then scales by gTextScaleX. */ s32 func_8021E73C(s32 *font, u8 *text) {
+    s32 len;
+    s32 glyphPtr;
+    s32 width;
+    s32 i;
+    u8 *p;
+    u8 ch;
 
-    temp_v0 = func_8022FF90(arg1);
-    var_s0 = 0;
-    var_s1 = 0;
-    if (temp_v0 > 0) {
-        var_s2 = arg1;
+    len = strLen(text);
+    width = 0;
+    i = 0;
+    if (len > 0) {
+        p = text;
         do {
-            { u8 *__fence_var_s2; do { __fence_var_s2 = var_s2; } while (0); temp_a1 = *__fence_var_s2; }
-            if (temp_a1 == 0) {
-                return var_s0;
+            { u8 *__fence_var_s2; do { __fence_var_s2 = p; } while (0); ch = *__fence_var_s2; }
+            if (ch == 0) {
+                return width;
             }
-            if (temp_a1 != 0xA) {
-                temp_v0_2 = func_8022FF40(arg0[0], (u32)temp_a1);
-                if (temp_v0_2 != 0) {
-                    var_s0 += *(s16 *)((s8 *)arg0[3] + ((temp_v0_2 - arg0[0]) * 0x10));
+            if (ch != 0xA) {
+                glyphPtr = strFindChar(font[0], (u32)ch);
+                if (glyphPtr != 0) {
+                    width += *(s16 *)((s8 *)font[3] + ((glyphPtr - font[0]) * 0x10));
                 } else {
-                    var_s0 += gCurFontSpacing;
+                    width += gCurFontSpacing;
                 }
             }
-            var_s1 += 1;
-            var_s2++;
-        } while (var_s1 < temp_v0);
+            i += 1;
+            p++;
+        } while (i < len);
     }
-    return (s32) ((f32) var_s0 * gTextScaleX);
+    return (s32) ((f32) width * gTextScaleX);
 }
 

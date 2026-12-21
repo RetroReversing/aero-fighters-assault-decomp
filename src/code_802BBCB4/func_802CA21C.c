@@ -3,7 +3,7 @@
 extern s32 D_8032700C;
 extern u8 D_80327054[];
 extern s32 D_8032709C;
-extern s32 D_8032AA8C;
+extern s32 gCurrentMusicTrack;
 extern u8 D_80348B50[];
 
 typedef struct S_802CA21C {
@@ -27,26 +27,26 @@ typedef struct S_802CA21C {
     u8 f89;
 } S_802CA21C;
 
-void func_802CA21C(S_802CA21C *arg0) {
-    s32 i;
+/* Initializes the music menu state: sets defaults, points the menu at its sound-table and counter buffers, clears the 13-entry track buffer, then fills the first entries from the music track table and the current track. */ void func_802CA21C(S_802CA21C *menu) {
+    s32 idx;
 
-    arg0->f18 = 2;
-    arg0->f19 = 8;
-    arg0->f1B = 0;
-    arg0->f20 = &D_8032700C;
-    arg0->f28 = D_80327054;
-    arg0->f2C = &D_8032709C;
-    arg0->f30 = 0;
-    arg0->f32 = arg0->f19 - 1;
-    arg0->f34 = 1;
-    for (i = 0; i < 13; i++) {
-        arg0->f28[i] = 0;
+    menu->f18 = 2;
+    menu->f19 = 8;
+    menu->f1B = 0;
+    menu->f20 = &D_8032700C;
+    menu->f28 = D_80327054;
+    menu->f2C = &D_8032709C;
+    menu->f30 = 0;
+    menu->f32 = menu->f19 - 1;
+    menu->f34 = 1;
+    for (idx = 0; idx < 13; idx++) {
+        menu->f28[idx] = 0;
     }
-    arg0->f28[0] = D_80348B50[0x4A] - 1;
-    arg0->f28[1] = D_80348B50[0x4B];
-    arg0->f28[2] = D_80348B50[0x4E];
-    arg0->f28[3] = D_80348B50[0x4F];
-    arg0->f28[4] = D_8032AA8C;
-    arg0->f89 = 1;
+    menu->f28[0] = D_80348B50[0x4A] - 1;
+    menu->f28[1] = D_80348B50[0x4B];
+    menu->f28[2] = D_80348B50[0x4E];
+    menu->f28[3] = D_80348B50[0x4F];
+    menu->f28[4] = gCurrentMusicTrack;
+    menu->f89 = 1;
 }
 

@@ -30,13 +30,13 @@ s32 func_803039A0(void *, f32);
 s32 func_80303A74(void *, f32);
 void func_803096C0(f32);
 extern f32 D_80345C68;
-s32 func_803040B0(Obj *arg0, f32 arg1, f32 arg2) {
-  s32 temp_v0 = arg0->state;
-  if (temp_v0 == 2) {
+/* Hit/death state machine: dispatches to the active sub-state handler; in state 0 applies damage and picks the next state. */ s32 func_803040B0(Obj *arg0, f32 arg1, f32 arg2) {
+  s32 hitState = arg0->state;
+  if (hitState == 2) {
     func_803039A0(arg0, arg2);
-  } else if ((temp_v0 ^ 0) == 1) {
+  } else if ((hitState ^ 0) == 1) {
     func_80303A74(arg0, arg2);
-  } else if (temp_v0 == 0) {
+  } else if (hitState == 0) {
     if (arg0->unkE2B != 0) {
       func_803096C0(arg1);
       arg0->inner->sub.set(arg0->inner->get() - arg1);

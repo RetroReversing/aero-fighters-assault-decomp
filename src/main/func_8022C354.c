@@ -5,13 +5,13 @@ extern char sControllerPakTypeName_1[];
 extern char sControllerPakTypeName_2[];
 extern char sControllerPakTypeName_3[];
 extern char sControllerPakTypeName_None[];
-extern s16 gControllerPakType;
-void func_8022C354(void)
+extern s16 gControllerPakTypes;
+/* Debug dump: prints the pak type name for each of the four controller ports. */ void func_8022C354(void)
 {
-  char *var_s1;
-  s16 temp_v0;
-  s32 var_s0;
- var_s1 = &gControllerPakType; do { var_s0 = 0; do { debugPrintf("Controller #%d Type: ", var_s0); temp_v0 = *((s16 *) var_s1); do { switch (temp_v0) { case 1: debugPrintf(sControllerPakTypeName_1);
+  char *typePtr;
+  s16 pakType;
+  s32 port;
+ typePtr = &gControllerPakTypes; do { port = 0; do { debugPrintf("Controller #%d Type: ", port); pakType = *((s16 *) typePtr); do { switch (pakType) { case 1: debugPrintf(sControllerPakTypeName_1);
             break;
 
           case 2:
@@ -32,10 +32,10 @@ void func_8022C354(void)
       while (0);
       if (1)
       {
-        var_s0 += 1; var_s1 += 2;
+        port += 1; typePtr += 2;
       }
     }
-    while (var_s0 != 4);
+    while (port != 4);
   }
   while (0);
 }

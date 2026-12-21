@@ -11,46 +11,46 @@ extern f32 D_80340F10;
 extern f32 D_80340F14;
 extern f32 D_80340F18;
 
-s32 func_802B0004(s32 arg0, f32 arg1) {
-    f32 temp_fv0;
-    f32 var_fv0;
-    f32 var_fv0_2;
-    s32 var_v0;
+/* Rounds the absolute value of distance to an integer, then returns the band code for it (0xA3..0xAE), or 0xFF when it is outside the bands. */ s32 func_802B0004(s32 unusedArg0, f32 distance) {
+    f32 roundedDistance;
+    f32 biasedDistance;
+    f32 biasedAbsDistance;
+    s32 absDistance;
 
-    if (arg1 >= 0.0f) {
-        var_fv0 = arg1 + 0.5f;
+    if (distance >= 0.0f) {
+        biasedDistance = distance + 0.5f;
     } else {
-        var_fv0 = arg1 - 0.5f;
+        biasedDistance = distance - 0.5f;
     }
-    if ((f32) (s32) var_fv0 > 0.0f) {
-        if (arg1 >= 0.0f) {
-            var_fv0_2 = arg1 + 0.5f;
+    if ((f32) (s32) biasedDistance > 0.0f) {
+        if (distance >= 0.0f) {
+            biasedAbsDistance = distance + 0.5f;
         } else {
-            var_fv0_2 = arg1 - 0.5f;
+            biasedAbsDistance = distance - 0.5f;
         }
-        var_v0 = (s32) var_fv0_2;
+        absDistance = (s32) biasedAbsDistance;
     } else {
-        if (arg1 >= 0.0f) {
-            var_fv0_2 = arg1 + 0.5f;
+        if (distance >= 0.0f) {
+            biasedAbsDistance = distance + 0.5f;
         } else {
-            var_fv0_2 = arg1 - 0.5f;
+            biasedAbsDistance = distance - 0.5f;
         }
-        var_v0 = -(s32) var_fv0_2;
+        absDistance = -(s32) biasedAbsDistance;
     }
-    temp_fv0 = (f32) var_v0;
-    if ((D_80340EF8 <= temp_fv0) && (temp_fv0 < D_80340EFC)) {
+    roundedDistance = (f32) absDistance;
+    if ((D_80340EF8 <= roundedDistance) && (roundedDistance < D_80340EFC)) {
         return 0xA3;
     }
-    if ((D_80340F00 <= temp_fv0) && (temp_fv0 < D_80340F04)) {
+    if ((D_80340F00 <= roundedDistance) && (roundedDistance < D_80340F04)) {
         return 0xA5;
     }
-    if ((D_80340F08 <= temp_fv0) && (temp_fv0 < D_80340F0C)) {
+    if ((D_80340F08 <= roundedDistance) && (roundedDistance < D_80340F0C)) {
         return 0xA9;
     }
-    if ((D_80340F10 <= temp_fv0) && (temp_fv0 < D_80340F14)) {
+    if ((D_80340F10 <= roundedDistance) && (roundedDistance < D_80340F14)) {
         return 0xAC;
     }
-    if (D_80340F18 <= temp_fv0) {
+    if (D_80340F18 <= roundedDistance) {
         return 0xAE;
     }
     return 0xFF;

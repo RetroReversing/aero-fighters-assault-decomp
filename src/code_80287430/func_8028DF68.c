@@ -20,62 +20,62 @@ extern f32 D_8033EF54;
 extern f32 D_8033EF58;
 extern f32 D_8033EF5C;
 extern f32 D_8033EF60;
-extern f32 D_8033EF64;
+extern f32 gPulseIntensityScale;
 
-void func_8028DF68(void *arg0, s16 arg1) {
-  f32 temp_fv0_4;
-  s32 temp_ft4;
-  f32 temp;
-  f32 scaled;
-  switch (arg1)
+/* Steps the pulse phase up and down within the bounds of its mode, then writes the resulting intensity (0..255) to the pulse's two colour channels. */ void func_8028DF68(void *pulse, s16 mode) {
+  f32 phase;
+  s32 level;
+  f32 fraction;
+  f32 scaledLevel;
+  switch (mode)
   {
     case 1:
-    if (((*(f32 *)((s8 *)arg0 + 4))) < 3.0f)
+    if (((*(f32 *)((s8 *)pulse + 4))) < 3.0f)
     {
-      (*(f32 *)((s8 *)arg0 + 4)) = (f32) (((*(f32 *)((s8 *)arg0 + 4))) + D_8033EF4C);
+      (*(f32 *)((s8 *)pulse + 4)) = (f32) (((*(f32 *)((s8 *)pulse + 4))) + D_8033EF4C);
     }
-    if ((*(f32 *)((s8 *)arg0 + 4)) > 3.0f)
+    if ((*(f32 *)((s8 *)pulse + 4)) > 3.0f)
     {
-      (*(f32 *)((s8 *)arg0 + 4)) = (f32) ((*(f32 *)((s8 *)arg0 + 4)) - D_8033EF50);
+      (*(f32 *)((s8 *)pulse + 4)) = (f32) ((*(f32 *)((s8 *)pulse + 4)) - D_8033EF50);
     }
     break;
     case 2:
-    if (((*(f32 *)((s8 *)arg0 + 4))) < 2.5f)
+    if (((*(f32 *)((s8 *)pulse + 4))) < 2.5f)
     {
-      (*(f32 *)((s8 *)arg0 + 4)) = (f32) (((*(f32 *)((s8 *)arg0 + 4))) + D_8033EF54);
+      (*(f32 *)((s8 *)pulse + 4)) = (f32) (((*(f32 *)((s8 *)pulse + 4))) + D_8033EF54);
     }
-    if ((*(f32 *)((s8 *)arg0 + 4)) > 2.5f)
+    if ((*(f32 *)((s8 *)pulse + 4)) > 2.5f)
     {
-      (*(f32 *)((s8 *)arg0 + 4)) = (f32) ((*(f32 *)((s8 *)arg0 + 4)) - D_8033EF58);
+      (*(f32 *)((s8 *)pulse + 4)) = (f32) ((*(f32 *)((s8 *)pulse + 4)) - D_8033EF58);
     }
     break;
     case 3:
     case 4:
-    (*(f32 *)((s8 *)arg0 + 4)) = 0.0f;
+    (*(f32 *)((s8 *)pulse + 4)) = 0.0f;
     break;
     case 0:
-    if (((*(f32 *)((s8 *)arg0 + 4))) < 1.5f)
+    if (((*(f32 *)((s8 *)pulse + 4))) < 1.5f)
     {
-      (*(f32 *)((s8 *)arg0 + 4)) = (f32) (((*(f32 *)((s8 *)arg0 + 4))) + D_8033EF5C);
+      (*(f32 *)((s8 *)pulse + 4)) = (f32) (((*(f32 *)((s8 *)pulse + 4))) + D_8033EF5C);
     }
-    if ((*(f32 *)((s8 *)arg0 + 4)) > 1.5f)
+    if ((*(f32 *)((s8 *)pulse + 4)) > 1.5f)
     {
-      (*(f32 *)((s8 *)arg0 + 4)) = (f32) ((*(f32 *)((s8 *)arg0 + 4)) - D_8033EF60);
+      (*(f32 *)((s8 *)pulse + 4)) = (f32) ((*(f32 *)((s8 *)pulse + 4)) - D_8033EF60);
     }
     break;
   }
-  temp = (*(f32 *)((s8 *)arg0 + 4)) * D_8033EF64;
-  temp_fv0_4 = (*(f32 *)((s8 *)arg0 + 4));
-  (*(f32 *)((s8 *)arg0 + 0x4A4)) = 1.5f;
-  (*(f32 *)((s8 *)arg0 + 0x49C)) = 1.5f;
-  (*(f32 *)((s8 *)arg0 + 0x594)) = 1.5f;
-  (*(f32 *)((s8 *)arg0 + 0x58C)) = 1.5f;
-  (*(f32 *)((s8 *)arg0 + 0x4A0)) = temp_fv0_4;
-  (*(f32 *)((s8 *)arg0 + 0x590)) = temp_fv0_4;
-  scaled = temp * 255.0f;
-  temp_ft4 = (s32) scaled;
-  (*(s16 *)((s8 *)arg0 + 0x4D4)) = (s16) temp_ft4;
-  (*(s16 *)((s8 *)arg0 + 0x5C4)) = (s16) temp_ft4;
+  fraction = (*(f32 *)((s8 *)pulse + 4)) * gPulseIntensityScale;
+  phase = (*(f32 *)((s8 *)pulse + 4));
+  (*(f32 *)((s8 *)pulse + 0x4A4)) = 1.5f;
+  (*(f32 *)((s8 *)pulse + 0x49C)) = 1.5f;
+  (*(f32 *)((s8 *)pulse + 0x594)) = 1.5f;
+  (*(f32 *)((s8 *)pulse + 0x58C)) = 1.5f;
+  (*(f32 *)((s8 *)pulse + 0x4A0)) = phase;
+  (*(f32 *)((s8 *)pulse + 0x590)) = phase;
+  scaledLevel = fraction * 255.0f;
+  level = (s32) scaledLevel;
+  (*(s16 *)((s8 *)pulse + 0x4D4)) = (s16) level;
+  (*(s16 *)((s8 *)pulse + 0x5C4)) = (s16) level;
 }
 
 

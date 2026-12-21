@@ -9,20 +9,20 @@ typedef struct {
     f32 m74;
 } Rec;
 
-void func_80201A18(s32 arg0, f32 arg1) {
-    s32 temp;
-    u8 *p = (u8 *)&arg0 + 3;
+/* Sets the playback pitch multiplier (0.0..2.0) of audio emitter emitId, after asserting that the id and pitch are in range. */ void func_80201A18(s32 emitId, f32 pitch) {
+    s32 idx;
+    u8 *idPtr = (u8 *)&emitId + 3;
 
-    if ((temp = *p) >= gNumEmitters) {
+    if ((idx = *idPtr) >= gNumEmitters) {
         func_80231C9C("emitId < AUD_NEMITTERS", "_aobj.c", 0x1A1);
     }
-    if (temp < gNumEmitters) {
-        if (!(arg1 > 0.0f)) {
+    if (idx < gNumEmitters) {
+        if (!(pitch > 0.0f)) {
             func_80231C9C("pitch > 0.0f", "_aobj.c", 0x1A3);
         }
-        if (!(arg1 <= 2.0f)) {
+        if (!(pitch <= 2.0f)) {
             func_80231C9C("pitch <= 2.0f", "_aobj.c", 0x1A4);
         }
-        ((Rec *)(gEmitterPool + *p * 0xB4))->m74 = arg1;
+        ((Rec *)(gEmitterPool + *idPtr * 0xB4))->m74 = pitch;
     }
 }

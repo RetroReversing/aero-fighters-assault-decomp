@@ -20,24 +20,24 @@ extern f32 m2c_fbits;
 
 s32 func_80200B20(s32, s32, s32);       /* extern */
 s32 uvDobjSetModel(s32, s16);                    /* extern */
-s32 func_8021B4B0(s32, s32, void *);        /* extern */
+s32 getEntityPartMatrix(s32, s32, void *);        /* extern */
 s32 uvDobjSetFlags(s32, s32);                /* extern */
 s32 uvDobjAllocId();                                /* extern */
-s32 func_80224CA8(s32);                     /* extern */
+s32 loadLevelDs(s32);                     /* extern */
 s16 func_802AED98(void *);                          /* extern */
 s32 mtxRotateAxis(void *, s32, s32);    /* extern */
 s32 math_mtx4Identity(void *);                  /* extern */
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern f32 D_8033FEB8;
 
 /* Sets up an item pickup object: allocates its dobjs, sets their models and matrices, and picks the item model from its code. */ void func_802985B4(u8 *item) {
     void *state;
 
-    state = D_8032AA74;
-    func_80224CA8(0x3F);
-    func_80224CA8(0x4E);
-    func_80224CA8(0xA);
-    func_80224CA8(0x26);
+    state = gSlotBase;
+    loadLevelDs(0x3F);
+    loadLevelDs(0x4E);
+    loadLevelDs(0xA);
+    loadLevelDs(0x26);
     (*(f32 *)((s8 *)item + 0xBCC)) = 0.0f;
     math_mtx4Identity(item + 0xCB0);
     (*(s8 *)((s8 *)state + 0x716D)) = 0x64;
@@ -46,7 +46,7 @@ extern f32 D_8033FEB8;
     uvDobjSetModel((*(s32 *)((s8 *)item + 0xB7C)), 0x51);
     uvDobjSetFlags((*(s32 *)((s8 *)item + 0xB7C)), 0);
     math_mtx4Identity((item + 0xC70));
-    func_8021B4B0((*(s32 *)((s8 *)item + 0xB7C)), 0, (item + 0xC70));
+    getEntityPartMatrix((*(s32 *)((s8 *)item + 0xB7C)), 0, (item + 0xC70));
     uvDobjSetFlags((*(s32 *)((s8 *)item + 0xB7C)), 2);
     (*(s32 *)((s8 *)item + 0xBD0)) = uvDobjAllocId();
     uvDobjSetFlags((*(s32 *)((s8 *)item + 0xBD0)), 2);
@@ -60,7 +60,7 @@ extern f32 D_8033FEB8;
     (*(f32 *)((s8 *)item + 0xBBC)) = (f32) D_8033FEB8;
     (*(f32 *)((s8 *)item + 0xBC0)) = 260.0f;
     (*(f32 *)((s8 *)item + 0xBC4)) = 3.0f;
-    func_8021B4B0((*(s32 *)((s8 *)item + 0xB88)), 0, (item + 0xB8C));
+    getEntityPartMatrix((*(s32 *)((s8 *)item + 0xB88)), 0, (item + 0xB8C));
     (*(s8 *)((s8 *)item + 0xC6C)) = 0;
     (*(s16 *)((s8 *)item + 0xC20)) = 4;
     (*(s16 *)((s8 *)item + 0xB82)) = 7;

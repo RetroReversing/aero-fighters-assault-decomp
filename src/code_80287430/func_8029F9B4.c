@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80320CFC(void *, u8);
+void setObjSoundState(void *, u8);
 void func_8029F9B4(u8 *arg0, u8 arg1) {
     void *temp_v0;
-    func_80320CFC(arg0, arg1);
+    setObjSoundState(arg0, arg1);
     temp_v0 = M2C_FIELD(arg0, s32 **, 0x130);
     M2C_FIELD(temp_v0, s32 (**)(void *), 0x7C)(M2C_FIELD(temp_v0, s16 *, 0x78) + arg0 + 0x80);
 }

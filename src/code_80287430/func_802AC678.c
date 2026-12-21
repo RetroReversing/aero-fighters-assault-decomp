@@ -6,13 +6,13 @@ extern u8 sGameMode;
 s32 setTextFontIndex();
 s32 update_rgba();
 s32 drawTextAt();
-s32 func_8021EC9C();
+s32 flushSpriteDrawRequests();
 s32 geomVtxRecAppend();
 s32 uvVtxSavePos();
-s32 func_8021FB54();
+s32 drawFillRect();
 s32 uvVtxEndPoly();
 s32 func_8022149C();
-s32 func_80221B2C();
+s32 uploadModelMtx();
 s32 func_80221F44(f32, f32, f32, f32);
 s32 func_80222AE0();
 s32 gfxPopMatrix();
@@ -22,9 +22,9 @@ s32 uvGfxStateSetFlags();
 s32 math_mtx4Identity();
 s32 math_mtx4Ortho(void *, f32, f32, f32, f32);
 s32 func_8023072C();
-f32 func_802AED64();
+f32 getActorDistSq();
 s32 textCenteredX();
-s32 func_802CEE34();
+s32 emitQuadPoly();
 /* Draws the screen border frame; on stage 0xC it draws a debug stage banner at the top or bottom instead. */ void func_802AC678(void *state, u8 atBottom)
 {
   s32 bannerY;
@@ -35,7 +35,7 @@ s32 func_802CEE34();
   {
     uvGfxStatePush();
     math_mtx4Ortho(mtxBuf, 16.0f, 304.0f, 16.0f, 224.0f);
-    func_80221B2C(mtxBuf);
+    uploadModelMtx(mtxBuf);
     math_mtx4Identity(mtxBuf);
     func_8022149C(mtxBuf);
     do
@@ -51,7 +51,7 @@ s32 func_802CEE34();
       {
         if ((*((s32 *) (((char *) state) + 0x4C00))) & 4)
         {
-          func_8023072C(&bannerText, sDebugStageFmtValue, (s32) (func_802AED64(state) - (*((f32 *) (((char *) state) + 0x32A8)))));
+          func_8023072C(&bannerText, sDebugStageFmtValue, (s32) (getActorDistSq(state) - (*((f32 *) (((char *) state) + 0x32A8)))));
         }
         else
         {
@@ -84,20 +84,20 @@ s32 func_802CEE34();
       if (atBottom != 0)
       {
         barY = bannerY - 8;
-        func_802CEE34(0, barY, 0x89, bannerY, 0, 0, 0, 0xFF);
-        func_802CEE34(0xB7, barY, 0x140, bannerY, 0, 0, 0, 0xFF);
+        emitQuadPoly(0, barY, 0x89, bannerY, 0, 0, 0, 0xFF);
+        emitQuadPoly(0xB7, barY, 0x140, bannerY, 0, 0, 0, 0xFF);
         func_80222AE0(0, 0x140, 0, 0xF0);
         func_80221F44(0, 0, 0, 255.0f);
-        func_8021FB54(0, 0, 0x10, 0xF0);
-        func_8021FB54(0x12F, 0, 0x140, 0xF0);
-        func_8021FB54(0, 0xE2, 0x140, 0xF0);
+        drawFillRect(0, 0, 0x10, 0xF0);
+        drawFillRect(0x12F, 0, 0x140, 0xF0);
+        drawFillRect(0, 0xE2, 0x140, 0xF0);
       }
       else
       {
-        func_802CEE34(0, barY, 0x89, bannerY, 0, 0, 0, 0xFF);
-        func_802CEE34(0xB7, barY, 0x140, bannerY, 0, 0, 0, 0xFF);
+        emitQuadPoly(0, barY, 0x89, bannerY, 0, 0, 0, 0xFF);
+        emitQuadPoly(0xB7, barY, 0x140, bannerY, 0, 0, 0, 0xFF);
       }
-      func_8021EC9C();
+      flushSpriteDrawRequests();
     }
     gfxPopMatrix();
     uvGfxStatePop();
@@ -105,8 +105,8 @@ s32 func_802CEE34();
   }
   func_80222AE0(0, 0x140, 0, 0xF0);
   func_80221F44(0, 0, 0, 255.0f);
-  func_8021FB54(0, 0, 0x10, 0xF0);
-  func_8021FB54(0, 0, 0x140, 0xF);
-  func_8021FB54(0x12F, 0, 0x140, 0xF0);
-  func_8021FB54(0, 0xE2, 0x140, 0xF0);
+  drawFillRect(0, 0, 0x10, 0xF0);
+  drawFillRect(0, 0, 0x140, 0xF);
+  drawFillRect(0x12F, 0, 0x140, 0xF0);
+  drawFillRect(0, 0xE2, 0x140, 0xF0);
 }

@@ -18,26 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80303428(u8 *, s32, f32, f32); /* matched callee */
+void addPartEntry(u8 *, s32, f32, f32); /* matched callee */
 extern f32 D_80343B6C;
 
-void func_802DD2A8(u8 *arg0) {
-    f32 temp_fs1;
+/* Sets the HVR tank's flag and sound/effect ids, then registers its ten part entries with addPartEntry. */ void func_802DD2A8(u8 *tank) {
+    f32 partSize;
 
-    temp_fs1 = 0.1f;
-    M2C_FIELD(arg0, s8 *, 0x968) = 1;
-    M2C_FIELD(arg0, s32 *, 0x948) = 0xB5;
-    M2C_FIELD(arg0, s32 *, 0x944) = 0xB7;
-    M2C_FIELD(arg0, s32 *, 0x94C) = 0x8B;
-    func_80303428(arg0 + 0x96C, 0x64, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0x9E0, 0x65, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xA54, 0x6E, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xAC8, 0x66, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xB3C, 0x63, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xBB0, 0x62, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xC24, 0x68, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xD0C, 0x67, 0.3f, 1.0f);
-    func_80303428(arg0 + 0xDF4, 0x6D, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xE68, 0x6C, temp_fs1, 1.0f);
+    partSize = 0.1f;
+    M2C_FIELD(tank, s8 *, 0x968) = 1;
+    M2C_FIELD(tank, s32 *, 0x948) = 0xB5;
+    M2C_FIELD(tank, s32 *, 0x944) = 0xB7;
+    M2C_FIELD(tank, s32 *, 0x94C) = 0x8B;
+    addPartEntry(tank + 0x96C, 0x64, partSize, 1.0f);
+    addPartEntry(tank + 0x9E0, 0x65, partSize, 1.0f);
+    addPartEntry(tank + 0xA54, 0x6E, partSize, 1.0f);
+    addPartEntry(tank + 0xAC8, 0x66, partSize, 1.0f);
+    addPartEntry(tank + 0xB3C, 0x63, partSize, 1.0f);
+    addPartEntry(tank + 0xBB0, 0x62, partSize, 1.0f);
+    addPartEntry(tank + 0xC24, 0x68, partSize, 1.0f);
+    addPartEntry(tank + 0xD0C, 0x67, 0.3f, 1.0f);
+    addPartEntry(tank + 0xDF4, 0x6D, partSize, 1.0f);
+    addPartEntry(tank + 0xE68, 0x6C, partSize, 1.0f);
 }
 

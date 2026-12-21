@@ -40,27 +40,27 @@ extern s32 D_80323534;
 extern s32 D_80323548;
 extern s32 D_80323568;
 
-void func_8028BF84(Obj *arg0, s32 arg1) {
+/* Allocates a display object for the model, sets its flags and sub-object, and applies the default scale and the model's extra animation call for ids 0x7D and 0x8C. */ void func_8028BF84(Obj *obj, s32 modelId) {
     Sub *sub;
 
-    arg0->unk4 = uvDobjAllocId();
-    if (arg0->unk4 == 0xFFFF) {
+    obj->unk4 = uvDobjAllocId();
+    if (obj->unk4 == 0xFFFF) {
         debugPrintf(&D_80323534, &D_80323548, &D_80323568, 0x43);
     }
-    uvDobjSetModel(arg0->unk4, arg1);
-    uvDobjSetFlags(arg0->unk4, 3);
-    sub = &arg0->unk1A4;
-    arg0->unkC = sub;
-    arg0->unkC->unkD8->unkA4(arg0->unkC->unkD8->unkA0 + (u8 *)arg0->unkC, arg0->unk4, arg0->unkC);
+    uvDobjSetModel(obj->unk4, modelId);
+    uvDobjSetFlags(obj->unk4, 3);
+    sub = &obj->unk1A4;
+    obj->unkC = sub;
+    obj->unkC->unkD8->unkA4(obj->unkC->unkD8->unkA0 + (u8 *)obj->unkC, obj->unk4, obj->unkC);
     func_802D378C(sub);
-    arg0->unk44 = 1.0f;
-    func_80318E00(arg0, 1.0f);
-    arg0->unk1C = 1;
-    if (arg1 == 0x7D) {
-        arg0->unk1A0->unkBC(arg0->unk1A0->unkB8 + (u8 *)arg0, 0x18);
+    obj->unk44 = 1.0f;
+    func_80318E00(obj, 1.0f);
+    obj->unk1C = 1;
+    if (modelId == 0x7D) {
+        obj->unk1A0->unkBC(obj->unk1A0->unkB8 + (u8 *)obj, 0x18);
     }
-    if (arg1 == 0x8C) {
-        arg0->unk1A0->unkBC(arg0->unk1A0->unkB8 + (u8 *)arg0, 0x2A);
+    if (modelId == 0x8C) {
+        obj->unk1A0->unkBC(obj->unk1A0->unkB8 + (u8 *)obj, 0x2A);
     }
 }
 

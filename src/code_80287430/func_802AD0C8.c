@@ -9,10 +9,10 @@ M2C_UNK drawPauseMenu(void *, M2C_UNK);
 M2C_UNK drawScreenFrame(void *, M2C_UNK);
 s32 func_802AFD20(void *);
 s32 func_802BCC2C(void *);
-M2C_UNK func_802BCC34(void *, s32, s32, M2C_UNK);
+M2C_UNK drawTargetHud(void *, s32, s32, M2C_UNK);
 M2C_UNK func_802D7314(void *);
 M2C_UNK func_802E555C(void *);
-s32 func_80317D90(void *);
+s32 getVehicleActive(void *);
 M2C_UNK func_8031A79C(M2C_UNK);
 s32 func_80320CE0(void *);
 M2C_UNK math_mtx4Identity(void *);
@@ -55,10 +55,10 @@ extern u8 sGameMode;
                     func_802D7314(((void **)(state + 0x664C))[idx]);
                 }
             }
-            if (func_80317D90(state + 0x365C) != 0) {
+            if (getVehicleActive(state + 0x365C) != 0) {
                 func_802E555C(state + 0x365C);
             }
-            if (func_80317D90(state + 0x4E3C) != 0) {
+            if (getVehicleActive(state + 0x4E3C) != 0) {
                 func_802E555C(state + 0x4E3C);
             }
             func_8031A79C(1);
@@ -72,9 +72,9 @@ extern u8 sGameMode;
         M2C_FIELD(state, f32 *, 0x71A8) = 8.0f;
         if ((func_802BCC2C(state + 0x6368) != 0) && (func_802AFD20(state) == 0)) {
             if ((M2C_FIELD(state, s32 *, 0x65B4) == 5) || (M2C_FIELD(state, s32 *, 0x65B4) == 0xB) || (M2C_FIELD(state, s32 *, 0x65B4) == 9)) {
-                func_802BCC34(state + 0x6368, M2C_FIELD(state, s32 *, 0x32A8), M2C_FIELD(state, s32 *, 0x32B0), 1);
+                drawTargetHud(state + 0x6368, M2C_FIELD(state, s32 *, 0x32A8), M2C_FIELD(state, s32 *, 0x32B0), 1);
             } else {
-                func_802BCC34(state + 0x6368, M2C_FIELD(state, s32 *, 0x32A8), M2C_FIELD(state, s32 *, 0x32B0), 0);
+                drawTargetHud(state + 0x6368, M2C_FIELD(state, s32 *, 0x32A8), M2C_FIELD(state, s32 *, 0x32B0), 0);
             }
         }
     }

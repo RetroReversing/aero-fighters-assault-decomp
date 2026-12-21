@@ -18,8 +18,8 @@ typedef union {
     s64 align;
 } MtxF;
 
-s32 func_802215C8(LookAt *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-s32 func_8022A2F0(void *, void *);
+s32 uvGfxSetLookat(LookAt *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+s32 mtxInvertRigid(void *, void *);
 s32 debugPrintf(void *);
 extern u16 D_8024E874;
 extern char D_80253854[];
@@ -28,29 +28,29 @@ extern s32 D_80273BC0;
 extern LookAt D_80273BC8[][0x1E];
 extern char D_802743B0[];
 
-void func_802219B8(void *arg0_in)
+/* Adds a lookat for the actor's position, computed from the inverted view matrix, to the current look slot, then emits two display-list commands that load its two lights. */
+void func_802219B8(void *actor)
 {
-    MtxF sp38;
+    MtxF viewInv;
 
     if (D_80273BC0 >= 0x1E) {
         debugPrintf(D_80253854);
         return;
     }
-    func_8022A2F0(&sp38, D_802743B0);
-    func_802215C8(&D_80273BC8[D_8024E874][D_80273BC0],
-                  sp38.mf[3][0], sp38.mf[3][1], sp38.mf[3][2],
-                  *(f32 *)((s8 *)arg0_in + 0x30), *(f32 *)((s8 *)arg0_in + 0x34), *(f32 *)((s8 *)arg0_in + 0x38),
-                  sp38.mf[1][0], sp38.mf[1][1], sp38.mf[1][2]);
+    mtxInvertRigid(&viewInv, D_802743B0);
+    uvGfxSetLookat(&D_80273BC8[D_8024E874][D_80273BC0],
+                   viewInv.mf[3][0], viewInv.mf[3][1], viewInv.mf[3][2],
+                   *(f32 *)((s8 *)actor + 0x30), *(f32 *)((s8 *)actor + 0x34), *(f32 *)((s8 *)actor + 0x38),
+                   viewInv.mf[1][0], viewInv.mf[1][1], viewInv.mf[1][2]);
     {
-        Gfx *_g = D_80273B90++;
-        _g->w0 = 0x03840010;
-        _g->w1 = (u32)&D_80273BC8[D_8024E874][D_80273BC0].l[0];
+        Gfx *gfx = D_80273B90++;
+        gfx->w0 = 0x03840010;
+        gfx->w1 = (u32)&D_80273BC8[D_8024E874][D_80273BC0].l[0];
     }
     {
-        Gfx *_g = D_80273B90++;
-        _g->w0 = 0x03820010;
-        _g->w1 = (u32)&D_80273BC8[D_8024E874][D_80273BC0].l[1];
+        Gfx *gfx = D_80273B90++;
+        gfx->w0 = 0x03820010;
+        gfx->w1 = (u32)&D_80273BC8[D_8024E874][D_80273BC0].l[1];
     }
     D_80273BC0 += 1;
 }
-

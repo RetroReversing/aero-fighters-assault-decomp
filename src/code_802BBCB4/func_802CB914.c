@@ -18,10 +18,10 @@ M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, s32);           /* extern */
 s32 textCenteredX(s32, M2C_UNK, M2C_UNK);           /* extern */
-M2C_UNK func_802CEE34(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
+M2C_UNK emitQuadPoly(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 
 void func_802CB914(s32 arg0, s32 arg1) {
-    func_802CEE34(0x19, 0xBF, 0x126, 0xD1, 0, 0, 0, 0xFF);
+    emitQuadPoly(0x19, 0xBF, 0x126, 0xD1, 0, 0, 0, 0xFF);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     setTextFontIndex(0);
     drawTextAt(textCenteredX(arg1, 0x19, 0x126), 0xC4, arg1);

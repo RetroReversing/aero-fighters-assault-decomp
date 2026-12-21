@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80320CFC();
+s32 setObjSoundState();
 
 void func_8029FD84(s32 arg0) {
-    func_80320CFC(arg0, 0);
+    setObjSoundState(arg0, 0);
 }
 

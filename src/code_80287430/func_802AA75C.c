@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8029FCDC(void *, s32, s32, s32, f32, f32, s32); /* extern */
-void *func_802A2EB0(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+void *acquirePoolSlotAlt(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326144;
 
 void *func_802AA75C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     u8 *temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = func_802A2EB0(arg0 + 0x6E58, arg0 + 0x6E60, 2, arg0 + 0x6E61, &D_80326144);
+    temp_v0 = acquirePoolSlotAlt(arg0 + 0x6E58, arg0 + 0x6E60, 2, arg0 + 0x6E61, &D_80326144);
     if (temp_v0 != NULL) {
         do { func_8029FCDC(temp_v0, arg1, arg2, arg3, arg4, arg5, arg6); } while (0);
         temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x7C);

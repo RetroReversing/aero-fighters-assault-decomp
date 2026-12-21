@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK initBossStage(void *, M2C_UNK, M2C_UNK, void *, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8028DB0C(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_8028DD58(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK setObjValueList(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8028DE50(void *, M2C_UNK, M2C_UNK *);  /* extern */
 extern M2C_UNK D_80326DF4;
 extern M2C_UNK D_80326E08;
@@ -26,22 +26,22 @@ extern M2C_UNK D_80326E5C;
 extern M2C_UNK D_80326EAC;
 extern M2C_UNK D_80326EC4;
 
-s32 func_802C92C0(void *arg0, s32 arg1, M2C_UNK arg2) {
-    void *temp_s0;
+/* Sets up the ICE CAVE stage: stores the stage id, loads the level's data blocks, and initialises its object and boss tables. */ s32 func_802C92C0(void *stage, s32 stageId, M2C_UNK arg2) {
+    void *stageObjs;
 
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
-    func_80224CA8(0x4C);
-    func_80224CA8(0x2F);
-    func_80224CA8(0x4E);
-    func_80224CA8(0x20);
-    func_80224CA8(0x4D);
-    temp_s0 = (unsigned char *) arg0 + 0x70;
-    initBossStage(temp_s0, 0xE, 5, arg0, &D_80326EC4, 4);
-    func_8028DD58(temp_s0, 1, 5, &D_80326DF4);
-    func_8028DD58(temp_s0, 2, 8, &D_80326E08);
-    func_8028DD58(temp_s0, 3, 0xD, &D_80326E28);
-    func_8028DB0C(temp_s0, &D_80326E5C);
-    func_8028DE50(temp_s0, 2, &D_80326EAC);
+    M2C_FIELD(stage, s32 *, 0x14) = stageId;
+    loadLevelDs(0x4C);
+    loadLevelDs(0x2F);
+    loadLevelDs(0x4E);
+    loadLevelDs(0x20);
+    loadLevelDs(0x4D);
+    stageObjs = (unsigned char *) stage + 0x70;
+    initBossStage(stageObjs, 0xE, 5, stage, &D_80326EC4, 4);
+    setObjValueList(stageObjs, 1, 5, &D_80326DF4);
+    setObjValueList(stageObjs, 2, 8, &D_80326E08);
+    setObjValueList(stageObjs, 3, 0xD, &D_80326E28);
+    func_8028DB0C(stageObjs, &D_80326E5C);
+    func_8028DE50(stageObjs, 2, &D_80326EAC);
     return 1;
 }
 

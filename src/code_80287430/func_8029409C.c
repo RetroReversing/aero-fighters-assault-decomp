@@ -6,11 +6,11 @@ void func_802FA278();
 void func_802FA298();
 void math_mtx4Identity(float *);
 s32 func_80200B20(s32, s32, f32);
-s32 func_8021B4B0();
-s32 func_8022A614();
+s32 getEntityPartMatrix();
+s32 buildFacingMatrix();
 s32 drawStaffRoll();
 s32 func_80304B04(f32 *, s32, f32);
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern f32 D_8033FB00;
 extern f32 D_8033FB04;
 extern f32 D_8033FB08;
@@ -27,7 +27,7 @@ extern char D_803481A0[];
     
     u8 spAC[0x30];
 
-    stateBase = D_8032AA74;
+    stateBase = gSlotBase;
     *(f32 *)(vehicle + 0x1C) += dt;
     if (vehicle[0xD0] != 0) {
       u8 sp6C[0x40];
@@ -49,15 +49,15 @@ extern char D_803481A0[];
         func_802FA298(stateBase + 0x10, sp6C);
         partStateCopy = stateBase + 0x10;
         func_802FA278(partStateCopy, sp6C);
-        func_8022A614(spAC, rotorMtx, sp6C);
+        buildFacingMatrix(spAC, rotorMtx, sp6C);
         func_802FA298(partStateCopy, spAC);
-        func_8021B4B0(*(s32 *)(vehicle + 0xC8), 0, rotorMtx);
+        getEntityPartMatrix(*(s32 *)(vehicle + 0xC8), 0, rotorMtx);
     }
     if (vehicle[0x12E] != 0) {
       u8 sp28[0x44];
         func_802FA278(stateBase + 0x10, sp28);
         partState = stateBase + 0x10;
-        func_8022A614(spAC, vehicle + 0x80, sp28);
+        buildFacingMatrix(spAC, vehicle + 0x80, sp28);
         func_802FA298(partState, spAC);
     }
     if (vehicle[0xC1] != 0) {
@@ -72,7 +72,7 @@ extern char D_803481A0[];
     if (vehicle[0x12F] != 0) {
         sideMtx = (f32 *)(vehicle + 0x80);
         mtxTranslateBy(vehicle + 0x80, 0.0f, -0.5f, 0.0f);
-        func_8021B4B0(*(s32 *)(vehicle + 0x78), 0, sideMtx);
+        getEntityPartMatrix(*(s32 *)(vehicle + 0x78), 0, sideMtx);
     }
     drawStaffRoll(D_803481A0);
     return 1;

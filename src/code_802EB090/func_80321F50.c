@@ -8,7 +8,7 @@ void func_80318E94(void *, s32);
 void func_80318F88(void *, f32);
 s32 func_802AB22C(s32, void *);
 s32 initHvrTank(void *);
-s32 func_80318C1C(void *, f32);
+s32 setObjectAngle(void *, f32);
 
 void func_80321F50(u8 *arg0) {
     s32 var_s2;
@@ -37,7 +37,7 @@ void func_80321F50(u8 *arg0) {
     func_802BD5EC(temp_s0, 0xC, -20.0f, -1365.0f, 170.0f);
     func_802BD5EC(temp_s0, 0xD, -6.0f, 1575.0f, 170.0f);
     func_802BD5EC(temp_s0, 0xE, 124.0f, 3200.0f, 170.0f);
-    func_80318C1C(temp_s0, 0.0f);
+    setObjectAngle(temp_s0, 0.0f);
     temp_s0_2 = arg0 + 0x142C;
     initHvrTank(temp_s0_2);
     func_802BD5EC(temp_s0_2, 0, -100.0f, 80.0f, 170.0f);
@@ -55,7 +55,7 @@ void func_80321F50(u8 *arg0) {
     func_802BD5EC(temp_s0_2, 0xC, 230.0f, -2710.0f, 170.0f);
     func_802BD5EC(temp_s0_2, 0xD, -17.0f, -2720.0f, 170.0f);
     func_802BD5EC(temp_s0_2, 0xE, -20.0f, -1365.0f, 170.0f);
-    func_80318C1C(temp_s0_2, 180.0f);
+    setObjectAngle(temp_s0_2, 180.0f);
     temp_s0_3 = arg0 + 0x1C4C;
     initHvrTank(temp_s0_3);
     func_802BD5EC(temp_s0_3, 0, 60.0f, -670.0f, 170.0f);
@@ -73,7 +73,7 @@ void func_80321F50(u8 *arg0) {
     func_802BD5EC(temp_s0_3, 0xC, -17.0f, -2720.0f, 170.0f);
     func_802BD5EC(temp_s0_3, 0xD, -20.0f, -1365.0f, 170.0f);
     func_802BD5EC(temp_s0_3, 0xE, 100.0f, 2000.0f, 170.0f);
-    func_80318C1C(temp_s0_3, 180.0f);
+    setObjectAngle(temp_s0_3, 180.0f);
     temp_s0_4 = arg0 + 0x246C;
     initHvrTank(temp_s0_4);
     func_802BD5EC(temp_s0_4, 0, -43.0f, -2800.0f, 170.0f);
@@ -91,7 +91,7 @@ void func_80321F50(u8 *arg0) {
     func_802BD5EC(temp_s0_4, 0xC, -6.0f, 1575.0f, 170.0f);
     func_802BD5EC(temp_s0_4, 0xD, 50.0f, 2500.0f, 170.0f);
     func_802BD5EC(temp_s0_4, 0xE, 200.0f, 2100.0f, 170.0f);
-    func_80318C1C(temp_s0_4, 0.0f);
+    setObjectAngle(temp_s0_4, 0.0f);
     for (var_s2 = 0; var_s2 < 4; var_s2++) {
         var_s1 = arg0 + var_s2 * 0x820;
         var_s0 = var_s1 + 0xC0C;

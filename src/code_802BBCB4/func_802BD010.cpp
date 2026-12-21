@@ -17,39 +17,39 @@ typedef s32 M2C_UNK32;
 extern "C" {
 #endif
 
-void func_8022A210(f32 *, f32, f32, f32);
+void scaleMatrix(f32 *, f32, f32, f32);
 f32 func_802AED10(void *);
 f32 func_802AED5C(void *);
 void mtxGetPosAndAngles(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-void func_8021B4B0(s32, M2C_UNK, f32 *);
+void getEntityPartMatrix(s32, M2C_UNK, f32 *);
 void func_802CF03C(M2C_UNK, f32 *, f32 *, f32 *);
-extern void *D_8032AA74;
-extern void *D_8032B734;
+extern void *gSlotBase;
+extern void *gVehicleManager;
 extern f32 D_80341920[];
 extern f32 D_80341924;
 
-void func_802BD010(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    f32 sp58[16];
-    f32 sp54;
-    f32 sp50;
-    f32 sp4C;
-    f32 sp48;
-    f32 sp44;
-    f32 sp40;
+/* Moves a vehicle part's matrix translation 5% toward a target point, scales it to 95%, and writes it back to the part. */ void func_802BD010(void *obj, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    f32 partMtx[16];
+    f32 posX;
+    f32 posY;
+    f32 posZ;
+    f32 targetX;
+    f32 targetY;
+    f32 targetZ;
     f32 sp3C;
     void *temp_v0;
 
-    func_802AED5C(D_8032B734);
-    func_802AED10(D_8032AA74);
-    temp_v0 = M2C_FIELD(arg0, void **, 0x1A0);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32 *), 0x64)((void *)((s32)M2C_FIELD(temp_v0, s16 *, 0x60) + (s32)arg0), sp58);
-    mtxGetPosAndAngles(sp58, &sp54, &sp50, &sp4C, (f32 *)((s8 *)arg0 + 0xB0), (f32 *)((s8 *)arg0 + 0xB4), &sp3C);
-    func_802CF03C(0, &sp48, &sp44, &sp40);
-    sp58[12] = sp54 + (D_80341920[0] * (sp48 - sp54));
-    sp58[13] = sp50 + (D_80341920[0] * (sp44 - sp50));
-    sp58[14] = sp4C + (D_80341920[0] * (sp40 - sp4C));
-    func_8022A210(sp58, D_80341924, D_80341924, D_80341924);
-    func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, sp58);
+    func_802AED5C(gVehicleManager);
+    func_802AED10(gSlotBase);
+    temp_v0 = M2C_FIELD(obj, void **, 0x1A0);
+    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32 *), 0x64)((void *)((s32)M2C_FIELD(temp_v0, s16 *, 0x60) + (s32)obj), partMtx);
+    mtxGetPosAndAngles(partMtx, &posX, &posY, &posZ, (f32 *)((s8 *)obj + 0xB0), (f32 *)((s8 *)obj + 0xB4), &sp3C);
+    func_802CF03C(0, &targetX, &targetY, &targetZ);
+    partMtx[12] = posX + (D_80341920[0] * (targetX - posX));
+    partMtx[13] = posY + (D_80341920[0] * (targetY - posY));
+    partMtx[14] = posZ + (D_80341920[0] * (targetZ - posZ));
+    scaleMatrix(partMtx, D_80341924, D_80341924, D_80341924);
+    getEntityPartMatrix(M2C_FIELD(obj, s32 *, 4), 0, partMtx);
 }
 
 #ifdef __cplusplus

@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK initBossStage(void *, M2C_UNK, M2C_UNK, void *, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8028DB0C(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_8028DD58(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK setObjValueList(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8028DE50(void *, M2C_UNK, M2C_UNK *);  /* extern */
 extern M2C_UNK D_803279E4;
 extern M2C_UNK D_80327A00;
@@ -26,22 +26,22 @@ extern M2C_UNK D_80327A4C;
 extern M2C_UNK D_80327A9C;
 extern M2C_UNK D_80327AFC;
 
-s32 func_802D9310(void *arg0, s32 arg1, M2C_UNK arg2) {
-    void *temp_s0;
+/* Sets up the PACIFIC OCEAN stage: stores the stage id, loads the level's data blocks, and initialises its object and boss tables. */ s32 func_802D9310(void *stage, s32 stageId, M2C_UNK arg2) {
+    void *stageObjs;
 
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
-    func_80224CA8(0x36);
-    func_80224CA8(0x39);
-    func_80224CA8(0x30);
-    func_80224CA8(0x1A);
-    func_80224CA8(0x20);
-    temp_s0 = (unsigned char *) arg0 + 0x70;
-    initBossStage(temp_s0, 2, 6, arg0, &D_80327AFC, 4);
-    func_8028DD58(temp_s0, 1, 7, &D_803279E4);
-    func_8028DD58(temp_s0, 2, 0xA, &D_80327A00);
-    func_8028DD58(temp_s0, 3, 9, &D_80327A28);
-    func_8028DB0C(temp_s0, &D_80327A4C);
-    func_8028DE50(temp_s0, 8, &D_80327A9C);
+    M2C_FIELD(stage, s32 *, 0x14) = stageId;
+    loadLevelDs(0x36);
+    loadLevelDs(0x39);
+    loadLevelDs(0x30);
+    loadLevelDs(0x1A);
+    loadLevelDs(0x20);
+    stageObjs = (unsigned char *) stage + 0x70;
+    initBossStage(stageObjs, 2, 6, stage, &D_80327AFC, 4);
+    setObjValueList(stageObjs, 1, 7, &D_803279E4);
+    setObjValueList(stageObjs, 2, 0xA, &D_80327A00);
+    setObjValueList(stageObjs, 3, 9, &D_80327A28);
+    func_8028DB0C(stageObjs, &D_80327A4C);
+    func_8028DE50(stageObjs, 8, &D_80327A9C);
     return 1;
 }
 

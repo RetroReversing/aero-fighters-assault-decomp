@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 s32 func_80228894(s32);
-s32 func_80231C58(s32, s32 *, u16 *);
+s32 uvSysPropsCheckCapacity(s32, s32 *, u16 *);
 extern s32 gActiveLightCount;
 extern u8 *gRecordPool32;
 extern u16 gRecordPoolCapacity;
@@ -36,7 +36,7 @@ join_0:
         do { once_0 = 0; } while (0); if (once_0) goto join_0;
         } while (i < count);
     }
-    func_80231C58(i, sLightNlsrcsName, __base_gRecordPoolCapacity);
+    uvSysPropsCheckCapacity(i, sLightNlsrcsName, __base_gRecordPoolCapacity);
     return 0xFFFF;
 }
 

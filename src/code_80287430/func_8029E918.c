@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8029E530(void *, s32, s32);                /* extern */
-u8 func_8029EB14(void *, s32, s32, s32);            /* extern */
+u8 drawDistanceFadeQuad(void *, s32, s32, s32);            /* extern */
 extern s32 D_803246D4;
 
 void func_8029E918(u8 *arg0) {
@@ -32,7 +32,7 @@ void func_8029E918(u8 *arg0) {
         temp = var_s1 * 4;
         temp_s0 = arg0 + temp;
         if (M2C_FIELD(var_s2, u8 *, 0x2EC) != 0) {
-            M2C_FIELD(var_s2, u8 *, 0x2EC) = func_8029EB14(arg0, M2C_FIELD(temp_s0, s32 *, 0x2FC), M2C_FIELD(temp_s0, s32 *, 0x308), M2C_FIELD(temp_s0, s32 *, 0x314));
+            M2C_FIELD(var_s2, u8 *, 0x2EC) = drawDistanceFadeQuad(arg0, M2C_FIELD(temp_s0, s32 *, 0x2FC), M2C_FIELD(temp_s0, s32 *, 0x308), M2C_FIELD(temp_s0, s32 *, 0x314));
             D_803246D4 = func_8029E530(arg0, M2C_FIELD(temp_s0, s32 *, 0x314), M2C_FIELD(temp_s0, s32 *, 0x308));
         }
     }

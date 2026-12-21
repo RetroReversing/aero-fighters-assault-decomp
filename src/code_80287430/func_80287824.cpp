@@ -3,11 +3,11 @@
 extern f32 D_8033E910;
 extern "C" {
 void copy_matrix(s8 *arg0, s32 arg1);
-void func_80287D58(s8 *arg0, u8 arg1);
-void func_80287D64(s8 *arg0, u8 arg1);
-void func_80287D70(s8 *arg0, u16 arg1);
-void func_80287DF8(s8 *arg0, f32 arg1);
-void func_80287E54(f32 arg0, s32 arg1);
+void setObjFlag6(s8 *obj, u8 on);
+void setObjFlag4(s8 *obj, u8 on);
+void setObjFlag5(s8 *obj, u16 on);
+void setObjScale(s8 *obj, f32 scale);
+void setEffectKind(f32 level, s32 kind);
 }
 typedef void (*UnkFunc24)(s8 *arg0, s32 arg1, f32 arg2);
 typedef void (*UnkFunc1C)(s8 *arg0, f32 arg1);
@@ -46,33 +46,34 @@ struct OuterMem {
 struct OuterInh : public Base6C, public SubObj {
 };
 
-extern "C" void func_80287824(s8 *arg0, s32 arg1, f32 arg2, s32 arg3, f32 arg4) {
+/* Resets an effect object: sets its start level and duration, copies the transform, sets full-scale
+   color and rate, and applies the preset for kind. */
+extern "C" void func_80287824(s8 *obj, s32 srcMtx, f32 level, s32 kind, f32 duration) {
 
-    *(f32 *)(arg0 + 0x5C) = arg2;
-    *(f32 *)(arg0 + 0x60) = arg4;
-    arg0[7] = 0;
-    *(f32 *)(arg0 + 0xC) = 1.0f;
-    *(f32 *)(arg0 + 0x15C) = 1.0f;
-    *(f32 *)(arg0 + 0x160) = 1.0f;
-    *(f32 *)(arg0 + 0x164) = 1.0f;
-    *(f32 *)(arg0 + 0x68) = 0.0f;
-    func_80287E54(arg2, arg3);
-    arg2 = 1.0f;
+    *(f32 *)(obj + 0x5C) = level;
+    *(f32 *)(obj + 0x60) = duration;
+    obj[7] = 0;
+    *(f32 *)(obj + 0xC) = 1.0f;
+    *(f32 *)(obj + 0x15C) = 1.0f;
+    *(f32 *)(obj + 0x160) = 1.0f;
+    *(f32 *)(obj + 0x164) = 1.0f;
+    *(f32 *)(obj + 0x68) = 0.0f;
+    setEffectKind(level, kind);
+    level = 1.0f;
 
-    *(f32 *)(arg0 + 0x64) = ((*(f32 *)(arg0 + 0x60)) == 0.0f) ? D_8033E910 : arg2 / arg4;
-        ((OuterInh *)arg0)->v3(3, (*(f32 *)(arg0 + 0x60)));
-    ((OuterInh *)arg0)->set_mtx(arg1);
-    ((OuterInh *)arg0)->v2(0.0f);
-    *(f32 *)(arg0 + 0x10) = 7.0f;
-    *(s16 *)(arg0 + 0xE2) = (s16)(s32)(arg2 * 255.0f);
-    *(s16 *)(arg0 + 0xE4) = (s16)(s32)(arg2 * 255.0f);
-    *(s16 *)(arg0 + 0xE6) = (s16)(s32)(arg2 * 255.0f);
-    *(s16 *)(arg0 + 0xE8) = (s16)(s32)(arg2 * 255.0f);
-    *(s16 *)(arg0 + 0xF6) = 1;
-    func_80287DF8(arg0, 7.0f);
-    func_80287D64(arg0, 0);
-    func_80287D58(arg0, 0);
-    func_80287D70(arg0, 0);
-    arg0[8] = 0;
+    *(f32 *)(obj + 0x64) = ((*(f32 *)(obj + 0x60)) == 0.0f) ? D_8033E910 : level / duration;
+        ((OuterInh *)obj)->v3(3, (*(f32 *)(obj + 0x60)));
+    ((OuterInh *)obj)->set_mtx(srcMtx);
+    ((OuterInh *)obj)->v2(0.0f);
+    *(f32 *)(obj + 0x10) = 7.0f;
+    *(s16 *)(obj + 0xE2) = (s16)(s32)(level * 255.0f);
+    *(s16 *)(obj + 0xE4) = (s16)(s32)(level * 255.0f);
+    *(s16 *)(obj + 0xE6) = (s16)(s32)(level * 255.0f);
+    *(s16 *)(obj + 0xE8) = (s16)(s32)(level * 255.0f);
+    *(s16 *)(obj + 0xF6) = 1;
+    setObjScale(obj, 7.0f);
+    setObjFlag4(obj, 0);
+    setObjFlag6(obj, 0);
+    setObjFlag5(obj, 0);
+    obj[8] = 0;
 }
-

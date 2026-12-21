@@ -23,9 +23,9 @@ M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK mtxTranslateBy(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
-M2C_UNK func_802C57D8(void *, void *, void *);      /* extern */
+M2C_UNK updateMountTargetFlag(void *, void *, void *);      /* extern */
 M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_802DD2A8(void *);                      /* extern */
+M2C_UNK initHvrTankParts(void *);                      /* extern */
 M2C_UNK func_802FD400(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
@@ -34,7 +34,7 @@ M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80316920(s32, void *);                 /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
-extern u8 D_8032AA88;
+extern u8 gCraftSideFlag;
 
 /* Sets up the third hover tank variant (model 0x71 when the global at 0x8032AA88 is 0, else 0x6F): binds the model, configures the motion object and weapon mounts, places the side mount matrices and sets the ready flag at +0x968. */ /* Sets up the third hover tank variant (model 0x6F, or 0x71 when the second-controller flag is clear): binds the model, configures the motion object and weapon mounts, places the side mount matrices and marks the tank ready. */ void func_802DC5DC(u8 *hvrTank) {
     void *sp2C;
@@ -42,7 +42,7 @@ extern u8 D_8032AA88;
     M2C_UNK modelId;
     void *motionObj;
 
-    if (D_8032AA88 == 0) {
+    if (gCraftSideFlag == 0) {
         modelId = 0x71;
     } else {
         modelId = 0x6F;
@@ -73,7 +73,7 @@ extern u8 D_8032AA88;
     initWeaponMount(hvrTank + 0x1204, 0x21, hvrTank + 0x6E8, M2C_FIELD(hvrTank, s32 *, 0x14));
     sp2C = hvrTank + 0x1398;
     initWeaponMount(sp2C, 0x17, hvrTank + 0x728, M2C_FIELD(hvrTank, s32 *, 0x14));
-    func_802C57D8(sp2C, hvrTank, sp2C);
+    updateMountTargetFlag(sp2C, hvrTank, sp2C);
     M2C_FIELD(hvrTank, f32 *, 0x70) = 1200.0f;
     M2C_FIELD(hvrTank, f32 *, 0x78) = 1200.0f;
     M2C_FIELD(hvrTank, f32 *, 0x80) = 240.0f;
@@ -88,7 +88,7 @@ extern u8 D_8032AA88;
     mtxTranslateBy(mtxRight, 0x40EB6C8B, 0xC0AE24DD, 0xBE3020C5);
     func_80316920(M2C_FIELD(hvrTank, s32 *, 0x770), sp2C);
     func_80316920(M2C_FIELD(hvrTank, s32 *, 0x774), mtxRight);
-    func_802DD2A8(hvrTank);
+    initHvrTankParts(hvrTank);
     M2C_FIELD(hvrTank, s8 *, 0x968) = 1;
 }
 

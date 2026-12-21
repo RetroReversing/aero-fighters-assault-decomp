@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80318BFC(void *, unsigned short); /* matched callee */
-M2C_UNK func_8021BAE0(s32);                         /* extern */
+M2C_UNK uvDobjFreeId(s32);                         /* extern */
 
 void func_802D9B9C(void *arg0, u8 arg1) {
     func_80318BFC(arg0, (u16) arg1);
     if (arg1 == 0) {
-        func_8021BAE0(M2C_FIELD(arg0, s32 *, 4));
-        func_8021BAE0(M2C_FIELD(arg0, s32 *, 0x280));
+        uvDobjFreeId(M2C_FIELD(arg0, s32 *, 4));
+        uvDobjFreeId(M2C_FIELD(arg0, s32 *, 0x280));
         M2C_FIELD(arg0, s32 *, 4) = 0xFFFF;
         M2C_FIELD(arg0, s32 *, 0x280) = 0xFFFF;
     }

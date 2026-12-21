@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK angleDelta(f32, f32);                    /* extern */
 f32 func_80317E40(s32, s32);                        /* extern */
-f32 func_8031823C();                                /* extern */
+f32 getTargetAngle();                                /* extern */
 
 void func_80319220(s32 arg0, s32 arg1) {
     f32 sp1C;
 
-    sp1C = func_8031823C();
+    sp1C = getTargetAngle();
     angleDelta(sp1C, func_80317E40(arg0, arg1));
 }

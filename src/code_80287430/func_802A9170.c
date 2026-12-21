@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK func_8022BD80();                            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8029E4CC(void *, M2C_UNK);             /* extern */
@@ -27,7 +27,7 @@ extern M2C_UNK D_80325FB0;
 extern M2C_UNK D_80325FF0;
 extern M2C_UNK D_80326004;
 extern M2C_UNK D_8032601C;
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern s32 D_803481C0;
 
 void func_802A9170(u8 *arg0) {
@@ -44,12 +44,12 @@ void func_802A9170(u8 *arg0) {
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0xC)(M2C_FIELD(temp_v0_2, s16 *, 8) + temp_v1_2, 2);
     M2C_FIELD(arg0, M2C_UNK **, 0x65FC) = NULL;
     func_802B0AC4(arg0);
-    if (M2C_FIELD(D_8032AA74, u8 *, 0x8F0) != 0) {
+    if (M2C_FIELD(gSlotBase, u8 *, 0x8F0) != 0) {
         debugPrintf(&D_80325FB0, &D_80325FF0);
     }
     debugPrintf(&D_80326004, &D_8032601C);
     func_8022BD80();
-    func_80224CA8(0x14);
+    loadLevelDs(0x14);
     D_803481C0 = 0;
     func_8029E4CC(arg0 + 0x3570, 0);
     M2C_FIELD(arg0, s8 *, 0x3627) = 0;

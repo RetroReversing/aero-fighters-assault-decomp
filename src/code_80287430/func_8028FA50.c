@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK, void *);        /* extern */
-M2C_UNK func_8021BAE0(s32);                         /* extern */
+M2C_UNK uvDobjFreeId(s32);                         /* extern */
 
 void func_8028FA50(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0xC4) != 0) {
         M2C_FIELD(arg0, u8 *, 0xC4) = 0U;
         uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0xC8), 0, arg0);
-        func_8021BAE0(M2C_FIELD(arg0, s32 *, 0xC8));
+        uvDobjFreeId(M2C_FIELD(arg0, s32 *, 0xC8));
     }
 }

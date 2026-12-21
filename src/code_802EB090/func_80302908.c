@@ -15,29 +15,30 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 debugPrintf();
-f32 func_80302D48();
+f32 getParamTableValue();
 s32 func_80302D78();
 s32 func_80302D90();
 extern char D_8032A320[];
 extern char D_8032A348[];
 extern u8 sGameMode;
 
-void func_80302908(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
-    if (arg1 == 0xFF) {
+/* Appends one clip (clipId, blend time added to its table duration, speed) to the animation queue of obj, unless the queue is full or the game is in mode 0x1E. */
+void func_80302908(void *obj, s32 clipId, f32 blend, f32 speed) {
+    if (clipId == 0xFF) {
         debugPrintf(D_8032A320);
         return;
     }
-    if ((sGameMode != 0x1E) && (M2C_FIELD(arg0, s32 *, 0x2924) != M2C_FIELD(M2C_FIELD(arg0, void **, 0x2928), s32 *, 0x1C))) {
+    if ((sGameMode != 0x1E) && (M2C_FIELD(obj, s32 *, 0x2924) != M2C_FIELD(M2C_FIELD(obj, void **, 0x2928), s32 *, 0x1C))) {
         if (func_80302D78() != 0) {
-            debugPrintf(D_8032A348, func_80302D90(arg0, arg1));
+            debugPrintf(D_8032A348, func_80302D90(obj, clipId));
             return;
         }
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x2928), s32 *, 8) = arg1;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x2928), f32 *, 0xC) = (f32) (func_80302D48(arg0, arg1) + arg2);
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x2928), f32 *, 0x10) = arg3;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x2928), u8 *, 4) = 0xFF;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x2928), f32 *, 0) = -1.0f;
-        M2C_FIELD(arg0, void **, 0x2928) = (void *) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2928), void **, 0x1C);
+        M2C_FIELD(M2C_FIELD(obj, void **, 0x2928), s32 *, 8) = clipId;
+        M2C_FIELD(M2C_FIELD(obj, void **, 0x2928), f32 *, 0xC) = (f32) (getParamTableValue(obj, clipId) + blend);
+        M2C_FIELD(M2C_FIELD(obj, void **, 0x2928), f32 *, 0x10) = speed;
+        M2C_FIELD(M2C_FIELD(obj, void **, 0x2928), u8 *, 4) = 0xFF;
+        M2C_FIELD(M2C_FIELD(obj, void **, 0x2928), f32 *, 0) = -1.0f;
+        M2C_FIELD(obj, void **, 0x2928) = (void *) M2C_FIELD(M2C_FIELD(obj, void **, 0x2928), void **, 0x1C);
     }
 }
 

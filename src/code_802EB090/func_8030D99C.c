@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80205AA0(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8021BAE0(s32);                         /* extern */
+M2C_UNK uvDobjFreeId(s32);                         /* extern */
 
 void func_8030D99C(void *arg0) {
 char *__repair_addr;
 
-    func_8021BAE0(M2C_FIELD(arg0, s32 *, 0x70));
+    uvDobjFreeId(M2C_FIELD(arg0, s32 *, 0x70));
     func_80205AA0(0, 3);
 __repair_addr = (char *)(M2C_FIELD(arg0, void **, 0x14));
 

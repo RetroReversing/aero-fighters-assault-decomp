@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021BAE0(s32);                    /* extern */
+M2C_UNK uvDobjFreeId(s32);                    /* extern */
 M2C_UNK func_80302394(s32, void *);                 /* extern */
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 
 void func_80307D00(u8 *arg0) {
     s32 temp_a1;
 
     temp_a1 = M2C_FIELD(arg0, s32 *, 4);
     if (temp_a1 != 0xFFFF) {
-        func_8021BAE0(temp_a1);
+        uvDobjFreeId(temp_a1);
     }
-    func_80302394(D_8032B734 + 0x8F4, arg0 + 0x384);
-    func_80302394(D_8032B734 + 0x8F4, arg0 + 0x38C);
+    func_80302394(gVehicleManager + 0x8F4, arg0 + 0x384);
+    func_80302394(gVehicleManager + 0x8F4, arg0 + 0x38C);
 }
 

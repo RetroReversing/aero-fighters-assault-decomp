@@ -6,28 +6,28 @@ extern s32 sMtxDumpRowCloseFmt;
 extern s32 sMtxDumpEndFmt;
 extern char sMtxDumpRowOpenFmt[];
 extern char sMtxDumpElemFmt[];
-void func_80229BE8(f32 *arg0)
+/* Debug-prints a 4x4 float matrix one row at a time, wrapped in braces. */ void func_80229BE8(f32 *mtx)
 {
-  s32 var_s0;
-  f32 *var_s5;
-  s32 var_s4;
-  f32 *var_s1;
+  s32 colOffset;
+  f32 *rowPtr;
+  s32 row;
+  f32 *elemPtr;
   debugPrintf(&sMtxDumpBlockOpenFmt);
-  for (var_s4 = 0, var_s5 = arg0; ; ) {
+  for (row = 0, rowPtr = mtx; ; ) {
     debugPrintf(sMtxDumpRowOpenFmt);
-    var_s0 = 0;
-    var_s1 = var_s5;
+    colOffset = 0;
+    elemPtr = rowPtr;
     do
     {
-      debugPrintf(sMtxDumpElemFmt, (f64)*var_s1);
-      var_s0 += 4;
-      var_s1++;
+      debugPrintf(sMtxDumpElemFmt, (f64)*elemPtr);
+      colOffset += 4;
+      elemPtr++;
     }
-    while (var_s0 != 0x10);
+    while (colOffset != 0x10);
     debugPrintf(&sMtxDumpRowCloseFmt);
-    var_s4 += 1;
-    var_s5 += 4;
-    if (var_s4 == 4) break;
+    row += 1;
+    rowPtr += 4;
+    if (row == 4) break;
   }
   debugPrintf(&sMtxDumpEndFmt);
 }

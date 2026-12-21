@@ -26,25 +26,25 @@ extern s32 gDdStatePtr;
 extern volatile s32 D_A4600010;
 extern volatile s32 D_A5000510;
 
-void func_80248994(void) {
-    void *sp1C;
-    volatile s32 sp18;
+/* Resumes the disk drive command: waits for the ASIC to go idle, writes the command block address, waits again, then calls __osLeoResume and sets the ASIC hold flag. */ void func_80248994(void) {
+    void *cmdBlock;
+    volatile s32 status;
 
-    sp1C = gDdStatePtr + 0x14;
-    sp18 = ((struct { s32 a; } *)((volatile s32 *)0xA4600010))->a;
-    if (sp18 & 2) {
+    cmdBlock = gDdStatePtr + 0x14;
+    status = ((struct { s32 a; } *)((volatile s32 *)0xA4600010))->a;
+    if (status & 2) {
         do {
-            sp18 = (*(volatile s32 *)0xA4600010);
-        } while (sp18 & 2);
+            status = (*(volatile s32 *)0xA4600010);
+        } while (status & 2);
     }
-    *(volatile s32 *)0xA5000510 = M2C_FIELD(sp1C, s32 *, 0x10) | 0x10000000;
-    sp18 = (*(volatile s32 *)0xA4600010);
-    if (sp18 & 2) {
+    *(volatile s32 *)0xA5000510 = M2C_FIELD(cmdBlock, s32 *, 0x10) | 0x10000000;
+    status = (*(volatile s32 *)0xA4600010);
+    if (status & 2) {
         do {
-            sp18 = (*(volatile s32 *)0xA4600010);
-        } while (sp18 & 2);
+            status = (*(volatile s32 *)0xA4600010);
+        } while (status & 2);
     }
-    *(volatile s32 *)0xA5000510 = M2C_FIELD(sp1C, s32 *, 0x10);
+    *(volatile s32 *)0xA5000510 = M2C_FIELD(cmdBlock, s32 *, 0x10);
     __osLeoResume();
     (*(volatile s32 *)0xA4600010) = 2;
     gDdStatusFlags |= 0x100401;

@@ -1,22 +1,22 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 void func_80205AA0(s32, s32);
-void func_80205C7C(s32, f32, f32, f32, f32, f32, f32);
+void setChanRegion(s32, f32, f32, f32, f32, f32, f32);
 void func_80205D70(s32, s32, s32, s32, s32);
 void func_80205E0C(s32, s32);
 void func_80205EBC(s32, s32);
 s32 uvDobjAllocId(void);
 void uvDobjSetModel(s32, s32);
 void uvDobjSetFlags(s32, s32);
-void func_80224CA8(s32);
+void loadLevelDs(s32);
 s32 uvSprtGetId(void);
 void func_802344F4(s32, s32, s32, s32, s32, s32, s32);
 void func_8028E18C(void *, u8);
 void func_8028E1D0(s32 *, s32);
-void func_802CFE58(s32, s32, s32, s32, s32);
-void func_803036F8(void *, s32, f32);
+void setSelectorParams(s32, s32, s32, s32, s32);
+void playMusicTrack(void *, s32, f32);
 void func_8030888C(s32, s32, s32, s32, s32, s32, f32, s32);
-void func_80309B08(s32, s32, s32);
+void fillTileMap(s32, s32, s32);
 typedef struct { f32 f[7]; } UnkF32;
 typedef struct {
     s8 pad0[0x78];
@@ -57,13 +57,13 @@ typedef struct {
     s32 f234;
 } MainObj;
 extern UnkF32 D_803235A8;
-extern SubObj *D_8032AA74;
+extern SubObj *gSlotBase;
 extern u8 sGameMode;
 extern f32 D_8033EDFC;
-extern u8 D_80348B9F;
+extern u8 sTuningIndex;
 
 /* Boss-stage setup: resets the boss object, sets up the camera and sprite handles, then configures the HUD. */ void func_8028D268(MainObj *boss, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    boss->f0 = D_8032AA74;
+    boss->f0 = gSlotBase;
     boss->f4 = arg3;
     boss->f8 = 1;
     boss->f130 = 0;
@@ -71,8 +71,8 @@ extern u8 D_80348B9F;
     boss->f10 = arg4;
     { SubObj *s = boss->f0; boss->f58 = s->f7168; }
     func_80205AA0(0, 9);
-    func_80224CA8(0x4E);
-    func_80224CA8(0xB);
+    loadLevelDs(0x4E);
+    loadLevelDs(0xB);
     {
         SubObj *p = boss->f0;
         func_8028E1D0(&p->f78, (s32)p);
@@ -80,12 +80,12 @@ extern u8 D_80348B9F;
     func_8028E18C(&boss->f0->f78, 1);
     { UnkF32 sp34; sp34 = D_803235A8;
     {
-        f32 fv = sp34.f[D_80348B9F];
-        func_803036F8(&boss->f0->f6B8, arg5, fv);
+        f32 fv = sp34.f[sTuningIndex];
+        playMusicTrack(&boss->f0->f6B8, arg5, fv);
     }
     if (sGameMode == 0x10) {
         boss->f230 = 1;
-        func_80224CA8(0xE);
+        loadLevelDs(0xE);
         arg3 = uvSprtGetId();
         boss->f234 = arg3;
         func_802344F4(arg3, 9, 0x22, 2, 0xE5, 0xBB, 0);
@@ -96,7 +96,7 @@ extern u8 D_80348B9F;
         func_80205EBC(1, arg1);
         func_80205E0C(1, arg2);
         func_80205AA0(1, 0xA);
-        func_80205C7C(1, -3.0f, 3.0f, -3.0f, 3.0f, 10.0f, D_8033EDFC);
+        setChanRegion(1, -3.0f, 3.0f, -3.0f, 3.0f, 10.0f, D_8033EDFC);
         func_80205D70(1, 0xE5, 0x125, 0x7D, 0xB9);
         func_80205AA0(1, 0);
     }
@@ -127,7 +127,7 @@ extern u8 D_80348B9F;
     arg3 = uvSprtGetId();
     boss->f6C = arg3;
     func_802344F4(arg3, 9, 0x1C, 2, 0xE5, 0x1B, 0);
-    func_80309B08(0, 0, 0);
-    func_802CFE58(3, 0, 1, 0, 0);
+    fillTileMap(0, 0, 0);
+    setSelectorParams(3, 0, 1, 0, 0);
 } }
 

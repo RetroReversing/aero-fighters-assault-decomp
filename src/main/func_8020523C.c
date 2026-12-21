@@ -17,46 +17,46 @@ typedef s32 M2C_UNK32;
 M2C_UNK alLink(void *, void *);                     /* extern */
 M2C_UNK alUnlink(void *);                           /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
-extern s32 gMsgQueueDrainCount;
+extern s32 gAudioMsgPending;
 extern M2C_UNK gAudioListHead;
-extern u32 D_8025B8C0;
+extern u32 gAudioFrameCounter;
 extern M2C_UNK gAudioTaskMesgQueue;
 
-void func_8020523C(void) {
-    s32 var_s0;
-    s32 sp40;
-    void *temp_v0;
-    void *var_s0_2;
+/* Per audio frame: drains the pending task messages, unlinks list entries whose timestamp is older than the frame window, then advances the frame counter. */ void func_8020523C(void) {
+    s32 i;
+    s32 msg;
+    void *nextNode;
+    void *node;
 
-    sp40 = 0;
-    var_s0 = 0;
-    if (gMsgQueueDrainCount > 0) {
+    msg = 0;
+    i = 0;
+    if (gAudioMsgPending > 0) {
         do {
-            osRecvMesg(&gAudioTaskMesgQueue, &sp40, 0);
-            var_s0 += 1;
-        } while (var_s0 < gMsgQueueDrainCount);
+            osRecvMesg(&gAudioTaskMesgQueue, &msg, 0);
+            i += 1;
+        } while (i < gAudioMsgPending);
     }
-    var_s0_2 = M2C_FIELD(&gAudioListHead, void **, 4);
-    if (var_s0_2 != NULL) {
+    node = M2C_FIELD(&gAudioListHead, void **, 4);
+    if (node != NULL) {
         do {
-            temp_v0 = M2C_FIELD(var_s0_2, void **, 0);
-            if ((u32) (M2C_FIELD(var_s0_2, s32 *, 0xC) + 2) < (u32) D_8025B8C0) {
-                if (var_s0_2 == M2C_FIELD(&gAudioListHead, void **, 4)) {
-                    M2C_FIELD(&gAudioListHead, void **, 4) = M2C_FIELD(var_s0_2, void **, 0);
+            nextNode = M2C_FIELD(node, void **, 0);
+            if ((u32) (M2C_FIELD(node, s32 *, 0xC) + 2) < (u32) gAudioFrameCounter) {
+                if (node == M2C_FIELD(&gAudioListHead, void **, 4)) {
+                    M2C_FIELD(&gAudioListHead, void **, 4) = M2C_FIELD(node, void **, 0);
                 }
-                alUnlink(var_s0_2);
+                alUnlink(node);
                 if (M2C_FIELD(&gAudioListHead, void **, 8) != NULL) {
-                    alLink(var_s0_2, M2C_FIELD(&gAudioListHead, void **, 8));
+                    alLink(node, M2C_FIELD(&gAudioListHead, void **, 8));
                 } else {
-                    M2C_FIELD(&gAudioListHead, void **, 8) = var_s0_2;
-                    M2C_FIELD(var_s0_2, void **, 0) = NULL;
-                    M2C_FIELD(var_s0_2, s32 *, 4) = 0;
+                    M2C_FIELD(&gAudioListHead, void **, 8) = node;
+                    M2C_FIELD(node, void **, 0) = NULL;
+                    M2C_FIELD(node, s32 *, 4) = 0;
                 }
             }
-            var_s0_2 = temp_v0;
-        } while (temp_v0 != NULL);
+            node = nextNode;
+        } while (nextNode != NULL);
 
     }
-    gMsgQueueDrainCount = 0;
-    D_8025B8C0 += 1;
+    gAudioMsgPending = 0;
+    gAudioFrameCounter += 1;
 }

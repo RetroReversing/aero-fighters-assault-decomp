@@ -20,58 +20,58 @@ extern f32 m2c_fbits;
 
 void copy_matrix(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-f32 func_802D2618(void *); /* matched callee */
-void func_80318194(void *); /* matched callee */
-f32 func_8031823C(void *); /* matched callee */
+f32 getTargetRange(void *); /* matched callee */
+void updateTargetLink(void *); /* matched callee */
+f32 getTargetAngle(void *); /* matched callee */
 void objGetPosition(void *, s32, s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
+void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
-extern s32 D_8032AA74;
-extern f32 D_80340590;
-extern f32 D_80340594;
+extern s32 gSlotBase;
+extern f32 kReticleInvRange;
+extern f32 kReticleFadeStart;
 
-s32 func_8029DBB0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    f32 unset_f0;
-    void *sp80;
-    f32 sp70[4];
-    f32 sp40[12];
-    f32 sp3C;
-    f32 sp38;
-    f32 sp34;
+/* Updates the lock-on reticle for the slot-1 target: fades its alpha with range, aims it at the target, and returns 0 when the actor state at +0x68 is -1. */ s32 func_8029DBB0(u8 *actor, M2C_UNK arg1, M2C_UNK arg2) {
+    f32 unusedF0;
+    void *target;
+    f32 pos[4];
+    f32 mtx[12];
+    f32 posX;
+    f32 posY;
+    f32 posZ;
     f32 padC[2];
-    f32 sp28;
-    f32 temp_fv0;
-    f32 var_fa0;
-    void *temp_v0;
+    f32 alpha;
+    f32 value;
+    f32 fade;
+    void *slot;
 
-    temp_v0 = func_802AEDD4(D_8032AA74, 1);
-    sp80 = temp_v0;
-    func_80318194(temp_v0);
-    objGetPosition(sp80, (s32) &sp3C, (s32) &sp38, (s32) &sp34);
-    temp_fv0 = func_802D2618(M2C_FIELD(sp80, M2C_UNK **, 0xC));
-    if ((temp_fv0 < 60.0f) && (temp_fv0 > 0.0f)) {
-        float temp;
-        temp = 1.0f - (temp_fv0 * D_80340590);
-        var_fa0 = temp;
-        if (D_80340594 < var_fa0) {
-            var_fa0 = 1.0f;
+    slot = getObjectSlot(gSlotBase, 1);
+    target = slot;
+    updateTargetLink(slot);
+    objGetPosition(target, (s32) &posX, (s32) &posY, (s32) &posZ);
+    value = getTargetRange(M2C_FIELD(target, M2C_UNK **, 0xC));
+    if ((value < 60.0f) && (value > 0.0f)) {
+        float falloff;
+        falloff = 1.0f - (value * kReticleInvRange);
+        fade = falloff;
+        if (kReticleFadeStart < fade) {
+            fade = 1.0f;
         }
-        sp28 = var_fa0;
-        math_mtx4Identity(&sp40);
-        temp_fv0 = func_8031823C(sp80);
-        mtxRotateAxis(&sp40, temp_fv0, 0x7A);
-        sp70[0] = sp3C;
-        sp70[1] = sp38;
-        sp70[2] = sp34;
-        mtxTranslateBy(&sp40, 0.0f, -15.0f, 0.0f);
-        copy_matrix(arg0 + 4, &sp40);
-        M2C_FIELD(arg0, s8 *, 0xAC) = 1;
+        alpha = fade;
+        math_mtx4Identity(&mtx);
+        value = getTargetAngle(target);
+        mtxRotateAxis(&mtx, value, 0x7A);
+        pos[0] = posX;
+        pos[1] = posY;
+        pos[2] = posZ;
+        mtxTranslateBy(&mtx, 0.0f, -15.0f, 0.0f);
+        copy_matrix(actor + 4, &mtx);
+        M2C_FIELD(actor, s8 *, 0xAC) = 1;
     } else {
-        sp28 = 0.0f;
+        alpha = 0.0f;
     }
-    M2C_FIELD(arg0, s16 *, 0x7C) = (s16) (s32) (sp28 * 255.0f);
-    if (M2C_FIELD(arg0, s16 *, 0x68) == -1) {
+    M2C_FIELD(actor, s16 *, 0x7C) = (s16) (s32) (alpha * 255.0f);
+    if (M2C_FIELD(actor, s16 *, 0x68) == -1) {
         return 0;
     }
     return 1;

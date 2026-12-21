@@ -8,7 +8,7 @@ typedef struct {
     u8 pad9C[0x18];
 } Emitter;
 
-s32 func_80201FB8(u8);
+s32 releaseEmitter(u8);
 void debugPrintf(s32 a0, ...);
 extern char sFmtEmittersStatus[];
 extern char sFmtEmittersOnPlaylist[];
@@ -18,21 +18,21 @@ extern u16 gNumEmitters;
 extern char sStrReleased[];
 extern char sStrStillInUse[];
 
-void func_802020D4(u8 arg0) {
-    u8 i;
-    u8 count;
+/* Counts the active emitters in the pool and, when release is set, flags each one (0x20) and releases it; then logs the totals. */ void func_802020D4(u8 release) {
+    u8 idx;
+    u8 activeCount;
 
-    for (i = 0, count = 0; i < gNumEmitters; i++) {
-        if (gEmitterPool[i].unk8C != 0xFF) {
-            if (arg0 != 0) {
-                gEmitterPool[i].unk98 |= 0x20;
-                func_80201FB8(i);
+    for (idx = 0, activeCount = 0; idx < gNumEmitters; idx++) {
+        if (gEmitterPool[idx].unk8C != 0xFF) {
+            if (release != 0) {
+                gEmitterPool[idx].unk98 |= 0x20;
+                releaseEmitter(idx);
             }
-            count++;
+            activeCount++;
         }
     }
-    if (count > 0) {
-        debugPrintf((s32)sFmtEmittersStatus, count, arg0 ? sStrReleased : sStrStillInUse);
+    if (activeCount > 0) {
+        debugPrintf((s32)sFmtEmittersStatus, activeCount, release ? sStrReleased : sStrStillInUse);
     }
     if (gActiveEmitterCount > 0) {
         debugPrintf((s32)sFmtEmittersOnPlaylist, gActiveEmitterCount);

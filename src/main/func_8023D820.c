@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,8 +24,9 @@ extern s32 gVtoPTaskPtr4;
 extern s32 gVtoPTaskPtr5;
 extern s32 gVtoPTaskPtr6;
 
-s32 *func_8023D820(s32 arg0) {
-    func_80246C70(arg0, gVtoPTaskBuf, 0x40);
+/* Copies the 0x40-byte RSP task into gVtoPTaskBuf and converts each non-null task pointer from virtual to physical address. Returns the buffer. */
+s32 *func_8023D820(s32 task) {
+    func_80246C70(task, gVtoPTaskBuf, 0x40);
     if (gVtoPTaskPtr0 != 0) {
         gVtoPTaskPtr0 = osVirtualToPhysical(gVtoPTaskPtr0);
     }
@@ -50,4 +50,3 @@ s32 *func_8023D820(s32 arg0) {
     }
     return gVtoPTaskBuf;
 }
-

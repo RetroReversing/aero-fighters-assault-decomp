@@ -26,37 +26,37 @@ void func_80307DDC(void *, s32, f32, f32, f32); /* matched callee */
 M2C_UNK initMetgovVehicle(void *);                      /* extern */
 M2C_UNK func_8030758C(void *);                      /* extern */
 
-s32 func_8030F5EC(u8 *arg0) {
-    void *temp_s2;
-    void *temp_s2_2;
-    void *var_s0;
+/* Sets up a metgov vehicle and its pod: attaches the vehicle to the owner, then places the pod's five mount offsets. */ s32 func_8030F5EC(u8 *owner) {
+    void *vehicle;
+    void *vehicle2;
+    void *pod;
 
-    var_s0 = arg0 + 0x71C;
-    if (M2C_FIELD(arg0, u8 *, 0x28) != 0) {
-        M2C_FIELD(arg0, s8 *, 0x1528) = 1;
-        var_s0 = arg0 + 0x71C;
-        func_8030758C(var_s0);
-        temp_s2 = arg0 + 0x70;
-        initMetgovVehicle(temp_s2);
-        func_802CE0A8(temp_s2, (s32) var_s0);
-        func_802AA418(M2C_FIELD(arg0, M2C_UNK **, 0x14), (s32) temp_s2, (s32) var_s0);
-        func_80307DDC(var_s0, 0, 4058.0f, -662.0f, 0.0f);
-        func_80307DC4(var_s0, 0.0f);
+    pod = owner + 0x71C;
+    if (M2C_FIELD(owner, u8 *, 0x28) != 0) {
+        M2C_FIELD(owner, s8 *, 0x1528) = 1;
+        pod = owner + 0x71C;
+        func_8030758C(pod);
+        vehicle = owner + 0x70;
+        initMetgovVehicle(vehicle);
+        func_802CE0A8(vehicle, (s32) pod);
+        func_802AA418(M2C_FIELD(owner, M2C_UNK **, 0x14), (s32) vehicle, (s32) pod);
+        func_80307DDC(pod, 0, 4058.0f, -662.0f, 0.0f);
+        func_80307DC4(pod, 0.0f);
     } else {
-        func_8030758C(var_s0);
-        temp_s2_2 = arg0 + 0x70;
-        initMetgovVehicle(temp_s2_2);
-        func_802CE0A8(temp_s2_2, (s32) var_s0);
-        func_802AA418(M2C_FIELD(arg0, M2C_UNK **, 0x14), (s32) temp_s2_2, (s32) var_s0);
-        func_80307DDC(var_s0, 0, 4058.0f, -662.0f, 500.0f);
-        func_80307DC4(var_s0, 500.0f);
+        func_8030758C(pod);
+        vehicle2 = owner + 0x70;
+        initMetgovVehicle(vehicle2);
+        func_802CE0A8(vehicle2, (s32) pod);
+        func_802AA418(M2C_FIELD(owner, M2C_UNK **, 0x14), (s32) vehicle2, (s32) pod);
+        func_80307DDC(pod, 0, 4058.0f, -662.0f, 500.0f);
+        func_80307DC4(pod, 500.0f);
     }
-    func_80307DDC(var_s0, 1, 3425.0f, -485.0f, 0.0f);
-    func_80307DDC(var_s0, 2, 2308.0f, -262.0f, 0.0f);
-    func_80307DDC(var_s0, 3, 1578.0f, -498.0f, 0.0f);
-    func_80307DDC(var_s0, 4, -150.0f, 313.0f, 0.0f);
-    func_80307DDC(var_s0, 5, -2541.0f, 313.0f, 0.0f);
-    func_80307D8C(var_s0, 75.0f);
+    func_80307DDC(pod, 1, 3425.0f, -485.0f, 0.0f);
+    func_80307DDC(pod, 2, 2308.0f, -262.0f, 0.0f);
+    func_80307DDC(pod, 3, 1578.0f, -498.0f, 0.0f);
+    func_80307DDC(pod, 4, -150.0f, 313.0f, 0.0f);
+    func_80307DDC(pod, 5, -2541.0f, 313.0f, 0.0f);
+    func_80307D8C(pod, 75.0f);
     return 1;
 }
 

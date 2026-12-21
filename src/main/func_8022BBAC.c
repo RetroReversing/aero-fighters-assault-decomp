@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022B2F4(s32, s32, s32, s32 *);                 /* extern */
+s32 heapRangeIsFree(s32, s32, s32, s32 *);                 /* extern */
 s32 debugPrintf(s32 *);  /* extern */
 extern s32 sMemOutOfOpenBlocksMsg;
 extern s32 D_80275E74;
@@ -34,7 +34,7 @@ void func_8022BBAC(s32 arg0, s32 arg1) {
             debugPrintf(&sMemOutOfOpenBlocksMsg);
             return;
         }
-        if (func_8022B2F4(arg0, temp_a1, arg1, &D_80275E74) != 0) {
+        if (heapRangeIsFree(arg0, temp_a1, arg1, &D_80275E74) != 0) {
             (*(s32 *)((s8 *)((D_80275E74 * 8) + (u8 *)&D_80275ED0) + 0)) = arg0;
             (*(s32 *)((s8 *)((D_80275E74 * 8) + (u8 *)&D_80275ED0) + 4)) = arg1;
             D_80275E74 += 1;

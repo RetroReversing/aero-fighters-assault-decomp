@@ -21,31 +21,31 @@ s32 func_802AFFA4(s32, s32, s32 *);     /* extern */
 s32 mtxRotateAxis(s32 *, s32, s32); /* extern */
 s32 func_802F71A0(s32, s32);                /* extern */
 s32 func_802FA1D4(s32);                         /* extern */
-s32 func_80309B08(s32, s32, s32); /* extern */
-extern s32 D_8032AA74;
+s32 fillTileMap(s32, s32, s32); /* extern */
+extern s32 gSlotBase;
 
-void func_802FF460(void *arg0, s32 arg1, s32 arg2) {
+/* Switches the stage mode: mode 0 sets up the camera matrix and the stage state, and mode 1 fills the tile map. */ void func_802FF460(void *stage, s32 arg1, s32 mode) {
 int *__repair_home1 = &arg1;
 
     
-    s32 temp_s0;
+    s32 base;
 
-    temp_s0 = D_8032AA74;
-    switch (arg2) {
-      char sp24[0x3C];                                 /* irregular */
+    base = gSlotBase;
+    switch (mode) {
+      char mtx[0x3C];                                 /* irregular */
     case 0:
-        (*(s8 *)((s8 *)arg0 + 0x410)) = 1;
-        func_8029025C(temp_s0 + 0x78, 3);
-        func_802FA1D4(temp_s0 + 0x10);
-        math_mtx4Identity(sp24);
-        mtxTranslateBy(sp24, 0x3FAF5C29, 0x448E6000, 0x43200000);
-        mtxRotateAxis(sp24, 0x3F8B1161, 0x7A);
-        mtxRotateAxis(sp24, 0xBDDEAFF6, 0x78);
-        func_802AFFA4(temp_s0, 2, sp24);
-        func_802F71A0(temp_s0 + 0x6D0, 0);
+        (*(s8 *)((s8 *)stage + 0x410)) = 1;
+        func_8029025C(base + 0x78, 3);
+        func_802FA1D4(base + 0x10);
+        math_mtx4Identity(mtx);
+        mtxTranslateBy(mtx, 0x3FAF5C29, 0x448E6000, 0x43200000);
+        mtxRotateAxis(mtx, 0x3F8B1161, 0x7A);
+        mtxRotateAxis(mtx, 0xBDDEAFF6, 0x78);
+        func_802AFFA4(base, 2, mtx);
+        func_802F71A0(base + 0x6D0, 0);
         return;
     case 1:
-        func_80309B08(0, 0, 0);
+        fillTileMap(0, 0, 0);
         return;
     }
 }

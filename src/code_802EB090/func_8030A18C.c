@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 extern u8 D_8032AA04;
 extern M2C_UNK D_80348B50;
 
-s32 func_8030A18C(void) {
+/* Maps the set bits of the status flags word (u16 at D_80348B50+0x52) to a single status code, checking bits in priority order; returns 0 when none are set. */ s32 func_8030A18C(void) {
     if (M2C_FIELD(&D_80348B50, u16 *, 0x52) & 0x400) {
         return 0xB;
     }

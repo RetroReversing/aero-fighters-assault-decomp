@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8032AA74;
-extern s32 D_8032B734;
+extern s32 gSlotBase;
+extern s32 gVehicleManager;
 
 void func_80317CF8(void) {
-    if (D_8032B734 == 0) {
-        D_8032B734 = D_8032AA74;
+    if (gVehicleManager == 0) {
+        gVehicleManager = gSlotBase;
     }
 }
 

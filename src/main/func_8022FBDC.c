@@ -10,23 +10,23 @@ typedef struct {
     s32 flags;
 } Sobj;
 
-Sobj *func_8022FB4C(s32);
+Sobj *sobjFromId(s32);
 void debugPrintf(char *, ...);
 extern char sUvSobjPropsInvalidIdFmt[];
 extern char sUvSobjPropsUnknownPropFmt[];
 
-void func_8022FBDC(s32 arg0, ...) {
-    Sobj *sobj;
+/* Walks a zero-terminated varargs list of (op, value) pairs and applies them to a sobj's flags: 1 = set, 2 = clear bit, 3 = set bit; 0 ends the list. */ void func_8022FBDC(s32 sobjId, ...) {
+    Sobj *target;
     va_list ap;
     s32 prop;
 
-    sobj = func_8022FB4C(arg0);
-    if (sobj == NULL) {
-        debugPrintf(sUvSobjPropsInvalidIdFmt, arg0);
+    target = sobjFromId(sobjId);
+    if (target == NULL) {
+        debugPrintf(sUvSobjPropsInvalidIdFmt, sobjId);
         return;
     }
 
-    va_start(ap, arg0);
+    va_start(ap, sobjId);
     while (1) {
         ap = (char *)(((int)ap + 3) & ~3);
         prop = *(s32 *)ap;
@@ -37,17 +37,17 @@ void func_8022FBDC(s32 arg0, ...) {
             return;
         case 1:
             ap = (char *)(((int)ap + 3) & ~3);
-            sobj->flags = *(s32 *)ap;
+            target->flags = *(s32 *)ap;
             ap += 4;
             break;
         case 2:
             ap = (char *)(((int)ap + 3) & ~3);
-            sobj->flags &= ~(1 << *(s32 *)ap);
+            target->flags &= ~(1 << *(s32 *)ap);
             ap += 4;
             break;
         case 3:
             ap = (char *)(((int)ap + 3) & ~3);
-            sobj->flags |= 1 << *(s32 *)ap;
+            target->flags |= 1 << *(s32 *)ap;
             ap += 4;
             break;
         default:

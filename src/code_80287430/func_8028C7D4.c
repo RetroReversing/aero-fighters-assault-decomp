@@ -21,16 +21,16 @@ void uvVtxSavePos(void);
 void uvVtxEndPoly(void);
 void uvGfxStateSetFlags(s32);
 void uvGfxStateClearFlags(s32);
-void func_8028C9D0(void *, char *, s32);
+void drawCenteredTextPair(void *, char *, s32);
 s32 textCenteredX(void *, s32, s32);
-extern char D_80323594[];
+extern char sThreatLabel[];
 extern char D_803235A0[];
 extern char D_803235A4[];
 
-void func_8028C7D4(void *arg0) {
+/* Draws the THREAT readout on the HUD: a quad plus the label and two green values whose alpha fades with hud's 0x12C value. */ /* Draws the THREAT panel: a green-outlined box with two fading threat values and the label, using the HUD state in hud. */ void func_8028C7D4(void *hud) {
     s32 alpha;
 
-    func_8028C9D0(arg0, D_80323594, M2C_FIELD(arg0, s32 *, 0x10));
+    drawCenteredTextPair(hud, sThreatLabel, M2C_FIELD(hud, s32 *, 0x10));
     uvGfxStateClearFlags(0x400000);
     uvVtxSavePos();
     geomVtxRecAppend(0xE3, 0x1B, 0, 0, 0, 0, 0x30, 0, 0xFF);
@@ -40,12 +40,12 @@ void func_8028C7D4(void *arg0) {
     uvVtxEndPoly();
     uvGfxStateSetFlags(0x400000);
     setTextFontIndex(2);
-    alpha = M2C_FIELD(arg0, f32 *, 0x12C) * 255.0f;
+    alpha = M2C_FIELD(hud, f32 *, 0x12C) * 255.0f;
     update_rgba(0, 0xFF, 0, alpha);
-    drawTextAt(textCenteredX(M2C_FIELD(arg0, s32 **, 0x1C0), 0xE3, 0x124), 0xAA, M2C_FIELD(arg0, s32 **, 0x1C0));
-    alpha = M2C_FIELD(arg0, f32 *, 0x12C) * M2C_FIELD(arg0, f32 *, 0x12C) * 255.0f;
+    drawTextAt(textCenteredX(M2C_FIELD(hud, s32 **, 0x1C0), 0xE3, 0x124), 0xAA, M2C_FIELD(hud, s32 **, 0x1C0));
+    alpha = M2C_FIELD(hud, f32 *, 0x12C) * M2C_FIELD(hud, f32 *, 0x12C) * 255.0f;
     update_rgba(0, 0xFF, 0, alpha);
-    drawTextAt(textCenteredX(M2C_FIELD(arg0, s32 **, 0x1BC), 0xE3, 0x124), 0x9B, M2C_FIELD(arg0, s32 **, 0x1BC));
+    drawTextAt(textCenteredX(M2C_FIELD(hud, s32 **, 0x1BC), 0xE3, 0x124), 0x9B, M2C_FIELD(hud, s32 **, 0x1BC));
     setTextFontIndex(0);
     update_rgba(0, 0xFF, 0, 0xFF);
     drawTextAt(0x1E, 0x18, D_803235A0);

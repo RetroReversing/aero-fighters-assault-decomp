@@ -1,15 +1,15 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_8022B460(void *, void *, s32);
+s32 copyStreamData(void *, void *, s32);
 void debugPrintf(s32 *, s32);
 extern void *gChanState;
 extern s32 sSeqModelNotInDatasetMsg;
-extern s32 gRecordPool24;
+extern s32 uvTSeqRecords;
 void func_8021DE60(s32 arg0, s32 arg1)
 {
   u8 *temp_v0;
   void *temp_a1;
-  temp_v0 = (u8 *) ((arg0 * 0x18) + gRecordPool24);
+  temp_v0 = (u8 *) ((arg0 * 0x18) + uvTSeqRecords);
   if (arg1 == 0xFFFF)
   {
     *temp_v0 = 0;
@@ -34,7 +34,7 @@ void func_8021DE60(s32 arg0, s32 arg1)
   {
     *((f32 *) (temp_v0 + 4)) = *((f32 *) (((temp_v0[2] * 8) + (*((s8 **) (((u8 *) temp_a1) + 4)))) + 4));
   }
-  func_8022B460(temp_v0 + 8, temp_a1, 0x10);
+  copyStreamData(temp_v0 + 8, temp_a1, 0x10);
 }
 
 

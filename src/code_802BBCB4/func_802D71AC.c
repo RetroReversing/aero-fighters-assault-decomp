@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-f32 func_803003A4(f32);
+f32 fastSin(f32);
 extern f32 D_80343480;
 extern f32 D_80343484;
 extern f32 D_803481E0;
@@ -20,8 +20,8 @@ void func_802D71AC(void)
     __repair_rows:
     {
       ;
-      *var_s1 = func_803003A4(((temp_fs1 * 1.0f) * ((f32) var_s0)) + temp_fs2);
-      *var_s2 = func_803003A4(temp_fs1 * ((f32) var_s0)); var_s0 += 1; var_s1 += 1; var_s2 += 1;
+      *var_s1 = fastSin(((temp_fs1 * 1.0f) * ((f32) var_s0)) + temp_fs2);
+      *var_s2 = fastSin(temp_fs1 * ((f32) var_s0)); var_s0 += 1; var_s1 += 1; var_s2 += 1;
     }
 
   }

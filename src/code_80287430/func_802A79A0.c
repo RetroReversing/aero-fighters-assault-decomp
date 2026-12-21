@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_802E4544(void *);
-u8 func_80317D90(void *);
+s32 isVehicleFlagClear(void *);
+u8 getVehicleActive(void *);
 s32 func_80319E80(void *);
 
 typedef struct {
@@ -29,7 +29,7 @@ typedef struct {
 
     for (idx = 0; idx < pools->count1; idx++) {
         obj1 = pools->arr1[idx];
-        if (obj1 != NULL && func_80317D90(obj1) != 0 && func_802E4544(pools->arr1[idx]) != 0) {
+        if (obj1 != NULL && getVehicleActive(obj1) != 0 && isVehicleFlagClear(pools->arr1[idx]) != 0) {
             obj1 = pools->arr1[idx];
             vtbl = *(u8 **)(obj1 + 0x1A0);
             ((void (*)(void *, s32, s32, void *))(*(s32 *)(vtbl + 0x54)))(*(s16 *)(vtbl + 0x50) + obj1, pools->unk_32A8, pools->unk_32B0, obj1);
@@ -45,7 +45,7 @@ typedef struct {
     }
     for (idx = 0; idx < pools->count2; idx++) {
         obj2 = pools->arr2[idx];
-        if (obj2 != NULL && func_80317D90(obj2) != 0 && func_802E4544(pools->arr2[idx]) != 0) {
+        if (obj2 != NULL && getVehicleActive(obj2) != 0 && isVehicleFlagClear(pools->arr2[idx]) != 0) {
             obj2 = pools->arr2[idx];
             vtbl = *(u8 **)(obj2 + 0x1A0);
             ((void (*)(void *, s32, s32))(*(s32 *)(vtbl + 0x54)))(*(s16 *)(vtbl + 0x50) + obj2, pools->unk_32A8, pools->unk_32B0);

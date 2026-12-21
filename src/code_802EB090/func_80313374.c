@@ -2,12 +2,12 @@
 #line 1 "func.c"
 void * func_802AAD80(s32);
 void func_80312410(void *);
-void func_80318D84(void *, s32, s32, s32);
-void func_80318C1C(void *, s32);
-void *func_802AED6C(s32, s32);
-void *func_802AEDD4(s32, s32);
-s32 func_80309964();
-s32 func_80312504(void *, void *);
+void setObjectPosition(void *, s32, s32, s32);
+void setObjectAngle(void *, s32);
+void *getAuxSlot(s32, s32);
+void *getObjectSlot(s32, s32);
+s32 setFireBaseChanceMode1();
+s32 initEnemyFormation(void *, void *);
 s32 func_80312838(void *, void *);
 extern f32 D_803470F8;
 extern f32 D_803470FC;
@@ -65,10 +65,10 @@ extern f32 D_80347124;
     }
     motion = *(void **)((s8 *)actor + 0x1A0);
     ((void (*)(void *, s32))(*(s32 *)((s8 *)motion + 0xB4)))(actor + *(s16 *)((s8 *)motion + 0xB0), 4);
-    func_80318D84(actor, *(s32 *)&tune0, *(s32 *)&tune1, *(s32 *)&tune2);
-    func_80318C1C(actor, *(s32 *)&tune3);
-    *(s8 *)((s8 *)func_802AEDD4(*(s32 *)((s8 *)enemy + 0x14), 1) + 0x968) = 0;
-    entry = func_802AED6C(*(s32 *)((s8 *)enemy + 0x14), 1);
+    setObjectPosition(actor, *(s32 *)&tune0, *(s32 *)&tune1, *(s32 *)&tune2);
+    setObjectAngle(actor, *(s32 *)&tune3);
+    *(s8 *)((s8 *)getObjectSlot(*(s32 *)((s8 *)enemy + 0x14), 1) + 0x968) = 0;
+    entry = getAuxSlot(*(s32 *)((s8 *)enemy + 0x14), 1);
     *(s32 *)((s8 *)entry + 0x78) = (*(s32 *)((s8 *)entry + 0x78) & ~0x6000);
     switch (*(s32 *)((s8 *)enemy + 0x3F8)) {
     case 1:
@@ -78,7 +78,7 @@ extern f32 D_80347124;
         func_80312410(enemy);
         break;
     case 6:
-        func_80312504(enemy, entry);
+        initEnemyFormation(enemy, entry);
         break;
     case 7:
         *(s32 *)((s8 *)entry + 0x78) = *(s32 *)((s8 *)entry + 0x78) & ~0x1000;
@@ -89,7 +89,7 @@ extern f32 D_80347124;
     if ((*(s32 *)((s8 *)enemy + 0x3F8) == 7) || (*(s32 *)((s8 *)enemy + 0x3F8) == 2) || (*(s32 *)((s8 *)enemy + 0x3F8) == 4)) {
         func_802AAD80(*(s32 *)((s8 *)enemy + 0x14));
     }
-    func_80309964();
+    setFireBaseChanceMode1();
     return 1;
 }
 

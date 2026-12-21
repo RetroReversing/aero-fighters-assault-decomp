@@ -19,32 +19,32 @@ extern f32 m2c_fbits;
 #endif
 
 f32 randomFloat(void);                          /* extern */
-s32 func_802AEDD4(s32, M2C_UNK);                    /* extern */
+s32 getObjectSlot(s32, M2C_UNK);                    /* extern */
 s32 actorDispatchMode(void *, f32, s32, void *);        /* extern */
-s32 func_80318784(s32);                             /* extern */
-extern f32 D_8032AA78;
-extern f32 D_8032AA7C;
-extern s32 D_8032B734;
-extern f32 D_80343F6C;
-extern f32 D_80343F70;
+s32 getVehicleState(s32);                             /* extern */
+extern f32 gFireBaseChanceMode2;
+extern f32 gFireBaseChanceMode1;
+extern s32 gVehicleManager;
+extern f32 gFireChanceScale;
+extern f32 gFireChanceBias;
 
 typedef struct { unsigned char pad[52]; int value; } __repair_field_34;
-void func_802E6E88(u8 *arg0, f32 arg1, s32 arg2) {
-    s32 temp_v0;
+/* Updates a sub-object's fire chance from its mode; on a random roll past its cooldown it requests a fire dispatch. */ void func_802E6E88(u8 *subObj, f32 now, s32 dispatchMode) {
+    s32 mode;
 
-    if (M2C_FIELD(arg0, u8 *, 8) != 0) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
-        if (temp_v0 == 2) {
-            M2C_FIELD(arg0, f32 *, 0x38) = (f32) ((D_8032AA78 * 0.5f) + ((f32) ((__repair_field_34 *)arg0)->value * 0.25f));
-        } else if (temp_v0 == 1) {
-            do { do { M2C_FIELD(arg0, f32 *, 0x38) = (f32) ((D_8032AA7C * 0.5f) + ((f32) ((__repair_field_34 *)arg0)->value * 0.25f)); } while (0); } while (0);
+    if (M2C_FIELD(subObj, u8 *, 8) != 0) {
+        mode = M2C_FIELD(subObj, s32 *, 0x14);
+        if (mode == 2) {
+            M2C_FIELD(subObj, f32 *, 0x38) = (f32) ((gFireBaseChanceMode2 * 0.5f) + ((f32) ((__repair_field_34 *)subObj)->value * 0.25f));
+        } else if (mode == 1) {
+            do { do { M2C_FIELD(subObj, f32 *, 0x38) = (f32) ((gFireBaseChanceMode1 * 0.5f) + ((f32) ((__repair_field_34 *)subObj)->value * 0.25f)); } while (0); } while (0);
         }
-        do { do { M2C_FIELD(arg0, f32 *, 0x3C) = (f32) ((M2C_FIELD(arg0, f32 *, 0x38) * D_80343F6C) + D_80343F70); } while (0); } while (0);
-        if ((M2C_FIELD(arg0, s32 *, 0xF4) != 0) && ((M2C_FIELD(arg0, f32 *, 0x768) + 3.0f) < arg1)) {
-            if ((randomFloat() < M2C_FIELD(arg0, f32 *, 0x38)) && (func_80318784(func_802AEDD4(D_8032B734, 1)) == M2C_FIELD(arg0, s32 *, 0x18)) && (actorDispatchMode(arg0 + 0xEDC, arg1, arg2, arg0) != 0)) {
-                M2C_FIELD(arg0, s8 *, 0xF9) = 1;
+        do { do { M2C_FIELD(subObj, f32 *, 0x3C) = (f32) ((M2C_FIELD(subObj, f32 *, 0x38) * gFireChanceScale) + gFireChanceBias); } while (0); } while (0);
+        if ((M2C_FIELD(subObj, s32 *, 0xF4) != 0) && ((M2C_FIELD(subObj, f32 *, 0x768) + 3.0f) < now)) {
+            if ((randomFloat() < M2C_FIELD(subObj, f32 *, 0x38)) && (getVehicleState(getObjectSlot(gVehicleManager, 1)) == M2C_FIELD(subObj, s32 *, 0x18)) && (actorDispatchMode(subObj + 0xEDC, now, dispatchMode, subObj) != 0)) {
+                M2C_FIELD(subObj, s8 *, 0xF9) = 1;
             }
-            M2C_FIELD(arg0, f32 *, 0x768) = arg1;
+            M2C_FIELD(subObj, f32 *, 0x768) = now;
         }
     }
 }

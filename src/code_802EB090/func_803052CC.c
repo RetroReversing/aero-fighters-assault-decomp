@@ -1,59 +1,64 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 s32 func_80200B20(s32, s32, f32);
-s32 func_8021B4B0(s32, s32, s32);
+s32 getEntityPartMatrix(s32, s32, s32);
 s32 copy_matrix(s32 *, s32);
 s32 mtxTranslateBy(s32 *, f32, f32, f32);
-f32 func_8023499C();
+f32 randomUnitFloat();
 s32 func_802AAA80(s32, s32 *);
 f32 func_802AED10(s32);
 f32 func_802AED5C(s32);
 s32 func_8030596C(void *, s32, s32);
 s32 func_80317114(void *, s32, s32, s32, s32);
-extern s32 D_8032AA74;
-extern s32 D_8032B734;
+extern s32 gSlotBase;
+extern s32 gVehicleManager;
 extern f32 D_803460F0;
 extern f32 D_803460F4;
 extern f64 D_803460F8;
-void func_803052CC(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+
+/* Per-frame vehicle proximity warning: while the watched value is in the
+   110-120 band the warning sound gets louder as the value nears 110 and then
+   latches off. Once the timer at +0xC58 passes 5 it sometimes spawns an
+   effect near the vehicle and resets the timer. */
+void func_803052CC(u8 *vehicle, s32 baseMtx, s32 unusedArg2, s32 unusedArg3)
 {
-  f32 sp84;
-  f32 sp80;
-  char sp3C[0x44];
-  f32 sp38;
-  f32 sp34;
-  f32 temp_fv0;
-  sp84 = func_802AED10(D_8032AA74);
-  sp80 = func_802AED5C(D_8032AA74);
-  func_8021B4B0(*((s32 *) (((char *) arg0) + 4)), 0, arg1);
-  func_80317114(arg0, 0x24, 0x3F800000, 0xFF, 0xFF);
-  if ((((*((u8 *) (((char *) arg0) + 0xC55))) == 0) && (sp84 > 110.0f)) && (sp84 < 120.0f))
+  f32 watchedValue;
+  f32 watchRate;
+  char effectMtx[0x44];
+  f32 offsetX;
+  f32 offsetY;
+  f32 volume;
+
+  watchedValue = func_802AED10(gSlotBase);
+  watchRate = func_802AED5C(gSlotBase);
+  getEntityPartMatrix(*((s32 *) (vehicle + 4)), 0, baseMtx);
+  func_80317114(vehicle, 0x24, 0x3F800000, 0xFF, 0xFF);
+  if (((vehicle[0xC55] == 0) && (watchedValue > 110.0f)) && (watchedValue < 120.0f))
   {
-    temp_fv0 = (120.0f - sp84) * D_803460F0;
-    *((f32 *) (((char *) arg0) + 0xC3C)) = temp_fv0;
-    func_80200B20(*((s32 *) (((char *) arg0) + 4)), 0x37, temp_fv0);
-    func_8030596C(arg0, 1, arg1);
-    if ((*((f32 *) (((char *) arg0) + 0xC3C))) < D_803460F4)
+    volume = (120.0f - watchedValue) * D_803460F0;
+    *((f32 *) (vehicle + 0xC3C)) = volume;
+    func_80200B20(*((s32 *) (vehicle + 4)), 0x37, volume);
+    func_8030596C(vehicle, 1, baseMtx);
+    if ((*((f32 *) (vehicle + 0xC3C))) < D_803460F4)
     {
-      *((u8 *) (((char *) arg0) + 0xC55)) = 1U;
+      vehicle[0xC55] = 1U;
     }
   }
   else
   {
-    func_8030596C(arg0, 0, arg1);
+    func_8030596C(vehicle, 0, baseMtx);
   }
-  if ((*((u8 *) (((char *) arg0) + 0xC56))) != 0)
+  if (vehicle[0xC56] != 0)
   {
-    *((f32 *) (((char *) arg0) + 0xC58)) = (f32) ((*((f32 *) (((char *) arg0) + 0xC58))) + sp80);
-    if (((*((f32 *) (((char *) arg0) + 0xC58))) > 5.0f) && (((f64) func_8023499C()) < D_803460F8))
+    *((f32 *) (vehicle + 0xC58)) = (f32) ((*((f32 *) (vehicle + 0xC58))) + watchRate);
+    if (((*((f32 *) (vehicle + 0xC58))) > 5.0f) && (((f64) randomUnitFloat()) < D_803460F8))
     {
-      copy_matrix(sp3C, arg1);
-      sp38 = ((func_8023499C() - 0.5f) * 2) * 75.0f;
-      sp34 = func_8023499C() * 50.0f;
-      mtxTranslateBy(sp3C, sp38, sp34, func_8023499C() * 15.0f);
-      func_802AAA80(D_8032B734, sp3C);
-      *((f32 *) (((char *) arg0) + 0xC58)) = 0.0f;
+      copy_matrix(effectMtx, baseMtx);
+      offsetX = ((randomUnitFloat() - 0.5f) * 2) * 75.0f;
+      offsetY = randomUnitFloat() * 50.0f;
+      mtxTranslateBy(effectMtx, offsetX, offsetY, randomUnitFloat() * 15.0f);
+      func_802AAA80(gVehicleManager, effectMtx);
+      *((f32 *) (vehicle + 0xC58)) = 0.0f;
     }
   }
 }
-

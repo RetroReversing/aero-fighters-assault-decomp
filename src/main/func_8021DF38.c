@@ -4,75 +4,75 @@ s32 debugPrintf(s32 *, u32);
 extern s32 sSeqPropsInvalidObjMsg;
 extern s32 sSeqPropsCurFrmOutOfBoundsMsg;
 extern s32 sSeqPropsUnknownTypeMsg;
-extern s32 gRecordPool24;
+extern s32 uvTSeqRecords;
 
-void func_8021DF38(u32 arg0, ...) {
-    u8 *s3;
-    u8 *s1;
-    u32 s0;
-    u32 a1v;
-    s32 a2v;
-    u32 p;
-    u32 q;
+/* Applies a list of (type, value) property words, ended by type 0, to the uvTSeq record at seqIndex; the words are read from the variadic arguments. */ void func_8021DF38(u32 seqIndex, ...) {
+    u8 *seqRec;
+    u8 *seqProps;
+    u32 argCursor;
+    u32 propType;
+    s32 propValue;
+    u32 argAddr;
+    u32 argAddrAlt;
 
-    s3 = (u8 *)(arg0 * 24 + gRecordPool24);
-    s1 = s3 + 8;
-    if (s3 == NULL || s1 == NULL) {
-        debugPrintf(&sSeqPropsInvalidObjMsg, arg0);
+    seqRec = (u8 *)(seqIndex * 24 + uvTSeqRecords);
+    seqProps = seqRec + 8;
+    if (seqRec == NULL || seqProps == NULL) {
+        debugPrintf(&sSeqPropsInvalidObjMsg, seqIndex);
         return;
     }
-    s0 = (u32)((u32 *)&arg0 + 1);
+    argCursor = (u32)((u32 *)&seqIndex + 1);
     for (;;) {
-        s0 = (s0 + 3) & ~3;
-        a1v = *(u32 *)s0;
-        s0 += 4;
-        switch (a1v) {
+        argCursor = (argCursor + 3) & ~3;
+        propType = *(u32 *)argCursor;
+        argCursor += 4;
+        switch (propType) {
         case 0:
             return;
         case 1:
-            s0 = (s0 + 3) & ~3;
-            *(s8 *)s3 = *(s32 *)s0;
-            s0 += 4;
+            argCursor = (argCursor + 3) & ~3;
+            *(s8 *)seqRec = *(s32 *)argCursor;
+            argCursor += 4;
             break;
         case 3:
-            s0 = (s0 + 3) & ~3;
-            a2v = *(s32 *)s0;
-            s0 += 4;
-            if (a2v >= *s1) {
-                debugPrintf(&sSeqPropsCurFrmOutOfBoundsMsg, a1v);
+            argCursor = (argCursor + 3) & ~3;
+            propValue = *(s32 *)argCursor;
+            argCursor += 4;
+            if (propValue >= *seqProps) {
+                debugPrintf(&sSeqPropsCurFrmOutOfBoundsMsg, propType);
             } else {
-                s3[2] = a2v;
+                seqRec[2] = propValue;
             }
             break;
         case 2:
-            s0 = (s0 + 3) & ~3;
-            s1[8] = *(s32 *)s0;
-            s0 += 4;
+            argCursor = (argCursor + 3) & ~3;
+            seqProps[8] = *(s32 *)argCursor;
+            argCursor += 4;
             break;
         case 5:
-            s0 = (s0 + 3) & ~3;
-            s1[9] = *(s32 *)s0;
-            s0 += 4;
-            s3[2] = *s1 - 1;
+            argCursor = (argCursor + 3) & ~3;
+            seqProps[9] = *(s32 *)argCursor;
+            argCursor += 4;
+            seqRec[2] = *seqProps - 1;
             break;
         case 4:
-            if (s0 & 1) {
-                s0 += 7;
-                p = s0 - 0x16;
+            if (argCursor & 1) {
+                argCursor += 7;
+                argAddr = argCursor - 0x16;
             } else {
-                if (s0 & 2) {
-                    s0 += 0xA;
-                    q = s0 - 0x28;
+                if (argCursor & 2) {
+                    argCursor += 0xA;
+                    argAddrAlt = argCursor - 0x28;
                 } else {
-                    s0 = ((s0 + 7) & ~7) + 8;
-                    q = s0;
+                    argCursor = ((argCursor + 7) & ~7) + 8;
+                    argAddrAlt = argCursor;
                 }
-                p = q;
+                argAddr = argAddrAlt;
             }
-            *(f32 *)(s1 + 0xC) = *(f64 *)(p - 8);
+            *(f32 *)(seqProps + 0xC) = *(f64 *)(argAddr - 8);
             break;
         default:
-            debugPrintf(&sSeqPropsUnknownTypeMsg, a1v);
+            debugPrintf(&sSeqPropsUnknownTypeMsg, propType);
             break;
         }
     }

@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80301D60(s32, u8);                     /* extern */
-s32 func_80301E20();                                /* extern */
+M2C_UNK resetEmitterSlot(s32, u8);                     /* extern */
+s32 isEmitterRefValid();                                /* extern */
 
 void func_80302394(s32 arg0, void *arg1) {
-    if (func_80301E20() != 0) {
-        func_80301D60(arg0, M2C_FIELD(arg1, u8 *, 4));
+    if (isEmitterRefValid() != 0) {
+        resetEmitterSlot(arg0, M2C_FIELD(arg1, u8 *, 4));
     }
 }
 

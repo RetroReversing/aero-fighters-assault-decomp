@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s16 func_802AED98(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x3344) != 0) {
-        return func_8030A438();
+        return getCraftModelId();
     }
     return M2C_FIELD(arg0, s16 *, 0x362A);
 }

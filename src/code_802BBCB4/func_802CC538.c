@@ -2,44 +2,44 @@
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_80223FC4();
-s32 func_802B183C();
-s32 func_802CA0CC();
-s32 func_802CB998();
-u8 func_802CD1F4();
+s32 isButtonJustPressed();
+s32 playMenuClickSound();
+s32 resetMainMenu();
+s32 updateMenuNavigation();
+u8 setMenuState();
 extern s8 sGameMode;
-extern u8 D_8032AA84;
+extern u8 sMenuSelectedMode;
 
-u8 func_802CC538(void *arg0) {
-    u8 sp27;
-    u8 temp_v0;
+/* Per-frame main menu update: moves the cursor, starts the selected mode on A/Start (sets game mode 0xC), resets the menu on B, and otherwise updates the menu state. */ u8 func_802CC538(void *menu) {
+    u8 stillActive;
+    u8 optionValue;
 
-    sp27 = 1;
-    func_802CB998(arg0, 2);
-    if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0) || (func_80223FC4(1, 0x1000) != 0) || (func_80223FC4(1, 0x8000) != 0)) {
-        temp_v0 = *(*(u8 **)((char *)(arg0) + 0x28));
-        switch (temp_v0) {                          /* irregular */
+    stillActive = 1;
+    updateMenuNavigation(menu, 2);
+    if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0) || (isButtonJustPressed(1, 0x1000) != 0) || (isButtonJustPressed(1, 0x8000) != 0)) {
+        optionValue = *(*(u8 **)((char *)(menu) + 0x28));
+        switch (optionValue) {                          /* irregular */
         case 0:
-            (*(u8 *)((char *)(arg0) + 0x85)) = 2U;
+            (*(u8 *)((char *)(menu) + 0x85)) = 2U;
             break;
         case 1:
-            (*(u8 *)((char *)(arg0) + 0x85)) = 3U;
+            (*(u8 *)((char *)(menu) + 0x85)) = 3U;
             break;
         case 2:
-            (*(u8 *)((char *)(arg0) + 0x85)) = 1U;
+            (*(u8 *)((char *)(menu) + 0x85)) = 1U;
             break;
         }
         sGameMode = 0xC;
-        D_8032AA84 = (*(u8 *)((char *)(arg0) + 0x85));
-        sp27 = 0;
-    } else if (func_80223FC4(0, 0x4000) != 0) {
-        func_802B183C((*(s32 *)((char *)(arg0) + 8)));
-        func_802CA0CC(arg0);
+        sMenuSelectedMode = (*(u8 *)((char *)(menu) + 0x85));
+        stillActive = 0;
+    } else if (isButtonJustPressed(0, 0x4000) != 0) {
+        playMenuClickSound((*(s32 *)((char *)(menu) + 8)));
+        resetMainMenu(menu);
     }
-    if (!sp27) {
-        func_802B183C((*(s32 *)((char *)(arg0) + 8)));
-        sp27 = func_802CD1F4(arg0, 9);
+    if (!stillActive) {
+        playMenuClickSound((*(s32 *)((char *)(menu) + 8)));
+        stillActive = setMenuState(menu, 9);
     }
-    return sp27;
+    return stillActive;
 }
 

@@ -1,8 +1,8 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 f32 func_8022ADA8(f32, f32);
-f32 func_8022AE1C(f32, f32);
-f32 func_802D054C(f32, f32, f32);
+f32 approxAtan2(f32, f32);
+f32 approxLength3(f32, f32, f32);
 extern f32 D_80342A40;
 extern f32 D_80342A44;
 
@@ -26,6 +26,6 @@ f32 func_802CF808(u8 *arg0, u8 *arg1) {
         }
         return tmp;
     }
-    temp_fv1 = 1.0f / func_802D054C(temp_fa0, temp_fa1, sp1C);
-    return func_8022AE1C(sp1C * temp_fv1, temp_fv0 * temp_fv1);
+    temp_fv1 = 1.0f / approxLength3(temp_fa0, temp_fa1, sp1C);
+    return approxAtan2(sp1C * temp_fv1, temp_fv0 * temp_fv1);
 }

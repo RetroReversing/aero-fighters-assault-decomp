@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231C58();
+s32 uvSysPropsCheckCapacity();
 extern s32 gChanRecords;
 extern char gChanCount[];
 
 void func_80205B0C(s32 arg0, s32 arg1, s32 arg2) {
-    if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount) == 0) {
+    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", gChanCount) == 0) {
         if (arg1 != 0) {
             if (arg1 == 1) {
                 M2C_FIELD((gChanRecords + (arg0 * 0x2D8)), s32 *, 0x2D4) = arg2;

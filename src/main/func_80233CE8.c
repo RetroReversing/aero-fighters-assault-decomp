@@ -11,7 +11,7 @@ typedef struct {
     u16 nsprts;
 } PoolConfig;
 
-s32 func_80231C58(s32, char *, u16 *);
+s32 uvSysPropsCheckCapacity(s32, char *, u16 *);
 extern char sSprtNsprtsLabel[];
 extern Sprite *gSpritePool;
 extern PoolConfig gPoolConfig;
@@ -25,7 +25,7 @@ s32 func_80233CE8(void) {
             return i;
         }
     }
-    func_80231C58(i, sSprtNsprtsLabel, &gPoolConfig.nsprts);
+    uvSysPropsCheckCapacity(i, sSprtNsprtsLabel, &gPoolConfig.nsprts);
     return -1;
 }
 

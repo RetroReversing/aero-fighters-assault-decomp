@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 allocPoolBlock(s32); /* matched callee */
-M2C_UNK func_8022B780(s32, M2C_UNK, s32, M2C_UNK *); /* extern */
-extern s32 gRecordPool24;
+M2C_UNK memsetBytes(s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+extern s32 uvTSeqRecords;
 extern M2C_UNK gPoolConfig;
 
 void func_8021DD10(void) {
@@ -30,14 +30,14 @@ void func_8021DD10(void) {
     void *temp_v0_2;
 
     temp_v0 = allocPoolBlock(M2C_FIELD(&gPoolConfig, u16 *, 0x36) * 0x18);
-    gRecordPool24 = temp_v0;
-    func_8022B780(temp_v0, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x36) * 0x18, &gPoolConfig);
+    uvTSeqRecords = temp_v0;
+    memsetBytes(temp_v0, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x36) * 0x18, &gPoolConfig);
     var_v1 = 0;
     if ((s32) M2C_FIELD(&gPoolConfig, u16 *, 0x36) > 0) {
         var_a0 = 0;
         do {
             var_v1 += 1;
-            temp_v0_2 = var_a0 + gRecordPool24;
+            temp_v0_2 = var_a0 + uvTSeqRecords;
             M2C_FIELD(temp_v0_2, s8 *, 0) = 0;
             M2C_FIELD(temp_v0_2, s8 *, 1) = 0;
             M2C_FIELD(temp_v0_2, s8 *, 2) = 0;

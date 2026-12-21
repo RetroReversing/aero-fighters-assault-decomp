@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 func_802AED10(s32);                             /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
 s32 func_802D2994(void *arg0) {
 
-    if ((((*(f32 *)((s8 *)arg0 + 0xD4))) <= func_802AED10(D_8032AA74)) && (((*(f32 *)((s8 *)arg0 + 0xD4))) != 0.0f)) {
+    if ((((*(f32 *)((s8 *)arg0 + 0xD4))) <= func_802AED10(gSlotBase)) && (((*(f32 *)((s8 *)arg0 + 0xD4))) != 0.0f)) {
         return 1;
     }
     return 0;

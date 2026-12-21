@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_80207130(M2C_UNK);                         /* extern */
+f64 getTimerSeconds(M2C_UNK);                         /* extern */
 M2C_UNK func_8022C0A8();                            /* extern */
 M2C_UNK func_8022C2A8(s32);                         /* extern */
 
@@ -25,7 +25,7 @@ void func_802E9B5C(void *arg0) {
     var_s0 = arg0;
     var_s1 = 0;
     do {
-        if ((M2C_FIELD(var_s0, u8 *, 0) != 0) && ((f64) M2C_FIELD(var_s0, f32 *, 8) < (func_80207130(0) - (f64) M2C_FIELD(var_s0, f32 *, 4)))) {
+        if ((M2C_FIELD(var_s0, u8 *, 0) != 0) && ((f64) M2C_FIELD(var_s0, f32 *, 8) < (getTimerSeconds(0) - (f64) M2C_FIELD(var_s0, f32 *, 4)))) {
             M2C_FIELD(var_s0, u8 *, 0) = 0U;
             M2C_FIELD(var_s0, f32 *, 8) = 0.0f;
             func_8022C2A8(var_s1);

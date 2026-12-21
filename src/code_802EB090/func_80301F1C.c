@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802001AC(); /* extern */
-M2C_UNK func_80301C20(void *, s32);                 /* extern */
+M2C_UNK resetSoundSlot(void *, s32);                 /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern M2C_UNK D_80348B50;
 
@@ -26,7 +26,7 @@ void func_80301F1C(u8 *arg0) {
 
     var_s0 = 0;
     do {
-        func_80301C20(arg0, var_s0);
+        resetSoundSlot(arg0, var_s0);
         temp_t6 = (var_s0 + 1) & 0xFF;
         var_s0 = temp_t6;
         temp_t6 = var_s0;

@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021E73C();
+s32 measureFontText();
 extern void *gChanState;
 extern s32 gCurFontIndex;
 
 void func_8021E83C(s32 arg0) {
-    func_8021E73C(*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x44) + (gCurFontIndex * 4)), arg0);
+    measureFontText(*(s32 *)(M2C_FIELD(gChanState, s32 *, 0x44) + (gCurFontIndex * 4)), arg0);
 }
 

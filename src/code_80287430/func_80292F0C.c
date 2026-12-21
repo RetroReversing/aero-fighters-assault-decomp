@@ -1,43 +1,43 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 s32 uvDobjSetModel(s32, s32);
-s32 func_8021B4B0(s32, s32, s32 *);
+s32 getEntityPartMatrix(s32, s32, s32 *);
 s32 func_8028AD9C(s32, s32);
 s32 func_802AAA80(s32, s32 *);
 f32 scaleByLevelGap(u8 *, s32, f32, f32);
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_8033F3A4;
 extern f32 D_8033F3A8;
-s32 func_80292F0C(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
+/* Counts a vehicle's death timer down; when it expires, shows the wreck model, resets the part matrices and clears the vehicle's state, returning the previous state. */ s32 func_80292F0C(u8 *vehicle, f32 dt, f32 rate, s32 arg3)
 {
-  s32 var_v1;
-  s32 temp_v0_2;
-  s32 sp2C[17];
-  s32 *temp_v0;
-  var_v1 = 0;
-  if (D_8033F3A4 != (*((f32 *) (arg0 + 0x4C))))
+  s32 result;
+  s32 mgrResult;
+  s32 partBuf[17];
+  s32 *partObj;
+  result = 0;
+  if (D_8033F3A4 != (*((f32 *) (vehicle + 0x4C))))
   {
-    *((f32 *) (arg0 + 0x4C)) = (*((f32 *) (arg0 + 0x4C))) - scaleByLevelGap(arg0, *((s32 *) (arg0 + 0x44)), arg2, arg1);
+    *((f32 *) (vehicle + 0x4C)) = (*((f32 *) (vehicle + 0x4C))) - scaleByLevelGap(vehicle, *((s32 *) (vehicle + 0x44)), rate, dt);
   }
-  if ((*((f32 *) (arg0 + 0x4C))) <= 0.0f)
+  if ((*((f32 *) (vehicle + 0x4C))) <= 0.0f)
   {
-    uvDobjSetModel(*((s32 *) (arg0 + 4)), 0x109);
+    uvDobjSetModel(*((s32 *) (vehicle + 4)), 0x109);
     do
     {
-      temp_v0 = *((s32 **) (arg0 + 0x1A0));
-      ((void (*)(void *, s32 *)) (*((s32 *) (((s8 *) temp_v0) + 0x64))))(arg0 + (*((s16 *) (((s8 *) temp_v0) + 0x60))), sp2C);
-      func_8021B4B0(*((s32 *) (arg0 + 4)), 0, sp2C);
+      partObj = *((s32 **) (vehicle + 0x1A0));
+      ((void (*)(void *, s32 *)) (*((s32 *) (((s8 *) partObj) + 0x64))))(vehicle + (*((s16 *) (((s8 *) partObj) + 0x60))), partBuf);
+      getEntityPartMatrix(*((s32 *) (vehicle + 4)), 0, partBuf);
     }
     while (0);
-    *((f32 *) (arg0 + 0x4C)) = D_8033F3A8;
-    temp_v0_2 = func_802AAA80(D_8032B734, sp2C);
-    if (temp_v0_2 != 0)
+    *((f32 *) (vehicle + 0x4C)) = D_8033F3A8;
+    mgrResult = func_802AAA80(gVehicleManager, partBuf);
+    if (mgrResult != 0)
     {
-      func_8028AD9C(temp_v0_2, 0x41700000);
+      func_8028AD9C(mgrResult, 0x41700000);
     }
-    var_v1 = *((s32 *) arg0);
-    *((s32 *) arg0) = 0;
+    result = *((s32 *) vehicle);
+    *((s32 *) vehicle) = 0;
   }
-  return var_v1;
+  return result;
 }
 

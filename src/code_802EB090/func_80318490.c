@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK debugPrintf();           /* extern */
-M2C_UNK func_802CF8D4(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK approxPosDistance(M2C_UNK *, M2C_UNK *);        /* extern */
 void *func_80318350(s32);                           /* extern */
 extern M2C_UNK D_8032BA30;
 extern M2C_UNK D_8032BA58;
@@ -49,6 +49,6 @@ void func_80318490(void *arg0, s32 arg1) {
     temp_v0_2 = func_80318350(arg1);
     temp_v1 = M2C_FIELD(temp_v0_2, M2C_UNK **, 0xD8);
     M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0_2, sp28);
-    func_802CF8D4(sp68, sp28);
+    approxPosDistance(sp68, sp28);
 }
 

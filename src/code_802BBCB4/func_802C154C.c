@@ -19,32 +19,32 @@ extern f32 m2c_fbits;
 #endif
 
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-void func_80302558(s32, void *, s32); /* matched callee */
+void updateEmitterMtx(s32, void *, s32); /* matched callee */
 M2C_UNK lockOnTarget(s32, void *, void *, s32, f32, s32, s32); /* extern */
-M2C_UNK func_802C5150(s32, void *);                 /* extern */
-M2C_UNK func_803207A4(void *, M2C_UNK);             /* extern */
+M2C_UNK getActorWorldMatrix(s32, void *);                 /* extern */
+M2C_UNK updateObjSoundEmitter(void *, M2C_UNK);             /* extern */
 M2C_UNK updateActorShadow(void *, M2C_UNK, void *);     /* extern */
 extern s32 sGameState;
 
-u8 func_802C154C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
-    u8 sp3F;
-    void * sp30;
-    f32 temp_fv0;
+/* Per-frame update for a timed actor: moves it along its rise rate, refreshes its matrix and lock-on, and once its age passes its lifetime it kills the sound emitter and shadow and returns 0. */ u8 func_802C154C(u8 *actor, M2C_UNK unused, f32 dt) {
+    u8 alive;
+    void * worldMtx;
+    f32 step;
 
-    sp3F = 1;
-    sp30 = arg0 + 0xC;
-    func_802C5150(M2C_FIELD(arg0, s32 *, 0x12C), sp30);
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x84) * arg2;
-    M2C_FIELD(arg0, f32 *, 0x108) = (f32) (M2C_FIELD(arg0, f32 *, 0x108) + temp_fv0);
-    mtxTranslateBy((void*)(arg0 + 0x88), 0.0f, temp_fv0, 0.0f);
-    func_80302558(sGameState + 0x8F4, arg0 + 0x64, (s32) (void*)(arg0 + 0x88));
-    lockOnTarget(sGameState, sp30, (void*)(arg0 + 0x88), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x4C), 0);
-    M2C_FIELD(arg0, f32 *, 0x5C) = (f32) (M2C_FIELD(arg0, f32 *, 0x5C) + arg2);
-    if (M2C_FIELD(arg0, f32 *, 0x58) < M2C_FIELD(arg0, f32 *, 0x5C)) {
-        func_803207A4(arg0, 0);
-        updateActorShadow(arg0, 0, (void*)(arg0 + 0x88));
-        sp3F = 0;
+    alive = 1;
+    worldMtx = actor + 0xC;
+    getActorWorldMatrix(M2C_FIELD(actor, s32 *, 0x12C), worldMtx);
+    step = M2C_FIELD(actor, f32 *, 0x84) * dt;
+    M2C_FIELD(actor, f32 *, 0x108) = (f32) (M2C_FIELD(actor, f32 *, 0x108) + step);
+    mtxTranslateBy((void*)(actor + 0x88), 0.0f, step, 0.0f);
+    updateEmitterMtx(sGameState + 0x8F4, actor + 0x64, (s32) (void*)(actor + 0x88));
+    lockOnTarget(sGameState, worldMtx, (void*)(actor + 0x88), M2C_FIELD(actor, s32 *, 0x50), M2C_FIELD(actor, f32 *, 0x54), M2C_FIELD(actor, s32 *, 0x4C), 0);
+    M2C_FIELD(actor, f32 *, 0x5C) = (f32) (M2C_FIELD(actor, f32 *, 0x5C) + dt);
+    if (M2C_FIELD(actor, f32 *, 0x58) < M2C_FIELD(actor, f32 *, 0x5C)) {
+        updateObjSoundEmitter(actor, 0);
+        updateActorShadow(actor, 0, (void*)(actor + 0x88));
+        alive = 0;
     }
-    return sp3F;
+    return alive;
 }
 

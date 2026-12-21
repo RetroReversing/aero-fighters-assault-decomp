@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802AFEF0(s32, void *, M2C_UNK, M2C_UNK, f32); /* extern */
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 
 void func_802FFF68(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x364) = 2;
-    func_802AFEF0(D_8032B734, arg0, 0xC2680000, 0xC451C000, 49.0f);
+    func_802AFEF0(gVehicleManager, arg0, 0xC2680000, 0xC451C000, 49.0f);
 }

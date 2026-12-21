@@ -3,13 +3,13 @@
 typedef f32 Mtx[4][4];
 
 void mtxTranslateBy(void *, f32, f32, f32);
-void *func_802AAE40(s32, void *, s32, s32, f32, f32, s32, s32, s32);
+void *spawnPooledProjectile(s32, void *, s32, s32, f32, f32, s32, s32, s32);
 void func_802C47B8(void *);
 void setColorChannels(void *, f32, f32, f32, f32, f32, f32);
-void func_802E97AC(void *, f32);
+void setEffectAlpha(void *, f32);
 void math_mtx4Identity(f32 *);
-s32 func_802AD4E8(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
-s32 func_802C5150(void *, void *);
+s32 findAimTargets(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
+s32 getActorWorldMatrix(void *, void *);
 void mtxRotateAxis(void *, f32, s32);
 
 typedef struct {
@@ -40,7 +40,7 @@ typedef struct {
     f32 ty;
     f32 tz;
 
-    count = func_802AD4E8(
+    count = findAimTargets(
         ((__repair_record_arg0 *)arg0)->field_0,
         arg0,
         spA8,
@@ -53,7 +53,7 @@ typedef struct {
         ((__repair_record_arg0 *)arg0)->field_164
     );
     if (count > 0) {
-        func_802C5150(arg0, &sp54);
+        getActorWorldMatrix(arg0, &sp54);
         mtxTranslateBy(&sp54, -2.0f, 7.0f, 5.0f);
         tx = sp54[3][0];
         ty = sp54[3][1];
@@ -65,7 +65,7 @@ typedef struct {
         func_802C47B8(arg0);
         mtxRotateAxis(&sp54, spA0[0] + ((__repair_record_arg0 *)arg0)->field_104, 0x7A);
         mtxRotateAxis(&sp54, sp98[0] + ((__repair_record_arg0 *)arg0)->field_108, 0x78);
-        fx = func_802AAE40(
+        fx = spawnPooledProjectile(
             ((__repair_record_arg0 *)arg0)->field_0,
             &sp54,
             0x447A0000,
@@ -78,10 +78,10 @@ typedef struct {
         );
         if (fx != NULL) {
             setColorChannels(fx, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-            func_802E97AC(fx, 0.33f);
+            setEffectAlpha(fx, 0.33f);
         }
         mtxTranslateBy(&sp54, 4.0f, 0.0f, 0.0f);
-        fx = func_802AAE40(
+        fx = spawnPooledProjectile(
             ((__repair_record_arg0 *)arg0)->field_0,
             &sp54,
             0x447A0000,
@@ -94,7 +94,7 @@ typedef struct {
         );
         if (fx != NULL) {
             setColorChannels(fx, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f);
-            func_802E97AC(fx, 0.33f);
+            setEffectAlpha(fx, 0.33f);
         }
         ((__repair_record_arg0 *)arg0)->field_F4 = arg1;
     }

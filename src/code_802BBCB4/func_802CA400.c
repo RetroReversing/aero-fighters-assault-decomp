@@ -18,17 +18,17 @@ s32 update_rgba();
 s32 drawTextAt();
 s32 func_802CB914();
 s32 textCenteredX();
-s32 func_802CEE34();
+s32 emitQuadPoly();
 extern char D_8032710C[];
 extern char D_8032711C[];
 extern char D_80327128[];
 extern char D_8032712C[];
 
-void func_802CA400(void *arg0) {
-    func_802CB914(arg0, D_8032711C);
-    func_802CEE34(0x19, 0x1F, 0x126, 0x31, 0, 0, 0, 0xF4);
+/* Draws the BOSS ATTACK menu screen: a title box, the selected boss's name, and two info lines. */ void func_802CA400(void *menu) {
+    func_802CB914(menu, D_8032711C);
+    emitQuadPoly(0x19, 0x1F, 0x126, 0x31, 0, 0, 0, 0xF4);
     update_rgba(0, 0xFF, 0, 0xFF);
-    drawTextAt(textCenteredX(*((s32 *)((s8 *)D_8032710C + (M2C_FIELD(arg0, u8 *, 0x1B) * 4))), 0x19, 0x126), 0x22, *((s32 *)((s8 *)D_8032710C + (M2C_FIELD(arg0, u8 *, 0x1B) * 4))));
+    drawTextAt(textCenteredX(*((s32 *)((s8 *)D_8032710C + (M2C_FIELD(menu, u8 *, 0x1B) * 4))), 0x19, 0x126), 0x22, *((s32 *)((s8 *)D_8032710C + (M2C_FIELD(menu, u8 *, 0x1B) * 4))));
     update_rgba(0, 0xC0, 0, 0xFF);
     drawTextAt(0x9B, 0xAF, D_80327128);
     drawTextAt(0x9B, 0x37, D_8032712C);

@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8022AA60(f32);                             /* extern */
+f32 mathSinf(f32);                             /* extern */
 void debugPrintf(void *, f64);                    /* extern */
 f32 func_80234B48(f32);                             /* extern */
-f32 func_803003A4(f32);                             /* extern */
+f32 fastSin(f32);                             /* extern */
 extern M2C_UNK D_80329364;
 extern f32 D_80344E40;
 extern f32 D_80344E44;
@@ -37,8 +37,8 @@ void func_80300520(void) {
     if (var_fs0 < temp_fs4) {
         temp_fs2 = D_80344E48;
         do {
-            temp_fs1 = func_8022AA60(var_fs0);
-            temp_fv0 = func_80234B48(temp_fs1 - func_803003A4(var_fs0));
+            temp_fs1 = mathSinf(var_fs0);
+            temp_fv0 = func_80234B48(temp_fs1 - fastSin(var_fs0));
             var_fs0 = (f32) ((f64) var_fs0 + temp_fs2);
             if (var_fs3 < temp_fv0) {
                 var_fs3 = temp_fv0;

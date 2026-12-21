@@ -22,14 +22,14 @@ M2C_UNK uvVtxSavePos();                            /* extern */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 s32 textCenteredX(s32, M2C_UNK, M2C_UNK);           /* extern */
 
-void func_802CEB1C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
+/* Draws a title banner: a filled quad from (25, 31) to (294, 49) in colour (red, green, blue, alpha), with text centred in it at y=34. text is a string pointer passed to drawTextAt. */ void func_802CEB1C(s32 text, u8 red, u8 green, u8 blue, u8 alpha) {
     uvVtxSavePos();
     geomVtxRecAppend(0x19, 0x1F, 0, 0, 0, 0, 0, 0, 0xFF);
     geomVtxRecAppend(0x126, 0x1F, 0, 0, 0, 0, 0, 0, 0xFF);
     geomVtxRecAppend(0x126, 0x31, 0, 0, 0, 0, 0, 0, 0xFF);
     geomVtxRecAppend(0x19, 0x31, 0, 0, 0, 0, 0, 0, 0xFF);
     uvVtxEndPoly();
-    update_rgba(arg1, arg2, arg3, arg4);
+    update_rgba(red, green, blue, alpha);
     setTextFontIndex(0);
-    drawTextAt(textCenteredX(arg0, 0x19, 0x126), 0x22, arg0);
+    drawTextAt(textCenteredX(text, 0x19, 0x126), 0x22, text);
 }

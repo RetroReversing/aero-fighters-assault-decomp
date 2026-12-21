@@ -1,8 +1,8 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-volatile char func_802011D0(s32 *, s32);
+volatile char debugPrint(s32 *, s32);
 s32 func_80201F14(u8);
-s32 func_80201FB8(volatile unsigned char);
+s32 releaseEmitter(volatile unsigned char);
 s32 func_80202424(u8, u16);
 s32 func_8020292C(u8);
 extern s32 sFmtFlushingObject;
@@ -18,16 +18,16 @@ typedef struct
   unsigned char pad_A8[8];
   unsigned char field_B0;
 } __repair_record_temp_v0_3;
-void func_80202288(u16 arg0)
+/* Walks the emitter pool and flushes each emitter that is live and in a matching mode or flag state, logging a timeout for the ones that expire; flushId goes to each stop call. */ void func_80202288(u16 flushId)
 {
-  s32 temp_s0;
-  s32 var_s1;
-  s32 var_s2;
-  s32 var_a1;
-  void *temp_v0;
-  void *temp_v0_2;
-  void *temp_v0_3;
-  var_a1 = gNumEmitters;
- do { var_s2 = 0; if (((s32) var_a1) > 0) { do { do { var_s1 = 0; do { temp_v0 = (void *) var_s1; temp_v0 = (void *) (((char *) temp_v0) + ((s32) gEmitterPool)); if (((*((u8 *) (((char *) temp_v0) + 0xAC))) == 1) && (((((temp_s0 = (u8)var_s2, (*((s32 *) (((char *) temp_v0) + 0xA0))) == 1)) || ((*((s32 *) (((char *) temp_v0) + 0xA0))) == 2)) || ((*((s32 *) (((char *) temp_v0) + 0xA0))) == 8)) || ((*((s32 *) (((char *) temp_v0) + 0xA8))) == 0x10))) { temp_v0_2 = gEmitterPool + var_s1; if ((*((s32 *) (((char *) temp_v0) + 0xA0))) == 2) { *((u8 *) (((char *) temp_v0_2) + 0xB0)) = (u8) ((*((u8 *) (((char *) temp_v0_2) + 0xB0))) + 1); } func_80202424((u8)temp_s0, arg0); temp_v0_3 = gEmitterPool + var_s1; if (((((__repair_record_temp_v0_3 *) temp_v0_3)->field_88 + ((__repair_record_temp_v0_3 *) temp_v0_3)->field_A4) == 0) || ((((__repair_record_temp_v0_3 *) temp_v0_3)->field_A0 == 2) && (((s32) ((__repair_record_temp_v0_3 *) temp_v0_3)->field_B0) >= 5))) { func_802011D0(&sFmtFlushingObject, var_s2); if ((*((s32 *) (((char *) (gEmitterPool + var_s1)) + 0x98))) & 0x10) { func_80201FB8((u8)temp_s0); } else { func_80201FB8((u8)temp_s0); func_80201F14((u8)temp_s0); } } else { func_8020292C((u8) ((u8)temp_s0)); } } var_a1 = gNumEmitters; var_s2 += 1; var_s1 += 0xB4; } while (var_s2 < ((s32) var_a1)); } while (0); } while (0); } } while (0);
+  s32 idx;
+  s32 offset;
+  s32 i;
+  s32 count;
+  void *emitter;
+  void *emitterB;
+  void *emitterC;
+  count = gNumEmitters;
+ do { i = 0; if (((s32) count) > 0) { do { do { offset = 0; do { emitter = (void *) offset; emitter = (void *) (((char *) emitter) + ((s32) gEmitterPool)); if (((*((u8 *) (((char *) emitter) + 0xAC))) == 1) && (((((idx = (u8)i, (*((s32 *) (((char *) emitter) + 0xA0))) == 1)) || ((*((s32 *) (((char *) emitter) + 0xA0))) == 2)) || ((*((s32 *) (((char *) emitter) + 0xA0))) == 8)) || ((*((s32 *) (((char *) emitter) + 0xA8))) == 0x10))) { emitterB = gEmitterPool + offset; if ((*((s32 *) (((char *) emitter) + 0xA0))) == 2) { *((u8 *) (((char *) emitterB) + 0xB0)) = (u8) ((*((u8 *) (((char *) emitterB) + 0xB0))) + 1); } func_80202424((u8)idx, flushId); emitterC = gEmitterPool + offset; if (((((__repair_record_temp_v0_3 *) emitterC)->field_88 + ((__repair_record_temp_v0_3 *) emitterC)->field_A4) == 0) || ((((__repair_record_temp_v0_3 *) emitterC)->field_A0 == 2) && (((s32) ((__repair_record_temp_v0_3 *) emitterC)->field_B0) >= 5))) { debugPrint(&sFmtFlushingObject, i); if ((*((s32 *) (((char *) (gEmitterPool + offset)) + 0x98))) & 0x10) { releaseEmitter((u8)idx); } else { releaseEmitter((u8)idx); func_80201F14((u8)idx); } } else { func_8020292C((u8) ((u8)idx)); } } count = gNumEmitters; i += 1; offset += 0xB4; } while (i < ((s32) count)); } while (0); } while (0); } } while (0);
 }
 

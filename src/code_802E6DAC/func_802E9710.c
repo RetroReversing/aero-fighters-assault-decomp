@@ -23,7 +23,7 @@ void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvDobjSetModel(s32);                         /* extern */
 M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8021B4B0(s32, M2C_UNK, f32 *);         /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
 
 void func_802E9710(void *arg0) {
     f32 sp20[16];
@@ -34,7 +34,7 @@ void func_802E9710(void *arg0) {
         if (M2C_FIELD(arg0, u8 *, 0) != 0) {
             math_mtx4Identity(sp20);
             mtxTranslateBy(sp20, 0.0f, 0.0f, -50.0f);
-            func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, sp20);
+            getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 4), 0, sp20);
             func_8021B240(M2C_FIELD(arg0, s32 *, 4), 2, 0, 0);
         }
     }

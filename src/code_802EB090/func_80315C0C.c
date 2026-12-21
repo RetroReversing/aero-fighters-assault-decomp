@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80302558(s32, s32, s32);               /* extern */
-extern s32 D_8032B734;
+M2C_UNK updateEmitterMtx(s32, s32, s32);               /* extern */
+extern s32 gVehicleManager;
 
 void func_80315C0C(s32 arg0, s32 arg1) {
-    func_80302558(D_8032B734 + 0x8F4, arg0 + 0xDD8, arg1);
-    func_80302558(D_8032B734 + 0x8F4, arg0 + 0xDE0, arg1);
+    updateEmitterMtx(gVehicleManager + 0x8F4, arg0 + 0xDD8, arg1);
+    updateEmitterMtx(gVehicleManager + 0x8F4, arg0 + 0xDE0, arg1);
 }

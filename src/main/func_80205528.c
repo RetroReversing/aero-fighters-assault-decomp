@@ -2,10 +2,10 @@
 #line 1 "func.c"
 void alBnkfNew();
 void *alHeapDBAlloc();
-s32 func_80223840();
-void func_802238F0();
-void func_80223B30();
-void func_8022B460();
+s32 allocStreamCursor();
+void freeStreamCursor();
+void readStreamSegments();
+void copyStreamData();
 void debugPrintf();
 void alSeqpSetBank();
 extern u32 gMusicSeqPlayer;
@@ -14,26 +14,26 @@ extern char gAudioHeap[];
 extern s32 gMusicAlBank;
 extern s32 *gMusicBankStreamPtrTable;
 extern u16 gMusicBankCount;
-void func_80205528(s32 arg0)
+/* Loads music bank bankIdx: reads its .CTL and .TBL chunks from the bank stream, builds an AL bank in the audio heap from them, and sets it on the music sequencer. */ void func_80205528(s32 bankIdx)
 {
-  s32 sp3C;
-  s32 sp38;
-  s32 sp34;
-  void *sp30;
-  s32 temp;
-  if ((arg0 >= gMusicBankCount) || (gMusicBankStreamPtrTable[arg0] == 0))
+  s32 ctlOffset;
+  s32 tblSize;
+  s32 ctlSize;
+  void *bankFile;
+  s32 stream;
+  if ((bankIdx >= gMusicBankCount) || (gMusicBankStreamPtrTable[bankIdx] == 0))
   {
-    debugPrintf(sStrBankLoadMidiIdxRange, arg0, gMusicBankCount);
+    debugPrintf(sStrBankLoadMidiIdxRange, bankIdx, gMusicBankCount);
     return;
   }
-  temp = func_80223840(gMusicBankStreamPtrTable[arg0]);
-  func_80223B30(temp, &sp34, &sp3C, 0x2E43544C, 0, 2);
-  func_80223B30(temp, NULL, &sp38, 0x2E54424C, 0, 2);
-  func_802238F0(temp);
-  sp30 = alHeapDBAlloc(0, 0, gAudioHeap, 1, sp34);
-  func_8022B460(sp30, sp3C, sp34);
-  alBnkfNew(sp30, sp38);
-  gMusicAlBank = *((s32 *) ((char *) sp30 + 4));
+  stream = allocStreamCursor(gMusicBankStreamPtrTable[bankIdx]);
+  readStreamSegments(stream, &ctlSize, &ctlOffset, 0x2E43544C, 0, 2);
+  readStreamSegments(stream, NULL, &tblSize, 0x2E54424C, 0, 2);
+  freeStreamCursor(stream);
+  bankFile = alHeapDBAlloc(0, 0, gAudioHeap, 1, ctlSize);
+  copyStreamData(bankFile, ctlOffset, ctlSize);
+  alBnkfNew(bankFile, tblSize);
+  gMusicAlBank = *((s32 *) ((char *) bankFile + 4));
   alSeqpSetBank(gMusicSeqPlayer, gMusicAlBank);
 }
 

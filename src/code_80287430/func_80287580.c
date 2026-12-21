@@ -18,7 +18,7 @@ s32 uvDobjAllocId(void);
 void setMountYawRange(void *, f32);
 void setMountPitchRange(void *, f32);
 void setMountRollRange(void *, f32);
-void func_802C57B0(void *, f32);
+void setMountRange(void *, f32);
 void func_802C57CC(void *, f32);
 void func_802D2774(void *, unsigned char);
 void func_80318E00(void *, f32);
@@ -30,30 +30,30 @@ f32 func_803096D8(f32, M2C_UNK, M2C_UNK);
 void func_802D3D4C(void *, s32);
 
 typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
-void func_80287580(u8 *arg0, s32 arg1, s32 arg2) {
-    f32 sp30[16];
-    void *temp_s1;
+/* Sets up a vehicle's gun: its model and draw flags, the mount's aim limits and speed, and the attached callbacks. */ void func_80287580(u8 *vehicle, s32 modelId, s32 subsysId) {
+    f32 mountMtx[16];
+    void *mount;
 
-    M2C_FIELD(arg0, s32 *, 4) = uvDobjAllocId();
-    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4), arg1);
-    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3);
-    M2C_FIELD(arg0, M2C_UNK **, 0xC) = (void *)(arg0 + 0x1A4);
-    M2C_FIELD(arg0, VEnt **, 0x27C)[4].fn(arg0 + 0x1A4 + M2C_FIELD(arg0, VEnt **, 0x27C)[4].off, 1);
-    M2C_FIELD(arg0, VEnt **, 0x27C)[20].fn(arg0 + 0x1A4 + M2C_FIELD(arg0, VEnt **, 0x27C)[20].off, M2C_FIELD(arg0, s32 *, 4));
-    func_802D2774(arg0 + 0x1A4, 1U);
-    func_802D3D4C(arg0 + 0x1A4, arg2);
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), s16 *, 0xB0) + arg0, 5);
-    M2C_FIELD(arg0, f32 *, 0x44) = 4.0f;
-    func_80318E00(arg0, func_803096D8(128.0f, 5, 1));
-    math_mtx4Identity(sp30);
-    temp_s1 = arg0 + 0x280;
-    sp30[14] = 31.0f;
-    initWeaponMount(temp_s1, 0x30, sp30, 5);
-    setMountYawRange(temp_s1, 90.0f);
-    setMountPitchRange(temp_s1, 50.0f);
-    setMountRollRange(temp_s1, -10.0f);
-    func_802C57B0(temp_s1, 800.0f);
-    func_802C57CC(temp_s1, 3.25f);
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), s16 *, 0xB8) + arg0, 0x20);
+    M2C_FIELD(vehicle, s32 *, 4) = uvDobjAllocId();
+    uvDobjSetModel(M2C_FIELD(vehicle, s32 *, 4), modelId);
+    uvDobjSetFlags(M2C_FIELD(vehicle, s32 *, 4), 3);
+    M2C_FIELD(vehicle, M2C_UNK **, 0xC) = (void *)(vehicle + 0x1A4);
+    M2C_FIELD(vehicle, VEnt **, 0x27C)[4].fn(vehicle + 0x1A4 + M2C_FIELD(vehicle, VEnt **, 0x27C)[4].off, 1);
+    M2C_FIELD(vehicle, VEnt **, 0x27C)[20].fn(vehicle + 0x1A4 + M2C_FIELD(vehicle, VEnt **, 0x27C)[20].off, M2C_FIELD(vehicle, s32 *, 4));
+    func_802D2774(vehicle + 0x1A4, 1U);
+    func_802D3D4C(vehicle + 0x1A4, subsysId);
+    M2C_FIELD(M2C_FIELD(vehicle, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(M2C_FIELD(vehicle, M2C_UNK **, 0x1A0), s16 *, 0xB0) + vehicle, 5);
+    M2C_FIELD(vehicle, f32 *, 0x44) = 4.0f;
+    func_80318E00(vehicle, func_803096D8(128.0f, 5, 1));
+    math_mtx4Identity(mountMtx);
+    mount = vehicle + 0x280;
+    mountMtx[14] = 31.0f;
+    initWeaponMount(mount, 0x30, mountMtx, 5);
+    setMountYawRange(mount, 90.0f);
+    setMountPitchRange(mount, 50.0f);
+    setMountRollRange(mount, -10.0f);
+    setMountRange(mount, 800.0f);
+    func_802C57CC(mount, 3.25f);
+    M2C_FIELD(M2C_FIELD(vehicle, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(M2C_FIELD(vehicle, M2C_UNK **, 0x1A0), s16 *, 0xB8) + vehicle, 0x20);
 }
 

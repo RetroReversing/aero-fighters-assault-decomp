@@ -9,11 +9,11 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-M2C_UNK func_8022A210(void *, f32, f32, f32);
+M2C_UNK scaleMatrix(void *, f32, f32, f32);
 M2C_UNK debugPrintf(M2C_UNK *);
 M2C_UNK mtxRotateAxis(void *, s32, M2C_UNK);
 M2C_UNK func_802D9C80(void *);
-M2C_UNK func_802D9D18(void *);
+M2C_UNK updateHoverState(void *);
 M2C_UNK func_802D9EB8(void *);
 M2C_UNK func_802D9F60(void *);
 M2C_UNK func_802D9FC8(void *);
@@ -21,36 +21,36 @@ M2C_UNK func_802D9FEC(void *);
 M2C_UNK math_mtx4Identity(void *);
 extern M2C_UNK D_80327B44;
 
-void func_802DA1B0(u8 *arg0) {
-    s32 temp;
-    s32 var_v0;
+/* Runs one item's mode handler on every second tick (mode at +0x24) and rebuilds its transform matrix once the timer passes 1500. */ void func_802DA1B0(u8 *item) {
+    s32 tick;
+    s32 timer;
 
-    temp = M2C_FIELD(arg0, u8 *, 0x6C);
-    M2C_FIELD(arg0, u8 *, 0x6C) = temp + 1;
-    if (temp > 0) {
-        M2C_FIELD(arg0, u8 *, 0x6C) = 0;
-        switch (M2C_FIELD(arg0, u8 *, 0x24)) {
+    tick = M2C_FIELD(item, u8 *, 0x6C);
+    M2C_FIELD(item, u8 *, 0x6C) = tick + 1;
+    if (tick > 0) {
+        M2C_FIELD(item, u8 *, 0x6C) = 0;
+        switch (M2C_FIELD(item, u8 *, 0x24)) {
         case 1:
-            func_802D9C80(arg0);
-            func_802D9FEC(arg0);
+            func_802D9C80(item);
+            func_802D9FEC(item);
             break;
         case 2:
-            func_802D9D18(arg0);
-            func_802D9F60(arg0);
-            func_802D9C80(arg0);
+            updateHoverState(item);
+            func_802D9F60(item);
+            func_802D9C80(item);
             break;
         case 3:
-            func_802D9FC8(arg0);
+            func_802D9FC8(item);
             break;
         case 4:
-            func_802D9D18(arg0);
-            func_802D9F60(arg0);
-            func_802D9C80(arg0);
+            updateHoverState(item);
+            func_802D9F60(item);
+            func_802D9C80(item);
             break;
         case 5:
-            func_802D9EB8(arg0);
-            func_802D9F60(arg0);
-            func_802D9C80(arg0);
+            func_802D9EB8(item);
+            func_802D9F60(item);
+            func_802D9C80(item);
             break;
         case 0:
             break;
@@ -58,21 +58,21 @@ void func_802DA1B0(u8 *arg0) {
             debugPrintf(&D_80327B44);
             break;
         }
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x20);
-        if (var_v0 >= 0x5DC) {
-            f32 x = M2C_FIELD(arg0, f32 *, 0x5C);
-            f32 y = M2C_FIELD(arg0, f32 *, 0x60);
-            f32 z = M2C_FIELD(arg0, f32 *, 0x64);
-            math_mtx4Identity(arg0 + 0x2C);
-            mtxRotateAxis(arg0 + 0x2C, M2C_FIELD(arg0, s32 *, 0x10), 0x7A);
-            func_8022A210(arg0 + 0x2C, M2C_FIELD(arg0, f32 *, 0), M2C_FIELD(arg0, f32 *, 0), M2C_FIELD(arg0, f32 *, 0));
-            M2C_FIELD(arg0, f32 *, 0x5C) = x;
-            M2C_FIELD(arg0, f32 *, 0x60) = y;
-            M2C_FIELD(arg0, f32 *, 0x64) = z;
-            var_v0 = 0;
-            M2C_FIELD(arg0, s32 *, 0x20) = 0;
+        timer = M2C_FIELD(item, s32 *, 0x20);
+        if (timer >= 0x5DC) {
+            f32 x = M2C_FIELD(item, f32 *, 0x5C);
+            f32 y = M2C_FIELD(item, f32 *, 0x60);
+            f32 z = M2C_FIELD(item, f32 *, 0x64);
+            math_mtx4Identity(item + 0x2C);
+            mtxRotateAxis(item + 0x2C, M2C_FIELD(item, s32 *, 0x10), 0x7A);
+            scaleMatrix(item + 0x2C, M2C_FIELD(item, f32 *, 0), M2C_FIELD(item, f32 *, 0), M2C_FIELD(item, f32 *, 0));
+            M2C_FIELD(item, f32 *, 0x5C) = x;
+            M2C_FIELD(item, f32 *, 0x60) = y;
+            M2C_FIELD(item, f32 *, 0x64) = z;
+            timer = 0;
+            M2C_FIELD(item, s32 *, 0x20) = 0;
         }
-        M2C_FIELD(arg0, s32 *, 0x20) = var_v0 + 1;
+        M2C_FIELD(item, s32 *, 0x20) = timer + 1;
     }
 }
 

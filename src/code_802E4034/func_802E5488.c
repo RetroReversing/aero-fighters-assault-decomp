@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_802AB5DC(s32, void *);                   /* extern */
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 
 void func_802E5488(void *arg0) {
     void *temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = func_802AB5DC(D_8032B734, arg0);
+    temp_v0 = func_802AB5DC(gVehicleManager, arg0);
     M2C_FIELD(arg0, void **, 0x770) = temp_v0;
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, void **, 0x1C0) = arg0;
     }
-    temp_v0_2 = func_802AB5DC(D_8032B734, arg0);
+    temp_v0_2 = func_802AB5DC(gVehicleManager, arg0);
     M2C_FIELD(arg0, void **, 0x774) = temp_v0_2;
     if (temp_v0_2 != NULL) {
         M2C_FIELD(temp_v0_2, void **, 0x1C0) = arg0;

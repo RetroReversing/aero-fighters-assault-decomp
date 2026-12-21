@@ -1,58 +1,58 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-f32 func_80222E50(void);
-s32 func_802CBF94(void *);
+f32 getFrameTime(void);
+s32 updateControllerConfigMenu(void *);
 s32 func_802CC190(void *);
-s32 func_802CC2F4(void *);
-s32 func_802CC430(void *);
-s32 func_802CC538(void *);
+s32 updateMenuInput(void *);
+s32 updateMainMenuInput(void *);
+s32 updateMainMenu(void *);
 s32 handleMenuAction(void *);
 s32 func_802CC8B8(void *);
 s32 func_802CCAD0(void *);
-s32 func_802CCB7C(void *);
-s32 func_802CCD30(void *);
-s32 func_802CCE48(void *);
+s32 updateVehicleSelectInput(void *);
+s32 menuHandleInput(void *);
+s32 updateModeSelectMenu(void *);
 
-s32 func_802CD7D8(u8 *arg0) {
-    s32 var_v1;
+/* Advances the menu timer by one frame, then runs the handler for the menu's current state (byte at +0x18) and returns its result: nonzero when the state is still busy. */ s32 func_802CD7D8(u8 *menu) {
+    s32 result;
 
-    var_v1 = 1;
-    *(f32 *)arg0 = func_80222E50() + *(f32 *)arg0;
-    switch (arg0[0x18]) {
+    result = 1;
+    *(f32 *)menu = getFrameTime() + *(f32 *)menu;
+    switch (menu[0x18]) {
     case 1:
-        var_v1 = handleMenuAction(arg0);
+        result = handleMenuAction(menu);
         break;
     case 2:
-        var_v1 = func_802CC8B8(arg0);
+        result = func_802CC8B8(menu);
         break;
     case 3:
-        var_v1 = func_802CC190(arg0);
+        result = func_802CC190(menu);
         break;
     case 12:
-        var_v1 = func_802CC430(arg0);
+        result = updateMainMenuInput(menu);
         break;
     case 11:
-        var_v1 = func_802CC2F4(arg0);
+        result = updateMenuInput(menu);
         break;
     case 4:
-        var_v1 = func_802CC538(arg0);
+        result = updateMainMenu(menu);
         break;
     case 5:
-        var_v1 = func_802CBF94(arg0);
+        result = updateControllerConfigMenu(menu);
         break;
     case 6:
-        var_v1 = func_802CCD30(arg0);
+        result = menuHandleInput(menu);
         break;
     case 7:
-        var_v1 = func_802CCE48(arg0);
+        result = updateModeSelectMenu(menu);
         break;
     case 10:
-        var_v1 = func_802CCB7C(arg0);
+        result = updateVehicleSelectInput(menu);
         break;
     case 8:
     case 9:
-        var_v1 = func_802CCAD0(arg0);
+        result = func_802CCAD0(menu);
         break;
     }
-    return var_v1;
+    return result;
 }

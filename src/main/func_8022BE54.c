@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022B948();
+s32 uvMemAlloc();
 
 void func_8022BE54(s32 arg0) {
-    func_8022B948(arg0, 8);
+    uvMemAlloc(arg0, 8);
 }
 

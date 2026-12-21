@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022D560(u8, s32); /* matched callee */
-M2C_UNK func_8022D3F0();                            /* extern */
+void rspLogEvent(u8, s32); /* matched callee */
+M2C_UNK dumpRspLogRings();                            /* extern */
 M2C_UNK debugPrintf();           /* extern */
 M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
 M2C_UNK osViSwapBuffer(s32);                        /* extern */
@@ -34,14 +34,14 @@ extern u8 gRspTaskYieldFlag;
 extern u8 gRspTaskSlotOffset;
 extern s32 gRspTaskBusy;
 
-void func_8022C480(void) {
-    void *temp_v0;
+/* Called when the RSP finishes a graphics task: if the RSP is idle and a task is queued, it sends the task's done message and clears the slot. */ void func_8022C480(void) {
+    void *task;
 
-    temp_v0 = *(&gRspTaskPtrs + gRspTaskSlotOffset);
+    task = *(&gRspTaskPtrs + gRspTaskSlotOffset);
     if (gRspTaskBusy == 0) {
-        if (temp_v0 == NULL) {
+        if (task == NULL) {
             debugPrintf(&sDbgMsgNoGfxTask);
-            func_8022D3F0();
+            dumpRspLogRings();
             return;
         }
         if (gRspTaskYieldFlag == 0) {
@@ -50,12 +50,12 @@ void func_8022C480(void) {
                 debugPrintf(&sDbgMsgRspRdpStatus, gRspTaskStateChar, gRspTaskPendingFlag);
                 return;
             }
-            sp1C = temp_v0;
-            func_8022D560(0U, 0x32);
-            osSendMesg(M2C_FIELD(temp_v0, s32 *, 0x50), M2C_FIELD(temp_v0, s32 *, 0x54), 1);
+            sp1C = task;
+            rspLogEvent(0U, 0x32);
+            osSendMesg(M2C_FIELD(task, s32 *, 0x50), M2C_FIELD(task, s32 *, 0x54), 1);
             gRspTaskSentFlag = 1;
             if (gViSwapHold == 0) {
-                osViSwapBuffer(M2C_FIELD(temp_v0, s32 *, 0xC));
+                osViSwapBuffer(M2C_FIELD(task, s32 *, 0xC));
             }
             *(&gRspTaskPtrs + gRspTaskSlotOffset) = 0;
         }

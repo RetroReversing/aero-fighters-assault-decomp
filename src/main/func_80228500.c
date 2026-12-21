@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_80231C58(s32, char *, void *);
+s32 uvSysPropsCheckCapacity(s32, char *, void *);
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define gDma1p(pkt, c, s, l, p) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL((c), 24, 8) | _SHIFTL((p), 16, 8) | _SHIFTL((l), 0, 16)); _g->words.w1 = (unsigned int)(s); }
@@ -14,16 +14,16 @@ extern Ambient_t *gLightColorBuffer0[2];
 extern s32 gSceneLightCount;
 extern u16 gSceneLightCapacity;
 
-void func_80228500(f32 *arg0) {
+/* Adds one scene light if the light capacity allows: its colour is derived from lightMtx and the active record centroid, clamped to 0..255 and stored in the light buffer, then emitted as a gSPLight. */ void func_80228500(f32 *lightMtx) {
     s32 r;
     s32 g;
     s32 b;
-    Ambient_t *amb;
+    Ambient_t *lightColor;
 
-    if (func_80231C58(gSceneLightCount, "LIGHT_NLAMBS", &gSceneLightCapacity) == 0) {
-        r = (s32)((arg0[0] + (arg0[6] * gActiveRecordCentroid[0])) * 255.0f);
-        g = (s32)((arg0[1] + (arg0[7] * gActiveRecordCentroid[1])) * 255.0f);
-        b = (s32)((arg0[2] + (arg0[8] * gActiveRecordCentroid[2])) * 255.0f);
+    if (uvSysPropsCheckCapacity(gSceneLightCount, "LIGHT_NLAMBS", &gSceneLightCapacity) == 0) {
+        r = (s32)((lightMtx[0] + (lightMtx[6] * gActiveRecordCentroid[0])) * 255.0f);
+        g = (s32)((lightMtx[1] + (lightMtx[7] * gActiveRecordCentroid[1])) * 255.0f);
+        b = (s32)((lightMtx[2] + (lightMtx[8] * gActiveRecordCentroid[2])) * 255.0f);
         if (r < 0) {
             r = 0;
         } else if (r >= 0x100) {
@@ -39,11 +39,11 @@ void func_80228500(f32 *arg0) {
         } else if (b >= 0x100) {
             b = 0xFF;
         }
-        amb = &gLightColorBuffer0[gActiveBufferIdx][gSceneLightCount++];
-        amb->col[0] = amb->colc[0] = r;
-        amb->col[1] = amb->colc[1] = g;
-        amb->col[2] = amb->colc[2] = b;
-        gSPLight(gDisplayListPtr++, amb, gActiveLightCount + 1);
+        lightColor = &gLightColorBuffer0[gActiveBufferIdx][gSceneLightCount++];
+        lightColor->col[0] = lightColor->colc[0] = r;
+        lightColor->col[1] = lightColor->colc[1] = g;
+        lightColor->col[2] = lightColor->colc[2] = b;
+        gSPLight(gDisplayListPtr++, lightColor, gActiveLightCount + 1);
     }
 }
 

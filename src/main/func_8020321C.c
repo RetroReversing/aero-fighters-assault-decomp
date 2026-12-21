@@ -27,7 +27,7 @@ void alSndpDeallocate(void *, s16);
 s32 alSndpGetState(void *);
 void alSndpPlay(void *);
 void alSndpStop(void *);
-void func_802011D0(void *, ...);
+void debugPrint(void *, ...);
 void func_80203464(u8);
 void fault_assert(char *, char *, s32);
 void func_80234E90(void *, s16);
@@ -41,7 +41,7 @@ extern s16 *gSfxSndHandles;
     ALInstrument *instrument;
     void *sound;
 
-    func_802011D0(&sFmtUvStartVoiceObjectVoice, emitterIdx, gEmitterPool[emitterIdx].voiceIdx);
+    debugPrint(&sFmtUvStartVoiceObjectVoice, emitterIdx, gEmitterPool[emitterIdx].voiceIdx);
     gEmitterPool[emitterIdx].state = 1;
     func_80234E90(gSfxPlayer, gSfxSndHandles[gEmitterPool[emitterIdx].voiceIdx]);
     if (*(s32 *)(gSfxPlayer + 0x3C) == -1) {

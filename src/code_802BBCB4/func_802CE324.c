@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802ACB2C(s32);                         /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
 void func_802CE324(void) {
-    func_802ACB2C(D_8032AA74);
+    func_802ACB2C(gSlotBase);
 }
 

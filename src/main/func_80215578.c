@@ -1,45 +1,45 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-/* adapted from matched twin func_802156FC */
+/* adapted from matched twin isPointInVertexTriangle */
 
-s32 func_80215578(f32 arg0, f32 arg1, s32 arg2, s32 arg3, u16 arg4, u16 arg5, f32 arg6) {
-int *__repair_home3 = &arg3;
+/* Tests whether point (x, z) lies inside the triangle whose three vertices are rows of the s16 table verts, after dividing the coordinates by scale. */ s32 func_80215578(f32 x, f32 z, s32 verts, s32 index0, u16 index1, u16 index2, f32 scale) {
+int *__repair_home3 = &index0;
 
-    register f32 var_fs0;
-    f32 temp_fa0;
-    f32 var_fs1;
-    f32 var_ft4;
-    f32 var_ft5;
-    f32 var_fv0;
-    f32 var_fv1;
-    void *temp_v0;
-    void *temp_a0;
+    register f32 cx;
+    f32 invScale;
+    f32 cz;
+    f32 bx;
+    f32 bz;
+    f32 ax;
+    f32 az;
+    void *vert0;
+    void *vertPtr;
 
-    temp_a0 = (void *)(arg2); temp_a0 = (void *)((char *)temp_a0 + (s32)((arg4 * 0x10)));
-    temp_v0 = &((s16(*)[8])arg2)[(u16)arg3];
-    var_fv0 = (f32) (*(s16 *)((char *)(temp_v0) + 0));
-    var_fv1 = (f32) (*(s16 *)((char *)(temp_v0) + 2));
-    var_ft4 = (f32) (*(s16 *)((char *)(temp_a0) + 0));
-    var_ft5 = (f32) (*(s16 *)((char *)(temp_a0) + 2));
-    temp_a0 = (void *)(arg2); temp_a0 = (void *)((char *)temp_a0 + (s32)((arg5 * 0x10)));
-    var_fs0 = (f32) (*(s16 *)((char *)(temp_a0) + 0));
-    var_fs1 = (f32) (*(s16 *)((char *)(temp_a0) + 2));
-    if (arg6 != 1.0f) {
-        temp_fa0 = 1.0f / arg6;
-        var_fv0 *= temp_fa0;
-        var_fv1 *= temp_fa0;
-        var_ft4 *= temp_fa0;
-        var_ft5 *= temp_fa0;
-        var_fs0 *= temp_fa0;
-        var_fs1 *= temp_fa0;
+    vertPtr = (void *)(verts); vertPtr = (void *)((char *)vertPtr + (s32)((index1 * 0x10)));
+    vert0 = &((s16(*)[8])verts)[(u16)index0];
+    ax = (f32) (*(s16 *)((char *)(vert0) + 0));
+    az = (f32) (*(s16 *)((char *)(vert0) + 2));
+    bx = (f32) (*(s16 *)((char *)(vertPtr) + 0));
+    bz = (f32) (*(s16 *)((char *)(vertPtr) + 2));
+    vertPtr = (void *)(verts); vertPtr = (void *)((char *)vertPtr + (s32)((index2 * 0x10)));
+    cx = (f32) (*(s16 *)((char *)(vertPtr) + 0));
+    cz = (f32) (*(s16 *)((char *)(vertPtr) + 2));
+    if (scale != 1.0f) {
+        invScale = 1.0f / scale;
+        ax *= invScale;
+        az *= invScale;
+        bx *= invScale;
+        bz *= invScale;
+        cx *= invScale;
+        cz *= invScale;
     }
-    if (((arg1 - var_fv1) * (var_ft4 - var_fv0)) < ((arg0 - var_fv0) * (var_ft5 - var_fv1))) {
+    if (((z - az) * (bx - ax)) < ((x - ax) * (bz - az))) {
         return 0;
     }
-    if (((arg1 - var_ft5) * (var_fs0 - var_ft4)) < ((arg0 - var_ft4) * (var_fs1 - var_ft5))) {
+    if (((z - bz) * (cx - bx)) < ((x - bx) * (cz - bz))) {
         return 0;
     }
-    if (((arg1 - var_fs1) * (var_fv0 - var_fs0)) < ((arg0 - var_fs0) * (var_fv1 - var_fs1))) {
+    if (((z - cz) * (ax - cx)) < ((x - cx) * (az - cz))) {
         return 0;
     }
     return 1;

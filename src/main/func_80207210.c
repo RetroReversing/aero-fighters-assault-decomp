@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80207040(s32);                           /* extern */
-M2C_UNK func_802070D4();                            /* extern */
+void *getClockRecord(s32);                           /* extern */
+M2C_UNK sampleTimerCount();                            /* extern */
 extern s32 gTimerLastSampleLo;
 extern s32 gTimerWrapCount;
 
 void func_80207210(s32 arg0) {
     void *temp_v0;
 
-    func_802070D4();
-    temp_v0 = func_80207040(arg0);
+    sampleTimerCount();
+    temp_v0 = getClockRecord(arg0);
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, s32 *, 4) = (s32) gTimerLastSampleLo;
         M2C_FIELD(temp_v0, s32 *, 0) = (s32) gTimerWrapCount;

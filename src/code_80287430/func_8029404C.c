@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802AED6C(M2C_UNK, M2C_UNK);              /* extern */
-M2C_UNK func_802BCEA0(void *);                      /* extern */
+void *getAuxSlot(M2C_UNK, M2C_UNK);              /* extern */
+M2C_UNK setSubObjectLink(void *);                      /* extern */
 
 s32 func_8029404C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *temp_v0;
 
-    temp_v0 = func_802AED6C(arg1, 1);
+    temp_v0 = getAuxSlot(arg1, 1);
     M2C_FIELD(temp_v0, s32 *, 0x78) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x78) & ~0x6FFF);
-    func_802BCEA0(temp_v0);
+    setSubObjectLink(temp_v0);
     return 1;
 }

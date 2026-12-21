@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80287DF8(void *, f32); /* matched callee */
+void setObjScale(void *, f32); /* matched callee */
 void func_80295804(void *arg0, f32 arg1) {
     if (M2C_FIELD(arg0, s16 *, 0x80) == 1) {
-        func_80287DF8(M2C_FIELD(arg0, M2C_UNK **, 0xF0), arg1);
+        setObjScale(M2C_FIELD(arg0, M2C_UNK **, 0xF0), arg1);
     }
 }
 

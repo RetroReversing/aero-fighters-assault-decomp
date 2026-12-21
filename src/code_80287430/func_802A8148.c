@@ -11,9 +11,9 @@ void *func_802A8C48(void *);
 s32 teardownStageState(void *);
 s32 initGameState(void *);
 s32 initGameplayState(void *);
-s32 func_802CD3F8(void *, void *, void *, void *);
+s32 initMenuState(void *, void *, void *, void *);
 s32 func_802F7444(void *, s32);
-s32 func_802F774C(void *);
+s32 resetStageState(void *);
 s32 func_802F7A50(void *, s32, s32);
 s32 func_8030BFA0(s32);
 
@@ -29,12 +29,12 @@ void func_802A8148(u8 *gameState)
         if (gameState[0x78C] != 0) {
             if (!(func_802F7A50(((u8 *) loaderOrScreen), *(s32 *)(gameState + 0x32A8), *(s32 *)(gameState + 0x32B0)) & 0xFF)) {
                 func_8030BFA0(0);
-                func_802F774C(((u8 *) loaderOrScreen));
+                resetStageState(((u8 *) loaderOrScreen));
                 gameState[0x78C] = 0;
                 teardownStageState(gameState);
                 if (D_8032AA90 != 0) {
                     *(s32 *)(gameState + 0x32A4) = 2;
-                    func_802CD3F8(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
+                    initMenuState(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
                     gameState[0x3343] = 1;
                     return;
                 }
@@ -43,7 +43,7 @@ void func_802A8148(u8 *gameState)
                     case 0xD:
                     case 0xE:
                         *(s32 *)(gameState + 0x32A4) = 2;
-                        func_802CD3F8(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
+                        initMenuState(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
                         gameState[0x3343] = 1;
                         return;
                 }
@@ -76,7 +76,7 @@ void func_802A8148(u8 *gameState)
                     return;
                 }
                 *(s32 *)(gameState + 0x32A4) = 2;
-                func_802CD3F8(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
+                initMenuState(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
                 gameState[0x3343] = 1;
             }
         } else {

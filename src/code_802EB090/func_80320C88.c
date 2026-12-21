@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern s32 sGameState;
 
 void func_80320C88(void) {
     if (sGameState == 0) {
-        sGameState = D_8032AA74;
+        sGameState = gSlotBase;
     }
 }
 

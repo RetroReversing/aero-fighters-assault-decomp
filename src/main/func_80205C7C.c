@@ -2,24 +2,24 @@
 #line 1 "func.c"
 void func_8022A784(void *a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 s32 func_80207260();
-s32 func_80231C58();
+s32 uvSysPropsCheckCapacity();
 extern f32 sProjFarPlaneDist;
 extern s32 gChanRecords;
 extern char gChanCount[];
 
-void func_80205C7C(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
-    u8 *temp_s0;
+/* Stores a channel's min/max bounding region (x0..z1) and refreshes its two derived volume matrices, if the channel index is valid. */ void func_80205C7C(s32 chanIdx, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) {
+    u8 *chanRec;
 
-    temp_s0 = (arg0 * 0x2D8) + gChanRecords;
-    if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount) == 0) {
-        *(f32 *)(temp_s0 + 0x120) = arg1;
-        *(f32 *)(temp_s0 + 0x124) = arg2;
-        *(f32 *)(temp_s0 + 0x12C) = arg4;
-        *(f32 *)(temp_s0 + 0x130) = arg5;
-        *(f32 *)(temp_s0 + 0x134) = arg6;
-        *(f32 *)(temp_s0 + 0x128) = arg3;
-        func_8022A784(temp_s0 + 8, arg1, arg2, arg3, arg4, arg5, arg6);
-        func_8022A784(temp_s0 + 0x48, arg1, arg2, arg3, arg4, arg5, sProjFarPlaneDist);
-        func_80207260(temp_s0);
+    chanRec = (chanIdx * 0x2D8) + gChanRecords;
+    if (uvSysPropsCheckCapacity(chanIdx, "CHAN_NCHANS", gChanCount) == 0) {
+        *(f32 *)(chanRec + 0x120) = x0;
+        *(f32 *)(chanRec + 0x124) = y0;
+        *(f32 *)(chanRec + 0x12C) = x1;
+        *(f32 *)(chanRec + 0x130) = y1;
+        *(f32 *)(chanRec + 0x134) = z1;
+        *(f32 *)(chanRec + 0x128) = z0;
+        func_8022A784(chanRec + 8, x0, y0, z0, x1, y1, z1);
+        func_8022A784(chanRec + 0x48, x0, y0, z0, x1, y1, sProjFarPlaneDist);
+        func_80207260(chanRec);
     }
 }

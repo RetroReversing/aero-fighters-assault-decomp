@@ -22,9 +22,9 @@ M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK mtxTranslateBy(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
-M2C_UNK func_802C57D8(void *, void *, void *);      /* extern */
+M2C_UNK updateMountTargetFlag(void *, void *, void *);      /* extern */
 M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_802DCEEC(void *);                      /* extern */
+M2C_UNK initHvrTankSlots(void *);                      /* extern */
 M2C_UNK func_802FD400(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
@@ -33,15 +33,15 @@ M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80316920(s32, void *);                 /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
-extern u8 D_8032AA88;
+extern u8 gCraftSideFlag;
 
-/* Third hover tank setup: picks the model from D_8032AA88, sets its transforms, weapon mounts and tuning values, and places its two side matrices. */ void func_802DAC90(u8 *tank) {
+/* Third hover tank setup: picks the model from gCraftSideFlag, sets its transforms, weapon mounts and tuning values, and places its two side matrices. */ void func_802DAC90(u8 *tank) {
     void *scratch;
     void *mtxRight;
     M2C_UNK modelId;
     void *ctrlObj;
 
-    if (D_8032AA88 == 0) {
+    if (gCraftSideFlag == 0) {
         modelId = 0x70;
     } else {
         modelId = 0x73;
@@ -71,7 +71,7 @@ extern u8 D_8032AA88;
     initWeaponMount(tank + 0x1204, 0x1E, tank + 0x6E8, M2C_FIELD(tank, s32 *, 0x14));
     scratch = tank + 0x1398;
     initWeaponMount(scratch, 0x14, tank + 0x728, M2C_FIELD(tank, s32 *, 0x14));
-    func_802C57D8(scratch, tank, scratch);
+    updateMountTargetFlag(scratch, tank, scratch);
     M2C_FIELD(tank, f32 *, 0x74) = 15.0f;
     M2C_FIELD(tank, f32 *, 0x7C) = 15.0f;
     M2C_FIELD(tank, f32 *, 0x70) = 480.0f;
@@ -86,6 +86,6 @@ extern u8 D_8032AA88;
     mtxTranslateBy(mtxRight, 0x410CED91, 0x4012C083, 0xBD851EB8);
     func_80316920(M2C_FIELD(tank, s32 *, 0x770), scratch);
     func_80316920(M2C_FIELD(tank, s32 *, 0x774), mtxRight);
-    func_802DCEEC(tank);
+    initHvrTankSlots(tank);
 }
 

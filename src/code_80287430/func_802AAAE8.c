@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_802A2620(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
-M2C_UNK func_802D6F68(void *, s32);                 /* extern */
+M2C_UNK initTwinParts(void *, s32);                 /* extern */
 extern M2C_UNK D_8032618C;
 
 void *func_802AAAE8(s32 arg0, s32 arg1) {
@@ -27,7 +27,7 @@ void *func_802AAAE8(s32 arg0, s32 arg1) {
     var_a0 = temp_v0;
     if (temp_v0 != NULL) {
         sp24 = temp_v0;
-        func_802D6F68(var_a0, arg1);
+        initTwinParts(var_a0, arg1);
         var_a0 = sp24;
         M2C_FIELD(var_a0, s16 *, 0x348) = 1;
     }

@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_80231C58(s32, s32 *, s32 *);
+s32 uvSysPropsCheckCapacity(s32, s32 *, s32 *);
 extern u16 gActiveBufferIdx;
 extern s32 gRecordPool32;
 extern u8 (*gLightGfxBuffer0[])[0x10];
@@ -26,7 +26,7 @@ typedef struct {
     rec = (__repair_record_temp_s1 *)((i << 5) + gRecordPool32);
     if (rec->field_0 != 0) {
       gfx = gLightGfxBuffer0[gActiveBufferIdx][gLightGfxCount++];
-      if (func_80231C58(gLightGfxCount, (s32 *)"LIGHT_NLGFXS", &gLightGfxCapacity) != 0) {
+      if (uvSysPropsCheckCapacity(gLightGfxCount, (s32 *)"LIGHT_NLGFXS", &gLightGfxCapacity) != 0) {
         gLightGfxCount--;
       }
       rec->field_1C = gfx;

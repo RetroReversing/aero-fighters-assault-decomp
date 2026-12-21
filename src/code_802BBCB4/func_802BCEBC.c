@@ -14,38 +14,38 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_803003A4(f32, f32);                        /* extern */
+f32 fastSin(f32, f32);                        /* extern */
 f32 func_803173C4(s32, s32);                        /* extern */
 f32 actorDistanceToObject(s32);                             /* extern */
-f32 func_80318194(s32);                             /* extern */
+f32 updateTargetLink(s32);                             /* extern */
 f32 func_80318490(s32, s32);                        /* extern */
-extern f32 D_803417FC;
-extern f32 D_80341800;
-extern f32 D_80341804;
+extern f32 kRadToDeg;
+extern f32 kTargetRangeScale;
+extern f32 kTargetArcScale;
 
-s32 func_802BCEBC(void *arg0, s32 arg1) {
-    f32 sp34;
-    f32 sp30;
-    f32 sp2C;
-    f32 temp_fa1;
-    f32 sp28;
-    f32 sp18;
-    s32 var_v0;
-    f32 temp_fv1;
+/* Returns 1 if the target is within this actor's range and firing arc, 0 otherwise. */ s32 func_802BCEBC(void *obj, s32 actorIdx) {
+    f32 maxDist;
+    f32 angle;
+    f32 rangeLimit;
+    f32 scale;
+    f32 scaleSpill;
+    f32 limitSpill;
+    s32 inRange;
+    f32 limit;
 
-    sp34 = actorDistanceToObject(M2C_FIELD(arg0, s32 *, 4)) * D_803417FC;
-    sp30 = func_803173C4(M2C_FIELD(arg0, s32 *, 4), arg1);
-    sp2C = func_80318490(M2C_FIELD(arg0, s32 *, 4), arg1);
-    temp_fa1 = func_80318194(arg1);
-    temp_fv1 = sp2C * D_80341800;
-    if (temp_fv1 < sp34) {
+    maxDist = actorDistanceToObject(M2C_FIELD(obj, s32 *, 4)) * kRadToDeg;
+    angle = func_803173C4(M2C_FIELD(obj, s32 *, 4), actorIdx);
+    rangeLimit = func_80318490(M2C_FIELD(obj, s32 *, 4), actorIdx);
+    scale = updateTargetLink(actorIdx);
+    limit = rangeLimit * kTargetRangeScale;
+    if (limit < maxDist) {
         return 0;
     }
-    sp18 = temp_fv1;
-    sp28 = temp_fa1;
-    var_v0 = 1;
-    if (temp_fv1 < (func_803003A4(sp30, temp_fa1) * temp_fa1 * D_80341804)) {
+    limitSpill = limit;
+    scaleSpill = scale;
+    inRange = 1;
+    if (limit < (fastSin(angle, scale) * scale * kTargetArcScale)) {
         return 0;
     }
-    return var_v0;
+    return inRange;
 }

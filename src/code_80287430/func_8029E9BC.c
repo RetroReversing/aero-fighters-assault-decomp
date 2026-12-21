@@ -10,41 +10,41 @@ typedef s32 M2C_UNK32;
 #endif
 
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_80302558(s32, void *, s32);
+void updateEmitterMtx(s32, void *, s32);
 void updateActorShadow(u8 *, s32, s32);
-M2C_UNK func_803207A4(u8 *, M2C_UNK);
+M2C_UNK updateObjSoundEmitter(u8 *, M2C_UNK);
 extern s32 D_803246D4;
 extern s32 sGameState;
 
-u8 func_8029E9BC(u8 *arg0, M2C_UNK arg1, f32 arg2) {
-    u8 sp2F;
-    s32 var_v1;
-    void *sp20;
+/* Advances an actor's age by dt and drifts its transform; returns 0 once its lifetime has run out, 1 while it is still alive. */ u8 func_8029E9BC(u8 *actor, M2C_UNK unused, f32 dt) {
+    u8 alive;
+    s32 i;
+    void *mtx;
 
-    sp2F = 1;
-    sp20 = arg0 + 0x80;
-    mtxTranslateBy(sp20, 0.0f, M2C_FIELD(arg0, f32 *, 0x100) * arg2, 0.0f);
-    if (M2C_FIELD(arg0, f32 *, 0x58) < M2C_FIELD(arg0, f32 *, 0x5C)) {
-        func_803207A4(arg0, 0);
-        updateActorShadow(arg0, 0, (s32) sp20);
-        sp2F = 0;
+    alive = 1;
+    mtx = actor + 0x80;
+    mtxTranslateBy(mtx, 0.0f, M2C_FIELD(actor, f32 *, 0x100) * dt, 0.0f);
+    if (M2C_FIELD(actor, f32 *, 0x58) < M2C_FIELD(actor, f32 *, 0x5C)) {
+        updateObjSoundEmitter(actor, 0);
+        updateActorShadow(actor, 0, (s32) mtx);
+        alive = 0;
     }
-    func_80302558(sGameState + 0x8F4, arg0 + 0x64, (s32) sp20);
-    for (var_v1 = 2; var_v1 >= 0; var_v1--) {
-        if (M2C_FIELD(arg0 + var_v1 * 4, f32 *, 0x2F0) < M2C_FIELD(arg0, f32 *, 0x5C)) {
-            M2C_FIELD(arg0 + var_v1, s8 *, 0x2EC) = 1;
+    updateEmitterMtx(sGameState + 0x8F4, actor + 0x64, (s32) mtx);
+    for (i = 2; i >= 0; i--) {
+        if (M2C_FIELD(actor + i * 4, f32 *, 0x2F0) < M2C_FIELD(actor, f32 *, 0x5C)) {
+            M2C_FIELD(actor + i, s8 *, 0x2EC) = 1;
             break;
         }
     }
-    for (var_v1 = 0; var_v1 != 3; var_v1++) {
-        if (M2C_FIELD(arg0 + var_v1, u8 *, 0x2EC) != 0) {
-            ((f32 *)(arg0 + 0x308))[var_v1] += arg2;
+    for (i = 0; i != 3; i++) {
+        if (M2C_FIELD(actor + i, u8 *, 0x2EC) != 0) {
+            ((f32 *)(actor + 0x308))[i] += dt;
         }
     }
-    M2C_FIELD(arg0, f32 *, 0x5C) += arg2;
+    M2C_FIELD(actor, f32 *, 0x5C) += dt;
     if (D_803246D4 != 0) {
-        updateActorShadow(arg0, D_803246D4, (s32) sp20);
+        updateActorShadow(actor, D_803246D4, (s32) mtx);
     }
-    return sp2F;
+    return alive;
 }
 

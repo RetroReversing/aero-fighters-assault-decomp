@@ -32,40 +32,40 @@ extern M2C_UNK D_8032932C;
 extern M2C_UNK D_8032934C;
 extern f32 D_80344E24;
 
-void func_802FFDC0(u8 *arg0) {
-    s32 temp_v0;
-    void *temp_s1;
+/* Creates the shuttle's display object with its model and flags, then runs its sub-object setup, sets its initial values and clears its state flags. */ void func_802FFDC0(u8 *shuttle) {
+    s32 dobjId;
+    void *subObj;
     void *temp_v0_2;
     void *temp_v0_3;
     void *temp_v0_4;
     void *temp_v0_5;
 
-    temp_v0 = uvDobjAllocId();
-    temp_v0 = temp_v0;
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
-    if (temp_v0 == 0xFFFF) {
+    dobjId = uvDobjAllocId();
+    dobjId = dobjId;
+    M2C_FIELD(shuttle, s32 *, 4) = dobjId;
+    if (dobjId == 0xFFFF) {
         debugPrintf(&D_80329318, &D_8032932C, &D_8032934C, 0x47);
     }
-    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4), 0xD9);
-    do { uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3); } while (0);
-    temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x27C);
-    temp_s1 = arg0 + 0x1A4;
-    M2C_FIELD(arg0, M2C_UNK **, 0xC) = temp_s1;
-    M2C_FIELD(temp_v0_2, void (**)(void *, M2C_UNK), 0x24)(M2C_FIELD(temp_v0_2, s16 *, 0x20) + arg0 + 0x1A4, 1);
-    temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0x27C);
-    M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, s32), 0xA4)(M2C_FIELD(temp_v0_3, s16 *, 0xA0) + arg0 + 0x1A4, M2C_FIELD(arg0, s32 *, 4));
-    do { temp_v0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x27C); } while (0);
-    M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, f32), 0x9C)(M2C_FIELD(temp_v0_4, s16 *, 0x98) + arg0 + 0x1A4, 0.0f);
-    func_802D2890(temp_s1, 0x447A0000);
-    func_802D2774(temp_s1, 0);
-    func_802D4F90(temp_s1, 0, 0xC3480000, 0xC3870000, 100.0f);
-    func_802D4F90(temp_s1, 1, 0xC3480000, 0xC3870000, D_80344E24);
-    temp_v0_5 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-    M2C_FIELD(temp_v0_5, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_5, s16 *, 0xB0) + arg0, 2);
-    M2C_FIELD(arg0, f32 *, 0x44) = 2.0f;
-    func_80318E00(arg0, func_803096D8(200.0f, 2, 1));
-    M2C_FIELD(arg0, s8 *, 0x36C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x3A0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x364) = 1;
+    uvDobjSetModel(M2C_FIELD(shuttle, s32 *, 4), 0xD9);
+    do { uvDobjSetFlags(M2C_FIELD(shuttle, s32 *, 4), 3); } while (0);
+    temp_v0_2 = M2C_FIELD(shuttle, M2C_UNK **, 0x27C);
+    subObj = shuttle + 0x1A4;
+    M2C_FIELD(shuttle, M2C_UNK **, 0xC) = subObj;
+    M2C_FIELD(temp_v0_2, void (**)(void *, M2C_UNK), 0x24)(M2C_FIELD(temp_v0_2, s16 *, 0x20) + shuttle + 0x1A4, 1);
+    temp_v0_3 = M2C_FIELD(shuttle, M2C_UNK **, 0x27C);
+    M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, s32), 0xA4)(M2C_FIELD(temp_v0_3, s16 *, 0xA0) + shuttle + 0x1A4, M2C_FIELD(shuttle, s32 *, 4));
+    do { temp_v0_4 = M2C_FIELD(shuttle, M2C_UNK **, 0x27C); } while (0);
+    M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, f32), 0x9C)(M2C_FIELD(temp_v0_4, s16 *, 0x98) + shuttle + 0x1A4, 0.0f);
+    func_802D2890(subObj, 0x447A0000);
+    func_802D2774(subObj, 0);
+    func_802D4F90(subObj, 0, 0xC3480000, 0xC3870000, 100.0f);
+    func_802D4F90(subObj, 1, 0xC3480000, 0xC3870000, D_80344E24);
+    temp_v0_5 = M2C_FIELD(shuttle, M2C_UNK **, 0x1A0);
+    M2C_FIELD(temp_v0_5, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_5, s16 *, 0xB0) + shuttle, 2);
+    M2C_FIELD(shuttle, f32 *, 0x44) = 2.0f;
+    func_80318E00(shuttle, func_803096D8(200.0f, 2, 1));
+    M2C_FIELD(shuttle, s8 *, 0x36C) = 0;
+    M2C_FIELD(shuttle, s8 *, 0x3A0) = 0;
+    M2C_FIELD(shuttle, s32 *, 0x364) = 1;
 }
 

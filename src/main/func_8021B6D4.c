@@ -28,7 +28,7 @@ typedef struct {
 
 extern PoolConfig gPoolConfig;
 void copy_matrix(Mtx4F, Mtx4F);
-void func_8022A210(Mtx4F, f32, f32, f32);
+void scaleMatrix(Mtx4F, f32, f32, f32);
 void debugPrintf(char *, ...);
 extern ChanState *gChanState;
 extern char sDobjPosmInvalidIdMsgCopy[];
@@ -36,25 +36,25 @@ extern char sDobjGetPosmNullIdMsg[];
 extern Dobj *gEntityTable;
 extern Mtx4F *gResourceDataBase;
 
-void func_8021B6D4(s32 arg0, s32 arg1, Mtx4F arg2)
+/* Copies the resource matrix for one part of a dobj into the output matrix, scaled by the model's scale (the translation is divided instead for non-root parts). */ /* Copies the resource matrix for one part of a dobj into arg2, scaling it by the model's scale (the translation is divided instead for non-root parts). */ void func_8021B6D4(s32 objId, s32 part, Mtx4F arg2)
 {
     Dobj *dobj;
     Model *model;
 
-    if (arg0 > gPoolConfig.maxDobjs) {
-        debugPrintf(sDobjPosmInvalidIdMsgCopy, arg0);
+    if (objId > gPoolConfig.maxDobjs) {
+        debugPrintf(sDobjPosmInvalidIdMsgCopy, objId);
         return;
     }
-    dobj = &gEntityTable[arg0];
+    dobj = &gEntityTable[objId];
     if (dobj->id >= gPoolConfig.maxModels) {
-        debugPrintf(sDobjGetPosmNullIdMsg, arg0);
+        debugPrintf(sDobjGetPosmNullIdMsg, objId);
         return;
     }
-    copy_matrix(arg2, gResourceDataBase[dobj->mtxIds[arg1]]);
+    copy_matrix(arg2, gResourceDataBase[dobj->mtxIds[part]]);
     model = gChanState->models[dobj->id];
-    if (arg1 == 0) {
+    if (part == 0) {
         if (model->scale != 1.0f) {
-            func_8022A210(arg2, model->scale, model->scale, model->scale);
+            scaleMatrix(arg2, model->scale, model->scale, model->scale);
         }
     } else {
         arg2[3][0] /= model->scale;

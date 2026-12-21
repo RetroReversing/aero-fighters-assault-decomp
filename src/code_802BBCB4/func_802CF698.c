@@ -6,7 +6,7 @@ s32 func_8022AA40(f32);                         /* extern */
 s32 mtxGetPosAndAngles(s32, s32 *, s32 *, s32 *, f32 *, f32 *, s32 *); /* extern */
 f32 angleDelta(f32, f32);                        /* extern */
 f32 func_802CF768(s32, s32);                        /* extern */
-f32 func_802CF808(s32, s32);                        /* extern */
+f32 getVertAngleBetween(s32, s32);                        /* extern */
 
 void func_802CF698(s32 arg0, s32 arg1) {
     f32 sp44;
@@ -19,7 +19,7 @@ void func_802CF698(s32 arg0, s32 arg1) {
 
     mtxGetPosAndAngles(arg0, &sp3C, &sp3C, &sp3C, &sp44, &sp40, &sp3C);
     sp30 = func_802CF768(arg0, arg1);
-    sp2C = func_802CF808(arg0, arg1);
+    sp2C = getVertAngleBetween(arg0, arg1);
     sp38 = angleDelta(sp44, sp30);
     temp_fv0 = angleDelta(-sp40, sp2C);
     func_8022AA40((sp38 * sp38) + (temp_fv0 * temp_fv0));

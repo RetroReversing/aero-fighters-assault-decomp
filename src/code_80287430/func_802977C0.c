@@ -31,38 +31,36 @@ extern M2C_UNK D_803241C0;
 extern M2C_UNK D_803241D4;
 extern M2C_UNK D_803241F4;
 
-void func_802977C0(void *arg0) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
+/* Allocates four stage dobj ids, stores them in ids[0..3], and sets each to model 0x8A with flag 2. */
+void func_802977C0(s32 *ids) {
+    s32 id;
 
-    temp_v0 = uvDobjAllocId();
-    M2C_FIELD(arg0, s32 *, 0) = temp_v0;
-    if (temp_v0 == 0xFFFF) {
+    id = uvDobjAllocId();
+    ids[0] = id;
+    if (id == 0xFFFF) {
         debugPrintf(&D_80324100, &D_80324114, &D_80324134, 0x3C);
     }
-    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0), 0x8A);
-    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0), 2);
-    temp_v0_2 = uvDobjAllocId();
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0_2;
-    if (temp_v0_2 == 0xFFFF) {
+    uvDobjSetModel(ids[0], 0x8A);
+    uvDobjSetFlags(ids[0], 2);
+    id = uvDobjAllocId();
+    ids[1] = id;
+    if (id == 0xFFFF) {
         debugPrintf(&D_80324140, &D_80324154, &D_80324174, 0x43);
     }
-    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4), 0x8A);
-    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 2);
-    temp_v0_3 = uvDobjAllocId();
-    M2C_FIELD(arg0, s32 *, 8) = temp_v0_3;
-    if (temp_v0_3 == 0xFFFF) {
+    uvDobjSetModel(ids[1], 0x8A);
+    uvDobjSetFlags(ids[1], 2);
+    id = uvDobjAllocId();
+    ids[2] = id;
+    if (id == 0xFFFF) {
         debugPrintf(&D_80324180, &D_80324194, &D_803241B4, 0x4A);
     }
-    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 8), 0x8A);
-    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 8), 2);
-    temp_v0_4 = uvDobjAllocId();
-    M2C_FIELD(arg0, s32 *, 0xC) = temp_v0_4;
-    if (temp_v0_4 == 0xFFFF) {
+    uvDobjSetModel(ids[2], 0x8A);
+    uvDobjSetFlags(ids[2], 2);
+    id = uvDobjAllocId();
+    ids[3] = id;
+    if (id == 0xFFFF) {
         debugPrintf(&D_803241C0, &D_803241D4, &D_803241F4, 0x51);
     }
-    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0xC), 0x8A);
-    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0xC), 2);
+    uvDobjSetModel(ids[3], 0x8A);
+    uvDobjSetFlags(ids[3], 2);
 }

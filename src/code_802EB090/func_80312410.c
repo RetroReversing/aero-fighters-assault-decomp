@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802AA418(s32, M2C_UNK, void *);        /* extern */
-void *func_802AED6C(s32, M2C_UNK);                  /* extern */
-M2C_UNK func_802BCEA0(void *);                      /* extern */
+void *getAuxSlot(s32, M2C_UNK);                  /* extern */
+M2C_UNK setSubObjectLink(void *);                      /* extern */
 M2C_UNK func_802BCEAC(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80311B70(void *, s32);         /* extern */
 
@@ -26,11 +26,11 @@ void func_80312410(void *arg0) {
     void *temp_a2;
     
 
-    temp_a2 = func_802AED6C(M2C_FIELD(arg0, s32 *, 0x14), 1);
+    temp_a2 = getAuxSlot(M2C_FIELD(arg0, s32 *, 0x14), 1);
     sp2C = temp_a2;
     func_802BCEAC(temp_a2, -1);
     M2C_FIELD(sp2C, s32 *, 0x78) = (s32) (M2C_FIELD(sp2C, s32 *, 0x78) & 0xFFFF7FE7);
-    func_802BCEA0(sp2C);
+    setSubObjectLink(sp2C);
     temp_a2 = (unsigned char *) arg0 + 0x70;
     sp2C = temp_a2;
     func_80311B70(temp_a2, M2C_FIELD(arg0, s32 *, 0x3F8));

@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
-M2C_UNK func_8028E210(s32 *);                       /* extern */
-M2C_UNK func_8028EBBC(s32 *);                       /* extern */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
+M2C_UNK setupDobjActor(s32 *);                       /* extern */
+M2C_UNK initObjSprites(s32 *);                       /* extern */
 
 void func_8028E1D0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_80224CA8(0x33);
-    func_80224CA8(8);
-    func_8028E210(arg0);
-    func_8028EBBC(arg0);
+    loadLevelDs(0x33);
+    loadLevelDs(8);
+    setupDobjActor(arg0);
+    initObjSprites(arg0);
 }

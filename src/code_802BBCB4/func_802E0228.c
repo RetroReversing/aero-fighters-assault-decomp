@@ -3,55 +3,55 @@
 void copy_matrix(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_802D2574(void *);
-f32 func_802AEE88(void *, s32, s32);
-s32 func_802B1884(void *, void *, void *);
+f32 getStageMaxValue(void *, s32, s32);
+s32 checkSightLineHit(void *, void *, void *);
 void mtxRotateAxis(void *, f32, s32);
 extern u8 sGameMode;
-extern void *D_8032B734;
+extern void *gVehicleManager;
 
-u8 func_802E0228(void *arg0, void *arg1, f32 arg2, f32 arg3) {
+/* Builds the vehicle's view transform from the camera matrix and returns 1 if the vehicle is visible, 0 if it is culled out of view. */ u8 func_802E0228(void *vehicle, void *camMtx, f32 rotA, f32 rotB) {
     u8 sp90[0x40];
     u8 sp50[0x40];
-    s32 var_v1;
-    f32 var_fv1;
+    s32 cullResult;
+    f32 limit;
     f32 sp40[2];
     u8 sp10[0xC];
     s32 sp2C[2];
-    u8 sp2B;
-    void *temp_v0;
+    u8 visible;
+    void *ctl;
     void *temp_v1;
 
-    temp_v0 = *(void **)((s8 *)*(void **)((s8 *)arg0 + 0xC) + 0xD8);
-    temp_v1 = *(void **)((s8 *)arg0 + 0xC);
-    (*(void (**)(void *))((s8 *)temp_v0 + 0x44))((s8 *)temp_v1 + *(s16 *)((s8 *)temp_v0 + 0x40));
-    temp_v1 = *(void **)((s8 *)arg0 + 0xC);
-    temp_v0 = *(void **)((s8 *)temp_v1 + 0xD8);
-    (*(void (**)(void *))((s8 *)temp_v0 + 0x4C))((s8 *)temp_v1 + *(s16 *)((s8 *)temp_v0 + 0x48));
-    temp_v1 = *(void **)((s8 *)arg0 + 0xC);
-    temp_v0 = *(void **)((s8 *)temp_v1 + 0xD8);
-    sp40[1] = (*(f32 (**)(void *))((s8 *)temp_v0 + 0x6C))((s8 *)temp_v1 + *(s16 *)((s8 *)temp_v0 + 0x68));
-    sp40[0] = func_802D2574(*(void **)((s8 *)arg0 + 0xC));
+    ctl = *(void **)((s8 *)*(void **)((s8 *)vehicle + 0xC) + 0xD8);
+    temp_v1 = *(void **)((s8 *)vehicle + 0xC);
+    (*(void (**)(void *))((s8 *)ctl + 0x44))((s8 *)temp_v1 + *(s16 *)((s8 *)ctl + 0x40));
+    temp_v1 = *(void **)((s8 *)vehicle + 0xC);
+    ctl = *(void **)((s8 *)temp_v1 + 0xD8);
+    (*(void (**)(void *))((s8 *)ctl + 0x4C))((s8 *)temp_v1 + *(s16 *)((s8 *)ctl + 0x48));
+    temp_v1 = *(void **)((s8 *)vehicle + 0xC);
+    ctl = *(void **)((s8 *)temp_v1 + 0xD8);
+    sp40[1] = (*(f32 (**)(void *))((s8 *)ctl + 0x6C))((s8 *)temp_v1 + *(s16 *)((s8 *)ctl + 0x68));
+    sp40[0] = func_802D2574(*(void **)((s8 *)vehicle + 0xC));
     sp2C[1] = sGameMode;
     
-    sp2C[0] = *(s32 *)((s8 *)D_8032B734 + 0x7168);
-    copy_matrix((sp2B = 1, sp90), arg1);
+    sp2C[0] = *(s32 *)((s8 *)gVehicleManager + 0x7168);
+    copy_matrix((visible = 1, sp90), camMtx);
     copy_matrix(sp50, sp90);
     mtxRotateAxis(sp50, -sp40[1], 0x79);
-    mtxRotateAxis(sp50, arg2 * 3.0f, 0x7A);
-    mtxRotateAxis(sp50, arg3 * 3.0f, 0x78);
+    mtxRotateAxis(sp50, rotA * 3.0f, 0x7A);
+    mtxRotateAxis(sp50, rotB * 3.0f, 0x78);
     mtxTranslateBy(sp50, 0.0f, sp40[0] * 3.0f, 0.0f);
     if ((sp2C[0] == 5) && (sp2C[1] != 7)) {
-        var_fv1 = 0.0f;
+        limit = 0.0f;
     } else {
-        var_fv1 = func_802AEE88(D_8032B734, *(s32 *)(sp50 + 0x30), *(s32 *)(sp50 + 0x34));
+        limit = getStageMaxValue(gVehicleManager, *(s32 *)(sp50 + 0x30), *(s32 *)(sp50 + 0x34));
     }
-    if ((*(f32 *)(sp50 + 0x38) <= var_fv1) && (sp2C[0] != 4) && (sp2C[1] != 7)) {
-        var_v1 = 5;
+    if ((*(f32 *)(sp50 + 0x38) <= limit) && (sp2C[0] != 4) && (sp2C[1] != 7)) {
+        cullResult = 5;
     } else {
-        var_v1 = func_802B1884(D_8032B734, sp90, sp50);
+        cullResult = checkSightLineHit(gVehicleManager, sp90, sp50);
     }
-    if (((var_v1 != 0) && (var_v1 != 2) && (sp2C[0] != 4)) || (var_v1 == 4)) {
-        sp2B = 0;
+    if (((cullResult != 0) && (cullResult != 2) && (sp2C[0] != 4)) || (cullResult == 4)) {
+        visible = 0;
     }
-    return sp2B;
+    return visible;
 }

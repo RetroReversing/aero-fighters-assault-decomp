@@ -11,9 +11,9 @@ void math_mtx4Identity(float *);
 s32 uvDobjSetModel(s32, s32);
 s32 uvDobjSetFlags(s32, s32);
 s32 initWeaponMount(f32 *, s32, f32 *, s32);
-s32 func_802C57D8(f32 *, void *, f32 *);
+s32 updateMountTargetFlag(f32 *, void *, f32 *);
 s32 func_802D515C(void *, s32, s32);
-s32 func_802DD3D4(void *);
+s32 setupHvrTankParts(void *);
 s32 func_80317114(void *, s32, s32, s32, s32);
 extern f32 D_80343B58;
 
@@ -49,7 +49,7 @@ extern f32 D_80343B58;
     mtxTranslateBy(mtxLeft, 0.0f, 12.5f, 0.0f);
     mtxRight = (f32 *)(arg0 + 0x1398);
     initWeaponMount(mtxRight, 0x16, mtxLeft, *(s32 *)(arg0 + 0x14));
-    func_802C57D8(mtxRight, arg0, mtxRight);
+    updateMountTargetFlag(mtxRight, arg0, mtxRight);
     *(f32 *)(arg0 + 0x70) = 600.0f;
     *(f32 *)(arg0 + 0x78) = 2160.0f;
     mtxLeft = (f32 *)(arg0 + 0x548);
@@ -64,6 +64,6 @@ extern f32 D_80343B58;
     mtxTranslateBy(mtxRight, 6.538f, -4.424f, 0.448f);
     func_80316920(*(s32 *)(arg0 + 0x770), mtxLeft);
     func_80316920(*(s32 *)(arg0 + 0x774), mtxRight);
-    func_802DD3D4(arg0);
+    setupHvrTankParts(arg0);
     *(s8 *)(arg0 + 0x968) = 1;
 }

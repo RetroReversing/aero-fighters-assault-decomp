@@ -18,30 +18,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802997F0();                            /* extern */
-M2C_UNK func_8029997C(s32);                         /* extern */
-void *func_802AED6C(s32, M2C_UNK);                  /* extern */
-M2C_UNK func_802BCEA0(void *);                      /* extern */
-M2C_UNK func_80309964();                            /* extern */
-M2C_UNK func_80309A98();                            /* extern */
-M2C_UNK func_80318C1C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318D84(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK addVehicleMounts();                            /* extern */
+M2C_UNK initVehicleSubObjects(s32);                         /* extern */
+void *getAuxSlot(s32, M2C_UNK);                  /* extern */
+M2C_UNK setSubObjectLink(void *);                      /* extern */
+M2C_UNK setFireBaseChanceMode1();                            /* extern */
+M2C_UNK setFireBaseChanceMode2();                            /* extern */
+M2C_UNK setObjectAngle(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjectPosition(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 s32 func_80299F0C(s32 arg0, s32 arg1, M2C_UNK arg2, u8 *arg3) {
     void *temp_v0;
     void *temp_v1;
 
-    func_802997F0();
-    func_8029997C(arg0);
+    addVehicleMounts();
+    initVehicleSubObjects(arg0);
     temp_v1 = M2C_FIELD(arg3, M2C_UNK **, 0x1A0);
     do { do { M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK, void *), 0xB4)(M2C_FIELD(temp_v1, s16 *, 0xB0) + arg3, 4, arg3); } while (0); } while (0);
-    do { do { func_80318D84(arg3, 0xC59C4000, 0xC2B40000, 0x41A00000); } while (0); } while (0);
-    do { do { func_80318C1C(arg3, 0x43870000); } while (0); } while (0);
-    temp_v0 = func_802AED6C(arg1, 1);
+    do { do { setObjectPosition(arg3, 0xC59C4000, 0xC2B40000, 0x41A00000); } while (0); } while (0);
+    do { do { setObjectAngle(arg3, 0x43870000); } while (0); } while (0);
+    temp_v0 = getAuxSlot(arg1, 1);
     M2C_FIELD(temp_v0, s32 *, 0x78) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x78) & ~0x3004);
-    func_802BCEA0(temp_v0);
-    func_80309A98();
-    func_80309964();
+    setSubObjectLink(temp_v0);
+    setFireBaseChanceMode2();
+    setFireBaseChanceMode1();
     return 1;
 }
 

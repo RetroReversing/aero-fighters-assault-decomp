@@ -3,81 +3,81 @@
 typedef struct {
     u16 unk0;
     u16 unk2;
-    f32 unk4;
-} Entry;
+    f32 duration;
+} Keyframe;
 
 typedef struct {
-    u8 unk0;
+    u8 frameCount;
     u8 unk1;
     u8 unk2;
     u8 unk3;
-    Entry *unk4;
-    u8 unk8;
-    u8 unk9;
+    Keyframe *frames;
+    u8 playMode;
+    u8 reverse;
     u8 unkA;
     u8 unkB;
-    f32 unkC;
-} Sub;
+    f32 speed;
+} KeyframeSeq;
 
 typedef struct {
-    u8 unk0;
+    u8 active;
     u8 unk1;
-    u8 unk2;
+    u8 frame;
     u8 unk3;
-    f32 unk4;
-    Sub sub;
-} Rec;
+    f32 timeLeft;
+    KeyframeSeq seq;
+} KeyframeRec;
 
-extern Rec *gRecordPool24;
-f32 func_80222E50(void);
+extern KeyframeRec *uvTSeqRecords;
+f32 getFrameTime(void);
 
-void func_8021E1BC(s32 arg0)
+/* Advances a keyframe sequence by the frame time: counts down the current keyframe, then steps to the next one (loop, play-once or ping-pong) until the time left is positive again. */
+void func_8021E1BC(s32 index)
 {
-    Rec *rec = &gRecordPool24[arg0];
-    Sub *sub = &rec->sub;
-    rec->unk4 -= sub->unkC * func_80222E50();
-    if (rec->unk4 > 0.0f) {
+    KeyframeRec *rec = &uvTSeqRecords[index];
+    KeyframeSeq *seq = &rec->seq;
+    rec->timeLeft -= seq->speed * getFrameTime();
+    if (rec->timeLeft > 0.0f) {
         return;
     }
-    while (rec->unk4 <= 0.0f) {
-        switch (sub->unk8) {
+    while (rec->timeLeft <= 0.0f) {
+        switch (seq->playMode) {
         case 0:
-            if (sub->unk9 == 0) {
-                rec->unk2 = (rec->unk2 + 1) % sub->unk0;
+            if (seq->reverse == 0) {
+                rec->frame = (rec->frame + 1) % seq->frameCount;
             } else {
-                rec->unk2 = (rec->unk2 + sub->unk0 - 1) % sub->unk0;
+                rec->frame = (rec->frame + seq->frameCount - 1) % seq->frameCount;
             }
             break;
         case 1:
-            if (sub->unk9 == 0) {
-                rec->unk2++;
-                if (rec->unk2 == sub->unk0) {
-                    rec->unk0 = 0;
+            if (seq->reverse == 0) {
+                rec->frame++;
+                if (rec->frame == seq->frameCount) {
+                    rec->active = 0;
                     return;
                 }
             } else {
-                if (rec->unk2 == 0) {
-                    rec->unk0 = 0;
+                if (rec->frame == 0) {
+                    rec->active = 0;
                     return;
                 }
-                rec->unk2--;
+                rec->frame--;
             }
             break;
         case 2:
-            if (sub->unk9 == 0) {
-                rec->unk2++;
-                if (rec->unk2 + 1 == sub->unk0) {
-                    sub->unk9 = 1;
+            if (seq->reverse == 0) {
+                rec->frame++;
+                if (rec->frame + 1 == seq->frameCount) {
+                    seq->reverse = 1;
                 }
             } else {
-                rec->unk2--;
-                if (rec->unk2 == 0) {
-                    sub->unk9 = 0;
+                rec->frame--;
+                if (rec->frame == 0) {
+                    seq->reverse = 0;
                 }
             }
             break;
         }
-        rec->unk4 += sub->unk4[rec->unk2].unk4;
+        rec->timeLeft += seq->frames[rec->frame].duration;
     }
 }
-

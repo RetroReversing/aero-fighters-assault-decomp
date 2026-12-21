@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_803021B8(s32, s32, M2C_UNK, s32, s32); /* extern */
+M2C_UNK startSoundEmitter(s32, s32, M2C_UNK, s32, s32); /* extern */
 s32 func_80305E10(M2C_UNK, M2C_UNK);                /* extern */
 
 void func_802B183C(s32 arg0) {
-    func_803021B8(arg0 + 0x8F4, arg0 + 0x8E8, 0x2B, func_80305E10(0x2710, 0), 0x38);
+    startSoundEmitter(arg0 + 0x8F4, arg0 + 0x8E8, 0x2B, func_80305E10(0x2710, 0), 0x38);
 }

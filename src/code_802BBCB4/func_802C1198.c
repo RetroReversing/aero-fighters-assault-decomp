@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8031C4E8(void *, f32);                 /* extern */
+M2C_UNK rescaleTimingPair(void *, f32);                 /* extern */
 
 void func_802C1198(u8 *arg0, f32 arg1) {
     void *temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0xB0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK, f32, void *), 0x24)(M2C_FIELD(temp_v0, s16 *, 0x20) + arg0, 3, 3.0f / arg1, arg0);
-    func_8031C4E8(arg0, arg1);
+    rescaleTimingPair(arg0, arg1);
 }
 

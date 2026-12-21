@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8029E704(void *, s32, s32, s32, f32, f32, s32); /* extern */
-void *func_802A2D70(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK initEffectSlot(void *, s32, s32, s32, f32, f32, s32); /* extern */
+void *acquireQuaternaryPoolSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326150;
 
 void *func_802AA800(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     u8 *temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = func_802A2D70(arg0 + 0x6EE0, arg0 + 0x6EE8, 2, arg0 + 0x6EE9, &D_80326150);
+    temp_v0 = acquireQuaternaryPoolSlot(arg0 + 0x6EE0, arg0 + 0x6EE8, 2, arg0 + 0x6EE9, &D_80326150);
     if (temp_v0 != NULL) {
-        do { func_8029E704(temp_v0, arg1, arg2, arg3, arg4, arg5, arg6); } while (0);
+        do { initEffectSlot(temp_v0, arg1, arg2, arg3, arg4, arg5, arg6); } while (0);
         temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x7C);
         M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(temp_v0_2, s16 *, 0x28) + temp_v0, 1);
     }

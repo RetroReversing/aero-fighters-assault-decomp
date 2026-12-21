@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 f32 func_8022ADA8(f32, f32);
-f32 func_8022AE1C(f32, f32);
+f32 approxAtan2(f32, f32);
 extern f32 D_80342A3C;
 
 f32 func_802CF768(void *arg0, void *arg1) {
@@ -23,6 +23,6 @@ f32 func_802CF768(void *arg0, void *arg1) {
     sp18[1] = temp_fa0;
     sp18[0] = temp_fa1;
     temp_fv1 = 1.0f / func_8022ADA8(temp_fa0, temp_fa1);
-    return func_8022AE1C(sp18[0] * temp_fv1, sp18[1] * temp_fv1);
+    return approxAtan2(sp18[0] * temp_fv1, sp18[1] * temp_fv1);
 }
 

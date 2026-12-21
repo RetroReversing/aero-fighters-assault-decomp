@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022FF90();                                /* extern */
+s32 strLen();                                /* extern */
 s32 func_802306FC(u8);                              /* extern */
 
 s32 func_80230AF4(u8 *arg0) {
@@ -25,7 +25,7 @@ s32 func_80230AF4(u8 *arg0) {
     u8 *var_s1;
     s32 temp;
 
-    temp_v0 = func_8022FF90();
+    temp_v0 = strLen();
     var_s2 = 0;
     var_s0 = 0;
     if (temp_v0 > 0) {

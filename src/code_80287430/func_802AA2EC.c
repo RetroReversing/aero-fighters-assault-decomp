@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80289128(void *, s32, s32, u8, s32, s32); /* extern */
-void *func_802A1B60(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK initBeamShot(void *, s32, s32, u8, s32, s32); /* extern */
+void *acquirePoolSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326074;
 
 void *func_802AA2EC(s32 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, s32 arg5) {
     u8 *temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = func_802A1B60(arg0 + 0x6E28, arg0 + 0x6E3C, 5, arg0 + 0x6E3D, &D_80326074);
+    temp_v0 = acquirePoolSlot(arg0 + 0x6E28, arg0 + 0x6E3C, 5, arg0 + 0x6E3D, &D_80326074);
     if (temp_v0 != NULL) {
-        do { func_80289128(temp_v0, arg1, arg2, arg3, arg4, arg5); } while (0);
+        do { initBeamShot(temp_v0, arg1, arg2, arg3, arg4, arg5); } while (0);
         temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x7C);
         M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(temp_v0_2, s16 *, 0x28) + temp_v0, 1);
     }

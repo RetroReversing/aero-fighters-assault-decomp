@@ -29,27 +29,27 @@ void debugPrintf(char *, ...);
 extern Dataset *D_8024E710;
 extern char D_80252D7C[];
 
-s32 func_80211984(s32 arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4) {
-    Terra *terra;
-    s32 tx;
-    s32 ty;
-    s32 idx;
+/* Looks up the tile at a world position in a terra. outX/outY get the position first, then the tile's stored x/y; returns 0 if the terra is missing or the point is off its grid. */ /* Gets the tile offset (x, y) of a world position within a terra; returns 0 if the terra is missing or the point is outside its tile grid. Writes the offsets to outX/outY. */ s32 func_80211984(s32 terraIndex, f32 worldX, f32 worldY, f32 *outX, f32 *outY) {
+    Terra *terraPtr;
+    s32 tileX;
+    s32 tileY;
+    s32 tileIndex;
 
-    *arg3 = arg1;
-    *arg4 = arg2;
-    terra = D_8024E710->terras[arg0];
-    if (terra == NULL) {
-        debugPrintf(D_80252D7C, arg0);
+    *outX = worldX;
+    *outY = worldY;
+    terraPtr = D_8024E710->terras[terraIndex];
+    if (terraPtr == NULL) {
+        debugPrintf(D_80252D7C, terraIndex);
         return 0;
     }
-    tx = (s32)(arg1 - terra->x0) / (s32)terra->sx;
-    ty = (s32)(arg2 - terra->y0) / (s32)terra->sy;
-    if (tx >= terra->w || tx < 0 || ty >= terra->h || ty < 0) {
+    tileX = (s32)(worldX - terraPtr->x0) / (s32)terraPtr->sx;
+    tileY = (s32)(worldY - terraPtr->y0) / (s32)terraPtr->sy;
+    if (tileX >= terraPtr->w || tileX < 0 || tileY >= terraPtr->h || tileY < 0) {
         return 0;
     }
-    idx = terra->w * ty + tx;
-    *arg3 = terra->tiles[idx].f30;
-    *arg4 = terra->tiles[idx].f34;
+    tileIndex = terraPtr->w * tileY + tileX;
+    *outX = terraPtr->tiles[tileIndex].f30;
+    *outY = terraPtr->tiles[tileIndex].f34;
     return 1;
 }
 

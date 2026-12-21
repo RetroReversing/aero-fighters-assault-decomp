@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_e7b5d318ae08d2e73856.h"
+#include "decompdecomp_sync_176a896b2ff7d0034501.h"
 #line 1 "func.c"
 /* Same-name source lead: __osPfsGetNextPage in Battle for Naboo; verified ROM source. Destination verification required. */
-s32 func_80239570(OSPfs* pfs, u8* bank, OSInode* inode,
+/* Follows the inode page chain to the next page of a controller pak file, switching banks when needed; returns 0 on success or a PFS error code. */ s32 func_80239570(OSPfs* pfs, u8* bank, OSInode* inode,
                        OSInodeUnit* page) {
-    s32 result;
+    s32 err;
 
     if (page->inode.bank != *bank) {
         *bank = page->inode.bank;
-        result = __osPfsRWInode(pfs, inode, 0, *bank);
-        if (result != 0) {
-            return result;
+        err = __osPfsRWInode(pfs, inode, 0, *bank);
+        if (err != 0) {
+            return err;
         }
     }
     *page = inode->inode_page[page->inode.page];

@@ -23,23 +23,23 @@ M2C_UNK uvGfxStatePush();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
-M2C_UNK func_80223468(M2C_UNK);                     /* extern */
+M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
 M2C_UNK copy_matrix(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_8022A210(M2C_UNK *, M2C_UNK, s32, M2C_UNK); /* extern */
+M2C_UNK scaleMatrix(M2C_UNK *, M2C_UNK, s32, M2C_UNK); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, s32, M2C_UNK);     /* extern */
 
-void func_802C13B4(u8 *arg0) {
-    char sp30[0x40];
+/* Draws a small two-triangle marker quad at the actor, transformed by its position matrix and rotation/scale fields, using a temporary render state. */ void func_802C13B4(u8 *actor) {
+    char mtx[0x40];
 
     uvGfxStatePush();
     uvGfxStateSetFlags(0xE20000);
     uvGfxStateClearFlags(0x100000);
-    copy_matrix(sp30, arg0 + 0xC);
-    mtxRotateAxis(sp30, M2C_FIELD(arg0, s32 *, 0x130), 0x7A);
-    mtxRotateAxis(sp30, M2C_FIELD(arg0, s32 *, 0x134), 0x78);
-    func_8022A210(sp30, 0x3FC00000, M2C_FIELD(arg0, s32 *, 0x108), 0x3F800000);
-    gfxMatrixHandleCreate(sp30);
-    func_80223468(0x1CE);
+    copy_matrix(mtx, actor + 0xC);
+    mtxRotateAxis(mtx, M2C_FIELD(actor, s32 *, 0x130), 0x7A);
+    mtxRotateAxis(mtx, M2C_FIELD(actor, s32 *, 0x134), 0x78);
+    scaleMatrix(mtx, 0x3FC00000, M2C_FIELD(actor, s32 *, 0x108), 0x3F800000);
+    gfxMatrixHandleCreate(mtx);
+    gfxSetRenderMode(0x1CE);
     uvVtxSavePos();
     geomVtxRecAppend(-2, 1, 0, 0, 0xAA0, 0xFF, 0xFF, 0x7F, 0xFF);
     geomVtxRecAppend(-2, 0, 0, 0, 0, 0xFF, 0xFF, 0x7F, 0xFF);

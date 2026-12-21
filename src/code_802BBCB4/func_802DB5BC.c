@@ -22,9 +22,9 @@ M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK mtxTranslateBy(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
-M2C_UNK func_802C57D8(void *, void *, void *);      /* extern */
+M2C_UNK updateMountTargetFlag(void *, void *, void *);      /* extern */
 M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_802DD17C(void *);                      /* extern */
+M2C_UNK initTwinEnginePartSet(void *);                      /* extern */
 M2C_UNK func_802FD400(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
@@ -34,7 +34,7 @@ M2C_UNK func_80316920(s32, void *);                 /* extern */
 M2C_UNK func_80316940(s32);                         /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
-extern u8 D_8032AA88;
+extern u8 gCraftSideFlag;
 extern f32 D_80343B54;
 
 /* Initializes the alternate twin-engine vehicle: sets its body model and flags, its two engine matrices, its weapon and turret mounts, and its size and speed fields. */ void func_802DB5BC(u8 *vehicle) {
@@ -43,7 +43,7 @@ extern f32 D_80343B54;
     M2C_UNK modelId;
     void *model;
 
-    if (D_8032AA88 == 0) {
+    if (gCraftSideFlag == 0) {
         modelId = 0x6D;
     } else {
         modelId = 0x72;
@@ -72,7 +72,7 @@ extern f32 D_80343B54;
     initWeaponMount(vehicle + 0x1204, 0x1F, vehicle + 0x6E8, M2C_FIELD(vehicle, s32 *, 0x14));
     part = vehicle + 0x1398;
     initWeaponMount(part, 0x15, vehicle + 0x728, M2C_FIELD(vehicle, s32 *, 0x14));
-    func_802C57D8(part, vehicle, part);
+    updateMountTargetFlag(part, vehicle, part);
     M2C_FIELD(vehicle, f32 *, 0x70) = 600.0f;
     M2C_FIELD(vehicle, f32 *, 0x78) = 2160.0f;
     M2C_FIELD(vehicle, f32 *, 0x80) = D_80343B54;
@@ -93,7 +93,7 @@ extern f32 D_80343B54;
     M2C_FIELD(vehicle, s8 *, 0x7D1) = 0;
     M2C_FIELD(vehicle, s8 *, 0x7D2) = 0;
     M2C_FIELD(vehicle, s8 *, 0x7D3) = 0;
-    func_802DD17C(vehicle);
+    initTwinEnginePartSet(vehicle);
     M2C_FIELD(vehicle, s8 *, 0x968) = 1;
 }
 

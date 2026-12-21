@@ -19,16 +19,16 @@ M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK sDbgMsgRecoveredBadDL;
 extern u8 gRspTaskStateChar;
 extern u8 gRspTaskPendingFlag;
-extern M2C_UNK D_80281258;
+extern M2C_UNK sSchedIntrQueue;
 extern s32 D_A4040010;
 
 void func_8022C7C8(void) {
     debugPrintf(&sDbgMsgRecoveredBadDL);
     *(volatile s32 *)0xA4040010 = 0x2902;
     if (gRspTaskStateChar != 0) {
-        osSendMesg(&D_80281258, 0x29B, 0);
+        osSendMesg(&sSchedIntrQueue, 0x29B, 0);
     }
     if (gRspTaskPendingFlag != 0) {
-        osSendMesg(&D_80281258, 0x29C, 0);
+        osSendMesg(&sSchedIntrQueue, 0x29C, 0);
     }
 }

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_802F91C4();
-s32 func_802F926C();
+s32 updateScriptTimeline();
 
 void func_802FA3E8(s32 *arg0, s32 arg1) {
     char *var_s0;
@@ -27,7 +27,7 @@ void func_802FA3E8(s32 *arg0, s32 arg1) {
     do {
         temp_a0 = *(s32 *)var_s0;
         if ((temp_a0 != 0) && (func_802F91C4(temp_a0) != 0)) {
-            func_802F926C(*(s32 *)var_s0, arg1);
+            updateScriptTimeline(*(s32 *)var_s0, arg1);
         }
         var_s1 += 4;
         var_s0 += 4;

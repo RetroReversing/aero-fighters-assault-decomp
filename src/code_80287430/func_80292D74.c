@@ -21,7 +21,7 @@ s32 uvDobjAllocId(void); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
-void func_802C57B0(void *, f32); /* matched callee */
+void setMountRange(void *, f32); /* matched callee */
 void func_802C57CC(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
 void func_80318E00(void *, f32); /* matched callee */
@@ -32,28 +32,28 @@ void initWeaponMount(void *, s32, f32 *, s32); /* extern */
 f32 func_803096D8(f32, M2C_UNK, M2C_UNK);       /* extern */
 
 typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
-void func_80292D74(u8 *arg0) {
-    f32 sp30[16];
-    void *temp_s1;
+/* Initializes a gun turret object: allocates its dobj, then sets up its weapon mount with aim limits and ranges. */ void func_80292D74(u8 *obj) {
+    f32 mtx[16];
+    void *mount;
 
-    M2C_FIELD(arg0, s32 *, 4) = uvDobjAllocId();
-    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4), 0x107);
-    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3);
-    M2C_FIELD(arg0, M2C_UNK **, 0xC) = (void *)(arg0 + 0x1A4);
-    M2C_FIELD(arg0, VEnt **, 0x27C)[4].fn(arg0 + 0x1A4 + M2C_FIELD(arg0, VEnt **, 0x27C)[4].off, 1);
-    M2C_FIELD(arg0, VEnt **, 0x27C)[20].fn(arg0 + 0x1A4 + M2C_FIELD(arg0, VEnt **, 0x27C)[20].off, M2C_FIELD(arg0, s32 *, 4));
-    func_802D2774(arg0 + 0x1A4, 1U);
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), s16 *, 0xB0) + arg0, 5);
-    M2C_FIELD(arg0, f32 *, 0x44) = 5.0f;
-    func_80318E00(arg0, func_803096D8(20.0f, 5, 1));
-    math_mtx4Identity(sp30);
-    temp_s1 = arg0 + 0x280;
-    initWeaponMount(temp_s1, 0x2A, sp30, 5);
-    setMountYawRange(temp_s1, 60.0f);
-    setMountPitchRange(temp_s1, 20.0f);
-    setMountRollRange(temp_s1, -20.0f);
-    func_802C57B0(temp_s1, 500.0f);
-    func_802C57CC(temp_s1, 0.5f);
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), s16 *, 0xB8) + arg0, 0x20);
+    M2C_FIELD(obj, s32 *, 4) = uvDobjAllocId();
+    uvDobjSetModel(M2C_FIELD(obj, s32 *, 4), 0x107);
+    uvDobjSetFlags(M2C_FIELD(obj, s32 *, 4), 3);
+    M2C_FIELD(obj, M2C_UNK **, 0xC) = (void *)(obj + 0x1A4);
+    M2C_FIELD(obj, VEnt **, 0x27C)[4].fn(obj + 0x1A4 + M2C_FIELD(obj, VEnt **, 0x27C)[4].off, 1);
+    M2C_FIELD(obj, VEnt **, 0x27C)[20].fn(obj + 0x1A4 + M2C_FIELD(obj, VEnt **, 0x27C)[20].off, M2C_FIELD(obj, s32 *, 4));
+    func_802D2774(obj + 0x1A4, 1U);
+    M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), s16 *, 0xB0) + obj, 5);
+    M2C_FIELD(obj, f32 *, 0x44) = 5.0f;
+    func_80318E00(obj, func_803096D8(20.0f, 5, 1));
+    math_mtx4Identity(mtx);
+    mount = obj + 0x280;
+    initWeaponMount(mount, 0x2A, mtx, 5);
+    setMountYawRange(mount, 60.0f);
+    setMountPitchRange(mount, 20.0f);
+    setMountRollRange(mount, -20.0f);
+    setMountRange(mount, 500.0f);
+    func_802C57CC(mount, 0.5f);
+    M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), s16 *, 0xB8) + obj, 0x20);
 }
 

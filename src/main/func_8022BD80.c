@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802235C8();
+s32 flushSubmittedFrame();
 s32 func_802245B8();
-s32 func_8022B088();
+s32 zeroHeapFromResetMark();
 s32 clearPoolBlocks();
 s32 debugPrintf();
-s32 func_80233D90();
+s32 initSpritePool();
 s32 func_80234870();
-extern s32 D_80000318;
+extern s32 gOsMemSize;
 extern s32 gGfxBeginFlag;
 extern char sMemResetInGfxFrameMsg[];
 extern char sMemVersionMismatchMsg[];
@@ -40,17 +40,17 @@ void func_8022BD80(void) {
     if (gGfxBeginFlag != 0) {
         debugPrintf(sMemResetInGfxFrameMsg);
     }
-    func_802235C8();
-    func_80233D90();
+    flushSubmittedFrame();
+    initSpritePool();
     gHeapCurPtr = gHeapResetMark;
-    gHeapEndAddr = D_80000318 + 0x80000000;
+    gHeapEndAddr = gOsMemSize + 0x80000000;
     gImgMemBlockTotal = 0;
     gImgMemBlockIdx = 0;
     gResRemapTable = 0;
     gHeapOverflowBytes = 0;
     gMaterialCount = 0;
     gPendingListCount = 0;
-    func_8022B088();
+    zeroHeapFromResetMark();
     clearPoolBlocks();
     func_80234870();
     func_802245B8();

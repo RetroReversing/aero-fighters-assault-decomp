@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_80201A18(u8, f32, void *);
-s32 func_80301E20();
+s32 setEmitterPlaybackRate(u8, f32, void *);
+s32 isEmitterRefValid();
 extern f32 D_80345814;
 void func_80302860(s32 arg0, void *arg1, f32 arg2)
 {
@@ -9,7 +9,7 @@ void func_80302860(s32 arg0, void *arg1, f32 arg2)
   f32 var_fv1;
   void *temp_v0;
   int temp;
-  if (func_80301E20() != 0)
+  if (isEmitterRefValid() != 0)
   {
     u8 temp2;
     temp2 = *((u8 *) (((char *) arg1) + 4));
@@ -30,7 +30,7 @@ void func_80302860(s32 arg0, void *arg1, f32 arg2)
       }
     }
     *((f32 *) (((char *) temp_v0) + 0xC)) = var_fv0;
-    func_80201A18(*((u8 *) (((char *) arg1) + 4)), var_fv0, arg1);
+    setEmitterPlaybackRate(*((u8 *) (((char *) arg1) + 4)), var_fv0, arg1);
   }
 }
 

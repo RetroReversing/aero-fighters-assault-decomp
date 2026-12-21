@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802291F8(s32, s32);                    /* extern */
-s32 func_80231C58(s16, M2C_UNK *, void *);          /* extern */
+s32 uvSysPropsCheckCapacity(s16, M2C_UNK *, void *);          /* extern */
 extern u16 gActiveBufferIdx;
 extern s16 gDrawSlotIndex;
 extern M2C_UNK gDrawSlotBuffers;
@@ -23,7 +23,7 @@ extern u8 gDlQueryValues[];
 
 void func_80222CBC(s32 arg0) {
     gDrawSlotIndex += 1;
-    if (func_80231C58(gDrawSlotIndex, "DL_NDBMTXS", gDlQueryValues + 2) != 0) {
+    if (uvSysPropsCheckCapacity(gDrawSlotIndex, "DL_NDBMTXS", gDlQueryValues + 2) != 0) {
         gDrawSlotIndex -= 1;
         return;
     }

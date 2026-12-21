@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8031C4E8(void *, f32);                 /* extern */
+M2C_UNK rescaleTimingPair(void *, f32);                 /* extern */
 
 void func_80320520(u8 *arg0, f32 arg1) {
     f32 sp20;
 
     sp20 = (3.0f / arg1);
     M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0xB0)), M2C_UNK (**)(void *, M2C_UNK, f32), 0x24)(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0xB0)), s16 *, 0x20) + arg0, 3, (3.0f / arg1));
-    func_8031C4E8(arg0, arg1);
+    rescaleTimingPair(arg0, arg1);
     M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0x1A0)), M2C_UNK (**)(void *, M2C_UNK, f32), 0x24)(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0x1A0)), s16 *, 0x20) + arg0 + 0xF0, 3, sp20);
-    func_8031C4E8(arg0 + 0xF0, arg1);
+    rescaleTimingPair(arg0 + 0xF0, arg1);
 }
 

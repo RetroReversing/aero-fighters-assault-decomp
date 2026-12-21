@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-M2C_UNK func_803021B8(s32, s32, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_803025AC(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_803025E4(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK startSoundEmitter(s32, s32, M2C_UNK, s32, s32); /* extern */
+M2C_UNK setEmitterPitch(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK setMixerChannelGain(s32, s32, M2C_UNK);           /* extern */
 s32 func_80305E10(M2C_UNK, M2C_UNK);                /* extern */
 extern M2C_UNK D_803237E0;
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
 void func_8029131C(s32 arg0) {
     s32 sp2C;
@@ -30,14 +30,14 @@ void func_8029131C(s32 arg0) {
     s32 temp_a1;
     s32 temp_v0;
 
-    sp2C = D_8032AA74;
+    sp2C = gSlotBase;
     debugPrintf(&D_803237E0);
     temp_v0 = func_80305E10(0x1388, 0);
     temp_a0 = sp2C + 0x8F4;
     temp_a1 = arg0 + 0x324;
     sp2C = temp_a1;
     sp24 = temp_a0;
-    func_803021B8(temp_a0, temp_a1, 0x29, temp_v0, 0);
-    func_803025AC(temp_a0, temp_a1, 0x3F333333);
-    func_803025E4(temp_a0, temp_a1, 0x3F19999A);
+    startSoundEmitter(temp_a0, temp_a1, 0x29, temp_v0, 0);
+    setEmitterPitch(temp_a0, temp_a1, 0x3F333333);
+    setMixerChannelGain(temp_a0, temp_a1, 0x3F19999A);
 }

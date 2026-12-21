@@ -4,11 +4,11 @@ extern u8 sGameMode;
 extern s32 D_80348B50;
 extern u8 D_80348B9B;
 extern s32 sStageGoneMsg;
-f32 func_80222E50(void);
-s16 func_8030A438();
+f32 getFrameTime(void);
+s16 getCraftModelId();
 void *func_802A8C48(void *);
 void func_802E53B0(void *);
-void func_80224CA8(s32);
+void loadLevelDs(s32);
 void func_80320C88(void);
 void func_802D71AC(void);
 void func_80317CF8(void);
@@ -36,13 +36,13 @@ void debugPrintf(void *);
 
     *(s32 *)(state + 0x32A4) = 3;
     *(s8 *)(state + 0x32B8) = 0;
-    *(f32 *)(state + 0x32B0) = func_80222E50();
+    *(f32 *)(state + 0x32B0) = getFrameTime();
     *(f32 *)(state + 0x32A8) = *(f32 *)(state + 0x32B0);
     *(s8 *)(state + 0x3628) = 0;
     *(s8 *)(state + 0x8A8) = 0;
     *(f32 *)(state + 0x32B4) = 6.0f;
     if (*(u8 *)(state + 0x3344) != 0) {
-        *(s16 *)(state + 0x362A) = func_8030A438();
+        *(s16 *)(state + 0x362A) = getCraftModelId();
     }
     if (*(void **)(state + 0x65FC) == NULL) {
         *(void **)(state + 0x65FC) = func_802A8C48(state);
@@ -54,14 +54,14 @@ void debugPrintf(void *);
     func_802D1AD0();
     func_802E53B0((state + 0x365C));
     func_802E53B0((state + 0x4E3C));
-    func_80224CA8(6);
+    loadLevelDs(6);
     if ((s32)sGameMode < 0x10) {
         if (sGameMode == 0xC) {
             func_802E4E24((state + 0x365C), func_802FC87C(state + 0x340C, 1), 1);
             func_80318E14((state + 0x365C), func_802FC8CC(state + 0x340C, 1) & 0xFFFF);
         } else {
             if (*(u8 *)(state + 0x3344) != 0) {
-                *(s16 *)(state + 0x362A) = func_8030A438();
+                *(s16 *)(state + 0x362A) = getCraftModelId();
                 *(s32 *)((s8 *)&D_80348B50 + 4) = *(s32 *)((s8 *)&D_80348B50 + 0x54);
                 func_802E4E24((state + 0x365C), *(u8 *)((s8 *)&D_80348B50 + 0x6C), 1);
             } else {

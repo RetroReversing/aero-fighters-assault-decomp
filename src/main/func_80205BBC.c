@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 
 void func_8020670C(void *, void *);
 void copy_matrix(void *, void *);
-s32 func_80231C58();
+s32 uvSysPropsCheckCapacity();
 extern u8 *gChanRecords;
 extern char gChanCount[];
 
 void func_80205BBC(s32 arg0, void *arg1) {
-    if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount) == 0) {
+    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", gChanCount) == 0) {
         u8 *temp_v0 = ((arg0 * 0x2D8) + gChanRecords);
         copy_matrix(temp_v0 + 0x88, arg1);
         func_8020670C(temp_v0 + 0xC8, arg1);

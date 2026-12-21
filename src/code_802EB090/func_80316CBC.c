@@ -6,7 +6,7 @@ void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 func_80318350(void *); /* matched callee */
 s32 func_802CF9F8(void *, s32 *, s32 *); /* extern */
 s32 mtxRotateAxis(void *, f32, s32);        /* extern */
-f32 func_803003A4(f32);                             /* extern */
+f32 fastSin(f32);                             /* extern */
 extern f32 D_80347538;
 
 /* Sets the transform of one turret mount slot (1-8 are fixed positions around the turret; slot 5 aims at the owner's target) and, for slot 9, the relative offset between two attached parts. */ void func_80316CBC(void *owner, s32 slot, void *mtx) {
@@ -41,8 +41,8 @@ extern f32 D_80347538;
             do { temp_v1 = (*(s32 **)((char *)(owner) + 0xC)); } while (0);
             temp_v0 = (*(s32 **)((char *)(temp_v1) + 0xD8));
             angle = -(*(f32 (**)(void *))((char *)(temp_v0) + 0x6C))((*(s16 *)((char *)(temp_v0) + 0x68)) + temp_v1) * 0.5f;
-            xOffset = func_803003A4(angle) * 8.0f;
-            mtxTranslateBy(mtx, xOffset, -42.56f, func_803003A4(angle + D_80347538) * 8.0f);
+            xOffset = fastSin(angle) * 8.0f;
+            mtxTranslateBy(mtx, xOffset, -42.56f, fastSin(angle + D_80347538) * 8.0f);
             mtxRotateAxis(mtx, 0.0f, 0x7A);
             mtxRotateAxis(mtx, angle, 0x79);
             return;

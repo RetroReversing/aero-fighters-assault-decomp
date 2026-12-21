@@ -18,60 +18,60 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8028C218(s32);                         /* extern */
-s32 func_8028C238(s32);                             /* extern */
-M2C_UNK func_8028C378(s32, M2C_UNK);                /* extern */
+M2C_UNK releaseSlot(s32);                         /* extern */
+s32 getSlotState(s32);                             /* extern */
+M2C_UNK setSlotState(s32, M2C_UNK);                /* extern */
 
-u8 func_802AFD80(void *arg0, s32 arg1, s32 arg2) {
-    u8 sp2F;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 var_s0;
-    s32 var_s0_2;
-    u8 *var_s1;
-    u8 *var_s1_2;
+/* Releases the slot that holds handle from the group's slot list (group 1 or 2), clears its entry, and returns 1 if one was released. */ u8 func_802AFD80(void *game, s32 handle, s32 group) {
+    u8 released;
+    s32 slot;
+    s32 slot2;
+    s32 i;
+    s32 i2;
+    u8 *entry;
+    u8 *entry2;
 
-    sp2F = 0;
-    if (arg2 == 1) {
-        var_s0 = 0;
-        var_s1 = arg0;
-        if ((s32) M2C_FIELD(arg0, u8 *, 0x704C) > 0) {
+    released = 0;
+    if (group == 1) {
+        i = 0;
+        entry = game;
+        if ((s32) M2C_FIELD(game, u8 *, 0x704C) > 0) {
 loop_2:
-            temp_a0 = M2C_FIELD(var_s1, s32 *, 0x6FC0);
-            if ((temp_a0 != 0) && (arg1 == temp_a0) && (func_8028C238(temp_a0) != 0)) {
-                func_8028C378(M2C_FIELD(var_s1, s32 *, 0x6FC0), 0);
-                func_8028C218(M2C_FIELD(var_s1, s32 *, 0x6FC0));
-                M2C_FIELD(var_s1, s32 *, 0x6FC0) = 0;
-                sp2F = 1;
+            slot = M2C_FIELD(entry, s32 *, 0x6FC0);
+            if ((slot != 0) && (handle == slot) && (getSlotState(slot) != 0)) {
+                setSlotState(M2C_FIELD(entry, s32 *, 0x6FC0), 0);
+                releaseSlot(M2C_FIELD(entry, s32 *, 0x6FC0));
+                M2C_FIELD(entry, s32 *, 0x6FC0) = 0;
+                released = 1;
             } else {
-                var_s0 += 1;
-                var_s1 += 4;
-                if (var_s0 < (s32) M2C_FIELD(arg0, u8 *, 0x704C)) {
+                i += 1;
+                entry += 4;
+                if (i < (s32) M2C_FIELD(game, u8 *, 0x704C)) {
                     goto loop_2;
                 }
             }
         }
     }
-    if (arg2 == 2) {
-        var_s0_2 = 0;
-        var_s1_2 = arg0;
-        if ((s32) M2C_FIELD(arg0, u8 *, 0x6F90) > 0) {
+    if (group == 2) {
+        i2 = 0;
+        entry2 = game;
+        if ((s32) M2C_FIELD(game, u8 *, 0x6F90) > 0) {
 loop_9:
-            temp_a0_2 = M2C_FIELD(var_s1_2, s32 *, 0x6F04);
-            if ((temp_a0_2 != 0) && (arg1 == temp_a0_2) && (func_8028C238(temp_a0_2) != 0)) {
-                func_8028C378(M2C_FIELD(var_s1_2, s32 *, 0x6F04), 0);
-                sp2F = 1;
-                func_8028C218(M2C_FIELD(var_s1_2, s32 *, 0x6F04));
-                M2C_FIELD(var_s1_2, s32 *, 0x6F04) = 0;
+            slot2 = M2C_FIELD(entry2, s32 *, 0x6F04);
+            if ((slot2 != 0) && (handle == slot2) && (getSlotState(slot2) != 0)) {
+                setSlotState(M2C_FIELD(entry2, s32 *, 0x6F04), 0);
+                released = 1;
+                releaseSlot(M2C_FIELD(entry2, s32 *, 0x6F04));
+                M2C_FIELD(entry2, s32 *, 0x6F04) = 0;
             } else {
-                var_s0_2 += 1;
-                var_s1_2 += 4;
-                if (var_s0_2 < (s32) M2C_FIELD(arg0, u8 *, 0x6F90)) {
+                i2 += 1;
+                entry2 += 4;
+                if (i2 < (s32) M2C_FIELD(game, u8 *, 0x6F90)) {
                     goto loop_9;
                 }
             }
         }
     }
-    return sp2F;
+    return released;
 }
 

@@ -19,52 +19,52 @@ extern f32 m2c_fbits;
 #endif
 
 void *func_802A3740(void *, void *, M2C_UNK, void *, M2C_UNK *); /* extern */
-f32 func_802CF8D4(M2C_UNK *, M2C_UNK);              /* extern */
+f32 approxPosDistance(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK func_802E9864(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_802E988C(void *, s32, M2C_UNK, s32);   /* extern */
-extern M2C_UNK D_80326208;
+M2C_UNK initTintedEffect(void *, s32, M2C_UNK, s32);   /* extern */
+extern M2C_UNK sWeaponNames;
 
-void *func_802AB26C(u8 *arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
-    s32 var_s0;
-    M2C_UNK *__base_D_80326208;
-    char sp54[0x44];
-    u8 var_v1;
-    void *temp_a0;
-    void *temp_v0;
-    u8 *var_s1;
+/* Spawns a weapon effect from the vehicle's slot pool (+0x67C0, count at +0x67FC). Returns NULL, spawning nothing, if an active effect is within 5.0 of target or owner is the vehicle's own record. */ void *func_802AB26C(u8 *vehicle, s32 owner, M2C_UNK target, s32 effectArg) {
+    s32 i;
+    M2C_UNK *weaponNames;
+    char record[0x44];
+    u8 count;
+    void *handle;
+    void *effect;
+    u8 *slot;
 
-    var_v1 = M2C_FIELD(arg0, u8 *, 0x67FC);
-    var_s0 = 0;
-    if ((s32) var_v1 > 0) {
-        var_s1 = arg0;
+    count = M2C_FIELD(vehicle, u8 *, 0x67FC);
+    i = 0;
+    if ((s32) count > 0) {
+        slot = vehicle;
 loop_2:
-        temp_a0 = M2C_FIELD(var_s1, M2C_UNK **, 0x67C0);
-        if ((temp_a0 != NULL) && (M2C_FIELD(temp_a0, u8 *, 0x275) != 0)) {
-            func_802E9864(temp_a0, sp54);
-            if (func_802CF8D4(sp54, arg2) < 5.0f) {
+        handle = M2C_FIELD(slot, M2C_UNK **, 0x67C0);
+        if ((handle != NULL) && (M2C_FIELD(handle, u8 *, 0x275) != 0)) {
+            func_802E9864(handle, record);
+            if (approxPosDistance(record, target) < 5.0f) {
                 return NULL;
             }
-            var_v1 = M2C_FIELD(arg0, u8 *, 0x67FC);
+            count = M2C_FIELD(vehicle, u8 *, 0x67FC);
             goto block_7;
         }
 block_7:
-        var_s0 += 1;
-        var_s1 += 4;
-        if (var_s0 >= (s32) var_v1) {
+        i += 1;
+        slot += 4;
+        if (i >= (s32) count) {
             goto block_8;
         }
         goto loop_2;
     }
 block_8:
-    if ((s32)arg1 == (s32)(arg0 + 0x365C)) {
+    if ((s32)owner == (s32)(vehicle + 0x365C)) {
         return NULL;
     }
-    __base_D_80326208 = &D_80326208;
-    temp_v0 = func_802A3740(arg0 + 0x67C0, arg0 + 0x67FC, 0xF, arg0 + 0x67FD, __base_D_80326208);
-    if (temp_v0 != NULL) {
-        func_802E988C(temp_v0, arg1, arg2, arg3);
-        M2C_FIELD(temp_v0, s16 *, 0x274) = 1;
+    weaponNames = &sWeaponNames;
+    effect = func_802A3740(vehicle + 0x67C0, vehicle + 0x67FC, 0xF, vehicle + 0x67FD, weaponNames);
+    if (effect != NULL) {
+        initTintedEffect(effect, owner, target, effectArg);
+        M2C_FIELD(effect, s16 *, 0x274) = 1;
     }
-    return temp_v0;
+    return effect;
 }
 

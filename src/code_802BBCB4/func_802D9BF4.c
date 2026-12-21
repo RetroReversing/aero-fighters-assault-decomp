@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 void math_mtx4Identity(float *);
-s32 func_8021B4B0(s32, s32, f32 *);
+s32 getEntityPartMatrix(s32, s32, f32 *);
 void func_802D9BF4(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 sp20[16];
     void *temp_v0;
@@ -13,5 +13,5 @@ void func_802D9BF4(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
     sp20[12] = arg1;
     sp20[13] = arg2;
     sp20[14] = arg3 + 3.0f;
-    func_8021B4B0(*(s32 *)(arg0 + 0x280), 0, sp20);
+    getEntityPartMatrix(*(s32 *)(arg0 + 0x280), 0, sp20);
 }

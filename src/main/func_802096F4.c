@@ -1,83 +1,73 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-extern f32 sBlendEpsilon;
-void func_802096F4(f32 arg0, f32 arg1_in_in, f32 arg2, f32 *arg3, f32 *arg4, f32 *arg5)
+extern f32 sSaturationEpsilon;
+
+/* Converts HSV (hue in [0,1), saturation, value) to RGB components. */
+void func_802096F4(f32 hue, f32 saturation, f32 value, f32 *outR, f32 *outG, f32 *outB)
 {
-  f32 arg1_in;
-  f32 arg1;
-  f32 var_fa0;
-  f32 var_ft0;
-  s32 temp_ft3;
-  arg1_in = arg1_in_in;
-  arg1 = arg1_in;
-  arg1_in = 0;
+  s32 sector;
+  f32 frac;
+
   do
   {
-    
-    if (arg1 <= 0.0001f)
+    if (saturation <= sSaturationEpsilon)
     {
-      *arg3 = arg2;
-      *arg4 = arg2;
-      *arg5 = arg2;
+      *outR = value;
+      *outG = value;
+      *outB = value;
       return;
     }
-    if (arg0 < 0.0f)
+    if (hue < 0.0f)
     {
-      temp_ft3 = 1.0f * 1.0f; arg0 += temp_ft3;
+      hue += 1.0f;
     }
-    if (arg0 == 1.0f)
+    if (hue == 1.0f)
     {
-      arg0 = 0;
+      hue = 0;
     }
-    arg0 = arg0 * 6.0f;
+    hue = hue * 6.0f;
   }
   while (0);
-  temp_ft3 = (s32) arg0;
-  switch (temp_ft3)
+
+  sector = (s32) hue;
+  frac = hue - ((f32) sector);
+
+  switch (sector)
   {
-      f32 temp;
     case 0:
-      *arg3 = arg2;
-      *arg4 = (1.0f - ((1.0f - (arg0 - ((f32) temp_ft3))) * arg1)) * arg2;
-      var_ft0 = (1.0f - arg1) * arg2; 
-    *arg5 = var_ft0;
-
-
-    default:
+      *outR = value;
+      *outG = (1.0f - ((1.0f - frac) * saturation)) * value;
+      *outB = (1.0f - saturation) * value;
       return;
 
     case 1:
-      temp = arg0 - ((f32) temp_ft3);
-      *arg3 = (1.0f - (arg1 * temp)) * arg2;
-      *arg4 = arg2;
-      *arg5 = (1.0f - arg1) * arg2;
+      *outR = (1.0f - (saturation * frac)) * value;
+      *outG = value;
+      *outB = (1.0f - saturation) * value;
       return;
 
     case 2:
-      *arg3 = (1.0f - arg1) * arg2;
-      *arg4 = arg2;
-      *arg5 = (1.0f - ((1.0f - (arg0 - ((f32) temp_ft3))) * arg1)) * arg2;
+      *outR = (1.0f - saturation) * value;
+      *outG = value;
+      *outB = (1.0f - ((1.0f - frac) * saturation)) * value;
       return;
 
     case 3:
-      *arg3 = (1.0f - arg1) * arg2;
-      *arg4 = (1.0f - ((arg1 * 1.0f) * (arg0 - ((f32) temp_ft3)))) * arg2;
-      *arg5 = arg2;
+      *outR = (1.0f - saturation) * value;
+      *outG = (1.0f - ((saturation * 1.0f) * frac)) * value;
+      *outB = value;
       return;
 
     case 4:
-      *arg3 = (1.0f - ((1.0f - (arg0 - ((f32) temp_ft3))) * arg1)) * arg2;
-      *arg4 = (1.0f - arg1) * arg2;
-      *arg5 = arg2;
+      *outR = (1.0f - ((1.0f - frac) * saturation)) * value;
+      *outG = (1.0f - saturation) * value;
+      *outB = value;
       return;
 
     case 5:
-      *arg3 = arg2;
-      *arg4 = (1.0f - arg1) * arg2;
-      var_ft0 = (1.0f - (((0, arg1)) * (arg0 - ((f32) temp_ft3)))) * arg2;
-      *arg5 = var_ft0; return;
-
+      *outR = value;
+      *outG = (1.0f - saturation) * value;
+      *outB = (1.0f - (saturation * frac)) * value;
+      return;
   }
-
 }
-

@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,47 +17,45 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80223FC4();
-s32 func_802B183C();
+s32 isButtonJustPressed();
+s32 playMenuClickSound();
 s32 func_802CA350();
-s32 func_802CB998();
-u8 func_802CD1F4();
+s32 updateMenuNavigation();
+u8 setMenuState();
 extern s8 sGameMode;
-extern u8 D_8032AA84;
+extern u8 sMenuSelectedMode;
 
-u8 func_802CCE48(void *arg0) {
-    u8 sp27;
+/* Mode-select menu update. A/Start on an item stores the chosen mode and switches to game mode 0xE; B goes back. Returns 1 while the menu stays open. */
+u8 func_802CCE48(void *menu) {
+    u8 result;
 
-    sp27 = 1;
-    func_802CB998(arg0, 1);
-    if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0)) {
-        switch (((*(u8 *)((s8 *)arg0 + 0x1B)))) {
+    result = 1;
+    updateMenuNavigation(menu, 1);
+    if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0)) {
+        switch (((*(u8 *)((s8 *)menu + 0x1B)))) {
         case 2:
-            (*(u8 *)((s8 *)arg0 + 0x86)) = 3U;
+            (*(u8 *)((s8 *)menu + 0x86)) = 3U;
             break;
         case 3:
-            (*(u8 *)((s8 *)arg0 + 0x86)) = 4U;
+            (*(u8 *)((s8 *)menu + 0x86)) = 4U;
             break;
         case 1:
-            (*(u8 *)((s8 *)arg0 + 0x86)) = 1U;
+            (*(u8 *)((s8 *)menu + 0x86)) = 1U;
             break;
         case 0:
-            (*(u8 *)((s8 *)arg0 + 0x86)) = 2U;
-            break;
-        
+            (*(u8 *)((s8 *)menu + 0x86)) = 2U;
             break;
         }
         sGameMode = 0xE;
-        D_8032AA84 = (*(u8 *)((s8 *)arg0 + 0x86));
-        sp27 = 0;
-    } else if (func_80223FC4(0, 0x4000) != 0) {
-        func_802B183C((*(s32 *)((s8 *)arg0 + 8)));
-        func_802CA350(arg0);
+        sMenuSelectedMode = (*(u8 *)((s8 *)menu + 0x86));
+        result = 0;
+    } else if (isButtonJustPressed(0, 0x4000) != 0) {
+        playMenuClickSound((*(s32 *)((s8 *)menu + 8)));
+        func_802CA350(menu);
     }
-    if (sp27 == 0) {
-        func_802B183C((*(s32 *)((s8 *)arg0 + 8)));
-        sp27 = func_802CD1F4(arg0, 8);
+    if (result == 0) {
+        playMenuClickSound((*(s32 *)((s8 *)menu + 8)));
+        result = setMenuState(menu, 8);
     }
-    return sp27;
+    return result;
 }
-

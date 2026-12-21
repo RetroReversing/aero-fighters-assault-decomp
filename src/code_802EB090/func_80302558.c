@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8020164C(u8, s32);                     /* extern */
-s32 func_80301E20();                                /* extern */
+M2C_UNK setEmitterMtx(u8, s32);                     /* extern */
+s32 isEmitterRefValid();                                /* extern */
 
 void func_80302558(s32 arg0, void *arg1, s32 arg2) {
-    if (func_80301E20() != 0) {
-        func_8020164C(M2C_FIELD(arg1, u8 *, 4), arg2);
+    if (isEmitterRefValid() != 0) {
+        setEmitterMtx(M2C_FIELD(arg1, u8 *, 4), arg2);
         M2C_FIELD((arg0 + (M2C_FIELD(arg1, u8 *, 4) << 5)), s8 *, 0x1E) = 0;
     }
 }

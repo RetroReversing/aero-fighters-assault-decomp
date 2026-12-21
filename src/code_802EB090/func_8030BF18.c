@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s8 func_8030990C(void *);                           /* extern */
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern M2C_UNK D_80348B50;
 
 s32 func_8030BF18(void) {
     void *temp_a0;
     void *sp1C;
 
-    temp_a0 = D_8032AA74;
+    temp_a0 = gSlotBase;
     sp1C = temp_a0;
     M2C_FIELD(&D_80348B50, s8 *, 0x48) = func_8030990C(temp_a0);
     M2C_FIELD(&D_80348B50, s8 *, 0x51) = 0x41;

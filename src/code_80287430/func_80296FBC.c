@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80296FF0();                            /* extern */
 M2C_UNK func_802972F0(s32 *);                       /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
 void func_80296FBC(s32 *arg0) {
-    *arg0 = D_8032AA74;
+    *arg0 = gSlotBase;
     func_80296FF0(arg0);
     func_802972F0(arg0);
 }

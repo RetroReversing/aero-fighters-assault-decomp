@@ -4,35 +4,35 @@ s32 mtxTranslateBy(void *, f32, f32, f32);
 s32 func_802957F8();
 s32 func_80295804(s32, f32);
 s32 func_8029583C();
-s32 func_802AA674(s32, void *, s32, float, f32, f32, s32, s32, s32);
-s32 func_802C5150();
-s32 func_802C57C4();
+s32 spawnEffectDobj(s32, void *, s32, float, f32, f32, s32, s32, s32);
+s32 getActorWorldMatrix();
+s32 setMarkerMode();
 extern f32 D_80341AE4;
 
-void func_802C18E0(void *arg0, f32 arg1, s32 arg2) {
-    char sp50[0x40];
-    s32 temp_s1;
-    s32 sp48;
-    s32 temp_v0;
+/* Spawns two effect objects offset from the actor by plus and minus 1.5 units, tags them when both start, stores the lifetime and counts down the actor's pending-effect count. */ void func_802C18E0(void *actor, f32 life, s32 arg2) {
+    char mtx[0x40];
+    s32 effectA;
+    s32 effectBId;
+    s32 effectB;
 
-    func_802C57C4(arg0, 1);
-    func_802C5150(arg0, sp50);
-    mtxTranslateBy(sp50, 1.0f, 0.0f, 1.0f);
-    temp_s1 = func_802AA674(*(s32 *)arg0, sp50, *(s32 *)((s8 *)arg0 + 0xE0), 1.0f, 1.0f, 1.5f, *(s32 *)((s8 *)arg0 + 0x8C), 0xD, 1);
-    mtxTranslateBy(sp50, -1.5f, 0, -1.5f);
-    temp_v0 = func_802AA674(*(s32 *)arg0, sp50, *(s32 *)((s8 *)arg0 + 0xE0), 1.0f, 1.0f, D_80341AE4, *(s32 *)((s8 *)arg0 + 0x8C), 0xD, 1);
-    sp48 = temp_v0;
-    if (temp_s1 != 0) {
-        if (temp_v0 != 0) {
-            func_8029583C(temp_s1, 0x1CC, 0);
-            func_8029583C(sp48, 0x1CC, 0);
-            func_80295804(temp_s1, 0.0f);
-            func_80295804(sp48, 0);
-            func_802957F8(temp_s1, 0x40400000);
-            func_802957F8(sp48, 0x40800000);
+    setMarkerMode(actor, 1);
+    getActorWorldMatrix(actor, mtx);
+    mtxTranslateBy(mtx, 1.0f, 0.0f, 1.0f);
+    effectA = spawnEffectDobj(*(s32 *)actor, mtx, *(s32 *)((s8 *)actor + 0xE0), 1.0f, 1.0f, 1.5f, *(s32 *)((s8 *)actor + 0x8C), 0xD, 1);
+    mtxTranslateBy(mtx, -1.5f, 0, -1.5f);
+    effectB = spawnEffectDobj(*(s32 *)actor, mtx, *(s32 *)((s8 *)actor + 0xE0), 1.0f, 1.0f, D_80341AE4, *(s32 *)((s8 *)actor + 0x8C), 0xD, 1);
+    effectBId = effectB;
+    if (effectA != 0) {
+        if (effectB != 0) {
+            func_8029583C(effectA, 0x1CC, 0);
+            func_8029583C(effectBId, 0x1CC, 0);
+            func_80295804(effectA, 0.0f);
+            func_80295804(effectBId, 0);
+            func_802957F8(effectA, 0x40400000);
+            func_802957F8(effectBId, 0x40800000);
         }
     }
-    *(f32 *)((s8 *)arg0 + 0xF4) = arg1;
-    *(s32 *)((s8 *)arg0 + 0x18C) = *(s32 *)((s8 *)arg0 + 0x18C) - 1;
+    *(f32 *)((s8 *)actor + 0xF4) = life;
+    *(s32 *)((s8 *)actor + 0x18C) = *(s32 *)((s8 *)actor + 0x18C) - 1;
 }
 

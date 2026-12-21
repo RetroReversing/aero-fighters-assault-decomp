@@ -19,45 +19,45 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
-s32 func_80223FC4(s32, s32); /* matched callee */
+s32 isButtonJustPressed(s32, s32); /* matched callee */
 void func_802333A0(u8); /* matched callee */
-void func_802B183C(s32); /* matched callee */
-extern s32 D_8032AA74;
+void playMenuClickSound(s32); /* matched callee */
+extern s32 gSlotBase;
 
-s32 func_8029E39C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
-    s32 sp24;
-    s32 sp20;
+/* Advances the stage-end prompt timer by dt, plays click sounds on A/Start presses, sets the result byte from the timer, and returns 1 while the prompt stays open. */ s32 func_8029E39C(u8 *prompt, M2C_UNK unused, f32 dt) {
+    s32 slotBase;
+    s32 stillActive;
 
-    sp24 = D_8032AA74;
-    sp20 = 1;
-    M2C_FIELD(arg0, u8 *, 0xB7) = 1;
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) (M2C_FIELD(arg0, f32 *, 0x1C) + arg2);
+    slotBase = gSlotBase;
+    stillActive = 1;
+    M2C_FIELD(prompt, u8 *, 0xB7) = 1;
+    M2C_FIELD(prompt, f32 *, 0x1C) = (f32) (M2C_FIELD(prompt, f32 *, 0x1C) + dt);
     func_802333A0(0U);
-    if (func_80223FC4(0, 0x1000) != 0) {
-        func_802B183C(sp24);
-        if (M2C_FIELD(arg0, u8 *, 0xB4) == 2) {
-            if (M2C_FIELD(arg0, f32 *, 0x1C) <= 10.0f) {
-                M2C_FIELD(arg0, u8 *, 0xB5) = 2;
+    if (isButtonJustPressed(0, 0x1000) != 0) {
+        playMenuClickSound(slotBase);
+        if (M2C_FIELD(prompt, u8 *, 0xB4) == 2) {
+            if (M2C_FIELD(prompt, f32 *, 0x1C) <= 10.0f) {
+                M2C_FIELD(prompt, u8 *, 0xB5) = 2;
             } else {
-                M2C_FIELD(arg0, u8 *, 0xB5) = 3;
+                M2C_FIELD(prompt, u8 *, 0xB5) = 3;
             }
         }
-        sp20 = 0;
+        stillActive = 0;
     }
-    if (func_80223FC4(0, 0x8000) != 0) {
-        sp20 = 0;
-        if (M2C_FIELD(arg0, u8 *, 0xB4) == 2) {
-            if (M2C_FIELD(arg0, f32 *, 0x1C) <= 10.0f) {
-                M2C_FIELD(arg0, u8 *, 0xB5) = 2;
+    if (isButtonJustPressed(0, 0x8000) != 0) {
+        stillActive = 0;
+        if (M2C_FIELD(prompt, u8 *, 0xB4) == 2) {
+            if (M2C_FIELD(prompt, f32 *, 0x1C) <= 10.0f) {
+                M2C_FIELD(prompt, u8 *, 0xB5) = 2;
             } else {
-                M2C_FIELD(arg0, u8 *, 0xB5) = 3;
+                M2C_FIELD(prompt, u8 *, 0xB5) = 3;
             }
         }
     }
-    if (sp20 == 0) {
-        func_802B183C(sp24);
+    if (stillActive == 0) {
+        playMenuClickSound(slotBase);
     }
-    copy_matrix(sp24 + 0x4DD4, arg0 + 0x74);
-    return sp20;
+    copy_matrix(slotBase + 0x4DD4, prompt + 0x74);
+    return stillActive;
 }
 

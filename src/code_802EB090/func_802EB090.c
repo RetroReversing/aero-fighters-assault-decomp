@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 s32 uvSprtGetId();                                /* extern */
 M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK func_802F62C8(void *, M2C_UNK);             /* extern */
-extern void *D_8032AA74;
+extern void *gSlotBase;
 
 void func_802EB090(void *arg0) {
     void *sp34;
     s32 temp_v0;
 
-    sp34 = D_8032AA74;
+    sp34 = gSlotBase;
     temp_v0 = uvSprtGetId();
     M2C_FIELD(arg0, s32 *, 0xC) = temp_v0;
     func_802344F4(temp_v0, 9, 0, 2, 0x14, 0xE1, 0);

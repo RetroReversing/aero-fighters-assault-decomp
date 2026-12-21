@@ -22,30 +22,30 @@ void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
-void func_802C57B0(void *, f32); /* matched callee */
+void setMountRange(void *, f32); /* matched callee */
 void func_802C57CC(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK initWeaponMount(void *, M2C_UNK, f32 *, M2C_UNK); /* extern */
 M2C_UNK mtxRotateAxis(f32 *, M2C_UNK, M2C_UNK);     /* extern */
 
-void func_802A028C(u8 *arg0) {
-    u8 *temp_s0;
-    u8 *temp_s0_2;
-    f32 sp28[14];
+/* Sets up a vehicle's two weapon mounts: a forward mount with yaw, pitch and roll limits, and a rear mount with its own transform and limit. */ void func_802A028C(u8 *vehicle) {
+    u8 *mountA;
+    u8 *mountB;
+    f32 mtx[14];
 
-    math_mtx4Identity(sp28);
-    mtxTranslateBy(sp28, 0.0f, 50.0f, 10.0f);
-    temp_s0 = arg0 + 0x2F0;
-    initWeaponMount(temp_s0, 0x29, sp28, 5);
-    func_802C57B0(temp_s0, 600.0f);
-    setMountYawRange(temp_s0, 170.0f);
-    setMountPitchRange(temp_s0, 80.0f);
-    setMountRollRange(temp_s0, 5.0f);
-    math_mtx4Identity(sp28);
-    mtxTranslateBy(sp28, 0.0f, -60.0f, 15.0f);
-    mtxRotateAxis(sp28, 0x40490FE0, 0x7A);
-    temp_s0_2 = arg0 + 0x484;
-    initWeaponMount(temp_s0_2, 0x30, sp28, 5);
-    func_802C57CC(temp_s0_2, 40.0f);
+    math_mtx4Identity(mtx);
+    mtxTranslateBy(mtx, 0.0f, 50.0f, 10.0f);
+    mountA = vehicle + 0x2F0;
+    initWeaponMount(mountA, 0x29, mtx, 5);
+    setMountRange(mountA, 600.0f);
+    setMountYawRange(mountA, 170.0f);
+    setMountPitchRange(mountA, 80.0f);
+    setMountRollRange(mountA, 5.0f);
+    math_mtx4Identity(mtx);
+    mtxTranslateBy(mtx, 0.0f, -60.0f, 15.0f);
+    mtxRotateAxis(mtx, 0x40490FE0, 0x7A);
+    mountB = vehicle + 0x484;
+    initWeaponMount(mountB, 0x30, mtx, 5);
+    func_802C57CC(mountB, 40.0f);
 }
 

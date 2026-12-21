@@ -3,9 +3,9 @@
 /* Initializes a debris particle at a source matrix: gives it randomized velocity, a minimum size, and an RGB tint scaled from 0..1 (brighter in the high-detail case), then starts its emitter. */
 s32 copy_matrix_placeholder_unused;
 void copy_matrix(void *dst, void *src);
-f32 func_8023499C();
+f32 randomUnitFloat();
 void *func_802AAA80(s32 arg0, s32 arg1);
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern u8 sGameMode;
 extern f32 D_8033EAF0;
 extern f32 D_8033EAF4;
@@ -26,12 +26,12 @@ char func_8028A52C(s8 *particle, s32 sourceId, void *srcMtx, f32 extentX, f32 ex
   f32 sizeY;
   f32 sizeZ;
 
-  stateSeed = D_8032AA74;
+  stateSeed = gSlotBase;
   copy_matrix(particle + 0x1EC, srcMtx);
   func_802AAA80(stateSeed, sourceId);
-  *((f32 *) (((char *) particle) + 0x238)) = (f32) ((func_8023499C() - 0.5f) * D_8033EAF0);
-  *((f32 *) (((char *) particle) + 0x23C)) = (f32) ((func_8023499C() - 0.5f) * D_8033EAF4);
-  *((f32 *) (((char *) particle) + 0x240)) = (f32) ((func_8023499C() - 0.5f) * D_8033EAF8);
+  *((f32 *) (((char *) particle) + 0x238)) = (f32) ((randomUnitFloat() - 0.5f) * D_8033EAF0);
+  *((f32 *) (((char *) particle) + 0x23C)) = (f32) ((randomUnitFloat() - 0.5f) * D_8033EAF4);
+  *((f32 *) (((char *) particle) + 0x240)) = (f32) ((randomUnitFloat() - 0.5f) * D_8033EAF8);
   *((f32 *) (((char *) particle) + 0x22C)) = (f32) (extentX * 1);
   *((f32 *) (((char *) particle) + 0x230)) = (f32) (extentY * 1);
   scaledZ = extentZ * D_8033EAFC;

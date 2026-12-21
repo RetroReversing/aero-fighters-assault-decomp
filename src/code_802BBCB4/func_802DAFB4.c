@@ -24,38 +24,38 @@ M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
 M2C_UNK setMountYawRange(void *, f32);             /* extern */
 M2C_UNK setMountPitchRange(void *, f32);             /* extern */
 M2C_UNK setMountRollRange(void *, f32);             /* extern */
-M2C_UNK func_802C57B0(void *, f32);             /* extern */
+M2C_UNK setMountRange(void *, f32);             /* extern */
 M2C_UNK func_802D515C(void *, f32, f32);    /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, f32, M2C_UNK, s32); /* extern */
 
-void func_802DAFB4(u8 *arg0) {
-    void *sp2C;
-    void *temp_a2;
-    void *temp_s1;
-    void *temp_v0;
+/* Sets up a turret vehicle: its display object, two weapon mounts with aim limits, and the default tuning values. */ void func_802DAFB4(u8 *vehicle) {
+    void *mountMtxArg;
+    void *mountMtx;
+    void *turretMount;
+    void *vtable;
 
-    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4), 0x85);
-    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3);
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-    M2C_FIELD(arg0, s32 *, 0x14) = 1;
-    M2C_FIELD(arg0, f32 *, 0x44) = 3.0f;
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(temp_v0, s16 *, 0xB8) + arg0, 0xE);
-    M2C_FIELD(arg0, s8 *, 0x5E8) = 0;
-    func_80317114(arg0, 2, 1.0f, 0x21, 0x22);
-    func_802D515C(arg0 + 0x1A4, 45.0f, 45.0f);
-    temp_a2 = arg0 + 0x6A8;
-    temp_s1 = arg0 + 0x1070;
-    sp2C = temp_a2;
-    initWeaponMount(temp_s1, 0x29, temp_a2, M2C_FIELD(arg0, s32 *, 0x14));
-    setMountRollRange(temp_s1, -1.570797f);
-    setMountPitchRange(temp_s1, 1.570797f);
-    setMountYawRange(temp_s1, 3.141594f);
-    func_802C57B0(temp_s1, 1000.0f);
-    initWeaponMount(arg0 + 0x1204, 0x2C, temp_a2, M2C_FIELD(arg0, s32 *, 0x14));
-    M2C_FIELD(arg0, s32 *, 0x664) = 0;
-    M2C_FIELD(arg0, f32 *, 0x70) = 1000.0f;
-    M2C_FIELD(arg0, f32 *, 0x74) = 180.0f;
-    M2C_FIELD(arg0, f32 *, 0x78) = 800.0f;
-    M2C_FIELD(arg0, f32 *, 0x7C) = 20.0f;
+    uvDobjSetModel(M2C_FIELD(vehicle, s32 *, 4), 0x85);
+    uvDobjSetFlags(M2C_FIELD(vehicle, s32 *, 4), 3);
+    vtable = M2C_FIELD(vehicle, M2C_UNK **, 0x1A0);
+    M2C_FIELD(vehicle, s32 *, 0x14) = 1;
+    M2C_FIELD(vehicle, f32 *, 0x44) = 3.0f;
+    M2C_FIELD(vtable, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(vtable, s16 *, 0xB8) + vehicle, 0xE);
+    M2C_FIELD(vehicle, s8 *, 0x5E8) = 0;
+    func_80317114(vehicle, 2, 1.0f, 0x21, 0x22);
+    func_802D515C(vehicle + 0x1A4, 45.0f, 45.0f);
+    mountMtx = vehicle + 0x6A8;
+    turretMount = vehicle + 0x1070;
+    mountMtxArg = mountMtx;
+    initWeaponMount(turretMount, 0x29, mountMtx, M2C_FIELD(vehicle, s32 *, 0x14));
+    setMountRollRange(turretMount, -1.570797f);
+    setMountPitchRange(turretMount, 1.570797f);
+    setMountYawRange(turretMount, 3.141594f);
+    setMountRange(turretMount, 1000.0f);
+    initWeaponMount(vehicle + 0x1204, 0x2C, mountMtx, M2C_FIELD(vehicle, s32 *, 0x14));
+    M2C_FIELD(vehicle, s32 *, 0x664) = 0;
+    M2C_FIELD(vehicle, f32 *, 0x70) = 1000.0f;
+    M2C_FIELD(vehicle, f32 *, 0x74) = 180.0f;
+    M2C_FIELD(vehicle, f32 *, 0x78) = 800.0f;
+    M2C_FIELD(vehicle, f32 *, 0x7C) = 20.0f;
 }
 

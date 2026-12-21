@@ -17,25 +17,25 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80205AA0(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80205E0C(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80205EBC(M2C_UNK, s32);                /* extern */
-M2C_UNK func_80224CA8();             /* extern */
+M2C_UNK loadLevelDs();             /* extern */
 M2C_UNK func_8028FB04(void *);                      /* extern */
 M2C_UNK func_8029025C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8030A92C();                            /* extern */
-extern void *D_8032AA74;
+extern void *gSlotBase;
 
 s32 func_80293D98(void *arg0, M2C_UNK arg1) {
     u8 *sp24;
     void *temp_a0;
 
-    sp24 = D_8032AA74;
+    sp24 = gSlotBase;
     M2C_FIELD(arg0, s32 *, 0x24) = 0x10;
     M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
-    func_80224CA8(0x51, arg0);
+    loadLevelDs(0x51, arg0);
     func_8030A92C();
-    func_80224CA8(0x15);
-    func_80224CA8(8);
-    func_80224CA8(0x3F);
-    func_80224CA8(0x23);
+    loadLevelDs(0x15);
+    loadLevelDs(8);
+    loadLevelDs(0x3F);
+    loadLevelDs(0x23);
     func_80205AA0(0, 3);
     func_80205EBC(0, M2C_FIELD(arg0, s32 *, 0x24));
     M2C_FIELD(sp24, s32 *, 0x7168) = 0xD;

@@ -1,13 +1,13 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_8022B460(void *, s32);
-u64 func_8022B5E0(s32, u32);
+s32 copyStreamData(void *, s32);
+u64 readStreamValue(s32, u32);
 void func_80225424(void *arg0, s32 *arg1, u32 arg2)
 {
   u64 temp_ret;
   if (arg2 < 9U)
   {
-    temp_ret = func_8022B5E0(*arg1, arg2);
+    temp_ret = readStreamValue(*arg1, arg2);
     *arg1 += arg2;
     switch (arg2)
     {
@@ -30,7 +30,7 @@ void func_80225424(void *arg0, s32 *arg1, u32 arg2)
   }
   else
   {
-    func_8022B460(arg0, *arg1);
+    copyStreamData(arg0, *arg1);
     *arg1 += arg2;
   }
 }

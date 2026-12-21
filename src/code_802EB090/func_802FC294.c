@@ -14,37 +14,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021BAE0(s32);                         /* extern */
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
+M2C_UNK uvDobjFreeId(s32);                         /* extern */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK func_8022BD80();                            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_80233D58(s32);                         /* extern */
+M2C_UNK clearSpriteSlot(s32);                         /* extern */
 M2C_UNK func_802CFEC0(M2C_UNK);                     /* extern */
 M2C_UNK func_802FA1D4(s32);                         /* extern */
 extern M2C_UNK D_803290EC;
 extern M2C_UNK D_8032912C;
 extern M2C_UNK D_8032914C;
 extern M2C_UNK D_80329164;
-extern void *D_8032AA74;
+extern void *gSlotBase;
 
 void func_802FC294(void *arg0) {
 char *__repair_addr;
 
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0xC));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x10));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x14));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x18));
-    func_8021BAE0(M2C_FIELD(arg0, s32 *, 0x1C));
-    func_8021BAE0(M2C_FIELD(arg0, s32 *, 0x20));
+    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0xC));
+    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x10));
+    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x14));
+    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x18));
+    uvDobjFreeId(M2C_FIELD(arg0, s32 *, 0x1C));
+    uvDobjFreeId(M2C_FIELD(arg0, s32 *, 0x20));
     func_802FA1D4(M2C_FIELD(arg0, s8 **, 0) + 0x10);
     func_802CFEC0(0);
     func_802CFEC0(1);
-    if (M2C_FIELD(D_8032AA74, u8 *, 0x8F0) != 0) {
+    if (M2C_FIELD(gSlotBase, u8 *, 0x8F0) != 0) {
         debugPrintf(&D_803290EC, &D_8032912C);
     }
     debugPrintf(&D_8032914C, &D_80329164);
     func_8022BD80();
-    func_80224CA8(0x14);
+    loadLevelDs(0x14);
 __repair_addr = (char *)(M2C_FIELD(arg0, M2C_UNK **, 0));
 
     M2C_FIELD(__repair_addr, s32 *, 0x7168) = -1;

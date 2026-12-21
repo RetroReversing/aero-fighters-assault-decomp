@@ -6,46 +6,46 @@ s32 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
 s32 func_8022149C(s32 *);
-s32 func_80221B2C(s32 *);
+s32 uploadModelMtx(s32 *);
 s32 gfxPopMatrix();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
 s32 uvGfxStateSetFlags(s32);
 s32 math_mtx4Ortho(s32 *, f32, f32, f32, f32);
 s32 math_mtx4Identity(s32 *);
-extern void *D_8032AA74;
-void func_80309D6C(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
+extern void *gSlotBase;
+/* Draws a full playfield-sized translucent quad in color (r, g, b, a), using a fade slot from the global state while it is drawn. */ void func_80309D6C(s16 r, s16 g, s16 b, s16 a)
 {
-  char sp40[0x40];
-  s32 temp_t6;
-  f32 sp38;
-  s32 sp3C;
-  void *temp_v0;
-  temp_v0 = D_8032AA74;
-  temp_t6 = *((s32 *) (((char *) temp_v0) + 0x7168));
-  sp3C = temp_t6;
-  if (temp_t6 >= 0)
+  char mtx[0x40];
+  s32 fadeSlot;
+  f32 fadeLevel;
+  s32 fadeHandle;
+  void *state;
+  state = gSlotBase;
+  fadeSlot = *((s32 *) (((char *) state) + 0x7168));
+  fadeHandle = fadeSlot;
+  if (fadeSlot >= 0)
   {
-    func_8021D228(temp_t6, 3, &sp38, 0);
-    func_8021CEF8(sp3C, 3, 0.0, 0);
+    func_8021D228(fadeSlot, 3, &fadeLevel, 0);
+    func_8021CEF8(fadeHandle, 3, 0.0, 0);
   }
   uvGfxStatePush();
-  math_mtx4Identity(sp40);
-  math_mtx4Ortho(sp40, 16.0f, 304.0f, 16.0f, 224.0f);
-  func_80221B2C(sp40);
-  math_mtx4Identity(sp40);
-  func_8022149C(sp40);
+  math_mtx4Identity(mtx);
+  math_mtx4Ortho(mtx, 16.0f, 304.0f, 16.0f, 224.0f);
+  uploadModelMtx(mtx);
+  math_mtx4Identity(mtx);
+  func_8022149C(mtx);
   uvGfxStateSetFlags(0xC20000);
   uvVtxSavePos();
-  geomVtxRecAppend(0, 0, 0, 0, 0, (s32) arg0, (s32) arg1, (s32) arg2, (s32) arg3);
-  geomVtxRecAppend(0x140, 0, 0, 0, 0, (s32) arg0, (s32) arg1, (s32) arg2, (s32) arg3);
-  geomVtxRecAppend(0x140, 0xF0, 0, 0, 0, (s32) arg0, (s32) arg1, (s32) arg2, (s32) arg3);
-  geomVtxRecAppend(0, 0xF0, 0, 0, 0, (s32) arg0, (s32) arg1, (s32) arg2, (s32) arg3);
+  geomVtxRecAppend(0, 0, 0, 0, 0, (s32) r, (s32) g, (s32) b, (s32) a);
+  geomVtxRecAppend(0x140, 0, 0, 0, 0, (s32) r, (s32) g, (s32) b, (s32) a);
+  geomVtxRecAppend(0x140, 0xF0, 0, 0, 0, (s32) r, (s32) g, (s32) b, (s32) a);
+  geomVtxRecAppend(0, 0xF0, 0, 0, 0, (s32) r, (s32) g, (s32) b, (s32) a);
   uvVtxEndPoly();
   gfxPopMatrix();
   uvGfxStatePop();
-  if (sp3C >= 0)
+  if (fadeHandle >= 0)
   {
-    func_8021CEF8(sp3C, 3, (f64) sp38, 0);
+    func_8021CEF8(fadeHandle, 3, (f64) fadeLevel, 0);
   }
 }

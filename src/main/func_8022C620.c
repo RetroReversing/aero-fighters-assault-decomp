@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK rspLogEvent(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-M2C_UNK func_8023D92C(s32);                         /* extern */
+M2C_UNK startRspTask(s32);                         /* extern */
 M2C_UNK osSpTaskStartGo(s32);                       /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 extern M2C_UNK sDbgMsgRunNoAudioTask;
@@ -31,9 +31,9 @@ void func_8022C620(void) {
             return;
         }
         gRspTaskStateChar = 0x61;
-        func_8022D560(1, 0x29);
+        rspLogEvent(1, 0x29);
         osWritebackDCacheAll();
-        func_8023D92C(gRspTaskPending + 0x10);
+        startRspTask(gRspTaskPending + 0x10);
         osSpTaskStartGo(gRspTaskPending + 0x10);
     }
 }

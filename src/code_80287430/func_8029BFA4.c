@@ -14,37 +14,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80289A98();                    /* extern */
-M2C_UNK func_80302558(s32, void *, s32);            /* extern */
-extern s32 D_8032B734;
+M2C_UNK syncObjMatrices();                    /* extern */
+M2C_UNK updateEmitterMtx(s32, void *, s32);            /* extern */
+extern s32 gVehicleManager;
 
-void func_8029BFA4(u8 *arg0, s32 arg1, M2C_UNK arg2) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_v0;
+/* Syncs the emitters of a vehicle part pair: for object kind 0x28 or 0x29, it refreshes the attached part and updates each active emitter with mtx. */ void func_8029BFA4(u8 *obj, s32 mtx, M2C_UNK unusedArg) {
+    s32 partA;
+    s32 partB;
+    s32 kind;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x18);
-    if (temp_v0 == 0x28) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x2F0);
-        if (temp_a0 != 0) {
-            func_80289A98(temp_a0);
+    kind = M2C_FIELD(obj, s32 *, 0x18);
+    if (kind == 0x28) {
+        partA = M2C_FIELD(obj, s32 *, 0x2F0);
+        if (partA != 0) {
+            syncObjMatrices(partA);
         }
-        if (M2C_FIELD(arg0, u8 *, 0x14E8) != 0xFF) {
-            func_80302558(D_8032B734 + 0x8F4, arg0 + 0x14EC, arg1);
+        if (M2C_FIELD(obj, u8 *, 0x14E8) != 0xFF) {
+            updateEmitterMtx(gVehicleManager + 0x8F4, obj + 0x14EC, mtx);
         }
-        if (M2C_FIELD(arg0, u8 *, 0x14E9) != 0xFF) {
-            func_80302558(D_8032B734 + 0x8F4, arg0 + 0x14F4, arg1);
+        if (M2C_FIELD(obj, u8 *, 0x14E9) != 0xFF) {
+            updateEmitterMtx(gVehicleManager + 0x8F4, obj + 0x14F4, mtx);
         }
-    } else if (temp_v0 == 0x29) {
-        temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x2F4);
-        if (temp_a0_2 != 0) {
-            func_80289A98(temp_a0_2, arg1);
+    } else if (kind == 0x29) {
+        partB = M2C_FIELD(obj, s32 *, 0x2F4);
+        if (partB != 0) {
+            syncObjMatrices(partB, mtx);
         }
-        if (M2C_FIELD(arg0, u8 *, 0x14FC) != 0xFF) {
-            func_80302558(D_8032B734 + 0x8F4, arg0 + 0x1500, arg1);
+        if (M2C_FIELD(obj, u8 *, 0x14FC) != 0xFF) {
+            updateEmitterMtx(gVehicleManager + 0x8F4, obj + 0x1500, mtx);
         }
-        if (M2C_FIELD(arg0, u8 *, 0x14FD) != 0xFF) {
-            func_80302558(D_8032B734 + 0x8F4, arg0 + 0x1508, arg1);
+        if (M2C_FIELD(obj, u8 *, 0x14FD) != 0xFF) {
+            updateEmitterMtx(gVehicleManager + 0x8F4, obj + 0x1508, mtx);
         }
     }
 }

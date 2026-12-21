@@ -9,27 +9,27 @@ typedef struct {
     u8 padE[0x56];
 } Sprite;
 
-void func_80233EA0(void *);
+void drawSpriteObject(void *);
 void func_8023A700(s32 *);
-void func_8023CBF0(s32 *);
+void spResetRenderState(s32 *);
 extern s32 gDisplayListPtr;
 extern u16 gSprtCount;
 extern Sprite *gSpritePool;
 
-void func_8023403C(void) {
-    s32 i;
-    Sprite *p;
+/* Draws every active sprite in gSpritePool inside one display-list block: resets render state, skips inactive or hidden entries (unk0/unk2 zero, unkC == 0xFFF), then flushes and rewinds the list pointer. */ void func_8023403C(void) {
+    s32 spriteIdx;
+    Sprite *sprite;
 
-    func_8023CBF0(&gDisplayListPtr);
-    for (i = 0; i < gSprtCount; i++) {
-        p = &gSpritePool[i];
-        if (p->unk0 == 0 || p->unk2 == 0) {
+    spResetRenderState(&gDisplayListPtr);
+    for (spriteIdx = 0; spriteIdx < gSprtCount; spriteIdx++) {
+        sprite = &gSpritePool[spriteIdx];
+        if (sprite->unk0 == 0 || sprite->unk2 == 0) {
             continue;
         }
-        if (p->unkC == 0xFFF) {
+        if (sprite->unkC == 0xFFF) {
             continue;
         }
-        func_80233EA0(p);
+        drawSpriteObject(sprite);
     }
     func_8023A700(&gDisplayListPtr);
     gDisplayListPtr -= 8;

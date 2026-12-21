@@ -15,34 +15,34 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK mtxTranslateBy(M2C_UNK *, f32, M2C_UNK, f32); /* extern */
-s32 func_802AAE40(s32, M2C_UNK *, M2C_UNK, M2C_UNK, f32, f32, s32, s32, s32); /* extern */
-M2C_UNK func_802C5150(void *, M2C_UNK *);           /* extern */
+s32 spawnPooledProjectile(s32, M2C_UNK *, M2C_UNK, M2C_UNK, f32, f32, s32, s32, s32); /* extern */
+M2C_UNK getActorWorldMatrix(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_802E9710(s32, M2C_UNK);                /* extern */
 
-void func_802C22F4(void *arg0, f32 arg1, M2C_UNK arg2) {
-    f32 var_fv0;
-    char sp44[0x40];
-    s32 temp_v0;
-    s32 temp_v0_2;
+/* Spawns one spark from a marker: alternates left/right offset each call, places it at the marker's world matrix, launches a pooled projectile, and stores its life value. */ void func_802C22F4(void *marker, f32 life, M2C_UNK unused2) {
+    f32 sideOffset;
+    char worldMtx[0x40];
+    s32 seq;
+    s32 spark;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xF8);
-    if ((temp_v0 % 2) == 1) {
-        var_fv0 = 2.5f;
+    seq = M2C_FIELD(marker, s32 *, 0xF8);
+    if ((seq % 2) == 1) {
+        sideOffset = 2.5f;
     } else {
-        var_fv0 = -2.5f;
+        sideOffset = -2.5f;
     }
-    M2C_FIELD(arg0, s32 *, 0xF8) = (s32) (temp_v0 + 1);
-    func_802C5150(arg0, sp44);
-    mtxTranslateBy(sp44, var_fv0, 0xC1700000, 0.0f);
-    temp_v0_2 = func_802AAE40(M2C_FIELD(arg0, s32 *, 0), sp44, 0x44480000, 0x40C00000, 90.0f, 1.0f, M2C_FIELD(arg0, s32 *, 0x8C), 2, 3);
-    if (temp_v0_2 != 0) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0x8C);
-        if ((temp_v0 == 1) || (temp_v0 == 3)) {
-            func_802E9710(temp_v0_2, 0x60);
+    M2C_FIELD(marker, s32 *, 0xF8) = (s32) (seq + 1);
+    getActorWorldMatrix(marker, worldMtx);
+    mtxTranslateBy(worldMtx, sideOffset, 0xC1700000, 0.0f);
+    spark = spawnPooledProjectile(M2C_FIELD(marker, s32 *, 0), worldMtx, 0x44480000, 0x40C00000, 90.0f, 1.0f, M2C_FIELD(marker, s32 *, 0x8C), 2, 3);
+    if (spark != 0) {
+        seq = M2C_FIELD(marker, s32 *, 0x8C);
+        if ((seq == 1) || (seq == 3)) {
+            func_802E9710(spark, 0x60);
         } else {
-            func_802E9710(temp_v0_2, 0x5A);
+            func_802E9710(spark, 0x5A);
         }
     }
-    M2C_FIELD(arg0, f32 *, 0xF4) = arg1;
+    M2C_FIELD(marker, f32 *, 0xF4) = life;
 }
 

@@ -12,25 +12,25 @@ typedef struct {
 } VTable;
 
 s32 func_802AEFE8(void);
-f32 func_802CF8D4(s32, f32 *);
+f32 approxPosDistance(s32, f32 *);
 void func_803034F8(s32);
 void *func_80318350(s32);
 s32 func_8031877C(s32);
 void math_mtx4Identity(f32 *);
 
-void func_802B09E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 obj;
+/* In lock mode 4, drops the lock on a target that is more than 1000 units from the source actor. */ void func_802B09E0(s32 state, s32 targetId, s32 mode, s32 srcActor) {
+    s32 lockObj;
     f32 mtx[16];
-    void *p;
+    void *comp;
 
-    obj = func_802AEFE8();
-    if ((obj != 0) && (arg2 == 4) && (arg1 != 0) && (arg1 != 1) && (arg1 != 5)) {
-        if ((func_8031877C(obj) != 2) && (func_8031877C(obj) != 4)) {
+    lockObj = func_802AEFE8();
+    if ((lockObj != 0) && (mode == 4) && (targetId != 0) && (targetId != 1) && (targetId != 5)) {
+        if ((func_8031877C(lockObj) != 2) && (func_8031877C(lockObj) != 4)) {
             math_mtx4Identity(mtx);
-            p = func_80318350(arg0 + 0x365C);
-            (*(VTable **)((u8 *)p + 0xD8))->unk14((u8 *)p + (*(VTable **)((u8 *)p + 0xD8))->unk10, mtx);
-            if (func_802CF8D4(arg3, mtx) > 1000.0f) {
-                func_803034F8(arg0 + 0x3230);
+            comp = func_80318350(state + 0x365C);
+            (*(VTable **)((u8 *)comp + 0xD8))->unk14((u8 *)comp + (*(VTable **)((u8 *)comp + 0xD8))->unk10, mtx);
+            if (approxPosDistance(srcActor, mtx) > 1000.0f) {
+                func_803034F8(state + 0x3230);
             }
         }
     }

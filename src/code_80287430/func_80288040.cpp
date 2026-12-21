@@ -18,49 +18,52 @@ typedef s32 M2C_UNK32;
 extern "C" {
 #endif
 
-void func_8021B4B0(s32, M2C_UNK, f32 *);
-void func_8021B6D4(s32, M2C_UNK, f32 *);
-void func_8022A210(f32 *, f32, f32, f32);
+void getEntityPartMatrix(s32, M2C_UNK, f32 *);
+void uvDobjGetPosm(s32, M2C_UNK, f32 *);
+void scaleMatrix(f32 *, f32, f32, f32);
 void func_802AED10(void *);
 f32 func_802AED5C(void *);
 void func_802CF03C(M2C_UNK, f32 *, f32 *, f32 *);
 void mtxGetPosAndAngles(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, M2C_UNK *);
 void mtxRotateAxis(f32 *, f32, M2C_UNK);
-extern s32 D_8032AA74;
-extern s32 D_8032B734;
+extern s32 gSlotBase;
+extern s32 gVehicleManager;
 extern f32 D_8033EA30[];
 extern f32 D_8033EA34[];
-extern f32 D_8033EA38[];
-extern f32 D_8033EA3C;
+extern f32 vehicleSwayLerp[];
+extern f32 vehicleSwayScale;
 
-void func_80288040(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    f32 sp58[16];
+/**
+ * Local names and comment for updateVehicleSway.
+ */
+/* Sways two model parts of the vehicle by a speed-driven angle (dobj 6 and 8), then eases the root matrix toward the target position and scales it. */ void func_80288040(void *vehicle, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    f32 mtx[16];
     f32 sp50[2];
     f32 sp4C;
     f32 sp48;
-    f32 sp44;
-    f32 sp40;
-    f32 sp3C;
+    f32 targetX;
+    f32 targetY;
+    f32 targetZ;
     M2C_UNK sp38;
-    void *temp_v0;
+    void *vehicleFuncs;
 
-    sp50[1] = func_802AED5C((void *)D_8032B734);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 6, sp58);
-    mtxRotateAxis(sp58, D_8033EA30[0] * (15.0f * sp50[1]), 0x7A);
-    func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 6, sp58);
-    func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 8, sp58);
-    mtxRotateAxis(sp58, D_8033EA34[0] * (-10.0f * sp50[1]), 0x7A);
-    func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 8, sp58);
-    func_802AED10((void *)D_8032AA74);
-    temp_v0 = M2C_FIELD(arg0, void **, 0x1A0);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32 *), 0x64)((void *)((s32)M2C_FIELD(temp_v0, s16 *, 0x60) + (s32)arg0), sp58);
-    mtxGetPosAndAngles(sp58, sp50, &sp4C, &sp48, (f32 *)((s8 *)arg0 + 0xB0), (f32 *)((s8 *)arg0 + 0xB4), &sp38);
-    func_802CF03C(0, &sp44, &sp40, &sp3C);
-    sp58[12] = sp50[0] + (D_8033EA38[0] * (sp44 - sp50[0]));
-    sp58[13] = sp4C + (D_8033EA38[0] * (sp40 - sp4C));
-    sp58[14] = sp48 + (D_8033EA38[0] * (sp3C - sp48));
-    func_8022A210(sp58, D_8033EA3C, D_8033EA3C, D_8033EA3C);
-    func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, sp58);
+    sp50[1] = func_802AED5C((void *)gVehicleManager);
+    uvDobjGetPosm(M2C_FIELD(vehicle, s32 *, 4), 6, mtx);
+    mtxRotateAxis(mtx, D_8033EA30[0] * (15.0f * sp50[1]), 0x7A);
+    getEntityPartMatrix(M2C_FIELD(vehicle, s32 *, 4), 6, mtx);
+    uvDobjGetPosm(M2C_FIELD(vehicle, s32 *, 4), 8, mtx);
+    mtxRotateAxis(mtx, D_8033EA34[0] * (-10.0f * sp50[1]), 0x7A);
+    getEntityPartMatrix(M2C_FIELD(vehicle, s32 *, 4), 8, mtx);
+    func_802AED10((void *)gSlotBase);
+    vehicleFuncs = M2C_FIELD(vehicle, void **, 0x1A0);
+    M2C_FIELD(vehicleFuncs, M2C_UNK (**)(void *, f32 *), 0x64)((void *)((s32)M2C_FIELD(vehicleFuncs, s16 *, 0x60) + (s32)vehicle), mtx);
+    mtxGetPosAndAngles(mtx, sp50, &sp4C, &sp48, (f32 *)((s8 *)vehicle + 0xB0), (f32 *)((s8 *)vehicle + 0xB4), &sp38);
+    func_802CF03C(0, &targetX, &targetY, &targetZ);
+    mtx[12] = sp50[0] + (vehicleSwayLerp[0] * (targetX - sp50[0]));
+    mtx[13] = sp4C + (vehicleSwayLerp[0] * (targetY - sp4C));
+    mtx[14] = sp48 + (vehicleSwayLerp[0] * (targetZ - sp48));
+    scaleMatrix(mtx, vehicleSwayScale, vehicleSwayScale, vehicleSwayScale);
+    getEntityPartMatrix(M2C_FIELD(vehicle, s32 *, 4), 0, mtx);
 }
 
 #ifdef __cplusplus

@@ -41,9 +41,9 @@ extern M2C_UNK D_8032BE54;
 extern M2C_UNK D_8032BE60;
 extern M2C_UNK D_8032BE70;
 
-void func_8031AA14(u16 *arg0) {
+/* Prints the debug name of the VSFX effect whose id is *effectIdPtr, then a warning line. */ void func_8031AA14(u16 *effectIdPtr) {
 
-    switch ((*arg0)) {
+    switch ((*effectIdPtr)) {
     case 0:
         debugPrintf(&D_8032BD3C);
         break;

@@ -20,18 +20,18 @@ s32 __osSumcalc(u8 *ptr, s32 length);
 s32 __osPfsSelectBank(OSPfs *pfs);
 s32 func_80245710(void *mq, s32 channel, u16 address, u8 *buffer);
 
-s32 func_80239E44(OSPfs *pfs, u8 page_no, u16 *sum, u8 bank) {
+/* Adds up the 256 bytes of one controller-pak page (8 blocks of 32 bytes) into *sum, selecting the given bank for the reads and restoring bank 0 afterwards. */ s32 func_80239E44(OSPfs *pfs, u8 pageNo, u16 *sum, u8 newBank) {
     s32 i;
     s32 ret = 0;
     u8 data[32];
 
-    pfs->activebank = bank;
+    pfs->activebank = newBank;
     ret = __osPfsSelectBank(pfs);
     if (ret != 0) {
         return ret;
     }
     for (i = 0; i < 8; i++) {
-        ret = func_80245710(pfs->queue, pfs->channel, page_no * 8 + i, data);
+        ret = func_80245710(pfs->queue, pfs->channel, pageNo * 8 + i, data);
         if (ret != 0) {
             pfs->activebank = 0;
             __osPfsSelectBank(pfs);

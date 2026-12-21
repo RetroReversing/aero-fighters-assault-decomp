@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u8 sGameMode;
-extern u8 D_8032AA84;
+extern u8 sMenuSelectedMode;
 
 s32 func_8030A9B0(void) {
-    if ((sGameMode == 2) || (sGameMode == 6) || (sGameMode == 0xA) || ((sGameMode == 0xD) && (D_8032AA84 == 3)) || ((sGameMode == 0xC) && (D_8032AA84 == 2)) || ((sGameMode == 0xE) && (D_8032AA84 == 3)) || ((sGameMode == 0xE) && (D_8032AA84 == 1))) {
+    if ((sGameMode == 2) || (sGameMode == 6) || (sGameMode == 0xA) || ((sGameMode == 0xD) && (sMenuSelectedMode == 3)) || ((sGameMode == 0xC) && (sMenuSelectedMode == 2)) || ((sGameMode == 0xE) && (sMenuSelectedMode == 3)) || ((sGameMode == 0xE) && (sMenuSelectedMode == 1))) {
         return 1;
     }
     return 0;

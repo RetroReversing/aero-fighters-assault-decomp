@@ -13,48 +13,48 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80223FC4();
-s32 func_802B183C();
-s32 func_802CA0CC();
+s32 isButtonJustPressed();
+s32 playMenuClickSound();
+s32 resetMainMenu();
 s32 func_802CA3A8();
-s32 func_802CB998();
-u8 func_802CD1F4();
+s32 updateMenuNavigation();
+u8 setMenuState();
 extern s8 sGameMode;
-extern u8 D_8032AA84;
+extern u8 sMenuSelectedMode;
 
-u8 func_802CCD30(void *arg0) {
-    u8 sp27;
-    u8 temp_v0;
+/* Handles one frame of menu input: A or Start picks the highlighted item (game modes 6 or 7, or a submenu), B goes back; returns whether the menu stays open. */ u8 func_802CCD30(void *menu) {
+    u8 keepOpen;
+    u8 selection;
 
-    sp27 = 1;
-    func_802CB998(arg0, 1);
-    if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0)) {
-        temp_v0 = M2C_FIELD(arg0, u8 *, 0x1B);
-        switch (temp_v0) {                          /* irregular */
+    keepOpen = 1;
+    updateMenuNavigation(menu, 1);
+    if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0)) {
+        selection = M2C_FIELD(menu, u8 *, 0x1B);
+        switch (selection) {                          /* irregular */
         case 0:
             sGameMode = 0xE;
-            M2C_FIELD(arg0, u8 *, 0x86) = 6;
-            D_8032AA84 = M2C_FIELD(arg0, u8 *, 0x86);
-            sp27 = 0;
+            M2C_FIELD(menu, u8 *, 0x86) = 6;
+            sMenuSelectedMode = M2C_FIELD(menu, u8 *, 0x86);
+            keepOpen = 0;
             break;
         case 1:
             sGameMode = 0xE;
-            M2C_FIELD(arg0, u8 *, 0x86) = 7;
-            D_8032AA84 = M2C_FIELD(arg0, u8 *, 0x86);
-            sp27 = 0;
+            M2C_FIELD(menu, u8 *, 0x86) = 7;
+            sMenuSelectedMode = M2C_FIELD(menu, u8 *, 0x86);
+            keepOpen = 0;
             break;
         case 2:
-            func_802CA3A8(arg0);
+            func_802CA3A8(menu);
             break;
         }
-    } else if (func_80223FC4(0, 0x4000) != 0) {
-        func_802B183C(M2C_FIELD(arg0, s32 *, 8));
-        func_802CA0CC(arg0);
+    } else if (isButtonJustPressed(0, 0x4000) != 0) {
+        playMenuClickSound(M2C_FIELD(menu, s32 *, 8));
+        resetMainMenu(menu);
     }
-    if (sp27 == 0) {
-        func_802B183C(M2C_FIELD(arg0, s32 *, 8));
-        sp27 = func_802CD1F4(arg0, 8);
+    if (keepOpen == 0) {
+        playMenuClickSound(M2C_FIELD(menu, s32 *, 8));
+        keepOpen = setMenuState(menu, 8);
     }
-    return sp27;
+    return keepOpen;
 }
 

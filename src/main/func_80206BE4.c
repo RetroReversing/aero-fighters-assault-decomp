@@ -11,25 +11,25 @@ extern s32 gPendingEntryCountA;
 extern u8 *gPendingSortOrder;
 extern PendingEntry *gPendingEntryListA;
 
-void func_80206BE4(void) {
-    s32 i;
-    s32 j;
-    f32 max;
+/* Builds gPendingSortOrder, the pending entries ordered by their unk4 score, largest first. Each chosen entry's score is negated during the pass, and the signs are restored afterwards. */ void func_80206BE4(void) {
+    s32 rank;
+    s32 k;
+    f32 best;
 
-    for (i = 0; i < gPendingEntryCountA; i++) {
-        max = -1000000.0f;
-        for (j = 0; j < gPendingEntryCountA; j++) {
-            if (max < gPendingEntryListA[j].unk4) {
-                gPendingSortOrder[i] = j;
-                max = gPendingEntryListA[j].unk4;
+    for (rank = 0; rank < gPendingEntryCountA; rank++) {
+        best = -1000000.0f;
+        for (k = 0; k < gPendingEntryCountA; k++) {
+            if (best < gPendingEntryListA[k].unk4) {
+                gPendingSortOrder[rank] = k;
+                best = gPendingEntryListA[k].unk4;
             }
         }
-        gPendingEntryListA[gPendingSortOrder[i]].unk4 = -gPendingEntryListA[gPendingSortOrder[i]].unk4;
+        gPendingEntryListA[gPendingSortOrder[rank]].unk4 = -gPendingEntryListA[gPendingSortOrder[rank]].unk4;
     }
 
-    for (i = 0; i < gPendingEntryCountA; i++) {
-        if (gPendingEntryListA[i].unk4 < 0.0f) {
-            gPendingEntryListA[i].unk4 = -gPendingEntryListA[i].unk4;
+    for (rank = 0; rank < gPendingEntryCountA; rank++) {
+        if (gPendingEntryListA[rank].unk4 < 0.0f) {
+            gPendingEntryListA[rank].unk4 = -gPendingEntryListA[rank].unk4;
         }
     }
 }

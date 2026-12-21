@@ -18,38 +18,40 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8020664C();
-f64 func_80207130();
+s32 getChanMatrix();
+f64 getTimerSeconds();
 s32 debugPrintf();
-s32 func_8031A360();
-void *func_8031A36C();
-s32 func_8031A38C();
-extern f32 D_8032BCD4;
+s32 getFxCount();
+void *getFxRecord();
+s32 updateFxTimers();
+extern f32 gFxTimerSeconds;
 extern char D_8032BCDC[];
-extern u8 D_80348BC0;
+extern u8 gFxPaused;
 
+/* Updates every live effect: refreshes the camera matrix and fx timer, then runs
+ * each effect's per-frame callback unless effects are paused. */
 void func_8031A6A4(void) {
-    char sp40[0x40];
-    s16 temp_v1;
-    s16 var_s1;
-    u8 *temp_v0;
-    void *temp_v0_2;
+    char viewMatrix[0x40];
+    s16 fxType;
+    s16 fxIndex;
+    u8 *fx;
+    void *fxBehavior;
 
-    func_8020664C(0, 1, sp40);
-    D_8032BCD4 = (f32) func_80207130(0);
-    var_s1 = 0;
-    if (func_8031A360() > 0) {
+    getChanMatrix(0, 1, viewMatrix);
+    gFxTimerSeconds = (f32) getTimerSeconds(0);
+    fxIndex = 0;
+    if (getFxCount() > 0) {
         do {
-            temp_v0 = func_8031A36C(var_s1);
-            { u8 *__fence_temp_v0; do { __fence_temp_v0 = temp_v0; } while (0); temp_v1 = M2C_FIELD(__fence_temp_v0, s16 *, 0); }
-            if ((temp_v1 < 0) || (temp_v1 >= 0x21)) {
-                debugPrintf(D_8032BCDC, temp_v0, M2C_FIELD(temp_v0, s16 *, 0));
-            } else if ((func_8031A38C(temp_v0, D_80348BC0) != 0) && (D_80348BC0 == 0)) {
-                { u8 *__fence_temp_v0; do { __fence_temp_v0 = temp_v0; } while (0); temp_v0_2 = M2C_FIELD(__fence_temp_v0, s32 **, 0xB0); }
-                { u8 *__fence_temp_v0; do { __fence_temp_v0 = temp_v0; } while (0); M2C_FIELD(temp_v0_2, s32 (**)(void *), 0xC)(M2C_FIELD(temp_v0_2, s16 *, 8) + __fence_temp_v0); }
+            fx = getFxRecord(fxIndex);
+            { u8 *__fence_fx; do { __fence_fx = fx; } while (0); fxType = M2C_FIELD(__fence_fx, s16 *, 0); }
+            if ((fxType < 0) || (fxType >= 0x21)) {
+                debugPrintf(D_8032BCDC, fx, M2C_FIELD(fx, s16 *, 0));
+            } else if ((updateFxTimers(fx, gFxPaused) != 0) && (gFxPaused == 0)) {
+                { u8 *__fence_fx; do { __fence_fx = fx; } while (0); fxBehavior = M2C_FIELD(__fence_fx, s32 **, 0xB0); }
+                { u8 *__fence_fx; do { __fence_fx = fx; } while (0); M2C_FIELD(fxBehavior, s32 (**)(void *), 0xC)(M2C_FIELD(fxBehavior, s16 *, 8) + __fence_fx); }
             }
-            var_s1 += 1;
-        } while (var_s1 < func_8031A360());
+            fxIndex += 1;
+        } while (fxIndex < getFxCount());
     }
 }
 

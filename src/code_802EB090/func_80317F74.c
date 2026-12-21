@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, void *);
 M2C_UNK func_8028C240(s32, f32 *, f32 *, f32 *);
-M2C_UNK func_802CF808(f32 *, f32 *);
+M2C_UNK getVertAngleBetween(f32 *, f32 *);
 M2C_UNK math_mtx4Identity(f32 *);
 extern M2C_UNK D_8032B8A8;
 extern M2C_UNK D_8032B8BC;
@@ -37,6 +37,6 @@ void func_80317F74(void *arg0, s32 arg1) {
     sp30[12] = sp2C;
     sp30[13] = sp28;
     sp30[14] = sp24;
-    func_802CF808(sp70, sp30);
+    getVertAngleBetween(sp70, sp30);
 }
 

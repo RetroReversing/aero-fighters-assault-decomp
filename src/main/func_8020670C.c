@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022A2F0();                            /* extern */
+M2C_UNK mtxInvertRigid();                            /* extern */
 
 void func_8020670C(void) {
-    func_8022A2F0();
+    mtxInvertRigid();
 }

@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-u16 *func_8022FB4C(u32 arg0);
+u16 *sobjFromId(u32 arg0);
 void debugPrintf(void *a0, s32 a1);
 extern void *gChanState;
 extern char sUvSobjModelNotInDatasetFmt[];
@@ -11,7 +11,7 @@ void func_8022FE90(u32 arg0, s32 arg1)
     u16 *temp_v0;
     s32 *temp_v1;
 
-    temp_v0 = func_8022FB4C(arg0);
+    temp_v0 = sobjFromId(arg0);
     if (temp_v0 == NULL)
     {
         return;

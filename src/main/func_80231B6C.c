@@ -3,12 +3,12 @@
 s32 debugPrintf();
 extern char sStrNewline[];
 extern char sStrNewlineEnd[];
-void func_80231B6C(u8 *arg0, u32 arg1, u32 arg2)
+/* Debug-prints count bytes from data as hex, perRow per line with a running offset label. */ void func_80231B6C(u8 *data, u32 count, u32 perRow)
 {
-  u32 var_s0;
-  char *var_s1;
-  var_s0 = 0;
- do { if (arg1 != 0) { var_s1 = arg0; do { if ((var_s0 % arg2) == 0) { if (var_s0 != 0) { debugPrintf(sStrNewline); } debugPrintf("%d: ", var_s0 / arg2); } debugPrintf("%2x ", (u32) (*((u8 *) var_s1))); var_s0 += 1; var_s1 += 1; } while (var_s0 < arg1); } } while (0);
+  u32 i;
+  char *p;
+  i = 0;
+ do { if (count != 0) { p = data; do { if ((i % perRow) == 0) { if (i != 0) { debugPrintf(sStrNewline); } debugPrintf("%d: ", i / perRow); } debugPrintf("%2x ", (u32) (*((u8 *) p))); i += 1; p += 1; } while (i < count); } } while (0);
   debugPrintf(sStrNewlineEnd);
 }
 

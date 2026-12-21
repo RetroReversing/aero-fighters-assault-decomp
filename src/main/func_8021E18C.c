@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 gRecordPool24;
+extern s32 uvTSeqRecords;
 
 void func_8021E18C(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = arg0 * 0x18;
-    *(s8 *)(gRecordPool24 + temp_v0) = 0;
-    M2C_FIELD((gRecordPool24 + temp_v0), s8 *, 1) = 0;
+    *(s8 *)(uvTSeqRecords + temp_v0) = 0;
+    M2C_FIELD((uvTSeqRecords + temp_v0), s8 *, 1) = 0;
 }
 

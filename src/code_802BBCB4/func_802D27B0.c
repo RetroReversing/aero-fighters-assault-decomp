@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021B4B0(s32, M2C_UNK, s32, void *);   /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, s32, void *);   /* extern */
 
 void func_802D27B0(u8 *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x5C) = (f32) M2C_FIELD(arg1, f32 *, 0);
     M2C_FIELD(arg0, f32 *, 0x60) = (f32) M2C_FIELD(arg1, f32 *, 4);
     M2C_FIELD(arg0, f32 *, 0x64) = (f32) M2C_FIELD(arg1, f32 *, 8);
-    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0), 0, arg0 + 0x2C, arg0);
+    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0), 0, arg0 + 0x2C, arg0);
 }
 

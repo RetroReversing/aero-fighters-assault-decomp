@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80309D6C(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK drawPlayfieldOverlay(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 
 void func_8030E850(void *arg0) {
     f32 temp_fv0;
@@ -26,6 +26,6 @@ void func_8030E850(void *arg0) {
         M2C_FIELD(arg0, u8 *, 0x1BF4) = 0U;
     }
     if (M2C_FIELD(arg0, u8 *, 0x1BF4) != 0) {
-        func_80309D6C(0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(arg0, f32 *, 0x1BF0));
+        drawPlayfieldOverlay(0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(arg0, f32 *, 0x1BF0));
     }
 }

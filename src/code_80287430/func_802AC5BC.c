@@ -2,12 +2,12 @@
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_80205358();
-s32 func_80205528();
+s32 loadSfxBank();
+s32 loadMusicBank();
 s32 func_8023072C();
 s32 debugPrintf();
 s32 initGameplayState();
-s32 func_802AF76C();
+s32 setupStageViewport();
 s32 func_8030ACCC();
 s32 func_8030BEE8();
 extern char D_80326518[];
@@ -23,11 +23,11 @@ void func_802AC5BC(void *arg0) {
 
     func_8023072C(sp1C, D_80326518, D_80326548, D_80326554);
     debugPrintf(D_80326560, sp1C);
-    func_802AF76C(arg0);
+    setupStageViewport(arg0);
     sGameMode = 1;
     func_8030BEE8();
-    func_80205358(0);
-    func_80205528(0);
+    loadSfxBank(0);
+    loadMusicBank(0);
     debugPrintf(D_80326578);
     sGameMode = 0x1F;
     initGameplayState(arg0);

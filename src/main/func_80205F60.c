@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80205FA0();
-s32 func_80231C58();
+s32 uvSysPropsCheckCapacity();
 extern char gChanCount[];
 
 void func_80205F60(s32 arg0) {
-    if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount) == 0) {
+    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", gChanCount) == 0) {
         func_80205FA0(arg0);
     }
 }

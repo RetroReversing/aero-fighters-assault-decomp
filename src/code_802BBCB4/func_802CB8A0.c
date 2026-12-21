@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802CEE34(s32, s32, s32, M2C_UNK, s32, s32, s32, s32); /* extern */
+M2C_UNK emitQuadPoly(s32, s32, s32, M2C_UNK, s32, s32, s32, s32); /* extern */
 
 void func_802CB8A0(s32 arg0, s32 arg1, s32 arg2) {
-    func_802CEE34(0x19, arg2, arg1, 0xB3, 0, 0, 0, 0xFF);
-    func_802CEE34(arg1, arg2, 0x126, 0xB3, 0, 0, 0, 0xCC);
+    emitQuadPoly(0x19, arg2, arg1, 0xB3, 0, 0, 0, 0xFF);
+    emitQuadPoly(arg1, arg2, 0x126, 0xB3, 0, 0, 0, 0xCC);
 }

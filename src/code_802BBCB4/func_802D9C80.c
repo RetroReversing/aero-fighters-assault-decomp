@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80200B20(s32, s32, f32, void *);   /* extern */
-f32 func_803003A4(f32);                             /* extern */
+f32 fastSin(f32);                             /* extern */
 extern f32 D_803439D0;
 
 void func_802D9C80(void *arg0) {
@@ -24,7 +24,7 @@ void func_802D9C80(void *arg0) {
     f32 temp_fv1;
     f32 var_fv0;
 
-    temp_fv0 = func_803003A4((*(f32 *)((s8 *)arg0 + 4)));
+    temp_fv0 = fastSin((*(f32 *)((s8 *)arg0 + 4)));
     (*(f32 *)((s8 *)arg0 + 0xC)) = temp_fv0;
     func_80200B20((*(s32 *)((s8 *)arg0 + 0x28)), 0x42, temp_fv0 * temp_fv0, arg0);
     temp_fv0_2 = (*(f32 *)((s8 *)arg0 + 0xC));

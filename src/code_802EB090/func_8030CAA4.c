@@ -20,8 +20,11 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK D_80348B50;
 
-void func_8030CAA4(s32 arg0) {
-    switch (arg0) {
+/**
+ * Names and comment for setModeFlagBit.
+ */
+void func_8030CAA4(s32 gameMode) {
+    switch (gameMode) {
     case 1:
         M2C_FIELD(&D_80348B50, u16 *, 0x52) = (u16) (M2C_FIELD(&D_80348B50, u16 *, 0x52) | 1);
         M2C_FIELD(&D_80348B50, u16 *, 0) = (u16) (M2C_FIELD(&D_80348B50, u16 *, 0) | 1);

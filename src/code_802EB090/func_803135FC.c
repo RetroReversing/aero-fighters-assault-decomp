@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_8021BAE0(s32);
+s32 uvDobjFreeId(s32);
 void func_803135FC(void *arg0)
 {
   s32 temp_a0;
@@ -13,7 +13,7 @@ void func_803135FC(void *arg0)
     temp_a0 = *((s32 *) (((char *) (*((void **) (((char *) var_s0) + 0x550)))) + 0x1C));
     if ((temp_a0 ^ 0) != 0xFFFF)
     {
-      func_8021BAE0(temp_a0);
+      uvDobjFreeId(temp_a0);
       *((s32 *) (((char *) (*((void **) (((char *) var_s0) + 0x550)))) + 0x1C)) = 0xFFFF;
     }
     var_s1 += 4;

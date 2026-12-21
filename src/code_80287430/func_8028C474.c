@@ -23,7 +23,7 @@ s32 uvVtxEndPoly();
 s32 uvGfxStateSetFlags();
 s32 uvGfxStateClearFlags();
 s32 func_8023413C();
-s32 func_8028C9D0();
+s32 drawCenteredTextPair();
 extern char D_80323584[];
 extern char D_8032358C[];
 extern char D_80323590[];
@@ -38,7 +38,7 @@ extern char D_80323590[];
     
     
 
-    func_8028C9D0(briefing, D_80323584, M2C_FIELD(briefing, s32 *, 0x10));
+    drawCenteredTextPair(briefing, D_80323584, M2C_FIELD(briefing, s32 *, 0x10));
     uvGfxStateClearFlags(0x400000);
     uvVtxSavePos();
     geomVtxRecAppend(0x19, 0x15, 0, 0, 0, 0, 0x30, 0, 0xFF);

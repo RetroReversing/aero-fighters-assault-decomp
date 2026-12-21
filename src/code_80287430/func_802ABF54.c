@@ -24,15 +24,15 @@ void uvVtxSavePos(void); /* matched callee */
 void func_8022331C(void); /* matched callee */
 s32 textCenteredX(s32, s32, s32); /* matched callee */
 void drawLabelBox(s32, u8, u8, u8, u8); /* matched callee */
-void func_802CEB1C(s32, u8, u8, u8, u8); /* matched callee */
+void drawTitleBanner(s32, u8, u8, u8, u8); /* matched callee */
 void func_802CED5C(void); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void update_rgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_8021EC9C();                            /* extern */
+M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_8022149C(f32 *);                       /* extern */
-M2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */
+M2C_UNK uploadModelMtx(M2C_UNK *);                   /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
@@ -69,7 +69,7 @@ void func_802ABF54(PauseMenuState *pause, u8 mode) {
 
     uvGfxStatePush();
     math_mtx4Ortho(projMtx, 16.0f, 304.0f, 16.0f, 224.0f);
-    func_80221B2C(projMtx);
+    uploadModelMtx(projMtx);
     math_mtx4Identity(viewMtx);
     func_8022149C(viewMtx);
     uvGfxStateSetFlags(0x04C20000);
@@ -136,9 +136,9 @@ void func_802ABF54(PauseMenuState *pause, u8 mode) {
         textX = textCenteredX((s32) &D_803264BC, 0, 0x140);
         rowY -= 0xD;
         drawTextAt(textX, rowY, &D_803264CC);
-        func_802CEB1C((s32) &D_803264DC, 0U, 0xFFU, 0U, 0xFFU);
+        drawTitleBanner((s32) &D_803264DC, 0U, 0xFFU, 0U, 0xFFU);
     }
-    func_8021EC9C();
+    flushSpriteDrawRequests();
     uvGfxStatePop();
 }
 

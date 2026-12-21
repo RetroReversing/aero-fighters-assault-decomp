@@ -21,36 +21,37 @@ struct List {
 
 f32 func_8022ADA8(f32, f32);
 
-s32 func_802DA46C(void *arg0, f32 arg1, f32 arg2) {
+/* Returns 1 if the item at obj overlaps any other item in its list (distance under the sum of half-radii), 0 otherwise. */
+s32 func_802DA46C(void *obj, f32 x, f32 y) {
     f32 sp54[3];
-    f32 r2;
-    f32 r1;
+    f32 selfHalfRadius;
+    f32 otherHalfRadius;
     s32 i;
-    Item *self = arg0;
-    List *t;
+    Item *self = obj;
+    List *list;
     Item *item;
 
-    t = self->list;
-    if (t == NULL) {
+    list = self->list;
+    if (list == NULL) {
         return 0;
     }
     i = 0;
-    r1 = self->radius * 0.5f;
-    arg0 = t;
-    if ((s32)t->count > 0) {
+    selfHalfRadius = self->radius * 0.5f;
+    obj = list;
+    if ((s32)list->count > 0) {
         do {
-            item = &((List *)arg0)->items[i];
+            item = &((List *)obj)->items[i];
             if (self != item) {
                 sp54[1] = item->x;
                 sp54[0] = item->y;
-                r2 = item->radius * 0.5f;
-                if (func_8022ADA8(sp54[1] - arg1, sp54[0] - arg2) < (r1 + r2)) {
+                otherHalfRadius = item->radius * 0.5f;
+                if (func_8022ADA8(sp54[1] - x, sp54[0] - y) < (selfHalfRadius + otherHalfRadius)) {
                     return 1;
                 }
             }
-            arg0 = self->list;
+            obj = self->list;
             i = (i + 1) & 0xFF;
-        } while (i < (s32)((List *)arg0)->count);
+        } while (i < (s32)((List *)obj)->count);
     }
     return 0;
 }

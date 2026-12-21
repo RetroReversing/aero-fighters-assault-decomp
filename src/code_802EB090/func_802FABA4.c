@@ -3,12 +3,12 @@
 void setTextFontIndex(s32);
 void update_rgba(u8, u8, u8, u8);
 void drawTextAt(s32, s32, s32 *);
-void func_8021EC9C(void);
+void flushSpriteDrawRequests(void);
 void geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void uvVtxSavePos(void);
 void uvVtxEndPoly(void);
 void func_8022149C(s32 *);
-void func_80221B2C(s32 *);
+void uploadModelMtx(s32 *);
 void uvGfxStatePush(void);
 void uvGfxStatePop(void);
 void uvGfxStateSetFlags(s32);
@@ -30,7 +30,7 @@ extern s32 D_8032901C;
 
     uvGfxStatePush();
     math_mtx4Ortho(projMtx, 16.0f, 304.0f, 16.0f, 224.0f);
-    func_80221B2C(projMtx);
+    uploadModelMtx(projMtx);
     math_mtx4Identity(viewMtx);
     func_8022149C(viewMtx);
     uvGfxStateSetFlags(0xC20000);
@@ -88,6 +88,6 @@ extern s32 D_8032901C;
     drawTextAt(0x1E, 0x19, &D_80329018);
     update_rgba(0, 0xFF, 0, 0xFF);
     drawTextAt(0xBE, 0x19, &D_8032901C);
-    func_8021EC9C();
+    flushSpriteDrawRequests();
 }
 

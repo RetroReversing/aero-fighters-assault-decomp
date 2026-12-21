@@ -1,27 +1,27 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-void *func_80207040();
-s32 func_802070D4();
+void *getClockRecord();
+s32 sampleTimerCount();
 extern f64 sTimerSecondsPerWrap;
 extern f64 sTimerTicksPerSecond;
 extern u32 gTimerLastSampleLo;
 extern u32 gTimerWrapCount;
 
-f64 func_80207130(void)
+/* Returns seconds elapsed since a clock record was started, from the wrap count and the last CPU count sample; 0.0 if the clock slot is invalid. */ f64 func_80207130(void)
 {
-    void *temp_v0;
-    f64 var_fv1;
-    f64 temp;
+    void *record;
+    f64 wrapSeconds;
+    f64 sampleSeconds;
 
-    temp_v0 = func_80207040();
-    if (temp_v0 == NULL)
+    record = getClockRecord();
+    if (record == NULL)
     {
         return 0.0;
     }
-    func_802070D4();
-    var_fv1 = ((f64)(u32)(gTimerWrapCount - *((u32 *)temp_v0)));
-    var_fv1 *= sTimerSecondsPerWrap;
-    temp = (((f64)gTimerLastSampleLo) - ((f64)*((u32 *)((s8 *)temp_v0 + 4)))) / sTimerTicksPerSecond;
-    return var_fv1 + temp;
+    sampleTimerCount();
+    wrapSeconds = ((f64)(u32)(gTimerWrapCount - *((u32 *)record)));
+    wrapSeconds *= sTimerSecondsPerWrap;
+    sampleSeconds = (((f64)gTimerLastSampleLo) - ((f64)*((u32 *)((s8 *)record + 4)))) / sTimerTicksPerSecond;
+    return wrapSeconds + sampleSeconds;
 }
 

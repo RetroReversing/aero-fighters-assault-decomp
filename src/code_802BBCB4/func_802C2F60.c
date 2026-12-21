@@ -14,21 +14,21 @@ void * func_802AA2EC(s32, s32, s32, u8, s32, s32);
 void * func_802AB064(s32, s32, s32);
 void setColorSlots4(s32, s16, f32, f32, f32, f32);
 void math_mtx4Identity(float *);
-s32 func_802C2F60(void *arg0, f32 arg1, M2C_UNK arg2) {
-    void *sp74;
+/* Spawns a white, cyan and blue effect 10 units above the actor, stores value at actor+0xF4 and decrements the counter at +0x18C; returns 1. */ s32 func_802C2F60(void *actor, f32 value, M2C_UNK unused) {
+    void *effect;
     s32 pad;
-    f32 sp30[16];
-    void *temp_v0;
+    f32 mtx[16];
+    void *spawned;
 
-    math_mtx4Identity(&sp30);
-    mtxTranslateBy(&sp30, 0.0f, 10.0f, 0.0f);
-    temp_v0 = func_802AB064(M2C_FIELD(arg0, s32 *, 0), (s32) arg0, (s32) &sp30);
-    sp74 = temp_v0;
-    setColorSlots4((s32) temp_v0, 0, 1.0f, 1.0f, 1.0f, 0.75f);
-    setColorSlots4((s32) sp74, 1, 0.0f, 1.0f, 1.0f, 0.75f);
-    setColorSlots4((s32) sp74, 2, 0.0f, 0.5f, 1.0f, 0.75f);
-    func_802AA2EC(M2C_FIELD(arg0, s32 *, 0), (s32) arg0, 0x43FA0000, M2C_FIELD(arg0, u8 *, 0x90), M2C_FIELD(arg0, s32 *, 0x8C), 0xB);
-    M2C_FIELD(arg0, f32 *, 0xF4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x18C) = (s32) (M2C_FIELD(arg0, s32 *, 0x18C) - 1);
+    math_mtx4Identity(&mtx);
+    mtxTranslateBy(&mtx, 0.0f, 10.0f, 0.0f);
+    spawned = func_802AB064(M2C_FIELD(actor, s32 *, 0), (s32) actor, (s32) &mtx);
+    effect = spawned;
+    setColorSlots4((s32) spawned, 0, 1.0f, 1.0f, 1.0f, 0.75f);
+    setColorSlots4((s32) effect, 1, 0.0f, 1.0f, 1.0f, 0.75f);
+    setColorSlots4((s32) effect, 2, 0.0f, 0.5f, 1.0f, 0.75f);
+    func_802AA2EC(M2C_FIELD(actor, s32 *, 0), (s32) actor, 0x43FA0000, M2C_FIELD(actor, u8 *, 0x90), M2C_FIELD(actor, s32 *, 0x8C), 0xB);
+    M2C_FIELD(actor, f32 *, 0xF4) = value;
+    M2C_FIELD(actor, s32 *, 0x18C) = (s32) (M2C_FIELD(actor, s32 *, 0x18C) - 1);
     return 1;
 }

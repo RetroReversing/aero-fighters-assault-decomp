@@ -11,7 +11,7 @@ extern s32 gLightGfxCount;
 extern s32 gSceneLightCount;
 extern u16 gPoolConfig;
 
-void func_80228080(void) {
+/* Allocates the scene light buffers, sized from the pool config (record pool, two gfx buffers, two colour buffers), clears the record pool's headers, and zeroes the light counts. */ void func_80228080(void) {
     s32 i;
     s32 off;
 

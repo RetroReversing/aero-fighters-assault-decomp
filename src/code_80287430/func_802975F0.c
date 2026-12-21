@@ -4,51 +4,51 @@ void math_mtx4Identity(void *);
 void copy_matrix(void *, void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, void *, void *, void *);
 void mtxRotateAxis(void *, void *, s32);
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern f32 D_8033FDC0;
 extern f32 D_8033FDC4;
 
-void func_802975F0(u8 *arg0, u8 *arg1) {
-  f32 sp4C;
-  f32 sp48;
-  f32 sp44;
-  f32 temp_fv0;
-  s32 var_v0;
-  *(s32 *)arg0 = D_8032AA74;
-  math_mtx4Identity(arg0 + 0x44);
-  copy_matrix(arg0 + 0x44, arg1);
-  mtxGetPosAndAngles(arg0 + 0x44, &sp4C, &sp48, &sp44, arg0 + 0x98, arg0 + 0x9C, arg0 + 0xA0);
-  *(f32 *)(arg0 + 0xA4) = *(f32 *)(arg1 + 0x38) - 1.0f;
-  temp_fv0 = *(f32 *)(arg0 + 0xA4);
-  var_v0 = (temp_fv0 < 0.0f) ? 0 : 1;
-  *(s8 *)(arg0 + 0xA8) = var_v0;
-  if (temp_fv0 < 0.0f)
+/* Attaches an object to a parent matrix: copies the transform, takes the position and angles from it, clamps the height above the parent, and sets the position with a per-type offset. */ void func_802975F0(u8 *obj, u8 *parentMtx) {
+  f32 posX;
+  f32 posY;
+  f32 posZ;
+  f32 offset;
+  s32 aboveGround;
+  *(s32 *)obj = gSlotBase;
+  math_mtx4Identity(obj + 0x44);
+  copy_matrix(obj + 0x44, parentMtx);
+  mtxGetPosAndAngles(obj + 0x44, &posX, &posY, &posZ, obj + 0x98, obj + 0x9C, obj + 0xA0);
+  *(f32 *)(obj + 0xA4) = *(f32 *)(parentMtx + 0x38) - 1.0f;
+  offset = *(f32 *)(obj + 0xA4);
+  aboveGround = (offset < 0.0f) ? 0 : 1;
+  *(s8 *)(obj + 0xA8) = aboveGround;
+  if (offset < 0.0f)
   {
-    *(f32 *)(arg0 + 0xA4) = 0.0f;
+    *(f32 *)(obj + 0xA4) = 0.0f;
   }
   else
   {
-    if (D_8033FDC0 < temp_fv0)
+    if (D_8033FDC0 < offset)
     {
-      *(f32 *)(arg0 + 0xA4) = D_8033FDC0;
+      *(f32 *)(obj + 0xA4) = D_8033FDC0;
     }
   }
-  math_mtx4Identity(arg0 + 4);
-  mtxRotateAxis(arg0 + 4, *(void **)(arg0 + 0x98), 0x7A);
-  switch (*(s16 *)(arg0 + 0x84))
+  math_mtx4Identity(obj + 4);
+  mtxRotateAxis(obj + 4, *(void **)(obj + 0x98), 0x7A);
+  switch (*(s16 *)(obj + 0x84))
   {
     default:
-    temp_fv0 = -2.0f;
+    offset = -2.0f;
     break;
     case 1:
-    temp_fv0 = -1.0f;
+    offset = -1.0f;
     break;
     case 0xa:
-    temp_fv0 = D_8033FDC4;
+    offset = D_8033FDC4;
     break;
   }
-  *(f32 *)(arg0 + 0x34) = sp4C;
-  *(f32 *)(arg0 + 0x38) = sp48;
-  *(f32 *)(arg0 + 0x3C) = sp44 + temp_fv0;
+  *(f32 *)(obj + 0x34) = posX;
+  *(f32 *)(obj + 0x38) = posY;
+  *(f32 *)(obj + 0x3C) = posZ + offset;
 }
 

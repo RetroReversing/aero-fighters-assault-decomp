@@ -21,13 +21,13 @@ extern f32 m2c_fbits;
 s32 func_802AB800(s32, s32);                        /* extern */
 M2C_UNK func_802E837C(s32);                         /* extern */
 s32 func_80318764(s32);                             /* extern */
-s32 func_80318784(s32);                             /* extern */
+s32 getVehicleState(s32);                             /* extern */
 
 void func_802B0954(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
 
     if ((arg2 == 4) && (func_80318764(arg1) != 0) && (func_802AB800(arg0, arg1) == 0)) {
-        temp_v0 = func_80318784(func_80318764(arg1));
+        temp_v0 = getVehicleState(func_80318764(arg1));
         switch (temp_v0) {
         case 1:
         case 2:

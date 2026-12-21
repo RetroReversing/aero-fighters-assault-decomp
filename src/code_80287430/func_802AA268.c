@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80287824(s32, s32, s32, s32, f32);     /* extern */
+M2C_UNK initEffectObj(s32, s32, s32, s32, f32);     /* extern */
 M2C_UNK func_80287C54(s32, M2C_UNK);                /* extern */
 s32 func_802A1A30(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326064;
@@ -30,7 +30,7 @@ s32 func_802AA268(u8 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     do { temp_v0 = func_802A1A30(arg0 + 0x6678, arg0 + 0x6768, 0x3C, arg0 + 0x6769, &D_80326064); } while (0);
     sp24 = temp_v0;
     if (temp_v0 != 0) {
-        func_80287824(temp_v0, arg1, M2C_FIELD(arg0, s32 *, 0x32A8), arg2, arg3);
+        initEffectObj(temp_v0, arg1, M2C_FIELD(arg0, s32 *, 0x32A8), arg2, arg3);
         func_80287C54(sp24, 1);
     }
     return sp24;

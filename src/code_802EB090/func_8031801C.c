@@ -3,36 +3,36 @@
 void debugPrintf(void *, void *, void *);
 s32 func_802AECD8(s32);
 s32 func_802AEE00(s32);
-void func_802CF808(void *, void *);
+void getVertAngleBetween(void *, void *);
 void *func_80318350(s32);
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern u8 D_8032B8D4[];
 extern u8 D_8032B8E8[];
 
-void func_8031801C(u8 *arg0, s32 arg1) {
-    u8 sp68[0x40];
-    u8 sp28[0x40];
-    u8 *var_v1;
-    u8 *temp_v0;
-    u8 *temp_v1;
-    u8 *temp_v0_2;
+/* Computes the elevation from an owner to a target vehicle, forcing the height to 450 or 50 for the two vehicles in gVehicleManager. */ void func_8031801C(u8 *owner, s32 target) {
+    u8 ownerMtx[0x40];
+    u8 targetMtx[0x40];
+    u8 *vehicle;
+    u8 *ownerComp;
+    u8 *targetComp;
+    u8 *targetVehicle;
 
-    var_v1 = *(u8 **)(arg0 + 0xC);
-    if (var_v1 == NULL) {
-        debugPrintf(D_8032B8D4, D_8032B8E8, arg0);
+    vehicle = *(u8 **)(owner + 0xC);
+    if (vehicle == NULL) {
+        debugPrintf(D_8032B8D4, D_8032B8E8, owner);
         *(s32 *)0 = 0x29A;
-        var_v1 = *(u8 **)(arg0 + 0xC);
+        vehicle = *(u8 **)(owner + 0xC);
     }
-    temp_v0 = *(u8 **)(var_v1 + 0xD8);
-    ((void (*)(void *, void *, void *))(*(s32 *)(temp_v0 + 0x14)))(*(s16 *)(temp_v0 + 0x10) + var_v1, sp68, arg0);
-    temp_v0_2 = func_80318350(arg1);
-    temp_v1 = *(u8 **)(temp_v0_2 + 0xD8);
-    ((void (*)(void *, void *))(*(s32 *)(temp_v1 + 0x14)))(*(s16 *)(temp_v1 + 0x10) + temp_v0_2, sp28);
-    if (func_802AECD8(D_8032B734) == arg1) {
-        *(f32 *)(sp28 + 0x38) = 450.0f;
+    ownerComp = *(u8 **)(vehicle + 0xD8);
+    ((void (*)(void *, void *, void *))(*(s32 *)(ownerComp + 0x14)))(*(s16 *)(ownerComp + 0x10) + vehicle, ownerMtx, owner);
+    targetVehicle = func_80318350(target);
+    targetComp = *(u8 **)(targetVehicle + 0xD8);
+    ((void (*)(void *, void *))(*(s32 *)(targetComp + 0x14)))(*(s16 *)(targetComp + 0x10) + targetVehicle, targetMtx);
+    if (func_802AECD8(gVehicleManager) == target) {
+        *(f32 *)(targetMtx + 0x38) = 450.0f;
     }
-    if (func_802AEE00(D_8032B734) == arg1) {
-        *(f32 *)(sp28 + 0x38) = 50.0f;
+    if (func_802AEE00(gVehicleManager) == target) {
+        *(f32 *)(targetMtx + 0x38) = 50.0f;
     }
-    func_802CF808(sp68, sp28);
+    getVertAngleBetween(ownerMtx, targetMtx);
 }

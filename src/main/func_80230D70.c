@@ -11,18 +11,18 @@ s32 func_8021F1B0();
 s32 func_8021FFB4();
 s32 func_80223C60();
 s32 func_80224010();
-s32 func_80228080();
-s32 func_8022AF68();
+s32 initLightPools();
+s32 initMemBlockRanges();
 s32 func_8022BD80();
-s32 func_8022D680();
+s32 initEntryPools();
 s32 debugPrintf();
-s32 func_80233224();
-s32 func_80233D90();
+s32 initAudioPools();
+s32 initSpritePool();
 s32 osEepromProbe();
 s32 osViSetSpecialFeatures();
 extern char D_119530[];
 extern char D_66C970[];
-extern char gMsgQueueDrainCount[];
+extern char gAudioMsgPending[];
 extern char data_8024E5A0[];
 extern char data2_8024E5A0[];
 extern char data_80287430[];
@@ -51,7 +51,7 @@ extern char D_803233C0[];
 extern char D_80349530[];
 extern char func_802000A0[];
 extern char func_80287430[];
-s32 func_80230D70(s32 arg0)
+/* Boot-time system setup: prints the boot banner and memory sizes, initialises the subsystems and entity pools, probes the EEPROM, sets gSysInitDone, and returns its argument unchanged. */ s32 func_80230D70(s32 status)
 {
   debugPrintf(sBootBannerBlankLines);
   debugPrintf(sBootBannerSeparator);
@@ -60,12 +60,12 @@ s32 func_80230D70(s32 arg0)
   debugPrintf(sBootBannerRights);
   debugPrintf(sBootBannerKernelVersionFmt, 0x14);
   debugPrintf(sBootBannerSeparatorBottom);
-  debugPrintf(sBootMemKernelSizeFmt, func_80287430 - func_802000A0, data_8024E5A0 - data_802000A0, data_80256D70 - gMsgQueueDrainCount, data_80287430 - gObjXformTable);
+  debugPrintf(sBootMemKernelSizeFmt, func_80287430 - func_802000A0, data_8024E5A0 - data_802000A0, data_80256D70 - gAudioMsgPending, data_80287430 - gObjXformTable);
   debugPrintf(sBootMemAppSizeFmt, D_80349530 - func_80287430, D_803233C0 - data_80287430);
   debugPrintf(sBootMemFilesysFmt, D_66C970 - D_119530, D_119530, D_66C970);
   osViSetSpecialFeatures(0x40);
   gControllerConnectedMask = 0;
-  func_8022AF68();
+  initMemBlockRanges();
   func_8021FFB4();
   func_80224010();
   func_802070A8();
@@ -76,10 +76,10 @@ s32 func_80230D70(s32 arg0)
   func_80223C60();
   func_8021DD10();
   func_8021F1B0();
-  func_80233224();
-  func_80233D90();
-  func_8022D680();
-  func_80228080();
+  initAudioPools();
+  initSpritePool();
+  initEntryPools();
+  initLightPools();
   func_8020455C();
   func_8022BD80();
   gEepromPresent = osEepromProbe(gSiMesgQueue);
@@ -88,6 +88,6 @@ s32 func_80230D70(s32 arg0)
     debugPrintf(sEepromMissingWarning);
   }
   gSysInitDone = 1;
-  return arg0;
+  return status;
 }
 

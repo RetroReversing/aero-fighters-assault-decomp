@@ -31,18 +31,18 @@ typedef struct {
 
 s32 uvDobjAllocId(void);
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_8022A210(void *, f32, f32, f32);
+void scaleMatrix(void *, f32, f32, f32);
 void math_mtx4Identity(float *);
 s32 uvDobjSetModel(s32, s32);
-s32 func_8021B4B0(s32, s32, f32 *);
+s32 getEntityPartMatrix(s32, s32, f32 *);
 s32 uvDobjSetFlags(s32, s32);
-s32 func_80224CA8(s32);
+s32 loadLevelDs(s32);
 s32 uvSprtGetId(void);
 s32 func_802344F4(s32, s32, s32, s32, s32, s32, s32);
-s32 func_802CFE58(s16, s32, s32, s32, s32);
+s32 setSelectorParams(s16, s32, s32, s32, s32);
 s32 mtxRotateAxis(f32 *, s32, s32);
 s32 func_802FBC84(void);
-s32 func_80309B08(s32, s32, s32);
+s32 fillTileMap(s32, s32, s32);
 
 /* Resets a fighter-select screen object and builds its two 3D panel models with their transforms and the counter objects. */ s32 func_802FBF74(Struct802FBF74 *screen, s32 screenId) {
     f32 *panelMtx;
@@ -61,9 +61,9 @@ s32 func_80309B08(s32, s32, s32);
     screen->unk160 = 1;
     screen->unk162 = 1;
     func_802FBC84();
-    func_80224CA8(4);
-    func_80224CA8(0x18);
-    func_80224CA8(9);
+    loadLevelDs(4);
+    loadLevelDs(0x18);
+    loadLevelDs(9);
     screen->unkC = uvSprtGetId();
     func_802344F4(screen->unkC, 9, 7, 2, 0xE6, 0xD4, 0);
     screen->unk10 = uvSprtGetId();
@@ -81,8 +81,8 @@ s32 func_80309B08(s32, s32, s32);
     mtxRotateAxis(panelMtx, 0x4021F775, 0x7A);
     mtxRotateAxis(panelMtx, 0xBEDF66F9, 0x78);
     mtxRotateAxis(panelMtx, 0xBF060A95, 0x79);
-    func_8022A210(panelMtx, 0.5f, 0.5f, 0.5f);
-    func_8021B4B0(screen->unk1C, 0, panelMtx);
+    scaleMatrix(panelMtx, 0.5f, 0.5f, 0.5f);
+    getEntityPartMatrix(screen->unk1C, 0, panelMtx);
     screen->unk20 = uvDobjAllocId();
     uvDobjSetModel(screen->unk20, screen->unk100[screen->unkA5]);
     uvDobjSetFlags(screen->unk20, 2);
@@ -92,11 +92,11 @@ s32 func_80309B08(s32, s32, s32);
     mtxRotateAxis(panelMtx, 0x4021F775, 0x7A);
     mtxRotateAxis(panelMtx, 0xBE32B8C7, 0x78);
     mtxRotateAxis(panelMtx, 0xBEDF66F9, 0x79);
-    func_8022A210(panelMtx, 0.5f, 0.5f, 0.5f);
-    func_8021B4B0(screen->unk20, 0, panelMtx);
-    func_802CFE58(screen->unkB6, 0, 1, 0, 1);
-    func_802CFE58(screen->unkB6, 0, 1, 1, 1);
-    func_80309B08(0, 0, 0);
+    scaleMatrix(panelMtx, 0.5f, 0.5f, 0.5f);
+    getEntityPartMatrix(screen->unk20, 0, panelMtx);
+    setSelectorParams(screen->unkB6, 0, 1, 0, 1);
+    setSelectorParams(screen->unkB6, 0, 1, 1, 1);
+    fillTileMap(0, 0, 0);
     return 1;
 }
 

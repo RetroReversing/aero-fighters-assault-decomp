@@ -26,38 +26,38 @@ s32 func_80247060();                                /* extern */
 M2C_UNK osWritebackDCache(void *, M2C_UNK);         /* extern */
 extern M2C_UNK D_A0000000;
 
-void func_8023D92C(void *arg0) {
-    void *temp_v0;
+/* Starts an RSP task: copies the task header into the RSP, waits for the RSP and DMA engine to go idle between transfers, then DMAs the task data. */ void func_8023D92C(void *state) {
+    void *task;
 
-    temp_v0 = _VirtualToPhysicalTask();
-    if (M2C_FIELD(temp_v0, s32 *, 4) & 1) {
-        M2C_FIELD(temp_v0, s32 *, 0x18) = (s32) M2C_FIELD(temp_v0, s32 *, 0x38);
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = (s32) M2C_FIELD(temp_v0, s32 *, 0x3C);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & ~1);
-        if (M2C_FIELD(temp_v0, s32 *, 4) & 4) {
-            M2C_FIELD(temp_v0, s32 *, 0x10) = (s32) *(s32 *)((M2C_FIELD(arg0, s32 *, 0x38) + 0xBFC) | 0xA0000000);
+    task = _VirtualToPhysicalTask();
+    if (M2C_FIELD(task, s32 *, 4) & 1) {
+        M2C_FIELD(task, s32 *, 0x18) = (s32) M2C_FIELD(task, s32 *, 0x38);
+        M2C_FIELD(task, s32 *, 0x1C) = (s32) M2C_FIELD(task, s32 *, 0x3C);
+        M2C_FIELD(state, s32 *, 4) = (s32) (M2C_FIELD(state, s32 *, 4) & ~1);
+        if (M2C_FIELD(task, s32 *, 4) & 4) {
+            M2C_FIELD(task, s32 *, 0x10) = (s32) *(s32 *)((M2C_FIELD(state, s32 *, 0x38) + 0xBFC) | 0xA0000000);
         }
     }
-    osWritebackDCache(temp_v0, 0x40);
+    osWritebackDCache(task, 0x40);
     func_80246F80(0x2B00);
     if (func_80246F90(0x04001000) == -1) {
         do {
 
         } while (func_80246F90(0x04001000) == -1);
     }
-    if (__osSpRawStartDma(1, 0x04000FC0, temp_v0, 0x40) == -1) {
+    if (__osSpRawStartDma(1, 0x04000FC0, task, 0x40) == -1) {
         do {
 
-        } while (__osSpRawStartDma(1, 0x04000FC0, temp_v0, 0x40) == -1);
+        } while (__osSpRawStartDma(1, 0x04000FC0, task, 0x40) == -1);
     }
     if (func_80247060() != 0) {
         do {
 
         } while (func_80247060() != 0);
     }
-    if (__osSpRawStartDma(1, 0x04001000, M2C_FIELD(temp_v0, M2C_UNK **, 8), M2C_FIELD(temp_v0, s32 *, 0xC)) == -1) {
+    if (__osSpRawStartDma(1, 0x04001000, M2C_FIELD(task, M2C_UNK **, 8), M2C_FIELD(task, s32 *, 0xC)) == -1) {
         do {
 
-        } while (__osSpRawStartDma(1, 0x04001000, M2C_FIELD(temp_v0, M2C_UNK **, 8), M2C_FIELD(temp_v0, s32 *, 0xC)) == -1);
+        } while (__osSpRawStartDma(1, 0x04001000, M2C_FIELD(task, M2C_UNK **, 8), M2C_FIELD(task, s32 *, 0xC)) == -1);
     }
 }

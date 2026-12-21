@@ -1,8 +1,8 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 void debugPrintf(char *, ...);
-void func_80234C78(void *, void *, void *);
-s32 func_80234D30(void *, void *);
+void vec3Cross(void *, void *, void *);
+s32 vec3Normalize(void *, void *);
 extern char sUvSurfGetNormBadNormalMsg[];
 extern char sUvSurfGetNormVtxIdsMsg[];
 extern char sUvSurfGetNormVtxDumpMsg[];
@@ -14,30 +14,30 @@ typedef struct {
     u8 pad[10];
 } VtxRec;
 
-s32 func_80212C84(VtxRec *vtx, s32 i0, s32 i1, s32 i2, void *out) {
-    f32 v1[3];
-    f32 v2[3];
+/* Computes the unit normal of the triangle (idx0, idx1, idx2) into normal from its edge cross product; returns 0 and logs the vertices when the surface is degenerate. */ s32 func_80212C84(VtxRec *verts, s32 idx0, s32 idx1, s32 idx2, void *normal) {
+    f32 edge1[3];
+    f32 edge2[3];
     f32 x0, y0, z0;
 
-    x0 = vtx[i0].ob[0];
-    y0 = vtx[i0].ob[1];
-    z0 = vtx[i0].ob[2];
+    x0 = verts[idx0].ob[0];
+    y0 = verts[idx0].ob[1];
+    z0 = verts[idx0].ob[2];
 
-    v1[0] = vtx[i1].ob[0] - x0;
-    v1[1] = vtx[i1].ob[1] - y0;
-    v1[2] = vtx[i1].ob[2] - z0;
+    edge1[0] = verts[idx1].ob[0] - x0;
+    edge1[1] = verts[idx1].ob[1] - y0;
+    edge1[2] = verts[idx1].ob[2] - z0;
 
-    v2[0] = vtx[i2].ob[0] - x0;
-    v2[1] = vtx[i2].ob[1] - y0;
-    v2[2] = vtx[i2].ob[2] - z0;
+    edge2[0] = verts[idx2].ob[0] - x0;
+    edge2[1] = verts[idx2].ob[1] - y0;
+    edge2[2] = verts[idx2].ob[2] - z0;
 
-    func_80234C78(out, v1, v2);
-    if (func_80234D30(out, out) == 0) {
+    vec3Cross(normal, edge1, edge2);
+    if (vec3Normalize(normal, normal) == 0) {
         debugPrintf(sUvSurfGetNormBadNormalMsg);
-        debugPrintf(sUvSurfGetNormVtxIdsMsg, i0, i1, i2);
-        debugPrintf(sUvSurfGetNormVtxDumpMsg, vtx[i0].ob[0], vtx[i0].ob[1], vtx[i0].ob[2]);
-        debugPrintf(sUvSurfGetNormVtxDump1Msg, vtx[i1].ob[0], vtx[i1].ob[1], vtx[i1].ob[2]);
-        debugPrintf(sUvSurfGetNormVtxDump2Msg, vtx[i2].ob[0], vtx[i2].ob[1], vtx[i2].ob[2]);
+        debugPrintf(sUvSurfGetNormVtxIdsMsg, idx0, idx1, idx2);
+        debugPrintf(sUvSurfGetNormVtxDumpMsg, verts[idx0].ob[0], verts[idx0].ob[1], verts[idx0].ob[2]);
+        debugPrintf(sUvSurfGetNormVtxDump1Msg, verts[idx1].ob[0], verts[idx1].ob[1], verts[idx1].ob[2]);
+        debugPrintf(sUvSurfGetNormVtxDump2Msg, verts[idx2].ob[0], verts[idx2].ob[1], verts[idx2].ob[2]);
         return 0;
     }
     return 1;

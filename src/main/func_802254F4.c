@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80225424(s32, s32 *, M2C_UNK);         /* extern */
-s32 func_8022B948(M2C_UNK, M2C_UNK);                /* extern */
+M2C_UNK readStreamBytes(s32, s32 *, M2C_UNK);         /* extern */
+s32 uvMemAlloc(M2C_UNK, M2C_UNK);                /* extern */
 
 s32 func_802254F4(s32 arg0) {
     s32 temp_v0;
     s32 sp1C;
 
 
-    temp_v0 = func_8022B948(4, 4);
+    temp_v0 = uvMemAlloc(4, 4);
     sp1C = temp_v0;
-    func_80225424(temp_v0, &arg0, 4);
+    readStreamBytes(temp_v0, &arg0, 4);
     return temp_v0;
 }
 

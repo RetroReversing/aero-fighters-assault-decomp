@@ -4,10 +4,10 @@ void func_80205AA0(s32, s32);
 void func_8029DEDC(void *);
 void teardownStageState(void *);
 void debugPrintf(void *);
-s32 func_8029E39C(void *, s32, s32, void *);
+s32 updateStageEndPrompt(void *, s32, s32, void *);
 void func_802A6920(void *);
-void func_802AF76C(void *);
-void func_802CD3F8(void *, void *, void *, void *);
+void setupStageViewport(void *);
+void initMenuState(void *, void *, void *, void *);
 void func_802F6BA4(void *, s32);
 void func_8030BFA0(s32);
 extern u8 D_80325D70;
@@ -15,37 +15,37 @@ extern u8 D_80325D88;
 extern u8 sGameMode;
 extern u8 D_80348B50;
 
-void func_802A6700(u8 *arg0) {
-    u8 v;
+/* Per-frame stage-end handling: when the stage is not already ending and is active, sets the end-of-stage state from the game mode and the sub-state at +0x3624, then runs the end-state step. A won stage logs its result, a credit state goes to the credit screen, and otherwise it moves on to the next stage or finishes the stage. */ void func_802A6700(u8 *arg0) {
+    u8 mode;
     if (*(s32 *)(arg0 + 0x32A4) != 4 && *(s32 *)(arg0 + 0x32A4) != 8 && *(u8 *)(arg0 + 0x3343) == 0 && *(u8 *)(arg0 + 0x35E0) != 0) {
-        u8 sp2E;
+        u8 remaining;
         *(s32 *)(arg0 + 0x4C00) = 0;
-        v = sGameMode;
-        sp2E = *(u8 *)(&D_80348B50 + 0x48);
-        if (v == 0xC) {
+        mode = sGameMode;
+        remaining = *(u8 *)(&D_80348B50 + 0x48);
+        if (mode == 0xC) {
             *(s32 *)(arg0 + 0x65B4) = 5;
             func_80205AA0(1, 0);
-            func_802AF76C(arg0);
+            setupStageViewport(arg0);
         }
         
-        if (v != 0xC && (s32)sp2E <= 0) {
-            u8 temp;
-            temp = *(u8 *)(arg0 + 0x3624);
-            if (temp == 1) {
-                if (v == 0xE || v == 0xD) {
+        if (mode != 0xC && (s32)remaining <= 0) {
+            u8 subState;
+            subState = *(u8 *)(arg0 + 0x3624);
+            if (subState == 1) {
+                if (mode == 0xE || mode == 0xD) {
                     *(u8 *)(arg0 + 0x3628) = 8;
                 }
             } else {
-                if (v != 0xE || v != 0xD) {
+                if (mode != 0xE || mode != 0xD) {
                     *(s16 *)(&D_80348B50 + 0x52) = 0;
                 }
                 *(u8 *)(arg0 + 0x3628) = 8;
                 *(u8 *)(arg0 + 0x3624) = 5;
             }
         }
-        if (func_8029E39C((arg0 + 0x3570), *(s32 *)(arg0 + 0x32A8), *(s32 *)(arg0 + 0x32B0), &D_80348B50) == 0) {
-            s32 t = *(u8 *)(arg0 + 0x3624);
-            switch (t) {
+        if (updateStageEndPrompt((arg0 + 0x3570), *(s32 *)(arg0 + 0x32A8), *(s32 *)(arg0 + 0x32B0), &D_80348B50) == 0) {
+            s32 resultState = *(u8 *)(arg0 + 0x3624);
+            switch (resultState) {
                 case 1:
                     debugPrintf(&D_80325D70);
                     *(s32 *)(arg0 + 0x32A4) = 4;
@@ -66,7 +66,7 @@ void func_802A6700(u8 *arg0) {
                         func_8030BFA0(0);
                         teardownStageState(arg0);
                         *(s32 *)(arg0 + 0x32A4) = 2;
-                        func_802CD3F8(arg0 + 0x32BC, arg0, arg0 + 0x3350, arg0 + 0x340C);
+                        initMenuState(arg0 + 0x32BC, arg0, arg0 + 0x3350, arg0 + 0x340C);
                         *(u8 *)(arg0 + 0x3343) = 1;
                     }
                     break;

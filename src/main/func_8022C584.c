@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022C6A4();                            /* extern */
-M2C_UNK func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK uvScRunGfx();                            /* extern */
+M2C_UNK rspLogEvent(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
 extern M2C_UNK sDbgMsgNoAudioTask;
@@ -29,12 +29,12 @@ void func_8022C584(void) {
         debugPrintf(&sDbgMsgNoAudioTask);
         return;
     }
-    func_8022D560(1, 0x2C);
+    rspLogEvent(1, 0x2C);
     if (gRspTaskBusy == 0) {
         osSendMesg(M2C_FIELD(gRspTaskPending, s32 *, 0x50), M2C_FIELD(gRspTaskPending, s32 *, 0x54), 1);
     }
     gRspTaskPending = NULL;
     if (*(&gRspTaskPtrs + gRspTaskSlotOffset) != 0) {
-        func_8022C6A4();
+        uvScRunGfx();
     }
 }

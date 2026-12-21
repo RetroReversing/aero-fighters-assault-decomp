@@ -3,10 +3,10 @@
 void copy_matrix(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void math_mtx4Identity(f32 *);
-f32 func_802AEE88(s32, f32, f32);
+f32 getStageMaxValue(s32, f32, f32);
 s32 lockOnTarget(s32, f32 *, f32 *, f32, f32, s32, s32);
 f32 mtxRotateAxis(f32 *, f32, s32);
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 
 /* Computes a vehicle's aim point: rotates the base matrix by its two parts, keeps the point above ground, tests it with lockOnTarget (falling back to two sideways offsets), and stores just the position at +0x604. */ void func_802E4034(u8 *vehicle, void *baseMtx) {
     f32 mtx[16];
@@ -28,21 +28,21 @@ extern s32 D_8032B734;
     partB = *(void **)(vehicleB + 0xD8);
     mtxRotateAxis(mtx, -((f32 (*)(void *))(*(void **)((s8 *)partB + 0x4C)))(*(s16 *)((s8 *)partB + 0x48) + vehicleB), 120);
     mtxTranslateBy(mtx, 200.0f, -300.0f, 75.0f);
-    groundY = func_802AEE88(D_8032B734, mtx[12], mtx[13]);
+    groundY = getStageMaxValue(gVehicleManager, mtx[12], mtx[13]);
     if ((mtx[14] - groundY) < 50.0f) {
         mtx[14] = groundY + 50.0f;
     }
-    result = lockOnTarget(D_8032B734, mtx, checkMtx, 0.0f, 2.0f, *(s32 *)(vehicle + 0x14), 1);
+    result = lockOnTarget(gVehicleManager, mtx, checkMtx, 0.0f, 2.0f, *(s32 *)(vehicle + 0x14), 1);
     if ((result != 0) && (result != 2)) {
         mtxTranslateBy(mtx, -400.0f, 0.0f, 0.0f);
-        groundY = func_802AEE88(D_8032B734, mtx[12], mtx[13]);
+        groundY = getStageMaxValue(gVehicleManager, mtx[12], mtx[13]);
         if ((mtx[14] - groundY) < 50.0f) {
             mtx[14] = groundY + 50.0f;
         }
-        result = lockOnTarget(D_8032B734, mtx, checkMtx, 0.0f, 2.0f, *(s32 *)(vehicle + 0x14), 1);
+        result = lockOnTarget(gVehicleManager, mtx, checkMtx, 0.0f, 2.0f, *(s32 *)(vehicle + 0x14), 1);
         if ((result != 0) && (result != 2)) {
             mtxTranslateBy(mtx, 200.0f, 0.0f, 0.0f);
-            groundY = func_802AEE88(D_8032B734, mtx[12], mtx[13]);
+            groundY = getStageMaxValue(gVehicleManager, mtx[12], mtx[13]);
             if ((mtx[14] - groundY) < 50.0f) {
                 mtx[14] = groundY + 50.0f;
             }

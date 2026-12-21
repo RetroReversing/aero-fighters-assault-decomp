@@ -20,39 +20,39 @@ typedef struct {
     u8 unk89;
 } Arg0;
 
-void func_802CA4E8(Arg0 *arg0) {
-    s32 i;
-    s32 y;
-    s32 sel;
-  s32 key;
-    u32 c;
+/* Draws the controller-config screen: the player header, then 16 option rows with the cursor row highlighted and the setting values for the first 14. */ void func_802CA4E8(Arg0 *menu) {
+    s32 row;
+    s32 rowY;
+    s32 cursor;
+  s32 cursorRow;
+    u32 color;
 
-    if (arg0->unk89 == 1) {
-        func_802CB914(arg0, &D_80327170);
+    if (menu->unk89 == 1) {
+        func_802CB914(menu, &D_80327170);
     } else {
-        func_802CB914(arg0, &D_80327188);
+        func_802CB914(menu, &D_80327188);
     }
-    func_802CB8A0(arg0, 0x86, 0x16);
-    if (arg0->unk89 == 1) {
-        sel = arg0->unk1B;
+    func_802CB8A0(menu, 0x86, 0x16);
+    if (menu->unk89 == 1) {
+        cursor = menu->unk1B;
     } else {
-        sel = arg0->unk1C;
+        cursor = menu->unk1C;
     }
     setTextFontIndex(2);
-    y = 0xA3;
-    i = 0;
-    key = sel;
+    rowY = 0xA3;
+    row = 0;
+    cursorRow = cursor;
     do {
-        c = (i == key) ? 0xFF : 0x80;
-        update_rgba(c & 0xFF, c & 0xFF, c & 0xFF, 0xFF);
-        drawTextAt(0x1F, y, D_80327130[i]);
-        c = (i == key) ? 0xFF : 0x80;
-        update_rgba(0, c & 0xFF, 0, 0xFF);
-        if (i < 14) {
-            func_802CA660(arg0, 0x8D, y, arg0->unk38[i]);
+        color = (row == cursorRow) ? 0xFF : 0x80;
+        update_rgba(color & 0xFF, color & 0xFF, color & 0xFF, 0xFF);
+        drawTextAt(0x1F, rowY, D_80327130[row]);
+        color = (row == cursorRow) ? 0xFF : 0x80;
+        update_rgba(0, color & 0xFF, 0, 0xFF);
+        if (row < 14) {
+            func_802CA660(menu, 0x8D, rowY, menu->unk38[row]);
         }
-        y -= 9;
-        i++;
-    } while (i < 16);
+        rowY -= 9;
+        row++;
+    } while (row < 16);
 }
 

@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 s32 func_802CD2D8(void *);
-s32 func_802FC914(s32);
+s32 updateSelectorMenu(s32);
 
 s32 func_802CCAD0(void *arg0) {
     u8 var_a2;
@@ -25,7 +25,7 @@ s32 func_802CCAD0(void *arg0) {
         break;
     case 9:
         var_a2 = 1;
-        if (func_802FC914(*(s32 *)((s8 *)arg1 + 0x10)) == 0) {
+        if (updateSelectorMenu(*(s32 *)((s8 *)arg1 + 0x10)) == 0) {
             func_802CD2D8(arg1);
             var_a2 = 0;
         }

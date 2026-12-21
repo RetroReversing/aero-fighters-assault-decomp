@@ -30,11 +30,11 @@ extern s32 D_8027873C;
 extern s32 gRspTaskBusy;
 extern s32 gRspLogRingValid;
 extern s32 gRspLogEnabled;
-extern void func_8022CA30(void);
+extern void schedIntrLoop(void);
 
-void func_8022C838(u8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
-    void *temp_s1;
-    void *temp_s1_2;
+/* Resets the RSP task state, creates the message queues, VI manager and graphics thread, then starts that thread and runs the follow-up init (func_80207210, func_8022D4EC). */ void func_8022C838(u8 *gfxState, s32 stackTop, s32 priority, u8 viModeIndex, u8 retraceCount) {
+    void *eventQueue;
+    void *gfxThread;
 
     gRspTaskPending = *(s32 *)((s8 *)&gRspTaskPtrs + 0) = *(s32 *)((s8 *)&gRspTaskPtrs + 4) = 0;
     gRspTaskSentFlag = 0;
@@ -52,30 +52,30 @@ void func_8022C838(u8 *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
     gRspTaskBusy = 0;
     gRspLogRingValid = 1;
     gRspLogEnabled = 1;
-    *(s32 *)(arg0 + 0x260) = 0;
-    *(s32 *)(arg0 + 0x274) = 0;
-    *(s32 *)(arg0 + 0x278) = 0;
-    *(s32 *)(arg0 + 0x27C) = 0;
-    *(s32 *)(arg0 + 0x264) = 0;
-    *(s32 *)(arg0 + 0x268) = 0;
-    *(s32 *)(arg0 + 0x26C) = (s32)(arg0 + 0x264);
-    *(s32 *)(arg0 + 0x270) = (s32)(arg0 + 0x268);
-    *(s16 *)(arg0 + 0) = 1;
-    *(s16 *)(arg0 + 0x20) = 4;
-    temp_s1 = arg0 + 0x40;
-    osCreateMesgQueue(temp_s1, arg0 + 0x58, 8);
-    osCreateMesgQueue(arg0 + 0x78, arg0 + 0x90, 8);
+    *(s32 *)(gfxState + 0x260) = 0;
+    *(s32 *)(gfxState + 0x274) = 0;
+    *(s32 *)(gfxState + 0x278) = 0;
+    *(s32 *)(gfxState + 0x27C) = 0;
+    *(s32 *)(gfxState + 0x264) = 0;
+    *(s32 *)(gfxState + 0x268) = 0;
+    *(s32 *)(gfxState + 0x26C) = (s32)(gfxState + 0x264);
+    *(s32 *)(gfxState + 0x270) = (s32)(gfxState + 0x268);
+    *(s16 *)(gfxState + 0) = 1;
+    *(s16 *)(gfxState + 0x20) = 4;
+    eventQueue = gfxState + 0x40;
+    osCreateMesgQueue(eventQueue, gfxState + 0x58, 8);
+    osCreateMesgQueue(gfxState + 0x78, gfxState + 0x90, 8);
     osCreateViManager(0xFE);
-    osViSetMode(&gViModeTable[arg3]);
+    osViSetMode(&gViModeTable[viModeIndex]);
     osViSwapBuffer(0x80100000);
     osViBlack(1);
-    osSetEventMesg(4, temp_s1, 0x29B);
-    osSetEventMesg(9, temp_s1, 0x29C);
-    osSetEventMesg(0xE, temp_s1, 0x29D);
-    osViSetEvent(temp_s1, 0x29A, arg4);
-    temp_s1_2 = arg0 + 0xB0;
-    osCreateThread(temp_s1_2, 4, func_8022CA30, arg0, arg1, arg2);
-    osStartThread(temp_s1_2);
+    osSetEventMesg(4, eventQueue, 0x29B);
+    osSetEventMesg(9, eventQueue, 0x29C);
+    osSetEventMesg(0xE, eventQueue, 0x29D);
+    osViSetEvent(eventQueue, 0x29A, retraceCount);
+    gfxThread = gfxState + 0xB0;
+    osCreateThread(gfxThread, 4, schedIntrLoop, gfxState, stackTop, priority);
+    osStartThread(gfxThread);
     func_80207210(0x69);
     func_8022D4EC();
 }

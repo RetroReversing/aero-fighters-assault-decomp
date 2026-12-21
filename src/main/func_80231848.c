@@ -6,92 +6,92 @@ s32 osRecvMesg();
 extern s32 gRspTaskBusy;
 extern char gSiMesgQueue[];
 extern char gContReadData[];
-s32 func_80231848(void *arg0, s32 arg1)
+/* Reads controller port into input: stick X/Y are clamped with a 7-unit deadzone and scaled to about -1..1, and the previous button state is kept. Returns 0 when the pad is busy or the read fails. */ s32 func_80231848(void *input, s32 port)
 {
-  s32 sp34;
-  s32 ret;
-  f32 var_fv0;
-  f32 var_fv1;
-  s8 var_v0;
-  s8 var_v1;
-  void *temp_a0;
+  s32 recvMesg;
+  s32 startResult;
+  f32 stickY;
+  f32 stickX;
+  s8 rawX;
+  s8 rawY;
+  void *padData;
   if (gRspTaskBusy != 0)
   {
     return 0;
   }
-  ret = osContStartReadData(gSiMesgQueue);
-  if (ret & (~4))
+  startResult = osContStartReadData(gSiMesgQueue);
+  if (startResult & (~4))
   {
-    *((f32 *) (((char *) arg0) + 4)) = 0.0f;
-    *((f32 *) (((char *) arg0) + 8)) = 0.0f;
-    *((s32 *) (((char *) arg0) + 0x14)) = *((s32 *) (((char *) arg0) + 0x10));
-    *((s32 *) (((char *) arg0) + 0x10)) = 0;
+    *((f32 *) (((char *) input) + 4)) = 0.0f;
+    *((f32 *) (((char *) input) + 8)) = 0.0f;
+    *((s32 *) (((char *) input) + 0x14)) = *((s32 *) (((char *) input) + 0x10));
+    *((s32 *) (((char *) input) + 0x10)) = 0;
     return 0;
   }
-  osRecvMesg(gSiMesgQueue, &sp34, 1);
+  osRecvMesg(gSiMesgQueue, &recvMesg, 1);
   osContGetReadData(gContReadData);
-  temp_a0 = (arg1 * 6) + gContReadData;
+  padData = (port * 6) + gContReadData;
   if (0)
   {
   }
-  var_v0 = *((s8 *) (((char *) temp_a0) + 2));
-  var_v1 = *((s8 *) (((char *) temp_a0) + 3));
-  if (var_v0 < 0)
+  rawX = *((s8 *) (((char *) padData) + 2));
+  rawY = *((s8 *) (((char *) padData) + 3));
+  if (rawX < 0)
   {
-    if (var_v0 < (-0x44))
+    if (rawX < (-0x44))
     {
-      var_v0 = -0x44;
+      rawX = -0x44;
     }
     else
-      if (var_v0 >= (-6))
+      if (rawX >= (-6))
     {
-      var_v0 = -7;
+      rawX = -7;
     }
-    var_fv1 = ((f32) (var_v0 + 7)) / 61.0f;
+    stickX = ((f32) (rawX + 7)) / 61.0f;
   }
   else
   {
-    if (var_v0 >= 0x45)
+    if (rawX >= 0x45)
     {
-      var_v0 = 0x44;
+      rawX = 0x44;
     }
     else
-      if (var_v0 < 7)
+      if (rawX < 7)
     {
-      var_v0 = 7;
+      rawX = 7;
     }
-    var_fv1 = ((f32) (var_v0 - 7)) / 61.0f;
+    stickX = ((f32) (rawX - 7)) / 61.0f;
   }
-  if (var_v1 < 0)
+  if (rawY < 0)
   {
-    if (var_v1 < (-0x46))
+    if (rawY < (-0x46))
     {
-      var_v1 = -0x46;
+      rawY = -0x46;
     }
     else
-      if (var_v1 >= (-6))
+      if (rawY >= (-6))
     {
-      var_v1 = -7;
+      rawY = -7;
     }
-    var_fv0 = ((f32) (var_v1 + 7)) / 63.0f;
+    stickY = ((f32) (rawY + 7)) / 63.0f;
   }
   else
   {
-    if (var_v1 >= 0x47)
+    if (rawY >= 0x47)
     {
-      var_v1 = 0x46;
+      rawY = 0x46;
     }
     else
-      if (var_v1 < 7)
+      if (rawY < 7)
     {
-      var_v1 = 7;
+      rawY = 7;
     }
-    var_fv0 = ((f32) (var_v1 - 7)) / 63.0f;
+    stickY = ((f32) (rawY - 7)) / 63.0f;
   }
-  *((f32 *) (((char *) arg0) + 4)) = var_fv1;
-  *((f32 *) (((char *) arg0) + 8)) = var_fv0;
-  *((s32 *) (((char *) arg0) + 0x14)) = (s32) (*((s32 *) (((char *) arg0) + 0x10)));
-  *((s32 *) (((char *) arg0) + 0x10)) = (s32) (*((u16 *) (((char *) temp_a0) + 0)));
+  *((f32 *) (((char *) input) + 4)) = stickX;
+  *((f32 *) (((char *) input) + 8)) = stickY;
+  *((s32 *) (((char *) input) + 0x14)) = (s32) (*((s32 *) (((char *) input) + 0x10)));
+  *((s32 *) (((char *) input) + 0x10)) = (s32) (*((u16 *) (((char *) padData) + 0)));
   return 1;
 }
 

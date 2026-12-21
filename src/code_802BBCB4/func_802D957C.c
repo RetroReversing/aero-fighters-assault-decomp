@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802903F4(s32, s32, f32);               /* extern */
-M2C_UNK func_80302900(s32);                         /* extern */
-M2C_UNK func_80302908(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_803029FC(s32);                         /* extern */
-f32 func_80302D48(s32, M2C_UNK);                    /* extern */
+M2C_UNK setObjTotalDuration(s32, s32, f32);               /* extern */
+M2C_UNK animQueueBegin(s32);                         /* extern */
+M2C_UNK queueAnimClip(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK animQueueEnd(s32);                         /* extern */
+f32 getParamTableValue(s32, M2C_UNK);                    /* extern */
 
 void func_802D957C(void *arg0, s32 arg1, M2C_UNK arg2) {
-    func_802903F4(M2C_FIELD(arg0, s32 *, 0x14) + 0x78, arg1, func_80302D48(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7D));
-    func_80302900(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4);
-    func_80302908(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7D, 0x3D4CCCCD, 0x3F800000);
-    func_803029FC(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4);
+    setObjTotalDuration(M2C_FIELD(arg0, s32 *, 0x14) + 0x78, arg1, getParamTableValue(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7D));
+    animQueueBegin(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4);
+    queueAnimClip(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7D, 0x3D4CCCCD, 0x3F800000);
+    animQueueEnd(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4);
 }

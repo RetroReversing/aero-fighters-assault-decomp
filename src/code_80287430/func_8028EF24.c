@@ -20,24 +20,24 @@ typedef struct {
     TextRow rows[6];
 } UnkObj;
 
-void func_8028EF24(UnkObj *arg0) {
-    s32 i;
-    s32 j;
-    s32 x;
+/* Draws the active text rows of obj inside a GFX state push/pop. Each row with unk37 set prints its characters from x=unk0 at y=unk2. When unk36 is set, glyphs advance 8px and '_' is skipped; otherwise they advance 16px. */ void func_8028EF24(UnkObj *obj) {
+    s32 row;
+    s32 ch;
+    s32 penX;
 
     uvGfxStatePush();
-    for (i = 0; i < 6; i++) {
-        if (arg0->rows[i].unk37 != 0) {
-            x = arg0->rows[i].unk0;
-            for (j = 0; j <= arg0->rows[i].unk34; j++) {
-                if (arg0->rows[i].unk36 != 0) {
-                    if (arg0->rows[i].unk4[j] != '_') {
-                        func_8028EEC0(arg0, x, arg0->rows[i].unk2, arg0->rows[i].unk4[j]);
+    for (row = 0; row < 6; row++) {
+        if (obj->rows[row].unk37 != 0) {
+            penX = obj->rows[row].unk0;
+            for (ch = 0; ch <= obj->rows[row].unk34; ch++) {
+                if (obj->rows[row].unk36 != 0) {
+                    if (obj->rows[row].unk4[ch] != '_') {
+                        func_8028EEC0(obj, penX, obj->rows[row].unk2, obj->rows[row].unk4[ch]);
                     }
-                    x += 8;
+                    penX += 8;
                 } else {
-                    func_8028EEAC(arg0, x, arg0->rows[i].unk2, arg0->rows[i].unk4[j]);
-                    x += 16;
+                    func_8028EEAC(obj, penX, obj->rows[row].unk2, obj->rows[row].unk4[ch]);
+                    penX += 16;
                 }
             }
         }

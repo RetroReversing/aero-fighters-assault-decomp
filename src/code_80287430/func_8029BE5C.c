@@ -18,46 +18,46 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_803021B8();
+s32 startSoundEmitter();
 s32 func_80302394();
-s32 func_803025E4();
+s32 setMixerChannelGain();
 s32 func_80305E10();
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 
-void func_8029BE5C(u8 *arg0, u8 arg1) {
-  s32 temp_a3;
-  temp_a3 = func_80305E10(0x1F4, 0xFA, 0);
-  switch ((M2C_FIELD(arg0, s32 *, 0x18)))
+/* Starts (active != 0) or stops the sound emitter for a vehicle's event slot (0x28 or 0x29), using the slot's sound id and position. */ void func_8029BE5C(u8 *obj, u8 active) {
+  s32 falloff;
+  falloff = func_80305E10(0x1F4, 0xFA, 0);
+  switch ((M2C_FIELD(obj, s32 *, 0x18)))
   {
     case 0x28:
-    if ((M2C_FIELD(arg0, u8 *, 0x14E9)) != 0xFF)
+    if ((M2C_FIELD(obj, u8 *, 0x14E9)) != 0xFF)
     {
-      if (arg1 != 0)
+      if (active != 0)
       {
-        if (func_803021B8(D_8032B734 + 0x8F4, (arg0 + 0x14F4), (M2C_FIELD(arg0, u8 *, 0x14E9)), temp_a3, 8) != 0)
+        if (startSoundEmitter(gVehicleManager + 0x8F4, (obj + 0x14F4), (M2C_FIELD(obj, u8 *, 0x14E9)), falloff, 8) != 0)
         {
-          func_803025E4(D_8032B734 + 0x8F4, (arg0 + 0x14F4), 0x3F63D70A);
+          setMixerChannelGain(gVehicleManager + 0x8F4, (obj + 0x14F4), 0x3F63D70A);
         }
       }
       else
       {
-        func_80302394(D_8032B734 + 0x8F4, arg0 + 0x14F4, (M2C_FIELD(arg0, u8 *, 0x14E9)), temp_a3);
+        func_80302394(gVehicleManager + 0x8F4, obj + 0x14F4, (M2C_FIELD(obj, u8 *, 0x14E9)), falloff);
       }
     }
     break;
     case 0x29:
-    if ((M2C_FIELD(arg0, u8 *, 0x14FD)) != 0xFF)
+    if ((M2C_FIELD(obj, u8 *, 0x14FD)) != 0xFF)
     {
-      if (arg1 != 0)
+      if (active != 0)
       {
-        if (func_803021B8(D_8032B734 + 0x8F4, (arg0 + 0x1508), (M2C_FIELD(arg0, u8 *, 0x14FD)), temp_a3, 8) != 0)
+        if (startSoundEmitter(gVehicleManager + 0x8F4, (obj + 0x1508), (M2C_FIELD(obj, u8 *, 0x14FD)), falloff, 8) != 0)
         {
-          func_803025E4(D_8032B734 + 0x8F4, (arg0 + 0x1508), 0x3F63D70A);
+          setMixerChannelGain(gVehicleManager + 0x8F4, (obj + 0x1508), 0x3F63D70A);
         }
       }
       else
       {
-        func_80302394(D_8032B734 + 0x8F4, arg0 + 0x1508, (M2C_FIELD(arg0, u8 *, 0x14FD)), temp_a3);
+        func_80302394(gVehicleManager + 0x8F4, obj + 0x1508, (M2C_FIELD(obj, u8 *, 0x14FD)), falloff);
       }
     }
     break;

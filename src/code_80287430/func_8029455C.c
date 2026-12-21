@@ -3,7 +3,7 @@
 typedef struct { s32 w[6]; } Elem;
 typedef struct { Elem e[13]; } Blk;
 s32 uvDobjSetModel(s32, s16);
-s32 func_8021B4B0(s32, s32, void *);
+s32 getEntityPartMatrix(s32, s32, void *);
 s32 uvDobjSetFlags(s32, s32);
 s32 func_80304978(void);
 void func_803049E4(s32, void *);
@@ -24,6 +24,6 @@ void func_8029455C(u8 *arg0) {
     for (i = 0; i < 13; i++) {
         func_803049E4(*(s32 *)(arg0 + 0x124), &sp2C.e[i]);
     }
-    func_8021B4B0(*(s32 *)(arg0 + 0xC8), 0, arg0 + 0xD4);
+    getEntityPartMatrix(*(s32 *)(arg0 + 0xC8), 0, arg0 + 0xD4);
 }
 

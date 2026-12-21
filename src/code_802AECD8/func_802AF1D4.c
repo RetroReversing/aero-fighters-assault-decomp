@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_802A86F0(void *, s32, s32, s32);
+s32 spawnPartModel(void *, s32, s32, s32);
 s32 func_802AF1D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, volatile char arg5)
 {
   s16 temp_a0;
@@ -28,7 +28,7 @@ s32 func_802AF1D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, volatile c
         if (arg5 != 0)
         {
           *((s32 *) (((char *) var_v0) + 0x6B0C)) = 1;
-          func_802A86F0(arg0, arg3, temp_a2, *((s32 *) (((char *) var_v0) + 0x69E0)));
+          spawnPartModel(arg0, arg3, temp_a2, *((s32 *) (((char *) var_v0) + 0x69E0)));
           *((s8 *) (((char *) arg0) + 0x8A8)) = 1;
           if (arg4 == 4)
           {

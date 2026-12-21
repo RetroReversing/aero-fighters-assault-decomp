@@ -39,20 +39,20 @@ extern Gfx *gDisplayListPtr;
 extern s32 gDisplayStateFlags;
 extern s32 gDisplayStateFlagsShadow;
 
-void func_8021EB98(u8 *arg0) {
-    s32 temp_v0;
-    MySprite *p = &gSpriteDrawObj;
+/* Fills the shared sprite from a draw request (size, format, position, scale), draws it, and writes the sprite's texture command to the display list, then resets the display state flags. */ void func_8021EB98(u8 *request) {
+    s32 dlWord;
+    MySprite *sprite = &gSpriteDrawObj;
 
-    p->height = (s16) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x48), M2C_UNK **, 0xC), s16 *, 0x1C);
-    p->width = func_8021EAB4(p, arg0 + 0x14, M2C_FIELD(arg0, M2C_UNK **, 0x48));
-    p->bmfmt = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x48), u8 *, 8);
-    p->bmsiz = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x48), u8 *, 9);
-    func_8023CD40(p, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4));
-    func_8023CD60(p, M2C_FIELD(arg0, u8 *, 0x10), M2C_FIELD(arg0, u8 *, 0x11), M2C_FIELD(arg0, u8 *, 0x12), (s32) M2C_FIELD(arg0, u8 *, 0x13));
-    spScale(p, M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC));
-    temp_v0 = spDraw(p);
-    if (temp_v0 != 0) {
-        gRawWords(gDisplayListPtr++, 0x06000000, temp_v0);
+    sprite->height = (s16) M2C_FIELD(M2C_FIELD(M2C_FIELD(request, M2C_UNK **, 0x48), M2C_UNK **, 0xC), s16 *, 0x1C);
+    sprite->width = func_8021EAB4(sprite, request + 0x14, M2C_FIELD(request, M2C_UNK **, 0x48));
+    sprite->bmfmt = M2C_FIELD(M2C_FIELD(request, M2C_UNK **, 0x48), u8 *, 8);
+    sprite->bmsiz = M2C_FIELD(M2C_FIELD(request, M2C_UNK **, 0x48), u8 *, 9);
+    func_8023CD40(sprite, M2C_FIELD(request, s32 *, 0), M2C_FIELD(request, s32 *, 4));
+    func_8023CD60(sprite, M2C_FIELD(request, u8 *, 0x10), M2C_FIELD(request, u8 *, 0x11), M2C_FIELD(request, u8 *, 0x12), (s32) M2C_FIELD(request, u8 *, 0x13));
+    spScale(sprite, M2C_FIELD(request, s32 *, 8), M2C_FIELD(request, s32 *, 0xC));
+    dlWord = spDraw(sprite);
+    if (dlWord != 0) {
+        gRawWords(gDisplayListPtr++, 0x06000000, dlWord);
     }
     gDisplayStateFlags = (gDisplayStateFlags & ~0xFFF) | 0xFFE;
     gDisplayStateFlagsShadow = 0xFFE;

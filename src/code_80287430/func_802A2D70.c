@@ -1,46 +1,46 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-/* identical to func_802A1B60 (matched), with its names changed by decompdecomp */
+/* identical to acquirePoolSlot (matched), with its names changed by decompdecomp */
 s32 debugPrintf();
 s32 func_80320CE0();
 s32 func_802A53BC();
 extern char D_80324DF0[];
 extern char D_80324E10[];
 
-s32 func_802A2D70(s32 *arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4) {
-    s32 *sp2C;
-    s32 sp38;
-    u8 sp37;
-    u8 sp36;
+/* Returns a handle from the fourth pool: reuses an idle handle if one exists, otherwise allocates a new slot up to maxCount. Logs and counts a failure when the pool is full. */ s32 func_802A2D70(s32 *handles, u8 *countPtr, u8 maxCount, u8 *failCount, s32 name) {
+    s32 *slotPtr;
+    s32 result;
+    u8 foundIndex;
+    u8 found;
     u8 i;
-    s32 v;
+    s32 handle;
 
-    sp38 = 0;
-    sp36 = 0;
-    for (i = 0; i < *arg1; i++) {
-        v = arg0[i];
-        if ((v != 0) && (func_80320CE0(v) == 0)) {
-            sp37 = i;
-            sp36 = 1;
+    result = 0;
+    found = 0;
+    for (i = 0; i < *countPtr; i++) {
+        handle = handles[i];
+        if ((handle != 0) && (func_80320CE0(handle) == 0)) {
+            foundIndex = i;
+            found = 1;
             break;
         }
     }
-    if (sp36 != 0) {
-        sp38 = arg0[sp37];
-    } else if ((s32) i >= (s32) arg2) {
-        debugPrintf(D_80324DF0, arg4, *arg1 + 1, arg2);
-        *arg3 += 1;
+    if (found != 0) {
+        result = handles[foundIndex];
+    } else if ((s32) i >= (s32) maxCount) {
+        debugPrintf(D_80324DF0, name, *countPtr + 1, maxCount);
+        *failCount += 1;
     } else {
-        sp2C = (s32 *)((u32)arg0 + (u32)i * 4);
-        func_802A53BC(sp2C);
-        v = *sp2C;
-        sp38 = v;
-        if (v == 0) {
-            debugPrintf(D_80324E10, 4, arg4);
+        slotPtr = (s32 *)((u32)handles + (u32)i * 4);
+        func_802A53BC(slotPtr);
+        handle = *slotPtr;
+        result = handle;
+        if (handle == 0) {
+            debugPrintf(D_80324E10, 4, name);
         } else {
-            *arg1 += 1;
+            *countPtr += 1;
         }
     }
-    return sp38;
+    return result;
 }
 

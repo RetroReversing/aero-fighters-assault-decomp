@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 debugPrintf();
-s32 func_80231C58();
+s32 uvSysPropsCheckCapacity();
 extern void *gChanState;
 extern char sStrChanTerraNotInDataset[];
 extern s32 gChanRecords;
 extern char gChanCount[];
 
 void func_80205EBC(s32 arg0, s32 arg1) {
-    if (func_80231C58(arg0, "CHAN_NCHANS", gChanCount, arg1) == 0) {
+    if (uvSysPropsCheckCapacity(arg0, "CHAN_NCHANS", gChanCount, arg1) == 0) {
         if (*(s32 *)(M2C_FIELD(gChanState, s32 *, 4) + (arg1 * 4)) == 0) {
             debugPrintf(sStrChanTerraNotInDataset, arg1);
             return;

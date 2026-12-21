@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);     /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK copy_matrix(M2C_UNK *, s32);              /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, s32, M2C_UNK);     /* extern */
 
@@ -24,6 +24,6 @@ void func_802D9F60(u8 *arg0) {
     copy_matrix(sp18, arg0 + 0x2C);
     mtxRotateAxis(sp18, M2C_FIELD(arg0, s32 *, 0x10), 0x7A);
     mtxRotateAxis(sp18, M2C_FIELD(arg0, s32 *, 0x14), 0x79);
-    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x28), 0, sp18);
+    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x28), 0, sp18);
 }
 

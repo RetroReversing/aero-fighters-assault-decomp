@@ -17,39 +17,39 @@ s32 debugPrintf();
 s32 osInvalDCache();
 s32 osPiStartDma();
 s32 osWritebackDCache(s32, u32);
-extern u32 D_80000318;
+extern u32 gOsMemSize;
 extern char sUvDmaRamNotAlignedFmt[];
 extern char sUvDmaRomNotAlignedFmt[];
 extern char sUvDmaNbytesInvalidFmt[];
 extern s32 gRspTaskBusy;
 extern char gPiDmaIoMesg[];
 extern char gPiDmaMesgQueue[];
-void func_80231A40(s32 arg0, s32 arg1, u32 arg2)
+/* Copies nbytes from ROM romAddr to RAM ramAddr with a PI DMA after checking alignment and size; skipped while the RSP task is busy. */ void func_80231A40(s32 ramAddr, s32 romAddr, u32 nbytes)
 {
   if (gRspTaskBusy == 0)
   {
-    if (arg0 % 8)
+    if (ramAddr % 8)
     {
-      debugPrintf(sUvDmaRamNotAlignedFmt, arg0);
+      debugPrintf(sUvDmaRamNotAlignedFmt, ramAddr);
       return;
     }
-    if (arg1 % 2)
+    if (romAddr % 2)
     {
-      debugPrintf(sUvDmaRomNotAlignedFmt, arg1);
+      debugPrintf(sUvDmaRomNotAlignedFmt, romAddr);
       return;
     }
-    if (((u32) D_80000318) < arg2)
+    if (((u32) gOsMemSize) < nbytes)
     {
-      debugPrintf(sUvDmaNbytesInvalidFmt, (s32) arg2);
+      debugPrintf(sUvDmaNbytesInvalidFmt, (s32) nbytes);
       return;
     }
-    if (arg2 & 1)
+    if (nbytes & 1)
     {
-      arg2 = (arg2 + 1) & (~1);
+      nbytes = (nbytes + 1) & (~1);
     }
-    osWritebackDCache(arg0, arg2);
-    osPiStartDma(gPiDmaIoMesg, 0, 0, arg1, arg0, arg2, gPiDmaMesgQueue);
-    osInvalDCache(arg0, arg2);
+    osWritebackDCache(ramAddr, nbytes);
+    osPiStartDma(gPiDmaIoMesg, 0, 0, romAddr, ramAddr, nbytes, gPiDmaMesgQueue);
+    osInvalDCache(ramAddr, nbytes);
     {
       func_80230F68(0);
     }

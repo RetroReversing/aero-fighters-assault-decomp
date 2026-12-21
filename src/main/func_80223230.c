@@ -22,8 +22,8 @@ extern M2C_UNK gGfxCountType4Buf0;
 extern M2C_UNK gGfxCountType2Buf0;
 extern M2C_UNK gGfxCountType3Buf0;
 
-s32 func_80223230(u32 arg0) {
-    switch (arg0) {
+/* Returns the gfx count of the given type from the currently active buffer; logs and returns 0 for an unknown type. */ s32 func_80223230(u32 countType) {
+    switch (countType) {
     case 0:
         return *((M2C_UNK *)((s8 *)&gGfxCountType0Buf0 + -(gActiveBufferIdx * 4)));
     case 1:
@@ -35,7 +35,7 @@ s32 func_80223230(u32 arg0) {
     case 3:
         return *((M2C_UNK *)((s8 *)&gGfxCountType3Buf0 + -(gActiveBufferIdx * 4)));
     default:
-        debugPrintf("uvGfxGetCnt: no such count type %d", arg0);
+        debugPrintf("uvGfxGetCnt: no such count type %d", countType);
         return 0;
     }
 }

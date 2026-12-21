@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_80348BC2;
+extern s16 gFxCount;
 
 void func_8031A63C(void) {
-    D_80348BC2 = 0;
+    gFxCount = 0;
 }
 

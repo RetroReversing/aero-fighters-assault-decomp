@@ -22,7 +22,7 @@ typedef struct Unk1A0 {
 
 extern u8 sWarningPlayed;
 extern f32 sPulseTimer;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_8033EA40;
 extern f32 sWarnDistance;
 extern f32 sWarnRate;
@@ -30,9 +30,9 @@ extern void func_802886B4(void *, s32);
 extern void func_80288740(void *, s32);
 extern void func_802887CC(void *, void *);
 extern void func_80200B20(s32, s32, f32);
-extern void func_80302900(s32);
-extern void func_80302908(void *, s32, f32, f32);
-extern void func_803029FC(s32);
+extern void animQueueBegin(s32);
+extern void queueAnimClip(void *, s32, f32, f32);
+extern void animQueueEnd(s32);
 
 /* Per-frame vehicle update: refreshes the three sub-part angles, pulses the warning timer, and plays the warning sound and flashes the warning state when the target is close. */ void func_80288208(u8 *vehicle, f32 dist, f32 dt) {
     u8 tmpMtx[0x40];
@@ -55,10 +55,10 @@ extern void func_803029FC(s32);
 
     canWarn = !(*(u8 *)(vehicle + 0x366) != 0);
     if (canWarn && sWarnDistance < dist && *(s16 *)(vehicle + 0x364) != 1 && sWarningPlayed == 0) {
-        func_80302900(D_8032B734 + 0x8F4);
-        func_80302908(D_8032B734 + 0x8F4, 0x85, 0.05f, 1.0f);
-        func_80302908(D_8032B734 + 0x8F4, 0x84, 0.05f, 1.0f);
-        func_803029FC(D_8032B734 + 0x8F4);
+        animQueueBegin(gVehicleManager + 0x8F4);
+        queueAnimClip(gVehicleManager + 0x8F4, 0x85, 0.05f, 1.0f);
+        queueAnimClip(gVehicleManager + 0x8F4, 0x84, 0.05f, 1.0f);
+        animQueueEnd(gVehicleManager + 0x8F4);
         sWarningPlayed = 1;
         canWarn = !(*(u8 *)(vehicle + 0x366) != 0);
     }

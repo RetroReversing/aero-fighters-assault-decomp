@@ -20,33 +20,33 @@ extern f32 m2c_fbits;
 
 void copy_matrix(void *, void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-f32 func_8023499C();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
-M2C_UNK func_803021B8(s32, void *, M2C_UNK, s32, s32); /* extern */
+M2C_UNK startSoundEmitter(s32, void *, M2C_UNK, s32, s32); /* extern */
 s32 func_80305E10(M2C_UNK, M2C_UNK);                /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern f32 D_80343470;
 
-void func_802D6F68(u8 *arg0, void *arg1) {
-    f32 sp68[4];
-    f32 sp38[12];
-    s32 sp34;
-    void *temp_v0;
+/* Initialises an object's two linked parts: calls each part's vtable setup with fixed values, gives the first an identity matrix and the second a randomly rolled one, marks both active, and starts a sound from the slot base. */ /* Initialises an object's two linked parts: sets each part's spring rates, gives the first a randomly rolled matrix, marks both active, and starts the part sound from the slot base. */ void func_802D6F68(u8 *obj, void *pos) {
+    f32 posCopy[4];
+    f32 mtx[12];
+    s32 slotBase;
+    void *subObj;
 
-    sp34 = D_8032AA74;
-    math_mtx4Identity((float *)sp38);
-    sp68[0] = M2C_FIELD(arg1, f32 *, 0x30);
-    sp68[1] = M2C_FIELD(arg1, f32 *, 0x34);
-    sp68[2] = M2C_FIELD(arg1, f32 *, 0x38);
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0xB0);
-    do { M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK, void *), 0x1C)(M2C_FIELD(temp_v0, s16 *, 0x18) + arg0, 0xBECCCCCD, arg1); } while (0);
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x308);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0, s16 *, 0x18) + arg0 + 0x258, 0xBF4CCCCD);
-    copy_matrix(arg0 + 4, sp38);
-    M2C_FIELD(arg0, s8 *, 0xAC) = 1;
-    { f32 t = func_8023499C(); mtxRotateAxis((f32 *)sp38, D_80343470 * t, 0x7A); }
-    copy_matrix(arg0 + 0x25C, sp38);
-    M2C_FIELD(arg0, s8 *, 0x304) = 1;
-    func_803021B8(sp34 + 0x8F4, arg0 + 0x34C, 0x13, func_80305E10(0x2710, 0), 0x38);
+    slotBase = gSlotBase;
+    math_mtx4Identity((float *)mtx);
+    posCopy[0] = M2C_FIELD(pos, f32 *, 0x30);
+    posCopy[1] = M2C_FIELD(pos, f32 *, 0x34);
+    posCopy[2] = M2C_FIELD(pos, f32 *, 0x38);
+    subObj = M2C_FIELD(obj, M2C_UNK **, 0xB0);
+    do { M2C_FIELD(subObj, M2C_UNK (**)(void *, M2C_UNK, void *), 0x1C)(M2C_FIELD(subObj, s16 *, 0x18) + obj, 0xBECCCCCD, pos); } while (0);
+    subObj = M2C_FIELD(obj, M2C_UNK **, 0x308);
+    M2C_FIELD(subObj, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(subObj, s16 *, 0x18) + obj + 0x258, 0xBF4CCCCD);
+    copy_matrix(obj + 4, mtx);
+    M2C_FIELD(obj, s8 *, 0xAC) = 1;
+    { f32 roll = randomUnitFloat(); mtxRotateAxis((f32 *)mtx, D_80343470 * roll, 0x7A); }
+    copy_matrix(obj + 0x25C, mtx);
+    M2C_FIELD(obj, s8 *, 0x304) = 1;
+    startSoundEmitter(slotBase + 0x8F4, obj + 0x34C, 0x13, func_80305E10(0x2710, 0), 0x38);
 }
 

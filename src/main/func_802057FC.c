@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_80207130(M2C_UNK);                         /* extern */
+f64 getTimerSeconds(M2C_UNK);                         /* extern */
 M2C_UNK func_80207210(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 s32 func_80237F60(s32);                             /* extern */
@@ -27,7 +27,7 @@ void func_802057FC(void) {
     func_80207210(0x6A);
     if (func_80237F60(gMusicSeqPlayer) != 0) {
 loop_2:
-        if (func_80207130(0x6A) > 2.0) {
+        if (getTimerSeconds(0x6A) > 2.0) {
             debugPrintf(&sStrMSeqStopTimedOut);
             return;
         }

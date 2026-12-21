@@ -6,31 +6,31 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 extern Gfx *gDisplayListPtr;
 extern s32 gDisplayStateFlags;
 
-void func_8021FB54(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg0 < 0) {
-        arg0 = 0;
-    } else if (arg0 >= 0x140) {
-        arg0 = 0x13F;
+/* Clamps a screen rectangle to the 320x240 frame and queues an RDP fill-rectangle with the current display state. */ void func_8021FB54(s32 x0, s32 y0, s32 x1, s32 y1) {
+    if (x0 < 0) {
+        x0 = 0;
+    } else if (x0 >= 0x140) {
+        x0 = 0x13F;
     }
-    if (arg2 < 0) {
-        arg2 = 0;
-    } else if (arg2 >= 0x140) {
-        arg2 = 0x13F;
+    if (x1 < 0) {
+        x1 = 0;
+    } else if (x1 >= 0x140) {
+        x1 = 0x13F;
     }
-    if (arg1 < 0) {
-        arg1 = 0;
-    } else if (arg1 >= 0xF0) {
-        arg1 = 0xEF;
+    if (y0 < 0) {
+        y0 = 0;
+    } else if (y0 >= 0xF0) {
+        y0 = 0xEF;
     }
-    if (arg3 < 0) {
-        arg3 = 0;
-    } else if (arg3 >= 0xF0) {
-        arg3 = 0xEF;
+    if (y1 < 0) {
+        y1 = 0;
+    } else if (y1 >= 0xF0) {
+        y1 = 0xEF;
     }
     gDPPipeSync(gDisplayListPtr++);
     gRawWords(gDisplayListPtr++, 0xBA001402, 0x300000);
     gRawWords(gDisplayListPtr++, 0xB900031D, 0x0C080000);
-    gRawWords(gDisplayListPtr++, ((arg2 & 0x3FF) << 0xE) | 0xF6000000 | (((0xF0 - arg1) & 0x3FF) * 4), ((arg0 & 0x3FF) << 0xE) | (((0xF0 - arg3) & 0x3FF) * 4));
+    gRawWords(gDisplayListPtr++, ((x1 & 0x3FF) << 0xE) | 0xF6000000 | (((0xF0 - y0) & 0x3FF) * 4), ((x0 & 0x3FF) << 0xE) | (((0xF0 - y1) & 0x3FF) * 4));
     gDPPipeSync(gDisplayListPtr++);
     gRawWords(gDisplayListPtr++, 0xBA001402, 0x100000);
     gDisplayStateFlags = (gDisplayStateFlags & ~0xFFF) | 0xFFE;

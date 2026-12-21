@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80302900(s32);                         /* extern */
-s32 func_80302908(s32, s32, s32, s32); /* extern */
-s32 func_803029FC(s32);                         /* extern */
-f32 func_80318340(s32);                             /* extern */
+s32 animQueueBegin(s32);                         /* extern */
+s32 queueAnimClip(s32, s32, s32, s32); /* extern */
+s32 animQueueEnd(s32);                         /* extern */
+f32 getStatCurrent(s32);                             /* extern */
 
 void func_802FD440(u8 *arg0) {
 char *__repair_addr;
 
 __repair_addr = (char *)((s8 *)arg0 + 0x9B04);
 
-    if (func_80318340(arg0 + 0x70) < (*(f32 *)(__repair_addr))) {
-        func_80302900((*(s32 *)((s8 *)arg0 + 0x14)) + 0x8F4);
-        func_80302908((*(s32 *)((s8 *)arg0 + 0x14)) + 0x8F4, 0x89, 0x3D4CCCCD, 0x3F800000);
-        func_80302908((*(s32 *)((s8 *)arg0 + 0x14)) + 0x8F4, 0x8A, 0x3D4CCCCD, 0x3F800000);
-        func_803029FC((*(s32 *)((s8 *)arg0 + 0x14)) + 0x8F4);
+    if (getStatCurrent(arg0 + 0x70) < (*(f32 *)(__repair_addr))) {
+        animQueueBegin((*(s32 *)((s8 *)arg0 + 0x14)) + 0x8F4);
+        queueAnimClip((*(s32 *)((s8 *)arg0 + 0x14)) + 0x8F4, 0x89, 0x3D4CCCCD, 0x3F800000);
+        queueAnimClip((*(s32 *)((s8 *)arg0 + 0x14)) + 0x8F4, 0x8A, 0x3D4CCCCD, 0x3F800000);
+        animQueueEnd((*(s32 *)((s8 *)arg0 + 0x14)) + 0x8F4);
         (*(s8 *)((s8 *)arg0 + 0x9AFC)) = 1;
     }
 }

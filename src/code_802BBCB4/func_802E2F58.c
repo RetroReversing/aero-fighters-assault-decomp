@@ -4,8 +4,8 @@ f32 angleDelta(f32, f32);
 f32 func_80317E40();
 f32 randomFloat();
 f32 objDistanceToTarget();
-extern f32 D_8032AA78;
-extern f32 D_8032AA7C;
+extern f32 gFireBaseChanceMode2;
+extern f32 gFireBaseChanceMode1;
 extern f32 D_80343DC4;
 extern f32 D_80343DC8;
 extern f32 D_80343DCC;
@@ -66,12 +66,12 @@ void func_802E2F58(SwayObj *obj, s32 unused1, s32 unused2)
   }
   if (mode == 2)
   {
-    obj->swayAmp = (f32) ((D_8032AA78 * 0.5f) + (((f32) obj->swayLevel) * 0.25f));
+    obj->swayAmp = (f32) ((gFireBaseChanceMode2 * 0.5f) + (((f32) obj->swayLevel) * 0.25f));
   }
   else
     if (mode == 1)
   {
-    obj->swayAmp = (f32) ((D_8032AA7C * 0.5f) + (((f32) obj->swayLevel) * 0.25f));
+    obj->swayAmp = (f32) ((gFireBaseChanceMode1 * 0.5f) + (((f32) obj->swayLevel) * 0.25f));
   }
   obj->swayRange = (f32) (((obj->swayAmp) * D_80343DC4) + D_80343DC8);
   obj->swayTicks = 0;

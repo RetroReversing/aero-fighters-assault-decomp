@@ -14,51 +14,51 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_8032AA88;
-extern u8 D_80348BA1;
+extern s8 gCraftSideFlag;
+extern u8 gCraftSelectCode;
 
-s32 func_8030A438(void) {
-    s32 sp4;
+/* Returns the model id for the selected craft code and sets gCraftSideFlag for the second side (code bit 0x80). */ s32 func_8030A438(void) {
+    s32 modelId;
 
-    switch (D_80348BA1) {                           /* irregular */
+    switch (gCraftSelectCode) {                           /* irregular */
     case 0x41:
-        sp4 = 0x6D;
-        D_8032AA88 = 0;
+        modelId = 0x6D;
+        gCraftSideFlag = 0;
         break;
     case 0x81:
-        sp4 = 0x72;
-        D_8032AA88 = 1;
+        modelId = 0x72;
+        gCraftSideFlag = 1;
         break;
     case 0x42:
-        sp4 = 0x71;
-        D_8032AA88 = 0;
+        modelId = 0x71;
+        gCraftSideFlag = 0;
         break;
     case 0x82:
-        sp4 = 0x6F;
-        D_8032AA88 = 1;
+        modelId = 0x6F;
+        gCraftSideFlag = 1;
         break;
     case 0x44:
-        sp4 = 0x74;
-        D_8032AA88 = 0;
+        modelId = 0x74;
+        gCraftSideFlag = 0;
         break;
     case 0x84:
-        sp4 = 0x6E;
-        D_8032AA88 = 1;
+        modelId = 0x6E;
+        gCraftSideFlag = 1;
         break;
     case 0x48:
-        sp4 = 0x70;
-        D_8032AA88 = 0;
+        modelId = 0x70;
+        gCraftSideFlag = 0;
         break;
     case 0x88:
-        sp4 = 0x73;
-        D_8032AA88 = 1;
+        modelId = 0x73;
+        gCraftSideFlag = 1;
         break;
     case 0x10:
-        sp4 = 0x7C;
+        modelId = 0x7C;
         break;
     case 0x20:
-        sp4 = 0x75;
+        modelId = 0x75;
         break;
     }
-    return sp4;
+    return modelId;
 }

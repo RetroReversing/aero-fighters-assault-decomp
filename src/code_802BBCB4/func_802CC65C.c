@@ -1,23 +1,23 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_80223FC4();
-void func_802B183C();
-s32 func_802CD1F4();
+s32 isButtonJustPressed();
+void playMenuClickSound();
+s32 setMenuState();
 u8 func_8030990C();
 s32 func_8030A2A8();
 s32 func_8030BF18();
 s32 debugPrintf();
-s32 func_802C9D00();
+s32 initMenuModelPreview();
 s32 func_802CA010();
 s32 func_802CA05C();
-s32 func_802CA21C();
+s32 initMusicMenuState();
 s32 func_802CA300();
 s32 func_802CA350();
-s32 func_802CB998();
+s32 updateMenuNavigation();
 s32 func_8030BFA0();
 extern char D_803276A0[];
 extern char D_803276E0[];
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern s8 sGameMode;
 extern u8 D_8032AA90;
 extern u8 D_80348B98;
@@ -28,11 +28,11 @@ extern u16 D_80348BA2;
   u8 keepMenuOpen;
   s32 stateSeed;
   keepMenuOpen = 1;
-  stateSeed = D_8032AA74;
-  func_802CB998(menu, 1);
-  if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0))
+  stateSeed = gSlotBase;
+  updateMenuNavigation(menu, 1);
+  if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0))
   {
-    func_802B183C(stateSeed);
+    playMenuClickSound(stateSeed);
     switch (*((u8 *) (((char *) menu) + 0x1B)))
     {
       case 0:
@@ -53,8 +53,8 @@ extern u16 D_80348BA2;
         else
         {
           sGameMode = 0x10;
-          func_802B183C(stateSeed);
-          keepMenuOpen = func_802CD1F4(menu, 8);
+          playMenuClickSound(stateSeed);
+          keepMenuOpen = setMenuState(menu, 8);
         }
       }
       else
@@ -80,11 +80,11 @@ extern u16 D_80348BA2;
         break;
 
       case 3:
-        func_802C9D00(menu);
+        initMenuModelPreview(menu);
         break;
 
       case 4:
-        func_802CA21C(menu);
+        initMusicMenuState(menu);
         break;
 
       case 5:
@@ -105,7 +105,7 @@ extern u16 D_80348BA2;
   }
   else
   {
-    func_80223FC4(0, 0x4000);
+    isButtonJustPressed(0, 0x4000);
   }
   return keepMenuOpen;
 }

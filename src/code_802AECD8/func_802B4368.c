@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021BAE0(s32);                         /* extern */
+M2C_UNK uvDobjFreeId(s32);                         /* extern */
 M2C_UNK func_80317D20();                            /* extern */
 
 void func_802B4368(void *arg0) {
@@ -23,7 +23,7 @@ void func_802B4368(void *arg0) {
     func_80317D20();
     temp_a0 = M2C_FIELD(arg0, s32 *, 4);
     if (temp_a0 != 0xFFFF) {
-        func_8021BAE0(temp_a0);
+        uvDobjFreeId(temp_a0);
         M2C_FIELD(arg0, s32 *, 4) = 0xFFFF;
     }
 }

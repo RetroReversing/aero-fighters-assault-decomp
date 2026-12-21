@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 f32 func_80318490(void *, s32);
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_80347620;
 s32 func_803198D0(void *arg0)
 {
@@ -13,14 +13,14 @@ s32 func_803198D0(void *arg0)
   var_s3 = 0;
   var_fs0 = D_80347620;
  var_s0 = 0; do {
-    temp_a1 = *((s32 *) (((char *) (D_8032B734 + var_s0)) + 0x7050));
+    temp_a1 = *((s32 *) (((char *) (gVehicleManager + var_s0)) + 0x7050));
     if (temp_a1 != 0)
     {
       temp_fv0 = func_80318490(arg0, temp_a1);
       if (temp_fv0 < var_fs0)
       {
         var_fs0 = temp_fv0;
-        var_s3 = *((s32 *) (((char *) (D_8032B734 + var_s0)) + 0x7050));
+        var_s3 = *((s32 *) (((char *) (gVehicleManager + var_s0)) + 0x7050));
       }
     }
     var_s0 += 4;

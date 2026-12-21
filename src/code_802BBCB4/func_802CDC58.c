@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021BAE0(s32);                    /* extern */
+M2C_UNK uvDobjFreeId(s32);                    /* extern */
 
 void func_802CDC58(void *arg0) {
     s32 temp_a1;
 
     temp_a1 = M2C_FIELD(arg0, s32 *, 4);
     if (temp_a1 != 0xFFFF) {
-        func_8021BAE0(temp_a1);
+        uvDobjFreeId(temp_a1);
     }
 }
 

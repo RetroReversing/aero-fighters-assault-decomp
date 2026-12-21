@@ -6,12 +6,12 @@ void mtxRotateAxis(void *, f32, s32);
 s32 math_mtx4Identity(void *);
 extern f32 D_80341EF8[];
 extern f32 D_80341EFC[];
-void func_802C8074(Obj *arg0, f32 (*arg1)[4]) {
+/* Builds a 4x4 transform for the current part: identity, translation from its position, then two axis rotations from its angles (converted from degrees). */ void func_802C8074(Obj *obj, f32 (*arg1)[4]) {
     math_mtx4Identity(arg1);
-    arg1[3][0] = arg0->pos[arg0->idx].x;
-    arg1[3][1] = arg0->pos[arg0->idx].y;
-    arg1[3][2] = arg0->pos[arg0->idx].z;
-    mtxRotateAxis(arg1, arg0->a[arg0->idx] * D_80341EF8[0], 0x7A);
-    mtxRotateAxis(arg1, arg0->b[arg0->idx] * D_80341EFC[0], 0x78);
+    arg1[3][0] = obj->pos[obj->idx].x;
+    arg1[3][1] = obj->pos[obj->idx].y;
+    arg1[3][2] = obj->pos[obj->idx].z;
+    mtxRotateAxis(arg1, obj->a[obj->idx] * D_80341EF8[0], 0x7A);
+    mtxRotateAxis(arg1, obj->b[obj->idx] * D_80341EFC[0], 0x78);
 }
 

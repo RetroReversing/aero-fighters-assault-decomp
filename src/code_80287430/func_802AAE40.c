@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802A3120(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
-M2C_UNK func_802E8C80(void *, s32, s32, s32, f32, f32, s32, s32, s32); /* extern */
+void *acquirePoolSlotB(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK initProjectile(void *, s32, s32, s32, f32, f32, s32, s32, s32); /* extern */
 extern M2C_UNK D_803261D8;
 
 void *func_802AAE40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     u8 *temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = func_802A3120(arg0 + 0x6CE0, arg0 + 0x6D44, 0x19, arg0 + 0x6D45, &D_803261D8);
+    temp_v0 = acquirePoolSlotB(arg0 + 0x6CE0, arg0 + 0x6D44, 0x19, arg0 + 0x6D45, &D_803261D8);
     if (temp_v0 != NULL) {
-        do { func_802E8C80(temp_v0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8); } while (0);
+        do { initProjectile(temp_v0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8); } while (0);
         temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x7C);
         M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(temp_v0_2, s16 *, 0x28) + temp_v0, 1);
     }

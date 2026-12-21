@@ -19,44 +19,44 @@ extern f32 m2c_fbits;
 
 void *func_8022BE54(M2C_UNK);                       /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK, s32);     /* extern */
-f32 func_8023499C();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
 M2C_UNK func_803085E8(void *);                      /* extern */
 M2C_UNK func_80311A44(void *);                      /* extern */
 extern M2C_UNK D_8032B488;
 extern M2C_UNK D_80346FD0;
 
-void *func_80312E24(u8 *arg0) {
-    f32 temp_fv1;
-    s32 var_s1;
-    void *temp_v0_2;
-    u8 *var_s0;
+/* Allocates (if obj is NULL) and initializes a 0x61C-byte object, then fills its 50-entry particle pool with 0x2C-byte particles of random speed clamped to 1.5..5.0. */ void *func_80312E24(u8 *obj) {
+    f32 speed;
+    s32 i;
+    void *particle;
+    u8 *slot;
 
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x61C)) != NULL)) {
-        func_803085E8(arg0);
-        M2C_FIELD(arg0, M2C_UNK **, 0x6C) = &D_80346FD0;
-        func_80311A44(arg0 + 0x70);
-        M2C_FIELD(arg0, s32 *, 0x3F8) = 0;
-        M2C_FIELD(arg0, s8 *, 0x548) = 0;
-        M2C_FIELD(arg0, s8 *, 0x549) = 0;
-        for (var_s1 = 0, var_s0 = arg0; var_s1 != 0x32; var_s1 += 1, var_s0 += 4) {
-            M2C_FIELD(var_s0, M2C_UNK **, 0x550) = NULL;
-            M2C_FIELD(var_s0, M2C_UNK **, 0x550) = func_8022BE54(0x2C);
-            if (arg0 == (void *)-0x550) {
-                debugPrintf(&D_8032B488, 0x2C, var_s1);
+    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0x61C)) != NULL)) {
+        func_803085E8(obj);
+        M2C_FIELD(obj, M2C_UNK **, 0x6C) = &D_80346FD0;
+        func_80311A44(obj + 0x70);
+        M2C_FIELD(obj, s32 *, 0x3F8) = 0;
+        M2C_FIELD(obj, s8 *, 0x548) = 0;
+        M2C_FIELD(obj, s8 *, 0x549) = 0;
+        for (i = 0, slot = obj; i != 0x32; i += 1, slot += 4) {
+            M2C_FIELD(slot, M2C_UNK **, 0x550) = NULL;
+            M2C_FIELD(slot, M2C_UNK **, 0x550) = func_8022BE54(0x2C);
+            if (obj == (void *)-0x550) {
+                debugPrintf(&D_8032B488, 0x2C, i);
             } else {
-                M2C_FIELD(M2C_FIELD(var_s0, M2C_UNK **, 0x550), s32 *, 0x1C) = 0xFFFF;
-                M2C_FIELD(M2C_FIELD(var_s0, M2C_UNK **, 0x550), f32 *, 0x24) = (f32) (func_8023499C() * 5.0f);
-                temp_v0_2 = M2C_FIELD(var_s0, M2C_UNK **, 0x550);
-                temp_fv1 = M2C_FIELD(temp_v0_2, f32 *, 0x24);
-                if (temp_fv1 < 1.5f) {
-                    M2C_FIELD(temp_v0_2, f32 *, 0x24) = 1.5f;
-                } else if (temp_fv1 > 5.0f) {
-                    M2C_FIELD(temp_v0_2, f32 *, 0x24) = 5.0f;
+                M2C_FIELD(M2C_FIELD(slot, M2C_UNK **, 0x550), s32 *, 0x1C) = 0xFFFF;
+                M2C_FIELD(M2C_FIELD(slot, M2C_UNK **, 0x550), f32 *, 0x24) = (f32) (randomUnitFloat() * 5.0f);
+                particle = M2C_FIELD(slot, M2C_UNK **, 0x550);
+                speed = M2C_FIELD(particle, f32 *, 0x24);
+                if (speed < 1.5f) {
+                    M2C_FIELD(particle, f32 *, 0x24) = 1.5f;
+                } else if (speed > 5.0f) {
+                    M2C_FIELD(particle, f32 *, 0x24) = 5.0f;
                 }
             }
         }
     }
-    return arg0;
+    return obj;
 }
 

@@ -1,41 +1,41 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-extern char D_803291C4[];
-extern char D_803291D4[];
-extern char D_803291E4[];
+extern char sSpawnZoneObjIds[];
+extern char sSpawnZoneX[];
+extern char sSpawnZoneY[];
 f32 func_8022ADA8(f32, f32);
-void func_8022EE60(s32, s32, s32 **);
+void uvSobjGetIds(s32, s32, s32 **);
 void func_802AF1D4(s32, s32, s32, f32 *, s32, s32);
 s32 func_802AEFA8(s32);
 void math_mtx4Identity(void *);
 
-void func_802FD4E4(u8 *arg0) {
-    s32 var_s1;
-    f32 sp7C[16];
-    s32 temp_s0;
-    s32 *temp_v1;
-    s32 *temp_v0;
+/* Checks the four spawn zones; when the tracked object is within 125 units of an unactivated zone, marks it and activates the matching sobj at that zone's position. */ void func_802FD4E4(u8 *world) {
+    s32 zoneIndex;
+    f32 objMtx[16];
+    s32 slotOffset;
+    s32 *obj;
+    s32 *objClass;
 
-    var_s1 = 0;
+    zoneIndex = 0;
     do {
-        temp_s0 = var_s1 * 4;
-        if (((u8 *) (arg0 + 0x8000) + var_s1 * 1)[0x1B1C] == 0) {
-            f32 *temp_s3;
-            temp_v1 = *(s32 **)(arg0 + temp_s0 + 0x9B0C);
-            temp_v0 = *(s32 **)((s8 *)temp_v1 + 0x1A0);
-            temp_s3 = (f32 *)(temp_s0 + D_803291D4);
-            (*(void (**)(void *, void *))((s8 *)temp_v0 + 0x64))((s8 *)(*(s32 **)(arg0 + temp_s0 + 0x9B0C)) + *(s16 *)((s8 *)temp_v0 + 0x60), sp7C);
-            if (func_8022ADA8(*temp_s3 - sp7C[12], *((f32 *)(temp_s0 + D_803291E4)) - sp7C[13]) < 125.0f) {
-                s32 *sp68;
-                ((u8 *) (arg0 + 0x8000) + var_s1 * 1)[0x1B1C] = 1;
-                func_8022EE60(func_802AEFA8(*(s32 *)(arg0 + 0x14)), *(s32 *)(temp_s0 + D_803291C4), &sp68);
-                math_mtx4Identity(sp7C);
-                sp7C[12] = *temp_s3;
-                sp7C[13] = *(f32 *)(temp_s0 + D_803291E4);
-                func_802AF1D4(*(s32 *)(arg0 + 0x14), *sp68, 0, sp7C, 5, 1);
+        slotOffset = zoneIndex * 4;
+        if (((u8 *) (world + 0x8000) + zoneIndex * 1)[0x1B1C] == 0) {
+            f32 *zonePos;
+            obj = *(s32 **)(world + slotOffset + 0x9B0C);
+            objClass = *(s32 **)((s8 *)obj + 0x1A0);
+            zonePos = (f32 *)(slotOffset + sSpawnZoneX);
+            (*(void (**)(void *, void *))((s8 *)objClass + 0x64))((s8 *)(*(s32 **)(world + slotOffset + 0x9B0C)) + *(s16 *)((s8 *)objClass + 0x60), objMtx);
+            if (func_8022ADA8(*zonePos - objMtx[12], *((f32 *)(slotOffset + sSpawnZoneY)) - objMtx[13]) < 125.0f) {
+                s32 *idList;
+                ((u8 *) (world + 0x8000) + zoneIndex * 1)[0x1B1C] = 1;
+                uvSobjGetIds(func_802AEFA8(*(s32 *)(world + 0x14)), *(s32 *)(slotOffset + sSpawnZoneObjIds), &idList);
+                math_mtx4Identity(objMtx);
+                objMtx[12] = *zonePos;
+                objMtx[13] = *(f32 *)(slotOffset + sSpawnZoneY);
+                func_802AF1D4(*(s32 *)(world + 0x14), *idList, 0, objMtx, 5, 1);
             }
         }
-        var_s1 += 1;
-    } while (var_s1 != 4);
+        zoneIndex += 1;
+    } while (zoneIndex != 4);
 }
 

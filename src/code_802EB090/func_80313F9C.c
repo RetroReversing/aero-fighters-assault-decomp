@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80313FE0(f32, s32);                    /* extern */
+M2C_UNK updateEntryMarks(f32, s32);                    /* extern */
 
 s32 func_80313F9C(s32 arg0, f32 arg1, s32 arg2) {
     if (arg2 < 0x32) {
         M2C_FIELD((arg0 + (arg2 * 4)), f32 *, 0x480) = arg1;
-        func_80313FE0(arg1, arg2);
+        updateEntryMarks(arg1, arg2);
         return 1;
     }
     return 0;

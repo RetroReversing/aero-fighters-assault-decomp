@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802F834C(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    M2C_FIELD(arg0, s32 *, 0x134) = (s32) ((s32) ((f64) (10.0f * ((6.0f - arg1) / 6.0f)) + 0.5) * 0x4E20);
-    M2C_FIELD(arg0, s32 *, 0x138) = (s32) ((s32) ((f64) (10.0f * ((6.0f - arg2) / 6.0f)) + 0.5) * 0x4E20);
-    M2C_FIELD(arg0, s32 *, 0x13C) = (s32) ((s32) ((f64) (10.0f * ((4.0f - arg3) / 4.0f)) + 0.5) * 0x4E20);
-    M2C_FIELD(arg0, s32 *, 0x140) = (s32) ((s32) ((f64) (10.0f * ((4.0f - arg4) / 4.0f)) + 0.5) * 0x4E20);
-    M2C_FIELD(arg0, s32 *, 0x144) = (s32) ((s32) ((f64) (10.0f * ((10.0f - arg5) / 10.0f)) + 0.5) * 0x4E20);
+/* Stores five gauge levels in a stats block at +0x134..+0x144. Each input is a deviation from its maximum (6, 6, 4, 4, 10); it becomes a 0..10 level, rounded and scaled by 20000 (0x4E20). */ void func_802F834C(void *stats, f32 devX, f32 devZ, f32 devA, f32 devB, f32 devC) {
+    M2C_FIELD(stats, s32 *, 0x134) = (s32) ((s32) ((f64) (10.0f * ((6.0f - devX) / 6.0f)) + 0.5) * 0x4E20);
+    M2C_FIELD(stats, s32 *, 0x138) = (s32) ((s32) ((f64) (10.0f * ((6.0f - devZ) / 6.0f)) + 0.5) * 0x4E20);
+    M2C_FIELD(stats, s32 *, 0x13C) = (s32) ((s32) ((f64) (10.0f * ((4.0f - devA) / 4.0f)) + 0.5) * 0x4E20);
+    M2C_FIELD(stats, s32 *, 0x140) = (s32) ((s32) ((f64) (10.0f * ((4.0f - devB) / 4.0f)) + 0.5) * 0x4E20);
+    M2C_FIELD(stats, s32 *, 0x144) = (s32) ((s32) ((f64) (10.0f * ((10.0f - devC) / 10.0f)) + 0.5) * 0x4E20);
 }

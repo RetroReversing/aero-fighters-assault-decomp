@@ -1,22 +1,22 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_80204530();
+s32 calcPoolReserveBytes();
 extern u32 gHeapResetMark;
 extern char D_80349530[];
 extern s32 func_802000A0;
-void func_8022B088(void)
+/* Zeroes the heap words from gHeapResetMark up to the end of the heap regions it falls in, so allocations start clean. */ void func_8022B088(void)
 {
-  u32 var_a1;
+  u32 addr;
   u32 __repair_phase_var_a1;
   void *temp_v0;
   u32 *__base_D_80275F84;
   __base_D_80275F84 = &gHeapResetMark;
-  var_a1 = (u32) (*__base_D_80275F84);
-  if (var_a1 < 0x800DA801U)
+  addr = (u32) (*__base_D_80275F84);
+  if (addr < 0x800DA801U)
   {
     __base_D_80275F84 = &gHeapResetMark;
-    __repair_phase_var_a1 = var_a1;
-    if (var_a1 < 0x800DA800U)
+    __repair_phase_var_a1 = addr;
+    if (addr < 0x800DA800U)
     {
       do
       {
@@ -28,7 +28,7 @@ void func_8022B088(void)
   }
   else
   {
-    __repair_phase_var_a1 = func_80204530() + 0x80000400;
+    __repair_phase_var_a1 = calcPoolReserveBytes() + 0x80000400;
     if (__repair_phase_var_a1 < 0x800DA800U)
     {
       do
@@ -39,12 +39,12 @@ void func_8022B088(void)
       while (__repair_phase_var_a1 < 0x800DA800U);
     }
   }
-  var_a1 = *__base_D_80275F84;
-  if ((var_a1 >= 0x80125801U) && (var_a1 < ((u32) (&func_802000A0))))
+  addr = *__base_D_80275F84;
+  if ((addr >= 0x80125801U) && (addr < ((u32) (&func_802000A0))))
   {
     __base_D_80275F84 = &gHeapResetMark;
-    __repair_phase_var_a1 = var_a1;
-    if (var_a1 < ((u32) (&func_802000A0)))
+    __repair_phase_var_a1 = addr;
+    if (addr < ((u32) (&func_802000A0)))
     {
       __base_D_80275F84 = &gHeapResetMark;
       do
@@ -53,7 +53,7 @@ void func_8022B088(void)
         *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;
       }
       while (__repair_phase_var_a1 < ((u32) (&func_802000A0)));
-      var_a1 = *__base_D_80275F84;
+      addr = *__base_D_80275F84;
     }
   }
   else
@@ -67,14 +67,14 @@ void func_8022B088(void)
         *((s32 *) (((char *) __repair_phase_var_a1) + (-4))) = 0;
       }
       while (__repair_phase_var_a1 < ((u32) (&func_802000A0)));
-      var_a1 = *__base_D_80275F84;
+      addr = *__base_D_80275F84;
     }
   }
   temp_v0 = D_80349530 + 1;
-  if (var_a1 >= ((u32) temp_v0))
+  if (addr >= ((u32) temp_v0))
   {
-    __repair_phase_var_a1 = var_a1;
-    if (var_a1 < 0x803DA800U)
+    __repair_phase_var_a1 = addr;
+    if (addr < 0x803DA800U)
     {
       do
       {

@@ -8,22 +8,25 @@ extern s32 debugPrintf(void *);
 extern u8 sStrUnknownEventPosted[];
 extern Rec gAudioEventCallbackTable[];
 
-void func_80203C18(s32 arg0, s32 arg1) {
-    Rec *rec;
+/* Calls every callback registered for an audio event id, passing the event id, the callback's own value and arg. Ids past 0x22 are reported and dropped. */
+void func_80203C18(s32 eventId, s32 arg)
+{
+    Rec *record;
     s32 count;
     s32 i;
     Ent buf[4];
 
-    if (arg0 >= 0x23) {
+    if (eventId >= 0x23) {
         debugPrintf(sStrUnknownEventPosted);
         return;
     }
-    rec = &gAudioEventCallbackTable[arg0];
-    count = rec->count;
+    record = &gAudioEventCallbackTable[eventId];
+    count = record->count;
     for (i = 0; i < count; i++) {
-        buf[i] = rec->ent[i];
+        buf[i] = record->ent[i];
     }
     for (i = 0; i < count; i++) {
-        buf[i].fn(arg0, buf[i].val, arg1);
+        buf[i].fn(eventId, buf[i].val, arg);
     }
 }
+

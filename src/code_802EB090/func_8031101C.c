@@ -20,20 +20,20 @@ extern f32 m2c_fbits;
 
 void copy_matrix(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-f32 func_802CF808(f32 *, void *);               /* extern */
+f32 getVertAngleBetween(f32 *, void *);               /* extern */
 M2C_UNK mtxRotateAxis(void *, f32, M2C_UNK);        /* extern */
-extern f32 D_80346B28;
-extern f32 D_80346B2C;
+extern f32 kSpeedRollScale;
+extern f32 kPitchBias;
 
 #define SQ(x) ((x)*(x))
-void func_8031101C(void *arg0, void *arg1, f32 arg2) {
-    f32 sp30[16];
-    f32 sq;
-    copy_matrix(sp30, arg1);
-    mtxTranslateBy(arg1, 0.0f, arg2, 8.0f);
-    sq = M2C_FIELD(arg0, f32 *, 0x20) * M2C_FIELD(arg0, f32 *, 0x20);
-    mtxRotateAxis(arg1, sq * D_80346B28, 0x7A);
-    mtxTranslateBy(arg1, 0.0f, -sq * 80.0f, sq * 5.0f);
-    mtxRotateAxis(arg1, func_802CF808(sp30, arg1) + D_80346B2C, 0x78);
+/* Builds the object's matrix from its speed (obj+0x20): a roll and a pitch tilt, plus a translation that drops with speed; the pitch is aimed from savedMtx toward mtx. */ void func_8031101C(void *obj, void *mtx, f32 yOffset) {
+    f32 savedMtx[16];
+    f32 speedSq;
+    copy_matrix(savedMtx, mtx);
+    mtxTranslateBy(mtx, 0.0f, yOffset, 8.0f);
+    speedSq = M2C_FIELD(obj, f32 *, 0x20) * M2C_FIELD(obj, f32 *, 0x20);
+    mtxRotateAxis(mtx, speedSq * kSpeedRollScale, 0x7A);
+    mtxTranslateBy(mtx, 0.0f, -speedSq * 80.0f, speedSq * 5.0f);
+    mtxRotateAxis(mtx, getVertAngleBetween(savedMtx, mtx) + kPitchBias, 0x78);
 }
 

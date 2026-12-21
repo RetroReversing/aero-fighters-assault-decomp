@@ -1,11 +1,11 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 void func_8021BA1C(s32 arg0, s32 arg1);
-void func_8021BAE0(s32 arg0);
-void func_802AFD80(void *arg0, s32 arg1, s32 arg2);
+void uvDobjFreeId(s32 arg0);
+void releaseObjectSlots(void *arg0, s32 arg1, s32 arg2);
 f32 func_803116F0(u8 *arg0);
 f32 scaleByLevelGap(u8 *arg0, s32 arg1, f32 arg2, f32 arg3);
-extern void *D_8032B734;
+extern void *gVehicleManager;
 extern f32 D_80346FC4;
 
 /* Updates the lock-on timers of a tracker: counts down timers for the target with the given id, releases targets whose timer runs out, drops the target if it is removed, then refreshes the ratio at +0x4C. Returns 2 if a timer expired, 1 if a target was removed, else 0. */ s32 func_803121C0(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
@@ -31,7 +31,7 @@ extern f32 D_80346FC4;
                     *(f32 *)(((u8 *) (arg0) + i * 4) + 0x2AC) = 0.0f;
                     func_8021BA1C(*(s32 *)(((u8 *) (arg0) + i * 4) + 0x290), 3);
                     event = 2;
-                    func_802AFD80(D_8032B734, *(s32 *)(((u8 *) (arg0) + i * 4) + 0x2E4), 1);
+                    releaseObjectSlots(gVehicleManager, *(s32 *)(((u8 *) (arg0) + i * 4) + 0x2E4), 1);
                     *(s32 *)(arg0 + 0x378) -= 1;
                 }
                 count = *(s32 *)(arg0 + 0x300);
@@ -46,7 +46,7 @@ extern f32 D_80346FC4;
             *(f32 *)(arg0 + 0x284) = 0.0f;
             func_8021BA1C(*(s32 *)(arg0 + 0x280), 3);
             event = 2;
-            func_802AFD80(D_8032B734, *(s32 *)(arg0 + 0x28C), 1);
+            releaseObjectSlots(gVehicleManager, *(s32 *)(arg0 + 0x28C), 1);
             *(s32 *)(arg0 + 0x378) -= 1;
         }
     }
@@ -56,7 +56,7 @@ extern f32 D_80346FC4;
             slotId = *(s32 *)(var_s0_2 + 0x304);
             if (targetId == slotId) {
                 event = 1;
-                func_8021BAE0(slotId);
+                uvDobjFreeId(slotId);
                 *(s32 *)(var_s0_2 + 0x304) = 0xFFFF;
                 *(s32 *)(arg0 + 0x378) -= 1;
             }

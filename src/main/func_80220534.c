@@ -10,14 +10,14 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 extern f32 gFadeBlendAmount;
 extern Gfx *gDisplayListPtr;
 
-void func_80220534(f32 arg0) {
-    if (arg0 < 0.0f) {
-        arg0 = 0.0f;
-    } else if (arg0 > 0.996f) {
-        arg0 = 0.996f;
+/* Clamps the screen fade amount to 0 to 0.996, stores it, and emits the matching fog display-list commands (none when the fade is zero). */ void func_80220534(f32 fade) {
+    if (fade < 0.0f) {
+        fade = 0.0f;
+    } else if (fade > 0.996f) {
+        fade = 0.996f;
     }
-    gFadeBlendAmount = arg0;
-    if (arg0 > 0.0f) {
+    gFadeBlendAmount = fade;
+    if (fade > 0.0f) {
         gRawWords(gDisplayListPtr++, 0xB7000000, 0x10000);
         gSPFogPosition(gDisplayListPtr++, (s32)(gFadeBlendAmount * 1000.0f), 1000);
     } else {

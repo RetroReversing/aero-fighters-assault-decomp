@@ -6,94 +6,94 @@ extern s32 sUvSysPropsUnknownPropIdMsg[];
 extern s8 gPoolConfig[];
 void debugPrintf(void *, ...);
 
-void func_80231D58(s32 arg0, ...) {
-    u8 *ap;
-    s32 key;
-    s32 val;
+/* Sets pool config properties from a variadic list of (propId, value) pairs ending in 0; each id picks the gPoolConfig field it writes, unknown ids are logged. */ void func_80231D58(s32 firstId, ...) {
+    u8 *argPtr;
+    s32 propId;
+    s32 propValue;
 
     if (gSysInitDone != 0) {
         debugPrintf(sUvSysPropsOrderErrorMsg);
     }
-    key = arg0;
-    ap = (u8 *)(&arg0 + 1);
-    while (key != 0) {
-        ap = (u8 *)(((u32)ap + 3) & ~3);
-        ap += 4;
-        val = *(s32 *)(ap - 4);
-        switch (key) {
+    propId = firstId;
+    argPtr = (u8 *)(&firstId + 1);
+    while (propId != 0) {
+        argPtr = (u8 *)(((u32)argPtr + 3) & ~3);
+        argPtr += 4;
+        propValue = *(s32 *)(argPtr - 4);
+        switch (propId) {
         case 14:
-            *(s16 *)(gPoolConfig + 0x20) = val;
+            *(s16 *)(gPoolConfig + 0x20) = propValue;
             break;
         case 15:
-            *(s16 *)(gPoolConfig + 0x22) = val;
+            *(s16 *)(gPoolConfig + 0x22) = propValue;
             break;
         case 16:
-            *(s16 *)(gPoolConfig + 0x24) = val;
+            *(s16 *)(gPoolConfig + 0x24) = propValue;
             break;
         case 17:
-            *(s16 *)(gPoolConfig + 0x26) = val;
+            *(s16 *)(gPoolConfig + 0x26) = propValue;
             break;
         case 18:
-            *(s16 *)(gPoolConfig + 0x28) = val;
+            *(s16 *)(gPoolConfig + 0x28) = propValue;
             break;
         case 19:
-            *(s16 *)(gPoolConfig + 0x2A) = val;
+            *(s16 *)(gPoolConfig + 0x2A) = propValue;
             break;
         case 20:
-            *(s16 *)(gPoolConfig + 0x2C) = val;
+            *(s16 *)(gPoolConfig + 0x2C) = propValue;
             break;
         case 21:
-            *(s16 *)(gPoolConfig + 0x36) = val;
+            *(s16 *)(gPoolConfig + 0x36) = propValue;
             break;
         case 22:
-            *(s16 *)(gPoolConfig + 0x2E) = val;
+            *(s16 *)(gPoolConfig + 0x2E) = propValue;
             break;
         case 34:
-            *(s16 *)(gPoolConfig + 0x30) = val;
+            *(s16 *)(gPoolConfig + 0x30) = propValue;
             break;
         case 35:
-            *(s16 *)(gPoolConfig + 0x32) = val;
+            *(s16 *)(gPoolConfig + 0x32) = propValue;
             break;
         case 23:
-            *(s16 *)(gPoolConfig + 0x38) = val;
+            *(s16 *)(gPoolConfig + 0x38) = propValue;
             break;
         case 24:
-            *(s16 *)(gPoolConfig + 0x3A) = val;
+            *(s16 *)(gPoolConfig + 0x3A) = propValue;
             break;
         case 25:
-            *(s16 *)(gPoolConfig + 0x3C) = val;
+            *(s16 *)(gPoolConfig + 0x3C) = propValue;
             break;
         case 27:
-            *(s16 *)(gPoolConfig + 0x34) = val;
+            *(s16 *)(gPoolConfig + 0x34) = propValue;
             break;
         case 28:
-            *(s16 *)(gPoolConfig + 0x3E) = val;
+            *(s16 *)(gPoolConfig + 0x3E) = propValue;
             break;
         case 29:
-            *(s16 *)(gPoolConfig + 0x42) = val;
+            *(s16 *)(gPoolConfig + 0x42) = propValue;
             break;
         case 30:
-            *(s16 *)(gPoolConfig + 0x40) = val;
+            *(s16 *)(gPoolConfig + 0x40) = propValue;
             break;
         case 31:
-            *(s16 *)(gPoolConfig + 0x44) = val;
+            *(s16 *)(gPoolConfig + 0x44) = propValue;
             break;
         case 32:
-            *(s16 *)(gPoolConfig + 0x46) = val;
+            *(s16 *)(gPoolConfig + 0x46) = propValue;
             break;
         case 33:
-            *(s16 *)(gPoolConfig + 0x48) = val;
+            *(s16 *)(gPoolConfig + 0x48) = propValue;
             break;
         case 36:
-            *(s16 *)(gPoolConfig + 0x18) = val;
+            *(s16 *)(gPoolConfig + 0x18) = propValue;
             break;
         default:
-            debugPrintf(sUvSysPropsUnknownPropIdMsg, key);
+            debugPrintf(sUvSysPropsUnknownPropIdMsg, propId);
             break;
         }
-        ap = (u8 *)(((u32)ap + 3) & ~3);
-        key = *(s32 *)ap;
-        ap += 4;
+        argPtr = (u8 *)(((u32)argPtr + 3) & ~3);
+        propId = *(s32 *)argPtr;
+        argPtr += 4;
     }
 }
 

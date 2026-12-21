@@ -3,9 +3,9 @@
 typedef struct { s16 off; s16 pad; void (*fn)(); } M2C_VTableEntry;
 void func_80289B20();
 void func_8028AD1C();
-void func_8028C218();
+void releaseSlot();
 void func_8029166C();
-void func_802BCAA8();
+void freeSpriteSet();
 void func_802D730C();
 void func_802FA1D4();
 void func_80309050();
@@ -16,7 +16,7 @@ void func_8028A790();
 void func_8029DB7C();
 void func_8029EF80();
 void func_802B3474();
-void func_802B3958();
+void resetVehicleParts();
 void func_802C1164();
 void func_802C63B0();
 void func_802D709C();
@@ -79,7 +79,7 @@ void func_802B0AC4(u8 *arg0)
         p = arg0;
         do {
             if (*(s32 *)(p + 0x6888) != 0) {
-                func_802B3958(*(s32 *)(p + 0x68A4));
+                resetVehicleParts(*(s32 *)(p + 0x68A4));
                 *(s32 *)(p + 0x68A4) = 0;
             }
             i += 1;
@@ -125,11 +125,11 @@ void func_802B0AC4(u8 *arg0)
     }
     *(u8 *)(arg0 + 0x70F0) = 0;
     *(s8 *)(arg0 + 0x70F1) = 0;
-    CLEAR_LIST(0x704C, 0x704D, 0x6FC0, func_8028C218)
-    CLEAR_LIST(0x6F90, 0x6F91, 0x6F04, func_8028C218)
+    CLEAR_LIST(0x704C, 0x704D, 0x6FC0, releaseSlot)
+    CLEAR_LIST(0x6F90, 0x6F91, 0x6F04, releaseSlot)
     *(s32 *)(arg0 + 0x6F00) = 0;
     *(s32 *)(arg0 + 0x6FBC) = 0;
-    func_802BCAA8(arg0 + 0x4B88);
+    freeSpriteSet(arg0 + 0x4B88);
     if ((s32)sGameMode < 0x10) {
         func_802E54E4(arg0 + 0x365C);
     }
@@ -140,7 +140,7 @@ void func_802B0AC4(u8 *arg0)
     }
     if (flag != 0) {
         func_802E54E4(arg0 + 0x4E3C);
-        func_802BCAA8(arg0 + 0x6368);
+        freeSpriteSet(arg0 + 0x6368);
     }
     VBLOCK(0x6CDC, 0x6CDD, 0x6C3C)
     VBLOCK(0x6EDC, 0x6EDD, 0x6E64)

@@ -1,8 +1,8 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_8022B2F4(s32, s32);
-s32 func_8022B374(s32 *);
-s32 func_8022B80C(s32, s32);
+s32 heapRangeIsFree(s32, s32);
+s32 uvJumpHeapPtr(s32 *);
+s32 allocFromImgBlocks(s32, s32);
 s32 debugPrintf(s32 *);
 extern s32 sMemAllocOutOfMemMsg;
 extern s32 gImgMemBlockIdx;
@@ -11,27 +11,27 @@ extern u32 gHeapCurPtr[];
 extern u32 gHeapEndAddr[];
 extern s32 gHeapOverflowBytes;
 
-s32 func_8022B948(s32 arg0, s32 arg1) {
-    s32 sp24;
-    u32 temp_t2;
+/* Allocates size bytes at the given alignment from the heap. Falls back to image memory blocks once the heap overflows. */
+s32 func_8022B948(s32 size, s32 align) {
+    s32 addr;
+    u32 newCur;
 
-    sp24 = ((gHeapCurPtr[0] + arg1) - 1) & ~(arg1 - 1);
+    addr = ((gHeapCurPtr[0] + align) - 1) & ~(align - 1);
     if (gHeapOverflowBytes != 0) {
-        return func_8022B80C(arg0, arg1);
+        return allocFromImgBlocks(size, align);
     }
-    if (func_8022B2F4(sp24, arg0) == 0) {
-        sp24 += arg0;
-        func_8022B374(&sp24);
+    if (heapRangeIsFree(addr, size) == 0) {
+        addr += size;
+        uvJumpHeapPtr(&addr);
     }
-    temp_t2 = sp24 + arg0;
-    gHeapCurPtr[0] = temp_t2;
+    newCur = addr + size;
+    gHeapCurPtr[0] = newCur;
     if (gHeapCurPtr[0] >= gHeapEndAddr[0]) {
         do { debugPrintf(&sMemAllocOutOfMemMsg); } while (0);
         gHeapCurPtr[0] = gImgMemBlockTable;
-        gHeapOverflowBytes += arg0;
+        gHeapOverflowBytes += size;
         gImgMemBlockIdx = 0;
-        return func_8022B80C(arg0, arg1);
+        return allocFromImgBlocks(size, align);
     }
-    return sp24;
+    return addr;
 }
-

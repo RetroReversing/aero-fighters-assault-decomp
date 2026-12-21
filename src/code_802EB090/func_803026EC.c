@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80301E20();                                /* extern */
+s32 isEmitterRefValid();                                /* extern */
 
 void func_803026EC(s32 arg0, void *arg1, u8 arg2) {
-    if (func_80301E20() != 0) {
+    if (isEmitterRefValid() != 0) {
         M2C_FIELD((arg0 + (M2C_FIELD(arg1, u8 *, 4) << 5)), u8 *, 0x1F) = arg2;
     }
 }

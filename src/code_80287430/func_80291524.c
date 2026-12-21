@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80302394(s32, s32);                    /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
 void func_80291524(s32 arg0) {
 s32 __repair_operand;
 
     s32 temp_s0;
 
-    __repair_operand = D_8032AA74;
+    __repair_operand = gSlotBase;
     temp_s0 = __repair_operand + 0x8F4;
     func_80302394(temp_s0, arg0 + 0x314);
     func_80302394(temp_s0, arg0 + 0x31C);

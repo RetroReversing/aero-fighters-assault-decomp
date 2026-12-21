@@ -7,9 +7,9 @@ s32 uvDobjSetFlags(s32, s32);
 s32 func_8021BA1C(s32, s32);
 s32 func_802A93AC(void *, s32, s32, s32, f32, s32, s32);
 s32 func_802A9928(void *, s32, s32, void *, s32, s32);
-s32 func_802B09E0(void *, s32, s32, void *);
+s32 checkLockDistance(void *, s32, s32, void *);
 s32 func_80308728(s32);
-f32 func_80318340(s32);
+f32 getStatCurrent(s32);
 s32 func_803183A0(s32);
 extern s8 sRetargetRequested;
 extern u8 sGameMode;
@@ -38,11 +38,11 @@ extern u8 sGameMode;
                                     *(f32 *)((u8 *)srcPos + 0x30), *(f32 *)((u8 *)srcPos + 0x34), *(f32 *)((u8 *)srcPos + 0x38),
                                     &hitInfo0, &hitInfo1, &hitInfo2)) > 0) &&
         ((candTarget = func_802A9928(state, candCount, hitInfo0, srcActor, mode, flags), target = candTarget) != 0)) {
-        func_802B09E0(state, target, mode, srcActor);
+        checkLockDistance(state, target, mode, srcActor);
         return target;
     } else {
         if (mode == 1) {
-            if ((*(s32 *)((u8 *)state + 0x6FBC) != 0) && (func_80318340(*(s32 *)((u8 *)state + 0x6FBC)) > 2.0f)) {
+            if ((*(s32 *)((u8 *)state + 0x6FBC) != 0) && (getStatCurrent(*(s32 *)((u8 *)state + 0x6FBC)) > 2.0f)) {
                 func_8021BA1C(func_803183A0(*(s32 *)((u8 *)state + 0x6FBC)), 1);
             }
         }
@@ -50,12 +50,12 @@ extern u8 sGameMode;
                              *(s32 *)((u8 *)srcPos + 0x30), *(f32 *)((u8 *)srcPos + 0x34), *(f32 *)((u8 *)srcPos + 0x38),
                              &hitInfo0, &hitInfo1, &hitInfo2);
         if (mode == 1) {
-            if ((*(s32 *)((u8 *)state + 0x6FBC) != 0) && (func_80318340(*(s32 *)((u8 *)state + 0x6FBC)) > 2.0f)) {
+            if ((*(s32 *)((u8 *)state + 0x6FBC) != 0) && (getStatCurrent(*(s32 *)((u8 *)state + 0x6FBC)) > 2.0f)) {
                 uvDobjSetFlags(func_803183A0(*(s32 *)((u8 *)state + 0x6FBC)), 3);
             }
         }
         if ((nextTarget > 0) && ((target = func_802A93AC(state, nextTarget, hitInfo0, weaponId, range, mode, flags)) != 0)) {
-            func_802B09E0(state, target, mode, srcActor);
+            checkLockDistance(state, target, mode, srcActor);
         } else {
             u8 gameMode = sGameMode;
             if ((target == 0) && ((gameMode == 7) || (*(s32 *)((u8 *)state + 0x7168) == 5))) {
@@ -63,7 +63,7 @@ extern u8 sGameMode;
                                      *(f32 *)((u8 *)srcPos + 0x30), *(f32 *)((u8 *)srcPos + 0x34), *(f32 *)((u8 *)srcPos + 0x38),
                                      &hitInfo0, &hitInfo1);
             }
-            func_802B09E0(state, target, mode, srcActor);
+            checkLockDistance(state, target, mode, srcActor);
         }
     }
     return target;

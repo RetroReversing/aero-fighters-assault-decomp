@@ -3,40 +3,40 @@
 void *func_802A2FF0(void *, void *, s32, void *, s32 *);
 void func_802B33C8(void *, s32);
 s32 func_802B344C(void *, s32 *);
-f32 func_802CF8D4(s32 *, s32);
+f32 approxPosDistance(s32 *, s32);
 extern s32 D_80326154;
 
-void *func_802AA8A4(u8 *arg0, s32 arg1) {
-    s32 var_s0;
-    s32 *__base;
-    char sp54[0x44];
-    u8 var_v1;
-    void *temp_a0;
-    void *temp_v0;
-    u8 *var_s1;
+/* Spawns a blast from the owner's pool of five, using the blast name table, unless one of the live blasts is still within 30 units of the target; returns the new blast or NULL. */ void *func_802AA8A4(u8 *owner, s32 target) {
+    s32 i;
+    s32 *names;
+    char info[0x44];
+    u8 count;
+    void *active;
+    void *blast;
+    u8 *slot;
 
-    var_v1 = *(u8 *)(arg0 + 0x67A8);
-    var_s0 = 0;
-    if (var_v1 > 0) {
-        var_s1 = arg0;
+    count = *(u8 *)(owner + 0x67A8);
+    i = 0;
+    if (count > 0) {
+        slot = owner;
         do {
-            temp_a0 = *(void **)(var_s1 + 0x6794);
-            if ((temp_a0 != NULL) && (*(u8 *)((u8 *)temp_a0 + 0x1E1) == 1)) {
-                func_802B344C(temp_a0, sp54);
-                if (func_802CF8D4(sp54, arg1) < 30.0f) {
+            active = *(void **)(slot + 0x6794);
+            if ((active != NULL) && (*(u8 *)((u8 *)active + 0x1E1) == 1)) {
+                func_802B344C(active, info);
+                if (approxPosDistance(info, target) < 30.0f) {
                     return NULL;
                 }
-                var_v1 = *(u8 *)(arg0 + 0x67A8);
+                count = *(u8 *)(owner + 0x67A8);
             }
-            var_s0 += 1;
-            var_s1 += 4;
-        } while (var_s0 < var_v1);
+            i += 1;
+            slot += 4;
+        } while (i < count);
     }
-    __base = &D_80326154;
-    temp_v0 = func_802A2FF0(arg0 + 0x6794, arg0 + 0x67A8, 5, arg0 + 0x67A9, __base);
-    if (temp_v0 != NULL) {
-        func_802B33C8(temp_v0, arg1);
-        *(s16 *)((u8 *)temp_v0 + 0x1E0) = 1;
+    names = &D_80326154;
+    blast = func_802A2FF0(owner + 0x6794, owner + 0x67A8, 5, owner + 0x67A9, names);
+    if (blast != NULL) {
+        func_802B33C8(blast, target);
+        *(s16 *)((u8 *)blast + 0x1E0) = 1;
     }
-    return temp_v0;
+    return blast;
 }

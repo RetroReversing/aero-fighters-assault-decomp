@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8021BAE0(s32);
-void func_80233D58(s32);
+void uvDobjFreeId(s32);
+void clearSpriteSlot(s32);
 void func_8028ECA4(s8 *);
 void func_8029025C(s8 *, s32);
 void func_802B0AC4(void *);
 void func_802CFEC0(s32);
 void func_802FA1D4(s8 *);
-void func_803023CC(s8 *);
-void func_80302AB0(s8 *);
+void initSelectorTable(s8 *);
+void resetSelectorBank(s8 *);
 
 void func_8028D608(void *arg0) {
     s8 *temp;
-    func_8021BAE0(M2C_FIELD(arg0, s32 *, 0x1B0));
-    func_80302AB0((s8*)*(void**)arg0 + 0x8F4);
-    func_803023CC((s8*)*(void**)arg0 + 0x8F4);
+    uvDobjFreeId(M2C_FIELD(arg0, s32 *, 0x1B0));
+    resetSelectorBank((s8*)*(void**)arg0 + 0x8F4);
+    initSelectorTable((s8*)*(void**)arg0 + 0x8F4);
     M2C_FIELD(arg0, u8 *, 0x130) = 0;
     func_8028ECA4((s8*)*(void**)arg0 + 0x78);
     func_802FA1D4((s8*)*(void**)arg0 + 0x10);
@@ -36,13 +36,13 @@ void func_8028D608(void *arg0) {
     func_8029025C((s8*)*(void**)arg0 + 0x78, 3);
     temp = (s8*)*(void**)arg0;
     *(s32*)(temp + 0x7168) = -1;
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x5C));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x60));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x64));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x68));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x6C));
+    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x5C));
+    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x60));
+    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x64));
+    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x68));
+    clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x6C));
     if (M2C_FIELD(arg0, u8 *, 0x230) != 0) {
-        func_80233D58(M2C_FIELD(arg0, s32 *, 0x234));
+        clearSpriteSlot(M2C_FIELD(arg0, s32 *, 0x234));
     }
     func_802CFEC0(0);
 }

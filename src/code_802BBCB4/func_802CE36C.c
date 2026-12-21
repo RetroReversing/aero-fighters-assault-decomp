@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK drawPakWarningScreen(s32);                         /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
 void func_802CE36C(void) {
-    drawPakWarningScreen(D_8032AA74);
+    drawPakWarningScreen(gSlotBase);
 }
 

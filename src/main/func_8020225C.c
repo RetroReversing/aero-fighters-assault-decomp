@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802011D0(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrint(M2C_UNK *);                   /* extern */
 M2C_UNK func_80202F38();                            /* extern */
 extern M2C_UNK sStrSoundEnd;
 
 void func_8020225C(void) {
-    func_802011D0(&sStrSoundEnd);
+    debugPrint(&sStrSoundEnd);
     func_80202F38();
 }
 

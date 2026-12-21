@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_80207130(M2C_UNK);                         /* extern */
-M2C_UNK func_8028EF24(s32);                         /* extern */
+f64 getTimerSeconds(M2C_UNK);                         /* extern */
+M2C_UNK drawTextRows(s32);                         /* extern */
 M2C_UNK func_80290650(s32);                         /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
 void func_802F8BB8(void *arg0) {
     s32 sp1C;
     f32 d;
 
-    sp1C = D_8032AA74;
-    d = func_80207130(0) - M2C_FIELD(arg0, f32 *, 0x5C);
+    sp1C = gSlotBase;
+    d = getTimerSeconds(0) - M2C_FIELD(arg0, f32 *, 0x5C);
     if (M2C_FIELD(arg0, f32 *, 0x3C) <= d) {
-        M2C_FIELD(arg0, f32 *, 0x5C) = (f32) func_80207130(0);
+        M2C_FIELD(arg0, f32 *, 0x5C) = (f32) getTimerSeconds(0);
         func_80290650(sp1C + 0x78);
     }
-    func_8028EF24(sp1C + 0x78);
+    drawTextRows(sp1C + 0x78);
 }
 

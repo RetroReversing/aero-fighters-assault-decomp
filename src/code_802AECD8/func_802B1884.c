@@ -6,32 +6,32 @@ s32 func_80211DA4(s32, f32, f32, f32, f32, f32, f32, s32 *, s32 *);
 s32 func_802151B8(f32, f32, f32, f32, f32, f32, s32 *, s32 *, s32 *);
 extern u8 sGameMode;
 
-s32 func_802B1884(u8 *arg0, u8 *arg1, u8 *arg2) {
-    s32 sp54;
-    s32 sp50;
-    s32 sp4C;
+/* Tests the line from one position to another against the world, returning 5 when something blocks it; which extra test runs depends on the game mode. */ s32 func_802B1884(u8 *owner, u8 *from, u8 *to) {
+    s32 result;
+    s32 world;
+    s32 hitCount;
     s32 sp48;
     s32 sp44;
     s32 sp40;
-    u8 d;
+    u8 mode;
 
-    sp54 = 0;
-    sp50 = func_80308728(*(void **)(arg0 + 0x65FC));
-    sp4C = func_802141C8(sp50, *(f32 *)(arg1 + 0x30), *(f32 *)(arg1 + 0x34), *(f32 *)(arg1 + 0x38), *(f32 *)(arg2 + 0x30), *(f32 *)(arg2 + 0x34), *(f32 *)(arg2 + 0x38), &sp48, &sp44, &sp40);
-    if (sp4C > 0) {
-        sp54 = 5;
+    result = 0;
+    world = func_80308728(*(void **)(owner + 0x65FC));
+    hitCount = func_802141C8(world, *(f32 *)(from + 0x30), *(f32 *)(from + 0x34), *(f32 *)(from + 0x38), *(f32 *)(to + 0x30), *(f32 *)(to + 0x34), *(f32 *)(to + 0x38), &sp48, &sp44, &sp40);
+    if (hitCount > 0) {
+        result = 5;
     }
-    if (sp54 == 0 && ((d = sGameMode) == 7 || *(s32 *)(arg0 + 0x7168) == 5)) {
-        sp54 = func_80211DA4(sp50, *(f32 *)(arg1 + 0x30), *(f32 *)(arg1 + 0x34), *(f32 *)(arg1 + 0x38), *(f32 *)(arg2 + 0x30), *(f32 *)(arg2 + 0x34), *(f32 *)(arg2 + 0x38), &sp48, &sp44);
-        if (sp4C > 0) {
-            sp54 = 5;
+    if (result == 0 && ((mode = sGameMode) == 7 || *(s32 *)(owner + 0x7168) == 5)) {
+        result = func_80211DA4(world, *(f32 *)(from + 0x30), *(f32 *)(from + 0x34), *(f32 *)(from + 0x38), *(f32 *)(to + 0x30), *(f32 *)(to + 0x34), *(f32 *)(to + 0x38), &sp48, &sp44);
+        if (hitCount > 0) {
+            result = 5;
         }
     }
-    if (sp54 == 0 && (d = sGameMode) == 3) {
-        if (func_802151B8(*(f32 *)(arg1 + 0x30), *(f32 *)(arg1 + 0x34), *(f32 *)(arg1 + 0x38), *(f32 *)(arg2 + 0x30), *(f32 *)(arg2 + 0x34), *(f32 *)(arg2 + 0x38), &sp48, &sp44, &sp40) > 0) {
-            sp54 = 5;
+    if (result == 0 && (mode = sGameMode) == 3) {
+        if (func_802151B8(*(f32 *)(from + 0x30), *(f32 *)(from + 0x34), *(f32 *)(from + 0x38), *(f32 *)(to + 0x30), *(f32 *)(to + 0x34), *(f32 *)(to + 0x38), &sp48, &sp44, &sp40) > 0) {
+            result = 5;
         }
     }
-    return sp54;
+    return result;
 }
 

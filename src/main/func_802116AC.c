@@ -20,23 +20,23 @@ extern void *gChanState;
 extern char sUvModelGetPosModelUndefinedMsg[];
 extern char sUvModelGetPosPartCountMsg[];
 
-void func_802116AC(s32 arg0, s32 arg1, void *arg2) {
-    void *temp_v0;
+/* Copies part partIndex's matrix of model modelId into outMtx and divides its translation by the model's scale (model+0x20); logs and returns if the model or part is missing. */ void func_802116AC(s32 modelId, s32 partIndex, void *outMtx) {
+    void *model;
     void *sp1C;
 
-    temp_v0 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (arg0 * 4));
-    if (temp_v0 == NULL) {
-        debugPrintf(sUvModelGetPosModelUndefinedMsg, arg0);
+    model = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (modelId * 4));
+    if (model == NULL) {
+        debugPrintf(sUvModelGetPosModelUndefinedMsg, modelId);
         return;
     }
-    if (arg1 >= (s32) M2C_FIELD(M2C_FIELD(temp_v0, void **, 8), u8 *, 4)) {
-        debugPrintf(sUvModelGetPosPartCountMsg, arg1, arg0);
+    if (partIndex >= (s32) M2C_FIELD(M2C_FIELD(model, void **, 8), u8 *, 4)) {
+        debugPrintf(sUvModelGetPosPartCountMsg, partIndex, modelId);
         return;
     }
-    sp1C = temp_v0;
-    copy_matrix(arg2, M2C_FIELD(temp_v0, s32 *, 0x14) + (arg1 << 6));
-    M2C_FIELD(arg2, f32 *, 0x30) = (f32) (M2C_FIELD(arg2, f32 *, 0x30) / M2C_FIELD(temp_v0, f32 *, 0x20));
-    M2C_FIELD(arg2, f32 *, 0x34) = (f32) (M2C_FIELD(arg2, f32 *, 0x34) / M2C_FIELD(temp_v0, f32 *, 0x20));
-    M2C_FIELD(arg2, f32 *, 0x38) = (f32) (M2C_FIELD(arg2, f32 *, 0x38) / M2C_FIELD(temp_v0, f32 *, 0x20));
+    sp1C = model;
+    copy_matrix(outMtx, M2C_FIELD(model, s32 *, 0x14) + (partIndex << 6));
+    M2C_FIELD(outMtx, f32 *, 0x30) = (f32) (M2C_FIELD(outMtx, f32 *, 0x30) / M2C_FIELD(model, f32 *, 0x20));
+    M2C_FIELD(outMtx, f32 *, 0x34) = (f32) (M2C_FIELD(outMtx, f32 *, 0x34) / M2C_FIELD(model, f32 *, 0x20));
+    M2C_FIELD(outMtx, f32 *, 0x38) = (f32) (M2C_FIELD(outMtx, f32 *, 0x38) / M2C_FIELD(model, f32 *, 0x20));
 }
 

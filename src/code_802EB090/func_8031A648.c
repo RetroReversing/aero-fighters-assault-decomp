@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8031A360();
-s32 func_8031A36C();
-s32 func_8031AA14();
+s32 getFxCount();
+s32 getFxRecord();
+s32 debugPrintVsfxName();
 
 void func_8031A648(void) {
     s16 var_s0;
 
     var_s0 = 0;
-    if (func_8031A360() > 0) {
+    if (getFxCount() > 0) {
         do {
-            func_8031AA14(func_8031A36C(var_s0));
+            debugPrintVsfxName(getFxRecord(var_s0));
             var_s0 += 1;
-        } while (var_s0 < func_8031A360());
+        } while (var_s0 < getFxCount());
     }
 }
 

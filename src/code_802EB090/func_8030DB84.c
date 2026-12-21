@@ -17,29 +17,29 @@ typedef s32 M2C_UNK32;
 M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_8021EC9C();                            /* extern */
+M2C_UNK flushSpriteDrawRequests();                            /* extern */
 s32 textCenteredX(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_80309D6C(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-extern M2C_UNK D_8032AB90;
-extern M2C_UNK D_8032AB94;
+M2C_UNK drawPlayfieldOverlay(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+extern M2C_UNK sStrTmPressStart;
+extern M2C_UNK sStrPressStart;
 
-void func_8030DB84(void *arg0) {
-    f32 temp_fv0;
+/* Draws the blinking "PRESS START BUTTON" prompt and, while its timer runs, a white flash overlay that fades out. */ void func_8030DB84(void *screen) {
+    f32 timer;
 
     setTextFontIndex(1);
     update_rgba(0, 0xFF, 0, 0xFF);
-    drawTextAt(0xFA, 0xB4, &D_8032AB90);
+    drawTextAt(0xFA, 0xB4, &sStrTmPressStart);
     setTextFontIndex(1);
-    update_rgba(0, 0xFF, 0, (s32) (M2C_FIELD(arg0, f32 *, 0xB4) * 255.0f) & 0xFF);
-    drawTextAt(textCenteredX(&D_8032AB94, 0, 0x140), 0x19, &D_8032AB94);
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0xBC);
-    if (temp_fv0 >= 6.0f) {
-        M2C_FIELD(arg0, f32 *, 0xBC) = (f32) (temp_fv0 - 6.0f);
+    update_rgba(0, 0xFF, 0, (s32) (M2C_FIELD(screen, f32 *, 0xB4) * 255.0f) & 0xFF);
+    drawTextAt(textCenteredX(&sStrPressStart, 0, 0x140), 0x19, &sStrPressStart);
+    timer = M2C_FIELD(screen, f32 *, 0xBC);
+    if (timer >= 6.0f) {
+        M2C_FIELD(screen, f32 *, 0xBC) = (f32) (timer - 6.0f);
     } else {
-        M2C_FIELD(arg0, u8 *, 0xD4) = 0U;
+        M2C_FIELD(screen, u8 *, 0xD4) = 0U;
     }
-    if (M2C_FIELD(arg0, u8 *, 0xD4) != 0) {
-        func_80309D6C(0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(arg0, f32 *, 0xBC));
+    if (M2C_FIELD(screen, u8 *, 0xD4) != 0) {
+        drawPlayfieldOverlay(0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(screen, f32 *, 0xBC));
     }
-    func_8021EC9C();
+    flushSpriteDrawRequests();
 }

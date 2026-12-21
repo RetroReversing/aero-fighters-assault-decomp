@@ -18,11 +18,11 @@ M2C_UNK geomVtxRecAppend(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /
 M2C_UNK uvVtxSavePos();                            /* extern */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 
-void func_802CEE34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+/* Emits a quad polygon from the corners (x0,y0)-(x1,y1) by appending its four vertex records between uvVtxSavePos and uvVtxEndPoly. */ void func_802CEE34(s32 x0, s32 y0, s32 x1, s32 y1, s32 unk4, s32 unk5, s32 unk6, s32 unk7) {
     uvVtxSavePos();
-    geomVtxRecAppend(arg0, arg1, 0, 0, 0, arg4, arg5, arg6, arg7);
-    geomVtxRecAppend(arg2, arg1, 0, 0, 0, arg4, arg5, arg6, arg7);
-    geomVtxRecAppend(arg2, arg3, 0, 0, 0, arg4, arg5, arg6, arg7);
-    geomVtxRecAppend(arg0, arg3, 0, 0, 0, arg4, arg5, arg6, arg7);
+    geomVtxRecAppend(x0, y0, 0, 0, 0, unk4, unk5, unk6, unk7);
+    geomVtxRecAppend(x1, y0, 0, 0, 0, unk4, unk5, unk6, unk7);
+    geomVtxRecAppend(x1, y1, 0, 0, 0, unk4, unk5, unk6, unk7);
+    geomVtxRecAppend(x0, y1, 0, 0, 0, unk4, unk5, unk6, unk7);
     uvVtxEndPoly();
 }

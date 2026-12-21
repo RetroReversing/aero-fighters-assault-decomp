@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 s32 osMotorStart();
 extern char gRumbleState[];
-extern char gControllerPakType[];
+extern char gControllerPakTypes[];
 
 void func_8022C254(s32 arg0) {
-    if (*(s16 *)(gControllerPakType + (arg0 * 2)) == 2) {
+    if (*(s16 *)(gControllerPakTypes + (arg0 * 2)) == 2) {
         osMotorStart((arg0 * 0x68) + gRumbleState);
     }
 }

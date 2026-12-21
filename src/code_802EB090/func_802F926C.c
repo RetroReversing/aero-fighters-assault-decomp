@@ -14,10 +14,10 @@ typedef struct
   struct { f32 f0; u8 pad[0x20]; } *field_54;
   s16 field_58;
 } Rec;
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern u8 sGameMode;
 extern s32 D_80328C5C;
-f64 func_80207130(s32);
+f64 getTimerSeconds(s32);
 s32 func_80223F70(s32, s32);
 void debugPrintf(s32 *);
 s32 func_8028E184(s32);
@@ -30,62 +30,62 @@ void *func_802AED18(s32);
 void func_802F8B60(void *);
 void func_802F8C3C(void *, s32);
 s32 func_802F8CD0(void *, void *);
-void func_802F926C(void *arg0, s32 arg1)
+/* Advances a script timeline by the current time: runs the pending actions for each passed entry and stops the track when its entries run out or the game leaves play mode. */ void func_802F926C(void *track, s32 flags)
 {
-  Rec *r = (Rec *) arg0;
-  s32 sp34;
-  f32 fs1;
-  s32 unused_pad;
-  f32 fs0;
-  s8 *v0;
-  unused_pad = D_8032AA74;
-  if (r->field_58 == 0)
+  Rec *rec = (Rec *) track;
+  s32 sub;
+  f32 now;
+  s32 base;
+  f32 elapsed;
+  s8 *actor;
+  base = gSlotBase;
+  if (rec->field_58 == 0)
   {
     debugPrintf(&D_80328C5C);
     return;
   }
-  fs1 = (f32) func_80207130(0);
-  sp34 = unused_pad + 0x20;
-  fs0 = fs1 - r->field_0;
-  if ((func_80291664(sp34) != 0) || (func_80291818(sp34) != 0))
+  now = (f32) getTimerSeconds(0);
+  sub = base + 0x20;
+  elapsed = now - rec->field_0;
+  if ((func_80291664(sub) != 0) || (func_80291818(sub) != 0))
   {
-    func_80291744(sp34);
+    func_80291744(sub);
   }
-  if (func_802AED18(unused_pad) != NULL)
+  if (func_802AED18(base) != NULL)
   {
-    sp34 = unused_pad + 0x78;
-    if (func_8028FAFC(sp34) == 1)
+    sub = base + 0x78;
+    if (func_8028FAFC(sub) == 1)
     {
-      func_8028FC18(sp34, fs1, fs0);
+      func_8028FC18(sub, now, elapsed);
     }
     else
     {
-      v0 = func_802AED18(unused_pad);
-      (*((void (**)(void *, f32, f32)) (((s8 *) (*((s32 **) (v0 + 0x6C)))) + 0x94)))(((s8 *) v0) + (*((s16 *) (((s8 *) (*((s32 **) (v0 + 0x6C)))) + 0x90))), fs1, fs0);
+      actor = func_802AED18(base);
+      (*((void (**)(void *, f32, f32)) (((s8 *) (*((s32 **) (actor + 0x6C)))) + 0x94)))(((s8 *) actor) + (*((s16 *) (((s8 *) (*((s32 **) (actor + 0x6C)))) + 0x90))), now, elapsed);
     }
   }
-  if (r->field_2D != 0)
+  if (rec->field_2D != 0)
   {
-    func_802F8B60(arg0);
+    func_802F8B60(track);
   }
-  while (r->field_54[r->field_8].f0 <= fs0)
+  while (rec->field_54[rec->field_8].f0 <= elapsed)
   {
-    if (func_802F8CD0(arg0, r->field_54[r->field_8].pad) == 0)
+    if (func_802F8CD0(track, rec->field_54[rec->field_8].pad) == 0)
     {
-      r->field_A = 0;
+      rec->field_A = 0;
       return;
     }
-    fs0 -= r->field_54[r->field_8].f0;
-    r->field_8 += 1;
-    r->field_0 = fs1;
+    elapsed -= rec->field_54[rec->field_8].f0;
+    rec->field_8 += 1;
+    rec->field_0 = now;
   }
-  if ((r->field_34 != 0) && (func_8028E184(unused_pad + 0x78) != 0))
+  if ((rec->field_34 != 0) && (func_8028E184(base + 0x78) != 0))
   {
-    func_802F8C3C(arg0, arg1);
+    func_802F8C3C(track, flags);
   }
   if (((func_80223F70(0, 0xD000) != 0) && (sGameMode == 0x10)) && (sGameMode != 0xF))
   {
-    r->field_A = 0;
+    rec->field_A = 0;
   }
 }
 

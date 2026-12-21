@@ -24,7 +24,7 @@ extern s32 D_803283DC;
 extern s32 D_803283E4;
 extern s32 D_803283F8;
 extern s32 D_80328418;
-extern void *D_8032AA74;
+extern void *gSlotBase;
 
 /* Initializes an actor's sprite slots: clears the two float fields at +0xC8/+0xCC, fetches sprite ids into the slots (asserting each is not SPRT_NOSPRT), picks the sprite set from the mode at +0x1BC, and sets the actor's sprite flag when not in the main game state 1. */ void func_802EB218(void *arg0) {
     void *gameState;
@@ -36,7 +36,7 @@ extern void *D_8032AA74;
     s32 temp_v0_5;
     
 
-    gameState = D_8032AA74;
+    gameState = gSlotBase;
     (*(f32 *)((char *)(arg0) + 0xC8)) = 0.0f;
     (*(f32 *)((char *)(arg0) + 0xCC)) = 0.0f;
     temp_v0 = uvSprtGetId();

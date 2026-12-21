@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8031C4E8(void *arg0, f32 arg1) {
-    if (M2C_FIELD(arg0, f32 *, 0xD8) == 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0xD8) = (f32) M2C_FIELD(arg0, f32 *, 0xD4);
-        M2C_FIELD(arg0, f32 *, 0xDC) = (f32) M2C_FIELD(arg0, f32 *, 0xE0);
+/* Rescales a pair of timing values in obj by scale, seeding the pair from its stored values on first use. */ void func_8031C4E8(void *obj, f32 scale) {
+    if (M2C_FIELD(obj, f32 *, 0xD8) == 0.0f) {
+        M2C_FIELD(obj, f32 *, 0xD8) = (f32) M2C_FIELD(obj, f32 *, 0xD4);
+        M2C_FIELD(obj, f32 *, 0xDC) = (f32) M2C_FIELD(obj, f32 *, 0xE0);
     }
-    M2C_FIELD(arg0, f32 *, 0xD4) = (f32) (M2C_FIELD(arg0, f32 *, 0xD8) / arg1); M2C_FIELD(arg0, f32 *, 0xE0) = (f32) (M2C_FIELD(arg0, f32 *, 0xDC) * arg1);
+    M2C_FIELD(obj, f32 *, 0xD4) = (f32) (M2C_FIELD(obj, f32 *, 0xD8) / scale); M2C_FIELD(obj, f32 *, 0xE0) = (f32) (M2C_FIELD(obj, f32 *, 0xDC) * scale);
 }
 
 

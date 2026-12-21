@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8032B734;
+extern void *gVehicleManager;
 
-s32 func_803021B8(s32, void *, s32, s32, s32);
+s32 startSoundEmitter(s32, void *, s32, s32, s32);
 void func_80302394(s32, void *);
 s32 func_80305E10(s32, s32, s32);
 
 void func_80288740(u8 *arg0, u8 arg1) {
     if (arg0[0x36D] != 0xFF) {
         if (arg1 != 0) {
-            func_803021B8((s32)((s8 *)D_8032B734 + 0x8F4),
+            startSoundEmitter((s32)((s8 *)gVehicleManager + 0x8F4),
                           arg0 + 0x378,
                           arg0[0x36D],
                           func_80305E10(0x1F4, 0xFA, 0), 8);
         } else {
-            func_80302394((s32)((s8 *)D_8032B734 + 0x8F4), arg0 + 0x378);
+            func_80302394((s32)((s8 *)gVehicleManager + 0x8F4), arg0 + 0x378);
         }
     }
 }

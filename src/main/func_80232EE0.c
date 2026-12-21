@@ -29,21 +29,21 @@ extern Gfx *gDisplayListPtr;
 extern s32 gPendingListCount;
 extern s32 gPendingRecordList;
 
-void func_80232EE0(s32 arg0, u8 *arg1, u16 arg2, u16 arg3, s32 arg4) {
-    void *temp_v0;
+/* Draws obj's model: pushes its matrix into the display list (or queues a new matrix handle if none exists yet), then draws the model parts and pops the matrix. */ void func_80232EE0(s32 gfxCtx, u8 *obj, u16 posX, u16 posY, s32 flags) {
+    void *model;
     u8 *temp_v1;
 
-    if (M2C_FIELD(arg1, M2C_UNK **, 0x40) != NULL) {
-        if (M2C_FIELD(arg1, s32 *, 0x44) != 0) {
-            gRawWords(gDisplayListPtr++, 0x01060040, M2C_FIELD(arg1, s32 *, 0x44));
+    if (M2C_FIELD(obj, M2C_UNK **, 0x40) != NULL) {
+        if (M2C_FIELD(obj, s32 *, 0x44) != 0) {
+            gRawWords(gDisplayListPtr++, 0x01060040, M2C_FIELD(obj, s32 *, 0x44));
         } else {
-            *(s32 *)(gPendingRecordList + (gPendingListCount * 4)) = arg1 + 0x44;
+            *(s32 *)(gPendingRecordList + (gPendingListCount * 4)) = obj + 0x44;
             gPendingListCount += 1;
-            M2C_FIELD(arg1, s32 *, 0x44) = gfxMatrixHandleCreate(arg1);
+            M2C_FIELD(obj, s32 *, 0x44) = gfxMatrixHandleCreate(obj);
         }
-        temp_v0 = M2C_FIELD(arg1, M2C_UNK **, 0x40);
-        func_80232FE0(arg0, arg2, arg1, M2C_FIELD(temp_v0, s32 *, 8), (s32) M2C_FIELD(temp_v0, u16 *, 0xC), (s32) M2C_FIELD(arg1, u8 *, 0x48));
-        func_8022EFE0(arg0, arg1, arg2, arg3, arg4);
+        model = M2C_FIELD(obj, M2C_UNK **, 0x40);
+        func_80232FE0(gfxCtx, posX, obj, M2C_FIELD(model, s32 *, 8), (s32) M2C_FIELD(model, u16 *, 0xC), (s32) M2C_FIELD(obj, u8 *, 0x48));
+        func_8022EFE0(gfxCtx, obj, posX, posY, flags);
         gfxPopMatrix();
     }
 }

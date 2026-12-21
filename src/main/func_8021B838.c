@@ -6,44 +6,44 @@ extern s32 gEntityTable;
 extern u16 *gActiveEntityIds;
 extern u16 gActiveEntityCount;
 extern u16 gEntityCount;
-void func_8021B838(s32 arg0, s32 arg1)
+/* Stores flags in entity entityId's flags byte, then adds the entity to the active list when flag bit 4 is set and removes it otherwise. */ void func_8021B838(s32 entityId, s32 flags)
 {
-  s32 i;
-  s32 j;
-  if (((s32) gEntityCount) < arg0)
+  s32 slot;
+  s32 shiftIdx;
+  if (((s32) gEntityCount) < entityId)
   {
-    debugPrintf(sDobjStateInvalidIdMsg, arg0);
+    debugPrintf(sDobjStateInvalidIdMsg, entityId);
     return;
   }
-  if (arg1 & 4)
+  if (flags & 4)
   {
-    for (i = 0; i < gActiveEntityCount; i++)
+    for (slot = 0; slot < gActiveEntityCount; slot++)
     {
-      if (arg0 == gActiveEntityIds[i])
+      if (entityId == gActiveEntityIds[slot])
       {
         break;
       }
     }
-    if (i == gActiveEntityCount)
+    if (slot == gActiveEntityCount)
     {
-      gActiveEntityIds[i] = arg0;
+      gActiveEntityIds[slot] = entityId;
       gActiveEntityCount++;
     }
   }
   else
   {
-    for (i = 0; i < gActiveEntityCount; i++)
+    for (slot = 0; slot < gActiveEntityCount; slot++)
     {
-      if (arg0 == gActiveEntityIds[i])
+      if (entityId == gActiveEntityIds[slot])
       {
-        for (j = i; j < gActiveEntityCount; j++)
+        for (shiftIdx = slot; shiftIdx < gActiveEntityCount; shiftIdx++)
         {
-          gActiveEntityIds[j] = gActiveEntityIds[j + 1];
+          gActiveEntityIds[shiftIdx] = gActiveEntityIds[shiftIdx + 1];
         }
         gActiveEntityCount--;
       }
     }
   }
-  *((s8 *) ((((char *) gEntityTable) + (arg0 * 0x24)) + 8)) = (s8) arg1;
+  *((s8 *) ((((char *) gEntityTable) + (entityId * 0x24)) + 8)) = (s8) flags;
 }
 

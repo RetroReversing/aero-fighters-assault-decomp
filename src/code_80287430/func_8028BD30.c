@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021B4B0(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK func_802AED10(s32);                         /* extern */
 M2C_UNK func_802AED5C(s32);                         /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
 void func_8028BD30(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    func_802AED10(D_8032AA74);
-    func_802AED5C(D_8032AA74);
-    func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, arg1);
+    func_802AED10(gSlotBase);
+    func_802AED5C(gSlotBase);
+    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 4), 0, arg1);
 }

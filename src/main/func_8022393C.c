@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_8022B460();
-u64 func_8022B5E0();
-s32 func_8022BA94();
-s32 func_8022BB00();
+s32 copyStreamData();
+u64 readStreamValue();
+s32 freeScratchBuf();
+s32 allocScratchBuf();
 s32 func_80234DF0();
 extern u16 gActiveBufferIdx;
 extern char *gPerBufferWorkPtrs[];
@@ -15,49 +15,49 @@ typedef struct {
   u32 off;
 } Rec393C;
 
-u32 func_8022393C(s32 arg0, u32 *arg1, s32 *arg2, s32 arg3)
+/* Reads the next chunk from a stream: returns its magic, sets outSize and outData, and for GZIP chunks decompresses into a scratch buffer unless flags says not to. */ u32 func_8022393C(s32 streamIdx, u32 *outSize, s32 *outData, s32 flags)
 {
-  Rec393C *s0;
-  u32 ret;
-  u32 sp3C;
-  u32 t;
-  s32 sp34;
-  s32 sp30;
-  s32 v;
+  Rec393C *cursor;
+  u32 magic;
+  u32 dummySize;
+  u32 uncompSize;
+  s32 scratchBuf;
+  s32 workBuf;
+  s32 scratchTmp;
 
-  s0 = (Rec393C *) (gStreamCursorTable + arg0 * 0x10);
-  if (s0->off >= s0->limit) {
+  cursor = (Rec393C *) (gStreamCursorTable + streamIdx * 0x10);
+  if (cursor->off >= cursor->limit) {
     return 0;
   }
-  if (arg1 == NULL) {
-    arg1 = &sp3C;
+  if (outSize == NULL) {
+    outSize = &dummySize;
   }
-  ret = func_8022B5E0(s0->base + s0->off, 4);
-  *arg1 = func_8022B5E0(s0->base + s0->off + 4, 4);
-  *arg2 = s0->base + s0->off + 8;
-  if (ret == 0x475A4950) {
-    t = func_8022B5E0(s0->base + s0->off + 0xC, 4);
-    if (!(arg3 & 2)) {
-      s32 sp38 = t;
-      sp34 = func_8022BB00(t);
-      sp30 = (s32) gPerBufferWorkPtrs[gActiveBufferIdx];
-      func_8022B460(sp30, *arg2, *arg1);
-      func_80234DF0(sp30 + 8, sp34);
-      func_8022BA94(sp34);
-      *arg2 = sp34;
-      ret = func_8022B5E0(s0->base + s0->off + 8, 4);
-      s0->off += *arg1 + 8;
-      *arg1 = sp38;
+  magic = readStreamValue(cursor->base + cursor->off, 4);
+  *outSize = readStreamValue(cursor->base + cursor->off + 4, 4);
+  *outData = cursor->base + cursor->off + 8;
+  if (magic == 0x475A4950) {
+    uncompSize = readStreamValue(cursor->base + cursor->off + 0xC, 4);
+    if (!(flags & 2)) {
+      s32 sp38 = uncompSize;
+      scratchBuf = allocScratchBuf(uncompSize);
+      workBuf = (s32) gPerBufferWorkPtrs[gActiveBufferIdx];
+      copyStreamData(workBuf, *outData, *outSize);
+      func_80234DF0(workBuf + 8, scratchBuf);
+      freeScratchBuf(scratchBuf);
+      *outData = scratchBuf;
+      magic = readStreamValue(cursor->base + cursor->off + 8, 4);
+      cursor->off += *outSize + 8;
+      *outSize = sp38;
     }
   } else {
-    if (((*arg2 & 0x80000000) != 0) == 0 && (arg3 & 1)) {
-      v = func_8022BB00(*arg1);
-      func_8022BA94(v);
-      func_8022B460(v, *arg2, *arg1);
-      *arg2 = v;
+    if (((*outData & 0x80000000) != 0) == 0 && (flags & 1)) {
+      scratchTmp = allocScratchBuf(*outSize);
+      freeScratchBuf(scratchTmp);
+      copyStreamData(scratchTmp, *outData, *outSize);
+      *outData = scratchTmp;
     }
-    s0->off += *arg1 + 8;
+    cursor->off += *outSize + 8;
   }
-  return ret;
+  return magic;
 }
 

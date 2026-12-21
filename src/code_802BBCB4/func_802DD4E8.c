@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80303428(u8 *, s32, f32, f32); /* matched callee */
+void addPartEntry(u8 *, s32, f32, f32); /* matched callee */
 extern f32 D_80343B74;
 
-void func_802DD4E8(u8 *arg0) {
-    f32 temp_fs1;
+/* Sets the hover tank's part flag and ids, then registers its eight mount parts (with their scale and offset values) in the tank's part table. */ void func_802DD4E8(u8 *tank) {
+    f32 partScale;
 
-    temp_fs1 = 0.1f;
-    M2C_FIELD(arg0, s8 *, 0x968) = 1;
-    M2C_FIELD(arg0, s32 *, 0x948) = 0xB6;
-    M2C_FIELD(arg0, s32 *, 0x944) = 0xC5;
-    M2C_FIELD(arg0, s32 *, 0x94C) = 0x8B;
-    func_80303428(arg0 + 0x96C, 0x70, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0x9E0, 0x71, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xA54, 0x76, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xAC8, 0x72, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xBB0, 0x6F, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xD0C, 0x77, 0.4f, 1.0f);
-    func_80303428(arg0 + 0xDF4, 0x75, temp_fs1, 1.0f);
-    func_80303428(arg0 + 0xE68, 0x74, temp_fs1, 1.0f);
+    partScale = 0.1f;
+    M2C_FIELD(tank, s8 *, 0x968) = 1;
+    M2C_FIELD(tank, s32 *, 0x948) = 0xB6;
+    M2C_FIELD(tank, s32 *, 0x944) = 0xC5;
+    M2C_FIELD(tank, s32 *, 0x94C) = 0x8B;
+    addPartEntry(tank + 0x96C, 0x70, partScale, 1.0f);
+    addPartEntry(tank + 0x9E0, 0x71, partScale, 1.0f);
+    addPartEntry(tank + 0xA54, 0x76, partScale, 1.0f);
+    addPartEntry(tank + 0xAC8, 0x72, partScale, 1.0f);
+    addPartEntry(tank + 0xBB0, 0x6F, partScale, 1.0f);
+    addPartEntry(tank + 0xD0C, 0x77, 0.4f, 1.0f);
+    addPartEntry(tank + 0xDF4, 0x75, partScale, 1.0f);
+    addPartEntry(tank + 0xE68, 0x74, partScale, 1.0f);
 }
 

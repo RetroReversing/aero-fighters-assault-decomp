@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021B6D4(s32, s32, s32 *);         /* extern */
+s32 uvDobjGetPosm(s32, s32, s32 *);         /* extern */
 s32 func_8022A4F4(s32 *, f32 *, f32 *);     /* extern */
 
 void func_8028C240(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
@@ -23,8 +23,8 @@ void func_8028C240(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     f32 sp2C[3];
     f32 sp20[3];
 
-    func_8021B6D4((*(s32 *)((s8 *)arg0 + 4)), 0, sp78);
-    func_8021B6D4((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), (s32 *)sp38);
+    uvDobjGetPosm((*(s32 *)((s8 *)arg0 + 4)), 0, sp78);
+    uvDobjGetPosm((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), (s32 *)sp38);
     sp2C[0] = (*(f32 *)((s8 *)arg0 + 0xC)) + sp38[12];
     sp2C[1] = (*(f32 *)((s8 *)arg0 + 0x10)) + sp38[13];
     sp2C[2] = (*(f32 *)((s8 *)arg0 + 0x14)) + sp38[14];

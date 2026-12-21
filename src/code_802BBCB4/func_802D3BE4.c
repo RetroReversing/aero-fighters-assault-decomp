@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8023499C();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 extern f32 D_80342E44;
 extern f32 D_80342E48;
 
@@ -24,7 +24,7 @@ void func_802D3BE4(void *arg0, s32 arg1) {
 
     M2C_FIELD(arg0, s32 *, 0xDC) = arg1;
     if (arg1 == 0x18) {
-        temp_fv1 = (func_8023499C() - 0.5f) * D_80342E44;
+        temp_fv1 = (randomUnitFloat() - 0.5f) * D_80342E44;
         M2C_FIELD(arg0, f32 *, 0xB4) = temp_fv1;
         if (temp_fv1 > 0.0f) {
             var_fv0 = M2C_FIELD(arg0, f32 *, 0xB4);
@@ -35,7 +35,7 @@ void func_802D3BE4(void *arg0, s32 arg1) {
         return;
     }
     if (arg1 == 0x2A) {
-        M2C_FIELD(arg0, f32 *, 0xB4) = (func_8023499C() - 0.5f) * D_80342E48;
+        M2C_FIELD(arg0, f32 *, 0xB4) = (randomUnitFloat() - 0.5f) * D_80342E48;
         M2C_FIELD(arg0, f32 *, 0xBC) = 1.5f;
     }
 }

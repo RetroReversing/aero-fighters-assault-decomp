@@ -3,7 +3,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 s32 allocPoolBlock(s32);
-void func_8022B780(s32, s32, s32);
+void memsetBytes(s32, s32, s32);
 void math_mtx4Identity(float *);
 extern s32 gEntityTable;
 extern s32 gResourceDataBase;
@@ -26,19 +26,19 @@ extern s32 gPoolConfig;
     gProcessedEntityIndices = allocPoolBlock(M2C_FIELD(&gPoolConfig, u16 *, 0x26) * 4);
     gActiveEntityIds = allocPoolBlock(M2C_FIELD(&gPoolConfig, u16 *, 0x26) * 2);
     gResourceHandleTable = allocPoolBlock(M2C_FIELD(&gPoolConfig, u16 *, 0x2A) * 4);
-    func_8022B780(gEntityTable, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x26) * 0x24);
-    func_8022B780(gResourceDataBase, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x2A) << 6);
-    func_8022B780(gResourceSlotInUse, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x2A));
-    func_8022B780(gProcessedEntityIndices, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x26) * 4);
-    func_8022B780(gActiveEntityIds, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x26) * 2);
-    func_8022B780(gResourceHandleTable, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x2A) * 4);
+    memsetBytes(gEntityTable, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x26) * 0x24);
+    memsetBytes(gResourceDataBase, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x2A) << 6);
+    memsetBytes(gResourceSlotInUse, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x2A));
+    memsetBytes(gProcessedEntityIndices, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x26) * 4);
+    memsetBytes(gActiveEntityIds, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x26) * 2);
+    memsetBytes(gResourceHandleTable, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x2A) * 4);
     i = 0;
     entityOff = 0;
     if ((s32) M2C_FIELD(&gPoolConfig, u16 *, 0x26) > 0) {
         do {
             *(u16 *)(gEntityTable + entityOff) = 0xFFFF;
             M2C_FIELD((gEntityTable + entityOff), s32 *, 4) = allocPoolBlock(M2C_FIELD(&gPoolConfig, u16 *, 0x28) * 2);
-            func_8022B780(M2C_FIELD((gEntityTable + entityOff), s32 *, 4), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x28) * 2);
+            memsetBytes(M2C_FIELD((gEntityTable + entityOff), s32 *, 4), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x28) * 2);
             i += 1;
             entityOff += 0x24;
         } while (i < (s32) M2C_FIELD(&gPoolConfig, u16 *, 0x26));

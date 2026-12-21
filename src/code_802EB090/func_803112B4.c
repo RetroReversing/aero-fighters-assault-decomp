@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80205AA0(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80205E0C(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80224CA8();             /* extern */
+M2C_UNK loadLevelDs();             /* extern */
 M2C_UNK func_8028E3B0(void *);                      /* extern */
 M2C_UNK func_8030A92C();                            /* extern */
 
@@ -29,12 +29,12 @@ char *__repair_addr;
 
     M2C_FIELD(arg0, M2C_UNK **, 0x14) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    do { do { do { func_80224CA8(0x2D); } while (0); } while (0); } while (0);
+    do { do { do { loadLevelDs(0x2D); } while (0); } while (0); } while (0);
     func_8030A92C();
-    func_80224CA8(0x3F);
-    func_80224CA8(0x4E);
-    func_80224CA8(0xA);
-    func_80224CA8(0x26);
+    loadLevelDs(0x3F);
+    loadLevelDs(0x4E);
+    loadLevelDs(0xA);
+    loadLevelDs(0x26);
     func_80205AA0(0, 1);
 __repair_addr = (char *)(M2C_FIELD(arg0, M2C_UNK **, 0x14));
 

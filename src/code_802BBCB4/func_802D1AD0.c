@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_803278B4;
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
 void func_802D1AD0(void) {
     if (D_803278B4 == 0) {
-        D_803278B4 = D_8032AA74;
+        D_803278B4 = gSlotBase;
     }
 }
 

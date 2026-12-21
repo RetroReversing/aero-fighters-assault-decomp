@@ -21,27 +21,27 @@ extern f32 m2c_fbits;
 M2C_UNK func_80223E48();                            /* extern */
 M2C_UNK teardownStageState(void *);                      /* extern */
 M2C_UNK initGameplayState(void *);                      /* extern */
-M2C_UNK func_802CD3F8(void *, void *, void *, void *); /* extern */
+M2C_UNK initMenuState(void *, void *, void *, void *); /* extern */
 extern u8 sGameMode;
 
-void func_802A8390(u8 *arg0) {
-    u8 sp27;
-    s32 sp20;
-    void *temp_v0;
-    u8 *temp_v1;
+/* Per-frame stage state machine: when the stage timer at +0x32AC has run out, tears the stage down and sets sGameMode to the next mode. */ /* Per-frame stage state machine: when the stage timer at +0x32AC has run out, tears the stage down and moves sGameMode to the next mode (result, retry or pause screen). */ void func_802A8390(u8 *stage) {
+    u8 gameMode;
+    s32 busy;
+    void *stateObj;
+    u8 *stateSub;
 
-    if (arg0 != 0) temp_v0 = *(void * *)arg0;
-    sp27 = sGameMode;
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x65FC);
-    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0x6C);
-    sp20 = M2C_FIELD(temp_v0, s32 (**)(void *, f32, s32), 0x94)(M2C_FIELD(temp_v0, s16 *, 0x90) + temp_v1, M2C_FIELD(arg0, f32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0));
-    switch (sp27) {
+    if (stage != 0) stateObj = *(void * *)stage;
+    gameMode = sGameMode;
+    stateSub = M2C_FIELD(stage, M2C_UNK **, 0x65FC);
+    stateObj = M2C_FIELD(stateSub, M2C_UNK **, 0x6C);
+    busy = M2C_FIELD(stateObj, s32 (**)(void *, f32, s32), 0x94)(M2C_FIELD(stateObj, s16 *, 0x90) + stateSub, M2C_FIELD(stage, f32 *, 0x32A8), M2C_FIELD(stage, s32 *, 0x32B0));
+    switch (gameMode) {
     case 31:
-        if (M2C_FIELD(arg0, f32 *, 0x32AC) <= M2C_FIELD(arg0, f32 *, 0x32A8)) {
-            teardownStageState(arg0);
-            M2C_FIELD(arg0, s32 *, 0x32A4) = 0x20;
+        if (M2C_FIELD(stage, f32 *, 0x32AC) <= M2C_FIELD(stage, f32 *, 0x32A8)) {
+            teardownStageState(stage);
+            M2C_FIELD(stage, s32 *, 0x32A4) = 0x20;
             sGameMode = 0x20;
-            initGameplayState(arg0);
+            initGameplayState(stage);
             return;
         }
     
@@ -49,38 +49,38 @@ void func_802A8390(u8 *arg0) {
     default:
         return;
     case 30:
-        if (M2C_FIELD(arg0, f32 *, 0x32AC) <= M2C_FIELD(arg0, f32 *, 0x32A8)) {
-            teardownStageState(arg0);
-            M2C_FIELD(arg0, s32 *, 0x32A4) = 1;
+        if (M2C_FIELD(stage, f32 *, 0x32AC) <= M2C_FIELD(stage, f32 *, 0x32A8)) {
+            teardownStageState(stage);
+            M2C_FIELD(stage, s32 *, 0x32A4) = 1;
             sGameMode = 0x1F;
-            initGameplayState(arg0);
+            initGameplayState(stage);
             return;
         }
         break;
     case 32:
-        if (M2C_FIELD(arg0, f32 *, 0x32AC) <= M2C_FIELD(arg0, f32 *, 0x32A8)) {
-            teardownStageState(arg0);
-            M2C_FIELD(arg0, s32 *, 0x32A4) = 0x20;
+        if (M2C_FIELD(stage, f32 *, 0x32AC) <= M2C_FIELD(stage, f32 *, 0x32A8)) {
+            teardownStageState(stage);
+            M2C_FIELD(stage, s32 *, 0x32A4) = 0x20;
             sGameMode = 0x21;
-            initGameplayState(arg0);
+            initGameplayState(stage);
             return;
         }
         break;
     case 33:
-        if (M2C_FIELD(arg0, f32 *, 0x32AC) <= M2C_FIELD(arg0, f32 *, 0x32A8)) {
-            teardownStageState(arg0);
+        if (M2C_FIELD(stage, f32 *, 0x32AC) <= M2C_FIELD(stage, f32 *, 0x32A8)) {
+            teardownStageState(stage);
             func_80223E48();
-            M2C_FIELD(arg0, s32 *, 0x32A4) = 0x1E;
+            M2C_FIELD(stage, s32 *, 0x32A4) = 0x1E;
             sGameMode = 0x1E;
-            initGameplayState(arg0);
+            initGameplayState(stage);
         }
-        if (sp20 == 0) {
-            teardownStageState(arg0);
+        if (busy == 0) {
+            teardownStageState(stage);
             func_80223E48();
             sGameMode = 0x10;
-            M2C_FIELD(arg0, s32 *, 0x32A4) = 2;
-            func_802CD3F8(arg0 + 0x32BC, arg0, arg0 + 0x3350, arg0 + 0x340C);
-            M2C_FIELD(arg0, s8 *, 0x3343) = 1;
+            M2C_FIELD(stage, s32 *, 0x32A4) = 2;
+            initMenuState(stage + 0x32BC, stage, stage + 0x3350, stage + 0x340C);
+            M2C_FIELD(stage, s8 *, 0x3343) = 1;
         }
         break;
     }

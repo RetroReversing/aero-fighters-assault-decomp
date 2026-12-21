@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 *func_8022FB4C();                               /* extern */
+u16 *sobjFromId();                               /* extern */
 
 u16 func_8022FE5C(void) {
     u16 *temp_v0;
 
-    temp_v0 = func_8022FB4C();
+    temp_v0 = sobjFromId();
     if (temp_v0 == NULL) {
         return 0xFFFFU;
     }

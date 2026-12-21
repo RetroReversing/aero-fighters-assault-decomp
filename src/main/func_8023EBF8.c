@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_18b7aa4cffeb46d72288.h"
+#include "decompdecomp_sync_6951aca61ec046bcf8e3.h"
 #line 1 "func.c"
 void func_8023EBF8(u8* pattern, OSContStatus* data) {
     u8* ptr;

@@ -1,30 +1,29 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_8031151C (matched), with its names changed by decompdecomp */
-/* identical to func_802A18CC (matched), with its names changed by decompdecomp */
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-M2C_UNK func_802903F4(s32, s32, f32);
-M2C_UNK func_80302900(s32);
-M2C_UNK func_80302908(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK func_803029FC(s32);
-f32 func_80302D48(s32, M2C_UNK);
+M2C_UNK setObjTotalDuration(s32, s32, f32);
+M2C_UNK animQueueBegin(s32);
+M2C_UNK queueAnimClip(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK animQueueEnd(s32);
+f32 getParamTableValue(s32, M2C_UNK);
 
-void func_8032325C(void *arg0, s32 arg1, M2C_UNK arg2) {
-    f32 sp24;
-    f32 sp20;
+/* Sets the total duration of the object's animation slot from three clip durations, then queues the clips (0x7C, 0x7D, 0x3B) on the object's animation queue between animQueueBegin and animQueueEnd. */
+void func_8032325C(void *obj, s32 animSlot, M2C_UNK unusedArg) {
+    f32 durFirst;
+    f32 durSecond;
 
-    sp24 = func_80302D48(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7C);
-    sp20 = func_80302D48(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7D);
+    durFirst = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7C);
+    durSecond = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7D);
     {
-        f32 t3 = func_80302D48(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x3B);
-        func_802903F4(M2C_FIELD(arg0, s32 *, 0x14) + 0x78, arg1, sp24 + sp20 + t3);
+        f32 durThird = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x3B);
+        setObjTotalDuration(M2C_FIELD(obj, s32 *, 0x14) + 0x78, animSlot, durFirst + durSecond + durThird);
     }
-    func_80302900(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4);
-    func_80302908(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7C, 0x3D4CCCCD, 0x3F800000);
-    func_80302908(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x7D, 0x3D4CCCCD, 0x3F800000);
-    func_80302908(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4, 0x3B, 0x3D4CCCCD, 0x3F800000);
-    func_803029FC(M2C_FIELD(arg0, s32 *, 0x14) + 0x8F4);
+    animQueueBegin(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4);
+    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7C, 0x3D4CCCCD, 0x3F800000);
+    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7D, 0x3D4CCCCD, 0x3F800000);
+    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x3B, 0x3D4CCCCD, 0x3F800000);
+    animQueueEnd(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4);
 }
 

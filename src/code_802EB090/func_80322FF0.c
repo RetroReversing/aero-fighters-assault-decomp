@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK initBossStage(void *, M2C_UNK, M2C_UNK, void *, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8028DB0C(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_8028DD58(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK setObjValueList(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8028DE50(void *, M2C_UNK, M2C_UNK *);  /* extern */
 extern M2C_UNK D_8033E6F4;
 extern M2C_UNK D_8033E714;
@@ -30,22 +30,22 @@ extern M2C_UNK D_8033E754;
 extern M2C_UNK D_8033E7A4;
 extern M2C_UNK D_8033E7F8;
 
-s32 func_80322FF0(u8 *arg0, s32 arg1, M2C_UNK arg2) {
-    void *temp_s0;
+/* Sets up the desert stage: stores the stage id, loads its level data, and initialises the boss and object value lists. */ s32 func_80322FF0(u8 *arg0, s32 arg1, M2C_UNK arg2) {
+    void *stageSubObj;
 
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
-    func_80224CA8(0x45);
-    func_80224CA8(0x30);
-    func_80224CA8(0x49);
-    func_80224CA8(0x1B);
-    func_80224CA8(0x20);
-    temp_s0 = arg0 + 0x70;
-    initBossStage(temp_s0, 0xA, 6, arg0, &D_8033E7F8, 4);
-    func_8028DD58(temp_s0, 1, 8, &D_8033E6F4);
-    func_8028DD58(temp_s0, 2, 0xA, &D_8033E714);
-    func_8028DD58(temp_s0, 3, 6, &D_8033E73C);
-    func_8028DB0C(temp_s0, &D_8033E754);
-    func_8028DE50(temp_s0, 7, &D_8033E7A4);
+    loadLevelDs(0x45);
+    loadLevelDs(0x30);
+    loadLevelDs(0x49);
+    loadLevelDs(0x1B);
+    loadLevelDs(0x20);
+    stageSubObj = arg0 + 0x70;
+    initBossStage(stageSubObj, 0xA, 6, arg0, &D_8033E7F8, 4);
+    setObjValueList(stageSubObj, 1, 8, &D_8033E6F4);
+    setObjValueList(stageSubObj, 2, 0xA, &D_8033E714);
+    setObjValueList(stageSubObj, 3, 6, &D_8033E73C);
+    func_8028DB0C(stageSubObj, &D_8033E754);
+    func_8028DE50(stageSubObj, 7, &D_8033E7A4);
     return 1;
 }
 

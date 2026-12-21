@@ -3,44 +3,44 @@
 typedef void (*TblFn)(void *, f32);
 
 extern f32 D_803406F0;
-f32 func_8023499C(void);
+f32 randomUnitFloat(void);
 
-void func_8029EFE0(u8 *arg0, f32 arg1) {
-    s32 i;
-    u8 *s1;
-    f32 f1;
-    f32 f2;
-    void *t;
-    f32 half;
-    f32 *p1;
-    f32 *p2;
-    f32 *p3;
-    f32 *tmp;
+/* Stores the pool scale and gives each of the 10 slots a random velocity within the scale, then runs its two part callbacks. */ void func_8029EFE0(u8 *slots, f32 scale) {
+    s32 offset;
+    u8 *slot;
+    f32 speedA;
+    f32 speedB;
+    void *partClass;
+    f32 halfF;
+    f32 *velX;
+    f32 *velY;
+    f32 *velZ;
+    f32 *velZOut;
 
-    *(f32 *)(arg0 + 0x138C) = arg1;
-    half = 0.5f;
-    f1 = arg1 * (f32)2;
-    f2 = arg1 * 0.33333334f;
-    s1 = arg0;
-    i = 0;
-    p1 = (f32 *)(arg0 + 0x1298);
-    p2 = (f32 *)(arg0 + 0x129C);
-    p3 = (f32 *)(arg0 + 0x12A0);
+    *(f32 *)(slots + 0x138C) = scale;
+    halfF = 0.5f;
+    speedA = scale * (f32)2;
+    speedB = scale * 0.33333334f;
+    slot = slots;
+    offset = 0;
+    velX = (f32 *)(slots + 0x1298);
+    velY = (f32 *)(slots + 0x129C);
+    velZ = (f32 *)(slots + 0x12A0);
     for (;;) {
-        t = *(void **)(s1 + 0xB0);
-        ((TblFn)(*(s32 *)((u8 *)t + 0x54)))(s1 + *(s16 *)((u8 *)t + 0x50), f1);
-        t = *(void **)(s1 + 0xB0);
-        ((TblFn)(*(s32 *)((u8 *)t + 0x6C)))(s1 + *(s16 *)((u8 *)t + 0x68), f2);
-        *p1 = *(f32 *)(arg0 + 0x138C) * (func_8023499C() - half);
-        *p2 = *(f32 *)(arg0 + 0x138C) * (func_8023499C() - half);
-        tmp = p3;
-        *tmp = *(f32 *)(arg0 + 0x138C) * (func_8023499C() + half);
-        i += 0xC;
-        s1 += 0x1DC;
-        p1 = (f32 *)((u8 *)p1 + 0xC);
-        p2 = (f32 *)((u8 *)p2 + 0xC);
-        p3 = (f32 *)((u8 *)p3 + 0xC);
-        if (i == 0x78) break;
+        partClass = *(void **)(slot + 0xB0);
+        ((TblFn)(*(s32 *)((u8 *)partClass + 0x54)))(slot + *(s16 *)((u8 *)partClass + 0x50), speedA);
+        partClass = *(void **)(slot + 0xB0);
+        ((TblFn)(*(s32 *)((u8 *)partClass + 0x6C)))(slot + *(s16 *)((u8 *)partClass + 0x68), speedB);
+        *velX = *(f32 *)(slots + 0x138C) * (randomUnitFloat() - halfF);
+        *velY = *(f32 *)(slots + 0x138C) * (randomUnitFloat() - halfF);
+        velZOut = velZ;
+        *velZOut = *(f32 *)(slots + 0x138C) * (randomUnitFloat() + halfF);
+        offset += 0xC;
+        slot += 0x1DC;
+        velX = (f32 *)((u8 *)velX + 0xC);
+        velY = (f32 *)((u8 *)velY + 0xC);
+        velZ = (f32 *)((u8 *)velZ + 0xC);
+        if (offset == 0x78) break;
     }
 }
 

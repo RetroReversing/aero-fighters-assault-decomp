@@ -25,33 +25,33 @@ void func_80318EA4(void *, s32); /* matched callee */
 f32 func_803096D8(f32, s32, M2C_UNK);               /* extern */
 extern f32 D_80327BB4[];
 
-void func_802E7650(u8 *arg0, s32 arg1) {
-    s32 var_a2;
+/* Sets an object's level (levels 3 and 4 map to 1 and 2) and passes it to its two child objects and four sub-parts, then updates the object's scale from a per-level table. */ void func_802E7650(u8 *obj, s32 level) {
+    s32 subLevel;
     u32 sp24;
-    void *temp_a0;
-    void *temp_a0_2;
+    void *subObjA;
+    void *subObjB;
 
-    func_80318EA4(arg0, arg1);
-    if (arg1 == 4) {
-        var_a2 = 2;
-    } else if (arg1 == 3) {
-        var_a2 = 1;
+    func_80318EA4(obj, level);
+    if (level == 4) {
+        subLevel = 2;
+    } else if (level == 3) {
+        subLevel = 1;
     } else {
-        var_a2 = arg1;
+        subLevel = level;
     }
-    temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x770);
-    if (temp_a0 != NULL) {
-        sp24 = (u32) var_a2;
-        func_8031694C(temp_a0, (u32) var_a2);
+    subObjA = M2C_FIELD(obj, M2C_UNK **, 0x770);
+    if (subObjA != NULL) {
+        sp24 = (u32) subLevel;
+        func_8031694C(subObjA, (u32) subLevel);
     }
-    temp_a0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x774);
-    if (temp_a0_2 != NULL) {
-        func_8031694C(temp_a0_2, (u32) var_a2);
+    subObjB = M2C_FIELD(obj, M2C_UNK **, 0x774);
+    if (subObjB != NULL) {
+        func_8031694C(subObjB, (u32) subLevel);
     }
-    func_802C5350(arg0 + 0xEDC, M2C_FIELD(arg0, s32 *, 0x14));
-    func_802C5350(arg0 + 0x1070, M2C_FIELD(arg0, s32 *, 0x14));
-    func_802C5350(arg0 + 0x1204, M2C_FIELD(arg0, s32 *, 0x14));
-    func_802C5350(arg0 + 0x1398, M2C_FIELD(arg0, s32 *, 0x14));
-    func_80318E00(arg0, func_803096D8(D_80327BB4[M2C_FIELD(arg0, s32 *, 0x18)], M2C_FIELD(arg0, s32 *, 0x14), 0));
+    func_802C5350(obj + 0xEDC, M2C_FIELD(obj, s32 *, 0x14));
+    func_802C5350(obj + 0x1070, M2C_FIELD(obj, s32 *, 0x14));
+    func_802C5350(obj + 0x1204, M2C_FIELD(obj, s32 *, 0x14));
+    func_802C5350(obj + 0x1398, M2C_FIELD(obj, s32 *, 0x14));
+    func_80318E00(obj, func_803096D8(D_80327BB4[M2C_FIELD(obj, s32 *, 0x18)], M2C_FIELD(obj, s32 *, 0x14), 0));
 }
 

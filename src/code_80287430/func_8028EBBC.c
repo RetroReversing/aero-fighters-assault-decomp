@@ -7,24 +7,24 @@ s32 func_802344F4(s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern f32 D_8033F034;
 extern f32 D_8033F038;
 
-void func_8028EBBC(void *arg0) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    unsigned int temp_v0_3;
+/* Resets an object's state fields, takes three sprite IDs and sets each one up with fixed position and size values. */ void func_8028EBBC(void *obj) {
+    s32 spriteA;
+    s32 spriteB;
+    unsigned int spriteC;
 
-    (*(s8 *)((char *)(arg0) + 0x10)) = 0;
-    (*(f32 *)((char *)(arg0) + 0x184)) = (f32) D_8033F034;
-    (*(s16 *)((char *)(arg0) + 0x17C)) = 0;
-    (*(f32 *)((char *)(arg0) + 0x138)) = (f32) D_8033F038;
-    (*(s32 *)((char *)(arg0) + 0x130)) = 0;
-    (*(f32 *)((char *)(arg0) + 0x194)) = 0.0f;
-    temp_v0 = uvSprtGetId();
-    (*(s32 *)((char *)(arg0) + 0x358)) = temp_v0;
-    func_802344F4(temp_v0, 9, 0xA, 2, 0xE5, 0x62, 0);
-    temp_v0_2 = uvSprtGetId();
-    (*(s32 *)((char *)(arg0) + 0x35C)) = temp_v0_2;
-    func_802344F4(temp_v0_2, 9, 0xF, 2, 0xEF, 0x48, 0);
-    temp_v0_3 = uvSprtGetId();
-    (*(s32 *)((char *)(arg0) + 0x360)) = temp_v0_3;
-    func_802344F4(temp_v0_3, 9, 0xE, 2, 0xF3, 0x3A, 0);
+    (*(s8 *)((char *)(obj) + 0x10)) = 0;
+    (*(f32 *)((char *)(obj) + 0x184)) = (f32) D_8033F034;
+    (*(s16 *)((char *)(obj) + 0x17C)) = 0;
+    (*(f32 *)((char *)(obj) + 0x138)) = (f32) D_8033F038;
+    (*(s32 *)((char *)(obj) + 0x130)) = 0;
+    (*(f32 *)((char *)(obj) + 0x194)) = 0.0f;
+    spriteA = uvSprtGetId();
+    (*(s32 *)((char *)(obj) + 0x358)) = spriteA;
+    func_802344F4(spriteA, 9, 0xA, 2, 0xE5, 0x62, 0);
+    spriteB = uvSprtGetId();
+    (*(s32 *)((char *)(obj) + 0x35C)) = spriteB;
+    func_802344F4(spriteB, 9, 0xF, 2, 0xEF, 0x48, 0);
+    spriteC = uvSprtGetId();
+    (*(s32 *)((char *)(obj) + 0x360)) = spriteC;
+    func_802344F4(spriteC, 9, 0xE, 2, 0xF3, 0x3A, 0);
 }

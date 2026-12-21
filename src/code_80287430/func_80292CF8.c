@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021BAE0(s32);                         /* extern */
+M2C_UNK uvDobjFreeId(s32);                         /* extern */
 M2C_UNK func_802C4950(void *, M2C_UNK);             /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK func_802D3CF8(void *, M2C_UNK);             /* extern */
@@ -28,7 +28,7 @@ extern M2C_UNK D_8033F290;
 void func_80292CF8(u8 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, M2C_UNK **, 0x1A0) = &D_8033F290;
-        func_8021BAE0(M2C_FIELD(arg0, s32 *, 4));
+        uvDobjFreeId(M2C_FIELD(arg0, s32 *, 4));
         func_802C4950(arg0 + 0x280, 2);
         func_802D3CF8(arg0 + 0x1A4, 2);
         func_8031731C(arg0, 0);

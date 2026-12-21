@@ -1,46 +1,46 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-f32 func_80318194(void *);
+f32 updateTargetLink(void *);
 void func_802C5364(void *, f32, f32, s32 *, f32);
 void actorDispatchMode(void *, f32, f32);
 
-void func_803054F8(u8 *arg0, f32 arg1, f32 arg2) {
-    void *sp3C;
-    s32 sp48[15];
-    f32 f;
-    s8 *p;
+/* Updates the vehicle's body part objects: the main part always, and each weapon part only while its timer at +0xC2C..+0xC38 is running. */ void func_803054F8(u8 *vehicle, f32 dt, f32 timeScale) {
+    void *partObj;
+    s32 bodyPose[15];
+    f32 damageScale;
+    s8 *ops;
 
-    p = *(s8 **)(arg0 + 0x1A0);
-    ((void (*)(s8 *, s32 *))(*(s32 **)(p + 0x64)))(arg0 + *(s16 *)(p + 0x60), sp48);
-    if (arg0[0xC55] != 0) {
-        if (*(f32 *)(arg0 + 0xC2C) > 0.0f) {
-            f = func_80318194(arg0);
-            sp3C = arg0 + 0x448;
-            func_802C5364(sp3C, arg1, arg2, sp48, f);
-            actorDispatchMode(sp3C, arg1, arg2);
+    ops = *(s8 **)(vehicle + 0x1A0);
+    ((void (*)(s8 *, s32 *))(*(s32 **)(ops + 0x64)))(vehicle + *(s16 *)(ops + 0x60), bodyPose);
+    if (vehicle[0xC55] != 0) {
+        if (*(f32 *)(vehicle + 0xC2C) > 0.0f) {
+            damageScale = updateTargetLink(vehicle);
+            partObj = vehicle + 0x448;
+            func_802C5364(partObj, dt, timeScale, bodyPose, damageScale);
+            actorDispatchMode(partObj, dt, timeScale);
         }
-        if (*(f32 *)(arg0 + 0xC30) > 0.0f) {
-            f = func_80318194(arg0);
-            sp3C = arg0 + 0x5DC;
-            func_802C5364(sp3C, arg1, arg2, sp48, f);
-            actorDispatchMode(sp3C, arg1, arg2);
+        if (*(f32 *)(vehicle + 0xC30) > 0.0f) {
+            damageScale = updateTargetLink(vehicle);
+            partObj = vehicle + 0x5DC;
+            func_802C5364(partObj, dt, timeScale, bodyPose, damageScale);
+            actorDispatchMode(partObj, dt, timeScale);
         }
-        if (*(f32 *)(arg0 + 0xC34) > 0.0f) {
-            f = func_80318194(arg0);
-            sp3C = arg0 + 0x770;
-            func_802C5364(sp3C, arg1, arg2, sp48, f);
-            actorDispatchMode(sp3C, arg1, arg2);
+        if (*(f32 *)(vehicle + 0xC34) > 0.0f) {
+            damageScale = updateTargetLink(vehicle);
+            partObj = vehicle + 0x770;
+            func_802C5364(partObj, dt, timeScale, bodyPose, damageScale);
+            actorDispatchMode(partObj, dt, timeScale);
         }
-        if (*(f32 *)(arg0 + 0xC38) > 0.0f) {
-            f = func_80318194(arg0);
-            sp3C = arg0 + 0x904;
-            func_802C5364(sp3C, arg1, arg2, sp48, f);
-            actorDispatchMode(sp3C, arg1, arg2);
+        if (*(f32 *)(vehicle + 0xC38) > 0.0f) {
+            damageScale = updateTargetLink(vehicle);
+            partObj = vehicle + 0x904;
+            func_802C5364(partObj, dt, timeScale, bodyPose, damageScale);
+            actorDispatchMode(partObj, dt, timeScale);
         }
     }
-    f = func_80318194(arg0);
-    sp3C = arg0 + 0xA98;
-    func_802C5364(sp3C, arg1, arg2, sp48, f);
-    actorDispatchMode(sp3C, arg1, arg2);
+    damageScale = updateTargetLink(vehicle);
+    partObj = vehicle + 0xA98;
+    func_802C5364(partObj, dt, timeScale, bodyPose, damageScale);
+    actorDispatchMode(partObj, dt, timeScale);
 }
 

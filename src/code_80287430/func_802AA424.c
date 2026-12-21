@@ -15,31 +15,31 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8028C1F4(s32, s32, s32);               /* extern */
-M2C_UNK func_8028C378(s32, M2C_UNK);                /* extern */
-s32 func_802A29C0(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK setSlotState(s32, M2C_UNK);                /* extern */
+s32 acquirePoolSlotCopy(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326088;
 extern M2C_UNK D_80326098;
 
-s32 func_802AA424(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_s1;
+/* Spawns a boss part by type (1 = red, 2 = blue) from its pool, initializes it with arg1 and arg2, and marks the slot active; returns the slot or 0 when none is free. */ s32 func_802AA424(s32 boss, s32 arg1, s32 arg2, s32 partType) {
+    s32 slot;
 
-    var_s1 = 0;
-    switch (arg3) {                                 /* irregular */
+    slot = 0;
+    switch (partType) {                                 /* irregular */
     case 1:
-        var_s1 = func_802A29C0(arg0 + 0x6FC0, arg0 + 0x704C, 0x23, arg0 + 0x704D, &D_80326088);
-        if (var_s1 != 0) {
-            func_8028C1F4(var_s1, arg1, arg2);
-            func_8028C378(var_s1, 1);
+        slot = acquirePoolSlotCopy(boss + 0x6FC0, boss + 0x704C, 0x23, boss + 0x704D, &D_80326088);
+        if (slot != 0) {
+            func_8028C1F4(slot, arg1, arg2);
+            setSlotState(slot, 1);
         }
         break;
     case 2:
-        var_s1 = func_802A29C0(arg0 + 0x6F04, arg0 + 0x6F90, 0x23, arg0 + 0x6F91, &D_80326098);
-        if (var_s1 != 0) {
-            func_8028C1F4(var_s1, arg1, arg2);
-            func_8028C378(var_s1, 1);
+        slot = acquirePoolSlotCopy(boss + 0x6F04, boss + 0x6F90, 0x23, boss + 0x6F91, &D_80326098);
+        if (slot != 0) {
+            func_8028C1F4(slot, arg1, arg2);
+            setSlotState(slot, 1);
         }
         break;
     }
-    return var_s1;
+    return slot;
 }
 

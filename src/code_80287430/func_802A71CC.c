@@ -1,13 +1,13 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_80224CA8(s32);
+s32 loadLevelDs(s32);
 void func_8022BD80();
 void debugPrintf();
 void updateGameMode(u8 *);
-void func_802CD3F8(void *, void *, void *, void *);
-s32 func_802CD7D8(void *);
+void initMenuState(void *, void *, void *, void *);
+s32 menuRunState(void *);
 void func_80302418(void *, s32, void *);
-void func_80302460(void *);
+void updateEmitterSlots(void *);
 void math_mtx4Identity(void *);
 extern u8 D_80325DA4[];
 extern u8 D_80325DB8[];
@@ -16,33 +16,33 @@ extern u8 D_80325E10[];
 extern u8 D_80325E28[];
 extern u8 D_80325E40[];
 extern u8 D_80325E5C[];
-extern u8 *D_8032AA74;
+extern u8 *gSlotBase;
 
-void func_802A71CC(u8 *arg0) {
-    f32 sp30[16];
-    u8 *sp24;
+/* Runs one menu step when the game's pending-menu flag is set and the menu object is idle: state 0 tears the menu down and returns to the game mode, state 1 runs the menu's in-game step. */ void func_802A71CC(u8 *game) {
+    f32 identityMtx[16];
+    u8 *menuObj;
 
-    if ((*(u8 *)(arg0 + 0x3343) != 0) && (sp24 = arg0 + 0x32BC, func_802CD7D8(sp24) == 0)) {
-        switch (*(u8 *)(arg0 + 0x32D4)) {
+    if ((*(u8 *)(game + 0x3343) != 0) && (menuObj = game + 0x32BC, menuRunState(menuObj) == 0)) {
+        switch (*(u8 *)(game + 0x32D4)) {
         case 0:
             debugPrintf(D_80325DA4);
-            math_mtx4Identity(sp30);
-            sp24 = arg0 + 0x8F4;
-            func_80302460(sp24);
-            func_80302418(sp24, 0, sp30);
-            *(u8 *)(arg0 + 0x3343) = 0;
-            if (*(u8 *)(D_8032AA74 + 0x8F0) != 0) {
+            math_mtx4Identity(identityMtx);
+            menuObj = game + 0x8F4;
+            updateEmitterSlots(menuObj);
+            func_80302418(menuObj, 0, identityMtx);
+            *(u8 *)(game + 0x3343) = 0;
+            if (*(u8 *)(gSlotBase + 0x8F0) != 0) {
                 debugPrintf(D_80325DB8, D_80325DF8);
             }
             debugPrintf(D_80325E10, D_80325E28);
             func_8022BD80();
-            func_80224CA8(0x14);
-            updateGameMode(arg0);
+            loadLevelDs(0x14);
+            updateGameMode(game);
             debugPrintf(D_80325E40);
             break;
         case 1:
             debugPrintf(D_80325E5C);
-            func_802CD3F8(sp24, arg0, arg0 + 0x3350, arg0 + 0x340C);
+            initMenuState(menuObj, game, game + 0x3350, game + 0x340C);
             break;
         }
     }

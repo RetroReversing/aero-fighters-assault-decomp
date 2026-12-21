@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
 void func_8021CEF8(s32, s32, f32, f32, s32);
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern void *D_80327724;
 extern void *D_80327764;
 extern void *D_8032777C;
@@ -12,18 +12,18 @@ void func_802CD504(s8 *arg0) {
     void *temp_t6;
     void *ptr;
 
-    func_80233D58(*(s32 *)(arg0 + 0x14));
+    clearSpriteSlot(*(s32 *)(arg0 + 0x14));
     temp_a0 = *(s32 *)(arg0 + 0x78);
     if (temp_a0 != 0xFFFF) {
-        func_8021BAE0(temp_a0);
+        uvDobjFreeId(temp_a0);
     }
     func_802FA1D4(*(s8 **)(arg0 + 8) + 0x10);
-    if (*(u8 *)((s8 *)D_8032AA74 + 0x8F0) != 0) {
+    if (*(u8 *)((s8 *)gSlotBase + 0x8F0) != 0) {
         debugPrintf(&D_80327724, &D_80327764);
     }
     debugPrintf(&D_8032777C, &D_80327794);
     func_8022BD80();
-    func_80224CA8(0x14);
+    loadLevelDs(0x14);
     updateGameMode(*(void **)(arg0 + 8));
     ptr = *(void **)(arg0 + 8);
     *(s32 *)((s8 *)ptr + 0x7168) = 9;

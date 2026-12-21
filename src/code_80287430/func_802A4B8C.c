@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8022BE54(M2C_UNK);                         /* extern */
 M2C_UNK fault_assert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_80312E24(s32);                         /* extern */
+M2C_UNK initParticlePool(s32);                         /* extern */
 extern M2C_UNK D_80325320;
 extern M2C_UNK D_80325328;
 extern s32 D_803481C0;
@@ -33,7 +33,7 @@ void func_802A4B8C(s32 *arg0) {
     }
     temp_a0 = *arg0;
     if (temp_a0 != 0) {
-        func_80312E24(temp_a0);
+        initParticlePool(temp_a0);
     }
     D_803481C0 += 0x61C;
 }

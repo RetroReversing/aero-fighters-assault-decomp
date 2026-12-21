@@ -14,50 +14,50 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80209914(f32 arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
-    f32 temp_ft4;
-    f32 temp_fv0;
-    f32 var_fv0;
-    f32 var_fv1;
+/* Converts an RGB colour (components 0-1) to HSV: hue scaled to 0-1 (-1 for grey), saturation, and value. */ /* Converts an RGB colour (components 0-1) to HSV: hue scaled to 0-1 (0 for grey), saturation, and value. */ void func_80209914(f32 r, f32 g, f32 b, f32 *hue, f32 *sat, f32 *val) {
+    f32 chroma;
+    f32 hueRaw;
+    f32 maxC;
+    f32 minC;
 
-    var_fv0 = arg0;
-    var_fv1 = arg0;
-    if (arg0 < arg1) {
-        var_fv0 = arg1;
+    maxC = r;
+    minC = r;
+    if (r < g) {
+        maxC = g;
     }
-    if (arg1 < arg0) {
-        var_fv1 = arg1;
+    if (g < r) {
+        minC = g;
     }
-    if (var_fv0 < arg2) {
-        var_fv0 = arg2;
+    if (maxC < b) {
+        maxC = b;
     }
-    if (arg2 < var_fv1) {
-        var_fv1 = arg2;
+    if (b < minC) {
+        minC = b;
     }
-    *arg5 = var_fv0;
-    if (var_fv0 == var_fv1) {
-        *arg4 = 0.0f;
-        *arg3 = -1.0f;
+    *val = maxC;
+    if (maxC == minC) {
+        *sat = 0.0f;
+        *hue = -1.0f;
         return;
     }
-    *arg4 = (temp_ft4 = var_fv0 - var_fv1) / var_fv0;
-    if (arg0 == var_fv0) {
+    *sat = (chroma = maxC - minC) / maxC;
+    if (r == maxC) {
         f32 var_ft2_a1;
-        var_ft2_a1 = ((var_fv0 - arg2) / temp_ft4) - ((var_fv0 - arg1) / temp_ft4);
-        *arg3 = var_ft2_a1; goto block_16;
+        var_ft2_a1 = ((maxC - b) / chroma) - ((maxC - g) / chroma);
+        *hue = var_ft2_a1; goto block_16;
     }
-    if (arg1 == var_fv0) {
-        *arg3 = (((var_fv0 - arg0) / temp_ft4) - ((var_fv0 - arg2) / temp_ft4)) + 2.0f;
-    } else if (arg2 == var_fv0) {
+    if (g == maxC) {
+        *hue = (((maxC - r) / chroma) - ((maxC - b) / chroma)) + 2.0f;
+    } else if (b == maxC) {
         f32 var_ft2_a2;
-        var_ft2_a2 = (((var_fv0 - arg1) / temp_ft4) - ((var_fv0 - arg0) / temp_ft4)) + 4.0f;
-*arg3 = var_ft2_a2;
+        var_ft2_a2 = (((maxC - g) / chroma) - ((maxC - r) / chroma)) + 4.0f;
+*hue = var_ft2_a2;
 block_16: ;
     }
-    *arg3 *= 60.0f;
-    temp_fv0 = *arg3;
-    if (temp_fv0 < 0.0f) {
-        *arg3 = (*arg3) + 360.0f;
+    *hue *= 60.0f;
+    hueRaw = *hue;
+    if (hueRaw < 0.0f) {
+        *hue = (*hue) + 360.0f;
     }
-    *arg3 /= 360.0f;
+    *hue /= 360.0f;
 }

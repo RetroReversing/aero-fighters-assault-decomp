@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-M2C_UNK func_803025E4(s32, s32, f32);               /* extern */
+M2C_UNK setMixerChannelGain(s32, s32, f32);               /* extern */
 extern M2C_UNK D_803237C8;
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern f32 D_8033F0FC;
 extern f32 D_8033F100;
 extern f32 D_8033F104;
@@ -25,28 +25,28 @@ extern f32 D_8033F108;
 extern f32 D_8033F10C;
 extern f32 D_8033F110;
 
-void func_802911B0(s32 arg0, f32 arg1) {
-    s32 sp2C;
-    f32 temp_fv1;
-    f32 var_fs0;
-    f32 var_fv0;
-    s32 temp_s0;
+/* Ducks the four launch-sound mixer channel gains by a fade that grows with speed above 2.0, clamped to 1. */ void func_802911B0(s32 channelBase, f32 speed) {
+    s32 audioBase;
+    f32 ramp;
+    f32 fade;
+    f32 clampedRamp;
+    s32 mixer;
 
-    sp2C = D_8032AA74;
+    audioBase = gSlotBase;
     debugPrintf(&D_803237C8);
-    var_fs0 = 0.0f;
-    if (arg1 > 2.0f) {
-        temp_fv1 = (arg1 - 2.0f) / 5.0f;
-        if (temp_fv1 > 1.0f) {
-            var_fv0 = 1.0f;
+    fade = 0.0f;
+    if (speed > 2.0f) {
+        ramp = (speed - 2.0f) / 5.0f;
+        if (ramp > 1.0f) {
+            clampedRamp = 1.0f;
         } else {
-            var_fv0 = temp_fv1;
+            clampedRamp = ramp;
         }
-        var_fs0 = var_fv0 * var_fv0;
+        fade = clampedRamp * clampedRamp;
     }
-    temp_s0 = sp2C + 0x8F4;
-    func_803025E4(temp_s0, arg0 + 0x33C, D_8033F0FC - (var_fs0 * 0.125f));
-    func_803025E4(temp_s0, arg0 + 0x344, D_8033F100 - (var_fs0 * D_8033F104));
-    func_803025E4(temp_s0, arg0 + 0x32C, D_8033F108 - (var_fs0 * 0.5f));
-    func_803025E4(temp_s0, arg0 + 0x334, D_8033F10C - (var_fs0 * D_8033F110));
+    mixer = audioBase + 0x8F4;
+    setMixerChannelGain(mixer, channelBase + 0x33C, D_8033F0FC - (fade * 0.125f));
+    setMixerChannelGain(mixer, channelBase + 0x344, D_8033F100 - (fade * D_8033F104));
+    setMixerChannelGain(mixer, channelBase + 0x32C, D_8033F108 - (fade * 0.5f));
+    setMixerChannelGain(mixer, channelBase + 0x334, D_8033F10C - (fade * D_8033F110));
 }

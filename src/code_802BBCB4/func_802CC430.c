@@ -18,45 +18,45 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80223FC4();
-void func_802B183C();
-s32 func_802CD1F4();
+s32 isButtonJustPressed();
+void playMenuClickSound();
+s32 setMenuState();
 s32 func_8030BF18();
-s32 func_802CA0CC();
+s32 resetMainMenu();
 s32 func_802CA300();
-s32 func_802CB998();
+s32 updateMenuNavigation();
 s32 func_8030BFA0();
 extern s8 sGameMode;
 extern u8 D_8032AA90;
 
-u8 func_802CC430(void *arg0) {
-    u8 sp27;
-    u8 var_v0;
+/* Per-frame input handling for the main menu: A/Start runs the highlighted entry, B returns to the previous menu. Returns 1 while the menu stays open. */ u8 func_802CC430(void *menu) {
+    u8 result;
+    u8 action;
 
-    sp27 = 1;
-    func_802CB998(arg0, 1);
-    if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0)) {
-        do { do { do { do { var_v0 = *M2C_FIELD(arg0, u8 **, 0x28); } while (0); } while (0); } while (0); } while (0);
-        if (var_v0 == 0) {
+    result = 1;
+    updateMenuNavigation(menu, 1);
+    if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0)) {
+        do { do { do { do { action = *M2C_FIELD(menu, u8 **, 0x28); } while (0); } while (0); } while (0); } while (0);
+        if (action == 0) {
             func_8030BF18();
             func_8030BFA0(0);
             if (D_8032AA90 != 0) {
-                func_802CA300(arg0);
+                func_802CA300(menu);
             } else {
                 sGameMode = 0x10;
-                func_802B183C(M2C_FIELD(arg0, s32 *, 8));
-                sp27 = func_802CD1F4(arg0, 8);
+                playMenuClickSound(M2C_FIELD(menu, s32 *, 8));
+                result = setMenuState(menu, 8);
             }
-            var_v0 = *M2C_FIELD(arg0, u8 **, 0x28);
+            action = *M2C_FIELD(menu, u8 **, 0x28);
         }
-        if (var_v0 == 1) {
-            func_802CA0CC(arg0);
+        if (action == 1) {
+            resetMainMenu(menu);
         }
-        func_802B183C(M2C_FIELD(arg0, s32 *, 8));
-    } else if (func_80223FC4(0, 0x4000) != 0) {
-        func_802B183C(M2C_FIELD(arg0, s32 *, 8));
-        func_802CA0CC(arg0);
+        playMenuClickSound(M2C_FIELD(menu, s32 *, 8));
+    } else if (isButtonJustPressed(0, 0x4000) != 0) {
+        playMenuClickSound(M2C_FIELD(menu, s32 *, 8));
+        resetMainMenu(menu);
     }
-    return sp27;
+    return result;
 }
 

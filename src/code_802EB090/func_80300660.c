@@ -1,22 +1,22 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-extern f32 D_80344F20;
-extern f32 D_80344F24;
-extern f32 D_80344F28;
-extern f32 D_80344F2C;
-extern f32 D_80344F30;
-extern f32 D_80344F34;
-extern f32 D_80344F38;
-extern f32 D_80344F3C;
-extern f32 D_80344F40;
-extern f32 D_80344F44;
-extern f32 D_80344F48;
-extern f32 D_80344F4C;
-void *func_803084B0(s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32);
+extern f32 kDamagePart0X;
+extern f32 kDamagePart0Y;
+extern f32 kDamagePart0Z;
+extern f32 kDamagePart1X;
+extern f32 kDamagePart1Y;
+extern f32 kDamagePart1Z;
+extern f32 kDamagePart2X;
+extern f32 kDamagePart2Y;
+extern f32 kDamagePart2Z;
+extern f32 kDamagePart3X;
+extern f32 kDamagePart3Y;
+extern f32 kDamagePart3Z;
+void *spawnVehiclePart(s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32);
 
-void func_80300660(s32 arg0) {
-    func_803084B0(arg0, 1, 2, 4, 0, 0, 2, D_80344F20, D_80344F24, D_80344F28, 135.0f);
-    func_803084B0(arg0, 3, 2, 4, 0, 0, 2, D_80344F2C, D_80344F30, D_80344F34, 135.0f);
-    func_803084B0(arg0, 4, 2, 4, 0, 0, 2, D_80344F38, D_80344F3C, D_80344F40, 135.0f);
-    func_803084B0(arg0, 2, 2, 4, 0, 0, 2, D_80344F44, D_80344F48, D_80344F4C, 135.0f);
+/* Spawns the four damage parts (parts 1-4) for a vehicle, each at its fixed offset from kDamagePart*. */ void func_80300660(s32 vehicle) {
+    spawnVehiclePart(vehicle, 1, 2, 4, 0, 0, 2, kDamagePart0X, kDamagePart0Y, kDamagePart0Z, 135.0f);
+    spawnVehiclePart(vehicle, 3, 2, 4, 0, 0, 2, kDamagePart1X, kDamagePart1Y, kDamagePart1Z, 135.0f);
+    spawnVehiclePart(vehicle, 4, 2, 4, 0, 0, 2, kDamagePart2X, kDamagePart2Y, kDamagePart2Z, 135.0f);
+    spawnVehiclePart(vehicle, 2, 2, 4, 0, 0, 2, kDamagePart3X, kDamagePart3Y, kDamagePart3Z, 135.0f);
 }

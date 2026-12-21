@@ -15,36 +15,36 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *, s16, s16 *);  /* extern */
-extern f32 D_8032BCD4;
+extern f32 gFxTimerSeconds;
 extern M2C_UNK D_8032BE74;
-extern s16 D_80348BC2;
-extern void *D_80348BC8;
+extern s16 gFxCount;
+extern void *gFxRecords;
 
 void func_8031ABE4(void *arg0, f32 arg1) {
     s32 var_v0;
     void **var_v1;
 
     var_v0 = 0;
-    if (D_80348BC2 > 0) {
-        var_v1 = &D_80348BC8;
+    if (gFxCount > 0) {
+        var_v1 = &gFxRecords;
 loop_2:
         var_v0 += 1;
         if (arg0 == *var_v1) {
-            M2C_FIELD(arg0, f32 *, 0x60) = (f32) (D_8032BCD4 + arg1);
+            M2C_FIELD(arg0, f32 *, 0x60) = (f32) (gFxTimerSeconds + arg1);
             return;
         }
         var_v1 += 1;
-        if (var_v0 >= D_80348BC2) {
+        if (var_v0 >= gFxCount) {
             goto block_5;
         }
         goto loop_2;
     }
 block_5:
-    if (D_80348BC2 >= 0x200) {
-        debugPrintf(&D_8032BE74, D_80348BC2, &D_80348BC2);
+    if (gFxCount >= 0x200) {
+        debugPrintf(&D_8032BE74, gFxCount, &gFxCount);
         return;
     }
-    (&D_80348BC8)[D_80348BC2] = arg0;
-    M2C_FIELD(arg0, f32 *, 0x60) = (f32) (D_8032BCD4 + arg1);
-    D_80348BC2 += 1;
+    (&gFxRecords)[gFxCount] = arg0;
+    M2C_FIELD(arg0, f32 *, 0x60) = (f32) (gFxTimerSeconds + arg1);
+    gFxCount += 1;
 }

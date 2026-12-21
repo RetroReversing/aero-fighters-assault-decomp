@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, s32, s8 *);              /* extern */
-M2C_UNK func_8021EC9C();                            /* extern */
+M2C_UNK flushSpriteDrawRequests();                            /* extern */
 
 void func_8028EEC0(s32 arg0, s32 arg1, s32 arg2, s16 arg3) {
     struct {
@@ -29,6 +29,6 @@ void func_8028EEC0(s32 arg0, s32 arg1, s32 arg2, s16 arg3) {
         __repair_frame.f1D = 0;
         update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
         drawTextAt(arg1, arg2, &__repair_frame);
-        func_8021EC9C();
+        flushSpriteDrawRequests();
     }
 }

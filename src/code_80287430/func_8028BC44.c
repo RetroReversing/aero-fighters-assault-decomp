@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80318BFC(void *, unsigned short); /* matched callee */
-M2C_UNK func_8021BAE0(s32);                         /* extern */
+M2C_UNK uvDobjFreeId(s32);                         /* extern */
 
 void func_8028BC44(void *arg0, u8 arg1) {
   func_80318BFC(arg0, (u16) arg1);
@@ -27,12 +27,12 @@ void func_8028BC44(void *arg0, u8 arg1) {
   {
     if ((M2C_FIELD(arg0, s32 *, 4)) != 0xFFFF)
     {
-      func_8021BAE0((M2C_FIELD(arg0, s32 *, 4)));
+      uvDobjFreeId((M2C_FIELD(arg0, s32 *, 4)));
       M2C_FIELD(arg0, s32 *, 4) = 0xFFFF;
     }
     if ((M2C_FIELD(arg0, s32 *, 0x2D4)) != 0xFFFF)
     {
-      func_8021BAE0((M2C_FIELD(arg0, s32 *, 0x2D4)));
+      uvDobjFreeId((M2C_FIELD(arg0, s32 *, 0x2D4)));
       M2C_FIELD(arg0, s32 *, 0x2D4) = 0xFFFF;
     }
   }

@@ -15,37 +15,37 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_802A2750(void *, void *, M2C_UNK, void *, M2C_UNK *); /* extern */
-f32 func_802CF8D4(M2C_UNK *, M2C_UNK);              /* extern */
-M2C_UNK func_80320398(void *, M2C_UNK);             /* extern */
+f32 approxPosDistance(M2C_UNK *, M2C_UNK);              /* extern */
+M2C_UNK initObjTransform(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80320498(void *, M2C_UNK *);           /* extern */
 extern M2C_UNK D_80326198;
 
-void *func_802AAB50(u8 *arg0, M2C_UNK arg1) {
-    char sp54[0x4C];
-    s32 var_s0;
-    void *temp_a0;
-    void *temp_v0;
-    u8 *var_s1;
+/* Spawns a weapon from the 7-slot pool at owner+0x6834, but returns NULL if an active slot is within 30 units of pos; otherwise initialises the new slot and returns it. */ void *func_802AAB50(u8 *owner, M2C_UNK pos) {
+    char posBuf[0x4C];
+    s32 slotOff;
+    void *active;
+    void *newObj;
+    u8 *slotPtr;
 
-    var_s0 = 0;
-    var_s1 = arg0;
+    slotOff = 0;
+    slotPtr = owner;
 loop_1:
-    temp_a0 = M2C_FIELD(var_s1, M2C_UNK **, 0x6834);
-    if ((temp_a0 != NULL) && (M2C_FIELD(temp_a0, u8 *, 0x30D) != 0)) {
-        func_80320498(temp_a0, sp54);
-        if (func_802CF8D4(sp54, arg1) < 30.0f) {
+    active = M2C_FIELD(slotPtr, M2C_UNK **, 0x6834);
+    if ((active != NULL) && (M2C_FIELD(active, u8 *, 0x30D) != 0)) {
+        func_80320498(active, posBuf);
+        if (approxPosDistance(posBuf, pos) < 30.0f) {
             return NULL;
         }
     }
-    var_s0 += 4;
-    var_s1 += 4;
-    if (var_s0 == 0x1C) {
-        temp_v0 = func_802A2750(arg0 + 0x6834, arg0 + 0x6850, 7, arg0 + 0x6851, &D_80326198);
-        if (temp_v0 != NULL) {
-            func_80320398(temp_v0, arg1);
-            M2C_FIELD(temp_v0, s16 *, 0x30C) = 1;
+    slotOff += 4;
+    slotPtr += 4;
+    if (slotOff == 0x1C) {
+        newObj = func_802A2750(owner + 0x6834, owner + 0x6850, 7, owner + 0x6851, &D_80326198);
+        if (newObj != NULL) {
+            initObjTransform(newObj, pos);
+            M2C_FIELD(newObj, s16 *, 0x30C) = 1;
         }
-        return temp_v0;
+        return newObj;
     }
     goto loop_1;
 }

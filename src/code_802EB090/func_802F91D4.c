@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_80207130(M2C_UNK, void *);                 /* extern */
+f64 getTimerSeconds(M2C_UNK, void *);                 /* extern */
 
 void func_802F91D4(void *arg0) {
     f32 temp_fv1;
 
-    temp_fv1 = (f32) func_80207130(0, arg0);
+    temp_fv1 = (f32) getTimerSeconds(0, arg0);
     M2C_FIELD(arg0, f32 *, 0) = temp_fv1;
     M2C_FIELD(arg0, f32 *, 4) = temp_fv1;
     M2C_FIELD(arg0, s8 *, 0xA) = 1;

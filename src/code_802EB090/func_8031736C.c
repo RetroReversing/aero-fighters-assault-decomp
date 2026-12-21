@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8032B734;
+extern void *gVehicleManager;
 
 void func_8031736C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     if (arg1 == 1) {
-        M2C_FIELD(D_8032B734, s32 *, 8) = (s32) (M2C_FIELD(D_8032B734, s32 *, 8) + 1);
+        M2C_FIELD(gVehicleManager, s32 *, 8) = (s32) (M2C_FIELD(gVehicleManager, s32 *, 8) + 1);
         return;
     }
     if (*arg0 == 2) {
-        M2C_FIELD(D_8032B734, s32 *, 0xC) = (s32) (M2C_FIELD(D_8032B734, s32 *, 0xC) + 1);
+        M2C_FIELD(gVehicleManager, s32 *, 0xC) = (s32) (M2C_FIELD(gVehicleManager, s32 *, 0xC) + 1);
     }
 }

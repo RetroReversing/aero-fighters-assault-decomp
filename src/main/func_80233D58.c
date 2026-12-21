@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 extern s32 gSpritePool;
 
-void func_80233D58(s32 arg0) {
-    s32 temp_v0;
+/* Marks gSpritePool entry slot as inactive by clearing its first two flag bytes. */ void func_80233D58(s32 slot) {
+    s32 slotOffset;
 
-    temp_v0 = arg0 * 0x64;
-    *(s8 *)(gSpritePool + temp_v0) = 0;
-    M2C_FIELD((gSpritePool + temp_v0), s8 *, 1) = 0;
+    slotOffset = slot * 0x64;
+    *(s8 *)(gSpritePool + slotOffset) = 0;
+    M2C_FIELD((gSpritePool + slotOffset), s8 *, 1) = 0;
 }
 

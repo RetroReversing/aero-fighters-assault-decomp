@@ -8,9 +8,9 @@ void math_mtx4Identity(f32 *);
 void func_8029F9FC(void *, f32, f32, f32, f32, f32, f32);
 void func_8029FAB4(void *, f32);
 void *func_802AB448(s32, void *, f32, f32, f32, f32, f32, s32, s32);
-s32 func_802AD4E8(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
-void func_802C47CC(void *, s32, f32 *, f32 *, f32);
-void func_802C5150(void *, void *);
+s32 findAimTargets(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
+void computeAimAngles(void *, s32, f32 *, f32 *, f32);
+void getActorWorldMatrix(void *, void *);
 void mtxRotateAxis(void *, f32, s32);
 
 typedef struct {
@@ -39,7 +39,7 @@ typedef struct {
     void *shot;
     f32 sp3C[3];
 
-    targetCount = func_802AD4E8(
+    targetCount = findAimTargets(
         ((__repair_record_arg0 *)actor)->field_0,
         actor,
         targetIds,
@@ -52,7 +52,7 @@ typedef struct {
         ((__repair_record_arg0 *)actor)->field_164
     );
     if (targetCount > 0) {
-        func_802C5150(actor, &sp4C);
+        getActorWorldMatrix(actor, &sp4C);
         sp3C[2] = sp4C[3][0];
         sp3C[1] = sp4C[3][1];
         sp3C[0] = sp4C[3][2];
@@ -60,7 +60,7 @@ typedef struct {
         sp4C[3][0] = sp3C[2];
         sp4C[3][1] = sp3C[1];
         sp4C[3][2] = sp3C[0];
-        func_802C47CC(actor, targetIds[0], targetYaw, targetPitch, 600.0f);
+        computeAimAngles(actor, targetIds[0], targetYaw, targetPitch, 600.0f);
         func_802C47B8(actor);
         mtxRotateAxis(&sp4C, targetYaw[0] + ((__repair_record_arg0 *)actor)->field_104, 0x7A);
         mtxRotateAxis(&sp4C, targetPitch[0] + ((__repair_record_arg0 *)actor)->field_108, 0x78);

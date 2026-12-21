@@ -8,14 +8,14 @@ extern u16 gHitQueryCapacity;
 extern char sUvDbSortHitsTooManyHitsMsg[];
 void debugPrintf(char *);
 
-void func_80209508(void) {
+/* Sorts the hit list by ascending score (ids and positions move together), then drops trailing hits whose score is 2.0; refuses when the list is full. */ void func_80209508(void) {
     s32 i;
     s32 j;
     s32 idTmp;
-    f32 keyI;
-    f32 v0a;
-    f32 v1a;
-    f32 v2a;
+    f32 scoreTmp;
+    f32 posXTmp;
+    f32 posYTmp;
+    f32 posZTmp;
 
     if (gHitCount >= gHitQueryCapacity) {
         debugPrintf(sUvDbSortHitsTooManyHitsMsg);
@@ -25,20 +25,20 @@ void func_80209508(void) {
         for (j = i; j < gHitCount; j++) {
             if (gHitScoreArray[j] < gHitScoreArray[i]) {
                 idTmp = gHitIdArray[i];
-                keyI = gHitScoreArray[i];
-                v0a = *(f32 *)((s8 *)gHitPosArray + i * 12);
-                v1a = *(f32 *)((s8 *)gHitPosArray + i * 12 + 4);
-                v2a = *(f32 *)((s8 *)gHitPosArray + i * 12 + 8);
+                scoreTmp = gHitScoreArray[i];
+                posXTmp = *(f32 *)((s8 *)gHitPosArray + i * 12);
+                posYTmp = *(f32 *)((s8 *)gHitPosArray + i * 12 + 4);
+                posZTmp = *(f32 *)((s8 *)gHitPosArray + i * 12 + 8);
                 gHitIdArray[i] = gHitIdArray[j];
                 gHitScoreArray[i] = gHitScoreArray[j];
                 *(f32 *)((s8 *)gHitPosArray + i * 12) = *(f32 *)((s8 *)gHitPosArray + j * 12);
                 *(f32 *)((s8 *)gHitPosArray + i * 12 + 4) = *(f32 *)((s8 *)gHitPosArray + j * 12 + 4);
                 *(f32 *)((s8 *)gHitPosArray + i * 12 + 8) = *(f32 *)((s8 *)gHitPosArray + j * 12 + 8);
                 gHitIdArray[j] = idTmp;
-                gHitScoreArray[j] = keyI;
-                *(f32 *)((s8 *)gHitPosArray + j * 12) = v0a;
-                *(f32 *)((s8 *)gHitPosArray + j * 12 + 4) = v1a;
-                *(f32 *)((s8 *)gHitPosArray + j * 12 + 8) = v2a;
+                gHitScoreArray[j] = scoreTmp;
+                *(f32 *)((s8 *)gHitPosArray + j * 12) = posXTmp;
+                *(f32 *)((s8 *)gHitPosArray + j * 12 + 4) = posYTmp;
+                *(f32 *)((s8 *)gHitPosArray + j * 12 + 8) = posZTmp;
             }
         }
     }

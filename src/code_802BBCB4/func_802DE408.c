@@ -18,65 +18,65 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_80343BF0;
-extern f32 D_80343BF4;
-extern f32 D_80343BF8;
-extern f32 D_80343BFC;
-extern f32 D_80343C00;
-extern f32 D_80343C04;
-extern f32 D_80343C08;
+extern f32 kRampUpMode1;
+extern f32 kRampDownMode1;
+extern f32 kRampUpMode2;
+extern f32 kRampDownMode2;
+extern f32 kRampUpMode0;
+extern f32 kRampDownMode0;
+extern f32 kAlphaPerValue;
 
-void func_802DE408(void *arg0) {
-  f32 temp_fv0_4;
-  s32 temp_ft4;
-  f32 temp;
-  switch (((*(u16 *)((s8 *)arg0 + 0x60))))
+/* Steps an effect's ramp value toward a per-mode target, then sets its alpha and scale from that value. */ void func_802DE408(void *effect) {
+  f32 rampValue;
+  s32 alphaByte;
+  f32 alphaScaled;
+  switch (((*(u16 *)((s8 *)effect + 0x60))))
   {
     case 1:
-    if (((*(f32 *)((s8 *)arg0 + 0x2B4))) < 3.0f)
+    if (((*(f32 *)((s8 *)effect + 0x2B4))) < 3.0f)
     {
-      (*(f32 *)((s8 *)arg0 + 0x2B4)) = (f32) (((*(f32 *)((s8 *)arg0 + 0x2B4))) + D_80343BF0);
+      (*(f32 *)((s8 *)effect + 0x2B4)) = (f32) (((*(f32 *)((s8 *)effect + 0x2B4))) + kRampUpMode1);
     }
-    if ((*(f32 *)((s8 *)arg0 + 0x2B4)) > 3.0f)
+    if ((*(f32 *)((s8 *)effect + 0x2B4)) > 3.0f)
     {
-      (*(f32 *)((s8 *)arg0 + 0x2B4)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x2B4)) - D_80343BF4);
+      (*(f32 *)((s8 *)effect + 0x2B4)) = (f32) ((*(f32 *)((s8 *)effect + 0x2B4)) - kRampDownMode1);
     }
     break;
     case 2:
-    if (((*(f32 *)((s8 *)arg0 + 0x2B4))) < 2.5f)
+    if (((*(f32 *)((s8 *)effect + 0x2B4))) < 2.5f)
     {
-      (*(f32 *)((s8 *)arg0 + 0x2B4)) = (f32) (((*(f32 *)((s8 *)arg0 + 0x2B4))) + D_80343BF8);
+      (*(f32 *)((s8 *)effect + 0x2B4)) = (f32) (((*(f32 *)((s8 *)effect + 0x2B4))) + kRampUpMode2);
     }
-    if ((*(f32 *)((s8 *)arg0 + 0x2B4)) > 2.5f)
+    if ((*(f32 *)((s8 *)effect + 0x2B4)) > 2.5f)
     {
-      (*(f32 *)((s8 *)arg0 + 0x2B4)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x2B4)) - D_80343BFC);
+      (*(f32 *)((s8 *)effect + 0x2B4)) = (f32) ((*(f32 *)((s8 *)effect + 0x2B4)) - kRampDownMode2);
     }
     break;
     case 3:
     case 4:
-    (*(f32 *)((s8 *)arg0 + 0x2B4)) = 0.0f;
+    (*(f32 *)((s8 *)effect + 0x2B4)) = 0.0f;
     break;
     case 0:
-    if (((*(f32 *)((s8 *)arg0 + 0x2B4))) < 1.5f)
+    if (((*(f32 *)((s8 *)effect + 0x2B4))) < 1.5f)
     {
-      (*(f32 *)((s8 *)arg0 + 0x2B4)) = (f32) (((*(f32 *)((s8 *)arg0 + 0x2B4))) + D_80343C00);
+      (*(f32 *)((s8 *)effect + 0x2B4)) = (f32) (((*(f32 *)((s8 *)effect + 0x2B4))) + kRampUpMode0);
     }
-    if ((*(f32 *)((s8 *)arg0 + 0x2B4)) > 1.5f)
+    if ((*(f32 *)((s8 *)effect + 0x2B4)) > 1.5f)
     {
-      (*(f32 *)((s8 *)arg0 + 0x2B4)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x2B4)) - D_80343C04);
+      (*(f32 *)((s8 *)effect + 0x2B4)) = (f32) ((*(f32 *)((s8 *)effect + 0x2B4)) - kRampDownMode0);
     }
     break;
   }
-  temp = (temp_fv0_4 = (*(f32 *)((s8 *)arg0 + 0x2B4))) * D_80343C08;
-  (*(f32 *)((s8 *)arg0 + 0x304)) = 1.5f;
-  (*(f32 *)((s8 *)arg0 + 0x2FC)) = 1.5f;
-  (*(f32 *)((s8 *)arg0 + 0x3F4)) = 1.5f;
-  (*(f32 *)((s8 *)arg0 + 0x3EC)) = 1.5f;
-  (*(f32 *)((s8 *)arg0 + 0x300)) = temp_fv0_4;
-  (*(f32 *)((s8 *)arg0 + 0x3F0)) = temp_fv0_4;
-  temp_ft4 = (s32) (temp * 255.0f);
-  (*(s16 *)((s8 *)arg0 + 0x334)) = (s16) temp_ft4;
-  (*(s16 *)((s8 *)arg0 + 0x424)) = (s16) temp_ft4;
+  alphaScaled = (rampValue = (*(f32 *)((s8 *)effect + 0x2B4))) * kAlphaPerValue;
+  (*(f32 *)((s8 *)effect + 0x304)) = 1.5f;
+  (*(f32 *)((s8 *)effect + 0x2FC)) = 1.5f;
+  (*(f32 *)((s8 *)effect + 0x3F4)) = 1.5f;
+  (*(f32 *)((s8 *)effect + 0x3EC)) = 1.5f;
+  (*(f32 *)((s8 *)effect + 0x300)) = rampValue;
+  (*(f32 *)((s8 *)effect + 0x3F0)) = rampValue;
+  alphaByte = (s32) (alphaScaled * 255.0f);
+  (*(s16 *)((s8 *)effect + 0x334)) = (s16) alphaByte;
+  (*(s16 *)((s8 *)effect + 0x424)) = (s16) alphaByte;
 }
 
 

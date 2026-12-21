@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8028C378();
+s32 setSlotState();
 
 void func_8028C218(s32 arg0) {
-    func_8028C378(arg0, 0);
+    setSlotState(arg0, 0);
 }
 

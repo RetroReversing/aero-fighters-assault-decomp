@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 func_8021A468(f32, f32, f32, void *); /* matched callee */
 void func_8022A4F4(void *, void *, void *); /* matched callee */
-M2C_UNK func_8022A2F0(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK mtxInvertRigid(M2C_UNK *, M2C_UNK);          /* extern */
 extern f32 sUnsetDistSentinel;
 
 s32 func_80216534(f32 arg0, f32 arg1, f32 arg2, M2C_UNK arg3, u8 *arg4) {
@@ -35,7 +35,7 @@ return -1;
     sp1C[0] = arg0;
     sp1C[1] = arg1;
     sp1C[2] = arg2;
-    func_8022A2F0(sp28, arg3);
+    mtxInvertRigid(sp28, arg3);
     func_8022A4F4(sp28, sp1C, sp1C);
     if (func_8021A468(sp1C[0], sp1C[1], sp1C[2], arg4 + 8) != 0) {
         return 0;

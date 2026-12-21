@@ -14,69 +14,69 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80233D58(s32);                         /* extern */
+M2C_UNK clearSpriteSlot(s32);                         /* extern */
 M2C_UNK func_802BCE4C(void *, M2C_UNK);             /* extern */
 extern u8 sGameMode;
 
-void func_802BCAA8(void *arg0) {
-    s32 var_v0;
+/* Clears the sprite slots held by a sprite set (the 0xC game mode releases fewer) and marks each slot as unused (-1). */ void func_802BCAA8(void *spriteSet) {
+    s32 useShortList;
 
     if (sGameMode == 0xC) {
-        var_v0 = 1;
+        useShortList = 1;
     } else {
-        var_v0 = 0;
+        useShortList = 0;
     }
-    if (var_v0 != 0) {
-        func_80233D58(M2C_FIELD(arg0, s32 *, 0x48));
-        func_80233D58(M2C_FIELD(arg0, s32 *, 0x38));
+    if (useShortList != 0) {
+        clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x48));
+        clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x38));
     } else {
-        func_80233D58(M2C_FIELD(arg0, s32 *, 0x4C));
-        func_80233D58(M2C_FIELD(arg0, s32 *, 0x50));
-        func_80233D58(M2C_FIELD(arg0, s32 *, 0x54));
-        func_80233D58(M2C_FIELD(arg0, s32 *, 0x58));
-        func_80233D58(M2C_FIELD(arg0, s32 *, 0x5C));
-        func_80233D58(M2C_FIELD(arg0, s32 *, 0x60));
-        func_80233D58(M2C_FIELD(arg0, s32 *, 0x64));
-        func_80233D58(M2C_FIELD(arg0, s32 *, 0x68));
+        clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x4C));
+        clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x50));
+        clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x54));
+        clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x58));
+        clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x5C));
+        clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x60));
+        clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x64));
+        clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x68));
     }
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x44));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x34));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x6C));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x18));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x1C));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x10));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x20));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x14));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x24));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x28));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x2C));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x3C));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x30));
-    func_80233D58(M2C_FIELD(arg0, s32 *, 0x40));
-    M2C_FIELD(arg0, s32 *, 0x44) = -1;
-    M2C_FIELD(arg0, s32 *, 0x48) = -1;
-    M2C_FIELD(arg0, s32 *, 0x34) = -1;
-    M2C_FIELD(arg0, s32 *, 0x38) = -1;
-    M2C_FIELD(arg0, s32 *, 0x6C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x18) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x10) = -1;
-    M2C_FIELD(arg0, s32 *, 0x20) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14) = -1;
-    M2C_FIELD(arg0, s32 *, 0x24) = -1;
-    M2C_FIELD(arg0, s32 *, 0x28) = -1;
-    M2C_FIELD(arg0, s32 *, 0x2C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x3C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    M2C_FIELD(arg0, s32 *, 0x40) = -1;
-    M2C_FIELD(arg0, s32 *, 0x4C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x50) = -1;
-    M2C_FIELD(arg0, s32 *, 0x54) = -1;
-    M2C_FIELD(arg0, s32 *, 0x58) = -1;
-    M2C_FIELD(arg0, s32 *, 0x5C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x60) = -1;
-    M2C_FIELD(arg0, s32 *, 0x64) = -1;
-    M2C_FIELD(arg0, s32 *, 0x68) = -1;
-    func_802BCE4C(arg0, 0);
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x44));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x34));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x6C));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x18));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x1C));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x10));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x20));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x14));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x24));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x28));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x2C));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x3C));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x30));
+    clearSpriteSlot(M2C_FIELD(spriteSet, s32 *, 0x40));
+    M2C_FIELD(spriteSet, s32 *, 0x44) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x48) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x34) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x38) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x6C) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x18) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x1C) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x10) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x20) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x14) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x24) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x28) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x2C) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x3C) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x30) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x40) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x4C) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x50) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x54) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x58) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x5C) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x60) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x64) = -1;
+    M2C_FIELD(spriteSet, s32 *, 0x68) = -1;
+    func_802BCE4C(spriteSet, 0);
+    M2C_FIELD(spriteSet, s32 *, 0x78) = 0;
 }

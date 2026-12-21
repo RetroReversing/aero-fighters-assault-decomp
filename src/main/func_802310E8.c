@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_80207130(M2C_UNK);                         /* extern */
+f64 getTimerSeconds(M2C_UNK);                         /* extern */
 
 void func_802310E8(f32 arg0) {
     f64 temp_fs0;
 
-    temp_fs0 = func_80207130(0x69) + (f64) arg0;
-    if (func_80207130(0x69) < temp_fs0) {
+    temp_fs0 = getTimerSeconds(0x69) + (f64) arg0;
+    if (getTimerSeconds(0x69) < temp_fs0) {
         do {
 
-        } while (func_80207130(0x69) < temp_fs0);
+        } while (getTimerSeconds(0x69) < temp_fs0);
     }
 }

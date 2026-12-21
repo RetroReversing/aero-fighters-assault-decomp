@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8023499C();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 M2C_UNK func_802DA378(void *);                      /* extern */
 extern f64 D_803439E0;
 
 void func_802D9FEC(void *arg0) {
-    if ((f64) func_8023499C() < D_803439E0) {
+    if ((f64) randomUnitFloat() < D_803439E0) {
         func_802DA378(arg0);
         M2C_FIELD(arg0, s8 *, 0x24) = 2;
     }

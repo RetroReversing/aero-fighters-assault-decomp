@@ -19,37 +19,37 @@ extern f32 m2c_fbits;
 #endif
 
 void func_803033E0(u8 *, void *, s32, f32); /* matched callee */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
-void func_802DCD74(u8 *arg0) {
-    s32 temp_s1;
-    void *temp_s2;
+/* Sets up the twelve 0x74-byte sub-parts of an item with their per-part values and clears the item's 0x948..0x968 state words to the idle values. */ void func_802DCD74(u8 *item) {
+    s32 mixer;
+    void *partTable;
 
-    temp_s1 = D_8032AA74 + 0x8F4;
-    temp_s2 = D_8032AA74 + 0x3228;
-    func_803033E0(arg0 + 0x96C, temp_s2, temp_s1, 15.0f);
-    func_803033E0(arg0 + 0x9E0, temp_s2, temp_s1, 10.0f);
-    func_803033E0(arg0 + 0xA54, temp_s2, temp_s1, 10.0f);
-    func_803033E0(arg0 + 0xAC8, temp_s2, temp_s1, 4.0f);
-    func_803033E0(arg0 + 0xB3C, temp_s2, temp_s1, 90.0f);
-    func_803033E0(arg0 + 0xBB0, temp_s2, temp_s1, 15.0f);
-    func_803033E0(arg0 + 0xC24, temp_s2, temp_s1, 15.0f);
-    func_803033E0(arg0 + 0xC98, temp_s2, temp_s1, 15.0f);
-    func_803033E0(arg0 + 0xD0C, temp_s2, temp_s1, 15.0f);
-    func_803033E0(arg0 + 0xD80, temp_s2, temp_s1, 30.0f);
-    func_803033E0(arg0 + 0xDF4, temp_s2, temp_s1, 15.0f);
-    func_803033E0(arg0 + 0xE68, temp_s2, temp_s1, 20.0f);
-    M2C_FIELD(arg0, s32 *, 0x948) = 0xFF;
-    M2C_FIELD(arg0, s32 *, 0x944) = 0xFF;
-    M2C_FIELD(arg0, s32 *, 0x94C) = 0xFF;
-    M2C_FIELD(arg0, s32 *, 0x950) = 0xFF;
-    M2C_FIELD(arg0, s32 *, 0x954) = 0xFF;
-    M2C_FIELD(arg0, s8 *, 0x958) = 0;
-    M2C_FIELD(arg0, s8 *, 0x959) = 0;
-    M2C_FIELD(arg0, s8 *, 0x95A) = 0;
-    M2C_FIELD(arg0, s32 *, 0x95C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x960) = -1;
-    M2C_FIELD(arg0, s32 *, 0x964) = -1;
-    M2C_FIELD(arg0, s8 *, 0x968) = 0;
+    mixer = gSlotBase + 0x8F4;
+    partTable = gSlotBase + 0x3228;
+    func_803033E0(item + 0x96C, partTable, mixer, 15.0f);
+    func_803033E0(item + 0x9E0, partTable, mixer, 10.0f);
+    func_803033E0(item + 0xA54, partTable, mixer, 10.0f);
+    func_803033E0(item + 0xAC8, partTable, mixer, 4.0f);
+    func_803033E0(item + 0xB3C, partTable, mixer, 90.0f);
+    func_803033E0(item + 0xBB0, partTable, mixer, 15.0f);
+    func_803033E0(item + 0xC24, partTable, mixer, 15.0f);
+    func_803033E0(item + 0xC98, partTable, mixer, 15.0f);
+    func_803033E0(item + 0xD0C, partTable, mixer, 15.0f);
+    func_803033E0(item + 0xD80, partTable, mixer, 30.0f);
+    func_803033E0(item + 0xDF4, partTable, mixer, 15.0f);
+    func_803033E0(item + 0xE68, partTable, mixer, 20.0f);
+    M2C_FIELD(item, s32 *, 0x948) = 0xFF;
+    M2C_FIELD(item, s32 *, 0x944) = 0xFF;
+    M2C_FIELD(item, s32 *, 0x94C) = 0xFF;
+    M2C_FIELD(item, s32 *, 0x950) = 0xFF;
+    M2C_FIELD(item, s32 *, 0x954) = 0xFF;
+    M2C_FIELD(item, s8 *, 0x958) = 0;
+    M2C_FIELD(item, s8 *, 0x959) = 0;
+    M2C_FIELD(item, s8 *, 0x95A) = 0;
+    M2C_FIELD(item, s32 *, 0x95C) = -1;
+    M2C_FIELD(item, s32 *, 0x960) = -1;
+    M2C_FIELD(item, s32 *, 0x964) = -1;
+    M2C_FIELD(item, s8 *, 0x968) = 0;
 }
 

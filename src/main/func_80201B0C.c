@@ -3,23 +3,23 @@
 s32 func_80231C9C(s32 *, s32 *, s32);
 extern s32 gEmitterPool;
 extern u16 gNumEmitters;
-void func_80201B0C(u8 arg0, f32 arg1)
+/* Sets an emitter's effects (reverb) mix level, which must be in the range 0.0 to 1.0; invalid ids or levels fault. */ void func_80201B0C(u8 emitId, f32 fxMix)
 {
-  s32 idx;
-  do { idx = *(u8 *)((char *)&arg0); if (idx >= gNumEmitters)
+  s32 slot;
+  do { slot = *(u8 *)((char *)&emitId); if (slot >= gNumEmitters)
   {
     func_80231C9C("emitId < AUD_NEMITTERS", "_aobj.c", 0x1B0);
   } } while (0);
-  if (idx < gNumEmitters)
+  if (slot < gNumEmitters)
   {
-    if (!(arg1 >= 0.0f))
+    if (!(fxMix >= 0.0f))
     {
       func_80231C9C("fxmix >= 0.0f", "_aobj.c", 0x1B2);
     }
-    if (!(arg1 <= 1.0f))
+    if (!(fxMix <= 1.0f))
     {
       func_80231C9C("fxmix <= 1.0f", "_aobj.c", 0x1B3);
     }
-    *((f32 *) ((char *) (gEmitterPool + *(u8 *)((char *)&arg0) * 0xB4) + 0x7C)) = arg1;
+    *((f32 *) ((char *) (gEmitterPool + *(u8 *)((char *)&emitId) * 0xB4) + 0x7C)) = fxMix;
   }
 }

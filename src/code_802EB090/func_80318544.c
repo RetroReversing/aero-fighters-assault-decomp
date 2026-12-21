@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 debugPrintf();
-s32 func_802CF8D4();
+s32 approxPosDistance();
 void *func_80318350();
 extern char D_8032BAC0[];
 extern char D_8032BAD4[];
@@ -44,6 +44,6 @@ void func_80318544(s32 arg0, s32 arg1, s32 arg2) {
     temp_v0_2 = func_80318350(arg2);
     temp_v1_2 = M2C_FIELD(temp_v0_2, s32 **, 0xD8);
     M2C_FIELD(temp_v1_2, s32 (**)(void *, s32 *), 0x14)(M2C_FIELD(temp_v1_2, s16 *, 0x10) + temp_v0_2, sp28);
-    func_802CF8D4(sp68, sp28);
+    approxPosDistance(sp68, sp28);
 }
 

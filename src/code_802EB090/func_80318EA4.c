@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 
 s32 func_802AECD8();
 s32 func_802AEE00();
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 
 void func_80318EA4(void *arg0, s32 arg1) {
 
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
     if (arg1 == 2) {
-        M2C_FIELD(arg0, s32 *, 0xD4) = func_802AECD8(D_8032B734);
+        M2C_FIELD(arg0, s32 *, 0xD4) = func_802AECD8(gVehicleManager);
     } else {
-        M2C_FIELD(arg0, s32 *, 0xD4) = func_802AEE00(D_8032B734);
+        M2C_FIELD(arg0, s32 *, 0xD4) = func_802AEE00(gVehicleManager);
     }
 }

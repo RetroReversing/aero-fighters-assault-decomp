@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802BCAA8();                            /* extern */
+M2C_UNK freeSpriteSet();                            /* extern */
 M2C_UNK SystemHeap_Free(s32);                         /* extern */
 
 void func_802BBE2C(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
-        func_802BCAA8();
+        freeSpriteSet();
         if (arg1 & 1) {
             SystemHeap_Free(arg0);
         }

@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-s32 func_80317D90(s32);
+s32 getVehicleActive(s32);
 s32 func_80318E74(s32, s32);
 void func_802FEA78(s32 arg0)
 {
@@ -14,7 +14,7 @@ void func_802FEA78(s32 arg0)
   var_s1 = arg0 + 0x5FF8;
   do
   {
-    if (func_80317D90(var_s1) != 0)
+    if (getVehicleActive(var_s1) != 0)
     {
       func_80318E74(var_s1, 3);
     }
@@ -26,7 +26,7 @@ void func_802FEA78(s32 arg0)
   var_s1_2 = arg0 + 0x17F4;
   do
   {
-    if (func_80317D90(var_s1_2) != 0)
+    if (getVehicleActive(var_s1_2) != 0)
     {
       func_80318E74(var_s1_2, 3);
     }
@@ -36,7 +36,7 @@ void func_802FEA78(s32 arg0)
   while (var_s0 < 0x4804);
   var_s0_3 = arg0 + 0x414;
  var_s1_3 = 0; do {
-    if (func_80317D90(var_s0_3) != 0)
+    if (getVehicleActive(var_s0_3) != 0)
     {
       func_80318E74(var_s0_3, 3);
     }

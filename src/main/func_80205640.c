@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802057FC(void); /* matched callee */
+void stopMusicSequence(void); /* matched callee */
 void alSeqpSetBank(s32, s32); /* matched callee */
 int func_80237F60(char *); /* matched callee */
 void alSeqpSetSeq(s32, s32); /* matched callee */
 M2C_UNK alCSeqNew(M2C_UNK *, s32);                  /* extern */
-M2C_UNK func_8022B460(s32, s32, s32);               /* extern */
+M2C_UNK copyStreamData(s32, s32, s32);               /* extern */
 extern s8 *gMusicSeqPlayer;
 extern s32 gMusicAlBank;
 extern s32 gMusicAlSeqFile;
@@ -41,9 +41,9 @@ void func_80205640(s32 arg0) {
         var_a2 = (M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 8)) + 1;
     }
     if (func_80237F60(gMusicSeqPlayer) != 0) {
-        func_802057FC();
+        stopMusicSequence();
     }
-    func_8022B460(gMusicSeqDataBuf, M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 4), var_a2);
+    copyStreamData(gMusicSeqDataBuf, M2C_FIELD((gMusicAlSeqFile + temp_v1), s32 *, 4), var_a2);
     alCSeqNew(&gMusicCSeq, gMusicSeqDataBuf);
     alSeqpSetBank((s32) gMusicSeqPlayer, gMusicAlBank);
     alSeqpSetSeq((s32) gMusicSeqPlayer, (s32) &gMusicCSeq);

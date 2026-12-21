@@ -3,13 +3,13 @@
 typedef f32 Mtx[4][4];
 
 void mtxTranslateBy(void *, f32, f32, f32);
-void *func_802AAE40(s32, void *, s32, s32, f32, f32, s32, s32, s32);
+void *spawnPooledProjectile(s32, void *, s32, s32, f32, f32, s32, s32, s32);
 void func_802C47B8(void *);
 void setColorChannels(void *, f32, f32, f32, f32, f32, f32);
-void func_802E97AC(void *, f32);
+void setEffectAlpha(void *, f32);
 void math_mtx4Identity(f32 *);
-s32 func_802AD4E8(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
-s32 func_802C5150(void *, void *);
+s32 findAimTargets(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
+s32 getActorWorldMatrix(void *, void *);
 void mtxRotateAxis(void *, f32, s32);
 
 typedef struct {
@@ -39,7 +39,7 @@ typedef struct {
     f32 saveX;
     f32 sp4C[2];
 
-    partCount = func_802AD4E8(
+    partCount = findAimTargets(
         ((__repair_record_arg0 *)vehicle)->field_0,
         vehicle,
         spB0,
@@ -52,7 +52,7 @@ typedef struct {
         ((__repair_record_arg0 *)vehicle)->field_164
     );
     if (partCount > 0) {
-        func_802C5150(vehicle, &sp5C);
+        getActorWorldMatrix(vehicle, &sp5C);
         mtxTranslateBy(&sp5C, 0.0f, 7.0f, 3.0f);
         sp4C[1] = sp5C[3][1];
         sp4C[0] = sp5C[3][2];
@@ -64,7 +64,7 @@ typedef struct {
         func_802C47B8(vehicle);
         mtxRotateAxis(&sp5C, spA8[0] + ((__repair_record_arg0 *)vehicle)->field_104, 0x7A);
         mtxRotateAxis(&sp5C, spA0[0] + ((__repair_record_arg0 *)vehicle)->field_108, 0x78);
-        effectObj = func_802AAE40(
+        effectObj = spawnPooledProjectile(
             ((__repair_record_arg0 *)vehicle)->field_0,
             &sp5C,
             0x447A0000,
@@ -77,10 +77,10 @@ typedef struct {
         );
         if (effectObj != NULL) {
             setColorChannels(effectObj, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f);
-            func_802E97AC(effectObj, 0.33f);
+            setEffectAlpha(effectObj, 0.33f);
         }
         mtxTranslateBy(&sp5C, 0.0f, 7.0f, -3.0f);
-        effectObj = func_802AAE40(
+        effectObj = spawnPooledProjectile(
             ((__repair_record_arg0 *)vehicle)->field_0,
             &sp5C,
             0x447A0000,
@@ -93,7 +93,7 @@ typedef struct {
         );
         if (effectObj != NULL) {
             setColorChannels(effectObj, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f);
-            func_802E97AC(effectObj, 0.33f);
+            setEffectAlpha(effectObj, 0.33f);
         }
         ((__repair_record_arg0 *)vehicle)->field_F4 = smokeTime;
     }

@@ -1,11 +1,12 @@
-#include "decompdecomp_sync_c79abf34407676f8f42b.h"
+#include "decompdecomp_sync_866774d5cb0177b7fe33.h"
 #line 1 "func.c"
+/* libultra controller init: runs once, waits out the PIF boot delay, requests controller status over SI DMA and records the connected pattern. */
 s32 func_8023EA00(OSMesgQueue* mq, u8* bitpattern, OSContStatus* data) {
-    OSMesg dummy;
+    OSMesg dummyMsg;
     s32 ret = 0;
-    OSTime t;
-    OSTimer mytimer;
-    OSMesgQueue timerMesgQueue;
+    OSTime now;
+    OSTimer delayTimer;
+    OSMesgQueue delayQueue;
 
     if (__osContinitialized != 0) {
         return 0;
@@ -13,11 +14,11 @@ s32 func_8023EA00(OSMesgQueue* mq, u8* bitpattern, OSContStatus* data) {
 
     __osContinitialized = 1;
 
-    t = D_802490E0();
-    if (t < OS_USEC_TO_CYCLES(500000)) {
-        osCreateMesgQueue(&timerMesgQueue, &dummy, 1);
-        osSetTimer(&mytimer, OS_USEC_TO_CYCLES(500000) - t, 0, &timerMesgQueue, &dummy);
-        osRecvMesg(&timerMesgQueue, &dummy, OS_MESG_BLOCK);
+    now = D_802490E0();
+    if (now < OS_USEC_TO_CYCLES(500000)) {
+        osCreateMesgQueue(&delayQueue, &dummyMsg, 1);
+        osSetTimer(&delayTimer, OS_USEC_TO_CYCLES(500000) - now, 0, &delayQueue, &dummyMsg);
+        osRecvMesg(&delayQueue, &dummyMsg, OS_MESG_BLOCK);
     }
 
     __osMaxControllers = 4;
@@ -25,10 +26,10 @@ s32 func_8023EA00(OSMesgQueue* mq, u8* bitpattern, OSContStatus* data) {
     __osPackRequestData(CONT_CMD_REQUEST_STATUS);
 
     ret = __osSiRawStartDma(OS_WRITE, __osContPifRam.ramarray);
-    osRecvMesg(mq, &dummy, OS_MESG_BLOCK);
+    osRecvMesg(mq, &dummyMsg, OS_MESG_BLOCK);
 
     ret = __osSiRawStartDma(OS_READ, __osContPifRam.ramarray);
-    osRecvMesg(mq, &dummy, OS_MESG_BLOCK);
+    osRecvMesg(mq, &dummyMsg, OS_MESG_BLOCK);
 
     D_8023EBF8(bitpattern, data);
     __osContLastCmd = CONT_CMD_REQUEST_STATUS;
@@ -37,4 +38,3 @@ s32 func_8023EA00(OSMesgQueue* mq, u8* bitpattern, OSContStatus* data) {
 
     return ret;
 }
-

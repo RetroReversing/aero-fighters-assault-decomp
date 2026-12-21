@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
+void rspLogEvent(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-M2C_UNK func_8023D92C(s32);                         /* extern */
+M2C_UNK startRspTask(s32);                         /* extern */
 s32 func_8023DAE0();                                /* extern */
 s32 func_8023DB20();                                /* extern */
 M2C_UNK osSpTaskStartGo(s32);                       /* extern */
@@ -31,34 +31,34 @@ extern u8 gRspTaskSlotOffset;
 extern s32 gRspTaskSubmitCount;
 extern s32 gRspTaskBusy;
 
-void func_8022C6A4(void) {
-    s32 sp20;
-    s32 t1;
-    s32 t2;
-    s32 sp24;
+/* Starts the graphics task queued in the current RSP slot. If the RSP is idle (or a yield is pending) and the task is not already running, it marks the task as started, flushes the data cache, and starts it on the RSP with startRspTask and osSpTaskStartGo. With no task queued it logs "no gfx task". */ void func_8022C6A4(void) {
+    s32 gfxTask;
+    s32 frame;
+    s32 taskData;
+    s32 taskRef;
 
-    sp20 = *(&gRspTaskPtrs + gRspTaskSlotOffset);
+    gfxTask = *(&gRspTaskPtrs + gRspTaskSlotOffset);
     if ((gRspTaskBusy == 0) || (gRspTaskYieldFlag != 0)) {
-        if (sp20 == 0) {
+        if (gfxTask == 0) {
             debugPrintf(&sDbgMsgRunNoGfxTask);
             return;
         }
         if ((gRspTaskStateChar != 0x67) && ((gRspTaskYieldFlag != 0) || (gRspTaskPendingFlag != 0x67))) {
-            sp24 = sp20;
-            t1 = func_8023DAE0();
-            if (func_8023DB20() == t1) {
+            taskRef = gfxTask;
+            frame = func_8023DAE0();
+            if (func_8023DB20() == frame) {
                 gRspTaskStateChar = 0x67;
                 if (gRspTaskYieldFlag == 0) {
                     gRspTaskSubmitCount += 1;
                     gRspTaskPendingFlag = 0x67;
                 }
-                func_8022D560(1, 0x2A);
+                rspLogEvent(1, 0x2A);
                 gRspTaskYieldFlag = gRspTaskStartedFlag = 0;
                 osWritebackDCacheAll();
-                t2 = sp24 + 0x10;
-                sp24 = t2;
-                func_8023D92C(t2);
-                osSpTaskStartGo(t2);
+                taskData = taskRef + 0x10;
+                taskRef = taskData;
+                startRspTask(taskData);
+                osSpTaskStartGo(taskData);
             }
         }
     }

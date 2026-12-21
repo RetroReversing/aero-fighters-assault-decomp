@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_9153a7a720d33b53d9fb.h"
 #line 1 "func.c"
-f64 func_80207130(s32);
+f64 getTimerSeconds(s32);
 extern char gRspLogEntriesA[];
 extern char gRspLogEntriesB[];
 extern char gRspLogCountsA[];
@@ -12,26 +12,26 @@ extern u8 gRspTaskYieldFlag;
 extern s32 gRspLogIndex;
 extern s32 gRspLogEnabled;
 
-void func_8022D560(u8 arg0, s32 arg1)
+/* Appends one RSP log entry (timestamp, event id, task state flags) to the current log set's bank A or B, if logging is enabled and the bank has room (max 0x3C entries). */ void func_8022D560(u8 bank, s32 eventId)
 {
-    char *dst;
-    s32 idx;
+    char *entry;
+    s32 logSet;
 
-    idx = gRspLogIndex;
+    logSet = gRspLogIndex;
     if (gRspLogEnabled != 0) {
-        if (*(s32 *)(gRspLogCountsA + idx * 4) < 0x3C) {
-            if (*(s32 *)(gRspLogCountsB + idx * 4) < 0x3C) {
-                switch (arg0){default:{
+        if (*(s32 *)(gRspLogCountsA + logSet * 4) < 0x3C) {
+            if (*(s32 *)(gRspLogCountsB + logSet * 4) < 0x3C) {
+                switch (bank){default:{
                     {
-do { dst = gRspLogEntriesB + (*(s32 *)(gRspLogCountsB + idx * 4) * 0x10 + idx * 0x3C0); *(s32 *)(gRspLogCountsB + idx * 4) += 1; } while (0);
+do { entry = gRspLogEntriesB + (*(s32 *)(gRspLogCountsB + logSet * 4) * 0x10 + logSet * 0x3C0); *(s32 *)(gRspLogCountsB + logSet * 4) += 1; } while (0);
                     }
                 }break;case 0:{
-                    dst = gRspLogEntriesA + (*(s32 *)(gRspLogCountsA + idx * 4) * 0x10 + idx * 0x3C0);
-                    *(s32 *)(gRspLogCountsA + idx * 4) += 1;
+                    entry = gRspLogEntriesA + (*(s32 *)(gRspLogCountsA + logSet * 4) * 0x10 + logSet * 0x3C0);
+                    *(s32 *)(gRspLogCountsA + logSet * 4) += 1;
                 }break;}
-                *(f64 *)dst = func_80207130(0x69);
-                *(s32 *)(dst + 8) = arg1;
-                *(s32 *)(dst + 0xC) = (gRspTaskStateChar << 24) | (gRspTaskPendingFlag << 16) | (gRspTaskStartedFlag * 2) | gRspTaskYieldFlag;
+                *(f64 *)entry = getTimerSeconds(0x69);
+                *(s32 *)(entry + 8) = eventId;
+                *(s32 *)(entry + 0xC) = (gRspTaskStateChar << 24) | (gRspTaskPendingFlag << 16) | (gRspTaskStartedFlag * 2) | gRspTaskYieldFlag;
             }
         }
     }

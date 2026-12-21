@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80205AA0(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80205E0C(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8021BAE0(s32);                         /* extern */
+M2C_UNK uvDobjFreeId(s32);                         /* extern */
 
 void func_8028E0E0(void *arg0, M2C_UNK arg1, s32 arg2) {
 char *__repair_addr;
@@ -43,7 +43,7 @@ __repair_addr = (char *)(M2C_FIELD(arg0, void **, 0));
     uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0xC8), 0);
     temp_a0 = M2C_FIELD(arg0, s32 *, 0xC8);
     if (temp_a0 != 0xFFFF) {
-        func_8021BAE0(temp_a0);
+        uvDobjFreeId(temp_a0);
     }
     M2C_FIELD(arg0, s8 *, 0x129) = 1;
 }
