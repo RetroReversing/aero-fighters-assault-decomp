@@ -157927,10 +157927,10 @@
     "platform": "n64",
     "rom_sha1": "6742f67d7d2639072e186d240237be1c662cb25a"
    },
-   "symbols_sha256": "269ea6a9ad4016d7aea6debe240a8ca2a7d24f7bb42489cfdd97d711d83d2f2c",
-   "recorded_at": 1797861514.1445131,
-   "attempt_id": 51539716398,
-   "source_sha256": "1000058591eb39fd7199dc1efe5b8eded429cb6b9f490be32553a9071cc2992d",
+   "symbols_sha256": "9463701e0aa441d84f68ab54efba3504bea0e8d1b7b740629a4460699c0266e7",
+   "recorded_at": 1797861469.649757,
+   "attempt_id": 51539716395,
+   "source_sha256": "b19e428419f1f7d68b47e012772bb25e6330ee5893ee96a8360004bb49909c8b",
    "header_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca",
    "context_version": 538,
    "compiler": {
@@ -157972,7 +157972,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "settings_source": "compile invocation snapshot",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -157981,6 +157981,24 @@
      "region": "North America",
      "byte_order": "z64"
     },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
     "context_unit": "local_source_51539610000",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca"
@@ -191427,7 +191445,8 @@
   "964602671c64fe6f8230449cc1e97b01484e15a1ecb436e0e975cb63dea16bd1": "/* identical to func_802995A0 (matched), with its names changed by decompdecomp */\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n\nvoid func_8032316C(s32 arg0, f32 arg1, f32 arg2) {\n    func_8028D9C8((void *)((s32)arg0 + 0x70), arg1, arg2);\n}",
   "54911d7265b4bb11f61761fe4f8cf9d1dcf6761593e0826d9494a6764bb87905": "/* identical to queueParamTableAnim (matched), with its names changed by decompdecomp */\nf32 getParamTableValue(s32, s32);\nvoid setObjTotalDuration(s32, s32, f32);\nvoid animQueueBegin(s32);\nvoid queueAnimClip(s32, s32, f32, f32);\nvoid animQueueEnd(s32);\n\n/* Queues clips 0x3B and 0x79 on the object's anim block, sets the slot's total duration to their sum, and ends the queue. Same body as queueParamTableAnimSum. */ void queueParamTableAnimSumAlt(void *obj, s32 slot, s32 unused) {\n    f32 clipADuration;\n    f32 clipBDuration;\n\n    clipADuration = getParamTableValue(*(s32 *)((char *)obj + 0x14) + 0x8F4, 0x3B);\n    clipBDuration = getParamTableValue(*(s32 *)((char *)obj + 0x14) + 0x8F4, 0x79);\n    setObjTotalDuration(*(s32 *)((char *)obj + 0x14) + 0x78, slot, clipADuration + clipBDuration);\n    animQueueBegin(*(s32 *)((char *)obj + 0x14) + 0x8F4);\n    queueAnimClip(*(s32 *)((char *)obj + 0x14) + 0x8F4, 0x3B, 0.05f, 1.0f);\n    queueAnimClip(*(s32 *)((char *)obj + 0x14) + 0x8F4, 0x79, 0.05f, 1.0f);\n    animQueueEnd(*(s32 *)((char *)obj + 0x14) + 0x8F4);\n}\n",
   "47663dde9a664e73928a9bfdd4455434a5b30534f2ea752e1a3befdac18a4838": "typedef s32 M2C_UNK;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n\nM2C_UNK setObjTotalDuration(s32, s32, f32);\nM2C_UNK animQueueBegin(s32);\nM2C_UNK queueAnimClip(s32, M2C_UNK, M2C_UNK, M2C_UNK);\nM2C_UNK animQueueEnd(s32);\nf32 getParamTableValue(s32, M2C_UNK);\n\n/* Sets the total duration of the object's animation slot from three clip durations, then queues the clips (0x7C, 0x7D, 0x3B) on the object's animation queue between animQueueBegin and animQueueEnd. */\nvoid queueObjAnimSequenceB(void *obj, s32 animSlot, M2C_UNK unusedArg) {\n    f32 durFirst;\n    f32 durSecond;\n\n    durFirst = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7C);\n    durSecond = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7D);\n    {\n        f32 durThird = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x3B);\n        setObjTotalDuration(M2C_FIELD(obj, s32 *, 0x14) + 0x78, animSlot, durFirst + durSecond + durThird);\n    }\n    animQueueBegin(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4);\n    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7C, 0x3D4CCCCD, 0x3F800000);\n    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7D, 0x3D4CCCCD, 0x3F800000);\n    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x3B, 0x3D4CCCCD, 0x3F800000);\n    animQueueEnd(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4);\n}\n",
-  "aba3f2aff4683829f31bfcbd500241dcba091647375141c3bbc7e7c59aa03017": "/* Destructor for a pool object with a sub-object at +0x70 (same layout as deletePoolObjSubobj, different vtable): frees obj when bit 0 of flags is set. */\nextern s32 D_80347AF0;\n\nvoid func_8028D238(void *arg0, s32 arg1, s32 arg2);\nvoid func_80308654(void *arg0, s32 arg1);\nvoid SystemHeap_Free(s32 arg0);\n\nvoid deletePoolObjSubobjAlt(s32 obj, s32 flags)\n{\n  if (obj != 0)\n  {\n    *(s32 *)((s8 *)obj + 0x6C) = (s32)&D_80347AF0;\n    func_8028D238((void *)((s8 *)obj + 0x70), 2, obj);\n    func_80308654((void *)obj, 0);\n    if (flags & 1)\n    {\n      SystemHeap_Free(obj);\n    }\n  }\n}\n"
+  "aba3f2aff4683829f31bfcbd500241dcba091647375141c3bbc7e7c59aa03017": "/* Destructor for a pool object with a sub-object at +0x70 (same layout as deletePoolObjSubobj, different vtable): frees obj when bit 0 of flags is set. */\nextern s32 D_80347AF0;\n\nvoid func_8028D238(void *arg0, s32 arg1, s32 arg2);\nvoid func_80308654(void *arg0, s32 arg1);\nvoid SystemHeap_Free(s32 arg0);\n\nvoid deletePoolObjSubobjAlt(s32 obj, s32 flags)\n{\n  if (obj != 0)\n  {\n    *(s32 *)((s8 *)obj + 0x6C) = (s32)&D_80347AF0;\n    func_8028D238((void *)((s8 *)obj + 0x70), 2, obj);\n    func_80308654((void *)obj, 0);\n    if (flags & 1)\n    {\n      SystemHeap_Free(obj);\n    }\n  }\n}\n",
+  "b19e428419f1f7d68b47e012772bb25e6330ee5893ee96a8360004bb49909c8b": "typedef struct {\n    s16 width;\n    s16 width_img;\n    s16 s;\n    s16 t;\n    void *buf;\n    s16 actualHeight;\n    s16 LUToffset;\n} Bitmap;\n\ntypedef struct {\n    u8 pad0[0x28];\n    s16 nbitmaps;\n    u8 pad2A[0xA];\n    Bitmap *bitmap;\n} MySprite;\n\ntypedef struct {\n    u8 pad0[0xC];\n    Bitmap *bitmaps;\n} FontTable;\n\ns32 func_8021EAB4(MySprite *sprite, s16 *chars, FontTable *font) {\n    Bitmap *bm = sprite->bitmap;\n    s32 count;\n    s32 width;\n\n    count = 0;\n    width = 0;\n    while (chars[count] != -1) {\n        if (chars[count] == -2 || chars[count] == -3) {\n            bm[count] = font->bitmaps[0];\n            bm[count].buf = 0;\n            width += font->bitmaps[0].width;\n        } else {\n            bm[count] = font->bitmaps[chars[count]];\n            width += font->bitmaps[chars[count]].width;\n        }\n        count++;\n    }\n    sprite->nbitmaps = count;\n    return width;\n}\n"
  },
  "headers": {
   "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c": "/* context.h for AERO FIGHTERS ASSAUL: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n",

@@ -8093,14 +8093,6 @@
   "score_after": 5387
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Candidate is a raw m2c draft that fails to compile (Rec_ struct casts used as pointer operands, 'Unacceptable operand of +'). Fix by declaring a struct for arg2 (u16 ** at +0xC, s16 index table at arg1) and writing the record copies as plain u32 field loads. Next step: get a clean compiling version first, then compare the two branches (-2/-3 path vs record copy).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796615057.553025,
-  "score_before": 1135,
-  "score_after": 1135
- },
- {
   "function": "__osBlockSum",
   "text": "Best score 241 (not matched). Candidate revision 16a469ec0ed57e52ae11 has `s32 i; u8 sp38[0x20]; s32 sp58;` locals and the do/while loop. Remaining diffs: (1) target frame puts sp38 at 0x38 (we get 0x34) and temp spill at 0x58 (we get 0x5c); (2) `andi $t7,$a2,0xffff` target uses a fresh register for the masked index, ours reuses $a2; (3) lhu/addu for *arg2 uses t8/t9 in target, t6/t7 ours. Tried: a u32 idx temp in a block (score 1343, worse), a u16 v temp for *arg2 (246, worse). Next step: try declaring sp38 as long long (as in the earlier candidate) with s32 sp58 to fix the 0x34 vs 0x38 frame offset, then re-check the register lines.\nreordering sp38/sp58 locals; adding pad; u32 idx temp; u16 temp for *arg2\nframe offsets and register lines unchanged or worse (241 best)",
   "by": "api-claude-haiku-5-5-20",
@@ -19502,14 +19494,6 @@
   "score_after": 5387
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked (session context budget nearly used). Draft fails to compile (Rec_ casts used as pointer operands). Next step: declare a struct for arg2 (u16 **table at +0xC), arg1 as s16 index list, and write the 0x10-byte record copies as plain u32 field loads; then judge with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689638.104544,
-  "score_before": 1135,
-  "score_after": 1135
- },
- {
   "function": "setDisplayModeEnabled",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked (session context budget nearly used). Keep saved best (score 20). Next step: per the handoff, keep &D_80273B90 in a register across both display-list blocks (lw v1,0(a1) reloads) and compute the lui constants before the addiu bump; declare D_8024E85C as s8, D_80273B90 as void *, D_80274348 as s32 with real externs before judging.",
   "by": "api-claude-haiku-5-5-20",
@@ -23042,14 +23026,6 @@
   "score_after": 5387
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity reached. The draft fails to compile: the Rec_ struct casts are used as pointer operands (\"Unacceptable operand of +\"). Next step: declare a struct for arg2 (u16 ** at +0xC) and a s16 index list for arg1, write the 0x10-byte record copies as plain u32 field loads, then judge with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697828.070407,
-  "score_before": 1135,
-  "score_after": 1135
- },
- {
   "function": "setDisplayModeEnabled",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity reached. Saved best is score 20 (the earlier agent's work); the draft fails to compile because D_80274348, D_80273B90 and D_8024E85C are undeclared. Next step: declare them as extern s32, extern void *, extern s8, then keep &D_80273B90 in a register across both display-list blocks as the handoff describes, computing the lui constants before the addiu bump.",
   "by": "api-claude-haiku-5-5-20",
@@ -23955,14 +23931,6 @@
   "score_before": 1180,
   "score_after": 1180,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28e5c35f11a196bb272eaac0f3c6a8ef206602418b3bcd87b48acf69924d7fec"
- },
- {
-  "function": "buildStringBitmaps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The inherited draft fails to compile: Rec casts used as pointer operands (\"Unacceptable operand of +\"). Next step: declare a struct for arg2 (u16 ** table at +0xC), arg1 as s16 index list, write the 0x10-byte record copies as plain u32 field loads, then judge with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766599.7605388,
-  "score_before": 1135,
-  "score_after": 1135
  },
  {
   "function": "setDisplayModeEnabled",
@@ -28076,15 +28044,6 @@
   "score_before": 2936,
   "score_after": 2936,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36f8fe32ac637f57611860f1bb2a86299d084b2888a7b9365f70f0eddbff87e"
- },
- {
-  "function": "buildStringBitmaps",
-  "text": "Best now 860 (rev d783c268ee02272cedfa), down from 1765 for the clean-structure draft and from the inherited 1135. Structure that works: dst=*(arg0+0x34); count=0; sum=0; if (*arg1!=-1){ tbl=*(arg2+0xC) hoisted before loop; p=arg1; idx=*arg1; do{ if(idx==-2||idx==-3){copy 4 words from tbl (store 0 to +8 after), sum+=*(s16*)(*(s8**)(arg2+0xC))} else {src=tbl+idx*16; copy; sum+=*(s16*)(*(s8**)(arg2+0xC)+*p*16)} p++; idx=*p; count++; dst+=0x10;}while(idx!=-1);} *(s16*)(arg0+0x28)=count; return sum. The reload of *(arg2+0xC) in the sum expressions after the stores matches the target. Remaining diff: target loads *arg1 twice (lh t6 for the -1 check, then move a2=a1 and lh t0 for idx) while IDO CSEs them into one lh; variants arg1[0] vs *arg1 and p=arg1 placement did not change score. Also register allocation of the -2/-3 constants (target keeps v0=-2, a1=-3 in prolog) differs. Next step: try forcing the second *arg1 load to be distinct (e.g. loop variable declared as s16 read from p after p=arg1 in a separate block) or a while-loop form that tests idx at loop top.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796781116.5881028,
-  "score_before": 3125,
-  "score_after": 860,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
  },
  {
   "function": "setDisplayModeEnabled",
@@ -36735,15 +36694,6 @@
   "score_after": 2936
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "Best 855 (rev 1287ab76ab30eb07d90e): loop uses `idx = p[1]; count++; dst += 0x10; p++;` tail (the p[1]-before-increment form matches target's lh 2(a2) before addiu a2). Remaining diff is register allocation: target keeps p in a2, dst in t1, tbl hoisted in t2 (loaded once before loop, lw 0xC(s0)), sum a3, count v1, -2 in v0, -3 in a1; candidate puts p in t1 and dst in v0. Tried: declaration reorders of dst/tbl/p/idx, moving dst load after counts, swapping if-block statement order, idx=*p vs *arg1, try_local_repairs (6 families; best stayed 855; family 4 and 1 much worse). Next step: write tbl as a single pre-loop hoisted local outside the if (tbl = *(s8**)(arg2+0xC) before 'if'), and make dst the loop-pointer by declaring dst after p so IDO assigns the pointer increments to the other register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806619.352736,
-  "score_before": 860,
-  "score_after": 855,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
- },
- {
   "function": "setDisplayModeEnabled",
   "text": "Not matched. Target: beqz a0 with delay slot `lui a1,%hi(D_80273B90)` shared by both branches; the else path enters at `addiu a1,a1,%lo` (.L8022288C), the if path repeats lui/addiu, and every D_80273B90 access is `lw v1,(a1)` / `sw t?,(a1)` through that one register (IDO keeps &D_80273B90 in a1). Clean if/else C (structure: dl=*pdl; *pdl=dl+2; dl[0]=0xB900031D; dl[1]=0x0C182078/0C182048; second block dl[1]=1, dl[0]=0xB7000000 / 0xB6000000; D_8024E85C=1/0; D_80274348 |= 0x200000 / &= 0xFFDFFFFF) scores 235 at rev 37710e6e0a61813835e0: only regalloc/operand order left. Using `void **pdl = &D_80273B90` gives an address that IDO folds into lw %lo(D_80273B90)($v0) (score 3040), and a hoisted-pdl if/else restructure scores 5080. Saved best 20 (rev 79dc4a087e3a06f81f0e) is messy with dummy labels. Next step: keep the 37710 structure (early-return if branch) and force the common address via a pdl declared before the branch but used only through `*pdl` in both paths, perhaps with the else path as the fall-through of the if, to get lui a1 in the beqz delay slot.",
   "by": "api-claude-haiku-5-5-20",
@@ -44720,15 +44670,6 @@
   "score_after": 2936
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "Tried: arg1 used directly as p (p = arg1 declared last, idx = *p) on revision 4115845279da7dfa84f6: still 855, but the allocation got worse (tbl reload `lw a2,0xc(a2)` and p placed in t1/a1). Target: s0=arg2 saved, a2=arg1 copy used as p, dst in t1, tbl in t2 hoisted, -2 in v0, -3 in a1 (reuses a1 after arg1 moved). Structure (copy loop, sum via lh of *(arg2+0xC), else branch reloads tbl from 0xC($s0) and uses *p) already matches; only register allocation remains. Next step: try declaring the -2/-3 constants as separate locals before tbl so that v0 gets -2 and a1 gets -3, or use arg2 directly (not an s8* copy) for the tbl load so s0 is reused.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796828789.415502,
-  "score_before": 855,
-  "score_after": 855,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
- },
- {
   "function": "setDisplayModeEnabled",
   "text": "Still unmatched at saved best 20 (rev 79dc4a087e3a06f81f0e). Only remaining diff: in the else path the target emits lui t4(0xB900031D), lui t5(0x0C182048), then ori t5 before ori t4 (addiu t3/sw t3 dl-advance in between); candidate emits ori t4 first. Tried this session: clean if/else C (score 215, worse: a1 register and ori order differ); try_local_repairs families (literal temp 1030, arg reparam 100, unused param 180, dummy-label expansion 740, deref member 20 no change); swapping the two else-path stores (695/810, worse). Next step: the else path needs the 0x0C182048 constant materialised before 0xB900031D's ori; try a version where the else-path's first store uses a local u32 holding 0x0C182048 declared before the dl advance, or try compile_patch on the store at line \"*((s32 *) (((char *) temp_v1_4) + 4)) = 1;\" region.",
   "by": "api-claude-haiku-5-5-20",
@@ -47586,14 +47527,6 @@
   "score_after": 2936
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 855 at rev 1287ab76ab30eb07d90e stands. Remaining diff is register allocation (target: p in a2, dst in t1, tbl hoisted in t2, sum a3, count v1). Next step: from the saved revision, try hoisting tbl into a separate statement before the loop with the -2/-3 branch using a local copy of tbl, and check whether allocation moves p to a2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835409.521727,
-  "score_before": 855,
-  "score_after": 855
- },
- {
   "function": "setDisplayModeEnabled",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 20 at rev 79dc4a087e3a06f81f0e stands. Only remaining diff: in the else path the target builds lui t4 (0xB900031D) and lui t5 (0x0C182048) with ori t5 before ori t4, and the addiu/sw dl-advance sits between them; the candidate emits ori t4 first. Next step: from the saved revision, write the 0x0C182048 store and the 0xB900031D store as separate statements in the order the target uses, keeping one shared &D_80273B90 base.",
   "by": "api-claude-haiku-5-5-20",
@@ -49814,14 +49747,6 @@
   "score_before": 2936,
   "score_after": 2741,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36f8fe32ac637f57611860f1bb2a86299d084b2888a7b9365f70f0eddbff87e"
- },
- {
-  "function": "buildStringBitmaps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 855 at rev 1287ab76ab30eb07d90e stands. This session: hoisting tbl before idx load (variant 1) scored 855 (equal); the 2-variant batch with tbl hoisted and removed from after p=arg1 scored 867 (worse). Target still has p in $a2, dst in $t1, tbl in $t2 hoisted, sum $a3, count $v1; candidate puts p in $t1 and dst in $v0. Next step: try declaring `p` after `dst` and `tbl` (register creation order), or the `*p * 16` index as a separate `idx2` temp, checking with try_local_repairs(scratch_role_reuse, parameter_carriers).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839930.487613,
-  "score_before": 855,
-  "score_after": 855
  },
  {
   "function": "setDisplayModeEnabled",
@@ -84945,14 +84870,6 @@
   "score_after": 2036
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used. Saved best 855 (rev 1287ab76ab30eb07d90e) stands. Residual is register allocation (target: p in a2, dst in t1, tbl hoisted in t2, sum a3, count v1; ours p in t1, dst in v0). Next step: from the saved revision, hoist tbl into its own statement before the loop and recheck the -2/-3 branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075547.177324,
-  "score_before": 855,
-  "score_after": 855
- },
- {
   "function": "setDisplayModeEnabled",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget used. Saved best 20 (rev 80ede6739558b8100933) stands; clean rewrites score 215-2880. Next step: keep &gDisplayListPtr in one register across both blocks (single lui, reused for load and store) and place the 0xB900031D/0x0C182078 stores in the target order.",
   "by": "api-claude-haiku-5-5-20",
@@ -90082,14 +89999,6 @@
   "score_after": 2036
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best stays 855 at rev 1287ab76ab30eb07d90e. Residual is register allocation: target has p in a2, dst in t1, tbl hoisted in t2, sum a3, count v1; ours p in t1, dst in v0. Hoisting tbl before the idx load scored 855 (equal); tbl hoisted and removed from after p=arg1 scored 867 (worse). Next step: from the saved revision, try declaring p after dst and count, and check whether the -2/-3 branch stores reorder.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083217.6908622,
-  "score_before": 855,
-  "score_after": 855
- },
- {
   "function": "setDisplayModeEnabled",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best stays 20 at rev 80ede6739558b8100933; clean if/else rewrites score 215-2880. Next step: keep &gDisplayListPtr in one register across both blocks (lui once, reuse for load and store) and load the 0xB900031D/0x0C182078 constants in the target order.",
   "by": "api-claude-haiku-5-5-20",
@@ -90650,15 +90559,6 @@
   "score_after": 2036
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "Improved 855 -> 710 by moving `p = arg1; idx = *p;` before `tbl = *(s8 **)(arg2 + 0xC);` (rev b12ece8b7aa471a7ef83). Remaining diff is pure register allocation: target keeps p in a2 (move $a2,$a1 right after the first lh), dst in t1, tbl in t2 loaded before the first branch; ours puts p in t1 and dst in v0. Tried earlier (per history): hoisting tbl before idx load = 855, removing tbl from after p=arg1 = 867. Next step: from b12ece8b7aa471a7ef83, try declaring dst after p (or p as a second pointer copy: `s16 *p2 = arg1;` used only for the loop index) to shift which pointer gets a2 and dst gets t1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084170.7663438,
-  "score_before": 855,
-  "score_after": 710,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
- },
- {
   "function": "setDisplayModeEnabled",
   "text": "Saved best 20 at rev 80ede6739558b8100933 (restore with get_candidate saved_best). Only remaining diff: the two constant stores' values. Target computes lui $t5,0xc18 (for 0x0C182048) before the addiu/sw of gDisplayListPtr, then ori $t5 0x2048, then ori $t4 0x31d after the gDisplayListPtr store. Tried this session: local repairs (variant 6 -> 40, variant 1 -> 430, variants 2-4 -> 20, variant 5 -> 3275); moving the +4 store (0x0C182048) before the +0 store in the else branch -> 565 (worse). Next step: from saved best, make the else branch compute the 0x0C182048 value into a local (s32 c = 0x0C182048;) declared before the gDisplayListPtr update, so the lui is hoisted above the addiu.\nmoving the +4 0x0C182048 store before the +0 0xB900031D store in else branch\nscore 565 (worse); lui hoisting still wrong",
   "by": "api-claude-haiku-5-5-20",
@@ -91147,14 +91047,6 @@
   "created_at": 1797085066.880173,
   "score_before": 115,
   "score_after": 115
- },
- {
-  "function": "buildStringBitmaps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 710 (rev b12ece8b7aa471a7ef83). Remaining diff is pure register allocation: target keeps p in a2 (move $a2,$a1 after first lh), dst in t1, tbl in t2 before first branch; ours has p in t1, dst in v0. Next step: declare dst after p, or use a separate loop pointer copy, to shift p into a2 and dst into t1, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085074.6946099,
-  "score_before": 710,
-  "score_after": 710
  },
  {
   "function": "func_802CC190",
@@ -91741,14 +91633,6 @@
   "created_at": 1797085973.616605,
   "score_before": 844,
   "score_after": 844
- },
- {
-  "function": "buildStringBitmaps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget is nearly used, so no compile on this claim. Saved best is rev b12ece8b7aa471a7ef83 (score 710). The remaining diff is register allocation: the target keeps p in a2 (move $a2,$a1 after the first lh), dst in t1 and tbl in t2 before the first branch; the candidate has p in t1 and dst in v0. Next step: declare dst after p, or use a separate loop-pointer copy, then compile once and read the diff. Note that the current draft does not build as-is: the m2c type cast on arg2->mC is invalid, so write tbl as an s8 * read from arg2 + 0xC.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085978.4822521,
-  "score_before": 710,
-  "score_after": 710
  },
  {
   "function": "func_802FEBD4",
@@ -97145,15 +97029,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36f8fe32ac637f57611860f1bb2a86299d084b2888a7b9365f70f0eddbff87e"
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "Best 550 at revision db409afbdc70eca6ddc8 (rechecked). Remaining diff is register allocation plus load order: target loads *arg1 into t6 for the `!= -1` test and reloads idx into t0 after tbl; ours reuses one loaded value. Tried: moving p=arg1 out of the if (765), declaring a sentinel constant (825), splitting src/src_a1 (750/695 variants), goto-loop rewrite (no gain). try_local_repairs on db409 (6 variants) found nothing better than 550. Next step: a different loop shape (e.g. while loop with idx pre-loaded before the if) or check the second tbl load ordering in the first block.",
-  "by": "claude-haiku-60",
-  "created_at": 1797190488.811218,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
- },
- {
   "function": "__osBlockSum",
   "text": "Session (haiku-5.5). ido-5.3 probes: the handoff C = 180 under ido-5.3 (own profile 240, unchanged). Remaining diff is the early-exit path: target does `sw $v0,0x58; jal __osPfsSelectBank; lw $v0,0x58; b .Lc4` (shared epilogue), ours returns directly with `b .Lbc`. Also target has arg2 in s2 and arg0 in s3 (move $s2,$a2; move $s3,$a0); ours swaps them.\nTested, not better: break-out-of-loop with post-loop `if (temp) return temp` = 1352; final `temp = __osPfsSelectBank(arg0); return temp;` tail = 230 (ido-5.3) / 280 (own profile); `u16 *sum = arg2` local = 230 (same regalloc swap).\nNext step: keep the 180 C under ido-5.3 and force the register binding first (the arg0/arg2 use order in the first statements, e.g. call __osPfsSelectBank before storing arg3 to 0x65), then retry the early-return shape.",
   "by": "claude-haiku-61",
@@ -98532,15 +98407,6 @@
   "score_before": 2065,
   "score_after": 2065,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
- },
- {
-  "function": "buildStringBitmaps",
-  "text": "Session 4 (claude-haiku-61): no improvement; saved best 550 (rev db409afbdc70eca6ddc8) still stands. Tested the suggested next step: `s16 first = *arg1;` used only in the `!= -1` test scored 745 (worse): the s16 local adds sll/sra sign extension and IDO then compares $t0, not $t6. Do not repeat that form. Still open: target keeps a separate `lh $t6,(a1)` for the test and reloads idx into $t0 later; target saves $s0 = arg2 (frame 8, sw s0,4(sp)) while ours does not. Untested: keep `if (*arg1 != -1)` as in the saved best and move the arg2 use (`*(s8**)(arg2+0xC)`) into a single hoisted `tbl` read before the test, to see whether arg2 becomes live across the if (needed for the s0 save).",
-  "by": "claude-haiku-61",
-  "created_at": 1797196860.446983,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
  },
  {
   "function": "setDisplayModeEnabled",
@@ -104934,15 +104800,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36f8fe32ac637f57611860f1bb2a86299d084b2888a7b9365f70f0eddbff87e"
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "Session 62 final: no closer candidate. Saved best 550 confirmed by re-compile. The residual diff (test load into $t6 separate from the idx load into $t0, and the beql/bne shape) comes from IDO CSE of the two *arg1 loads; the s16-local variant (745) and earlier split attempts did not move it. Not worth more compiles this session; next agent should start from the Next step in the handoff.",
-  "by": "claude-haiku-61",
-  "created_at": 1797343771.272585,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
- },
- {
   "function": "__osBlockSum",
   "text": "Session (claude-haiku-61): no match. Best under ido-5.3 -O2 is the 230 variant: `s32 i; s32 temp; u8 sp38[0x20]; s32 err;` with `err = temp` in the early exit and `return err`. Its stack layout matches (no stack diff); what remains is register binding (target s2=arg2, s3=arg0, ours swapped) and the early-exit epilogue (target: sw v0,0x58; jal SelectBank; or a0,s3; lw v0,0x58; b .Lc4 with lw ra in the delay slot; ours branches to its own return block). Tried and worse: array declared first (232, array at 0x38 but err spill moves to 0x38); the `u16 *sum = arg2` variant (236, frame 0x68); the err variant under the function's own profile (281 vs saved 240). Under the function's own profile the saved best is 240.\nNext step: try_local_repairs on the 230 variant for the arg0/arg2 binding only; if the binding cannot be flipped with a use-order change, try a shared-return shape (single exit assigning temp then `return temp`).",
   "by": "claude-haiku-61",
@@ -107539,15 +107396,6 @@
   "score_before": 1397,
   "score_after": 1397,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36f8fe32ac637f57611860f1bb2a86299d084b2888a7b9365f70f0eddbff87e"
- },
- {
-  "function": "buildStringBitmaps",
-  "text": "Not matched. Saved best 550 (90.3%) stands. This session: `if (arg1[0] != -1)` with `idx = p[0]` gave 550 again (no change). Target keeps a separate `lh $t6,(a1)` for the test and `addiu $v0,$zero,-2` / `addiu $a1,$zero,-3` as compare constants; tbl (`lw $t2,0xc($s0)`) is scheduled after the first move; ours uses $t3/$t4/$t5 constants. Earlier s16 local (745) is worse. Why it's stuck: the remaining diff is register allocation and load ordering from IDO CSE of the two arg1 loads, which no source-level split has moved in several sessions. Next step for a new agent: try hoisting `tbl = *(s8 **)(arg2 + 0xC)` above `p = arg1`, or writing the -2/-3 test as two separate compares before the do-loop.",
-  "by": "claude-haiku-61",
-  "created_at": 1797368925.739492,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
  },
  {
   "function": "__osBlockSum",
@@ -112250,15 +112098,6 @@
   "score_before": 1397,
   "score_after": 1397,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36f8fe32ac637f57611860f1bb2a86299d084b2888a7b9365f70f0eddbff87e"
- },
- {
-  "function": "buildStringBitmaps",
-  "text": "Not matched. Saved best 550 (90.3%) stands. This session: re-compiled the saved candidate (550, unchanged). Tried (a) `p = arg1; if (*p != -1) { idx = *arg1; ...}`: worse (905). (b) `s16 first; first = *arg1; if (first != -1) { idx = first; ...}` with `first` declared at the top: 550 again, no change. In both the target's separate test load (`lh $t6,($a1)` before `beq $t3,$t6`) and its later idx load (`lh $t0,($a1)`) are merged into one load by IDO, and the saved candidate's `beq`/`beql`/`bne` operands and constants ($t3/$t4/$t5 vs target $v0/$a1) still differ. Released with the no-improvement budget spent.\nNext step: keep the saved 550 candidate as the start. Try a form where the test load and idx load are separated by the `tbl` load (move `tbl = *(s8 **)(arg2 + 0xC);` above the test) to see whether the target's `lw $t2,0xc($s0)` ordering changes.",
-  "by": "claude-haiku-61",
-  "created_at": 1797394951.016906,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
  },
  {
   "function": "__osPackReadData",
@@ -118645,15 +118484,6 @@
   "score_after": 1146
  },
  {
-  "function": "buildStringBitmaps",
-  "text": "Saved best 550 (90.3%) stands. Clean rewrite from asm this session scored 675 (88.1%): structure matches (test lh, do-while over p with idx=p[1], -2/-3 branch with dead copy at dst+8 then zero, sum += lh(tbl + idx*16) in else), remaining gaps are register/order: target loads arg1[0] twice (once for the test into t6, once into t0 for idx), moves arg1 into a2 for p after the test, reloads tbl (lw 0xC(s0)) after the test, and uses v0/a1 for the -2/-3 constants.\nNext step: keep the saved 550 source; try rewriting only the test as `if (*arg1 != -1)` with the first lh assigned to a separate s16 temp that is not reused, and keep `idx = *p` as a second load.",
-  "by": "claude-haiku-61",
-  "created_at": 1797415493.728324,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
- },
- {
   "function": "__osBlockSum",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to avoid holding it. Best recorded: 240 under own profile, 180 under ido-5.3 (not a match). Handoff: the remaining diff is the early-exit path (target stores v0 to 0x58 before jal __osPfsSelectBank). Next step: compile the 180 C under ido-5.3 via try_compiler, then force the arg0/arg2 register binding by ordering the first statements as the target does.",
   "by": "claude-haiku-61",
@@ -119315,15 +119145,6 @@
   "score_before": 1397,
   "score_after": 1397,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36f8fe32ac637f57611860f1bb2a86299d084b2888a7b9365f70f0eddbff87e"
- },
- {
-  "function": "buildStringBitmaps",
-  "text": "Not matched. Saved best 550 (90.3%) stands. Across prior sessions and this one, 30+ trials plateaued at 550. This session moving `tbl = *(s8 **)(arg2 + 0xC)` above the `if (*arg1 != -1)` test scored 1010 (worse): it adds an extra `lw $t0,0xc($a2)` and changes register allocation. The target does not load tbl before the test. I'm releasing because further trials are unlikely to get closer without a different loop structure. Next step: restart from saved best 550 and try a version where the do-while is rewritten as a plain while loop with `idx = p[1]` in the body.",
-  "by": "claude-haiku-61",
-  "created_at": 1797418408.086974,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
  },
  {
   "function": "__osBlockSum",
@@ -130546,5 +130367,184 @@
   "score_before": 527,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acfaa0008996c151b2fe46c672c3e86816d0de0b9a29338ba5779b0db0c0b2e2"
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Candidate is a raw m2c draft that fails to compile (Rec_ struct casts used as pointer operands, 'Unacceptable operand of +'). Fix by declaring a struct for arg2 (u16 ** at +0xC, s16 index table at arg1) and writing the record copies as plain u32 field loads. Next step: get a clean compiling version first, then compare the two branches (-2/-3 path vs record copy).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796615057.553025,
+  "score_before": 1135,
+  "score_after": 1135
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked (session context budget nearly used). Draft fails to compile (Rec_ casts used as pointer operands). Next step: declare a struct for arg2 (u16 **table at +0xC), arg1 as s16 index list, and write the 0x10-byte record copies as plain u32 field loads; then judge with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689638.104544,
+  "score_before": 1135,
+  "score_after": 1135
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session capacity reached. The draft fails to compile: the Rec_ struct casts are used as pointer operands (\"Unacceptable operand of +\"). Next step: declare a struct for arg2 (u16 ** at +0xC) and a s16 index list for arg1, write the 0x10-byte record copies as plain u32 field loads, then judge with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697828.070407,
+  "score_before": 1135,
+  "score_after": 1135
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The inherited draft fails to compile: Rec casts used as pointer operands (\"Unacceptable operand of +\"). Next step: declare a struct for arg2 (u16 ** table at +0xC), arg1 as s16 index list, write the 0x10-byte record copies as plain u32 field loads, then judge with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766599.7605388,
+  "score_before": 1135,
+  "score_after": 1135
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "Best now 860 (rev d783c268ee02272cedfa), down from 1765 for the clean-structure draft and from the inherited 1135. Structure that works: dst=*(arg0+0x34); count=0; sum=0; if (*arg1!=-1){ tbl=*(arg2+0xC) hoisted before loop; p=arg1; idx=*arg1; do{ if(idx==-2||idx==-3){copy 4 words from tbl (store 0 to +8 after), sum+=*(s16*)(*(s8**)(arg2+0xC))} else {src=tbl+idx*16; copy; sum+=*(s16*)(*(s8**)(arg2+0xC)+*p*16)} p++; idx=*p; count++; dst+=0x10;}while(idx!=-1);} *(s16*)(arg0+0x28)=count; return sum. The reload of *(arg2+0xC) in the sum expressions after the stores matches the target. Remaining diff: target loads *arg1 twice (lh t6 for the -1 check, then move a2=a1 and lh t0 for idx) while IDO CSEs them into one lh; variants arg1[0] vs *arg1 and p=arg1 placement did not change score. Also register allocation of the -2/-3 constants (target keeps v0=-2, a1=-3 in prolog) differs. Next step: try forcing the second *arg1 load to be distinct (e.g. loop variable declared as s16 read from p after p=arg1 in a separate block) or a while-loop form that tests idx at loop top.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781116.5881028,
+  "score_before": 3125,
+  "score_after": 860,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "Best 855 (rev 1287ab76ab30eb07d90e): loop uses `idx = p[1]; count++; dst += 0x10; p++;` tail (the p[1]-before-increment form matches target's lh 2(a2) before addiu a2). Remaining diff is register allocation: target keeps p in a2, dst in t1, tbl hoisted in t2 (loaded once before loop, lw 0xC(s0)), sum a3, count v1, -2 in v0, -3 in a1; candidate puts p in t1 and dst in v0. Tried: declaration reorders of dst/tbl/p/idx, moving dst load after counts, swapping if-block statement order, idx=*p vs *arg1, try_local_repairs (6 families; best stayed 855; family 4 and 1 much worse). Next step: write tbl as a single pre-loop hoisted local outside the if (tbl = *(s8**)(arg2+0xC) before 'if'), and make dst the loop-pointer by declaring dst after p so IDO assigns the pointer increments to the other register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806619.352736,
+  "score_before": 860,
+  "score_after": 855,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "Tried: arg1 used directly as p (p = arg1 declared last, idx = *p) on revision 4115845279da7dfa84f6: still 855, but the allocation got worse (tbl reload `lw a2,0xc(a2)` and p placed in t1/a1). Target: s0=arg2 saved, a2=arg1 copy used as p, dst in t1, tbl in t2 hoisted, -2 in v0, -3 in a1 (reuses a1 after arg1 moved). Structure (copy loop, sum via lh of *(arg2+0xC), else branch reloads tbl from 0xC($s0) and uses *p) already matches; only register allocation remains. Next step: try declaring the -2/-3 constants as separate locals before tbl so that v0 gets -2 and a1 gets -3, or use arg2 directly (not an s8* copy) for the tbl load so s0 is reused.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796828789.415502,
+  "score_before": 855,
+  "score_after": 855,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 855 at rev 1287ab76ab30eb07d90e stands. Remaining diff is register allocation (target: p in a2, dst in t1, tbl hoisted in t2, sum a3, count v1). Next step: from the saved revision, try hoisting tbl into a separate statement before the loop with the -2/-3 branch using a local copy of tbl, and check whether allocation moves p to a2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835409.521727,
+  "score_before": 855,
+  "score_after": 855
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 855 at rev 1287ab76ab30eb07d90e stands. This session: hoisting tbl before idx load (variant 1) scored 855 (equal); the 2-variant batch with tbl hoisted and removed from after p=arg1 scored 867 (worse). Target still has p in $a2, dst in $t1, tbl in $t2 hoisted, sum $a3, count $v1; candidate puts p in $t1 and dst in $v0. Next step: try declaring `p` after `dst` and `tbl` (register creation order), or the `*p * 16` index as a separate `idx2` temp, checking with try_local_repairs(scratch_role_reuse, parameter_carriers).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839930.487613,
+  "score_before": 855,
+  "score_after": 855
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used. Saved best 855 (rev 1287ab76ab30eb07d90e) stands. Residual is register allocation (target: p in a2, dst in t1, tbl hoisted in t2, sum a3, count v1; ours p in t1, dst in v0). Next step: from the saved revision, hoist tbl into its own statement before the loop and recheck the -2/-3 branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075547.177324,
+  "score_before": 855,
+  "score_after": 855
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best stays 855 at rev 1287ab76ab30eb07d90e. Residual is register allocation: target has p in a2, dst in t1, tbl hoisted in t2, sum a3, count v1; ours p in t1, dst in v0. Hoisting tbl before the idx load scored 855 (equal); tbl hoisted and removed from after p=arg1 scored 867 (worse). Next step: from the saved revision, try declaring p after dst and count, and check whether the -2/-3 branch stores reorder.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083217.6908622,
+  "score_before": 855,
+  "score_after": 855
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "Improved 855 -> 710 by moving `p = arg1; idx = *p;` before `tbl = *(s8 **)(arg2 + 0xC);` (rev b12ece8b7aa471a7ef83). Remaining diff is pure register allocation: target keeps p in a2 (move $a2,$a1 right after the first lh), dst in t1, tbl in t2 loaded before the first branch; ours puts p in t1 and dst in v0. Tried earlier (per history): hoisting tbl before idx load = 855, removing tbl from after p=arg1 = 867. Next step: from b12ece8b7aa471a7ef83, try declaring dst after p (or p as a second pointer copy: `s16 *p2 = arg1;` used only for the loop index) to shift which pointer gets a2 and dst gets t1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084170.7663438,
+  "score_before": 855,
+  "score_after": 710,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Saved best 710 (rev b12ece8b7aa471a7ef83). Remaining diff is pure register allocation: target keeps p in a2 (move $a2,$a1 after first lh), dst in t1, tbl in t2 before first branch; ours has p in t1, dst in v0. Next step: declare dst after p, or use a separate loop pointer copy, to shift p into a2 and dst into t1, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085074.6946099,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget is nearly used, so no compile on this claim. Saved best is rev b12ece8b7aa471a7ef83 (score 710). The remaining diff is register allocation: the target keeps p in a2 (move $a2,$a1 after the first lh), dst in t1 and tbl in t2 before the first branch; the candidate has p in t1 and dst in v0. Next step: declare dst after p, or use a separate loop-pointer copy, then compile once and read the diff. Note that the current draft does not build as-is: the m2c type cast on arg2->mC is invalid, so write tbl as an s8 * read from arg2 + 0xC.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085978.4822521,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "Best 550 at revision db409afbdc70eca6ddc8 (rechecked). Remaining diff is register allocation plus load order: target loads *arg1 into t6 for the `!= -1` test and reloads idx into t0 after tbl; ours reuses one loaded value. Tried: moving p=arg1 out of the if (765), declaring a sentinel constant (825), splitting src/src_a1 (750/695 variants), goto-loop rewrite (no gain). try_local_repairs on db409 (6 variants) found nothing better than 550. Next step: a different loop shape (e.g. while loop with idx pre-loaded before the if) or check the second tbl load ordering in the first block.",
+  "by": "claude-haiku-60",
+  "created_at": 1797190488.811218,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "Session 4 (claude-haiku-61): no improvement; saved best 550 (rev db409afbdc70eca6ddc8) still stands. Tested the suggested next step: `s16 first = *arg1;` used only in the `!= -1` test scored 745 (worse): the s16 local adds sll/sra sign extension and IDO then compares $t0, not $t6. Do not repeat that form. Still open: target keeps a separate `lh $t6,(a1)` for the test and reloads idx into $t0 later; target saves $s0 = arg2 (frame 8, sw s0,4(sp)) while ours does not. Untested: keep `if (*arg1 != -1)` as in the saved best and move the arg2 use (`*(s8**)(arg2+0xC)`) into a single hoisted `tbl` read before the test, to see whether arg2 becomes live across the if (needed for the s0 save).",
+  "by": "claude-haiku-61",
+  "created_at": 1797196860.446983,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "Session 62 final: no closer candidate. Saved best 550 confirmed by re-compile. The residual diff (test load into $t6 separate from the idx load into $t0, and the beql/bne shape) comes from IDO CSE of the two *arg1 loads; the s16-local variant (745) and earlier split attempts did not move it. Not worth more compiles this session; next agent should start from the Next step in the handoff.",
+  "by": "claude-haiku-61",
+  "created_at": 1797343771.272585,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "Not matched. Saved best 550 (90.3%) stands. This session: `if (arg1[0] != -1)` with `idx = p[0]` gave 550 again (no change). Target keeps a separate `lh $t6,(a1)` for the test and `addiu $v0,$zero,-2` / `addiu $a1,$zero,-3` as compare constants; tbl (`lw $t2,0xc($s0)`) is scheduled after the first move; ours uses $t3/$t4/$t5 constants. Earlier s16 local (745) is worse. Why it's stuck: the remaining diff is register allocation and load ordering from IDO CSE of the two arg1 loads, which no source-level split has moved in several sessions. Next step for a new agent: try hoisting `tbl = *(s8 **)(arg2 + 0xC)` above `p = arg1`, or writing the -2/-3 test as two separate compares before the do-loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368925.739492,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "Not matched. Saved best 550 (90.3%) stands. This session: re-compiled the saved candidate (550, unchanged). Tried (a) `p = arg1; if (*p != -1) { idx = *arg1; ...}`: worse (905). (b) `s16 first; first = *arg1; if (first != -1) { idx = first; ...}` with `first` declared at the top: 550 again, no change. In both the target's separate test load (`lh $t6,($a1)` before `beq $t3,$t6`) and its later idx load (`lh $t0,($a1)`) are merged into one load by IDO, and the saved candidate's `beq`/`beql`/`bne` operands and constants ($t3/$t4/$t5 vs target $v0/$a1) still differ. Released with the no-improvement budget spent.\nNext step: keep the saved 550 candidate as the start. Try a form where the test load and idx load are separated by the `tbl` load (move `tbl = *(s8 **)(arg2 + 0xC);` above the test) to see whether the target's `lw $t2,0xc($s0)` ordering changes.",
+  "by": "claude-haiku-61",
+  "created_at": 1797394951.016906,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "Saved best 550 (90.3%) stands. Clean rewrite from asm this session scored 675 (88.1%): structure matches (test lh, do-while over p with idx=p[1], -2/-3 branch with dead copy at dst+8 then zero, sum += lh(tbl + idx*16) in else), remaining gaps are register/order: target loads arg1[0] twice (once for the test into t6, once into t0 for idx), moves arg1 into a2 for p after the test, reloads tbl (lw 0xC(s0)) after the test, and uses v0/a1 for the -2/-3 constants.\nNext step: keep the saved 550 source; try rewriting only the test as `if (*arg1 != -1)` with the first lh assigned to a separate s16 temp that is not reused, and keep `idx = *p` as a second load.",
+  "by": "claude-haiku-61",
+  "created_at": 1797415493.728324,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
+ },
+ {
+  "function": "buildStringBitmaps",
+  "text": "Not matched. Saved best 550 (90.3%) stands. Across prior sessions and this one, 30+ trials plateaued at 550. This session moving `tbl = *(s8 **)(arg2 + 0xC)` above the `if (*arg1 != -1)` test scored 1010 (worse): it adds an extra `lw $t0,0xc($a2)` and changes register allocation. The target does not load tbl before the test. I'm releasing because further trials are unlikely to get closer without a different loop structure. Next step: restart from saved best 550 and try a version where the do-while is rewritten as a plain while loop with `idx = p[1]` in the body.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418408.086974,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:155e17485de6e9dbf82b9beed33e27fbd7c818bd7261f0ebcd0b86352abb88b0"
  }
 ]
