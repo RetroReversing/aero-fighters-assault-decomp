@@ -1,8 +1,8 @@
 typedef struct { u8 b0, b1, b2, b3, b4, b5, b6, b7; } Ent8;
-extern Ent8 gContPifBuffer[];
+extern Ent8 gContPifRam[];
 extern u8 __osMaxControllers[];
 
-void func_8023D6E4(u8 *arg0, u8 *arg1) {
+void contParsePifStatus(u8 *arg0, u8 *arg1) {
 int __repair_literal;
 
     u8 *base___osMaxControllers = __osMaxControllers;
@@ -12,7 +12,7 @@ int __repair_literal;
     
     s32 var_a2;
     var_v0 = 0;
-    var_v1 = gContPifBuffer;
+    var_v1 = gContPifRam;
     var_a2 = 0;
 __repair_literal = 0;
 

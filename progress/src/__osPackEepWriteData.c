@@ -8,27 +8,27 @@ typedef struct {
 extern u32 gEepPifCmdBuffer[];
 extern s32 gEepromStatusProbeFlag;
 
-void __osPackEepWriteData(u8 address, u8 *buffer)
+/* Builds an EEPROM write command in the PIF command buffer: clears the buffer, copies the 8 data bytes at buffer to the given block address, and writes the end-of-command marker. */ void __osPackEepWriteData(u8 address, u8 *buffer)
 {
-    u8 *ptr = (u8 *)gEepPifCmdBuffer;
-    __OSContEepromFormat eepromformat;
+    u8 *dst = (u8 *)gEepPifCmdBuffer;
+    __OSContEepromFormat writeCmd;
     int i;
 
     for (i = 0; i < 16; i++) {
         gEepPifCmdBuffer[i] = 0xFF;
     }
     gEepromStatusProbeFlag = 1;
-    eepromformat.txsize = 10;
-    eepromformat.rxsize = 1;
-    eepromformat.cmd = 5;
-    eepromformat.address = address;
+    writeCmd.txsize = 10;
+    writeCmd.rxsize = 1;
+    writeCmd.cmd = 5;
+    writeCmd.address = address;
     for (i = 0; i < 8; i++) {
-        eepromformat.data[i] = *buffer++;
+        writeCmd.data[i] = *buffer++;
     }
     for (i = 0; i < 4; i++) {
-        *ptr++ = 0;
+        *dst++ = 0;
     }
-    *(__OSContEepromFormat *)ptr = eepromformat;
-    ptr += sizeof(__OSContEepromFormat);
-    *ptr = 0xFE;
+    *(__OSContEepromFormat *)dst = writeCmd;
+    dst += sizeof(__OSContEepromFormat);
+    *dst = 0xFE;
 }

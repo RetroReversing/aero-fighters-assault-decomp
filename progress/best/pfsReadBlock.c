@@ -6,7 +6,7 @@ s32 __osPfsGetStatus(s32, s32);
 s32 __osPackRamReadData(s32, u16);
 s32 func_8024A640(void *);
 s32 osRecvMesg(s32, s32, s32);
-extern u8 gContPifBuffer[];
+extern u8 gContPifRam[];
 extern s8 __osContLastCmd;
 
 s32 pfsReadBlock(s32 arg0, s32 arg1, u16 arg2, u8 *arg3) {
@@ -23,11 +23,11 @@ s32 pfsReadBlock(s32 arg0, s32 arg1, u16 arg2, u8 *arg3) {
     s5 = 2;
     osSiGetAccess();
     __osPackRamReadData(arg1, arg2);
-    __osSiRawStartDma(1, gContPifBuffer);
+    __osSiRawStartDma(1, gContPifRam);
     osRecvMesg(arg0, 0, 1);
 loop_1:
-    p = gContPifBuffer;
-    __osSiRawStartDma(0, gContPifBuffer);
+    p = gContPifRam;
+    __osSiRawStartDma(0, gContPifRam);
     osRecvMesg(arg0, 0, 1);
     for (i = 0; i < arg1; i++) {
         p++;

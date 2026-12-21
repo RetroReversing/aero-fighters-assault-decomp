@@ -5,7 +5,7 @@ s32 __osSiRawStartDma(s32, void *);
 s32 __osPackRamWriteData(s32, s32, s32);
 s32 func_8024A640(s32);
 s32 osRecvMesg(s32, s32, s32);
-extern u8 gContPifBuffer[];
+extern u8 gContPifRam[];
 extern s8 __osContLastCmd;
 
 typedef struct {
@@ -25,20 +25,20 @@ s32 pfsWriteBlock(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     osSiGetAccess();
     __osContLastCmd = 3;
     __osPackRamWriteData(arg1, arg2 & 0xFFFF, arg3);
-    __osSiRawStartDma(1, gContPifBuffer);
+    __osSiRawStartDma(1, gContPifRam);
     osRecvMesg(arg0, 0, 1);
     tries = 2;
     for (;;) {
-        __osSiRawStartDma(0, gContPifBuffer);
+        __osSiRawStartDma(0, gContPifRam);
         osRecvMesg(arg0, 0, 1);
-        src = gContPifBuffer;
+        src = gContPifRam;
         for (i = 0; i < arg1; i++) {
             src++;
         }
         loc = *(Blk36 *) src;
         st = (loc.b[2] & 0xC0) >> 4;
         if (st == 0) {
-            if (gContPifBuffer[0x72] == func_8024A640(arg3)) {
+            if (gContPifRam[0x72] == func_8024A640(arg3)) {
                 break;
             }
             st = __osPfsGetStatus(arg0, arg1);

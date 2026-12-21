@@ -1,4 +1,4 @@
-u16 func_8021E3D0(u16);
+u16 getTSeqRecordWord(u16);
 s32 geomVtxRecAppend(s32, s32, s16, u16, s32, s32, s32, s32, s32);
 s32 setVtxLoadRange(s32, s32, s16);
 s32 uvVtxSavePos();
@@ -68,7 +68,7 @@ void func_8022D794(u8 *arg0) {
         } else {
             temp_a0 = *(u16 *)(arg0 + 8);
             if (temp_a0 != 0xFF) {
-                var_a0 = func_8021E3D0(temp_a0);
+                var_a0 = getTSeqRecordWord(temp_a0);
             } else {
                 temp_v0_3 = *(u16 *)(arg0 + 0xA);
                 if (temp_v0_3 != 0xFFF) {

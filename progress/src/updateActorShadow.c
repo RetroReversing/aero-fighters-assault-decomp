@@ -2,7 +2,7 @@ s32 startSoundEmitter();
 s32 updateEmitterMtx();
 s32 setEmitterVolumeIfValid(s32, void *, f32);
 s32 sumVarArgs();
-u8 func_80320640();
+u8 getObjSoundTableEntry();
 f32 getObjSoundParam();
 s32 getSoundRange();
 s32 getSoundEmitterValue();
@@ -29,7 +29,7 @@ extern f32 D_80347978;
     }
     else
     {
-      shadowAlpha = func_80320640(actor, 3);
+      shadowAlpha = getObjSoundTableEntry(actor, 3);
       shadowScale = getObjSoundParam(actor, 3);
       getSemitoneRatio(actor, getSoundEmitterValue(actor, 3));
     }
@@ -39,21 +39,21 @@ extern f32 D_80347978;
     case 1:
 
     case 3:
-      shadowAlpha = func_80320640(actor, 4);
+      shadowAlpha = getObjSoundTableEntry(actor, 4);
       shadowScale = getObjSoundParam(actor, 4);
       getSoundRange(actor, 4);
       getSemitoneRatio(actor, getSoundEmitterValue(actor, 4));
       break;
 
     case 4:
-      shadowAlpha = func_80320640(actor, 5);
+      shadowAlpha = getObjSoundTableEntry(actor, 5);
       shadowScale = getObjSoundParam(actor, 5);
       getSoundRange(actor, 5);
       getSemitoneRatio(actor, getSoundEmitterValue(actor, 5));
       break;
 
     case 2:
-      shadowAlpha = func_80320640(actor, 6);
+      shadowAlpha = getObjSoundTableEntry(actor, 6);
       shadowScale = getObjSoundParam(actor, 6);
       getSoundRange(actor, 6);
       getSemitoneRatio(actor, getSoundEmitterValue(actor, 6));
@@ -79,7 +79,7 @@ extern f32 D_80347978;
     }
     else
     {
-      shadowAlpha = func_80320640(actor, 2);
+      shadowAlpha = getObjSoundTableEntry(actor, 2);
       shadowScale = getObjSoundParam(actor, 2);
     }
       getSoundRange(actor, 2);

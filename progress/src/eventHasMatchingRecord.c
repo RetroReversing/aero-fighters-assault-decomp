@@ -1,13 +1,16 @@
 extern s32 D_8032A980;
 
-s32 eventHasMatchingRecord(void *arg0) {
-    s32 *temp_v0;
-    s32 var_v1;
+/**
+ * eventHasMatchingRecord readable names + comment
+ */
+s32 eventHasMatchingRecord(void *event) {
+    s32 *record;
+    s32 isMatch;
 
-    temp_v0 = *(s32 **)((s8 *)(arg0) + (0));
-    var_v1 = temp_v0 != 0;
-    if (var_v1 != 0) {
-        var_v1 = ((*temp_v0 == *(s32 *)((s8 *)(arg0) + 4)) & 0xFF) != 0;
+    record = *(s32 **)((s8 *)(event) + (0));
+    isMatch = record != 0;
+    if (isMatch != 0) {
+        isMatch = ((*record == *(s32 *)((s8 *)(event) + 4)) & 0xFF) != 0;
     }
-    return var_v1 & 0xFF;
+    return isMatch & 0xFF;
 }

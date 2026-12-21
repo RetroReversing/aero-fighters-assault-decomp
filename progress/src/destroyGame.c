@@ -32,7 +32,7 @@ M2C_UNK destroySelectTwoPlayer(void *, M2C_UNK);             /* extern */
 M2C_UNK releaseSoundBlock(void *, M2C_UNK);             /* extern */
 M2C_UNK destroySelectTwoPlayerAlt(void *, M2C_UNK);             /* extern */
 M2C_UNK destroySelectTwoPlayerAlt2(void *, M2C_UNK);             /* extern */
-M2C_UNK func_803035E0(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyGameFreeHeap(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyGameAndFree(void *, M2C_UNK);             /* extern */
 extern M2C_UNK D_80326048;
 
@@ -63,7 +63,7 @@ extern M2C_UNK D_80326048;
         destroySelectTwoPlayerAlt(game + 0x3228, 2);
         releaseSoundBlock(game + 0x8F4, 2);
         destroyGameObjBlock(game + 0x6D0, 2);
-        func_803035E0(game + 0x6B8, 2);
+        destroyGameFreeHeap(game + 0x6B8, 2);
         destroyGameSubObjs(game + 0x78, 2);
         destroyObjSubBlock(game + 0x10, 2);
         if (flags & 1) {

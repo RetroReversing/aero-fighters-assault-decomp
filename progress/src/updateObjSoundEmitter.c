@@ -4,7 +4,7 @@ s32 setEmitterVolumeIfValid(s32, void *, f32);
 s32 setMixerChannelGain(s32, void *, f32);
 s32 sumVarArgs(s32, s32, s32);
 s32 func_80305E70(s32);
-u8 func_80320640(void *, s32);
+u8 getObjSoundTableEntry(void *, s32);
 f32 getObjSoundParam(void *, s32);
 s32 getSoundRange(void *, s32);
 s32 getSoundEmitterValue(void *, s32);
@@ -22,7 +22,7 @@ extern s32 sGameState;
     if (*(s32 *)(obj + 0x60) == 0xC) {
         soundId = 0xF;
     } else {
-        soundId = func_80320640(obj, 1);
+        soundId = getObjSoundTableEntry(obj, 1);
         gain = getObjSoundParam(obj, 1);
     }
     getSoundRange(obj, 1);

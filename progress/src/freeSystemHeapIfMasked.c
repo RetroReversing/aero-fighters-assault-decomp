@@ -15,8 +15,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK systemHeapFree();                            /* extern */
 
-void func_803116AC(s32 arg0, s32 arg1) {
-    if ((arg0 != 0) && (arg1 & 1)) {
+/**
+ * freeSystemHeapIfMasked names + comment
+ */
+void freeSystemHeapIfMasked(s32 block, s32 flags) {
+    if ((block != 0) && (flags & 1)) {
         systemHeapFree();
     }
 }

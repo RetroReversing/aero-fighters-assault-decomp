@@ -7,11 +7,11 @@ typedef struct {
 
 extern Unk354 spathSlots[2];
 
-void resetSpathSlots(void) {
-    s32 i;
-    for (i = 0; i < 2; i++) {
-        spathSlots[i].unk34C = 0;
-        spathSlots[i].unk350 = 1;
-        spathSlots[i].unk348 = 0;
+/* Resets both spath slots: clears the flag at +0x34C, sets +0x350 to 1 and zeroes +0x348. */ void resetSpathSlots(void) {
+    s32 slot;
+    for (slot = 0; slot < 2; slot++) {
+        spathSlots[slot].unk34C = 0;
+        spathSlots[slot].unk350 = 1;
+        spathSlots[slot].unk348 = 0;
     }
 }

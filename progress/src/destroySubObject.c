@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK systemHeapFree(s32);                         /* extern */
-M2C_UNK func_803116AC(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK freeSystemHeapIfMasked(s32, M2C_UNK, s32);           /* extern */
 
 /* Tears down the sub-block at +0x10C of obj, then frees obj when bit 0 of freeFlags is set. */
 void destroySubObject(s32 obj, s32 freeFlags) {
     if (obj != 0) {
-        func_803116AC(obj + 0x10C, 2, obj);
+        freeSystemHeapIfMasked(obj + 0x10C, 2, obj);
         if (freeFlags & 1) {
             systemHeapFree(obj);
         }

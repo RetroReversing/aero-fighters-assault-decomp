@@ -1,12 +1,12 @@
-extern u8 D_8032AB23[];
+extern u8 modeMaskTable[];
 
-u8 getModeMask(u8 arg0) {
-    s32 ret;
+/* Returns the bit mask for game mode 1-6 from modeMaskTable, or 0x63 for any other mode. */ u8 getModeMask(u8 mode) {
+    s32 mask;
 
-    if (arg0 >= 1 && arg0 <= 6) {
-        ret = D_8032AB23[arg0];
+    if (mode >= 1 && mode <= 6) {
+        mask = modeMaskTable[mode];
     } else {
-        ret = 0x63;
+        mask = 0x63;
     }
-    return ret;
+    return mask;
 }

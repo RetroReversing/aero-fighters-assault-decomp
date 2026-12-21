@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK eepromFileRead(u8 *, M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK initPadButtonMasks();        /* extern */
-M2C_UNK func_8030BEE8();                            /* extern */
+M2C_UNK setMenuCursorDefaults();                            /* extern */
 M2C_UNK resetMenuCursorState();                        /* extern */
 M2C_UNK func_8030BFA0(M2C_UNK);                     /* extern */
 extern s8 gCraftSideFlag;
@@ -378,7 +378,7 @@ s32 func_8030ACCC(s32 arg0) {
     } if ((s32)var_v0 != (s32)&D_80348A4E) { goto loop_0; }
     if ((D_80348A4C != 0x6C) || (D_80348A4D != 0x68) || (D_80348A4E != (var_v1 & 0xFF & 0xFF))) {
         resetMenuCursorState(&D_80348A4E, &D_80348B58);
-        func_8030BEE8();
+        setMenuCursorDefaults();
         M2C_FIELD(&menuCursorFlags, s8 *, 0x67) = 0;
         M2C_FIELD(&menuCursorFlags, s8 *, 0x68) = 0;
         M2C_FIELD(&menuCursorFlags, s8 *, 0x69) = 0;

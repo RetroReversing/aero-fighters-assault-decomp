@@ -15,7 +15,7 @@ M2C_UNK updateEmitterMtx(s32, u8 *, u8 *);
 M2C_UNK setEmitterVolumeIfValid(s32, u8 *, f32);
 M2C_UNK setMixerChannelGain(s32, u8 *, f32);
 s32 sumVarArgs(M2C_UNK, M2C_UNK);
-s32 func_80320640(u8 *arg0, M2C_UNK);
+s32 getObjSoundTableEntry(u8 *arg0, M2C_UNK);
 f32 getObjSoundParam(u8 *, M2C_UNK);
 M2C_UNK getSoundRange(u8 *, M2C_UNK);
 s32 getSoundEmitterValue(u8 *, M2C_UNK);
@@ -33,7 +33,7 @@ void setObjSoundState(u8 *obj, u8 state)
   s32 sp2C;
   u8 *emitterMtx;
   u8 curState;
-  soundId = func_80320640(obj, 0) & 0xFF;
+  soundId = getObjSoundTableEntry(obj, 0) & 0xFF;
   sp40 = getObjSoundParam(obj, 0);
   getSoundRange(obj, 0);
   sp38 = getSemitoneRatio(obj, getSoundEmitterValue(obj, 0));

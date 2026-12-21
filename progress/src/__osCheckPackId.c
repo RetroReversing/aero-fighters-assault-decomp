@@ -22,37 +22,37 @@ s32 pfsReadBlock(void *mq, s32 channel, u16 address, u8 *buffer);
 s32 pfsWriteBlock(void *mq, s32 channel, u16 address, u8 *buffer, s32 force);
 s32 __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum);
 
-s32 __osCheckPackId(OSPfs *pfs, __OSPackId *temp)
+/* Validates the controller pack's ID block: finds one of the three ID copies with a good checksum, then rewrites the other copies from it; returns 10 if none is valid. */ s32 __osCheckPackId(OSPfs *pfs, __OSPackId *temp)
 {
     u16 index[4];
-    s32 ret = 0;
-    u16 sum;
-    u16 isum;
-    int i;
-    int j;
+    s32 err = 0;
+    u16 calcSum;
+    u16 calcInvSum;
+    int validIdx;
+    int copyIdx;
 
     if (pfs->activebank != 0) {
         pfs->activebank = 0;
-        ret = __osPfsSelectBank(pfs);
-        if (ret != 0) return ret;
+        err = __osPfsSelectBank(pfs);
+        if (err != 0) return err;
     }
     index[0] = 1;
     index[1] = 3;
     index[2] = 4;
     index[3] = 6;
-    for (i = 1; i < 4; i++) {
-        ret = pfsReadBlock(pfs->queue, pfs->channel, index[i], (u8 *)temp);
-        if (ret != 0) return ret;
-        __osIdCheckSum((u16 *)temp, &sum, &isum);
-        if (temp->checksum == sum && temp->inverted_checksum == isum)
+    for (validIdx = 1; validIdx < 4; validIdx++) {
+        err = pfsReadBlock(pfs->queue, pfs->channel, index[validIdx], (u8 *)temp);
+        if (err != 0) return err;
+        __osIdCheckSum((u16 *)temp, &calcSum, &calcInvSum);
+        if (temp->checksum == calcSum && temp->inverted_checksum == calcInvSum)
             break;
     }
-    if (i == 4)
+    if (validIdx == 4)
         return 10;
-    for (j = 0; j < 4; j++) {
-        if (j != i) {
-            ret = pfsWriteBlock(pfs->queue, pfs->channel, index[j], (u8 *)temp, 1);
-            if (ret != 0) return ret;
+    for (copyIdx = 0; copyIdx < 4; copyIdx++) {
+        if (copyIdx != validIdx) {
+            err = pfsWriteBlock(pfs->queue, pfs->channel, index[copyIdx], (u8 *)temp, 1);
+            if (err != 0) return err;
         }
     }
     return 0;

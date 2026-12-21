@@ -12,7 +12,7 @@ typedef struct {
     u32 ramarray[15];
     u32 pifstatus;
 } OSPifRam;
-extern OSPifRam gContPifBuffer;
+extern OSPifRam gContPifRam;
 extern u8 __osContLastCmd;
 extern u8 __osMaxControllers;
 
@@ -27,10 +27,10 @@ void __osPfsRequestData(u8 cmd)
 
     __osContLastCmd = cmd;
     for (channel = 0; channel < 16; channel++) {
-        gContPifBuffer.ramarray[channel] = 0;
+        gContPifRam.ramarray[channel] = 0;
     }
-    gContPifBuffer.pifstatus = 1;
-    pif_ptr = (u8 *)&gContPifBuffer;
+    gContPifRam.pifstatus = 1;
+    pif_ptr = (u8 *)&gContPifRam;
     request.dummy = 0xFF;
     request.txsize = 1;
     request.rxsize = 3;

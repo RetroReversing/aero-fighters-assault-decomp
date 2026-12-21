@@ -12,10 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK systemHeapFree();                            /* extern */
+extern s32 uvTSeqRecords;
 
-void func_803035E0(s32 arg0, s32 arg1) {
-    if ((arg0 != 0) && (arg1 & 1)) {
-        systemHeapFree();
-    }
+/* Clears the first two bytes of the TSeq record at the given index (records are 0x18 bytes). */ void resetTSeqRecord(s32 index) {
+    s32 recordOffset;
+
+    recordOffset = index * 0x18;
+    *(s8 *)(uvTSeqRecords + recordOffset) = 0;
+    M2C_FIELD((uvTSeqRecords + recordOffset), s8 *, 1) = 0;
 }

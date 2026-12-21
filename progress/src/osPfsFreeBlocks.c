@@ -48,15 +48,15 @@ typedef struct {
 s32 __osCheckId(OSPfs *pfs);
 s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 
-s32 osPfsFreeBlocks(OSPfs *pfs, s32 *bytes_not_used) {
-    int j;
-    int pages;
+/* Counts the free pages in every bank of the controller pack and returns the total as bytes in bytes_not_used (32 bytes x 8 pages per block); returns 5 if the pack is not ready, 2 if its ID check fails, or the error from reading an inode table. */ /* Counts the free pages across all banks of the controller pack and reports the total in bytes (32 bytes * 8 pages per block). */ s32 osPfsFreeBlocks(OSPfs *pfs, s32 *bytes_not_used) {
+    int pageIdx;
+    int freePages;
     __OSInode inode;
-    s32 ret;
+    s32 err;
     u8 bank;
-    int offset;
+    int firstPage;
 
-    pages = 0;
+    freePages = 0;
     if ((pfs->status & 1) == 0) {
         return 5;
     }
@@ -64,17 +64,17 @@ s32 osPfsFreeBlocks(OSPfs *pfs, s32 *bytes_not_used) {
         return 2;
     }
     for (bank = 0; bank < pfs->banks; bank++) {
-        ret = __osPfsRWInode(pfs, &inode, 0, bank);
-        if (ret != 0) {
-            return ret;
+        err = __osPfsRWInode(pfs, &inode, 0, bank);
+        if (err != 0) {
+            return err;
         }
-        offset = (bank > 0) ? 1 : pfs->inode_start_page;
-        for (j = offset; j < 128; j++) {
-            if (inode.inode_page[j].ipage == 3) {
-                pages++;
+        firstPage = (bank > 0) ? 1 : pfs->inode_start_page;
+        for (pageIdx = firstPage; pageIdx < 128; pageIdx++) {
+            if (inode.inode_page[pageIdx].ipage == 3) {
+                freePages++;
             }
         }
     }
-    *bytes_not_used = pages * 32 * 8;
+    *bytes_not_used = freePages * 32 * 8;
     return 0;
 }

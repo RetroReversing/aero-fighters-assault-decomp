@@ -7,22 +7,22 @@ typedef struct {
 void __osPfsRequestData(u8 cmd);
 s32 __osSiRawStartDma(s32 direction, void *dramAddr);
 s32 osRecvMesg(void *mq, void *msg, s32 flag);
-void func_8023D6E4(u8 *pattern, OSContStatus *data);
-extern u8 gContPifBuffer[];
+void contParsePifStatus(u8 *pattern, OSContStatus *data);
+extern u8 gContPifRam[];
 
-s32 __osPfsGetStatus(void *queue, int channel) {
-    s32 ret;
+/* Reads the controller status over the PIF for the given channel and maps it to a pak state: 2 if the pak is present and changed, 1 if it is missing or error, 4 if it is write-protected, else the DMA result. */ s32 __osPfsGetStatus(void *queue, int channel) {
+    s32 dmaResult;
     void *dummy;
     u8 pattern;
     OSContStatus data[4];
 
-    ret = 0;
+    dmaResult = 0;
     __osPfsRequestData(0);
-    ret = __osSiRawStartDma(1, gContPifBuffer);
+    dmaResult = __osSiRawStartDma(1, gContPifRam);
     osRecvMesg(queue, &dummy, 1);
-    ret = __osSiRawStartDma(0, gContPifBuffer);
+    dmaResult = __osSiRawStartDma(0, gContPifRam);
     osRecvMesg(queue, &dummy, 1);
-    func_8023D6E4(&pattern, data);
+    contParsePifStatus(&pattern, data);
     if (((data[channel].status & 1) != 0) && ((data[channel].status & 2) != 0)) {
         return 2;
     }
@@ -32,5 +32,5 @@ s32 __osPfsGetStatus(void *queue, int channel) {
     if ((data[channel].status & 4) != 0) {
         return 4;
     }
-    return ret;
+    return dmaResult;
 }
