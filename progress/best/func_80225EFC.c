@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80225424(void *, s32 *, u32); /* matched callee */
+void readStreamBytes(void *, s32 *, u32); /* matched callee */
 s32 func_8022B948(s32, s32); /* matched callee */
-s32 func_80231C58(s32, s32, u16 *); /* matched callee */
-M2C_UNK func_8022B460(s32, s32, s32);               /* extern */
+s32 uvSysPropsCheckCapacity(s32, s32, u16 *); /* matched callee */
+M2C_UNK copyStreamData(s32, s32, s32);               /* extern */
 extern void *gChanState;
 extern s32 gMaterialCount;
 extern u8 *gMaterialTable;
@@ -73,28 +73,28 @@ void *func_80225EFC(s32 arg0) {
     void *temp_v1_4;
     u8 *var_v0_2;
 
-    func_80225424(&spBC, &arg0, 2U);
-    func_80225424(&spCE, &arg0, 2U);
-    func_80225424(&spCA, &arg0, 2U);
-    func_80225424(&spCC, &arg0, 2U);
+    readStreamBytes(&spBC, &arg0, 2U);
+    readStreamBytes(&spCE, &arg0, 2U);
+    readStreamBytes(&spCA, &arg0, 2U);
+    readStreamBytes(&spCC, &arg0, 2U);
     temp_v0_2 = func_8022B948(spBC * 0x10, 8);
     spF4 = temp_v0_2;
-    func_8022B460(temp_v0_2, arg0, spBC * 0x10);
+    copyStreamData(temp_v0_2, arg0, spBC * 0x10);
     arg0 += spBC * 0x10;
     temp_v0_2 = func_8022B948(spCE * 8, 4);
     spE8[1] = temp_v0_2;
-    func_8022B460(temp_v0_2, arg0, spCE * 8);
+    copyStreamData(temp_v0_2, arg0, spCE * 8);
     arg0 += spCE * 8;
     spE0 = func_8022B948(spCA << 5, 4);
     spC4 = 0;
     if ((s32) spCA > 0) {
         do {
             var_s0 = 0;
-            func_80225424(&spBF, &arg0, 1U);
+            readStreamBytes(&spBF, &arg0, 1U);
             temp_v0_2 = func_8022B948(spBF << 6, 4);
             temp_s1 = (spC4 << 5) + spE0;
             M2C_FIELD(temp_s1, s32 *, 4) = temp_v0_2;
-            func_80225424((void *) temp_v0_2, &arg0, spBF << 6);
+            readStreamBytes((void *) temp_v0_2, &arg0, spBF << 6);
             M2C_FIELD(temp_s1, s32 *, 8) = func_8022B948(spBF * 4, 4);
             var_v0 = 0;
             if ((s32) spBF > 0) {
@@ -104,12 +104,12 @@ void *func_80225EFC(s32 arg0) {
                     var_v0 += 4;
                 } while (var_s0 < (s32) spBF);
             }
-            func_80225424(temp_s1, &arg0, 2U);
-            func_80225424(temp_s1 + 0xC, &arg0, 4U);
-            func_80225424(temp_s1 + 0x10, &arg0, 4U);
-            func_80225424(temp_s1 + 0x14, &arg0, 4U);
-            func_80225424(temp_s1 + 0x18, &arg0, 2U);
-            func_80225424(temp_s1 + 0x1A, &arg0, 2U);
+            readStreamBytes(temp_s1, &arg0, 2U);
+            readStreamBytes(temp_s1 + 0xC, &arg0, 4U);
+            readStreamBytes(temp_s1 + 0x10, &arg0, 4U);
+            readStreamBytes(temp_s1 + 0x14, &arg0, 4U);
+            readStreamBytes(temp_s1 + 0x18, &arg0, 2U);
+            readStreamBytes(temp_s1 + 0x1A, &arg0, 2U);
             M2C_FIELD(temp_s1, s32 *, 0x1C) = 0;
             temp_v0_6 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 0x1C) + (M2C_FIELD(temp_s1, u16 *, 0) * 4));
             if ((temp_v0_6 != NULL) && (M2C_FIELD(temp_v0_6, u8 *, 0x11) & 8)) {
@@ -135,13 +135,13 @@ void *func_80225EFC(s32 arg0) {
         sp60 = temp_v0_7 + 0x24;
         sp74 = temp_v0_7;
         do {
-            func_80225424((void *) sp74, &arg0, 4U);
-            func_80225424(sp48, &arg0, 2U);
-            func_80225424(sp4C, &arg0, 2U);
-            func_80225424(&spB4, &arg0, 4U);
+            readStreamBytes((void *) sp74, &arg0, 4U);
+            readStreamBytes(sp48, &arg0, 2U);
+            readStreamBytes(sp4C, &arg0, 2U);
+            readStreamBytes(&spB4, &arg0, 4U);
             var_s0_2 = 0;
-            func_80225424(&spB0, &arg0, 4U);
-            func_80225424(&spAC, &arg0, 4U);
+            readStreamBytes(&spB0, &arg0, 4U);
+            readStreamBytes(&spAC, &arg0, 4U);
             if (M2C_FIELD(sp74, s32 *, 0) & 0x40000) {
                 if (gMaterialCount > 0) {
                     var_v0_2 = gMaterialTable;
@@ -172,7 +172,7 @@ loop_14:
                     M2C_FIELD(temp_v0_8, f32 *, 8) = (f32) ((f32) ((temp_a3 >>= 8) & 0xFF) * temp_fs0);
                     temp_a0 = gMaterialCount + 1;
                     gMaterialCount = temp_a0;
-                    if (func_80231C58(temp_a0, (s32) &sMtrlKeyMtrlNmtrlsAlt, &gMaterialTotalCount) != 0) {
+                    if (uvSysPropsCheckCapacity(temp_a0, (s32) &sMtrlKeyMtrlNmtrlsAlt, &gMaterialTotalCount) != 0) {
                         gMaterialCount -= 1;
                     }
                 }
@@ -181,17 +181,17 @@ loop_14:
             } else {
                 M2C_FIELD(sp74, s16 *, 8) = -1;
             }
-            func_80225424(&spBA, &arg0, 2U);
+            readStreamBytes(&spBA, &arg0, 2U);
             temp_s1_2 = func_8022B948((spBA * 8) + 8, 8);
             if ((s32) spBA > 0) {
                 do {
-                    func_80225424(&spB8, &arg0, 2U);
+                    readStreamBytes(&spB8, &arg0, 2U);
                     if (spB8 & 0x4000) {
                         temp_v1_2 = (var_s0_2 * 8) + temp_s1_2;
                         M2C_FIELD(temp_v1_2, s32 *, 0) = 0xBF000000;
                         M2C_FIELD(temp_v1_2, s32 *, 4) = (s32) ((((((s32) (spB8 & 0xF00) >> 8) * 0xA) & 0xFF) << 0x10) | (((((s32) (spB8 & 0xF0) >> 4) * 0xA) & 0xFF) << 8) | (((spB8 & 0xF) * 0xA) & 0xFF));
                     } else {
-                        func_80225424(&spBE, &arg0, 1U);
+                        readStreamBytes(&spBE, &arg0, 1U);
                         temp_t2 = (s32) (spBE & 0xF0) >> 4;
                         temp_v1_3 = (var_s0_2 * 8) + temp_s1_2;
                         M2C_FIELD(temp_v1_3, s32 *, 4) = (s32) (((spB8 & 0x3FFF) * 0x10) + spF4 + 0x80000000);
@@ -204,16 +204,16 @@ loop_14:
             M2C_FIELD(temp_v1_4, s32 *, 0) = 0xB8000000;
             M2C_FIELD(temp_v1_4, s32 *, 4) = 0;
             M2C_FIELD(sp74, s32 *, 0xC) = temp_s1_2;
-            func_80225424(&spB8, &arg0, 2U);
+            readStreamBytes(&spB8, &arg0, 2U);
             M2C_FIELD(sp74, s32 *, 0x10) = (s32) ((spB8 * 8) + spE8[1]);
-            func_80225424(&spB8, &arg0, 2U);
+            readStreamBytes(&spB8, &arg0, 2U);
             M2C_FIELD(sp74, u16 *, 0x14) = spB8;
-            func_80225424(sp50, &arg0, 2U);
-            func_80225424(sp54, &arg0, 2U);
-            func_80225424(sp58, &arg0, 4U);
-            func_80225424(sp5C, &arg0, 4U);
-            func_80225424(sp60, &arg0, 4U);
-            func_80225424(sp64, &arg0, 4U);
+            readStreamBytes(sp50, &arg0, 2U);
+            readStreamBytes(sp54, &arg0, 2U);
+            readStreamBytes(sp58, &arg0, 4U);
+            readStreamBytes(sp5C, &arg0, 4U);
+            readStreamBytes(sp60, &arg0, 4U);
+            readStreamBytes(sp64, &arg0, 4U);
             temp_t4 = spC4 + 1;
             sp5C += 0x2C;
             sp60 += 0x2C;
@@ -234,11 +234,11 @@ loop_14:
     M2C_FIELD(temp_v0, u16 *, 0xC) = spCC;
     M2C_FIELD(temp_v0, s32 *, 0x10) = spE0;
     M2C_FIELD(temp_v0, u16 *, 0x14) = spCA;
-    func_80225424(temp_v0 + 0x18, &arg0, 4U);
-    func_80225424(temp_v0 + 0x1C, &arg0, 4U);
-    func_80225424(temp_v0 + 0x20, &arg0, 4U);
-    func_80225424(temp_v0 + 0x24, &arg0, 4U);
-    func_80225424(temp_v0 + 0x28, &arg0, 4U);
-    func_80225424(temp_v0 + 0x2C, &arg0, 4U);
+    readStreamBytes(temp_v0 + 0x18, &arg0, 4U);
+    readStreamBytes(temp_v0 + 0x1C, &arg0, 4U);
+    readStreamBytes(temp_v0 + 0x20, &arg0, 4U);
+    readStreamBytes(temp_v0 + 0x24, &arg0, 4U);
+    readStreamBytes(temp_v0 + 0x28, &arg0, 4U);
+    readStreamBytes(temp_v0 + 0x2C, &arg0, 4U);
     return temp_v0;
 }

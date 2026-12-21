@@ -34,7 +34,7 @@ extern M2C_UNK D_80328284;
 extern M2C_UNK D_80328290;
 extern M2C_UNK D_803282A0;
 extern M2C_UNK D_803282A8;
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern u8 sGameMode;
 
 typedef struct {
@@ -164,7 +164,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
     sp54 = 0;
     (((Rec_func_802EA078_arg0 *) arg0)->mC0) = 1;
     if (D_80328244 == NULL) {
-        D_80328244 = D_8032AA74;
+        D_80328244 = gSlotBase;
     }
     (((Rec_func_802EA078_arg0 *) arg0)->mA0) = 0;
     temp_a1 = sGameMode;

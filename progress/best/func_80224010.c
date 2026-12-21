@@ -3,7 +3,7 @@ void func_802245B8(void);
 void initResourcePools(void);
 s32 allocPoolBlock(s32);
 s32 func_80223840(void *);
-s32 func_8022393C(s32, u32 *, void **, s32);
+s32 readStreamChunk(s32, u32 *, void **, s32);
 s32 func_8022B780(void *, s32, s32);
 s32 debugPrintf(void *);
 extern u8 D_118690[];
@@ -31,7 +31,7 @@ void func_80224010(void) {
     sp50[0] = sp50[1] = sp50[2] = sp50[3] = 0;
     temp_v0 = func_80223840(D_118690);
     cur = D_119530;
-    v0 = func_8022393C(temp_v0, &sp6C, &sp68, 1);
+    v0 = readStreamChunk(temp_v0, &sp6C, &sp68, 1);
     t0 = sp50[3];
     t1 = sp50[2];
     t2 = sp50[1];
@@ -163,7 +163,7 @@ void func_80224010(void) {
         sp50[2] = t1;
         sp50[1] = t2;
         sp50[0] = t3;
-        v0 = func_8022393C(temp_v0, &sp6C, &sp68, 1);
+        v0 = readStreamChunk(temp_v0, &sp6C, &sp68, 1);
         t0 = sp50[3];
         t1 = sp50[2];
         t2 = sp50[1];

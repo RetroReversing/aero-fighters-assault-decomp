@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021BA90(void); /* matched callee */
+s32 uvDobjAllocId(void); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
 void func_802AFEF0(u8 *,  s32,  f32); /* matched callee */
 void func_802AFFF8(void *, f32); /* matched callee */
@@ -30,13 +30,13 @@ f32 func_80318340(void *); /* matched callee */
 void objGetPosition(void *, s32, s32, s32); /* matched callee */
 void func_80318490(void *, s32); /* matched callee */
 void func_80319220(s32, s32); /* matched callee */
-M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8022A0D0(M2C_UNK *, s32, s32, s32);    /* extern */
-void *func_802AED6C(u8 *, M2C_UNK);                 /* extern */
-s32 func_802AEDD4(u8 *, M2C_UNK);                   /* extern */
-s32 func_802B0004(u8 *, M2C_UNK);                   /* extern */
+M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
+M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
+M2C_UNK mtxTranslateBy(M2C_UNK *, s32, s32, s32);    /* extern */
+void *getAuxSlot(u8 *, M2C_UNK);                 /* extern */
+s32 getObjectSlot(u8 *, M2C_UNK);                   /* extern */
+s32 classifyAbsDistanceBand(u8 *, M2C_UNK);                   /* extern */
 s32 func_802B01E0(u8 *, M2C_UNK);                   /* extern */
 M2C_UNK classifyOffsetBand(u8 *, M2C_UNK, s32 *, s32 *); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
@@ -70,13 +70,13 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
     M2C_FIELD(arg0, f32 *, 0x1C) = (f32) (M2C_FIELD(arg0, f32 *, 0x1C) + arg2);
     if ((M2C_FIELD(arg0, f32 *, 0x1C) >= 15.0f) && (D_80324724 == 0)) {
         if (func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
-            temp_s0 = func_802AEDD4(M2C_FIELD(arg0, u8 **, 0x14), 1);
+            temp_s0 = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             func_80319220(temp_s0, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_s2 = func_802B01E0(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
-            temp_s0 = func_802AEDD4(M2C_FIELD(arg0, u8 **, 0x14), 1);
+            temp_s0 = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             func_80318490((void *) temp_s0, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
-            __repair_phase_temp_s0 = func_802B0004(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
-            temp_s0 = func_802AEDD4(M2C_FIELD(arg0, u8 **, 0x14), 1);
+            __repair_phase_temp_s0 = classifyAbsDistanceBand(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
+            temp_s0 = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             func_80318100((void *) temp_s0, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
             classifyOffsetBand(M2C_FIELD(arg0, u8 **, 0x14), unset_f0, &spE4, &spE0);
             func_80302900((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
@@ -109,7 +109,7 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
         temp_s0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x210);
         M2C_FIELD(temp_s0_4, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_s0_4, s16 *, 0x60) + arg0 + 0x70, &sp98);
         mtxRotateAxis(&sp98, M2C_FIELD(arg0, f32 *, 0x5AD0), 0x7A);
-        func_8022A0D0(&sp98, 0, 0x442F0000, 0x43A28000);
+        mtxTranslateBy(&sp98, 0, 0x442F0000, 0x43A28000);
         func_802AFEF0(M2C_FIELD(arg0, u8 **, 0x14),  (s32) (arg0 + 0x70),  spC8);
         M2C_FIELD(arg0, f32 *, 0x5AD0) = (f32) (M2C_FIELD(arg0, f32 *, 0x5AD0) + D_803409A8[0]);
         if ((M2C_FIELD(arg0, f32 *, 0x5AD8) >= 2.5f) && (M2C_FIELD(arg0, u8 *, 0x5AD5) == 0)) {
@@ -133,7 +133,7 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
     if ((M2C_FIELD(arg0, u8 *, 0x5ADC) == 0) && (D_803409AC <= arg1)) {
         M2C_FIELD(arg0, u8 *, 0x5ADC) = 1U;
         func_802AFFF8(M2C_FIELD(arg0, u8 **, 0x14), 3600.0f);
-        temp_v0 = func_802AED6C(M2C_FIELD(arg0, u8 **, 0x14), 1);
+        temp_v0 = getAuxSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
         M2C_FIELD(temp_v0, s32 *, 0x78) = M2C_FIELD(temp_v0, s32 *, 0x78) & ~4;
         M2C_FIELD(temp_v0, s32 *, 0x248) = M2C_FIELD(temp_v0, s32 *, 0x248) & ~4;
     }
@@ -146,13 +146,13 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
                 temp_s1_2 = (void *)(arg0); temp_s1_2 = (void *)((char *)temp_s1_2 + (s32)((var_s2 * 4)));
                 M2C_FIELD(arg0, f32 *, 0x5AC8) = (f32) (M2C_FIELD(arg0, f32 *, 0x5AC8) - 2.5f);
                 objGetPosition(temp_s0_5, (s32) &sp90, (s32) &sp8C, (s32) &sp88);
-                temp_v0_2 = func_8021BA90();
+                temp_v0_2 = uvDobjAllocId();
                 M2C_FIELD(temp_s1_2, s32 *, 0x5AB8) = temp_v0_2;
-                func_8021ACB0(temp_v0_2, 0x122);
-                func_8021B838(M2C_FIELD(temp_s1_2, s32 *, 0x5AB8), 3);
+                uvDobjSetModel(temp_v0_2, 0x122);
+                uvDobjSetFlags(M2C_FIELD(temp_s1_2, s32 *, 0x5AB8), 3);
                 math_mtx4Identity(&sp48);
-                func_8022A0D0(&sp48, sp90, sp8C, sp88);
-                func_8021B4B0(M2C_FIELD(temp_s1_2, s32 *, 0x5AB8), 0, &sp48);
+                mtxTranslateBy(&sp48, sp90, sp8C, sp88);
+                getEntityPartMatrix(M2C_FIELD(temp_s1_2, s32 *, 0x5AB8), 0, &sp48);
             }
         }
         var_s2 += 1;
@@ -160,11 +160,11 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
     __repair_cmp_l = M2C_FIELD(arg0, f32 *, 0x5AC8);
 __repair_cmp_r = M2C_FIELD(arg0, f32 *, 0x5ACC);
 if (__repair_cmp_l <= __repair_cmp_r) {
-        func_8021B838(M2C_FIELD(arg0, s32 *, 0x5AB4), 0);
-        func_8021B838(M2C_FIELD(arg0, s32 *, 0x5AB0), 0);
+        uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x5AB4), 0);
+        uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x5AB0), 0);
     } else {
-        func_8021B838(M2C_FIELD(arg0, s32 *, 0x5AB4), 3);
-        func_8021B838(M2C_FIELD(arg0, s32 *, 0x5AB0), 3);
+        uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x5AB4), 3);
+        uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x5AB0), 3);
     }
     M2C_FIELD(arg0, f32 *, 0x5ACC) = (f32) (M2C_FIELD(arg0, f32 *, 0x5ACC) + arg2);
     if (M2C_FIELD(arg0, f32 *, 0x5ACC) >= 10.0f) {

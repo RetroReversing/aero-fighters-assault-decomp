@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_80228E64(void *, void *); /* matched callee */
 void math_mtx4Mult(void *, void *, void *); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void func_8022A47C(s32 *, void *); /* matched callee */
 void func_8022AA40(void); /* matched callee */
 f32 func_80234B48(f32); /* matched callee */
@@ -27,11 +27,11 @@ void func_80234D04(void *, void *, f32); /* matched callee */
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 void func_802CF1FC(f32, f32, f32, s32, s32, s32, void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_8022A918(M2C_UNK *, f32, f32, f32, f32); /* extern */
+M2C_UNK quatToMatrix(M2C_UNK *, f32, f32, f32, f32); /* extern */
 f32 func_8022AE1C(f32, f32);                        /* extern */
 f32 func_802AEE88(void *, f32, f32);                /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
-f32 func_803003A4();                        /* extern */
+f32 fastSin();                        /* extern */
 extern void *D_803278B4;
 extern f32 D_80343214;
 extern f64 D_80343218;
@@ -334,7 +334,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         }
         sp178 = var_ft4;
         temp_fv1_4 = (((Rec_func_802D53A8_arg0 *) arg0)->m10);
-        temp_fa1_2 = (var_ft4 + (func_803003A4(-(((Rec_func_802D53A8_arg0 *) arg0)->m24), var_fa1_2) * (((Rec_func_802D53A8_arg0 *) arg0)->mC) * 0.5f)) - temp_fv1_4;
+        temp_fa1_2 = (var_ft4 + (fastSin(-(((Rec_func_802D53A8_arg0 *) arg0)->m24), var_fa1_2) * (((Rec_func_802D53A8_arg0 *) arg0)->mC) * 0.5f)) - temp_fv1_4;
         (((Rec_func_802D53A8_arg0 *) arg0)->m10) = (f32) (temp_fv1_4 + (temp_fa1_2 * D_80343214));
         if (((((Rec_func_802D53A8_arg0 *) arg0)->mAA) != 2) || ((((Rec_func_802D53A8_arg0 *) arg0)->m1F) != 0)) {
             sp44 = (sp180 * sp180) - 1.0f;
@@ -372,9 +372,9 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             (((Rec_func_802D53A8_arg0 *) arg0)->mE4) = temp_fv1_7;
             temp_fa1_5 = (temp_fv1_7 * arg2) + temp_ft5_3;
             (((Rec_func_802D53A8_arg0 *) arg0)->m84) = temp_fa1_5;
-            sp168 = func_803003A4(temp_fa1_5 + D_80343224, temp_fa1_5);
+            sp168 = fastSin(temp_fa1_5 + D_80343224, temp_fa1_5);
             temp_ft4_4 = (((Rec_func_802D53A8_arg0 *) arg0)->m6C);
-            temp_fa0_6 = (func_803003A4((((Rec_func_802D53A8_arg0 *) arg0)->m84)) * D_80343228) / (sp168 * (((Rec_func_802D53A8_arg0 *) arg0)->m10));
+            temp_fa0_6 = (fastSin((((Rec_func_802D53A8_arg0 *) arg0)->m84)) * D_80343228) / (sp168 * (((Rec_func_802D53A8_arg0 *) arg0)->m10));
             (((Rec_func_802D53A8_arg0 *) arg0)->m70) = temp_fa0_6;
             if (temp_ft4_4 < temp_fa0_6) {
                 (((Rec_func_802D53A8_arg0 *) arg0)->m70) = temp_ft4_4;
@@ -460,7 +460,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             (((Rec_func_802D53A8_arg0 *) arg0)->m20) = (f32) ((((Rec_func_802D53A8_arg0 *) arg0)->m20) + (temp_fa1_6 * (((Rec_func_802D53A8_arg0 *) arg0)->m70)));
             sp44 = temp_fa1_6;
             temp_fv1_10 = (((Rec_func_802D53A8_arg0 *) arg0)->mF4);
-            (((Rec_func_802D53A8_arg0 *) arg0)->m20) = (f32) ((((Rec_func_802D53A8_arg0 *) arg0)->m20) + (D_80343244 * (temp_fv1_10 * 10.0f * arg2 * func_803003A4(temp_fv0_12 + D_80343240, temp_fa1_6))));
+            (((Rec_func_802D53A8_arg0 *) arg0)->m20) = (f32) ((((Rec_func_802D53A8_arg0 *) arg0)->m20) + (D_80343244 * (temp_fv1_10 * 10.0f * arg2 * fastSin(temp_fv0_12 + D_80343240, temp_fa1_6))));
             (((Rec_func_802D53A8_arg0 *) arg0)->m24) = (f32) ((((Rec_func_802D53A8_arg0 *) arg0)->m24) + (temp_fa1_6 * (((Rec_func_802D53A8_arg0 *) arg0)->m78)));
             if ((((Rec_func_802D53A8_arg0 *) arg0)->m10) < (((Rec_func_802D53A8_arg0 *) arg0)->m98)) {
                 if (temp_fv1_10 > 0.0f) {
@@ -477,10 +477,10 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 (((Rec_func_802D53A8_arg0 *) arg0)->m24) = sp1342;
             }
         } else {
-            sp104 = (func_803003A4((((Rec_func_802D53A8_arg0 *) arg0)->m24) + D_80343248, temp_fa1_2) * D_8034324C) / (((Rec_func_802D53A8_arg0 *) arg0)->m10);
-            temp_ft5_5 = (f64) (func_803003A4((((Rec_func_802D53A8_arg0 *) arg0)->m28) + D_80343250) * sp104);
+            sp104 = (fastSin((((Rec_func_802D53A8_arg0 *) arg0)->m24) + D_80343248, temp_fa1_2) * D_8034324C) / (((Rec_func_802D53A8_arg0 *) arg0)->m10);
+            temp_ft5_5 = (f64) (fastSin((((Rec_func_802D53A8_arg0 *) arg0)->m28) + D_80343250) * sp104);
             sp118 = temp_ft5_5;
-            temp_fv0_13 = func_803003A4((((Rec_func_802D53A8_arg0 *) arg0)->m28));
+            temp_fv0_13 = fastSin((((Rec_func_802D53A8_arg0 *) arg0)->m28));
             temp_fv1_12 = (((Rec_func_802D53A8_arg0 *) arg0)->m10);
             temp_fa0_10 = (((Rec_func_802D53A8_arg0 *) arg0)->m98);
             if (temp_fv1_12 < temp_fa0_10) {
@@ -504,7 +504,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             temp_ft5_6 = temp_ft5_5 + (f64) ((D_8034325C * temp_fv0_14) / (((Rec_func_802D53A8_arg0 *) arg0)->m10));
             sp118 = temp_ft5_6;
             temp_ft4_8 = (((Rec_func_802D53A8_arg0 *) arg0)->mE4);
-            var_fv1_4 = (f64) (((((Rec_func_802D53A8_arg0 *) arg0)->m7C) * (((Rec_func_802D53A8_arg0 *) arg0)->mA4)) - (func_803003A4((((Rec_func_802D53A8_arg0 *) arg0)->m28), temp_fa1_7) * D_80343260));
+            var_fv1_4 = (f64) (((((Rec_func_802D53A8_arg0 *) arg0)->m7C) * (((Rec_func_802D53A8_arg0 *) arg0)->mA4)) - (fastSin((((Rec_func_802D53A8_arg0 *) arg0)->m28), temp_fa1_7) * D_80343260));
             temp_fa0_12 = var_fv1_4 - (f64) temp_ft4_8;
             if ((f64) 0.5f < temp_fa0_12) {
                 var_fv1_4 = (f64) (temp_ft4_8 + 0.5f);
@@ -524,9 +524,9 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 spFC = unset_f0;
                 func_80234D04(spDC, &spE8, 1.0f / unset_f0);
                 temp_fa1_8 = spFC * (0.5f * arg2);
-                spF8 = func_803003A4(temp_fa1_8 + D_80343264, temp_fa1_8);
-                temp_fv0_16 = func_803003A4((temp_fa1_8));
-                func_8022A918(&sp9C, temp_fv0_16 * spDC[0], temp_fv0_16 * spDC[1], temp_fv0_16 * spDC[2], spF8);
+                spF8 = fastSin(temp_fa1_8 + D_80343264, temp_fa1_8);
+                temp_fv0_16 = fastSin((temp_fa1_8));
+                quatToMatrix(&sp9C, temp_fv0_16 * spDC[0], temp_fv0_16 * spDC[1], temp_fv0_16 * spDC[2], spF8);
                 sp94 = 0.0f;
                 sp90 = 0.0f;
                 sp8C = 0.0f;
@@ -589,7 +589,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         mtxRotateAxis(sp4C, (((Rec_func_802D53A8_arg0 *) arg0)->m24), 0x78);
         mtxRotateAxis(sp4C, (((Rec_func_802D53A8_arg0 *) arg0)->m28), 0x79);
     }
-    func_8022A0D0(sp4C, 0.0f, (((Rec_func_802D53A8_arg0 *) arg0)->m10) * arg2, 0.0f);
+    mtxTranslateBy(sp4C, 0.0f, (((Rec_func_802D53A8_arg0 *) arg0)->m10) * arg2, 0.0f);
     temp_fv0_17 = func_802AEE88(D_803278B4, (((Rec_func_802D53A8_arg0 *) arg0)->m5C), (((Rec_func_802D53A8_arg0 *) arg0)->m60));
     (((Rec_func_802D53A8_arg0 *) arg0)->m4) = temp_fv0_17;
     (((Rec_func_802D53A8_arg0 *) arg0)->m8) = (f32) ((((Rec_func_802D53A8_arg0 *) arg0)->m64) - temp_fv0_17);

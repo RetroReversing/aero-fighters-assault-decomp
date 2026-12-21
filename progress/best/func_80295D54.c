@@ -5,7 +5,7 @@ void func_802AFFF8(void *, f32);
 s32 func_8021CEF8();
 s32 func_80224CA8();
 s32 debugPrintf();
-s32 func_80233CE8();
+s32 uvSprtGetId();
 s32 func_802344F4();
 f32 func_8023499C();
 s32 func_803036F8();
@@ -34,7 +34,7 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
     func_80224CA8(0xC);
     func_80224CA8(5);
     func_80224CA8(0xD);
-    (*(s32 *)((s8 *)arg0 + 0x5B44)) = func_80233CE8();
+    (*(s32 *)((s8 *)arg0 + 0x5B44)) = uvSprtGetId();
     func_802344F4((*(s32 *)((s8 *)arg0 + 0x5B44)), 9, 0x21, 2, 0x14, 0xD7, 7, 0xFF, 0xFF, 0xFF, 0x64, 0xA, 0, 0xB, 1, 0);
     (*(u8 *)((s8 *)arg0 + 0x5B20)) = D_8032AA88;
     (*(s32 *)((s8 *)arg0 + 0x5B18)) = 0;

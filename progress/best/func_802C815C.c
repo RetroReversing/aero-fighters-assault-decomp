@@ -21,7 +21,7 @@ s32 func_802AEE00(void *);
 void func_802AFEC8(u8 *, s32, s32);
 s32 func_802E7904(void *);
 f32 actorCheckPlayerSmallerThanAttacker(f32, f32, f32, void *);
-s32 func_802AEDD4(u8 *, M2C_UNK, void *);
+s32 getObjectSlot(u8 *, M2C_UNK, void *);
 f32 func_80318490(s32, s32);
 
 typedef struct {
@@ -66,7 +66,7 @@ void func_802C815C(s32 temp_v0_2, void *arg1, s32 arg2) {
     s32 var_v1;
 
     arg0_in = (u8 *)(s32)temp_v0_2;
-    sp20 = func_802AEDD4((((Rec_func_802C815C_arg0 *) arg0_in)->m14), 1, arg2);
+    sp20 = getObjectSlot((((Rec_func_802C815C_arg0 *) arg0_in)->m14), 1, arg2);
     if (func_80318490(sp20, func_802AEE00((((Rec_func_802C815C_arg0 *) arg0_in)->m14))) < 1920.0f) {
         u8 *arg0_in_a1;
         arg0_in_a1 = (u8 *)(s32)temp_v0_2;

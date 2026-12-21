@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 
 void func_8022BE54(s32); /* matched callee */
 s32 __ull_rshift(s32, u32);       /* extern */
-void func_80225424(void *, s32 *, s32);          /* extern */
-s32 func_8022B460();    /* extern */
+void readStreamBytes(void *, s32 *, s32);          /* extern */
+s32 copyStreamData();    /* extern */
 void *func_8022B948();        /* extern */
 
 void *func_80227458(s32 arg0) {
@@ -78,7 +78,7 @@ void *func_80227458(s32 arg0) {
 
     var_s3 = 0;
     var_s4 = 0;
-    func_8022B460(sp80, arg0, 4);
+    copyStreamData(sp80, arg0, 4);
     temp_ret = __ull_rshift(sp80[0], sp80[1]);
     temp_v1 = (u32) (u64) temp_ret;
     sp80[0] = temp_ret;
@@ -89,7 +89,7 @@ void *func_80227458(s32 arg0) {
     temp_a1 = temp_a3 + 4;
     arg0 = temp_a1;
     sp98 = (u16) sp80[1];
-    func_8022B460(sp80, temp_a1, 4);
+    copyStreamData(sp80, temp_a1, 4);
     temp_a1 = __ull_rshift(sp80[0], sp80[1]);
     temp_v1_2 = (u32) (u64) temp_a1;
     sp80[0] = temp_a1;
@@ -99,7 +99,7 @@ void *func_80227458(s32 arg0) {
     temp_a1_2 = temp_a3_2 + 4;
     arg0 = temp_a1_2;
     sp94 = (u16) sp80[1];
-    func_8022B460(sp80, temp_a1_2, 4);
+    copyStreamData(sp80, temp_a1_2, 4);
     temp_ret_3 = __ull_rshift(sp80[0], sp80[1]);
     temp_v1_3 = (u32) (u64) temp_ret_3;
     sp80[0] = temp_ret_3;
@@ -109,7 +109,7 @@ void *func_80227458(s32 arg0) {
     temp_a1_3 = temp_a3_3 + 4;
     arg0 = temp_a1_3;
     sp90 = (u16) sp80[1];
-    func_8022B460(sp80, temp_a1_3, 4);
+    copyStreamData(sp80, temp_a1_3, 4);
     temp_ret_4 = __ull_rshift(sp80[0], sp80[1]);
     temp_v1_4 = (u32) (u64) temp_ret_4;
     sp80[0] = temp_ret_4;
@@ -130,7 +130,7 @@ void *func_80227458(s32 arg0) {
     sp3C = temp_t9;
     temp_v0_2 = func_8022B948(temp_t9, 8, temp_t9, sp90);
     (*(s32 **)((s8 *)temp_v0 + 0x10)) = temp_v0_2;
-    func_80225424(temp_v0_2, &arg0, sp3C);
+    readStreamBytes(temp_v0_2, &arg0, sp3C);
     temp_lo = (s32) sp96 / (s32) sp90;
     var_t0 = temp_lo;
     temp_lo_2 = (s32) sp92 / (s32) sp8E;

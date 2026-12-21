@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-s32 func_8021BA90();                                /* extern */
-M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
+M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
+s32 uvDobjAllocId();                                /* extern */
+M2C_UNK mtxTranslateBy(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80287580(void *, s32, s32);            /* extern */
 M2C_UNK func_802AB22C(s32, void *);                 /* extern */
-M2C_UNK func_802D9870(void *);                      /* extern */
+M2C_UNK initBossParts(void *);                      /* extern */
 M2C_UNK func_802D9BF4(void *, s32, s32, s32);       /* extern */
-M2C_UNK func_80318D84(void *, s32, s32, s32);       /* extern */
+M2C_UNK setObjectPosition(void *, s32, s32, s32);       /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern M2C_UNK D_80324728;
 extern M2C_UNK D_80324758;
@@ -52,7 +52,7 @@ s32 func_802A05EC(void *arg0) {
     var_s2 = arg0;
     var_s3 = arg0;
     do {
-        func_802D9870(var_s1);
+        initBossParts(var_s1);
         func_802D9BF4(var_s1, M2C_FIELD(var_s0, s32 *, 0), M2C_FIELD(var_s0, s32 *, 4), M2C_FIELD(var_s0, s32 *, 8));
         func_802AB22C(M2C_FIELD(arg0, s32 *, 0x14), var_s1);
         var_s0 += 0xC;
@@ -73,26 +73,26 @@ s32 func_802A05EC(void *arg0) {
     M2C_FIELD(&sp8C, s32 *, 0x24) = (s32) M2C_FIELD(&D_803247F8, s32 *, 0x24);
     do {
         func_80287580(var_s1_2, *var_s2_2, *var_s3_2);
-        func_80318D84(var_s1_2, M2C_FIELD(var_s0_2, s32 *, 0), M2C_FIELD(var_s0_2, s32 *, 4), M2C_FIELD(var_s0_2, s32 *, 8));
+        setObjectPosition(var_s1_2, M2C_FIELD(var_s0_2, s32 *, 0), M2C_FIELD(var_s0_2, s32 *, 4), M2C_FIELD(var_s0_2, s32 *, 8));
         func_802AB22C(M2C_FIELD(arg0, s32 *, 0x14), var_s1_2);
         var_s0_2 += 0xC;
         var_s1_2 = (unsigned char *) var_s1_2 + 0x414;
         var_s2_2 += 4;
         var_s3_2 += 4;
     } while (var_s0_2 != &sp154);
-    temp_v0 = func_8021BA90();
+    temp_v0 = uvDobjAllocId();
     M2C_FIELD(arg0, s32 *, 0x5AB0) = temp_v0;
-    func_8021ACB0(temp_v0, 0x121);
-    func_8021B838(M2C_FIELD(arg0, s32 *, 0x5AB0), 3);
+    uvDobjSetModel(temp_v0, 0x121);
+    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x5AB0), 3);
     math_mtx4Identity(&sp4C);
-    func_8022A0D0(&sp4C, 0xC4008000, 0x443B8000, 0x43420000);
-    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x5AB0), 0, &sp4C);
-    temp_v0_2 = func_8021BA90();
+    mtxTranslateBy(&sp4C, 0xC4008000, 0x443B8000, 0x43420000);
+    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x5AB0), 0, &sp4C);
+    temp_v0_2 = uvDobjAllocId();
     M2C_FIELD(arg0, s32 *, 0x5AB4) = temp_v0_2;
-    func_8021ACB0(temp_v0_2, 0x120);
-    func_8021B838(M2C_FIELD(arg0, s32 *, 0x5AB4), 3);
+    uvDobjSetModel(temp_v0_2, 0x120);
+    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x5AB4), 3);
     math_mtx4Identity(&sp4C);
-    func_8022A0D0(&sp4C, 0x44DADCCD, 0x4449ECCD, 0x434D4CCD);
-    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x5AB4), 0, &sp4C);
+    mtxTranslateBy(&sp4C, 0x44DADCCD, 0x4449ECCD, 0x434D4CCD);
+    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x5AB4), 0, &sp4C);
     return 1;
 }

@@ -16,21 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8021E66C(s32); /* matched callee */
+void setTextFontIndex(s32); /* matched callee */
 void func_8021E6EC(f64, f64); /* matched callee */
 void func_8023413C(s32); /* matched callee */
 void func_802F61B0(void *, s32); /* matched callee */
 void update_rgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK func_8021EC9C();                            /* extern */
-M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 s32 func_8022FF90(M2C_UNK *);                       /* extern */
 M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32, s32); /* extern */
 M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_802EDD04();                            /* extern */
-M2C_UNK func_802EDFD0(void *);                      /* extern */
+M2C_UNK drawMissionResultPanel();                            /* extern */
+M2C_UNK drawBannerQuad(void *);                      /* extern */
 M2C_UNK func_802F3634(void *, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
-M2C_UNK func_802F3F2C(void *, M2C_UNK, s32, M2C_UNK, s32, s32, s32); /* extern */
+M2C_UNK drawTargetCounter(void *, M2C_UNK, s32, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK updateFighterSelectRows(void *, M2C_UNK);             /* extern */
 extern M2C_UNK D_803287DC;
 extern M2C_UNK D_803287E0;
@@ -125,9 +125,9 @@ void func_802F45CC(void *arg0) {
     s32 temp_lo;
     s32 __repair_branch_sp4C_0;
 
-    func_802EDD04();
-    func_802EDFD0(arg0);
-    func_8021E66C(1);
+    drawMissionResultPanel();
+    drawBannerQuad(arg0);
+    setTextFontIndex(1);
     func_8021E6EC(0.0, 1.0);
     if ((((Rec_func_802F45CC_arg0 *) arg0)->m68) == 0x2710) {
         (((Rec_func_802F45CC_arg0 *) arg0)->m104) = 0x4E20;
@@ -140,7 +140,7 @@ void func_802F45CC(void *arg0) {
         (((Rec_func_802F45CC_arg0 *) arg0)->m108) = 0;
     }
     if (((((Rec_func_802F45CC_arg0 *) arg0)->m1BC) != 6) && (sGameMode != 0xD)) {
-        func_802233EC(0x800000);
+        uvGfxStateSetFlags(0x800000);
         switch (((((Rec_func_802F45CC_arg0 *) arg0)->m1CA))) {                          /* switch 1 */
         case 0:                                     /* switch 1 */
             (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x3E8;
@@ -149,10 +149,10 @@ void func_802F45CC(void *arg0) {
             func_802F3634(arg0, 0x98, 0x90, (((Rec_func_802F45CC_arg0 *) arg0)->mB8), 0, 0x2710, 0x13880);
             func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0, 0x3E8, 0x2710);
             func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0, 0x2710, 0x4E20);
-            func_802F3F2C(arg0, 1, (((Rec_func_802F45CC_arg0 *) arg0)->m1C0), 0xC8, 0xB7, (((Rec_func_802F45CC_arg0 *) arg0)->m8), (((Rec_func_802F45CC_arg0 *) arg0)->m1C0) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
-            func_802F3F2C(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, 0, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
-            func_802F3F2C(arg0, 3, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0xC8, 0x87, 0, 0);
-            func_802F3F2C(arg0, 4, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0xC8, 0x6F, 0, 0);
+            drawTargetCounter(arg0, 1, (((Rec_func_802F45CC_arg0 *) arg0)->m1C0), 0xC8, 0xB7, (((Rec_func_802F45CC_arg0 *) arg0)->m8), (((Rec_func_802F45CC_arg0 *) arg0)->m1C0) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
+            drawTargetCounter(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, 0, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
+            drawTargetCounter(arg0, 3, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0xC8, 0x87, 0, 0);
+            drawTargetCounter(arg0, 4, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0xC8, 0x6F, 0, 0);
             break;
         case 1:                                     /* switch 1 */
             (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x2710;
@@ -161,10 +161,10 @@ void func_802F45CC(void *arg0) {
             func_802F3634(arg0, 0x98, 0x90, (((Rec_func_802F45CC_arg0 *) arg0)->mB8), (((Rec_func_802F45CC_arg0 *) arg0)->m8), 0x2710, 0x13880);
             func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0, 0x3E8, 0x2710);
             func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0, 0x2710, 0x4E20);
-            func_802F3F2C(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
-            func_802F3F2C(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, (((Rec_func_802F45CC_arg0 *) arg0)->m8), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
-            func_802F3F2C(arg0, 3, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0xC8, 0x87, 0, 0);
-            func_802F3F2C(arg0, 4, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0xC8, 0x6F, 0, 0);
+            drawTargetCounter(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
+            drawTargetCounter(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, (((Rec_func_802F45CC_arg0 *) arg0)->m8), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
+            drawTargetCounter(arg0, 3, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0xC8, 0x87, 0, 0);
+            drawTargetCounter(arg0, 4, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0xC8, 0x6F, 0, 0);
             break;
         case 2:                                     /* switch 1 */
             (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x3E8;
@@ -173,10 +173,10 @@ void func_802F45CC(void *arg0) {
             func_802F3634(arg0, 0x98, 0x90, (((Rec_func_802F45CC_arg0 *) arg0)->mB8), 0x1869F, 0x2710, 0x13880);
             func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m68), (((Rec_func_802F45CC_arg0 *) arg0)->m8), 0x3E8, 0x2710);
             func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0, 0x2710, 0x4E20);
-            func_802F3F2C(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
-            func_802F3F2C(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
-            func_802F3F2C(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), 0xC8, 0x87, (((Rec_func_802F45CC_arg0 *) arg0)->m8), ((((Rec_func_802F45CC_arg0 *) arg0)->m68)));
-            func_802F3F2C(arg0, 4, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0xC8, 0x6F, 0, 0);
+            drawTargetCounter(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
+            drawTargetCounter(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
+            drawTargetCounter(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), 0xC8, 0x87, (((Rec_func_802F45CC_arg0 *) arg0)->m8), ((((Rec_func_802F45CC_arg0 *) arg0)->m68)));
+            drawTargetCounter(arg0, 4, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0xC8, 0x6F, 0, 0);
             break;
         case 3:                                     /* switch 1 */
             (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x2710;
@@ -185,10 +185,10 @@ void func_802F45CC(void *arg0) {
             func_802F3634(arg0, 0x98, 0x90, (((Rec_func_802F45CC_arg0 *) arg0)->mB8), 0x1869F, 0x2710, 0x13880);
             func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0x1869F, 0x3E8, 0x2710);
             func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), (((Rec_func_802F45CC_arg0 *) arg0)->m8), 0x2710, 0x4E20);
-            func_802F3F2C(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
-            func_802F3F2C(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
-            func_802F3F2C(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), ((((Rec_func_802F45CC_arg0 *) arg0)->m68)) + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
-            func_802F3F2C(arg0, 4, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x6F, (((Rec_func_802F45CC_arg0 *) arg0)->m8), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)));
+            drawTargetCounter(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
+            drawTargetCounter(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
+            drawTargetCounter(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), ((((Rec_func_802F45CC_arg0 *) arg0)->m68)) + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
+            drawTargetCounter(arg0, 4, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x6F, (((Rec_func_802F45CC_arg0 *) arg0)->m8), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)));
             break;
         case 4:                                     /* switch 1 */
             (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x64;
@@ -197,10 +197,10 @@ void func_802F45CC(void *arg0) {
             func_802F3634(arg0, 0x98, 0x90, (((Rec_func_802F45CC_arg0 *) arg0)->mB8), 0x1869F, 0x2710, 0x13880);
             func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0x1869F, 0x3E8, 0x2710);
             func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0x1869F, 0x2710, 0x4E20);
-            func_802F3F2C(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
-            func_802F3F2C(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
-            func_802F3F2C(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), ((((Rec_func_802F45CC_arg0 *) arg0)->m68)) + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
-            func_802F3F2C(arg0, 4, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x6F, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
+            drawTargetCounter(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
+            drawTargetCounter(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
+            drawTargetCounter(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), ((((Rec_func_802F45CC_arg0 *) arg0)->m68)) + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
+            drawTargetCounter(arg0, 4, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x6F, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
             break;
         case 5:                                     /* switch 1 */
             (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x64;
@@ -209,10 +209,10 @@ void func_802F45CC(void *arg0) {
             func_802F3634(arg0, 0x98, 0x90, (((Rec_func_802F45CC_arg0 *) arg0)->mB8), 0x1869F, 0x2710, 0x13880);
             func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0x1869F, 0x3E8, 0x2710);
             func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0x1869F, 0x2710, 0x4E20);
-            func_802F3F2C(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
-            func_802F3F2C(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
-            func_802F3F2C(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), ((((Rec_func_802F45CC_arg0 *) arg0)->m68)) + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
-            func_802F3F2C(arg0, 4, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x6F, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
+            drawTargetCounter(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
+            drawTargetCounter(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
+            drawTargetCounter(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), ((((Rec_func_802F45CC_arg0 *) arg0)->m68)) + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
+            drawTargetCounter(arg0, 4, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x6F, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
             /* fallthrough */
         default:                                    /* switch 1 */
             (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x64;
@@ -221,13 +221,13 @@ void func_802F45CC(void *arg0) {
             func_802F3634(arg0, 0x98, 0x90, (((Rec_func_802F45CC_arg0 *) arg0)->mB8), 0x1869F, 0x2710, 0x13880);
             func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0x1869F, 0x3E8, 0x2710);
             func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0x1869F, 0x2710, 0x4E20);
-            func_802F3F2C(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
-            func_802F3F2C(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
-            func_802F3F2C(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), ((((Rec_func_802F45CC_arg0 *) arg0)->m68)) + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
-            func_802F3F2C(arg0, 4, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x6F, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
+            drawTargetCounter(arg0, 1, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), 0xC8, 0xB7, ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)), ((((Rec_func_802F45CC_arg0 *) arg0)->m1C0)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1E0));
+            drawTargetCounter(arg0, 2, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), 0xC8, 0x9F, ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)), ((((Rec_func_802F45CC_arg0 *) arg0)->mB8)) + (((Rec_func_802F45CC_arg0 *) arg0)->m1DC));
+            drawTargetCounter(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m68)), ((((Rec_func_802F45CC_arg0 *) arg0)->m68)) + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
+            drawTargetCounter(arg0, 4, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x6F, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
             break;
         }
-        func_8021E66C(7);
+        setTextFontIndex(7);
         temp_a2_24 = (((Rec_func_802F45CC_arg0 *) arg0)->mA0);
         { s32 __add_a = (((Rec_func_802F45CC_arg0 *) arg0)->m1D4); s32 __add_b = (((Rec_func_802F45CC_arg0 *) arg0)->m1D0); temp_a3 = __add_b + __add_a; }
         if ((temp_a2_24 >= temp_a3) || ((((Rec_func_802F45CC_arg0 *) arg0)->m1CA) == 5)) {
@@ -247,20 +247,20 @@ void func_802F45CC(void *arg0) {
         func_8021EC9C();
         updateFighterSelectRows(arg0, 4);
         func_802F61B0(arg0, 4);
-        func_8021E66C(1);
+        setTextFontIndex(1);
         update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
         drawTextAt(0x28, 0xB0, &D_803287E4);
         drawTextAt(0x28, 0x98, &D_803287F4);
         drawTextAt(0x28, 0x80, &D_80328800);
         drawTextAt(0x28, 0x68, &D_80328810);
-        func_8021E66C(0);
+        setTextFontIndex(0);
         func_8021E6EC(0.8999999761581421, 0.8999999761581421);
         update_rgba(0U, 0U, 0U, 0xFFU);
         drawTextAt(0x28, 0x26, &D_80328820);
         func_8021EC9C();
         return;
     }
-    func_802233EC(0x800000);
+    uvGfxStateSetFlags(0x800000);
     func_802344F4((((Rec_func_802F45CC_arg0 *) arg0)->m38), 9, 0x14, 0xB, 1, 2, 0x9C, 0xB4, 0);
     func_8023413C((((Rec_func_802F45CC_arg0 *) arg0)->m38));
     func_802344F4((((Rec_func_802F45CC_arg0 *) arg0)->m3C), 9, 0x14, 0xB, 1, 2, 0x9C, 0x9C, 0);
@@ -279,10 +279,10 @@ void func_802F45CC(void *arg0) {
         func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0, 0x2710, 0x4E20);
         func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m74), 0, 0x64, 0x3D090);
         temp_a2_26_0 = (((Rec_func_802F45CC_arg0 *) arg0)->m1C0); temp_a2_25 = 0x3E8 * temp_a2_26_0;
-        func_802F3F2C(arg0, 1, temp_a2_25, 0xC8, 0xB7, (((Rec_func_802F45CC_arg0 *) arg0)->m8), temp_a2_25 + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
-        func_802F3F2C(arg0, 2, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0xC8, 0x9F, 0, 0);
-        func_802F3F2C(arg0, 3, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0xC8, 0x87, 0, 0);
-        func_802F3F2C(arg0, 5, (((Rec_func_802F45CC_arg0 *) arg0)->m74), 0xC8, 0x6F, 0, 0);
+        drawTargetCounter(arg0, 1, temp_a2_25, 0xC8, 0xB7, (((Rec_func_802F45CC_arg0 *) arg0)->m8), temp_a2_25 + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
+        drawTargetCounter(arg0, 2, (((Rec_func_802F45CC_arg0 *) arg0)->m68), 0xC8, 0x9F, 0, 0);
+        drawTargetCounter(arg0, 3, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0xC8, 0x87, 0, 0);
+        drawTargetCounter(arg0, 5, (((Rec_func_802F45CC_arg0 *) arg0)->m74), 0xC8, 0x6F, 0, 0);
         break;
     case 1:                                         /* switch 2 */
         (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x3E8;
@@ -293,11 +293,11 @@ void func_802F45CC(void *arg0) {
         func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0, 0x2710, 0x4E20);
         func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m74), 0, 0x64, 0x3D090);
         temp_a2_28 = (((Rec_func_802F45CC_arg0 *) arg0)->m1C0); temp_a2_26_1 = 0x3E8 * temp_a2_28;
-        func_802F3F2C(arg0, 1, temp_a2_26_1, 0xC8, 0xB7, temp_a2_26_1, temp_a2_26_1 + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
+        drawTargetCounter(arg0, 1, temp_a2_26_1, 0xC8, 0xB7, temp_a2_26_1, temp_a2_26_1 + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
         temp_a2_27 = (((Rec_func_802F45CC_arg0 *) arg0)->m68);
-        func_802F3F2C(arg0, 2, temp_a2_27, 0xC8, 0x9F, (((Rec_func_802F45CC_arg0 *) arg0)->m8), temp_a2_27 + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
-        func_802F3F2C(arg0, 3, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0xC8, 0x87, 0, 0);
-        func_802F3F2C(arg0, 5, (((Rec_func_802F45CC_arg0 *) arg0)->m74), 0xC8, 0x6F, 0, 0);
+        drawTargetCounter(arg0, 2, temp_a2_27, 0xC8, 0x9F, (((Rec_func_802F45CC_arg0 *) arg0)->m8), temp_a2_27 + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
+        drawTargetCounter(arg0, 3, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0xC8, 0x87, 0, 0);
+        drawTargetCounter(arg0, 5, (((Rec_func_802F45CC_arg0 *) arg0)->m74), 0xC8, 0x6F, 0, 0);
         break;
     case 2:                                         /* switch 2 */
         (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x2710;
@@ -308,12 +308,12 @@ void func_802F45CC(void *arg0) {
         func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), (((Rec_func_802F45CC_arg0 *) arg0)->m8), 0x2710, 0x4E20);
         func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m74), 0, 0x64, 0x3D090);
         temp_a2_30 = (((Rec_func_802F45CC_arg0 *) arg0)->m1C0); temp_a2_28 = 0x3E8 * temp_a2_30;
-        func_802F3F2C(arg0, 1, temp_a2_28, 0xC8, 0xB7, temp_a2_28, temp_a2_28 + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
+        drawTargetCounter(arg0, 1, temp_a2_28, 0xC8, 0xB7, temp_a2_28, temp_a2_28 + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
         temp_a2_29 = (((Rec_func_802F45CC_arg0 *) arg0)->m68);
-        func_802F3F2C(arg0, 2, temp_a2_29, 0xC8, 0x9F, temp_a2_29, temp_a2_29 + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
+        drawTargetCounter(arg0, 2, temp_a2_29, 0xC8, 0x9F, temp_a2_29, temp_a2_29 + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
         temp_a2_30 = (((Rec_func_802F45CC_arg0 *) arg0)->m6C);
-        func_802F3F2C(arg0, 3, temp_a2_30, 0xC8, 0x87, (((Rec_func_802F45CC_arg0 *) arg0)->m8), temp_a2_30 + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
-        func_802F3F2C(arg0, 5, (((Rec_func_802F45CC_arg0 *) arg0)->m74), 0xC8, 0x6F, 0, 0);
+        drawTargetCounter(arg0, 3, temp_a2_30, 0xC8, 0x87, (((Rec_func_802F45CC_arg0 *) arg0)->m8), temp_a2_30 + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
+        drawTargetCounter(arg0, 5, (((Rec_func_802F45CC_arg0 *) arg0)->m74), 0xC8, 0x6F, 0, 0);
         break;
     case 3:                                         /* switch 2 */
         (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x64;
@@ -324,11 +324,11 @@ void func_802F45CC(void *arg0) {
         func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0x1869F, 0x2710, 0x4E20);
         func_802F3634(arg0, 0x98, 0x60, (((Rec_func_802F45CC_arg0 *) arg0)->m74), (((Rec_func_802F45CC_arg0 *) arg0)->m8), 0x64, 0x3D090);
         temp_a2_32 = (((Rec_func_802F45CC_arg0 *) arg0)->m1C0); temp_a2_31 = 0x3E8 * temp_a2_32;
-        func_802F3F2C(arg0, 1, temp_a2_31, 0xC8, 0xB7, temp_a2_31, temp_a2_31 + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
+        drawTargetCounter(arg0, 1, temp_a2_31, 0xC8, 0xB7, temp_a2_31, temp_a2_31 + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
         temp_a2_32 = (((Rec_func_802F45CC_arg0 *) arg0)->m68);
-        func_802F3F2C(arg0, 2, temp_a2_32, 0xC8, 0x9F, temp_a2_32, temp_a2_32 + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
-        func_802F3F2C(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
-        func_802F3F2C(arg0, 5, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), 0xC8, 0x6F, (((Rec_func_802F45CC_arg0 *) arg0)->m8), ((((Rec_func_802F45CC_arg0 *) arg0)->m74)));
+        drawTargetCounter(arg0, 2, temp_a2_32, 0xC8, 0x9F, temp_a2_32, temp_a2_32 + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
+        drawTargetCounter(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
+        drawTargetCounter(arg0, 5, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), 0xC8, 0x6F, (((Rec_func_802F45CC_arg0 *) arg0)->m8), ((((Rec_func_802F45CC_arg0 *) arg0)->m74)));
         break;
     case 4:                                         /* switch 2 */
         (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x64;
@@ -339,11 +339,11 @@ void func_802F45CC(void *arg0) {
         func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0x1869F, 0x2710, 0x4E20);
         func_802F3634(arg0, 0x98, 0x60, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), 0x64, 0x3D090);
         temp_a2_36 = (((Rec_func_802F45CC_arg0 *) arg0)->m1C0); 
-        func_802F3F2C(arg0, 1, (0x3E8 * temp_a2_36), 0xC8, 0xB7, (0x3E8 * temp_a2_36), (0x3E8 * temp_a2_36) + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
+        drawTargetCounter(arg0, 1, (0x3E8 * temp_a2_36), 0xC8, 0xB7, (0x3E8 * temp_a2_36), (0x3E8 * temp_a2_36) + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
         temp_a2_36 = (((Rec_func_802F45CC_arg0 *) arg0)->m68);
-        func_802F3F2C(arg0, 2, temp_a2_36, 0xC8, 0x9F, temp_a2_36, temp_a2_36 + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
-        func_802F3F2C(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
-        func_802F3F2C(arg0, 5, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), 0xC8, 0x6F, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), ((((Rec_func_802F45CC_arg0 *) arg0)->m74)));
+        drawTargetCounter(arg0, 2, temp_a2_36, 0xC8, 0x9F, temp_a2_36, temp_a2_36 + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
+        drawTargetCounter(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
+        drawTargetCounter(arg0, 5, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), 0xC8, 0x6F, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), ((((Rec_func_802F45CC_arg0 *) arg0)->m74)));
         /* fallthrough */
     default:                                        /* switch 2 */
         (((Rec_func_802F45CC_arg0 *) arg0)->m158) = 0x64;
@@ -354,14 +354,14 @@ void func_802F45CC(void *arg0) {
         func_802F3634(arg0, 0x98, 0x78, (((Rec_func_802F45CC_arg0 *) arg0)->m6C), 0x1869F, 0x2710, 0x4E20);
         func_802F3634(arg0, 0x98, 0x60, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), 0x64, 0x3D090);
         temp_a2_40 = (((Rec_func_802F45CC_arg0 *) arg0)->m1C0); temp_a2_39 = 0x3E8 * temp_a2_40;
-        func_802F3F2C(arg0, 1, temp_a2_39, 0xC8, 0xB7, temp_a2_39, temp_a2_39 + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
+        drawTargetCounter(arg0, 1, temp_a2_39, 0xC8, 0xB7, temp_a2_39, temp_a2_39 + (((Rec_func_802F45CC_arg0 *) arg0)->m1C4));
         temp_a2_40 = (((Rec_func_802F45CC_arg0 *) arg0)->m68);
-        func_802F3F2C(arg0, 2, temp_a2_40, 0xC8, 0x9F, temp_a2_40, temp_a2_40 + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
-        func_802F3F2C(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
-        func_802F3F2C(arg0, 5, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), 0xC8, 0x6F, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), ((((Rec_func_802F45CC_arg0 *) arg0)->m74)));
+        drawTargetCounter(arg0, 2, temp_a2_40, 0xC8, 0x9F, temp_a2_40, temp_a2_40 + (((Rec_func_802F45CC_arg0 *) arg0)->m104));
+        drawTargetCounter(arg0, 3, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), 0xC8, 0x87, ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)), ((((Rec_func_802F45CC_arg0 *) arg0)->m6C)) + (((Rec_func_802F45CC_arg0 *) arg0)->m108));
+        drawTargetCounter(arg0, 5, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), 0xC8, 0x6F, ((((Rec_func_802F45CC_arg0 *) arg0)->m74)), ((((Rec_func_802F45CC_arg0 *) arg0)->m74)));
         break;
     }
-    func_8021E66C(7);
+    setTextFontIndex(7);
     temp_a2_43 = (((Rec_func_802F45CC_arg0 *) arg0)->mA0);
     temp_a3_9 = (((Rec_func_802F45CC_arg0 *) arg0)->m1D4) + (((Rec_func_802F45CC_arg0 *) arg0)->m1D0);
     if ((temp_a2_43 >= temp_a3_9) || ((s32) (((Rec_func_802F45CC_arg0 *) arg0)->m1CA) >= 4)) {
@@ -383,13 +383,13 @@ s32 __repair_branch_sp4C_3;
     func_8021EC9C();
     updateFighterSelectRows(arg0, 3);
     func_802F61B0(arg0, 4);
-    func_8021E66C(1);
+    setTextFontIndex(1);
     update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     drawTextAt(0x28, 0xB0, &D_80328830);
     drawTextAt(0x28, 0x98, &D_8032883C);
     drawTextAt(0x28, 0x80, &D_8032884C);
     drawTextAt(0x28, 0x68, &D_8032885C);
-    func_8021E66C(0);
+    setTextFontIndex(0);
     func_8021E6EC(D_80344440, D_80344440);
     update_rgba(0U, 0U, 0U, 0xFFU);
     drawTextAt(0x28, 0x26, &D_80328868);

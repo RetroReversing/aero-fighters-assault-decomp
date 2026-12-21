@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 func_80223840(s32); /* matched callee */
 void func_802238F0(s32); /* matched callee */
-u32 func_8022393C(s32, u32 *, s32 *, s32); /* matched callee */
-void func_8022B460(u8 *, s32, u32); /* matched callee */
+u32 readStreamChunk(s32, u32 *, s32 *, s32); /* matched callee */
+void copyStreamData(u8 *, s32, u32); /* matched callee */
 s32 func_8022B948(s32, s32); /* matched callee */
 extern s32 gResStreamPtrTableI;
 
@@ -50,7 +50,7 @@ s32 func_8021E400(s32 arg0) {
     var_s2 = 0;
     temp_s0 = func_8022B948(0xB0, 4);
     temp_v0 = func_80223840(*(s32 *)(gResStreamPtrTableI + (arg0 * 4)));
-    var_v0 = func_8022393C(temp_v0, &sp64, &sp60, 1);
+    var_v0 = readStreamChunk(temp_v0, &sp64, &sp60, 1);
     var_fp = sp54;
     if (var_v0 != 0) {
         do {
@@ -60,12 +60,12 @@ s32 func_8021E400(s32 arg0) {
                         if (var_v0 == 0x53545247) {
                             temp_v0_2 = func_8022B948((s32) sp64, 4);
                             M2C_FIELD(temp_s0, s32 *, 0) = temp_v0_2;
-                            func_8022B460((u8 *) temp_v0_2, sp60, sp64);
+                            copyStreamData((u8 *) temp_v0_2, sp60, sp64);
                         }
                     } else {
                         temp_v0_3 = func_8022B948((s32) sp64, 8);
                         M2C_FIELD((temp_s0 + (var_s2 * 4)), s32 *, 0x10) = temp_v0_3;
-                        func_8022B460((u8 *) temp_v0_3, sp60, sp64);
+                        copyStreamData((u8 *) temp_v0_3, sp60, sp64);
                         var_s2 += 1;
                     }
                 } else {
@@ -76,9 +76,9 @@ s32 func_8021E400(s32 arg0) {
                 var_fp = (s32) (sp64 >> 4);
                 temp_v0_4 = func_8022B948((s32) sp64, 8);
                 M2C_FIELD(temp_s0, s32 *, 0xC) = temp_v0_4;
-                func_8022B460((u8 *) temp_v0_4, sp60, sp64);
+                copyStreamData((u8 *) temp_v0_4, sp60, sp64);
             }
-            var_v0 = func_8022393C(temp_v0, &sp64, &sp60, 1);
+            var_v0 = readStreamChunk(temp_v0, &sp64, &sp60, 1);
         } while (var_v0 != 0);
         sp54 = var_fp;
     }

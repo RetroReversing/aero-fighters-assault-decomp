@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
 M2C_UNK SystemHeap_RunBlockFunc8(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_8031F520(void *);                      /* extern */
+M2C_UNK initHudBase(void *);                      /* extern */
 extern f32 D_8034791C;
 extern M2C_UNK func_8028A440;
 
@@ -36,7 +36,7 @@ void *func_8031FF28(void *arg0_in) {
 
     var_s0 = arg0;
     if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x11C), var_s0 = temp_v0, (temp_v0 != NULL))) {
-        func_8031F520(var_s0);
+        initHudBase(var_s0);
         temp = var_s0 + 0xEC;
         temp_a0 = temp;
         sp20 = temp_a0;

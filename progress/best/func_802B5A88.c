@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
-void func_8021E66C(s32); /* matched callee */
+void setTextFontIndex(s32); /* matched callee */
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
 void uvVtxSavePos(void); /* matched callee */
-void func_802230E4(void); /* matched callee */
+void gfxPopMatrix(void); /* matched callee */
 void uvGfxStatePush(void); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 func_802AECE0(u8 *, s32); /* matched callee */
 f32 func_802E6E2C(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
@@ -30,7 +30,7 @@ void update_rgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_80222E98(f32 *, M2C_UNK);              /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
-M2C_UNK func_80223468(M2C_UNK);                     /* extern */
+M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
 M2C_UNK func_802B63A4(void *, f32 *, s16, s16 *, f32); /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 extern M2C_UNK D_80326810;
@@ -146,7 +146,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
         math_mtx4Identity(&spE0);
         spE0 = sp5C;
         sp110 = sp8C;
-        func_8022A0D0(&spE0, 160.0f, 120.0f, 0.0f);
+        mtxTranslateBy(&spE0, 160.0f, 120.0f, 0.0f);
         temp_a1_2 = M2C_FIELD(arg0, M2C_UNK **, 4);
         if (((M2C_FIELD(temp_a1_2, u16 *, 0x10)) != 0) && ((M2C_FIELD(temp_a1_2, u16 *, 0x10)) != 1)) {
             if ((M2C_FIELD(temp_a1_2, u16 *, 0x10)) != 2) {
@@ -156,18 +156,18 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
             mtxRotateAxis(&spE0, -(sp58 - (arg2 * 0.5f)), 0x7A);
         }
         func_80222E98(&spE0, 1);
-        func_80223468(0x6E);
+        gfxSetRenderMode(0x6E);
         uvVtxSavePos();
         geomVtxRecAppend(-0x12, -0x12, 0, 0, 0, 0xA, 0xFF, 0, 0xE1);
         geomVtxRecAppend(0x12, -0x12, 0, 0x420, 0, 0xA, 0xFF, 0, 0xE1);
         geomVtxRecAppend(0x12, 0x12, 0, 0x420, 0x420, 0xA, 0xFF, 0, 0xE1);
         geomVtxRecAppend(-0x12, 0x12, 0, 0, 0x420, 0xA, 0xFF, 0, 0xE1);
         uvVtxEndPoly();
-        func_802230E4();
+        gfxPopMatrix();
         math_mtx4Identity(&spE0);
         spE0 = sp5C;
         sp110 = sp8C;
-        func_8022A0D0(&spE0, 160.0f, 120.0f, 0.0f);
+        mtxTranslateBy(&spE0, 160.0f, 120.0f, 0.0f);
         temp_a1_3 = M2C_FIELD(arg0, M2C_UNK **, 4);
         if (((M2C_FIELD(temp_a1_3, u16 *, 0x10)) != 0) && ((M2C_FIELD(temp_a1_3, u16 *, 0x10)) != 1)) {
             if ((M2C_FIELD(temp_a1_3, u16 *, 0x10)) != 2) {
@@ -197,9 +197,9 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
         }
         func_80222E98(&spE0, 1);
         if (spA7 != 0) {
-            func_80223468(0x8B);
+            gfxSetRenderMode(0x8B);
         } else {
-            func_80223468(0x6F);
+            gfxSetRenderMode(0x6F);
         }
         uvVtxSavePos();
         temp_fv0 = (f32) ((f64) (f32) spD4 * D_803416B0);
@@ -215,20 +215,20 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
         geomVtxRecAppend(0x30, 0x30, 0, 0x640, temp_t7, 0, 0xFF, 0, 0x91);
         geomVtxRecAppend(-0x30, 0x30, 0, -0x640, sp34, 0, 0xFF, 0, 0x91);
         uvVtxEndPoly();
-        func_802230E4();
+        gfxPopMatrix();
         var_v0_2 = 0;
         if (sGameMode == 0xC) {
             var_v0_2 = 1;
         }
         if (var_v0_2 != 0) {
-            func_8021E66C(5);
+            setTextFontIndex(5);
         } else {
-            func_8021E66C(4);
+            setTextFontIndex(4);
         }
         math_mtx4Identity(&spE0);
         spE0 = sp5C;
         spF4 = sp70;
-        func_8022A0D0(&spE0, 160.0f, 120.0f, 0.0f);
+        mtxTranslateBy(&spE0, 160.0f, 120.0f, 0.0f);
         temp_a1_4 = M2C_FIELD(arg0, M2C_UNK **, 4);
         if (((M2C_FIELD(temp_a1_4, u16 *, 0x10)) != 0) && ((M2C_FIELD(temp_a1_4, u16 *, 0x10)) != 1)) {
             if ((M2C_FIELD(temp_a1_4, u16 *, 0x10)) != 2) {
@@ -264,7 +264,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
             var_v1 = sp9C + 1;
         } while (var_v1 != 3);
         update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-        func_802230E4();
+        gfxPopMatrix();
         uvGfxStatePop();
     }
 }

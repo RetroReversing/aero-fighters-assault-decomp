@@ -17,11 +17,11 @@ M2C_UNK uvVtxSavePos();                            /* extern */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK uvGfxStatePush();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
-M2C_UNK func_80223468(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK gfxSetRenderMode(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK copy_matrix(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
 M2C_UNK func_802344F4(f32, f32, s32, M2C_UNK, s32, M2C_UNK, s32); /* extern */
-s32 func_802AEDD4();         /* extern */
+s32 getObjectSlot();         /* extern */
 s32 func_80317D90(s32);                             /* extern */
 f32 func_80319220(s32, s32);                        /* extern */
 extern u8 sGameMode;
@@ -105,7 +105,7 @@ s32 __repair_phase_temp_v0;
         if (var_v1 == 0) {
             s32 temp_v0;
             spD4 = var_fv1;
-            func_80223468(0x43B40000, 0x6D);
+            gfxSetRenderMode(0x43B40000, 0x6D);
             uvVtxSavePos();
             temp_ft1 = (s32) 120.0f;
             sp44 = temp_ft1;
@@ -125,34 +125,34 @@ s32 __repair_phase_temp_v0;
             func_8023413C(M2C_FIELD(arg0, s32 *, 0x28));
             var_a0 = M2C_FIELD(arg0, M2C_UNK **, 0);
             if (M2C_FIELD(var_a0, s32 *, 0x6FBC) != 0) {
-                var_ft5 = func_80319220(func_802AEDD4((void *)0x43B40000, var_a0, 1), M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), s32 *, 0x6FBC));
+                var_ft5 = func_80319220(getObjectSlot((void *)0x43B40000, var_a0, 1), M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), s32 *, 0x6FBC));
                 var_a0 = M2C_FIELD(arg0, M2C_UNK **, 0);
             } else {
                 var_ft5 = 0.0f;
             }
             spB8 = var_ft5;
             if (M2C_FIELD(var_a0, s32 *, 0x6F00) != 0) {
-                var_ft5_2 = func_80319220(func_802AEDD4((void *)0x43B40000, var_a0, 1), M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), s32 *, 0x6F00));
+                var_ft5_2 = func_80319220(getObjectSlot((void *)0x43B40000, var_a0, 1), M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), s32 *, 0x6F00));
             } else {
                 var_ft5_2 = 0.0f;
             }
         } else {
             s32 sp4C;
             spD4 = var_fv1;
-            if (func_80317D90(func_802AEDD4((void *)0x43B40000, M2C_FIELD(arg0, M2C_UNK **, 0), 1)) != 0) {
+            if (func_80317D90(getObjectSlot((void *)0x43B40000, M2C_FIELD(arg0, M2C_UNK **, 0), 1)) != 0) {
                 spD4 = var_fv1;
-                sp4C = func_802AEDD4(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)1);
-                var_ft5_3 = func_80319220(sp4C, func_802AEDD4(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)2));
+                sp4C = getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)1);
+                var_ft5_3 = func_80319220(sp4C, getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)2));
             } else {
                 var_ft5_3 = 0.0f;
             }
             spB8 = var_ft5_3;
             spD4 = var_fv1;
-            if (func_80317D90(func_802AEDD4(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)2)) != 0) {
+            if (func_80317D90(getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)2)) != 0) {
                 s32 sp4C;
                 spD4 = var_fv1;
-                sp4C = func_802AEDD4((void *)0x43B40000, M2C_FIELD(arg0, M2C_UNK **, 0), 2);
-                var_ft5_2 = func_80319220(sp4C, func_802AEDD4(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)1));
+                sp4C = getObjectSlot((void *)0x43B40000, M2C_FIELD(arg0, M2C_UNK **, 0), 2);
+                var_ft5_2 = func_80319220(sp4C, getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)1));
             } else {
                 var_ft5_2 = 0.0f;
             }

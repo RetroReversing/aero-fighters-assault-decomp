@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 void copy_matrix(void *, void *); /* matched callee */
 f32 func_80222E50(void); /* matched callee */
-s32 func_80223FC4(s32, s32); /* matched callee */
+s32 isButtonJustPressed(s32, s32); /* matched callee */
 void func_802B17F4(s32); /* matched callee */
-void func_802B183C(s32); /* matched callee */
+void playMenuClickSound(s32); /* matched callee */
 void func_802D0140(s32, s32); /* matched callee */
 void func_802FA4D0(void *, u8); /* matched callee */
 s32 func_802FB134(void *, s32); /* matched callee */
@@ -28,11 +28,11 @@ void func_80302900(s32); /* matched callee */
 void func_80302908(void *, s32, f32, f32); /* matched callee */
 void func_803029FC(s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_8021ACB0(s32, s16);                    /* extern */
-M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);     /* extern */
+M2C_UNK uvDobjSetModel(s32, s16);                    /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK func_8021B6D4(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK func_802344F4(M2C_UNK, s32, M2C_UNK, s32, M2C_UNK); /* extern */
-s8 func_802CFEC8(M2C_UNK);                          /* extern */
+s8 updateSelectorChannel(M2C_UNK);                          /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 extern M2C_UNK D_80328E64;
 extern M2C_UNK D_80328E7C;
@@ -80,10 +80,10 @@ s32 func_802FB1C8(void *arg0) {
         if (M2C_FIELD(&D_80348B50, u16 *, 0x52) & 0x400) {
             M2C_FIELD(&D_80348B50, u8 *, 0x5C) = (u8) (M2C_FIELD(&D_80348B50, u8 *, 0x5C) | 0x20);
         }
-        if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0)) {
+        if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0)) {
             sp88[1] = 0;
             M2C_FIELD(arg0, s32 *, 0x50) = 1;
-            func_802B183C(M2C_FIELD(arg0, s32 *, 0));
+            playMenuClickSound(M2C_FIELD(arg0, s32 *, 0));
             temp_v0_2 = func_802FB134(arg0, 1);
             switch (temp_v0_2) {
             case 3:
@@ -128,11 +128,11 @@ s32 func_802FB1C8(void *arg0) {
                 break;
             }
             D_8032AA88 = M2C_FIELD(arg0, s8 *, 0xD);
-        } else if (func_80223FC4(0, 0x4000) != 0) {
+        } else if (isButtonJustPressed(0, 0x4000) != 0) {
             sp88[1] = 0;
             M2C_FIELD(arg0, s32 *, 0x50) = 0;
-            func_802B183C(M2C_FIELD(arg0, s32 *, 0));
-        } else if (func_80223FC4(0, 0x10) != 0) {
+            playMenuClickSound(M2C_FIELD(arg0, s32 *, 0));
+        } else if (isButtonJustPressed(0, 0x10) != 0) {
             func_802B17F4(M2C_FIELD(arg0, s32 *, 0));
             var_v0_5 = 0;
             if (M2C_FIELD(arg0, s8 *, 0xD) == 0) {
@@ -146,8 +146,8 @@ s32 func_802FB1C8(void *arg0) {
                 M2C_FIELD(arg0, s16 *, 0x54) = (s16) *(sp2C + (M2C_FIELD(arg0, s8 *, 0xD) * 0x18));
                 sp24[1] = var_v0_5;
                 func_8021B6D4(M2C_FIELD(var_s0, s32 *, 0x14), 0, sp40);
-                func_8021ACB0(M2C_FIELD(var_s0, s32 *, 0x14), M2C_FIELD(arg0, s16 *, 0x54));
-                func_8021B4B0(M2C_FIELD(var_s0, s32 *, 0x14), 0, sp40);
+                uvDobjSetModel(M2C_FIELD(var_s0, s32 *, 0x14), M2C_FIELD(arg0, s16 *, 0x54));
+                getEntityPartMatrix(M2C_FIELD(var_s0, s32 *, 0x14), 0, sp40);
                 do { var_v0_5 = sp24[1] + 4; } while (0);
                 sp2C += 4;
                 var_s0 += 4;
@@ -155,7 +155,7 @@ s32 func_802FB1C8(void *arg0) {
             M2C_FIELD(arg0, s16 *, 0x54) = (s16) *(&D_80328F24 + ((M2C_FIELD(arg0, s8 *, 0xC) * 4) + (M2C_FIELD(arg0, s8 *, 0xD) * 0x18)));
         } else {
             temp_s0 = (u8) M2C_FIELD(arg0, s8 *, 0xC);
-            M2C_FIELD(arg0, s8 *, 0xC) = func_802CFEC8(0);
+            M2C_FIELD(arg0, s8 *, 0xC) = updateSelectorChannel(0);
             temp_v1 = M2C_FIELD(arg0, s8 *, 0xC);
             switch (temp_v1) {
                 case 4:

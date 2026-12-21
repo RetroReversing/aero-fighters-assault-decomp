@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802A9238();
+void *findPoolObjectByKind();
 s32 func_802AB800();
 s32 func_802B0884();
 s32 func_802B0954();
@@ -126,7 +126,7 @@ loop_3:
                     }
                     else
                     {
-                        temp_v0_6 = func_802A9238(arg0, *(u32 *)var_s4 & 0xFFFFFF);
+                        temp_v0_6 = findPoolObjectByKind(arg0, *(u32 *)var_s4 & 0xFFFFFF);
                         if ((temp_v0_6 != NULL) && (((func_8031877C(temp_v0_6) == 2) && (arg5 != 2) && (arg5 != 4)) || ((func_8031877C(temp_v0_6) == 1) && (arg5 != 1) && (arg5 != 3)) || ((func_8031877C(temp_v0_6) == 5) && (arg5 != 5))))
                         {
                             if (arg3 != 0.0f)

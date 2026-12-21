@@ -3,9 +3,9 @@ s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
-s32 func_802233EC(s32);
+s32 uvGfxStateSetFlags(s32);
 s32 uvGfxStateClearFlags(s32);
-s32 func_80223468(s32);
+s32 gfxSetRenderMode(s32);
 void func_802BA8A4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f32 arg11)
 {
   s32 sp60;
@@ -30,7 +30,7 @@ void func_802BA8A4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
   if (((((unsigned) arg3) == 0x72) || (arg3 == 0x73)) || (arg3 == 0x70))
   {
     uvGfxStatePush();
-    func_80223468(arg3);
+    gfxSetRenderMode(arg3);
     sp64 = 1.0f / (*((f32 *) (((char *) (*arg0)) + 0x7188)));
     var_v0 = (arg3 == 0x73) ? 0x40 : 0x13;
     sp60 = var_v0;
@@ -57,7 +57,7 @@ void func_802BA8A4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 s32 __repair_branch_sp50_0;
 
       uvGfxStateClearFlags(0x400000);
-      func_80223468(arg4);
+      gfxSetRenderMode(arg4);
       uvVtxSavePos();
       sp54 = ((s32) (arg1 - 0x22));
       temp_a1_3 = arg2; temp_a1_3 += ((s32) (1 * sp64));
@@ -70,13 +70,13 @@ s32 __repair_branch_sp50_0;
       geomVtxRecAppend(((s32) (arg1 - 9)), temp_a1_4, 0, 0x340, 0xC0, 0xFF, 0xFF, 0xFF, arg10);
       geomVtxRecAppend(((s32) (arg1 - 0x22)), temp_a1_4, 0, 0, 0xC0, 0xFF, 0xFF, 0xFF, arg10);
       uvVtxEndPoly();
-      func_802233EC(0x400000);
+      uvGfxStateSetFlags(0x400000);
     }
     if (((unsigned) arg5) != 0xFFF)
     {
 s32 __repair_branch_sp50_1;
 
-      func_80223468(arg5);
+      gfxSetRenderMode(arg5);
       uvVtxSavePos();
       __repair_branch_sp50_1 = (((unsigned) arg2) - 6);
       sp54 = ((s32) (((u32) arg1) - 0x20));

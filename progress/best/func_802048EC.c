@@ -25,7 +25,7 @@ extern s32 *gAudioTaskMesgBuf;
 extern s32 gAudioSyncMesgQueue;
 extern s32 gAudioSyncMesgBuf;
 extern u16 gPoolConfig;
-extern s32 func_80204C90;
+extern s32 audioThreadLoop;
 extern s32 func_80205204;
 
 void func_802048EC(void *arg0_in, s32 arg1) {
@@ -95,6 +95,6 @@ void func_802048EC(void *arg0_in, s32 arg1) {
     osCreateMesgQueue(&gAudioCmdMesgQueue, &gAudioCmdMesgBuf, 8U);
     osCreateMesgQueue(&gAudioTaskMesgQueue, gAudioTaskMesgBuf, gPoolConfig);
     osCreateMesgQueue(&gAudioSyncMesgQueue, &gAudioSyncMesgBuf, 1U);
-    osCreateThread(&gAudioThread, 3, &func_80204C90, 0, &gAudioListHead, arg1);
+    osCreateThread(&gAudioThread, 3, &audioThreadLoop, 0, &gAudioListHead, arg1);
     osStartThread(&gAudioThread);
 }

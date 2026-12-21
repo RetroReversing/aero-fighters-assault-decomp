@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80212C84(s32, u16, u16, u16, void *);      /* extern */
+s32 uvSurfGetNorm(s32, u16, u16, u16, void *);      /* extern */
 s32 func_802160EC(void *, f32, f32, f32, f32 *, f32 *, f32 *, s32 *, s32 *, s32); /* extern */
 s32 func_80218C74(f32, f32, s32, void *, void *); /* extern */
 s32 debugPrintf(); /* extern */
@@ -56,7 +56,7 @@ void func_802129F4(s32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 *arg4, u8 *arg5) 
   sp64 *= (*(f32 *)((s8 *)temp_s1 + 0x2C));
   sp60 *= (*(f32 *)((s8 *)temp_s1 + 0x2C));
   sp5C = sp5C * ((*(f32 *)((s8 *)temp_s1 + 0x2C)));
-  if (func_80212C84(sp68, (*(u16 *)((s8 *)temp_s3 + 0)), (*(u16 *)((s8 *)temp_s3 + 2)), (*(u16 *)((s8 *)temp_s3 + 4)), arg5) == 0)
+  if (uvSurfGetNorm(sp68, (*(u16 *)((s8 *)temp_s3 + 0)), (*(u16 *)((s8 *)temp_s3 + 2)), (*(u16 *)((s8 *)temp_s3 + 4)), arg5) == 0)
   {
     debugPrintf(&sUvTerraGetPlaneBadSidMsg, arg0, arg1, (f64) arg2, (f64) arg3);
     (*(f32 *)((s8 *)arg5 + 0)) = 0.0f;

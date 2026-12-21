@@ -2,7 +2,7 @@ s32 func_80223840(s32 arg0);
 void func_802238F0(s32);
 s32 func_80234880(s32, s32);
 s32 func_80223B30(s32, s32 *, s32 *, s32, s32, s32);
-u64 func_8022B5E0(s32, s32);
+u64 readStreamValue(s32, s32);
 void debugPrintf(s32 a0, ...);
 extern s32 D_8032B518;
 
@@ -23,7 +23,7 @@ void func_80313D8C(u8 *arg0_in, s16 arg1) {
 
     sp88 = func_80223840(func_80234880(arg1, 2));
     if (func_80223B30(sp88, &sp7C, &sp74, 0x47415445, 0, 0) == 0x47415445) {
-        count = (s16) ((s16) func_8022B5E0(sp74, 2));
+        count = (s16) ((s16) readStreamValue(sp74, 2));
         sp74 += 2;
         count_before = count - 1 > 0;
         count--;
@@ -31,20 +31,20 @@ void func_80313D8C(u8 *arg0_in, s16 arg1) {
             var_s4 = arg0_in;
             end = arg0_in + (count) * 4;
             loop_0: {
-                t = (s16) func_8022B5E0(sp74, 2);
+                t = (s16) readStreamValue(sp74, 2);
                 sp74 += 2;
                 *(s8 *)(*(u8 **)(var_s4 + 0x550) + 0x18) = (s8) t;
                 if (t == 0) {
                     var_s1 = *(f32 **)(var_s4 + 0x550);
                     for (i = 0; i < 6; i++) {
-                        bits = (u32) func_8022B5E0(sp74, 4);
+                        bits = (u32) readStreamValue(sp74, 4);
                         var_s1[i] = *(f32 *)&bits;
                         sp74 += 4;
                     }
                 } else if (t == 1) {
                     var_s1 = *(f32 **)(var_s4 + 0x550);
                     for (i = 0; i < 6; i++) {
-                        bits = (u32) func_8022B5E0(sp74, 4);
+                        bits = (u32) readStreamValue(sp74, 4);
                         var_s1[i] = *(f32 *)&bits;
                         sp74 += 4;
                     }

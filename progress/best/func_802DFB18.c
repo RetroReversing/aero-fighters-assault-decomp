@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 f32 func_802D2574(void *); /* matched callee */
 f32 func_802AEE88();           /* extern */
-s32 func_802B1884(); /* extern */
+s32 checkSightLineHit(); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 extern u8 sGameMode;
 extern void *D_8032B734;
@@ -91,11 +91,11 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
         temp_fv0_2 = temp2;
         sp30 = temp_fv0_2;
         mtxRotateAxis(&spD8, temp_fv0_2, 0x78);
-        func_8022A0D0(&spD8, 0.0f, M2C_FIELD(arg0, f32 *, 0xA8) * 2.0f, 0.0f);
+        mtxTranslateBy(&spD8, 0.0f, M2C_FIELD(arg0, f32 *, 0xA8) * 2.0f, 0.0f);
         copy_matrix(sp98, &spD8);
         mtxRotateAxis(sp98, sp2C, 0x7A);
         mtxRotateAxis(sp98, sp30, 0x78);
-        func_8022A0D0(sp98, 0.0f, M2C_FIELD(arg0, f32 *, 0xA8) * 2.0f, 0.0f);
+        mtxTranslateBy(sp98, 0.0f, M2C_FIELD(arg0, f32 *, 0xA8) * 2.0f, 0.0f);
         M2C_FIELD(arg0, s8 *, 0x5F8) = 0;
         M2C_FIELD(arg0, s8 *, 0x5F9) = 0;
         if ((sp78 == 5) && (sp7C != 7)) {
@@ -106,7 +106,7 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
         if ((sp110 <= var_fv1) && (sp78 != 4) && (sp7C != 7)) {
             var_v1 = 5;
         } else {
-            var_v1 = func_802B1884(D_8032B734, &sp118, &spD8);
+            var_v1 = checkSightLineHit(D_8032B734, &sp118, &spD8);
         }
         if (var_v1 == 0) {
             sp8C = var_v1;
@@ -116,7 +116,7 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
             } else {
                 sp8C = var_v1;var_v1=0;
                 var_v1 = sp8C;
-                sp88 = func_802B1884(D_8032B734, &spD8, sp98);
+                sp88 = checkSightLineHit(D_8032B734, &spD8, sp98);
             }
         }
         if (((var_v1 != 0) && (var_v1 != 2) && (sp78 != 4)) || (var_v1 == 4)) {
@@ -131,7 +131,7 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
         mtxRotateAxis(&spD8, -sp160, 0x79);
         mtxRotateAxis(&spD8, sp15C * 3.0f, 0x7A);
         mtxRotateAxis(&spD8, sp158 * 3.0f, 0x78);
-        func_8022A0D0(&spD8, 0.0f, M2C_FIELD(arg0, f32 *, 0xA8) * 3.0f, 0.0f);
+        mtxTranslateBy(&spD8, 0.0f, M2C_FIELD(arg0, f32 *, 0xA8) * 3.0f, 0.0f);
         copy_matrix(&sp34, &spD8);
         sp6C -= 50.0f;
         M2C_FIELD(arg0, s8 *, 0x5F8) = 0;
@@ -144,7 +144,7 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
             var_v1_2 = 5;
         } else {
             sp150 -= 50.0f;
-            var_v1_2 = func_802B1884(D_8032B734, &sp118, &spD8, 4);
+            var_v1_2 = checkSightLineHit(D_8032B734, &sp118, &spD8, 4);
         }
         if (var_v1_2 == 0) {
             sp8C = var_v1_2;
@@ -152,7 +152,7 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
 
             } else {
                 sp8C = var_v1_2;
-                var_v1 = func_802B1884(D_8032B734, &sp118, &sp34);
+                var_v1 = checkSightLineHit(D_8032B734, &sp118, &sp34);
                 var_v1_2 = sp8C;
             }
             sp88 = var_v1;

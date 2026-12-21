@@ -2,8 +2,8 @@ s32 func_8021F6F8();
 s32 func_80221F44();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
-s32 func_802233EC();
-s32 func_80223468();
+s32 uvGfxStateSetFlags();
+s32 gfxSetRenderMode();
 extern u8 sGameMode;
 void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7, s32 arg8, s32 arg9, f32 arg10, f32 arg11, s32 arg12, s32 arg13, u8 arg14)
 {
@@ -29,8 +29,8 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
   sp3C = temp_fv0;
   sp34 = temp_fv0;
   uvGfxStatePush();
-  func_802233EC(0x04C00000);
-  func_80223468(0x94);
+  uvGfxStateSetFlags(0x04C00000);
+  gfxSetRenderMode(0x94);
   if (arg14 == 3)
   {
     if (sGameMode == 0xC)

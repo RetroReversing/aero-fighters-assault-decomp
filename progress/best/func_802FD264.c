@@ -21,7 +21,7 @@ f32 func_80317D28(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 f32 func_802AEE88(void *, f32, f32);                /* extern */
 M2C_UNK mtxRotateAxis(f32 *, s32, M2C_UNK);         /* extern */
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern f32 D_80344968;
 
 typedef struct { s16 off; s16 pad; void (*fn)(); } M2C_VTableEntry;
@@ -44,7 +44,7 @@ void func_802FD264(u8 *arg0_in, void *arg1_in) {
   arg1 = arg1_in;
   arg0 = arg0_in;
 
-    __base_D_8032AA74 = &D_8032AA74;
+    __base_D_8032AA74 = &gSlotBase;
     temp = (void *) (*__base_D_8032AA74);
     M2C_FIELD(arg0, M2C_UNK **, 0) = temp;
     if (M2C_FIELD(arg0, u8 *, 0xA9) != 0) {

@@ -1,5 +1,5 @@
-extern s32 func_8021B4B0(s32, s32, void *);
-extern s32 func_8021BAE0(s32);
+extern s32 getEntityPartMatrix(s32, s32, void *);
+extern s32 uvDobjFreeId(s32);
 extern void mtxRotateAxis(void *, s32, s32);
 
 s32 func_8028A7EC(void *arg0, s32 arg1, f32 arg2) {
@@ -13,13 +13,13 @@ s32 func_8028A7EC(void *arg0, s32 arg1, f32 arg2) {
         mtxRotateAxis(temp_s1, *(s32 *)((s8 *)arg0 + 0x240), 0x7A);
         mtxRotateAxis(temp_s1, *(s32 *)((s8 *)arg0 + 0x238), 0x78);
         mtxRotateAxis(temp_s1, *(s32 *)((s8 *)arg0 + 0x23C), 0x79);
-        func_8021B4B0(*(s32 *)((s8 *)arg0 + 0x1E4), 0, temp_s1);
+        getEntityPartMatrix(*(s32 *)((s8 *)arg0 + 0x1E4), 0, temp_s1);
     }
     var_v1 = 1;
     if (*(s16 *)((s8 *)arg0 + 0x6C) < 0) {
         temp_a0 = *(s32 *)((s8 *)arg0 + 0x1E4);
         if (temp_a0 != 0xFFFF) {
-            func_8021BAE0(temp_a0);
+            uvDobjFreeId(temp_a0);
             *(s32 *)((s8 *)arg0 + 0x1E4) = 0xFFFF;
         }
         var_v1 = 0;

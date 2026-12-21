@@ -1,10 +1,10 @@
-s32 func_8021ACB0(s32, s32);
-s32 func_8021B4B0(s32, s32, s32 *);
+s32 uvDobjSetModel(s32, s32);
+s32 getEntityPartMatrix(s32, s32, s32 *);
 s32 func_8021B6D4(s32, s32, s32 *);
-s32 func_8021BAE0(s32);
-s32 func_80223FC4(s32, s32);
-s32 func_8022A0D0(s32 *, f32, s32, f32);
-s32 func_802B183C(s32);
+s32 uvDobjFreeId(s32);
+s32 isButtonJustPressed(s32, s32);
+s32 mtxTranslateBy(s32 *, f32, s32, f32);
+s32 playMenuClickSound(s32);
 s32 func_802CA0CC(void *);
 s32 func_802CB998(void *, s32);
 s32 func_802CBF18(void *);
@@ -23,7 +23,7 @@ u8 func_802CBF94(u8 *arg0) {
     s32 sp68;
 
     spAF = 1;
-    if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0)) {
+    if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0)) {
         spAF = *(arg0 + 0x1B);
         switch (spAF) {
         case 0:
@@ -44,9 +44,9 @@ u8 func_802CBF94(u8 *arg0) {
         D_8032AA80 = 0xD;
         D_8032AA84 = *(arg0 + 0x84);
         spAF = 0;
-    } else if (func_80223FC4(0, 0x4000) != 0) {
-        func_8021BAE0(*(s32 *)(arg0 + 0x78));
-        func_802B183C(*(s32 *)(arg0 + 8));
+    } else if (isButtonJustPressed(0, 0x4000) != 0) {
+        uvDobjFreeId(*(s32 *)(arg0 + 0x78));
+        playMenuClickSound(*(s32 *)(arg0 + 8));
         func_802CA0CC(arg0);
     } else {
         spAE = *(arg0 + 0x1B);
@@ -56,20 +56,20 @@ u8 func_802CBF94(u8 *arg0) {
             sp68 = *(s32 *)((s8 *)&D_80327680 + (*(arg0 + 0x1B) * 4));
             *(f32 *)(arg0 + 0x80) = (f32) *(s32 *)((s8 *)&D_80327690 + (*(arg0 + 0x1B) * 4));
             func_8021B6D4(*(s32 *)(arg0 + 0x78), 0, sp28);
-            func_8021ACB0(*(s32 *)(arg0 + 0x78), 0xFFFF);
-            func_8021ACB0(*(s32 *)(arg0 + 0x78), sp68);
-            func_8021B4B0(*(s32 *)(arg0 + 0x78), 0, sp28);
+            uvDobjSetModel(*(s32 *)(arg0 + 0x78), 0xFFFF);
+            uvDobjSetModel(*(s32 *)(arg0 + 0x78), sp68);
+            getEntityPartMatrix(*(s32 *)(arg0 + 0x78), 0, sp28);
             func_802CBF18(arg0);
         }
         math_mtx4Identity(sp6C);
-        func_8022A0D0(sp6C, 0.0f, 0x43C80000, *(f32 *)(arg0 + 0x80));
+        mtxTranslateBy(sp6C, 0.0f, 0x43C80000, *(f32 *)(arg0 + 0x80));
         mtxRotateAxis(sp6C, *(f32 *)arg0 / (f32)(s32)2, 0x7A);
-        func_8021B4B0(*(s32 *)(arg0 + 0x78), 0, sp6C);
+        getEntityPartMatrix(*(s32 *)(arg0 + 0x78), 0, sp6C);
     }
     if (spAF == 0) {
-        func_8021BAE0(*(s32 *)(arg0 + 0x78));
+        uvDobjFreeId(*(s32 *)(arg0 + 0x78));
         *(s32 *)(arg0 + 0x78) = 0xFFFF;
-        func_802B183C(*(s32 *)(arg0 + 8));
+        playMenuClickSound(*(s32 *)(arg0 + 8));
         spAF = func_802CD1F4(arg0, 8);
     }
     return spAF;

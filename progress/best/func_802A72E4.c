@@ -4,21 +4,21 @@ extern f32 D_80325E78[];
 extern f32 D_80325E94[];
 extern u8 D_80348B9F[];
 extern f64 D_80340D48[];
-extern void *D_8032AA74[];
+extern void *gSlotBase[];
 extern u8 D_80325EB0[], D_80325EF0[], D_80325F10[], D_80325F28[];
 extern u8 D_80348B98[], D_80348B99[];
 void func_80205AA0(s32, s32);
-s32 func_80223FC4(s32, s32);
+s32 isButtonJustPressed(s32, s32);
 void func_80223E48(void);
 void func_8022C314(void);
 void func_8022BD80(void);
 void func_80224CA8(s32);
 void func_802333A0(s32);
-void func_802B183C(void *);
+void playMenuClickSound(void *);
 void func_802B0AC4(void *);
 void func_802CFE58(s32, u8, s32, s32, s32);
 void func_802CFEC0(s32);
-u8 func_802CFEC8(u8);
+u8 updateSelectorChannel(u8);
 s32 func_802FA208(void *);
 void func_803023CC(u8 *, void *);
 void func_80302418(void *, s32, void *);
@@ -28,7 +28,7 @@ void func_8030363C(void *, f32);
 void func_8030BFA0(s32);
 void func_8030CDE0(s32);
 s32 func_802AED98(void *);
-void func_802AEDD4(void *, s32);
+void getObjectSlot(void *, s32);
 void func_802AF76C(void *);
 void func_802CD3F8(void *, void *, void *, void *);
 void func_802BCE4C(void *, s32);
@@ -46,12 +46,12 @@ void func_802A72E4(u8 *arg0) {
 
     if ((*(u8 *)(arg0 + 0x3343) == 0) && (*(u8 *)(arg0 + 0x35E0) == 0)) {
         if ((func_802FA208(arg0 + 0x10) == 0) && (*(s32 *)(arg0 + 0x4E18) != 0xD)) {
-            if ((func_80223FC4(0, 0x1000) != 0) || ((func_80223FC4(0, 0x8000) != 0) && (*(u8 *)(arg0 + 0x4E38) != 0))) {
+            if ((isButtonJustPressed(0, 0x1000) != 0) || ((isButtonJustPressed(0, 0x8000) != 0) && (*(u8 *)(arg0 + 0x4E38) != 0))) {
                 *(u8 *)(arg0 + 0x8DE) = 0;
                 *(u8 *)(arg0 + 0x4E38) = (*(u8 *)(arg0 + 0x4E38) != 0) == 0;
             } else {
                 var_v0 = (sGameMode[0] == 0xC) ? 1 : 0;
-                if ((var_v0 != 0) && ((func_80223FC4(1, 0x1000) != 0) || ((func_80223FC4(1, 0x8000) != 0) && (*(u8 *)(arg0 + 0x4E38) != 0)))) {
+                if ((var_v0 != 0) && ((isButtonJustPressed(1, 0x1000) != 0) || ((isButtonJustPressed(1, 0x8000) != 0) && (*(u8 *)(arg0 + 0x4E38) != 0)))) {
                     *(u8 *)(arg0 + 0x8DE) = 1;
                     *(u8 *)(arg0 + 0x4E38) = (*(u8 *)(arg0 + 0x4E38) != 0) == 0;
                 }
@@ -66,7 +66,7 @@ void func_802A72E4(u8 *arg0) {
             func_803023CC(arg0, arg0 + 0x8F4);
             func_802CFE58(2, *(u8 *)(arg0 + 0x8DE), 1, 0, 1);
             func_802333A0(0);
-            func_802B183C(arg0);
+            playMenuClickSound(arg0);
             func_8022C314();
         }
         if ((*(u8 *)(arg0 + 0x4E38) == 0) && (D_80325E74[0] != 0)) {
@@ -95,13 +95,13 @@ void func_802A72E4(u8 *arg0) {
                 func_8022C314();
                 *(void **)(arg0 + 0x65FC) = NULL;
                 func_802B0AC4(arg0);
-                if (*(u8 *)((s8 *)D_8032AA74[0] + 0x8F0) != 0) {
+                if (*(u8 *)((s8 *)gSlotBase[0] + 0x8F0) != 0) {
                     debugPrintf(D_80325EB0, D_80325EF0);
                 }
                 debugPrintf(D_80325F10, D_80325F28);
                 func_8022BD80();
                 func_80224CA8(0x14);
-                func_802AEDD4(D_8032AA74[0], 1);
+                getObjectSlot(gSlotBase[0], 1);
                 if ((sGameMode[0] != 0xC) && (sGameMode[0] != 0xE) && (sGameMode[0] != 0xD)) {
                     D_80348B99[0] = D_80348B98[0];
                     func_8030CDE0(func_802AED98(arg0));
@@ -114,12 +114,12 @@ void func_802A72E4(u8 *arg0) {
                 func_80223E48();
             }
             func_802CFEC0(0);
-            func_802B183C(arg0);
+            playMenuClickSound(arg0);
             func_802333A0(1);
         }
         if (*(u8 *)(arg0 + 0x4E38) != 0) {
             func_80223E48();
-            *(u8 *)(arg0 + 0x8DD) = func_802CFEC8(*(u8 *)(arg0 + 0x8DE));
+            *(u8 *)(arg0 + 0x8DD) = updateSelectorChannel(*(u8 *)(arg0 + 0x8DE));
         }
     }
 }

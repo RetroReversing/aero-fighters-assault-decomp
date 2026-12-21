@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 f64 func_80207130(s32);           /* extern */
-s32 func_8021B4B0(s32, s32, void *);        /* extern */
+s32 getEntityPartMatrix(s32, s32, void *);        /* extern */
 s32 debugPrintf(f32, f32, s32 *, s8);     /* extern */
 s32 func_80234990(u32, s32);                         /* extern */
 f32 func_8023499C();                                /* extern */
 s32 func_802DA0DC(void *);                      /* extern */
 s32 func_802DA378(void *);                      /* extern */
-f32 func_802DA3D0(void *, s32, s32);    /* extern */
+f32 probeGroundHeight(void *, s32, s32);    /* extern */
 s32 func_802DA46C(void *);    /* extern */
 s32 func_802DA584(void *, s32 *, s32 *); /* extern */
 extern s32 D_80327B4C;
@@ -71,8 +71,8 @@ do {
                 } while (arg1 < 0xFF);
             (*(s32 *)((s8 *)temp_s2 + 0x70)) = sp88;
             (*(s32 *)((s8 *)temp_s2 + 0x74)) = sp84;
-            (*(f32 *)((s8 *)temp_s1 + 0x64)) = func_802DA3D0(temp_s1, sp88, sp84);
-            func_8021B4B0((*(s32 *)((s8 *)temp_s1 + 0x28)), 0, temp_s1 + 0x2C);
+            (*(f32 *)((s8 *)temp_s1 + 0x64)) = probeGroundHeight(temp_s1, sp88, sp84);
+            getEntityPartMatrix((*(s32 *)((s8 *)temp_s1 + 0x28)), 0, temp_s1 + 0x2C);
             var_s0 = (var_s7 + 1) & 0xFF;
             var_s7 = var_s0;
         } while (arg1 < sp64);

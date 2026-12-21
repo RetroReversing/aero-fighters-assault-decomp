@@ -16,9 +16,9 @@ typedef struct {
     s32 f9524;
 } Ctx;
 
-void func_8021ACB0(s32, s32);
-void func_8021B4B0(s32, s32);
-void func_8021B838(s32, s32);
+void uvDobjSetModel(s32, s32);
+void getEntityPartMatrix(s32, s32);
+void uvDobjSetFlags(s32, s32);
 void mtxRotateAxis(void *, s32, s32);
 s32 func_80304978(void);
 void func_803049E4(s32, Ent *);
@@ -40,8 +40,8 @@ void func_802C9108(Ctx *arg0) {
     self->f951A = 1;
     self->f951C = 0.0f;
     self->f9520 = D_80341FCC;
-    func_8021ACB0(self->f94CC, self->f94D0);
-    func_8021B838(self->f94CC, 2);
+    uvDobjSetModel(self->f94CC, self->f94D0);
+    uvDobjSetFlags(self->f94CC, 2);
     math_mtx4Identity(self->m);
     mtxRotateAxis(self->m, 0xBF32B8C7, 0x7A);
     mtxRotateAxis(self->m, 0xC1197C58, 0x78);
@@ -55,5 +55,5 @@ void func_802C9108(Ctx *arg0) {
         func_803049E4(self->f9524, var_s0);
         var_s0++;
     } while (var_s0 != end);
-    func_8021B4B0(self->f94CC, 0);
+    getEntityPartMatrix(self->f94CC, 0);
 }

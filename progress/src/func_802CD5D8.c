@@ -3,10 +3,10 @@ s32 func_8022149C(s32 *);
 s32 func_80221B2C(s32 *);
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
-s32 func_802233EC(s32);
+s32 uvGfxStateSetFlags(s32);
 s32 math_mtx4Ortho(s32 *, f32, f32, f32, f32);
 s32 func_802CA400(void *);
-s32 func_802CA4E8(void *);
+s32 drawControllerConfigMenu(void *);
 s32 func_802CA7AC(void *);
 s32 func_802CA8E4(void *);
 s32 func_802CAA44(void *);
@@ -28,7 +28,7 @@ void func_802CD5D8(void *arg0) {
     func_80221B2C(&sp68);
     math_mtx4Identity(&sp28);
     func_8022149C(&sp28);
-    func_802233EC(0xC20000);
+    uvGfxStateSetFlags(0xC20000);
     switch (((*(u8 *)((s8 *)arg0 + 0x18)))) {
     case 1:
         func_802CAC54(arg0);
@@ -37,7 +37,7 @@ void func_802CD5D8(void *arg0) {
         func_802CADF8(arg0);
         break;
     case 3:
-        func_802CA4E8(arg0);
+        drawControllerConfigMenu(arg0);
         break;
     case 11:
         func_802CA7AC(arg0);

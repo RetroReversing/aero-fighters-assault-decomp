@@ -1,5 +1,5 @@
-s32 func_8021ACB0(s32, s32);
-s32 func_8021B4B0(s32, s32, s32 *);
+s32 uvDobjSetModel(s32, s32);
+s32 getEntityPartMatrix(s32, s32, s32 *);
 s32 func_8028AD9C(s32, s32);
 s32 func_802AAA80(s32, s32 *);
 f32 scaleByLevelGap(u8 *, s32, f32, f32);
@@ -19,12 +19,12 @@ s32 func_80292F0C(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
   }
   if ((*((f32 *) (arg0 + 0x4C))) <= 0.0f)
   {
-    func_8021ACB0(*((s32 *) (arg0 + 4)), 0x109);
+    uvDobjSetModel(*((s32 *) (arg0 + 4)), 0x109);
     do
     {
       temp_v0 = *((s32 **) (arg0 + 0x1A0));
       ((void (*)(void *, s32 *)) (*((s32 *) (((s8 *) temp_v0) + 0x64))))(arg0 + (*((s16 *) (((s8 *) temp_v0) + 0x60))), sp2C);
-      func_8021B4B0(*((s32 *) (arg0 + 4)), 0, sp2C);
+      getEntityPartMatrix(*((s32 *) (arg0 + 4)), 0, sp2C);
     }
     while (0);
     *((f32 *) (arg0 + 0x4C)) = D_8033F3A8;

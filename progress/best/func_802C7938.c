@@ -1,17 +1,17 @@
 typedef struct { s32 w[7]; } __repair_block7;
 typedef struct { u8 pad_0[0x1C]; f32 f1C; u8 pad_20[0xF6C]; u8 fF8C; u8 pad_F8D[0x193]; s32 f1120; s32 f1124; u8 pad_1128[0x83A4]; s32 f94CC; u8 pad_94D0[0x48]; u8 f9518; u8 f9519; u8 pad_951A[0x2]; f32 f951C; f32 f9520; s32 f9524; u8 pad_9528[0x8D]; u8 f95B5; s16 f95B6; } PtrRec_arg0;
-extern s32 D_80326B40; extern s32 D_80326B5C; extern s32 D_80326B78; extern void *D_8032AA74;
+extern s32 D_80326B40; extern s32 D_80326B5C; extern s32 D_80326B78; extern void *gSlotBase;
 extern f32 D_80341EC0, D_80341EC4, D_80341EC8, D_80341ECC, D_80341ED0, D_80341ED4, D_80341ED8, D_80341EDC, D_80341EE0, D_80341EE4, D_80341EE8, D_80341EEC, D_80341EF0, D_80341EF4;
 extern u8 D_80348B9F;
 void copy_matrix(void *, void *);
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 void func_802AFFF8(void *, f32);
 void func_802FA298(s32);
 s32 func_80318350(void *);
 void math_mtx4Identity(float *);
-void func_8021B4B0(s32, s32, f32 *);
-void *func_802AED6C(void *, s32);
-void *func_802AEDD4(void *, s32);
+void getEntityPartMatrix(s32, s32, f32 *);
+void *getAuxSlot(void *, s32);
+void *getObjectSlot(void *, s32);
 void func_802C5364(f32 *, s32, f32, f32 *, f32);
 void actorDispatchMode(f32 *, s32, f32);
 void func_802C8444(void *);
@@ -70,7 +70,7 @@ s32 func_802C7938(u8 *arg0, s32 arg1, f32 arg2, f32 unused_parameter) {
             actorDispatchMode((f32 *) (arg0 + 0x1450), arg1, arg2);
         }
         math_mtx4Identity(&sp160);
-        temp_v0 = (void *) func_80318350(func_802AEDD4(*(void **) (arg0 + 0x14), 1));
+        temp_v0 = (void *) func_80318350(getObjectSlot(*(void **) (arg0 + 0x14), 1));
         temp_v1 = *(void **) ((u8 *) temp_v0 + 0xD8);
         ((void (*)(void *, f32 *)) (*(void **) ((u8 *) temp_v1 + 0x14)))((u8 *) temp_v0 + *(s16 *) ((u8 *) temp_v1 + 0x10), &sp160);
         temp_v0_2 = ((PtrRec_arg0 *) arg0)->f1124;
@@ -96,7 +96,7 @@ s32 func_802C7938(u8 *arg0, s32 arg1, f32 arg2, f32 unused_parameter) {
             if (D_80341EEC <= *(f32 *) ((u8 *) temp_a0_4 + 0x32A8)) {
                 ((PtrRec_arg0 *) arg0)->f95B5 = 1;
                 func_802AFFF8(temp_a0_4, 3600.0f);
-                temp_v0_3 = func_802AED6C(*(void **) (arg0 + 0x14), 1);
+                temp_v0_3 = getAuxSlot(*(void **) (arg0 + 0x14), 1);
                 *(s32 *) ((u8 *) temp_v0_3 + 0x78) &= ~4;
                 *(s32 *) ((u8 *) temp_v0_3 + 0x248) &= ~4;
             }
@@ -104,10 +104,10 @@ s32 func_802C7938(u8 *arg0, s32 arg1, f32 arg2, f32 unused_parameter) {
     } else {
         func_802C8444(arg0);
         if (((PtrRec_arg0 *) arg0)->f95B6 == 3) {
-            sp7C = D_8032AA74;
+            sp7C = gSlotBase;
             copy_matrix(sp80, arg0 + 0x94D4);
-            func_8022A0D0(sp80, 0.0f, 0.0f, -10.0f);
-            func_8022A0D0(arg0 + 0x952C, 0.0f, 0.0f, -10.0f);
+            mtxTranslateBy(sp80, 0.0f, 0.0f, -10.0f);
+            mtxTranslateBy(arg0 + 0x952C, 0.0f, 0.0f, -10.0f);
             temp_v0_4 = *(void **) ((u8 *) sp7C + 0x71C4);
             sp1A4 = temp_v0_4;
             copy_matrix((u8 *) temp_v0_4 + 4, sp80);
@@ -116,7 +116,7 @@ s32 func_802C7938(u8 *arg0, s32 arg1, f32 arg2, f32 unused_parameter) {
             sp1A4 = temp_v0_5;
             copy_matrix((u8 *) temp_v0_5 + 4, sp80);
             *(s8 *) ((u8 *) sp1A4 + 0xAC) = 1;
-            func_8022A0D0(arg0 + 0x956C, 0.0f, 0.0f, -10.0f);
+            mtxTranslateBy(arg0 + 0x956C, 0.0f, 0.0f, -10.0f);
             temp_v0_6 = *(void **) ((u8 *) sp7C + 0x71CC);
             sp1A4 = temp_v0_6;
             copy_matrix((u8 *) temp_v0_6 + 4, sp80);
@@ -128,7 +128,7 @@ s32 func_802C7938(u8 *arg0, s32 arg1, f32 arg2, f32 unused_parameter) {
         }
         if (((PtrRec_arg0 *) arg0)->f9518 != 0) {
             copy_matrix(sp3C, arg0 + 0x94D4);
-            func_8022A0D0(sp3C, 0.0f, 50.0f, 0.0f);
+            mtxTranslateBy(sp3C, 0.0f, 50.0f, 0.0f);
             mtxRotateAxis((f32 *) sp3C, 0x40490FE0, 0x7A);
             func_802FA298((s32) (*(u8 **) (arg0 + 0x14) + 0x10));
         }
@@ -150,7 +150,7 @@ s32 func_802C7938(u8 *arg0, s32 arg1, f32 arg2, f32 unused_parameter) {
             func_80304B04((f32 *) (arg0 + 0x952C), ((PtrRec_arg0 *) arg0)->f9524, ((PtrRec_arg0 *) arg0)->f951C - 8.0);
             func_80304B04(sp30, ((PtrRec_arg0 *) arg0)->f9524, ((PtrRec_arg0 *) arg0)->f951C - 20.0);
             func_80304B04(sp38, ((PtrRec_arg0 *) arg0)->f9524, ((PtrRec_arg0 *) arg0)->f951C);
-            func_8021B4B0(((PtrRec_arg0 *) arg0)->f94CC, 0, sp38);
+            getEntityPartMatrix(((PtrRec_arg0 *) arg0)->f94CC, 0, sp38);
         }
     }
     return 1;

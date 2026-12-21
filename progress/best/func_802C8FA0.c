@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021ACB0(s32, s32);                    /* extern */
-M2C_UNK func_8021B4B0(s32, M2C_UNK, void *);        /* extern */
-M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
+M2C_UNK uvDobjSetModel(s32, s32);                    /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);        /* extern */
+M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK mtxRotateAxis(void *, M2C_UNK, M2C_UNK);    /* extern */
 s32 func_80304978();                                /* extern */
 M2C_UNK func_803049E4(s32, M2C_UNK *);              /* extern */
@@ -35,8 +35,8 @@ void func_802C8FA0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x951A) = 1;
     M2C_FIELD(arg0, f32 *, 0x951C) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x9520) = (f32) D_80341FBC;
-    func_8021ACB0(M2C_FIELD(arg0, s32 *, 0x94CC), M2C_FIELD(arg0, s32 *, 0x94D0));
-    func_8021B838(M2C_FIELD(arg0, s32 *, 0x94CC), 2);
+    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x94CC), M2C_FIELD(arg0, s32 *, 0x94D0));
+    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x94CC), 2);
     temp_s3 = (unsigned char *) arg0 + 0x94D4;
     math_mtx4Identity(temp_s3);
     mtxRotateAxis(temp_s3, 0xBF32B8C7, 0x7A);
@@ -50,5 +50,5 @@ void func_802C8FA0(void *arg0) {
         func_803049E4(M2C_FIELD(arg0, s32 *, 0x9524), var_s0);
         var_s0 += 0x18;
     } while (var_s0 != &sp1E4);
-    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x94CC), 0, temp_s3);
+    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x94CC), 0, temp_s3);
 }

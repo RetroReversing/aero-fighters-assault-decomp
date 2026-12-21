@@ -1,5 +1,5 @@
 s32 func_8022B2F4(s32, s32);
-s32 func_8022B374(s32 *);
+s32 uvJumpHeapPtr(s32 *);
 s32 func_8022B80C(s32, s32);
 s32 debugPrintf(s32 *);
 extern s32 sMemAllocOutOfMemMsg;
@@ -19,7 +19,7 @@ s32 func_8022B948(s32 arg0, s32 arg1) {
     }
     if (func_8022B2F4(sp24, arg0) == 0) {
         sp24 += arg0;
-        func_8022B374(&sp24);
+        uvJumpHeapPtr(&sp24);
     }
     temp_t2 = sp24 + arg0;
     gHeapCurPtr[0] = temp_t2;

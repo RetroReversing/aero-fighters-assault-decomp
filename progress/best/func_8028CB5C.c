@@ -11,12 +11,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80223FC4(s32, s32);
+s32 isButtonJustPressed(s32, s32);
 void func_80302AB0(s8 *);
 void func_803023CC(s8 *);
 void func_8028DA14(s8 *, s32);
-s32 func_802CFEC8(s32);
-void func_8028DBE8(s8 *, s32, s32, s32);
+s32 updateSelectorChannel(s32);
+void initEnemyDisplay(s8 *, s32, s32, s32);
 extern f32 D_8033EDD0;
 
 void func_8028CB5C(s8 *arg0) {
@@ -25,7 +25,7 @@ void func_8028CB5C(s8 *arg0) {
     s32 t1;
     s32 t6;
 
-    if (func_80223FC4(0, 0x1000) != 0) {
+    if (isButtonJustPressed(0, 0x1000) != 0) {
         switch (M2C_FIELD(arg0, s16 *, 8)) {
         case 2:
             M2C_FIELD(arg0, f32 *, 0xC) = 19.0f;
@@ -60,7 +60,7 @@ void func_8028CB5C(s8 *arg0) {
             break;
         }
     }
-    if (func_80223FC4(0, 0x8000) != 0) {
+    if (isButtonJustPressed(0, 0x8000) != 0) {
         v0 = M2C_FIELD(arg0, s16 *, 8);
         switch (v0) {
         case 2:
@@ -80,7 +80,7 @@ void func_8028CB5C(s8 *arg0) {
     }
     v0 = M2C_FIELD(arg0, s16 *, 8);
     if (v0 == 3 || v0 == 4) {
-        v0 = func_802CFEC8(0);
+        v0 = updateSelectorChannel(0);
         t0 = v0;
         if (M2C_FIELD(arg0, u8 *, 0x14) != 0) {
             if (v0 != 0)
@@ -95,7 +95,7 @@ void func_8028CB5C(s8 *arg0) {
             t1 = M2C_FIELD(arg0, u8 *, 0x1B4);
             if (t0 != t1) {
                 M2C_FIELD(arg0, u8 *, 0x1B4) = t0;
-                func_8028DBE8(arg0,
+                initEnemyDisplay(arg0,
                     M2C_FIELD((s8 *)arg0 + (u8)t0 * 12, s32 *, 0x138),
                     M2C_FIELD((s8 *)arg0 + (u8)t0 * 12, s32 *, 0x13C),
                     M2C_FIELD((s8 *)arg0 + (u8)t0 * 12, s32 *, 0x140));

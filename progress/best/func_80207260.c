@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80234C14(void *, void *);              /* extern */
-M2C_UNK func_80234C78(void *, void *, void *);      /* extern */
-M2C_UNK func_80234D30(void *, void *);              /* extern */
+M2C_UNK vec3Cross(void *, void *, void *);      /* extern */
+M2C_UNK vec3Normalize(void *, void *);              /* extern */
 
 typedef struct {
     char pad0[0x120];
@@ -83,15 +83,15 @@ void func_80207260(u8 *arg0_in_in) {
     do {
         temp_v0 = (void *)(arg0); do { temp_v0 = (void *)((char *)temp_v0 + (s32)((((var_s0 * 3) << 2)))); } while (0);
         temp_s1 = temp_v0 + 0x1D0;
-        func_80234C78(temp_s1, arg0 + (((s32) (var_v1 + 1) % 4) * 0xC) + 0x140, temp_v0 + 0x140);
-        func_80234D30(temp_s1, temp_s1);
+        vec3Cross(temp_s1, arg0 + (((s32) (var_v1 + 1) % 4) * 0xC) + 0x140, temp_v0 + 0x140);
+        vec3Normalize(temp_s1, temp_s1);
         do { do { do { var_v1 = (var_s0 + 1) & 0xFF; } while (0); } while (0); } while (0);
         do { do { do { var_s0 = var_v1; } while (0); } while (0); } while (0);
         do { do { do { var_v1 = var_s0; } while (0); } while (0); } while (0);
     } while (var_v1 < 4);
     temp_s0 = arg0 + 0x200; } while (0);
     func_80234C14(temp_s0, arg0 + 0x170);
-    func_80234D30(temp_s0, temp_s0);
+    vec3Normalize(temp_s0, temp_s0);
     (((Rec_func_80207260_arg0 *) arg0)->m20C) = (f32) -(((Rec_func_80207260_arg0 *) arg0)->m200);
     (((Rec_func_80207260_arg0 *) arg0)->m210) = (f32) -(((Rec_func_80207260_temp_s0 *) temp_s0)->m4);
     (((Rec_func_80207260_arg0 *) arg0)->m214) = (f32) -(((Rec_func_80207260_temp_s0 *) temp_s0)->m8);

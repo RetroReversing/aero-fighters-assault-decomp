@@ -25,10 +25,10 @@ s32 func_802D2910(void *, f32);                 /* extern */
 s32 func_802D6440(void *, f32);                 /* extern */
 s32 func_802D644C(void *, s32);             /* extern */
 s32 func_802D6454(void *);                          /* extern */
-f32 func_803003A4(f32);                             /* extern */
-s32 func_803021B8(s32, s32 *, s32, s32, s32); /* extern */
+f32 fastSin(f32);                             /* extern */
+s32 startSoundEmitter(s32, s32 *, s32, s32, s32); /* extern */
 s32 func_803025AC(s32, s32 *, s32);     /* extern */
-s32 func_803025E4(s32, s32 *, s32);     /* extern */
+s32 setMixerChannelGain(s32, s32 *, s32);     /* extern */
 s32 func_80305E10(s32, s32);                /* extern */
 extern u8 sGameMode;
 extern s32 D_8032AA94;
@@ -534,9 +534,9 @@ block_65:
             if (((((Rec_func_802E327C_arg0 *) arg0)->m18) == 2) && (sGameMode == 0xE) && ((((Rec_func_802E327C_arg0 *) arg0)->m941) == 0) && ((temp_s0_7 = (((Rec_func_802E327C_arg0 *) arg0)->m1A0), (*(s32 (**)(void *, s32 *))((s8 *)temp_s0_7 + 0x64))((((Rec_func_802E327C_temp_s0_7 *) temp_s0_7)->m60) + arg0, &sp84), sp78 = spBC, sp80 = spB4, sp7C = spB8, sp50 = func_802D054C(spB4 - D_80343E00, spB8 - D_80343E04, spBC - 177.0f), temp_fv1_3 = sp78 - 177.0f, sp38 = temp_fv1_3, sp4C = func_802D054C(sp80 - D_80343E08, sp7C - D_80343E0C, temp_fv1_3), temp_fv0_4 = func_802D054C(sp80 - D_80343E10, sp7C - D_80343E14, sp38), (sp50 < 35.0f)) || (sp4C < 35.0f) || (temp_fv0_4 < 35.0f)))
             {
                 stackBlock40.sp44 = 0xFF;
-                func_803021B8(D_8032B734 + 0x8F4, &stackBlock40, 0x69, func_80305E10(0x1F40, 0), 0x30);
+                startSoundEmitter(D_8032B734 + 0x8F4, &stackBlock40, 0x69, func_80305E10(0x1F40, 0), 0x30);
                 func_803025AC(D_8032B734 + 0x8F4, &stackBlock40, 0x3F800000);
-                func_803025E4(D_8032B734 + 0x8F4, &stackBlock40, 0x3F800000);
+                setMixerChannelGain(D_8032B734 + 0x8F4, &stackBlock40, 0x3F800000);
                 (((Rec_func_802E327C_arg0 *) arg0)->m941) = 1U;
             }
             func_802D644C(sp30, 2);
@@ -562,7 +562,7 @@ block_65:
                     }
                     else
                     {
-                        var_fv1_2 = -func_803003A4((((Rec_func_802E327C_arg0 *) arg0)->m658)) * (arg2 * 100.0f);
+                        var_fv1_2 = -fastSin((((Rec_func_802E327C_arg0 *) arg0)->m658)) * (arg2 * 100.0f);
                     }
                     spD4 = var_fv1_2;
                 }

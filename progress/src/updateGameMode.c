@@ -6,8 +6,8 @@ s32 func_8030A18C(void); /* matched callee */
 s32 func_8030A2A8(void); /* matched callee */
 void func_8030CDE0(s32); /* matched callee */
 void *func_802A8C48(u8 *);                          /* extern */
-void func_802A99B8(u8 *);                        /* extern */
-void func_802A9B84(u8 *);                        /* extern */
+void initGameState(u8 *);                        /* extern */
+void initGameplayState(u8 *);                        /* extern */
 void func_80309B08(s32, s32, s32);   /* extern */
 extern u8 D_8032AA04;
 extern u8 sGameMode;
@@ -85,12 +85,12 @@ typedef struct {
             func_8030CDE0((s32) (((Rec_func_802B1468_arg0 *) obj)->m362A));
         }
         if ((mode == 0xC) || (mode == 0xD) || (mode == 0xE) || (mode == 0x22)) {
-            func_802A9B84(obj);
+            initGameplayState(obj);
             return;
         }
         (((Rec_func_802B1468_arg0 *) obj)->m32A4) = 3;
         do { func_80309B08(0, 0, 0); } while (0);
-        func_802A99B8(obj);
+        initGameState(obj);
         D_80348B50.m4C = (u8) D_80348B50.m4A;
         D_80348B50.m4D = (u8) D_80348B50.m4B;
         (((Rec_func_802B1468_arg0 *) obj)->m65FC) = func_802A8C48(obj);
@@ -130,7 +130,7 @@ typedef struct {
         }
         (((Rec_func_802B1468_arg0 *) obj)->m32A4) = 3;
         (((Rec_func_802B1468_arg0 *) obj)->m3343) = 0;
-        func_802A99B8(obj);
+        initGameState(obj);
         (((Rec_func_802B1468_arg0 *) obj)->m65FC) = func_802A8C48(obj);
         func_8029025C(obj + 0x78, 1U);
     }

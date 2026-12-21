@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80223FC4(s32, s32, s32, s32);               /* extern */
-M2C_UNK func_8022A0D0(s32, s32, s32, s32);          /* extern */
+s32 isButtonJustPressed(s32, s32, s32, s32);               /* extern */
+M2C_UNK mtxTranslateBy(s32, s32, s32, s32);          /* extern */
 s32 func_802AECD8(s32);                             /* extern */
 void *func_802AED18(s32);                           /* extern */
 s32 func_802AEE00(s32);                             /* extern */
@@ -91,7 +91,7 @@ void func_8031762C(u8 *arg0_in, s32 arg1, s32 *arg2) {
                 var_a3 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x20);
             }
         }
-        sp67 = func_80223FC4(temp_a2, var_a3, temp_a2, var_a3);
+        sp67 = isButtonJustPressed(temp_a2, var_a3, temp_a2, var_a3);
         temp_a2_2 = M2C_FIELD(arg0, s32 *, 0x20);
         temp_a0_2 = temp_a2_2 & 0xFF;
         if (temp_a0_2 == 0) {
@@ -103,7 +103,7 @@ void func_8031762C(u8 *arg0_in, s32 arg1, s32 *arg2) {
 block_12:
             var_a3_2 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x2C);
         }
-        sp66 = func_80223FC4(temp_a2_2, var_a3_2, temp_a2_2, var_a3_2);
+        sp66 = isButtonJustPressed(temp_a2_2, var_a3_2, temp_a2_2, var_a3_2);
         temp_a2_3 = M2C_FIELD(arg0, s32 *, 0x20);
         temp_a0_3 = temp_a2_3 & 0xFF;
         if (temp_a0_3 == 0) {
@@ -115,7 +115,7 @@ block_12:
 block_17:
             var_a3_3 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x24);
         }
-        sp65 = func_80223FC4(temp_a2_3, var_a3_3, temp_a2_3, var_a3_3);
+        sp65 = isButtonJustPressed(temp_a2_3, var_a3_3, temp_a2_3, var_a3_3);
         temp_a2_4 = M2C_FIELD(arg0, s32 *, 0x20);
         temp_a0_4 = temp_a2_4 & 0xFF;
         if (temp_a0_4 == 0) {
@@ -128,7 +128,7 @@ block_22:
             var_a3_4 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x28);
         }
         temp_a2_5 = M2C_FIELD(arg0, s32 *, 0x20);
-        temp_t2 = func_80223FC4(temp_a2_4, var_a3_4, temp_a2_4, var_a3_4) & 0xFF;
+        temp_t2 = isButtonJustPressed(temp_a2_4, var_a3_4, temp_a2_4, var_a3_4) & 0xFF;
         var_a3_4 = temp_a2_5 & 0xFF;
         if (var_a3_4 == 0) {
             goto block_27;
@@ -138,7 +138,7 @@ block_22:
 block_27:
             var_a3_4 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x30);
         }
-        temp_v0_2 = func_80223FC4(temp_a2_5, var_a3_4, temp_a2_5, var_a3_4);
+        temp_v0_2 = isButtonJustPressed(temp_a2_5, var_a3_4, temp_a2_5, var_a3_4);
         if (sp67 != 0) {
             if (*arg2 == 9) {
                 if (func_802AEE00(D_8032B734) != 0) {
@@ -233,7 +233,7 @@ block_65:
     if ((var_a1 != 5) && (var_a1 != 1)) {
         mtxGetPosAndAngles(arg1, &sp48, &sp44, &sp40, &sp3C, &sp38, &sp34);
         math_mtx4Identity(arg1);
-        func_8022A0D0(arg1, sp48, sp44, sp40);
+        mtxTranslateBy(arg1, sp48, sp44, sp40);
         mtxRotateAxis(arg1, sp3C, 0x7A);
         var_a1 = *arg2;
     }

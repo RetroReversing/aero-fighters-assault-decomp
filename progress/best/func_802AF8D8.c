@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 void func_80205F60(s32); /* matched callee */
 f32 func_80222E50(void); /* matched callee */
-s32 func_80223FC4(s32, s32); /* matched callee */
+s32 isButtonJustPressed(s32, s32); /* matched callee */
 u8 func_80291664(void *); /* matched callee */
-void func_802A9170(u8 *); /* matched callee */
+void teardownStageState(u8 *); /* matched callee */
 M2C_UNK func_80205BBC(M2C_UNK, u8 *);               /* extern */
 f64 func_80207130(M2C_UNK);                         /* extern */
 M2C_UNK func_80220340();                            /* extern */
@@ -29,16 +29,16 @@ s32 func_80223E48();                                /* extern */
 M2C_UNK func_802A5EC8(u8 *);                        /* extern */
 M2C_UNK updateBriefingPhase(u8 *);                        /* extern */
 M2C_UNK func_802A65B4(u8 *);                        /* extern */
-M2C_UNK func_802A6700(u8 *);                        /* extern */
+M2C_UNK updateStageEndState(u8 *);                        /* extern */
 M2C_UNK func_802A6B2C(u8 *);                        /* extern */
 M2C_UNK func_802A71CC(u8 *);                        /* extern */
 M2C_UNK func_802A72E4(u8 *);                        /* extern */
-M2C_UNK func_802A772C(u8 *);                        /* extern */
+M2C_UNK updateSubObjectPair(u8 *);                        /* extern */
 M2C_UNK func_802A78B0(u8 *);                        /* extern */
-M2C_UNK func_802A79A0(u8 *);                        /* extern */
+M2C_UNK updateObjectPools(u8 *);                        /* extern */
 M2C_UNK func_802A7C08(u8 *);                        /* extern */
-M2C_UNK func_802A8148(u8 *);                        /* extern */
-M2C_UNK func_802A8390(u8 *);                        /* extern */
+M2C_UNK updateStageTransition(u8 *);                        /* extern */
+M2C_UNK advanceStageGameMode(u8 *);                        /* extern */
 M2C_UNK func_802A89E0(u8 *);                        /* extern */
 M2C_UNK drawScreenFrame(u8 *, M2C_UNK);               /* extern */
 M2C_UNK func_802AFC48(u8 *);                        /* extern */
@@ -99,19 +99,19 @@ void func_802AF8D8(u8 *arg0_in) {
                 func_802A71CC(arg0);
                 goto block_25;
             }
-            func_802A6700(arg0);
-            func_802A8148(arg0);
+            updateStageEndState(arg0);
+            updateStageTransition(arg0);
             if (M2C_FIELD(arg0, M2C_UNK **, 0x65FC) != NULL) {
                 if (func_802AFD20(arg0) == 0) {
                     updateBriefingPhase(arg0);
                     func_802A6B2C(arg0);
                     func_802A5EC8(arg0);
-                    func_802A79A0(arg0);
+                    updateObjectPools(arg0);
                     func_802A65B4(arg0);
-                    func_802A772C(arg0);
+                    updateSubObjectPair(arg0);
                     func_802A7C08(arg0);
                     if (M2C_FIELD(arg0, M2C_UNK **, 0x65FC) != NULL) {
-                        func_802A8390(arg0);
+                        advanceStageGameMode(arg0);
                         if (M2C_FIELD(arg0, s32 *, 0x4E1C) != 0) {
                             func_802A78B0(arg0);
                         }
@@ -127,13 +127,13 @@ block_14:
                                 goto block_23;
                             }
                         }
-                        if ((func_80223FC4(0, 0x1000) != 0) || (var_a0 = arg0 + 0x20, (func_80223FC4(0, 0x8000) != 0))) {
+                        if ((isButtonJustPressed(0, 0x1000) != 0) || (var_a0 = arg0 + 0x20, (isButtonJustPressed(0, 0x8000) != 0))) {
                             temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x65FC);
                             temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x6C);
                             sp28 = arg0 + 0x340C;
                             sp2C = arg0 + 0x3350;
                             M2C_FIELD(temp_v1, M2C_UNK (**)(void *), 0x54)(M2C_FIELD(temp_v1, s16 *, 0x50) + temp_v0);
-                            func_802A9170(arg0);
+                            teardownStageState(arg0);
                             M2C_FIELD(arg0, s32 *, 0x32A4) = 2;
                             func_802CD3F8(arg0 + 0x32BC, arg0, sp2C, sp28);
                             M2C_FIELD(arg0, u8 *, 0x3343) = 1U;

@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80220C44(s32);                         /* extern */
-M2C_UNK func_802219B8(s32);                         /* extern */
+M2C_UNK uvGfxAddLookat(s32);                         /* extern */
 s32 func_80222F30(s32, M2C_UNK);                    /* extern */
-M2C_UNK func_802230E4();                            /* extern */
-s32 func_80223108(s32);                             /* extern */
+M2C_UNK gfxPopMatrix();                            /* extern */
+s32 gfxMatrixHandleCreate(s32);                             /* extern */
 M2C_UNK func_80223648();                            /* extern */
 extern s32 gEntityTable;
 extern s32 gResourceDataBase[];
@@ -148,7 +148,7 @@ loop_6:
                 __repair_operand = (((Rec_func_8021C5AC_temp_v0_2 *) temp_v0_2)->m6) - (((Rec_func_8021C5AC_temp_v0_2 *) temp_v0_2)->m2A);
                 if (__repair_operand > 0) {
                     do {
-                        func_802230E4();
+                        gfxPopMatrix();
                         temp_a0_b1 += 1;
                         var_s4 -= 1;
                     } while (temp_a0_b1 != __repair_operand);
@@ -170,7 +170,7 @@ loop_6:
             *(s32 *)(gPendingRecordList + (gPendingListCount * 4)) = (temp_s2 * 4) + gResourceHandleTable;
             gPendingListCount += 1;
             if (var_s6 == 0) {
-                *(s32 *)(gResourceHandleTable + temp_s0) = func_80223108(gResourceDataBase[0] + (temp_s2 << 6));
+                *(s32 *)(gResourceHandleTable + temp_s0) = gfxMatrixHandleCreate(gResourceDataBase[0] + (temp_s2 << 6));
             } else {
                 *(s32 *)(gResourceHandleTable + temp_s0) = func_80222F30(gResourceDataBase[0] + (temp_s2 << 6), 1);
             }
@@ -179,7 +179,7 @@ loop_6:
         if (var_s5 != 0) {
             temp_a0 = 0;
             if ((((Rec_func_8021C5AC_temp_s3 *) temp_s3)->m20) != 0) {
-                func_802219B8(gResourceDataBase[0] + (temp_s2 << 6));
+                uvGfxAddLookat(gResourceDataBase[0] + (temp_s2 << 6));
             }
             if ((s32) (((Rec_func_8021C5AC_temp_s3 *) temp_s3)->m4) > 0) {
                 do {
@@ -208,7 +208,7 @@ loop_6:
             temp_s1_3 = (((Rec_func_8021C5AC_temp_v0_4 *) temp_v0_4)->m6) - (((Rec_func_8021C5AC_temp_v0_4 *) temp_v0_4)->m2A);
             if (temp_s1_3 >= 0) {
                 do {
-                    func_802230E4();
+                    gfxPopMatrix();
                     __repair_phase_temp_a0 += 1;
                     var_s4 -= 1;
                 } while ((temp_s1_3 + 1) != __repair_phase_temp_a0);
@@ -225,7 +225,7 @@ block_38:
     }
     if (var_s4 > 0) {
         do {
-            func_802230E4();
+            gfxPopMatrix();
             var_s6 += 1;
         } while (var_s6 != var_s4);
     }

@@ -11,13 +11,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80212C84(s32, s32, s32, s32, s32);
+M2C_UNK uvSurfGetNorm(s32, s32, s32, s32, s32);
 s32 func_80215AA8(f32, f32, M2C_UNK *, M2C_UNK32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *);
 u8 func_80219B84(f32, f32, M2C_UNK32, f32, f32, f32, s32, f32 *, f32 *, s16 *, s16 *);
 M2C_UNK func_8021A528(M2C_UNK *, s16, s32);
-M2C_UNK func_8022A2F0(M2C_UNK *, M2C_UNK *);
+M2C_UNK mtxInvertRigid(M2C_UNK *, M2C_UNK *);
 M2C_UNK func_8022A4F4(M2C_UNK *, f32 *, f32 *);
-M2C_UNK func_80231C58(s32, M2C_UNK *, u16 *);
+M2C_UNK uvSysPropsCheckCapacity(s32, M2C_UNK *, u16 *);
 extern M2C_UNK D_80000000;
 extern s32 gLastHitPacked;
 extern s32 gHitCount;
@@ -65,7 +65,7 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
     s32 var_s4;
     u8 temp_v0;
 
-    func_8022A2F0(&sp110, arg6);
+    mtxInvertRigid(&sp110, arg6);
     sp104 = arg0;
     sp108 = arg1;
     sp10C = arg2;
@@ -93,7 +93,7 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
             gHitCount = gHitCount + 1;
             var_s1_2 = gHitCount;
             if (gHitCount >= (s32) (*__g_D_80280BD8)) {
-                func_80231C58(gHitCount, (M2C_UNK *)"DB_NQUERIES", __g_D_80280BD8);
+                uvSysPropsCheckCapacity(gHitCount, (M2C_UNK *)"DB_NQUERIES", __g_D_80280BD8);
                 var_s1_2 = gHitCount - 1;
                 gHitCount = var_s1_2;
             }
@@ -107,7 +107,7 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
         var_s1 = temp_t7;
         gHitCount = temp_t7;
         if (temp_t7 >= (s32) (*__g_D_80280BD8)) {
-            func_80231C58(temp_t7, (M2C_UNK *)"DB_NQUERIES", __g_D_80280BD8);
+            uvSysPropsCheckCapacity(temp_t7, (M2C_UNK *)"DB_NQUERIES", __g_D_80280BD8);
             var_s1 = gHitCount - 1;
             gHitCount = var_s1;
         }
@@ -148,7 +148,7 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
                     if (func_80215AA8(sp104, sp108, var_a0, sp10C, spF8, spFC, sp100, temp_t1, temp_s1, temp_s2, temp_s3, M2C_FIELD(arg8, f32 *, 0x20), &spF0) != 0) {
                         *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
                         *(s32 *)(gHitScoreArray + (gHitCount * 4)) = spF0;
-                        func_80212C84(M2C_FIELD(arg8, s32 *, 0), temp_s1, temp_s2, temp_s3, (gHitCount * 0xC) + gHitPosArray);
+                        uvSurfGetNorm(M2C_FIELD(arg8, s32 *, 0), temp_s1, temp_s2, temp_s3, (gHitCount * 0xC) + gHitPosArray);
                         M2C_FIELD(arg6, f32 *, 0x30) = 0.0f;
                         M2C_FIELD(arg6, f32 *, 0x34) = 0.0f;
                         M2C_FIELD(arg6, f32 *, 0x38) = 0.0f;
@@ -157,7 +157,7 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
                         temp_t3 = gHitCount + 1;
                         gHitCount = temp_t3;
                         if (temp_t3 >= (s32) (*__g_D_80280BD8)) {
-                            func_80231C58(temp_t3, (M2C_UNK *)"DB_NQUERIES", __g_D_80280BD8);
+                            uvSysPropsCheckCapacity(temp_t3, (M2C_UNK *)"DB_NQUERIES", __g_D_80280BD8);
                             gHitCount -= 1;
                         }
                     }

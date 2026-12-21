@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 extern unsigned short gHitQueryCapacity;
 s32 func_802184F0(f32, f32, f32, f32, f32, f32, f32, f32); /* matched callee */
-void func_80218600(f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* matched callee */
-s32 func_80231C58();
+void clipLineToRect(f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* matched callee */
+s32 uvSysPropsCheckCapacity();
 s32 func_80215AA8(f32, f32, s32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *); /* extern */
 s32 func_802160EC();
 s32 func_80218884(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
@@ -176,7 +176,7 @@ s32 func_80211DA4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     spF4 = arg5;
     temp_fs2 = arg4 - arg1;
     temp_fs3 = arg5 - arg2;
-    func_80218600(&arg1, &arg2, &arg4, &arg5, (((Rec_func_80211DA4_sp184 *) sp184)->m0), (((Rec_func_80211DA4_sp184 *) sp184)->mC), (((Rec_func_80211DA4_sp184 *) sp184)->m4), (((Rec_func_80211DA4_sp184 *) sp184)->m10));
+    clipLineToRect(&arg1, &arg2, &arg4, &arg5, (((Rec_func_80211DA4_sp184 *) sp184)->m0), (((Rec_func_80211DA4_sp184 *) sp184)->mC), (((Rec_func_80211DA4_sp184 *) sp184)->m4), (((Rec_func_80211DA4_sp184 *) sp184)->m10));
     if (arg1 == (((Rec_func_80211DA4_sp184 *) sp184)->mC)) {
         arg1 -= sSpatialEdgeEpsilon * temp_fs1;
     }
@@ -372,7 +372,7 @@ block_78:
                                                                 temp_a0_3 = gHitCount + 1;
                                                                 gHitCount = temp_a0_3;
                                                                 if (temp_a0_3 >= (s32) (*(unsigned short *)((s8 *)gPoolConfig + 0x18))) {
-                                                                    func_80231C58(temp_a0_3, (s32) sDbNQueriesLabelMsg, &gHitQueryCapacity);
+                                                                    uvSysPropsCheckCapacity(temp_a0_3, (s32) sDbNQueriesLabelMsg, &gHitQueryCapacity);
                                                                     gHitCount -= 1;
                                                                 }
                                                             }

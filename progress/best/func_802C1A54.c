@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void func_802957F8(void *, f32); /* matched callee */
 void func_80295804(void *, f32); /* matched callee */
 void * func_802AA674(s32, s32, s32, f32, f32, f32, s32, s32, s32); /* matched callee */
 s32 func_8031877C();
 s32 func_8029583C();
 s32 func_802AB668();
-void *func_802AEDD4();
-s32 func_802C5150();
+void *getObjectSlot();
+s32 getActorWorldMatrix();
 extern f32 D_80341AE8;
 
 void func_802C1A54(void *arg0, f32 arg1, s32 arg2) {
@@ -34,12 +34,12 @@ void func_802C1A54(void *arg0, f32 arg1, s32 arg2) {
     f32 k_7p0;
     f32 sp48[12];
 
-    func_802C5150(arg0, sp48);
-    func_8022A0D0(&sp48, 0.0f, -18.0f, -0.5f);
+    getActorWorldMatrix(arg0, sp48);
+    mtxTranslateBy(&sp48, 0.0f, -18.0f, -0.5f);
     sp44 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, 2.0f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
-    func_8022A0D0(&sp48, 1.0f, 0.0f, 1.0f);
+    mtxTranslateBy(&sp48, 1.0f, 0.0f, 1.0f);
     sp40 = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, 1.5f, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
-    func_8022A0D0(&sp48, -1.5f, 0.0f, -1.5f);
+    mtxTranslateBy(&sp48, -1.5f, 0.0f, -1.5f);
     
     sp3C = func_802AA674(M2C_FIELD(arg0, s32 *, 0), (s32) &sp48, M2C_FIELD(arg0, s32 *, 0xE0), 1.0f, 1.0f, D_80341AE8, M2C_FIELD(arg0, s32 *, 0x8C), 0xD, 1);
     if ((sp44 != NULL) && (sp40 != NULL) && (sp3C != NULL)) {
@@ -55,11 +55,11 @@ void func_802C1A54(void *arg0, f32 arg1, s32 arg2) {
         func_802957F8(sp3C, 4.0f);
     }
     func_802AB668(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 0x8C));
-    if ((func_802AEDD4(M2C_FIELD(arg0, s32 *, 0), 1) != NULL) && (func_8031877C(func_802AEDD4(M2C_FIELD(arg0, s32 *, 0), 1)) == M2C_FIELD(arg0, s32 *, 0x8C))) {
-        M2C_FIELD(func_802AEDD4(M2C_FIELD(arg0, s32 *, 0), 1), s8 *, 0xF9) = 1;
+    if ((getObjectSlot(M2C_FIELD(arg0, s32 *, 0), 1) != NULL) && (func_8031877C(getObjectSlot(M2C_FIELD(arg0, s32 *, 0), 1)) == M2C_FIELD(arg0, s32 *, 0x8C))) {
+        M2C_FIELD(getObjectSlot(M2C_FIELD(arg0, s32 *, 0), 1), s8 *, 0xF9) = 1;
     }
-    if ((func_802AEDD4(M2C_FIELD(arg0, s32 *, 0), 2) != NULL) && (func_8031877C(func_802AEDD4(M2C_FIELD(arg0, s32 *, 0), 2)) == M2C_FIELD(arg0, s32 *, 0x8C))) {
-        M2C_FIELD(func_802AEDD4(M2C_FIELD(arg0, s32 *, 0), 2), s8 *, 0xF9) = 1;
+    if ((getObjectSlot(M2C_FIELD(arg0, s32 *, 0), 2) != NULL) && (func_8031877C(getObjectSlot(M2C_FIELD(arg0, s32 *, 0), 2)) == M2C_FIELD(arg0, s32 *, 0x8C))) {
+        M2C_FIELD(getObjectSlot(M2C_FIELD(arg0, s32 *, 0), 2), s8 *, 0xF9) = 1;
     }
     M2C_FIELD(arg0, f32 *, 0xF4) = arg1;
     M2C_FIELD(arg0, s32 *, 0x18C) -= 1;

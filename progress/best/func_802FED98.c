@@ -19,16 +19,16 @@ extern f32 m2c_fbits;
 s32 func_80212E24(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8022FBDC(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_802AAD80(s32);                         /* extern */
-void *func_802AED6C(s32, M2C_UNK);                  /* extern */
-M2C_UNK func_802BCEA0(void *);                      /* extern */
+void *getAuxSlot(s32, M2C_UNK);                  /* extern */
+M2C_UNK setSubObjectLink(void *);                      /* extern */
 M2C_UNK func_802FD654();                            /* extern */
 M2C_UNK func_802FD6C0(void *);                      /* extern */
-M2C_UNK func_802FD728(void *);                      /* extern */
+M2C_UNK initTrackPaths(void *);                      /* extern */
 M2C_UNK func_802FDC3C(void *);                      /* extern */
 M2C_UNK func_80309964();                            /* extern */
 M2C_UNK func_80309A98();                            /* extern */
-M2C_UNK func_80318C1C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318D84(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setObjectAngle(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjectPosition(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 s32 func_802FED98(u8 *arg0_in_in, s32 arg1, M2C_UNK arg2, f32 unused_parameter, u8 *arg3) {
   u8 * arg0_in;
@@ -41,16 +41,16 @@ s32 func_802FED98(u8 *arg0_in_in, s32 arg1, M2C_UNK arg2, f32 unused_parameter, 
   arg0_in = 0;
 
     func_802FD654();
-    func_802FD728(arg0);
+    initTrackPaths(arg0);
     func_802FDC3C(arg0);
     do { func_802FD6C0(arg0); } while (0);
     temp_v0 = M2C_FIELD(arg3, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + arg3, 4);
-    func_80318D84(arg3, 0x44F3C000, 0xC4F3C000, 0x42C80000);
-    func_80318C1C(arg3, 0x425C0000);
-    temp_v0_2 = func_802AED6C(arg1, 1);
+    setObjectPosition(arg3, 0x44F3C000, 0xC4F3C000, 0x42C80000);
+    setObjectAngle(arg3, 0x425C0000);
+    temp_v0_2 = getAuxSlot(arg1, 1);
     M2C_FIELD(temp_v0_2, s32 *, 0x78) = (s32) (M2C_FIELD(temp_v0_2, s32 *, 0x78) & ~0x1000);
-    func_802BCEA0(temp_v0_2);
+    setSubObjectLink(temp_v0_2);
     func_80309A98();
     func_80309964();
     func_802AAD80(arg1);

@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80209508();                            /* extern */
+M2C_UNK uvDbSortHits();                            /* extern */
 s32 func_80212E24(f32,  f32,  s32,  f32);    /* extern */
 s32 func_802160EC(void *, f32, f32, f32, f32 *, f32 *, M2C_UNK *, u16 *, u16 *, s32); /* extern */
 M2C_UNK func_802175F4(f32, f32, f32, f32, f32, f32, void *, f32); /* extern */
-M2C_UNK func_80218600(f32, f32, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
+M2C_UNK clipLineToRect(f32, f32, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
 M2C_UNK func_80218884(f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
 u16 func_80218EAC(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
 s32 func_80219210(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *); /* extern */
 M2C_UNK func_8021A370(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_80231C58(s32, M2C_UNK *, M2C_UNK *);   /* extern */
+M2C_UNK uvSysPropsCheckCapacity(s32, M2C_UNK *, M2C_UNK *);   /* extern */
 extern void *gChanState;
 extern M2C_UNK sUvSobjGetSegErrFmt;
 extern f32 sDegenerateRangeScale;
@@ -182,7 +182,7 @@ s32 func_802141C8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     sp164 = temp_v0;
     temp_fs1 = arg5 - arg2;
     temp_fs0 = arg4 - arg1;
-    do { do { func_80218600(arg2, arg4, &arg1, &arg2, &arg4, &arg5, (((Rec_func_802141C8_temp_v0 *) temp_v0)->m0), (((Rec_func_802141C8_temp_v0 *) temp_v0)->mC), (((Rec_func_802141C8_temp_v0 *) temp_v0)->m4), (((Rec_func_802141C8_temp_v0 *) temp_v0)->m10)); } while (0); } while (0);
+    do { do { clipLineToRect(arg2, arg4, &arg1, &arg2, &arg4, &arg5, (((Rec_func_802141C8_temp_v0 *) temp_v0)->m0), (((Rec_func_802141C8_temp_v0 *) temp_v0)->mC), (((Rec_func_802141C8_temp_v0 *) temp_v0)->m4), (((Rec_func_802141C8_temp_v0 *) temp_v0)->m10)); } while (0); } while (0);
     if (arg1 == (((Rec_func_802141C8_sp164 *) sp164)->mC)) {
         arg1 -= temp_fs4 * sp110;
     }
@@ -329,7 +329,7 @@ block_34:
                                                 temp_a0 = gHitCount + 1;
                                                 gHitCount = temp_a0;
                                                 if (temp_a0 >= (s32) gPoolConfig.m18) {
-                                                    func_80231C58(temp_a0, "DB_NQUERIES", &gHitQueryCapacity);
+                                                    uvSysPropsCheckCapacity(temp_a0, "DB_NQUERIES", &gHitQueryCapacity);
                                                     gHitCount -= 1;
                                                 }
                                             } else {
@@ -356,6 +356,6 @@ block_34:
     *arg7 = gHitIdArray;
     *arg8 = gHitScoreArray;
     *arg9 = gHitPosArray;
-    func_80209508();
+    uvDbSortHits();
     return gHitCount;
 }

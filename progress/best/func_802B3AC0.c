@@ -6,7 +6,7 @@ void copy_matrix(void *, void *);
 f32 func_802D2574(void *);
 void mtxRotateAxis(f32 *, s32, s32);
 void func_8021B6D4(s32, s32, f32 *);
-void func_8021B4B0(s32, s32, f32 *);
+void getEntityPartMatrix(s32, s32, f32 *);
 
 void func_802B3AC0(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     f32 mtx[16];
@@ -24,7 +24,7 @@ void func_802B3AC0(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
         mtx[13] = sp28[1];
         mtx[14] = sp28[0];
         mtxRotateAxis(mtx, *(s32 *)&sp28[3], 122);
-        func_8021B4B0(*(s32 *)(arg0 + 4), 1, mtx);
+        getEntityPartMatrix(*(s32 *)(arg0 + 4), 1, mtx);
         if (*(s32 *)(arg0 + 0x18) == 0x1B) {
             func_8021B6D4(*(s32 *)(arg0 + 4), 2, mtx);
             sp28[2] = mtx[12];
@@ -35,7 +35,7 @@ void func_802B3AC0(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
             mtx[13] = sp28[1];
             mtx[14] = sp28[0];
             mtxRotateAxis(mtx, *(s32 *)&sp28[3], 122);
-            func_8021B4B0(*(s32 *)(arg0 + 4), 2, mtx);
+            getEntityPartMatrix(*(s32 *)(arg0 + 4), 2, mtx);
         }
     }
     temp_fv0 = func_802D2574(arg0 + 0x1A4);
@@ -56,5 +56,5 @@ void func_802B3AC0(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     copy_matrix(mtx, arg1);
     sp28[0] = (var_fa0 * -50.0f) * D_80341640[0];
     mtxRotateAxis(mtx, *(s32 *)&sp28[0], 0x78);
-    func_8021B4B0(*(s32 *)(arg0 + 4), 0, mtx);
+    getEntityPartMatrix(*(s32 *)(arg0 + 4), 0, mtx);
 }

@@ -8,16 +8,16 @@ void func_80307DD0(void *, f32);
 void func_80307DDC(void *, s32, f32, f32, f32);
 s32 queueStageResourceList(s32);
 void func_80318C08(void *, f32);
-void func_80318C1C(void *, s32);
-void func_80318D84(void *, s32, s32, s32);
+void setObjectAngle(void *, s32);
+void setObjectPosition(void *, s32, s32, s32);
 void func_80318E00(void *, f32);
 s32 func_80224CA8(s32);
 f32 func_8023499C(void);
 void *func_80295B30(void *, s32, u8);
-s32 func_8029C248(void *);
+s32 initVehicleEffectSlots(void *);
 s32 func_802AB22C(void *, void *);
-s32 func_802CD9F4(void *);
-f32 func_803003A4(f32);
+s32 initMetgovVehicle(void *);
+f32 fastSin(f32);
 s32 func_8030758C(void *);
 s32 func_80308F78(s32, s32, s32);
 f32 func_803096D8(f32, s32, s32);
@@ -55,7 +55,7 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         temp_s0 = arg0 + 0x70;
         func_8030758C(temp_s0);
         temp_s1 = arg0 + 0xE80;
-        func_802CD9F4(temp_s1);
+        initMetgovVehicle(temp_s1);
         func_802CE0A8(temp_s1, (s32) temp_s0);
         func_802AA418(*(void **)(arg0 + 0x5B34), (s32) temp_s1, (s32) temp_s0);
         func_80307DDC(temp_s0, 0, 4058.0f, -662.0f, 0.0f);
@@ -76,9 +76,9 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         do
         {
             temp_fs0 = ((45.0f * (f32) var_s3) + 22.5f) * D_8033FD68[0];
-            temp_fs1 = (func_803003A4(temp_fs0 + D_8033FD6C) * temp_fs2);
+            temp_fs1 = (fastSin(temp_fs0 + D_8033FD6C) * temp_fs2);
             temp_fs1 += D_8033FD70;
-            temp_fs0_2 = func_803003A4(temp_fs0) * temp_fs2;
+            temp_fs0_2 = fastSin(temp_fs0) * temp_fs2;
             temp_s0_3 = *(void **)(var_s1 + 0x2BF8);
             ((void (*)(void *, s32))(*(void **)((s8 *)temp_s0_3 + 0x114)))((s8 *)var_s1 + *(s16 *)((s8 *)temp_s0_3 + 0x110) + 0x2A58, 0xAA);
             temp_s0_3 = *(void **)(var_s1 + 0x2BF8);
@@ -87,8 +87,8 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             ((void (*)(void *, s32))(*(void **)((s8 *)temp_s0_3 + 0xBC)))((s8 *)var_s1 + *(s16 *)((s8 *)temp_s0_3 + 0xB8) + 0x2A58, 0x17);
             func_80318E00(var_s2, func_803096D8(64.0f, 5, 0));
             func_80318C08(var_s2, 7.0f);
-            func_80318D84(var_s2, *(s32 *)&temp_fs1, *(s32 *)&temp_fs0_2, 0);
-            func_80318C1C(var_s2, 0);
+            setObjectPosition(var_s2, *(s32 *)&temp_fs1, *(s32 *)&temp_fs0_2, 0);
+            setObjectAngle(var_s2, 0);
             func_80318F88(var_s2, 0x41000000);
             func_802AB22C(*(void **)(arg0 + 0x5B34), var_s2);
             var_s3 += 1;
@@ -101,10 +101,10 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         ((void (*)(void *, s32))(*(void **)((s8 *)temp_s0_5 + 0xB4)))((s8 *)arg0 + *(s16 *)((s8 *)temp_s0_5 + 0xB0) + 0x152C, 1);
         temp_s0_5 = *(void **)(arg0 + 0x16CC);
         ((void (*)(void *, s32))(*(void **)((s8 *)temp_s0_5 + 0xBC)))((s8 *)arg0 + *(s16 *)((s8 *)temp_s0_5 + 0xB8) + 0x152C, 0x28);
-        func_80318D84(temp_s1_2, 0x45098000, 0x43160000, -0x3FC00000);
-        func_80318C1C(temp_s1_2, 0);
+        setObjectPosition(temp_s1_2, 0x45098000, 0x43160000, -0x3FC00000);
+        setObjectAngle(temp_s1_2, 0);
         func_80318F88(temp_s1_2, 0x41000000);
-        func_8029C248(temp_s1_2);
+        initVehicleEffectSlots(temp_s1_2);
         func_802AA418(*(void **)(arg0 + 0x5B34), 0, (s32) temp_s1_2);
         sp97 = 2;
         break;

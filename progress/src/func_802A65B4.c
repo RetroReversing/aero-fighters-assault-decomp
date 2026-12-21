@@ -1,4 +1,4 @@
-s32 func_80223FC4(s32, s32);
+s32 isButtonJustPressed(s32, s32);
 s32 func_802AECE0(void *, void *);
 s32 func_802AFEC8(void *, void *, s32);
 s32 func_803087A4(s32, f32);
@@ -14,7 +14,7 @@ void func_802A65B4(u8 *arg0) {
             *(f32 *)(arg0 + 0x32B4) = 1.0f;
         }
         sp2C = temp;
-        if (((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0) || (func_80223FC4(0, 0x800) != 0) || (func_80223FC4(0, 0x400) != 0) || (func_80223FC4(0, 0x100) != 0) || (func_80223FC4(0, 0x200) != 0)) && (sp2C != 7) && (sp2C != 0xC)) {
+        if (((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0) || (isButtonJustPressed(0, 0x800) != 0) || (isButtonJustPressed(0, 0x400) != 0) || (isButtonJustPressed(0, 0x100) != 0) || (isButtonJustPressed(0, 0x200) != 0)) && (sp2C != 7) && (sp2C != 0xC)) {
             *(f32 *)(arg0 + 0x32B4) = 0.0f;
             func_802AFEC8(arg0, arg0 + 0x365C, 5);
         }

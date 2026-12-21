@@ -9,7 +9,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void copy_matrix(void *, void *);
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_80234B48(f32);
 s32 func_802AEFE8(void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
@@ -17,12 +17,12 @@ void func_80302558(s32, void *, s32);
 s32 func_80309D2C(void);
 M2C_UNK func_8029F3C0(void *, s32, M2C_UNK *);
 f32 func_802AEE88(void *, s32, s32);
-s32 func_802AF29C(void *, M2C_UNK *, M2C_UNK *, s32, f32, s32, s32);
-f32 func_803003A4(f32);
+s32 lockOnTarget(void *, M2C_UNK *, M2C_UNK *, s32, f32, s32, s32);
+f32 fastSin(f32);
 M2C_UNK func_803207A4(void *, M2C_UNK);
-M2C_UNK func_803208E4(void *, s32, M2C_UNK *);
+M2C_UNK updateActorShadow(void *, s32, M2C_UNK *);
 extern u8 sGameMode;
-extern u8 *D_8033E63C;
+extern u8 *sGameState;
 
 typedef struct { unsigned char pad_0[60]; int field_3C; int field_40; float field_44; unsigned char pad_48[4]; int field_4C; int field_50; float field_54; float field_58; float field_5C; unsigned char pad_60[204]; signed char field_12C; unsigned char pad_12D[111]; float field_19C; float field_1A0; float field_1A4; } __repair_record_arg0;
 u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
@@ -48,8 +48,8 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         f32 temp;
         mtxGetPosAndAngles(((M2C_UNK *)(arg0 + 0xC)), &sp64, &sp64, &sp64, &sp60, &sp5C, &sp58);
         ((__repair_record_arg0*)arg0)->field_1A4 = (f32) (((__repair_record_arg0*)arg0)->field_1A4 + (4.0f * arg2));
-        sp54 = -func_803003A4(sp5C) * ((__repair_record_arg0*)arg0)->field_1A4;
-        var_ft4 = -func_80234B48(func_803003A4(sp5C + 1.57079637f)) * ((__repair_record_arg0*)arg0)->field_1A4;
+        sp54 = -fastSin(sp5C) * ((__repair_record_arg0*)arg0)->field_1A4;
+        var_ft4 = -func_80234B48(fastSin(sp5C + 1.57079637f)) * ((__repair_record_arg0*)arg0)->field_1A4;
         temp = ((__repair_record_arg0*)arg0)->field_19C;
         temp_fv1 = temp * arg2;
         ((__repair_record_arg0*)arg0)->field_1A0 = temp_fv1;
@@ -59,11 +59,11 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         do { do { var_fa1 = arg2; } while (0); } while (0);
         var_fa1 *= ((((__repair_record_arg0*)arg0)->field_19C));
     }
-    func_8022A0D0(((M2C_UNK *)(arg0 + 0xC)), 0.0f, var_fa1, var_ft4);
+    mtxTranslateBy(((M2C_UNK *)(arg0 + 0xC)), 0.0f, var_fa1, var_ft4);
     copy_matrix(arg0 + 0x84, ((M2C_UNK *)(arg0 + 0xC)));
     ((__repair_record_arg0*)arg0)->field_12C = 1;
-    func_80302558((s32) (D_8033E63C + 0x8F4), arg0 + 0x64, (s32) sp68);
-    temp_v0 = func_802AF29C(D_8033E63C, sp68, ((M2C_UNK *)(arg0 + 0xC)), ((__repair_record_arg0*)arg0)->field_50, ((__repair_record_arg0*)arg0)->field_54, ((__repair_record_arg0*)arg0)->field_4C, 0);
+    func_80302558((s32) (sGameState + 0x8F4), arg0 + 0x64, (s32) sp68);
+    temp_v0 = lockOnTarget(sGameState, sp68, ((M2C_UNK *)(arg0 + 0xC)), ((__repair_record_arg0*)arg0)->field_50, ((__repair_record_arg0*)arg0)->field_54, ((__repair_record_arg0*)arg0)->field_4C, 0);
     spB0 = temp_v0;
     if (temp_v0 != 0) {
         var_a0 = temp_v0 == 5;
@@ -74,25 +74,25 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             if (spB0 == 1) {
                 func_8029F3C0(arg0, 0, sp68);
             } else {
-                func_8029F3C0(arg0, func_802AEFE8(D_8033E63C), sp68);
+                func_8029F3C0(arg0, func_802AEFE8(sGameState), sp68);
             }
             spB7 = 0;
             func_803207A4(arg0, 0);
-            func_803208E4(arg0, spB0, ((M2C_UNK *)(arg0 + 0xC)));
+            updateActorShadow(arg0, spB0, ((M2C_UNK *)(arg0 + 0xC)));
         }
     }
     do { do { limit = 0.0f; } while (0); } while (0);
-    if ((func_80309D2C() == 0) && (sGameMode != 7) && ((((__repair_record_arg0*)arg0)->field_44 - func_802AEE88(D_8033E63C, ((__repair_record_arg0*)arg0)->field_3C, ((__repair_record_arg0*)arg0)->field_40)) <= limit)) {
+    if ((func_80309D2C() == 0) && (sGameMode != 7) && ((((__repair_record_arg0*)arg0)->field_44 - func_802AEE88(sGameState, ((__repair_record_arg0*)arg0)->field_3C, ((__repair_record_arg0*)arg0)->field_40)) <= limit)) {
         func_8029F3C0(arg0, 0, ((M2C_UNK *)(arg0 + 0xC)));
         func_803207A4(arg0, 0);
         spB7 = 0;
-        func_803208E4(arg0, 5, ((M2C_UNK *)(arg0 + 0xC)));
+        updateActorShadow(arg0, 5, ((M2C_UNK *)(arg0 + 0xC)));
     }
     ((__repair_record_arg0*)arg0)->field_5C = (f32) (((__repair_record_arg0*)arg0)->field_5C + arg2);
     if (((__repair_record_arg0*)arg0)->field_58 < ((__repair_record_arg0*)arg0)->field_5C) {
         spB7 = 0;
         func_803207A4(arg0, 0);
-        func_803208E4(arg0, 0, ((M2C_UNK *)(arg0 + 0xC)));
+        updateActorShadow(arg0, 0, ((M2C_UNK *)(arg0 + 0xC)));
     }
     return spB7;
 }

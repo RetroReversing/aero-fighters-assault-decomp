@@ -17,20 +17,20 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80222E98(f32 *, M2C_UNK);              /* extern */
-M2C_UNK func_802230E4();                            /* extern */
+M2C_UNK gfxPopMatrix();                            /* extern */
 M2C_UNK uvGfxStatePush();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
-M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 M2C_UNK copy_matrix(f32 *, s32);                  /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
 M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
-s32 func_802AEDD4(void *, M2C_UNK);                 /* extern */
+s32 getObjectSlot(void *, M2C_UNK);                 /* extern */
 M2C_UNK func_802B70F0(void *, M2C_UNK *, M2C_UNK *, f32 *, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_802BA0B4(void *, s32, s32, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 f32 func_80317D28(void *);                          /* extern */
 s32 func_80317D90(void *);                          /* extern */
-f32 func_8031823C(void *);                          /* extern */
+f32 getTargetAngle(void *);                          /* extern */
 f32 func_80318340(void *);                          /* extern */
 f32 func_80318490(void *, void *);                  /* extern */
 M2C_UNK math_mtx4Identity(f32 *);                   /* extern */
@@ -112,12 +112,12 @@ void func_802B6664(void *arg0_in, s32 arg1) {
     if (temp)
     {
         uvGfxStatePush();
-        func_802233EC(0x800000);
+        uvGfxStateSetFlags(0x800000);
         uvGfxStateClearFlags(0x400000);
         copy_matrix(&sp90, M2C_FIELD(arg0, s8 **, 0) + 0x7174);
         math_mtx4Identity(&spD0);
         spD0 = sp90;
-        func_802233EC(0xFFF);
+        uvGfxStateSetFlags(0xFFF);
         func_80222E98(&spD0, 1);
         temp_v1 = sGameMode;
         sp114 = func_80317D28(M2C_FIELD(arg0, M2C_UNK **, 4));
@@ -132,7 +132,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
         if (var_v0 != 0)
         {
             sp100 = 150.0f;
-            if ((s32)func_802AEDD4(M2C_FIELD(arg0, M2C_UNK **, 0), 1) == (s32)M2C_FIELD(arg0, M2C_UNK **, 4))
+            if ((s32)getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), 1) == (s32)M2C_FIELD(arg0, M2C_UNK **, 4))
             {
                 var_v0_2 = (s32) (spC4 - 2.0f);
             }
@@ -179,7 +179,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
         {
             temp_a2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
             M2C_FIELD(temp_a2, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_a2, s16 *, 0x60) + temp_v0, sp120, temp_a2);
-            sp118 = func_8031823C(M2C_FIELD(arg0, M2C_UNK **, 4));
+            sp118 = getTargetAngle(M2C_FIELD(arg0, M2C_UNK **, 4));
         }
         if (M2C_FIELD(arg0, s32 *, 0x78) & 0x2000)
         {
@@ -317,7 +317,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                         temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0);
                         temp_a2_8 = M2C_FIELD(temp_v0_3, M2C_UNK **, 0x37FC);
                         M2C_FIELD(temp_a2_8, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_a2_8, s16 *, 0x60) + temp_v0_3 + 0x365C, &sp160, temp_a2_8);
-                        sp118 = func_8031823C(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C);
+                        sp118 = getTargetAngle(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C);
                         func_802B70F0(arg0, sp120, &sp160, &sp118, 0xC0, 0, 0xC0, 0, 1, var_s1_4);
                     }
                 }
@@ -343,13 +343,13 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                         temp_v0_6 = M2C_FIELD(arg0, M2C_UNK **, 0);
                         temp_a2_10 = M2C_FIELD(temp_v0_6, M2C_UNK **, 0x4FDC);
                         M2C_FIELD(temp_a2_10, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_a2_10, s16 *, 0x60) + temp_v0_6 + 0x4E3C, &sp160, temp_a2_10);
-                        sp118 = func_8031823C(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C);
+                        sp118 = getTargetAngle(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C);
                         func_802B70F0(arg0, sp120, &sp160, &sp118, 0xC0, 0, 0xC0, 0, 1, var_s1_5);
                     }
                 }
             }
         }
-        func_802230E4();
+        gfxPopMatrix();
         uvGfxStatePop();
     }
 }

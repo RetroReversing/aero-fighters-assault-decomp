@@ -23,7 +23,7 @@ s32 func_80303894();
 s32 func_803048F0();
 extern char D_80328C1C[];
 extern char D_80328C40[];
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern f32 D_803445F8;
 
 s32 func_802F8CD0(void *arg0, u8 *arg1) {
@@ -44,7 +44,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
     void *temp_v0_4;
     s32 temp_v0_2;
 
-    temp_s2 = D_8032AA74;
+    temp_s2 = gSlotBase;
     switch (arg1[0]) {
     case 2:
         *(s8 *)((s8 *)arg0 + 0xA) = 0;

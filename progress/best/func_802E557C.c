@@ -19,23 +19,23 @@ extern f32 m2c_fbits;
 void copy_matrix(void *, void *); /* matched callee */
 void func_8021BA1C();
 void math_mtx4Mult();
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void func_80287DF8(void *, f32); /* matched callee */
 s32 func_802AA268(u8 *, s32, s32, f32); /* matched callee */
 s32 func_802AECE0();
 s32 func_802AED18();
 void func_802AFEC8();
 void func_802AFEF0(u8 *, s32, f32, f32, f32); /* matched callee */
-s32 func_802B0004(s32, f32); /* matched callee */
+s32 classifyAbsDistanceBand(s32, f32); /* matched callee */
 void func_802BCE4C();
 f32 func_802D2574();
 s32 func_802AB0D4();
 s32 func_802AB150();
 s32 func_802AB584();
-u8 *func_802AED6C();
-u8 *func_802AEDD4();
+u8 *getAuxSlot();
+u8 *getObjectSlot();
 f32 func_802AEE88(u8 *, s32, f32);            /* extern */
-s32 func_802AF29C(u8 *, s32 *, s32 *, s32, f32, s32, s32); /* extern */
+s32 lockOnTarget(u8 *, s32 *, s32 *, s32, f32, s32, s32); /* extern */
 s32 func_802B01E0(u8 *, f32);                       /* extern */
 s32 classifyOffsetBand(u8 *, f32, s32 *, s32 *);     /* extern */
 s32 func_802C5364(u8 *, f32, s32, s32 *, f32); /* extern */
@@ -46,14 +46,14 @@ s32 func_802D645C(u8 *, f32);                   /* extern */
 s32 func_802DAB10();
 s32 func_802DABD0();
 s32 func_802DFB18();
-s32 func_802E4034();
+s32 updateVehicleAimPoint();
 s32 func_802E7914();
 s32 func_802E7DF8();
 s32 func_802E7E30();
 s32 func_802E7E68();
 s32 func_802E8628();
 s32 func_802FD264();
-s32 func_803021B8();
+s32 startSoundEmitter();
 s32 func_80302394();
 s32 func_80302558();
 s32 func_803026EC();
@@ -67,7 +67,7 @@ s32 func_803169EC();
 f32 func_803173C4();
 s32 func_80317D90();
 f32 func_80318100();
-f32 func_80318194();
+f32 updateTargetLink();
 f32 func_803181E8();
 f32 func_80318490();
 s32 func_80318784();
@@ -434,7 +434,7 @@ s32 __repair_phase_temp_s0;
     f32 temp;
 
     arg2_late = arg2;
-    sp2D8 = func_80318194();
+    sp2D8 = updateTargetLink();
     temp = (((Rec_func_802E557C_arg0 *) arg0)->m4C) / (((Rec_func_802E557C_arg0 *) arg0)->m48);
     temp_s1 = sGameMode;
     sp2D4 = temp;
@@ -472,8 +472,8 @@ s32 __repair_phase_temp_s0;
     M2C_FIELD(temp_a3_6, s32 (**)(u8 *, s32 *), 0x64)(&arg0[(((Rec_func_802E557C_temp_a3_6 *) temp_a3_6)->m60)], &sp35C);
     temp_a3_7 = (((Rec_func_802E557C_arg0 *) arg0)->m1A0);
     M2C_FIELD(temp_a3_7, s32 (**)(u8 *, s32 *), 0x64)(&arg0[(((Rec_func_802E557C_temp_a3_7 *) temp_a3_7)->m60)], &sp31C);
-    func_8022A0D0(&sp35C, 0.0f, -15.0f, 2.0f);
-    func_8022A0D0(&sp31C, 0.0f, 15.0f, -1.0f);
+    mtxTranslateBy(&sp35C, 0.0f, -15.0f, 2.0f);
+    mtxTranslateBy(&sp31C, 0.0f, 15.0f, -1.0f);
     temp_fs0 = ((((Rec_func_802E557C_arg0 *) arg0)->m7BC) * 20.0f) * D_80343F0C[0];
     temp_fs1 = ((((Rec_func_802E557C_arg0 *) arg0)->m7C0) * 20.0f) * D_80343F0C[0];
     mtxRotateAxis(&sp2DC, temp_fs0, 0x7A);
@@ -504,7 +504,7 @@ s32 __repair_phase_temp_s0;
             }
         }
     }
-    if ((func_80317D90(func_802AEDD4(temp_a2, 1, temp_a2)) != 0) && ((((Rec_func_802E557C_arg0 *) arg0)->m968) != 0))
+    if ((func_80317D90(getObjectSlot(temp_a2, 1, temp_a2)) != 0) && ((((Rec_func_802E557C_arg0 *) arg0)->m968) != 0))
     {
         temp_s1_2 = func_8030A56C(func_80318784(arg0) & 0xFF, temp_s1) & 0xFF;
         if ((((Rec_func_802E557C_arg0 *) arg0)->m4C) <= 1.0f)
@@ -545,14 +545,14 @@ s32 __repair_phase_temp_s0;
         else if ((sp2D4 < 0.5f) && ((((Rec_func_802E557C_arg0 *) arg0)->m959) == 0))
         {
             s32 temp_v0_4;
-            if (func_802AEDD4(D_8032B734, 1) == arg0)
+            if (getObjectSlot(D_8032B734, 1) == arg0)
             {
                 func_802E7E30(arg0);
             }
             else if ((((Rec_func_802E557C_arg0 *) arg0)->m968) != 0)
             {
                 s32 temp_v0_4;
-                temp_s0 = func_802B01E0(D_8032B734, func_80319220(func_802AEDD4(D_8032B734, 1), arg0));
+                temp_s0 = func_802B01E0(D_8032B734, func_80319220(getObjectSlot(D_8032B734, 1), arg0));
                 if (func_80318784(arg0) != 2)
                 {
                     func_802E7E30(arg0);
@@ -579,16 +579,16 @@ s32 __repair_phase_temp_s0;
                     func_80302908(D_8032B734 + 0x8F4, temp_s0, temp_fs0, 0x3F800000);
                     func_80302908(D_8032B734 + 0x8F4, 0x96, temp_fs0, 0x3F800000);
                 }
-                if (D_80343F28 < func_80318490(func_802AEDD4(D_8032B734, 1), arg0))
+                if (D_80343F28 < func_80318490(getObjectSlot(D_8032B734, 1), arg0))
                 {
-                    temp_v0_4 = func_802B0004((s32) D_8032B734, func_80318490(func_802AEDD4(D_8032B734, 1), arg0));
+                    temp_v0_4 = classifyAbsDistanceBand((s32) D_8032B734, func_80318490(getObjectSlot(D_8032B734, 1), arg0));
                     if (temp_v0_4 != 0xFF)
                     {
                         func_80302908(D_8032B734 + 0x8F4, 0x97, temp_fs0, 0x3F800000);
                         func_80302908(D_8032B734 + 0x8F4, temp_v0_4, temp_fs0, 0x3F800000);
                     }
                 }
-                classifyOffsetBand(D_8032B734, func_80318100(func_802AEDD4(D_8032B734, 1), arg0), &sp2CC, &sp2C8);
+                classifyOffsetBand(D_8032B734, func_80318100(getObjectSlot(D_8032B734, 1), arg0), &sp2CC, &sp2C8);
                 if (sp2CC != 0x3B)
                 {
                     func_80302908(D_8032B734 + 0x8F4, 0x98, temp_fs0, 0x3F800000);
@@ -617,15 +617,15 @@ s32 __repair_phase_temp_s0;
             if (func_802AECE0(D_8032B734, (s32) arg0) != 0xA)
             {
                 func_802AFEC8(D_8032B734, (s32) arg0, 0xA);
-                func_802E4034(arg0, &sp39C);
+                updateVehicleAimPoint(arg0, &sp39C);
             }
             if (sGameMode == 0xC)
             {
                 if ((((Rec_func_802E557C_arg0 *) arg0)->m940) == 0)
                 {
       s32 sp1C0[16];
-                    temp_s0_2 = func_802AED6C(D_8032B734, 1);
-                    temp_s1_3 = func_802AED6C(D_8032B734, 2);
+                    temp_s0_2 = getAuxSlot(D_8032B734, 1);
+                    temp_s1_3 = getAuxSlot(D_8032B734, 2);
                     func_802BCE4C(temp_s0_2, 0);
                     func_802BCE4C(temp_s1_3, 0);
                     (((Rec_func_802E557C_arg0 *) arg0)->m940) = 1U;
@@ -639,9 +639,9 @@ s32 __repair_phase_temp_s0;
                     M2C_FIELD(&sp1C0[0], s32 *, 0x18) = (s32) (((Rec_func_802E557C_hoist_D_80327C38 *) hoist_D_80327C38)->m18);
                     func_803036F8(D_8032B734 + 0x6B8, 0x1A, (&sp1C0[0])[D_80348B9F]);
                 }
-                if (func_802AEDD4(D_8032B734, 1) != arg0)
+                if (getObjectSlot(D_8032B734, 1) != arg0)
                 {
-                    temp_v0_5 = func_802AEDD4(D_8032B734, 1);
+                    temp_v0_5 = getObjectSlot(D_8032B734, 1);
                     temp_a3_10 = (((Rec_func_802E557C_temp_v0_5 *) temp_v0_5)->m1A0);
                     M2C_FIELD(temp_a3_10, s32 (**)(void *, s32 *), 0x64)((((Rec_func_802E557C_temp_a3_10 *) temp_a3_10)->m60) + temp_v0_5, &sp140);
                     copy_matrix(&sp180, &sp140);
@@ -649,13 +649,13 @@ s32 __repair_phase_temp_s0;
                     math_mtx4Identity(&sp180);
                     sp1B8 = sp1E4;
                     mtxRotateAxis(&sp180, (((Rec_func_802E557C_arg0 *) arg0)->m7D4), 0x7A);
-                    func_8022A0D0(&sp180, 0.0f, 50.0f, 0.0f);
-                    func_802AFEF0(D_8032B734, func_802AEDD4(D_8032B734, 1), sp1B0, sp1B4, sp1B8);
+                    mtxTranslateBy(&sp180, 0.0f, 50.0f, 0.0f);
+                    func_802AFEF0(D_8032B734, getObjectSlot(D_8032B734, 1), sp1B0, sp1B4, sp1B8);
                     (((Rec_func_802E557C_arg0 *) arg0)->m7D4) += D_80343F2C;
                 }
-                if (func_802AEDD4(D_8032B734, 2) != arg0)
+                if (getObjectSlot(D_8032B734, 2) != arg0)
                 {
-                    temp_v0_6 = func_802AEDD4(D_8032B734, 2);
+                    temp_v0_6 = getObjectSlot(D_8032B734, 2);
                     temp_a3_11 = (((Rec_func_802E557C_temp_v0_6 *) temp_v0_6)->m1A0);
                     M2C_FIELD(temp_a3_11, s32 (**)(void *, s32 *), 0x64)((((Rec_func_802E557C_temp_a3_11 *) temp_a3_11)->m60) + temp_v0_6, &spBC);
                     copy_matrix(&spFC, &spBC);
@@ -663,17 +663,17 @@ s32 __repair_phase_temp_s0;
                     math_mtx4Identity(&spFC);
                     sp134 = sp1E4;
                     mtxRotateAxis(&spFC, (((Rec_func_802E557C_arg0 *) arg0)->m7D4), 0x7A);
-                    func_8022A0D0(&spFC, 0.0f, 50.0f, 0.0f);
-                    func_802AFEF0(D_8032B734, func_802AEDD4(D_8032B734, 2), sp12C, sp130, sp134);
+                    mtxTranslateBy(&spFC, 0.0f, 50.0f, 0.0f);
+                    func_802AFEF0(D_8032B734, getObjectSlot(D_8032B734, 2), sp12C, sp130, sp134);
                     (((Rec_func_802E557C_arg0 *) arg0)->m7D4) += D_80343F30;
                 }
             }
         }
         math_mtx4Mult(&sp270, &sp39C, arg0 + 0x548);
         math_mtx4Mult(&sp230, &sp39C, arg0 + 0x588);
-        sp228 = func_802AF29C(D_8032B734, &sp270, &sp35C, 0, 2.0f, (((Rec_func_802E557C_arg0 *) arg0)->m14), 1);
-        temp_s0 = func_802AF29C(D_8032B734, &sp230, &sp31C, 0, 2.0f, (((Rec_func_802E557C_arg0 *) arg0)->m14), 1);
-        temp_v0_7 = func_802AF29C(D_8032B734, &sp39C, sp58, 0, 2.0f, (((Rec_func_802E557C_arg0 *) arg0)->m14), 1);
+        sp228 = lockOnTarget(D_8032B734, &sp270, &sp35C, 0, 2.0f, (((Rec_func_802E557C_arg0 *) arg0)->m14), 1);
+        temp_s0 = lockOnTarget(D_8032B734, &sp230, &sp31C, 0, 2.0f, (((Rec_func_802E557C_arg0 *) arg0)->m14), 1);
+        temp_v0_7 = lockOnTarget(D_8032B734, &sp39C, sp58, 0, 2.0f, (((Rec_func_802E557C_arg0 *) arg0)->m14), 1);
         temp_t3 = sp228 != 0;
         if (((temp_t3 != 0) || (temp_s0 != 0) || (temp_v0_7 != 0)) && ((sp4C[2] = temp_t3, (func_80309D2C() == 0)) || ((sp228 != 5) && (temp_s0 != 5) && (temp_v0_7 != 5))) && ((sp4C[1] == 3) || ((temp_t3 != 0) && (sp228 != 2)) || ((temp_s0 != 0) && (temp_s0 != 2)) || ((temp_v0_7 != 0) && (temp_v0_7 != 2))))
         {
@@ -712,7 +712,7 @@ s32 __repair_phase_temp_s0;
                 if ((temp_a0_2 != NULL) && (func_80317D90(temp_a0_2) != 0))
                 {
                     temp_fs1_2 = func_80318490(arg0, M2C_FIELD(&D_8032B734[temp_s0], u8 **, 0x6F94));
-                    temp_fs0 = func_80318194(M2C_FIELD(&D_8032B734[temp_s0], u8 **, 0x6F94));
+                    temp_fs0 = updateTargetLink(M2C_FIELD(&D_8032B734[temp_s0], u8 **, 0x6F94));
                     temp_fv0_2 = func_803181E8(M2C_FIELD(&D_8032B734[temp_s0], u8 **, 0x6F94));
                     if ((temp_fs1_2 < (temp_fs0 * temp_fv0_2 * temp_fv0_2 * D_80343F34[0])) && (func_803173C4(arg0, M2C_FIELD(&D_8032B734[temp_s0], u8 **, 0x6F94)) < D_80343F38))
                     {
@@ -734,7 +734,7 @@ s32 __repair_phase_temp_s0;
                 if ((temp_a0_3 != NULL) && (func_80317D90(temp_a0_3) != 0))
                 {
                     temp_fs1_3 = func_80318490(arg0, M2C_FIELD(&D_8032B734[__repair_phase_temp_s0], u8 **, 0x6EEC));
-                    temp_fs0 = func_80318194(M2C_FIELD(&D_8032B734[__repair_phase_temp_s0], u8 **, 0x6EEC));
+                    temp_fs0 = updateTargetLink(M2C_FIELD(&D_8032B734[__repair_phase_temp_s0], u8 **, 0x6EEC));
                     temp_fv0_3 = func_803181E8(M2C_FIELD(&D_8032B734[__repair_phase_temp_s0], u8 **, 0x6EEC));
                     if ((temp_fs1_3 < (temp_fs0 * temp_fv0_3 * temp_fv0_3 * D_80343F40[0])) && (func_803173C4(arg0, M2C_FIELD(&D_8032B734[__repair_phase_temp_s0], u8 **, 0x6EEC)) < D_80343F44))
                     {
@@ -753,7 +753,7 @@ s32 __repair_phase_temp_s0;
             if ((temp_a0_5 != NULL) && (func_80317D90(temp_a0_5) != 0))
             {
                 temp_fs1_4 = func_80318490(arg0, D_8032B734 + 0x4E3C);
-                temp_fs0 = func_80318194(D_8032B734 + 0x4E3C);
+                temp_fs0 = updateTargetLink(D_8032B734 + 0x4E3C);
                 temp_fv0_4 = func_803181E8(D_8032B734 + 0x4E3C);
                 if ((temp_fs1_4 < (temp_fs0 * temp_fv0_4 * temp_fv0_4 * D_80343F4C[0])) && (func_803173C4(arg0, D_8032B734 + 0x4E3C) < D_80343F50))
                 {
@@ -765,7 +765,7 @@ s32 __repair_phase_temp_s0;
         else if ((arg0 == (temp_a2_2 + 0x4E3C)) && (temp_a0_4 != NULL) && (func_80317D90(temp_a0_4) != 0))
         {
             temp_fs1_5 = func_80318490(arg0, D_8032B734 + 0x365C);
-            temp_fs0 = func_80318194(D_8032B734 + 0x365C);
+            temp_fs0 = updateTargetLink(D_8032B734 + 0x365C);
             temp_fv0_5 = func_803181E8(D_8032B734 + 0x365C);
             if ((temp_fs1_5 < (temp_fs0 * temp_fv0_5 * temp_fv0_5 * D_80343F58[0])) && (func_803173C4(arg0, D_8032B734 + 0x365C) < D_80343F5C))
             {
@@ -777,7 +777,7 @@ s32 __repair_phase_temp_s0;
     else if (sp4C[1] != 9)
     {
         s32 temp_v0_9;
-        temp_v0_9 = func_802AF29C(D_8032B734, sp58, &sp39C, 0, 2.0f, (((Rec_func_802E557C_arg0 *) arg0)->m14), 1);
+        temp_v0_9 = lockOnTarget(D_8032B734, sp58, &sp39C, 0, 2.0f, (((Rec_func_802E557C_arg0 *) arg0)->m14), 1);
         if ((temp_v0_9 != 0) && ((func_80309D2C() == 0) || (temp_v0_9 != 5)) && ((sp4C[1] == 3) || ((temp_v0_9 != 0) && (temp_v0_9 != 2))))
         {
             temp_v0_10 = (((Rec_func_802E557C_arg0 *) arg0)->mC);
@@ -827,7 +827,7 @@ s32 __repair_phase_temp_s0;
                 M2C_FIELD(temp_a2_4, s32 (**)(void *), 0x7C)((((Rec_func_802E557C_temp_a2_4 *) temp_a2_4)->m78) + temp_a3_17 + 0x50);
                 func_803169EC((((Rec_func_802E557C_arg0 *) arg0)->m774), 0);
                 temp_s0_4 = arg0 + 0x780;
-                func_803021B8(D_8032B734 + 0x8F4, temp_s0_4, 0x23, func_80305E10(0x1388, 0), 0x38);
+                startSoundEmitter(D_8032B734 + 0x8F4, temp_s0_4, 0x23, func_80305E10(0x1388, 0), 0x38);
                 func_80302558(D_8032B734 + 0x8F4, temp_s0_4, &sp39C);
                 (((Rec_func_802E557C_arg0 *) arg0)->m790) = 1U;
             }
@@ -836,8 +836,8 @@ s32 __repair_phase_temp_s0;
                 func_802AFEC8(D_8032B734, (s32) arg0, 0xA);
                 (((Rec_func_802E557C_arg0 *) arg0)->m5F4) = (f32) (arg1 + 0.25f);
                 (((Rec_func_802E557C_arg0 *) arg0)->m5F0) = (f32) (arg1 + 7.0f);
-                func_802E4034(arg0, &sp39C);
-                func_8022A0D0(&sp39C, 0.0f, -sp2D8 * 0.25f, 0.0f);
+                updateVehicleAimPoint(arg0, &sp39C);
+                mtxTranslateBy(&sp39C, 0.0f, -sp2D8 * 0.25f, 0.0f);
                 temp_v0_11 = (((Rec_func_802E557C_arg0 *) arg0)->mC);
                 temp_a3_18 = (((Rec_func_802E557C_temp_v0_11 *) temp_v0_11)->mD8);
                 M2C_FIELD(temp_a3_18, s32 (**)(void *, s32 *), 0xAC)((((Rec_func_802E557C_temp_a3_18 *) temp_a3_18)->mA8) + temp_v0_11, &sp39C);
@@ -910,7 +910,7 @@ s32 __repair_phase_temp_s0;
             {
                 s32 var_a2;
                 temp_s0_5 = arg0 + 0x788;
-                if (func_803021B8(D_8032B734 + 0x8F4, temp_s0_5, 0x27, func_80305E10(0x1388, 0), 0x38) != 0)
+                if (startSoundEmitter(D_8032B734 + 0x8F4, temp_s0_5, 0x27, func_80305E10(0x1388, 0), 0x38) != 0)
                 {
                     func_803026EC(D_8032B734 + 0x8F4, temp_s0_5, 0);
                 }
@@ -928,7 +928,7 @@ s32 __repair_phase_temp_s0;
             else if (((((Rec_func_802E557C_arg0 *) arg0)->m5F9) != 0) && ((((Rec_func_802E557C_arg0 *) arg0)->m5EC) < arg1))
             {
                 temp_s0_6 = arg0 + 0x788;
-                if (func_803021B8(D_8032B734 + 0x8F4, temp_s0_6, 0x27, func_80305E10(0x1388, 0), 0x38) != 0)
+                if (startSoundEmitter(D_8032B734 + 0x8F4, temp_s0_6, 0x27, func_80305E10(0x1388, 0), 0x38) != 0)
                 {
                     func_803026EC(D_8032B734 + 0x8F4, temp_s0_6, 0);
                 }

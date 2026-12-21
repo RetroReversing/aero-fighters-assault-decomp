@@ -8,8 +8,8 @@ void func_802957F8(void *, f32);
 void func_80295804(void *, f32);
 s32 func_802AA268(u8 *, s32, s32, f32);
 void func_80302558(s32, void *, s32);
-s32 func_8021B4B0(s32, s32, void *);
-s32 func_8022A0D0(void *, s32, f32, s32);
+s32 getEntityPartMatrix(s32, s32, void *);
+s32 mtxTranslateBy(void *, s32, f32, s32);
 f32 func_8023499C();
 s32 func_8029583C(void *, s32, s32);
 void *func_802AA674(u8 *, void *, f32, s32, f32, f32, s32, s32, s32);
@@ -17,9 +17,9 @@ f32 func_802AEE88(u8 *, f32, f32);
 s32 func_802AF580(u8 *, void *, s32, s32, f32, s32, s32);
 s32 mtxRotateAxis(void *, f32, s32);
 s32 func_803207A4(void *, s32);
-s32 func_803208E4(void *, s32, void *);
+s32 updateActorShadow(void *, s32, void *);
 extern u8 sGameMode;
-extern u8 *D_8033E63C;
+extern u8 *sGameState;
 
 u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
     f32 sp84;
@@ -48,8 +48,8 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
     }
     sp40 = temp_a1;
     copy_matrix(sp90, temp_a1);
-    func_8022A0D0(sp40, 0, *(f32 *)(arg0 + 0x84) * arg2, 0);
-    func_80302558((s32) (D_8033E63C + 0x8F4), arg0 + 0x64, (s32) sp40);
+    mtxTranslateBy(sp40, 0, *(f32 *)(arg0 + 0x84) * arg2, 0);
+    func_80302558((s32) (sGameState + 0x8F4), arg0 + 0x64, (s32) sp40);
     temp_v0 = *(s16 *)(arg0 + 0x80);
     {
       f32 sp88;
@@ -74,7 +74,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                   func_80287DC8(*(s8 **)(arg0 + 0xF0));
                   func_8022AA40();
                   func_80287DF8(*(s8 **)(arg0 + 0xF0), *(f32 *)(arg0 + 0xC8) * arg2);
-                  spD0 = func_802AF580(D_8033E63C, sp40, 0x42000000, *(s32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);
+                  spD0 = func_802AF580(sGameState, sp40, 0x42000000, *(s32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);
                   break;
               }
               break;
@@ -85,7 +85,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                   spD7 = 0;
                   temp_v0_2 = *(s32 *)(arg0 + 0x60);
                   if (temp_v0_2 == 0xE) {
-                      temp_v0_3 = func_802AA674(D_8033E63C, sp40, *(f32 *)(arg0 + 0x84), 0x40C00000, 50.0f, 3.0f, *(s32 *)(arg0 + 0x4C), 0x16, 1);
+                      temp_v0_3 = func_802AA674(sGameState, sp40, *(f32 *)(arg0 + 0x84), 0x40C00000, 50.0f, 3.0f, *(s32 *)(arg0 + 0x4C), 0x16, 1);
                       if (temp_v0_3 != NULL) {
                           sp58 = temp_v0_3;
                           func_8029583C(temp_v0_3, 0, 1);
@@ -129,7 +129,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
               *(f32 *)(arg0 + 0xB8) = *(f32 *)(arg0 + 0xB8) + sp84;
               *(f32 *)(arg0 + 0xBC) = *(f32 *)(arg0 + 0xBC) + sp88;
               *(f32 *)(arg0 + 0xC0) = *(f32 *)(arg0 + 0xC0) + sp8C;
-              temp_v0_9 = func_802AF580(D_8033E63C, sp40, 0x41800000, *(s32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);
+              temp_v0_9 = func_802AF580(sGameState, sp40, 0x41800000, *(s32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);
               spD0 = temp_v0_9;
               if (temp_v0_9 != 0) {
                   *(f32 *)(arg0 + 0x5C) = *(f32 *)(arg0 + 0x58);
@@ -137,7 +137,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                   temp_v0_9 = *(s32 *)(arg0 + 0x60);
                   switch (temp_v0_9) {
                       case 0xe:
-                          temp_v0_7 = func_802AA674(D_8033E63C, sp40, *(f32 *)(arg0 + 0x84), 0x40C00000, 50.0f, 3.0f, *(s32 *)(arg0 + 0x4C), 0x16, 1);
+                          temp_v0_7 = func_802AA674(sGameState, sp40, *(f32 *)(arg0 + 0x84), 0x40C00000, 50.0f, 3.0f, *(s32 *)(arg0 + 0x4C), 0x16, 1);
                           if (temp_v0_7 != NULL) {
                               sp58 = temp_v0_7;
                               func_8029583C(temp_v0_7, 0x1A7, 0);
@@ -146,31 +146,31 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                           }
                           break;
                       case 0xf:
-                          temp_v0_6 = func_802AA268(D_8033E63C, (s32) sp40, 0, 0.7f);
+                          temp_v0_6 = func_802AA268(sGameState, (s32) sp40, 0, 0.7f);
                           if (temp_v0_6 != 0) {
                               func_80287DF8((void *) temp_v0_6, 12.0f + (func_8023499C(*(s32 *)(arg0 + 0x4)) * 2.0f));
                           }
                           break;
                   }
               }
-              func_8021B4B0(*(s32 *)(arg0 + 0x4), 0, sp40);
+              getEntityPartMatrix(*(s32 *)(arg0 + 0x4), 0, sp40);
               break;
       }
       if (spD0 != 0) {
           spD7 = 0;
           func_803207A4(arg0, 0);
-          func_803208E4(arg0, spD0, sp40);
+          updateActorShadow(arg0, spD0, sp40);
       }
-      if (((*(f32 *)(arg0 + 0xC0) - func_802AEE88(D_8033E63C, *(f32 *)(arg0 + 0xB8), *(f32 *)(arg0 + 0xBC))) <= 0.0f) && (sGameMode != 7)) {
+      if (((*(f32 *)(arg0 + 0xC0) - func_802AEE88(sGameState, *(f32 *)(arg0 + 0xB8), *(f32 *)(arg0 + 0xBC))) <= 0.0f) && (sGameMode != 7)) {
           spD7 = 0;
           func_803207A4(arg0, 0);
-          func_803208E4(arg0, 5, sp40);
+          updateActorShadow(arg0, 5, sp40);
       }
       *(f32 *)(arg0 + 0x5C) = *(f32 *)(arg0 + 0x5C) + arg2;
       if (*(f32 *)(arg0 + 0x58) < *(f32 *)(arg0 + 0x5C)) {
           spD7 = 0;
           func_803207A4(arg0, 0);
-          func_803208E4(arg0, 0, sp40);
+          updateActorShadow(arg0, 0, sp40);
       }
       return spD7;
     }

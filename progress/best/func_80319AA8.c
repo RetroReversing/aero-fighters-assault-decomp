@@ -3,7 +3,7 @@ void func_80302908(void *, s32, f32, f32);
 void func_803029FC(s32);
 u8 func_80317D90(void *);
 s32 func_80318784(void *);
-void *func_802AEDD4(void *, s32);
+void *getObjectSlot(void *, s32);
 s32 func_802E4544(s32);
 extern u8 D_8032B714;
 extern u8 D_8032B718;
@@ -42,7 +42,7 @@ s32 func_80319AA8(u8 *arg0) {
       temp_v1 = *(s32 *)(*(u8 **)(D_8032B734 + var_s3 + 0x6EEC) + 0x18);
       if (func_802E4544(*(s32 *)(D_8032B734 + var_s0 + 0x6F94)) != 0)
       {
-                            if (func_80318784(func_802AEDD4(D_8032B734, 1)) != temp_v1) {
+                            if (func_80318784(getObjectSlot(D_8032B734, 1)) != temp_v1) {
                                 switch (temp_v1) {
                                 case 3:
                                     if (D_8032B714 == 0) {

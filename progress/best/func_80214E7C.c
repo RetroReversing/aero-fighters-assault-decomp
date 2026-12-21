@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 s32 func_802164C8(f32, f32, f32, f32, f32, f32, f32, f32); /* extern */
 M2C_UNK func_802165D0(f32, f32, f32, f32, void *);  /* extern */
 f32 func_8022AA40(f32, f32);                        /* extern */
-M2C_UNK func_80231C58(s32, M2C_UNK *, M2C_UNK *);   /* extern */
-M2C_UNK func_80234D30(void *, void *);              /* extern */
+M2C_UNK uvSysPropsCheckCapacity(s32, M2C_UNK *, M2C_UNK *);   /* extern */
+M2C_UNK vec3Normalize(void *, void *);              /* extern */
 extern void *gChanState;
 extern s32 gLastHitPacked;
 extern s32 gHitCount;
@@ -76,7 +76,7 @@ loop_2:
                     M2C_FIELD(temp_s0_2, f32 *, 0) = (f32) (arg0 - M2C_FIELD(temp_s1, f32 *, 0x30));
                     M2C_FIELD(temp_s0_2, f32 *, 4) = (f32) (arg1 - M2C_FIELD(temp_s1, f32 *, 0x34));
                     M2C_FIELD(temp_s0_2, f32 *, 8) = (f32) (arg2 - M2C_FIELD(temp_s1, f32 *, 0x38));
-                    func_80234D30(temp_s0_2, temp_s0_2);
+                    vec3Normalize(temp_s0_2, temp_s0_2);
                     temp_fv0_2 = M2C_FIELD(temp_s0_2, f32 *, 0);
                     temp_fv1 = M2C_FIELD(temp_s0_2, f32 *, 4);
                     temp_fa1 = M2C_FIELD(temp_s0_2, f32 *, 8);
@@ -89,7 +89,7 @@ loop_2:
                     }
                     gHitCount = gHitCount + 1;
                     if (gHitCount >= (s32) M2C_FIELD(&gPoolConfig, u16 *, 0x18)) {
-                        func_80231C58(gHitCount, "DB_NQUERIES", &gHitQueryCapacity);
+                        uvSysPropsCheckCapacity(gHitCount, "DB_NQUERIES", &gHitQueryCapacity);
                         gHitCount -= 1;
                     }
                     goto block_14;

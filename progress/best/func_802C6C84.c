@@ -11,7 +11,7 @@ void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 void func_80309B08(s32, s32, s32);
 typedef struct { s32 v[7]; } S7;
 extern S7 D_80326B24;
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern f32 D_80341E90;
 extern f32 D_80341E94;
 extern f32 D_80341E98;
@@ -23,7 +23,7 @@ s32 func_802C6C84(u8 *arg0, s32 arg1, f32 arg2) {
     S7 sp30;
     s8 *temp;
 
-    *(void **)(arg0 + 0x14) = D_8032AA74;
+    *(void **)(arg0 + 0x14) = gSlotBase;
     *(s32 *)(arg0 + 0x24) = 0xE;
     *(f32 *)(arg0 + 0x18) = arg2;
     *(f32 *)(arg0 + 0x1C) = 0.0f;

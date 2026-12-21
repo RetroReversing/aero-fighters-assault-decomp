@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021E66C();
+s32 setTextFontIndex();
 s32 update_rgba();
 s32 func_8021E83C();
 s32 drawTextAt();
@@ -44,7 +44,7 @@ void func_802CA8E4(void *arg0) {
     if ((s32) *temp_v0 >= 2) {
         *temp_v0 = 1;
     }
-    func_8021E66C(0);
+    setTextFontIndex(0);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt(0x28, 0x7E, D_80327290);
     drawTextAt(0x28, 0x74, D_803272A8);

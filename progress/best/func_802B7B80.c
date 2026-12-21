@@ -1,21 +1,21 @@
-s32 func_8021E66C(s32);
+s32 setTextFontIndex(s32);
 s32 drawTextAt(s32, s32, s32 *);
 s32 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
 s32 func_80221B2C(void *);
 s32 func_80222E98(f32 *, s32);
-s32 func_802230E4();
+s32 gfxPopMatrix();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
-s32 func_802233EC(s32);
+s32 uvGfxStateSetFlags(s32);
 s32 uvGfxStateClearFlags(s32);
-s32 func_80223468(s32);
+s32 gfxSetRenderMode(s32);
 s32 copy_matrix(f32 *, s32);
 s32 math_mtx4Ortho(void *, f32, f32, f32, f32);
 s32 func_8023072C(void *, void *, u8);
 s32 func_8023413C(s32);
-s32 func_802AEDD4();
+s32 getObjectSlot();
 u8 func_802AEE08(s32, s32);
 s32 func_802B8708(void *, f32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, s32);
 f32 func_802C51C4(s32);
@@ -95,7 +95,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
         math_mtx4Ortho(&spC8, 16.0f, 304.0f, 16.0f, 224.0f);
         func_80221B2C(&spC8);
         uvGfxStateClearFlags(0x400000);
-        func_802233EC(0x800000);
+        uvGfxStateSetFlags(0x800000);
         copy_matrix(&sp174, *(s32 *)((u8 *)arg0 + 0) + 0x7174);
         math_mtx4Identity(&sp134);
         sp134 = sp174;
@@ -113,7 +113,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
             var_fa0 = D_80341708;
         }
         sp1B4 = var_fa0;
-        if (func_802AEDD4(var_fa0, 0, *(s32 *)((u8 *)arg0 + 0), 1) == *(s32 *)((u8 *)arg0 + 4)) {
+        if (getObjectSlot(var_fa0, 0, *(s32 *)((u8 *)arg0 + 0), 1) == *(s32 *)((u8 *)arg0 + 4)) {
             if (sGameMode == 0xC) {
                 var_fs0 = 0.0f;
             } else {
@@ -134,7 +134,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
             var_s4 = 0x1F;
             var_v0 = 0x3C;
         }
-        func_80223468(0x90);
+        gfxSetRenderMode(0x90);
         uvVtxSavePos();
         temp_ft5 = (s32) (42.0f - var_fs0);
         geomVtxRecAppend(var_s4, temp_ft5, 0, 0, 0, 0, 0xFF, 0, 0x64);
@@ -160,7 +160,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
         spB8 = D_80326840;
         spB0 = D_80326848;
         spA8[0] = D_80326850;
-        func_80223468(0x8A);
+        gfxSetRenderMode(0x8A);
         var_s1 = &spA8[0];
         sp74 = 0;
         spEnd = &var_s1[arg2];
@@ -210,7 +210,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
                 var_s4_3 = 0x1C;
             }
             sp120 = var_s4_3 + 8;
-            if (func_802AEDD4(1) == *(s32 *)((u8 *)arg0 + 4)) {
+            if (getObjectSlot(1) == *(s32 *)((u8 *)arg0 + 4)) {
                 if (sGameMode == 0xC) {
                     var_fs0_2 = 10.0f;
                 } else {
@@ -221,7 +221,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
             }
             var_s4_3 = (s32) ((f32) var_s4_3 - var_fs0_2);
             sp120 = (s32) ((f32) sp120 - var_fs0_2);
-            func_80223468(0x89);
+            gfxSetRenderMode(0x89);
             uvVtxSavePos();
             geomVtxRecAppend(var_s5_3, var_s4_3, 0, 0, 0, 0, 0xFF, 0, 0x64);
             temp_t0 = arg1 * 4;
@@ -277,14 +277,14 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
         if (*(s32 *)((u8 *)arg0 + 0x78) & 0x4000) {
             func_8023072C(&sp7C, &D_80326858, D_80348B98);
             update_rgba(0, 0xFF, 0, 0x64);
-            func_8021E66C(7);
+            setTextFontIndex(7);
             drawTextAt(0x16, 0x45, &sp7C);
             func_8023072C(&sp7C, &D_80326860, func_802AEE08(*(s32 *)((u8 *)arg0 + 0), 1));
             update_rgba(0xFF, 0xFF, 0xFF, 0x64);
-            func_8021E66C(4);
+            setTextFontIndex(4);
             drawTextAt(0x16, 0x12, &sp7C);
         }
-        func_802230E4();
+        gfxPopMatrix();
         uvGfxStatePop();
     }
 }

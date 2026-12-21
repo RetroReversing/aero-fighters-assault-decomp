@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_8021E66C();
+s32 setTextFontIndex();
 s32 update_rgba();
 s32 drawTextAt();
 s32 geomVtxRecAppend();
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
-s32 func_802233EC();
+s32 uvGfxStateSetFlags();
 s32 uvGfxStateClearFlags();
 s32 func_8023413C();
-s32 func_8028C9D0();
+s32 drawCenteredTextPair();
 extern char D_80323584[];
 extern char D_8032358C[];
 extern char D_80323590[];
@@ -36,7 +36,7 @@ extern char D_80323590[];
     
     
 
-    func_8028C9D0(briefing, D_80323584, M2C_FIELD(briefing, s32 *, 0x10));
+    drawCenteredTextPair(briefing, D_80323584, M2C_FIELD(briefing, s32 *, 0x10));
     uvGfxStateClearFlags(0x400000);
     uvVtxSavePos();
     geomVtxRecAppend(0x19, 0x15, 0, 0, 0, 0, 0x30, 0, 0xFF);
@@ -50,10 +50,10 @@ extern char D_80323590[];
     geomVtxRecAppend(0x124, 0x7D, 0, 0, 0, 0, 0x30, 0, 0xFF);
     geomVtxRecAppend(0xE3, 0x7D, 0, 0, 0, 0, 0x30, 0, 0xFF);
     uvVtxEndPoly();
-    func_802233EC(0x400000);
+    uvGfxStateSetFlags(0x400000);
     alphaByte = M2C_FIELD(briefing, f32 *, 0x12C) * 255.0f;
     update_rgba(0, 0xFF, 0, alphaByte & 0xFF);
-    func_8021E66C(1);
+    setTextFontIndex(1);
     textY = 0xB1;
     if (M2C_FIELD(briefing, s16 *, 0x12A) == 0) {
         i = 0;
@@ -94,7 +94,7 @@ extern char D_80323590[];
     if (M2C_FIELD(briefing, u8 *, 0x230) != 0) {
         func_8023413C(M2C_FIELD(briefing, s32 *, 0x234));
     }
-    func_8021E66C(0);
+    setTextFontIndex(0);
     update_rgba(0, 0xFF, 0, 0xFF);
     drawTextAt(0x1E, 0x18, D_8032358C);
     drawTextAt(0xBE, 0x18, D_80323590);

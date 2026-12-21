@@ -20,7 +20,7 @@ s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched ca
 void uvVtxSavePos(void); /* matched callee */
 f32 func_802AED5C(void *); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
-M2C_UNK func_80223468(M2C_UNK);                     /* extern */
+M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
 
 void func_8028F368(void *arg0_in) {
   void * arg0;
@@ -73,7 +73,7 @@ f32 __repair_phase_sp48;                                       /* compiler-manag
         temp_ft5_3 = 0x40;
     }
     sp6C[3] = temp_ft5_3;
-    func_80223468(0xFFF);
+    gfxSetRenderMode(0xFFF);
     uvVtxSavePos();
     temp_fa0 = (f32) 0x58;
     temp_fv0 = (f32) 0x82;
@@ -138,7 +138,7 @@ f32 __repair_phase_sp48;                                       /* compiler-manag
     temp_ft3_2 = 255.0f * temp_fv0;
     sp6C[1] = sp6C[2] = temp_fv1_3;
     sp6C[0] = temp_ft3_2;
-    func_80223468(0x5B);
+    gfxSetRenderMode(0x5B);
     uvVtxSavePos();
     temp_ft0_2 = (s32) sp6C[2];
     temp_ft2_3 = (s32) sp6C[1];
@@ -159,7 +159,7 @@ f32 __repair_phase_sp48;                                       /* compiler-manag
     geomVtxRecAppend(temp_a0_2, temp_s0, 0, 0x400, 0x400, 0xFF, 0, 0, __repair_phase_sp54);
     geomVtxRecAppend(temp_a0, temp_s0, 0, -0x400, 0x400, 0xFF, 0, 0, __repair_phase_sp54);
     uvVtxEndPoly();
-    func_80223468(0xFFF);
+    gfxSetRenderMode(0xFFF);
     temp_fv0 = func_802AED5C(M2C_FIELD(arg0, M2C_UNK **, 0));
     M2C_FIELD(arg0, f32 *, 0x30C) = (f32) (M2C_FIELD(arg0, f32 *, 0x30C) + temp_fv0);
     if (M2C_FIELD(arg0, f32 *, 0x30C) > 1.0f) {

@@ -1,6 +1,6 @@
 void func_8020672C(s32, f32, u8 *, s32, f32, f32, s32, f64, f64);
 s32 func_8020802C(void *, f32, f32, f32, f32);
-void func_8021178C(u16, s32, u8 *, s32);
+void uvModelGetProps(u16, s32, u8 *, s32);
 s32 func_8021C52C(void *, f32);
 void func_8021C5AC(void *, void *, s32);
 f32 func_8022AA40(f32);
@@ -45,7 +45,7 @@ void func_8021BE28(u8 *arg0, s32 arg1) {
                 debugPrintf(&sDobjsDrawModelNotInDatasetMsg, id, &spC7b);
                 goto next;
             }
-            func_8021178C(id, 5, &spC7, 0);
+            uvModelGetProps(id, 5, &spC7, 0);
             if (spC7 != arg1) goto next;
             v0 = (u8 *)gResourceDataBase + ((*(u16 **)(e + 4))[0] << 6);
             x = *(f32 *)(v0 + 0x30);

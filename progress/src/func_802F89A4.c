@@ -1,4 +1,4 @@
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern s32 D_80328BA4;
 extern s32 D_80328BD8;
 extern f32 D_80344580;
@@ -16,7 +16,7 @@ void func_802F89A4(s8 *arg0) {
     s32 temp_s2;
     s32 var_s0;
 
-    temp_s0 = D_8032AA74;
+    temp_s0 = gSlotBase;
     func_80207130(0);
     diff = (f32)(func_80207130(0) - (f64)*(f32 *)(arg0 + 0x28));
     temp_fa0 = *(f32 *)(*(s8 **)(arg0 + 0x48) + 0x18);

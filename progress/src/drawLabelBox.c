@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021E66C(M2C_UNK);                     /* extern */
+M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
 M2C_UNK update_rgba(u8, u8, u8, u8);              /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
@@ -28,6 +28,6 @@ void drawLabelBox(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     geomVtxRecAppend(0x19, 0xD1, 0, 0, 0, 0, 0, 0, 0xFF);
     uvVtxEndPoly();
     update_rgba(arg1, arg2, arg3, arg4);
-    func_8021E66C(0);
+    setTextFontIndex(0);
     drawTextAt(textCenteredX(arg0, 0x19, 0x126), 0xC3, arg0);
 }

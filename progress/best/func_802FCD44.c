@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 void copy_matrix(void *, void *); /* matched callee */
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
 void uvVtxSavePos(void); /* matched callee */
-void func_802230E4(void); /* matched callee */
+void gfxPopMatrix(void); /* matched callee */
 void uvGfxStatePush(void); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
-M2C_UNK func_80223108(M2C_UNK *);                   /* extern */
+M2C_UNK gfxMatrixHandleCreate(M2C_UNK *);                   /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
-M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
-M2C_UNK func_8022A210(M2C_UNK *, f32, f32, M2C_UNK); /* extern */
+M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
+M2C_UNK scaleMatrix(M2C_UNK *, f32, f32, M2C_UNK); /* extern */
 M2C_UNK func_802FD158(void *, M2C_UNK);             /* extern */
 extern f32 D_80344924;
 extern f32 D_80344928;
@@ -94,11 +94,11 @@ s32 __repair_phase_temp_t7;
             dead_count_2++;
             dead_count_3++;
  } while (0);
-        func_802233EC(0xE00000);
+        uvGfxStateSetFlags(0xE00000);
         func_802FD158(arg0, 1);
         copy_matrix(&sp60, arg0 + 4);
-        func_8022A210(&sp60, M2C_FIELD(arg0, f32 *, 0x88) - sp58, M2C_FIELD(arg0, f32 *, 0x8C) - sp5C, 0x3F800000);
-        func_80223108(&sp60);
+        scaleMatrix(&sp60, M2C_FIELD(arg0, f32 *, 0x88) - sp58, M2C_FIELD(arg0, f32 *, 0x8C) - sp5C, 0x3F800000);
+        gfxMatrixHandleCreate(&sp60);
         var_fv1 = 0.0f;
         temp_t7 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u8 *, 0x716D);
         var_fv0 = (f32) temp_t7;
@@ -123,7 +123,7 @@ block_20:
         geomVtxRecAppend(1, 1, 0, 0x200, 0x3E0, 0, 0, 0, sp38);
         geomVtxRecAppend(-1, 1, 0, -0x200, 0x3E0, 0, 0, 0, sp38);
         uvVtxEndPoly();
-        func_802230E4();
+        gfxPopMatrix();
         uvGfxStatePop();
     }
 }

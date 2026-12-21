@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8021E66C(s32); /* matched callee */
+void setTextFontIndex(s32); /* matched callee */
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
 void uvVtxSavePos(void); /* matched callee */
 void func_8022331C(void); /* matched callee */
@@ -32,7 +32,7 @@ M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_8022149C(f32 *);                       /* extern */
 M2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
-M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
 extern M2C_UNK D_803263F4;
 extern M2C_UNK D_80326404;
@@ -70,8 +70,8 @@ void drawPauseMenu(PauseMenuState *pause, u8 mode) {
     func_80221B2C(projMtx);
     math_mtx4Identity(viewMtx);
     func_8022149C(viewMtx);
-    func_802233EC(0x04C20000);
-    func_8021E66C(0);
+    uvGfxStateSetFlags(0x04C20000);
+    setTextFontIndex(0);
     if (pause->cursor == 0) {
         rowColours[1] = 0xFF;
         rowColours[0] = 0x80;

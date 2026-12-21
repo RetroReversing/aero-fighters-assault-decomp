@@ -1,7 +1,7 @@
 typedef struct { s32 w[0xF]; } Blk;
 
-void func_8022A210(void *, f32, f32, f32);
-s32 func_80228F38(void *, s32, s32, s32);
+void scaleMatrix(void *, f32, f32, f32);
+s32 mtxFixedToFloat(void *, s32, s32, s32);
 void *func_8022FB4C(void);
 extern void *gChanState;
 
@@ -29,14 +29,14 @@ __repair_addr = (char *)((s8 *)((struct __table_0_void_p *)(*(s32 *)((s8 *)gChan
         temp_fa0 = *(f32 *)(__repair_addr);
         *(Blk *)sp = *(Blk *)temp_t6;
         sp[0x11] = ((s32 *)temp_t6)[0xF];
-        func_80228F38(arg2, temp_t4, sp[2], sp[3]);
+        mtxFixedToFloat(arg2, temp_t4, sp[2], sp[3]);
         if (((struct __table_0_void_p *)(*(void **)((s8 *)gChanState + 0x1C)))->a[*(u16 *)m] != NULL) {
             v0_2 = ((struct __table_0_void_p *)(*(void **)((s8 *)gChanState + 0x1C)))->a[*(u16 *)m];
             if (temp_t4 == 0) {
                 fv0 = *(f32 *)((s8 *)v0_2 + 0x20) / temp_fa0;
                 fv1 = 1.0f / temp_fa0;
                 if (fv0 != 1.0f) {
-                    func_8022A210(arg2, fv0, fv0, fv0);
+                    scaleMatrix(arg2, fv0, fv0, fv0);
                 }
             } else {
                 fv1 = 1.0f / *(f32 *)((s8 *)v0_2 + 0x20);

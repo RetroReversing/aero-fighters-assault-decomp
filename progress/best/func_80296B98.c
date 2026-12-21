@@ -1,6 +1,6 @@
 #define FLD(p, t, o) (*(t *)((s8 *)(p) + (o)))
 void copy_matrix(void *, void *);
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 u8 func_80317D90(void *);
 f32 func_80318340(void *);
 void math_mtx4Identity(float *);
@@ -40,7 +40,7 @@ s32 func_80296B98(u8 *arg0_in, f32 arg1, f32 arg2) {
         }
         FLD(arg0, f32, 0x5B28) = FLD(arg0, f32, 0x5B28) + arg2;
         mtxRotateAxis(spC0, 0x3DB2B8C7, 0x78);
-        func_8022A0D0(spC0, 0.0f, 20.0f, -4.0f);
+        mtxTranslateBy(spC0, 0.0f, 20.0f, -4.0f);
         mtxRotateAxis(spC0, 0xBDB2B8C7, 0x78);
         copy_matrix(FLD(arg0, s8 *, 0x5B34) + 0x4DD4, spC0);
         if (FLD(arg0, u8, 0x5B41) == 0) {

@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021E66C(M2C_UNK);                     /* extern */
+M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
 s32 func_8021E83C(M2C_UNK *);                       /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK func_8021EC9C();                            /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
 s32 textCenteredX(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_80309D6C(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK drawPlayfieldOverlay(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, u8); /* extern */
 extern M2C_UNK D_8032396C;
 extern M2C_UNK D_80323984;
@@ -35,10 +35,10 @@ extern M2C_UNK D_803239C0;
 void func_802936EC(void *arg0) {
     s32 x;
 
-    func_80309D6C(0, 0, 0, 0xFF);
+    drawPlayfieldOverlay(0, 0, 0, 0xFF);
     func_8023413C(M2C_FIELD(arg0, s32 *, 0x7C));
     func_8023413C(M2C_FIELD(arg0, s32 *, 0x80));
-    func_8021E66C(2);
+    setTextFontIndex(2);
     update_rgba(0xFF, 0xFF, 0xFF, M2C_FIELD(arg0, u8 *, 0x7B));
     PRINT(textCenteredX(&D_8032396C, 0, 0x140), 0x28, &D_8032396C);
     PRINT(0x50, 0x1E, &D_80323984);
@@ -53,7 +53,7 @@ void func_802936EC(void *arg0) {
         if (temp < 255.0f) {
             M2C_FIELD(arg0, f32 *, 0x84) = M2C_FIELD(arg0, f32 *, 0x84) + 3.0f;
         }
-        func_80309D6C(0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(arg0, f32 *, 0x84));
+        drawPlayfieldOverlay(0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(arg0, f32 *, 0x84));
     }
     func_8021EC9C();
 }

@@ -1,5 +1,5 @@
 s32 copy_matrix(void *, f32 *);
-f32 func_8022AA60(f32);
+f32 mathSinf(f32);
 f32 func_8022AC20(f32);
 s32 debugPrintf(s32 *);
 extern s32 sUvFMtxRotUnknownAxisMsg;
@@ -11,7 +11,7 @@ extern s32 sUvFMtxRotUnknownAxisMsg;
   f32 result[16];
   if (angle != 0.0f)
   {
-    sinAngle = func_8022AA60(angle);
+    sinAngle = mathSinf(angle);
     cosAngle = func_8022AC20(angle);
     switch (axis)
     {

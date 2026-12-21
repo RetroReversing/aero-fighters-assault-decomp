@@ -22,7 +22,7 @@ void func_802F9244();
 void * func_802F9538();
 s32 func_80223840();
 s32 func_80223B30();
-u64 func_8022B5E0();
+u64 readStreamValue();
 s32 debugPrintf();
 extern char D_80328CE4[];
 extern char D_80328CF8[];
@@ -117,13 +117,13 @@ loop_7:
         arg1 = arg1;
         temp_v0 = func_80223840(func_80234880((s32) temp_a0, 2));
         spB0 = temp_v0;
-        if ((func_80223B30(temp_v0, &spA4, &sp9C, 0x53435054, 0, 0) == 0x53435054) && (temp_v1 = (u32) func_8022B5E0(sp9C, 2, 0), temp_t3 = (s16) temp_v1, temp_s7 = (s16) temp_v1, sp9C += 2, temp_v0_2 = func_802F9538((s32) arg0, (s32) temp_t3), M2C_FIELD(temp_v0_2, s16 *, 0x58) = temp_s7, func_802F9244(temp_v0_2), var_s3 = 0, (temp_s7 > 0))) {
+        if ((func_80223B30(temp_v0, &spA4, &sp9C, 0x53435054, 0, 0) == 0x53435054) && (temp_v1 = (u32) readStreamValue(sp9C, 2, 0), temp_t3 = (s16) temp_v1, temp_s7 = (s16) temp_v1, sp9C += 2, temp_v0_2 = func_802F9538((s32) arg0, (s32) temp_t3), M2C_FIELD(temp_v0_2, s16 *, 0x58) = temp_s7, func_802F9244(temp_v0_2), var_s3 = 0, (temp_s7 > 0))) {
 loop_15:
-            temp_v1_2 = (u32) func_8022B5E0(sp9C, 2);
+            temp_v1_2 = (u32) readStreamValue(sp9C, 2);
             temp_t4 = (s16) temp_v1_2;
             sp9C += 2;
             M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s8 *, 4) = (s8) temp_v1_2;
-            sp94 = (u32) func_8022B5E0(sp9C, 4);
+            sp94 = (u32) readStreamValue(sp9C, 4);
             sp9C += 4;
             *(s32 *)(M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3) = sp94;
             switch (temp_t4) {
@@ -132,7 +132,7 @@ loop_15:
                 var_s6 = temp_s7 * 0x24;
                 for (var_s0 = 0; var_s0 != 3; var_s0++)
                 {
-                    *(s8 *)var_s1 = (s8) (u32) func_8022B5E0(sp9C, 2);
+                    *(s8 *)var_s1 = (s8) (u32) readStreamValue(sp9C, 2);
                     var_s1 += 1;
                     sp9C += 2;
                 }
@@ -147,7 +147,7 @@ block_61:
                 var_s6 = temp_s7 * 0x24;
                 for (var_s0 = 0; var_s0 != 6; var_s0++)
                 {
-                    sp94 = (u32) func_8022B5E0(sp9C, 4);
+                    sp94 = (u32) readStreamValue(sp9C, 4);
                     var_s1_2 += 4;
                     M2C_FIELD(var_s1_2, u32 *, -4) = (u32) sp94;
                     sp9C += 4;
@@ -161,7 +161,7 @@ block_61:
                 var_s6 = temp_s7 * 0x24;
                 for (var_s0 = 0; var_s0 != 6; var_s0++)
                 {
-                    sp94 = (u32) func_8022B5E0(sp9C, 4);
+                    sp94 = (u32) readStreamValue(sp9C, 4);
                     var_s1_2 += 4;
                     M2C_FIELD(var_s1_2, u32 *, -4) = (u32) sp94;
                     sp9C += 4;
@@ -172,23 +172,23 @@ block_61:
                 goto block_61;
             case 9:
                 var_s6 = temp_s7 * 0x24;
-                M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s32 *, 8) = (s32) (s16) (u32) func_8022B5E0(sp9C, 2);
+                M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s32 *, 8) = (s32) (s16) (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 goto block_61;
             case 10:
                 var_s6 = temp_s7 * 0x24;
-                sp94 = (u32) func_8022B5E0(sp9C, 4);
+                sp94 = (u32) readStreamValue(sp9C, 4);
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), u32 *, 8) = (u32) sp94;
                 sp9C += 4;
                 goto block_61;
             case 11:
                 var_s6 = temp_s7 * 0x24;
-                M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s32 *, 8) = (s32) (s16) (u32) func_8022B5E0(sp9C, 2);
+                M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s32 *, 8) = (s32) (s16) (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 goto block_61;
             case 3:
                 var_s6 = temp_s7 * 0x24;
-                M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s16 *, 8) = (s16) (u32) func_8022B5E0(sp9C, 2);
+                M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s16 *, 8) = (s16) (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 goto block_61;
             case 4:
@@ -200,19 +200,19 @@ block_61:
                 var_s0 = 0;
                 do {
                     var_s0 += 1;
-                    *(s8 *)var_s1_4 = (s8) (u32) func_8022B5E0(sp9C, 2);
+                    *(s8 *)var_s1_4 = (s8) (u32) readStreamValue(sp9C, 2);
                     var_s1_4 += 1;
                     temp_t6 = sp9C + 2;
                     sp9C = temp_t6;
                 } while (var_s0 != 5);
-                sp94 = (u32) func_8022B5E0(temp_t6, 4);
+                sp94 = (u32) readStreamValue(temp_t6, 4);
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), u32 *, 0x10) = (u32) sp94;
                 temp_a0_2 = sp9C + 4;
                 sp9C = temp_a0_2;
-                temp_v1_3 = (u32) func_8022B5E0(temp_a0_2, 2);
+                temp_v1_3 = (u32) readStreamValue(temp_a0_2, 2);
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s8 *, 0x14) = (s8) temp_v1_3;
-                sp94 = (u32) func_8022B5E0(sp9C, 4);
+                sp94 = (u32) readStreamValue(sp9C, 4);
                 M2C_FIELD((var_s3 + unset_t3), s8 *, 0x15) = (s8) (s32) unset_f16;
                 goto block_61;
             case 13:
@@ -220,13 +220,13 @@ block_61:
                 var_s6 = temp_s7 * 0x24;
                 var_s0 = 0;
                 do {
-                    *(s8 *)var_s1_5 = (s8) (u32) func_8022B5E0(sp9C, 2);
+                    *(s8 *)var_s1_5 = (s8) (u32) readStreamValue(sp9C, 2);
                     var_s0 += 1;
                     var_s1_5 += 1;
                     temp_t9 = sp9C + 2;
                     sp9C = temp_t9;
                 } while (var_s0 != 4);
-                sp94 = (u32) func_8022B5E0(temp_t9, 4);
+                sp94 = (u32) readStreamValue(temp_t9, 4);
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), u32 *, 0xC) = (u32) sp94;
                 sp9C += 4;
                 goto block_61;
@@ -235,22 +235,22 @@ block_61:
                 var_s6 = temp_s7 * 0x24;
                 var_s0 = 0;
                 do {
-                    *(s16 *)var_s1_6 = (s16) (u32) func_8022B5E0(sp9C, 2);
+                    *(s16 *)var_s1_6 = (s16) (u32) readStreamValue(sp9C, 2);
                     var_s0 += 1;
                     var_s1_6 += 2;
                     temp_t8 = sp9C + 2;
                     sp9C = temp_t8;
                 } while (var_s0 != 0xC);
-                sp94 = (u32) func_8022B5E0(temp_t8, 4);
+                sp94 = (u32) readStreamValue(temp_t8, 4);
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), u32 *, 0x20) = (u32) sp94;
                 sp9C += 4;
                 goto block_61;
             case 15:
                 var_s6 = temp_s7 * 0x24;
-                temp_v1_4 = (u32) func_8022B5E0(sp9C, 2);
+                temp_v1_4 = (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s16 *, 8) = (s16) temp_v1_4;
-                sp94 = (u32) func_8022B5E0(sp9C, 4);
+                sp94 = (u32) readStreamValue(sp9C, 4);
                 sp9C += 4;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), u32 *, 0xC) = (u32) sp94;
                 goto block_61;
@@ -262,51 +262,51 @@ block_61:
                 goto block_61;
             case 18:
                 var_s6 = temp_s7 * 0x24;
-                temp_t8_2 = (s16) (u32) func_8022B5E0(sp9C, 2);
+                temp_t8_2 = (s16) (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s32 *, 8) = (s32) temp_t8_2;
                 goto block_61;
             case 19:
                 var_s6 = temp_s7 * 0x24;
-                temp_t5 = (s16) (u32) func_8022B5E0(sp9C, 2);
+                temp_t5 = (s16) (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s32 *, 8) = (s32) temp_t5;
                 goto block_61;
             case 20:
                 var_s6 = temp_s7 * 0x24;
-                sp94 = (u32) func_8022B5E0(sp9C, 4);
+                sp94 = (u32) readStreamValue(sp9C, 4);
                 sp9C += 4;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), u32 *, 8) = (u32) sp94;
                 goto block_61;
             case 21:
                 var_s6 = temp_s7 * 0x24;
-                temp_v1_5 = (u32) func_8022B5E0(sp9C, 4);
+                temp_v1_5 = (u32) readStreamValue(sp9C, 4);
                 sp94 = temp_v1_5;
                 sp9C += 4;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), u32 *, 8) = temp_v1_5;
                 goto block_61;
             case 22:
                 var_s6 = temp_s7 * 0x24;
-                sp94 = (u32) func_8022B5E0(sp9C, 4);
+                sp94 = (u32) readStreamValue(sp9C, 4);
                 sp9C += 4;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), u32 *, 8) = (u32) sp94;
                 goto block_61;
             case 23:
                 var_s6 = temp_s7 * 0x24;
-                temp_v1_6 = (u32) func_8022B5E0(sp9C, 2);
+                temp_v1_6 = (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s16 *, 8) = (s16) temp_v1_6;
-                temp_v1_7 = (u32) func_8022B5E0(sp9C, 4);
+                temp_v1_7 = (u32) readStreamValue(sp9C, 4);
                 sp94 = temp_v1_7;
                 sp9C += 4;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), u32 *, 0xC) = temp_v1_7;
                 goto block_61;
             case 24:
                 var_s6 = temp_s7 * 0x24;
-                temp_v1_8 = (u32) func_8022B5E0(sp9C, 2);
+                temp_v1_8 = (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s8 *, 0x21) = (s8) temp_v1_8;
-                temp_v1_9 = (u32) func_8022B5E0(sp9C, 2);
+                temp_v1_9 = (u32) readStreamValue(sp9C, 2);
                 temp_a1 = temp_v1_9;
                 temp_a1 &= 0xFF;
                 temp_t0 = temp_v1_9 & 0xFF;
@@ -316,7 +316,7 @@ block_61:
                 if (temp_t0 > 0) {
                     var_s0_7 = M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3 + 8;
                     do {
-                        *(s16 *)var_s0_7 = (s16) (u32) func_8022B5E0(sp9C, 2);
+                        *(s16 *)var_s0_7 = (s16) (u32) readStreamValue(sp9C, 2);
                         var_s1_7 += 1;
                         sp9C += 2;
                         var_s0_7 += 2;
@@ -325,31 +325,31 @@ block_61:
                 goto block_61;
             case 25:
                 var_s6 = temp_s7 * 0x24;
-                temp_v1_10 = (u32) func_8022B5E0(sp9C, 2);
+                temp_v1_10 = (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s16 *, 8) = (s16) temp_v1_10;
                 goto block_61;
             case 26:
                 var_s6 = temp_s7 * 0x24;
-                temp_t3_2 = (s16) (u32) func_8022B5E0(sp9C, 2);
+                temp_t3_2 = (s16) (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s32 *, 8) = (s32) temp_t3_2;
                 goto block_61;
             case 27:
                 var_s6 = temp_s7 * 0x24;
-                temp_v1_11 = (u32) func_8022B5E0(sp9C, 2);
+                temp_v1_11 = (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s16 *, 8) = (s16) temp_v1_11;
-                sp94 = (u32) func_8022B5E0(sp9C, 4);
+                sp94 = (u32) readStreamValue(sp9C, 4);
                 sp9C += 4;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), u32 *, 0x10) = (u32) sp94;
-                sp94 = (u32) func_8022B5E0(sp9C, 4);
+                sp94 = (u32) readStreamValue(sp9C, 4);
                 sp9C += 4;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), u32 *, 0xC) = (u32) sp94;
                 goto block_61;
             case 28:
                 var_s6 = temp_s7 * 0x24;
-                M2C_FIELD(temp_v0_2, s8 *, 0x60) = (s8) (u32) func_8022B5E0(sp9C, 2);
+                M2C_FIELD(temp_v0_2, s8 *, 0x60) = (s8) (u32) readStreamValue(sp9C, 2);
                 sp9C += 2;
                 goto block_61;
             case 2:

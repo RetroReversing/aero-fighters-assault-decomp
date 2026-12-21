@@ -1,5 +1,5 @@
 s32 func_802AB800(void *, void *);
-s32 func_802AEDD4(void *, s32);
+s32 getObjectSlot(void *, s32);
 s32 func_802E4544(void *);
 void func_802E809C(void *);
 void func_802E8138(void *);
@@ -45,7 +45,7 @@ s32 func_80319E80(void *arg0) {
                             if ((*(void **)(D_8032B734 + 0x6F94 + var_s0) != NULL)
                                 && (func_80317D90(*(void **)(D_8032B734 + 0x6F94 + var_s0)) != 0)
                                 && (func_802E4544(*(void **)(D_8032B734 + 0x6F94 + var_s0)) != 0)
-                                && (func_80318784(func_802AEDD4(D_8032B734, 1)) != (v1 = *(s32 *)(*(s8 **)(D_8032B734 + 0x6EEC + var_s3) + 0x18)))) {
+                                && (func_80318784(getObjectSlot(D_8032B734, 1)) != (v1 = *(s32 *)(*(s8 **)(D_8032B734 + 0x6EEC + var_s3) + 0x18)))) {
                                 switch (v1) {
                                 case 3:
                                     if (D_8032B724 == 0) {

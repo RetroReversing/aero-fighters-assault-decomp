@@ -1,5 +1,5 @@
 s32 math_mtx4Identity(void *);
-s32 func_8022A0D0(void *, s32, s32, s32);
+s32 mtxTranslateBy(void *, s32, s32, s32);
 f32 func_8022AA40(f32);
 f32 func_8022ADA8(f32, f32);
 f32 func_8022AE1C(f32, f32);
@@ -76,7 +76,7 @@ void func_802CF9F8(void *arg0, void *arg1, void *arg2)
   *((f32 *) (((char *) arg0) + 0x38)) = temp_fv0;
   mtxRotateAxis(arg0, var_ft5, 0x7A);
   do { mtxRotateAxis(arg0, var_fv1, 0x78); } while (0);
-  func_8022A0D0(arg0, 0, 0xC2700000, 0x41400000);
+  mtxTranslateBy(arg0, 0, 0xC2700000, 0x41400000);
   mtxRotateAxis(arg0, -0.0872665f, 0x78);
   dummy_label_630967:
   ;

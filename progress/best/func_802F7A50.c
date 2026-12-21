@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 func_80223F4C(s32, s32); /* matched callee */
-s32 func_80223FC4(s32, s32); /* matched callee */
+s32 isButtonJustPressed(s32, s32); /* matched callee */
 f32 func_802AED10(void *); /* matched callee */
 M2C_UNK func_80223E48();                     /* extern */
 extern M2C_UNK D_80328B20;
@@ -25,7 +25,7 @@ extern M2C_UNK D_80328B88;
 extern u8 D_80328B8C;
 extern u8 D_80328B90;
 extern u8 D_80328B94;
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern u8 sGameMode;
 extern f32 D_8034453C;
 extern f64 D_80344540;
@@ -105,16 +105,16 @@ s32 func_802F7A50(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         if ((temp_fv0_2 < (-0.799999999999998)) && (M2C_FIELD(arg0, u8 *, 0x113) == 6)) {
             M2C_FIELD(arg0, u8 *, 0x113) = 3U;
         }
-        if (func_80223FC4(0, 0x800) != 0) {
+        if (isButtonJustPressed(0, 0x800) != 0) {
             M2C_FIELD(arg0, u8 *, 0x112) = 1U;
         }
-        if (func_80223FC4(0, 0x400) != 0) {
+        if (isButtonJustPressed(0, 0x400) != 0) {
             M2C_FIELD(arg0, u8 *, 0x112) = 2U;
         }
-        if (func_80223FC4(0, 0x200) != 0) {
+        if (isButtonJustPressed(0, 0x200) != 0) {
             M2C_FIELD(arg0, u8 *, 0x113) = 3U;
         }
-        if (func_80223FC4(0, 0x100) != 0) {
+        if (isButtonJustPressed(0, 0x100) != 0) {
             M2C_FIELD(arg0, u8 *, 0x113) = 4U;
         }
         switch ((M2C_FIELD(arg0, u8 *, 0x113)))
@@ -173,7 +173,7 @@ chain_0:
                 M2C_FIELD(arg0, u8 *, 0x112) = 5U;
                 break;
         }
-        if (func_80223FC4(0, 0x4000) != 0) {
+        if (isButtonJustPressed(0, 0x4000) != 0) {
             temp_v1 = M2C_FIELD(arg0, u8 *, 0x128);
             temp_t3 = temp_v1 - 1;
             if ((s32) temp_v1 > 0) {
@@ -181,7 +181,7 @@ chain_0:
                 M2C_FIELD((arg0 + ((temp_t3 & 0xFF) * 4)), M2C_UNK **, 0x118) = &D_80328B88;
             }
         }
-        if (func_80223FC4(0, 0x8000) != 0) {
+        if (isButtonJustPressed(0, 0x8000) != 0) {
             temp_v1_2 = M2C_FIELD(arg0, u8 *, 0x128);
             if ((s32) temp_v1_2 < 3) {
                 temp_v0_7 = M2C_FIELD(arg0, s16 *, 0x110);
@@ -191,7 +191,7 @@ chain_0:
                 }
             }
         }
-        if ((func_80223FC4(0, 0x1000) != 0) || ((func_80223FC4(0, 0x8000) != 0) && (M2C_FIELD(arg0, s16 *, 0x110) == 0x1A))) {
+        if ((isButtonJustPressed(0, 0x1000) != 0) || ((isButtonJustPressed(0, 0x8000) != 0) && (M2C_FIELD(arg0, s16 *, 0x110) == 0x1A))) {
             if ((sGameMode != 0xE) && (sGameMode != 0xD)) {
                 temp_v1 = M2C_FIELD(&D_80348B50, u8 *, 0x67);
                 temp_t9 = temp_v1 + 1;
@@ -256,7 +256,7 @@ chain_0:
             }
         }
     } else if (temp_v0 == 8) {
-        M2C_FIELD(arg0, f32 *, 0xC4) = func_802AED10(D_8032AA74);
+        M2C_FIELD(arg0, f32 *, 0xC4) = func_802AED10(gSlotBase);
         if (((__repair_field_114 *)arg0)->value != -1) {
             M2C_FIELD(arg0, u8 *, 4) = 0xCU;
             M2C_FIELD(arg0, u8 **, 0x118) = &D_80328B8C;
@@ -267,13 +267,13 @@ chain_0:
             func_80223E48();
         }
     } else {
-        if (func_80223FC4(0, 0x8000) != 0) {
+        if (isButtonJustPressed(0, 0x8000) != 0) {
             temp_v0_9 = M2C_FIELD(arg0, u8 *, 0x1CA);
             if ((s32) temp_v0_9 < 5) {
                 M2C_FIELD(arg0, u8 *, 0x1CA) = (u8) (temp_v0_9 + 1);
             }
         }
-        if (func_80223FC4(0, 0x1000) != 0) {
+        if (isButtonJustPressed(0, 0x1000) != 0) {
             switch (M2C_FIELD(arg0, u8 *, 4)) {
             case 3:
                 if (((__repair_field_114 *)arg0)->value != -1) {
@@ -286,7 +286,7 @@ chain_0:
                 M2C_FIELD(arg0, u8 *, 4) = 0xAU;
                 break;
             case 4:
-                M2C_FIELD(arg0, f32 *, 0xC4) = func_802AED10(D_8032AA74);
+                M2C_FIELD(arg0, f32 *, 0xC4) = func_802AED10(gSlotBase);
                 if (sGameMode != 9) {
                     M2C_FIELD(arg0, u8 *, 4) = 5U;
                 } else {

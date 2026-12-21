@@ -17,14 +17,14 @@ M2C_UNK func_80287C54(void *, M2C_UNK);             /* extern */
 s32 func_8028A038(void *, s32, s32);                /* extern */
 s32 func_8028A7EC(u8 *, s32, s32);                  /* extern */
 s32 func_8028B070(void *, s32, s32);                /* extern */
-s32 func_8029DBB0(void *, s32, s32);                /* extern */
+s32 updateTargetReticle(void *, s32, s32);                /* extern */
 s32 func_8029F24C(void *, s32, s32);                /* extern */
 s32 func_802B34D4(void *, s32, s32);                /* extern */
 s32 func_802B3A6C(void *, s32, s32);                /* extern */
 s32 func_802C6438(void *, s32, s32);                /* extern */
 s32 func_802D7128(void *, s32, s32);                /* extern */
 s32 func_802D7BFC(void *, s32, s32);                /* extern */
-s32 func_802E88D8(void *, s32, s32);                /* extern */
+s32 updateTimedEffect(void *, s32, s32);                /* extern */
 s32 func_802E9A60(void *, s32, s32);                /* extern */
 s32 func_80308C40(void *, s32, s32);                /* extern */
 s32 func_80316528(void *, s32, s32);                /* extern */
@@ -174,7 +174,7 @@ void func_802A6B2C(u8 *arg0) {
         do {
             temp_s0_8 = (void *) ((s32) arg0 + ((var_s1 * 4)));
             temp_a0_8 = M2C_FIELD(temp_s0_8, M2C_UNK **, 0x67AC);
-            if ((temp_a0_8 != NULL) && (M2C_FIELD(temp_a0_8, u8 *, 4) != 0) && !(func_802E88D8(temp_a0_8, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
+            if ((temp_a0_8 != NULL) && (M2C_FIELD(temp_a0_8, u8 *, 4) != 0) && !(updateTimedEffect(temp_a0_8, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
                 temp_v0 = M2C_FIELD(temp_s0_8, M2C_UNK **, 0x67AC);
                 temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0xB8);
                 M2C_FIELD(temp_v0, u8 *, 4) = 0U;
@@ -264,7 +264,7 @@ void func_802A6B2C(u8 *arg0) {
         do {
             temp_s0_15 = (void *) ((s32) arg0 + ((var_s1 * 4)));
             temp_a0_15 = M2C_FIELD(temp_s0_15, M2C_UNK **, 0x68AC);
-            if ((temp_a0_15 != NULL) && (M2C_FIELD(temp_a0_15, u8 *, 0xF1) != 0) && !(func_8029DBB0(temp_a0_15, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
+            if ((temp_a0_15 != NULL) && (M2C_FIELD(temp_a0_15, u8 *, 0xF1) != 0) && !(updateTargetReticle(temp_a0_15, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0)) & 0xFF)) {
                 M2C_FIELD(M2C_FIELD(temp_s0_15, M2C_UNK **, 0x68AC), s16 *, 0xF0) = 0;
             }
             temp_t7_2 = (var_s1 + 1) & 0xFF;

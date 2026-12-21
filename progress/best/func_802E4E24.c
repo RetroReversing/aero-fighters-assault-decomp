@@ -16,29 +16,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021BA90(void); /* matched callee */
+s32 uvDobjAllocId(void); /* matched callee */
 void func_802D2730(void *, unsigned short); /* matched callee */
 void func_802DAEBC(u8 *); /* matched callee */
 void func_802DB0FC(u8 *); /* matched callee */
 void func_802DB238(u8 *); /* matched callee */
-void func_802DCD74(u8 *); /* matched callee */
+void initItemSubParts(u8 *); /* matched callee */
 void func_802E5488(void *); /* matched callee */
 void func_80316F94(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_802DAC90(u8 *);                        /* extern */
+M2C_UNK initHvrTankState2(u8 *);                        /* extern */
 M2C_UNK func_802DAFB4(u8 *);                        /* extern */
-M2C_UNK func_802DB374(u8 *);                        /* extern */
-M2C_UNK func_802DB5BC(u8 *);                        /* extern */
-M2C_UNK func_802DB810(u8 *);                        /* extern */
-M2C_UNK func_802DBA4C(u8 *);                        /* extern */
-M2C_UNK func_802DBC90(u8 *);                        /* extern */
-M2C_UNK func_802DBEF4(u8 *);                        /* extern */
-M2C_UNK func_802DC138(u8 *);                        /* extern */
-M2C_UNK func_802DC384(u8 *);                        /* extern */
-M2C_UNK func_802DC5DC(u8 *);                        /* extern */
-M2C_UNK func_802DC828(u8 *);                        /* extern */
-M2C_UNK func_802DCA9C(u8 *);                        /* extern */
+M2C_UNK initHvrTankVariant5(u8 *);                        /* extern */
+M2C_UNK initTwinEngineVehicleAlt(u8 *);                        /* extern */
+M2C_UNK initHvrTankVariant6(u8 *);                        /* extern */
+M2C_UNK initHvrTankState(u8 *);                        /* extern */
+M2C_UNK initTwinEngineVehicle(u8 *);                        /* extern */
+M2C_UNK initHvrTankAltState(u8 *);                        /* extern */
+M2C_UNK initHvrTankVariant4(u8 *);                        /* extern */
+M2C_UNK initHvrTankVariant2(u8 *);                        /* extern */
+M2C_UNK initHvrTankVariant3(u8 *);                        /* extern */
+M2C_UNK initHvrTankVariant(u8 *);                        /* extern */
+M2C_UNK initHvrTankMounts(u8 *);                        /* extern */
 M2C_UNK func_802DCCBC(u8 *);                        /* extern */
 extern M2C_UNK D_80327BFC;
 extern M2C_UNK D_80327C10;
@@ -225,7 +225,7 @@ int *__repair_home1 = &arg1;
 
     func_80316F94(arg0);
     if ((((Rec_func_802E4E24_arg0 *) arg0)->m4) == 0xFFFF) {
-        temp_v0 = func_8021BA90();
+        temp_v0 = uvDobjAllocId();
         (((Rec_func_802E4E24_arg0 *) arg0)->m4) = temp_v0;
         if (temp_v0 == 0xFFFF) {
             debugPrintf(&D_80327BFC, &D_80327C10, &D_80327C30, 0x20D);
@@ -261,7 +261,7 @@ int *__repair_home1 = &arg1;
     (((Rec_func_802E4E24_arg0 *) arg0)->m5C8) = 400.0f;
     (((Rec_func_802E4E24_arg0 *) arg0)->m5D0) = 1200.0f;
     sp28 = temp_a2;
-    func_802DCD74(arg0);
+    initItemSubParts(arg0);
     (((Rec_func_802E4E24_arg0 *) arg0)->m968) = 0;
     temp_t4 = ((((Rec_func_802E4E24_D_8032B734 *) D_8032B734)->m6FB8) + (((Rec_func_802E4E24_D_8032B734 *) D_8032B734)->m6EFC)) & 0xFF;
     var_ft4 = (f32) (((((Rec_func_802E4E24_D_8032B734 *) D_8032B734)->m6FB8) + (((Rec_func_802E4E24_D_8032B734 *) D_8032B734)->m6EFC)) & 0xFF);
@@ -311,7 +311,7 @@ case 27: goto switch_1_27;
 case 18: goto switch_1_18;
 case 28: goto switch_1_28;
         case 4:                                     /* switch 1 */
-            func_802DAC90(arg0);
+            initHvrTankState2(arg0);
             goto block_28;
         case 17:                                    /* switch 1 */
             func_802DAEBC(arg0);
@@ -326,37 +326,37 @@ case 28: goto switch_1_28;
             func_802DB238(arg0);
             goto block_28;
         case 8:                                     /* switch 1 */
-            func_802DB374(arg0);
+            initHvrTankVariant5(arg0);
             goto block_28;
         case 3:                                     /* switch 1 */
-            func_802DB5BC(arg0);
+            initTwinEngineVehicleAlt(arg0);
             goto block_28;
         case 10:                                    /* switch 1 */
-            func_802DB810(arg0);
+            initHvrTankVariant6(arg0);
             goto block_28;
         case 9:                                     /* switch 1 */
-            func_802DBA4C(arg0);
+            initHvrTankState(arg0);
             goto block_28;
         case 1:                                     /* switch 1 */
-            func_802DBC90(arg0);
+            initTwinEngineVehicle(arg0);
             goto block_28;
         case 12:                                    /* switch 1 */
-            func_802DBEF4(arg0);
+            initHvrTankAltState(arg0);
             goto block_28;
         case 7:                                     /* switch 1 */
-            func_802DC138(arg0);
+            initHvrTankVariant4(arg0);
             goto block_28;
         case 6:                                     /* switch 1 */
-            func_802DC828(arg0);
+            initHvrTankVariant(arg0);
             goto block_28;
         case 5:                                     /* switch 1 */
-            func_802DC384(arg0);
+            initHvrTankVariant2(arg0);
             goto block_28;
         case 2:                                     /* switch 1 */
-            func_802DC5DC(arg0);
+            initHvrTankVariant3(arg0);
             goto block_28;
         case 11:                                    /* switch 1 */
-            func_802DCA9C(arg0);
+            initHvrTankMounts(arg0);
             goto block_28;
         case 13:                                    /* switch 1 */
             func_802DCCBC(arg0);

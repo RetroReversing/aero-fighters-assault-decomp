@@ -6,7 +6,7 @@ void func_8028E18C(void *); /* extern */
 void func_80290790(void *); /* extern */
 void func_802344F4(s32, s32, s32, s32, s32, s32, s32); /* extern */
 void func_8028C3E0(void *); /* extern */
-void func_8028D160(void *); /* extern */
+void buildEnemyMatrix(void *); /* extern */
 extern u8 sGameMode;
 
 typedef struct Unk8028CDB4 {
@@ -94,7 +94,7 @@ int *__repair_home1 = &arg1;
                 }
             }
         } else {
-            func_8028D160(arg0);
+            buildEnemyMatrix(arg0);
         }
         break;
     case 4:

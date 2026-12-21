@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021ACB0(s32, s32);                    /* extern */
+M2C_UNK uvDobjSetModel(s32, s32);                    /* extern */
 M2C_UNK func_8021BA1C(s32, M2C_UNK);                /* extern */
-s32 func_8021BA90();                                /* extern */
+s32 uvDobjAllocId();                                /* extern */
 M2C_UNK copy_matrix();        /* extern */
 f32 func_8022AA40(f32);                             /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
@@ -67,7 +67,7 @@ void func_802D0754(u8 *arg0, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f
     M2C_FIELD(arg0, s32 *, 0x1A0) = 1;
     M2C_FIELD(arg0, s32 *, 0x1A4) = 0;
     if (M2C_FIELD(arg0, s32 *, 4) == 0xFFFF) {
-        temp_v0 = func_8021BA90();
+        temp_v0 = uvDobjAllocId();
         M2C_FIELD(arg0, s32 *, 4) = temp_v0;
         if (temp_v0 == 0xFFFF) {
             debugPrintf(&D_80327868, &D_8032787C, &D_8032789C, 0x63);
@@ -81,7 +81,7 @@ void func_802D0754(u8 *arg0, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f
     copy_matrix(temp_a0, &sp48);
     if (((arg8 == 1) || (arg8 == 3)) && (arg2 == 0x5C)) {
     }
-    func_8021ACB0(M2C_FIELD(arg0, s32 *, 4), arg2);
+    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 4), arg2);
     func_8021BA1C(M2C_FIELD(arg0, s32 *, 4), 1);
     mtxGetPosAndAngles(&sp48, &sp9C, &sp98, &sp94, &sp90, &sp8C, &sp88);
     func_802D3ECC(sp38, 0.0f);

@@ -1,17 +1,17 @@
 void func_8029025C(u8 *, unsigned short);
-void func_802985B4(u8 *);
+void initItemPickup(u8 *);
 s32 func_802AECD8(u8 *);
 void func_802AFF60(s32, s32);
-void func_802BCEA0(u8 *);
+void setSubObjectLink(u8 *);
 void mtxGetPosAndAngles(u8 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void func_802FA148(u8 *, s16);
 void func_802FA1D4(u8 *);
 void func_803096C0(f32);
-void func_8030CAA4(s32);
+void setModeFlagBit(s32);
 void debugPrintf();
 s32 func_80298F68(u8 *, s32, s32);
-u8 *func_802AED6C(u8 *, s32);
-u8 *func_802AEDD4(u8 *, s32);
+u8 *getAuxSlot(u8 *, s32);
+u8 *getObjectSlot(u8 *, s32);
 s32 func_802F71A0(u8 *, s32);
 s32 func_802F834C(f32, u8 *, f32, f32, f32, f32, f32);
 s32 func_802F9668(u8 *, s32);
@@ -49,7 +49,7 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
   arg0_in = arg0_in_in;
 
     if (*(arg0_in + 0xB75) == 0) {
-        temp_v0 = func_802AEDD4(*(u8 **)(arg0_in + 0x14), 1);
+        temp_v0 = getObjectSlot(*(u8 **)(arg0_in + 0x14), 1);
         temp_v1 = *(u8 **)(temp_v0 + 0x1A0);
         ((void (*)(u8 *, s32 *))(*(s32 **)(temp_v1 + 0x64)))(temp_v0 + *(s16 *)(temp_v1 + 0x60), spBC);
         mtxGetPosAndAngles(spBC, sp88, &sp84, &sp80, &sp7C, &sp78, &sp74);
@@ -98,7 +98,7 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
             }
             if ((sp64[1] < 6.0f) && (sp64[0] < 6.0f) && (sp48[3] < 4.0f) && (sp48[2] < 4.0f) && (sp48[0] < 10.0f)) {
                 debugPrintf(D_803242C8);
-                *(func_802AEDD4(*(u8 **)(arg0_in + 0x14), 1) + 0x968) = 0;
+                *(getObjectSlot(*(u8 **)(arg0_in + 0x14), 1) + 0x968) = 0;
                 temp_v0_2 = func_802AECD8(*(u8 **)(arg0_in + 0x14));
                 temp_v1_2 = *(u8 **)(temp_v0_2 + 0x1A0);
                 ((void (*)(u8 *, s32))(*(s32 **)(temp_v1_2 + 0x104)))(temp_v0_2 + *(s16 *)(temp_v1_2 + 0x100), 1);
@@ -108,10 +108,10 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
                 *(f32 *)(temp_v0_3 + 0x6D0 + 0x170) = *(f32 *)(temp_v0_3 + 0x32AC) - *(f32 *)(temp_v0_3 + 0x32A8);
                 func_802F834C(*(f32 *)(temp_v0_3 + 0x32AC), temp_v0_3 + 0x6D0, sp64[1], sp64[0], sp48[3], sp48[2], sp48[1]);
                 func_802F71A0(*(u8 **)(arg0_in + 0x14) + 0x6D0, 1);
-                temp_v0_4 = func_802AED6C(*(u8 **)(arg0_in + 0x14), 1);
+                temp_v0_4 = getAuxSlot(*(u8 **)(arg0_in + 0x14), 1);
                 *(s32 *)(temp_v0_4 + 0x78) = 0;
-                func_802BCEA0(temp_v0_4);
-                func_802985B4(arg0_in);
+                setSubObjectLink(temp_v0_4);
+                initItemPickup(arg0_in);
                 func_802F9668(*(u8 **)(arg0_in + 0x14) + 0x10, 8);
                 func_802FA148(*(u8 **)(arg0_in + 0x14) + 0x10, 8);
                 func_8029025C(*(u8 **)(arg0_in + 0x14) + 0x78, 2);
@@ -131,7 +131,7 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
     if (*(arg0_in + 0xC26) != 0) {
         func_8029025C(*(u8 **)(arg0_in + 0x14) + 0x78, 3);
         func_802FA1D4(*(u8 **)(arg0_in + 0x14) + 0x10);
-        func_8030CAA4((s32)sGameMode);
+        setModeFlagBit((s32)sGameMode);
         func_802AFF60((s32)*(u8 **)(arg0_in + 0x14), 1);
     }
     return 1;

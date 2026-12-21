@@ -17,20 +17,20 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void func_802FA278(s32); /* matched callee */
 void func_802FA298(s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_80200B20(M2C_UNK, s32, M2C_UNK, f32);  /* extern */
-M2C_UNK func_8021B4B0(s32, M2C_UNK, void *);        /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);        /* extern */
 M2C_UNK func_8021B6D4(s32, M2C_UNK, void *);        /* extern */
 M2C_UNK func_8022A614(M2C_UNK *, void *, M2C_UNK *); /* extern */
-M2C_UNK func_8028DF68(void *, s16);                 /* extern */
-M2C_UNK func_802913AC(void *);                      /* extern */
+M2C_UNK updatePulseIntensity(void *, s16);                 /* extern */
+M2C_UNK updateChannelLevels(void *);                      /* extern */
 M2C_UNK func_802975F0(void *, void *);              /* extern */
 M2C_UNK mtxRotateAxis(void *, f32, M2C_UNK);        /* extern */
 extern M2C_UNK D_80323720;
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern f32 D_8033F07C;
 extern f32 D_8033F080;
 extern f32 D_8033F084;
@@ -79,11 +79,11 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *temp_a3_2;
 
     sp180 = 0.0f;
-    sp17C = D_8032AA74;
+    sp17C = gSlotBase;
     M2C_MEMCPY_ALIGNED(&sp144, &D_80323720, 0x30);
     M2C_FIELD(&sp144, s32 *, 0x30) = (s32) M2C_FIELD(&D_80323720, s32 *, 0x30);
     M2C_FIELD((&sp144 + 0x30), s32 *, 4) = (s32) M2C_FIELD((&D_80323720 + 0x30), s32 *, 4);
-    func_802913AC(arg0);
+    updateChannelLevels(arg0);
     temp_t2 = M2C_FIELD(arg0, s16 *, 0x1E);
     switch (temp_t2) {
     case 0x6D:
@@ -146,14 +146,14 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         sp34 = temp_a2;
         func_8021B6D4(M2C_FIELD(arg0, s32 *, 0x414), 1, temp_a2);
         M2C_FIELD(arg0, f32 *, 0x450) = (f32) (M2C_FIELD(arg0, f32 *, 0x450) + (3.0f + sp180));
-        func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, temp_a2);
-        func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x638), 0, temp_a2);
+        getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x63C), 0, temp_a2);
+        getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x638), 0, temp_a2);
     }
     sp34 = arg0 + 0x418;
     if (M2C_FIELD(arg0, s16 *, 0x1A) == 3) {
         M2C_FIELD(arg0, s16 *, 0x34) = 0;
-        func_8022A0D0(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0xC), 0.0f);
-        func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
+        mtxTranslateBy(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0xC), 0.0f);
+        getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
         temp_a2_2 = arg0 + 0x13C;
         sp2C = temp_a2_2;
         copy_matrix(temp_a2_2, sp34);
@@ -161,7 +161,7 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         if (temp_fv0_3 < 1.0f) {
             M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_fv0_3 + D_8033F08C);
         }
-        func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x638), 0, temp_a2_2);
+        getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x638), 0, temp_a2_2);
     }
     {
       s32 spF0;
@@ -204,14 +204,14 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
           temp_v1 = M2C_FIELD(arg0, s16 *, 0x2A);
           if (temp_v1 < 0xE) {
               mtxRotateAxis(sp34, D_8033F0A0 * M2C_FIELD((sp + (temp_v1 * 4)), f32 *, 0x144), 0x78);
-              func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
+              getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
               M2C_FIELD(arg0, s16 *, 0x2A) = (s16) (M2C_FIELD(arg0, s16 *, 0x2A) + 1);
           }
       }
       if (M2C_FIELD(arg0, s16 *, 0x1A) == 4) {
-          func_8022A0D0(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0xC), 0.0f);
-          func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x638), 0, sp34);
-          func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
+          mtxTranslateBy(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0xC), 0.0f);
+          getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x638), 0, sp34);
+          getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
           M2C_FIELD(arg0, f32 *, 0xC) = (f32) (M2C_FIELD(arg0, f32 *, 0xC) - D_8033F0A4);
           if (M2C_FIELD(arg0, f32 *, 0xC) <= 0.0f) {
               M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
@@ -219,10 +219,10 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
       }
       if (M2C_FIELD(arg0, s16 *, 0x1A) == 5) {
           mtxRotateAxis(sp34, 0.0523599f, 0x78);
-          func_8022A0D0(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0xC), 0.0f);
-          func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x638), 0, sp34);
+          mtxTranslateBy(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0xC), 0.0f);
+          getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x638), 0, sp34);
           mtxRotateAxis(sp34, -0.0523599f, 0x78);
-          func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
+          getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
           temp_fv0_7 = M2C_FIELD(arg0, f32 *, 0xC);
           if (temp_fv0_7 < 5.0f) {
               M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_fv0_7 + D_8033F0A8);
@@ -237,7 +237,7 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
       M2C_FIELD(arg0, s8 *, 0x504) = 1;
       copy_matrix(arg0 + 0x54C, &sp104);
       M2C_FIELD(arg0, s8 *, 0x5F4) = 1;
-      func_8028DF68(arg0, M2C_FIELD(arg0, s16 *, 0x19E));
+      updatePulseIntensity(arg0, M2C_FIELD(arg0, s16 *, 0x19E));
       return 1;
     }
 }

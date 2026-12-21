@@ -1,10 +1,10 @@
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_80205358();
+s32 loadSfxBank();
 s32 func_80205528();
 s32 func_8023072C();
 s32 debugPrintf();
-s32 func_802A9B84();
+s32 initGameplayState();
 s32 func_802AF76C();
 s32 func_8030ACCC();
 s32 func_8030BEE8();
@@ -24,11 +24,11 @@ void func_802AC5BC(void *arg0) {
     func_802AF76C(arg0);
     sGameMode = 1;
     func_8030BEE8();
-    func_80205358(0);
+    loadSfxBank(0);
     func_80205528(0);
     debugPrintf(D_80326578);
     sGameMode = 0x1F;
-    func_802A9B84(arg0);
+    initGameplayState(arg0);
     (*(s32 *)((char *)(arg0) + 0x32A4)) = 1;
     (*(f32 *)((char *)(arg0) + 0x32B0)) = 1.0f;
     D_80348BAC = 0;

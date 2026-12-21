@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 testFieldCompare(void *, s32, s32, s32); /* matched callee */
 s32 func_802086CC(void *, void *, s32, s32, s32);   /* extern */
-s32 func_802088E4(void *, void *, s32, s32, s32);   /* extern */
+s32 hasMatchingEntry(void *, void *, s32, s32, s32);   /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern void *gChanState;
 extern M2C_UNK sUvVattrFindMaxAttrErrorMsg;
@@ -134,7 +134,7 @@ sp5C = var_v0 * 4; sp48 = var_v1 + 1;
                             do {
                                 temp_s0_5 = *var_s5;
                                 if (temp_s0_5 & 0x600) {
-                                    var_s3 + = func_802088E4(temp_s7, temp_s6, temp_s0_5, *var_s1, *var_s2);
+                                    var_s3 + = hasMatchingEntry(temp_s7, temp_s6, temp_s0_5, *var_s1, *var_s2);
                                 } else {
                                     var_s3 + = testFieldCompare(temp_s6, temp_s0_5, *var_s1, *var_s2);
                                 }

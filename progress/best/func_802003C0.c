@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 func_80223840();
 s32 func_802238F0();
-s32 func_8022393C();
-s32 func_80225424();
+s32 readStreamChunk();
+s32 readStreamBytes();
 u8 *func_8022B948();
 extern s32 gResStreamPtrTableH;
 
@@ -51,7 +51,7 @@ u8 *func_802003C0(s32 arg0) {
     temp = arg0 * 4;
     temp_v0 = func_80223840(*(s32 *)(gResStreamPtrTableH + temp));
     sp78[4] = temp_v0;
-    temp = func_8022393C(temp_v0, &sp78[6], &sp78[5], 1);
+    temp = readStreamChunk(temp_v0, &sp78[6], &sp78[5], 1);
     if (temp != 0) {
         do {
             if (temp == 0x434F4D4D) {
@@ -59,11 +59,11 @@ u8 *func_802003C0(s32 arg0) {
                 sp78[0] = sp78[5];
                 temp_v0_2 = func_8022B948(0x10U, 4);
                 sp78[9] = (s32) (temp_v0_2);
-                func_80225424(temp_v0_2, sp78, 2);
-                do { func_80225424(((u8 *) sp78[9]) + 2, sp78, 2); } while (0);
-                func_80225424(((u8 *) sp78[9]) + 4, sp78, 2);
-                func_80225424(((u8 *) sp78[9]) + 8, sp78, 1);
-                func_80225424(((u8 *) sp78[9]) + 9, sp78, 1);
+                readStreamBytes(temp_v0_2, sp78, 2);
+                do { readStreamBytes(((u8 *) sp78[9]) + 2, sp78, 2); } while (0);
+                readStreamBytes(((u8 *) sp78[9]) + 4, sp78, 2);
+                readStreamBytes(((u8 *) sp78[9]) + 8, sp78, 1);
+                readStreamBytes(((u8 *) sp78[9]) + 9, sp78, 1);
                 M2C_FIELD(((u8 *) sp78[9]), s16 *, 6) = (s16) ((s32) M2C_FIELD(((u8 *) sp78[9]), u16 *, 2) / (s32) M2C_FIELD(((u8 *) sp78[9]), u16 *, 4));
                 if ((s32) M2C_FIELD(((u8 *) sp78[9]), u8 *, 9) > 0) {
                     do {
@@ -76,9 +76,9 @@ u8 *func_802003C0(s32 arg0) {
                             do { var_s6 = temp_v0_4; } while (0);
                             M2C_FIELD(((u8 *) sp78[9]), u8 **, 0xC) = temp_v0_4;
                         }
-                        func_80225424(temp_v0_4 + 6, sp78, 2);
-                        func_80225424(temp_v0_4 + 4, sp78, 2);
-                        func_80225424(&sp73, sp78, 1);
+                        readStreamBytes(temp_v0_4 + 6, sp78, 2);
+                        readStreamBytes(temp_v0_4 + 4, sp78, 2);
+                        readStreamBytes(&sp73, sp78, 1);
                         M2C_FIELD(temp_v0_4, u8 **, 0x10) = NULL;
                         M2C_FIELD(temp_v0_4, s32 *, 0) = 0;
                         M2C_FIELD(temp_v0_4, u8 **, 0x18) = NULL;
@@ -99,7 +99,7 @@ u8 *func_802003C0(s32 arg0) {
                         if ((s32) M2C_FIELD(temp_v0_4, u16 *, 6) > 0) {
                             var_s2 = 0;
                             do {
-                                func_80225424(&sp62, sp78, 2);
+                                readStreamBytes(&sp62, sp78, 2);
                                 temp_v0_5 = M2C_FIELD(temp_v0_4, u8 **, 0x1C);
                                 if (temp_v0_5 != NULL) {
                                     temp_v0_5[var_s3] = ((u16) sp62 & 0x8000) != 0;
@@ -107,10 +107,10 @@ u8 *func_802003C0(s32 arg0) {
                                 M2C_FIELD(temp_v0_4, u8 **, 0xC)[var_s2] = (s16) ((u16) sp62 & 0xFFF);
                                 if ((u16) sp62 & 0x4000) {
                                     temp_s0 = var_s3 * 0x10;
-                                    func_80225424(M2C_FIELD(temp_v0_4, u8 **, 0x18) + temp_s0, sp78, 4);
-                                    func_80225424(M2C_FIELD(temp_v0_4, u8 **, 0x18) + temp_s0 + 4, sp78, 4);
-                                    func_80225424(M2C_FIELD(temp_v0_4, u8 **, 0x18) + temp_s0 + 8, sp78, 4);
-                                    func_80225424(M2C_FIELD(temp_v0_4, u8 **, 0x18) + temp_s0 + 0xC, sp78, 4);
+                                    readStreamBytes(M2C_FIELD(temp_v0_4, u8 **, 0x18) + temp_s0, sp78, 4);
+                                    readStreamBytes(M2C_FIELD(temp_v0_4, u8 **, 0x18) + temp_s0 + 4, sp78, 4);
+                                    readStreamBytes(M2C_FIELD(temp_v0_4, u8 **, 0x18) + temp_s0 + 8, sp78, 4);
+                                    readStreamBytes(M2C_FIELD(temp_v0_4, u8 **, 0x18) + temp_s0 + 0xC, sp78, 4);
                                 } else {
                                     temp_v1 = M2C_FIELD(temp_v0_4, u8 **, 0x18);
                                     temp_v0_6 = var_s3 * 0x10;
@@ -123,9 +123,9 @@ u8 *func_802003C0(s32 arg0) {
                                 }
                                 if ((u16) sp62 & 0x2000) {
                                     temp_lo = var_s3 * 0xC;
-                                    func_80225424(M2C_FIELD(temp_v0_4, u8 **, 0x10) + temp_lo, sp78, 4);
-                                    func_80225424(M2C_FIELD(temp_v0_4, u8 **, 0x10) + temp_lo + 4, sp78, 4);
-                                    func_80225424(M2C_FIELD(temp_v0_4, u8 **, 0x10) + temp_lo + 8, sp78, 4);
+                                    readStreamBytes(M2C_FIELD(temp_v0_4, u8 **, 0x10) + temp_lo, sp78, 4);
+                                    readStreamBytes(M2C_FIELD(temp_v0_4, u8 **, 0x10) + temp_lo + 4, sp78, 4);
+                                    readStreamBytes(M2C_FIELD(temp_v0_4, u8 **, 0x10) + temp_lo + 8, sp78, 4);
                                 } else {
                                     temp_v0_7 = M2C_FIELD(temp_v0_4, u8 **, 0x10);
                                     if (temp_v0_7 != NULL) {
@@ -137,9 +137,9 @@ u8 *func_802003C0(s32 arg0) {
                                 }
                                 if ((u16) sp62 & 0x1000) {
                                     temp_lo_3 = var_s3 * 0xC;
-                                    func_80225424(M2C_FIELD(temp_v0_4, u8 **, 0x14) + temp_lo_3, sp78, 4);
-                                    func_80225424(M2C_FIELD(temp_v0_4, u8 **, 0x14) + temp_lo_3 + 4, sp78, 4);
-                                    func_80225424(M2C_FIELD(temp_v0_4, u8 **, 0x14) + temp_lo_3 + 8, sp78, 4);
+                                    readStreamBytes(M2C_FIELD(temp_v0_4, u8 **, 0x14) + temp_lo_3, sp78, 4);
+                                    readStreamBytes(M2C_FIELD(temp_v0_4, u8 **, 0x14) + temp_lo_3 + 4, sp78, 4);
+                                    readStreamBytes(M2C_FIELD(temp_v0_4, u8 **, 0x14) + temp_lo_3 + 8, sp78, 4);
                                 } else {
                                     temp_v0_8 = M2C_FIELD(temp_v0_4, u8 **, 0x14);
                                     if (temp_v0_8 != NULL) {
@@ -184,7 +184,7 @@ do {
                     } while (temp_v0_3 < (s32) M2C_FIELD(((u8 *) sp78[9]), u8 *, 9));
                 }
             }
-            temp = func_8022393C(sp78[4], &sp78[6], &sp78[5], 1);
+            temp = readStreamChunk(sp78[4], &sp78[6], &sp78[5], 1);
         } while (temp != 0);
     }
     func_802238F0(sp78[4]);

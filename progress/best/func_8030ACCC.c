@@ -220,7 +220,7 @@ extern M2C_UNK D_80348B50;
 extern s32 D_80348B58;
 extern M2C_UNK D_80348B64;
 extern M2C_UNK D_80348B6D;
-extern s16 D_80348B70;
+extern s16 gEntityFlags;
 extern s32 D_80348B78;
 extern u8 D_80348B7C;
 extern s32 D_80348B80;
@@ -822,7 +822,7 @@ s32 func_8030ACCC(s32 arg0) {
         D_8032AA88 = 0;
         M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 3;
     }
-    var_v0_5 = &D_80348B70;
+    var_v0_5 = &gEntityFlags;
     do {
         temp_t6_8 = M2C_FIELD(var_v1_2, u8 *, 0xBD);
         temp_t3_2 = M2C_FIELD(var_v1_2, u8 *, 0xBE);

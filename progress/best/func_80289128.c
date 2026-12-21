@@ -6,10 +6,10 @@ extern f32 D_8033EACC;
 extern f32 D_8033EAD0;
 extern f32 D_8033EAD4;
 
-s32 func_8021BA90(void);
+s32 uvDobjAllocId(void);
 void debugPrintf(s32, ...);
-void func_8021ACB0(s32, s32);
-void func_8021B838(s32, s32);
+void uvDobjSetModel(s32, s32);
+void uvDobjSetFlags(s32, s32);
 void math_mtx4Identity(f32 *);
 
 typedef struct {
@@ -46,7 +46,7 @@ void func_80289128(Obj *arg0, s32 arg1, f32 arg2, f32 unused_parameter, u8 arg3,
     s32 unused_pad;
 
     if (s0->f04 == 0xFFFF) {
-        v0 = func_8021BA90();
+        v0 = uvDobjAllocId();
         s0->f04 = v0;
         if (v0 == 0xFFFF) {
             debugPrintf((s32)&D_80323434, (s32)&D_80323448, (s32)&D_80323468, 0x4A);
@@ -58,11 +58,11 @@ void func_80289128(Obj *arg0, s32 arg1, f32 arg2, f32 unused_parameter, u8 arg3,
     s0->fC8 = arg2;
 s0->f4C = arg4;
     if (arg4 == 2 || arg4 == 4) {
-        func_8021ACB0(s0->f04, 0x62);
+        uvDobjSetModel(s0->f04, 0x62);
     } else {
-        func_8021ACB0(s0->f04, 0x61);
+        uvDobjSetModel(s0->f04, 0x61);
     }
-    func_8021B838(s0->f04, 2);
+    uvDobjSetFlags(s0->f04, 2);
 
     s0->f81 = arg3;
     switch (arg3 & 0xFF) {

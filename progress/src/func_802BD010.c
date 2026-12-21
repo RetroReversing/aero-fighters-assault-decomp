@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 extern "C" {
 #endif
 
-void func_8022A210(f32 *, f32, f32, f32);
+void scaleMatrix(f32 *, f32, f32, f32);
 f32 func_802AED10(void *);
 f32 func_802AED5C(void *);
 void mtxGetPosAndAngles(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-void func_8021B4B0(s32, M2C_UNK, f32 *);
+void getEntityPartMatrix(s32, M2C_UNK, f32 *);
 void func_802CF03C(M2C_UNK, f32 *, f32 *, f32 *);
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern void *D_8032B734;
 extern f32 D_80341920[];
 extern f32 D_80341924;
@@ -38,7 +38,7 @@ void func_802BD010(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *temp_v0;
 
     func_802AED5C(D_8032B734);
-    func_802AED10(D_8032AA74);
+    func_802AED10(gSlotBase);
     temp_v0 = M2C_FIELD(arg0, void **, 0x1A0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, f32 *), 0x64)((void *)((s32)M2C_FIELD(temp_v0, s16 *, 0x60) + (s32)arg0), sp58);
     mtxGetPosAndAngles(sp58, &sp54, &sp50, &sp4C, (f32 *)((s8 *)arg0 + 0xB0), (f32 *)((s8 *)arg0 + 0xB4), &sp3C);
@@ -46,8 +46,8 @@ void func_802BD010(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     sp58[12] = sp54 + (D_80341920[0] * (sp48 - sp54));
     sp58[13] = sp50 + (D_80341920[0] * (sp44 - sp50));
     sp58[14] = sp4C + (D_80341920[0] * (sp40 - sp4C));
-    func_8022A210(sp58, D_80341924, D_80341924, D_80341924);
-    func_8021B4B0(M2C_FIELD(arg0, s32 *, 4), 0, sp58);
+    scaleMatrix(sp58, D_80341924, D_80341924, D_80341924);
+    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 4), 0, sp58);
 }
 
 #ifdef __cplusplus

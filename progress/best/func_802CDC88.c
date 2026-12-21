@@ -1,5 +1,5 @@
 void copy_matrix(void *, void *);
-void func_8022A210(void *, f32, f32, f32);
+void scaleMatrix(void *, f32, f32, f32);
 s32 func_802AEFA8(void *);
 s32 func_802AF1D4(void *, s32, s32, s32, s32, char);
 void func_802F7A44(void *);
@@ -10,8 +10,8 @@ void func_80200B20(s32, s32, f32);
 s32 func_8022EE60(s32, s32, s32 **);
 s32 func_8022FCDC(s32, s32, s32 *);
 s32 func_802AFEF0(void *, void *, s32, s32, f32);
-f32 func_802CF450(f32, f32);
-extern void *D_8032AA74;
+f32 angleDelta(f32, f32);
+extern void *gSlotBase;
 extern f32 D_803429F0;
 extern f32 D_803429F4;
 extern f32 D_803429F8;
@@ -32,9 +32,9 @@ void func_802CDC88(u8 *arg0, s32 arg1, f32 arg2) {
     void *temp_a2_2;
     void *temp_a2_3;
 
-    spC4 = D_8032AA74;
+    spC4 = gSlotBase;
     spC0 = func_80318490(arg0, *(s32 *)(arg0 + 0x280));
-    func_802CF450(D_803429F0, func_80317E40(arg0, *(s32 *)(arg0 + 0x280)));
+    angleDelta(D_803429F0, func_80317E40(arg0, *(s32 *)(arg0 + 0x280)));
     if ((spC0 < D_803429F4) && (*(s16 *)(arg0 + 0x284) == 0)) {
         *(s16 *)(arg0 + 0x284) = 1;
         *(f32 *)(arg0 + 0x288) = 0.0f;
@@ -44,7 +44,7 @@ void func_802CDC88(u8 *arg0, s32 arg1, f32 arg2) {
         sp74[12] = -3296.0f;
         sp74[13] = 350.0f;
         sp74[14] = 410.0f;
-        func_8022A210(sp74, 30.0f, 30.0f, 30.0f);
+        scaleMatrix(sp74, 30.0f, 30.0f, 30.0f);
         temp_a2 = *(void **)(arg0 + 0x66C);
         ((void (*)(void *, s32, void *))(*(s32 *)((s8 *)temp_a2 + 0x1C)))(*(s16 *)((s8 *)temp_a2 + 0x18) + arg0 + 0x5BC, 0, temp_a2);
         copy_matrix(arg0 + 0x5C0, sp74);

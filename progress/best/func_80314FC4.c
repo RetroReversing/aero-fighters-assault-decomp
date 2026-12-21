@@ -1,8 +1,8 @@
-s32 func_8021ACB0();
-s32 func_8021B4B0();
+s32 uvDobjSetModel();
+s32 getEntityPartMatrix();
 s32 func_8021B6D4();
-s32 func_8021B838();
-s32 func_8022A0D0();
+s32 uvDobjSetFlags();
+s32 mtxTranslateBy();
 s32 func_802AA424();
 s32 func_802C572C();
 s32 func_802D6DC4();
@@ -10,8 +10,8 @@ s32 func_802D6EA0();
 s32 math_mtx4Identity();
 extern char D_8032B594[];
 extern char D_8032B5B4[];
-extern char D_8032B5D4[];
-extern char D_8032B5E0[];
+extern char sPhaseModeTable[];
+extern char sPhaseDurationTable[];
 extern s32 D_8032B734;
 extern f32 D_80347304;
 extern f32 D_80347308;
@@ -34,19 +34,19 @@ void func_80314FC4(u8 *arg0_in)
     {
       arg0[0xDB8] = 3;
       arg0[0xDBA] = 0;
-      arg0[0xDB9] = D_8032B5D4[0];
+      arg0[0xDB9] = sPhaseModeTable[0];
       *(f32 *)(arg0 + 0xDBC) = 0.0f;
-      *(f32 *)(arg0 + 0xDC0) = D_8032B5E0[0];
+      *(f32 *)(arg0 + 0xDC0) = sPhaseDurationTable[0];
       func_8021B6D4(*(s32 *)(arg0 + 4), 0, sp34);
-      func_8021ACB0(*(s32 *)(arg0 + 4), 0x130);
-      func_8021B838(*(s32 *)(arg0 + 4), 3);
-      func_8021B4B0(*(s32 *)(arg0 + 4), 0, sp34);
+      uvDobjSetModel(*(s32 *)(arg0 + 4), 0x130);
+      uvDobjSetFlags(*(s32 *)(arg0 + 4), 3);
+      getEntityPartMatrix(*(s32 *)(arg0 + 4), 0, sp34);
       for (i = 4; i != 9; i++)
       {
         func_802AA424(D_8032B734, *(s32 *)(arg0 + 4), i + 2, *(s32 *)(arg0 + 0x14));
       }
       math_mtx4Identity(sp34);
-      func_8022A0D0(sp34, 0, 0x41200000, 0xC0A00000);
+      mtxTranslateBy(sp34, 0, 0x41200000, 0xC0A00000);
       func_802C572C(arg0 + 0x2AC, sp34);
       func_802C572C(arg0 + 0x768, sp34);
       func_802C572C(arg0 + 0xC24, sp34);

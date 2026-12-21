@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 M2C_UNK func_8028DF00(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8029DD84(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802A9170();                            /* extern */
+M2C_UNK teardownStageState();                            /* extern */
 M2C_UNK func_802BBE2C(void *, M2C_UNK);             /* extern */
 M2C_UNK SystemHeap_Free(void *);                      /* extern */
 M2C_UNK func_802CD3C8(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802E4394(void *, M2C_UNK);             /* extern */
+M2C_UNK destroyVehicle(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802E9ABC(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802F7148(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802F9618(void *, M2C_UNK);             /* extern */
@@ -41,7 +41,7 @@ void func_802AA120(u8 *arg0, s32 arg1) {
     u8 *temp_v1;
 
     if (arg0 != NULL) {
-        func_802A9170();
+        teardownStageState();
         debugPrintf(&D_80326048);
         do { temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x65FC); } while (0);
         temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0x6C);
@@ -49,9 +49,9 @@ void func_802AA120(u8 *arg0, s32 arg1) {
         M2C_FIELD(arg0, M2C_UNK **, 0x65FC) = NULL;
         func_80308F34(arg0 + 0x70F8, 2);
         func_802BBE2C(arg0 + 0x6368, 2);
-        func_802E4394(arg0 + 0x4E3C, 2);
+        destroyVehicle(arg0 + 0x4E3C, 2);
         func_802BBE2C(arg0 + 0x4B88, 2);
-        func_802E4394(arg0 + 0x365C, 2);
+        destroyVehicle(arg0 + 0x365C, 2);
         func_802E9ABC(arg0 + 0x362C, 2);
         func_8029DD84(arg0 + 0x3570, 2);
         func_802FBF30(arg0 + 0x340C, 2);

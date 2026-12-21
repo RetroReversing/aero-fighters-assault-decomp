@@ -1,5 +1,5 @@
-s32 func_802096F4(f32, f32, f32, f32 *, f32 *, f32 *);
-s32 func_80209914(f32, f32, f32, f32 *, f32 *, f32 *);
+s32 hsvToRgb(f32, f32, f32, f32 *, f32 *, f32 *);
+s32 rgbToHsv(f32, f32, f32, f32 *, f32 *, f32 *);
 
 void func_80211204(u8 * arg0_in, s32 arg1_in, f32 arg2_in, f32 arg3_in, f32 arg4_in)
 {
@@ -29,7 +29,7 @@ void func_80211204(u8 * arg0_in, s32 arg1_in, f32 arg2_in, f32 arg3_in, f32 arg4
         i = 0;
         do {
             p = (void *)((u32)(i * 16) + (u32)arg0);
-            do { func_80209914((f32)(u32)p[0xC] / 255.0f, (f32)(u32)p[0xD] / 255.0f, (f32)(u32)p[0xE] / 255.0f, &sp8C, &sp88, &sp84); } while (0);
+            do { rgbToHsv((f32)(u32)p[0xC] / 255.0f, (f32)(u32)p[0xD] / 255.0f, (f32)(u32)p[0xE] / 255.0f, &sp8C, &sp88, &sp84); } while (0);
             if (*(u16 *)(p + 6) != 0) {
                 fa0 = arg2 * sp8C;
                 fa1 = arg3 * sp88;
@@ -39,7 +39,7 @@ void func_80211204(u8 * arg0_in, s32 arg1_in, f32 arg2_in, f32 arg3_in, f32 arg4
                 fa1 = arg3 * sp88;
                 fv0 = ((arg4 * arg4) * arg4) * sp84;
             }
-            func_802096F4(fa0, fa1, fv0, &sp74, &sp70, &sp6C);
+            hsvToRgb(fa0, fa1, fv0, &sp74, &sp70, &sp6C);
             i += 1;
             p[0xC] = (u8)(u16)(sp74 * 255.0f);
             p[0xD] = (u8)(u32)(sp70 * 255.0f);

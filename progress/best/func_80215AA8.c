@@ -1,8 +1,8 @@
-s32 func_80215578(f32, f32, s32, u16, s32, s32, f32);
-s32 func_802156FC(f32, f32, s32, u16, s32, s32, f32);
+s32 isPointInTriangle(f32, f32, s32, u16, s32, s32, f32);
+s32 isPointInVertexTriangle(f32, f32, s32, u16, s32, s32, f32);
 s32 func_80215880(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-s32 func_80234C78(f32 arg0, f32 arg1, f32);
-s32 func_80234D30(f32 *, f32 *);
+s32 vec3Cross(f32 arg0, f32 arg1, f32);
+s32 vec3Normalize(f32 *, f32 *);
 s32 func_80215AA8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, u16 arg7, s32 arg8, s32 arg9, f32 arg10, f32 *arg11)
 {
   union 
@@ -227,9 +227,9 @@ s32 func_80215AA8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
   m2c_initial_frame.view_spA8.value = m2c_initial_frame.view_spB8.value - m2c_initial_frame.view_spC4.value;
   m2c_initial_frame.view_sp9C.value = m2c_initial_frame.view_spAC.value - m2c_initial_frame.view_spC4.value;
   {
-    func_80234C78(arg0, arg1, m2c_initial_frame.view_spB4.value);
+    vec3Cross(arg0, arg1, m2c_initial_frame.view_spB4.value);
   }
-  func_80234D30(&m2c_initial_frame.view_sp88.value, &m2c_initial_frame.view_sp88.value);
+  vec3Normalize(&m2c_initial_frame.view_sp88.value, &m2c_initial_frame.view_sp88.value);
   m2c_initial_frame.view_sp48.value = arg0;
   m2c_initial_frame.view_sp4C.value = m2c_initial_frame.view_sp88.value;
   m2c_initial_frame.view_sp50.value = arg1;
@@ -267,7 +267,7 @@ s32 func_80215AA8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
     }
     if (m2c_initial_frame.view_sp90.value > 0.0f)
     {
-      if (func_80215578((temp_ft4_2 * temp_fa0_2) + arg0, (temp_ft5_2 * temp_fa0_2) + arg1, arg6, arg7, arg8, arg9, arg10) != 0)
+      if (isPointInTriangle((temp_ft4_2 * temp_fa0_2) + arg0, (temp_ft5_2 * temp_fa0_2) + arg1, arg6, arg7, arg8, arg9, arg10) != 0)
       {
         *arg11 = m2c_initial_frame.view_spDC.value / m2c_initial_frame.view_spE0.value;
         return 1;
@@ -275,7 +275,7 @@ s32 func_80215AA8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
       *arg11 = 0.0f;
       return (temp_fa0_2 < 0.0f) * 0;
     }
-    if (func_802156FC((temp_ft4_2 * temp_fa0_2) + arg0, (temp_ft5_2 * temp_fa0_2) + arg1, arg6, arg7, arg8, arg9, arg10) != 0)
+    if (isPointInVertexTriangle((temp_ft4_2 * temp_fa0_2) + arg0, (temp_ft5_2 * temp_fa0_2) + arg1, arg6, arg7, arg8, arg9, arg10) != 0)
     {
       *arg11 = m2c_initial_frame.view_spDC.value / m2c_initial_frame.view_spE0.value;
       return 1;

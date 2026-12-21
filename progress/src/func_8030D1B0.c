@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_802C5364(void *, s32, s32, M2C_UNK *, f32); /* extern */
 M2C_UNK actorDispatchMode(void *, s32, s32);            /* extern */
-f32 func_80318194(void *);                          /* extern */
+f32 updateTargetLink(void *);                          /* extern */
 
 void func_8030D1B0(u8 *arg0, s32 arg1, s32 arg2) {
     void *sp28;
@@ -28,9 +28,9 @@ void func_8030D1B0(u8 *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 *, 0x28) == 2) {
         M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1A0), s16 *, 0x60) + arg0, sp38);
         sp2C = arg0 + 0x364;
-        func_802C5364(sp2C, arg1, arg2, sp38, func_80318194(arg0));
+        func_802C5364(sp2C, arg1, arg2, sp38, updateTargetLink(arg0));
         sp28 = arg0 + 0x4F8;
-        func_802C5364(sp28, arg1, arg2, sp38, func_80318194(arg0));
+        func_802C5364(sp28, arg1, arg2, sp38, updateTargetLink(arg0));
         actorDispatchMode(sp2C, arg1, arg2);
         actorDispatchMode(sp28, arg1, arg2);
     }

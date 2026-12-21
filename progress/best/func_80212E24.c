@@ -1,5 +1,5 @@
 s32 func_802160EC(void *, f32, f32, s32, f32 *, f32 *, s32 *, u16 *, u16 *, s32);
-s32 func_80216464(f32, f32, s32, s32, f32, f32, f32);
+s32 isPointInSphere(f32, f32, s32, s32, f32, f32, f32);
 s32 func_80216BD8(f32, f32, s32, void *, f32);
 s32 debugPrintf(f32, f32, char *);
 extern void *gChanState;
@@ -79,7 +79,7 @@ s32 func_80212E24(s32 arg0, f32 arg1, f32 arg2, s32 arg3)
             s0 = (s8 *)((Rec_func_80212E24_field3 *) ((Rec_func_80212E24_ph *) ph)->m40)->m10 + (i << 5);
             if (sp76 & ((Rec_func_80212E24_ent *) s0)->m18) {
                 s1 = ((struct __table_0_void_p *)(((Rec_func_80212E24_gChanState *) gChanState)->m1C))->a[*(u16 *)s0];
-                if (func_80216464(sp70, sp6C, sp68, ((Rec_func_80212E24_ent *) s0)->mC, ((Rec_func_80212E24_ent *) s0)->m10, ((Rec_func_80212E24_ent *) s0)->m14, ((Rec_func_80212E24_s1 *) s1)->m1C) != 0) {
+                if (isPointInSphere(sp70, sp6C, sp68, ((Rec_func_80212E24_ent *) s0)->mC, ((Rec_func_80212E24_ent *) s0)->m10, ((Rec_func_80212E24_ent *) s0)->m14, ((Rec_func_80212E24_s1 *) s1)->m1C) != 0) {
                     gLastHitPacked = ((((Rec_func_80212E24_ph *) ph)->m4A) << 12) | i;
                     if (((Rec_func_80212E24_s1 *) s1)->m11 & 2) {
                         if (func_80216BD8(sp70, sp6C, sp68, s0, ((Rec_func_80212E24_field3 *) ((Rec_func_80212E24_ph *) ph)->m40)->m2C) >= 0) {

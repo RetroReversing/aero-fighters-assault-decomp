@@ -16,22 +16,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021BA90(void); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+s32 uvDobjAllocId(void); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 func_802AA424(s32, s32, s32, s32); /* matched callee */
-void func_802C578C(void *, f32); /* matched callee */
-void func_802C5798(void *, f32); /* matched callee */
-void func_802C57A4(void *, f32); /* matched callee */
+void setMountYawRange(void *, f32); /* matched callee */
+void setMountPitchRange(void *, f32); /* matched callee */
+void setMountRollRange(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
 void func_8030717C(s32, s32); /* matched callee */
 void func_80307D64(s32); /* matched callee */
 void func_80318E00(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-s32 func_8021ACB0(s32, s32);                /* extern */
-s32 func_8021B838(s32, s32);                /* extern */
+s32 uvDobjSetModel(s32, s32);                /* extern */
+s32 uvDobjSetFlags(s32, s32);                /* extern */
 s32 debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
 s32 func_8028C384(s32, s32, s32, s32);          /* extern */
-s32 func_802C49A0(void *, s32, f32 *, s32); /* extern */
+s32 initWeaponMount(void *, s32, f32 *, s32); /* extern */
 s32 mtxRotateAxis(f32 *, s32, s32);     /* extern */
 s32 func_803070F0(void *, s32); /* extern */
 s32 func_80307368(void *, s32);             /* extern */
@@ -81,13 +81,13 @@ void func_8030758C(u8 *arg0) {
 
     (*(s8 *)((s8 *)arg0 + 0x380)) = 0x37;
     (*(s8 *)((s8 *)arg0 + 0x381)) = 0x37;
-    temp_v0 = func_8021BA90();
+    temp_v0 = uvDobjAllocId();
     (*(s32 *)((s8 *)arg0 + 4)) = temp_v0;
     if (temp_v0 == 0xFFFF) {
         debugPrintf(&D_8032A9C0, &D_8032A9D4, &D_8032A9F4, 0x5D);
     }
-    func_8021ACB0((*(s32 *)((s8 *)arg0 + 4)), 0x10);
-    func_8021B838((*(s32 *)((s8 *)arg0 + 4)), 3);
+    uvDobjSetModel((*(s32 *)((s8 *)arg0 + 4)), 0x10);
+    uvDobjSetFlags((*(s32 *)((s8 *)arg0 + 4)), 3);
     func_80307D64((*(s32 *)((s8 *)arg0 + 4)));
     temp_v0_2 = (*(s32 **)((s8 *)arg0 + 0x27C));
     temp_v1 = arg0 + 0x1A4;
@@ -187,42 +187,42 @@ void func_8030758C(u8 *arg0) {
     math_mtx4Identity(&spF8);
     math_mtx4Identity(&spB8);
     math_mtx4Identity(&sp78);
-    func_8022A0D0(&sp1B8, 10.25f, -1.575f, 65.5f);
-    func_8022A0D0(&sp178, -10.25f, -1.575f, 65.5f);
-    func_8022A0D0(&sp138, 12.0f, -20.675f, 62.5f);
-    func_8022A0D0(&spF8, -12.0f, -20.675f, 62.5f);
-    func_8022A0D0(&spB8, 0.0f, 45.0f, 68.0f);
-    func_8022A0D0(&sp78, 0.0f, -11.0f, 68.0f);
+    mtxTranslateBy(&sp1B8, 10.25f, -1.575f, 65.5f);
+    mtxTranslateBy(&sp178, -10.25f, -1.575f, 65.5f);
+    mtxTranslateBy(&sp138, 12.0f, -20.675f, 62.5f);
+    mtxTranslateBy(&spF8, -12.0f, -20.675f, 62.5f);
+    mtxTranslateBy(&spB8, 0.0f, 45.0f, 68.0f);
+    mtxTranslateBy(&sp78, 0.0f, -11.0f, 68.0f);
     mtxRotateAxis(&sp1B8, 0xBF6CCE6E, 0x7A);
     mtxRotateAxis(&sp178, 0x3F6CCE6E, 0x7A);
     mtxRotateAxis(&sp138, 0xC00103C9, 0x7A);
     mtxRotateAxis(&spF8, 0x400103C9, 0x7A);
     temp_a0 = arg0 + 0x494;
     sp2C = temp_a0;
-    func_802C49A0(temp_a0, 0x2D, &sp1B8, (*(s32 *)((s8 *)arg0 + 0x14)));
+    initWeaponMount(temp_a0, 0x2D, &sp1B8, (*(s32 *)((s8 *)arg0 + 0x14)));
     temp_a0_2 = arg0 + 0x628;
     sp28 = temp_a0_2;
-    func_802C49A0(temp_a0_2, 0x2D, &sp178, (*(s32 *)((s8 *)arg0 + 0x14)));
+    initWeaponMount(temp_a0_2, 0x2D, &sp178, (*(s32 *)((s8 *)arg0 + 0x14)));
     temp_a0_3 = arg0 + 0x7BC;
     sp24 = temp_a0_3;
-    func_802C49A0(temp_a0_3, 0x2D, &sp138, (*(s32 *)((s8 *)arg0 + 0x14)));
+    initWeaponMount(temp_a0_3, 0x2D, &sp138, (*(s32 *)((s8 *)arg0 + 0x14)));
     temp_a0_4 = arg0 + 0x950;
     sp20 = temp_a0_4;
-    func_802C49A0(temp_a0_4, 0x2D, &spF8, (*(s32 *)((s8 *)arg0 + 0x14)));
-    func_802C57A4(sp2C, 0.0f);
-    func_802C57A4(sp28, 0.0f);
-    func_802C57A4(sp24, 0.0f);
-    func_802C57A4(sp20, 0.0f);
+    initWeaponMount(temp_a0_4, 0x2D, &spF8, (*(s32 *)((s8 *)arg0 + 0x14)));
+    setMountRollRange(sp2C, 0.0f);
+    setMountRollRange(sp28, 0.0f);
+    setMountRollRange(sp24, 0.0f);
+    setMountRollRange(sp20, 0.0f);
     temp_a0_5 = arg0 + 0xAE4;
     sp2C = temp_a0_5;
-    func_802C49A0(temp_a0_5, 0x2E, &sp78, (*(s32 *)((s8 *)arg0 + 0x14)));
-    func_802C57A4(sp2C, 0.0f);
+    initWeaponMount(temp_a0_5, 0x2E, &sp78, (*(s32 *)((s8 *)arg0 + 0x14)));
+    setMountRollRange(sp2C, 0.0f);
     temp_a0_6 = arg0 + 0xC78;
     sp2C = temp_a0_6;
-    func_802C49A0(temp_a0_6, 0x2E, &spB8, (*(s32 *)((s8 *)arg0 + 0x14)));
-    func_802C578C(sp2C, 60.0f);
-    func_802C5798(sp2C, 20.0f);
-    func_802C57A4(sp2C, 0.0f);
+    initWeaponMount(temp_a0_6, 0x2E, &spB8, (*(s32 *)((s8 *)arg0 + 0x14)));
+    setMountYawRange(sp2C, 60.0f);
+    setMountPitchRange(sp2C, 20.0f);
+    setMountRollRange(sp2C, 0.0f);
     temp_v0_12 = (*(s32 **)((s8 *)arg0 + 0x1A0));
     (*(s32 (**)(void *, s32))((s8 *)temp_v0_12 + 0xBC))((*(s16 *)((s8 *)temp_v0_12 + 0xB8)) + arg0, 0x2D);
 }

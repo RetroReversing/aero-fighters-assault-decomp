@@ -31,9 +31,9 @@ s32 func_802AFD20(void *);                          /* extern */
 M2C_UNK func_802BCC34(void *, s32, s32, M2C_UNK);   /* extern */
 M2C_UNK func_802CD5D8(void *);                      /* extern */
 M2C_UNK func_802D7314(void *);                      /* extern */
-M2C_UNK func_802F7844(void *);                      /* extern */
+M2C_UNK drawResultsScreenByMode(void *);                      /* extern */
 s32 func_802FA208(s32 *);                           /* extern */
-M2C_UNK func_80308924(void *, void *);              /* extern */
+M2C_UNK updateScreenFade(void *, void *);              /* extern */
 M2C_UNK func_80309088(void *);                      /* extern */
 M2C_UNK func_8030916C(void *, s32, s32);            /* extern */
 M2C_UNK func_8031A79C(M2C_UNK);                     /* extern */
@@ -255,7 +255,7 @@ void func_802ACB2C(u8 *arg0) {
     temp_a1_9 = M2C_FIELD(arg0, M2C_UNK **, 0x65FC);
     if ((temp_a1_9 != NULL) && (M2C_FIELD(arg0, u8 *, 0x35E0) == 0))
     {
-        func_80308924(temp_a1_9, temp_a1_9);
+        updateScreenFade(temp_a1_9, temp_a1_9);
     }
     if (sGameMode == 0xC)
     {
@@ -285,7 +285,7 @@ void func_802ACB2C(u8 *arg0) {
     {
         if (M2C_FIELD(arg0, u8 *, 0x78C) != 0)
         {
-            func_802F7844(arg0 + 0x6D0);
+            drawResultsScreenByMode(arg0 + 0x6D0);
         }
     }
     else if (M2C_FIELD(arg0, u8 *, 0x35E0) != 0)

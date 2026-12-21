@@ -1,6 +1,6 @@
 void *SystemHeap_Malloc(s32);
 s32 SystemHeap_RunBlockFunc8(void *, s32, s32, void *);
-s32 func_8031F520(void *);
+s32 initHudBase(void *);
 extern s32 func_8028A440;
 
 void *func_8031FA08(void *arg0)
@@ -24,7 +24,7 @@ void *func_8031FA08(void *arg0)
 
     var_s0 = arg0;
     if ((arg0 != NULL) || ((var_s0 = SystemHeap_Malloc(0x11C)) != NULL)) {
-        func_8031F520(var_s0);
+        initHudBase(var_s0);
         lit_15p0 = 15.0f;
         lit_1p0 = 1.0f;
         lit_255p0 = 255.0f;

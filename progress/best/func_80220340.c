@@ -1,6 +1,6 @@
 void func_8022818C(void);
 void func_8022975C(void *);
-void func_80203C18(s32, s32);
+void dispatchAudioEvent(s32, s32);
 void func_8021DDE4(void);
 void func_8021F440(s32);
 void func_802206A0(void);
@@ -46,7 +46,7 @@ void func_80220340(void)
         return;
     }
     gGfxBeginFlag = 1;
-    func_80203C18(0, 0);
+    dispatchAudioEvent(0, 0);
     p = gDisplayListPtr;
     gDisplayListPtr = p + 2;
     p[0] = 0xBC000006;

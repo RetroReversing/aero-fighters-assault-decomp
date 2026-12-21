@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8021E66C(s32); /* matched callee */
+void setTextFontIndex(s32); /* matched callee */
 void func_8021E83C(s32); /* matched callee */
 void uvGfxStatePush(void); /* matched callee */
 void func_802CB8A0(s32, s32, s32); /* matched callee */
@@ -26,9 +26,9 @@ M2C_UNK func_802001AC(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, s32, s32);               /* extern */
 M2C_UNK func_8021F6F8(M2C_UNK, s32, M2C_UNK, M2C_UNK, f32, f32, f32, f32); /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
-M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
-M2C_UNK func_80223468(M2C_UNK);                     /* extern */
+M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
 s32 func_8022FF90(s32);                             /* extern */
 M2C_UNK func_8023072C(s32, M2C_UNK *, u8);          /* extern */
 M2C_UNK debugPrintf();               /* extern */
@@ -89,7 +89,7 @@ void func_802CADF8(s32 arg0) {
     func_802CB914(arg0, (s32) &D_8032750C);
     func_802CB8A0(arg0, 0x72, 0x1E);
     uvGfxStatePush();
-    func_802233EC(0x04C20000);
+    uvGfxStateSetFlags(0x04C20000);
     uvGfxStateClearFlags(0x100000);
 
 
@@ -109,10 +109,10 @@ void func_802CADF8(s32 arg0) {
         var_fv0 = 1.0f;
     }
     sp114 = var_fv0;
-    func_80223468(0x5C);
+    gfxSetRenderMode(0x5C);
     func_8021F6F8(0x8B, (s32) (139.0f + (85.0f * var_fv0)), 0x6D, 0x77, 0.0f, var_fv0, 0.0f, 1.0f);
     uvGfxStatePop();
-    func_8021E66C(0);
+    setTextFontIndex(0);
     var_s6 = 0xA2;
     sp5C = &D_803273EC;
     var_s3 = 0;

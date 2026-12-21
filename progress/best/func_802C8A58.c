@@ -27,10 +27,10 @@ s16 func_802AED98();
 void func_802FA1D4();
 void func_80318E00(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-s32 func_8021ACB0();
-s32 func_8021B4B0();
-s32 func_8021B838();
-s32 func_8021BAE0();
+s32 uvDobjSetModel();
+s32 getEntityPartMatrix();
+s32 uvDobjSetFlags();
+s32 uvDobjFreeId();
 s32 func_80224CA8();
 s32 debugPrintf();
 s32 func_8028AD9C(s32, f32);
@@ -90,10 +90,10 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         math_mtx4Identity(temp_a0);
         temp_v0 = func_802AED98((*(s32 **)((s8 *)arg0 + 0x14)));
         (*(s32 *)((s8 *)arg0 + 0x94D0)) = temp_v0;
-        func_8021ACB0((*(s32 *)((s8 *)arg0 + 0x94CC)), temp_v0);
-        func_8021B838((*(s32 *)((s8 *)arg0 + 0x94CC)), 2);
+        uvDobjSetModel((*(s32 *)((s8 *)arg0 + 0x94CC)), temp_v0);
+        uvDobjSetFlags((*(s32 *)((s8 *)arg0 + 0x94CC)), 2);
         { f32 *m = sp28;
-        func_8021B4B0((*(s32 *)((s8 *)arg0 + 0x94CC)), 0, m);
+        getEntityPartMatrix((*(s32 *)((s8 *)arg0 + 0x94CC)), 0, m);
         copy_matrix((*(s32 **)((s8 *)arg0 + 0x14)) + 0x490, m);
         }
         func_80309B08(0, 0, 0);
@@ -181,7 +181,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         return;
     case 5:
         func_80318E00(arg0 + 0x70, 0.0f);
-        func_8021BAE0((*(s32 *)((s8 *)arg0 + 0x94CC)));
+        uvDobjFreeId((*(s32 *)((s8 *)arg0 + 0x94CC)));
         func_8029025C((*(s32 **)((s8 *)arg0 + 0x14)) + 0x78, 3U);
         func_802FA1D4((*(s32 **)((s8 *)arg0 + 0x14)) + 0x10);
         break;

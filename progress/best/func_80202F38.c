@@ -1,6 +1,6 @@
 s32 alSndpGetState();
 s32 func_802011D0();
-s32 func_8020321C();
+s32 startEmitterVoice();
 s32 func_80203464();
 s32 func_802037EC();
 s32 fault_assert();
@@ -80,12 +80,12 @@ void func_80202F38(void)
         var_v0 = (u8) (*((u8 *) var_s3));
         *temp_s0 = (int) var_v0;
         *((s8 *) (((char *) (gEmitterPool + (var_v0 * 0xB4))) + 0xAD)) = var_s1;
-        func_8020321C(*((u8 *) var_s3));
+        startEmitterVoice(*((u8 *) var_s3));
         var_v0 = *((s32 *) (((char *) (gEmitterPool + (((((((((((*((u8 *) var_s3)) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) * 0xB4))) + 0xA0));
       }
       if (var_v0 == 1)
       {
-        func_8020321C((*((u8 *) var_s3)) & 0xFF);
+        startEmitterVoice((*((u8 *) var_s3)) & 0xFF);
         var_v0 = *((s32 *) (((char *) (gEmitterPool + ((*((u8 *) var_s3)) * 0xB4))) + 0xA0));
       }
       if (var_v0 == 2)

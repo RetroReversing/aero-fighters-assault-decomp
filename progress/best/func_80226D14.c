@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80225424(void *, s32 *, M2C_UNK);      /* extern */
-M2C_UNK func_8022B460(u32, s32, s32);               /* extern */
+M2C_UNK readStreamBytes(void *, s32 *, M2C_UNK);      /* extern */
+M2C_UNK copyStreamData(u32, s32, s32);               /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern M2C_UNK sDebugBumpUpNlvEMsg;
 extern M2C_UNK sDebugBumpUpNlvEMsgCopy;
@@ -72,87 +72,87 @@ void *func_80226D14(s32 arg0, f32 unused_parameter) {
     u8 *temp_s0;
 
     temp_s0 = gResLoadChunkRecPtr;
-    func_80225424(temp_s0 + 4, &arg0, 2);
+    readStreamBytes(temp_s0 + 4, &arg0, 2);
     (((Rec_func_80226D14_temp_s0 *) temp_s0)->m0) = (u32) (*__g_D_80275A20);
     (*__g_D_80275A20) = (*__g_D_80275A20) + ((((Rec_func_80226D14_temp_s0 *) temp_s0)->m4) * 2);
     if ((*__g_D_80275A20) >= (u32) __g_D_80275A20) {
         debugPrintf(&sDebugBumpUpNlvEMsg);
     }
-    func_8022B460((((Rec_func_80226D14_temp_s0 *) temp_s0)->m0), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m4) * 2);
+    copyStreamData((((Rec_func_80226D14_temp_s0 *) temp_s0)->m0), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m4) * 2);
     arg0 += (((Rec_func_80226D14_temp_s0 *) temp_s0)->m4) * 2;
-    func_80225424(temp_s0 + 0xC, &arg0, 2);
+    readStreamBytes(temp_s0 + 0xC, &arg0, 2);
     (((Rec_func_80226D14_temp_s0 *) temp_s0)->m8) = (u32) (*__g_D_80275A20);
     temp_t2 = (*__g_D_80275A20); temp_t2 += ((((Rec_func_80226D14_temp_s0 *) temp_s0)->mC) * 2);
     (*__g_D_80275A20) = temp_t2;
     if (temp_t2 >= (u32) __g_D_80275A20) {
         debugPrintf(&sDebugBumpUpNlvEMsgCopy);
     }
-    func_8022B460((((Rec_func_80226D14_temp_s0 *) temp_s0)->m8), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->mC) * 2);
+    copyStreamData((((Rec_func_80226D14_temp_s0 *) temp_s0)->m8), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->mC) * 2);
     arg0 = arg0 + ((((Rec_func_80226D14_temp_s0 *) temp_s0)->mC) * 2);
-    func_80225424(temp_s0 + 0x14, &arg0, 2);
+    readStreamBytes(temp_s0 + 0x14, &arg0, 2);
     (((Rec_func_80226D14_temp_s0 *) temp_s0)->m10) = (u32) (*__g_D_80275A20);
     (*__g_D_80275A20) = (*__g_D_80275A20) + ((((Rec_func_80226D14_temp_s0 *) temp_s0)->m14) * 2);
     if ((*__g_D_80275A20) >= (u32) __g_D_80275A20) {
         debugPrintf(&sDebugBumpUpNlvEMsgChunk3);
     }
-    func_8022B460((((Rec_func_80226D14_temp_s0 *) temp_s0)->m10), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m14) * 2);
+    copyStreamData((((Rec_func_80226D14_temp_s0 *) temp_s0)->m10), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m14) * 2);
     arg0 += (((Rec_func_80226D14_temp_s0 *) temp_s0)->m14) * 2;
-    func_80225424(temp_s0 + 0x1C, &arg0, 2);
+    readStreamBytes(temp_s0 + 0x1C, &arg0, 2);
     (((Rec_func_80226D14_temp_s0 *) temp_s0)->m18) = (u32) (*__g_D_80275A20);
     temp_t8 = (*__g_D_80275A20); temp_t8 += ((((Rec_func_80226D14_temp_s0 *) temp_s0)->m1C) * 2);
     (*__g_D_80275A20) = temp_t8;
     if (temp_t8 >= (u32) __g_D_80275A20) {
         debugPrintf(&sDebugBumpUpNlvEMsgChunk4);
     }
-    func_8022B460((((Rec_func_80226D14_temp_s0 *) temp_s0)->m18), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m1C) * 2);
+    copyStreamData((((Rec_func_80226D14_temp_s0 *) temp_s0)->m18), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m1C) * 2);
     arg0 = arg0 + ((((Rec_func_80226D14_temp_s0 *) temp_s0)->m1C) * 2);
-    func_80225424(temp_s0 + 0x24, &arg0, 2);
+    readStreamBytes(temp_s0 + 0x24, &arg0, 2);
     (((Rec_func_80226D14_temp_s0 *) temp_s0)->m20) = (u32) (*__g_D_80275A20);
     (*__g_D_80275A20) = (*__g_D_80275A20) + ((((Rec_func_80226D14_temp_s0 *) temp_s0)->m24) * 2);
     if ((*__g_D_80275A20) >= (u32) __g_D_80275A20) {
         debugPrintf(&sDebugBumpUpNlvEMsgChunk5);
     }
-    func_8022B460((((Rec_func_80226D14_temp_s0 *) temp_s0)->m20), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m24) * 2);
+    copyStreamData((((Rec_func_80226D14_temp_s0 *) temp_s0)->m20), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m24) * 2);
     arg0 += (((Rec_func_80226D14_temp_s0 *) temp_s0)->m24) * 2;
-    func_80225424(temp_s0 + 0x2C, &arg0, 2);
+    readStreamBytes(temp_s0 + 0x2C, &arg0, 2);
     (((Rec_func_80226D14_temp_s0 *) temp_s0)->m28) = (u32) (*__g_D_80275A20);
     (*__g_D_80275A20) = (*__g_D_80275A20) + ((((Rec_func_80226D14_temp_s0 *) temp_s0)->m2C) * 2);
     if ((*__g_D_80275A20) >= (u32) __g_D_80275A20) {
         debugPrintf(&sDebugBumpUpNlvEMsgChunk6);
     }
-    func_8022B460((((Rec_func_80226D14_temp_s0 *) temp_s0)->m28), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m2C) * 2);
+    copyStreamData((((Rec_func_80226D14_temp_s0 *) temp_s0)->m28), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m2C) * 2);
     arg0 += (((Rec_func_80226D14_temp_s0 *) temp_s0)->m2C) * 2;
-    func_80225424(temp_s0 + 0x34, &arg0, 2);
+    readStreamBytes(temp_s0 + 0x34, &arg0, 2);
     (((Rec_func_80226D14_temp_s0 *) temp_s0)->m30) = (u32) (*__g_D_80275A20);
     (*__g_D_80275A20) = (*__g_D_80275A20) + ((((Rec_func_80226D14_temp_s0 *) temp_s0)->m34) * 2);
     if ((*__g_D_80275A20) >= (u32) __g_D_80275A20) {
         debugPrintf(&sDebugBumpUpNlvEMsgChunk7);
     }
-    func_8022B460((((Rec_func_80226D14_temp_s0 *) temp_s0)->m30), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m34) * 2);
+    copyStreamData((((Rec_func_80226D14_temp_s0 *) temp_s0)->m30), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m34) * 2);
     arg0 += (((Rec_func_80226D14_temp_s0 *) temp_s0)->m34) * 2;
-    func_80225424(temp_s0 + 0x3C, &arg0, 2);
+    readStreamBytes(temp_s0 + 0x3C, &arg0, 2);
     (((Rec_func_80226D14_temp_s0 *) temp_s0)->m38) = (u32) (*__g_D_80275A20);
     temp_t8_2 = (*__g_D_80275A20); temp_t8_2 += ((((Rec_func_80226D14_temp_s0 *) temp_s0)->m3C) * 2);
     (*__g_D_80275A20) = temp_t8_2;
     if (temp_t8_2 >= (u32) __g_D_80275A20) {
         debugPrintf(&sDebugBumpUpNlvEMsgChunk8);
     }
-    func_8022B460((((Rec_func_80226D14_temp_s0 *) temp_s0)->m38), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m3C) * 2);
+    copyStreamData((((Rec_func_80226D14_temp_s0 *) temp_s0)->m38), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m3C) * 2);
     arg0 += (((Rec_func_80226D14_temp_s0 *) temp_s0)->m3C) * 2;
-    func_80225424(temp_s0 + 0x44, &arg0, 2);
+    readStreamBytes(temp_s0 + 0x44, &arg0, 2);
     (((Rec_func_80226D14_temp_s0 *) temp_s0)->m40) = (u32) (*__g_D_80275A20);
     (*__g_D_80275A20) = (*__g_D_80275A20) + ((((Rec_func_80226D14_temp_s0 *) temp_s0)->m44) * 2);
     if ((*__g_D_80275A20) >= (u32) __g_D_80275A20) {
         debugPrintf(&sDebugBumpUpNlvEMsgChunk9);
     }
-    func_8022B460((((Rec_func_80226D14_temp_s0 *) temp_s0)->m40), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m44) * 2);
+    copyStreamData((((Rec_func_80226D14_temp_s0 *) temp_s0)->m40), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m44) * 2);
     arg0 += (((Rec_func_80226D14_temp_s0 *) temp_s0)->m44) * 2;
-    func_80225424(temp_s0 + 0x4C, &arg0, 2);
+    readStreamBytes(temp_s0 + 0x4C, &arg0, 2);
     (((Rec_func_80226D14_temp_s0 *) temp_s0)->m48) = (u32) (*__g_D_80275A20);
     (*__g_D_80275A20) = (*__g_D_80275A20) + ((((Rec_func_80226D14_temp_s0 *) temp_s0)->m4C) * 2);
     if ((*__g_D_80275A20) >= (u32) __g_D_80275A20) {
         debugPrintf(&sDebugBumpUpNlvEMsgChunk10);
     }
-    func_8022B460((((Rec_func_80226D14_temp_s0 *) temp_s0)->m48), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m4C) * 2);
+    copyStreamData((((Rec_func_80226D14_temp_s0 *) temp_s0)->m48), arg0, (((Rec_func_80226D14_temp_s0 *) temp_s0)->m4C) * 2);
     return temp_s0;
 }

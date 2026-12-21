@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 f32 func_802D2554(void *); /* matched callee */
 f32 func_802D25D8(void *); /* matched callee */
 f32 func_802D25E0(void *); /* matched callee */
-f32 func_80318194(void *); /* matched callee */
+f32 updateTargetLink(void *); /* matched callee */
 s32 func_80318350(void *); /* matched callee */
 f32 randomFloat();                                /* extern */
-f32 func_802CF450(f32, f32);                        /* extern */
+f32 angleDelta(f32, f32);                        /* extern */
 f32 func_803173C4(void *, void *);                  /* extern */
 f32 actorDistanceToObject(void *, void *);         /* extern */
 f32 func_80317E40(void *, void *);                  /* extern */
 f32 func_8031801C(void *, void *);                  /* extern */
 f32 func_80318490(void *, void *);                  /* extern */
-extern f32 D_8032AA78;
-extern f32 D_8032AA7C;
+extern f32 gFireBaseChanceMode2;
+extern f32 gFireBaseChanceMode1;
 extern f32 D_80343D98;
 extern f32 D_80343D9C;
 extern f32 D_80343DA0;
@@ -95,26 +95,26 @@ typedef struct {
 
     aiMode = (((Rec_func_802E2868_arg0 *) enemy)->m14);
     if (aiMode == 2) {
-        (((Rec_func_802E2868_arg0 *) enemy)->m38) = (f32) ((D_8032AA78 * 0.5f) + ((f32) (((Rec_func_802E2868_arg0 *) enemy)->m2C) * 0.25f));
+        (((Rec_func_802E2868_arg0 *) enemy)->m38) = (f32) ((gFireBaseChanceMode2 * 0.5f) + ((f32) (((Rec_func_802E2868_arg0 *) enemy)->m2C) * 0.25f));
     } else if (aiMode == 1) {
-        (((Rec_func_802E2868_arg0 *) enemy)->m38) = (f32) ((D_8032AA7C * 0.5f) + ((f32) (((Rec_func_802E2868_arg0 *) enemy)->m2C) * 0.25f));
+        (((Rec_func_802E2868_arg0 *) enemy)->m38) = (f32) ((gFireBaseChanceMode1 * 0.5f) + ((f32) (((Rec_func_802E2868_arg0 *) enemy)->m2C) * 0.25f));
     }
     (((Rec_func_802E2868_arg0 *) enemy)->m3C) = (f32) (((((Rec_func_802E2868_arg0 *) enemy)->m38) * D_80343D98) + D_80343D9C);
     targetDist = func_80318490(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
     targetAngle = func_80317E40(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
     (((Rec_func_802E2868_arg0 *) enemy)->m118) = targetDist;
-    (((Rec_func_802E2868_arg0 *) enemy)->m10C) = func_802CF450((((Rec_func_802E2868_arg0 *) enemy)->mB0), targetAngle);
+    (((Rec_func_802E2868_arg0 *) enemy)->m10C) = angleDelta((((Rec_func_802E2868_arg0 *) enemy)->mB0), targetAngle);
     (((Rec_func_802E2868_arg0 *) enemy)->m40) = 1;
     negPitch = -func_8031801C(enemy, (((Rec_func_802E2868_arg0 *) enemy)->mD8));
     pitchInput = negPitch;
-    (((Rec_func_802E2868_arg0 *) enemy)->m114) = func_802CF450((((Rec_func_802E2868_arg0 *) enemy)->mB4), negPitch);
+    (((Rec_func_802E2868_arg0 *) enemy)->m114) = angleDelta((((Rec_func_802E2868_arg0 *) enemy)->mB4), negPitch);
     (((Rec_func_802E2868_arg0 *) enemy)->mA0) = pitchInput;
     if (pitchInput > 1.0f) {
         (((Rec_func_802E2868_arg0 *) enemy)->mA0) = 1.0f;
     } else if ((((Rec_func_802E2868_arg0 *) enemy)->mA0) < -1.0f) {
         (((Rec_func_802E2868_arg0 *) enemy)->mA0) = -1.0f;
     }
-    turnStep = (func_802CF450((((Rec_func_802E2868_arg0 *) enemy)->m110), targetAngle) * dt) + ((((Rec_func_802E2868_arg0 *) enemy)->m10C) * 5.0f);
+    turnStep = (angleDelta((((Rec_func_802E2868_arg0 *) enemy)->m110), targetAngle) * dt) + ((((Rec_func_802E2868_arg0 *) enemy)->m10C) * 5.0f);
     speedNorm = func_802D25D8((((Rec_func_802E2868_arg0 *) enemy)->mC));
     (((Rec_func_802E2868_arg0 *) enemy)->m110) = targetAngle;
     stepNorm = -turnStep / speedNorm;
@@ -128,9 +128,9 @@ typedef struct {
         if (targetDist < 400.0f) {
             (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) ((((Rec_func_802E2868_arg0 *) enemy)->m88) + ((1.0f - (((Rec_func_802E2868_arg0 *) enemy)->m38)) * 100.0f));
         } else if (targetDist < 500.0f) {
-            (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) (func_80318194((((Rec_func_802E2868_arg0 *) enemy)->mD8)) + ((1.0f - (((Rec_func_802E2868_arg0 *) enemy)->m38)) * 100.0f));
+            (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) (updateTargetLink((((Rec_func_802E2868_arg0 *) enemy)->mD8)) + ((1.0f - (((Rec_func_802E2868_arg0 *) enemy)->m38)) * 100.0f));
         } else {
-            (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) (func_80318194((((Rec_func_802E2868_arg0 *) enemy)->mD8)) + (D_80343DA4 * targetDist) + ((1.0f - (((Rec_func_802E2868_arg0 *) enemy)->m38)) * 100.0f));
+            (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) (updateTargetLink((((Rec_func_802E2868_arg0 *) enemy)->mD8)) + (D_80343DA4 * targetDist) + ((1.0f - (((Rec_func_802E2868_arg0 *) enemy)->m38)) * 100.0f));
         }
     } else if (targetDist < 300.0f) {
         (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) ((((Rec_func_802E2868_arg0 *) enemy)->m88) + ((1.0f - (((Rec_func_802E2868_arg0 *) enemy)->m38)) * 100.0f));

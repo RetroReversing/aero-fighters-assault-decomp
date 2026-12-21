@@ -2,8 +2,8 @@ s32 func_8028C0CC(s32, s32);
 s32 func_802AB22C(s32, s32);
 f32 func_803096D8(f32, s32, s32);
 void func_80318C08(s32, f32);
-void func_80318C1C(s32, f32);
-void func_80318D84(s32, u32, u32, u32);
+void setObjectAngle(s32, f32);
+void setObjectPosition(s32, u32, u32, u32);
 void func_80318E00(u8 *, s32, f32);
 extern f32 D_80344F50[];
 extern f32 D_80344F54;
@@ -81,8 +81,8 @@ void func_803007C8(u8 *arg0_in_in) {
         ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_s0_2 + 0xB4)))((s8 *)var_s3 + *(s16 *)((s8 *)temp_s0_2 + 0xB0) + 0xE10, 5);
         func_80318E00(arg0_in, var_s2, func_803096D8(64.0f, 5, 0));
         func_80318C08(var_s2, 4.0f);
-        func_80318D84(var_s2, *var_s4, *var_s5, *var_s1);
-        func_80318C1C(var_s2, 270.0f);
+        setObjectPosition(var_s2, *var_s4, *var_s5, *var_s1);
+        setObjectAngle(var_s2, 270.0f);
         func_802AB22C(*(s32 *)sum, var_s2);
         if ((var_s1 == (u32 *)arr1_hi) || (var_s1 == (u32 *)&arr1_hi[3]) || (var_s1 == (u32 *)&arr1_hi[6]) || (var_s1 == (u32 *)&arr1_hi[9])) {{
 s32 __repair_call_arg0;

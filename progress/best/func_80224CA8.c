@@ -25,7 +25,7 @@ extern int gPoolBlockI;
 extern int gPoolBlockJ;
 s32 func_80207210();
 s32 func_802235C8();
-void *func_80224ABC();
+void *uvLoadResourceByTag();
 s32 func_8022BBAC();
 s32 func_8022D040();
 s32 debugPrintf();
@@ -116,7 +116,7 @@ void func_80224CA8(s32 arg0)
   func_8022D040(0);
   gResLoadBufCursor = gResLoadScratchBuf;
   gResLoadChunkRecPtr = &sp58;
-  temp_v0 = func_80224ABC(0x55564C56, (unsigned) arg0);
+  temp_v0 = uvLoadResourceByTag(0x55564C56, (unsigned) arg0);
   *((void **) (((char *) D_80280B68) + 0)) = temp_v0;
   if (temp_v0 == NULL)
   {
@@ -213,7 +213,7 @@ void func_80224CA8(s32 arg0)
         }
         else
         {
-          *((s32 *) (gAuxPoolBuf + temp_s0)) = func_80224ABC(0x55565449, (u32) var_s3, gResRemapTable, temp_a3);
+          *((s32 *) (gAuxPoolBuf + temp_s0)) = uvLoadResourceByTag(0x55565449, (u32) var_s3, gResRemapTable, temp_a3);
         }
       }
       var_s2 += 1;
@@ -236,7 +236,7 @@ void func_80224CA8(s32 arg0)
       temp_s0_2 = temp_a3_2 * 4;
       if ((*((s32 *) (gPoolBlockB + temp_s0_2))) == 0)
       {
-        *((s32 *) (gPoolBlockB + temp_s0_2)) = func_80224ABC(0x55564C54, temp_a3_2);
+        *((s32 *) (gPoolBlockB + temp_s0_2)) = uvLoadResourceByTag(0x55564C54, temp_a3_2);
       }
       var_s2 += 1;
       var_s1_2 += 2;
@@ -255,7 +255,7 @@ void func_80224CA8(s32 arg0)
       temp_a2_3 = *((s32 *) (gPoolBlockC + temp_s0_3));
       if (temp_a2_3 == NULL)
       {
-        *((s32 *) (gPoolBlockC + temp_s0_3)) = func_80224ABC(0x5556454E, temp_s0_6, temp_a2_3, temp_s0_6);
+        *((s32 *) (gPoolBlockC + temp_s0_3)) = uvLoadResourceByTag(0x5556454E, temp_s0_6, temp_a2_3, temp_s0_6);
       }
       else
         if (var_s1)
@@ -282,7 +282,7 @@ void func_80224CA8(s32 arg0)
       temp_s0_4 = temp_a3_4 * 4;
       if ((*((s32 *) (gPoolBlockD + temp_s0_4))) == 0)
       {
-        *((s32 *) (gPoolBlockD + temp_s0_4)) = func_80224ABC(0x55564D44, temp_a3_4);
+        *((s32 *) (gPoolBlockD + temp_s0_4)) = uvLoadResourceByTag(0x55564D44, temp_a3_4);
       }
       var_s2 += 1;
       var_s1_4 += 2;
@@ -300,7 +300,7 @@ void func_80224CA8(s32 arg0)
       temp_s0_5 = temp_a3_5 * 4;
       if ((*((s32 *) (gPoolBlockE + temp_s0_5))) == 0)
       {
-        *((s32 *) (gPoolBlockE + temp_s0_5)) = func_80224ABC(0x55564354, temp_a3_5, (void *) (*((u16 *) (((char *) temp_v0) + 0x24))), temp_a3_5);
+        *((s32 *) (gPoolBlockE + temp_s0_5)) = uvLoadResourceByTag(0x55564354, temp_a3_5, (void *) (*((u16 *) (((char *) temp_v0) + 0x24))), temp_a3_5);
       }
       var_s2 += 1;
       var_s1_5 += 2;
@@ -348,7 +348,7 @@ void func_80224CA8(s32 arg0)
       temp_s0_6 = temp_a3_6 * 4;
       if ((*((s32 *) (gPoolBlockF + temp_s0_6))) == 0)
       {
-        *((s32 *) (gPoolBlockF + temp_s0_6)) = func_80224ABC(0x55565458, var_s3_2, gResRemapTable, temp_a3_6);
+        *((s32 *) (gPoolBlockF + temp_s0_6)) = uvLoadResourceByTag(0x55565458, var_s3_2, gResRemapTable, temp_a3_6);
         func_80234800(*((s32 *) (gPoolBlockF + temp_s0_6)));
       }
       var_s2 += 1;
@@ -367,7 +367,7 @@ void func_80224CA8(s32 arg0)
       temp_s0_7 = temp_a3_7 * 4;
       if ((*((s32 *) (gPoolBlockA + temp_s0_7))) == 0)
       {
-        *((s32 *) (gPoolBlockA + temp_s0_7)) = func_80224ABC(0x55565452, temp_a3_7);
+        *((s32 *) (gPoolBlockA + temp_s0_7)) = uvLoadResourceByTag(0x55565452, temp_a3_7);
       }
       var_s2 += 1;
       var_s1_7 += 2;
@@ -385,7 +385,7 @@ void func_80224CA8(s32 arg0)
       temp_s0_8 = temp_a3_8 * 4;
       if ((*((s32 *) (gPoolBlockG + temp_s0_8))) == 0)
       {
-        *((s32 *) (gPoolBlockG + temp_s0_8)) = func_80224ABC(0x55565351, temp_a3_8);
+        *((s32 *) (gPoolBlockG + temp_s0_8)) = uvLoadResourceByTag(0x55565351, temp_a3_8);
       }
       var_s2 += 1;
       var_s1_8 += 2;
@@ -404,7 +404,7 @@ void func_80224CA8(s32 arg0)
         temp_a3_9 = *((u16 *) ((*((s32 *) (((char *) temp_v0) + 0x38))) + var_s1_9)); temp_s0_9 = temp_a3_9 * 4;
         if ((*((s32 *) (gPoolBlockH + temp_s0_9))) == 0)
         {
-          *((s32 *) (gPoolBlockH + temp_s0_9)) = func_80224ABC(0x5556414E, temp_a3_9);
+          *((s32 *) (gPoolBlockH + temp_s0_9)) = uvLoadResourceByTag(0x5556414E, temp_a3_9);
         }
         var_s2 += 1; var_s1_9 += 2;
       }
@@ -422,7 +422,7 @@ void func_80224CA8(s32 arg0)
       temp_s0_10 = temp_a3_10 * 4;
       if ((*((s32 *) (gPoolBlockI + temp_s0_10))) == 0)
       {
-        *((s32 *) (gPoolBlockI + temp_s0_10)) = func_80224ABC(0x55564654, temp_a3_10);
+        *((s32 *) (gPoolBlockI + temp_s0_10)) = uvLoadResourceByTag(0x55564654, temp_a3_10);
       }
       var_s2 += 1;
       var_s1_10 += 2;
@@ -442,7 +442,7 @@ void func_80224CA8(s32 arg0)
       }
       if ((*((s32 *) (gPoolBlockJ + temp_s0_11))) == 0)
       {
-        *((s32 *) (gPoolBlockJ + temp_s0_11)) = func_80224ABC(0x55564254, temp_a3_11);
+        *((s32 *) (gPoolBlockJ + temp_s0_11)) = uvLoadResourceByTag(0x55564254, temp_a3_11);
       }
       var_s2 += 1;
       var_s1_11 += 2;

@@ -1,16 +1,16 @@
-s32 func_80223FC4(s32, s32);
+s32 isButtonJustPressed(s32, s32);
 s32 copy_matrix(void *, void *);
-s32 func_8022A0D0(void *, s32, f32, s32);
+s32 mtxTranslateBy(void *, s32, f32, s32);
 void mtxRotateAxis();
 void func_802E7838(void *, f32, f32);
 s32 func_802FA298(s32, void *);
-u8 func_803021B8(s32, void *, s32, s32, s32);
+u8 startSoundEmitter(s32, void *, s32, s32, s32);
 s32 func_803025AC(s32, void *, s32);
-s32 func_803025E4(s32, void *, s32);
+s32 setMixerChannelGain(s32, void *, s32);
 s32 func_80305E10(s32, s32);
 s32 func_8030DD50(s32, void *, f32, s32, f32);
 s32 func_8030F364(void *, s32);
-s32 func_80318D84(void *, f32, s32, f32);
+s32 setObjectPosition(void *, f32, s32, f32);
 extern f32 D_803469BC[];
 extern f32 D_803469C0[];
 extern f32 D_803469C4[];
@@ -47,17 +47,17 @@ s32 func_8030E8CC(u8 *arg0, f32 arg1, f32 arg2) {
     void *temp_v0_4;
     u8 *temp_v1;
 
-    if (func_80223FC4(0, 2) != 0) { func_8030F364(arg0, 2); }
-    if (func_80223FC4(0, 1) != 0) { func_8030F364(arg0, 1); }
-    if (func_80223FC4(0, 8) != 0) { func_8030F364(arg0, 8); }
-    if (func_80223FC4(0, 4) != 0) { func_8030F364(arg0, 4); }
-    if (func_80223FC4(0, 0x200) != 0) { func_8030F364(arg0, 0x200); }
-    if (func_80223FC4(0, 0x100) != 0) { func_8030F364(arg0, 0x100); }
-    if (func_80223FC4(0, 0x800) != 0) { func_8030F364(arg0, 0x800); }
-    if (func_80223FC4(0, 0x400) != 0) { func_8030F364(arg0, 0x400); }
-    if (func_80223FC4(0, 0x20) != 0) { func_8030F364(arg0, 0x20); }
-    if (func_80223FC4(0, 0x10) != 0) { func_8030F364(arg0, 0x10); }
-    if (func_80223FC4(0, 0x2000) != 0) { func_8030F364(arg0, 0x2000); }
+    if (isButtonJustPressed(0, 2) != 0) { func_8030F364(arg0, 2); }
+    if (isButtonJustPressed(0, 1) != 0) { func_8030F364(arg0, 1); }
+    if (isButtonJustPressed(0, 8) != 0) { func_8030F364(arg0, 8); }
+    if (isButtonJustPressed(0, 4) != 0) { func_8030F364(arg0, 4); }
+    if (isButtonJustPressed(0, 0x200) != 0) { func_8030F364(arg0, 0x200); }
+    if (isButtonJustPressed(0, 0x100) != 0) { func_8030F364(arg0, 0x100); }
+    if (isButtonJustPressed(0, 0x800) != 0) { func_8030F364(arg0, 0x800); }
+    if (isButtonJustPressed(0, 0x400) != 0) { func_8030F364(arg0, 0x400); }
+    if (isButtonJustPressed(0, 0x20) != 0) { func_8030F364(arg0, 0x20); }
+    if (isButtonJustPressed(0, 0x10) != 0) { func_8030F364(arg0, 0x10); }
+    if (isButtonJustPressed(0, 0x2000) != 0) { func_8030F364(arg0, 0x2000); }
     temp_v1 = *(u8 **)(arg0 + 0x7C);
     temp_v0 = *(void **)(temp_v1 + 0x1A0);
     ((void (*)(void *, void *))(*(void **)((u8 *)temp_v0 + 0x64)))(temp_v1 + *(s16 *)((u8 *)temp_v0 + 0x60), sp98);
@@ -87,28 +87,28 @@ s32 func_8030E8CC(u8 *arg0, f32 arg1, f32 arg2) {
         }
         if (arg1 > 11.0f) {
             if (*(u8 *)(arg0 + 0x1C2C) == 0) {
-                *(u8 *)(arg0 + 0x1C2C) = func_803021B8(*(s32 *)(arg0 + 0x14) + 0x8F4, arg0 + 0x1C18, 2, func_80305E10(0x384, 0), 0x20);
+                *(u8 *)(arg0 + 0x1C2C) = startSoundEmitter(*(s32 *)(arg0 + 0x14) + 0x8F4, arg0 + 0x1C18, 2, func_80305E10(0x384, 0), 0x20);
             } else {
                 func_8030DD50(*(s32 *)(arg0 + 0x14), arg0 + 0x1C18, (arg1 - 11.0f) * 1.5f, 0x3F4CCCCD, D_803469C8);
             }
         }
         if (arg1 > 11.25f) {
             if (*(u8 *)(arg0 + 0x1C29) == 0) {
-                *(u8 *)(arg0 + 0x1C29) = func_803021B8(*(s32 *)(arg0 + 0x14) + 0x8F4, arg0 + 0x1C00, 0x29, func_80305E10(0x384, 0), 0x20);
+                *(u8 *)(arg0 + 0x1C29) = startSoundEmitter(*(s32 *)(arg0 + 0x14) + 0x8F4, arg0 + 0x1C00, 0x29, func_80305E10(0x384, 0), 0x20);
             } else {
                 func_8030DD50(*(s32 *)(arg0 + 0x14), arg0 + 0x1C00, arg1 - 11.25f, 0x3F19999A, D_803469CC);
             }
         }
         if (arg1 > 12.0f) {
             if (*(u8 *)(arg0 + 0x1C2A) == 0) {
-                *(u8 *)(arg0 + 0x1C2A) = func_803021B8(*(s32 *)(arg0 + 0x14) + 0x8F4, arg0 + 0x1C08, 0x29, func_80305E10(0x384, 0), 0x20);
+                *(u8 *)(arg0 + 0x1C2A) = startSoundEmitter(*(s32 *)(arg0 + 0x14) + 0x8F4, arg0 + 0x1C08, 0x29, func_80305E10(0x384, 0), 0x20);
             } else {
                 func_8030DD50(*(s32 *)(arg0 + 0x14), arg0 + 0x1C08, arg1 - 12.0f, 0x3F800000, D_803469D0);
             }
         }
         if (arg1 > 12.5f) {
             if (*(u8 *)(arg0 + 0x1C2B) == 0) {
-                *(u8 *)(arg0 + 0x1C2B) = func_803021B8(*(s32 *)(arg0 + 0x14) + 0x8F4, arg0 + 0x1C10, 0x29, func_80305E10(0x384, 0), 0x20);
+                *(u8 *)(arg0 + 0x1C2B) = startSoundEmitter(*(s32 *)(arg0 + 0x14) + 0x8F4, arg0 + 0x1C10, 0x29, func_80305E10(0x384, 0), 0x20);
             } else {
                 func_8030DD50(*(s32 *)(arg0 + 0x14), arg0 + 0x1C10, arg1 - 12.5f, 0x3F99999A, D_803469D4);
             }
@@ -117,9 +117,9 @@ s32 func_8030E8CC(u8 *arg0, f32 arg1, f32 arg2) {
             temp_v0_2 = func_80305E10(0x384, 0);
             temp_a1 = arg0 + 0x1BF8;
             sp2C = temp_a1;
-            *(u8 *)(arg0 + 0x1C28) = func_803021B8(*(s32 *)(arg0 + 0x14) + 0x8F4, temp_a1, 0x25, temp_v0_2, 0x30);
+            *(u8 *)(arg0 + 0x1C28) = startSoundEmitter(*(s32 *)(arg0 + 0x14) + 0x8F4, temp_a1, 0x25, temp_v0_2, 0x30);
             func_803025AC(*(s32 *)(arg0 + 0x14) + 0x8F4, temp_a1, 0x3F800000);
-            func_803025E4(*(s32 *)(arg0 + 0x14) + 0x8F4, temp_a1, 0x3F333333);
+            setMixerChannelGain(*(s32 *)(arg0 + 0x14) + 0x8F4, temp_a1, 0x3F333333);
         }
         mtxRotateAxis(sp98, 3.141594f, 0x7A);
         mtxRotateAxis(sp98, -0.174533f, 0x78);
@@ -148,12 +148,12 @@ s32 func_8030E8CC(u8 *arg0, f32 arg1, f32 arg2) {
         *(s8 *)(arg0 + 0x1BAC) = 1;
         *(u8 *)(arg0 + 0x1BF6) = 1;
     }
-    func_8022A0D0(sp98, 0, var_ft4, 0);
+    mtxTranslateBy(sp98, 0, var_ft4, 0);
     func_802FA298(*(s32 *)(arg0 + 0x14) + 0x10, sp98);
-    func_80318D84(arg0 + 0x80, spC8, spCC, spD0 + 1.0f);
-    func_80318D84(arg0 + 0x720, spC8 + 3.0f, spCC, spD0);
-    func_80318D84(arg0 + 0xDC0, spC8 - 3.0f, spCC, spD0);
-    func_80318D84(arg0 + 0x1460, spC8, spCC, spD0 - 2.0f);
+    setObjectPosition(arg0 + 0x80, spC8, spCC, spD0 + 1.0f);
+    setObjectPosition(arg0 + 0x720, spC8 + 3.0f, spCC, spD0);
+    setObjectPosition(arg0 + 0xDC0, spC8 - 3.0f, spCC, spD0);
+    setObjectPosition(arg0 + 0x1460, spC8, spCC, spD0 - 2.0f);
     *(f32 *)(arg0 + 0x1C) = *(f32 *)(arg0 + 0x1C) + arg2;
     return 1;
 }

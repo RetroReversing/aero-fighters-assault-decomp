@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80223C3C();
-u64 func_8022B5E0();
+u64 readStreamValue();
 s32 debugPrintf();
 extern s32 gStreamCursorTable;
 
@@ -36,8 +36,8 @@ loop_1:
         return -1;
     }
     M2C_FIELD(var_a2, s32 *, 0) = arg0;
-    M2C_FIELD(var_a2, s32 *, 8) = (s32) ((u32) func_8022B5E0(arg0 + 4, 4, var_a2) + 8);
-    M2C_FIELD(var_a2, u32 *, 4) = (u32) func_8022B5E0((arg0 + 8), 4, var_a2);
+    M2C_FIELD(var_a2, s32 *, 8) = (s32) ((u32) readStreamValue(arg0 + 4, 4, var_a2) + 8);
+    M2C_FIELD(var_a2, u32 *, 4) = (u32) readStreamValue((arg0 + 8), 4, var_a2);
     func_80223C3C(var_a3);
     return var_a3;
 }

@@ -1,7 +1,7 @@
-s32 func_8021ACB0(s32, s32);
-s32 func_8021B4B0(s32, s32, s32 *);
-s32 func_8021B838(s32, s32);
-s32 func_8021BA90();
+s32 uvDobjSetModel(s32, s32);
+s32 getEntityPartMatrix(s32, s32, s32 *);
+s32 uvDobjSetFlags(s32, s32);
+s32 uvDobjAllocId();
 s32 func_80224CA8(s32);
 s32 initBossStage(void *, s32, s32, void *, s32 *, s32);
 s32 func_8028DB0C(void *, s32 *);
@@ -29,15 +29,15 @@ s32 func_802993D0(void *arg0, s32 arg1, s32 arg2)
   func_8028DD58(temp_s0, 2, 8, &D_803243E0);
   func_8028DD58(temp_s0, 3, 3, &D_80324400);
   func_8028DB0C(temp_s0, &D_8032440C);
-  temp_v0 = func_8021BA90();
+  temp_v0 = uvDobjAllocId();
   *((s32 *) (((char *) arg0) + 0x2A8)) = temp_v0;
-  func_8021ACB0(temp_v0, 0x89);
-  func_8021B838(*((s32 *) (((char *) arg0) + 0x2A8)), 2);
+  uvDobjSetModel(temp_v0, 0x89);
+  uvDobjSetFlags(*((s32 *) (((char *) arg0) + 0x2A8)), 2);
   math_mtx4Identity(sp30);
   sp60[0] = 0.0f;
   sp60[1] = 0.0f;
   sp60[2] = 500.0f;
-  func_8021B4B0(*((s32 *) (((char *) arg0) + 0x2A8)), 0, sp30);
+  getEntityPartMatrix(*((s32 *) (((char *) arg0) + 0x2A8)), 0, sp30);
   return 1;
 }
 

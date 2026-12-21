@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 f64 func_80207130(M2C_UNK);                         /* extern */
-void func_8021E66C(M2C_UNK);                     /* extern */
+void setTextFontIndex(M2C_UNK);                     /* extern */
 void func_8021E6EC(f64, f64);                    /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 s32 func_8022FF90(M2C_UNK *);                       /* extern */
 M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 M2C_UNK func_802ED694(void *);                      /* extern */
-M2C_UNK func_802EDD04(void *);                      /* extern */
-M2C_UNK func_802EDFD0();                            /* extern */
+M2C_UNK drawMissionResultPanel(void *);                      /* extern */
+M2C_UNK drawBannerQuad();                            /* extern */
 M2C_UNK func_803032A8(void *, s32 *);               /* extern */
 extern M2C_UNK D_8032874C;
 extern M2C_UNK D_80328750;
@@ -73,8 +73,8 @@ int __repair_literal;
     char sp30[0xC];
   arg0 = arg0_in;
 
-    func_802EDFD0();
-    func_802EDD04(arg0);
+    drawBannerQuad();
+    drawMissionResultPanel(arg0);
     if ((((Rec_func_802F2CE4_arg0 *) arg0)->mBD) == 0) {
         (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) = 1U;
         (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) func_80207130(0);
@@ -84,7 +84,7 @@ int __repair_literal;
         (((Rec_func_802F2CE4_arg0 *) arg0)->mBD) = 1U;
     }
     func_8021E6EC(D_803443B0, D_803443B0);
-    func_8021E66C(1);
+    setTextFontIndex(1);
     temp_v0_2 = (((Rec_func_802F2CE4_arg0 *) arg0)->mA4);
     switch (temp_v0_2) {
     case 5:
@@ -155,7 +155,7 @@ int __repair_literal;
         (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) = (u8) ((((Rec_func_802F2CE4_arg0 *) arg0)->mA4) + 1);
         (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) func_80207130(0);
     }
-    func_8021E66C(7);
+    setTextFontIndex(7);
     func_8021E6EC(0.0, 0.0);
     do { do { temp_v0_5 = (((Rec_func_802F2CE4_arg0 *) arg0)->m1D0); } while (0); } while (0);
     var_a2 = (((Rec_func_802F2CE4_arg0 *) arg0)->m164);
@@ -167,11 +167,11 @@ int __repair_literal;
     sp3C = 8 - (func_8022FF90(sp30) % 8);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt((sp3C * 8) + 0xBE, 0x7A, sp30);
-    func_8021E66C(1);
+    setTextFontIndex(1);
     update_rgba(0x58, 0x80, 0xF8, 0xFF);
     drawTextAt(0x30, 0x7A, &D_80328750);
     update_rgba(0, 0, 0, 0xFF);
-    func_8021E66C(7);
+    setTextFontIndex(7);
     func_8021E6EC(0.0, 0.0);
     temp_v0_6 = (((Rec_func_802F2CE4_arg0 *) arg0)->m1D4) + (((Rec_func_802F2CE4_arg0 *) arg0)->m1CC) + (((Rec_func_802F2CE4_arg0 *) arg0)->m1D0);
     if (temp_v0_6 < D_80348238) {
@@ -181,7 +181,7 @@ int __repair_literal;
 __repair_literal = 8;
 
     drawTextAt(((0xA - (func_8022FF90(sp30) % 10)) * __repair_literal) + 0xBE, 0x26, sp30);
-    func_8021E66C(0);
+    setTextFontIndex(0);
     func_8021E6EC(D_803443D0, D_803443D0);
     drawTextAt(0x28, 0x26, &D_80328760);
     func_802ED694(arg0);

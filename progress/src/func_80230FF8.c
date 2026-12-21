@@ -1,4 +1,4 @@
-s32 func_8022C838(s32 *, s32 *, s32, s32, s32);
+s32 initGfxSystem(s32 *, s32 *, s32, s32, s32);
 s32 func_8022CA14(s32 *, s32 *, s32 *);
 s32 debugPrintf(s32 *, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32);
@@ -39,6 +39,6 @@ void func_80230FF8(void)
     var_s0 = 0x10;
     break;
   }
-  func_8022C838(&gSysCtx, &gSysCtxListNode, 0x7F, var_s0 & 0xFF, 1);
+  initGfxSystem(&gSysCtx, &gSysCtxListNode, 0x7F, var_s0 & 0xFF, 1);
   func_8022CA14(&gSysCtx, &gSysCtxListNode, &gSysCtxSyncMesgQueue);
 }

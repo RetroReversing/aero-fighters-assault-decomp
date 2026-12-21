@@ -10,7 +10,7 @@ typedef struct {
 } Unk;
 
 void debugPrintf();
-s32 func_803021B8(s32, void *, s32, s32, s32);
+s32 startSoundEmitter(s32, void *, s32, s32, s32);
 s32 func_80305E10(s32, s32);
 extern s8 D_8032AA90;
 extern s32 D_8032ABB4;
@@ -25,7 +25,7 @@ void func_8030F364(Unk *arg0, s16 arg1) {
         debugPrintf(&D_8032ABCC);
         if (arg0->f1C2D == 0) {
             arg0->f1C2D = 1;
-            func_803021B8(arg0->f14 + 0x8F4, arg0->f1C20, 0x31, func_80305E10(0x384, 0), 0x38);
+            startSoundEmitter(arg0->f14 + 0x8F4, arg0->f1C20, 0x31, func_80305E10(0x384, 0), 0x38);
         }
         D_8032AA90 = 1;
     }

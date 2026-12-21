@@ -3,7 +3,7 @@ s32 func_802333A0(s32);
 s32 func_802EB090(void *);
 s32 func_802EB16C(void *);
 s32 func_802EB210(void *);
-s32 func_802EB218(void *);
+s32 initSpriteIds(void *);
 s32 func_802F62C8(void *, s32);
 s32 func_803031EC(void *, s32, s32, f32);
 s32 func_80303238(void *, s32, s32, f32, f32, s32);
@@ -11,7 +11,7 @@ s32 func_803036F8(void *, s32, s32);
 s32 func_80309B08(s32, s32, s32);
 s32 func_80224CA8(s32);
 extern s32 D_80328AF4[5];
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern u8 D_80348B9F;
 
 s32 func_802F7444(u8 *arg0, s32 arg1) {
@@ -25,8 +25,8 @@ s32 func_802F7444(u8 *arg0, s32 arg1) {
     s8 *temp2;
 
     (*(temp2 = (s8 *)((s8 *)arg0 + 0xC0))) = 1;
-    sp74_1 = D_8032AA74;
-    do { func_803031EC(((void *)(arg0 + 0x180)), D_8032AA74 + 0x3228, D_8032AA74 + 0x8F4, 0.25f); } while (0);
+    sp74_1 = gSlotBase;
+    do { func_803031EC(((void *)(arg0 + 0x180)), gSlotBase + 0x3228, gSlotBase + 0x8F4, 0.25f); } while (0);
     lit_0p0 = 0.0f;
     func_80303238(((void *)(arg0 + 0x180)), 0x2D, 0x30, 1.0f, 1.0f, 0x3E8);
     (*(s8 *)((s8 *)arg0 + 0xBD)) = 0;
@@ -61,7 +61,7 @@ s32 func_802F7444(u8 *arg0, s32 arg1) {
         func_802EB210(arg0);
         break;
     case 2:
-        func_802EB218(arg0);
+        initSpriteIds(arg0);
         break;
     }
     (*(s8 *)((s8 *)arg0 + 5)) = 1;

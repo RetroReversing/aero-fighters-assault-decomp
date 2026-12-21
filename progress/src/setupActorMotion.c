@@ -1,10 +1,10 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void func_8021BA1C(s32, s32);
-s32 func_8021BA90(void);
-void func_8022A0D0(void *, f32, f32, f32);
-void func_802C578C(void *, f32);
-void func_802C5798(void *, f32);
-void func_802C57A4(void *, f32);
+s32 uvDobjAllocId(void);
+void mtxTranslateBy(void *, f32, f32, f32);
+void setMountYawRange(void *, f32);
+void setMountPitchRange(void *, f32);
+void setMountRollRange(void *, f32);
 void func_802C57B0(void *, f32);
 void func_802C57BC(void *, s32);
 void func_802C57CC(void *, f32);
@@ -12,9 +12,9 @@ void func_802D5074(void *, char);
 void func_80318E00(void *, f32);
 void func_80318E7C(void *, s32);
 void math_mtx4Identity(float *);
-s32 func_8021ACB0(s32, s32);
-s32 func_8021B838(s32, s32);
-s32 func_802C49A0(void *, s32, f32 *, s32);
+s32 uvDobjSetModel(s32, s32);
+s32 uvDobjSetFlags(s32, s32);
+s32 initWeaponMount(void *, s32, f32 *, s32);
 f32 func_803096D8(f32, s32, s32);
 
 /* Starts motion motionId on an actor: plays its animation through the vtable, sets the duration and offsets for that motion, then resets the matrix and the two sub-objects at +0x364 and +0x4F8. */ void setupActorMotion(u8 *actor, s32 motionId) {
@@ -25,13 +25,13 @@ f32 func_803096D8(f32, s32, s32);
     u8 *vtbl;
 
     if (M2C_FIELD(actor, s32 *, 4) == 0xFFFF) {
-        M2C_FIELD(actor, s32 *, 4) = func_8021BA90();
+        M2C_FIELD(actor, s32 *, 4) = uvDobjAllocId();
     }
-    func_8021ACB0(M2C_FIELD(actor, s32 *, 4), motionId);
+    uvDobjSetModel(M2C_FIELD(actor, s32 *, 4), motionId);
     if (motionId == 0x54) {
         func_8021BA1C(M2C_FIELD(actor, s32 *, 4), 3);
     } else {
-        func_8021B838(M2C_FIELD(actor, s32 *, 4), 3);
+        uvDobjSetFlags(M2C_FIELD(actor, s32 *, 4), 3);
     }
     if (motionId == 0x88) goto L88;
     if (motionId == 0x68) goto L68;
@@ -104,25 +104,25 @@ Ldone:
     M2C_FIELD(actor, f32 *, 0x69C) = M2C_FIELD(actor, f32 *, 0x698) = 0.01f;
     M2C_FIELD(actor, f32 *, 0x694) = 0.0f;
     math_mtx4Identity(mtx);
-    func_8022A0D0(mtx, 0.0f, offsetY, offsetZ);
-    func_802C49A0(actor + 0x364, 0x29, mtx, M2C_FIELD(actor, s32 *, 0x14));
-    func_802C578C(actor + 0x364, 180.0f);
-    func_802C5798(actor + 0x364, 45.0f);
-    func_802C57A4(actor + 0x364, -75.0f);
+    mtxTranslateBy(mtx, 0.0f, offsetY, offsetZ);
+    initWeaponMount(actor + 0x364, 0x29, mtx, M2C_FIELD(actor, s32 *, 0x14));
+    setMountYawRange(actor + 0x364, 180.0f);
+    setMountPitchRange(actor + 0x364, 45.0f);
+    setMountRollRange(actor + 0x364, -75.0f);
     func_802C57B0(actor + 0x364, 750.0f);
     if (motionId == 0x54) {
         func_802C57BC(actor + 0x364, 0);
     }
-    func_802C49A0(actor + 0x4F8, 0x2C, mtx, M2C_FIELD(actor, s32 *, 0x14));
+    initWeaponMount(actor + 0x4F8, 0x2C, mtx, M2C_FIELD(actor, s32 *, 0x14));
     if ((motionId == 0x69) || (motionId == 0x54)) {
         func_802C57BC(actor + 0x4F8, 0);
     } else {
         func_802C57BC(actor + 0x4F8, 0x3E8);
     }
     func_802C57CC(actor + 0x4F8, 4.0f);
-    func_802C578C(actor + 0x4F8, 180.0f);
-    func_802C5798(actor + 0x4F8, 75.0f);
-    func_802C57A4(actor + 0x4F8, -75.0f);
+    setMountYawRange(actor + 0x4F8, 180.0f);
+    setMountPitchRange(actor + 0x4F8, 75.0f);
+    setMountRollRange(actor + 0x4F8, -75.0f);
     func_802C57B0(actor + 0x4F8, 750.0f);
     if ((motionId == 0x88) || (motionId == 0x54)) {
         M2C_FIELD(actor, s8 *, 0x68C) = 0;

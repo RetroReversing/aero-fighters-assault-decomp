@@ -5,8 +5,8 @@ s32 func_80228CF0(void);
 void func_80228D9C(void);
 s16 func_80216534(f32, f32, s32, s32, void *);
 void func_80228D0C(void *);
-void func_80228F38(void *, s32, Blk16);
-void func_8022A210(void *, f32, f32, f32);
+void mtxFixedToFloat(void *, s32, Blk16);
+void scaleMatrix(void *, f32, f32, f32);
 extern void *gChanState;
 extern s32 gLastHitPacked;
 
@@ -49,10 +49,10 @@ loop_2:
             var_s0 = 0;
         }
         if ((var_s0 != 0) || !(*(u8 *)((s8 *)temp_s4 + 7) & 2)) {
-            func_80228F38(sp9C, 0, *(Blk16 *)((s8 *)*(s32 *)((s8 *)arg3 + 4) + (var_s3 << 6)));
+            mtxFixedToFloat(sp9C, 0, *(Blk16 *)((s8 *)*(s32 *)((s8 *)arg3 + 4) + (var_s3 << 6)));
             if (var_s3 == 0) {
                 temp_fv0 = *(f32 *)((s8 *)spE0 + 0x20) / arg4;
-                func_8022A210(sp9C, temp_fv0, temp_fv0, temp_fv0);
+                scaleMatrix(sp9C, temp_fv0, temp_fv0, temp_fv0);
                 spCC[0] /= arg4;
                 spCC[1] /= arg4;
                 var_ft2 = spCC[2] / arg4;

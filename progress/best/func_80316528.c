@@ -17,18 +17,18 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 func_802AECE0(u8 *, s32); /* matched callee */
 f32 func_802E6E2C(void *); /* matched callee */
 f32 func_803163B0(s32, f32); /* matched callee */
 u8 func_803173BC(void *); /* matched callee */
-void func_80318194(void *); /* matched callee */
+void updateTargetLink(void *); /* matched callee */
 void func_803181E8(void *); /* matched callee */
 u8 func_80318410(void *); /* matched callee */
 void func_803186F4(void *); /* matched callee */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 M2C_UNK func_803169EC(void *, u8);                  /* extern */
-extern u8 *D_8032AA74;
+extern u8 *gSlotBase;
 extern f32 D_80347340;
 extern f64 D_80347348;
 extern f32 D_80347350;
@@ -65,7 +65,7 @@ s32 func_80316528(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
 
     func_803181E8(M2C_FIELD(arg0, M2C_UNK **, 0));
     sp58 = 0.0f;
-    sp54 = D_8032AA74;
+    sp54 = gSlotBase;
     if (unset_f0 > 2.75f) {
         M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0x100)), M2C_UNK (**)(void *, f32), 0x54)(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0x100)), s16 *, 0x50) + arg0 + 0x50, func_803163B0((s32) arg0, unset_f0));
         M2C_FIELD(arg0, s16 *, 0xC6) = (s16) ((s16) (s32) (M2C_FIELD(arg0, f32 *, 0x44) * 255.0f));
@@ -105,7 +105,7 @@ s32 func_80316528(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
     if (M2C_FIELD(arg0, u8 *, 0x1B6) != 0) {
         sp68 = var_ft4;
         sp6C = var_fa1;
-        func_80318194(M2C_FIELD(arg0, M2C_UNK **, 0));
+        updateTargetLink(M2C_FIELD(arg0, M2C_UNK **, 0));
         var_v0 = -1;
         sp6C = (((f32) ((f64) unset_f0 * (*(&D_80347348))) - D_80347350) * D_80347354);
         if ((((f32) ((f64) unset_f0 * (*(&D_80347348))) - D_80347350) * D_80347354) < 0.0f) {
@@ -126,7 +126,7 @@ s32 func_80316528(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
         var_fa1 = sp6C;
         var_ft4 = sp68;
     }
-    func_8022A0D0(&sp70, var_fa1, var_ft4, sp64);
+    mtxTranslateBy(&sp70, var_fa1, var_ft4, sp64);
     copy_matrix(arg0 + 0x54, &sp70);
     M2C_FIELD(arg0, s8 *, 0xFC) = 1;
     if ((func_80318410(M2C_FIELD(arg0, M2C_UNK **, 0)) != 0) && (func_803173BC(M2C_FIELD(arg0, M2C_UNK **, 0)) == 0)) {

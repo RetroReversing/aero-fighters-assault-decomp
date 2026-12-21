@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022A0D0(M2C_UNK *, f32, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK mtxTranslateBy(M2C_UNK *, f32, M2C_UNK, M2C_UNK); /* extern */
 f32 func_8022AA40(f32);                             /* extern */
 f32 func_802AED10(s32);                             /* extern */
 f32 func_802D2554(void *);                          /* extern */
 f32 func_802D2574(void *);                          /* extern */
 f32 func_802D25D0(void *);                     /* extern */
 f32 func_802D25E8(void *);                          /* extern */
-s32 func_802E0228(void *, M2C_UNK *, f32, f32);     /* extern */
-extern s32 D_8032AA74;
+s32 checkVehicleVisible(void *, M2C_UNK *, f32, f32);     /* extern */
+extern s32 gSlotBase;
 extern f32 D_80343CA8;
 extern f32 D_80343CAC;
 extern f32 D_80343CB0;
@@ -57,7 +57,7 @@ void func_802DF5EC(void *arg0) {
     void *temp_v1_2;
 
     { long long phantom_wide = var_t0; }
-    sp34 = func_802AED10(D_8032AA74);
+    sp34 = func_802AED10(gSlotBase);
     temp_fv0 = func_802D2574(M2C_FIELD(arg0, M2C_UNK **, 0xC));
     sp5C = temp_fv0;
     sp58 = temp_fv0 * D_80343CA8;
@@ -80,7 +80,7 @@ void func_802DF5EC(void *arg0) {
     temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
     temp_v1_2 = M2C_FIELD(temp_v0_2, M2C_UNK **, 0xD8);
     M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v1_2, s16 *, 0x10) + temp_v0_2, &sp60);
-    func_8022A0D0(&sp60, 0.0f, 0x41F00000, 0xC1F00000);
+    mtxTranslateBy(&sp60, 0.0f, 0x41F00000, 0xC1F00000);
     temp_t8 = M2C_FIELD(arg0, s16 *, 0x5FC);
     switch (temp_t8) {
 case 0: break;
@@ -88,14 +88,14 @@ case 0: break;
     case 1:
         sp3C[1] = 0.0f;
         sp3C[0] = sp3C[2];
-        if ((func_802E0228(arg0, spA0, 0.0f, sp3C[2]) != 0) && (func_802E0228(arg0, &sp60, 0.0f, sp3C[2]) != 0)) {
+        if ((checkVehicleVisible(arg0, spA0, 0.0f, sp3C[2]) != 0) && (checkVehicleVisible(arg0, &sp60, 0.0f, sp3C[2]) != 0)) {
             M2C_FIELD(arg0, u8 *, 0x5FA) = 1U;
             M2C_FIELD(arg0, f32 *, 0x600) = (f32) (sp34 + 1.0f);
         } else {
             temp_fv0_3 = -sp3C[2];
             sp3C[0] = temp_fv0_3;
             sp20[1] = temp_fv0_3;
-            if ((func_802E0228(arg0, spA0, 0.0f, temp_fv0_3) != 0) && (func_802E0228(arg0, &sp60, 0.0f, sp20[1]) != 0)) {
+            if ((checkVehicleVisible(arg0, spA0, 0.0f, temp_fv0_3) != 0) && (checkVehicleVisible(arg0, &sp60, 0.0f, sp20[1]) != 0)) {
                 M2C_FIELD(arg0, u8 *, 0x5FA) = 1U;
                 M2C_FIELD(arg0, f32 *, 0x600) = (f32) (sp34 + 1.0f);
             }
@@ -107,14 +107,14 @@ case 0: break;
     case 2:
         sp3C[0] = 0.0f;
         sp3C[1] = sp3C[3];
-        if ((func_802E0228(arg0, spA0, sp3C[3], 0.0f) != 0) && (func_802E0228(arg0, &sp60, sp3C[3], 0.0f) != 0)) {
+        if ((checkVehicleVisible(arg0, spA0, sp3C[3], 0.0f) != 0) && (checkVehicleVisible(arg0, &sp60, sp3C[3], 0.0f) != 0)) {
             M2C_FIELD(arg0, u8 *, 0x5FA) = 1U;
             M2C_FIELD(arg0, f32 *, 0x600) = (f32) (sp34 + 1.0f);
         } else {
             temp_fv1 = -sp3C[3];
             sp3C[1] = temp_fv1;
             sp20[0] = temp_fv1;
-            if ((func_802E0228(arg0, spA0, temp_fv1, 0.0f) != 0) && (func_802E0228(arg0, &sp60, sp20[0], 0.0f) != 0)) {
+            if ((checkVehicleVisible(arg0, spA0, temp_fv1, 0.0f) != 0) && (checkVehicleVisible(arg0, &sp60, sp20[0], 0.0f) != 0)) {
                 M2C_FIELD(arg0, u8 *, 0x5FA) = 1U;
                 M2C_FIELD(arg0, f32 *, 0x600) = (f32) (sp34 + 1.0f);
             }
@@ -127,14 +127,14 @@ case 0: break;
     case 3:
         sp3C[1] = sp3C[3];
         sp3C[0] = sp3C[2];
-        if ((func_802E0228(arg0, spA0, sp3C[3], sp3C[2]) != 0) && (func_802E0228(arg0, &sp60, sp3C[3], sp3C[2]) != 0)) {
+        if ((checkVehicleVisible(arg0, spA0, sp3C[3], sp3C[2]) != 0) && (checkVehicleVisible(arg0, &sp60, sp3C[3], sp3C[2]) != 0)) {
             M2C_FIELD(arg0, u8 *, 0x5FA) = 1U;
             M2C_FIELD(arg0, f32 *, 0x600) = (f32) (sp34 + 1.0f);
         } else {
             temp_fv0_4 = -sp3C[2];
             sp3C[0] = temp_fv0_4;
             sp20[1] = temp_fv0_4;
-            if ((func_802E0228(arg0, spA0, sp3C[3], temp_fv0_4) != 0) && (func_802E0228(arg0, &sp60, sp3C[3], sp20[1]) != 0)) {
+            if ((checkVehicleVisible(arg0, spA0, sp3C[3], temp_fv0_4) != 0) && (checkVehicleVisible(arg0, &sp60, sp3C[3], sp20[1]) != 0)) {
                 M2C_FIELD(arg0, u8 *, 0x5FA) = 1U;
                 M2C_FIELD(arg0, f32 *, 0x600) = (f32) (sp34 + 1.0f);
             }
@@ -148,14 +148,14 @@ case 0: break;
         sp3C[1] = temp_fv1_3;
         sp20[0] = temp_fv1_3;
         sp3C[0] = sp3C[2];
-        if ((func_802E0228(arg0, spA0, temp_fv1_3, sp3C[2]) != 0) && (func_802E0228(arg0, &sp60, sp20[0], sp3C[2]) != 0)) {
+        if ((checkVehicleVisible(arg0, spA0, temp_fv1_3, sp3C[2]) != 0) && (checkVehicleVisible(arg0, &sp60, sp20[0], sp3C[2]) != 0)) {
             M2C_FIELD(arg0, u8 *, 0x5FA) = 1U;
             M2C_FIELD(arg0, f32 *, 0x600) = (f32) (sp34 + 1.0f);
         } else {
             temp_fv0_5 = -sp3C[2];
             sp3C[0] = temp_fv0_5;
             sp20[1] = temp_fv0_5;
-            if ((func_802E0228(arg0, spA0, sp20[0], temp_fv0_5) != 0) && (func_802E0228(arg0, &sp60, sp20[0], sp20[1]) != 0)) {
+            if ((checkVehicleVisible(arg0, spA0, sp20[0], temp_fv0_5) != 0) && (checkVehicleVisible(arg0, &sp60, sp20[0], sp20[1]) != 0)) {
                 M2C_FIELD(arg0, u8 *, 0x5FA) = 1U;
                 M2C_FIELD(arg0, f32 *, 0x600) = (f32) (sp34 + 1.0f);
             }

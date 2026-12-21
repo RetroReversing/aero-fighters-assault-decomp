@@ -2,8 +2,8 @@ extern s32 D_80326A74[4];
 extern s32 D_80326A84[4];
 extern f32 D_80341AE0;
 
-s32 func_802C5150(void *arg0, f32 *arg1);
-s32 func_8022A0D0(f32 *, f32, f32, f32);
+s32 getActorWorldMatrix(void *arg0, f32 *arg1);
+s32 mtxTranslateBy(f32 *, f32, f32, f32);
 f32 func_8023499C(void);
 s32 func_802AA674(s32, f32 *, f32, f32, f32, f32, s32, s32, s32);
 s32 func_8029583C(s32, s32, s32);
@@ -29,8 +29,8 @@ void func_802C1660(u8 *arg0, f32 arg1, s32 arg2)
 
     *(S16 *)sp9C[1] = *(S16 *)D_80326A74;
     *(S16 *)sp9C[0] = *(S16 *)D_80326A84;
-    func_802C5150(arg0, spD0);
-    func_8022A0D0(spD0, 0.0f, -18.0f, -0.5f);
+    getActorWorldMatrix(arg0, spD0);
+    mtxTranslateBy(spD0, 0.0f, -18.0f, -0.5f);
     { s32 *temp; temp = (s32 *)arg0;
     temp_v0 = func_802AA674(*temp, spD0, *(f32 *)(arg0 + 0xE0), 1.0f, 1.0f, 2.0f, *(s32 *)(arg0 + 0x8C), 0xD, 1);
     if (temp_v0 != 0)

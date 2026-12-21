@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 func_802AECD8(void *); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
 void func_802AFEF0(u8 *, s32, f32, f32, f32); /* matched callee */
-s32 func_802B0004(s32, f32); /* matched callee */
+s32 classifyAbsDistanceBand(s32, f32); /* matched callee */
 void func_80302900(s32); /* matched callee */
 void func_80302908(void *, s32, f32, f32); /* matched callee */
 void func_803029FC(s32); /* matched callee */
@@ -34,7 +34,7 @@ void func_80319220(s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 func_80214E7C(f32,  f32,  s32,  M2C_UNK,  s32 *); /* extern */
 f32 func_8023499C();                                /* extern */
-void *func_802AEDD4(u8 *, M2C_UNK);                 /* extern */
+void *getObjectSlot(u8 *, M2C_UNK);                 /* extern */
 s32 func_802B01E0(u8 *, M2C_UNK);                   /* extern */
 M2C_UNK classifyOffsetBand(u8 *, M2C_UNK, s32 *, s32 *); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
@@ -92,15 +92,15 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
     M2C_FIELD(arg0, f32 *, 0x1C) = (f32) (M2C_FIELD(arg0, f32 *, 0x1C) + arg2);
     if ((M2C_FIELD(arg0, f32 *, 0x1C) >= 15.0f) && (D_8032ABF4 == 0)) {
         if (func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
-            sp15C = func_802AEDD4(M2C_FIELD(arg0, u8 **, 0x14), 1);
+            sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             func_80318100(sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
             classifyOffsetBand(M2C_FIELD(arg0, u8 **, 0x14), unset_f0, &sp164, &sp160);
-            sp15C = func_802AEDD4(M2C_FIELD(arg0, u8 **, 0x14), 1);
+            sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             func_80319220((s32) sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_s1 = func_802B01E0(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
-            sp15C = func_802AEDD4(M2C_FIELD(arg0, u8 **, 0x14), 1);
+            sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             func_80318490(sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
-            temp_s0 = func_802B0004((s32) M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
+            temp_s0 = classifyAbsDistanceBand((s32) M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             temp_fs0 = D_80346B10;
             { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
@@ -127,7 +127,7 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
     }
     temp_fs0_2 = D_80346B1C;
     if (D_8032ABF8 == 0) {
-        if (func_80318C8C(func_802AEDD4(M2C_FIELD(arg0, u8 **, 0x14), 1)) == 1) {
+        if (func_80318C8C(getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1)) == 1) {
             func_80302900((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
                 do { func_80302908(sum, 0x83, temp_fs0_2, 1.0f); } while (0); }
@@ -206,7 +206,7 @@ loop_24:
         M2C_FIELD(temp_a2_3, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_a2_3, s16 *, 0x60) + arg0 + 0x71C, &sp68, temp_a2_3);
         copy_matrix(&spA8, &sp68);
         mtxRotateAxis(&spA8, M2C_FIELD(arg0, f32 *, 0x4A2C), 0x7A);
-        func_8022A0D0(&spA8, 0.0f, 500.0f, 200.0f);
+        mtxTranslateBy(&spA8, 0.0f, 500.0f, 200.0f);
         func_802AFEF0(M2C_FIELD(arg0, u8 **, 0x14), (s32) (arg0 + 0x71C), spD8, spD8, spE0);
         M2C_FIELD(arg0, f32 *, 0x4A2C) = (f32) (M2C_FIELD(arg0, f32 *, 0x4A2C) + D_80346B20);
         if ((D_80346B24 <= M2C_FIELD(arg0, f32 *, 0x4A2C)) && (D_8032AC38 == 0)) {

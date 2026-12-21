@@ -1,4 +1,4 @@
-s32 func_8021E66C();
+s32 setTextFontIndex();
 s32 update_rgba();
 s32 func_8021E83C();
 s32 drawTextAt();
@@ -22,7 +22,7 @@ void func_802CA7AC(void *arg0) {
     if ((s32) *temp_v0 >= 2) {
         *temp_v0 = 1;
     } } while (0);
-    func_8021E66C(0);
+    setTextFontIndex(0);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt(0x3C, 0x7E, D_80327264);
     var_s3 = 0x7B;

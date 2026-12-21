@@ -1,7 +1,7 @@
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_80223FC4();
-s32 func_802B183C();
+s32 isButtonJustPressed();
+s32 playMenuClickSound();
 s32 func_802CA0CC();
 s32 func_802CB998();
 u8 func_802CD1F4();
@@ -14,7 +14,7 @@ u8 func_802CC538(void *arg0) {
 
     sp27 = 1;
     func_802CB998(arg0, 2);
-    if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0) || (func_80223FC4(1, 0x1000) != 0) || (func_80223FC4(1, 0x8000) != 0)) {
+    if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0) || (isButtonJustPressed(1, 0x1000) != 0) || (isButtonJustPressed(1, 0x8000) != 0)) {
         temp_v0 = *(*(u8 **)((char *)(arg0) + 0x28));
         switch (temp_v0) {                          /* irregular */
         case 0:
@@ -30,12 +30,12 @@ u8 func_802CC538(void *arg0) {
         sGameMode = 0xC;
         D_8032AA84 = (*(u8 *)((char *)(arg0) + 0x85));
         sp27 = 0;
-    } else if (func_80223FC4(0, 0x4000) != 0) {
-        func_802B183C((*(s32 *)((char *)(arg0) + 8)));
+    } else if (isButtonJustPressed(0, 0x4000) != 0) {
+        playMenuClickSound((*(s32 *)((char *)(arg0) + 8)));
         func_802CA0CC(arg0);
     }
     if (!sp27) {
-        func_802B183C((*(s32 *)((char *)(arg0) + 8)));
+        playMenuClickSound((*(s32 *)((char *)(arg0) + 8)));
         sp27 = func_802CD1F4(arg0, 9);
     }
     return sp27;

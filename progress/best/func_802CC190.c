@@ -1,5 +1,5 @@
-s32 func_80223FC4(s32, s32);
-void func_802B183C(s32);
+s32 isButtonJustPressed(s32, s32);
+void playMenuClickSound(s32);
 void func_8030AA50(void *);
 s32 func_802CA21C(void *);
 s32 func_802CB998(u8 *, u8);
@@ -27,7 +27,7 @@ s32 func_802CC190(u8 *arg0) {
         var_a3 = arg0[0x1C];
     }
     sp20 = var_a3;
-    if ((func_80223FC4(temp_v0 - 1, 0x1000) != 0) || (sp20 = var_a3, (func_80223FC4(arg0[0x89] - 1, 0x8000) != 0))) {
+    if ((isButtonJustPressed(temp_v0 - 1, 0x1000) != 0) || (sp20 = var_a3, (isButtonJustPressed(arg0[0x89] - 1, 0x8000) != 0))) {
         if (var_a3 != 0xE) {
         if (var_a3 != 0xD) {
 if (var_a3 != 0xF) {
@@ -49,12 +49,12 @@ if (var_a3 != 0xF) {
             } while (var_v0 != 0x34);
             func_8030BFA0(0, var_a1);
         }
-        func_802B183C(*(s32 *)(arg0 + 8));
+        playMenuClickSound(*(s32 *)(arg0 + 8));
         func_802CA21C(arg0);
     }
         else {
             func_8030AA50(arg0 + 0x38);
-            func_802B183C(*(s32 *)(arg0 + 8));
+            playMenuClickSound(*(s32 *)(arg0 + 8));
             return 1;
         }} else {
 block_18:
@@ -64,6 +64,6 @@ block_18:
     }
     return 1;
     func_8030AA50(arg0 + 0x38);
-            func_802B183C(*(s32 *)(arg0 + 8));
+            playMenuClickSound(*(s32 *)(arg0 + 8));
             return 1;
 }

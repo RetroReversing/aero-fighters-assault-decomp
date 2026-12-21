@@ -1,4 +1,4 @@
-s32 func_8021E66C(s32);
+s32 setTextFontIndex(s32);
 s32 func_8021E6EC();
 s32 update_rgba(s32, s32, s32, s32);
 s32 drawTextAt(s32, s32, s32 *);
@@ -8,16 +8,16 @@ s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
 s32 func_8022149C(s32 *);
 s32 func_80221B2C(s32 *);
-s32 func_802230E4();
+s32 gfxPopMatrix();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
-s32 func_802233EC(s32);
+s32 uvGfxStateSetFlags(s32);
 s32 math_mtx4Identity(s32 *);
 s32 math_mtx4Ortho(s32 *, f32, f32, f32, f32);
-s32 func_8022B460(s32 *, s32 *, s32);
+s32 copyStreamData(s32 *, s32 *, s32);
 s32 func_8023072C(s32 *, s32 *, s32);
 s32 func_8023413C(s32);
-s32 func_802EDFD0();
+s32 drawBannerQuad();
 s32 func_802F1444(void *, s32, s32, s32);
 extern s32 *D_8032851C;
 extern s32 D_80328520;
@@ -40,14 +40,14 @@ void drawMissionAccomplishedScreen(void *state)
 
   sp73 = 0;
   arg0 = state;
-  func_802EDFD0();
+  drawBannerQuad();
   uvGfxStatePush();
   math_mtx4Identity(&mtx);
   math_mtx4Ortho(&mtx, 16.0f, 304.0f, 16.0f, 224.0f);
   func_80221B2C(&mtx);
   math_mtx4Identity(&mtx);
   func_8022149C(&mtx);
-  func_802233EC(0x20000);
+  uvGfxStateSetFlags(0x20000);
   uvVtxSavePos();
   geomVtxRecAppend(0x20, 0xC8, 0, 0, 0, 0xFF, 0xCA, 7, 0xFF);
   geomVtxRecAppend(0x124, 0xC8, 0, 0x20, 0, 0xFF, 0xCA, 7, 0xFF);
@@ -60,9 +60,9 @@ void drawMissionAccomplishedScreen(void *state)
   geomVtxRecAppend(0x127, 0x92, 0, 0, 0, 0xA, 0xA, 0xA, 0x96);
   geomVtxRecAppend(0x19, 0x92, 0, 0, 0, 0xA, 0xA, 0xA, 0x96);
   uvVtxEndPoly();
-  func_802230E4();
+  gfxPopMatrix();
   uvGfxStatePop();
-  func_8021E66C(0);
+  setTextFontIndex(0);
   update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
   drawTextAt(0x1F, 0x84, &D_80328520);
   func_8021E6EC(0.8999999761581421, 0.8999999761581421);
@@ -73,13 +73,13 @@ void drawMissionAccomplishedScreen(void *state)
   if (((s32) D_80348BB9) > 0)
   {
     do { func_8021E6EC(1.0, 1.0);
-    func_8021E66C(7);
+    setTextFontIndex(7);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8023072C(D_8032851C, &D_80328540, D_80348B80);
     drawTextAt(0xD5, 0x70, D_8032851C);
-    func_8021E66C(0);
+    setTextFontIndex(0);
     update_rgba(0xFF, 0xCA, 7, 0xFF);
-    func_8022B460(scoreText, &D_80348B84, 3);
+    copyStreamData(scoreText, &D_80348B84, 3);
     drawTextAt(0xF0, 0x81, scoreText);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_802F1444(arg0, 0x52, 0x78, 0); } while (0);

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80228894(void); /* matched callee */
-s32 func_80234D30(s32); /* matched callee */
+s32 vec3Normalize(s32); /* matched callee */
 M2C_UNK debugPrintf(M2C_UNK *);              /* extern */
 extern M2C_UNK sLightPropsInvalidIdFmt;
 extern M2C_UNK sLightPropsColorRangeFmt;
@@ -122,7 +122,7 @@ loop_4:
                     do { var_v0_6 = var_v1_6; } while (0);
                 }
                 M2C_FIELD(temp_s1, f32 *, 0x18) = (f32) M2C_FIELD(var_v0_6, f64 *, -8);
-                func_80234D30(arg0);
+                vec3Normalize(arg0);
                 break;
             case 3:
                 if ((s32) var_s0 & 1) {

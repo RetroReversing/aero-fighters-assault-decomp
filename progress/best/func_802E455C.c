@@ -27,11 +27,11 @@ void func_802D273C(void *, f32, f32, f32); /* matched callee */
 void func_802D2910(void *, f32); /* matched callee */
 void func_80302908(void *, s32, f32, f32); /* matched callee */
 void func_80319220(s32, s32); /* matched callee */
-s32 func_802AEDD4(void *, M2C_UNK);                 /* extern */
-s32 func_802B0004(void *, f32);                     /* extern */
+s32 getObjectSlot(void *, M2C_UNK);                 /* extern */
+s32 classifyAbsDistanceBand(void *, f32);                     /* extern */
 s32 func_802B01E0(void *, M2C_UNK);                 /* extern */
 M2C_UNK classifyOffsetBand(void *, f32, s32 *, s32 *);   /* extern */
-f32 func_802CF450(f32, f32);                        /* extern */
+f32 angleDelta(f32, f32);                        /* extern */
 M2C_UNK func_802E327C(void *, f32, f32);            /* extern */
 f32 func_80317ED4(void *, f32, M2C_UNK, M2C_UNK);   /* extern */
 f32 func_80318100(s32, s32);                        /* extern */
@@ -161,12 +161,12 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
         if ((temp_v0 != 0) && ((spC8 = temp_t7 == 0) != 0)) {
             if (D_80327BB4 == 1) {
                 if (func_802AEE00(D_8032B734) != 0) {
-                    temp_t7 = func_802AEDD4(D_8032B734, 1);
+                    temp_t7 = getObjectSlot(D_8032B734, 1);
                     func_80319220(temp_t7, func_802AEE00(D_8032B734));
                     sp5C = func_802B01E0(D_8032B734, unset_f0);
-                    temp_t7 = func_802AEDD4(D_8032B734, 1);
-                    sp58 = func_802B0004(D_8032B734, func_80318490(temp_t7, func_802AEE00(D_8032B734)));
-                    temp_t7 = func_802AEDD4(D_8032B734, 1);
+                    temp_t7 = getObjectSlot(D_8032B734, 1);
+                    sp58 = classifyAbsDistanceBand(D_8032B734, func_80318490(temp_t7, func_802AEE00(D_8032B734)));
+                    temp_t7 = getObjectSlot(D_8032B734, 1);
                     classifyOffsetBand(D_8032B734, func_80318100(temp_t7, func_802AEE00(D_8032B734)), &sp54, &sp50);
                     func_80302908(D_8032B734 + 0x8F4, 0x88, 0.05f, 1.0f);
                     func_80302908(D_8032B734 + 0x8F4, sp5C, 0.05f, 1.0f);
@@ -234,7 +234,7 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
         } else {
             var_fv0 = func_80317ED4(arg0, 0.0f, 0, 0);
         }
-        temp_fa0_2 = -func_802CF450(M2C_FIELD(arg0, f32 *, 0xB0), var_fv0);
+        temp_fa0_2 = -angleDelta(M2C_FIELD(arg0, f32 *, 0xB0), var_fv0);
         M2C_FIELD(arg0, f32 *, 0x9C) = temp_fa0_2;
         if (func_80234B48(temp_fa0_2) < D_80343E54) {
             M2C_FIELD(arg0, f32 *, 0x9C) = __repair_fzero;

@@ -1,7 +1,7 @@
-s32 func_803021B8(f32, s32, void *, u8, s32, s32);
+s32 startSoundEmitter(f32, s32, void *, u8, s32, s32);
 s32 func_80302558(s32, void *, s32);
 s32 func_803025AC(s32, void *, f32);
-s32 func_803025E4(s32, void *, f32);
+s32 setMixerChannelGain(s32, void *, f32);
 s32 func_803026EC(s32, void *, s32);
 s32 func_80305E10(s32, s32, s32);
 s32 func_80305E70(s32, void *);
@@ -41,18 +41,18 @@ void func_802E00D0(void *arg0, f32 arg1, s32 arg2)
     }
     sp28 = var_fv1;
     __base_D_8032B734 = &D_8032B734;
-    if (func_803021B8(var_fv1, (*__base_D_8032B734) + 0x8F4, temp_s0, *((u8 *) (((char *) arg0) + 0xB8)), temp_a3, 8) != 0)
+    if (startSoundEmitter(var_fv1, (*__base_D_8032B734) + 0x8F4, temp_s0, *((u8 *) (((char *) arg0) + 0xB8)), temp_a3, 8) != 0)
     {
       sp28 = var_fv1;
       func_803026EC((*__base_D_8032B734) + 0x8F4, temp_s0, 0);
     }
     if (((unsigned long) __base_D_8032B734) & 0x100)
     {
-      func_803025E4((char *)__base_D_8032B734 + 0x8F4, temp_s0, var_fv1);
+      setMixerChannelGain((char *)__base_D_8032B734 + 0x8F4, temp_s0, var_fv1);
     }
     else
     {
-      func_803025E4((*__base_D_8032B734) + 0x8F4, temp_s0, var_fv1);
+      setMixerChannelGain((*__base_D_8032B734) + 0x8F4, temp_s0, var_fv1);
     }
     func_803025AC((*__base_D_8032B734) + 0x8F4, temp_s0, 0.5f);
     func_80302558((*__base_D_8032B734) + 0x8F4, temp_s0, arg2);

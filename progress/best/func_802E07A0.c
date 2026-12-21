@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_802AECD8(void *); /* matched callee */
-s32 func_802AEDD4(s32, s32); /* matched callee */
+s32 getObjectSlot(s32, s32); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
 void updateSwayTarget(void *, s32, s32); /* matched callee */
 s32 func_802E8344(u8 *); /* matched callee */
@@ -176,24 +176,24 @@ void func_802E07A0(u8 *arg0, f32 arg1, s32 arg2) {
         }
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
         if (temp_v0 == 2) {
-            if (func_8031877C(func_802AEDD4(D_8032B734, 1)) == 3) {
-                func_80318490(arg0, func_802AEDD4(D_8032B734, 1));
+            if (func_8031877C(getObjectSlot(D_8032B734, 1)) == 3) {
+                func_80318490(arg0, getObjectSlot(D_8032B734, 1));
                 if (unset_f0 < 500.0f) {
-                    func_803173C4(arg0, func_802AEDD4(D_8032B734, 1));
+                    func_803173C4(arg0, getObjectSlot(D_8032B734, 1));
                     if (D_80343CDC < unset_f0) {
                         var_s1 = 1;
-                        M2C_FIELD(arg0, s32 *, 0xE0) = func_802AEDD4(D_8032B734, 1);
+                        M2C_FIELD(arg0, s32 *, 0xE0) = getObjectSlot(D_8032B734, 1);
                         func_802E8344(arg0);
                     }
                 }
             }
-        } else if ((temp_v0 == 1) && (func_8031877C(func_802AEDD4(D_8032B734, 1)) == 4)) {
-            func_80318490(arg0, func_802AEDD4(D_8032B734, 1));
+        } else if ((temp_v0 == 1) && (func_8031877C(getObjectSlot(D_8032B734, 1)) == 4)) {
+            func_80318490(arg0, getObjectSlot(D_8032B734, 1));
             if (unset_f0 < 500.0f) {
-                func_803173C4(arg0, func_802AEDD4(D_8032B734, 1));
+                func_803173C4(arg0, getObjectSlot(D_8032B734, 1));
                 if (D_80343CE0 < unset_f0) {
                     var_s1 = 1;
-                    M2C_FIELD(arg0, s32 *, 0xE0) = func_802AEDD4(D_8032B734, 1);
+                    M2C_FIELD(arg0, s32 *, 0xE0) = getObjectSlot(D_8032B734, 1);
                     func_802E8344(arg0);
                 }
             }

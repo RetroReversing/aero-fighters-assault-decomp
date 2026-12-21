@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 s32 func_80318784(void *); /* matched callee */
 M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf();        /* extern */
-u8 *func_80233CE8();                                /* extern */
+u8 *uvSprtGetId();                                /* extern */
 M2C_UNK func_802344F4(u8 *, M2C_UNK, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
-void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
+void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 extern M2C_UNK D_803288A0;
 extern M2C_UNK D_803288E8;
 extern M2C_UNK D_80328904;
@@ -34,7 +34,7 @@ extern M2C_UNK D_80328A2C;
 extern M2C_UNK D_80328A74;
 extern M2C_UNK D_80328A90;
 extern M2C_UNK D_80328AD4;
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern M2C_UNK D_80348B50;
 extern u8 D_80348B6D;
 extern u8 D_80348BB7;
@@ -64,7 +64,7 @@ void func_802F62C8(void *arg0, u8 arg1) {
     u8 temp_v0_2;
     u8 var_a0;
 
-    temp_ret = func_80318784(func_802AEDD4(D_8032AA74, 1));
+    temp_ret = func_80318784(getObjectSlot(gSlotBase, 1));
     temp_v0 = temp_ret;
     if ((u32) (temp_v0 - 1) < 0xBU) {
         var_v1 = (u32) (u64) temp_ret;
@@ -104,9 +104,9 @@ block_9:
         switch (arg1) {                             /* switch 2 */
         case 0:                                     /* switch 2 */
 switch_1_12:
-            M2C_FIELD(arg0, u8 **, 0x50) = func_80233CE8();
-            M2C_FIELD(arg0, u8 **, 0x54) = func_80233CE8();
-            M2C_FIELD(arg0, u8 **, 0x58) = func_80233CE8();
+            M2C_FIELD(arg0, u8 **, 0x50) = uvSprtGetId();
+            M2C_FIELD(arg0, u8 **, 0x54) = uvSprtGetId();
+            M2C_FIELD(arg0, u8 **, 0x58) = uvSprtGetId();
             var_a0 = M2C_FIELD(&D_80348B50, u8 *, 0x67);
             var_a1 = &D_80348B6D;
             if ((s32) var_a0 > 0) {
@@ -170,7 +170,7 @@ switch_1_12:
             return;
         case 1:                                     /* switch 2 */
 switch_1_13:
-            M2C_FIELD(arg0, u8 **, 0x50) = func_80233CE8();
+            M2C_FIELD(arg0, u8 **, 0x50) = uvSprtGetId();
             if ((s32) M2C_FIELD(&D_80348B50, u8 *, 0x68) > 0) {
                 if (M2C_FIELD(&D_80348B50, u8 *, 0x2F) & 1) {
                     sp54[0] = 0x17;
@@ -198,7 +198,7 @@ switch_1_13:
             break;
         case 2:                                     /* switch 2 */
 switch_1_14:
-            M2C_FIELD(arg0, u8 **, 0x50) = func_80233CE8();
+            M2C_FIELD(arg0, u8 **, 0x50) = uvSprtGetId();
             if ((s32) M2C_FIELD(&D_80348B50, u8 *, 0x69) > 0) {
                 if (M2C_FIELD(&D_80348B50, u8 *, 0x37) & 1) {
                     sp54[0] = 0x17;
@@ -226,7 +226,7 @@ switch_1_14:
             break;
         case 3:                                     /* switch 2 */
 switch_1_15:
-            M2C_FIELD(arg0, u8 **, 0x50) = func_80233CE8();
+            M2C_FIELD(arg0, u8 **, 0x50) = uvSprtGetId();
             if ((s32) M2C_FIELD(&D_80348B50, u8 *, 0x6A) > 0) {
                 if (M2C_FIELD(&D_80348B50, u8 *, 0x3F) & 1) {
                     sp54[0] = 0x17;
@@ -254,7 +254,7 @@ switch_1_15:
             break;
         case 4:                                     /* switch 2 */
 switch_1_16:
-            M2C_FIELD(arg0, u8 **, 0x50) = func_80233CE8();
+            M2C_FIELD(arg0, u8 **, 0x50) = uvSprtGetId();
             if ((s32) M2C_FIELD(&D_80348B50, u8 *, 0x6B) > 0) {
                 if (M2C_FIELD(&D_80348B50, u8 *, 0x47) & 1) {
                     sp54[0] = 0x17;
@@ -284,7 +284,7 @@ switch_1_16:
 switch_1_17:
             sp4C = var_v1;
             func_80224CA8(0x10);
-            M2C_FIELD(arg0, u8 **, 0x5C) = func_80233CE8();
+            M2C_FIELD(arg0, u8 **, 0x5C) = uvSprtGetId();
             if (var_v1 & 1) {
                 sp54[0] = 2;
             } else if (var_v1 & 2) {

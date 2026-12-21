@@ -21,7 +21,7 @@ s32 func_80230B80(u8 *, s32, s32);      /* extern */
 s32 debugPrintf(s32 *, s8); /* extern */
 s32 func_802AED98(s32);                             /* extern */
 s32 func_8030CDE0(s32);                         /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern u8 sGameMode;
 extern u8 D_8032AA90;
 extern s32 D_8032AA94;
@@ -66,7 +66,7 @@ extern s32 D_80348B50;
 extern s32 D_80348B58;
 extern s32 D_80348B64;
 extern u8 D_80348B6D;
-extern u16 D_80348B70;
+extern u16 gEntityFlags;
 extern s32 D_80348B7C;
 extern s32 D_80348B84;
 extern s32 D_80348B8C;
@@ -93,7 +93,7 @@ s32 func_8030BFA0(s32 arg0) {
     u8 temp_v1;
 
     if ((sGameMode != 0xC) && (sGameMode != 0xD) && (sGameMode != 0xE)) {
-        func_8030CDE0(func_802AED98(D_8032AA74));
+        func_8030CDE0(func_802AED98(gSlotBase));
     }
     func_8022B780(&D_80348950, 0, 0xFE);
     D_80348A4C = 0x6C;
@@ -230,7 +230,7 @@ s32 func_8030BFA0(s32 arg0) {
     D_803489D4 = (s8) ((s32) (*(s32 *)((s8 *)&D_8032AAC8 + 4)) >> 0x10);
     D_803489D4 = (s8) ((s32) (*(s32 *)((s8 *)&D_8032AAC8 + 4)) >> 8);
     var_v0_3 = &D_80348950;
-    var_a0_3 = &D_80348B70;
+    var_a0_3 = &gEntityFlags;
     D_803489D4 = (s8) (*(s32 *)((s8 *)&D_8032AAC8 + 4));
     D_803489D4 = (s8) ((s32) (*(s32 *)((s8 *)&D_8032AAC8 + 8)) >> 0x18);
     D_803489D8 = (s8) ((s32) (*(s32 *)((s8 *)&D_8032AAC8 + 8)) >> 0x10);

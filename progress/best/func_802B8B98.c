@@ -30,9 +30,9 @@ void func_8031A330(void *, f32); /* matched callee */
 M2C_UNK uvGfxStatePop();                            /* extern */
 s32 func_802AD9D0(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32 *, s32, f32, f32, s32); /* extern */
 s32 func_802BA0B4(void *, s32, void *, M2C_UNK **, void **, M2C_UNK **, void **, M2C_UNK **, void **); /* extern */
-s32 func_802BA6F8(void *, s32, s32, M2C_UNK **, void **); /* extern */
+s32 projectNodeToScreen(void *, s32, s32, M2C_UNK **, void **); /* extern */
 M2C_UNK func_802BA8A4(); /* extern */
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern u8 sGameMode;
 extern f32 D_80341728;
 extern f32 D_8034172C;
@@ -146,7 +146,7 @@ void func_802B8B98(void *arg0, s32 arg1) {
     void *temp_a2;
     u8 *temp_v0;
 
-    temp_fs1 = func_802AED10(D_8032AA74);
+    temp_fs1 = func_802AED10(gSlotBase);
     if (M2C_FIELD(arg0, s32 *, 0x78) & 0x10000)
     {
         uvGfxStatePush();
@@ -401,7 +401,7 @@ block_91:
         do
         {
             temp_a2_4 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), s32 *, 0x6FC0);
-            if ((temp_a2_4 != 0) && (func_802BA6F8(arg0, arg1, temp_a2_4, &sp170, &sp16C) != 0))
+            if ((temp_a2_4 != 0) && (projectNodeToScreen(arg0, arg1, temp_a2_4, &sp170, &sp16C) != 0))
             {
                 sp168 = (void *)0xFFF;
                 var_a0_3 = 0;

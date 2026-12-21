@@ -19,27 +19,27 @@ extern f32 m2c_fbits;
 void func_8020664C(s32, s32, s32); /* matched callee */
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
 void uvVtxSavePos(void); /* matched callee */
-void func_802230E4(void); /* matched callee */
+void gfxPopMatrix(void); /* matched callee */
 void uvGfxStatePush(void); /* matched callee */
-void func_802233EC(s32); /* matched callee */
+void uvGfxStateSetFlags(s32); /* matched callee */
 void uvGfxStateClearFlags(s32); /* matched callee */
 void math_mtx4Mult(void *, void *, void *); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
-void func_8022A210(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
+void scaleMatrix(void *, f32, f32, f32); /* matched callee */
 f32 func_80320150(void *); /* matched callee */
 void func_80320264(void *, void *, void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_80221F44(f32, f32, f32, f32);          /* extern */
 M2C_UNK func_80222F30(f32 *, M2C_UNK);              /* extern */
-M2C_UNK func_80223108(void *);                      /* extern */
+M2C_UNK gfxMatrixHandleCreate(void *);                      /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
-M2C_UNK func_80223468(f32, f32, s32);               /* extern */
-M2C_UNK func_8022A2F0(M2C_UNK *, void *);           /* extern */
+M2C_UNK gfxSetRenderMode(f32, f32, s32);               /* extern */
+M2C_UNK mtxInvertRigid(M2C_UNK *, void *);           /* extern */
 f32 func_8023CE00(f32, f32);                        /* extern */
 s32 func_802AFD20(s32);                             /* extern */
 M2C_UNK func_803201F0(f32 *, f32 *, f32 *);         /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern f32 D_80347770;
 extern f32 D_80347774;
 extern f32 D_8034778C;
@@ -171,13 +171,13 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
     void *var_v1;
     s16 temp;
 
-    sp14C = D_8032AA74;
+    sp14C = gSlotBase;
     var_s7 = 0;
     temp = M2C_FIELD(arg0, s16 *, 0x7C);
     if (temp > 0) {
         func_8020664C(arg1, 1, (s32) &sp1D0);
         temp_s2 = arg0 + 4;
-        func_8022A2F0(&sp150, temp_s2);
+        mtxInvertRigid(&sp150, temp_s2);
         math_mtx4Mult(&sp190, &sp150, &sp1D0);
         sp24C[0] = M2C_FIELD(arg0, f32 *, 0x34) - sp200[0];
         sp24C[1] = M2C_FIELD(arg0, f32 *, 0x38) - sp200[1];
@@ -213,9 +213,9 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
             uvGfxStatePush();
             temp_fs0 = 1.0f / (f32) M2C_FIELD(arg0, s16 *, 0x70);
             math_mtx4Identity(&sp108);
-            func_8022A0D0(&sp108, M2C_FIELD(arg0, f32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54), M2C_FIELD(arg0, f32 *, 0x58));
-            func_8022A210(&sp108, M2C_FIELD(arg0, f32 *, 0x44) * temp_fs0, M2C_FIELD(arg0, f32 *, 0x48) * temp_fs0, M2C_FIELD(arg0, f32 *, 0x4C) * temp_fs0);
-            func_80223108(temp_s2);
+            mtxTranslateBy(&sp108, M2C_FIELD(arg0, f32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x54), M2C_FIELD(arg0, f32 *, 0x58));
+            scaleMatrix(&sp108, M2C_FIELD(arg0, f32 *, 0x44) * temp_fs0, M2C_FIELD(arg0, f32 *, 0x48) * temp_fs0, M2C_FIELD(arg0, f32 *, 0x4C) * temp_fs0);
+            gfxMatrixHandleCreate(temp_s2);
             func_80222F30(&sp108, 0);
             if (D_80348BC0 == 0) {
                 temp_v0 = M2C_FIELD(arg0, s16 *, 0xA4);
@@ -236,15 +236,15 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
                     }
                 }
             }
-            func_802233EC(0x800000);
+            uvGfxStateSetFlags(0x800000);
             uvGfxStateClearFlags(0x04120000);
             if (M2C_FIELD(arg0, s16 *, 0x86) != 0) {
-                func_802233EC(0x400000);
+                uvGfxStateSetFlags(0x400000);
             } else {
                 uvGfxStateClearFlags(0x400000);
             }
             if (M2C_FIELD(arg0, s16 *, 0x88) != 0) {
-                func_802233EC(0x200000);
+                uvGfxStateSetFlags(0x200000);
             } else {
                 uvGfxStateClearFlags(0x200000);
             }
@@ -498,7 +498,7 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
                     } else {
                         var_s7 = 0;
                     }
-                    func_80223468(temp_fa0_2, temp_fa1, M2C_FIELD(arg0, s16 *, 0x9C) + var_s7);
+                    gfxSetRenderMode(temp_fa0_2, temp_fa1, M2C_FIELD(arg0, s16 *, 0x9C) + var_s7);
                     uvVtxSavePos();
                     geomVtxRecAppend((s32) sp270, (s32) sp272, (s32) sp274, (s32) sp2A8, (s32) sp2A6, (s32) var_s1, (s32) var_s2, (s32) var_s3, (s32) (s16) var_a1);
                     geomVtxRecAppend((s32) sp276, (s32) sp278, (s32) sp27A, (s32) sp2A4, (s32) sp2A2, (s32) var_s1, (s32) var_s2, (s32) var_s3, (s32) (s16) var_a1);
@@ -507,7 +507,7 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
                     var_s6 += 1;
                 } while (var_s6 < M2C_FIELD(arg0, s16 *, 0xE6));
             }
-            func_802230E4();
+            gfxPopMatrix();
             uvGfxStatePop();
         }
     }

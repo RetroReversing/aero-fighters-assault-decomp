@@ -1,0 +1,94 @@
+s32 startSoundEmitter();
+s32 func_80302558();
+s32 func_803025AC(s32, void *, f32);
+s32 func_80305E10();
+u8 func_80320640();
+f32 func_80320670();
+s32 func_803206A8();
+s32 func_803206F4();
+s32 func_8032072C();
+extern u8 sGameMode;
+extern s32 sGameState;
+extern f32 D_8034796C;
+extern f32 D_80347970;
+extern f32 D_80347974;
+extern f32 D_80347978;
+/* Picks the shadow alpha and scale for an actor's body part (from the game mode or the actor's type), then places and sizes its shadow sprite on the ground; alpha 0xFF means no shadow. */ void updateActorShadow(u8 *actor, s32 bodyPart, s32 arg2)
+{
+  u8 shadowAlpha;
+  f32 shadowScale;
+  void *shadowPos;
+  s32 shadowId;
+  switch (bodyPart)
+  {
+    case 5:
+      if (((sGameMode == 1) || (sGameMode == 2)) || (sGameMode == 6))
+    {
+      shadowAlpha = 0x20;
+      shadowScale = D_8034796C;
+    }
+    else
+    {
+      shadowAlpha = func_80320640(actor, 3);
+      shadowScale = func_80320670(actor, 3);
+      func_8032072C(actor, func_803206F4(actor, 3));
+    }
+      func_803206A8(actor, 3);
+      break;
+
+    case 1:
+
+    case 3:
+      shadowAlpha = func_80320640(actor, 4);
+      shadowScale = func_80320670(actor, 4);
+      func_803206A8(actor, 4);
+      func_8032072C(actor, func_803206F4(actor, 4));
+      break;
+
+    case 4:
+      shadowAlpha = func_80320640(actor, 5);
+      shadowScale = func_80320670(actor, 5);
+      func_803206A8(actor, 5);
+      func_8032072C(actor, func_803206F4(actor, 5));
+      break;
+
+    case 2:
+      shadowAlpha = func_80320640(actor, 6);
+      shadowScale = func_80320670(actor, 6);
+      func_803206A8(actor, 6);
+      func_8032072C(actor, func_803206F4(actor, 6));
+      break;
+
+    default:
+      if ((*((s32 *) (((s8 *) actor) + 0x60))) == 8)
+    {
+      shadowAlpha = 0x12;
+      shadowScale = D_80347970;
+    }
+    else
+      if ((*((s32 *) (((s8 *) actor) + 0x60))) == 0xC)
+    {
+      shadowAlpha = 0x18;
+      shadowScale = D_80347974;
+    }
+    else
+      if ((*((s32 *) (((s8 *) actor) + 0x60))) == 0xE)
+    {
+      shadowAlpha = 0x12;
+      shadowScale = D_80347978;
+    }
+    else
+    {
+      shadowAlpha = func_80320640(actor, 2);
+      shadowScale = func_80320670(actor, 2);
+    }
+      func_803206A8(actor, 2);
+      func_8032072C(actor, func_803206F4(actor, 2));
+      break;
+
+ } if (shadowAlpha != 0xFF) { shadowId = func_80305E10(0x3E8, 0, shadowAlpha); shadowPos = actor + 0x74; if (startSoundEmitter(sGameState + 0x8F4, actor + 0x74, shadowAlpha, shadowId, 0x38) != 0) {
+      func_80302558(sGameState + 0x8F4, shadowPos, actor + 0xC);
+      func_803025AC(sGameState + 0x8F4, shadowPos, shadowScale);
+    }
+  }
+}

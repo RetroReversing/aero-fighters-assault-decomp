@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void math_mtx4Mult();
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void func_80289A98();
 void * func_802AA9B0();
 s32 func_802AEFA8();
@@ -32,7 +32,7 @@ s32 func_80200B20(s32, s32, f32);               /* extern */
 s32 func_80213BA8(s32, f32, f32, f32, f32, s32 *, s32 *, s32 *); /* extern */
 s32 func_8021B240();
 s32 func_8021B6D4();
-s32 func_80289BDC();
+s32 randomizeVehicleJitter();
 s32 func_80289DF8(s8 *, s32, s32, f32, f32, f32, f32); /* extern */
 void *func_802AAB50();
 s32 func_803070F0();
@@ -230,7 +230,7 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
                     temp_v0_9 = func_802AA9B0(D_8032B734, (s32) &sp194);
                     D_8032A9A4 = temp_v0_9;
                     if (temp_v0_9 != NULL) {
-                        func_80289BDC(D_8032A9A4, 0x42480000);
+                        randomizeVehicleJitter(D_8032A9A4, 0x42480000);
                         func_80289DF8(D_8032A9A4, 0x3F800000, 0x3F59999A, 0.0f, 0.0f, 0.0f, 0.0f);
                     }
                 }
@@ -436,7 +436,7 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
                         sp48 = var_v1;
                         sp8C = (temp_fv0_5 * M2C_FIELD(temp_v0_21, f32 *, 8)) + spB0;
                         math_mtx4Identity(&sp4C);
-                        func_8022A0D0(&sp4C, sp94, sp90, sp8C);
+                        mtxTranslateBy(&sp4C, sp94, sp90, sp8C);
                         func_802AF1D4((void *) D_8032B734, *(s32 *)(spA8 + sp48) & 0xFFFFFF, 0, (s32) &sp4C, M2C_FIELD(arg0, s32 *, 0x14), 1);
                         var_v1 = sp48;
                         sp9C = var_t0;

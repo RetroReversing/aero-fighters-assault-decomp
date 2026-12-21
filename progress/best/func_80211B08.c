@@ -1,5 +1,5 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-s32 func_80215578(f32, f32, s32, u16, s32, s32, f32); /* extern */
+s32 isPointInTriangle(f32, f32, s32, u16, s32, s32, f32); /* extern */
 s32 func_802160EC(void *, f32, s32, f32, f32 *, f32 *, f32 *, u16 *, u16 *, s32); /* extern */
 s32 debugPrintf(void *, s32);
 extern void *gChanState;
@@ -52,7 +52,7 @@ u32 func_80211B08(s32 arg0, f32 arg1, s32 arg2, s32 *arg3) {
                     do {
                         temp_v0 = (s8 *)M2C_FIELD(temp_s1, s32 *, 0x10) + (var_s0 * 8);
                         if (M2C_FIELD(temp_v0, u16 *, 6) & sp76) {
-                            if (func_80215578(sp94, sp90, M2C_FIELD(temp_s4, s32 *, 0), M2C_FIELD(temp_v0, u16 *, 0), (s32) M2C_FIELD(temp_v0, u16 *, 2), (s32) M2C_FIELD(temp_v0, u16 *, 4), 1.0f) != 0) {
+                            if (isPointInTriangle(sp94, sp90, M2C_FIELD(temp_s4, s32 *, 0), M2C_FIELD(temp_v0, u16 *, 0), (s32) M2C_FIELD(temp_v0, u16 *, 2), (s32) M2C_FIELD(temp_v0, u16 *, 4), 1.0f) != 0) {
                                 *(s32 *)(gHitIdArray + (var_s2 * 4)) = (sp6E << 0x16) + ((var_s3 & 0x3FF) << 0xC) + (var_s0 & 0xFFF);
                                 var_s2 += 1;
                                 if (var_s2 >= (u16) gPoolConfig) {

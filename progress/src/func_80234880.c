@@ -6,7 +6,7 @@ s32 func_802238F0();
 s32 func_80223914();
 s32 func_80223928();
 s32 func_80223B30();
-s32 func_8022B460();
+s32 copyStreamData();
 s32 func_8022B948();
 s32 debugPrintf();
 extern char sStrTooManyUserFiles[];
@@ -43,6 +43,6 @@ s32 func_80234880(s32 arg0, s32 arg1) {
         var_a0 = 0x803DA800;
     }
     sp2C = var_a0;
-    func_8022B460(var_a0, sp30, sp24);
+    copyStreamData(var_a0, sp30, sp24);
     return sp2C;
 }

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80223FC4();                /* extern */
-s32 func_802B183C(s32);        /* extern */
+s32 isButtonJustPressed();                /* extern */
+s32 playMenuClickSound(s32);        /* extern */
 extern s32 D_803270BC;
 
 s32 func_802CCF54(u8 *arg0) {
@@ -35,67 +35,67 @@ s32 func_802CCF54(u8 *arg0) {
         sp24 = (*(u8 *)((s8 *)arg0 + 0x1C));
     }
     var_a3 = sp24;
-    if (func_80223FC4(temp_v0 - 1, 1, var_a3) != 0) {
+    if (isButtonJustPressed(temp_v0 - 1, 1, var_a3) != 0) {
         var_v0 = 0;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 2) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 2) != 0) {
         var_v0 = 1;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 4) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 4) != 0) {
         var_v0 = 2;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 8) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 8) != 0) {
         var_v0 = 3;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x10) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x10) != 0) {
         var_v0 = 4;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x20) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x20) != 0) {
         var_v0 = 5;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x100) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x100) != 0) {
         var_v0 = 6;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x200) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x200) != 0) {
         var_v0 = 7;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x400) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x400) != 0) {
         var_v0 = 8;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x800) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x800) != 0) {
         var_v0 = 9;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x2000) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x2000) != 0) {
         var_v0 = 0xA;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x4000) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x4000) != 0) {
         var_v0 = 0xB;
         goto block_30;
     }
     sp24 = var_a3;
-    if (func_80223FC4((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x8000) != 0) {
+    if (isButtonJustPressed((*(u8 *)((s8 *)arg0 + 0x89)) - 1, 0x8000) != 0) {
         temp_v0 = 0;
         var_v0 = 0xC;
 block_30:
@@ -122,7 +122,7 @@ loop_32:
                 do { goto loop_32; } while (0);
             }
         }
-        func_802B183C((*(s32 *)((s8 *)arg0 + 8)));
+        playMenuClickSound((*(s32 *)((s8 *)arg0 + 8)));
         return 0;
     }
     goto __shared_return_1;

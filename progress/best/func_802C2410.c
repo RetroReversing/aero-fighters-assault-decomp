@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022A0D0(s32 *, f32, s32, f32); /* extern */
-s32 func_802AAF98(s32, s32 *, s32, f32, f32, f32, f32, f32, s32, s32, s32, s32); /* extern */
+s32 mtxTranslateBy(s32 *, f32, s32, f32); /* extern */
+s32 spawnMissile(s32, s32 *, s32, f32, f32, f32, f32, f32, s32, s32, s32, s32); /* extern */
 s32 func_802AD9D0(s32, s32 *, s32 *, s32 *, s32 *, s32, f32, f32, s32); /* extern */
-s32 func_802C5150();
+s32 getActorWorldMatrix();
 s32 func_802C57C4();
 s32 func_802D0BFC();
-s32 func_802D0C40();
+s32 setMissileTarget();
 
 s32 func_802C2410(void *arg0, f32 arg1, s32 arg2) {
     s32 spFC[16];
@@ -33,13 +33,13 @@ s32 func_802C2410(void *arg0, f32 arg1, s32 arg2) {
     s32 var_s0;
     s32 var_s1;
 
-    func_802C5150(arg0, spA8);
+    getActorWorldMatrix(arg0, spA8);
     temp_s5 = func_802AD9D0(M2C_FIELD(arg0, s32 *, 0), spA8, (s32 *) &spFC[0], (s32 *) &spF8[0], &spF4, 1, M2C_FIELD(arg0, f32 *, 0x154), M2C_FIELD(arg0, f32 *, 0x158), M2C_FIELD(arg0, s32 *, 0x8C));
     var_fs0 = M2C_FIELD(arg0, f32 *, 0xE0);
-    func_8022A0D0(spA8, 0.0f, 0, -3.0f);
+    mtxTranslateBy(spA8, 0.0f, 0, -3.0f);
     var_s1 = 0;
     if (temp_s5 == 0) {
-        func_802AAF98(M2C_FIELD(arg0, s32 *, 0), spA8, 0x5B, var_fs0, 600.0f, 2.0f, 300.0f, 4.0f, M2C_FIELD(arg0, s32 *, 0x8C), 6, 1, 0);
+        spawnMissile(M2C_FIELD(arg0, s32 *, 0), spA8, 0x5B, var_fs0, 600.0f, 2.0f, 300.0f, 4.0f, M2C_FIELD(arg0, s32 *, 0x8C), 6, 1, 0);
     } else {
         func_802C57C4(arg0, 1);
         var_s0 = 0;
@@ -51,9 +51,9 @@ s32 func_802C2410(void *arg0, f32 arg1, s32 arg2) {
                 do { var_fv1 = 2.0f * (f32) -var_s0; } while (0);
                 var_fs0 -= 2.0f * (f32) var_s0;
             }
-            func_8022A0D0(spA8, var_fv1, 0, 0.0f);
+            mtxTranslateBy(spA8, var_fv1, 0, 0.0f);
             var_s0 += 1;
-            do { do { temp_v0 = func_802AAF98(M2C_FIELD(arg0, s32 *, 0), spA8, 0x5B, var_fs0, 600.0f, 2.0f, 300.0f, 4.0f, M2C_FIELD(arg0, s32 *, 0x8C), 6, 1, 0); } while (0);
+            do { do { temp_v0 = spawnMissile(M2C_FIELD(arg0, s32 *, 0), spA8, 0x5B, var_fs0, 600.0f, 2.0f, 300.0f, 4.0f, M2C_FIELD(arg0, s32 *, 0x8C), 6, 1, 0); } while (0);
             if (temp_v0 != 0) {
                 do
                 {
@@ -61,7 +61,7 @@ s32 func_802C2410(void *arg0, f32 arg1, s32 arg2) {
                 }
                 while (0);
                 if (temp_v1 == 1) {
-                    func_802D0C40(temp_v0, (&spFC[0])[var_s1]);
+                    setMissileTarget(temp_v0, (&spFC[0])[var_s1]);
                 } else if (temp_v1 == 2) {
                     func_802D0BFC(temp_v0, (&spF8[0])[var_s1]);
                 }

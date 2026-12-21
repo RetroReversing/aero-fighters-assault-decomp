@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 void math_mtx4Mult(void *, void *, void *); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 func_80214E7C(f32, f32, M2C_UNK32, M2C_UNK, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_8021B6D4(s32, M2C_UNK, f32 *);         /* extern */
-void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
+void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK func_802C5364(void *, f32, f32, f32 *, f32); /* extern */
 M2C_UNK actorDispatchMode(void *, f32, f32);    /* extern */
 M2C_UNK mtxRotateAxis(f32 *, s32, M2C_UNK);         /* extern */
@@ -88,10 +88,10 @@ void func_80291DA0(u8 *arg0, f32 arg1, f32 arg2) {
             spAC[1] = 500.0f;
             spB4 = D_8033F274;
             mtxRotateAxis(&sp7C, M2C_FIELD(arg0, s32 *, 0x288), 0x7A);
-            func_8022A0D0(&sp7C, 0.0f, 360.0f, 0.0f);
+            mtxTranslateBy(&sp7C, 0.0f, 360.0f, 0.0f);
             do
             {
-              var_s2 = func_802AEDD4(D_8032B734, 1);
+              var_s2 = getObjectSlot(D_8032B734, 1);
             }
             while (0);
             temp_v0 = func_80214E7C(spAC[0], spAC[1], spB4, 0x428C0000, &sp74, &sp70, &sp6C);

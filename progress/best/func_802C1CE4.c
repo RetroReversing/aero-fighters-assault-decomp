@@ -1,6 +1,6 @@
 typedef struct { s32 w[6]; } Blk;
 
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_8023499C(void);
 void func_80295794(s32, s32);
 void func_802957F8(s32, f32);
@@ -11,7 +11,7 @@ void func_802958C0(s32, f32);
 void func_802958CC(s32, f32);
 void func_802958D8(s32, f32, f32, f32);
 s32 func_802AA674(s32, s32 *, f32, f32, f32, f32, s32, s32, s32);
-void func_802C5150(u8 *, void *);
+void getActorWorldMatrix(u8 *, void *);
 extern Blk D_80326A94;
 extern Blk D_80326AAC;
 extern f32 D_80341AEC;
@@ -33,8 +33,8 @@ void func_802C1CE4(u8 *arg0, s32 arg1, s32 arg2) {
 
     spBC = D_80326A94;
     spA4 = D_80326AAC;
-    func_802C5150(arg0, &spF0);
-    func_8022A0D0(&spF0, 0.0f, -5.0f, -0.5f);
+    getActorWorldMatrix(arg0, &spF0);
+    mtxTranslateBy(&spF0, 0.0f, -5.0f, -0.5f);
     temp_v0 = func_802AA674(*(s32 *)arg0, (s32 *)&spF0, *(f32 *)(arg0 + 0xE0) / fs3, 1.0f, 1.0f, 2.0f, *(s32 *)(arg0 + 0x8C), 0xD, 1);
     if (temp_v0 != 0) {
         func_8029583C(temp_v0, 0x1A7, 0);

@@ -1,8 +1,8 @@
-s32 func_8021E66C();
+s32 setTextFontIndex();
 s32 update_rgba();
 s32 drawTextAt();
 s32 func_8023072C();
-f32 func_802AED64();
+f32 getActorDistSq();
 s32 textCenteredX();
 s32 func_802CEE34();
 extern char D_80326808[];
@@ -32,10 +32,10 @@ void func_802B4F08(void *arg0, f32 arg1)
       {
         func_802CEE34(0x89, 0xD1, 0xB7, 0xDD, 0, 0, 0, 0x96);
       }
-      func_8021E66C(7);
+      setTextFontIndex(7);
       if ((*((s32 *) (((char *) arg0) + 0x78))) & 4)
       {
-        func_8023072C(sp3C, D_80326808, (s32) (func_802AED64(*((s32 *) (((char *) arg0) + 0))) - arg1));
+        func_8023072C(sp3C, D_80326808, (s32) (getActorDistSq(*((s32 *) (((char *) arg0) + 0))) - arg1));
       }
       else
       {

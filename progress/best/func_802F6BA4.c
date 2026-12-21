@@ -1,4 +1,4 @@
-extern u8 *D_8032AA74;
+extern u8 *gSlotBase;
 extern u8 sGameMode;
 extern u8 D_80348B50[];
 extern s32 D_80348B58[];
@@ -24,8 +24,8 @@ s32 func_802F6BA4(void *arg0, s32 arg1) {
     s32 v;
 
     mode = sGameMode;
-    if (D_8032AA74[0x3344] == 0) {
-        v = func_802FB134(D_8032AA74 + 0x3350, 1);
+    if (gSlotBase[0x3344] == 0) {
+        v = func_802FB134(gSlotBase + 0x3350, 1);
         switch (v) {
         case 1: sp38 = 4; break;
         case 2: sp38 = 2; break;

@@ -5,14 +5,14 @@ void func_80290E78(void *);
 void func_80291064(void *);
 void * func_802AADE0(s32);
 void math_mtx4Identity(float *);
-s32 func_8021B4B0(s32, s32, f32 *);
-s32 func_8021B838(s32, s32);
-s32 func_8022A0D0(f32 *, s32, float, s32);
+s32 getEntityPartMatrix(s32, s32, f32 *);
+s32 uvDobjSetFlags(s32, s32);
+s32 mtxTranslateBy(f32 *, s32, float, s32);
 s32 func_80290D88(void *);
 s32 func_80290F60(void *);
 s32 mtxRotateAxis(f32 *, s32, s32);
 s32 func_80308C0C(void *);
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern f32 D_8033F0E0;
 extern f32 D_8033F0E4;
 extern f32 D_8033F0E8;
@@ -24,13 +24,13 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *temp_v0;
     s8 *temp;
 
-    sp6C = D_8032AA74;
+    sp6C = gSlotBase;
     switch (arg2) {
         case 0: break;
         case 1:
             temp = (s8 *)(arg0 + 0x3D);
             *temp = 0;
-            func_8021B838(*(s32 *)(arg0 + 0x14), 0);
+            uvDobjSetFlags(*(s32 *)(arg0 + 0x14), 0);
             break;
         case 4:
             *(s8 *)(arg0 + 0x3D) = 1;
@@ -39,7 +39,7 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             *(s16 *)(arg0 + 0x1A) = 3;
             func_80290E78(arg0);
             *(f32 *)(arg0 + 0xC) = 0.0f;
-            func_8021B4B0(*(s32 *)(arg0 + 0x63C), 0, (f32 *)(arg0 + 0x418));
+            getEntityPartMatrix(*(s32 *)(arg0 + 0x63C), 0, (f32 *)(arg0 + 0x418));
             *(s8 *)(arg0 + 0x80) = 1;
             break;
         case 6:
@@ -51,19 +51,19 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             *(f32 *)(arg0 + 0x70) = D_8033F0E0;
             *(f32 *)(arg0 + 0x74) = D_8033F0E4;
             *(f32 *)(arg0 + 0x78) = D_8033F0E8;
-            func_8022A0D0(sp20, 0, 1000.0f, 0);
-            func_8021B4B0(*(s32 *)(arg0 + 0x14), 0, sp20);
-            func_8021B838(*(s32 *)(arg0 + 0x14), 2);
+            mtxTranslateBy(sp20, 0, 1000.0f, 0);
+            getEntityPartMatrix(*(s32 *)(arg0 + 0x14), 0, sp20);
+            uvDobjSetFlags(*(s32 *)(arg0 + 0x14), 2);
             break;
         case 8:
             *(s8 *)(arg0 + 0x80) = 1;
-            func_8021B838(*(s32 *)(arg0 + 0x414), 2);
-            func_8021B838(*(s32 *)(arg0 + 0x638), 2);
-            func_8021B838(*(s32 *)(arg0 + 0x63C), 2);
+            uvDobjSetFlags(*(s32 *)(arg0 + 0x414), 2);
+            uvDobjSetFlags(*(s32 *)(arg0 + 0x638), 2);
+            uvDobjSetFlags(*(s32 *)(arg0 + 0x63C), 2);
             break;
         case 9:
             math_mtx4Identity(sp2C);
-            func_8022A0D0(sp2C, 0xC47A0000, -1000.0f, 0xC47A0000);
+            mtxTranslateBy(sp2C, 0xC47A0000, -1000.0f, 0xC47A0000);
             *(s16 *)(arg0 + 0x1A) = 4;
             *(s16 *)(arg0 + 0x2C) = 0;
             *(s16 *)(arg0 + 0x34) = 0;
@@ -72,9 +72,9 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             copy_matrix(temp_v0 + 4, sp2C);
             *(s8 *)(temp_v0 + 0xAC) = 1;
             func_80308C0C(*(void **)(sp6C + 0x71C4));
-            func_8021B838(*(s32 *)(arg0 + 0x63C), 0);
-            func_8021B838(*(s32 *)(arg0 + 0x414), 0);
-            func_8021B838(*(s32 *)(arg0 + 0x638), 0);
+            uvDobjSetFlags(*(s32 *)(arg0 + 0x63C), 0);
+            uvDobjSetFlags(*(s32 *)(arg0 + 0x414), 0);
+            uvDobjSetFlags(*(s32 *)(arg0 + 0x638), 0);
             *(s32 *)(sp6C + 0x7168) = 9;
             func_80205E0C(0, 9);
             func_80205AA0(0, 0);
@@ -98,7 +98,7 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             *(f32 *)(arg0 + 0xB4) = 100.0f;
             *(f32 *)(arg0 + 0xBC) = 100.0f;
             *(f32 *)(arg0 + 0xB8) = 100.0f;
-            func_8021B4B0(*(s32 *)(arg0 + 0x414), 0, sp20);
+            getEntityPartMatrix(*(s32 *)(arg0 + 0x414), 0, sp20);
             break;
         case 0xf:
             *(s16 *)(arg0 + 0x2C) = 1;

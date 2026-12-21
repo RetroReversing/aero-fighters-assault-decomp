@@ -1,4 +1,4 @@
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern u8 sGameMode;
 typedef struct {
     u8 pad0[0x48];
@@ -20,7 +20,7 @@ s32 func_8029DDD8(u8 *arg0, void *arg1) {
     s32 sp34;
     s32 temp_a0;
 
-    sp34 = D_8032AA74;
+    sp34 = gSlotBase;
     copy_matrix(arg0 + 0x74, arg1);
     *(s8 *)(arg0 + 0xB5) = 0;
     *(s8 *)(arg0 + 0xB7) = 0;

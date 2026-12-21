@@ -2,7 +2,7 @@ extern void copy_matrix(void *arg0, void *arg1);
 extern f32 func_8023499C(void);
 extern void func_8028AD9C(void *arg0, s8 *, s32 arg1);
 extern s32 D_803234A4;
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern f32 D_8033EB10;
 extern f32 D_8033EB14;
 extern f32 D_8033EB18;
@@ -40,7 +40,7 @@ void func_8028A9D0(s8 *arg0, s8 *arg1) {
     sp74 = D_8033EB18;
     sp70 = D_8033EB1C;
     if (D_803234A4 == 0) {
-        D_803234A4 = D_8032AA74;
+        D_803234A4 = gSlotBase;
     }
     do { temp_s1 = *(s8 **)(arg0 + 0xB0); } while (0);
     *(f32 *)(arg0 + 0x12FC) = 0.0f;

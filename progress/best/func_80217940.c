@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 void func_8021A528();
 void func_8022A4F4();
 s32 func_80213020(f32, f32, void *, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32); /* extern */
-s32 func_8022A2F0();
-s32 func_80231C58();
+s32 mtxInvertRigid();
+s32 uvSysPropsCheckCapacity();
 extern s32 D_80000000;
 extern s32 gLastHitPacked;
 extern volatile s32 gHitCount;
@@ -81,7 +81,7 @@ s16 func_80217940(f32 arg0, f32 arg1, f32 arg2, f32 arg3, void *arg4, u8 *arg5, 
     sp134[1] = arg1;
     sp134[2] = arg2;
     sp124 = gHitCount;
-    func_8022A2F0(&sp140, arg4);
+    mtxInvertRigid(&sp140, arg4);
     func_8022A4F4(&sp140, sp134, sp134);
     temp_v1 = (*(u8 *)((s8 *)arg6 + 0x11));
     { s8 *__loop_base = (s8 *)arg5 + 8;
@@ -134,7 +134,7 @@ block_13:
             temp_t5 = gHitCount + 1;
             gHitCount = temp_t5;
             if (temp_t5 >= (s32) (*__g_D_80280BD8)) {
-                func_80231C58(temp_t5, "DB_NQUERIES", __g_D_80280BD8);
+                uvSysPropsCheckCapacity(temp_t5, "DB_NQUERIES", __g_D_80280BD8);
                 gHitCount -= 1;
             }
         }
@@ -152,7 +152,7 @@ block_13:
             gHitCount = temp_t8;
             var_s4 = temp_t8;
             if (temp_t8 >= (s32) (*__g_D_80280BD8)) {
-                func_80231C58(temp_t8, "DB_NQUERIES", __g_D_80280BD8);
+                uvSysPropsCheckCapacity(temp_t8, "DB_NQUERIES", __g_D_80280BD8);
                 var_s4 = gHitCount - 1;
                 gHitCount = var_s4;
             }
@@ -170,7 +170,7 @@ block_13:
             gHitCount = temp_t4;
             var_s4 = temp_t4;
             if (temp_t4 >= (s32) (*__g_D_80280BD8)) {
-                func_80231C58(temp_t4, "DB_NQUERIES", __g_D_80280BD8);
+                uvSysPropsCheckCapacity(temp_t4, "DB_NQUERIES", __g_D_80280BD8);
                 var_s4 = gHitCount - 1;
                 gHitCount = var_s4;
             }
@@ -188,7 +188,7 @@ block_13:
             gHitCount = temp_t6;
             var_s4 = temp_t6;
             if (temp_t6 >= (s32) (*__g_D_80280BD8)) {
-                func_80231C58(temp_t6, "DB_NQUERIES", __g_D_80280BD8);
+                uvSysPropsCheckCapacity(temp_t6, "DB_NQUERIES", __g_D_80280BD8);
                 var_s4 = gHitCount - 1;
                 gHitCount = var_s4;
             }
@@ -206,7 +206,7 @@ block_13:
             gHitCount = temp_t5_2;
             var_s4 = temp_t5_2;
             if (temp_t5_2 >= (s32) (*__g_D_80280BD8)) {
-                func_80231C58(temp_t5_2, "DB_NQUERIES", __g_D_80280BD8);
+                uvSysPropsCheckCapacity(temp_t5_2, "DB_NQUERIES", __g_D_80280BD8);
                 var_s4 = gHitCount - 1;
                 gHitCount = var_s4;
             }
@@ -224,7 +224,7 @@ block_13:
             gHitCount = temp_t8_2;
             var_s4 = temp_t8_2;
             if (temp_t8_2 >= (s32) (*__g_D_80280BD8)) {
-                func_80231C58(temp_t8_2, "DB_NQUERIES", __g_D_80280BD8);
+                uvSysPropsCheckCapacity(temp_t8_2, "DB_NQUERIES", __g_D_80280BD8);
                 var_s4 = gHitCount - 1;
                 gHitCount = var_s4;
             }
@@ -239,7 +239,7 @@ block_13:
             gHitCount = temp_t7;
             var_s4 = temp_t7;
             if (temp_t7 >= (s32) (*__g_D_80280BD8)) {
-                func_80231C58(temp_t7, "DB_NQUERIES", __g_D_80280BD8);
+                uvSysPropsCheckCapacity(temp_t7, "DB_NQUERIES", __g_D_80280BD8);
                 var_s4 = gHitCount - 1;
                 gHitCount = var_s4;
             }
@@ -300,7 +300,7 @@ loop_59:
                         temp_t3 = gHitCount + 1;
                         gHitCount = temp_t3;
                         if (temp_t3 >= (s32) (*__g_D_80280BD8)) {
-                            func_80231C58(temp_t3, "DB_NQUERIES", __g_D_80280BD8);
+                            uvSysPropsCheckCapacity(temp_t3, "DB_NQUERIES", __g_D_80280BD8);
                             gHitCount -= 1;
                         }
                     }

@@ -3,8 +3,8 @@ typedef s32 M2C_UNK;
 void *SystemHeap_Malloc(M2C_UNK);
 M2C_UNK func_8028DEB0(void *);
 M2C_UNK func_8029DD30(void *);
-M2C_UNK func_802A8568(void *);
-M2C_UNK func_802A99B8(void *);
+M2C_UNK showResultScreenLoop(void *);
+M2C_UNK initGameState(void *);
 M2C_UNK func_802BBDF8(void *);
 M2C_UNK func_802CD39C(void *);
 M2C_UNK func_802E429C(void *);
@@ -64,7 +64,7 @@ void *func_802A9F70(void *arg0) {
     func_80308F00(s0 + 0x70F8);
     func_803033E0(sp28, sp2C, sp30, 0x41200000);
     func_80303428(sp28, 0x93, 0x3E99999A, 0x3F800000);
-    func_802A99B8(s0);
+    initGameState(s0);
     M2C_FIELD(s0, s8 *, 0x8F0) = 0;
     D_803481C0 = 0;
     func_80300320();
@@ -74,6 +74,6 @@ void *func_802A9F70(void *arg0) {
     }
     func_802E9AEC(sp24);
     func_802E9B5C(sp24);
-    func_802A8568(s0);
+    showResultScreenLoop(s0);
     return s0;
 }

@@ -1,4 +1,4 @@
-s32 func_802009A8();
+s32 applyAnimToEntity();
 s32 func_80200C28(f32, void *, f32, s32);
 s32 debugPrintf(s32);
 extern void *gChanState;
@@ -28,6 +28,6 @@ void func_80200B20(s32 arg0, char arg1, f32 arg2)
   sp45 = 7;
   sp46 = (s16) (*((u8 *) (((char *) temp_v0) + 9)));
   func_80200C28(arg2, &sp34, arg2, 0xC);
-  func_802009A8(arg0, &sp34);
+  applyAnimToEntity(arg0, &sp34);
 }
 

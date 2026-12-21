@@ -5,7 +5,7 @@ f32 scaleByLevelGap(void *a, s32 b, f32 c, f32 d);
 s32 func_8021B240(s32, s32, s32, s32);
 s32 func_8021B6D4(s32, s32, void *);
 s32 func_8021BA1C(s32, s32);
-s32 func_8022A210(void *, f32, f32, f32);
+s32 scaleMatrix(void *, f32, f32, f32);
 s32 func_8029EFE0(s32, f32);
 s32 func_8029F11C(s32, f32, f32, f32, f32, f32, f32);
 s32 func_802AA8A4(s32, void *);
@@ -73,7 +73,7 @@ s32 func_802927D8(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
                         {
                             *(f32 *)(p + 0x298) = 0.0f;
                             func_8021B6D4(*(s32 *)(p + 0x28C), 0, sp80);
-                            func_8022A210(sp80, 40.0f, 40.0f, 40.0f);
+                            scaleMatrix(sp80, 40.0f, 40.0f, 40.0f);
                             func_802AA8A4(D_8032B734, sp80);
                             func_8021B240(*(s32 *)(p + 0x28C), 2, 2, 0);
                             func_8021B240(*(s32 *)(p + 0x28C), 3, 1, 0);

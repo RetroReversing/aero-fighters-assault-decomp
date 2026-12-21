@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 void func_8020664C();
 f32 func_8023499C();
 void func_8028ACF4();
-f32 func_803003A4(f32);
+f32 fastSin(f32);
 s32 func_80320264();
 extern char D_80323490[];
 extern f64 D_8033EB28;
@@ -72,9 +72,9 @@ void func_8028AD9C(s8 *arg0, f32 arg1) {
         do {
         temp_fs1 += 1.5707964f;
     } while (0);
-        temp_fs1 = func_803003A4(temp_fs1);
+        temp_fs1 = fastSin(temp_fs1);
         do { do { temp_fs2 = func_8023499C(); } while (0); } while (0);
-        temp_ft0 = (temp_fs2 + 1.0f) * func_803003A4(temp_fs3);
+        temp_ft0 = (temp_fs2 + 1.0f) * fastSin(temp_fs3);
         M2C_FIELD(var_s1, f32 *, 0x1194) = (f32) ((temp_fs0 + 1.0f) * temp_fs1);
     M2C_FIELD(var_s1, f32 *, 0x1198) = 0.0f;
         M2C_FIELD(var_s1, f32 *, 0x119C) = temp_ft0;

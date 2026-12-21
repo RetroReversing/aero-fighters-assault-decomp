@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80223FC4();
-s32 func_802B183C();
+s32 isButtonJustPressed();
+s32 playMenuClickSound();
 s32 func_802CA350();
 s32 func_802CB998();
 u8 func_802CD1F4();
@@ -29,7 +29,7 @@ u8 func_802CCE48(void *arg0) {
 
     sp27 = 1;
     func_802CB998(arg0, 1);
-    if ((func_80223FC4(0, 0x1000) != 0) || (func_80223FC4(0, 0x8000) != 0)) {
+    if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0)) {
         switch (((*(u8 *)((s8 *)arg0 + 0x1B)))) {
         case 2:
             (*(u8 *)((s8 *)arg0 + 0x86)) = 3U;
@@ -49,12 +49,12 @@ u8 func_802CCE48(void *arg0) {
         sGameMode = 0xE;
         D_8032AA84 = (*(u8 *)((s8 *)arg0 + 0x86));
         sp27 = 0;
-    } else if (func_80223FC4(0, 0x4000) != 0) {
-        func_802B183C((*(s32 *)((s8 *)arg0 + 8)));
+    } else if (isButtonJustPressed(0, 0x4000) != 0) {
+        playMenuClickSound((*(s32 *)((s8 *)arg0 + 8)));
         func_802CA350(arg0);
     }
     if (sp27 == 0) {
-        func_802B183C((*(s32 *)((s8 *)arg0 + 8)));
+        playMenuClickSound((*(s32 *)((s8 *)arg0 + 8)));
         sp27 = func_802CD1F4(arg0, 8);
     }
     return sp27;

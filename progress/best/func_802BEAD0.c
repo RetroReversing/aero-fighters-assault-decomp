@@ -10,11 +10,11 @@ s32 func_80318350(void *); /* matched callee */
 void func_80200B20(s32, s32, f32);           /* extern */
 void func_80205C7C(s32, f32, f32, f32, f32, f32, f32); /* extern */
 void func_8021B240(s32, s32, s32, s32); /* extern */
-void func_8021B838(s32, s32);                /* extern */
-void func_8021BAE0(s32);                         /* extern */
-void *func_802AEDD4(s32, s32);                  /* extern */
-s32 func_803021B8(s32, void *, s32, s32, s32);  /* extern */
-void func_803025E4(s32, void *, s32);        /* extern */
+void uvDobjSetFlags(s32, s32);                /* extern */
+void uvDobjFreeId(s32);                         /* extern */
+void *getObjectSlot(s32, s32);                  /* extern */
+s32 startSoundEmitter(s32, void *, s32, s32, s32);  /* extern */
+void setMixerChannelGain(s32, void *, s32);        /* extern */
 s32 func_80305E10(s32, s32, s32);       /* extern */
 f32 func_80318490(void *, void *);                  /* extern */
 extern u8 D_803268C8;
@@ -161,10 +161,10 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
     temp_v0_4 = (((Rec_func_802BEAD0_arg0 *) arg0)->m28E);
     if ((((((Rec_func_802BEAD0_arg0 *) arg0)->mE24) < arg1) || ((((Rec_func_802BEAD0_arg0 *) arg0)->m4C) < (0.5f * (((Rec_func_802BEAD0_arg0 *) arg0)->m2EC)))) && (temp_v0_4 == 0)) {
         func_8021BA1C((((Rec_func_802BEAD0_arg0 *) arg0)->mE0C), 3);
-        func_8021BAE0((((Rec_func_802BEAD0_arg0 *) arg0)->mE0C));
+        uvDobjFreeId((((Rec_func_802BEAD0_arg0 *) arg0)->mE0C));
         (((Rec_func_802BEAD0_arg0 *) arg0)->mE0C) = 0xFFFF;
         func_8021BA1C((((Rec_func_802BEAD0_arg0 *) arg0)->mE10), 3);
-        func_8021BAE0((((Rec_func_802BEAD0_arg0 *) arg0)->mE10));
+        uvDobjFreeId((((Rec_func_802BEAD0_arg0 *) arg0)->mE10));
         (((Rec_func_802BEAD0_arg0 *) arg0)->mE10) = 0xFFFF;
         func_802D68AC(arg0 + 0x1A4, 0U);
         temp_v0 = (((Rec_func_802BEAD0_arg0 *) arg0)->m1A0);
@@ -181,7 +181,7 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
         (((Rec_func_802BEAD0_arg0 *) arg0)->m290) = 0U;
         (((Rec_func_802BEAD0_arg0 *) arg0)->m2AC) = (f32) (arg1 + 5.0f);
         (((Rec_func_802BEAD0_arg0 *) arg0)->m29C) = 0.0f;
-        func_8021B838((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3);
+        uvDobjSetFlags((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3);
         func_8021B240((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3, 2, 0);
         func_8021B240((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3, 6, 0);
         temp_v0_4 = (((Rec_func_802BEAD0_arg0 *) arg0)->m28E);
@@ -215,14 +215,14 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
     } }
     if (((((Rec_func_802BEAD0_arg0 *) arg0)->m290) != 0) && (temp_v0_4 == 2)) {
         if (D_803268C8 == 0) {
-            temp_v0_3 = func_80318350(func_802AEDD4((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1));
+            temp_v0_3 = func_80318350(getObjectSlot((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1));
             temp_v1 = (((Rec_func_802BEAD0_temp_v0_3 *) temp_v0_3)->mD8);
             (*(s32 (**)(void *, s32 *))((char *)(temp_v1) + 0x14))((((Rec_func_802BEAD0_temp_v1 *) temp_v1)->m10) + temp_v0_3, &sp104);
             temp_v0_4 = func_80305E10(0x1F4, 0xFA, 0);
             temp_a1 = arg0 + 0x2D8;
             sp38 = temp_a1;
-            if (func_803021B8((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, temp_a1, 0xB, temp_v0_4, 0x38) != 0) {
-                func_803025E4((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, temp_a1, 0x3FA126E9);
+            if (startSoundEmitter((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, temp_a1, 0xB, temp_v0_4, 0x38) != 0) {
+                setMixerChannelGain((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, temp_a1, 0x3FA126E9);
             }
             D_803268C8 = 1;
         }
@@ -243,7 +243,7 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
                     (((Rec_func_802BEAD0_arg0 *) arg0)->m294) = 0U;
                     (((Rec_func_802BEAD0_arg0 *) arg0)->m29C) = 0.0f;
                     func_8021BA1C((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3);
-                    func_8021B838((((Rec_func_802BEAD0_arg0 *) arg0)->mE18), 3);
+                    uvDobjSetFlags((((Rec_func_802BEAD0_arg0 *) arg0)->mE18), 3);
                 } else {
                     dead_count_0++;
                 }
@@ -288,17 +288,17 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
             (((Rec_func_802BEAD0_arg0 *) arg0)->m294) = 0U;
             (((Rec_func_802BEAD0_arg0 *) arg0)->m28E) = 4U;
             (((Rec_func_802BEAD0_arg0 *) arg0)->m29C) = 0.0f;
-            func_8021B838((((Rec_func_802BEAD0_arg0 *) arg0)->mE1C), 3);
+            uvDobjSetFlags((((Rec_func_802BEAD0_arg0 *) arg0)->mE1C), 3);
             temp_v0_4 = (((Rec_func_802BEAD0_arg0 *) arg0)->m28E);
         }
         if (temp_v0_4 == 2) {
             if (D_803268C8 == 0) {
                 sp38 = arg0 + 0x2D8;
-                temp_v0_5 = func_80318350(func_802AEDD4((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1));
+                temp_v0_5 = func_80318350(getObjectSlot((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1));
                 temp_v1_2 = (((Rec_func_802BEAD0_temp_v0_5 *) temp_v0_5)->mD8);
                 (*(s32 (**)(void *, s32 *))((char *)(temp_v1_2) + 0x14))((((Rec_func_802BEAD0_temp_v1_2 *) temp_v1_2)->m10) + temp_v0_5, &spC0);
-                if (func_803021B8((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, sp38, 0xB, func_80305E10(0x1F4, 0xFA, 0), 0x38) != 0) {
-                    func_803025E4((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, sp38, 0x3FA126E9);
+                if (startSoundEmitter((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, sp38, 0xB, func_80305E10(0x1F4, 0xFA, 0), 0x38) != 0) {
+                    setMixerChannelGain((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, sp38, 0x3FA126E9);
                 }
                 D_803268C8 = 1;
             }
@@ -320,7 +320,7 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
                         (((Rec_func_802BEAD0_arg0 *) arg0)->m28E) = 4U;
                         (((Rec_func_802BEAD0_arg0 *) arg0)->m29C) = 0.0f;
                         func_8021BA1C((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3);
-                        func_8021B838((((Rec_func_802BEAD0_arg0 *) arg0)->mE1C), 3);
+                        uvDobjSetFlags((((Rec_func_802BEAD0_arg0 *) arg0)->mE1C), 3);
                     }
                 }
             }
@@ -329,11 +329,11 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
         if (temp_v0_4 == 3) {
             if (D_803268CC == 0) {
                 sp38 = arg0 + 0x2D8;
-                temp_v0_6 = func_80318350(func_802AEDD4((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1));
+                temp_v0_6 = func_80318350(getObjectSlot((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1));
                 temp_v1_3 = (((Rec_func_802BEAD0_temp_v0_6 *) temp_v0_6)->mD8);
                 (*(s32 (**)(void *, s32 *))((char *)(temp_v1_3) + 0x14))((((Rec_func_802BEAD0_temp_v1_3 *) temp_v1_3)->m10) + temp_v0_6, &sp80);
-                if (func_803021B8((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, sp38, 0xB, func_80305E10(0x1F4, 0xFA, 0), 0x38) != 0) {
-                    func_803025E4((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, sp38, 0x3FA126E9);
+                if (startSoundEmitter((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, sp38, 0xB, func_80305E10(0x1F4, 0xFA, 0), 0x38) != 0) {
+                    setMixerChannelGain((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, sp38, 0x3FA126E9);
                 }
                 D_803268CC = 1;
             }
@@ -355,7 +355,7 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
                         (((Rec_func_802BEAD0_arg0 *) arg0)->m28E) = 4U;
                         (((Rec_func_802BEAD0_arg0 *) arg0)->m29C) = 0.0f;
                         func_8021BA1C((((Rec_func_802BEAD0_arg0 *) arg0)->mE18), 3);
-                        func_8021B838((((Rec_func_802BEAD0_arg0 *) arg0)->mE1C), 3);
+                        uvDobjSetFlags((((Rec_func_802BEAD0_arg0 *) arg0)->mE1C), 3);
                     }
                 }
             }
@@ -375,21 +375,21 @@ block_90:
             }
         }
     }
-    if (((((Rec_func_802BEAD0_arg0 *) arg0)->mF30) == 0) && (func_80318490(arg0, func_802AEDD4((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1)) < D_80341A58)) {
+    if (((((Rec_func_802BEAD0_arg0 *) arg0)->mF30) == 0) && (func_80318490(arg0, getObjectSlot((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1)) < D_80341A58)) {
         (((Rec_func_802BEAD0_arg0 *) arg0)->mF30) = 1U;
         func_80205C7C(0, D_80341A5C * 10.0f, D_80341A60 * 10.0f, D_80341A64 * 10.0f, D_80341A68 * 10.0f, 10.0f, D_80341A6C);
     }
-    if (((((Rec_func_802BEAD0_arg0 *) arg0)->mF28) != 0) && (func_80318490(arg0, func_802AEDD4((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1)) < D_80341A70)) {
+    if (((((Rec_func_802BEAD0_arg0 *) arg0)->mF28) != 0) && (func_80318490(arg0, getObjectSlot((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1)) < D_80341A70)) {
         (((Rec_func_802BEAD0_arg0 *) arg0)->mF29) = 1U;
     }
     if ((((Rec_func_802BEAD0_arg0 *) arg0)->mF29) != 0) {
         (((Rec_func_802BEAD0_arg0 *) arg0)->mF2C) = (f32) ((((Rec_func_802BEAD0_arg0 *) arg0)->mF2C) + D_80341A74);
         if ((((Rec_func_802BEAD0_arg0 *) arg0)->mF2C) > 1.0f) {
             (((Rec_func_802BEAD0_arg0 *) arg0)->mF2C) = 1.0f;
-            temp_v0_7 = func_80318350(func_802AEDD4((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1));
+            temp_v0_7 = func_80318350(getObjectSlot((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8), 1));
             temp_v1_4 = (((Rec_func_802BEAD0_temp_v0_7 *) temp_v0_7)->mD8);
             (*(s32 (**)(void *, s32 *))((char *)(temp_v1_4) + 0x14))((((Rec_func_802BEAD0_temp_v1_4 *) temp_v1_4)->m10) + temp_v0_7, &sp3C);
-            func_803021B8((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, arg0 + 0x2D0, 0x30, func_80305E10(0x1F4, 0xFA, 0), 0x38);
+            startSoundEmitter((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, arg0 + 0x2D0, 0x30, func_80305E10(0x1F4, 0xFA, 0), 0x38);
             (((Rec_func_802BEAD0_arg0 *) arg0)->mF28) = 0U;
             (((Rec_func_802BEAD0_arg0 *) arg0)->mF29) = 0U;
             func_8021B240((((Rec_func_802BEAD0_arg0 *) arg0)->mF20), 3, 4, 0);

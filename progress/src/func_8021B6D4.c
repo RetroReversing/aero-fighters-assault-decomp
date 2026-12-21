@@ -26,7 +26,7 @@ typedef struct {
 
 extern PoolConfig gPoolConfig;
 void copy_matrix(Mtx4F, Mtx4F);
-void func_8022A210(Mtx4F, f32, f32, f32);
+void scaleMatrix(Mtx4F, f32, f32, f32);
 void debugPrintf(char *, ...);
 extern ChanState *gChanState;
 extern char sDobjPosmInvalidIdMsgCopy[];
@@ -52,7 +52,7 @@ void func_8021B6D4(s32 arg0, s32 arg1, Mtx4F arg2)
     model = gChanState->models[dobj->id];
     if (arg1 == 0) {
         if (model->scale != 1.0f) {
-            func_8022A210(arg2, model->scale, model->scale, model->scale);
+            scaleMatrix(arg2, model->scale, model->scale, model->scale);
         }
     } else {
         arg2[3][0] /= model->scale;

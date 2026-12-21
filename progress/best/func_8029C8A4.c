@@ -13,12 +13,12 @@ void func_802D70FC(void *, f32); /* matched callee */
 void objGetPosition(void *, s32, s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8021B4B0(s32, M2C_UNK, f32 *);         /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
 M2C_UNK func_8021B6D4(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_80289BDC(void *, f32);             /* extern */
+M2C_UNK randomizeVehicleJitter(void *, f32);             /* extern */
 M2C_UNK func_80289DF8(void *, f32, f32, f32, f32, f32, f32); /* extern */
 f32 scaleByLevelGap(void *, f32, f32, f32); /* extern */
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern s32 D_8032B734;
 extern f32 D_80340580;
 extern f32 D_80340584;
@@ -58,7 +58,7 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
 
     sp510 = 0;
     sp514 = 0.0f;
-    sp48C = func_802AED10(D_8032AA74);
+    sp48C = func_802AED10(gSlotBase);
     switch (arg3) {
     case 9:
     case 10:
@@ -137,12 +137,12 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xF, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 7, 0);
                     math_mtx4Identity(m[16]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x26, m[16]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x26, m[16]);
                 } else if (M2C_FIELD(arg0, s32 *, 0x18) == 0x29) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xF, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 7, 0);
                     math_mtx4Identity(m[15]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x24, m[15]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x24, m[15]);
                 }
                 FIRE(1)
             }
@@ -156,12 +156,12 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xB, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 3, 0);
                     math_mtx4Identity(m[14]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x22, m[14]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x22, m[14]);
                 } else if (M2C_FIELD(arg0, s32 *, 0x18) == 0x29) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xB, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 3, 0);
                     math_mtx4Identity(m[13]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x20, m[13]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x20, m[13]);
                 }
                 FIRE(2)
             }
@@ -175,12 +175,12 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 9, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 1, 0);
                     math_mtx4Identity(m[12]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x20, m[12]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x20, m[12]);
                 } else if (M2C_FIELD(arg0, s32 *, 0x18) == 0x29) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 9, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 1, 0);
                     math_mtx4Identity(m[11]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x1E, m[11]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x1E, m[11]);
                 }
                 FIRE(7)
             }
@@ -194,12 +194,12 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xA, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 2, 0);
                     math_mtx4Identity(m[10]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x21, m[10]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x21, m[10]);
                 } else if (M2C_FIELD(arg0, s32 *, 0x18) == 0x29) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xA, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 2, 0);
                     math_mtx4Identity(m[9]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x1F, m[9]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x1F, m[9]);
                 }
                 FIRE(5)
             }
@@ -213,12 +213,12 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xC, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 4, 0);
                     math_mtx4Identity(m[8]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x23, m[8]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x23, m[8]);
                 } else if (M2C_FIELD(arg0, s32 *, 0x18) == 0x29) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xC, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 4, 0);
                     math_mtx4Identity(m[7]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x21, m[7]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x21, m[7]);
                 }
                 FIRE(3)
             }
@@ -232,12 +232,12 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xD, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 5, 0);
                     math_mtx4Identity(m[6]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x24, m[6]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x24, m[6]);
                 } else if (M2C_FIELD(arg0, s32 *, 0x18) == 0x29) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xD, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 5, 0);
                     math_mtx4Identity(m[5]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x22, m[5]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x22, m[5]);
                 }
                 FIRE(8)
             }
@@ -251,12 +251,12 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xE, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 6, 0);
                     math_mtx4Identity(m[4]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x25, m[4]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x25, m[4]);
                 } else if (M2C_FIELD(arg0, s32 *, 0x18) == 0x29) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0xE, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 6, 0);
                     math_mtx4Identity(m[3]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x23, m[3]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x23, m[3]);
                 }
                 FIRE(6)
             }
@@ -270,12 +270,12 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0x10, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 8, 0);
                     math_mtx4Identity(m[2]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x27, m[2]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x27, m[2]);
                 } else if (M2C_FIELD(arg0, s32 *, 0x18) == 0x29) {
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 3, 0x10, 0);
                     func_8021B240(M2C_FIELD(arg0, s32 *, 0x1518), 2, 8, 0);
                     math_mtx4Identity(m[1]);
-                    func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x1518), 0x25, m[1]);
+                    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x1518), 0x25, m[1]);
                 }
                 FIRE(4)
             }
@@ -306,7 +306,7 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
                 p = func_802AA9B0(D_8032B734, (s32) m[0]);
                 M2C_FIELD(arg0, void **, 0x2F0) = p;
                 if (p != NULL) {
-                    func_80289BDC(p, 50.0f);
+                    randomizeVehicleJitter(p, 50.0f);
                     func_80289DF8(M2C_FIELD(arg0, void **, 0x2F0), 1.0f, 1.0f, 0.8f, 0.8f, 0.8f, 1.0f);
                 }
             }
@@ -318,7 +318,7 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
                 { void *m1 = p;
                 M2C_FIELD(arg0, void **, 0x2F4) = m1;
                 if (p != NULL) {
-                    func_80289BDC(p, 50.0f);
+                    randomizeVehicleJitter(p, 50.0f);
                     func_80289DF8(m1, 0.6f, 1.0f, 0.8f, 0.6f, 1.0f, 0.6f);
                 }
                 }

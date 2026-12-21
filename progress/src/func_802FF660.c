@@ -1,7 +1,7 @@
-s32 func_8021ACB0(s32, s32);
+s32 uvDobjSetModel(s32, s32);
 s32 func_8021B240(s32, s32, s32, s32);
-s32 func_8021B4B0(s32, s32, s32 *);
-s32 func_8021BA90();
+s32 getEntityPartMatrix(s32, s32, s32 *);
+s32 uvDobjAllocId();
 s32 func_80224CA8(s32);
 s32 initBossStage(void *, s32, s32, void *, s32 *, s32);
 s32 func_8028DB0C(void *, s32 *);
@@ -32,14 +32,14 @@ s32 func_802FF660(void *arg0, s32 arg1, s32 arg2)
   func_8028DD58(temp_s0, 3, 7, &D_8032926C);
   func_8028DB0C(temp_s0, &D_80329288);
   func_8028DE50(temp_s0, 3, &D_803292D8);
-  temp_v0 = func_8021BA90();
+  temp_v0 = uvDobjAllocId();
   *((s32 *) (((char *) arg0) + 0x2A8)) = temp_v0;
-  func_8021ACB0(temp_v0, 0xD9);
+  uvDobjSetModel(temp_v0, 0xD9);
   math_mtx4Identity(sp30);
   sp60[0] = -200.0f;
   sp60[1] = -270.0f;
   sp60[2] = 100.0f;
-  func_8021B4B0(*((s32 *) (((char *) arg0) + 0x2A8)), 0, sp30);
+  getEntityPartMatrix(*((s32 *) (((char *) arg0) + 0x2A8)), 0, sp30);
   func_8021B240(*((s32 *) (((char *) arg0) + 0x2A8)), 3, 0, 0);
   *((s32 *) (((char *) arg0) + 0x29C)) = (s32) (*((s32 *) (((char *) arg0) + 0x2A8)));
   return 1;

@@ -1,7 +1,7 @@
 extern s32 D_803246D4;
 extern f32 D_803406E8;
 void copy_matrix(void *, void *);
-void func_8031C4E8(void *, f32);
+void rescaleTimingPair(void *, f32);
 
 void func_8029E704(u8 *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     u8 *sp20;
@@ -47,7 +47,7 @@ void func_8029E704(u8 *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     tmp2 = *(void **)(arg0 + 0x2A4);
     ((void (*)(u8 *, s32, f32))(*(s32 **)((u8 *)tmp2 + 0x24)))(arg0 + *(s16 *)((u8 *)tmp2 + 0x20) + 0x1F4, 3, 1.0f);
     sp20 = arg0 + 0x1F4;
-    func_8031C4E8(sp20, 5.0f);
+    rescaleTimingPair(sp20, 5.0f);
     copy_matrix(arg0 + 0x1F8, arg1);
     sp20[0xAC] = 1;
     copy_matrix(arg0 + 0x108, arg1);

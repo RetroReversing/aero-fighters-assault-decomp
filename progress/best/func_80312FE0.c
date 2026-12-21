@@ -22,12 +22,12 @@ void func_80205EBC(s32, s32); /* matched callee */
 void func_802AFFF8(void *, f32); /* matched callee */
 f32 func_80312494(s32); /* matched callee */
 M2C_UNK func_80224CA8();          /* extern */
-void *func_802AEDD4(void *, M2C_UNK);      /* extern */
+void *getObjectSlot(void *, M2C_UNK);      /* extern */
 M2C_UNK func_803036F8(void *, s32, M2C_UNK32);      /* extern */
 M2C_UNK func_8030888C(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, f32, s32); /* extern */
 M2C_UNK func_80309B08(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8030A92C();                            /* extern */
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern M2C_UNK D_8032B4B4;
 extern u8 D_80348B9F;
 
@@ -144,14 +144,14 @@ s32 func_80312FE0(u8 *arg0, void *arg1, M2C_UNK32 arg2) {
         M2C_FIELD(var_v1, s16 *, 0x400) = -1;
         M2C_FIELD(var_v0_2, f32 *, 0x47C) = __repair_fzero;
     } while (var_a0 != 0x31);
-    M2C_FIELD(func_802AEDD4(M2C_FIELD(arg0, M2C_UNK **, 0x14), 1), s8 *, 0x968) = 0;
+    M2C_FIELD(getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0x14), 1), s8 *, 0x968) = 0;
     var_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 0x14);
     M2C_FIELD(arg0, s16 *, 0x46C) = 0;
     M2C_FIELD(arg0, s16 *, 0x400) = 0;
     M2C_FIELD(arg0, s16 *, 0x3FC) = -1;
     M2C_FIELD(arg0, s32 *, 0x54C) = -1;
     if (var_v1_2 == NULL) {
-        var_v1_2 = D_8032AA74;
+        var_v1_2 = gSlotBase;
         M2C_FIELD(arg0, M2C_UNK **, 0x14) = var_v1_2;
     }
     M2C_FIELD(var_v1_2, s32 *, 0x88C) = (s32) M2C_FIELD(arg0, s32 *, 0x3F8);

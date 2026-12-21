@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK uvVtxSavePos();                            /* extern */
 M2C_UNK uvVtxEndPoly();                            /* extern */
-M2C_UNK func_802230E4();                            /* extern */
-M2C_UNK func_80223108(M2C_UNK *);                   /* extern */
+M2C_UNK gfxPopMatrix();                            /* extern */
+M2C_UNK gfxMatrixHandleCreate(M2C_UNK *);                   /* extern */
 M2C_UNK uvGfxStatePush(void);                /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
-M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK copy_matrix(M2C_UNK *, void *);           /* extern */
-M2C_UNK func_8022A210(M2C_UNK *, f32, f32, M2C_UNK); /* extern */
+M2C_UNK scaleMatrix(M2C_UNK *, f32, f32, M2C_UNK); /* extern */
 M2C_UNK func_802FD158(void *, M2C_UNK);             /* extern */
 extern f32 D_80344910;
 extern f32 D_80344914[];
@@ -107,11 +107,11 @@ void func_802FCA30(u8 *arg0_in) {
             dead_count_2++;
             dead_count_3++;
  } while (0);
-        func_802233EC(0xE00000);
+        uvGfxStateSetFlags(0xE00000);
         func_802FD158(arg0, 0);
         copy_matrix(&sp60, arg0 + 4);
-        func_8022A210(&sp60, ((((__repair_record_arg0*)arg0)->field_88 * 0.5f) + D_80344920[0]) - (sp58 * 0.5f), ((__repair_record_arg0*)arg0)->field_8C - temp3, 0x3F800000);
-        func_80223108(&sp60);
+        scaleMatrix(&sp60, ((((__repair_record_arg0*)arg0)->field_88 * 0.5f) + D_80344920[0]) - (sp58 * 0.5f), ((__repair_record_arg0*)arg0)->field_8C - temp3, 0x3F800000);
+        gfxMatrixHandleCreate(&sp60);
         var_fv1 = __repair_fzero;
         temp_t7 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u8 *, 0x716D);
         var_fa0 = (f32) temp_t7;
@@ -136,7 +136,7 @@ block_20:
         geomVtxRecAppend(1, 1, 0, 0x100, 0x3E0, 0, 0, 0, sp38);
         geomVtxRecAppend(-1, 1, 0, -0x100, 0x3E0, 0, 0, 0, sp38);
         uvVtxEndPoly();
-        func_802230E4();
+        gfxPopMatrix();
         uvGfxStatePop();
     }
 }

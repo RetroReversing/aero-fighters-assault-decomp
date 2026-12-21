@@ -20,19 +20,19 @@ void func_802F5FF0(Arg0 *arg0) {
     s32 old;
     char sp24[8];
     s32 sum;
-    func_802EDD04(arg0);
-    func_802EDFD0(arg0);
-    func_8021E66C(7);
+    drawMissionResultPanel(arg0);
+    drawBannerQuad(arg0);
+    setTextFontIndex(7);
     old = D_80328870; sum = old + 0x457; if (1) { D_80328870 = sum; }
     if (D_80328870 > arg0->f1D0) { D_80328870 = arg0->f1D0; }
     func_8023072C(sp24, &D_80328874, D_80328870);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt(0xC8, 0x80, sp24);
-    func_8021E66C(1);
+    setTextFontIndex(1);
     drawTextAt(0xA8, 0x80, &D_8032887C);
     update_rgba(0x58, 0x80, 0xF8, 0xFF);
     drawTextAt(0x30, 0x80, &D_80328880);
-    func_8021E66C(0);
+    setTextFontIndex(0);
     func_8021E6EC(0.8999999761581421, 0.8999999761581421);
     update_rgba(0, 0, 0, 0xFF);
     if (D_80348230 == 0) {

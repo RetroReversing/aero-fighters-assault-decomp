@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
+M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK copy_matrix(void *, M2C_UNK *);           /* extern */
 void *func_802AED18(s32);                           /* extern */
 M2C_UNK func_802AFEC8(s32, void *, M2C_UNK);        /* extern */
@@ -76,7 +76,7 @@ void func_802E7914(u8 *arg0_in) {
     temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_v1, s16 *, 0x60) + arg0, &sp58);
     func_802D2950(M2C_FIELD(arg0, M2C_UNK **, 0xC));
-    func_8021B838(M2C_FIELD(arg0, s32 *, 4), 3);
+    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3);
     M2C_FIELD(arg0, s8 *, 0x77D) = 1;
     do { if (((M2C_FIELD(arg0, u8 *, 0x1D)) != 0) && (sp44 == 7)) {
         temp_v0_2 = func_802AED18(D_8032B734);

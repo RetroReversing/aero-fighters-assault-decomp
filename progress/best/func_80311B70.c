@@ -1,5 +1,5 @@
 f32 func_803116F0(void *);
-s32 func_8031172C(void *, void *, s32, s32, s32, void *, s32);
+s32 initTrainBossObjects(void *, void *, s32, s32, s32, void *, s32);
 s32 func_80318E00(void *, f32);
 extern s32 D_8032AD74[];
 extern s32 D_8032AD80[];
@@ -26,13 +26,13 @@ case 3:
         *(s32 *)(arg0 + 0x300) = 5;
         *(s32 *)(arg0 + 0x370) = 0x18;
         arg_load = D_8032AD74[0];
-        func_8031172C(arg0, D_8032AD80, arg_load, D_8032AD74[1], D_8032AD74[2], D_8032ADBC, 0xC3);
+        initTrainBossObjects(arg0, D_8032AD80, arg_load, D_8032AD74[1], D_8032AD74[2], D_8032ADBC, 0xC3);
         sp34 = 800.0f;
         break;
     case 4:
         *(s32 *)(arg0 + 0x300) = 2;
         *(s32 *)(arg0 + 0x370) = 0x1B;
-        func_8031172C(arg0, D_8032AEE8, (*(s32 *)((char *)D_8032AF00 - 0x24)), D_8032AEDC[1], D_8032AEDC[2], D_8032AF00, 0xC2);
+        initTrainBossObjects(arg0, D_8032AEE8, (*(s32 *)((char *)D_8032AF00 - 0x24)), D_8032AEDC[1], D_8032AEDC[2], D_8032AF00, 0xC2);
         sp34 = 20.0f;
         break;
     case 0: break;
@@ -40,13 +40,13 @@ case 3:
     case 1:
         *(s32 *)(arg0 + 0x300) = 5;
         *(s32 *)(arg0 + 0x370) = 0x18;
-        func_8031172C(arg0, D_8032B050, D_8032B044[0], D_8032B044[1], D_8032B044[2], D_8032B08C, 0xC0);
+        initTrainBossObjects(arg0, D_8032B050, D_8032B044[0], D_8032B044[1], D_8032B044[2], D_8032B08C, 0xC0);
         sp34 = 0.0f;
         break;
     case 2:
         *(s32 *)(arg0 + 0x300) = 7;
         *(s32 *)(arg0 + 0x370) = 0x16;
-        func_8031172C(arg0, D_8032B1B8, D_8032B1AC[0], D_8032B1AC[1], D_8032B1AC[2], D_8032B20C, 0xC1);
+        initTrainBossObjects(arg0, D_8032B1B8, D_8032B1AC[0], D_8032B1AC[1], D_8032B1AC[2], D_8032B20C, 0xC1);
         sp34 = 20.0f;
         break;
     }

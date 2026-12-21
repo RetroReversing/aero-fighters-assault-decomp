@@ -1,18 +1,18 @@
 typedef struct Rec { f32 x; f32 y; f32 z; } Rec;
 
-void func_802230E4(void);
+void gfxPopMatrix(void);
 f32 uvGfxStatePush(void);
 f32 func_8022ADA8(f32, f32);
 s32 func_802AECE0(u8 *, s32);
-f32 func_8031823C(void *);
+f32 getTargetAngle(void *);
 void math_mtx4Identity(f32 *);
 void func_8022149C(f32 *);
 void func_80221B2C(void *);
 void uvGfxStatePop(void);
-void func_802233EC(s32);
+void uvGfxStateSetFlags(s32);
 s32 math_mtx4Ortho(void *, f32, s32, f32, f32);
-s32 func_802AED6C(u8 *, s32);
-u8 *func_802AEDD4(u8 *, s32);
+s32 getAuxSlot(u8 *, s32);
+u8 *getObjectSlot(u8 *, s32);
 void func_802B70F0(s32, void *, f32 *, f32 *, s32, s32, s32, s32, s32, s32);
 extern u8 *D_8032B734;
 extern f32 D_80346FC0;
@@ -40,14 +40,14 @@ void func_80311EA8(u8 *arg0) {
     func_80221B2C(sp158);
     math_mtx4Identity(sp118);
     func_8022149C(sp118);
-    func_802233EC(0x04E20000);
-    obj = func_802AEDD4(D_8032B734, 1);
+    uvGfxStateSetFlags(0x04E20000);
+    obj = getObjectSlot(D_8032B734, 1);
     type = func_802AECE0(D_8032B734, (s32)obj);
     if (type == 5 || type == 0xB) {
-        sp108 = func_802AED6C(D_8032B734, 1);
+        sp108 = getAuxSlot(D_8032B734, 1);
         sub = *(u8 **)(obj + 0x1A0);
         (*(void (**)(void *, void *))(sub + 0x64))(obj + *(s16 *)(sub + 0x60), sp78);
-        sp104 = func_8031823C(obj);
+        sp104 = getTargetAngle(obj);
         idx = 0;
         if (*(s32 *)(arg0 + 0x370) > 0) {
             thr = D_80346FC0;
@@ -72,6 +72,6 @@ void func_80311EA8(u8 *arg0) {
             } while (idx < *(s32 *)(arg0 + 0x370));
         }
     }
-    func_802230E4();
+    gfxPopMatrix();
     uvGfxStatePop();
 }

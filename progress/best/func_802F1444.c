@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8021E66C();
+void setTextFontIndex();
 void func_8021E6EC(f64, f64); /* matched callee */
 s32 func_8030A36C();
 void update_rgba(u8, u8, u8, u8); /* matched callee */
@@ -68,7 +68,7 @@ void func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     } else {
         var_s0 = M2C_FIELD(D_80329044, s32 **, 4);
     }
-    func_8021E66C(2);
+    setTextFontIndex(2);
     update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     if (sGameMode != 0xE) {
         if (sGameMode != 0xD) {

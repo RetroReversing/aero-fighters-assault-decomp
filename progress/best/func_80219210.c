@@ -1,4 +1,4 @@
-unsigned char func_80216464(f32, f32, f32);
+unsigned char isPointInSphere(f32, f32, f32);
 f32 func_8022AA40(f32, f32);
 s32 func_80219210(f32 arg0_in, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 *arg10)
 {
@@ -35,7 +35,7 @@ s32 __repair_phase___repair_phase_var_v0_2;
   sp6C = ((temp_ft5 * temp_ft5) + (temp_ft4 * temp_ft4)) + (temp_fv1 * temp_fv1);
   if (sp6C == 0.0f)
   {
-    __repair_phase_var_v0_2 = func_80216464(arg0, arg2, arg6);
+    __repair_phase_var_v0_2 = isPointInSphere(arg0, arg2, arg6);
     if (__repair_phase_var_v0_2 != 0)
     {
       *arg10 = __repair_fzero;

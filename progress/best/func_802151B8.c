@@ -1,9 +1,9 @@
-s32 func_80209508();
-s32 func_80214CE0(f32, f32, f32);
+s32 uvDbSortHits();
+s32 findEntityContainingPoint(f32, f32, f32);
 s32 func_802171F0(f32, f32, f32, f32, f32, f32, void *);
 s32 func_80219210(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *);
 s32 func_8021A370(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *);
-s32 func_80231C58(s32, s32 *, u16 *);
+s32 uvSysPropsCheckCapacity(s32, s32 *, u16 *);
 extern void *gChanState;
 extern s32 gLastHitPacked;
 extern s32 gHitCount;
@@ -28,7 +28,7 @@ s32 func_802151B8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
 
     gHitCount = 0;
     if ((arg0 == arg3) && (arg1 == arg4) && (arg2 == arg5)) {
-        temp_v0 = func_80214CE0(arg0, arg1, arg2);
+        temp_v0 = findEntityContainingPoint(arg0, arg1, arg2);
         if (temp_v0 == 0xFFFF) {
             *arg7 = NULL;
             *arg8 = NULL;
@@ -60,7 +60,7 @@ s32 func_802151B8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
                         func_8021A370(arg0, arg1, arg2, arg3, arg4, arg5, sp98, *(f32 *)(temp_s0 + 0x30), *(f32 *)(temp_s0 + 0x34), *(f32 *)(temp_s0 + 0x38), (gHitCount * 0xC) + gHitPosArray);
                         gHitCount = gHitCount + 1;
                         if (gHitCount >= (s32) (*__g_D_80280BD8)) {
-                            func_80231C58(gHitCount, "DB_NQUERIES", __g_D_80280BD8);
+                            uvSysPropsCheckCapacity(gHitCount, "DB_NQUERIES", __g_D_80280BD8);
                             gHitCount -= 1;
                         }
                     } else {
@@ -77,6 +77,6 @@ s32 func_802151B8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
     *arg6 = gHitIdArray;
     *arg7 = gHitScoreArray;
     *arg8 = gHitPosArray;
-    func_80209508();
+    uvDbSortHits();
     return gHitCount;
 }

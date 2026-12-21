@@ -1,4 +1,4 @@
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern char D_8032B4D0[];
 extern char D_8032B4D8[];
 extern char D_8032B4E4[];
@@ -6,16 +6,16 @@ extern char D_8032B4E8[];
 extern char D_8032B4F8[];
 extern char D_8032B504[];
 extern char D_8032B510[];
-void func_8021E66C();
+void setTextFontIndex();
 void func_8021E83C();
-f32 func_802AED64();
+f32 getActorDistSq();
 void func_80312714();
 s32 func_8021EC9C();
 s32 func_8023072C();
-s32 func_802AED6C();
+s32 getAuxSlot();
 s32 func_802AFD20();
 s32 func_802BCE4C();
-s32 func_80309D6C();
+s32 drawPlayfieldOverlay();
 s32 func_80311EA8();
 
 void func_8031366C(u8 *arg0) {
@@ -29,9 +29,9 @@ void func_8031366C(u8 *arg0) {
     u16 temp_t6;
     void *temp_a0;
 
-    temp_a0 = D_8032AA74;
+    temp_a0 = gSlotBase;
     sp5C = temp_a0;
-    sp58 = func_802AED6C(temp_a0, 1);
+    sp58 = getAuxSlot(temp_a0, 1);
     sp54 = NULL;
     if (func_802AFD20(temp_a0) == 0) {
         temp_t6 = *(u16 *)(arg0 + 0x618);
@@ -43,7 +43,7 @@ void func_8031366C(u8 *arg0) {
             case 3:
                 sp54 = (s32 *)D_8032B4D8;
                 func_802BCE4C(arg0);
-                func_80309D6C(0, 0, 0, *(s16 *)(arg0 + 0x46A));
+                drawPlayfieldOverlay(0, 0, 0, *(s16 *)(arg0 + 0x46A));
                 do { do { do { do { temp_v0 = *(s32 *)(arg0 + 0x468) + 3; } while (0); } while (0); } while (0); } while (0);
                 *(s32 *)(arg0 + 0x468) = temp_v0;
                 if (temp_v0 < 0) {
@@ -56,7 +56,7 @@ void func_8031366C(u8 *arg0) {
                 sp54 = (s32 *)D_8032B4E4;
                 break;
             case 5:
-                func_8021E66C(8);
+                setTextFontIndex(8);
                 temp_t3 = *(s32 *)(arg0 + 0x3F8);
                 switch (temp_t3) {
                 case 1:
@@ -78,13 +78,13 @@ void func_8031366C(u8 *arg0) {
                 }
                 break;
             case 11:
-                func_8023072C(sp38, D_8032B510, (u8)(s32)(func_802AED64(sp5C) - *(f32 *)((s8 *)sp5C + 0x32A8)));
+                func_8023072C(sp38, D_8032B510, (u8)(s32)(getActorDistSq(sp5C) - *(f32 *)((s8 *)sp5C + 0x32A8)));
                 func_80312714((s32)arg0, 0x1A, 0xD5, (s32)sp38);
                 break;
             }
         }
         if (sp54 != NULL) {
-            func_8021E66C(0);
+            setTextFontIndex(0);
             func_8021E83C((s32)sp54);
             func_80312714((s32)arg0, (s32)(0x140 - unset_v0) >> 1, 0x74, (s32)sp54);
         }

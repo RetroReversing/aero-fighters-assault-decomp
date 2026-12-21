@@ -6,8 +6,8 @@ s32 func_80228CF0(void);
 void func_80228D9C(void);
 void func_80219500(f32, f32, f32, f32, f32, f32, s32, void *, void *);
 void func_80228D0C(f32 *);
-void func_80228F38(f32 *);
-void func_8022A210(f32 *, f32, f32, f32);
+void mtxFixedToFloat(f32 *);
+void scaleMatrix(f32 *, f32, f32, f32);
 
 s32 func_802175F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u16 *arg6, f32 arg7) {
     Buf64 sp8;
@@ -47,10 +47,10 @@ loop_2:
         }
         if ((var_s0 != 0) || !(*((u8 *)temp_s4 + 7) & 2)) {
             sp8 = *(Buf64 *)((u8 *)*(s32 *)((u8 *)arg6 + 4) + (var_s3 << 6));
-            func_80228F38(spC0);
+            mtxFixedToFloat(spC0);
             if (var_s3 == 0) {
                 temp_fv0 = *(f32 *)((u8 *)temp_s7 + 0x20) / arg7;
-                func_8022A210(spC0, temp_fv0, temp_fv0, temp_fv0);
+                scaleMatrix(spC0, temp_fv0, temp_fv0, temp_fv0);
                 spF0[0] /= arg7;
                 var_ft2 = spF0[2] / arg7;
                 spF0[1] /= arg7;

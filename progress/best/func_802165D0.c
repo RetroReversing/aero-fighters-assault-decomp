@@ -4,7 +4,7 @@ s32 func_80228CF0();
 s32 func_80228D0C();
 s32 func_80228D9C();
 s32 copy_matrix();
-s32 func_8022A210(s32, f32, f32, f32);
+s32 scaleMatrix(s32, f32, f32, f32);
 extern void *gChanState;
 extern s32 gLastHitPacked;
 extern s32 gResourceDataBase;
@@ -72,7 +72,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
       if (var_s3 == 0)
       {
         temp_fv0_2 = (*((f32 *) (((char *) temp_s7) + 0x20))) * temp_fv0;
-        func_8022A210(sp80, temp_fv0_2, temp_fv0_2, temp_fv0_2);
+        scaleMatrix(sp80, temp_fv0_2, temp_fv0_2, temp_fv0_2);
       }
       else
       {

@@ -6,7 +6,7 @@ s32 func_8029E4CC(void *, s32);             /* extern */
 s32 func_802F6BA4(void *, s32);                 /* extern */
 void func_802F71A0(void *, s32);             /* extern */
 s32 func_8030A2A8();                                /* extern */
-s32 func_8030CAA4(u8);                          /* extern */
+s32 setModeFlagBit(u8);                          /* extern */
 extern s32 D_80325AA0;
 extern s32 D_80325AD8;
 extern u8 sGameMode;
@@ -69,7 +69,7 @@ void *sp2C;
                 sp24 = arg0 + 0x6D0;
                 sp2C = arg0 + 0x3570;
                 debugPrintf(&D_80325AD8);
-                func_8030CAA4(sGameMode);
+                setModeFlagBit(sGameMode);
                 func_802F71A0(sp24, 1);
                 temp_v0_5 = sGameMode;
                 if (temp_v0_5 != 0xD) {

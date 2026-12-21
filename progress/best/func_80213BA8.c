@@ -4,8 +4,8 @@ s32 func_80218C74();
 s32 func_80218D34(f32, f32, f32, f32, f32, f32, f32);
 f32 func_8022AA40(void);
 s32 debugPrintf();
-s32 func_80231C58();
-s32 func_80234D30();
+s32 uvSysPropsCheckCapacity();
+s32 vec3Normalize();
 extern void *gChanState;
 extern char sUvSobjGetSphNotDefinedMsg[];
 extern s32 gLastHitPacked;
@@ -178,7 +178,7 @@ s32 func_80213BA8(s32 arg0, f32 arg1_in, f32 arg2, f32 arg3, f32 arg4, s32 *arg5
                         *((f32 *) (((char *) temp_s0) + 0)) = (f32) (spD8 - (*((f32 *) (((char *) temp_s2) + 0xC))));
                         *((f32 *) (((char *) temp_s0) + 4)) = (f32) (spD4 - (*((f32 *) (((char *) temp_s2) + 0x10))));
                         *((f32 *) (((char *) temp_s0) + 8)) = (f32) (temp_fs0_2 - (*((f32 *) (((char *) temp_s2) + 0x14))));
-                        func_80234D30(temp_s0, temp_s0);
+                        vec3Normalize(temp_s0, temp_s0);
                         temp_fv0_2 = *((f32 *) (((char *) temp_s0) + 0));
                         temp_fv1_2 = *((f32 *) (((char *) temp_s0) + 4));
                         temp_fa1_2 = *((f32 *) (((char *) temp_s0) + 8));
@@ -196,7 +196,7 @@ s32 func_80213BA8(s32 arg0, f32 arg1_in, f32 arg2, f32 arg3, f32 arg4, s32 *arg5
                         {
                           do
                           {
-                            func_80231C58(gHitCount, sDbNQueriesNameStr2, &gHitQueryCapacity);
+                            uvSysPropsCheckCapacity(gHitCount, sDbNQueriesNameStr2, &gHitQueryCapacity);
                           }
                           while (0);
                           gHitCount -= 1;

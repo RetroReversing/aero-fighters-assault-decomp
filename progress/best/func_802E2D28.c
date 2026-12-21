@@ -1,9 +1,9 @@
-f32 func_802CF450();
+f32 angleDelta();
 f32 func_80317E40();
 f32 func_8031801C();
 f32 func_80318490();
-extern f32 D_8032AA78;
-extern f32 D_8032AA7C;
+extern f32 gFireBaseChanceMode2;
+extern f32 gFireBaseChanceMode1;
 extern f32 D_80343DB4;
 extern f32 D_80343DB8;
 extern f32 D_80343DBC;
@@ -56,7 +56,7 @@ void func_802E2D28(void *arg0, s32 arg1, f32 arg2, s32 arg3, f32 *arg4)
       if (var_ft4 < 2.0f)
       {
         sp38 = var_ft4;
-        if (func_802CF450() >= 0.0f)
+        if (angleDelta() >= 0.0f)
         {
           var_fv1 = 0.25f / var_ft4;
           ((__repair_record_arg0 *) arg0)->field_9C = (f32) (((__repair_record_arg0 *) arg0)->field_9C + var_fv1);
@@ -87,12 +87,12 @@ void func_802E2D28(void *arg0, s32 arg1, f32 arg2, s32 arg3, f32 *arg4)
         temp_v0 = ((__repair_record_arg0 *) arg0)->field_14;
         if (temp_v0 == 2)
         {
-          ((__repair_record_arg0 *) arg0)->field_38 = (D_8032AA78 * 0.5f) + (((f32) ((__repair_record_arg0 *) arg0)->field_34) * 0.25f);
+          ((__repair_record_arg0 *) arg0)->field_38 = (gFireBaseChanceMode2 * 0.5f) + (((f32) ((__repair_record_arg0 *) arg0)->field_34) * 0.25f);
         }
         else
           if (temp_v0 == 1)
         {
-          ((__repair_record_arg0 *) arg0)->field_38 = (D_8032AA7C * 0.5f) + (((f32) ((__repair_record_arg0 *) arg0)->field_34) * 0.25f);
+          ((__repair_record_arg0 *) arg0)->field_38 = (gFireBaseChanceMode1 * 0.5f) + (((f32) ((__repair_record_arg0 *) arg0)->field_34) * 0.25f);
         }
         ((__repair_record_arg0 *) arg0)->field_3C = (f32) ((((__repair_record_arg0 *) arg0)->field_38 * D_80343DBC) + D_80343DC0);
       }

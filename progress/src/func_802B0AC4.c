@@ -3,7 +3,7 @@ void func_80289B20();
 void func_8028AD1C();
 void func_8028C218();
 void func_8029166C();
-void func_802BCAA8();
+void freeSpriteSet();
 void func_802D730C();
 void func_802FA1D4();
 void func_80309050();
@@ -127,7 +127,7 @@ void func_802B0AC4(u8 *arg0)
     CLEAR_LIST(0x6F90, 0x6F91, 0x6F04, func_8028C218)
     *(s32 *)(arg0 + 0x6F00) = 0;
     *(s32 *)(arg0 + 0x6FBC) = 0;
-    func_802BCAA8(arg0 + 0x4B88);
+    freeSpriteSet(arg0 + 0x4B88);
     if ((s32)sGameMode < 0x10) {
         func_802E54E4(arg0 + 0x365C);
     }
@@ -138,7 +138,7 @@ void func_802B0AC4(u8 *arg0)
     }
     if (flag != 0) {
         func_802E54E4(arg0 + 0x4E3C);
-        func_802BCAA8(arg0 + 0x6368);
+        freeSpriteSet(arg0 + 0x6368);
     }
     VBLOCK(0x6CDC, 0x6CDD, 0x6C3C)
     VBLOCK(0x6EDC, 0x6EDD, 0x6E64)

@@ -3,7 +3,7 @@ void *alHeapDBAlloc();
 s32 func_80223840();
 void func_802238F0();
 void func_80223B30();
-void func_8022B460();
+void copyStreamData();
 void debugPrintf();
 void alSeqpSetBank();
 extern u32 gMusicSeqPlayer;
@@ -29,7 +29,7 @@ void func_80205528(s32 arg0)
   func_80223B30(temp, NULL, &sp38, 0x2E54424C, 0, 2);
   func_802238F0(temp);
   sp30 = alHeapDBAlloc(0, 0, gAudioHeap, 1, sp34);
-  func_8022B460(sp30, sp3C, sp34);
+  copyStreamData(sp30, sp3C, sp34);
   alBnkfNew(sp30, sp38);
   gMusicAlBank = *((s32 *) ((char *) sp30 + 4));
   alSeqpSetBank(gMusicSeqPlayer, gMusicAlBank);

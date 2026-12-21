@@ -21,8 +21,8 @@ s32 func_80228CF0(void); /* matched callee */
 void func_80228D9C(void); /* matched callee */
 M2C_UNK func_80217940(f32, f32, M2C_UNK, M2C_UNK, s32, void *, void *); /* extern */
 M2C_UNK func_80228D0C(M2C_UNK *);                   /* extern */
-M2C_UNK func_80228F38(M2C_UNK *);                   /* extern */
-M2C_UNK func_8022A210(M2C_UNK *, f32, f32, f32);    /* extern */
+M2C_UNK mtxFixedToFloat(M2C_UNK *);                   /* extern */
+M2C_UNK scaleMatrix(M2C_UNK *, f32, f32, f32);    /* extern */
 extern void *gChanState;
 extern s32 gLastHitPacked;
 
@@ -61,10 +61,10 @@ loop_2:
         }
         if ((var_s0 != 0) || !(M2C_FIELD(temp_s1, u8 *, 7) & 2)) {
             M2C_MEMCPY_ALIGNED(sp + 8, M2C_FIELD(arg4, s32 *, 4) + (var_s3 << 6), 0x40);
-            func_80228F38(&spA8);
+            mtxFixedToFloat(&spA8);
             if (var_s3 == 0) {
                 temp_fv0 = M2C_FIELD(temp_s7, f32 *, 0x20) / arg5;
-                func_8022A210(&spA8, temp_fv0, temp_fv0, temp_fv0);
+                scaleMatrix(&spA8, temp_fv0, temp_fv0, temp_fv0);
                 spD8[0] /= arg5;
                 var_ft2 = spD8[2] / arg5;
                 spD8[1] /= arg5;

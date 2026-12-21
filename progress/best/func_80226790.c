@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80225424();
+s32 readStreamBytes();
 u16 *func_8022B948();
 s32 debugPrintf();
 extern char D_80253BE4[];
@@ -46,14 +46,14 @@ u16 *func_80226790(s32 arg0) {
     void *temp_v1;
     void *temp_v1_2;
 
-    func_80225424(&sp52, &arg0, 2);
+    readStreamBytes(&sp52, &arg0, 2);
     if ((s32) sp52 >= 0x1001) {
         debugPrintf(D_80253BE4, sp52);
         sp52 = 0x1000;
     }
-    func_80225424(&sp54, &arg0, 2);
-    func_80225424(&sp44, &arg0, 4);
-    func_80225424(&sp40, &arg0, 4);
+    readStreamBytes(&sp54, &arg0, 2);
+    readStreamBytes(&sp44, &arg0, 4);
+    readStreamBytes(&sp40, &arg0, 4);
     if ((M2C_BITWISE(f32, sp44) != 0.0f) || (M2C_BITWISE(f32, sp40) != 0.0f)) {
         temp_v0_2 = func_8022B948(0x1C, 4);
         sp4C = temp_v0_2;
@@ -67,8 +67,8 @@ u16 *func_80226790(s32 arg0) {
     } else {
         sp4C = NULL;
     }
-    func_80225424(&sp44, &arg0, 4);
-    func_80225424(&sp40, &arg0, 4);
+    readStreamBytes(&sp44, &arg0, 4);
+    readStreamBytes(&sp40, &arg0, 4);
     if ((M2C_BITWISE(f32, sp44) != 0.0f) || (M2C_BITWISE(f32, sp40) != 0.0f)) {
         temp_v0_3 = func_8022B948(0x1C, 4);
         sp48 = temp_v0_3;
@@ -85,23 +85,23 @@ u16 *func_80226790(s32 arg0) {
     arg0 += sp52;
     temp_v0_4 = func_8022B948(sp54 * 8, 8);
     sp68 = temp_v0_4;
-    func_80225424(temp_v0_4, &arg0, sp54 * 8);
+    readStreamBytes(temp_v0_4, &arg0, sp54 * 8);
     temp_v0 = func_8022B948(0x2C, 4);
-    func_80225424(temp_v0 + 0xA, &arg0, 2);
-    func_80225424(temp_v0 + 0xC, &arg0, 2);
-    func_80225424(temp_v0 + 0xE, &arg0, 1);
-    func_80225424(temp_v0 + 0xF, &arg0, 1);
-    func_80225424(temp_v0 + 0x10, &arg0, 1);
-    func_80225424(temp_v0 + 0x12, &arg0, 2);
-    func_80225424(temp_v0 + 0x14, &arg0, 2);
-    func_80225424(temp_v0 + 0x20, &arg0, 2);
-    func_80225424(temp_v0 + 0x22, &arg0, 1);
-    func_80225424(temp_v0 + 0x23, &arg0, 1);
-    func_80225424(temp_v0 + 0x24, &arg0, 1);
-    func_80225424(temp_v0 + 0x25, &arg0, 1);
-    func_80225424(temp_v0 + 0x26, &arg0, 1);
-    func_80225424(temp_v0 + 0x28, &arg0, 4);
-    func_80225424(temp_v0 + 0x27, &arg0, 1);
+    readStreamBytes(temp_v0 + 0xA, &arg0, 2);
+    readStreamBytes(temp_v0 + 0xC, &arg0, 2);
+    readStreamBytes(temp_v0 + 0xE, &arg0, 1);
+    readStreamBytes(temp_v0 + 0xF, &arg0, 1);
+    readStreamBytes(temp_v0 + 0x10, &arg0, 1);
+    readStreamBytes(temp_v0 + 0x12, &arg0, 2);
+    readStreamBytes(temp_v0 + 0x14, &arg0, 2);
+    readStreamBytes(temp_v0 + 0x20, &arg0, 2);
+    readStreamBytes(temp_v0 + 0x22, &arg0, 1);
+    readStreamBytes(temp_v0 + 0x23, &arg0, 1);
+    readStreamBytes(temp_v0 + 0x24, &arg0, 1);
+    readStreamBytes(temp_v0 + 0x25, &arg0, 1);
+    readStreamBytes(temp_v0 + 0x26, &arg0, 1);
+    readStreamBytes(temp_v0 + 0x28, &arg0, 4);
+    readStreamBytes(temp_v0 + 0x27, &arg0, 1);
     M2C_FIELD(temp_v0, u16 *, 8) = sp52;
     temp_t2 = M2C_FIELD(temp_v0, u16 *, 0x12);
     var_a1 = temp_t2 & 0xFFF;

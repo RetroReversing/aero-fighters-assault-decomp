@@ -3,7 +3,7 @@ s32 func_802164C8(f32, f32, f32, f32, s32, s32, s32, s32);
 s32 func_80218C74();
 s32 func_80218D34(f32, f32, f32, s32, s32, s32, s32);
 s32 debugPrintf();
-s32 func_80231C58();
+s32 uvSysPropsCheckCapacity();
 extern void *gChanState;
 extern char sUvTerraGetSphNotDefinedMsg[];
 extern u32 gHitCount;
@@ -222,7 +222,7 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
                               gHitCount = temp_t5;
                               if (temp_t5 >= gHitQueryCapacity)
                               {
-                                func_80231C58(temp_t5, sDbNQueriesNameStr, &gHitQueryCapacity);
+                                uvSysPropsCheckCapacity(temp_t5, sDbNQueriesNameStr, &gHitQueryCapacity);
                                 gHitCount -= 1;
                               }
                             }

@@ -1,5 +1,5 @@
-s32 func_802096F4(f32, f32, f32, f32 *, f32 *, f32 *);
-s32 func_80209914(f32, f32, f32, f32 *, f32 *, f32 *);
+s32 hsvToRgb(f32, f32, f32, f32 *, f32 *, f32 *);
+s32 rgbToHsv(f32, f32, f32, f32 *, f32 *, f32 *);
 void func_8020D790(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7)
 {
   register unsigned int temp_t9;
@@ -57,7 +57,7 @@ void func_8020D790(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
       {
         var_ft2 += 4294967296.0f;
       }
-      do { func_80209914(var_ft1 / 255.0f, var_ft4 / 255.0f, var_ft2 / 255.0f, &spBC, &spB8, &spB4); } while (0);
+      do { rgbToHsv(var_ft1 / 255.0f, var_ft4 / 255.0f, var_ft2 / 255.0f, &spBC, &spB8, &spB4); } while (0);
       if ((*((u16 *) (((char *) temp_s0) + 6))) != 0)
       {
         var_fv0 = (arg7 * spB4) + arg4;
@@ -70,7 +70,7 @@ void func_8020D790(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
         var_fa1 = (arg6 * spB8) + sp90;
         var_fa0 = (arg5 * spBC) + sp98;
       }
-      func_802096F4(var_fa0, var_fa1, var_fv0, &spA4, &spA0, &sp9C);
+      hsvToRgb(var_fa0, var_fa1, var_fv0, &spA4, &spA0, &sp9C);
       var_s1 += 1 & 0xFFFFFFFF;
       *((u8 *) (((char *) temp_s0) + 0xC)) = (u8) ((u32) (spA4 * 255.0f));
       *((u8 *) (((char *) temp_s0) + 0xD)) = (u8) ((u32) (spA0 * 255.0f));

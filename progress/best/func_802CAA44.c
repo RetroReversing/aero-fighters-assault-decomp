@@ -1,6 +1,6 @@
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_8021E66C();
+s32 setTextFontIndex();
 s32 update_rgba();
 s32 drawTextAt();
 s32 func_8022FF90();
@@ -28,7 +28,7 @@ void func_802CAA44(void *arg0) {
 
     func_802CB914(arg0, D_803273B8);
     func_802CB8A0(arg0, 0x7D, 0x46);
-    func_8021E66C(0);
+    setTextFontIndex(0);
     var_s3 = 0x7E;
     var_s7 = D_80327318;
     var_s2 = 2;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021E66C(M2C_UNK);                     /* extern */
+M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 func_8021E83C(s32);                             /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, s32);           /* extern */
@@ -20,7 +20,7 @@ M2C_UNK func_8021EC9C();                            /* extern */
 M2C_UNK func_80220340();                            /* extern */
 M2C_UNK func_80221BC4();                            /* extern */
 M2C_UNK func_80223E48();                            /* extern */
-s32 func_80223FC4(M2C_UNK, M2C_UNK);                /* extern */
+s32 isButtonJustPressed(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
 M2C_UNK func_80309CC8(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
@@ -28,18 +28,18 @@ void func_8030CED8(s32 arg0) {
     s32 temp_s0;
 
     func_80224CA8(7);
-    func_8021E66C(1);
+    setTextFontIndex(1);
     func_80223E48();
     update_rgba(0xFF, 0xFF, 0, 0xFF);
     func_80309CC8(0, 0, 0);
     temp_s0 = 0xA0 - (func_8021E83C(arg0) / 2);
-    if (func_80223FC4(0, 0x1000) == 0) {
+    if (isButtonJustPressed(0, 0x1000) == 0) {
         do {
             func_80220340();
             drawTextAt(temp_s0, 0x64, arg0);
             func_8021EC9C();
             func_80221BC4();
             func_80223E48();
-        } while (func_80223FC4(0, 0x1000) == 0);
+        } while (isButtonJustPressed(0, 0x1000) == 0);
     }
 }

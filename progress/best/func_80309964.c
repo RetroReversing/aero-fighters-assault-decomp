@@ -1,8 +1,8 @@
-s32 func_802AEDD4();
+s32 getObjectSlot();
 f32 func_80318340();
 f32 func_80318348();
-extern s32 D_8032AA74;
-extern f32 D_8032AA7C;
+extern s32 gSlotBase;
+extern f32 gFireBaseChanceMode1;
 extern u8 sGameMode;
 extern f32 D_803465C0;
 extern f32 D_803465C4;
@@ -31,7 +31,7 @@ void func_80309964(void)
     if (once_0 < 0xF) {
 s32 __repair_branch_sp30_0;
 
-        __repair_branch_sp30_0 = func_802AEDD4(D_8032AA74, 1); sp24 = func_80318348(func_802AEDD4(D_8032AA74, 1));
+        __repair_branch_sp30_0 = getObjectSlot(gSlotBase, 1); sp24 = func_80318348(getObjectSlot(gSlotBase, 1));
         fv1 = ((func_80318340(__repair_branch_sp30_0) / sp24) - D_803465C4);
         fv1 *= D_803465C8;
     } else {
@@ -41,6 +41,6 @@ s32 __repair_branch_sp30_0;
         fv1 = 0.0f;
     }
 join_0:
-    D_8032AA7C = ((sp1C * 40.0f) + (sp40 * 40.0f) + (fv1 * 20.0f)) / 100.0f;
+    gFireBaseChanceMode1 = ((sp1C * 40.0f) + (sp40 * 40.0f) + (fv1 * 20.0f)) / 100.0f;
     do { once_0 = 0; } while (0); if (once_0) goto join_0;
 }

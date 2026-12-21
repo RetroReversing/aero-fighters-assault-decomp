@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK copy_matrix(M2C_UNK *, M2C_UNK *);
 f32 func_8023499C();
-M2C_UNK func_80289BDC(void *, f32);
+M2C_UNK randomizeVehicleJitter(void *, f32);
 void *func_802AEE00(s32);
-M2C_UNK func_803021B8(s32, void *, M2C_UNK, s32, s32);
+M2C_UNK startSoundEmitter(s32, void *, M2C_UNK, s32, s32);
 M2C_UNK func_80302558(s32, void *, M2C_UNK *);
 s32 func_80305E10(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
@@ -72,17 +72,17 @@ s32 func_8028A038(s8 *arg0, M2C_UNK arg1, f32 arg2) {
         temp_s0 = arg0 + 0x1898;
         var_s2_2 = temp_v0;
         if (M2C_FIELD(arg0, s16 *, 0xD10) == 1) {
-            func_803021B8(M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4, temp_s0, 0x25, var_s2_2, 0x38);
+            startSoundEmitter(M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4, temp_s0, 0x25, var_s2_2, 0x38);
             func_80302558(M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4, temp_s0, &sp9C);
         }
         temp_s0_2 = arg0 + 0x18A0;
         if (M2C_FIELD(arg0, s16 *, 0x68) == 1) {
-            func_803021B8(M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4, temp_s0_2, 0x26, temp_v0, 0x38);
+            startSoundEmitter(M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4, temp_s0_2, 0x26, temp_v0, 0x38);
             func_80302558(M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4, temp_s0_2, &sp9C);
         }
     }
     if (M2C_FIELD(arg0, s16 *, 0xD10) < 0) {
-        func_80289BDC(arg0, M2C_FIELD(arg0, f32 *, 0x188C));
+        randomizeVehicleJitter(arg0, M2C_FIELD(arg0, f32 *, 0x188C));
         temp_s1 = M2C_FIELD(arg0, void **, 0xD58);
         M2C_FIELD(temp_s1, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_s1, s16 *, 0x18) + arg0 + 0xCA8, 0);
         var_s0_2 = arg0;

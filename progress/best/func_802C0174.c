@@ -20,19 +20,19 @@ void copy_matrix(void *, void *); /* matched callee */
 void func_80287DF8(void *, f32); /* matched callee */
 s32 func_802AA268(u8 *, s32, s32, f32); /* matched callee */
 void * func_802AAD18(s32, s32); /* matched callee */
-void func_802BCEA0(void *); /* matched callee */
+void setSubObjectLink(void *); /* matched callee */
 s32 func_80318350(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8022A0D0(f32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK mtxTranslateBy(f32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 f32 func_8023499C();                                /* extern */
-void *func_802AED6C(s32, M2C_UNK);                  /* extern */
-void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
-M2C_UNK func_803021B8(s32, void *, M2C_UNK, s32, s32); /* extern */
+void *getAuxSlot(s32, M2C_UNK);                  /* extern */
+void *getObjectSlot(s32, M2C_UNK);                  /* extern */
+M2C_UNK startSoundEmitter(s32, void *, M2C_UNK, s32, s32); /* extern */
 s32 func_80305E10(M2C_UNK, M2C_UNK, f32);       /* extern */
 f32 scaleByLevelGap(M2C_UNK, f32, void *, s32, M2C_UNK, f32); /* extern */
 extern u8 D_803268D0;
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 
 s32 func_802C0174(u8 *arg0_in, f32 arg1, M2C_UNK arg2, s32 arg3) {
     int record_index;
@@ -145,7 +145,7 @@ case 0: break;
                 sp1BC = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_2, s16 *, 0x60) + arg0, &sp1CC);
-                func_8022A0D0(&sp1CC, 0xC2C80000, 0xC1A00000, 0xC1A00000);
+                mtxTranslateBy(&sp1CC, 0xC2C80000, 0xC1A00000, 0xC1A00000);
                 sp1C8 = sp1FC;
                 sp1C4 = sp200;
                 sp1C0 = sp204;
@@ -160,7 +160,7 @@ case 0: break;
                 sp1BC = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_4, s16 *, 0x60) + arg0, &sp1CC);
-                func_8022A0D0(&sp1CC, 0xC3480000, 0x41A00000, 0);
+                mtxTranslateBy(&sp1CC, 0xC3480000, 0x41A00000, 0);
                 sp1C8 = sp1FC;
                 sp1C4 = sp200;
                 sp1C0 = sp204;
@@ -175,7 +175,7 @@ case 0: break;
                 sp1BC = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_6 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_6, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_6, s16 *, 0x60) + arg0, &sp1CC);
-                func_8022A0D0(&sp1CC, 0xC3960000, 0xC1200000, 0x41200000);
+                mtxTranslateBy(&sp1CC, 0xC3960000, 0xC1200000, 0x41200000);
                 sp1C8 = sp1FC;
                 sp1C4 = sp200;
                 sp1C0 = sp204;
@@ -204,7 +204,7 @@ case 0: break;
                 sp168 = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_8 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_8, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_8, s16 *, 0x60) + arg0, &sp178);
-                func_8022A0D0(&sp178, 0x42C80000, 0xC1A00000, 0xC1A00000);
+                mtxTranslateBy(&sp178, 0x42C80000, 0xC1A00000, 0xC1A00000);
                 sp174 = sp1A8;
                 sp170 = sp1AC;
                 sp16C = sp1B0;
@@ -219,7 +219,7 @@ case 0: break;
                 sp168 = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_10 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_10, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_10, s16 *, 0x60) + arg0, &sp178);
-                func_8022A0D0(&sp178, 0x43160000, 0x41A00000, 0);
+                mtxTranslateBy(&sp178, 0x43160000, 0x41A00000, 0);
                 sp174 = sp1A8;
                 sp170 = sp1AC;
                 sp16C = sp1B0;
@@ -234,7 +234,7 @@ case 0: break;
                 sp168 = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_12 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_12, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_12, s16 *, 0x60) + arg0, &sp178);
-                func_8022A0D0(&sp178, 0x43480000, 0xC1200000, 0x41200000);
+                mtxTranslateBy(&sp178, 0x43480000, 0xC1200000, 0x41200000);
                 sp174 = sp1A8;
                 sp170 = sp1AC;
                 sp16C = sp1B0;
@@ -261,7 +261,7 @@ case 0: break;
                 sp114 = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_20 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_20, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_20, s16 *, 0x60) + arg0, &sp124);
-                func_8022A0D0(&sp124, 0xC2C80000, 0, 0);
+                mtxTranslateBy(&sp124, 0xC2C80000, 0, 0);
                 sp120 = sp154;
                 sp11C = sp158;
                 sp118 = sp15C;
@@ -276,7 +276,7 @@ case 0: break;
                 sp114 = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_22 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_22, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_22, s16 *, 0x60) + arg0, &sp124);
-                func_8022A0D0(&sp124, 0xC3480000, 0, 0xC2C80000);
+                mtxTranslateBy(&sp124, 0xC3480000, 0, 0xC2C80000);
                 sp120 = sp154;
                 sp11C = sp158;
                 sp118 = sp15C;
@@ -291,7 +291,7 @@ case 0: break;
                 sp114 = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_24 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_24, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_24, s16 *, 0x60) + arg0, &sp124);
-                func_8022A0D0(&sp124, 0xC3480000, 0, 0x42C80000);
+                mtxTranslateBy(&sp124, 0xC3480000, 0, 0x42C80000);
                 sp120 = sp154;
                 sp11C = sp158;
                 sp118 = sp15C;
@@ -315,7 +315,7 @@ case 0: break;
                 spC0 = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_14 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_14, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_14, s16 *, 0x60) + arg0, &spD0);
-                func_8022A0D0(&spD0, 0x42C80000, 0, 0);
+                mtxTranslateBy(&spD0, 0x42C80000, 0, 0);
                 spCC_1 = sp100[0];
                 record_index = 1;
                 unused_choice = arg0_in ? 1 : 2;
@@ -332,7 +332,7 @@ case 0: break;
                 spC0 = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_16 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_16, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_16, s16 *, 0x60) + arg0, &spD0);
-                func_8022A0D0(&spD0, 0x43480000, 0, 0xC2C80000);
+                mtxTranslateBy(&spD0, 0x43480000, 0, 0xC2C80000);
                 spCC_2 = sp100[0];
                 spC8 = sp100[record_index];
                 spC4 = sp100[2];
@@ -347,7 +347,7 @@ case 0: break;
                 spC0 = (func_8023499C() * 50.0f) + 100.0f;
                 temp_v0_18 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_18, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_18, s16 *, 0x60) + arg0, &spD0);
-                func_8022A0D0(&spD0, 0x43480000, 0, 0x42C80000);
+                mtxTranslateBy(&spD0, 0x43480000, 0, 0x42C80000);
                 spCC_3 = sp100[0];
                 spC8 = sp100[record_index];
                 spC4 = sp100[2];
@@ -372,12 +372,12 @@ block_43:
     if (chain_once_0) goto chain_0;
     M2C_FIELD(arg0, f32 *, 0x4C) = (f32) (M2C_FIELD(arg0, f32 *, 0x4C) - sp21C);
     if (M2C_FIELD(arg0, f32 *, 0x4C) <= 0.0f) {
-        spBC = D_8032AA74;
+        spBC = gSlotBase;
         temp_v0_26 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v0_26, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_26, s16 *, 0x60) + arg0, &sp7C);
-        temp_v0_27 = func_802AED6C(spBC, 1);
+        temp_v0_27 = getAuxSlot(spBC, 1);
         M2C_FIELD(temp_v0_27, s32 *, 0x78) = 0;
-        func_802BCEA0(temp_v0_27);
+        setSubObjectLink(temp_v0_27);
         M2C_FIELD(arg0, M2C_UNK **, 0xF18) = func_802AAD18(spBC, (s32) &sp7C);
         func_80287DF8(func_802AA268((u8 *) spBC, (s32) &sp7C, 2, 3.0f), 600.0f);
         temp_v0_28 = M2C_FIELD(arg0, M2C_UNK **, 0xED8);
@@ -389,10 +389,10 @@ block_43:
         sp218 = M2C_FIELD(arg0, s32 *, 0);
         M2C_FIELD(arg0, s32 *, 0) = 0;
         if (D_803268D0 == 0) {
-            temp_v0_29 = func_80318350(func_802AEDD4(spBC, 1));
+            temp_v0_29 = func_80318350(getObjectSlot(spBC, 1));
             temp_v1 = M2C_FIELD(temp_v0_29, M2C_UNK **, 0xD8);
             M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0_29, &sp30);
-            func_803021B8(spBC + 0x8F4, arg0 + 0x2E0, 0x31, func_80305E10(0x1F4, 0xFA, 0.0f), 0x38);
+            startSoundEmitter(spBC + 0x8F4, arg0 + 0x2E0, 0x31, func_80305E10(0x1F4, 0xFA, 0.0f), 0x38);
             D_803268D0 = 1;
         }
     }

@@ -1,5 +1,5 @@
 void math_mtx4Identity(f32 *);
-void func_8021B4B0(s32, s32, f32 *);
+void getEntityPartMatrix(s32, s32, f32 *);
 void func_8021B6D4(s32, s32, f32 *);
 void math_mtx4Mult(f32 *, f32 *, f32 *);
 void mtxRotateAxis(f32 *, f32, s32);
@@ -55,6 +55,6 @@ void func_80290790(u8 *arg0, s32 arg1) {
         sp88[12] = sp3C[2];
         sp88[13] = sp3C[1];
         sp88[14] = sp3C[0];
-        func_8021B4B0(*(s32 *)(arg0 + 0xC8), 0, sp88);
+        getEntityPartMatrix(*(s32 *)(arg0 + 0xC8), 0, sp88);
     }
 }

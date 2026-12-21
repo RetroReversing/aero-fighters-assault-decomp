@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_80233CE8();
-s32 func_80233D58();
+s32 uvSprtGetId();
+s32 clearSpriteSlot();
 void func_802344F4();
 s32 func_803036F8();
 extern s32 D_80326FE4;
@@ -49,10 +49,10 @@ void func_802CA0CC(void *arg0_in) {
     (((__repair_record_arg0*)arg0)->field_32) = 5;
     (((__repair_record_arg0*)arg0)->field_34) = 1;
     if (temp != -1) {
-        func_80233D58(temp);
+        clearSpriteSlot(temp);
         (((__repair_record_arg0*)arg0)->field_14) = -1;
     }
-    temp_v0 = func_80233CE8();
+    temp_v0 = uvSprtGetId();
     (((__repair_record_arg0*)arg0)->field_14) = temp_v0;
     func_802344F4(temp_v0, 9, 9, 2, 0x10, 0xE0, 0);
     *(__repair_blk7 *)sp38 = *(__repair_blk7 *)&D_803270F0;

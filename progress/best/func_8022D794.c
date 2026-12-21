@@ -3,13 +3,13 @@ s32 geomVtxRecAppend(s32, s32, s16, u16, s32, s32, s32, s32, s32);
 s32 func_8021F48C(s32, s32, s16);
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
-s32 func_802230E4();
-s32 func_80223108(s32 *);
-s32 func_802233EC(s32, void *);
-s32 func_80223468(u16, void *);
+s32 gfxPopMatrix();
+s32 gfxMatrixHandleCreate(s32 *);
+s32 uvGfxStateSetFlags(s32, void *);
+s32 gfxSetRenderMode(u16, void *);
 s32 copy_matrix(s32 *, void *);
-s32 func_8022A210(s32 *, s32, s32, s32);
-f32 func_8022AA60(f32, void *);
+s32 scaleMatrix(s32 *, s32, s32, s32);
+f32 mathSinf(f32, void *);
 f32 func_8022AC20(f32);
 extern void *gChanState;
 extern f32 kDegToRad;
@@ -84,7 +84,7 @@ void func_8022D794(u8 *arg0) {
             }
             if (var_a0 != 0xFFF && var_a1 != NULL) {
                 sp5C = var_a1;
-                func_80223468(var_a0, var_a1);
+                gfxSetRenderMode(var_a0, var_a1);
                 temp_fv0 = *(f32 *)(arg0 + 0x10);
                 if (temp_fv0 == 0.0f) {
                     spCA = 0;
@@ -100,7 +100,7 @@ void func_8022D794(u8 *arg0) {
                 } else {
                     temp_fv0 = temp_fv0 * kDegToRad;
                     spA0 = temp_fv0;
-                    spA8 = func_8022AA60(temp_fv0, var_a1);
+                    spA8 = mathSinf(temp_fv0, var_a1);
                     temp_fa0 = func_8022AC20(temp_fv0);
                     temp_t8 = *(u16 *)((u8 *)var_a1 + 0xA);
                     var_ft2 = (f32)temp_t8;
@@ -150,11 +150,11 @@ void func_8022D794(u8 *arg0) {
                 }
             }
             if ((s32)arg0[0x27] < 0xFF) {
-                func_802233EC(0x04800000, var_a1);
+                uvGfxStateSetFlags(0x04800000, var_a1);
             }
             copy_matrix(&sp60, arg0 + 0x30);
-            func_8022A210(&sp60, *(s32 *)(arg0 + 0x14), *(s32 *)(arg0 + 0x18), *(s32 *)(arg0 + 0x1C));
-            func_80223108(&sp60);
+            scaleMatrix(&sp60, *(s32 *)(arg0 + 0x14), *(s32 *)(arg0 + 0x18), *(s32 *)(arg0 + 0x1C));
+            gfxMatrixHandleCreate(&sp60);
             uvVtxSavePos();
             var_a2 = 0;
             if (arg0[4] != 0) {
@@ -176,7 +176,7 @@ void func_8022D794(u8 *arg0) {
                 gPendingListCount = gPendingListCount + 1;
             }
             uvVtxEndPoly();
-            func_802230E4();
+            gfxPopMatrix();
             if (*(s32 (**)())(arg0 + 0x74) != NULL) {
                 (*(s32 (**)())(arg0 + 0x74))();
             }

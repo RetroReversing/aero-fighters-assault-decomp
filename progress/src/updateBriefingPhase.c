@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80205E0C(s32, s32); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
+void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void func_8022BD80(void); /* matched callee */
 void func_8022C314(void); /* matched callee */
 s16 func_8028FAFC(void *); /* matched callee */
@@ -34,7 +34,7 @@ void func_80224CA8(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8028ED3C(void *);                      /* extern */
 M2C_UNK func_8028EDBC(void *);                      /* extern */
-M2C_UNK func_802A9B84(void *);                      /* extern */
+M2C_UNK initGameplayState(void *);                      /* extern */
 s32 func_802FA208(s32 *);                           /* extern */
 extern M2C_UNK D_80325B10;
 extern M2C_UNK D_80325B50;
@@ -52,7 +52,7 @@ extern M2C_UNK D_80325CD8;
 extern M2C_UNK D_80325D18;
 extern M2C_UNK D_80325D38;
 extern M2C_UNK D_80325D50;
-extern void *D_8032AA74;
+extern void *gSlotBase;
 extern u8 sGameMode;
 
 /* Briefing state machine: runs the step for the current phase, swaps the scene object through its vtable, and when a phase finishes steps the game mode sGameMode down by 0xF. */ void updateBriefingPhase(u8 *briefing) {
@@ -80,7 +80,7 @@ extern u8 sGameMode;
         func_8029166C(briefing + 0x20, 0U);
         M2C_FIELD(briefing, s32 *, 0x7168) = 9;
         func_80205E0C(0, 9);
-        func_8022A0D0(briefing + 0x4DD4, 100.0f, 100.0f, 100.0f);
+        mtxTranslateBy(briefing + 0x4DD4, 100.0f, 100.0f, 100.0f);
         return;
     case 1:
         if (((s32) sGameMode >= 0x10) && ((s32) sGameMode < 0x1B)) {
@@ -98,7 +98,7 @@ extern u8 sGameMode;
             }
             func_8022C314();
             M2C_FIELD(briefing, M2C_UNK **, 0x65FC) = NULL;
-            if (M2C_FIELD(D_8032AA74, u8 *, 0x8F0) != 0) {
+            if (M2C_FIELD(gSlotBase, u8 *, 0x8F0) != 0) {
                 debugPrintf(&D_80325B10, &D_80325B50);
             }
             debugPrintf(&D_80325B70, &D_80325B88);
@@ -106,7 +106,7 @@ extern u8 sGameMode;
             func_80224CA8(0x14);
             func_802FA1D4((s32 *)(briefing + 0x10));
             oldMode = sGameMode; sGameMode = oldMode - 0xF;
-            func_802A9B84(briefing);
+            initGameplayState(briefing);
             return;
         }
         if (func_802FA208((s32 *)(briefing + 0x10)) != 0) {
@@ -123,7 +123,7 @@ extern u8 sGameMode;
             }
             func_8022C314();
             M2C_FIELD(briefing, M2C_UNK **, 0x65FC) = NULL;
-            if (M2C_FIELD(D_8032AA74, u8 *, 0x8F0) != 0) {
+            if (M2C_FIELD(gSlotBase, u8 *, 0x8F0) != 0) {
                 debugPrintf(&D_80325BA8, &D_80325BE8);
             }
             debugPrintf(&D_80325C08, &D_80325C20);
@@ -132,7 +132,7 @@ extern u8 sGameMode;
             M2C_FIELD(briefing, s32 *, 0x32A4) = 0x1F;
             func_8029025C(briefing + 0x78, 3U);
             sGameMode = 0x1F;
-            func_802A9B84(briefing);
+            initGameplayState(briefing);
             return;
         }
         obj = M2C_FIELD(briefing, M2C_UNK **, 0x65FC);
@@ -143,7 +143,7 @@ extern u8 sGameMode;
         }
         func_8022C314();
         M2C_FIELD(briefing, M2C_UNK **, 0x65FC) = NULL;
-        if (M2C_FIELD(D_8032AA74, u8 *, 0x8F0) != 0) {
+        if (M2C_FIELD(gSlotBase, u8 *, 0x8F0) != 0) {
             debugPrintf(&D_80325C40, &D_80325C80);
         }
         debugPrintf(&D_80325CA0, &D_80325CB8);
@@ -151,7 +151,7 @@ extern u8 sGameMode;
         func_80224CA8(0x14);
         func_802FA1D4((s32 *)(briefing + 0x10));
         oldMode = sGameMode; sGameMode = oldMode - 0xF;
-        func_802A9B84(briefing);
+        initGameplayState(briefing);
         return;
     case 3:
         func_8028ED3C(briefing + 0x78);
@@ -159,7 +159,7 @@ extern u8 sGameMode;
         obj = M2C_FIELD(briefing, M2C_UNK **, 0x65FC);
         M2C_FIELD((M2C_FIELD(obj, M2C_UNK **, 0x6C)), M2C_UNK (**)(void *), 0x54)(M2C_FIELD((M2C_FIELD(obj, M2C_UNK **, 0x6C)), s16 *, 0x50) + obj);
         M2C_FIELD(briefing, M2C_UNK **, 0x65FC) = NULL;
-        if (M2C_FIELD(D_8032AA74, u8 *, 0x8F0) != 0) {
+        if (M2C_FIELD(gSlotBase, u8 *, 0x8F0) != 0) {
             debugPrintf(&D_80325CD8, &D_80325D18);
         }
         debugPrintf(&D_80325D38, &D_80325D50);
@@ -167,7 +167,7 @@ extern u8 sGameMode;
         func_80224CA8(0x14);
         oldMode = sGameMode; sGameMode = oldMode - 0xF;
         func_8029025C(briefing + 0x78, 3U);
-        func_802A9B84(briefing);
+        initGameplayState(briefing);
         return;
     case 5:
         if (func_802FA208((s32 *)(briefing + 0x10)) != 0) {

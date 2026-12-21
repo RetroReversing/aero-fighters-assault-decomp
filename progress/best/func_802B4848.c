@@ -1,5 +1,5 @@
 void copy_matrix(void *, void *);
-void func_8021E66C(s32);
+void setTextFontIndex(s32);
 void uvGfxStatePush(void);
 void func_8023413C(s32);
 void update_rgba(u8, u8, u8, u8);
@@ -7,9 +7,9 @@ s32 drawTextAt(s32, s32, void *);
 s32 func_8021F6F8(s32, s32, s32, s32, f32, f32, f32, f32);
 s32 func_80221F44(s32, f32, f32, s32);
 s32 uvGfxStatePop();
-s32 func_802233EC(s32);
+s32 uvGfxStateSetFlags(s32);
 s32 uvGfxStateClearFlags(s32);
-s32 func_80223468(s32);
+s32 gfxSetRenderMode(s32);
 s32 func_8023072C(void *, void *, s32);
 s32 func_802344F4(s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_80326804;
@@ -89,10 +89,10 @@ void func_802B4848(void *arg0_in, f32 arg1) {
         temp_fv0 = ((arg1 * k_8p0) / 99.0f) + 1.5f;
         spB8[1] = 44.0f + temp_fv0;
         spB8[0] = 4.0f + temp_fv0;
-        func_80223468(0x7B);
+        gfxSetRenderMode(0x7B);
         func_80221F44(0, 1.0f, 0.0f, 0x3F116873);
         func_8021F6F8((s32) var_fs0, (s32) (var_fs0 + 8.0f), (s32) sp60[1], (s32) sp60[0], k_8p0 * 0.125f, 0.0f, spB8[0] * 0.125f, spB8[1] * 0.125f);
-        func_802233EC(0x400000);
+        uvGfxStateSetFlags(0x400000);
         sp70[0] = sp78[1][1];
         sp70[1] = sp78[0][0];
         if ((sGameMode != 0xC) && (*(s32 *)((s8 *)arg0 + 0x78) & 0x40))
@@ -130,11 +130,11 @@ void func_802B4848(void *arg0_in, f32 arg1) {
         }
         if (var_v0_3 != 0)
         {
-            func_8021E66C(5);
+            setTextFontIndex(5);
         }
         else
         {
-            func_8021E66C(4);
+            setTextFontIndex(4);
         }
         uvGfxStatePop();
         update_rgba(0xFF, 0xFF, 0xFF, 0x64);

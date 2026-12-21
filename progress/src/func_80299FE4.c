@@ -1,8 +1,8 @@
 void func_802AFEC8(u8 *, s32, s32);
 unsigned short func_803096C0(f32);
-void func_8030CAA4(s32);
+void setModeFlagBit(s32);
 u8 func_80317D90(void *);
-s32 func_802AEDD4(u8 *, s32);
+s32 getObjectSlot(u8 *, s32);
 s32 func_802AFF60(u8 *, s32);
 s32 func_802DAA3C(s32);
 s32 func_802F6BA4(u8 *, s32);
@@ -30,7 +30,7 @@ s32 func_80299FE4(u8 *arg0, f32 arg1, s32 arg2)
   while (var_s0 != 0x10);
   if (var_s3 != 0)
   {
-    func_802AFEC8(*((u8 **) (arg0 + 0x14)), func_802AEDD4(*((u8 **) (arg0 + 0x14)), 1), 5);
+    func_802AFEC8(*((u8 **) (arg0 + 0x14)), getObjectSlot(*((u8 **) (arg0 + 0x14)), 1), 5);
     func_803096C0(arg1);
     v1 = (*((u8 **) (arg0 + 0x14))) + 0x6D0;
     {
@@ -41,7 +41,7 @@ s32 func_80299FE4(u8 *arg0, f32 arg1, s32 arg2)
     func_802F6BA4((*((u8 **) (arg0 + 0x14))) + 0x6D0, (*((s32 *) ((*((u8 **) (arg0 + 0x14))) + 0x89C))) + ((*((s32 *) ((*((u8 **) (arg0 + 0x14))) + 0x8A0))) + (*((s32 *) ((*((u8 **) (arg0 + 0x14))) + 0x8A4)))));
     {
       u8 t = sGameMode;
-      func_8030CAA4((s32) t);
+      setModeFlagBit((s32) t);
     }
     func_802AFF60(*((u8 **) (arg0 + 0x14)), 1);
   }

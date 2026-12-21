@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80203C18(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK dispatchAudioEvent(M2C_UNK, M2C_UNK);            /* extern */
 f64 func_80207130(M2C_UNK);                         /* extern */
 M2C_UNK func_80207210(M2C_UNK);                     /* extern */
 s32 func_8022CA28(M2C_UNK *);                       /* extern */
 M2C_UNK func_8022D560(); /* extern */
 M2C_UNK func_80230F68(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-s32 func_80231C58(s32, M2C_UNK *, M2C_UNK *);       /* extern */
+s32 uvSysPropsCheckCapacity(s32, M2C_UNK *, M2C_UNK *);       /* extern */
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);           /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
 M2C_UNK osWritebackDCache(s32, M2C_UNK);            /* extern */
@@ -84,7 +84,7 @@ void *temp_v0_3;
     M2C_FIELD(__repair_phase_temp_v0, s32 *, 0) = 0xB8000000;
     p80273B90 = gDisplayListPtr;
     gFrameDlCmdCount[0] = (s32) (p80273B90 - *((M2C_UNK *)((s8 *)&gDisplayListBufs + (gActiveBufferIdx * 4)))) >> 3;
-    if (func_80231C58(gFrameDlCmdCount[0], "DL_NELEMENTS", &gDlQueryValues) != 0) {
+    if (uvSysPropsCheckCapacity(gFrameDlCmdCount[0], "DL_NELEMENTS", &gDlQueryValues) != 0) {
         *(s32 *)0 = (s32)(0);
     }
     temp2 = gActiveBufferIdx * 4;
@@ -112,7 +112,7 @@ void *temp_v0_3;
     M2C_FIELD(temp_v0_3, s32 *, 0x2C) = (s32) gDrawWorkBufEnd;
     func_8022D560(0, 0x2B, &func_8024AE70);
     osSendMesg(func_8022CA28(&gSysCtx), gCurFrameTask, 1);
-    func_80203C18(1, 0);
+    dispatchAudioEvent(1, 0);
     if (gFrameDlCmdCount[1] == 0) {
         osViBlack(0);
     } else if (gFrameSubmittedFlag != 0) {

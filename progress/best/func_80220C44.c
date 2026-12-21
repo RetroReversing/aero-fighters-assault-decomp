@@ -26,7 +26,7 @@ extern s32 gMaterialTable;
 M2C_UNK func_802209A4(void *);
 M2C_UNK func_802234A4(s32, M2C_UNK);
 M2C_UNK buildActiveLightGfx(void *);
-M2C_UNK func_80228500(void *);
+M2C_UNK addSceneLight(void *);
 M2C_UNK func_80228698();
 M2C_UNK debugPrintf();
 M2C_UNK func_80233748(s32);
@@ -79,7 +79,7 @@ void func_80220C44(void *arg0) {
             if ((M2C_FIELD(&gMaterialStateCache, s32 *, 0x2C) != M2C_FIELD(temp_a0, s32 *, 0x2C)) || (M2C_FIELD(&gMaterialStateCache, s32 *, 0x24) != M2C_FIELD(temp_a0, s32 *, 0x24))) {
                 sp68 = temp_a0;
                 sp50 = var_t1_2;
-                func_80228500(temp_a0);
+                addSceneLight(temp_a0);
                 M2C_FIELD(&gMaterialStateCache, s32 *, 0x2C) = (s32) M2C_FIELD(temp_a0, s32 *, 0x2C);
                 M2C_FIELD(&gMaterialStateCache, s32 *, 0x24) = (s32) M2C_FIELD(temp_a0, s32 *, 0x24);
             }

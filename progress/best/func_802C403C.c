@@ -2,10 +2,10 @@ s32 math_mtx4Identity(f32 *);
 s32 func_8029F9FC(s32,  f32,  f32,  f32,  f32);
 s32 func_8029FAB4(s32, f32);
 s32 func_802AB448(s32, f32 *, s32, f32, f32, f32, f32, s32, s32);
-s32 func_802AD4E8(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
+s32 findAimTargets(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
 s32 func_802C47B8(void *);
-s32 func_802C47CC(void *, s32, f32 *, f32 *, f32);
-s32 func_802C5150(void *, f32 *);
+s32 computeAimAngles(void *, s32, f32 *, f32 *, f32);
+s32 getActorWorldMatrix(void *, f32 *);
 s32 mtxRotateAxis(f32 *, f32, s32);
 extern f32 D_80341B14;
 
@@ -18,8 +18,8 @@ void func_802C403C(void *arg0, f32 arg1) {
     s32 spA0;
     s32 temp_v0;
 
-    if (func_802AD4E8(*(s32 *)arg0, arg0, &spA0, &sp98, &sp90, 2, *(f32 *)((s8 *)arg0 + 0x154), *(f32 *)((s8 *)arg0 + 0x15C), *(f32 *)((s8 *)arg0 + 0x160), *(f32 *)((s8 *)arg0 + 0x164)) > 0) {
-        func_802C5150(arg0, sp4C);
+    if (findAimTargets(*(s32 *)arg0, arg0, &spA0, &sp98, &sp90, 2, *(f32 *)((s8 *)arg0 + 0x154), *(f32 *)((s8 *)arg0 + 0x15C), *(f32 *)((s8 *)arg0 + 0x160), *(f32 *)((s8 *)arg0 + 0x164)) > 0) {
+        getActorWorldMatrix(arg0, sp4C);
         sp3C[2] = sp4C[12];
         sp3C[1] = sp4C[13];
         sp3C[0] = sp4C[14];
@@ -27,7 +27,7 @@ void func_802C403C(void *arg0, f32 arg1) {
         sp4C[12] = sp3C[2];
         sp4C[13] = sp3C[1];
         sp4C[14] = sp3C[0];
-        func_802C47CC(arg0, spA0, &sp98, &sp90, 600.0f);
+        computeAimAngles(arg0, spA0, &sp98, &sp90, 600.0f);
         func_802C47B8(arg0);
         mtxRotateAxis(sp4C, sp98 + *(f32 *)((s8 *)arg0 + 0x104), 0x7A);
         mtxRotateAxis(sp4C, sp90 + *(f32 *)((s8 *)arg0 + 0x108), 0x78);

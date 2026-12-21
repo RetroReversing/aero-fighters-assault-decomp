@@ -24,7 +24,7 @@ f32 func_8023499C();                                /* extern */
 s8 func_802AFD20(s32);                              /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 M2C_UNK func_80320264(f32 *, f32 *, f32 *);         /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern u8 D_8032BCD8;
 extern M2C_UNK D_8032BD0C;
 extern f32 D_803476A4[3];
@@ -57,7 +57,7 @@ void func_8031A79C(s32 arg0) {
 
     arg0_late = arg0;
     staged_global0 = D_8032BCD8;
-    spD4 = D_8032AA74;
+    spD4 = gSlotBase;
     if (staged_global0 == 0) {
         D_8032BCD8 = 1;
         do { do { temp_fs5 = D_803476A4[0]; } while (0); } while (0);

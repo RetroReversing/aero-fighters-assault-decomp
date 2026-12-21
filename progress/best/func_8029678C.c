@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021E66C();
+s32 setTextFontIndex();
 s32 update_rgba();
 s32 func_8021E83C();
 s32 drawTextAt();
@@ -42,7 +42,7 @@ u32 __repair_phase_temp_a0;
     
     u32 var_s0;
 
-    func_8021E66C(1);
+    setTextFontIndex(1);
     func_8022FF90(D_803240E0);
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x5B44);
     var_s2 = textCenteredX(D_803240E0, 0, 0x140);

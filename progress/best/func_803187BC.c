@@ -20,7 +20,7 @@ M2C_UNK func_8028AD9C(s32, M2C_UNK);                /* extern */
 s32 func_802AAA80(s32, M2C_UNK *);                  /* extern */
 s32 func_802AAAE8(s32, M2C_UNK *);                  /* extern */
 M2C_UNK func_802AB584(s32, void *, M2C_UNK);        /* extern */
-s32 func_802AEDD4(s32, M2C_UNK);                    /* extern */
+s32 getObjectSlot(s32, M2C_UNK);                    /* extern */
 M2C_UNK func_802D2518(void *, s32 *, f32 *, f32 *); /* extern */
 f32 func_802D2564(void *);                          /* extern */
 s32 func_802D258C(void *);                          /* extern */
@@ -89,7 +89,7 @@ u8 func_803187BC(u8 *arg0_in, s32 arg1, f32 arg2) {
                     func_8028AD9C(temp_v0_3, 0x41700000);
                 }
             }
-            if (((s32)arg0 == (s32)func_802AEDD4(D_8032B734, 0)) || ((s32)arg0 == (s32)func_802AEDD4(D_8032B734, 1))) {
+            if (((s32)arg0 == (s32)getObjectSlot(D_8032B734, 0)) || ((s32)arg0 == (s32)getObjectSlot(D_8032B734, 1))) {
                 func_802AB584(D_8032B734, arg0, 0x3F000000);
             }
             M2C_FIELD(arg0, u8 *, 0x19C) = 1U;

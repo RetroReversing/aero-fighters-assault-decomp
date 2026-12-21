@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8031823C(void *); /* matched callee */
-M2C_UNK func_8021B4B0(s32, M2C_UNK, void *); /* extern */
+f32 getTargetAngle(void *); /* matched callee */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *); /* extern */
 M2C_UNK func_8021B6D4(s32, M2C_UNK, void *); /* extern */
 f32 func_802AEE88(f32, f32, s32, f32, f32, void *); /* extern */
-f32 func_803003A4(f32);                             /* extern */
+f32 fastSin(f32);                             /* extern */
 extern s32 D_803278B4;
 extern f32 D_80343454;
 extern f32 D_80343458;
@@ -123,11 +123,11 @@ f32 __repair_cmp_l; f32 __repair_cmp_r;
             __repair_cmp_l = (((Rec_func_802D697C_arg0 *) arg0)->mF4);
 __repair_cmp_r = (((Rec_func_802D697C_arg0 *) arg0)->mF0);
 if (__repair_cmp_l < __repair_cmp_r) {
-                unset_f0 = func_8031823C((((Rec_func_802D697C_arg0 *) arg0)->mDC));
+                unset_f0 = getTargetAngle((((Rec_func_802D697C_arg0 *) arg0)->mDC));
                 temp_fv1 = unset_f0 * D_80343454;
                 sp28 = (unset_f0 * D_80343454);
-                (((Rec_func_802D697C_arg0 *) arg0)->mFC) = (f32) (sp88[0] - (func_803003A4(D_80343458 * (temp_fv1 + *(f32 *)((((Rec_func_802D697C_arg0 *) arg0)->mE8) + ((((Rec_func_802D697C_arg0 *) arg0)->mE4) * 4)))) * (((Rec_func_802D697C_arg0 *) arg0)->mEC)));
-                (((Rec_func_802D697C_arg0 *) arg0)->m100) = (f32) ((func_803003A4((D_8034345C * (sp28 + *(s32 *)((((Rec_func_802D697C_arg0 *) arg0)->mE8) + ((((Rec_func_802D697C_arg0 *) arg0)->mE4) * 4)))) + D_80343460) * (((Rec_func_802D697C_arg0 *) arg0)->mEC)) + sp88[1]);
+                (((Rec_func_802D697C_arg0 *) arg0)->mFC) = (f32) (sp88[0] - (fastSin(D_80343458 * (temp_fv1 + *(f32 *)((((Rec_func_802D697C_arg0 *) arg0)->mE8) + ((((Rec_func_802D697C_arg0 *) arg0)->mE4) * 4)))) * (((Rec_func_802D697C_arg0 *) arg0)->mEC)));
+                (((Rec_func_802D697C_arg0 *) arg0)->m100) = (f32) ((fastSin((D_8034345C * (sp28 + *(s32 *)((((Rec_func_802D697C_arg0 *) arg0)->mE8) + ((((Rec_func_802D697C_arg0 *) arg0)->mE4) * 4)))) + D_80343460) * (((Rec_func_802D697C_arg0 *) arg0)->mEC)) + sp88[1]);
                 (((Rec_func_802D697C_arg0 *) arg0)->mE4) = (u8) ((((Rec_func_802D697C_arg0 *) arg0)->mE4) + 1);
                 (((Rec_func_802D697C_arg0 *) arg0)->mF0) = 0.0f;
 block_7:
@@ -210,6 +210,6 @@ do {
         temp_fv0_2 = func_802AEE88(var_fa0, var_fa1, D_803278B4, var_fa0, var_fa1, arg0);
         (((Rec_func_802D697C_arg0 *) arg0)->m4) = temp_fv0_2;
         (((Rec_func_802D697C_arg0 *) arg0)->m8) = (f32) ((((Rec_func_802D697C_arg0 *) arg0)->m64) - temp_fv0_2);
-        func_8021B4B0((((Rec_func_802D697C_arg0 *) arg0)->m0), 0, sp20);
+        getEntityPartMatrix((((Rec_func_802D697C_arg0 *) arg0)->m0), 0, sp20);
     }
 }

@@ -1,0 +1,50 @@
+typedef struct { s32 w[7]; } Blk7;
+extern Blk7 D_8032A674;
+extern u8 D_80348B9F;
+
+s32 func_80205AA0();
+s32 func_80205E0C();
+s32 func_80205EBC();
+s32 func_80224CA8();
+s32 func_802AFFF8();
+s32 func_803036F8(void *, s32, f32);
+s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
+s32 func_80309B08();
+s32 func_8030A92C();
+
+/* Stage sub-state setup, the same shape as initStageState: stores the vehicle and initial value, loads the stage's resources, and picks a table value by an index byte. */ s32 initStageSubState(u8 *stage, void *vehicle, f32 initialValue) {
+    f32 tableValue;
+    u8 *vehicleData;
+    Blk7 table;
+    *((void **)(stage + 0x14)) = vehicle;
+    *((s32 *)(stage + 0x24)) = 0x10;
+    *((s8 *)(stage + 0x1404)) = 0;
+    *((f32 *)(stage + 0x18)) = initialValue;
+    *((f32 *)(stage + 0x1C)) = 0.0f;
+    func_80224CA8(0x51);
+    func_80224CA8(0x36);
+    func_8030A92C();
+    func_80224CA8(0x15);
+    func_80224CA8(0x13);
+    func_80224CA8(0x11);
+    func_80224CA8(0x3F);
+    func_80224CA8(0x23);
+    func_80224CA8(0x27);
+    func_80205AA0(0, 3);
+    func_80205EBC(0, *((s32 *)(stage + 0x24)));
+    vehicleData = *((u8 **)(stage + 0x14));
+    *((s32 *)(vehicleData + 0x7168)) = 0xD;
+    func_80205E0C(0, 0xD);
+    func_802AFFF8(*((void **)(stage + 0x14)), 0x43AA0000);
+    vehicleData = *((u8 **)(stage + 0x14));
+    *((s8 *)(vehicleData + 0x716C)) = 1;
+    vehicleData = *((u8 **)(stage + 0x14));
+    *((s8 *)(vehicleData + 0x716D)) = 0x32;
+    func_8030888C(stage, 0, 0, 0, 0xFF, 0, -7.0f, 0);
+    *((f32 *)(((0, *((u8 **)(stage + 0x14)))) + 0x7160)) = 3.0f;
+    table = D_8032A674;
+    tableValue = *((f32 *)(((u8 *)(&table)) + (D_80348B9F * 4)));
+    func_803036F8(*((u8 **)(stage + 0x14)) + 0x6B8, 0x11, tableValue);
+    func_80309B08(0, 0, 0);
+    return 1;
+}

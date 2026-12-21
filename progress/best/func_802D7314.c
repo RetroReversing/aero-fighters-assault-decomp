@@ -24,19 +24,19 @@ extern int D_80327964;
 
 s16 geomVtxRecAppend();
 void uvVtxSavePos();
-void func_802230E4();
+void gfxPopMatrix();
 void uvGfxStatePush();
 void math_mtx4Mult();
 void math_mtx4Identity(float *); /* matched callee */
 s32 uvVtxEndPoly();
-s32 func_80223108();
+s32 gfxMatrixHandleCreate();
 s32 uvGfxStatePop();
-s32 func_802233EC();
-s32 func_80223468();
-s32 func_8022A210(f32 *, f32, f32, f32);        /* extern */
-s32 func_802C5150();
+s32 uvGfxStateSetFlags();
+s32 gfxSetRenderMode();
+s32 scaleMatrix(f32 *, f32, f32, f32);        /* extern */
+s32 getActorWorldMatrix();
 s32 mtxRotateAxis();
-f32 func_803003A4(u8 *, u8 *, f32);                             /* extern */
+f32 fastSin(u8 *, u8 *, f32);                             /* extern */
 extern f32 D_80343488;
 extern f32 D_8034348C;
 extern f32 D_803481E0;
@@ -95,7 +95,7 @@ void func_802D7314(u8 *arg0_in) {
   arg0 = arg0_in;
 
     if (M2C_FIELD(arg0, u8 *, 0x58) == 0) {
-        temp_fv0 = func_803003A4(arg0_in, arg0, D_80343488 * (M2C_FIELD(arg0, f32 *, 0x64) / M2C_FIELD(arg0, f32 *, 0x60)));
+        temp_fv0 = fastSin(arg0_in, arg0, D_80343488 * (M2C_FIELD(arg0, f32 *, 0x64) / M2C_FIELD(arg0, f32 *, 0x60)));
         sp2A8 = 1.0f - (M2C_FIELD(arg0, f32 *, 0x64) / M2C_FIELD(arg0, f32 *, 0x60));
         M2C_FIELD(&spAC, f32 *, 0) = D_80327950;
         M2C_FIELD(&spAC, s32 *, 4) = (s32) (((__repair_view4_s32 *)&D_80327950)->field);
@@ -106,7 +106,7 @@ void func_802D7314(u8 *arg0_in) {
         sp2AC = temp_fv0;
         uvGfxStatePush();
         temp_fv0 = sp2AC;
-        func_802233EC(0x04F20000);
+        uvGfxStateSetFlags(0x04F20000);
         var_ra = &spB8;
         var_s1 = &spBC;
         var_a3 = &spC0;
@@ -185,12 +185,12 @@ void func_802D7314(u8 *arg0_in) {
             var_s1 += 0x78;
         } while ((u32) var_a3 < (u32) &sp228);
         math_mtx4Identity(&sp268);
-        func_802C5150(M2C_FIELD(arg0, s32 *, 0), &sp228);
+        getActorWorldMatrix(M2C_FIELD(arg0, s32 *, 0), &sp228);
         math_mtx4Mult(&sp268, &sp228, arg0 + 0x18);
         mtxRotateAxis(&sp268, 0xBFC90FE0, 0x78);
-        func_8022A210(&sp268, D_8034348C, D_8034348C, D_8034348C);
-        func_80223108(&sp268);
-        func_80223468(0xFFF);
+        scaleMatrix(&sp268, D_8034348C, D_8034348C, D_8034348C);
+        gfxMatrixHandleCreate(&sp268);
+        gfxSetRenderMode(0xFFF);
         var_s7_2 = &spB8;
         var_s1_2 = arg0;
         temp_ft5_2 = (s32) (255.0f * sp2A8);
@@ -205,7 +205,7 @@ loop_7:
             geomVtxRecAppend((s32) M2C_FIELD(var_s0_2, f32 *, 0x78), (s32) M2C_FIELD(var_s0_2, f32 *, 0x7C), (s32) M2C_FIELD(var_s0_2, f32 *, 0x80), 0, 0, (s32) M2C_FIELD(var_s1_2, u8 *, 9), (s32) M2C_FIELD(var_s1_2, u8 *, 0xC), (s32) M2C_FIELD(var_s1_2, u8 *, 0xF), temp_ft5_2);
             uvVtxEndPoly();
             uvGfxStatePush();
-            func_802233EC(0x10000000);
+            uvGfxStateSetFlags(0x10000000);
             uvVtxSavePos();
             geomVtxRecAppend((s32) M2C_FIELD(var_s0_2, f32 *, 0), (s32) M2C_FIELD(var_s0_2, f32 *, 4), (s32) M2C_FIELD(var_s0_2, f32 *, 8), 0, 0, 0, 0, 0, 0);
             geomVtxRecAppend((s32) M2C_FIELD(var_s0_2, f32 *, 0xC), (s32) M2C_FIELD(var_s0_2, f32 *, 0x10), (s32) M2C_FIELD(var_s0_2, f32 *, 0x14), 0, 0, 0, 0, 0, 0);
@@ -220,7 +220,7 @@ loop_7:
             geomVtxRecAppend((s32) M2C_FIELD(var_s0_2, f32 *, 0xC), (s32) M2C_FIELD(var_s0_2, f32 *, 0x10), (s32) M2C_FIELD(var_s0_2, f32 *, 0x14), 0, 0, (s32) M2C_FIELD(var_s1_2, u8 *, 8), (s32) M2C_FIELD(var_s1_2, u8 *, 0xB), (s32) M2C_FIELD(var_s1_2, u8 *, 0xE), temp_ft5_2);
             uvVtxEndPoly();
             uvGfxStatePush();
-            func_802233EC(0x10000000);
+            uvGfxStateSetFlags(0x10000000);
             uvVtxSavePos();
             geomVtxRecAppend((s32) M2C_FIELD(var_s0_2, f32 *, 0), (s32) M2C_FIELD(var_s0_2, f32 *, 4), (s32) M2C_FIELD(var_s0_2, f32 *, 8), 0, 0, 0, 0, 0, 0);
             geomVtxRecAppend((s32) M2C_FIELD(var_s0_2, f32 *, 0x78), (s32) M2C_FIELD(var_s0_2, f32 *, 0x7C), (s32) M2C_FIELD(var_s0_2, f32 *, 0x80), 0, 0, 0, 0, 0, 0);
@@ -236,7 +236,7 @@ loop_7:
             var_s7_2 += 0x78;
             var_s1_2 += 1;
         } while ((s32)var_s7_2 != (s32)&sp1A8);
-        func_802230E4();
+        gfxPopMatrix();
         uvGfxStatePop();
     }
 }

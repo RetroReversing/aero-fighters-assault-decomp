@@ -1,8 +1,8 @@
 extern f32 D_80343000, D_80343004, D_80343008, D_8034300C, D_80343010, D_80343014, D_80343018;
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 void func_8022ADA8(f32, f32);
 void func_8028C240(void *, f32 *, f32 *, f32 *);
-f32 func_802CF450(f32, f32);
+f32 angleDelta(f32, f32);
 void func_802D19EC(void *, f32);
 f32 func_802D054C(f32, f32, f32);
 f32 func_8022AE1C(f32, f32);
@@ -69,11 +69,11 @@ void func_802D405C(u8 *arg0_in, f32 arg1, f32 arg2) {
             }
             temp_fa0_2 = sp70 / var_fv1;
             sp24 = temp_fa0_2;
-            var_ft5 = func_802CF450(*(f32 *)(arg0 + 0x20), sp68 + ((sp68 - *(f32 *)(arg0 + 0xF0)) * arg2 * temp_fa0_2));
-            var_fv0 = func_802CF450(sp64, sp64 + (sp40 * temp_fa0_2));
+            var_ft5 = angleDelta(*(f32 *)(arg0 + 0x20), sp68 + ((sp68 - *(f32 *)(arg0 + 0xF0)) * arg2 * temp_fa0_2));
+            var_fv0 = angleDelta(sp64, sp64 + (sp40 * temp_fa0_2));
         } else {
-            var_ft5 = func_802CF450(*(f32 *)(arg0 + 0x20), sp68);
-            var_fv0 = func_802CF450(*(f32 *)(arg0 + 0x24), sp64);
+            var_ft5 = angleDelta(*(f32 *)(arg0 + 0x20), sp68);
+            var_fv0 = angleDelta(*(f32 *)(arg0 + 0x24), sp64);
         }
         *(f32 *)(arg0 + 0xF0) = sp68;
         *(f32 *)(arg0 + 0xF4) = sp64;

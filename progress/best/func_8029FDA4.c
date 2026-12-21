@@ -1,5 +1,5 @@
 void copy_matrix(void *, void *);
-void func_8022A0D0(void *, f32, f32, f32);
+void mtxTranslateBy(void *, f32, f32, f32);
 void func_80287D64(void *, unsigned char);
 void func_80287D70(void *, unsigned short);
 void func_80287DC8(s8 *);
@@ -11,9 +11,9 @@ f32 func_8023499C();
 s32 func_8029FB20(void *);
 f32 func_802AEE88(u8 *, s32, s32);
 s32 func_803207A4(void *, s32);
-s32 func_803208E4(void *, s32, void *);
+s32 updateActorShadow(void *, s32, void *);
 extern u8 sGameMode;
-extern u8 *D_8033E63C;
+extern u8 *sGameState;
 extern f32 D_80340778;
 extern f32 D_8034077C;
 
@@ -81,10 +81,10 @@ s32 __repair_phase_sp7C;
     spE7 = 1;
     temp_a0 = arg0 + 0x80;
     sp6C = temp_a0;
-    func_8022A0D0(temp_a0, 0.0f, (((Rec_func_8029FDA4_arg0 *) arg0)->m300) * arg2, 0.0f);
+    mtxTranslateBy(temp_a0, 0.0f, (((Rec_func_8029FDA4_arg0 *) arg0)->m300) * arg2, 0.0f);
     if ((((Rec_func_8029FDA4_arg0 *) arg0)->m58) < (((Rec_func_8029FDA4_arg0 *) arg0)->m5C)) {
         func_803207A4(arg0, 0);
-        func_803208E4(arg0, 0, sp6C);
+        updateActorShadow(arg0, 0, sp6C);
         spE7 = 0;
     }
     temp_v0 = 0;
@@ -117,9 +117,9 @@ s32 __repair_phase_sp7C;
         if (__repair_phase_sp7C >= 8) {
             var_fv0 = -var_fv0;
         }
-        func_8022A0D0(spA0, var_fv0 + (((Rec_func_8029FDA4_var_s0 *) var_s0)->m1E0), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m240), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m2A0));
+        mtxTranslateBy(spA0, var_fv0 + (((Rec_func_8029FDA4_var_s0 *) var_s0)->m1E0), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m240), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m2A0));
         if ((func_80309D2C() == 0) && (sGameMode != 7)) {
-            temp_fv0 = func_802AEE88(D_8033E63C, (((Rec_func_8029FDA4_arg0 *) arg0)->mB0), (((Rec_func_8029FDA4_arg0 *) arg0)->mB4));
+            temp_fv0 = func_802AEE88(sGameState, (((Rec_func_8029FDA4_arg0 *) arg0)->mB0), (((Rec_func_8029FDA4_arg0 *) arg0)->mB4));
             temp_fs0 = (((Rec_func_8029FDA4_arg0 *) arg0)->m5C);
             if (((((Rec_func_8029FDA4_arg0 *) arg0)->mB8) - temp_fv0) <= ((__repair_pin_1 = 10.0f) + ((__repair_pin_2 = 5.0f) * temp_fs0))) {
                 (((Rec_func_8029FDA4_arg0 *) arg0)->mB8) = (f32) (temp_fv0 + (__repair_pin_1 = 10.0f) + ((__repair_pin_1 = 10.0f) * temp_fs0));
@@ -133,7 +133,7 @@ s32 __repair_phase_sp7C;
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->m240) = (f32) ((func_8023499C() * ((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_1 = 10.0f)) - (((f32)((((Rec_func_8029FDA4_arg0 *) arg0)->m5C))) * (__repair_pin_2 = 5.0f)));
             temp_fs0_4 = (((Rec_func_8029FDA4_arg0 *) arg0)->m5C);
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->m2A0) = (f32) ((func_8023499C() * temp_fs0_4 * (__repair_pin_1 = 10.0f)) - (temp_fs0_4 * (__repair_pin_2 = 5.0f)));
-            do { temp_v0 = func_802AA268(D_8033E63C,  (s32) spA0, 3); } while (0);
+            do { temp_v0 = func_802AA268(sGameState,  (s32) spA0, 3); } while (0);
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0) = temp_v0;
             if (temp_v0 != 0) {
                 func_80287D64((void *) temp_v0, 1U);
@@ -148,10 +148,10 @@ s32 __repair_phase_sp7C;
         var_s0 += 4;
     } while (__repair_phase_sp7C != 0x18);
     (((Rec_func_8029FDA4_arg0 *) arg0)->m5C) = (f32) ((((Rec_func_8029FDA4_arg0 *) arg0)->m5C) + arg2);
-    func_80302558((s32) (D_8033E63C + 0x8F4), arg0 + 0x64, (s32) sp6C);
+    func_80302558((s32) (sGameState + 0x8F4), arg0 + 0x64, (s32) sp6C);
     temp_v0 = func_8029FB20(arg0);
     if (temp_v0 != 0) {
-        func_803208E4(arg0, temp_v0, sp6C);
+        updateActorShadow(arg0, temp_v0, sp6C);
     }
     return spE7;
 }

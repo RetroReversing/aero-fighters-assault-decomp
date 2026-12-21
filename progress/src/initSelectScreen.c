@@ -23,9 +23,9 @@ s32 func_80223E1C(s32); /* matched callee */
 void func_80234990(s32); /* matched callee */
 void func_8029166C(void *, u8); /* matched callee */
 void func_802AFFF8(void *, f32); /* matched callee */
-void func_802B43FC(void *, s32, f32, f32, f32); /* matched callee */
+void setPathPoint(void *, s32, f32, f32, f32); /* matched callee */
 void func_802B4490(s32, s32); /* matched callee */
-void func_80318C1C(void *, f32); /* matched callee */
+void setObjectAngle(void *, f32); /* matched callee */
 void func_80318E00(void *, f32); /* matched callee */
 M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
 M2C_UNK func_802AB22C(void *, void *);              /* extern */
@@ -33,7 +33,7 @@ M2C_UNK setupActorMotion(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80309A98();                            /* extern */
 M2C_UNK func_80309B08(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK initSelectScreenObjects(void *);                      /* extern */
-M2C_UNK func_8030F150(void *);                      /* extern */
+M2C_UNK runSelectScreenLoop(void *);                      /* extern */
 extern s8 D_8032AA88;
 extern M2C_UNK D_80348B50;
 
@@ -63,7 +63,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     M2C_FIELD(state, f32 *, 0x18) = startValue;
     M2C_FIELD(state, f32 *, 0x1C) = 0.0f;
     if (func_80223E1C(0) == 0) {
-        func_8030F150(state);
+        runSelectScreenLoop(state);
     }
     func_80224CA8(0x41);
     func_80224CA8(0x2E);
@@ -98,9 +98,9 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
 
     sp2C = state + 0x80;
     setupActorMotion(sp2C, 0x54);
-    func_802B43FC(sp2C, 0, 0.0f, -1500.0f, 900.0f);
+    setPathPoint(sp2C, 0, 0.0f, -1500.0f, 900.0f);
     func_802B4490((s32) sp2C, 1);
-    func_80318C1C(sp2C, 0.0f);
+    setObjectAngle(sp2C, 0.0f);
     temp_v0 = M2C_FIELD(state, M2C_UNK **, 0x220);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + state + 0x80, 5);
     func_80318E00(sp2C, 9000.0f);
@@ -108,9 +108,9 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
 
     sp2C = state + 0x720;
     setupActorMotion(sp2C, 0x54);
-    func_802B43FC(sp2C, 0, 0.0f, -1500.0f, 900.0f);
+    setPathPoint(sp2C, 0, 0.0f, -1500.0f, 900.0f);
     func_802B4490((s32) sp2C, 1);
-    func_80318C1C(sp2C, 0);
+    setObjectAngle(sp2C, 0);
     temp_v0_2 = M2C_FIELD(state, M2C_UNK **, 0x8C0);
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_2, s16 *, 0xB0) + state + 0x720, 5);
     func_80318E00(sp2C, 9000.0f);
@@ -118,9 +118,9 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
 
     sp2C = state + 0xDC0;
     setupActorMotion(sp2C, 0x54);
-    func_802B43FC(sp2C, 0, 0.0f, -1500.0f, 900.0f);
+    setPathPoint(sp2C, 0, 0.0f, -1500.0f, 900.0f);
     func_802B4490((s32) sp2C, 1);
-    func_80318C1C(sp2C, 0);
+    setObjectAngle(sp2C, 0);
     temp_v0_3 = M2C_FIELD(state, M2C_UNK **, 0xF60);
     M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_3, s16 *, 0xB0) + state + 0xDC0, 5);
     func_80318E00(sp2C, 9000.0f);
@@ -128,9 +128,9 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
 
     sp2C = state + 0x1460;
     setupActorMotion(sp2C, 0x54);
-    func_802B43FC(sp2C, 0, 0.0f, -1500.0f, 900.0f);
+    setPathPoint(sp2C, 0, 0.0f, -1500.0f, 900.0f);
     func_802B4490((s32) sp2C, 1);
-    func_80318C1C(sp2C, 0);
+    setObjectAngle(sp2C, 0);
     temp_v0_4 = M2C_FIELD(state, M2C_UNK **, 0x1600);
     M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_4, s16 *, 0xB0) + state + 0x1460, 5);
     func_80318E00(sp2C, 9000.0f);

@@ -1,4 +1,4 @@
-extern f64 gSinTaylorCoeffs[5];
+extern f64 gSinPolyCoeffs[5];
 extern f64 gInvPi;
 extern f64 gPiHi;
 extern f64 gPiLo;
@@ -39,7 +39,7 @@ f32 func_8022AC20(f32 arg0) {
     temp_fv1 = ((f64) var_fv0) - (temp_fv0 * gPiHi);
     temp_fv1 = temp_fv1 - (temp_fv0 * gPiLo);
     temp_fa1 = temp_fv1 * temp_fv1;
-    temp_ft4 = gSinTaylorCoeffs[1] + ((((gSinTaylorCoeffs[4] * temp_fa1) + gSinTaylorCoeffs[3]) * temp_fa1 + gSinTaylorCoeffs[2]) * temp_fa1);
+    temp_ft4 = gSinPolyCoeffs[1] + ((((gSinPolyCoeffs[4] * temp_fa1) + gSinPolyCoeffs[3]) * temp_fa1 + gSinPolyCoeffs[2]) * temp_fa1);
     if (!(var_v0 & 1))
     {
       return (f32) ((temp_fv1 * temp_fa1 * temp_ft4) + temp_fv1);

@@ -1,8 +1,8 @@
 extern void debugPrintf(void *, u8, f64, f64);
 extern void func_8021B6D4(s32, s32, void *);
-extern void func_8022A210(void *, f32, f32, f32);
+extern void scaleMatrix(void *, f32, f32, f32);
 extern void copy_matrix(void *, void *);
-extern void func_8031C4E8(void *, s32);
+extern void rescaleTimingPair(void *, s32);
 extern u8 D_8032B640[];
 
 void func_80315224(u8 *arg0) {
@@ -27,7 +27,7 @@ void func_80315224(u8 *arg0) {
             lit_255p0 = 255.0f;
             lit_1p0 = 1.0f;
             lit_0p0 = 0.0f;
-            func_8022A210(sp34, 0.5f, 0.5f, 0.5f);
+            scaleMatrix(sp34, 0.5f, 0.5f, 0.5f);
             temp = lit_255p0;
             one = lit_1p0;
             zero = lit_0p0;
@@ -37,7 +37,7 @@ void func_80315224(u8 *arg0) {
             *(s16 *)(arg0 + 0xE76) = (s16) (zero * temp);
             copy_matrix(arg0 + 0xDF8, sp34);
             *(s8 *)(arg0 + 0xDF4 + 0xAC) = 1;
-            func_8031C4E8(arg0 + 0xDF4, 0x40400000);
+            rescaleTimingPair(arg0 + 0xDF4, 0x40400000);
             v = *(void ***)(arg0 + 0xEA4);
             ((void (*)(void *, s32, s32))(*(s32 *)((s8 *)v + 0x24)))((void *)(*(s16 *)((s8 *)v + 0x20) + arg0 + 0xDF4), 3, 0x3EA8F5C3);
             v = *(void ***)(arg0 + 0xEA4);

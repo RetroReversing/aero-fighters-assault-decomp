@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021E66C(M2C_UNK);                     /* extern */
+M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK func_8021EC9C();                            /* extern */
@@ -20,7 +20,7 @@ M2C_UNK func_8022149C(M2C_UNK *);                   /* extern */
 M2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */
 M2C_UNK uvGfxStatePush();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
-M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
 s32 textCenteredX(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
@@ -45,10 +45,10 @@ void drawFighterSelectMenu(u8 *menu) {
     func_80221B2C(projMtx);
     math_mtx4Identity(viewMtx);
     func_8022149C(viewMtx);
-    func_802233EC(0xC20000);
+    uvGfxStateSetFlags(0xC20000);
     func_802CEE34(0x19, 0x70, 0x126, 0x81, 0, 0, 0, 0xFF);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8021E66C(0);
+    setTextFontIndex(0);
     drawTextAt(0x52, 0x74, &sFighterSelectTitle);
     func_802CEE34(0xB9, 0x98, 0x122, 0xC5, 0, 0, 0, 0xCC);
     do { temp = M2C_FIELD(menu, s16 *, 4); } while (0);

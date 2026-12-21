@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-s32 func_80231C58(s32, M2C_UNK *, u16 *, s32);      /* extern */
+s32 uvSysPropsCheckCapacity(s32, M2C_UNK *, u16 *, s32);      /* extern */
 extern void *gChanState;
 extern M2C_UNK sStrSortAddBadChannelId;
 extern s32 gChanRecords;
@@ -92,14 +92,14 @@ int *__repair_home2 = &arg2;
     if (arg0 > 0) {
         temp_t1 = gPendingEntryCountA * 0x24;
         if (gPendingEntryCountA >= (s32) gPendingEntryCapacityA) {
-            return func_80231C58(gPendingEntryCountA, "CHAN_NDLATER", &gPendingEntryCapacityA, arg3);
+            return uvSysPropsCheckCapacity(gPendingEntryCountA, "CHAN_NDLATER", &gPendingEntryCapacityA, arg3);
         }
         var_a1 = temp_t1 + gPendingEntryListA;
         gPendingEntryCountA += 1;
         goto block_10;
     }
     if (gPendingEntryCountB >= (s32) gPendingEntryCapacityB) {
-        return func_80231C58(gPendingEntryCountB, "CHAN_NDLDOBJS", &gPendingEntryCapacityB, arg3);
+        return uvSysPropsCheckCapacity(gPendingEntryCountB, "CHAN_NDLDOBJS", &gPendingEntryCapacityB, arg3);
     }
     temp_t5 = gPendingEntryCountB * 0x24;
     upd1 = gPendingEntryCountB;

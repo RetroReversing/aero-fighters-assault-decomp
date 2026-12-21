@@ -25,13 +25,13 @@ void func_80302908(void *, s32, f32, f32); /* matched callee */
 void func_803029FC(s32); /* matched callee */
 u8 func_803173BC(void *); /* matched callee */
 f32 func_80318340(void *); /* matched callee */
-M2C_UNK func_8021B4B0(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_802AEDD4(s32, M2C_UNK);                /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *);     /* extern */
+M2C_UNK getObjectSlot(s32, M2C_UNK);                /* extern */
 M2C_UNK func_802F6BA4(s32, s32);                    /* extern */
 M2C_UNK func_802F71A0();           /* extern */
 M2C_UNK func_80312838(void *);                      /* extern */
 s32 func_80312BA8(void *, s16, M2C_UNK);            /* extern */
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern f32 D_80347198;
 extern f32 D_8034719C;
 
@@ -157,7 +157,7 @@ s32 func_80313950(u8 *arg0, f32 arg1, f32 arg2) {
                     func_802F6BA4(temp_v0_2 + 0x6D0, (((Rec_func_80313950_temp_v0_2 *) temp_v0_2)->m8A4) + (((Rec_func_80313950_temp_v0_2 *) temp_v0_2)->m8A0) + (((Rec_func_80313950_temp_v0_2 *) temp_v0_2)->m89C));
                     func_802AFF60((((Rec_func_80313950_arg0 *) arg0)->m14), 1);
                 } else {
-                    func_802AEDD4(D_8032AA74, 1);
+                    getObjectSlot(gSlotBase, 1);
                     func_80312838(arg0);
                 }
             }
@@ -180,7 +180,7 @@ s32 func_80313950(u8 *arg0, f32 arg1, f32 arg2) {
             temp_v0_5 = (((Rec_func_80313950_temp_v1 *) temp_v1)->m550);
             sp38 = temp_v1;
             func_802CF1FC((((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m0), (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m4), (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m8), M2C_BITWISE(s32, (D_8034719C * (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->mC))), M2C_BITWISE(s32, (D_8034719C * (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m10))), M2C_BITWISE(s32, temp_fv0), &sp40);
-            func_8021B4B0(M2C_FIELD((((Rec_func_80313950_sp38 *) sp38)->m550), s32 *, 0x1C), 0, &sp40);
+            getEntityPartMatrix(M2C_FIELD((((Rec_func_80313950_sp38 *) sp38)->m550), s32 *, 0x1C), 0, &sp40);
             if ((func_80312BA8(arg0, (((Rec_func_80313950_arg0 *) arg0)->m400), 1) + 1) == (((Rec_func_80313950_arg0 *) arg0)->m400)) {
                 func_802F71A0((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x6D0, 1);
                 temp_v0_6 = (((Rec_func_80313950_arg0 *) arg0)->m14);

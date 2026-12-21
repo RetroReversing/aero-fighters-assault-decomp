@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C2148(void *, f32, M2C_UNK, M2C_UNK, f32, f32); /* extern */
+M2C_UNK updateMarkerTransform(void *, f32, M2C_UNK, M2C_UNK, f32, f32); /* extern */
 M2C_UNK func_802C22F4(void *, f32, f32);        /* extern */
 M2C_UNK func_802C57C4(void *, M2C_UNK);             /* extern */
 
@@ -32,12 +32,12 @@ void func_802C3344(void *arg0, f32 arg1) {
             break;
         case 10:
             func_802C57C4(arg0, 1);
-            func_802C2148(arg0, arg1, 3, 0x3F800000, 5.0f, 70.0f);
+            updateMarkerTransform(arg0, arg1, 3, 0x3F800000, 5.0f, 70.0f);
             var_v1 = ((__repair_record_arg0*)arg0)->field_E4;
             break;
         case 11:
             func_802C57C4(arg0, 8);
-            func_802C2148(arg0, arg1, 0, 0x3F400000, 4.0f, 87.5f);
+            updateMarkerTransform(arg0, arg1, 0, 0x3F400000, 4.0f, 87.5f);
             var_v1 = ((__repair_record_arg0*)arg0)->field_E4;
             break;
         }

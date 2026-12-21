@@ -2,7 +2,7 @@ void math_mtx4Identity(void *);
 void copy_matrix(void *, void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, void *, void *, void *);
 void mtxRotateAxis(void *, void *, s32);
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern f32 D_8033FDC0;
 extern f32 D_8033FDC4;
 
@@ -12,7 +12,7 @@ void func_802975F0(u8 *arg0, u8 *arg1) {
   f32 sp44;
   f32 temp_fv0;
   s32 var_v0;
-  *(s32 *)arg0 = D_8032AA74;
+  *(s32 *)arg0 = gSlotBase;
   math_mtx4Identity(arg0 + 0x44);
   copy_matrix(arg0 + 0x44, arg1);
   mtxGetPosAndAngles(arg0 + 0x44, &sp4C, &sp48, &sp44, arg0 + 0x98, arg0 + 0x9C, arg0 + 0xA0);

@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-M2C_UNK func_803025E4(s32, s32, f32);               /* extern */
+M2C_UNK setMixerChannelGain(s32, s32, f32);               /* extern */
 extern M2C_UNK D_803237C8;
-extern s32 D_8032AA74;
+extern s32 gSlotBase;
 extern f32 D_8033F0FC;
 extern f32 D_8033F100;
 extern f32 D_8033F104;
@@ -30,7 +30,7 @@ void func_802911B0(s32 arg0, f32 arg1) {
     f32 var_fv0;
     s32 temp_s0;
 
-    sp2C = D_8032AA74;
+    sp2C = gSlotBase;
     debugPrintf(&D_803237C8);
     var_fs0 = 0.0f;
     if (arg1 > 2.0f) {
@@ -43,8 +43,8 @@ void func_802911B0(s32 arg0, f32 arg1) {
         var_fs0 = var_fv0 * var_fv0;
     }
     temp_s0 = sp2C + 0x8F4;
-    func_803025E4(temp_s0, arg0 + 0x33C, D_8033F0FC - (var_fs0 * 0.125f));
-    func_803025E4(temp_s0, arg0 + 0x344, D_8033F100 - (var_fs0 * D_8033F104));
-    func_803025E4(temp_s0, arg0 + 0x32C, D_8033F108 - (var_fs0 * 0.5f));
-    func_803025E4(temp_s0, arg0 + 0x334, D_8033F10C - (var_fs0 * D_8033F110));
+    setMixerChannelGain(temp_s0, arg0 + 0x33C, D_8033F0FC - (var_fs0 * 0.125f));
+    setMixerChannelGain(temp_s0, arg0 + 0x344, D_8033F100 - (var_fs0 * D_8033F104));
+    setMixerChannelGain(temp_s0, arg0 + 0x32C, D_8033F108 - (var_fs0 * 0.5f));
+    setMixerChannelGain(temp_s0, arg0 + 0x334, D_8033F10C - (var_fs0 * D_8033F110));
 }

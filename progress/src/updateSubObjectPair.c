@@ -1,0 +1,53 @@
+s32 func_802E455C(void *, f32, s32);
+s32 func_802E557C(void *, f32, s32);
+s32 updateSubObjectFire(void *, f32, s32);
+s32 func_802E756C(void *, s32);
+s32 func_80317D90(void *);
+s32 func_80318C8C(void *);
+s32 func_80319210(void *);
+extern u8 gSubCycleStarted;
+extern u8 gSubCycleDone;
+
+/* Per-frame update of an actor's two sub-objects (at +0x365C and +0x4E3C): fires the primary one while its timer is below its limit, tracks the shared cycle flags and resets a sub-object that stops keeping its state. */
+void updateSubObjectPair(u8 *actor)
+{
+  s32 keepSecondary;
+  if ((func_80317D90((actor + 0x365C)) != 0) && ((*(s32 *)((s8 *)actor + 0x4E18)) != 0xD))
+  {
+    if ((*(f32 *)((s8 *)actor + 0x32B4)) < ((*(f32 *)((s8 *)actor + 0x32A8))))
+    {
+      func_802E455C((actor + 0x365C), ((*(f32 *)((s8 *)actor + 0x32A8))), (*(s32 *)((s8 *)actor + 0x32B0)));
+    }
+    updateSubObjectFire((actor + 0x365C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0)));
+    if (func_80318C8C((actor + 0x365C)) == 1)
+    {
+      gSubCycleStarted = 1;
+    }
+    if ((gSubCycleStarted != 0) && (func_80319210((actor + 0x365C)) == 1))
+    {
+      gSubCycleDone = 1;
+    }
+    if ((gSubCycleStarted != 0) && (gSubCycleDone != 0))
+    {
+      gSubCycleStarted = 0;
+      gSubCycleDone = 0;
+    }
+    if (!(func_802E557C((actor + 0x365C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0))) & 0xFF))
+    {
+      func_802E756C((actor + 0x365C), 0);
+    }
+  }
+  if (func_80317D90((actor + 0x4E3C)) != 0)
+  {
+    keepSecondary = 1;
+    if ((*(s32 *)((s8 *)actor + 0x65B4)) != 0xD)
+    {
+      func_802E455C((actor + 0x4E3C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0)));
+      keepSecondary = func_802E557C((actor + 0x4E3C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0))) & 0xFF;
+    }
+    if (keepSecondary == 0)
+    {
+      func_802E756C((actor + 0x4E3C), 0);
+    }
+  }
+}

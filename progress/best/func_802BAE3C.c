@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8020664C(M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK math_mtx4Mult(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_8022A0D0(void *, M2C_UNK, f32, f32);   /* extern */
+M2C_UNK mtxTranslateBy(void *, M2C_UNK, f32, f32);   /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
 M2C_UNK func_802344F4(); /* extern */
 f32 func_80234B48(f32);                             /* extern */
@@ -30,12 +30,12 @@ f32 func_802CF698(M2C_UNK *, M2C_UNK *);            /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 f32 func_802E6DCC(void *);                          /* extern */
 f32 func_802E6E2C(void *);                          /* extern */
-f32 func_803003A4(f32);                             /* extern */
-s32 func_803021B8(void *, void *, M2C_UNK, s32, s32); /* extern */
+f32 fastSin(f32);                             /* extern */
+s32 startSoundEmitter(void *, void *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_803026EC(void *, void *, M2C_UNK);     /* extern */
 s32 func_80305E10(M2C_UNK, M2C_UNK);                /* extern */
 s32 func_80317D90(s32);                             /* extern */
-f32 func_80318194(void *);                          /* extern */
+f32 updateTargetLink(void *);                          /* extern */
 f32 func_80318340(s32);                             /* extern */
 M2C_UNK objGetPosition(void *, f32 *, f32 *, f32 *); /* extern */
 f32 func_80318490();          /* extern */
@@ -292,7 +292,7 @@ block_27:
         }
         sp77 = var_s0_2;
 block_34:
-        sp148 = func_80318194(M2C_FIELD(arg0, M2C_UNK **, 4));
+        sp148 = updateTargetLink(M2C_FIELD(arg0, M2C_UNK **, 4));
         if (func_80318784(M2C_FIELD(arg0, M2C_UNK **, 4)) == 2) {
             var_fv0 = D_803417F4;
         } else {
@@ -316,8 +316,8 @@ block_34:
         mtxRotateAxis(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, -func_802E6E2C(M2C_FIELD(arg0, M2C_UNK **, 4)), 0x7A);
         mtxGetPosAndAngles(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, &sp284, &sp284, &sp284, &sp280, &sp27C, &sp278);
         sp140 = 4.0f * sp44;
-        func_803003A4(sp27C);
-        func_8022A0D0(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, 0, sp14C, -func_80234B48(func_803003A4(sp27C + D_803417F8)) * sp140);
+        fastSin(sp27C);
+        mtxTranslateBy(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, 0, sp14C, -func_80234B48(fastSin(sp27C + D_803417F8)) * sp140);
         M2C_FIELD(arg0, M2C_UNK **, 0x220) = (void *) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x220), M2C_UNK **, 0x48);
         temp_ft1 = (s32) ((sp274 * 144.0f) + 144.0f);
         temp_ft0 = (s32) ((sp270 * 104.0f) + 104.0f);
@@ -417,12 +417,12 @@ block_34:
         }
         if (sp5E != 0) {
             temp_s0_9 = arg0 + 0x22C;
-            if (func_803021B8(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x8F4, temp_s0_9, 0x2A, func_80305E10(0x1388, 0), 0x38) != 0) {
+            if (startSoundEmitter(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x8F4, temp_s0_9, 0x2A, func_80305E10(0x1388, 0), 0x38) != 0) {
                 func_803026EC(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x8F4, temp_s0_9, 0);
             }
         }
         if (sp5F != 0) {
-            func_803021B8(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x8F4, arg0 + 0x224, 0x36, func_80305E10(0x1388, 0), 0x38);
+            startSoundEmitter(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x8F4, arg0 + 0x224, 0x36, func_80305E10(0x1388, 0), 0x38);
         }
     }
 }

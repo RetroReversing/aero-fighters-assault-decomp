@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_8029025C(void *, unsigned short); /* matched callee */
 void * func_802AAC48(s32, s32); /* matched callee */
 void func_802AFFF8(void *, f32); /* matched callee */
-void func_802BCEA0(void *); /* matched callee */
+void setSubObjectLink(void *); /* matched callee */
 void func_802FA278(s32); /* matched callee */
 void func_802FA298(s32); /* matched callee */
 void func_802FD440(u8 *); /* matched callee */
@@ -27,11 +27,11 @@ void func_802FEA78(s32); /* matched callee */
 void func_802FFF68(void *); /* matched callee */
 void func_803096C0(f32); /* matched callee */
 M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8022A0D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK mtxTranslateBy(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8022A614(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_8022FBDC(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-void *func_802AED6C(s32, M2C_UNK);                  /* extern */
-void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
+void *getAuxSlot(s32, M2C_UNK);                  /* extern */
+void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK func_802AFFA4(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_802F71A0(s32, M2C_UNK);                /* extern */
@@ -40,7 +40,7 @@ M2C_UNK func_802FA148(s32, M2C_UNK);                /* extern */
 s32 func_802FA208(s32);                             /* extern */
 M2C_UNK func_802FD4E4(u8 *);                        /* extern */
 s32 func_802FFF38(u8 *);                       /* extern */
-M2C_UNK func_8030CAA4(u8);                          /* extern */
+M2C_UNK setModeFlagBit(u8);                          /* extern */
 s32 func_80317D90(u8 *);                            /* extern */
 s32 func_803183A0(u8 *);                            /* extern */
 M2C_UNK func_80318E00(u8 *, f32);               /* extern */
@@ -147,7 +147,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
         temp_v0 = (((Rec_func_802FEF48_arg0 *) arg0)->m210);
         M2C_FIELD(temp_v0, M2C_UNK (**)(u8 *, M2C_UNK *), 0x64)(&arg0[(((Rec_func_802FEF48_temp_v0 *) temp_v0)->m60)] + 0x70, spCC);
         if ((((Rec_func_802FEF48_arg0 *) arg0)->m9B29) == 0) {
-            temp_s0 = func_802AEDD4((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
+            temp_s0 = getObjectSlot((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
             (((Rec_func_802FEF48_arg0 *) arg0)->m9B2C) = func_802AAC48((((Rec_func_802FEF48_arg0 *) arg0)->m14), (s32) spCC);
             func_802F9668((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10, 0xA);
             func_802FA148((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10, 0xA);
@@ -162,9 +162,9 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
             func_802FEA78((s32) arg0);
             temp_a0 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
             func_802AFFF8((void *) temp_a0, (((Rec_func_802FEF48_temp_a0 *) temp_a0)->m32AC) + 60.0f);
-            temp_v0_2 = func_802AED6C((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
+            temp_v0_2 = getAuxSlot((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
             (((Rec_func_802FEF48_temp_v0_2 *) temp_v0_2)->m78) = 0;
-            func_802BCEA0(temp_v0_2);
+            setSubObjectLink(temp_v0_2);
             temp_v0_3 = (((Rec_func_802FEF48_temp_s0 *) temp_s0)->m1A0);
             M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, M2C_UNK), 0xAC)((((Rec_func_802FEF48_temp_v0_3 *) temp_v0_3)->mA8) + temp_s0, 0);
             (((Rec_func_802FEF48_arg0 *) arg0)->m9B29) = 1U;
@@ -188,9 +188,9 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
                 M2C_FIELD((temp_a0_2 + 0x6D0), f32 *, 0x170) = (f32) ((((Rec_func_802FEF48_temp_a0_2 *) temp_a0_2)->m32AC) - arg1);
                 temp_a0_2 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
                 func_802AFFF8((void *) temp_a0_2, (((Rec_func_802FEF48_temp_a0_3 *) temp_a0_2)->m32AC) + 60.0f);
-                temp_v0_4 = func_802AED6C((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
+                temp_v0_4 = getAuxSlot((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
                 (((Rec_func_802FEF48_temp_v0_4 *) temp_v0_4)->m78) = (s32) ((((Rec_func_802FEF48_temp_v0_4 *) temp_v0_4)->m78) & ~4);
-                func_802BCEA0(temp_v0_4);
+                setSubObjectLink(temp_v0_4);
                 func_802FEA78((s32) arg0);
             } else {
                 var_v1 = 0;
@@ -249,9 +249,9 @@ var_v1 += 1;
         } else if (func_802FFF38(arg0 + 0x70) != 0) {
       u8 sp2C[0x60];
             func_802F71A0((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x6D0, 1);
-            func_8030CAA4(sGameMode);
+            setModeFlagBit(sGameMode);
             math_mtx4Identity(sp2C);
-            func_8022A0D0(sp2C, 0xC53C8000, 0x43FDB5C3, 0x435787AE);
+            mtxTranslateBy(sp2C, 0xC53C8000, 0x43FDB5C3, 0x435787AE);
             mtxRotateAxis(sp2C, 0xBAB702D8, 0x7A);
             mtxRotateAxis(sp2C, 0xBD83E58D, 0x78);
             func_802AFFA4((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1, sp2C);

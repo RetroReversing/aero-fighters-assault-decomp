@@ -20,7 +20,7 @@ void copy_matrix(void *, void *); /* matched callee */
 void func_80228CE0(void); /* matched callee */
 s32 func_80228CF0(void); /* matched callee */
 void func_80228D9C(void); /* matched callee */
-void func_8022A210(void *, f32, f32, f32); /* matched callee */
+void scaleMatrix(void *, f32, f32, f32); /* matched callee */
 M2C_UNK func_80219500(f32, f32, s32, s32, f32, f32, s32, s32, void *); /* extern */
 M2C_UNK func_80228D0C(f32 *);                       /* extern */
 extern void *gChanState;
@@ -88,12 +88,12 @@ __repair_addr = (char *)(((__repair_record_arg6*)arg6)->field_4 + (var_s3 * 2));
                 var_fs1 = temp * temp_fv0;
                 var_fs2 = ((spC0 * spC0) + ((spB8 * spB8) + (spBC * spBC))) * temp_fv0;
                 var_fs3 = ((spD0 * spD0) + ((spC8 * spC8) + (spCC * spCC))) * temp_fv0;
-                func_8022A210(spA8, (__repair_pin_0 = 1.0f) / var_fs1, (__repair_pin_0 = 1.0f) / var_fs2, (__repair_pin_0 = 1.0f) / var_fs3);
+                scaleMatrix(spA8, (__repair_pin_0 = 1.0f) / var_fs1, (__repair_pin_0 = 1.0f) / var_fs2, (__repair_pin_0 = 1.0f) / var_fs3);
             } else {
                 spD8[0] *= var_fs1;
                 spD8[1] *= var_fs2;
                 spD8[2] *= var_fs3;
-                func_8022A210(spA8, (__repair_pin_0 = 1.0f) / (((spA8[0] * spA8[0]) + (spA8[1] * spA8[1])) + (spA8[2] * spA8[2])), (__repair_pin_0 = 1.0f) / ((spC0 * spC0) + ((spB8 * spB8) + (spBC * spBC))), (__repair_pin_0 = 1.0f) / ((spD0 * spD0) + ((spC8 * spC8) + (spCC * spCC))));
+                scaleMatrix(spA8, (__repair_pin_0 = 1.0f) / (((spA8[0] * spA8[0]) + (spA8[1] * spA8[1])) + (spA8[2] * spA8[2])), (__repair_pin_0 = 1.0f) / ((spC0 * spC0) + ((spB8 * spB8) + (spBC * spBC))), (__repair_pin_0 = 1.0f) / ((spD0 * spD0) + ((spC8 * spC8) + (spCC * spCC))));
             }
             func_80228D0C(spA8);
             var_s2 += 1;

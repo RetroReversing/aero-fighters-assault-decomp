@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231C58(s16, M2C_UNK *, M2C_UNK *);       /* extern */
+s32 uvSysPropsCheckCapacity(s16, M2C_UNK *, M2C_UNK *);       /* extern */
 extern s32 gGeomVtxRecBuf;
 extern s16 gRecordCursor;
 extern s16 gRecordRangeStart;
@@ -24,7 +24,7 @@ s16 geomVtxRecAppend(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 
     temp_v1 = (gRecordCursor * 0x10) + gGeomVtxRecBuf;
     sp1C = temp_v1;
-    if (func_80231C58(gRecordCursor, "GEOM_NDBVTXS", &gGeomVtxRecMax) != 0) {
+    if (uvSysPropsCheckCapacity(gRecordCursor, "GEOM_NDBVTXS", &gGeomVtxRecMax) != 0) {
         return gRecordCursor;
     }
     gRecordCursor += 1;

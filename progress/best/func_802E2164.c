@@ -1,11 +1,11 @@
 f32 randomFloat();
-f32 func_802CF450(f32, f32);
+f32 angleDelta(f32, f32);
 f32 func_802D25D8(s32);
 f32 func_80317E40(void *, s32);
 f32 func_8031801C(void *, s32);
-f32 objAngleToTarget(void *, s32);
-extern f32 D_8032AA78;
-extern f32 D_8032AA7C;
+f32 objDistanceToTarget(void *, s32);
+extern f32 gFireBaseChanceMode2;
+extern f32 gFireBaseChanceMode1;
 extern f32 D_80343D70;
 extern f32 D_80343D74;
 extern f32 D_80343D78;
@@ -34,23 +34,23 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
   s32 var_v1;
   register f32 temp_fv0;
   f32 temp_fv1;
-  sp3C = objAngleToTarget(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
+  sp3C = objDistanceToTarget(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
   temp_v0 = *((s32 *) (((char *) arg0) + 0x14));
   temp_fa1 = func_80317E40(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
   if ((*((s32 *) (((char *) arg0) + 0x14))) == 2)
   {
-    *((f32 *) (((char *) arg0) + 0x38)) = (f32) ((D_8032AA78 * 0.5f) + (((f32) ((__repair_field_30 *) arg0)->value) * 0.25f));
+    *((f32 *) (((char *) arg0) + 0x38)) = (f32) ((gFireBaseChanceMode2 * 0.5f) + (((f32) ((__repair_field_30 *) arg0)->value) * 0.25f));
   }
   else
     if ((*((s32 *) (((char *) arg0) + 0x14))) == 1)
   {
-    *((f32 *) (((char *) arg0) + 0x38)) = (f32) ((D_8032AA7C * 0.5f) + (((f32) ((__repair_field_30 *) arg0)->value) * 0.25f));
+    *((f32 *) (((char *) arg0) + 0x38)) = (f32) ((gFireBaseChanceMode1 * 0.5f) + (((f32) ((__repair_field_30 *) arg0)->value) * 0.25f));
   }
   *((f32 *) (((char *) arg0) + 0x3C)) = (f32) (((*((f32 *) (((char *) arg0) + 0x38))) * D_80343D70) + D_80343D74);
   sp34 = ((*((f32 *) (((char *) arg0) + 0x118))) - sp3C) / arg2;
   *((f32 *) (((char *) arg0) + 0x118)) = sp3C;
   sp38 = temp_fa1;
-  *((f32 *) (((char *) arg0) + 0x10C)) = func_802CF450(*((f32 *) (((char *) arg0) + 0xB0)), temp_fa1);
+  *((f32 *) (((char *) arg0) + 0x10C)) = angleDelta(*((f32 *) (((char *) arg0) + 0xB0)), temp_fa1);
   if ((*((u8 *) (((char *) arg0) + 0x104))) != 0)
   {
     if (((sp3C - 1) < ((sp34 * 2.0) - 1)) || (sp3C < 200.0f))
@@ -83,7 +83,7 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
     {
       *((s32 *) (((char *) arg0) + 0x40)) = 1;
       temp_fa1_2 = -func_8031801C(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
-      *((f32 *) (((char *) arg0) + 0x114)) = func_802CF450(*((f32 *) (((char *) arg0) + 0xB4)), temp_fa1_2);
+      *((f32 *) (((char *) arg0) + 0x114)) = angleDelta(*((f32 *) (((char *) arg0) + 0xB4)), temp_fa1_2);
       sp20 = temp_fa1_2;
       *((f32 *) (((char *) arg0) + 0xA0)) = temp_fa1_2;
       if (sp20 > 1.0f)
@@ -101,7 +101,7 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
       *((s32 *) (((char *) arg0) + 0x40)) = 0;
       *((f32 *) (((char *) arg0) + 0x5CC)) = (f32) (*((f32 *) (((char *) arg0) + 0xAC)));
     }
-    sp2C = (func_802CF450(*((f32 *) (((char *) arg0) + 0x110)), sp38) * arg2) + ((*((f32 *) (((char *) arg0) + 0x10C))) * ((0, 5.0f)));
+    sp2C = (angleDelta(*((f32 *) (((char *) arg0) + 0x110)), sp38) * arg2) + ((*((f32 *) (((char *) arg0) + 0x10C))) * ((0, 5.0f)));
     temp_fv0 = func_802D25D8(*((s32 *) (((char *) arg0) + 0xC)));
     *((f32 *) (((char *) arg0) + 0x110)) = sp38;
     temp_fv1 = (-sp2C) / temp_fv0;

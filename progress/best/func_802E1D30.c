@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 f32 func_802D2554(void *); /* matched callee */
 f32 randomFloat();                                /* extern */
 s32 actorDispatchMode(void *, f32, s32);                /* extern */
-f32 func_802CF450(f32, f32);                        /* extern */
+f32 angleDelta(f32, f32);                        /* extern */
 M2C_UNK func_802E83B4(void *);                      /* extern */
 f32 func_80317E40(void *, s32);                     /* extern */
 f32 func_80318490(void *, s32);                     /* extern */
-extern f32 D_8032AA78;
-extern f32 D_8032AA7C;
+extern f32 gFireBaseChanceMode2;
+extern f32 gFireBaseChanceMode1;
 extern f32 D_80343D34;
 extern f32 D_80343D38;
 
@@ -86,11 +86,11 @@ s32 __repair_phase_temp_v0;
   temp_v0 = (((Rec_func_802E1D30_arg0 *) arg0)->m14);
   if (temp_v0 == 2)
   {
-    (((Rec_func_802E1D30_arg0 *) arg0)->m38) = (f32) ((D_8032AA78 * 0.5f) + ((f32) (((Rec_func_802E1D30_arg0 *) arg0)->m34) * 0.25f));
+    (((Rec_func_802E1D30_arg0 *) arg0)->m38) = (f32) ((gFireBaseChanceMode2 * 0.5f) + ((f32) (((Rec_func_802E1D30_arg0 *) arg0)->m34) * 0.25f));
   }
   else if (temp_v0 == 1)
   {
-    (((Rec_func_802E1D30_arg0 *) arg0)->m38) = (f32) ((D_8032AA7C * 0.5f) + ((f32) (((Rec_func_802E1D30_arg0 *) arg0)->m34) * 0.25f));
+    (((Rec_func_802E1D30_arg0 *) arg0)->m38) = (f32) ((gFireBaseChanceMode1 * 0.5f) + ((f32) (((Rec_func_802E1D30_arg0 *) arg0)->m34) * 0.25f));
   }
   (((Rec_func_802E1D30_arg0 *) arg0)->m3C) = (f32) (((((Rec_func_802E1D30_arg0 *) arg0)->m38) * D_80343D34) + D_80343D38);
   (((Rec_func_802E1D30_arg0 *) arg0)->m40) = 0;
@@ -102,7 +102,7 @@ s32 __repair_phase_temp_v0;
     if (((((Rec_func_802E1D30_arg0 *) arg0)->m68) + (1.0f + (2.0f * (1.0f - (((Rec_func_802E1D30_arg0 *) arg0)->m38))))) < arg1)
     {
       (((Rec_func_802E1D30_arg0 *) arg0)->m5CC) = (f32) (((randomFloat() - 0.5f) * 800.0f) + 1200.0f);
-      temp_fv0_2 = func_802CF450((((Rec_func_802E1D30_arg0 *) arg0)->mB0), temp_fv0);
+      temp_fv0_2 = angleDelta((((Rec_func_802E1D30_arg0 *) arg0)->mB0), temp_fv0);
       (((Rec_func_802E1D30_arg0 *) arg0)->m10C) = temp_fv0_2;
       if (temp_fv0_2 >= 0.0f)
       {

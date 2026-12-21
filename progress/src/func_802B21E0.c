@@ -1,5 +1,5 @@
 f32 scaleByLevelGap(void *, s32, f32, f32);
-s32 func_80289BDC(s32, s32);
+s32 randomizeVehicleJitter(s32, s32);
 s32 func_80289DF8(s32, f32, s32, f32, f32, f32, f32);
 s32 func_802AA9B0(s32, void *);
 s32 math_mtx4Identity(void *);
@@ -39,7 +39,7 @@ s32 func_802B21E0(u8 *arg0_in, f32 arg1, f32 arg2, s32 arg3)
       math_mtx4Identity(sp30);
       sp30[14] = 0.0f;
       temp_v0 = func_802AA9B0(D_8032B734, sp30);
-      func_80289BDC(temp_v0, 0x41F00000);
+      randomizeVehicleJitter(temp_v0, 0x41F00000);
       sp70 = temp_v0;
       func_80289DF8(sp70, D_80341128, 0x3ECCCCCD, 0.0f, D_80341128, D_8034112C, D_80341130);
     }

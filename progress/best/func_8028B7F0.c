@@ -1,4 +1,4 @@
-s32 func_8021B838(s32, s32);
+s32 uvDobjSetFlags(s32, s32);
 s32 func_802D2544(void *);
 void func_802D2728(void *, s32);
 
@@ -26,7 +26,7 @@ void func_8028B7F0(s8 *arg0, f32 arg1, s32 arg2) {
     case 22:
         if (func_802D2544(*(void **)(arg0 + 0xC)) == 1) {
             if (*(u8 *)(arg0 + 0x2EC) != 0) {
-                func_8021B838(*(s32 *)(arg0 + 4), 3);
+                uvDobjSetFlags(*(s32 *)(arg0 + 4), 3);
                 *(u8 *)(arg0 + 0x2EC) = 0;
             }
             f = arg1;
@@ -39,7 +39,7 @@ void func_8028B7F0(s8 *arg0, f32 arg1, s32 arg2) {
                 func_802D2728(*(void **)(arg0 + 0xC), 3);
             }
         } else if (*(u8 *)(arg0 + 0x2EC) == 0) {
-            func_8021B838(*(s32 *)(arg0 + 4), 3);
+            uvDobjSetFlags(*(s32 *)(arg0 + 4), 3);
             *(u8 *)(arg0 + 0x2EC) = 1;
         }
         if (func_802D2544(*(void **)(arg0 + 0xC)) == 0) {

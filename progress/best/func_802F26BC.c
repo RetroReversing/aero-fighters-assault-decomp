@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021E66C(M2C_UNK);                     /* extern */
+M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
 M2C_UNK func_8021E6EC(f64, f64);                    /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, s32, M2C_UNK *);         /* extern */
@@ -22,13 +22,13 @@ M2C_UNK uvVtxSavePos();                            /* extern */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_8022149C(M2C_UNK *);                   /* extern */
 M2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */
-M2C_UNK func_802230E4();                            /* extern */
+M2C_UNK gfxPopMatrix();                            /* extern */
 M2C_UNK uvGfxStatePush();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
-M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
-M2C_UNK func_802EDFD0(void *);                      /* extern */
+M2C_UNK drawBannerQuad(void *);                      /* extern */
 M2C_UNK func_802F1444(void *, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern M2C_UNK D_803286B8;
@@ -50,14 +50,14 @@ void func_802F26BC(void *arg0_in) {
 
     M2C_MEMCPY_ALIGNED(&spA8[0], &D_803286B8, 0x78);
     M2C_FIELD(arg0, s16 *, 0x12A) = (s16) (M2C_FIELD(arg0, s16 *, 0x110) - 3);
-    func_802EDFD0(arg0);
+    drawBannerQuad(arg0);
     uvGfxStatePush();
     math_mtx4Identity(&sp64);
     math_mtx4Ortho(&sp64, 16.0f, 304.0f, 16.0f, 224.0f);
     func_80221B2C(&sp64);
     math_mtx4Identity(&sp64);
     func_8022149C(&sp64);
-    func_802233EC(0x20000);
+    uvGfxStateSetFlags(0x20000);
     uvVtxSavePos();
     geomVtxRecAppend(0x19, 0xC8, 0, 0, 0, 0xFF, 0xCA, 7, 0xFF);
     geomVtxRecAppend(0x124, 0xC8, 0, 0x20, 0, 0xFF, 0xCA, 7, 0xFF);
@@ -82,15 +82,15 @@ void func_802F26BC(void *arg0_in) {
     geomVtxRecAppend(0x124, 0x51, 0, 0, 0, 0xA, 0xA, 0xA, 0x96);
     geomVtxRecAppend(0x8D, 0x51, 0, 0, 0, 0xA, 0xA, 0xA, 0x96);
     uvVtxEndPoly();
-    func_802230E4();
+    gfxPopMatrix();
     uvGfxStatePop();
-    func_8021E66C(0);
+    setTextFontIndex(0);
     func_8021E6EC(D_803443A8, D_803443A8);
     update_rgba(0, 0, 0, 0xFF);
     drawTextAt(0x55, 0xCC, &D_80328730);
     drawTextAt(0x64, 0x26, &D_80328740);
     func_8021EC9C();
-    func_8021E66C(0);
+    setTextFontIndex(0);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     M2C_FIELD(arg0, s16 *, 0x12A) = 0;
     var_s1 = 0xAA;
