@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free(s32);                         /* extern */
+M2C_UNK systemHeapFree(s32);                         /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(s32, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
 M2C_UNK destroyObjPoolSubObjAndFree(s32, M2C_UNK);                /* extern */
 extern M2C_UNK releaseSubObjAndFree;
@@ -22,7 +22,7 @@ extern M2C_UNK releaseSubObjAndFree;
         SystemHeap_RunBlockFunc1Reverse(obj + 0xF0, 0xF, 0x11C, &releaseSubObjAndFree, 0, 0);
         destroyObjPoolSubObjAndFree(obj, 2);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

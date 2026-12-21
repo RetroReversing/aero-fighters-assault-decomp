@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
+void *systemHeapMalloc(M2C_UNK);                       /* extern */
 
 /* Allocates a 588-byte block if none is passed in, then clears its flag byte at +8. Returns the block. */ void *ensureBlockAlloc(void *block) {
-    if ((block != NULL) || ((block = SystemHeap_Malloc(588)) != NULL)) {
+    if ((block != NULL) || ((block = systemHeapMalloc(588)) != NULL)) {
         *(s8 *)((s8 *)block + 8) = 0;
     }
     return block;

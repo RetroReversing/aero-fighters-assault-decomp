@@ -22,7 +22,7 @@ void math_mtx4Mult();
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void setObjScale(void *, f32); /* matched callee */
 s32 spawnEffectObj(u8 *, s32, s32, f32); /* matched callee */
-s32 func_802AECE0();
+s32 getSubObjState();
 s32 getActiveVehicle();
 void func_802AFEC8();
 void setVehicleMoveTarget(u8 *, s32, f32, f32, f32); /* matched callee */
@@ -101,7 +101,7 @@ extern f32 D_80343F5C;
 extern f32 D_80343F60[];
 extern f32 D_80343F64[];
 extern u8 gCoinPresetIndex;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 typedef struct {
     char pad0[0x4];
@@ -614,7 +614,7 @@ s32 __repair_phase_temp_s0;
         s32 var_s1_2;
         if ((((Rec_func_802E557C_arg0 *) arg0)->m4C) <= 1.0f)
         {
-            if (func_802AECE0(gVehicleManager, (s32) arg0) != 0xA)
+            if (getSubObjState(gVehicleManager, (s32) arg0) != 0xA)
             {
                 func_802AFEC8(gVehicleManager, (s32) arg0, 0xA);
                 updateVehicleAimPoint(arg0, &sp39C);
@@ -637,7 +637,7 @@ s32 __repair_phase_temp_s0;
                     M2C_FIELD(&sp1C0[0], s32 *, 0x10) = (s32) (((Rec_func_802E557C_hoist_D_80327C38 *) hoist_D_80327C38)->m10);
                     M2C_FIELD(&sp1C0[0], s32 *, 0x14) = (s32) (((Rec_func_802E557C_hoist_D_80327C38 *) hoist_D_80327C38)->m14);
                     M2C_FIELD(&sp1C0[0], s32 *, 0x18) = (s32) (((Rec_func_802E557C_hoist_D_80327C38 *) hoist_D_80327C38)->m18);
-                    playMusicTrack(gVehicleManager + 0x6B8, 0x1A, (&sp1C0[0])[sTuningIndex]);
+                    playMusicTrack(gVehicleManager + 0x6B8, 0x1A, (&sp1C0[0])[sMusicVolumeLevel]);
                 }
                 if (getObjectSlot(gVehicleManager, 1) != arg0)
                 {
@@ -831,7 +831,7 @@ s32 __repair_phase_temp_s0;
                 updateEmitterMtx(gVehicleManager + 0x8F4, temp_s0_4, &sp39C);
                 (((Rec_func_802E557C_arg0 *) arg0)->m790) = 1U;
             }
-            if (func_802AECE0(gVehicleManager, (s32) arg0) != 0xA)
+            if (getSubObjState(gVehicleManager, (s32) arg0) != 0xA)
             {
                 func_802AFEC8(gVehicleManager, (s32) arg0, 0xA);
                 (((Rec_func_802E557C_arg0 *) arg0)->m5F4) = (f32) (arg1 + 0.25f);

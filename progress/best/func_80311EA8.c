@@ -3,7 +3,7 @@ typedef struct Rec { f32 x; f32 y; f32 z; } Rec;
 void gfxPopMatrix(void);
 f32 uvGfxStatePush(void);
 f32 vec2Dist(f32, f32);
-s32 func_802AECE0(u8 *, s32);
+s32 getSubObjState(u8 *, s32);
 f32 getVehicleHeading(void *);
 void math_mtx4Identity(f32 *);
 void drawRotatedViewMatrix(f32 *);
@@ -42,7 +42,7 @@ void func_80311EA8(u8 *arg0) {
     drawRotatedViewMatrix(sp118);
     uvGfxStateSetFlags(0x04E20000);
     obj = getObjectSlot(gVehicleManager, 1);
-    type = func_802AECE0(gVehicleManager, (s32)obj);
+    type = getSubObjState(gVehicleManager, (s32)obj);
     if (type == 5 || type == 0xB) {
         sp108 = getAuxSlot(gVehicleManager, 1);
         sub = *(u8 **)(obj + 0x1A0);

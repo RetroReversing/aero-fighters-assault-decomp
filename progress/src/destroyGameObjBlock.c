@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free(s32);                         /* extern */
+M2C_UNK systemHeapFree(s32);                         /* extern */
 M2C_UNK destroySelectTwoPlayerAlt2(s32, M2C_UNK, s32);           /* extern */
 
 /* Destroys the sub-object at +0x1A0 of a game object block (skipped for the -0x180 sentinel), then frees the block if bit 0 of freeFlag is set. */
@@ -21,7 +21,7 @@ void destroyGameObjBlock(s32 obj, s32 freeFlag) {
             destroySelectTwoPlayerAlt2(obj + 0x1A0, 2, obj);
         }
         if (freeFlag & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

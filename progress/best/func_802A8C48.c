@@ -21,7 +21,7 @@ void allocPoolObj(s32 *); /* matched callee */
 void allocPartPool(s32 *); /* matched callee */
 void allocPoolObjD8(s32 *); /* matched callee */
 void allocStagePool(s32 *); /* matched callee */
-void func_802A3DF0(void **); /* matched callee */
+void allocPoolSubObject(void **); /* matched callee */
 void allocBigPoolObj(s32 *); /* matched callee */
 void allocPoolObject(void **); /* matched callee */
 void allocWorldPool(s32 *); /* matched callee */
@@ -37,7 +37,7 @@ void allocPoolObject6(void **); /* matched callee */
 void allocMiscPool(s32 *); /* matched callee */
 void allocPoolObjectB(void **); /* matched callee */
 void allocWorldStateInto(s32 *); /* matched callee */
-void func_802A46D8(void **); /* matched callee */
+void allocPoolObjectWithHeapFallback(void **); /* matched callee */
 void allocWorldStateLargeInto(s32 *); /* matched callee */
 void allocPoolObjectC(void **); /* matched callee */
 M2C_UNK allocSmallPool(s32 *, void *);               /* extern */
@@ -120,7 +120,7 @@ case 38: goto switch_1_38;
             func_80308774(sp98, 0);
             break;
         case 16:                                    /* switch 1 */
-            func_802A3DF0(&sp94);
+            allocPoolSubObject(&sp94);
             spBC = sp94;
             func_80308774((s32) sp94, 0);
             break;
@@ -200,7 +200,7 @@ case 38: goto switch_1_38;
             func_80308774(sp58, 0);
             break;
         case 23:                                    /* switch 1 */
-            func_802A46D8(&sp54);
+            allocPoolObjectWithHeapFallback(&sp54);
             spBC = sp54;
             func_80308774((s32) sp54, 0);
             break;

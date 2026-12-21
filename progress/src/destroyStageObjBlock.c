@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK destroyObjCore(void *, M2C_UNK);             /* extern */
 M2C_UNK freeObjDobjIdsAndReset();                            /* extern */
 M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 extern M2C_UNK D_80340780;
 
 /* Tears down a stage object's vtable, its two sub-objects and base, and frees the block when flags bit 0 is set (NULL-safe). */ void destroyStageObjBlock(u8 *obj, s32 flags) {
@@ -30,7 +30,7 @@ extern M2C_UNK D_80340780;
         destroySubObject(obj + 0x2F0, 2);
         destroyObjCore(obj, 0);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

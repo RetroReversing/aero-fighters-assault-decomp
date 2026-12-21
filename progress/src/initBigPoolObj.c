@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(u32);
+void *systemHeapMalloc(u32);
 s32 systemHeapForEachBlock(void *, s32, s32, s32 *);
 s32 initPoolObject(void *);
 s32 initCompositeObject(void *);
@@ -7,7 +7,7 @@ extern s32 D_80346A00;
 extern s32 allocInitVehicleObject;
 
 /* Initializes a big pool object (0x4A38 bytes), allocating it when obj is NULL; sets its vtable, inits the pool and composite sub-objects, and runs the block-init callback. */ void *initBigPoolObj(void *obj) {
-    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0x4A38)) != NULL)) {
+    if ((obj != NULL) || ((obj = systemHeapMalloc(0x4A38)) != NULL)) {
         allocInitSubObjectHdr(obj);
         *(s32 **)((u8 *)obj + 0x6C) = &D_80346A00;
         initPoolObject((u8 *)obj + 0x70);

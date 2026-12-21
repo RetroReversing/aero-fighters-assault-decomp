@@ -1,11 +1,11 @@
-void *SystemHeap_Malloc(s32, void *);
+void *systemHeapMalloc(s32, void *);
 void math_mtx4Identity(void *, void *);
 extern s32 gBaseObjDtorVtable;
 extern f32 D_80342BB0;
 extern f32 D_80342BB4;
 
 /* Allocates an actor from the system heap if none is given, then sets its vtable, default timers, speeds and identity matrix. */ void *initActorBase(void *actor) {
-    if ((actor != NULL) || ((actor = SystemHeap_Malloc(0xDC, actor)) != NULL)) {
+    if ((actor != NULL) || ((actor = systemHeapMalloc(0xDC, actor)) != NULL)) {
         *(s32 **)((s8 *)actor + 0xD8) = &gBaseObjDtorVtable;
         *(s32 *)((s8 *)actor + 0) = 0;
         *(s8 *)((s8 *)actor + 0x1C) = 0;

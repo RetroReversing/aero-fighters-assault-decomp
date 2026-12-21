@@ -1,7 +1,7 @@
 typedef struct { s32 w[16]; } Buf64;
 
 s32 emitGfxStateDl(s32);
-s32 func_80222FE0(s32, s32, s32, s32, s32);
+s32 queueMatrixCmd(s32, s32, s32, s32, s32);
 s32 gfxPopMatrix(void);
 f32 f32Sqrt(f32, f32);
 
@@ -74,7 +74,7 @@ void func_8022F7F4(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg
         }
         var_s3 += 1;
         sp = *(Buf64 *)((u8 *)*(s32 *)((u8 *)arg0 + 4) + (i << 6));
-        func_80222FE0(sp.w[0], sp.w[1], sp.w[2], sp.w[3], 1);
+        queueMatrixCmd(sp.w[0], sp.w[1], sp.w[2], sp.w[3], 1);
         if (var_s0 != 0) {
             for (k = 0; k < *(u8 *)((u8 *)temp_s1 + 4); k++) {
                 emitGfxStateDl(*(s32 *)((u8 *)temp_s1 + 0) + k * 0x10);

@@ -1,5 +1,5 @@
 s32 initSubObjectSlot(void *);
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 allocActorWithMode(void *);
 s32 ensureSubObjectSlot(void *);
 s32 initObjectBase(void *);
@@ -7,7 +7,7 @@ s32 initAuxSubObject(void *);
 extern s32 gObjectVtable;
 
 /* Initializes an object in place, or allocates a new 0xF34-byte object when obj is NULL; sets its vtable and initializes its sub-object slots. Returns the object. */ void *initOrAllocObject(void *obj) {
-    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0xF34)) != NULL)) {
+    if ((obj != NULL) || ((obj = systemHeapMalloc(0xF34)) != NULL)) {
         initObjectBase(obj);
         *(s32 *)((s8 *)obj + 0x1A0) = (s32)&gObjectVtable;
         allocActorWithMode((s8 *)obj + 0x1A4);

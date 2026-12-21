@@ -20,7 +20,7 @@ s32 searchFloatTableBelow(void *, f32);                     /* extern */
 M2C_UNK func_8021C5AC(void *, void *, s32);         /* extern */
 M2C_UNK func_8021C9C0(void *, void *, s32, f32, f32); /* extern */
 M2C_UNK uploadModelMtx(M2C_UNK *);                   /* extern */
-M2C_UNK func_802223E0(u16);                         /* extern */
+M2C_UNK appendGfxWindowSetup(u16);                         /* extern */
 M2C_UNK setDisplayModeEnabled(M2C_UNK);                     /* extern */
 M2C_UNK setFrustumMatrix(f32, f32, M2C_UNK *, f32, f32, f32, f32, f32, f32); /* extern */
 f32 f32Sqrt(f32, u16);                        /* extern */
@@ -61,7 +61,7 @@ char *__repair_addr;
     u8 *temp_v1_3;
 
     if (gActiveEntityCount != 0) {
-        func_802223E0(M2C_FIELD(arg0, u16 *, 6));
+        appendGfxWindowSetup(M2C_FIELD(arg0, u16 *, 6));
         setDisplayModeEnabled(1);
         var_s3 = 0;
         if ((s32) gActiveEntityCount > 0) {

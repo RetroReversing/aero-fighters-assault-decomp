@@ -23,7 +23,7 @@ void uvVtxSavePos(void); /* matched callee */
 void gfxPopMatrix(void); /* matched callee */
 void uvGfxStatePush(void); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-s32 func_802AECE0(u8 *, s32); /* matched callee */
+s32 getSubObjState(u8 *, s32); /* matched callee */
 f32 func_802E6E2C(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void setTextRgba(u8, u8, u8, u8); /* matched callee */
@@ -103,7 +103,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
         temp_a2 = M2C_FIELD(arg0, M2C_UNK **, 4);
         temp_a1 = M2C_FIELD(temp_a2, M2C_UNK **, 0x1A0);
         sp58 = M2C_FIELD(temp_a1, f32 (**)(void *, void *, void *), 0x84)(M2C_FIELD(temp_a1, s16 *, 0x80) + temp_a2, temp_a1, temp_a2);
-        if (func_802AECE0(M2C_FIELD(arg0, u8 **, 0), (s32) M2C_FIELD(arg0, M2C_UNK **, 4)) == 0xB) {
+        if (getSubObjState(M2C_FIELD(arg0, u8 **, 0), (s32) M2C_FIELD(arg0, M2C_UNK **, 4)) == 0xB) {
             temp_a2_2 = M2C_FIELD(arg0, M2C_UNK **, 4);
             if (((M2C_FIELD(temp_a2_2, u16 *, 0x10)) == 0) || ((M2C_FIELD(temp_a2_2, u16 *, 0x10)) == 1)) {
                 arg2 += sp58 - arg2;
@@ -152,7 +152,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
             if ((M2C_FIELD(temp_a1_2, u16 *, 0x10)) != 2) {
 
             }
-        } else if (func_802AECE0(M2C_FIELD(arg0, u8 **, 0), (s32) temp_a1_2) != 0xB) {
+        } else if (getSubObjState(M2C_FIELD(arg0, u8 **, 0), (s32) temp_a1_2) != 0xB) {
             mtxRotateAxis(&spE0, -(sp58 - (arg2 * 0.5f)), 0x7A);
         }
         func_80222E98(&spE0, 1);
@@ -180,7 +180,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
                 }
                 mtxRotateAxis(&spE0, arg2 + var_fv0, 0x7A);
             }
-        } else if (func_802AECE0(M2C_FIELD(arg0, u8 **, 0), (s32) temp_a1_3) == 0xB) {
+        } else if (getSubObjState(M2C_FIELD(arg0, u8 **, 0), (s32) temp_a1_3) == 0xB) {
             if (spA7 != 0) {
                 var_fv0_2 = D_803416A4;
             } else {
@@ -241,7 +241,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
                 }
                 mtxRotateAxis(&spE0, arg2 + var_fv0_4, 0x7A);
             }
-        } else if (func_802AECE0(M2C_FIELD(arg0, u8 **, 0), (s32) temp_a1_4) == 0xB) {
+        } else if (getSubObjState(M2C_FIELD(arg0, u8 **, 0), (s32) temp_a1_4) == 0xB) {
             if (spA7 != 0) {
                 var_fv0_5 = D_803416B8;
             } else {

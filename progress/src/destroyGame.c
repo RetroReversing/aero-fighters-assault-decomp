@@ -21,10 +21,10 @@ M2C_UNK destroyGameSubObjs(void *, M2C_UNK);             /* extern */
 M2C_UNK releaseDestroyableObj(void *, M2C_UNK);             /* extern */
 M2C_UNK teardownStageState();                            /* extern */
 M2C_UNK freeSpriteSetAndBuffer(void *, M2C_UNK);             /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
-M2C_UNK func_802CD3C8(void *, M2C_UNK);             /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
+M2C_UNK freeSystemHeapIfFlagged(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyVehicle(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802E9ABC(void *, M2C_UNK);             /* extern */
+M2C_UNK freeSystemHeapIfFlaggedAlt(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyGameObjBlock(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyObjSubBlock(void *, M2C_UNK);             /* extern */
 M2C_UNK detachObjLinkAndFree(void *, M2C_UNK);             /* extern */
@@ -52,11 +52,11 @@ extern M2C_UNK D_80326048;
         destroyVehicle(game + 0x4E3C, 2);
         freeSpriteSetAndBuffer(game + 0x4B88, 2);
         destroyVehicle(game + 0x365C, 2);
-        func_802E9ABC(game + 0x362C, 2);
+        freeSystemHeapIfFlaggedAlt(game + 0x362C, 2);
         releaseDestroyableObj(game + 0x3570, 2);
         destroySelectTwoPlayer(game + 0x340C, 2);
         detachObjLinkAndFree(game + 0x3350, 2);
-        func_802CD3C8(game + 0x32BC, 2);
+        freeSystemHeapIfFlagged(game + 0x32BC, 2);
         if (game != (void *)-0x3230) {
             destroySelectTwoPlayerAlt2(game + 0x3288, 2);
         }
@@ -67,7 +67,7 @@ extern M2C_UNK D_80326048;
         destroyGameSubObjs(game + 0x78, 2);
         destroyObjSubBlock(game + 0x10, 2);
         if (flags & 1) {
-            SystemHeap_Free(game);
+            systemHeapFree(game);
         }
     }
 }

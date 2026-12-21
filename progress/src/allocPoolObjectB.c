@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 void *allocAligned8();
 void fault_assert();
-void *SystemHeap_Malloc();
+void *systemHeapMalloc();
 void allocInitSubObjectHdr();
 void func_8028D20C();
 extern u8 D_80325270[];
@@ -34,7 +34,7 @@ extern s32 gPoolBytesUsed;
         fault_assert(D_80325270, D_80325278, 0x2E);
     }
     obj = *slot;
-    if (obj != NULL && (obj != NULL || (obj = SystemHeap_Malloc(0x2A8)) != NULL)) {
+    if (obj != NULL && (obj != NULL || (obj = systemHeapMalloc(0x2A8)) != NULL)) {
         allocInitSubObjectHdr(obj);
         *(void **)((char *)obj + 0x6C) = poolObjectVtableB;
         func_8028D20C((char *)obj + 0x70);

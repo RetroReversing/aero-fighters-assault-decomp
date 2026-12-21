@@ -13,7 +13,7 @@ s32 __osIdCheckSum(u8 *, u16 *, u16 *);
 s32 __osRepairPackId(void *, u8 *, u8 *);
 s32 __osCheckPackId(void *, u8 *);
 s32 __osPfsSelectBank(void);
-s32 func_80245710(s32, s32, s32, u8 *);
+s32 pfsReadBlock(s32, s32, s32, u8 *);
 
 s32 func_80238B90(void *arg0) {
     u32 sp84;
@@ -37,7 +37,7 @@ s32 func_80238B90(void *arg0) {
             return ret;
         }
     }
-    ret = func_80245710(*(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8), 1, (u8 *)&sp60);
+    ret = pfsReadBlock(*(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8), 1, (u8 *)&sp60);
     if (ret != 0)
     {
         return ret;
@@ -93,7 +93,7 @@ s32 func_80238B90(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x5C) = ((ret * 8) + 8) + (ret * 8);
     *(s32 *)((u8 *)arg0 + 0x54) = 8;
     *(u8 *)((u8 *)arg0 + 0x64) = temp_t7;
-    ret = func_80245710(*(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8), 7, (u8 *)arg0 + 0x2C);
+    ret = pfsReadBlock(*(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8), 7, (u8 *)arg0 + 0x2C);
     if (ret != 0)
     {
         return ret;

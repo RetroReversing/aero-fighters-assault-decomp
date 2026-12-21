@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(u32);
+void *systemHeapMalloc(u32);
 s32 systemHeapForEachBlock(void *, s32, s32, s32 *);
 s32 createProximityWarningObj(void *);
 s32 allocInitSubObjectHdr(void *);
@@ -7,7 +7,7 @@ extern s32 D_80344E50;
 extern s32 allocVehicleBaseAlt;
 
 /* Initializes an aux pool object (0x4174 bytes), allocating it when obj is NULL; sets its vtable, runs sub-object init and creates the proximity warning object. */ void *initAuxPoolObject(void *obj) {
-    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0x4174)) != NULL)) {
+    if ((obj != NULL) || ((obj = systemHeapMalloc(0x4174)) != NULL)) {
         allocInitSubObjectHdr(obj);
         *(s32 **)((u8 *)obj + 0x6C) = &D_80344E50;
         initAuxSubObject((u8 *)obj + 0x84);

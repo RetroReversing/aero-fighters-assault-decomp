@@ -3,7 +3,7 @@ void freeVehicleDobjId(void *);
 void destroySubObject(s32, s32);
 void destroyLinkedObject(void *, s32);
 void teardownObjBase(void *, s32);
-void SystemHeap_Free(s32);
+void systemHeapFree(s32);
 
 /* Destroys a vehicle's base object: clears its vtable, tears down its sub-objects and linked object, and frees the block when freeFlags bit 0 is set. */ void destroyVehicleBase(void *vehicle, s32 freeFlags) {
     if (vehicle != NULL) {
@@ -14,7 +14,7 @@ void SystemHeap_Free(s32);
         destroyLinkedObject((void *)((s8 *)vehicle + 0x1A4), 2);
         teardownObjBase(vehicle, 0);
         if (freeFlags & 1) {
-            SystemHeap_Free((s32)vehicle);
+            systemHeapFree((s32)vehicle);
         }
     }
 }

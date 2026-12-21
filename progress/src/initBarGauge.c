@@ -1,4 +1,4 @@
-extern void *SystemHeap_Malloc(s32);
+extern void *systemHeapMalloc(s32);
 extern s32 systemHeapForEachBlock(void *, s32, s32, void *);
 extern s32 initHudBase(void *);
 extern f32 D_8034791C;
@@ -6,7 +6,7 @@ extern void func_8028A440(void);
 
 /* Allocates (if needed) and initialises a HUD bar gauge: sets its sprite block, default size, colours and value, and starts it at full scale. */ void *initBarGauge(u8 *gauge) {
     f32 unit;
-    if ((gauge != NULL) || ((gauge = (u8 *)SystemHeap_Malloc(0x11C)) != NULL)) {
+    if ((gauge != NULL) || ((gauge = (u8 *)systemHeapMalloc(0x11C)) != NULL)) {
         initHudBase(gauge);
         systemHeapForEachBlock(gauge + 0xEC, 4, 0xC, (void *)&func_8028A440);
         *(s16 *)(gauge + 0) = 0x1E;

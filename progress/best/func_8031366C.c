@@ -13,7 +13,7 @@ void drawShadowedText();
 s32 flushSpriteDrawRequests();
 s32 func_8023072C();
 s32 getAuxSlot();
-s32 func_802AFD20();
+s32 isObjFlagSet();
 s32 setEmitterActive();
 s32 drawPlayfieldOverlay();
 s32 func_80311EA8();
@@ -33,7 +33,7 @@ void func_8031366C(u8 *arg0) {
     sp5C = temp_a0;
     sp58 = getAuxSlot(temp_a0, 1);
     sp54 = NULL;
-    if (func_802AFD20(temp_a0) == 0) {
+    if (isObjFlagSet(temp_a0) == 0) {
         temp_t6 = *(u16 *)(arg0 + 0x618);
         if (temp_t6 < 7U) {
             switch (temp_t6) {

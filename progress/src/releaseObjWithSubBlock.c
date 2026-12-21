@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 resetSubBlockState(s32 obj);
-s32 SystemHeap_Free();
+s32 systemHeapFree();
 s32 releaseSubBlockObjAndFree();
 
 /* Resets and tears down the sub-block at +0x6C of obj, then frees obj when bit 0 of freeFlags is set. */
@@ -21,7 +21,7 @@ void releaseObjWithSubBlock(s32 obj, s32 freeFlags) {
         resetSubBlockState(obj);
         releaseSubBlockObjAndFree(obj + 0x6C, 2);
         if (freeFlags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

@@ -1,13 +1,13 @@
 extern void *D_80343490;
 extern void allocInitDerivedObj();
 extern void allocInitDerivedObjSmall();
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 void allocInitSubObjectHdr(void *);
 void allocGameState(void *);
 void systemHeapForEachBlock(void *, s32, s32, void *);
 
 /* Returns the world state block, allocating its 0x7FD0-byte block first if none is given, and initialises its sub-state tables. */ void *allocWorldState(void *world) {
-    if ((world != NULL) || ((world = SystemHeap_Malloc(0x7FD0)) != NULL)) {
+    if ((world != NULL) || ((world = systemHeapMalloc(0x7FD0)) != NULL)) {
         allocInitSubObjectHdr(world);
         *(void **)((s8 *)world + 0x6C) = &D_80343490;
         allocGameState((s8 *)world + 0x70);

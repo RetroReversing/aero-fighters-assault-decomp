@@ -5,7 +5,7 @@ M2C_UNK func_8021D228(s32, M2C_UNK, f32 *, M2C_UNK);
 M2C_UNK func_8029DF08(void *);
 M2C_UNK drawPauseMenu(void *, M2C_UNK);
 M2C_UNK drawScreenFrame(void *, M2C_UNK);
-s32 func_802AFD20(void *);
+s32 isObjFlagSet(void *);
 s32 func_802BCC2C(void *);
 M2C_UNK drawTargetHud(void *, s32, s32, M2C_UNK);
 M2C_UNK func_802D7314(void *);
@@ -68,7 +68,7 @@ extern u8 sGameMode;
         M2C_FIELD(state, f32 *, 0x7188) = (f32) M2C_FIELD(state, f32 *, 0x71C0);
         M2C_FIELD(state, f32 *, 0x71A4) = 80.0f;
         M2C_FIELD(state, f32 *, 0x71A8) = 8.0f;
-        if ((func_802BCC2C(state + 0x6368) != 0) && (func_802AFD20(state) == 0)) {
+        if ((func_802BCC2C(state + 0x6368) != 0) && (isObjFlagSet(state) == 0)) {
             if ((M2C_FIELD(state, s32 *, 0x65B4) == 5) || (M2C_FIELD(state, s32 *, 0x65B4) == 0xB) || (M2C_FIELD(state, s32 *, 0x65B4) == 9)) {
                 drawTargetHud(state + 0x6368, M2C_FIELD(state, s32 *, 0x32A8), M2C_FIELD(state, s32 *, 0x32B0), 1);
             } else {

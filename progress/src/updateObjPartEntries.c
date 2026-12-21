@@ -1,5 +1,5 @@
 s32 addPartEntry(void *, s32, s32, s32);
-s32 func_8030347C(void *);
+s32 resetPartList(void *);
 s32 tryQueueSentence(void *);
 s32 getVehicleState(void *);
 
@@ -13,13 +13,13 @@ s32 getVehicleState(void *);
     enabled = enabledFlag;
     partList = obj + 0xC98;
     if (enabled != 0) {
-        func_8030347C(partList);
+        resetPartList(partList);
         enabled = 4;
         if (getVehicleState(obj) == enabled) {
             if (useAltEntry != 0) {
                 addPartEntry(partList, 0x44, 0x3DCCCCCD, 0x3F800000);
             } else {
-                func_8030347C(partList);
+                resetPartList(partList);
                 addPartEntry(partList, 0x44, 0x3DCCCCCD, 0x3F800000);
             }
         } else if (getVehicleState(obj) == 2) {

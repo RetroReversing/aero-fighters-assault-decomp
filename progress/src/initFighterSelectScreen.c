@@ -39,7 +39,7 @@ s32 uvSprtGetId(void);
 s32 applySpriteProps(s32, s32, s32, s32, s32, s32, s32);
 s32 setSelectorParams(s16, s32, s32, s32, s32);
 s32 mtxRotateAxis(f32 *, s32, s32);
-s32 func_802FBC84(void);
+s32 initFighterSelectSlots(void);
 s32 fillTileMap(s32, s32, s32);
 
 /* Resets a fighter-select screen object and builds its two 3D panel models with their transforms and the counter objects. */ s32 initFighterSelectScreen(Struct802FBF74 *screen, s32 screenId) {
@@ -58,7 +58,7 @@ s32 fillTileMap(s32, s32, s32);
     screen->unkB0 = screen->unkA4 + 1;
     screen->unk160 = 1;
     screen->unk162 = 1;
-    func_802FBC84();
+    initFighterSelectSlots();
     loadLevelDs(4);
     loadLevelDs(0x18);
     loadLevelDs(9);

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK destroyObjBase(void *, M2C_UNK);             /* extern */
 M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK releaseObjDobjSlot();                            /* extern */
 extern M2C_UNK D_80345FD0;
 
@@ -33,7 +33,7 @@ extern M2C_UNK D_80345FD0;
         destroySubObject(obj + 0x448, 2);
         destroyObjBase(obj, 0);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

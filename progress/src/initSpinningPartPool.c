@@ -1,9 +1,9 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 systemHeapForEachBlock(void *, s32, s32, s32 *);
 extern s32 initSpinningPart;
 /* Allocates a 0x884-byte spinning-part pool if none is given, initializes its 15 part blocks at +0x14, and sets the pool's flag and float fields. */ void *initSpinningPartPool(void *pool)
 {
-  if ((pool != NULL) || ((pool = SystemHeap_Malloc(0x884)) != NULL))
+  if ((pool != NULL) || ((pool = systemHeapMalloc(0x884)) != NULL))
   {
     systemHeapForEachBlock((s8 *) pool + 0x14, 0xF, 0x90, &initSpinningPart);
     *((s8 *) ((s8 *) pool + 0)) = 0;

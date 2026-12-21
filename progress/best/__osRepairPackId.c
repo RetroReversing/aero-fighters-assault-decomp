@@ -1,8 +1,8 @@
 s32 osGetCount();
 s32 __osIdCheckSum();
 s32 __osPfsSelectBank();
-s32 func_80245710();
-s32 func_80246660();
+s32 pfsReadBlock();
+s32 pfsWriteBlock();
 
 s32 __osRepairPackId(u8 *arg0, u8 *arg1, u8 *arg2) {
     u8 buf[32];
@@ -40,7 +40,7 @@ s32 __osRepairPackId(u8 *arg0, u8 *arg1, u8 *arg2) {
         if (ret != 0) {
             return ret;
         }
-        ret = func_80245710(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 0, buf);
+        ret = pfsReadBlock(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 0, buf);
         if (ret != 0) {
             return ret;
         }
@@ -48,11 +48,11 @@ s32 __osRepairPackId(u8 *arg0, u8 *arg1, u8 *arg2) {
         for (i = 1; i < 32; i++) {
             buf[i] = ~buf[i];
         }
-        ret = func_80246660(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 0, buf, 0);
+        ret = pfsWriteBlock(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 0, buf, 0);
         if (ret != 0) {
             return ret;
         }
-        ret = func_80245710(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 0, buf2);
+        ret = pfsReadBlock(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 0, buf2);
         if (ret != 0) {
             return ret;
         }
@@ -70,7 +70,7 @@ s32 __osRepairPackId(u8 *arg0, u8 *arg1, u8 *arg2) {
             if (ret != 0) {
                 return ret;
             }
-            ret = func_80245710(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 0, buf);
+            ret = pfsReadBlock(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 0, buf);
             if (ret != 0) {
                 return ret;
             }
@@ -99,12 +99,12 @@ s32 __osRepairPackId(u8 *arg0, u8 *arg1, u8 *arg2) {
     tbl[2] = 4;
     tbl[3] = 6;
     for (i = 0; i < 4; i++) {
-        ret = func_80246660(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), tbl[i], arg2, 1);
+        ret = pfsWriteBlock(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), tbl[i], arg2, 1);
         if (ret != 0) {
             return ret;
         }
     }
-    ret = func_80245710(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 1, buf);
+    ret = pfsReadBlock(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 1, buf);
     if (ret != 0) {
         return ret;
     }

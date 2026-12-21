@@ -1,5 +1,5 @@
 s32 freeObjDobjIdsAndReset();
-s32 SystemHeap_Free();
+s32 systemHeapFree();
 s32 releaseDebrisObj();
 s32 teardownObjBase();
 extern char D_8033EB40[];
@@ -14,7 +14,7 @@ extern char D_8033EB40[];
     teardownObjBase(obj, 0);
     if (flags & 1)
     {
-      SystemHeap_Free(obj);
+      systemHeapFree(obj);
     }
   }
 }

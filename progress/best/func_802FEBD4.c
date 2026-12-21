@@ -9,7 +9,7 @@ s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 s32 fillTileMap(s32, s32, s32);
 s32 loadCraftSideLevels();
 extern s32 D_803291F4[];
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 s32 func_802FEBD4(void *arg0, void *arg1, f32 arg2) {
     s8 *q;
@@ -44,7 +44,7 @@ s32 func_802FEBD4(void *arg0, void *arg1, f32 arg2) {
     ((s8 *)arg0 + 0x7FFF)[0x1AFD - 0x7FFF + 0x7FFF - 0x7FFF] = 0;
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     *(Blk7 *)sp34 = *(Blk7 *)D_803291F4;
-    playMusicTrack(*(s32 **)((s8 *)arg0 + 0x14) + 0x6B8, 0xF, sp34[sTuningIndex]);
+    playMusicTrack(*(s32 **)((s8 *)arg0 + 0x14) + 0x6B8, 0xF, sp34[sMusicVolumeLevel]);
     fillTileMap(0, 0, 0);
     return 1;
 }

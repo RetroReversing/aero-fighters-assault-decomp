@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK destroyVehicleSubObj(void *, M2C_UNK);             /* extern */
 M2C_UNK resetVehicleSubObjects();                            /* extern */
 M2C_UNK releaseObjHandlers(void *, M2C_UNK);             /* extern */
@@ -75,7 +75,7 @@ void destroyVehicle(u8 *vehicle, s32 flags) {
         destroyVehicleSubObj(vehicle + 0x1A4, 2);
         teardownObjBase(vehicle, 0);
         if (flags & 1) {
-            SystemHeap_Free(vehicle);
+            systemHeapFree(vehicle);
         }
     }
 }

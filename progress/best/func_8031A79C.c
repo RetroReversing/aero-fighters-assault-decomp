@@ -21,7 +21,7 @@ s32 getFxRecord(int); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK debugPrintf(); /* extern */
 f32 randomUnitFloat();                                /* extern */
-s8 func_802AFD20(s32);                              /* extern */
+s8 isObjFlagSet(s32);                              /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 M2C_UNK transformVec3ByMtx(f32 *, f32 *, f32 *);         /* extern */
 extern s32 gSlotBase;
@@ -110,5 +110,5 @@ void func_8031A79C(s32 arg0) {
             var_s0 += 1;
         } while (var_s0 < getFxCount());
     }
-    gFxPaused = func_802AFD20(spD4);
+    gFxPaused = isObjFlagSet(spD4);
 }

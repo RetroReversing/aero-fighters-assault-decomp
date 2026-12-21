@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-M2C_UNK SystemHeap_Free(void *);
+M2C_UNK systemHeapFree(void *);
 M2C_UNK noopObjHandler();
 extern M2C_UNK gObjBaseVtable;
 
@@ -20,7 +20,7 @@ void teardownObjBase(void *obj, s32 flags) {
         M2C_FIELD(obj, M2C_UNK **, 0x1A0) = &gObjBaseVtable;
         noopObjHandler();
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

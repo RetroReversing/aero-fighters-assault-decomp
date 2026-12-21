@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free(s32);                         /* extern */
+M2C_UNK systemHeapFree(s32);                         /* extern */
 M2C_UNK releaseAllSoundSlots();                            /* extern */
 
 /* Releases all sound slots if block is non-NULL, and frees the block when bit 0 of flags is set. */
@@ -20,7 +20,7 @@ void releaseSoundBlock(s32 block, s32 flags) {
     if (block != 0) {
         releaseAllSoundSlots();
         if (flags & 1) {
-            SystemHeap_Free(block);
+            systemHeapFree(block);
         }
     }
 }

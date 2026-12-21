@@ -37,7 +37,7 @@ M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK gfxSetRenderMode(f32, f32, s32);               /* extern */
 M2C_UNK mtxInvertRigid(M2C_UNK *, void *);           /* extern */
 f32 func_8023CE00(f32, f32);                        /* extern */
-s32 func_802AFD20(s32);                             /* extern */
+s32 isObjFlagSet(s32);                             /* extern */
 M2C_UNK func_803201F0(f32 *, f32 *, f32 *);         /* extern */
 extern s32 gSlotBase;
 extern f32 D_80347770;
@@ -427,7 +427,7 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
                             sp240[2] *= temp_fv1_7;
                         }
                     }
-                    if ((M2C_FIELD(arg0, s32 *, 0xB4) != 0) && (func_802AFD20(sp14C) == 0)) {
+                    if ((M2C_FIELD(arg0, s32 *, 0xB4) != 0) && (isObjFlagSet(sp14C) == 0)) {
                         temp_a1_4 = M2C_FIELD(arg0, s32 *, 0xB4) + (var_s6 * 0xC);
                         M2C_FIELD(temp_a1_4, f32 *, 0) = (f32) M2C_FIELD(sp290, f32 *, 0);
                         M2C_FIELD(temp_a1_4, s32 *, 4) = (s32) M2C_FIELD(sp290, s32 *, 4);

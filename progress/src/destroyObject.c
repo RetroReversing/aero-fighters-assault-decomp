@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK uvDobjFreeId(s32);                         /* extern */
 M2C_UNK destroyObjCore(void *, M2C_UNK);             /* extern */
 M2C_UNK freeObjDobjIdsAndReset();                            /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
 extern M2C_UNK D_803403F0;
 extern void destroySubObject(void);
@@ -39,7 +39,7 @@ extern M2C_UNK destroySubObjectAndFree;
         SystemHeap_RunBlockFunc1Reverse(obj + 0x300, 6, 0x194, &destroySubObject, 0, 0);
         destroyObjCore(obj, 0);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

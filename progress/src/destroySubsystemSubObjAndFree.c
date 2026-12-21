@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 destroyDerivedSubObj();
-s32 SystemHeap_Free();
+s32 systemHeapFree();
 
 /* Tears down the derived sub-object of obj via destroyDerivedSubObj, then frees obj when bit 0 of freeFlags is set. */ void destroySubsystemSubObjAndFree(s32 obj, s32 freeFlags) {
     if (obj != 0) {
         destroyDerivedSubObj(obj, 0);
         if (freeFlags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

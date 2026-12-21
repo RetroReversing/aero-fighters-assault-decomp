@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free();                            /* extern */
+M2C_UNK systemHeapFree();                            /* extern */
 extern M2C_UNK gBaseObjDtorVtable;
 
 /* Base object destructor: if obj is non-null, installs the base dtor vtable at +0xD8 and frees the object when flags bit 0 is set. */ void baseObjDtor(void *obj, s32 flags) {
     if (obj != NULL) {
         M2C_FIELD(obj, M2C_UNK **, 0xD8) = &gBaseObjDtorVtable;
         if (flags & 1) {
-            SystemHeap_Free();
+            systemHeapFree();
         }
     }
 }

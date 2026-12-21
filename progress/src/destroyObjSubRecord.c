@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-M2C_UNK SystemHeap_Free(s32);
+M2C_UNK systemHeapFree(s32);
 M2C_UNK deleteSubObject(s32, M2C_UNK, s32);
 
 /* Releases the sub-record at obj+0x50 (the block itself is kept), then frees obj when flags bit 0 is set. Does nothing for a null obj. */
@@ -18,7 +18,7 @@ void destroyObjSubRecord(s32 obj, s32 flags) {
     if (obj != 0) {
         deleteSubObject(obj + 0x50, 2, obj);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

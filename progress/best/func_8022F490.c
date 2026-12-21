@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void gfxPopMatrix(void); /* matched callee */
 M2C_UNK emitGfxStateDl(s32);                         /* extern */
 M2C_UNK uvGfxAddLookat(M2C_UNK *);                   /* extern */
-s32 func_80222FE0(s32, s32, s32, s32, s32);         /* extern */
+s32 queueMatrixCmd(s32, s32, s32, s32, s32);         /* extern */
 M2C_UNK mtxFixedToFloat(M2C_UNK *);                   /* extern */
 extern void *gDisplayListPtr;
 extern s32 gPendingListCount;
@@ -142,7 +142,7 @@ loop_2:
             *(s32 *)(gPendingRecordList + (gPendingListCount * 4)) = temp_v0_2 + (var_s4 * 4);
             gPendingListCount += 1;
             M2C_MEMCPY_ALIGNED(sp, (((Rec_func_8022F490_arg0 *) arg0)->m4) + (var_s4 << 6), 0x40);
-            *(s32 *)((((Rec_func_8022F490_arg0 *) arg0)->m8) + temp_s0) = func_80222FE0(subroutine_arg0, subroutine_arg1, subroutine_arg2, subroutine_arg3, 1);
+            *(s32 *)((((Rec_func_8022F490_arg0 *) arg0)->m8) + temp_s0) = queueMatrixCmd(subroutine_arg0, subroutine_arg1, subroutine_arg2, subroutine_arg3, 1);
         }
         if (var_s2 != 0) {
             var_s0_2 = 0;

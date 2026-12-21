@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK destroyBlockPoolObjC(void *, M2C_UNK);
 M2C_UNK freeObjDobjIds();
-M2C_UNK SystemHeap_Free(void *);
+M2C_UNK systemHeapFree(void *);
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32);
 M2C_UNK destroyBaseObj(void *, M2C_UNK);
 extern M2C_UNK D_803408A0;
@@ -34,7 +34,7 @@ void destroyObjPools(u8 *obj, s32 flags) {
         destroyBlockPoolObjC(obj + 0x70, 2);
         destroyBaseObj(obj, 0);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

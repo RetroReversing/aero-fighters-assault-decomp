@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
+void *systemHeapMalloc(M2C_UNK);                       /* extern */
 M2C_UNK systemHeapForEachBlock(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK initHudBase(void *);                      /* extern */
 extern M2C_UNK D_8033D990;
@@ -32,7 +32,7 @@ void *func_8031FD00(void *arg0, f32 unused_parameter) {
     f32 k_255p0;
 
     var_s0 = arg0;
-    if ((arg0 != NULL) || (temp_v0 = SystemHeap_Malloc(0x1DC), var_s0 = temp_v0, (temp_v0 != NULL))) {
+    if ((arg0 != NULL) || (temp_v0 = systemHeapMalloc(0x1DC), var_s0 = temp_v0, (temp_v0 != NULL))) {
         { u8 *m = var_s0;
         initHudBase(m);
         temp_a0 = (m + 0xEC);

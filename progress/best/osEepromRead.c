@@ -10,7 +10,7 @@ extern s8 __osContLastCmd;
 
 s32 __osEepStatus(void *mq, u8 *status);
 s32 __osSiRawStartDma(s32 dir, void *buf);
-void __osPackEepReadData(u8 address);
+void packEepReadData(u8 address);
 s32 osRecvMesg(void *mq, void *msg, s32 flags);
 void osSiGetAccess(void);
 void osSiRelAccess(void);
@@ -39,7 +39,7 @@ s32 osEepromRead(void * volatile mq, u8 address, u8 * volatile buffer, f32 unuse
             __osEepStatus(mq, st);
         } while (st[2] & 0x80);
     }
-    __osPackEepReadData(address);
+    packEepReadData(address);
     ret = __osSiRawStartDma(1, &data_801144D0);
     osRecvMesg(mq, 0, 1);
     i = 0;

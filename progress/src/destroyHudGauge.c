@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK releaseGaugeResources();                            /* extern */
 M2C_UNK destroyHudGaugeObj(void *, M2C_UNK);             /* extern */
 M2C_UNK releaseSubObjAndFreeAlt(void *, M2C_UNK);             /* extern */
@@ -31,7 +31,7 @@ extern M2C_UNK gHudGaugeVtable;
         destroyHudGaugeObj(gauge + 0x80, 2);
         destroySubObjBlockCore(gauge, 0);
         if (flags & 1) {
-            SystemHeap_Free(gauge);
+            systemHeapFree(gauge);
         }
     }
 }

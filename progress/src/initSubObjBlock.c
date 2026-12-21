@@ -14,14 +14,14 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void *SystemHeap_Malloc(M2C_UNK);
+void *systemHeapMalloc(M2C_UNK);
 extern M2C_UNK gSubObjBlockVtable;
 
 /* Initializes a 0x80-byte sub-object block: uses obj if given, otherwise allocates one. Installs the vtable at +0x7C, clears the header words and sets +0x60 to -1. Returns the block, or NULL if the allocation failed. */
 void *initSubObjBlock(void *obj) {
     void *block;
 
-    if ((obj != NULL) || (block = SystemHeap_Malloc(0x80), obj = block, (block != NULL))) {
+    if ((obj != NULL) || (block = systemHeapMalloc(0x80), obj = block, (block != NULL))) {
         M2C_FIELD(obj, M2C_UNK **, 0x7C) = &gSubObjBlockVtable;
         M2C_FIELD(obj, s8 *, 0) = 0;
         M2C_FIELD(obj, s32 *, 4) = 0;

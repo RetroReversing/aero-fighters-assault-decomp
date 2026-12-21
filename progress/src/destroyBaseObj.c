@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free();                            /* extern */
+M2C_UNK systemHeapFree();                            /* extern */
 extern M2C_UNK gBaseObjVtable;
 
 /* Resets a base object's vtable at +0x6C and frees its memory when flags bit 0 is set. */ void destroyBaseObj(void *obj, s32 flags) {
     if (obj != NULL) {
         M2C_FIELD(obj, M2C_UNK **, 0x6C) = &gBaseObjVtable;
         if (flags & 1) {
-            SystemHeap_Free();
+            systemHeapFree();
         }
     }
 }

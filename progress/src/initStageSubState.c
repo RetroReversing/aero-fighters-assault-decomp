@@ -1,6 +1,6 @@
 typedef struct { s32 w[7]; } Blk7;
 extern Blk7 D_8032A674;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 s32 setChanRecordState();
 s32 setChanEnvId();
@@ -43,7 +43,7 @@ s32 loadCraftSideLevels();
     func_8030888C(stage, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     *((f32 *)(((0, *((u8 **)(stage + 0x14)))) + 0x7160)) = 3.0f;
     table = D_8032A674;
-    tableValue = *((f32 *)(((u8 *)(&table)) + (sTuningIndex * 4)));
+    tableValue = *((f32 *)(((u8 *)(&table)) + (sMusicVolumeLevel * 4)));
     playMusicTrack(*((u8 **)(stage + 0x14)) + 0x6B8, 0x11, tableValue);
     fillTileMap(0, 0, 0);
     return 1;

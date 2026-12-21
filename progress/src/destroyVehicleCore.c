@@ -1,7 +1,7 @@
 /* adapted from similar verified C in destroyPartObj in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 /* identical to destroyObjCore (matched), with its names changed by decompdecomp */
 s32 freeSlotDobjIds();
-s32 SystemHeap_Free();
+s32 systemHeapFree();
 s32 destroyPartObj();
 s32 destroyBaseObj();
 extern char D_80346FD0[];
@@ -16,7 +16,7 @@ extern char D_80346FD0[];
     destroyBaseObj(vehicle, 0);
     if (flags & 1)
     {
-      SystemHeap_Free(vehicle);
+      systemHeapFree(vehicle);
     }
   }
 }

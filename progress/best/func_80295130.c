@@ -2,7 +2,7 @@ void mtxCopy(void *, void *);
 void mtxRotateVec3(void *, void *, void *);
 void f32Sqrt(void);
 void func_80234D04(void *, void *, f32);
-void func_80287DC8(s8 *);
+void captureObjMatrix(s8 *);
 void setObjScale(void *, f32);
 void func_802957F8(void *, f32);
 void scaleChildObjIfKind1(void *, f32);
@@ -66,12 +66,12 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
               temp_v0_4 = *(s32 *)(arg0 + 0x60);
               switch (temp_v0_4) {
                 case 0xD:
-                  func_80287DC8(*(s8 **)(arg0 + 0xF0));
+                  captureObjMatrix(*(s8 **)(arg0 + 0xF0));
                   f32Sqrt();
                   setObjScale(*(s8 **)(arg0 + 0xF0), *(f32 *)(arg0 + 0xC8) * arg2);
                   break;
                 case 0x16:
-                  func_80287DC8(*(s8 **)(arg0 + 0xF0));
+                  captureObjMatrix(*(s8 **)(arg0 + 0xF0));
                   f32Sqrt();
                   setObjScale(*(s8 **)(arg0 + 0xF0), *(f32 *)(arg0 + 0xC8) * arg2);
                   spD0 = checkObjectContact(sGameState, sp40, 0x42000000, *(s32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(s32 *)(arg0 + 0x4C), 1);

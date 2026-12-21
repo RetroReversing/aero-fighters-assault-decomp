@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 systemHeapForEachBlock(void *, s32, s32, s32 *);
 s32 initSubObjectBlock(void *);
 s32 initBlockPoolObjDefaults(void *);
@@ -8,7 +8,7 @@ extern s32 func_8028A440;
 /* Initialises an object with a 100-entry block pool. Allocates the object from the system heap when obj is NULL; returns it. */
 void *allocBlockPoolObj(void *obj)
 {
-    if ((obj != NULL) || (obj = SystemHeap_Malloc(0x5A0), (obj != NULL)))
+    if ((obj != NULL) || (obj = systemHeapMalloc(0x5A0), (obj != NULL)))
     {
         initSubObjectBlock(obj);
         systemHeapForEachBlock((u8 *)obj + 0xF0, 0x64, 0xC, &func_8028A440);

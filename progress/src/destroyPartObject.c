@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK destroyPartSubObjAndFree(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyOwnedSubObjAndFree(void *, M2C_UNK);             /* extern */
 M2C_UNK destroySubObjBlockCore(void *, M2C_UNK);             /* extern */
@@ -29,7 +29,7 @@ extern M2C_UNK sPartObjVtable;
         destroyPartSubObjAndFree(obj + 0x104, 2);
         destroySubObjBlockCore(obj, 0);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

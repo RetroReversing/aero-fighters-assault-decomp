@@ -14,7 +14,7 @@ extern Blk7 D_80326ED4;
 extern f32 D_803422F0;
 extern f32 D_803422F4;
 extern f32 D_803422F8;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 /* Sets up a Leviathan boss: links it to its world, applies the scale and the fixed mount offsets, starts its idle animation, and sets its initial speed from a table entry. */ s32 initLeviathanBoss(void *boss, void *world, f32 scale) {
     f32 sp48[16];
@@ -45,7 +45,7 @@ extern u8 sTuningIndex;
     mtxCopy((s8 *)sub + 0x4DD4, sp48);
     func_802AFFF8((*(s32 **)((s8 *)boss + 0x70)), 0x41F00000);
     sp24 = D_80326ED4;
-    fraction = *(f32 *)((s8 *)&sp24 + sTuningIndex * 4);
+    fraction = *(f32 *)((s8 *)&sp24 + sMusicVolumeLevel * 4);
     playMusicTrack((s8 *)(*(s32 **)((s8 *)boss + 0x70)) + 0x6B8, 0x17, fraction);
     func_80309CC8(0, 0, 0);
     updateControllerChannels();

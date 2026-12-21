@@ -1,6 +1,6 @@
 s32 testStateFlags(s32, s32);
 s32 isButtonJustPressed(s32, s32);
-s32 func_802AECE0(s32, void *);
+s32 getSubObjState(s32, void *);
 s32 actorDispatchMode(void *, s32, s32);
 s32 func_802C5974(void *, void *, void *);
 s32 updateMountLockFlag(void *, void *, void *);
@@ -19,7 +19,7 @@ extern s32 gVehicleManager;
 {
   u8 modeIdx;
   s32 inputMask;
-  if (func_802AECE0(gVehicleManager, tank) != 0)
+  if (getSubObjState(gVehicleManager, tank) != 0)
   {
     modeIdx = (*((s32 *) (tank + 0x20))) & 0xFF;
     if (modeIdx == 0)

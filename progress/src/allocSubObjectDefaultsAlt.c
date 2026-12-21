@@ -1,11 +1,11 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 volatile unsigned long initSubObjectBlock(void *);
 s32 initSubObjectDefaults(void *);
 extern s32 D_8032C120;
 
 /* Like allocSubObjectDefaults, with different defaults (timers 2.0 and 2.5, rate 0xF): uses the given 0xF0-byte block or allocates one, then returns it. */
 void *allocSubObjectDefaultsAlt(void *block) {
-    if ((block != NULL) || ((block = SystemHeap_Malloc(0xF0)), block != NULL)) {
+    if ((block != NULL) || ((block = systemHeapMalloc(0xF0)), block != NULL)) {
         initSubObjectBlock(block);
         *(s32 *)((s8 *)block + 0xB4) = 0;
         *(s16 *)((s8 *)block + 0xBC) = 8;

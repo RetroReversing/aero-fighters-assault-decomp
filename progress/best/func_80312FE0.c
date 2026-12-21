@@ -29,7 +29,7 @@ M2C_UNK fillTileMap(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK loadCraftSideLevels();                            /* extern */
 extern void *gSlotBase;
 extern M2C_UNK D_8032B4B4;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 typedef struct { s32 w[7]; } __repair_block7;
 s32 func_80312FE0(u8 *arg0, void *arg1, M2C_UNK32 arg2) {
@@ -157,7 +157,7 @@ s32 func_80312FE0(u8 *arg0, void *arg1, M2C_UNK32 arg2) {
     M2C_FIELD(var_v1_2, s32 *, 0x88C) = (s32) M2C_FIELD(arg0, s32 *, 0x3F8);
     M2C_FIELD(arg0, s16 *, 0x618) = 0;
     *(__repair_block7 *) &sp44[0] = *(__repair_block7 *) &D_8032B4B4;
-    playMusicTrack(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x6B8, sp74, (&sp44[0])[sTuningIndex]);
+    playMusicTrack(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x6B8, sp74, (&sp44[0])[sMusicVolumeLevel]);
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     fillTileMap(0, 0, 0);
     return 1;

@@ -1,6 +1,6 @@
 s32 initOrAllocObject(void *);
 s32 initSubObjectSlot(void *);
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 systemHeapForEachBlock(void *, s32, s32, void *);
 s32 allocInitSubObjectHdr(void *);
 extern s32 D_80341DC0;
@@ -9,7 +9,7 @@ extern s32 allocInitVehicleObject;
 
 /* Initializes a 0x95B8-byte world state block, allocating it if the caller passes NULL, and sets up its sub-objects. */ void *initWorldState(void *state) {
     
-    if ((state != NULL) || ((state = SystemHeap_Malloc(0x95B8)) != NULL)) {
+    if ((state != NULL) || ((state = systemHeapMalloc(0x95B8)) != NULL)) {
         allocInitSubObjectHdr(state);
         *(s32 *)((s8 *)state + 0x6C) = (s32)&D_80341DC0;
         initOrAllocObject((s8 *)state + 0x70);

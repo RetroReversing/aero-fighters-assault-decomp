@@ -1,6 +1,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 typedef s32 M2C_UNK;
-void *SystemHeap_Malloc(M2C_UNK);
+void *systemHeapMalloc(M2C_UNK);
 M2C_UNK allocSubBlockWithDefaults(void *);
 M2C_UNK allocDerivedSubObject(void *);
 M2C_UNK showResultScreenLoop(void *);
@@ -36,7 +36,7 @@ void *func_802A9F70(void *arg0) {
 
     s0 = arg0;
     if (s0 == NULL) {
-        s0 = SystemHeap_Malloc(0x71E8);
+        s0 = systemHeapMalloc(0x71E8);
         if (s0 == NULL) {
             return NULL;
         }

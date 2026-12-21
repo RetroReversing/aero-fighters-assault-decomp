@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8028AD9C(s32, M2C_UNK);                /* extern */
+M2C_UNK initExplosionEffect(s32, M2C_UNK);                /* extern */
 s32 vehicleAllocSecondarySlot(s32, M2C_UNK *);                  /* extern */
 s32 initNamedTwinParts(s32, M2C_UNK *);                  /* extern */
 M2C_UNK triggerVehicleRumble(s32, void *, M2C_UNK);        /* extern */
@@ -86,7 +86,7 @@ u8 func_803187BC(u8 *arg0_in, s32 arg1, f32 arg2) {
             } else {
                 temp_v0_3 = vehicleAllocSecondarySlot(gVehicleManager, &sp38);
                 if (temp_v0_3 != 0) {
-                    func_8028AD9C(temp_v0_3, 0x41700000);
+                    initExplosionEffect(temp_v0_3, 0x41700000);
                 }
             }
             if (((s32)arg0 == (s32)getObjectSlot(gVehicleManager, 0)) || ((s32)arg0 == (s32)getObjectSlot(gVehicleManager, 1))) {

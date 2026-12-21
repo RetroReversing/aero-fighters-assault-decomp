@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *SystemHeap_Malloc();
+void *systemHeapMalloc();
 
 /* Uses the given 0x18-byte block, or allocates one if NULL, and sets its default state (mode 0x1E, flags 0xFF, cleared timer). */
 void *allocInitStateBlock(void *block) {
     void *temp_v0;
 
-    if ((block != NULL) || (temp_v0 = SystemHeap_Malloc(0x18), block = temp_v0, (temp_v0 != NULL))) {
+    if ((block != NULL) || (temp_v0 = systemHeapMalloc(0x18), block = temp_v0, (temp_v0 != NULL))) {
         M2C_FIELD(block, s32 *, 0) = 0x1E;
         M2C_FIELD(block, u8 *, 4) = 0xFF;
         M2C_FIELD(block, s8 *, 0x10) = 0;

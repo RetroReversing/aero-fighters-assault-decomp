@@ -13,7 +13,7 @@ s32 setObjectPosition(void *, s32, f32, s32);
 extern Blk7 sPlayerTuningCurve;
 extern Blk7 sPlayerTuningCurveAlt;
 extern s32 gSlotBase;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 /* Sets up a player vehicle: radial effect rings, twin gun mounts, menu objects and the engine music for its state. */
 s32 initPlayerVehicle(void *vehicle, s32 param1, s32 param2, u8 *actor) {
@@ -30,11 +30,11 @@ s32 initPlayerVehicle(void *vehicle, s32 param1, s32 param2, u8 *actor) {
         spawnVehiclePartSet(vehicle);
         initMenuObjects(vehicle);
         *(Blk7 *)curve = *(Blk7 *)&sPlayerTuningCurve;
-        progress = curve[sTuningIndex];
+        progress = curve[sMusicVolumeLevel];
         playMusicTrack(*(s32 *)((s8 *)vehicle + 0x14) + 0x6B8, 6, progress);
     } else {
         *(Blk7 *)curveAlt = *(Blk7 *)&sPlayerTuningCurveAlt;
-        progress = curveAlt[sTuningIndex];
+        progress = curveAlt[sMusicVolumeLevel];
         playMusicTrack(*(s32 *)((s8 *)vehicle + 0x14) + 0x6B8, 0x13, progress);
     }
     actorOps = *(void **)((s8 *)actor + 0x1A0);

@@ -1,4 +1,4 @@
-void SystemHeap_Free(void *);
+void systemHeapFree(void *);
 void SystemHeap_RunBlockFunc1Reverse(void *, s32, s32, void *, s32, s32);
 void releaseSubObjAndFreeAlt2(void);
 
@@ -7,7 +7,7 @@ void releaseSubObjAndFreeAlt2(void);
     if (blocks != NULL) {
         SystemHeap_RunBlockFunc1Reverse(blocks, 0xA, 0x1DC, releaseSubObjAndFreeAlt2, 0, 0);
         if (flags & 1) {
-            SystemHeap_Free(blocks);
+            systemHeapFree(blocks);
         }
     }
 }

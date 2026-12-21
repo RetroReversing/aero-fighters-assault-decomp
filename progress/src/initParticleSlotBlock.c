@@ -5,12 +5,12 @@ extern void *func_802C676C(s32);
 extern void *initSubPartObj(void *);
 extern void *initObjectBase(void *);
 extern s32 D_80346EA0;
-extern void *SystemHeap_Malloc(s32);
+extern void *systemHeapMalloc(s32);
 
 /* Initializes a 0x380-byte particle slot block: sets its base object, marks 7 slot ids and 27 further ids as unused (0xFFFF), and zeroes the slots' float fields. */ void *initParticleSlotBlock(u8 *block) {
     s32 idx;
 
-    if ((block != NULL) || ((block = (u8 *)SystemHeap_Malloc(0x380)) != NULL)) {
+    if ((block != NULL) || ((block = (u8 *)systemHeapMalloc(0x380)) != NULL)) {
         initObjectBase(block);
         *(s32 *)(block + 0x1A0) = (s32)&D_80346EA0;
         initSubPartObj(block + 0x1A4);

@@ -39,7 +39,7 @@ extern f32 D_80344820;
 extern f32 D_80344824;
 extern f32 D_80344828;
 extern f32 D_8034482C;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 /* Sets up the briefing screen: stores the mode, creates the row and text objects with their layout, and copies the layout matrix into screen+0x4DD4. */ s32 initBriefingScreen(void *screen, s32 mode) {
     f32 mtx[16];
@@ -117,7 +117,7 @@ extern u8 sTuningIndex;
     }
     setSelectorParams(6, 0, 1, 0, 0);
     layoutTable = D_80328F54;
-    tableValue = *(f32 *)((s8 *)&layoutTable + sTuningIndex * 4);
+    tableValue = *(f32 *)((s8 *)&layoutTable + sMusicVolumeLevel * 4);
     playMusicTrack(*(u8 **)screen + 0x6B8, 0x18, tableValue);
     M2C_FIELD(screen, f32 *, 0x58) = 35.0f;
     M2C_FIELD(screen, f32 *, 0x60) = 35.0f;

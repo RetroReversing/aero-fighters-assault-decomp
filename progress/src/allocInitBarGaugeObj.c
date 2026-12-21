@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 initBarGauge(void *, void *);
 s32 initSubObjBlock(void *);
 extern s32 D_80340700;
@@ -7,7 +7,7 @@ extern s32 D_80340700;
 void *allocInitBarGaugeObj(void *obj) {
     void *temp_v0;
 
-    if ((obj != NULL) || ((temp_v0 = SystemHeap_Malloc(0x1B0)), obj = temp_v0, (temp_v0 != NULL))) {
+    if ((obj != NULL) || ((temp_v0 = systemHeapMalloc(0x1B0)), obj = temp_v0, (temp_v0 != NULL))) {
         initSubObjBlock(obj);
         *((s32 **)((char *)obj + 0x7C)) = &D_80340700;
         initBarGauge((char *)obj + 0x80, obj);

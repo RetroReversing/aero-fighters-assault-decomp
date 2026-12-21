@@ -8936,7 +8936,7 @@ char sNew[] = "new";
 char sNew[] = "";
 #endif
 
-void* SystemHeap_Malloc(u32 size) ;
+void* systemHeapMalloc(u32 size) ;
                           
               
 

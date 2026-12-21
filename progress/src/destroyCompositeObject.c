@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK destroyLinkedObject(void *, M2C_UNK);             /* extern */
 M2C_UNK releaseVehicleResources();                            /* extern */
 M2C_UNK teardownObjBase(void *, M2C_UNK);             /* extern */
@@ -36,7 +36,7 @@ extern M2C_UNK compositeObjectVtable;
         destroyLinkedObject(obj + 0x1A4, 2);
         teardownObjBase(obj, 0);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

@@ -12,7 +12,7 @@ s32 fillTileMap(s32, s32, s32);
 s32 loadLevelDs(s32);
 extern s32 D_80328AF4[5];
 extern s32 gSlotBase;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 s32 func_802F7444(u8 *arg0, s32 arg1) {
     s32 sp74_1;
@@ -91,7 +91,7 @@ s32 func_802F7444(u8 *arg0, s32 arg1) {
     (*(s32 *)((s8 *)(&sp3C[0]) + 0x14)) = (s32) (*(s32 *)((s8 *)(*(s32 *)((s8 *)&D_80328AF4[3] + 0x4)) + 0x14));
     (*(s32 *)((s8 *)(&sp3C[0]) + 0x18)) = (s32) (*(s32 *)((s8 *)(*(s32 *)((s8 *)&D_80328AF4[3] + 0x4)) + 0x18));
     sp74_2 = sp74_1 + 0x6B8;
-    playMusicTrack(sp74_2, 0x1C, (&sp3C[0])[sTuningIndex]);
+    playMusicTrack(sp74_2, 0x1C, (&sp3C[0])[sMusicVolumeLevel]);
     fillTileMap(0, 0, 0);
     (*(s8 *)((s8 *)arg0 + 0x128)) = 0;
     (*(s32 *)((s8 *)arg0 + 0x160)) = 0;

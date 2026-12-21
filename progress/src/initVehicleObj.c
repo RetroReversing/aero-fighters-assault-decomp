@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 void *initObjectBase(void *arg0);
 void *initSubPartObj(void *arg0);
 void initSubObjectSlot(void *arg0);
@@ -8,7 +8,7 @@ extern s32 gObjectDestroyVtable;
 /* Initializes a 0x8D4-byte vehicle object in place, or allocates one when obj is NULL: sets its vtable, the three sub-object slots at 0x284 and one at 0x740, then returns it. */
 void *initVehicleObj(void *obj)
 {
-    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0x8D4)) != NULL)) {
+    if ((obj != NULL) || ((obj = systemHeapMalloc(0x8D4)) != NULL)) {
         initObjectBase(obj);
         *((s32 **)((s8 *)obj + 0x1A0)) = &gObjectDestroyVtable;
         initSubPartObj((s8 *)obj + 0x1A4);

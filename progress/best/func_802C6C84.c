@@ -17,7 +17,7 @@ extern f32 D_80341E94;
 extern f32 D_80341E98;
 extern f32 D_80341E9C;
 extern f32 D_80341EA0;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 s32 func_802C6C84(u8 *arg0, s32 arg1, f32 arg2) {
     S7 sp30;
@@ -47,7 +47,7 @@ s32 func_802C6C84(u8 *arg0, s32 arg1, f32 arg2) {
     *(s32 *)(arg0 + 0x1124) = 1;
     sp30 = D_80326B24;
     arg0[0x9519] = 0;
-    playMusicTrack((s8 *)*(void **)(arg0 + 0x14) + 0x6B8, 0xB, *(f32 *)((s8 *)&sp30 + sTuningIndex * 4));
+    playMusicTrack((s8 *)*(void **)(arg0 + 0x14) + 0x6B8, 0xB, *(f32 *)((s8 *)&sp30 + sMusicVolumeLevel * 4));
     initPlacementTable(arg0);
     arg0[0x95AD] = 0;
     arg0[0x95AC] = 0;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 SystemHeap_Free();
+s32 systemHeapFree();
 s32 destroySubObjBlockCore();
 extern char gTrackedObjVtable[];
 
@@ -21,7 +21,7 @@ extern char gTrackedObjVtable[];
         M2C_FIELD(obj, s32 **, 0x7C) = gTrackedObjVtable;
         destroySubObjBlockCore(obj, 0);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

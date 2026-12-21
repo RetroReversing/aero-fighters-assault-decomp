@@ -5,7 +5,7 @@
     DISABLE_INTERRUPTS();
 
     if (blockBase == NULL) {
-        blockBase = SystemHeap_Malloc(blockCount * blockSize);
+        blockBase = systemHeapMalloc(blockCount * blockSize);
     }
 
     if (blockBase != NULL && callback != NULL) {

@@ -1,5 +1,5 @@
 s32 initSubObjectSlot(void *);
-void *SystemHeap_Malloc(u32);
+void *systemHeapMalloc(u32);
 s32 initVehicleSubObj(void *);
 s32 allocVehiclePart(void *);
 s32 allocVehicleObj(void *);
@@ -8,7 +8,7 @@ s32 allocSubObjectDefaults(void *);
 extern s32 gVehicleVtable;
 
 /* Initializes a vehicle object, allocating it from the system heap first if the pointer is NULL. Sets the vehicle vtable, initializes its sub-objects and mounts, and returns the vehicle. */ void *initVehicle(void *vehicle) {
-    if ((vehicle != NULL) || ((vehicle = SystemHeap_Malloc(0x152C)) != NULL)) {
+    if ((vehicle != NULL) || ((vehicle = systemHeapMalloc(0x152C)) != NULL)) {
         initObjectBase(vehicle);
         *(s32 *)((s8 *)vehicle + 0x1A0) = (s32)&gVehicleVtable;
         initVehicleSubObj((s8 *)vehicle + 0x1A4);

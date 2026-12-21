@@ -10,7 +10,7 @@ void fillTileMap(s32, s32, s32);
 typedef struct { s32 w[7]; } Copy7;
 extern s32 sTuningCurveAlt[];
 extern s32 D_803481B4;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 /* Sets up a boss object: links it to its stage, resets its state and picks a tuning value from the curve table. */ s32 initBossObject(void *boss, void *stage, f32 startValue) {
     f32 tuneValue;
@@ -36,7 +36,7 @@ extern u8 sTuningIndex;
     setSubSlotState((s8 *)*(void **)((s8 *)boss + 0x70) + 0x78, 2);
     initModeStreams((s8 *)*(void **)((s8 *)boss + 0x70) + 0x78);
     curve = *(Copy7 *)sTuningCurveAlt;
-    tuneValue = *(f32 *)((s8 *)&curve + sTuningIndex * 4);
+    tuneValue = *(f32 *)((s8 *)&curve + sMusicVolumeLevel * 4);
     playMusicTrack((s8 *)*(void **)((s8 *)boss + 0x70) + 0x6B8, 0x1D, tuneValue);
     *(s8 *)((s8 *)boss + 0xD0) = 0;
     *(s8 *)((s8 *)boss + 0x12E) = 0;

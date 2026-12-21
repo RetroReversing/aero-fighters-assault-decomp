@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 void allocDefaultSubObject(void *);
 void allocDefaultSubObjectAlt(void *);
 void allocDefaultSubObjectAlt2(void *);
@@ -10,7 +10,7 @@ void allocBlockPoolObjC(void *);
 
 /* Uses the given pool block, or allocates a 0x1594-byte one, then initializes its sub-objects at fixed offsets. */ void *initPoolBlock(void *block) {
     
-    if ((block != NULL) || ((block = SystemHeap_Malloc(0x1594)) != NULL)) {
+    if ((block != NULL) || ((block = systemHeapMalloc(0x1594)) != NULL)) {
         allocBlockPoolObj(block);
         allocBlockPoolObjB((char *)block + 0x5A0);
         createSubObjectPreset3((char *)block + 0xB40);

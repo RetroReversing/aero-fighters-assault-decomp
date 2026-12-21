@@ -18,7 +18,7 @@ M2C_UNK func_80321F50(void *);
 extern u8 D_8032AA04;
 extern M2C_UNK D_8033E6B4;
 extern M2C_UNK D_8033E6D0;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 typedef struct { s32 w[7]; } __repair_block7;
 /* Sets up the Bazeel boss stage: picks the start speed, initialises the boss, configures its actor and the camera, then runs the boss-stage hooks. */ s32 initBazeelBossStage(u8 *boss, M2C_UNK arg1, M2C_UNK arg2, u8 *cam) {
@@ -35,11 +35,11 @@ typedef struct { s32 w[7]; } __repair_block7;
     if (M2C_FIELD(boss, u8 *, 0x28) != 0) {
         M2C_FIELD(boss, s8 *, 0xC00) = 1;
         *(__repair_block7 *) &sp80[0] = *(__repair_block7 *) &D_8033E6B4;
-        speedScale = (&sp80[0])[sTuningIndex];
+        speedScale = (&sp80[0])[sMusicVolumeLevel];
         playMusicTrack(M2C_FIELD(boss, s32 *, 0x14) + 0x6B8, 0x13, speedScale);
     } else {
         *(__repair_block7 *) &sp64[0] = *(__repair_block7 *) &D_8033E6D0;
-        speedScale = (&sp64[0])[sTuningIndex];
+        speedScale = (&sp64[0])[sMusicVolumeLevel];
         playMusicTrack(M2C_FIELD(boss, s32 *, 0x14) + 0x6B8, 8, speedScale);
     }
     M2C_FIELD(boss, s8 *, 0xC00) = 1;

@@ -4,7 +4,7 @@ void freeVehiclePartDobjId(void *);
 void destroySubObject(s32, s32);
 void destroyLinkedObject(void *, s32);
 void teardownObjBase(void *, s32);
-void SystemHeap_Free(s32);
+void systemHeapFree(s32);
 
 /* Destructor for a vehicle part: points it at gVehiclePartVtable, releases its three sub-objects and linked object, runs the base teardown, and frees the block when flags bit 0 is set. */ void destroyVehiclePart(void *part, s32 flags) {
     if (part != NULL) {
@@ -15,7 +15,7 @@ void SystemHeap_Free(s32);
         destroyLinkedObject((void *)((s8 *)part + 0x1A4), 2);
         teardownObjBase(part, 0);
         if (flags & 1) {
-            SystemHeap_Free((s32)part);
+            systemHeapFree((s32)part);
         }
     }
 }

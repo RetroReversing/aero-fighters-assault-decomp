@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free(s32);                         /* extern */
+M2C_UNK systemHeapFree(s32);                         /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(s32, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
-extern M2C_UNK func_802DA0AC;
+extern M2C_UNK freeObjBlockIfFlagged;
 
 /* Runs the block-release callback over the array of blocks at blockSet+0x14, and frees the block set itself when freeFlag bit 0 is set. */
 void destroyVehicleSetBlocks(s32 blockSet, s32 freeFlag) {
     if (blockSet != 0) {
-        SystemHeap_RunBlockFunc1Reverse(blockSet + 0x14, 0xF, 0x90, &func_802DA0AC, 0, 0);
+        SystemHeap_RunBlockFunc1Reverse(blockSet + 0x14, 0xF, 0x90, &freeObjBlockIfFlagged, 0, 0);
         if (freeFlag & 1) {
-            SystemHeap_Free(blockSet);
+            systemHeapFree(blockSet);
         }
     }
 }

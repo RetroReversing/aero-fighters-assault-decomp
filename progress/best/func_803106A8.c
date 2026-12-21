@@ -27,7 +27,7 @@ M2C_UNK setObjectAngle(void *, M2C_UNK);
 M2C_UNK setObjectPosition(void *, M2C_UNK, M2C_UNK, M2C_UNK);
 extern M2C_UNK D_8032AC00;
 extern M2C_UNK D_8032AC1C;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 typedef struct { s32 w[6]; } __repair_block6;
 typedef struct { s32 w[7]; } __repair_block7;
@@ -52,12 +52,12 @@ s32 func_803106A8(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
         do { setObjectPosition(arg3, 0x43AF0000, 0xC3E10000, 0x43960000);
         setObjectAngle(arg3, 0xC2B40000); } while (0);
         *(__repair_block7 *) &sp3C[0] = *(__repair_block7 *) &D_8032AC00;
-        playMusicTrack(M2C_FIELD(arg0, s32 *, 0x14) + 0x6B8, 0x13, (&sp3C[0])[sTuningIndex]);
+        playMusicTrack(M2C_FIELD(arg0, s32 *, 0x14) + 0x6B8, 0x13, (&sp3C[0])[sMusicVolumeLevel]);
     } else {
         setObjectPosition(arg3, 0xC57A0000, 0x441B0000, 0x436B0000);
         do { do { setObjectAngle(arg3, 0x43840000); } while (0); } while (0);
         *(__repair_block7 *) &sp20[0] = *(__repair_block7 *) &D_8032AC1C;
-        do { do { playMusicTrack(M2C_FIELD(arg0, s32 *, 0x14) + 0x6B8, 5, (&sp20[0])[sTuningIndex]); } while (0); } while (0);
+        do { do { playMusicTrack(M2C_FIELD(arg0, s32 *, 0x14) + 0x6B8, 5, (&sp20[0])[sMusicVolumeLevel]); } while (0); } while (0);
     }
     temp_v0_2 = getAuxSlot(M2C_FIELD(arg0, s32 *, 0x14), 1);
     if (M2C_FIELD(arg0, u8 *, 0x28) != 0) {

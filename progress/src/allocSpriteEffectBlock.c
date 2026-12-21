@@ -1,11 +1,11 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 volatile unsigned long initSubObjectBlock(void *);
 s32 initSpriteEffect(void *);
 extern s32 D_8032C120;
 
 /* Sets up a sprite effect block: uses the given 0xF0-byte block or allocates one, sets its defaults, runs initSpriteEffect and returns it. */
 void *allocSpriteEffectBlock(void *block) {
-    if ((block != NULL) || ((block = SystemHeap_Malloc(0xF0)), block != NULL)) {
+    if ((block != NULL) || ((block = systemHeapMalloc(0xF0)), block != NULL)) {
         initSubObjectBlock(block);
         *(s32 *)((s8 *)block + 0xB4) = 0;
         *(s16 *)((s8 *)block + 0xBC) = 8;

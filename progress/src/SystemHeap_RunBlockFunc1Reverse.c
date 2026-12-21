@@ -1,6 +1,6 @@
 /* Walks a block array from the last element back to the first, calling
    callback(block, 2) on each one. If freeArray is set, frees the whole array
-   afterwards with SystemHeap_Free. Runs with interrupts disabled. */
+   afterwards with systemHeapFree. Runs with interrupts disabled. */
 void SystemHeap_RunBlockFunc1Reverse(void* blocks, u32 count, u32 stride, arg3_800FCA18 callback, s32 freeArray) {
     DECLARE_INTERRUPT_MASK
     u32 cur;
@@ -20,7 +20,7 @@ void SystemHeap_RunBlockFunc1Reverse(void* blocks, u32 count, u32 stride, arg3_8
         }
 
         if (freeArray != 0) {
-            SystemHeap_Free(blocks);
+            systemHeapFree(blocks);
         }
     }
 

@@ -1,7 +1,7 @@
 /* adapted from similar verified C in destroyPartObj in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 /* identical to destroyObjCore (matched), with its names changed by decompdecomp */
 s32 stopObjSoundAndFx();
-s32 SystemHeap_Free();
+s32 systemHeapFree();
 s32 releaseSubObjForCoreVtbl();
 s32 destroySubObjBlockCore();
 extern char D_80340700[];
@@ -16,7 +16,7 @@ extern char D_80340700[];
     destroySubObjBlockCore(obj, 0);
     if (flags & 1)
     {
-      SystemHeap_Free(obj);
+      systemHeapFree(obj);
     }
   }
 }

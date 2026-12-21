@@ -3,8 +3,8 @@ s32 __osPfsReleasePages();
 s32 __osCheckId();
 s32 __osPfsRWInode();
 s32 __osPfsSelectBank();
-s32 func_80245710();
-s32 func_80246660();
+s32 pfsReadBlock();
+s32 pfsWriteBlock();
 s32 osPfsDeleteFile(void *arg0, u16 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   unsigned long ret;
@@ -134,7 +134,7 @@ s32 osPfsDeleteFile(void *arg0, u16 arg1, s32 arg2, s32 arg3, s32 arg4)
   {
     return 5;
   }
-  temp_v0_4 = func_80245710(arg0, arg1, *((s32 *) (((char *) arg0) + 4)), *((s32 *) (((char *) arg0) + 8)), ((*((s32 *) (((char *) arg0) + 0x5C))) + m2c_initial_frame.view_sp17C.value) & 0xFFFF);
+  temp_v0_4 = pfsReadBlock(arg0, arg1, *((s32 *) (((char *) arg0) + 4)), *((s32 *) (((char *) arg0) + 8)), ((*((s32 *) (((char *) arg0) + 0x5C))) + m2c_initial_frame.view_sp17C.value) & 0xFFFF);
   var_s0 = m2c_initial_frame.view_sp5A.value;
   if (temp_v0_4)
   {
@@ -198,7 +198,7 @@ s32 osPfsDeleteFile(void *arg0, u16 arg1, s32 arg2, s32 arg3, s32 arg4)
     m2c_initial_frame.view_sp63.value = 0;
     m2c_initial_frame.view_sp5C.value = 0;
     m2c_initial_frame.view_sp60.value = 0;
-    ret = func_80246660(*((s32 *) (((char *) arg0) + 4)), *((s32 *) (((char *) arg0) + 8)), ((*((s32 *) (((char *) arg0) + 0x5C))) + m2c_initial_frame.view_sp17C.value) & 0xFFFF);
+    ret = pfsWriteBlock(*((s32 *) (((char *) arg0) + 4)), *((s32 *) (((char *) arg0) + 8)), ((*((s32 *) (((char *) arg0) + 0x5C))) + m2c_initial_frame.view_sp17C.value) & 0xFFFF);
   }
   return ret;
 }

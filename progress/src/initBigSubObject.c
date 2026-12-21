@@ -1,10 +1,10 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 volatile unsigned long initSubObjectBlock(void *);
 s32 setBigSubObjectDefaults(void *);
 extern s32 gBigSubObjectVtable;
 
 /* Initializes a 0xF0-byte sub-object of the big kind in place, or allocates one when obj is NULL: sets its vtable and default fields, then returns it. */ void *initBigSubObject(void *obj) {
-    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0xF0), obj != NULL))) {
+    if ((obj != NULL) || ((obj = systemHeapMalloc(0xF0), obj != NULL))) {
         initSubObjectBlock(obj);
         *(s32 *)((s8 *)obj + 0xB4) = 0;
         *(s16 *)((s8 *)obj + 0xBC) = 8;

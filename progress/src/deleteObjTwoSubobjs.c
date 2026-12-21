@@ -1,6 +1,6 @@
 /* Destructor: tears down the base part of obj, then the sub-objects at +0xF4 and +4 with flag 2, and frees obj when bit 0 of flags is set. */
 s32 deactivateObjDobj(s32);
-s32 SystemHeap_Free(s32);
+s32 systemHeapFree(s32);
 s32 destroyPartSubObjAndFree(s32, s32);
 s32 destroyDerivedSubObjIfFlagged(s32, s32);
 
@@ -10,7 +10,7 @@ void deleteObjTwoSubobjs(s32 obj, s32 flags) {
         destroyPartSubObjAndFree(obj + 0xF4, 2);
         destroyDerivedSubObjIfFlagged(obj + 4, 2);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

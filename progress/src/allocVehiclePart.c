@@ -1,9 +1,9 @@
 extern void *D_803448F0;
 void math_mtx4Identity(void *);
-void *SystemHeap_Malloc(s32, void *);
+void *systemHeapMalloc(s32, void *);
 
 /* Allocates a 0xB0-byte vehicle part if none is given, then sets its vtable, identity matrix, unset id (-1), and unit scale. */ void *allocVehiclePart(void *part) {
-    if ((part != NULL) || ((part = SystemHeap_Malloc(0xB0, part)) != NULL)) {
+    if ((part != NULL) || ((part = systemHeapMalloc(0xB0, part)) != NULL)) {
         *(void **)((s8 *)part + 0xAC) = &D_803448F0;
         math_mtx4Identity((s8 *)part + 4);
         *(s16 *)((s8 *)part + 0x84) = -1;

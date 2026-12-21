@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free(s32);                         /* extern */
+M2C_UNK systemHeapFree(s32);                         /* extern */
 M2C_UNK destroyPartSubObjAndFree(s32, M2C_UNK);                /* extern */
 M2C_UNK destroySubsystemSubObjAndFree(s32, M2C_UNK);                /* extern */
 M2C_UNK destroyOwnedSubObjAndFree(s32, M2C_UNK);                /* extern */
@@ -27,7 +27,7 @@ M2C_UNK releaseSubObjAndFree(s32, M2C_UNK);                /* extern */
         destroySubsystemSubObjAndFree(obj + 0x21C, 2);
         destroySubsystemSubObjAndFree(obj, 2);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

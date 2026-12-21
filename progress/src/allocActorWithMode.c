@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 initActorBase(void *);
 extern s32 gTurretPartVtable;
 extern f32 D_80343360;
@@ -10,7 +10,7 @@ extern u8 gCoinPresetIndex;
   void *newActor;
  goto dummy_label_782702; dummy_label_782702: ;
   
-  if ((actor != NULL) || ((newActor = SystemHeap_Malloc(0xE8), actor = newActor, newActor != NULL)))
+  if ((actor != NULL) || ((newActor = systemHeapMalloc(0xE8), actor = newActor, newActor != NULL)))
   {
     
     

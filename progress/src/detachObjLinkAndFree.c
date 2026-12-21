@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free();                            /* extern */
+M2C_UNK systemHeapFree();                            /* extern */
 extern M2C_UNK D_803447FC;
 
 /* Points the object's link at the static default block; if bit 0 of flags is set, also frees the system heap. */ void detachObjLinkAndFree(void *obj, s32 flags) {
     if (obj != NULL) {
         M2C_FIELD(obj, M2C_UNK **, 0xB8) = &D_803447FC;
         if (flags & 1) {
-            SystemHeap_Free();
+            systemHeapFree();
         }
     }
 }

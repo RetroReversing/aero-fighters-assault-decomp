@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 releaseSubObject();
-s32 SystemHeap_Free();
+s32 systemHeapFree();
 
 /* Releases a sub-object if non-null, then frees it when bit 0 of freeFlags is set. */ void deleteSubObject(s32 subObj, s32 freeFlags) {
     if (subObj != 0) {
         releaseSubObject(subObj, 0);
         if (freeFlags & 1) {
-            SystemHeap_Free(subObj);
+            systemHeapFree(subObj);
         }
     }
 }

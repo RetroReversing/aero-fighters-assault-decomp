@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK destroyBaseObj(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyActorObj(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyOwnedSubObjAndFree(void *, M2C_UNK);             /* extern */
@@ -29,7 +29,7 @@ extern M2C_UNK craftObjVtable;
         destroyActorObj(craft + 0x70, 2);
         destroyBaseObj(craft, 0);
         if (flags & 1) {
-            SystemHeap_Free(craft);
+            systemHeapFree(craft);
         }
     }
 }

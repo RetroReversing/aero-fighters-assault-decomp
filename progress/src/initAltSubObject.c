@@ -1,12 +1,12 @@
 /* adapted from similar verified C in allocSpriteEffectBlock in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 /* identical to allocSubObjectDefaultsAlt (matched), with its names changed by decompdecomp */
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 volatile unsigned long initSubObjectBlock(void *);
 s32 initAltSubObjectFields(void *);
 extern s32 gAltSubObjectVtable;
 
 /* Initializes a 0xF0-byte sub-object of the alternate kind in place, or allocates one when obj is NULL: sets its vtable and default fields, then returns it. */ void *initAltSubObject(void *obj) {
-    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0xF0), obj != NULL))) {
+    if ((obj != NULL) || ((obj = systemHeapMalloc(0xF0), obj != NULL))) {
         initSubObjectBlock(obj);
         *(s32 *)((s8 *)obj + 0xB4) = 0;
         *(s16 *)((s8 *)obj + 0xBC) = 8;

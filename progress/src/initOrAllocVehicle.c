@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 initObjectBase(void *);
 s32 initSubPartObj(void *);
 s32 systemHeapForEachBlock(void *, s32, s32, s32 (*)(void *));
@@ -7,7 +7,7 @@ s32 initSubObjectSlot(void *);
 extern s32 D_8033F140;
 
 /* Allocates a vehicle object (0xE24 bytes) if none is given, sets up its base, vtable pointer, sub-objects and default fields, and returns it. */ void *initOrAllocVehicle(void *vehicle) {
-    if ((vehicle != NULL) || ((vehicle = SystemHeap_Malloc(0xE24)) != NULL)) {
+    if ((vehicle != NULL) || ((vehicle = systemHeapMalloc(0xE24)) != NULL)) {
         initObjectBase(vehicle);
         *(s32 *)((s8 *)vehicle + 0x1A0) = (s32)&D_8033F140;
         initSubPartObj((s8 *)vehicle + 0x1A4);

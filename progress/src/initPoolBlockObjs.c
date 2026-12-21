@@ -1,4 +1,4 @@
-s32 SystemHeap_Malloc();
+s32 systemHeapMalloc();
 s32 initBlockPoolObj();
 s32 createSubObjectPreset2();
 
@@ -6,7 +6,7 @@ s32 createSubObjectPreset2();
 s32 initPoolBlockObjs(s32 block) {
     s32 allocated;
 
-    if ((block) || (allocated = SystemHeap_Malloc(852), block = allocated, (allocated != 0))) {
+    if ((block) || (allocated = systemHeapMalloc(852), block = allocated, (allocated != 0))) {
         initBlockPoolObj(block);
         createSubObjectPreset2(block + 600, block);
     }

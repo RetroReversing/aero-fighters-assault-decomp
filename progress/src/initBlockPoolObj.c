@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 systemHeapForEachBlock(void *, s32, s32, s32 *);
 s32 initSubObjectBlock(void *);
 s32 setBlockObjectDefaults(void *);
@@ -7,7 +7,7 @@ extern s32 func_8028A440;
 
 /* Allocates obj from the system heap if none is given, sets up its 30-block pool and default fields (scale-like floats set to 2.0), then calls setBlockObjectDefaults to finish; returns obj. */ void *initBlockPoolObj(void *obj) {
 
-    if ((obj != NULL) || (obj = SystemHeap_Malloc(0x258), (obj != NULL))) {
+    if ((obj != NULL) || (obj = systemHeapMalloc(0x258), (obj != NULL))) {
         initSubObjectBlock(obj);
         
         systemHeapForEachBlock((u8 *)obj + 0xF0, 0x1E, 0xC, &func_8028A440);

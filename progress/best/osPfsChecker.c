@@ -49,8 +49,8 @@ extern s32 osPfsRebuildInodeCache(OSPfs *pfs, __OSInodeCache *cache);
 extern s32 corrupted(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
 extern s32 __osCheckId(OSPfs *pfs);
 extern s32 func_802450E8(OSPfs *pfs);
-extern s32 func_80245710(s32 a, s32 b, s32 c, u8 *buf);
-extern s32 func_80246660(s32 a, s32 b, s32 c, u8 *buf, s32 force);
+extern s32 pfsReadBlock(s32 a, s32 b, s32 c, u8 *buf);
+extern s32 pfsWriteBlock(s32 a, s32 b, s32 c, u8 *buf, s32 force);
 extern s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 extern s32 __osPfsSelectBank(OSPfs *pfs, u8 bank);
 extern void func_80091920(void *, int);
@@ -83,7 +83,7 @@ s32 osPfsChecker(OSPfs* pfs) {
     if (ret != 0) return ret;
 
     for (idx = 0; idx < pfs->dir_size; idx++) {
-        ret = func_80245710(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir);
+        ret = pfsReadBlock(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir);
         if (ret != 0) return ret;
 
         if (tmp_dir.company_code != 0 || tmp_dir.game_code != 0) {
@@ -127,7 +127,7 @@ s32 osPfsChecker(OSPfs* pfs) {
                     ret = __osPfsSelectBank(pfs, 0);
                     if (ret != 0) return ret;
                 }
-                ret = func_80246660(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir, 0);
+                ret = pfsWriteBlock(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir, 0);
                 if (ret != 0) return ret;
                 fixed++;
             }
@@ -135,7 +135,7 @@ s32 osPfsChecker(OSPfs* pfs) {
     }
 
     for (idx = 0; idx < pfs->dir_size; idx++) {
-        ret = func_80245710(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir);
+        ret = pfsReadBlock(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir);
         if (ret != 0) return ret;
 
         if (tmp_dir.company_code != 0 && tmp_dir.game_code != 0 &&

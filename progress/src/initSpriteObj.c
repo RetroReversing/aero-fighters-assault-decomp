@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 initSubObjectBlock(void *);
 extern s32 D_8033D960;
 extern f32 D_80347844;
@@ -9,7 +9,7 @@ void *initSpriteObj(void *sprite)
   f32 one = 1.0f;
   f32 ten = 10.0f;
   f32 fifteen = 15.0f;
-  if ((sprite != NULL) || ((sprite = SystemHeap_Malloc(0xF0)) != NULL))
+  if ((sprite != NULL) || ((sprite = systemHeapMalloc(0xF0)) != NULL))
   {
     initSubObjectBlock(sprite);
     *(s16 *)((s8 *)sprite + 0x0) = 0x13;

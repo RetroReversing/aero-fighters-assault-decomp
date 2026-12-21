@@ -1,5 +1,5 @@
 s32 isButtonJustPressed(s32, s32);
-s32 func_802AECE0(void *, void *);
+s32 getSubObjState(void *, void *);
 s32 func_802AFEC8(void *, void *, s32);
 s32 func_803087A4(s32, f32);
 extern u8 sGameMode;
@@ -24,7 +24,7 @@ extern u8 sGameMode;
             func_803087A4(handle, *(f32 *)(owner + 0x32B4) - *(f32 *)(owner + 0x32A8));
         }
     } else {
-        if (func_802AECE0(owner, owner + 0x365C) == 0) {
+        if (getSubObjState(owner, owner + 0x365C) == 0) {
             func_802AFEC8(owner, owner + 0x365C, 5);
         }
     }

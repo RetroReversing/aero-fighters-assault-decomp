@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8028939C(void *);                      /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK callSubObjCleanup(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK destroySubObjBlockCore(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80320CB0();                            /* extern */
 extern M2C_UNK gPoolSlotVtable;
@@ -22,10 +22,10 @@ extern M2C_UNK gPoolSlotVtable;
     if (obj != NULL) {
         M2C_FIELD(obj, M2C_UNK **, 0x7C) = &gPoolSlotVtable;
         func_80320CB0();
-        func_8028939C(obj);
+        callSubObjCleanup(obj);
         destroySubObjBlockCore(obj, 0);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

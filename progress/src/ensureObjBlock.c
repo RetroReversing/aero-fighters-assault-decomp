@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
+void *systemHeapMalloc(M2C_UNK);                       /* extern */
 extern M2C_UNK D_803447FC;
 
 /* Returns the object block, allocating a 0xBC-byte one if block is null, and links its table at +0xB8. */ void *ensureObjBlock(void *block) {
     void *newBlock;
     
-    if ((block != NULL) || (newBlock = SystemHeap_Malloc(0xBC), block = newBlock, (newBlock != NULL))) {
+    if ((block != NULL) || (newBlock = systemHeapMalloc(0xBC), block = newBlock, (newBlock != NULL))) {
         M2C_FIELD(block, M2C_UNK **, 0xB8) = &D_803447FC;
     }
     return block;

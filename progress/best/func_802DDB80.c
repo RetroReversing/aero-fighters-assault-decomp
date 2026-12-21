@@ -29,7 +29,7 @@ s32 getVehicleObj(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void *getAuxSlot(void *, M2C_UNK);               /* extern */
 s32 getObjectSlot();            /* extern */
-s32 func_802AFD20(void *);                          /* extern */
+s32 isObjFlagSet(void *);                          /* extern */
 f32 getPlanarAngleBetween(f32 *, f32);                      /* extern */
 f32 getVertAngleBetween(f32 *, f32);                      /* extern */
 M2C_UNK func_802CF9F8(f32, M2C_UNK *, M2C_UNK *);   /* extern */
@@ -184,7 +184,7 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
         if (M2C_FIELD(arg0, u8 *, 0x648) == 0) {
             spCC = 0.0f;
             var_fv1 = 0.0f;
-            if (func_802AFD20(gVehicleManager) == 0) {
+            if (isObjFlagSet(gVehicleManager) == 0) {
                 spCC = 0.0f;
                 var_fv1 = 0.0f;
                 if (func_802D26F0(M2C_FIELD(arg0, M2C_UNK **, 0xC)) == 0) {

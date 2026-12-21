@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 SystemHeap_Free();
+s32 systemHeapFree();
 s32 releaseBlockSubObjAndFree();
 
-/* If block is non-null, calls releaseBlockSubObjAndFree(block, 2) to release its contents, then frees the block with SystemHeap_Free when flags bit 0 is set. */ void releaseObjBlock(s32 block, s32 flags) {
+/* If block is non-null, calls releaseBlockSubObjAndFree(block, 2) to release its contents, then frees the block with systemHeapFree when flags bit 0 is set. */ void releaseObjBlock(s32 block, s32 flags) {
     if (block != 0) {
         releaseBlockSubObjAndFree(block, 2);
         if (flags & 1) {
-            SystemHeap_Free(block);
+            systemHeapFree(block);
         }
     }
 }

@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 initSubObjectBlock(void *);
 s32 initSubObjectRenderDefaults(void *);
 extern s32 D_8032BEA0;
@@ -6,7 +6,7 @@ extern f32 D_803477A8;
 
 /* Uses the given 0xF0-byte sub-object block, or allocates one if none is given; sets its default fields, runs the post-init call and returns the block. */
 void *allocSubObjectDefaults(void *block) {
-    if ((block != NULL) || ((block = SystemHeap_Malloc(0xF0)) != NULL)) {
+    if ((block != NULL) || ((block = systemHeapMalloc(0xF0)) != NULL)) {
         initSubObjectBlock(block);
         *(s32 *)((s8 *)block + 0xB4) = 0;
         *(s16 *)((s8 *)block + 0xBC) = 8;

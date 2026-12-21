@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK destroyObject(void *, M2C_UNK);             /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
 M2C_UNK destroyBaseObj(void *, M2C_UNK);             /* extern */
 extern M2C_UNK D_80343490;
@@ -33,7 +33,7 @@ extern M2C_UNK destroyObjAndFreeMem;
         destroyObject(object + 0x70, 2);
         destroyBaseObj(object, 0);
         if (flags & 1) {
-            SystemHeap_Free(object);
+            systemHeapFree(object);
         }
     }
 }

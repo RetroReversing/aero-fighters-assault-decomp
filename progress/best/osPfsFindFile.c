@@ -7,7 +7,7 @@ typedef struct {
 } Rec;
 
 s32 func_802452EC(void);
-s32 func_80245710(s32, s32, s32, s32 *);
+s32 pfsReadBlock(s32, s32, s32, s32 *);
 
 s32 func_80239120(void *arg0_in_in, u16 arg1, s32 arg2, u8 *arg3_in, u8 *arg4, s32 *arg5) {
   u8 * arg3;
@@ -30,7 +30,7 @@ s32 func_80239120(void *arg0_in_in, u16 arg1, s32 arg2, u8 *arg3_in, u8 *arg4, s
     loop_goto_1:
     if (s3 < *(s32 *)((s8 *)arg0 + 0x50))
     {
-        ret = func_80245710(*(s32 *)((s8 *)arg0 + 4), *(s32 *)((s8 *)arg0 + 8),
+        ret = pfsReadBlock(*(s32 *)((s8 *)arg0 + 4), *(s32 *)((s8 *)arg0 + 8),
                             (*(s32 *)((s8 *)arg0 + 0x5C) + s3) & 0xFFFF, &r.a);
         if (ret != 0) {
             return ret;

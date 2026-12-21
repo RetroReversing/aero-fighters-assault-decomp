@@ -39,7 +39,7 @@ M2C_UNK func_802F9668(s32, M2C_UNK);                /* extern */
 M2C_UNK processScriptById(s32, M2C_UNK);                /* extern */
 s32 anyScriptTrackActive(s32);                             /* extern */
 M2C_UNK updateSpawnZones(u8 *);                        /* extern */
-s32 func_802FFF38(u8 *);                       /* extern */
+s32 isSubObjFloatAbove30(u8 *);                       /* extern */
 M2C_UNK setModeFlagBit(u8);                          /* extern */
 s32 getVehicleActive(u8 *);                            /* extern */
 s32 getVehicleEntityId(u8 *);                            /* extern */
@@ -246,7 +246,7 @@ var_v1 += 1;
                     (((Rec_func_802FEF48_arg0 *) arg0)->m9B08) = (f32) ((((Rec_func_802FEF48_arg0 *) arg0)->m9B08) + arg2);
                 }
             }
-        } else if (func_802FFF38(arg0 + 0x70) != 0) {
+        } else if (isSubObjFloatAbove30(arg0 + 0x70) != 0) {
       u8 sp2C[0x60];
             func_802F71A0((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x6D0, 1);
             setModeFlagBit(sGameMode);

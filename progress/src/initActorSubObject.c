@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 initActorBase(void *);
 extern s32 gLinkedObjVtable;
 extern f32 D_803430F0;
@@ -6,7 +6,7 @@ extern f32 D_803430F4;
 
 /* Allocates an actor (0x1C0 bytes) if none is given, sets its base, vtable gLinkedObjVtable and default tuning values, and clears its state flags. */ void *initActorSubObject(void *actor)
 {
-    if ((actor != NULL) || ((actor = SystemHeap_Malloc(0x1C0)) != NULL)) {
+    if ((actor != NULL) || ((actor = systemHeapMalloc(0x1C0)) != NULL)) {
         initActorBase(actor);
         *((s32 **)((s8 *)actor + 0xD8)) = &gLinkedObjVtable;
         *((f32 *)((s8 *)actor + 0xC)) = 0.0f;

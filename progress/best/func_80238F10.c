@@ -18,7 +18,7 @@ M2C_UNK __osIdCheckSum(u8 *, u16 *, u16 *);          /* extern */
 s32 __osRepairPackId(void *, u8 *, u8 *);              /* extern */
 s32 __osCheckPackId(void *, u8 *);                    /* extern */
 s32 __osPfsSelectBank(void *);                          /* extern */
-s32 func_80245710(s32, s32, M2C_UNK, void *);       /* extern */
+s32 pfsReadBlock(s32, s32, M2C_UNK, void *);       /* extern */
 M2C_UNK osSiGetAccess();                            /* extern */
 M2C_UNK osSiRelAccess();                            /* extern */
 s32 osPfsChecker(void *);                          /* extern */
@@ -125,7 +125,7 @@ if (var_a0 != 0x20) goto __repair_rows;
     M2C_FIELD(arg1, s32 *, 0x58) = temp_t0;
     M2C_FIELD(arg1, s32 *, 0x5C) = (s32) (temp_t0 + temp_v1);
     M2C_FIELD(arg1, u8 *, 0x64) = temp_t5;
-    temp_v0_2 = func_80245710(M2C_FIELD(arg1, s32 *, 4), M2C_FIELD(arg1, s32 *, 8), 7, arg1 + 0x2C);
+    temp_v0_2 = pfsReadBlock(M2C_FIELD(arg1, s32 *, 4), M2C_FIELD(arg1, s32 *, 8), 7, arg1 + 0x2C);
     if (temp_v0_2 != 0) {
         return temp_v0_2;
     }

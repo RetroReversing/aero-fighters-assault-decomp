@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 __osSumcalc(void *, s32);                      /* extern */
 s32 __osPfsSelectBank();                                /* extern */
-s32 func_80245710(s32, s32, s32, void *);           /* extern */
-s32 func_80246660(s32, s32, s32, void *, s32);      /* extern */
+s32 pfsReadBlock(s32, s32, s32, void *);           /* extern */
+s32 pfsWriteBlock(s32, s32, s32, void *, s32);      /* extern */
 
 s32 __osPfsRWInode(void *arg0_in, u8 *arg1, u8 arg2, s32 arg3) {
   void * arg0;
@@ -64,10 +64,10 @@ s32 __repair_phase_temp_s0; s32 temp_v0 ;
     temp_s4 = temp_s0 * 8;
 loop_9:
     if (temp_s1 == 1) {
-        func_80246660(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x54) + temp_s4 + temp_s0) & 0xFFFF, var_s1, 0);
-        var_v0 = func_80246660(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x58) + temp_s4 + temp_s0) & 0xFFFF, var_s1, 0);
+        pfsWriteBlock(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x54) + temp_s4 + temp_s0) & 0xFFFF, var_s1, 0);
+        var_v0 = pfsWriteBlock(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x58) + temp_s4 + temp_s0) & 0xFFFF, var_s1, 0);
     } else {
-        var_v0 = func_80245710(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x54) + temp_s4 + temp_s0) & 0xFFFF, var_s1);
+        var_v0 = pfsReadBlock(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x54) + temp_s4 + temp_s0) & 0xFFFF, var_s1);
     }
     temp_s0 += 1;
     if (var_v0 != 0) {
@@ -81,7 +81,7 @@ loop_9:
             temp_s0 = 0; if ((temp_v0_2 & 0xFF) != M2C_FIELD(arg1, u8 *, 1)) {
                 var_s1 = arg1;
                 do {
-                    func_80245710(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x58) + temp_s4 + temp_s0) & 0xFFFF, var_s1);
+                    pfsReadBlock(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x58) + temp_s4 + temp_s0) & 0xFFFF, var_s1);
                     temp_s0 += 1;
                     var_s1 += 0x20;
                 } while (temp_s0 < 8);
@@ -91,7 +91,7 @@ loop_9:
                     return 3;
                 }
                 do {
-                    func_80246660(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x54) + temp_s4 + temp_s0) & 0xFFFF, var_s1_3, 0);
+                    pfsWriteBlock(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x54) + temp_s4 + temp_s0) & 0xFFFF, var_s1_3, 0);
                     temp_s0 += 1;
                     var_s1_3 += 0x20;
                 } while (temp_s0 != 8);
@@ -99,7 +99,7 @@ loop_9:
             }
             var_s1_4 = arg1;
             do {
-                func_80246660(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x58) + temp_s4 + __repair_phase_temp_s0) & 0xFFFF, var_s1_4, 0);
+                pfsWriteBlock(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x58) + temp_s4 + __repair_phase_temp_s0) & 0xFFFF, var_s1_4, 0);
                 __repair_phase_temp_s0 += 1;
                 var_s1_4 += 0x20;
             } while (__repair_phase_temp_s0 != 8);

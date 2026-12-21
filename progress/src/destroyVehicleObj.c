@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK freeDobjIdsAndFree(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyObjWithSubs(void *, M2C_UNK);             /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK destroyVehicleCore(void *, M2C_UNK);             /* extern */
 extern M2C_UNK gVehicleObjVtable;
 
@@ -29,7 +29,7 @@ extern M2C_UNK gVehicleObjVtable;
         destroyObjWithSubs(vehicle + 0x61C, 2);
         destroyVehicleCore(vehicle, 0);
         if (flags & 1) {
-            SystemHeap_Free(vehicle);
+            systemHeapFree(vehicle);
         }
     }
 }

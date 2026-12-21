@@ -2,7 +2,7 @@ s32 isButtonJustPressed(s32, s32);
 s32 mtxCopy(void *, void *);
 s32 mtxTranslateBy(void *, s32, f32, s32);
 void mtxRotateAxis();
-void func_802E7838(void *, f32, f32);
+void dispatchObjActorModeAt1204(void *, f32, f32);
 s32 func_802FA298(s32, void *);
 u8 startSoundEmitter(s32, void *, s32, s32, s32);
 s32 setEmitterVolumeIfValid(s32, void *, s32);
@@ -80,9 +80,9 @@ s32 func_8030E8CC(u8 *arg0, f32 arg1, f32 arg2) {
         var_ft4 = sp94;
     } else {
         if ((arg1 > 10.0f) && (*(u8 *)(arg0 + 0x1BF5) == 0)) {
-            func_802E7838(*(void **)(arg0 + 0x74), arg1, arg2);
-            func_802E7838(*(void **)(arg0 + 0x78), arg1, arg2);
-            func_802E7838(*(void **)(arg0 + 0x7C), arg1, arg2);
+            dispatchObjActorModeAt1204(*(void **)(arg0 + 0x74), arg1, arg2);
+            dispatchObjActorModeAt1204(*(void **)(arg0 + 0x78), arg1, arg2);
+            dispatchObjActorModeAt1204(*(void **)(arg0 + 0x7C), arg1, arg2);
             *(u8 *)(arg0 + 0x1BF5) = 1;
         }
         if (arg1 > 11.0f) {

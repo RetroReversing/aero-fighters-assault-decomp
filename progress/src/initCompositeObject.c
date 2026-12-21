@@ -1,11 +1,11 @@
 s32 initSubObjectSlot(void *);
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 initActorSubObject(void *);
 s32 initObjectBase(void *);
 extern s32 compositeObjectVtable;
 
 /* Allocates (if obj is NULL) and initializes a composite object: base, actor sub-object, six sub-object slots, then zeroes its state fields and sets default values. */ void *initCompositeObject(void *obj) {
-    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0xE10)) != NULL)) {
+    if ((obj != NULL) || ((obj = systemHeapMalloc(0xE10)) != NULL)) {
         initObjectBase(obj);
         *(s32 *)((u8 *)obj + 0x1A0) = (s32)&compositeObjectVtable;
         initActorSubObject((u8 *)obj + 0x1A4);

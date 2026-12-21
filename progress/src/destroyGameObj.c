@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
 M2C_UNK freeVehicleObj(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyBaseObj(void *, M2C_UNK);             /* extern */
@@ -34,7 +34,7 @@ extern void destroyVehiclePart(void);
         freeVehicleObj(obj + 0x70, 2);
         destroyBaseObj(obj, 0);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

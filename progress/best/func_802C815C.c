@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802AECE0(u8 *, s32);
+s32 getSubObjState(u8 *, s32);
 f32 getSlotBaseFloat(void *);
 s32 func_802AEE00(void *);
 void func_802AFEC8(u8 *, s32, s32);
@@ -78,7 +78,7 @@ void func_802C815C(s32 temp_v0_2, void *arg1, s32 arg2) {
                 (((Rec_func_802C815C_arg0 *) arg0_in_a1)->m95B0) = temp_fv1;
             }
             if (((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m95B0) + 3.0f) < temp_fv1) {
-                if (func_802AECE0((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m14), sp20) == 1) {
+                if (getSubObjState((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m14), sp20) == 1) {
                     if (func_802E7904((void *) sp20) == 0xB) {
                         func_802AFEC8((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m14), sp20, 0xB);
                     }

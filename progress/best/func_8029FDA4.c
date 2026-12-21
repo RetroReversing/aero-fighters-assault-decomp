@@ -2,7 +2,7 @@ void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void setObjFlag4(void *, unsigned char);
 void setObjFlag5(void *, unsigned short);
-void func_80287DC8(s8 *);
+void captureObjMatrix(s8 *);
 void setObjDoubledVec(void *, f32, f32, f32);
 s32 spawnEffectObj(u8 *,  s32, s32);
 void updateEmitterMtx(s32, void *, s32);
@@ -142,7 +142,7 @@ s32 __repair_phase_sp7C;
             }
         }
         if (((((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0)) != 0) {
-            func_80287DC8((s8 *) ((((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0)));
+            captureObjMatrix((s8 *) ((((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0)));
         }
         __repair_phase_sp7C += 1;
         var_s0 += 4;

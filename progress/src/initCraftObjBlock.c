@@ -3,8 +3,8 @@
 extern s32 craftObjVtable;
 
 s32 initAuxSubObject(void *arg0);
-void *SystemHeap_Malloc(s32 arg0);
+void *systemHeapMalloc(s32 arg0);
 s32 initPartObject(void *arg0);
 s32 allocInitSubObjectHdr(void *arg0);
 
-/* Allocates a 0x1500-byte craft block when given NULL, inits its object header and part and aux sub-objects, sets the craft vtable, and returns the block. */ void *initCraftObjBlock(void *arg0) { void *newBlock; void *craft; craft = arg0; if ((arg0 != NULL) || (newBlock = SystemHeap_Malloc(0x1500), craft = newBlock, (newBlock != NULL))) { allocInitSubObjectHdr(craft); *(s32 **)((s8 *)craft + 0x6C) = &craftObjVtable; initPartObject((s8 *)craft + 0x70); initAuxSubObject((s8 *)craft + 0x1410); } return craft; }
+/* Allocates a 0x1500-byte craft block when given NULL, inits its object header and part and aux sub-objects, sets the craft vtable, and returns the block. */ void *initCraftObjBlock(void *arg0) { void *newBlock; void *craft; craft = arg0; if ((arg0 != NULL) || (newBlock = systemHeapMalloc(0x1500), craft = newBlock, (newBlock != NULL))) { allocInitSubObjectHdr(craft); *(s32 **)((s8 *)craft + 0x6C) = &craftObjVtable; initPartObject((s8 *)craft + 0x70); initAuxSubObject((s8 *)craft + 0x1410); } return craft; }

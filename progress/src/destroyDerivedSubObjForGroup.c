@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 destroyDerivedSubObj();
-s32 SystemHeap_Free();
+s32 systemHeapFree();
 
 /* Destroys a derived sub-object if non-NULL, then frees it when bit 0 of flags is set; used by destroyBlockPoolGroup. */ void destroyDerivedSubObjForGroup(s32 subObj, s32 flags) {
     if (subObj != 0) {
         destroyDerivedSubObj(subObj, 0);
         if (flags & 1) {
-            SystemHeap_Free(subObj);
+            systemHeapFree(subObj);
         }
     }
 }

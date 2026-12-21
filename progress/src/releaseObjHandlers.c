@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free();                            /* extern */
+M2C_UNK systemHeapFree();                            /* extern */
 extern M2C_UNK D_803448F0;
 
 /* Points the object's handler table at the default table and frees the block when flags bit 0 is set. */ void releaseObjHandlers(void *obj, s32 flags) {
     if (obj != NULL) {
         M2C_FIELD(obj, M2C_UNK **, 0xAC) = &D_803448F0;
         if (flags & 1) {
-            SystemHeap_Free();
+            systemHeapFree();
         }
     }
 }

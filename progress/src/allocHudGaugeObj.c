@@ -1,11 +1,11 @@
 extern void *gHudGaugeVtable;
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 void allocHudGaugeObjBlock(void *);
 void initHudGauge(void *);
 void initSubObjBlock(void *);
 
 /* Initialises a 0x3B4-byte HUD gauge object (allocating it when obj is NULL): sets its vtable, sub-objects and default state, and returns it. */ void *allocHudGaugeObj(void *obj) {
-    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0x3B4)) != NULL)) {
+    if ((obj != NULL) || ((obj = systemHeapMalloc(0x3B4)) != NULL)) {
         initSubObjBlock(obj);
         *(void **)((s8 *)obj + 0x7C) = &gHudGaugeVtable;
         allocHudGaugeObjBlock((s8 *)obj + 0x80);

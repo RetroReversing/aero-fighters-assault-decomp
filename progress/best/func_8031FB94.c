@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 systemHeapForEachBlock(void *, s32, s32, s32 *);
 s32 initHudBase(void *);
 extern f32 D_80347910;
@@ -8,7 +8,7 @@ void *func_8031FB94(void *arg0) {
     void *sp20;
     f32 one;
     s32 v;
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x164)) != NULL)) {
+    if ((arg0 != NULL) || ((arg0 = systemHeapMalloc(0x164)) != NULL)) {
         do { initHudBase(arg0); } while (0);
         sp20 = (u8 *)arg0 + 0xEC;
         do { systemHeapForEachBlock(sp20, 0xA, 0xC, &func_8028A440); } while (0);

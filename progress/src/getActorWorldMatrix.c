@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK math_mtx4Mult(M2C_UNK, s32, s32, s32);      /* extern */
 
-void getActorWorldMatrix(s32 arg0, M2C_UNK arg1) {
-    math_mtx4Mult(arg1, arg0 + 8, arg0 + 0x48, arg0);
+/* Multiplies the actor's two stored matrices into outMtx. */ void getActorWorldMatrix(s32 actor, M2C_UNK outMtx) {
+    math_mtx4Mult(outMtx, actor + 8, actor + 0x48, actor);
 }

@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
+void *systemHeapMalloc(M2C_UNK);                       /* extern */
 
 /* Uses the given buffer, or allocates a 32-byte one from the system heap if none is passed; the buffer is then emptied to an empty string. */ void *allocStringBuffer(void *buf) {
-    if ((buf != NULL) || ((buf = SystemHeap_Malloc(32)) != NULL)) {
+    if ((buf != NULL) || ((buf = systemHeapMalloc(32)) != NULL)) {
         *(s8 *)((s8 *)buf + 0) = 0;
     }
     return buf;

@@ -28,7 +28,7 @@ s32 setFadeFog(s32);                     /* extern */
 s32 resetRdpDisplayState();                            /* extern */
 s32 drawRotatedViewMatrix(void *);                      /* extern */
 s32 uploadModelMtx(void *);                      /* extern */
-s32 func_802223E0(s32);                         /* extern */
+s32 appendGfxWindowSetup(s32);                         /* extern */
 s32 setGfxWindowScissor(s32);                         /* extern */
 s32 memsetBytes(s32 *, s32, s32);     /* extern */
 s32 func_8022E044(void *);                      /* extern */
@@ -109,7 +109,7 @@ void func_80205FA0(s32 arg0) {
         (((Rec_func_80205FA0 *) temp_v0_2)->m4) = (s32) (s16) (s32) (131072.0f / ((*(f32 *)((s8 *)temp_s0 + 0x134)) + (*(f32 *)((s8 *)temp_s0 + 0x130))));
         setGfxWindowScissor(arg0);
         if (!((*(u8 *)((s8 *)temp_s0 + 0)) & 4)) {
-            func_802223E0(arg0);
+            appendGfxWindowSetup(arg0);
         }
         temp_v0_3 = gDisplayListPtr;
         gDisplayListPtr = temp_v0_3 + 8;
@@ -220,7 +220,7 @@ void func_80205FA0(s32 arg0) {
             drawPendingEntries(temp_s0, 0, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24), 1e12f);
             drawPendingEntries(temp_s0, 1, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24), 1e12f);
             resetRdpDisplayState();
-            func_802223E0(arg0);
+            appendGfxWindowSetup(arg0);
             setChanRegion((s32) ((s32) temp_s0 - (s32) chanRecords) / 728, sp80[5], sp80[4], sp80[3], sp80[2], sp80[1], sp80[0]);
             uploadModelMtx(sp30);
             func_80232004(temp_s0, spA0, sp80[6]);

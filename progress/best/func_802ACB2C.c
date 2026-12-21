@@ -27,7 +27,7 @@ M2C_UNK func_8021D228(s32, M2C_UNK, f32 *, M2C_UNK); /* extern */
 M2C_UNK func_8029DF08(void *);                      /* extern */
 M2C_UNK drawPauseMenu(void *, M2C_UNK);             /* extern */
 M2C_UNK drawScreenFrame(void *, M2C_UNK);             /* extern */
-s32 func_802AFD20(void *);                          /* extern */
+s32 isObjFlagSet(void *);                          /* extern */
 M2C_UNK drawTargetHud(void *, s32, s32, M2C_UNK);   /* extern */
 M2C_UNK drawMenuScreen(void *);                      /* extern */
 M2C_UNK func_802D7314(void *);                      /* extern */
@@ -239,7 +239,7 @@ void func_802ACB2C(u8 *arg0) {
     if ((s32) sp4B < 0x10)
     {
         temp_s0_4 = arg0 + 0x4B88;
-        if ((func_802AFD20(arg0) == 0) && (func_802BCC2C(temp_s0_4) != 0))
+        if ((isObjFlagSet(arg0) == 0) && (func_802BCC2C(temp_s0_4) != 0))
         {
             temp_v0_5 = M2C_FIELD(arg0, s32 *, 0x4E18);
             if ((temp_v0_5 == 5) || (temp_v0_5 == 0xB) || (temp_v0_5 == 9))

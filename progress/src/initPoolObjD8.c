@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 allocInitSubObjectHdr(void *);
 extern s32 gBaseDerivedObjVtable;
 /* Initializes a 0xD8-byte pool object: allocates it if obj is NULL, runs the base sub-object init on it, then installs gBaseDerivedObjVtable at +0x6C. Returns the object. */
@@ -7,7 +7,7 @@ void *initPoolObjD8(void *obj)
     s32 *vtable;
 
  do {
-  if ((obj != 0) || (obj = SystemHeap_Malloc(216))) {
+  if ((obj != 0) || (obj = systemHeapMalloc(216))) {
    obj = obj;
    allocInitSubObjectHdr(obj);
    obj = obj;

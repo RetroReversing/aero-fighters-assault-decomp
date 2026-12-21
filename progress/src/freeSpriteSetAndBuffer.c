@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK freeSpriteSet();                            /* extern */
-M2C_UNK SystemHeap_Free(s32);                         /* extern */
+M2C_UNK systemHeapFree(s32);                         /* extern */
 
 /* Frees the sprite set; if buf is non-NULL, also frees it from the system heap when bit 0 of flags is set. */ void freeSpriteSetAndBuffer(s32 buf, s32 flags) {
     if (buf != 0) {
         freeSpriteSet();
         if (flags & 1) {
-            SystemHeap_Free(buf);
+            systemHeapFree(buf);
         }
     }
 }

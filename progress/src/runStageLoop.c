@@ -32,7 +32,7 @@ M2C_UNK updateSkippableTimer(u8 *);                        /* extern */
 M2C_UNK updateStageEndState(u8 *);                        /* extern */
 M2C_UNK func_802A6B2C(u8 *);                        /* extern */
 M2C_UNK menuUpdateState(u8 *);                        /* extern */
-M2C_UNK func_802A72E4(u8 *);                        /* extern */
+M2C_UNK updatePauseMenu(u8 *);                        /* extern */
 M2C_UNK updateSubObjectPair(u8 *);                        /* extern */
 M2C_UNK updateFacingMatrices(u8 *);                        /* extern */
 M2C_UNK updateObjectPools(u8 *);                        /* extern */
@@ -42,8 +42,8 @@ M2C_UNK advanceStageGameMode(u8 *);                        /* extern */
 M2C_UNK func_802A89E0(u8 *);                        /* extern */
 M2C_UNK drawScreenFrame(u8 *, M2C_UNK);               /* extern */
 M2C_UNK logActiveMinutes(u8 *);                        /* extern */
-s32 func_802AFD20(u8 *);                            /* extern */
-s32 func_802AFD50(u8 *);                            /* extern */
+s32 isObjFlagSet(u8 *);                            /* extern */
+s32 isGameModeBelow15(u8 *);                            /* extern */
 M2C_UNK initMenuState(u8 *, u8 *, u8 *, u8 *);      /* extern */
 M2C_UNK updateRumbleTimers(s32);                         /* extern */
 M2C_UNK func_802FA278(u8 *, u8 *);                  /* extern */
@@ -74,10 +74,10 @@ extern u8 sGameMode;
             }
             updateEmitterSlots((stage + 0x8F4));
             func_80302E54((stage + 0x3228), (f32) getTimerSeconds(0));
-            if (func_802AFD50(stage) != 0) {
+            if (isGameModeBelow15(stage) != 0) {
                 func_802A89E0(stage);
                 if (getStatCurrent(stage + 0x365C) > 0.0f) {
-                    func_802A72E4(stage);
+                    updatePauseMenu(stage);
                 }
             }
             if (M2C_FIELD(stage, u8 *, 0x3343) != 0) {
@@ -87,7 +87,7 @@ extern u8 sGameMode;
             updateStageEndState(stage);
             updateStageTransition(stage);
             if (M2C_FIELD(stage, M2C_UNK **, 0x65FC) != NULL) {
-                if (func_802AFD20(stage) == 0) {
+                if (isObjFlagSet(stage) == 0) {
                     updateBriefingPhase(stage);
                     func_802A6B2C(stage);
                     func_802A5EC8(stage);

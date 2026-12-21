@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
-M2C_UNK func_802CDC58();                            /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
+M2C_UNK freeObjSlotDobj();                            /* extern */
 M2C_UNK releaseSubPartObj(void *, M2C_UNK);             /* extern */
 M2C_UNK teardownObjBase(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyPoolSubObjAndFree(void *, M2C_UNK);             /* extern */
@@ -27,14 +27,14 @@ extern M2C_UNK poolObjectVtable;
 /* Tears down a pool object: resets its vtable, destroys its sub-objects and base state, and frees the block when freeFlags bit 0 is set. */ void destroyPoolObject(u8 *obj, s32 freeFlags) {
     if (obj != NULL) {
         M2C_FIELD(obj, M2C_UNK **, 0x1A0) = &poolObjectVtable;
-        func_802CDC58();
+        freeObjSlotDobj();
         destroyPoolSubObjAndFree(obj + 0x5BC, 2);
         destroySubObject(obj + 0x428, 2);
         destroySubObject(obj + 0x294, 2);
         releaseSubPartObj(obj + 0x1A4, 2);
         teardownObjBase(obj, 0);
         if (freeFlags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

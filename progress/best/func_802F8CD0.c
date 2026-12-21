@@ -13,12 +13,12 @@ void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *);
 f64 getTimerSeconds();
 s32 debugPrintf();
 s32 setPartActive(s32, f32, u8);
-s32 func_8029022C();
+s32 setTableEntryByte();
 s32 func_80290294();
 s32 setTableEntryPair();
 s32 setObjTotalDuration(s32, f32, s32);
 s32 func_802909F4();
-s32 func_802F8ABC();
+s32 applyMusicTrackVolume();
 s32 setMusicFadeMode();
 s32 resetSpathSlots();
 extern char D_80328C1C[];
@@ -132,13 +132,13 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         return 1;
     case 21:
         temp_t4 = *(s16 *)(arg1 + 4);
-        func_8029022C(temp_s2 + 0x78, (s16) (temp_t4 >> 0x10), (u8) (temp_t4 & 0xFF));
+        setTableEntryByte(temp_s2 + 0x78, (s16) (temp_t4 >> 0x10), (u8) (temp_t4 & 0xFF));
         *(f32 *)((s8 *)arg0 + 0x5C) = (f32) getTimerSeconds(0);
         return 1;
     case 25:
         *(s8 *)((s8 *)arg0 + 0x2C) = 1;
         *(u8 **)((s8 *)arg0 + 0x4C) = arg1 + 4;
-        func_802F8ABC(arg0);
+        applyMusicTrackVolume(arg0);
         setMusicFadeMode(temp_s2 + 0x6B8, 0);
         return 1;
     case 26:

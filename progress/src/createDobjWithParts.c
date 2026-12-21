@@ -1,13 +1,13 @@
 extern s32 dobjVtable;
 
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 void initObjectBase(void *);
 void initActorSubObject(void *);
 void ensureSubObjectSlot(void *);
 s32 initSubObjectSlot(s32);
 
 /* Allocates (when given NULL) and initialises a drawable object with its vtable, actor sub-object, part lists and sub-object slots; returns the object. */ void *createDobjWithParts(void *obj) {
-    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0xB9C)) != NULL)) {
+    if ((obj != NULL) || ((obj = systemHeapMalloc(0xB9C)) != NULL)) {
         initObjectBase(obj);
         *(s32 *)((s8 *)obj + 0x1A0) = (s32)&dobjVtable;
         initActorSubObject((s8 *)obj + 0x1A4);

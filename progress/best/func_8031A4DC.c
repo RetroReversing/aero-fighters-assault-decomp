@@ -1,4 +1,4 @@
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 extern s32 D_80347650;
 extern f32 D_803476A0;
 
@@ -8,13 +8,13 @@ void *func_8031A4DC(void *arg0) {
     f32 c;
     s32 v;
     s32 w;
-    if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xB4)) != NULL)) {
+    if ((arg0 != NULL) || ((arg0 = systemHeapMalloc(0xB4)) != NULL)) {
         *(s32 **)((u8 *)arg0 + 0xB0) = &D_80347650;
         if (arg0 == (void *)-0x44) {
-            SystemHeap_Malloc(0xC);
+            systemHeapMalloc(0xC);
         }
         if (arg0 == (void *)-0x50) {
-            SystemHeap_Malloc(0xC);
+            systemHeapMalloc(0xC);
         }
         one = 1.0f;
         c = 100000.0f;

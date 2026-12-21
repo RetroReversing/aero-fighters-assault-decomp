@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void mtxCopy(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-s32 func_802AECE0(u8 *, s32); /* matched callee */
+s32 getSubObjState(u8 *, s32); /* matched callee */
 f32 func_802E6E2C(void *); /* matched callee */
 f32 calcRampWeight(s32, f32); /* matched callee */
 u8 func_803173BC(void *); /* matched callee */
@@ -96,7 +96,7 @@ s32 func_80316528(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
         temp_a2 = M2C_FIELD(arg0, M2C_UNK **, 0);
         mtxRotateAxis(&sp70, M2C_FIELD((M2C_FIELD(temp_a2, M2C_UNK **, 0x1A0)), f32 (**)(void *), 0x84)(M2C_FIELD((M2C_FIELD(temp_a2, M2C_UNK **, 0x1A0)), s16 *, 0x80) + temp_a2) - unset_f0, 0x79);
     }
-    if ((M2C_FIELD(arg0, M2C_UNK **, 0x1C0) != NULL) && (func_802AECE0(sp54, (s32) M2C_FIELD(arg0, M2C_UNK **, 0)) != 0xB)) {
+    if ((M2C_FIELD(arg0, M2C_UNK **, 0x1C0) != NULL) && (getSubObjState(sp54, (s32) M2C_FIELD(arg0, M2C_UNK **, 0)) != 0xB)) {
         sp58 = func_802E6E2C(M2C_FIELD(arg0, M2C_UNK **, 0x1C0));
     }
     var_fa1 = M2C_FIELD(arg0, f32 *, 0x34);

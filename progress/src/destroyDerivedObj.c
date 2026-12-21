@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 SystemHeap_Free();
+s32 systemHeapFree();
 s32 baseObjDtor();
 extern char gDerivedObjVtable[];
 
@@ -21,7 +21,7 @@ extern char gDerivedObjVtable[];
         M2C_FIELD(obj, s32 **, 0xD8) = gDerivedObjVtable;
         baseObjDtor(obj, 0);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

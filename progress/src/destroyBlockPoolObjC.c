@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK releaseActorDobjIds();                            /* extern */
 M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK (*)(void *, M2C_UNK), s32, s32); /* extern */
 M2C_UNK releaseSubPartObj(void *, M2C_UNK);             /* extern */
 M2C_UNK destroySubObjectAndFree(void *, M2C_UNK);             /* extern */
@@ -35,7 +35,7 @@ extern M2C_UNK D_8033F140;
         releaseSubPartObj(obj + 0x1A4, 2);
         teardownObjBase(obj, 0);
         if (freeFlags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

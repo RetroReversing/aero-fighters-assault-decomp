@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK uvDobjFreeId(s32);                         /* extern */
 M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
-M2C_UNK SystemHeap_Free(void *);                      /* extern */
+M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK releaseSubPartObj(void *, M2C_UNK);             /* extern */
 M2C_UNK teardownObjBase(void *, M2C_UNK);             /* extern */
 extern M2C_UNK sBaseObjVtbl;
@@ -31,7 +31,7 @@ extern M2C_UNK sBaseObjVtbl;
         releaseSubPartObj(obj + 0x1A4, 2);
         teardownObjBase(obj, 0);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

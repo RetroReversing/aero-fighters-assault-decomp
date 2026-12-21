@@ -1,5 +1,5 @@
 extern s32 D_80324204[6];
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 void setChanRecordState(s32, s32);
 void setChanTerraId(s32, s32);
 void setChanEnvId(s32, s32);
@@ -48,7 +48,7 @@ typedef struct { s32 w[7]; } Blk;
     *(u8 *)(stage + 0xB75) = 0;
     func_8030888C(stage, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     table = *(Blk *)D_80324204;
-    tableValue = *(f32 *)((s8 *)&table + sTuningIndex * 4);
+    tableValue = *(f32 *)((s8 *)&table + sMusicVolumeLevel * 4);
     playMusicTrack(*(u8 **)(stage + 0x14) + 0x6B8, 0x10, tableValue);
     fillTileMap(0, 0, 0);
     return 1;

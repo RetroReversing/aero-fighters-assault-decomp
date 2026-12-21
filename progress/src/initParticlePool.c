@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 void *allocAligned8(M2C_UNK);                       /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK, s32);     /* extern */
 f32 randomUnitFloat();                                /* extern */
-void *SystemHeap_Malloc(M2C_UNK);                       /* extern */
+void *systemHeapMalloc(M2C_UNK);                       /* extern */
 M2C_UNK allocInitSubObjectHdr(void *);                      /* extern */
 M2C_UNK initParticleSlotBlock(void *);                      /* extern */
 extern M2C_UNK D_8032B488;
@@ -30,7 +30,7 @@ extern M2C_UNK D_80346FD0;
     void *particle;
     u8 *slot;
 
-    if ((obj != NULL) || ((obj = SystemHeap_Malloc(0x61C)) != NULL)) {
+    if ((obj != NULL) || ((obj = systemHeapMalloc(0x61C)) != NULL)) {
         allocInitSubObjectHdr(obj);
         M2C_FIELD(obj, M2C_UNK **, 0x6C) = &D_80346FD0;
         initParticleSlotBlock(obj + 0x70);

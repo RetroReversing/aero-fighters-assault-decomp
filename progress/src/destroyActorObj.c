@@ -1,6 +1,6 @@
 s32 uvDobjFreeId(s32);
 s32 destroySubObject(void *, s32);
-void SystemHeap_Free(void *);
+void systemHeapFree(void *);
 void SystemHeap_RunBlockFunc1Reverse(void *, s32, s32, s32 (*)(void *, s32), s32, s32);
 s32 releasePartObj(void *, s32);
 s32 teardownObjBase(void *, s32);
@@ -22,7 +22,7 @@ extern s32 gPartVtable;
         releasePartObj(actor + 0x1A4, 2);
         teardownObjBase(actor, 0);
         if (flags & 1) {
-            SystemHeap_Free(actor);
+            systemHeapFree(actor);
         }
     }
 }

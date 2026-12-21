@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80293928(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK freeBlockIfFlagged(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_803481A0;
 
 void effectSpawnAttachedSpriteColoredType2(void) {
-    func_80293928(&D_803481A0, 2);
+    freeBlockIfFlagged(&D_803481A0, 2);
 }

@@ -16,7 +16,7 @@ typedef struct {
 
 s32 __osSumcalc(u8 *ptr, s32 length);
 s32 __osPfsSelectBank(OSPfs *pfs);
-s32 func_80245710(void *mq, s32 channel, u16 address, u8 *buffer);
+s32 pfsReadBlock(void *mq, s32 channel, u16 address, u8 *buffer);
 
 /* Adds up the 256 bytes of one controller-pak page (8 blocks of 32 bytes) into *sum, selecting the given bank for the reads and restoring bank 0 afterwards. */ s32 __osBlockSum(OSPfs *pfs, u8 pageNo, u16 *sum, u8 newBank) {
     s32 i;
@@ -29,7 +29,7 @@ s32 func_80245710(void *mq, s32 channel, u16 address, u8 *buffer);
         return ret;
     }
     for (i = 0; i < 8; i++) {
-        ret = func_80245710(pfs->queue, pfs->channel, pageNo * 8 + i, data);
+        ret = pfsReadBlock(pfs->queue, pfs->channel, pageNo * 8 + i, data);
         if (ret != 0) {
             pfs->activebank = 0;
             __osPfsSelectBank(pfs);

@@ -22,7 +22,7 @@ s32 osPfsFindFile(void *, u16, s32, u8 *, void *, s32 *); /* extern */
 s32 __osPfsDeclearPage(void *, u16 *, s32, s32 *, s32, s32 *, s32 *); /* extern */
 s32 __osCheckId(void *);                          /* extern */
 s32 __osPfsRWInode(void *, u16 *, M2C_UNK, u8);  /* extern */
-s32 func_80246660(s32, s32, s32, s32 *, s32);       /* extern */
+s32 pfsWriteBlock(s32, s32, s32, s32 *, s32);       /* extern */
 
 typedef struct { int field_0; int field_4; int field_8; unsigned char pad_C[80]; int field_5C; unsigned char pad_60[4]; unsigned char field_64; } __repair_record_arg0;
 s32 osPfsAllocateFile(void *arg0, u16 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5, s32 *arg6) {
@@ -197,7 +197,7 @@ block_42:
         sp79 = M2C_FIELD(arg4, u8 *, 1);
         sp7A = M2C_FIELD((arg4 + 3), u8 *, -1);
         sp7B = M2C_FIELD(arg4, u8 *, 3);
-        temp_v0 = func_80246660(((__repair_record_arg0*)arg0)->field_4, ((__repair_record_arg0*)arg0)->field_8, (*arg6 + ((__repair_record_arg0*)arg0)->field_5C) & 0xFFFF, &stackBlock6C, 0);
+        temp_v0 = pfsWriteBlock(((__repair_record_arg0*)arg0)->field_4, ((__repair_record_arg0*)arg0)->field_8, (*arg6 + ((__repair_record_arg0*)arg0)->field_5C) & 0xFFFF, &stackBlock6C, 0);
         if (temp_v0 != 0) {
             return temp_v0;
         }

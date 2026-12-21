@@ -1,13 +1,13 @@
 /* adapted from similar verified C in allocDefaultSubObjectAlt2 in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
 /* identical to allocDefaultSubObjectAlt (matched), with its names changed by decompdecomp */
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 initSubObjectBlock(void *);
 s32 initSubObjectParamsMinimal(void *);
 extern s32 D_8032C6C0;
 extern f32 D_803477A4;
 
 /* Initialises a sub-object block, allocating a new 0xF0-byte block if none is passed in, then sets its default timing and scale values and runs the follow-up setup. */ void *allocSubObjectBlock(void *block) {
-    if ((block != NULL) || ((block = SystemHeap_Malloc(0xF0), block != NULL))) {
+    if ((block != NULL) || ((block = systemHeapMalloc(0xF0), block != NULL))) {
         initSubObjectBlock(block);
         *(s32 *)((s8 *)block + 0xB4) = 0;
         *(s16 *)((s8 *)block + 0xBC) = 8;

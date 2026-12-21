@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 void freeDobjIds();
-s32 SystemHeap_Free(s32);
+s32 systemHeapFree(s32);
 
 /* Frees the dobj ids of a vehicle sub-object when it is present; frees the sub-object memory when bit 0 of freeFlags is set. */
 void freeDobjIdsAndFree(s32 subObj, s32 freeFlags) {
     if (subObj != 0) {
         freeDobjIds();
         if (freeFlags & 1) {
-            SystemHeap_Free(subObj);
+            systemHeapFree(subObj);
         }
     }
 }

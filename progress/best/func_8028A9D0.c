@@ -1,6 +1,6 @@
 extern void mtxCopy(void *arg0, void *arg1);
 extern f32 randomUnitFloat(void);
-extern void func_8028AD9C(void *arg0, s8 *, s32 arg1);
+extern void initExplosionEffect(void *arg0, s8 *, s32 arg1);
 extern s32 D_803234A4;
 extern s32 gSlotBase;
 extern f32 D_8033EB10;
@@ -107,5 +107,5 @@ void func_8028A9D0(s8 *arg0, s8 *arg1) {
         var_s5 += 0x11C;
         temp_s1 += 0xC;
     } while (var_s6 != loop_literal0);
-    func_8028AD9C(arg0, arg1, 0x41A00000);
+    initExplosionEffect(arg0, arg1, 0x41A00000);
 }

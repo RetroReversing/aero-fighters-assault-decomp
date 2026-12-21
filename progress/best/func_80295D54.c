@@ -23,7 +23,7 @@ extern s32 D_803240C4;
 extern u8 gCraftSideFlag;
 extern s32 D_8033FD48;
 extern u8 menuCursorFlags;
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 
 s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
     s32 sp54[5];
@@ -123,7 +123,7 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -5.0f, 0);
     (*(f32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x7160)) = 3.0f;
     sp54[0] = D_803240C4;
-    playMusicTrack((*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x6B8, 3, sp54[(u8)sTuningIndex]);
+    playMusicTrack((*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x6B8, 3, sp54[(u8)sMusicVolumeLevel]);
     fillTileMap(0, 0, 0);
     return 1;
 }

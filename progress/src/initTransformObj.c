@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 initObjMtxBlock();
-s32 *SystemHeap_Malloc();
+s32 *systemHeapMalloc();
 
 /* Returns obj, allocating a 0x68-byte object if obj is NULL; inits the matrix block at +0x10, clears two s32 fields, and sets two s16 fields to -1. */ s32 *initTransformObj(s32 *obj) {
     s32 i;
     char *zeroField;
     char *negField;
 
-    if ((obj != NULL) || (obj = SystemHeap_Malloc(0x68), (obj != NULL))) {
+    if ((obj != NULL) || (obj = systemHeapMalloc(0x68), (obj != NULL))) {
         initObjMtxBlock((s8 *) obj + 0x10);
         i = 0;
         zeroField = (char *) obj;

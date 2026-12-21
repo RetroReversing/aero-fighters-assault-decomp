@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK releaseShadowObj(s32, M2C_UNK);                /* extern */
-M2C_UNK SystemHeap_Free(s32);                         /* extern */
+M2C_UNK systemHeapFree(s32);                         /* extern */
 M2C_UNK destroySubObj(s32, M2C_UNK);                /* extern */
 
 /* Destroys the three sub-objects held inside a game object (at offsets 0x548, 0x458 and 0x364), then frees the object if bit 0 of flags is set. */ void destroyGameSubObjs(s32 obj, s32 flags) {
@@ -22,7 +22,7 @@ M2C_UNK destroySubObj(s32, M2C_UNK);                /* extern */
         destroySubObj(obj + 0x458, 2);
         releaseShadowObj(obj + 0x364, 2);
         if (flags & 1) {
-            SystemHeap_Free(obj);
+            systemHeapFree(obj);
         }
     }
 }

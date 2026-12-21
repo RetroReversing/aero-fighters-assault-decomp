@@ -1,6 +1,6 @@
 /* identical to destroyObjCore (matched), with its names changed by decompdecomp */
 s32 freeObjectDobjIds();
-s32 SystemHeap_Free();
+s32 systemHeapFree();
 s32 releaseSubPartObj();
 s32 teardownObjBase();
 extern char D_80346EA0[];
@@ -15,7 +15,7 @@ extern char D_80346EA0[];
     teardownObjBase(obj, 0);
     if (flags & 1)
     {
-      SystemHeap_Free(obj);
+      systemHeapFree(obj);
     }
   }
 }

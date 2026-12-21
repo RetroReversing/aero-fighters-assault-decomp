@@ -1,5 +1,5 @@
 /* adapted from similar verified C in createVehicleObject (matched), with its names changed by decompdecomp */
-void *SystemHeap_Malloc(s32);
+void *systemHeapMalloc(s32);
 s32 allocInitSubObjectHdr(void *);
 s32 initOrAllocVehicle(void *);
 s32 systemHeapForEachBlock(void *, s32, s32, void *);
@@ -8,7 +8,7 @@ extern s32 allocVehicleBase;
 extern s32 initVehicleObj;
 
 /* Allocates (or reuses the given) 0x5AE0-byte vehicle object, sets its vtable, initialises the vehicle at +0x70 and two block arrays at +0xE94 and +0x31E4. */ void *allocVehicleObject(void *vehicle) {
-    if ((vehicle != NULL) || ((vehicle = SystemHeap_Malloc(0x5AE0)) != NULL)) {
+    if ((vehicle != NULL) || ((vehicle = systemHeapMalloc(0x5AE0)) != NULL)) {
         allocInitSubObjectHdr(vehicle);
         *(s32 *)((s8 *)vehicle + 0x6C) = (s32)&D_803408A0;
         initOrAllocVehicle((s8 *)vehicle + 0x70);

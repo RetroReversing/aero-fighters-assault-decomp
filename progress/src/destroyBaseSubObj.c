@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free();                            /* extern */
+M2C_UNK systemHeapFree();                            /* extern */
 extern M2C_UNK D_80347650;
 
 /* Base sub-object destructor: resets the vtable pointer at +0xB0 and frees the object when freeFlags bit 0 is set. */ void destroyBaseSubObj(void *obj, s32 freeFlags) {
     if (obj != NULL) {
         M2C_FIELD(obj, M2C_UNK **, 0xB0) = &D_80347650;
         if (freeFlags & 1) {
-            SystemHeap_Free();
+            systemHeapFree();
         }
     }
 }

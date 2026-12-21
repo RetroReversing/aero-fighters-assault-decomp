@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK SystemHeap_Free(void *);
+M2C_UNK systemHeapFree(void *);
 M2C_UNK func_80320CB0();
 extern M2C_UNK gSubObjBlockVtable;
 
@@ -22,7 +22,7 @@ void destroySubObjBlockCore(void *block, s32 freeFlags) {
         M2C_FIELD(block, M2C_UNK **, 0x7C) = &gSubObjBlockVtable;
         func_80320CB0();
         if (freeFlags & 1) {
-            SystemHeap_Free(block);
+            systemHeapFree(block);
         }
     }
 }

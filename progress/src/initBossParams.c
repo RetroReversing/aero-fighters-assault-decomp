@@ -1,5 +1,5 @@
 extern struct { f32 value; } sTuningCurve[];
-extern u8 sTuningIndex;
+extern u8 sMusicVolumeLevel;
 s32 setChanRecordState(s32, s32);
 s32 setChanEnvId(s32, s32);
 s32 setChanTerraId(s32, s32);
@@ -38,7 +38,7 @@ typedef struct { f32 a[7]; } F32x7;
     (*(f32 *)((s8 *)bossCopy + 0xBC)) = 255.0f;
     fillTileMap(0, 0, 0);
     *(F32x7 *)curve = *(F32x7 *)sTuningCurve;
-    tuneValue = curve[sTuningIndex];
+    tuneValue = curve[sMusicVolumeLevel];
     playMusicTrack((u8 *)(*(void **)((s8 *)bossCopy + 0x14)) + 0x6B8, 2, tuneValue);
     return 1;
 }
