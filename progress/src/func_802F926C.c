@@ -13,11 +13,11 @@ typedef struct
   s16 field_58;
 } Rec;
 extern s32 D_8032AA74;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern s32 D_80328C5C;
 f64 func_80207130(s32);
 s32 func_80223F70(s32, s32);
-void func_80231A24(s32 *);
+void debugPrintf(s32 *);
 s32 func_8028E184(s32);
 s32 func_8028FAFC(s32);
 void func_8028FC18(s32, f32, f32);
@@ -39,7 +39,7 @@ void func_802F926C(void *arg0, s32 arg1)
   unused_pad = D_8032AA74;
   if (r->field_58 == 0)
   {
-    func_80231A24(&D_80328C5C);
+    debugPrintf(&D_80328C5C);
     return;
   }
   fs1 = (f32) func_80207130(0);
@@ -81,7 +81,7 @@ void func_802F926C(void *arg0, s32 arg1)
   {
     func_802F8C3C(arg0, arg1);
   }
-  if (((func_80223F70(0, 0xD000) != 0) && (D_8032AA80 == 0x10)) && (D_8032AA80 != 0xF))
+  if (((func_80223F70(0, 0xD000) != 0) && (sGameMode == 0x10)) && (sGameMode != 0xF))
   {
     r->field_A = 0;
   }

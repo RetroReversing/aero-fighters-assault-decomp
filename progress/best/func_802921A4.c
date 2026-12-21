@@ -99,7 +99,7 @@ void func_802921A4(u8 *arg0) {
     M2C_FIELD(&spC0, s32 *, 8) = (s32) M2C_FIELD(&D_8032381C, s32 *, 8);
     M2C_MEMCPY_ALIGNED(&sp9C, &D_80323828, 0x24);
     var_s1 = arg0;
-    var_s2 = &spC0;
+    var_s2 = &spC0; do { } while (0);
     var_s0 = &sp9C;
     do {
         temp_v0_2 = func_8021BA90();

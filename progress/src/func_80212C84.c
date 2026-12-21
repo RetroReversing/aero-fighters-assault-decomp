@@ -1,4 +1,4 @@
-void func_80231A24(char *, ...);
+void debugPrintf(char *, ...);
 void func_80234C78(void *, void *, void *);
 s32 func_80234D30(void *, void *);
 extern char sUvSurfGetNormBadNormalMsg[];
@@ -31,11 +31,11 @@ s32 func_80212C84(VtxRec *vtx, s32 i0, s32 i1, s32 i2, void *out) {
 
     func_80234C78(out, v1, v2);
     if (func_80234D30(out, out) == 0) {
-        func_80231A24(sUvSurfGetNormBadNormalMsg);
-        func_80231A24(sUvSurfGetNormVtxIdsMsg, i0, i1, i2);
-        func_80231A24(sUvSurfGetNormVtxDumpMsg, vtx[i0].ob[0], vtx[i0].ob[1], vtx[i0].ob[2]);
-        func_80231A24(sUvSurfGetNormVtxDump1Msg, vtx[i1].ob[0], vtx[i1].ob[1], vtx[i1].ob[2]);
-        func_80231A24(sUvSurfGetNormVtxDump2Msg, vtx[i2].ob[0], vtx[i2].ob[1], vtx[i2].ob[2]);
+        debugPrintf(sUvSurfGetNormBadNormalMsg);
+        debugPrintf(sUvSurfGetNormVtxIdsMsg, i0, i1, i2);
+        debugPrintf(sUvSurfGetNormVtxDumpMsg, vtx[i0].ob[0], vtx[i0].ob[1], vtx[i0].ob[2]);
+        debugPrintf(sUvSurfGetNormVtxDump1Msg, vtx[i1].ob[0], vtx[i1].ob[1], vtx[i1].ob[2]);
+        debugPrintf(sUvSurfGetNormVtxDump2Msg, vtx[i2].ob[0], vtx[i2].ob[1], vtx[i2].ob[2]);
         return 0;
     }
     return 1;

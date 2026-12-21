@@ -30,7 +30,7 @@ M2C_UNK func_80289BDC(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80289DF8(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32); /* extern */
 M2C_UNK func_80292B18(void *, M2C_UNK, f32 *);      /* extern */
 M2C_UNK func_802AA8A4(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_802D0154(f32 *, f32, M2C_UNK);         /* extern */
+M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 extern void *D_80323818;
 extern void *D_8032B734;
 extern f32 D_8033F250;
@@ -61,7 +61,7 @@ void func_802918A8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
         sp134[0] = D_8033F250;
         sp134[1] = 500.0f;
         sp134[2] = D_8033F254;
-        func_802D0154(sp104, M2C_FIELD(arg0, f32 *, 0x288), 0x7A);
+        mtxRotateAxis(sp104, M2C_FIELD(arg0, f32 *, 0x288), 0x7A);
         func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x284), 0, sp104);
         if (D_8033F258 <= (temp_fv0 = M2C_FIELD(arg0, f32 *, 0x288))) {
             var_fv1 = D_8033F25C;

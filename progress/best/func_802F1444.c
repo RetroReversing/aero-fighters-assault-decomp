@@ -20,14 +20,14 @@ void func_8021E66C();
 void func_8021E6EC(f64, f64); /* matched callee */
 s32 func_8030A36C();
 void update_rgba(u8, u8, u8, u8); /* matched callee */
-s32 func_8021E87C();
+s32 drawTextAt();
 extern char D_803285F4[];
 extern char D_80328624[];
 extern char D_80328634[];
 extern char D_8032863C[];
 extern char D_80328644[];
 extern char D_80329044[];
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern char D_80348B6D[];
 extern u8 D_80348B7F;
 extern u8 D_80348B87;
@@ -70,39 +70,34 @@ void func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     func_8021E66C(2);
     update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    if (D_8032AA80 != 0xE) {
-        if (D_8032AA80 != 0xD) {
-            func_8021E87C(arg1, arg2, var_s0);
-            func_8021E87C(arg1, arg2 - 8, M2C_FIELD((sp + (func_8030A36C(arg3) * 4)), s32 **, 0x30));
+    if (sGameMode != 0xE) {
+        if (sGameMode != 0xD) {
+            drawTextAt(arg1, arg2, var_s0);
+            drawTextAt(arg1, arg2 - 8, M2C_FIELD((sp + (func_8030A36C(arg3) * 4)), s32 **, 0x30));
             return;
         }
-        if (D_80348B97 != 4) {
-            if (D_80348B97 != 2) {
-                if (D_80348B97 != 1) {
-                    if (D_80348B97 != 8) {
-                        if (D_80348B97 != 0x10) {
-                            if (D_80348B97 != 0x20) {
-
-                            } else {
-                                var_s0 = M2C_FIELD(D_80329044, s32 **, 0x14);
-                            }
-                        } else {
-                            var_s0 = M2C_FIELD(D_80329044, s32 **, 0x10);
-                        }
-                    } else {
-                        var_s0 = M2C_FIELD(D_80329044, s32 **, 0xC);
-                    }
-                } else {
-                    var_s0 = M2C_FIELD(D_80329044, s32 **, 0);
-                }
-            } else {
+        switch (D_80348B97) {
+            case 1:
+                var_s0 = M2C_FIELD(D_80329044, s32 **, 0);
+                break;
+            case 2:
                 var_s0 = M2C_FIELD(D_80329044, s32 **, 8);
-            }
-        } else {
-            var_s0 = M2C_FIELD(D_80329044, s32 **, 4);
+                break;
+            case 4:
+                var_s0 = M2C_FIELD(D_80329044, s32 **, 4);
+                break;
+            case 8:
+                var_s0 = M2C_FIELD(D_80329044, s32 **, 0xC);
+                break;
+            case 0x10:
+                var_s0 = M2C_FIELD(D_80329044, s32 **, 0x10);
+                break;
+            case 0x20:
+                var_s0 = M2C_FIELD(D_80329044, s32 **, 0x14);
+                break;
         }
-        func_8021E87C(arg1, arg2, var_s0);
-        func_8021E87C(arg1, arg2 - 8, D_80328644);
+        drawTextAt(arg1, arg2, var_s0);
+        drawTextAt(arg1, arg2 - 8, D_80328644);
         return;
     }
     temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x1BC);
@@ -133,8 +128,8 @@ void func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             } else {
                 var_s0 = M2C_FIELD(D_80329044, s32 **, 4);
             }
-            func_8021E87C(arg1, arg2, var_s0);
-            func_8021E87C(arg1, arg2 - 8, D_8032863C);
+            drawTextAt(arg1, arg2, var_s0);
+            drawTextAt(arg1, arg2 - 8, D_8032863C);
             return;
         }
         if (D_80348B8F != 4) {
@@ -162,8 +157,8 @@ void func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         } else {
             var_s0 = M2C_FIELD(D_80329044, s32 **, 4);
         }
-        func_8021E87C(arg1, arg2, var_s0);
-        func_8021E87C(arg1, arg2 - 8, D_80328634);
+        drawTextAt(arg1, arg2, var_s0);
+        drawTextAt(arg1, arg2 - 8, D_80328634);
         return;
     }
     if (D_80348B7F != 4) {
@@ -191,6 +186,6 @@ void func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     } else {
         var_s0 = M2C_FIELD(D_80329044, s32 **, 4);
     }
-    func_8021E87C(arg1, arg2, var_s0);
-    func_8021E87C(arg1, arg2 - 8, D_80328624);
+    drawTextAt(arg1, arg2, var_s0);
+    drawTextAt(arg1, arg2 - 8, D_80328624);
 }

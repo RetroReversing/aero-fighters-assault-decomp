@@ -40,13 +40,13 @@ s32 corrupted(void *arg0, s32 arg1, u8 *arg2) {
                         v0_2 = s1 * 2;
                         v1 = arg2 + v0_2;
                         do {
-                            v0_2 += 2;
                             at = s0 < 2;
                             if (*(u16 *)&arg1 == *(u16 *)v1) {
                                 s0 += 1;
                                 at = s0 < 2;
                             }
                             v1 += 2;
+                            v0_2 += 2;
                         } while ((at != 0) && (v0_2 < 0x100));
                     }
                 }

@@ -21,7 +21,7 @@ void func_80290294(s32 arg0_in, u8 arg1, s32 arg2_in, u8 arg3, s32 arg4_in)
     var_t0 = arg0_in;
   arg0 = arg0_in;
   arg0_in = 0;
-    arg2 = arg2_in;
+    arg2 = (s16)arg2_in;
     arg2_in = 0;
   temp_v0 = (void *) var_t0; temp_v0 = (void *) (((char *) temp_v0) + ((s32) (arg2 * 0x3A)));
   *((s8 *) (((char *) temp_v0) + 0x1DA)) = arg1;

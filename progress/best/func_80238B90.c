@@ -30,8 +30,8 @@ s32 func_80238B90(void *arg0) {
 
     if (*(u8 *)((u8 *)arg0 + 0x65) != 0)
     {
-        *(u8 *)((u8 *)arg0 + 0x65) = 0;
         ret = __osPfsSelectBank();
+        *(u8 *)((u8 *)arg0 + 0x65) = 0;
         if (ret != 0)
         {
             return ret;

@@ -27,10 +27,10 @@ void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
 f32 func_802AEE88(s32, f32, f32);                   /* extern */
 f32 func_802CF450(f32, f32);                        /* extern */
 f32 func_802CF768(f32 *, f32 *);                    /* extern */
-M2C_UNK func_802D0154();    /* extern */
+M2C_UNK mtxRotateAxis();    /* extern */
 f32 func_802D054C(f32, f32, f32);                   /* extern */
 extern s32 D_803278B4;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f32 D_803430F8;
 extern f32 D_803430FC;
 extern f32 D_80343100;
@@ -86,7 +86,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         sp68 = 0.0f;
         spAC[3] = M2C_FIELD(arg0, f32 *, 0x64);
         math_mtx4Identity(&sp6C);
-        if ((s32) D_8032AA80 < 0xF) {
+        if ((s32) sGameMode < 0xF) {
             temp_v0 = func_802AEDD4(D_803278B4, 1);
             temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
             M2C_FIELD(temp_v1, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v1, s16 *, 0x60) + temp_v0, &sp6C);
@@ -199,7 +199,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         M2C_FIELD(arg0, f32 *, 0x5C) = spAC[5];
         M2C_FIELD(arg0, f32 *, 0x60) = spAC[4];
         M2C_FIELD(arg0, f32 *, 0x64) = spAC[3];
-        func_802D0154(sp34, M2C_FIELD(arg0, f32 *, 0x20), M2C_BITS_F32(122U));
+        mtxRotateAxis(sp34, M2C_FIELD(arg0, f32 *, 0x20), M2C_BITS_F32(122U));
         if (M2C_FIELD(arg0, u8 *, 0x198) == 0) {
             if (M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
                 func_8022A0D0(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0x10) * arg2, 0.0f);
@@ -208,7 +208,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 func_8022A0D0(sp34, 0.0f, spAC[7], spAC[6]);
                 temp_fv0_8 = (-var_fa0 * 3.0f * M2C_FIELD(arg0, f32 *, 0x10)) / M2C_FIELD(arg0, f32 *, 0xC);
                 M2C_FIELD(arg0, f32 *, 0x28) = temp_fv0_8;
-                func_802D0154(M2C_PTR_FROM_F32(f32 *, var_fa0), M2C_BITS_F32(sp34), temp_fv0_8, 0x79);
+                mtxRotateAxis(M2C_PTR_FROM_F32(f32 *, var_fa0), M2C_BITS_F32(sp34), temp_fv0_8, 0x79);
             }
         }
         temp_fv0_9 = func_802AEE88(D_803278B4, M2C_FIELD(arg0, f32 *, 0x5C), M2C_FIELD(arg0, f32 *, 0x60));

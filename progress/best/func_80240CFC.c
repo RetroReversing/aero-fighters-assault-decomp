@@ -1,4 +1,4 @@
-/* Partial candidate from function #996432414747 in project #232; rechecked locally. */
+/* Partial candidate from function #244813136743 in project #57; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
 s32 __initFromBank(void *, s32 *);          /* extern */
@@ -214,12 +214,7 @@ case 0: break;
             break;
         case 13:                                    /* switch 1 */
             temp_a1 = (*(s32 **)((char *)(arg0) + 0x3C));
-            (*(s32 **)((char *)(arg0) + 0x18)) = temp_a1;
-            if (temp_a1 != NULL) {
-                (*(s32 *)((char *)(arg0) + 0x24)) = (s32) ((*(f32 *)((char *)(temp_a1) + 0x14)) * gScaleF32_500000[0]);
-            } else {
-                (*(s32 *)((char *)(arg0) + 0x24)) = 0x1E8;
-            }
+            (*(s32 **)((char *)(arg0) + 0x18)) = temp_a1; if (temp_a1 != NULL) { (*(s32 *)((char *)(arg0) + 0x24)) = (s32) ((*(f32 *)((char *)(temp_a1) + 0x14)) * gScaleF32_500000[0]); } else { (*(s32 *)((char *)(arg0) + 0x24)) = 0x1E8; }
             __repair_phase_temp_s1_3_22 = (*(s32 **)((char *)(arg0) + 0x20));
             if (__repair_phase_temp_s1_3_22 != NULL) {
                 __initFromBank(arg0, __repair_phase_temp_s1_3_22);

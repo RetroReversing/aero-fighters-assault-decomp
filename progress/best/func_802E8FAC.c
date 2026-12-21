@@ -2,7 +2,7 @@ void copy_matrix(void *, void *);
 void func_8022A0D0(void *, f32, f32, f32);
 f32 func_80234B48(f32);
 void * func_802AA800(s32, s32, f32, s32, f32, f32, s32);
-void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void func_80302558(s32, void *, s32);
 s32 func_80309D2C(void);
 void func_8021B4B0(s32, s32, void *);
@@ -12,7 +12,7 @@ void func_802E8AB0(void *, s32);
 f32 func_803003A4(f32);
 void func_803207A4(void *, s32);
 void func_803208E4(void *, s32, void *);
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern s32 D_8033E63C;
 extern f32 D_80344088[];
 
@@ -44,7 +44,7 @@ u8 func_802E8FAC(u8 *arg0_in, s32 arg1, f32 arg2) {
     copy_matrix((arg0 + 0xC8), temp_a1);
     temp_v0 = *(s32 *)(arg0 + 0x4C);
     if ((temp_v0 == 4) || (temp_v0 == 3)) {
-        func_802CF148(temp_a1, &sp68, &sp68, &sp68, &sp64, &sp60, &sp5C);
+        mtxGetPosAndAngles(temp_a1, &sp68, &sp68, &sp68, &sp64, &sp60, &sp5C);
         *(f32 *)(arg0 + 0x10C) = *(f32 *)(arg0 + 0x10C) + (4.0f * arg2);
         sp58 = -func_803003A4(sp60);
         sp58 *= *(f32 *)(arg0 + 0x10C);
@@ -79,7 +79,7 @@ u8 func_802E8FAC(u8 *arg0_in, s32 arg1, f32 arg2) {
             sp7F = 0;
         }
     }
-    var_a0 = (s32)D_8032AA80;
+    var_a0 = (s32)sGameMode;
     do { do { limit = 0.0f; } while (0); } while (0);
     if ((func_80309D2C() == 0) && (var_a0 != 7) && ((*(f32 *)(arg0 + 0xC0) - func_802AEE88(D_8033E63C, *(s32 *)(arg0 + 0xB8), *(s32 *)(arg0 + 0xBC))) <= limit)) {
         if (*(s32 *)(arg0 + 0x60) == 0x18) {

@@ -33,7 +33,7 @@ M2C_UNK func_8022FBDC(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 void *func_802AED6C(s32, M2C_UNK);                  /* extern */
 void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
 M2C_UNK func_802AFFA4(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_802D0154(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK mtxRotateAxis(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_802F71A0(s32, M2C_UNK);                /* extern */
 M2C_UNK func_802F9668(s32, M2C_UNK);                /* extern */
 M2C_UNK func_802FA148(s32, M2C_UNK);                /* extern */
@@ -45,7 +45,7 @@ s32 func_80317D90(u8 *);                            /* extern */
 s32 func_803183A0(u8 *);                            /* extern */
 M2C_UNK func_80318E00(u8 *, f32);               /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 typedef struct {
     char pad0[0x14];
@@ -249,11 +249,11 @@ var_v1 += 1;
         } else if (func_802FFF38(arg0 + 0x70) != 0) {
       u8 sp2C[0x60];
             func_802F71A0((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x6D0, 1);
-            func_8030CAA4(D_8032AA80);
+            func_8030CAA4(sGameMode);
             math_mtx4Identity(sp2C);
             func_8022A0D0(sp2C, 0xC53C8000, 0x43FDB5C3, 0x435787AE);
-            func_802D0154(sp2C, 0xBAB702D8, 0x7A);
-            func_802D0154(sp2C, 0xBD83E58D, 0x78);
+            mtxRotateAxis(sp2C, 0xBAB702D8, 0x7A);
+            mtxRotateAxis(sp2C, 0xBD83E58D, 0x78);
             func_802AFFA4((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1, sp2C);
         }
     }

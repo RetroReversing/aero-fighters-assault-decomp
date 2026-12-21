@@ -12,7 +12,7 @@ s32 func_8021B4B0(s32, s32, f32 *);
 s32 func_80220340();
 s32 func_80221BC4();
 s32 func_80224CA8(s32);
-s32 func_802D0154(f32 *, f32, s32);
+s32 mtxRotateAxis(f32 *, f32, s32);
 s32 func_8030888C(s32, s32, s32, s32, s32, s32, f32, s32);
 s32 func_80308924(s32);
 s32 func_80309CC8(s32, s32, s32);
@@ -57,7 +57,7 @@ void func_8030F150(s32 arg0)
       var_fs0 += 6.2831855f;
     }
     copy_matrix(sp70, spB0);
-    func_802D0154(sp70, var_fs0, 0x7A);
+    mtxRotateAxis(sp70, var_fs0, 0x7A);
     func_8021B4B0(temp_v0, 0, sp70);
     func_80220340();
     func_80205BBC(0, spF0);

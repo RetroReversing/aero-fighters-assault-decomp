@@ -1,7 +1,7 @@
 void func_80205AA0(s32, s32);
 void func_8029DEDC(void *);
 void func_802A9170(void *);
-void func_80231A24(void *);
+void debugPrintf(void *);
 s32 func_8029E39C(void *, s32, s32, void *);
 void func_802A6920(void *);
 void func_802AF76C(void *);
@@ -10,7 +10,7 @@ void func_802F6BA4(void *, s32);
 void func_8030BFA0(s32);
 extern u8 D_80325D70;
 extern u8 D_80325D88;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern u8 D_80348B50;
 
 void func_802A6700(u8 *arg0) {
@@ -18,7 +18,7 @@ void func_802A6700(u8 *arg0) {
     if (*(s32 *)(arg0 + 0x32A4) != 4 && *(s32 *)(arg0 + 0x32A4) != 8 && *(u8 *)(arg0 + 0x3343) == 0 && *(u8 *)(arg0 + 0x35E0) != 0) {
         u8 sp2E;
         *(s32 *)(arg0 + 0x4C00) = 0;
-        v = D_8032AA80;
+        v = sGameMode;
         sp2E = *(u8 *)(&D_80348B50 + 0x48);
         if (v == 0xC) {
             *(s32 *)(arg0 + 0x65B4) = 5;
@@ -45,16 +45,16 @@ void func_802A6700(u8 *arg0) {
             s32 t = *(u8 *)(arg0 + 0x3624);
             switch (t) {
                 case 1:
-                    func_80231A24(&D_80325D70);
+                    debugPrintf(&D_80325D70);
                     *(s32 *)(arg0 + 0x32A4) = 4;
                     break;
                 case 2:
-                    func_80231A24(&D_80325D88);
+                    debugPrintf(&D_80325D88);
                     func_802A6920(arg0);
                     break;
                 default:
                     *(s32 *)(arg0 + 0x32A4) = 8;
-                    if (D_8032AA80 != 0xC && D_8032AA80 != 0xE && D_8032AA80 != 0xD) {
+                    if (sGameMode != 0xC && sGameMode != 0xE && sGameMode != 0xD) {
                         *(s8 *)(&D_80348B50 + 0x49) = *(u8 *)(&D_80348B50 + 0x48) - 1;
                         *(s32 *)(&D_80348B50 + 4) = *(s32 *)(&D_80348B50 + 4) + 1;
                     }

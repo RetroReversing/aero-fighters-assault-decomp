@@ -28,7 +28,7 @@ M2C_UNK func_8022A614(M2C_UNK *, void *, M2C_UNK *); /* extern */
 M2C_UNK func_8028DF68(void *, s16);                 /* extern */
 M2C_UNK func_802913AC(void *);                      /* extern */
 M2C_UNK func_802975F0(void *, void *);              /* extern */
-M2C_UNK func_802D0154(void *, f32, M2C_UNK);        /* extern */
+M2C_UNK mtxRotateAxis(void *, f32, M2C_UNK);        /* extern */
 extern M2C_UNK D_80323720;
 extern void *D_8032AA74;
 extern f32 D_8033F07C;
@@ -43,9 +43,6 @@ extern f32 D_8033F0A4;
 extern f32 D_8033F0A8;
 
 s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 spF0;
-    s32 spEC;
-    s32 spF4;
     u8 sp[256];
     M2C_UNK sp190;
     f32 sp180;
@@ -166,76 +163,81 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
         }
         func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x638), 0, temp_a2_2);
     }
-    if (M2C_FIELD(arg0, u8 *, 0xC5) != 0) {
-        math_mtx4Identity(&sp7C);
-        temp_a3 = sp17C + 0x10;
-        sp30 = (s32) temp_a3;
-        func_802FA278((s32) temp_a3);
-        temp_fv1 = M2C_FIELD(arg0, f32 *, 0x118);
-        var_fa1 = spF0;
-        temp_fv0_4 = (f64) spEC;
-        var_ft4 = spF4;
-        var_fa0 = spEC;
-        if (temp_fv0_4 < ((f64) temp_fv1 - 1.0)) {
-            var_fa0 = (f32) (temp_fv0_4 + ((f64) (temp_fv1 - spEC) * D_8033F090));
-        }
-        temp_fv0_5 = M2C_FIELD(arg0, f32 *, 0x11C);
-        if (temp_fv0_5 < spF0) {
-            var_fa1 = (f32) ((f64) spF0 + ((f64) (temp_fv0_5 - spF0) * D_8033F098));
-        }
-        temp_fv0_6 = M2C_FIELD(arg0, f32 *, 0x120);
-        if (spF4 < temp_fv0_6) {
-            var_ft4 = (f32) ((f64) spF4 - ((f64) (temp_fv0_6 - spF4) * D_8033F098));
-        }
-        spAC[0] = var_fa0;
-        spAC[1] = var_fa1;
-        spAC[2] = var_ft4;
-        func_802FA298((s32) temp_a3);
+    {
+      s32 spF0;
+      s32 spEC;
+      s32 spF4;
+      if (M2C_FIELD(arg0, u8 *, 0xC5) != 0) {
+          math_mtx4Identity(&sp7C);
+          temp_a3 = sp17C + 0x10;
+          sp30 = (s32) temp_a3;
+          func_802FA278((s32) temp_a3);
+          temp_fv1 = M2C_FIELD(arg0, f32 *, 0x118);
+          var_fa1 = spF0;
+          temp_fv0_4 = (f64) spEC;
+          var_ft4 = spF4;
+          var_fa0 = spEC;
+          if (temp_fv0_4 < ((f64) temp_fv1 - 1.0)) {
+              var_fa0 = (f32) (temp_fv0_4 + ((f64) (temp_fv1 - spEC) * D_8033F090));
+          }
+          temp_fv0_5 = M2C_FIELD(arg0, f32 *, 0x11C);
+          if (temp_fv0_5 < spF0) {
+              var_fa1 = (f32) ((f64) spF0 + ((f64) (temp_fv0_5 - spF0) * D_8033F098));
+          }
+          temp_fv0_6 = M2C_FIELD(arg0, f32 *, 0x120);
+          if (spF4 < temp_fv0_6) {
+              var_ft4 = (f32) ((f64) spF4 - ((f64) (temp_fv0_6 - spF4) * D_8033F098));
+          }
+          spAC[0] = var_fa0;
+          spAC[1] = var_fa1;
+          spAC[2] = var_ft4;
+          func_802FA298((s32) temp_a3);
+      }
+      temp_a3_2 = sp17C + 0x10;
+      if (M2C_FIELD(arg0, u8 *, 0x80) != 0) {
+          sp30 = temp_a3_2;
+          func_802FA278((s32) temp_a3_2);
+          func_8022A614(&sp190, sp34, &sp3C);
+          func_802FA298((s32) sp30);
+      }
+      if (M2C_FIELD(arg0, s16 *, 0x1A) == 6) {
+          temp_v1 = M2C_FIELD(arg0, s16 *, 0x2A);
+          if (temp_v1 < 0xE) {
+              mtxRotateAxis(sp34, D_8033F0A0 * M2C_FIELD((sp + (temp_v1 * 4)), f32 *, 0x144), 0x78);
+              func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
+              M2C_FIELD(arg0, s16 *, 0x2A) = (s16) (M2C_FIELD(arg0, s16 *, 0x2A) + 1);
+          }
+      }
+      if (M2C_FIELD(arg0, s16 *, 0x1A) == 4) {
+          func_8022A0D0(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0xC), 0.0f);
+          func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x638), 0, sp34);
+          func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
+          M2C_FIELD(arg0, f32 *, 0xC) = (f32) (M2C_FIELD(arg0, f32 *, 0xC) - D_8033F0A4);
+          if (M2C_FIELD(arg0, f32 *, 0xC) <= 0.0f) {
+              M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
+          }
+      }
+      if (M2C_FIELD(arg0, s16 *, 0x1A) == 5) {
+          mtxRotateAxis(sp34, 0.0523599f, 0x78);
+          func_8022A0D0(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0xC), 0.0f);
+          func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x638), 0, sp34);
+          mtxRotateAxis(sp34, -0.0523599f, 0x78);
+          func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
+          temp_fv0_7 = M2C_FIELD(arg0, f32 *, 0xC);
+          if (temp_fv0_7 < 5.0f) {
+              M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_fv0_7 + D_8033F0A8);
+          }
+          if (M2C_FIELD(arg0, f32 *, 0xC) >= 5.0f) {
+              M2C_FIELD(M2C_FIELD(sp17C, M2C_UNK **, 0x71C4), s16 *, 0xF2) = 1;
+          }
+      }
+      copy_matrix(&sp104, sp34);
+      func_802975F0(arg0 + 0x364, sp34);
+      copy_matrix(arg0 + 0x45C, &sp104);
+      M2C_FIELD(arg0, s8 *, 0x504) = 1;
+      copy_matrix(arg0 + 0x54C, &sp104);
+      M2C_FIELD(arg0, s8 *, 0x5F4) = 1;
+      func_8028DF68(arg0, M2C_FIELD(arg0, s16 *, 0x19E));
+      return 1;
     }
-    temp_a3_2 = sp17C + 0x10;
-    if (M2C_FIELD(arg0, u8 *, 0x80) != 0) {
-        sp30 = temp_a3_2;
-        func_802FA278((s32) temp_a3_2);
-        func_8022A614(&sp190, sp34, &sp3C);
-        func_802FA298((s32) sp30);
-    }
-    if (M2C_FIELD(arg0, s16 *, 0x1A) == 6) {
-        temp_v1 = M2C_FIELD(arg0, s16 *, 0x2A);
-        if (temp_v1 < 0xE) {
-            func_802D0154(sp34, D_8033F0A0 * M2C_FIELD((sp + (temp_v1 * 4)), f32 *, 0x144), 0x78);
-            func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
-            M2C_FIELD(arg0, s16 *, 0x2A) = (s16) (M2C_FIELD(arg0, s16 *, 0x2A) + 1);
-        }
-    }
-    if (M2C_FIELD(arg0, s16 *, 0x1A) == 4) {
-        func_8022A0D0(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0xC), 0.0f);
-        func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x638), 0, sp34);
-        func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
-        M2C_FIELD(arg0, f32 *, 0xC) = (f32) (M2C_FIELD(arg0, f32 *, 0xC) - D_8033F0A4);
-        if (M2C_FIELD(arg0, f32 *, 0xC) <= 0.0f) {
-            M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
-        }
-    }
-    if (M2C_FIELD(arg0, s16 *, 0x1A) == 5) {
-        func_802D0154(sp34, 0.0523599f, 0x78);
-        func_8022A0D0(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0xC), 0.0f);
-        func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x638), 0, sp34);
-        func_802D0154(sp34, -0.0523599f, 0x78);
-        func_8021B4B0(M2C_FIELD(arg0, s32 *, 0x63C), 0, sp34);
-        temp_fv0_7 = M2C_FIELD(arg0, f32 *, 0xC);
-        if (temp_fv0_7 < 5.0f) {
-            M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_fv0_7 + D_8033F0A8);
-        }
-        if (M2C_FIELD(arg0, f32 *, 0xC) >= 5.0f) {
-            M2C_FIELD(M2C_FIELD(sp17C, M2C_UNK **, 0x71C4), s16 *, 0xF2) = 1;
-        }
-    }
-    copy_matrix(&sp104, sp34);
-    func_802975F0(arg0 + 0x364, sp34);
-    copy_matrix(arg0 + 0x45C, &sp104);
-    M2C_FIELD(arg0, s8 *, 0x504) = 1;
-    copy_matrix(arg0 + 0x54C, &sp104);
-    M2C_FIELD(arg0, s8 *, 0x5F4) = 1;
-    func_8028DF68(arg0, M2C_FIELD(arg0, s16 *, 0x19E));
-    return 1;
 }

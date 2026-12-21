@@ -25,7 +25,7 @@ void func_802DCD74(u8 *); /* matched callee */
 void func_802E5488(void *); /* matched callee */
 void func_80316F94(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_802DAC90(u8 *);                        /* extern */
 M2C_UNK func_802DAFB4(u8 *);                        /* extern */
 M2C_UNK func_802DB374(u8 *);                        /* extern */
@@ -228,7 +228,7 @@ int *__repair_home1 = &arg1;
         temp_v0 = func_8021BA90();
         (((Rec_func_802E4E24_arg0 *) arg0)->m4) = temp_v0;
         if (temp_v0 == 0xFFFF) {
-            func_80231A24(&D_80327BFC, &D_80327C10, &D_80327C30, 0x20D);
+            debugPrintf(&D_80327BFC, &D_80327C10, &D_80327C30, 0x20D);
         }
     }
     temp_a2 = arg0 + 0x1A4;

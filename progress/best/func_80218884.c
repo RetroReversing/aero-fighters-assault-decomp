@@ -155,12 +155,12 @@ do {
   }
   if ((var_fs0 != sp38) && (sp44 != 0.0f))
   {
-    sp4C = sp4C + (sp3C * ((var_fs0 - sp38) / sp44));
+    sp4C += (sp3C * ((var_fs0 - sp38) / sp44));
   }
   else
     if ((var_fs2 != sp34) && (temp_fa1 != 0.0f))
   {
-    sp4C = sp4C + ((sp48 - (*arg2_in)) * ((var_fs2 - sp34) / temp_fa1));
+    sp4C += ((sp48 - (*arg2_in)) * ((var_fs2 - sp34) / temp_fa1));
   }
   if ((arg7 != (*arg3)) && (sp44 != 0.0f))
   {
@@ -169,7 +169,7 @@ do {
   else
     if ((var_fs1 != sp2C) && (temp_fa1 != 0.0f))
   {
-    sp48 = sp48 + (sp3C * ((var_fs1 - sp2C) / temp_fa1));
+    sp48 += (sp3C * ((var_fs1 - sp2C) / temp_fa1));
   }
   do
   {

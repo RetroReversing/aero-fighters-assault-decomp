@@ -1,8 +1,8 @@
 s32 update_rgba();
 s16 func_8021E83C();
-s32 func_8021E87C();
-s32 func_8022331C();
-s32 func_8022337C();
+s32 drawTextAt();
+s32 uvGfxStatePush();
+s32 uvGfxStatePop();
 s32 copy_matrix();
 s32 func_8022A4F4();
 s32 func_8023072C();
@@ -68,7 +68,7 @@ void func_802B63A4(s32 *arg0, s32 arg1, s16 arg2, s32 arg3, f32 arg4)
   register s32 temp_ft1;
   s32 temp_s1;
   int var_s0;
-  func_8022331C();
+  uvGfxStatePush();
   copy_matrix(&m2c_initial_frame.view_sp6C.value, (*arg0) - -0x7174);
   temp_s1 = arg2 << 5;
   if (0)
@@ -99,9 +99,9 @@ void func_802B63A4(s32 *arg0, s32 arg1, s16 arg2, s32 arg3, f32 arg4)
     temp_fv0 = m2c_initial_frame.view_spC8.value + m2c_initial_frame.view_sp9C.value;
     m2c_initial_frame.view_spC8.value = temp_fv0;
     m2c_initial_frame.view_spCC.value = (m2c_initial_frame.view_spCC.value + m2c_initial_frame.view_spA0.value);
-    func_8021E87C((s32) (m2c_initial_frame.view_spC8.value - temp_fs0), (s32) (((0, m2c_initial_frame.view_spCC.value)) - (__repair_pin_1 = 5.0f)), &m2c_initial_frame.view_spC0.value);
+    drawTextAt((s32) (m2c_initial_frame.view_spC8.value - temp_fs0), (s32) (((0, m2c_initial_frame.view_spCC.value)) - (__repair_pin_1 = 5.0f)), &m2c_initial_frame.view_spC0.value);
     var_s0 += 2;
   }
   while (var_s0 != 3);
-  func_8022337C();
+  uvGfxStatePop();
 }

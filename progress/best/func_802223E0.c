@@ -49,9 +49,9 @@ void func_802223E0(s32 arg0)
   ((__repair_field_0 *) temp_v1_3)->value = 0xE7000000;
   do
   {
-    *((s32 *) (((char *) temp_v1_3) + 4)) = 0; temp_v1_4 = D_80273B90; D_80273B90 = ((s8 *) temp_v1_4) + 8;
+    do { *((s32 *) (((char *) temp_v1_3) + 4)) = 0; temp_v1_4 = D_80273B90; D_80273B90 = ((s8 *) temp_v1_4) + 8;
     ((__repair_field_0 *) temp_v1_4)->value = 0xBA001402;
-    *((s32 *) (((char *) temp_v1_4) + 4)) = 0x300000; temp_v1_5 = D_80273B90;
+    *((s32 *) (((char *) temp_v1_4) + 4)) = 0x300000; temp_v1_5 = D_80273B90; } while (0);
   }
   while (0);
   D_80273B90 = ((s8 *) temp_v1_5) + 8;
@@ -61,8 +61,8 @@ void func_802223E0(s32 arg0)
   D_80273B90 = (s8 *) temp_v1_7 + 8;
   ((__repair_field_0 *) temp_v1_7)->value = 0xE7000000;
   *((s32 *) (((char *) temp_v1_7) + 4)) = 0;
-  temp_v1_8 = D_80273B90;
-  D_80273B90 = (s8 *) temp_v1_8 + 8;
+  do { do { do { temp_v1_8 = D_80273B90; } while (0); } while (0); } while (0);
+  do { do { do { D_80273B90 = (s8 *) temp_v1_8 + 8; } while (0); } while (0); } while (0);
   ((__repair_field_0 *) temp_v1_8)->value = 0xFF10013F;
   do { sp4C = temp_t5; } while (0);
   sp2C = temp_v1_8;

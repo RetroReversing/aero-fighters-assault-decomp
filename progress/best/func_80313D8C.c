@@ -3,17 +3,16 @@ void func_802238F0(s32);
 s32 func_80234880(s32, s32);
 s32 func_80223B30(s32, s32 *, s32 *, s32, s32, s32);
 u64 func_8022B5E0(s32, s32);
-void func_80231A24(s32 a0, ...);
+void debugPrintf(s32 a0, ...);
 extern s32 D_8032B518;
 
 void func_80313D8C(u8 *arg0_in, s16 arg1) {
-  
-  f32 *__repair_entry_var_s1;
-    s32 sp7C ; s32 sp88 ;
+    s32 sp7C;
+    s32 sp88;
     s32 sp74;
     u32 bits;
     f32 sp6C;
-    s32 pad[4];
+    s32 pad[2];
     int count;
     int count_before;
     s16 t;
@@ -53,7 +52,7 @@ void func_80313D8C(u8 *arg0_in, s16 arg1) {
                     func_802238F0(sp88);
                     return;
                 } else {
-                    func_80231A24(&D_8032B518, t);
+                    debugPrintf(&D_8032B518, t);
                     return;
                 }
                 var_s4 += 4;

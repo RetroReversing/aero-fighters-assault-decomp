@@ -32,11 +32,11 @@ s32 func_8021B4B0();
 s32 func_8021B838();
 s32 func_8021BAE0();
 s32 func_80224CA8();
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_8028AD9C(s32, f32);
 s32 func_802C8FA0();
 s32 func_802C9108();
-s32 func_802D0154(s32, f32, s32);
+s32 mtxRotateAxis(s32, f32, s32);
 s32 func_803036F8();
 s32 func_80308C0C();
 s32 func_80309B08();
@@ -76,7 +76,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
     { long long phantom_wide = arg1; }
     switch (arg2) {
     case 0:
-        func_80231A24(&D_80326B94, arg1);
+        debugPrintf(&D_80326B94, arg1);
         (*(s32 *)((s8 *)(&sp3C[0]) + 0)) = (*(s32 *)((s8 *)D_80326BAC + 0));
         (*(s32 *)((s8 *)(&sp3C[0]) + 4)) = (s32) (*(s32 *)((s8 *)D_80326BAC + 4));
         (*(s32 *)((s8 *)(&sp3C[0]) + 8)) = (s32) (*(s32 *)((s8 *)D_80326BAC + 8));
@@ -171,7 +171,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         sp90[0] = D_80341F98;
         sp90[1] = D_80341F9C;
         sp90[2] = D_80341FA0;
-        func_802D0154(&sp60, 1.570797f, 0x78);
+        mtxRotateAxis(&sp60, 1.570797f, 0x78);
         temp_v1 = func_802AAA80((s32) (*(s32 **)((s8 *)arg0 + 0x14)), (s32) &sp60);
         if (temp_v1 != NULL) {
             func_8028AD9C(temp_v1, 100.0f);

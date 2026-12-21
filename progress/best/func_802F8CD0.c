@@ -11,7 +11,7 @@ void func_8029180C();
 s32 func_802AED18();
 void func_802CF1FC(f32, f32, f32, s32, s32, s32, void *);
 f64 func_80207130();
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_8028E0E0(s32, f32, u8);
 s32 func_8029022C();
 s32 func_80290294();
@@ -161,7 +161,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
                 break;
             }
         } else {
-            func_80231A24(D_80328C1C);
+            debugPrintf(D_80328C1C);
         }
         return 1;
     case 27:
@@ -175,7 +175,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         *(f32 *)((s8 *)arg0 + 0xC) = *(f32 *)(arg1 + 8); } while (0);
         return 1;
     default:
-        func_80231A24(D_80328C40, arg1[0]);
+        debugPrintf(D_80328C40, arg1[0]);
         return 1;
     }
 }

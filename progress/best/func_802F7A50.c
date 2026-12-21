@@ -26,7 +26,7 @@ extern u8 D_80328B8C;
 extern u8 D_80328B90;
 extern u8 D_80328B94;
 extern void *D_8032AA74;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f32 D_8034453C;
 extern f64 D_80344540;
 extern f64 D_80344548;
@@ -42,11 +42,9 @@ typedef struct { s32 b[26]; } Blob68;
 typedef struct { unsigned char pad[276]; int value; } __repair_field_114;
 s32 func_802F7A50(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     s32 chain_once_0;
-u8 __repair_operand;
 
     Blob68 sp38;
     s32 spA4;
-    f32 sp34;
     f32 temp_fv0;
     f32 var_fv1;
     f32 var_fv1_2;
@@ -61,7 +59,6 @@ u8 __repair_operand;
     u8 temp_t3;
     u8 temp_t9;
     u8 temp_v0;
-    u8 temp_v0_2;
     u8 temp_v0_3;
     u8 temp_v0_9;
     u8 temp_v1;
@@ -72,7 +69,7 @@ u8 __repair_operand;
     (void)0;
     M2C_FIELD(arg0, f32 *, 0xC8) = (f32) (M2C_FIELD(arg0, f32 *, 0xC8) + arg2);
     M2C_FIELD(arg0, f32 *, 0xCC) = (f32) (M2C_FIELD(arg0, f32 *, 0xCC) - arg2);
-    if (temp_v0 == 0xC) {
+    { f32 sp34; if (temp_v0 == 0xC) {
         sp38 = *(Blob68 *)&D_80328B20;
         sp34 = func_80223F4C(0, 0);
         temp_fv0 = func_80223F4C(0, 1);
@@ -120,8 +117,7 @@ u8 __repair_operand;
         if (func_80223FC4(0, 0x100) != 0) {
             M2C_FIELD(arg0, u8 *, 0x113) = 4U;
         }
-        temp_v0_2 = M2C_FIELD(arg0, u8 *, 0x113);
-        switch (temp_v0_2)
+        switch ((M2C_FIELD(arg0, u8 *, 0x113)))
         {
 
           case 4:
@@ -141,8 +137,7 @@ u8 __repair_operand;
             break;
             break;
         }
-        temp_v0_2 = M2C_FIELD(arg0, u8 *, 0x112);
-        switch (temp_v0_2) {
+        switch ((M2C_FIELD(arg0, u8 *, 0x112))) {
             case 1:
                 temp_v0_5 = M2C_FIELD(arg0, s16 *, 0x110);
                 if (temp_v0_5 >= 6) {
@@ -197,9 +192,9 @@ chain_0:
             }
         }
         if ((func_80223FC4(0, 0x1000) != 0) || ((func_80223FC4(0, 0x8000) != 0) && (M2C_FIELD(arg0, s16 *, 0x110) == 0x1A))) {
-            if ((D_8032AA80 != 0xE) && (D_8032AA80 != 0xD)) {
-                __repair_operand = M2C_FIELD(&D_80348B50, u8 *, 0x67);
-                temp_t9 = __repair_operand + 1;
+            if ((sGameMode != 0xE) && (sGameMode != 0xD)) {
+                temp_v1 = M2C_FIELD(&D_80348B50, u8 *, 0x67);
+                temp_t9 = temp_v1 + 1;
                 M2C_FIELD(&D_80348B50, u8 *, 0x67) = temp_t9;
                 if ((temp_t9 & 0xFF) >= 4) {
                     M2C_FIELD(&D_80348B50, u8 *, 0x67) = 3U;
@@ -228,7 +223,7 @@ chain_0:
                 M2C_FIELD(arg0, u8 *, 0x128) = 0U;
                 M2C_FIELD(arg0, u8 *, 4) = 1U;
             }
-            if (D_8032AA80 == 0xE) {
+            if (sGameMode == 0xE) {
                 temp_v0_8 = M2C_FIELD(arg0, s32 *, 0x1BC);
                 if (temp_v0_8 != 6) {
                     if (temp_v0_8 != 7) {
@@ -250,7 +245,7 @@ chain_0:
                 M2C_FIELD(arg0, u8 *, 0x128) = 0U;
                 M2C_FIELD(arg0, u8 *, 4) = 9U;
             }
-            if (D_8032AA80 == 0xD) {
+            if (sGameMode == 0xD) {
                 M2C_FIELD(&D_80348B94, u8 *, 0) = (u8) *M2C_FIELD(arg0, u8 **, 0x118);
                 M2C_FIELD(&D_80348B94, u8 *, 1) = (u8) *M2C_FIELD(arg0, u8 **, 0x11C);
                 M2C_FIELD(&D_80348B94, u8 *, 2) = (u8) *M2C_FIELD(arg0, u8 **, 0x120);
@@ -292,15 +287,15 @@ chain_0:
                 break;
             case 4:
                 M2C_FIELD(arg0, f32 *, 0xC4) = func_802AED10(D_8032AA74);
-                if (D_8032AA80 != 9) {
+                if (sGameMode != 9) {
                     M2C_FIELD(arg0, u8 *, 4) = 5U;
                 } else {
                     spA4 = 0;
-                    func_80223E48(5);
+                    func_80223E48();
                 }
                 break;
             case 5:
-                if ((D_8032AA80 == 0xB) || ((D_8032AA80 == 7) && !(M2C_FIELD(&D_80348B50, u16 *, 0x52) & 0x200))) {
+                if ((sGameMode == 0xB) || ((sGameMode == 7) && !(M2C_FIELD(&D_80348B50, u16 *, 0x52) & 0x200))) {
                     if (((__repair_field_114 *)arg0)->value != -1) {
                         M2C_FIELD(arg0, u8 *, 4) = 0xCU;
                     } else {
@@ -338,4 +333,4 @@ chain_0:
         }
     }
     return spA4;
-}
+} }

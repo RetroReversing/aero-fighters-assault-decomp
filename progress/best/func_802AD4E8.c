@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_802C5150(M2C_UNK, M2C_UNK *);          /* extern */
 s32 func_802C5328(M2C_UNK);                         /* extern */
-M2C_UNK func_802CF148(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f32 *, f32 *, M2C_UNK *); /* extern */
+M2C_UNK mtxGetPosAndAngles(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f32 *, f32 *, M2C_UNK *); /* extern */
 f32 func_802CF450(f32, f32);                        /* extern */
 f32 func_802CF768(M2C_UNK *, M2C_UNK *);            /* extern */
 f32 func_802CF808(M2C_UNK *, M2C_UNK *);            /* extern */
@@ -28,7 +28,6 @@ extern f32 D_80340EA8;
 typedef struct { s16 off; s16 pad; void (*fn)(); } M2C_VTableEntry;
 s32 func_802AD4E8(u8 *arg0_in, M2C_UNK arg1, void **arg2, f32 *arg3, f32 *arg4, s32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
   u8 * arg0;
-int __repair_literal;
 
     M2C_UNK sp11C;
     f32 sp118;
@@ -70,13 +69,12 @@ int __repair_literal;
     var_s3 = 0;
     temp_s0 = func_802C5328(arg1);
     func_802C5150(arg1, spB4);
-    func_802CF148(spB4, &sp11C, &sp11C, &sp11C, &sp118, &sp114, &sp110);
+    mtxGetPosAndAngles(spB4, &sp11C, &sp11C, &sp11C, &sp118, &sp114, &sp110);
     if ((temp_s0 == 1) || (temp_s0 == 3) || (temp_s0 == 5))
     {
         temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x6F00);
-__repair_literal = 1;
 
-        if ((temp_v1 != NULL) && (temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0x1A0), M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + temp_v1), (func_802CF8D4(spB4, &sp74) < arg6)) && (temp_fv0 = func_802CF768(spB4, &sp74), temp_fs3 = 57.29578f, temp_fv1 = temp_fs3 * func_802CF450(sp118, temp_fv0), (-arg7 < temp_fv1)) && (temp_fv1 < arg7) && (temp_fv0_2 = func_802CF808(spB4, &sp74), temp_fv1_2 = temp_fs3 * (func_802CF450(sp114, temp_fv0_2) * -1.0f), (temp_fv1_2 < arg8)) && (arg9 < temp_fv1_2) && (var_s3 = 1, *arg2 = M2C_FIELD(arg0, M2C_UNK **, 0x6F00), *arg3 = temp_fv0, *arg4 = -temp_fv0_2, ((arg5 > __repair_literal) == 0)))
+        if ((temp_v1 != NULL) && (temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0x1A0), M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x64)(M2C_FIELD(temp_v0, s16 *, 0x60) + temp_v1), (func_802CF8D4(spB4, &sp74) < arg6)) && (temp_fv0 = func_802CF768(spB4, &sp74), temp_fs3 = 57.29578f, temp_fv1 = temp_fs3 * func_802CF450(sp118, temp_fv0), (-arg7 < temp_fv1)) && (temp_fv1 < arg7) && (temp_fv0_2 = func_802CF808(spB4, &sp74), temp_fv1_2 = temp_fs3 * (func_802CF450(sp114, temp_fv0_2) * -1.0f), (temp_fv1_2 < arg8)) && (arg9 < temp_fv1_2) && (var_s3 = 1, *arg2 = M2C_FIELD(arg0, M2C_UNK **, 0x6F00), *arg3 = temp_fv0, *arg4 = -temp_fv0_2, ((arg5 > 1) == 0)))
         {
 
         }

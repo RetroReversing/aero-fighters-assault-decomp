@@ -2,7 +2,7 @@ s32 func_8022CB48();
 s32 func_8022CE68();
 s32 func_8022CFAC();
 s32 func_8022D00C(void);
-s32 func_80231A24(s32 *, s32);
+s32 debugPrintf(s32 *, s32);
 s32 osRecvMesg(s32 *, s32 *, s32);
 extern u8 sDbgMsgUnknownSchedIntr[];
 extern s32 D_80281258;
@@ -28,7 +28,7 @@ void func_8022CA30(s32 arg0)
       func_8022D00C();
       break;
     default:
-      func_80231A24(sDbgMsgUnknownSchedIntr, sp3C);
+      debugPrintf(sDbgMsgUnknownSchedIntr, sp3C);
       break;
     }
   }

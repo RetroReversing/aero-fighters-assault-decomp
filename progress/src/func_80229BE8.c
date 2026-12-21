@@ -1,4 +1,4 @@
-s32 func_80231A24();
+s32 debugPrintf();
 extern s32 sMtxDumpBlockOpenFmt;
 extern s32 sMtxDumpRowCloseFmt;
 extern s32 sMtxDumpEndFmt;
@@ -10,22 +10,22 @@ void func_80229BE8(f32 *arg0)
   f32 *var_s5;
   s32 var_s4;
   f32 *var_s1;
-  func_80231A24(&sMtxDumpBlockOpenFmt);
+  debugPrintf(&sMtxDumpBlockOpenFmt);
   for (var_s4 = 0, var_s5 = arg0; ; ) {
-    func_80231A24(sMtxDumpRowOpenFmt);
+    debugPrintf(sMtxDumpRowOpenFmt);
     var_s0 = 0;
     var_s1 = var_s5;
     do
     {
-      func_80231A24(sMtxDumpElemFmt, (f64)*var_s1);
+      debugPrintf(sMtxDumpElemFmt, (f64)*var_s1);
       var_s0 += 4;
       var_s1++;
     }
     while (var_s0 != 0x10);
-    func_80231A24(&sMtxDumpRowCloseFmt);
+    debugPrintf(&sMtxDumpRowCloseFmt);
     var_s4 += 1;
     var_s5 += 4;
     if (var_s4 == 4) break;
   }
-  func_80231A24(&sMtxDumpEndFmt);
+  debugPrintf(&sMtxDumpEndFmt);
 }

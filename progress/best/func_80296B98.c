@@ -5,7 +5,7 @@ u8 func_80317D90(void *);
 f32 func_80318340(void *);
 void math_mtx4Identity(float *);
 void func_802CF9F8(void *, void *, void *, void *);
-void func_802D0154(void *, s32, s32);
+void mtxRotateAxis(void *, s32, s32);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 
 s32 func_80296B98(u8 *arg0_in, f32 arg1, f32 arg2) {
@@ -39,9 +39,9 @@ s32 func_80296B98(u8 *arg0_in, f32 arg1, f32 arg2) {
             func_802CF9F8(spC0, sp40, sp80, sp80);
         }
         FLD(arg0, f32, 0x5B28) = FLD(arg0, f32, 0x5B28) + arg2;
-        func_802D0154(spC0, 0x3DB2B8C7, 0x78);
+        mtxRotateAxis(spC0, 0x3DB2B8C7, 0x78);
         func_8022A0D0(spC0, 0.0f, 20.0f, -4.0f);
-        func_802D0154(spC0, 0xBDB2B8C7, 0x78);
+        mtxRotateAxis(spC0, 0xBDB2B8C7, 0x78);
         copy_matrix(FLD(arg0, s8 *, 0x5B34) + 0x4DD4, spC0);
         if (FLD(arg0, u8, 0x5B41) == 0) {
             if ((func_80318340(FLD(arg0, void *, 0x5B18)) <= 0.0f) && (func_80318340(FLD(arg0, void *, 0x5B1C)) <= 0.0f)) {

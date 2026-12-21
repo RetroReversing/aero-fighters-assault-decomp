@@ -27,7 +27,7 @@ void func_803096C0(f32); /* matched callee */
 u8 func_803173BC(void *); /* matched callee */
 void func_80318100(void *, s32); /* matched callee */
 f32 func_80318340(void *); /* matched callee */
-void func_80318418(void *, s32, s32, s32); /* matched callee */
+void objGetPosition(void *, s32, s32, s32); /* matched callee */
 void func_80318490(void *, s32); /* matched callee */
 void func_80319220(s32, s32); /* matched callee */
 M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
@@ -38,8 +38,8 @@ void *func_802AED6C(u8 *, M2C_UNK);                 /* extern */
 s32 func_802AEDD4(u8 *, M2C_UNK);                   /* extern */
 s32 func_802B0004(u8 *, M2C_UNK);                   /* extern */
 s32 func_802B01E0(u8 *, M2C_UNK);                   /* extern */
-M2C_UNK func_802B02B0(u8 *, M2C_UNK, s32 *, s32 *); /* extern */
-M2C_UNK func_802D0154(M2C_UNK *, f32, M2C_UNK);     /* extern */
+M2C_UNK classifyOffsetBand(u8 *, M2C_UNK, s32 *, s32 *); /* extern */
+M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern u8 D_80324724;
 extern f32 D_803409A8[];
@@ -78,7 +78,7 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
             __repair_phase_temp_s0 = func_802B0004(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             temp_s0 = func_802AEDD4(M2C_FIELD(arg0, u8 **, 0x14), 1);
             func_80318100((void *) temp_s0, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
-            func_802B02B0(M2C_FIELD(arg0, u8 **, 0x14), unset_f0, &spE4, &spE0);
+            classifyOffsetBand(M2C_FIELD(arg0, u8 **, 0x14), unset_f0, &spE4, &spE0);
             func_80302900((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x88, 0.05f, 1.0f);
             func_80302908((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, temp_s2, 0.05f, 1.0f);
@@ -108,7 +108,7 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
     do { if (M2C_FIELD(arg0, u8 *, 0x5AD4) != 0) {
         temp_s0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x210);
         M2C_FIELD(temp_s0_4, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_s0_4, s16 *, 0x60) + arg0 + 0x70, &sp98);
-        func_802D0154(&sp98, M2C_FIELD(arg0, f32 *, 0x5AD0), 0x7A);
+        mtxRotateAxis(&sp98, M2C_FIELD(arg0, f32 *, 0x5AD0), 0x7A);
         func_8022A0D0(&sp98, 0, 0x442F0000, 0x43A28000);
         func_802AFEF0(M2C_FIELD(arg0, u8 **, 0x14),  (s32) (arg0 + 0x70),  spC8);
         M2C_FIELD(arg0, f32 *, 0x5AD0) = (f32) (M2C_FIELD(arg0, f32 *, 0x5AD0) + D_803409A8[0]);
@@ -145,7 +145,7 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
                 M2C_FIELD(((u8 *) (arg0) + var_s2 * 1), u8 *, 0x5AAC) = 0U;
                 temp_s1_2 = (void *)(arg0); temp_s1_2 = (void *)((char *)temp_s1_2 + (s32)((var_s2 * 4)));
                 M2C_FIELD(arg0, f32 *, 0x5AC8) = (f32) (M2C_FIELD(arg0, f32 *, 0x5AC8) - 2.5f);
-                func_80318418(temp_s0_5, (s32) &sp90, (s32) &sp8C, (s32) &sp88);
+                objGetPosition(temp_s0_5, (s32) &sp90, (s32) &sp8C, (s32) &sp88);
                 temp_v0_2 = func_8021BA90();
                 M2C_FIELD(temp_s1_2, s32 *, 0x5AB8) = temp_v0_2;
                 func_8021ACB0(temp_v0_2, 0x122);

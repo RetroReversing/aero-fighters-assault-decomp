@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8021F35C(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
-void func_8021F4E4(void); /* matched callee */
+s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
+void uvVtxSavePos(void); /* matched callee */
 f32 func_802AED5C(void *); /* matched callee */
-M2C_UNK func_8021FCD0();                            /* extern */
+M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_80223468(M2C_UNK);                     /* extern */
 
 void func_8028F368(void *arg0_in) {
@@ -74,7 +74,7 @@ f32 __repair_phase_sp48;                                       /* compiler-manag
     }
     sp6C[3] = temp_ft5_3;
     func_80223468(0xFFF);
-    func_8021F4E4();
+    uvVtxSavePos();
     temp_fa0 = (f32) 0x58;
     temp_fv0 = (f32) 0x82;
     __repair_phase_sp50 = temp_fa0;
@@ -88,58 +88,58 @@ f32 __repair_phase_sp48;                                       /* compiler-manag
     temp_ft2 = (s32) temp_fv1;
     sp40 = temp_ft5;
     sp54 = temp_ft2;
-    do { func_8021F35C(temp_ft2, temp_ft5, 0, 0, 0, 0xFF, 0, 0, sp6C[3]); } while (0);
+    do { geomVtxRecAppend(temp_ft2, temp_ft5, 0, 0, 0, 0xFF, 0, 0, sp6C[3]); } while (0);
     temp_fv1_2 = 24.0f + temp_fv0;
     temp_ft1 = (s32) temp_fv1_2;
     __repair_phase_sp48 = temp_fv1_2;
     sp44 = temp_ft1;
-    func_8021F35C(temp_ft1, temp_ft5, 0, 0, 0, 0xFF, 0, 0, sp6C[3]);
+    geomVtxRecAppend(temp_ft1, temp_ft5, 0, 0, 0, 0xFF, 0, 0, sp6C[3]);
     temp_fv0 = 24.0f + __repair_phase_sp50;
     temp_ft5_2 = (s32) temp_fv0;
     __repair_phase_sp5C = temp_fv0;
     sp3C = temp_ft5_2;
-    do { func_8021F35C(temp_ft1, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, sp6C[3]);
-    func_8021F35C(temp_ft2, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, sp6C[3]); } while (0);
-    func_8021FCD0();
-    func_8021F4E4();
-    func_8021F35C(temp_ft2, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    do { geomVtxRecAppend(temp_ft1, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, sp6C[3]);
+    geomVtxRecAppend(temp_ft2, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, sp6C[3]); } while (0);
+    uvVtxEndPoly();
+    uvVtxSavePos();
+    geomVtxRecAppend(temp_ft2, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
     temp_ft3 = (s32) (sp58 + 2.0f);
     sp50 = temp_ft3;
-    func_8021F35C(temp_ft3, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021F35C(temp_ft3, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021F35C(temp_ft2, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021FCD0();
-    func_8021F4E4();
+    geomVtxRecAppend(temp_ft3, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    geomVtxRecAppend(temp_ft3, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    geomVtxRecAppend(temp_ft2, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    uvVtxEndPoly();
+    uvVtxSavePos();
     temp_ft2_2 = (s32) (__repair_phase_sp48 - 2.0f);
     sp58 = temp_ft2_2;
-    func_8021F35C(temp_ft2_2, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021F35C(temp_ft1, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021F35C(temp_ft1, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021F35C(temp_ft2_2, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021FCD0();
-    func_8021F4E4();
+    geomVtxRecAppend(temp_ft2_2, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    geomVtxRecAppend(temp_ft1, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    geomVtxRecAppend(temp_ft1, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    geomVtxRecAppend(temp_ft2_2, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    uvVtxEndPoly();
+    uvVtxSavePos();
     temp_ft1_2 = (s32) (__repair_phase_sp5C - 2.0f);
     sp58 = temp_ft1_2;
-    func_8021F35C(temp_ft2, temp_ft1_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021F35C(temp_ft1, temp_ft1_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021F35C(temp_ft1, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021F35C(temp_ft2, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021FCD0();
-    func_8021F4E4();
-    func_8021F35C(temp_ft2, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021F35C(temp_ft1, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    geomVtxRecAppend(temp_ft2, temp_ft1_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    geomVtxRecAppend(temp_ft1, temp_ft1_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    geomVtxRecAppend(temp_ft1, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    geomVtxRecAppend(temp_ft2, temp_ft5_2, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    uvVtxEndPoly();
+    uvVtxSavePos();
+    geomVtxRecAppend(temp_ft2, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    geomVtxRecAppend(temp_ft1, temp_ft5, 0, 0, 0, 0xFF, 0, 0, temp_s0);
     temp_ft0 = (s32) (__repair_phase_sp4C + 2.0f);
     sp5C = temp_ft0;
-    func_8021F35C(temp_ft1, temp_ft0, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021F35C(temp_ft2, temp_ft0, 0, 0, 0, 0xFF, 0, 0, temp_s0);
-    func_8021FCD0();
+    geomVtxRecAppend(temp_ft1, temp_ft0, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    geomVtxRecAppend(temp_ft2, temp_ft0, 0, 0, 0, 0xFF, 0, 0, temp_s0);
+    uvVtxEndPoly();
     temp_fv0 = M2C_FIELD(arg0, f32 *, 0x30C);
     temp_fv1_3 = 16.0f * temp_fv0;
     temp_ft3_2 = 255.0f * temp_fv0;
     sp6C[1] = sp6C[2] = temp_fv1_3;
     sp6C[0] = temp_ft3_2;
     func_80223468(0x5B);
-    func_8021F4E4();
+    uvVtxSavePos();
     temp_ft0_2 = (s32) sp6C[2];
     temp_ft2_3 = (s32) sp6C[1];
     temp_ft5_3 = (s32) sp6C[0];
@@ -149,16 +149,16 @@ f32 __repair_phase_sp48;                                       /* compiler-manag
     sp50 = temp_a0;
     __repair_phase_sp58 = temp_ft2_3;
     __repair_phase_sp54 = temp_ft5_3;
-    func_8021F35C(temp_a0, temp_a1, 0, -0x400, -0x400, 0xFF, 0, 0, temp_ft5_3);
+    geomVtxRecAppend(temp_a0, temp_a1, 0, -0x400, -0x400, 0xFF, 0, 0, temp_ft5_3);
     temp_a0_2 = temp_ft0_2 + 0x82;
     sp4C = temp_a0_2;
     temp_s0 = __repair_phase_sp58;
-    func_8021F35C(temp_a0_2, temp_a1, 0, 0x400, -0x400, 0xFF, 0, 0, __repair_phase_sp54);
+    geomVtxRecAppend(temp_a0_2, temp_a1, 0, 0x400, -0x400, 0xFF, 0, 0, __repair_phase_sp54);
     temp_s0 += 44;
     temp_s0 += 44;
-    func_8021F35C(temp_a0_2, temp_s0, 0, 0x400, 0x400, 0xFF, 0, 0, __repair_phase_sp54);
-    func_8021F35C(temp_a0, temp_s0, 0, -0x400, 0x400, 0xFF, 0, 0, __repair_phase_sp54);
-    func_8021FCD0();
+    geomVtxRecAppend(temp_a0_2, temp_s0, 0, 0x400, 0x400, 0xFF, 0, 0, __repair_phase_sp54);
+    geomVtxRecAppend(temp_a0, temp_s0, 0, -0x400, 0x400, 0xFF, 0, 0, __repair_phase_sp54);
+    uvVtxEndPoly();
     func_80223468(0xFFF);
     temp_fv0 = func_802AED5C(M2C_FIELD(arg0, M2C_UNK **, 0));
     M2C_FIELD(arg0, f32 *, 0x30C) = (f32) (M2C_FIELD(arg0, f32 *, 0x30C) + temp_fv0);

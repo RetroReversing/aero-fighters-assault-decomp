@@ -25,8 +25,8 @@ u8 func_80320CE0(u8 *); /* matched callee */
 void func_8021CEF8(s32, s32, f64, s32); /* extern */
 M2C_UNK func_8021D228(s32, M2C_UNK, f32 *, M2C_UNK); /* extern */
 M2C_UNK func_8029DF08(void *);                      /* extern */
-M2C_UNK func_802ABF54(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802AC678(void *, M2C_UNK);             /* extern */
+M2C_UNK drawPauseMenu(void *, M2C_UNK);             /* extern */
+M2C_UNK drawScreenFrame(void *, M2C_UNK);             /* extern */
 s32 func_802AFD20(void *);                          /* extern */
 M2C_UNK func_802BCC34(void *, s32, s32, M2C_UNK);   /* extern */
 M2C_UNK func_802CD5D8(void *);                      /* extern */
@@ -37,7 +37,7 @@ M2C_UNK func_80308924(void *, void *);              /* extern */
 M2C_UNK func_80309088(void *);                      /* extern */
 M2C_UNK func_8030916C(void *, s32, s32);            /* extern */
 M2C_UNK func_8031A79C(M2C_UNK);                     /* extern */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 void func_802ACB2C(u8 *arg0) {
     f32 sp4C;
@@ -78,7 +78,7 @@ void func_802ACB2C(u8 *arg0) {
     u8 *var_s0_5;
     u8 *var_s0_2;
 
-    sp4B = D_8032AA80;
+    sp4B = sGameMode;
     temp_t7 = M2C_FIELD(arg0, s32 *, 0x7168);
     sp50 = temp_t7;
     if (temp_t7 >= 0)
@@ -257,7 +257,7 @@ void func_802ACB2C(u8 *arg0) {
     {
         func_80308924(temp_a1_9, temp_a1_9);
     }
-    if (D_8032AA80 == 0xC)
+    if (sGameMode == 0xC)
     {
         var_v0 = 1;
     }
@@ -269,16 +269,16 @@ void func_802ACB2C(u8 *arg0) {
     {
         if (M2C_FIELD(arg0, u8 *, 0x4E38) != 0)
         {
-            func_802ABF54(arg0, 1);
+            drawPauseMenu(arg0, 1);
         }
         else
         {
-            func_802AC678(arg0, 0);
+            drawScreenFrame(arg0, 0);
         }
     }
     else if (M2C_FIELD(arg0, u8 *, 0x4E38) != 0)
     {
-        func_802ABF54(arg0, 0);
+        drawPauseMenu(arg0, 0);
     }
     temp_v0_6 = M2C_FIELD(arg0, s32 *, 0x32A4);
     if ((temp_v0_6 == 8) || (temp_v0_6 == 4))

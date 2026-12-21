@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_8029DDD8();
 s32 func_8029E4CC();
 s32 func_802F71A0();
@@ -26,7 +26,7 @@ s32 func_803029FC();
 s32 func_80317D90();
 extern char D_80325F48[];
 extern char D_80325F7C[];
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 s32 func_802A89E0(u8 *arg0_in) {
   u8 * arg0;
@@ -44,7 +44,7 @@ s32 func_802A89E0(u8 *arg0_in) {
     u8 *temp;
   arg0 = arg0_in;
 
-    temp_a1 = D_8032AA80;
+    temp_a1 = sGameMode;
     if (M2C_FIELD(arg0, u8 *, 0x3343) == 0) {
         temp = arg0 + 0x365C;
         if (M2C_FIELD(arg0, u8 *, 0x35E0) != 0) {
@@ -54,7 +54,7 @@ s32 func_802A89E0(u8 *arg0_in) {
         sp30 = (s32) temp_a1;
         var_a1 = temp_a1;temp_a1=0;
         do { if ((func_80317D90(temp) == 0) && (((temp_v1 = M2C_FIELD(arg0, s32 **, 0x6FBC), (temp_v1 != NULL)) && (sp24 = M2C_FIELD(temp_v1, s32 **, 0x1A0), sp30 = (s32) ((u8) var_a1), (M2C_FIELD(sp24, s32 (**)(void *), 0xFC)(M2C_FIELD(sp24, s16 *, 0xF8) + temp_v1) == 0))) || ((temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x6F00), (temp_v1_2 != NULL)) && (temp_v0_2 = M2C_FIELD(temp_v1_2, s32 **, 0x1A0), sp30 = (s32) ((u8) var_a1), (M2C_FIELD(temp_v0_2, s32 (**)(void *), 0xFC)(M2C_FIELD(temp_v0_2, s16 *, 0xF8) + temp_v1_2) == 0))))) {
-            func_80231A24(D_80325F48);
+            debugPrintf(D_80325F48);
             func_802F71A0(arg0 + 0x6D0, 0);
             {  temp_v0_2 = arg0 + 0x3570;
             sp24 = temp_v0_2;
@@ -66,7 +66,7 @@ s32 func_802A89E0(u8 *arg0_in) {
         } } while (0);
         sp30 = (s32) ((u8) var_a1);
         if ((func_80317D90(sp24, ((u8) var_a1)) == 0) && ((((u8) var_a1) == 6) || (((u8) var_a1) == 0xE) || (((u8) var_a1) == 0xD))) {
-            func_80231A24(D_80325F7C, (s32) ((u8) var_a1));
+            debugPrintf(D_80325F7C, (s32) ((u8) var_a1));
             func_802F71A0(arg0 + 0x6D0, 0);
             temp_a0_3 = arg0 + 0x3570;
             sp24 = temp_a0_3;

@@ -1,6 +1,6 @@
 s32 func_80211B08(s32, f32, f32, void *);
 s32 func_802129F4(s32, s32, f32, f32, void *, void *);
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_80308728();
 extern char D_803265D0[];
 
@@ -18,7 +18,7 @@ f32 func_802AEE88(void *arg0, f32 arg1, f32 arg2) {
     { s32 temp_a1 ; temp_a1 = *(s32 *)((s8 *)arg0 + 0x65FC);
     var_fs0 = 0.0f;
     if (temp_a1 == 0) {
-        func_80231A24(D_803265D0);
+        debugPrintf(D_803265D0);
         return 0.0f;
     }
     temp_v0 = func_80308728(temp_a1);

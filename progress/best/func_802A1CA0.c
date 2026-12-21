@@ -1,4 +1,4 @@
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_802A4D64();
 extern char D_80324A00[];
 extern char D_80324A20[];
@@ -57,7 +57,7 @@ s32 func_802A1CA0(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
     if (((s32) var_t0) >= temp_t6)
   {
     var_t2 = 0;
-    func_80231A24((sp30 = 0, D_80324A00), arg4, temp_t1 + 1);
+    debugPrintf((sp30 = 0, D_80324A00), arg4, temp_t1 + 1);
     *arg3 += 1;
   }
   else
@@ -71,7 +71,7 @@ s32 func_802A1CA0(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
     {
       __repair_phase_sp30 = temp_t6; temp_t6 = 0;
       var_t2 = __repair_phase_sp30;
-      func_80231A24(D_80324A20, 4, arg4);
+      debugPrintf(D_80324A20, 4, arg4);
     }
     else
     {

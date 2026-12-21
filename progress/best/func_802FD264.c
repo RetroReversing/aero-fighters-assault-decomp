@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
+void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 f32 func_80317D28(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 f32 func_802AEE88(void *, f32, f32);                /* extern */
-M2C_UNK func_802D0154(f32 *, s32, M2C_UNK);         /* extern */
+M2C_UNK mtxRotateAxis(f32 *, s32, M2C_UNK);         /* extern */
 extern void *D_8032AA74;
 extern f32 D_80344968;
 
@@ -33,12 +33,12 @@ void func_802FD264(u8 *arg0_in, void *arg1_in) {
     f32 unset_f0;
     f32 sp4C;
     f32 sp48;
-    f32 sp44;
+    s8 var_v0;
     f32 *sp38;
     f32 *temp_a0;
     f32 *temp_a0_2;
     f32 var_fv0;
-    s8 var_v0;
+    f32 sp44;
     u8 *temp_v1;
     void *temp;
   arg1 = arg1_in;
@@ -54,7 +54,7 @@ void func_802FD264(u8 *arg0_in, void *arg1_in) {
             math_mtx4Identity(temp_a0);
             temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 0xC);
             { do { M2C_FIELD(temp_v1, M2C_VTableEntry **, 0xD8)[2].fn(temp_v1 + M2C_FIELD(temp_v1, M2C_VTableEntry **, 0xD8)[2].off, sp38); } while (0); }
-            func_802CF148(temp_a0, &sp4C, &sp48, &sp44, arg0 + 0x98, arg0 + 0x9C, arg0 + 0xA0);
+            mtxGetPosAndAngles(temp_a0, &sp4C, &sp48, &sp44, arg0 + 0x98, arg0 + 0x9C, arg0 + 0xA0);
             sp44 = func_802AEE88(M2C_FIELD(arg0, M2C_UNK **, 0), sp4C, sp48);
             unset_f0 = func_80317D28(arg1);
             M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (unset_f0 - sp44);
@@ -76,7 +76,7 @@ void func_802FD264(u8 *arg0_in, void *arg1_in) {
             sp38 = temp_a0_2;
             sp44 += var_fv0;
             math_mtx4Identity(temp_a0_2);
-            func_802D0154(temp_a0_2, M2C_FIELD(arg0, s32 *, 0x98), 0x7A);
+            mtxRotateAxis(temp_a0_2, M2C_FIELD(arg0, s32 *, 0x98), 0x7A);
             M2C_FIELD(arg0, f32 *, 0x34) = sp4C;
             M2C_FIELD(arg0, f32 *, 0x38) = sp48;
             M2C_FIELD(arg0, f32 *, 0x3C) = sp44;

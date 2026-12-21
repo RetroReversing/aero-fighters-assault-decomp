@@ -7,7 +7,7 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void *func_802AEDD4(s32, M2C_UNK);
 M2C_UNK func_802CF280(f32, f32, f32, void *);
 f32 func_802CF450(f32, f32);
@@ -24,7 +24,7 @@ void func_802D6698(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     if (M2C_FIELD(arg0, u8 *, 0xE5) == 0) {
         M2C_FIELD(arg0, M2C_UNK **, 0xDC) = func_802AEDD4(D_8032AA74, 1);
         M2C_FIELD(arg0, u8 *, 0xE5) = 1U;
-        func_802CF148(arg0 + 0x2C, &spB4, &spB4, &spB4, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
+        mtxGetPosAndAngles(arg0 + 0x2C, &spB4, &spB4, &spB4, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
     }
     if (M2C_FIELD(arg0, u8 *, 0xE4) == 0) {
         f32 sp68;

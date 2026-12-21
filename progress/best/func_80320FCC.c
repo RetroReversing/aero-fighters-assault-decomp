@@ -20,7 +20,7 @@ void func_802B43FC(void *, s32, f32, f32, f32); /* matched callee */
 void func_802B4438(s32, s32); /* matched callee */
 void func_802B4464(s32, s32); /* matched callee */
 M2C_UNK func_802AB22C(s32, s32);                    /* extern */
-M2C_UNK func_802B3EE4(void *, M2C_UNK);             /* extern */
+M2C_UNK setupActorMotion(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80318C1C(void *, f32);             /* extern */
 extern f32 D_80347A6C;
 extern f32 D_80347A70;
@@ -58,7 +58,7 @@ s32 func_80320FCC(u8 *arg0) {
     u8 *var_s1;
 
     temp_s0 = arg0 + 0x2C8C;
-    func_802B3EE4(temp_s0, 0x87);
+    setupActorMotion(temp_s0, 0x87);
     func_802B43FC(temp_s0, 0, -3710.0f, 2033.0f, 128.0f);
     func_802B43FC(temp_s0, 1, -2938.0f, 2319.0f, 175.0f);
     func_802B43FC(temp_s0, 2, -2198.0f, 2582.0f, 169.0f);
@@ -76,7 +76,7 @@ s32 func_80320FCC(u8 *arg0) {
     func_802B43FC(temp_s0, 0xE, -1008.0f, 1298.0f, D_80347A6C);
     func_80318C1C(temp_s0, 270.0f);
     temp_s0_2 = arg0 + 0x332C;
-    func_802B3EE4(temp_s0_2, 0x86);
+    setupActorMotion(temp_s0_2, 0x86);
     func_802B43FC(temp_s0_2, 0, -3958.0f, 1000.0f, 50.0f);
     func_802B43FC(temp_s0_2, 1, -3703.0f, 1238.0f, 81.0f);
     func_802B43FC(temp_s0_2, 2, -2847.0f, 2096.0f, 63.0f);
@@ -94,7 +94,7 @@ s32 func_80320FCC(u8 *arg0) {
     func_802B43FC(temp_s0_2, 0xE, -4.0f, 1129.0f, D_80347A84);
     func_80318C1C(temp_s0_2, 0.0f);
     temp_s0_3 = arg0 + 0x39CC;
-    func_802B3EE4(temp_s0_3, 0x87);
+    setupActorMotion(temp_s0_3, 0x87);
     func_802B43FC(temp_s0_3, 0, -2198.0f, 2582.0f, 169.0f);
     func_802B43FC(temp_s0_3, 1, -182.0f, 3447.0f, 240.0f);
     func_802B43FC(temp_s0_3, 2, 49.0f, 2371.0f, 215.0f);
@@ -113,7 +113,7 @@ s32 func_80320FCC(u8 *arg0) {
     func_80318C1C(temp_s0_3, 270.0f);
     arg0 += 0x406C;
     temp_s0_4 = arg0;
-    func_802B3EE4(arg0, 0x87);
+    setupActorMotion(arg0, 0x87);
     func_802B43FC(arg0, 0, 2613.0f, -2305.0f, D_80347A94);
     func_802B43FC(arg0, 1, 368.0f, -3810.0f, 346.0f);
     func_802B43FC(arg0, 2, -248.0f, -3359.0f, 314.0f);
@@ -131,7 +131,7 @@ s32 func_80320FCC(u8 *arg0) {
     func_802B43FC(arg0, 0xE, -1267.0f, 951.0f, 500.0f);
     func_80318C1C(arg0, 180.0f);
     temp_s0_5 = arg0 + 0x470C;
-    func_802B3EE4(temp_s0_5, 0x86);
+    setupActorMotion(temp_s0_5, 0x86);
     func_802B43FC(temp_s0_5, 0, -2679.0f, -686.0f, 144.0f);
     func_802B43FC(temp_s0_5, 1, -367.0f, -3541.0f, 239.0f);
     func_802B43FC(temp_s0_5, 2, 739.0f, -3651.0f, 243.0f);
@@ -149,7 +149,7 @@ s32 func_80320FCC(u8 *arg0) {
     func_802B43FC(temp_s0_5, 0xE, 67.0f, 750.0f, 236.0f);
     func_80318C1C(temp_s0_5, 220.0f);
     temp_s0_6 = arg0 + 0x4DAC;
-    func_802B3EE4(temp_s0_6, 0x86);
+    setupActorMotion(temp_s0_6, 0x86);
     func_802B43FC(temp_s0_6, 0, -3072.0f, 3692.0f, D_80347AB4);
     func_802B43FC(temp_s0_6, 1, -2431.0f, 1306.0f, 60.0f);
     func_802B43FC(temp_s0_6, 2, -1136.0f, 1015.0f, 195.0f);

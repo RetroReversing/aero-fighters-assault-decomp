@@ -1,6 +1,6 @@
 s32 func_802009A8();
 s32 func_80200C28(f32, void *, f32, s32);
-s32 func_80231A24(s32);
+s32 debugPrintf(s32);
 extern void *gChanState;
 extern char sMsgAnimApplyLineNotDefined[];
 void func_80200B20(s32 arg0, char arg1, f32 arg2)
@@ -17,7 +17,7 @@ void func_80200B20(s32 arg0, char arg1, f32 arg2)
   temp_v0 = *((s32 *) ((((*((s32 *) (((char *) gChanState) + 0x3C))) + (arg1 * 4)) & 0xFF) & 0xFFFFFFFFFFFFFFFFu));
   if (temp_v0 == NULL)
   {
-    func_80231A24(sMsgAnimApplyLineNotDefined);
+    debugPrintf(sMsgAnimApplyLineNotDefined);
     return;
   }
   sp34 = sp10;

@@ -23,7 +23,7 @@
 u8 func_8028C238(u8 *);
 void func_8028C240(void *, f32 *, f32 *, f32 *);
 u8 func_8028C3D0(void *);
-void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 f32 func_802CF698(s32, s32);
 f32 func_802CF8D4(void *, void *);
 u8 func_80317D90(void *);
@@ -105,7 +105,7 @@ s32 func_802AD9D0(u8 *arg0, void *arg1, void **arg2, s32 arg3, s32 *arg4, s32 ar
         } else {
 block_5:
             p0 = &spB8[var_s0_2];
-            q1 = arg4 + var_s0_2;
+            q1 = (void *)(arg4); q1 = (void *)((char *)q1 + (s32)(var_s0_2));
             do {
                 p0[0] = D_80340EB0;
                 q1[0] = 0;
@@ -122,7 +122,7 @@ block_5:
             var_s0_2 = 0;
         }
     }
-    func_802CF148(arg1, &sp134, &sp134, &sp134, &sp130, &sp12C, &sp128);
+    mtxGetPosAndAngles(arg1, &sp134, &sp134, &sp134, &sp130, &sp12C, &sp128);
     temp_s3 = arg0 + 0x365C;
     if ((arg8 == 2) || (arg8 == 4)) {
         f32 d_arm;

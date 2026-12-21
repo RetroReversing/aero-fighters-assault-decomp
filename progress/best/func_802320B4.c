@@ -21,7 +21,7 @@ s32 func_802080BC(void *, void *, f32, f32, f32, f32); /* extern */
 s32 func_80208128();
 s32 func_80218C74();
 f32 func_8022AA40(f32, f32);                        /* extern */
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_802326D0();
 s32 func_8023288C(s16 *, s16 *, u16 *, f32, f32, f32, f32, f32, f32, f32, s32, f32, f32); /* extern */
 extern void *gChanState;
@@ -31,8 +31,6 @@ extern char gPendingRecordTable[];
 extern s32 gPendingRecordCount;
 
 void func_802320B4(u8 *arg0, u8 arg1) {
-void *__repair_cached_pointer = gChanState;
-
     s32 sp188;
     s32 sp184;
     s32 sp17C;
@@ -83,7 +81,7 @@ void *__repair_cached_pointer = gChanState;
     f32 var_ft4;
     f32 var_fv0;
     s32 temp_cond;
-    u16 temp_s0_2;
+    s32 temp_s0_2;
     s32 temp_t5;
     s32 temp_t8;
     s32 temp_t8_2;
@@ -106,9 +104,8 @@ void *__repair_cached_pointer = gChanState;
     void *temp_v0;
     char *var_v1;
 
-    { long long phantom_wide = arg1; }
     gPendingRecordCount = 0;
-    temp_v0 = *(s32 *)(M2C_FIELD(__repair_cached_pointer, s32 *, 4) + (((u8)arg1) * 4));
+    temp_v0 = *(s32 *)(M2C_FIELD(gChanState, s32 *, 4) + ((arg1 & 0xFF) * 4));
     if (temp_v0 != NULL) {
         spC8 = temp_v0;
         func_80208128(arg0, arg0 + 0x2AC);
@@ -235,7 +232,7 @@ void *__repair_cached_pointer = gChanState;
 loop_38:
                                         func_8023288C(&spCE, &spCC, &spDE, temp_fs2_2, temp_fs3, temp_fs4, temp_fs5, *(f32 *)var_s5_2, *(f32 *)var_s3_2, *(f32 *)var_s4_2, (s32) *(u8 *)var_s1_2, 15.0f / sp168, 15.0f / sp164);
                                         if (spCE >= 0) {
-                                            temp_s0_2 = func_802326D0(M2C_FIELD(temp_s2, u8 *, 0x48), spCE, spCC, 0);
+                                            temp_s0_2 = func_802326D0(M2C_FIELD(temp_s2, u8 *, 0x48), spCE, spCC, 0) & 0xFFFF;
                                             temp_v0_5 = func_802326D0(M2C_FIELD(temp_s2, u8 *, 0x48), spCE, spCC, 1);
                                             var_s6 = (var_s6 | (temp_s0_2 & temp_v0_5)) & 0xFFFF;
                                             if (*(u8 *)var_s1_2 != 0) {
@@ -268,7 +265,7 @@ loop_38:
                                         temp_t5 = gPendingRecordCount + 1;
                                         gPendingRecordCount = temp_t5;
                                         if (temp_t5 >= 0x40) {
-                                            func_80231A24(sUvTerraDrawNqsAssertMsg, 0x40);
+                                            debugPrintf(sUvTerraDrawNqsAssertMsg, 0x40);
                                         }
                                     }
                                 }

@@ -35,6 +35,7 @@ extern s32 D_8032B734;
 u8 func_803187BC(u8 *arg0_in, s32 arg1, f32 arg2) {
   u8 * arg0;
     M2C_UNK sp90;
+    s32 sp60[6];
     s32 sp8C;
     f32 sp88;
     f32 sp84;

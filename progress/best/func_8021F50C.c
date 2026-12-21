@@ -1,4 +1,4 @@
-s32 func_80231A24(s32 *);
+s32 debugPrintf(s32 *);
 extern s32 sEndTmeshNotEnoughVtxsMsg;
 extern s32 gGeomVtxRecBuf;
 extern s16 gRecordCursor;
@@ -21,7 +21,7 @@ void func_8021F50C(void)
   var_t0 = 0;
   if (var_t3 < 3)
   {
-    func_80231A24(&sEndTmeshNotEnoughVtxsMsg);
+    debugPrintf(&sEndTmeshNotEnoughVtxsMsg);
     return;
   }
   var_t4 = gRecordSubmitMark;

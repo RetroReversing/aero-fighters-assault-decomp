@@ -6,7 +6,7 @@ void func_80307D8C(void *, f32);
 void func_80307DC4(void *, f32);
 void func_80307DD0(void *, f32);
 void func_80307DDC(void *, s32, f32, f32, f32);
-s32 func_8030F7B8(s32);
+s32 queueStageResourceList(s32);
 void func_80318C08(void *, f32);
 void func_80318C1C(void *, s32);
 void func_80318D84(void *, s32, s32, s32);
@@ -64,7 +64,7 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_80307D8C(temp_s0, 75.0f);
         func_80307DC4(temp_s0, 0.0f);
         func_80307DD0(temp_s0, 23.0f);
-        func_8030F7B8((s32) *(void **)(arg0 + 0x5B34));
+        queueStageResourceList((s32) *(void **)(arg0 + 0x5B34));
         sp97 = 2;
         func_80308F78(func_802AEE80((s32) *(void **)(arg0 + 0x5B34)), 0x4096CBE8, 0);
         break;

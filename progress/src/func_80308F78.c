@@ -16,7 +16,7 @@ M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
 s32 func_8021BA90();                                /* extern */
 M2C_UNK func_8022A210(void *, f32, f32, f32);       /* extern */
-M2C_UNK func_80231A24(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern M2C_UNK D_8032AA34;
 extern M2C_UNK D_8032AA48;
@@ -32,7 +32,7 @@ void func_80308F78(void *arg0, f32 arg1, f32 arg2) {
     math_mtx4Identity(((void *)((unsigned char *) arg0 + 4)));
     ((__repair_record_arg0*)arg0)->field_64 = func_8021BA90();
     if (((__repair_record_arg0*)arg0)->field_64 == 0xFFFF) {
-        func_80231A24((&D_8032AA34), &D_8032AA48, &D_8032AA68, 0x43);
+        debugPrintf((&D_8032AA34), &D_8032AA48, &D_8032AA68, 0x43);
     }
     func_8021ACB0(((__repair_record_arg0*)arg0)->field_64, 0xA0);
     func_8021B838(((__repair_record_arg0*)arg0)->field_64, 2);

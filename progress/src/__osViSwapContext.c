@@ -1,4 +1,4 @@
-void __osViSwapContext(void) {
+/* Swaps the VI (video interface) context: programs the VI registers from the current context's mode and scale settings, then makes the next queued context current. */ void __osViSwapContext(void) {
     register OSViMode* mode;
     register OSViContext* context;
     u32 origin;

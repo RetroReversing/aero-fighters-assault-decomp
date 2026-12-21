@@ -12,7 +12,7 @@ extern f32 D_80343CD4[];
 
 void func_802E0438(void *arg0, s32 arg1, s32 arg2) {
     f32 sp50;
-    f32 sp34[2];
+    f32 sp34[8];
     f32 temp_fa0;
     f32 sp40;
     f32 temp;

@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802344F4(M2C_UNK, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_803036F8(s32, M2C_UNK, M2C_UNK32);     /* extern */
-extern M2C_UNK D_80323950;
+s32 func_802344F4(float, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 func_803036F8(s32, s32, s32);     /* extern */
+extern s32 D_80323950;
 extern f32 D_80347DA0[];
 extern u8 D_80348B9F;
 
 typedef struct { s32 w[7]; } __repair_block7;
 typedef struct { unsigned char pad_0[116]; int field_74; int field_78; int field_7C; int field_80; float field_84; unsigned char field_88; unsigned char field_89; unsigned char pad_8A[2]; float field_8C; float field_90; unsigned char pad_94[32]; unsigned char field_B4; } __repair_record_arg0;
-s32 func_802934B8(void *arg0_in, f32 arg1, M2C_UNK arg2) {
+s32 func_802934B8(void *arg0_in, f32 arg1, s32 arg2) {
   
     
     s32 sp5C;
@@ -53,7 +53,7 @@ s32 func_802934B8(void *arg0_in, f32 arg1, M2C_UNK arg2) {
         }
         ((__repair_record_arg0*)arg0_in)->field_78 = (s32) D_80347DA0[(s32) var_fv0];
         ((__repair_record_arg0*)arg0_in)->field_8C = var_fv0;
-        func_802344F4(0x437E0000, ((__repair_record_arg0*)arg0_in)->field_7C, 7, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, 0xFF, 0);
+        func_802344F4(254.0f, ((__repair_record_arg0*)arg0_in)->field_7C, 7, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, 0xFF, 0);
     }
     if (((__repair_record_arg0*)arg0_in)->field_89 != 0) {
         temp_fv1_2 = ((__repair_record_arg0*)arg0_in)->field_90 + 2.0f;
@@ -64,7 +64,7 @@ s32 func_802934B8(void *arg0_in, f32 arg1, M2C_UNK arg2) {
         }
         ((__repair_record_arg0*)arg0_in)->field_90 = var_fv0_2;
         ((__repair_record_arg0*)arg0_in)->field_78 = (s32) D_80347DA0[(s32) var_fv0_2];
-        func_802344F4(0x437E0000, ((__repair_record_arg0*)arg0_in)->field_80, 7, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, 0xFF, 0);
+        func_802344F4(254.0f, ((__repair_record_arg0*)arg0_in)->field_80, 7, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, ((__repair_record_arg0*)arg0_in)->field_78, 0xFF, 0);
     }
     if ((arg1 > 1.5f) && (((__repair_record_arg0*)arg0_in)->field_B4 == 0)) {
       s32 sp38[16];

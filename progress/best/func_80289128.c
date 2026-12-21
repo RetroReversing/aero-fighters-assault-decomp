@@ -7,7 +7,7 @@ extern f32 D_8033EAD0;
 extern f32 D_8033EAD4;
 
 s32 func_8021BA90(void);
-void func_80231A24(s32, ...);
+void debugPrintf(s32, ...);
 void func_8021ACB0(s32, s32);
 void func_8021B838(s32, s32);
 void math_mtx4Identity(f32 *);
@@ -49,7 +49,7 @@ void func_80289128(Obj *arg0, s32 arg1, f32 arg2, f32 unused_parameter, u8 arg3,
         v0 = func_8021BA90();
         s0->f04 = v0;
         if (v0 == 0xFFFF) {
-            func_80231A24((s32)&D_80323434, (s32)&D_80323448, (s32)&D_80323468, 0x4A);
+            debugPrintf((s32)&D_80323434, (s32)&D_80323448, (s32)&D_80323468, 0x4A);
         }
     }
     s0->f84 = arg1;

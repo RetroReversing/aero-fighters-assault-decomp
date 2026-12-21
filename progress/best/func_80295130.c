@@ -15,10 +15,10 @@ s32 func_8029583C(void *, s32, s32);
 void *func_802AA674(u8 *, void *, f32, s32, f32, f32, s32, s32, s32);
 f32 func_802AEE88(u8 *, f32, f32);
 s32 func_802AF580(u8 *, void *, s32, s32, f32, s32, s32);
-s32 func_802D0154(void *, f32, s32);
+s32 mtxRotateAxis(void *, f32, s32);
 s32 func_803207A4(void *, s32);
 s32 func_803208E4(void *, s32, void *);
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern u8 *D_8033E63C;
 
 u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
@@ -100,15 +100,15 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
               sp68 = *(f32 *)(arg0 + 0xC0);
               temp_fv0_3 = *(f32 *)(arg0 + 0xE4);
               if (temp_fv0_3 != 0.0f) {
-                  func_802D0154(sp40, temp_fv0_3, 0x78);
+                  mtxRotateAxis(sp40, temp_fv0_3, 0x78);
               }
               temp_fv0_4 = *(f32 *)(arg0 + 0xE8);
               if (temp_fv0_4 != 0.0f) {
-                  func_802D0154(sp40, temp_fv0_4, 0x79);
+                  mtxRotateAxis(sp40, temp_fv0_4, 0x79);
               }
               temp_fv0_5 = *(f32 *)(arg0 + 0xEC);
               if (temp_fv0_5 != 0.0f) {
-                  func_802D0154(sp40, temp_fv0_5, 0x7A);
+                  mtxRotateAxis(sp40, temp_fv0_5, 0x7A);
               }
               *(f32 *)(arg0 + 0xB8) = sp60;
               *(f32 *)(arg0 + 0xBC) = sp64;
@@ -161,7 +161,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
           func_803207A4(arg0, 0);
           func_803208E4(arg0, spD0, sp40);
       }
-      if (((*(f32 *)(arg0 + 0xC0) - func_802AEE88(D_8033E63C, *(f32 *)(arg0 + 0xB8), *(f32 *)(arg0 + 0xBC))) <= 0.0f) && (D_8032AA80 != 7)) {
+      if (((*(f32 *)(arg0 + 0xC0) - func_802AEE88(D_8033E63C, *(f32 *)(arg0 + 0xB8), *(f32 *)(arg0 + 0xBC))) <= 0.0f) && (sGameMode != 7)) {
           spD7 = 0;
           func_803207A4(arg0, 0);
           func_803208E4(arg0, 5, sp40);

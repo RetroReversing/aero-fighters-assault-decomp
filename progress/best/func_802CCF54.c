@@ -30,11 +30,11 @@ s32 func_802CCF54(u8 *arg0) {
 
     do { temp_v0 = (*(u8 *)((s8 *)arg0 + 0x89)); } while (0);
     if (temp_v0 == 1) {
-        var_a3 = (*(u8 *)((s8 *)arg0 + 0x1B));
+        sp24 = (*(u8 *)((s8 *)arg0 + 0x1B));
     } else {
-        var_a3 = (*(u8 *)((s8 *)arg0 + 0x1C));
+        sp24 = (*(u8 *)((s8 *)arg0 + 0x1C));
     }
-    sp24 = var_a3;
+    var_a3 = sp24;
     if (func_80223FC4(temp_v0 - 1, 1, var_a3) != 0) {
         var_v0 = 0;
         goto block_30;

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022331C(void); /* matched callee */
+void uvGfxStatePush(void); /* matched callee */
 f32 func_8028C3B0(void *); /* matched callee */
 void func_8028C3B8(void *, f32); /* matched callee */
 f32 func_802AED10(void *); /* matched callee */
@@ -27,13 +27,13 @@ f32 func_80318340(void *); /* matched callee */
 s32 func_8031877C(void *); /* matched callee */
 f32 func_8031A328(void *); /* matched callee */
 void func_8031A330(void *, f32); /* matched callee */
-M2C_UNK func_8022337C();                            /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
 s32 func_802AD9D0(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32 *, s32, f32, f32, s32); /* extern */
 s32 func_802BA0B4(void *, s32, void *, M2C_UNK **, void **, M2C_UNK **, void **, M2C_UNK **, void **); /* extern */
 s32 func_802BA6F8(void *, s32, s32, M2C_UNK **, void **); /* extern */
 M2C_UNK func_802BA8A4(); /* extern */
 extern void *D_8032AA74;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f32 D_80341728;
 extern f32 D_8034172C;
 extern f32 D_80341730;
@@ -149,7 +149,7 @@ void func_802B8B98(void *arg0, s32 arg1) {
     temp_fs1 = func_802AED10(D_8032AA74);
     if (M2C_FIELD(arg0, s32 *, 0x78) & 0x10000)
     {
-        func_8022331C();
+        uvGfxStatePush();
         temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 4);
         temp_a2 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_a2, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_a2, s16 *, 0x60) + temp_v0, sp118, temp_a2);
@@ -503,7 +503,7 @@ block_135:
             }
             var_s0_3 += 4;
         } while (var_s0_3 < 0x8C);
-        if (D_8032AA80 == 0xC)
+        if (sGameMode == 0xC)
         {
             var_v0_7 = 1;
         }
@@ -732,6 +732,6 @@ block_226:
                 }
             }
         }
-        func_8022337C();
+        uvGfxStatePop();
     }
 }

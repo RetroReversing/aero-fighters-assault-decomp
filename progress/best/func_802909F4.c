@@ -10,7 +10,7 @@ s32 func_8021B838(s32, s32);
 s32 func_8022A0D0(f32 *, s32, float, s32);
 s32 func_80290D88(void *);
 s32 func_80290F60(void *);
-s32 func_802D0154(f32 *, s32, s32);
+s32 mtxRotateAxis(f32 *, s32, s32);
 s32 func_80308C0C(void *);
 extern s32 D_8032AA74;
 extern f32 D_8033F0E0;
@@ -45,9 +45,9 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
         case 6:
             sp20 = (f32 *)(arg0 + 0x40);
             math_mtx4Identity(sp20);
-            func_802D0154(sp20, 0x4172CC95, 0x7A);
-            func_802D0154(sp20, 0xC0C2594A, 0x78);
-            func_802D0154(sp20, 0x40490FE0, 0x79);
+            mtxRotateAxis(sp20, 0x4172CC95, 0x7A);
+            mtxRotateAxis(sp20, 0xC0C2594A, 0x78);
+            mtxRotateAxis(sp20, 0x40490FE0, 0x79);
             *(f32 *)(arg0 + 0x70) = D_8033F0E0;
             *(f32 *)(arg0 + 0x74) = D_8033F0E4;
             *(f32 *)(arg0 + 0x78) = D_8033F0E8;

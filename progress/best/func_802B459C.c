@@ -1,6 +1,6 @@
-s32 func_8021F35C(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_8021F4E4(void);
-s32 func_8021FCD0(s32 arg0);
+s32 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 uvVtxSavePos(void);
+s32 uvVtxEndPoly(s32 arg0);
 f32 func_8022AA40(f32);
 f32 func_8022AE1C(f32, f32);
 f32 func_803003A4(f32);
@@ -67,14 +67,14 @@ void func_802B459C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 
     sp74 = (s32) ((((f32) temp_ft1) + temp_fv0_2) + 0.5f);
     do
     {
-      func_8021F4E4();
+      uvVtxSavePos();
     }
     while (0);
-    func_8021F35C(temp_ft1, temp_ft1_2, 0, 0, ((s32) arg7) * 0, (s32) arg4, (s32) arg5, (s32) arg6, (s32) arg7);
-    func_8021F35C(sp6C, (s32) ((((f32) temp_ft5) + sp78) + 0.5f), 0, 0, 0, (s32) arg4, (s32) arg5, (s32) arg6, (s32) arg7);
-    func_8021F35C(sp74, (s32) ((((f32) temp_ft1_2) + sp78) + 0.5f), 0, 0, 0, (s32) arg4, (s32) arg5, (s32) arg6, (s32) arg7);
-    func_8021F35C(temp_ft0, temp_ft5, 0, 0, 0, (s32) arg4, (s32) arg5, arg6, (s32) arg7);
-    func_8021FCD0(arg0);
+    geomVtxRecAppend(temp_ft1, temp_ft1_2, 0, 0, ((s32) arg7) * 0, (s32) arg4, (s32) arg5, (s32) arg6, (s32) arg7);
+    geomVtxRecAppend(sp6C, (s32) ((((f32) temp_ft5) + sp78) + 0.5f), 0, 0, 0, (s32) arg4, (s32) arg5, (s32) arg6, (s32) arg7);
+    geomVtxRecAppend(sp74, (s32) ((((f32) temp_ft1_2) + sp78) + 0.5f), 0, 0, 0, (s32) arg4, (s32) arg5, (s32) arg6, (s32) arg7);
+    geomVtxRecAppend(temp_ft0, temp_ft5, 0, 0, 0, (s32) arg4, (s32) arg5, arg6, (s32) arg7);
+    uvVtxEndPoly(arg0);
   }
 }
 

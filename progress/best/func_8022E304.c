@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 func_8022AA40(f32);                        /* extern */
-M2C_UNK func_80231A24();              /* extern */
+M2C_UNK debugPrintf();              /* extern */
 extern s32 gEntryPool;
 extern M2C_UNK sUvBillPropsInvalidIdFmt;
 extern M2C_UNK sUvBillPropsTypeBoundsFmt;
@@ -54,7 +54,6 @@ void func_8022E304(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *var_v0_7;
     void *var_v0_8;
     void *var_v0_9;
-    void *var_v1;
     void *var_v1_2;
     void *var_v1_4;
     void *var_v1_5;
@@ -63,31 +62,33 @@ void func_8022E304(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *var_v1_9;
 
     if ((arg0 < 0) || (arg0 >= (s32) gEntryPoolCount)) {
-        func_80231A24(&sUvBillPropsInvalidIdFmt, (u32) arg0);
+        debugPrintf(&sUvBillPropsInvalidIdFmt, (u32) arg0);
         return;
     }
     temp_s1 = (arg0 * 0x78) + gEntryPool;
     var_s0 = &arg1;
 loop_4:
-    temp_s0 = (s32) ((s8 *) var_s0 + 3) & ~3;/*__repair_loop_weight*/do {
-    temp_a1 = *(u32 *)temp_s0;} while (0);
+    temp_s0 = (s32) ((s8 *) var_s0 + 3) & ~3;
+    temp_a1 = *(u32 *)temp_s0;
     temp_s0 = temp_s0 + 4;
     switch (temp_a1) {
     case 1:
-        do { } while (0);
         if (temp_s0 & 1) {
             do { do { var_s0_2 = temp_s0 + 7; } while (0); } while (0);
             var_v0 = var_s0_2 - 0x16;
         } else {
             if (temp_s0 & 2) {
+                void *var_v1_a1;
                 do { do { var_s0_2 = temp_s0 + 0xA; } while (0); } while (0);
-                var_v1 = var_s0_2 - 0x28;
+                var_v1_a1 = var_s0_2 - 0x28;
+                var_v0 = var_v1_a1;
             } else {
+                void *var_v1_a2;
                 var_s0_2 = ((temp_s0 + 7) & ~7) + 8;
-                var_v1 = var_s0_2;
-                var_s0_2 = var_v1;
+                var_v1_a2 = var_s0_2;
+                var_s0_2 = var_v1_a2;
+                var_v0 = var_v1_a2;
             }
-            var_v0 = var_v1;
         }
         M2C_FIELD(temp_s1, f32 *, 0x60) = (f32) M2C_FIELD(var_v0, f64 *, -8);
         if ((s32) var_s0_2 & 1) {
@@ -129,7 +130,7 @@ loop_4:
         temp_v0 = *(s32 *)temp_s0;
         var_s0 = temp_s0 + 4;
         if ((temp_v0 <= 0) || (temp_v0 >= 4)) {
-            func_80231A24(&sUvBillPropsTypeBoundsFmt, temp_a1);
+            debugPrintf(&sUvBillPropsTypeBoundsFmt, temp_a1);
         } else {
             M2C_FIELD(temp_s1, s8 *, 0) = (s8) temp_v0;
         }
@@ -229,7 +230,7 @@ loop_4:
         }
         var_fs0 = (f32) M2C_FIELD(var_v0_7, f64 *, -8);
         if ((var_fs0 < 0.0f) || (var_fs0 > 1.0f)) {
-            func_80231A24(&sBillColorRedRangeErrFmt, temp_a1);
+            debugPrintf(&sBillColorRedRangeErrFmt, temp_a1);
         }
         M2C_FIELD(temp_s1, s8 *, 0x24) = (s8) (u16) (var_fs0 * 255.0f);
         if ((s32) var_s0_2 & 1) {
@@ -247,7 +248,7 @@ loop_4:
         }
         var_fs0 = (f32) M2C_FIELD(var_v0_8, f64 *, -8);
         if ((var_fs0 < 0.0f) || (var_fs0 > 1.0f)) {
-            func_80231A24(&sBillColorGreenRangeErrFmt);
+            debugPrintf(&sBillColorGreenRangeErrFmt);
         }
         M2C_FIELD(temp_s1, s8 *, 0x25) = (s8) (u32) (var_fs0 * 255.0f);
         if ((s32) var_s0_2 & 1) {
@@ -265,7 +266,7 @@ loop_4:
         }
         var_fs0 = (f32) M2C_FIELD(var_v0_9, f64 *, -8);
         if ((var_fs0 < 0.0f) || (var_fs0 > 1.0f)) {
-            func_80231A24(&sBillColorBlueRangeErrFmt);
+            debugPrintf(&sBillColorBlueRangeErrFmt);
         }
         M2C_FIELD(temp_s1, s8 *, 0x26) = (s8) (u32) (var_fs0 * 255.0f);
         if ((s32) var_s0_2 & 1) {
@@ -283,7 +284,7 @@ loop_4:
         }
         var_fs0 = (f32) M2C_FIELD(var_v0_10, f64 *, -8);
         if ((var_fs0 < 0.0f) || (var_fs0 > 1.0f)) {
-            func_80231A24(&sBillColorAlphaRangeErrFmt);
+            debugPrintf(&sBillColorAlphaRangeErrFmt);
         }
         M2C_FIELD(temp_s1, s8 *, 0x27) = (s8) (u32) (var_fs0 * 255.0f);
         goto loop_4;
@@ -335,7 +336,7 @@ loop_4:
         }
         var_fs0 = (f32) M2C_FIELD(var_v0_13, f64 *, -8);
         if ((var_fs0 < 0.0f) || (var_fs0 > 1.0f)) {
-            func_80231A24(&sUvBillPropsAlphaRangeErrFmt, temp_a1);
+            debugPrintf(&sUvBillPropsAlphaRangeErrFmt, temp_a1);
         }
         M2C_FIELD(temp_s1, s8 *, 0x27) = (s8) (u32) (var_fs0 * 255.0f);
         goto loop_4;
@@ -356,7 +357,7 @@ loop_4:
         goto loop_4;
     case 0:
     default:
-        func_80231A24(&sUvBillPropsUnknownTypeFmt, temp_a1);
+        debugPrintf(&sUvBillPropsUnknownTypeFmt, temp_a1);
         break;
     }
 }

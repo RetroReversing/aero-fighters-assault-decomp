@@ -10,7 +10,7 @@ extern s32 sMtxSlot13OverflowHiFmt[];
 extern s32 sMtxSlot13OverflowLoFmt[];
 extern s32 sMtxSlot14OverflowHiFmt[];
 extern s32 sMtxSlot14OverflowLoFmt[];
-void func_80231A24();
+void debugPrintf();
 void func_80228EB0();
 
 void func_802291F8(s16 *arg0_in, f32 *arg1_in) {
@@ -69,12 +69,12 @@ void func_802291F8(s16 *arg0_in, f32 *arg1_in) {
     f = arg1[12];
     if (sMtxFixedPointUpperLimit < f) {
         var_s0[12] = 0x7FFF;
-        func_80231A24(sMtxSlot12OverflowHiFmt, 0.0, (f64)arg1[12]);
+        debugPrintf(sMtxSlot12OverflowHiFmt, 0.0, (f64)arg1[12]);
         *(s8 *)1 = 0;
         *(s8 *)2 = 0;
     } else if (f < sMtxFixedPointLowerLimit) {
         var_s0[12] = -0x8000;
-        func_80231A24(0.0, (f64)arg1[12]);
+        debugPrintf(0.0, (f64)arg1[12]);
         *(s8 *)1 = 0;
         *(s8 *)2 = 0;
     } else {
@@ -85,12 +85,12 @@ void func_802291F8(s16 *arg0_in, f32 *arg1_in) {
     f = arg1[13];
     if (sMtxFixedPointUpperLimitElem13 < f) {
         var_s0[13] = 0x7FFF;
-        func_80231A24(f, sMtxSlot13OverflowHiFmt);
+        debugPrintf(f, sMtxSlot13OverflowHiFmt);
         *(s8 *)1 = 0;
         *(s8 *)2 = 0;
     } else if (f < sMtxFixedPointLowerLimitElem13) {
         var_s0[13] = -0x8000;
-        func_80231A24(f, sMtxSlot13OverflowLoFmt);
+        debugPrintf(f, sMtxSlot13OverflowLoFmt);
         *(s8 *)1 = 0;
         *(s8 *)2 = 0;
     } else {
@@ -101,12 +101,12 @@ void func_802291F8(s16 *arg0_in, f32 *arg1_in) {
     f = arg1[14];
     if (sMtxFixedPointUpperLimitElem14 < f) {
         var_s0[14] = 0x7FFF;
-        func_80231A24(f, sMtxSlot14OverflowHiFmt);
+        debugPrintf(f, sMtxSlot14OverflowHiFmt);
         *(s8 *)1 = 0;
         *(s8 *)2 = 0;
     } else if (f < sMtxFixedPointLowerLimitElem14) {
         var_s0[14] = -0x8000;
-        func_80231A24(f, sMtxSlot14OverflowLoFmt);
+        debugPrintf(f, sMtxSlot14OverflowLoFmt);
         *(s8 *)1 = 0;
         *(s8 *)2 = 0;
     } else {

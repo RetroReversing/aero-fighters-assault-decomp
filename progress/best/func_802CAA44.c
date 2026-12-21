@@ -2,7 +2,7 @@
 
 s32 func_8021E66C();
 s32 update_rgba();
-s32 func_8021E87C();
+s32 drawTextAt();
 s32 func_8022FF90();
 s32 func_802CB730();
 s32 func_802CB7C8();
@@ -64,7 +64,7 @@ loop_2:
         } else {
             update_rgba(0x80, 0x80, 0x80, 0xFF);
         }
-        func_8021E87C(0x28, var_s3, *(s32 *)var_s7_2);
+        drawTextAt(0x28, var_s3, *(s32 *)var_s7_2);
         var_s0_2 = 0;
         var_s7 = var_fp;
 loop_15:

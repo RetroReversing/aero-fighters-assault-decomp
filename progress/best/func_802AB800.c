@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 f32 func_802CF8D4(M2C_UNK *, M2C_UNK *);            /* extern */
 M2C_UNK func_802E7F48(void *);                      /* extern */
 M2C_UNK func_802E7F80(void *, s32);                 /* extern */
@@ -37,7 +37,7 @@ extern M2C_UNK D_803262C0;
 extern M2C_UNK D_803262F0;
 extern M2C_UNK D_80326324;
 extern M2C_UNK D_8032635C;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
     s32 var_v0;
@@ -73,7 +73,7 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
                 sp143 = 1;
             }
             func_8030C934(1);
-            func_80231A24(&D_8032628C);
+            debugPrintf(&D_8032628C);
         } else if (func_80318784(temp_v0) == 2) {
             func_80318E74(temp_v0, 4);
             if (func_80318774(temp_v0) != 0) {
@@ -87,7 +87,7 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
                 sp143 = 1;
             }
             func_8030C934(2);
-            func_80231A24(&D_803262C0);
+            debugPrintf(&D_803262C0);
             if (func_80318784(arg0 + 0x365C) == 0xB) {
                 temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x37FC);
                 M2C_FIELD(temp_s0, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_s0, s16 *, 0x60) + arg0 + 0x365C, spFC);
@@ -106,7 +106,7 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
             func_80318E7C(temp_v0, 2);
             func_80318E94(temp_v0, 2);
             func_8030C934(3);
-            func_80231A24(&D_803262F0);
+            debugPrintf(&D_803262F0);
             if (func_8031A2EC(temp_v0) == 0) {
                 if (M2C_FIELD(temp_v0, u8 *, 0x7D0) == 0) {
                     func_802E809C(temp_v0);
@@ -122,7 +122,7 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
             func_8030C934(4);
             if (func_8031A2EC(temp_v0) == 0) {
                 func_802E7F48(temp_v0);
-                func_80231A24(&D_80326324);
+                debugPrintf(&D_80326324);
                 sp143 = 1;
             }
             temp_s1 = arg0 + 0x365C;
@@ -155,8 +155,8 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
                             M2C_FIELD(arg0, s32 *, 0x7170) = (s32) (M2C_FIELD(arg0, s32 *, 0x7170) + 1);
                             if (func_8031A2EC(temp_s0_5) == 0) {
                                 sp143 = 1;
-                                func_802E7F80(temp_s0_5, func_8030A56C(4, D_8032AA80) & 0xFF);
-                                func_80231A24(&D_8032635C);
+                                func_802E7F80(temp_s0_5, func_8030A56C(4, sGameMode) & 0xFF);
+                                debugPrintf(&D_8032635C);
                             }
                         }
                     }

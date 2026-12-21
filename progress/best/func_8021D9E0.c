@@ -23,7 +23,7 @@ M2C_UNK func_80220C44(s32);                         /* extern */
 M2C_UNK func_80221B2C(void *);                      /* extern */
 M2C_UNK func_80222228(u8, u8, u8);                  /* extern */
 M2C_UNK func_80223108(f32 *);                       /* extern */
-M2C_UNK func_80231A24(M2C_UNK *, u16, void *); /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, u16, void *); /* extern */
 extern void *gChanState;
 extern M2C_UNK sUvEnvDrawModelNotInDatasetMsg;
 extern s32 gChanRecords;
@@ -80,8 +80,6 @@ typedef struct {
 } Rec_func_8021D9E0_temp_s2;
 
 s32 func_8021D9E0(s32 arg0_in, s32 arg1) {
-s32 __repair_operand;
-
   s32 arg0;
     
     f32 spA0[2];
@@ -97,7 +95,7 @@ s32 __repair_operand;
     s32 temp_a0;
     s32 temp_s6;
     s32 var_s0;
-    
+    s32 var_v0;
     u16 temp_v0;
     u32 temp_t4;
     
@@ -109,15 +107,13 @@ s32 __repair_operand;
     void *temp_s2;
     void *temp_s7;
     u8 *temp_v1;
-  old = 0;
-  do { arg0 = arg0_in; } while (0);
+  arg0 = arg0_in;
 
     if (arg1 == 0xFFFF) {
         return 0;
     }
     temp_s7 = *(s32 *)((((Rec_func_8021D9E0_D_8024E710 *) gChanState)->m14) + (arg1 * 4));
-    __repair_operand = gChanRecords;
-    temp_fp = (arg0 * 0x2D8) + __repair_operand;
+    temp_fp = (arg0 * 0x2D8) + gChanRecords;
     if (temp_s7 == NULL) {
         func_80222228(0U, 0U, 0U);
         return 0;
@@ -141,7 +137,7 @@ loop_11:
         temp_s0 = *(s32 *)((((Rec_func_8021D9E0_D_8024E710 *) gChanState)->m1C) + (temp_v0 * 4));
         temp_t4 = 0;
         if (temp_s0 == NULL) {
-            func_80231A24(&sUvEnvDrawModelNotInDatasetMsg, temp_v0, temp_a2);
+            debugPrintf(&sUvEnvDrawModelNotInDatasetMsg, temp_v0, temp_a2);
             return 0;
         }
         temp_a1 = (((Rec_func_8021D9E0_temp_s0 *) temp_s0)->m8);
@@ -170,18 +166,18 @@ loop_11:
         sp84 = temp_fv0;
         sp70 = temp_fv0;
         func_80223108(&sp70);
-        /*__repair_loop_weight*/do {do {do { var_s0 = 0; } while (0);} while (0);} while (0);
+        var_s0 = 0;
         if ((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m4) != 0) {
             do {
-                do { temp_v1_2 = (((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + var_s0;
+                temp_v1_2 = (((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + var_s0;
                 temp_a0 = *temp_v1_2;
                 if (!(temp_s1 & 1)) {
-                    *temp_v1_2 = (*temp_v1_2) & 0xFFDFFFFF;
+                    *temp_v1_2 = temp_a0 & 0xFFDFFFFF;
                 }
                 do { old = temp_t4; } while (0);
                 func_80220C44((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + (temp_t4 * 0x10));
                 temp_t4 = old + 1;
-                *(s32 *)((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + var_s0) = temp_a0; } while (0);
+                *(s32 *)((((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m0) + var_s0) = temp_a0;
                 var_s0 += 0x10;
             } while (temp_t4 < (u8) (((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m4));
         }
@@ -203,9 +199,9 @@ block_27:
     if (temp_v0_2 != NULL) {
         temp_v0_2();
     }
-    temp_t4 = 0;
+    var_v0 = 0;
     if ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m3C) != 1.0f) {
         return 1;
     }
-    return temp_t4;
+    return var_v0;
 }

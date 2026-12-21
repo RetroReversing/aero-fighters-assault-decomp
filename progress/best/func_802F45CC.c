@@ -21,7 +21,7 @@ void func_8021E6EC(f64, f64); /* matched callee */
 void func_8023413C(s32); /* matched callee */
 void func_802F61B0(void *, s32); /* matched callee */
 void update_rgba(u8, u8, u8, u8); /* matched callee */
-M2C_UNK func_8021E87C(s32, M2C_UNK, M2C_UNK *);     /* extern */
+M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK func_8021EC9C();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
 s32 func_8022FF90(M2C_UNK *);                       /* extern */
@@ -31,7 +31,7 @@ M2C_UNK func_802EDD04();                            /* extern */
 M2C_UNK func_802EDFD0(void *);                      /* extern */
 M2C_UNK func_802F3634(void *, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK func_802F3F2C(void *, M2C_UNK, s32, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_802F40CC(void *, M2C_UNK);             /* extern */
+M2C_UNK updateFighterSelectRows(void *, M2C_UNK);             /* extern */
 extern M2C_UNK D_803287DC;
 extern M2C_UNK D_803287E0;
 extern M2C_UNK D_803287E4;
@@ -46,7 +46,7 @@ extern M2C_UNK D_8032883C;
 extern M2C_UNK D_8032884C;
 extern M2C_UNK D_8032885C;
 extern M2C_UNK D_80328868;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f32 D_8034440C;
 extern f32 D_80344410;
 extern f32 D_80344414;
@@ -139,7 +139,7 @@ void func_802F45CC(void *arg0) {
     } else {
         (((Rec_func_802F45CC_arg0 *) arg0)->m108) = 0;
     }
-    if (((((Rec_func_802F45CC_arg0 *) arg0)->m1BC) != 6) && (D_8032AA80 != 0xD)) {
+    if (((((Rec_func_802F45CC_arg0 *) arg0)->m1BC) != 6) && (sGameMode != 0xD)) {
         func_802233EC(0x800000);
         switch (((((Rec_func_802F45CC_arg0 *) arg0)->m1CA))) {                          /* switch 1 */
         case 0:                                     /* switch 1 */
@@ -235,28 +235,28 @@ void func_802F45CC(void *arg0) {
             func_8023072C(&sp40, &D_803287DC, temp_a3, temp_a3);
             __repair_branch_sp4C_0 = 8 - (func_8022FF90(&sp40) % 8);
             update_rgba(0U, 0U, 0U, 0xFFU);
-            func_8021E87C((__repair_branch_sp4C_0 * 8) + 0xC8, 0x26, &sp40);
+            drawTextAt((__repair_branch_sp4C_0 * 8) + 0xC8, 0x26, &sp40);
             (((Rec_func_802F45CC_arg0 *) arg0)->mC0) = 0;
         } else {
 
             func_8023072C(&sp40, &D_803287E0, temp_a2_24, temp_a3);
             __repair_branch_sp4C_0 = 8 - (func_8022FF90(&sp40) % 8);
             update_rgba(0U, 0U, 0U, 0xFFU);
-            func_8021E87C((__repair_branch_sp4C_0 * 8) + 0xC8, 0x26, &sp40);
+            drawTextAt((__repair_branch_sp4C_0 * 8) + 0xC8, 0x26, &sp40);
         }
         func_8021EC9C();
-        func_802F40CC(arg0, 4);
+        updateFighterSelectRows(arg0, 4);
         func_802F61B0(arg0, 4);
         func_8021E66C(1);
         update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-        func_8021E87C(0x28, 0xB0, &D_803287E4);
-        func_8021E87C(0x28, 0x98, &D_803287F4);
-        func_8021E87C(0x28, 0x80, &D_80328800);
-        func_8021E87C(0x28, 0x68, &D_80328810);
+        drawTextAt(0x28, 0xB0, &D_803287E4);
+        drawTextAt(0x28, 0x98, &D_803287F4);
+        drawTextAt(0x28, 0x80, &D_80328800);
+        drawTextAt(0x28, 0x68, &D_80328810);
         func_8021E66C(0);
         func_8021E6EC(0.8999999761581421, 0.8999999761581421);
         update_rgba(0U, 0U, 0U, 0xFFU);
-        func_8021E87C(0x28, 0x26, &D_80328820);
+        drawTextAt(0x28, 0x26, &D_80328820);
         func_8021EC9C();
         return;
     }
@@ -371,27 +371,27 @@ s32 __repair_branch_sp4C_2;
         func_8023072C(&sp40, &D_80328828, temp_a3_9, temp_a3_9);
         __repair_branch_sp4C_2 = 8 - (func_8022FF90(&sp40) % 8);
         update_rgba(0U, 0U, 0U, 0xFFU);
-        func_8021E87C((__repair_branch_sp4C_2 * 8) + 0xC8, 0x26, &sp40);
+        drawTextAt((__repair_branch_sp4C_2 * 8) + 0xC8, 0x26, &sp40);
     } else {
 s32 __repair_branch_sp4C_3;
 
         func_8023072C(&sp40, &D_8032882C, temp_a2_43, temp_a3_9);
         __repair_branch_sp4C_3 = 8 - (func_8022FF90(&sp40) % 8);
         update_rgba(0U, 0U, 0U, 0xFFU);
-        func_8021E87C((__repair_branch_sp4C_3 * 8) + 0xC8, 0x26, &sp40);
+        drawTextAt((__repair_branch_sp4C_3 * 8) + 0xC8, 0x26, &sp40);
     }
     func_8021EC9C();
-    func_802F40CC(arg0, 3);
+    updateFighterSelectRows(arg0, 3);
     func_802F61B0(arg0, 4);
     func_8021E66C(1);
     update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8021E87C(0x28, 0xB0, &D_80328830);
-    func_8021E87C(0x28, 0x98, &D_8032883C);
-    func_8021E87C(0x28, 0x80, &D_8032884C);
-    func_8021E87C(0x28, 0x68, &D_8032885C);
+    drawTextAt(0x28, 0xB0, &D_80328830);
+    drawTextAt(0x28, 0x98, &D_8032883C);
+    drawTextAt(0x28, 0x80, &D_8032884C);
+    drawTextAt(0x28, 0x68, &D_8032885C);
     func_8021E66C(0);
     func_8021E6EC(D_80344440, D_80344440);
     update_rgba(0U, 0U, 0U, 0xFFU);
-    func_8021E87C(0x28, 0x26, &D_80328868);
+    drawTextAt(0x28, 0x26, &D_80328868);
     func_8021EC9C();
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 f64 func_80207130(s32);           /* extern */
 s32 func_8021B4B0(s32, s32, void *);        /* extern */
-s32 func_80231A24(f32, f32, s32 *, s8);     /* extern */
+s32 debugPrintf(f32, f32, s32 *, s8);     /* extern */
 s32 func_80234990(u32, s32);                         /* extern */
 f32 func_8023499C();                                /* extern */
 s32 func_802DA0DC(void *);                      /* extern */
@@ -34,12 +34,12 @@ void func_802DA744(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     u8 *temp_s1;
     u8 *temp_s2;
     if (arg1 == 0) {
-        func_80231A24(arg2, arg3, &D_80327B4C, arg1);
+        debugPrintf(arg2, arg3, &D_80327B4C, arg1);
         return;
     }
     var_s7 = 0;
     if (arg1 >= 0xF) {
-        func_80231A24(arg2, arg3, &D_80327B78, 0xF);
+        debugPrintf(arg2, arg3, &D_80327B78, 0xF);
         return;
     }
     (*(s8 *)((s8 *)arg0 + 0)) = arg1;

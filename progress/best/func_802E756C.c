@@ -32,9 +32,9 @@ void func_802E756C(u8 *arg0, u8 arg1) {
             (*(s32 *)((s8 *)arg0 + 4)) = 0xFFFF;
         }
         temp_v0 = (*(s32 **)((s8 *)arg0 + 0x368));
-        (*(s32 (**)(void *, s32))((s8 *)temp_v0 + 0x54))((*(s16 *)((s8 *)temp_v0 + 0x50)) + arg0 + 0x2B8, 0);
+        (*(s32 (**)(void *, f32))((s8 *)temp_v0 + 0x54))((*(s16 *)((s8 *)temp_v0 + 0x50)) + arg0 + 0x2B8, 0.0f);
         temp_v0_2 = (*(s32 **)((s8 *)arg0 + 0x458));
-        (*(s32 (**)(void *, s32))((s8 *)temp_v0_2 + 0x54))((*(s16 *)((s8 *)temp_v0_2 + 0x50)) + arg0 + 0x3A8, 0);
+        (*(s32 (**)(void *, f32))((s8 *)temp_v0_2 + 0x54))((*(s16 *)((s8 *)temp_v0_2 + 0x50)) + arg0 + 0x3A8, 0.0f);
         temp_a1 = (*(s32 **)((s8 *)arg0 + 0x770));
         if (temp_a1 != NULL) {
             temp_v1 = (*(s32 **)((s8 *)temp_a1 + 0x100));

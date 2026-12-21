@@ -21,11 +21,11 @@ M2C_UNK func_8021EC9C();                            /* extern */
 M2C_UNK func_8022149C(M2C_UNK *);                   /* extern */
 M2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */
 M2C_UNK func_802230E4();                            /* extern */
-M2C_UNK func_8022331C();                            /* extern */
-M2C_UNK func_8022337C();                            /* extern */
+M2C_UNK uvGfxStatePush();                            /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
-M2C_UNK func_802297A8(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_8022A848(M2C_UNK *, f32, f32, f32, f32); /* extern */
+M2C_UNK math_mtx4Mult(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
 M2C_UNK func_802B4848(void *, f32);                 /* extern */
 M2C_UNK func_802B4C6C(void *);                      /* extern */
 M2C_UNK func_802B4F08(void *, s32);                 /* extern */
@@ -36,7 +36,7 @@ M2C_UNK func_802B76F4(void *, f32);                 /* extern */
 M2C_UNK func_802B7B80(void *, s32, s32);            /* extern */
 M2C_UNK func_802B8B98(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_802BAE3C(void *, s32);                 /* extern */
-M2C_UNK func_802D0154(M2C_UNK *, f32, M2C_UNK); /* extern */
+M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK); /* extern */
 s32 func_802E6DAC(void *);                          /* extern */
 s32 func_802E6E54(void *);                          /* extern */
 M2C_UNK func_80302394(s32, void *);                 /* extern */
@@ -61,11 +61,11 @@ void func_802BCC34(u8 *arg0_in, s32 arg1, M2C_UNK arg2, u8 arg3) {
     func_8020664C(M2C_FIELD(arg0, s32 *, 0xC), 2, sp138);
     func_8020664C(M2C_FIELD(arg0, s32 *, 0xC), 3, spF8);
     math_mtx4Identity(spB8);
-    func_802D0154(spB8, -1.570797f, 0x78);
-    func_802297A8(sp78, sp138, spB8);
-    func_802297A8(sp38, sp78, spF8);
-    func_8022331C();
-    func_8022A848(sp138, 16.0f, 304.0f, 16.0f, 224.0f);
+    mtxRotateAxis(spB8, -1.570797f, 0x78);
+    math_mtx4Mult(sp78, sp138, spB8);
+    math_mtx4Mult(sp38, sp78, spF8);
+    uvGfxStatePush();
+    math_mtx4Ortho(sp138, 16.0f, 304.0f, 16.0f, 224.0f);
     func_80221B2C(sp138);
     math_mtx4Identity(spF8);
     func_8022149C(spF8);
@@ -94,5 +94,5 @@ void func_802BCC34(u8 *arg0_in, s32 arg1, M2C_UNK arg2, u8 arg3) {
     }
     func_8021EC9C();
     func_802230E4();
-    func_8022337C();
+    uvGfxStatePop();
 }

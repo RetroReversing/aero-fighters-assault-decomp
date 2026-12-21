@@ -1,28 +1,4 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK func_802209A4(void *);                      /* extern */
-M2C_UNK func_802234A4(s32, M2C_UNK);       /* extern */
-M2C_UNK func_802281A4(void *);                      /* extern */
-M2C_UNK func_80228500(void *);                      /* extern */
-M2C_UNK func_80228698();                            /* extern */
-M2C_UNK func_80231A24();     /* extern */
-M2C_UNK func_80233748(s32);                         /* extern */
 extern void *gChanState;
 extern M2C_UNK gStaticRdpDrawStateDl;
 extern s32 gRenderStateForceOn;
@@ -33,21 +9,12 @@ extern u8 gLastChanAuxByte;
 extern M2C_UNK sGfxStateDrawTexNotInDatasetMsg;
 extern M2C_UNK sUvGfxStateDrawUnknownStateFmt;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
-#ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
-#endif
-#ifndef gDPNoParam
 #define gDPNoParam(pkt, cmd) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(cmd, 24, 8); _g->words.w1 = 0; }
-#endif
-#ifndef gDPPipeSync
 #define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)
-#endif
-#ifndef gDPSetCombine
 #define gDPSetCombine(pkt, muxs0, muxs1) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xFC, 24, 8) | _SHIFTL(muxs0, 0, 24); _g->words.w1 = (unsigned int)(muxs1); }
-#endif
-#ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
-#endif
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern Gfx *gDisplayListPtr;
 extern M2C_UNK gDrawBufferAccumA;
 extern M2C_UNK gDrawBufferAccumB;
@@ -56,21 +23,27 @@ extern s32 gDisplayStateFlags;
 extern s32 gDisplayStateFlagsShadow;
 extern M2C_UNK gMaterialStateCache;
 extern s32 gMaterialTable;
+M2C_UNK func_802209A4(void *);
+M2C_UNK func_802234A4(s32, M2C_UNK);
+M2C_UNK buildActiveLightGfx(void *);
+M2C_UNK func_80228500(void *);
+M2C_UNK func_80228698();
+M2C_UNK debugPrintf();
+M2C_UNK func_80233748(s32);
 
 void func_80220C44(void *arg0) {
     void *_cur1;
     s32 sp74;
-    s32 sp72 ;
+    s32 sp72;
     void *sp6C;
     void *sp68;
-    s32 sp66 ;
+    s32 sp66;
     s32 sp60;
     s32 sp50;
     s32 sp18[2];
     M2C_UNK var_a1_2;
     s32 *temp_a1;
     s32 *temp_a2;
-    s32 *temp_v0_6;
     s32 temp_t8;
     s32 temp_v0_4;
     s32 temp_v1_2;
@@ -82,22 +55,12 @@ void func_80220C44(void *arg0) {
     s32 var_ra;
     s32 var_t1;
     s32 var_t1_2;
-    s32 temp_v1 ;
-    s32 var_t4 ;
+    s32 temp_v1;
+    s32 var_t4;
     u32 temp_v0_10;
     u8 var_a2;
     void *temp_a0;
-    u8 *temp_v0;
-    u8 *temp_v0_11;
-    u8 *temp_v0_12;
-    u8 *temp_v0_13;
-    u8 *temp_v0_14;
-    u8 *temp_v0_2;
-    u8 *temp_v0_3;
     u8 *temp_v0_5;
-    u8 *temp_v0_7;
-    u8 *temp_v0_8;
-    u8 *temp_v0_9;
     void *var_t0;
 
     var_t1 = M2C_FIELD(arg0, s32 *, 0);
@@ -123,7 +86,7 @@ void func_80220C44(void *arg0) {
             if (M2C_FIELD(&gMaterialStateCache, s32 *, 0x28) != M2C_FIELD(temp_a0, s32 *, 0x28)) {
                 sp68 = temp_a0;
                 sp50 = var_t1_2;
-                func_802281A4(temp_a0);
+                buildActiveLightGfx(temp_a0);
                 func_80228698();
                 M2C_FIELD(&gMaterialStateCache, s32 *, 0x28) = (s32) M2C_FIELD(temp_a0, s32 *, 0x28);
             }
@@ -193,7 +156,7 @@ void func_80220C44(void *arg0) {
             if (var_t0 == NULL) {
                 sp6C = var_t0;
                 sp50 = var_t1_2;
-                func_80231A24(&sGfxStateDrawTexNotInDatasetMsg);
+                debugPrintf(&sGfxStateDrawTexNotInDatasetMsg);
                 var_t4 = 0xFFF;
                 var_ra = 0xFFF;
                 var_a3 = 0xFFF;
@@ -203,8 +166,8 @@ void func_80220C44(void *arg0) {
         }
         if (gDisplayStateFlagsShadow != var_t4) {
             if (var_a3 >= 0xFFE) {
-                temp_v0_5 = gDisplayListPtr;
-                gDisplayListPtr = temp_v0_5 + 8;
+                temp_v0_5 = (u8 *)gDisplayListPtr;
+                gDisplayListPtr = (Gfx *)(temp_v0_5 + 8);
                 M2C_FIELD(temp_v0_5, s32 *, 0) = 0x06000000;
                 M2C_FIELD(temp_v0_5, M2C_UNK **, 4) = &gStaticRdpDrawStateDl;
             } else {
@@ -273,7 +236,7 @@ block_110:
                                         sp72 = (u16) var_ra;
                                         sp50 = var_t1_2;
                                         sp66 = var_t4;
-                                        func_80231A24(&sUvGfxStateDrawUnknownStateFmt, 0x01E00000 & var_t1_2);
+                                        debugPrintf(&sUvGfxStateDrawUnknownStateFmt, 0x01E00000 & var_t1_2);
                                         goto block_111;
                                     }
                                     if (var_a3 == 0xFFF) {
@@ -340,9 +303,9 @@ block_111:
     if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
         gRawWords(gDisplayListPtr++, 0x06000000, M2C_FIELD(arg0, s32 *, 0xC));
         temp_t8 = gActiveBufferIdx * 4;
-        temp_a1 = temp_t8 + &gDrawBufferAccumA;
+        temp_a1 = (s32 *)(temp_t8 + (u8 *)&gDrawBufferAccumA);
         *temp_a1 += M2C_FIELD(arg0, s16 *, 4);
-        temp_a2 = temp_t8 + &gDrawBufferAccumB;
+        temp_a2 = (s32 *)(temp_t8 + (u8 *)&gDrawBufferAccumB);
         *temp_a2 += M2C_FIELD(arg0, s16 *, 6);
     }
 }

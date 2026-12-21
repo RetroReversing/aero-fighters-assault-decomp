@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802297A8();
+void math_mtx4Mult();
 void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 void func_80289A98();
 void * func_802AA9B0();
 s32 func_802AEFA8();
 s32 func_802AF1D4();
-void func_802CF148();
+void mtxGetPosAndAngles();
 void func_8030717C();
 void func_803083BC(u8 *, s32, s32, f32); /* matched callee */
-void func_80318418();
+void objGetPosition();
 void func_803205B4(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 func_80200B20(s32, s32, f32);               /* extern */
@@ -328,18 +328,18 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     M2C_FIELD(temp_v0_12, s32 (**)(u8 *, s32 *), 0x64)(&arg0[M2C_FIELD(temp_v0_12, s16 *, 0x60)], &spD4);
     func_8030717C((s32) arg0, (s32) &spD4);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x12, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x13, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x14, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     if (sp10C > 10.0f) {
         D_8032A9B0 = NULL;
     }
     if ((D_8032A9B0 == NULL) && (sp10C < 10.0f)) {
-        func_802CF148(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
+        mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
         temp_v0_13 = func_802AAB50(D_8032B734, &spD4);
         D_8032A9B0 = temp_v0_13;
@@ -350,18 +350,18 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     temp_v0_14 = M2C_FIELD(arg0, s32 **, 0x1A0);
     M2C_FIELD(temp_v0_14, s32 (**)(u8 *, s32 *), 0x64)(&arg0[M2C_FIELD(temp_v0_14, s16 *, 0x60)], &spD4);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x1E, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x1F, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x20, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     if (sp10C > 10.0f) {
         D_8032A9B4 = NULL;
     }
     if ((D_8032A9B4 == NULL) && (sp10C < 10.0f)) {
-        func_802CF148(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
+        mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
         temp_v0_15 = func_802AAB50(D_8032B734, &spD4);
         D_8032A9B4 = temp_v0_15;
@@ -372,18 +372,18 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     temp_v0_16 = M2C_FIELD(arg0, s32 **, 0x1A0);
     M2C_FIELD(temp_v0_16, s32 (**)(u8 *, s32 *), 0x64)(&arg0[M2C_FIELD(temp_v0_16, s16 *, 0x60)], &spD4);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x18, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x19, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x1A, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     if (sp10C > 10.0f) {
         D_8032A9B8 = NULL;
     }
     if ((D_8032A9B8 == NULL) && (sp10C < 10.0f)) {
-        func_802CF148(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
+        mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
         temp_v0_17 = func_802AAB50(D_8032B734, &spD4);
         D_8032A9B8 = temp_v0_17;
@@ -394,18 +394,18 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     temp_v0_18 = M2C_FIELD(arg0, s32 **, 0x1A0);
     M2C_FIELD(temp_v0_18, s32 (**)(u8 *, s32 *), 0x64)(&arg0[M2C_FIELD(temp_v0_18, s16 *, 0x60)], &spD4);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x24, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x25, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0x26, &sp114);
-    func_802297A8(&spD4, &spD4, &sp114);
+    math_mtx4Mult(&spD4, &spD4, &sp114);
     if (sp10C > 10.0f) {
         D_8032A9BC = NULL;
     }
     if ((D_8032A9BC == NULL) && (sp10C < 10.0f)) {
-        func_802CF148(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
+        mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
         temp_v0_19 = func_802AAB50(D_8032B734, &spD4);
         D_8032A9BC = temp_v0_19;
@@ -416,7 +416,7 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     temp_fv0_4 = M2C_FIELD(arg0, f32 *, 0x490);
     if (temp_fv0_4 < arg1) {
         M2C_FIELD(arg0, f32 *, 0x490) = (f32) (temp_fv0_4 + 5.0f);
-        func_80318418(arg0, (s32) &spB8, (s32) &spB4, (s32) &spB0);
+        objGetPosition(arg0, (s32) &spB8, (s32) &spB4, (s32) &spB0);
         spB0 += 36.0f;
         temp_v0_20 = func_80213BA8(func_802AEFA8((void *) D_8032B734), spB8, spB4, spB0, 90.0f, &spA8, &spA4, &spA0);
         spAC = temp_v0_20;

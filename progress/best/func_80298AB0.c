@@ -3,12 +3,12 @@ void func_802985B4(u8 *);
 s32 func_802AECD8(u8 *);
 void func_802AFF60(s32, s32);
 void func_802BCEA0(u8 *);
-void func_802CF148(u8 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+void mtxGetPosAndAngles(u8 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void func_802FA148(u8 *, s16);
 void func_802FA1D4(u8 *);
 void func_803096C0(f32);
 void func_8030CAA4(s32);
-void func_80231A24();
+void debugPrintf();
 s32 func_80298F68(u8 *, s32, s32);
 u8 *func_802AED6C(u8 *, s32);
 u8 *func_802AEDD4(u8 *, s32);
@@ -21,7 +21,7 @@ extern u8 D_8032425C[];
 extern u8 D_80324290[];
 extern u8 D_803242AC[];
 extern u8 D_803242C8[];
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f32 D_8033FEFC;
 
 s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
@@ -52,7 +52,7 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
         temp_v0 = func_802AEDD4(*(u8 **)(arg0_in + 0x14), 1);
         temp_v1 = *(u8 **)(temp_v0 + 0x1A0);
         ((void (*)(u8 *, s32 *))(*(s32 **)(temp_v1 + 0x64)))(temp_v0 + *(s16 *)(temp_v1 + 0x60), spBC);
-        func_802CF148(spBC, sp88, &sp84, &sp80, &sp7C, &sp78, &sp74);
+        mtxGetPosAndAngles(spBC, sp88, &sp84, &sp80, &sp7C, &sp78, &sp74);
         if ((*(arg0_in + 0xB74) != 0) && (sp84 > -360.0f)) {
             if (sp88[0] < 124.0f) {
                 staged_value = 124.0f - sp88[0];
@@ -90,19 +90,20 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
             if ((sp64[1] < 6.0f * 5.0f) && (sp64[0] < 6.0f * 5.0f)) {
                 if ((sp48[3] < 4.0f * 5.0f) && (sp48[2] < 4.0f * 5.0f) && (var_fa0_4 < (10.0f * 5.0f))) {
                     sp48[0] = var_fa0_4;
-                    func_80231A24(D_80324220, (f64)sp64[1], (f64)sp64[0]);
-                    func_80231A24(D_8032425C, (f64)sp48[3], (f64)sp48[2]);
-                    func_80231A24(D_80324290, (f64)sp48[0]);
-                    func_80231A24(D_803242AC, (f64)sp80);
+                    debugPrintf(D_80324220, (f64)sp64[1], (f64)sp64[0]);
+                    debugPrintf(D_8032425C, (f64)sp48[3], (f64)sp48[2]);
+                    debugPrintf(D_80324290, (f64)sp48[0]);
+                    debugPrintf(D_803242AC, (f64)sp80);
                 }
             }
             if ((sp64[1] < 6.0f) && (sp64[0] < 6.0f) && (sp48[3] < 4.0f) && (sp48[2] < 4.0f) && (sp48[0] < 10.0f)) {
-                func_80231A24(D_803242C8);
+                debugPrintf(D_803242C8);
                 *(func_802AEDD4(*(u8 **)(arg0_in + 0x14), 1) + 0x968) = 0;
                 temp_v0_2 = func_802AECD8(*(u8 **)(arg0_in + 0x14));
                 temp_v1_2 = *(u8 **)(temp_v0_2 + 0x1A0);
                 ((void (*)(u8 *, s32))(*(s32 **)(temp_v1_2 + 0x104)))(temp_v0_2 + *(s16 *)(temp_v1_2 + 0x100), 1);
-                func_803096C0(*(f32 *)(*(u8 **)(arg0_in + 0x14) + 0x32A8));
+                staged_value = *(f32 *)(*(u8 **)(arg0_in + 0x14) + 0x32A8);
+                func_803096C0(staged_value);
                 temp_v0_3 = *(u8 **)(arg0_in + 0x14);
                 *(f32 *)(temp_v0_3 + 0x6D0 + 0x170) = *(f32 *)(temp_v0_3 + 0x32AC) - *(f32 *)(temp_v0_3 + 0x32A8);
                 func_802F834C(*(f32 *)(temp_v0_3 + 0x32AC), temp_v0_3 + 0x6D0, sp64[1], sp64[0], sp48[3], sp48[2], sp48[1]);
@@ -130,7 +131,7 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
     if (*(arg0_in + 0xC26) != 0) {
         func_8029025C(*(u8 **)(arg0_in + 0x14) + 0x78, 3);
         func_802FA1D4(*(u8 **)(arg0_in + 0x14) + 0x10);
-        func_8030CAA4((s32)D_8032AA80);
+        func_8030CAA4((s32)sGameMode);
         func_802AFF60((s32)*(u8 **)(arg0_in + 0x14), 1);
     }
     return 1;

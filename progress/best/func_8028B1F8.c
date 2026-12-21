@@ -3,13 +3,13 @@
 extern f32 func_802AED10(s32 arg0);
 extern f32 func_802AED5C(s32 arg0);
 extern void copy_matrix(void *arg0, void *arg1);
-extern void func_802CF148(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6);
+extern void mtxGetPosAndAngles(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6);
 extern void func_802CF03C(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3);
 extern void func_8022A210(void *arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void func_8021B4B0(s32 arg0, s32 arg1, void *arg2);
 extern void func_8021B240(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void math_mtx4Identity(f32 *arg0);
-extern void func_802D0154(void *arg0, f32 arg1, s32 arg2);
+extern void mtxRotateAxis(void *arg0, f32 arg1, s32 arg2);
 extern f32 func_80318340(void *arg0);
 extern f32 func_803003A4(f32 arg0);
 extern s32 D_8032AA74;
@@ -33,7 +33,7 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
   copy_matrix(sp70, arg1);
   temp2 = (f32 *)(arg0 + 0xB0);
   temp = temp2;
-  func_802CF148(sp70, &sp6C, &sp68, &sp64, temp, (f32 *)(arg0 + 0xB4), &sp54);
+  mtxGetPosAndAngles(sp70, &sp6C, &sp68, &sp64, temp, (f32 *)(arg0 + 0xB4), &sp54);
   func_802CF03C(0, &sp60, &sp5C, &sp58);
   if (sp64 > -50.0f)
   {
@@ -46,7 +46,7 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
   temp_v0 = ((__repair_record_arg0*)arg0)->field_1A0;
   func_8021B4B0(M2C_FIELD(temp_v0, s32 (**)(s8 *), 0xF4)(M2C_FIELD(temp_v0, s16 *, 0xF0) + arg0), 0, sp70);
   math_mtx4Identity(sp70);
-  func_802D0154(sp70, ((__repair_record_arg0*)arg0)->field_B0, 0x7A);
+  mtxRotateAxis(sp70, ((__repair_record_arg0*)arg0)->field_B0, 0x7A);
   if (func_80318340(arg0) < D_8033EC68)
   {
     sp6C += ((__repair_record_arg0*)arg0)->field_2DC * func_803003A4(-((__repair_record_arg0*)arg0)->field_B0);

@@ -15,7 +15,7 @@ void func_80318E7C(void *, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 func_8021ACB0(s32, s32);                    /* extern */
 void func_8021B838(s32, s32);                /* extern */
-s32 func_80231A24(s32 *, s32 *, s32 *, s32); /* extern */
+s32 debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
 s32 func_802C49A0(void *, s32, f32 *, s32); /* extern */
 f32 func_803096D8(float, s32, s32);           /* extern */
 extern s32 D_8032AB34;
@@ -31,7 +31,7 @@ void func_8030D354(u8 *arg0, s32 arg1) {
     if (*(s32 *)(arg0 + 4) == 0xFFFF) {
         *(s32 *)(arg0 + 4) = func_8021BA90();
         if (*(s32 *)(arg0 + 4) == 0xFFFF) {
-            func_80231A24(&D_8032AB34, &D_8032AB48, &D_8032AB68, 0x48);
+            debugPrintf(&D_8032AB34, &D_8032AB48, &D_8032AB68, 0x48);
         }
     }
     (*(void (**)(void *, s32))(*(u8 **)(arg0 + 0x1A0) + 0xB4))(arg0 + *(s16 *)(*(u8 **)(arg0 + 0x1A0) + 0xB0), 5);

@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
-s16 func_8021F35C(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
-void func_8021F4E4(void); /* matched callee */
+s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
+void uvVtxSavePos(void); /* matched callee */
 void func_802230E4(void); /* matched callee */
-void func_8022331C(void); /* matched callee */
-M2C_UNK func_8021FCD0();                            /* extern */
+void uvGfxStatePush(void); /* matched callee */
+M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_80223108(M2C_UNK *);                   /* extern */
-M2C_UNK func_8022337C();                            /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
 M2C_UNK func_8022A210(M2C_UNK *, f32, f32, M2C_UNK); /* extern */
 M2C_UNK func_802FD158(void *, M2C_UNK);             /* extern */
@@ -88,7 +88,7 @@ void func_80296FF0(u8 *arg0) {
     }
     sp58 = (1.0f - var_fv1_2) * ((__repair_record_arg0*)arg0)->field_94;
     sp54 = (((__repair_record_arg0*)arg0)->field_A4 / D_8033FDAC) * 5.0f;
-    func_8022331C();
+    uvGfxStatePush();
     func_802233EC(0xE00000);
     func_802FD158(arg0, 0);
     copy_matrix(&sp60, arg0 + 4);
@@ -110,14 +110,14 @@ block_19:
         var_fv0_2 = var_fv1_2;
     }
     sp50 = var_fv0_2;
-    func_8021F4E4();
+    uvVtxSavePos();
     temp_ft2 = (s32) var_fv0_2;
     sp38 = temp_ft2;
-    func_8021F35C(-1, -1, 0, -0x100, 0, 0, 0, 0, temp_ft2);
-    func_8021F35C(1, -1, 0, 0x100, 0, 0, 0, 0, sp38);
-    func_8021F35C(1, 1, 0, 0x100, 0x3E0, 0, 0, 0, sp38);
-    func_8021F35C(-1, 1, 0, -0x100, 0x3E0, 0, 0, 0, sp38);
-    func_8021FCD0();
+    geomVtxRecAppend(-1, -1, 0, -0x100, 0, 0, 0, 0, temp_ft2);
+    geomVtxRecAppend(1, -1, 0, 0x100, 0, 0, 0, 0, sp38);
+    geomVtxRecAppend(1, 1, 0, 0x100, 0x3E0, 0, 0, 0, sp38);
+    geomVtxRecAppend(-1, 1, 0, -0x100, 0x3E0, 0, 0, 0, sp38);
+    uvVtxEndPoly();
     func_802230E4();
-    func_8022337C();
+    uvGfxStatePop();
 }

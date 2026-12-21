@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 s16 func_8031A360(void); /* matched callee */
 s32 func_8031A36C(int); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK func_80231A24(); /* extern */
+M2C_UNK debugPrintf(); /* extern */
 f32 func_8023499C();                                /* extern */
 s8 func_802AFD20(s32);                              /* extern */
-M2C_UNK func_802D0154(f32 *, f32, M2C_UNK);         /* extern */
+M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 M2C_UNK func_80320264(f32 *, f32 *, f32 *);         /* extern */
 extern s32 D_8032AA74;
 extern u8 D_8032BCD8;
@@ -68,7 +68,7 @@ void func_8031A79C(s32 arg0) {
             __repair_entry_temp_fs2 = temp_fs2;
             do { do { temp_fs2 = func_8023499C() * 2.0f * temp_fs5; } while (0); } while (0);
             do { math_mtx4Identity(sp88);
-            func_802D0154(sp88, __repair_entry_temp_fs2, 0x7A); } while (0);
+            mtxRotateAxis(sp88, __repair_entry_temp_fs2, 0x7A); } while (0);
             sp7C[0] = 0.0f;
             sp7C[2] = 0.0f;
             record_index = 1;
@@ -102,7 +102,7 @@ void func_8031A79C(s32 arg0) {
             temp_v0 = func_8031A36C(var_s0);
             temp_v1 = M2C_FIELD(temp_v0, s16 *, 0);
             if ((temp_v1 < 0) || (temp_v1 >= 0x21)) {
-                func_80231A24(&D_8032BD0C, temp_v0, M2C_FIELD(temp_v0, s16 *, 0));
+                debugPrintf(&D_8032BD0C, temp_v0, M2C_FIELD(temp_v0, s16 *, 0));
             } else if (M2C_FIELD(temp_v0, s16 *, 0x68) > 0) {
                 temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK **, 0xB0);
                 M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, s32), 0x14)(M2C_FIELD(temp_v0_2, s16 *, 0x10) + temp_v0, arg0_late);

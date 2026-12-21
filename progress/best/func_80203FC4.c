@@ -29,7 +29,7 @@ void func_80203FC4(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_t2_2;
     s32 temp_t4;
     s32 var_s1;
-    char sp7C[0x44];
+    char sp7C[0x24];
     char sp64[0x18];
     u8 *temp_t3;
     

@@ -31,7 +31,7 @@ extern char gRspLogCountsB[];
 extern char gRspLogTimestamps[];
 extern s32 gRspLogIndex;
 extern s32 gRspLogEnabled;
-s32 func_80231A24();
+s32 debugPrintf();
 
 void func_8022D04C(s32 arg0) {
     s32 *cnt;
@@ -45,34 +45,34 @@ void func_8022D04C(s32 arg0) {
       s32 i;
       s32 n;
       if (gRspLogEnabled != 0) {
-          func_80231A24(sUvScCpuEventsHeaderMsg);
+          debugPrintf(sUvScCpuEventsHeaderMsg);
           cnt = (s32 *)((s8 *)gRspLogCountsA + (arg0 * 4));
           n = *cnt;
           i = 0;
           if (n > 0) {
               p = (s32 *)((s8 *)gRspLogEntriesA + (((arg0 << 4) - arg0) << 6));
               do {
-                  func_80231A24(sUvScEventTimeFmt, (s1 = i + 1), n, *(f64 *)p - base);
+                  debugPrintf(sUvScEventTimeFmt, (s1 = i + 1), n, *(f64 *)p - base);
                   a1 = p[2];
                   switch (a1) {
-                  case 0x2A: func_80231A24(sUvScEventLabelGfxStart, a1); break;
-                  case 0x2B: func_80231A24(sUvScEventLabelGfxDone, a1); break;
-                  case 0x2E: func_80231A24(sUvScEventLabelGfxSched, a1); break;
-                  case 0x32: func_80231A24(sUvScEventLabelKernelWakeup, a1); break;
-                  case 0x29: func_80231A24(sUvScEventLabelAudioStart, a1); break;
-                  case 0x2C: func_80231A24(sUvScEventLabelAudioDone, a1); break;
-                  case 0x2F: func_80231A24(sUvScEventLabelAudioSched, a1); break;
-                  case 0x33: func_80231A24(sUvScEventLabelUser1, a1); break;
-                  case 0x34: func_80231A24(sUvScEventLabelUser2, a1); break;
-                  case 0x35: func_80231A24(sUvScEventLabelUser3, a1); break;
-                  default: func_80231A24(sUvScUnknownTypeFmt, a1); break;
+                  case 0x2A: debugPrintf(sUvScEventLabelGfxStart, a1); break;
+                  case 0x2B: debugPrintf(sUvScEventLabelGfxDone, a1); break;
+                  case 0x2E: debugPrintf(sUvScEventLabelGfxSched, a1); break;
+                  case 0x32: debugPrintf(sUvScEventLabelKernelWakeup, a1); break;
+                  case 0x29: debugPrintf(sUvScEventLabelAudioStart, a1); break;
+                  case 0x2C: debugPrintf(sUvScEventLabelAudioDone, a1); break;
+                  case 0x2F: debugPrintf(sUvScEventLabelAudioSched, a1); break;
+                  case 0x33: debugPrintf(sUvScEventLabelUser1, a1); break;
+                  case 0x34: debugPrintf(sUvScEventLabelUser2, a1); break;
+                  case 0x35: debugPrintf(sUvScEventLabelUser3, a1); break;
+                  default: debugPrintf(sUvScUnknownTypeFmt, a1); break;
                   }
                   i = s1;
                   p = (s32 *)((s8 *)p + 0x10);
                   n = *cnt;
               } while (s1 < n);
           }
-          func_80231A24(sUvScRspEventsHeader);
+          debugPrintf(sUvScRspEventsHeader);
           cnt = (s32 *)((s8 *)gRspLogCountsB + (arg0 * 4));
           n = *cnt;
           if (n > 0) {
@@ -91,20 +91,20 @@ void func_8022D04C(s32 arg0) {
                   if (dp == 0) {
                       do { do { dp = 0x20; } while (0); } while (0);
                   }
-                  do { func_80231A24(sUvScTaskStatusFmt, s1, n, *(f64 *)p - base, sp, dp, w & 0xF); } while (0);
+                  do { debugPrintf(sUvScTaskStatusFmt, s1, n, *(f64 *)p - base, sp, dp, w & 0xF); } while (0);
                   a1 = p[2];
                   switch (a1) {
-                  case 0x2A: func_80231A24(sUvScEventLabelGfxTaskStart, a1); break;
-                  case 0x2B: func_80231A24(sUvScEventLabelGfxRspDone, a1); break;
-                  case 0x2D: func_80231A24(sUvScEventLabelGfxYield, a1); break;
-                  case 0x31: func_80231A24(sUvScEventLabelYieldRequest, a1); break;
-                  case 0x30: func_80231A24(sUvScEventLabelGfxRdpDone, a1); break;
-                  case 0x29: func_80231A24(sUvScEventLabelAudioTaskStart, a1); break;
-                  case 0x2C: func_80231A24(sUvScEventLabelAudioTaskDone, a1); break;
-                  case 0x33: func_80231A24(sUvScRspEventLabelUser1, a1); break;
-                  case 0x34: func_80231A24(sUvScRspEventLabelUser2, a1); break;
-                  case 0x35: func_80231A24(sUvScRspEventLabelUser3, a1); break;
-                  default: func_80231A24(sUvScRspEventUnknownTypeFmt, a1); break;
+                  case 0x2A: debugPrintf(sUvScEventLabelGfxTaskStart, a1); break;
+                  case 0x2B: debugPrintf(sUvScEventLabelGfxRspDone, a1); break;
+                  case 0x2D: debugPrintf(sUvScEventLabelGfxYield, a1); break;
+                  case 0x31: debugPrintf(sUvScEventLabelYieldRequest, a1); break;
+                  case 0x30: debugPrintf(sUvScEventLabelGfxRdpDone, a1); break;
+                  case 0x29: debugPrintf(sUvScEventLabelAudioTaskStart, a1); break;
+                  case 0x2C: debugPrintf(sUvScEventLabelAudioTaskDone, a1); break;
+                  case 0x33: debugPrintf(sUvScRspEventLabelUser1, a1); break;
+                  case 0x34: debugPrintf(sUvScRspEventLabelUser2, a1); break;
+                  case 0x35: debugPrintf(sUvScRspEventLabelUser3, a1); break;
+                  default: debugPrintf(sUvScRspEventUnknownTypeFmt, a1); break;
                   }
                   i = s1;
                   p = (s32 *)((s8 *)p + 0x10);

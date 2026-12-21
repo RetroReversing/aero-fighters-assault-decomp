@@ -1,4 +1,4 @@
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_80320CE0();
 s32 func_802A4CF0();
 extern char D_803249B8[];
@@ -25,7 +25,7 @@ s32 func_802A1B60(s32 *arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4) {
     if (sp36 != 0) {
         sp38 = arg0[sp37];
     } else if ((s32) i >= (s32) arg2) {
-        func_80231A24(D_803249B8, arg4, *arg1 + 1, arg2);
+        debugPrintf(D_803249B8, arg4, *arg1 + 1, arg2);
         *arg3 += 1;
     } else {
         sp2C = (s32 *)((u32)arg0 + (u32)i * 4);
@@ -33,7 +33,7 @@ s32 func_802A1B60(s32 *arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4) {
         v = *sp2C;
         sp38 = v;
         if (v == 0) {
-            func_80231A24(D_803249D8, 4, arg4);
+            debugPrintf(D_803249D8, 4, arg4);
         } else {
             *arg1 += 1;
         }

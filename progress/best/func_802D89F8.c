@@ -4,7 +4,7 @@ s32 func_802BCEA0(void *);
 s32 func_802D7ED0(void *);
 s32 func_802D803C();
 s32 func_802D8194(void *);
-s32 func_802D8474(void *);
+s32 initMenuObjects(void *);
 s32 func_803036F8(s32, s32, s32);
 s32 func_80309964();
 s32 func_80309A98();
@@ -27,7 +27,7 @@ s32 func_802D89F8(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     if (*(u8 *)((s8 *)arg0 + 0x28) == 0) {
         func_802D8194(arg0);
         func_802D7ED0(arg0);
-        func_802D8474(arg0);
+        initMenuObjects(arg0);
         sp44 = D_80327978;
         func_803036F8(*(s32 *)((s8 *)arg0 + 0x14) + 0x6B8, 6, sp44.w[D_80348B9F]);
     } else {

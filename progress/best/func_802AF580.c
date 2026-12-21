@@ -8,7 +8,7 @@ s32 func_803034F8(void *);
 s32 func_80308728(s32);
 void *func_80318350(void *);
 void math_mtx4Identity(void *);
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 s32 func_802AF580(u8 *arg0, void *arg1, f32 arg2, s32 arg3, f32 arg4, s32 arg5, u8 arg6) {
     s32 sp80;
@@ -37,7 +37,7 @@ s32 __repair_phase_temp_v0;
     if (__repair_phase_temp_v0 > 0) {
         var_s1 = func_802A93AC(arg0, __repair_phase_temp_v0, sp8C, arg3, arg4, arg5, (s32) arg6);
     }
-    if ((var_s1 == 0) && (D_8032AA80 == 7)) {
+    if ((var_s1 == 0) && (sGameMode == 7)) {
         var_s1 = func_80213490(sp80, *(s32 *)((u8 *)arg1 + 0x30), *(s32 *)((u8 *)arg1 + 0x34), *(s32 *)((u8 *)arg1 + 0x38), arg2, &sp8C, &sp88, &sp84);
     }
     if ((arg5 == 4) && (var_s1 != 0) && (var_s1 != 1) && (var_s1 != 5)) {

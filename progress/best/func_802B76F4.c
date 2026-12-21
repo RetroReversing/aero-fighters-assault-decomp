@@ -1,13 +1,13 @@
 s32 func_8021E66C();
 s32 update_rgba();
 s32 func_8021E83C();
-s32 func_8021E87C();
+s32 drawTextAt();
 s32 func_8021F6F8();
 s32 func_80221F44();
-s32 func_8022331C();
-s32 func_8022337C(void);
+s32 uvGfxStatePush();
+s32 uvGfxStatePop(void);
 s32 func_802233EC();
-s32 func_8022342C();
+s32 uvGfxStateClearFlags();
 s32 func_80223468();
 s32 copy_matrix();
 s32 func_8023072C();
@@ -15,7 +15,7 @@ s32 func_8023413C();
 s32 func_802344F4();
 f32 func_80234B48();
 extern char D_80326834[];
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f64 D_803416F8;
 extern f32 D_80341700[2];
 void func_802B76F4(void *arg0, f32 arg1)
@@ -90,10 +90,10 @@ void func_802B76F4(void *arg0, f32 arg1)
   if ((*((s32 *) (((char *) arg0) + 0x78))) & 0x80)
   {
     s32 var_v0_3_c;
-    func_8022331C();
+    uvGfxStatePush();
     copy_matrix(&m2c_initial_frame.view_sp7C.value, (*((s32 *) (((char *) arg0) + 0))) + 0x7174);
     arg1 = (f32) (((f64) arg1) * D_803416F8);
-    if (D_8032AA80 == 0xC)
+    if (sGameMode == 0xC)
     {
       var_v0 = 1;
     }
@@ -122,7 +122,7 @@ void func_802B76F4(void *arg0, f32 arg1)
       m2c_initial_frame.view_sp64.value = 164.0f;
       do
       {
-        func_8022342C(0x400000);
+        uvGfxStateClearFlags(0x400000);
       }
       while (0);
     }
@@ -138,7 +138,7 @@ void func_802B76F4(void *arg0, f32 arg1)
       func_8021F6F8((s32) var_fs0, (s32) (var_fs0 + 8.0f), (s32) var_fs1, (s32) m2c_initial_frame.view_sp64.value, 1.0f * 0.125f, ((0, 9.0f)) * 0.125f, temp_ft2 * 0.125f, m2c_initial_frame.view_spC0.value * 0.125f);
     }
     while (0);
-    if (((temp_v0 = D_8032AA80) != 0xC) && ((*((s32 *) (((char *) arg0) + 0x78))) & 0x100))
+    if (((temp_v0 = sGameMode) != 0xC) && ((*((s32 *) (((char *) arg0) + 0x78))) & 0x100))
     {
       func_8023413C(*((s32 *) (((char *) arg0) + 0x10)));
     }
@@ -168,7 +168,7 @@ void func_802B76F4(void *arg0, f32 arg1)
     func_802344F4(*((s32 *) (((char *) arg0) + 0x20)), 2, var_a2, (s32) ((126.0f * var_fs1_2) + m2c_initial_frame.view_spB0.value), 0);
     func_8023413C(*((s32 *) (((char *) arg0) + 0x20)));
     func_802233EC(0x400000);
-    if (D_8032AA80 == 0xC)
+    if (sGameMode == 0xC)
     {
     }
     var_v0_3 = 0;
@@ -176,7 +176,7 @@ void func_802B76F4(void *arg0, f32 arg1)
     {
       var_fs1_2 = D_80341700[0];
     }
-    if (D_8032AA80 == 0xC)
+    if (sGameMode == 0xC)
     {
       var_v0_3_c = 1;
     }
@@ -200,12 +200,12 @@ void func_802B76F4(void *arg0, f32 arg1)
       if ((var_s0 >= m2c_initial_frame.view_sp4C.value) && ((temp_ft3 + 0xE1) >= var_s0))
       {
         func_8023072C(&m2c_initial_frame.view_spCC.value, D_80326834, var_s0);
-        func_8021E87C((s32) ((((f32) (0x43 - ((s32) (((f32) func_8021E83C(&m2c_initial_frame.view_spCC.value)) * (1.0f / var_fs1_2))))) * m2c_initial_frame.view_sp78.value) + m2c_initial_frame.view_spAC.value), (s32) (((119.0f + ((((f32) (var_s0 - temp_ft3)) * 16.0f) * D_80341700[1])) * var_fs1_2) + m2c_initial_frame.view_spB0.value), &m2c_initial_frame.view_spCC.value);
+        drawTextAt((s32) ((((f32) (0x43 - ((s32) (((f32) func_8021E83C(&m2c_initial_frame.view_spCC.value)) * (1.0f / var_fs1_2))))) * m2c_initial_frame.view_sp78.value) + m2c_initial_frame.view_spAC.value), (s32) (((119.0f + ((((f32) (var_s0 - temp_ft3)) * 16.0f) * D_80341700[1])) * var_fs1_2) + m2c_initial_frame.view_spB0.value), &m2c_initial_frame.view_spCC.value);
       }
       var_s0 += 0x64;
     }
     while (var_s0 != 0xBB8);
-    func_8022337C();
+    uvGfxStatePop();
   }
 }
 

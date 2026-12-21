@@ -9,7 +9,7 @@ s32 func_8021B838(s32, s32);
 s32 func_80224CA8(s32);
 s32 func_80233CE8();
 s32 func_802344F4(s32, s32, s32, s32, s32, s32, s32);
-s32 func_802D0154(f32 *, f32, s32);
+s32 mtxRotateAxis(f32 *, f32, s32);
 s32 func_80309B08(s32, s32, s32);
 extern s32 D_80327008;
 extern s32 D_80327050;
@@ -57,7 +57,7 @@ void func_802C9D00(void *arg0) {
     *(f32 *)((s8 *)arg0 + 0x80) = -30.0f;
     math_mtx4Identity(sp38);
     func_8022A0D0(sp38, 0.0f, 400.0f, *(f32 *)((s8 *)arg0 + 0x80));
-    func_802D0154(sp38, *(f32 *)arg0 / (f32) 2.0, 0x7A);
+    mtxRotateAxis(sp38, *(f32 *)arg0 / (f32) 2.0, 0x7A);
     func_8021B4B0(*(s32 *)((s8 *)arg0 + 0x78), 0, sp38);
     D_80348B98 = 0;
     func_80309B08(0, 0, 0);

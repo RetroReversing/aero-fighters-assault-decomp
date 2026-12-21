@@ -4,7 +4,7 @@ void func_80205D70();
 void func_80205E0C();
 void func_80205EBC();
 void func_80224CA8();
-void func_80231A24();
+void debugPrintf();
 void func_803036F8();
 void func_80309B08();
 void func_8030A92C();
@@ -22,7 +22,7 @@ s32 func_80294724(void *arg0, void *arg1, f32 arg2) {
 
     __base_D_80323FB8 = &D_80323FB8;
 
-    func_80231A24(&D_80323FA4);
+    debugPrintf(&D_80323FA4);
     temp_v0 = (*(s32 *)((s8 *)arg0 + 0x70));
     (*(s32 **)((s8 *)arg0 + 0x14)) = arg1;
     (*(f32 *)((s8 *)arg0 + 0x18)) = arg2;

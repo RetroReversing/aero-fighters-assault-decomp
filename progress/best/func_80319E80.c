@@ -31,13 +31,13 @@ s32 func_80319E80(void *arg0) {
     if (*(u8 *)((s8 *)arg0 + 0x19B) != 0) {
         return 0;
     }
-    /*__repair_loop_weight*/do {do {do { var_s5 = 0; } while (0);} while (0);} while (0);
+    var_s5 = 0;
     var_s3 = 0;
     if (*(u8 *)(D_8032B734 + 0x6EFC) > 0) {
         do {
             if ((*(void **)(D_8032B734 + 0x6EEC + var_s3) != NULL) && (func_80317D90(*(void **)(D_8032B734 + 0x6EEC + var_s3)) != 0)
                 && (func_802E4544(*(void **)(D_8032B734 + 0x6EEC + var_s3)) != 0)) {
-                do { var_s1 = 0; } while (0);
+                var_s1 = 0;
                 var_s0 = 0;
                 if (*(u8 *)(D_8032B734 + 0x6FB8) > 0) {
                     do {
@@ -115,7 +115,7 @@ chain_0:
                                 }
                             }
                         }
-                        do { var_s1 += 1; } while (0);
+                        var_s1 += 1;
                         var_s0 += 4;
                     } while (var_s1 < *(u8 *)(D_8032B734 + 0x6FB8));
                 }

@@ -1,4 +1,4 @@
-extern void func_80231A24(void *, u8, f64, f64);
+extern void debugPrintf(void *, u8, f64, f64);
 extern void func_8021B6D4(s32, s32, void *);
 extern void func_8022A210(void *, f32, f32, f32);
 extern void copy_matrix(void *, void *);
@@ -16,7 +16,7 @@ void func_80315224(u8 *arg0) {
     f32 zero;
     void **v;
 
-    func_80231A24(D_8032B640, *(u8 *)(arg0 + 0xDB9), (f64) *(f32 *)(arg0 + 0xDBC), (f64) *(f32 *)(arg0 + 0xDC0));
+    debugPrintf(D_8032B640, *(u8 *)(arg0 + 0xDB9), (f64) *(f32 *)(arg0 + 0xDBC), (f64) *(f32 *)(arg0 + 0xDC0));
     if (*(u8 *)(arg0 + 0xDB9) == 1) {
         if (*(f32 *)(arg0 + 0xDC0) < *(f32 *)(arg0 + 0xDBC)) {
             *(f32 *)(arg0 + 0xDBC) = 0.0f;

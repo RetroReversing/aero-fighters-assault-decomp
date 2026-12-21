@@ -1,10 +1,10 @@
 s32 func_8021F6F8();
 s32 func_80221F44();
-s32 func_8022331C();
-s32 func_8022337C();
+s32 uvGfxStatePush();
+s32 uvGfxStatePop();
 s32 func_802233EC();
 s32 func_80223468();
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7, s32 arg8, s32 arg9, f32 arg10, f32 arg11, s32 arg12, s32 arg13, u8 arg14)
 {
   int sp54;
@@ -28,12 +28,12 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
   temp_fv0 = 1.0f - arg1;
   sp3C = temp_fv0;
   sp34 = temp_fv0;
-  func_8022331C();
+  uvGfxStatePush();
   func_802233EC(0x04C00000);
   func_80223468(0x94);
   if (arg14 == 3)
   {
-    if (D_8032AA80 == 0xC)
+    if (sGameMode == 0xC)
     {
       var_v0 = 1;
     }
@@ -80,7 +80,7 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
     func_8021F6F8(var_a0, sp48[1], sp48[2], sp48[0], 0, 1.0f, 0.0f, 1.0f);
     if ((sp34 + 1) > (0.0f + 1))
     {
-      if (D_8032AA80 == 0xC)
+      if (sGameMode == 0xC)
       {
         var_v0_2 = 1;
       }
@@ -153,6 +153,6 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
       func_8021F6F8(sp48[1], var_a1, arg3, sp34, 0, 1.0f, 0.f, 1.0);
     }
   }
-  func_8022337C();
+  uvGfxStatePop();
 }
 

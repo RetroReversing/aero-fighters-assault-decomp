@@ -1,5 +1,5 @@
 extern s32 D_8032AA74;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 typedef struct {
     u8 pad0[0x48];
     u8 f48;
@@ -32,7 +32,7 @@ s32 func_8029DDD8(u8 *arg0, void *arg1) {
     func_802CFE58(2, 0, 1, 0, 1);
     if (*(u8 *)(arg0 + 0xB4) == 2) {
         *(u8 *)(arg0 + 0xB6) = D_80348B50.f48;
-        if (D_8032AA80 == 1) {
+        if (sGameMode == 1) {
             if (++D_80348B50.f66 >= 4) {
                 D_80348B50.f66--;
             }

@@ -23,6 +23,7 @@ extern CursorRec8 *gDisplayListPtr;
 typedef struct { unsigned char field_0; unsigned char field_1; unsigned char field_2; unsigned char pad_3[61]; int field_40; } __repair_record_temp_s0;
 void func_8021D44C(s32 arg0, s32 arg1) {
     s32 sp34;
+    s32 padLocal[28];
     s32 sp38;
     s32 sp3C;
     s32 var_s7;

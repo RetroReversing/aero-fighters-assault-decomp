@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 f32 func_802E6E74(void *); /* matched callee */
 f32 func_80318340(void *); /* matched callee */
 f32 func_80318348(void *); /* matched callee */
-void func_80318418(void *, s32, s32, s32); /* matched callee */
+void objGetPosition(void *, s32, s32, s32); /* matched callee */
 s32 func_8031877C(void *); /* matched callee */
 s32 func_80318784(void *); /* matched callee */
 u8 func_80319218(void *); /* matched callee */
@@ -44,14 +44,13 @@ s32 func_802BA0B4(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 
     f32 temp;
     f32 sp20;
 
-    { long long phantom_wide = sp34; }
-    func_80318418(arg2, (s32) &sp54, (s32) &sp50, (s32) &sp4C);
+    objGetPosition(arg2, (s32) &sp54, (s32) &sp50, (s32) &sp4C);
     temp = (sp54 * M2C_FIELD(arg1, f32 *, 0xC)) + (sp50 * M2C_FIELD(arg1, f32 *, 0x1C)) + (sp4C * M2C_FIELD(arg1, f32 *, 0x2C)) + M2C_FIELD(arg1, f32 *, 0x3C);
     temp = temp;
     sp34 = (M2C_FIELD(arg1, f32 *, 0x30) + ((sp54 * M2C_FIELD(arg1, f32 *, 0)) + (sp50 * M2C_FIELD(arg1, f32 *, 0x10)) + (sp4C * M2C_FIELD(arg1, f32 *, 0x20)))); temp_fv1 = sp34 / temp;
     temp_fa0 = ((sp54 * M2C_FIELD(arg1, f32 *, 4)) + (sp50 * M2C_FIELD(arg1, f32 *, 0x14)) + (sp4C * M2C_FIELD(arg1, f32 *, 0x24)) + M2C_FIELD(arg1, f32 *, 0x34)) / temp;
     if ((temp_fv1 < -1.0f) || (temp_fv1 > 1.0f) || (temp_fa0 < -1.0f) || (temp_fa0 > 1.0f) || ((((sp54 * M2C_FIELD(arg1, f32 *, 8)) + (sp50 * M2C_FIELD(arg1, f32 *, 0x18)) + (sp4C * M2C_FIELD(arg1, f32 *, 0x28)) + M2C_FIELD(arg1, f32 *, 0x38)) / temp) > 1.0f)) {
-        return var_a2;
+        return 0;
     }
     *arg3 = (s32) ((temp_fv1 * 144.0f) + 160.0f);
     *arg4 = (s32) ((temp_fa0 * 104.0f) + 120.0f); sp34 = func_8031877C(arg2); sp30 = func_80318784(arg2); temp_fa0 = D_80341764;

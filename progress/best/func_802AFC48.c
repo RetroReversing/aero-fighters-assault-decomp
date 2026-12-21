@@ -1,5 +1,5 @@
 f64 func_80207130(s32);
-s32 func_80231A24(f32, f32, s32 *, s32, s32);
+s32 debugPrintf(f32, f32, s32 *, s32, s32);
 extern s32 D_803265FC;
 extern s32 D_80326600;
 extern s32 D_80326604;
@@ -21,7 +21,7 @@ void func_802AFC48(s32 arg0)
   {
     temp_a1 = D_80326600 = D_80326600 + 1;
     D_803481CC = D_803481CC - 60.0f;
-    func_80231A24(D_803481CC, temp_fa1, &D_80326604, temp_a1, D_803265FC);
+    debugPrintf(D_803481CC, temp_fa1, &D_80326604, temp_a1, D_803265FC);
     D_803481C8 = temp_fa1;
   }
   { s32 old, add, sum; old = D_803265FC;add = 1;sum = old + add;do { D_803265FC = sum; } while (0); }

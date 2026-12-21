@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 f32 func_802D2554(void *); /* matched callee */
-f32 func_80234AF0();                                /* extern */
-s32 func_802C53E8(void *, f32, s32);                /* extern */
+f32 randomFloat();                                /* extern */
+s32 actorDispatchMode(void *, f32, s32);                /* extern */
 f32 func_802CF450(f32, f32);                        /* extern */
 M2C_UNK func_802E83B4(void *);                      /* extern */
 f32 func_80317E40(void *, s32);                     /* extern */
@@ -101,7 +101,7 @@ s32 __repair_phase_temp_v0;
     (((Rec_func_802E1D30_arg0 *) arg0)->m118) = sp74;
     if (((((Rec_func_802E1D30_arg0 *) arg0)->m68) + (1.0f + (2.0f * (1.0f - (((Rec_func_802E1D30_arg0 *) arg0)->m38))))) < arg1)
     {
-      (((Rec_func_802E1D30_arg0 *) arg0)->m5CC) = (f32) (((func_80234AF0() - 0.5f) * 800.0f) + 1200.0f);
+      (((Rec_func_802E1D30_arg0 *) arg0)->m5CC) = (f32) (((randomFloat() - 0.5f) * 800.0f) + 1200.0f);
       temp_fv0_2 = func_802CF450((((Rec_func_802E1D30_arg0 *) arg0)->mB0), temp_fv0);
       (((Rec_func_802E1D30_arg0 *) arg0)->m10C) = temp_fv0_2;
       if (temp_fv0_2 >= 0.0f)
@@ -112,12 +112,12 @@ s32 __repair_phase_temp_v0;
       {
         (((Rec_func_802E1D30_arg0 *) arg0)->m9C) = 1.0f;
       }
-      if (((((Rec_func_802E1D30_arg0 *) arg0)->m38) < func_80234AF0()) && (func_80234AF0() > 0.5f))
+      if (((((Rec_func_802E1D30_arg0 *) arg0)->m38) < randomFloat()) && (randomFloat() > 0.5f))
       {
         (((Rec_func_802E1D30_arg0 *) arg0)->m9C) = (f32) ((((Rec_func_802E1D30_arg0 *) arg0)->m9C) * -1.0f);
       }
       (((Rec_func_802E1D30_arg0 *) arg0)->mA4) = (f32) (((Rec_func_802E1D30_arg0 *) arg0)->m9C);
-      (((Rec_func_802E1D30_arg0 *) arg0)->m68) = (f32) (func_80234AF0() + arg1);
+      (((Rec_func_802E1D30_arg0 *) arg0)->m68) = (f32) (randomFloat() + arg1);
     }
     (((Rec_func_802E1D30_arg0 *) arg0)->m9C) = (f32) (((Rec_func_802E1D30_arg0 *) arg0)->mA4);
     if (sp74 < 200.0f)
@@ -136,7 +136,7 @@ s32 __repair_phase_temp_v0;
   if (((((Rec_func_802E1D30_arg0 *) arg0)->mF4) != 0) && (((((Rec_func_802E1D30_arg0 *) arg0)->m768) + 1.0f) < arg1))
   {
     (((Rec_func_802E1D30_arg0 *) arg0)->m768) = arg1;
-    if (func_80234AF0() < (((Rec_func_802E1D30_arg0 *) arg0)->m38))
+    if (randomFloat() < (((Rec_func_802E1D30_arg0 *) arg0)->m38))
     {
       temp_v0_2 = (((Rec_func_802E1D30_arg0 *) arg0)->m1A0);
       do
@@ -145,7 +145,7 @@ s32 __repair_phase_temp_v0;
       }
       while (0);
       __repair_phase_temp_v0 = (((Rec_func_802E1D30_arg0 *) arg0)->m18);
-      if ((__repair_phase_temp_v0 != 0x11) && (__repair_phase_temp_v0 != 0xE) && (__repair_phase_temp_v0 != 0xF) && (__repair_phase_temp_v0 != 0x10) && (func_802C53E8(arg0 + 0xEDC, arg1, arg2) != 0))
+      if ((__repair_phase_temp_v0 != 0x11) && (__repair_phase_temp_v0 != 0xE) && (__repair_phase_temp_v0 != 0xF) && (__repair_phase_temp_v0 != 0x10) && (actorDispatchMode(arg0 + 0xEDC, arg1, arg2) != 0))
       {
         (((Rec_func_802E1D30_arg0 *) arg0)->mF9) = 1;
         if ((((Rec_func_802E1D30_arg0 *) arg0)->m8) != 0)

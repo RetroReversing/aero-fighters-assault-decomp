@@ -156,4 +156,3 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
   }
   return -1;
 }
-

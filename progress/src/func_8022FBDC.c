@@ -9,7 +9,7 @@ typedef struct {
 } Sobj;
 
 Sobj *func_8022FB4C(s32);
-void func_80231A24(char *, ...);
+void debugPrintf(char *, ...);
 extern char sUvSobjPropsInvalidIdFmt[];
 extern char sUvSobjPropsUnknownPropFmt[];
 
@@ -20,7 +20,7 @@ void func_8022FBDC(s32 arg0, ...) {
 
     sobj = func_8022FB4C(arg0);
     if (sobj == NULL) {
-        func_80231A24(sUvSobjPropsInvalidIdFmt, arg0);
+        debugPrintf(sUvSobjPropsInvalidIdFmt, arg0);
         return;
     }
 
@@ -49,7 +49,7 @@ void func_8022FBDC(s32 arg0, ...) {
             ap += 4;
             break;
         default:
-            func_80231A24(sUvSobjPropsUnknownPropFmt, prop);
+            debugPrintf(sUvSobjPropsUnknownPropFmt, prop);
             va_end(ap);
             return;
         }

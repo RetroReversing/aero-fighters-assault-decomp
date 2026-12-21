@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80222E98(f32 *, M2C_UNK);              /* extern */
 M2C_UNK func_802230E4();                            /* extern */
-M2C_UNK func_8022331C();                            /* extern */
-M2C_UNK func_8022337C();                            /* extern */
+M2C_UNK uvGfxStatePush();                            /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
-M2C_UNK func_8022342C(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 M2C_UNK copy_matrix(f32 *, s32);                  /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
 M2C_UNK func_802344F4(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
@@ -34,7 +34,7 @@ f32 func_8031823C(void *);                          /* extern */
 f32 func_80318340(void *);                          /* extern */
 f32 func_80318490(void *, void *);                  /* extern */
 M2C_UNK math_mtx4Identity(f32 *);                   /* extern */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f32 D_803416C4;
 extern f32 D_803416C8;
 extern f32 D_803416CC;
@@ -111,15 +111,15 @@ void func_802B6664(void *arg0_in, s32 arg1) {
     temp = M2C_FIELD(arg0, s32 *, 0x78) & 0x200;
     if (temp)
     {
-        func_8022331C();
+        uvGfxStatePush();
         func_802233EC(0x800000);
-        func_8022342C(0x400000);
+        uvGfxStateClearFlags(0x400000);
         copy_matrix(&sp90, M2C_FIELD(arg0, s8 **, 0) + 0x7174);
         math_mtx4Identity(&spD0);
         spD0 = sp90;
         func_802233EC(0xFFF);
         func_80222E98(&spD0, 1);
-        temp_v1 = D_8032AA80;
+        temp_v1 = sGameMode;
         sp114 = func_80317D28(M2C_FIELD(arg0, M2C_UNK **, 4));
         if (temp_v1 == 0xC)
         {
@@ -291,13 +291,13 @@ void func_802B6664(void *arg0_in, s32 arg1) {
             var_s0_3 += 4;
         } while (var_s0_3 != 0xA0);
         
-        if (D_8032AA80 == 0xC)
+        if (sGameMode == 0xC)
         {
             var_v0_4 = 1;
         } else { var_v0_4=0; }
         if (var_v0_4 != 0)
         {
-            if (func_80317D90(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C) != 0)
+            if (func_80317D90(M2C_FIELD(arg0, s8 **, 0) + 0x365C) != 0)
             {
                 temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C;
                 if ((temp_a0 != M2C_FIELD(arg0, M2C_UNK **, 4)) && (D_803416D0 < func_80318340(temp_a0)))
@@ -350,6 +350,6 @@ void func_802B6664(void *arg0_in, s32 arg1) {
             }
         }
         func_802230E4();
-        func_8022337C();
+        uvGfxStatePop();
     }
 }

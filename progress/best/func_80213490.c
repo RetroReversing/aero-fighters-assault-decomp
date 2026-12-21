@@ -2,7 +2,7 @@ s32 func_80213020(f32, f32, void *, void *, f32, f32, f32, f32, f32, f32, f32, f
 s32 func_802164C8(f32, f32, f32, f32, s32, s32, s32, s32);
 s32 func_80218C74();
 s32 func_80218D34(f32, f32, f32, s32, s32, s32, s32);
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_80231C58();
 extern void *gChanState;
 extern char sUvTerraGetSphNotDefinedMsg[];
@@ -72,7 +72,7 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
   spE8 = temp_t1;
   if (temp_t1 == NULL)
   {
-    func_80231A24(sUvTerraGetSphNotDefinedMsg, arg0);
+    debugPrintf(sUvTerraGetSphNotDefinedMsg, arg0);
     return 0;
   }
   temp_fs0 = arg1 + arg4;

@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021F35C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8021F4E4();                            /* extern */
-M2C_UNK func_8021FCD0();                            /* extern */
+M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK uvVtxSavePos();                            /* extern */
+M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_802230E4();                            /* extern */
 M2C_UNK func_80223108(M2C_UNK *);                   /* extern */
-M2C_UNK func_8022331C(void);                /* extern */
-M2C_UNK func_8022337C();                            /* extern */
+M2C_UNK uvGfxStatePush(void);                /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
 M2C_UNK copy_matrix(M2C_UNK *, void *);           /* extern */
 M2C_UNK func_8022A210(M2C_UNK *, f32, f32, M2C_UNK); /* extern */
@@ -102,7 +102,7 @@ void func_802FCA30(u8 *arg0_in) {
         sp58 = (1.0f - var_fv1);
         sp58 *= (((__repair_record_arg0*)arg0)->field_94);
         sp54 = ((__repair_record_arg0*)arg0)->field_A4 * D_8034491C * 5.0f;
-        do { func_8022331C();            dead_count_0++;
+        do { uvGfxStatePush();            dead_count_0++;
             dead_count_1++;
             dead_count_2++;
             dead_count_3++;
@@ -128,15 +128,15 @@ block_20:
             temp_fv0 = var_fv1;
         }
         sp50 = temp_fv0;
-        func_8021F4E4();
+        uvVtxSavePos();
         temp_t7 = (s32) temp_fv0;
         sp38 = temp_t7;
-        func_8021F35C(-1, -1, 0, -0x100, 0, 0, 0, 0, temp_t7);
-        func_8021F35C(1, -1, 0, 0x100, 0, 0, 0, 0, sp38);
-        func_8021F35C(1, 1, 0, 0x100, 0x3E0, 0, 0, 0, sp38);
-        func_8021F35C(-1, 1, 0, -0x100, 0x3E0, 0, 0, 0, sp38);
-        func_8021FCD0();
+        geomVtxRecAppend(-1, -1, 0, -0x100, 0, 0, 0, 0, temp_t7);
+        geomVtxRecAppend(1, -1, 0, 0x100, 0, 0, 0, 0, sp38);
+        geomVtxRecAppend(1, 1, 0, 0x100, 0x3E0, 0, 0, 0, sp38);
+        geomVtxRecAppend(-1, 1, 0, -0x100, 0x3E0, 0, 0, 0, sp38);
+        uvVtxEndPoly();
         func_802230E4();
-        func_8022337C();
+        uvGfxStatePop();
     }
 }

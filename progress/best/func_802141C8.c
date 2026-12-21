@@ -21,7 +21,7 @@ M2C_UNK func_80218884(f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f
 u16 func_80218EAC(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
 s32 func_80219210(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *); /* extern */
 M2C_UNK func_8021A370(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
-M2C_UNK func_80231A24(M2C_UNK *, s32);              /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_80231C58(s32, M2C_UNK *, M2C_UNK *);   /* extern */
 extern void *gChanState;
 extern M2C_UNK sUvSobjGetSegErrFmt;
@@ -165,7 +165,7 @@ s32 func_802141C8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     gHitCount = 0;
     temp_v0 = *(s32 *)((((Rec_func_802141C8_D_8024E710 *) gChanState)->m4) + (arg0 * 4));
     if (temp_v0 == NULL) {
-        do { do { func_80231A24(&sUvSobjGetSegErrFmt, arg0); } while (0); } while (0);
+        do { do { debugPrintf(&sUvSobjGetSegErrFmt, arg0); } while (0); } while (0);
         return 0;
     }
     if ((arg1 == arg4) && (arg2 == arg5) && (arg3 == arg6)) {

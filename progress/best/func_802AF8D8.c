@@ -27,7 +27,7 @@ M2C_UNK func_80220340();                            /* extern */
 M2C_UNK func_80221BC4();                            /* extern */
 s32 func_80223E48();                                /* extern */
 M2C_UNK func_802A5EC8(u8 *);                        /* extern */
-M2C_UNK func_802A60DC(u8 *);                        /* extern */
+M2C_UNK updateBriefingPhase(u8 *);                        /* extern */
 M2C_UNK func_802A65B4(u8 *);                        /* extern */
 M2C_UNK func_802A6700(u8 *);                        /* extern */
 M2C_UNK func_802A6B2C(u8 *);                        /* extern */
@@ -40,7 +40,7 @@ M2C_UNK func_802A7C08(u8 *);                        /* extern */
 M2C_UNK func_802A8148(u8 *);                        /* extern */
 M2C_UNK func_802A8390(u8 *);                        /* extern */
 M2C_UNK func_802A89E0(u8 *);                        /* extern */
-M2C_UNK func_802AC678(u8 *, M2C_UNK);               /* extern */
+M2C_UNK drawScreenFrame(u8 *, M2C_UNK);               /* extern */
 M2C_UNK func_802AFC48(u8 *);                        /* extern */
 s32 func_802AFD20(u8 *);                            /* extern */
 s32 func_802AFD50(u8 *);                            /* extern */
@@ -54,9 +54,10 @@ M2C_UNK func_8031762C(u8 *, u8 *, u8 *);            /* extern */
 s32 func_80317D90(u8 *);                            /* extern */
 f32 func_80318340(u8 *);                            /* extern */
 M2C_UNK func_8031A6A4();                            /* extern */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 void func_802AF8D8(u8 *arg0_in) {
+    u8 *arg0_in_2 = arg0_in;
     s32 once_0;
   u8 * arg0;
     u8 *sp2C;
@@ -79,14 +80,14 @@ void func_802AF8D8(u8 *arg0_in) {
         do {
             func_802E9B5C((arg0_in + 0x362C));
             func_802AFC48(arg0);
-            temp_s3 = D_8032AA80;
+            temp_s3 = sGameMode;
             if (M2C_FIELD(arg0, u8 *, 0x4E38) == 0) {
                 temp_fv0 = func_80222E50();
                 M2C_FIELD(arg0, f32 *, 0x32B0) = temp_fv0;
                 M2C_FIELD(arg0, f32 *, 0x32A8) = (f32) (M2C_FIELD(arg0, f32 *, 0x32A8) + temp_fv0);
             }
             func_80302460((arg0_in + 0x8F4));
-            func_80302E54((arg0_in + 0x3228), (f32) func_80207130(0));
+            func_80302E54((arg0_in_2 + 0x3228), (f32) func_80207130(0));
             if (func_802AFD50(arg0) != 0) {
                 func_802A89E0(arg0);
                 if (func_80318340(arg0 + 0x365C) > 0.0f) {
@@ -102,7 +103,7 @@ void func_802AF8D8(u8 *arg0_in) {
             func_802A8148(arg0);
             if (M2C_FIELD(arg0, M2C_UNK **, 0x65FC) != NULL) {
                 if (func_802AFD20(arg0) == 0) {
-                    func_802A60DC(arg0);
+                    updateBriefingPhase(arg0);
                     func_802A6B2C(arg0);
                     func_802A5EC8(arg0);
                     func_802A79A0(arg0);
@@ -167,7 +168,7 @@ join_0:
                                     }
                                 }
                             }
-                            func_802AC678(arg0, 0);
+                            drawScreenFrame(arg0, 0);
                             func_80221BC4();
                         }
                     }

@@ -4,7 +4,7 @@ s32 func_802B1F64(u8 *, void *, void *);
 s32 func_802F6BA4(void *, s32);
 s32 func_802F71A0(void *, s32);
 s32 func_8030CAA4(s32);
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 void func_802B26B0(u8 *arg0_in, f32 arg1) {
   u8 * arg0;
@@ -28,7 +28,7 @@ void func_802B26B0(u8 *arg0_in, f32 arg1) {
             func_802F71A0(s + 0x6D0, 1);
             s = *(u8 **)(arg0 + 0x14);
             func_802F6BA4(s + 0x6D0, *(s32 *)(s + 0x89C) + (*(s32 *)(s + 0x8A0) + *(s32 *)(s + 0x8A4)));
-            D_8032AA80_stage = D_8032AA80;
+            D_8032AA80_stage = sGameMode;
             func_8030CAA4(D_8032AA80_stage);
             func_802AFF60(*(u8 **)(arg0 + 0x14), 1);
         }

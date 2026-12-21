@@ -1,4 +1,4 @@
-s32 func_80231A24(s32 *, u32);
+s32 debugPrintf(s32 *, u32);
 extern s32 sSeqPropsInvalidObjMsg;
 extern s32 sSeqPropsCurFrmOutOfBoundsMsg;
 extern s32 sSeqPropsUnknownTypeMsg;
@@ -16,7 +16,7 @@ void func_8021DF38(u32 arg0, ...) {
     s3 = (u8 *)(arg0 * 24 + gRecordPool24);
     s1 = s3 + 8;
     if (s3 == NULL || s1 == NULL) {
-        func_80231A24(&sSeqPropsInvalidObjMsg, arg0);
+        debugPrintf(&sSeqPropsInvalidObjMsg, arg0);
         return;
     }
     s0 = (u32)((u32 *)&arg0 + 1);
@@ -37,7 +37,7 @@ void func_8021DF38(u32 arg0, ...) {
             a2v = *(s32 *)s0;
             s0 += 4;
             if (a2v >= *s1) {
-                func_80231A24(&sSeqPropsCurFrmOutOfBoundsMsg, a1v);
+                debugPrintf(&sSeqPropsCurFrmOutOfBoundsMsg, a1v);
             } else {
                 s3[2] = a2v;
             }
@@ -70,7 +70,7 @@ void func_8021DF38(u32 arg0, ...) {
             *(f32 *)(s1 + 0xC) = *(f64 *)(p - 8);
             break;
         default:
-            func_80231A24(&sSeqPropsUnknownTypeMsg, a1v);
+            debugPrintf(&sSeqPropsUnknownTypeMsg, a1v);
             break;
         }
     }

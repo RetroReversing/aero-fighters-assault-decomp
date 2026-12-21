@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 s32 func_80231C58(s32, M2C_UNK *, u16 *, s32);      /* extern */
 extern void *gChanState;
 extern M2C_UNK sStrSortAddBadChannelId;
@@ -54,7 +54,7 @@ typedef struct {
     s32 m4;
 } Rec_func_8020672C_D_8024E710;
 
-s32 func_8020672C(s32 arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, s8 arg6, s8 arg7, s16 arg8) {
+s32 func_8020672C(s32 arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, s8 arg6, s8 arg7, ...) {
 int *__repair_home2 = &arg2;
 
     f32 temp_fv0;
@@ -86,7 +86,7 @@ int *__repair_home2 = &arg2;
     s32 upd1;
 
     if ((arg3 < 0) || ((s32) gChanCount < arg3)) {
-        func_80231A24(&sStrSortAddBadChannelId);
+        debugPrintf(&sStrSortAddBadChannelId);
     }
     temp_v1 = (arg3 * 0x2D8) + gChanRecords;
     if (arg0 > 0) {
@@ -172,7 +172,7 @@ block_10:
             var_v1_3 = var_a0_4 - 0x16;
         } else {
             if ((s32) &arg6 & 2) {
-                var_a0_4 = (s8 *) &arg8;
+                var_a0_4 = (s8 *) (&arg7 + 1);
                 var_a0_3 = var_a0_4 - 0x28;
             } else {
                 var_a0_4 = ((s32) &arg7 & ~7) + 8;

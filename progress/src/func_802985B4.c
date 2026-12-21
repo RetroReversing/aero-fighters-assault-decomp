@@ -23,7 +23,7 @@ s32 func_8021B838(s32, s32);                /* extern */
 s32 func_8021BA90();                                /* extern */
 s32 func_80224CA8(s32);                     /* extern */
 s16 func_802AED98(void *);                          /* extern */
-s32 func_802D0154(void *, s32, s32);    /* extern */
+s32 mtxRotateAxis(void *, s32, s32);    /* extern */
 s32 math_mtx4Identity(void *);                  /* extern */
 extern void *D_8032AA74;
 extern f32 D_8033FEB8;
@@ -53,8 +53,8 @@ void func_802985B4(u8 *arg0) {
     func_8021ACB0((*(s32 *)((s8 *)arg0 + 0xB88)), (*(s16 *)((s8 *)arg0 + 0xC14)));
     func_8021B838((*(s32 *)((s8 *)arg0 + 0xB88)), 2);
     math_mtx4Identity((arg0 + 0xB8C));
-    func_802D0154((arg0 + 0xB8C), 0x40490FE0, 0x7A);
-    func_802D0154((arg0 + 0xB8C), 0x3EB2B8C7, 0x78);
+    mtxRotateAxis((arg0 + 0xB8C), 0x40490FE0, 0x7A);
+    mtxRotateAxis((arg0 + 0xB8C), 0x3EB2B8C7, 0x78);
     (*(f32 *)((s8 *)arg0 + 0xBBC)) = (f32) D_8033FEB8;
     (*(f32 *)((s8 *)arg0 + 0xBC0)) = 260.0f;
     (*(f32 *)((s8 *)arg0 + 0xBC4)) = 3.0f;

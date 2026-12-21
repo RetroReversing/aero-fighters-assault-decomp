@@ -1,3 +1,4 @@
+/* Partial candidate from function #244813136673 in project #57; rechecked locally. */
 typedef struct {
     unsigned char b[8];
 } Buf8;
@@ -21,9 +22,7 @@ void __osPackReadData(void)
         i = temp;
     } while (temp < 16);
     pattern.b[0] = 0xFF; pattern.b[1] = 1; __osContRequestFlag = 1; pattern.b[2] = 4;
-    pattern.b[3] = 1;
-    *(u16 *)&pattern.b[4] = 0xFFFF;
-    pattern.b[6] = 0xFF;
+    pattern.b[3] = 1; *(u16 *)&pattern.b[4] = 0xFFFF; pattern.b[6] = 0xFF;
     pattern.b[7] = 0xFF;
 
     slot = (unsigned char *)__osContPifRam;
@@ -31,9 +30,9 @@ void __osPackReadData(void)
         i = 0;
         do {
             *(Buf8 *)slot = pattern;
-            slot += 8;
             temp_c = i + 1;
             i = temp_c;
+            slot += 8;
         } while (temp_c < (s32)__osMaxControllers);
     }
     *slot = 0xFE;

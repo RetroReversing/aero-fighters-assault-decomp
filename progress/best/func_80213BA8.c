@@ -3,7 +3,7 @@ s32 func_802168C4(f32, f32, f32, f32, void *, f32);
 s32 func_80218C74();
 s32 func_80218D34(f32, f32, f32, f32, f32, f32, f32);
 f32 func_8022AA40(void);
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_80231C58();
 s32 func_80234D30();
 extern void *gChanState;
@@ -64,7 +64,7 @@ s32 func_80213BA8(s32 arg0, f32 arg1_in, f32 arg2, f32 arg3, f32 arg4, s32 *arg5
   spB4 = *((s32 *) ((*((s32 *) (((char *) gChanState) + 4))) + (arg0 * 4)));
   if (spB4 == ((s32) NULL))
   {
-    func_80231A24(sUvSobjGetSphNotDefinedMsg);
+    debugPrintf(sUvSobjGetSphNotDefinedMsg);
     return 0;
   }
   temp_ft4 = arg1 + arg4;

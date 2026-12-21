@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021F35C(); /* extern */
-M2C_UNK func_8021F4E4();                            /* extern */
-M2C_UNK func_8021FCD0();                            /* extern */
-M2C_UNK func_8022331C();                            /* extern */
-M2C_UNK func_8022337C();                            /* extern */
+M2C_UNK geomVtxRecAppend(); /* extern */
+M2C_UNK uvVtxSavePos();                            /* extern */
+M2C_UNK uvVtxEndPoly();                            /* extern */
+M2C_UNK uvGfxStatePush();                            /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK func_80223468(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK copy_matrix(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
@@ -24,7 +24,7 @@ M2C_UNK func_802344F4(f32, f32, s32, M2C_UNK, s32, M2C_UNK, s32); /* extern */
 s32 func_802AEDD4();         /* extern */
 s32 func_80317D90(s32);                             /* extern */
 f32 func_80319220(s32, s32);                        /* extern */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f32 D_8034168C;
 extern f32 D_80341690;
 extern f32 D_80341694;
@@ -85,7 +85,7 @@ s32 __repair_phase_temp_v0;
     void *var_a0;
 
     if (((__repair_field_78 *)arg0)->value & 0x400) {
-        func_8022331C();
+        uvGfxStatePush();
         copy_matrix(&sp64, (u8 *)M2C_FIELD(arg0, M2C_UNK **, 0) + 0x7174);
         var_fv1 = D_8034168C * -arg1;
         if (var_fv1 > 360.0f) {
@@ -99,29 +99,29 @@ s32 __repair_phase_temp_v0;
             } while (var_fv1 < 0.0f);
         }
         
-        if (D_8032AA80 == 0xC) {
+        if (sGameMode == 0xC) {
             var_v1 = 1;
         } else { var_v1=0; }
         if (var_v1 == 0) {
             s32 temp_v0;
             spD4 = var_fv1;
             func_80223468(0x43B40000, 0x6D);
-            func_8021F4E4();
+            uvVtxSavePos();
             temp_ft1 = (s32) 120.0f;
             sp44 = temp_ft1;
             __repair_phase_temp_v0 = (s32) ((var_fv1 * 32.0f * 256.0f) / 360.0f) + 0x10;
             temp_a3 = __repair_phase_temp_v0 + 0x1D00;
             sp3C = (s32) temp_a3;
             sp40 = __repair_phase_temp_v0;temp_v0=0;
-            func_8021F35C(0x43B40000, temp_ft1, 0xC3, 0, temp_a3, 0, 0, 0xFF, 0, 0xE1);
+            geomVtxRecAppend(0x43B40000, temp_ft1, 0xC3, 0, temp_a3, 0, 0, 0xFF, 0, 0xE1);
             temp_a3_2 = sp40 + 0x2700;
             temp_ft2 = (s32) (120.0f + 80.0f);
             sp34 = (s32) temp_a3_2;
             sp38 = temp_ft2;
-            func_8021F35C(temp_ft2, 0xC3, 0, temp_a3_2, 0, 0, 0xFF, 0, 0xE1);
-            func_8021F35C(temp_ft2, 0xC9, 0, temp_a3_2, 0x100, 0, 0xFF, 0, 0xE1);
-            func_8021F35C(temp_ft1, 0xC9, 0, temp_a3, 0x100, 0, 0xFF, 0, 0xE1);
-            func_8021FCD0();
+            geomVtxRecAppend(temp_ft2, 0xC3, 0, temp_a3_2, 0, 0, 0xFF, 0, 0xE1);
+            geomVtxRecAppend(temp_ft2, 0xC9, 0, temp_a3_2, 0x100, 0, 0xFF, 0, 0xE1);
+            geomVtxRecAppend(temp_ft1, 0xC9, 0, temp_a3, 0x100, 0, 0xFF, 0, 0xE1);
+            uvVtxEndPoly();
             func_8023413C(M2C_FIELD(arg0, s32 *, 0x28));
             var_a0 = M2C_FIELD(arg0, M2C_UNK **, 0);
             if (M2C_FIELD(var_a0, s32 *, 0x6FBC) != 0) {
@@ -182,7 +182,7 @@ s32 __repair_phase_temp_v0;
                 var_fv0 += 360.0f;
             } while (var_fv0 < 0.0f);
         }
-        if (D_8032AA80 == 0xC) {
+        if (sGameMode == 0xC) {
             sp40 = 1;
         }
         if (sp40 == 0) {
@@ -292,7 +292,7 @@ s32 __repair_phase_temp_v0;
                 } else {
                     var_a0_2 = M2C_FIELD(arg0, s32 *, 0x2C);
                 }
-                if (D_8032AA80 == 0xC) {
+                if (sGameMode == 0xC) {
                     var_v1_3 = 1;
                 }
                 if (var_v1_3 != 0) {
@@ -324,7 +324,7 @@ s32 __repair_phase_temp_v0;
                 } else {
                     var_a0_3 = M2C_FIELD(arg0, s32 *, 0x3C);
                 }
-                if (D_8032AA80 == 0xC) {
+                if (sGameMode == 0xC) {
                     var_v1_4 = 1;
                 }
                 if (var_v1_4 != 0) {
@@ -337,6 +337,6 @@ s32 __repair_phase_temp_v0;
                 func_8023413C(spBC);
             }
         }
-        func_8022337C();
+        uvGfxStatePop();
     }
 }

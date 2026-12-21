@@ -4,7 +4,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-s32 func_80231A24();
+s32 debugPrintf();
 extern char sStrRemovingUnknownEventCallback[];
 extern char gAudioEventCallbackTable[];
 extern char gAudioEventCallbackLists[];
@@ -27,7 +27,7 @@ void func_80203DA0(s32 arg0, s32 arg1, ...) {
             return;
         }
         if (type >= 0x24) {
-            func_80231A24(sStrRemovingUnknownEventCallback);
+            debugPrintf(sStrRemovingUnknownEventCallback);
             return;
         }
         i = 0;

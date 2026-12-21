@@ -21,13 +21,13 @@ M2C_UNK func_8022A0D0(s32, s32, s32, s32);          /* extern */
 s32 func_802AECD8(s32);                             /* extern */
 void *func_802AED18(s32);                           /* extern */
 s32 func_802AEE00(s32);                             /* extern */
-M2C_UNK func_802CF148(s32, s32 *, s32 *, s32 *, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_802D0154(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK mtxGetPosAndAngles(s32, s32 *, s32 *, s32 *, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK mtxRotateAxis(s32, s32, M2C_UNK);           /* extern */
 s32 func_80319298(void);            /* extern */
 s32 func_803195E0(void *);                          /* extern */
 s32 func_803198D0(void *);                          /* extern */
 M2C_UNK math_mtx4Identity(s32);                     /* extern */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern M2C_UNK D_8032AA94;
 extern s32 D_8032AAE8;
 extern s32 D_8032AAEC;
@@ -203,7 +203,7 @@ block_65:
                 }
             }
         }
-        if (D_8032AA80 == 7) {
+        if (sGameMode == 7) {
             temp_v0_6 = func_802AED18(D_8032B734);
             temp_v1 = M2C_FIELD(temp_v0_6, M2C_UNK **, 0x6C);
             if (M2C_FIELD(temp_v1, s32 (**)(void *), 0xAC)(M2C_FIELD(temp_v1, s16 *, 0xA8) + temp_v0_6) != 6) {
@@ -231,10 +231,10 @@ block_65:
     M2C_FIELD(temp_a3, M2C_UNK (**)(void *, s32), 0x64)(M2C_FIELD(temp_a3, s16 *, 0x60) + arg0, arg1);
     var_a1 = *arg2;
     if ((var_a1 != 5) && (var_a1 != 1)) {
-        func_802CF148(arg1, &sp48, &sp44, &sp40, &sp3C, &sp38, &sp34);
+        mtxGetPosAndAngles(arg1, &sp48, &sp44, &sp40, &sp3C, &sp38, &sp34);
         math_mtx4Identity(arg1);
         func_8022A0D0(arg1, sp48, sp44, sp40);
-        func_802D0154(arg1, sp3C, 0x7A);
+        mtxRotateAxis(arg1, sp3C, 0x7A);
         var_a1 = *arg2;
     }
     temp_a3 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);

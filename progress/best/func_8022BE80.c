@@ -1,4 +1,4 @@
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_80238B90();
 u32 func_80238F10();
 u32 osPfsIsPlug();
@@ -33,7 +33,7 @@ void func_8022BE80(void)
   *((s8 *) var_s3) = var_s4 * 0;
   if (var_s4 == 8)
   {
-    func_80231A24(sRpackContStartQueryFailMsg);
+    debugPrintf(sRpackContStartQueryFailMsg);
     return;
   }
   temp_s0 = (__repair_phase_temp_v0 * 4) + gContStatus;
@@ -53,7 +53,7 @@ void func_8022BE80(void)
         return;
 
       case 11:
-        func_80231A24(sRpackRepairIdDebugMsg, __repair_phase_temp_v0, func_80238B90(temp_s0_2));
+        debugPrintf(sRpackRepairIdDebugMsg, __repair_phase_temp_v0, func_80238B90(temp_s0_2));
         if (func_80238B90(temp_s0_2) != 0xA)
       {
         *((s16 *) var_s2) = 1;
@@ -82,7 +82,7 @@ void func_8022BE80(void)
         break;
 
       default:
-        func_80231A24(sRpackPfsInitPakMsg, var_s4);
+        debugPrintf(sRpackPfsInitPakMsg, var_s4);
         break;
 
     }
@@ -97,7 +97,7 @@ void func_8022BE80(void)
       {
         if (__repair_phase_temp_v0 != 0)
         {
-          func_80231A24(sRpackPfsIsPlugMsg, __repair_phase_temp_v0);
+          debugPrintf(sRpackPfsIsPlugMsg, __repair_phase_temp_v0);
         }
         *((u8 *) (&gControllerPakScanStatus)) = 0xFF;
       }

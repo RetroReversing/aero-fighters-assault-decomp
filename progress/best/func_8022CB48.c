@@ -1,5 +1,3 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-
 s32 func_802070D4();
 s32 func_8022C620();
 s32 func_8022C6A4();
@@ -7,7 +5,7 @@ s32 func_8022C7C8();
 s32 func_8022D3F0();
 s32 func_8022D4EC();
 s32 func_8022D560();
-s32 func_80231A24();
+s32 debugPrintf();
 s32 osRecvMesg();
 s32 osSendMesg();
 s32 osSpTaskYield();
@@ -59,19 +57,19 @@ void func_8022CB48(void) {
             gRspTaskAckFlag = 0;
         }
         if ((s32) gRspTaskTimeoutFrames >= 0x33) {
-            func_80231A24(sDbgMsgRspTimeoutWakeup, gRspTaskStateChar, gRspTaskStateChar);
+            debugPrintf(sDbgMsgRspTimeoutWakeup, gRspTaskStateChar, gRspTaskStateChar);
             func_8022C7C8();
             return;
         }
         if ((gRspTaskTimeoutFrames + 0x32) < (s32) gRspTaskAckFlag) {
             gRspTaskAckFlag = 0;
-            func_80231A24(sDbgMsgRdpTimeoutWakeup, gRspTaskPendingFlag, gRspTaskPendingFlag);
+            debugPrintf(sDbgMsgRdpTimeoutWakeup, gRspTaskPendingFlag, gRspTaskPendingFlag);
             func_8022D3F0();
             osSendMesg(D_80281258, (s32 *)0x29C, 0);
             return;
         }
         if (gRspTaskStateChar == 0x61) {
-            func_80231A24(sDbgMsgRetraceAudioBusy, gRspTaskStateChar);
+            debugPrintf(sDbgMsgRetraceAudioBusy, gRspTaskStateChar);
             return;
         }
         if (gRspTaskSentFlag != 0) {
@@ -82,16 +80,17 @@ void func_8022CB48(void) {
         if (osRecvMesg(D_80281290, &sp34, 0) != -1) {
 loop_17:
             if (sp34 == NULL) {
-                func_80231A24(sUvScReceivedTaskZeroMsg);
+                debugPrintf(sUvScReceivedTaskZeroMsg);
             } else {
                 temp_v0 = (*(s32 *)((char *)(sp34) + 0x10));
                 if (temp_v0 == 1) {
-                    *(s32 *)(__base_D_80278720 + (gRspTaskQueueWriteIdx * 4)) = sp34;
+                    temp = gRspTaskQueueWriteIdx;
+                    *(s32 *)(__base_D_80278720 + (temp * 4)) = sp34;
                     gRspTaskQueueWriteIdx ^= 1;
                 } else if (temp_v0 == 2) {
                     gRspTaskPending = sp34;
                 } else {
-                    func_80231A24(sUvScHandleRetraceUnknownTaskFmt, (u8) sp34);
+                    debugPrintf(sUvScHandleRetraceUnknownTaskFmt, (u8) sp34);
                 }
                 if (osRecvMesg(D_80281290, &sp34, 0) != -1) {
                     goto loop_17;
@@ -101,10 +100,10 @@ loop_17:
         if (gRspTaskPending != NULL) {
             if (gRspTaskStateChar == 0x67) {
                 if (gRspTaskYieldFlag != 0) {
-                    func_80231A24(sUvScHandleRetraceSecondYieldMsg);
+                    debugPrintf(sUvScHandleRetraceSecondYieldMsg);
                 }
                 if (gRspTaskStartedFlag != 0) {
-                    func_80231A24(sUvScHandleRetraceGfxNoYieldMsg);
+                    debugPrintf(sUvScHandleRetraceGfxNoYieldMsg);
                     func_8022C7C8();
                     return;
                 }

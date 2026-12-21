@@ -41,7 +41,7 @@ void func_8031E6E4(void *arg0_in) {
             M2C_FIELD(arg0, s16 *, 0xD4) = 1;
             M2C_FIELD(arg0, s16 *, 0xC2) = 0;
         } else if ((temp_v0 < M2C_FIELD(arg0, s16 *, 0xB4)) && (M2C_FIELD(arg0, s16 *, 0xC2) == 0)) {
-            M2C_FIELD(arg0, s16 *, 0xD4) = (s16) (temp_v0 + 1);
+            M2C_FIELD(arg0, s16 *, 0xD4) = (u16) temp_v0 + 1;
         }
         do { if (M2C_FIELD(arg0, s16 *, 0xC2) == 0) {
             M2C_FIELD(arg0, f32 *, 0xC8) -= M2C_FIELD(arg0, f32 *, 0x34);

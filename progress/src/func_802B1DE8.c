@@ -3,14 +3,14 @@ s32 func_8021ACB0(s32, s32);
 s32 func_8021B240(s32, s32, s32, s32);
 s32 func_8021B838(s32, s32);
 s32 func_8021BA90();
-s32 func_80231A24(s32 *, s32 *, s32 *, s32);
+s32 debugPrintf(s32 *, s32 *, s32 *, s32);
 s32 func_802D2890(void *, s32);
 f32 func_803096D8(float, s32, s32);
 s32 func_80318E00(void *, f32);
 extern s32 D_80326664;
 extern s32 D_80326678;
 extern s32 D_80326698;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 void func_802B1DE8(u8 *arg0) {
     u8 *temp_a2;
@@ -26,7 +26,7 @@ void func_802B1DE8(u8 *arg0) {
     temp_v0 = func_8021BA90();
     *(s32 *)(arg0 + 4) = temp_v0;
     if (temp_v0 == 0xFFFF) {
-        func_80231A24(&D_80326664, &D_80326678, &D_80326698, 0x40);
+        debugPrintf(&D_80326664, &D_80326678, &D_80326698, 0x40);
     }
     do { func_8021ACB0(*(s32 *)(arg0 + 4), 0x89); } while (0);
     func_8021B838(*(s32 *)(arg0 + 4), 3);
@@ -47,10 +47,10 @@ void func_802B1DE8(u8 *arg0) {
     do { func_80318E00(arg0, func_803096D8(1000.0f, 2, 1)); } while (0);
     t_5 = *(s8 **)(arg0 + 0x1A0);
     (*(void (**)(s8 *, s32))(t_5 + 0xBC))(*(s16 *)(t_5 + 0xB8) + arg0, 0x32);
-    if (D_8032AA80 == 9) {
+    if (sGameMode == 9) {
         func_80200B20(*(s32 *)(arg0 + 4), 0x24, 0x3F800000);
     }
-    if (D_8032AA80 == 0xA) {
+    if (sGameMode == 0xA) {
         func_8021B240(*(s32 *)(arg0 + 4), 3, 4, 0);
     }
     *(s8 *)(arg0 + 0x364) = 0;

@@ -23,7 +23,7 @@ f32 func_8022AA40(f32);                             /* extern */
 s32 func_8022F378(void *, f32);                     /* extern */
 M2C_UNK func_8022F490(void *, void *, s32, void *); /* extern */
 M2C_UNK func_8022F7F4(void *, void *, s32, f32, f32, f32); /* extern */
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern void *gChanState;
 extern s32 gSobjDrawOverflowWarnPending;
 extern M2C_UNK sUvSobjsDrawModelNotInDatasetFmt;
@@ -94,7 +94,7 @@ void func_8022EFE0(u8 *arg0_in, void *arg1, u16 arg2, u16 arg3, s32 arg4) {
           temp_s1 = ((struct __table_0_s32 *)(spF8))->a[temp_v0_2];
           if (temp_s1 == NULL)
           {
-            func_80231A24(&sUvSobjsDrawModelNotInDatasetFmt);
+            debugPrintf(&sUvSobjsDrawModelNotInDatasetFmt);
           }
           else
           {
@@ -120,7 +120,7 @@ void func_8022EFE0(u8 *arg0_in, void *arg1, u16 arg2, u16 arg3, s32 arg4) {
                 {
                   if (gSobjDrawOverflowWarnPending != 0)
                   {
-                    func_80231A24(&sNinviewSobjsLabelStr);
+                    debugPrintf(&sNinviewSobjsLabelStr);
                     gSobjDrawOverflowWarnPending = 0;
                   }
                 }

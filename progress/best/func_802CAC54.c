@@ -1,6 +1,6 @@
 extern unsigned short D_80348BA2;
 s32 update_rgba();
-s32 func_8021E87C();
+s32 drawTextAt();
 s32 func_802CB860();
 s32 func_802CB914();
 extern s32 D_803273C8;
@@ -39,7 +39,7 @@ void func_802CAC54(void *arg0)
         update_rgba(0xFF, 0, 0, 0xFF);
       }
     }
-    func_8021E87C(0x6E, var_s2, *((s32 *) var_s3));
+    drawTextAt(0x6E, var_s2, *((s32 *) var_s3));
     var_s0 += 1;
     var_s2 -= 0x12;
     var_s3 += 4;

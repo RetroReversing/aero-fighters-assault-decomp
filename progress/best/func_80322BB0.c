@@ -1,14 +1,14 @@
-void copy_matrix(void *, void *); /* matched callee */
-void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
-void func_802AFEF0(void *, void *, f32, f32, f32); /* matched callee */
-void func_802AFFF8(void *, f32); /* matched callee */
-void func_80302900(s32); /* matched callee */
-void func_80302908(void *, s32, f32, f32); /* matched callee */
-void func_803029FC(s32); /* matched callee */
-void func_803096C0(f32); /* matched callee */
-void *func_802AED6C(u8 *, s32);                 /* extern */
-s32 func_802D0154(void *, f32, s32);     /* extern */
-s32 func_8030888C(f32, void *, s32, s32, s32, s32, s32, f32, s32); /* extern */
+void copy_matrix(void *, void *);
+void func_8022A0D0(void *, f32, f32, f32);
+void func_802AFEF0(void *, void *, f32, f32, f32);
+void func_802AFFF8(void *, f32);
+void func_80302900(s32);
+void func_80302908(void *, s32, f32, f32);
+void func_803029FC(s32);
+void func_803096C0(f32);
+void *func_802AED6C(u8 *, s32);
+s32 mtxRotateAxis(void *, f32, s32);
+s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 extern u8 D_8033E6EC;
 extern f32 D_80347AD0;
 extern f32 D_80347AD4;
@@ -23,14 +23,14 @@ s32 func_80322BB0(u8 *arg0, f32 arg1, f32 arg2) {
     u8 sp84[0x30];
     u8 sp44[0x40];
     void *temp_v0_2;
-    u8 temp;
+    u8 temp[8];
 
     *(f32 *)(arg0 + 0x1C) = *(f32 *)(arg0 + 0x1C) + arg2;
     if (*(u8 *)(arg0 + 0xC08) != 0) {
         temp_v0 = *(void **)(arg0 + 0x210);
-        ((void (*)(f32, void *, void *))(*(s32 **)((s8 *)temp_v0 + 0x64)))(arg2, (s8 *)(*(s16 *)((s8 *)temp_v0 + 0x60)) + (s32)arg0 + 0x70, sp44);
+        ((void (*)(void *, void *))(*(s32 **)((s8 *)temp_v0 + 0x64)))((s8 *)(*(s16 *)((s8 *)temp_v0 + 0x60)) + (s32)arg0 + 0x70, sp44);
         copy_matrix(sp84, sp44);
-        func_802D0154(sp84, *(f32 *)(arg0 + 0x544C), 0x7A);
+        mtxRotateAxis(sp84, *(f32 *)(arg0 + 0x544C), 0x7A);
         func_8022A0D0(sp84, 0.0f, 500.0f, 200.0f);
         func_802AFEF0(*(void **)(arg0 + 0x14), arg0 + 0x70, spB4, spB8, spBC);
         *(f32 *)(arg0 + 0x544C) = *(f32 *)(arg0 + 0x544C) + D_80347AD0;
@@ -62,7 +62,7 @@ s32 func_80322BB0(u8 *arg0, f32 arg1, f32 arg2) {
             }
         } else if (((arg1 - *(f32 *)(arg0 + 0x5454)) >= 5.0f) && (*(u8 *)(arg0 + 0x5450) == 0)) {
             *(u8 *)(arg0 + 0x5450) = 1;
-            func_8030888C(arg1, arg0, 0, 0, 0, 0, 0x80, 5.0f, 1);
+            func_8030888C(arg0, 0, 0, 0, 0, 0x80, 5.0f, 1);
         }
     }
     if (*(u8 *)(arg0 + 0x5458) == 0) {

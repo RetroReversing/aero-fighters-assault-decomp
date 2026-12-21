@@ -1,5 +1,5 @@
 /* Draft from identical target func_8030C934, retargeted and judged independently. */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern u8 D_80348BAD;
 extern u8 D_80348BAE;
 extern u8 D_80348BAF;
@@ -8,7 +8,7 @@ extern s32 func_8030CEA8(u8);
 
 void func_8030C9EC(u8 arg0) {
     s32 v;
-    v = func_8030CEA8(D_8032AA80);
+    v = func_8030CEA8(sGameMode);
     if (v < 0x21) {
         s32 m = v;
         switch (arg0) {

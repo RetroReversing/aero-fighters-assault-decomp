@@ -1,7 +1,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 func_80215578(f32, f32, s32, u16, s32, s32, f32); /* extern */
 s32 func_802160EC(void *, f32, s32, f32, f32 *, f32 *, f32 *, u16 *, u16 *, s32); /* extern */
-s32 func_80231A24(void *, s32);
+s32 debugPrintf(void *, s32);
 extern void *gChanState;
 extern s32 sUvTerraGetPtTerraUndefinedMsg;
 extern s32 gHitIdArray;
@@ -28,7 +28,7 @@ u32 func_80211B08(s32 arg0, f32 arg1, s32 arg2, s32 *arg3) {
     temp_s0 = *(void **)(M2C_FIELD(__repair_hdr_gChanState, s32 *, 4) + (arg0 * 4));
     var_s2 = 0;
     if (temp_s0 == NULL) {
-        func_80231A24(&sUvTerraGetPtTerraUndefinedMsg, arg0);
+        debugPrintf(&sUvTerraGetPtTerraUndefinedMsg, arg0);
     }
     if (func_802160EC(temp_s0, arg1, arg2, 0.0f, &sp94, &sp90, &sp8C, &sp6E, &sp76, 0) == 0) {
         *arg3 = 0;

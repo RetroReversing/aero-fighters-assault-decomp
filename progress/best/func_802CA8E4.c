@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_8021E66C();
 s32 update_rgba();
 s32 func_8021E83C();
-s32 func_8021E87C();
+s32 drawTextAt();
 s32 func_8022FF90();
 s32 func_802CB730();
 s32 func_802CB860();
@@ -46,9 +46,9 @@ void func_802CA8E4(void *arg0) {
     }
     func_8021E66C(0);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8021E87C(0x28, 0x7E, D_80327290);
-    func_8021E87C(0x28, 0x74, D_803272A8);
-    func_8021E87C(0x28, 0x6A, D_803272C4);
+    drawTextAt(0x28, 0x7E, D_80327290);
+    drawTextAt(0x28, 0x74, D_803272A8);
+    drawTextAt(0x28, 0x6A, D_803272C4);
     var_s3 = 0x7B;
     for (var_s1 = 0; ; ) {
         if (sp44 != 0) goto skip_join_1;

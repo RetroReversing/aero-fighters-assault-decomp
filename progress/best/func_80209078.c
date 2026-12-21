@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80208B0C(void *, s32, s32, s32); /* matched callee */
+s32 testFieldCompare(void *, s32, s32, s32); /* matched callee */
 s32 func_802086CC(void *, void *, s32, s32, s32);   /* extern */
 s32 func_802088E4(void *, void *, s32, s32, s32);   /* extern */
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern void *gChanState;
 extern M2C_UNK sUvVattrFindMaxAttrErrorMsg;
 extern M2C_UNK sUvVtxFindTooManyHitsMsg;
@@ -98,7 +98,7 @@ loop_3:
         var_s0 = temp_s0_4 + 4;
         *(&sp74[0] + temp_v0) = *(s32 *)temp_s0_4;
         if (var_fp >= 0x20) {
-            func_80231A24(&sUvVattrFindMaxAttrErrorMsg);
+            debugPrintf(&sUvVattrFindMaxAttrErrorMsg);
             var_fp -= 1;
         }
         goto loop_3;
@@ -136,7 +136,7 @@ sp5C = var_v0 * 4; sp48 = var_v1 + 1;
                                 if (temp_s0_5 & 0x600) {
                                     var_s3 + = func_802088E4(temp_s7, temp_s6, temp_s0_5, *var_s1, *var_s2);
                                 } else {
-                                    var_s3 + = func_80208B0C(temp_s6, temp_s0_5, *var_s1, *var_s2);
+                                    var_s3 + = testFieldCompare(temp_s6, temp_s0_5, *var_s1, *var_s2);
                                 }
                                 var_s4 += 1;
                                 var_s5 += 1;
@@ -147,7 +147,7 @@ sp5C = var_v0 * 4; sp48 = var_v1 + 1;
                         if (var_s3 == var_fp) {
                             temp_t7 = arg1 + (sp1FC * 4);
                             if (sp1FC >= arg0) {
-                                func_80231A24(&sUvVtxFindTooManyHitsMsg);
+                                debugPrintf(&sUvVtxFindTooManyHitsMsg);
                                 temp_t7 -= 1;
                                 sp1FC -= 1;
                             }
@@ -197,7 +197,7 @@ sp5C = var_v0 * 4; sp48 = var_v1 + 1;
                                 if (temp_s0_6 & 0x600) {
                                     var_s3_c + = func_802086CC(temp_s7_2, temp_s6_2, temp_s0_6, *var_s1_2, *var_s2_2);
                                 } else {
-                                    var_s3_c + = func_80208B0C(temp_s6_2, temp_s0_6, *var_s1_2, *var_s2_2);
+                                    var_s3_c + = testFieldCompare(temp_s6_2, temp_s0_6, *var_s1_2, *var_s2_2);
                                 }
                                 var_s4_2 += 1;
                                 var_s5_2 += 1;
@@ -208,7 +208,7 @@ sp5C = var_v0 * 4; sp48 = var_v1 + 1;
                         if (var_s3_c == var_fp) {
                             var_s0_3 = arg1 + (sp1FC * 4);
                             if (sp1FC >= arg0) {
-                                func_80231A24(&sUvVtxFindTooManyHitsMsgCopy);
+                                debugPrintf(&sUvVtxFindTooManyHitsMsgCopy);
                                 var_s0_3 -= 1;
                                 sp1FC -= 1;
                             }

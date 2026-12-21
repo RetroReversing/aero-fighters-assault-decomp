@@ -1,4 +1,4 @@
-s32 func_80231A24();
+s32 debugPrintf();
 extern void *gChanState;
 extern char sUvSobjGetIdsNotInMemFmt[];
 extern char gUvSobjIdList[];
@@ -27,7 +27,7 @@ s32 func_8022EE60(s32 arg0, s32 arg1, s32 **arg2)
   var_a3 = 0;
   if (temp_t3 == NULL)
   {
-    func_80231A24(sUvSobjGetIdsNotInMemFmt);
+    debugPrintf(sUvSobjGetIdsNotInMemFmt);
     return 0;
   }
   *arg2 = gUvSobjIdList;

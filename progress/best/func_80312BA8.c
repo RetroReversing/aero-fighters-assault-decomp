@@ -19,7 +19,7 @@ s32 func_8021B6D4();
 s32 func_8021B838();
 s32 func_8021BAE0();
 s32 func_8022A0D0();
-s32 func_802D0154(s32 *, f32, s32);     /* extern */
+s32 mtxRotateAxis(s32 *, f32, s32);     /* extern */
 s32 func_803021B8();
 s32 func_80305E10();
 s32 func_803138B4();
@@ -58,9 +58,9 @@ loop_2:
                             do { math_mtx4Identity(sp68); } while (0);
                             func_8022A0D0(sp68, M2C_FIELD((M2C_FIELD(temp_s0, s32 **, 0x550)), s32 *, 0), M2C_FIELD((M2C_FIELD(temp_s0, s32 **, 0x550)), s32 *, 4), M2C_FIELD((M2C_FIELD(temp_s0, s32 **, 0x550)), s32 *, 8));
                             temp_fs0 = D_803470BC;
-                            func_802D0154(sp68, temp_fs0 * M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 0x550), f32 *, 0xC), 0x7A);
-                            func_802D0154(sp68, temp_fs0 * M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 0x550), f32 *, 0x10), 0x78);
-                            func_802D0154(sp68, temp_fs0 * M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 0x550), f32 *, 0x14), 0x79);
+                            mtxRotateAxis(sp68, temp_fs0 * M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 0x550), f32 *, 0xC), 0x7A);
+                            mtxRotateAxis(sp68, temp_fs0 * M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 0x550), f32 *, 0x10), 0x78);
+                            mtxRotateAxis(sp68, temp_fs0 * M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 0x550), f32 *, 0x14), 0x79);
                             func_8021B4B0(M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 0x550), s32 *, 0x1C), 0, sp68);
                             func_8021B838(M2C_FIELD(M2C_FIELD(temp_s0, s32 **, 0x550), s32 *, 0x1C), 2);
                         }

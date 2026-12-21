@@ -28,7 +28,7 @@ typedef struct {
 
 void math_mtx4Identity(float *);
 f32 func_8023499C();
-void func_802D0154(f32 *, f32, s32);
+void mtxRotateAxis(f32 *, f32, s32);
 f32 func_803003A4(f32);
 extern f32 D_80342CD4;
 extern f32 D_80342CD8;
@@ -70,7 +70,7 @@ void func_802D2C08(u8 *arg0, f32 arg1, f32 arg2) {
     math_mtx4Identity(temp_a0);
     p->m5C = (f32) (func_803003A4(sp44 + D_80342CF0) * p->mE0);
     p->m60 = (f32) (func_803003A4(sp44) * p->mE0);
-    func_802D0154(temp_a0, sp44, 0x7A);
+    mtxRotateAxis(temp_a0, sp44, 0x7A);
     p->m11C = (f32) (p->m11C - arg2);
     p->m120 = (f32) (p->m120 - arg2);
     sp38 = func_803003A4((arg1 / p->mEC) + p->m11C);
@@ -79,8 +79,8 @@ void func_802D2C08(u8 *arg0, f32 arg1, f32 arg2) {
     call_r = func_803003A4((arg1 / p->mF0) + p->m120);
     temp_fa1 = (sp38 * p->mF4) + ((p->mFC * var_fv1) / temp_fa0);
     sp3C = (call_r * p->mF8) + ((p->m100 * var_fv1) / temp_fa0);
-    func_802D0154(temp_a0, temp_fa1, 0x78);
-    func_802D0154(temp_a0, sp3C, 0x79);
+    mtxRotateAxis(temp_a0, temp_fa1, 0x78);
+    mtxRotateAxis(temp_a0, sp3C, 0x79);
     temp_fv0_2 = p->m114;
     p->m64 = (f32) (temp_fv0_2 - (arg2 * D_80342CF4 * (arg1 - p->m124)));
     if ((p->mDC == 0x29) && (temp_fv0_2 < -15.0f)) {

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 func_80205D70(void *);     /* extern */
 s32 func_8022B780(s32, s32, s32);           /* extern */
-s32 func_8022BA58(s32);                             /* extern */
+s32 allocPoolBlock(s32);                             /* extern */
 s32 math_mtx4Identity(void *);                  /* extern */
 extern s32 gChanRecords;
 extern s32 gPendingSortOrder;
@@ -31,10 +31,10 @@ void func_80205890(void) {
     s32 var_s2;
     u8 *temp_s0;
 
-    gChanRecords = func_8022BA58((*(u16 *)((s8 *)&gPoolConfig + 0x2E)) * 0x2D8);
-    gPendingSortOrder = func_8022BA58((*(u16 *)((s8 *)&gPoolConfig + 0x30)));
-    gPendingEntryListA = func_8022BA58((*(u16 *)((s8 *)&gPoolConfig + 0x30)) * 0x24);
-    gPendingEntryListB = func_8022BA58((*(u16 *)((s8 *)&gPoolConfig + 0x32)) * 0x24);
+    gChanRecords = allocPoolBlock((*(u16 *)((s8 *)&gPoolConfig + 0x2E)) * 0x2D8);
+    gPendingSortOrder = allocPoolBlock((*(u16 *)((s8 *)&gPoolConfig + 0x30)));
+    gPendingEntryListA = allocPoolBlock((*(u16 *)((s8 *)&gPoolConfig + 0x30)) * 0x24);
+    gPendingEntryListB = allocPoolBlock((*(u16 *)((s8 *)&gPoolConfig + 0x32)) * 0x24);
     func_8022B780(gChanRecords, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x2E)) * 0x2D8);
     func_8022B780(gPendingSortOrder, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x30)));
     func_8022B780(gPendingEntryListA, 0, (*(u16 *)((s8 *)&gPoolConfig + 0x30)) * 0x24);

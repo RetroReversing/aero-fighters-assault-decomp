@@ -17,12 +17,12 @@ void func_802CD504(s8 *arg0) {
     }
     func_802FA1D4(*(s8 **)(arg0 + 8) + 0x10);
     if (*(u8 *)((s8 *)D_8032AA74 + 0x8F0) != 0) {
-        func_80231A24(&D_80327724, &D_80327764);
+        debugPrintf(&D_80327724, &D_80327764);
     }
-    func_80231A24(&D_8032777C, &D_80327794);
+    debugPrintf(&D_8032777C, &D_80327794);
     func_8022BD80();
     func_80224CA8(0x14);
-    func_802B1468(*(void **)(arg0 + 8));
+    updateGameMode(*(void **)(arg0 + 8));
     ptr = *(void **)(arg0 + 8);
     *(s32 *)((s8 *)ptr + 0x7168) = 9;
     func_80205E0C(0, 9);

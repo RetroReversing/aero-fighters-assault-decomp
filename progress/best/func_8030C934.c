@@ -1,4 +1,4 @@
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern u8 D_80348BB1;
 extern u8 D_80348BB2;
 extern u8 D_80348BB3;
@@ -7,7 +7,7 @@ extern s32 func_8030CEA8(u8);
 
 void func_8030C934(u8 arg0) {
     s32 v;
-    v = func_8030CEA8(D_8032AA80);
+    v = func_8030CEA8(sGameMode);
     if (v < 0x21) {
         s32 m = v;
         switch (arg0) {

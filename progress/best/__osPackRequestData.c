@@ -6,7 +6,7 @@ extern unsigned int __osContPifRam[];
 extern int __osContRequestFlag;
 extern unsigned char __osMaxControllers;
 
-void __osPackRequestData(unsigned char arg0)
+void __osPackRequestData(s32 arg0)
 {
     Buf8 pattern;
     unsigned char * volatile slot;
@@ -25,7 +25,7 @@ void __osPackRequestData(unsigned char arg0)
     do { pattern.b[0] = 0xFF; } while (0);
     do { pattern.b[1] = 1; } while (0);
     do { pattern.b[2] = 3; } while (0);
-    pattern.b[3] = arg0;
+    pattern.b[3] = (arg0 & 0xFF);
     do { pattern.b[4] = 0xFF; } while (0);
     do { pattern.b[5] = 0xFF; } while (0);
     do { pattern.b[6] = 0xFF; } while (0);

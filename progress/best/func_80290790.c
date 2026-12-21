@@ -1,8 +1,8 @@
 void math_mtx4Identity(f32 *);
 void func_8021B4B0(s32, s32, f32 *);
 void func_8021B6D4(s32, s32, f32 *);
-void func_802297A8(f32 *, f32 *, f32 *);
-void func_802D0154(f32 *, f32, s32);
+void math_mtx4Mult(f32 *, f32 *, f32 *);
+void mtxRotateAxis(f32 *, f32, s32);
 extern f64 D_8033F0B0;
 extern f64 D_8033F0B8;
 extern f32 D_8033F0C0;
@@ -48,10 +48,10 @@ void func_80290790(u8 *arg0, s32 arg1) {
         }
         sp3C[1] = vx;
         math_mtx4Identity(spC8);
-        func_802D0154(spC8, *(f32 *)(arg0 + 0xCC), 0x7A);
+        mtxRotateAxis(spC8, *(f32 *)(arg0 + 0xCC), 0x7A);
         math_mtx4Identity(sp48);
-        func_802D0154(sp48, *(f32 *)(arg0 + 0xD0), 0x78);
-        func_802297A8(sp88, sp48, spC8);
+        mtxRotateAxis(sp48, *(f32 *)(arg0 + 0xD0), 0x78);
+        math_mtx4Mult(sp88, sp48, spC8);
         sp88[12] = sp3C[2];
         sp88[13] = sp3C[1];
         sp88[14] = sp3C[0];

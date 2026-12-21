@@ -3,7 +3,7 @@ s32 func_8022A0D0(void *, s32, s32, s32);
 f32 func_8022AA40(f32);
 f32 func_8022ADA8(f32, f32);
 f32 func_8022AE1C(f32, f32);
-s32 func_802D0154(void *, f32, s32);
+s32 mtxRotateAxis(void *, f32, s32);
 f32 func_802D054C(f32, f32, f32);
 extern f32 D_80342A48;
 extern f32 D_80342A4C;
@@ -13,6 +13,7 @@ void func_802CF9F8(void *arg0, void *arg1, void *arg2)
   f32 sp64;
   f32 temp_fv1_2;
   f32 temp_fa0;
+  f32 sp24;
   f32 temp_fa1;
   f32 temp_fv0;
   f32 temp_fv1;
@@ -20,11 +21,10 @@ void func_802CF9F8(void *arg0, void *arg1, void *arg2)
   f32 var_fv1;
   f32 sp6C;
   f32 sp68;
-  f32 sp60;
   f32 sp34;
+  f32 sp60;
   f32 sp2C;
   f32 sp28;
-  f32 sp24;
   f32 sp20;
   temp_fv0 = *((f32 *) (((char *) arg1) + 0x10));
   temp_fv1 = *((f32 *) (((char *) arg1) + 0x14));
@@ -36,12 +36,12 @@ void func_802CF9F8(void *arg0, void *arg1, void *arg2)
   sp60 = *((f32 *) (((char *) arg1) + 0x34));
   sp64 = *((f32 *) (((char *) arg1) + 0x30));
   temp_fa1 = -((*((f32 *) (((char *) arg1) + 0x34))) - (*((f32 *) (((char *) arg2) + 0x34))));
-  temp_fa0 = (*((f32 *) (((char *) arg1) + 0x30))) - (*((f32 *) (((char *) arg2) + 0x30)));
+  sp2C = (*((f32 *) (((char *) arg1) + 0x30))) - (*((f32 *) (((char *) arg2) + 0x30)));
   sp20 = (temp_fv0 - (*((f32 *) (((char *) arg2) + 0x38))));
-  sp28 = temp_fa0;
+  sp28 = sp2C;
   sp24 = temp_fa1;
-  sp34 = func_802D054C(temp_fa0, temp_fa1, (temp_fv0 - (*((f32 *) (((char *) arg2) + 0x38)))));
-  temp_fv1 = func_8022ADA8(temp_fa0, temp_fa1);
+  sp34 = func_802D054C(sp2C, temp_fa1, (temp_fv0 - (*((f32 *) (((char *) arg2) + 0x38)))));
+  temp_fv1 = func_8022ADA8(sp2C, temp_fa1);
   if ((sp24 == 0.0f) && (sp28 >= 0.0f))
   {
     var_ft5 = 0.0f;
@@ -74,10 +74,10 @@ void func_802CF9F8(void *arg0, void *arg1, void *arg2)
   *((f32 *) (((char *) arg0) + 0x30)) = sp64;
   *((f32 *) (((char *) arg0) + 0x34)) = sp60;
   *((f32 *) (((char *) arg0) + 0x38)) = temp_fv0;
-  func_802D0154(arg0, var_ft5, 0x7A);
-  func_802D0154(arg0, var_fv1, 0x78);
+  mtxRotateAxis(arg0, var_ft5, 0x7A);
+  do { mtxRotateAxis(arg0, var_fv1, 0x78); } while (0);
   func_8022A0D0(arg0, 0, 0xC2700000, 0x41400000);
-  func_802D0154(arg0, -0.0872665f, 0x78);
+  mtxRotateAxis(arg0, -0.0872665f, 0x78);
   dummy_label_630967:
   ;
 

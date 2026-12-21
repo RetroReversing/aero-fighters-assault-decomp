@@ -1,4 +1,4 @@
-s32 func_80231A24();
+s32 debugPrintf();
 extern void *gChanState;
 extern char sDobjPropsInvalidIdMsg[];
 extern char sDobjPropsNotReadyMsg[];
@@ -28,14 +28,14 @@ void func_8021B240(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 upd1;
   if ((*__repair_home0) >= ((s32) gEntityCount))
   {
-    func_80231A24(arg0, sDobjPropsInvalidIdMsg);
+    debugPrintf(arg0, sDobjPropsInvalidIdMsg);
     return;
   }
   temp_s1 = (3 * (12 * (*__repair_home0))) + gEntityTable;
   var_s0 = &arg1;
   if ((*((u16 *) (((char *) temp_s1) + 0))) == 0xFFFF)
   {
-    func_80231A24(sDobjPropsNotReadyMsg);
+    debugPrintf(sDobjPropsNotReadyMsg);
     return;
   }
   loop_5:
@@ -48,7 +48,7 @@ void func_8021B240(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     case 0:
 
     default:
-      func_80231A24(sDobjPropsUnknownMsg, (s32) temp_a1);
+      debugPrintf(sDobjPropsUnknownMsg, (s32) temp_a1);
       break;
 
     case 1:
@@ -81,7 +81,7 @@ void func_8021B240(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       var_s0 = temp_s0_3 + 4;
       if (temp_v0 >= 0x20)
     {
-      func_80231A24(sDobjPropsPartRangeMsg, (s32) temp_a1);
+      debugPrintf(sDobjPropsPartRangeMsg, (s32) temp_a1);
     }
     else
     {
@@ -97,7 +97,7 @@ void func_8021B240(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       var_s0 = temp_s0_4 + 4;
       if (temp_v0_2 >= 0x20)
     {
-      func_80231A24(sDobjPropsPartRangeMsgCopy, temp_a1);
+      debugPrintf(sDobjPropsPartRangeMsgCopy, temp_a1);
     }
     else
     {

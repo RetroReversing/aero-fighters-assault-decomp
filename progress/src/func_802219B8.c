@@ -18,7 +18,7 @@ typedef union {
 
 s32 func_802215C8(LookAt *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 s32 func_8022A2F0(void *, void *);
-s32 func_80231A24(void *);
+s32 debugPrintf(void *);
 extern u16 D_8024E874;
 extern char D_80253854[];
 extern Gfx *D_80273B90;
@@ -31,7 +31,7 @@ void func_802219B8(void *arg0_in)
     MtxF sp38;
 
     if (D_80273BC0 >= 0x1E) {
-        func_80231A24(D_80253854);
+        debugPrintf(D_80253854);
         return;
     }
     func_8022A2F0(&sp38, D_802743B0);

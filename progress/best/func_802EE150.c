@@ -1,8 +1,8 @@
-void func_8021E66C(s32);
+f32 func_8021E66C(s32);
 void func_8021E6EC(f64, f64);
 void func_802F61B0(void *, s32);
 void update_rgba(u8, u8, u8, u8);
-void func_8021E87C(s32, s32, s32 *);
+void drawTextAt(s32, s32, s32 *);
 void func_8021EC9C();
 s32 func_8022FF90(s32 *);
 void func_8023072C();
@@ -11,7 +11,7 @@ void func_802EDD04(void *);
 void func_802EDFD0();
 void func_802F3634(void *, s32, s32, s32, s32, s32, s32);
 void func_802F3F2C(void *, s32, s32, s32, s32, s32, s32);
-void func_802F40CC(void *, s32);
+void updateFighterSelectRows(void *, s32);
 extern s32 D_80328560;
 extern s32 D_80328564;
 extern s32 D_80328568;
@@ -27,7 +27,7 @@ extern s32 D_803285D0;
 extern s32 D_803285DC;
 extern s32 D_803285E4;
 extern s32 D_803285EC;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f32 D_80344308;
 extern f32 D_8034430C;
 extern f32 D_80344310;
@@ -87,18 +87,15 @@ typedef struct
 } Rec_func_802EE150_arg0;
 void func_802EE150(void *arg0)
 {
-  s32 sp40;
-  s32 sp4C;
   s32 __repair_phase_sp4C;
   s32 temp_a2_90;
   s32 temp_a3;
-  s32 var_v0;
+  s32 sp40;
   func_802EDFD0();
   func_802EDD04(arg0);
-  func_8021E66C(1);
-  func_8021E6EC(0.0, 1.0);
-  var_v0 = D_8032AA80;
-  if (((((((var_v0 != 9) && (var_v0 != 8)) && (var_v0 != 7)) && (var_v0 != 0xB)) && (var_v0 != 6)) && (var_v0 != 0xA)) && (var_v0 != 2))
+  func_8021E6EC(func_8021E66C(1), 1.0);
+  temp_a2_90 = sGameMode;
+  if (((((((temp_a2_90 != 9) && (temp_a2_90 != 8)) && (temp_a2_90 != 7)) && (temp_a2_90 != 0xB)) && (temp_a2_90 != 6)) && (temp_a2_90 != 0xA)) && (temp_a2_90 != 2))
   {
     switch (((Rec_func_802EE150_arg0 *) arg0)->m1CA)
     {
@@ -209,10 +206,10 @@ void func_802EE150(void *arg0)
 
     }
 
-    var_v0 = D_8032AA80;
+    temp_a2_90 = sGameMode;
   }
   else
-    if (((var_v0 != 9) && (var_v0 != 6)) && (var_v0 != 2))
+    if (((temp_a2_90 != 9) && (temp_a2_90 != 6)) && (temp_a2_90 != 2))
   {
     switch (((Rec_func_802EE150_arg0 *) arg0)->m1CA)
     {
@@ -298,9 +295,9 @@ void func_802EE150(void *arg0)
 
     }
 
-    var_v0 = D_8032AA80;
+    temp_a2_90 = sGameMode;
   }
-  if ((var_v0 == 2) || (var_v0 == 6))
+  if ((temp_a2_90 == 2) || (temp_a2_90 == 6))
   {
     switch (((Rec_func_802EE150_arg0 *) arg0)->m1CA)
     {
@@ -397,9 +394,9 @@ void func_802EE150(void *arg0)
 
     }
 
-    var_v0 = D_8032AA80;
+    temp_a2_90 = sGameMode;
   }
-  if (var_v0 == 9)
+  if (temp_a2_90 == 9)
   {
     switch (((Rec_func_802EE150_arg0 *) arg0)->m1CA)
     {
@@ -514,8 +511,8 @@ void func_802EE150(void *arg0)
   func_8021E66C(7);
   if ((((Rec_func_802EE150_arg0 *) arg0)->m1CA == 5) || ((temp_a2_90 = ((Rec_func_802EE150_arg0 *) arg0)->mA0, (temp_a2_90 < (((((((Rec_func_802EE150_arg0 *) arg0)->m1D4 + ((Rec_func_802EE150_arg0 *) arg0)->m1CC) + ((Rec_func_802EE150_arg0 *) arg0)->m100) + ((Rec_func_802EE150_arg0 *) arg0)->m104) + ((Rec_func_802EE150_arg0 *) arg0)->m108) + ((Rec_func_802EE150_arg0 *) arg0)->m10C)) == 0)))
   {
-    sp4C = ((Rec_func_802EE150_arg0 *) arg0)->m1D4; temp_a3 = sp4C + ((Rec_func_802EE150_arg0 *) arg0)->m1CC;
-    if (D_8032AA80 != 9)
+    temp_a2_90 = ((Rec_func_802EE150_arg0 *) arg0)->m1D4; temp_a3 = temp_a2_90 + ((Rec_func_802EE150_arg0 *) arg0)->m1CC;
+    if (sGameMode != 9)
     {
       func_8023072C(&sp40, &D_80328560, ((((temp_a3 ^ 0) + ((Rec_func_802EE150_arg0 *) arg0)->m100) + ((Rec_func_802EE150_arg0 *) arg0)->m104) + ((Rec_func_802EE150_arg0 *) arg0)->m108) + ((Rec_func_802EE150_arg0 *) arg0)->m10C);
     }
@@ -525,7 +522,7 @@ void func_802EE150(void *arg0)
     }
     __repair_phase_sp4C = 0xA - (func_8022FF90(&sp40) % 10);
     update_rgba(0U, 0U, 0U, 0xFFU);
-    func_8021E87C((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);
+    drawTextAt((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);
     ((Rec_func_802EE150_arg0 *) arg0)->mC0 = 0;
   }
   else
@@ -533,7 +530,7 @@ void func_802EE150(void *arg0)
     func_8023072C(&sp40, &D_80328568);
     __repair_phase_sp4C = 0xA - (func_8022FF90(&sp40) % 10);
     update_rgba(0U, 0U, 0U, 0xFFU);
-    func_8021E87C((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);
+    drawTextAt((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);
   }
   func_8021EC9C();
   func_8021E66C(1);
@@ -541,65 +538,65 @@ void func_802EE150(void *arg0)
   func_802344F4(((Rec_func_802EE150_arg0 *) arg0)->m10, 9, 0x13, 2, 0x112, 0x8B, 0xB, 1, 0);
   func_802344F4(((Rec_func_802EE150_arg0 *) arg0)->m14, 9, 0x13, 2, 0x112, 0xA3, 0xB, 1, 0);
   func_802344F4(((Rec_func_802EE150_arg0 *) arg0)->m18, 9, 0x13, 2, 0x112, 0xBB, 0xB, 1, 0);
-  if (((((((D_8032AA80 != 9) && (D_8032AA80 != 8)) && (D_8032AA80 != 2)) && (D_8032AA80 != 6)) && (D_8032AA80 != 7)) && (D_8032AA80 != 0xA)) && (D_8032AA80 != 0xB))
+  if (((((((sGameMode != 9) && (sGameMode != 8)) && (sGameMode != 2)) && (sGameMode != 6)) && (sGameMode != 7)) && (sGameMode != 0xA)) && (sGameMode != 0xB))
   {
-    func_802F40CC(arg0, 4);
+    updateFighterSelectRows(arg0, 4);
     func_802F61B0(arg0, 5);
   }
   else
-    if (D_8032AA80 == 9)
+    if (sGameMode == 9)
   {
     func_802F61B0(arg0, 5);
   }
   else
-    if (D_8032AA80 == 8)
+    if (sGameMode == 8)
   {
-    func_802F40CC(arg0, 3);
+    updateFighterSelectRows(arg0, 3);
     func_802F61B0(arg0, 4);
   }
   else
-    if (((D_8032AA80 == 7) || (D_8032AA80 == 0xA)) || (D_8032AA80 == 0xB))
+    if (((sGameMode == 7) || (sGameMode == 0xA)) || (sGameMode == 0xB))
   {
-    func_802F40CC(arg0, 3);
+    updateFighterSelectRows(arg0, 3);
     func_802F61B0(arg0, 4);
   }
   else
-    if ((D_8032AA80 == 2) || (D_8032AA80 == 6))
+    if ((sGameMode == 2) || (sGameMode == 6))
   {
-    func_802F40CC(arg0, 4);
+    updateFighterSelectRows(arg0, 4);
     func_802F61B0(arg0, 4);
   }
   update_rgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-  if (D_8032AA80 != 9)
+  if (sGameMode != 9)
   {
-    func_8021E87C(0x28, 0xB0, &D_8032856C);
-    func_8021E87C(0x28, 0x98, &D_80328578);
-    func_8021E87C(0x28, 0x80, &D_80328588);
-    if ((((D_8032AA80 != 8) && (D_8032AA80 != 7)) && (D_8032AA80 != 0xA)) && (D_8032AA80 != 0xB))
+    drawTextAt(0x28, 0xB0, &D_8032856C);
+    drawTextAt(0x28, 0x98, &D_80328578);
+    drawTextAt(0x28, 0x80, &D_80328588);
+    if ((((sGameMode != 8) && (sGameMode != 7)) && (sGameMode != 0xA)) && (sGameMode != 0xB))
     {
-      func_8021E87C(0x28, 0x68, &D_80328598);
-      if ((D_8032AA80 != 2) && (D_8032AA80 != 6))
+      drawTextAt(0x28, 0x68, &D_80328598);
+      if ((sGameMode != 2) && (sGameMode != 6))
       {
-        func_8021E87C(0x28, 0x50, &D_803285A8);
+        drawTextAt(0x28, 0x50, &D_803285A8);
       }
     }
     else
     {
-      func_8021E87C(0x28, 0x68, &D_803285B4);
+      drawTextAt(0x28, 0x68, &D_803285B4);
     }
   }
   else
   {
-    func_8021E87C(0x28, 0xB0, &D_803285C0);
-    func_8021E87C(0x28, 0x98, &D_803285C8);
-    func_8021E87C(0x28, 0x80, &D_803285D0);
-    func_8021E87C(0x28, 0x68, &D_803285DC);
-    func_8021E87C(0x28, 0x50, &D_803285E4);
+    drawTextAt(0x28, 0xB0, &D_803285C0);
+    drawTextAt(0x28, 0x98, &D_803285C8);
+    drawTextAt(0x28, 0x80, &D_803285D0);
+    drawTextAt(0x28, 0x68, &D_803285DC);
+    drawTextAt(0x28, 0x50, &D_803285E4);
   }
   func_8021E66C(0);
   func_8021E6EC(D_80344390, D_80344390);
   update_rgba(0U, 0U, 0U, 0xFFU);
-  func_8021E87C(0x28, 0x26, &D_803285EC);
+  drawTextAt(0x28, 0x26, &D_803285EC);
   func_8021EC9C();
 }
 

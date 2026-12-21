@@ -1,7 +1,7 @@
 void func_802011EC(void);
 s32 func_80204530(void);
 void func_802238F0(s32);
-s32 func_8022BA58(s32);
+s32 allocPoolBlock(s32);
 extern s32 alCSPNew();
 extern void *alHeapDBAlloc();
 extern s32 alHeapInit();
@@ -14,7 +14,7 @@ extern s32 func_80223840();
 extern s32 func_80223B30();
 extern s32 func_8022B460();
 extern s32 func_8022B780();
-extern s32 func_80231A24();
+extern s32 debugPrintf();
 extern s32 osSendMesg();
 extern s32 gAudioHeapBase;
 extern s32 gMusicSeqPlayer;
@@ -35,12 +35,14 @@ extern void *gMusicSeqDataBuf;
 extern s32 gSeqFormDataPtr;
 extern u16 gAudioDmaSlotCount;
 
+typedef struct { u8 b[0x108]; } AudioInitParamBlk;
+
 void func_8020455C(void) {
-    s32 sp40;
-    s32 sp54;
     s32 sp16C;
     s32 sp168;
-    u8 sp58[0x108];
+    s32 sp40;
+    s32 sp54;
+    AudioInitParamBlk sp58;
     u8 sp48[8];
     s16 sp4A;
     s32 var_s0;
@@ -50,12 +52,12 @@ void func_8020455C(void) {
 
     var_s0 = 0;
     sp40 = func_80204530();
-    func_80231A24(sStrFmtAudioMemoryUsage, sp40, func_80204530() + 0x80000400, 0x80000400);
-    gAudioPoolBase = func_8022BA58(gAudioDmaSlotCount * 0x14);
+    debugPrintf(sStrFmtAudioMemoryUsage, sp40, func_80204530() + 0x80000400, 0x80000400);
+    gAudioPoolBase = allocPoolBlock(gAudioDmaSlotCount * 0x14);
     func_8022B780(gAudioPoolBase, 0, gAudioDmaSlotCount * 0x14);
-    gAudioDmaIoMesgPool = func_8022BA58(gAudioDmaSlotCount * 0x18);
+    gAudioDmaIoMesgPool = allocPoolBlock(gAudioDmaSlotCount * 0x18);
     func_8022B780(gAudioDmaIoMesgPool, 0, gAudioDmaSlotCount * 0x18);
-    gAudioTaskMesgBuf = func_8022BA58(gAudioDmaSlotCount * 4);
+    gAudioTaskMesgBuf = allocPoolBlock(gAudioDmaSlotCount * 4);
     func_8022B780(gAudioTaskMesgBuf, 0, gAudioDmaSlotCount * 4);
     func_802011EC();
     func_802000A0();
@@ -69,8 +71,8 @@ void func_8020455C(void) {
     *(s8 *)(gAudioInitConfig + 0x1C) = 6;
     *(s32 *)(gAudioInitConfig + 0x18) = 0;
     *(void **)(gAudioInitConfig + 0x14) = gAudioHeap;
-    M2C_MEMCPY_ALIGNED(sp58, gAudioInitParamTemplate, 0x108);
-    *(void **)(gAudioInitConfig + 0x20) = sp58;
+    sp58 = *(AudioInitParamBlk *)gAudioInitParamTemplate;
+    *(void **)(gAudioInitConfig + 0x20) = &sp58;
     func_802048EC(gAudioInitConfig, 0x6E);
     *(s32 *)(gMusicPlayerConfig + 0) = 0x10;
     *(s32 *)(gMusicPlayerConfig + 4) = 0x100;
@@ -91,7 +93,6 @@ void func_8020455C(void) {
         gMusicAlSeqFile = alHeapDBAlloc(0, 0, gAudioHeap, 1, sp168);
         func_8022B460(gMusicAlSeqFile, sp16C, sp168);
         alSeqFileNew(gMusicAlSeqFile, sp16C);
-        var_s0 = 0;
         var_v0 = 0;
         temp_a2 = *(s16 *)((u8 *)gMusicAlSeqFile + 2);
         if (temp_a2 > 0) {
@@ -111,5 +112,5 @@ void func_8020455C(void) {
         gMusicSeqDataBuf = alHeapDBAlloc(0, 0, gAudioHeap, 1, var_s0);
         return;
     }
-    func_80231A24(sStrUvAudioNoMidiSequences);
+    debugPrintf(sStrUvAudioNoMidiSequences);
 }

@@ -1,4 +1,4 @@
-s32 func_80231A24();
+s32 debugPrintf();
 extern void *gChanState;
 extern char sUvEnvNotInDatasetMsgAlt[];
 extern char sUvEnvUnknownPropertyMsgAlt[];
@@ -21,7 +21,7 @@ void func_8021D228(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
     s1 = *temp;
     ap = (u32)&arg1_entry;
     if (s1 == NULL) {
-        func_80231A24(sUvEnvNotInDatasetMsgAlt, arg0_entry);
+        debugPrintf(sUvEnvNotInDatasetMsgAlt, arg0_entry);
         return;
     }
     for (;;) {
@@ -58,7 +58,7 @@ void func_8021D228(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
             break;
         case 0:
         default:
-            func_80231A24(sUvEnvUnknownPropertyMsgAlt, type);
+            debugPrintf(sUvEnvUnknownPropertyMsgAlt, type);
             break;
         }
     }

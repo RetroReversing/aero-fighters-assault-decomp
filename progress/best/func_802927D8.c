@@ -1,7 +1,7 @@
 extern s32 D_8032B734;
 extern f32 D_8033F27C;
 extern f32 D_8033F280;
-f32 func_80316B10(void *a, s32 b, f32 c, f32 d);
+f32 scaleByLevelGap(void *a, s32 b, f32 c, f32 d);
 s32 func_8021B240(s32, s32, s32, s32);
 s32 func_8021B6D4(s32, s32, void *);
 s32 func_8021BA1C(s32, s32);
@@ -34,7 +34,7 @@ s32 func_802927D8(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
         if (id == *(s32 *)(p + 0x2A4))
         {
             found = 1;
-            fv = func_80316B10(arg0, 0x40A00000, arg2, arg1);
+            fv = scaleByLevelGap(arg0, 0x40A00000, arg2, arg1);
             fs2 = fv;
             if (*(f32 *)(p + 0x2B8) > 0.0f)
             {
@@ -64,7 +64,7 @@ s32 func_802927D8(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
                 if (id == *(s32 *)(p + 0x28C))
                 {
                     found = 1;
-                    fv = func_80316B10(arg0, 0x40400000, arg2, arg1);
+                    fv = scaleByLevelGap(arg0, 0x40400000, arg2, arg1);
                     fs2 = fv;
                     if (*(f32 *)(p + 0x298) > 0.0f)
                     {
@@ -88,7 +88,7 @@ s32 func_802927D8(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
     }
     if (found == 0 && id == *(s32 *)(arg0 + 4))
     {
-        fs2 = func_80316B10(arg0, *(s32 *)(arg0 + 0x44), arg2, arg1);
+        fs2 = scaleByLevelGap(arg0, *(s32 *)(arg0 + 0x44), arg2, arg1);
     }
     *(f32 *)(arg0 + 0x4C) = *(f32 *)(arg0 + 0x4C) - fs2;
     if (*(f32 *)(arg0 + 0x4C) < 2.0f)

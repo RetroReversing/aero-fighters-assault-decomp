@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8022AA40(void); /* matched callee */
-void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
+void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 f32 func_8022AE1C(f32, f32);                        /* extern */
-M2C_UNK func_802D0154();    /* extern */
+M2C_UNK mtxRotateAxis();    /* extern */
 f32 func_803003A4(f32);                             /* extern */
 extern f32 D_80342CF8;
 extern f32 D_80342CFC;
@@ -111,7 +111,7 @@ void func_802D2ED0(u8 *arg0, f32 arg1, f32 arg2) {
     math_mtx4Identity(temp_a0);
     M2C_FIELD(arg0, f32 *, 0x5C) = (f32) (func_803003A4(sp50[7] + D_80342D00) * M2C_FIELD(arg0, f32 *, 0xE0));
     M2C_FIELD(arg0, f32 *, 0x60) = (f32) (func_803003A4(sp50[7]) * M2C_FIELD(arg0, f32 *, 0xE0));
-    func_802D0154(temp_a0, sp50[7], M2C_BITS_F32(122U));
+    mtxRotateAxis(temp_a0, sp50[7], M2C_BITS_F32(122U));
     temp_t8 = M2C_FIELD(arg0, u32 *, 0xC0);
     switch (temp_t8) {
     case 0:
@@ -121,8 +121,8 @@ void func_802D2ED0(u8 *arg0, f32 arg1, f32 arg2) {
         temp_fv1_2 = sp50[4] * M2C_FIELD(arg0, f32 *, 0xF4);
         sp50[6] = temp_fv1_2;
         sp50[5] = sp50[3] * M2C_FIELD(arg0, f32 *, 0xF8);
-        func_802D0154(sp38, temp_fv1_2, M2C_BITS_F32(120U));
-        func_802D0154(sp38, sp50[5], M2C_BITS_F32(121U));
+        mtxRotateAxis(sp38, temp_fv1_2, M2C_BITS_F32(120U));
+        mtxRotateAxis(sp38, sp50[5], M2C_BITS_F32(121U));
         var_ft0 = M2C_FIELD(arg0, f32 *, 0x108) + (sp50[2] * M2C_FIELD(arg0, f32 *, 0x104));
 block_37:
         M2C_FIELD(arg0, f32 *, 0x64) = var_ft0;
@@ -149,8 +149,8 @@ block_37:
         temp_ft5 = temp_ft2 + sp50[1];
         sp50[6] = temp_ft5;
         sp50[5] = sp50[3] * M2C_FIELD(arg0, f32 *, 0xF8);
-        func_802D0154(sp38, temp_ft5, M2C_BITS_F32(120U));
-        func_802D0154(sp38, sp50[5], M2C_BITS_F32(121U));
+        mtxRotateAxis(sp38, temp_ft5, M2C_BITS_F32(120U));
+        mtxRotateAxis(sp38, sp50[5], M2C_BITS_F32(121U));
         temp_fv0_2 = M2C_FIELD(arg0, f32 *, 0x114);
         temp_fv1_4 = temp_fv0_2 * D_80342D20 * arg2;
         M2C_FIELD(arg0, f32 *, 0x10C) = temp_fv1_4;
@@ -175,8 +175,8 @@ block_37:
         temp_fv1_6 = (sp50[4] * M2C_FIELD(arg0, f32 *, 0xF4)) + sp50[1];
         sp50[5] = sp50[3] * M2C_FIELD(arg0, f32 *, 0xF8);
         sp50[6] = temp_fv1_6;
-        func_802D0154(sp38, temp_fv1_6, M2C_BITS_F32(120U));
-        func_802D0154(sp38, sp50[5], M2C_BITS_F32(121U));
+        mtxRotateAxis(sp38, temp_fv1_6, M2C_BITS_F32(120U));
+        mtxRotateAxis(sp38, sp50[5], M2C_BITS_F32(121U));
         temp_fv0_4 = M2C_FIELD(arg0, f32 *, 0x114);
         temp_fv1_7 = -temp_fv0_4 * D_80342D28 * arg2;
         M2C_FIELD(arg0, f32 *, 0x10C) = temp_fv1_7;
@@ -209,8 +209,8 @@ block_37:
             temp_fa0_3 = sp50[4] * M2C_FIELD(arg0, f32 *, 0xF4) * temp_fv1_8;
             sp50[6] = temp_fa0_3;
             sp50[5] = sp50[3] * M2C_FIELD(arg0, f32 *, 0xF8);
-            func_802D0154(M2C_PTR_FROM_F32(f32 *, temp_fa0_3), M2C_BITS_F32(sp38), temp_fa0_3, 0x78);
-            func_802D0154(sp38, sp50[5], M2C_BITS_F32(121U));
+            mtxRotateAxis(M2C_PTR_FROM_F32(f32 *, temp_fa0_3), M2C_BITS_F32(sp38), temp_fa0_3, 0x78);
+            mtxRotateAxis(sp38, sp50[5], M2C_BITS_F32(121U));
             temp_fv0_6 = sp48 - 1.0f;
             temp_v0_2 = M2C_FIELD(arg0, s32 *, 0xDC);
             if ((temp_v0_2 == 0x28) || (temp_v0_2 == 0x29)) {
@@ -229,5 +229,5 @@ block_37:
     }
     temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0xD8);
     M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, f32), 0x84)(M2C_FIELD(temp_v0_3, s16 *, 0x80) + arg0, D_80342D40 * sp50[6]);
-    func_802CF148(sp38, sp50, sp50, sp50, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
+    mtxGetPosAndAngles(sp38, sp50, sp50, sp50, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
 }

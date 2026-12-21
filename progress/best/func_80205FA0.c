@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_80205C7C(s32, f32, f32, f32, f32, f32, f32); /* matched callee */
 s32 func_80206BE4();                            /* extern */
-s32 func_80206D04(void *, s32, f32, f32);   /* extern */
+s32 drawPendingEntries(void *, s32, f32, f32);   /* extern */
 s32 func_802073D8(void *);                      /* extern */
 s32 func_8021BE28(void *, s32);             /* extern */
 s32 func_8021C1F0(void *);                      /* extern */
@@ -217,8 +217,8 @@ void func_80205FA0(s32 arg0) {
             func_80220534(0);
             sp74[1] = gPendingEntryCountA;
             func_80206BE4();
-            func_80206D04(temp_s0, 0, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24), 1e12f);
-            func_80206D04(temp_s0, 1, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24), 1e12f);
+            drawPendingEntries(temp_s0, 0, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24), 1e12f);
+            drawPendingEntries(temp_s0, 1, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24), 1e12f);
             func_802206A0();
             func_802223E0(arg0);
             func_80205C7C((s32) ((s32) temp_s0 - (s32) gChanRecords) / 728, sp80[5], sp80[4], sp80[3], sp80[2], sp80[1], sp80[0]);
@@ -227,15 +227,15 @@ void func_80205FA0(s32 arg0) {
             if (sp74[1] != gPendingEntryCountA) {
                 func_80206BE4();
             }
-            func_80206D04(temp_s0, 0, 0.0f, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24));
-            func_80206D04(temp_s0, 1, 0.0f, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24));
+            drawPendingEntries(temp_s0, 0, 0.0f, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24));
+            drawPendingEntries(temp_s0, 1, 0.0f, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24));
         } else {
             if (spA0 != NULL) {
                 func_80231EE0(*(void **)&sFadeBlendThreshold, temp_s0, M2C_BITS_F32(spA0), 0);
             }
             func_80206BE4();
-            func_80206D04(temp_s0, 0, -1.0f, 1e12f);
-            func_80206D04(temp_s0, 1, -1.0f, 1e12f);
+            drawPendingEntries(temp_s0, 0, -1.0f, 1e12f);
+            drawPendingEntries(temp_s0, 1, -1.0f, 1e12f);
         }
         if (sp74[0] != 0) {
             func_8021D44C(arg0, (*(u16 *)((s8 *)temp_s0 + 2)));

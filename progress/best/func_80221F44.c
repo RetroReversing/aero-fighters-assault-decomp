@@ -22,4 +22,3 @@ void func_80221F44(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
   }
   while (0);
 }
-

@@ -20,7 +20,7 @@ void func_80301C20(s32, u8); /* matched callee */
 f32 func_80302D48(s32, s32); /* matched callee */
 s32 func_80201388();                                /* extern */
 f64 func_80207130(M2C_UNK);                         /* extern */
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8032A1B4;
 
 typedef struct {
@@ -57,7 +57,7 @@ int *__repair_home3 = &arg3;
         }
         var_s0 = (((Rec_func_80301C74_arg0 *) arg0)->m2020) & 0xFF;
         if (M2C_FIELD((arg0 + ((((Rec_func_80301C74_arg0 *) arg0)->m2020) << 5)), s32 *, 0x18) >= (*__repair_home3)) {
-            func_80231A24(&D_8032A1B4);
+            debugPrintf(&D_8032A1B4);
             return 0;
         }
         goto block_5;

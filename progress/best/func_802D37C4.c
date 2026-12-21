@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 f32 func_8022AA40(void); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 f32 func_8023499C();                        /* extern */
-M2C_UNK func_802D0154(f32 *, f32, M2C_UNK);         /* extern */
+M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 f32 func_803003A4(f32);                             /* extern */
 extern f32 D_80342E24[];
 extern f32 D_80342E28;
@@ -116,10 +116,10 @@ void func_802D37C4(u8 *arg0, f32 arg1_in, f32 arg2) {
         (((Rec_func_802D37C4_arg0 *) arg0)->m5C) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->mE0) + (((Rec_func_802D37C4_arg0 *) arg0)->mEC));
         (((Rec_func_802D37C4_arg0 *) arg0)->m60) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->mE4) + (((Rec_func_802D37C4_arg0 *) arg0)->mF0));
         (((Rec_func_802D37C4_arg0 *) arg0)->m64) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->mE8) + (((Rec_func_802D37C4_arg0 *) arg0)->mF4));
-        func_802D0154((arg0 + 0x2C), (((Rec_func_802D37C4_arg0 *) arg0)->m20), 0x7A);
+        mtxRotateAxis((arg0 + 0x2C), (((Rec_func_802D37C4_arg0 *) arg0)->m20), 0x7A);
         temp_fs0 = D_80342E30;
-        func_802D0154((arg0 + 0x2C), (((Rec_func_802D37C4_arg0 *) arg0)->m100) * temp_fs0, 0x78);
-        func_802D0154((arg0 + 0x2C), (((Rec_func_802D37C4_arg0 *) arg0)->mF8) * temp_fs0, 0x79);
+        mtxRotateAxis((arg0 + 0x2C), (((Rec_func_802D37C4_arg0 *) arg0)->m100) * temp_fs0, 0x78);
+        mtxRotateAxis((arg0 + 0x2C), (((Rec_func_802D37C4_arg0 *) arg0)->mF8) * temp_fs0, 0x79);
         return;
     }
     if (((((Rec_func_802D37C4_arg0 *) arg0)->mDC)) == 0x2A) {
@@ -127,7 +127,7 @@ void func_802D37C4(u8 *arg0, f32 arg1_in, f32 arg2) {
         if (arg1 < 120.0f) {
             
             math_mtx4Identity((arg0 + 0x2C));
-            func_802D0154((arg0 + 0x2C), (((Rec_func_802D37C4_arg0 *) arg0)->m20), 0x7A);
+            mtxRotateAxis((arg0 + 0x2C), (((Rec_func_802D37C4_arg0 *) arg0)->m20), 0x7A);
             temp_fv0 = arg1 - 120.0f;
             (((Rec_func_802D37C4_arg0 *) arg0)->mE0) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->mE0) + ((((Rec_func_802D37C4_arg0 *) arg0)->m10) * arg2));
             (((Rec_func_802D37C4_arg0 *) arg0)->m5C) = (f32) ((((Rec_func_802D37C4_arg0 *) arg0)->mE0) - (temp_fv0 * D_80342E34[0] * temp_fv0));

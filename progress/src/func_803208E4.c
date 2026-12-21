@@ -7,7 +7,7 @@ f32 func_80320670();
 s32 func_803206A8();
 s32 func_803206F4();
 s32 func_8032072C();
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern s32 D_8033E63C;
 extern f32 D_8034796C;
 extern f32 D_80347970;
@@ -22,7 +22,7 @@ void func_803208E4(u8 *arg0, s32 arg1, s32 arg2)
   switch (arg1)
   {
     case 5:
-      if (((D_8032AA80 == 1) || (D_8032AA80 == 2)) || (D_8032AA80 == 6))
+      if (((sGameMode == 1) || (sGameMode == 2)) || (sGameMode == 6))
     {
       sp47 = 0x20;
       sp40 = D_8034796C;

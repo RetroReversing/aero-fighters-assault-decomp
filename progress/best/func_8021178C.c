@@ -1,4 +1,4 @@
-s32 func_80231A24();
+s32 debugPrintf();
 extern void *gChanState;
 extern char sUvModelGetPropsModelUndefinedMsg[];
 extern char sUvModelGetPropsUnknownTypeMsg[];
@@ -32,7 +32,7 @@ void func_8021178C(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
     temp_s2 = *((s32 *) ((*((s32 *) (((char *) gChanState) + 0x1C))) + (arg0 * 4)));
     if (temp_s2 == NULL)
     {
-      func_80231A24(sUvModelGetPropsModelUndefinedMsg);
+      debugPrintf(sUvModelGetPropsModelUndefinedMsg);
       return;
     }
     loop_4:
@@ -97,7 +97,7 @@ void func_8021178C(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
       case 0:
 
       default:
-        func_80231A24(sUvModelGetPropsUnknownTypeMsg, temp_a1);
+        debugPrintf(sUvModelGetPropsUnknownTypeMsg, temp_a1);
         goto loop_4;
 
     }

@@ -1,9 +1,9 @@
 void copy_matrix(void *, void *);
 void func_802C11F8(void *, f32, f32, f32);
-void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void math_mtx4Identity(float *);
 f64 func_80207130();
-s32 func_802D0154();
+s32 mtxRotateAxis();
 
 void func_802C0FC4(u8 *arg0, void *arg1) {
     f32 *temp_s2;
@@ -25,12 +25,12 @@ void func_802C0FC4(u8 *arg0, void *arg1) {
     *(f32 *) (arg0 + 0x6D0) = *(f32 *) ((u8 *) arg1 + 0x38);
     copy_matrix(arg0 + 0x658, arg1);
     *(f32 *) (arg0 + 0x75C) = (f32) func_80207130(0);
-    func_802CF148(arg1, &sp54, &sp54, &sp54, (f32 *) &sp50, &sp4C, &sp48);
+    mtxGetPosAndAngles(arg1, &sp54, &sp54, &sp54, (f32 *) &sp50, &sp4C, &sp48);
     *(s8 *) (arg0 + 0x438) = 0;
-    func_802D0154(temp_s2, sp50, 0x7A);
-    func_802D0154(temp_s2, 0x3F490FE0, 0x78);
+    mtxRotateAxis(temp_s2, sp50, 0x7A);
+    mtxRotateAxis(temp_s2, 0x3F490FE0, 0x78);
     temp_v0 = *(void **) (arg0 + 0xB0);
-    ((void (*)(void *, s32))(*(s32 **)((u8 *) temp_v0 + 0x1C)))(*(s16 *) ((u8 *) temp_v0 + 0x18) + arg0, 0);
+    ((void (*)(void *, f32))(*(s32 **)((u8 *) temp_v0 + 0x1C)))(*(s16 *) ((u8 *) temp_v0 + 0x18) + arg0, 0.0f);
     *(s16 *) (arg0 + 0x8A) = 0x64;
     *(f32 *) (arg0 + 0x8C) = 0.5f;
     sp54 = 1.0f;

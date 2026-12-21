@@ -1,9 +1,9 @@
-f32 func_80234AF0();
+f32 randomFloat();
 f32 func_802CF450(f32, f32);
 f32 func_802D25D8(s32);
 f32 func_80317E40(void *, s32);
 f32 func_8031801C(void *, s32);
-f32 func_803185F8(void *, s32);
+f32 objAngleToTarget(void *, s32);
 extern f32 D_8032AA78;
 extern f32 D_8032AA7C;
 extern f32 D_80343D70;
@@ -34,7 +34,7 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
   s32 var_v1;
   register f32 temp_fv0;
   f32 temp_fv1;
-  sp3C = func_803185F8(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
+  sp3C = objAngleToTarget(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
   temp_v0 = *((s32 *) (((char *) arg0) + 0x14));
   temp_fa1 = func_80317E40(arg0, *((s32 *) (((char *) arg0) + 0xD8)));
   if ((*((s32 *) (((char *) arg0) + 0x14))) == 2)
@@ -56,7 +56,7 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
     if (((sp3C - 1) < ((sp34 * 2.0) - 1)) || (sp3C < 200.0f))
     {
       *((s32 *) (((char *) arg0) + 0x40)) = 0;
-      temp_ft3 = (func_80234AF0() - 0.5f) * 400.0f;
+      temp_ft3 = (randomFloat() - 0.5f) * 400.0f;
       *((u8 *) (((char *) arg0) + 0x104)) = 0U;
       *((f32 *) (((char *) arg0) + 0x5CC)) = (f32) (1000.0f + temp_ft3);
       *((f32 *) (((char *) arg0) + 0x9C)) = __repair_fzero;
@@ -119,7 +119,7 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
   else
   {
     *((f32 *) (((char *) arg0) + 0x9C)) = __repair_fzero;
-    if ((((func_80234AF0() - 0.5f) * 1000.0f) + 2000.0f) < sp3C)
+    if ((((randomFloat() - 0.5f) * 1000.0f) + 2000.0f) < sp3C)
     {
       temp_fv0_2 = (-(*((f32 *) (((char *) arg0) + 0x10C)))) * (2.0f * 1.0f);
       *((f32 *) (((char *) arg0) + 0x9C)) = temp_fv0_2;
@@ -132,7 +132,7 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
       {
         *((f32 *) (((char *) arg0) + 0x9C)) = -1.0f;
       }
-      temp_ft5 = (func_80234AF0() - 0.5f) * D_80343D7C;
+      temp_ft5 = (randomFloat() - 0.5f) * D_80343D7C;
       *((f32 *) (((char *) arg0) + 0x98)) = (f32) ((temp_ft5 + D_80343D80) * (*((f32 *) (((char *) arg0) + 0x8C))));
       *((u8 *) (((char *) arg0) + 0x104)) = 1U;
     }

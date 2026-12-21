@@ -1,15 +1,15 @@
-s32 func_8021F35C();
-s32 func_8021F4E4();
-s32 func_8021FCD0();
+s32 geomVtxRecAppend();
+s32 uvVtxSavePos();
+s32 uvVtxEndPoly();
 s32 func_8022149C();
 s32 func_80221B2C();
 s32 func_802230E4();
-s32 func_8022331C();
-s32 func_8022337C();
+s32 uvGfxStatePush();
+s32 uvGfxStatePop();
 s32 func_802233EC();
-s32 func_8022342C();
+s32 uvGfxStateClearFlags();
 s32 func_8022970C();
-s32 func_8022A848(s32, s32, s32, s32, f32);
+s32 math_mtx4Ortho(s32, s32, s32, s32, f32);
 extern s32 gDebugBitWord[];
 void func_80231268(void)
 {
@@ -24,20 +24,20 @@ void func_80231268(void)
   char sp74[0x2E];
   s32 var_s7;
   unsigned var_s6;
-  func_8022331C();
+  uvGfxStatePush();
   func_802233EC(0xFFF);
-  func_8022342C(0xB00000);
-  func_8022A848(sp74, 0, 0x43A00000, 0, 240.0f);
+  uvGfxStateClearFlags(0xB00000);
+  math_mtx4Ortho(sp74, 0, 0x43A00000, 0, 240.0f);
   func_80221B2C(sp74);
   func_8022970C(sp74);
   func_8022149C(sp74);
-  func_8021F4E4();
-  func_8021F35C(0xF, 0xF, 0, 0, 0, 0, 0x80, 0, 0xFF);
-  func_8021F35C(0x50, 0xF, 0, 0, 0, 0, 0x80, 0, 0xFF);
-  func_8021F35C(0x50, 0x8C, 0, 0, 0, 0, 0x80, 0, 0xFF);
-  func_8021F35C(0xF, 0x8C, 0, 0, 0, 0, 0x80, 0, 0xFF);
+  uvVtxSavePos();
+  geomVtxRecAppend(0xF, 0xF, 0, 0, 0, 0, 0x80, 0, 0xFF);
+  geomVtxRecAppend(0x50, 0xF, 0, 0, 0, 0, 0x80, 0, 0xFF);
+  geomVtxRecAppend(0x50, 0x8C, 0, 0, 0, 0, 0x80, 0, 0xFF);
+  geomVtxRecAppend(0xF, 0x8C, 0, 0, 0, 0, 0x80, 0, 0xFF);
   spBA = 0;
-  func_8021FCD0();
+  uvVtxEndPoly();
   do
   {
     temp_s5 = 0x1F - spBA;
@@ -53,7 +53,7 @@ void func_80231268(void)
       var_s7 = 0;
       var_fp = 0;
     }
-    func_8021F4E4();
+    uvVtxSavePos();
     temp_s3 = ((spBA % 4) * 0xF) + 0x14;
     do
     {
@@ -68,19 +68,19 @@ void func_80231268(void)
       while (0);
     }
     while (0);
-    func_8021F35C(temp_s3, temp_s4, 0, 0, 0, var_fp, var_s7, var_s6, 0xFF);
+    geomVtxRecAppend(temp_s3, temp_s4, 0, 0, 0, var_fp, var_s7, var_s6, 0xFF);
     temp_s6 = temp_s3 + 0xA;
-    func_8021F35C(temp_s6, temp_s4, 0, 0, 0, var_fp, var_s7, var_s6, 0xFF);
+    geomVtxRecAppend(temp_s6, temp_s4, 0, 0, 0, var_fp, var_s7, var_s6, 0xFF);
     temp_s5_2 = temp_s4 + 0xA;
-    func_8021F35C(((spBA % 4) * 0xF) + 0x14, temp_s5_2, 0, 0, 0, var_fp, var_s7, var_s6, 0xFF);
-    func_8021F35C(temp_s6, temp_s5_2, 0, 0, 0, var_fp, var_s7, var_s6, 0xFF);
-    func_8021FCD0();
+    geomVtxRecAppend(((spBA % 4) * 0xF) + 0x14, temp_s5_2, 0, 0, 0, var_fp, var_s7, var_s6, 0xFF);
+    geomVtxRecAppend(temp_s6, temp_s5_2, 0, 0, 0, var_fp, var_s7, var_s6, 0xFF);
+    uvVtxEndPoly();
     temp_s7 = spBA + 1;
     spBA = temp_s7;
     temp_s7 = spBA;
   }
   while (0x20 > temp_s7);
   func_802230E4();
-  func_8022337C();
+  uvGfxStatePop();
 }
 

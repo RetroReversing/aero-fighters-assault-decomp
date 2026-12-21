@@ -30,14 +30,14 @@ void func_80319220(s32, s32); /* matched callee */
 s32 func_802AEDD4(void *, M2C_UNK);                 /* extern */
 s32 func_802B0004(void *, f32);                     /* extern */
 s32 func_802B01E0(void *, M2C_UNK);                 /* extern */
-M2C_UNK func_802B02B0(void *, f32, s32 *, s32 *);   /* extern */
+M2C_UNK classifyOffsetBand(void *, f32, s32 *, s32 *);   /* extern */
 f32 func_802CF450(f32, f32);                        /* extern */
 M2C_UNK func_802E327C(void *, f32, f32);            /* extern */
 f32 func_80317ED4(void *, f32, M2C_UNK, M2C_UNK);   /* extern */
 f32 func_80318100(s32, s32);                        /* extern */
 f32 func_80318490(s32, s32);                        /* extern */
 extern u8 D_80327BB4;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern u8 *D_8032B734;
 extern f32 D_80343E20[];
 extern f32 D_80343E24;
@@ -107,9 +107,9 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
     temp_v1 = temp;
     temp_a3 = M2C_FIELD(temp_v1, M2C_UNK **, 0xD8);
     M2C_FIELD(temp_a3, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_a3, s16 *, 0x10) + temp_v1, &sp94);
-    sp70 = (s32) D_8032AA80;
+    sp70 = (s32) sGameMode;
     sp8C = spC8;
-    if ((D_8032AA80 == 3) || ((D_8032AA80 == 0xD) && (M2C_FIELD(D_8032B734, s32 *, 0x7168) == 4))) {
+    if ((sGameMode == 3) || ((sGameMode == 0xD) && (M2C_FIELD(D_8032B734, s32 *, 0x7168) == 4))) {
         temp_fv0 = D_80343E20[0] * (&arg1)[0];
         var_fa1 = (-4000.0f + temp_fv0) - D_80343E24;
         temp_fa0 = (4000.0f + temp_fv0) - D_80343E28;
@@ -167,7 +167,7 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
                     temp_t7 = func_802AEDD4(D_8032B734, 1);
                     sp58 = func_802B0004(D_8032B734, func_80318490(temp_t7, func_802AEE00(D_8032B734)));
                     temp_t7 = func_802AEDD4(D_8032B734, 1);
-                    func_802B02B0(D_8032B734, func_80318100(temp_t7, func_802AEE00(D_8032B734)), &sp54, &sp50);
+                    classifyOffsetBand(D_8032B734, func_80318100(temp_t7, func_802AEE00(D_8032B734)), &sp54, &sp50);
                     func_80302908(D_8032B734 + 0x8F4, 0x88, 0.05f, 1.0f);
                     func_80302908(D_8032B734 + 0x8F4, sp5C, 0.05f, 1.0f);
                     func_80302908(D_8032B734 + 0x8F4, 0x96, 0.05f, 1.0f);

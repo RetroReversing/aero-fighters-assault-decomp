@@ -12,7 +12,7 @@ s32 func_8029FB20(void *);
 f32 func_802AEE88(u8 *, s32, s32);
 s32 func_803207A4(void *, s32);
 s32 func_803208E4(void *, s32, void *);
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern u8 *D_8033E63C;
 extern f32 D_80340778;
 extern f32 D_8034077C;
@@ -118,7 +118,7 @@ s32 __repair_phase_sp7C;
             var_fv0 = -var_fv0;
         }
         func_8022A0D0(spA0, var_fv0 + (((Rec_func_8029FDA4_var_s0 *) var_s0)->m1E0), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m240), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m2A0));
-        if ((func_80309D2C() == 0) && (D_8032AA80 != 7)) {
+        if ((func_80309D2C() == 0) && (sGameMode != 7)) {
             temp_fv0 = func_802AEE88(D_8033E63C, (((Rec_func_8029FDA4_arg0 *) arg0)->mB0), (((Rec_func_8029FDA4_arg0 *) arg0)->mB4));
             temp_fs0 = (((Rec_func_8029FDA4_arg0 *) arg0)->m5C);
             if (((((Rec_func_8029FDA4_arg0 *) arg0)->mB8) - temp_fv0) <= ((__repair_pin_1 = 10.0f) + ((__repair_pin_2 = 5.0f) * temp_fs0))) {

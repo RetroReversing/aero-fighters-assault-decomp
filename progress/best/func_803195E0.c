@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_80317D90(s32);                             /* extern */
 f32 func_80318340(s32);                             /* extern */
 f32 func_80318490(void *, s32);                     /* extern */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern u8 *D_8032B734;
 extern f32 D_80347614;
 extern f32 D_80347618;
@@ -46,7 +46,7 @@ void *func_803195E0(void *arg0) {
     u8 *var_v0_2;
 
     var_s3 = NULL;
-    if (D_8032AA80 == 0xC) {
+    if (sGameMode == 0xC) {
         var_v0 = 1;
     } else {
         var_v0 = 0;

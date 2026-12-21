@@ -22,7 +22,7 @@ M2C_UNK func_80207210(M2C_UNK);                     /* extern */
 s32 func_8022CA28(M2C_UNK *);                       /* extern */
 M2C_UNK func_8022D560(); /* extern */
 M2C_UNK func_80230F68(M2C_UNK);                     /* extern */
-M2C_UNK func_80231A24(M2C_UNK *);                   /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 s32 func_80231C58(s32, M2C_UNK *, M2C_UNK *);       /* extern */
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);           /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
@@ -66,7 +66,7 @@ void *temp_v0_3;
     int temp2;
 
     if (gGfxBeginFlag == 0) {
-        func_80231A24(&sUvGfxEndNotBegunMsg);
+        debugPrintf(&sUvGfxEndNotBegunMsg);
         return;
     }
     do {

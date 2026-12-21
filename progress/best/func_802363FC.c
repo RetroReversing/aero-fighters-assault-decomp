@@ -1,4 +1,4 @@
-/* Partial candidate from function #141733921027 in project #33; rechecked locally. */
+/* Partial candidate from function #369367188561 in project #86; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
 s32 __CSPPostNextSeqEvent(void *);              /* extern */
@@ -8,7 +8,7 @@ s32 __seqpStopOsc(void *, s32 *);           /* extern */
 s32 __unmapVoice(void *, s32 *);            /* extern */
 s32 __voiceNeedsNoteKill(void *, s32 *, s32); /* extern */
 s32 __vsDelta(s32 *, s32);                      /* extern */
-s16 __vsVol(s32 *, void *);                     /* extern */
+s32 __vsVol(s32 *, void *);                     /* extern */
 s32 alCSeqNextEvent(s32 *, s16 *);          /* extern */
 s32 alEvtqFlushType(s32, s32);              /* extern */
 s32 alEvtqNextEvent(s32, s32);                      /* extern */
@@ -22,18 +22,12 @@ s32 func_802359FC();                            /* extern */
 s32 func_80235BCC();                            /* extern */
 extern f32 gSeqDefaultTempoUsPerBeat;
 
+typedef struct { unsigned char pad[44]; int value; } __repair_field_2C;
 void func_802363FC(void *arg0, f32 unused_parameter) {
-  s32 sp8C_b1_;
-    s16 __repair_narrow_0;
-  s32 sp8C_b1;
-    u8 sp98;
-    s32 sp94;
     s32 *sp90;
-    f32 sp78;
-    s16 sp8C;
-    s16 sp58;
-    s32 sp4C[2];
-    s32 *temp_a0;
+    s16 __repair_narrow_0;
+  s32 *temp_a0;
+    u8 sp98;
     s32 *temp_a1;
     s32 *temp_a1_2;
     s32 *temp_s0_2;
@@ -41,19 +35,26 @@ void func_802363FC(void *arg0, f32 unused_parameter) {
     s32 *temp_s0_7;
     s32 *temp_s1;
     s32 *temp_s1_2;
+  s32 sp8C_b1_;
+    s32 sp8C_b1;
+    s16 sp8C[2];
     s32 *temp_s1_4;
     s32 *var_s1;
     s32 *var_s1_2;
     s16 temp_s0_3;
+    f32 sp78;
     s16 temp_s0_5;
     s32 temp_s3;
     unsigned temp_s3_2;
     unsigned long temp_s4;
-    s32 temp_s4_2;
+    
     long temp_v0;
     unsigned int temp_v0_2;
+    s16 sp58;
+    s16 sp58_arm;
     s32 var_s5;
-    u8 temp_s0_4;
+    s32 sp4C[2];
+    
 
     sp4C[1] = (unsigned char *) arg0 + 0x38;
     var_s5 = (unsigned char *) arg0 + 0x48;
@@ -75,9 +76,9 @@ void func_802363FC(void *arg0, f32 unused_parameter) {
                     __CSPPostNextSeqEvent(arg0);
                     break;
                 case 4:                             /* switch 2 */
-                    (*(s32 *)((char *)(arg0) + 0x2C)) = 2;
-                    sp58 = 0x10;
-                    alEvtqPostEvent(var_s5, &sp58, 0x7FFFFFFF);
+                    (((__repair_field_2C *)arg0)->value) = 2;
+                    sp58_arm = 0x10;
+                    alEvtqPostEvent(var_s5, &sp58_arm, 0x7FFFFFFF);
                     break;
                 case 18:                            /* switch 2 */
                 case 19:                            /* switch 2 */
@@ -88,8 +89,8 @@ void func_802363FC(void *arg0, f32 unused_parameter) {
             }
             break;
         case 9:                                     /* switch 1 */
-            sp8C = 9;
-            alEvtqPostEvent(var_s5, &sp8C, (*(s32 *)((char *)(arg0) + 0x5C)));
+            sp8C[0] = 9;
+            alEvtqPostEvent(var_s5, sp8C, (*(s32 *)((char *)(arg0) + 0x5C)));
             break;
         case 5:                                     /* switch 1 */
             temp_a1 = (*(s32 **)((char *)(arg0) + 0x3C));
@@ -107,10 +108,10 @@ void func_802363FC(void *arg0, f32 unused_parameter) {
             if ((*(u8 *)((char *)(temp_s1_2) + 0x34)) == 0) {
                 (*(u8 *)((char *)(temp_s1_2) + 0x34)) = 1U;
             }
-            temp_s3 = (*(s32 *)((char *)(arg0) + 0x40));
-            (*(s32 *)((char *)(temp_s1_2) + 0x24)) = (s32) ((*(s32 *)((char *)(arg0) + 0x1C)) + temp_s3);
+            temp_v0_2 = (*(s32 *)((char *)(arg0) + 0x40));
+            (*(s32 *)((char *)(temp_s1_2) + 0x24)) = (s32) ((*(s32 *)((char *)(arg0) + 0x1C)) + temp_v0_2);
             (*(u8 *)((char *)(temp_s1_2) + 0x30)) = (u8) (*(u8 *)((char *)(arg0) + 0x44));
-            alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), temp_s0_2, __vsVol(temp_s1_2, arg0), temp_s3);
+            alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), temp_s0_2, __vsVol(temp_s1_2, arg0), temp_v0_2);
             break;
         case 22:                                    /* switch 1 */
             temp_s4 = (*(s32 *)((char *)(arg0) + 0x40));
@@ -119,57 +120,58 @@ void func_802363FC(void *arg0, f32 unused_parameter) {
             (*(s8 *)((char *)(temp_s1_2) + 0x36)) = (s8) (u32) sp78;
             temp_s0_3 = __vsVol(temp_s1_2, arg0);
             alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), temp_s1_2 + 1, temp_s0_3, __vsDelta(temp_s1_2, (*(s32 *)((char *)(arg0) + 0x1C))));
-            sp8C = 0x16;
+            sp8C[0] = 0x16;
             sp90 = temp_s1_2;
-            sp94 = temp_s4;
-            alEvtqPostEvent(var_s5, &sp8C, temp_s3);
+            sp8C_b1 = temp_s4;
+            alEvtqPostEvent(var_s5, sp8C, temp_s3);
             break;
         case 23:                                    /* switch 1 */
-            temp_s4_2 = (*(s32 *)((char *)(arg0) + 0x40));
+            temp_s3 = (*(s32 *)((char *)(arg0) + 0x40));
             temp_s1_4 = (*(s32 **)((char *)(arg0) + 0x3C));
-            temp_s0_4 = (*(u8 *)((char *)(arg0) + 0x44));
-            temp_v0_2 = (*(s32 (**)(s32, f32 *))((char *)(arg0) + 0x74))(temp_s4_2, &sp78);
+            temp_s4 = (*(u8 *)((char *)(arg0) + 0x44));
+            temp_v0_2 = (*(s32 (**)(s32, f32 *))((char *)(arg0) + 0x74))(temp_s3, &sp78);
             (*(f32 *)((char *)(temp_s1_4) + 0x2C)) = sp78;
-            alSynSetPitch((*(s32 *)((char *)(arg0) + 0x14)), temp_s1_4 + 1, (*(f32 *)((char *)(((*(s32 *)((char *)(arg0) + 0x60)) + (temp_s0_4 * 0x10))) + 0xC)) * ((*(f32 *)((char *)(temp_s1_4) + 0x28)) * (*(f32 *)((char *)(temp_s1_4) + 0x2C))));
+            alSynSetPitch((*(s32 *)((char *)(arg0) + 0x14)), temp_s1_4 + 1, (*(f32 *)((char *)(((*(s32 *)((char *)(arg0) + 0x60)) + (temp_s4 * 0x10))) + 0xC)) * ((*(f32 *)((char *)(temp_s1_4) + 0x28)) * (*(f32 *)((char *)(temp_s1_4) + 0x2C))));
             sp8C_b1_ = 0x17;
             sp90 = temp_s1_4;
-            sp94 = temp_s4_2;
-            sp98 = temp_s0_4;
+            sp8C_b1 = temp_s3;
+            sp98 = temp_s4;
             alEvtqPostEvent(var_s5, &sp8C_b1_, temp_v0_2);
             break;
         case 2:                                     /* switch 1 */
         case 21:                                    /* switch 1 */
             sp4C[0] = var_s5;
-            func_80235BCC();
-            break;
+            func_80235BCC(var_s5);
+            return;
         case 7:                                     /* switch 1 */
             sp4C[0] = var_s5;
             func_802359FC();
-            break;
+            return;
         case 10:                                    /* switch 1 */
             var_s1 = (*(s32 **)((char *)(arg0) + 0x64));
             __repair_narrow_0 = (s16) (*(s32 **)((char *)(arg0) + 0x3C));
             (*(s16 *)((char *)(arg0) + 0x32)) = __repair_narrow_0;
             if (var_s1 != NULL) {
+                s16 temp_s0_3_a2;
+                s16 temp_s0_3_a1;
                 do {
-                    temp_s0_3 = __vsVol(var_s1, arg0);
-                    alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), var_s1 + 1, temp_s0_3, __vsDelta(var_s1, (*(s32 *)((char *)(arg0) + 0x1C))));
+                    temp_s0_3_a2 = __vsVol(var_s1, arg0);
+                    alSynSetVol((*(s32 *)((char *)(arg0) + 0x14)), var_s1 + 1, temp_s0_3_a2, __vsDelta(var_s1, (*(s32 *)((char *)(arg0) + 0x1C))));
                     var_s1 = *var_s1;
                 } while (var_s1 != NULL);
             }
             break;
         case 15:                                    /* switch 1 */
-            if ((*(s32 *)((char *)(arg0) + 0x2C)) != 1) {
-                (*(s32 *)((char *)(arg0) + 0x2C)) = 1;
+            if ((((__repair_field_2C *)arg0)->value) != 1) {
+                (((__repair_field_2C *)arg0)->value) = 1;
                 __CSPPostNextSeqEvent(arg0);
             }
             break;
         case 16:                                    /* switch 1 */
-            if ((*(s32 *)((char *)(arg0) + 0x2C)) == 2) {
+            if ((((__repair_field_2C *)arg0)->value) == 2) {
                 if ((*(s32 **)((char *)(arg0) + 0x64)) != NULL) {
-                    s32 *temp_a1_a1;
                     do {
-                        temp_a1_a1 = (void *) (*(s32 **)((char *)(arg0) + 0x64)); temp_s0_6 = (u32) temp_a1_a1 + 4;
+                        temp_s0_2 = (void *) (*(s32 **)((char *)(arg0) + 0x64)); temp_s0_6 = (u32) temp_s0_2 + 4;
                         alSynStopVoice((*(s32 *)((char *)(arg0) + 0x14)), temp_s0_6);
                         do { do { alSynFreeVoice((*(s32 *)((char *)(arg0) + 0x14)), temp_s0_6); } while (0); } while (0);
                         do { do { if ((*(u8 *)((char *)((*(s32 **)((char *)(arg0) + 0x64))) + 0x37)) != 0) {
@@ -178,11 +180,11 @@ void func_802363FC(void *arg0, f32 unused_parameter) {
                         do { do { __unmapVoice(arg0, temp_s0_6); } while (0); } while (0);
                     } while ((*(s32 **)((char *)(arg0) + 0x64)) != NULL);
                 }
-                (*(s32 *)((char *)(arg0) + 0x2C)) = 0;
+                (((__repair_field_2C *)arg0)->value) = 0;
             }
             break;
         case 17:                                    /* switch 1 */
-            if ((*(s32 *)((char *)(arg0) + 0x2C)) == 1) {
+            if ((((__repair_field_2C *)arg0)->value) == 1) {
                 alEvtqFlushType(var_s5, 0x15);
                 alEvtqFlushType(var_s5, 0);
                 alEvtqFlushType(var_s5, 2);
@@ -196,7 +198,7 @@ void func_802363FC(void *arg0, f32 unused_parameter) {
                         var_s1_2 = *var_s1_2;
                     } while (var_s1_2 != NULL);
                 }
-                (*(s32 *)((char *)(arg0) + 0x2C)) = 2;
+                (((__repair_field_2C *)arg0)->value) = 2;
                 sp8C_b1 = 0x10;
                 alEvtqPostEvent(var_s5, &sp8C_b1, 0x7FFFFFFF);
             }

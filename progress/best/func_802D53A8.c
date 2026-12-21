@@ -17,20 +17,20 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80228E64(void *, void *); /* matched callee */
-void func_802297A8(void *, void *, void *); /* matched callee */
+void math_mtx4Mult(void *, void *, void *); /* matched callee */
 void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 void func_8022A47C(s32 *, void *); /* matched callee */
 void func_8022AA40(void); /* matched callee */
 f32 func_80234B48(f32); /* matched callee */
 void func_80234B80(void *); /* matched callee */
 void func_80234D04(void *, void *, f32); /* matched callee */
-void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
+void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 void func_802CF1FC(f32, f32, f32, s32, s32, s32, void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_8022A918(M2C_UNK *, f32, f32, f32, f32); /* extern */
 f32 func_8022AE1C(f32, f32);                        /* extern */
 f32 func_802AEE88(void *, f32, f32);                /* extern */
-M2C_UNK func_802D0154(f32 *, f32, M2C_UNK);         /* extern */
+M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 f32 func_803003A4();                        /* extern */
 extern void *D_803278B4;
 extern f32 D_80343214;
@@ -224,9 +224,9 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     temp_a0 = arg0 + 0x2C;
     if ((((Rec_func_802D53A8_arg0 *) arg0)->mDC) == 0) {
         sp4C = temp_a0;
-        func_802D0154(temp_a0, (((Rec_func_802D53A8_arg0 *) arg0)->m20), 0x7A);
-        func_802D0154(temp_a0, (((Rec_func_802D53A8_arg0 *) arg0)->m24), 0x78);
-        func_802D0154(temp_a0, (((Rec_func_802D53A8_arg0 *) arg0)->m28), 0x79);
+        mtxRotateAxis(temp_a0, (((Rec_func_802D53A8_arg0 *) arg0)->m20), 0x7A);
+        mtxRotateAxis(temp_a0, (((Rec_func_802D53A8_arg0 *) arg0)->m24), 0x78);
+        mtxRotateAxis(temp_a0, (((Rec_func_802D53A8_arg0 *) arg0)->m28), 0x79);
         (((Rec_func_802D53A8_arg0 *) arg0)->mDC) = 1;
     }
     temp_fv0 = (temp_fv1 = (((Rec_func_802D53A8_arg0 *) arg0)->mE0)) * ((((Rec_func_802D53A8_arg0 *) arg0)->m10) / (((Rec_func_802D53A8_arg0 *) arg0)->mA0));
@@ -535,10 +535,10 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 sp88 = 0.0f;
                 sp98 = 1.0f;
                 func_8022A47C(&sp5C, &sp9C);
-                func_802297A8(&sp5C, sp4C, &sp5C);
+                math_mtx4Mult(&sp5C, sp4C, &sp5C);
                 func_80228E64(sp4C, &sp5C);
             }
-            func_802CF148(sp4C, &sp10C, &sp10C, &sp10C, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
+            mtxGetPosAndAngles(sp4C, &sp10C, &sp10C, &sp10C, arg0 + 0x20, arg0 + 0x24, arg0 + 0x28);
             if (sp184 > 2000.0f) {
                 sp184 = 2000.0f;
             }
@@ -585,9 +585,9 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         (((Rec_func_802D53A8_arg0 *) arg0)->m5C) = sp18C;
         (((Rec_func_802D53A8_arg0 *) arg0)->m60) = sp188;
         (((Rec_func_802D53A8_arg0 *) arg0)->m64) = sp184;
-        func_802D0154(sp4C, (((Rec_func_802D53A8_arg0 *) arg0)->m20), 0x7A);
-        func_802D0154(sp4C, (((Rec_func_802D53A8_arg0 *) arg0)->m24), 0x78);
-        func_802D0154(sp4C, (((Rec_func_802D53A8_arg0 *) arg0)->m28), 0x79);
+        mtxRotateAxis(sp4C, (((Rec_func_802D53A8_arg0 *) arg0)->m20), 0x7A);
+        mtxRotateAxis(sp4C, (((Rec_func_802D53A8_arg0 *) arg0)->m24), 0x78);
+        mtxRotateAxis(sp4C, (((Rec_func_802D53A8_arg0 *) arg0)->m28), 0x79);
     }
     func_8022A0D0(sp4C, 0.0f, (((Rec_func_802D53A8_arg0 *) arg0)->m10) * arg2, 0.0f);
     temp_fv0_17 = func_802AEE88(D_803278B4, (((Rec_func_802D53A8_arg0 *) arg0)->m5C), (((Rec_func_802D53A8_arg0 *) arg0)->m60));

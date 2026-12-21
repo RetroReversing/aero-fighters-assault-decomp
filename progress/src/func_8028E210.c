@@ -21,11 +21,11 @@ void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_8021ACB0(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8021B4B0(s32, M2C_UNK, f32 *);         /* extern */
 M2C_UNK func_8021B838(s32, M2C_UNK);                /* extern */
-M2C_UNK func_802297A8(f32 *, f32 *, f32 *);         /* extern */
-M2C_UNK func_802D0154(f32 *, s32, M2C_UNK);         /* extern */
+M2C_UNK math_mtx4Mult(f32 *, f32 *, f32 *);         /* extern */
+M2C_UNK mtxRotateAxis(f32 *, s32, M2C_UNK);         /* extern */
 extern f32 D_80323614[];
 extern f32 D_8032363C[];
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f32 D_8033EF6C;
 extern f32 D_8033EF70;
 extern f32 D_8033EF74;
@@ -38,19 +38,19 @@ void func_8028E210(void *arg0) {
     f32 sp28[16];
     s32 temp_v0;
 
-    if (D_8032AA80 == 0x10) {
+    if (sGameMode == 0x10) {
         M2C_FIELD(arg0, f32 *, 0xCC) = 0.0f;
         M2C_FIELD(arg0, f32 *, 0xD0) = 0.0f;
-        temp_v0 = D_8032AA80;
+        temp_v0 = sGameMode;
         M2C_FIELD(arg0, f32 *, 0xD4) = D_80323614[temp_v0];
-        temp_v0 = D_8032AA80;
+        temp_v0 = sGameMode;
         M2C_FIELD(arg0, f32 *, 0xD8) = D_8032363C[temp_v0];
     } else {
         M2C_FIELD(arg0, f32 *, 0xCC) = 0.0f;
         M2C_FIELD(arg0, f32 *, 0xD0) = 0.0f;
-        temp_v0 = D_8032AA80;
+        temp_v0 = sGameMode;
         M2C_FIELD(arg0, f32 *, 0xD4) = D_80323614[temp_v0];
-        temp_v0 = D_8032AA80;
+        temp_v0 = sGameMode;
         M2C_FIELD(arg0, f32 *, 0xD8) = D_8032363C[temp_v0];
     }
     M2C_FIELD(arg0, s8 *, 0xC4) = 0;
@@ -67,10 +67,10 @@ void func_8028E210(void *arg0) {
     spA8[14] = 0.0f;
     func_802FA298(M2C_FIELD(arg0, s32 *, 0) + 0x10, spA8);
     math_mtx4Identity(spE8);
-    func_802D0154(spE8, M2C_FIELD(arg0, s32 *, 0x108), 0x7A);
+    mtxRotateAxis(spE8, M2C_FIELD(arg0, s32 *, 0x108), 0x7A);
     math_mtx4Identity(sp68);
-    func_802D0154(sp68, M2C_FIELD(arg0, s32 *, 0x104), 0x78);
-    func_802297A8(sp28, sp68, spE8);
+    mtxRotateAxis(sp68, M2C_FIELD(arg0, s32 *, 0x104), 0x78);
+    math_mtx4Mult(sp28, sp68, spE8);
     M2C_FIELD(arg0, f32 *, 0xE8) = (f32) D_8033EF70;
     M2C_FIELD(arg0, f32 *, 0xEC) = (f32) D_8033EF74;
     M2C_FIELD(arg0, f32 *, 0xF0) = (f32) D_8033EF78;

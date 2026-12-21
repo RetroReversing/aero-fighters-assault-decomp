@@ -6,7 +6,7 @@ void func_80205E0C(s32, s32);
 void func_80205C7C(s32, f32, f32, f32, f32, f32, f32);
 void func_802AFFF8(void *, f32);
 void func_803036F8(void *, s32, f32);
-void func_802C8628(void *);
+void initPlacementTable(void *);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 void func_80309B08(s32, s32, s32);
 typedef struct { s32 v[7]; } S7;
@@ -48,7 +48,7 @@ s32 func_802C6C84(u8 *arg0, s32 arg1, f32 arg2) {
     sp30 = D_80326B24;
     arg0[0x9519] = 0;
     func_803036F8((s8 *)*(void **)(arg0 + 0x14) + 0x6B8, 0xB, *(f32 *)((s8 *)&sp30 + D_80348B9F * 4));
-    func_802C8628(arg0);
+    initPlacementTable(arg0);
     arg0[0x95AD] = 0;
     arg0[0x95AC] = 0;
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);

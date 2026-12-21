@@ -1,5 +1,5 @@
 /* identical to func_802A1B60 (matched), with its names changed by decompdecomp */
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_80320CE0();
 s32 func_802A5518();
 extern char D_80324EC8[];
@@ -26,7 +26,7 @@ s32 func_802A3120(s32 *arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4) {
     if (sp36 != 0) {
         sp38 = arg0[sp37];
     } else if ((s32) i >= (s32) arg2) {
-        func_80231A24(D_80324EC8, arg4, *arg1 + 1, arg2);
+        debugPrintf(D_80324EC8, arg4, *arg1 + 1, arg2);
         *arg3 += 1;
     } else {
         sp2C = (s32 *)((u32)arg0 + (u32)i * 4);
@@ -34,7 +34,7 @@ s32 func_802A3120(s32 *arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4) {
         v = *sp2C;
         sp38 = v;
         if (v == 0) {
-            func_80231A24(D_80324EE8, 4, arg4);
+            debugPrintf(D_80324EE8, 4, arg4);
         } else {
             *arg1 += 1;
         }

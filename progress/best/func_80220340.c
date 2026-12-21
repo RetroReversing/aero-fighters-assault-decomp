@@ -5,7 +5,7 @@ void func_8021DDE4(void);
 void func_8021F440(s32);
 void func_802206A0(void);
 void func_802207E8(s32, s32, s32, s32);
-void func_80231A24(void *);
+void debugPrintf(void *);
 void func_802333B0(void);
 s32 osVirtualToPhysical(s32, s32 **);
 extern s32 gCurFrameBufferAddr;
@@ -42,7 +42,7 @@ void func_80220340(void)
 
     if (gGfxBeginFlag == 1)
     {
-        func_80231A24(&sGfxBeginNestedMsg);
+        debugPrintf(&sGfxBeginNestedMsg);
         return;
     }
     gGfxBeginFlag = 1;

@@ -1,4 +1,6 @@
-/* Draft from identical target func_80238B90, retargeted and judged independently. */
+/* Partial candidate from function #798863918446 in project #186; rechecked locally. */
+/* Draft from identical target func_802450E8, retargeted and judged independently. */
+/* Draft from identical target func_802450E8, retargeted and judged independently. */
 typedef struct {
     u8 pad0[0x18];
     u16 unk18;
@@ -29,8 +31,8 @@ s32 func_802450E8(void *arg0) {
 
     if (*(u8 *)((u8 *)arg0 + 0x65) != 0)
     {
-        *(u8 *)((u8 *)arg0 + 0x65) = 0;
         ret = __osPfsSelectBank();
+        *(u8 *)((u8 *)arg0 + 0x65) = 0;
         if (ret != 0)
         {
             return ret;

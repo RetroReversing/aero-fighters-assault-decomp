@@ -17,21 +17,20 @@ extern f32 m2c_fbits;
 #endif
 
 f64 func_80207130(M2C_UNK);                         /* extern */
-M2C_UNK func_8021F35C(); /* extern */
-f32 func_8021F4E4(f32);                             /* extern */
-M2C_UNK func_8021FCD0();                            /* extern */
+M2C_UNK geomVtxRecAppend(); /* extern */
+f32 uvVtxSavePos(f32);                             /* extern */
+M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_8022149C(M2C_UNK *);                   /* extern */
 M2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */
 M2C_UNK func_802230E4();                            /* extern */
-M2C_UNK func_8022331C(f32);                         /* extern */
-M2C_UNK func_8022337C();                            /* extern */
+M2C_UNK uvGfxStatePush(f32);                         /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
-M2C_UNK func_8022A848(M2C_UNK *, f32, f32, f32, f32); /* extern */
+M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 
 void func_802F8470(void *arg0) {
-int __repair_literal;
-
+    M2C_UNK *__repair_point;
     void *__repair_hdr_arg0 = arg0;
     M2C_UNK sp58;
     
@@ -58,9 +57,7 @@ int __repair_literal;
         {
             sp40 = M2C_FIELD(temp_v0, u8 *, 0xD);
             var_ft4 = (f32) (sp40);
-__repair_literal = 0;
-
-            if ((s32) sp40 < __repair_literal)
+            if ((s32) sp40 < 0)
             {
                 var_ft4 += 4294967296.0f;
             }
@@ -71,11 +68,11 @@ __repair_literal = 0;
             M2C_FIELD(__repair_hdr_arg0, s8 *, 0x14) = 0;
         }
         sp50[0] = var_ft3;
-        func_8022331C(var_ft3);
-        func_8022A848(&sp58, 16.0f, 304.0f, 16.0f, 224.0f);
-        func_80221B2C(&sp58);
-        math_mtx4Identity(&sp58);
-        func_8022149C(&sp58);
+        uvGfxStatePush(var_ft3);
+        __repair_point = &sp58; math_mtx4Ortho(__repair_point, 16.0f, 304.0f, 16.0f, 224.0f);
+        __repair_point = &sp58; func_80221B2C(__repair_point);
+        __repair_point = &sp58; math_mtx4Identity(__repair_point);
+        func_8022149C(__repair_point);
         func_802233EC(0x800000);
         if (sp50[0] <= (M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), f32 *, 8)))
         {
@@ -123,14 +120,14 @@ __repair_literal = 0;
         {
             sp50[1] = (255.0f);
         }
-        temp_t2 = (s32) func_8021F4E4(sp50[0]);
+        temp_t2 = (s32) uvVtxSavePos(sp50[0]);
         sp40 = temp_t2;
-        func_8021F35C(0, temp_t2, 0, 0);
-        func_8021F35C(0x140, 0, 0, 0, 0, (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 1), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 2), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 3), temp_t2);
-        func_8021F35C(0x140, 0xF0, 0, 0, 0, (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 1), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 2), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 3), sp40);
-        func_8021F35C(0, 0xF0, 0, 0, 0, (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 1), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 2), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 3), sp40);
-        func_8021FCD0();
+        geomVtxRecAppend(0, temp_t2, 0, 0);
+        geomVtxRecAppend(0x140, 0, 0, 0, 0, (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 1), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 2), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 3), temp_t2);
+        geomVtxRecAppend(0x140, 0xF0, 0, 0, 0, (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 1), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 2), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 3), sp40);
+        geomVtxRecAppend(0, 0xF0, 0, 0, 0, (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 1), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 2), (s32) M2C_FIELD((M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x40)), u8 *, 3), sp40);
+        uvVtxEndPoly();
         func_802230E4();
-        func_8022337C();
+        uvGfxStatePop();
     }
 }

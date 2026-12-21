@@ -2,7 +2,7 @@ void copy_matrix(void *, void *);
 void func_8022A0D0(void *, f32, f32, f32);
 void func_802FA298(s32);
 s32 func_8021B4B0(s32, s32, void *);
-s32 func_802D0154(void *, f32, s32);
+s32 mtxRotateAxis(void *, f32, s32);
 extern s32 D_803242DC[];
 extern s32 D_803242FC[];
 extern s32 D_8032AA74;
@@ -55,7 +55,7 @@ s32 func_80298F68(u8 *arg0, s32 arg1, s32 arg2) {
         if (temp < 9) {
             if (temp > 0) {
                 temp_v1 = temp - 1;
-                { *(s16 *)(arg0 + 0xC22) = temp_v1; func_802D0154(arg0 + 0xB8C, (-1.0f * sp178[temp_v1]) * D_8033FF40[0], 0x78); }
+                { *(s16 *)(arg0 + 0xC22) = temp_v1; mtxRotateAxis(arg0 + 0xB8C, (-1.0f * sp178[temp_v1]) * D_8033FF40[0], 0x78); }
                 *(s16 *)(arg0 + 0xC22) = *(s16 *)(arg0 + 0xC22) + 1;
             }
         }
@@ -65,11 +65,11 @@ s32 func_80298F68(u8 *arg0, s32 arg1, s32 arg2) {
         copy_matrix(sp70, temp_s0);
         temp_v0_2 = *(s16 *)(arg0 + 0xC22);
         if (temp_v0_2 < 8) {
-            func_802D0154(temp_s0, sp178[temp_v0_2] * D_8033FF44[0], 0x78);
+            mtxRotateAxis(temp_s0, sp178[temp_v0_2] * D_8033FF44[0], 0x78);
         }
         func_8021B4B0(*(s32 *)(arg0 + 0xB88), 0, temp_s0);
         *(s16 *)(arg0 + 0xC22) = *(s16 *)(arg0 + 0xC22) + 1;
-        func_802D0154(sp70, 3.141594f, 0x7A);
+        mtxRotateAxis(sp70, 3.141594f, 0x7A);
         func_8022A0D0(sp70, 0.0f, -30.0f, 0.0f);
         func_802FA298(spB0 + 0x10);
         *(s16 *)(arg0 + 0xC24) = *(s16 *)(arg0 + 0xC24) + 1;
@@ -81,18 +81,18 @@ s32 func_80298F68(u8 *arg0, s32 arg1, s32 arg2) {
     temp_s0_2 = arg0 + 0xB8C;
     if (*(s16 *)(arg0 + 0xB82) == 5) {
         sp24 = spB0 + 0x10;
-        func_802D0154(temp_s0_2, -0.349066f, 0x78);
+        mtxRotateAxis(temp_s0_2, -0.349066f, 0x78);
         func_8022A0D0(temp_s0_2, 0.0f, 6.0f, 0.0f);
         copy_matrix(sp28, temp_s0_2);
-        func_802D0154(sp28, 3.141594f, 0x7A);
+        mtxRotateAxis(sp28, 3.141594f, 0x7A);
         func_8022A0D0(sp28, 0.0f, -30.0f, 0.0f);
         func_802FA298(sp24);
-        func_802D0154(temp_s0_2, 0.349066f, 0x78);
+        mtxRotateAxis(temp_s0_2, 0.349066f, 0x78);
         func_8021B4B0(*(s32 *)(arg0 + 0xBD0), 0, temp_s0_2);
         func_8021B4B0(*(s32 *)(arg0 + 0xB88), 0, temp_s0_2);
         if (sp28[13] <= 110.0f) {
             *(s16 *)(arg0 + 0xB82) = 6;
-            func_802D0154(temp_s0_2, -0.349066f, 0x78);
+            mtxRotateAxis(temp_s0_2, -0.349066f, 0x78);
         }
     }
     return 1;

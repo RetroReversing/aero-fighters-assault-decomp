@@ -52,7 +52,7 @@ s32 func_802CD7C8(void *);                          /* extern */
 s32 func_802CD7D0(void *);                          /* extern */
 M2C_UNK func_80308774(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80313D84(s32, s32);                    /* extern */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 s32 func_802A8C48(u8 *arg0) {
     s32 spBC ; s32 spB4 ;
@@ -88,7 +88,7 @@ s32 func_802A8C48(u8 *arg0) {
     u32 temp;
     u8 *__base_D_8032AA80;
 
-    __base_D_8032AA80 = &D_8032AA80;
+    __base_D_8032AA80 = &sGameMode;
 
     temp = (u32) ((*__base_D_8032AA80) - 1);
     if (temp < 0x22U) {

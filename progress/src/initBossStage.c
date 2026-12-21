@@ -1,0 +1,130 @@
+void func_80205AA0(s32, s32);
+void func_80205C7C(s32, f32, f32, f32, f32, f32, f32);
+void func_80205D70(s32, s32, s32, s32, s32);
+void func_80205E0C(s32, s32);
+void func_80205EBC(s32, s32);
+s32 func_8021BA90(void);
+void func_8021ACB0(s32, s32);
+void func_8021B838(s32, s32);
+void func_80224CA8(s32);
+s32 func_80233CE8(void);
+void func_802344F4(s32, s32, s32, s32, s32, s32, s32);
+void func_8028E18C(void *, u8);
+void func_8028E1D0(s32 *, s32);
+void func_802CFE58(s32, s32, s32, s32, s32);
+void func_803036F8(void *, s32, f32);
+void func_8030888C(s32, s32, s32, s32, s32, s32, f32, s32);
+void func_80309B08(s32, s32, s32);
+typedef struct { f32 f[7]; } UnkF32;
+typedef struct {
+    s8 pad0[0x78];
+    s32 f78;
+    s8 pad7C[0x6B8 - 0x7C];
+    s32 f6B8;
+    s8 pad6BC[0x7168 - 0x6BC];
+    s32 f7168;
+} SubObj;
+typedef struct {
+    SubObj *f0;
+    s32 f4;
+    s16 f8;
+    f32 fC;
+    s32 f10;
+    s8 pad14[0x58 - 0x14];
+    s32 f58;
+    s32 f5C;
+    s32 f60;
+    s32 f64;
+    s32 f68;
+    s32 f6C;
+    s8 pad70[0x12A - 0x70];
+    s16 f12A;
+    f32 f12C;
+    u8 f130;
+    s8 pad131[0x1B0 - 0x131];
+    s32 f1B0;
+    u8 f1B4;
+    u8 f1B5;
+    s8 pad1B6[0x224 - 0x1B6];
+    f32 f224;
+    u8 f228;
+    s8 pad229[0x22C - 0x229];
+    s32 f22C;
+    u8 f230;
+    s8 pad231[0x234 - 0x231];
+    s32 f234;
+} MainObj;
+extern UnkF32 D_803235A8;
+extern SubObj *D_8032AA74;
+extern u8 sGameMode;
+extern f32 D_8033EDFC;
+extern u8 D_80348B9F;
+
+/* Boss-stage setup: resets the boss object, sets up the camera and sprite handles, then configures the HUD. */ void initBossStage(MainObj *boss, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    boss->f0 = D_8032AA74;
+    boss->f4 = arg3;
+    boss->f8 = 1;
+    boss->f130 = 0;
+    boss->fC = 0.0f;
+    boss->f10 = arg4;
+    { SubObj *s = boss->f0; boss->f58 = s->f7168; }
+    func_80205AA0(0, 9);
+    func_80224CA8(0x4E);
+    func_80224CA8(0xB);
+    {
+        SubObj *p = boss->f0;
+        func_8028E1D0(&p->f78, (s32)p);
+    }
+    func_8028E18C(&boss->f0->f78, 1);
+    { UnkF32 sp34; sp34 = D_803235A8;
+    {
+        f32 fv = sp34.f[D_80348B9F];
+        func_803036F8(&boss->f0->f6B8, arg5, fv);
+    }
+    if (sGameMode == 0x10) {
+        boss->f230 = 1;
+        func_80224CA8(0xE);
+        arg3 = func_80233CE8();
+        boss->f234 = arg3;
+        func_802344F4(arg3, 9, 0x22, 2, 0xE5, 0xBB, 0);
+    } else {
+        boss->f230 = 0;
+    }
+    if (boss->f230 == 0) {
+        func_80205EBC(1, arg1);
+        func_80205E0C(1, arg2);
+        func_80205AA0(1, 0xA);
+        func_80205C7C(1, -3.0f, 3.0f, -3.0f, 3.0f, 10.0f, D_8033EDFC);
+        func_80205D70(1, 0xE5, 0x125, 0x7D, 0xB9);
+        func_80205AA0(1, 0);
+    }
+    boss->f12A = 0;
+    boss->f12C = 0.0f;
+    arg3 = func_8021BA90();
+    boss->f1B0 = arg3;
+    func_8021ACB0(arg3, 0xFFFF);
+    func_8021B838(boss->f1B0, 0);
+    boss->f1B4 = 0;
+    boss->f1B5 = 0;
+    boss->f228 = 0;
+    boss->f22C = 0xFFFF;
+    boss->f224 = 0.0f;
+    func_8030888C(boss->f4, 0, 0, 0, 0xFF, 0, -7.0f, 0);
+    arg3 = func_80233CE8();
+    boss->f68 = arg3;
+    func_802344F4(arg3, 9, 0x20, 2, 0xE5, 0xC0, 0);
+    arg3 = func_80233CE8();
+    boss->f5C = arg3;
+    func_802344F4(arg3, 9, 0x1D, 2, 0xCC, 0xC0, 0);
+    arg3 = func_80233CE8();
+    boss->f64 = arg3;
+    func_802344F4(arg3, 9, 0x1E, 2, 0xE5, 0x7D, 0);
+    arg3 = func_80233CE8();
+    boss->f60 = arg3;
+    func_802344F4(arg3, 9, 0x1F, 2, 0x125, 0xC0, 0);
+    arg3 = func_80233CE8();
+    boss->f6C = arg3;
+    func_802344F4(arg3, 9, 0x1C, 2, 0xE5, 0x1B, 0);
+    func_80309B08(0, 0, 0);
+    func_802CFE58(3, 0, 1, 0, 0);
+} }

@@ -1,7 +1,7 @@
 void func_8023413C();
 s32 func_802344CC();
 void func_802344F4();
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 void func_802ED694(void *arg0)
 {
   u8 temp_v0_2;
@@ -37,8 +37,8 @@ void func_802ED694(void *arg0)
   {
     func_802344F4(*((s32 *) (((char *) arg0) + 0x28)), 9, 0, 0);
   }
-  temp_v0 = D_8032AA80;
-  if (D_8032AA80 == 1)
+  temp_v0 = sGameMode;
+  if (sGameMode == 1)
   {
     func_802344F4(*((s32 *) (((char *) arg0) + 0x2C)), 9, 0x13, 0xB, 1, 0);
     do
@@ -78,7 +78,7 @@ void func_802ED694(void *arg0)
     func_8023413C(*((s32 *) (((char *) arg0) + 0x14)));
     func_8023413C(*((s32 *) (((char *) arg0) + 0x10)));
   }
-  if ((((D_8032AA80 == 2) || (D_8032AA80 == 3)) || (D_8032AA80 == 4)) || (D_8032AA80 == 5))
+  if ((((sGameMode == 2) || (sGameMode == 3)) || (sGameMode == 4)) || (sGameMode == 5))
   {
     do
     {
@@ -109,7 +109,7 @@ void func_802ED694(void *arg0)
     func_8023413C(*((s32 *) (((char *) arg0) + 0x10)));
     func_8023413C(*((s32 *) (((char *) arg0) + 0x14)));
   }
-  if (D_8032AA80 == 8)
+  if (sGameMode == 8)
   {
     do
     {
@@ -147,7 +147,7 @@ void func_802ED694(void *arg0)
     func_8023413C(*((s32 *) (((char *) arg0) + 0x2C)));
     func_8023413C(*((s32 *) (((char *) arg0) + 0x30)));
   }
-  if ((D_8032AA80 == 7) || (D_8032AA80 == 0xB))
+  if ((sGameMode == 7) || (sGameMode == 0xB))
   {
     func_802344F4(*((s32 *) (((char *) arg0) + 0x1C)), 9, 0x13, 0xB, 1, 2, 0xC8, func_802344CC(*((s32 *) (((char *) arg0) + 0xC))) + 0x5F, 0);
     do
@@ -160,7 +160,7 @@ void func_802ED694(void *arg0)
     }
     while (0);
   }
-  if (D_8032AA80 == 6)
+  if (sGameMode == 6)
   {
     func_8023413C(*((s32 *) (((char *) arg0) + 0x1C)));
     temp_v0_5 = *((u8 *) (((char *) arg0) + 0xA4));
@@ -187,7 +187,7 @@ void func_802ED694(void *arg0)
     func_8023413C(*((s32 *) (((char *) arg0) + 0x10)));
     func_8023413C(*((s32 *) (((char *) arg0) + 0x14)));
   }
-  if (D_8032AA80 == 0xA)
+  if (sGameMode == 0xA)
   {
     if (((*((u8 *) (((char *) arg0) + 0xA4))) != 0) && ((*((s32 *) (((char *) arg0) + 0x60))) & 0x200))
     {

@@ -19,12 +19,14 @@ void func_80311B70(u8 *arg0, s32 arg1) {
     void *temp_v0;
     void *temp_v0_2;
     void *temp_v0_3;
+        s32 arg_load;
 
     switch (arg1) {
 case 3:
         *(s32 *)(arg0 + 0x300) = 5;
         *(s32 *)(arg0 + 0x370) = 0x18;
-        func_8031172C(arg0, D_8032AD80, D_8032AD74[0], D_8032AD74[1], D_8032AD74[2], D_8032ADBC, 0xC3);
+        arg_load = D_8032AD74[0];
+        func_8031172C(arg0, D_8032AD80, arg_load, D_8032AD74[1], D_8032AD74[2], D_8032ADBC, 0xC3);
         sp34 = 800.0f;
         break;
     case 4:

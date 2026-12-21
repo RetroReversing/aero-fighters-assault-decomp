@@ -16,7 +16,7 @@ f64 func_80207130(M2C_UNK);                         /* extern */
 void func_8021E66C(M2C_UNK);                     /* extern */
 void func_8021E6EC(f64, f64);                    /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8021E87C(s32, M2C_UNK, M2C_UNK *);     /* extern */
+M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 s32 func_8022FF90(M2C_UNK *);                       /* extern */
 M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 M2C_UNK func_802ED694(void *);                      /* extern */
@@ -27,7 +27,7 @@ extern M2C_UNK D_8032874C;
 extern M2C_UNK D_80328750;
 extern M2C_UNK D_8032875C;
 extern M2C_UNK D_80328760;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f64 D_803443B0;
 extern f64 D_803443D0;
 extern s32 D_80348238;
@@ -90,43 +90,43 @@ int __repair_literal;
     case 5:
         break;
     case 1:
-        if (D_8032AA80 != 8) {
+        if (sGameMode != 8) {
             (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mEC);
             (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x2710;
         } else {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
             (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mF0);
+            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
         }
         break;
     case 2:
-        if (D_8032AA80 == 8) {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
+        if (sGameMode == 8) {
             (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mFC);
-        } else if (D_8032AA80 == 6) {
+            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
+        } else if (sGameMode == 6) {
             (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mF8);
             (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x2710;
         } else {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
             (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mF0);
+            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
         }
         break;
     case 3:
-        if (D_8032AA80 == 8) {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
+        if (sGameMode == 8) {
             (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mF4);
+            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
             (((Rec_func_802F2CE4_arg0 *) arg0)->m1D0) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->m1D0);
         }
-        if (D_8032AA80 == 1) {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
+        if (sGameMode == 1) {
             (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mF4);
+            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
         }
         break;
     case 4:
-        if (D_8032AA80 == 1) {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
+        if (sGameMode == 1) {
             (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mFC);
+            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
         }
-        if (D_8032AA80 == 8) {
+        if (sGameMode == 8) {
             (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = 0;
             (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
         }
@@ -166,10 +166,10 @@ int __repair_literal;
     func_8023072C(sp30, &D_8032874C, var_a2);
     sp3C = 8 - (func_8022FF90(sp30) % 8);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8021E87C((sp3C * 8) + 0xBE, 0x7A, sp30);
+    drawTextAt((sp3C * 8) + 0xBE, 0x7A, sp30);
     func_8021E66C(1);
     update_rgba(0x58, 0x80, 0xF8, 0xFF);
-    func_8021E87C(0x30, 0x7A, &D_80328750);
+    drawTextAt(0x30, 0x7A, &D_80328750);
     update_rgba(0, 0, 0, 0xFF);
     func_8021E66C(7);
     func_8021E6EC(0.0, 0.0);
@@ -180,9 +180,9 @@ int __repair_literal;
     func_8023072C(sp30, &D_8032875C, D_80348238);
 __repair_literal = 8;
 
-    func_8021E87C(((0xA - (func_8022FF90(sp30) % 10)) * __repair_literal) + 0xBE, 0x26, sp30);
+    drawTextAt(((0xA - (func_8022FF90(sp30) % 10)) * __repair_literal) + 0xBE, 0x26, sp30);
     func_8021E66C(0);
     func_8021E6EC(D_803443D0, D_803443D0);
-    func_8021E87C(0x28, 0x26, &D_80328760);
+    drawTextAt(0x28, 0x26, &D_80328760);
     func_802ED694(arg0);
 }

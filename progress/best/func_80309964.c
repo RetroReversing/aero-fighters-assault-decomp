@@ -3,7 +3,7 @@ f32 func_80318340();
 f32 func_80318348();
 extern s32 D_8032AA74;
 extern f32 D_8032AA7C;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern f32 D_803465C0;
 extern f32 D_803465C4;
 extern f32 D_803465C8;
@@ -20,7 +20,7 @@ void func_80309964(void)
     f32 fv1;
 
     { long long phantom_wide = once_0; }
-    v0 = D_8032AA80;
+    v0 = sGameMode;
     once_0 = v0;
     if (once_0 >= 7) {
         v0 = 6;

@@ -1,10 +1,10 @@
 s32 func_8021BA90(void);
-void func_80231A24(void *, void *, void *, s32);
+void debugPrintf(void *, void *, void *, s32);
 void func_8021ACB0(s32, s32);
 void func_8021B838(s32, s32);
 void math_mtx4Identity(f32 *);
 void func_8022A0D0(f32 *, s32, s32, s32);
-void func_802D0154(f32 *, s32, s32);
+void mtxRotateAxis(f32 *, s32, s32);
 void func_802C49A0(void *, s32, f32 *, s32);
 void func_802C57B0(void *, s32);
 void func_802C57CC(void *, s32);
@@ -27,13 +27,13 @@ void func_802CD9F4(u8 *arg0) {
     temp_v0 = func_8021BA90();
     *(s32 *)(arg0 + 4) = temp_v0;
     if (temp_v0 == 0xFFFF) {
-        func_80231A24(&D_803277B4, &D_803277C8, &D_803277E8, 0x47);
+        debugPrintf(&D_803277B4, &D_803277C8, &D_803277E8, 0x47);
     }
     func_8021ACB0(*(s32 *)(arg0 + 4), 0x11);
     func_8021B838(*(s32 *)(arg0 + 4), 3);
     math_mtx4Identity(sp70);
     func_8022A0D0(sp70, 0xC54B1800, 0x43AB199A, 0x41C80000);
-    func_802D0154(sp70, 0x4096CBE8, 0x7A);
+    mtxRotateAxis(sp70, 0x4096CBE8, 0x7A);
     *(void **)(arg0 + 0xC) = arg0 + 0x1A4;
     ((void (*)(void *))(*(s32 *)((s8 *)*(void **)(arg0 + 0x27C) + 0x1C)))((s8 *)arg0 + *(s16 *)((s8 *)*(void **)(arg0 + 0x27C) + 0x18) + 0x1A4);
     ((void (*)(void *, s32))(*(s32 *)((s8 *)*(void **)(arg0 + 0x27C) + 0xA4)))((s8 *)arg0 + *(s16 *)((s8 *)*(void **)(arg0 + 0x27C) + 0xA0) + 0x1A4, *(s32 *)(arg0 + 4));

@@ -1,5 +1,5 @@
 s32 func_80209508();
-s32 func_80214CE0(f32);
+s32 func_80214CE0(f32, f32, f32);
 s32 func_802171F0(f32, f32, f32, f32, f32, f32, void *);
 s32 func_80219210(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *);
 s32 func_8021A370(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *);
@@ -28,7 +28,7 @@ s32 func_802151B8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
 
     gHitCount = 0;
     if ((arg0 == arg3) && (arg1 == arg4) && (arg2 == arg5)) {
-        temp_v0 = func_80214CE0(arg0);
+        temp_v0 = func_80214CE0(arg0, arg1, arg2);
         if (temp_v0 == 0xFFFF) {
             *arg7 = NULL;
             *arg8 = NULL;

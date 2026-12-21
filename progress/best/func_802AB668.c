@@ -1,4 +1,4 @@
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_80317D90();
 s32 func_802E4544();
 extern u8 D_8032623C[];
@@ -43,7 +43,7 @@ void func_802AB668(u8 *arg0, s32 arg1)
     case 5:
         break;
     default:
-        func_80231A24(D_8032623C);
+        debugPrintf(D_8032623C);
         break;
     }
 }

@@ -28,7 +28,7 @@ s32 func_802235C8();
 void *func_80224ABC();
 s32 func_8022BBAC();
 s32 func_8022D040();
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_80234800();
 extern char sMemLoadDsLevelMissingMsg[];
 extern char sMemLoadDsTooManyLightsMsg[];
@@ -120,48 +120,48 @@ void func_80224CA8(s32 arg0)
   *((void **) (((char *) D_80280B68) + 0)) = temp_v0;
   if (temp_v0 == NULL)
   {
-    func_80231A24(sMemLoadDsLevelMissingMsg, arg0);
+    debugPrintf(sMemLoadDsLevelMissingMsg, arg0);
     return;
   }
   temp_a1 = *((u16 *) (((char *) temp_v0) + 0xC));
   if (((s32) D_80280BCC) < ((s32) temp_a1))
   {
-    func_80231A24(sMemLoadDsTooManyLightsMsg, temp_a1);
+    debugPrintf(sMemLoadDsTooManyLightsMsg, temp_a1);
   }
   temp_a2 = *((u16 *) (((char *) temp_v0) + 0x14));
   if (((s32) D_80280BCE) < ((s32) temp_a2))
   {
-    func_80231A24(sMemLoadDsTooManyEnvironmentsMsg, temp_a2, temp_a2);
+    debugPrintf(sMemLoadDsTooManyEnvironmentsMsg, temp_a2, temp_a2);
   }
   temp_a1_2 = *((u16 *) (((char *) temp_v0) + 0x1C));
   if (((s32) gChanStateListBCount) < ((s32) (*((u16 *) (((char *) temp_v0) + 0x1C)))))
   {
-    func_80231A24(sMemLoadDsTooManyModelsMsg, temp_a1_2);
+    debugPrintf(sMemLoadDsTooManyModelsMsg, temp_a1_2);
   }
   temp_a2_2 = *((u16 *) (((char *) temp_v0) + 0x24));
   if (((s32) gChanStateListACount) < ((s32) temp_a2_2))
   {
-    func_80231A24(sMemLoadDsTooManyContoursMsg, temp_a2_2, temp_a2_2);
+    debugPrintf(sMemLoadDsTooManyContoursMsg, temp_a2_2, temp_a2_2);
   }
   temp_s5 = *((u16 *) (((char *) temp_v0) + 0x2C));
   if (((s32) D_80280BD6) < ((s32) temp_s5))
   {
-    func_80231A24(sMemLoadDsTooManyTexturesMsg, temp_s5);
+    debugPrintf(sMemLoadDsTooManyTexturesMsg, temp_s5);
   }
   temp_a1_3 = *((u16 *) (((char *) temp_v0) + 4));
   if (((s32) D_80280BCA) < ((s32) temp_a1_3))
   {
-    func_80231A24(sMemLoadDsTooManyTerrasMsg, *((u16 *) (((char *) temp_v0) + 4)));
+    debugPrintf(sMemLoadDsTooManyTerrasMsg, *((u16 *) (((char *) temp_v0) + 4)));
   }
   temp_a1_4 = *((u16 *) (((char *) temp_v0) + 0x3C));
   if (((s32) D_80280BDC) < ((s32) temp_a1_4))
   {
-    func_80231A24(sMemLoadDsTooManyAnimationsMsg, temp_a1_4);
+    debugPrintf(sMemLoadDsTooManyAnimationsMsg, temp_a1_4);
   }
   temp_a1_5 = *((u16 *) (((char *) temp_v0) + 0x4C));
   if (((s32) D_80280BC2) < ((s32) temp_a1_5))
   {
-    func_80231A24(sMemLoadDsTooManyBlitsMsg, temp_a1_5);
+    debugPrintf(sMemLoadDsTooManyBlitsMsg, temp_a1_5);
   }
   temp_a1_6 = gHeapCurPtr;
   temp_s0_6 = (gHeapCurPtr & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu;
@@ -260,11 +260,11 @@ void func_80224CA8(s32 arg0)
       else
         if (var_s1)
       {
-        func_80231A24(sMemLoadDsEnvAlreadyLoadedMsg, temp_s0_6, (u16) temp_a2_3, temp_s0_6);
+        debugPrintf(sMemLoadDsEnvAlreadyLoadedMsg, temp_s0_6, (u16) temp_a2_3, temp_s0_6);
       }
       else
       {
-        func_80231A24(sMemLoadDsEnvAlreadyLoadedMsg, temp_s0_6, (u16) temp_a2_3, temp_s0_6);
+        debugPrintf(sMemLoadDsEnvAlreadyLoadedMsg, temp_s0_6, (u16) temp_a2_3, temp_s0_6);
       }
       var_s2 += 1;
       var_s1_3 += 2;
@@ -451,7 +451,7 @@ void func_80224CA8(s32 arg0)
   }
   if (gHeapOverflowBytes != 0)
   {
-    func_80231A24(sMemLoadDsIntoTxtImgDataMsg, (u16) gHeapOverflowBytes);
+    debugPrintf(sMemLoadDsIntoTxtImgDataMsg, (u16) gHeapOverflowBytes);
   }
   func_8022D040(1);
 }

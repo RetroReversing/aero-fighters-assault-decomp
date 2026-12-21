@@ -3,7 +3,7 @@ s32 func_8022A0D0(void *, s32, s32, s32);
 f32 func_8022AA40(f32);
 f32 func_8022ADA8(f32, f32);
 f32 func_8022AE1C(f32, f32);
-s32 func_802D0154(void *, f32, s32);
+s32 mtxRotateAxis(void *, f32, s32);
 f32 func_802D054C(f32, f32, f32);
 extern f32 D_80342A54;
 extern f32 D_80342A58;
@@ -82,8 +82,8 @@ void func_802CFC28(void *arg0, void *arg1, void *arg2)
   *((f32 *) (((char *) arg0) + 0x30)) = sp64;
   *((f32 *) (((char *) arg0) + 0x34)) = sp60;
   *((f32 *) (((char *) arg0) + 0x38)) = sp5C;
-  func_802D0154(arg0, var_ft5, 0x7A);
-  func_802D0154(arg0, var_fv1, 0x78);
+  mtxRotateAxis(arg0, var_ft5, 0x7A);
+  mtxRotateAxis(arg0, var_fv1, 0x78);
   func_8022A0D0(arg0, 0, 0xC2C80000, 0x41700000);
-  func_802D0154(arg0, -0.0872665f, 0x78);
+  mtxRotateAxis(arg0, -0.0872665f, 0x78);
 }

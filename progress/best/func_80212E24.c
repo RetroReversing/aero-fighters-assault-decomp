@@ -1,7 +1,7 @@
 s32 func_802160EC(void *, f32, f32, s32, f32 *, f32 *, s32 *, u16 *, u16 *, s32);
 s32 func_80216464(f32, f32, s32, s32, f32, f32, f32);
 s32 func_80216BD8(f32, f32, s32, void *, f32);
-s32 func_80231A24(f32, f32, char *);
+s32 debugPrintf(f32, f32, char *);
 extern void *gChanState;
 extern char sUvSobjGetPtNotDefinedMsg[];
 extern s32 gLastHitPacked;
@@ -50,20 +50,19 @@ s32 func_80212E24(s32 arg0, f32 arg1, f32 arg2, s32 arg3)
 {
     void *s0;
     void *ph;
-    void *ent;
+    
     void *s1;
+    s32 sp68;
+    f32 sp6C;
+    f32 sp70;
     u16 sp74;
     u16 sp76;
-    f32 sp70;
-    f32 sp6C;
-    s32 sp68;
     s32 i = 0;
     u32 cnt;
-    s32 pad_a[4];
 
     s0 = ((struct __table_0_void_p *)(((Rec_func_80212E24_gChanState *) gChanState)->m4))->a[arg0];
     if (s0 == NULL) {
-        func_80231A24(arg1, arg2, sUvSobjGetPtNotDefinedMsg);
+        debugPrintf(arg1, arg2, sUvSobjGetPtNotDefinedMsg);
         return -1;
     }
     if (func_802160EC(s0, arg1, arg2, arg3, &sp70, &sp6C, &sp68, &sp74, &sp76, 0) == 0) {
@@ -77,13 +76,13 @@ s32 func_80212E24(s32 arg0, f32 arg1, f32 arg2, s32 arg3)
     cnt = ((Rec_func_80212E24_s0 *) s0)->m14;
     if (cnt != 0) {
         do {
-            ent = (s8 *)((Rec_func_80212E24_field3 *) ((Rec_func_80212E24_ph *) ph)->m40)->m10 + (i << 5);
-            if (sp76 & ((Rec_func_80212E24_ent *) ent)->m18) {
-                s1 = ((struct __table_0_void_p *)(((Rec_func_80212E24_gChanState *) gChanState)->m1C))->a[*(u16 *)ent];
-                if (func_80216464(sp70, sp6C, sp68, ((Rec_func_80212E24_ent *) ent)->mC, ((Rec_func_80212E24_ent *) ent)->m10, ((Rec_func_80212E24_ent *) ent)->m14, ((Rec_func_80212E24_s1 *) s1)->m1C) != 0) {
+            s0 = (s8 *)((Rec_func_80212E24_field3 *) ((Rec_func_80212E24_ph *) ph)->m40)->m10 + (i << 5);
+            if (sp76 & ((Rec_func_80212E24_ent *) s0)->m18) {
+                s1 = ((struct __table_0_void_p *)(((Rec_func_80212E24_gChanState *) gChanState)->m1C))->a[*(u16 *)s0];
+                if (func_80216464(sp70, sp6C, sp68, ((Rec_func_80212E24_ent *) s0)->mC, ((Rec_func_80212E24_ent *) s0)->m10, ((Rec_func_80212E24_ent *) s0)->m14, ((Rec_func_80212E24_s1 *) s1)->m1C) != 0) {
                     gLastHitPacked = ((((Rec_func_80212E24_ph *) ph)->m4A) << 12) | i;
                     if (((Rec_func_80212E24_s1 *) s1)->m11 & 2) {
-                        if (func_80216BD8(sp70, sp6C, sp68, ent, ((Rec_func_80212E24_field3 *) ((Rec_func_80212E24_ph *) ph)->m40)->m2C) >= 0) {
+                        if (func_80216BD8(sp70, sp6C, sp68, s0, ((Rec_func_80212E24_field3 *) ((Rec_func_80212E24_ph *) ph)->m40)->m2C) >= 0) {
                             return gLastHitPacked;
                         }
                     } else {

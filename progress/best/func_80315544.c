@@ -16,25 +16,22 @@ extern f32 D_8034730C;
 extern f32 D_80347310;
 
 void func_80315544(u8 *arg0) {
-    s32 sp2C[17];
     f32 var_ft3;
     u32 temp_v1;
+    s32 sp2C[15];
     s32 temp_t0_1;
     u8 temp_t0_2;
 
     if ((*(f32 *)((s8 *)arg0 + 0xDC0)) < (*(f32 *)((s8 *)arg0 + 0xDBC))) {
         (*(u8 *)((s8 *)arg0 + 0xDBA)) = (*(u8 *)((s8 *)arg0 + 0xDBA)) + 1;
-        temp_t0_1 = (u8)((*(u8 *)((s8 *)arg0 + 0xDBA)));
+        do { do { temp_t0_1 = (u8)((*(u8 *)((s8 *)arg0 + 0xDBA))); } while (0); } while (0);
         if (((u8) temp_t0_1) == 0x15) {
             (*(s8 *)((s8 *)arg0 + 0xDB8)) = 2;
-            temp_t0_1 = D_8032B594[0 & 0xFF];
+            do { do { do { temp_t0_1 = D_8032B594[0 & 0xFF]; } while (0); } while (0); } while (0);
             (*(u8 *)((s8 *)arg0 + 0xDBA)) = 0U;
             (*(u8 *)((s8 *)arg0 + 0xDB9)) = ((u8) temp_t0_1);
             (*(f32 *)((s8 *)arg0 + 0xDBC)) = 0.0f;
-            var_ft3 = (f32) (u32) D_8032B5B4[((u8) temp_t0_1)];
-            (*(f32 *)((s8 *)arg0 + 0xDC8)) = 0.0f;
-            (*(f32 *)((s8 *)arg0 + 0xDC4)) = D_8034730C;
-            (*(f32 *)((s8 *)arg0 + 0xDC0)) = var_ft3;
+            (*(f32 *)((s8 *)arg0 + 0xDC0)) = ((f32) (u32) D_8032B5B4[((u8) temp_t0_1)]); (*(f32 *)((s8 *)arg0 + 0xDC4)) = D_8034730C; (*(f32 *)((s8 *)arg0 + 0xDC8)) = 0.0f;
             func_8021B6D4((*(s32 *)((s8 *)arg0 + 4)), 0, sp2C);
             func_8021ACB0((*(s32 *)((s8 *)arg0 + 4)), 0x12F);
             func_8021B838((*(s32 *)((s8 *)arg0 + 4)), 3);
@@ -43,7 +40,7 @@ void func_80315544(u8 *arg0) {
             func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 2, (*(s32 *)((s8 *)arg0 + 0x14)));
             func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 4, (*(s32 *)((s8 *)arg0 + 0x14)));
             func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 6, (*(s32 *)((s8 *)arg0 + 0x14)));
-            temp_t0_1 = (*(u8 *)((s8 *)arg0 + 0xDBA));
+            do { do { do { temp_t0_1 = (*(u8 *)((s8 *)arg0 + 0xDBA)); } while (0); } while (0); } while (0);
         }
         (*(u8 *)((s8 *)arg0 + 0xDB9)) = D_8032B564[((u8) temp_t0_1)];
         temp_t0_2 = (*(u8 *)((s8 *)arg0 + 0xDB9));

@@ -1,5 +1,5 @@
 void func_8022B780(s32, s32, s32);
-s32 func_8022BA58(volatile unsigned short);
+s32 allocPoolBlock(s32);
 extern u16 gActiveBufferIdx;
 extern s32 gGeomVtxRecBufs;
 extern s32 gGeomVtxRecBuf;
@@ -13,16 +13,14 @@ extern s8 D_80271B78;
 extern s32 gPoolConfig;
 void func_8021F1B0(void)
 {
-  
   int __repair_constant = 0xFF;
   s32 temp_t6;
-  s32 temp_t8;
   s32 var_a0;
   void *temp_v0;
   void *temp_v0_2;
   s32 old;
-  *((s32 *) (((char *) (&gGeomVtxRecBufs)) + 0)) = func_8022BA58((*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
-  *((s32 *) (((char *) (&gGeomVtxRecBufs)) + 4)) = func_8022BA58((*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
+  *((s32 *) (((char *) (&gGeomVtxRecBufs)) + 0)) = allocPoolBlock((*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
+  *((s32 *) (((char *) (&gGeomVtxRecBufs)) + 4)) = allocPoolBlock((*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
   func_8022B780(*((s32 *) (((char *) (&gGeomVtxRecBufs)) + 0)), 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
   func_8022B780(*((s32 *) (((char *) (&gGeomVtxRecBufs)) + 4)), 0, (*((u16 *) (((char *) (&gPoolConfig)) + 0x24))) * 0x10);
   gGeomVtxBufIdx = gActiveBufferIdx;
@@ -69,8 +67,8 @@ void func_8021F1B0(void)
       *((s16 *) (((char *) temp_v0_2) + 0xA)) = 0;
       *((s8 *) (((char *) temp_v0_2) + 0xC)) = __repair_constant;
       *((s8 *) (((char *) temp_v0_2) + 0xD)) = __repair_constant;
-      *((u8 *) (((char *) temp_v0_2) + 0xE)) = 0xFF;
-      *((u8 *) (((char *) temp_v0_2) + 0xF)) = 0xFF;
+      *((s8 *) (((char *) temp_v0_2) + 0xE)) = __repair_constant;
+      *((s8 *) (((char *) temp_v0_2) + 0xF)) = __repair_constant;
     }
     while (var_a0 < ((s32) (*((u16 *) (((char *) (&gPoolConfig)) + 0x24)))));
   }
@@ -81,4 +79,3 @@ void func_8021F1B0(void)
   D_80271B70 = 1.0f;
   D_80271B78 = 0;
 }
-

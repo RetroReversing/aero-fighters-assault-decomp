@@ -60,7 +60,7 @@ void func_80303A74(u8 *arg0_in, f32 arg1) {
             { void *temp_v0; temp_v0 = (*(s32 **)((s8 *)arg0 + 0x210));
             (*(s32 (**)(void *, s32 *))((s8 *)temp_v0 + 0x64))((*(s16 *)((s8 *)temp_v0 + 0x60)) + arg0 + 0x70, sp38); }
             temp_v0_2 = (*(s32 **)((s8 *)arg0 + 0x14C0));
-            (*(s32 (**)(void *, s32))((s8 *)temp_v0_2 + 0x1C))((*(s16 *)((s8 *)temp_v0_2 + 0x18)) + arg0 + 0x1410, 0);
+            (*(s32 (**)(void *, f32))((s8 *)temp_v0_2 + 0x1C))((*(s16 *)((s8 *)temp_v0_2 + 0x18)) + arg0 + 0x1410, 0.0f);
             (*(f32 *)((s8 *)arg0 + 0x147C)) = (f32) D_80345C64;
             copy_matrix(arg0 + 0x1414, sp38);
             (*(s8 *)((s8 *)arg0 + 0x14BC)) = 1;

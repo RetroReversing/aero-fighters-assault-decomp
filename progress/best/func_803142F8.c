@@ -1,178 +1,94 @@
 s32 func_8021B4B0(s32, s16, s32 *);
 s32 func_8021B6D4(s32, s16, s32 *);
-s32 math_mtx4Identity(s32 *);
+s32 math_mtx4Identity(s32 *, s32);
 s32 func_802AD4E8(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
 s32 func_802C5150(void *, s32 *);
-s32 func_802C53E8(f32, unsigned short, void *);
-s32 func_802CF148(s32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+s32 actorDispatchMode(f32, unsigned short, void *);
+s32 mtxGetPosAndAngles(s32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 s32 func_802CF1FC(f32, f32, s32, f32, f32, f32, s32 *);
 f32 func_802CF450(f32, f32);
-s32 func_802D0154(s32 *, f32, s32);
+s32 mtxRotateAxis(s32 *, f32, s32);
 extern f32 D_803471B0;
+typedef struct { int field_0; unsigned char pad_4[132]; float field_88; unsigned char pad_8C[200]; float field_154; unsigned char pad_158[4]; float field_15C; float field_160; float field_164; unsigned char pad_168[44]; int field_194; short field_198; short field_19A; short field_19C; } __repair_record_arg0;
 s32 func_803142F8(void *arg0, s32 arg1, f32 arg2)
 {
-  f32 temp_fv0;
-  f32 var_fa0;
-  f32 var_fv1;
+  char sp184[0xC];
+  f32 sp174;
+  f32 sp17C;
   f32 var_fv1_2;
-    union 
-  {
-    unsigned char bytes[400];
-    struct 
-    {
-      unsigned char pad[288];
-      f32 value;
-    } view_sp120;
-    struct 
-    {
-      unsigned char pad[292];
-      f32 value;
-    } view_sp124;
-    f32 view_sp128_value;
-    struct 
-    {
-      unsigned char pad[304];
-      s32 value;
-    } view_sp130;
-    struct 
-    {
-      unsigned char pad[372];
-      f32 value;
-    } view_sp174;
-    struct 
-    {
-      unsigned char pad[380];
-      f32 value;
-    } view_sp17C;
-    struct 
-    {
-      unsigned char pad[388];
-      s32 value;
-    } view_sp184;
-    struct 
-    {
-      unsigned char pad[68];
-      s32 value;
-    } view_sp44;
-    struct 
-    {
-      unsigned char pad[72];
-      f32 value;
-    } view_sp48;
-    struct 
-    {
-      unsigned char pad[76];
-      f32 value;
-    } view_sp4C;
-    struct 
-    {
-      unsigned char pad[80];
-      f32 value;
-    } view_sp50;
-    f32 view_sp54_value;
-    struct 
-    {
-      unsigned char pad[88];
-      f32 value;
-    } view_sp58;
-    struct 
-    {
-      unsigned char pad[92];
-      f32 value;
-    } view_sp5C;
-    struct 
-    {
-      unsigned char pad[96];
-      f32 value;
-    } view_sp60;
-    struct 
-    {
-      unsigned char pad[100];
-      f32 value;
-    } view_sp64;
-    struct 
-    {
-      unsigned char pad[104];
-      f32 value;
-    } view_sp68;
-    struct 
-    {
-      unsigned char pad[108];
-      f32 value;
-    } view_sp6C;
-    struct 
-    {
-      unsigned char pad[112];
-      s32 value;
-    } view_sp70;
-    struct 
-    {
-      unsigned char pad[176];
-      s32 value;
-    } view_spB0;
-    struct 
-    {
-      unsigned char pad[240];
-      s32 value;
-    } view_spF0;
-  } m2c_initial_frame;
-    if (func_802AD4E8(*((s32 *) (((char *) arg0) + 0)), arg0, &m2c_initial_frame.view_sp184.value, &m2c_initial_frame.view_sp17C.value, &m2c_initial_frame.view_sp174.value, 2, *((f32 *) (((char *) arg0) + 0x154)), *((f32 *) (((char *) arg0) + 0x15C)), *((f32 *) (((char *) arg0) + 0x160)), *((f32 *) (((char *) arg0) + 0x164))) > 0) {
-        func_802C5150(arg0, &m2c_initial_frame.view_sp130.value);
-        func_802CF148(&m2c_initial_frame.view_sp130.value, &m2c_initial_frame.view_sp6C.value, &m2c_initial_frame.view_sp6C.value, &m2c_initial_frame.view_sp6C.value, &m2c_initial_frame.view_sp68.value, &m2c_initial_frame.view_sp64.value, &m2c_initial_frame.view_sp60.value);
-        func_8021B6D4(*((s32 *) (((char *) arg0) + 0x194)), *((s16 *) (((char *) arg0) + 0x198)), &m2c_initial_frame.view_spF0.value);
-        func_802CF148(&m2c_initial_frame.view_spF0.value, &m2c_initial_frame.view_sp6C.value, &m2c_initial_frame.view_sp6C.value, &m2c_initial_frame.view_sp6C.value, &m2c_initial_frame.view_sp5C.value, &m2c_initial_frame.view_sp6C.value, &m2c_initial_frame.view_sp6C.value);
-        m2c_initial_frame.view_sp54_value = func_802CF450((m2c_initial_frame.view_sp68.value + m2c_initial_frame.view_sp5C.value) - (*((f32 *) (((char *) arg0) + 0x88))), m2c_initial_frame.view_sp17C.value);
-        m2c_initial_frame.view_sp4C.value = m2c_initial_frame.view_sp120.value;
-        m2c_initial_frame.view_sp48.value = m2c_initial_frame.view_sp124.value;
-        m2c_initial_frame.view_sp44.value = m2c_initial_frame.view_sp128_value;
-        math_mtx4Identity(&m2c_initial_frame.view_spF0.value);
-        func_802CF1FC(m2c_initial_frame.view_sp4C.value, m2c_initial_frame.view_sp48.value, m2c_initial_frame.view_sp44.value, m2c_initial_frame.view_sp5C.value, 0.0f, 0.0f, &m2c_initial_frame.view_spF0.value);
-        if (arg2 < m2c_initial_frame.view_sp54_value) {
-            m2c_initial_frame.view_sp54_value = arg2;
-        } else if (m2c_initial_frame.view_sp54_value < (-arg2)) {
-            m2c_initial_frame.view_sp54_value = (-arg2);
-        }
-        if ((*((s16 *) (((char *) arg0) + 0x19A))) != 0) {
-            func_8021B6D4(*((s32 *) (((char *) arg0) + 0x194)), (*((s16 *) (((char *) arg0) + 0x19A))), &m2c_initial_frame.view_spB0.value);
-            func_802CF148(&m2c_initial_frame.view_spB0.value, &m2c_initial_frame.view_sp6C.value, &m2c_initial_frame.view_sp6C.value, &m2c_initial_frame.view_sp6C.value, &m2c_initial_frame.view_sp6C.value, &m2c_initial_frame.view_sp58.value, &m2c_initial_frame.view_sp6C.value);
-            temp_fv0 = func_802CF450(m2c_initial_frame.view_sp64.value + m2c_initial_frame.view_sp58.value, m2c_initial_frame.view_sp174.value);
-            var_fa0 = temp_fv0;
-            if (arg2 < temp_fv0) {
-                var_fa0 = arg2;
-            } else if (temp_fv0 < (-arg2)) {
-                var_fa0 = (-arg2);
-            }
-            m2c_initial_frame.view_sp50.value = var_fa0;
-        } else {
-            m2c_initial_frame.view_sp50.value = 0.0f;
-        }
-        func_802D0154(&m2c_initial_frame.view_spF0.value, m2c_initial_frame.view_sp54_value, 0x7A);
-        func_8021B4B0(*((s32 *) (((char *) arg0) + 0x194)), *((s16 *) (((char *) arg0) + 0x198)), &m2c_initial_frame.view_spF0.value);
-        if ((*((s16 *) (((char *) arg0) + 0x19A))) != 0) {
-            func_802D0154(&m2c_initial_frame.view_spB0.value, m2c_initial_frame.view_sp50.value, 0x78);
-            func_8021B4B0(*((s32 *) (((char *) arg0) + 0x194)), *((s16 *) (((char *) arg0) + 0x19A)), &m2c_initial_frame.view_spB0.value);
-        }
-        if ((*((s16 *) (((char *) arg0) + 0x19C))) != 0) {
-            func_8021B6D4(*((s32 *) (((char *) arg0) + 0x194)), (*((s16 *) (((char *) arg0) + 0x19C))), &m2c_initial_frame.view_sp70.value);
-            func_802D0154(&m2c_initial_frame.view_sp70.value, m2c_initial_frame.view_sp50.value, 0x78);
-            func_8021B4B0(*((s32 *) (((char *) arg0) + 0x194)), *((s16 *) (((char *) arg0) + 0x19C)), &m2c_initial_frame.view_sp70.value);
-        }
-        if ((D_803471B0 * m2c_initial_frame.view_sp54_value) > 0.0f) {
-            var_fv1 = (D_803471B0 * m2c_initial_frame.view_sp54_value);
-        } else {
-            var_fv1 = -(D_803471B0 * m2c_initial_frame.view_sp54_value);
-        }
-        if (var_fv1 < 2.0f) {
-            if ((D_803471B0 * m2c_initial_frame.view_sp50.value) > 0.0f) {
-                var_fv1_2 = (D_803471B0 * m2c_initial_frame.view_sp50.value);
-            } else {
-                var_fv1_2 = -(D_803471B0 * m2c_initial_frame.view_sp50.value);
-            }
-            if (var_fv1_2 < 2.0f) {
-                return func_802C53E8(D_803471B0, 0x40000000, arg0);
-            }
-        }
+  f32 var_fv1;
+  f32 var_fa0;
+  s32 m130[16];
+  f32 mF0[16];
+  s32 mB0[16];
+  s32 m70[16];
+  f32 sp6C;
+  f32 sp68;
+  f32 sp64;
+  f32 sp60;
+  f32 sp5C;
+  f32 sp58;
+  f32 sp54;
+  f32 sp50;
+  f32 sp4C;
+  f32 sp48;
+  if (func_802AD4E8(((__repair_record_arg0*)arg0)->field_0, arg0, sp184, &sp17C, &sp174, 2, ((__repair_record_arg0*)arg0)->field_154, ((__repair_record_arg0*)arg0)->field_15C, ((__repair_record_arg0*)arg0)->field_160, ((__repair_record_arg0*)arg0)->field_164) > 0) {
+    func_802C5150(arg0, m130);
+    mtxGetPosAndAngles(m130, &sp6C, &sp6C, &sp6C, &sp68, &sp64, &sp60);
+    func_8021B6D4(((__repair_record_arg0*)arg0)->field_194, ((__repair_record_arg0*)arg0)->field_198, (s32 *)mF0);
+    mtxGetPosAndAngles((s32 *)mF0, &sp6C, &sp6C, &sp6C, &sp5C, &sp6C, &sp6C);
+    sp54 = func_802CF450((sp68 + sp5C) - (((__repair_record_arg0*)arg0)->field_88), sp17C);
+    sp4C = mF0[12];
+    sp48 = mF0[13];
+    var_fv1 = mF0[14];
+    math_mtx4Identity((s32 *)mF0, arg1);
+    func_802CF1FC(sp4C, sp48, var_fv1, sp5C, 0.0f, 0.0f, (s32 *)mF0);
+    if (arg2 < sp54) {
+      sp54 = arg2;
+    } else if (sp54 < (-arg2)) {
+      sp54 = (-arg2);
     }
-    return 0;
+    if ((((__repair_record_arg0*)arg0)->field_19A) != 0) {
+      f32 temp_fv0;
+      func_8021B6D4(((__repair_record_arg0*)arg0)->field_194, (((__repair_record_arg0*)arg0)->field_19A), mB0);
+      mtxGetPosAndAngles(mB0, &sp6C, &sp6C, &sp6C, &sp6C, &sp58, &sp6C);
+      temp_fv0 = func_802CF450(sp64 + sp58, sp174);
+      var_fa0 = temp_fv0;
+      if (arg2 < temp_fv0) {
+        var_fa0 = arg2;
+      } else if (temp_fv0 < (-arg2)) {
+        var_fa0 = (-arg2);
+      }
+      sp50 = var_fa0;
+    } else {
+      sp50 = 0.0f;
+    }
+    mtxRotateAxis((s32 *)mF0, sp54, 0x7A);
+    func_8021B4B0(((__repair_record_arg0*)arg0)->field_194, ((__repair_record_arg0*)arg0)->field_198, (s32 *)mF0);
+    if ((((__repair_record_arg0*)arg0)->field_19A) != 0) {
+      mtxRotateAxis(mB0, sp50, 0x78);
+      func_8021B4B0(((__repair_record_arg0*)arg0)->field_194, ((__repair_record_arg0*)arg0)->field_19A, mB0);
+    }
+    if ((((__repair_record_arg0*)arg0)->field_19C) != 0) {
+      func_8021B6D4(((__repair_record_arg0*)arg0)->field_194, (((__repair_record_arg0*)arg0)->field_19C), m70);
+      mtxRotateAxis(m70, sp50, 0x78);
+      func_8021B4B0(((__repair_record_arg0*)arg0)->field_194, ((__repair_record_arg0*)arg0)->field_19C, m70);
+    }
+    if ((D_803471B0 * sp54) > 0.0f) {
+      var_fv1 = (D_803471B0 * sp54);
+    } else {
+      var_fv1 = -(D_803471B0 * sp54);
+    }
+    if (var_fv1 < 2.0f) {
+      if ((D_803471B0 * sp50) > 0.0f) {
+        var_fv1_2 = (D_803471B0 * sp50);
+      } else {
+        var_fv1_2 = -(D_803471B0 * sp50);
+      }
+      if (var_fv1_2 < 2.0f) {
+        return actorDispatchMode(D_803471B0, 0x40000000, arg0);
+      }
+    }
+  }
+  return 0;
 }
-

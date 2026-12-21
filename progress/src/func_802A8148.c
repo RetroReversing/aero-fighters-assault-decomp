@@ -1,4 +1,4 @@
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern u8 D_8032AA90;
 extern s16 D_80348BA2;
 
@@ -35,7 +35,7 @@ void func_802A8148(u8 *arg0)
                     arg0[0x3343] = 1;
                     return;
                 }
-                switch (D_8032AA80) {
+                switch (sGameMode) {
                     case 0xC:
                     case 0xD:
                     case 0xE:
@@ -56,8 +56,8 @@ void func_802A8148(u8 *arg0)
                     func_802A8844(arg0);
                     *(s32 *)(arg0 + 0x32A4) = 3;
                     *(s32 **)(arg0 + 0x65FC) = func_802A8C48(arg0);
-                    if (D_8032AA80 == 0xC || D_8032AA80 == 0xD || D_8032AA80 == 0xE || D_8032AA80 == 0x22) {
-                        if (D_8032AA80 == 0x22) {
+                    if (sGameMode == 0xC || sGameMode == 0xD || sGameMode == 0xE || sGameMode == 0x22) {
+                        if (sGameMode == 0x22) {
                             D_80348BA2 = 0;
                         }
                         func_802A9B84(arg0);
@@ -77,7 +77,7 @@ void func_802A8148(u8 *arg0)
                 arg0[0x3343] = 1;
             }
         } else {
-            switch (D_8032AA80) {
+            switch (sGameMode) {
                 default:
                     a1 = mode;
                     break;

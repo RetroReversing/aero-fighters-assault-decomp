@@ -17,7 +17,7 @@ s32 func_802AAF98(s32, s32 *, s32, f32, f32, f32, f32, f32, s32, s32, s32, s32);
 s32 func_802AD9D0(s32, s32 *, s32 *, s32 *, s32 *, s32, f32, f32, s32); /* extern */
 s32 func_802C5150();
 s32 func_802C57C4();
-s32 func_802D0154(s32 *, f32, s32);     /* extern */
+s32 mtxRotateAxis(s32 *, f32, s32);     /* extern */
 s32 func_802D0BFC();
 s32 func_802D0C40();
 s32 func_802D1854();
@@ -68,7 +68,7 @@ s32 func_802C2AE8(s32 *arg0, f32 arg1, s32 arg2) {
             func_802C5150(arg0, &spAC);
             temp = 1.0f - var_fs0;
             func_8022A0D0(&spAC, var_fs0, 0, 0.0f);
-            func_802D0154(&spAC, temp * 0.2f, 0x7A);
+            mtxRotateAxis(&spAC, temp * 0.2f, 0x7A);
             temp_v0 += 1;
             temp_v0_2 = func_802AAF98(M2C_FIELD(arg0, s32 *, 0), &spAC, 0x5C, var_fs1, temp_fs4, 4.0f, 300.0f, 6.0f, M2C_FIELD(arg0, s32 *, 0x8C), 7, 1, 0);
             if (temp_v0_2 != 0) {

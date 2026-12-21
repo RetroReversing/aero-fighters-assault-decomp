@@ -1,6 +1,6 @@
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_802A5090();
 extern char D_80324BF8[];
 extern char D_80324C18[];
@@ -41,7 +41,7 @@ loop_1:
         var_t2 = *(s32 *)(arg0 + (sp2F * 4));
     } else if ((s32) var_t0 >= temp_t6) {
         sp30 = 0;
-        { func_80231A24(D_80324BF8, arg4, temp_t1 + 1); }
+        { debugPrintf(D_80324BF8, arg4, temp_t1 + 1); }
         var_t2 = 0;
         *arg3 += 1;
     } else {
@@ -53,7 +53,7 @@ loop_1:
         if (temp_t6 == 0) {
             sp30 = temp_t6;temp_t6=0;
             var_t2 = sp30;
-            func_80231A24(D_80324C18, 4, arg4);
+            debugPrintf(D_80324C18, 4, arg4);
         } else {
             *arg1 += 1;
         }

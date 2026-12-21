@@ -1,5 +1,5 @@
 extern void func_8021B240(s32, s32, s32, s32);
-extern f32 func_80316B10(s8 *, s32, f32, f32);
+extern f32 scaleByLevelGap(s8 *, s32, f32, f32);
 extern s32 func_802AA9B0(s32, s32 *);
 extern void func_80289BDC(s32, s32);
 extern void func_80289DF8(s32, f32, s32, f32, f32, f32, f32);
@@ -37,12 +37,12 @@ s32 func_80288E24(s8 *arg0, f32 fA, f32 fB, s32 arg3) {
     case 3:
     case 4:
     case 5:
-        v = func_80316B10(arg0, a->m44, fB, fA);
+        v = scaleByLevelGap(arg0, a->m44, fB, fA);
         break;
     case 6:
     case 7:
         if (0.0f < a->mB88) {
-            v = func_80316B10(arg0, a->m44, fB, fA);
+            v = scaleByLevelGap(arg0, a->m44, fB, fA);
             a->mB88 = a->mB88 - v;
             if (a->mB88 <= 0.0f) {
                 func_8021B240(a->m4, 2, 10, 0);
@@ -53,7 +53,7 @@ s32 func_80288E24(s8 *arg0, f32 fA, f32 fB, s32 arg3) {
     case 8:
     case 9:
         if (0.0f < a->mB8C) {
-            v = func_80316B10(arg0, a->m44, fB, fA);
+            v = scaleByLevelGap(arg0, a->m44, fB, fA);
             a->mB8C = a->mB8C - v;
             if (a->mB8C <= 0.0f) {
                 func_8021B240(a->m4, 2, 12, 0);

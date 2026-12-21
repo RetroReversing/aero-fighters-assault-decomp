@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
-f32 func_802297A8(void *, void *, void *); /* matched callee */
+f32 math_mtx4Mult(void *, void *, void *); /* matched callee */
 void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 void func_8022A210(void *, f32, f32, f32); /* matched callee */
 void func_80287DF8(void *, f32); /* matched callee */
@@ -39,7 +39,7 @@ s32 func_802AAB50(u8 *, M2C_UNK *);                 /* extern */
 s32 func_802AEDD4(u8 *, M2C_UNK);                   /* extern */
 s32 func_802AF29C(u8 *, M2C_UNK *, M2C_UNK *, f32, f32, s32, s32); /* extern */
 s32 func_802AF580(u8 *, M2C_UNK *, f32, f32, f32, s32, s32); /* extern */
-M2C_UNK func_802D0154(M2C_UNK *, f32, M2C_UNK);     /* extern */
+M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 M2C_UNK func_802D405C(u8 *, void *, s32, f32);            /* extern */
 s32 func_803021B8(u8 *, void *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80302558(u8 *, void *, M2C_UNK *);     /* extern */
@@ -49,7 +49,7 @@ s32 func_80305E10(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 s32 func_80309D2C();                             /* extern */
 s32 func_8030A9B0(u8 **, M2C_UNK *);                /* extern */
 s32 func_80318350(s32);                             /* extern */
-M2C_UNK func_80318418(s32, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK objGetPosition(s32, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_80318C84(s32, void *);                 /* extern */
 s32 func_80319210(s32);                             /* extern */
 M2C_UNK func_8031F780(void *, f32);             /* extern */
@@ -58,7 +58,7 @@ M2C_UNK func_803207A4(void *, M2C_UNK);             /* extern */
 M2C_UNK func_803208E4(void *, s32, M2C_UNK *);      /* extern */
 M2C_UNK math_mtx4Identity();      /* extern */
 extern u8 D_80327864;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 extern u8 *D_8033E63C;
 extern f32 D_80342AC8;
 extern f32 D_80342ACC;
@@ -164,12 +164,12 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
     M2C_FIELD((((Rec_func_802D0CD8_arg0 *) arg0)->m158), M2C_UNK (**)(void *, M2C_UNK *), 0x14)((((Rec_func_802D0CD8_temp_v1_2 *) (((Rec_func_802D0CD8_arg0 *) arg0)->m158))->m10) + arg0 + 0x80, &sp2F0);
     if ((((Rec_func_802D0CD8_arg0 *) arg0)->m1B0) != 0) {
         math_mtx4Identity(&sp22C);
-        func_802D0154(&sp22C, D_80342AC8 * (f32) (((Rec_func_802D0CD8_arg0 *) arg0)->m1B8), 0x79);
+        mtxRotateAxis(&sp22C, D_80342AC8 * (f32) (((Rec_func_802D0CD8_arg0 *) arg0)->m1B8), 0x79);
         (((Rec_func_802D0CD8_arg0 *) arg0)->m1B8) = (s32) (((s32) (((Rec_func_802D0CD8_arg0 *) arg0)->m1B8) % 360) + (((Rec_func_802D0CD8_arg0 *) arg0)->m1BC));
-        func_802D0154(&sp22C, 0.26179948f, 0x78);
-        func_802D0154(&sp22C, D_80342ACC * (f32) (((Rec_func_802D0CD8_arg0 *) arg0)->m1B4), 0x7A);
+        mtxRotateAxis(&sp22C, 0.26179948f, 0x78);
+        mtxRotateAxis(&sp22C, D_80342ACC * (f32) (((Rec_func_802D0CD8_arg0 *) arg0)->m1B4), 0x7A);
         (((Rec_func_802D0CD8_arg0 *) arg0)->m1B4) = (s32) (((s32) (((Rec_func_802D0CD8_arg0 *) arg0)->m1B4) % 360) + 0x1E);
-        unset_f0 = func_802297A8(&sp1EC, &sp2F0, &sp22C);
+        unset_f0 = math_mtx4Mult(&sp1EC, &sp2F0, &sp22C);
         func_8021B4B0((((Rec_func_802D0CD8_arg0 *) arg0)->m4), 0.0f, &sp1EC);
     }
     func_80302558(D_8033E63C + 0x8F4, arg0 + 0x64, &sp2F0);
@@ -180,8 +180,8 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
     sp34 = temp_v0;
     (((Rec_func_802D0CD8_temp_v0 *) temp_v0)->mAC) = 1;
     if (func_802AEDD4(D_8033E63C, 1) == (((Rec_func_802D0CD8_arg0 *) arg0)->m19C)) {
-        temp_t3 = (((Rec_func_802D0CD8_arg0 *) arg0)->m1A0) - 1;
-        (((Rec_func_802D0CD8_arg0 *) arg0)->m1A0) = temp_t3;
+        (((Rec_func_802D0CD8_arg0 *) arg0)->m1A0) = (((Rec_func_802D0CD8_arg0 *) arg0)->m1A0) - 1;
+        temp_t3 = (((Rec_func_802D0CD8_arg0 *) arg0)->m1A0);
         if (temp_t3 == 0) {
             if (D_80327864 == 0) {
                 temp_t6 = (((Rec_func_802D0CD8_arg0 *) arg0)->m60);
@@ -208,10 +208,10 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
                 D_80327864 = 1;
             }
         } else {
-            math_mtx4Identity(&sp198, 0x1F4);
+            math_mtx4Identity(&sp198);
             temp_v0_2 = (((Rec_func_802D0CD8_arg0 *) arg0)->m8);
             M2C_FIELD((((Rec_func_802D0CD8_temp_v0_2 *) temp_v0_2)->mD8), M2C_UNK (**)(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *), 0x54)((((Rec_func_802D0CD8_temp_v1_3 *) (((Rec_func_802D0CD8_temp_v0_2 *) temp_v0_2)->mD8))->m50) + temp_v0_2, &sp1C8, &sp1CC, &sp1D0);
-            func_80318418(func_802AEDD4(D_8033E63C, 1), &sp188, &sp18C, &sp190);
+            objGetPosition(func_802AEDD4(D_8033E63C, 1), &sp188, &sp18C, &sp190);
             func_802CF8D4(&sp158, &sp198);
             (((Rec_func_802D0CD8_arg0 *) arg0)->m1A0) = (s32) (unset_f0 * 0.5f);
         }
@@ -261,7 +261,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
             if (var_v1 != 0) {
                 var_v1 = func_80309D2C(var_v0 ^ 5) != 0;
                 if (var_v1 != 0) {
-                    var_v1 = D_8032AA80 != 7;
+                    var_v1 = sGameMode != 7;
                 }
             }
             if (var_v1 == 0) {
@@ -295,7 +295,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
             }
         } else {
 block_52:
-            if (D_8032AA80 == 6) {
+            if (sGameMode == 6) {
                 if (func_802D2618(sp38) <= 0.0f) {
                     func_8031F780(sp34, 0);
                     func_803207A4(arg0, 0);
@@ -327,7 +327,7 @@ block_52:
                         func_803205B4(temp_v0_5, 30.0f, 30.0f, 30.0f);
                     }
                 }
-            } else if ((func_802D2618(sp38) <= 0.0f) && (func_80309D2C() == 0) && (D_8032AA80 != 7)) {
+            } else if ((func_802D2618(sp38) <= 0.0f) && (func_80309D2C() == 0) && (sGameMode != 7)) {
                 func_8031F780(sp34, 0);
                 if ((((Rec_func_802D0CD8_arg0 *) arg0)->m60) == 8) {
                     func_802D0600((s32) arg0, (s32) &sp2B0);
@@ -335,9 +335,9 @@ block_52:
                     math_mtx4Identity(&sp40);
                     sp78 = func_802D2620(sp38);
                     func_8022A210(&sp40, 30.0f, 30.0f, 30.0f);
-                    if (D_8032AA80 == 3) {
+                    if (sGameMode == 3) {
                         func_802AAA80((s32) D_8033E63C, (s32) &sp40);
-                    } else if ((func_8030A9B0(&D_8033E63C, &sp40) != 0) || (D_8032AA80 == 1)) {
+                    } else if ((func_8030A9B0(&D_8033E63C, &sp40) != 0) || (sGameMode == 1)) {
                         if (sp78 > 24.0f) {
                             func_802AA8A4(D_8033E63C, &sp40);
                         } else {

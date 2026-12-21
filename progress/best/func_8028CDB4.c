@@ -7,7 +7,7 @@ void func_80290790(void *); /* extern */
 void func_802344F4(s32, s32, s32, s32, s32, s32, s32); /* extern */
 void func_8028C3E0(void *); /* extern */
 void func_8028D160(void *); /* extern */
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 typedef struct Unk8028CDB4 {
     void *unk0;
@@ -42,7 +42,7 @@ int *__repair_home1 = &arg1;
     case 0:
         if (func_8028FAFC((u8 *)arg0->unk0 + 0x78) == 2) {
             arg0->unk8 = 2;
-            if (D_8032AA80 == 0x1A) {
+            if (sGameMode == 0x1A) {
                 arg0->unkC = 19.0f;
             } else {
                 func_8028E0E0((u8 *)arg0->unk0 + 0x78, 1);
@@ -52,7 +52,7 @@ int *__repair_home1 = &arg1;
         break;
     case 1:
         if (arg0->unkC > 18.0f) {
-            if (D_8032AA80 != 0x1A) {
+            if (sGameMode != 0x1A) {
                 func_8028E0E0((u8 *)arg0->unk0 + 0x78, 0);
                 arg0->unkC = 0.0f;
                 arg0->unk8 = 3;

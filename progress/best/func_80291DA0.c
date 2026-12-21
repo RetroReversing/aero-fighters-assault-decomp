@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802297A8(void *, void *, void *); /* matched callee */
+void math_mtx4Mult(void *, void *, void *); /* matched callee */
 void func_8022A0D0(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 func_80214E7C(f32, f32, M2C_UNK32, M2C_UNK, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_8021B6D4(s32, M2C_UNK, f32 *);         /* extern */
 void *func_802AEDD4(s32, M2C_UNK);                  /* extern */
 M2C_UNK func_802C5364(void *, f32, f32, f32 *, f32); /* extern */
-M2C_UNK func_802C53E8(void *, f32, f32);    /* extern */
-M2C_UNK func_802D0154(f32 *, s32, M2C_UNK);         /* extern */
+M2C_UNK actorDispatchMode(void *, f32, f32);    /* extern */
+M2C_UNK mtxRotateAxis(f32 *, s32, M2C_UNK);         /* extern */
 M2C_UNK func_803142F8(void *, f32, f32);    /* extern */
 extern s32 D_8032B734;
 extern f32 D_8033F270;
@@ -59,7 +59,7 @@ void func_80291DA0(u8 *arg0, f32 arg1, f32 arg2) {
                 temp_s0 = (void *) (((var_s1 * 0x194) + 0x2CC) + (s32) arg0);
                 func_8021B6D4(M2C_FIELD(var_s2, s32 *, 0x2A4), 0, &sp1C0);
                 do { func_802C5364(temp_s0, arg1, arg2, &sp1C0, 0.0f); } while (0);
-                func_802C53E8(temp_s0, arg1, arg2);
+                actorDispatchMode(temp_s0, arg1, arg2);
             }
             var_s1 = var_s1 + 1;
             var_s2 += 4;
@@ -74,12 +74,12 @@ void func_80291DA0(u8 *arg0, f32 arg1, f32 arg2) {
             func_803142F8(temp_s0_2, arg1, arg2);
             func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 0, &sp13C);
             func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 1, &spFC);
-            func_802297A8(&sp17C, &sp13C, &spFC);
+            math_mtx4Mult(&sp17C, &sp13C, &spFC);
             func_8021B6D4(M2C_FIELD(arg0, s32 *, 4), 2, &spBC);
-            func_802297A8(&sp1C0, &sp17C, &spBC);
+            math_mtx4Mult(&sp1C0, &sp17C, &spBC);
             temp_s0_3 = (void *) ((0xC84) + (s32) arg0);
             func_802C5364(temp_s0_3, arg1, arg2, &sp1C0, 0.0f);
-            func_802C53E8(temp_s0_3, arg1, arg2);
+            actorDispatchMode(temp_s0_3, arg1, arg2);
         }
         if (M2C_FIELD(arg0, u8 *, 0xAC8) == 0) {
       f32 spAC[2];
@@ -87,7 +87,7 @@ void func_80291DA0(u8 *arg0, f32 arg1, f32 arg2) {
             spAC[0] = D_8033F270;
             spAC[1] = 500.0f;
             spB4 = D_8033F274;
-            func_802D0154(&sp7C, M2C_FIELD(arg0, s32 *, 0x288), 0x7A);
+            mtxRotateAxis(&sp7C, M2C_FIELD(arg0, s32 *, 0x288), 0x7A);
             func_8022A0D0(&sp7C, 0.0f, 360.0f, 0.0f);
             do
             {

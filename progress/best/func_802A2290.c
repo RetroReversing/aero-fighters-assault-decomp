@@ -1,5 +1,5 @@
 /* Draft from identical target func_802A2160, retargeted and judged independently. */
-void func_80231A24(s32 a0, ...);
+void debugPrintf(s32 a0, ...);
 void func_802A4FA8(s32 *arg0);
 extern char D_80324B68[];
 extern char D_80324B88[];
@@ -73,7 +73,7 @@ s32 func_802A2290(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
   {
     do
     {
-      func_80231A24((sp30 = 0, D_80324B68), arg4, temp_t1 + 1, temp_t6);
+      debugPrintf((sp30 = 0, D_80324B68), arg4, temp_t1 + 1, temp_t6);
     }
     while (0);
     var_t2 = 0;
@@ -89,7 +89,7 @@ s32 func_802A2290(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, s32 arg4)
     {
       sp30 = temp_t6; temp_t6 = 0;
       var_t2 = sp30;
-      func_80231A24(D_80324B88, 4, arg4);
+      debugPrintf(D_80324B88, 4, arg4);
     }
     else
     {

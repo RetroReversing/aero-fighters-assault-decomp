@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231A24(M2C_UNK *, s32, void *);      /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, s32, void *);      /* extern */
 extern void *gChanState;
 extern M2C_UNK sUvTxtDrawBadTextureIdMsg;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -126,7 +126,7 @@ void func_80233748(s32 arg0) {
     _cur1 = gChanState;
     temp_a2 = *(s32 *)((M2C_FIELD(_cur1, s32 *, 0x2C)) + (arg0 * 4));
     if (temp_a2 == NULL) {
-        func_80231A24(&sUvTxtDrawBadTextureIdMsg, arg0, temp_a2);
+        debugPrintf(&sUvTxtDrawBadTextureIdMsg, arg0, temp_a2);
         return;
     }
     gRawWords(gDisplayListPtr++, 0x06000000, (((Rec_func_80233748_temp_a2 *) temp_a2)->m4) + 0x80000000);

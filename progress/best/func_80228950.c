@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_80228894(void); /* matched callee */
 s32 func_80234D30(s32); /* matched callee */
-M2C_UNK func_80231A24(M2C_UNK *);              /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);              /* extern */
 extern M2C_UNK sLightPropsInvalidIdFmt;
 extern M2C_UNK sLightPropsColorRangeFmt;
 extern M2C_UNK sLightPropsUnknownTokenFmt;
@@ -52,7 +52,7 @@ void func_80228950(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *var_v1_5;
 
     if ((arg0 < 0) || (var_s0 = &arg1, (((s32) gRecordPoolCapacity < arg0) != 0))) {
-        func_80231A24(&sLightPropsInvalidIdFmt);
+        debugPrintf(&sLightPropsInvalidIdFmt);
         return;
     }
     temp_s1 = (arg0 << 5) + gRecordPool32[0];
@@ -169,12 +169,12 @@ loop_4:
                 temp_fv0 = M2C_FIELD(temp_s1, f32 *, 4);
                 M2C_FIELD(temp_s1, f32 *, 0xC) = (f32) M2C_FIELD(var_v0_3, f64 *, -8);
                 if ((temp_fv0 < 0.0f) || (temp_fv0 > 1.0f) || (temp_fv0_2 = M2C_FIELD(temp_s1, f32 *, 8), (temp_fv0_2 < 0.0f)) || (temp_fv0_2 > 1.0f) || (temp_fv0_3 = M2C_FIELD(temp_s1, f32 *, 0xC), (temp_fv0_3 < 0.0f)) || (temp_fv0_3 > 1.0f)) {
-                    func_80231A24(&sLightPropsColorRangeFmt);
+                    debugPrintf(&sLightPropsColorRangeFmt);
                 }
                 func_80228894();
                 break;
             default:
-                func_80231A24(&sLightPropsUnknownTokenFmt);
+                debugPrintf(&sLightPropsUnknownTokenFmt);
                 break;
         }
         goto loop_4;

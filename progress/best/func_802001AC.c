@@ -1,4 +1,4 @@
-s32 func_80231A24();
+s32 debugPrintf();
 s32 fault_assert();
 extern char sMsgUnknownPropertyType[];
 extern char gObjXformTable[];
@@ -111,7 +111,7 @@ void func_802001AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     case 0:
 
     default:
-      func_80231A24(sMsgUnknownPropertyType);
+      debugPrintf(sMsgUnknownPropertyType);
       break;
 
   }

@@ -59,12 +59,12 @@ void func_80312838(void *arg0) {
     temp_v1 = *(void **)((s8 *)temp_v0 + 0x1A0);
     ((void (*)(void *, s32 *))(*(s32 *)((s8 *)temp_v1 + 0x64)))((s8 *)temp_v0 + *(s16 *)((s8 *)temp_v1 + 0x60), &sp54);
     temp_fv1 = func_8031823C(sp94) * D_803470A4;
-    sp40 = sp84[0] = sp84[1];
-    sp34[1] = sp84[2];
+    sp40 = sp84[2] = sp84[1];
+    sp34[1] = sp84[0];
     sp34[0] = temp_fv1;
     sp48[2] = sp40 - (func_803003A4(D_803470A8 * temp_fv1) * D_803470AC);
     temp_fv1 = sp34[1] + 25.0f;
-    sp48[1] = (func_803003A4((D_803470B0 * sp34[0]) + D_803470B4) * D_803470B8) + sp84[0];
+    sp48[1] = (func_803003A4((D_803470B0 * sp34[0]) + D_803470B4) * D_803470B8) + sp84[2];
     var_fa0 = temp_fv1;
     if (temp_fv1 < 350.0f) {
         var_fa0 = 350.0f;

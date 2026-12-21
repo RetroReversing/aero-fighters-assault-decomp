@@ -10,7 +10,7 @@ s32 func_80308728(s32);
 f32 func_80318340(s32);
 s32 func_803183A0(s32);
 extern s8 D_80324964;
-extern u8 D_8032AA80;
+extern u8 sGameMode;
 
 s32 func_802AF29C(void *arg0, void *arg1, void *arg2, s32 arg3, f32 arg4, s32 arg5, u8 arg6)
 {
@@ -55,7 +55,7 @@ s32 func_802AF29C(void *arg0, void *arg1, void *arg2, s32 arg3, f32 arg4, s32 ar
         if ((sp6C > 0) && ((sp68 = func_802A93AC(arg0, sp6C, sp64, arg3, arg4, arg5, arg6)) != 0)) {
             func_802B09E0(arg0, sp68, arg5, arg1);
         } else {
-            u8 D_8032AA80_value = D_8032AA80;
+            u8 D_8032AA80_value = sGameMode;
             if ((sp68 == 0) && ((D_8032AA80_value == 7) || (*(s32 *)((u8 *)arg0 + 0x7168) == 5))) {
                 sp68 = func_80211DA4(sp58, *(s32 *)((u8 *)arg1 + 0x30), *(s32 *)((u8 *)arg1 + 0x34), *(s32 *)((u8 *)arg1 + 0x38),
                                      *(f32 *)((u8 *)arg2 + 0x30), *(f32 *)((u8 *)arg2 + 0x34), *(f32 *)((u8 *)arg2 + 0x38),

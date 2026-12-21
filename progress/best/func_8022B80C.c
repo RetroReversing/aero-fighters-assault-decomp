@@ -1,4 +1,4 @@
-s32 func_80231A24();
+s32 debugPrintf();
 extern char sMemOverAllocMsg[];
 extern char sMemOverAllocNoImageLeftMsg[];
 extern volatile s32 gImgMemBlockTotal;
@@ -33,10 +33,10 @@ s32 func_8022B80C(s32 arg0, s32 arg1)
     temp_s0 = temp_s0 + 1;
  if (0) { }
     gHeapCurPtr = temp_s0;
-    func_80231A24(sMemOverAllocMsg, temp_s0 + 1, gImgMemBlockTotal);
+    debugPrintf(sMemOverAllocMsg, temp_s0 + 1, gImgMemBlockTotal);
     if (gHeapCurPtr >= (gImgMemBlockTotal))
     {
-      func_80231A24(sMemOverAllocNoImageLeftMsg);
+      debugPrintf(sMemOverAllocNoImageLeftMsg);
       return 0;
     }
     var_v0 = gImgMemBlockTable + (gHeapCurPtr * 8);

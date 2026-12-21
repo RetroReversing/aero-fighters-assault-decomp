@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802CF148(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
+void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 void func_802BBCB4(void *arg0, f32 arg1, void *arg2, f32 *arg3, f32 *arg4) {
     f32 temp_fv0;
     void *temp_v1;
@@ -43,7 +43,7 @@ loop_2:
             }
         }
     }
-    func_802CF148(var_v0 + 8, &sp48, &sp44, &sp40, &sp3C, &sp38, &sp34);
+    mtxGetPosAndAngles(var_v0 + 8, &sp48, &sp44, &sp40, &sp3C, &sp38, &sp34);
     temp_fv0 = (sp48 * M2C_FIELD(arg2, f32 *, 0xC))  + (sp40 * M2C_FIELD(arg2, f32 *, 0x2C)) + (sp44 * M2C_FIELD(arg2, f32 *, 0x1C)) + M2C_FIELD(arg2, f32 *, 0x3C);
     *arg3 = ((sp40 * M2C_FIELD(arg2, f32 *, 0x20)) + ((sp48 * M2C_FIELD(arg2, f32 *, 0)) + (sp44 * M2C_FIELD(arg2, f32 *, 0x10))) + M2C_FIELD(arg2, f32 *, 0x30)) / temp_fv0;
     *arg4 = ((sp48 * M2C_FIELD(arg2, f32 *, 4)) + (sp44 * M2C_FIELD(arg2, f32 *, 0x14)) + (sp40 * M2C_FIELD(arg2, f32 *, 0x24)) + M2C_FIELD(arg2, f32 *, 0x34)) / temp_fv0;

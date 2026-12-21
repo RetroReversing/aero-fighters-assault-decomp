@@ -23,7 +23,7 @@ void * func_802F9538();
 s32 func_80223840();
 s32 func_80223B30();
 u64 func_8022B5E0();
-s32 func_80231A24();
+s32 debugPrintf();
 extern char D_80328CE4[];
 extern char D_80328CF8[];
 extern char D_80328D34[];
@@ -32,7 +32,7 @@ extern char D_80328D90[];
 
 struct __rows_arg0_2 { char pad[0x8]; struct { s16 m0; } e[1]; };
 void func_802F9668(s32 *arg0, s16 arg1) {
-    s32 unset_t3;
+    s32 var_s3;
     f32 unset_f16;
     s32 spB0;
     s32 spA4;
@@ -62,7 +62,7 @@ void func_802F9668(s32 *arg0, s16 arg1) {
     s32 temp_v0;
     s32 var_s0;
     s32 var_s1_7;
-    s32 var_s3;
+    s32 unset_t3;
     s32 var_s6;
     char *var_s1;
     char *var_s1_4;
@@ -83,14 +83,14 @@ void func_802F9668(s32 *arg0, s16 arg1) {
 
     var_v1 = -1;
     if (arg0 == (s32 *)-8) {
-        func_80231A24(D_80328CE4, arg1);
+        debugPrintf(D_80328CE4, arg1);
         return;
     }
     var_a2 = 0;
     var_v0 = arg0;
 loop_3:
     if (arg1 == M2C_FIELD(var_v0, s16 *, 8)) {
-        func_80231A24(D_80328CF8, arg1, var_a2, arg1);
+        debugPrintf(D_80328CF8, arg1, var_a2, arg1);
         return;
     }
     var_a2 += 1;
@@ -110,7 +110,7 @@ loop_7:
         }
         temp_a0 = arg1;
         if (var_v1 == -1) {
-            func_80231A24(D_80328D34, var_a2_2, arg1);
+            debugPrintf(D_80328D34, var_a2_2, arg1);
             return;
         }
         sp7E = var_v1;
@@ -213,7 +213,7 @@ block_61:
                 sp9C += 2;
                 M2C_FIELD((M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3), s8 *, 0x14) = (s8) temp_v1_3;
                 sp94 = (u32) func_8022B5E0(sp9C, 4);
-                M2C_FIELD((unset_t3 + var_s3), s8 *, 0x15) = (s8) (s32) unset_f16;
+                M2C_FIELD((var_s3 + unset_t3), s8 *, 0x15) = (s8) (s32) unset_f16;
                 goto block_61;
             case 13:
                 var_s1_5 = M2C_FIELD(temp_v0_2, s32 *, 0x54) + var_s3 + 8;
@@ -358,12 +358,12 @@ block_61:
                 func_802238F0(spB0);
                 return;
             default:
-                func_80231A24(D_80328D70, temp_t4);
+                debugPrintf(D_80328D70, temp_t4);
                 return;
             }
         } else {
 block_62:
-            func_80231A24(D_80328D90, arg1);
+            debugPrintf(D_80328D90, arg1);
             *(arg0 + (sp7E * 4)) = 0;
             func_802238F0(spB0);
         }

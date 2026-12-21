@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK copy_matrix(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802CF148(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, void *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK mtxGetPosAndAngles(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, void *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_803116DC(void *);                      /* extern */
 extern s32 D_8032AA74;
 extern f32 D_80341BFC;
@@ -91,7 +91,7 @@ void func_802C49A0(Obj49A0 *arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     M2C_FIELD(arg0->unk48, s32 *, -0x44) = arg1;
     copy_matrix(arg0->unk48, arg2);
     arg0->unk8C = arg3;
-    func_802CF148(arg0->unk48, &sp34, &sp34, &sp34, &arg0->unk88, &sp34, &sp34);
+    mtxGetPosAndAngles(arg0->unk48, &sp34, &sp34, &sp34, &arg0->unk88, &sp34, &sp34);
     arg0->unkE4 = 0;
     arg0->unkE8 = 0;
     arg0->unkEC = 0;

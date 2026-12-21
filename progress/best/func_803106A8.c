@@ -20,7 +20,7 @@ M2C_UNK func_80309964();
 M2C_UNK func_80309A98();
 M2C_UNK func_8030F480(void *);
 M2C_UNK func_8030F5EC();
-M2C_UNK func_8030F7B8(s32);
+M2C_UNK queueStageResourceList(s32);
 M2C_UNK func_8030FBC8(void *);
 M2C_UNK func_803102CC(void *);
 M2C_UNK func_80318C1C(void *, M2C_UNK);
@@ -39,7 +39,7 @@ s32 func_803106A8(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     u8 temp2;
 
     func_8030F5EC();
-    func_8030F7B8(M2C_FIELD(arg0, s32 *, 0x14));
+    queueStageResourceList(M2C_FIELD(arg0, s32 *, 0x14));
     temp2 = M2C_FIELD(arg0, u8 *, 0x28);
     if ((M2C_FIELD(arg0, u8 *, 0x28)) == 0) {
         func_8030F480(arg0);

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021E87C(M2C_UNK, s32, M2C_UNK *);     /* extern */
+M2C_UNK drawTextAt(M2C_UNK, s32, M2C_UNK *);     /* extern */
 extern M2C_UNK D_803271A0;
 extern M2C_UNK D_803271A8;
 extern M2C_UNK D_803271B4;
@@ -91,6 +91,6 @@ void func_802CA660(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
         var_s0 = &D_803271A0;
     }
     if (var_s0 != NULL) {
-        func_8021E87C(arg1, arg2, var_s0);
+        drawTextAt(arg1, arg2, var_s0);
     }
 }

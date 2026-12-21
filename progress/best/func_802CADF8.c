@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 
 void func_8021E66C(s32); /* matched callee */
 void func_8021E83C(s32); /* matched callee */
-void func_8022331C(void); /* matched callee */
+void uvGfxStatePush(void); /* matched callee */
 void func_802CB8A0(s32, s32, s32); /* matched callee */
 void func_802CB914(s32, s32); /* matched callee */
 void update_rgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK func_802001AC(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8021E87C(s32, s32, s32);               /* extern */
+M2C_UNK drawTextAt(s32, s32, s32);               /* extern */
 M2C_UNK func_8021F6F8(M2C_UNK, s32, M2C_UNK, M2C_UNK, f32, f32, f32, f32); /* extern */
-M2C_UNK func_8022337C();                            /* extern */
+M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK func_802233EC(M2C_UNK);                     /* extern */
-M2C_UNK func_8022342C(M2C_UNK);                     /* extern */
+M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 M2C_UNK func_80223468(M2C_UNK);                     /* extern */
 s32 func_8022FF90(s32);                             /* extern */
 M2C_UNK func_8023072C(s32, M2C_UNK *, u8);          /* extern */
-M2C_UNK func_80231A24();               /* extern */
+M2C_UNK debugPrintf();               /* extern */
 M2C_UNK func_802CB730(s32, s32, s32, s32, u32, s32); /* extern */
 M2C_UNK func_8030363C(s32, M2C_UNK32);              /* extern */
 M2C_UNK func_8030382C(s32, s32, M2C_UNK32, s32 *);  /* extern */
@@ -88,9 +88,9 @@ void func_802CADF8(s32 arg0) {
 
     func_802CB914(arg0, (s32) &D_8032750C);
     func_802CB8A0(arg0, 0x72, 0x1E);
-    func_8022331C();
+    uvGfxStatePush();
     func_802233EC(0x04C20000);
-    func_8022342C(0x100000);
+    uvGfxStateClearFlags(0x100000);
 
 
     temp_t7 = M2C_FIELD((char *)(M2C_FIELD(arg0, M2C_UNK **, 0x28)), u8 *, 3);
@@ -111,7 +111,7 @@ void func_802CADF8(s32 arg0) {
     sp114 = var_fv0;
     func_80223468(0x5C);
     func_8021F6F8(0x8B, (s32) (139.0f + (85.0f * var_fv0)), 0x6D, 0x77, 0.0f, var_fv0, 0.0f, 1.0f);
-    func_8022337C();
+    uvGfxStatePop();
     func_8021E66C(0);
     var_s6 = 0xA2;
     sp5C = &D_803273EC;
@@ -128,7 +128,7 @@ void func_802CADF8(s32 arg0) {
         {
             update_rgba(0x80U, 0x80U, 0x80U, 0xFFU);
         }
-        func_8021E87C(0x1C, var_s6, *sp5C);
+        drawTextAt(0x1C, var_s6, *sp5C);
         var_s2 = 0;
 loop_11:
         switch (__repair_entry_var_s3)
@@ -142,7 +142,7 @@ loop_11:
             {
                 if ((__repair_entry_var_s3 == 5) && (var_s2 == 1) && (M2C_FIELD(arg0, u8 *, 0x7C) == 0))
                 {
-                    if (var_s2 == *(M2C_FIELD(arg0, s8 **, 0x28) + __repair_entry_var_s3))
+                    if (var_s2 == M2C_FIELD(arg0, u8 **, 0x28)[__repair_entry_var_s3])
                     {
                         update_rgba(0xFFU, 0U, 0U, 0xFFU);
                     }
@@ -150,7 +150,7 @@ loop_11:
                     {
                         update_rgba(0x80U, 0U, 0U, 0xFFU);
                     }
-                    func_8021E87C(var_s5, var_s6, *temp_s1);
+                    drawTextAt(var_s5, var_s6, *temp_s1);
                     func_8021E83C(*temp_s1);
                     var_s5 = var_s5 + arg0 + 0xA;
                 }
@@ -245,7 +245,7 @@ block_22:
     {
         M2C_FIELD(&sp80[0], f32 *, 0) = M2C_FIELD(&D_80327574, f32 *, 0);
         *(__repair_block6 *) ((char *) &sp80[0] + 0x4) = *(__repair_block6 *) ((char *) &D_80327574 + 0x4);
-        func_80231A24(&D_80327590);
+        debugPrintf(&D_80327590);
     }
     __repair_temp_t1_1 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 4);
     D_8032AA8C = (s32) __repair_temp_t1_1;
@@ -257,5 +257,5 @@ block_22:
         func_8030382C(M2C_FIELD(arg0, s32 *, 8) + 0x6B8, __repair_temp_t1_1 & 0xFF, (&sp64[0])[M2C_FIELD(&D_80348B50, u8 *, 0x4F)], &D_8032AA8C);
         return;
     }
-    func_80231A24(&D_803275DC, temp_a1_3);
+    debugPrintf(&D_803275DC, temp_a1_3);
 }

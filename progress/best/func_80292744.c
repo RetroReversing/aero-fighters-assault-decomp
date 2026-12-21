@@ -45,4 +45,3 @@ s32 func_80292744(void *arg0, s32 arg1)
   }
   goto loop_7;
 }
-

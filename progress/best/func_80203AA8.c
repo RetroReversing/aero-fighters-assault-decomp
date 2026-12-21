@@ -1,9 +1,9 @@
-s32 func_80231A24(s32 *, s32);
+s32 debugPrintf(s32 *, s32);
 extern s32 sEventCallbackOverflowFmt;
 extern s32 sUserEventCallbackOverflowFmt;
 extern s32 gAudioEventCallbackTable;
 extern s32 gAudioEventCallbackLists;
-void func_80203AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void func_80203AA8(s32 arg0, s32 arg1, ...)
 {
   s32 *var_s0;
   s32 temp_s0;
@@ -15,7 +15,7 @@ void func_80203AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 temp;
 s32 __repair_phase_temp;
   s32 temp2;
-  var_s0 = &arg2;
+  var_s0 = (&arg1 + 1);
   loop_1:
   __repair_phase_temp = ((s32) (((s8 *) var_s0) + 3)) & (~3);
 
@@ -37,7 +37,7 @@ s32 __repair_phase_temp;
       }
       else
       {
-        func_80231A24(&sEventCallbackOverflowFmt, (*((s32 *) temp_s0)));
+        debugPrintf(&sEventCallbackOverflowFmt, (*((s32 *) temp_s0)));
       }
     }
     else
@@ -61,7 +61,7 @@ s32 __repair_phase_temp;
       }
       else
       {
-        func_80231A24(&sUserEventCallbackOverflowFmt, (*((s32 *) temp_s0)));
+        debugPrintf(&sUserEventCallbackOverflowFmt, (*((s32 *) temp_s0)));
       }
     }
     goto loop_1;

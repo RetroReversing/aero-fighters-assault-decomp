@@ -4,7 +4,7 @@ void func_80205EBC();
 void func_802AFFF8(void *, f32);
 s32 func_8021CEF8();
 s32 func_80224CA8();
-s32 func_80231A24();
+s32 debugPrintf();
 s32 func_80233CE8();
 s32 func_802344F4();
 f32 func_8023499C();
@@ -70,7 +70,7 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
         func_80205EBC(0, 0);
         (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x7168)) = 3;
         func_80205E0C(0, 3);
-        func_80231A24(&D_80324040);
+        debugPrintf(&D_80324040);
         break;
     case 1:
         (*(s32 *)((s8 *)arg0 + 0x24)) = 2;
@@ -81,7 +81,7 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
         (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x7168)) = 6;
         func_80205E0C(0, 6);
         func_8021CEF8(6, 3, D_8033FD48, D_8033FD48, 0);
-        func_80231A24(&D_80324054);
+        debugPrintf(&D_80324054);
         break;
     case 2:
         (*(s32 *)((s8 *)arg0 + 0x24)) = 4;
@@ -90,7 +90,7 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
         func_80205EBC(0, 4);
         (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x7168)) = 5;
         func_80205E0C(0, 5);
-        func_80231A24(&D_80324068);
+        debugPrintf(&D_80324068);
         break;
     case 3:
         (*(s32 *)((s8 *)arg0 + 0x24)) = 0xA;
@@ -99,7 +99,7 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
         func_80205EBC(0, 0xA);
         (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x7168)) = 7;
         func_80205E0C(0, 7);
-        func_80231A24(&D_80324080);
+        debugPrintf(&D_80324080);
         break;
     case 0:
         (*(s32 *)((s8 *)arg0 + 0x24)) = 7;
@@ -108,10 +108,10 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
         func_80205EBC(0, 7);
         (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x7168)) = 4;
         func_80205E0C(0, 4);
-        func_80231A24(&D_80324098);
+        debugPrintf(&D_80324098);
         break;
     default:
-        func_80231A24(&D_803240A8, temp_a1);
+        debugPrintf(&D_803240A8, temp_a1);
         break;
     }
     func_80205AA0(0, 3);

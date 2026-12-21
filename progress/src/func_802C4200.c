@@ -9,7 +9,7 @@ void *func_802AB448(s32, void *, f32, f32, f32, f32, f32, s32, s32);
 s32 func_802AD4E8(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
 void func_802C47CC(void *, s32, f32 *, f32 *, f32);
 void func_802C5150(void *, void *);
-void func_802D0154(void *, f32, s32);
+void mtxRotateAxis(void *, f32, s32);
 
 typedef struct {
     int field_0;
@@ -60,8 +60,8 @@ void func_802C4200(void *arg0, f32 arg1) {
         sp4C[3][2] = sp3C[0];
         func_802C47CC(arg0, spA0[0], sp98, sp90, 600.0f);
         func_802C47B8(arg0);
-        func_802D0154(&sp4C, sp98[0] + ((__repair_record_arg0 *)arg0)->field_104, 0x7A);
-        func_802D0154(&sp4C, sp90[0] + ((__repair_record_arg0 *)arg0)->field_108, 0x78);
+        mtxRotateAxis(&sp4C, sp98[0] + ((__repair_record_arg0 *)arg0)->field_104, 0x7A);
+        mtxRotateAxis(&sp4C, sp90[0] + ((__repair_record_arg0 *)arg0)->field_108, 0x78);
         func_8022A0D0(&sp4C, 2.0f, 0.0f, 0.0f);
         sp48 = func_802AB448(((__repair_record_arg0 *)arg0)->field_0, &sp4C, 0.0f, 600.0f, 3.0f, 100.0f, 5.0f, ((__repair_record_arg0 *)arg0)->field_8C, 0x11);
         if (sp48 != NULL) {

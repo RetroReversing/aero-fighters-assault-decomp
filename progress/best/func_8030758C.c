@@ -29,10 +29,10 @@ void func_80318E00(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 func_8021ACB0(s32, s32);                /* extern */
 s32 func_8021B838(s32, s32);                /* extern */
-s32 func_80231A24(s32 *, s32 *, s32 *, s32); /* extern */
+s32 debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
 s32 func_8028C384(s32, s32, s32, s32);          /* extern */
 s32 func_802C49A0(void *, s32, f32 *, s32); /* extern */
-s32 func_802D0154(f32 *, s32, s32);     /* extern */
+s32 mtxRotateAxis(f32 *, s32, s32);     /* extern */
 s32 func_803070F0(void *, s32); /* extern */
 s32 func_80307368(void *, s32);             /* extern */
 f32 func_803096D8(float, s32, s32);           /* extern */
@@ -84,7 +84,7 @@ void func_8030758C(u8 *arg0) {
     temp_v0 = func_8021BA90();
     (*(s32 *)((s8 *)arg0 + 4)) = temp_v0;
     if (temp_v0 == 0xFFFF) {
-        func_80231A24(&D_8032A9C0, &D_8032A9D4, &D_8032A9F4, 0x5D);
+        debugPrintf(&D_8032A9C0, &D_8032A9D4, &D_8032A9F4, 0x5D);
     }
     func_8021ACB0((*(s32 *)((s8 *)arg0 + 4)), 0x10);
     func_8021B838((*(s32 *)((s8 *)arg0 + 4)), 3);
@@ -193,10 +193,10 @@ void func_8030758C(u8 *arg0) {
     func_8022A0D0(&spF8, -12.0f, -20.675f, 62.5f);
     func_8022A0D0(&spB8, 0.0f, 45.0f, 68.0f);
     func_8022A0D0(&sp78, 0.0f, -11.0f, 68.0f);
-    func_802D0154(&sp1B8, 0xBF6CCE6E, 0x7A);
-    func_802D0154(&sp178, 0x3F6CCE6E, 0x7A);
-    func_802D0154(&sp138, 0xC00103C9, 0x7A);
-    func_802D0154(&spF8, 0x400103C9, 0x7A);
+    mtxRotateAxis(&sp1B8, 0xBF6CCE6E, 0x7A);
+    mtxRotateAxis(&sp178, 0x3F6CCE6E, 0x7A);
+    mtxRotateAxis(&sp138, 0xC00103C9, 0x7A);
+    mtxRotateAxis(&spF8, 0x400103C9, 0x7A);
     temp_a0 = arg0 + 0x494;
     sp2C = temp_a0;
     func_802C49A0(temp_a0, 0x2D, &sp1B8, (*(s32 *)((s8 *)arg0 + 0x14)));

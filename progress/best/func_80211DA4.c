@@ -24,7 +24,7 @@ s32 func_80215AA8(f32, f32, s32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *);
 s32 func_802160EC();
 s32 func_80218884(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
 u16 func_80218EAC(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
-s32 func_80231A24();
+s32 debugPrintf();
 extern void *gChanState;
 extern char sUvTerraGetSegTerraUndefinedMsg[];
 extern f32 sSpatialEdgeEpsilon;
@@ -45,7 +45,7 @@ typedef struct {
     f32 mC;
     f32 m10;
     char pad14[0x4];
-    u8 m18;
+    s8 m18;
     u8 m19;
     char pad1A[0x2];
     f32 m1C;
@@ -167,7 +167,7 @@ s32 func_80211DA4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     sp184 = temp_v0;
     if (temp_v0 == NULL) {
         sp184 = temp_v0;
-        func_80231A24(sUvTerraGetSegTerraUndefinedMsg, arg0);
+        debugPrintf(sUvTerraGetSegTerraUndefinedMsg, arg0);
     }
     temp_fs1 = (((Rec_func_80211DA4_sp184 *) sp184)->m1C);
     temp_fs0 = arg6 - arg3;

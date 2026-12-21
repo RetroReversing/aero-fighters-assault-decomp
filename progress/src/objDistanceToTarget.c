@@ -1,0 +1,29 @@
+f32 func_8022ADA8(f32, f32);
+s32 debugPrintf();
+s32 objGetPosition();
+extern char D_8032BB10[];
+extern f32 D_8032BB24;
+extern char D_8032BB3C[];
+f32 objDistanceToTarget(s32 arg0, s32 arg1)
+{
+  f32 sp3C;
+  f32 sp38;
+  unsigned int sp34;
+  f32 sp30;
+  f32 sp2C;
+  unsigned int sp28;
+  char sp18[16];
+  if (arg1 == 0)
+  {
+    debugPrintf(D_8032BB10, &D_8032BB24);
+    *((s32 *) NULL) = 0x29A;
+  }
+  if (!arg1)
+  {
+    debugPrintf(D_8032BB3C);
+    return 1.0f;
+  }
+  objGetPosition(arg1, &sp30, &sp2C, &sp28);
+  objGetPosition(arg0, &sp3C, &sp38, &sp34);
+  return func_8022ADA8(sp3C - sp30, sp38 - sp2C);
+}
