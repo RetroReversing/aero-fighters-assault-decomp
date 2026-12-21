@@ -1,5 +1,5 @@
 s32 setObjFlag6(void *, s32);
-s32 setObjFlag4(s8 *, s32);
+s32 setObjActiveFlag(s8 *, s32);
 
 void setEffectKind(s8 *arg0, s32 arg1) {
     if (arg1 == 3) {
@@ -29,7 +29,7 @@ void setEffectKind(s8 *arg0, s32 arg1) {
         *(s16 *)(arg0 + 0x106) = 0x40;
         *(s16 *)(arg0 + 0x110) = 2;
         *(f32 *)(arg0 + 0x10C) = 15.0f;
-        setObjFlag4(arg0, 1);
+        setObjActiveFlag(arg0, 1);
         setObjFlag6(arg0, 1);
         return;
     }
@@ -38,7 +38,7 @@ void setEffectKind(s8 *arg0, s32 arg1) {
         *(s16 *)(arg0 + 0x104) = 0x20;
         *(s16 *)(arg0 + 0x106) = 0x20;
         *(f32 *)(arg0 + 0x10C) = 1.0f;
-        setObjFlag4(arg0, 0);
+        setObjActiveFlag(arg0, 0);
         setObjFlag6(arg0, 0);
         return;
     }
@@ -49,7 +49,7 @@ void setEffectKind(s8 *arg0, s32 arg1) {
         *(s16 *)(arg0 + 0x106) = 0x20;
         *(s16 *)(arg0 + 0x110) = 0;
         *(f32 *)(arg0 + 0x10C) = 0.0f;
-        setObjFlag4(arg0, 1);
+        setObjActiveFlag(arg0, 1);
         return;
     }
     if (arg1 == 0x1CC) {

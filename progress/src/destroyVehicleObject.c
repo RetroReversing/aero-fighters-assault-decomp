@@ -20,7 +20,7 @@ M2C_UNK destroyDobjWithParts(void *, M2C_UNK);             /* extern */
 M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
 M2C_UNK destroyBaseObj(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80322BA0();                            /* extern */
+M2C_UNK clearVehicleLinkIndex();                            /* extern */
 extern M2C_UNK gVehicleObjectVtable;
 extern M2C_UNK destroyVehicleBase;
 extern M2C_UNK destroyTurretPart;
@@ -29,7 +29,7 @@ extern M2C_UNK destroyTurretPart;
 void destroyVehicleObject(u8 *vehicle, s32 flags) {
     if (vehicle != NULL) {
         M2C_FIELD(vehicle, M2C_UNK **, 0x6C) = &gVehicleObjectVtable;
-        func_80322BA0();
+        clearVehicleLinkIndex();
         SystemHeap_RunBlockFunc1Reverse(vehicle + 0x2C8C, 6, 0x6A0, &destroyVehicleBase, 0, 0);
         SystemHeap_RunBlockFunc1Reverse(vehicle + 0xC0C, 4, 0x820, &destroyTurretPart, 0, 0);
         destroyDobjWithParts(vehicle + 0x70, 2);

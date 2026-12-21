@@ -6,7 +6,7 @@ void setSpathObjActive();
 void resetObjMtxAndCopy();
 void addObjSpathPoint();
 void resetSpathObjTimers();
-void func_80291800(void *, f32);
+void setObjFloat54(void *, f32);
 void func_8029180C();
 s32 getActiveVehicle();
 void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *);
@@ -14,7 +14,7 @@ f64 getTimerSeconds();
 s32 debugPrintf();
 s32 setPartActive(s32, f32, u8);
 s32 setTableEntryByte();
-s32 func_80290294();
+s32 setRowEntries();
 s32 setTableEntryPair();
 s32 setObjTotalDuration(s32, f32, s32);
 s32 func_802909F4();
@@ -81,7 +81,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         setSpathObjActive(temp_s2 + 0x20, arg1[7]);
         return 1;
     case 10:
-        func_80291800(temp_s2 + 0x20, *(f32 *)(arg1 + 4));
+        setObjFloat54(temp_s2 + 0x20, *(f32 *)(arg1 + 4));
         return 1;
     case 11:
         func_8029180C(temp_s2 + 0x20, arg1[7]);
@@ -128,7 +128,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         setTableEntryPair(temp_s2 + 0x78, *(s16 *)(arg1 + 4), (s16) ((*(s32 *)&(*(f32 *)(arg1 + 8))) >> 0x10), (s16)(*(s32 *)&(*(f32 *)(arg1 + 8))));
         return 1;
     case 24:
-        func_80290294(temp_s2 + 0x78, *(u8 *)((s8 *)arg0 + 0x60), *(u8 *)(arg1 + 0x1D), *(u8 *)(arg1 + 0x1C), arg1 + 4);
+        setRowEntries(temp_s2 + 0x78, *(u8 *)((s8 *)arg0 + 0x60), *(u8 *)(arg1 + 0x1D), *(u8 *)(arg1 + 0x1C), arg1 + 4);
         return 1;
     case 21:
         temp_t4 = *(s16 *)(arg1 + 4);

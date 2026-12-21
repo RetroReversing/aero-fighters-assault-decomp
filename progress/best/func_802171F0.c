@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void mtxCopy(void *, void *); /* matched callee */
-void func_80228CE0(void); /* matched callee */
+void resetMstackDepth(void); /* matched callee */
 s32 getCurrentMtxSlot(void); /* matched callee */
 void popMstack(void); /* matched callee */
 void scaleMatrix(void *, f32, f32, f32); /* matched callee */
@@ -61,7 +61,7 @@ char *__repair_addr;
     temp_fp = *(s32 *)(M2C_FIELD(chanState, s32 *, 0x1C) + (((__repair_record_arg6*)arg6)->field_0 * 4));
     temp_s6 = M2C_FIELD(temp_fp, M2C_UNK **, 8);
     spFE = (s16) M2C_FIELD(temp_s6, u8 *, 4);
-    func_80228CE0();
+    resetMstackDepth();
     var_s2 = 0;
     var_s3 = 0;
     var_fs3 = sp84[2];

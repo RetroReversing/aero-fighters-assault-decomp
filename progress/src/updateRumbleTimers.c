@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 f64 getTimerSeconds(M2C_UNK);
-M2C_UNK func_8022C0A8();
+M2C_UNK updateControllerPakTypes();
 M2C_UNK stopPortRumble(s32);
 
 /* Four rumble timer slots, 12 bytes each: active flag, start time and duration (timer seconds). */
@@ -38,5 +38,5 @@ void updateRumbleTimers(RumbleSlot *slots) {
         port += 1;
         slot = (RumbleSlot *) ((unsigned char *) slot + 0xC);
     } while (port != 4);
-    func_8022C0A8();
+    updateControllerPakTypes();
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80228CE0(void); /* matched callee */
+void resetMstackDepth(void); /* matched callee */
 s32 getCurrentMtxSlot(void); /* matched callee */
 void popMstack(void); /* matched callee */
 M2C_UNK func_80217940(f32, f32, M2C_UNK, M2C_UNK, s32, void *, void *); /* extern */
@@ -51,7 +51,7 @@ void func_802168C4(f32 arg0, f32 arg1, M2C_UNK arg2, M2C_UNK arg3, u16 *arg4, f3
     temp_fs1 = 1.0f / M2C_FIELD(temp_s7, f32 *, 0x20);
     var_s2 = 0;
     var_s3 = 0;
-    func_80228CE0();
+    resetMstackDepth();
     if (sp106 > 0) {
 loop_2:
         temp_s4 = var_s3 * 0x24;

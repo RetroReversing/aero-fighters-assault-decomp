@@ -1,6 +1,6 @@
 s32 spawnBossPart(s32, s32, s32, s32);
 void initObjModel(void);
-void func_8028C3C4(s32, s32);
+void setObjFlag1C(s32, s32);
 void enableDobjParts(s32);
 void applyAnimLine(s32, s32, f32);
 f32 func_803096D8(f32, s32, s32);
@@ -14,8 +14,8 @@ extern f32 D_80346100;
     void *vtblObj;
 
     initObjModel();
-    func_8028C3C4(spawnBossPart(gVehicleManager, *(s32 *)(aircraft + 4), 8, 1), 1);
-    func_8028C3C4(spawnBossPart(gVehicleManager, *(s32 *)(aircraft + 4), 0xA, 1), 1);
+    setObjFlag1C(spawnBossPart(gVehicleManager, *(s32 *)(aircraft + 4), 8, 1), 1);
+    setObjFlag1C(spawnBossPart(gVehicleManager, *(s32 *)(aircraft + 4), 0xA, 1), 1);
     enableDobjParts(*(s32 *)(aircraft + 4));
     if (*(aircraft + 0xC54) != 0) {
         *(aircraft + 0xC55) = 1;

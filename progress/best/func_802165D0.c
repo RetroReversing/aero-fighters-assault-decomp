@@ -1,5 +1,5 @@
 s32 func_80217940(f32, f32, s32, s32, s32, s32, void *);
-s32 func_80228CE0();
+s32 resetMstackDepth();
 s32 getCurrentMtxSlot();
 s32 dbMstackPush();
 s32 popMstack();
@@ -47,7 +47,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
   spE4 = -1;
   __repair_rows:
   {
-    func_80228CE0(arg4);
+    resetMstackDepth(arg4);
   }
 
   if (0)

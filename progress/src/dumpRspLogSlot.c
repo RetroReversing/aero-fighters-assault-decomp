@@ -39,18 +39,18 @@ extern s32 gRspLogIndex;
 extern s32 gRspLogEnabled;
 void debugPrintf(const char *, ...);
 
-void dumpRspLogSlot(s32 arg0) {
-    s32 i;
-    f64 base;
-    u8 sp;
-    u8 dp;
+/* Prints the CPU and RSP event logs for one saved log slot, with times relative to the slot's base timestamp. */ void dumpRspLogSlot(s32 slot) {
+    s32 entryIdx;
+    f64 baseTime;
+    u8 spChar;
+    u8 dpChar;
 
-    base = gRspLogTimestamps[(gRspLogIndex + 1) % 5];
+    baseTime = gRspLogTimestamps[(gRspLogIndex + 1) % 5];
     if (gRspLogEnabled != 0) {
         debugPrintf(sUvScCpuEventsHeaderMsg);
-        for (i = 0; i < gRspLogCountsA[arg0]; i++) {
-            debugPrintf(sUvScEventTimeFmt, i + 1, gRspLogCountsA[arg0], gRspLogEntriesA[arg0][i].time - base);
-            switch (gRspLogEntriesA[arg0][i].eventId) {
+        for (entryIdx = 0; entryIdx < gRspLogCountsA[slot]; entryIdx++) {
+            debugPrintf(sUvScEventTimeFmt, entryIdx + 1, gRspLogCountsA[slot], gRspLogEntriesA[slot][entryIdx].time - baseTime);
+            switch (gRspLogEntriesA[slot][entryIdx].eventId) {
             case 0x2A: debugPrintf(sUvScEventLabelGfxStart); break;
             case 0x2B: debugPrintf(sUvScEventLabelGfxDone); break;
             case 0x2E: debugPrintf(sUvScEventLabelGfxSched); break;
@@ -61,21 +61,21 @@ void dumpRspLogSlot(s32 arg0) {
             case 0x33: debugPrintf(sUvScEventLabelUser1); break;
             case 0x34: debugPrintf(sUvScEventLabelUser2); break;
             case 0x35: debugPrintf(sUvScEventLabelUser3); break;
-            default: debugPrintf(sUvScUnknownTypeFmt, gRspLogEntriesA[arg0][i].eventId); break;
+            default: debugPrintf(sUvScUnknownTypeFmt, gRspLogEntriesA[slot][entryIdx].eventId); break;
             }
         }
         debugPrintf(sUvScRspEventsHeader);
-        for (i = 0; i < gRspLogCountsB[arg0]; i++) {
-            sp = (gRspLogEntriesB[arg0][i].flags >> 24) & 0xFF;
-            if (!sp) {
-                sp = ' ';
+        for (entryIdx = 0; entryIdx < gRspLogCountsB[slot]; entryIdx++) {
+            spChar = (gRspLogEntriesB[slot][entryIdx].flags >> 24) & 0xFF;
+            if (!spChar) {
+                spChar = ' ';
             }
-            dp = (gRspLogEntriesB[arg0][i].flags >> 16) & 0xFF;
-            if (!dp) {
-                dp = ' ';
+            dpChar = (gRspLogEntriesB[slot][entryIdx].flags >> 16) & 0xFF;
+            if (!dpChar) {
+                dpChar = ' ';
             }
-            debugPrintf(sUvScTaskStatusFmt, i + 1, gRspLogCountsB[arg0], gRspLogEntriesB[arg0][i].time - base, sp, dp, gRspLogEntriesB[arg0][i].flags & 0xF);
-            switch (gRspLogEntriesB[arg0][i].eventId) {
+            debugPrintf(sUvScTaskStatusFmt, entryIdx + 1, gRspLogCountsB[slot], gRspLogEntriesB[slot][entryIdx].time - baseTime, spChar, dpChar, gRspLogEntriesB[slot][entryIdx].flags & 0xF);
+            switch (gRspLogEntriesB[slot][entryIdx].eventId) {
             case 0x2A: debugPrintf(sUvScEventLabelGfxTaskStart); break;
             case 0x2B: debugPrintf(sUvScEventLabelGfxRspDone); break;
             case 0x2D: debugPrintf(sUvScEventLabelGfxYield); break;
@@ -86,7 +86,7 @@ void dumpRspLogSlot(s32 arg0) {
             case 0x33: debugPrintf(sUvScRspEventLabelUser1); break;
             case 0x34: debugPrintf(sUvScRspEventLabelUser2); break;
             case 0x35: debugPrintf(sUvScRspEventLabelUser3); break;
-            default: debugPrintf(sUvScRspEventUnknownTypeFmt, gRspLogEntriesB[arg0][i].eventId); break;
+            default: debugPrintf(sUvScRspEventUnknownTypeFmt, gRspLogEntriesB[slot][entryIdx].eventId); break;
             }
         }
     }

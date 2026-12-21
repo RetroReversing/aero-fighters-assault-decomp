@@ -1,7 +1,7 @@
 void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-void setObjFlag4(void *, unsigned char);
-void setObjFlag5(void *, unsigned short);
+void setObjActiveFlag(void *, unsigned char);
+void setObjEffectFlag(void *, unsigned short);
 void captureObjMatrix(s8 *);
 void setObjDoubledVec(void *, f32, f32, f32);
 s32 spawnEffectObj(u8 *,  s32, s32);
@@ -136,8 +136,8 @@ s32 __repair_phase_sp7C;
             do { temp_v0 = spawnEffectObj(sGameState,  (s32) spA0, 3); } while (0);
             (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0) = temp_v0;
             if (temp_v0 != 0) {
-                setObjFlag4((void *) temp_v0, 1U);
-                setObjFlag5((void *) (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0), 1U);
+                setObjActiveFlag((void *) temp_v0, 1U);
+                setObjEffectFlag((void *) (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0), 1U);
                 setObjDoubledVec((void *) (((Rec_func_8029FDA4_var_s0 *) var_s0)->mC0), temp_fs1, temp_fs1, temp_fs1 * 0.75f);
             }
         }

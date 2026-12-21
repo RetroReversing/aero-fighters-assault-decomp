@@ -1,5 +1,5 @@
 s16 checkPointInZoneBox(f32, f32, s32, s32, s32);
-s32 func_80228CE0();
+s32 resetMstackDepth();
 s32 getCurrentMtxSlot();
 s32 dbMstackPush();
 s32 popMstack();
@@ -47,7 +47,7 @@ s16 findHitInChannel(f32 arg0, f32 arg1, s32 arg2, void *arg3)
   temp_fv0 = temp_fv0 * temp_fv0;
   spB0 = temp_v0;
   temp_fs0 = 1.0f / ((*((f32 *) (((char *) temp_v0) + 0x20))) * temp_fv0);
-  func_80228CE0();
+  resetMstackDepth();
   var_s2 = 0;
   var_s3 = 0;
   if (temp_fp > 0)

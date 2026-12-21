@@ -1,5 +1,3 @@
-/* identical to invalidateSlotCache (matched), with its names changed by decompdecomp */
-/* identical to clearCraftLinkIndex (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,10 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80322BA0(void *arg0) {
-char *__repair_addr;
+/* Empty three-argument callback; called through a function pointer, does nothing. */ void noopHandlerThreeArgsAI(s32 first, M2C_UNK second, M2C_UNK third) {
 
-__repair_addr = (char *)(M2C_FIELD(arg0, void **, 0x14));
-
-    M2C_FIELD(__repair_addr, s32 *, 0x7168) = -1;
 }

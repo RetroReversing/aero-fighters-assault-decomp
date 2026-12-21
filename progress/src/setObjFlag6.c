@@ -1,5 +1,5 @@
-void setObjFlag6(void *arg0, unsigned char arg1)
+/* Stores a byte into the object's field at offset 6 (a per-object flag byte). */ void setObjFlag6(void *obj, unsigned char value)
 {
-  *((s8 *) (((char *) arg0) + 6)) = arg1;
+  *((s8 *) (((char *) obj) + 6)) = value;
 }
 

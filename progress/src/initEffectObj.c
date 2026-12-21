@@ -2,8 +2,8 @@ extern f32 D_8033E910;
 extern "C" {
 void mtxCopy(s8 *arg0, s32 arg1);
 void setObjFlag6(s8 *obj, u8 on);
-void setObjFlag4(s8 *obj, u8 on);
-void setObjFlag5(s8 *obj, u16 on);
+void setObjActiveFlag(s8 *obj, u8 on);
+void setObjEffectFlag(s8 *obj, u16 on);
 void setObjScale(s8 *obj, f32 scale);
 void setEffectKind(f32 level, s32 kind);
 }
@@ -70,8 +70,8 @@ extern "C" void initEffectObj(s8 *obj, s32 srcMtx, f32 level, s32 kind, f32 dura
     *(s16 *)(obj + 0xE8) = (s16)(s32)(level * 255.0f);
     *(s16 *)(obj + 0xF6) = 1;
     setObjScale(obj, 7.0f);
-    setObjFlag4(obj, 0);
+    setObjActiveFlag(obj, 0);
     setObjFlag6(obj, 0);
-    setObjFlag5(obj, 0);
+    setObjEffectFlag(obj, 0);
     obj[8] = 0;
 }

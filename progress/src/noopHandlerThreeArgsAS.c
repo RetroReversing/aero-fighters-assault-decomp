@@ -13,6 +13,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80314210(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
+/* Empty three-argument callback; ignores its arguments and returns. */ void noopHandlerThreeArgsAS(s32 unused0, M2C_UNK unused1, M2C_UNK unused2) {
 
 }

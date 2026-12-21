@@ -1,4 +1,3 @@
-/* identical to noopObjCallback (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80318FE4(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-
+/* ORs the given bits into the 16-bit flags field at +0x14 of the sprite. */ void spSetFlags(void *sp, s32 flags) {
+    M2C_FIELD(sp, u16 *, 0x14) = (u16) (M2C_FIELD(sp, u16 *, 0x14) | flags);
 }

@@ -1,6 +1,6 @@
 void *systemHeapMalloc(s32);
 s32 func_8031A4DC(void *);
-s32 func_8031F684(void *, s32 *, s32);
+s32 setHudEntryTable(void *, s32 *, s32);
 extern s32 D_8033D980;
 extern s32 gSubObjectBaseVtable;
 /* Initialises a HUD element to its default state, allocating the HUD block and its bar sub-block from the system heap when not supplied. */ void *initHudBase(void *hud)
@@ -35,7 +35,7 @@ extern s32 gSubObjectBaseVtable;
     *((s16 *) (((char *) hud) + 0xA4)) = 0;
     *((f32 *) (((char *) hud) + 0xA0)) = 0.0f;
     *((f32 *) (((char *) hud) + 0x64)) = 10.0f;
-    func_8031F684(hud, &D_8033D980, 4);
+    setHudEntryTable(hud, &D_8033D980, 4);
   }
   return hud;
 }

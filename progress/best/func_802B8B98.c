@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void uvGfxStatePush(void); /* matched callee */
 f32 func_8028C3B0(void *); /* matched callee */
-void func_8028C3B8(void *, f32); /* matched callee */
+void setObjFloat18(void *, f32); /* matched callee */
 f32 getSlotBaseFloat(void *); /* matched callee */
 s32 isTargetInRange(void *, s32); /* matched callee */
 s32 isTargetAimedAt(void *); /* matched callee */
@@ -462,12 +462,12 @@ block_113:
                 {
                     if (func_8028C3B0(temp_a0_8) == (__repair_pin_0 = 0.0f))
                     {
-                        func_8028C3B8(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x6FC0), temp_fs1);
+                        setObjFloat18(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x6FC0), temp_fs1);
                     }
                 }
                 else
                 {
-                    func_8028C3B8(temp_a0_8, 0.0f);
+                    setObjFloat18(temp_a0_8, 0.0f);
                 }
                 temp_fv0_5 = func_8028C3B0(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x6FC0));
                 if (temp_fv0_5 != (__repair_pin_0 = 0.0f))

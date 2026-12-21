@@ -1,7 +1,7 @@
 typedef struct { s32 w[16]; } Buf64;
 extern void *chanState;
 extern s32 gLastHitPacked;
-void func_80228CE0(void);
+void resetMstackDepth(void);
 s32 getCurrentMtxSlot(void);
 void popMstack(void);
 void func_80219500(f32, f32, f32, f32, f32, f32, s32, void *, void *);
@@ -33,7 +33,7 @@ s32 func_802175F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u1
     sp116 = *(u8 *)((u8 *)temp_v0 + 4);
     sp108 = temp_v0;
     temp_fs1 = 1.0f / *(f32 *)((u8 *)temp_s7 + 0x20);
-    func_80228CE0();
+    resetMstackDepth();
     var_s2 = 0;
     var_s3 = 0;
     if (sp116 > 0) {

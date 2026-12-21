@@ -1,6 +1,6 @@
 typedef struct { s32 w[16]; } Blk16;
 
-void func_80228CE0(void);
+void resetMstackDepth(void);
 s32 getCurrentMtxSlot(void);
 void popMstack(void);
 s16 checkPointInZoneBox(f32, f32, s32, s32, void *);
@@ -38,7 +38,7 @@ s16 func_80216BD8(f32 arg0, f32 arg1, s32 arg2, u16 *arg3, f32 arg4) {
     temp_fp = *(u8 *)((s8 *)temp_s7 + 4);
     spE0 = temp_v0;
     temp_fs1 = 1.0f / *(f32 *)((s8 *)temp_v0 + 0x20);
-    func_80228CE0();
+    resetMstackDepth();
     var_s2 = 0;
     var_s3 = 0;
     if ((s32) temp_fp > 0) {

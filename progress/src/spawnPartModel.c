@@ -7,7 +7,7 @@ s32 allocEntityId();
 s32 func_8022FCDC(s32, s32, s32 *);
 s32 getSobjHalfwordOrNone(s32);
 s32 setSobjModel(s32, s32);
-s32 func_8028A8C8(s32, s32, s32);
+s32 setPartSlotDobj(s32, s32, s32);
 s32 spawnDebrisParticle(s32, void *, s32 *, s32, f32, f32);
 s32 getCurStageValue(s32);
 s32 getModelBounds(s32, s32 *, u32 *, s32 *, f32 *, u32 *, f32 *);
@@ -41,7 +41,7 @@ s32 getModelBounds(s32, s32 *, u32 *, s32 *, f32 *, u32 *, f32 *);
         getModelBounds(modelId, &out, &sp44, &sp40, &sp3C, &sp38, &sp34);
         linkSlot = spawnDebrisParticle(owner, tile, matrix, sp44, sp3C, sp34);
         if (linkSlot) {
-            func_8028A8C8(linkSlot, dobj, modelId);
+            setPartSlotDobj(linkSlot, dobj, modelId);
         }
     }
 }

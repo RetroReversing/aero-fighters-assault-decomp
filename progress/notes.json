@@ -8639,7 +8639,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Not matched. Best historical is permuter output 1370 (rev 9143419b91904bf5b0fc, ugly). Clean rewrite with arg2 as s16 (signature `s16 arg2`) gets 2640: target casts arg2 to s16 first (sll 16/sra 16 into t8) then uses t8*0x3A computed as ((t8<<3)-t8)<<2 + t8 << 1; target spills a1/a2/a3 to 4/8/0xC($sp) in prologue; arg3 is masked to n (andi t9) and reassigned into a3 (`move a3,t9`) before loop; loop index in t0, arg4 reloaded from 0x10($sp). Local variants (try_local_repairs families) gave no change; declaring `u32 i` worsened to 3315. Next step: figure out why IDO spills a1/a2/a3 home slots (maybe arg address-taken or unused cast), or rewrite the loop with index s16 to match the t0 register and 'sra t6,t0,1' pattern.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796640408.364026,
@@ -10393,7 +10393,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ce400581c90a3691053c9f0a52e59185ca45b83bf215cb9d2daadc7404323075"
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "Structure read from the target: s4 = &D_80280C58 (hoisted, passed as a0 to all three calls), s7 = D_8027613C base, s5/s6/fp = constants 1/2/1, s3 = var_s3 (+0x68 per loop), s2 = &D_80276130 (+2), s1 = loop index, sp5B at 0x5B. Jump table jtbl_80254384 (12 entries) in ROM: 0->C168 (case 0), 1->C210 and 4->C210 (break), 2,3,5..9->C204 (default: lui a0,D_802542E0; jal 80231A24), 10 and 11 as expected. Best candidate 4f3d2718eed582350c1f / c9a5a4509eafa97404ba scores 1483 (86%). Remaining mismatches: our register allocation puts the D_80280C58 pointer in s5 (target s4), frame stores at 0x2c instead of 0x28, sp5B at 0x5F instead of 0x5B, and our jump table differs (entry 1 at C208 and default at C1FC, versus ROM C210/C204). Tried: var_s7 base pointer (no change), grouping default with cases 2,3,5-9 (no change). Next step: restructure the switch so the default path is a separate block at a higher address (the ROM places the default call after the break cases) and check whether the ROM's loop uses case 1/4 as fallthrough to the loop tail (b .L210 in the ROM).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796650746.093267,
@@ -11471,7 +11471,7 @@
   "score_after": 1476
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "Frame size now matches: the target's 0x38 frame needs the locals fz (=0.0f, stored at 0x0 in target), sp14/spC/sp0 plus pad locals (pa,pb,pc). Best candidate 9c369e518357c06eb22a scores 1076 with addiu -0x38 and swc1 offsets matching. Remaining diff is register allocation only (~77 register rows, e.g. target loads arg1 into $f4 where candidate uses $f6; target's second block uses $f6 for arg9-arg6 style temporaries). Tried: reordering sp0/spC/sp14 assignments (no change), register-qualifying fz (no change), local repair families (entry_copy_cse_barrier, param_tail_copy_split, return_tail_else_chain, same_line_store_reverse, return_constant_swap, local_index_inline: all worse or equal). Earlier variant with many named f32 temps gave 0x78 frame (1309 score). Next step: try computing the second and third cross products with the temps declared as in the 2b3a revision (named temp_ft5_2 etc.) but with the pad locals added, to fix the register order of the second/third blocks.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796655109.910052,
@@ -20345,7 +20345,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; I did not run new compiles on this one. Inherited best is 2640 under the function's own profile; the ido-5.3 variant scored 1275 but is not verified exact. Next step: try_compiler with ido-5.3 on the inherited C and check the loop shape (the arg2 s16 cast and the 0x3A multiply) against the target before further rewriting.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796693182.293966,
@@ -21495,7 +21495,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ce400581c90a3691053c9f0a52e59185ca45b83bf215cb9d2daadc7404323075"
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (released unworked to avoid holding the claim). Current candidate 8fadf5e01d0fcbeaa960 scores ~1078 and has an unreadable loop structure (do/while with nested switch). Next step: rewrite as a plain for-loop over var_s1 0..3 with a switch of 12 cases (0,1,4 ; 10 ; 11 ; default for 2,3,5-9) matching jtbl_80254384, then match register use of s1/s2/s3 and the sp5B byte.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796695395.8621728,
@@ -24673,7 +24673,7 @@
   "score_after": 2232
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Inherited best 2640 under the function's own profile (clean rewrite with arg2 as s16). The ido-5.3 variant scored 1275 but is not verified exact. Next step: try_compiler(function, compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the arg2-as-s16 rewrite, then check the loop shape (s16 cast and the 0x3A multiply as ((t8<<3)-t8)<<2 + t8<<1) against the target.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796768933.160397,
@@ -28869,7 +28869,7 @@
   "score_after": 2232
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget ending). Handoff: the inherited C is messy (repair temporaries). Next step: try_compiler(function, compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on a clean rewrite with arg2 as s16, then compare the loop shape with the target.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796784431.0820491,
@@ -29869,7 +29869,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ce400581c90a3691053c9f0a52e59185ca45b83bf215cb9d2daadc7404323075"
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, so I released without compiling. Next step: follow the earlier handoff: rewrite as a plain for-loop over var_s1 0..3 with a 12-case switch (0,1,4 break; 10; 11; default for 2,3,5-9) to match jump table jtbl_80254384, and hoist D_80280C58 as the a0 argument to all three calls.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796787989.4019861,
@@ -31059,7 +31059,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b816577995e080db9d19df0a5772f0ce9f59df0695f661f9823a734a86f9e75"
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "Stalled at score 932 (candidate 873855009de0a205f8c0). Frame size and stack offsets match; remaining 61 diff rows are almost all float register allocation (target loads arg1 into $f4 where candidate uses $f6; second block register assignment differs). Tried this session via try_local_repairs: guard inversion, shared-return goto, relational mirror, float-zero local, guard-shape variants: all worse (1133-9369) except one equal at 932. Next step: try reordering the three cross-product sub-expressions (the first block's sp14/spC/sp0 products) with compile_variants so arg3/arg4/arg5 multiplies get spilled to different float regs; or try declaring the fz local after pa/pb/pc.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796791081.996096,
@@ -38168,7 +38168,7 @@
   "score_after": 2232
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile made. Inherited C is messy (repair temporaries); best 1280 under the function's own profile, 1275 under ido-5.3 (not exact). Next step: write a clean C rewrite from the target assembly (arg2 as s16, loop over arg3 count with the *2 stride), then try_compiler with ido-5.3 flags \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\" and compare the loop shape.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796811202.369971,
@@ -38566,7 +38566,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Not matched. Clean rewrite (base = arg0 + arg2*58 with s16 arg2, halfword-pair loops, shared index i) scores 3635 under default profile and 3210 under ido-5.3: the target spills a1/a2/a3 to 4/8/0xC($sp) at entry, and computes arg0+arg2*58 separately in each branch (IDO CSEs it into one base in my version). Adding address-taken spills (&arg1 etc.) gave 5235, worse. Keep saved best 1280 (messy repair-temp C) as the starting point. Next step: from the saved best, make the second arg0+arg2*58 computation in each branch a separate expression (not a shared local), and check whether arg1/arg2/arg3 must be s32 to get the entry spills.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796812243.115346,
@@ -39451,7 +39451,7 @@
   "score_after": 1825
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The current candidate scores about 1078 and has an unreadable do/while with a nested switch; it also uses undeclared D_8027613C and D_802542E0 (declared as extern at the top, so check the header). Next step: rewrite as a plain for-loop over var_s1 0..3 with a switch of 12 cases (0, 1, 4 break; 10; 11; default for 2, 3, 5-9) to match jtbl_80254384, and hoist D_80280C58 as the first argument to all three calls. Saved best 963.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796814551.384733,
@@ -40556,7 +40556,7 @@
   "score_after": 1350
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: context nearly used. Previous agents reached 932 (candidate 873855009de0a205f8c0) and 1076 (9c369e518357c06eb22a, frame 0x38 matches). Remaining diff is float register allocation only (target loads arg1 into $f4 where the candidate uses $f6; the second block's register assignment differs). Next step: start from 873855009de0a205f8c0 and try reordering the float-subtraction temporaries in the first cross-product condition, one compile_patch at a time.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796817345.918427,
@@ -48083,7 +48083,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Not matched; best 1280 (rev ade3410a180e5340cbe1, the inherited messy C). Target first does sll $t7,$a2,0x16? : arg2 is used as s16 (sll t7,a2,0x10; sra t8,t7,0x10), then index = t8*58 via (t8<<3)-t8<<2 +t8 <<1 (same pattern as func_8028EF24 row*58), and a1/a2/a3 are spilled to 4/8/0xC($sp) at entry (sw $a2,8($sp), sw $a3,0xc($sp)). Current C lacks the s16 cast on arg2 so the index is computed from a2 directly. Next step: make arg2 an s16 (s16 idx = (s16)arg2_in) and use idx*58 via the shift/sub/add chain; then reorder the spills. Not retried further this session.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796837178.821354,
@@ -50256,7 +50256,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still unmatched. Best kept: 1275 under ido-5.3 (messy C at rev 166e1905315135336669 / ade3410a180e5340cbe1). Target facts (ido-5.3 diff): arg2 is s16 (sll 16 / sra 16 at entry, spills a1/a2/a3 to 4/8/0xC($sp), arg4 reloaded from 0x10($sp)); base index is arg2*58 computed as ((idx<<3)-idx)<<2 + idx)<<1 separately in the first branch (a3 = a0 + t5) and again as v0 for the 0x1DA store; loop counter in t0 (i, s32 with /2 signed trick) and j in a1 equal to (u8)(i+2). Clean rewrite judged under ido-5.3: 2575 with the second version (s16 arg2, s32 i/n, u8 wraps, base recomputed in each branch), 3710 with the first version. Remaining in the clean version: register allocation (the 58-multiply chain uses t0/t1 rather than t8/t1 as target), missing 'andi t2,a1,0xff' reuse of a1 as the loop variable, and lw arg4 from the stack slot placed after the loop init. Next step: in the first branch, make the loop counter a u8 `j` with `i` s32 separately so the store index uses j and the arg4 index uses i/2, then recompute base from arg2 inside the if-block; check the 0x10($sp) reload appears before the loop.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796841080.384406,
@@ -51149,7 +51149,7 @@
   "score_after": 520
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "Rewrote as do/while with a 12-case switch (cases 0,1,4,10,11; default+2,3,5-9); score 1228 (stuck). Remaining diffs: (1) stack frame 0x68 vs target 0x60, sp5B lands at 0x53 vs target 0x5B, so the target has ~8 fewer bytes of locals; (2) s-register allocation: target puts D_80280C58 in s4 and temp_s0 in s0 (saves s0 at 0x18), ours uses s5; (3) jump table jtbl_80254384 contents differ: target maps idx1,4 -> break block (C210), idx2,3,5-9 -> default block (C204); ours sends 2,3 to a different block (C1FC) and 1,4 to C208, so the case-body/break structure does not match yet. Tried: removing temp_a1 (no score change). Next step: try a switch whose break cases are written as explicit empty bodies and fewer locals (drop temp_s0, inline D_8027613C + var_s1 twice) to shrink the frame to 0x60 and fix the jump table targets.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796843060.6808991,
@@ -52325,7 +52325,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b816577995e080db9d19df0a5772f0ce9f59df0695f661f9823a734a86f9e75"
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best stays 932 (rev 873855009de0a205f8c0). This session's try_local_repairs (6 trials): guard forward jump 1252, shared return 1732, guard inversion 9369, float-zero local 1133, guard shape 1247, relational mirror 932 (tie). Remaining diff is float register allocation over 15 f32 args (target loads arg1 into $f4 where candidate uses $f6; 0x54/0x64 slots likewise shifted). Next step: try reordering the three sub-expression temporaries (sp14/sp0/spC) or computing the 'arg1 - arg7' and 'arg0 - arg6' differences as named f32 locals before the first guard, to change which float register is allocated first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796846445.905633,
@@ -55421,7 +55421,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Not matched. Best remains saved 1280 (rev ade3410a180e, messy C; also 1275 under ido-5.3). My clean rewrite (u8 *arg0, s16 arg2, s16 *arg4, p=arg0+k*0x3A, two loops with j/i) scores 3245; the entry_parameter_clobber variant (arg1_in copy) gives 3015 and is the closest family to the target's entry spills (sw a1/a2/a3 at 4/8/0xC(sp)), but the rest of the body still diverges (target computes k*58 as ((k<<3)-k)<<2 +k <<1 with a separate sll/sra s16 cast; the else-branch recomputes the same base). Tried: s16 local k = arg2 (no effect), local-repairs families assignment_at_use/parameter_mask/product_split_sum/narrowing/arm_variable_share (all 3015-3440). Next step: start from saved_best, keep the entry_parameter_clobber copy of arg1/arg2/arg3 into locals so IDO spills them, and check whether the first-branch loop's src pointer (lw a2,0x10(sp)) and the 0x1A8/0x1AA store order match before touching the register names.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796852320.0340312,
@@ -56404,7 +56404,7 @@
   "score_after": 520
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session: context budget nearly used. Current draft is a do/while with a 12-case switch (score about 1078 to 1228 in earlier sessions). Undeclared D_8027613C and D_802542E0 in the draft: declare them in the header (D_8027613C as s8[]; D_802542E0 as char[]). Next step: rewrite as a plain for-loop over var_s1 0..3 with a switch of cases 0,1,4,10,11 and default, then fix the 0x60 frame (about 8 fewer bytes of locals than now) and the s-register choice (target keeps D_80280C58 in s4).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796854768.452616,
@@ -57524,7 +57524,7 @@
   "score_after": 1350
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session budget nearly used. Best known rev 873855009de0a205f8c0 (score 932; 1076 at 9c369e518357c06eb22a with frame 0x38 matching). Remaining diff is float register allocation over the 15 f32 args (target loads arg1 into $f4 where the candidate uses $f6). Next step: try reordering the subtractions inside the three sign tests (e.g. compute (arg1-arg7) and (arg0-arg6) as named f32 locals before the first test) on rev 873855009de0a205f8c0.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796858191.24502,
@@ -60417,7 +60417,7 @@
   "score_after": 1825
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Current draft (rev 8fadf5e01d0fcbeaa960) is a one-line do/while with a 12-case switch and does not compile cleanly: D_8027613C and D_802542E0 are used as if declared differently (declare D_8027613C as s8[] and D_802542E0 as char[] in the header, or before use). Best so far 1078 / 963 in earlier sessions. Remaining known diffs: frame 0x68 vs target 0x60 (sp5B home off by 8), s-register allocation (target: D_80280C58 in s4, temp_s0 in s0), jump-table contents. Next step: restore saved best, rewrite as a plain for-loop over var_s1 0..3 with a switch and check the sp5B declaration position.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796869543.853773,
@@ -61727,7 +61727,7 @@
   "score_after": 1350
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, released without a compile. Best is rev 873855009de0a205f8c0 (932). Remaining diff is float register allocation over the 15 f32 args (target loads arg1 into $f4 where the candidate uses $f6). Note 1076 at rev 9c369e518357c06eb22a has frame 0x38 matching. Next step: reorder the subtractions inside the three sign tests (arg1-arg7 vs arg1-arg10 term order) on rev 9c369e518357c06eb22a.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796872740.86373,
@@ -70528,7 +70528,7 @@
   "score_after": 520
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session allowance nearly used. The draft is a do/while with a 12-case switch and does not compile cleanly: D_8027613C and D_802542E0 are used before/without matching declarations (declare D_8027613C as s8[] and D_802542E0 as char[] in the header). Earlier best about 963 (1078-1228 in other sessions). Next step: rewrite as a plain for-loop over var_s1 0..3 with the switch cases, declare the data symbols, compile once, then read the diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797009419.8457541,
@@ -74189,7 +74189,7 @@
   "score_after": 520
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "Best this session: rev 35e961c6404d758fdf66 scores 1370 (saved best 963 is from another source). Clean rewrite: for(i<4) loop, rumble+=0x68, pakType=&gControllerPakType[i], 12-case switch with default grouping (2,3,5-9) and case 0/1/4/10/11 as in asm. Remaining diffs: frame is 0x68 vs target 0x60 (sp5B lands at 0x67 instead of 0x5B), register order s5/s4 swapped vs target (target: s4=gSiMesgQueue, s5=loop const 1), and the jump table we emit differs from ROM jtbl_80254384 (ROM: idx0->C168, idx1->C210 break, idx2/3->C204 default, idx4->C210, idx5->C204; ours idx1->C208). Type variants (s32 v vs u32 v, s32 vs u32 func_80238F10 prototype) did not change score. Next step: try reducing the stack frame by 8 (e.g. drop the separate u32 v / temp and use temp_a1 pattern from the old candidate), then fix case-1/4 break placement so jtbl matches ROM.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797018903.574511,
@@ -74675,7 +74675,7 @@
   "score_after": 520
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "Not matched. Best current rev 5a98bdb4b31c55f726a8 scores 1228 (saved historical best 963 from another source). Rewrote as for(i<4) loop with pointers p=&gControllerPakType+i, r+=0x68, 12-case switch (0,10,11 explicit; 1,4 break; default groups 2,3,5-9). Remaining diffs: target frame 0x60 with sp5B at 0x5B and s4=gSiMesgQueue/s3 ordering; ours 0x68 frame with sp5B at 0x5F and s5 used for gSiMesgQueue. Jump table content differs (case 1 target goes to loop-end, ours to a different block), so the case-1/4 break placement is wrong. Tried: local repairs (6 families, best still 1228; variants 1370/1772/4092 worse), reordering sp5B declaration (1228/1230, no change in stack offset), extra pad array (compile error). Next step: find where case 1/4 jump target lands (jtbl_80254384 entry 1 = .L8022C210 in ROM); try making case 1 and case 4 separate labels with the loop-end; and get the 0x60 frame by dropping s32 v (use the return of func_80238F10 directly).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797020089.312628,
@@ -76868,7 +76868,7 @@
   "score_after": 520
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "Not matched. Current compile of my rewrite (rev 01ada36cad8b1565a807) scores 1098; saved best 963 is from another source. Differences: frame 0x68 vs target 0x60 (target sp5B at 0x5B, sw s4 at 0x28); s4/s5 register swap for gSiMesgQueue; s2/s7 init order swapped (target sets s7=gPortRumbleFlags before s2=gControllerPakType); branch sense of gControllerPakScanStatus compare reversed; the jump table jtbl_80254384 data also differs in our link (our case targets 0x8022C168/C210/C1FC vs ROM 0x8022C2xx), so the switch case-to-label grouping is wrong (case 0/1/4 and default groups need re-checking against target jtbl). Next step: rederive jtbl entries from the ROM (read_data jtbl_80254384) to fix case grouping, then tune the frame size by changing the sp5B/loop locals.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797030794.532373,
@@ -79993,7 +79993,7 @@
   "score_after": 520
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for budget. Current draft (rev 9cd62396f6ec1846512f) is a messy machine rewrite with a do{}while(0) wrapper and an unresolved 'temp_a1 & 0xFFFFFFFFFFFFFFFFu' call argument. Best known: rev 5a98bdb4b31c55f726a8 (score 1228 per prior notes; saved historical 963). Remaining diffs there: target frame 0x60 with sp5B at 0x5B and s4=gSiMesgQueue/s3 ordering; ours 0x68 frame with sp5B at 0x5F. Next step: from the 5a98 revision, shrink the frame by 8 (drop a local or change sp5B to u8 at a lower slot) and swap the s3/s4 assignments for gRumbleState and gSiMesgQueue.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797037775.442053,
@@ -80192,7 +80192,7 @@
   "score_after": 520
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Start from the best known revision 5a98bdb4b31c55f726a8 (historical 963, 1228 per earlier notes) rather than the messy current draft 9cd62396f6ec1846512f (do{}while(0) wrapper, unresolved temp_a1 & 0xFFFFFFFFFFFFFFFFu argument). Next step: rewrite the loop as a plain for(var_s1 = 0; var_s1 != 4; ...) with the switch cases in the target's order, and check the 0x60 frame / sp5B placement.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797038825.9845529,
@@ -85196,7 +85196,7 @@
   "score_after": 2232
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Best kept: rev ade3410a180e (score 1280; 1275 under ido-5.3). Target facts: arg2 is s16 (sll 16 / sra 16 at entry), spills a1/a2/a3 to 4/8/0xC(sp), arg4 reloaded from 0x10(sp); base index arg2*58 is computed as ((idx<<3)-idx)<<2 + idx)<<1 in the first branch. Clean rewrite scored 3245 (worse). Next step: rewrite with s16 arg2 and s16 *arg4 params, p = arg0 + k*0x3A, keep the two loops, then tune the entry spill order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797076593.8521879,
@@ -86000,7 +86000,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ce400581c90a3691053c9f0a52e59185ca45b83bf215cb9d2daadc7404323075"
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. Start from best known rev 5a98bdb4b31c55f726a8 (historical 1228 / saved 963), not the current messy draft 9cd62396f6ec1846512f. Next step: replace the do{}while(0) wrapper with a plain for loop over var_s1 (0..3), then compile and check the switch jump-table shape.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797077789.431795,
@@ -86773,7 +86773,7 @@
   "score_after": 1350
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on low effort budget. Best is rev 873855009de0a205f8c0 (score 932). Note: rev 9c369e518357c06eb22a scored 1076 with frame 0x38 matching. Remaining diff is float register allocation over the 15 f32 args (target loads arg1 into $f4 where the candidate uses $f6). Next step: reorder the subtractions inside the three sign tests, then retest.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797078824.224952,
@@ -91271,7 +91271,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Clean rewrite (u8 *arg0, s16 arg2, u8 *p=arg0+arg2*0x3A, loops with j/m, final sh m to 0x1A2 and 0 to 0x1D8) compiles but scores 3250 (rev e9b2bb936c7154f2e817), worse than saved best 1280 (rev ade3410a180e). Target facts: arg2 sign-extended via sll16/sra16 and idx*58 computed as ((idx<<3)-idx)<<2 + idx)<<1; a1/a2/a3 spilled to 4/8/0xC(sp) at entry, arg4 reloaded from 0x10(sp) inside both loops; in the first (arg1!=0) loop the store offsets are both 2*j with arg4 byte offset j. Diff shows the compiler keeps arg2 in a2 instead of a separate temp and orders the entry differently. Next step: keep the entry as `s32 idx = (s16)arg2;` and compute p from idx with the explicit ((idx*8-idx)*4+idx)*2 expression, then fix the spill order with arg1/arg2/arg3 copies before the first branch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797086229.4498858,
@@ -91747,7 +91747,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf044d05bf8672ef210106b80d0e6452cb55d4e1ddd084baaa200af9522a6edb"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for budget. Best kept is rev ade3410a180e (score 1280; 1275 under ido-5.3). Current candidate 166e1905315135336669 is the messy machine-style draft and scores far worse. Target facts from prior notes: arg2 is s16 (sll16/sra16 at entry); a1/a2/a3 spill to 4/8/0xC(sp) at entry; arg4 reloaded from 0x10(sp) in both loops; base index arg2*58 computed as ((idx<<3)-idx)<<2 + idx)<<1. Next step: start from rev ade3410a180e, not the clean rewrite (3250). Make the two loops match the target's spill/reload order before tuning types.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797087139.470659,
@@ -93008,7 +93008,7 @@
   "score_after": 1875
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort kept low; ending). Start from best-known rev 5a98bdb4b31c55f726a8 rather than the messy current draft 9cd62396f6ec1846512f (do{}while(0) wrapper, odd temp_a1 & 0xFFFFFFFFFFFFFFFFu argument). Next step: rewrite the outer loop as a plain for (var_s1 = 0; var_s1 != 4; ...) and compile the switch to check the jump-table shape.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797089171.080197,
@@ -97317,7 +97317,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Releasing as stuck: clean rewrite (rev fe30da17e4aa) 2485 and all-s32 params (rev 7cbba3a5275e) 2625 are both worse than the saved best. The target's entry spills (sw a1/a2/a3 at 4/8/C(sp)) and the 58x index order are not reproduced by either form. Next step: try_local_repairs entry_parameter_clobber on the saved best, then re-check the index math.",
   "by": "claude-haiku-60",
   "created_at": 1797194631.489655,
@@ -98728,7 +98728,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Early release, reason: the prior agents' forms (1045, 2485, 2625, 3250) and my s16-parameter variant (1050) show no path closer in this structure without a rewrite. Best 1045 (rev f69aa931f3863556c6bb). Target sign-extends arg2 (sll/sra 16) and computes idx*58 as (((idx<<3)-idx)<<2 + idx)<<1; our form spills raw a2 at 8(sp), which the target does not. Next step: rewrite the index math on a separate s32 `idx = (s16)arg2_in` local, keeping the 1045 loop structure, then recheck the arg3 spill at 0xc(sp).",
   "by": "claude-haiku-61",
   "created_at": 1797204340.8868532,
@@ -99848,7 +99848,7 @@
   "score_after": 520
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "Rewrote the do{}while(0) wrapper as a plain for loop over var_s1 (0..3), with var_s3 += 0x68 in the step. Compiled once.\nScore 1508, worse than saved best 963. Frame is 0x68 (target 0x60); s4/s5 register roles swapped; the else-branch ordering differs. Linker warning shows jtbl_80254384 bytes differ from the ROM, so the case set or case order is probably wrong.",
   "by": "claude-haiku-61",
   "created_at": 1797273910.7603562,
@@ -100993,7 +100993,7 @@
   "score_after": 1350
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "Compiled rev 873855009de0a205f8c0 this session: score 932, same as saved best. Remaining diff is float register allocation over the 15 f32 args (target loads arg1 into $f4 at 0x3c($sp), candidate uses $f6). try_local_repairs (6 variants: spill_name_order, single_use_inline, volatile pa, else-if chain, zero-arm inversion) all stayed at 932 or got worse (9369 for the else-if/inverted-zero variant). Not tried: rewriting the three dot-product sub-expressions with different grouping, or declaring sp14/spC/sp0 in a different order relative to pa/pb/pc. Next step: try reordering the first test's subtractions so arg1-arg7 is computed before arg0-arg6 and check whether the $f4/$f6 swap moves.",
   "by": "claude-haiku-61",
   "created_at": 1797279737.317745,
@@ -104602,7 +104602,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Not matched. Clean rewrite (rev 55dae0fafc52de8bb9f0) scored 6927, far worse than saved best 1045 (rev f69aa931f3863556c6bb). The rewrite drops the target's sign-extension of arg2 (sll $t7,$a2,16 / sra 16) and the idx*58 chain (((idx<<3)-idx)<<2 + idx)<<1, and the u8 loop counter wrap. Next step: keep the saved best's entry spills, add (s16)arg2 sign-extension as its own local, then rewrite only the idx*58 expression.",
   "by": "claude-haiku-61",
   "created_at": 1797347745.248319,
@@ -105533,7 +105533,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ce400581c90a3691053c9f0a52e59185ca45b83bf215cb9d2daadc7404323075"
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond inspection. get_candidate(base=saved_best) returns the same revision 9cafb02c63fe641f6657 as the current draft, so the 963 revision 5a98bdb4b31c55f726a8 from the earlier handoff could not be recovered from this tool. The current draft (do{}while(0) wrapper, odd temp_a1 & 0xFFFFFFFFFFFFFFFFu argument) is messy. Next step: recover rev 5a98bdb4b31c55f726a8 by its id, then rewrite the outer loop as a plain for (var_s1 = 0; var_s1 != 4; ...) and compile once. The prior plain-for attempt scored 1508.\nplain for-loop rewrite over var_s1 (compiled once, prior session)\nscore 1508 vs saved 963; frame 0x68 vs target 0x60; s4/s5 roles swapped; jtbl_80254384 bytes differ from the ROM",
   "by": "claude-haiku-61",
   "created_at": 1797352229.960296,
@@ -107127,7 +107127,7 @@
   "score_after": 2232
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Not matched. Saved best 1045 (rev f69aa931f3863556c6bb) remains the best. Two clean rewrites this session scored worse: 3190 (rev 6055c74b062ff4241199) and 3215 (rev 45989978892147c144d6). Both use params s32 arg0..arg3 and s16 *arg4, idx=(s16)arg2, dst=arg0+idx*58 (written as ((idx<<3)-idx)<<2+idx)<<1). Remaining mismatch: target spills a1/a2/a3 at entry (sw a1,4(sp); sw a2,8(sp); sw a3,0xc(sp)) and reloads a2 from 0x10(sp) (arg4) before the loop. The rewrites have no entry spills and register-allocate differently. Target structure: if (u8)arg1 != 0 -> n=(u8)(arg3*2); loop i+=2 with lh>>8 to 0x1A8+2i and lbu(+1) to 0x1AA+2i; else n=(u8)arg3, loop i+=1 with lh to 0x1A8+2i; then sh n ->0x1A2, sh 0 ->0x1D8. Next step: keep the 1045 entry-spill form and change only the loop body to the structure above, or find a declaration that forces the a1..a3 spills.",
   "by": "claude-haiku-61",
   "created_at": 1797377595.835225,
@@ -108051,7 +108051,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ce400581c90a3691053c9f0a52e59185ca45b83bf215cb9d2daadc7404323075"
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "Unmatched. Saved best 963 stands; the best-known revision is 5a98bdb4b31c55f726a8 (from an earlier handoff), and get_candidate(saved_best) returns the draft 9cafb02c, so re-select the 963 revision before work. Two compiles this session, both no better than 1228: (a) a plain for-loop rewrite (rev 95cbee26) with the stack and register roles swapped (we use sp+0x5f and $fp=4; target keeps sp+0x5b and $fp=1); (b) the same with cases 1 and 4 split into their own `break` arms and the default group listed explicitly (rev 065ab104): no effect on the score. Case-label rearrangement does not change the jump table.\nKey clue: the linker reports jtbl_80254384 differs from the ROM (ROM entries: c168, c210, c204, c204, c210, c204; ours: c168, c208, c1fc, c1fc, c208, c1fc). So the entries for cases 1/4 and for the default group land on different labels than the ones we generate. That points to a different case order or extra case ranges, not registers.\nNext step: compare the table entries index by index with the switch body (index 0 c168 = case 0; check where c210 and c204 fall in the assembly), then test a switch with the case bodies written in target order before any register or stack change.",
   "by": "claude-haiku-61",
   "created_at": 1797380266.80265,
@@ -108988,7 +108988,7 @@
   "score_after": 1350
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "Tried the suggested next step: hoisted the second condition's products into locals pa/pb/pc (rev d1f87997828344c7783c): score 937, worse than the saved best 932. The target's register sequence is different in every condition, not just the first one; the local-hoisting approach does not reproduce the 0x14($sp) spill. Best remains rev 873855009de0a205f8c0 (932). Next step: start from the saved best and try a different grouping of the cross products (for example compute the three sub-determinants as a single expression per condition with the arg order swapped, arg3/arg4/arg5 applied first), rather than more local hoisting.",
   "by": "claude-haiku-61",
   "created_at": 1797386352.283246,
@@ -111760,7 +111760,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Not matched. Saved best is now 950 (rev 2d806f760ff5c382dff1): the saved 1045 source with `arg2 = (s16)arg2_in;` (sign extension of arg2 as its own step). The clean rewrite (rev 473b7175749ade38a333, 3215) was worse; do not restart from it. Remaining diff: the target spills a1, a2, a3 at entry (sw a1,4(sp); sw a2,8(sp); sw a3,0xc(sp)) and reloads a2 from 0x10(sp) (the 5th arg, arg4 pointer). The idx*58 chain is ((idx<<3)-idx)<<2 + idx, then <<1. try_local_repairs (6 variants: record-row struct, narrowing, decl placement, entry-init sink, byte-mask split, temp split) gave no gain. Next step: from rev 2d806f760ff5c382dff1, keep the entry spills and the arg2 sign extension, and try a `u8`-typed copy of arg3 (`u8 a3c = arg3;` used in the count) to reproduce the `andi $a3,$a3,0xff` at the entry; do not replace the whole body.",
   "by": "claude-haiku-61",
   "created_at": 1797395838.405743,
@@ -112079,7 +112079,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7308496c74a766214e8e4f9473924449d18fae2710d2ec42371bef4a88ecee94"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Not matched; saved best 950 (rev 2d806f760ff5c382dff1). Cannot get closer from this draft: the saved C is a machine-draft-style rewrite (temp_at/unsigned long loop flag, var_a1/var_a1_2 pairs) and its residual is structural: target spills a1..a3 at entry and sign-extends arg2 as `sll $t7,$a2,16; sra $t8,$t7,16` on the raw register, while ours takes the extension through a temp; the loop counts and the 0xcc/0xf4 branches differ in shape. Next step: a fresh clean rewrite with one s16 index (idx = (s16)arg2) and one byte count, dropping the temp_at pattern; check the 0x3A multiply as idx*0x3A against the target's mul sequence.",
   "by": "claude-haiku-61",
   "created_at": 1797396794.01314,
@@ -112397,7 +112397,7 @@
   "score_after": 2427
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Not matched. Saved best stays 950 (rev 2d806f760ff5c382dff1). A clean rewrite (u8 *p = base + arg2*0x3A; branch on (u8)arg1; loop i += 2 with i&0xFF on the arg1!=0 path, i += 1 on the else path; tail stores count at 0x1A2 and 0 at 0x1D8) scored 3250 (rev e4a6b10e9fe82a9b2078). Its residual is the entry spills: the target does sw a1,4(sp); sw a2,8(sp); sw a3,0xc(sp), sign-extends arg2 from the raw register before the *58 multiply, and reloads arg4 from 0x10(sp) in both loops. Next step: start from the saved 950 source, not the clean rewrite, and find a declaration that keeps the a1..a3 spills before recomputing the diff.",
   "by": "claude-haiku-61",
   "created_at": 1797397728.824078,
@@ -112874,7 +112874,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3c00dd584f8dcd77019221cae6bd7d626f8dcfdbfc482b7374af3199ad41bf13"
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "Not matched. Clean rewrite as a for-loop over i (0..3) with the switch inside scored 1208, worse than the saved 963 (which is the messy do/while draft; its revision could not be recovered via saved_best). Remaining diffs: loop register assignment (target keeps gSiMesgQueue in $s4 and i in $s5; mine swaps), the sp5B slot (target 0x5b, mine 0x5f), and the jump table jtbl_80254384 contents differ from ROM (entries c168/c208/c1fc order), so the case labels need reordering to match the table.\nNext step: restore the 963 do/while draft, then reorder the switch cases so the jump table entries match ROM (0x80254384: first entry 0x8022c168 = case 0, second 0x8022c210 = case 1/4 group), before touching registers.",
   "by": "claude-haiku-61",
   "created_at": 1797399247.360052,
@@ -113824,7 +113824,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b816577995e080db9d19df0a5772f0ce9f59df0695f661f9823a734a86f9e75"
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "Compiled the inherited best (rev 873855009de0a205f8c0) once: 932, unchanged. Diff: target spills arg1 (swc1 $f14,0x3c($sp)) and stores an intermediate product to 0x14($sp) (swc1 $f4,0x14($sp) before the 3rd test) that the candidate never creates, plus float register allocation differences (target loads 0x3c into $f4, candidate $f6). The spill to 0x14 suggests the original keeps a named temporary live across the 2nd and 3rd tests. Next step: introduce one f32 local for the first test's second product (the value stored at 0x14) and reuse it in the 3rd test, then re-check the register order.",
   "by": "claude-haiku-61",
   "created_at": 1797402392.540825,
@@ -116428,7 +116428,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2b816577995e080db9d19df0a5772f0ce9f59df0695f661f9823a734a86f9e75"
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "Best remains saved rev 873855009de0a205f8c0 (932; frame 0x38 matches target). Remaining diff is float register allocation in all three condition blocks: target loads arg1 into $f4 first, candidate $f6; sub.s/mul.s register pairs swapped. Tried: 4-local version without pa/pb/pc gives 0x30 frame (1133, worse); reordering local declarations (rev 988814a36a3e8f4eb769) no effect; hoisting first-test products into pa/pb/pc temps (rev 0f4aa63a91035d50254f) no effect (932). Untested next step: write the first test as a single expression whose leftmost leaf is arg1 (e.g. ((arg1 - arg7) * sp14) first in the arg3 product) and try compile_variants over the three test orderings.",
   "by": "claude-haiku-61",
   "created_at": 1797411250.754424,
@@ -118759,7 +118759,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Not matched (claude-haiku-61, session 2). Saved best stays 950 (rev 2d806f760ff5c382dff1). Three fresh rewrites scored worse: (a) u8 *base param form with s16 arg2, u8 arg1/arg3 -> 3035 (rev 84bdebff10dcce7b5824); (b) s32 params with (u8) casts and s16 n -> 3180; (c) same plus address-taken dummy `u8 *t = (u8*)&arg1` -> 3630. Clean control-flow shape is right in all of them: base = arg0 + (s16)arg2*0x3A; sb arg1 at base+0x1DA before branch; arg1!=0 path: v1=(2*(u8)arg3)&0xff, loop i+=2 with &0xff, body stores (s16)(*p>>8) at base+i*2+0x1A8 and p[1] at base+i*2+0x1AA, p = arg4 + (i/2)*2; else path: v1=(u8)arg3, loop i+=1 storing arg4[i] at base+i*2+0x1A8; tail sh v1 at 0x1A2, sh 0 at 0x1D8. The residual is entry: target spills a1,a2,a3 (sw at 4,8,0xc of sp), and computes t8=(s16)a2 via sll/sra on the raw a2 before anything else; no variant produced those spills (they appear only when a1/a3 are address-taken, which also reorders everything). Next step: try an s64 parameter for (a2,a3) or a struct/array local that IDO must home at sp+4..sp+0xc, so a1..a3 get spilled at entry; do NOT tune register picks until the spill set matches.",
   "by": "claude-haiku-61",
   "created_at": 1797419464.34379,
@@ -119656,7 +119656,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ce400581c90a3691053c9f0a52e59185ca45b83bf215cb9d2daadc7404323075"
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "Unmatched; releasing at the no-improvement limit. Saved best 963 (earlier do/while draft) still stands; best this claim is 1223 at revision bd9fe139c8da93cb9e99. Verified facts: case-10 block calls func_80238B90 with ONE argument (s3); default block calls func_80231A24(sPfsInitPakReturnedMsgCopy, temp_v0) with a1 untouched; case 0 is laid out first, then case 10, case 11, case 1/4 as a plain break, default last. Union sp58 with &sp58.b[3] gives frame 0x60 but sp5B sits at 0x5f not 0x5b. Adding a pad s32 (before or after the union) grows the frame to 0x68 and does not help. ROM jtbl_80254384 = {c168, c210, c204, c204, c210, c204...}; my layouts produce c208/c1fc entries, so case block order still differs.\nunion sp58 + &sp58.b[3]; pad s32 before/after union\n1223 best; pad variants 1225/1225, frame 0x68",
   "by": "claude-haiku-61",
   "created_at": 1797422956.2877948,
@@ -120555,7 +120555,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f8da9c252070ccb3cada3a9c2ce11915dadf385a27bb0e74e0991adf7069a04"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3245 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 3705 under its own settings (the saved C: 950); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797553055.8046238,
@@ -121442,7 +121442,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f8da9c252070ccb3cada3a9c2ce11915dadf385a27bb0e74e0991adf7069a04"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3245 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 3705 under its own settings (the saved C: 950); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797748878.746502,
@@ -122348,7 +122348,7 @@
   "score_after": 520
  },
  {
-  "function": "func_8022C0A8",
+  "function": "updateControllerPakTypes",
   "text": "Not matched. Best this claim: 1208 (no pad, status at sp+0x5f); saved best 963 stands. ROM facts: frame 0x60, status (u8) at sp+0x5b; loop i=0..3, rumble = gRumbleState + i*0x68; gControllerPakType is an s16 array indexed by i. Jump table jtbl_80254384 (12 entries): 0->0x8022C168 (case 0), 1 and 4->0x8022C210 (loop tail), 2,3,5..9 and default->0x8022C204 (func_80231A24(sPfsInitPakReturnedMsgCopy, temp_a1)), 10->0x8022C170, 11->0x8022C1E0. Mine gives entry 1 = 0x8022C208, so the table is wrong. Source case order did not change the score. Tried and rejected: s32 pad[1] (frame 0x68, 1210); u8 pad[3] before status (frame 0x68, 1210); s32 word with status=(u8*)&word+3 (2140, worse). Frame 0x68 comes from any extra local, so stop padding. Next step: try a frame-0x60 layout that keeps status last, then check which 4-byte-aligned slot holds the status in the ROM frame before touching registers.",
   "by": "claude-haiku-60",
   "created_at": 1797781553.783496,
@@ -123279,7 +123279,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
  },
  {
-  "function": "func_80215880",
+  "function": "isPointInTriangle3D",
   "text": "Best remains saved rev 873855009de0a205f8c0 (score 932, frame 0x38 matches). Remaining diff is float register allocation in the first block: target loads arg1 (0x3c) into $f4 first, candidate uses $f6; sub.s/mul.s operand pairs are swapped in all three condition blocks. Target stores sp14 to 0x14, spC to 0xC, fz to 0x0, and keeps sp0 in a register. Tried without gain: reordering the local declarations (fz/sp14/spC/sp0 in several orders, 3 variants), dropping pc (still 932), and the 4-local version (0x30 frame, 1133). Earlier claim tried 24 local repairs (best 932).",
   "by": "claude-haiku-60",
   "created_at": 1797790533.0823622,
@@ -129692,7 +129692,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:ebec54ef73b31ac4b1baacbf948ec64cceda1757b6c70aca8b0bc8c1bd9f663d"
  },
  {
-  "function": "func_80290294",
+  "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] tb-b: saved best scores 900 under ido-5.3 (950 under 7.1); this project's IDO-5.3 functions exist (func_80222FE0 matched under ido-5.3). Clean rewrite: struct Row{s16 count; s16 pad[2]; s16 arr[24]; s16 x36; u8 x38;} size 0x3A at obj+0x1A2, args (Obj*, u8, s16, u8, s16*); first loop for(u8 i=0;i<count;){p=&arg4[i/2]; arr[i]=*p>>8; arr[i+1]=((u8*)p)[1]; i+=2;} count s32=(u8)(arg3*2); all instructions right, register/scheduling rows only (1080-1275 under 5.3). Target keeps two copies of the u8 counter (a1 and t0) and recomputes the row base in a3 inside each branch; sb stores arg1 unmasked while the test masks it.",
   "by": "manual-562eb7c138324f0b",
   "created_at": 1797870457.322805,
@@ -131194,5 +131194,47 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a085342820fe5f95b9437c4d0dfaa6a4aff6c00745d245d63a688b2d0b7e29b3"
+ },
+ {
+  "function": "func_802333A0",
+  "text": "Blocked by a full disk: the IDO 5.3 C++ compiler cache can't unpack (\"No space left on device\"), so rename_symbol and polish_function both fail. Nothing was edited; the function still matches as-is. Next once there is free space: rename_symbol func_802333A0 -> setPoolUpdateFlag, then polish_function with renames {\"arg0\":\"enabled\"} and a comment saying it sets the flag that controls whether the emitter pool updates each frame.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: the disk is full (rename_symbol failed again with \"No space left on device\" during IDO 5.3 cache unpack). Nothing was edited. Next once there is space: rename_symbol func_802333A0 -> setPoolUpdateFlag, then polish_function with renames {\"arg0\":\"enabled\"} and a comment saying it sets the flag that controls whether the emitter pool updates each frame.",
+  "by": "claude-haiku-113",
+  "created_at": 1797888274.8642418,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_802333A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Disk full again: rename_symbol fails in the IDO 5.3 C++ compiler cache unpack (Errno 28), so no rename or polish could apply. Plan once space exists: rename func_802333A0 to setPoolUpdateEnabled, polish arg0 to enabled, comment it sets the emitter-pool update flag. Note: the name setPoolUpdateEnabled was not found in the project afterward, so the polish step needs the rename to succeed first.",
+  "by": "claude-haiku-113",
+  "created_at": 1797888327.63006,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_802333A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Disk full: rename_symbol failed twice with Errno 28 while the IDO 5.3 C++ compiler cache unpacked. Next: rename to setPoolUpdateEnabled, then polish_function renames {\"arg0\":\"enabled\"} with comment \"Sets the flag that controls whether the emitter pool updates each frame.\"\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked by disk full (rename_symbol Errno 28 on IDO 5.3 cache). Next: rename to setPoolUpdateEnabled, then polish_function renames {\"arg0\":\"enabled\"}.",
+  "by": "claude-haiku-113",
+  "created_at": 1797888542.2539918,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "Reduced func_8029DF08 from 901 -> 165 under default ido-7.1 (rev 010306817910ecc0ed86) and to score 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (compiler_experiments trial_id=6f28cd15d2a1a500ee16). Key fixes: (1) func_8021CEF8 is varargs (s32, ...) taking f64: 0.0 at entry and 0.9959 (D_803406A0) at exit (901 -> 249); (2) staging nested call results (textCenteredX, getCurFontTextWidth) into s32 x and stepping y=0x7D / y-=0xD fixes the sp24 stack offset (0x24) and move $a0,$v0 reorder (249 -> 165 under ido-7.1); (3) under ido-5.3, folding t=gCoinCount; arg0[0xB6]=t; func_8023072C(..., t & 0xFF) into func_8023072C(..., (arg0[0xB6] = gCoinCount) & 0xFF) puts gCoinCount in $t8 instead of $v0 and eliminates all 33 regalloc diffs down to 4 rows (score 20). Remaining blocker (20 -> 0): single $t8 <-> $t9 swap on the 5th-arg 0xFF of case 6 drawTitleBanner(&D_80324680, ...) and case 7 drawLabelBox(&D_80324690, ...). 450+ C variants under ido-5.3 all stay at 20. Note func_8029DF08 is a C++ virtual method (slot 11 of gDerivedSubObjVtable); retry with ido-5.3-cxx / ido-6.0-tables4 once guest VM ENOSPC is resolved.",
+  "by": "manual-2eada21e8c6e4b01",
+  "created_at": 1797888551.164747,
+  "score_before": 231,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "Reduced 901 -> 165 (ido-7.1) and score 20 (ido-5.3 trial_id=6f28cd15d2a1a500ee16); 4 regalloc rows ($t8/$t9 swap in case 6/7) remain across 450+ ido-5.3 C variants; likely needs ido-5.3-cxx / ido-6.0-tables4 once guest VM ENOSPC is fixed.",
+  "by": "manual-2eada21e8c6e4b01",
+  "created_at": 1797888582.983313,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
  }
 ]
