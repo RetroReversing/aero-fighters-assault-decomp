@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80223FA8(s32); /* matched callee */
+s32 getRecordValue(s32); /* matched callee */
 f32 getSlotBaseFloat(void *); /* matched callee */
 void setupDefaultStageSlot(s32, s32); /* matched callee */
 void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *); /* matched callee */
@@ -142,7 +142,7 @@ s32 func_80313950(u8 *arg0, f32 arg1, f32 arg2) {
         if ((((Rec_func_80313950_arg0 *) arg0)->m1C) > 4.0f) {
             setupDefaultStageSlot((((Rec_func_80313950_arg0 *) arg0)->m14), 2);
         }
-        if (((((Rec_func_80313950_arg0 *) arg0)->m1C) > 2.0f) && (func_80223FA8(0) != 0)) {
+        if (((((Rec_func_80313950_arg0 *) arg0)->m1C) > 2.0f) && (getRecordValue(0) != 0)) {
             setupDefaultStageSlot((((Rec_func_80313950_arg0 *) arg0)->m14), 2);
         }
         break;

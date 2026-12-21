@@ -1,5 +1,5 @@
 s32 setTextFontIndex(s32);
-s32 func_8021E6EC(f64, f64);
+s32 setTextScale(f64, f64);
 s32 setTextRgba(s32, s32, s32, s32);
 s32 drawTextAt(s32, s32, s32 *);
 s32 flushSpriteDrawRequests();
@@ -57,14 +57,14 @@ extern u8 D_80348BBB;
   setTextFontIndex(0);
   setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
   drawTextAt(0x1F, 0x84, &D_8032849C);
-  func_8021E6EC(D_803442C8, D_803442C8);
+  setTextScale(D_803442C8, D_803442C8);
   setTextRgba(0, 0, 0, 0xFF);
   drawTextAt(0x64, 0xCC, &D_803284A0);
   drawTextAt(0x64, 0x26, &D_803284B0);
   flushSpriteDrawRequests();
   if (((s32) D_80348BBB) > 0)
   {
-    func_8021E6EC(1.0, 1.0);
+    setTextScale(1.0, 1.0);
     setTextFontIndex(7);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8023072C(D_80328494, &D_803284BC, D_80348B90);

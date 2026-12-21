@@ -8,7 +8,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #endif
 extern Gfx *gDisplayListPtr;
 
-void gfxPopMatrix(void) {
+/* Appends a G_POPMTX display-list command that pops the top matrix off the RSP matrix stack. */ void gfxPopMatrix(void) {
     void *temp_v1;
 
     gRawWords(gDisplayListPtr++, 0xBD000000, 0);

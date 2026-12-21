@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 
 void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-f32 func_80234B48(f32);
+f32 absFloat(f32);
 s32 func_802AEFE8(void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void updateEmitterMtx(s32, void *, s32);
@@ -49,7 +49,7 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         mtxGetPosAndAngles(((M2C_UNK *)(arg0 + 0xC)), &sp64, &sp64, &sp64, &sp60, &sp5C, &sp58);
         ((__repair_record_arg0*)arg0)->field_1A4 = (f32) (((__repair_record_arg0*)arg0)->field_1A4 + (4.0f * arg2));
         sp54 = -fastSin(sp5C) * ((__repair_record_arg0*)arg0)->field_1A4;
-        var_ft4 = -func_80234B48(fastSin(sp5C + 1.57079637f)) * ((__repair_record_arg0*)arg0)->field_1A4;
+        var_ft4 = -absFloat(fastSin(sp5C + 1.57079637f)) * ((__repair_record_arg0*)arg0)->field_1A4;
         temp = ((__repair_record_arg0*)arg0)->field_19C;
         temp_fv1 = temp * arg2;
         ((__repair_record_arg0*)arg0)->field_1A0 = temp_fv1;

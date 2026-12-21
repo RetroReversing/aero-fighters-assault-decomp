@@ -1,5 +1,5 @@
 s32 debugPrint();
-s32 fault_assert();
+s32 faultAssert();
 extern char sMsgUnknownPropertyTypeAlt[];
 extern s32 gEmitterPool;
 extern u16 gNumEmitters;
@@ -24,7 +24,7 @@ void func_80201CE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   temp_v1 = gNumEmitters;
   if (((s32) arg0) >= temp_v1)
   {
-    fault_assert("emitId < AUD_NEMITTERS", "_aobj.c", 0x1D5);
+    faultAssert("emitId < AUD_NEMITTERS", "_aobj.c", 0x1D5);
   }
   if ((arg0 < ((s32) gNumEmitters)) && (arg0 != 0xFF))
   {

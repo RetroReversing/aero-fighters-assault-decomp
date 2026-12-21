@@ -13,7 +13,7 @@ s32 mtxCopy();
 s32 func_8023072C();
 s32 uvSprtDraw();
 s32 applySpriteProps();
-f32 func_80234B48();
+f32 absFloat();
 extern char D_80326834[];
 extern u8 sGameMode;
 extern f64 D_803416F8;
@@ -172,7 +172,7 @@ void func_802B76F4(void *arg0, f32 arg1)
     {
     }
     var_v0_3 = 0;
-    if (func_80234B48() < D_80341700[0])
+    if (absFloat() < D_80341700[0])
     {
       var_fs1_2 = D_80341700[0];
     }

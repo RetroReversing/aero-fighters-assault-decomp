@@ -1,5 +1,5 @@
 s32 setTextFontIndex(s32);
-s32 func_8021E6EC();
+s32 setTextScale();
 s32 setTextRgba(s32, s32, s32, s32);
 s32 drawTextAt(s32, s32, s32 *);
 s32 flushSpriteDrawRequests();
@@ -65,14 +65,14 @@ void drawMissionAccomplishedScreen(void *state)
   setTextFontIndex(0);
   setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
   drawTextAt(0x1F, 0x84, &D_80328520);
-  func_8021E6EC(0.8999999761581421, 0.8999999761581421);
+  setTextScale(0.8999999761581421, 0.8999999761581421);
   setTextRgba(0, 0, 0, 0xFF);
   drawTextAt(0x64, 0xCC, &D_80328524);
   drawTextAt(0x64, 0x26, &D_80328534);
   flushSpriteDrawRequests();
   if (((s32) D_80348BB9) > 0)
   {
-    do { func_8021E6EC(1.0, 1.0);
+    do { setTextScale(1.0, 1.0);
     setTextFontIndex(7);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     func_8023072C(D_8032851C, &D_80328540, D_80348B80);

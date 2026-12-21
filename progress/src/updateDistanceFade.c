@@ -1,5 +1,5 @@
 void func_802AFFF8(void *, f32);
-void func_803096C0(f32);
+void accumulateFadeTimer(f32);
 void vehicleGetPosition(void *, s32, s32, s32);
 void func_8021CEF8(s32, s32, f64, s32);
 void updateEffectState(void *, f32, s32);
@@ -53,7 +53,7 @@ extern f32 D_80344FB8;
   else
     if ((*((u8 *) (((s8 *) self) + 0xE0A))) != 0)
   {
-    func_803096C0(dt);
+    accumulateFadeTimer(dt);
     subObj = *((s8 **) (((s8 *) self) + 0x14));
     fade = *((f32 *) (subObj + 0x32AC));
     subPart = ((s8 *) (*((s8 **) (((s8 *) self) + 0x14)))) + 0x6D0;

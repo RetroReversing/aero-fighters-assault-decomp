@@ -4,7 +4,7 @@ void releaseObjPart();
 s16 func_8028FAFC();
 void setSpathObjActive();
 void resetObjMtxAndCopy();
-void func_80291724();
+void addObjSpathPoint();
 void resetSpathObjTimers();
 void func_80291800(void *, f32);
 void func_8029180C();
@@ -73,7 +73,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         resetObjMtxAndCopy(temp_s2 + 0x20, (s32) &sp6C);
         return 1;
     case 7:
-        func_80291724(temp_s2 + 0x20);
+        addObjSpathPoint(temp_s2 + 0x20);
         return 1;
     case 8:
         resetSpathSlots();

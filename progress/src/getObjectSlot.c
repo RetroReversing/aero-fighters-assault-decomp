@@ -1,17 +1,17 @@
-s32 getObjectSlot(s32 arg0, s32 arg1)
+/* Returns the address of object slot slotIndex (1 or 2) in the block at base, or NULL for any other index. */ s32 getObjectSlot(s32 base, s32 slotIndex)
 {
-    s32 ret;
+    s32 slotPtr;
 
-    switch (arg1) {
+    switch (slotIndex) {
     case 1:
-        ret = arg0 + 0x365C;
+        slotPtr = base + 0x365C;
         break;
     case 2:
-        ret = arg0 + 0x4E3C;
+        slotPtr = base + 0x4E3C;
         break;
     default:
-        ret = 0;
+        slotPtr = 0;
         break;
     }
-    return ret;
+    return slotPtr;
 }

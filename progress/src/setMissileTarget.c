@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getObjectSlot(s32, M2C_UNK);                    /* extern */
-M2C_UNK func_802D4034(void *, s32);                 /* extern */
+M2C_UNK setTrackerTarget(void *, s32);                 /* extern */
 s32 getVehicleObj(s32);                             /* extern */
 s32 getVehicleState(s32);                             /* extern */
 M2C_UNK func_80318C84(s32, void *);                 /* extern */
 extern s32 sGameState;
 
-/* Sets a missile's target id and tracking flags; when the missile is in state 2 with a target, passes its +0x80 block and the target's id to func_802D4034, then calls func_80318C84 if the target shares the player's vehicle state. */ /* Sets a missile's target id and tracking flags; when the missile is in state 2 with a target, points targetPos at the missile and calls the target hook if the target shares the player's vehicle state. */ /* Sets a missile's target id and flags it as tracking; for a homing missile (state 2) with a target on the player's vehicle state, also updates the target's state from the missile. */ void setMissileTarget(u8 *missile, s32 targetId) {
+/* Sets a missile's target id and tracking flags; when the missile is in state 2 with a target, passes its +0x80 block and the target's id to setTrackerTarget, then calls func_80318C84 if the target shares the player's vehicle state. */ /* Sets a missile's target id and tracking flags; when the missile is in state 2 with a target, points targetPos at the missile and calls the target hook if the target shares the player's vehicle state. */ /* Sets a missile's target id and flags it as tracking; for a homing missile (state 2) with a target on the player's vehicle state, also updates the target's state from the missile. */ void setMissileTarget(u8 *missile, s32 targetId) {
     u8 *targetPos;
 
     M2C_FIELD(missile, s32 *, 0x19C) = targetId;
@@ -31,7 +31,7 @@ extern s32 sGameState;
     if ((M2C_FIELD(missile, s16 *, 0x1A8) == 2) && (M2C_FIELD(missile, s32 *, 0x19C) != 0)) {
       s32 playerState;
         targetPos = missile + 0x80;
-        func_802D4034(targetPos, getVehicleObj(M2C_FIELD(missile, s32 *, 0x19C)));
+        setTrackerTarget(targetPos, getVehicleObj(M2C_FIELD(missile, s32 *, 0x19C)));
         playerState = getVehicleState(getObjectSlot(sGameState, 1));
         if (getVehicleState(M2C_FIELD(missile, s32 *, 0x19C)) == playerState) {
             func_80318C84(M2C_FIELD(missile, s32 *, 0x19C), missile);

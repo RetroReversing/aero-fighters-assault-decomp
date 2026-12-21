@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 extern char iffFileSlots[];
 
-void freeStreamCursor(s32 arg0) {
-    if ((arg0 >= 0) && (arg0 < 2)) {
-        *(s32 *)(iffFileSlots + (arg0 * 0x10)) = 0;
+/* Clears the first word of IFF file slot 'slot' (0 or 1, 0x10 bytes each) when the index is valid. */ void freeStreamCursor(s32 slot) {
+    if ((slot >= 0) && (slot < 2)) {
+        *(s32 *)(iffFileSlots + (slot * 0x10)) = 0;
     }
 }

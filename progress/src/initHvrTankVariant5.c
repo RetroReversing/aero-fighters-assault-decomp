@@ -21,7 +21,7 @@ M2C_UNK func_802FD40C(void *, M2C_UNK);
 M2C_UNK func_802FD418(void *, M2C_UNK);
 M2C_UNK func_802FD424(void *, M2C_UNK);
 M2C_UNK func_802FD430(void *, M2C_UNK);
-M2C_UNK func_80316920(s32, void *);
+M2C_UNK copyObjMatrixInto4(s32, void *);
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32);
 M2C_UNK math_mtx4Identity(void *);
 extern u8 sGameMode;
@@ -79,6 +79,6 @@ extern f32 D_80343B50;
     math_mtx4Identity(mtxRight);
     mtxTranslateBy(mtxLeft, 0xC0C722D1, 0xC0851687, 0x3DFBE76D);
     mtxTranslateBy(mtxRight, 0x40C722D1, 0xC0851687, 0x3DFBE76D);
-    func_80316920(M2C_FIELD(hvrTank, s32 *, 0x770), mtxLeft);
-    func_80316920(M2C_FIELD(hvrTank, s32 *, 0x774), mtxRight);
+    copyObjMatrixInto4(M2C_FIELD(hvrTank, s32 *, 0x770), mtxLeft);
+    copyObjMatrixInto4(M2C_FIELD(hvrTank, s32 *, 0x774), mtxRight);
 }

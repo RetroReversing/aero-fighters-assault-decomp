@@ -15,14 +15,14 @@ typedef struct {
 s32 debugPrint();
 s32 initEmitterDefaults();
 s32 stopSoundVoice();
-s32 fault_assert();
+s32 faultAssert();
 extern char sFmtReleasingTriggerOn[];
 extern Emitter *gEmitterPool;
 extern u16 gNumEmitters;
 
 /* Releases audio emitter emitId from its trigger: stops any playing voice and resets its state fields, after a range check against gNumEmitters. */ void releaseEmitter(u8 emitId) {
     if (!(emitId < gNumEmitters)) {
-        fault_assert("emitId < AUD_NEMITTERS", "_aobj.c", 0x21C);
+        faultAssert("emitId < AUD_NEMITTERS", "_aobj.c", 0x21C);
     }
     if (emitId < gNumEmitters) {
         debugPrint(sFmtReleasingTriggerOn, emitId);

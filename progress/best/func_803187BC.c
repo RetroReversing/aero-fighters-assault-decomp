@@ -21,13 +21,13 @@ s32 vehicleAllocSecondarySlot(s32, M2C_UNK *);                  /* extern */
 s32 initNamedTwinParts(s32, M2C_UNK *);                  /* extern */
 M2C_UNK triggerVehicleRumble(s32, void *, M2C_UNK);        /* extern */
 s32 getObjectSlot(s32, M2C_UNK);                    /* extern */
-M2C_UNK func_802D2518(void *, s32 *, f32 *, f32 *); /* extern */
+M2C_UNK getObjPosition(void *, s32 *, f32 *, f32 *); /* extern */
 f32 func_802D2564(void *);                          /* extern */
 s32 func_802D258C(void *);                          /* extern */
 f32 getSubObjectF32(void *);                          /* extern */
 s32 func_802D2984(void *);                          /* extern */
 s32 isSlotFieldInRange(void *);                          /* extern */
-M2C_UNK func_802D70FC(s32, M2C_UNK);                /* extern */
+M2C_UNK setObjSizes(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80318E8C(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80318E9C(s32, M2C_UNK);                /* extern */
 extern s32 gVehicleManager;
@@ -81,7 +81,7 @@ u8 func_803187BC(u8 *arg0_in, s32 arg1, f32 arg2) {
             if (func_802D258C(M2C_FIELD(arg0, M2C_UNK **, 0xC)) != 0) {
                 temp_v0_2 = initNamedTwinParts(gVehicleManager, &sp38);
                 if (temp_v0_2 != 0) {
-                    func_802D70FC(temp_v0_2, 0x41700000);
+                    setObjSizes(temp_v0_2, 0x41700000);
                 }
             } else {
                 temp_v0_3 = vehicleAllocSecondarySlot(gVehicleManager, &sp38);
@@ -114,7 +114,7 @@ u8 func_803187BC(u8 *arg0_in, s32 arg1, f32 arg2) {
         do { do { temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 0xC); } while (0); } while (0);
         temp_v0_6 = M2C_FIELD(temp_v1_2, M2C_UNK **, 0xD8);
         M2C_FIELD(temp_v0_6, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v0_6, s16 *, 0x10) + temp_v1_2, &sp90);
-        func_802D2518(M2C_FIELD(arg0, M2C_UNK **, 0xC), &sp8C, &sp88, &sp84);
+        getObjPosition(M2C_FIELD(arg0, M2C_UNK **, 0xC), &sp8C, &sp88, &sp84);
         temp_fv0 = func_802D2564(M2C_FIELD(arg0, M2C_UNK **, 0xC));
         sp88 = temp_fv0;
         temp_v0_7 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
@@ -133,7 +133,7 @@ u8 func_803187BC(u8 *arg0_in, s32 arg1, f32 arg2) {
         temp_v1_3 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
         do { do { temp_v0_10 = M2C_FIELD(temp_v1_3, M2C_UNK **, 0xD8); } while (0); } while (0);
         M2C_FIELD(temp_v0_10, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v0_10, s16 *, 0x10) + temp_v1_3, &sp90);
-        func_802D2518(M2C_FIELD(arg0, M2C_UNK **, 0xC), &sp8C, &sp88, &sp84);
+        getObjPosition(M2C_FIELD(arg0, M2C_UNK **, 0xC), &sp8C, &sp88, &sp84);
         temp_fv0_2 = func_802D2564(M2C_FIELD(arg0, M2C_UNK **, 0xC));
         sp88 = temp_fv0_2;
         temp_v0_11 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);

@@ -5,7 +5,7 @@ typedef struct {
 } Vec3F;
 
 s32 uvDobjSetFlags(s32, s32);
-s32 func_8028C384(s32, Vec3F);
+s32 setObjVec3At0C(s32, Vec3F);
 s32 spawnBossPart(s32, s32, s32, s32);
 s32 getSlotBaseFloat(s32);
 s32 getVehicleFrameTime(s32);
@@ -52,6 +52,6 @@ extern s32 gVehicleManager;
     offset.x = 0.0f;
     offset.y = 0.0f;
     offset.z = 15.0f;
-    func_8028C384(slot, offset);
-    func_8028C384(spawnBossPart(gVehicleManager, *(s32 *)(arg0 + 4), 0x10, 1), offset);
+    setObjVec3At0C(slot, offset);
+    setObjVec3At0C(spawnBossPart(gVehicleManager, *(s32 *)(arg0 + 4), 0x10, 1), offset);
 }

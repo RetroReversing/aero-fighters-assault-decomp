@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80247060();                                /* extern */
+s32 spDmaBusy();                                /* extern */
 s32 osVirtualToPhysical(s32);                       /* extern */
 extern s32 D_A4040000;
 extern s32 D_A4040004;
@@ -20,7 +20,7 @@ extern s32 D_A4040008;
 extern s32 D_A404000C;
 
 /* Starts an RSP DMA: sets SP_MEM_ADDR and SP_DRAM_ADDR, then SP_RD_LEN (direction 0) or SP_WR_LEN with length - 1. Returns -1 if the DMA engine is busy. */ s32 __osSpRawStartDma(s32 direction, s32 memAddr, s32 dramAddr, s32 length) {
-    if (func_80247060() != 0) {
+    if (spDmaBusy() != 0) {
         return -1;
     }
     *(volatile s32 *)0xA4040000 = memAddr;

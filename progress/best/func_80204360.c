@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK fault_assert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK faultAssert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern u8 gAudioEventCallbackLists[];
 
 void func_80204360(s32 arg0, s32 arg1, s32 arg2) {
@@ -41,13 +41,13 @@ void func_80204360(s32 arg0, s32 arg1, s32 arg2) {
     u8 *var_v1;
 
     if (arg0 >= 2) {
-        fault_assert("event < EVENT_ANIM", "_audevent.c", 0x13C);
+        faultAssert("event < EVENT_ANIM", "_audevent.c", 0x13C);
     }
     if (arg1 != 0) {
-        fault_assert("data == 0", "_audevent.c", 0x13D);
+        faultAssert("data == 0", "_audevent.c", 0x13D);
     }
     if (arg2 != 0) {
-        fault_assert("eventData == 0", "_audevent.c", 0x13E);
+        faultAssert("eventData == 0", "_audevent.c", 0x13E);
     }
     temp_t3 = (arg0 * 0x54) + gAudioEventCallbackLists;
     temp_s2 = M2C_FIELD(temp_t3, s32 *, 0x50);

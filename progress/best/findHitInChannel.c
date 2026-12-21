@@ -1,6 +1,6 @@
 s16 checkPointInZoneBox(f32, f32, s32, s32, s32);
 s32 func_80228CE0();
-s32 func_80228CF0();
+s32 getCurrentMtxSlot();
 s32 dbMstackPush();
 s32 popMstack();
 s32 mtxCopy();
@@ -91,7 +91,7 @@ s16 findHitInChannel(f32 arg0, f32 arg1, s32 arg2, void *arg3)
       if (var_s0 != 0)
       {
         gLastHitPacked = (((s32) gLastHitPacked) & 0xFFFFFF) | (var_s3 << 0x18);
-        var_v1 = checkPointInZoneBox(arg0, arg1, arg2, func_80228CF0(), (*((s32 *) (((char *) temp_s5) + 0))) + temp_s4);
+        var_v1 = checkPointInZoneBox(arg0, arg1, arg2, getCurrentMtxSlot(), (*((s32 *) (((char *) temp_s5) + 0))) + temp_s4);
       }
       else
       {

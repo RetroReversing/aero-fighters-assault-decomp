@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK callSubObjCleanup(void *);                      /* extern */
 M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK destroySubObjBlockCore(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80320CB0();                            /* extern */
+M2C_UNK stopObjSoundEmitter();                            /* extern */
 extern M2C_UNK gPoolSlotVtable;
 
 /* Virtual deleting destructor: resets the vtable to the base class, runs the base cleanup, and frees the object when flags bit 0 is set. */ void deleteDerivedObj(void *obj, s32 flags) {
     if (obj != NULL) {
         M2C_FIELD(obj, M2C_UNK **, 0x7C) = &gPoolSlotVtable;
-        func_80320CB0();
+        stopObjSoundEmitter();
         callSubObjCleanup(obj);
         destroySubObjBlockCore(obj, 0);
         if (flags & 1) {

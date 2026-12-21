@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setSubObjectValue(void *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        M2C_FIELD(arg0, s32 *, 0xE0) = arg1;
+/* Stores value at +0xE0 of a sub-object; a zero value is stored as zero. */ void setSubObjectValue(void *obj, s32 value) {
+    if (value != 0) {
+        M2C_FIELD(obj, s32 *, 0xE0) = value;
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    M2C_FIELD(obj, s32 *, 0xE0) = 0;
 }

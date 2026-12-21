@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocAligned8(M2C_UNK);                         /* extern */
-M2C_UNK fault_assert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK faultAssert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK initCraftObjBlock(s32);                         /* extern */
 extern M2C_UNK sMemAssertExprCraft;
 extern M2C_UNK sMemAssertFileCraft;
@@ -28,7 +28,7 @@ void allocCraftObjMem(s32 *objOut) {
     obj = allocAligned8(0x1500);
     *objOut = obj;
     if (obj == 0) {
-        fault_assert(&sMemAssertExprCraft, &sMemAssertFileCraft, 0x2E);
+        faultAssert(&sMemAssertExprCraft, &sMemAssertFileCraft, 0x2E);
     }
     loadedObj = *objOut;
     if (loadedObj != 0) {

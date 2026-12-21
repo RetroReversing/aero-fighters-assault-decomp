@@ -1,4 +1,4 @@
-s32 func_8028C0CC(s32, s32);
+s32 setSlotMountRange(s32, s32);
 s32 addToSlotTable(s32, s32);
 f32 func_803096D8(f32, s32, s32);
 void func_80318C08(s32, f32);
@@ -89,10 +89,10 @@ s32 __repair_call_arg0;
 int __repair_call_arg1;
 __repair_call_arg0 = var_s2;
 __repair_call_arg1 = 1;
-func_8028C0CC(__repair_call_arg0, __repair_call_arg1);
+setSlotMountRange(__repair_call_arg0, __repair_call_arg1);
 }
         } else if ((var_s1 == (u32 *)&arr1_hi[1]) || (var_s1 == (u32 *)&arr1_hi[4]) || (var_s1 == (u32 *)&arr1_hi[7]) || (var_s1 == (u32 *)&arr1_hi[10])) {
-            func_8028C0CC(var_s2, 2);
+            setSlotMountRange(var_s2, 2);
         }
         var_s1++;
         var_s3 += 0x448;

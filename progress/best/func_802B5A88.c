@@ -24,11 +24,11 @@ void gfxPopMatrix(void); /* matched callee */
 void uvGfxStatePush(void); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 getSubObjState(u8 *, s32); /* matched callee */
-f32 func_802E6E2C(void *); /* matched callee */
+f32 getObjTiltRadians(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void setTextRgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
-M2C_UNK func_80222E98(f32 *, M2C_UNK);              /* extern */
+M2C_UNK addMatrixCmd(f32 *, M2C_UNK);              /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
 M2C_UNK func_802B63A4(void *, f32 *, s16, s16 *, f32); /* extern */
@@ -108,7 +108,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
             if (((M2C_FIELD(temp_a2_2, u16 *, 0x10)) == 0) || ((M2C_FIELD(temp_a2_2, u16 *, 0x10)) == 1)) {
                 arg2 += sp58 - arg2;
             }
-            arg2 += func_802E6E2C(temp_a2_2);
+            arg2 += getObjTiltRadians(temp_a2_2);
         }
         temp_ft4 = (s32) ((f64) (arg2 / D_803416A0) * D_80341698);
         if (temp_ft4 > 0) {
@@ -155,7 +155,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
         } else if (getSubObjState(M2C_FIELD(arg0, u8 **, 0), (s32) temp_a1_2) != 0xB) {
             mtxRotateAxis(&spE0, -(sp58 - (arg2 * 0.5f)), 0x7A);
         }
-        func_80222E98(&spE0, 1);
+        addMatrixCmd(&spE0, 1);
         gfxSetRenderMode(0x6E);
         uvVtxSavePos();
         geomVtxRecAppend(-0x12, -0x12, 0, 0, 0, 0xA, 0xFF, 0, 0xE1);
@@ -195,7 +195,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
             }
             mtxRotateAxis(&spE0, (arg2 + var_fv0_3) * 0.5f, 0x7A);
         }
-        func_80222E98(&spE0, 1);
+        addMatrixCmd(&spE0, 1);
         if (spA7 != 0) {
             gfxSetRenderMode(0x8B);
         } else {
@@ -256,7 +256,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
             }
             mtxRotateAxis(&spE0, (arg2 + var_fv0_6) * 0.5f, 0x7A);
         }
-        func_80222E98(&spE0, 1);
+        addMatrixCmd(&spE0, 1);
         var_v1 = 0;
         do {
             sp9C = (s32) var_v1;

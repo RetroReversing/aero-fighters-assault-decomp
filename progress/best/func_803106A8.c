@@ -21,7 +21,7 @@ M2C_UNK setFireBaseChanceMode2();
 M2C_UNK spawnVehicleAltPartSet(void *);
 M2C_UNK setupMetgovVehicle();
 M2C_UNK queueStageResourceList(s32);
-M2C_UNK func_8030FBC8(void *);
+M2C_UNK initVehicleMotionPaths(void *);
 M2C_UNK spawnVehicleExtraParts(void *);
 M2C_UNK setObjectAngle(void *, M2C_UNK);
 M2C_UNK setObjectPosition(void *, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -44,7 +44,7 @@ s32 func_803106A8(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     if ((M2C_FIELD(arg0, u8 *, 0x28)) == 0) {
         spawnVehicleAltPartSet(arg0);
         spawnVehicleExtraParts(arg0);
-        func_8030FBC8(arg0);
+        initVehicleMotionPaths(arg0);
     }
     temp_v0 = M2C_FIELD(arg3, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + arg3, 4);

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
-M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK mtxTranslateBy(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
@@ -29,7 +29,7 @@ M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD424(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80316920(s32, void *);                 /* extern */
+M2C_UNK copyObjMatrixInto4(s32, void *);                 /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern u8 gCraftSideFlag;
@@ -47,7 +47,7 @@ extern u8 gCraftSideFlag;
     }
     uvDobjSetModel(M2C_FIELD(hvrTank, s32 *, 4), modelId);
     uvDobjSetFlags(M2C_FIELD(hvrTank, s32 *, 4), 3);
-    setDobjProps(M2C_FIELD(hvrTank, s32 *, 4), 3, 6, 0);
+    applyEntityProps(M2C_FIELD(hvrTank, s32 *, 4), 3, 6, 0);
     motionObj = M2C_FIELD(hvrTank, M2C_UNK **, 0x1A0);
     M2C_FIELD(hvrTank, s32 *, 0x14) = 2;
     M2C_FIELD(hvrTank, f32 *, 0x44) = 7.0f;
@@ -84,8 +84,8 @@ extern u8 gCraftSideFlag;
     math_mtx4Identity(mtxRight);
     mtxTranslateBy(sp2C, 0xC0EB6C8B, 0xC0AE24DD, 0xBE3020C5);
     mtxTranslateBy(mtxRight, 0x40EB6C8B, 0xC0AE24DD, 0xBE3020C5);
-    func_80316920(M2C_FIELD(hvrTank, s32 *, 0x770), sp2C);
-    func_80316920(M2C_FIELD(hvrTank, s32 *, 0x774), mtxRight);
+    copyObjMatrixInto4(M2C_FIELD(hvrTank, s32 *, 0x770), sp2C);
+    copyObjMatrixInto4(M2C_FIELD(hvrTank, s32 *, 0x774), mtxRight);
     initHvrTankParts(hvrTank);
     M2C_FIELD(hvrTank, s8 *, 0x968) = 1;
 }

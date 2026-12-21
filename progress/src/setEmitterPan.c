@@ -1,4 +1,4 @@
-s32 fault_assert();
+s32 faultAssert();
 extern s32 gEmitterPool;
 extern u16 gNumEmitters;
 
@@ -6,14 +6,14 @@ extern u16 gNumEmitters;
 {
     s32 emitIdx;
     do { emitIdx = *(u8 *)((char *)&emitId); if (emitIdx >= gNumEmitters) {
-        fault_assert("emitId < AUD_NEMITTERS", "_aobj.c", 0x190);
+        faultAssert("emitId < AUD_NEMITTERS", "_aobj.c", 0x190);
     } } while (0);
     if (emitIdx < gNumEmitters) {
         if (!(pan >= -1.0f)) {
-            fault_assert("pan >= -1.0f", "_aobj.c", 0x192);
+            faultAssert("pan >= -1.0f", "_aobj.c", 0x192);
         }
         if (!(pan <= 1.0f)) {
-            fault_assert("pan <= 1.0f", "_aobj.c", 0x193);
+            faultAssert("pan <= 1.0f", "_aobj.c", 0x193);
         }
         *(f32 *)(gEmitterPool + (*(u8 *)((char *)&emitId) * 0xB4) + 0x78) = pan;
     }

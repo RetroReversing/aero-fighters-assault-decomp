@@ -3,7 +3,7 @@ s32 mtxCopy(void *, void *);
 s32 mtxTranslateBy(void *, s32, f32, s32);
 void mtxRotateAxis();
 void dispatchObjActorModeAt1204(void *, f32, f32);
-s32 func_802FA298(s32, void *);
+s32 resetSubObjMtxAndCopy(s32, void *);
 u8 startSoundEmitter(s32, void *, s32, s32, s32);
 s32 setEmitterVolumeIfValid(s32, void *, s32);
 s32 setMixerChannelGain(s32, void *, s32);
@@ -149,7 +149,7 @@ s32 func_8030E8CC(u8 *arg0, f32 arg1, f32 arg2) {
         *(u8 *)(arg0 + 0x1BF6) = 1;
     }
     mtxTranslateBy(sp98, 0, var_ft4, 0);
-    func_802FA298(*(s32 *)(arg0 + 0x14) + 0x10, sp98);
+    resetSubObjMtxAndCopy(*(s32 *)(arg0 + 0x14) + 0x10, sp98);
     setObjectPosition(arg0 + 0x80, spC8, spCC, spD0 + 1.0f);
     setObjectPosition(arg0 + 0x720, spC8 + 3.0f, spCC, spD0);
     setObjectPosition(arg0 + 0xDC0, spC8 - 3.0f, spCC, spD0);

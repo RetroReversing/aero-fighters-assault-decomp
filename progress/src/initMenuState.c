@@ -1,7 +1,7 @@
 void setChanRecordState(s32, s32);
 void setChanEnvId(s32, s32);
 void func_8021CEF8(s32, s32, f32, f32, s32);
-s8 func_80223E1C(s32);
+s8 controllerIsConnected(s32);
 void loadLevelDs(s32);
 void mtxCopy(void *, void *);
 void resetMainMenu(void *);
@@ -36,7 +36,7 @@ extern s32 D_80327074;
     *(s32 *)(menu + 0x14) = -1;
     *(s32 *)(menu + 0x78) = 0xFFFF;
     resetMainMenu(menu);
-    *(s8 *)(menu + 0x7C) = func_80223E1C(1);
+    *(s8 *)(menu + 0x7C) = controllerIsConnected(1);
     fillTileMap(0, 0, 0);
     *(u8 *)(menu + 0x89) = 1;
     *(u8 *)(menu + 0x34) = 1;

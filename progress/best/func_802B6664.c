@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80222E98(f32 *, M2C_UNK);              /* extern */
+M2C_UNK addMatrixCmd(f32 *, M2C_UNK);              /* extern */
 M2C_UNK gfxPopMatrix();                            /* extern */
 M2C_UNK uvGfxStatePush();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
@@ -118,7 +118,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
         math_mtx4Identity(&spD0);
         spD0 = sp90;
         uvGfxStateSetFlags(0xFFF);
-        func_80222E98(&spD0, 1);
+        addMatrixCmd(&spD0, 1);
         temp_v1 = sGameMode;
         sp114 = getVehicleAltitude(M2C_FIELD(arg0, M2C_UNK **, 4));
         if (temp_v1 == 0xC)

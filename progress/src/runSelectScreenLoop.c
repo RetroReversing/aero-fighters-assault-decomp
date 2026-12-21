@@ -16,7 +16,7 @@ s32 mtxRotateAxis(f32 *, f32, s32);
 s32 func_8030888C(s32, s32, s32, s32, s32, s32, f32, s32);
 s32 updateScreenFade(s32);
 s32 func_80309CC8(s32, s32, s32);
-extern s32 func_8030DE3C;
+extern s32 drawControllerPromptFrame;
 
 /* Select screen main loop: sets up the spinning model (0x57), then loops
    forever rotating it around its Z axis and drawing each frame. */
@@ -45,7 +45,7 @@ void runSelectScreenLoop(s32 screenArg)
   setChanEnvId(0, 2);
   func_80309CC8(0, 0, 0);
   func_8030888C(screenArg, 0xFF, 0xFF, 0xFF, 0xFF, 0, -7.0f, 0);
-  setChanCallback(0, 1, (s32) (&func_8030DE3C));
+  setChanCallback(0, 1, (s32) (&drawControllerPromptFrame));
   while (1) {
     angle += 0.06283186f;
     if (3.1415927f < angle) {

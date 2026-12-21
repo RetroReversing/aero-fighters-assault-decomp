@@ -1,5 +1,5 @@
 void setChanRecordState(s32, s32);
-void func_8029DEDC(void *);
+void enablePoolUpdate(void *);
 void teardownStageState(void *);
 void debugPrintf(void *);
 s32 updateStageEndPrompt(void *, s32, s32, void *);
@@ -69,7 +69,7 @@ extern u8 menuCursorFlags;
                     }
                     break;
             }
-            func_8029DEDC((arg0 + 0x3570));
+            enablePoolUpdate((arg0 + 0x3570));
         }
     }
 }

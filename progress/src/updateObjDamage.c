@@ -2,7 +2,7 @@ extern s32 gVehicleManager;
 extern f32 D_8033F27C;
 extern f32 D_8033F280;
 f32 scaleByLevelGap(void *a, f32 b, f32 c, f32 d);
-s32 setDobjProps(s32, s32, s32, s32);
+s32 applyEntityProps(s32, s32, s32, s32);
 s32 uvDobjGetPosm(s32, s32, void *);
 s32 clearEntityFlags(s32, s32);
 s32 scaleMatrix(void *, f32, f32, f32);
@@ -53,8 +53,8 @@ s32 releaseObjectSlots(s32, s32, s32);
                         seedSlotVelocities(poolId, 30.0f);
                         setSlotColors(poolId, 1.0f, 1.0f, 0.5f, D_8033F27C, D_8033F280, 0.0f);
                     }
-                    setDobjProps(*(s32 *)(subObj + 0x2A4), 2, 2, 0);
-                    setDobjProps(*(s32 *)(subObj + 0x2A4), 3, 1, 0);
+                    applyEntityProps(*(s32 *)(subObj + 0x2A4), 2, 2, 0);
+                    applyEntityProps(*(s32 *)(subObj + 0x2A4), 3, 1, 0);
                 }
             }
         }
@@ -77,8 +77,8 @@ s32 releaseObjectSlots(s32, s32, s32);
                         uvDobjGetPosm(*(s32 *)(subObj + 0x28C), 0, blastMtx);
                         scaleMatrix(blastMtx, 40.0f, 40.0f, 40.0f);
                         spawnBlastIfClear(gVehicleManager, blastMtx);
-                        setDobjProps(*(s32 *)(subObj + 0x28C), 2, 2, 0);
-                        setDobjProps(*(s32 *)(subObj + 0x28C), 3, 1, 0);
+                        applyEntityProps(*(s32 *)(subObj + 0x28C), 2, 2, 0);
+                        applyEntityProps(*(s32 *)(subObj + 0x28C), 3, 1, 0);
                     }
                 }
             }

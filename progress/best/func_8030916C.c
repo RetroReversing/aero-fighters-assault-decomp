@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+f32 fastSin(f32); /* matched callee */
 void getChanMatrix(s32, s32, s32); /* matched callee */
-void math_mtx4Mult(void *, void *, void *); /* matched callee */
-void mtxTransformPoint(void *, void *, void *); /* matched callee */
 s32 lockOnTarget(void *, void *, void *, s32, f32, s32, u8); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);        /* extern */
-M2C_UNK mtxInvertRigid(f32 *, M2C_UNK *);            /* extern */
-M2C_UNK mtxRotateAxis(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-f32 fastSin();                        /* extern */
+void math_mtx4Mult(void *, void *, void *); /* matched callee */
+void mtxRotateAxis(void *, f32, u8); /* matched callee */
+void mtxTransformPoint(void *, void *, void *); /* matched callee */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);  /* extern */
+M2C_UNK mtxInvertRigid(f32 *, M2C_UNK *);           /* extern */
 extern f32 D_80346598;
 extern f32 D_8034659C;
 extern f32 D_803465A0;
@@ -94,7 +94,7 @@ void func_8030916C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     getChanMatrix(0, 3, (s32) &sp168);
     mtxInvertRigid(&spA8, &sp168);
     math_mtx4Identity(&spE8);
-    mtxRotateAxis(&sp128, 0xBFC90FE0, 0x78);
+    mtxRotateAxis(&sp128, -1.570797f, 0x78U);
     math_mtx4Mult(&spE8, &sp128, &sp168);
     temp_fs0 = fastSin(M2C_FIELD(arg0, f32 *, 0x48) + D_80346598);
     M2C_FIELD(arg0, f32 *, 0x34) = (f32) ((fastSin(-M2C_FIELD(arg0, f32 *, 0x44)) * M2C_FIELD(arg0, f32 *, 0x4C) * temp_fs0) + spD8);
@@ -135,7 +135,7 @@ void func_8030916C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     temp_fa1 = M2C_FIELD(arg0, f32 *, 0x48);
     sp8C = temp_fa1 - D_803465A4;
     sp84 = temp_fa1 + D_803465A4;
-    sp70 = fastSin(temp_ft3 + D_803465A8, temp_fa1);
+    sp70 = fastSin(temp_ft3 + D_803465A8);
     sp6C = fastSin(sp88 + D_803465AC);
     sp68 = fastSin(sp8C + D_803465B0);
     sp64 = fastSin(sp84 + D_803465B4);

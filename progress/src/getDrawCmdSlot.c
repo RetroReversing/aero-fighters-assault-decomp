@@ -16,6 +16,6 @@ extern u16 gActiveDrawBuf;
 extern s16 gDrawCmdIndex;
 extern M2C_UNK gDrawCmdBuffers;
 
-s32 getDrawCmdSlot(void) {
+/* Returns the current draw-command slot: the active buffer's base plus gDrawCmdIndex * 64 bytes. */ s32 getDrawCmdSlot(void) {
     return *(&gDrawCmdBuffers + gActiveDrawBuf) + (gDrawCmdIndex << 6);
 }

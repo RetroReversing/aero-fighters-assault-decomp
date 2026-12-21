@@ -3,14 +3,14 @@ s32 systemHeapForEachBlock(void *, s32, s32, s32 *);
 s32 initSubObjectBlock(void *);
 s32 setBlockObjectDefaults(void *);
 extern s32 D_803337F0;
-extern s32 func_8028A440;
+extern s32 allocBlock12IfNull;
 
 /* Allocates obj from the system heap if none is given, sets up its 30-block pool and default fields (scale-like floats set to 2.0), then calls setBlockObjectDefaults to finish; returns obj. */ void *initBlockPoolObj(void *obj) {
 
     if ((obj != NULL) || (obj = systemHeapMalloc(0x258), (obj != NULL))) {
         initSubObjectBlock(obj);
         
-        systemHeapForEachBlock((u8 *)obj + 0xF0, 0x1E, 0xC, &func_8028A440);
+        systemHeapForEachBlock((u8 *)obj + 0xF0, 0x1E, 0xC, &allocBlock12IfNull);
         *(void **)((u8 *)obj + 0xB4) = ((u8 *)obj + 0xF0);
         *(s16 *)((u8 *)obj + 0xBC) = 9;
         *(s32 **)((u8 *)obj + 0xB8) = &D_803337F0;

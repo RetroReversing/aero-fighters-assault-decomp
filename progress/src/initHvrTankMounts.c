@@ -28,7 +28,7 @@ M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD424(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80316920(s32, void *);                 /* extern */
+M2C_UNK copyObjMatrixInto4(s32, void *);                 /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern f32 D_80343B5C;
@@ -76,8 +76,8 @@ extern f32 D_80343B5C;
     math_mtx4Identity(mountMtx2);
     mtxTranslateBy(mountMtx, 0xC082B852, 0x3E16872B, 0x3CBC6A7F);
     mtxTranslateBy(mountMtx2, 0x4082B852, 0x3E16872B, 0x3CBC6A7F);
-    func_80316920(M2C_FIELD(tank, s32 *, 0x770), mountMtx);
-    func_80316920(M2C_FIELD(tank, s32 *, 0x774), mountMtx2);
+    copyObjMatrixInto4(M2C_FIELD(tank, s32 *, 0x770), mountMtx);
+    copyObjMatrixInto4(M2C_FIELD(tank, s32 *, 0x774), mountMtx2);
     initHvrTankPartEntries(tank);
     M2C_FIELD(tank, s8 *, 0x968) = 1;
 }

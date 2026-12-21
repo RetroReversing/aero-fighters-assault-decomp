@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocAligned8(M2C_UNK);                         /* extern */
-M2C_UNK fault_assert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK faultAssert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK initBeamObjBlock(s32);                         /* extern */
 extern M2C_UNK sMemAssertExprBlockH;
 extern M2C_UNK sMemAssertFileBlockH;
@@ -27,7 +27,7 @@ extern s32 gPoolBytesUsed;
     block = allocAligned8(0x12C);
     *blockOut = block;
     if (block == 0) {
-        fault_assert(&sMemAssertExprBlockH, &sMemAssertFileBlockH, 0x2E);
+        faultAssert(&sMemAssertExprBlockH, &sMemAssertFileBlockH, 0x2E);
     }
     blockNow = *blockOut;
     if (blockNow != 0) {

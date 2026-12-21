@@ -1,5 +1,5 @@
 f32 setTextFontIndex(s32);
-void func_8021E6EC(f64, f64);
+void setTextScale(f64, f64);
 void setupSpriteStack(void *, s32);
 void setTextRgba(u8, u8, u8, u8);
 void drawTextAt(s32, s32, s32 *);
@@ -93,7 +93,7 @@ void func_802EE150(void *arg0)
   s32 sp40;
   drawBannerQuad();
   drawMissionResultPanel(arg0);
-  func_8021E6EC(setTextFontIndex(1), 1.0);
+  setTextScale(setTextFontIndex(1), 1.0);
   temp_a2_90 = sGameMode;
   if (((((((temp_a2_90 != 9) && (temp_a2_90 != 8)) && (temp_a2_90 != 7)) && (temp_a2_90 != 0xB)) && (temp_a2_90 != 6)) && (temp_a2_90 != 0xA)) && (temp_a2_90 != 2))
   {
@@ -594,7 +594,7 @@ void func_802EE150(void *arg0)
     drawTextAt(0x28, 0x50, &D_803285E4);
   }
   setTextFontIndex(0);
-  func_8021E6EC(D_80344390, D_80344390);
+  setTextScale(D_80344390, D_80344390);
   setTextRgba(0U, 0U, 0U, 0xFFU);
   drawTextAt(0x28, 0x26, &D_803285EC);
   flushSpriteDrawRequests();

@@ -3,7 +3,7 @@ s32 debugPrint();
 s32 initEmitterDefaults();
 s32 removeEmitterFromPlaylist();
 s32 stopSoundVoice();
-s32 fault_assert();
+s32 faultAssert();
 s32 func_80234E90();
 extern void *gSfxPlayer;
 extern char sFmtInsertingObjectInPlaylist[];
@@ -81,7 +81,7 @@ void func_8020292C(u8 arg0)
   temp_s0 = temp_t7 + gEmitterPool;
   if (gActiveEmitterCount >= 0x11)
   {
-    fault_assert(sAssertUsedEmitters, sFileNameAobj, 0x353);
+    faultAssert(sAssertUsedEmitters, sFileNameAobj, 0x353);
   }
   debugPrint(sFmtInsertingObjectInPlaylist, arg0);
   if ((((__repair_record_temp_s0 *) temp_s0)->field_98 & 0x10) && (((__repair_record_temp_s0 *) temp_s0)->field_A0 == 8))
@@ -92,7 +92,7 @@ void func_8020292C(u8 arg0)
     temp_a0 = gSfxPlayer;
     if ((*((s32 *) (((char *) temp_a0) + 0x3C))) == (-1))
     {
-      fault_assert(sAssertSndpTarget, 0x361);
+      faultAssert(sAssertSndpTarget, 0x361);
     }
     if (alSndpGetState(temp_a0) == 0)
     {

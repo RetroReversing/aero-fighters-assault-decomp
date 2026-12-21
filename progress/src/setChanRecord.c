@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8020670C(void *, void *);
+void mtxInvertRigidForward(void *, void *);
 void mtxCopy(void *, void *);
 s32 uvSysPropsCheckCapacity();
 extern u8 *chanRecords;
@@ -25,7 +25,7 @@ extern char chanCount[];
     if (uvSysPropsCheckCapacity(chanIndex, "CHAN_NCHANS", chanCount) == 0) {
         u8 *chan = ((chanIndex * 0x2D8) + chanRecords);
         mtxCopy(chan + 0x88, src);
-        func_8020670C(chan + 0xC8, src);
+        mtxInvertRigidForward(chan + 0xC8, src);
         M2C_FIELD(chan, f32 *, 0x108) = (f32) M2C_FIELD(src, f32 *, 0x30);
         M2C_FIELD(chan, f32 *, 0x10C) = (f32) M2C_FIELD(src, f32 *, 0x34);
         M2C_FIELD(chan, f32 *, 0x110) = (f32) M2C_FIELD(src, f32 *, 0x38);

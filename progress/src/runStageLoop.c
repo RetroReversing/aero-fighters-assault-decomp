@@ -46,7 +46,7 @@ s32 isObjFlagSet(u8 *);                            /* extern */
 s32 isGameModeBelow15(u8 *);                            /* extern */
 M2C_UNK initMenuState(u8 *, u8 *, u8 *, u8 *);      /* extern */
 M2C_UNK updateRumbleTimers(s32);                         /* extern */
-M2C_UNK func_802FA278(u8 *, u8 *);                  /* extern */
+M2C_UNK copyObjMatrixFrom20(u8 *, u8 *);                  /* extern */
 M2C_UNK updateAudioListener(s32, M2C_UNK, u8 *);          /* extern */
 M2C_UNK updateEmitterSlots(s32);                         /* extern */
 M2C_UNK func_80302E54(s32, f32);                    /* extern */
@@ -121,7 +121,7 @@ block_14:
                         } else {
 block_23:
                                         if (func_80291664(stage + 0x20) != 0) {
-                                func_802FA278(stage + 0x10, stage + 0x4DD4);
+                                copyObjMatrixFrom20(stage + 0x10, stage + 0x4DD4);
                             }
 block_25:
                             gfxBegin();

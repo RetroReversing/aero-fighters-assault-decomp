@@ -1,4 +1,4 @@
-f32 func_80223F4C(s32, s32);
+f32 getSelectorTableFloat(s32, s32);
 void playMenuSound(s32);
 extern s16 selectorCount[];
 extern s16 selectorIndex[];
@@ -17,9 +17,9 @@ u8 updateSelectorChannel(s32 i)
   s32 state;
 
   if (selectorReverse[i] != 0) {
-    axis = func_80223F4C(i, 1);
+    axis = getSelectorTableFloat(i, 1);
   } else {
-    axis = func_80223F4C(i, 0) * -1.0f;
+    axis = getSelectorTableFloat(i, 0) * -1.0f;
   }
   if (((axis > 0.0f) ? axis : -axis) < selectorDeadZone && selectorState[i] != 0) {
     selectorState[i] = 0;

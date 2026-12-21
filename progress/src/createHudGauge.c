@@ -4,7 +4,7 @@ extern "C" {
 extern void *systemHeapMalloc(s32);
 extern s32 systemHeapForEachBlock(void *, s32, s32, void *);
 extern s32 initHudBase(void *);
-extern void func_8028A440(void);
+extern void allocBlock12IfNull(void);
 void *createHudGauge(u8 *gauge);
 #ifdef __cplusplus
 }
@@ -15,7 +15,7 @@ void *createHudGauge(u8 *gauge);
     if ((gauge != NULL) || ((gauge = (u8 *)systemHeapMalloc(0x11C)) != NULL)) {
         initHudBase(gauge);
         barBlocks = gauge + 0xEC;
-        systemHeapForEachBlock(barBlocks, 4, 0xC, (void *)&func_8028A440);
+        systemHeapForEachBlock(barBlocks, 4, 0xC, (void *)&allocBlock12IfNull);
         *(s16 *)(gauge + 0) = 1;
         *(void **)(gauge + 0xDC) = barBlocks;
         *(s16 *)(gauge + 0xB4) = 4;

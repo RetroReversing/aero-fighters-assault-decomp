@@ -1,6 +1,6 @@
 void applyAnimLine(s32, s32, s32);
 s32 uvDobjSetModel(s32, s32);
-s32 setDobjProps(s32, s32, s32, s32);
+s32 applyEntityProps(s32, s32, s32, s32);
 s32 uvDobjSetFlags(s32, s32);
 s32 allocEntityId();
 s32 debugPrintf(s32 *, s32 *, s32 *, s32);
@@ -51,7 +51,7 @@ extern u8 sGameMode;
         applyAnimLine(*(s32 *)(actor + 4), 0x24, 0x3F800000);
     }
     if (sGameMode == 0xA) {
-        setDobjProps(*(s32 *)(actor + 4), 3, 4, 0);
+        applyEntityProps(*(s32 *)(actor + 4), 3, 4, 0);
     }
     *(s8 *)(actor + 0x364) = 0;
     *(s8 *)(actor + 0x555) = 0;

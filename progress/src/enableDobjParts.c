@@ -11,12 +11,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-/* Sets part bits 4, 7, 9 and 11 on the drawable object obj (setDobjProps property 3). */
+/* Sets part bits 4, 7, 9 and 11 on the drawable object obj (applyEntityProps property 3). */
 void enableDobjParts(s32 obj) {
-    setDobjProps(obj, 3, 4, 0);
-    setDobjProps(obj, 3, 9, 0);
-    setDobjProps(obj, 3, 7, 0);
-    setDobjProps(obj, 3, 0xB, 0);
+    applyEntityProps(obj, 3, 4, 0);
+    applyEntityProps(obj, 3, 9, 0);
+    applyEntityProps(obj, 3, 7, 0);
+    applyEntityProps(obj, 3, 0xB, 0);
 }

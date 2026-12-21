@@ -8,7 +8,7 @@ void setMountRollRange(void *, f32);
 void setMountRange(void *, f32);
 void func_802C57BC(void *, s32);
 void func_802C57CC(void *, f32);
-void func_802D5074(void *, char);
+void setObjFlagByte(void *, char);
 void func_80318E00(void *, f32);
 void func_80318E7C(void *, s32);
 void math_mtx4Identity(float *);
@@ -95,7 +95,7 @@ Ldone:
     M2C_FIELD(vtbl, void (**)(void *, s32), 0xA4)(*(s16 *)(vtbl + 0xA0) + actor + 0x1A4, M2C_FIELD(actor, s32 *, 4));
     vtbl = *(u8 **)(actor + 0x27C);
     M2C_FIELD(vtbl, void (**)(void *, f32), 0x9C)(*(s16 *)(vtbl + 0x98) + actor + 0x1A4, 60.0f);
-    func_802D5074(actor + 0x1A4, 1);
+    setObjFlagByte(actor + 0x1A4, 1);
     vtbl = *(u8 **)(actor + 0x1A0);
     M2C_FIELD(vtbl, void (**)(void *, s32), 0xB4)(*(s16 *)(vtbl + 0xB0) + actor, 5);
     func_80318E00(actor, func_803096D8(duration, M2C_FIELD(actor, s32 *, 0x14), 0));

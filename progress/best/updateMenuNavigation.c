@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80223F4C(s32, s32); /* matched callee */
+f32 getSelectorTableFloat(s32, s32); /* matched callee */
 void playMenuSound(s32); /* matched callee */
 extern f32 D_8034278C;
 extern f32 D_80342790;
@@ -61,10 +61,10 @@ void updateMenuNavigation(void *arg0, u8 arg1) {
     u8 var_v0_3;
     u8 var_v0_4;
 
-    sp24 = func_80223F4C(0, 1);
-    sp20 = func_80223F4C(0, 0);
-    sp1C = func_80223F4C(1, 1);
-    temp_fv0 = func_80223F4C(1, 0);
+    sp24 = getSelectorTableFloat(0, 1);
+    sp20 = getSelectorTableFloat(0, 0);
+    sp1C = getSelectorTableFloat(1, 1);
+    temp_fv0 = getSelectorTableFloat(1, 0);
     var_t0 = 0;
     if (sp24 > 0.0f) {
         var_fv1 = sp24;

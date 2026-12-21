@@ -9,7 +9,7 @@ void animQueueEnd(s32); /* matched callee */
 s32 getVehicleObj(void *); /* matched callee */
 void applyAnimLine(s32, s32, f32);           /* extern */
 void setChanRegion(s32, f32, f32, f32, f32, f32, f32); /* extern */
-void setDobjProps(s32, s32, s32, s32); /* extern */
+void applyEntityProps(s32, s32, s32, s32); /* extern */
 void uvDobjSetFlags(s32, s32);                /* extern */
 void uvDobjFreeId(s32);                         /* extern */
 void *getObjectSlot(s32, s32);                  /* extern */
@@ -182,8 +182,8 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
         (((Rec_func_802BEAD0_arg0 *) arg0)->m2AC) = (f32) (arg1 + 5.0f);
         (((Rec_func_802BEAD0_arg0 *) arg0)->m29C) = 0.0f;
         uvDobjSetFlags((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3);
-        setDobjProps((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3, 2, 0);
-        setDobjProps((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3, 6, 0);
+        applyEntityProps((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3, 2, 0);
+        applyEntityProps((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 3, 6, 0);
         temp_v0_4 = (((Rec_func_802BEAD0_arg0 *) arg0)->m28E);
     }
     { if (temp_v0_4 == 2) {
@@ -202,10 +202,10 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
                 (((Rec_func_802BEAD0_arg0 *) arg0)->m28C) = 2U;
             }
             if ((((Rec_func_802BEAD0_arg0 *) arg0)->m2C0) > 0.0f) {
-                setDobjProps((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 2, 2, 0);
+                applyEntityProps((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 2, 2, 0);
             }
             if ((((Rec_func_802BEAD0_arg0 *) arg0)->m2C4) > 0.0f) {
-                setDobjProps((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 2, 6, 0);
+                applyEntityProps((((Rec_func_802BEAD0_arg0 *) arg0)->mE14), 2, 6, 0);
             } } while (0);
         } } while (0);
         if (((((Rec_func_802BEAD0_arg0 *) arg0)->m28F) != 0) && ((((Rec_func_802BEAD0_arg0 *) arg0)->m28C) != 3) && ((((Rec_func_802BEAD0_arg0 *) arg0)->m2AC) < arg1) && (((((Rec_func_802BEAD0_arg0 *) arg0)->m2C0) > 0.0f) || ((((Rec_func_802BEAD0_arg0 *) arg0)->m2C4) > 0.0f))) {
@@ -392,8 +392,8 @@ block_90:
             startSoundEmitter((((Rec_func_802BEAD0_arg0 *) arg0)->m2E8) + 0x8F4, arg0 + 0x2D0, 0x30, sumVarArgs(0x1F4, 0xFA, 0), 0x38);
             (((Rec_func_802BEAD0_arg0 *) arg0)->mF28) = 0U;
             (((Rec_func_802BEAD0_arg0 *) arg0)->mF29) = 0U;
-            setDobjProps((((Rec_func_802BEAD0_arg0 *) arg0)->mF20), 3, 4, 0);
-            setDobjProps((((Rec_func_802BEAD0_arg0 *) arg0)->mF24), 3, 4, 0);
+            applyEntityProps((((Rec_func_802BEAD0_arg0 *) arg0)->mF20), 3, 4, 0);
+            applyEntityProps((((Rec_func_802BEAD0_arg0 *) arg0)->mF24), 3, 4, 0);
         }
         applyAnimLine((((Rec_func_802BEAD0_arg0 *) arg0)->mF20), 0x4E, (((Rec_func_802BEAD0_arg0 *) arg0)->mF2C));
         applyAnimLine((((Rec_func_802BEAD0_arg0 *) arg0)->mF24), 0x4F, (((Rec_func_802BEAD0_arg0 *) arg0)->mF2C));

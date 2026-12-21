@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK heapFreeBlock(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK gHeapHead;
 
-void systemHeapFree(s32 arg0) {
-    if (arg0 != 0) {
-        heapFreeBlock(&gHeapHead, arg0);
+/* Frees a block back to the system heap; does nothing for a NULL pointer. */ void systemHeapFree(s32 block) {
+    if (block != 0) {
+        heapFreeBlock(&gHeapHead, block);
     }
 }

@@ -20,7 +20,7 @@ void *_VirtualToPhysicalTask();                              /* extern */
 M2C_UNK func_80246F80(M2C_UNK);                     /* extern */
 s32 setRspPcIfHalted(M2C_UNK);                         /* extern */
 s32 __osSpRawStartDma(M2C_UNK, M2C_UNK, void *, s32);   /* extern */
-s32 func_80247060();                                /* extern */
+s32 spDmaBusy();                                /* extern */
 M2C_UNK osWritebackDCache(void *, M2C_UNK);         /* extern */
 extern M2C_UNK D_A0000000;
 
@@ -48,10 +48,10 @@ extern M2C_UNK D_A0000000;
 
         } while (__osSpRawStartDma(1, 0x04000FC0, task, 0x40) == -1);
     }
-    if (func_80247060() != 0) {
+    if (spDmaBusy() != 0) {
         do {
 
-        } while (func_80247060() != 0);
+        } while (spDmaBusy() != 0);
     }
     if (__osSpRawStartDma(1, 0x04001000, M2C_FIELD(task, M2C_UNK **, 8), M2C_FIELD(task, s32 *, 0xC)) == -1) {
         do {

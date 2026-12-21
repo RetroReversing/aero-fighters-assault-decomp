@@ -15,10 +15,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 void *allocAligned8();
-void fault_assert();
+void faultAssert();
 void *systemHeapMalloc();
 void allocInitSubObjectHdr();
-void func_8028D20C();
+void allocIfNull568();
 extern u8 D_803251B0[];
 extern u8 D_803251B8[];
 extern u8 smallObjectVtable[];
@@ -30,13 +30,13 @@ extern s32 gPoolBytesUsed;
     *slot = NULL;
     *slot = allocAligned8(0x2A8);
     if (*slot == NULL) {
-        fault_assert(D_803251B0, D_803251B8, 0x2E);
+        faultAssert(D_803251B0, D_803251B8, 0x2E);
     }
     obj = *slot;
     if (obj != NULL && (obj != NULL || (obj = systemHeapMalloc(0x2A8)) != NULL)) {
         allocInitSubObjectHdr(obj);
         *(void **)((char *)obj + 0x6C) = smallObjectVtable;
-        func_8028D20C((char *)obj + 0x70);
+        allocIfNull568((char *)obj + 0x70);
     }
     gPoolBytesUsed += 0x2A8;
 }

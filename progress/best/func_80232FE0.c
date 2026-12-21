@@ -16,7 +16,7 @@ s32 allPointsAbovePlane(void *, f32, f32, f32, f32);      /* extern */
 M2C_UNK rotateVec2ByQuarterTurns(s16, f32 *, f32 *);           /* extern */
 M2C_UNK func_8022363C(M2C_UNK);                     /* extern */
 f32 f32Sqrt(f32);                             /* extern */
-M2C_UNK func_802331C0(void *);                      /* extern */
+M2C_UNK emitGfxStateDlForwarded(void *);                      /* extern */
 extern f32 sRadiusRatioThreshold;
 
 typedef struct { unsigned char pad_0[22]; unsigned short field_16; unsigned char pad_18[4]; float field_1C; float field_20; float field_24; float field_28; } __repair_record_var_s0;
@@ -59,7 +59,7 @@ do { } while (0);
                     } else {
                         func_8022363C(0);
                     }
-                    func_802331C0(var_s0);
+                    emitGfxStateDlForwarded(var_s0);
                 }
             }
             var_s4 += 1;

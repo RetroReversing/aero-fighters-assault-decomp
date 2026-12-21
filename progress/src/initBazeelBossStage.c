@@ -14,7 +14,7 @@ M2C_UNK setObjectPosition(void *, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK spawnBazeelBossParts(void *);
 M2C_UNK func_80320FCC(void *);
 M2C_UNK spawnBazeelFixedParts(void *);
-M2C_UNK func_80321F50(void *);
+M2C_UNK initBazeelHvrTanks(void *);
 extern u8 D_8032AA04;
 extern M2C_UNK D_8033E6B4;
 extern M2C_UNK D_8033E6D0;
@@ -56,7 +56,7 @@ typedef struct { s32 w[7]; } __repair_block7;
         spawnBazeelFixedParts(boss);
         func_80320FCC(boss);
         if (D_8032AA04 == 0) {
-            func_80321F50(boss);
+            initBazeelHvrTanks(boss);
         }
     }
     actor = getAuxSlot(M2C_FIELD(boss, s32 *, 0x14), 1);

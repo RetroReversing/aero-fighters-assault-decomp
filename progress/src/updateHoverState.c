@@ -1,6 +1,6 @@
 void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-f32 func_80234B48(f32);
+f32 absFloat(f32);
 f32 randomUnitFloat();
 s32 resetHoverParams(void *);
 f32 probeGroundHeight(void *, s32, s32);
@@ -35,7 +35,7 @@ extern f64 D_803439D8;
         *(f32 *)(hover + 0x18) = (randomUnitFloat() - 0.5f) * bounceScale * D_803439D4;
         return;
     }
-    mtxTranslateBy(bodyMtx, 0.0f, *(f32 *)(hover + 0x8C) * -func_80234B48(*(f32 *)(hover + 0xC)), 0.0f);
+    mtxTranslateBy(bodyMtx, 0.0f, *(f32 *)(hover + 0x8C) * -absFloat(*(f32 *)(hover + 0xC)), 0.0f);
     *(f32 *)(hover + 0x64) = probeGroundHeight(hover, *(s32 *)(hover + 0x5C), *(s32 *)(hover + 0x60));
     if ((f64)randomUnitFloat() < D_803439D8) {
         resetHoverParams(hover);

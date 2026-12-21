@@ -6,7 +6,7 @@ extern s32 systemHeapForEachBlock(void *, s32, s32, void *);
 extern s32 func_8031F520(void *);
 extern f32 D_80347908;
 extern f32 D_8034790C;
-extern void func_8028A440(void);
+extern void allocBlock12IfNull(void);
 void *initHudGauge(u8 *gauge);
 #ifdef __cplusplus
 }
@@ -17,7 +17,7 @@ void *initHudGauge(u8 *gauge) {
     s32 s16d;
     if ((gauge != NULL) || ((gauge = (u8 *)systemHeapMalloc(0x1DC)) != NULL)) {
         func_8031F520(gauge);
-        systemHeapForEachBlock(gauge + 0xEC, 0x14, 0xC, (void *)&func_8028A440);
+        systemHeapForEachBlock(gauge + 0xEC, 0x14, 0xC, (void *)&allocBlock12IfNull);
         *(s16 *)(gauge + 0) = 0x1D;
         *(void **)(gauge + 0xDC) = gauge + 0xEC;
         *(s16 *)(gauge + 0xB4) = 0x14;

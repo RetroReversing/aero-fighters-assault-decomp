@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 void f32Sqrt(void); /* matched callee */
-void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
+f32 fastSin(f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-f32 approxAtan2(f32, f32);                        /* extern */
-M2C_UNK mtxRotateAxis();    /* extern */
-f32 fastSin(f32);                             /* extern */
+void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
+void mtxRotateAxis(void *, f32, u8); /* matched callee */
+f32 approxAtan2(f32, f32);                          /* extern */
 extern f32 D_80342CF8;
 extern f32 D_80342CFC;
 extern f32 D_80342D00;
@@ -68,7 +68,7 @@ void func_802D2ED0(u8 *arg0, f32 arg1, f32 arg2) {
     f32 var_ft0;
     f32 var_fv0;
     f32 var_fv1;
-    u32 temp_v0;
+    s32 temp_v0;
     s32 temp_v0_2;
     u32 temp_t8;
     void *temp_v0_3;
@@ -111,7 +111,7 @@ void func_802D2ED0(u8 *arg0, f32 arg1, f32 arg2) {
     math_mtx4Identity(temp_a0);
     M2C_FIELD(arg0, f32 *, 0x5C) = (f32) (fastSin(sp50[7] + D_80342D00) * M2C_FIELD(arg0, f32 *, 0xE0));
     M2C_FIELD(arg0, f32 *, 0x60) = (f32) (fastSin(sp50[7]) * M2C_FIELD(arg0, f32 *, 0xE0));
-    mtxRotateAxis(temp_a0, sp50[7], M2C_BITS_F32(122U));
+    mtxRotateAxis(temp_a0, sp50[7], 0x7AU);
     temp_t8 = M2C_FIELD(arg0, u32 *, 0xC0);
     switch (temp_t8) {
     case 0:
@@ -121,8 +121,8 @@ void func_802D2ED0(u8 *arg0, f32 arg1, f32 arg2) {
         temp_fv1_2 = sp50[4] * M2C_FIELD(arg0, f32 *, 0xF4);
         sp50[6] = temp_fv1_2;
         sp50[5] = sp50[3] * M2C_FIELD(arg0, f32 *, 0xF8);
-        mtxRotateAxis(sp38, temp_fv1_2, M2C_BITS_F32(120U));
-        mtxRotateAxis(sp38, sp50[5], M2C_BITS_F32(121U));
+        mtxRotateAxis(sp38, temp_fv1_2, 0x78U);
+        mtxRotateAxis(sp38, sp50[5], 0x79U);
         var_ft0 = M2C_FIELD(arg0, f32 *, 0x108) + (sp50[2] * M2C_FIELD(arg0, f32 *, 0x104));
 block_37:
         M2C_FIELD(arg0, f32 *, 0x64) = var_ft0;
@@ -149,8 +149,8 @@ block_37:
         temp_ft5 = temp_ft2 + sp50[1];
         sp50[6] = temp_ft5;
         sp50[5] = sp50[3] * M2C_FIELD(arg0, f32 *, 0xF8);
-        mtxRotateAxis(sp38, temp_ft5, M2C_BITS_F32(120U));
-        mtxRotateAxis(sp38, sp50[5], M2C_BITS_F32(121U));
+        mtxRotateAxis(sp38, temp_ft5, 0x78U);
+        mtxRotateAxis(sp38, sp50[5], 0x79U);
         temp_fv0_2 = M2C_FIELD(arg0, f32 *, 0x114);
         temp_fv1_4 = temp_fv0_2 * D_80342D20 * arg2;
         M2C_FIELD(arg0, f32 *, 0x10C) = temp_fv1_4;
@@ -175,8 +175,8 @@ block_37:
         temp_fv1_6 = (sp50[4] * M2C_FIELD(arg0, f32 *, 0xF4)) + sp50[1];
         sp50[5] = sp50[3] * M2C_FIELD(arg0, f32 *, 0xF8);
         sp50[6] = temp_fv1_6;
-        mtxRotateAxis(sp38, temp_fv1_6, M2C_BITS_F32(120U));
-        mtxRotateAxis(sp38, sp50[5], M2C_BITS_F32(121U));
+        mtxRotateAxis(sp38, temp_fv1_6, 0x78U);
+        mtxRotateAxis(sp38, sp50[5], 0x79U);
         temp_fv0_4 = M2C_FIELD(arg0, f32 *, 0x114);
         temp_fv1_7 = -temp_fv0_4 * D_80342D28 * arg2;
         M2C_FIELD(arg0, f32 *, 0x10C) = temp_fv1_7;
@@ -209,8 +209,8 @@ block_37:
             temp_fa0_3 = sp50[4] * M2C_FIELD(arg0, f32 *, 0xF4) * temp_fv1_8;
             sp50[6] = temp_fa0_3;
             sp50[5] = sp50[3] * M2C_FIELD(arg0, f32 *, 0xF8);
-            mtxRotateAxis(M2C_PTR_FROM_F32(f32 *, temp_fa0_3), M2C_BITS_F32(sp38), temp_fa0_3, 0x78);
-            mtxRotateAxis(sp38, sp50[5], M2C_BITS_F32(121U));
+            mtxRotateAxis(sp38, temp_fa0_3, 0x78U);
+            mtxRotateAxis(sp38, sp50[5], 0x79U);
             temp_fv0_6 = sp48 - 1.0f;
             temp_v0_2 = M2C_FIELD(arg0, s32 *, 0xDC);
             if ((temp_v0_2 == 0x28) || (temp_v0_2 == 0x29)) {
@@ -222,8 +222,7 @@ block_37:
             M2C_FIELD(arg0, f32 *, 0x128) = (f32) (M2C_FIELD(arg0, f32 *, 0x128) - arg2);
         } else {
             var_ft0 = M2C_FIELD(arg0, f32 *, 0x110);
-            M2C_FIELD(arg0, f32 *, 0x64) = var_ft0;
-              break;
+            goto block_37;
         }
         break;
     }

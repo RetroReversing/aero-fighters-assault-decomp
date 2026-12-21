@@ -5,7 +5,7 @@ void func_802AFFF8(void *, f32);
 void animQueueBegin(s32);
 void queueAnimClip(void *, s32, f32, f32);
 void animQueueEnd(s32);
-u16 func_803096C0(f32);
+u16 accumulateFadeTimer(f32);
 void *getAuxSlot(u8 *, s32);
 s32 mtxRotateAxis(void *, f32, s32);
 s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
@@ -52,7 +52,7 @@ extern f32 doorTimerLimit;
         if (*(u8 *)(state + 0x5451) == 0) {
             *(u8 *)(state + 0x5451) = 1;
             *(f32 *)(state + 0x5454) = elapsed;
-            func_803096C0(elapsed);
+            accumulateFadeTimer(elapsed);
             {
                 u8 *gameTimerData = *(u8 **)(state + 0x14) + 0x6D0;
                 f32 timer = *(f32 *)(*(u8 **)(state + 0x14) + 0x32AC);

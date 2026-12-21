@@ -4,7 +4,7 @@ s32 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
 s32 uploadModelMtx(void *);
-s32 func_80222E98(f32 *, s32);
+s32 addMatrixCmd(f32 *, s32);
 s32 gfxPopMatrix();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
@@ -99,7 +99,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
         mtxCopy(&sp174, *(s32 *)((u8 *)arg0 + 0) + 0x7174);
         math_mtx4Identity(&sp134);
         sp134 = sp174;
-        func_80222E98(&sp134, 1);
+        addMatrixCmd(&sp134, 1);
         temp_fs0 = getStatMax(*(s32 *)((u8 *)arg0 + 4));
         temp_fv0 = getStatCurrent(*(s32 *)((u8 *)arg0 + 4));
         temp_fs0 = temp_fv0 / temp_fs0;

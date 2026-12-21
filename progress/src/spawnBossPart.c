@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8028C1F4(s32, s32, s32);               /* extern */
+M2C_UNK initBossPartState(s32, s32, s32);               /* extern */
 M2C_UNK setSlotState(s32, M2C_UNK);                /* extern */
 s32 acquirePoolSlotCopy(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326088;
@@ -26,14 +26,14 @@ extern M2C_UNK D_80326098;
     case 1:
         slot = acquirePoolSlotCopy(boss + 0x6FC0, boss + 0x704C, 0x23, boss + 0x704D, &D_80326088);
         if (slot != 0) {
-            func_8028C1F4(slot, arg1, arg2);
+            initBossPartState(slot, arg1, arg2);
             setSlotState(slot, 1);
         }
         break;
     case 2:
         slot = acquirePoolSlotCopy(boss + 0x6F04, boss + 0x6F90, 0x23, boss + 0x6F91, &D_80326098);
         if (slot != 0) {
-            func_8028C1F4(slot, arg1, arg2);
+            initBossPartState(slot, arg1, arg2);
             setSlotState(slot, 1);
         }
         break;

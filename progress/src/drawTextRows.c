@@ -1,6 +1,6 @@
 void uvGfxStatePush(void);
 void uvGfxStatePop(void);
-void func_8028EEAC(void *, s32, s32, s32);
+void noopTextRowCallback(void *, s32, s32, s32);
 void drawTextGlyph(void *, s32, s32, s32);
 
 typedef struct {
@@ -34,7 +34,7 @@ typedef struct {
                     }
                     penX += 8;
                 } else {
-                    func_8028EEAC(obj, penX, obj->rows[row].unk2, obj->rows[row].unk4[ch]);
+                    noopTextRowCallback(obj, penX, obj->rows[row].unk2, obj->rows[row].unk4[ch]);
                     penX += 16;
                 }
             }

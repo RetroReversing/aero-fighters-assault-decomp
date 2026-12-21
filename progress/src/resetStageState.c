@@ -1,11 +1,11 @@
-void func_8021E6EC(f64, f64);
+void setTextScale(f64, f64);
 void func_802333A0(s32);
 void clearSpriteSlot(s32);
 
 /* Resets stage state: clears each of the six sprite slots that are in use (id != -1), then zeroes the stage's counters and flags. */ void resetStageState(s8 *stage) {
     s32 slotId;
 
-    func_8021E6EC(1.0, 1.0);
+    setTextScale(1.0, 1.0);
     slotId = *(s32 *)(stage + 0xC);
     if (slotId != -1) {
         clearSpriteSlot(slotId);

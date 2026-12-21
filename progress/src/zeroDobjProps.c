@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 /* Clears dobj properties 0xA and 0xC for the given object id. */
 void zeroDobjProps(s32 objId) {
-    setDobjProps(objId, 3, 0xA, 0);
-    setDobjProps(objId, 3, 0xC, 0);
+    applyEntityProps(objId, 3, 0xA, 0);
+    applyEntityProps(objId, 3, 0xC, 0);
 }

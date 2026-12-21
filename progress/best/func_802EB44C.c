@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void setTextFontIndex(s32); /* matched callee */
-void func_8021E6EC(f64, f64); /* matched callee */
+void setTextScale(f64, f64); /* matched callee */
 void setupSpriteStack(void *, s32); /* matched callee */
 void setTextRgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
@@ -92,7 +92,7 @@ void func_802EB44C(void *arg0) {
     drawMissionResultPanel(arg0);
     drawBannerQuad(arg0);
     setTextFontIndex(1);
-    func_8021E6EC(1.0, 1.0);
+    setTextScale(1.0, 1.0);
     if (((((Rec_func_802EB44C_arg0 *) arg0)->m1BC) == 7) && (sGameMode != 0xD)) {
         switch ((((Rec_func_802EB44C_arg0 *) arg0)->m1CA)) {                          /* switch 1 */
         case 0:                                     /* switch 1 */
@@ -268,7 +268,7 @@ void func_802EB44C(void *arg0) {
         drawTextAt(0x28, 0x80, &D_8032847C);
     }
     setTextFontIndex(0);
-    func_8021E6EC(D_803442C0, D_803442C0);
+    setTextScale(D_803442C0, D_803442C0);
     setTextRgba(0U, 0U, 0U, 0xFFU);
     drawTextAt(0x28, 0x26, &D_8032848C);
     flushSpriteDrawRequests();

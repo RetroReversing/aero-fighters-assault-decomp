@@ -18,7 +18,7 @@ M2C_UNK initHudBase(void *);                      /* extern */
 extern M2C_UNK D_8033D990;
 extern f32 D_80347914;
 extern f32 D_80347918;
-extern M2C_UNK func_8028A440;
+extern M2C_UNK allocBlock12IfNull;
 
 void *func_8031FD00(void *arg0, f32 unused_parameter) {
     s16 __repair_narrow_0;
@@ -39,7 +39,7 @@ void *func_8031FD00(void *arg0, f32 unused_parameter) {
         }
         sp20 = temp_a0;
         M2C_FIELD(var_s0, s16 *, 0) = 3;
-        systemHeapForEachBlock(temp_a0, 0x14, 0xC, &func_8028A440);
+        systemHeapForEachBlock(temp_a0, 0x14, 0xC, &allocBlock12IfNull);
         temp_s1 = M2C_FIELD(var_s0, M2C_UNK **, 0xB0);
         M2C_FIELD(var_s0, s16 *, 0xB4) = 0x14;
         M2C_FIELD(var_s0, s16 *, 0xD6) = 0xF;

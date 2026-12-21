@@ -4,7 +4,7 @@ void mtxTranslateBy(void *, f32, f32, f32);
 u8 getVehicleActive(void *);
 f32 getStatCurrent(void *);
 void math_mtx4Identity(float *);
-void func_802CF9F8(void *, void *, void *, void *);
+void buildTurretAimMatrix(void *, void *, void *, void *);
 void mtxRotateAxis(void *, s32, s32);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 
@@ -34,9 +34,9 @@ s32 func_80296B98(u8 *arg0_in, f32 arg1, f32 arg2) {
             FLD(arg0, f32, 0x5B28) = 0.0f;
         }
         if (FLD(arg0, u8, 0x5B21) != 0) {
-            func_802CF9F8(spC0, sp80, sp40, sp80);
+            buildTurretAimMatrix(spC0, sp80, sp40, sp80);
         } else {
-            func_802CF9F8(spC0, sp40, sp80, sp80);
+            buildTurretAimMatrix(spC0, sp40, sp80, sp80);
         }
         FLD(arg0, f32, 0x5B28) = FLD(arg0, f32, 0x5B28) + arg2;
         mtxRotateAxis(spC0, 0x3DB2B8C7, 0x78);

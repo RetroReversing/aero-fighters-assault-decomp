@@ -4,7 +4,7 @@
 s32 allocIffFileSlot(s32);                             /* extern */
 s32 freeStreamCursor(s32);                         /* extern */
 s32 readStreamSegments(s32, s32 *, s32 *, s32, s32, s32); /* extern */
-s32 func_80225624(s32);                             /* extern */
+s32 readCommTable(s32);                             /* extern */
 extern s32 *gResStreamPtrTableF;
 
 /* Opens the IFF resource stream (table F), reads the COMM chunk for resId, and returns the table loaded from its data address (0 when the chunk is missing). */ s32 loadCommTableResource(s32 resId) {
@@ -18,7 +18,7 @@ extern s32 *gResStreamPtrTableF;
     stream = allocIffFileSlot(*gResStreamPtrTableF);
     
     if (readStreamSegments(stream, &romOff, &dstAddr, 0x434F4D4D, resId, 1) != 0) {
-        table = func_80225624(dstAddr);
+        table = readCommTable(dstAddr);
     }
     freeStreamCursor(stream);
     return table;

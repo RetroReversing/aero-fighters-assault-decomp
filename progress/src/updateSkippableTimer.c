@@ -1,6 +1,6 @@
 s32 isButtonJustPressed(s32, s32);
 s32 getSubObjState(void *, void *);
-s32 func_802AFEC8(void *, void *, s32);
+s32 setSlotFieldValue(void *, void *, s32);
 s32 func_803087A4(s32, f32);
 extern u8 sGameMode;
 
@@ -16,16 +16,16 @@ extern u8 sGameMode;
         handle = gameMode;
         if (((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0) || (isButtonJustPressed(0, 0x800) != 0) || (isButtonJustPressed(0, 0x400) != 0) || (isButtonJustPressed(0, 0x100) != 0) || (isButtonJustPressed(0, 0x200) != 0)) && (handle != 7) && (handle != 0xC)) {
             *(f32 *)(owner + 0x32B4) = 0.0f;
-            func_802AFEC8(owner, owner + 0x365C, 5);
+            setSlotFieldValue(owner, owner + 0x365C, 5);
         }
-        func_802AFEC8(owner, owner + 0x365C, 0);
+        setSlotFieldValue(owner, owner + 0x365C, 0);
         handle = *(s32 *)(owner + 0x65FC);
         if (handle != 0) {
             func_803087A4(handle, *(f32 *)(owner + 0x32B4) - *(f32 *)(owner + 0x32A8));
         }
     } else {
         if (getSubObjState(owner, owner + 0x365C) == 0) {
-            func_802AFEC8(owner, owner + 0x365C, 5);
+            setSlotFieldValue(owner, owner + 0x365C, 5);
         }
     }
 }

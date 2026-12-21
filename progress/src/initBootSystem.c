@@ -1,6 +1,6 @@
 s32 func_8020455C();
 s32 func_80205890();
-s32 func_802070A8();
+s32 timerResetSample();
 s32 initHitQueryBuffers();
 s32 initEntityPools();
 s32 func_8021D444();
@@ -66,7 +66,7 @@ extern char tickActorBursts[];
   initMemBlockRanges();
   func_8021FFB4();
   func_80224010();
-  func_802070A8();
+  timerResetSample();
   func_80205890();
   func_8021D444();
   initHitQueryBuffers();

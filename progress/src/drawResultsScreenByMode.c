@@ -13,7 +13,7 @@ s32 func_802F1878(void *);
 s32 func_802F26BC(void *);
 s32 func_802F2CE4(void *);
 s32 drawResultsBonusPanel(void *);
-s32 func_802F37A0(void *);
+s32 drawBestFighterRanking(void *);
 s32 func_802F45CC(void *);
 s32 func_802F5FF0(void *);
 s32 drawPlayfieldOverlay(s32, s32, s32, s32);
@@ -63,7 +63,7 @@ extern u8 sGameMode;
         }
         break;
     case 1:
-        func_802F37A0(screen);
+        drawBestFighterRanking(screen);
         break;
     case 2:
         switch (*(s32 *)((s8 *)screen + 0x1BC)) {

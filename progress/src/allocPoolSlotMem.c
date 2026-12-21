@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocAligned8(M2C_UNK);                         /* extern */
-M2C_UNK fault_assert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK faultAssert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK initPoolSlot(s32);                         /* extern */
 extern M2C_UNK sMemAssertExprSlot;
 extern M2C_UNK sMemAssertFileSlot;
@@ -28,7 +28,7 @@ void allocPoolSlotMem(s32 *objOut) {
     obj = allocAligned8(0xE0);
     *objOut = obj;
     if (obj == 0) {
-        fault_assert(&sMemAssertExprSlot, &sMemAssertFileSlot, 0x2E);
+        faultAssert(&sMemAssertExprSlot, &sMemAssertFileSlot, 0x2E);
     }
     loadedObj = *objOut;
     if (loadedObj != 0) {

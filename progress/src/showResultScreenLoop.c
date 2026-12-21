@@ -18,7 +18,7 @@ extern f32 D_80340D60;
 extern f32 D_80340D64;
 extern f32 D_80340D68;
 extern f32 D_80340D6C;
-extern s32 func_802CE36C;
+extern s32 drawSlotBasePakWarning;
 
 /* Updates each of the four slots, and if any slot has reached state 3, sets up the text and camera then loops forever drawing the result screen. */ void showResultScreenLoop(s32 gameState) {
     s32 __repair_unused_frame_0;
@@ -48,7 +48,7 @@ extern s32 func_802CE36C;
         setChanRect(0, 0x10, 0x130, 0x10, 0xE0);
         setChanEnvId(0, 2);
         func_80309CC8(0, 0, 0);
-        setChanCallback(0, 1, &func_802CE36C);
+        setChanCallback(0, 1, &drawSlotBasePakWarning);
         for (;;) {
             gfxBegin();
             setChanRecord(0, sp48);

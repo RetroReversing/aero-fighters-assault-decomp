@@ -1,6 +1,6 @@
 s32 func_80217940(f32, f32, s32, s32, s32, s32, void *);
 s32 func_80228CE0();
-s32 func_80228CF0();
+s32 getCurrentMtxSlot();
 s32 dbMstackPush();
 s32 popMstack();
 s32 mtxCopy();
@@ -104,7 +104,7 @@ s32 func_802165D0(f32 arg0, f32 arg1, s32 arg2, s32 arg3, void *arg4)
       if (var_s0 != 0)
       {
         gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (var_s3 << 0x18);
-        spE4 += func_80217940(arg0, arg1, arg2, arg3, func_80228CF0(), (*((s32 *) (((char *) temp_s5) + 0))) + (temp_s4 & 0xFFFFu), temp_s7);
+        spE4 += func_80217940(arg0, arg1, arg2, arg3, getCurrentMtxSlot(), (*((s32 *) (((char *) temp_s5) + 0))) + (temp_s4 & 0xFFFFu), temp_s7);
       }
       if (var_s3 == (((u8) temp_fp) - 1))
       {

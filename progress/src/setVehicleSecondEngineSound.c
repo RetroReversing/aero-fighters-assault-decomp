@@ -17,7 +17,7 @@ s32 startSoundEmitter(s32, void *, u8, s32, s32);       /* extern */
 M2C_UNK stopEmitterSlot(s32, void *);                 /* extern */
 M2C_UNK setVehicleSlotFlag(s32, void *, M2C_UNK);        /* extern */
 s32 sumVarArgs(s32, M2C_UNK, M2C_UNK);           /* extern */
-s32 func_80305E70(s32);                             /* extern */
+s32 getEngineSoundParam(s32);                             /* extern */
 extern s32 gVehicleManager;
 
 /* Starts the vehicle's second engine sound emitter when play is set (if not already active), or stops it when play is 0. */ void setVehicleSecondEngineSound(u8 *vehicle, u8 play) {
@@ -25,7 +25,7 @@ extern s32 gVehicleManager;
 
     if (vehicle[0xB9] != 0xFF) {
         if (play) {
-            soundParam = sumVarArgs(func_80305E70(M2C_FIELD(vehicle, s32 *, 0x14)), 0x190, 0);
+            soundParam = sumVarArgs(getEngineSoundParam(M2C_FIELD(vehicle, s32 *, 0x14)), 0x190, 0);
             if (vehicle[0x24] == 0) {
                 if (startSoundEmitter(gVehicleManager + 0x8F4, vehicle + 0xC4, vehicle[0xB9], soundParam, 8) != 0) {
                     setVehicleSlotFlag(gVehicleManager + 0x8F4, vehicle + 0xC4, 0);

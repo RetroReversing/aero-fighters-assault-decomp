@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 f64 getTimerSeconds(M2C_UNK);                         /* extern */
 void setTextFontIndex(M2C_UNK);                     /* extern */
-void func_8021E6EC(f64, f64);                    /* extern */
+void setTextScale(f64, f64);                    /* extern */
 M2C_UNK setTextRgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 s32 strLen(M2C_UNK *);                       /* extern */
@@ -83,7 +83,7 @@ int __repair_literal;
         D_80348238 = (((Rec_func_802F2CE4_arg0 *) arg0)->m1CC) + (((Rec_func_802F2CE4_arg0 *) arg0)->m1D4) + temp_v0;
         (((Rec_func_802F2CE4_arg0 *) arg0)->mBD) = 1U;
     }
-    func_8021E6EC(D_803443B0, D_803443B0);
+    setTextScale(D_803443B0, D_803443B0);
     setTextFontIndex(1);
     temp_v0_2 = (((Rec_func_802F2CE4_arg0 *) arg0)->mA4);
     switch (temp_v0_2) {
@@ -156,7 +156,7 @@ int __repair_literal;
         (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) getTimerSeconds(0);
     }
     setTextFontIndex(7);
-    func_8021E6EC(0.0, 0.0);
+    setTextScale(0.0, 0.0);
     do { do { temp_v0_5 = (((Rec_func_802F2CE4_arg0 *) arg0)->m1D0); } while (0); } while (0);
     var_a2 = (((Rec_func_802F2CE4_arg0 *) arg0)->m164);
     if (temp_v0_5 < var_a2) {
@@ -172,7 +172,7 @@ int __repair_literal;
     drawTextAt(0x30, 0x7A, &D_80328750);
     setTextRgba(0, 0, 0, 0xFF);
     setTextFontIndex(7);
-    func_8021E6EC(0.0, 0.0);
+    setTextScale(0.0, 0.0);
     temp_v0_6 = (((Rec_func_802F2CE4_arg0 *) arg0)->m1D4) + (((Rec_func_802F2CE4_arg0 *) arg0)->m1CC) + (((Rec_func_802F2CE4_arg0 *) arg0)->m1D0);
     if (temp_v0_6 < D_80348238) {
         D_80348238 = temp_v0_6;
@@ -182,7 +182,7 @@ __repair_literal = 8;
 
     drawTextAt(((0xA - (strLen(sp30) % 10)) * __repair_literal) + 0xBE, 0x26, sp30);
     setTextFontIndex(0);
-    func_8021E6EC(D_803443D0, D_803443D0);
+    setTextScale(D_803443D0, D_803443D0);
     drawTextAt(0x28, 0x26, &D_80328760);
     func_802ED694(arg0);
 }

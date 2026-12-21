@@ -1,6 +1,6 @@
 void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-f32 func_80234B48(f32);
+f32 absFloat(f32);
 void * spawnBlastEffect(s32, s32, f32, s32, f32, f32, s32);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void updateEmitterMtx(s32, void *, s32);
@@ -43,7 +43,7 @@ extern f32 D_80344088;
         *(f32 *)(proj + 0x10C) = *(f32 *)(proj + 0x10C) + (4.0f * dt);
         sp58 = -fastSin(sp60);
         sp58 *= *(f32 *)(proj + 0x10C);
-        var_ft4 = *(f32 *)(proj + 0x10C) * -func_80234B48(fastSin(sp60 + D_80344088));
+        var_ft4 = *(f32 *)(proj + 0x10C) * -absFloat(fastSin(sp60 + D_80344088));
         *(f32 *)(proj + 0x108) = *(f32 *)(proj + 0x84) * dt;
         temp_fv1 = sp58;
         temp_fv1 += (*(f32 *)(proj + 0x84) * dt);

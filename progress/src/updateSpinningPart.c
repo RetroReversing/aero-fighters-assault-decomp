@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);
-f32 func_80234B48(f32);
+f32 absFloat(f32);
 M2C_UNK mtxRotateAxis(void *, f32, M2C_UNK);
 M2C_UNK setSpinningPartRestPose(void *);
 
@@ -26,7 +26,7 @@ M2C_UNK setSpinningPartRestPose(void *);
         return;
     }
     partMtx = (unsigned char *) part + 0x2C;
-    mtxRotateAxis(partMtx, M2C_FIELD(part, f32 *, 0x7C) * func_80234B48(M2C_FIELD(part, f32 *, 0xC)), 0x7A);
+    mtxRotateAxis(partMtx, M2C_FIELD(part, f32 *, 0x7C) * absFloat(M2C_FIELD(part, f32 *, 0xC)), 0x7A);
     getEntityPartMatrix(M2C_FIELD(part, s32 *, 0x28), 0, partMtx);
     spinSpeed = M2C_FIELD(part, f32 *, 0x7C);
     M2C_FIELD(part, f32 *, 0x10) = (f32) (M2C_FIELD(part, f32 *, 0x10) + spinSpeed);

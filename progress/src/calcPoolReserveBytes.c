@@ -1,15 +1,15 @@
 extern s32 gPoolConfig;
-typedef struct 
-{
+typedef struct {
   unsigned char pad_0[56];
-  unsigned short field_38;
+  unsigned short blockCount;
   unsigned char pad_3A[2];
-  unsigned short field_3C;
-} __repair_record___base_D_80280BC0;
+  unsigned short blockSize;
+} PoolConfig;
+
+/* Returns the heap bytes reserved for the memory pool: blockCount * 16 + blockSize * 2048 + 0x1FDDC. */
 s32 calcPoolReserveBytes(void)
 {
-  s32 *__base_D_80280BC0;
-  __base_D_80280BC0 = &gPoolConfig;
-  return (((((__repair_record___base_D_80280BC0 *) __base_D_80280BC0)->field_38 & 0xFFFF) * 0x10) + (((__repair_record___base_D_80280BC0 *) __base_D_80280BC0)->field_3C << 0xB)) + 0x1FDDC;
+  PoolConfig *cfg;
+  cfg = (PoolConfig *)&gPoolConfig;
+  return (((cfg->blockCount & 0xFFFF) * 0x10) + (cfg->blockSize << 0xB)) + 0x1FDDC;
 }
-

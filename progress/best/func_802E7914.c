@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK mtxCopy(void *, M2C_UNK *);           /* extern */
 void *getActiveVehicle(s32);                           /* extern */
-M2C_UNK func_802AFEC8(s32, void *, M2C_UNK);        /* extern */
-M2C_UNK func_802D2950(void *);                      /* extern */
+M2C_UNK setSlotFieldValue(s32, void *, M2C_UNK);        /* extern */
+M2C_UNK clearSubObjectState(void *);                      /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern u8 sGameMode;
 extern s32 gVehicleManager;
@@ -75,7 +75,7 @@ void func_802E7914(u8 *arg0_in) {
     sp44 = (s32) sGameMode;
     temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(temp_v1, s16 *, 0x60) + arg0, &sp58);
-    func_802D2950(M2C_FIELD(arg0, M2C_UNK **, 0xC));
+    clearSubObjectState(M2C_FIELD(arg0, M2C_UNK **, 0xC));
     uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3);
     M2C_FIELD(arg0, s8 *, 0x77D) = 1;
     do { if (((M2C_FIELD(arg0, u8 *, 0x1D)) != 0) && (sp44 == 7)) {
@@ -123,9 +123,9 @@ void func_802E7914(u8 *arg0_in) {
     M2C_FIELD(temp_v1_6, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_6, s16 *, 0xA8) + temp_v0_7, &sp58);
     mtxCopy(arg0 + 0x8F4, &sp58);
     if (M2C_FIELD(arg0, s32 *, 0xF0) == 5) {
-        func_802AFEC8(gVehicleManager, arg0, 5);
+        setSlotFieldValue(gVehicleManager, arg0, 5);
     } else {
-        func_802AFEC8(gVehicleManager, arg0, 0xB);
+        setSlotFieldValue(gVehicleManager, arg0, 0xB);
     }
     temp_t5 = M2C_FIELD(arg0, s32 *, 0x18);
     M2C_FIELD(arg0, s8 *, 0x8F1) = 0;

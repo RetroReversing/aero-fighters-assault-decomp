@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80234C14(void *, void *);              /* extern */
+M2C_UNK copyVec3(void *, void *);              /* extern */
 M2C_UNK vec3Cross(void *, void *, void *);      /* extern */
 M2C_UNK vec3Normalize(void *, void *);              /* extern */
 
@@ -90,7 +90,7 @@ void func_80207260(u8 *arg0_in_in) {
         do { do { do { var_v1 = var_s0; } while (0); } while (0); } while (0);
     } while (var_v1 < 4);
     temp_s0 = arg0 + 0x200; } while (0);
-    func_80234C14(temp_s0, arg0 + 0x170);
+    copyVec3(temp_s0, arg0 + 0x170);
     vec3Normalize(temp_s0, temp_s0);
     (((Rec_func_80207260_arg0 *) arg0)->m20C) = (f32) -(((Rec_func_80207260_arg0 *) arg0)->m200);
     (((Rec_func_80207260_arg0 *) arg0)->m210) = (f32) -(((Rec_func_80207260_temp_s0 *) temp_s0)->m4);

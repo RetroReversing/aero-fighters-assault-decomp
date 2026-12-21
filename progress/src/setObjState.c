@@ -1,4 +1,4 @@
-void setDobjProps(s32, s32, s32, s32);
+void applyEntityProps(s32, s32, s32, s32);
 void uvDobjFreeId(s32);
 void setObjSoundState(u8 *, u8);
 
@@ -16,7 +16,7 @@ void setObjSoundState(u8 *, u8);
             *(s32 *)((s8 *)obj + 4) = 0xFFFF;
             break;
         case 1:
-            setDobjProps(*(s32 *)((s8 *)obj + 4), 2, 0, 0);
+            applyEntityProps(*(s32 *)((s8 *)obj + 4), 2, 0, 0);
             return;
     }
     return;

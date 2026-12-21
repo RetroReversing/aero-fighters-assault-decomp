@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80223F4C(s32, s32);                    /* extern */
+f32 getSelectorTableFloat(s32, s32);                    /* extern */
 s32 testStateFlags(s32, s32);                        /* extern */
 s32 mtxSetFromPosAngles(f32, f32, f32, s32, f32, f32, s32 *); /* extern */
 f32 approxLength3(f32, f32, f32);                   /* extern */
@@ -20,7 +20,7 @@ s32 func_802D254C(void *);                      /* extern */
 f32 func_802D2574(void *);                          /* extern */
 f32 getSubObjectF32(void *);                          /* extern */
 f32 func_802D25E8(void *);                          /* extern */
-s32 func_802D273C(void *, f32, f32, s32);   /* extern */
+s32 setObjPosition(void *, f32, f32, s32);   /* extern */
 s32 setVehicleVelocity(void *, f32);                 /* extern */
 s32 func_802D6440(void *, f32);                 /* extern */
 s32 func_802D644C(void *, s32);             /* extern */
@@ -233,7 +233,7 @@ void func_802E327C(u8 *arg0_in, f32 arg1, f32 arg2) {
     do { (*(s32 (**)(void *))((s8 *)(((Rec_func_802E327C_temp_v0 *) temp_v0)->mD8) + 0x5C))((((Rec_func_802E327C_temp_s0 *) (((Rec_func_802E327C_temp_v0 *) temp_v0)->mD8))->m58) + temp_v0); } while (0);
     temp_v0_2 = (((Rec_func_802E327C_arg0 *) arg0)->mC);
     (((Rec_func_802E327C_arg0 *) arg0)->mB4) = (*(f32 (**)(void *))((s8 *)(((Rec_func_802E327C_temp_v0_2 *) temp_v0_2)->mD8) + 0x4C))((((Rec_func_802E327C_temp_s0_2 *) (((Rec_func_802E327C_temp_v0_2 *) temp_v0_2)->mD8))->m48) + temp_v0_2);
-    temp_fv0 = func_80223F4C((((Rec_func_802E327C_arg0 *) arg0)->m20), 1);
+    temp_fv0 = getSelectorTableFloat((((Rec_func_802E327C_arg0 *) arg0)->m20), 1);
     temp_fv1 = temp_fv0;
     temp_v1 = ((((Rec_func_802E327C_arg0 *) arg0)->m648) != 0) == 0;
     if ((temp_v1 != 0) && (((((((Rec_func_802E327C_arg0 *) arg0)->m18)) == 2)) || (((((Rec_func_802E327C_arg0 *) arg0)->m18)) == 1) || (((((Rec_func_802E327C_arg0 *) arg0)->m18)) == 0xB)))
@@ -510,8 +510,8 @@ block_65:
     }
     if ((((Rec_func_802E327C_arg0 *) arg0)->m648) == 0)
     {
-        sp154 = func_80223F4C((((Rec_func_802E327C_arg0 *) arg0)->m20), 0);
-        sp150 = func_80223F4C((((Rec_func_802E327C_arg0 *) arg0)->m20), 1);
+        sp154 = getSelectorTableFloat((((Rec_func_802E327C_arg0 *) arg0)->m20), 0);
+        sp150 = getSelectorTableFloat((((Rec_func_802E327C_arg0 *) arg0)->m20), 1);
         if (func_802D6454(sp30) == 2)
         {
             sp148 = sp140;
@@ -647,7 +647,7 @@ if (((((Rec_func_802E327C_arg0 *) arg0)->m20) & 0xFF) == 1)
     sp154 = sp154 * sp154 * (f32) var_s0_11;
     temp_ft0 = sp150 * sp150 * (f32) ((sp150 >= 0.0f) ? 1 : -1);
     sp150 = temp_ft0;
-    func_802D273C((((Rec_func_802E327C_arg0 *) arg0)->mC), sp154, temp_ft0, 0);
+    setObjPosition((((Rec_func_802E327C_arg0 *) arg0)->mC), sp154, temp_ft0, 0);
     func_802D6440(sp30, (((Rec_func_802E327C_arg0 *) arg0)->m7BC) + (((Rec_func_802E327C_arg0 *) arg0)->m7C0));
     setVehicleVelocity((((Rec_func_802E327C_arg0 *) arg0)->mC), sp148);
 }

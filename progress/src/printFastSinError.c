@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 f32 mathSinf(f32);                             /* extern */
 void debugPrintf(void *, f64);                    /* extern */
-f32 func_80234B48(f32);                             /* extern */
+f32 absFloat(f32);                             /* extern */
 f32 fastSin(f32);                             /* extern */
 extern M2C_UNK D_80329364;
 extern f32 D_80344E40;
@@ -36,7 +36,7 @@ extern f64 D_80344E48;
         step = D_80344E48;
         do {
             exactSin = mathSinf(angle);
-            error = func_80234B48(exactSin - fastSin(angle));
+            error = absFloat(exactSin - fastSin(angle));
             angle = (f32) ((f64) angle + step);
             if (maxError < error) {
                 maxError = error;

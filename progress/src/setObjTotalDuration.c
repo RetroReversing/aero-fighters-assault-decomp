@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setObjTotalDuration(void *arg0, M2C_UNK arg1, f32 arg2) {
-    M2C_FIELD(arg0, f32 *, 0x180) = -1.0f;
-    M2C_FIELD(arg0, f32 *, 0x190) = -1.0f;
-    M2C_FIELD(arg0, f32 *, 0x194) = arg2;
+/* Sets obj's duration at +0x194 and resets the two timers at +0x180 and +0x190 to -1. */ void setObjTotalDuration(void *obj, M2C_UNK arg1, f32 duration) {
+    M2C_FIELD(obj, f32 *, 0x180) = -1.0f;
+    M2C_FIELD(obj, f32 *, 0x190) = -1.0f;
+    M2C_FIELD(obj, f32 *, 0x194) = duration;
 }

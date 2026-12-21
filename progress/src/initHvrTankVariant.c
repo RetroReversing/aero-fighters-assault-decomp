@@ -4,7 +4,7 @@ void func_802FD40C(void *, f32);
 void func_802FD418(void *, f32);
 void func_802FD424(void *, f32);
 void func_802FD430(void *, unsigned short);
-void func_80316920(s32, void *);
+void copyObjMatrixInto4(s32, void *);
 void math_mtx4Identity(float *);
 s32 uvDobjSetModel(s32, s32);
 s32 uvDobjSetFlags(s32, s32);
@@ -64,6 +64,6 @@ extern u8 sGameMode;
     mtxTranslateBy(hvrTank + 0x588, 5.156f, -5.116f, -0.09f);
     mtxLeft = hvrTank + 0x548;
     mtxRight = hvrTank + 0x588;
-    func_80316920(*(s32 *)(hvrTank + 0x770), mtxLeft);
-    func_80316920(*(s32 *)(hvrTank + 0x774), mtxRight);
+    copyObjMatrixInto4(*(s32 *)(hvrTank + 0x770), mtxLeft);
+    copyObjMatrixInto4(*(s32 *)(hvrTank + 0x774), mtxRight);
 }

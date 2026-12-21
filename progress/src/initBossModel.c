@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);        /* extern */
 s32 allocEntityId();                                /* extern */
-s32 func_80223E1C(M2C_UNK);                         /* extern */
+s32 controllerIsConnected(M2C_UNK);                         /* extern */
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 
@@ -30,7 +30,7 @@ M2C_UNK math_mtx4Identity(void *);                  /* extern */
     M2C_FIELD(boss, f32 *, 0xA8) = 0.0f;
     M2C_FIELD(boss, f32 *, 0xAC) = 500.0f;
     getEntityPartMatrix(M2C_FIELD(boss, s32 *, 0x70), 0, partMtx);
-    if (func_80223E1C(0) == 0) {
+    if (controllerIsConnected(0) == 0) {
         loadLevelDs(9);
     }
 }

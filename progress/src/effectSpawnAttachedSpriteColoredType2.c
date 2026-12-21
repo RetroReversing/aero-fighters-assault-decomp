@@ -15,6 +15,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK freeBlockIfFlagged(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_803481A0;
 
+/* Attached sprite effect spawn, colour variant 2: releases the sprite block
+ * slot at D_803481A0 with flag 2 (freeBlockIfFlagged only frees when bit 0 is set). */
 void effectSpawnAttachedSpriteColoredType2(void) {
     freeBlockIfFlagged(&D_803481A0, 2);
 }

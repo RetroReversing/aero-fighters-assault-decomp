@@ -1,6 +1,6 @@
 void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_802FA298(s32);
+void resetSubObjMtxAndCopy(s32);
 s32 getEntityPartMatrix(s32, s32, void *);
 s32 mtxRotateAxis(void *, f32, s32);
 extern s32 D_803242DC[];
@@ -71,7 +71,7 @@ s32 func_80298F68(u8 *arg0, s32 arg1, s32 arg2) {
         *(s16 *)(arg0 + 0xC22) = *(s16 *)(arg0 + 0xC22) + 1;
         mtxRotateAxis(sp70, 3.141594f, 0x7A);
         mtxTranslateBy(sp70, 0.0f, -30.0f, 0.0f);
-        func_802FA298(spB0 + 0x10);
+        resetSubObjMtxAndCopy(spB0 + 0x10);
         *(s16 *)(arg0 + 0xC24) = *(s16 *)(arg0 + 0xC24) + 1;
         if (*(s16 *)(arg0 + 0xC24) >= 0x30) {
             *(s16 *)(arg0 + 0xB82) = 0x13;
@@ -86,7 +86,7 @@ s32 func_80298F68(u8 *arg0, s32 arg1, s32 arg2) {
         mtxCopy(sp28, temp_s0_2);
         mtxRotateAxis(sp28, 3.141594f, 0x7A);
         mtxTranslateBy(sp28, 0.0f, -30.0f, 0.0f);
-        func_802FA298(sp24);
+        resetSubObjMtxAndCopy(sp24);
         mtxRotateAxis(temp_s0_2, 0.349066f, 0x78);
         getEntityPartMatrix(*(s32 *)(arg0 + 0xBD0), 0, temp_s0_2);
         getEntityPartMatrix(*(s32 *)(arg0 + 0xB88), 0, temp_s0_2);

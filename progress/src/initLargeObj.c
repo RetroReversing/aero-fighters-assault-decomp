@@ -3,7 +3,7 @@ void systemHeapForEachBlock(void *p, s32 a, s32 b, void *f);
 void initAltSubObject(void *p);
 void allocSubObjectBlock(void *p);
 void initAuxSubObject(void *p);
-void func_8028A440(void);
+void allocBlock12IfNull(void);
 void createLargeSubObject(void);
 void func_8031FD00(void);
 
@@ -15,9 +15,9 @@ void *initLargeObj(void *obj) {
         allocSubObjectBlock((u8 *)obj + 0xCA8);
         systemHeapForEachBlock((u8 *)obj + 0xD98, 5, 0x1DC, func_8031FD00);
         initAuxSubObject((u8 *)obj + 0x16E4);
-        systemHeapForEachBlock((u8 *)obj + 0x17D4, 5, 0xC, func_8028A440);
-        systemHeapForEachBlock((u8 *)obj + 0x1810, 5, 0xC, func_8028A440);
-        systemHeapForEachBlock((u8 *)obj + 0x184C, 5, 0xC, func_8028A440);
+        systemHeapForEachBlock((u8 *)obj + 0x17D4, 5, 0xC, allocBlock12IfNull);
+        systemHeapForEachBlock((u8 *)obj + 0x1810, 5, 0xC, allocBlock12IfNull);
+        systemHeapForEachBlock((u8 *)obj + 0x184C, 5, 0xC, allocBlock12IfNull);
     }
     return obj;
 }

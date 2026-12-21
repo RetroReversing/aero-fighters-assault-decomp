@@ -7,7 +7,7 @@ extern void mtxGetPosAndAngles(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 
 extern void getChanPosition(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3);
 extern void scaleMatrix(void *arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void getEntityPartMatrix(s32 arg0, s32 arg1, void *arg2);
-extern void setDobjProps(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern void applyEntityProps(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void math_mtx4Identity(f32 *arg0);
 extern void mtxRotateAxis(void *arg0, f32 arg1, s32 arg2);
 extern f32 getStatCurrent(void *arg0);
@@ -80,7 +80,7 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
       ((__repair_record_arg0*)arg0)->field_2DC = 250.0f;
       sp6C += ((__repair_record_arg0*)arg0)->field_2DC * fastSin(-((__repair_record_arg0*)arg0)->field_B0);
       sp68 += ((__repair_record_arg0*)arg0)->field_2DC * fastSin(((__repair_record_arg0*)arg0)->field_B0 + D_8033EC78);
-      setDobjProps(((__repair_record_arg0*)arg0)->field_2D4, 1, 0x40140000, 0, 0);
+      applyEntityProps(((__repair_record_arg0*)arg0)->field_2D4, 1, 0x40140000, 0, 0);
       if ((((__repair_record_arg0*)arg0)->field_2D8) == -1.0f)
       {
         temp_fv1 = D_8033EC7C;
@@ -88,12 +88,12 @@ void func_8028B1F8(s8 *arg0, void *arg1, s32 arg2, s32 arg3) {
         if (temp_fv1 <= 0.0f)
         {
           var_fv1 = 0.0f;
-          setDobjProps(((__repair_record_arg0*)arg0)->field_2D4, 3, 0, 0, 0);
+          applyEntityProps(((__repair_record_arg0*)arg0)->field_2D4, 3, 0, 0, 0);
         }
         else
         {
           var_fv1 = temp_fv1;
-          setDobjProps(((__repair_record_arg0*)arg0)->field_2D4, 2, 0, 0, 0);
+          applyEntityProps(((__repair_record_arg0*)arg0)->field_2D4, 2, 0, 0, 0);
         }
         if (D_8033EC84 <= var_fv1)
         {

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-extern char D_803294EC[];
+extern char sParamTable[];
 
-f32 getParamTableValue(s32 arg0, s32 arg1) {
-    return *(f32 *)(D_803294EC + (arg1 * 0x10));
+/* Returns the first float of entry index in sParamTable (16-byte entries). */ f32 getParamTableValue(s32 unused, s32 index) {
+    return *(f32 *)(sParamTable + (index * 0x10));
 }

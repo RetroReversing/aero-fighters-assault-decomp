@@ -36,7 +36,7 @@ M2C_UNK gfxMatrixHandleCreate(void *);                      /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK gfxSetRenderMode(f32, f32, s32);               /* extern */
 M2C_UNK mtxInvertRigid(M2C_UNK *, void *);           /* extern */
-f32 func_8023CE00(f32, f32);                        /* extern */
+f32 sqrtf(f32, f32);                        /* extern */
 s32 isObjFlagSet(s32);                             /* extern */
 M2C_UNK func_803201F0(f32 *, f32 *, f32 *);         /* extern */
 extern s32 gSlotBase;
@@ -182,7 +182,7 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
         sp24C[0] = M2C_FIELD(arg0, f32 *, 0x34) - sp200[0];
         sp24C[1] = M2C_FIELD(arg0, f32 *, 0x38) - sp200[1];
         sp24C[2] = M2C_FIELD(arg0, f32 *, 0x3C) - sp200[2];
-        temp_fv0 = func_8023CE00((sp24C[0] * sp24C[0]) + (sp24C[1] * sp24C[1]) + (sp24C[2] * sp24C[2]), sp24C[0]);
+        temp_fv0 = sqrtf((sp24C[0] * sp24C[0]) + (sp24C[1] * sp24C[1]) + (sp24C[2] * sp24C[2]), sp24C[0]);
         if (!(temp_fv0 < D_80347770) && !(M2C_FIELD(arg0, f32 *, 0x6C) < temp_fv0)) {
             temp_fv1 = 1.0f / temp_fv0;
             sp24C[0] *= temp_fv1;

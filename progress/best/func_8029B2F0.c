@@ -17,7 +17,7 @@ M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 s32 allocEntityId();                                /* extern */
 M2C_UNK mtxTranslateBy(M2C_UNK *, f32, f32, f32); /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_8028C384(s32, s32, s32, s32);          /* extern */
+M2C_UNK setObjVec3At0C(s32, s32, s32, s32);          /* extern */
 M2C_UNK releaseStageResources(s32, s32);                    /* extern */
 s32 spawnBossPart(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 void *spawnPlaneObj(s32, M2C_UNK);                  /* extern */
@@ -95,9 +95,9 @@ void func_8029B2F0(u8 *arg0) {
             sp40[0] = 0.0f;
             sp40[1] = 0.0f;
             sp40[2] = 15.0f;
-            func_8028C384(temp_v0_3, *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
-            func_8028C384(spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0x10, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
-            func_8028C384(spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0x11, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
+            setObjVec3At0C(temp_v0_3, *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
+            setObjVec3At0C(spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0x10, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
+            setObjVec3At0C(spawnBossPart(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0x11, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
             uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x1518), 2);
         } else if (temp_v0_2 == 0x29) {
             uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x1518), 0xAF);

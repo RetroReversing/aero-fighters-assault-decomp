@@ -23,7 +23,7 @@ void * initNamedEffectPool(s32, s32); /* matched callee */
 void setSubObjectLink(void *); /* matched callee */
 s32 getVehicleObj(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK mtxTranslateBy(f32 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 f32 randomUnitFloat();                                /* extern */
 void *getAuxSlot(s32, M2C_UNK);                  /* extern */
@@ -138,10 +138,10 @@ case 0: break;
             sp21C = temp_fv0;
             M2C_FIELD(arg0, f32 *, 0x2C0) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C0) - temp_fv0);
             if (M2C_FIELD(arg0, f32 *, 0x2C0) <= 0.0f) {
-                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 1, 0);
-                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 3, 0);
-                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 4, 0);
-                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 2, 0);
+                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 1, 0);
+                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 3, 0);
+                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 4, 0);
+                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 2, 0);
                 sp1BC = (randomUnitFloat() * 50.0f) + 100.0f;
                 temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_2, s16 *, 0x60) + arg0, &sp1CC);
@@ -197,10 +197,10 @@ case 0: break;
             sp21C = temp_fv0;
             M2C_FIELD(arg0, f32 *, 0x2C4) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C4) - temp_fv0);
             if (M2C_FIELD(arg0, f32 *, 0x2C4) <= 0.0f) {
-                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 5, 0);
-                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 7, 0);
-                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 8, 0);
-                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 6, 0);
+                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 5, 0);
+                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 7, 0);
+                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 8, 0);
+                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 6, 0);
                 sp168 = (randomUnitFloat() * 50.0f) + 100.0f;
                 temp_v0_8 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_8, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_8, s16 *, 0x60) + arg0, &sp178);
@@ -257,7 +257,7 @@ case 0: break;
             sp21C = temp_fv0;
             M2C_FIELD(arg0, f32 *, 0x2C8) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C8) - temp_fv0);
             if (M2C_FIELD(arg0, f32 *, 0x2C8) <= 0.0f) {
-                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE18), 3, 1, 0);
+                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE18), 3, 1, 0);
                 sp114 = (randomUnitFloat() * 50.0f) + 100.0f;
                 temp_v0_20 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_20, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_20, s16 *, 0x60) + arg0, &sp124);
@@ -311,7 +311,7 @@ case 0: break;
             sp21C = temp_fv0;
             M2C_FIELD(arg0, f32 *, 0x2CC) = (f32) (M2C_FIELD(arg0, f32 *, 0x2CC) - temp_fv0);
             if (M2C_FIELD(arg0, f32 *, 0x2CC) <= 0.0f) {
-                setDobjProps(M2C_FIELD(arg0, s32 *, 0xE18), 3, 2, 0);
+                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE18), 3, 2, 0);
                 spC0 = (randomUnitFloat() * 50.0f) + 100.0f;
                 temp_v0_14 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_v0_14, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_14, s16 *, 0x60) + arg0, &spD0);

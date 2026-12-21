@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80223C3C();
+s32 setIffSlotState();
 u64 readStreamValue();
 s32 debugPrintf();
 extern s32 iffFileSlots;
@@ -38,6 +38,6 @@ loop_1:
     M2C_FIELD(slot, s32 *, 0) = fileOffset;
     M2C_FIELD(slot, s32 *, 8) = (s32) ((u32) readStreamValue(fileOffset + 4, 4, slot) + 8);
     M2C_FIELD(slot, u32 *, 4) = (u32) readStreamValue((fileOffset + 8), 4, slot);
-    func_80223C3C(slotIndex);
+    setIffSlotState(slotIndex);
     return slotIndex;
 }

@@ -1,5 +1,5 @@
 s32 alClose();
-s32 func_80204E0C();
+s32 audioBuildFrameTask();
 s32 reportAiOutOfSamples();
 s32 func_8022CA14();
 s32 rspLogEvent();
@@ -32,7 +32,7 @@ typedef struct { short field_0; unsigned char pad_2[2]; int field_4; } __repair_
         case 4:
             break;
         case 1:
-            if (func_80204E0C((*(s32 *)((char *)((gAudioPoolBufs + (((u32) gAudioFrameCounter % 3U) * 4))) + 8)), lastValue) != 0) {
+            if (audioBuildFrameTask((*(s32 *)((char *)((gAudioPoolBufs + (((u32) gAudioFrameCounter % 3U) * 4))) + 8)), lastValue) != 0) {
                 osRecvMesg(gAudioMesgQueue, &msg, 1);
                 reportAiOutOfSamples((((__repair_record_sp54*)msg)->field_4));
                 lastValue = (((__repair_record_sp54*)msg)->field_4);

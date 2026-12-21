@@ -6,10 +6,10 @@ void refreshObjDobjState(s32, s32);
 void func_802957F8(s32, f32);
 void scaleChildObjIfKind1(s32, f32);
 void setObjEffectKind(s32, s32, s32);
-void func_80295898(s32, s32, f32, s32);
+void setObjVec4Xyz(s32, s32, f32, s32);
 void func_802958C0(s32, f32);
 void func_802958CC(s32, f32);
-void func_802958D8(s32, f32, f32, f32);
+void setObjVec3(s32, f32, f32, f32);
 s32 spawnEffectDobj(s32, s32 *, f32, f32, f32, f32, s32, s32, s32);
 void getActorWorldMatrix(u8 *, void *);
 extern Blk D_80326A94;
@@ -51,7 +51,7 @@ void func_802C1CE4(u8 *arg0, s32 arg1, s32 arg2) {
             } else {
                 refreshObjDobjState(spD4[i], 0x5D);
             }
-            func_80295898(spD4[i], spA4.w[i], 0.0f, spBC.w[i]);
+            setObjVec4Xyz(spD4[i], spA4.w[i], 0.0f, spBC.w[i]);
             func_802958C0(spD4[i], 7.0f);
             func_802958CC(spD4[i], 0.07f);
             fs3 = randomUnitFloat();
@@ -59,7 +59,7 @@ void func_802C1CE4(u8 *arg0, s32 arg1, s32 arg2) {
             {
             f32 *global_address = &D_80341AF0;
             f2 = randomUnitFloat();
-            func_802958D8(spD4[i], fs3 * *global_address, -fs1 * fs2, -f2 * fs2);
+            setObjVec3(spD4[i], fs3 * *global_address, -fs1 * fs2, -f2 * fs2);
             }
         }
     }

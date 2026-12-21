@@ -1,5 +1,5 @@
 void setTextFontIndex(s32);
-void func_8021E6EC(f64, f64);
+void setTextScale(f64, f64);
 void setTextRgba(s32, s32, s32, s32);
 void drawTextAt(s32, s32, s32 *);
 void flushSpriteDrawRequests(void);
@@ -42,10 +42,10 @@ extern f64 D_803442E8;
     gfxPopMatrix();
     uvGfxStatePop();
     setTextFontIndex(0);
-    func_8021E6EC(D_803442E8, D_803442E8);
+    setTextScale(D_803442E8, D_803442E8);
     setTextRgba(0, 0, 0, 0xFF);
     drawTextAt(0x40, 0xCC, &D_80328548);
     flushSpriteDrawRequests();
-    func_8021E6EC(1.0, 1.0);
+    setTextScale(1.0, 1.0);
     setTextFontIndex(1);
 }

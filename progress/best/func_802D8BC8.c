@@ -23,7 +23,7 @@ s32 classifyAbsDistanceBand(s32, f32); /* matched callee */
 void animQueueBegin(s32); /* matched callee */
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void animQueueEnd(s32); /* matched callee */
-void func_803096C0(f32); /* matched callee */
+void accumulateFadeTimer(f32); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
 void getTargetElevation(void *, s32); /* matched callee */
 f32 getStatCurrent(void *); /* matched callee */
@@ -34,7 +34,7 @@ void computeHeadingDeltaToTarget(s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 s32 getObjectSlot(u8 *, M2C_UNK);                   /* extern */
-s32 func_802B01E0(u8 *, M2C_UNK);                   /* extern */
+s32 getAngleSectorEntry(u8 *, M2C_UNK);                   /* extern */
 M2C_UNK classifyOffsetBand(u8 *, M2C_UNK, s32 *, s32 *); /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 M2C_UNK func_8030888C(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, f32, s32); /* extern */
@@ -77,7 +77,7 @@ s32 func_802D8BC8(u8 *arg0, f32 arg1, f32 arg2) {
             s32 temp;
             spC0[3] = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             computeHeadingDeltaToTarget(spC0[3], func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
-            spC0[2] = func_802B01E0(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
+            spC0[2] = getAngleSectorEntry(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             spC0[3] = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             getApproxActorDistance((void *) spC0[3], func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
             spC0[1] = classifyAbsDistanceBand((s32) M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
@@ -121,7 +121,7 @@ s32 func_802D8BC8(u8 *arg0, f32 arg1, f32 arg2) {
         if (M2C_FIELD(arg0, u8 *, 0x7FC6) == 0) {
             M2C_FIELD(arg0, u8 *, 0x7FC6) = 1U;
             M2C_FIELD(arg0, f32 *, 0x7FC8) = arg1;
-            func_803096C0(arg1);
+            accumulateFadeTimer(arg1);
             temp_v0 = M2C_FIELD(arg0, u8 **, 0x14);
             M2C_FIELD((temp_v0 + 0x6D0), f32 *, 0x170) = (f32) (M2C_FIELD(temp_v0, f32 *, 0x32AC) - arg1);
         } else if (((arg1 - M2C_FIELD(arg0, f32 *, 0x7FC8)) >= 11.0f) && (M2C_FIELD(arg0, u8 *, 0x7FC5) == 0)) {

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u8 func_802BCC2C(void *); /* matched callee */
-void func_802E555C(s32); /* matched callee */
+void drawSubSlotOverlay(s32); /* matched callee */
 void drawScriptTrackHuds(s32 *); /* matched callee */
 u8 func_803096B0(void *); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
@@ -177,7 +177,7 @@ void func_802ACB2C(u8 *arg0) {
             temp_a0_2 = M2C_FIELD(var_s0_5, M2C_UNK **, 0x6F94);
             if ((temp_a0_2 != NULL) && (getVehicleActive(temp_a0_2) != 0))
             {
-                func_802E555C((s32) M2C_FIELD(var_s0_5, M2C_UNK **, 0x6F94));
+                drawSubSlotOverlay((s32) M2C_FIELD(var_s0_5, M2C_UNK **, 0x6F94));
             }
             var_s1 += 1;
             var_s0_5 += 4;
@@ -193,7 +193,7 @@ void func_802ACB2C(u8 *arg0) {
             temp_a0_3 = M2C_FIELD(__repair_phase_var_s0, M2C_UNK **, 0x6EEC);
             if ((temp_a0_3 != NULL) && (getVehicleActive(temp_a0_3) != 0))
             {
-                func_802E555C((s32) M2C_FIELD(__repair_phase_var_s0, M2C_UNK **, 0x6EEC));
+                drawSubSlotOverlay((s32) M2C_FIELD(__repair_phase_var_s0, M2C_UNK **, 0x6EEC));
             }
             var_s1 += 1;
             __repair_phase_var_s0 += 4;
@@ -202,12 +202,12 @@ void func_802ACB2C(u8 *arg0) {
     temp_s0 = arg0 + 0x365C;
     if (getVehicleActive(temp_s0) != 0)
     {
-        func_802E555C((s32) temp_s0);
+        drawSubSlotOverlay((s32) temp_s0);
     }
     temp_s0_2 = arg0 + 0x4E3C;
     if (getVehicleActive(temp_s0_2) != 0)
     {
-        func_802E555C((s32) temp_s0_2);
+        drawSubSlotOverlay((s32) temp_s0_2);
     }
     func_8031A79C(0);
     temp_s0_3 = arg0 + 0x70F8;

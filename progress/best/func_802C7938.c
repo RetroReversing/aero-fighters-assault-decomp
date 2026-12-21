@@ -6,7 +6,7 @@ extern u8 sMusicVolumeLevel;
 void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void func_802AFFF8(void *, f32);
-void func_802FA298(s32);
+void resetSubObjMtxAndCopy(s32);
 s32 getVehicleObj(void *);
 void math_mtx4Identity(float *);
 void getEntityPartMatrix(s32, s32, f32 *);
@@ -130,7 +130,7 @@ s32 func_802C7938(u8 *arg0, s32 arg1, f32 arg2, f32 unused_parameter) {
             mtxCopy(sp3C, arg0 + 0x94D4);
             mtxTranslateBy(sp3C, 0.0f, 50.0f, 0.0f);
             mtxRotateAxis((f32 *) sp3C, 0x40490FE0, 0x7A);
-            func_802FA298((s32) (*(u8 **) (arg0 + 0x14) + 0x10));
+            resetSubObjMtxAndCopy((s32) (*(u8 **) (arg0 + 0x14) + 0x10));
         }
         sp38 = (f32 *) (arg0 + 0x94D4);
         if (((PtrRec_arg0 *) arg0)->f9519 != 0) {

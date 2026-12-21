@@ -10,9 +10,9 @@ extern f32 D_80340EE8;
 extern f32 D_80340EEC;
 extern f32 D_80340EF0;
 extern f32 D_80340EF4;
-extern s32 func_802CE324;
-extern s32 func_802CE348;
-extern s32 func_802CE390;
+extern s32 drawGameStateFrame;
+extern s32 drawSlotBaseOverlay;
+extern s32 tickGameState;
 
 /* Sets up the stage viewport: rect, camera and draw callbacks, identity transform, 288x208 design scale, then resets the object in slot 2 if it passes its check. */ void setupStageViewport(u8 *stageState) {
     u8 *slot;
@@ -23,14 +23,14 @@ extern s32 func_802CE390;
     setChanRecordState(0, 1);
     setChanRegion(0, D_80340EE4 * 10.0f, D_80340EE8 * 10.0f, D_80340EEC * 10.0f, D_80340EF0 * 10.0f, 10.0f, D_80340EF4);
     setChanRect(0, 0x10, 0x130, 0x10, 0xE0);
-    setChanCallback(0, 1, &func_802CE324);
-    setChanCallback(0, 0, &func_802CE348);
+    setChanCallback(0, 1, &drawGameStateFrame);
+    setChanCallback(0, 0, &drawSlotBaseOverlay);
     math_mtx4Identity(stageState + 0x7174);
     /*__repair_chain_scope*/do { screenW = 0x120;
     screenH = 0xD0; } while (0);
     /*__repair_chain_scope*/do { *(f32 *)(stageState + 0x71B4) = (f32)screenW / 288.0f; } while (0);
     *(f32 *)(stageState + 0x71B8) = (f32)screenH / 208.0f;
-    setChanCallback(1, 1, &func_802CE390);
+    setChanCallback(1, 1, &tickGameState);
     *(s32 *)(stageState + 0x65B4) = 5;
     if (getVehicleActive(getObjectSlot(stageState, 2)) != 0) {
         slot = getObjectSlot(stageState, 2);

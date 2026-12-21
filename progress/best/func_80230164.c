@@ -1,4 +1,4 @@
-s8 func_802306D0();
+s8 digitCharOrSpace();
 void func_80230164(s32 arg0, u16 arg1, s32 *arg2, s32 arg3, s32 arg4, volatile unsigned int arg5, s32 arg6)
 {
   u32 guard_value;
@@ -81,7 +81,7 @@ void func_80230164(s32 arg0, u16 arg1, s32 *arg2, s32 arg3, s32 arg4, volatile u
           if (var_v0 > 0)
         {
           temp_hi = var_s6 % arg1;
-          temp_v0 = func_802306D0(var_a1);
+          temp_v0 = digitCharOrSpace(var_a1);
           *((s8 *) (arg3 + var_s3)) = temp_v0;
           var_s3 -= 1;
           temp_hi &= 0xFFFF;
@@ -112,7 +112,7 @@ void func_80230164(s32 arg0, u16 arg1, s32 *arg2, s32 arg3, s32 arg4, volatile u
         if (var_v0 > 0)
         {
           temp_hi_2 = var_s6 % ((s32) arg1);
-          temp_v0_2 = func_802306D0(temp_hi_2, 0x2D, var_a2);
+          temp_v0_2 = digitCharOrSpace(temp_hi_2, 0x2D, var_a2);
           *((s8 *) var_s0) = temp_v0_2;
           var_s6 = ((s32) (var_s6 - (temp_hi_2))) / ((s32) arg1);
           var_s3 -= 1;

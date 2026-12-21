@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 void allocAligned8(s32); /* matched callee */
-s32 __ull_rshift(s32, u32);       /* extern */
+s32 u64ShiftRight(s32, u32);       /* extern */
 void readStreamBytes(void *, s32 *, s32);          /* extern */
 s32 copyStreamData();    /* extern */
 void *uvMemAlloc();        /* extern */
@@ -79,42 +79,42 @@ void *func_80227458(s32 arg0) {
     var_s3 = 0;
     var_s4 = 0;
     copyStreamData(sp80, arg0, 4);
-    temp_ret = __ull_rshift(sp80[0], sp80[1]);
+    temp_ret = u64ShiftRight(sp80[0], sp80[1]);
     temp_v1 = (u32) (u64) temp_ret;
     sp80[0] = temp_ret;
     sp80[1] = temp_v1;
     sp9A = 0;
     do { temp_a3 = arg0; } while (0);
-    sp9A = (u16) (u32) (u64) __ull_rshift(0, temp_v1 & 0xFFFF0000);
+    sp9A = (u16) (u32) (u64) u64ShiftRight(0, temp_v1 & 0xFFFF0000);
     temp_a1 = temp_a3 + 4;
     arg0 = temp_a1;
     sp98 = (u16) sp80[1];
     copyStreamData(sp80, temp_a1, 4);
-    temp_a1 = __ull_rshift(sp80[0], sp80[1]);
+    temp_a1 = u64ShiftRight(sp80[0], sp80[1]);
     temp_v1_2 = (u32) (u64) temp_a1;
     sp80[0] = temp_a1;
     sp80[1] = temp_v1_2;
     temp_a3_2 = arg0;
-    sp96 = (u16) (u32) (u64) __ull_rshift(0, temp_v1_2 & 0xFFFF0000);
+    sp96 = (u16) (u32) (u64) u64ShiftRight(0, temp_v1_2 & 0xFFFF0000);
     temp_a1_2 = temp_a3_2 + 4;
     arg0 = temp_a1_2;
     sp94 = (u16) sp80[1];
     copyStreamData(sp80, temp_a1_2, 4);
-    temp_ret_3 = __ull_rshift(sp80[0], sp80[1]);
+    temp_ret_3 = u64ShiftRight(sp80[0], sp80[1]);
     temp_v1_3 = (u32) (u64) temp_ret_3;
     sp80[0] = temp_ret_3;
     sp80[1] = temp_v1_3;
     temp_a3_3 = arg0;
-    sp92 = (u16) (u32) (u64) __ull_rshift(0, temp_v1_3 & 0xFFFF0000);
+    sp92 = (u16) (u32) (u64) u64ShiftRight(0, temp_v1_3 & 0xFFFF0000);
     temp_a1_3 = temp_a3_3 + 4;
     arg0 = temp_a1_3;
     sp90 = (u16) sp80[1];
     copyStreamData(sp80, temp_a1_3, 4);
-    temp_ret_4 = __ull_rshift(sp80[0], sp80[1]);
+    temp_ret_4 = u64ShiftRight(sp80[0], sp80[1]);
     temp_v1_4 = (u32) (u64) temp_ret_4;
     sp80[0] = temp_ret_4;
     sp80[1] = temp_v1_4;
-    sp8E = (u16) (u32) (u64) __ull_rshift(0, temp_v1_4 & 0xFFFF0000);
+    sp8E = (u16) (u32) (u64) u64ShiftRight(0, temp_v1_4 & 0xFFFF0000);
     arg0++;
     arg0++;
     temp_v0 = uvMemAlloc(0x18, 4);

@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK systemHeapFree(void *);
-M2C_UNK func_80320CB0();
+M2C_UNK stopObjSoundEmitter();
 extern M2C_UNK gSubObjBlockVtable;
 
 /* Destroys a sub-object block: switches it to gSubObjBlockVtable, runs the common teardown, and frees the block when freeFlags bit 0 is set. */
 void destroySubObjBlockCore(void *block, s32 freeFlags) {
     if (block != NULL) {
         M2C_FIELD(block, M2C_UNK **, 0x7C) = &gSubObjBlockVtable;
-        func_80320CB0();
+        stopObjSoundEmitter();
         if (freeFlags & 1) {
             systemHeapFree(block);
         }

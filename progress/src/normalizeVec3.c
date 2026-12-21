@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8023CE00(f32, f32);                        /* extern */
+f32 sqrtf(f32, f32);                        /* extern */
 extern f32 vecNormalizeEpsilon;
 
 /* Normalizes the f32 vector at vec in place and returns its length; a vector shorter than vecNormalizeEpsilon is zeroed instead. */ f32 normalizeVec3(void *vec) {
@@ -24,7 +24,7 @@ extern f32 vecNormalizeEpsilon;
     x = M2C_FIELD(vec, f32 *, 0);
     y = M2C_FIELD(vec, f32 *, 4);
     z = M2C_FIELD(vec, f32 *, 8);
-    len = func_8023CE00((x * x) + (y * y) + (z * z), x);
+    len = sqrtf((x * x) + (y * y) + (z * z), x);
     if (len < vecNormalizeEpsilon) {
         M2C_FIELD(vec, f32 *, 0) = 0.0f;
         M2C_FIELD(vec, f32 *, 4) = 0.0f;

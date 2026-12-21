@@ -21,7 +21,7 @@ M2C_UNK math_mtx4Mult(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK mtxTranslateBy(void *, M2C_UNK, f32, f32);   /* extern */
 M2C_UNK uvSprtDraw(s32);                         /* extern */
 M2C_UNK applySpriteProps(); /* extern */
-f32 func_80234B48(f32);                             /* extern */
+f32 absFloat(f32);                             /* extern */
 M2C_UNK projectPointByMtx(M2C_UNK *, f32 *, f32 *, M2C_UNK *, f32, f32, f32); /* extern */
 M2C_UNK func_802B459C(s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_802BBCB4(void *, M2C_UNK32, M2C_UNK *, f32 *, f32 *); /* extern */
@@ -29,7 +29,7 @@ M2C_UNK mtxGetPosAndAngles(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f
 f32 calcAngularDistance(M2C_UNK *, M2C_UNK *);            /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 f32 func_802E6DCC(void *);                          /* extern */
-f32 func_802E6E2C(void *);                          /* extern */
+f32 getObjTiltRadians(void *);                          /* extern */
 f32 fastSin(f32);                             /* extern */
 s32 startSoundEmitter(void *, void *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK setVehicleSlotFlag(void *, void *, M2C_UNK);     /* extern */
@@ -313,11 +313,11 @@ block_34:
         temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 4);
         temp_s0_8 = M2C_FIELD(temp_v1_2, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_s0_8, M2C_UNK (**)(void *, void *), 0x64)(M2C_FIELD(temp_s0_8, s16 *, 0x60) + temp_v1_2, M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8);
-        mtxRotateAxis(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, -func_802E6E2C(M2C_FIELD(arg0, M2C_UNK **, 4)), 0x7A);
+        mtxRotateAxis(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, -getObjTiltRadians(M2C_FIELD(arg0, M2C_UNK **, 4)), 0x7A);
         mtxGetPosAndAngles(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, &sp284, &sp284, &sp284, &sp280, &sp27C, &sp278);
         sp140 = 4.0f * sp44;
         fastSin(sp27C);
-        mtxTranslateBy(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, 0, sp14C, -func_80234B48(fastSin(sp27C + D_803417F8)) * sp140);
+        mtxTranslateBy(M2C_FIELD(arg0, M2C_UNK **, 0x220) + 8, 0, sp14C, -absFloat(fastSin(sp27C + D_803417F8)) * sp140);
         M2C_FIELD(arg0, M2C_UNK **, 0x220) = (void *) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x220), M2C_UNK **, 0x48);
         temp_ft1 = (s32) ((sp274 * 144.0f) + 144.0f);
         temp_ft0 = (s32) ((sp270 * 104.0f) + 104.0f);

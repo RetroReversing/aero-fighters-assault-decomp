@@ -1,7 +1,7 @@
 void mtxCopy(void *, void *);
 void mtxRotateVec3(void *, void *, void *);
 void f32Sqrt(void);
-void func_80234D04(void *, void *, f32);
+void scaleVec3(void *, void *, f32);
 void captureObjMatrix(s8 *);
 void setObjScale(void *, f32);
 void func_802957F8(void *, f32);
@@ -125,7 +125,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                   sp78[1] = *(f32 *)(arg0 + 0x84) * arg2;
                   mtxRotateVec3(arg0 + 0xC, sp6C, sp78);
               }
-              func_80234D04(&sp84, sp6C, -*(f32 *)(arg0 + 0xD8));
+              scaleVec3(&sp84, sp6C, -*(f32 *)(arg0 + 0xD8));
               *(f32 *)(arg0 + 0xB8) = *(f32 *)(arg0 + 0xB8) + sp84;
               *(f32 *)(arg0 + 0xBC) = *(f32 *)(arg0 + 0xBC) + sp88;
               *(f32 *)(arg0 + 0xC0) = *(f32 *)(arg0 + 0xC0) + sp8C;

@@ -4,7 +4,7 @@ s32 uvDobjGetPosm();
 s32 uvDobjSetFlags();
 s32 mtxTranslateBy();
 s32 spawnBossPart();
-s32 func_802C572C();
+s32 setSubObjMatrix();
 s32 setBossPattern();
 s32 func_802D6EA0();
 s32 math_mtx4Identity();
@@ -47,9 +47,9 @@ void func_80314FC4(u8 *arg0_in)
       }
       math_mtx4Identity(sp34);
       mtxTranslateBy(sp34, 0, 0x41200000, 0xC0A00000);
-      func_802C572C(arg0 + 0x2AC, sp34);
-      func_802C572C(arg0 + 0x768, sp34);
-      func_802C572C(arg0 + 0xC24, sp34);
+      setSubObjMatrix(arg0 + 0x2AC, sp34);
+      setSubObjMatrix(arg0 + 0x768, sp34);
+      setSubObjMatrix(arg0 + 0xC24, sp34);
       idx = arg0[0xDBA];
     }
     arg0[0xDB9] = D_8032B594[idx];

@@ -10,10 +10,10 @@ s32 setObjEffectKind(s32, s32, s32);
 s32 scaleChildObjIfKind1(s32, f32);
 s32 func_802957F8(s32, f32);
 s32 refreshObjDobjState(s32, s32);
-s32 func_80295898(s32, f32, f32, s32);
+s32 setObjVec4Xyz(s32, f32, f32, s32);
 s32 func_802958C0(s32, f32);
 s32 func_802958CC(s32, f32);
-s32 func_802958D8(s32, f32, f32, f32);
+s32 setObjVec3(s32, f32, f32, f32);
 
 void func_802C1660(u8 *arg0, f32 arg1, s32 arg2)
 {
@@ -50,10 +50,10 @@ void func_802C1660(u8 *arg0, f32 arg1, s32 arg2)
         if (temp_v0_2 != 0)
         {
             refreshObjDobjState(temp_v0_2, 0x63);
-            func_80295898(*var_s0, *(f32 *)((s8 *)sp9C[0] + var_s1) * (__repair_pin_0 = 2.0f), 0.0f, *(s32 *)((s8 *)sp9C[1] + var_s1));
+            setObjVec4Xyz(*var_s0, *(f32 *)((s8 *)sp9C[0] + var_s1) * (__repair_pin_0 = 2.0f), 0.0f, *(s32 *)((s8 *)sp9C[1] + var_s1));
             func_802958C0(*var_s0, 5.0f);
             func_802958CC(*var_s0, 5.0f);
-            func_802958D8(*var_s0, 0.0f, 0.0f, temp_fs5);
+            setObjVec3(*var_s0, 0.0f, 0.0f, temp_fs5);
         }
         var_s1 += 4;
     }

@@ -3,7 +3,7 @@ s32 stopEmitterSlot(s32, void *);
 s32 setEmitterVolumeIfValid(s32, void *, f32);
 s32 setMixerChannelGain(s32, void *, f32);
 s32 sumVarArgs(s32, s32, s32);
-s32 func_80305E70(s32);
+s32 getEngineSoundParam(s32);
 u8 getObjSoundTableEntry(void *, s32);
 f32 getObjSoundParam(void *, s32);
 s32 getSoundRange(void *, s32);
@@ -28,7 +28,7 @@ extern s32 sGameState;
     getSoundRange(obj, 1);
     rate = getSemitoneRatio(obj, getSoundEmitterValue(obj, 1));
     if (playing && (soundId != 0xFF)) {
-        if (startSoundEmitter(sGameState + 0x8F4, obj + 0x64, soundId, sumVarArgs(func_80305E70(*(s32 *)(obj + 0x4C)), 0x320, 0), 8) != 0) {
+        if (startSoundEmitter(sGameState + 0x8F4, obj + 0x64, soundId, sumVarArgs(getEngineSoundParam(*(s32 *)(obj + 0x4C)), 0x320, 0), 8) != 0) {
             setEmitterVolumeIfValid(sGameState + 0x8F4, obj + 0x64, gain);
             setMixerChannelGain(sGameState + 0x8F4, obj + 0x64, rate);
         }

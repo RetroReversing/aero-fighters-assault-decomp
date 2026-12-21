@@ -13,10 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK debugPrint(M2C_UNK *);                   /* extern */
-M2C_UNK func_80202F38();                            /* extern */
+M2C_UNK updateActiveEmitters();                            /* extern */
 extern M2C_UNK sStrSoundEnd;
 
+/* Logs the sound-end marker, then updates the active sound emitters. */
 void soundEnd(void) {
     debugPrint(&sStrSoundEnd);
-    func_80202F38();
+    updateActiveEmitters();
 }

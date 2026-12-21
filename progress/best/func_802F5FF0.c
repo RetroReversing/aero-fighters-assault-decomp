@@ -33,7 +33,7 @@ void func_802F5FF0(Arg0 *arg0) {
     setTextRgba(0x58, 0x80, 0xF8, 0xFF);
     drawTextAt(0x30, 0x80, &D_80328880);
     setTextFontIndex(0);
-    func_8021E6EC(0.8999999761581421, 0.8999999761581421);
+    setTextScale(0.8999999761581421, 0.8999999761581421);
     setTextRgba(0, 0, 0, 0xFF);
     if (D_80348230 == 0) {
         D_80348230 = 1;

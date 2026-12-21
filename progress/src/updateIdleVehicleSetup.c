@@ -1,5 +1,5 @@
-void func_802AFEC8(u8 *, s32, s32);
-unsigned short func_803096C0(f32);
+void setSlotFieldValue(u8 *, s32, s32);
+unsigned short accumulateFadeTimer(f32);
 void setModeFlagBit(s32);
 u8 getVehicleActive(void *);
 s32 getObjectSlot(u8 *, s32);
@@ -32,8 +32,8 @@ s32 updateIdleVehicleSetup(u8 *obj, f32 progress, s32 unk2)
   while (i != 0x10);
   if (allIdle != 0)
   {
-    func_802AFEC8(*((u8 **) (obj + 0x14)), getObjectSlot(*((u8 **) (obj + 0x14)), 1), 5);
-    func_803096C0(progress);
+    setSlotFieldValue(*((u8 **) (obj + 0x14)), getObjectSlot(*((u8 **) (obj + 0x14)), 1), 5);
+    accumulateFadeTimer(progress);
     v1 = (*((u8 **) (obj + 0x14))) + 0x6D0;
     {
       f32 f = *((f32 *) ((*((u8 **) (obj + 0x14))) + 0x32AC));

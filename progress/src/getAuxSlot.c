@@ -1,17 +1,17 @@
-s32 getAuxSlot(s32 arg0, s32 arg1)
+/* Returns the address of aux slot 1 or 2 under base, or 0 for any other index. */ s32 getAuxSlot(s32 base, s32 slotIndex)
 {
-    s32 ret;
+    s32 offset;
 
-    switch (arg1) {
+    switch (slotIndex) {
     case 1:
-        ret = arg0 + 0x4B88;
+        offset = base + 0x4B88;
         break;
     case 2:
-        ret = arg0 + 0x6368;
+        offset = base + 0x6368;
         break;
     default:
-        ret = 0;
+        offset = 0;
         break;
     }
-    return ret;
+    return offset;
 }

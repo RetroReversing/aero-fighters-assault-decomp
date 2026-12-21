@@ -1,6 +1,6 @@
 s32 alLink();
 s32 alUnlink();
-s32 fault_assert();
+s32 faultAssert();
 s32 osPiStartDma();
 s32 osVirtualToPhysical();
 extern s32 gAudioMsgPending;
@@ -57,7 +57,7 @@ s32 audioDmaRequest(u32 arg0_in_in, s32 arg1, s32 arg2)
 
   if (temp_s0 == NULL)
   {
-    fault_assert("dmaPtr", "_audiomgr.c", 0x21A);
+    faultAssert("dmaPtr", "_audiomgr.c", 0x21A);
   }
   *((void **) (((char *) gAudioListHead) + 8)) = (void *) (*((void **) (((char *) temp_s0) + 0)));
   alUnlink(temp_s0);

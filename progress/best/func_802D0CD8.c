@@ -31,7 +31,7 @@ void func_802D2768(void *, unsigned short); /* matched callee */
 void setSubObjectTimer(void *, f32); /* matched callee */
 void setVehicleVelocity(void *, f32); /* matched callee */
 void setSubObjectValue(void *, s32); /* matched callee */
-void func_802D4034(void *, s32); /* matched callee */
+void setTrackerTarget(void *, s32); /* matched callee */
 void func_802D4050(void *, char); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, f32, M2C_UNK *);     /* extern */
 M2C_UNK spawnBlastIfClear(u8 *, M2C_UNK *);             /* extern */
@@ -233,7 +233,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
         }
         if ((((Rec_func_802D0CD8_arg0 *) arg0)->m19C) != 0) {
             func_80318C84((((Rec_func_802D0CD8_arg0 *) arg0)->m19C), arg0);
-            func_802D4034(sp38, getVehicleObj((((Rec_func_802D0CD8_arg0 *) arg0)->m19C)));
+            setTrackerTarget(sp38, getVehicleObj((((Rec_func_802D0CD8_arg0 *) arg0)->m19C)));
         } else {
             if ((((Rec_func_802D0CD8_arg0 *) arg0)->m1A4) != 0) {
                 setSubObjectValue(sp38, (((Rec_func_802D0CD8_arg0 *) arg0)->m1A4));

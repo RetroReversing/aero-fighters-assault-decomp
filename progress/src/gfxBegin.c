@@ -7,7 +7,7 @@ typedef struct {
     u32 w1;
 } Gfx;
 
-void func_8022818C(void);
+void resetLightCounts(void);
 void resetXformDefaults(void *);
 void dispatchAudioEvent(s32, s32);
 void advanceActiveKeyframeSeqs(void);
@@ -63,7 +63,7 @@ void gfxBegin(void)
     advanceActiveKeyframeSeqs();
     func_802333B0();
     swapGeomVtxBuffer(1);
-    func_8022818C();
+    resetLightCounts();
     *(s32 *)((s8 *)&gDrawBufferAccumA + gActiveDrawBuf * 4) = 0;
     *(s32 *)((s8 *)&gDrawBufferAccumB + gActiveDrawBuf * 4) = 0;
     *(s32 *)((s8 *)&D_80273BA8 + gActiveDrawBuf * 4) = 0;

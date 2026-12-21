@@ -1,10 +1,10 @@
-s32 charToDigit(u8 arg0)
+/* Converts an ASCII character '0'..'9' to its value; any other character gives 0. */ s32 charToDigit(u8 ch)
 {
-  s32 temp_t6;
-  temp_t6 = ((((((((((arg0 & 0xFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF;
-  if ((temp_t6 >= 0x30) && (temp_t6 < 0x3A))
+  s32 c;
+  c = ((((((((((ch & 0xFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF;
+  if ((c >= 0x30) && (c < 0x3A))
   {
-    return temp_t6 - 0x30;
+    return c - 0x30;
   }
   return 0;
 }

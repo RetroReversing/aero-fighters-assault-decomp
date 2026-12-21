@@ -1,7 +1,7 @@
 typedef struct { s32 w[16]; } Blk16;
 
 void func_80228CE0(void);
-s32 func_80228CF0(void);
+s32 getCurrentMtxSlot(void);
 void popMstack(void);
 s16 checkPointInZoneBox(f32, f32, s32, s32, void *);
 void dbMstackPush(void *);
@@ -69,7 +69,7 @@ spCC[2] = var_ft2;
             var_s2 += 1;
             if (var_s0 != 0) {
                 gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (var_s3 << 0x18);
-                var_v1 = checkPointInZoneBox(arg0, arg1, arg2, func_80228CF0(), temp_s4);
+                var_v1 = checkPointInZoneBox(arg0, arg1, arg2, getCurrentMtxSlot(), temp_s4);
             } else {
                 var_v1 = -1;
             }

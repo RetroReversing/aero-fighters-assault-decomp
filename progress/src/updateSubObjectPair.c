@@ -3,7 +3,7 @@ s32 func_802E557C(void *, f32, s32);
 s32 updateSubObjectFire(void *, f32, s32);
 s32 func_802E756C(void *, s32);
 s32 getVehicleActive(void *);
-s32 func_80318C8C(void *);
+s32 isObjField0F4Set(void *);
 s32 func_80319210(void *);
 extern u8 gSubCycleStarted;
 extern u8 gSubCycleDone;
@@ -19,7 +19,7 @@ void updateSubObjectPair(u8 *actor)
       func_802E455C((actor + 0x365C), ((*(f32 *)((s8 *)actor + 0x32A8))), (*(s32 *)((s8 *)actor + 0x32B0)));
     }
     updateSubObjectFire((actor + 0x365C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0)));
-    if (func_80318C8C((actor + 0x365C)) == 1)
+    if (isObjField0F4Set((actor + 0x365C)) == 1)
     {
       gSubCycleStarted = 1;
     }

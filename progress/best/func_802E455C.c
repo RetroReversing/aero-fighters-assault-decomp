@@ -16,20 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80223F4C(s32, s32); /* matched callee */
+f32 getSelectorTableFloat(s32, s32); /* matched callee */
 void f32Sqrt(void); /* matched callee */
-f32 func_80234B48(f32); /* matched callee */
+f32 absFloat(f32); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
 f32 func_802D2554(void *); /* matched callee */
 u8 func_802D26F0(void *); /* matched callee */
 void func_802D26F8(void *, unsigned short); /* matched callee */
-void func_802D273C(void *, f32, f32, f32); /* matched callee */
+void setObjPosition(void *, f32, f32, f32); /* matched callee */
 void setVehicleVelocity(void *, f32); /* matched callee */
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void computeHeadingDeltaToTarget(s32, s32); /* matched callee */
 s32 getObjectSlot(void *, M2C_UNK);                 /* extern */
 s32 classifyAbsDistanceBand(void *, f32);                     /* extern */
-s32 func_802B01E0(void *, M2C_UNK);                 /* extern */
+s32 getAngleSectorEntry(void *, M2C_UNK);                 /* extern */
 M2C_UNK classifyOffsetBand(void *, f32, s32 *, s32 *);   /* extern */
 f32 angleDelta(f32, f32);                        /* extern */
 M2C_UNK func_802E327C(void *, f32, f32);            /* extern */
@@ -149,8 +149,8 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
     if (sp70 == 7) {
         spD6 = 0;
     }
-    sp6C = func_80223F4C(M2C_FIELD(arg0, s32 *, 0x20), 0);
-    temp_fv0_2 = func_80223F4C(M2C_FIELD(arg0, s32 *, 0x20), 1);
+    sp6C = getSelectorTableFloat(M2C_FIELD(arg0, s32 *, 0x20), 0);
+    temp_fv0_2 = getSelectorTableFloat(M2C_FIELD(arg0, s32 *, 0x20), 1);
     temp_v0 = M2C_FIELD(arg0, u8 *, 0x1D);
     do { if ((temp_v0 != 0) && (spD6 == 0) && ((temp_fv0_2 != 0.0f) || (sp6C != 0.0f))) {
         temp_t7 = spD6 != 0;
@@ -163,7 +163,7 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
                 if (func_802AEE00(gVehicleManager) != 0) {
                     temp_t7 = getObjectSlot(gVehicleManager, 1);
                     computeHeadingDeltaToTarget(temp_t7, func_802AEE00(gVehicleManager));
-                    sp5C = func_802B01E0(gVehicleManager, unset_f0);
+                    sp5C = getAngleSectorEntry(gVehicleManager, unset_f0);
                     temp_t7 = getObjectSlot(gVehicleManager, 1);
                     sp58 = classifyAbsDistanceBand(gVehicleManager, getApproxActorDistance(temp_t7, func_802AEE00(gVehicleManager)));
                     temp_t7 = getObjectSlot(gVehicleManager, 1);
@@ -236,7 +236,7 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
         }
         temp_fa0_2 = -angleDelta(M2C_FIELD(arg0, f32 *, 0xB0), var_fv0);
         M2C_FIELD(arg0, f32 *, 0x9C) = temp_fa0_2;
-        if (func_80234B48(temp_fa0_2) < D_80343E54) {
+        if (absFloat(temp_fa0_2) < D_80343E54) {
             M2C_FIELD(arg0, f32 *, 0x9C) = __repair_fzero;
         }
         M2C_FIELD(arg0, f32 *, 0xA0) = (f32) ((M2C_FIELD(arg0, f32 *, 0x5CC) - M2C_FIELD(arg0, f32 *, 0xAC)) * D_80343E58[0]);
@@ -259,7 +259,7 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
         if (var_fa0_2 < -1.0f) {
             var_fa0_2 = -1.0f;
         }
-        func_802D273C(M2C_FIELD(arg0, M2C_UNK **, 0xC), M2C_FIELD(arg0, f32 *, 0x9C), var_fa0_2, 0.0f);
+        setObjPosition(M2C_FIELD(arg0, M2C_UNK **, 0xC), M2C_FIELD(arg0, f32 *, 0x9C), var_fa0_2, 0.0f);
         return;
     }
     if (M2C_FIELD(arg0, u8 *, 0x1D) != 0) {

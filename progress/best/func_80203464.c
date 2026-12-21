@@ -3,7 +3,7 @@ s32 alSndpSetPan();
 s32 alSndpSetPitch();
 s32 alSndpSetVol();
 s32 debugPrint();
-s32 fault_assert();
+s32 faultAssert();
 s32 func_80234E90();
 extern void *gSfxPlayer;
 extern char sFmtUpdatingVoiceOnObject[];
@@ -34,14 +34,14 @@ void func_80203464(s32 arg0)
   var_v1 = ((__repair_record_temp_a0 *) temp_a0)->field_AD;
   if (((s32) var_v1) >= 0x10)
   {
-    fault_assert("_aemits[ object ]. playVoice < AUD_NSFX_VOICES", "_aobj.c", 0x453);
+    faultAssert("_aemits[ object ]. playVoice < AUD_NSFX_VOICES", "_aobj.c", 0x453);
     temp_a0 = (*__base_D_80256DE4) + arg0;
     var_v1 = ((__repair_record_temp_a0 *) temp_a0)->field_AD;
   }
   __base_D_8025B988 = &gSfxSndHandles;
   if ((*((s16 *) ((*__base_D_8025B988) + (var_v1 * 2)))) < (temp_a2 * 0))
   {
-    fault_assert("sfxId[ _aemits[ object ]. playVoice] >= 0", "_aobj.c", 0x454);
+    faultAssert("sfxId[ _aemits[ object ]. playVoice] >= 0", "_aobj.c", 0x454);
     temp_a0 = (*__base_D_80256DE4) + arg0;
   }
   if (((s32) ((__repair_record_temp_a0 *) temp_a0)->field_AE) < 0x80)
@@ -50,14 +50,14 @@ void func_80203464(s32 arg0)
   }
   else
   {
-    fault_assert("( ALPan ) _aemits[ object ]. playPan <= 127", "_aobj.c", 0x456);
+    faultAssert("( ALPan ) _aemits[ object ]. playPan <= 127", "_aobj.c", 0x456);
     var_a1 = *((s16 *) (((*((u8 *) (((char *) ((*__base_D_80256DE4) + arg0)) + 0xAD))) * 2) + (*__base_D_8025B988)));
   }
   func_80234E90(gSfxPlayer, var_a1);
   temp_a0 = gSfxPlayer;
   if (((__repair_record_temp_a0 *) temp_a0)->field_3C == (-1))
   {
-    fault_assert("sndp -> target != -1", 0x45A);
+    faultAssert("sndp -> target != -1", 0x45A);
   }
   alSndpSetVol(temp_a0, *((s16 *) (((char *) ((*__base_D_80256DE4) + arg0)) + 0xA6)));
   alSndpSetPitch(gSfxPlayer, *((s32 *) (((char *) ((*__base_D_80256DE4) + arg0)) + 0x9C)));

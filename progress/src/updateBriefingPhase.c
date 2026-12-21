@@ -23,12 +23,12 @@ void stopAllPortRumble(void); /* matched callee */
 s16 func_8028FAFC(void *); /* matched callee */
 void setSubSlotState(void *, unsigned short); /* matched callee */
 void setSpathObjActive(void *, u8); /* matched callee */
-void func_802D1AD0(void); /* matched callee */
+void initSlotBaseOnce(void); /* matched callee */
 void initWaveTables(void); /* matched callee */
 void resetSlotPair(s32 *); /* matched callee */
 void updateScriptTracks(s32 *, s32); /* matched callee */
-void func_80317CF8(void); /* matched callee */
-void func_80320C88(void); /* matched callee */
+void initVehicleManager(void); /* matched callee */
+void seedGameStateOnce(void); /* matched callee */
 M2C_UNK updateControllerChannels();                            /* extern */
 void loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
@@ -69,10 +69,10 @@ extern u8 sGameMode;
         if (sGameMode == 0x10) {
             freeObjDobjs(briefing + 0x78);
         }
-        func_80320C88();
+        seedGameStateOnce();
         initWaveTables();
-        func_80317CF8();
-        func_802D1AD0();
+        initVehicleManager();
+        initSlotBaseOnce();
         obj = M2C_FIELD(briefing, M2C_UNK **, 0x65FC);
         stepParam = *(f32 *)(briefing + 0x32A8);
         M2C_FIELD((M2C_FIELD(obj, M2C_UNK **, 0x6C)), M2C_UNK (**)(void *, void *, f32, void *), 0x24)(M2C_FIELD((M2C_FIELD(obj, M2C_UNK **, 0x6C)), s16 *, 0x20) + obj, briefing, stepParam, (M2C_FIELD(obj, M2C_UNK **, 0x6C)));

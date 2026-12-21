@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocAligned8(M2C_UNK);                         /* extern */
-M2C_UNK fault_assert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK faultAssert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK allocSubsystemState(s32);                         /* extern */
 extern M2C_UNK sAllocAssert8Expr;
 extern M2C_UNK sAllocAssert8File;
@@ -27,7 +27,7 @@ extern s32 gPoolBytesUsed;
     newObj = allocAligned8(0x1308);
     *outObj = newObj;
     if (newObj == 0) {
-        fault_assert(&sAllocAssert8Expr, &sAllocAssert8File, 0x2E);
+        faultAssert(&sAllocAssert8Expr, &sAllocAssert8File, 0x2E);
     }
     obj = *outObj;
     if (obj != 0) {

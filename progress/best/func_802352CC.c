@@ -24,7 +24,7 @@ s32 alSynSetPitch(s32, void *, f32);            /* extern */
 s32 alSynSetVol();
 s32 alSynStartVoice();
 s32 alSynStopVoice();
-s32 func_80235240();
+s32 removeEventsForState();
 extern f64 gAudioS32MaxF64;
 extern f64 gAudioPitchMinF64;
 extern f32 gAudioPitchMinF32;
@@ -136,7 +136,7 @@ void func_802352CC(void *arg0_in) {
                         alSynStopVoice((*(s32 *)((s8 *)arg0 + 0x38)), temp_s5);
                         alSynFreeVoice((*(s32 *)((s8 *)arg0 + 0x38)), temp_s5);
                         sp4C = var_s4;
-                        func_80235240();
+                        removeEventsForState();
                         goto block_45;
                     }
                 }
@@ -199,7 +199,7 @@ void func_802352CC(void *arg0_in) {
                 alSynStopVoice((*(s32 *)((s8 *)arg0 + 0x38)), temp_s5);
                 do { do { alSynFreeVoice((*(s32 *)((s8 *)arg0 + 0x38)), temp_s5); } while (0); } while (0);
                 sp4C = var_s4;
-                func_80235240();
+                removeEventsForState();
                 goto block_45;
             block_45:
                 ((__repair_record_temp_s5*)temp_s5)->field_28 = 0;

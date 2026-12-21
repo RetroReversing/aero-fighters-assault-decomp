@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80223F4C(s32, s32); /* matched callee */
+f32 getSelectorTableFloat(s32, s32); /* matched callee */
 s32 isButtonJustPressed(s32, s32); /* matched callee */
 f32 getSlotBaseFloat(void *); /* matched callee */
 M2C_UNK updateControllerChannels();                     /* extern */
@@ -71,8 +71,8 @@ s32 func_802F7A50(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     M2C_FIELD(arg0, f32 *, 0xCC) = (f32) (M2C_FIELD(arg0, f32 *, 0xCC) - arg2);
     { f32 sp34; if (temp_v0 == 0xC) {
         sp38 = *(Blob68 *)&D_80328B20;
-        sp34 = func_80223F4C(0, 0);
-        temp_fv0 = func_80223F4C(0, 1);
+        sp34 = getSelectorTableFloat(0, 0);
+        temp_fv0 = getSelectorTableFloat(0, 1);
         if (temp_fv0 > 0.0f) {
             var_fv1 = temp_fv0;
         } else {

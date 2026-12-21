@@ -7,7 +7,7 @@ s32 triggerEmitter(s32);
 unsigned int debugPrintf(void *, ...);
 s32 allocSoundSlot(s32, void *, s32, s32, s32);
 s32 isEmitterRefValid(s32, void *);
-s32 func_80302D78(s32, s32);
+s32 getParamTableByte(s32, s32);
 extern char D_8032A284[];
 extern char D_8032A2B0[];
 extern char D_8032A2D4[];
@@ -38,7 +38,7 @@ extern f64 D_80345808;
       }
       if (1)
       {
-        if (func_80302D78(pool, soundModel) != 0)
+        if (getParamTableByte(pool, soundModel) != 0)
         {
           return 0;
         }

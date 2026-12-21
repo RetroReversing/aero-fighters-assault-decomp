@@ -1,6 +1,6 @@
 void *allocAligned8(s32);
-s32 fault_assert(s32 *, s32 *, s32);
-s32 func_8028D20C(void *);
+s32 faultAssert(s32 *, s32 *, s32);
+s32 allocIfNull568(void *);
 void *systemHeapMalloc(s32);
 s32 allocInitSubObjectHdr(void *);
 extern s32 D_80325190;
@@ -19,14 +19,14 @@ void allocPoolSubObject(void **slot)
   *slot = temp_v0;
   if (temp_v0 == NULL)
   {
-    fault_assert(&D_80325190, &D_80325198, 0x2E);
+    faultAssert(&D_80325190, &D_80325198, 0x2E);
   }
   obj = *slot;
   if ((obj != NULL) && ((obj != NULL) || ((temp_v0_2 = systemHeapMalloc(0x2AC), obj = temp_v0_2, temp_v0_2 != NULL))))
   {
     allocInitSubObjectHdr(obj);
     *((s32 **) (((char *) obj) + 0x6C)) = &D_80346B30;
-    func_8028D20C(obj + 0x70);
+    allocIfNull568(obj + 0x70);
   }
   gPoolBytesUsed += 0x2AC;
 }

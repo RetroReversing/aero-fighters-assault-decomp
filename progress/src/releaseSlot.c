@@ -16,6 +16,6 @@ typedef s32 M2C_UNK32;
 
 s32 setSlotState();
 
-void releaseSlot(s32 arg0) {
-    setSlotState(arg0, 0);
+/* Marks a slot as free (state 0). */ void releaseSlot(s32 slot) {
+    setSlotState(slot, 0);
 }

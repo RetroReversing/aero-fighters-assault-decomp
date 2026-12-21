@@ -3,7 +3,7 @@ s32 getEntityPartMatrix(s32, s32, void *);
 s32 uvDobjGetPosm(s32, s32, void *);
 f32 getStageMaxValue(s32, s32, s32);
 s32 stepValueTowardTarget(u8 *, f32);
-extern s32 D_803278B4;
+extern s32 gSlotBaseCopy;
 
 /* Steps the part's value toward its target, moves its display matrix by the rate and drops the timer while the flag at +0x1E is set, then stores the stage max value and the remaining distance. */ void updateGaugePart(u8 *part, s32 unused, f32 dt)
 {
@@ -16,7 +16,7 @@ extern s32 D_803278B4;
         *(f32 *)(part + 0x64) = *(f32 *)(part + 0x64) - (10.0f * dt);
     }
     getEntityPartMatrix(*(s32 *)part, 0, part + 0x2C);
-    maxValue = getStageMaxValue(D_803278B4, *(s32 *)(part + 0x5C), *(s32 *)(part + 0x60));
+    maxValue = getStageMaxValue(gSlotBaseCopy, *(s32 *)(part + 0x5C), *(s32 *)(part + 0x60));
     *(f32 *)(part + 4) = maxValue;
     *(f32 *)(part + 8) = *(f32 *)(part + 0x64) - maxValue;
 }

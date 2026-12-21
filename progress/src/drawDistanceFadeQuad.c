@@ -13,7 +13,7 @@ void uvGfxStatePush(void);
 void scaleMatrix(void *, f32, f32, f32);
 void math_mtx4Identity(float *);
 M2C_UNK uvVtxEndPoly(void);
-M2C_UNK func_80222E98(f32 *, M2C_UNK);
+M2C_UNK addMatrixCmd(f32 *, M2C_UNK);
 M2C_UNK uvGfxStatePop(void);
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);
@@ -50,7 +50,7 @@ static inline void draw_quad(f32 sz, s32 a) {
     uvGfxStateSetFlags(0x04F20000);
     uvGfxStateClearFlags(0x100000);
     gfxSetRenderMode(0x1CD);
-    func_80222E98(mtx, 0);
+    addMatrixCmd(mtx, 0);
     uvVtxSavePos();
     draw_quad(size, alpha);
     uvVtxEndPoly();

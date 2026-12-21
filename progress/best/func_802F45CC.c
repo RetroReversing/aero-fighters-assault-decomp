@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void setTextFontIndex(s32); /* matched callee */
-void func_8021E6EC(f64, f64); /* matched callee */
+void setTextScale(f64, f64); /* matched callee */
 void uvSprtDraw(s32); /* matched callee */
 void setupSpriteStack(void *, s32); /* matched callee */
 void setTextRgba(u8, u8, u8, u8); /* matched callee */
@@ -128,7 +128,7 @@ void func_802F45CC(void *arg0) {
     drawMissionResultPanel();
     drawBannerQuad(arg0);
     setTextFontIndex(1);
-    func_8021E6EC(0.0, 1.0);
+    setTextScale(0.0, 1.0);
     if ((((Rec_func_802F45CC_arg0 *) arg0)->m68) == 0x2710) {
         (((Rec_func_802F45CC_arg0 *) arg0)->m104) = 0x4E20;
     } else {
@@ -254,7 +254,7 @@ void func_802F45CC(void *arg0) {
         drawTextAt(0x28, 0x80, &D_80328800);
         drawTextAt(0x28, 0x68, &D_80328810);
         setTextFontIndex(0);
-        func_8021E6EC(0.8999999761581421, 0.8999999761581421);
+        setTextScale(0.8999999761581421, 0.8999999761581421);
         setTextRgba(0U, 0U, 0U, 0xFFU);
         drawTextAt(0x28, 0x26, &D_80328820);
         flushSpriteDrawRequests();
@@ -390,7 +390,7 @@ s32 __repair_branch_sp4C_3;
     drawTextAt(0x28, 0x80, &D_8032884C);
     drawTextAt(0x28, 0x68, &D_8032885C);
     setTextFontIndex(0);
-    func_8021E6EC(D_80344440, D_80344440);
+    setTextScale(D_80344440, D_80344440);
     setTextRgba(0U, 0U, 0U, 0xFFU);
     drawTextAt(0x28, 0x26, &D_80328868);
     flushSpriteDrawRequests();

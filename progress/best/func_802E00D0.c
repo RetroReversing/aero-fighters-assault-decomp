@@ -4,7 +4,7 @@ s32 setEmitterVolumeIfValid(s32, void *, f32);
 s32 setMixerChannelGain(s32, void *, f32);
 s32 setVehicleSlotFlag(s32, void *, s32);
 s32 sumVarArgs(s32, s32, s32);
-s32 func_80305E70(s32, void *);
+s32 getEngineSoundParam(s32, void *);
 extern s32 gVehicleManager;
 extern f32 D_80343CC4;
 extern f32 D_80343CC8;
@@ -21,7 +21,7 @@ void func_802E00D0(void *arg0, f32 arg1, s32 arg2)
   if ((*((u8 *) (((char *) arg0) + 0xB8))) != 0xFF)
   {
     s32 temp_a3;
-    temp_a3 = sumVarArgs(func_80305E70(*((s32 *) (((char *) arg0) + 0x14)), arg0), 0x1F4, 0);
+    temp_a3 = sumVarArgs(getEngineSoundParam(*((s32 *) (((char *) arg0) + 0x14)), arg0), 0x1F4, 0);
     temp_s0 = ((unsigned char *) arg0) + 0xBC;
     __repair_operand = 0.2f;
     __repair_operand = (1.8f * arg1) + __repair_operand;

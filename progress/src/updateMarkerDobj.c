@@ -20,7 +20,7 @@ void clearEntityFlags(s32, s32); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvDobjSetModel(s32);                         /* extern */
-M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
 
 /* When the state at 0x80 is 3, shows the object's display object (at 0x4) and, if the byte at 0 is set, places it 50 units back along z from part 0's matrix. */ void updateMarkerDobj(void *obj) {
@@ -33,7 +33,7 @@ M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
             math_mtx4Identity(mtx);
             mtxTranslateBy(mtx, 0.0f, 0.0f, -50.0f);
             getEntityPartMatrix(M2C_FIELD(obj, s32 *, 4), 0, mtx);
-            setDobjProps(M2C_FIELD(obj, s32 *, 4), 2, 0, 0);
+            applyEntityProps(M2C_FIELD(obj, s32 *, 4), 2, 0, 0);
         }
     }
 }

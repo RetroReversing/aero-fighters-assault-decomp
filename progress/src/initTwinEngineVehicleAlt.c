@@ -28,7 +28,7 @@ M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD424(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80316920(s32, void *);                 /* extern */
+M2C_UNK copyObjMatrixInto4(s32, void *);                 /* extern */
 M2C_UNK func_80316940(s32);                         /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
@@ -83,8 +83,8 @@ extern f32 D_80343B54;
     math_mtx4Identity(engineMtx);
     mtxTranslateBy(part, 0xC11B1EB8, 0xC0869FBE, 0xBE8AC083);
     mtxTranslateBy(engineMtx, 0x411B1EB8, 0xC0869FBE, 0xBE8AC083);
-    func_80316920(M2C_FIELD(vehicle, s32 *, 0x770), part);
-    func_80316920(M2C_FIELD(vehicle, s32 *, 0x774), engineMtx);
+    copyObjMatrixInto4(M2C_FIELD(vehicle, s32 *, 0x770), part);
+    copyObjMatrixInto4(M2C_FIELD(vehicle, s32 *, 0x774), engineMtx);
     func_80316940(M2C_FIELD(vehicle, s32 *, 0x770));
     func_80316940(M2C_FIELD(vehicle, s32 *, 0x774));
     M2C_FIELD(vehicle, s8 *, 0x7D0) = 0;

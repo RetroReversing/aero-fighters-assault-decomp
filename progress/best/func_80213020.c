@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 void f32Sqrt(void); /* matched callee */
-void func_80234C14(void *, void *); /* matched callee */
+void copyVec3(void *, void *); /* matched callee */
 void vec3Cross(void *, void *, void *); /* matched callee */
 s32 vec3Normalize(void *, void *); /* matched callee */
 f32 vec3Dot(void *, void *); /* matched callee */
@@ -78,7 +78,7 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     if (var_fv1_2 < 0.0f) {
         var_fs0 = var_fv1_2;
         sp38[0] = var_fv1_2;
-        func_80234C14(sp44, &sp5C);
+        copyVec3(sp44, &sp5C);
         var_fv1_2 = sp38[0];
     }
     temp_fv0_2 = -sp38[2];
@@ -98,7 +98,7 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     if ((var_fv1_2 < var_fs0) && (var_fv1_2 < 0.0f)) {
         var_fs0 = var_fv1_2;
         sp38[0] = var_fv1_2;
-        func_80234C14(sp44, &sp5C);
+        copyVec3(sp44, &sp5C);
         var_fv1_2 = sp38[0];
     }
     if (var_fv1_2 < sp28[0]) {
@@ -116,7 +116,7 @@ s32 func_80213020(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     if ((var_fv1_2 < var_fs0) && (var_fv1_2 < 0.0f)) {
         var_fs0 = var_fv1_2;
         do {
-        sp38[0] = var_fv1_2; func_80234C14(sp44, &sp5C); } while (0);
+        sp38[0] = var_fv1_2; copyVec3(sp44, &sp5C); } while (0);
         var_fv1_2 = sp38[0];
     }
     if (var_fv1_2 < sp28[0]) {

@@ -1,7 +1,7 @@
 s32 func_8028FAFC(void *); /* extern */
 void setPartActive(void *, s32); /* extern */
 void setEnemyActive(void *, s32); /* extern */
-s32 setDobjProps(s32, s32, s32, s32); /* extern */
+s32 applyEntityProps(s32, s32, s32, s32); /* extern */
 void setSubStateEnabled(void *); /* extern */
 void smoothEntityPartTilt(void *); /* extern */
 void applySpriteProps(s32, s32, s32, s32, s32, s32, s32); /* extern */
@@ -58,7 +58,7 @@ int *__repair_home1 = &arg1;
                 arg0->unk8 = 3;
                 setEnemyActive(arg0, 1);
                 if (arg0->unk22C != -1) {
-                    setDobjProps(arg0->unk22C, 2, 0, 0);
+                    applyEntityProps(arg0->unk22C, 2, 0, 0);
                 }
             } else {
                 goto case2;

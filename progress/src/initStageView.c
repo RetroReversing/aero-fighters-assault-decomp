@@ -30,7 +30,7 @@ void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK mtxTranslateBy(f32 *, M2C_UNK, f32, f32); /* extern */
 M2C_UNK setCornerPartMatrices(void *, f32 *);               /* extern */
-M2C_UNK func_80297D2C(void *, s32);                 /* extern */
+M2C_UNK spawnStageVehicleParts(void *, s32);                 /* extern */
 void *getAuxSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK initGoliathObject(void *);                      /* extern */
 M2C_UNK mtxRotateAxis(f32 *, M2C_UNK, M2C_UNK);     /* extern */
@@ -71,7 +71,7 @@ M2C_UNK setObjectAngle(void *, f32);             /* extern */
     mtxRotateAxis(viewMtx, 0x3D8EFA39, 0x78);
     scaleMatrix(viewMtx, 1.0f, 4.0f, 1.0f);
     setCornerPartMatrices(subObj, viewMtx);
-    func_80297D2C(stage, getVehicleState(cameraObj));
+    spawnStageVehicleParts(stage, getVehicleState(cameraObj));
     cameraInfo = M2C_FIELD(cameraObj, M2C_UNK **, 0x1A0);
     M2C_FIELD(cameraInfo, M2C_UNK (**)(void *, M2C_UNK, void *), 0xB4)(M2C_FIELD(cameraInfo, s16 *, 0xB0) + cameraObj, 4, cameraObj);
     setObjectPosition(cameraObj, 0.0f, -4000.0f, 600.0f);

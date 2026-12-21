@@ -9,7 +9,7 @@ s32 isObjFlagSet(void *);
 s32 func_802BCC2C(void *);
 M2C_UNK drawTargetHud(void *, s32, s32, M2C_UNK);
 M2C_UNK func_802D7314(void *);
-M2C_UNK func_802E555C(void *);
+M2C_UNK drawSubSlotOverlay(void *);
 s32 getVehicleActive(void *);
 M2C_UNK func_8031A79C(M2C_UNK);
 s32 func_80320CE0(void *);
@@ -54,10 +54,10 @@ extern u8 sGameMode;
                 }
             }
             if (getVehicleActive(state + 0x365C) != 0) {
-                func_802E555C(state + 0x365C);
+                drawSubSlotOverlay(state + 0x365C);
             }
             if (getVehicleActive(state + 0x4E3C) != 0) {
-                func_802E555C(state + 0x4E3C);
+                drawSubSlotOverlay(state + 0x4E3C);
             }
             func_8031A79C(1);
         }

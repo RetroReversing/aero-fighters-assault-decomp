@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 s32 setSubRecordRef();
 
-void initSubRecordRef(s32 arg0, s32 arg1) {
-    setSubRecordRef(arg0, arg1, 0xBF800000);
+/* Points rec at src (record ref) and sets its scale to -1.0f. */ void initSubRecordRef(s32 rec, s32 src) {
+    setSubRecordRef(rec, src, 0xBF800000);
 }

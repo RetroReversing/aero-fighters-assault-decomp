@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 allocEntityId(void); /* matched callee */
-void func_802FA298(s32, f32 *); /* matched callee */
+void resetSubObjMtxAndCopy(s32, f32 *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
@@ -65,7 +65,7 @@ extern f32 D_8033EF78;
     transMtx[12] = 0.0f;
     transMtx[13] = D_8033EF6C;
     transMtx[14] = 0.0f;
-    func_802FA298(M2C_FIELD(actor, s32 *, 0) + 0x10, transMtx);
+    resetSubObjMtxAndCopy(M2C_FIELD(actor, s32 *, 0) + 0x10, transMtx);
     math_mtx4Identity(rotZMtx);
     mtxRotateAxis(rotZMtx, M2C_FIELD(actor, s32 *, 0x108), 0x7A);
     math_mtx4Identity(rotXMtx);

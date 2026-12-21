@@ -24,7 +24,7 @@ void setObjScale(void *, f32); /* matched callee */
 s32 spawnEffectObj(u8 *, s32, s32, f32); /* matched callee */
 s32 getSubObjState();
 s32 getActiveVehicle();
-void func_802AFEC8();
+void setSlotFieldValue();
 void setVehicleMoveTarget(u8 *, s32, f32, f32, f32); /* matched callee */
 s32 classifyAbsDistanceBand(s32, f32); /* matched callee */
 void setEmitterActive();
@@ -36,12 +36,12 @@ u8 *getAuxSlot();
 u8 *getObjectSlot();
 f32 getStageMaxValue(u8 *, s32, f32);            /* extern */
 s32 lockOnTarget(u8 *, s32 *, s32 *, s32, f32, s32, s32); /* extern */
-s32 func_802B01E0(u8 *, f32);                       /* extern */
+s32 getAngleSectorEntry(u8 *, f32);                       /* extern */
 s32 classifyOffsetBand(u8 *, f32, s32 *, s32 *);     /* extern */
 s32 updateObjectBursts(u8 *, f32, s32, s32 *, f32); /* extern */
 s32 mtxRotateAxis(s32 *, f32, s32);     /* extern */
 f32 getSubObjectF32();
-s32 func_802D2968();
+s32 setSubObjActive();
 s32 jitterObjAngles(u8 *, f32);                   /* extern */
 s32 setVehicleEngineSound();
 s32 setVehicleSecondEngineSound();
@@ -552,7 +552,7 @@ s32 __repair_phase_temp_s0;
             else if ((((Rec_func_802E557C_arg0 *) arg0)->m968) != 0)
             {
                 s32 temp_v0_4;
-                temp_s0 = func_802B01E0(gVehicleManager, computeHeadingDeltaToTarget(getObjectSlot(gVehicleManager, 1), arg0));
+                temp_s0 = getAngleSectorEntry(gVehicleManager, computeHeadingDeltaToTarget(getObjectSlot(gVehicleManager, 1), arg0));
                 if (getVehicleState(arg0) != 2)
                 {
                     checkAndQueueSentence(arg0);
@@ -616,7 +616,7 @@ s32 __repair_phase_temp_s0;
         {
             if (getSubObjState(gVehicleManager, (s32) arg0) != 0xA)
             {
-                func_802AFEC8(gVehicleManager, (s32) arg0, 0xA);
+                setSlotFieldValue(gVehicleManager, (s32) arg0, 0xA);
                 updateVehicleAimPoint(arg0, &sp39C);
             }
             if (sGameMode == 0xC)
@@ -833,7 +833,7 @@ s32 __repair_phase_temp_s0;
             }
             if (getSubObjState(gVehicleManager, (s32) arg0) != 0xA)
             {
-                func_802AFEC8(gVehicleManager, (s32) arg0, 0xA);
+                setSlotFieldValue(gVehicleManager, (s32) arg0, 0xA);
                 (((Rec_func_802E557C_arg0 *) arg0)->m5F4) = (f32) (arg1 + 0.25f);
                 (((Rec_func_802E557C_arg0 *) arg0)->m5F0) = (f32) (arg1 + 7.0f);
                 updateVehicleAimPoint(arg0, &sp39C);
@@ -841,12 +841,12 @@ s32 __repair_phase_temp_s0;
                 temp_v0_11 = (((Rec_func_802E557C_arg0 *) arg0)->mC);
                 temp_a3_18 = (((Rec_func_802E557C_temp_v0_11 *) temp_v0_11)->mD8);
                 M2C_FIELD(temp_a3_18, s32 (**)(void *, s32 *), 0xAC)((((Rec_func_802E557C_temp_a3_18 *) temp_a3_18)->mA8) + temp_v0_11, &sp39C);
-                func_802D2968((((Rec_func_802E557C_arg0 *) arg0)->mC), 1);
+                setSubObjActive((((Rec_func_802E557C_arg0 *) arg0)->mC), 1);
             }
             if ((((Rec_func_802E557C_arg0 *) arg0)->m5F4) <= arg1)
             {
                 (((Rec_func_802E557C_arg0 *) arg0)->m5F4) = (f32) (arg1 + 100.0f);
-                func_802D2968((((Rec_func_802E557C_arg0 *) arg0)->mC), 0);
+                setSubObjActive((((Rec_func_802E557C_arg0 *) arg0)->mC), 0);
                 math_mtx4Identity(&sp5C);
                 sp90 = sp3D0;
                 sp8C = sp3CC;
@@ -923,7 +923,7 @@ s32 __repair_phase_temp_s0;
                 {
                   var_a2 = 0xB;
                 }
-                func_802AFEC8(gVehicleManager, (s32) arg0, var_a2);
+                setSlotFieldValue(gVehicleManager, (s32) arg0, var_a2);
             }
             else if (((((Rec_func_802E557C_arg0 *) arg0)->m5F9) != 0) && ((((Rec_func_802E557C_arg0 *) arg0)->m5EC) < arg1))
             {

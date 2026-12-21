@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 debugPrintf();
 f32 getParamTableValue();
-s32 func_80302D78();
-s32 func_80302D90();
+s32 getParamTableByte();
+s32 getClipEntry();
 extern char D_8032A320[];
 extern char D_8032A348[];
 extern u8 sGameMode;
@@ -27,8 +27,8 @@ void queueAnimClip(void *obj, s32 clipId, f32 blend, f32 speed) {
         return;
     }
     if ((sGameMode != 0x1E) && (M2C_FIELD(obj, s32 *, 0x2924) != M2C_FIELD(M2C_FIELD(obj, void **, 0x2928), s32 *, 0x1C))) {
-        if (func_80302D78() != 0) {
-            debugPrintf(D_8032A348, func_80302D90(obj, clipId));
+        if (getParamTableByte() != 0) {
+            debugPrintf(D_8032A348, getClipEntry(obj, clipId));
             return;
         }
         M2C_FIELD(M2C_FIELD(obj, void **, 0x2928), s32 *, 8) = clipId;

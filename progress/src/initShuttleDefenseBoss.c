@@ -1,5 +1,5 @@
 s32 uvDobjSetModel(s32, s32);
-s32 setDobjProps(s32, s32, s32, s32);
+s32 applyEntityProps(s32, s32, s32, s32);
 s32 getEntityPartMatrix(s32, s32, s32 *);
 s32 allocEntityId();
 s32 loadLevelDs(s32);
@@ -40,7 +40,7 @@ extern s32 sShuttleDefenseName;
   pos[1] = -270.0f;
   pos[2] = 100.0f;
   getEntityPartMatrix(*((s32 *) (((char *) boss) + 0x2A8)), 0, matrix);
-  setDobjProps(*((s32 *) (((char *) boss) + 0x2A8)), 3, 0, 0);
+  applyEntityProps(*((s32 *) (((char *) boss) + 0x2A8)), 3, 0, 0);
   *((s32 *) (((char *) boss) + 0x29C)) = (s32) (*((s32 *) (((char *) boss) + 0x2A8)));
   return 1;
 }

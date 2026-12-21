@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *func_802A2750(void *, void *, M2C_UNK, void *, M2C_UNK *); /* extern */
 f32 approxPosDistance(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK initObjTransform(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80320498(void *, M2C_UNK *);           /* extern */
+M2C_UNK copyObjMatrixToF4(void *, M2C_UNK *);           /* extern */
 extern M2C_UNK D_80326198;
 
 /* Spawns a weapon from the 7-slot pool at owner+0x6834, but returns NULL if an active slot is within 30 units of pos; otherwise initialises the new slot and returns it. */ void *spawnWeaponIfClear(u8 *owner, M2C_UNK pos) {
@@ -30,7 +30,7 @@ extern M2C_UNK D_80326198;
 loop_1:
     active = M2C_FIELD(slotPtr, M2C_UNK **, 0x6834);
     if ((active != NULL) && (M2C_FIELD(active, u8 *, 0x30D) != 0)) {
-        func_80320498(active, posBuf);
+        copyObjMatrixToF4(active, posBuf);
         if (approxPosDistance(posBuf, pos) < 30.0f) {
             return NULL;
         }

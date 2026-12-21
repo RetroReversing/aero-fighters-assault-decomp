@@ -2,7 +2,7 @@
 
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 getVehicleObj(void *); /* matched callee */
-s32 func_802CF9F8(void *, s32 *, s32 *); /* extern */
+s32 buildTurretAimMatrix(void *, s32 *, s32 *); /* extern */
 s32 mtxRotateAxis(void *, f32, s32);        /* extern */
 f32 fastSin(f32);                             /* extern */
 extern f32 D_80347538;
@@ -66,7 +66,7 @@ extern f32 D_80347538;
         temp_v1_2 = (u8 *)getVehicleObj((*(s32 **)((char *)(owner) + 0xE8)));
         temp_v1_3 = (*(s32 **)((char *)(temp_v1_2) + 0xD8));
         (*(s32 (**)(void *, s32 *))((char *)(temp_v1_3) + 0x14))((*(s16 *)((char *)(temp_v1_3) + 0x10)) + temp_v1_2, posB);
-        func_802CF9F8(mtx, posA, posB);
+        buildTurretAimMatrix(mtx, posA, posB);
         /* fallthrough */
     default:
         return;

@@ -6,7 +6,7 @@ void setSubObjectLink(u8 *);
 void mtxGetPosAndAngles(u8 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void processScriptById(u8 *, s16);
 void resetSlotPair(u8 *);
-void func_803096C0(f32);
+void accumulateFadeTimer(f32);
 void setModeFlagBit(s32);
 void debugPrintf();
 s32 func_80298F68(u8 *, s32, s32);
@@ -103,7 +103,7 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
                 temp_v1_2 = *(u8 **)(temp_v0_2 + 0x1A0);
                 ((void (*)(u8 *, s32))(*(s32 **)(temp_v1_2 + 0x104)))(temp_v0_2 + *(s16 *)(temp_v1_2 + 0x100), 1);
                 staged_value = *(f32 *)(*(u8 **)(arg0_in + 0x14) + 0x32A8);
-                func_803096C0(staged_value);
+                accumulateFadeTimer(staged_value);
                 temp_v0_3 = *(u8 **)(arg0_in + 0x14);
                 *(f32 *)(temp_v0_3 + 0x6D0 + 0x170) = *(f32 *)(temp_v0_3 + 0x32AC) - *(f32 *)(temp_v0_3 + 0x32A8);
                 setStatGauges(*(f32 *)(temp_v0_3 + 0x32AC), temp_v0_3 + 0x6D0, sp64[1], sp64[0], sp48[3], sp48[2], sp48[1]);

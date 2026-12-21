@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setSubRecordRef(void *arg0, void *arg1, f32 arg2) {
-    if (arg1 != NULL) {
-        M2C_FIELD(arg0, void **, 0) = arg1;
-        M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, u8 *, 3);
+/* If src is non-NULL, stores it in rec with its byte at +3; then stores scale at rec+8. */ void setSubRecordRef(void *rec, void *src, f32 scale) {
+    if (src != NULL) {
+        M2C_FIELD(rec, void **, 0) = src;
+        M2C_FIELD(rec, s32 *, 4) = (s32) M2C_FIELD(src, u8 *, 3);
     }
-    M2C_FIELD(arg0, f32 *, 8) = arg2;
+    M2C_FIELD(rec, f32 *, 8) = scale;
 }

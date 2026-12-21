@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
 f32 getSlotBaseFloat();                      /* extern */
-s32 func_802E6DAC();                  /* extern */
-s32 func_802E6E54();                  /* extern */
+s32 readSubObjField18C();                  /* extern */
+s32 getObjSubField18C();                  /* extern */
 s32 calcRecordScore();  /* extern */
 s32 func_803173BC(s32,  s32);       /* extern */
 f32 getStatCurrent(s32);                             /* extern */
@@ -188,24 +188,24 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             sp54 = 1;
         }
         sp4C = (s32) temp_a1;
-        temp_v1 = func_802E6E54(arg9, temp_a1) * 0x2710;
+        temp_v1 = getObjSubField18C(arg9, temp_a1) * 0x2710;
         *arg3 = temp_v1;
         if (temp_v1 >= 0x4E21) {
             *arg3 = 0x4E20;
         }
         sp4C = (s32) temp_a1;
-        if (func_802E6E54(arg9, temp_a1, arg3) == 2) {
+        if (getObjSubField18C(arg9, temp_a1, arg3) == 2) {
             *arg7 += 0x9C40;
             sp54 |= 4;
         }
         sp4C = (s32) temp_a1;
-        temp_v1_2 = func_802E6DAC(arg9, temp_a1) * 0x3E8;
+        temp_v1_2 = readSubObjField18C(arg9, temp_a1) * 0x3E8;
         *arg2 = temp_v1_2;
         if (temp_v1_2 >= 0x2711) {
             *arg2 = 0x2710;
         }
         sp4C = (s32) temp_a1;
-        if (func_802E6DAC(arg9, temp_a1, arg2) == 0xA) {
+        if (readSubObjField18C(arg9, temp_a1, arg2) == 0xA) {
             *arg7 += 0x4E20;
             sp54 |= 2;
         }
@@ -330,13 +330,13 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             *arg7 += 0x186A0;
             sp54 = 1;
         }
-        *arg3 = func_802E6E54(arg9) * 0x2710;
-        if (func_802E6E54(arg9) == 2) {
+        *arg3 = getObjSubField18C(arg9) * 0x2710;
+        if (getObjSubField18C(arg9) == 2) {
             *arg7 += 0x9C40;
             sp54 |= 4;
         }
-        *arg2 = func_802E6DAC(arg9) * 0x3E8;
-        if (func_802E6DAC(arg9) == 0xA) {
+        *arg2 = readSubObjField18C(arg9) * 0x3E8;
+        if (readSubObjField18C(arg9) == 0xA) {
             *arg7 += 0x4E20;
             sp54 |= 2;
         }
@@ -372,7 +372,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             *arg5 = 0;
         }
         sp4C = (s32) temp_a1;
-        *arg3 = func_802E6E54(arg9, temp_a1) * 0x2710;
+        *arg3 = getObjSubField18C(arg9, temp_a1) * 0x2710;
         if (temp_a1 == 0xE) {
             temp_v0_8 = (((Rec_func_802EA078_arg0 *) arg0)->m1BC);
             if ((temp_v0_8 != 6) && (temp_v0_8 != 7)) {
@@ -380,12 +380,12 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             }
         }
         if ((((Rec_func_802EA078_arg0 *) arg0)->m1BC) == 6) {
-            if (func_802E6E54(arg9, temp_a1) == 2) {
+            if (getObjSubField18C(arg9, temp_a1) == 2) {
                 *arg7 += 0x9C40;
                 sp54 = 4;
             }
-            *arg2 = func_802E6DAC(arg9) * 0x3E8;
-            if (func_802E6DAC(arg9) == 0xA) {
+            *arg2 = readSubObjField18C(arg9) * 0x3E8;
+            if (readSubObjField18C(arg9) == 0xA) {
                 *arg7 += 0x4E20;
                 sp54 |= 2;
             }
@@ -405,13 +405,13 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             *arg7 = 0;
             (((Rec_func_802EA078_arg0 *) arg0)->m1DC) = 0;
             (((Rec_func_802EA078_arg0 *) arg0)->m1E0) = 0;
-            *arg3 = func_802E6E54(arg9, temp_a1) * 0x2710;
-            *arg2 = func_802E6DAC(arg9) * 0x3E8;
-            if (func_802E6E54(arg9) == 2) {
+            *arg3 = getObjSubField18C(arg9, temp_a1) * 0x2710;
+            *arg2 = readSubObjField18C(arg9) * 0x3E8;
+            if (getObjSubField18C(arg9) == 2) {
                 (((Rec_func_802EA078_arg0 *) arg0)->m1D0) = (s32) ((((Rec_func_802EA078_arg0 *) arg0)->m1D0) + 0x9C40);
                 sp54 = 8;
             }
-            if (func_802E6DAC(arg9) == 0xA) {
+            if (readSubObjField18C(arg9) == 0xA) {
                 (((Rec_func_802EA078_arg0 *) arg0)->m1D0) = (s32) ((((Rec_func_802EA078_arg0 *) arg0)->m1D0) + 0x4E20);
                 sp54 |= 4;
             }

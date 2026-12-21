@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK cleanupExtObjSubObj(void *);                      /* extern */
 M2C_UNK destroySubObjBlockCore(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80320CB0();                            /* extern */
+M2C_UNK stopObjSoundEmitter();                            /* extern */
 extern M2C_UNK gExtObjVtable;
 
 /* Deleting destructor for an object whose vtable is at +0x7C; runs its teardown steps and frees the object when bit 0 of freeFlags is set. */ void deleteExtObject(void *obj, s32 freeFlags) {
     if (obj != NULL) {
         M2C_FIELD(obj, M2C_UNK **, 0x7C) = &gExtObjVtable;
-        func_80320CB0();
+        stopObjSoundEmitter();
         cleanupExtObjSubObj(obj);
         destroySubObjBlockCore(obj, 0);
         if (freeFlags & 1) {

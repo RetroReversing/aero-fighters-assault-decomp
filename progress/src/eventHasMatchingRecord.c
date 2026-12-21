@@ -1,4 +1,4 @@
-extern s32 D_8032A980;
+extern s32 gEngineSoundParams;
 
 /**
  * eventHasMatchingRecord readable names + comment

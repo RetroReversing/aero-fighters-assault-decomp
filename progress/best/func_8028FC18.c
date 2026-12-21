@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 void mtxCopy(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-void func_802FA278(s32); /* matched callee */
-void func_802FA298(s32); /* matched callee */
+void copyObjMatrixFrom20(s32); /* matched callee */
+void resetSubObjMtxAndCopy(s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK applyAnimLine(M2C_UNK, s32, M2C_UNK, f32);  /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);        /* extern */
@@ -171,7 +171,7 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
           math_mtx4Identity(&sp7C);
           temp_a3 = sp17C + 0x10;
           sp30 = (s32) temp_a3;
-          func_802FA278((s32) temp_a3);
+          copyObjMatrixFrom20((s32) temp_a3);
           temp_fv1 = M2C_FIELD(arg0, f32 *, 0x118);
           var_fa1 = spF0;
           temp_fv0_4 = (f64) spEC;
@@ -191,14 +191,14 @@ s32 func_8028FC18(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
           spAC[0] = var_fa0;
           spAC[1] = var_fa1;
           spAC[2] = var_ft4;
-          func_802FA298((s32) temp_a3);
+          resetSubObjMtxAndCopy((s32) temp_a3);
       }
       temp_a3_2 = sp17C + 0x10;
       if (M2C_FIELD(arg0, u8 *, 0x80) != 0) {
           sp30 = temp_a3_2;
-          func_802FA278((s32) temp_a3_2);
+          copyObjMatrixFrom20((s32) temp_a3_2);
           buildFacingMatrix(&sp190, sp34, &sp3C);
-          func_802FA298((s32) sp30);
+          resetSubObjMtxAndCopy((s32) sp30);
       }
       if (M2C_FIELD(arg0, s16 *, 0x1A) == 6) {
           temp_v1 = M2C_FIELD(arg0, s16 *, 0x2A);

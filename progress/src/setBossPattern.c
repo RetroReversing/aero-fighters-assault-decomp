@@ -1,5 +1,5 @@
 s32 getObjectSlot(s32, s32);
-extern s32 D_803278B4;
+extern s32 gSlotBaseCopy;
 
 typedef struct {
     u8 pad0[0xDC];
@@ -37,5 +37,5 @@ void setBossPattern(BossPatternState *state, u16 pattern, f32 speed, s32 param) 
         state->blend = 0.5f;
     }
     state->active = 1;
-    state->slot = getObjectSlot(D_803278B4, 1);
+    state->slot = getObjectSlot(gSlotBaseCopy, 1);
 }

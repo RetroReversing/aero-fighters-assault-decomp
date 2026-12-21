@@ -30,7 +30,7 @@ void math_mtx4Identity(float *); /* matched callee */
 s32 uvDobjSetModel(s32, s32);                /* extern */
 s32 uvDobjSetFlags(s32, s32);                /* extern */
 s32 debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
-s32 func_8028C384(s32, s32, s32, s32);          /* extern */
+s32 setObjVec3At0C(s32, s32, s32, s32);          /* extern */
 s32 initWeaponMount(void *, s32, f32 *, s32); /* extern */
 s32 mtxRotateAxis(f32 *, s32, s32);     /* extern */
 s32 setVehicleAlertSound(void *, s32); /* extern */
@@ -154,33 +154,33 @@ void func_8030758C(u8 *arg0) {
     sp1FC = 30.0f;
     sp1F8 = 0;
     sp200 = 60.0f;
-    func_8028C384(temp_v0_7, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
+    setObjVec3At0C(temp_v0_7, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
     spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 1, (*(s32 *)((s8 *)arg0 + 0x14)));
     (*(s32 *)((s8 *)arg0 + 0x478)) = spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 2, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1FC = 0.0f;
     sp1F8 = 0;
     sp200 = 60.0f;
-    func_8028C384((*(s32 *)((s8 *)arg0 + 0x478)), subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
+    setObjVec3At0C((*(s32 *)((s8 *)arg0 + 0x478)), subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
     temp_v0_8 = spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x13, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0x41F00000;
     sp200 = 50.0f;
     sp1FC = -20.0f;
-    func_8028C384(temp_v0_8, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
+    setObjVec3At0C(temp_v0_8, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
     temp_v0_9 = spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x1F, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0xC1F00000;
     sp200 = 50.0f;
     sp1FC = -20.0f;
-    func_8028C384(temp_v0_9, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
+    setObjVec3At0C(temp_v0_9, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
     temp_v0_10 = spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x19, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0x41F00000;
     sp200 = 50.0f;
     sp1FC = 20.0f;
-    func_8028C384(temp_v0_10, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
+    setObjVec3At0C(temp_v0_10, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
     temp_v0_11 = spawnBossPart(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x25, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0xC1F00000;
     sp200 = 50.0f;
     sp1FC = 20.0f;
-    func_8028C384(temp_v0_11, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
+    setObjVec3At0C(temp_v0_11, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
     math_mtx4Identity(&sp1B8);
     math_mtx4Identity(&sp178);
     math_mtx4Identity(&sp138);

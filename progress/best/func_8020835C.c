@@ -11,7 +11,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 s32 initSaveFileSystem();
-u32 func_8020833C();
+u32 roundUpTo32();
 s32 osPfsFindFile();
 s32 osPfsFileState();
 s32 osPfsReadWriteFile();
@@ -52,7 +52,7 @@ void func_8020835C(s32 arg0, u8 *arg1_in, s32 arg2, s32 *arg3)
     *arg3 = 0;
     return;
   }
-  temp_v0 = func_8020833C(*(&arg2));
+  temp_v0 = roundUpTo32(*(&arg2));
   temp_t0 = temp_v0;
   var_a1 = 0;
   __repair_literal = 0;

@@ -1,4 +1,4 @@
-s32 fault_assert(char *, char *, s32);
+s32 faultAssert(char *, char *, s32);
 typedef struct {
     u8 pad0[0x70];
     f32 vol;
@@ -12,7 +12,7 @@ extern char sStrSourceFileAobjCopy7[];
 /* Returns the volume stored on an emitter, or 0 when emitterId is out of range (asserts in that case). */ f32 getEmitterVolume(u8 emitterId)
 {
     if (!(emitterId < gNumEmitters)) {
-        fault_assert(sMsgAssertEmitIdLimitCopy5, sStrSourceFileAobjCopy7, 0x184);
+        faultAssert(sMsgAssertEmitIdLimitCopy5, sStrSourceFileAobjCopy7, 0x184);
     }
     if (emitterId >= gNumEmitters) {
         return 0.0f;

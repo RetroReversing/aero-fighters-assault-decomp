@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void freeStreamCursor();
 s32 loadUserFile();
-void func_802F9244();
+void resetStreamParseState();
 void * scriptNew();
 s32 allocIffFileSlot();
 s32 readStreamSegments();
@@ -117,7 +117,7 @@ loop_7:
         arg1 = arg1;
         temp_v0 = allocIffFileSlot(loadUserFile((s32) temp_a0, 2));
         spB0 = temp_v0;
-        if ((readStreamSegments(temp_v0, &spA4, &sp9C, 0x53435054, 0, 0) == 0x53435054) && (temp_v1 = (u32) readStreamValue(sp9C, 2, 0), temp_t3 = (s16) temp_v1, temp_s7 = (s16) temp_v1, sp9C += 2, temp_v0_2 = scriptNew((s32) arg0, (s32) temp_t3), M2C_FIELD(temp_v0_2, s16 *, 0x58) = temp_s7, func_802F9244(temp_v0_2), var_s3 = 0, (temp_s7 > 0))) {
+        if ((readStreamSegments(temp_v0, &spA4, &sp9C, 0x53435054, 0, 0) == 0x53435054) && (temp_v1 = (u32) readStreamValue(sp9C, 2, 0), temp_t3 = (s16) temp_v1, temp_s7 = (s16) temp_v1, sp9C += 2, temp_v0_2 = scriptNew((s32) arg0, (s32) temp_t3), M2C_FIELD(temp_v0_2, s16 *, 0x58) = temp_s7, resetStreamParseState(temp_v0_2), var_s3 = 0, (temp_s7 > 0))) {
 loop_15:
             temp_v1_2 = (u32) readStreamValue(sp9C, 2);
             temp_t4 = (s16) temp_v1_2;

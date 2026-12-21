@@ -25,17 +25,17 @@ s32 classifyAbsDistanceBand(s32, f32); /* matched callee */
 void animQueueBegin(s32); /* matched callee */
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void animQueueEnd(s32); /* matched callee */
-void func_803096C0(f32); /* matched callee */
+void accumulateFadeTimer(f32); /* matched callee */
 void getTargetElevation(void *, s32); /* matched callee */
 s32 getVehicleObj(void *); /* matched callee */
 void getApproxActorDistance(void *, s32); /* matched callee */
-s32 func_80318C8C(void *); /* matched callee */
+s32 isObjField0F4Set(void *); /* matched callee */
 void computeHeadingDeltaToTarget(s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 func_80214E7C(f32,  f32,  s32,  M2C_UNK,  s32 *); /* extern */
 f32 randomUnitFloat();                                /* extern */
 void *getObjectSlot(u8 *, M2C_UNK);                 /* extern */
-s32 func_802B01E0(u8 *, M2C_UNK);                   /* extern */
+s32 getAngleSectorEntry(u8 *, M2C_UNK);                   /* extern */
 M2C_UNK classifyOffsetBand(u8 *, M2C_UNK, s32 *, s32 *); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 M2C_UNK func_8030888C(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, f32, s32); /* extern */
@@ -97,7 +97,7 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
             classifyOffsetBand(M2C_FIELD(arg0, u8 **, 0x14), unset_f0, &sp164, &sp160);
             sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             computeHeadingDeltaToTarget((s32) sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
-            temp_s1 = func_802B01E0(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
+            temp_s1 = getAngleSectorEntry(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
             getApproxActorDistance(sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_s0 = classifyAbsDistanceBand((s32) M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
@@ -127,7 +127,7 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
     }
     temp_fs0_2 = D_80346B1C;
     if (D_8032ABF8 == 0) {
-        if (func_80318C8C(getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1)) == 1) {
+        if (isObjField0F4Set(getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1)) == 1) {
             animQueueBegin((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             { s32 sum = M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4;
                 do { queueAnimClip(sum, 0x83, temp_fs0_2, 1.0f); } while (0); }
@@ -229,7 +229,7 @@ loop_24:
         if (M2C_FIELD(arg0, u8 *, 0x4A31) == 0) {
             M2C_FIELD(arg0, u8 *, 0x4A31) = 1U;
             M2C_FIELD(arg0, f32 *, 0x4A34) = arg1;
-            func_803096C0(arg1);
+            accumulateFadeTimer(arg1);
             temp_v1_2 = M2C_FIELD(arg0, u8 **, 0x14);
             M2C_FIELD((temp_v1_2 + 0x6D0), f32 *, 0x170) = (f32) (M2C_FIELD(temp_v1_2, f32 *, 0x32AC) - arg1);
         } else if (((arg1 - M2C_FIELD(arg0, f32 *, 0x4A34)) >= 5.0f) && (M2C_FIELD(arg0, u8 *, 0x4A30) == 0)) {

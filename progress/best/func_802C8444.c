@@ -1,6 +1,6 @@
 void setSubSlotState(void *, unsigned short);
 void setVehicleMoveTarget(u8 *, u8 *, s32, f32, f32);
-void func_803096C0(f32);
+void accumulateFadeTimer(f32);
 s32 getVehicleEntityId(void *);
 f64 getTimerSeconds();
 s32 uvDobjSetFlags(s32, s32);
@@ -19,7 +19,7 @@ void func_802C8444(u8 *arg0) {
     temp_v0 = *(s16 *)(base + 0x15B7);
     switch (temp_v0) {
     case 5:
-        func_803096C0(*(f32 *)(*(u8 **)(arg0 + 0x14) + 0x32A8));
+        accumulateFadeTimer(*(f32 *)(*(u8 **)(arg0 + 0x14) + 0x32A8));
         *(f32 *)(*(u8 **)(arg0 + 0x14) + 0x840) = *(f32 *)(*(u8 **)(arg0 + 0x14) + 0x32AC) - *(f32 *)(*(u8 **)(arg0 + 0x14) + 0x32A8);
         setSubSlotState(*(u8 **)(arg0 + 0x14) + 0x78, 6);
         func_802F9668(*(u8 **)(arg0 + 0x14) + 0x10, 0xB);

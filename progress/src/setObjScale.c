@@ -1,10 +1,10 @@
-void setObjScale(void *arg0, f32 arg1)
+/* Stores scale at obj+0x10 and twice that value at obj+0xB0, 0xB4 and 0xB8. */ void setObjScale(void *obj, f32 scale)
 {
-  f32 temp_fv0;
-  *((f32 *) (((char *) arg0) + 0x10)) = arg1;
-  temp_fv0 = arg1 * 2;
-  *((f32 *) (((char *) arg0) + 0xB0)) = temp_fv0;
-  *((f32 *) (((char *) arg0) + 0xB4)) = temp_fv0;
-  *((f32 *) (((char *) arg0) + 0xB8)) = (0, temp_fv0);
+  f32 doubledScale;
+  *((f32 *) (((char *) obj) + 0x10)) = scale;
+  doubledScale = scale * 2;
+  *((f32 *) (((char *) obj) + 0xB0)) = doubledScale;
+  *((f32 *) (((char *) obj) + 0xB4)) = doubledScale;
+  *((f32 *) (((char *) obj) + 0xB8)) = (0, doubledScale);
 }
 

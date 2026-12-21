@@ -4,7 +4,7 @@ f32 func_802D254C(void *);
 f32 func_802D2574(void *);
 f32 getSubObjectF32(void *);
 f32 func_802D25E8(void *);
-void func_802D273C(void *, f32, f32, f32);
+void setObjPosition(void *, f32, f32, f32);
 void setVehicleVelocity(void *, f32);
 void func_802E07A0(void *, s32, s32);
 extern f32 D_80343CD0;
@@ -94,6 +94,6 @@ void func_802E0438(void *arg0, s32 arg1, s32 arg2) {
     if (F(arg0, s32, 0x18) == 0xE && F(arg0, s32, 0x18) == 0xF && F(arg0, s32, 0x18) == 0x10) {
         F(arg0, f32, 0x94) = sp34[0];
     }
-    func_802D273C(F(arg0, void *, 0xC), F(arg0, f32, 0x9C), sp50, 0.0f);
+    setObjPosition(F(arg0, void *, 0xC), F(arg0, f32, 0x9C), sp50, 0.0f);
     setVehicleVelocity(F(arg0, void *, 0xC), F(arg0, f32, 0x94));
 }

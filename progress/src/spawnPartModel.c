@@ -1,6 +1,6 @@
 s32 uvTileGetOffs(s32, s32, s32, f32 *, f32 *);
 s32 uvDobjSetModel(s32, s32);
-s32 setDobjProps(s32, s32, s32, s32);
+s32 applyEntityProps(s32, s32, s32, s32);
 s32 getEntityPartMatrix(s32, s32, s32 *);
 s32 uvDobjSetFlags(s32, s32);
 s32 allocEntityId();
@@ -36,7 +36,7 @@ s32 getModelBounds(s32, s32 *, u32 *, s32 *, f32 *, u32 *, f32 *);
         uvDobjSetModel(dobj, modelId);
         getEntityPartMatrix(dobj, 0, matrix);
         uvDobjSetFlags(dobj, 3);
-        setDobjProps(dobj, 3, 1, 0);
+        applyEntityProps(dobj, 3, 1, 0);
         setSobjModel(partId, partParam);
         getModelBounds(modelId, &out, &sp44, &sp40, &sp3C, &sp38, &sp34);
         linkSlot = spawnDebrisParticle(owner, tile, matrix, sp44, sp3C, sp34);

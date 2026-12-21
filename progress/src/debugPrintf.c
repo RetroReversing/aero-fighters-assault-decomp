@@ -1,4 +1,4 @@
-void debugPrintf(s32 a0, ...) {
+/* Debug printf hook; empty in this build, so calls compile to nothing. */ void debugPrintf(s32 a0, ...) {
 }
 
 extern s32 sFmt_MemUsed_8000A34C;

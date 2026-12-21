@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK uvDobjSetModel(s32);                         /* extern */
-M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK clearEntityFlags(s32, M2C_UNK);                /* extern */
 
 /* When the object's state is 2, selects its model dobj; if the object's flag byte is set, also sets dobj property 2 and clears entity flag 1. */ void refreshObjDobjState(void *obj) {
     if (M2C_FIELD(obj, s16 *, 0x80) == 2) {
         uvDobjSetModel(M2C_FIELD(obj, s32 *, 4));
         if (M2C_FIELD(obj, u8 *, 0) != 0) {
-            setDobjProps(M2C_FIELD(obj, s32 *, 4), 2, 0, 0);
+            applyEntityProps(M2C_FIELD(obj, s32 *, 4), 2, 0, 0);
             clearEntityFlags(M2C_FIELD(obj, s32 *, 4), 1);
         }
     }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void mtxCopy(void *, void *); /* matched callee */
 void func_80228CE0(void); /* matched callee */
-s32 func_80228CF0(void); /* matched callee */
+s32 getCurrentMtxSlot(void); /* matched callee */
 void popMstack(void); /* matched callee */
 void scaleMatrix(void *, f32, f32, f32); /* matched callee */
 M2C_UNK func_80219500(f32, f32, s32, s32, f32, f32, s32, s32, void *); /* extern */
@@ -99,7 +99,7 @@ __repair_addr = (char *)(((__repair_record_arg6*)arg6)->field_4 + (var_s3 * 2));
             var_s2 += 1;
             if (var_s0 != 0) {
                 spC0 = (gLastHitPacked & 0xFFFFFF); gLastHitPacked = spC0 | (var_s3 << 0x18);
-                func_80219500(arg0, arg1, arg2, arg3, arg4, arg5, func_80228CF0(), M2C_FIELD(temp_s6, s32 *, 0) + temp_s4, temp_fp);
+                func_80219500(arg0, arg1, arg2, arg3, arg4, arg5, getCurrentMtxSlot(), M2C_FIELD(temp_s6, s32 *, 0) + temp_s4, temp_fp);
             }
             if (var_s3 == (spFE - 1)) {
 

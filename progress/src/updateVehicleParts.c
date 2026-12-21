@@ -1,7 +1,7 @@
 void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_802FA278();
-void func_802FA298();
+void copyObjMatrixFrom20();
+void resetSubObjMtxAndCopy();
 void math_mtx4Identity(float *);
 s32 applyAnimLine(s32, s32, f32);
 s32 getEntityPartMatrix();
@@ -44,19 +44,19 @@ extern char D_803481A0[];
         setSpathPosmtx(rotorMtx, *(s32 *)(vehicle + 0x124), *(f32 *)(vehicle + 0x118));
         mtxCopy(sp6C, rotorMtx);
         mtxTranslateBy(sp6C, 0.0f, -50.0f, 0.0f);
-        func_802FA298(stateBase + 0x10, sp6C);
+        resetSubObjMtxAndCopy(stateBase + 0x10, sp6C);
         partStateCopy = stateBase + 0x10;
-        func_802FA278(partStateCopy, sp6C);
+        copyObjMatrixFrom20(partStateCopy, sp6C);
         buildFacingMatrix(spAC, rotorMtx, sp6C);
-        func_802FA298(partStateCopy, spAC);
+        resetSubObjMtxAndCopy(partStateCopy, spAC);
         getEntityPartMatrix(*(s32 *)(vehicle + 0xC8), 0, rotorMtx);
     }
     if (vehicle[0x12E] != 0) {
       u8 sp28[0x44];
-        func_802FA278(stateBase + 0x10, sp28);
+        copyObjMatrixFrom20(stateBase + 0x10, sp28);
         partState = stateBase + 0x10;
         buildFacingMatrix(spAC, vehicle + 0x80, sp28);
-        func_802FA298(partState, spAC);
+        resetSubObjMtxAndCopy(partState, spAC);
     }
     if (vehicle[0xC1] != 0) {
         *(f32 *)(vehicle + 0xC4) -= D_8033FB0C;

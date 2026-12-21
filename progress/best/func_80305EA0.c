@@ -30,7 +30,7 @@ void setObjRadius(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 applyAnimLine(s32, s32, f32);               /* extern */
 s32 func_80213BA8(s32, f32, f32, f32, f32, s32 *, s32 *, s32 *); /* extern */
-s32 setDobjProps();
+s32 applyEntityProps();
 s32 uvDobjGetPosm();
 s32 randomizeVehicleJitter();
 s32 func_80289DF8(s8 *, s32, s32, f32, f32, f32, f32); /* extern */
@@ -311,7 +311,7 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x48C) = 1;
         M2C_FIELD(arg0, u8 **, 0x484) = (u8 *) (arg0 + 0x47F);
         M2C_FIELD(arg0, f32 *, 0x488) = 0.0f;
-        setDobjProps(M2C_FIELD(arg0, s32 *, 4),  2, 2, 0);
+        applyEntityProps(M2C_FIELD(arg0, s32 *, 4),  2, 2, 0);
         setVehicleAlertSound(arg0, 1);
     }
     if (M2C_FIELD(arg0, u8 *, 0x481) != 0) {

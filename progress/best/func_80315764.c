@@ -1,6 +1,6 @@
 s32 updateObjectBursts(void *, f32, f32, s32 *, f32);
 s32 actorDispatchMode(void *, f32, f32);
-s32 func_802C572C(void *, s32 *);
+s32 setSubObjMatrix(void *, s32 *);
 s32 concatDobjPosmRange(void *, s32 *, s32, s32);
 extern s32 D_8032B6AC[3];
 
@@ -34,7 +34,7 @@ void func_80315764(u8 *arg0, f32 arg1, f32 arg2) {
             (*(void (**)(void *, s32 *))((u8 *)vt + 0x64))(arg0 + *(s16 *)((u8 *)vt + 0x60), sp168);
             for (i = 0; i != 3; i++) {
                 concatDobjPosmRange(arg0, sp128, i * 2 + 2, 2);
-                func_802C572C(arg0 + 0x768 + i * 0x194, sp128);
+                setSubObjMatrix(arg0 + 0x768 + i * 0x194, sp128);
                 updateObjectBursts(arg0 + 0x768 + i * 0x194, arg1, arg2, sp168, 0.0f);
                 actorDispatchMode(arg0 + 0x768 + i * 0x194, arg1, arg2);
             }
@@ -47,7 +47,7 @@ void func_80315764(u8 *arg0, f32 arg1, f32 arg2) {
             (*(void (**)(void *, s32 *))((u8 *)vt + 0x64))(arg0 + *(s16 *)((u8 *)vt + 0x60), spA8);
             for (i = 0; i < 3; i++) {
                 concatDobjPosmRange(arg0, spE8, sp9C[i], 4);
-                func_802C572C(arg0 + 0x2AC + i * 0x194, spE8);
+                setSubObjMatrix(arg0 + 0x2AC + i * 0x194, spE8);
                 updateObjectBursts(arg0 + 0x2AC + i * 0x194, arg1, arg2, spA8, 0.0f);
                 actorDispatchMode(arg0 + 0x2AC + i * 0x194, arg1, arg2);
             }

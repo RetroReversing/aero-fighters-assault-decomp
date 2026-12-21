@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 s32 applyAnimLine();
-s32 setDobjProps(f32, f32, s32, s32, s32); /* extern */
+s32 applyEntityProps(f32, f32, s32, s32, s32); /* extern */
 s32 getEntityPartMatrix(f32, s32, s32 *);     /* extern */
 s32 uvDobjGetPosm(f32, s32, s32 *);     /* extern */
-f32 func_80223F4C();
+f32 getSelectorTableFloat();
 s32 mtxCopy();
 s32 mtxTranslateBy(s32 *, f32, f32, f32);    /* extern */
 f32 randomUnitFloat();
@@ -30,7 +30,7 @@ f32 getSlotBaseFloat();
 f32 getVehicleFrameTime();
 f32 angleDelta(f32, f32);                        /* extern */
 s32 mtxRotateAxis();
-s32 func_802D2518();
+s32 getObjPosition();
 f32 func_802D2574();
 s32 getSubObjectF32();
 f32 func_802D25E8();
@@ -219,7 +219,7 @@ f32 __repair_operand;
             if (temp_v0 == 0) {
                 temp_fv0_3 = M2C_FIELD(arg0, f32 *, 0x658);
                 if ((D_80343C14 < temp_fv0_3) && (temp_fv0_3 < D_80343C18)) {
-                    if (D_80343C1C < func_80223F4C(M2C_FIELD(arg0, s32 *, 0x20), 1)) {
+                    if (D_80343C1C < getSelectorTableFloat(M2C_FIELD(arg0, s32 *, 0x20), 1)) {
                         M2C_FIELD(arg0, s32 *, 0x650) = 1;
                         M2C_FIELD(arg0, u8 *, 0x649) = 1U;
                     }
@@ -281,7 +281,7 @@ f32 __repair_operand;
         }
         mtxRotateAxis(&sp160, sp15C, (s32 *)0x78);
         if (M2C_FIELD(arg0, u16 *, 0x10) != 2) {
-            func_802D2518(M2C_FIELD(arg0, s32 **, 0xC), &spEC, &spE8, &spE4);
+            getObjPosition(M2C_FIELD(arg0, s32 **, 0xC), &spEC, &spE8, &spE4);
             temp_v0_5 = M2C_FIELD(arg0, s32 **, 0xC);
             temp_v1_4 = M2C_FIELD(temp_v0_5, s32 **, 0xD8);
             temp_fv1 = M2C_FIELD(arg0, f32 *, 0x5E4);
@@ -379,9 +379,9 @@ f32 __repair_operand;
                 goto block_101;
             }
         } else {
-            sp14C = func_80223F4C(M2C_FIELD(arg0, s32 *, 0x20), 0);
+            sp14C = getSelectorTableFloat(M2C_FIELD(arg0, s32 *, 0x20), 0);
             var_fa1_2 = sp14C;
-            temp_fv1_2 = -func_80223F4C(M2C_FIELD(arg0, s32 *, 0x20), 1);
+            temp_fv1_2 = -getSelectorTableFloat(M2C_FIELD(arg0, s32 *, 0x20), 1);
             if (var_fa1_2 >= 1.0f) {
                 var_fa1_2 = D_80343C7C;
             }
@@ -459,9 +459,9 @@ block_101:
         }
         if (M2C_FIELD(arg0, s32 *, 0x18) == 2) {
             if (var_fa0_3 > 0.0f) {
-                setDobjProps(var_fa0_3, M2C_FIELD(arg0, f32 *, 4), 2, 6, 0);
+                applyEntityProps(var_fa0_3, M2C_FIELD(arg0, f32 *, 4), 2, 6, 0);
             } else {
-                setDobjProps(var_fa0_3, M2C_FIELD(arg0, f32 *, 4), 3, 6, 0);
+                applyEntityProps(var_fa0_3, M2C_FIELD(arg0, f32 *, 4), 3, 6, 0);
             }
         }
         if ((getObjState(sp2C) > 0) && (M2C_FIELD(arg0, u8 *, 0x19C) == 0) && (randomUnitFloat() < D_80343C88)) {

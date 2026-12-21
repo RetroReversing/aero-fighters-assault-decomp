@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK uvDobjFreeId(s32);                         /* extern */
 M2C_UNK setDobjHandleActiveFlag(void *, u8);                          /* extern */
 
 /* Sets a dobj handle's active flag; when deactivating, clears the dobj's props, frees its id and sets the id to 0xFFFF. */ void setDobjHandleActiveAndFreeAlt(void *handle, u8 active) {
     setDobjHandleActiveFlag(handle, active);
     if (active == 0) {
-        setDobjProps(M2C_FIELD(handle, s32 *, 4), 3, 0, 0);
+        applyEntityProps(M2C_FIELD(handle, s32 *, 4), 3, 0, 0);
         uvDobjFreeId(M2C_FIELD(handle, s32 *, 4));
         M2C_FIELD(handle, s32 *, 4) = 0xFFFF;
     }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_802AFFF8(void *, f32); /* matched callee */
-void func_803096C0(f32); /* matched callee */
+void accumulateFadeTimer(f32); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
 M2C_UNK func_802B23C8();                            /* extern */
 M2C_UNK func_802B26B0(void *, f32);                 /* extern */
@@ -103,7 +103,7 @@ s32 func_802B2B64(u8 *arg0, f32 arg1, f32 arg2, f32 unused_parameter) {
                 var_s0 += 0x6A0;
             } while (var_v1 != 0xE7E0);
             if (var_a1 != 0) {
-                func_803096C0(arg1);
+                accumulateFadeTimer(arg1);
                 temp_a0 = (((Rec_func_802B2B64_arg0 *) arg0)->m14);
                 M2C_FIELD((temp_a0 + 0x6D0), f32 *, 0x170) = (f32) ((((Rec_func_802B2B64_temp_a0 *) temp_a0)->m32AC) - arg1);
                 temp_a0_2 = (((Rec_func_802B2B64_arg0 *) arg0)->m14);
@@ -125,7 +125,7 @@ block_16:
             (((Rec_func_802B2B64_arg0 *) arg0)->mEDB5) = 1U;
             (((Rec_func_802B2B64_arg0 *) arg0)->mEDB6) = 1;
         } else if (D_80341220 < arg1) {
-            func_803096C0(arg1);
+            accumulateFadeTimer(arg1);
             temp_a0_3 = (((Rec_func_802B2B64_arg0 *) arg0)->m14);
             M2C_FIELD((temp_a0_3 + 0x6D0), f32 *, 0x170) = (f32) ((((Rec_func_802B2B64_temp_a0_3 *) temp_a0_3)->m32AC) - arg1);
             temp_a0_4 = (((Rec_func_802B2B64_arg0 *) arg0)->m14);

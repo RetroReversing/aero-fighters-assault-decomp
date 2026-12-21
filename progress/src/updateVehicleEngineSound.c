@@ -4,7 +4,7 @@ void setMixerChannelGain(s32, void *, f32);
 void setEmitterVolumeIfValid(s32, void *, f32);
 void updateEmitterMtx(s32, void *, s32);
 s32 sumVarArgs(s32, s32, s32);
-s32 func_80305E70(s32);
+s32 getEngineSoundParam(s32);
 extern s32 gVehicleManager;
 extern f32 D_8034753C;
 extern f32 D_80347540;
@@ -19,9 +19,9 @@ extern f32 D_80347544;
 
     if (vehicle[0xB8] != 0xFF) {
         do { if (*(s32 *)vehicle == 5) {
-            soundId = sumVarArgs(func_80305E70(6), 0x1F4, 0);
+            soundId = sumVarArgs(getEngineSoundParam(6), 0x1F4, 0);
         } else {
-            soundId = sumVarArgs(func_80305E70(7), 0x1F4, 0);
+            soundId = sumVarArgs(getEngineSoundParam(7), 0x1F4, 0);
             pitchRaw = D_80347544 + D_80347540 * speed;
             pitch = pitchRaw;
             if (pitchRaw < 0.0001f) {

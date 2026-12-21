@@ -31,7 +31,7 @@ M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 M2C_UNK gfxSetRenderMode(f32, s32);               /* extern */
 M2C_UNK scaleMatrix(f32 *, f32, f32, f32);        /* extern */
-f32 func_8023CE00(f32, f32);                        /* extern */
+f32 sqrtf(f32, f32);                        /* extern */
 M2C_UNK func_803201F0(f32, f32 *, f32 *);    /* extern */
 extern f32 D_803478D8;
 extern f32 D_803478DC;
@@ -239,7 +239,7 @@ s32 __repair_phase_temp_ft0;
         sp1C0[1] = temp_fv1;
         sp1C0[2] = temp_fa1;
         sp174 = (temp_fv1 * temp_fv1) + (temp_fa1 * temp_fa1);
-        temp_fv0_3 = func_8023CE00((temp_fv0_2 * temp_fv0_2) + sp174, temp_fa1);
+        temp_fv0_3 = sqrtf((temp_fv0_2 * temp_fv0_2) + sp174, temp_fa1);
         if (!(temp_fv0_3 < D_803478D8) && !((((Rec_func_8031E8EC_arg0 *) arg0)->m6C) < temp_fv0_3)) {
             sp1C0[0] /= temp_fv0_3;
             sp1C0[1] /= temp_fv0_3;

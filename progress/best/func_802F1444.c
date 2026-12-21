@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void setTextFontIndex();
-void func_8021E6EC(f64, f64); /* matched callee */
+void setTextScale(f64, f64); /* matched callee */
 s32 getEntityTypeCode();
 void setTextRgba(u8, u8, u8, u8); /* matched callee */
 s32 drawTextAt();
@@ -42,7 +42,7 @@ void func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0_2;
 
     M2C_MEMCPY_ALIGNED(&sp30, D_803285F4, 0x30);
-    func_8021E6EC(0.0, 1.0);
+    setTextScale(0.0, 1.0);
     if ((*(D_80348B6D + arg3)) != 4) {
         if ((*(D_80348B6D + arg3)) != 2) {
             if ((*(D_80348B6D + arg3)) != 1) {

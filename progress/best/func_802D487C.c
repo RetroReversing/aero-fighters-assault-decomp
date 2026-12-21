@@ -16,21 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-void vec2Dist(f32, f32); /* matched callee */
+f32 angleDelta(f32, f32); /* matched callee */
+f32 approxLength3(f32, f32, f32); /* matched callee */
 void approxPosDistance(void *, void *); /* matched callee */
-void stepValueTowardTarget(void *, f32); /* matched callee */
+s32 getObjectSlot(s32, s32); /* matched callee */
+f32 getPlanarAngleBetween(void *, void *); /* matched callee */
+f32 getStageMaxValue(void *, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
-f32 approxAtan2(f32, f32);                        /* extern */
-void *getObjectSlot(s32, M2C_UNK);                  /* extern */
-f32 getStageMaxValue(s32, f32, f32);                   /* extern */
-f32 angleDelta(f32, f32);                        /* extern */
-f32 getPlanarAngleBetween(f32 *, f32 *);                    /* extern */
-M2C_UNK mtxRotateAxis();    /* extern */
-f32 approxLength3(f32, f32, f32);                   /* extern */
-extern s32 D_803278B4;
-extern u8 sGameMode;
+void mtxRotateAxis(void *, f32, u8); /* matched callee */
+void mtxTranslateBy(f32 *, f32, f32, f32); /* matched callee */
+void stepValueTowardTarget(void *, f32); /* matched callee */
+void vec2Dist(f32, f32); /* matched callee */
+f32 approxAtan2(f32, f32);                          /* extern */
+M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);   /* extern */
 extern f32 D_803430F8;
 extern f32 D_803430FC;
 extern f32 D_80343100;
@@ -39,6 +37,8 @@ extern f32 D_80343108;
 extern f32 D_8034310C;
 extern f32 D_80343110;
 extern f32 D_80343114;
+extern s32 gSlotBaseCopy;
+extern u8 sGameMode;
 
 void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     f32 unset_f0;
@@ -87,7 +87,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         spAC[3] = M2C_FIELD(arg0, f32 *, 0x64);
         math_mtx4Identity(&sp6C);
         if ((s32) sGameMode < 0xF) {
-            temp_v0 = getObjectSlot(D_803278B4, 1);
+            temp_v0 = getObjectSlot(gSlotBaseCopy, 1);
             temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1A0);
             M2C_FIELD(temp_v1, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v1, s16 *, 0x60) + temp_v0, &sp6C);
             approxPosDistance(arg0 + 0x2C, &sp6C);
@@ -164,7 +164,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 var_fa0 = temp_fa1;
             }
             if (var_fa0 < var_fv0_2) {
-                var_fa0 = var_fv0_2;
+                goto block_39;
             }
         } else {
             if (D_80343108 < temp_fv1_2) {
@@ -172,6 +172,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             }
             var_fv0_2 = D_8034310C;
             if (var_fa0 < var_fv0_2) {
+block_39:
                 var_fa0 = var_fv0_2;
             }
         }
@@ -199,7 +200,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         M2C_FIELD(arg0, f32 *, 0x5C) = spAC[5];
         M2C_FIELD(arg0, f32 *, 0x60) = spAC[4];
         M2C_FIELD(arg0, f32 *, 0x64) = spAC[3];
-        mtxRotateAxis(sp34, M2C_FIELD(arg0, f32 *, 0x20), M2C_BITS_F32(122U));
+        mtxRotateAxis(sp34, M2C_FIELD(arg0, f32 *, 0x20), 0x7AU);
         if (M2C_FIELD(arg0, u8 *, 0x198) == 0) {
             if (M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
                 mtxTranslateBy(sp34, 0.0f, M2C_FIELD(arg0, f32 *, 0x10) * arg2, 0.0f);
@@ -208,10 +209,10 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 mtxTranslateBy(sp34, 0.0f, spAC[7], spAC[6]);
                 temp_fv0_8 = (-var_fa0 * 3.0f * M2C_FIELD(arg0, f32 *, 0x10)) / M2C_FIELD(arg0, f32 *, 0xC);
                 M2C_FIELD(arg0, f32 *, 0x28) = temp_fv0_8;
-                mtxRotateAxis(M2C_PTR_FROM_F32(f32 *, var_fa0), M2C_BITS_F32(sp34), temp_fv0_8, 0x79);
+                mtxRotateAxis(sp34, temp_fv0_8, 0x79U);
             }
         }
-        temp_fv0_9 = getStageMaxValue(D_803278B4, M2C_FIELD(arg0, f32 *, 0x5C), M2C_FIELD(arg0, f32 *, 0x60));
+        temp_fv0_9 = getStageMaxValue((void *) gSlotBaseCopy, M2C_FIELD(arg0, f32 *, 0x5C), M2C_FIELD(arg0, f32 *, 0x60));
         M2C_FIELD(arg0, f32 *, 4) = temp_fv0_9;
         M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 0x64) - temp_fv0_9);
         if (M2C_FIELD(arg0, u8 *, 0x1C) != 0) {

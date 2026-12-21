@@ -27,7 +27,7 @@ void alSndpPlay(void *);
 void alSndpStop(void *);
 void debugPrint(void *, ...);
 void func_80203464(u8);
-void fault_assert(char *, char *, s32);
+void faultAssert(char *, char *, s32);
 void func_80234E90(void *, s16);
 extern s8 *gSfxPlayer;
 extern s32 sFmtUvStartVoiceObjectVoice;
@@ -43,7 +43,7 @@ extern s16 *gSfxSndHandles;
     gEmitterPool[emitterIdx].state = 1;
     func_80234E90(gSfxPlayer, gSfxSndHandles[gEmitterPool[emitterIdx].voiceIdx]);
     if (*(s32 *)(gSfxPlayer + 0x3C) == -1) {
-        fault_assert("sndp -> target != -1", "_aobj.c", 0x42C);
+        faultAssert("sndp -> target != -1", "_aobj.c", 0x42C);
     }
     if (alSndpGetState(gSfxPlayer) != 0) {
         alSndpStop(gSfxPlayer);
@@ -53,12 +53,12 @@ extern s16 *gSfxSndHandles;
     instrument = gSfxAlBank->instArray[gEmitterPool[emitterIdx].soundIdx];
     sound = instrument->soundArray[0];
     if (sound == 0) {
-        fault_assert("snd", "_aobj.c", 0x43A);
+        faultAssert("snd", "_aobj.c", 0x43A);
     }
     gSfxSndHandles[gEmitterPool[emitterIdx].voiceIdx] = alSndpAllocate(gSfxPlayer, sound);
     func_80234E90(gSfxPlayer, gSfxSndHandles[gEmitterPool[emitterIdx].voiceIdx]);
     if (*(s32 *)(gSfxPlayer + 0x3C) == -1) {
-        fault_assert("sndp -> target != -1", "_aobj.c", 0x43E);
+        faultAssert("sndp -> target != -1", "_aobj.c", 0x43E);
     }
     if (gSfxSndHandles[gEmitterPool[emitterIdx].voiceIdx] >= 0) {
         func_80203464(emitterIdx);

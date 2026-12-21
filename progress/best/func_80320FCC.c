@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 void setPathPoint(void *, s32, f32, f32, f32); /* matched callee */
-void func_802B4438(s32, s32); /* matched callee */
-void func_802B4464(s32, s32); /* matched callee */
+void setSubObjFlag(s32, s32); /* matched callee */
+void setSlotFlag(s32, s32); /* matched callee */
 M2C_UNK addToSlotTable(s32, s32);                    /* extern */
 M2C_UNK setupActorMotion(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjectAngle(void *, f32);             /* extern */
@@ -173,8 +173,8 @@ s32 func_80320FCC(u8 *arg0) {
         temp_v0 = M2C_FIELD(var_s1, M2C_UNK **, 0x2E2C);
         M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + var_s1 + 0x2C8C, 5);
         addToSlotTable(M2C_FIELD(arg0, s32 *, 0x14), var_s0);
-        func_802B4438(var_s0, 0);
-        func_802B4464(var_s0, 1);
+        setSubObjFlag(var_s0, 0);
+        setSlotFlag(var_s0, 1);
         var_s2 += 0x6A0;
         var_s1 += 0x6A0;
         var_s0 += 0x6A0;

@@ -2,7 +2,7 @@ typedef struct { s32 w[16]; } Buf64;
 extern void *chanState;
 extern s32 gLastHitPacked;
 void func_80228CE0(void);
-s32 func_80228CF0(void);
+s32 getCurrentMtxSlot(void);
 void popMstack(void);
 void func_80219500(f32, f32, f32, f32, f32, f32, s32, void *, void *);
 void dbMstackPush(f32 *);
@@ -64,7 +64,7 @@ loop_2:
             var_s2 += 1;
             if (var_s0 != 0) {
                 gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (var_s3 << 0x18);
-                func_80219500(arg0, arg1, arg2, arg3, arg4, arg5, func_80228CF0(), temp_s4, temp_s7);
+                func_80219500(arg0, arg1, arg2, arg3, arg4, arg5, getCurrentMtxSlot(), temp_s4, temp_s7);
             }
             if (var_s3 == (sp116 - 1)) {
             } else {

@@ -1,4 +1,4 @@
-s8 func_802306D0();
+s8 digitCharOrSpace();
 void func_802304A0(f32 arg0, s32 *arg1, s32 arg2)
 {
   u16 sp5E;
@@ -71,7 +71,7 @@ void func_802304A0(f32 arg0, s32 *arg1, s32 arg2)
         var_ft0 += 4294967296.0f;
       }
       var_fs0 = temp_fs0 - var_ft0;
-      *((s8 *) var_s2) = func_802306D0(temp_ft4 & (0xFFFF & 0xFFFF));
+      *((s8 *) var_s2) = digitCharOrSpace(temp_ft4 & (0xFFFF & 0xFFFF));
       ++var_s0_2;
       ++temp_s4;
       var_s2 += 1;
@@ -88,7 +88,7 @@ void func_802304A0(f32 arg0, s32 *arg1, s32 arg2)
   var_s0_2 = 0;
   if (var_v0 > 0)
   {
- do { do { temp_hi = var_s3 % 10; var_s0_2 += 1; temp_v0 = func_802306D0((u16)temp_hi); *((s8 *) var_s2_2) = temp_v0; temp_s4 -= 1; var_s3 = ((s32) (var_s3 - ((u16)temp_hi))) / 10; var_s2_2 -= 1; } while (var_s0_2 != var_v0); } while (0);
+ do { do { temp_hi = var_s3 % 10; var_s0_2 += 1; temp_v0 = digitCharOrSpace((u16)temp_hi); *((s8 *) var_s2_2) = temp_v0; temp_s4 -= 1; var_s3 = ((s32) (var_s3 - ((u16)temp_hi))) / 10; var_s2_2 -= 1; } while (var_s0_2 != var_v0); } while (0);
   }
   if (sp5E)
   {

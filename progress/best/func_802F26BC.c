@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
-M2C_UNK func_8021E6EC(f64, f64);                    /* extern */
+M2C_UNK setTextScale(f64, f64);                    /* extern */
 M2C_UNK setTextRgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, s32, M2C_UNK *);         /* extern */
 M2C_UNK flushSpriteDrawRequests();                            /* extern */
@@ -85,7 +85,7 @@ void func_802F26BC(void *arg0_in) {
     gfxPopMatrix();
     uvGfxStatePop();
     setTextFontIndex(0);
-    func_8021E6EC(D_803443A8, D_803443A8);
+    setTextScale(D_803443A8, D_803443A8);
     setTextRgba(0, 0, 0, 0xFF);
     drawTextAt(0x55, 0xCC, &D_80328730);
     drawTextAt(0x64, 0x26, &D_80328740);

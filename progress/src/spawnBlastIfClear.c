@@ -1,6 +1,6 @@
 void *func_802A2FF0(void *, void *, s32, void *, s32 *);
 void setObjectMatrices(void *, s32);
-s32 func_802B344C(void *, s32 *);
+s32 copyObjMatrixFrom4(void *, s32 *);
 f32 approxPosDistance(s32 *, s32);
 extern s32 D_80326154;
 
@@ -20,7 +20,7 @@ extern s32 D_80326154;
         do {
             active = *(void **)(slot + 0x6794);
             if ((active != NULL) && (*(u8 *)((u8 *)active + 0x1E1) == 1)) {
-                func_802B344C(active, info);
+                copyObjMatrixFrom4(active, info);
                 if (approxPosDistance(info, target) < 30.0f) {
                     return NULL;
                 }

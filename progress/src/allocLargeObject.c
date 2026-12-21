@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocAligned8(M2C_UNK);                         /* extern */
-M2C_UNK fault_assert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK faultAssert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK initLargeObject(s32);                         /* extern */
 extern M2C_UNK D_80325240;
 extern M2C_UNK D_80325248;
@@ -28,7 +28,7 @@ void allocLargeObject(s32 *slot) {
     temp_v0 = allocAligned8(0xEDBC);
     *slot = temp_v0;
     if (temp_v0 == 0) {
-        fault_assert(&D_80325240, &D_80325248, 0x2E);
+        faultAssert(&D_80325240, &D_80325248, 0x2E);
     }
     temp_a0 = *slot;
     if (temp_a0 != 0) {

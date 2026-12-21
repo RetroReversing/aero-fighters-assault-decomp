@@ -1,5 +1,5 @@
 s32 debugPrintf();
-s32 fault_assert();
+s32 faultAssert();
 extern char sMsgUnknownPropertyType[];
 extern char gObjXformTable[];
 void func_802001AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -18,7 +18,7 @@ void func_802001AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   void *temp_a2;
   if (((s32) (*__repair_home0)) > 0)
   {
-    fault_assert("earId < AUD_NEARS", "_aear.c", 0x52);
+    faultAssert("earId < AUD_NEARS", "_aear.c", 0x52);
   }
   temp_a2 = ((*__repair_home0) * 0x50) + gObjXformTable;
   var_v0 = &arg1;

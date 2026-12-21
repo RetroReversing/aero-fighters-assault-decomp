@@ -1,4 +1,4 @@
-s32 fault_assert(s32 *, s32 *, s32);
+s32 faultAssert(s32 *, s32 *, s32);
 extern s32 gEmitterPool;
 extern u16 gNumEmitters;
 
@@ -8,14 +8,14 @@ extern u16 gNumEmitters;
     s32 numEmitters = gNumEmitters;/*__repair_loop_weight*/do {
     emitIdx = *home;} while (0);
     if (emitIdx >= numEmitters) {
-        fault_assert((s32 *)"emitId < AUD_NEMITTERS", (s32 *)"_aobj.c", 0x1C0);
+        faultAssert((s32 *)"emitId < AUD_NEMITTERS", (s32 *)"_aobj.c", 0x1C0);
     }
     if (emitIdx < gNumEmitters) {
         if (priority < 0) {
-            fault_assert((s32 *)"priority >= 0", (s32 *)"_aobj.c", 0x1C2);
+            faultAssert((s32 *)"priority >= 0", (s32 *)"_aobj.c", 0x1C2);
         }
         if (priority >= 0x8000) {
-            fault_assert((s32 *)"priority <= 32767", (s32 *)"_aobj.c", 0x1C3);
+            faultAssert((s32 *)"priority <= 32767", (s32 *)"_aobj.c", 0x1C3);
         }
         *(s32 *)((s8 *)gEmitterPool + *home * 0xB4 + 0x88) = priority;
     }

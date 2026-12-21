@@ -20,13 +20,13 @@ void setSubSlotState(void *, unsigned short); /* matched callee */
 void * initNamedSinglePart(s32, s32); /* matched callee */
 void func_802AFFF8(void *, f32); /* matched callee */
 void setSubObjectLink(void *); /* matched callee */
-void func_802FA278(s32); /* matched callee */
-void func_802FA298(s32); /* matched callee */
+void copyObjMatrixFrom20(s32); /* matched callee */
+void resetSubObjMtxAndCopy(s32); /* matched callee */
 void playLowStatWarning(u8 *); /* matched callee */
 void resetActiveVehicleStates(s32); /* matched callee */
 void startVehicleMoveToGoal(void *); /* matched callee */
-void func_803096C0(f32); /* matched callee */
-M2C_UNK setDobjProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+void accumulateFadeTimer(f32); /* matched callee */
+M2C_UNK applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK mtxTranslateBy(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK buildFacingMatrix(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK sobjSetProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -152,7 +152,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
             func_802F9668((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10, 0xA);
             processScriptById((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10, 0xA);
             setSubSlotState((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x78, 6U);
-            setDobjProps(getVehicleEntityId(arg0 + 0x70), 3, 0, 0);
+            applyEntityProps(getVehicleEntityId(arg0 + 0x70), 3, 0, 0);
             sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 2, 0);
             sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 1, 0);
             sobjSetProps((((Rec_func_802FEF48_arg0 *) arg0)->m9B30), 3, 4, 0);
@@ -169,9 +169,9 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
             M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, M2C_UNK), 0xAC)((((Rec_func_802FEF48_temp_v0_3 *) temp_v0_3)->mA8) + temp_s0, 0);
             (((Rec_func_802FEF48_arg0 *) arg0)->m9B29) = 1U;
         }
-        func_802FA278((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10);
+        copyObjMatrixFrom20((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10);
         buildFacingMatrix(sp8C, spCC, &sp10C);
-        func_802FA298((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10);
+        resetSubObjMtxAndCopy((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10);
         if (anyScriptTrackActive((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10) == 0) {
             func_80318E00(arg0 + 0x70, 0.0f);
             (((Rec_func_802FEF48_arg0 *) arg0)->m410) = 1;
@@ -183,7 +183,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
         if ((((Rec_func_802FEF48_arg0 *) arg0)->m9B28) == 0) {
             if (arg1 >= 314.0f) {
                 (((Rec_func_802FEF48_arg0 *) arg0)->m9B28) = 1U;
-                func_803096C0(arg1);
+                accumulateFadeTimer(arg1);
                 temp_a0_2 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
                 M2C_FIELD((temp_a0_2 + 0x6D0), f32 *, 0x170) = (f32) ((((Rec_func_802FEF48_temp_a0_2 *) temp_a0_2)->m32AC) - arg1);
                 temp_a0_2 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
@@ -232,7 +232,7 @@ var_v1 += 1;
                         } while (var_v1_3 != 0x13E0);
                     }
                     if (var_s0 != 0) {
-                        func_803096C0(arg1);
+                        accumulateFadeTimer(arg1);
                         temp_a0_4 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);
                         M2C_FIELD((temp_a0_4 + 0x6D0), f32 *, 0x170) = (f32) ((((Rec_func_802FEF48_temp_a0_4 *) temp_a0_4)->m32AC) - arg1);
                         temp_a0_4 = (((Rec_func_802FEF48_arg0 *) arg0)->m14);

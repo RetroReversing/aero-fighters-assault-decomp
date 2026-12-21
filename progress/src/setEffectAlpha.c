@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setEffectAlpha(void *arg0, f32 arg1) {
-    if (M2C_FIELD(arg0, s16 *, 0x80) == 1) {
-        M2C_FIELD(arg0, f32 *, 0x110) = arg1;
+/* Sets the effect's alpha at +0x110 when its mode at +0x80 equals 1. */ void setEffectAlpha(void *effect, f32 alpha) {
+    if (M2C_FIELD(effect, s16 *, 0x80) == 1) {
+        M2C_FIELD(effect, f32 *, 0x110) = alpha;
     }
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80228CE0(void); /* matched callee */
-s32 func_80228CF0(void); /* matched callee */
+s32 getCurrentMtxSlot(void); /* matched callee */
 void popMstack(void); /* matched callee */
 M2C_UNK func_80217940(f32, f32, M2C_UNK, M2C_UNK, s32, void *, void *); /* extern */
 M2C_UNK dbMstackPush(M2C_UNK *);                   /* extern */
@@ -78,7 +78,7 @@ loop_2:
             var_s2 += 1;
             if (var_s0 != 0) {
                 gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (var_s3 << 0x18);
-                func_80217940(arg0, arg1, arg2, arg3, func_80228CF0(), temp_s1, temp_s7);
+                func_80217940(arg0, arg1, arg2, arg3, getCurrentMtxSlot(), temp_s1, temp_s7);
             }
             if (var_s3 == (sp106 - 1)) {
 

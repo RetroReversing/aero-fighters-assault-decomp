@@ -60,12 +60,12 @@ extern u8 sGameMode;
     *(u8 *)(arg0 + (CNT)) = 0; \
     *(s8 *)(arg0 + (FLG)) = 0;
 
-void clearObjectLists(u8 *arg0)
+/* Clears every per-object list (dobjs, anims, sub-objects, FX and vehicle slots) of an object state, releasing each entry it holds, then resets the list counts and flags. */ void clearObjectLists(u8 *arg0)
 {
     s32 i;
     u8 *p;
     s32 j = 0;
-    s32 flag;
+    s32 clearSubBlock;
 
     func_8031A63C();
     *(s8 *)(arg0 + 0x716C) = 0;
@@ -132,11 +132,11 @@ void clearObjectLists(u8 *arg0)
         resetVehicleSubObjects(arg0 + 0x365C);
     }
     if (sGameMode == 0xC) {
-        flag = 1;
+        clearSubBlock = 1;
     } else {
-        flag = 0;
+        clearSubBlock = 0;
     }
-    if (flag != 0) {
+    if (clearSubBlock != 0) {
         resetVehicleSubObjects(arg0 + 0x4E3C);
         freeSpriteSet(arg0 + 0x6368);
     }

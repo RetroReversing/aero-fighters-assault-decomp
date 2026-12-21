@@ -6,7 +6,7 @@ s32 func_802EB210(void *);
 s32 initSpriteIds(void *);
 s32 func_802F62C8(void *, s32);
 s32 initObjSubWithTimer(void *, s32, s32, f32);
-s32 func_80303238(void *, s32, s32, f32, f32, s32);
+s32 initEntryFields(void *, s32, s32, f32, f32, s32);
 s32 playMusicTrack(void *, s32, s32);
 s32 fillTileMap(s32, s32, s32);
 s32 loadLevelDs(s32);
@@ -28,7 +28,7 @@ s32 func_802F7444(u8 *arg0, s32 arg1) {
     sp74_1 = gSlotBase;
     do { initObjSubWithTimer(((void *)(arg0 + 0x180)), gSlotBase + 0x3228, gSlotBase + 0x8F4, 0.25f); } while (0);
     lit_0p0 = 0.0f;
-    func_80303238(((void *)(arg0 + 0x180)), 0x2D, 0x30, 1.0f, 1.0f, 0x3E8);
+    initEntryFields(((void *)(arg0 + 0x180)), 0x2D, 0x30, 1.0f, 1.0f, 0x3E8);
     (*(s8 *)((s8 *)arg0 + 0xBD)) = 0;
     (*(f32 *)((s8 *)arg0 + 0xC8)) = lit_0p0;
     (*(f32 *)((s8 *)arg0 + 0xCC)) = lit_0p0;

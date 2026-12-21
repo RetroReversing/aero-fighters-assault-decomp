@@ -1,5 +1,5 @@
-void setSlotState(s8 *arg0, unsigned short arg1)
+/* Writes the state byte of a slot. */ void setSlotState(s8 *slot, unsigned short state)
 {
-  *arg0 = arg1;
+  *slot = state;
 }
 

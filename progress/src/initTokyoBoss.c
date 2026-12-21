@@ -1,5 +1,5 @@
 s32 uvDobjSetModel(s32, s32);
-s32 setDobjProps(s32, s32, s32, s32);
+s32 applyEntityProps(s32, s32, s32, s32);
 s32 getEntityPartMatrix(s32, s32, s32 *);
 s32 allocEntityId();
 s32 loadLevelDs(s32);
@@ -39,7 +39,7 @@ extern s32 sTokyoBossName;
   mtxTranslateBy(mtx, 0xC54B1800, 0x43AB199A, 0x41C80000);
   mtxRotateAxis(mtx, 0x4096CBE8, 0x7A);
   getEntityPartMatrix(*((s32 *) (((char *) boss) + 0x2A8)), 0, mtx);
-  setDobjProps(*((s32 *) (((char *) boss) + 0x2A8)), 3, 0, 0);
+  applyEntityProps(*((s32 *) (((char *) boss) + 0x2A8)), 3, 0, 0);
   *((s32 *) (((char *) boss) + 0x29C)) = (s32) (*((s32 *) (((char *) boss) + 0x2A8)));
   return 1;
 }
