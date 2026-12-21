@@ -24,108 +24,108 @@ s32 updateTargetingBeam(void *, f32);
 s32 spawnYellowMuzzleFlash(void *, f32);
 s32 setObjFloatF4(void *, f32);
 
-/* Runs the actor's pending dispatch-mode effect once its timer (field_F4 + field_150) has passed; the mode number in field_4 picks the effect. Returns 1 when the effect asks the caller to stop. */ u8 actorDispatchMode(void *actor, f32 time, f32 dt)
+u8 actorDispatchMode(void *arg0, f32 arg1, f32 arg2)
 {
-  u8 handled = 0;
-  if ((((__repair_record_arg0*)actor)->field_18C > 0) && (((((__repair_record_arg0*)actor)->field_F4) + (((__repair_record_arg0*)actor)->field_150)) < time))
+  u8 sp1F = 0;
+  if ((((__repair_record_arg0*)arg0)->field_18C > 0) && (((((__repair_record_arg0*)arg0)->field_F4) + (((__repair_record_arg0*)arg0)->field_150)) < arg1))
   {
-    switch (((__repair_record_arg0*)actor)->field_4)
+    switch (((__repair_record_arg0*)arg0)->field_4)
     {
       case 0x0:
-        spawnTwinEffectPair(actor, time, dt);
+        spawnTwinEffectPair(arg0, arg1, arg2);
         break;
       case 0x1:
-        spawnActorImpactEffects(actor, time, dt);
+        spawnActorImpactEffects(arg0, arg1, arg2);
         break;
       case 0x2:
-        spawnTwinEffectPair(actor, time, dt);
-        ((__repair_record_arg0*)actor)->field_18C = (s32) ((((__repair_record_arg0*)actor)->field_18C) + 1);
-        func_802C1660(actor, time, dt);
+        spawnTwinEffectPair(arg0, arg1, arg2);
+        ((__repair_record_arg0*)arg0)->field_18C = (s32) ((((__repair_record_arg0*)arg0)->field_18C) + 1);
+        func_802C1660(arg0, arg1, arg2);
         break;
       case 0x3:
-        spawnTwinEffectPair(actor, time, dt);
-        ((__repair_record_arg0*)actor)->field_18C = (s32) ((((__repair_record_arg0*)actor)->field_18C) + 1);
-        spawnActorBurstEffects(actor, time, dt);
+        spawnTwinEffectPair(arg0, arg1, arg2);
+        ((__repair_record_arg0*)arg0)->field_18C = (s32) ((((__repair_record_arg0*)arg0)->field_18C) + 1);
+        spawnActorBurstEffects(arg0, arg1, arg2);
         break;
       case 0xA:
-        ((__repair_record_arg0*)actor)->field_E4 = 1;
+        ((__repair_record_arg0*)arg0)->field_E4 = 1;
         break;
       case 0xB:
-        ((__repair_record_arg0*)actor)->field_E4 = 8;
+        ((__repair_record_arg0*)arg0)->field_E4 = 8;
         break;
       case 0xC:
-        ((__repair_record_arg0*)actor)->field_E4 = 6;
-        ((__repair_record_arg0*)actor)->field_F8 = 0;
+        ((__repair_record_arg0*)arg0)->field_E4 = 6;
+        ((__repair_record_arg0*)arg0)->field_F8 = 0;
         break;
       case 0xD:
-        updateActorEmitter(actor, time, dt);
+        updateActorEmitter(arg0, arg1, arg2);
         break;
       case 0xE:
-        fireSabre(actor, time, dt);
+        fireSabre(arg0, arg1, arg2);
         break;
       case 0x14:
-        handled = fireActorProjectile(actor, time, dt);
+        sp1F = fireActorProjectile(arg0, arg1, arg2);
         break;
       case 0x15:
-        ((__repair_record_arg0*)actor)->field_EC = 5;
-        handled = 1;
+        ((__repair_record_arg0*)arg0)->field_EC = 5;
+        sp1F = 1;
         break;
       case 0x16:
-        handled = spawnTriColorEffect(actor, time, dt);
+        sp1F = spawnTriColorEffect(arg0, arg1, arg2);
         break;
       case 0x17:
-        handled = dropOverheadBomb(actor, time, dt);
+        sp1F = dropOverheadBomb(arg0, arg1, arg2);
         break;
       case 0x1E:
-        ((__repair_record_arg0*)actor)->field_E8 = 4;
+        ((__repair_record_arg0*)arg0)->field_E8 = 4;
         break;
       case 0x1F:
-        func_802C26D0(actor, time, dt);
+        func_802C26D0(arg0, arg1, arg2);
         break;
       case 0x20:
-        func_802C2AE8(actor, time, dt);
+        func_802C2AE8(arg0, arg1, arg2);
         break;
       case 0x21:
-        func_802C2410(actor, time, dt);
+        func_802C2410(arg0, arg1, arg2);
         break;
       case 0x28:
-        fireBeamShot(actor, time);
+        fireBeamShot(arg0, arg1);
         break;
       case 0x29:
-        spawnMuzzleFlash(actor, time);
+        spawnMuzzleFlash(arg0, arg1);
         break;
       case 0x2A:
-        updateTwinMuzzleFlash(actor, time);
+        updateTwinMuzzleFlash(arg0, arg1);
         break;
       case 0x2B:
-        spawnDamageSmoke(actor, time);
+        spawnDamageSmoke(arg0, arg1);
         break;
       case 0x33:
-        spawnTargetEffect(actor, time);
+        spawnTargetEffect(arg0, arg1);
         break;
       case 0x2C:
-        updateTargetingEffect(actor, time);
+        updateTargetingEffect(arg0, arg1);
         break;
       case 0x2D:
-        fireMissileAtTarget(actor, time);
+        fireMissileAtTarget(arg0, arg1);
         break;
       case 0x2E:
-        fireMountedWeapon(actor, time);
+        fireMountedWeapon(arg0, arg1);
         break;
       case 0x2F:
-        fireTargetedShots(actor, time);
+        fireTargetedShots(arg0, arg1);
         break;
       case 0x30:
-        updateTargetingBeam(actor, time);
+        updateTargetingBeam(arg0, arg1);
         break;
       case 0x31:
-        spawnYellowMuzzleFlash(actor, time);
+        spawnYellowMuzzleFlash(arg0, arg1);
         break;
       case 0x32:
-        setObjFloatF4(actor, time);
+        setObjFloatF4(arg0, arg1);
         break;
     }
-    return handled;
+    return sp1F;
   }
   return 0;
 }

@@ -124060,15 +124060,6 @@
   "score_after": 8059
  },
  {
-  "function": "actorDispatchMode",
-  "text": "Not matched; best 7477 (the candidate as supplied, f32 params). Observations: frame is 0x20 with ra at 0x14 and `sb $zero,0x1f($sp)` (sp1F) first in the prologue; the target passes/receives arg1/arg2 as INTEGER registers $a1/$a2 and converts with mtc1 to $f12/$f14 (callers do `mfc1 $a1,$fs0` too), so f32 params are the wrong ABI view: try an s32-param signature with a float conversion, but my `*(f32*)&a1` attempt (score 8585) spilled both args to stack and was worse. The jump table D_80341C1C in ROM has entries 0x802C5448,...; ours start at 0x802C5458 (+0x10), so the prologue/early condition code is 0x10 too long: the condition should be `blez` on lw t6,0x18C first, then `move v0,0`, lwc1 0xF4/0x150 add.s, c.lt.s, bc1f, and the switch load `lw t7,4(a0)`. Next step: write the condition as an early-exit form so IDO emits blez/bc1f without the slt/beqz pair, and make sp1F a plain u8 assigned 0 at top; then fix case bodies' arg register order (func_802C18E0 gets a1/a2 from mfc1 of fa0/fa1 with a0 still the struct, so its prototype is (void*, f32?, f32?) style, not four floats).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655685.8046021,
-  "score_before": 9487,
-  "score_after": 7477,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
   "function": "mtxRotateAxis",
   "text": "Not worked on in depth. Saved best (372) is the full switch over arg2 (0x78/0x79/0x7A) building a 4x4 matrix sp20 from arg0 (f32 pairs at 0x00..0x3C) with sp6C = func_803003A4(arg1, arg1) and temp_fv0 = func_803003A4(arg1 + D_80342A6C, arg1), then copy_matrix(arg0, sp20). Frame 0x70; sp20 at 0x20. Flags check: project flags (-O2) score 512 vs -O1 35725, so the flags are right. My stub compile here is not kept. Next step: restore saved_best; keep its switch structure and fix the shared-subexpression order (the mul.s/add.s register pattern) and the saved-argument stack slots (0x74 holds sp6C, a0 at 0x70).",
   "by": "api-claude-haiku-5-5-20",
@@ -124076,22 +124067,6 @@
   "score_before": 372,
   "score_after": 372,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 16457 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 18406 under its own settings (the saved C: 7477); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796665343.4871528,
-  "score_before": 7477,
-  "score_after": 16457
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used). Handoff: the best C is the f32-param version (7382 under the function's profile); the ido-5.3 profile probe scored 7257 but was never applied. Next step: rewrite the signature as s32 params for arg1/arg2 (target passes them in $a1/$a2 and converts with mtc1), keep sp1F as a u8 local at frame 0x20 with ra at 0x14, and check the switch against a jump table (cases 0..0x33 sparse, so expect a compare chain or a jump table with gaps).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796792329.459899,
-  "score_before": 7382,
-  "score_after": 7382
  },
  {
   "function": "mtxRotateAxis",
@@ -124103,14 +124078,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
  },
  {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn (session context nearly used after func_802FCA30). Handoff: the saved C (best 7382) is a large switch of calls with f32 args; start from the ido-5.3 profile probe noted in the brief (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) and check the first mismatch before rewriting. Next step: get_assembly(focus=body) to check the jump-table dispatch (add dummy cases if the target uses a jump table with a different sltiu bound) and the f32 arg passing (mtc1/mfc1 vs direct f12/f14).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796818310.041793,
-  "score_before": 7382,
-  "score_after": 7382
- },
- {
   "function": "mtxRotateAxis",
   "text": "Not matched. Best measured revision 0b85765aa8ffff845879 (score 498; sp60 f64 pad fixes frame size). Remaining diffs: (1) arg1 register allocation: target keeps arg1 in $f14 (mtc1 $a1,$f14; c.eq.s $f14; mov.s $f12,$f14; swc1 $f14,0x74) while candidate uses $f12; (2) mul.s operand order in all sp20 products (target `mul $f,$f0,x` i.e. temp first, candidate reversed); (3) case 0x7A: target's first load in the beql delay slot is 0x0($a0) (sp20[4] group loaded first), candidate starts from 0x18($a0). Tried: reordering case 0x7A so sp20[4..7] come before sp20[0..3] (revision 02f942cdf4a2ab4c6d20) -> much worse (3615), discard. Next step: keep 0b85 as base; try operand-order swaps on mul.s products (temp_fv0 * x vs x * temp_fv0) via try_local_repairs, and try declaring arg1 differently to steer $f14 allocation.\nReordered case 0x7A so sp20[4..7] precede sp20[0..3] (rev 02f942cdf4a2ab4c6d20)\nWorse: score 498 -> 3615; first load now 0x10($a0) instead of 0x0($a0)",
   "by": "api-claude-haiku-5-5-20",
@@ -124118,15 +124085,6 @@
   "score_before": 372,
   "score_after": 372,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Not matched. Current best (b4a50d62, score 7727; saved best 7382 is the f32-param version, start from saved_best). Findings from the latest compile: (1) linker reports the jump-table data at D_80341C1C differs from ROM, so the case bodies/case set are not yet right (our table entries are shifted by 4 bytes from the target's, i.e. our switch bodies are shorter/longer). (2) Target frame is 0x20 with ra at 0x14 and a stack byte sp1F stored at 0x1f (sb $zero,0x1f($sp) x5, executed before the dispatch); ours keeps sp1F in a register and has ra at 0x1c. (3) Target condition is `blez $t6` on field_18C first, then the float compare, with the switch dispatch after; ours uses blezl. (4) Arg register order for the func_802C18E0-style calls: target uses mfc1 $a1,$f12 / $a2,$f14 i.e. the arg1 f32 goes in $a1 (not $a2), so the callee's first two params are probably (s32/void*, f32, f32, ...) or arg0 is passed; check the callee prototypes before guessing. Next step: make sp1F address-taken (e.g. pass &sp1F somewhere or use it as a volatile-like byte) so it lives at 0x1f, and re-check the callee signatures for arg slot order, then compare the jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847155.5745752,
-  "score_before": 7457,
-  "score_after": 7457,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  },
  {
   "function": "mtxRotateAxis",
@@ -124137,137 +124095,12 @@
   "score_after": 372
  },
  {
-  "function": "actorDispatchMode",
-  "text": "Best 5115 (rev 47a34f3e8160b107eff2). Key findings: function returns u8 (lbu sp1F at end); callee prototypes must be (void *a0, f32, f32) and calls pass (arg0, arg1, arg2) (a0 = arg0 unchanged), 0x28-0x33 cases are (void*, f32). That gave 7382->5115. Remaining diffs: the guard. Target: blez $t6 with delay `move $v0,$zero` -> epilogue (return 0 path skips lbu), bc1f with nop to same path, then switch. Our && forms compile to slt/beqz booleans (5 extra insns, jump table at D_80341C1C is shifted +0x14 because of it). Tried: nested-&&-with-!=0 (5115 base -> 7907 with split two-ifs, 5160 with && form using blezl, 8940 with if(!(...)) return 0). Next step: find a guard form that emits direct blez/bc1f to a separate `return 0` epilogue (e.g. nested `if (field18C>0) { if (sum<arg1) {switch} }` with return 0 only on the outer path, or split the float compare into a local f32). Also frame: target ra at 0x14 with sp1F at 0x1f (0x20 frame); ido-5.3 profile gave 6544 with a 0x28 frame so 7.1 is the right profile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796860251.837557,
-  "score_before": 7457,
-  "score_after": 5115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
   "function": "mtxRotateAxis",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The current draft references undeclared D_80342A6C (declared extern here; the earlier compile error came from the pre-claim draft). Saved best is 372; measured best revision 0b85765aa8ffff845879 scores 498 (f64 sp60 pad fixes frame size). Remaining diffs: arg1 should stay in $f14 (mtc1 $a1,$f14; c.eq.s $f14; mov.s $f12,$f14; swc1 $f14,0x74) while the candidate uses $f12; mul.s operand order in the sp20 products (target has temp first); case 0x7A load order differs. Next step: start from saved_best, keep arg1 as the f32 parameter used for the compare and the swc1, and reorder the case 0x7A loads to match the target before touching the mul order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796860984.8627799,
   "score_before": 372,
   "score_after": 372
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. Best saved is 5115 (revision 47a34f3e8160b107eff2). Remaining diffs are in the guard: the target has blez $t6 with a delay slot of move $v0,$zero going to the epilogue (the return-0 path skips lbu), then bc1f with a nop to the same path. Next step: compile the 5115 revision, then rewrite the guard so the return-0 path jumps past the lbu.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796873637.583969,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Best 5115 (74.4%) on 22f74d584341 (the saved C form, one-line guard `if (A && B) { switch }`). Not matched. Target facts: the function keeps sp1F as a stack byte at 0x1f (sb zero at entry); the switch breaks go to a shared `b .L308; lbu v0,0x1f(sp)` tail, and the guard exits (blez field_18C with `or v0,zero,zero` in the delay slot, and bc1f on F4+F150<arg1) jump straight to the epilogue with v0=0 and skip the lbu. Target also does mtc1 a1->f12 and a2->f14 BEFORE the guard. Tried: splitting the guard into two early `return 0;` statements (9410, worse: IDO used bgtzl and rewrote the sum compare). Also the D_80341C1C jump table in the ROM has entries 80 2c 54 48, 54 60, 54 78, ... which should fall out once the case code matches. Next step: keep the one-line `&&` guard from 5115 and try a `u8 sp1F` declared with an explicit else branch (`else { sp1F = 0; }` or a goto-free epilogue) so that the early-exit path returns constant 0 while the switch path reads the stack byte. Do not split the guard into separate ifs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874639.8978581,
-  "score_before": 5115,
-  "score_after": 5115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Checked saved best 5115 (rev 47a34f3e8160b107eff2), not matched. Target structure: sb $zero,0x1f($sp) at entry (sp1F lives on the stack, so the return byte is address-taken or spilled), the guard loads field_18C into $t6 (not $v0) and uses blez with a delay-slot move $v0,$zero to the epilogue, then bc1f on F4+F150<arg1; switch breaks go to a shared lbu v0,0x1f(sp) tail. Tried: splitting the guard into nested ifs with a syntax error (not judged) and adding default: break (the diff stayed at 5115 with no change). Next step: write the return variable's address-taken form (e.g. pass &sp1F through a volatile-ish helper or store sp1F before the switch) so that the lbu tail appears, then compare the guard with the blez form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796953919.836679,
-  "score_before": 5115,
-  "score_after": 5115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); ending for capacity without a compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Target keeps sp1F as a stack byte (sb zero at entry); the switch breaks go to a shared lbu v0,0x1f(sp) tail; the guard exits go straight to the epilogue with v0=0. Next step: compile once under ido-5.3 with the guard split so the early-exit paths return 0 directly, then compare the stack byte placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796955433.691396,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, ending here. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Target keeps sp1F as a stack byte (sb zero at entry); switch breaks go to a shared lbu v0,0x1f(sp) tail; guard exits go straight to the epilogue with v0=0; the guard loads field_18C into $t6 and uses blez with a delay-slot move. Next step: write sp1F address-taken (e.g. pass &sp1F through a volatile-free dummy or restructure the return so IDO spills it), then compare the guard's register choice.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796956960.118952,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Tried on rev 47a34f3e8160b107eff2 (saved best 5115): (1) dropping the outer '!= 0' and writing the guard as plain && gives 5160, target's guard is blez on field_18C with the bc1f to the epilogue; (2) splitting the guard into two early 'return 0' ifs gives 9410 (the epilogue duplicates and the sp1F lbu tail gets duplicated). Target keeps sp1F as stack byte and all breaks jump to one shared tail (lbu v0,0x1f(sp)), guard exits set v0=0 directly. Linker data mismatch (D_80341C1C jump table) follows the code layout, not an independent issue. Next step: keep the saved 5115 form; try a 'goto done' style tail where all switch breaks go to a single label that does 'return sp1F', keeping the original guard expression unchanged.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796958318.178709,
-  "score_before": 5115,
-  "score_after": 5115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no new compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Tried earlier (judged): dropping the outer != 0 and using plain && gives 5160; splitting the guard into two early return-0 ifs gives 9410. Target keeps sp1F as a stack byte (sb zero at entry); switch breaks share one lbu v0,0x1f(sp) tail; guard exits go to the epilogue with v0=0. Next step: from saved best, write the switch so all breaks jump to one shared return tail that loads sp1F, without duplicating the epilogue.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796959233.350891,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no new compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080; try_compiler on that profile first). Judged earlier: plain && guard 5160; two early return-0 guards 9410 (epilogue duplicated). Target keeps sp1F as a stack byte and all breaks share one tail (lbu v0 of sp1F). Next step: keep the single guard, and try the switch with the 0x14..0x17 returns stored to sp1F via a local u8 whose address is taken, to force the stack home.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796960190.1158311,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Checked only the ido-5.3 profile via try_compiler on the saved best C: score 5080, not a match. Mismatch: target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra `move $v0,$zero` and `addiu $v0,$zero,1` and a beql, so the early-return/return-value structure differs. No new C was judged in this session. Next step: rewrite the guard as `if (field_18C > 0) { if (field_F4+field_150 < arg1) {...} }` with sp1F returned from a shared exit, and compare the ido-5.3 score.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796961193.8305202,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Best saved 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080 via try_compiler). Mismatch: the target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra `move $v0,$zero` and `addiu $v0,$zero,1` and a beql, so the early-return structure differs. Target keeps sp1F as a stack byte and all breaks share one tail. Judged earlier: plain && guard 5160; two early return-0 guards 9410 (epilogue duplicated). Next step: write the guard as `if (field_18C > 0) { f32 sum = field_F4 + field_150; if (sum < arg1) { switch... } }` with a single return sp1F, and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012144.522581,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used); nothing compiled. Carry the earlier handoff forward: the target tests field_18C with blez (signed >0) and branches to a shared epilogue; the && guard should be restructured so the early-return and sp1F return value share one epilogue. Next step: compile the saved best (47a34f3e8160b107eff2) once and read the first mismatch around the guard.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797027180.277969,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Saved best 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080). Mismatch: target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra move/addiu of the return value. Next step: restructure the guard so the early return and sp1F share one epilogue, then compile the saved best once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032406.744816,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved best 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080). Mismatch: the target tests field_18C with blez (signed > 0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with an extra move/addiu of the return value. Next step: restructure the guard so the early exit and the sp1F return share one epilogue, then compile once and read the branch rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040295.734004,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Tried the nested form: `if (field_18C > 0) { if (field_F4+field_150 < arg1) { switch ... } }` (revision 26b9f9a63b888bd534b3, score 5160 vs saved 5115). It makes the target's blez-to-epilogue shape appear as blezl/bc1fl to .L30c, and the switch `break`s branch to the shared epilogue .L308 in the target, while ours go to .L30c, plus the epilogue lw $ra is duplicated in the delay slots. Under ido-5.3 the flat && form scores 5080. Next step: keep the flat && form (saved best) and only fix the switch epilogue: make the case bodies fall to a single common end (e.g. put the `return sp1F` as the switch's join point, or use `goto`-free restructuring with a `break` out of an outer do{}while(0)) so the 21 `b .L308` jumps and the `blez` to the return-0 path line up.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042771.674839,
-  "score_before": 5115,
-  "score_after": 5115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  },
  {
   "function": "mtxRotateAxis",
@@ -124279,15 +124112,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
  },
  {
-  "function": "actorDispatchMode",
-  "text": "Own-profile (ido-7.1) compile of the nested-switch draft scores 1045 (94.7%). Linker diagnostic: the jump table D_80341C1C differs from ROM (ours 80 2c 54 58\u2026 vs ROM 80 2c 54 48\u2026), so the case-label layout is off. Under ido-5.3 -O2 the same draft scores 945, and the flattened && guard scores 5160. Target has `sb $zero,0x1f($sp)` at entry and `blez $t6` on field_18C with a shared epilogue; ours emits slt/beqz plus extra moves. Next step: the jump table mismatch first (check the case set and the 0x14..0x32 values), then the entry sb of sp1F=0 under ido-5.3. Stopped on session budget, not because the function is blocked.\nnested-switch draft on own profile (ido-7.1) and ido-5.3 try_compiler; flattened && guard variant\nido-7.1 1045 (jump table data differs from ROM); ido-5.3 945; flattened guard 5160 (worse)",
-  "by": "claude-haiku-61",
-  "created_at": 1797281573.548896,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
   "function": "mtxRotateAxis",
   "text": "Measured draft (revision 406ab01cf45b48ddf4dc) scores 498, 98% match, worse than saved best 372. Frame already 0x70 with the f64 __pad_unused line. Remaining diffs: (1) arg1 must stay in $f14 (target: mtc1 $a1,$f14; mov.s $f12,$f14), not $f12; (2) lwc1 $f8 at ($a0) with no 0x18 offset; (3) mul.s operand order (target mul.s $f6,$f0,$f4 i.e. the temp_fv0 factor first). Next step: get_candidate(base=saved_best) and start from the saved best (372), then apply the arg1/$f14 and mul operand-order fixes. Not fully worked this session (low effort).",
   "by": "claude-haiku-61",
@@ -124295,15 +124119,6 @@
   "score_before": 372,
   "score_after": 372,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Not matched. Best measured is the nested-switch draft under ido-5.3 -O2 (same flags), score 945 (95.3%); under the function's own ido-7.1 profile the best is 1045, and the linker reports the jump table D_80341C1C differs from ROM (case-label layout off). Remaining diffs in the 945 version: target clears sp1F at entry (sb $zero,0x1f($sp)) and tests field_18C with one blez to a shared epilogue; ours emits slt/beqz with extra move/addiu for the && guard. Tried: flattening the guard into nested ifs with `u8 sp1F = 0;` scores 5160 (blezl/bc1fl, 20 branch-target diffs); adding `u8 sp1F = 0;` to the && form under ido-7.1 scores 5115 (worse). Next step: under ido-5.3, keep the && form, drop the else branch, and move the `sp1F = 0` initialisation to the top so it becomes the entry sb.",
-  "by": "claude-haiku-61",
-  "created_at": 1797388175.916543,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  },
  {
   "function": "mtxRotateAxis",
@@ -124315,15 +124130,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
  },
  {
-  "function": "actorDispatchMode",
-  "text": "Not matched. Saved best remains 1045 (own ido-7.1 profile); under ido-5.3 -O2 the nested-switch draft scores 945. Trials this session: (1) ido-5.3, same flat && guard: 945, remaining diffs are sb $zero,0x1f($sp) at entry (target) plus blez $t6 on field_18C, with bc1f .L310; (2) sp1F=0 at entry plus nested if(field_18C>0){if(F4+F150<arg1){switch}}: 5160, compiler emits blezl/bc1fl with lw $ra in delay slots and 20 branch-target mismatches; (3) flat guard plus added default: break; compiled under the own profile: 12270, worse. The jump table D_80341C1C also differs from ROM at the case-label layout (ours 80 2c 54 58..., ROM 80 2c 54 48...), so case ordering or the case-body grouping is still off. Next step: start from saved_best (945 under ido-5.3), and fix the entry sb $zero,0x1f($sp) by writing the default path as an explicit sp1F=0 at top only inside the switch's no-op cases, not at function entry.",
-  "by": "claude-haiku-61",
-  "created_at": 1797403897.96439,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
- },
- {
   "function": "mtxRotateAxis",
   "text": "claude-haiku-61, low effort. Rebuilt the saved draft via compile_and_diff: score 512 (97.9%), still worse than saved best 372, so the candidate was not saved as a match. Target frame is 0x70; this candidate's is 0x68, so every stack offset (sw $a0, lbu 0x7b, lwc1 0x74) is shifted by 8. Also: arg1 must stay in $f14 (target mtc1 $a1,$f14; mov.s $f12,$f14) and the mul.s operand order is reversed on lines 23-26. Next step: restore the saved best (get_candidate base=saved_best), then add one 8-byte padding local (f64 or u8 pad) to reach the 0x70 frame, and recheck stack offsets before touching register order.",
   "by": "claude-haiku-61",
@@ -124333,14 +124139,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
  },
  {
-  "function": "actorDispatchMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Released unverified at low effort. Handoff from earlier attempts stands: the ido-5.3 nested-switch draft scores 945 and the ido-7.1 saved best scores 1045. The linker reports the jump table D_80341C1C differs from ROM, so the case-label layout is the first thing to check. Next step: check the jump-table entries against the ROM before tuning the frame or branches.",
-  "by": "claude-haiku-61",
-  "created_at": 1797412682.333427,
-  "score_before": 1045,
-  "score_after": 1045
- },
- {
   "function": "mtxRotateAxis",
   "text": "Claimed at low effort; not matched. Changing sp20[16] to sp20[18] (on the 512-score candidate) fixes the frame to 0x70 (matches target) and drops the score to 498; saved best remains 372, so still worse. Remaining diffs: (1) arg1 stays in $f12 but target uses $f14 (mtc1 $a1,$f14; mov.s $f12,$f14); (2) mul.s operand order reversed on lines 23-26 (target is mul.s $fX,$f0,... ; ours mul.s $fX,$fY,$f0); (3) first switch lwc1 $f8 uses ($a0) with no offset, ours 0x18($a0). Next step: try_local_repairs on the register-only diffs with the frame fix kept, starting from revision e71aacf1a05bf1f4c80b; if stuck, start from saved best 372 and apply only the sp20[18] change.",
   "by": "claude-haiku-61",
@@ -124348,15 +124146,6 @@
   "score_before": 372,
   "score_after": 372,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8944423c9115c6f4b9d6430817e5d66e2abcbbbdef38bb66b8635ee7a1f8fa4b"
- },
- {
-  "function": "actorDispatchMode",
-  "text": "Not matched. Saved best 1045 (ido-7.1, revision 66a0ce7405b9b92f8434). This session: (1) compiled saved best unchanged: 1045, first diff is the missing entry `sb $zero,0x1f($sp)` and target uses `blez $t6` on field_18C then `b .L308` to a shared tail where the flat guard gives `slt`/`beqz`. (2) Initializing `u8 sp1F = 0;` at top (revision 251aa708e4e3082e41b4) scored 5115, worse; reverted. Linker also reports D_80341C1C jump table entries differ, a consequence of code layout (case-label/branch targets), not a separate data bug.\nInitialize sp1F = 0 at function entry on the saved flat-guard draft\nScored 5115 (worse than 1045); the break jumps and guard branches shifted. Not an improvement.",
-  "by": "claude-haiku-60",
-  "created_at": 1797808418.019565,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  },
  {
   "function": "mtxRotateAxis",
@@ -131272,5 +131061,216 @@
   "score_before": 1055,
   "score_after": 1771,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Not matched; best 7477 (the candidate as supplied, f32 params). Observations: frame is 0x20 with ra at 0x14 and `sb $zero,0x1f($sp)` (sp1F) first in the prologue; the target passes/receives arg1/arg2 as INTEGER registers $a1/$a2 and converts with mtc1 to $f12/$f14 (callers do `mfc1 $a1,$fs0` too), so f32 params are the wrong ABI view: try an s32-param signature with a float conversion, but my `*(f32*)&a1` attempt (score 8585) spilled both args to stack and was worse. The jump table D_80341C1C in ROM has entries 0x802C5448,...; ours start at 0x802C5458 (+0x10), so the prologue/early condition code is 0x10 too long: the condition should be `blez` on lw t6,0x18C first, then `move v0,0`, lwc1 0xF4/0x150 add.s, c.lt.s, bc1f, and the switch load `lw t7,4(a0)`. Next step: write the condition as an early-exit form so IDO emits blez/bc1f without the slt/beqz pair, and make sp1F a plain u8 assigned 0 at top; then fix case bodies' arg register order (func_802C18E0 gets a1/a2 from mfc1 of fa0/fa1 with a0 still the struct, so its prototype is (void*, f32?, f32?) style, not four floats).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655685.8046021,
+  "score_before": 9487,
+  "score_after": 7477,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 16457 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 18406 under its own settings (the saved C: 7477); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796665343.4871528,
+  "score_before": 7477,
+  "score_after": 16457
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used). Handoff: the best C is the f32-param version (7382 under the function's profile); the ido-5.3 profile probe scored 7257 but was never applied. Next step: rewrite the signature as s32 params for arg1/arg2 (target passes them in $a1/$a2 and converts with mtc1), keep sp1F as a u8 local at frame 0x20 with ra at 0x14, and check the switch against a jump table (cases 0..0x33 sparse, so expect a compare chain or a jump table with gaps).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796792329.459899,
+  "score_before": 7382,
+  "score_after": 7382
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn (session context nearly used after func_802FCA30). Handoff: the saved C (best 7382) is a large switch of calls with f32 args; start from the ido-5.3 profile probe noted in the brief (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) and check the first mismatch before rewriting. Next step: get_assembly(focus=body) to check the jump-table dispatch (add dummy cases if the target uses a jump table with a different sltiu bound) and the f32 arg passing (mtc1/mfc1 vs direct f12/f14).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796818310.041793,
+  "score_before": 7382,
+  "score_after": 7382
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Not matched. Current best (b4a50d62, score 7727; saved best 7382 is the f32-param version, start from saved_best). Findings from the latest compile: (1) linker reports the jump-table data at D_80341C1C differs from ROM, so the case bodies/case set are not yet right (our table entries are shifted by 4 bytes from the target's, i.e. our switch bodies are shorter/longer). (2) Target frame is 0x20 with ra at 0x14 and a stack byte sp1F stored at 0x1f (sb $zero,0x1f($sp) x5, executed before the dispatch); ours keeps sp1F in a register and has ra at 0x1c. (3) Target condition is `blez $t6` on field_18C first, then the float compare, with the switch dispatch after; ours uses blezl. (4) Arg register order for the func_802C18E0-style calls: target uses mfc1 $a1,$f12 / $a2,$f14 i.e. the arg1 f32 goes in $a1 (not $a2), so the callee's first two params are probably (s32/void*, f32, f32, ...) or arg0 is passed; check the callee prototypes before guessing. Next step: make sp1F address-taken (e.g. pass &sp1F somewhere or use it as a volatile-like byte) so it lives at 0x1f, and re-check the callee signatures for arg slot order, then compare the jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847155.5745752,
+  "score_before": 7457,
+  "score_after": 7457,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Best 5115 (rev 47a34f3e8160b107eff2). Key findings: function returns u8 (lbu sp1F at end); callee prototypes must be (void *a0, f32, f32) and calls pass (arg0, arg1, arg2) (a0 = arg0 unchanged), 0x28-0x33 cases are (void*, f32). That gave 7382->5115. Remaining diffs: the guard. Target: blez $t6 with delay `move $v0,$zero` -> epilogue (return 0 path skips lbu), bc1f with nop to same path, then switch. Our && forms compile to slt/beqz booleans (5 extra insns, jump table at D_80341C1C is shifted +0x14 because of it). Tried: nested-&&-with-!=0 (5115 base -> 7907 with split two-ifs, 5160 with && form using blezl, 8940 with if(!(...)) return 0). Next step: find a guard form that emits direct blez/bc1f to a separate `return 0` epilogue (e.g. nested `if (field18C>0) { if (sum<arg1) {switch} }` with return 0 only on the outer path, or split the float compare into a local f32). Also frame: target ra at 0x14 with sp1F at 0x1f (0x20 frame); ido-5.3 profile gave 6544 with a 0x28 frame so 7.1 is the right profile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796860251.837557,
+  "score_before": 7457,
+  "score_after": 5115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. Best saved is 5115 (revision 47a34f3e8160b107eff2). Remaining diffs are in the guard: the target has blez $t6 with a delay slot of move $v0,$zero going to the epilogue (the return-0 path skips lbu), then bc1f with a nop to the same path. Next step: compile the 5115 revision, then rewrite the guard so the return-0 path jumps past the lbu.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873637.583969,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Best 5115 (74.4%) on 22f74d584341 (the saved C form, one-line guard `if (A && B) { switch }`). Not matched. Target facts: the function keeps sp1F as a stack byte at 0x1f (sb zero at entry); the switch breaks go to a shared `b .L308; lbu v0,0x1f(sp)` tail, and the guard exits (blez field_18C with `or v0,zero,zero` in the delay slot, and bc1f on F4+F150<arg1) jump straight to the epilogue with v0=0 and skip the lbu. Target also does mtc1 a1->f12 and a2->f14 BEFORE the guard. Tried: splitting the guard into two early `return 0;` statements (9410, worse: IDO used bgtzl and rewrote the sum compare). Also the D_80341C1C jump table in the ROM has entries 80 2c 54 48, 54 60, 54 78, ... which should fall out once the case code matches. Next step: keep the one-line `&&` guard from 5115 and try a `u8 sp1F` declared with an explicit else branch (`else { sp1F = 0; }` or a goto-free epilogue) so that the early-exit path returns constant 0 while the switch path reads the stack byte. Do not split the guard into separate ifs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874639.8978581,
+  "score_before": 5115,
+  "score_after": 5115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Checked saved best 5115 (rev 47a34f3e8160b107eff2), not matched. Target structure: sb $zero,0x1f($sp) at entry (sp1F lives on the stack, so the return byte is address-taken or spilled), the guard loads field_18C into $t6 (not $v0) and uses blez with a delay-slot move $v0,$zero to the epilogue, then bc1f on F4+F150<arg1; switch breaks go to a shared lbu v0,0x1f(sp) tail. Tried: splitting the guard into nested ifs with a syntax error (not judged) and adding default: break (the diff stayed at 5115 with no change). Next step: write the return variable's address-taken form (e.g. pass &sp1F through a volatile-ish helper or store sp1F before the switch) so that the lbu tail appears, then compare the guard with the blez form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796953919.836679,
+  "score_before": 5115,
+  "score_after": 5115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); ending for capacity without a compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Target keeps sp1F as a stack byte (sb zero at entry); the switch breaks go to a shared lbu v0,0x1f(sp) tail; the guard exits go straight to the epilogue with v0=0. Next step: compile once under ido-5.3 with the guard split so the early-exit paths return 0 directly, then compare the stack byte placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796955433.691396,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, ending here. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Target keeps sp1F as a stack byte (sb zero at entry); switch breaks go to a shared lbu v0,0x1f(sp) tail; guard exits go straight to the epilogue with v0=0; the guard loads field_18C into $t6 and uses blez with a delay-slot move. Next step: write sp1F address-taken (e.g. pass &sp1F through a volatile-free dummy or restructure the return so IDO spills it), then compare the guard's register choice.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796956960.118952,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Tried on rev 47a34f3e8160b107eff2 (saved best 5115): (1) dropping the outer '!= 0' and writing the guard as plain && gives 5160, target's guard is blez on field_18C with the bc1f to the epilogue; (2) splitting the guard into two early 'return 0' ifs gives 9410 (the epilogue duplicates and the sp1F lbu tail gets duplicated). Target keeps sp1F as stack byte and all breaks jump to one shared tail (lbu v0,0x1f(sp)), guard exits set v0=0 directly. Linker data mismatch (D_80341C1C jump table) follows the code layout, not an independent issue. Next step: keep the saved 5115 form; try a 'goto done' style tail where all switch breaks go to a single label that does 'return sp1F', keeping the original guard expression unchanged.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958318.178709,
+  "score_before": 5115,
+  "score_after": 5115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no new compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080). Tried earlier (judged): dropping the outer != 0 and using plain && gives 5160; splitting the guard into two early return-0 ifs gives 9410. Target keeps sp1F as a stack byte (sb zero at entry); switch breaks share one lbu v0,0x1f(sp) tail; guard exits go to the epilogue with v0=0. Next step: from saved best, write the switch so all breaks jump to one shared return tail that loads sp1F, without duplicating the epilogue.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796959233.350891,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no new compile. Saved best 5115 at rev 47a34f3e8160b107eff2 (ido-5.3 profile recorded 5080; try_compiler on that profile first). Judged earlier: plain && guard 5160; two early return-0 guards 9410 (epilogue duplicated). Target keeps sp1F as a stack byte and all breaks share one tail (lbu v0 of sp1F). Next step: keep the single guard, and try the switch with the 0x14..0x17 returns stored to sp1F via a local u8 whose address is taken, to force the stack home.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796960190.1158311,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Checked only the ido-5.3 profile via try_compiler on the saved best C: score 5080, not a match. Mismatch: target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra `move $v0,$zero` and `addiu $v0,$zero,1` and a beql, so the early-return/return-value structure differs. No new C was judged in this session. Next step: rewrite the guard as `if (field_18C > 0) { if (field_F4+field_150 < arg1) {...} }` with sp1F returned from a shared exit, and compare the ido-5.3 score.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796961193.8305202,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Best saved 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080 via try_compiler). Mismatch: the target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra `move $v0,$zero` and `addiu $v0,$zero,1` and a beql, so the early-return structure differs. Target keeps sp1F as a stack byte and all breaks share one tail. Judged earlier: plain && guard 5160; two early return-0 guards 9410 (epilogue duplicated). Next step: write the guard as `if (field_18C > 0) { f32 sum = field_F4 + field_150; if (sum < arg1) { switch... } }` with a single return sp1F, and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012144.522581,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly used); nothing compiled. Carry the earlier handoff forward: the target tests field_18C with blez (signed >0) and branches to a shared epilogue; the && guard should be restructured so the early-return and sp1F return value share one epilogue. Next step: compile the saved best (47a34f3e8160b107eff2) once and read the first mismatch around the guard.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797027180.277969,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Saved best 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080). Mismatch: target tests field_18C with blez (signed >0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with extra move/addiu of the return value. Next step: restructure the guard so the early return and sp1F share one epilogue, then compile the saved best once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032406.744816,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved best 5115 at revision 47a34f3e8160b107eff2 (ido-5.3 profile 5080). Mismatch: the target tests field_18C with blez (signed > 0) and branches to a shared epilogue; ours compiles the && guard as slt/beqz with an extra move/addiu of the return value. Next step: restructure the guard so the early exit and the sp1F return share one epilogue, then compile once and read the branch rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040295.734004,
+  "score_before": 5115,
+  "score_after": 5115
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Tried the nested form: `if (field_18C > 0) { if (field_F4+field_150 < arg1) { switch ... } }` (revision 26b9f9a63b888bd534b3, score 5160 vs saved 5115). It makes the target's blez-to-epilogue shape appear as blezl/bc1fl to .L30c, and the switch `break`s branch to the shared epilogue .L308 in the target, while ours go to .L30c, plus the epilogue lw $ra is duplicated in the delay slots. Under ido-5.3 the flat && form scores 5080. Next step: keep the flat && form (saved best) and only fix the switch epilogue: make the case bodies fall to a single common end (e.g. put the `return sp1F` as the switch's join point, or use `goto`-free restructuring with a `break` out of an outer do{}while(0)) so the 21 `b .L308` jumps and the `blez` to the return-0 path line up.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042771.674839,
+  "score_before": 5115,
+  "score_after": 5115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Own-profile (ido-7.1) compile of the nested-switch draft scores 1045 (94.7%). Linker diagnostic: the jump table D_80341C1C differs from ROM (ours 80 2c 54 58\u2026 vs ROM 80 2c 54 48\u2026), so the case-label layout is off. Under ido-5.3 -O2 the same draft scores 945, and the flattened && guard scores 5160. Target has `sb $zero,0x1f($sp)` at entry and `blez $t6` on field_18C with a shared epilogue; ours emits slt/beqz plus extra moves. Next step: the jump table mismatch first (check the case set and the 0x14..0x32 values), then the entry sb of sp1F=0 under ido-5.3. Stopped on session budget, not because the function is blocked.\nnested-switch draft on own profile (ido-7.1) and ido-5.3 try_compiler; flattened && guard variant\nido-7.1 1045 (jump table data differs from ROM); ido-5.3 945; flattened guard 5160 (worse)",
+  "by": "claude-haiku-61",
+  "created_at": 1797281573.548896,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Not matched. Best measured is the nested-switch draft under ido-5.3 -O2 (same flags), score 945 (95.3%); under the function's own ido-7.1 profile the best is 1045, and the linker reports the jump table D_80341C1C differs from ROM (case-label layout off). Remaining diffs in the 945 version: target clears sp1F at entry (sb $zero,0x1f($sp)) and tests field_18C with one blez to a shared epilogue; ours emits slt/beqz with extra move/addiu for the && guard. Tried: flattening the guard into nested ifs with `u8 sp1F = 0;` scores 5160 (blezl/bc1fl, 20 branch-target diffs); adding `u8 sp1F = 0;` to the && form under ido-7.1 scores 5115 (worse). Next step: under ido-5.3, keep the && form, drop the else branch, and move the `sp1F = 0` initialisation to the top so it becomes the entry sb.",
+  "by": "claude-haiku-61",
+  "created_at": 1797388175.916543,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Not matched. Saved best remains 1045 (own ido-7.1 profile); under ido-5.3 -O2 the nested-switch draft scores 945. Trials this session: (1) ido-5.3, same flat && guard: 945, remaining diffs are sb $zero,0x1f($sp) at entry (target) plus blez $t6 on field_18C, with bc1f .L310; (2) sp1F=0 at entry plus nested if(field_18C>0){if(F4+F150<arg1){switch}}: 5160, compiler emits blezl/bc1fl with lw $ra in delay slots and 20 branch-target mismatches; (3) flat guard plus added default: break; compiled under the own profile: 12270, worse. The jump table D_80341C1C also differs from ROM at the case-label layout (ours 80 2c 54 58..., ROM 80 2c 54 48...), so case ordering or the case-body grouping is still off. Next step: start from saved_best (945 under ido-5.3), and fix the entry sb $zero,0x1f($sp) by writing the default path as an explicit sp1F=0 at top only inside the switch's no-op cases, not at function entry.",
+  "by": "claude-haiku-61",
+  "created_at": 1797403897.96439,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Released unverified at low effort. Handoff from earlier attempts stands: the ido-5.3 nested-switch draft scores 945 and the ido-7.1 saved best scores 1045. The linker reports the jump table D_80341C1C differs from ROM, so the case-label layout is the first thing to check. Next step: check the jump-table entries against the ROM before tuning the frame or branches.",
+  "by": "claude-haiku-61",
+  "created_at": 1797412682.333427,
+  "score_before": 1045,
+  "score_after": 1045
+ },
+ {
+  "function": "actorDispatchMode",
+  "text": "Not matched. Saved best 1045 (ido-7.1, revision 66a0ce7405b9b92f8434). This session: (1) compiled saved best unchanged: 1045, first diff is the missing entry `sb $zero,0x1f($sp)` and target uses `blez $t6` on field_18C then `b .L308` to a shared tail where the flat guard gives `slt`/`beqz`. (2) Initializing `u8 sp1F = 0;` at top (revision 251aa708e4e3082e41b4) scored 5115, worse; reverted. Linker also reports D_80341C1C jump table entries differ, a consequence of code layout (case-label/branch targets), not a separate data bug.\nInitialize sp1F = 0 at function entry on the saved flat-guard draft\nScored 5115 (worse than 1045); the break jumps and guard branches shifted. Not an improvement.",
+  "by": "claude-haiku-60",
+  "created_at": 1797808418.019565,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c55389d5a22337e5bda8e5fa0b21c95d735f94e31a812db24870f607cf36c2e"
  }
 ]
