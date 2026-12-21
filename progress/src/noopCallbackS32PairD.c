@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void noopCallbackS32PairD(s32 arg0, M2C_UNK arg1) {
+/* Empty placeholder callback taking two s32 values; does nothing. */ void noopCallbackS32PairD(s32 ctx, M2C_UNK value) {
 
 }

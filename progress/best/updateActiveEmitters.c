@@ -1,7 +1,7 @@
 s32 alSndpGetState();
 s32 debugPrint();
 s32 startEmitterVoice();
-s32 func_80203464();
+s32 applyEmitterVoice();
 s32 dumpEmitterDebug();
 s32 faultAssert();
 s32 setSfxPlayerIndex();
@@ -106,7 +106,7 @@ void updateActiveEmitters(void)
       }
       if ((*((s32 *) (((char *) (((int) gEmitterPool) + ((*((u8 *) var_s3)) * 0xB4))) + 0xA0))) == 8)
       {
-        func_80203464((*((u8 *) var_s3)) & 0xFF);
+        applyEmitterVoice((*((u8 *) var_s3)) & 0xFF);
       }
       var_fp += 1;
       var_s3 += 1;

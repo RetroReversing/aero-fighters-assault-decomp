@@ -39,7 +39,7 @@ M2C_UNK updateObjectPools(u8 *);                        /* extern */
 M2C_UNK func_802A7C08(u8 *);                        /* extern */
 M2C_UNK updateStageTransition(u8 *);                        /* extern */
 M2C_UNK advanceStageGameMode(u8 *);                        /* extern */
-M2C_UNK func_802A89E0(u8 *);                        /* extern */
+M2C_UNK checkGameOverReset(u8 *);                        /* extern */
 M2C_UNK drawScreenFrame(u8 *, M2C_UNK);               /* extern */
 M2C_UNK logActiveMinutes(u8 *);                        /* extern */
 s32 isObjFlagSet(u8 *);                            /* extern */
@@ -75,7 +75,7 @@ extern u8 sGameMode;
             updateEmitterSlots((stage + 0x8F4));
             func_80302E54((stage + 0x3228), (f32) getTimerSeconds(0));
             if (isGameModeBelow15(stage) != 0) {
-                func_802A89E0(stage);
+                checkGameOverReset(stage);
                 if (getStatCurrent(stage + 0x365C) > 0.0f) {
                     updatePauseMenu(stage);
                 }

@@ -26,7 +26,7 @@ s32 alSndpGetState(void *);
 void alSndpPlay(void *);
 void alSndpStop(void *);
 void debugPrint(void *, ...);
-void func_80203464(u8);
+void applyEmitterVoice(u8);
 void faultAssert(char *, char *, s32);
 void setSfxPlayerIndex(void *, s16);
 extern s8 *gSfxPlayer;
@@ -61,7 +61,7 @@ extern s16 *gSfxSndHandles;
         faultAssert("sndp -> target != -1", "_aobj.c", 0x43E);
     }
     if (gSfxSndHandles[gEmitterPool[emitterIdx].voiceIdx] >= 0) {
-        func_80203464(emitterIdx);
+        applyEmitterVoice(emitterIdx);
         alSndpPlay(gSfxPlayer);
         gEmitterPool[emitterIdx].state = 2;
         gEmitterPool[emitterIdx].unkA8 = 0;
