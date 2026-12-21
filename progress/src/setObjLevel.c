@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_802C5350(void *, s32); /* matched callee */
 void setObjLevelWeights(void *, u32); /* matched callee */
-void func_80318E00(void *, f32); /* matched callee */
+void setObjBoundsRadius(void *, f32); /* matched callee */
 void setObjLevelSlot(void *, s32); /* matched callee */
 f32 func_803096D8(f32, s32, M2C_UNK);               /* extern */
 extern f32 D_80327BB4[];
@@ -50,5 +50,5 @@ extern f32 D_80327BB4[];
     func_802C5350(obj + 0x1070, M2C_FIELD(obj, s32 *, 0x14));
     func_802C5350(obj + 0x1204, M2C_FIELD(obj, s32 *, 0x14));
     func_802C5350(obj + 0x1398, M2C_FIELD(obj, s32 *, 0x14));
-    func_80318E00(obj, func_803096D8(D_80327BB4[M2C_FIELD(obj, s32 *, 0x18)], M2C_FIELD(obj, s32 *, 0x14), 0));
+    setObjBoundsRadius(obj, func_803096D8(D_80327BB4[M2C_FIELD(obj, s32 *, 0x18)], M2C_FIELD(obj, s32 *, 0x14), 0));
 }

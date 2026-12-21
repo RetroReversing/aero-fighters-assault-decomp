@@ -29,7 +29,7 @@ void func_802C57BC(void *, s32); /* matched callee */
 void func_802C57CC(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
 void initWeaponMountParts(void *, s32, s32, s32, s32, s16, s16, s16); /* matched callee */
-void func_80318E00(void *, f32); /* matched callee */
+void setObjBoundsRadius(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK applyAnimLine(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK uvDobjSetModel(s32, s32);                    /* extern */
@@ -86,7 +86,7 @@ void func_802921A4(u8 *arg0) {
     temp_s0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_s0_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_s0_4, s16 *, 0xB0) + arg0, 1);
     M2C_FIELD(arg0, f32 *, 0x44) = 6.0f;
-    func_80318E00(arg0, func_803096D8(D_8033F278, 1, 1));
+    setObjBoundsRadius(arg0, func_803096D8(D_8033F278, 1, 1));
     temp_s0_5 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_s0_5, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(temp_s0_5, s16 *, 0xB8) + arg0, 0x2F);
     M2C_FIELD(arg0, s8 *, 0xAC9) = 0;

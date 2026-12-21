@@ -4,7 +4,7 @@ s32 startEmitterVoice();
 s32 func_80203464();
 s32 dumpEmitterDebug();
 s32 faultAssert();
-s32 func_80234E90();
+s32 setSfxPlayerIndex();
 extern void *gSfxPlayer;
 extern char sFmtUvPlayVoicesBusy[];
 extern char sFmtPlayingObject[];
@@ -91,7 +91,7 @@ void updateActiveEmitters(void)
       if (var_v0 == 2)
       {
         debugPrint(sFmtCheckingObjectPlaying, (s32) ((*((u8 *) var_s3)) & 0xFFFFFFFFFFFFFFFFu));
-        func_80234E90(gSfxPlayer, *((s32 *) (gSfxSndHandles + ((*((u8 *) (((char *) (gEmitterPool + ((*((u8 *) var_s3)) * 0xB4))) + ((0, 0xAD))))) * 2))));
+        setSfxPlayerIndex(gSfxPlayer, *((s32 *) (gSfxSndHandles + ((*((u8 *) (((char *) (gEmitterPool + ((*((u8 *) var_s3)) * 0xB4))) + ((0, 0xAD))))) * 2))));
         temp_a0 = gSfxPlayer;
         if ((*((s32 *) (((char *) temp_a0) + 0x3C))) == (-1))
         {

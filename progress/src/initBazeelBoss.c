@@ -18,7 +18,7 @@ s32 storePathPoint(void *, s32, f32, f32, f32); /* extern */
 s32 func_802D5068(void *, f32);             /* extern */
 f32 func_803096D8(f32, s32, s32);           /* extern */
 s32 initWeaponMountParts(void *, s32, s32 *, s32, s32, s32, s32, s32); /* extern */
-s32 func_80318E00(void *, f32);                 /* extern */
+s32 setObjBoundsRadius(void *, f32);                 /* extern */
 s32 math_mtx4Identity(s32 *);               /* extern */
 extern s8 sWarningPlayed;
 extern s32 D_803233EC;
@@ -80,7 +80,7 @@ extern f32 D_8033EA4C;
     (*(s16 *)((char *)(boss) + 0x364)) = 0;
     (*(s32 (**)(void *, s32))((char *)(temp_v0_6) + 0xB4))((*(s16 *)((char *)(temp_v0_6) + 0xB0)) + boss, 1);
     (*(f32 *)((char *)(boss) + 0x44)) = 6.0f;
-    func_80318E00(boss, func_803096D8(D_8033EA4C, 1, 1));
+    setObjBoundsRadius(boss, func_803096D8(D_8033EA4C, 1, 1));
     (*(f32 *)((char *)(boss) + 0xB88)) = func_803096D8(500.0f, 1, 1);
     (*(f32 *)((char *)(boss) + 0xB8C)) = func_803096D8(500.0f, 1, 1);
     spawnBossPart(gVehicleManager, (*(s32 *)((char *)(boss) + 4)), 6, 1);

@@ -25,7 +25,7 @@ void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK updateObjectBursts(void *, f32, f32, f32 *, f32); /* extern */
 M2C_UNK actorDispatchMode(void *, f32, f32);    /* extern */
 M2C_UNK mtxRotateAxis(f32 *, s32, M2C_UNK);         /* extern */
-M2C_UNK func_803142F8(void *, f32, f32);    /* extern */
+M2C_UNK aimTurretAtTarget(void *, f32, f32);    /* extern */
 extern s32 gVehicleManager;
 extern f32 D_8033F270;
 extern M2C_UNK32 D_8033F274;
@@ -71,7 +71,7 @@ void func_80291DA0(u8 *arg0, f32 arg1, f32 arg2) {
             sp1C0[13] = 500.0f;
             sp1C0[14] = 50.0f;
             updateObjectBursts(temp_s0_2, arg1, arg2, &sp1C0, 0.0f);
-            func_803142F8(temp_s0_2, arg1, arg2);
+            aimTurretAtTarget(temp_s0_2, arg1, arg2);
             uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 0, &sp13C);
             uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), 1, &spFC);
             math_mtx4Mult(&sp17C, &sp13C, &spFC);

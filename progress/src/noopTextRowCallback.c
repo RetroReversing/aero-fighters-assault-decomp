@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void noopTextRowCallback(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+/* Empty text-row callback: does nothing; used as a no-op hook by drawTextRows. */ void noopTextRowCallback(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
 }

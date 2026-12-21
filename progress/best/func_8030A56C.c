@@ -1,4 +1,4 @@
-u32 func_8030A850(s32, u8);
+u32 sumMaskedBits(s32, u8);
 extern f64 D_803465F0;
 extern u8 D_80348BAD;
 extern u8 D_80348BAF;
@@ -27,8 +27,8 @@ s32 func_8030A56C(s32 arg0, s32 arg1, f32 unused_parameter)
   if (temp_v0 == 1)
   {
     f64 temp;
-    temp_fs0 = (f32) func_8030A850(temp_s0, D_80348BAF);
-    temp_v0_2 = func_8030A850(temp_s0, D_80348BB3);
+    temp_fs0 = (f32) sumMaskedBits(temp_s0, D_80348BAF);
+    temp_v0_2 = sumMaskedBits(temp_s0, D_80348BB3);
     var_ft3 = (f32) temp_s0;
     if (temp_s0 < 0)
     {
@@ -45,8 +45,8 @@ s32 func_8030A56C(s32 arg0, s32 arg1, f32 unused_parameter)
   else
     if (temp_v0 == 4)
   {
-    temp_fs0 = (f32) func_8030A850(temp_s0, D_80348BB0);
-    temp_v0_2 = func_8030A850(temp_s0, D_80348BB4);
+    temp_fs0 = (f32) sumMaskedBits(temp_s0, D_80348BB0);
+    temp_v0_2 = sumMaskedBits(temp_s0, D_80348BB4);
     var_ft2 = (f32) temp_s0;
     if (temp_s0 < 0)
     {
@@ -62,8 +62,8 @@ s32 func_8030A56C(s32 arg0, s32 arg1, f32 unused_parameter)
   else
     if (temp_v0 == 3)
   {
-    temp_fs0 = (f32) func_8030A850(temp_s0, D_80348BAD);
-    temp_v0_2 = func_8030A850(temp_s0, D_80348BB1);
+    temp_fs0 = (f32) sumMaskedBits(temp_s0, D_80348BAD);
+    temp_v0_2 = sumMaskedBits(temp_s0, D_80348BB1);
     var_ft1 = (f32) (s32) temp_v0_2;
     if (((s32) temp_v0_2) < 0)
     {

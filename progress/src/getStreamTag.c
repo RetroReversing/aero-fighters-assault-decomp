@@ -1,6 +1,6 @@
-extern s32 D_80275114;
-s32 getStreamTag(s32 arg0)
+extern s32 sStreamTags;
+/* Returns the tag stored for a stream slot in the sStreamTags table. */ s32 getStreamTag(s32 streamIndex)
 {
-  return *((0, (&D_80275114) + (arg0 * 0x4)));
+  return *((0, (&sStreamTags) + (streamIndex * 0x4)));
 }
 

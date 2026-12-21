@@ -6,7 +6,7 @@ s32 allocEntityId();
 s32 debugPrintf(s32 *, s32 *, s32 *, s32);
 s32 setSubObjectTimer(void *, s32);
 f32 func_803096D8(float, s32, s32);
-s32 func_80318E00(void *, f32);
+s32 setObjBoundsRadius(void *, f32);
 extern s32 D_80326664;
 extern s32 D_80326678;
 extern s32 D_80326698;
@@ -44,7 +44,7 @@ extern u8 sGameMode;
     motionVtbl = *(s8 **)(actor + 0x1A0);
     (*(void (**)(s8 *, s32))(motionVtbl + 0xB4))(*(s16 *)(motionVtbl + 0xB0) + actor, 2);
     *(f32 *)(actor + 0x44) = 4.0f;
-    do { func_80318E00(actor, func_803096D8(1000.0f, 2, 1)); } while (0);
+    do { setObjBoundsRadius(actor, func_803096D8(1000.0f, 2, 1)); } while (0);
     motionVtbl2 = *(s8 **)(actor + 0x1A0);
     (*(void (**)(s8 *, s32))(motionVtbl2 + 0xBC))(*(s16 *)(motionVtbl2 + 0xB8) + actor, 0x32);
     if (sGameMode == 9) {

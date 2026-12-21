@@ -21,7 +21,7 @@ s32 setVehicleMoveTarget(void *, void *, s32, s32, f32); /* extern */
 s32 setupDefaultStageSlot(void *, s32);             /* extern */
 s32 func_802AFFF8(void *, f32);                 /* extern */
 s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32); /* extern */
-s32 func_80316184(void *);                      /* extern */
+s32 resetPhaseTimer(void *);                      /* extern */
 s32 setObjectPosition(void *, s32, s32, s32); /* extern */
 extern f32 D_80345C64;
 
@@ -50,7 +50,7 @@ void func_80303A74(u8 *arg0_in, f32 arg1) {
         sp30 = temp_a1;
         setVehicleMoveTarget((*(s32 **)((s8 *)arg0 + 0x14)), temp_a1, 0x44FA0000, 0xC4FA0000, 300.0f);
         setObjectPosition(sp30, 0x44ED8000, 0xC4ED8000, 0x43AF0000);
-        func_80316184(sp30);
+        resetPhaseTimer(sp30);
         (*(s16 *)((s8 *)arg0 + 0x140C)) = 2;
         (*(f32 *)((s8 *)arg0 + 0x1408)) = __repair_fzero;
         break;

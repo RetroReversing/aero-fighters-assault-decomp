@@ -2,7 +2,7 @@ typedef f32 Mtx[4][4];
 
 void mtxTranslateBy(void *, f32, f32, f32);
 void *spawnPooledProjectile(s32, void *, s32, s32, f32, f32, s32, s32, s32);
-void func_802C47B8(void *);
+void resetMountTiltOffsets(void *);
 void setColorChannels(void *, f32, f32, f32, f32, f32, f32);
 void setEffectAlpha(void *, f32);
 void math_mtx4Identity(f32 *);
@@ -60,7 +60,7 @@ typedef struct {
         sp54[3][0] = tx;
         sp54[3][1] = ty;
         sp54[3][2] = tz;
-        func_802C47B8(arg0);
+        resetMountTiltOffsets(arg0);
         mtxRotateAxis(&sp54, spA0[0] + ((__repair_record_arg0 *)arg0)->field_104, 0x7A);
         mtxRotateAxis(&sp54, sp98[0] + ((__repair_record_arg0 *)arg0)->field_108, 0x78);
         fx = spawnPooledProjectile(

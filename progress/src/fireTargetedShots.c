@@ -1,7 +1,7 @@
 typedef f32 Mtx[4][4];
 
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_802C47B8(void *);
+void resetMountTiltOffsets(void *);
 void math_mtx4Identity(f32 *);
 void setActorColors(void *, f32, f32, f32, f32, f32, f32);
 void stepObjBehaviour(void *, f32);
@@ -59,7 +59,7 @@ typedef struct {
         sp4C[3][1] = sp3C[1];
         sp4C[3][2] = sp3C[0];
         computeAimAngles(actor, targetIds[0], targetYaw, targetPitch, 600.0f);
-        func_802C47B8(actor);
+        resetMountTiltOffsets(actor);
         mtxRotateAxis(&sp4C, targetYaw[0] + ((__repair_record_arg0 *)actor)->field_104, 0x7A);
         mtxRotateAxis(&sp4C, targetPitch[0] + ((__repair_record_arg0 *)actor)->field_108, 0x78);
         mtxTranslateBy(&sp4C, 2.0f, 0.0f, 0.0f);

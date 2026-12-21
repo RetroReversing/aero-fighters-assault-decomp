@@ -22,7 +22,7 @@ void setMountRollRange(void *, f32); /* matched callee */
 void setMountRange(void *, f32); /* matched callee */
 void func_802C57CC(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
-void func_80318E00(void *, f32); /* matched callee */
+void setObjBoundsRadius(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void uvDobjSetModel(s32, s32);                /* extern */
 void uvDobjSetFlags(s32, s32);                /* extern */
@@ -43,7 +43,7 @@ typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
     func_802D2774(obj + 0x1A4, 1U);
     M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), s16 *, 0xB0) + obj, 5);
     M2C_FIELD(obj, f32 *, 0x44) = 5.0f;
-    func_80318E00(obj, func_803096D8(20.0f, 5, 1));
+    setObjBoundsRadius(obj, func_803096D8(20.0f, 5, 1));
     math_mtx4Identity(mtx);
     mount = obj + 0x280;
     initWeaponMount(mount, 0x2A, mtx, 5);

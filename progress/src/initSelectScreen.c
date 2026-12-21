@@ -26,7 +26,7 @@ void func_802AFFF8(void *, f32); /* matched callee */
 void setPathPoint(void *, s32, f32, f32, f32); /* matched callee */
 void setSubObjState(s32, s32); /* matched callee */
 void setObjectAngle(void *, f32); /* matched callee */
-void func_80318E00(void *, f32); /* matched callee */
+void setObjBoundsRadius(void *, f32); /* matched callee */
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK addToSlotTable(void *, void *);              /* extern */
 M2C_UNK setupActorMotion(void *, M2C_UNK);             /* extern */
@@ -103,7 +103,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     setObjectAngle(sp2C, 0.0f);
     temp_v0 = M2C_FIELD(state, M2C_UNK **, 0x220);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + state + 0x80, 5);
-    func_80318E00(sp2C, 9000.0f);
+    setObjBoundsRadius(sp2C, 9000.0f);
     addToSlotTable(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
 
     sp2C = state + 0x720;
@@ -113,7 +113,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     setObjectAngle(sp2C, 0);
     temp_v0_2 = M2C_FIELD(state, M2C_UNK **, 0x8C0);
     M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_2, s16 *, 0xB0) + state + 0x720, 5);
-    func_80318E00(sp2C, 9000.0f);
+    setObjBoundsRadius(sp2C, 9000.0f);
     addToSlotTable(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
 
     sp2C = state + 0xDC0;
@@ -123,7 +123,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     setObjectAngle(sp2C, 0);
     temp_v0_3 = M2C_FIELD(state, M2C_UNK **, 0xF60);
     M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_3, s16 *, 0xB0) + state + 0xDC0, 5);
-    func_80318E00(sp2C, 9000.0f);
+    setObjBoundsRadius(sp2C, 9000.0f);
     addToSlotTable(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
 
     sp2C = state + 0x1460;
@@ -133,7 +133,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     setObjectAngle(sp2C, 0);
     temp_v0_4 = M2C_FIELD(state, M2C_UNK **, 0x1600);
     M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_4, s16 *, 0xB0) + state + 0x1460, 5);
-    func_80318E00(sp2C, 9000.0f);
+    setObjBoundsRadius(sp2C, 9000.0f);
     addToSlotTable(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
     func_80234990(0);
     M2C_FIELD(state, s8 *, 0x1BF4) = 1;

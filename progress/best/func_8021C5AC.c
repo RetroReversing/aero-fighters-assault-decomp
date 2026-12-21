@@ -21,7 +21,7 @@ M2C_UNK uvGfxAddLookat(s32);                         /* extern */
 s32 gfxAddMatrixCmd(s32, M2C_UNK);                    /* extern */
 M2C_UNK gfxPopMatrix();                            /* extern */
 s32 gfxMatrixHandleCreate(s32);                             /* extern */
-M2C_UNK func_80223648();                            /* extern */
+M2C_UNK gfxClearAuxFrameBuffer();                            /* extern */
 extern s32 gEntityTable;
 extern s32 gResourceDataBase[];
 extern s32 gResourceHandleTable;
@@ -120,7 +120,7 @@ s32 __repair_phase_temp_a0;
     *(s32 *)(gProcessedEntityIndices + (gProcessedEntityCount * 4)) = (s32) ((s32) arg0 - (s32) gEntityTable) / 36;
     gProcessedEntityCount += 1;
     if ((((Rec_func_8021C5AC_arg0 *) arg0)->m8) & 8) {
-        func_80223648();
+        gfxClearAuxFrameBuffer();
     }
     var_s4 = 0;
     temp_t9 = (char *)(((Rec_func_8021C5AC_arg1 *) arg1)->m8) + (((u8)arg2) * 8);

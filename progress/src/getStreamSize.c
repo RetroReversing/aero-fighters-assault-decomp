@@ -1,7 +1,7 @@
 /* identical to getStreamTag (matched), with its names changed by decompdecomp */
-extern s32 D_80275118;
-s32 getStreamSize(s32 arg0)
+extern s32 gStreamSizes;
+/* Returns the stored size of the stream at streamIndex from gStreamSizes. */ s32 getStreamSize(s32 streamIndex)
 {
-  return *((0, (&D_80275118) + (arg0 * 0x4)));
+  return *((0, (&gStreamSizes) + (streamIndex * 0x4)));
 }
 

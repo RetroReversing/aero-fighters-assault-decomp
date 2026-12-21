@@ -32,7 +32,7 @@ M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 M2C_UNK gfxSetRenderMode(f32, s32);               /* extern */
 M2C_UNK scaleMatrix(f32 *, f32, f32, f32);        /* extern */
 f32 sqrtf(f32, f32);                        /* extern */
-M2C_UNK func_803201F0(f32, f32 *, f32 *);    /* extern */
+M2C_UNK crossVec3f(f32, f32 *, f32 *);    /* extern */
 extern f32 D_803478D8;
 extern f32 D_803478DC;
 extern f32 D_803478E0;
@@ -341,7 +341,7 @@ s32 __repair_phase_temp_ft0;
                         sp1D8[0] = (((Rec_func_8031E8EC_temp_v0_9 *) temp_v0_9)->m0) - (((Rec_func_8031E8EC_temp_v0_9 *) temp_v0_9)->mC);
                         sp1D8[1] = (((Rec_func_8031E8EC_temp_v0_9 *) temp_v0_9)->m4) - (((Rec_func_8031E8EC_temp_t0 *) temp_v1)->m4);
                         sp1D8[2] = (((Rec_func_8031E8EC_temp_v0_9 *) temp_v0_9)->m8) - (((Rec_func_8031E8EC_temp_t0 *) temp_v1)->m8);
-                        func_803201F0(temp_fa0, sp1B4, sp1D8);
+                        crossVec3f(temp_fa0, sp1B4, sp1D8);
                         normalizeVec3(sp1B4);
                     }
                     temp_ft0_2 = sp1D8[0] * (D_803478EC * (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->mD8) * (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m70));

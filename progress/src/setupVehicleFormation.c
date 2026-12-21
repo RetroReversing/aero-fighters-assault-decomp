@@ -2,7 +2,7 @@ s32 setSlotPoolEntry(s32, s32, void *);
 void *getAuxSlot(s32, s32);
 s32 setSubObjectLink(void *);
 s32 spawnVehiclePart(void *, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32);
-s32 func_80315DDC(void *);
+s32 initUfoBossObject(void *);
 s32 setObjectAngle(void *, f32);
 s32 setObjectPosition(void *, f32, f32, f32);
 
@@ -12,7 +12,7 @@ s32 setupVehicleFormation(u8 *vehicle, s32 pool, s32 reserved, u8 * volatile esc
     u8 *escortCopy;
 
     obj = vehicle + 0x70;
-    func_80315DDC(obj);
+    initUfoBossObject(obj);
     setObjectPosition(obj, 125.0f, 0.0f, 600.0f);
     setSlotPoolEntry(*(s32 *)(vehicle + 0x14), 0, obj);
     spawnVehiclePart(vehicle, 0xE, 1, 4, 0, 2, 2, 0.0f, 0.0f, 600.0f, 90.0f);

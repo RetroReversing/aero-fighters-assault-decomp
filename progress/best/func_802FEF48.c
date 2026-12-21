@@ -43,7 +43,7 @@ s32 isSubObjFloatAbove30(u8 *);                       /* extern */
 M2C_UNK setModeFlagBit(u8);                          /* extern */
 s32 getVehicleActive(u8 *);                            /* extern */
 s32 getVehicleEntityId(u8 *);                            /* extern */
-M2C_UNK func_80318E00(u8 *, f32);               /* extern */
+M2C_UNK setObjBoundsRadius(u8 *, f32);               /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern u8 sGameMode;
 
@@ -173,7 +173,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
         buildFacingMatrix(sp8C, spCC, &sp10C);
         resetSubObjMtxAndCopy((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10);
         if (anyScriptTrackActive((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10) == 0) {
-            func_80318E00(arg0 + 0x70, 0.0f);
+            setObjBoundsRadius(arg0 + 0x70, 0.0f);
             (((Rec_func_802FEF48_arg0 *) arg0)->m410) = 1;
             setSubSlotState((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x78, 3U);
         }

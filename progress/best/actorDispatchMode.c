@@ -2,7 +2,7 @@ typedef struct { unsigned char pad_0[4]; unsigned int field_4; unsigned char pad
 s32 func_802C1660(void *, f32, f32);
 s32 spawnTwinEffectPair(void *, f32, f32);
 s32 func_802C1A54(void *, f32, f32);
-s32 func_802C1CE4(void *, f32, f32);
+s32 spawnActorBurstEffects(void *, f32, f32);
 s32 fireSabre(void *, f32, f32);
 s32 updateActorEmitter(void *, f32, f32);
 s32 func_802C2410(void *, f32, f32);
@@ -18,7 +18,7 @@ s32 spawnDamageSmoke(void *, f32);
 s32 spawnTargetEffect(void *, f32);
 s32 updateTargetingEffect(void *, f32);
 s32 fireMissileAtTarget(void *, f32);
-s32 func_802C403C(void *, f32);
+s32 fireMountedWeapon(void *, f32);
 s32 fireTargetedShots(void *, f32);
 s32 updateTargetingBeam(void *, f32);
 s32 spawnYellowMuzzleFlash(void *, f32);
@@ -45,7 +45,7 @@ u8 actorDispatchMode(void *arg0, f32 arg1, f32 arg2)
       case 0x3:
         spawnTwinEffectPair(arg0, arg1, arg2);
         ((__repair_record_arg0*)arg0)->field_18C = (s32) ((((__repair_record_arg0*)arg0)->field_18C) + 1);
-        func_802C1CE4(arg0, arg1, arg2);
+        spawnActorBurstEffects(arg0, arg1, arg2);
         break;
       case 0xA:
         ((__repair_record_arg0*)arg0)->field_E4 = 1;
@@ -110,7 +110,7 @@ u8 actorDispatchMode(void *arg0, f32 arg1, f32 arg2)
         fireMissileAtTarget(arg0, arg1);
         break;
       case 0x2E:
-        func_802C403C(arg0, arg1);
+        fireMountedWeapon(arg0, arg1);
         break;
       case 0x2F:
         fireTargetedShots(arg0, arg1);

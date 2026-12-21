@@ -1,5 +1,5 @@
 s32 initGfxSystem(s32 *, s32 *, s32, s32, s32);
-s32 func_8022CA14(s32 *, s32 *, s32 *);
+s32 pushMsgQueueNode(s32 *, s32 *, s32 *);
 s32 debugPrintf(s32 *, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32);
 extern s32 osTvType;
@@ -40,5 +40,5 @@ extern s32 gSysCtxListNode;
     break;
   }
   initGfxSystem(&gSysCtx, &gSysCtxListNode, 0x7F, gfxParam & 0xFF, 1);
-  func_8022CA14(&gSysCtx, &gSysCtxListNode, &gSysCtxSyncMesgQueue);
+  pushMsgQueueNode(&gSysCtx, &gSysCtxListNode, &gSysCtxSyncMesgQueue);
 }

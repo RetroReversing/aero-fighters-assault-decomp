@@ -71,7 +71,7 @@ f32 updateTargetLink();
 f32 updateTargetLinkAlt();
 f32 getApproxActorDistance();
 s32 getVehicleState();
-s32 func_803187BC(u8 *, f32, s32);                  /* extern */
+s32 updateVehicleObject(u8 *, f32, s32);                  /* extern */
 f32 computeHeadingDeltaToTarget();
 s32 math_mtx4Identity();
 extern char D_80327C38[];
@@ -445,7 +445,7 @@ s32 __repair_phase_temp_s0;
         (((Rec_func_802E557C_arg0 *) arg0)->m8F1) = 1U;
     }
     sp58 = arg0 + 0x8F4;
-    sp3DC = func_803187BC(arg0, arg1, arg2);
+    sp3DC = updateVehicleObject(arg0, arg1, arg2);
     temp_a3_2 = (((Rec_func_802E557C_arg0 *) arg0)->m1A0);
     M2C_FIELD(temp_a3_2, s32 (**)(u8 *, s32 *), 0x64)(&arg0[(((Rec_func_802E557C_temp_a3_2 *) temp_a3_2)->m60)], &sp39C);
     setVehicleSecondEngineSound(arg0, ((((Rec_func_802E557C_arg0 *) arg0)->m60) == 1) & 0xFF);

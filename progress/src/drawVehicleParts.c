@@ -3,7 +3,7 @@ void math_mtx4Mult(void *, void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 void updateObjectBursts(void *, f32, f32, void *, f32);
 void actorDispatchMode(void *, f32, f32);
-void func_803142F8(void *, f32, f32);
+void aimTurretAtTarget(void *, f32, f32);
 
 /* Draws the vehicle's sub-objects: builds the base and part matrices from its model, draws two parts while their timers at 0xB88/0xB8C are positive, and draws the two side mounts when flag 0x366 is set. */ /* Draws the vehicle's sub-objects: builds the base and part matrices from its model, draws the optional wing parts when their timers are positive, and draws the two side mounts when flag 0x366 is set. */ void drawVehicleParts(void *vehicle, f32 drawX, f32 drawY) {
     u8 baseMtx[0x40];
@@ -18,15 +18,15 @@ void func_803142F8(void *, f32, f32);
 
     if (0.0f < *(f32 *)((char *)vehicle + 0xB88)) {
         updateObjectBursts((char *)vehicle + 0x380, drawX, drawY, partMtx, 0.0f);
-        func_803142F8((char *)vehicle + 0x380, drawX, drawY);
+        aimTurretAtTarget((char *)vehicle + 0x380, drawX, drawY);
     }
     if (0.0f < *(f32 *)((char *)vehicle + 0xB8C)) {
         updateObjectBursts((char *)vehicle + 0x520, drawX, drawY, partMtx, 0.0f);
-        func_803142F8((char *)vehicle + 0x520, drawX, drawY);
+        aimTurretAtTarget((char *)vehicle + 0x520, drawX, drawY);
     }
     if (*(u8 *)((char *)vehicle + 0x366) != 0) {
         updateObjectBursts((char *)vehicle + 0x6C0, drawX, drawY, baseMtx, 0.0f);
-        func_803142F8((char *)vehicle + 0x6C0, drawX, drawY);
+        aimTurretAtTarget((char *)vehicle + 0x6C0, drawX, drawY);
 
         uvDobjGetPosm(*(s32 *)((char *)vehicle + 4), 2, sideMtx);
         mtxTranslateBy(sideMtx, 3.0f, 0.0f, 0.5f);

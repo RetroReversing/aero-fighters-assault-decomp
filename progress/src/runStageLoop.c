@@ -24,7 +24,7 @@ void teardownStageState(u8 *); /* matched callee */
 M2C_UNK setChanRecord(M2C_UNK, u8 *);               /* extern */
 f64 getTimerSeconds(M2C_UNK);                         /* extern */
 M2C_UNK gfxBegin();                            /* extern */
-M2C_UNK func_80221BC4();                            /* extern */
+M2C_UNK gfxEndFrame();                            /* extern */
 s32 updateControllerChannels();                                /* extern */
 M2C_UNK func_802A5EC8(u8 *);                        /* extern */
 M2C_UNK updateBriefingPhase(u8 *);                        /* extern */
@@ -145,7 +145,7 @@ block_25:
                                 }
                             }
                             drawScreenFrame(stage, 0);
-                            func_80221BC4();
+                            gfxEndFrame();
                         }
                     }
                 }

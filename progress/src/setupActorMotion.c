@@ -9,7 +9,7 @@ void setMountRange(void *, f32);
 void func_802C57BC(void *, s32);
 void func_802C57CC(void *, f32);
 void setObjFlagByte(void *, char);
-void func_80318E00(void *, f32);
+void setObjBoundsRadius(void *, f32);
 void func_80318E7C(void *, s32);
 void math_mtx4Identity(float *);
 s32 uvDobjSetModel(s32, s32);
@@ -98,7 +98,7 @@ Ldone:
     setObjFlagByte(actor + 0x1A4, 1);
     vtbl = *(u8 **)(actor + 0x1A0);
     M2C_FIELD(vtbl, void (**)(void *, s32), 0xB4)(*(s16 *)(vtbl + 0xB0) + actor, 5);
-    func_80318E00(actor, func_803096D8(duration, M2C_FIELD(actor, s32 *, 0x14), 0));
+    setObjBoundsRadius(actor, func_803096D8(duration, M2C_FIELD(actor, s32 *, 0x14), 0));
     func_80318E7C(actor, 0);
     M2C_FIELD(actor, f32 *, 0x690) = 0.0f;
     M2C_FIELD(actor, f32 *, 0x69C) = M2C_FIELD(actor, f32 *, 0x698) = 0.01f;

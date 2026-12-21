@@ -2,7 +2,7 @@ s32 math_mtx4Identity(f32 *);
 void mtxTranslateBy(f32 *, f32, f32, f32);
 s32 spawnPooledProjectile(s32, f32 *, f32, s32, f32, f32, s32, s32, s32);
 s32 findAimTargets(s32, void *, void *, void *, void *, s32, f32, f32, f32, f32);
-void func_802C47B8(void *);
+void resetMountTiltOffsets(void *);
 void getActorWorldMatrix(void *, f32 *);
 void mtxRotateAxis(f32 *, f32, s32);
 void setColorChannels(s32, f32, f32, f32, f32, f32, f32);
@@ -32,7 +32,7 @@ void updateMarkerTransform(void *marker, f32 strength, s32 channel, s32 layer, s
             mtx[12] = savedX;
             mtx[13] = savedY;
             mtx[14] = savedZ;
-            func_802C47B8(marker);
+            resetMountTiltOffsets(marker);
             mtxRotateAxis(mtx, *(f32 *)((u8 *)marker + 0x104) + hitPitch[0], 0x7A);
             mtxRotateAxis(mtx, *(f32 *)((u8 *)marker + 0x108) + hitYaw[0], 0x78);
         }

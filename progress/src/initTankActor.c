@@ -9,7 +9,7 @@ void func_802D2774(void *, unsigned char); /* matched callee */
 void func_802D2904(void *, f32); /* matched callee */
 void setVehicleVelocity(void *, f32); /* matched callee */
 void func_802D5068(void *, f32); /* matched callee */
-void func_80318E00(void *, f32); /* matched callee */
+void setObjBoundsRadius(void *, f32); /* matched callee */
 void setVehicleState(void *, s32); /* matched callee */
 void func_80318E7C(void *, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
@@ -72,7 +72,7 @@ extern s32 D_8032AB68;
     func_802D2774(tank + 0x1A4, 1);
     func_802D5068(tank + 0x1A4, 2.0f);
     *(f32 *)(tank + 0x44) = hitRadius;
-    func_80318E00(tank, speed);
+    setObjBoundsRadius(tank, speed);
     (*(void (**)(void *, s32))(*(u8 **)(tank + 0x1A0) + 0xBC))(tank + *(s16 *)(*(u8 **)(tank + 0x1A0) + 0xB8), kind);
     func_80318E7C(tank, 0);
     setVehicleState(tank, 2);

@@ -7,11 +7,11 @@ s32 setChanEnvId(s32, s32);
 s32 drawChanIfInRange(s32);
 s32 setTextFontIndex(s32);
 s32 gfxBegin();
-s32 func_80221BC4();
+s32 gfxEndFrame();
 s32 loadLevelDs(s32);
 void math_mtx4Identity(f32 *);
 s32 dumpControllerPakTypes();
-unsigned char func_8022C46C(s32);
+unsigned char getResultScreenEntry(s32);
 s32 updateRumbleTimers(s32);
 s32 func_80309CC8(s32, s32, s32);
 extern f32 D_80340D60;
@@ -31,7 +31,7 @@ extern s32 drawSlotBasePakWarning;
     dumpControllerPakTypes();
     for (slot = 0; slot != 4; slot++) {
         updateRumbleTimers(gameState + 0x362C);
-        if (func_8022C46C(slot) == 3) {
+        if (getResultScreenEntry(slot) == 3) {
             anyDone = 1;
         }
     }
@@ -53,7 +53,7 @@ extern s32 drawSlotBasePakWarning;
             gfxBegin();
             setChanRecord(0, sp48);
             drawChanIfInRange(0);
-            func_80221BC4();
+            gfxEndFrame();
         }
     }
 }

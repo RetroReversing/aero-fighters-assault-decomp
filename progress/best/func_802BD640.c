@@ -35,7 +35,7 @@ M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 f32 approxLength3(f32, f32, f32);                   /* extern */
 M2C_UNK startSoundEmitter(s32, void *, M2C_UNK, s32, s32); /* extern */
 s32 sumVarArgs(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_803142F8(void *, f32, f32);            /* extern */
+M2C_UNK aimTurretAtTarget(void *, f32, f32);            /* extern */
 void *getVehicleObj(s32);                           /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern u8 D_803268C4;
@@ -399,7 +399,7 @@ f32 __repair_var_fv0_2;
         {
             sp30 = temp_a0_6;
             updateObjectBursts(temp_a0_6, sp348, sp34C, arg1, 0.0f);
-            func_803142F8(temp_a0_6, sp348, sp34C);
+            aimTurretAtTarget(temp_a0_6, sp348, sp34C);
         }
         temp_v0_11 = M2C_FIELD(arg0, u8 *, 0x28E);
         temp_a0_7 = arg0 + 0x490;

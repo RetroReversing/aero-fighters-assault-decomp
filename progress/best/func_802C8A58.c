@@ -25,7 +25,7 @@ void * vehicleAllocSecondarySlot();
 void * spawnFxObj();
 s16 getObjModelId();
 void resetSlotPair();
-void func_80318E00(void *, f32); /* matched callee */
+void setObjBoundsRadius(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 uvDobjSetModel();
 s32 getEntityPartMatrix();
@@ -180,7 +180,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
     default:
         return;
     case 5:
-        func_80318E00(arg0 + 0x70, 0.0f);
+        setObjBoundsRadius(arg0 + 0x70, 0.0f);
         uvDobjFreeId((*(s32 *)((s8 *)arg0 + 0x94CC)));
         setSubSlotState((*(s32 **)((s8 *)arg0 + 0x14)) + 0x78, 3U);
         resetSlotPair((*(s32 **)((s8 *)arg0 + 0x14)) + 0x10);

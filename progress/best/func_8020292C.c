@@ -4,7 +4,7 @@ s32 initEmitterDefaults();
 s32 removeEmitterFromPlaylist();
 s32 stopSoundVoice();
 s32 faultAssert();
-s32 func_80234E90();
+s32 setSfxPlayerIndex();
 extern void *gSfxPlayer;
 extern char sFmtInsertingObjectInPlaylist[];
 extern char sFmtCheckDeleteOneshot[];
@@ -88,7 +88,7 @@ void func_8020292C(u8 arg0)
   {
     debugPrint(sFmtCheckDeleteOneshot, arg0);
     __repair_literal = 2;
-    func_80234E90(gSfxPlayer, *((s32 *) (gSfxSndHandles + ((*((u8 *) (((char *) (gEmitterPool + sp44)) + 0xAD))) * __repair_literal))));
+    setSfxPlayerIndex(gSfxPlayer, *((s32 *) (gSfxSndHandles + ((*((u8 *) (((char *) (gEmitterPool + sp44)) + 0xAD))) * __repair_literal))));
     temp_a0 = gSfxPlayer;
     if ((*((s32 *) (((char *) temp_a0) + 0x3C))) == (-1))
     {

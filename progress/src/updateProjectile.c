@@ -8,7 +8,7 @@ s32 isSlotStateFour(void);
 void getEntityPartMatrix(s32, s32, void *);
 f32 func_802AEE88(s32, s32, s32);
 s32 lockOnTarget(s32, void *, void *, s32, f32, s32, s32);
-void func_802E8AB0(void *, s32);
+void spawnProjectileAimEffect(void *, s32);
 f32 fastSin(f32);
 void updateObjSoundEmitter(void *, s32);
 void updateActorShadow(void *, s32, void *);
@@ -68,7 +68,7 @@ extern f32 D_80344088;
             if (*(s32 *)(proj + 0x60) == 0x18) {
                 spawnBlastEffect(sGameState, (s32)prevMtx, 0.0f, 0x40400000, 2000.0f, 1.0f, *(s32 *)(proj + 0x4C));
             } else {
-                func_802E8AB0(proj, 0);
+                spawnProjectileAimEffect(proj, 0);
             }
             updateObjSoundEmitter(proj, 0);
             updateActorShadow(proj, hitType, (proj + 0x88));
@@ -82,7 +82,7 @@ extern f32 D_80344088;
         if (var_a0 == 0x18) {
             spawnBlastEffect(sGameState, (s32)prevMtx, 0, 0x40400000, 2000.0f, 1.0f, *(s32 *)(proj + 0x4C));
         } else {
-            func_802E8AB0(proj, 0);
+            spawnProjectileAimEffect(proj, 0);
         }
         updateObjSoundEmitter(proj, 0);
         updateActorShadow(proj, 5, (proj + 0x88));

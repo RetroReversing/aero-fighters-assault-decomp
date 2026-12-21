@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK mtxCopy(void *, M2C_UNK);             /* extern */
 M2C_UNK mtxGetPosAndAngles(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, void *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_803116DC(void *);                      /* extern */
+M2C_UNK resetWeaponMount(void *);                      /* extern */
 extern s32 gSlotBase;
 extern f32 D_80341BFC;
 extern f32 D_80341C00;
@@ -189,7 +189,7 @@ typedef struct {
         mount->unk158 = 20.0f;
         return;
     case 0x15:
-        func_803116DC(mount->unk10C);
+        resetWeaponMount(mount->unk10C);
         mount->unk18C = 2;
         mount->unk150 = 5.0f;
         mount->unk154 = (f32) D_80341C04;

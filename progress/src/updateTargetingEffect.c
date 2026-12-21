@@ -2,7 +2,7 @@ s32 math_mtx4Identity(f32 *);
 void mtxTranslateBy(f32 *, f32, f32, f32);
 void spawnMissile(s32, f32 *, s32, s32, f32, f32, f32, f32, s32, s32, s32, s32);
 s32 findAimTargets(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
-void func_802C47B8(void *);
+void resetMountTiltOffsets(void *);
 void getActorWorldMatrix(void *, f32 *);
 void mtxRotateAxis(f32 *, f32, s32);
 
@@ -24,7 +24,7 @@ void mtxRotateAxis(f32 *, f32, s32);
         mtx[12] = translation[2];
         mtx[13] = translation[1];
         mtx[14] = translation[0];
-        func_802C47B8(actor);
+        resetMountTiltOffsets(actor);
         mtxRotateAxis(mtx, *(f32 *)((char *)actor + 0x104) + yawOffset[0], 0x7A);
         mtxRotateAxis(mtx, *(f32 *)((char *)actor + 0x108) + pitchOffset[0], 0x78);
         spawnMissile(*(s32 *)((char *)actor + 0), (s32 *)mtx, 0x53, *(s32 *)((char *)actor + 0xE0), 900.0f, 1.0f, 300.0f, 6.0f, *(s32 *)((char *)actor + 0x8C), 0x14, 1, 0);

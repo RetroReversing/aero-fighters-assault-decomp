@@ -25,7 +25,7 @@ void setMountRollRange(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
 void updateVehicleEmitterMtxs(s32, s32); /* matched callee */
 void func_80307D64(s32); /* matched callee */
-void func_80318E00(void *, f32); /* matched callee */
+void setObjBoundsRadius(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 uvDobjSetModel(s32, s32);                /* extern */
 s32 uvDobjSetFlags(s32, s32);                /* extern */
@@ -109,7 +109,7 @@ void func_8030758C(u8 *arg0) {
     temp_v0_5 = (*(s32 **)((s8 *)arg0 + 0x1A0));
     (*(s32 (**)(void *, s32))((s8 *)temp_v0_5 + 0xB4))((*(s16 *)((s8 *)temp_v0_5 + 0xB0)) + arg0, 1);
     (*(f32 *)((s8 *)arg0 + 0x44)) = 5.0f;
-    func_80318E00(arg0, func_803096D8(1600.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1));
+    setObjBoundsRadius(arg0, func_803096D8(1600.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1));
     (*(f32 *)((s8 *)arg0 + 0x368)) = 0.0f;
     (*(f32 *)((s8 *)arg0 + 0x41C)) = func_803096D8(50.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);
     (*(f32 *)((s8 *)arg0 + 0x420)) = func_803096D8(50.0f, (*(s32 *)((s8 *)arg0 + 0x14)), 1);

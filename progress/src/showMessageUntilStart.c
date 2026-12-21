@@ -18,7 +18,7 @@ s32 getCurFontTextWidth(s32);                             /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK gfxBegin();                            /* extern */
-M2C_UNK func_80221BC4();                            /* extern */
+M2C_UNK gfxEndFrame();                            /* extern */
 M2C_UNK updateControllerChannels();                            /* extern */
 s32 isButtonJustPressed(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
@@ -38,7 +38,7 @@ M2C_UNK func_80309CC8(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
             gfxBegin();
             drawTextAt(textX, 0x64, text);
             flushSpriteDrawRequests();
-            func_80221BC4();
+            gfxEndFrame();
             updateControllerChannels();
         } while (isButtonJustPressed(0, 0x1000) == 0);
     }

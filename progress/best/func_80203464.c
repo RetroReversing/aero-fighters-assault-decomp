@@ -4,7 +4,7 @@ s32 alSndpSetPitch();
 s32 alSndpSetVol();
 s32 debugPrint();
 s32 faultAssert();
-s32 func_80234E90();
+s32 setSfxPlayerIndex();
 extern void *gSfxPlayer;
 extern char sFmtUpdatingVoiceOnObject[];
 extern s32 gEmitterPool;
@@ -53,7 +53,7 @@ void func_80203464(s32 arg0)
     faultAssert("( ALPan ) _aemits[ object ]. playPan <= 127", "_aobj.c", 0x456);
     var_a1 = *((s16 *) (((*((u8 *) (((char *) ((*__base_D_80256DE4) + arg0)) + 0xAD))) * 2) + (*__base_D_8025B988)));
   }
-  func_80234E90(gSfxPlayer, var_a1);
+  setSfxPlayerIndex(gSfxPlayer, var_a1);
   temp_a0 = gSfxPlayer;
   if (((__repair_record_temp_a0 *) temp_a0)->field_3C == (-1))
   {

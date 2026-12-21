@@ -3,7 +3,7 @@ typedef f32 Mtx[4][4];
 void math_mtx4Identity(f32 *);
 void *spawnPooledProjectile(s32, void *, s32, s32, f32, f32, s32, s32, s32);
 s32 findAimTargets(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
-void func_802C47B8(void *);
+void resetMountTiltOffsets(void *);
 void getActorWorldMatrix(void *, void *);
 void mtxRotateAxis(void *, f32, s32);
 void setColorChannels(void *, f32, f32, f32, f32, f32, f32);
@@ -56,7 +56,7 @@ typedef struct {
         sp4C[3][0] = sp3C[2];
         sp4C[3][1] = sp3C[1];
         sp4C[3][2] = sp3C[0];
-        func_802C47B8(mount);
+        resetMountTiltOffsets(mount);
         mtxRotateAxis(&sp4C, sp98[0] + ((__repair_record_arg0 *)mount)->field_104, 0x7A);
         mtxRotateAxis(&sp4C, sp90[0] + ((__repair_record_arg0 *)mount)->field_108, 0x78);
         flash = spawnPooledProjectile(

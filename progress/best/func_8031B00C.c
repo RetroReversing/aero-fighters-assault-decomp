@@ -38,7 +38,7 @@ M2C_UNK gfxSetRenderMode(f32, f32, s32);               /* extern */
 M2C_UNK mtxInvertRigid(M2C_UNK *, void *);           /* extern */
 f32 sqrtf(f32, f32);                        /* extern */
 s32 isObjFlagSet(s32);                             /* extern */
-M2C_UNK func_803201F0(f32 *, f32 *, f32 *);         /* extern */
+M2C_UNK crossVec3f(f32 *, f32 *, f32 *);         /* extern */
 extern s32 gSlotBase;
 extern f32 D_80347770;
 extern f32 D_80347774;
@@ -413,12 +413,12 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
                             sp264[2] = sp234[2] * temp_fv1_6;
                             temp_v0_15 = M2C_FIELD(arg0, s16 *, 0xEE);
                             if (temp_v0_15 == 0) {
-                                func_803201F0(sp240, sp234, sp24C);
+                                crossVec3f(sp240, sp234, sp24C);
                             } else if (temp_v0_15 == 1) {
                                 spA8[0] = 0.0f;
                                 spA8[1] = 0.0f;
                                 spA8[2] = 1.0f;
-                                func_803201F0(sp240, sp234, spA8);
+                                crossVec3f(sp240, sp234, spA8);
                             }
                             normalizeVec3(sp240);
                             temp_fv1_7 = (f32) M2C_FIELD(arg0, s16 *, 0x70);

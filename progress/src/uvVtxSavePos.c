@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 extern s16 gRecordCursor;
 extern s16 gRecordSavedPos;
 
-void uvVtxSavePos(void) {
+/* Copies the current record cursor into gRecordSavedPos so it can be restored later. */ void uvVtxSavePos(void) {
     gRecordSavedPos = gRecordCursor;
 }

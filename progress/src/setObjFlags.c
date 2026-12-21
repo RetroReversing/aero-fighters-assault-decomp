@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setObjFlags(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x78) = (s32) (M2C_FIELD(arg0, s32 *, 0x78) | arg1);
+/* Sets the given bits in the object's flags word at 0x78. */ void setObjFlags(void *obj, s32 flags) {
+    M2C_FIELD(obj, s32 *, 0x78) = (s32) (M2C_FIELD(obj, s32 *, 0x78) | flags);
 }

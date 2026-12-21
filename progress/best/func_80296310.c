@@ -10,7 +10,7 @@ s32 queueStageResourceList(s32);
 void func_80318C08(void *, f32);
 void setObjectAngle(void *, s32);
 void setObjectPosition(void *, s32, s32, s32);
-void func_80318E00(void *, f32);
+void setObjBoundsRadius(void *, f32);
 s32 loadLevelDs(s32);
 f32 randomUnitFloat(void);
 void *spawnRandomVehiclePart(void *, s32, u8);
@@ -85,7 +85,7 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             ((void (*)(void *, s32))(*(void **)((s8 *)temp_s0_3 + 0xB4)))((s8 *)var_s1 + *(s16 *)((s8 *)temp_s0_3 + 0xB0) + 0x2A58, 1);
             temp_s0_3 = *(void **)(var_s1 + 0x2BF8);
             ((void (*)(void *, s32))(*(void **)((s8 *)temp_s0_3 + 0xBC)))((s8 *)var_s1 + *(s16 *)((s8 *)temp_s0_3 + 0xB8) + 0x2A58, 0x17);
-            func_80318E00(var_s2, func_803096D8(64.0f, 5, 0));
+            setObjBoundsRadius(var_s2, func_803096D8(64.0f, 5, 0));
             func_80318C08(var_s2, 7.0f);
             setObjectPosition(var_s2, *(s32 *)&temp_fs1, *(s32 *)&temp_fs0_2, 0);
             setObjectAngle(var_s2, 0);

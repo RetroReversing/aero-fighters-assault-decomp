@@ -33,7 +33,7 @@ void uvDobjSetFlags(s32, s32);
 s32 allocEntityId(void);
 void debugPrintf(void *, void *, void *, s32);
 void resetObjMotionFields(Sub *);
-void func_80318E00(Obj *, f32);
+void setObjBoundsRadius(Obj *, f32);
 extern s32 D_80323534;
 extern s32 D_80323548;
 extern s32 D_80323568;
@@ -52,7 +52,7 @@ extern s32 D_80323568;
     obj->unkC->unkD8->unkA4(obj->unkC->unkD8->unkA0 + (u8 *)obj->unkC, obj->unk4, obj->unkC);
     resetObjMotionFields(sub);
     obj->unk44 = 1.0f;
-    func_80318E00(obj, 1.0f);
+    setObjBoundsRadius(obj, 1.0f);
     obj->unk1C = 1;
     if (modelId == 0x7D) {
         obj->unk1A0->unkBC(obj->unk1A0->unkB8 + (u8 *)obj, 0x18);

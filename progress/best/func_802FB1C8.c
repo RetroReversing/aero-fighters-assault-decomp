@@ -21,7 +21,7 @@ f32 getFrameTime(void); /* matched callee */
 s32 isButtonJustPressed(s32, s32); /* matched callee */
 void playMenuSound(s32); /* matched callee */
 void playMenuClickSound(s32); /* matched callee */
-void func_802D0140(s32, s32); /* matched callee */
+void setSelectorEntry(s32, s32); /* matched callee */
 void initMenuRowLayout(void *, u8); /* matched callee */
 s32 lookupVehicleStateCode(void *, s32); /* matched callee */
 void animQueueBegin(s32); /* matched callee */
@@ -162,41 +162,41 @@ s32 func_802FB1C8(void *arg0) {
                     var_v0_7 = (!(M2C_FIELD(arg0, u8 *, 0x4C) != 0));
                     if ((var_v0_7 != 0) && (M2C_FIELD(arg0, u8 *, 0x4D) != 0) && (temp_s0 == 3)) {
                         M2C_FIELD(arg0, s8 *, 0xC) = (s8) (temp_v1 + 1);
-                        func_802D0140(0, 5);
+                        setSelectorEntry(0, 5);
                         var_v0_7 = (M2C_FIELD(arg0, u8 *, 0x4C) != 0) == 0;
                     }
                     var_a2 = temp_s0;
                     if ((var_v0_7 != 0) && (M2C_FIELD(arg0, u8 *, 0x4D) != 0) && (temp_s0 == 5)) {
                         M2C_FIELD(arg0, s8 *, 0xC) = 3;
                         sp24[0] = (s32) temp_s0;
-                        func_802D0140(0, 3);
+                        setSelectorEntry(0, 3);
                         var_a2 = (u8) sp24[0];
                         var_v0_7 = (M2C_FIELD(arg0, u8 *, 0x4C) != 0) == 0;
                     }
                     if ((var_v0_7 != 0) && (M2C_FIELD(arg0, u8 *, 0x4D) == 0)) {
                         M2C_FIELD(arg0, s8 *, 0xC) = 0;
                         sp24[0] = (s32) var_a2;
-                        func_802D0140(0, 0);
+                        setSelectorEntry(0, 0);
                     }
                     break;
                 case 5:
                     var_v0_6 = (M2C_FIELD(arg0, u8 *, 0x4D) != 0) == 0;
                     if ((var_v0_6 != 0) && (temp_s0 == 4)) {
                         M2C_FIELD(arg0, s8 *, 0xC) = 0;
-                        func_802D0140(0, 0);
+                        setSelectorEntry(0, 0);
                         var_v0_6 = (M2C_FIELD(arg0, u8 *, 0x4D) != 0) == 0;
                     }
                     var_a2 = temp_s0;
                     if ((var_v0_6 != 0) && (temp_s0 == 0)) {
                         M2C_FIELD(arg0, s8 *, 0xC) = 4;
                         sp24[0] = (s32) temp_s0;
-                        func_802D0140(0, 4);
+                        setSelectorEntry(0, 4);
                         var_a2 = (u8) sp24[0];
                     }
                     if ((M2C_FIELD(arg0, u8 *, 0x4C) == 0) && (M2C_FIELD(arg0, u8 *, 0x4D) == 0) && (var_a2 == 0)) {
                         M2C_FIELD(arg0, s8 *, 0xC) = 3;
                         sp24[0] = (s32) var_a2;
-                        func_802D0140(0, 3);
+                        setSelectorEntry(0, 3);
                     }
                     break;
                 default:

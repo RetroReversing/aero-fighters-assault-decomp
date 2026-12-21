@@ -227,7 +227,7 @@ void schedIntrLoop(s32 arg0);
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022CA14(void *arg0, void *arg1, s32 arg2) {
+void pushMsgQueueNode(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg1, s32 *, 4) = arg2;
     M2C_FIELD(arg1, void **, 0) = (void *) M2C_FIELD(arg0, void **, 0x260);
     M2C_FIELD(arg0, void **, 0x260) = arg1;

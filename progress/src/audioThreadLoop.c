@@ -1,7 +1,7 @@
 s32 alClose();
 s32 audioBuildFrameTask();
 s32 reportAiOutOfSamples();
-s32 func_8022CA14();
+s32 pushMsgQueueNode();
 s32 rspLogEvent();
 s32 osRecvMesg();
 extern char gAudioPoolBufs[];
@@ -24,7 +24,7 @@ typedef struct { short field_0; unsigned char pad_2[2]; int field_4; } __repair_
     msg = NULL;
     lastValue = 0;
     osRecvMesg(gAudioSyncMesgQueue, &msg, 1);
-    do { func_8022CA14(gSysCtx, &sp48, gAudioCmdMesgQueue); } while (0);
+    do { pushMsgQueueNode(gSysCtx, &sp48, gAudioCmdMesgQueue); } while (0);
     do {
         osRecvMesg(gAudioCmdMesgQueue, &msg, 1);
         do { rspLogEvent(0, 0x29); } while (0);

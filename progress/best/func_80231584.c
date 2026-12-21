@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK gfxBegin();                            /* extern */
-M2C_UNK func_80221BC4();                            /* extern */
+M2C_UNK gfxEndFrame();                            /* extern */
 M2C_UNK func_80231268();                            /* extern */
 void *func_8023E6A0();                              /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
@@ -34,6 +34,6 @@ void func_80231584(s32 arg0) {
 loop_1:
     gfxBegin();
     func_80231268();
-    func_80221BC4();
+    gfxEndFrame();
     goto loop_1;
 }

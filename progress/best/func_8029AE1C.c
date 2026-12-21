@@ -21,7 +21,7 @@ M2C_UNK updateObjectBursts(void *, f32, M2C_UNK, M2C_UNK *, f32); /* extern */
 M2C_UNK actorDispatchMode(void *, f32, M2C_UNK);        /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK); /* extern */
 M2C_UNK func_802E78FC(s32);                         /* extern */
-M2C_UNK func_803142F8(void *, f32, M2C_UNK);        /* extern */
+M2C_UNK aimTurretAtTarget(void *, f32, M2C_UNK);        /* extern */
 f32 updateTargetLink(void *);                          /* extern */
 void *getVehicleObj(s32);                           /* extern */
 
@@ -79,7 +79,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
                 if (M2C_FIELD(((u8 *) (arg0) + var_s0 * 4), f32 *, 0x14A4) > 0.0f) {
                     temp_s2_2 = arg0 + (var_s0 * 0x1A0) + 0xFA0;
                     updateObjectBursts(temp_s2_2, arg1, arg2, &sp170, updateTargetLink(arg0));
-                    func_803142F8(temp_s2_2, arg1, arg2);
+                    aimTurretAtTarget(temp_s2_2, arg1, arg2);
                 }
                 var_s0 += 1;
             } while (var_s0 != sp164);
