@@ -1,5 +1,5 @@
-void setSubSlotState(void *arg0, unsigned short arg1)
+/* Sets the 16-bit state field (offset 8) of a sub-slot. */ void setSubSlotState(void *slot, unsigned short state)
 {
-  *((s16 *) (((char *) arg0) + 8)) = arg1;
+  *((s16 *) (((char *) slot) + 8)) = state;
 }
 

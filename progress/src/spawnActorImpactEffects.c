@@ -8,7 +8,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_802957F8(void *, f32);
+void setObjFloatC8(void *, f32);
 void scaleChildObjIfKind1(void *, f32);
 void *spawnEffectDobj(s32, void *, s32, f32, f32, f32, s32, s32, s32);
 s32 func_8031877C(void *);
@@ -38,9 +38,9 @@ extern f32 D_80341AE8;
         scaleChildObjIfKind1(effectA, 0.0f);
         scaleChildObjIfKind1(effectB, 0.0f);
         scaleChildObjIfKind1(effectC, 0.0f);
-        func_802957F8(effectA, 7.0f);
-        func_802957F8(effectB, 3.0f);
-        func_802957F8(effectC, 4.0f);
+        setObjFloatC8(effectA, 7.0f);
+        setObjFloatC8(effectB, 3.0f);
+        setObjFloatC8(effectC, 4.0f);
     }
     func_802AB668(M2C_FIELD(actor, s32 *, 0), M2C_FIELD(actor, s32 *, 0x8C));
     if ((getObjectSlot(M2C_FIELD(actor, s32 *, 0), 1) != NULL) && (func_8031877C(getObjectSlot(M2C_FIELD(actor, s32 *, 0), 1)) == M2C_FIELD(actor, s32 *, 0x8C))) {

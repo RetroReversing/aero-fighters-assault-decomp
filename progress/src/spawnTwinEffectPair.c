@@ -1,5 +1,5 @@
 s32 mtxTranslateBy(void *, f32, f32, f32);
-s32 func_802957F8();
+s32 setObjFloatC8();
 s32 scaleChildObjIfKind1(s32, f32);
 s32 setObjEffectKind();
 s32 spawnEffectDobj(s32, void *, s32, float, f32, f32, s32, s32, s32);
@@ -26,8 +26,8 @@ extern f32 D_80341AE4;
             setObjEffectKind(effectBId, 0x1CC, 0);
             scaleChildObjIfKind1(effectA, 0.0f);
             scaleChildObjIfKind1(effectBId, 0);
-            func_802957F8(effectA, 0x40400000);
-            func_802957F8(effectBId, 0x40800000);
+            setObjFloatC8(effectA, 0x40400000);
+            setObjFloatC8(effectBId, 0x40800000);
         }
     }
     *(f32 *)((s8 *)actor + 0xF4) = life;

@@ -3,7 +3,7 @@ typedef struct { f32 w[6]; } F32x6;
 void mtxTranslateBy(void *, f32, f32, f32);
 f32 randomUnitFloat(void);
 void refreshObjDobjState(s32, s32);
-void func_802957F8(s32, f32);
+void setObjFloatC8(s32, f32);
 void scaleChildObjIfKind1(s32, f32);
 void setObjEffectKind(s32, s32, s32);
 void setObjVec4Xyz(s32, f32, f32, f32);
@@ -36,7 +36,7 @@ void spawnActorBurstEffects(u8 *actor, f32 time, f32 unused)
     if (flash != 0) {
         setObjEffectKind(flash, 0x1A7, 0);
         scaleChildObjIfKind1(flash, 0.0f);
-        func_802957F8(flash, 7.0f);
+        setObjFloatC8(flash, 7.0f);
     }
     for (i = 0; i < 6; i++) {
         sparks[i] = spawnEffectDobj(*(s32 *)actor, matrix, *(f32 *)(actor + 0xE0), 7.0f, 160.0f, randomUnitFloat() + 5.0f, *(s32 *)(actor + 0x8C), 0xF, 2);

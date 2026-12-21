@@ -8173,15 +8173,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
  },
  {
-  "function": "func_8031A4DC",
-  "text": "Not matched. Saved best 3005 (saved_best; the machine-draft C with `__base_D_803476A0` and `register void *temp_v0`). My clean rewrite (s1 local, direct `D_803476A0` loads, conditional extra SystemHeap_Malloc(0xC) calls) scored 4202: frame 0x20 vs target 0x18, and the pointer lives in $a1 (move a1,a0 / move a1,v0) with spills `sw a1,0x18(sp)` around the two conditional SystemHeap_Malloc(0xC) calls and reload after each. Our version keeps it in v1 with spill at 0x1c. Target also loads D_803476A0 into f12 via `lui at / lwc1 f12` and computes the 0x7F/0xFA float products with mul.s before the trunc.w.s stores. Next step: from saved_best, drop the `temp_ft2`/`temp_ft4` float temps and instead write the constant stores as literal 255/0 where IDO folds them, and use a single `void *a1` local (reassigned by the two guarded allocs) so IDO keeps the pointer in $a1 and frame at 0x18.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796637904.160977,
-  "score_before": 3855,
-  "score_after": 3855,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
- },
- {
   "function": "func_8031E3DC",
   "text": "Not matched. Saved best 3275 (saved_best: the machine-draft C with `int __repair_constant = 0x14`, `__base_D_8032C6C0`, and the `if (1) do {...} while (0)` wrapper). My clean rewrite (s0 local, literal 0x14 stores, &D_8032C6C0 store, float constants inline) scored 4087: frame 0x20 vs target 0x18, the ra store is after the bnez in the target (sw ra,0x14 in the delay slot of jal), and the pointer is kept in a0 with spill `sw a0,0x18(sp)` around func_8031C3FC. Ours moves it through a1. Also the raw-address diff flags our D_8034783C load resolving to 0x80347838, so the second float constant needs to be declared/ordered so the 0x78 store reads D_8034783C (target loads D_80347838 for 0xE0 before the 0x8034783C multiply). Next step: from saved_best, keep the `if (1) do/while` wrapper and the __repair_constant local, and try declaring `s32 *__base` before `void *var_a0` so the frame drops to 0x18.",
   "by": "api-claude-haiku-5-5-20",
@@ -19533,15 +19524,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
  },
  {
-  "function": "func_8031A4DC",
-  "text": "Not matched. Tried a clean rewrite (s1 local, conditional SystemHeap_Malloc(0xC) calls, direct D_803476A0 loads, constant 255 for the trunc values): score 4392, worse than saved best 2990. Its frame is 0x20 vs target 0x18, and the pointer lives in $v1 where the target uses $a1. Target spills a1 at 0x18(sp) around the two conditional mallocs, which sits oddly against an 0x18 frame; the target also computes the 255 scalings with mul.s/trunc.w.s at runtime. Early-out structure (bnez a0 with move a1,a0 in delay slot; beqz v0 to epilogue returning a1) is correct in the target. Next step: start from saved_best (2990) and only attack the frame size and the a1 register choice; try a variant with the pointer kept in a named register-declared local to force $a1.\nclean rewrite of the body with s1 local and constant scale values\nscore 4392, frame 0x20 and pointer in $v1; worse than saved 2990",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796690338.835316,
-  "score_before": 3855,
-  "score_after": 3855,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
- },
- {
   "function": "func_8031E3DC",
   "text": "Not matched. Best saved remains 3120 (saved_best, machine-draft-style C with __repair_constant and if(1)/do-while wrapper). This session's clean rewrite (plain literal stores, if((arg0!=NULL)||((arg0=SystemHeap_Malloc(0xF0))!=NULL)) wrapper, 12.0f/1.0f/0.5f inline, D_ symbols direct) scored 3605 at revision aa0ba8319962658b228a. Remaining diffs: IDO hoists all float constant loads (lui $at 0x3F800000 / 0x437F0000 / 0x41400000 / 0x3F000000 / 0x41700000) before the int stores, and the 255.0f multiplies happen as runtime mul.s with fv1 reused, which the clean C doesn't reproduce; also 0x14 is materialised in v1 and 0xC/0x18D in t7/t8 in the target order. Frame 0x18 with sw ra in bnez delay slot appears to already match. Next step: start from saved_best and try hoisting the float locals (f32 c1=1.0f, c255=255.0f, c12=12.0f, c05=0.5f declared at top) so IDO loads them in the target order before the stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -23112,14 +23094,6 @@
   "score_after": 1282
  },
  {
-  "function": "func_8031A4DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn allowance nearly used). Start from saved_best (score 3005 per the earlier handoff), not the m2c draft. Known gaps: frame 0x20 vs target 0x18; target keeps the pointer in $a1 (move a1,a0 / move a1,v0), spills a1 at 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls. Clean rewrite with s1 local scored 4202-4392 (worse).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796698229.444872,
-  "score_before": 2990,
-  "score_after": 2990
- },
- {
   "function": "func_8031E3DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn allowance nearly used). Start from saved_best (score 3120-3275 per earlier handoffs), not the m2c draft. Known gaps: frame 0x20 vs target 0x18; target puts sw ra in the delay slot of the jal, pointer kept in s0. Clean rewrites scored 3605-4087 (worse). Float constants should stay inline (IDO hoists them).",
   "by": "api-claude-haiku-5-5-20",
@@ -24032,14 +24006,6 @@
   "created_at": 1796767060.495591,
   "score_before": 1282,
   "score_after": 1282
- },
- {
-  "function": "func_8031A4DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of session budget; no compile on this claim. Saved best (about 2990) stays. Known gaps: frame 0x20 vs target 0x18; pointer should live in $a1 with spill to 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls. Next step: start from saved_best and rewrite the null-check as the || form used in func_8031F520, so the pointer stays in a1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767064.056988,
-  "score_before": 2990,
-  "score_after": 2990
  },
  {
   "function": "func_8031E3DC",
@@ -28126,14 +28092,6 @@
   "created_at": 1796781933.498496,
   "score_before": 1282,
   "score_after": 1282
- },
- {
-  "function": "func_8031A4DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for context budget; no compile on this claim. Start from saved_best (about 2990), not the m2c draft. Known gaps: frame 0x20 vs target 0x18; target keeps the pointer in $a1 and spills it at 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls. Next step: rewrite the null-check as the || form used in func_8031F520.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796781953.106156,
-  "score_before": 2990,
-  "score_after": 2990
  },
  {
   "function": "func_8031E3DC",
@@ -36757,14 +36715,6 @@
   "score_after": 1282
  },
  {
-  "function": "func_8031A4DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile on this claim. Saved best (about 2990) stays. Known gaps per handoff: frame 0x20 vs target 0x18; pointer should live in $a1 and spill to 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls. Next step: start from saved_best and rewrite the null check as the `||` form used in func_8031FF28 (`if ((arg0 != NULL) || ((tmp = SystemHeap_Malloc(0xB4)), var = tmp, tmp != NULL))`), then fix the frame size before the register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807310.773268,
-  "score_before": 2990,
-  "score_after": 2990
- },
- {
   "function": "getEmitterVolume",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile on this claim. Saved best (129, revision e2de4a6b252af10e2152) stays. Residual per handoff: frame 0x30 vs target 0x20 (target spills the u8 into arg0's own home at 0x23 and the int temp at 0x1c). Next step: test the handoff's best (ae410db9a7eadadc4cde, score 169) only after removing the extra 8-byte local, e.g. drop `volatile s32 scratch` and keep var_a3/temp_v1 only.",
   "by": "api-claude-haiku-5-5-20",
@@ -37144,15 +37094,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
  },
  {
-  "function": "func_8031A4DC",
-  "text": "Best 2275 at revision e5c0327637014f99a8fb (69%): uses arg0 directly with `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xB4)) != NULL))`, two `if (arg0 == (void*)-0x44/-0x50) SystemHeap_Malloc(0xC);` blocks, stores in target order, `c = D_803476A0` local for the two f32 stores at 0x60/0x64, one=1.0f, zero=0.0f locals, 2000.0f store. Remaining: frame 0x28 vs 0x18 (locals one/zero/c/v/w cost stack; target keeps a spill at 0x18 with ra at 0x14 \u2014 IDO seems to lay out the spill outside the frame, unclear); mul.s for one*255 and zero*255 is folded to constants in this form (target has mul.s $f6,$f2,$f14 and mul.s $f10,$f0,$f14 issued right after the 0x437F/0x44FA constant loads, before the stores). Tried: computing one/zero/c/v/w before the null check (5057, worse: spills); swapping 0x68/0x88 stores (2285, worse; target order is sh 1 at 0x88 then -2 at 0x68 \u2014 so the swap was the right order but the constant regs were off). Next step: keep the 2275 form but keep the mul results alive without folding (e.g. make one/zero come from a volatile-like source such as the f32 read of D_803476A0 path), and check lui/lwc1 c ordering before the stores of one.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808350.81535,
-  "score_before": 3855,
-  "score_after": 2275,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
- },
- {
   "function": "func_8031E3DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Start from saved_best (about 3120, the || form with temp_v0 and __base_D_8032C6C0), not the m2c draft. Known gaps per prior handoffs: frame 0x20 vs target 0x18; target puts sw ra in the jal delay slot and keeps the pointer in s0. Next step: compile the saved_best once and compare its frame and prologue first.",
   "by": "api-claude-haiku-5-5-20",
@@ -37455,15 +37396,6 @@
   "score_before": 832,
   "score_after": 832,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
- },
- {
-  "function": "func_8031A4DC",
-  "text": "Best is 2275 at revision 66635b8d5b0af3f4688b (the 2285 variant 4e55024849a245bca02b swaps the 0x68/0x88 stores and is worse). Target facts from asm: frame 0x18, ra at 0x14, arg0 kept in $a1 and spilled to 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls (reloaded after). Constants: one=1.0f in $f2 (lui 0x3F800000), D_803476A0 loaded into $f12 (lwc1 %lo) and stored 0x60/0x64; zero in $f0 (mtc1 $zero); 255.0f (0x437F0000) in $f14 used by mul.s for one*255 and zero*255; 2000.0f (0x44FA0000) in $f4-ish for 0x6C. Target store order: sh 0x88=1 with t8, then sh 0x68=-2 with t7 (constants -2 and 1 are loaded -2 first into t7), sb 0xAC, sh 0x86, sh 0x70=0x14, sb 0x74, sh 0x8A; then swc1 one x3 (0x4C,0x48,0x44), c x2 (0x60,0x64), zero x7 (0x5C,0xA8,0x94,0x90,0x50,0x54,0x58), 2000 at 0x6C, then sh v (0x76,0x78,0x7A,0x7C,0x84), w (0x7E,0x80,0x82). Remaining diffs: register choice (f2 vs f12 for one/c) and the 'c = D_803476A0' load placed after the mtc1 zero/mul setup. Tried: moving the 0x88 store before 0x68 (worse, 2285), not yet tried in the other variants: declaring c last. Next step: write the one/c/zero float locals so the 255.0f mul-add sequence is emitted before the D_803476A0 load (e.g. compute v/w before c's first store), and check whether `f32 one` ends up in $f2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809329.402974,
-  "score_before": 2275,
-  "score_after": 2275,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
  },
  {
   "function": "func_802CA660",
@@ -37830,15 +37762,6 @@
   "score_before": 832,
   "score_after": 832,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
- },
- {
-  "function": "func_8031A4DC",
-  "text": "Not matched. Saved best stays 2275 (rev e5c0327637014f99a8fb). Tried rev f8e6021b91d6b5bbcb4a: all float constants as literals (1.0f/0.0f inline, c = D_803476A0 local, v/w kept) scored 2465, worse. Target keeps one=1.0f in $f2 and zero in $f0 across the SystemHeap_Malloc(0xC) calls and loads D_803476A0 into $f12 (lwc1 %lo) then stores it to 0x60/0x64; our literal form reloads the constants into different regs. Also the 0x68/0x88 halfword store order: target stores sh 0x88 before sh 0x68 (ours is the reverse in this rev). Next step: keep the 2275 locals form, but swap only the two halfword stores (0x68 and 0x88 order) and try `c` declared after `one`/`zero` to move the D_803476A0 load into $f12.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810341.9543638,
-  "score_before": 2275,
-  "score_after": 2275,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
  },
  {
   "function": "func_802CA660",
@@ -44658,15 +44581,6 @@
   "score_before": 832,
   "score_after": 832,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
- },
- {
-  "function": "func_8031A4DC",
-  "text": "Not matched. Best kept at 2275 (rev 66635b8d5b0af3f4688b). Tried this session: reorder of one/zero/c assignments (2275, no change); removing the `c` local and reading D_803476A0 directly in both stores (1321, best scored candidate rev 18bfabe29e2731f22940 \u2014 frame 0x28 vs target 0x18 dominates the score). Removing the c local removed the lwc1 reload but the frame grew, suggesting the frame is driven by the locals v/w/one/zero (f32/s32 homes). Declaring v/w inline in the block failed to compile (syntax in this C dialect). Target facts: frame 0x18, ra at 0x14, arg a1 spilled to 0x18(sp) before the conditional Malloc(0xC) calls (the spill sits in the caller's arg area, so frame 0x18 is tight). Next step: try a frame-minimal shape with only `one`/`zero` as f32 locals (remove v and w by writing (s16)(s32)(255.0f) style casts inline), and keep the (void*)-0x44/-0x50 compares as-is.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829778.8649302,
-  "score_before": 2275,
-  "score_after": 1321,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
  },
  {
   "function": "func_8031E3DC",
@@ -84651,14 +84565,6 @@
   "score_after": 832
  },
  {
-  "function": "func_8031A4DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget); no compile on this claim. Best stays 1321 (rev 18bfabe29e2731f22940; the saved 2275/2990 entries are historical). Remaining issues per the brief: frame 0x28 vs target 0x18, and the `c` local is undefined in the draft (should be a read of D_803476A0, as in the 1321 candidate). Next step: from the 1321 candidate, keep D_803476A0 read directly, and make the pointer live in $a1 with a spill to 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075939.867029,
-  "score_before": 1321,
-  "score_after": 1321
- },
- {
   "function": "func_8031E3DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget reached); no compile on this claim. Best stays 2025 (rev d97964128e659967ba94). Next step: as the earlier handoff says, load the float constants (0x3F800000 into fv0, 0x437F0000 (255.0) into fv1, 12.0 into fa0, 0.5 into fa1) right after the func_8031C3FC call, then match the 0x14/0xB4/0xE4/0xE6 store order before the float stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -90264,14 +90170,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
  },
  {
-  "function": "func_8031A4DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Best stays 1321 (rev 18bfabe29e2731f22940). Next step: start from that revision (c read directly as D_803476A0 in both stores, no c local) and attack the frame size (0x28 vs target 0x18) by dropping the extra s32 w/v locals or merging the v/w computations into the stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084357.1453729,
-  "score_before": 1321,
-  "score_after": 1321
- },
- {
   "function": "func_8031E3DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Best stays 2025 (rev d97964128e659967ba94). Next step: move the float constant loads (255.0f, 12.0f, 0.5f) ahead of the stores so 255.0 lands in $fv1 and 12.0 in $fa0 as in the target, then match the store order (0x14/0xB4/0xE4/0xE6 before the float stores).",
   "by": "api-claude-haiku-5-5-20",
@@ -90690,14 +90588,6 @@
   "score_before": 832,
   "score_after": 832,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
- },
- {
-  "function": "func_8031A4DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn budget is nearly used, so no compile on this claim. Best stays 1321 (rev 18bfabe29e2731f22940). Remaining issues per the brief: frame 0x28 vs target 0x18, and the `c` local is undefined in the saved draft (it should be a read of D_803476A0, as in the 1321 candidate). Next step: start from rev 18bfabe29e2731f22940, drop the extra s32 v/w locals or merge the v/w computation, and check the frame size with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085300.5778801,
-  "score_before": 1321,
-  "score_after": 1321
  },
  {
   "function": "func_8031E3DC",
@@ -96743,15 +96633,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
  },
  {
-  "function": "func_8031A4DC",
-  "text": "Not matched. Released early at low effort: 2 compiles this session, neither better than saved best 1166 (rev 7ff33d3e8de1aaa41650, which still has undefined `c`). `c = D_803476A0;` read once scored 2170; `c` used directly scored 3100. Prior agent's 16 trials also failed. Remaining diff: target loads D_803476A0 via `lui $at` then `lwc1 $f12`, and computes `mul.s $f6,$f2,$f14`, which the candidate lacks; float register assignment differs. Next step: start from saved best; try loading D_803476A0 at the 0x60/0x64 stores (not hoisted) so the float register matches, then check frame size (target 0x18).",
-  "by": "claude-haiku-61",
-  "created_at": 1797191715.663743,
-  "score_before": 1321,
-  "score_after": 1321,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
- },
- {
   "function": "func_8031E3DC",
   "text": "Session stopping for effort reasons, not a verdict on the function. Best is 1825 (saved), current candidate 1830. Three local-repair families and one explicit patch were tried without gain. Remaining diff: register allocation and store order for the 0x14/1 constant stores, and the D_8032C6C0 load is addiu+lw in the target versus lui+lw here. Next step: start from the saved best, not f58f4bef; move the 12.0f and 255.0f constant loads so 255.0 lands in $fv1, then test the D_8032C6C0 load placement.",
   "by": "claude-haiku-60",
@@ -98075,15 +97956,6 @@
   "score_before": 832,
   "score_after": 832,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
- },
- {
-  "function": "func_8031A4DC",
-  "text": "Releasing early: this session's effort budget is nearly used, and the candidate is 1109 points behind the saved best (1166) with the remaining diff in float constant ordering. Not matched. Best stays 1166 (rev 7ff33d3e8de1aaa41650). Reading D_803476A0 into local `c` after the 0x48 store scored 2275 (rev 3936e45df836da8dba4c). Next step: start from saved_best 1166; the target loads D_803476A0 early via lui $at / lwc1 $f12 and runs mul.s of 1.0f and 0.0f by 255.0f at runtime, so try a volatile f32 for the 255.0f scale to stop the constant folding and match the order.",
-  "by": "claude-haiku-60",
-  "created_at": 1797197527.925611,
-  "score_before": 1321,
-  "score_after": 1321,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
  },
  {
   "function": "func_8031E3DC",
@@ -104434,15 +104306,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
  },
  {
-  "function": "func_8031A4DC",
-  "text": "Not matched. Best honest C scores about 1000-1015 (clean form: one/zero/c locals, c = D_803476A0 read after one=1.0f, stores in the order shown). The 995 saved best came from a local-repair variant that replaces the global with `c = 100000.0f`, which is not a real source fix; do not build on it. Remaining diff is register allocation: target puts 1.0f in $f2 and the D_803476A0 load in $f12, the candidate does the reverse; also 2000.0f lands in $f4 and 255.0f in $f14, which the candidate schedules differently. Two rewrites (declaration order, store order) did not change the register choice. Next step: try the global read as a separate statement before one=1.0f, or make c a float parameter-free local declared after one, and check whether the mul.s f6=one*255 is then emitted.",
-  "by": "claude-haiku-61",
-  "created_at": 1797346123.555715,
-  "score_before": 1321,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
- },
- {
   "function": "func_8031E3DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. I claimed it, read the handoff (saved best 1825, rev a9573cf82e13), and stopped to keep this session's budget for other claims. The open diffs are register choice and store order for the 0x14 and 1 constant stores, plus the D_8032C6C0 load (target addiu+lw, candidate lui+lw). Do not repeat `(s32 *)&D_8032C6C0` (scored 2290). Next step: start from saved best 1825 and try a single store reorder for the 0xE4/0xE6 pair.",
   "by": "claude-haiku-61",
@@ -106957,15 +106820,6 @@
   "score_before": 832,
   "score_after": 822,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
- },
- {
-  "function": "func_8031A4DC",
-  "text": "Clean form (c = D_803476A0 before or after one=1.0f; both 1015). Earlier: 995 variant with c = 100000.0f (fake constant, do not build on it); D_803476A0 read after the 0x48 store (2275).\nNo change from reordering the loads: 1015, still 20 behind saved 995. Diff is float register allocation (target $f2=1.0f, $f12=D_803476A0) and the sh 0x68/0x88 store order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797376792.15947,
-  "score_before": 995,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
  },
  {
   "function": "func_8031E3DC",
@@ -111571,15 +111425,6 @@
   "score_before": 822,
   "score_after": 822,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
- },
- {
-  "function": "func_8031A4DC",
-  "text": "Not matched. Best honest C scores 1015 (clean form, c = D_803476A0 read after one=1.0f, no fake constant). The saved 995 uses a fake 100000.0f constant and must not be built on. Hoisting the v/w 1.0f*255.0f multiplies scored 1705. Remaining diff is $f2/$f12 register assignment for 1.0f and D_803476A0, plus halfword store order (sh 0x68 / sh 0x88 / sb 0xac). Next step: work out the source order of the float-to-int multiplies relative to those stores, then fix registers last.",
-  "by": "claude-haiku-61",
-  "created_at": 1797395230.9018,
-  "score_before": 995,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
  },
  {
   "function": "func_8031E3DC",
@@ -117978,15 +117823,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
  },
  {
-  "function": "func_8031A4DC",
-  "text": "Claude Haiku 61, low effort, no match. Clean form (c = D_803476A0 read after one=1.0f) scores 1015, still behind saved 995 (which uses a fake 100000.0f constant; do not build on it). Remaining diff is float register allocation: target has 1.0f in $f2, D_803476A0 in $f12, 255.0f in $f14, and 2000.0f materialised as lui 0x44fa/mtc1 $f4 before the mul.s chain; the halfword store order differs (target stores 0x88 before 0x68). Next step: try hoisting 'zero * 255.0f' above the 'one * 255.0f' multiply, or reorder the 2000.0f store, then check register assignment before the store order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797416465.68926,
-  "score_before": 995,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
- },
- {
   "function": "func_8031E3DC",
   "text": "Claude Haiku 61, restart. Re-claimed at saved-best rev 4db58e1d21b1 (1825). Tried the store-order change (0x0, 0xB4, 0xE4, 0xE6, 0xD4, 0x64 first, 0x8A/0x74 cleanup): 1830, unchanged from prior best family. Address form `(s32)&D_8032C6C0` for the 0xB8 store scores 2555 (store reorder). Remaining diff: $v1=0x14 / $a1=1 register lifetimes swapped, and target loads D_8032C6C0 via addiu %lo (address), not lw. Next step: try the address form together with the constant-order change from the saved best, not the reordered stores alone.",
   "by": "claude-haiku-61",
@@ -118587,15 +118423,6 @@
   "score_before": 822,
   "score_after": 822,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
- },
- {
-  "function": "func_8031A4DC",
-  "text": "Not matched. Best clean candidate scores 1015 (revision f976f6cf44f8b2b7f95b): c = D_803476A0 read after one = 1.0f, no fake constant. Swapping the 0x68/0x88 halfword stores scored 1025 (worse). Hoisting v = (s32)(one*255.0f) and w = (s32)(zero*255.0f) above the stores scored 1705 (worse, the mul.s and trunc chain then comes before the stores, which the target does not do). Remaining diff: the target's float register assignment is $f2 = 1.0f, $f12 = D_803476A0, $f14 = 255.0f, and it issues mul.s $f6 = one*255 and mul.s $f10 = zero*255 interleaved with the stores, but the 2000.0f constant is materialised before the mul chain. Next step: keep the 1015 form and find the source order that puts the 255 multiply after the 0x68/0x88 stores but before the 0x86/0x70 stores.",
-  "by": "claude-haiku-61",
-  "created_at": 1797418715.237907,
-  "score_before": 995,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
  },
  {
   "function": "func_8031E3DC",
@@ -131236,5 +131063,205 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Not matched. Saved best 3005 (saved_best; the machine-draft C with `__base_D_803476A0` and `register void *temp_v0`). My clean rewrite (s1 local, direct `D_803476A0` loads, conditional extra SystemHeap_Malloc(0xC) calls) scored 4202: frame 0x20 vs target 0x18, and the pointer lives in $a1 (move a1,a0 / move a1,v0) with spills `sw a1,0x18(sp)` around the two conditional SystemHeap_Malloc(0xC) calls and reload after each. Our version keeps it in v1 with spill at 0x1c. Target also loads D_803476A0 into f12 via `lui at / lwc1 f12` and computes the 0x7F/0xFA float products with mul.s before the trunc.w.s stores. Next step: from saved_best, drop the `temp_ft2`/`temp_ft4` float temps and instead write the constant stores as literal 255/0 where IDO folds them, and use a single `void *a1` local (reassigned by the two guarded allocs) so IDO keeps the pointer in $a1 and frame at 0x18.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796637904.160977,
+  "score_before": 3855,
+  "score_after": 3855,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Not matched. Tried a clean rewrite (s1 local, conditional SystemHeap_Malloc(0xC) calls, direct D_803476A0 loads, constant 255 for the trunc values): score 4392, worse than saved best 2990. Its frame is 0x20 vs target 0x18, and the pointer lives in $v1 where the target uses $a1. Target spills a1 at 0x18(sp) around the two conditional mallocs, which sits oddly against an 0x18 frame; the target also computes the 255 scalings with mul.s/trunc.w.s at runtime. Early-out structure (bnez a0 with move a1,a0 in delay slot; beqz v0 to epilogue returning a1) is correct in the target. Next step: start from saved_best (2990) and only attack the frame size and the a1 register choice; try a variant with the pointer kept in a named register-declared local to force $a1.\nclean rewrite of the body with s1 local and constant scale values\nscore 4392, frame 0x20 and pointer in $v1; worse than saved 2990",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690338.835316,
+  "score_before": 3855,
+  "score_after": 3855,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn allowance nearly used). Start from saved_best (score 3005 per the earlier handoff), not the m2c draft. Known gaps: frame 0x20 vs target 0x18; target keeps the pointer in $a1 (move a1,a0 / move a1,v0), spills a1 at 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls. Clean rewrite with s1 local scored 4202-4392 (worse).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796698229.444872,
+  "score_before": 2990,
+  "score_after": 2990
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of session budget; no compile on this claim. Saved best (about 2990) stays. Known gaps: frame 0x20 vs target 0x18; pointer should live in $a1 with spill to 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls. Next step: start from saved_best and rewrite the null-check as the || form used in func_8031F520, so the pointer stays in a1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767064.056988,
+  "score_before": 2990,
+  "score_after": 2990
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for context budget; no compile on this claim. Start from saved_best (about 2990), not the m2c draft. Known gaps: frame 0x20 vs target 0x18; target keeps the pointer in $a1 and spills it at 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls. Next step: rewrite the null-check as the || form used in func_8031F520.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781953.106156,
+  "score_before": 2990,
+  "score_after": 2990
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no compile on this claim. Saved best (about 2990) stays. Known gaps per handoff: frame 0x20 vs target 0x18; pointer should live in $a1 and spill to 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls. Next step: start from saved_best and rewrite the null check as the `||` form used in func_8031FF28 (`if ((arg0 != NULL) || ((tmp = SystemHeap_Malloc(0xB4)), var = tmp, tmp != NULL))`), then fix the frame size before the register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807310.773268,
+  "score_before": 2990,
+  "score_after": 2990
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Best 2275 at revision e5c0327637014f99a8fb (69%): uses arg0 directly with `if ((arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0xB4)) != NULL))`, two `if (arg0 == (void*)-0x44/-0x50) SystemHeap_Malloc(0xC);` blocks, stores in target order, `c = D_803476A0` local for the two f32 stores at 0x60/0x64, one=1.0f, zero=0.0f locals, 2000.0f store. Remaining: frame 0x28 vs 0x18 (locals one/zero/c/v/w cost stack; target keeps a spill at 0x18 with ra at 0x14 \u2014 IDO seems to lay out the spill outside the frame, unclear); mul.s for one*255 and zero*255 is folded to constants in this form (target has mul.s $f6,$f2,$f14 and mul.s $f10,$f0,$f14 issued right after the 0x437F/0x44FA constant loads, before the stores). Tried: computing one/zero/c/v/w before the null check (5057, worse: spills); swapping 0x68/0x88 stores (2285, worse; target order is sh 1 at 0x88 then -2 at 0x68 \u2014 so the swap was the right order but the constant regs were off). Next step: keep the 2275 form but keep the mul results alive without folding (e.g. make one/zero come from a volatile-like source such as the f32 read of D_803476A0 path), and check lui/lwc1 c ordering before the stores of one.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808350.81535,
+  "score_before": 3855,
+  "score_after": 2275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Best is 2275 at revision 66635b8d5b0af3f4688b (the 2285 variant 4e55024849a245bca02b swaps the 0x68/0x88 stores and is worse). Target facts from asm: frame 0x18, ra at 0x14, arg0 kept in $a1 and spilled to 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls (reloaded after). Constants: one=1.0f in $f2 (lui 0x3F800000), D_803476A0 loaded into $f12 (lwc1 %lo) and stored 0x60/0x64; zero in $f0 (mtc1 $zero); 255.0f (0x437F0000) in $f14 used by mul.s for one*255 and zero*255; 2000.0f (0x44FA0000) in $f4-ish for 0x6C. Target store order: sh 0x88=1 with t8, then sh 0x68=-2 with t7 (constants -2 and 1 are loaded -2 first into t7), sb 0xAC, sh 0x86, sh 0x70=0x14, sb 0x74, sh 0x8A; then swc1 one x3 (0x4C,0x48,0x44), c x2 (0x60,0x64), zero x7 (0x5C,0xA8,0x94,0x90,0x50,0x54,0x58), 2000 at 0x6C, then sh v (0x76,0x78,0x7A,0x7C,0x84), w (0x7E,0x80,0x82). Remaining diffs: register choice (f2 vs f12 for one/c) and the 'c = D_803476A0' load placed after the mtc1 zero/mul setup. Tried: moving the 0x88 store before 0x68 (worse, 2285), not yet tried in the other variants: declaring c last. Next step: write the one/c/zero float locals so the 255.0f mul-add sequence is emitted before the D_803476A0 load (e.g. compute v/w before c's first store), and check whether `f32 one` ends up in $f2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809329.402974,
+  "score_before": 2275,
+  "score_after": 2275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Not matched. Saved best stays 2275 (rev e5c0327637014f99a8fb). Tried rev f8e6021b91d6b5bbcb4a: all float constants as literals (1.0f/0.0f inline, c = D_803476A0 local, v/w kept) scored 2465, worse. Target keeps one=1.0f in $f2 and zero in $f0 across the SystemHeap_Malloc(0xC) calls and loads D_803476A0 into $f12 (lwc1 %lo) then stores it to 0x60/0x64; our literal form reloads the constants into different regs. Also the 0x68/0x88 halfword store order: target stores sh 0x88 before sh 0x68 (ours is the reverse in this rev). Next step: keep the 2275 locals form, but swap only the two halfword stores (0x68 and 0x88 order) and try `c` declared after `one`/`zero` to move the D_803476A0 load into $f12.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810341.9543638,
+  "score_before": 2275,
+  "score_after": 2275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Not matched. Best kept at 2275 (rev 66635b8d5b0af3f4688b). Tried this session: reorder of one/zero/c assignments (2275, no change); removing the `c` local and reading D_803476A0 directly in both stores (1321, best scored candidate rev 18bfabe29e2731f22940 \u2014 frame 0x28 vs target 0x18 dominates the score). Removing the c local removed the lwc1 reload but the frame grew, suggesting the frame is driven by the locals v/w/one/zero (f32/s32 homes). Declaring v/w inline in the block failed to compile (syntax in this C dialect). Target facts: frame 0x18, ra at 0x14, arg a1 spilled to 0x18(sp) before the conditional Malloc(0xC) calls (the spill sits in the caller's arg area, so frame 0x18 is tight). Next step: try a frame-minimal shape with only `one`/`zero` as f32 locals (remove v and w by writing (s16)(s32)(255.0f) style casts inline), and keep the (void*)-0x44/-0x50 compares as-is.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829778.8649302,
+  "score_before": 2275,
+  "score_after": 1321,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget); no compile on this claim. Best stays 1321 (rev 18bfabe29e2731f22940; the saved 2275/2990 entries are historical). Remaining issues per the brief: frame 0x28 vs target 0x18, and the `c` local is undefined in the draft (should be a read of D_803476A0, as in the 1321 candidate). Next step: from the 1321 candidate, keep D_803476A0 read directly, and make the pointer live in $a1 with a spill to 0x18(sp) around the two conditional SystemHeap_Malloc(0xC) calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075939.867029,
+  "score_before": 1321,
+  "score_after": 1321
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Best stays 1321 (rev 18bfabe29e2731f22940). Next step: start from that revision (c read directly as D_803476A0 in both stores, no c local) and attack the frame size (0x28 vs target 0x18) by dropping the extra s32 w/v locals or merging the v/w computations into the stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084357.1453729,
+  "score_before": 1321,
+  "score_after": 1321
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn budget is nearly used, so no compile on this claim. Best stays 1321 (rev 18bfabe29e2731f22940). Remaining issues per the brief: frame 0x28 vs target 0x18, and the `c` local is undefined in the saved draft (it should be a read of D_803476A0, as in the 1321 candidate). Next step: start from rev 18bfabe29e2731f22940, drop the extra s32 v/w locals or merge the v/w computation, and check the frame size with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085300.5778801,
+  "score_before": 1321,
+  "score_after": 1321
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Not matched. Released early at low effort: 2 compiles this session, neither better than saved best 1166 (rev 7ff33d3e8de1aaa41650, which still has undefined `c`). `c = D_803476A0;` read once scored 2170; `c` used directly scored 3100. Prior agent's 16 trials also failed. Remaining diff: target loads D_803476A0 via `lui $at` then `lwc1 $f12`, and computes `mul.s $f6,$f2,$f14`, which the candidate lacks; float register assignment differs. Next step: start from saved best; try loading D_803476A0 at the 0x60/0x64 stores (not hoisted) so the float register matches, then check frame size (target 0x18).",
+  "by": "claude-haiku-61",
+  "created_at": 1797191715.663743,
+  "score_before": 1321,
+  "score_after": 1321,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Releasing early: this session's effort budget is nearly used, and the candidate is 1109 points behind the saved best (1166) with the remaining diff in float constant ordering. Not matched. Best stays 1166 (rev 7ff33d3e8de1aaa41650). Reading D_803476A0 into local `c` after the 0x48 store scored 2275 (rev 3936e45df836da8dba4c). Next step: start from saved_best 1166; the target loads D_803476A0 early via lui $at / lwc1 $f12 and runs mul.s of 1.0f and 0.0f by 255.0f at runtime, so try a volatile f32 for the 255.0f scale to stop the constant folding and match the order.",
+  "by": "claude-haiku-60",
+  "created_at": 1797197527.925611,
+  "score_before": 1321,
+  "score_after": 1321,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Not matched. Best honest C scores about 1000-1015 (clean form: one/zero/c locals, c = D_803476A0 read after one=1.0f, stores in the order shown). The 995 saved best came from a local-repair variant that replaces the global with `c = 100000.0f`, which is not a real source fix; do not build on it. Remaining diff is register allocation: target puts 1.0f in $f2 and the D_803476A0 load in $f12, the candidate does the reverse; also 2000.0f lands in $f4 and 255.0f in $f14, which the candidate schedules differently. Two rewrites (declaration order, store order) did not change the register choice. Next step: try the global read as a separate statement before one=1.0f, or make c a float parameter-free local declared after one, and check whether the mul.s f6=one*255 is then emitted.",
+  "by": "claude-haiku-61",
+  "created_at": 1797346123.555715,
+  "score_before": 1321,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Clean form (c = D_803476A0 before or after one=1.0f; both 1015). Earlier: 995 variant with c = 100000.0f (fake constant, do not build on it); D_803476A0 read after the 0x48 store (2275).\nNo change from reordering the loads: 1015, still 20 behind saved 995. Diff is float register allocation (target $f2=1.0f, $f12=D_803476A0) and the sh 0x68/0x88 store order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797376792.15947,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Not matched. Best honest C scores 1015 (clean form, c = D_803476A0 read after one=1.0f, no fake constant). The saved 995 uses a fake 100000.0f constant and must not be built on. Hoisting the v/w 1.0f*255.0f multiplies scored 1705. Remaining diff is $f2/$f12 register assignment for 1.0f and D_803476A0, plus halfword store order (sh 0x68 / sh 0x88 / sb 0xac). Next step: work out the source order of the float-to-int multiplies relative to those stores, then fix registers last.",
+  "by": "claude-haiku-61",
+  "created_at": 1797395230.9018,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Claude Haiku 61, low effort, no match. Clean form (c = D_803476A0 read after one=1.0f) scores 1015, still behind saved 995 (which uses a fake 100000.0f constant; do not build on it). Remaining diff is float register allocation: target has 1.0f in $f2, D_803476A0 in $f12, 255.0f in $f14, and 2000.0f materialised as lui 0x44fa/mtc1 $f4 before the mul.s chain; the halfword store order differs (target stores 0x88 before 0x68). Next step: try hoisting 'zero * 255.0f' above the 'one * 255.0f' multiply, or reorder the 2000.0f store, then check register assignment before the store order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797416465.68926,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "initSubObjectBase",
+  "text": "Not matched. Best clean candidate scores 1015 (revision f976f6cf44f8b2b7f95b): c = D_803476A0 read after one = 1.0f, no fake constant. Swapping the 0x68/0x88 halfword stores scored 1025 (worse). Hoisting v = (s32)(one*255.0f) and w = (s32)(zero*255.0f) above the stores scored 1705 (worse, the mul.s and trunc chain then comes before the stores, which the target does not do). Remaining diff: the target's float register assignment is $f2 = 1.0f, $f12 = D_803476A0, $f14 = 255.0f, and it issues mul.s $f6 = one*255 and mul.s $f10 = zero*255 interleaved with the stores, but the 2000.0f constant is materialised before the mul chain. Next step: keep the 1015 form and find the source order that puts the 255 multiply after the 0x68/0x88 stores but before the 0x86/0x70 stores.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418715.237907,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:69e6b3f5216a6f5e0ac4956ab8ba5b8b103cc6d32a492a6d6e9e2a218c41d30e"
+ },
+ {
+  "function": "func_802C29AC",
+  "text": "Improved saved best 974 -> 170 under ido-7.1 (rev 37bd34f545bc141008c7) and recorded ido-5.3 trial score 65 (trial_id=bfd928421a617217853a, exact 0x98 frame, exact stack offsets sp40=0x40/sp50=0x50/mtx=0x58, exact integer registers including $at/$t0 16-byte struct copy, exact 79/79 instructions). Key fixes: f32 mtx[16], f32 pad[1], f32 sp40[4] = {-1.0f, 1.0f, -1.0f, 1.0f}, and (f32)1.0 * (f32)(5 - ...) to prevent IDO cfe identity fold. Remaining 13 float regalloc rows under ido-5.3 are purely cfe Sethi-Ullman commuting 1.0f * (f32)(5 - ...) and D_80341B00 * (...) \u2014 under ido-7.1-ncc (edgcpfe) both mul.s orders and ALL float registers match 100% (score 258, only backend $t9/$t8 vs $at/$t0). Target is therefore ido-5.3-cxx (edgcpfe + IDO 5.3 backend), currently blocked on this host by guest VM ENOSPC (No space left on device). Next step once guest VM disk space is freed: test rev 37bd34f545bc141008c7 (with 1.0f) under ido-5.3-cxx -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul.",
+  "by": "manual-b3363c9894e84750",
+  "created_at": 1797889894.267239,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
+ },
+ {
+  "function": "func_802C29AC",
+  "text": "Improved 974 -> 170 (ido-7.1, rev 37bd34f545bc141008c7) and recorded ido-5.3 trial 65 (trial_id=bfd928421a617217853a). Remaining 13 float regalloc rows prove target is ido-5.3-cxx (edgcpfe mul.s source order + IDO 5.3 $at/$t0 struct copy), currently blocked by guest VM ENOSPC.",
+  "by": "manual-b3363c9894e84750",
+  "created_at": 1797889894.400569,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "Improved clean faithful C from 949 -> 279 -> 80 (98.9% match, 77/77 exact insns in exact order, stripped phantom_wide/goto join_0/__repair_branch scaffolding). Key findings: (1) Hoisting coinTerm *= 40.0f before if (healthTerm < 0.0f) shares the 40.0f constant, emits in-place mul.s before bc1f, and keeps bc1f+nop instead of bc1fl (1915 -> 279; landed as decomp-repair#3958 float_scale_before_clamp). (2) Putting slot=getObjectSlot(...) and max=getStatMax(...) on one line (or under ido-7.1-ncc C++ as getSlot(gSlotBase,1)->getCur() / getSlot(gSlotBase,1)->getMax()) fixes sw $v0 scheduling (279 -> 80). (3) Remaining blocker for 80 -> 0: frame 0x48 vs 0x30 (spills 0x1c modeTerm, 0x24 max, 0x30 slot, 0x40 coinTerm; adding 5 pad locals + do{do{if(healthTerm<0.0f)...}} gets 40) and final 8 tail float regalloc rows where target emits mul.s $f0,$f4,$f12 and mul.s $f2,$f2,$f6 in the last block. passes.py ugen listing proves ido-7.1/ido-5.3/ido-7.1-ncc ugen never allocates $f0/$f2 for single-block expression temps (only $f4/$f6/$f8/$f10/$f16/$f18); target needs uopt-colored $f0/$f2 or a different compiler (ido-5.3-cxx / ido-6.0-tables4 unavailable due to guest VM ENOSPC).",
+  "by": "manual-8222ee0b32e84ae5",
+  "created_at": 1797889993.116525,
+  "score_before": 279,
+  "score_after": 80,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
  }
 ]

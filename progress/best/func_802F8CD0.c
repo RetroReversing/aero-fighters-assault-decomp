@@ -7,7 +7,7 @@ void resetObjMtxAndCopy();
 void addObjSpathPoint();
 void resetSpathObjTimers();
 void setObjFloat54(void *, f32);
-void func_8029180C();
+void setObjByte0C();
 s32 getActiveVehicle();
 void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *);
 f64 getTimerSeconds();
@@ -84,7 +84,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         setObjFloat54(temp_s2 + 0x20, *(f32 *)(arg1 + 4));
         return 1;
     case 11:
-        func_8029180C(temp_s2 + 0x20, arg1[7]);
+        setObjByte0C(temp_s2 + 0x20, arg1[7]);
         return 1;
     case 12:
         *(s8 *)((s8 *)arg0 + 0x14) = 1;

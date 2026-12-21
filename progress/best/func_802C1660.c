@@ -8,10 +8,10 @@ f32 randomUnitFloat(void);
 s32 spawnEffectDobj(s32, f32 *, f32, f32, f32, f32, s32, s32, s32);
 s32 setObjEffectKind(s32, s32, s32);
 s32 scaleChildObjIfKind1(s32, f32);
-s32 func_802957F8(s32, f32);
+s32 setObjFloatC8(s32, f32);
 s32 refreshObjDobjState(s32, s32);
 s32 setObjVec4Xyz(s32, f32, f32, s32);
-s32 func_802958C0(s32, f32);
+s32 setObjFloatDC(s32, f32);
 s32 func_802958CC(s32, f32);
 s32 setObjVec3(s32, f32, f32, f32);
 
@@ -37,7 +37,7 @@ void func_802C1660(u8 *arg0, f32 arg1, s32 arg2)
     {
         setObjEffectKind(temp_v0, 0x1A7, 0);
         scaleChildObjIfKind1(temp_v0, 0.0f);
-        func_802957F8(temp_v0, 7.0f);
+        setObjFloatC8(temp_v0, 7.0f);
     }
     temp_fs5 = D_80341AE0;
     var_s1 = 0;
@@ -51,7 +51,7 @@ void func_802C1660(u8 *arg0, f32 arg1, s32 arg2)
         {
             refreshObjDobjState(temp_v0_2, 0x63);
             setObjVec4Xyz(*var_s0, *(f32 *)((s8 *)sp9C[0] + var_s1) * (__repair_pin_0 = 2.0f), 0.0f, *(s32 *)((s8 *)sp9C[1] + var_s1));
-            func_802958C0(*var_s0, 5.0f);
+            setObjFloatDC(*var_s0, 5.0f);
             func_802958CC(*var_s0, 5.0f);
             setObjVec3(*var_s0, 0.0f, 0.0f, temp_fs5);
         }

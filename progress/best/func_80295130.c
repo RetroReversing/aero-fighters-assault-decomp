@@ -4,7 +4,7 @@ void f32Sqrt(void);
 void scaleVec3(void *, void *, f32);
 void captureObjMatrix(s8 *);
 void setObjScale(void *, f32);
-void func_802957F8(void *, f32);
+void setObjFloatC8(void *, f32);
 void scaleChildObjIfKind1(void *, f32);
 s32 spawnEffectObj(u8 *, s32, s32, f32);
 void updateEmitterMtx(s32, void *, s32);
@@ -90,7 +90,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                           sp58 = temp_v0_3;
                           setObjEffectKind(temp_v0_3, 0, 1);
                           scaleChildObjIfKind1(sp58, 23.0f);
-                          func_802957F8(sp58, 15.0f);
+                          setObjFloatC8(sp58, 15.0f);
                       }
                   }
               }
@@ -142,7 +142,7 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
                               sp58 = temp_v0_7;
                               setObjEffectKind(temp_v0_7, 0x1A7, 0);
                               scaleChildObjIfKind1(sp58, 0.0f);
-                              func_802957F8(sp58, 7.0f);
+                              setObjFloatC8(sp58, 7.0f);
                           }
                           break;
                       case 0xf:

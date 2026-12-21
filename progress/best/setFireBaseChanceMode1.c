@@ -1,6 +1,6 @@
-s32 getObjectSlot();
-f32 getStatCurrent();
-f32 getStatMax();
+s32 getObjectSlot(s32, s32);
+f32 getStatCurrent(s32);
+f32 getStatMax(s32);
 extern s32 gSlotBase;
 extern f32 gFireBaseChanceMode1;
 extern u8 sGameMode;
@@ -8,39 +8,28 @@ extern f32 D_803465C0;
 extern f32 D_803465C4;
 extern f32 D_803465C8;
 extern u8 gCoinPresetIndex;
-void setFireBaseChanceMode1(void)
-{
-    s32 once_0;
-    
-    f32 sp40;
-    u8 v0;
-    f32 sp1C;
-    f32 sp24;
-    s32 sp30;
-    f32 fv1;
 
-    { long long phantom_wide = once_0; }
-    v0 = sGameMode;
-    once_0 = v0;
-    if (once_0 >= 7) {
-        v0 = 6;
+void setFireBaseChanceMode1(void) {
+    s32 clamped;
+    f32 coinTerm;
+    f32 healthTerm;
+    f32 modeTerm;
+
+    clamped = sGameMode;
+    if (clamped >= 7) {
+        clamped = 6;
     }
-    sp1C = (f32)(v0 - 1) * D_803465C0;
-    sp40 = (f32)(gCoinPresetIndex - 1);
-    sp40 *= 0.5f;
-    if (once_0 < 0xF) {
-s32 __repair_branch_sp30_0;
-
-        __repair_branch_sp30_0 = getObjectSlot(gSlotBase, 1); sp24 = getStatMax(getObjectSlot(gSlotBase, 1));
-        fv1 = ((getStatCurrent(__repair_branch_sp30_0) / sp24) - D_803465C4);
-        fv1 *= D_803465C8;
+    modeTerm = (f32)(clamped - 1) * D_803465C0;
+    coinTerm = (f32)(gCoinPresetIndex - 1) * 0.5f;
+    if (sGameMode < 15) {
+        s32 slot = getObjectSlot(gSlotBase, 1); f32 max = getStatMax(getObjectSlot(gSlotBase, 1));
+        healthTerm = ((getStatCurrent(slot) / max) - D_803465C4) * D_803465C8;
     } else {
-        fv1 = 1.0f;
+        healthTerm = 1.0f;
     }
-    if (fv1 < 0.0f) {
-        fv1 = 0.0f;
+    coinTerm *= 40.0f;
+    if (healthTerm < 0.0f) {
+        healthTerm = 0.0f;
     }
-join_0:
-    gFireBaseChanceMode1 = ((sp1C * 40.0f) + (sp40 * 40.0f) + (fv1 * 20.0f)) / 100.0f;
-    do { once_0 = 0; } while (0); if (once_0) goto join_0;
+    gFireBaseChanceMode1 = (modeTerm * 40.0f + coinTerm + healthTerm * 20.0f) / 100.0f;
 }

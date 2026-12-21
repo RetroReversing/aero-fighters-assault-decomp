@@ -1,5 +1,5 @@
 void *systemHeapMalloc(s32);
-s32 func_8031A4DC(void *);
+s32 initSubObjectBase(void *);
 s32 setHudEntryTable(void *, s32 *, s32);
 extern s32 D_8033D980;
 extern s32 gSubObjectBaseVtable;
@@ -11,7 +11,7 @@ extern s32 gSubObjectBaseVtable;
   
   if ((hud != NULL) || ((allocHud = systemHeapMalloc(0xEC), hud = allocHud, allocHud != NULL)))
   {
-    func_8031A4DC(hud);
+    initSubObjectBase(hud);
     *((s32 **) (((char *) hud) + 0xB0)) = &gSubObjectBaseVtable; *((u16 *) (((char *) hud) + 0xC0)) = 1;
     *((s16 *) (((char *) hud) - (-0xB4))) = 0;
     *((s16 *) (((char *) hud) + 0xBE)) = 0;
