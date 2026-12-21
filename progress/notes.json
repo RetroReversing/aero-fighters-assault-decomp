@@ -11151,15 +11151,6 @@
   "score_after": 1575
  },
  {
-  "function": "smoothEntityPartTilt",
-  "text": "Not matched. Best candidate 7eb662d49e3d25d52e64 scores 1063 (frame 0x118 vs target 0x108). Structure is right: f32 spC8[16] (matrix passed to func_8021B6D4, translation at [12..14]), sp88[16], sp48[16], sp3C[3] (sp3C at 0x3C, arrays at 0x48/0x88/0xC8), var f64 and vx f32 locals; sp3C[0]=spC8[14], vx=spC8[13], sp3C[2] from spC8[12]; sp88[12..14] set from sp3C before the func_8021B4B0 call. Frame size is the main gap: declaration order changes move it between 0x108..0x118 without matching. Tried: declaration-order variants (6 total), stack_padding/spill_normalization families (no applicable repairs). Remaining diffs are register allocation in the float-compare chains. Next step: try placing `f64 var` after the matrix arrays, or splitting the two arr-dependent blocks (0xCC/0xD0 updates) into helper-free scoped locals, to get frame 0x108 first, then fix register order in the add.d/mul.d chain (target does add.d $f6,$f0,$f4 with (f64)spC8[12] in f0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796654287.423419,
-  "score_before": 2352,
-  "score_after": 1063,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
- },
- {
   "function": "updateObjectPools",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: I ran out of effort budget after func_80290790. Only the m2c draft is available (scores ~2772 under the function's own profile, ~2757 under ido-5.3). The draft has three near-identical loops over arg0 fields (0x6EEC/0x6F94/0x7050 pointers, 0x1A0 vtable, call-through-function-pointer at 0x54/0x9C/0xAC, u8 index var_s4 with &0xFF wrap). Next step: write the loop body with one u8 index and a helper pointer per iteration, then compare the loop structure in get_assembly before tuning register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -30668,14 +30659,6 @@
   "score_after": 830
  },
  {
-  "function": "smoothEntityPartTilt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session; released to keep the claim from being left held. Best saved 1063 (frame 0x118 vs target 0x108). The previous handoff's layout still stands: spC8[16], sp88[16], sp48[16], sp3C[3] with a f64 var and f32 vx. Next step: shrink the frame by 0x10 (drop one 16-float array or share sp48 with sp88's region) and check the sp3C offset against the target's stack-offset rows first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790321.77925,
-  "score_before": 1058,
-  "score_after": 1058
- },
- {
   "function": "updateObjectPools",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released to end the session within budget. Best saved 1450 under ido-7.1, 1435 under ido-5.3 (recorded). The draft is three near-identical loops over arg0 (0x6EEC/0x6F94/0x7050 pointer slots, vtable at 0x1A0, slots 0x54/0x9C/0xAC). Next step: write one helper-free loop per block with plain struct casts, drop the goto/loop_0 label, and compile under ido-7.1 once to read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -40110,15 +40093,6 @@
   "score_before": 830,
   "score_after": 830,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4d29ace6cc0c0c60ad53659b9678f746cf1e9c626788b69edc205d4dc7b863ff"
- },
- {
-  "function": "smoothEntityPartTilt",
-  "text": "Not matched; best stays 1058 (6fddb190ab2c6096a6ef). Only stack-size mismatch remains: target frame 0x108 (sw a1 at 0x10c, sp3C[0] swc1 at 0x3C, so arrays spC8/sp88/sp48 sit at 0xC8/0x88/0x48 with no slack), candidate frame 0x118 with 0x10 extra. Tried this session, none better: moving vx/var declarations (1058 same, 1204, 1397), sp3C[4] (1091), dropping vx (compile error), adding s32 pad (1397). try_local_repairs stack_padding/spill_normalization: no applicable untried repairs. Next step: find which local takes the extra 16 bytes by checking the candidate's lw/sw offsets for spC8/sp88/sp48 with get_assembly; if sp3C is really 3 floats in the target but the candidate spills vx/var into an extra 16-byte slot, make the 0x3C/0x40/0x44 slots match first, then fix the 0x10 by merging vx into the sp3C array or by making var a file-scope-free local of type f32 only where the arithmetic allows (it must stay f64).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816733.557215,
-  "score_before": 1058,
-  "score_after": 1058,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
  },
  {
   "function": "updateObjectPools",
@@ -51819,14 +51793,6 @@
   "score_after": 175
  },
  {
-  "function": "smoothEntityPartTilt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; turn budget nearly used. Saved best 1058 (rev 6fddb190ab2c6096a6ef). Remaining diff is the frame: target 0x108, ours 0x118 (10 extra). Next step: shrink by 0x10, e.g. drop one 16-float array or share sp48 with sp88's region, then check the sw a1 at 0x10c and sp3C[0] at 0x3C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796845719.869388,
-  "score_before": 1058,
-  "score_after": 1058
- },
- {
   "function": "updateObjectPools",
   "text": "Best candidate ead458263df86832b9cf scores 1270 (saved best, under ido-7.1). Shape is right: three do-while loops over u8 index i (s32 i/t, t=(i+1)&0xFF; i=t; while t<count reloaded from arg0+0x6EFC/0x6FB8/0x70F0), slot=(u8**)(arg0+i*4), func_80319E80(p) takes ONE arg, 0x54 call gets 4 args in loop1 (p as a3) and 3 in loops 2/3, 0xAC call uses a1=0, loop3 stores NULL to slot+0x7050. Remaining diff: loop1 first pointer lives in s1 but target puts it in a3 (lw a3,0x6EEC(s2); beql a3; move a0,a3 to func_80317D90). Inlining the first read (no p temp) made it worse (1465), and u8 i/t made it worse (1390 vs 1270). Target also has addu $s2,$s3,$t7 order (ours addu $s2,$t7,$s3). Next step: try declaring p only inside the if-block / using a separate local for the func_80317D90 argument so the first pointer is a caller-saved temp, or try_local_repairs families pointer_integer_phase_union / paired_integer_lifetimes on ead458.",
   "by": "api-claude-haiku-5-5-20",
@@ -57026,14 +56992,6 @@
   "score_after": 175
  },
  {
-  "function": "smoothEntityPartTilt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile on this claim. Next step: from saved best rev 6fddb190ab2c6096a6ef (score 1058), shrink the frame by 0x10 (target 0x108, ours 0x118), e.g. share storage between sp48 and sp88 or drop one 16-float array; keep sw a1 at 0x10c and sp3C[0] at 0x3C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856838.1026618,
-  "score_before": 1058,
-  "score_after": 1058
- },
- {
   "function": "updateObjectPools",
   "text": "Best: revision bf6dc3a110b9f34e03a8, score 470 (from 1270). Fix that helped: loops 2 and 3 must use the same increment as loop 1: `i = i + 1; t = i & 0xFF; i = t;` (not `t = (i+1)&0xFF`). Remaining diff: loop 3 (0x70F0) has the addiu $s4 duplicated (once in the beql delay slot for p==NULL, once on the fallthrough path) and the loop-3 tail reloads lbu v0. Tried: (a) continue-form for p==NULL in loop 3 (`if (p==NULL){i++;t=i&0xFF;i=t;continue;}`), whole-function rewrite gave 1855 with the register allocation swapped (i in s3, arg0 in s4), so discard it. (b) try_local_repairs families pointer_integer_phase_union / paired_integer_lifetimes / split_integer_lifetime: no improvement. Loop 1 also still has p in $s1 where target uses $a3 (move $a0,$a3 sites). Next step: on bf6dc3a, try restructuring only loop 3 so that the p==NULL skip performs the increment in the delay slot, e.g. wrap the NULL-store path differently, while keeping arg0 in $s3 and i in $s4 (check the diff for `move $s3,$a0`).",
   "by": "api-claude-haiku-5-5-20",
@@ -61178,15 +61136,6 @@
   "score_before": 175,
   "score_after": 175,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4d29ace6cc0c0c60ad53659b9678f746cf1e9c626788b69edc205d4dc7b863ff"
- },
- {
-  "function": "smoothEntityPartTilt",
-  "text": "Best stays 1058 (rev 6fddb190ab2c6096a6ef). Frame mismatch: target 0x108 (sp3C@0x3C, spC8 read at 0xF8..0x100 so spC8@0xC8, ra@0x1c, s0@0x18, caller a1 slot @0x10c); ours 0x118 (a1 @0x11c). The 16 extra bytes are in our locals region; target's layout appears to be sp3C@0x3C, sp48@0x48, sp88@0x88, spC8@0xC8 with nothing extra. Tried: reordering the four array declarations (sp3C first, sp48-first, etc.): all worse (1224-1397). try_local_repairs stack_padding/spill_normalization: no applicable untried repairs. Next step: find which temp costs 16 bytes (likely the f64 'var' or a (f64)-vx temp being spilled); try making sp3C a 4-element array (sp3C[4]) or moving vx into sp3C[3] to see if the frame drops to 0x108.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872024.913454,
-  "score_before": 1058,
-  "score_after": 1058,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
  },
  {
   "function": "readStreamSegments",
@@ -86341,14 +86290,6 @@
   "score_after": 175
  },
  {
-  "function": "smoothEntityPartTilt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Inherited best 1058 (rev 6fddb190ab2c6096a6ef). Remaining: frame size 0x118 vs target 0x108 (a1 slot should be at 0x10c, sp3C[0] at 0x3C). Next step: from the saved best, shrink locals by 0x10 (e.g. drop one 16-float array or share storage between sp48 and sp88), then check the a1 spill at 0x10c with get_assembly(focus=mismatch).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078635.5623941,
-  "score_before": 1058,
-  "score_after": 1058
- },
- {
   "function": "updateObjectPools",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Inherited best 105 (rev 1c3a416cbb6243a36b98), 21 register-only rows. Remaining: target keeps the call-result mask in $t1 (andi $t1,$v0,0xff; bnel $t1) while ours uses $t2, shifting later allocation. Next step: from saved best, try declaring the call result as its own u8 temp used only in the bnel test (no reuse of r), and check whether the loop counter t stays in a different register.",
   "by": "api-claude-haiku-5-5-20",
@@ -100170,15 +100111,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4d29ace6cc0c0c60ad53659b9678f746cf1e9c626788b69edc205d4dc7b863ff"
  },
  {
-  "function": "smoothEntityPartTilt",
-  "text": "Stopping for session capacity, not a verified dead end. Candidate rev a001410897079a5ed8a2 scores 1058 (93%); frame is 0x118 vs target 0x108 (target a1 home 0x10c, ours 0x11c). Target's locals appear to be sp3C@0x3C (12 bytes), sp48@0x48, sp88@0x88, spC8@0xC8 (ends at 0x108), so the extra 16 bytes come from the `f64 var` temp or an extra spill; the mtc1 $f9 / 1.0-x ordering for D_8033F0D0 also differs. Next step: compile the candidate with `var` moved into the branch that uses it (or as a plain expression) and check whether the frame drops to 0x108 before changing any register order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797277742.531957,
-  "score_before": 1058,
-  "score_after": 1058,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
- },
- {
   "function": "updateObjectPools",
   "text": "Saved best 105 (rev 1c3a416cbb6243a36b98), 21 register-only rows. Remaining diff: target keeps the masked call result in $t1 (andi $t1,$v0,0xff; bnel $t1); ours uses $t2, which shifts all later temp allocation. Tried this session, all no better than 105: 3 local-repair variants (loop-weight wrapper, moved p decl; all 105); `if (r == 0)` in first block (205); `if (((u8)r) == 0)` in first block (205, same as earlier handoff). Earlier sessions: __product block (105), s32 r (225), t=(i+1)&0xFF (505). Next step: from the 105 source, leave the first if as `(r & 0xFF)` and instead change the lifetime of the `slot` pointer (e.g. recompute slot inside the first if block) so the $t1 temp is allocated before the lh 0xa8 load; do not touch the first-if mask form.",
   "by": "claude-haiku-61",
@@ -105784,15 +105716,6 @@
   "score_after": 788
  },
  {
-  "function": "smoothEntityPartTilt",
-  "text": "Best saved at 1058 (rev a001410897079a5ed8a2), not matched. Frame 0x118 vs target 0x108 (a1 home 0x10c target, 0x11c ours). Reordering the local arrays (sp3C first) was worse (1397); declaration order spC8,sp88,sp48,sp3C is the 1058 best. Next step: find a 16-byte-smaller local layout; the mtc1/ldc1 order for D_8033F0D0 is secondary.",
-  "by": "claude-haiku-61",
-  "created_at": 1797356317.5927129,
-  "score_before": 1058,
-  "score_after": 1058,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
- },
- {
   "function": "func_802A89E0",
   "text": "Not matched. Best saved stays 1139 (m2c draft). Control flow of the attempts below is right: all paths return 1; 0x3343 nonzero returns early; the 0x6FBC/0x6F00 vtable checks (fn at vt+0xFC, arg p+(s16)vt[0xF8], a) fall through to a second func_80317D90 call; the 0x32AC<=0x32A8 and <1000.0f float tests use lui/mtc1 constants (no .rodata). Tried: (1) clean ||/&& rewrite with u8 a local, 5373: frame 0x48 vs 0x38, a spilled via sb at 0x47. (2) s32 sp30 + u8 *sp24 locals to match spill slots (0x24, 0x30), 6423: frame 0x50, literal-pool-free float via an undefined m2c_bits symbol (linker error). Next step: rebuild from the saved best's local layout (only sp24 at 0x24 and sp30 at 0x30, frame 0x38) with the 0x3343/0x35E0 early returns as plain ifs. Float constants 1000.0f/0.05f/1.0f need to come without .rodata: use the target's lui/ori form, not literals or undefined helpers.",
   "by": "claude-haiku-61",
@@ -108229,15 +108152,6 @@
   "score_before": 788,
   "score_after": 788,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9a4f8aecb8a1286c2850046d2b5430cdbae85a7bb46ddbd8877ae44465890a4"
- },
- {
-  "function": "smoothEntityPartTilt",
-  "text": "claude-haiku-61: compiled the saved candidate (rev 6fddb190ab2c6096a6ef, 1058, frame 0x118 vs 0x108, a1 home 0x11c vs 0x10c). Tried replacing the f32 vx local with sp3C[1] (rev 0f1bea75196d4b80c8f6): worse (1854, frame 0x110, extra swc1/lwc1 through 0x40(sp)), so vx must stay a separate local. Not tried: dropping f64 var from the frame (it is needed in the arithmetic). Next step: the 16-byte excess is in the locals; check whether the target keeps spC8 at 0xc8 by declaring sp88/sp48 before spC8, or split the 1.0-x / -1.0 double expressions into a temp to shift the f64 slot.",
-  "by": "claude-haiku-61",
-  "created_at": 1797383074.325069,
-  "score_before": 1058,
-  "score_after": 1058,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
  },
  {
   "function": "func_802A89E0",
@@ -113042,15 +112956,6 @@
   "score_before": 788,
   "score_after": 788,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9a4f8aecb8a1286c2850046d2b5430cdbae85a7bb46ddbd8877ae44465890a4"
- },
- {
-  "function": "smoothEntityPartTilt",
-  "text": "claude-haiku-61: recompiled saved rev 6fddb190ab2c6096a6ef: score 1058, frame 0x118 vs target 0x108 (a1 home 0x11c vs 0x10c). try_local_repairs (stack_padding, spill_normalization) found no applicable untried repairs. Tried splitting sp3C[3] into sp3C[2] plus scalar f32 sp38 (rev f68919c83cee898dec45): worse at 1091, frame still 0x118. Do not repeat. Next step: find a local layout ~16 bytes smaller than ours, e.g. dropping the f64 var from the frame via a different scheduling, or shrinking one 16-float array if the target reads only part of it.",
-  "by": "claude-haiku-61",
-  "created_at": 1797401102.065332,
-  "score_before": 1058,
-  "score_after": 1058,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
  },
  {
   "function": "func_802A89E0",
@@ -119807,15 +119712,6 @@
   "score_after": 30
  },
  {
-  "function": "smoothEntityPartTilt",
-  "text": "claude-haiku-61 (2nd claim): saved best 1058 (rev 6fddb190ab2c6096a6ef) remains best. Tried declaration order sp3C[3], spC8, sp88, sp48, var, vx: 1397, frame 0x118, sp3C lands at 0x10c (rev 4085598cc8f4). Together with the earlier orders (arrays+vx,var: 1397/0x110; arrays+var,vx: 1397/0x118; vx,var,arrays: 1058/0x118), no declaration order has yet put vx/var below sp3C. Next step: test a different source expression for the sp3C writes (e.g. sp3C[0] assigned from a temporary) rather than another local-order shuffle, or accept 1058 as the stopping point.",
-  "by": "claude-haiku-61",
-  "created_at": 1797437540.07085,
-  "score_before": 1058,
-  "score_after": 1058,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
- },
- {
   "function": "func_802A89E0",
   "text": "claude-haiku-61: saved best stays 1139 (m2c draft, rev 64b5d40231a661245edb). My cleaned rewrite reached 1442 (rev 23a46841f29520f05d6a): control flow is close (goto-based fire/second blocks, do-while removed). Facts from target asm: func_80317D90 takes 2 args (temp=arg0+0x365C, mode), mode = D_8032AA80 is loaded (lui a1; lbu a1) right before that call and spilled at 0x30(sp); arg0 test 0x3343 is done on a0 before `move s0,a0`; 0x35E0 test uses s0. Vtable calls: obj=*(v1+0x1A0), fn=*(obj+0xFC), arg=v1+*(s16*)(obj+0xF8). try_local_repairs(branch_orientation) on 1442: worse (1887). Next step: place `move s0,a0` after the first 0x3343 test (keep arg0 in a0 for it), and try the mode==9 branch as the else-of-(mode!=9) ordering from the draft.\nGoto-based rewrite with mode loaded before func_80317D90(temp, mode): 1442 (rev 23a46841f29520f05d6a); branch_orientation repair on it: 1887\nControl flow close; arg0 move to s0 happens too early in ours and branch orientation of the 0x3343 test differs",
   "by": "claude-haiku-61",
@@ -122469,15 +122365,6 @@
   "score_before": 788,
   "score_after": 17,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9a4f8aecb8a1286c2850046d2b5430cdbae85a7bb46ddbd8877ae44465890a4"
- },
- {
-  "function": "smoothEntityPartTilt",
-  "text": "Saved best stays 1058 (rev 6fddb190ab2c6096a6ef). Found: target frame 0x108 with sp3C[3] at 0x3C, sp48[16] at 0x48, sp88[16] at 0x88, spC8[16] at 0xC8, and arg1 home at 0x10c. Target keeps vx as a real local (lwc1 from 0xFC, stored to 0x40 and also to sp3C[1]), so dropping vx scores 1854 and does not help. Reverse-declaration order with vx kept was already tried by earlier agents (frame 0x118). Next step: find a local layout 16 bytes smaller, perhaps by sharing the spC8 array slot with a scalar.",
-  "by": "claude-haiku-60",
-  "created_at": 1797785986.789089,
-  "score_before": 1058,
-  "score_after": 1058,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
  },
  {
   "function": "func_802A89E0",
@@ -131272,5 +131159,118 @@
   "score_before": 1055,
   "score_after": 1771,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "Not matched. Best candidate 7eb662d49e3d25d52e64 scores 1063 (frame 0x118 vs target 0x108). Structure is right: f32 spC8[16] (matrix passed to func_8021B6D4, translation at [12..14]), sp88[16], sp48[16], sp3C[3] (sp3C at 0x3C, arrays at 0x48/0x88/0xC8), var f64 and vx f32 locals; sp3C[0]=spC8[14], vx=spC8[13], sp3C[2] from spC8[12]; sp88[12..14] set from sp3C before the func_8021B4B0 call. Frame size is the main gap: declaration order changes move it between 0x108..0x118 without matching. Tried: declaration-order variants (6 total), stack_padding/spill_normalization families (no applicable repairs). Remaining diffs are register allocation in the float-compare chains. Next step: try placing `f64 var` after the matrix arrays, or splitting the two arr-dependent blocks (0xCC/0xD0 updates) into helper-free scoped locals, to get frame 0x108 first, then fix register order in the add.d/mul.d chain (target does add.d $f6,$f0,$f4 with (f64)spC8[12] in f0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796654287.423419,
+  "score_before": 2352,
+  "score_after": 1063,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session; released to keep the claim from being left held. Best saved 1063 (frame 0x118 vs target 0x108). The previous handoff's layout still stands: spC8[16], sp88[16], sp48[16], sp3C[3] with a f64 var and f32 vx. Next step: shrink the frame by 0x10 (drop one 16-float array or share sp48 with sp88's region) and check the sp3C offset against the target's stack-offset rows first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790321.77925,
+  "score_before": 1058,
+  "score_after": 1058
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "Not matched; best stays 1058 (6fddb190ab2c6096a6ef). Only stack-size mismatch remains: target frame 0x108 (sw a1 at 0x10c, sp3C[0] swc1 at 0x3C, so arrays spC8/sp88/sp48 sit at 0xC8/0x88/0x48 with no slack), candidate frame 0x118 with 0x10 extra. Tried this session, none better: moving vx/var declarations (1058 same, 1204, 1397), sp3C[4] (1091), dropping vx (compile error), adding s32 pad (1397). try_local_repairs stack_padding/spill_normalization: no applicable untried repairs. Next step: find which local takes the extra 16 bytes by checking the candidate's lw/sw offsets for spC8/sp88/sp48 with get_assembly; if sp3C is really 3 floats in the target but the candidate spills vx/var into an extra 16-byte slot, make the 0x3C/0x40/0x44 slots match first, then fix the 0x10 by merging vx into the sp3C array or by making var a file-scope-free local of type f32 only where the arithmetic allows (it must stay f64).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816733.557215,
+  "score_before": 1058,
+  "score_after": 1058,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; turn budget nearly used. Saved best 1058 (rev 6fddb190ab2c6096a6ef). Remaining diff is the frame: target 0x108, ours 0x118 (10 extra). Next step: shrink by 0x10, e.g. drop one 16-float array or share sp48 with sp88's region, then check the sw a1 at 0x10c and sp3C[0] at 0x3C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796845719.869388,
+  "score_before": 1058,
+  "score_after": 1058
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile on this claim. Next step: from saved best rev 6fddb190ab2c6096a6ef (score 1058), shrink the frame by 0x10 (target 0x108, ours 0x118), e.g. share storage between sp48 and sp88 or drop one 16-float array; keep sw a1 at 0x10c and sp3C[0] at 0x3C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856838.1026618,
+  "score_before": 1058,
+  "score_after": 1058
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "Best stays 1058 (rev 6fddb190ab2c6096a6ef). Frame mismatch: target 0x108 (sp3C@0x3C, spC8 read at 0xF8..0x100 so spC8@0xC8, ra@0x1c, s0@0x18, caller a1 slot @0x10c); ours 0x118 (a1 @0x11c). The 16 extra bytes are in our locals region; target's layout appears to be sp3C@0x3C, sp48@0x48, sp88@0x88, spC8@0xC8 with nothing extra. Tried: reordering the four array declarations (sp3C first, sp48-first, etc.): all worse (1224-1397). try_local_repairs stack_padding/spill_normalization: no applicable untried repairs. Next step: find which temp costs 16 bytes (likely the f64 'var' or a (f64)-vx temp being spilled); try making sp3C a 4-element array (sp3C[4]) or moving vx into sp3C[3] to see if the frame drops to 0x108.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872024.913454,
+  "score_before": 1058,
+  "score_after": 1058,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Inherited best 1058 (rev 6fddb190ab2c6096a6ef). Remaining: frame size 0x118 vs target 0x108 (a1 slot should be at 0x10c, sp3C[0] at 0x3C). Next step: from the saved best, shrink locals by 0x10 (e.g. drop one 16-float array or share storage between sp48 and sp88), then check the a1 spill at 0x10c with get_assembly(focus=mismatch).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078635.5623941,
+  "score_before": 1058,
+  "score_after": 1058
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "Stopping for session capacity, not a verified dead end. Candidate rev a001410897079a5ed8a2 scores 1058 (93%); frame is 0x118 vs target 0x108 (target a1 home 0x10c, ours 0x11c). Target's locals appear to be sp3C@0x3C (12 bytes), sp48@0x48, sp88@0x88, spC8@0xC8 (ends at 0x108), so the extra 16 bytes come from the `f64 var` temp or an extra spill; the mtc1 $f9 / 1.0-x ordering for D_8033F0D0 also differs. Next step: compile the candidate with `var` moved into the branch that uses it (or as a plain expression) and check whether the frame drops to 0x108 before changing any register order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797277742.531957,
+  "score_before": 1058,
+  "score_after": 1058,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "Best saved at 1058 (rev a001410897079a5ed8a2), not matched. Frame 0x118 vs target 0x108 (a1 home 0x10c target, 0x11c ours). Reordering the local arrays (sp3C first) was worse (1397); declaration order spC8,sp88,sp48,sp3C is the 1058 best. Next step: find a 16-byte-smaller local layout; the mtc1/ldc1 order for D_8033F0D0 is secondary.",
+  "by": "claude-haiku-61",
+  "created_at": 1797356317.5927129,
+  "score_before": 1058,
+  "score_after": 1058,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "claude-haiku-61: compiled the saved candidate (rev 6fddb190ab2c6096a6ef, 1058, frame 0x118 vs 0x108, a1 home 0x11c vs 0x10c). Tried replacing the f32 vx local with sp3C[1] (rev 0f1bea75196d4b80c8f6): worse (1854, frame 0x110, extra swc1/lwc1 through 0x40(sp)), so vx must stay a separate local. Not tried: dropping f64 var from the frame (it is needed in the arithmetic). Next step: the 16-byte excess is in the locals; check whether the target keeps spC8 at 0xc8 by declaring sp88/sp48 before spC8, or split the 1.0-x / -1.0 double expressions into a temp to shift the f64 slot.",
+  "by": "claude-haiku-61",
+  "created_at": 1797383074.325069,
+  "score_before": 1058,
+  "score_after": 1058,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "claude-haiku-61: recompiled saved rev 6fddb190ab2c6096a6ef: score 1058, frame 0x118 vs target 0x108 (a1 home 0x11c vs 0x10c). try_local_repairs (stack_padding, spill_normalization) found no applicable untried repairs. Tried splitting sp3C[3] into sp3C[2] plus scalar f32 sp38 (rev f68919c83cee898dec45): worse at 1091, frame still 0x118. Do not repeat. Next step: find a local layout ~16 bytes smaller than ours, e.g. dropping the f64 var from the frame via a different scheduling, or shrinking one 16-float array if the target reads only part of it.",
+  "by": "claude-haiku-61",
+  "created_at": 1797401102.065332,
+  "score_before": 1058,
+  "score_after": 1058,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "claude-haiku-61 (2nd claim): saved best 1058 (rev 6fddb190ab2c6096a6ef) remains best. Tried declaration order sp3C[3], spC8, sp88, sp48, var, vx: 1397, frame 0x118, sp3C lands at 0x10c (rev 4085598cc8f4). Together with the earlier orders (arrays+vx,var: 1397/0x110; arrays+var,vx: 1397/0x118; vx,var,arrays: 1058/0x118), no declaration order has yet put vx/var below sp3C. Next step: test a different source expression for the sp3C writes (e.g. sp3C[0] assigned from a temporary) rather than another local-order shuffle, or accept 1058 as the stopping point.",
+  "by": "claude-haiku-61",
+  "created_at": 1797437540.07085,
+  "score_before": 1058,
+  "score_after": 1058,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
+ },
+ {
+  "function": "smoothEntityPartTilt",
+  "text": "Saved best stays 1058 (rev 6fddb190ab2c6096a6ef). Found: target frame 0x108 with sp3C[3] at 0x3C, sp48[16] at 0x48, sp88[16] at 0x88, spC8[16] at 0xC8, and arg1 home at 0x10c. Target keeps vx as a real local (lwc1 from 0xFC, stored to 0x40 and also to sp3C[1]), so dropping vx scores 1854 and does not help. Reverse-declaration order with vx kept was already tried by earlier agents (frame 0x118). Next step: find a local layout 16 bytes smaller, perhaps by sharing the spC8 array slot with a scalar.",
+  "by": "claude-haiku-60",
+  "created_at": 1797785986.789089,
+  "score_before": 1058,
+  "score_after": 1058,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60c991c2eb288911bea5506e2ed5bf04d240979efb193fcb6823aeee7ae9c166"
  }
 ]
