@@ -25,22 +25,22 @@ typedef struct {
 extern OSPifRam gContPifRam;
 extern u8 __osMaxControllers;
 
-void contParsePifStatus(u8 *pattern, OSContStatus *data) {
-    u8 *ptr;
-    __OSContRequesFormat requestformat;
+/* Reads each controller's reply block from the PIF RAM, filling its type and status and setting a bit in the pattern for each connected controller. */ void contParsePifStatus(u8 *pattern, OSContStatus *data) {
+    u8 *replyPtr;
+    __OSContRequesFormat reply;
     int i;
-    u8 bits;
+    u8 connectedMask;
 
-    bits = 0;
-    ptr = (u8 *)&gContPifRam;
-    for (i = 0; i < __osMaxControllers; i++, ptr += sizeof(requestformat), data++) {
-        requestformat = *(__OSContRequesFormat *)ptr;
-        data->errno = CHNL_ERR(requestformat);
+    connectedMask = 0;
+    replyPtr = (u8 *)&gContPifRam;
+    for (i = 0; i < __osMaxControllers; i++, replyPtr += sizeof(reply), data++) {
+        reply = *(__OSContRequesFormat *)replyPtr;
+        data->errno = CHNL_ERR(reply);
         if (data->errno == 0) {
-            data->type = (requestformat.typel << 8) | requestformat.typeh;
-            data->status = requestformat.status;
-            bits |= 1 << i;
+            data->type = (reply.typel << 8) | reply.typeh;
+            data->status = reply.status;
+            connectedMask |= 1 << i;
         }
     }
-    *pattern = bits;
+    *pattern = connectedMask;
 }

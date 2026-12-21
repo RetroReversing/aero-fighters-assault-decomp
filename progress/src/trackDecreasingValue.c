@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80302DA8(f32);                             /* extern */
+s32 incrementCounter(f32);                             /* extern */
 
 /* Stores a new value in the tracker (+4); when the value drops below the previous one, recomputes the tracker's result (+0) from it. */ void trackDecreasingValue(void *tracker, f32 value) {
     if (value < M2C_FIELD(tracker, f32 *, 4)) {
-        M2C_FIELD(tracker, s32 *, 0) = func_80302DA8(value);
+        M2C_FIELD(tracker, s32 *, 0) = incrementCounter(value);
     }
     M2C_FIELD(tracker, f32 *, 4) = value;
 }

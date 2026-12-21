@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 debugPrintf();
-s32 func_802CF938();
+s32 getElevationDelta();
 void *getVehicleObj();
 extern char D_8032B900[];
 extern char D_8032B914[];
 
-/* Gets the elevation from this vehicle to the target by filling both vehicles' info records and passing them to func_802CF938. */ void getTargetElevation(void *self, s32 targetId) {
+/* Gets the elevation from this vehicle to the target by filling both vehicles' info records and passing them to getElevationDelta. */ void getTargetElevation(void *self, s32 targetId) {
     s32 selfInfo[16];
     s32 targetInfo[16];
     void *temp_v0;
@@ -37,5 +37,5 @@ extern char D_8032B914[];
     targetVehicle = getVehicleObj(targetId);
     temp_v1 = M2C_FIELD(targetVehicle, s32 **, 0xD8);
     M2C_FIELD(temp_v1, s32 (**)(void *, s32 *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + targetVehicle, targetInfo);
-    func_802CF938(selfInfo, targetInfo);
+    getElevationDelta(selfInfo, targetInfo);
 }

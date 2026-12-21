@@ -12,6 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Callback stub: ignores its arguments and always returns -1 (failure). */ s32 returnMinusOneStub(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
+/**
+ * Named -1 return stub
+ */
+s32 returnMinusOneStub(s32 unused0, M2C_UNK unused1, M2C_UNK arg2) {
     return -1;
 }

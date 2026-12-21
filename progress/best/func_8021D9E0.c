@@ -21,7 +21,7 @@ void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK setFadeFog(); /* extern */
 M2C_UNK emitGfxStateDl(s32);                         /* extern */
 M2C_UNK uploadModelMtx(void *);                      /* extern */
-M2C_UNK func_80222228(u8, u8, u8);                  /* extern */
+M2C_UNK appendFillRectDl(u8, u8, u8);                  /* extern */
 M2C_UNK gfxMatrixHandleCreate(f32 *);                       /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, u16, void *); /* extern */
 extern void *chanState;
@@ -115,7 +115,7 @@ s32 func_8021D9E0(s32 arg0_in, s32 arg1) {
     temp_s7 = *(s32 *)((((Rec_func_8021D9E0_D_8024E710 *) chanState)->m14) + (arg1 * 4));
     temp_fp = (arg0 * 0x2D8) + chanRecords;
     if (temp_s7 == NULL) {
-        func_80222228(0U, 0U, 0U);
+        appendFillRectDl(0U, 0U, 0U);
         return 0;
     }
     if ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m1C) != 0) {
@@ -126,7 +126,7 @@ s32 func_8021D9E0(s32 arg0_in, s32 arg1) {
     }
     setFadeFog(arg0, var_fs0);
     if ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m2E) != 0) {
-        func_80222228((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m0), (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m1), (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m2));
+        appendFillRectDl((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m0), (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m1), (((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m2));
     }
     arg0 = 0;
     if ((((Rec_func_8021D9E0_temp_s7 *) temp_s7)->m34) != 0) {

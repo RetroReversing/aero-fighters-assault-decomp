@@ -20,8 +20,8 @@ void setVehicleControlState(void *, s32);
 void func_802E756C(void *, s32);
 void func_802BBE70(void *, void *, void *, s32);
 void setEmitterActive(void *, s32);
-s32 func_802CD7A8(void *, s32);
-s32 func_802CD7B8(void *, s32);
+s32 readIndexedByte(void *, s32);
+s32 readObjByteTable(void *, s32);
 void func_802E7DA0(void *, s32);
 void func_802E790C(void *, s32);
 void func_802AFFF8(void *, f32);
@@ -87,19 +87,19 @@ void debugPrintf(void *);
         setEmitterActive(state + 0x6368, 1);
         *(s32 *)(state + 0x65B4) = 5;
         *(void **)(state + 0x4E1C) = (state + 0x365C);
-        if (func_802CD7A8(state + 0x32BC, 2) == 0) {
+        if (readIndexedByte(state + 0x32BC, 2) == 0) {
             func_802E7DA0((state + 0x365C), 0x186A0);
         }
-        if (func_802CD7A8(state + 0x32BC, 3) == 0) {
+        if (readIndexedByte(state + 0x32BC, 3) == 0) {
             func_802E790C((state + 0x365C), 0x186A0);
         }
-        if (func_802CD7B8(state + 0x32BC, 2) == 0) {
+        if (readObjByteTable(state + 0x32BC, 2) == 0) {
             func_802E7DA0((state + 0x4E3C), 0x186A0);
         }
-        if (func_802CD7B8(state + 0x32BC, 3) == 0) {
+        if (readObjByteTable(state + 0x32BC, 3) == 0) {
             func_802E790C((state + 0x4E3C), 0x186A0);
         }
-        switch (func_802CD7A8(state + 0x32BC, 1)) {
+        switch (readIndexedByte(state + 0x32BC, 1)) {
         case 0:
             timerFrames = 0xE10;
             break;

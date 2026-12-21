@@ -22,7 +22,7 @@ void uvGfxStatePush(void); /* matched callee */
 void drawMenuBars(s32, s32, s32); /* matched callee */
 void drawMenuTitleBar(s32, s32); /* matched callee */
 void setTextRgba(u8, u8, u8, u8); /* matched callee */
-M2C_UNK func_802001AC(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setAudioEarProps(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, s32, s32);               /* extern */
 M2C_UNK func_8021F6F8(M2C_UNK, s32, M2C_UNK, M2C_UNK, f32, f32, f32, f32); /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
@@ -224,11 +224,11 @@ block_22:
         M2C_FIELD(&menuCursorFlags, u8 *, 0x4E) = temp_v0;
         if (temp_v0 == 0)
         {
-            func_802001AC(0, 8, 2, 0);
+            setAudioEarProps(0, 8, 2, 0);
         }
         else
         {
-            func_802001AC(0, 8, 1, 0);
+            setAudioEarProps(0, 8, 1, 0);
         }
     }
     M2C_FIELD(&menuCursorFlags, u8 *, 0x4F) = (u8) (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 3));

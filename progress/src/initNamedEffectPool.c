@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_802A1F00(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
-M2C_UNK func_802C0FC4(void *, s32);                 /* extern */
+M2C_UNK initEffectBlock(void *, s32);                 /* extern */
 extern M2C_UNK D_803261B8;
 
 /* Gets a free effect block from the named table at obj+0x6854, initializes it with templateMtx, marks it active at +0x648, and returns it. */ void *initNamedEffectPool(s32 obj, s32 templateMtx) {
@@ -25,7 +25,7 @@ extern M2C_UNK D_803261B8;
     ret = block;
     if (block != NULL) {
         savedBlock = block;
-        func_802C0FC4(ret, templateMtx);
+        initEffectBlock(ret, templateMtx);
         ret = savedBlock;
         M2C_FIELD(ret, s16 *, 0x648) = 1;
     }

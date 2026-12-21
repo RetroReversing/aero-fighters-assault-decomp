@@ -1,7 +1,7 @@
 typedef struct { unsigned char pad_0[4]; unsigned int field_4; unsigned char pad_8[220]; int field_E4; int field_E8; int field_EC; unsigned char pad_F0[4]; float field_F4; int field_F8; unsigned char pad_FC[84]; float field_150; unsigned char pad_154[56]; int field_18C; } __repair_record_arg0;
 s32 func_802C1660(void *, f32, f32);
 s32 spawnTwinEffectPair(void *, f32, f32);
-s32 func_802C1A54(void *, f32, f32);
+s32 spawnActorImpactEffects(void *, f32, f32);
 s32 spawnActorBurstEffects(void *, f32, f32);
 s32 fireSabre(void *, f32, f32);
 s32 updateActorEmitter(void *, f32, f32);
@@ -35,7 +35,7 @@ u8 actorDispatchMode(void *arg0, f32 arg1, f32 arg2)
         spawnTwinEffectPair(arg0, arg1, arg2);
         break;
       case 0x1:
-        func_802C1A54(arg0, arg1, arg2);
+        spawnActorImpactEffects(arg0, arg1, arg2);
         break;
       case 0x2:
         spawnTwinEffectPair(arg0, arg1, arg2);

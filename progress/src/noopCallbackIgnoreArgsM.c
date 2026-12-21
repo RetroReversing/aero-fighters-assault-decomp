@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void noopCallbackIgnoreArgsM(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
+/* No-op callback: takes three arguments and ignores them. Used as a placeholder in a function table. */ void noopCallbackIgnoreArgsM(s32 unusedArg0, M2C_UNK unusedArg1, M2C_UNK unusedArg2) {
 
 }

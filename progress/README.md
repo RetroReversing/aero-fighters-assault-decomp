@@ -14,8 +14,8 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 - **Compiler:** ido-7.1
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 2437 matching function(s), 388 best attempt(s)
-- **Completion:** 2,437 / 2,814 functions (86.6%). 196 set aside, excluded from completion.
+- **Progress:** 2453 matching function(s), 372 best attempt(s)
+- **Completion:** 2,453 / 2,814 functions (87.2%). 196 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder

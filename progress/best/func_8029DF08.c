@@ -3,7 +3,7 @@
 typedef s32 M2C_UNK;
 #endif
 
-void func_8021CEF8(s32, s32, s32, s32, s32);
+void func_8021CEF8(s32, ...);
 void setTextFontIndex(s32);
 void setTextRgba(s32, s32, s32, s32);
 s32 getCurFontTextWidth(void *);
@@ -38,19 +38,20 @@ extern s32 D_803246A0;
 extern s32 D_803246B0;
 extern s32 D_803246C0;
 extern u8 sGameMode;
-extern s32 D_803406A0;
 extern u8 gCoinCount;
 
 void func_8029DF08(u8 *arg0) {
     s32 sp88[16];
     s32 sp48[16];
     u8 sp47;
+    s32 x;
+    s32 __repair_step_y;
     u8 t;
-    s32 sp24[6];
+    char sp24[20];
 
     sp47 = sGameMode;
     if (isSlotStateFour() != 0) {
-        func_8021CEF8(4, 3, 0, 0, 0);
+        func_8021CEF8(4, 3, 0.0, 0);
     }
     uvGfxStatePush();
     math_mtx4Ortho(&sp88, 16.0f, 304.0f, 16.0f, 224.0f);
@@ -74,14 +75,19 @@ void func_8029DF08(u8 *arg0) {
         if ((*(f32 *)(arg0 + 0x1C) < 11.0f) && ((s32) gCoinCount > 0)) {
             drawOverlayPanel();
             setTextRgba(0, 0xFF, 0, 0xFF);
-            drawTextAt(textCenteredX(&D_8032463C, 0, 0x140), 0x7D, &D_8032463C);
+            __repair_step_y = 0x7D;
+            x = textCenteredX(&D_8032463C, 0, 0x140);
+            drawTextAt(x, __repair_step_y, &D_8032463C);
             func_8023072C(&sp24, &D_80324648, 0xA - (s32) *(f32 *)(arg0 + 0x1C));
-            drawTextAt(textCenteredX(&sp24, 0, 0x140), 0x70, &sp24);
+            x = textCenteredX(&sp24, 0, 0x140);
+            __repair_step_y -= 0xD;
+            drawTextAt(x, __repair_step_y, &sp24);
             setTextRgba(0, 0x80, 0, 0xFF);
             t = gCoinCount;
             arg0[0xB6] = t;
             func_8023072C(&sp24, &D_8032464C, t & 0xFF);
-            drawTextAt(0x121 - getCurFontTextWidth(&sp24), 0x41, &sp24);
+            x = getCurFontTextWidth(&sp24);
+            drawTextAt(0x121 - x, 0x41, &sp24);
         } else {
             arg0[0xB4] = 5;
         }
@@ -116,6 +122,6 @@ void func_8029DF08(u8 *arg0) {
     uvGfxStatePop();
     flushSpriteDrawRequests();
     if (isSlotStateFour() != 0) {
-        func_8021CEF8(4, 3, D_803406A0, D_803406A0, 0);
+        func_8021CEF8(4, 3, 0.9959, 0);
     }
 }

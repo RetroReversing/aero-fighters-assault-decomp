@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8029E530(void *, s32, s32);                /* extern */
+s32 checkDistanceFadeContact(void *, s32, s32);                /* extern */
 u8 drawDistanceFadeQuad(void *, s32, s32, s32);            /* extern */
 extern s32 D_803246D4;
 
@@ -31,7 +31,7 @@ extern s32 D_803246D4;
         entry = obj + entryOffset;
         if (M2C_FIELD(flagSlot, u8 *, 0x2EC) != 0) {
             M2C_FIELD(flagSlot, u8 *, 0x2EC) = drawDistanceFadeQuad(obj, M2C_FIELD(entry, s32 *, 0x2FC), M2C_FIELD(entry, s32 *, 0x308), M2C_FIELD(entry, s32 *, 0x314));
-            D_803246D4 = func_8029E530(obj, M2C_FIELD(entry, s32 *, 0x314), M2C_FIELD(entry, s32 *, 0x308));
+            D_803246D4 = checkDistanceFadeContact(obj, M2C_FIELD(entry, s32 *, 0x314), M2C_FIELD(entry, s32 *, 0x308));
         }
     }
 }

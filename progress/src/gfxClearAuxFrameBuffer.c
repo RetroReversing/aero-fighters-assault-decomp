@@ -4,7 +4,7 @@ extern void *gCurFrameBufferAddr;
 extern Gfx *gDisplayListPtr;
 extern void *gAuxFrameBufferAddr;
 
-void gfxClearAuxFrameBuffer(void) {
+/* Appends RDP commands to gDisplayListPtr that fill the auxiliary and current frame buffers: set color image, fill-color setup, then a fill rectangle over each buffer. */ void gfxClearAuxFrameBuffer(void) {
     { Gfx *_g = (Gfx *)(gDisplayListPtr++); _g->words.w0 = 0xE7000000; _g->words.w1 = 0; }
     { Gfx *_g = (Gfx *)(gDisplayListPtr++); _g->words.w0 = 0xB900031D; _g->words.w1 = 0x0F0A4000; }
     { Gfx *_g = (Gfx *)(gDisplayListPtr++); _g->words.w0 = 0xE7000000; _g->words.w1 = 0; }

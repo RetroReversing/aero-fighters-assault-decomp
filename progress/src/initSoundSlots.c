@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802001AC(); /* extern */
+M2C_UNK setAudioEarProps(); /* extern */
 M2C_UNK resetSoundSlot(void *, s32);                 /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern M2C_UNK menuCursorFlags;
@@ -39,8 +39,8 @@ extern M2C_UNK menuCursorFlags;
         mode = 2;
         if (M2C_FIELD(&menuCursorFlags, u8 *, 0x4E) != 0) {
             M2C_FIELD(&menuCursorFlags, u8 *, 0x4E) = 0U;
-            func_802001AC(0, 8, 2, 0);
+            setAudioEarProps(0, 8, 2, 0);
         }
     }
-    func_802001AC(0, 8, mode, 1, 0.75, 0);
+    setAudioEarProps(0, 8, mode, 1, 0.75, 0);
 }

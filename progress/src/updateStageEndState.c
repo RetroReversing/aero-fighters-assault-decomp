@@ -3,7 +3,7 @@ void enablePoolUpdate(void *);
 void teardownStageState(void *);
 void debugPrintf(void *);
 s32 updateStageEndPrompt(void *, s32, s32, void *);
-void func_802A6920(void *);
+void respawnPlayerAfterLoss(void *);
 void setupStageViewport(void *);
 void initMenuState(void *, void *, void *, void *);
 void func_802F6BA4(void *, s32);
@@ -50,7 +50,7 @@ extern u8 menuCursorFlags;
                     break;
                 case 2:
                     debugPrintf(&D_80325D88);
-                    func_802A6920(arg0);
+                    respawnPlayerAfterLoss(arg0);
                     break;
                 default:
                     *(s32 *)(arg0 + 0x32A4) = 8;

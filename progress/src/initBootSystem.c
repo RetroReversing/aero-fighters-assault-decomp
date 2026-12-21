@@ -1,5 +1,5 @@
 s32 func_8020455C();
-s32 func_80205890();
+s32 initChanPool();
 s32 timerResetSample();
 s32 initHitQueryBuffers();
 s32 initEntityPools();
@@ -67,7 +67,7 @@ extern char tickActorBursts[];
   func_8021FFB4();
   func_80224010();
   timerResetSample();
-  func_80205890();
+  initChanPool();
   func_8021D444();
   initHitQueryBuffers();
   initEntityPools();
