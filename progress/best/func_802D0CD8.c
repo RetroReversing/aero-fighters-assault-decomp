@@ -54,7 +54,7 @@ M2C_UNK func_80318C84(s32, void *);                 /* extern */
 s32 func_80319210(s32);                             /* extern */
 M2C_UNK func_8031F780(void *, f32);             /* extern */
 M2C_UNK func_803205B4(s32, f32, f32, f32); /* extern */
-M2C_UNK func_803207A4(void *, M2C_UNK);             /* extern */
+M2C_UNK updateObjSoundEmitter(void *, M2C_UNK);             /* extern */
 M2C_UNK updateActorShadow(void *, s32, M2C_UNK *);      /* extern */
 M2C_UNK math_mtx4Identity();      /* extern */
 extern u8 D_80327864;
@@ -266,7 +266,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
             }
             if (var_v1 == 0) {
                 func_8031F780(sp34, 0.0f);
-                func_803207A4(arg0, 0);
+                updateObjSoundEmitter(arg0, 0);
                 updateActorShadow(arg0, sp330, &sp2F0);
                 sp337 = 0;
                 if ((((Rec_func_802D0CD8_arg0 *) arg0)->m60) == 8) {
@@ -298,7 +298,7 @@ block_52:
             if (sGameMode == 6) {
                 if (getTargetRange(sp38) <= 0.0f) {
                     func_8031F780(sp34, 0);
-                    func_803207A4(arg0, 0);
+                    updateObjSoundEmitter(arg0, 0);
                     updateActorShadow(arg0, sp330, &sp2F0);
                     sp337 = 0;
                     math_mtx4Identity(&spC8);
@@ -318,7 +318,7 @@ block_52:
                 if (sp328 <= 0.0f) {
                     sp337 = 0;
                     func_8031F780(sp34, 0);
-                    func_803207A4(arg0, 0);
+                    updateObjSoundEmitter(arg0, 0);
                     updateActorShadow(arg0, sp330, &sp2F0);
                     math_mtx4Identity(&sp84);
                     scaleMatrix(&sp84, 30.0f, 30.0f, 30.0f);
@@ -354,7 +354,7 @@ block_52:
                     }
                     func_802D4050(sp38, 0);
                     if (sp330 == 0) {
-                        func_803207A4(arg0, 0);
+                        updateObjSoundEmitter(arg0, 0);
                         updateActorShadow(arg0, 5, &sp40);
                     }
                 }
@@ -366,7 +366,7 @@ block_52:
     if ((((Rec_func_802D0CD8_arg0 *) arg0)->m58) < (((Rec_func_802D0CD8_arg0 *) arg0)->m5C)) {
         sp337 = 0;
         if ((sp337 ^ 1) == 0) {
-            func_803207A4(arg0, 0);
+            updateObjSoundEmitter(arg0, 0);
             updateActorShadow(arg0, 0, &sp2F0);
         }
         if ((((Rec_func_802D0CD8_arg0 *) arg0)->m19C) != 0) {

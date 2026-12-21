@@ -5,7 +5,7 @@ void mtxTranslateBy(void *, f32, f32, f32);
 void setMountYawRange(void *, f32);
 void setMountPitchRange(void *, f32);
 void setMountRollRange(void *, f32);
-void func_802C57B0(void *, f32);
+void setMountRange(void *, f32);
 void func_802C57BC(void *, s32);
 void func_802C57CC(void *, f32);
 void func_802D5074(void *, char);
@@ -109,7 +109,7 @@ Ldone:
     setMountYawRange(actor + 0x364, 180.0f);
     setMountPitchRange(actor + 0x364, 45.0f);
     setMountRollRange(actor + 0x364, -75.0f);
-    func_802C57B0(actor + 0x364, 750.0f);
+    setMountRange(actor + 0x364, 750.0f);
     if (motionId == 0x54) {
         func_802C57BC(actor + 0x364, 0);
     }
@@ -123,7 +123,7 @@ Ldone:
     setMountYawRange(actor + 0x4F8, 180.0f);
     setMountPitchRange(actor + 0x4F8, 75.0f);
     setMountRollRange(actor + 0x4F8, -75.0f);
-    func_802C57B0(actor + 0x4F8, 750.0f);
+    setMountRange(actor + 0x4F8, 750.0f);
     if ((motionId == 0x88) || (motionId == 0x54)) {
         M2C_FIELD(actor, s8 *, 0x68C) = 0;
         return;

@@ -1,7 +1,7 @@
 f32 func_80222E50(void);
 s32 updateControllerConfigMenu(void *);
 s32 func_802CC190(void *);
-s32 func_802CC2F4(void *);
+s32 updateMenuInput(void *);
 s32 func_802CC430(void *);
 s32 func_802CC538(void *);
 s32 handleMenuAction(void *);
@@ -30,7 +30,7 @@ s32 func_802CD7D8(u8 *arg0) {
         var_v1 = func_802CC430(arg0);
         break;
     case 11:
-        var_v1 = func_802CC2F4(arg0);
+        var_v1 = updateMenuInput(arg0);
         break;
     case 4:
         var_v1 = func_802CC538(arg0);

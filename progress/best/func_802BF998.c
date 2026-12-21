@@ -25,7 +25,7 @@ void func_802C5708(void *, unsigned char); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
-void func_802C57B0(void *, f32); /* matched callee */
+void setMountRange(void *, f32); /* matched callee */
 void func_802C57BC(void *, s32); /* matched callee */
 void func_802C57CC(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
@@ -214,13 +214,13 @@ void func_802BF998(u8 *arg0) {
     math_mtx4Identity(sp40_rows[0]);
     
     func_803142B4((arg0 + 0x2F0), 0x32, (s32) sp40_rows[0], 1, (((Rec_func_802BF998_arg0 *) arg0)->m4), 4, 0, 0);
-    func_802C57B0((arg0 + 0x2F0), 2000.0f);
+    setMountRange((arg0 + 0x2F0), 2000.0f);
     setMountYawRange((arg0 + 0x2F0), 15.0f);
     setMountPitchRange((arg0 + 0x2F0), 90.0f);
     setMountRollRange((arg0 + 0x2F0), -90.0f);
     
     initWeaponMount((arg0 + 0x490), 0x2E, sp40_rows[0], 1);
-    func_802C57B0((arg0 + 0x490), 1200.0f);
+    setMountRange((arg0 + 0x490), 1200.0f);
     setMountYawRange((arg0 + 0x490), 15.0f);
     setMountPitchRange((arg0 + 0x490), 90.0f);
     setMountRollRange((arg0 + 0x490), -90.0f);
@@ -228,7 +228,7 @@ void func_802BF998(u8 *arg0) {
     func_802C57CC((arg0 + 0x490), 0.5f);
     
     initWeaponMount((arg0 + 0x624), 0xB, sp40_rows[0], 1);
-    func_802C57B0((arg0 + 0x624), 1200.0f);
+    setMountRange((arg0 + 0x624), 1200.0f);
     setMountYawRange((arg0 + 0x624), 60.0f);
     setMountPitchRange((arg0 + 0x624), 60.0f);
     setMountRollRange((arg0 + 0x624), -60.0f);
@@ -236,7 +236,7 @@ void func_802BF998(u8 *arg0) {
     func_802C5358((arg0 + 0x624), 1);
     
     initWeaponMount((arg0 + 0x7B8), 0xB, sp40_rows[0], 1);
-    func_802C57B0((arg0 + 0x7B8), 1200.0f);
+    setMountRange((arg0 + 0x7B8), 1200.0f);
     setMountYawRange((arg0 + 0x7B8), 60.0f);
     setMountPitchRange((arg0 + 0x7B8), 60.0f);
     setMountRollRange((arg0 + 0x7B8), -60.0f);
@@ -244,7 +244,7 @@ void func_802BF998(u8 *arg0) {
     func_802C5358((arg0 + 0x7B8), 1);
     
     initWeaponMount((arg0 + 0x94C), 0x2D, sp40_rows[0], 1);
-    func_802C57B0((arg0 + 0x94C), 1200.0f);
+    setMountRange((arg0 + 0x94C), 1200.0f);
     setMountYawRange((arg0 + 0x94C), 15.0f);
     setMountPitchRange((arg0 + 0x94C), 90.0f);
     setMountRollRange((arg0 + 0x94C), -90.0f);
@@ -252,7 +252,7 @@ void func_802BF998(u8 *arg0) {
     func_802C57CC((arg0 + 0x94C), 0.2f);
     
     initWeaponMount((arg0 + 0xAE0), 0x2D, sp40_rows[0], 1);
-    func_802C57B0((arg0 + 0xAE0), 1200.0f);
+    setMountRange((arg0 + 0xAE0), 1200.0f);
     setMountYawRange((arg0 + 0xAE0), 15.0f);
     setMountPitchRange((arg0 + 0xAE0), 90.0f);
     setMountRollRange((arg0 + 0xAE0), -90.0f);
@@ -260,7 +260,7 @@ void func_802BF998(u8 *arg0) {
     func_802C57CC((arg0 + 0xAE0), 0.2f);
     
     initWeaponMount((arg0 + 0xC74), 0x16, sp40_rows[0], 1);
-    func_802C57B0((arg0 + 0xC74), 1200.0f);
+    setMountRange((arg0 + 0xC74), 1200.0f);
     setMountYawRange((arg0 + 0xC74), 15.0f);
     setMountPitchRange((arg0 + 0xC74), 90.0f);
     setMountRollRange((arg0 + 0xC74), -90.0f);

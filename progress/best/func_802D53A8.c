@@ -25,7 +25,7 @@ f32 func_80234B48(f32); /* matched callee */
 void func_80234B80(void *); /* matched callee */
 void func_80234D04(void *, void *, f32); /* matched callee */
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
-void func_802CF1FC(f32, f32, f32, s32, s32, s32, void *); /* matched callee */
+void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK quatToMatrix(M2C_UNK *, f32, f32, f32, f32); /* extern */
 f32 func_8022AE1C(f32, f32);                        /* extern */
@@ -550,7 +550,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             }
             if (var_fv1_5 < (((Rec_func_802D53A8_arg0 *) arg0)->m24)) {
                 (((Rec_func_802D53A8_arg0 *) arg0)->m24) = var_fv1_5;
-                func_802CF1FC(sp18C, sp188, sp184, M2C_BITWISE(s32, (((Rec_func_802D53A8_arg0 *) arg0)->m20)), M2C_BITWISE(s32, var_fv1_5), M2C_BITWISE(s32, (((Rec_func_802D53A8_arg0 *) arg0)->m28)), sp4C);
+                mtxSetFromPosAngles(sp18C, sp188, sp184, M2C_BITWISE(s32, (((Rec_func_802D53A8_arg0 *) arg0)->m20)), M2C_BITWISE(s32, var_fv1_5), M2C_BITWISE(s32, (((Rec_func_802D53A8_arg0 *) arg0)->m28)), sp4C);
             }
             if ((((Rec_func_802D53A8_D_803278B4 *) D_803278B4)->m7168) == 4) {
                 if (sp184 < 1.0f) {
@@ -564,7 +564,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 }
                 if ((((Rec_func_802D53A8_arg0 *) arg0)->m24) < var_ft4_2) {
                     (((Rec_func_802D53A8_arg0 *) arg0)->m24) = var_ft4_2;
-                    func_802CF1FC(sp18C, sp188, sp184, M2C_BITWISE(s32, (((Rec_func_802D53A8_arg0 *) arg0)->m20)), M2C_BITWISE(s32, var_ft4_2), M2C_BITWISE(s32, (((Rec_func_802D53A8_arg0 *) arg0)->m28)), sp4C);
+                    mtxSetFromPosAngles(sp18C, sp188, sp184, M2C_BITWISE(s32, (((Rec_func_802D53A8_arg0 *) arg0)->m20)), M2C_BITWISE(s32, var_ft4_2), M2C_BITWISE(s32, (((Rec_func_802D53A8_arg0 *) arg0)->m28)), sp4C);
                 }
             }
             (((Rec_func_802D53A8_arg0 *) arg0)->m5C) = sp18C;

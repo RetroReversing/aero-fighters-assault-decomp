@@ -23,7 +23,7 @@ void func_802AFFF8(void *, f32); /* matched callee */
 f32 func_80312494(s32); /* matched callee */
 M2C_UNK func_80224CA8();          /* extern */
 void *getObjectSlot(void *, M2C_UNK);      /* extern */
-M2C_UNK func_803036F8(void *, s32, M2C_UNK32);      /* extern */
+M2C_UNK playMusicTrack(void *, s32, M2C_UNK32);      /* extern */
 M2C_UNK func_8030888C(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, f32, s32); /* extern */
 M2C_UNK func_80309B08(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8030A92C();                            /* extern */
@@ -157,7 +157,7 @@ s32 func_80312FE0(u8 *arg0, void *arg1, M2C_UNK32 arg2) {
     M2C_FIELD(var_v1_2, s32 *, 0x88C) = (s32) M2C_FIELD(arg0, s32 *, 0x3F8);
     M2C_FIELD(arg0, s16 *, 0x618) = 0;
     *(__repair_block7 *) &sp44[0] = *(__repair_block7 *) &D_8032B4B4;
-    func_803036F8(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x6B8, sp74, (&sp44[0])[sTuningIndex]);
+    playMusicTrack(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x6B8, sp74, (&sp44[0])[sTuningIndex]);
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);
     func_80309B08(0, 0, 0);
     return 1;

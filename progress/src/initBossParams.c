@@ -4,7 +4,7 @@ s32 func_80205AA0(s32, s32);
 s32 func_80205E0C(s32, s32);
 s32 func_80205EBC(s32, s32);
 s32 func_80224CA8(s32);
-s32 func_803036F8(void *, s32, f32);
+s32 playMusicTrack(void *, s32, f32);
 s32 func_80309B08(s32, s32, s32);
 s32 func_8030D710(void *);
 
@@ -39,6 +39,6 @@ typedef struct { f32 a[7]; } F32x7;
     func_80309B08(0, 0, 0);
     *(F32x7 *)curve = *(F32x7 *)sTuningCurve;
     tuneValue = curve[sTuningIndex];
-    func_803036F8((u8 *)(*(void **)((s8 *)bossCopy + 0x14)) + 0x6B8, 2, tuneValue);
+    playMusicTrack((u8 *)(*(void **)((s8 *)bossCopy + 0x14)) + 0x6B8, 2, tuneValue);
     return 1;
 }

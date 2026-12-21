@@ -7,7 +7,7 @@ void scaleMatrix(void *, f32, f32, f32);
 s32 lockOnTarget(s32, void *, void *, s32, f32, s32, s32);
 s32 func_802AF580(s32, void *, s32, s32, f32, s32, s32);
 void getActorWorldMatrix(s32, void *);
-void func_803207A4(void *, s32);
+void updateObjSoundEmitter(void *, s32);
 void updateActorShadow(void *, s32, void *);
 /* Advances an actor's phased motion (ramp in, hold, ramp out by elapsed time), updates its matrix and shadow, and returns 0 once the motion has finished or the target locks on. */ s32 updatePhasedMotion(void *actor, s32 arg1, f32 dt) {
   s32 keepAlive;
@@ -49,7 +49,7 @@ void updateActorShadow(void *, s32, void *);
     }
   } else if (phase == 2) {
     if (*(f32 *)((s8 *)actor + 0x58) < *(f32 *)((s8 *)actor + 0x5C)) {
-      func_803207A4(actor, 0);
+      updateObjSoundEmitter(actor, 0);
       updateActorShadow(actor, 0, (s8 *)actor + 0x88);
       keepAlive = 0;
     } else {

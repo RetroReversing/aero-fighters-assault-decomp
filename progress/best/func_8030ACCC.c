@@ -21,7 +21,7 @@ M2C_UNK func_8030AA50();        /* extern */
 M2C_UNK func_8030BEE8();                            /* extern */
 M2C_UNK func_8030BF18();                        /* extern */
 M2C_UNK func_8030BFA0(M2C_UNK);                     /* extern */
-extern s8 D_8032AA88;
+extern s8 gCraftSideFlag;
 extern M2C_UNK D_8032AA94;
 extern s32 D_8032AA9C;
 extern s32 D_8032AAA0;
@@ -231,7 +231,7 @@ extern s32 D_80348B90;
 extern u8 D_80348B94;
 extern u8 D_80348B98;
 extern u8 D_80348B99;
-extern u8 D_80348BA1;
+extern u8 gCraftSelectCode;
 extern u8 D_80348BAC;
 extern u8 D_80348BB0;
 extern u8 D_80348BB7;
@@ -482,21 +482,21 @@ s32 func_8030ACCC(s32 arg0) {
     D_80348B98 = D_8034897E;
     D_80348B98 = D_8034897F;
     D_80348B98 = D_80348980;
-    D_80348BA1 = D_80348981;
-    D_80348BA1 = (s16) D_80348982;
+    gCraftSelectCode = D_80348981;
+    gCraftSelectCode = (s16) D_80348982;
     temp_t3_4 = M2C_FIELD(&D_80348B50, u16 *, 0x52) << 8;
     M2C_FIELD(&D_80348B50, u16 *, 0x52) = temp_t3_4;
-    D_80348BA1 = (s16) (temp_t3_4 | D_80348983);
-    D_80348BA1 = (s32) D_80348984;
+    gCraftSelectCode = (s16) (temp_t3_4 | D_80348983);
+    gCraftSelectCode = (s32) D_80348984;
     temp_t8_5 = M2C_FIELD(&D_80348B50, s32 *, 0x54) << 8;
     M2C_FIELD(&D_80348B50, s32 *, 0x54) = temp_t8_5;
-    D_80348BA1 = (s32) (temp_t8_5 | D_80348985);
+    gCraftSelectCode = (s32) (temp_t8_5 | D_80348985);
     temp_t3_5 = M2C_FIELD(&D_80348B50, s32 *, 0x54) << 8;
     M2C_FIELD(&D_80348B50, s32 *, 0x54) = temp_t3_5;
-    D_80348BA1 = (s32) (temp_t3_5 | D_80348986);
+    gCraftSelectCode = (s32) (temp_t3_5 | D_80348986);
     temp_t8_6 = M2C_FIELD(&D_80348B50, s32 *, 0x54) << 8;
     M2C_FIELD(&D_80348B50, s32 *, 0x54) = temp_t8_6;
-    D_80348BA1 = (s32) (temp_t8_6 | D_80348987);
+    gCraftSelectCode = (s32) (temp_t8_6 | D_80348987);
     M2C_FIELD(&D_80348B50, s32 *, 4) = (s32) M2C_FIELD(&D_80348B50, s32 *, 0x54);
     D_80348BAC = D_8034898C;
     D_80348BAC = D_8034898D;
@@ -775,7 +775,7 @@ s32 func_8030ACCC(s32 arg0) {
     D_80348BB8 = D_80348A0C;
     if (M2C_FIELD(&D_80348B50, u8 *, 0x51) != 0x41) {
         if (0x81 == M2C_FIELD(&D_80348B50, u8 *, 0x51)) {
-            D_8032AA88 = 1;
+            gCraftSideFlag = 1;
             M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 3;
         } else {
             if (M2C_FIELD(&D_80348B50, u8 *, 0x51) != 0x42) {
@@ -794,32 +794,32 @@ s32 func_8030ACCC(s32 arg0) {
                                         M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 0xA;
                                     }
                                 } else {
-                                    D_8032AA88 = 1;
+                                    gCraftSideFlag = 1;
                                     M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 4;
                                 }
                             } else {
-                                D_8032AA88 = 0;
+                                gCraftSideFlag = 0;
                                 M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 4;
                             }
                         } else {
-                            D_8032AA88 = 1;
+                            gCraftSideFlag = 1;
                             M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 1;
                         }
                     } else {
-                        D_8032AA88 = 0;
+                        gCraftSideFlag = 0;
                         M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 1;
                     }
                 } else {
-                    D_8032AA88 = 1;
+                    gCraftSideFlag = 1;
                     M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 2;
                 }
             } else {
-                D_8032AA88 = 0;
+                gCraftSideFlag = 0;
                 M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 2;
             }
         }
     } else {
-        D_8032AA88 = 0;
+        gCraftSideFlag = 0;
         M2C_FIELD(&D_80348B50, s8 *, 0x6C) = 3;
     }
     var_v0_5 = &gEntityFlags;

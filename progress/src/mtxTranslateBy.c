@@ -1,26 +1,28 @@
 void copy_matrix(void *, void *);
-void mtxTranslateBy(void *arg0, f32 arg1, f32 arg2, f32 arg3)
+
+/* Translates the 4x4 f32 matrix mtx in place by (x, y, z): the last column becomes mtx * (x, y, z, 1). */
+void mtxTranslateBy(f32 *mtx, f32 x, f32 y, f32 z)
 {
-  long long pad;
-  f32 sp18[16];
-  sp18[0] = *((f32 *) (((char *) arg0) + 0));
-  if (1)
-  {
-    sp18[1] = *((f32 *) (((char *) arg0) + 4));
-  }
-  sp18[2] = *((f32 *) (((char *) arg0) + 8));
-  sp18[3] = *((f32 *) (((char *) arg0) + 0xC));
-  sp18[4] = *((f32 *) (((char *) arg0) + 0x10));
-  sp18[5] = *((f32 *) (((char *) arg0) + 0x14));
-  sp18[6] = *((f32 *) (((char *) arg0) + 0x18));
-  sp18[7] = *((f32 *) (((char *) arg0) - (-0x1C)));
-  sp18[8] = *((f32 *) (((char *) arg0) + 0x20));
-  sp18[9] = *((f32 *) (((char *) arg0) + 0x24));
-  sp18[10] = *((f32 *) (((char *) arg0) + 0x28));
-  sp18[11] = *((f32 *) (((char *) arg0) + 0x2C));
-  sp18[12] = (((arg1 * (*((f32 *) (((char *) arg0) + 0)))) + (arg2 * (*((f32 *) (((char *) arg0) + 0x10))))) + (arg3 * (*((f32 *) (((char *) arg0) + 0x20))))) + (*((f32 *) (0x30 + ((char *) arg0))));
-  sp18[13] = (((arg1 * (*((f32 *) (((char *) arg0) + 4)))) + (arg2 * (*((f32 *) (((char *) arg0) + 0x14))))) + (arg3 * (*((f32 *) (((char *) arg0) + 0x24))))) + (*((f32 *) (((char *) arg0) + 0x34)));
-  sp18[14] = (((arg1 * (*((f32 *) (((char *) arg0) + 8)))) + (arg2 * (*((f32 *) (((char *) arg0) + 0x18))))) + (arg3 * (*((f32 *) (((char *) arg0) + 0x28))))) + (*((f32 *) (((char *) arg0) + 0x38)));
-  sp18[15] = (((arg1 * (*((f32 *) (((char *) arg0) - (-0xC))))) + (arg2 * (*((f32 *) (((char *) arg0) + 0x1C))))) + (arg3 * (*((f32 *) (((char *) arg0) + 0x2C))))) + (*((f32 *) (((char *) arg0) + 0x3C)));
-  copy_matrix(arg0, sp18);
+    long long pad;
+    f32 result[16];
+
+    result[0] = mtx[0];
+    if (1) {
+        result[1] = mtx[1];
+    }
+    result[2] = mtx[2];
+    result[3] = mtx[3];
+    result[4] = mtx[4];
+    result[5] = mtx[5];
+    result[6] = mtx[6];
+    result[7] = mtx[7];
+    result[8] = mtx[8];
+    result[9] = mtx[9];
+    result[10] = mtx[10];
+    result[11] = mtx[11];
+    result[12] = x * mtx[0] + y * mtx[4] + z * mtx[8] + mtx[12];
+    result[13] = x * mtx[1] + y * mtx[5] + z * mtx[9] + mtx[13];
+    result[14] = x * mtx[2] + y * mtx[6] + z * mtx[10] + mtx[14];
+    result[15] = x * mtx[3] + y * mtx[7] + z * mtx[11] + mtx[15];
+    copy_matrix(mtx, result);
 }

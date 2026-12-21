@@ -17,7 +17,7 @@ void func_802C5708();
 void setMountYawRange(void *, f32);
 void setMountPitchRange(void *, f32);
 void setMountRollRange(void *, f32);
-void func_802C57B0(void *, f32);
+void setMountRange(void *, f32);
 void func_802C57CC(void *, f32);
 void func_802D2774();
 void func_80318E00(void *, f32);
@@ -125,7 +125,7 @@ void func_80315DDC(u8 *arg0_in) {
         { u8 *__fence_var_s0; do { __fence_var_s0 = var_s0; } while (0); setMountYawRange(__fence_var_s0, 180.0f); }
         { u8 *__fence_var_s0; do { __fence_var_s0 = var_s0; } while (0); setMountPitchRange(__fence_var_s0, 45.0f); }
         { u8 *__fence_var_s0; do { __fence_var_s0 = var_s0; } while (0); setMountRollRange(__fence_var_s0, -45.0f); }
-        { u8 *__fence_var_s0; do { __fence_var_s0 = var_s0; } while (0); func_802C57B0(__fence_var_s0, 4000.0f); }
+        { u8 *__fence_var_s0; do { __fence_var_s0 = var_s0; } while (0); setMountRange(__fence_var_s0, 4000.0f); }
         var_s1 += 0x194;
         var_s0 += 0x194;
     } while (var_s1 < 0x4BC);
@@ -137,7 +137,7 @@ void func_80315DDC(u8 *arg0_in) {
         setMountYawRange(var_s0_2, 180.0f);
         setMountPitchRange(var_s0_2, 45.0f);
         setMountRollRange(var_s0_2, -45.0f);
-        func_802C57B0(var_s0_2, 4000.0f);
+        setMountRange(var_s0_2, 4000.0f);
         var_s1_2 += 0x194;
         var_s0_2 += 0x194;
     } while (var_s1_2 != 0x4BC);
@@ -148,7 +148,7 @@ void func_80315DDC(u8 *arg0_in) {
     setMountPitchRange(temp_s0, 45.0f);
     setMountRollRange(temp_s0, -45.0f);
     func_802C5708(temp_s0, 2U);
-    func_802C57B0(temp_s0, 4000.0f);
+    setMountRange(temp_s0, 4000.0f);
     (((Rec_func_80315DDC_arg0 *) arg0)->mDB8) = 1;
     temp_t3 = D_8032B564[0];
     (((Rec_func_80315DDC_arg0 *) arg0)->mDB9) = (D_8032B564[0]);

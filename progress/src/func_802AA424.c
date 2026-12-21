@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8028C1F4(s32, s32, s32);               /* extern */
 M2C_UNK setSlotState(s32, M2C_UNK);                /* extern */
-s32 func_802A29C0(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+s32 acquirePoolSlotCopy(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326088;
 extern M2C_UNK D_80326098;
 
@@ -24,14 +24,14 @@ s32 func_802AA424(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     var_s1 = 0;
     switch (arg3) {                                 /* irregular */
     case 1:
-        var_s1 = func_802A29C0(arg0 + 0x6FC0, arg0 + 0x704C, 0x23, arg0 + 0x704D, &D_80326088);
+        var_s1 = acquirePoolSlotCopy(arg0 + 0x6FC0, arg0 + 0x704C, 0x23, arg0 + 0x704D, &D_80326088);
         if (var_s1 != 0) {
             func_8028C1F4(var_s1, arg1, arg2);
             setSlotState(var_s1, 1);
         }
         break;
     case 2:
-        var_s1 = func_802A29C0(arg0 + 0x6F04, arg0 + 0x6F90, 0x23, arg0 + 0x6F91, &D_80326098);
+        var_s1 = acquirePoolSlotCopy(arg0 + 0x6F04, arg0 + 0x6F90, 0x23, arg0 + 0x6F91, &D_80326098);
         if (var_s1 != 0) {
             func_8028C1F4(var_s1, arg1, arg2);
             setSlotState(var_s1, 1);

@@ -1,0 +1,35 @@
+void debugPrintf(const char *, ...);
+s32 eepromReadBlocks(void *, u8, void *, s32);
+extern char sUvFileReadNoEepromMsg[];
+extern char sUvFileReadOffsNotMultipleOf8Msg[];
+extern char sUvFileReadNbytesNotMultipleOf8Msg[];
+extern char sUvFileReadOffsPlusNbytesOverflowFmt[];
+extern char sUvFileReadErrorMsg[];
+extern char gSiMesgQueue[];
+extern s32 gEepromPresent;
+
+s32 func_80230C78(void *arg0, s32 arg1, s32 arg2) {
+    if (gEepromPresent == 0) {
+        debugPrintf(sUvFileReadNoEepromMsg);
+        return 0;
+    }
+    if (arg1 & 7) {
+        debugPrintf(sUvFileReadOffsNotMultipleOf8Msg);
+        return 0;
+    }
+    if (arg2 & 7) {
+        debugPrintf(sUvFileReadNbytesNotMultipleOf8Msg);
+        return 0;
+    }
+    if ((arg1 + arg2) >= 0x209) {
+        debugPrintf(sUvFileReadOffsPlusNbytesOverflowFmt, arg1, arg2, 0x208);
+        return 0;
+    }
+    arg1 /= 8;
+    if (eepromReadBlocks(gSiMesgQueue, arg1, arg0, arg2) != 0) {
+        debugPrintf(sUvFileReadErrorMsg);
+        return 0;
+    }
+    return arg2;
+}
+

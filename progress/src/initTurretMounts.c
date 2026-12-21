@@ -22,7 +22,7 @@ M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
 M2C_UNK setMountYawRange(void *, f32);             /* extern */
 M2C_UNK setMountPitchRange(void *, f32);             /* extern */
 M2C_UNK setMountRollRange(void *, f32);             /* extern */
-M2C_UNK func_802C57B0(void *, f32);             /* extern */
+M2C_UNK setMountRange(void *, f32);             /* extern */
 M2C_UNK func_802D515C(void *, f32, f32);    /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, f32, M2C_UNK, s32); /* extern */
 
@@ -48,7 +48,7 @@ M2C_UNK func_80317114(void *, M2C_UNK, f32, M2C_UNK, s32); /* extern */
     setMountRollRange(turretMount, -1.570797f);
     setMountPitchRange(turretMount, 1.570797f);
     setMountYawRange(turretMount, 3.141594f);
-    func_802C57B0(turretMount, 1000.0f);
+    setMountRange(turretMount, 1000.0f);
     initWeaponMount(vehicle + 0x1204, 0x2C, mountMtx, M2C_FIELD(vehicle, s32 *, 0x14));
     M2C_FIELD(vehicle, s32 *, 0x664) = 0;
     M2C_FIELD(vehicle, f32 *, 0x70) = 1000.0f;

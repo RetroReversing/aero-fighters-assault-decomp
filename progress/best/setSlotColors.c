@@ -1,4 +1,4 @@
-void func_8029F11C(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6)
+void setSlotColors(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6)
 {
   s32 temp_ft1;
   s32 temp_ft1_2;

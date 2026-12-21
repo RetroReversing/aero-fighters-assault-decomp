@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_80223FA8(s32); /* matched callee */
 f32 func_802AED10(void *); /* matched callee */
 void func_802AFF60(s32, s32); /* matched callee */
-void func_802CF1FC(f32, f32, f32, s32, s32, s32, void *); /* matched callee */
+void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *); /* matched callee */
 void func_80302900(s32); /* matched callee */
 void func_80302908(void *, s32, f32, f32); /* matched callee */
 void func_803029FC(s32); /* matched callee */
@@ -179,7 +179,7 @@ s32 func_80313950(u8 *arg0, f32 arg1, f32 arg2) {
             temp_v1 = arg0 + 0xC4;
             temp_v0_5 = (((Rec_func_80313950_temp_v1 *) temp_v1)->m550);
             sp38 = temp_v1;
-            func_802CF1FC((((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m0), (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m4), (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m8), M2C_BITWISE(s32, (D_8034719C * (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->mC))), M2C_BITWISE(s32, (D_8034719C * (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m10))), M2C_BITWISE(s32, temp_fv0), &sp40);
+            mtxSetFromPosAngles((((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m0), (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m4), (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m8), M2C_BITWISE(s32, (D_8034719C * (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->mC))), M2C_BITWISE(s32, (D_8034719C * (((Rec_func_80313950_temp_v0_5 *) temp_v0_5)->m10))), M2C_BITWISE(s32, temp_fv0), &sp40);
             getEntityPartMatrix(M2C_FIELD((((Rec_func_80313950_sp38 *) sp38)->m550), s32 *, 0x1C), 0, &sp40);
             if ((func_80312BA8(arg0, (((Rec_func_80313950_arg0 *) arg0)->m400), 1) + 1) == (((Rec_func_80313950_arg0 *) arg0)->m400)) {
                 func_802F71A0((((Rec_func_80313950_arg0 *) arg0)->m14) + 0x6D0, 1);

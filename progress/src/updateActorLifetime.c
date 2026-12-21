@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 void mtxTranslateBy(void *, f32, f32, f32);
 void func_80302558(s32, void *, s32);
 void updateActorShadow(u8 *, s32, s32);
-M2C_UNK func_803207A4(u8 *, M2C_UNK);
+M2C_UNK updateObjSoundEmitter(u8 *, M2C_UNK);
 extern s32 D_803246D4;
 extern s32 sGameState;
 
@@ -23,7 +23,7 @@ extern s32 sGameState;
     mtx = actor + 0x80;
     mtxTranslateBy(mtx, 0.0f, M2C_FIELD(actor, f32 *, 0x100) * dt, 0.0f);
     if (M2C_FIELD(actor, f32 *, 0x58) < M2C_FIELD(actor, f32 *, 0x5C)) {
-        func_803207A4(actor, 0);
+        updateObjSoundEmitter(actor, 0);
         updateActorShadow(actor, 0, (s32) mtx);
         alive = 0;
     }

@@ -21,7 +21,7 @@ M2C_UNK func_80302C60(void *);
 M2C_UNK func_80302DB8(void *);
 M2C_UNK func_8030338C(void *);
 M2C_UNK func_803033E0(void *, void *, void *, M2C_UNK);
-M2C_UNK func_80303428(void *, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK addPartEntry(void *, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_80303590(void *);
 M2C_UNK func_80308F00(void *);
 extern s32 D_803481C0;
@@ -63,7 +63,7 @@ void *func_802A9F70(void *arg0) {
     func_802BBDF8(s0 + 0x6368);
     func_80308F00(s0 + 0x70F8);
     func_803033E0(sp28, sp2C, sp30, 0x41200000);
-    func_80303428(sp28, 0x93, 0x3E99999A, 0x3F800000);
+    addPartEntry(sp28, 0x93, 0x3E99999A, 0x3F800000);
     initGameState(s0);
     M2C_FIELD(s0, s8 *, 0x8F0) = 0;
     D_803481C0 = 0;

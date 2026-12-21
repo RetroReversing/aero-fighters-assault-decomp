@@ -16,7 +16,7 @@ void *func_802AA674(u8 *, void *, f32, s32, f32, f32, s32, s32, s32);
 f32 func_802AEE88(u8 *, f32, f32);
 s32 func_802AF580(u8 *, void *, s32, s32, f32, s32, s32);
 s32 mtxRotateAxis(void *, f32, s32);
-s32 func_803207A4(void *, s32);
+s32 updateObjSoundEmitter(void *, s32);
 s32 updateActorShadow(void *, s32, void *);
 extern u8 sGameMode;
 extern u8 *sGameState;
@@ -158,18 +158,18 @@ u8 func_80295130(u8 *arg0, s32 arg1, f32 arg2) {
       }
       if (spD0 != 0) {
           spD7 = 0;
-          func_803207A4(arg0, 0);
+          updateObjSoundEmitter(arg0, 0);
           updateActorShadow(arg0, spD0, sp40);
       }
       if (((*(f32 *)(arg0 + 0xC0) - func_802AEE88(sGameState, *(f32 *)(arg0 + 0xB8), *(f32 *)(arg0 + 0xBC))) <= 0.0f) && (sGameMode != 7)) {
           spD7 = 0;
-          func_803207A4(arg0, 0);
+          updateObjSoundEmitter(arg0, 0);
           updateActorShadow(arg0, 5, sp40);
       }
       *(f32 *)(arg0 + 0x5C) = *(f32 *)(arg0 + 0x5C) + arg2;
       if (*(f32 *)(arg0 + 0x58) < *(f32 *)(arg0 + 0x5C)) {
           spD7 = 0;
-          func_803207A4(arg0, 0);
+          updateObjSoundEmitter(arg0, 0);
           updateActorShadow(arg0, 0, sp40);
       }
       return spD7;

@@ -33,7 +33,7 @@ s32 func_8022FF90(s32);                             /* extern */
 M2C_UNK func_8023072C(s32, M2C_UNK *, u8);          /* extern */
 M2C_UNK debugPrintf();               /* extern */
 M2C_UNK func_802CB730(s32, s32, s32, s32, u32, s32); /* extern */
-M2C_UNK func_8030363C(s32, M2C_UNK32);              /* extern */
+M2C_UNK updateMusicVolume(s32, M2C_UNK32);              /* extern */
 M2C_UNK func_8030382C(s32, s32, M2C_UNK32, s32 *);  /* extern */
 extern s32 D_803273EC;
 extern M2C_UNK D_8032740C;
@@ -46,7 +46,7 @@ extern M2C_UNK D_80327574;
 extern M2C_UNK D_80327590;
 extern M2C_UNK D_803275C0;
 extern M2C_UNK D_803275DC;
-extern s32 D_8032AA8C;
+extern s32 gCurrentMusicTrack;
 extern f32 D_80342770;
 extern M2C_UNK D_80348B50;
 
@@ -239,7 +239,7 @@ block_22:
     {
         M2C_FIELD(&sp9C[0], f32 *, 0) = M2C_FIELD(&D_80327558, f32 *, 0);
         *(__repair_block6 *) ((char *) &sp9C[0] + 0x4) = *(__repair_block6 *) ((char *) &D_80327558 + 0x4);
-        func_8030363C(M2C_FIELD(arg0, s32 *, 8) + 0x6B8, (&sp9C[0])[temp_v0_2]);
+        updateMusicVolume(M2C_FIELD(arg0, s32 *, 8) + 0x6B8, (&sp9C[0])[temp_v0_2]);
     }
     else
     {
@@ -248,13 +248,13 @@ block_22:
         debugPrintf(&D_80327590);
     }
     __repair_temp_t1_1 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 4);
-    D_8032AA8C = (s32) __repair_temp_t1_1;
+    gCurrentMusicTrack = (s32) __repair_temp_t1_1;
     temp_a1_3 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 4);
     if ((s32) temp_a1_3 < 0x1B)
     {
         M2C_FIELD(&sp64[0], f32 *, 0) = M2C_FIELD(&D_803275C0, f32 *, 0);
         *(__repair_block6 *) ((char *) &sp64[0] + 0x4) = *(__repair_block6 *) ((char *) &D_803275C0 + 0x4);
-        func_8030382C(M2C_FIELD(arg0, s32 *, 8) + 0x6B8, __repair_temp_t1_1 & 0xFF, (&sp64[0])[M2C_FIELD(&D_80348B50, u8 *, 0x4F)], &D_8032AA8C);
+        func_8030382C(M2C_FIELD(arg0, s32 *, 8) + 0x6B8, __repair_temp_t1_1 & 0xFF, (&sp64[0])[M2C_FIELD(&D_80348B50, u8 *, 0x4F)], &gCurrentMusicTrack);
         return;
     }
     debugPrintf(&D_803275DC, temp_a1_3);

@@ -16,7 +16,7 @@ s32 uvDobjAllocId(void);
 void setMountYawRange(void *, f32);
 void setMountPitchRange(void *, f32);
 void setMountRollRange(void *, f32);
-void func_802C57B0(void *, f32);
+void setMountRange(void *, f32);
 void func_802C57CC(void *, f32);
 void func_802D2774(void *, unsigned char);
 void func_80318E00(void *, f32);
@@ -50,7 +50,7 @@ typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
     setMountYawRange(mount, 90.0f);
     setMountPitchRange(mount, 50.0f);
     setMountRollRange(mount, -10.0f);
-    func_802C57B0(mount, 800.0f);
+    setMountRange(mount, 800.0f);
     func_802C57CC(mount, 3.25f);
     M2C_FIELD(M2C_FIELD(vehicle, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(M2C_FIELD(vehicle, M2C_UNK **, 0x1A0), s16 *, 0xB8) + vehicle, 0x20);
 }

@@ -18,7 +18,7 @@ M2C_UNK func_802E7F48(void *);                      /* extern */
 M2C_UNK func_802E7F80(void *, s32);                 /* extern */
 M2C_UNK func_802E809C(void *);                      /* extern */
 s32 func_8030A56C(M2C_UNK, u8);                     /* extern */
-M2C_UNK func_8030C934(M2C_UNK);                     /* extern */
+M2C_UNK maskFlagByMode(M2C_UNK);                     /* extern */
 s32 func_80317D90(void *);                          /* extern */
 s32 func_803183A8(void *);                          /* extern */
 void *func_80318764(void *);                        /* extern */
@@ -72,7 +72,7 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
                 func_802E7F48(temp_v0);
                 sp143 = 1;
             }
-            func_8030C934(1);
+            maskFlagByMode(1);
             debugPrintf(&D_8032628C);
         } else if (func_80318784(temp_v0) == 2) {
             func_80318E74(temp_v0, 4);
@@ -86,7 +86,7 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
                 func_802E7F48(temp_v0);
                 sp143 = 1;
             }
-            func_8030C934(2);
+            maskFlagByMode(2);
             debugPrintf(&D_803262C0);
             if (func_80318784(arg0 + 0x365C) == 0xB) {
                 temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x37FC);
@@ -105,7 +105,7 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
             }
             func_80318E7C(temp_v0, 2);
             func_80318E94(temp_v0, 2);
-            func_8030C934(3);
+            maskFlagByMode(3);
             debugPrintf(&D_803262F0);
             if (func_8031A2EC(temp_v0) == 0) {
                 if (M2C_FIELD(temp_v0, u8 *, 0x7D0) == 0) {
@@ -119,7 +119,7 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
                 func_80318E8C(func_80318774(temp_v0), 0);
                 func_80318E9C(temp_v0, 0);
             }
-            func_8030C934(4);
+            maskFlagByMode(4);
             if (func_8031A2EC(temp_v0) == 0) {
                 func_802E7F48(temp_v0);
                 debugPrintf(&D_80326324);

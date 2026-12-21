@@ -8,7 +8,7 @@ void func_80205AA0(s32, s32);
 void func_80205EBC(s32, s32);
 void func_80205E0C(s32, s32);
 void func_802AFFF8(void *, f32);
-u8 func_803036F8(void *, s32, f32);
+u8 playMusicTrack(void *, s32, f32);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 void func_80309CC8(s32, s32, s32);
 extern Copy7 D_803266B4;
@@ -64,7 +64,7 @@ typedef struct
   sp34 = D_803266B4;
   {
     tmp = sp34.w[sTuningIndex];
-    func_803036F8(((s8 *) ((Rec_func_802B28E4 *) actor)->m14) + 0x6B8, 0xF, tmp);
+    playMusicTrack(((s8 *) ((Rec_func_802B28E4 *) actor)->m14) + 0x6B8, 0xF, tmp);
   }
   ((Rec_func_802B28E4 *) actor)->mEDB4 = 0;
   ((Rec_func_802B28E4 *) actor)->mEDB5 = 0;

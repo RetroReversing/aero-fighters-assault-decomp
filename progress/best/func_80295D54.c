@@ -8,7 +8,7 @@ s32 debugPrintf();
 s32 uvSprtGetId();
 s32 func_802344F4();
 f32 randomUnitFloat();
-s32 func_803036F8();
+s32 playMusicTrack();
 s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
 s32 func_80309964();
 s32 func_80309A98();
@@ -20,7 +20,7 @@ extern s32 D_80324080;
 extern s32 D_80324098;
 extern s32 D_803240A8;
 extern s32 D_803240C4;
-extern u8 D_8032AA88;
+extern u8 gCraftSideFlag;
 extern s32 D_8033FD48;
 extern u8 D_80348B50;
 extern u8 sTuningIndex;
@@ -36,7 +36,7 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
     func_80224CA8(0xD);
     (*(s32 *)((s8 *)arg0 + 0x5B44)) = uvSprtGetId();
     func_802344F4((*(s32 *)((s8 *)arg0 + 0x5B44)), 9, 0x21, 2, 0x14, 0xD7, 7, 0xFF, 0xFF, 0xFF, 0x64, 0xA, 0, 0xB, 1, 0);
-    (*(u8 *)((s8 *)arg0 + 0x5B20)) = D_8032AA88;
+    (*(u8 *)((s8 *)arg0 + 0x5B20)) = gCraftSideFlag;
     (*(s32 *)((s8 *)arg0 + 0x5B18)) = 0;
     (*(s8 *)((s8 *)arg0 + 0x5B2D)) = 0;
     (*(s8 *)((s8 *)arg0 + 0x5B2C)) = 0;
@@ -123,7 +123,7 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -5.0f, 0);
     (*(f32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x7160)) = 3.0f;
     sp54[0] = D_803240C4;
-    func_803036F8((*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x6B8, 3, sp54[(u8)sTuningIndex]);
+    playMusicTrack((*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x6B8, 3, sp54[(u8)sTuningIndex]);
     func_80309B08(0, 0, 0);
     return 1;
 }

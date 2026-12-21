@@ -6,8 +6,8 @@ s32 func_8021B240(s32, s32, s32, s32);
 s32 uvDobjGetPosm(s32, s32, void *);
 s32 func_8021BA1C(s32, s32);
 s32 scaleMatrix(void *, f32, f32, f32);
-s32 func_8029EFE0(s32, f32);
-s32 func_8029F11C(s32, f32, f32, f32, f32, f32, f32);
+s32 seedSlotVelocities(s32, f32);
+s32 setSlotColors(s32, f32, f32, f32, f32, f32, f32);
 s32 func_802AA8A4(s32, void *);
 s32 func_802AAA18(s32, void *);
 s32 releaseObjectSlots(s32, s32, s32);
@@ -47,8 +47,8 @@ s32 func_802927D8(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
                     v0 = func_802AAA18(D_8032B734, spC8);
                     if (v0 != 0)
                     {
-                        func_8029EFE0(v0, 30.0f);
-                        func_8029F11C(v0, 1.0f, 1.0f, 0.5f, D_8033F27C, D_8033F280, 0.0f);
+                        seedSlotVelocities(v0, 30.0f);
+                        setSlotColors(v0, 1.0f, 1.0f, 0.5f, D_8033F27C, D_8033F280, 0.0f);
                     }
                     func_8021B240(*(s32 *)(p + 0x2A4), 2, 2, 0);
                     func_8021B240(*(s32 *)(p + 0x2A4), 3, 1, 0);

@@ -3,7 +3,7 @@ extern s32 D_80348B50;
 extern u8 D_80348B9B;
 extern s32 sStageGoneMsg;
 f32 func_80222E50(void);
-s16 func_8030A438();
+s16 getCraftModelId();
 void *func_802A8C48(void *);
 void func_802E53B0(void *);
 void func_80224CA8(s32);
@@ -40,7 +40,7 @@ void debugPrintf(void *);
     *(s8 *)(state + 0x8A8) = 0;
     *(f32 *)(state + 0x32B4) = 6.0f;
     if (*(u8 *)(state + 0x3344) != 0) {
-        *(s16 *)(state + 0x362A) = func_8030A438();
+        *(s16 *)(state + 0x362A) = getCraftModelId();
     }
     if (*(void **)(state + 0x65FC) == NULL) {
         *(void **)(state + 0x65FC) = func_802A8C48(state);
@@ -59,7 +59,7 @@ void debugPrintf(void *);
             func_80318E14((state + 0x365C), func_802FC8CC(state + 0x340C, 1) & 0xFFFF);
         } else {
             if (*(u8 *)(state + 0x3344) != 0) {
-                *(s16 *)(state + 0x362A) = func_8030A438();
+                *(s16 *)(state + 0x362A) = getCraftModelId();
                 *(s32 *)((s8 *)&D_80348B50 + 4) = *(s32 *)((s8 *)&D_80348B50 + 0x54);
                 func_802E4E24((state + 0x365C), *(u8 *)((s8 *)&D_80348B50 + 0x6C), 1);
             } else {

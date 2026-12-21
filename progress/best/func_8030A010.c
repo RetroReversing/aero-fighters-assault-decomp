@@ -3,10 +3,10 @@ extern u8 D_80348BAD[];
 extern u8 D_80348BAE[];
 extern u8 D_80348BAF[];
 extern s8 D_80348BB0[];
-extern s32 func_8030CEA8(u8 arg0);
+extern s32 getModeMask(u8 arg0);
 
 u8 func_8030A010(u8 arg0, u8 arg1) {
-    s32 val = func_8030CEA8(arg0);
+    s32 val = getModeMask(arg0);
     s32 ret;
     int temp;
     ret = 0;

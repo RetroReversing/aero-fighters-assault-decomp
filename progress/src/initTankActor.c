@@ -3,7 +3,7 @@ void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
-void func_802C57B0(void *, f32); /* matched callee */
+void setMountRange(void *, f32); /* matched callee */
 void func_802D2704(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
 void func_802D2904(void *, f32); /* matched callee */
@@ -56,11 +56,11 @@ extern s32 D_8032AB68;
     setMountYawRange(tank + 0x364, 180.0f);
     setMountPitchRange(tank + 0x364, 75.0f);
     setMountRollRange(tank + 0x364, 0.0f);
-    func_802C57B0(tank + 0x364, 800.0f);
+    setMountRange(tank + 0x364, 800.0f);
     setMountYawRange(tank + 0x4F8, 180.0f);
     setMountPitchRange(tank + 0x4F8, 75.0f);
     setMountRollRange(tank + 0x4F8, 0.0f);
-    func_802C57B0(tank + 0x4F8, 600.0f);
+    setMountRange(tank + 0x4F8, 600.0f);
     uvDobjSetModel(*(s32 *)(tank + 4), modelId);
     uvDobjSetFlags(*(s32 *)(tank + 4), 3);
     *(void **)(tank + 0xC) = tank + 0x1A4;

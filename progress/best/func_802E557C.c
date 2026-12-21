@@ -42,7 +42,7 @@ s32 func_802C5364(u8 *, f32, s32, s32 *, f32); /* extern */
 s32 mtxRotateAxis(s32 *, f32, s32);     /* extern */
 f32 func_802D25E0();
 s32 func_802D2968();
-s32 func_802D645C(u8 *, f32);                   /* extern */
+s32 jitterObjAngles(u8 *, f32);                   /* extern */
 s32 func_802DAB10();
 s32 func_802DABD0();
 s32 func_802DFB18();
@@ -58,7 +58,7 @@ s32 func_80302394();
 s32 func_80302558();
 s32 func_803026EC();
 s32 func_80302908(u8 *, s32, f32, s32);     /* extern */
-s32 func_803036F8();
+s32 playMusicTrack();
 s32 func_80305E10();
 s32 func_80309D2C();
 s32 func_8030A56C();
@@ -637,7 +637,7 @@ s32 __repair_phase_temp_s0;
                     M2C_FIELD(&sp1C0[0], s32 *, 0x10) = (s32) (((Rec_func_802E557C_hoist_D_80327C38 *) hoist_D_80327C38)->m10);
                     M2C_FIELD(&sp1C0[0], s32 *, 0x14) = (s32) (((Rec_func_802E557C_hoist_D_80327C38 *) hoist_D_80327C38)->m14);
                     M2C_FIELD(&sp1C0[0], s32 *, 0x18) = (s32) (((Rec_func_802E557C_hoist_D_80327C38 *) hoist_D_80327C38)->m18);
-                    func_803036F8(D_8032B734 + 0x6B8, 0x1A, (&sp1C0[0])[sTuningIndex]);
+                    playMusicTrack(D_8032B734 + 0x6B8, 0x1A, (&sp1C0[0])[sTuningIndex]);
                 }
                 if (getObjectSlot(D_8032B734, 1) != arg0)
                 {
@@ -716,7 +716,7 @@ s32 __repair_phase_temp_s0;
                     temp_fv0_2 = func_803181E8(M2C_FIELD(&D_8032B734[temp_s0], u8 **, 0x6F94));
                     if ((temp_fs1_2 < (temp_fs0 * temp_fv0_2 * temp_fv0_2 * D_80343F34[0])) && (func_803173C4(arg0, M2C_FIELD(&D_8032B734[temp_s0], u8 **, 0x6F94)) < D_80343F38))
                     {
-                        func_802D645C(arg0 + 0x1A4, (temp_fs0 * D_80343F3C[0]) / temp_fs1_2);
+                        jitterObjAngles(arg0 + 0x1A4, (temp_fs0 * D_80343F3C[0]) / temp_fs1_2);
                         func_802AB584(D_8032B734, arg0, 0x3DCCCCCD);
                     }
                 }
@@ -738,7 +738,7 @@ s32 __repair_phase_temp_s0;
                     temp_fv0_3 = func_803181E8(M2C_FIELD(&D_8032B734[__repair_phase_temp_s0], u8 **, 0x6EEC));
                     if ((temp_fs1_3 < (temp_fs0 * temp_fv0_3 * temp_fv0_3 * D_80343F40[0])) && (func_803173C4(arg0, M2C_FIELD(&D_8032B734[__repair_phase_temp_s0], u8 **, 0x6EEC)) < D_80343F44))
                     {
-                        func_802D645C(arg0 + 0x1A4, (temp_fs0 * D_80343F48[0]) / temp_fs1_3);
+                        jitterObjAngles(arg0 + 0x1A4, (temp_fs0 * D_80343F48[0]) / temp_fs1_3);
                         func_802AB584(D_8032B734, arg0, 0x3DCCCCCD);
                     }
                 }
@@ -757,7 +757,7 @@ s32 __repair_phase_temp_s0;
                 temp_fv0_4 = func_803181E8(D_8032B734 + 0x4E3C);
                 if ((temp_fs1_4 < (temp_fs0 * temp_fv0_4 * temp_fv0_4 * D_80343F4C[0])) && (func_803173C4(arg0, D_8032B734 + 0x4E3C) < D_80343F50))
                 {
-                    func_802D645C(arg0 + 0x1A4, (temp_fs0 * D_80343F54[0]) / temp_fs1_4);
+                    jitterObjAngles(arg0 + 0x1A4, (temp_fs0 * D_80343F54[0]) / temp_fs1_4);
                     func_802AB584(D_8032B734, arg0, 0x3DCCCCCD);
                 }
             }
@@ -769,7 +769,7 @@ s32 __repair_phase_temp_s0;
             temp_fv0_5 = func_803181E8(D_8032B734 + 0x365C);
             if ((temp_fs1_5 < (temp_fs0 * temp_fv0_5 * temp_fv0_5 * D_80343F58[0])) && (func_803173C4(arg0, D_8032B734 + 0x365C) < D_80343F5C))
             {
-                func_802D645C(arg0 + 0x1A4, (temp_fs0 * D_80343F60[0]) / temp_fs1_5);
+                jitterObjAngles(arg0 + 0x1A4, (temp_fs0 * D_80343F60[0]) / temp_fs1_5);
                 func_802AB584(D_8032B734, arg0, 0x3DCCCCCD);
             }
         }

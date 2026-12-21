@@ -11,7 +11,7 @@ s32 func_80205EBC(s32, s32);
 s32 func_80205E0C(s32, s32);
 s32 func_802AFFF8(void *, f32);
 s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
-s32 func_803036F8(void *, s32, f32);
+s32 playMusicTrack(void *, s32, f32);
 s32 func_802DA744(void *, s32, f32, f32, f32);
 s32 func_80309B08(s32, s32, s32);
 /* Stage setup: stores the vehicle pointer and initial value in stage, loads the stage's resources, picks a table value by an index byte, and initializes the vehicle and stage sub-systems. */ s32 initStageState(u8 *stage, void *vehicle, f32 initialValue)
@@ -48,7 +48,7 @@ s32 func_80309B08(s32, s32, s32);
   *((f32 *) (((0, *((u8 **) (stage + 0x14)))) + 0x7160)) = 8.0f;
   table = D_80324498;
   tableValue = *((f32 *) (((u8 *) (&table)) + (sTuningIndex * 4)));
-  func_803036F8(*((u8 **) (stage + 0x14)) + 0x6B8, 0xA, tableValue);
+  playMusicTrack(*((u8 **) (stage + 0x14)) + 0x6B8, 0xA, tableValue);
   func_802DA744(stage + 0x4004, 0xA, 1504.86f, 2350.03f, 65.0f);
   func_80309B08(0, 0, 0);
   return 1;

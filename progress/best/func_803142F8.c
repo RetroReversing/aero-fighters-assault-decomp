@@ -5,7 +5,7 @@ s32 findAimTargets(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
 s32 getActorWorldMatrix(void *, s32 *);
 s32 actorDispatchMode(f32, unsigned short, void *);
 s32 mtxGetPosAndAngles(s32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-s32 func_802CF1FC(f32, f32, s32, f32, f32, f32, s32 *);
+s32 mtxSetFromPosAngles(f32, f32, s32, f32, f32, f32, s32 *);
 f32 angleDelta(f32, f32);
 s32 mtxRotateAxis(s32 *, f32, s32);
 extern f32 D_803471B0;
@@ -42,7 +42,7 @@ s32 func_803142F8(void *arg0, s32 arg1, f32 arg2)
     sp48 = mF0[13];
     var_fv1 = mF0[14];
     math_mtx4Identity((s32 *)mF0, arg1);
-    func_802CF1FC(sp4C, sp48, var_fv1, sp5C, 0.0f, 0.0f, (s32 *)mF0);
+    mtxSetFromPosAngles(sp4C, sp48, var_fv1, sp5C, 0.0f, 0.0f, (s32 *)mF0);
     if (arg2 < sp54) {
       sp54 = arg2;
     } else if (sp54 < (-arg2)) {

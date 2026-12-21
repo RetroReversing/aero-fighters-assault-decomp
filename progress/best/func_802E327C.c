@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 f32 func_80223F4C(s32, s32);                    /* extern */
 s32 func_80223F70(s32, s32);                        /* extern */
-s32 func_802CF1FC(f32, f32, f32, s32, f32, f32, s32 *); /* extern */
+s32 mtxSetFromPosAngles(f32, f32, f32, s32, f32, f32, s32 *); /* extern */
 f32 func_802D054C(f32, f32, f32);                   /* extern */
 s32 func_802D254C(void *);                      /* extern */
 f32 func_802D2574(void *);                          /* extern */
@@ -572,7 +572,7 @@ block_65:
             temp_s0_8 = (((Rec_func_802E327C_temp_v0_12 *) temp_v0_12)->mD8);
             temp_fv0_5 = (*(f32 (**)(void *))((s8 *)temp_s0_8 + 0x6C))((((Rec_func_802E327C_temp_s0_8 *) temp_s0_8)->m68) + temp_v0_12);
             (((Rec_func_802E327C_arg0 *) arg0)->mB4) = (f32) ((f64) (((Rec_func_802E327C_arg0 *) arg0)->mB4) - (D_80343E18 * (f64) arg2));
-            func_802CF1FC(sp108, sp108, sp110, (((Rec_func_802E327C_arg0 *) arg0)->mB0), (((Rec_func_802E327C_arg0 *) arg0)->mB4), temp_fv0_5, &spD8);
+            mtxSetFromPosAngles(sp108, sp108, sp110, (((Rec_func_802E327C_arg0 *) arg0)->mB0), (((Rec_func_802E327C_arg0 *) arg0)->mB4), temp_fv0_5, &spD8);
             temp_v0_13 = (((Rec_func_802E327C_arg0 *) arg0)->mC);
             temp_s0_9 = (((Rec_func_802E327C_temp_v0_13 *) temp_v0_13)->mD8);
             (*(s32 (**)(void *, s32 *))((s8 *)temp_s0_9 + 0xAC))((((Rec_func_802E327C_temp_s0_9 *) temp_s0_9)->mA8) + temp_v0_13, &spD8);

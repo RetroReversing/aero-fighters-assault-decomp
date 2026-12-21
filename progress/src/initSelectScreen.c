@@ -34,7 +34,7 @@ M2C_UNK func_80309A98();                            /* extern */
 M2C_UNK func_80309B08(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK initSelectScreenObjects(void *);                      /* extern */
 M2C_UNK runSelectScreenLoop(void *);                      /* extern */
-extern s8 D_8032AA88;
+extern s8 gCraftSideFlag;
 extern M2C_UNK D_80348B50;
 
 /* Resets the select-screen state at arg0 (sound/controller flags, timers, camera start values), then builds
@@ -72,7 +72,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     func_80224CA8(0x3F);
     func_80224CA8(0x23);
     func_80224CA8(5);
-    D_8032AA88 = 0;
+    gCraftSideFlag = 0;
     func_80205AA0(0, 3);
     temp_a1 = M2C_FIELD(state, s32 *, 0x24);
     sp2C = M2C_FIELD(state, M2C_UNK **, 0x14);

@@ -43,7 +43,7 @@ extern M2C_UNK D_80328EDC;
 extern M2C_UNK D_80328EF4;
 extern M2C_UNK D_80328F0C;
 extern M2C_UNK D_80328F24;
-extern s8 D_8032AA88;
+extern s8 gCraftSideFlag;
 extern f32 D_8034485C;
 extern M2C_UNK D_80348B50;
 
@@ -127,7 +127,7 @@ s32 func_802FB1C8(void *arg0) {
                 func_803029FC(M2C_FIELD(arg0, s32 *, 0) + 0x8F4);
                 break;
             }
-            D_8032AA88 = M2C_FIELD(arg0, s8 *, 0xD);
+            gCraftSideFlag = M2C_FIELD(arg0, s8 *, 0xD);
         } else if (isButtonJustPressed(0, 0x4000) != 0) {
             sp88[1] = 0;
             M2C_FIELD(arg0, s32 *, 0x50) = 0;

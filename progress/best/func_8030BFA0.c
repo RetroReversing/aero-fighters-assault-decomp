@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022B780(u8 *, s32, s32);      /* extern */
+s32 memsetBytes(u8 *, s32, s32);      /* extern */
 s32 func_80230B80(u8 *, s32, s32);      /* extern */
 s32 debugPrintf(s32 *, s8); /* extern */
 s32 func_802AED98(s32);                             /* extern */
@@ -95,7 +95,7 @@ s32 func_8030BFA0(s32 arg0) {
     if ((sGameMode != 0xC) && (sGameMode != 0xD) && (sGameMode != 0xE)) {
         func_8030CDE0(func_802AED98(gSlotBase));
     }
-    func_8022B780(&D_80348950, 0, 0xFE);
+    memsetBytes(&D_80348950, 0, 0xFE);
     D_80348A4C = 0x6C;
     D_80348A4C = 0x68;
     var_v0 = &D_80348950;

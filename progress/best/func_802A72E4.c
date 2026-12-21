@@ -24,7 +24,7 @@ void func_803023CC(u8 *, void *);
 void func_80302418(void *, s32, void *);
 void func_80302460(void *);
 void func_80302AB0(void *);
-void func_8030363C(void *, f32);
+void updateMusicVolume(void *, f32);
 void func_8030BFA0(s32);
 void func_8030CDE0(s32);
 s32 func_802AED98(void *);
@@ -61,7 +61,7 @@ void func_802A72E4(u8 *arg0) {
       W8 sp58;
             D_80325E74[0] = 1;
             sp58 = *(W8 *)D_80325E78;
-            func_8030363C(arg0 + 0x6B8, (f32)((f64)((f32 *)sp58.w)[sTuningIndex[0]] * D_80340D48[0]));
+            updateMusicVolume(arg0 + 0x6B8, (f32)((f64)((f32 *)sp58.w)[sTuningIndex[0]] * D_80340D48[0]));
             func_80302AB0(arg0 + 0x8F4);
             func_803023CC(arg0, arg0 + 0x8F4);
             func_802CFE58(2, *(u8 *)(arg0 + 0x8DE), 1, 0, 1);
@@ -73,7 +73,7 @@ void func_802A72E4(u8 *arg0) {
       W8 sp3C;
             D_80325E74[0] = 0;
             sp3C = *(W8 *)D_80325E94;
-            { f32 fv; fv = ((f32 *)sp3C.w)[sTuningIndex[0]]; func_8030363C(arg0 + 0x6B8, fv); }
+            { f32 fv; fv = ((f32 *)sp3C.w)[sTuningIndex[0]]; updateMusicVolume(arg0 + 0x6B8, fv); }
             temp_v0 = *(u8 *)(arg0 + 0x8DD);
             if (temp_v0 == 1) {
                 if (sGameMode[0] == 0xC) {

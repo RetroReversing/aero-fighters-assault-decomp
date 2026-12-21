@@ -19,7 +19,7 @@ M2C_UNK func_8029F3C0(void *, s32, M2C_UNK *);
 f32 func_802AEE88(void *, s32, s32);
 s32 lockOnTarget(void *, M2C_UNK *, M2C_UNK *, s32, f32, s32, s32);
 f32 fastSin(f32);
-M2C_UNK func_803207A4(void *, M2C_UNK);
+M2C_UNK updateObjSoundEmitter(void *, M2C_UNK);
 M2C_UNK updateActorShadow(void *, s32, M2C_UNK *);
 extern u8 sGameMode;
 extern u8 *sGameState;
@@ -77,21 +77,21 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 func_8029F3C0(arg0, func_802AEFE8(sGameState), sp68);
             }
             spB7 = 0;
-            func_803207A4(arg0, 0);
+            updateObjSoundEmitter(arg0, 0);
             updateActorShadow(arg0, spB0, ((M2C_UNK *)(arg0 + 0xC)));
         }
     }
     do { do { limit = 0.0f; } while (0); } while (0);
     if ((func_80309D2C() == 0) && (sGameMode != 7) && ((((__repair_record_arg0*)arg0)->field_44 - func_802AEE88(sGameState, ((__repair_record_arg0*)arg0)->field_3C, ((__repair_record_arg0*)arg0)->field_40)) <= limit)) {
         func_8029F3C0(arg0, 0, ((M2C_UNK *)(arg0 + 0xC)));
-        func_803207A4(arg0, 0);
+        updateObjSoundEmitter(arg0, 0);
         spB7 = 0;
         updateActorShadow(arg0, 5, ((M2C_UNK *)(arg0 + 0xC)));
     }
     ((__repair_record_arg0*)arg0)->field_5C = (f32) (((__repair_record_arg0*)arg0)->field_5C + arg2);
     if (((__repair_record_arg0*)arg0)->field_58 < ((__repair_record_arg0*)arg0)->field_5C) {
         spB7 = 0;
-        func_803207A4(arg0, 0);
+        updateObjSoundEmitter(arg0, 0);
         updateActorShadow(arg0, 0, ((M2C_UNK *)(arg0 + 0xC)));
     }
     return spB7;

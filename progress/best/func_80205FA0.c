@@ -30,7 +30,7 @@ s32 func_8022149C(void *);                      /* extern */
 s32 func_80221B2C(void *);                      /* extern */
 s32 func_802223E0(s32);                         /* extern */
 s32 func_80222B90(s32);                         /* extern */
-s32 func_8022B780(s32 *, s32, s32);     /* extern */
+s32 memsetBytes(s32 *, s32, s32);     /* extern */
 s32 func_8022E044(void *);                      /* extern */
 s32 func_80231EE0(); /* extern */
 s32 func_80232004(void *, void *, f32);         /* extern */
@@ -178,7 +178,7 @@ void func_80205FA0(s32 arg0) {
             temp_t4 = *(s32 *)((((Rec_func_80205FA0 *) gChanState)->m4) + ((*(u16 *)((s8 *)temp_s0 + 4)) * 4));
             spA0 = temp_t4;
             if (temp_t4 != NULL) {
-                func_8022B780(&gPendingCellFlags, 0, (((Rec_func_80205FA0 *) temp_t4)->m18) * (((Rec_func_80205FA0 *) temp_t4)->m19));
+                memsetBytes(&gPendingCellFlags, 0, (((Rec_func_80205FA0 *) temp_t4)->m18) * (((Rec_func_80205FA0 *) temp_t4)->m19));
             }
         } else {
             spA0 = NULL;

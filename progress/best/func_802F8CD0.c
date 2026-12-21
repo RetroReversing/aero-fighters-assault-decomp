@@ -9,7 +9,7 @@ void func_802917CC();
 void func_80291800(void *, f32);
 void func_8029180C();
 s32 func_802AED18();
-void func_802CF1FC(f32, f32, f32, s32, s32, s32, void *);
+void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *);
 f64 func_80207130();
 s32 debugPrintf();
 s32 func_8028E0E0(s32, f32, u8);
@@ -19,7 +19,7 @@ s32 func_802903BC();
 s32 func_802903F4(s32, f32, s32);
 s32 func_802909F4();
 s32 func_802F8ABC();
-s32 func_80303894();
+s32 setMusicFadeMode();
 s32 func_803048F0();
 extern char D_80328C1C[];
 extern char D_80328C40[];
@@ -69,7 +69,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         func_802917CC(temp_s2 + 0x20);
         return 1;
     case 6:
-        func_802CF1FC(*(s16 *)(arg1 + 4), *(f32 *)(arg1 + 8), *(f32 *)(arg1 + 0xC), (s32)(D_803445F8 * *(f32 *)(arg1 + 0x10)), (s32)(D_803445F8 * *(f32 *)(arg1 + 0x14)), (s32)(D_803445F8 * *(f32 *)(arg1 + 0x18)), &sp6C);
+        mtxSetFromPosAngles(*(s16 *)(arg1 + 4), *(f32 *)(arg1 + 8), *(f32 *)(arg1 + 0xC), (s32)(D_803445F8 * *(f32 *)(arg1 + 0x10)), (s32)(D_803445F8 * *(f32 *)(arg1 + 0x14)), (s32)(D_803445F8 * *(f32 *)(arg1 + 0x18)), &sp6C);
         func_802916C8(temp_s2 + 0x20, (s32) &sp6C);
         return 1;
     case 7:
@@ -139,7 +139,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         *(s8 *)((s8 *)arg0 + 0x2C) = 1;
         *(u8 **)((s8 *)arg0 + 0x4C) = arg1 + 4;
         func_802F8ABC(arg0);
-        func_80303894(temp_s2 + 0x6B8, 0);
+        setMusicFadeMode(temp_s2 + 0x6B8, 0);
         return 1;
     case 26:
         temp_v0 = func_802AED18(temp_s2);

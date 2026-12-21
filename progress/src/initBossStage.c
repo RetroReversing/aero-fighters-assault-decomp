@@ -12,7 +12,7 @@ void func_802344F4(s32, s32, s32, s32, s32, s32, s32);
 void func_8028E18C(void *, u8);
 void func_8028E1D0(s32 *, s32);
 void func_802CFE58(s32, s32, s32, s32, s32);
-void func_803036F8(void *, s32, f32);
+void playMusicTrack(void *, s32, f32);
 void func_8030888C(s32, s32, s32, s32, s32, s32, f32, s32);
 void func_80309B08(s32, s32, s32);
 typedef struct { f32 f[7]; } UnkF32;
@@ -79,7 +79,7 @@ extern u8 sTuningIndex;
     { UnkF32 sp34; sp34 = D_803235A8;
     {
         f32 fv = sp34.f[sTuningIndex];
-        func_803036F8(&boss->f0->f6B8, arg5, fv);
+        playMusicTrack(&boss->f0->f6B8, arg5, fv);
     }
     if (sGameMode == 0x10) {
         boss->f230 = 1;

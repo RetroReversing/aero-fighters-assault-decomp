@@ -20,7 +20,7 @@ f32 func_80320670(u8 *, M2C_UNK);
 M2C_UNK func_803206A8(u8 *, M2C_UNK);
 s32 func_803206F4(u8 *, M2C_UNK);
 f32 func_8032072C(u8 *, s32);
-M2C_UNK func_803207A4(u8 *, u8);
+M2C_UNK updateObjSoundEmitter(u8 *, u8);
 extern s32 sGameState;
 void func_80320CFC(u8 *arg0, u8 arg1)
 {
@@ -55,7 +55,7 @@ void func_80320CFC(u8 *arg0, u8 arg1)
     }
     var_a1 = *arg0;
   }
-  func_803207A4(arg0, var_a1);
+  updateObjSoundEmitter(arg0, var_a1);
 }
 
 

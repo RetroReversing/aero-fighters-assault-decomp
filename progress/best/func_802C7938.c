@@ -16,7 +16,7 @@ void func_802C5364(f32 *, s32, f32, f32 *, f32);
 void actorDispatchMode(f32 *, s32, f32);
 void func_802C8444(void *);
 void mtxRotateAxis(f32 *, s32, s32);
-void func_803036F8(void *, s32, s32);
+void playMusicTrack(void *, s32, s32);
 void func_80304B04(f32 *, s32, f32);
 
 s32 func_802C7938(u8 *arg0, s32 arg1, f32 arg2, f32 unused_parameter) {
@@ -77,18 +77,18 @@ s32 func_802C7938(u8 *arg0, s32 arg1, f32 arg2, f32 unused_parameter) {
         if (temp_v0_2 == 1) {
             if (D_80341EE4 <= sp190[1]) {
                 *(__repair_block7 *) &spFC[0] = *(__repair_block7 *) &D_80326B40;
-                func_803036F8((u8 *) *(void **) (arg0 + 0x14) + 0x6B8, 0xC, (&spFC[0])[sTuningIndex]);
+                playMusicTrack((u8 *) *(void **) (arg0 + 0x14) + 0x6B8, 0xC, (&spFC[0])[sTuningIndex]);
                 ((PtrRec_arg0 *) arg0)->f1124 = 2;
             }
         } else if (temp_v0_2 == 2) {
             if ((sp190[0] >= -19.5f) && (D_80341EE8 <= sp190[1])) {
                 *(__repair_block7 *) &spE0[0] = *(__repair_block7 *) &D_80326B5C;
-                func_803036F8((u8 *) *(void **) (arg0 + 0x14) + 0x6B8, 0xD, (&spE0[0])[sTuningIndex]);
+                playMusicTrack((u8 *) *(void **) (arg0 + 0x14) + 0x6B8, 0xD, (&spE0[0])[sTuningIndex]);
                 ((PtrRec_arg0 *) arg0)->f1124 = 3;
             }
         } else if ((temp_v0_2 != 3) && (temp_v0_2 != 2)) {
             *(__repair_block7 *) &spC4[0] = *(__repair_block7 *) &D_80326B78;
-            func_803036F8((u8 *) *(void **) (arg0 + 0x14) + 0x6B8, 0xB, (&spC4[0])[sTuningIndex]);
+            playMusicTrack((u8 *) *(void **) (arg0 + 0x14) + 0x6B8, 0xB, (&spC4[0])[sTuningIndex]);
         }
         ((PtrRec_arg0 *) arg0)->f95B6 = 2;
         if (((PtrRec_arg0 *) arg0)->f95B5 == 0) {

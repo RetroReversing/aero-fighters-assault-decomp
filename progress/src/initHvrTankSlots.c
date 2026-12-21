@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80303428(u8 *, s32, f32, f32); /* matched callee */
+void addPartEntry(u8 *, s32, f32, f32); /* matched callee */
 extern f32 D_80343B60;
 
 /* Sets up the HVR tank's state and its twelve sub-object slots (stride 0x74 from +0x96C), each initialised with an id and a rate. */ void initHvrTankSlots(u8 *tank) {
@@ -27,16 +27,16 @@ extern f32 D_80343B60;
     M2C_FIELD(tank, s32 *, 0x944) = 0x78;
     M2C_FIELD(tank, s32 *, 0x948) = 0xB1;
     M2C_FIELD(tank, s32 *, 0x94C) = 0xC6;
-    func_80303428(tank + 0x96C, 0x3E, rate, 1.0f);
-    func_80303428(tank + 0x9E0, 0x3F, rate, 1.0f);
-    func_80303428(tank + 0xA54, 0x45, rate, 1.0f);
-    func_80303428(tank + 0xAC8, 0x41, rate, 1.0f);
-    func_80303428(tank + 0xB3C, 0x3D, rate, 1.0f);
-    func_80303428(tank + 0xBB0, 0x3C, rate, 1.0f);
-    func_80303428(tank + 0xC24, 0x44, rate, 1.0f);
-    func_80303428(tank + 0xC98, 0x44, rate, 1.0f);
-    func_80303428(tank + 0xD0C, 0x43, 0.25f, 1.0f);
-    func_80303428(tank + 0xD80, 0x45, rate, 1.0f);
-    func_80303428(tank + 0xDF4, 0x42, rate, 1.0f);
-    func_80303428(tank + 0xE68, 0x40, rate, 1.0f);
+    addPartEntry(tank + 0x96C, 0x3E, rate, 1.0f);
+    addPartEntry(tank + 0x9E0, 0x3F, rate, 1.0f);
+    addPartEntry(tank + 0xA54, 0x45, rate, 1.0f);
+    addPartEntry(tank + 0xAC8, 0x41, rate, 1.0f);
+    addPartEntry(tank + 0xB3C, 0x3D, rate, 1.0f);
+    addPartEntry(tank + 0xBB0, 0x3C, rate, 1.0f);
+    addPartEntry(tank + 0xC24, 0x44, rate, 1.0f);
+    addPartEntry(tank + 0xC98, 0x44, rate, 1.0f);
+    addPartEntry(tank + 0xD0C, 0x43, 0.25f, 1.0f);
+    addPartEntry(tank + 0xD80, 0x45, rate, 1.0f);
+    addPartEntry(tank + 0xDF4, 0x42, rate, 1.0f);
+    addPartEntry(tank + 0xE68, 0x40, rate, 1.0f);
 }

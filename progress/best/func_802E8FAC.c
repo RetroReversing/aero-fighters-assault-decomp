@@ -10,7 +10,7 @@ f32 func_802AEE88(s32, s32, s32);
 s32 lockOnTarget(s32, void *, void *, s32, f32, s32, s32);
 void func_802E8AB0(void *, s32);
 f32 fastSin(f32);
-void func_803207A4(void *, s32);
+void updateObjSoundEmitter(void *, s32);
 void updateActorShadow(void *, s32, void *);
 extern u8 sGameMode;
 extern s32 sGameState;
@@ -74,7 +74,7 @@ u8 func_802E8FAC(u8 *arg0_in, s32 arg1, f32 arg2) {
             } else {
                 func_802E8AB0(arg0, 0);
             }
-            func_803207A4(arg0, 0);
+            updateObjSoundEmitter(arg0, 0);
             updateActorShadow(arg0, sp78, temp_a1);
             sp7F = 0;
         }
@@ -88,7 +88,7 @@ u8 func_802E8FAC(u8 *arg0_in, s32 arg1, f32 arg2) {
         } else {
             func_802E8AB0(arg0, 0);
         }
-        func_803207A4(arg0, 0);
+        updateObjSoundEmitter(arg0, 0);
         updateActorShadow(arg0, 5, temp_a1);
     }
     *(f32 *)(arg0 + 0x5C) = *(f32 *)(arg0 + 0x5C) + arg2;
@@ -98,7 +98,7 @@ u8 func_802E8FAC(u8 *arg0_in, s32 arg1, f32 arg2) {
         if (*(s32 *)(arg0 + 0x60) == 0x18) {
             func_802AA800(sGameState, (s32)sp3C, 0, 0x40400000, 2000.0f, 1.0f, *(s32 *)(arg0 + 0x4C));
         }
-        func_803207A4(arg0, 0);
+        updateObjSoundEmitter(arg0, 0);
         updateActorShadow(arg0, 0, temp_a1);
     }
     return sp7F;

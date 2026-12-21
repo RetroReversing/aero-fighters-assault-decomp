@@ -1,5 +1,5 @@
 s32 allocPoolBlock(s32);
-void func_8022B780(s32, s32, s32, s32 *);
+void memsetBytes(s32, s32, s32, s32 *);
 extern s8 gPoolConfig;
 extern s32 gPoolRecordArray;
 extern s32 gChannelRecordIndexTable;
@@ -17,7 +17,7 @@ void func_80233224(void) {
 
     n = POOL_U16(0x34);
     gPoolRecordArray = allocPoolBlock(n * 0x1C);
-    func_8022B780(gPoolRecordArray, 0, POOL_U16(0x34) * 0x1C, &gPoolRecordArray);
+    memsetBytes(gPoolRecordArray, 0, POOL_U16(0x34) * 0x1C, &gPoolRecordArray);
     i = 0;
     if ((s32) POOL_U16(0x34) > 0) {
         off = 0;

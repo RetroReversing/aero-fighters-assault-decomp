@@ -5,7 +5,7 @@ void func_80205E0C();
 void func_80205EBC();
 void func_80224CA8();
 void debugPrintf();
-void func_803036F8();
+void playMusicTrack();
 void func_80309B08();
 void func_8030A92C();
 extern s32 D_80323FA4;
@@ -84,7 +84,7 @@ s32 func_80294724(void *arg0, void *arg1, f32 arg2) {
     (*(s32 *)((s8 *)(&sp34[0]) + 0xC)) = (s32) (*(s32 *)((s8 *)(*__base_D_80323FB8) + 0xC)); (*(s32 *)((s8 *)(&sp34[0]) + 8)) = (s32) (*(s32 *)((s8 *)(*__base_D_80323FB8) + 8));
     (*(s32 *)((s8 *)(&sp34[0]) + 0x14)) = (s32) (*(s32 *)((s8 *)(*__base_D_80323FB8) + 0x14)); (*(s32 *)((s8 *)(&sp34[0]) + 0x10)) = (s32) (*(s32 *)((s8 *)(*__base_D_80323FB8) + 0x10));
     (*(s32 *)((s8 *)(&sp34[0]) + 0x18)) = (s32) (*(s32 *)((s8 *)(*__base_D_80323FB8) + 0x18));
-    func_803036F8((*(s32 **)((s8 *)arg0 + 0x14)) + 0x6B8, 0x12, (&sp34[0])[sTuningIndex]); } while (0);
+    playMusicTrack((*(s32 **)((s8 *)arg0 + 0x14)) + 0x6B8, 0x12, (&sp34[0])[sTuningIndex]); } while (0);
     func_80309B08(0, 0, 0);
     return 1;
 }

@@ -4,7 +4,7 @@ void initResourcePools(void);
 s32 allocPoolBlock(s32);
 s32 func_80223840(void *);
 s32 readStreamChunk(s32, u32 *, void **, s32);
-s32 func_8022B780(void *, s32, s32);
+s32 memsetBytes(void *, s32, s32);
 s32 debugPrintf(void *);
 extern u8 D_118690[];
 extern u8 D_119530[];
@@ -77,7 +77,7 @@ void func_80224010(void) {
             PCB16(0x1A) = t2;
             PCB16(0xA) = t3;
             initResourcePools();
-            func_8022B780(gPoolConfigBuffer, 0, 0x20);
+            memsetBytes(gPoolConfigBuffer, 0, 0x20);
             p = sp68;
             if (sp6C != 0) {
                 do {

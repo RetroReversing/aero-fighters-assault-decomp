@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 s32 uvDobjAllocId(void); /* matched callee */
 void func_802D2730(void *, unsigned short); /* matched callee */
 void func_802DAEBC(u8 *); /* matched callee */
-void func_802DB0FC(u8 *); /* matched callee */
-void func_802DB238(u8 *); /* matched callee */
+void initTurretMountsA(u8 *); /* matched callee */
+void initTurretMountsB(u8 *); /* matched callee */
 void initItemSubParts(u8 *); /* matched callee */
 void func_802E5488(void *); /* matched callee */
 void func_80316F94(void *); /* matched callee */
@@ -320,10 +320,10 @@ case 28: goto switch_1_28;
             initTurretMounts(arg0);
             goto block_28;
         case 15:                                    /* switch 1 */
-            func_802DB0FC(arg0);
+            initTurretMountsA(arg0);
             goto block_28;
         case 16:                                    /* switch 1 */
-            func_802DB238(arg0);
+            initTurretMountsB(arg0);
             goto block_28;
         case 8:                                     /* switch 1 */
             initHvrTankVariant5(arg0);

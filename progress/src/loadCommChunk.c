@@ -1,5 +1,5 @@
 s32 readStreamBytes();
-s32 func_8022B780();
+s32 memsetBytes();
 u8 *func_8022B948();
 extern char D_80280B68[];
 typedef struct 
@@ -28,7 +28,7 @@ typedef struct
       readStreamBytes(&hasData, &stream, 1);
       if (hasData == 0)
       {
-        func_8022B780(entry, 0, 0x4C);
+        memsetBytes(entry, 0, 0x4C);
       }
       else
       {

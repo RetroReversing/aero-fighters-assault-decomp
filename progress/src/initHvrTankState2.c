@@ -31,15 +31,15 @@ M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80316920(s32, void *);                 /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
-extern u8 D_8032AA88;
+extern u8 gCraftSideFlag;
 
-/* Third hover tank setup: picks the model from D_8032AA88, sets its transforms, weapon mounts and tuning values, and places its two side matrices. */ void initHvrTankState2(u8 *tank) {
+/* Third hover tank setup: picks the model from gCraftSideFlag, sets its transforms, weapon mounts and tuning values, and places its two side matrices. */ void initHvrTankState2(u8 *tank) {
     void *scratch;
     void *mtxRight;
     M2C_UNK modelId;
     void *ctrlObj;
 
-    if (D_8032AA88 == 0) {
+    if (gCraftSideFlag == 0) {
         modelId = 0x70;
     } else {
         modelId = 0x73;

@@ -6,7 +6,7 @@ M2C_UNK func_802AA418(s32, M2C_UNK, void *);
 M2C_UNK func_802AAD80(s32);
 void *getAuxSlot(s32, M2C_UNK);
 M2C_UNK setSubObjectLink(void *);
-M2C_UNK func_803036F8(s32, M2C_UNK, f32);
+M2C_UNK playMusicTrack(s32, M2C_UNK, f32);
 M2C_UNK func_80309964();
 M2C_UNK func_80309A98();
 M2C_UNK setObjectAngle(void *, M2C_UNK);
@@ -36,11 +36,11 @@ typedef struct { s32 w[7]; } __repair_block7;
         M2C_FIELD(boss, s8 *, 0xC00) = 1;
         *(__repair_block7 *) &sp80[0] = *(__repair_block7 *) &D_8033E6B4;
         speedScale = (&sp80[0])[sTuningIndex];
-        func_803036F8(M2C_FIELD(boss, s32 *, 0x14) + 0x6B8, 0x13, speedScale);
+        playMusicTrack(M2C_FIELD(boss, s32 *, 0x14) + 0x6B8, 0x13, speedScale);
     } else {
         *(__repair_block7 *) &sp64[0] = *(__repair_block7 *) &D_8033E6D0;
         speedScale = (&sp64[0])[sTuningIndex];
-        func_803036F8(M2C_FIELD(boss, s32 *, 0x14) + 0x6B8, 8, speedScale);
+        playMusicTrack(M2C_FIELD(boss, s32 *, 0x14) + 0x6B8, 8, speedScale);
     }
     M2C_FIELD(boss, s8 *, 0xC00) = 1;
     bossCtl = boss + 0x70;

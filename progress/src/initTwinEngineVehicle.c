@@ -11,9 +11,9 @@ s32 uvDobjSetFlags(s32, s32);
 s32 initWeaponMount(void *, s32, void *, s32);
 s32 updateMountTargetFlag(void *, void *, void *);
 s32 func_802D515C(void *, s32, s32);
-s32 func_802DD03C(void *);
+s32 initTwinEngineParts(void *);
 s32 func_80317114(void *, s32, s32, s32, s32);
-extern u8 D_8032AA88;
+extern u8 gCraftSideFlag;
 
 /* Initializes a twin-engine vehicle: sets its body model and flags, its two engine matrices, its weapon and turret mounts, and its size and speed fields. */ void initTwinEngineVehicle(u8 *vehicle) {
     void *turretMtx;
@@ -21,7 +21,7 @@ extern u8 D_8032AA88;
     s32 modelId;
     void *model;
 
-    if (D_8032AA88 == 0) {
+    if (gCraftSideFlag == 0) {
         modelId = 0x74;
     } else {
         modelId = 0x6E;
@@ -66,6 +66,6 @@ extern u8 D_8032AA88;
     func_80316920(*(s32 *)(vehicle + 0x770), vehicle + 0x548);
     func_80316920(*(s32 *)(vehicle + 0x774), vehicle + 0x588);
     *(s8 *)(vehicle + 0x1C) = 1;
-    func_802DD03C(vehicle);
+    initTwinEngineParts(vehicle);
     *(s8 *)(vehicle + 0x968) = 1;
 }

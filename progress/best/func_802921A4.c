@@ -24,7 +24,7 @@ void func_802C5708(void *, unsigned char); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
-void func_802C57B0(void *, f32); /* matched callee */
+void setMountRange(void *, f32); /* matched callee */
 void func_802C57BC(void *, s32); /* matched callee */
 void func_802C57CC(void *, f32); /* matched callee */
 void func_802D2774(void *, unsigned char); /* matched callee */
@@ -133,7 +133,7 @@ void func_802921A4(u8 *arg0) {
         setMountYawRange(var_s0_2, 180.0f);
         setMountPitchRange(var_s0_2, 85.0f);
         setMountRollRange(var_s0_2, 0.0f);
-        func_802C57B0(var_s0_2, 975.0f);
+        setMountRange(var_s0_2, 975.0f);
         func_802C57CC(var_s0_2, 5.0f);
         M2C_FIELD(var_s1_2, f32 *, 0x2B8) = func_803096D8(300.0f, 1, 1);
         var_s4 += 0x194;
@@ -158,7 +158,7 @@ void func_802921A4(u8 *arg0) {
     setMountYawRange(temp_s0_6, 180.0f);
     setMountPitchRange(temp_s0_6, 90.0f);
     setMountRollRange(temp_s0_6, 0.0f);
-    func_802C57B0(temp_s0_6, 2000.0f);
+    setMountRange(temp_s0_6, 2000.0f);
     func_802C57CC(temp_s0_6, 5.0f);
     func_802C57BC(temp_s0_6, 0x2710);
     math_mtx4Identity(&spD0);

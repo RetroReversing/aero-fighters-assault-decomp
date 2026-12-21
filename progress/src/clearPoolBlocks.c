@@ -16,21 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022B780(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK memsetBytes(s32, M2C_UNK, s32);           /* extern */
 extern s32 gAuxPoolBuf;
 extern M2C_UNK D_80280B68;
 extern M2C_UNK gPoolConfig;
 
-void clearPoolBlocks(void) {
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 4), 0, M2C_FIELD(&gPoolConfig, u16 *, 0xA) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0xC), 0, M2C_FIELD(&gPoolConfig, u16 *, 0xC) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x14), 0, M2C_FIELD(&gPoolConfig, u16 *, 0xE) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x1C), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x10) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x24), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x12) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x2C), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x34), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x14) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x3C), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x1C) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x44), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x1A) * 4);
-    func_8022B780(M2C_FIELD(&D_80280B68, s32 *, 0x4C), 0, M2C_FIELD(&gPoolConfig, u16 *, 2) * 4);
-    func_8022B780(gAuxPoolBuf, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
+/* Zeroes the pool's blocks: each sub-buffer of D_80280B68 and gAuxPoolBuf is cleared to its count of 4-byte entries from gPoolConfig. */ void clearPoolBlocks(void) {
+    memsetBytes(M2C_FIELD(&D_80280B68, s32 *, 4), 0, M2C_FIELD(&gPoolConfig, u16 *, 0xA) * 4);
+    memsetBytes(M2C_FIELD(&D_80280B68, s32 *, 0xC), 0, M2C_FIELD(&gPoolConfig, u16 *, 0xC) * 4);
+    memsetBytes(M2C_FIELD(&D_80280B68, s32 *, 0x14), 0, M2C_FIELD(&gPoolConfig, u16 *, 0xE) * 4);
+    memsetBytes(M2C_FIELD(&D_80280B68, s32 *, 0x1C), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x10) * 4);
+    memsetBytes(M2C_FIELD(&D_80280B68, s32 *, 0x24), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x12) * 4);
+    memsetBytes(M2C_FIELD(&D_80280B68, s32 *, 0x2C), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
+    memsetBytes(M2C_FIELD(&D_80280B68, s32 *, 0x34), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x14) * 4);
+    memsetBytes(M2C_FIELD(&D_80280B68, s32 *, 0x3C), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x1C) * 4);
+    memsetBytes(M2C_FIELD(&D_80280B68, s32 *, 0x44), 0, M2C_FIELD(&gPoolConfig, u16 *, 0x1A) * 4);
+    memsetBytes(M2C_FIELD(&D_80280B68, s32 *, 0x4C), 0, M2C_FIELD(&gPoolConfig, u16 *, 2) * 4);
+    memsetBytes(gAuxPoolBuf, 0, M2C_FIELD(&gPoolConfig, u16 *, 0x16) * 4);
 }

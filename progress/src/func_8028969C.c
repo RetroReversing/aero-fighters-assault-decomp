@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 uvDobjFreeId();
-s32 func_803207A4();
+s32 updateObjSoundEmitter();
 s32 func_80320CFC();
 
 void func_8028969C(void *arg0, s32 arg1) {
@@ -30,6 +30,6 @@ int *__repair_home1 = &arg1;
             uvDobjFreeId(temp_a0);
             (*(s32 *)((s8 *)arg0 + 4)) = 0xFFFF;
         }
-        func_803207A4(arg0, 0);
+        updateObjSoundEmitter(arg0, 0);
     }
 }

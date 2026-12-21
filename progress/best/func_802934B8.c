@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_802344F4(float, s32, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_803036F8(s32, s32, s32);     /* extern */
+s32 playMusicTrack(s32, s32, s32);     /* extern */
 extern s32 D_80323950;
 extern f32 D_80347DA0[];
 extern u8 sTuningIndex;
@@ -68,7 +68,7 @@ s32 func_802934B8(void *arg0_in, f32 arg1, s32 arg2) {
     }
     if ((arg1 > 1.5f) && (((__repair_record_arg0*)arg0_in)->field_B4 == 0)) {
       s32 sp38[16];
-        *(__repair_block7 *) &sp38[0] = *(__repair_block7 *) &D_80323950;{ s32 *__repair_address; __repair_address = &sp38[0]; func_803036F8(((__repair_record_arg0*)arg0_in)->field_74 + 0x6B8, 1, (__repair_address)[sTuningIndex]); __repair_address = 0; }
+        *(__repair_block7 *) &sp38[0] = *(__repair_block7 *) &D_80323950;{ s32 *__repair_address; __repair_address = &sp38[0]; playMusicTrack(((__repair_record_arg0*)arg0_in)->field_74 + 0x6B8, 1, (__repair_address)[sTuningIndex]); __repair_address = 0; }
         ((__repair_record_arg0*)arg0_in)->field_B4 = 1U;
     }
     return sp5C;

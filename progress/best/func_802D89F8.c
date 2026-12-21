@@ -5,7 +5,7 @@ s32 spawnVehiclePartSet(void *);
 s32 initTwinGunMounts();
 s32 func_802D8194(void *);
 s32 initMenuObjects(void *);
-s32 func_803036F8(s32, s32, s32);
+s32 playMusicTrack(s32, s32, s32);
 s32 func_80309964();
 s32 func_80309A98();
 s32 setObjectAngle(void *, s32);
@@ -29,10 +29,10 @@ s32 func_802D89F8(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
         spawnVehiclePartSet(arg0);
         initMenuObjects(arg0);
         sp44 = D_80327978;
-        func_803036F8(*(s32 *)((s8 *)arg0 + 0x14) + 0x6B8, 6, sp44.w[sTuningIndex]);
+        playMusicTrack(*(s32 *)((s8 *)arg0 + 0x14) + 0x6B8, 6, sp44.w[sTuningIndex]);
     } else {
         sp28 = D_80327994;
-        func_803036F8(*(s32 *)((s8 *)arg0 + 0x14) + 0x6B8, 0x13, sp28.w[sTuningIndex]);
+        playMusicTrack(*(s32 *)((s8 *)arg0 + 0x14) + 0x6B8, 0x13, sp28.w[sTuningIndex]);
     }
     temp_v0 = *(void **)((s8 *)arg3 + 0x1A0);
     ((void (*)(s8 *, s32))(*(s32 *)((s8 *)temp_v0 + 0xB4)))((s8 *)(*(s16 *)((s8 *)temp_v0 + 0xB0)) + (s32)arg3, 4);

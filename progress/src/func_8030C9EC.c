@@ -1,14 +1,14 @@
-/* Draft from identical target func_8030C934, retargeted and judged independently. */
+/* Draft from identical target maskFlagByMode, retargeted and judged independently. */
 extern u8 sGameMode;
 extern u8 D_80348BAD;
 extern u8 D_80348BAE;
 extern u8 D_80348BAF;
 extern u8 D_80348BB0;
-extern u8 func_8030CEA8(u8);
+extern u8 getModeMask(u8);
 
 void func_8030C9EC(u8 arg0) {
     u8 v;
-    v = func_8030CEA8(sGameMode);
+    v = getModeMask(sGameMode);
     if (v < 0x21) {
         switch (arg0) {
         case 3:

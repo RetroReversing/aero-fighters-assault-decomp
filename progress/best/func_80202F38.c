@@ -2,7 +2,7 @@ s32 alSndpGetState();
 s32 func_802011D0();
 s32 startEmitterVoice();
 s32 func_80203464();
-s32 func_802037EC();
+s32 dumpEmitterDebug();
 s32 fault_assert();
 s32 func_80234E90();
 extern void *gSfxPlayer;
@@ -41,7 +41,7 @@ void func_80202F38(void)
     do
     {
       func_802011D0(sFmtPlayingObject, (s32) (*((u8 *) var_s3)));
-      func_802037EC(*((u8 *) var_s3));
+      dumpEmitterDebug(*((u8 *) var_s3));
       temp_s2 = *((u8 *) var_s3);
       var_v0 = *((s32 *) (((char *) (((unsigned) gEmitterPool) + (temp_s2 * 0xB4))) + 0xA0));
       if (var_v0 == 0)

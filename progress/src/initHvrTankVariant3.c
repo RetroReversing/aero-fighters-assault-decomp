@@ -32,7 +32,7 @@ M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80316920(s32, void *);                 /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
-extern u8 D_8032AA88;
+extern u8 gCraftSideFlag;
 
 /* Sets up the third hover tank variant (model 0x71 when the global at 0x8032AA88 is 0, else 0x6F): binds the model, configures the motion object and weapon mounts, places the side mount matrices and sets the ready flag at +0x968. */ /* Sets up the third hover tank variant (model 0x6F, or 0x71 when the second-controller flag is clear): binds the model, configures the motion object and weapon mounts, places the side mount matrices and marks the tank ready. */ void initHvrTankVariant3(u8 *hvrTank) {
     void *sp2C;
@@ -40,7 +40,7 @@ extern u8 D_8032AA88;
     M2C_UNK modelId;
     void *motionObj;
 
-    if (D_8032AA88 == 0) {
+    if (gCraftSideFlag == 0) {
         modelId = 0x71;
     } else {
         modelId = 0x6F;

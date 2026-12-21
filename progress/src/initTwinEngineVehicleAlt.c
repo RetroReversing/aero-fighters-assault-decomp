@@ -32,7 +32,7 @@ M2C_UNK func_80316920(s32, void *);                 /* extern */
 M2C_UNK func_80316940(s32);                         /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
-extern u8 D_8032AA88;
+extern u8 gCraftSideFlag;
 extern f32 D_80343B54;
 
 /* Initializes the alternate twin-engine vehicle: sets its body model and flags, its two engine matrices, its weapon and turret mounts, and its size and speed fields. */ void initTwinEngineVehicleAlt(u8 *vehicle) {
@@ -41,7 +41,7 @@ extern f32 D_80343B54;
     M2C_UNK modelId;
     void *model;
 
-    if (D_8032AA88 == 0) {
+    if (gCraftSideFlag == 0) {
         modelId = 0x6D;
     } else {
         modelId = 0x72;

@@ -23,7 +23,7 @@ s32 func_80308F78(s32, s32, s32);
 f32 func_803096D8(f32, s32, s32);
 s32 func_80309B08(s32, s32, s32);
 s32 func_80318F88(void *, s32);
-extern s8 D_8032AA88;
+extern s8 gCraftSideFlag;
 extern f32 D_8033FD64;
 extern f32 D_8033FD68[];
 extern f32 D_8033FD6C;
@@ -129,7 +129,7 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     {
       var_t0 = 0;
     }
-    D_8032AA88 = var_t0;
+    gCraftSideFlag = var_t0;
     *(void **)(arg0 + 0x5B18) = func_80295B30(arg0, 2, sp97);
     func_80309B08(0, 0, 0);
     return 1;

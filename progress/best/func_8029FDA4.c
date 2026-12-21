@@ -10,7 +10,7 @@ s32 func_80309D2C(void);
 f32 randomUnitFloat();
 s32 func_8029FB20(void *);
 f32 func_802AEE88(u8 *, s32, s32);
-s32 func_803207A4(void *, s32);
+s32 updateObjSoundEmitter(void *, s32);
 s32 updateActorShadow(void *, s32, void *);
 extern u8 sGameMode;
 extern u8 *sGameState;
@@ -83,7 +83,7 @@ s32 __repair_phase_sp7C;
     sp6C = temp_a0;
     mtxTranslateBy(temp_a0, 0.0f, (((Rec_func_8029FDA4_arg0 *) arg0)->m300) * arg2, 0.0f);
     if ((((Rec_func_8029FDA4_arg0 *) arg0)->m58) < (((Rec_func_8029FDA4_arg0 *) arg0)->m5C)) {
-        func_803207A4(arg0, 0);
+        updateObjSoundEmitter(arg0, 0);
         updateActorShadow(arg0, 0, sp6C);
         spE7 = 0;
     }

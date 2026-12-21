@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 copyStreamData();
-s32 func_8022B780();
+s32 memsetBytes();
 s32 func_80231CC4();
 s32 initGameSystems();
 extern char D_118690[];
@@ -24,7 +24,7 @@ extern char D_80349530[];
 extern s32 func_80287430;
 
 void func_80231630(s32 arg0) {
-    func_8022B780(D_803233C0, 0, D_80349530 - D_803233C0);
+    memsetBytes(D_803233C0, 0, D_80349530 - D_803233C0);
     copyStreamData(&func_80287430, D_57D20, D_118690 - D_57D20);
     gPoolInitFlag = 0;
     func_80231CC4();

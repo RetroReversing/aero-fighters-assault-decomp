@@ -1,6 +1,6 @@
 s32 debugPrintf();
 s32 func_80233AB8();
-s32 func_80233BA0();
+s32 initSpriteRenderState();
 s32 func_802341E0();
 extern void *gChanState;
 extern char sUvSprtPropsInvalidIdMsg[];
@@ -94,7 +94,7 @@ void func_802344F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
                     *(s16 *)(spr + 0xC) = 0xFFF;
                 } else {
                     func_80233AB8(spr, tex);
-                    func_80233BA0(spr, tex);
+                    initSpriteRenderState(spr, tex);
                 }
             }
             break;

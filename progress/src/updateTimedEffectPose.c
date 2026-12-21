@@ -8,7 +8,7 @@ s32 getEntityPartMatrix(s32, s32, void *);
 s32 func_802AB26C(s32, s32, void *, s32);
 s32 lockOnTarget(s32, void *, void *, s32, f32, s32, s32);
 s32 getActorWorldMatrix(void *, void *);
-s32 func_803207A4(void *, s32);
+s32 updateObjSoundEmitter(void *, s32);
 s32 updateActorShadow(void *, s32, void *);
 extern s32 sGameState;
 
@@ -22,7 +22,7 @@ extern s32 sGameState;
     alive = 1;
     *(f32 *)((s8 *)effect + 0x5C) = *(f32 *)((s8 *)effect + 0x5C) + dt;
     if (*(f32 *)((s8 *)effect + 0x58) < *(f32 *)((s8 *)effect + 0x5C)) {
-        func_803207A4(effect, 0);
+        updateObjSoundEmitter(effect, 0);
         updateActorShadow(effect, 0, poseMtx);
         alive = 0;
     } else {
