@@ -5562,15 +5562,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:327cfdfa35a57212d2ac101cfac8fe645d8de15f2c20a8b032c5834fa3932259"
  },
  {
-  "function": "func_802C12FC",
-  "text": "Not matched. Best saved is the machine-draft-based C (1767 at its revision). My rewrite scored 2473 (46%). Facts established from the target: 8 params; arg2/arg3 are f32 in $f12/$f14 (mtc1 a2->f12, a3->f14); arg4/arg5 are f32 at caller stack 0x30/0x34; arg6 at 0x38; arg7 (pointer) at 0x3C. Frame 0x20 with ra at 0x14 and a1 spilled to 0x24. The target copies arg0 through the stack (sw a0,0x20; lw a3,0x20) so the body uses a3 as the base, and sp18 (temp a1 = arg0+0x88) is spilled to 0x18 across the first call; func_802D0154 takes the 0x130/0x134 floats as integer bits (lw into a1), so declare its 2nd param s32 and pass the field integer-loaded. Remaining diff with my rewrite: frame 0x28 vs 0x20 and base register a0 vs a3. Next step: restore saved_best, then try a variant where arg0 is first copied to a local (e.g. s32 base = arg0 via spill) to force the a3 base and the 0x20 frame; keep the 0x30/0x34 stack loads and the float-to-integer 0x130 pass.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796607358.8817248,
-  "score_before": 2850,
-  "score_after": 2473,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
   "function": "heapFreeBlock",
   "text": "Best this session 510 (89%), register-only + one missing insn. Target shape: prologue `sw a0,0(sp)`; first block loads temp=v0->8 into a0 BEFORE sh of v0+2=1; second block keeps a1=v0->0xC as the null/flag test and uses `addiu v1,a1,4` as field ptr for lw/sw (lw t6,(v1); sw t9,(v1)). My C puts first pointer in v1 and has no separate v1=a1+4 pointer (47 vs 48 insns). Tried: s8* rewrite, reordering load before sh, separate s32 *temp_v1 = temp_a1+4 (all still 510). Next step: write second block so the pointer v1 = (s32*)(temp_a1+4) is the only one used for lw/sw (and check the lh uses a1 not v1), and try a scalar temp for v0->8 declared after the sh to shift register allocation.",
   "by": "api-claude-haiku-5-5-20",
@@ -5580,7 +5571,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "Best 1035 (revision 578d6289d63c92733b2f): first ~38 insns match; mismatch is the final select block. Target has NO cvt at all: final else is `arg1 + ((arg2*temp_fv1)*arg3)` with arg2 used directly as f32 (the draft's (s32)(double)arg2 cast is wrong, but removing it alone gives 1710 because the earlier structure changes). Target final block: c.lt.s f16(var_ft4_2), f2(var_fv1); bc1f -> else (mul.s ft3=arg2*fv0, mul by arg3, add.s to arg1); then-branch mov.s fa1,fa0 (arg0). Tried: swapping if/else order with cast (1490), dropping cast (1710). Next step: keep the 1035 first part, replace only the final `arg1 + ...` with a float-only expression and try the `if (var_ft4_2 < var_fv1)` with the else computed as `arg1 + arg2 * temp_fv1 * arg3` (no cast) on the 1035 revision via compile_patch, not a full rewrite.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796607523.5973618,
@@ -6942,14 +6933,6 @@
   "created_at": 1796474167.869388,
   "score_before": 1689,
   "score_after": 3075
- },
- {
-  "function": "func_802C12FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1771 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2850 under its own settings (the saved C: 1767); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474181.89661,
-  "score_before": 1767,
-  "score_after": 1771
  },
  {
   "function": "scaleByLevelGap",
@@ -11313,7 +11296,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "Not matched. My clean rewrite (f32 mtx[16] local, plain float-abs via if/neg, clamp via else-if) scores 2978 (saved best 1766 from the earlier draft). Remaining diffs: frame 0xA0 target vs 0xA8 mine; the abs(temp) branch shape: target uses bc1fl/neg.s/b/mov.s (delay-slot branch form), mine uses an extra mov.s + bc1f; also register order of D_8033FDA0 (target loads it into f12, mine into f14). Next step: reproduce the target's abs as `temp = (x > 0.0f) ? x : -x` style with the else arm first, and shrink the frame by 8 by dropping one of the sp5C..sp50 locals (the target stores sp5C at 0x5C, so sp50 is likely not a separate stack slot).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796654752.282131,
@@ -18357,15 +18340,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:327cfdfa35a57212d2ac101cfac8fe645d8de15f2c20a8b032c5834fa3932259"
  },
  {
-  "function": "func_802C12FC",
-  "text": "Signature facts from asm: a0=arg0 object, a1=arg1 (spilled 0x24), a2=arg2 f32 (mtc1 a2->f12), a3=arg3 f32 (mtc1 a3->f14), arg4 f32 at caller 0x30, arg5 f32 at 0x34, arg6 s32 at 0x38, arg7 ptr at 0x3C; frame 0x20. Target's object pointer is reloaded into a3 via `sw a0,0x20(sp); lw a3,0x20(sp)` after `mtc1 a3,f14` (the arg0_in/arg0 copy trick reproduces the spill but not the frame). Best attempt in this session: 1740 saved (draft); my cleaner rewrites: 2210 (no copy), 1919 (arg0_in copy trick), 2224. The frame is 0x28 in ours, target 0x20, and our stack args shift by 8 (arg4 at 0x38) - so an extra 8 bytes of frame/outgoing locals is being created; check whether `temp_a1` should be a s32 and whether the (s8*) address math on arg7 forces an extra temp. Next step: compile the arg0_in copy version and drop `temp_a1` (use `(s8*)arg0+0x88` inline in both calls) to see if the frame drops to 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796681702.760013,
-  "score_before": 2473,
-  "score_after": 1919,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
   "function": "heapFreeBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). No new compiles. Start from the saved best (510, register-only plus one missing insn). Next step: follow the earlier handoff: keep the first pointer load into a0 before the sh of v0+2=1, and create a separate `v1 = a1 + 4` field pointer for the lw/sw in the second block so the instruction count matches (48 insns).",
   "by": "api-claude-haiku-5-5-20",
@@ -18374,7 +18348,7 @@
   "score_after": 270
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "Removing the (s32)(double) cast from the final else (arg2 used directly) gave 1710, worse than the saved 1035 at revision 578d6289d63c92733b2f; the target's first block computes sub.s f2 before the branch and the final select reloads arg2 via lwc1 8($sp), which the current C does not reproduce. Session budget nearly used; no further compiles. Next step: start from saved best 578d6289d63c92733b2f (not the 1710 variant) and restructure only the final select so var_fv1 is computed as |arg2*temp_fv1*arg3| before the compare, matching the target's mul.s with f8 from the 8($sp) spill.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796681721.958081,
@@ -22309,14 +22283,6 @@
   "score_after": 122
  },
  {
-  "function": "func_802C12FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for turn budget). Next step: rebuild the signature from the handoff (a2/a3/arg4/arg5 are f32, arg6 s32, arg7 pointer; frame 0x20; object pointer spilled and reloaded into a3 around mtc1 a3,f14) and compile once with D_80341AD8 declared as f32.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696862.868201,
-  "score_before": 1740,
-  "score_after": 1740
- },
- {
   "function": "heapFreeBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for turn budget). Next step: start from the best saved C (510) and create a separate `v1 = a1 + 4` field pointer for the second block's lw/sw, keeping the first pointer load into a0 before the sh of v0+2=1.",
   "by": "api-claude-haiku-5-5-20",
@@ -22325,7 +22291,7 @@
   "score_after": 270
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for turn budget). Next step: start from saved best revision 578d6289d63c92733b2f (score 1035), drop the (s32)(double) cast in the final else (arg2 used directly as f32), and keep the first-block sub.s before the branch; the final select must reload arg2 via lwc1 8($sp).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796696869.8607821,
@@ -23261,15 +23227,6 @@
   "score_after": 122
  },
  {
-  "function": "func_802C12FC",
-  "text": "Not matched. Best remains saved_best (score 1740, arg0_in/arg0 copy trick, sp18/temp_a1 locals). Findings: target frame is 0x20 (ra at 0x14, one spill at 0x18 = temp_a1 = arg0+0x88 passed as a1 to the spill slot). Caller homes: sw a0,0x20(sp) and reload 'lw a3,0x20(sp)' right after mtc1 a3,f14, i.e. object pointer is reloaded into a3 for the stores. Clean rewrite (no arg0_in, no temp/__base locals, direct D_80341AD8, temp_a1 for both calls) scores 2325 with frame 0x30 mismatch and a0/a3 register swap; the 0x30 frame comes from extra locals. try_local_repairs families gave nothing better (arg-order variant 1888, others worse). Next step: find a C shape that spills arg0 to its home and reloads it into a3 (try arg0 copy into a local declared after temp_a1 and use a3-typed object pointer for the stores), keep frame at 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765093.795864,
-  "score_before": 1919,
-  "score_after": 1740,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
   "function": "heapFreeBlock",
   "text": "Not matched. Best in this session: 520 (revision 7858a12271e9e7ccf871 or 463c3796fd3ccb69e43d; source = s8 *v0 = arg1-0x10, void *a0/a1/t4 locals, if (a0 != NULL && ...) blocks). Remaining diff: IDO puts the first pointer (v0+8) into v1 instead of a0, so everything shifts (lw v1,8(v0) vs target lw a0,8(v0); second pointer goes into a0 instead of a1). Target also computes addiu at,0x7373 before addiu v0,a1,-0x10. Tried: a1/a0 declaration order (no change), v0 declared last (no change), arg0 as void* reassigned (715, worse), `if (x)` vs `x != NULL` (no change), v1 = a1+4 field pointer (no change). Next step: try declaring the first-stage pointer as the nested-deref CSE trick (second pointer `*(void**)(*(void**)(v0+0xC)+8)` declared first, then a0 = *(void**)(v0+8)), or make arg1 the carrier for the second pointer (arg1 = v0->0xC) so the a1 register is used, to push the first pointer into a0.",
   "by": "api-claude-haiku-5-5-20",
@@ -23279,7 +23236,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "Not matched. Best = 1035 at revision 578d6289d63c92733b2f (cast form: var_fa1 = arg1 + ((((s32)((double)arg2)) * temp_fv1) * arg3)). Removing the cast (revision d70a149c3428c79d1b91) gives 1710: IDO then CSEs arg2*temp_fv1*arg3 with temp_ft5, but target recomputes it in the final branch (mul.s ft3,ft2,fv0 with arg2 reloaded from 8(sp) and arg3 from 0xC(sp)) and reorders the first block (bc1f .L24 with sub.s f2 before branch, mov.s f0,f2). Remaining 1035 diff: bc1fl vs bc1f near the first compare, cvt.d.s/trunc.w.d extra instructions from the cast being emitted in the wrong place, and final mov.s $f14 vs $f2 register choice. Target final else: arg1 is already in fa1 (add.s fa1,fa1,ft1), if-branch does mov.s fa1,fa0. Next step: keep the cast form at 578d, and try a non-CSE-able recompute for the final product (e.g. store arg2 into a second local f32 before the else, or compute the final product via a volatile-free separate local `f32 a2b = arg2;`) so temp_ft5 is not reused.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796765174.616104,
@@ -26839,14 +26796,6 @@
   "score_after": 122
  },
  {
-  "function": "func_802C12FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Best 1740 (saved_best). Next step: rebuild the signature from the prior handoff (a2/a3/arg4/arg5 f32, arg6 s32, arg7 pointer; frame 0x20; object pointer spilled and reloaded into a3 around mtc1 a3,f14), declare D_80341AD8 as f32 in the header, and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796776283.9060218,
-  "score_before": 1740,
-  "score_after": 1740
- },
- {
   "function": "heapFreeBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Best 520 at revision 7858a12271e9e7ccf871 (or 463c3796fd3ccb69e43d). Remaining diff: IDO loads first pointer (v0+8) into v1 instead of a0, shifting registers. Next step: from the 520 source, create a separate `v1 = a1 + 4` field pointer for the second block's lw/sw and keep the first pointer load into a0 before the sh of v0+2=1.",
   "by": "api-claude-haiku-5-5-20",
@@ -26855,7 +26804,7 @@
   "score_after": 270
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "Not matched. Saved best remains 1035 at revision 578d6289d63c92733b2f (cast form). Removing the (s32)(double) cast gives 1710 (rev 128d2530...): the compiler CSEs arg2*temp_fv1*arg3 into temp_ft5 and the first block's branch shape (bc1f .L24 with sub.s into $f2 before the branch, then mov.s $f0,$f2) differs from the target. Target's first block computes temp_fv1 once in $f2 and the final select reloads arg2 from 8($sp) with mul.s against $f0. Structure of the if/else chain differs in branch orientation (target uses b .L28 / bc1fl forms). Next step: from saved best 578d6289..., restructure the first abs-value if so the sub.s result lands in $f2 before the bc1f (e.g. compute temp_fv1 inside the first branch test), then try try_local_repairs with branch_orientation family. Low confidence; this is a multi-select float function.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796776327.92559,
@@ -30898,7 +30847,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "Not matched. Saved best (1066, m2c-style C) is the best starting point. My clean rewrite (f32 abs via if/else, clamp via else-if, sp60 as s32[4][4]) scores 3634: frame 0xB0 vs target 0xA0, and the abs branch shape differs (target: c.lt.s with bc1fl/neg.s/b/mov.s delay-slot form; mine: bc1f + extra mov.s), plus f12/f14 register choice for D_8033FDA0. Moving the sp60 declaration (f32[16] or s32[16], first or after sp38) on the saved best: 1078 (frame becomes 0x80 with f32[16]); declaring it twice fails to compile. Target matrix is at sp+0x60 (addiu a0,sp,0x60 x3); mine at 0x70. Next step: find declarations that give the target layout (matrix at 0x60, sp5C..sp50 floats below it, frame 0xA0) and then try writing the abs as `if (x < 0) x = -x;` with the value kept in the same var as the earlier sp5C multiply.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796790673.572562,
@@ -34692,15 +34641,6 @@
   "score_after": 122
  },
  {
-  "function": "func_802C12FC",
-  "text": "Not matched. Best 1733 at revision 316b01d3ee6b31b5d1d2: clean signature (void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, void *arg7), direct stores via (u8*)arg0+off, local `f32 f = D_80341AD8;` (frame 0x28, target 0x20). Target: arg0 spilled to 0x20(sp) and reloaded into a3 after mtc1 a3,f14; arg7 reloaded from 0x3C(sp) into a0; the global is loaded with lui/lwc1 %lo directly (no addiu base). Using D_80341AD8 directly in the expression gives 2320 (worse; register picks wrong). Tried: saved_best 1740 source (__base pointer, arg0_in copy) also not matched. Next step: find a form that drops the extra 8-byte frame (e.g. local f32 of the global, but declared so that stack is 0x20) and forces arg0 spill/reload into a3.\nclean stores via (u8*)arg0 + off, with local f32 f = D_80341AD8 for the scale\nscore 1733; frame 0x28 instead of 0x20; arg0 not spilled/reloaded into a3",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801955.093351,
-  "score_before": 1740,
-  "score_after": 1733,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
   "function": "heapFreeBlock",
   "text": "Not matched. Best 510 at revision 06951531e4f70cfd9d2a (m2c-style temp_v0/temp_a0/temp_a1 with *(T*)((s8*)p+off) accesses; saved_best 270 is from an earlier session, not reverified). Remaining diff: IDO allocates first pointer (v0+8) to v1 where target uses a0, and second pointer lw a1,0xC(v0) where target uses a1 and v1 is the field address addiu v1,a1,4 (used for lw/sw at offset 0). Tried, all no gain: declaration reorder of temp_a0/temp_a1 (3 variants, 510); (s32)-cast of the first load (510); s8 *fp = temp_a1+4 block for the second field update (worse, 855); early-load repairs (870/1025/540). Next step: write the second block's field access through an explicit pointer `void *f = (s8*)temp_a1 + 4;` at the top of the block, and/or keep v0+8 in a named local declared after temp_a1 use, so that the first load gets a0; or try compiler_experiments with the 510 source.",
   "by": "api-claude-haiku-5-5-20",
@@ -34744,7 +34684,7 @@
   "score_after": 265
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget reached); no new compile. Saved best 1035 (rev 578d6289d63c92733b2f, cast form). Carry-over from prior handoff: removing the (s32)(double) cast gives 1710 because IDO CSEs arg2*temp_fv1*arg3 into temp_ft5; the target recomputes it in the final branch (mul.s with arg2 reloaded from 8(sp), arg3 from 0xC(sp)) and orders the first block differently. Next step: keep the cast form and try computing the final-branch product inline (not via temp_ft5) so it is not CSEd, and check the bc1f block order with compile_variants.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796802101.100287,
@@ -35088,15 +35028,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:327cfdfa35a57212d2ac101cfac8fe645d8de15f2c20a8b032c5834fa3932259"
  },
  {
-  "function": "func_802C12FC",
-  "text": "Best now 1732 at revision db6664ddb86b8ef8ab70 (u8 *obj = arg0 copy, temp_a1 = obj+0x88, f local). Target frame is 0x20 (sw a0 goes to its caller home slot 0x20(sp), reloaded into a3 = object pointer; arg4/arg5/arg6/arg7 read at 0x30/0x34/0x38/0x3C); ours frame 0x28 so stack-stack params are off by 8. Target also uses a3 as object ptr after a3 is consumed by mtc1 (arg3 read first). Remaining diffs: frame size, operand swaps (arg2/arg3 store order: target stores arg3 to 0x54 then arg2 to 0x84 with arg3 in f14), a0/a3 register roles, f0 vs f2 for the global load (target loads global into $f2). Tried: obj-copy variant (1732), plain local f (1733). Next step: make the object pointer a3 by doing the float reads before a pointer copy (e.g. store arg3 via a float temp, then obj = arg0 declared after) and check whether the 0x20 frame drops; or try the global loaded into a separate f32 local declared after the stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803006.686335,
-  "score_before": 1733,
-  "score_after": 1732,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
   "function": "releaseStageByKind",
   "text": "Best stays saved revision 883fe530898cde2b2bdc (score 150). Target: lbu t6,0x1b(a0); sltiu at,t6,4; beqz at,default; sll; lui %hi(D_803427E4); addu; lw; jr t6 \u2014 a 4-entry jump table (cases 0..3, default = return with ra reload). Tried this session: removing `case 4:` (leaves 4 labels -> beq chain, score 1645; the compiler needs a 5th label to choose the table, but any 5th label with value 4 gives sltiu 5). Earlier notes: wrapping in if (t<4) gives slti/beql chain (2015). Next step: find a 5th case label/dummy that keeps the range at 0..3 (e.g. a case on a value that the switch treats as in-range, or a switch on an unsigned temp like `u32 t = arg0[0x1B]` with `case 0..3` plus a non-range dummy) and check the sltiu immediate; otherwise accept 150 as the best.",
   "by": "api-claude-haiku-5-5-20",
@@ -35122,7 +35053,7 @@
   "score_after": 5
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the target (session capacity). Target is a float abs/compare select chain: first block computes temp_fv1 = arg0-arg1 once and branches via bc1f with mov.s/neg.s, then temp_ft5 = arg2*temp_fv1*arg3 is recomputed in the final branch (mul.s with arg2 reloaded from 8(sp)) rather than CSE'd. Saved best 1035 (cast form) per prior notes; removing the (s32)(double) cast gives 1710. Next step: write the final-branch expression as a separate recomputation (e.g. `arg2 * temp_fv1 * arg3` inline in the else arm) and compare the first block's register use for the bc1f shape.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796803106.2116601,
@@ -35455,14 +35386,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:327cfdfa35a57212d2ac101cfac8fe645d8de15f2c20a8b032c5834fa3932259"
  },
  {
-  "function": "func_802C12FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Saved best 1732 (rev db6664ddb86b8ef8ab70) stands. Next step: declare D_80341AD8 as f32 in the header, then rebuild the signature per the prior handoff (a2/a3/arg4/arg5 f32, arg6 s32, arg7 pointer; target frame 0x20, object pointer spilled and reloaded into a3 around mtc1 a3,f14).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803915.122464,
-  "score_before": 1732,
-  "score_after": 1732
- },
- {
   "function": "advanceSlideTimer",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Saved best 1528 (rev 9a4fc83f7347b90a1d4c) stands. Next step: use p = arg0 + 0x7FFF and index p[0x6DB7] directly, with no var_s0 hoist before the if, so the a1 spill and frame 0x28 match.",
   "by": "api-claude-haiku-5-5-20",
@@ -35537,7 +35460,7 @@
   "score_after": 5
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for capacity). Saved best ~1035 (cast form). Next step: compile the saved C once and try the recompute-in-final-branch shape: write the last term as (arg2 * temp_fv1) * arg3 inline in the var_fa1 else-branch so IDO does not CSE temp_ft5, keeping the (s32)(double) cast; the target reloads arg2 from the stack in that branch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796804023.45225,
@@ -35856,15 +35779,6 @@
   "created_at": 1796804815.9342139,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_802C12FC",
-  "text": "Not matched. Saved best stays 1732 (rev db6664ddb86b8ef8ab70: obj = arg0 copy, f local, temp_a1 = obj+0x88). Target frame is 0x20: arg0 is spilled to its home slot 0x20(sp), reloaded into a3 (obj lives in a3 after arg3 is consumed by mtc1). Tried: (1) dropping locals and using (u8*)arg0 directly -> 2320 (worse; regalloc puts obj in a0 and arg7 in a2). (2) adding `void **home = &arg0;` to the saved best -> frame 0x30, 2316. Neither matches the home-slot spill. Next step: try forcing arg0 into its home slot with an address-taken use placed AFTER the first float stores (not before), or try_local_repairs spill_normalization on the saved best rather than a new frame-size hack.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804856.824485,
-  "score_before": 1732,
-  "score_after": 1732,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
  },
  {
   "function": "advanceSlideTimer",
@@ -40372,7 +40286,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca8170f32fae565ead749d3f5456fb2da2a54b22495d9b48f4caf58767d88e37"
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "Saved best 1066 (m2c-style, M2C_UNK sp60) still best; the ido-5.3 profile also gives 1066. Found: the matrix local must be an array: `f32 sp60[16];` (rev 16b9035fa2739d576b47, score 1078 under own profile, 12 worse only because the rest of the frame is off). With it, our frame is 0xC0 vs target 0xA0 and mtx sits at sp+0x7C instead of target sp+0x60, so ~0x1C extra bytes of locals sit between the outgoing area and the matrix (suspect sp38 int local and sp50-sp5C floats being spilled into separate slots). Target: ra 0x34, s0 0x30, sp5C/58/54/50 floats, sp38 int, mtx at 0x60..0x9F. Branch shape for abs(): target uses c.lt.s + bc1fl + neg.s + b + mov.s (delay-slot form) and mtc1 $at,$f14 for 1.0 (register choice f2/f0 swapped vs ours). Next step: try declaring the 4 float spill locals (sp50..sp5C) and sp38 AFTER sp60[16] in the declaration list, to get mtx to 0x60 and frame to 0xA0.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796817146.1546812,
@@ -43599,14 +43513,6 @@
   "score_after": 122
  },
  {
-  "function": "func_802C12FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for context budget, no compile. Saved best 1732 (rev db6664ddb86b8ef8ab70) stands. Next step: declare D_80341AD8 as f32 in the header (current compile error is an undefined symbol), then rebuild the signature per the prior handoff (target frame 0x20; object pointer spilled and reloaded into a3 around mtc1 a3,f14).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827379.385808,
-  "score_before": 1732,
-  "score_after": 1732
- },
- {
   "function": "heapFreeBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for context budget, no compile. Best 510 at rev 06951531e4f70cfd9d2a (saved_best 270 from an earlier session). Next step: from the 520 source (rev 7858a12271e9e7ccf871), create a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0.",
   "by": "api-claude-haiku-5-5-20",
@@ -43615,7 +43521,7 @@
   "score_after": 270
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for capacity, no compile. Saved best ~1035 (cast form). Next step: compile the saved C once and try the recompute-in-final-branch shape: write the last term as (arg2 * temp_fv1) * arg3 inline in the var_fa1 else-branch so IDO does not CSE temp_ft5, keeping the (s32)(double) cast. Also D_80342A34 is undefined in the current header (declare as f32).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796827385.779399,
@@ -45951,14 +45857,6 @@
   "score_after": 122
  },
  {
-  "function": "func_802C12FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used; no compile). Saved best 1732 at rev db6664ddb86b8ef8ab70; the displayed candidate (rev 5b71062005a18baf705a) fails to compile on undefined D_80341AD8. Next step: declare D_80341AD8 as f32 in the header, then rebuild the signature per the prior handoff (target frame 0x20, arg0 spilled to 0x20(sp) and reloaded into a3).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832780.73155,
-  "score_before": 1521,
-  "score_after": 1521
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the temp_v0 form with `extern u8 D_80348B50[]` and `((s16 *)(arg0 + 0xC0))[temp_v0]` scores 60 (97.6%), confirmed this session by try_compiler. Remaining diff: 2 reordered ops. Target does sll, addu, sh $t9,0xce($a0), lh; ours stores sh before addu. Not exact. Next step: keep the sh of temp_v0 after the addu (e.g. index via a pointer temp computed before the store), under ido-5.3.",
   "by": "api-claude-haiku-5-5-20",
@@ -45975,7 +45873,7 @@
   "score_after": 270
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used; no compile). Saved best about 1035 (cast form). The displayed candidate fails to compile on undefined D_80342A34; declare it as f32 in the header first. Next step: compile the saved C and try the recompute-in-final-branch shape: write the last term as (arg2 * temp_fv1) * arg3 inline in the var_fa1 else-branch so IDO does not CSE temp_ft5, keeping the (s32)(double) cast.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796832795.0340412,
@@ -46474,15 +46372,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:327cfdfa35a57212d2ac101cfac8fe645d8de15f2c20a8b032c5834fa3932259"
  },
  {
-  "function": "func_802C12FC",
-  "text": "Not matched. Best measured: rev db6664ddb86b8ef8ab70 (1732; local repairs reached 1740). The displayed C (rev 5b71062005a1) compiled as rev 01e2708d3abe at 1521 with the wrong signature: the target has frame 0x20, arg0 spilled to 0x20($sp) and reloaded into a3 before the stores, and the float args arrive in $a3/$f14 and $a2/$f12 in the opposite order from mine. The arguments need reordering in the signature (arg0, then the float pair as arg2/arg3 with the object pointer in a3 after a spill). Next step: from rev db6664ddb86b8ef8ab70, fix the signature so the first float is the $f14 argument (target stores $f14 to 0x54 and $f12 to 0x84), then re-check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833851.644709,
-  "score_before": 1732,
-  "score_after": 1521,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
   "function": "heapFreeBlock",
   "text": "Not matched. Best measured is saved_best 270 (the m2c draft itself, rev 663a2773a9a6967d6d02). The hand-written version with explicit *(s8*) derefs and a v1 pointer (rev 35fae23f14f0530ff152, also bb13a2109abc08669847) scores 510: row-9 regalloc puts the first loaded pointer (temp_a0, lw 8($v0)) into v1 instead of a0, and the 'a1+4' second block differs. Tried: v1 = a1+4 pointer for second block (no change, still 510). Next step: from the 270 draft, keep temp_a0 as the first variable to hold the 8($v0) load and use a separate s32 *v1 = (s8*)temp_a1+4 only in the second block; try declaring temp_a1 before temp_a0 to swap virtual-register creation order.",
   "by": "api-claude-haiku-5-5-20",
@@ -46492,7 +46381,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "Compiled the saved cast-form C once (declared D_80342A34 as a global f32 in the source): score 1035, not matched. Mismatch: the target's final compare uses bc1f to a shared return with no double conversion inline; the candidate inlines cvt.d.s/trunc.w.d/cvt.s.w for the (s32)(double)arg2 term inside the else branch and reorders the mov.s/add.s registers. Next step: recompute the last term in the else branch as (arg2 * temp_fv1) * arg3 with the (s32)(double) cast removed to see if the cvt chain disappears, or move the cast to a separate local computed only in that branch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796833886.548241,
@@ -46906,14 +46795,6 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c85f95865154166be7216f2bf5fdadb9150a464773b070a5d594f4a75aeae949"
- },
- {
-  "function": "func_802C12FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the saved best and target. Target facts: obj lives in $a3 (sw $a3,0x20(sp) spill around the two func_802D0154 calls), arg7 is in $a0 (stored to 0x12C and loaded for 0x16C/0x170), and $a1 is spilled to 0x18(sp) and reloaded as the first call arg. Frame 0x20. The saved C's argument order does not match this, so the signature needs rework first (float args come in $f14/$f12 order). Its D_80341AD8 must be declared as f32 in the header before it compiles. Next step: derive the int-slot order from the entry registers, then fix the signature before touching the body.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834788.788447,
-  "score_before": 1521,
-  "score_after": 1521
  },
  {
   "function": "soundBegin",
@@ -52121,7 +52002,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: ending the session on effort budget, no compile. Start from the saved best (score 1066 or 1766 per earlier notes), not this draft. Known diffs from earlier notes: frame 0xA0 target vs 0xA8 in the clean rewrite; the abs(temp) branch in the target uses the bc1fl/neg.s/b/mov.s delay-slot form; D_8033FDA0 goes into f12 in the target, f14 in the clean rewrite. Next step: keep the if/else abs shape from the saved best, then fix the register choice for D_8033FDA0 and the frame size.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796846205.91403,
@@ -57333,7 +57214,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on effort budget, no compile. Start from get_candidate(base=\"saved_best\") (score 1066; 1046 in an earlier note), not this draft. Known gaps from earlier notes: frame 0xA0 target vs 0xA8 in the clean rewrite (sp60 as s32[4][4] adds the extra 8 bytes); the abs() branch should use the c.lt.s + bc1fl/neg.s/b/mov.s delay-slot form; D_8033FDA0 goes into f12 in the target. Next step: fix the frame first by sizing sp60 and sp38 and re-judging, then the abs branch shape.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796857858.703545,
@@ -61518,7 +61399,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: stopping on effort budget before any compile. Start from get_candidate(base=\"saved_best\") (score ~1066), not this m2c draft. Known gaps from earlier notes: frame 0xA0 target vs 0xA8 in the clean rewrite (sp60 as s32[4][4] adds 8 bytes); the abs() branch should use c.lt.s + bc1fl/neg.s form. Next step: compile the saved best under ido-7.1 and fix the frame size first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796872445.553041,
@@ -70997,7 +70878,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Start from get_candidate(base=\"saved_best\") (historical 1046-1078), not the m2c draft. The draft's raw field casts and abs() branches are messy; the known gaps are frame 0xA0 vs 0xA8 (sp60 as s32[4][4] adds 8 bytes), and the abs() should compile as c.lt.s + bc1fl/neg.s. Next step: compile the saved_best once, then fix the frame size first, then the abs() pattern.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797011170.774116,
@@ -75360,7 +75241,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget). Saved best (1046, rev d115de597e6a990e389a) is the m2c draft with goto/block_19 and messy abs() branches. Known gaps from earlier notes: frame 0xA0 target vs 0xA8 (sp60 as an s32[4][4] adds 8 bytes), abs() should compile as c.lt.s + bc1fl/neg.s. Next step: rewrite the abs() pieces as plain `f32 a = x < 0.0f ? -x : x;` style, then fix the frame by making sp60 a 16-element array of f32 or moving sp50/sp38 declarations, and compile once to see the diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797026488.307909,
@@ -77128,7 +77009,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Start from get_candidate(base=\"saved_best\") (historical 1046-1078), not this m2c draft with goto/block_19 and messy abs() branches. Known gaps: frame 0xA0 target vs 0xA8 (sp60 as s32[4][4] adds 8 bytes); abs() should compile as c.lt.s + bc1fl/neg.s. Next step: from saved best, rewrite the abs() pieces as plain ternaries and check the frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797031614.146284,
@@ -83774,15 +83655,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:327cfdfa35a57212d2ac101cfac8fe645d8de15f2c20a8b032c5834fa3932259"
  },
  {
-  "function": "func_802C12FC",
-  "text": "Not matched; best still 1521 (rev 5b71062005a18baf705a). Target reading: a0 = obj (arg0) is spilled to 0x20(sp) and reloaded into a3 after 'mtc1 $a3,$f14' (arg3 is f32 in f14, arg2 f32 in f12, so obj is NOT in a3 at entry); a1 is unused as an input (temp_a1 = obj+0x88 is computed later into a1); arg7 is an 8th stack arg read from 0x3c(sp) into a0 for the 0x16C/0x170 loads. Target frame 0x20 with ra at 0x1c; ours 0x28. Variants tried: moving f local and inlining 0.0174533f constant: no change (1521). Next step: rewrite the signature so arg0 is the obj pointer used for all stores (not a3), and arg7 is read as a stack parameter; check the spill of obj to 0x20 and reload into a3 before the stores at 0x54/0x84.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074687.415696,
-  "score_before": 1521,
-  "score_after": 1521,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
   "function": "heapFreeBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used). Saved best 270 at rev 663a2773a9a6967d6d02 (m2c draft); best hand-written 510. Next step: from the 520 source (rev 7858a12271e9e7ccf871), make a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0, per the prior handoff.",
   "by": "api-claude-haiku-5-5-20",
@@ -83791,7 +83663,7 @@
   "score_after": 270
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used). Saved best about 1035 (cast form; declare D_80342A34 as extern f32 in the source first). Next step: compile the saved C and try the recompute-in-final-branch shape for the last term, per the prior handoff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797074694.275177,
@@ -86614,7 +86486,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "Saved best rev d115de597e6a990e389a scores 1046 (94.5%), frame 0x80 vs target 0xa0. Tried: sp60 as s32[16] (matrix buffer, 64 bytes, copy_matrix writes 16 words) -> frame 0xc0, score 1058, worse; the buffer's 0x40 extent is right but the other locals (sp5C..sp50, sp38 float/int spills) plus padding push the frame the wrong way. Target puts the matrix at sp+0x60..0x9f with floats at 0x50..0x5c, so the frame holds only about 0x20 of non-matrix locals; ours seems to carry an extra 0x20 of spill. Also the abs() branches still use m2c structure (goto block_19, var_fv1/var_fv1_2 reuse) and differ in fp register choice (f0 vs f2, f6 vs f10). Next step: rewrite abs() as plain `if (x > 0.0f) v = x; else v = -x;` locals (no goto), keep sp60 as s32[16] and drop the extra sp38/sp50 locals, then check frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797078793.928833,
@@ -88262,14 +88134,6 @@
   "score_after": 122
  },
  {
-  "function": "func_802C12FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best remains rev 5b71062005a18baf705a (score 1521). Target facts: obj is in $a3 and spilled to 0x20(sp) around the two func_802D0154 calls; arg7 is in $a0 (stored to 0x12C, loaded for 0x16C/0x170); a1 is spilled to 0x18(sp) and reloaded as the first call arg; frame 0x20. The saved C's argument order does not match that register use. Next step: take obj from the a3 slot (declare the parameters so the fourth argument is obj), and keep D_80341AD8 declared as extern f32 so the candidate compiles.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081358.410667,
-  "score_before": 1521,
-  "score_after": 1521
- },
- {
   "function": "heapFreeBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best measured is saved_best 270 (m2c draft, rev 663a2773a9a6967d6d02); hand-written best 510 (rev 35fae23f14f0530ff152). Row-9 regalloc puts the first loaded pointer into v1 instead of a0. Next step: from rev 7858a12271e9e7ccf871 (score 520), make a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0.",
   "by": "api-claude-haiku-5-5-20",
@@ -88278,7 +88142,7 @@
   "score_after": 270
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Saved best about 1035 (cast form, with D_80342A34 declared as extern f32). Mismatch: target's final compare uses bc1f to a shared return with no inline double conversion; candidate inlines cvt.d.s/trunc.w.d/cvt.s.w in the else branch and reorders mov.s/add.s. Next step: recompute the last term in the else branch with a shared return, per the prior handoff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797081364.622838,
@@ -88905,14 +88769,6 @@
   "score_after": 122
  },
  {
-  "function": "func_802C12FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopping for turn allowance. Best remains rev 5b71062005a18baf705a (score 1521). Next step: follow the prior handoff (obj spilled to 0x20(sp), a1 spill, arg7 stack read) and compile a variant with arg7 loaded from the stack before the 0x16C/0x170 loads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082428.818295,
-  "score_before": 1521,
-  "score_after": 1521
- },
- {
   "function": "heapFreeBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopping for turn allowance. Best measured saved_best 270 (m2c draft, rev 663a2773a9a6967d6d02); hand-written best 510 (rev 35fae23f14f0530ff152). Next step: from rev 7858a12271e9e7ccf871 (score 520), make a separate v1 = a1 + 4 field pointer for the second block's lw/sw and keep the first pointer in a0.",
   "by": "api-claude-haiku-5-5-20",
@@ -88921,7 +88777,7 @@
   "score_after": 270
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopping for turn allowance. Saved best about 1035 (cast form; declare D_80342A34 as extern f32 first). Next step: compile the saved C and try the recompute-in-final-branch shape for the last term, so the target's shared bc1f return is reused without an inline double conversion.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797082435.716815,
@@ -94027,14 +93883,6 @@
   "score_after": 8916
  },
  {
-  "function": "func_802C12FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1771 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2850 under its own settings (the saved C: 1521); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797105162.1072268,
-  "score_before": 1521,
-  "score_after": 1771
- },
- {
   "function": "func_80309F58",
   "text": "Profile probe: this saved C scores 750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -94273,14 +94121,6 @@
   "created_at": 1797107918.366904,
   "score_before": 1440,
   "score_after": 985
- },
- {
-  "function": "func_802C12FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1771 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2850 under its own settings (the saved C: 1405); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797107918.394491,
-  "score_before": 1405,
-  "score_after": 1771
  },
  {
   "function": "mtxInvertRigid",
@@ -95129,14 +94969,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:460c42010c9054da029eae3295ea020f52be721a3846fc7c192d16963fa9efe2"
  },
  {
-  "function": "func_802C12FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; claimed and released with no compile. Best saved is 1405 (41 prior attempts), so the saved form is far off. Observed in target: sw a0,0x20(sp) then lw a3,0x20(sp) (arg0 is copied through a spill before the stores to 0x54/0x84/0x50/0x58), and a0 is reloaded from 0x3C(sp), so the frame is 0x20 with the 7th arg on the stack. Next step: write the stores with arg0 copied into a local first and check whether the 7th-arg read at 0x3C(sp) (arg7) is the one that needs the pointer-typed parameter.",
-  "by": "claude-haiku-61",
-  "created_at": 1797179128.603511,
-  "score_before": 1405,
-  "score_after": 1405
- },
- {
   "function": "heapFreeBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session turn allowance nearly used). No compile was run, so no result. Next agent: start from find_similar and the brief's saved best.",
   "by": "claude-haiku-61",
@@ -95172,7 +95004,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e08cf41015efb5c423589aec6526f4f7c31e1690256859bb183b59c5e38a54e5"
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "Not matched; saved best stays 1035 (cast form). Two attempts this session: (a) plain `arg1 + ((arg2 * temp) * arg3)` without the (s32)(double) cast scored 1755 (worse); the target has no cvt in the final term. (b) a single `t = arg0 - arg1` reused everywhere scored 1755 too (no change in the diff). Target facts: entry is `c.lt.s fa1,fa0; sw a2,0x8(sp); sub.s fv1,fa0,fa1; sw a3,0xc(sp); bc1f`, and the then-arm carries `mov.s fv0,fv1` in the delay slot, so fv0 holds arg0-arg1 on that path and is reused by `mul.s ft3,ft2,fv0` in the else path of the final compare. The C needs the compiler to keep the abs value in fv0 across the early-return test. Next step: restore the saved best (1035) and try a `f32 r` declared at function top, assigned `arg0 - arg1` in the then-arm only, so IDO keeps it in fv0; then compare against the final mul.",
   "by": "claude-haiku-60",
   "created_at": 1797179208.568972,
@@ -95627,14 +95459,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
  },
  {
-  "function": "func_802C12FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed and released without compiling). Saved best 1405 from 41 prior attempts; the machine draft scores 1771 under -O3 and the saved C has an undefined-extern issue with D_80341AD8 under the draft compile. Next step: check the 0x20 frame spill of arg0 (sw a0,0x20(sp) then lw a3) before rewriting.",
-  "by": "claude-haiku-61",
-  "created_at": 1797182794.568407,
-  "score_before": 1405,
-  "score_after": 1405
- },
- {
   "function": "setObjState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed and released without compiling). Saved best 265; see prior notes: switch form with arg1 spilled at 0x24 and andi/move of a1 before the jal delay slot is the remaining diff.",
   "by": "claude-haiku-61",
@@ -95777,7 +95601,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3717137385af73226e9b8140e6fb6f13c5d5ec2b12159a13b6c7761ca77a7f9"
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "This session: plain ternary-abs rewrite scored 2335 (worse than saved 1035). Target computes d = arg0-arg1 once into fv1 and tests `0 < d` with c.lt.s against a zeroed ft1, using bc1fl + neg.s/mov.s arm pairs for abs (the abs arms are branch-likely, not a shared value). My version used sub.s twice and reordered the abs arms. Next step: keep the saved 1035 cast form as the base and rewrite only the two abs arms as `if (0.0f < d) a = d; else a = -d;` with d declared once before the first test, and check the lwc1 of arg2 from 0x8(sp) is reused across both products.",
   "by": "claude-haiku-61",
   "created_at": 1797185517.445188,
@@ -95811,15 +95635,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56338f2e798cfc4e75d11e8f0831e908cf8d751acd634de142f698d141e5f00f"
- },
- {
-  "function": "func_802C12FC",
-  "text": "Saved best 1405 is far off. Target frame is 0x20 with `sw a0,0x20(sp)` spilled and later `lw a3,0x20(sp)` reloaded as the pointer, so the function's arg0 lives in $a3 after the early stores; float args f12=arg2, f14=arg3 (mtc1 a2/a3). Tried: m2c-style draft with the f local dropped and a plain temp_a1 (2320), with the `f` local kept (2473). Both give 0x28 frame or the wrong arg-to-register map. Not resolved. Next step: write the first stores as `*(f32*)(p+0x54)=arg3` with `p` a separate local copy of arg0, and check whether the target stores arg3 before loading arg0 (the 0x20 slot is arg0's home).",
-  "by": "claude-haiku-60",
-  "created_at": 1797185678.161013,
-  "score_before": 1521,
-  "score_after": 1521,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
  },
  {
   "function": "setBossPattern",
@@ -100525,7 +100340,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca8170f32fae565ead749d3f5456fb2da2a54b22495d9b48f4caf58767d88e37"
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "Session result: best this session is revision 6c72c6a9c887848ed7e0 (score 3617), still far worse than saved_best 1043, so start from saved_best. Declaring `s32 sp60[4][4];` FIRST (before the f32 sp54/sp58/sp5C) puts the float spills at 0x54..0x5c and the matrix at 0x60, matching the target's stack offsets; remaining stack diff is the lwl/lwr and the 0x5c/0x54 swap. Not helped: `c = b; if (b<0) c=-b;` (3822) and the if/else abs forms (3617-3839). Still unmatched: the abs() shape. Target uses `c.lt.s; bc1fl .L44; neg.s; b .L44; mov.s`. Next step: from saved_best, apply only the sp60-first declaration reorder, then work on the abs() shape with try_local_repairs(branch_orientation).",
   "by": "claude-haiku-61",
   "created_at": 1797278532.587678,
@@ -103862,15 +103677,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:322773f71c85ccfe7124b5f2ba0d6d89610c3c550561a77078a0f83e710175d0"
  },
  {
-  "function": "func_802C12FC",
-  "text": "claude-haiku-61: Two compiles this session, neither beat saved best 1405. (a) Full-signature version with obj/temp_a1 locals and the candidate prototypes: 2427. (b) Same body using arg0 directly with `(u8*)arg0 + 0x88` passed to func_802D0154 and `*(s32*)` loads for the 0x130/0x134 values: 2276 (revision 38bf2703386f8597124e). Remaining diffs in (b): float args f12/f14 swapped (target: mtc1 a2->f12 = arg2 stored to 0x84, mtc1 a3->f14 = arg3 stored to 0x54); the call to func_802C5150 is compiled as int args (mfc1 a1/a2) but the target passes f12/f14 directly with a0=arg7, so the callee prototype is probably wrong (the f32-first form (f32,f32,void*) is what matches the fp registers). Target frame is 0x20 and arg0 is spilled at 0x20 and reloaded into a3. Next step: find the callee prototype that keeps arg2/arg3 in f12/f14 with a0=arg7 (try func_802C5150(f32, f32, void*) with arg7 passed in the third slot), then fix the float param order to match the 0x20 frame.",
-  "by": "claude-haiku-61",
-  "created_at": 1797337478.684732,
-  "score_before": 1521,
-  "score_after": 1521,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
   "function": "stepMenuState",
   "text": "claude-haiku-61: Claimed and released without compiling. Saved best 140 stands. Next step: the target keeps constant 1 in $a2 before the switch branch and the vtable call's 3rd arg; try the constant as a separate s32 temp rather than a literal in the call.",
   "by": "claude-haiku-61",
@@ -103897,7 +103703,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:050934b50d89e3a7ca5cdc4639bd6359666ca25f17a12b8c12c5f7accdad74fd"
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "claude-haiku-61: Not matched; saved best 1035 (rev 578d6289d63c92733b2f) unchanged. Two compiles this round: saved best 1035; removing the (s32)(double) cast from the final term gave 1710 (worse; the reversed abs-arm register order also breaks). Target's abs arms need mov.s/neg.s into f2 with lwc1 of the 0.5/threshold after the compare, which I could not express in C. Can't get closer with the current structure. Next step: someone with more budget should try writing the two abs computations as explicit `if (x > 0) r = x; else r = -x;` using a shared f32 for the sign-selected value, starting from the 1035 form.",
   "by": "claude-haiku-61",
   "created_at": 1797338373.086885,
@@ -106129,7 +105935,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session (ending the session early at low effort). Start from saved_best (1043), not the m2c draft with goto/block_19 and messy abs() branches. Known gaps from the prior handoff: frame 0xA0 target vs 0xA8 (sp60 as s32[4][4] adds 8 bytes); abs() should compile as a c.lt.s + bc1fl/neg.s pattern. Next step: from saved best, reduce the abs() branches to the compiler's abs idiom and check the frame size first.",
   "by": "claude-haiku-61",
   "created_at": 1797359482.368606,
@@ -106439,15 +106245,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
  },
  {
-  "function": "func_802C12FC",
-  "text": "Not matched; saved best 1405 (rev a71c70721d25590a8b2d, 69.4%). The main blocker is the stack frame: target has 0x20 frame with arg3 spilled via mtc1 $a3,$f14 and the a0 spill at 0x20($sp); ours builds a 0x38 frame. Also the float args are passed in the wrong pair (target uses $f14 for arg3). Next step: drop the extra local temps (obj, f, temp_a1) and retype arg2..arg5 as f32 params so the frame shrinks to 0x20.",
-  "by": "claude-haiku-61",
-  "created_at": 1797368212.382051,
-  "score_before": 1521,
-  "score_after": 1405,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
   "function": "triggerRumble",
   "text": "No match after 4 variants this claim. Saved best 213 (rev 61011f562ce4198cb91f) remains best. Results: (1) s32 arg1 with p=(u8*)&arg1+3 and *p=t6 store: 973 (frame 0x28). (2) u8 arg1, explicit ((t6<<2)-t6)<<2 index, arg1=t6 before call: 745 (frame 0x20, but mtc1/ra ordering and an extra sb a1,0x1f). (3) same with temp_t6=arg1 at top: 526 (frame 0x20 but sw a1,0x24 ahead of the frame setup, andi reg wrong). Why stuck: the target keeps t6 in $t6 and computes index from it, while IDO allocates the byte store and call reload differently whenever a local is assigned from the u8 param. Next step: take saved best 213 and try compile_variants with the spill slot forced via a volatile-free u8 local declared AFTER temp_v0, rather than more index rewrites.",
   "by": "claude-haiku-61",
@@ -106493,7 +106290,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8f602f0a7734950031235a2e526e8221d3cb7f09635928ce5cc0d5d9594c999"
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "Cannot get closer from the current structure: the target is a frameless leaf that reads a2/a3 from caller home slots 0x8/0xc and reloads them with lwc1, and every C form tried adds a 0x10 frame and spills into it (best this claim 1606 vs saved 1035). Saved best 1035 stays. Next step for the next agent: find a form with no address-taken params and no extra locals to stay frameless, then order the bc1fl/mov.s abs arms.",
   "by": "claude-haiku-61",
   "created_at": 1797368367.898979,
@@ -108555,7 +108352,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending at low effort. Saved best (1043) is still the raw m2c draft with goto/block_19 and abs() branches. Next step: rewrite the abs() parts as `if (x < 0.0f) x = -x;` style, declare `s32 sp60[4][4];` first (per prior handoff) to fix the 0xA0 vs 0xA8 frame, then compile_and_diff.",
   "by": "claude-haiku-61",
   "created_at": 1797384680.199468,
@@ -111217,15 +111014,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8f602f0a7734950031235a2e526e8221d3cb7f09635928ce5cc0d5d9594c999"
  },
  {
-  "function": "func_802C12FC",
-  "text": "Not matched. Saved best 1405 (rev a71c70721d25590a8b2d) stays. This claim: a clean signature version with no locals except temp_a1 scores 2320; adding an explicit u8 *obj = arg0 local scores 2473 (0x28 frame). The float-arg mapping is right in the clean version: arg2 is mtc1 $a2->$f12 (stored to 0x84), arg3 is mtc1 $a3->$f14 (stored to 0x54), and the stack args are at 0x30/0x34/0x38/0x3C. The one real difference is that the target spills arg0 to 0x20(sp) and reloads it into $a3 as obj, then uses $a3 as the base for all stores, while the candidate keeps obj in $a0. Also the target takes D_80341AD8 via lui/lwc1 into $f2 once, not per multiply. Next step: find the source form that makes IDO keep arg0 in a spill slot and use $a3 as the base (likely arg0 is reassigned or a3 is used as a temporary before the stores); the 1405 frame is the closest so far.",
-  "by": "claude-haiku-61",
-  "created_at": 1797394558.015291,
-  "score_before": 1405,
-  "score_after": 1405,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
   "function": "heapFreeBlock",
   "text": "Not matched. Saved best 270 stays (the machine-draft-based version). This claim: a clean typed struct version (Blk { s16 magic; s16 used; s32 size; Blk *next; Blk *prev; }, b = arg1 - 0x10, magic check on b, used check on b) scores 1065. Adding an nn temp for n->next scores 1100. Structure is right: the target does b->used=1, n=b->next, merge n into b when n->used != 0 (size += n->size+0x10, b->next = n->next, n->next->prev = b), then p=b->prev reloaded (in the beql delay slot and again after the first block), merge b into p when p->used != 0. Remaining diffs are register roles only: the target keeps n in $a0 and p in $a1 with the size loads through $a0/$a1 and $v1 as the size pointer (addiu v1,a1,4); ours puts n and p both in $v1. Next step: start from the saved 270 C, not these clean forms, and add only the nn temp if the 270 form lacks it. Machine-draft form was the one that matched the first branch shape.",
   "by": "claude-haiku-61",
@@ -111235,7 +111023,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:16dbe1c0a0224d951bd71ced999028f51c306acee65fd0504800f98d5ad45636"
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim. Saved best 1035 (rev 578d6289d63c92733b2f) stands; the prior note says the frameless leaf can't be kept with the current C forms (extra 0x10 frame). Untested next step: remove all locals and write the two abs arms as direct returns so that no spill is needed.",
   "by": "claude-haiku-61",
   "created_at": 1797394590.06702,
@@ -113387,7 +113175,7 @@
   "score_after": 169
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "Not matched; releasing at low effort budget. Best measured: saved 1043 (raw m2c-derived draft). My cleaned rewrite (no goto, abs() as if/else, sp60 as s32[4][4]) scored 1370 with frame 0xa8 vs target 0xa0 and register-allocation differences on the D_8033FDA4/A8 float loads. Next step: the byte read at 0x716D should be lbu from the arg0-derived pointer (target: lbu $t6,0x716d($v0)); my `*(s32*)(*(u8**)arg0 + 0x716D)` compiles to lwl/lwr, so use a u8 read there. Then shrink the sp60 local (s32[4][4] adds 8 bytes) to reach 0xa0.",
   "by": "claude-haiku-61",
   "created_at": 1797401475.832452,
@@ -117406,14 +117194,6 @@
   "score_after": 305
  },
  {
-  "function": "func_802C12FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked at the end of the session to free the lease. No candidate changes.",
-  "by": "claude-haiku-61",
-  "created_at": 1797414824.404997,
-  "score_before": 1405,
-  "score_after": 1405
- },
- {
   "function": "heapFreeBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked at the end of the session to free the lease. No candidate changes.",
   "by": "claude-haiku-61",
@@ -117431,7 +117211,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8f602f0a7734950031235a2e526e8221d3cb7f09635928ce5cc0d5d9594c999"
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "Not matched. Saved best 1035 stands. My rewrite with ternaries and a fabricated fabs-compare scored 1535/1606, worse. Target is a frameless leaf that reads a2/a3 from caller home slots 0x8/0xc via lwc1, and the abs arms are computed as sub.s into $f2 with mov.s/neg.s chains. Any C form that adds locals or takes address of params gets a 0x10 frame and spill. Next step: keep the original 1035 structure (abs via if/else on arg1<arg0), with no extra locals, and pick the result register order from the saved best rather than rewriting.",
   "by": "claude-haiku-61",
   "created_at": 1797414863.194289,
@@ -118083,15 +117863,6 @@
   "score_after": 265
  },
  {
-  "function": "func_802C12FC",
-  "text": "Not matched. Best 1055 (77%) with the plain stores as in the saved draft: args (void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, void *arg7); calls func_802C5150(arg7, arg0+0x88, arg2, arg0) and two func_802D0154(arg0+0x88, *(arg0+0x130/0x134), 0x7A/0x78, arg0). Remaining diff: target loads D_80341AD8 once at the top (lui $at; lwc1 $fv1) before the stores; adding `f32 k = D_80341AD8;` as a local scored 1590 because IDO grows the frame to 0x28 and swaps the a2/a3 float homes, so the local form is wrong. Next step: keep the float constant as a direct global read but force the load ahead of the stores (e.g. a dummy first statement reading D_80341AD8 into a float temp that is used only by the 0x130 multiply) without adding a stack slot.",
-  "by": "claude-haiku-61",
-  "created_at": 1797417836.711881,
-  "score_before": 1405,
-  "score_after": 1055,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
- },
- {
   "function": "heapFreeBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at session start to keep the lease from expiring; not yet attempted by claude-haiku-61.",
   "by": "claude-haiku-61",
@@ -118153,7 +117924,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8f602f0a7734950031235a2e526e8221d3cb7f09635928ce5cc0d5d9594c999"
  },
  {
-  "function": "func_802CF544",
+  "function": "dampFloatTowards",
   "text": "saved-best structure (1035, 79.3%) recompiled; direct `(s32) arg2` cast instead of `(s32)(double)arg2` (1085, worse); a bare-return rewrite (4220)\n1035 best. Remaining diff: target branches `bc1f .Lac` after c.lt.s with a nop and the `mov.s $f14,$f12` join; ours uses `bc1fl` with the cvt.d.s chain (the double round-trip is still needed for the register allocation). Target has 34 removed rows vs 1035 start, so the else arm is the mismatch.",
   "by": "claude-haiku-61",
   "created_at": 1797417999.38397,
@@ -120191,15 +119962,6 @@
   "score_before": 675,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
- },
- {
-  "function": "func_802C12FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1771 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2850 under its own settings (the saved C: 1055); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553024.23534,
-  "score_before": 1055,
-  "score_after": 1771,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
  },
  {
   "function": "func_80309F58",
@@ -122841,7 +122603,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:739cf8cc36fd29f3bfc8dbdc5f20a0c3ca39235a9cf7d245597da4e2e6ea8974"
  },
  {
-  "function": "func_80296FF0",
+  "function": "drawEffectSlotQuad",
   "text": "Not matched. My clean rewrite (ternary abs, s32 sp60[16], sp50 clamp) scored 4132, worse than saved best 1043 (the m2c draft with goto block_19). Frame is still 0xa8 vs target 0xa0, and float register allocation differs throughout (target uses $f18 for the zero, $f8 for D_8033FDA4, $f16 for D_8033FDA8). The byte read at 0x716d is target-shaped as lwl, not lbu, so the `*(s32*)` load form is wrong. Next step: start from saved best (1043) and fix only the stack frame: try `s32 sp60[4][4]` declared first, and try a 16-byte-shorter local block to reach 0xa0.",
   "by": "claude-haiku-60",
   "created_at": 1797786975.282352,
@@ -131263,5 +131025,252 @@
   "score_before": 279,
   "score_after": 80,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Improved saved best 1022 -> 827 (rev 2b647c24eb6beedf0e9b, ido-7.1 -O2) and recorded ido-5.3 trials: score 287 under ido-5.3 -O2 (trial 008224394953fb27ae43, 0 structural/opcode/order diffs, all 161 insns exact) and score 257 under ido-5.3 -O3 (trial 0597f97cdd1ebba89c50). Key fixes: (1) u8 i with for-loops gives ido-5.3 andi $t7, $s0, 0xff / move $s0, $t7 in all 3 loops (ido-7.1 always coalesces to andi $s0 / nop); (2) typed Obj struct with Vec3f[6] arrays at 0x140/0x188/0x1D0/0x218/0x260 and u8 count at 0x2A8; (3) dropped tbl local so chanState->tbl[arg0->idx] reloads lw $t5, 4($v0) before emitQuadItemsInRange; (4) declared Vec3f *v; f32 fv; void *pts[5]; f32 mtx[16]; u8 i; u8 count; (or void *pts[6] without fv) to hit exact 0xB0 frame with pts@0x94, mtx@0x54, count@0x52, and mtx[13]=0; mtx[12]=0; mtx[14]=0; order. Remaining 3 diffs under ido-5.3 -O2: (a) $f0/$f2 swapped on arg0->valE0 vs abs(valE0) (invariant across all C abs spellings, -O2/-O3/7.1); (b) &v[2]/&v[3] in $v1/$t0 instead of $t0/$t1 shifting all ~50 downstream $t regs by -1 (-O3 fixes all 50 $t regs to $t0/$t1 but adds 2 move $a2/$a3 insns); (c) spills at 0x38/0x3c (ternary abs) or 0x3c/0x40 (f32 fv) vs target 0x34/0x38. Note: guest-VM compilers (ido-5.3-cxx, ido-6.0-tables4) could not be tested due to guest VM ENOSPC; test rev 2b647c24eb6beedf0e9b (or its void *pts[6] + ternary abs variant) on ido-5.3-cxx / ido-6.0 once VM space is restored.",
+  "by": "manual-ccc1627888404fff",
+  "created_at": 1797892263.970382,
+  "score_before": 1022,
+  "score_after": 827,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Not matched. Best saved is the machine-draft-based C (1767 at its revision). My rewrite scored 2473 (46%). Facts established from the target: 8 params; arg2/arg3 are f32 in $f12/$f14 (mtc1 a2->f12, a3->f14); arg4/arg5 are f32 at caller stack 0x30/0x34; arg6 at 0x38; arg7 (pointer) at 0x3C. Frame 0x20 with ra at 0x14 and a1 spilled to 0x24. The target copies arg0 through the stack (sw a0,0x20; lw a3,0x20) so the body uses a3 as the base, and sp18 (temp a1 = arg0+0x88) is spilled to 0x18 across the first call; func_802D0154 takes the 0x130/0x134 floats as integer bits (lw into a1), so declare its 2nd param s32 and pass the field integer-loaded. Remaining diff with my rewrite: frame 0x28 vs 0x20 and base register a0 vs a3. Next step: restore saved_best, then try a variant where arg0 is first copied to a local (e.g. s32 base = arg0 via spill) to force the a3 base and the 0x20 frame; keep the 0x30/0x34 stack loads and the float-to-integer 0x130 pass.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796607358.8817248,
+  "score_before": 2850,
+  "score_after": 2473,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1771 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2850 under its own settings (the saved C: 1767); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474181.89661,
+  "score_before": 1767,
+  "score_after": 1771
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Signature facts from asm: a0=arg0 object, a1=arg1 (spilled 0x24), a2=arg2 f32 (mtc1 a2->f12), a3=arg3 f32 (mtc1 a3->f14), arg4 f32 at caller 0x30, arg5 f32 at 0x34, arg6 s32 at 0x38, arg7 ptr at 0x3C; frame 0x20. Target's object pointer is reloaded into a3 via `sw a0,0x20(sp); lw a3,0x20(sp)` after `mtc1 a3,f14` (the arg0_in/arg0 copy trick reproduces the spill but not the frame). Best attempt in this session: 1740 saved (draft); my cleaner rewrites: 2210 (no copy), 1919 (arg0_in copy trick), 2224. The frame is 0x28 in ours, target 0x20, and our stack args shift by 8 (arg4 at 0x38) - so an extra 8 bytes of frame/outgoing locals is being created; check whether `temp_a1` should be a s32 and whether the (s8*) address math on arg7 forces an extra temp. Next step: compile the arg0_in copy version and drop `temp_a1` (use `(s8*)arg0+0x88` inline in both calls) to see if the frame drops to 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796681702.760013,
+  "score_before": 2473,
+  "score_after": 1919,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (stopping for turn budget). Next step: rebuild the signature from the handoff (a2/a3/arg4/arg5 are f32, arg6 s32, arg7 pointer; frame 0x20; object pointer spilled and reloaded into a3 around mtc1 a3,f14) and compile once with D_80341AD8 declared as f32.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696862.868201,
+  "score_before": 1740,
+  "score_after": 1740
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Not matched. Best remains saved_best (score 1740, arg0_in/arg0 copy trick, sp18/temp_a1 locals). Findings: target frame is 0x20 (ra at 0x14, one spill at 0x18 = temp_a1 = arg0+0x88 passed as a1 to the spill slot). Caller homes: sw a0,0x20(sp) and reload 'lw a3,0x20(sp)' right after mtc1 a3,f14, i.e. object pointer is reloaded into a3 for the stores. Clean rewrite (no arg0_in, no temp/__base locals, direct D_80341AD8, temp_a1 for both calls) scores 2325 with frame 0x30 mismatch and a0/a3 register swap; the 0x30 frame comes from extra locals. try_local_repairs families gave nothing better (arg-order variant 1888, others worse). Next step: find a C shape that spills arg0 to its home and reloads it into a3 (try arg0 copy into a local declared after temp_a1 and use a3-typed object pointer for the stores), keep frame at 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765093.795864,
+  "score_before": 1919,
+  "score_after": 1740,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Best 1740 (saved_best). Next step: rebuild the signature from the prior handoff (a2/a3/arg4/arg5 f32, arg6 s32, arg7 pointer; frame 0x20; object pointer spilled and reloaded into a3 around mtc1 a3,f14), declare D_80341AD8 as f32 in the header, and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796776283.9060218,
+  "score_before": 1740,
+  "score_after": 1740
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Not matched. Best 1733 at revision 316b01d3ee6b31b5d1d2: clean signature (void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, void *arg7), direct stores via (u8*)arg0+off, local `f32 f = D_80341AD8;` (frame 0x28, target 0x20). Target: arg0 spilled to 0x20(sp) and reloaded into a3 after mtc1 a3,f14; arg7 reloaded from 0x3C(sp) into a0; the global is loaded with lui/lwc1 %lo directly (no addiu base). Using D_80341AD8 directly in the expression gives 2320 (worse; register picks wrong). Tried: saved_best 1740 source (__base pointer, arg0_in copy) also not matched. Next step: find a form that drops the extra 8-byte frame (e.g. local f32 of the global, but declared so that stack is 0x20) and forces arg0 spill/reload into a3.\nclean stores via (u8*)arg0 + off, with local f32 f = D_80341AD8 for the scale\nscore 1733; frame 0x28 instead of 0x20; arg0 not spilled/reloaded into a3",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801955.093351,
+  "score_before": 1740,
+  "score_after": 1733,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Best now 1732 at revision db6664ddb86b8ef8ab70 (u8 *obj = arg0 copy, temp_a1 = obj+0x88, f local). Target frame is 0x20 (sw a0 goes to its caller home slot 0x20(sp), reloaded into a3 = object pointer; arg4/arg5/arg6/arg7 read at 0x30/0x34/0x38/0x3C); ours frame 0x28 so stack-stack params are off by 8. Target also uses a3 as object ptr after a3 is consumed by mtc1 (arg3 read first). Remaining diffs: frame size, operand swaps (arg2/arg3 store order: target stores arg3 to 0x54 then arg2 to 0x84 with arg3 in f14), a0/a3 register roles, f0 vs f2 for the global load (target loads global into $f2). Tried: obj-copy variant (1732), plain local f (1733). Next step: make the object pointer a3 by doing the float reads before a pointer copy (e.g. store arg3 via a float temp, then obj = arg0 declared after) and check whether the 0x20 frame drops; or try the global loaded into a separate f32 local declared after the stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803006.686335,
+  "score_before": 1733,
+  "score_after": 1732,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at context budget). Saved best 1732 (rev db6664ddb86b8ef8ab70) stands. Next step: declare D_80341AD8 as f32 in the header, then rebuild the signature per the prior handoff (a2/a3/arg4/arg5 f32, arg6 s32, arg7 pointer; target frame 0x20, object pointer spilled and reloaded into a3 around mtc1 a3,f14).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803915.122464,
+  "score_before": 1732,
+  "score_after": 1732
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Not matched. Saved best stays 1732 (rev db6664ddb86b8ef8ab70: obj = arg0 copy, f local, temp_a1 = obj+0x88). Target frame is 0x20: arg0 is spilled to its home slot 0x20(sp), reloaded into a3 (obj lives in a3 after arg3 is consumed by mtc1). Tried: (1) dropping locals and using (u8*)arg0 directly -> 2320 (worse; regalloc puts obj in a0 and arg7 in a2). (2) adding `void **home = &arg0;` to the saved best -> frame 0x30, 2316. Neither matches the home-slot spill. Next step: try forcing arg0 into its home slot with an address-taken use placed AFTER the first float stores (not before), or try_local_repairs spill_normalization on the saved best rather than a new frame-size hack.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804856.824485,
+  "score_before": 1732,
+  "score_after": 1732,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for context budget, no compile. Saved best 1732 (rev db6664ddb86b8ef8ab70) stands. Next step: declare D_80341AD8 as f32 in the header (current compile error is an undefined symbol), then rebuild the signature per the prior handoff (target frame 0x20; object pointer spilled and reloaded into a3 around mtc1 a3,f14).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827379.385808,
+  "score_before": 1732,
+  "score_after": 1732
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used; no compile). Saved best 1732 at rev db6664ddb86b8ef8ab70; the displayed candidate (rev 5b71062005a18baf705a) fails to compile on undefined D_80341AD8. Next step: declare D_80341AD8 as f32 in the header, then rebuild the signature per the prior handoff (target frame 0x20, arg0 spilled to 0x20(sp) and reloaded into a3).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832780.73155,
+  "score_before": 1521,
+  "score_after": 1521
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Not matched. Best measured: rev db6664ddb86b8ef8ab70 (1732; local repairs reached 1740). The displayed C (rev 5b71062005a1) compiled as rev 01e2708d3abe at 1521 with the wrong signature: the target has frame 0x20, arg0 spilled to 0x20($sp) and reloaded into a3 before the stores, and the float args arrive in $a3/$f14 and $a2/$f12 in the opposite order from mine. The arguments need reordering in the signature (arg0, then the float pair as arg2/arg3 with the object pointer in a3 after a spill). Next step: from rev db6664ddb86b8ef8ab70, fix the signature so the first float is the $f14 argument (target stores $f14 to 0x54 and $f12 to 0x84), then re-check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833851.644709,
+  "score_before": 1732,
+  "score_after": 1521,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the saved best and target. Target facts: obj lives in $a3 (sw $a3,0x20(sp) spill around the two func_802D0154 calls), arg7 is in $a0 (stored to 0x12C and loaded for 0x16C/0x170), and $a1 is spilled to 0x18(sp) and reloaded as the first call arg. Frame 0x20. The saved C's argument order does not match this, so the signature needs rework first (float args come in $f14/$f12 order). Its D_80341AD8 must be declared as f32 in the header before it compiles. Next step: derive the int-slot order from the entry registers, then fix the signature before touching the body.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834788.788447,
+  "score_before": 1521,
+  "score_after": 1521
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Not matched; best still 1521 (rev 5b71062005a18baf705a). Target reading: a0 = obj (arg0) is spilled to 0x20(sp) and reloaded into a3 after 'mtc1 $a3,$f14' (arg3 is f32 in f14, arg2 f32 in f12, so obj is NOT in a3 at entry); a1 is unused as an input (temp_a1 = obj+0x88 is computed later into a1); arg7 is an 8th stack arg read from 0x3c(sp) into a0 for the 0x16C/0x170 loads. Target frame 0x20 with ra at 0x1c; ours 0x28. Variants tried: moving f local and inlining 0.0174533f constant: no change (1521). Next step: rewrite the signature so arg0 is the obj pointer used for all stores (not a3), and arg7 is read as a stack parameter; check the spill of obj to 0x20 and reload into a3 before the stores at 0x54/0x84.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074687.415696,
+  "score_before": 1521,
+  "score_after": 1521,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for turn allowance. Best remains rev 5b71062005a18baf705a (score 1521). Target facts: obj is in $a3 and spilled to 0x20(sp) around the two func_802D0154 calls; arg7 is in $a0 (stored to 0x12C, loaded for 0x16C/0x170); a1 is spilled to 0x18(sp) and reloaded as the first call arg; frame 0x20. The saved C's argument order does not match that register use. Next step: take obj from the a3 slot (declare the parameters so the fourth argument is obj), and keep D_80341AD8 declared as extern f32 so the candidate compiles.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081358.410667,
+  "score_before": 1521,
+  "score_after": 1521
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopping for turn allowance. Best remains rev 5b71062005a18baf705a (score 1521). Next step: follow the prior handoff (obj spilled to 0x20(sp), a1 spill, arg7 stack read) and compile a variant with arg7 loaded from the stack before the 0x16C/0x170 loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082428.818295,
+  "score_before": 1521,
+  "score_after": 1521
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1771 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2850 under its own settings (the saved C: 1521); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797105162.1072268,
+  "score_before": 1521,
+  "score_after": 1771
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1771 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2850 under its own settings (the saved C: 1405); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797107918.394491,
+  "score_before": 1405,
+  "score_after": 1771
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; claimed and released with no compile. Best saved is 1405 (41 prior attempts), so the saved form is far off. Observed in target: sw a0,0x20(sp) then lw a3,0x20(sp) (arg0 is copied through a spill before the stores to 0x54/0x84/0x50/0x58), and a0 is reloaded from 0x3C(sp), so the frame is 0x20 with the 7th arg on the stack. Next step: write the stores with arg0 copied into a local first and check whether the 7th-arg read at 0x3C(sp) (arg7) is the one that needs the pointer-typed parameter.",
+  "by": "claude-haiku-61",
+  "created_at": 1797179128.603511,
+  "score_before": 1405,
+  "score_after": 1405
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed and released without compiling). Saved best 1405 from 41 prior attempts; the machine draft scores 1771 under -O3 and the saved C has an undefined-extern issue with D_80341AD8 under the draft compile. Next step: check the 0x20 frame spill of arg0 (sw a0,0x20(sp) then lw a3) before rewriting.",
+  "by": "claude-haiku-61",
+  "created_at": 1797182794.568407,
+  "score_before": 1405,
+  "score_after": 1405
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Saved best 1405 is far off. Target frame is 0x20 with `sw a0,0x20(sp)` spilled and later `lw a3,0x20(sp)` reloaded as the pointer, so the function's arg0 lives in $a3 after the early stores; float args f12=arg2, f14=arg3 (mtc1 a2/a3). Tried: m2c-style draft with the f local dropped and a plain temp_a1 (2320), with the `f` local kept (2473). Both give 0x28 frame or the wrong arg-to-register map. Not resolved. Next step: write the first stores as `*(f32*)(p+0x54)=arg3` with `p` a separate local copy of arg0, and check whether the target stores arg3 before loading arg0 (the 0x20 slot is arg0's home).",
+  "by": "claude-haiku-60",
+  "created_at": 1797185678.161013,
+  "score_before": 1521,
+  "score_after": 1521,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "claude-haiku-61: Two compiles this session, neither beat saved best 1405. (a) Full-signature version with obj/temp_a1 locals and the candidate prototypes: 2427. (b) Same body using arg0 directly with `(u8*)arg0 + 0x88` passed to func_802D0154 and `*(s32*)` loads for the 0x130/0x134 values: 2276 (revision 38bf2703386f8597124e). Remaining diffs in (b): float args f12/f14 swapped (target: mtc1 a2->f12 = arg2 stored to 0x84, mtc1 a3->f14 = arg3 stored to 0x54); the call to func_802C5150 is compiled as int args (mfc1 a1/a2) but the target passes f12/f14 directly with a0=arg7, so the callee prototype is probably wrong (the f32-first form (f32,f32,void*) is what matches the fp registers). Target frame is 0x20 and arg0 is spilled at 0x20 and reloaded into a3. Next step: find the callee prototype that keeps arg2/arg3 in f12/f14 with a0=arg7 (try func_802C5150(f32, f32, void*) with arg7 passed in the third slot), then fix the float param order to match the 0x20 frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797337478.684732,
+  "score_before": 1521,
+  "score_after": 1521,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Not matched; saved best 1405 (rev a71c70721d25590a8b2d, 69.4%). The main blocker is the stack frame: target has 0x20 frame with arg3 spilled via mtc1 $a3,$f14 and the a0 spill at 0x20($sp); ours builds a 0x38 frame. Also the float args are passed in the wrong pair (target uses $f14 for arg3). Next step: drop the extra local temps (obj, f, temp_a1) and retype arg2..arg5 as f32 params so the frame shrinks to 0x20.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368212.382051,
+  "score_before": 1521,
+  "score_after": 1405,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Not matched. Saved best 1405 (rev a71c70721d25590a8b2d) stays. This claim: a clean signature version with no locals except temp_a1 scores 2320; adding an explicit u8 *obj = arg0 local scores 2473 (0x28 frame). The float-arg mapping is right in the clean version: arg2 is mtc1 $a2->$f12 (stored to 0x84), arg3 is mtc1 $a3->$f14 (stored to 0x54), and the stack args are at 0x30/0x34/0x38/0x3C. The one real difference is that the target spills arg0 to 0x20(sp) and reloads it into $a3 as obj, then uses $a3 as the base for all stores, while the candidate keeps obj in $a0. Also the target takes D_80341AD8 via lui/lwc1 into $f2 once, not per multiply. Next step: find the source form that makes IDO keep arg0 in a spill slot and use $a3 as the base (likely arg0 is reassigned or a3 is used as a temporary before the stores); the 1405 frame is the closest so far.",
+  "by": "claude-haiku-61",
+  "created_at": 1797394558.015291,
+  "score_before": 1405,
+  "score_after": 1405,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked at the end of the session to free the lease. No candidate changes.",
+  "by": "claude-haiku-61",
+  "created_at": 1797414824.404997,
+  "score_before": 1405,
+  "score_after": 1405
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Not matched. Best 1055 (77%) with the plain stores as in the saved draft: args (void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, void *arg7); calls func_802C5150(arg7, arg0+0x88, arg2, arg0) and two func_802D0154(arg0+0x88, *(arg0+0x130/0x134), 0x7A/0x78, arg0). Remaining diff: target loads D_80341AD8 once at the top (lui $at; lwc1 $fv1) before the stores; adding `f32 k = D_80341AD8;` as a local scored 1590 because IDO grows the frame to 0x28 and swaps the a2/a3 float homes, so the local form is wrong. Next step: keep the float constant as a direct global read but force the load ahead of the stores (e.g. a dummy first statement reading D_80341AD8 into a float temp that is used only by the 0x130 multiply) without adding a stack slot.",
+  "by": "claude-haiku-61",
+  "created_at": 1797417836.711881,
+  "score_before": 1405,
+  "score_after": 1055,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
+ },
+ {
+  "function": "initEffectFromOwner",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1771 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2850 under its own settings (the saved C: 1055); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553024.23534,
+  "score_before": 1055,
+  "score_after": 1771,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:80b2cf2afcad16d6cdf6f211c2adfbca41ef917b4b9132485873ff3881646856"
  }
 ]

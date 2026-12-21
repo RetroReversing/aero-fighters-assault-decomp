@@ -21,7 +21,7 @@ void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
-void func_802D2774(void *, unsigned char); /* matched callee */
+void setObjByte1C(void *, unsigned char); /* matched callee */
 void func_802D5068(void *, f32); /* matched callee */
 void setObjBoundsRadius(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
@@ -48,7 +48,7 @@ typedef struct { s16 off; s16 pad; void (*fn)(); } M2C_VTableEntry;
     (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[4].fn(hvrTank + 0x1A4 + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[4].off, 1);
     (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[20].fn(hvrTank + 0x1A4 + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[20].off, (*(s32 *)((s8 *)hvrTank + 4)));
     (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[19].fn(hvrTank + 0x1A4 + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x27C))[19].off, 0x40A00000);
-    func_802D2774(hvrTank + 0x1A4, 1U);
+    setObjByte1C(hvrTank + 0x1A4, 1U);
     func_802D5068(hvrTank + 0x1A4, 20.0f);
     (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x1A0))[22].fn(hvrTank + (*(M2C_VTableEntry **)((s8 *)hvrTank + 0x1A0))[22].off, 5);
     (*(f32 *)((s8 *)hvrTank + 0x44)) = 7.0f;

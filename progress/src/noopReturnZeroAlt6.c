@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 noopReturnZeroAlt6(s32 arg0) {
+/* Empty table callback that ignores its argument and returns 0. */ s32 noopReturnZeroAlt6(s32 unusedArg0) {
     return 0;
 }

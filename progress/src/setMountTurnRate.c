@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setMountTurnRate(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x150) = arg1;
+/* Stores the turn rate (float) at offset 0x150 of a gun mount object. */ void setMountTurnRate(void *mount, f32 turnRate) {
+    M2C_FIELD(mount, f32 *, 0x150) = turnRate;
 }

@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80296FF0();                            /* extern */
+M2C_UNK drawEffectSlotQuad();                            /* extern */
 M2C_UNK func_802972F0(s32 *);                       /* extern */
 extern s32 gSlotBase;
 
 /* Stores the current effect base (gSlotBase) in slot, then draws the two effect layers for it. */ void drawEffectSlot(s32 *slot) {
     *slot = gSlotBase;
-    func_80296FF0(slot);
+    drawEffectSlotQuad(slot);
     func_802972F0(slot);
 }

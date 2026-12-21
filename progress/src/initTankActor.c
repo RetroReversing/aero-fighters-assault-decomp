@@ -4,8 +4,8 @@ void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
 void setMountRange(void *, f32); /* matched callee */
-void func_802D2704(void *, f32); /* matched callee */
-void func_802D2774(void *, unsigned char); /* matched callee */
+void setObjFloat18Alt(void *, f32); /* matched callee */
+void setObjByte1C(void *, unsigned char); /* matched callee */
 void func_802D2904(void *, f32); /* matched callee */
 void setVehicleVelocity(void *, f32); /* matched callee */
 void func_802D5068(void *, f32); /* matched callee */
@@ -67,9 +67,9 @@ extern s32 D_8032AB68;
     (*(void (**)(void *))(*(u8 **)(tank + 0x27C) + 0x1C))(tank + 0x1A4 + *(s16 *)(*(u8 **)(tank + 0x27C) + 0x18));
     (*(void (**)(void *, s32))(*(u8 **)(tank + 0x27C) + 0xA4))(tank + 0x1A4 + *(s16 *)(*(u8 **)(tank + 0x27C) + 0xA0), *(s32 *)(tank + 4));
     setVehicleVelocity(tank + 0x1A4, 4.0f);
-    func_802D2704(tank + 0x1A4, 2.0f);
+    setObjFloat18Alt(tank + 0x1A4, 2.0f);
     func_802D2904(tank + 0x1A4, 0.5f);
-    func_802D2774(tank + 0x1A4, 1);
+    setObjByte1C(tank + 0x1A4, 1);
     func_802D5068(tank + 0x1A4, 2.0f);
     *(f32 *)(tank + 0x44) = hitRadius;
     setObjBoundsRadius(tank, speed);

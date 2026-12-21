@@ -20,7 +20,7 @@ M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 s32 allocEntityId();                                /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_802D2774(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjByte1C(void *, M2C_UNK);             /* extern */
 M2C_UNK setSubObjectTimer(void *, M2C_UNK);             /* extern */
 void storePathPoint(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32); /* extern */
 f32 func_803096D8(f32, M2C_UNK, M2C_UNK);       /* extern */
@@ -55,7 +55,7 @@ extern f32 D_80344E24;
     do { temp_v0_4 = M2C_FIELD(shuttle, M2C_UNK **, 0x27C); } while (0);
     M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, f32), 0x9C)(M2C_FIELD(temp_v0_4, s16 *, 0x98) + shuttle + 0x1A4, 0.0f);
     setSubObjectTimer(subObj, 0x447A0000);
-    func_802D2774(subObj, 0);
+    setObjByte1C(subObj, 0);
     storePathPoint(subObj, 0, 0xC3480000, 0xC3870000, 100.0f);
     storePathPoint(subObj, 1, 0xC3480000, 0xC3870000, D_80344E24);
     temp_v0_5 = M2C_FIELD(shuttle, M2C_UNK **, 0x1A0);

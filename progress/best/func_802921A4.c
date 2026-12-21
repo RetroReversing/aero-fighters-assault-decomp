@@ -27,7 +27,7 @@ void setMountRollRange(void *, f32); /* matched callee */
 void setMountRange(void *, f32); /* matched callee */
 void func_802C57BC(void *, s32); /* matched callee */
 void setMountTurnRate(void *, f32); /* matched callee */
-void func_802D2774(void *, unsigned char); /* matched callee */
+void setObjByte1C(void *, unsigned char); /* matched callee */
 void initWeaponMountParts(void *, s32, s32, s32, s32, s16, s16, s16); /* matched callee */
 void setObjBoundsRadius(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
@@ -82,7 +82,7 @@ void func_802921A4(u8 *arg0) {
     math_mtx4Identity(&spD0);
     temp_s0_3 = M2C_FIELD(arg0, M2C_UNK **, 0x27C);
     M2C_FIELD(temp_s0_3, M2C_UNK (**)(void *, M2C_UNK, M2C_UNK, M2C_UNK), 0x94)(M2C_FIELD(temp_s0_3, s16 *, 0x90) + arg0 + 0x1A4, 0x43FA0000, 0x43FA0000, 0x42480000);
-    func_802D2774(temp_s1, 0U);
+    setObjByte1C(temp_s1, 0U);
     temp_s0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_s0_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_s0_4, s16 *, 0xB0) + arg0, 1);
     M2C_FIELD(arg0, f32 *, 0x44) = 6.0f;

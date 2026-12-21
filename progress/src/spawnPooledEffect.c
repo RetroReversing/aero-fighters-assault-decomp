@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 void *acquireFifthPoolSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
-M2C_UNK func_802C12FC(void *, s32, s32, s32, f32, f32, s32, s32); /* extern */
+M2C_UNK initEffectFromOwner(void *, s32, s32, s32, f32, f32, s32, s32); /* extern */
 extern M2C_UNK effectNames;
 
-/* Takes a slot from the fifth effect pool (named by effectNames), initialises it with func_802C12FC and starts its timer. */ void *spawnPooledEffect(s32 gameState, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7) {
+/* Takes a slot from the fifth effect pool (named by effectNames), initialises it with initEffectFromOwner and starts its timer. */ void *spawnPooledEffect(s32 gameState, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7) {
     u8 *effect;
     void *effectClass;
 
     effect = acquireFifthPoolSlot(gameState + 0x6D48, gameState + 0x6DA8, 0x18, gameState + 0x6DA9, &effectNames);
     if (effect != NULL) {
-        do { func_802C12FC(effect, arg1, arg2, arg3, arg4, arg5, arg6, arg7); } while (0);
+        do { initEffectFromOwner(effect, arg1, arg2, arg3, arg4, arg5, arg6, arg7); } while (0);
         effectClass = M2C_FIELD(effect, M2C_UNK **, 0x7C);
         M2C_FIELD(effectClass, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(effectClass, s16 *, 0x28) + effect, 1);
     }

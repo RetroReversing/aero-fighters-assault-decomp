@@ -27,7 +27,7 @@ void approxPosDistance(void *, void *); /* matched callee */
 void spawnEffectAtMtx(s32, s32); /* matched callee */
 f32 getTargetRange(void *); /* matched callee */
 f32 func_802D2620(void *); /* matched callee */
-void func_802D2768(void *, unsigned short); /* matched callee */
+void setObjByte1E(void *, unsigned short); /* matched callee */
 void setSubObjectTimer(void *, f32); /* matched callee */
 void setVehicleVelocity(void *, f32); /* matched callee */
 void setSubObjectValue(void *, s32); /* matched callee */
@@ -229,7 +229,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
             (((Rec_func_802D0CD8_arg0 *) arg0)->m1A8) = 2;
             setSubObjectTimer(sp38, (((Rec_func_802D0CD8_arg0 *) arg0)->m1AC));
             setVehicleVelocity(sp38, (((Rec_func_802D0CD8_arg0 *) arg0)->m1AC));
-            func_802D2768(sp38, 0U);
+            setObjByte1E(sp38, 0U);
         }
         if ((((Rec_func_802D0CD8_arg0 *) arg0)->m19C) != 0) {
             func_80318C84((((Rec_func_802D0CD8_arg0 *) arg0)->m19C), arg0);

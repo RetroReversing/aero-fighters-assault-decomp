@@ -1,5 +1,5 @@
-void setVehicleStateWord(void *arg0, unsigned short arg1)
+/* Stores a 16-bit state word at vehicle offset 0xAA. */ void setVehicleStateWord(void *vehicle, unsigned short stateWord)
 {
-  *((s16 *) (((char *) arg0) + 0xAA)) = arg1;
+  *((s16 *) (((char *) vehicle) + 0xAA)) = stateWord;
 }
 

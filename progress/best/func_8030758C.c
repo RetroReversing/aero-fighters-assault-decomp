@@ -22,7 +22,7 @@ s32 spawnBossPart(s32, s32, s32, s32); /* matched callee */
 void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
-void func_802D2774(void *, unsigned char); /* matched callee */
+void setObjByte1C(void *, unsigned char); /* matched callee */
 void updateVehicleEmitterMtxs(s32, s32); /* matched callee */
 void func_80307D64(s32); /* matched callee */
 void setObjBoundsRadius(void *, f32); /* matched callee */
@@ -98,7 +98,7 @@ void func_8030758C(u8 *arg0) {
     do { (*(s32 (**)(void *, s32))((s8 *)temp_v0_3 + 0xA4))((*(s16 *)((s8 *)temp_v0_3 + 0xA0)) + arg0 + 0x1A4, (*(s32 *)((s8 *)arg0 + 4))); } while (0);
     temp_v0_4 = (*(s32 **)((s8 *)arg0 + 0x27C));
     (*(s32 (**)(void *, s32))((s8 *)temp_v0_4 + 0x9C))((*(s16 *)((s8 *)temp_v0_4 + 0x98)) + arg0 + 0x1A4, 0x42A00000);
-    func_802D2774(sp2C, 0U);
+    setObjByte1C(sp2C, 0U);
     if ((*(u8 *)((s8 *)arg0 + 0xE0C)) != 0) {
         var_v0 = 2;
     } else {

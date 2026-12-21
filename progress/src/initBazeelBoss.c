@@ -13,7 +13,7 @@ s32 setMountYawRange(void *, f32);             /* extern */
 s32 setMountPitchRange(void *, f32);             /* extern */
 s32 setMountRollRange(void *, f32);             /* extern */
 s32 func_802C57BC(void *, s32);             /* extern */
-s32 func_802D2774(void *, s32);             /* extern */
+s32 setObjByte1C(void *, s32);             /* extern */
 s32 storePathPoint(void *, s32, f32, f32, f32); /* extern */
 s32 func_802D5068(void *, f32);             /* extern */
 f32 func_803096D8(f32, s32, s32);           /* extern */
@@ -69,7 +69,7 @@ extern f32 D_8033EA4C;
     do { (*(s32 (**)(void *, s32))((char *)(temp_v0_3) + 0xA4))((*(s16 *)((char *)(temp_v0_3) + 0xA0)) + boss + 0x1A4, (*(s32 *)((char *)(boss) + 4))); } while (0);
     temp_v0_4 = (*(void **)((char *)(boss) + 0x27C));
     (*(s32 (**)(void *, s32))((char *)(temp_v0_4) + 0x9C))((*(s16 *)((char *)(temp_v0_4) + 0x98)) + boss + 0x1A4, 0x40A00000);
-    func_802D2774(partObj, 1);
+    setObjByte1C(partObj, 1);
     func_802D5068(partObj, 2.0f);
     do { do { do { do { storePathPoint(partObj, 0, 30.0f, -3700.0f, 175.0f);
     storePathPoint(partObj, 1, 100.0f, 1400.0f, 175.0f);

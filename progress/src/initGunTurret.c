@@ -21,7 +21,7 @@ void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
 void setMountRange(void *, f32); /* matched callee */
 void setMountTurnRate(void *, f32); /* matched callee */
-void func_802D2774(void *, unsigned char); /* matched callee */
+void setObjByte1C(void *, unsigned char); /* matched callee */
 void setObjBoundsRadius(void *, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void uvDobjSetModel(s32, s32);                /* extern */
@@ -40,7 +40,7 @@ typedef struct { s16 off; s16 pad; void (*fn)(); } VEnt;
     M2C_FIELD(obj, M2C_UNK **, 0xC) = (void *)(obj + 0x1A4);
     M2C_FIELD(obj, VEnt **, 0x27C)[4].fn(obj + 0x1A4 + M2C_FIELD(obj, VEnt **, 0x27C)[4].off, 1);
     M2C_FIELD(obj, VEnt **, 0x27C)[20].fn(obj + 0x1A4 + M2C_FIELD(obj, VEnt **, 0x27C)[20].off, M2C_FIELD(obj, s32 *, 4));
-    func_802D2774(obj + 0x1A4, 1U);
+    setObjByte1C(obj + 0x1A4, 1U);
     M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x1A0), s16 *, 0xB0) + obj, 5);
     M2C_FIELD(obj, f32 *, 0x44) = 5.0f;
     setObjBoundsRadius(obj, func_803096D8(20.0f, 5, 1));

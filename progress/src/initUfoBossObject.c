@@ -19,7 +19,7 @@ void setMountPitchRange(void *, f32);
 void setMountRollRange(void *, f32);
 void setMountRange(void *, f32);
 void setMountTurnRate(void *, f32);
-void func_802D2774();
+void setObjByte1C();
 void setObjBoundsRadius(void *, f32);
 void math_mtx4Identity(float *);
 s32 uvDobjSetModel();
@@ -100,7 +100,7 @@ typedef struct {
     sub = (((Rec_func_80315DDC_arg0 *) ufo)->m27C);
     (((Rec_func_80315DDC_arg0 *) ufo)->mC) = ufo + 0x1A4;
     M2C_FIELD(sub, s32 (**)(void *, s32), 0xA4)((((Rec_func_80315DDC_temp_s0 *) sub)->mA0) + ufo + 0x1A4, (((Rec_func_80315DDC_arg0 *) ufo)->m4));
-    func_802D2774(ufo + 0x1A4, 0U);
+    setObjByte1C(ufo + 0x1A4, 0U);
     sub = (((Rec_func_80315DDC_arg0 *) ufo)->m27C);
     M2C_FIELD(sub, s32 (**)(void *, s32), 0x24)((((Rec_func_80315DDC_temp_s0 *) sub)->m20) + ufo + 0x1A4, 1);
     sub = (((Rec_func_80315DDC_arg0 *) ufo)->m27C);

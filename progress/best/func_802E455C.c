@@ -22,7 +22,7 @@ f32 absFloat(f32); /* matched callee */
 s32 func_802AEE00(void *); /* matched callee */
 f32 func_802D2554(void *); /* matched callee */
 u8 func_802D26F0(void *); /* matched callee */
-void func_802D26F8(void *, unsigned short); /* matched callee */
+void setObjByte1F(void *, unsigned short); /* matched callee */
 void setObjPosition(void *, f32, f32, f32); /* matched callee */
 void setVehicleVelocity(void *, f32); /* matched callee */
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
@@ -201,7 +201,7 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
             }
         }
     } } while (0);
-    func_802D26F8(M2C_FIELD(arg0, M2C_UNK **, 0xC), (u16) spD6);
+    setObjByte1F(M2C_FIELD(arg0, M2C_UNK **, 0xC), (u16) spD6);
     temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
     temp_a3_3 = M2C_FIELD(temp_v1, M2C_UNK **, 0xD8);
     temp_v1_6 = M2C_FIELD(arg0, M2C_UNK **, 0xC);

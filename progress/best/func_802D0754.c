@@ -20,9 +20,9 @@ f32 f32Sqrt(f32);                             /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK mtxGetPosAndAngles(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f32 *, f32 *, M2C_UNK *); /* extern */
 M2C_UNK orientMtxFromForward(M2C_UNK *);                   /* extern */
-M2C_UNK func_802D2704(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802D2768(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802D2774(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjFloat18Alt(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjByte1E(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjByte1C(void *, M2C_UNK);             /* extern */
 M2C_UNK setSubObjectTimer(void *, f32);                 /* extern */
 M2C_UNK func_802D2904(void *, f32);                 /* extern */
 M2C_UNK setVehicleVelocity(void *, f32);                 /* extern */
@@ -97,15 +97,15 @@ void func_802D0754(u8 *arg0, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f
     M2C_FIELD(temp_s0_5, M2C_UNK (**)(void *, f32), 0x9C)(M2C_FIELD(temp_s0_5, s16 *, 0x98) + arg0 + 0x80, arg3);
     setSubObjectTimer(sp38, arg4);
     setVehicleVelocity(sp38, arg3);
-    func_802D2704(sp38, 0x43160000);
-    func_802D2774(sp38, 0);
+    setObjFloat18Alt(sp38, 0x43160000);
+    setObjByte1C(sp38, 0);
     var_fv0 = 35.0f;
     if (arg9 == 0x13) {
         var_fv0 = 200.0f;
     }
     func_802D2904(sp38, f32Sqrt((var_fv0 * var_fv0) - 1.0f) * (D_80342AB0 / arg4));
     if (arg10 != 0) {
-        func_802D2768(sp38, 1);
+        setObjByte1E(sp38, 1);
         M2C_FIELD(arg0, s32 *, 0x19C) = 0;
         M2C_FIELD(arg0, s32 *, 0x1A0) = 1;
         M2C_FIELD(arg0, s32 *, 0x1A4) = 0;
@@ -113,7 +113,7 @@ void func_802D0754(u8 *arg0, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f
         M2C_FIELD(arg0, s16 *, 0x1A8) = 1;
         M2C_FIELD(arg0, s8 *, 0x1B1) = 0;
     } else {
-        func_802D2768(sp38, 0);
+        setObjByte1E(sp38, 0);
         setSubObjectTimer(sp38, arg4);
         setVehicleVelocity(sp38, arg4);
         M2C_FIELD(arg0, s16 *, 0x1A8) = 2;
