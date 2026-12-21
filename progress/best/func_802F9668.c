@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802238F0();
-s32 func_80234880();
+void freeStreamCursor();
+s32 loadUserFile();
 void func_802F9244();
 void * func_802F9538();
-s32 func_80223840();
-s32 func_80223B30();
+s32 allocStreamCursor();
+s32 readStreamSegments();
 u64 readStreamValue();
 s32 debugPrintf();
 extern char D_80328CE4[];
@@ -115,9 +115,9 @@ loop_7:
         }
         sp7E = var_v1;
         arg1 = arg1;
-        temp_v0 = func_80223840(func_80234880((s32) temp_a0, 2));
+        temp_v0 = allocStreamCursor(loadUserFile((s32) temp_a0, 2));
         spB0 = temp_v0;
-        if ((func_80223B30(temp_v0, &spA4, &sp9C, 0x53435054, 0, 0) == 0x53435054) && (temp_v1 = (u32) readStreamValue(sp9C, 2, 0), temp_t3 = (s16) temp_v1, temp_s7 = (s16) temp_v1, sp9C += 2, temp_v0_2 = func_802F9538((s32) arg0, (s32) temp_t3), M2C_FIELD(temp_v0_2, s16 *, 0x58) = temp_s7, func_802F9244(temp_v0_2), var_s3 = 0, (temp_s7 > 0))) {
+        if ((readStreamSegments(temp_v0, &spA4, &sp9C, 0x53435054, 0, 0) == 0x53435054) && (temp_v1 = (u32) readStreamValue(sp9C, 2, 0), temp_t3 = (s16) temp_v1, temp_s7 = (s16) temp_v1, sp9C += 2, temp_v0_2 = func_802F9538((s32) arg0, (s32) temp_t3), M2C_FIELD(temp_v0_2, s16 *, 0x58) = temp_s7, func_802F9244(temp_v0_2), var_s3 = 0, (temp_s7 > 0))) {
 loop_15:
             temp_v1_2 = (u32) readStreamValue(sp9C, 2);
             temp_t4 = (s16) temp_v1_2;
@@ -355,7 +355,7 @@ block_61:
             case 2:
                 *(arg0 + (sp7E * 4)) = temp_v0_2;
                 (((struct __rows_arg0_2 *)arg0)->e[sp7E].m0) = arg1;
-                func_802238F0(spB0);
+                freeStreamCursor(spB0);
                 return;
             default:
                 debugPrintf(D_80328D70, temp_t4);
@@ -365,7 +365,7 @@ block_61:
 block_62:
             debugPrintf(D_80328D90, arg1);
             *(arg0 + (sp7E * 4)) = 0;
-            func_802238F0(spB0);
+            freeStreamCursor(spB0);
         }
     } else {
         goto loop_3;

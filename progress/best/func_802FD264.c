@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 f32 func_80317D28(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-f32 func_802AEE88(void *, f32, f32);                /* extern */
+f32 getStageMaxValue(void *, f32, f32);                /* extern */
 M2C_UNK mtxRotateAxis(f32 *, s32, M2C_UNK);         /* extern */
 extern void *gSlotBase;
 extern f32 D_80344968;
@@ -55,7 +55,7 @@ void func_802FD264(u8 *arg0_in, void *arg1_in) {
             temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 0xC);
             { do { M2C_FIELD(temp_v1, M2C_VTableEntry **, 0xD8)[2].fn(temp_v1 + M2C_FIELD(temp_v1, M2C_VTableEntry **, 0xD8)[2].off, sp38); } while (0); }
             mtxGetPosAndAngles(temp_a0, &sp4C, &sp48, &sp44, arg0 + 0x98, arg0 + 0x9C, arg0 + 0xA0);
-            sp44 = func_802AEE88(M2C_FIELD(arg0, M2C_UNK **, 0), sp4C, sp48);
+            sp44 = getStageMaxValue(M2C_FIELD(arg0, M2C_UNK **, 0), sp4C, sp48);
             unset_f0 = func_80317D28(arg1);
             M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (unset_f0 - sp44);
             unset_f0 = M2C_FIELD(arg0, f32 *, 0xA4);

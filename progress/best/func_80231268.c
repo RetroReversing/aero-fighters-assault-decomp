@@ -2,11 +2,11 @@ s32 geomVtxRecAppend();
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
 s32 func_8022149C();
-s32 func_80221B2C();
-s32 func_802230E4();
+s32 uploadModelMtx();
+s32 gfxPopMatrix();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
-s32 func_802233EC();
+s32 uvGfxStateSetFlags();
 s32 uvGfxStateClearFlags();
 s32 func_8022970C();
 s32 math_mtx4Ortho(s32, s32, s32, s32, f32);
@@ -25,10 +25,10 @@ void func_80231268(void)
   s32 var_s7;
   unsigned var_s6;
   uvGfxStatePush();
-  func_802233EC(0xFFF);
+  uvGfxStateSetFlags(0xFFF);
   uvGfxStateClearFlags(0xB00000);
   math_mtx4Ortho(sp74, 0, 0x43A00000, 0, 240.0f);
-  func_80221B2C(sp74);
+  uploadModelMtx(sp74);
   func_8022970C(sp74);
   func_8022149C(sp74);
   uvVtxSavePos();
@@ -80,7 +80,7 @@ void func_80231268(void)
     temp_s7 = spBA;
   }
   while (0x20 > temp_s7);
-  func_802230E4();
+  gfxPopMatrix();
   uvGfxStatePop();
 }
 

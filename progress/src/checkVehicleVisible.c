@@ -1,11 +1,11 @@
 void copy_matrix(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_802D2574(void *);
-f32 func_802AEE88(void *, s32, s32);
+f32 getStageMaxValue(void *, s32, s32);
 s32 checkSightLineHit(void *, void *, void *);
 void mtxRotateAxis(void *, f32, s32);
 extern u8 sGameMode;
-extern void *D_8032B734;
+extern void *gVehicleManager;
 
 /* Builds the vehicle's view transform from the camera matrix and returns 1 if the vehicle is visible, 0 if it is culled out of view. */ u8 checkVehicleVisible(void *vehicle, void *camMtx, f32 rotA, f32 rotB) {
     u8 sp90[0x40];
@@ -31,7 +31,7 @@ extern void *D_8032B734;
     sp40[0] = func_802D2574(*(void **)((s8 *)vehicle + 0xC));
     sp2C[1] = sGameMode;
     
-    sp2C[0] = *(s32 *)((s8 *)D_8032B734 + 0x7168);
+    sp2C[0] = *(s32 *)((s8 *)gVehicleManager + 0x7168);
     copy_matrix((visible = 1, sp90), camMtx);
     copy_matrix(sp50, sp90);
     mtxRotateAxis(sp50, -sp40[1], 0x79);
@@ -41,12 +41,12 @@ extern void *D_8032B734;
     if ((sp2C[0] == 5) && (sp2C[1] != 7)) {
         limit = 0.0f;
     } else {
-        limit = func_802AEE88(D_8032B734, *(s32 *)(sp50 + 0x30), *(s32 *)(sp50 + 0x34));
+        limit = getStageMaxValue(gVehicleManager, *(s32 *)(sp50 + 0x30), *(s32 *)(sp50 + 0x34));
     }
     if ((*(f32 *)(sp50 + 0x38) <= limit) && (sp2C[0] != 4) && (sp2C[1] != 7)) {
         cullResult = 5;
     } else {
-        cullResult = checkSightLineHit(D_8032B734, sp90, sp50);
+        cullResult = checkSightLineHit(gVehicleManager, sp90, sp50);
     }
     if (((cullResult != 0) && (cullResult != 2) && (sp2C[0] != 4)) || (cullResult == 4)) {
         visible = 0;

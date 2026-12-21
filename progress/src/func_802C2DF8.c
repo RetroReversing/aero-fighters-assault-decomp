@@ -1,5 +1,5 @@
 void mtxTranslateBy(void *, f32, f32, f32);
-void * func_802AAE40(s32, s32, s32, f32, f32, f32, s32, s32, s32);
+void * spawnPooledProjectile(s32, s32, s32, f32, f32, f32, s32, s32, s32);
 s32 getActorWorldMatrix(f32, void *);
 s32 func_802CF948(void *);
 s32 func_802E9710(void *, s32);
@@ -13,7 +13,7 @@ s32 func_802C2DF8(s32 *arg0, f32 arg1, s32 arg2) {
     getActorWorldMatrix(arg1, sp40);
     func_802CF948(sp40);
     mtxTranslateBy(sp40, 0.0f, 0.0f, -1.0f);
-    temp_v0 = func_802AAE40(arg0[0], (s32)sp40, 0x44098000, 1.0f, 1.0f, 2.0f, arg0[0x8C / 4], 0x18, 3);
+    temp_v0 = spawnPooledProjectile(arg0[0], (s32)sp40, 0x44098000, 1.0f, 1.0f, 2.0f, arg0[0x8C / 4], 0x18, 3);
     if (temp_v0 != NULL) {
         func_802E9710(temp_v0, 0x65);
     }

@@ -34,7 +34,7 @@ extern s32 D_8032AAEC;
 extern s32 D_8032AAF0;
 extern s32 D_8032AAF4;
 extern s32 D_8032AAF8;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 
 void func_8031762C(u8 *arg0_in, s32 arg1, s32 *arg2) {
   u8 * arg0;
@@ -141,11 +141,11 @@ block_27:
         temp_v0_2 = isButtonJustPressed(temp_a2_5, var_a3_4, temp_a2_5, var_a3_4);
         if (sp67 != 0) {
             if (*arg2 == 9) {
-                if (func_802AEE00(D_8032B734) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0xE8) = func_802AEE00(D_8032B734);
+                if (func_802AEE00(gVehicleManager) != 0) {
+                    M2C_FIELD(arg0, s32 *, 0xE8) = func_802AEE00(gVehicleManager);
                     M2C_FIELD(arg0, u8 *, 0xEC) = 0U;
-                } else if (func_802AECD8(D_8032B734) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0xE8) = func_802AECD8(D_8032B734);
+                } else if (func_802AECD8(gVehicleManager) != 0) {
+                    M2C_FIELD(arg0, s32 *, 0xE8) = func_802AECD8(gVehicleManager);
                     M2C_FIELD(arg0, u8 *, 0xEC) = 0U;
                 }
             } else {
@@ -204,7 +204,7 @@ block_65:
             }
         }
         if (sGameMode == 7) {
-            temp_v0_6 = func_802AED18(D_8032B734);
+            temp_v0_6 = func_802AED18(gVehicleManager);
             temp_v1 = M2C_FIELD(temp_v0_6, M2C_UNK **, 0x6C);
             if (M2C_FIELD(temp_v1, s32 (**)(void *), 0xAC)(M2C_FIELD(temp_v1, s16 *, 0xA8) + temp_v0_6) != 6) {
                 temp_a1_3 = *arg2;

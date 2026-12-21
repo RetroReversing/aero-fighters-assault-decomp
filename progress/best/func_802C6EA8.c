@@ -34,8 +34,8 @@ void *getAuxSlot(void *, M2C_UNK);               /* extern */
 M2C_UNK setupActorMotion(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802BF998(void *);                      /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, f32 *, M2C_UNK); /* extern */
-M2C_UNK func_80309964();                            /* extern */
-M2C_UNK func_80309A98();                            /* extern */
+M2C_UNK setFireBaseChanceMode1();                            /* extern */
+M2C_UNK setFireBaseChanceMode2();                            /* extern */
 extern void *gSlotBase;
 extern s8 sGameMode;
 extern f32 D_80341EA4;
@@ -121,8 +121,8 @@ s32 func_802C6EA8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
     M2C_FIELD(temp_v0_2, s32 *, 0x78) = (s32) (M2C_FIELD(temp_v0_2, s32 *, 0x78) & ~0x2000);
     setSubObjectLink(temp_v0_2);
     sGameMode = 7;
-    func_80309A98();
-    func_80309964();
+    setFireBaseChanceMode2();
+    setFireBaseChanceMode1();
     math_mtx4Identity(&sp64);
     temp_s0 = arg0 + 0x1128;
     initWeaponMount(temp_s0, 0x2E, &sp64, 1);

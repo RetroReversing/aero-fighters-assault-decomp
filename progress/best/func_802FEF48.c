@@ -41,7 +41,7 @@ s32 func_802FA208(s32);                             /* extern */
 M2C_UNK updateSpawnZones(u8 *);                        /* extern */
 s32 func_802FFF38(u8 *);                       /* extern */
 M2C_UNK setModeFlagBit(u8);                          /* extern */
-s32 func_80317D90(u8 *);                            /* extern */
+s32 getVehicleActive(u8 *);                            /* extern */
 s32 func_803183A0(u8 *);                            /* extern */
 M2C_UNK func_80318E00(u8 *, f32);               /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
@@ -199,7 +199,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
                         sp24 = (var_v1 * 1676);
                         sp20 = ((arg0 + 0x17F4) + var_v1 * 1676);
                         var_s0 = 1;
-                        if (func_80317D90(((arg0 + 0x17F4) + var_v1 * 1676)) != 0) {
+                        if (getVehicleActive(((arg0 + 0x17F4) + var_v1 * 1676)) != 0) {
                             var_s0 = 0;
                         }
                     
@@ -211,7 +211,7 @@ var_v1 += 1;
                         do {
                             sp24 = var_v1;
                             sp20 = var_a0_2;
-                            if (func_80317D90(var_a0_2) != 0) {
+                            if (getVehicleActive(var_a0_2) != 0) {
                                 var_s0 = 0;
                             }
                             var_v1 += 0x68C;
@@ -224,7 +224,7 @@ var_v1 += 1;
                         do {
                             sp24 = var_v1_3;
                             sp20 = var_a0_3;
-                            if (func_80317D90(var_a0_3) != 0) {
+                            if (getVehicleActive(var_a0_3) != 0) {
                                 var_s0 = 0;
                             }
                             var_v1_3 += 0x6A0;

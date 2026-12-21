@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80205EBC(s32, s32);            /* extern */
-s32 func_80224CA8(s32);                     /* extern */
+s32 loadLevelDs(s32);                     /* extern */
 s32 copy_matrix(void *, void *);           /* extern */
 s32 mtxTranslateBy(void *, s32, f32, s32); /* extern */
 void *getAuxSlot(void *, s32);               /* extern */
@@ -38,7 +38,7 @@ typedef struct { unsigned char pad_0[36]; int field_24; unsigned char pad_28[76]
     case 3:
         break;
     case 1:
-        func_80224CA8(0x42);
+        loadLevelDs(0x42);
         (((__repair_record_arg0*)seq)->field_24) = 8;
         func_80205EBC(0, 8);
         subObj = (seq + 0x1B4);

@@ -21,7 +21,7 @@ void func_8022BE54(s32); /* matched callee */
 s32 __ull_rshift(s32, u32);       /* extern */
 void readStreamBytes(void *, s32 *, s32);          /* extern */
 s32 copyStreamData();    /* extern */
-void *func_8022B948();        /* extern */
+void *uvMemAlloc();        /* extern */
 
 void *func_80227458(s32 arg0) {
     s32 unset_v0;
@@ -117,7 +117,7 @@ void *func_80227458(s32 arg0) {
     sp8E = (u16) (u32) (u64) __ull_rshift(0, temp_v1_4 & 0xFFFF0000);
     arg0++;
     arg0++;
-    temp_v0 = func_8022B948(0x18, 4);
+    temp_v0 = uvMemAlloc(0x18, 4);
     (*(u16 *)((s8 *)temp_v0 + 2)) = sp9A;
     (*(u16 *)((s8 *)temp_v0 + 4)) = ((u16) sp80[1]);
     (*(u16 *)((s8 *)temp_v0 + 6)) = sp96;
@@ -128,7 +128,7 @@ void *func_80227458(s32 arg0) {
     sp44 = (s32) sp90;
     temp_t9 = (s32) (sp94 * sp92 * sp98) / 8;
     sp3C = temp_t9;
-    temp_v0_2 = func_8022B948(temp_t9, 8, temp_t9, sp90);
+    temp_v0_2 = uvMemAlloc(temp_t9, 8, temp_t9, sp90);
     (*(s32 **)((s8 *)temp_v0 + 0x10)) = temp_v0_2;
     readStreamBytes(temp_v0_2, &arg0, sp3C);
     temp_lo = (s32) sp96 / (s32) sp90;

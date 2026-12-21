@@ -1,10 +1,10 @@
 s32 uvDobjFreeId(s32);
-void func_80320CFC(void *, u8);
+void setObjSoundState(void *, u8);
 void func_802E9330(void *arg0, u8 arg1)
 {
     s16 temp;
 
-    func_80320CFC(arg0, arg1);
+    setObjSoundState(arg0, arg1);
     switch (arg1 & 0xFF) {
     case 0:
         temp = *((s16 *) (((char *) arg0) + 0x80));

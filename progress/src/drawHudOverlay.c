@@ -11,9 +11,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021EC9C();
+M2C_UNK flushSpriteDrawRequests();
 M2C_UNK func_8022149C(M2C_UNK *);
-M2C_UNK func_80221B2C(M2C_UNK *);
+M2C_UNK uploadModelMtx(M2C_UNK *);
 M2C_UNK uvGfxStatePush();
 M2C_UNK uvGfxStatePop();
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);
@@ -38,7 +38,7 @@ extern u8 sGameMode;
 
     uvGfxStatePush();
     math_mtx4Ortho(projMtx, 16.0f, 304.0f, 16.0f, 224.0f);
-    func_80221B2C(projMtx);
+    uploadModelMtx(projMtx);
     math_mtx4Identity(viewMtx);
     func_8022149C(viewMtx);
     uvGfxStateSetFlags(0x04C20000);
@@ -59,7 +59,7 @@ extern u8 sGameMode;
     if ((M2C_FIELD(hud, s16 *, 8) == 2) || (M2C_FIELD(hud, s16 *, 8) == 3) || (M2C_FIELD(hud, s16 *, 8) == 4) || (M2C_FIELD(hud, s16 *, 8) == 5) || (M2C_FIELD(hud, s16 *, 8) == 6)) {
         drawBevelBox(0x19, 0x15, 0xD7, 0xC0, 0x80, 0x80, 0x80, 0xFF, 0x40, 0x40, 0x40, 0xFF, 2);
     }
-    func_8021EC9C();
+    flushSpriteDrawRequests();
     uvGfxStatePop();
     if ((M2C_FIELD(hud, s16 *, 8) == 2) || (M2C_FIELD(hud, s16 *, 8) == 3) || (M2C_FIELD(hud, s16 *, 8) == 4) || (M2C_FIELD(hud, s16 *, 8) == 5) || (M2C_FIELD(hud, s16 *, 8) == 6)) {
         panel = M2C_FIELD(hud, s8 **, 0);

@@ -1,6 +1,6 @@
 void func_802011EC(void);
-s32 func_80204530(void);
-void func_802238F0(s32);
+s32 calcPoolReserveBytes(void);
+void freeStreamCursor(s32);
 s32 allocPoolBlock(s32);
 extern s32 alCSPNew();
 extern void *alHeapDBAlloc();
@@ -10,8 +10,8 @@ extern s32 alSndpNew();
 extern s32 func_802000A0();
 extern s32 func_80203930();
 extern s32 func_802048EC();
-extern s32 func_80223840();
-extern s32 func_80223B30();
+extern s32 allocStreamCursor();
+extern s32 readStreamSegments();
 extern s32 copyStreamData();
 extern s32 memsetBytes();
 extern s32 debugPrintf();
@@ -51,8 +51,8 @@ void func_8020455C(void) {
     void *var_v1;
 
     var_s0 = 0;
-    sp40 = func_80204530();
-    debugPrintf(sStrFmtAudioMemoryUsage, sp40, func_80204530() + 0x80000400, 0x80000400);
+    sp40 = calcPoolReserveBytes();
+    debugPrintf(sStrFmtAudioMemoryUsage, sp40, calcPoolReserveBytes() + 0x80000400, 0x80000400);
     gAudioPoolBase = allocPoolBlock(gAudioDmaSlotCount * 0x14);
     memsetBytes(gAudioPoolBase, 0, gAudioDmaSlotCount * 0x14);
     gAudioDmaIoMesgPool = allocPoolBlock(gAudioDmaSlotCount * 0x18);
@@ -62,8 +62,8 @@ void func_8020455C(void) {
     func_802011EC();
     func_802000A0();
     func_80203930();
-    memsetBytes(gAudioHeapBase, 0, func_80204530());
-    alHeapInit(gAudioHeap, gAudioHeapBase, func_80204530());
+    memsetBytes(gAudioHeapBase, 0, calcPoolReserveBytes());
+    alHeapInit(gAudioHeap, gAudioHeapBase, calcPoolReserveBytes());
     *(s32 *)(gAudioInitConfig + 0) = 0x20;
     *(s32 *)(gAudioInitConfig + 4) = 0x20;
     *(s32 *)(gAudioInitConfig + 8) = 0x100;
@@ -85,9 +85,9 @@ void func_8020455C(void) {
     alCSPNew(gMusicSeqPlayer, gMusicPlayerConfig, gMusicPlayerConfig);
     osSendMesg(gAudioSyncMesgQueue, 0, 1);
     if (gSeqFormDataPtr != 0) {
-        sp54 = func_80223840(gSeqFormDataPtr);
-        func_80223B30(sp54, 0, &sp16C, 0x53455153, 0, 2);
-        func_802238F0(sp54);
+        sp54 = allocStreamCursor(gSeqFormDataPtr);
+        readStreamSegments(sp54, 0, &sp16C, 0x53455153, 0, 2);
+        freeStreamCursor(sp54);
         copyStreamData(sp48, sp16C, 8);
         sp168 = (sp4A * 8) + 4;
         gMusicAlSeqFile = alHeapDBAlloc(0, 0, gAudioHeap, 1, sp168);

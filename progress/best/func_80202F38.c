@@ -1,5 +1,5 @@
 s32 alSndpGetState();
-s32 func_802011D0();
+s32 debugPrint();
 s32 startEmitterVoice();
 s32 func_80203464();
 s32 dumpEmitterDebug();
@@ -33,14 +33,14 @@ void func_80202F38(void)
   void *temp_a0;
   u8 *__base_D_80256DD0;
   __base_D_80256DD0 = &gVoiceSlotEmitterMap;
-  func_802011D0(sFmtUvPlayVoicesBusy, gActiveEmitterCount);
+  debugPrint(sFmtUvPlayVoicesBusy, gActiveEmitterCount);
   var_s3 = &gActiveEmitterIds;
   var_fp = 0;
   if (gActiveEmitterCount > 0)
   {
     do
     {
-      func_802011D0(sFmtPlayingObject, (s32) (*((u8 *) var_s3)));
+      debugPrint(sFmtPlayingObject, (s32) (*((u8 *) var_s3)));
       dumpEmitterDebug(*((u8 *) var_s3));
       temp_s2 = *((u8 *) var_s3);
       var_v0 = *((s32 *) (((char *) (((unsigned) gEmitterPool) + (temp_s2 * 0xB4))) + 0xA0));
@@ -76,7 +76,7 @@ void func_80202F38(void)
           }
         }
         temp_s0 = &__base_D_80256DD0[var_s1];
-        func_802011D0(sFmtObjectGettingNewVoice, (s32) temp_s2, *temp_s0, var_s1);
+        debugPrint(sFmtObjectGettingNewVoice, (s32) temp_s2, *temp_s0, var_s1);
         var_v0 = (u8) (*((u8 *) var_s3));
         *temp_s0 = (int) var_v0;
         *((s8 *) (((char *) (gEmitterPool + (var_v0 * 0xB4))) + 0xAD)) = var_s1;
@@ -90,7 +90,7 @@ void func_80202F38(void)
       }
       if (var_v0 == 2)
       {
-        func_802011D0(sFmtCheckingObjectPlaying, (s32) ((*((u8 *) var_s3)) & 0xFFFFFFFFFFFFFFFFu));
+        debugPrint(sFmtCheckingObjectPlaying, (s32) ((*((u8 *) var_s3)) & 0xFFFFFFFFFFFFFFFFu));
         func_80234E90(gSfxPlayer, *((s32 *) (gSfxSndHandles + ((*((u8 *) (((char *) (gEmitterPool + ((*((u8 *) var_s3)) * 0xB4))) + ((0, 0xAD))))) * 2))));
         temp_a0 = gSfxPlayer;
         if ((*((s32 *) (((char *) temp_a0) + 0x3C))) == (-1))
@@ -99,7 +99,7 @@ void func_80202F38(void)
         }
         if (alSndpGetState(gSfxPlayer) == 1)
         {
-          func_802011D0(sFmtObjectIsPlaying, (s32) (*((u8 *) var_s3)));
+          debugPrint(sFmtObjectIsPlaying, (s32) (*((u8 *) var_s3)));
           *((s32 *) (((char *) (gEmitterPool + ((*((u8 *) var_s3)) * 0xB4))) + 0xA0)) = 8;
           *((s8 *) (((char *) (gEmitterPool + ((*((u8 *) var_s3)) * 0xB4))) + 0xB0)) = 0;
         }

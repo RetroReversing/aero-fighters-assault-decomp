@@ -10,7 +10,7 @@ void setTextFontIndex();
 void func_8021E83C();
 f32 getActorDistSq();
 void func_80312714();
-s32 func_8021EC9C();
+s32 flushSpriteDrawRequests();
 s32 func_8023072C();
 s32 getAuxSlot();
 s32 func_802AFD20();
@@ -88,6 +88,6 @@ void func_8031366C(u8 *arg0) {
             func_8021E83C((s32)sp54);
             func_80312714((s32)arg0, (s32)(0x140 - unset_v0) >> 1, 0x74, (s32)sp54);
         }
-        func_8021EC9C();
+        flushSpriteDrawRequests();
     }
 }

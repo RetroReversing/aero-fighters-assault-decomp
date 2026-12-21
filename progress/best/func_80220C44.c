@@ -24,7 +24,7 @@ extern s32 gDisplayStateFlagsShadow;
 extern M2C_UNK gMaterialStateCache;
 extern s32 gMaterialTable;
 M2C_UNK func_802209A4(void *);
-M2C_UNK func_802234A4(s32, M2C_UNK);
+M2C_UNK setChanTextureScale(s32, M2C_UNK);
 M2C_UNK buildActiveLightGfx(void *);
 M2C_UNK addSceneLight(void *);
 M2C_UNK func_80228698();
@@ -204,7 +204,7 @@ void func_80220C44(void *arg0) {
         sp6C = var_t0;
         sp50 = var_t1_2;
         sp66 = var_t4;
-        func_802234A4(var_a3, var_a1_2);
+        setChanTextureScale(var_a3, var_a1_2);
         temp_v0_10 = 0x01E00000 & var_t1_2;
         sp60 = 0x01E00000;
         if (temp_v0_10 >= 0xE00001U) {

@@ -6,11 +6,11 @@ s32 func_80205D70(s32, s32, s32, s32, s32);
 s32 func_80205E0C(s32, s32);
 s32 func_80205F60(s32);
 s32 setTextFontIndex(s32);
-s32 func_80220340();
+s32 gfxBegin();
 s32 func_80221BC4();
-s32 func_80224CA8(s32);
+s32 loadLevelDs(s32);
 void math_mtx4Identity(f32 *);
-s32 func_8022C354();
+s32 dumpControllerPakTypes();
 unsigned char func_8022C46C(s32);
 s32 func_802E9B5C(s32);
 s32 func_80309CC8(s32, s32, s32);
@@ -28,7 +28,7 @@ extern s32 func_802CE36C;
     f32 sp48[12];
 
     anyDone = 0;
-    func_8022C354();
+    dumpControllerPakTypes();
     for (slot = 0; slot != 4; slot++) {
         func_802E9B5C(gameState + 0x362C);
         if (func_8022C46C(slot) == 3) {
@@ -36,8 +36,8 @@ extern s32 func_802CE36C;
         }
     }
     if (anyDone != 0) {
-        func_80224CA8(0xF);
-        func_80224CA8(6);
+        loadLevelDs(0xF);
+        loadLevelDs(6);
         math_mtx4Identity(sp48);
         sp78[0] = D_80340D60;
         sp78[1] = D_80340D64;
@@ -50,7 +50,7 @@ extern s32 func_802CE36C;
         func_80309CC8(0, 0, 0);
         func_80205B0C(0, 1, &func_802CE36C);
         for (;;) {
-            func_80220340();
+            gfxBegin();
             func_80205BBC(0, sp48);
             func_80205F60(0);
             func_80221BC4();

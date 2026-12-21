@@ -1,5 +1,5 @@
 s32 readStreamBytes();
-void *func_8022B948();
+void *uvMemAlloc();
 
 void *func_80225624(s32 arg0) {
     u8 sp3D;
@@ -9,7 +9,7 @@ void *func_80225624(s32 arg0) {
     u8 *temp_v0;
 
     readStreamBytes(&sp3D, &arg0, 1);
-    temp_s3 = func_8022B948(sp3D * 8, 4);
+    temp_s3 = uvMemAlloc(sp3D * 8, 4);
     var_s0 = 0;
     if ((s32) sp3D > 0) {
         do {
@@ -20,7 +20,7 @@ void *func_80225624(s32 arg0) {
             var_s0 = (var_s0 + 1) & 0xFFFF;
         } while (var_s0 < (s32) sp3D);
     }
-    temp_v0 = func_8022B948(0x10, 4);
+    temp_v0 = uvMemAlloc(0x10, 4);
     readStreamBytes(temp_v0 + 8, &arg0, 1);
     readStreamBytes(temp_v0 + 9, &arg0, 1);
     readStreamBytes(temp_v0 + 0xC, &arg0, 4);

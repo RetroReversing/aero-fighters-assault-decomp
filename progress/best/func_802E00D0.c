@@ -1,11 +1,11 @@
 s32 startSoundEmitter(f32, s32, void *, u8, s32, s32);
-s32 func_80302558(s32, void *, s32);
-s32 func_803025AC(s32, void *, f32);
+s32 updateEmitterMtx(s32, void *, s32);
+s32 setEmitterPitch(s32, void *, f32);
 s32 setMixerChannelGain(s32, void *, f32);
 s32 func_803026EC(s32, void *, s32);
 s32 func_80305E10(s32, s32, s32);
 s32 func_80305E70(s32, void *);
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_80343CC4;
 extern f32 D_80343CC8;
 extern f32 D_80343CCC;
@@ -40,7 +40,7 @@ void func_802E00D0(void *arg0, f32 arg1, s32 arg2)
       }
     }
     sp28 = var_fv1;
-    __base_D_8032B734 = &D_8032B734;
+    __base_D_8032B734 = &gVehicleManager;
     if (startSoundEmitter(var_fv1, (*__base_D_8032B734) + 0x8F4, temp_s0, *((u8 *) (((char *) arg0) + 0xB8)), temp_a3, 8) != 0)
     {
       sp28 = var_fv1;
@@ -54,8 +54,8 @@ void func_802E00D0(void *arg0, f32 arg1, s32 arg2)
     {
       setMixerChannelGain((*__base_D_8032B734) + 0x8F4, temp_s0, var_fv1);
     }
-    func_803025AC((*__base_D_8032B734) + 0x8F4, temp_s0, 0.5f);
-    func_80302558((*__base_D_8032B734) + 0x8F4, temp_s0, arg2);
+    setEmitterPitch((*__base_D_8032B734) + 0x8F4, temp_s0, 0.5f);
+    updateEmitterMtx((*__base_D_8032B734) + 0x8F4, temp_s0, arg2);
   }
 }
 

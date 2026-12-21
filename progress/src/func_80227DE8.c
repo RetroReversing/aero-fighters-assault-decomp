@@ -1,7 +1,7 @@
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_80223840();
-s32 func_802238F0();
+s32 allocStreamCursor();
+s32 freeStreamCursor();
 s32 readStreamChunk();
 s32 func_80226790();
 extern s32 gResourceSlotTable;
@@ -17,7 +17,7 @@ int __repair_literal;
 __repair_literal = 4;
 
 
-    do { temp_v0 = func_80223840(*(s32 *)(gResourceSlotTable + ((unsigned)arg0 * __repair_literal))); } while (0);
+    do { temp_v0 = allocStreamCursor(*(s32 *)(gResourceSlotTable + ((unsigned)arg0 * __repair_literal))); } while (0);
     var_v0 = readStreamChunk(temp_v0, &sp34, &sp30, 1);
     if (var_v0) {
         do {
@@ -27,7 +27,7 @@ __repair_literal = 4;
             var_v0 = readStreamChunk(temp_v0, &sp34, &sp30, 1);
         } while (var_v0 != 0);
     }/*__repair_call_balance*/if(__repair_literal){
-    func_802238F0(temp_v0);}else{
-    func_802238F0(temp_v0);}
+    freeStreamCursor(temp_v0);}else{
+    freeStreamCursor(temp_v0);}
     return sp2C;
 }

@@ -6,15 +6,15 @@ void func_80205EBC(s32, s32);
 s32 uvDobjAllocId(void);
 void uvDobjSetModel(s32, s32);
 void uvDobjSetFlags(s32, s32);
-void func_80224CA8(s32);
+void loadLevelDs(s32);
 s32 uvSprtGetId(void);
 void func_802344F4(s32, s32, s32, s32, s32, s32, s32);
 void func_8028E18C(void *, u8);
 void func_8028E1D0(s32 *, s32);
-void func_802CFE58(s32, s32, s32, s32, s32);
+void setSelectorParams(s32, s32, s32, s32, s32);
 void playMusicTrack(void *, s32, f32);
 void func_8030888C(s32, s32, s32, s32, s32, s32, f32, s32);
-void func_80309B08(s32, s32, s32);
+void fillTileMap(s32, s32, s32);
 typedef struct { f32 f[7]; } UnkF32;
 typedef struct {
     s8 pad0[0x78];
@@ -69,8 +69,8 @@ extern u8 sTuningIndex;
     boss->f10 = arg4;
     { SubObj *s = boss->f0; boss->f58 = s->f7168; }
     func_80205AA0(0, 9);
-    func_80224CA8(0x4E);
-    func_80224CA8(0xB);
+    loadLevelDs(0x4E);
+    loadLevelDs(0xB);
     {
         SubObj *p = boss->f0;
         func_8028E1D0(&p->f78, (s32)p);
@@ -83,7 +83,7 @@ extern u8 sTuningIndex;
     }
     if (sGameMode == 0x10) {
         boss->f230 = 1;
-        func_80224CA8(0xE);
+        loadLevelDs(0xE);
         arg3 = uvSprtGetId();
         boss->f234 = arg3;
         func_802344F4(arg3, 9, 0x22, 2, 0xE5, 0xBB, 0);
@@ -125,6 +125,6 @@ extern u8 sTuningIndex;
     arg3 = uvSprtGetId();
     boss->f6C = arg3;
     func_802344F4(arg3, 9, 0x1C, 2, 0xE5, 0x1B, 0);
-    func_80309B08(0, 0, 0);
-    func_802CFE58(3, 0, 1, 0, 0);
+    fillTileMap(0, 0, 0);
+    setSelectorParams(3, 0, 1, 0, 0);
 } }

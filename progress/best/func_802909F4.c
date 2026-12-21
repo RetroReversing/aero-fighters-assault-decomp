@@ -9,7 +9,7 @@ s32 getEntityPartMatrix(s32, s32, f32 *);
 s32 uvDobjSetFlags(s32, s32);
 s32 mtxTranslateBy(f32 *, s32, float, s32);
 s32 func_80290D88(void *);
-s32 func_80290F60(void *);
+s32 startDoorSound(void *);
 s32 mtxRotateAxis(f32 *, s32, s32);
 s32 func_80308C0C(void *);
 extern s32 gSlotBase;
@@ -80,7 +80,7 @@ void func_802909F4(u8 *arg0, s32 arg1, s32 arg2) {
             func_80205AA0(0, 0);
             break;
         case 0xa:
-            func_80290F60(arg0);
+            startDoorSound(arg0);
             *(s16 *)(arg0 + 0x34) = 1;
             break;
         case 0xb:

@@ -3,7 +3,7 @@ extern u8 sPhaseDurationTable[];
 extern u8 D_8032B618[];
 extern u8 D_8032B630[];
 extern u8 sStrPandoraSwitching[];
-extern u8 *D_8032B734;
+extern u8 *gVehicleManager;
 
 void debugPrintf(void *a0);
 void func_802D6DC4(void *a0, s32 a1, f32 a2, void *a3);
@@ -22,10 +22,10 @@ void func_803029FC(void *a0);
             debugPrintf(sStrPandoraSwitching);
             if (boss[0xDF1] == 0) {
                 boss[0xDF1] = 1;
-                func_80302900(D_8032B734 + 0x8F4);
-                func_80302908(D_8032B734 + 0x8F4, 0x85, 0.05f, 1.0f);
-                func_80302908(D_8032B734 + 0x8F4, 0x86, 0.05f, 1.0f);
-                func_803029FC(D_8032B734 + 0x8F4);
+                func_80302900(gVehicleManager + 0x8F4);
+                func_80302908(gVehicleManager + 0x8F4, 0x85, 0.05f, 1.0f);
+                func_80302908(gVehicleManager + 0x8F4, 0x86, 0.05f, 1.0f);
+                func_803029FC(gVehicleManager + 0x8F4);
             }
             phase = boss[0xDBA];
         }

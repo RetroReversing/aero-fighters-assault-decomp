@@ -1,7 +1,7 @@
 typedef f32 Mtx[4][4];
 
 void mtxTranslateBy(void *, f32, f32, f32);
-void *func_802AAE40(s32, void *, s32, s32, f32, f32, s32, s32, s32);
+void *spawnPooledProjectile(s32, void *, s32, s32, f32, f32, s32, s32, s32);
 void func_802C47B8(void *);
 void setColorChannels(void *, f32, f32, f32, f32, f32, f32);
 void setEffectAlpha(void *, f32);
@@ -62,7 +62,7 @@ typedef struct {
         func_802C47B8(vehicle);
         mtxRotateAxis(&sp5C, spA8[0] + ((__repair_record_arg0 *)vehicle)->field_104, 0x7A);
         mtxRotateAxis(&sp5C, spA0[0] + ((__repair_record_arg0 *)vehicle)->field_108, 0x78);
-        effectObj = func_802AAE40(
+        effectObj = spawnPooledProjectile(
             ((__repair_record_arg0 *)vehicle)->field_0,
             &sp5C,
             0x447A0000,
@@ -78,7 +78,7 @@ typedef struct {
             setEffectAlpha(effectObj, 0.33f);
         }
         mtxTranslateBy(&sp5C, 0.0f, 7.0f, -3.0f);
-        effectObj = func_802AAE40(
+        effectObj = spawnPooledProjectile(
             ((__repair_record_arg0 *)vehicle)->field_0,
             &sp5C,
             0x447A0000,

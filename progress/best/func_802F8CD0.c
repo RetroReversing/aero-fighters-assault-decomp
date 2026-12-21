@@ -10,7 +10,7 @@ void func_80291800(void *, f32);
 void func_8029180C();
 s32 func_802AED18();
 void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *);
-f64 func_80207130();
+f64 getTimerSeconds();
 s32 debugPrintf();
 s32 func_8028E0E0(s32, f32, u8);
 s32 func_8029022C();
@@ -51,13 +51,13 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         return 0;
     case 3:
         *(s16 *)((s8 *)arg0 + 8) = *(s16 *)(arg1 + 4);
-        temp_fv1 = (f32) func_80207130(0);
+        temp_fv1 = (f32) getTimerSeconds(0);
         *(s8 *)((s8 *)arg0 + 0x14) = 0;
         *(f32 *)((s8 *)arg0 + 0) = temp_fv1;
         *(f32 *)((s8 *)arg0 + 0x18) = temp_fv1;
         return 0;
     case 4:
-        temp_fv1_2 = (f32) func_80207130(0);
+        temp_fv1_2 = (f32) getTimerSeconds(0);
         *(f32 *)((s8 *)arg0 + 0) = temp_fv1_2;
         *(f32 *)((s8 *)arg0 + 4) = temp_fv1_2;
     case 0:
@@ -88,19 +88,19 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         return 1;
     case 12:
         *(s8 *)((s8 *)arg0 + 0x14) = 1;
-        temp_ft0 = (f32) func_80207130(0);
+        temp_ft0 = (f32) getTimerSeconds(0);
         *(u8 **)((s8 *)arg0 + 0x40) = arg1 + 4;
         *(f32 *)((s8 *)arg0 + 0x18) = temp_ft0;
         return 1;
     case 13:
         *(s8 *)((s8 *)arg0 + 0x1C) = 1;
-        temp_ft1 = (f32) func_80207130(0);
+        temp_ft1 = (f32) getTimerSeconds(0);
         *(u8 **)((s8 *)arg0 + 0x44) = arg1 + 4;
         *(f32 *)((s8 *)arg0 + 0x20) = temp_ft1;
         return 1;
     case 15:
         *(s8 *)((s8 *)arg0 + 0x2D) = 1;
-        temp_ft2 = (f32) func_80207130(0);
+        temp_ft2 = (f32) getTimerSeconds(0);
         *(u8 **)((s8 *)arg0 + 0x50) = arg1 + 4;
         *(f32 *)((s8 *)arg0 + 0x30) = temp_ft2;
         return 1;
@@ -113,13 +113,13 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         func_8028ECA4(temp_s2 + 0x78);
         return 1;
     case 18:
-        func_8028E0E0(temp_s2 + 0x78, (f32)(func_80207130(0) - (f64) *(f32 *)((s8 *)arg0 + 4)), arg1[7]);
+        func_8028E0E0(temp_s2 + 0x78, (f32)(getTimerSeconds(0) - (f64) *(f32 *)((s8 *)arg0 + 4)), arg1[7]);
         return 1;
     case 19:
         func_8028E18C(temp_s2 + 0x78, arg1[7]);
         return 1;
     case 20:
-        func_802903F4(temp_s2 + 0x78, (f32)(func_80207130(0) - (f64) *(f32 *)((s8 *)arg0 + 0)), *(s16 *)(arg1 + 4));
+        func_802903F4(temp_s2 + 0x78, (f32)(getTimerSeconds(0) - (f64) *(f32 *)((s8 *)arg0 + 0)), *(s16 *)(arg1 + 4));
         return 1;
     case 22:
         *(f32 *)((s8 *)arg0 + 0x3C) = (f32) *(s16 *)(arg1 + 4);
@@ -133,7 +133,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
     case 21:
         temp_t4 = *(s16 *)(arg1 + 4);
         func_8029022C(temp_s2 + 0x78, (s16) (temp_t4 >> 0x10), (u8) (temp_t4 & 0xFF));
-        *(f32 *)((s8 *)arg0 + 0x5C) = (f32) func_80207130(0);
+        *(f32 *)((s8 *)arg0 + 0x5C) = (f32) getTimerSeconds(0);
         return 1;
     case 25:
         *(s8 *)((s8 *)arg0 + 0x2C) = 1;

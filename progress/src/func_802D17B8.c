@@ -1,12 +1,12 @@
 void func_8021B240(s32, s32, s32, s32);
 void uvDobjFreeId(s32);
-void func_80320CFC(u8 *, u8);
+void setObjSoundState(u8 *, u8);
 
 void func_802D17B8(u8 *arg0, u8 arg1) {
     u8 temp_v0;
     void *temp_v0_2;
 
-    func_80320CFC(arg0, arg1);
+    setObjSoundState(arg0, arg1);
     temp_v0 = *(u8 *)arg0;
     switch (temp_v0) {
         case 0:

@@ -1,4 +1,4 @@
-s32 func_8020153C(s32, s32);
+s32 assignModelToEmitter(s32, s32);
 s32 func_8020178C(s32, s32);
 s32 func_80201A18(s32, s32);
 s32 func_80201C00(s32, s32);
@@ -6,7 +6,7 @@ s32 func_80201CE0(s32, s32, s32, s32, f64, s32, f64, s32);
 s32 func_80201F14(s32);
 unsigned int debugPrintf(void *, ...);
 s32 func_80301C74(s32, void *, s32, s32, s32);
-s32 func_80301E20(s32, void *);
+s32 isEmitterRefValid(s32, void *);
 s32 func_80302D78(s32, s32);
 extern char D_8032A284[];
 extern char D_8032A2B0[];
@@ -22,7 +22,7 @@ extern f64 D_80345808;
       debugPrintf(D_8032A284);
       return 0;
     }
-    if (func_80301E20(pool, emitter) == 0)
+    if (isEmitterRefValid(pool, emitter) == 0)
     {
       if (func_80301C74(pool, emitter, soundModel, arg3, arg4) == 0)
       {
@@ -56,7 +56,7 @@ extern f64 D_80345808;
         *flagsPtr &= ~8;
       }
     }
-    func_8020153C(emitter[4], *((u8 *) ((((s8 *) pool) + (emitter[4] << 5)) + ((0, 0x1D)))));
+    assignModelToEmitter(emitter[4], *((u8 *) ((((s8 *) pool) + (emitter[4] << 5)) + ((0, 0x1D)))));
     func_80201CE0(emitter[4], 5, *((s32 *) ((((s8 *) pool) + (emitter[4] << 5)) + ((0, 0x14)))), 2, D_80345808, 1, -10.0, 0);
     func_8020178C(emitter[4], *((s32 *) ((((s8 *) pool) + (emitter[4] << 5)) + ((0, 0x10)))));
     func_80201A18(emitter[4], (*((s32 *) ((((s8 *) pool) + (emitter[4] << 5)) + 0xC))) ^ (emitter[4] * 0));

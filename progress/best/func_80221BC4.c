@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK dispatchAudioEvent(M2C_UNK, M2C_UNK);            /* extern */
-f64 func_80207130(M2C_UNK);                         /* extern */
+f64 getTimerSeconds(M2C_UNK);                         /* extern */
 M2C_UNK func_80207210(M2C_UNK);                     /* extern */
 s32 func_8022CA28(M2C_UNK *);                       /* extern */
-M2C_UNK func_8022D560(); /* extern */
+M2C_UNK rspLogEvent(); /* extern */
 M2C_UNK func_80230F68(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 s32 uvSysPropsCheckCapacity(s32, M2C_UNK *, M2C_UNK *);       /* extern */
@@ -110,7 +110,7 @@ void *temp_v0_3;
     M2C_FIELD(temp_v0_3, M2C_UNK **, 0x18) = &gRspUcodeDataSection;
     M2C_FIELD(temp_v0_3, s32 *, 0x28) = (s32) gDrawWorkBufBase;
     M2C_FIELD(temp_v0_3, s32 *, 0x2C) = (s32) gDrawWorkBufEnd;
-    func_8022D560(0, 0x2B, &func_8024AE70);
+    rspLogEvent(0, 0x2B, &func_8024AE70);
     osSendMesg(func_8022CA28(&gSysCtx), gCurFrameTask, 1);
     dispatchAudioEvent(1, 0);
     if (gFrameDlCmdCount[1] == 0) {
@@ -125,9 +125,9 @@ void *temp_v0_3;
         gFrameEndCallback(temp_a0_2, gAuxFrameBufferAddr);
         osWritebackDCache(temp_a0_2, 0x25800);
     }
-    gFrameTimeByBuf[gActiveBufferIdx] = (f32) func_80207130(0x67);
+    gFrameTimeByBuf[gActiveBufferIdx] = (f32) getTimerSeconds(0x67);
     func_80207210(0x67);
-    func_8022D560(0, 0x2A);
+    rspLogEvent(0, 0x2A);
     do { gActiveBufferIdx ^= 1; } while (0);
     gDrawSlotIndex = -1;
     temp_v1 = gActiveBufferIdx * 4;

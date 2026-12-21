@@ -2,7 +2,7 @@ s32 isButtonJustPressed(s32, s32);
 void playMenuClickSound(s32);
 void func_8030AA50(void *);
 s32 func_802CA21C(void *);
-s32 func_802CB998(u8 *, u8);
+s32 updateMenuNavigation(u8 *, u8);
 s32 func_802CCF54(void *);
 s32 func_8030BFA0(s32, void *);
 extern char D_8032AA94[];
@@ -18,7 +18,7 @@ s32 func_802CC190(u8 *arg0) {
     u8 *var_a1;
     u8 temp;
 
-    func_802CB998(arg0, arg0[0x89]);
+    updateMenuNavigation(arg0, arg0[0x89]);
     temp = arg0[0x89];
     temp_v0 = temp;
     if (temp_v0 == 1) {

@@ -2,13 +2,13 @@ void func_8029025C(void *, unsigned short); /* matched callee */
 s16 func_802AED98(void *); /* matched callee */
 void setupStageViewport(u8 *); /* matched callee */
 s16 func_802FB12C(void *); /* matched callee */
-s32 func_8030A18C(void); /* matched callee */
+s32 getStatusFlagCode(void); /* matched callee */
 s32 func_8030A2A8(void); /* matched callee */
 void func_8030CDE0(s32); /* matched callee */
 void *func_802A8C48(u8 *);                          /* extern */
 void initGameState(u8 *);                        /* extern */
 void initGameplayState(u8 *);                        /* extern */
-void func_80309B08(s32, s32, s32);   /* extern */
+void fillTileMap(s32, s32, s32);   /* extern */
 extern u8 D_8032AA04;
 extern u8 sGameMode;
 
@@ -89,7 +89,7 @@ typedef struct {
             return;
         }
         (((Rec_func_802B1468_arg0 *) obj)->m32A4) = 3;
-        do { func_80309B08(0, 0, 0); } while (0);
+        do { fillTileMap(0, 0, 0); } while (0);
         initGameState(obj);
         D_80348B50.m4C = (u8) D_80348B50.m4A;
         D_80348B50.m4D = (u8) D_80348B50.m4B;
@@ -123,7 +123,7 @@ typedef struct {
             } else if ((func_8030A2A8() == 5) && (D_80348B50.m52 & 0x80) && (D_80348B50.m52 & 0x100)) {
                 sGameMode = 0x19;
             } else {
-                sGameMode = func_8030A18C();
+                sGameMode = getStatusFlagCode();
             }
         } else {
             sGameMode = 0x10;

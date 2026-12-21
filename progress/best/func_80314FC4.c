@@ -12,7 +12,7 @@ extern char D_8032B594[];
 extern char D_8032B5B4[];
 extern char sPhaseModeTable[];
 extern char sPhaseDurationTable[];
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_80347304;
 extern f32 D_80347308;
 
@@ -43,7 +43,7 @@ void func_80314FC4(u8 *arg0_in)
       getEntityPartMatrix(*(s32 *)(arg0 + 4), 0, sp34);
       for (i = 4; i != 9; i++)
       {
-        func_802AA424(D_8032B734, *(s32 *)(arg0 + 4), i + 2, *(s32 *)(arg0 + 0x14));
+        func_802AA424(gVehicleManager, *(s32 *)(arg0 + 4), i + 2, *(s32 *)(arg0 + 0x14));
       }
       math_mtx4Identity(sp34);
       mtxTranslateBy(sp34, 0, 0x41200000, 0xC0A00000);

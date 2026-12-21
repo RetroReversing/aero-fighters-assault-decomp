@@ -22,7 +22,7 @@ void func_8023413C(s32); /* matched callee */
 void func_802F61B0(void *, s32); /* matched callee */
 void update_rgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_8021EC9C();                            /* extern */
+M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 s32 func_8022FF90(M2C_UNK *);                       /* extern */
 M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32, s32); /* extern */
@@ -244,7 +244,7 @@ void func_802F45CC(void *arg0) {
             update_rgba(0U, 0U, 0U, 0xFFU);
             drawTextAt((__repair_branch_sp4C_0 * 8) + 0xC8, 0x26, &sp40);
         }
-        func_8021EC9C();
+        flushSpriteDrawRequests();
         updateFighterSelectRows(arg0, 4);
         func_802F61B0(arg0, 4);
         setTextFontIndex(1);
@@ -257,7 +257,7 @@ void func_802F45CC(void *arg0) {
         func_8021E6EC(0.8999999761581421, 0.8999999761581421);
         update_rgba(0U, 0U, 0U, 0xFFU);
         drawTextAt(0x28, 0x26, &D_80328820);
-        func_8021EC9C();
+        flushSpriteDrawRequests();
         return;
     }
     uvGfxStateSetFlags(0x800000);
@@ -380,7 +380,7 @@ s32 __repair_branch_sp4C_3;
         update_rgba(0U, 0U, 0U, 0xFFU);
         drawTextAt((__repair_branch_sp4C_3 * 8) + 0xC8, 0x26, &sp40);
     }
-    func_8021EC9C();
+    flushSpriteDrawRequests();
     updateFighterSelectRows(arg0, 3);
     func_802F61B0(arg0, 4);
     setTextFontIndex(1);
@@ -393,5 +393,5 @@ s32 __repair_branch_sp4C_3;
     func_8021E6EC(D_80344440, D_80344440);
     update_rgba(0U, 0U, 0U, 0xFFU);
     drawTextAt(0x28, 0x26, &D_80328868);
-    func_8021EC9C();
+    flushSpriteDrawRequests();
 }

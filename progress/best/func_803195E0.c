@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80317D90(s32);                             /* extern */
+s32 getVehicleActive(s32);                             /* extern */
 f32 func_80318340(s32);                             /* extern */
 f32 func_80318490(void *, s32);                     /* extern */
 extern u8 sGameMode;
-extern u8 *D_8032B734;
+extern u8 *gVehicleManager;
 extern f32 D_80347614;
 extern f32 D_80347618;
 extern f32 D_8034761C;
@@ -53,26 +53,26 @@ void *func_803195E0(void *arg0) {
     }
     if (var_v0 != 0) {
         if (M2C_FIELD(arg0, s32 *, 0x14) == 4) {
-            { u8 *var_v0_2_site_1 = D_8032B734; var_s3 = var_v0_2_site_1 + 0x4E3C; }
+            { u8 *var_v0_2_site_1 = gVehicleManager; var_s3 = var_v0_2_site_1 + 0x4E3C; }
         } else {
-            { u8 *var_v0_2_site_2 = D_8032B734; var_s3 = var_v0_2_site_2 + 0x365C; }
+            { u8 *var_v0_2_site_2 = gVehicleManager; var_s3 = var_v0_2_site_2 + 0x365C; }
         }
     } else {
-        var_v0_2 = D_8032B734;
+        var_v0_2 = gVehicleManager;
         var_fs0 = D_80347614;
         var_s2 = 0;
         if ((s32) M2C_FIELD(var_v0_2, u8 *, 0x6FB8) > 0) {
             var_s0 = 0;
             do {
                 temp_a0 = M2C_FIELD((var_v0_2 + var_s0), s32 *, 0x6F94);
-                if ((temp_a0 != 0) && (func_80317D90(temp_a0) != 0) && (func_80318340(M2C_FIELD((D_8032B734 + var_s0), s32 *, 0x6F94)) > 0.0f)) {
-                    temp_fv0 = func_80318490(arg0, M2C_FIELD((D_8032B734 + var_s0), s32 *, 0x6F94));
+                if ((temp_a0 != 0) && (getVehicleActive(temp_a0) != 0) && (func_80318340(M2C_FIELD((gVehicleManager + var_s0), s32 *, 0x6F94)) > 0.0f)) {
+                    temp_fv0 = func_80318490(arg0, M2C_FIELD((gVehicleManager + var_s0), s32 *, 0x6F94));
                     if (temp_fv0 < var_fs0) {
                         var_fs0 = temp_fv0;
-                        var_s3 = M2C_FIELD((D_8032B734 + var_s0), M2C_UNK **, 0x6F94);
+                        var_s3 = M2C_FIELD((gVehicleManager + var_s0), M2C_UNK **, 0x6F94);
                     }
                 }
-                var_v0_2 = D_8032B734;
+                var_v0_2 = gVehicleManager;
                 var_s2 += 1;
                 var_s0 += 4;
             } while (var_s2 < (s32) M2C_FIELD(var_v0_2, u8 *, 0x6FB8));
@@ -85,14 +85,14 @@ void *func_803195E0(void *arg0) {
             var_s0_2 = 0;
             do {
                 temp_a0_2 = M2C_FIELD((var_v0_2 + var_s0_2), s32 *, 0x6F94);
-                if ((temp_a0_2 != 0) && (func_80317D90(temp_a0_2) != 0) && (func_80318340(M2C_FIELD((D_8032B734 + var_s0_2), s32 *, 0x6F94)) > 0.0f)) {
-                    temp_fv0_2 = func_80318490(arg0, M2C_FIELD((D_8032B734 + var_s0_2), s32 *, 0x6F94));
+                if ((temp_a0_2 != 0) && (getVehicleActive(temp_a0_2) != 0) && (func_80318340(M2C_FIELD((gVehicleManager + var_s0_2), s32 *, 0x6F94)) > 0.0f)) {
+                    temp_fv0_2 = func_80318490(arg0, M2C_FIELD((gVehicleManager + var_s0_2), s32 *, 0x6F94));
                     if (temp_fv0_2 < var_fs0_2) {
                         var_fs0_2 = temp_fv0_2;
-                        var_s3 = M2C_FIELD((D_8032B734 + var_s0_2), M2C_UNK **, 0x6F94);
+                        var_s3 = M2C_FIELD((gVehicleManager + var_s0_2), M2C_UNK **, 0x6F94);
                     }
                 }
-                var_v0_2 = D_8032B734;
+                var_v0_2 = gVehicleManager;
                 var_s2_2 += 1;
                 var_s0_2 += 4;
             } while (var_s2_2 < (s32) M2C_FIELD(var_v0_2, u8 *, 0x6FB8));
@@ -105,14 +105,14 @@ void *func_803195E0(void *arg0) {
             var_s0_3 = 0;
             do {
                 temp_a0_3 = M2C_FIELD((var_v0_2 + var_s0_3), s32 *, 0x6EEC);
-                if ((temp_a0_3 != 0) && (func_80317D90(temp_a0_3) != 0) && (func_80318340(M2C_FIELD((D_8032B734 + var_s0_3), s32 *, 0x6EEC)) > 0.0f)) {
-                    temp_fv0_3 = func_80318490(arg0, M2C_FIELD((D_8032B734 + var_s0_3), s32 *, 0x6EEC));
+                if ((temp_a0_3 != 0) && (getVehicleActive(temp_a0_3) != 0) && (func_80318340(M2C_FIELD((gVehicleManager + var_s0_3), s32 *, 0x6EEC)) > 0.0f)) {
+                    temp_fv0_3 = func_80318490(arg0, M2C_FIELD((gVehicleManager + var_s0_3), s32 *, 0x6EEC));
                     if (temp_fv0_3 < var_fs0_3) {
                         var_fs0_3 = temp_fv0_3;
-                        var_s3 = M2C_FIELD((D_8032B734 + var_s0_3), M2C_UNK **, 0x6EEC);
+                        var_s3 = M2C_FIELD((gVehicleManager + var_s0_3), M2C_UNK **, 0x6EEC);
                     }
                 }
-                var_v0_2 = D_8032B734;
+                var_v0_2 = gVehicleManager;
                 var_s2_3 += 1;
                 var_s0_3 += 4;
             } while (var_s2_3 < (s32) M2C_FIELD(var_v0_2, u8 *, 0x6EFC));

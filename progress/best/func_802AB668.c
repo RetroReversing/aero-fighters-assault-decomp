@@ -1,6 +1,6 @@
 s32 debugPrintf();
-s32 func_80317D90();
-s32 func_802E4544();
+s32 getVehicleActive();
+s32 isVehicleFlagClear();
 extern u8 D_8032623C[];
 
 void func_802AB668(u8 *arg0, s32 arg1)
@@ -17,7 +17,7 @@ void func_802AB668(u8 *arg0, s32 arg1)
         count = arg0[0x6FB8];
         if (count > 0) {
             do {
-                if ((p[0x6F94 / 4] != NULL) && (func_80317D90(p[0x6F94 / 4]) != 0) && (func_802E4544(p[0x6F94 / 4]) != 0)) {
+                if ((p[0x6F94 / 4] != NULL) && (getVehicleActive(p[0x6F94 / 4]) != 0) && (isVehicleFlagClear(p[0x6F94 / 4]) != 0)) {
                     p[0x6F94 / 4][0xF9] = 1;
                 }
                 i++;
@@ -32,7 +32,7 @@ void func_802AB668(u8 *arg0, s32 arg1)
         count = arg0[0x6EFC];
         if (count > 0) {
             do {
-                if ((p[0x6EEC / 4] != NULL) && (func_80317D90(p[0x6EEC / 4]) != 0) && (func_802E4544(p[0x6EEC / 4]) != 0)) {
+                if ((p[0x6EEC / 4] != NULL) && (getVehicleActive(p[0x6EEC / 4]) != 0) && (isVehicleFlagClear(p[0x6EEC / 4]) != 0)) {
                     p[0x6EEC / 4][0xF9] = 1;
                 }
                 i++;

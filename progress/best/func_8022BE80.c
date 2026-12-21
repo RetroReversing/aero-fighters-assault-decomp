@@ -10,7 +10,7 @@ extern char sRpackRepairIdDebugMsg[];
 extern char sRpackPfsInitPakMsg[];
 extern char sRpackPfsIsPlugMsg[];
 extern char gRumbleState[];
-extern s16 gControllerPakType;
+extern s16 gControllerPakTypes;
 extern s8 gControllerPakScanStatus;
 extern s8 gPortRumbleFlags;
 extern char gSiMesgQueue[];
@@ -26,7 +26,7 @@ void func_8022BE80(void)
   void *temp_s0;
   void *temp_s0_2;
   var_s4 = osContStartQuery(gSiMesgQueue);
-  var_s2 = &gControllerPakType; __repair_phase_temp_v0 = 0; var_s3 = &gPortRumbleFlags;
+  var_s2 = &gControllerPakTypes; __repair_phase_temp_v0 = 0; var_s3 = &gPortRumbleFlags;
   loop_1:
   *((s16 *) var_s2) = 0;
 

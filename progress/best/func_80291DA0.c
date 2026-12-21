@@ -26,7 +26,7 @@ M2C_UNK func_802C5364(void *, f32, f32, f32 *, f32); /* extern */
 M2C_UNK actorDispatchMode(void *, f32, f32);    /* extern */
 M2C_UNK mtxRotateAxis(f32 *, s32, M2C_UNK);         /* extern */
 M2C_UNK func_803142F8(void *, f32, f32);    /* extern */
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_8033F270;
 extern M2C_UNK32 D_8033F274;
 
@@ -91,7 +91,7 @@ void func_80291DA0(u8 *arg0, f32 arg1, f32 arg2) {
             mtxTranslateBy(&sp7C, 0.0f, 360.0f, 0.0f);
             do
             {
-              var_s2 = getObjectSlot(D_8032B734, 1);
+              var_s2 = getObjectSlot(gVehicleManager, 1);
             }
             while (0);
             temp_v0 = func_80214E7C(spAC[0], spAC[1], spB4, 0x428C0000, &sp74, &sp70, &sp6C);

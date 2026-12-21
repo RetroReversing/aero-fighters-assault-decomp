@@ -1,6 +1,6 @@
 s32 math_mtx4Identity(f32 *);
 void mtxTranslateBy(f32 *, f32, f32, f32);
-s32 func_802AAE40(s32, f32 *, f32, s32, f32, f32, s32, s32, s32);
+s32 spawnPooledProjectile(s32, f32 *, f32, s32, f32, f32, s32, s32, s32);
 s32 findAimTargets(s32, void *, void *, void *, void *, s32, f32, f32, f32, f32);
 void func_802C47B8(void *);
 void getActorWorldMatrix(void *, f32 *);
@@ -39,7 +39,7 @@ void updateMarkerTransform(void *marker, f32 strength, s32 channel, s32 layer, s
     } else {
         mtxTranslateBy(mtx, 0.0f, -26.0f, -0.75f);
     }
-    markerObj = func_802AAE40(*(s32 *)marker, mtx, 800.0f, param4, param5, 1.0f, *(s32 *)((u8 *)marker + 0x8C), channel, 1);
+    markerObj = spawnPooledProjectile(*(s32 *)marker, mtx, 800.0f, param4, param5, 1.0f, *(s32 *)((u8 *)marker + 0x8C), channel, 1);
     if (markerObj != 0) {
         setColorChannels(markerObj, 1.0f, 1.0f, 0.25f, 1.0f, 0.0f, 0.0f);
         setEffectAlpha(markerObj, layer);

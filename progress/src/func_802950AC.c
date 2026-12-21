@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 uvDobjFreeId();
 s32 func_80287C54();
-s32 func_80320CFC();
+s32 setObjSoundState();
 
 void func_802950AC(void *arg0) {
     s16 temp_v0;
@@ -33,5 +33,5 @@ void func_802950AC(void *arg0) {
         }
         break;
     }
-    func_80320CFC(arg0, 0);
+    setObjSoundState(arg0, 0);
 }

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *func_802AA384(void *, s32);                   /* extern */
 void *func_802AB4F0(void *, s32);                   /* extern */
 s32 getObjectSlot(void *, M2C_UNK);                 /* extern */
-s32 func_80318784(s32);                             /* extern */
+s32 getVehicleState(s32);                             /* extern */
 M2C_UNK setObjectAngle(void *, s32);                 /* extern */
 M2C_UNK setObjectPosition(void *, s32, s32, s32);       /* extern */
 M2C_UNK func_80318E74(void *, s32);                 /* extern */
@@ -32,7 +32,7 @@ extern void *gSlotBase;
 
     slots = gSlotBase;
     if (spawnMode == 2) {
-        slotType = func_80318784(getObjectSlot(slots, 1));
+        slotType = getVehicleState(getObjectSlot(slots, 1));
         if (slotType == partId) {
             return NULL;
         }

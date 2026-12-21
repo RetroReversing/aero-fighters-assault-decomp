@@ -27,7 +27,7 @@ s32 func_802D644C(void *, s32);             /* extern */
 s32 func_802D6454(void *);                          /* extern */
 f32 fastSin(f32);                             /* extern */
 s32 startSoundEmitter(s32, s32 *, s32, s32, s32); /* extern */
-s32 func_803025AC(s32, s32 *, s32);     /* extern */
+s32 setEmitterPitch(s32, s32 *, s32);     /* extern */
 s32 setMixerChannelGain(s32, s32 *, s32);     /* extern */
 s32 func_80305E10(s32, s32);                /* extern */
 extern u8 sGameMode;
@@ -39,7 +39,7 @@ extern s32 D_8032AAC8;
 extern s32 D_8032AACC;
 extern s32 D_8032AAD0;
 extern s32 D_8032AAD4;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_80343DE0;
 extern f32 D_80343DE4;
 extern f32 D_80343DE8;
@@ -534,9 +534,9 @@ block_65:
             if (((((Rec_func_802E327C_arg0 *) arg0)->m18) == 2) && (sGameMode == 0xE) && ((((Rec_func_802E327C_arg0 *) arg0)->m941) == 0) && ((temp_s0_7 = (((Rec_func_802E327C_arg0 *) arg0)->m1A0), (*(s32 (**)(void *, s32 *))((s8 *)temp_s0_7 + 0x64))((((Rec_func_802E327C_temp_s0_7 *) temp_s0_7)->m60) + arg0, &sp84), sp78 = spBC, sp80 = spB4, sp7C = spB8, sp50 = func_802D054C(spB4 - D_80343E00, spB8 - D_80343E04, spBC - 177.0f), temp_fv1_3 = sp78 - 177.0f, sp38 = temp_fv1_3, sp4C = func_802D054C(sp80 - D_80343E08, sp7C - D_80343E0C, temp_fv1_3), temp_fv0_4 = func_802D054C(sp80 - D_80343E10, sp7C - D_80343E14, sp38), (sp50 < 35.0f)) || (sp4C < 35.0f) || (temp_fv0_4 < 35.0f)))
             {
                 stackBlock40.sp44 = 0xFF;
-                startSoundEmitter(D_8032B734 + 0x8F4, &stackBlock40, 0x69, func_80305E10(0x1F40, 0), 0x30);
-                func_803025AC(D_8032B734 + 0x8F4, &stackBlock40, 0x3F800000);
-                setMixerChannelGain(D_8032B734 + 0x8F4, &stackBlock40, 0x3F800000);
+                startSoundEmitter(gVehicleManager + 0x8F4, &stackBlock40, 0x69, func_80305E10(0x1F40, 0), 0x30);
+                setEmitterPitch(gVehicleManager + 0x8F4, &stackBlock40, 0x3F800000);
+                setMixerChannelGain(gVehicleManager + 0x8F4, &stackBlock40, 0x3F800000);
                 (((Rec_func_802E327C_arg0 *) arg0)->m941) = 1U;
             }
             func_802D644C(sp30, 2);

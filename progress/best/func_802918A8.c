@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void getModelPartMatrix(s32, s32, void *); /* matched callee */
 void func_8021BA1C(s32, s32); /* matched callee */
 void scaleMatrix(void *, f32, f32, f32); /* matched callee */
-void * func_802AA9B0(s32, s32); /* matched callee */
+void * vehicleAllocSlot(s32, s32); /* matched callee */
 f32 func_802AED5C(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK func_80200B20(s32, M2C_UNK, f32);           /* extern */
@@ -29,10 +29,10 @@ f32 randomUnitFloat();                                /* extern */
 M2C_UNK randomizeVehicleJitter(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80289DF8(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32); /* extern */
 M2C_UNK func_80292B18(void *, M2C_UNK, f32 *);      /* extern */
-M2C_UNK func_802AA8A4(void *, M2C_UNK *);           /* extern */
+M2C_UNK spawnBlastIfClear(void *, M2C_UNK *);           /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 extern void *D_80323818;
-extern void *D_8032B734;
+extern void *gVehicleManager;
 extern f32 D_8033F250;
 extern f32 D_8033F254;
 extern f32 D_8033F258;
@@ -55,7 +55,7 @@ void func_802918A8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_UNK sp38[12];
   arg0 = arg0_in;
 
-    sp144 = func_802AED5C(D_8032B734);
+    sp144 = func_802AED5C(gVehicleManager);
     if (M2C_FIELD(arg0, u8 *, 0xAC8) == 0) {
         math_mtx4Identity(sp104);
         sp134[0] = D_8033F250;
@@ -91,7 +91,7 @@ void func_802918A8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
             M2C_FIELD(arg0, f32 *, 0xACC) = (f32) ((f64) temp_fv1 + 0.75);
             uvDobjGetPosm(((s32 *)(arg0 + 0x2A4))[(s32) (randomUnitFloat() * 4.0f)], 0, sp7C);
             scaleMatrix(sp7C, 40.0f, 40.0f, 40.0f);
-            func_802AA8A4(D_8032B734, sp7C);
+            spawnBlastIfClear(gVehicleManager, sp7C);
         }
         M2C_FIELD(arg0, f32 *, 0xE1C) = (f32) (M2C_FIELD(arg0, f32 *, 0xE1C) + sp144);
         if (M2C_FIELD(arg0, f32 *, 0xE1C) > 11.5f) {
@@ -105,7 +105,7 @@ void func_802918A8(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
             sp68[0] = 500.0f;
             sp68[1] = 500.0f;
             sp68[2] = 95.0f;
-            temp_v0 = func_802AA9B0((s32) D_8032B734, (s32) sp38);
+            temp_v0 = vehicleAllocSlot((s32) gVehicleManager, (s32) sp38);
             D_80323818 = temp_v0;
             randomizeVehicleJitter(temp_v0, 0x42C80000);
             func_80289DF8(D_80323818, 0, 0x3F800000, 0, 1.0f, 1.0f, 0.5f);

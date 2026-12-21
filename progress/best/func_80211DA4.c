@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern unsigned short gHitQueryCapacity;
-s32 func_802184F0(f32, f32, f32, f32, f32, f32, f32, f32); /* matched callee */
+s32 boxOverlap2D(f32, f32, f32, f32, f32, f32, f32, f32); /* matched callee */
 void clipLineToRect(f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* matched callee */
 s32 uvSysPropsCheckCapacity();
 s32 func_80215AA8(f32, f32, s32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *); /* extern */
@@ -301,7 +301,7 @@ s32 func_80211DA4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
                             temp_ft5 = 0.5f * sp128;
                             sp114 = temp_ft4 + temp_ft5;
                             sp118 = temp_ft4 - temp_ft5;
-                            if (func_802184F0(sp98, sp9C, arg4, arg5, temp_ft3, temp_ft0, sp118, sp114) == 0) {
+                            if (boxOverlap2D(sp98, sp9C, arg4, arg5, temp_ft3, temp_ft0, sp118, sp114) == 0) {
 
                             } else if (spBB == 0) {
                                 func_80218884(&sp110, &sp108, &spF0, &sp10C, &sp104, &spEC, sp120, sp11C, sp118, sp114);

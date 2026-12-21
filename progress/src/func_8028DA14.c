@@ -21,7 +21,7 @@ typedef struct {
 s32 func_80205AA0(s32, s32);
 s32 uvDobjSetFlags(s32, s32);
 void initEnemyDisplay(StructA *, Arg1);
-s32 func_802CFE58(u8, s32, s32, s32, s32);
+s32 setSelectorParams(u8, s32, s32, s32, s32);
 
 void func_8028DA14(StructA *arg0, u8 arg1) {
     arg0->unk14 = arg1;
@@ -31,7 +31,7 @@ void func_8028DA14(StructA *arg0, u8 arg1) {
         }
         uvDobjSetFlags(arg0->unk1B0, 0);
         arg0->unk12C = 1.0f;
-        func_802CFE58(3U, 0, 1, 0, 0);
+        setSelectorParams(3U, 0, 1, 0, 0);
         return;
     }
     if (arg0->unk230 == 0) {
@@ -39,5 +39,5 @@ void func_8028DA14(StructA *arg0, u8 arg1) {
     }
     initEnemyDisplay(arg0, arg0->unk138[arg0->unk1B4]);
     uvDobjSetFlags(arg0->unk1B0, 2);
-    func_802CFE58(arg0->unk1B5, 0, 1, 0, 0);
+    setSelectorParams(arg0->unk1B5, 0, 1, 0, 0);
 }

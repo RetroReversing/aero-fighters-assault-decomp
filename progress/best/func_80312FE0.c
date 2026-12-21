@@ -21,11 +21,11 @@ void func_80205E0C(s32, s32); /* matched callee */
 void func_80205EBC(s32, s32); /* matched callee */
 void func_802AFFF8(void *, f32); /* matched callee */
 f32 func_80312494(s32); /* matched callee */
-M2C_UNK func_80224CA8();          /* extern */
+M2C_UNK loadLevelDs();          /* extern */
 void *getObjectSlot(void *, M2C_UNK);      /* extern */
 M2C_UNK playMusicTrack(void *, s32, M2C_UNK32);      /* extern */
 M2C_UNK func_8030888C(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, f32, s32); /* extern */
-M2C_UNK func_80309B08(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK fillTileMap(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8030A92C();                            /* extern */
 extern void *gSlotBase;
 extern M2C_UNK D_8032B4B4;
@@ -97,20 +97,20 @@ s32 func_80312FE0(u8 *arg0, void *arg1, M2C_UNK32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x24) = 0xC;
         sp84 = 0x47;
         sp78 = 1200.0f;
-        func_80224CA8(arg2, 0x21);
+        loadLevelDs(arg2, 0x21);
         var_t4 = 0x14;
         sp74 = var_t4;
         break;
     }
-    func_80224CA8(sp84);
-    func_80224CA8(sp80);
-    func_80224CA8(0x40);
+    loadLevelDs(sp84);
+    loadLevelDs(sp80);
+    loadLevelDs(0x40);
     func_8030A92C();
-    func_80224CA8(0x15);
-    func_80224CA8(0x13);
-    func_80224CA8(0x11);
-    func_80224CA8(0x23);
-    func_80224CA8(0x3F);
+    loadLevelDs(0x15);
+    loadLevelDs(0x13);
+    loadLevelDs(0x11);
+    loadLevelDs(0x23);
+    loadLevelDs(0x3F);
     func_80205AA0(0, 3);
     func_80205EBC(0, M2C_FIELD(arg0, s32 *, 0x24));
     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), s32 *, 0x7168) = sp7C;
@@ -159,6 +159,6 @@ s32 func_80312FE0(u8 *arg0, void *arg1, M2C_UNK32 arg2) {
     *(__repair_block7 *) &sp44[0] = *(__repair_block7 *) &D_8032B4B4;
     playMusicTrack(M2C_FIELD(arg0, M2C_UNK **, 0x14) + 0x6B8, sp74, (&sp44[0])[sTuningIndex]);
     func_8030888C(arg0, 0, 0, 0, 0xFF, 0, -7.0f, 0);
-    func_80309B08(0, 0, 0);
+    fillTileMap(0, 0, 0);
     return 1;
 }

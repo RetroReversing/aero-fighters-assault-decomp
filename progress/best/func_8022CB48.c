@@ -1,10 +1,10 @@
 s32 func_802070D4();
 s32 func_8022C620();
-s32 func_8022C6A4();
+s32 uvScRunGfx();
 s32 func_8022C7C8();
 s32 func_8022D3F0();
 s32 func_8022D4EC();
-s32 func_8022D560();
+s32 rspLogEvent();
 s32 debugPrintf();
 s32 osRecvMesg();
 s32 osSendMesg();
@@ -30,7 +30,7 @@ extern u8 gRspTaskTimeoutFrames;
 extern s32 gRspTaskBusy;
 extern s32 gRspLogRingValid;
 extern char gSysCtx[];
-extern char D_80281258[];
+extern char sSchedIntrQueue[];
 extern char D_80281290[];
 
 void func_8022CB48(void) {
@@ -65,7 +65,7 @@ void func_8022CB48(void) {
             gRspTaskAckFlag = 0;
             debugPrintf(sDbgMsgRdpTimeoutWakeup, gRspTaskPendingFlag, gRspTaskPendingFlag);
             func_8022D3F0();
-            osSendMesg(D_80281258, (s32 *)0x29C, 0);
+            osSendMesg(sSchedIntrQueue, (s32 *)0x29C, 0);
             return;
         }
         if (gRspTaskStateChar == 0x61) {
@@ -108,7 +108,7 @@ loop_17:
                     return;
                 }
                 gRspTaskStartedFlag = 1;
-                func_8022D560(1, 0x31);
+                rspLogEvent(1, 0x31);
                 osSpTaskYield();
                 goto block_35;
             }
@@ -117,7 +117,7 @@ loop_17:
         }
         temp = gRspTaskSlotOffset * 4;
         if (*(s32 *)(__base_D_80278720 + temp) != 0) {
-            func_8022C6A4();
+            uvScRunGfx();
         }
 block_35:
         var_s0 = (*(void **)((char *)(gSysCtx) + 0x260));

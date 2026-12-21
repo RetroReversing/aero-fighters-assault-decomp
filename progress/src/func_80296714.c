@@ -1,6 +1,6 @@
 void clearSpriteSlot(s32);
 void func_80205E0C(s32, s32, void *);
-s32 func_803023CC(void *);
+s32 initSelectorTable(void *);
 extern u8 gCraftSideFlag;
 extern s8 D_80348B9A;
 
@@ -18,5 +18,5 @@ void func_80296714(void *arg0) {
         func_80205E0C(0, temp_a1, arg0);
     }
     gCraftSideFlag = *(u8 *)((s8 *)arg0 + 0x5B20);
-    func_803023CC(*(s8 **)((s8 *)arg0 + 0x5B34) + 0x8F4);
+    initSelectorTable(*(s8 **)((s8 *)arg0 + 0x5B34) + 0x8F4);
 }

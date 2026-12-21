@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 f32 randomFloat(void);                          /* extern */
 s32 getObjectSlot(s32, M2C_UNK);                    /* extern */
 s32 actorDispatchMode(void *, f32, s32, void *);        /* extern */
-s32 func_80318784(s32);                             /* extern */
+s32 getVehicleState(s32);                             /* extern */
 extern f32 gFireBaseChanceMode2;
 extern f32 gFireBaseChanceMode1;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 gFireChanceScale;
 extern f32 gFireChanceBias;
 
@@ -39,7 +39,7 @@ typedef struct { unsigned char pad[52]; int value; } __repair_field_34;
         }
         do { do { M2C_FIELD(subObj, f32 *, 0x3C) = (f32) ((M2C_FIELD(subObj, f32 *, 0x38) * gFireChanceScale) + gFireChanceBias); } while (0); } while (0);
         if ((M2C_FIELD(subObj, s32 *, 0xF4) != 0) && ((M2C_FIELD(subObj, f32 *, 0x768) + 3.0f) < now)) {
-            if ((randomFloat() < M2C_FIELD(subObj, f32 *, 0x38)) && (func_80318784(getObjectSlot(D_8032B734, 1)) == M2C_FIELD(subObj, s32 *, 0x18)) && (actorDispatchMode(subObj + 0xEDC, now, dispatchMode, subObj) != 0)) {
+            if ((randomFloat() < M2C_FIELD(subObj, f32 *, 0x38)) && (getVehicleState(getObjectSlot(gVehicleManager, 1)) == M2C_FIELD(subObj, s32 *, 0x18)) && (actorDispatchMode(subObj + 0xEDC, now, dispatchMode, subObj) != 0)) {
                 M2C_FIELD(subObj, s8 *, 0xF9) = 1;
             }
             M2C_FIELD(subObj, f32 *, 0x768) = now;

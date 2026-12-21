@@ -33,7 +33,7 @@ extern u8 D_8032B57C[];
 extern u8 D_8032B6B8[];
 extern u8 D_8032B6CC[];
 extern u8 D_8032B6EC[];
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_80347318;
 
 typedef struct {
@@ -114,8 +114,8 @@ void func_80315DDC(u8 *arg0_in) {
     M2C_FIELD(temp_s0, s32 (**)(void *, s32), 0xB4)((((Rec_func_80315DDC_temp_s0 *) temp_s0)->mB0) + arg0, 1);
     (((Rec_func_80315DDC_arg0 *) arg0)->m44) = 9.0f;
     func_80318E00(arg0, func_803096D8(0x45480000, (((Rec_func_80315DDC_arg0 *) arg0)->m14), 1));
-    func_802AA424(D_8032B734, (((Rec_func_80315DDC_arg0 *) arg0)->m4), 1, (((Rec_func_80315DDC_arg0 *) arg0)->m14));
-    func_802AA424(D_8032B734, (((Rec_func_80315DDC_arg0 *) arg0)->m4), 2, (((Rec_func_80315DDC_arg0 *) arg0)->m14));
+    func_802AA424(gVehicleManager, (((Rec_func_80315DDC_arg0 *) arg0)->m4), 1, (((Rec_func_80315DDC_arg0 *) arg0)->m14));
+    func_802AA424(gVehicleManager, (((Rec_func_80315DDC_arg0 *) arg0)->m4), 2, (((Rec_func_80315DDC_arg0 *) arg0)->m14));
     math_mtx4Identity(&sp5C);
     mtxTranslateBy(&sp5C, 0.0f, 0.0f, 35.0f);
     var_s0 = arg0 + 0x2AC;

@@ -1,10 +1,10 @@
 s32 func_802C5348(void *);
-s32 func_80318784(s32);
+s32 getVehicleState(s32);
 typedef struct { unsigned char pad_0[4]; int field_4; unsigned char pad_8[224]; int field_E8; unsigned char pad_EC[160]; int field_18C; } __repair_record_arg2;
 s32 func_802C5974(void *arg0, s32 arg1, void *arg2)
 {
   unsigned long temp_v0;
-  temp_v0 = func_80318784(arg1);
+  temp_v0 = getVehicleState(arg1);
   switch (temp_v0)
   {
     case 2:

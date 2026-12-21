@@ -8,8 +8,8 @@ s32 func_802F62C8(void *, s32);
 s32 func_803031EC(void *, s32, s32, f32);
 s32 func_80303238(void *, s32, s32, f32, f32, s32);
 s32 playMusicTrack(void *, s32, s32);
-s32 func_80309B08(s32, s32, s32);
-s32 func_80224CA8(s32);
+s32 fillTileMap(s32, s32, s32);
+s32 loadLevelDs(s32);
 extern s32 D_80328AF4[5];
 extern s32 gSlotBase;
 extern u8 sTuningIndex;
@@ -34,7 +34,7 @@ s32 func_802F7444(u8 *arg0, s32 arg1) {
     (*(f32 *)((s8 *)arg0 + 0xCC)) = lit_0p0;
     (*(f32 *)((s8 *)arg0 + 0)) = lit_0p0;
     (*(u8 *)((s8 *)arg0 + 4)) = (u8) arg1;
-    func_80224CA8(7);
+    loadLevelDs(7);
     var_v0 = 0;
     do {
         do { temp_t9 = (var_v0 + 1) & 0xFF; } while (0);
@@ -92,7 +92,7 @@ s32 func_802F7444(u8 *arg0, s32 arg1) {
     (*(s32 *)((s8 *)(&sp3C[0]) + 0x18)) = (s32) (*(s32 *)((s8 *)(*(s32 *)((s8 *)&D_80328AF4[3] + 0x4)) + 0x18));
     sp74_2 = sp74_1 + 0x6B8;
     playMusicTrack(sp74_2, 0x1C, (&sp3C[0])[sTuningIndex]);
-    func_80309B08(0, 0, 0);
+    fillTileMap(0, 0, 0);
     (*(s8 *)((s8 *)arg0 + 0x128)) = 0;
     (*(s32 *)((s8 *)arg0 + 0x160)) = 0;
     func_802333A0(0);

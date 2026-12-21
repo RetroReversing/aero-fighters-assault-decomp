@@ -16,8 +16,8 @@ s32 func_802AEE80(s32);
 M2C_UNK setSubObjectLink(void *);
 M2C_UNK playMusicTrack(s32, M2C_UNK, M2C_UNK32);
 M2C_UNK func_80308F78(s32, M2C_UNK, f32);
-M2C_UNK func_80309964();
-M2C_UNK func_80309A98();
+M2C_UNK setFireBaseChanceMode1();
+M2C_UNK setFireBaseChanceMode2();
 M2C_UNK spawnVehicleAltPartSet(void *);
 M2C_UNK setupMetgovVehicle();
 M2C_UNK queueStageResourceList(s32);
@@ -64,8 +64,8 @@ s32 func_803106A8(void *arg0, M2C_UNK arg1, M2C_UNK arg2, u8 *arg3) {
         { s32 __word_first = M2C_FIELD(temp_v0_2, s32 *, 0x78); M2C_FIELD(temp_v0_2, s32 *, 0x78) = (s32) (__word_first & ~0x2000); }
     }
     setSubObjectLink(temp_v0_2);
-    func_80309A98();
-    func_80309964();
+    setFireBaseChanceMode2();
+    setFireBaseChanceMode1();
     do { do { func_80308F78(func_802AEE80(M2C_FIELD(arg0, s32 *, 0x14)), 0x4096CBE8, 0.0f); } while (0); } while (0);
     return 1;
 }

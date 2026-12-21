@@ -1,4 +1,4 @@
-s32 func_80204530();
+s32 calcPoolReserveBytes();
 extern u32 gHeapResetMark;
 extern char D_80349530[];
 extern s32 func_802000A0;
@@ -26,7 +26,7 @@ extern s32 func_802000A0;
   }
   else
   {
-    __repair_phase_var_a1 = func_80204530() + 0x80000400;
+    __repair_phase_var_a1 = calcPoolReserveBytes() + 0x80000400;
     if (__repair_phase_var_a1 < 0x800DA800U)
     {
       do

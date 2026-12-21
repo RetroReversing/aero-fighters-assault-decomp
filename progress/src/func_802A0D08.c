@@ -5,8 +5,8 @@ s32 spawnExtraVehicleParts(void *);
 s32 func_802AA418(s32, s32, void *);
 void *getAuxSlot(s32, s32);
 s32 setSubObjectLink(void *);
-s32 func_80309964(void);
-s32 func_80309A98(void);
+s32 setFireBaseChanceMode1(void);
+s32 setFireBaseChanceMode2(void);
 s32 setObjectAngle(void *, s32);
 s32 setObjectPosition(void *, s32, s32, s32);
 
@@ -28,7 +28,7 @@ s32 func_802A0D08(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     temp_v0_2 = getAuxSlot(*(s32 *)(arg0 + 0x14), 1);
     *(s32 *)((s8 *)temp_v0_2 + 0x78) &= ~0x2000;
     setSubObjectLink(temp_v0_2);
-    func_80309A98();
-    func_80309964();
+    setFireBaseChanceMode2();
+    setFireBaseChanceMode1();
     return 1;
 }

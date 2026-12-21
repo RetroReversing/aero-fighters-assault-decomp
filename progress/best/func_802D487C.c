@@ -24,7 +24,7 @@ void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
 f32 func_8022AE1C(f32, f32);                        /* extern */
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
-f32 func_802AEE88(s32, f32, f32);                   /* extern */
+f32 getStageMaxValue(s32, f32, f32);                   /* extern */
 f32 angleDelta(f32, f32);                        /* extern */
 f32 func_802CF768(f32 *, f32 *);                    /* extern */
 M2C_UNK mtxRotateAxis();    /* extern */
@@ -211,7 +211,7 @@ void func_802D487C(u8 *arg0, M2C_UNK arg1, f32 arg2) {
                 mtxRotateAxis(M2C_PTR_FROM_F32(f32 *, var_fa0), M2C_BITS_F32(sp34), temp_fv0_8, 0x79);
             }
         }
-        temp_fv0_9 = func_802AEE88(D_803278B4, M2C_FIELD(arg0, f32 *, 0x5C), M2C_FIELD(arg0, f32 *, 0x60));
+        temp_fv0_9 = getStageMaxValue(D_803278B4, M2C_FIELD(arg0, f32 *, 0x5C), M2C_FIELD(arg0, f32 *, 0x60));
         M2C_FIELD(arg0, f32 *, 4) = temp_fv0_9;
         M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 0x64) - temp_fv0_9);
         if (M2C_FIELD(arg0, u8 *, 0x1C) != 0) {

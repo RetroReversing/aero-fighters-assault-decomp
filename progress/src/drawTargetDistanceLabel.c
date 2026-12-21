@@ -4,7 +4,7 @@ s32 drawTextAt();
 s32 func_8023072C();
 f32 getActorDistSq();
 s32 textCenteredX();
-s32 func_802CEE34();
+s32 emitQuadPoly();
 extern char sDistanceTextFormat[];
 extern char D_8032680C[];
 extern u8 sGameMode[];
@@ -30,7 +30,7 @@ extern u8 sGameMode[];
       gameMode = (s32) (*sGameMode);
       if (gameMode != 0xE)
       {
-        func_802CEE34(0x89, 0xD1, 0xB7, 0xDD, 0, 0, 0, 0x96);
+        emitQuadPoly(0x89, 0xD1, 0xB7, 0xDD, 0, 0, 0, 0x96);
       }
       setTextFontIndex(7);
       if ((*((s32 *) (((char *) actor) + 0x78))) & 4)

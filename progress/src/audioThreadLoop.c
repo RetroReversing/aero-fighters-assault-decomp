@@ -2,13 +2,13 @@ s32 alClose();
 s32 func_80204E0C();
 s32 func_80205010();
 s32 func_8022CA14();
-s32 func_8022D560();
+s32 rspLogEvent();
 s32 osRecvMesg();
 extern char gAudioPoolBufs[];
 extern char gAudioCmdMesgQueue[];
 extern char gAudioMesgQueue[];
 extern char gAudioALGlobals[];
-extern s32 D_8025B8C0;
+extern s32 gAudioFrameCounter;
 extern char gAudioSyncMesgQueue[];
 extern char gSysCtx[];
 
@@ -27,12 +27,12 @@ typedef struct { short field_0; unsigned char pad_2[2]; int field_4; } __repair_
     do { func_8022CA14(gSysCtx, &sp48, gAudioCmdMesgQueue); } while (0);
     do {
         osRecvMesg(gAudioCmdMesgQueue, &msg, 1);
-        do { func_8022D560(0, 0x29); } while (0);
+        do { rspLogEvent(0, 0x29); } while (0);
         switch ((((__repair_record_sp54*)msg)->field_0)) {
         case 4:
             break;
         case 1:
-            if (func_80204E0C((*(s32 *)((char *)((gAudioPoolBufs + (((u32) D_8025B8C0 % 3U) * 4))) + 8)), lastValue) != 0) {
+            if (func_80204E0C((*(s32 *)((char *)((gAudioPoolBufs + (((u32) gAudioFrameCounter % 3U) * 4))) + 8)), lastValue) != 0) {
                 osRecvMesg(gAudioMesgQueue, &msg, 1);
                 func_80205010((((__repair_record_sp54*)msg)->field_4));
                 lastValue = (((__repair_record_sp54*)msg)->field_4);

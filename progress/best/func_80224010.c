@@ -1,8 +1,8 @@
-void func_802238F0(s32);
+void freeStreamCursor(s32);
 void func_802245B8(void);
 void initResourcePools(void);
 s32 allocPoolBlock(s32);
-s32 func_80223840(void *);
+s32 allocStreamCursor(void *);
 s32 readStreamChunk(s32, u32 *, void **, s32);
 s32 memsetBytes(void *, s32, s32);
 s32 debugPrintf(void *);
@@ -29,7 +29,7 @@ void func_80224010(void) {
     s32 temp_v0;
 
     sp50[0] = sp50[1] = sp50[2] = sp50[3] = 0;
-    temp_v0 = func_80223840(D_118690);
+    temp_v0 = allocStreamCursor(D_118690);
     cur = D_119530;
     v0 = readStreamChunk(temp_v0, &sp6C, &sp68, 1);
     t0 = sp50[3];
@@ -169,7 +169,7 @@ void func_80224010(void) {
         t2 = sp50[1];
         t3 = sp50[0];
     }
-    func_802238F0(temp_v0);
+    freeStreamCursor(temp_v0);
     gMaterialTable = allocPoolBlock(gMaterialTotalCount * 0x30);
     gResRemapTable = 0;
     gMaterialCount = 0;

@@ -21,7 +21,7 @@ void func_802CD504(s8 *arg0) {
     }
     debugPrintf(&D_8032777C, &D_80327794);
     func_8022BD80();
-    func_80224CA8(0x14);
+    loadLevelDs(0x14);
     updateGameMode(*(void **)(arg0 + 8));
     ptr = *(void **)(arg0 + 8);
     *(s32 *)((s8 *)ptr + 0x7168) = 9;

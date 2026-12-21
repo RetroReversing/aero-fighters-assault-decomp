@@ -1,12 +1,12 @@
 s32 func_8020178C(u8, f32, void *);
-s32 func_80301E20();
+s32 isEmitterRefValid();
 void scaleMixerChannelLevel(s32 arg0, void *arg1, f32 arg2)
 {
   f32 var_fv0;
   f32 var_fv1;
   void *temp_v0;
   int temp;
-  if (func_80301E20() != 0)
+  if (isEmitterRefValid() != 0)
   {
     u8 temp2;
     temp2 = *((u8 *) (((char *) arg1) + 4));

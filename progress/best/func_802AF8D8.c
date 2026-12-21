@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80205F60(s32); /* matched callee */
-f32 func_80222E50(void); /* matched callee */
+f32 getFrameTime(void); /* matched callee */
 s32 isButtonJustPressed(s32, s32); /* matched callee */
 u8 func_80291664(void *); /* matched callee */
 void teardownStageState(u8 *); /* matched callee */
 M2C_UNK func_80205BBC(M2C_UNK, u8 *);               /* extern */
-f64 func_80207130(M2C_UNK);                         /* extern */
-M2C_UNK func_80220340();                            /* extern */
+f64 getTimerSeconds(M2C_UNK);                         /* extern */
+M2C_UNK gfxBegin();                            /* extern */
 M2C_UNK func_80221BC4();                            /* extern */
 s32 func_80223E48();                                /* extern */
 M2C_UNK func_802A5EC8(u8 *);                        /* extern */
@@ -31,7 +31,7 @@ M2C_UNK updateBriefingPhase(u8 *);                        /* extern */
 M2C_UNK updateSkippableTimer(u8 *);                        /* extern */
 M2C_UNK updateStageEndState(u8 *);                        /* extern */
 M2C_UNK func_802A6B2C(u8 *);                        /* extern */
-M2C_UNK func_802A71CC(u8 *);                        /* extern */
+M2C_UNK menuUpdateState(u8 *);                        /* extern */
 M2C_UNK func_802A72E4(u8 *);                        /* extern */
 M2C_UNK updateSubObjectPair(u8 *);                        /* extern */
 M2C_UNK func_802A78B0(u8 *);                        /* extern */
@@ -44,14 +44,14 @@ M2C_UNK drawScreenFrame(u8 *, M2C_UNK);               /* extern */
 M2C_UNK func_802AFC48(u8 *);                        /* extern */
 s32 func_802AFD20(u8 *);                            /* extern */
 s32 func_802AFD50(u8 *);                            /* extern */
-M2C_UNK func_802CD3F8(u8 *, u8 *, u8 *, u8 *);      /* extern */
+M2C_UNK initMenuState(u8 *, u8 *, u8 *, u8 *);      /* extern */
 M2C_UNK func_802E9B5C(s32);                         /* extern */
 M2C_UNK func_802FA278(u8 *, u8 *);                  /* extern */
 M2C_UNK func_80302418(s32, M2C_UNK, u8 *);          /* extern */
 M2C_UNK func_80302460(s32);                         /* extern */
 M2C_UNK func_80302E54(s32, f32);                    /* extern */
 M2C_UNK func_8031762C(u8 *, u8 *, u8 *);            /* extern */
-s32 func_80317D90(u8 *);                            /* extern */
+s32 getVehicleActive(u8 *);                            /* extern */
 f32 func_80318340(u8 *);                            /* extern */
 M2C_UNK func_8031A6A4();                            /* extern */
 extern u8 sGameMode;
@@ -82,12 +82,12 @@ void func_802AF8D8(u8 *arg0_in) {
             func_802AFC48(arg0);
             temp_s3 = sGameMode;
             if (M2C_FIELD(arg0, u8 *, 0x4E38) == 0) {
-                temp_fv0 = func_80222E50();
+                temp_fv0 = getFrameTime();
                 M2C_FIELD(arg0, f32 *, 0x32B0) = temp_fv0;
                 M2C_FIELD(arg0, f32 *, 0x32A8) = (f32) (M2C_FIELD(arg0, f32 *, 0x32A8) + temp_fv0);
             }
             func_80302460((arg0_in + 0x8F4));
-            func_80302E54((arg0_in_2 + 0x3228), (f32) func_80207130(0));
+            func_80302E54((arg0_in_2 + 0x3228), (f32) getTimerSeconds(0));
             if (func_802AFD50(arg0) != 0) {
                 func_802A89E0(arg0);
                 if (func_80318340(arg0 + 0x365C) > 0.0f) {
@@ -96,7 +96,7 @@ void func_802AF8D8(u8 *arg0_in) {
             }
             if (M2C_FIELD(arg0, u8 *, 0x3343) != 0) {
                 var_s2 = arg0 + 0x4E3C;
-                func_802A71CC(arg0);
+                menuUpdateState(arg0);
                 goto block_25;
             }
             updateStageEndState(arg0);
@@ -135,7 +135,7 @@ block_14:
                             M2C_FIELD(temp_v1, M2C_UNK (**)(void *), 0x54)(M2C_FIELD(temp_v1, s16 *, 0x50) + temp_v0);
                             teardownStageState(arg0);
                             M2C_FIELD(arg0, s32 *, 0x32A4) = 2;
-                            func_802CD3F8(arg0 + 0x32BC, arg0, sp2C, sp28);
+                            initMenuState(arg0 + 0x32BC, arg0, sp2C, sp28);
                             M2C_FIELD(arg0, u8 *, 0x3343) = 1U;
                         } else {
 block_23:
@@ -144,11 +144,11 @@ block_23:
                                 func_802FA278(arg0 + 0x10, arg0 + 0x4DD4);
                             }
 block_25:
-                            func_80220340();
+                            gfxBegin();
                             func_80302418((arg0 + 0x8F4), 0, arg0 + 0x4DD4);
                             func_80205BBC(0, arg0 + 0x4DD4);
                             func_80205F60(0);
-                            if ((func_80317D90(var_s2) != 0) && (((u8) temp_s3) == 0xC)) {
+                            if ((getVehicleActive(var_s2) != 0) && (((u8) temp_s3) == 0xC)) {
                                 temp_s1 = arg0 + 0x65B8;
                                 if (M2C_FIELD(arg0, s32 *, 0x65B4) != 0xD) {
                                     func_8031762C(var_s2, temp_s1, arg0 + 0x65B4);

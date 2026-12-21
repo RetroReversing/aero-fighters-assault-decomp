@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 isButtonJustPressed(s32, s32);
-void func_80302AB0(s8 *);
-void func_803023CC(s8 *);
+void resetSelectorBank(s8 *);
+void initSelectorTable(s8 *);
 void func_8028DA14(s8 *, s32);
 s32 updateSelectorChannel(s32);
 void initEnemyDisplay(s8 *, s32, s32, s32);
@@ -32,8 +32,8 @@ void func_8028CB5C(s8 *arg0) {
             break;
         case 3:
             if (M2C_FIELD(arg0, u8 *, 0x130) != 0) {
-                func_80302AB0(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
-                func_803023CC(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
+                resetSelectorBank(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
+                initSelectorTable(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
                 M2C_FIELD(arg0, u8 *, 0x130) = 0;
                 M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
             }
@@ -41,8 +41,8 @@ void func_8028CB5C(s8 *arg0) {
             break;
         case 4:
             if (M2C_FIELD(arg0, u8 *, 0x130) != 0) {
-                func_80302AB0(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
-                func_803023CC(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
+                resetSelectorBank(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
+                initSelectorTable(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
                 M2C_FIELD(arg0, u8 *, 0x130) = 0;
                 M2C_FIELD(arg0, f32 *, 0xC) = 6.0f;
             }
@@ -52,8 +52,8 @@ void func_8028CB5C(s8 *arg0) {
         case 5:
         default:
             if (M2C_FIELD(arg0, u8 *, 0x130) != 0) {
-                func_80302AB0(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
-                func_803023CC(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
+                resetSelectorBank(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
+                initSelectorTable(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
                 M2C_FIELD(arg0, u8 *, 0x130) = 0;
             }
             M2C_FIELD(arg0, f32 *, 0xC) = D_8033EDD0;

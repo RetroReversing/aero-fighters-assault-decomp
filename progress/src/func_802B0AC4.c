@@ -14,7 +14,7 @@ void func_8028A790();
 void func_8029DB7C();
 void func_8029EF80();
 void func_802B3474();
-void func_802B3958();
+void resetVehicleParts();
 void func_802C1164();
 void func_802C63B0();
 void func_802D709C();
@@ -77,7 +77,7 @@ void func_802B0AC4(u8 *arg0)
         p = arg0;
         do {
             if (*(s32 *)(p + 0x6888) != 0) {
-                func_802B3958(*(s32 *)(p + 0x68A4));
+                resetVehicleParts(*(s32 *)(p + 0x68A4));
                 *(s32 *)(p + 0x68A4) = 0;
             }
             i += 1;

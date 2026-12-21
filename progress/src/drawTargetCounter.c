@@ -3,7 +3,7 @@ void func_802EA070(char *, int);
 s32 func_803032A8(s32);
 void update_rgba(u8, u8, u8, u8);
 s32 drawTextAt(s32, s32, u8 *);
-s32 func_8021EC9C();
+s32 flushSpriteDrawRequests();
 s32 func_8022FF90(u8 *);
 s32 func_8023072C(u8 *, u8 *, s32);
 extern u8 D_803287D4[];
@@ -35,7 +35,7 @@ extern u8 D_803287D8[];
     textPad = 8 - (func_8022FF90(text) % 8);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt(x + (textPad * 9), y - 7, text);
-    func_8021EC9C();
+    flushSpriteDrawRequests();
     if ((*(f32 *)(counter + 0xC8) > 1.0f) && ((f64)*(f32 *)(counter + 0xCC) <= 0.0)) {
         *(s32 *)(counter + 8) += *(s32 *)(counter + 0x158);
         if (*(u8 *)(counter + 0xC0) != 0) {

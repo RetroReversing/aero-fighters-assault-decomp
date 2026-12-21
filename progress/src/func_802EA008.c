@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 uvDobjFreeId();
-s32 func_80320CFC();
+s32 setObjSoundState();
 
 void func_802EA008(void *arg0, s32 arg1) {
 int *__repair_home1 = &arg1;
@@ -21,7 +21,7 @@ int *__repair_home1 = &arg1;
     s32 temp_a0;
     u8 temp;
 
-    func_80320CFC(arg0, (*__repair_home1) & 0xFF);
+    setObjSoundState(arg0, (*__repair_home1) & 0xFF);
     temp = *(u8 *)((s8 *)arg0 + 0);
     if (temp == 0) {
         temp_a0 = (*(s32 *)((s8 *)arg0 + 4));

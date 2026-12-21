@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 readStreamBytes();
 s32 copyStreamData();
-u16 *func_8022B948();
+u16 *uvMemAlloc();
 s32 uvSysPropsCheckCapacity();
 extern f32 sColorByteToFloatScale;
 extern u8 gMaterialTable[];
@@ -81,14 +81,14 @@ u16 *func_8022573C(s32 arg0) {
     readStreamBytes(&sp92, &arg0, 1);
     readStreamBytes(&sp93, &arg0, 1);
     readStreamBytes(&sp90, &arg0, 1);
-    temp_v0_2 = func_8022B948(sp8C * 0x10, 8);
+    temp_v0_2 = uvMemAlloc(sp8C * 0x10, 8);
     spF4 = temp_v0_2;
     copyStreamData(temp_v0_2, arg0, sp8C * 0x10);
     temp2 = sp8C * 0x10;
     temp = temp2;
     arg0 += temp;
-    spE4 = func_8022B948((u8) sp92 * 4, 4);
-    temp_v0_3 = func_8022B948((u8) sp92 * 8, 4);
+    spE4 = uvMemAlloc((u8) sp92 * 4, 4);
+    temp_v0_3 = uvMemAlloc((u8) sp92 * 8, 4);
     spEC = temp_v0_3;
     if ((s32) (u8) sp92 > 0) {
         sp70 = temp_v0_3;
@@ -101,7 +101,7 @@ u16 *func_8022573C(s32 arg0) {
             readStreamBytes(temp_s0 + 4, &arg0, 1);
             readStreamBytes(temp_s0 + 5, &arg0, 1);
             uvSysPropsCheckCapacity(M2C_FIELD(sp70, u8 *, 4), "OBJ_NDPARTS", gObjNdPartsLimit);
-            temp_v0_4 = func_8022B948(M2C_FIELD(sp70, u8 *, 4) * 0x24, 4);
+            temp_v0_4 = uvMemAlloc(M2C_FIELD(sp70, u8 *, 4) * 0x24, 4);
             var_v1 = temp_v0_4;
             if ((s32) M2C_FIELD(sp70, u8 *, 4) > 0) {
       u16 *spE8;
@@ -120,7 +120,7 @@ u16 *func_8022573C(s32 arg0) {
                     readStreamBytes(sp64, &arg0, 1);
                     readStreamBytes(sp60, &arg0, 1);
                     readStreamBytes(sp5C, &arg0, 0x18);
-                    temp_v0_6 = func_8022B948(M2C_FIELD(sp58, u8 *, 4) * 0x10, 8);
+                    temp_v0_6 = uvMemAlloc(M2C_FIELD(sp58, u8 *, 4) * 0x10, 8);
                     spD8 = temp_v0_6;
                     M2C_FIELD(sp58, u16 **, 0) = temp_v0_6;
                     var_s5 = spD8;
@@ -176,7 +176,7 @@ loop_8:
                             if (M2C_FIELD(var_s5, s32 *, 0) & 0x08000000) {
                                 sp8F = 1;
                             }
-                            temp_v0_9 = func_8022B948((sp8A * 8) + 8, 8);
+                            temp_v0_9 = uvMemAlloc((sp8A * 8) + 8, 8);
                             M2C_FIELD(var_s5, s32 *, 0xC) = (s32) (temp_v0_9 + 0x80000000);
                             if ((s32) sp8A > 0) {
                                 do {
@@ -222,9 +222,9 @@ loop_8:
             sp98[2] = temp_t3;
         } while (temp_t3 < (s32) (u8) sp92);
     }
-    temp_v0_10 = func_8022B948((u8) sp93 << 6, 4);
+    temp_v0_10 = uvMemAlloc((u8) sp93 << 6, 4);
     readStreamBytes(temp_v0_10, &arg0, (u8) sp93 << 6);
-    temp_v0 = func_8022B948(0x28, 4);
+    temp_v0 = uvMemAlloc(0x28, 4);
     readStreamBytes((s8 *) temp_v0 + 0x1C, &arg0, 4);
     readStreamBytes((s8 *) temp_v0 + 0x20, &arg0, 4);
     readStreamBytes((s8 *) temp_v0 + 0x24, &arg0, 4);

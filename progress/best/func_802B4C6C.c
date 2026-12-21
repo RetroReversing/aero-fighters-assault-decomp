@@ -4,7 +4,7 @@ s32 uvGfxStatePush();                            /* extern */
 s32 uvGfxStatePop();                            /* extern */
 s32 uvGfxStateClearFlags(s32);                     /* extern */
 s32 func_802B8708(f32, f32, void *, f32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, s32); /* extern */
-s32 func_802CEE34(s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 emitQuadPoly(s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 f32 func_80318340(s32);                             /* extern */
 f32 func_80318348(s32);                             /* extern */
 extern f32 D_8034167C;
@@ -58,7 +58,7 @@ block_6:
             var_fa1 = (*__base_D_8034167C);
         }
         func_802B8708(var_fa0, var_fa1, arg0, var_fa1, 0x16, 0xD3, 0x72, 7, 0.0f, 1.0f, 0.0f, (*__base_D_80341680), 0.0f, 0.0f, 0.0f, (*__base_D_80341680), 2);
-        func_802CEE34(0x17, 0xD9, 0x89, 0xDD, 0xC, 0x11, 0xA5, 0x96);
+        emitQuadPoly(0x17, 0xD9, 0x89, 0xDD, 0xC, 0x11, 0xA5, 0x96);
         temp2 = (*(s32 *)((char *)(arg0) + 0x78)) & 0x1000;
         if (temp2) {
             sp50 = func_80318348((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0))) + 0x6FBC)));
@@ -78,7 +78,7 @@ block_15:
             var_fa1_2 = (*__base_D_80341684);
         }
         func_802B8708(var_fa0, var_fa1_2, arg0, var_fa1_2, 0xB7, 0xD3, 0x72, 7, 0.0f, 1.0f, 0.0f, (*__base_D_80341688), 0.0f, 0.0f, 0.0f, (*__base_D_80341688), 1);
-        func_802CEE34(0xB7, 0xD9, 0x129, 0xDD, 0xA5, 0x11, 0xC, 0x96);
+        emitQuadPoly(0xB7, 0xD9, 0x129, 0xDD, 0xA5, 0x11, 0xC, 0x96);
         uvGfxStatePop();
     }
 }

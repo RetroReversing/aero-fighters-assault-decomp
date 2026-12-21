@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80223840();
-s32 func_802238F0();
+s32 allocStreamCursor();
+s32 freeStreamCursor();
 s32 readStreamChunk();
 s32 readStreamBytes();
-u8 *func_8022B948();
+u8 *uvMemAlloc();
 extern s32 gResStreamPtrTableH;
 
 u8 *func_802003C0(s32 arg0) {
@@ -49,7 +49,7 @@ u8 *func_802003C0(s32 arg0) {
 
     var_s6 = NULL;
     temp = arg0 * 4;
-    temp_v0 = func_80223840(*(s32 *)(gResStreamPtrTableH + temp));
+    temp_v0 = allocStreamCursor(*(s32 *)(gResStreamPtrTableH + temp));
     sp78[4] = temp_v0;
     temp = readStreamChunk(temp_v0, &sp78[6], &sp78[5], 1);
     if (temp != 0) {
@@ -57,7 +57,7 @@ u8 *func_802003C0(s32 arg0) {
             if (temp == 0x434F4D4D) {
                 sp78[3] = 0;
                 sp78[0] = sp78[5];
-                temp_v0_2 = func_8022B948(0x10U, 4);
+                temp_v0_2 = uvMemAlloc(0x10U, 4);
                 sp78[9] = (s32) (temp_v0_2);
                 readStreamBytes(temp_v0_2, sp78, 2);
                 do { readStreamBytes(((u8 *) sp78[9]) + 2, sp78, 2); } while (0);
@@ -67,7 +67,7 @@ u8 *func_802003C0(s32 arg0) {
                 M2C_FIELD(((u8 *) sp78[9]), s16 *, 6) = (s16) ((s32) M2C_FIELD(((u8 *) sp78[9]), u16 *, 2) / (s32) M2C_FIELD(((u8 *) sp78[9]), u16 *, 4));
                 if ((s32) M2C_FIELD(((u8 *) sp78[9]), u8 *, 9) > 0) {
                     do {
-                        temp_v0_4 = func_8022B948(0x20U, 4);
+                        temp_v0_4 = uvMemAlloc(0x20U, 4);
                         var_s3 = 0;
                         if (var_s6 != NULL) {
                             *var_s6 = temp_v0_4;
@@ -85,16 +85,16 @@ u8 *func_802003C0(s32 arg0) {
                         M2C_FIELD(temp_v0_4, u8 **, 0x14) = NULL;
                         M2C_FIELD(temp_v0_4, s32 *, 8) = 0;
                         M2C_FIELD(temp_v0_4, u8 **, 0x1C) = NULL;
-                        M2C_FIELD(temp_v0_4, u8 **, 0xC) = func_8022B948(M2C_FIELD(temp_v0_4, u16 *, 6) * 2, 2);
+                        M2C_FIELD(temp_v0_4, u8 **, 0xC) = uvMemAlloc(M2C_FIELD(temp_v0_4, u16 *, 6) * 2, 2);
                         if (sp73 & 1) {
-                            M2C_FIELD(temp_v0_4, u8 **, 0x18) = func_8022B948(M2C_FIELD(temp_v0_4, u16 *, 6) * 0x10, 4);
-                            M2C_FIELD(temp_v0_4, u8 **, 0x1C) = func_8022B948(M2C_FIELD(temp_v0_4, u16 *, 6), 1);
+                            M2C_FIELD(temp_v0_4, u8 **, 0x18) = uvMemAlloc(M2C_FIELD(temp_v0_4, u16 *, 6) * 0x10, 4);
+                            M2C_FIELD(temp_v0_4, u8 **, 0x1C) = uvMemAlloc(M2C_FIELD(temp_v0_4, u16 *, 6), 1);
                         }
                         if (sp73 & 2) {
-                            M2C_FIELD(temp_v0_4, u8 **, 0x10) = func_8022B948(M2C_FIELD(temp_v0_4, u16 *, 6) * 0xC, 4);
+                            M2C_FIELD(temp_v0_4, u8 **, 0x10) = uvMemAlloc(M2C_FIELD(temp_v0_4, u16 *, 6) * 0xC, 4);
                         }
                         if (sp73 & 4) {
-                            M2C_FIELD(temp_v0_4, u8 **, 0x14) = func_8022B948(M2C_FIELD(temp_v0_4, u16 *, 6) * 0xC, 4);
+                            M2C_FIELD(temp_v0_4, u8 **, 0x14) = uvMemAlloc(M2C_FIELD(temp_v0_4, u16 *, 6) * 0xC, 4);
                         }
                         if ((s32) M2C_FIELD(temp_v0_4, u16 *, 6) > 0) {
                             var_s2 = 0;
@@ -187,6 +187,6 @@ do {
             temp = readStreamChunk(sp78[4], &sp78[6], &sp78[5], 1);
         } while (temp != 0);
     }
-    func_802238F0(sp78[4]);
+    freeStreamCursor(sp78[4]);
     return;
 }

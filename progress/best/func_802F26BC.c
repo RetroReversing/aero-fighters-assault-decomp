@@ -16,12 +16,12 @@ M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
 M2C_UNK func_8021E6EC(f64, f64);                    /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, s32, M2C_UNK *);         /* extern */
-M2C_UNK func_8021EC9C();                            /* extern */
+M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK geomVtxRecAppend(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK uvVtxSavePos();                            /* extern */
 M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK func_8022149C(M2C_UNK *);                   /* extern */
-M2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */
+M2C_UNK uploadModelMtx(M2C_UNK *);                   /* extern */
 M2C_UNK gfxPopMatrix();                            /* extern */
 M2C_UNK uvGfxStatePush();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
@@ -54,7 +54,7 @@ void func_802F26BC(void *arg0_in) {
     uvGfxStatePush();
     math_mtx4Identity(&sp64);
     math_mtx4Ortho(&sp64, 16.0f, 304.0f, 16.0f, 224.0f);
-    func_80221B2C(&sp64);
+    uploadModelMtx(&sp64);
     math_mtx4Identity(&sp64);
     func_8022149C(&sp64);
     uvGfxStateSetFlags(0x20000);
@@ -89,7 +89,7 @@ void func_802F26BC(void *arg0_in) {
     update_rgba(0, 0, 0, 0xFF);
     drawTextAt(0x55, 0xCC, &D_80328730);
     drawTextAt(0x64, 0x26, &D_80328740);
-    func_8021EC9C();
+    flushSpriteDrawRequests();
     setTextFontIndex(0);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     M2C_FIELD(arg0, s16 *, 0x12A) = 0;
@@ -107,7 +107,7 @@ loop_2:
         if (var_s0 != 0x118) {
             goto loop_2;
         }
-        func_8021EC9C();
+        flushSpriteDrawRequests();
         var_s1 -= 0x14;
     } while (var_s1 >= 0x47);
     var_s0_2 = 0xBE;

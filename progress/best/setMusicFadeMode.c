@@ -2,7 +2,7 @@ void func_80205640(u8);
 void func_80205708(void);
 void stopMusicSequence(void);
 
-void setMusicFadeMode(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
+s32 setMusicFadeMode(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
   u8 temp;
     switch (arg3 & 0xFF) {
     case 0:
@@ -38,4 +38,5 @@ void setMusicFadeMode(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
     case 4:
         break;
     }
+    return 1;
 }

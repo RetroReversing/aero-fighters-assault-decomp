@@ -11,7 +11,7 @@ s32 uvDobjSetFlags(s32, s32);
 s32 initWeaponMount(f32 *, s32, f32 *, s32);
 s32 updateMountTargetFlag(f32 *, void *, f32 *);
 s32 func_802D515C(void *, s32, s32);
-s32 func_802DD3D4(void *);
+s32 setupHvrTankParts(void *);
 s32 func_80317114(void *, s32, s32, s32, s32);
 extern f32 D_80343B58;
 
@@ -62,6 +62,6 @@ extern f32 D_80343B58;
     mtxTranslateBy(mtxRight, 6.538f, -4.424f, 0.448f);
     func_80316920(*(s32 *)(arg0 + 0x770), mtxLeft);
     func_80316920(*(s32 *)(arg0 + 0x774), mtxRight);
-    func_802DD3D4(arg0);
+    setupHvrTankParts(arg0);
     *(s8 *)(arg0 + 0x968) = 1;
 }

@@ -6,7 +6,7 @@ void mtxRotateAxis(f32 *, f32, s32, void *);
 void func_80320520(s32, s32);
 extern void *gSlotBase;
 extern u8 sGameMode;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_80341118;
 
 struct __table_54C_s32 { char pad[0x54C]; s32 a[1]; };
@@ -34,7 +34,7 @@ struct __table_54C_void_p { char pad[0x54C]; void * a[1]; };
             mtx[12] = 0.0f;
             mtx[13] = 0.0f;
             mtx[14] = 10.0f;
-            ((struct __table_54C_s32 *)(vehicle))->a[*(u8 *)(vehicle + 0x554)] = func_802AAB50(D_8032B734, mtx);
+            ((struct __table_54C_s32 *)(vehicle))->a[*(u8 *)(vehicle + 0x554)] = func_802AAB50(gVehicleManager, mtx);
             func_803205B4(((struct __table_54C_void_p *)(vehicle))->a[*(u8 *)(vehicle + 0x554)], 150.0f, 300.0f, 75.0f);
             func_80320520(((struct __table_54C_s32 *)(vehicle))->a[*(u8 *)(vehicle + 0x554)], 0x3F000000);
             *(u8 *)(vehicle + 0x554) = *(u8 *)(vehicle + 0x554) + 1;

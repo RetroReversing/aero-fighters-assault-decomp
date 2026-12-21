@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8022C480();                            /* extern */
 M2C_UNK func_8022C584();                            /* extern */
 M2C_UNK func_8022C620();                            /* extern */
-M2C_UNK func_8022C6A4();                            /* extern */
-M2C_UNK func_8022D560(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK uvScRunGfx();                            /* extern */
+M2C_UNK rspLogEvent(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 s32 osSpTaskYielded(s32);                           /* extern */
 extern M2C_UNK sUvScHandleRspStateErrorMsg;
@@ -45,16 +45,16 @@ extern s32 gRspTaskBusy;
     if (gRspTaskStartedFlag != 0) {
         if (osSpTaskYielded(*(&gRspTaskPtrs + gRspTaskSlotOffset) + 0x10) != 0) {
             gRspTaskYieldFlag = 1;
-            func_8022D560(1, 0x2D);
+            rspLogEvent(1, 0x2D);
             if (gRspTaskBusy != 0) {
                 gRspTaskPending = 0;
                 gRspTaskStartedFlag = 0;
-                func_8022C6A4();
+                uvScRunGfx();
                 return;
             }
             goto block_9;
         }
-        func_8022D560(1, 0x2B);
+        rspLogEvent(1, 0x2B);
 block_9:
         gRspTaskStartedFlag = 0;
         if (gRspTaskPending != 0) {
@@ -62,7 +62,7 @@ block_9:
         }
         goto block_12;
     }
-    func_8022D560(1, 0x2B);
+    rspLogEvent(1, 0x2B);
 block_12:
     if ((gRspTaskStateChar != 0x67) && (gRspTaskPendingFlag == 0)) {
         func_8022C480();

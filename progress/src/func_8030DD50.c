@@ -1,4 +1,4 @@
-s32 func_803025AC(s32, s32, f32, s32);
+s32 setEmitterPitch(s32, s32, f32, s32);
 s32 setMixerChannelGain(s32, s32, f32);
 extern f32 D_80346990;
 
@@ -19,6 +19,6 @@ void func_8030DD50(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4)
     } else if (2.0f < w) {
         w = 2.0f;
     }
-    func_803025AC(arg0 + 0x8F4, arg1, u, arg0);
+    setEmitterPitch(arg0 + 0x8F4, arg1, u, arg0);
     setMixerChannelGain(arg0 + 0x8F4, arg1, w);
 }

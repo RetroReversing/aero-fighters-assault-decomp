@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80220340();                            /* extern */
+M2C_UNK gfxBegin();                            /* extern */
 M2C_UNK func_80221BC4();                            /* extern */
 M2C_UNK func_80231268();                            /* extern */
 void *func_8023E6A0();                              /* extern */
@@ -32,7 +32,7 @@ void func_80231584(s32 arg0) {
     osRecvMesg(&gFaultMesgQueue, &sp1C, 1);
     gDebugBitWord = M2C_FIELD(func_8023E6A0(), s32 *, 0x11C);
 loop_1:
-    func_80220340();
+    gfxBegin();
     func_80231268();
     func_80221BC4();
     goto loop_1;

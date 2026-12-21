@@ -1,4 +1,4 @@
-s32 func_802AB26C(s32, s32, f32 *, s32);
+s32 spawnWeaponEffect(s32, s32, f32 *, s32);
 void func_802CEF48(s32, s32, s32, s32, s32 *, s32 *);
 s32 mtxRotateAxis(f32 *, s32, s32);
 s32 math_mtx4Identity(f32 *);
@@ -26,5 +26,5 @@ void func_802E8AB0(u8 *arg0, s32 arg1) {
     mtx[14] = *(f32 *)(arg0 + 0x100);
     mtxRotateAxis(mtx, sp34, 0x7A);
     mtxRotateAxis(mtx, sp30, 0x78);
-    func_802AB26C(sGameState, arg1, mtx, mode);
+    spawnWeaponEffect(sGameState, arg1, mtx, mode);
 }

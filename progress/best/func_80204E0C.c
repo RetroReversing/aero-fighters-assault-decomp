@@ -3,9 +3,9 @@ s32 alAudioFrame(s32, s32 *, s32, s16);
 void fault_assert(s32, s32, s32);
 s32 func_8022CA28(s32);
 s32 func_80237720(void);
-void func_8020523C(void);
+void audioServiceFrame(void);
 void func_80237670(s32, s32);
-void func_8022D560(s32, s32, s32 *, s32);
+void rspLogEvent(s32, s32, s32 *, s32);
 void osSendMesg(s32, void *, s32);
 extern s32 gAudioRspUcodeText;
 extern s32 gAudioBufferIndex;
@@ -24,7 +24,7 @@ s32 func_80204E0C(u8 *arg0, void *arg1) {
     s32 cmdLen;
     s32 var_a3;
 
-    func_8020523C();
+    audioServiceFrame();
     sp3C = osVirtualToPhysical(*(s32 *)arg0);
     if (arg1 != NULL) {
         func_80237670(*(s32 *)arg1, *(s16 *)((u8 *)arg1 + 4) * 4);
@@ -57,7 +57,7 @@ s32 func_80204E0C(u8 *arg0, void *arg1) {
     *(s32 *)(arg0 + 0x54) = 0;
     *(s32 *)(arg0 + 0x3C) = 0;
     *(s32 *)(arg0 + 0x38) = 0;
-    func_8022D560(0, 0x2C, &gAudioPoolBufs, var_a3);
+    rspLogEvent(0, 0x2C, &gAudioPoolBufs, var_a3);
     osSendMesg(func_8022CA28((s32)&gSysCtx), arg0 + 8, 1);
     gAudioBufferIndex ^= 1;
     return 1;

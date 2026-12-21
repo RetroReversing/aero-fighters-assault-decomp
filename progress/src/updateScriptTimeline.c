@@ -15,7 +15,7 @@ typedef struct
 extern s32 gSlotBase;
 extern u8 sGameMode;
 extern s32 D_80328C5C;
-f64 func_80207130(s32);
+f64 getTimerSeconds(s32);
 s32 func_80223F70(s32, s32);
 void debugPrintf(s32 *);
 s32 func_8028E184(s32);
@@ -42,7 +42,7 @@ s32 func_802F8CD0(void *, void *);
     debugPrintf(&D_80328C5C);
     return;
   }
-  now = (f32) func_80207130(0);
+  now = (f32) getTimerSeconds(0);
   sub = base + 0x20;
   elapsed = now - rec->field_0;
   if ((func_80291664(sub) != 0) || (func_80291818(sub) != 0))

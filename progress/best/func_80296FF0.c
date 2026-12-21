@@ -26,7 +26,7 @@ M2C_UNK gfxMatrixHandleCreate(M2C_UNK *);                   /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK scaleMatrix(M2C_UNK *, f32, f32, M2C_UNK); /* extern */
-M2C_UNK func_802FD158(void *, M2C_UNK);             /* extern */
+M2C_UNK setStateRenderMode(void *, M2C_UNK);             /* extern */
 extern f32 D_8033FDA0[];
 extern f32 D_8033FDA4[];
 extern f32 D_8033FDA8[];
@@ -90,7 +90,7 @@ void func_80296FF0(u8 *arg0) {
     sp54 = (((__repair_record_arg0*)arg0)->field_A4 / D_8033FDAC) * 5.0f;
     uvGfxStatePush();
     uvGfxStateSetFlags(0xE00000);
-    func_802FD158(arg0, 0);
+    setStateRenderMode(arg0, 0);
     copy_matrix(&sp60, arg0 + 4);
     scaleMatrix(&sp60, ((((__repair_record_arg0*)arg0)->field_88 * 0.5f) + D_8033FDB0[0]) - (sp58 * 0.5f), ((__repair_record_arg0*)arg0)->field_8C - sp5C, 0x3F800000);
     gfxMatrixHandleCreate(&sp60);

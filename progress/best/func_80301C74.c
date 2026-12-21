@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_80301C20(s32, u8); /* matched callee */
 f32 func_80302D48(s32, s32); /* matched callee */
 s32 func_80201388();                                /* extern */
-f64 func_80207130(M2C_UNK);                         /* extern */
+f64 getTimerSeconds(M2C_UNK);                         /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8032A1B4;
 
@@ -65,7 +65,7 @@ int *__repair_home3 = &arg3;
 block_5:
     func_80301C20((s32) arg0, var_s0);
     temp_v1 = (void *)(arg0); temp_v1 = (void *)((char *)temp_v1 + (s32)((var_s0 << 5)));
-    (((Rec_func_80301C74_temp_v1 *) temp_v1)->m0) = (f32) func_80207130(0);
+    (((Rec_func_80301C74_temp_v1 *) temp_v1)->m0) = (f32) getTimerSeconds(0);
     (((Rec_func_80301C74_temp_v1 *) temp_v1)->m1C) = (s16) arg2;
     (((Rec_func_80301C74_temp_v1 *) temp_v1)->m18) = (*__repair_home3);
     (((Rec_func_80301C74_temp_v1 *) temp_v1)->m8) = func_80302D48((s32) arg0, arg2);

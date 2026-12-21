@@ -24,7 +24,7 @@ extern s8 sWarningPlayed;
 extern s32 D_803233EC;
 extern s32 D_80323400;
 extern s32 D_80323420;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_8033EA4C;
 
 /* Initializes the Bazeel boss: sets its model and matrices, positions its part sub-objects at +0x380, +0x520, +0x6C0, +0x860 and +0x9F4, and starts its opening motion (0x2B). */ void initBazeelBoss(s8 *boss) {
@@ -83,8 +83,8 @@ extern f32 D_8033EA4C;
     func_80318E00(boss, func_803096D8(D_8033EA4C, 1, 1));
     (*(f32 *)((char *)(boss) + 0xB88)) = func_803096D8(500.0f, 1, 1);
     (*(f32 *)((char *)(boss) + 0xB8C)) = func_803096D8(500.0f, 1, 1);
-    func_802AA424(D_8032B734, (*(s32 *)((char *)(boss) + 4)), 6, 1);
-    func_802AA424(D_8032B734, (*(s32 *)((char *)(boss) + 4)), 8, 1);
+    func_802AA424(gVehicleManager, (*(s32 *)((char *)(boss) + 4)), 6, 1);
+    func_802AA424(gVehicleManager, (*(s32 *)((char *)(boss) + 4)), 8, 1);
     (*(s8 *)((char *)(boss) + 0xB98)) = 0;
     math_mtx4Identity(&partMtx);
     mtxTranslateBy(&partMtx, -15.7f, -9.8f, 35.4f);

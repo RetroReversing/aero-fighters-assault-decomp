@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_80207130(M2C_UNK);                         /* extern */
+f64 getTimerSeconds(M2C_UNK);                         /* extern */
 void setTextFontIndex(M2C_UNK);                     /* extern */
 void func_8021E6EC(f64, f64);                    /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -77,7 +77,7 @@ int __repair_literal;
     drawMissionResultPanel(arg0);
     if ((((Rec_func_802F2CE4_arg0 *) arg0)->mBD) == 0) {
         (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) = 1U;
-        (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) func_80207130(0);
+        (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) getTimerSeconds(0);
         temp_v0 = ((((((Rec_func_802F2CE4_arg0 *) arg0)->m1D0) - (((Rec_func_802F2CE4_arg0 *) arg0)->mEC)) - (((Rec_func_802F2CE4_arg0 *) arg0)->mF0)) - (((Rec_func_802F2CE4_arg0 *) arg0)->mF4)) - (((Rec_func_802F2CE4_arg0 *) arg0)->mFC);
         (((Rec_func_802F2CE4_arg0 *) arg0)->m164) = temp_v0;
         D_80348238 = (((Rec_func_802F2CE4_arg0 *) arg0)->m1CC) + (((Rec_func_802F2CE4_arg0 *) arg0)->m1D4) + temp_v0;
@@ -135,7 +135,7 @@ int __repair_literal;
     if ((s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) >= 9) {
         (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) = 8U;
     }
-    if ((func_80207130(0) - (f64) (((Rec_func_802F2CE4_arg0 *) arg0)->mC4)) > 1.0) {
+    if ((getTimerSeconds(0) - (f64) (((Rec_func_802F2CE4_arg0 *) arg0)->mC4)) > 1.0) {
         temp_v0_2 = (((Rec_func_802F2CE4_arg0 *) arg0)->mA4);
         if (((s32) temp_v0_2 < 5) && (temp_v1 = (((Rec_func_802F2CE4_arg0 *) arg0)->m160), temp_a0 = (((Rec_func_802F2CE4_arg0 *) arg0)->m15C), ((temp_v1 < temp_a0) != 0)) && (temp_a0 != 0)) {
             temp_v0_4 = (((Rec_func_802F2CE4_arg0 *) arg0)->m158);
@@ -147,13 +147,13 @@ int __repair_literal;
         } else {
             (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) = (u8) (temp_v0_2 + 1);
             (((Rec_func_802F2CE4_arg0 *) arg0)->m160) = 0;
-            (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) func_80207130(0);
+            (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) getTimerSeconds(0);
         }
     }
     if ((((Rec_func_802F2CE4_arg0 *) arg0)->m15C) == 0) {
         (((Rec_func_802F2CE4_arg0 *) arg0)->m160) = 0;
         (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) = (u8) ((((Rec_func_802F2CE4_arg0 *) arg0)->mA4) + 1);
-        (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) func_80207130(0);
+        (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) getTimerSeconds(0);
     }
     setTextFontIndex(7);
     func_8021E6EC(0.0, 0.0);

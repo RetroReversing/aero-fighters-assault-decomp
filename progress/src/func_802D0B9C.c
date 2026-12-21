@@ -16,7 +16,7 @@ extern f32 m2c_fbits ;
 #endif
 s32 uvDobjFreeId ( s32 ) ;
 s32 func_8031F780 ( void * , f32 , void * ) ;
-s32 func_80320CFC (s32, s32) ;
+s32 setObjSoundState (s32, s32) ;
 void func_802D0B9C ( u8 * arg0 ) {
 s32 temp_a1 ;
 s32 temp ;
@@ -29,6 +29,6 @@ M2C_FIELD ( arg0 , s32 * , 4 ) = 0xFFFF ;
 }
 }
 while ( 0 ) ;
-func_80320CFC (arg0, 0) ;
+setObjSoundState (arg0, 0) ;
 func_8031F780 ( arg0 + 0x1C0 , 0.0f , arg0 ) ;
 }

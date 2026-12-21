@@ -1,4 +1,4 @@
-u8 func_80317D90(void *);
+u8 getVehicleActive(void *);
 s32 func_803183A0(void *);
 
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
     s32 i;
 
     for (i = 0; i < (s32)pools->count1; i++) {
-        if (arg0_2->arr1[i] != NULL && func_80317D90(pools->arr1[i]) != 0 && func_803183A0(pools->arr1[i]) == kind) {
+        if (arg0_2->arr1[i] != NULL && getVehicleActive(pools->arr1[i]) != 0 && func_803183A0(pools->arr1[i]) == kind) {
             found = pools->arr1[i];
             break;
         }
@@ -28,7 +28,7 @@ typedef struct {
     }
 
     for (i = 0; i < (s32)pools->count2; i++) {
-        if (pools->arr2[i] != NULL && func_80317D90(pools->arr2[i]) != 0 && func_803183A0(pools->arr2[i]) == kind) {
+        if (pools->arr2[i] != NULL && getVehicleActive(pools->arr2[i]) != 0 && func_803183A0(pools->arr2[i]) == kind) {
             found = pools->arr2[i];
             break;
         }

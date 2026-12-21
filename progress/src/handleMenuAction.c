@@ -1,6 +1,6 @@
 s32 isButtonJustPressed();
 void playMenuClickSound();
-s32 func_802CD1F4();
+s32 setMenuState();
 u8 func_8030990C();
 s32 func_8030A2A8();
 s32 func_8030BF18();
@@ -11,7 +11,7 @@ s32 func_802CA05C();
 s32 func_802CA21C();
 s32 func_802CA300();
 s32 func_802CA350();
-s32 func_802CB998();
+s32 updateMenuNavigation();
 s32 func_8030BFA0();
 extern char D_803276A0[];
 extern char D_803276E0[];
@@ -27,7 +27,7 @@ extern u16 D_80348BA2;
   s32 stateSeed;
   keepMenuOpen = 1;
   stateSeed = gSlotBase;
-  func_802CB998(menu, 1);
+  updateMenuNavigation(menu, 1);
   if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0))
   {
     playMenuClickSound(stateSeed);
@@ -52,7 +52,7 @@ extern u16 D_80348BA2;
         {
           sGameMode = 0x10;
           playMenuClickSound(stateSeed);
-          keepMenuOpen = func_802CD1F4(menu, 8);
+          keepMenuOpen = setMenuState(menu, 8);
         }
       }
       else

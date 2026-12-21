@@ -1,0 +1,75 @@
+s32 func_802AB22C(s32, void *);
+f32 fastSin(f32);
+f32 func_803096D8(s32, s32, s32);
+s32 func_80318C08(void *, s32);
+s32 setObjectAngle(void *, s32);
+s32 setObjectPosition(void *, f32, f32, s32);
+s32 func_80318E00(void *, f32);
+s32 func_80318F88(void *, s32);
+extern s32 gSlotBase;
+extern f32 D_8034356C;
+extern f32 D_80343570;
+extern f32 D_80343574;
+extern f32 D_80343578;
+extern f32 D_8034357C;
+extern f32 D_80343580;
+extern f32 D_80343584;
+
+void initRadialEffects(u8 *arg0) {
+    f32 temp_fs0, temp_fs0_2, temp_fs0_3, temp_fs0_4, temp_fs1, temp_fs1_2;
+    f32 temp_fs2, temp_fs2_2, temp_fs4;
+    s32 var_s3, var_s3_2;
+    void *temp_s0;
+    u8 *var_s1, *var_s1_2, *var_s2, *var_s2_2;
+
+    *(s32 *)(arg0 + 0x14) = (s32) gSlotBase;
+    temp_fs4 = D_8034356C;
+    temp_fs2 = D_80343570;
+    var_s1 = arg0;
+    var_s2 = arg0 + 0x2AC8;
+    var_s3 = 0;
+    do {
+        temp_fs0 = temp_fs4 * ((45.0f * (f32) var_s3) + 22.5f);
+        temp_fs1 = (fastSin(temp_fs0 + D_80343574) * temp_fs2) + D_80343578;
+        temp_fs0_2 = fastSin(temp_fs0) * temp_fs2;
+        temp_s0 = *(void **)(var_s1 + 0x2C68);
+        (*(void (**)(void *, s32))((char *)temp_s0 + 0x114))(*(s16 *)((char *)temp_s0 + 0x110) + var_s1 + 0x2AC8, 0xAA);
+        temp_s0 = *(void **)(var_s1 + 0x2C68);
+        (*(void (**)(void *, s32))((char *)temp_s0 + 0xB4))(*(s16 *)((char *)temp_s0 + 0xB0) + var_s1 + 0x2AC8, 5);
+        temp_s0 = *(void **)(var_s1 + 0x2C68);
+        (*(void (**)(void *, s32))((char *)temp_s0 + 0xBC))(*(s16 *)((char *)temp_s0 + 0xB8) + var_s1 + 0x2AC8, 0x17);
+        func_80318E00(var_s2, func_803096D8(0x42800000, 5, 0));
+        func_80318C08(var_s2, 0x40E00000);
+        setObjectPosition(var_s2, temp_fs1, temp_fs0_2, 0);
+        setObjectAngle(var_s2, 0);
+        func_80318F88(var_s2, 0x41000000);
+        func_802AB22C(*(s32 *)(arg0 + 0x14), var_s2);
+        var_s3 += 1;
+        var_s1 += 0x618;
+        var_s2 += 0x618;
+    } while (var_s3 < 8);
+    temp_fs2_2 = D_8034357C;
+    var_s3_2 = 0;
+    var_s1_2 = arg0;
+    var_s2_2 = arg0 + 0x5B88;
+    do {
+        temp_fs0_3 = temp_fs4 * (45.0f * (f32) var_s3_2);
+        temp_fs1_2 = (fastSin(temp_fs0_3 + D_80343580) * temp_fs2_2) + D_80343584;
+        temp_fs0_4 = fastSin(temp_fs0_3) * temp_fs2_2;
+        temp_s0 = *(void **)(var_s1_2 + 0x5D28);
+        (*(void (**)(void *, s32))((char *)temp_s0 + 0x114))(*(s16 *)((char *)temp_s0 + 0x110) + var_s1_2 + 0x5B88, 0xA9);
+        temp_s0 = *(void **)(var_s1_2 + 0x5D28);
+        (*(void (**)(void *, s32))((char *)temp_s0 + 0xB4))(*(s16 *)((char *)temp_s0 + 0xB0) + var_s1_2 + 0x5B88, 5);
+        temp_s0 = *(void **)(var_s1_2 + 0x5D28);
+        (*(void (**)(void *, s32))((char *)temp_s0 + 0xBC))(*(s16 *)((char *)temp_s0 + 0xB8) + var_s1_2 + 0x5B88, 0x16);
+        func_80318E00(var_s2_2, func_803096D8(0x42000000, 5, 0));
+        func_80318C08(var_s2_2, 0x40800000);
+        setObjectPosition(var_s2_2, temp_fs1_2, temp_fs0_4, 0xC0000000);
+        setObjectAngle(var_s2_2, 0);
+        func_80318F88(var_s2_2, 0x41000000);
+        func_802AB22C(*(s32 *)(arg0 + 0x14), var_s2_2);
+        var_s3_2 += 1;
+        var_s1_2 += 0x484;
+        var_s2_2 += 0x484;
+    } while (var_s3_2 != 8);
+}

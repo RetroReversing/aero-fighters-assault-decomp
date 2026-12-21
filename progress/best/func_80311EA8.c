@@ -7,14 +7,14 @@ s32 func_802AECE0(u8 *, s32);
 f32 getTargetAngle(void *);
 void math_mtx4Identity(f32 *);
 void func_8022149C(f32 *);
-void func_80221B2C(void *);
+void uploadModelMtx(void *);
 void uvGfxStatePop(void);
 void uvGfxStateSetFlags(s32);
 s32 math_mtx4Ortho(void *, f32, s32, f32, f32);
 s32 getAuxSlot(u8 *, s32);
 u8 *getObjectSlot(u8 *, s32);
 void func_802B70F0(s32, void *, f32 *, f32 *, s32, s32, s32, s32, s32, s32);
-extern u8 *D_8032B734;
+extern u8 *gVehicleManager;
 extern f32 D_80346FC0;
 
 void func_80311EA8(u8 *arg0) {
@@ -37,14 +37,14 @@ void func_80311EA8(u8 *arg0) {
 
     uvGfxStatePush();
     math_mtx4Ortho(sp158, 16.0f, 0x43980000, 16.0f, 224.0f);
-    func_80221B2C(sp158);
+    uploadModelMtx(sp158);
     math_mtx4Identity(sp118);
     func_8022149C(sp118);
     uvGfxStateSetFlags(0x04E20000);
-    obj = getObjectSlot(D_8032B734, 1);
-    type = func_802AECE0(D_8032B734, (s32)obj);
+    obj = getObjectSlot(gVehicleManager, 1);
+    type = func_802AECE0(gVehicleManager, (s32)obj);
     if (type == 5 || type == 0xB) {
-        sp108 = getAuxSlot(D_8032B734, 1);
+        sp108 = getAuxSlot(gVehicleManager, 1);
         sub = *(u8 **)(obj + 0x1A0);
         (*(void (**)(void *, void *))(sub + 0x64))(obj + *(s16 *)(sub + 0x60), sp78);
         sp104 = getTargetAngle(obj);

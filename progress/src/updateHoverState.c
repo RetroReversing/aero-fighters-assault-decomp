@@ -4,7 +4,7 @@ f32 func_80234B48(f32);
 f32 randomUnitFloat();
 s32 resetHoverParams(void *);
 f32 probeGroundHeight(void *, s32, s32);
-s32 func_802DA46C(void *, s32, s32);
+s32 checkItemCollision(void *, s32, s32);
 extern f32 D_803439D4;
 extern f64 D_803439D8;
 
@@ -23,7 +23,7 @@ extern f64 D_803439D8;
     copy_matrix(hoverMtx, bodyMtx);
     mtxTranslateBy(hoverMtx, 0.0f, -1.5f, 0.0f);
     nearGround = (*(f32 *)(hover + 0x64) - probeGroundHeight(hover, sp68, sp6C)) >= 70.0f;
-    probeHit = func_802DA46C(hover, sp68, sp6C);
+    probeHit = checkItemCollision(hover, sp68, sp6C);
     if (nearGround && (*(u8 *)(hover + 0x24) == 4)) {
         *(u8 *)(hover + 0x24) = 3;
         *(f32 *)(hover + 0x1C) = 0.0f;

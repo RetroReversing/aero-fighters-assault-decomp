@@ -12,25 +12,25 @@ s32 isButtonJustPressed(s32, s32);
 void func_80223E48(void);
 void func_8022C314(void);
 void func_8022BD80(void);
-void func_80224CA8(s32);
+void loadLevelDs(s32);
 void func_802333A0(s32);
 void playMenuClickSound(void *);
 void func_802B0AC4(void *);
-void func_802CFE58(s32, u8, s32, s32, s32);
+void setSelectorParams(s32, u8, s32, s32, s32);
 void func_802CFEC0(s32);
 u8 updateSelectorChannel(u8);
 s32 func_802FA208(void *);
-void func_803023CC(u8 *, void *);
+void initSelectorTable(u8 *, void *);
 void func_80302418(void *, s32, void *);
 void func_80302460(void *);
-void func_80302AB0(void *);
+void resetSelectorBank(void *);
 void updateMusicVolume(void *, f32);
 void func_8030BFA0(s32);
 void func_8030CDE0(s32);
 s32 func_802AED98(void *);
 void getObjectSlot(void *, s32);
 void setupStageViewport(void *);
-void func_802CD3F8(void *, void *, void *, void *);
+void initMenuState(void *, void *, void *, void *);
 void func_802BCE4C(void *, s32);
 void math_mtx4Identity(void *);
 void debugPrintf(void *, void *);
@@ -62,9 +62,9 @@ void func_802A72E4(u8 *arg0) {
             D_80325E74[0] = 1;
             sp58 = *(W8 *)D_80325E78;
             updateMusicVolume(arg0 + 0x6B8, (f32)((f64)((f32 *)sp58.w)[sTuningIndex[0]] * D_80340D48[0]));
-            func_80302AB0(arg0 + 0x8F4);
-            func_803023CC(arg0, arg0 + 0x8F4);
-            func_802CFE58(2, *(u8 *)(arg0 + 0x8DE), 1, 0, 1);
+            resetSelectorBank(arg0 + 0x8F4);
+            initSelectorTable(arg0, arg0 + 0x8F4);
+            setSelectorParams(2, *(u8 *)(arg0 + 0x8DE), 1, 0, 1);
             func_802333A0(0);
             playMenuClickSound(arg0);
             func_8022C314();
@@ -100,7 +100,7 @@ void func_802A72E4(u8 *arg0) {
                 }
                 debugPrintf(D_80325F10, D_80325F28);
                 func_8022BD80();
-                func_80224CA8(0x14);
+                loadLevelDs(0x14);
                 getObjectSlot(gSlotBase[0], 1);
                 if ((sGameMode[0] != 0xC) && (sGameMode[0] != 0xE) && (sGameMode[0] != 0xD)) {
                     D_80348B99[0] = D_80348B98[0];
@@ -109,7 +109,7 @@ void func_802A72E4(u8 *arg0) {
                 func_8030BFA0(0);
                 *(s32 *)(arg0 + 0x32A4) = 2;
                 setupStageViewport(arg0);
-                func_802CD3F8(arg0 + 0x32BC, arg0, arg0 + 0x3350, arg0 + 0x340C);
+                initMenuState(arg0 + 0x32BC, arg0, arg0 + 0x3350, arg0 + 0x340C);
                 *(u8 *)(arg0 + 0x3343) = 1;
                 func_80223E48();
             }

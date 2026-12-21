@@ -20,8 +20,8 @@ void *getAuxSlot(s32, s32);                  /* extern */
 s32 func_802B2310(void *arg0);                            /* extern */
 s32 func_802B23C8(void *);                      /* extern */
 s32 setSubObjectLink(void *);                      /* extern */
-s32 func_80309964();                            /* extern */
-s32 func_80309A98();                            /* extern */
+s32 setFireBaseChanceMode1();                            /* extern */
+s32 setFireBaseChanceMode2();                            /* extern */
 s32 setObjectAngle(void *, s32);             /* extern */
 s32 setObjectPosition(void *, s32, s32, s32); /* extern */
 
@@ -42,7 +42,7 @@ s32 func_802B2A94(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     temp_v0_2 = getAuxSlot(arg1, 1);
     (*(s32 *)((s8 *)temp_v0_2 + 0x78)) = (s32) ((*(s32 *)((s8 *)temp_v0_2 + 0x78)) & ~0x1000);
     setSubObjectLink(temp_v0_2);
-    func_80309A98();
-    func_80309964();
+    setFireBaseChanceMode2();
+    setFireBaseChanceMode1();
     return 1;
 }

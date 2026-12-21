@@ -4,13 +4,13 @@ extern u8 sGameMode;
 s32 setTextFontIndex();
 s32 update_rgba();
 s32 drawTextAt();
-s32 func_8021EC9C();
+s32 flushSpriteDrawRequests();
 s32 geomVtxRecAppend();
 s32 uvVtxSavePos();
 s32 drawFillRect();
 s32 uvVtxEndPoly();
 s32 func_8022149C();
-s32 func_80221B2C();
+s32 uploadModelMtx();
 s32 func_80221F44(f32, f32, f32, f32);
 s32 func_80222AE0();
 s32 gfxPopMatrix();
@@ -22,7 +22,7 @@ s32 math_mtx4Ortho(void *, f32, f32, f32, f32);
 s32 func_8023072C();
 f32 getActorDistSq();
 s32 textCenteredX();
-s32 func_802CEE34();
+s32 emitQuadPoly();
 /* Draws the screen border frame; on stage 0xC it draws a debug stage banner at the top or bottom instead. */ void drawScreenFrame(void *state, u8 atBottom)
 {
   s32 bannerY;
@@ -33,7 +33,7 @@ s32 func_802CEE34();
   {
     uvGfxStatePush();
     math_mtx4Ortho(mtxBuf, 16.0f, 304.0f, 16.0f, 224.0f);
-    func_80221B2C(mtxBuf);
+    uploadModelMtx(mtxBuf);
     math_mtx4Identity(mtxBuf);
     func_8022149C(mtxBuf);
     do
@@ -82,8 +82,8 @@ s32 func_802CEE34();
       if (atBottom != 0)
       {
         barY = bannerY - 8;
-        func_802CEE34(0, barY, 0x89, bannerY, 0, 0, 0, 0xFF);
-        func_802CEE34(0xB7, barY, 0x140, bannerY, 0, 0, 0, 0xFF);
+        emitQuadPoly(0, barY, 0x89, bannerY, 0, 0, 0, 0xFF);
+        emitQuadPoly(0xB7, barY, 0x140, bannerY, 0, 0, 0, 0xFF);
         func_80222AE0(0, 0x140, 0, 0xF0);
         func_80221F44(0, 0, 0, 255.0f);
         drawFillRect(0, 0, 0x10, 0xF0);
@@ -92,10 +92,10 @@ s32 func_802CEE34();
       }
       else
       {
-        func_802CEE34(0, barY, 0x89, bannerY, 0, 0, 0, 0xFF);
-        func_802CEE34(0xB7, barY, 0x140, bannerY, 0, 0, 0, 0xFF);
+        emitQuadPoly(0, barY, 0x89, bannerY, 0, 0, 0, 0xFF);
+        emitQuadPoly(0xB7, barY, 0x140, bannerY, 0, 0, 0, 0xFF);
       }
-      func_8021EC9C();
+      flushSpriteDrawRequests();
     }
     gfxPopMatrix();
     uvGfxStatePop();

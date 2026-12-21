@@ -2,7 +2,7 @@ f32 scaleByLevelGap(void *arg0, f32 c, f32 x, f32 y);
 void func_802D6EA0(void *);
 s32 startSoundEmitter(s32, void *, s32, s32, s32);
 s32 func_80305E10(s32, s32, s32);
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 
 s32 func_80316198(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
     s32 sp28;
@@ -49,7 +49,7 @@ s32 func_80316198(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
             sp28 = *(s32 *)arg0;
             *(s32 *)arg0 = 0;
             if (*(u8 *)(arg0 + 0xDF0) == 0) {
-                startSoundEmitter(D_8032B734 + 0x8F4, arg0 + 0xDE8, 0x31, func_80305E10(0x1F4, 0xFA, 0), 0x38);
+                startSoundEmitter(gVehicleManager + 0x8F4, arg0 + 0xDE8, 0x31, func_80305E10(0x1F4, 0xFA, 0), 0x38);
                 *(u8 *)(arg0 + 0xDF0) = 1;
             }
         }

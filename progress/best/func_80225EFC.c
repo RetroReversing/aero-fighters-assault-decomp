@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void readStreamBytes(void *, s32 *, u32); /* matched callee */
-s32 func_8022B948(s32, s32); /* matched callee */
+s32 uvMemAlloc(s32, s32); /* matched callee */
 s32 uvSysPropsCheckCapacity(s32, s32, u16 *); /* matched callee */
 M2C_UNK copyStreamData(s32, s32, s32);               /* extern */
 extern void *gChanState;
@@ -77,25 +77,25 @@ void *func_80225EFC(s32 arg0) {
     readStreamBytes(&spCE, &arg0, 2U);
     readStreamBytes(&spCA, &arg0, 2U);
     readStreamBytes(&spCC, &arg0, 2U);
-    temp_v0_2 = func_8022B948(spBC * 0x10, 8);
+    temp_v0_2 = uvMemAlloc(spBC * 0x10, 8);
     spF4 = temp_v0_2;
     copyStreamData(temp_v0_2, arg0, spBC * 0x10);
     arg0 += spBC * 0x10;
-    temp_v0_2 = func_8022B948(spCE * 8, 4);
+    temp_v0_2 = uvMemAlloc(spCE * 8, 4);
     spE8[1] = temp_v0_2;
     copyStreamData(temp_v0_2, arg0, spCE * 8);
     arg0 += spCE * 8;
-    spE0 = func_8022B948(spCA << 5, 4);
+    spE0 = uvMemAlloc(spCA << 5, 4);
     spC4 = 0;
     if ((s32) spCA > 0) {
         do {
             var_s0 = 0;
             readStreamBytes(&spBF, &arg0, 1U);
-            temp_v0_2 = func_8022B948(spBF << 6, 4);
+            temp_v0_2 = uvMemAlloc(spBF << 6, 4);
             temp_s1 = (spC4 << 5) + spE0;
             M2C_FIELD(temp_s1, s32 *, 4) = temp_v0_2;
             readStreamBytes((void *) temp_v0_2, &arg0, spBF << 6);
-            M2C_FIELD(temp_s1, s32 *, 8) = func_8022B948(spBF * 4, 4);
+            M2C_FIELD(temp_s1, s32 *, 8) = uvMemAlloc(spBF * 4, 4);
             var_v0 = 0;
             if ((s32) spBF > 0) {
                 do {
@@ -120,7 +120,7 @@ void *func_80225EFC(s32 arg0) {
         } while (temp_v0_4 < (s32) spCA);
         spC4 = 0;
     }
-    temp_v0_7 = func_8022B948(spCC * 0x2C, 4);
+    temp_v0_7 = uvMemAlloc(spCC * 0x2C, 4);
     spE8[0] = temp_v0_7;
     if ((s32) spCC > 0) {
       u8 *sp64;
@@ -182,7 +182,7 @@ loop_14:
                 M2C_FIELD(sp74, s16 *, 8) = -1;
             }
             readStreamBytes(&spBA, &arg0, 2U);
-            temp_s1_2 = func_8022B948((spBA * 8) + 8, 8);
+            temp_s1_2 = uvMemAlloc((spBA * 8) + 8, 8);
             if ((s32) spBA > 0) {
                 do {
                     readStreamBytes(&spB8, &arg0, 2U);
@@ -227,7 +227,7 @@ loop_14:
             spC4 = temp_t4;
         } while (temp_t4 < (s32) spCC);
     }
-    temp_v0 = func_8022B948(0x30, 4);
+    temp_v0 = uvMemAlloc(0x30, 4);
     M2C_FIELD(temp_v0, s32 *, 0) = spF4;
     M2C_FIELD(temp_v0, u16 *, 4) = spBC;
     M2C_FIELD(temp_v0, s32 *, 8) = spE8[0];

@@ -22,7 +22,7 @@ void func_8028C3B8(void *, f32); /* matched callee */
 f32 func_802AED10(void *); /* matched callee */
 s32 func_802BCEBC(void *, s32); /* matched callee */
 s32 func_802BCF98(void *); /* matched callee */
-u8 func_80317D90(void *); /* matched callee */
+u8 getVehicleActive(void *); /* matched callee */
 f32 func_80318340(void *); /* matched callee */
 s32 func_8031877C(void *); /* matched callee */
 f32 func_8031A328(void *); /* matched callee */
@@ -160,7 +160,7 @@ void func_802B8B98(void *arg0, s32 arg1) {
             do
             {
                 temp_a0 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0), M2C_UNK **, 0x6EEC);
-                if ((temp_a0 != NULL) && (func_80317D90(temp_a0) != 0))
+                if ((temp_a0 != NULL) && (getVehicleActive(temp_a0) != 0))
                 {
                     temp_a0_2 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0), M2C_UNK **, 0x6EEC);
                     spD4 = temp_a0_2;
@@ -180,7 +180,7 @@ void func_802B8B98(void *arg0, s32 arg1) {
             do
             {
                 temp_a0_3 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94);
-                if ((temp_a0_3 != NULL) && (func_80317D90(temp_a0_3) != 0))
+                if ((temp_a0_3 != NULL) && (getVehicleActive(temp_a0_3) != 0))
                 {
                     temp_a0_4 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94);
                     spD4 = temp_a0_4;
@@ -513,7 +513,7 @@ block_135:
         }
         if (var_v0_7 != 0)
         {
-            if (func_80317D90(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C) != 0)
+            if (getVehicleActive(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C) != 0)
             {
                 temp_a0_9 = M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C;
                 if (temp_a0_9 != M2C_FIELD(arg0, M2C_UNK **, 4))
@@ -622,7 +622,7 @@ block_182:
                     }
                 }
             }
-            if (func_80317D90(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C) != 0)
+            if (getVehicleActive(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C) != 0)
             {
                 temp_a0_11 = M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C;
                 if (temp_a0_11 != M2C_FIELD(arg0, M2C_UNK **, 4))

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80287988(s32);                         /* extern */
-M2C_UNK func_80294F90(void *, s32, s32, s32, f32, f32, s32, s32, s32); /* extern */
+M2C_UNK initDobjObject(void *, s32, s32, s32, f32, f32, s32, s32, s32); /* extern */
 s32 func_802A1A30(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 void *acquireTertiaryPoolSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326128;
@@ -36,7 +36,7 @@ void *func_802AA674(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, 
         temp_v0_2 = acquireTertiaryPoolSlot(arg0 + 0x6E64, arg0 + 0x6EDC, 0x1E, arg0 + 0x6EDD, &D_80326138);
         var_s1 = temp_v0_2;
         if (temp_v0_2 != NULL) {
-            func_80294F90(var_s1, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+            initDobjObject(var_s1, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
             { u8 *__fence_var_s1; do { __fence_var_s1 = var_s1; } while (0); temp_v0_3 = M2C_FIELD(__fence_var_s1, M2C_UNK **, 0x7C); }
             M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(temp_v0_3, s16 *, 0x28) + var_s1, 1);
         }

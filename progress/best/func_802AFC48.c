@@ -1,4 +1,4 @@
-f64 func_80207130(s32);
+f64 getTimerSeconds(s32);
 s32 debugPrintf(f32, f32, s32 *, s32, s32);
 extern s32 D_803265FC;
 extern s32 D_80326600;
@@ -13,9 +13,9 @@ void func_802AFC48(s32 arg0)
   if (D_803481C4 == 0)
   {
     D_803481C4 = 1;
-    D_803481C8 = (f32) func_80207130(0);
+    D_803481C8 = (f32) getTimerSeconds(0);
   }
-  temp_fa1 = (f32) func_80207130(0);
+  temp_fa1 = (f32) getTimerSeconds(0);
   D_803481CC = temp_fa1 - D_803481C8;
   if (D_803481CC >= 60.0f)
   {

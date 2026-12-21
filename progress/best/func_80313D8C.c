@@ -1,7 +1,7 @@
-s32 func_80223840(s32 arg0);
-void func_802238F0(s32);
-s32 func_80234880(s32, s32);
-s32 func_80223B30(s32, s32 *, s32 *, s32, s32, s32);
+s32 allocStreamCursor(s32 arg0);
+void freeStreamCursor(s32);
+s32 loadUserFile(s32, s32);
+s32 readStreamSegments(s32, s32 *, s32 *, s32, s32, s32);
 u64 readStreamValue(s32, s32);
 void debugPrintf(s32 a0, ...);
 extern s32 D_8032B518;
@@ -21,8 +21,8 @@ void func_80313D8C(u8 *arg0_in, s16 arg1) {
     u8 *end;
     s32 i;
 
-    sp88 = func_80223840(func_80234880(arg1, 2));
-    if (func_80223B30(sp88, &sp7C, &sp74, 0x47415445, 0, 0) == 0x47415445) {
+    sp88 = allocStreamCursor(loadUserFile(arg1, 2));
+    if (readStreamSegments(sp88, &sp7C, &sp74, 0x47415445, 0, 0) == 0x47415445) {
         count = (s16) ((s16) readStreamValue(sp74, 2));
         sp74 += 2;
         count_before = count - 1 > 0;
@@ -49,7 +49,7 @@ void func_80313D8C(u8 *arg0_in, s16 arg1) {
                         sp74 += 4;
                     }
                 } else if (t == 2) {
-                    func_802238F0(sp88);
+                    freeStreamCursor(sp88);
                     return;
                 } else {
                     debugPrintf(&D_8032B518, t);
@@ -59,5 +59,5 @@ void func_80313D8C(u8 *arg0_in, s16 arg1) {
             } if ((u32) var_s4 < (u32) end) { goto loop_0; }
         }
     }
-    func_802238F0(sp88);
+    freeStreamCursor(sp88);
 }

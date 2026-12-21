@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 f32 getTargetAngle(void *); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *); /* extern */
 M2C_UNK uvDobjGetPosm(s32, M2C_UNK, void *); /* extern */
-f32 func_802AEE88(f32, f32, s32, f32, f32, void *); /* extern */
+f32 getStageMaxValue(f32, f32, s32, f32, f32, void *); /* extern */
 f32 fastSin(f32);                             /* extern */
 extern s32 D_803278B4;
 extern f32 D_80343454;
@@ -207,7 +207,7 @@ do {
         (((Rec_func_802D697C_arg0 *) arg0)->m5C) = var_fa0;
         (((Rec_func_802D697C_arg0 *) arg0)->m60) = var_fa1;
         (((Rec_func_802D697C_arg0 *) arg0)->m64) = var_ft5;
-        temp_fv0_2 = func_802AEE88(var_fa0, var_fa1, D_803278B4, var_fa0, var_fa1, arg0);
+        temp_fv0_2 = getStageMaxValue(var_fa0, var_fa1, D_803278B4, var_fa0, var_fa1, arg0);
         (((Rec_func_802D697C_arg0 *) arg0)->m4) = temp_fv0_2;
         (((Rec_func_802D697C_arg0 *) arg0)->m8) = (f32) ((((Rec_func_802D697C_arg0 *) arg0)->m64) - temp_fv0_2);
         getEntityPartMatrix((((Rec_func_802D697C_arg0 *) arg0)->m0), 0, sp20);

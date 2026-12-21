@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802228FC(s32, s32, s32, s32, s32);     /* extern */
-M2C_UNK func_80222B90(s32);                         /* extern */
+M2C_UNK setGfxWindowScissor(s32);                         /* extern */
 s32 uvSysPropsCheckCapacity(s32, M2C_UNK *, M2C_UNK *);       /* extern */
 extern s32 gGfxWindowCount;
 extern s32 gGfxWindowTable;
@@ -26,7 +26,7 @@ void func_80222AE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sp24 = ((gChanCount + gGfxWindowCount) << 5) + gGfxWindowTable;
     if (uvSysPropsCheckCapacity(gGfxWindowCount, "GFX_NWINDOWS", &gGfxWindowCapacity) == 0) {
         func_802228FC(sp24, arg0, arg1, arg2, arg3);
-        func_80222B90(gChanCount + gGfxWindowCount);
+        setGfxWindowScissor(gChanCount + gGfxWindowCount);
         gGfxWindowCount += 1;
     }
 }

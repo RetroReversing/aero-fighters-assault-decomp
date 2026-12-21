@@ -1,7 +1,7 @@
 extern s32 D_80348B54;
-void func_80224CA8(s32, void *);
+void loadLevelDs(s32, void *);
 
-/* Clears the game state's flags, counters and per-slot tables, then sets the default values and calls func_80224CA8 for resource 0x14. */ void initGameState(u8 *game) {
+/* Clears the game state's flags, counters and per-slot tables, then sets the default values and calls loadLevelDs for resource 0x14. */ void initGameState(u8 *game) {
     s32 i;
     u8 *slotPtr;
     u8 *actorPtr;
@@ -91,7 +91,7 @@ void func_80224CA8(s32, void *);
     *(s32 *)(game + 4) = 0x3B;
     *(s32 *)(game + 0x7168) = -1;
     *(s8 *)(game + 0x716C) = 0;
-    func_80224CA8(0x14, game);
+    loadLevelDs(0x14, game);
     *(s32 *)(game + 0x8B4) = 0;
     *(s32 *)(game + 0x8B8) = 0;
     actorPtr = game + 8;

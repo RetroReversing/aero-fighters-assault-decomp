@@ -7,14 +7,14 @@ s32 isButtonJustPressed(s32, s32);
 void playMenuClickSound(s32);
 void func_8030AA50(void *);
 s32 func_8030BF18(void);
-void func_802CA0CC(void *);
-void func_802CB998(s32, s32);
+void resetMainMenu(void *);
+void updateMenuNavigation(s32, s32);
 void func_8030BFA0(s32);
 
 /* Per-frame menu input: A/Start confirms (resetting the saved state when it is the first option) and plays the click; B backs out. Always returns 1. */ s32 updateMenuInput(void *menu) {
     s32 state;
 
-    func_802CB998(menu, 1);
+    updateMenuNavigation(menu, 1);
     if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0)) {
         state = **(u8 **)((s8 *)menu + 0x28);
         if (state == 0) {
@@ -40,16 +40,16 @@ void func_8030BFA0(s32);
             func_8030AA50(&D_8032AA94);
             func_8030AA50(&D_8032AAC8);
             func_8030BFA0(0);
-            func_802CA0CC(menu);
+            resetMainMenu(menu);
             state = **(u8 **)((s8 *)menu + 0x28);
         }
         if (state == 1) {
-            func_802CA0CC(menu);
+            resetMainMenu(menu);
         }
         playMenuClickSound(*(s32 *)((s8 *)menu + 8));
     } else if (isButtonJustPressed(0, 0x4000) != 0) {
         playMenuClickSound(*(s32 *)((s8 *)menu + 8));
-        func_802CA0CC(menu);
+        resetMainMenu(menu);
     }
     return 1;
 }

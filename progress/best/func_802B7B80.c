@@ -3,7 +3,7 @@ s32 drawTextAt(s32, s32, s32 *);
 s32 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
-s32 func_80221B2C(void *);
+s32 uploadModelMtx(void *);
 s32 func_80222E98(f32 *, s32);
 s32 gfxPopMatrix();
 s32 uvGfxStatePush();
@@ -93,7 +93,7 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
     if (temp) {
         uvGfxStatePush();
         math_mtx4Ortho(&spC8, 16.0f, 304.0f, 16.0f, 224.0f);
-        func_80221B2C(&spC8);
+        uploadModelMtx(&spC8);
         uvGfxStateClearFlags(0x400000);
         uvGfxStateSetFlags(0x800000);
         copy_matrix(&sp174, *(s32 *)((u8 *)arg0 + 0) + 0x7174);

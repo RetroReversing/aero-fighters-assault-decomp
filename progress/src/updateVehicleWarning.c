@@ -20,7 +20,7 @@ typedef struct Unk1A0 {
 
 extern u8 sWarningPlayed;
 extern f32 sPulseTimer;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_8033EA40;
 extern f32 sWarnDistance;
 extern f32 sWarnRate;
@@ -53,10 +53,10 @@ extern void func_803029FC(s32);
 
     canWarn = !(*(u8 *)(vehicle + 0x366) != 0);
     if (canWarn && sWarnDistance < dist && *(s16 *)(vehicle + 0x364) != 1 && sWarningPlayed == 0) {
-        func_80302900(D_8032B734 + 0x8F4);
-        func_80302908(D_8032B734 + 0x8F4, 0x85, 0.05f, 1.0f);
-        func_80302908(D_8032B734 + 0x8F4, 0x84, 0.05f, 1.0f);
-        func_803029FC(D_8032B734 + 0x8F4);
+        func_80302900(gVehicleManager + 0x8F4);
+        func_80302908(gVehicleManager + 0x8F4, 0x85, 0.05f, 1.0f);
+        func_80302908(gVehicleManager + 0x8F4, 0x84, 0.05f, 1.0f);
+        func_803029FC(gVehicleManager + 0x8F4);
         sWarningPlayed = 1;
         canWarn = !(*(u8 *)(vehicle + 0x366) != 0);
     }

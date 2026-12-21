@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 M2C_UNK setTextFontIndex(M2C_UNK);
 s32 func_8021E83C(M2C_UNK *);
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);
-M2C_UNK func_8021EC9C();
+M2C_UNK flushSpriteDrawRequests();
 M2C_UNK func_8023413C(s32);
 s32 textCenteredX(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK drawPlayfieldOverlay(M2C_UNK, M2C_UNK, M2C_UNK, s32);
@@ -55,5 +55,5 @@ void drawLicenseScreen(void *screen) {
         }
         drawPlayfieldOverlay(0xFF, 0xFF, 0xFF, (s32) M2C_FIELD(screen, f32 *, 0x84));
     }
-    func_8021EC9C();
+    flushSpriteDrawRequests();
 }

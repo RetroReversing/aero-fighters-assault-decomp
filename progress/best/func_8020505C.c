@@ -3,9 +3,9 @@ s32 alUnlink();
 s32 fault_assert();
 s32 osPiStartDma();
 s32 osVirtualToPhysical();
-extern s32 gMsgQueueDrainCount;
+extern s32 gAudioMsgPending;
 extern char gAudioListHead[];
-extern s32 D_8025B8C0;
+extern s32 gAudioFrameCounter;
 extern s32 gAudioDmaIoMesgPool;
 extern char gAudioTaskMesgQueue[];
 s32 func_8020505C(u32 arg0_in_in, s32 arg1, s32 arg2)
@@ -40,7 +40,7 @@ s32 func_8020505C(u32 arg0_in_in, s32 arg1, s32 arg2)
       temp_v0_2 = temp_s0;
       if ((temp_v0 + 0x800) >= (((int) arg0) + arg1))
       {
-        *((s32 *) (((char *) temp_s0) + 0xC)) = (s32) (*(&D_8025B8C0));
+        *((s32 *) (((char *) temp_s0) + 0xC)) = (s32) (*(&gAudioFrameCounter));
         return osVirtualToPhysical(arg0, ((*((s32 *) (((char *) temp_s0) + 0x10))) + arg0) - temp_v0);
       }
       temp_s0 = *((void **) (((char *) temp_s0) + 0));
@@ -90,9 +90,9 @@ s32 func_8020505C(u32 arg0_in_in, s32 arg1, s32 arg2)
   sp30 = temp_v0_3;
   temp_a3 = arg0 - ((unsigned) temp_v0_3);
   *((s32 *) (((char *) temp_s0) + 8)) = temp_a3;
-  *((s32 *) (((char *) temp_s0) + 0xC)) = (s32) (*(&D_8025B8C0));
-  __repair_temp_v0_3_1 = (gMsgQueueDrainCount) * 0x18;
-  gMsgQueueDrainCount += 1;
+  *((s32 *) (((char *) temp_s0) + 0xC)) = (s32) (*(&gAudioFrameCounter));
+  __repair_temp_v0_3_1 = (gAudioMsgPending) * 0x18;
+  gAudioMsgPending += 1;
   osPiStartDma(__repair_temp_v0_3_1 + gAudioDmaIoMesgPool, 1, 0, temp_a3, temp_s1, 0x800, gAudioTaskMesgQueue);
   return osVirtualToPhysical(temp_s1) + sp30;
 }

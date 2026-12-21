@@ -38,7 +38,7 @@ M2C_UNK mtxRotateAxis();      /* extern */
 f32 fastSin(f32);                             /* extern */
 void *func_80319298(void *);                        /* extern */
 extern u8 sGameMode;
-extern void *D_8032B734;
+extern void *gVehicleManager;
 extern f32 D_80343BC0;
 extern f32 D_80343BC4;
 extern f32 D_80343BC8;
@@ -99,7 +99,7 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
         spF4 = 0;
     }
     if (spF4 != 0) {
-        if ((s32)getObjectSlot(D_8032B734, 1, arg1) == (s32)arg0) {
+        if ((s32)getObjectSlot(gVehicleManager, 1, arg1) == (s32)arg0) {
             var_fv0 = 1.25f;
         } else {
             var_fv0 = 2.5f;
@@ -108,15 +108,15 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
         var_fv0 = 5.0f;
     }
     sp104 = var_fv0;
-    spFC = getAuxSlot(D_8032B734, 1);
+    spFC = getAuxSlot(gVehicleManager, 1);
     var_a3 = arg1;
-    spF8 = getAuxSlot(D_8032B734, 2);
+    spF8 = getAuxSlot(gVehicleManager, 2);
     if ((__cmp_global_0 = sGameMode) == 7) {
         if ((var_a3 == 0xA) || (var_a3 == 0xC)) {
             var_a3 = 0xC;
         } else {
             sp104 = var_fv0;
-            temp_v0 = func_802AED18(D_8032B734);
+            temp_v0 = func_802AED18(gVehicleManager);
             temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x6C);
             
             if (M2C_FIELD(temp_v1, s32 (**)(void *), 0xAC)(M2C_FIELD(temp_v1, s16 *, 0xA8) + temp_v0) != 6) {
@@ -143,7 +143,7 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
         M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, f32), 0x64)(M2C_FIELD(temp_v0_3, s16 *, 0x60) + arg0, arg2);
         spE8 = func_802D2574(M2C_FIELD(arg0, M2C_UNK **, 0xC));
         spE0 = D_80343BC0 - (0.25f * (spE8 - func_802D25E8(M2C_FIELD(arg0, M2C_UNK **, 0xC))));
-        temp_v0_4 = func_802AED18(D_8032B734);
+        temp_v0_4 = func_802AED18(gVehicleManager);
         temp_v1_2 = M2C_FIELD(temp_v0_4, M2C_UNK **, 0x6C);
         M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, f32, f32), 0xB4)(M2C_FIELD(temp_v1_2, s16 *, 0xB0) + temp_v0_4, arg2, spE0);
         return;
@@ -184,7 +184,7 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
         if (M2C_FIELD(arg0, u8 *, 0x648) == 0) {
             spCC = 0.0f;
             var_fv1 = 0.0f;
-            if (func_802AFD20(D_8032B734) == 0) {
+            if (func_802AFD20(gVehicleManager) == 0) {
                 spCC = 0.0f;
                 var_fv1 = 0.0f;
                 if (func_802D26F0(M2C_FIELD(arg0, M2C_UNK **, 0xC)) == 0) {
@@ -201,7 +201,7 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
         spD4 = 8.0f - M2C_FIELD(arg0, f32 *, 0x644);
         if (spF4 == 0) {
             func_802BCE94(spFC);
-        } else if ((s32)getObjectSlot(D_8032B734, 1) == (s32)arg0) {
+        } else if ((s32)getObjectSlot(gVehicleManager, 1) == (s32)arg0) {
             spD4 -= 5.0f;
             func_802BCE94(spFC);
         } else {
@@ -238,7 +238,7 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 arg2) {
     case 9:
         if (spF4 == 0) {
             M2C_FIELD(spFC, s32 *, 0x78) = (s32) (M2C_FIELD(spFC, s32 *, 0x78) & ~0xFF3);
-        } else if ((s32)getObjectSlot(D_8032B734, 1) == (s32)arg0) {
+        } else if ((s32)getObjectSlot(gVehicleManager, 1) == (s32)arg0) {
             M2C_FIELD(spFC, s32 *, 0x78) = (s32) (M2C_FIELD(spFC, s32 *, 0x78) & ~0xFF3);
         } else {
             M2C_FIELD(spF8, s32 *, 0x78) = (s32) (M2C_FIELD(spF8, s32 *, 0x78) & ~0xFF3);

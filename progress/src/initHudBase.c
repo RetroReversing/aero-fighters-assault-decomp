@@ -3,39 +3,39 @@ s32 func_8031A4DC(void *);
 s32 func_8031F684(void *, s32 *, s32);
 extern s32 D_8033D980;
 extern s32 D_80347850;
-void *initHudBase(void *arg0)
+/* Initialises a HUD element to its default state, allocating the HUD block and its bar sub-block from the system heap when not supplied. */ void *initHudBase(void *hud)
 {
-  void *temp_v0;
-  void *temp_v0_2;
-  void *var_v1;
+  void *allocHud;
+  void *allocBar;
+  void *bar;
   
-  if ((arg0 != NULL) || ((temp_v0 = SystemHeap_Malloc(0xEC), arg0 = temp_v0, temp_v0 != NULL)))
+  if ((hud != NULL) || ((allocHud = SystemHeap_Malloc(0xEC), hud = allocHud, allocHud != NULL)))
   {
-    func_8031A4DC(arg0);
-    *((s32 **) (((char *) arg0) + 0xB0)) = &D_80347850; *((u16 *) (((char *) arg0) + 0xC0)) = 1;
-    *((s16 *) (((char *) arg0) - (-0xB4))) = 0;
-    *((s16 *) (((char *) arg0) + 0xBE)) = 0;
-    *((s16 *) (((char *) arg0) + 0xC4)) = 0;
-    var_v1 = ((unsigned char *) arg0) + 0xC8;
-    if ((arg0 != ((void *) (-0xC8))) || ((temp_v0_2 = SystemHeap_Malloc(0xC), var_v1 = temp_v0_2, temp_v0_2 != NULL)))
+    func_8031A4DC(hud);
+    *((s32 **) (((char *) hud) + 0xB0)) = &D_80347850; *((u16 *) (((char *) hud) + 0xC0)) = 1;
+    *((s16 *) (((char *) hud) - (-0xB4))) = 0;
+    *((s16 *) (((char *) hud) + 0xBE)) = 0;
+    *((s16 *) (((char *) hud) + 0xC4)) = 0;
+    bar = ((unsigned char *) hud) + 0xC8;
+    if ((hud != ((void *) (-0xC8))) || ((allocBar = SystemHeap_Malloc(0xC), bar = allocBar, allocBar != NULL)))
     {
-      *((f32 *) (((char *) var_v1) + 0)) = 0.0f;
-      *((f32 *) (((char *) var_v1) + 4)) = 0.0f;
-      *((f32 *) (((char *) var_v1) + 8)) = 0.0f;
+      *((f32 *) (((char *) bar) + 0)) = 0.0f;
+      *((f32 *) (((char *) bar) + 4)) = 0.0f;
+      *((f32 *) (((char *) bar) + 8)) = 0.0f;
     }
-    *((s16 *) (((char *) arg0) + 0xD8)) = 0xC8;
-    *((s16 *) (((char *) arg0) + 0xC6)) = (s16) ((s32) (1.0f * ((0, 100.0f))));
-    *((s16 *) (((char *) arg0) + 0xD4)) = 0;
-    *((s16 *) (((char *) arg0) + 0xD6)) = 0;
-    *((s16 *) (((char *) arg0) + 0xE8)) = 0;
-    *((u8 *) (((char *) arg0) + 0x74)) = 1;
-    { *((s16 *) (((char *) arg0) + 0x9C)) = 0xFFF; *((s16 *) (((char *) arg0) + 0xA6)) = 1; }
-    *((s16 *) (((char *) arg0) + 0x98)) = 0;
-    *((s16 *) (((char *) arg0) + 0x9A)) = 0;
-    *((s16 *) (((char *) arg0) + 0xA4)) = 0;
-    *((f32 *) (((char *) arg0) + 0xA0)) = 0.0f;
-    *((f32 *) (((char *) arg0) + 0x64)) = 10.0f;
-    func_8031F684(arg0, &D_8033D980, 4);
+    *((s16 *) (((char *) hud) + 0xD8)) = 0xC8;
+    *((s16 *) (((char *) hud) + 0xC6)) = (s16) ((s32) (1.0f * ((0, 100.0f))));
+    *((s16 *) (((char *) hud) + 0xD4)) = 0;
+    *((s16 *) (((char *) hud) + 0xD6)) = 0;
+    *((s16 *) (((char *) hud) + 0xE8)) = 0;
+    *((u8 *) (((char *) hud) + 0x74)) = 1;
+    { *((s16 *) (((char *) hud) + 0x9C)) = 0xFFF; *((s16 *) (((char *) hud) + 0xA6)) = 1; }
+    *((s16 *) (((char *) hud) + 0x98)) = 0;
+    *((s16 *) (((char *) hud) + 0x9A)) = 0;
+    *((s16 *) (((char *) hud) + 0xA4)) = 0;
+    *((f32 *) (((char *) hud) + 0xA0)) = 0.0f;
+    *((f32 *) (((char *) hud) + 0x64)) = 10.0f;
+    func_8031F684(hud, &D_8033D980, 4);
   }
-  return arg0;
+  return hud;
 }

@@ -2,7 +2,7 @@ typedef struct
 {
   f32 w[7];
 } Copy7;
-void func_80224CA8(s32);
+void loadLevelDs(s32);
 void func_8030A92C(void);
 void func_80205AA0(s32, s32);
 void func_80205EBC(s32, s32);
@@ -40,16 +40,16 @@ typedef struct
   ((Rec_func_802B28E4 *) actor)->m24 = 1;
   ((Rec_func_802B28E4 *) actor)->m18 = startValue;
   ((Rec_func_802B28E4 *) actor)->m1C = 0.0f;
-  func_80224CA8(0x30);
+  loadLevelDs(0x30);
   func_8030A92C();
-  func_80224CA8(0x22);
-  func_80224CA8(0x20);
-  func_80224CA8(0x15);
-  func_80224CA8(0x3F);
-  func_80224CA8(0x11);
-  func_80224CA8(0x13);
-  func_80224CA8(0x23);
-  func_80224CA8(0x2A);
+  loadLevelDs(0x22);
+  loadLevelDs(0x20);
+  loadLevelDs(0x15);
+  loadLevelDs(0x3F);
+  loadLevelDs(0x11);
+  loadLevelDs(0x13);
+  loadLevelDs(0x23);
+  loadLevelDs(0x2A);
   func_80205AA0(0, 3);
   func_80205EBC(0, ((Rec_func_802B28E4 *) actor)->m24);
   m14 = ((Rec_func_802B28E4 *) actor)->m14;

@@ -1,6 +1,6 @@
 s32 func_802AB800(void *, void *);
 s32 getObjectSlot(void *, s32);
-s32 func_802E4544(void *);
+s32 isVehicleFlagClear(void *);
 void func_802E809C(void *);
 void func_802E8138(void *);
 void func_802E81D4(void *);
@@ -8,14 +8,14 @@ void func_802E8270(void *);
 void func_80302900(void *);
 void func_80302908(void *, s32, f32, f32);
 void func_803029FC(void *);
-s32 func_80317D90(void *);
-s32 func_80318784(s32);
+s32 getVehicleActive(void *);
+s32 getVehicleState(s32);
 s32 func_8031A2EC(void *);
 extern u8 D_8032B724;
 extern u8 D_8032B728;
 extern u8 D_8032B72C;
 extern u8 D_8032B730;
-extern u8 *D_8032B734;
+extern u8 *gVehicleManager;
 
 s32 func_80319E80(void *arg0) {
     s32 chain_once_0;
@@ -33,79 +33,79 @@ s32 func_80319E80(void *arg0) {
     }
     var_s5 = 0;
     var_s3 = 0;
-    if (*(u8 *)(D_8032B734 + 0x6EFC) > 0) {
+    if (*(u8 *)(gVehicleManager + 0x6EFC) > 0) {
         do {
-            if ((*(void **)(D_8032B734 + 0x6EEC + var_s3) != NULL) && (func_80317D90(*(void **)(D_8032B734 + 0x6EEC + var_s3)) != 0)
-                && (func_802E4544(*(void **)(D_8032B734 + 0x6EEC + var_s3)) != 0)) {
+            if ((*(void **)(gVehicleManager + 0x6EEC + var_s3) != NULL) && (getVehicleActive(*(void **)(gVehicleManager + 0x6EEC + var_s3)) != 0)
+                && (isVehicleFlagClear(*(void **)(gVehicleManager + 0x6EEC + var_s3)) != 0)) {
                 var_s1 = 0;
                 var_s0 = 0;
-                if (*(u8 *)(D_8032B734 + 0x6FB8) > 0) {
+                if (*(u8 *)(gVehicleManager + 0x6FB8) > 0) {
                     do {
-                        if (*(void **)(D_8032B734 + 0x6F94 + var_s0) == *(void **)((s8 *)arg0 + 0xD8)) {
-                            if ((*(void **)(D_8032B734 + 0x6F94 + var_s0) != NULL)
-                                && (func_80317D90(*(void **)(D_8032B734 + 0x6F94 + var_s0)) != 0)
-                                && (func_802E4544(*(void **)(D_8032B734 + 0x6F94 + var_s0)) != 0)
-                                && (func_80318784(getObjectSlot(D_8032B734, 1)) != (v1 = *(s32 *)(*(s8 **)(D_8032B734 + 0x6EEC + var_s3) + 0x18)))) {
+                        if (*(void **)(gVehicleManager + 0x6F94 + var_s0) == *(void **)((s8 *)arg0 + 0xD8)) {
+                            if ((*(void **)(gVehicleManager + 0x6F94 + var_s0) != NULL)
+                                && (getVehicleActive(*(void **)(gVehicleManager + 0x6F94 + var_s0)) != 0)
+                                && (isVehicleFlagClear(*(void **)(gVehicleManager + 0x6F94 + var_s0)) != 0)
+                                && (getVehicleState(getObjectSlot(gVehicleManager, 1)) != (v1 = *(s32 *)(*(s8 **)(gVehicleManager + 0x6EEC + var_s3) + 0x18)))) {
                                 switch (v1) {
                                 case 3:
                                     if (D_8032B724 == 0) {
-                                        if (func_802AB800(D_8032B734, arg0) != 0) {
-                                            if (func_8031A2EC(*(void **)(D_8032B734 + 0x6EEC + var_s3)) == 0) {
-                                                if (*(u8 *)(*(s8 **)(D_8032B734 + 0x6EEC + var_s3) + 0x7D0) != 0) {
-                                                    func_802E809C(*(void **)(D_8032B734 + 0x6EEC + var_s3));
+                                        if (func_802AB800(gVehicleManager, arg0) != 0) {
+                                            if (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
+                                                if (*(u8 *)(*(s8 **)(gVehicleManager + 0x6EEC + var_s3) + 0x7D0) != 0) {
+                                                    func_802E809C(*(void **)(gVehicleManager + 0x6EEC + var_s3));
                                                 } else {
 chain_0:
-                                                if (*(u8 *)(*(s8 **)(D_8032B734 + 0x6EEC + var_s3) + 0x7D1) != 0) {
-                                                    func_802E8138(*(void **)(D_8032B734 + 0x6EEC + var_s3));
-                                                } else if (*(u8 *)(*(s8 **)(D_8032B734 + 0x6EEC + var_s3) + 0x7D2) != 0) {
-                                                    func_802E81D4(*(void **)(D_8032B734 + 0x6EEC + var_s3));
-                                                } else if (*(u8 *)(*(s8 **)(D_8032B734 + 0x6EEC + var_s3) + 0x7D3) != 0) {
-                                                    func_802E8270(*(void **)(D_8032B734 + 0x6EEC + var_s3));
+                                                if (*(u8 *)(*(s8 **)(gVehicleManager + 0x6EEC + var_s3) + 0x7D1) != 0) {
+                                                    func_802E8138(*(void **)(gVehicleManager + 0x6EEC + var_s3));
+                                                } else if (*(u8 *)(*(s8 **)(gVehicleManager + 0x6EEC + var_s3) + 0x7D2) != 0) {
+                                                    func_802E81D4(*(void **)(gVehicleManager + 0x6EEC + var_s3));
+                                                } else if (*(u8 *)(*(s8 **)(gVehicleManager + 0x6EEC + var_s3) + 0x7D3) != 0) {
+                                                    func_802E8270(*(void **)(gVehicleManager + 0x6EEC + var_s3));
                                                 }
                                                 }
                                                 do { chain_once_0 = 0; } while (0);
                                                 if (chain_once_0) goto chain_0;
                                             }
-                                        } else if (func_8031A2EC(*(void **)(D_8032B734 + 0x6EEC + var_s3)) == 0) {
-                                            func_80302900(D_8032B734 + 0x8F4);
-                                            func_80302908(D_8032B734 + 0x8F4, 0x46, 0.05f, 1.0f);
-                                            func_803029FC(D_8032B734 + 0x8F4);
+                                        } else if (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
+                                            func_80302900(gVehicleManager + 0x8F4);
+                                            func_80302908(gVehicleManager + 0x8F4, 0x46, 0.05f, 1.0f);
+                                            func_803029FC(gVehicleManager + 0x8F4);
                                         }
                                         D_8032B724 = 1;
                                         return 1;
                                     }
                                     return 1;
                                 case 2:
-                                    if ((D_8032B728 == 0) && (func_8031A2EC(*(void **)(D_8032B734 + 0x6EEC + var_s3)) == 0)) {
-                                        func_80302900(D_8032B734 + 0x8F4);
-                                        func_80302908(D_8032B734 + 0x8F4, 0x62, 0.05f, 1.0f);
-                                        func_803029FC(D_8032B734 + 0x8F4);
+                                    if ((D_8032B728 == 0) && (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0)) {
+                                        func_80302900(gVehicleManager + 0x8F4);
+                                        func_80302908(gVehicleManager + 0x8F4, 0x62, 0.05f, 1.0f);
+                                        func_803029FC(gVehicleManager + 0x8F4);
                                         D_8032B728 = 1;
                                         return 1;
                                     }
                                     return 1;
                                 case 1:
                                     if (D_8032B72C == 0) {
-                                        if (func_802AB800(D_8032B734, arg0) != 0) {
-                                            if (func_8031A2EC(*(void **)(D_8032B734 + 0x6EEC + var_s3)) == 0) {
-                                                func_80302900(D_8032B734 + 0x8F4);
-                                                func_80302908(D_8032B734 + 0x8F4, 0x51, 0.05f, 1.0f);
-                                                func_803029FC(D_8032B734 + 0x8F4);
+                                        if (func_802AB800(gVehicleManager, arg0) != 0) {
+                                            if (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
+                                                func_80302900(gVehicleManager + 0x8F4);
+                                                func_80302908(gVehicleManager + 0x8F4, 0x51, 0.05f, 1.0f);
+                                                func_803029FC(gVehicleManager + 0x8F4);
                                             }
-                                        } else if (func_8031A2EC(*(void **)(D_8032B734 + 0x6EEC + var_s3)) == 0) {
-                                            func_80302900(D_8032B734 + 0x8F4);
-                                            func_80302908(D_8032B734 + 0x8F4, 0x50, 0.05f, 1.0f);
-                                            func_803029FC(D_8032B734 + 0x8F4);
+                                        } else if (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0) {
+                                            func_80302900(gVehicleManager + 0x8F4);
+                                            func_80302908(gVehicleManager + 0x8F4, 0x50, 0.05f, 1.0f);
+                                            func_803029FC(gVehicleManager + 0x8F4);
                                         }
                                         D_8032B72C = 1;
                                         return 1;
                                     }
                                     return 1;
                                 case 4:
-                                    if ((D_8032B730 == 0) && (func_8031A2EC(*(void **)(D_8032B734 + 0x6EEC + var_s3)) == 0)) {
-                                        func_80302900(D_8032B734 + 0x8F4);
-                                        func_80302908(D_8032B734 + 0x8F4, 0x3D, 0.05f, 1.0f);
-                                        func_803029FC(D_8032B734 + 0x8F4);
+                                    if ((D_8032B730 == 0) && (func_8031A2EC(*(void **)(gVehicleManager + 0x6EEC + var_s3)) == 0)) {
+                                        func_80302900(gVehicleManager + 0x8F4);
+                                        func_80302908(gVehicleManager + 0x8F4, 0x3D, 0.05f, 1.0f);
+                                        func_803029FC(gVehicleManager + 0x8F4);
                                         D_8032B730 = 1;
                                     }
                                     return 1;
@@ -117,12 +117,12 @@ chain_0:
                         }
                         var_s1 += 1;
                         var_s0 += 4;
-                    } while (var_s1 < *(u8 *)(D_8032B734 + 0x6FB8));
+                    } while (var_s1 < *(u8 *)(gVehicleManager + 0x6FB8));
                 }
             }
             var_s5 += 1;
             var_s3 += 4;
-        } while (var_s5 < *(u8 *)(D_8032B734 + 0x6EFC));
+        } while (var_s5 < *(u8 *)(gVehicleManager + 0x6EFC));
     }
     return 0;
 }

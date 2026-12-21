@@ -1,4 +1,4 @@
-s32 func_802011D0();
+s32 debugPrint();
 s32 fault_assert();
 extern char sMsgUnknownPropertyTypeAlt[];
 extern s32 gEmitterPool;
@@ -137,7 +137,7 @@ void func_80201CE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       case 0:
 
       default:
-        func_802011D0(sMsgUnknownPropertyTypeAlt, temp_a1, temp_a2, -8);
+        debugPrint(sMsgUnknownPropertyTypeAlt, temp_a1, temp_a2, -8);
         break;
 
     }

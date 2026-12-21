@@ -9,12 +9,12 @@ s32 getEntityPartMatrix(s32, M2C_UNK, void *);
 s32 uvDobjSetFlags(s32, M2C_UNK);
 s32 uvDobjAllocId();
 s32 uvDobjFreeId(s32);
-s32 func_80224CA8(M2C_UNK);
+s32 loadLevelDs(M2C_UNK);
 s32 func_80293958(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_8029455C(void *);
 s32 func_802AED98(s32);
 s32 func_803048F0();
-s32 func_80309B08(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 fillTileMap(M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_8030A92C();
 s32 math_mtx4Identity(void *);
 extern M2C_UNK D_803481A0;
@@ -29,12 +29,12 @@ void enterVehicleState(u8 *vehicle, s32 owner, s32 state) {
         M2C_FIELD(vehicle, u16 *, 0xCE) = 1;
         return;
     case 1:
-        func_80224CA8(0x51);
-        func_80224CA8(0x22);
+        loadLevelDs(0x51);
+        loadLevelDs(0x22);
         func_8030A92C();
-        func_80224CA8(0x15);
-        func_80224CA8(0x3F);
-        func_80224CA8(0x23);
+        loadLevelDs(0x15);
+        loadLevelDs(0x3F);
+        loadLevelDs(0x23);
         do { M2C_FIELD(vehicle, s32 *, 0x78) = uvDobjAllocId(); } while (0);
         do { math_mtx4Identity(((void *)(vehicle + 0x80))); } while (0);
         do { uvDobjSetModel(M2C_FIELD(vehicle, s32 *, 0x78), 0x89); } while (0);
@@ -53,7 +53,7 @@ void enterVehicleState(u8 *vehicle, s32 owner, s32 state) {
         func_80205AA0(0, 3);
         func_80205EBC(0, 0x10);
         func_80205E0C(0, 0xD);
-        func_80309B08(0, 0, 0);
+        fillTileMap(0, 0, 0);
         return;
     case 2:
         func_803048F0();

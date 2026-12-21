@@ -1,9 +1,9 @@
-void func_80320CFC(void *, u8);
+void setObjSoundState(void *, u8);
 void func_802956FC(void *arg0, u8 arg1) {
     u8 t;
     s16 temp_v0;
 
-    func_80320CFC(arg0, arg1);
+    setObjSoundState(arg0, arg1);
     if (arg1 != 0) {
         if (arg1 != 1) {
         }

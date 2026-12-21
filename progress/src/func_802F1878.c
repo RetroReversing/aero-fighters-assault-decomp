@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 setTextFontIndex();
 s32 update_rgba();
 s32 drawTextAt();
-s32 func_8021EC9C();
+s32 flushSpriteDrawRequests();
 s32 func_8023413C();
 s32 func_802344CC();
 s32 func_802344F4();
@@ -179,5 +179,5 @@ void func_802F1878(void *arg0) {
     update_rgba(0xF8, 0xC0, 0x28, 0xFF);
     drawTextAt(0x28, 0x18, D_803286A8);
     drawTextAt(0x28, 0x80, D_803286B0);
-    func_8021EC9C();
+    flushSpriteDrawRequests();
 }

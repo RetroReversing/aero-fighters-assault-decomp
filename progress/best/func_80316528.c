@@ -27,7 +27,7 @@ void func_803181E8(void *); /* matched callee */
 u8 func_80318410(void *); /* matched callee */
 void func_803186F4(void *); /* matched callee */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
-M2C_UNK func_803169EC(void *, u8);                  /* extern */
+M2C_UNK setObjSoundActive(void *, u8);                  /* extern */
 extern u8 *gSlotBase;
 extern f32 D_80347340;
 extern f64 D_80347348;
@@ -130,7 +130,7 @@ s32 func_80316528(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
     copy_matrix(arg0 + 0x54, &sp70);
     M2C_FIELD(arg0, s8 *, 0xFC) = 1;
     if ((func_80318410(M2C_FIELD(arg0, M2C_UNK **, 0)) != 0) && (func_803173BC(M2C_FIELD(arg0, M2C_UNK **, 0)) == 0)) {
-        func_803169EC(arg0, M2C_FIELD(arg0, u8 *, 0x1B7));
+        setObjSoundActive(arg0, M2C_FIELD(arg0, u8 *, 0x1B7));
     }
     return 1;
 }

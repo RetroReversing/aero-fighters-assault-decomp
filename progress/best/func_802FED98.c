@@ -25,8 +25,8 @@ M2C_UNK func_802FD654();                            /* extern */
 M2C_UNK func_802FD6C0(void *);                      /* extern */
 M2C_UNK initTrackPaths(void *);                      /* extern */
 M2C_UNK func_802FDC3C(void *);                      /* extern */
-M2C_UNK func_80309964();                            /* extern */
-M2C_UNK func_80309A98();                            /* extern */
+M2C_UNK setFireBaseChanceMode1();                            /* extern */
+M2C_UNK setFireBaseChanceMode2();                            /* extern */
 M2C_UNK setObjectAngle(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjectPosition(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
@@ -51,8 +51,8 @@ s32 func_802FED98(u8 *arg0_in_in, s32 arg1, M2C_UNK arg2, f32 unused_parameter, 
     temp_v0_2 = getAuxSlot(arg1, 1);
     M2C_FIELD(temp_v0_2, s32 *, 0x78) = (s32) (M2C_FIELD(temp_v0_2, s32 *, 0x78) & ~0x1000);
     setSubObjectLink(temp_v0_2);
-    func_80309A98();
-    func_80309964();
+    setFireBaseChanceMode2();
+    setFireBaseChanceMode1();
     func_802AAD80(arg1);
     temp_v0_3 = func_80212E24(0xB, 0xC3480000, 0xC3870000, 0x42C80000);
     M2C_FIELD(arg0, s32 *, 0x9B30) = temp_v0_3;

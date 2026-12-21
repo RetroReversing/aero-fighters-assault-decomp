@@ -1,8 +1,8 @@
-s32 func_80318784(s32);
+s32 getVehicleState(s32);
 /* Sets the lock flag for a mount slot: 1 when the target's type matches the slot's kind and the target is valid, otherwise 0. */ s32 updateMountLockFlag(u8 *mount, s32 slot, u8 *target)
 {
   s32 mountKind;
-  mountKind = func_80318784(slot);
+  mountKind = getVehicleState(slot);
   switch (mountKind)
   {
     case 4:

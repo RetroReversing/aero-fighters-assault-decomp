@@ -1,6 +1,6 @@
 s32 startSoundEmitter();
-s32 func_80302558();
-s32 func_803025AC(s32, void *, f32);
+s32 updateEmitterMtx();
+s32 setEmitterPitch(s32, void *, f32);
 s32 func_80305E10();
 u8 func_80320640();
 f32 func_80320670();
@@ -87,8 +87,8 @@ extern f32 D_80347978;
       break;
 
  } if (shadowAlpha != 0xFF) { shadowId = func_80305E10(0x3E8, 0, shadowAlpha); shadowPos = actor + 0x74; if (startSoundEmitter(sGameState + 0x8F4, actor + 0x74, shadowAlpha, shadowId, 0x38) != 0) {
-      func_80302558(sGameState + 0x8F4, shadowPos, actor + 0xC);
-      func_803025AC(sGameState + 0x8F4, shadowPos, shadowScale);
+      updateEmitterMtx(sGameState + 0x8F4, shadowPos, actor + 0xC);
+      setEmitterPitch(sGameState + 0x8F4, shadowPos, shadowScale);
     }
   }
 }

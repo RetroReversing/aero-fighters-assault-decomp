@@ -21,7 +21,7 @@ s32 uvDobjSetModel(s32, s16);                    /* extern */
 s32 getEntityPartMatrix(s32, s32, void *);        /* extern */
 s32 uvDobjSetFlags(s32, s32);                /* extern */
 s32 uvDobjAllocId();                                /* extern */
-s32 func_80224CA8(s32);                     /* extern */
+s32 loadLevelDs(s32);                     /* extern */
 s16 func_802AED98(void *);                          /* extern */
 s32 mtxRotateAxis(void *, s32, s32);    /* extern */
 s32 math_mtx4Identity(void *);                  /* extern */
@@ -32,10 +32,10 @@ extern f32 D_8033FEB8;
     void *state;
 
     state = gSlotBase;
-    func_80224CA8(0x3F);
-    func_80224CA8(0x4E);
-    func_80224CA8(0xA);
-    func_80224CA8(0x26);
+    loadLevelDs(0x3F);
+    loadLevelDs(0x4E);
+    loadLevelDs(0xA);
+    loadLevelDs(0x26);
     (*(f32 *)((s8 *)item + 0xBCC)) = 0.0f;
     math_mtx4Identity(item + 0xCB0);
     (*(s8 *)((s8 *)state + 0x716D)) = 0x64;

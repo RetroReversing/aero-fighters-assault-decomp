@@ -30,7 +30,7 @@ void func_802FA3E8(s32 *, s32); /* matched callee */
 void func_80317CF8(void); /* matched callee */
 void func_80320C88(void); /* matched callee */
 M2C_UNK func_80223E48();                            /* extern */
-void func_80224CA8(M2C_UNK);                     /* extern */
+void loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8028ED3C(void *);                      /* extern */
 M2C_UNK func_8028EDBC(void *);                      /* extern */
@@ -103,7 +103,7 @@ extern u8 sGameMode;
             }
             debugPrintf(&D_80325B70, &D_80325B88);
             func_8022BD80();
-            func_80224CA8(0x14);
+            loadLevelDs(0x14);
             func_802FA1D4((s32 *)(briefing + 0x10));
             oldMode = sGameMode; sGameMode = oldMode - 0xF;
             initGameplayState(briefing);
@@ -128,7 +128,7 @@ extern u8 sGameMode;
             }
             debugPrintf(&D_80325C08, &D_80325C20);
             func_8022BD80();
-            func_80224CA8(0x14);
+            loadLevelDs(0x14);
             M2C_FIELD(briefing, s32 *, 0x32A4) = 0x1F;
             func_8029025C(briefing + 0x78, 3U);
             sGameMode = 0x1F;
@@ -148,7 +148,7 @@ extern u8 sGameMode;
         }
         debugPrintf(&D_80325CA0, &D_80325CB8);
         func_8022BD80();
-        func_80224CA8(0x14);
+        loadLevelDs(0x14);
         func_802FA1D4((s32 *)(briefing + 0x10));
         oldMode = sGameMode; sGameMode = oldMode - 0xF;
         initGameplayState(briefing);
@@ -164,7 +164,7 @@ extern u8 sGameMode;
         }
         debugPrintf(&D_80325D38, &D_80325D50);
         func_8022BD80();
-        func_80224CA8(0x14);
+        loadLevelDs(0x14);
         oldMode = sGameMode; sGameMode = oldMode - 0xF;
         func_8029025C(briefing + 0x78, 3U);
         initGameplayState(briefing);

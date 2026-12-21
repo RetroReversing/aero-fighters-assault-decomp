@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 readStreamBytes();
-u16 *func_8022B948();
+u16 *uvMemAlloc();
 s32 debugPrintf();
 extern char D_80253BE4[];
 extern char D_80253C20[];
@@ -55,7 +55,7 @@ u16 *func_80226790(s32 arg0) {
     readStreamBytes(&sp44, &arg0, 4);
     readStreamBytes(&sp40, &arg0, 4);
     if ((M2C_BITWISE(f32, sp44) != 0.0f) || (M2C_BITWISE(f32, sp40) != 0.0f)) {
-        temp_v0_2 = func_8022B948(0x1C, 4);
+        temp_v0_2 = uvMemAlloc(0x1C, 4);
         sp4C = temp_v0_2;
         M2C_FIELD(temp_v0_2, f32 *, 0) = 1.0f;
         M2C_FIELD(temp_v0_2, f32 *, 4) = 1.0f;
@@ -70,7 +70,7 @@ u16 *func_80226790(s32 arg0) {
     readStreamBytes(&sp44, &arg0, 4);
     readStreamBytes(&sp40, &arg0, 4);
     if ((M2C_BITWISE(f32, sp44) != 0.0f) || (M2C_BITWISE(f32, sp40) != 0.0f)) {
-        temp_v0_3 = func_8022B948(0x1C, 4);
+        temp_v0_3 = uvMemAlloc(0x1C, 4);
         sp48 = temp_v0_3;
         M2C_FIELD(temp_v0_3, f32 *, 0) = 1.0f;
         M2C_FIELD(temp_v0_3, f32 *, 4) = 1.0f;
@@ -83,10 +83,10 @@ u16 *func_80226790(s32 arg0) {
         sp48 = NULL;
     }
     arg0 += sp52;
-    temp_v0_4 = func_8022B948(sp54 * 8, 8);
+    temp_v0_4 = uvMemAlloc(sp54 * 8, 8);
     sp68 = temp_v0_4;
     readStreamBytes(temp_v0_4, &arg0, sp54 * 8);
-    temp_v0 = func_8022B948(0x2C, 4);
+    temp_v0 = uvMemAlloc(0x2C, 4);
     readStreamBytes(temp_v0 + 0xA, &arg0, 2);
     readStreamBytes(temp_v0 + 0xC, &arg0, 2);
     readStreamBytes(temp_v0 + 0xE, &arg0, 1);

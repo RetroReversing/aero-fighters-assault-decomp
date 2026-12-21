@@ -5,11 +5,11 @@ void setObjFlag5(void *, unsigned short);
 void func_80287DC8(s8 *);
 void func_80287E1C(void *, f32, f32, f32);
 s32 func_802AA268(u8 *,  s32, s32);
-void func_80302558(s32, void *, s32);
+void updateEmitterMtx(s32, void *, s32);
 s32 func_80309D2C(void);
 f32 randomUnitFloat();
-s32 func_8029FB20(void *);
-f32 func_802AEE88(u8 *, s32, s32);
+s32 sweepSpanProbes(void *);
+f32 getStageMaxValue(u8 *, s32, s32);
 s32 updateObjSoundEmitter(void *, s32);
 s32 updateActorShadow(void *, s32, void *);
 extern u8 sGameMode;
@@ -119,7 +119,7 @@ s32 __repair_phase_sp7C;
         }
         mtxTranslateBy(spA0, var_fv0 + (((Rec_func_8029FDA4_var_s0 *) var_s0)->m1E0), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m240), (((Rec_func_8029FDA4_var_s0 *) var_s0)->m2A0));
         if ((func_80309D2C() == 0) && (sGameMode != 7)) {
-            temp_fv0 = func_802AEE88(sGameState, (((Rec_func_8029FDA4_arg0 *) arg0)->mB0), (((Rec_func_8029FDA4_arg0 *) arg0)->mB4));
+            temp_fv0 = getStageMaxValue(sGameState, (((Rec_func_8029FDA4_arg0 *) arg0)->mB0), (((Rec_func_8029FDA4_arg0 *) arg0)->mB4));
             temp_fs0 = (((Rec_func_8029FDA4_arg0 *) arg0)->m5C);
             if (((((Rec_func_8029FDA4_arg0 *) arg0)->mB8) - temp_fv0) <= ((__repair_pin_1 = 10.0f) + ((__repair_pin_2 = 5.0f) * temp_fs0))) {
                 (((Rec_func_8029FDA4_arg0 *) arg0)->mB8) = (f32) (temp_fv0 + (__repair_pin_1 = 10.0f) + ((__repair_pin_1 = 10.0f) * temp_fs0));
@@ -148,8 +148,8 @@ s32 __repair_phase_sp7C;
         var_s0 += 4;
     } while (__repair_phase_sp7C != 0x18);
     (((Rec_func_8029FDA4_arg0 *) arg0)->m5C) = (f32) ((((Rec_func_8029FDA4_arg0 *) arg0)->m5C) + arg2);
-    func_80302558((s32) (sGameState + 0x8F4), arg0 + 0x64, (s32) sp6C);
-    temp_v0 = func_8029FB20(arg0);
+    updateEmitterMtx((s32) (sGameState + 0x8F4), arg0 + 0x64, (s32) sp6C);
+    temp_v0 = sweepSpanProbes(arg0);
     if (temp_v0 != 0) {
         updateActorShadow(arg0, temp_v0, sp6C);
     }

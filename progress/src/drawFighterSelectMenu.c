@@ -15,16 +15,16 @@ typedef s32 M2C_UNK32;
 M2C_UNK setTextFontIndex(M2C_UNK);                     /* extern */
 M2C_UNK update_rgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_8021EC9C();                            /* extern */
+M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK func_8022149C(M2C_UNK *);                   /* extern */
-M2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */
+M2C_UNK uploadModelMtx(M2C_UNK *);                   /* extern */
 M2C_UNK uvGfxStatePush();                            /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
 s32 textCenteredX(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_802CEE34(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
+M2C_UNK emitQuadPoly(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern M2C_UNK sDifficultyNormal;
 extern M2C_UNK sDifficultyNovice;
@@ -42,15 +42,15 @@ void drawFighterSelectMenu(u8 *menu) {
 
     uvGfxStatePush();
     math_mtx4Ortho(projMtx, 16.0f, 304.0f, 16.0f, 224.0f);
-    func_80221B2C(projMtx);
+    uploadModelMtx(projMtx);
     math_mtx4Identity(viewMtx);
     func_8022149C(viewMtx);
     uvGfxStateSetFlags(0xC20000);
-    func_802CEE34(0x19, 0x70, 0x126, 0x81, 0, 0, 0, 0xFF);
+    emitQuadPoly(0x19, 0x70, 0x126, 0x81, 0, 0, 0, 0xFF);
     update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
     setTextFontIndex(0);
     drawTextAt(0x52, 0x74, &sFighterSelectTitle);
-    func_802CEE34(0xB9, 0x98, 0x122, 0xC5, 0, 0, 0, 0xCC);
+    emitQuadPoly(0xB9, 0x98, 0x122, 0xC5, 0, 0, 0, 0xCC);
     do { temp = M2C_FIELD(menu, s16 *, 4); } while (0);
     p1Mode = temp;
     if (p1Mode == 1) {
@@ -80,7 +80,7 @@ void drawFighterSelectMenu(u8 *menu) {
         }
         drawTextAt(textCenteredX(&sDifficultyNormal, 0xB9, 0x122), 0x9C, &sDifficultyNormal);
     }
-    func_802CEE34(0xB9, 0x28, 0x122, 0x56, 0, 0, 0, 0xCC);
+    emitQuadPoly(0xB9, 0x28, 0x122, 0x56, 0, 0, 0, 0xCC);
     do
     {
       p2Mode = M2C_FIELD(menu, s16 *, 6);
@@ -114,5 +114,5 @@ void drawFighterSelectMenu(u8 *menu) {
         drawTextAt(textCenteredX(&sDifficultyNormal, 0xB9, 0x122), 0x2C, &sDifficultyNormal);
     }
     uvGfxStatePop();
-    func_8021EC9C();
+    flushSpriteDrawRequests();
 }

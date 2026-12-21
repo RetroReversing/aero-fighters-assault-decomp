@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_8021C52C(void *, f32);                     /* extern */
 M2C_UNK func_8021C5AC(void *, void *, s32);         /* extern */
 M2C_UNK func_8021C9C0(void *, void *, s32, f32, f32); /* extern */
-M2C_UNK func_80221B2C(M2C_UNK *);                   /* extern */
+M2C_UNK uploadModelMtx(M2C_UNK *);                   /* extern */
 M2C_UNK func_802223E0(u16);                         /* extern */
 M2C_UNK func_80222818(M2C_UNK);                     /* extern */
 M2C_UNK func_8022A784(f32, f32, M2C_UNK *, f32, f32, f32, f32, f32, f32); /* extern */
@@ -95,7 +95,7 @@ __repair_addr = (char *)(gActiveEntityIds + var_s3);
                     temp_fa0_2 = M2C_FIELD(arg0, f32 *, 0x124) * temp_fv0_3;
                     temp_fa1 = M2C_FIELD(arg0, f32 *, 0x12C) * temp_fv0_3;
                     func_8022A784(temp_fa0_2, temp_fa1, &spC8, M2C_FIELD(arg0, f32 *, 0x120) * temp_fv0_3, temp_fa0_2, M2C_FIELD(arg0, f32 *, 0x128) * temp_fv0_3, temp_fa1, var_fs0, temp_fs2);
-                    func_80221B2C(&spC8);
+                    uploadModelMtx(&spC8);
                     { __repair_cmd *_g = (*(__repair_cmd **) &gDisplayListPtr)++; _g->w0 = 0xBC00000E; do { do { _g->w1 = (u32) ((s32) (s16) (s32) (131072.0f / (temp_fs2 + var_fs0))); } while (0); } while (0); }
                     temp_fv0_4 = M2C_FIELD(arg0, f32 *, 0x13C);
                     if (temp_fv0_4 == 1.0f) {

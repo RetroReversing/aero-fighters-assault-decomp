@@ -1,9 +1,9 @@
-s32 func_80318784(s32);
+s32 getVehicleState(s32);
 
 /* Sets the mount's per-kind target flag (offsets 0x174-0x178) when the target is of the matching actor type and has a valid lock; returns 1 if locked. */ s32 updateMountTargetFlag(u8 *mount, s32 mountSlot, u8 *target) {
     s32 mountKind;
 
-    mountKind = func_80318784(mountSlot);
+    mountKind = getVehicleState(mountSlot);
     switch (mountKind) {
     case 4:
     case 11:

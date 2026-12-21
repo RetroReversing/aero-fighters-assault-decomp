@@ -1,5 +1,5 @@
-s32 func_80223840();
-s32 func_802238F0();
+s32 allocStreamCursor();
+s32 freeStreamCursor();
 s32 readStreamChunk();
 s32 copyStreamData();
 extern char gPoolConfigBuffer[];
@@ -10,7 +10,7 @@ void func_802245B8(void)
   s32 temp_v0;
   s32 sp34;
   s32 sp30;
-  temp_v0 = func_80223840(gSysResource);
+  temp_v0 = allocStreamCursor(gSysResource);
   var_v0 = readStreamChunk(temp_v0, &sp34, &sp30, 0);
   if (var_v0 != 0)
   {
@@ -27,6 +27,6 @@ void func_802245B8(void)
     }
     while (var_v0 != 0);
   }
-  func_802238F0(temp_v0);
+  freeStreamCursor(temp_v0);
 }
 

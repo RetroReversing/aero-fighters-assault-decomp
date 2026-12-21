@@ -20,7 +20,7 @@ M2C_UNK func_8020672C(M2C_UNK, f32, void *, s32, f32, f32, f64, f64, void *, s32
 s32 func_8020802C(void *, f32, f32, f32, f32);      /* extern */
 M2C_UNK func_80218C74(s16, f32 *, f32 *);           /* extern */
 f32 func_8022AA40(f32);                             /* extern */
-s32 func_8022F378(void *, f32);                     /* extern */
+s32 findThresholdIndex(void *, f32);                     /* extern */
 M2C_UNK func_8022F490(void *, void *, s32, void *); /* extern */
 M2C_UNK func_8022F7F4(void *, void *, s32, f32, f32, f32); /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
@@ -106,12 +106,12 @@ void func_8022EFE0(u8 *arg0_in, void *arg1, u16 arg2, u16 arg3, s32 arg4) {
               temp_fv0 = func_8022AA40((temp_fs1 * temp_fs1) + (temp_fs2 * temp_fs2) + (temp_fs0 * temp_fs0));
               if ((M2C_FIELD(arg0, f32 *, 0x138)) == 1.0f)
               {
-                var_v0 = func_8022F378(temp_s1, temp_fv0);
+                var_v0 = findThresholdIndex(temp_s1, temp_fv0);
                 temp_s2 = var_v0 & 0xFF;
               }
               else
               {
-                var_v0 = func_8022F378(temp_s1, (M2C_FIELD(arg0, f32 *, 0x138)) * temp_fv0);
+                var_v0 = findThresholdIndex(temp_s1, (M2C_FIELD(arg0, f32 *, 0x138)) * temp_fv0);
                 temp_s2 = var_v0 & 0xFF;
               }
               if (var_v0 != 0xFF)

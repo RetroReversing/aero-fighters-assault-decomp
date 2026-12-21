@@ -14,12 +14,12 @@ extern s32 D_8032AAD8;
 extern s32 D_8032AADC;
 extern s32 D_8032AAE0;
 extern s32 D_8032AAE4;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 /* Per-frame update of the hover tank's four weapon mounts: for each mount it picks the input mask for the current mode, then dispatches the mount's actor update and sets its ready flag. */ void updateHvrTankMounts(u8 *tank, s32 arg1, s32 arg2)
 {
   u8 modeIdx;
   s32 inputMask;
-  if (func_802AECE0(D_8032B734, tank) != 0)
+  if (func_802AECE0(gVehicleManager, tank) != 0)
   {
     modeIdx = (*((s32 *) (tank + 0x20))) & 0xFF;
     if (modeIdx == 0)

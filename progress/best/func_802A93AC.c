@@ -18,7 +18,7 @@ s32 func_802B0884();
 s32 func_802B0954();
 s32 func_802D258C();
 s32 func_802D2594();
-s32 func_80317D90();
+s32 getVehicleActive();
 s32 func_80318350();
 s32 func_8031877C();
 
@@ -167,7 +167,7 @@ loop_3:
 block_53:
                             temp_a0_2 = (void *) ((0x4E3C) + (s32) arg0);
                             sp5C = temp_a0_2;
-                            if ((func_80317D90(temp_a0_2) != 0) && (temp_v1_9 = M2C_FIELD(arg0, s32 **, 0x4FDC), (M2C_FIELD(temp_v1_9, s32 (**)(void *, u32), 0x8C)(M2C_FIELD(temp_v1_9, s16 *, 0x88) + arg0 + 0x4E3C, *(u32 *)var_s4) != 0)) && (arg5 != 1) && (arg5 != 3))
+                            if ((getVehicleActive(temp_a0_2) != 0) && (temp_v1_9 = M2C_FIELD(arg0, s32 **, 0x4FDC), (M2C_FIELD(temp_v1_9, s32 (**)(void *, u32), 0x8C)(M2C_FIELD(temp_v1_9, s16 *, 0x88) + arg0 + 0x4E3C, *(u32 *)var_s4) != 0)) && (arg5 != 1) && (arg5 != 3))
                             {
                                 if (arg3 != 0.0f)
                                 {

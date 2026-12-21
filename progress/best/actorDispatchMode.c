@@ -10,7 +10,7 @@ s32 func_802C26D0(void *, f32, f32);
 s32 func_802C2AE8(void *, f32, f32);
 u8 func_802C2DF8(void *, f32, f32);
 u8 func_802C2EB8(void *, f32, f32);
-u8 func_802C2F60(void *, f32, f32);
+u8 spawnTriColorEffect(void *, f32, f32);
 s32 func_802C3564(void *, f32);
 s32 spawnMuzzleFlash(void *, f32);
 s32 updateTwinMuzzleFlash(void *, f32);
@@ -71,7 +71,7 @@ u8 actorDispatchMode(void *arg0, f32 arg1, f32 arg2)
         sp1F = 1;
         break;
       case 0x16:
-        sp1F = func_802C2F60(arg0, arg1, arg2);
+        sp1F = spawnTriColorEffect(arg0, arg1, arg2);
         break;
       case 0x17:
         sp1F = func_802C2EB8(arg0, arg1, arg2);

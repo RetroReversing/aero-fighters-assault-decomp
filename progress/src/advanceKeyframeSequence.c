@@ -27,14 +27,14 @@ typedef struct {
 } KeyframeRec;
 
 extern KeyframeRec *uvTSeqRecords;
-f32 func_80222E50(void);
+f32 getFrameTime(void);
 
 /* Advances a keyframe sequence by the frame time: counts down the current keyframe, then steps to the next one (loop, play-once or ping-pong) until the time left is positive again. */
 void advanceKeyframeSequence(s32 index)
 {
     KeyframeRec *rec = &uvTSeqRecords[index];
     KeyframeSeq *seq = &rec->seq;
-    rec->timeLeft -= seq->speed * func_80222E50();
+    rec->timeLeft -= seq->speed * getFrameTime();
     if (rec->timeLeft > 0.0f) {
         return;
     }

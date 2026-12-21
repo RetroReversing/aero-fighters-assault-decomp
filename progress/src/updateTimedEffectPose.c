@@ -5,7 +5,7 @@ extern "C" {
 void mtxTranslateBy(void *, f32, f32, f32);
 void scaleMatrix(void *, f32, f32, f32);
 s32 getEntityPartMatrix(s32, s32, void *);
-s32 func_802AB26C(s32, s32, void *, s32);
+s32 spawnWeaponEffect(s32, s32, void *, s32);
 s32 lockOnTarget(s32, void *, void *, s32, f32, s32, s32);
 s32 getActorWorldMatrix(void *, void *);
 s32 updateObjSoundEmitter(void *, s32);
@@ -43,7 +43,7 @@ extern s32 sGameState;
         getActorWorldMatrix(*(void **)((s8 *)effect + 0x84), offsetMtx);
         mtxTranslateBy(offsetMtx, 0.0f, 240.0f * *(f32 *)((s8 *)effect + 0xC8), 0.0f);
         if (lockOnTarget(sGameState, poseMtx, offsetMtx, *(s32 *)((s8 *)effect + 0x50), *(f32 *)((s8 *)effect + 0x54), *(s32 *)((s8 *)effect + 0x4C), 1) != 0) {
-            func_802AB26C(sGameState, 0, offsetMtx, *(s32 *)((s8 *)effect + 0x4C));
+            spawnWeaponEffect(sGameState, 0, offsetMtx, *(s32 *)((s8 *)effect + 0x4C));
         }
     }
     return alive;

@@ -26,7 +26,7 @@ M2C_UNK func_8021B240(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK func_8028B1F8(void *, s32, s32, s32, f32);  /* extern */
 M2C_UNK setVehicleSoundActive(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8029BFA4(void *, M2C_UNK *, f32 *);    /* extern */
+M2C_UNK syncVehicleEmitters(void *, M2C_UNK *, f32 *);    /* extern */
 M2C_UNK initVehicleEffectSlots(void *);                      /* extern */
 void *func_802AAB50(s32, M2C_UNK *);                /* extern */
 f32 fastSin(f32);                             /* extern */
@@ -36,7 +36,7 @@ s32 func_80305E10(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, f32, M2C_UNK, s32); /* extern */
 M2C_UNK func_80320520(void *, f32);             /* extern */
 extern void *gSlotBase;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_80340510;
 extern f32 D_80340514;
 extern f32 D_80340518;
@@ -187,12 +187,12 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
         math_mtx4Identity(sp60);
         temp_v1 = (((Rec_func_8029A5B0_arg0 *) arg0_in)->m1A0);
         M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x64)((((Rec_func_8029A5B0_temp_v1 *) temp_v1)->m60) + arg0_in, spA0);
-        func_8029BFA4(arg0_in, spA0, sp60);
+        syncVehicleEmitters(arg0_in, spA0, sp60);
         if ((func_802D2544((((Rec_func_8029A5B0_arg0 *) arg0_in)->mC)) == 4) && ((((Rec_func_8029A5B0_arg0 *) arg0_in)->m151E) == 0)) {
             temp = func_80305E10(0x1F4, 0xFA, 0);
             temp_a1 = arg0_in + 0x1510;
-            if (startSoundEmitter(D_8032B734 + 0x8F4, temp_a1, 0x20, temp, 0x38) != 0) {
-                setMixerChannelGain(D_8032B734 + 0x8F4, temp_a1, 0.89f);
+            if (startSoundEmitter(gVehicleManager + 0x8F4, temp_a1, 0x20, temp, 0x38) != 0) {
+                setMixerChannelGain(gVehicleManager + 0x8F4, temp_a1, 0.89f);
             }
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m151E) = 1U;
         }
@@ -220,7 +220,7 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
         math_mtx4Identity(sp60);
         temp_v1 = (((Rec_func_8029A5B0_arg0 *) arg0_in)->m1A0);
         M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x64)((((Rec_func_8029A5B0_temp_v1_2 *) temp_v1)->m60) + arg0_in, spA0);
-        do { func_8029BFA4(arg0_in, spA0, sp60); } while (0);
+        do { syncVehicleEmitters(arg0_in, spA0, sp60); } while (0);
         temp_v0_3 = (((Rec_func_8029A5B0_arg0 *) arg0_in)->m14C8);
         if (temp_v0_3 != NULL) {
             if (func_802D2544((((Rec_func_8029A5B0_temp_v0_3 *) temp_v0_3)->mC)) == 0) {
@@ -270,7 +270,7 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
             temp_v0_5 = (((Rec_func_8029A5B0_arg0 *) arg0_in)->mC);
             temp_v1 = (((Rec_func_8029A5B0_temp_v0_9 *) temp_v0_5)->mD8);
             spA0[13] += 200.0f * sp44 * fastSin(M2C_FIELD(temp_v1, f32 (**)(void *), 0x44)((((Rec_func_8029A5B0_temp_v1_7 *) temp_v1)->m40) + temp_v0_5) + D_8034051C);
-            temp_v0_3 = func_802AAB50(D_8032B734, spA0);
+            temp_v0_3 = func_802AAB50(gVehicleManager, spA0);
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m2F8) = temp_v0_3;
             func_803205B4(temp_v0_3, 100.0f, 150.0f, 150.0f);
             func_80320520((((Rec_func_8029A5B0_arg0 *) arg0_in)->m2F8), 0.3f);
@@ -289,7 +289,7 @@ void func_8029A5B0(u8 *arg0_in, s32 arg1_in, s32 arg2, s32 arg3, f32 arg4) {
             temp_v1 = (((Rec_func_8029A5B0_temp_v0_14 *) temp_v0_5)->mD8);
             spA0[13] += 200.0f * sp44 * fastSin(M2C_FIELD(temp_v1, f32 (**)(void *), 0x44)((((Rec_func_8029A5B0_temp_v1_11 *) temp_v1)->m40) + temp_v0_5) + D_80340528);
             spA0[14] -= 50.0f;
-            temp_v0_3 = func_802AAB50(D_8032B734, spA0);
+            temp_v0_3 = func_802AAB50(gVehicleManager, spA0);
             (((Rec_func_8029A5B0_arg0 *) arg0_in)->m2FC) = temp_v0_3;
             func_803205B4(temp_v0_3, 100.0f, 200.0f, 50.0f);
             func_80320520((((Rec_func_8029A5B0_arg0 *) arg0_in)->m2FC), 0.5f);

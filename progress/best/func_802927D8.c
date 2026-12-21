@@ -1,4 +1,4 @@
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_8033F27C;
 extern f32 D_8033F280;
 f32 scaleByLevelGap(void *a, s32 b, f32 c, f32 d);
@@ -8,7 +8,7 @@ s32 func_8021BA1C(s32, s32);
 s32 scaleMatrix(void *, f32, f32, f32);
 s32 seedSlotVelocities(s32, f32);
 s32 setSlotColors(s32, f32, f32, f32, f32, f32, f32);
-s32 func_802AA8A4(s32, void *);
+s32 spawnBlastIfClear(s32, void *);
 s32 func_802AAA18(s32, void *);
 s32 releaseObjectSlots(s32, s32, s32);
 
@@ -42,9 +42,9 @@ s32 func_802927D8(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
                 if (*(f32 *)(p + 0x2B8) <= 0.0f)
                 {
                     *(f32 *)(p + 0x2B8) = 0.0f;
-                    releaseObjectSlots(D_8032B734, *(s32 *)(p + 0xAB0), 1);
+                    releaseObjectSlots(gVehicleManager, *(s32 *)(p + 0xAB0), 1);
                     uvDobjGetPosm(*(s32 *)(p + 0x2A4), 0, spC8);
-                    v0 = func_802AAA18(D_8032B734, spC8);
+                    v0 = func_802AAA18(gVehicleManager, spC8);
                     if (v0 != 0)
                     {
                         seedSlotVelocities(v0, 30.0f);
@@ -74,7 +74,7 @@ s32 func_802927D8(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
                             *(f32 *)(p + 0x298) = 0.0f;
                             uvDobjGetPosm(*(s32 *)(p + 0x28C), 0, sp80);
                             scaleMatrix(sp80, 40.0f, 40.0f, 40.0f);
-                            func_802AA8A4(D_8032B734, sp80);
+                            spawnBlastIfClear(gVehicleManager, sp80);
                             func_8021B240(*(s32 *)(p + 0x28C), 2, 2, 0);
                             func_8021B240(*(s32 *)(p + 0x28C), 3, 1, 0);
                         }

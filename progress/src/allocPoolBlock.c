@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022B948();
+s32 uvMemAlloc();
 extern s32 gHeapCurPtr;
 extern s32 gHeapResetMark;
 
 s32 allocPoolBlock(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_8022B948(arg0, 8);
+    temp_v0 = uvMemAlloc(arg0, 8);
     if (temp_v0 != 0) {
         gHeapResetMark = gHeapCurPtr;
     }

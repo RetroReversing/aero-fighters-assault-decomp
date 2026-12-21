@@ -1,5 +1,5 @@
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-u32 func_802190E8(f32, f32, void *, f32, f32); /* matched callee */
+u32 getObjBoxMask(f32, f32, void *, f32, f32); /* matched callee */
 extern f32 sVerticalSlopeSentinel;
 
 s32 func_80218EAC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, void *arg12) {
@@ -88,5 +88,5 @@ loop_13:
     }
     { s32 sp5A ; sp5A = var_a0;
     sp58 = var_a1;
-    return var_a0 & var_a1 & func_802190E8(sp50, sp4C, arg12, var_fv1, var_ft4) & 0xFFFF;
+    return var_a0 & var_a1 & getObjBoxMask(sp50, sp4C, arg12, var_fv1, var_ft4) & 0xFFFF;
 } }

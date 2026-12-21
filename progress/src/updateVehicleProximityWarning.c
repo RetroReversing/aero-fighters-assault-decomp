@@ -9,7 +9,7 @@ f32 func_802AED5C(s32);
 s32 func_8030596C(void *, s32, s32);
 s32 func_80317114(void *, s32, s32, s32, s32);
 extern s32 gSlotBase;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_803460F0;
 extern f32 D_803460F4;
 extern f64 D_803460F8;
@@ -55,7 +55,7 @@ void updateVehicleProximityWarning(u8 *vehicle, s32 baseMtx, s32 unusedArg2, s32
       offsetX = ((randomUnitFloat() - 0.5f) * 2) * 75.0f;
       offsetY = randomUnitFloat() * 50.0f;
       mtxTranslateBy(effectMtx, offsetX, offsetY, randomUnitFloat() * 15.0f);
-      func_802AAA80(D_8032B734, effectMtx);
+      func_802AAA80(gVehicleManager, effectMtx);
       *((f32 *) (vehicle + 0xC58)) = 0.0f;
     }
   }

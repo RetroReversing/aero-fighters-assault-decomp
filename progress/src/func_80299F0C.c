@@ -20,8 +20,8 @@ M2C_UNK addVehicleMounts();                            /* extern */
 M2C_UNK func_8029997C(s32);                         /* extern */
 void *getAuxSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK setSubObjectLink(void *);                      /* extern */
-M2C_UNK func_80309964();                            /* extern */
-M2C_UNK func_80309A98();                            /* extern */
+M2C_UNK setFireBaseChanceMode1();                            /* extern */
+M2C_UNK setFireBaseChanceMode2();                            /* extern */
 M2C_UNK setObjectAngle(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjectPosition(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
@@ -38,7 +38,7 @@ s32 func_80299F0C(s32 arg0, s32 arg1, M2C_UNK arg2, u8 *arg3) {
     temp_v0 = getAuxSlot(arg1, 1);
     M2C_FIELD(temp_v0, s32 *, 0x78) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x78) & ~0x3004);
     setSubObjectLink(temp_v0);
-    func_80309A98();
-    func_80309964();
+    setFireBaseChanceMode2();
+    setFireBaseChanceMode1();
     return 1;
 }

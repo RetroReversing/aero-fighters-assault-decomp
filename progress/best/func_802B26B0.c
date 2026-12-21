@@ -1,6 +1,6 @@
 s32 func_802AFEF0(void *, void *, s32, s32, f32);
 s32 func_802AFF60(void *, s32);
-s32 func_802B1F64(u8 *, void *, void *);
+s32 initMirroredPodPair(u8 *, void *, void *);
 s32 func_802F6BA4(void *, s32);
 s32 func_802F71A0(void *, s32);
 s32 setModeFlagBit(s32);
@@ -18,7 +18,7 @@ void func_802B26B0(u8 *arg0_in, f32 arg1) {
     s = arg0;
     s = arg0 + 0x70;
     if (arg0[0x6DB7] == 0xA) {
-        func_802B1F64(arg0, s, s);
+        initMirroredPodPair(arg0, s, s);
         func_802AFEF0(*(u8 **)(arg0 + 0x14), s, 0xC3A28000, 0x44160000, 500.0f);
         arg0[0x6DB7] = 0xC;
         *(f32 *)(arg0 + 0x6DB8) = 0.0f;

@@ -2,7 +2,7 @@ s32 alSndpSetFXMix();
 s32 alSndpSetPan();
 s32 alSndpSetPitch();
 s32 alSndpSetVol();
-s32 func_802011D0();
+s32 debugPrint();
 s32 fault_assert();
 s32 func_80234E90();
 extern void *gSfxPlayer;
@@ -29,7 +29,7 @@ void func_80203464(s32 arg0)
   temp_a2 = 0xFF & arg0;
   arg0 = temp_a2 * 0xB4;
   __base_D_80256DE4 = &gEmitterPool;
-  func_802011D0(sFmtUpdatingVoiceOnObject, *((u8 *) (((char *) ((*__base_D_80256DE4) + arg0)) + 0xAD)));
+  debugPrint(sFmtUpdatingVoiceOnObject, *((u8 *) (((char *) ((*__base_D_80256DE4) + arg0)) + 0xAD)));
   temp_a0 = (*__base_D_80256DE4) + arg0;
   var_v1 = ((__repair_record_temp_a0 *) temp_a0)->field_AD;
   if (((s32) var_v1) >= 0x10)

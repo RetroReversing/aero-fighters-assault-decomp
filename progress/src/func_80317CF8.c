@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 gSlotBase;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 
 void func_80317CF8(void) {
-    if (D_8032B734 == 0) {
-        D_8032B734 = gSlotBase;
+    if (gVehicleManager == 0) {
+        gVehicleManager = gSlotBase;
     }
 }

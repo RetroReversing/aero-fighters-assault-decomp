@@ -1,11 +1,11 @@
 s32 startSoundEmitter(s32, void *, s32, s32, s32);
 void func_803026EC(s32, void *, s32);
 void setMixerChannelGain(s32, void *, f32);
-void func_803025AC(s32, void *, f32);
-void func_80302558(s32, void *, s32);
+void setEmitterPitch(s32, void *, f32);
+void updateEmitterMtx(s32, void *, s32);
 s32 func_80305E10(s32, s32, s32);
 s32 func_80305E70(s32);
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_8034753C;
 extern f32 D_80347540;
 extern f32 D_80347544;
@@ -31,12 +31,12 @@ extern f32 D_80347544;
             }
         }
         emitter = vehicle + 0xBC;
-        vehicleBaseRef = &D_8032B734;
+        vehicleBaseRef = &gVehicleManager;
         if (startSoundEmitter((*vehicleBaseRef) + 0x8F4, emitter, vehicle[0xB8], soundId, 8) != 0) {
             func_803026EC((*vehicleBaseRef) + 0x8F4, emitter, 0);
         }
         setMixerChannelGain((*vehicleBaseRef) + 0x8F4, emitter, pitch);
-        func_803025AC((*vehicleBaseRef) + 0x8F4, emitter, 0.5f);
-        func_80302558((*vehicleBaseRef) + 0x8F4, emitter, volume); } while (0);
+        setEmitterPitch((*vehicleBaseRef) + 0x8F4, emitter, 0.5f);
+        updateEmitterMtx((*vehicleBaseRef) + 0x8F4, emitter, volume); } while (0);
     }
 }

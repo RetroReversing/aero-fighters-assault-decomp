@@ -15,13 +15,13 @@ M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);        /* extern */
 s32 uvDobjAllocId();                                /* extern */
 s32 func_80223E1C(M2C_UNK);                         /* extern */
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 
 void func_8030D710(void *arg0) {
     void *temp_a2;
 
-    func_80224CA8(5);
+    loadLevelDs(5);
     M2C_FIELD(arg0, s32 *, 0x70) = uvDobjAllocId();
     uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x70), 0x52);
     temp_a2 = (unsigned char *) arg0 + 0x74;
@@ -31,6 +31,6 @@ void func_8030D710(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = 500.0f;
     getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x70), 0, temp_a2);
     if (func_80223E1C(0) == 0) {
-        func_80224CA8(9);
+        loadLevelDs(9);
     }
 }

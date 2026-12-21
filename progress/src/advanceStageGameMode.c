@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_80223E48();                            /* extern */
 M2C_UNK teardownStageState(void *);                      /* extern */
 M2C_UNK initGameplayState(void *);                      /* extern */
-M2C_UNK func_802CD3F8(void *, void *, void *, void *); /* extern */
+M2C_UNK initMenuState(void *, void *, void *, void *); /* extern */
 extern u8 sGameMode;
 
 /* Per-frame stage state machine: when the stage timer at +0x32AC has run out, tears the stage down and sets sGameMode to the next mode. */ /* Per-frame stage state machine: when the stage timer at +0x32AC has run out, tears the stage down and moves sGameMode to the next mode (result, retry or pause screen). */ void advanceStageGameMode(u8 *stage) {
@@ -77,7 +77,7 @@ extern u8 sGameMode;
             func_80223E48();
             sGameMode = 0x10;
             M2C_FIELD(stage, s32 *, 0x32A4) = 2;
-            func_802CD3F8(stage + 0x32BC, stage, stage + 0x3350, stage + 0x340C);
+            initMenuState(stage + 0x32BC, stage, stage + 0x3350, stage + 0x340C);
             M2C_FIELD(stage, s8 *, 0x3343) = 1;
         }
         break;

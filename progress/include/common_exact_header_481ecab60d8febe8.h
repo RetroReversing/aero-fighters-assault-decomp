@@ -5178,7 +5178,7 @@ void spScale (Sprite *sp, f32 sx, f32 sy);
 void spSetZ  (Sprite *sp, s32 z );
 void spColor (Sprite *sp, u8 red, u8 green, u8 blue, u8 alpha);
 Gfx *spDraw (Sprite *sp);
-void func_8023CBF0( Gfx **glistp );
+void spResetRenderState( Gfx **glistp );
 void spScissor( s32 xmin, s32 xmax, s32 ymin, s32 ymax );
 void spFinish( Gfx **glistp );
 

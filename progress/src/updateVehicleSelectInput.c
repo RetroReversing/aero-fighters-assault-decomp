@@ -1,17 +1,17 @@
 s32 isButtonJustPressed();
 void playMenuClickSound();
-s32 func_802CD1F4();
-s32 func_802CA0CC();
-s32 func_802CB998();
+s32 setMenuState();
+s32 resetMainMenu();
+s32 updateMenuNavigation();
 extern s8 sGameMode;
 /**
  * Names and comment for updateVehicleSelectInput.
  */
-/* Select-screen input: a confirm button (0x1000/0x8000) sets sGameMode from the entry's type byte and returns the func_802CD1F4 result; 0x4000 backs out to the previous menu; with no input it returns 1 (keep selecting). */ s32 updateVehicleSelectInput(void *entry)
+/* Select-screen input: a confirm button (0x1000/0x8000) sets sGameMode from the entry's type byte and returns the setMenuState result; 0x4000 backs out to the previous menu; with no input it returns 1 (keep selecting). */ s32 updateVehicleSelectInput(void *entry)
 {
   u8 keepSelectState;
   keepSelectState = 1;
-  func_802CB998(entry, 1);
+  updateMenuNavigation(entry, 1);
   if ((isButtonJustPressed(0, 0x1000) != 0) || (isButtonJustPressed(0, 0x8000) != 0))
   {
     switch (*((u8 *) (((s8 *) entry) + 0x1B)))
@@ -78,13 +78,13 @@ extern s8 sGameMode;
     if (isButtonJustPressed(0, 0x4000) != 0)
   {
     playMenuClickSound(*((s32 **) (((s8 *) entry) + 8)));
-    func_802CA0CC(entry);
+    resetMainMenu(entry);
     keepSelectState = 1;
   }
   if (!keepSelectState)
   {
     playMenuClickSound(*((s32 **) (((s8 *) entry) + 8)));
-    keepSelectState = func_802CD1F4(entry, 8);
+    keepSelectState = setMenuState(entry, 8);
   }
   return keepSelectState & 0xFF;
 }

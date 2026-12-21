@@ -1,7 +1,7 @@
 s32 setTextFontIndex(s32);
 s32 update_rgba(s32, s32, s32, s32);
 s32 drawTextAt(s32, s32, s32 *);
-s32 func_8021EC9C();
+s32 flushSpriteDrawRequests();
 s32 func_8022FF90(s32 *);
 s32 func_8023072C(s32 *, s32 *, s32);
 extern s32 D_80328790;
@@ -29,7 +29,7 @@ extern s32 D_80328790;
   }
   func_8023072C(&text, &D_80328790, labelValue);
 {u8 shift = 6 - func_8022FF90(&text) % 6; drawTextAt(x + shift * 8, y + 8, &text);}
-  func_8021EC9C();
+  flushSpriteDrawRequests();
 }
 
 

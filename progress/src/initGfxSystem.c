@@ -28,7 +28,7 @@ extern s32 D_8027873C;
 extern s32 gRspTaskBusy;
 extern s32 gRspLogRingValid;
 extern s32 gRspLogEnabled;
-extern void func_8022CA30(void);
+extern void schedIntrLoop(void);
 
 /* Resets the RSP task state, creates the message queues, VI manager and graphics thread, then starts that thread and runs the follow-up init (func_80207210, func_8022D4EC). */ void initGfxSystem(u8 *gfxState, s32 stackTop, s32 priority, u8 viModeIndex, u8 retraceCount) {
     void *eventQueue;
@@ -72,7 +72,7 @@ extern void func_8022CA30(void);
     osSetEventMesg(0xE, eventQueue, 0x29D);
     osViSetEvent(eventQueue, 0x29A, retraceCount);
     gfxThread = gfxState + 0xB0;
-    osCreateThread(gfxThread, 4, func_8022CA30, gfxState, stackTop, priority);
+    osCreateThread(gfxThread, 4, schedIntrLoop, gfxState, stackTop, priority);
     osStartThread(gfxThread);
     func_80207210(0x69);
     func_8022D4EC();

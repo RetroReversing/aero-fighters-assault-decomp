@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8020664C(s32, s32, s32); /* matched callee */
+void getChanMatrix(s32, s32, s32); /* matched callee */
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
 void uvVtxSavePos(void); /* matched callee */
 void gfxPopMatrix(void); /* matched callee */
@@ -230,7 +230,7 @@ s32 __repair_phase_temp_ft0;
         sp10C[0] = (((Rec_func_8031E8EC_arg0 *) arg0)->m34);
         sp10C[1] = (((Rec_func_8031E8EC_arg0 *) arg0)->m38);
         sp10C[2] = (((Rec_func_8031E8EC_arg0 *) arg0)->m3C);
-        func_8020664C(arg1, 1, (s32) &sp11C);
+        getChanMatrix(arg1, 1, (s32) &sp11C);
         temp = sp10C[0] - sp14C[0];
         temp_fv0_2 = temp;
         temp_fv1 = sp10C[1] - sp14C[1];

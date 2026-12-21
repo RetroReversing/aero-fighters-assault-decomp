@@ -1,6 +1,6 @@
 /* identical to acquirePoolSlot (matched), with its names changed by decompdecomp */
 s32 debugPrintf();
-s32 func_80317D90();
+s32 getVehicleActive();
 s32 func_802A51EC();
 extern char D_80324CD0[];
 extern char D_80324CF0[];
@@ -17,7 +17,7 @@ extern char D_80324CF0[];
     found = 0;
     for (i = 0; i < *countPtr; i++) {
         handle = handles[i];
-        if ((handle != 0) && (func_80317D90(handle) == 0)) {
+        if ((handle != 0) && (getVehicleActive(handle) == 0)) {
             foundIndex = i;
             found = 1;
             break;

@@ -34,7 +34,7 @@ void func_802D4018(void *, s32); /* matched callee */
 void func_802D4034(void *, s32); /* matched callee */
 void func_802D4050(void *, char); /* matched callee */
 M2C_UNK getEntityPartMatrix(s32, f32, M2C_UNK *);     /* extern */
-M2C_UNK func_802AA8A4(u8 *, M2C_UNK *);             /* extern */
+M2C_UNK spawnBlastIfClear(u8 *, M2C_UNK *);             /* extern */
 s32 func_802AAB50(u8 *, M2C_UNK *);                 /* extern */
 s32 getObjectSlot(u8 *, M2C_UNK);                   /* extern */
 s32 lockOnTarget(u8 *, M2C_UNK *, M2C_UNK *, f32, f32, s32, s32); /* extern */
@@ -42,8 +42,8 @@ s32 func_802AF580(u8 *, M2C_UNK *, f32, f32, f32, s32, s32); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 M2C_UNK func_802D405C(u8 *, void *, s32, f32);            /* extern */
 s32 startSoundEmitter(u8 *, void *, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80302558(u8 *, void *, M2C_UNK *);     /* extern */
-M2C_UNK func_803025AC(u8 *, void *, f32);       /* extern */
+M2C_UNK updateEmitterMtx(u8 *, void *, M2C_UNK *);     /* extern */
+M2C_UNK setEmitterPitch(u8 *, void *, f32);       /* extern */
 M2C_UNK func_803026EC(u8 *, void *, M2C_UNK);       /* extern */
 s32 func_80305E10(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 s32 func_80309D2C();                             /* extern */
@@ -172,7 +172,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
         unset_f0 = math_mtx4Mult(&sp1EC, &sp2F0, &sp22C);
         getEntityPartMatrix((((Rec_func_802D0CD8_arg0 *) arg0)->m4), 0.0f, &sp1EC);
     }
-    func_80302558(sGameState + 0x8F4, arg0 + 0x64, &sp2F0);
+    updateEmitterMtx(sGameState + 0x8F4, arg0 + 0x64, &sp2F0);
     copy_matrix(&sp270, &sp2F0);
     mtxTranslateBy(&sp270, 0.0f, -5.0f, 0.0f);
     copy_matrix(arg0 + 0x1C4, &sp270);
@@ -194,14 +194,14 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
                     sp30 = (arg0 + 0x3A0);
                     if (startSoundEmitter(sGameState + 0x8F4, (arg0 + 0x3A0), 0x32, temp_a3, 0x30) != 0) {
                         func_803026EC(sGameState + 0x8F4, sp30, 0);
-                        func_803025AC(sGameState + 0x8F4, sp30, 0.5f);
+                        setEmitterPitch(sGameState + 0x8F4, sp30, 0.5f);
                     }
                     break;
                 default:
                     sp30 = (arg0 + 0x3A8);
                     if (startSoundEmitter(sGameState + 0x8F4, (arg0 + 0x3A8), 0x2C, temp_a3, 0x30) != 0) {
                         func_803026EC(sGameState + 0x8F4, sp30, 0);
-                        func_803025AC(sGameState + 0x8F4, sp30, 0.5f);
+                        setEmitterPitch(sGameState + 0x8F4, sp30, 0.5f);
                     }
                     break;
                 }
@@ -339,7 +339,7 @@ block_52:
                         func_802AAA80((s32) sGameState, (s32) &sp40);
                     } else if ((func_8030A9B0(&sGameState, &sp40) != 0) || (sGameMode == 1)) {
                         if (sp78 > 24.0f) {
-                            func_802AA8A4(sGameState, &sp40);
+                            spawnBlastIfClear(sGameState, &sp40);
                         } else {
                             temp_v0_6 = func_802AAB50(sGameState, &sp40);
                             if (temp_v0_6 != 0) {
@@ -347,7 +347,7 @@ block_52:
                             }
                         }
                     } else {
-                        func_802AA8A4(sGameState, &sp40);
+                        spawnBlastIfClear(sGameState, &sp40);
                     }
                     if ((((Rec_func_802D0CD8_arg0 *) arg0)->m19C) != 0) {
                         func_80318C84((((Rec_func_802D0CD8_arg0 *) arg0)->m19C), NULL);

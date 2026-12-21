@@ -4,7 +4,7 @@ void setObjectPosition(void *, s32, s32, s32);
 void setObjectAngle(void *, s32);
 void *getAuxSlot(s32, s32);
 void *getObjectSlot(s32, s32);
-s32 func_80309964();
+s32 setFireBaseChanceMode1();
 s32 initEnemyFormation(void *, void *);
 s32 func_80312838(void *, void *);
 extern f32 D_803470F8;
@@ -87,6 +87,6 @@ extern f32 D_80347124;
     if ((*(s32 *)((s8 *)enemy + 0x3F8) == 7) || (*(s32 *)((s8 *)enemy + 0x3F8) == 2) || (*(s32 *)((s8 *)enemy + 0x3F8) == 4)) {
         func_802AAD80(*(s32 *)((s8 *)enemy + 0x14));
     }
-    func_80309964();
+    setFireBaseChanceMode1();
     return 1;
 }

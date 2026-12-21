@@ -23,7 +23,7 @@ void initTurretMountsA(u8 *); /* matched callee */
 void initTurretMountsB(u8 *); /* matched callee */
 void initItemSubParts(u8 *); /* matched callee */
 void func_802E5488(void *); /* matched callee */
-void func_80316F94(void *); /* matched callee */
+void initObjectState(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK initHvrTankState2(u8 *);                        /* extern */
@@ -43,7 +43,7 @@ M2C_UNK func_802DCCBC(u8 *);                        /* extern */
 extern M2C_UNK D_80327BFC;
 extern M2C_UNK D_80327C10;
 extern M2C_UNK D_80327C30;
-extern void *D_8032B734;
+extern void *gVehicleManager;
 extern f32 D_80343E5C;
 extern f32 D_80343ED0;
 extern f32 D_80343ED4;
@@ -223,7 +223,7 @@ int *__repair_home1 = &arg1;
     void *temp_v0_8;
     void *temp_v0_9;
 
-    func_80316F94(arg0);
+    initObjectState(arg0);
     if ((((Rec_func_802E4E24_arg0 *) arg0)->m4) == 0xFFFF) {
         temp_v0 = uvDobjAllocId();
         (((Rec_func_802E4E24_arg0 *) arg0)->m4) = temp_v0;
@@ -263,13 +263,13 @@ int *__repair_home1 = &arg1;
     sp28 = temp_a2;
     initItemSubParts(arg0);
     (((Rec_func_802E4E24_arg0 *) arg0)->m968) = 0;
-    temp_t4 = ((((Rec_func_802E4E24_D_8032B734 *) D_8032B734)->m6FB8) + (((Rec_func_802E4E24_D_8032B734 *) D_8032B734)->m6EFC)) & 0xFF;
-    var_ft4 = (f32) (((((Rec_func_802E4E24_D_8032B734 *) D_8032B734)->m6FB8) + (((Rec_func_802E4E24_D_8032B734 *) D_8032B734)->m6EFC)) & 0xFF);
+    temp_t4 = ((((Rec_func_802E4E24_D_8032B734 *) gVehicleManager)->m6FB8) + (((Rec_func_802E4E24_D_8032B734 *) gVehicleManager)->m6EFC)) & 0xFF;
+    var_ft4 = (f32) (((((Rec_func_802E4E24_D_8032B734 *) gVehicleManager)->m6FB8) + (((Rec_func_802E4E24_D_8032B734 *) gVehicleManager)->m6EFC)) & 0xFF);
     if (temp_t4 < 0) {
         var_ft4 += 4294967296.0f;
     }
     temp_v0_2 = (((Rec_func_802E4E24_arg0 *) arg0)->m27C);
-    (((Rec_func_802E4E24_arg0 *) arg0)->m7CC) = (f32) (var_ft4 * (5.0f / (((Rec_func_802E4E24_D_8032B734 *) D_8032B734)->m7160)));
+    (((Rec_func_802E4E24_arg0 *) arg0)->m7CC) = (f32) (var_ft4 * (5.0f / (((Rec_func_802E4E24_D_8032B734 *) gVehicleManager)->m7160)));
     (((Rec_func_802E4E24_arg0 *) arg0)->m7C4) = 0.0f;
     (((Rec_func_802E4E24_arg0 *) arg0)->m198) = 0;
     (((Rec_func_802E4E24_arg0 *) arg0)->m199) = 0;

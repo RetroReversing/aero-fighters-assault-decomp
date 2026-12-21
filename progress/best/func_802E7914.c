@@ -23,7 +23,7 @@ M2C_UNK func_802AFEC8(s32, void *, M2C_UNK);        /* extern */
 M2C_UNK func_802D2950(void *);                      /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern u8 sGameMode;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_80343FA8;
 extern f32 D_80343FD8;
 extern void *D_80343FDC;
@@ -79,12 +79,12 @@ void func_802E7914(u8 *arg0_in) {
     uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 4), 3);
     M2C_FIELD(arg0, s8 *, 0x77D) = 1;
     do { if (((M2C_FIELD(arg0, u8 *, 0x1D)) != 0) && (sp44 == 7)) {
-        temp_v0_2 = func_802AED18(D_8032B734);
+        temp_v0_2 = func_802AED18(gVehicleManager);
         temp_v1 = M2C_FIELD(temp_v0_2, M2C_UNK **, 0x6C);
         M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x9C)(M2C_FIELD(temp_v1, s16 *, 0x98) + temp_v0_2, &sp58);
         sp57 = 1;
     } else if (sp44 == 0xE) {
-        temp_v0_3 = func_802AED18(D_8032B734);
+        temp_v0_3 = func_802AED18(gVehicleManager);
         temp_v1_3 = M2C_FIELD(temp_v0_3, M2C_UNK **, 0x6C);
         sp38 = temp_v0_3;
         if (M2C_FIELD(temp_v1_3, s32 (**)(void *), 0x6C)(M2C_FIELD(temp_v1_3, s16 *, 0x68) + temp_v0_3) == 6) {
@@ -93,7 +93,7 @@ void func_802E7914(u8 *arg0_in) {
             sp57 = 1;
         }
     } else if (((M2C_FIELD(arg0, u8 *, 0x1D)) != 0) && (sp44 == 0xB)) {
-        temp_v0_4 = func_802AED18(D_8032B734);
+        temp_v0_4 = func_802AED18(gVehicleManager);
         temp_v1_5 = M2C_FIELD(temp_v0_4, M2C_UNK **, 0x6C);
         M2C_FIELD(temp_v1_5, M2C_UNK (**)(void *, M2C_UNK *), 0x9C)(M2C_FIELD(temp_v1_5, s16 *, 0x98) + temp_v0_4, &sp58);
         sp57 = 1;
@@ -123,9 +123,9 @@ void func_802E7914(u8 *arg0_in) {
     M2C_FIELD(temp_v1_6, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_6, s16 *, 0xA8) + temp_v0_7, &sp58);
     copy_matrix(arg0 + 0x8F4, &sp58);
     if (M2C_FIELD(arg0, s32 *, 0xF0) == 5) {
-        func_802AFEC8(D_8032B734, arg0, 5);
+        func_802AFEC8(gVehicleManager, arg0, 5);
     } else {
-        func_802AFEC8(D_8032B734, arg0, 0xB);
+        func_802AFEC8(gVehicleManager, arg0, 0xB);
     }
     temp_t5 = M2C_FIELD(arg0, s32 *, 0x18);
     M2C_FIELD(arg0, s8 *, 0x8F1) = 0;

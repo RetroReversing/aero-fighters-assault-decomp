@@ -41,7 +41,7 @@ extern s8 gSpeedWarnLatch;
 extern M2C_UNK D_8032381C;
 extern M2C_UNK D_80323828;
 extern M2C_UNK D_8032384C;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_8033F278;
 
 void func_802921A4(u8 *arg0) {
@@ -137,7 +137,7 @@ void func_802921A4(u8 *arg0) {
         func_802C57CC(var_s0_2, 5.0f);
         M2C_FIELD(var_s1_2, f32 *, 0x2B8) = func_803096D8(300.0f, 1, 1);
         var_s4 += 0x194;
-        M2C_FIELD(var_s1_2, s32 *, 0xAB0) = func_802AA424(D_8032B734, M2C_FIELD(var_s1_2, s32 *, 0x2A4), 1, 1);
+        M2C_FIELD(var_s1_2, s32 *, 0xAB0) = func_802AA424(gVehicleManager, M2C_FIELD(var_s1_2, s32 *, 0x2A4), 1, 1);
         var_s1_2 += 4;
         var_s2_2 += 3;
         var_s0_2 += 0x194;

@@ -22,7 +22,7 @@ M2C_UNK copy_matrix(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_8023413C(s32);                         /* extern */
 M2C_UNK func_802344F4(f32, f32, s32, M2C_UNK, s32, M2C_UNK, s32); /* extern */
 s32 getObjectSlot();         /* extern */
-s32 func_80317D90(s32);                             /* extern */
+s32 getVehicleActive(s32);                             /* extern */
 f32 func_80319220(s32, s32);                        /* extern */
 extern u8 sGameMode;
 extern f32 D_8034168C;
@@ -139,7 +139,7 @@ s32 __repair_phase_temp_v0;
         } else {
             s32 sp4C;
             spD4 = var_fv1;
-            if (func_80317D90(getObjectSlot((void *)0x43B40000, M2C_FIELD(arg0, M2C_UNK **, 0), 1)) != 0) {
+            if (getVehicleActive(getObjectSlot((void *)0x43B40000, M2C_FIELD(arg0, M2C_UNK **, 0), 1)) != 0) {
                 spD4 = var_fv1;
                 sp4C = getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)1);
                 var_ft5_3 = func_80319220(sp4C, getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)2));
@@ -148,7 +148,7 @@ s32 __repair_phase_temp_v0;
             }
             spB8 = var_ft5_3;
             spD4 = var_fv1;
-            if (func_80317D90(getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)2)) != 0) {
+            if (getVehicleActive(getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)2)) != 0) {
                 s32 sp4C;
                 spD4 = var_fv1;
                 sp4C = getObjectSlot((void *)0x43B40000, M2C_FIELD(arg0, M2C_UNK **, 0), 2);

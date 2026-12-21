@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8020664C(s32, s32, s32); /* matched callee */
+void getChanMatrix(s32, s32, s32); /* matched callee */
 void math_mtx4Mult(void *, void *, void *); /* matched callee */
 void func_8022A4F4(void *, void *, void *); /* matched callee */
 s32 lockOnTarget(void *, void *, void *, s32, f32, s32, u8); /* matched callee */
@@ -90,8 +90,8 @@ void func_8030916C(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 var_v1;
     void *temp_a2;
 
-    func_8020664C(0, 2, (s32) &sp128);
-    func_8020664C(0, 3, (s32) &sp168);
+    getChanMatrix(0, 2, (s32) &sp128);
+    getChanMatrix(0, 3, (s32) &sp168);
     mtxInvertRigid(&spA8, &sp168);
     math_mtx4Identity(&spE8);
     mtxRotateAxis(&sp128, 0xBFC90FE0, 0x78);

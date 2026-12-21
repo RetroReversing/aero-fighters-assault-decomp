@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8020664C(s32, s32, s32); /* matched callee */
+void getChanMatrix(s32, s32, s32); /* matched callee */
 s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* matched callee */
 void uvVtxSavePos(void); /* matched callee */
 void gfxPopMatrix(void); /* matched callee */
@@ -175,7 +175,7 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
     var_s7 = 0;
     temp = M2C_FIELD(arg0, s16 *, 0x7C);
     if (temp > 0) {
-        func_8020664C(arg1, 1, (s32) &sp1D0);
+        getChanMatrix(arg1, 1, (s32) &sp1D0);
         temp_s2 = arg0 + 4;
         mtxInvertRigid(&sp150, temp_s2);
         math_mtx4Mult(&sp190, &sp150, &sp1D0);

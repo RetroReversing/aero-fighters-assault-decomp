@@ -39,7 +39,7 @@ f32 func_803096D8(float, s32, s32);           /* extern */
 extern s32 D_8032A9C0;
 extern s32 D_8032A9D4;
 extern s32 D_8032A9F4;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 
 void func_8030758C(u8 *arg0) {
     void *sp2C;
@@ -150,33 +150,33 @@ void func_8030758C(u8 *arg0) {
         (*(s8 *)((s8 *)arg0 + 0x47F)) = 0;
         (*(s8 *)((s8 *)arg0 + 0x480)) = 0;
     }
-    temp_v0_7 = func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 0xE, (*(s32 *)((s8 *)arg0 + 0x14)));
+    temp_v0_7 = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0xE, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1FC = 30.0f;
     sp1F8 = 0;
     sp200 = 60.0f;
     func_8028C384(temp_v0_7, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
-    func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 1, (*(s32 *)((s8 *)arg0 + 0x14)));
-    (*(s32 *)((s8 *)arg0 + 0x478)) = func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 2, (*(s32 *)((s8 *)arg0 + 0x14)));
+    func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 1, (*(s32 *)((s8 *)arg0 + 0x14)));
+    (*(s32 *)((s8 *)arg0 + 0x478)) = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 2, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1FC = 0.0f;
     sp1F8 = 0;
     sp200 = 60.0f;
     func_8028C384((*(s32 *)((s8 *)arg0 + 0x478)), subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
-    temp_v0_8 = func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 0x13, (*(s32 *)((s8 *)arg0 + 0x14)));
+    temp_v0_8 = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x13, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0x41F00000;
     sp200 = 50.0f;
     sp1FC = -20.0f;
     func_8028C384(temp_v0_8, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
-    temp_v0_9 = func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 0x1F, (*(s32 *)((s8 *)arg0 + 0x14)));
+    temp_v0_9 = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x1F, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0xC1F00000;
     sp200 = 50.0f;
     sp1FC = -20.0f;
     func_8028C384(temp_v0_9, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
-    temp_v0_10 = func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 0x19, (*(s32 *)((s8 *)arg0 + 0x14)));
+    temp_v0_10 = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x19, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0x41F00000;
     sp200 = 50.0f;
     sp1FC = 20.0f;
     func_8028C384(temp_v0_10, subroutine_arg1, (*(s32 *)((s8 *)&sp1F8 + 4)), (*(s32 *)((s8 *)&sp1F8 + 8)));
-    temp_v0_11 = func_802AA424(D_8032B734, (*(s32 *)((s8 *)arg0 + 4)), 0x25, (*(s32 *)((s8 *)arg0 + 0x14)));
+    temp_v0_11 = func_802AA424(gVehicleManager, (*(s32 *)((s8 *)arg0 + 4)), 0x25, (*(s32 *)((s8 *)arg0 + 0x14)));
     sp1F8 = 0xC1F00000;
     sp200 = 50.0f;
     sp1FC = 20.0f;

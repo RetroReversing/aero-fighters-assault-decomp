@@ -2802,7 +2802,7 @@ extern s32		osAfterPreNMI(void);
 extern s32 osEepromProbe(OSMesgQueue *);
 extern s32 osEepromRead(OSMesgQueue *, u8, u8 *);
 extern s32 osEepromWrite(OSMesgQueue *, u8, u8 *);
-extern s32 func_8023E1F0(OSMesgQueue *, u8, u8 *, int);
+extern s32 eepromReadBlocks(OSMesgQueue *, u8, u8 *, int);
 extern s32 osEepromLongWrite(OSMesgQueue *, u8, u8 *, int);
 
 

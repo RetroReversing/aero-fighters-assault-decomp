@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void copy_matrix(void *, void *); /* matched callee */
-f32 func_80222E50(void); /* matched callee */
+f32 getFrameTime(void); /* matched callee */
 s32 isButtonJustPressed(s32, s32); /* matched callee */
 void func_802B17F4(s32); /* matched callee */
 void playMenuClickSound(s32); /* matched callee */
@@ -72,7 +72,7 @@ s32 func_802FB1C8(void *arg0) {
     u8 *var_s0;
 
     sp88[1] = 1;
-    temp_fv0 = func_80222E50();
+    temp_fv0 = getFrameTime();
     sp88[0] = temp_fv0;
     temp_v0 = M2C_FIELD(arg0, s8 *, 4);
     M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) + temp_fv0);

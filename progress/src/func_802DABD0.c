@@ -18,7 +18,7 @@ M2C_UNK func_80302394(s32, void *);                 /* extern */
 M2C_UNK func_803026EC(s32, void *, M2C_UNK);        /* extern */
 s32 func_80305E10(s32, M2C_UNK, M2C_UNK);           /* extern */
 s32 func_80305E70(s32);                             /* extern */
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 
 void func_802DABD0(u8 *arg0, u8 arg1) {
     s32 temp_a3;
@@ -27,12 +27,12 @@ void func_802DABD0(u8 *arg0, u8 arg1) {
         if (arg1) {
             temp_a3 = func_80305E10(func_80305E70(M2C_FIELD(arg0, s32 *, 0x14)), 0x190, 0);
             if (arg0[0x24] == 0) {
-                if (startSoundEmitter(D_8032B734 + 0x8F4, arg0 + 0xC4, arg0[0xB9], temp_a3, 8) != 0) {
-                    func_803026EC(D_8032B734 + 0x8F4, arg0 + 0xC4, 0);
+                if (startSoundEmitter(gVehicleManager + 0x8F4, arg0 + 0xC4, arg0[0xB9], temp_a3, 8) != 0) {
+                    func_803026EC(gVehicleManager + 0x8F4, arg0 + 0xC4, 0);
                 }
             }
         } else {
-            func_80302394(D_8032B734 + 0x8F4, arg0 + 0xC4);
+            func_80302394(gVehicleManager + 0x8F4, arg0 + 0xC4);
         }
     }
 }

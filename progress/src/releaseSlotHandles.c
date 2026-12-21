@@ -11,8 +11,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80317D90(s32);
-s32 func_80318784(void *);
+s32 getVehicleActive(s32);
+s32 getVehicleState(void *);
 
 /* Releases the slot's handles at +0x6EEC..+0x6EF4 once its status (+0x365C) is 1..4; mode 1 does the work, mode 2 is a stub, and it always returns 1. */ s32 releaseSlotHandles(u8 *slots, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, s32 mode) {
     void *statusPtr;
@@ -23,45 +23,45 @@ s32 func_80318784(void *);
         }
     } else {
         statusPtr = slots + 0x365C;
-        if (func_80318784(statusPtr) == 3) {
+        if (getVehicleState(statusPtr) == 3) {
             if (M2C_FIELD(slots, s32 *, 0x6EEC) != 0) {
-                func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EEC));
+                getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EEC));
             }
             if (M2C_FIELD(slots, s32 *, 0x6EF0) != 0) {
-                func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EF0));
+                getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EF0));
             }
-            if ((M2C_FIELD(slots, s32 *, 0x6EF4) != 0) && (func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EF4)) != 0)) {
+            if ((M2C_FIELD(slots, s32 *, 0x6EF4) != 0) && (getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EF4)) != 0)) {
 
             }
-        } else if (func_80318784(statusPtr) == 2) {
+        } else if (getVehicleState(statusPtr) == 2) {
             if (M2C_FIELD(slots, s32 *, 0x6EEC) != 0) {
-                func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EEC));
+                getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EEC));
             }
             if (M2C_FIELD(slots, s32 *, 0x6EF0) != 0) {
-                func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EF0));
+                getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EF0));
             }
-            if ((M2C_FIELD(slots, s32 *, 0x6EF4) != 0) && (func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EF4)) != 0)) {
+            if ((M2C_FIELD(slots, s32 *, 0x6EF4) != 0) && (getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EF4)) != 0)) {
 
             }
-        } else if (func_80318784(statusPtr) == 1) {
+        } else if (getVehicleState(statusPtr) == 1) {
             if (M2C_FIELD(slots, s32 *, 0x6EEC) != 0) {
-                func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EEC));
+                getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EEC));
             }
             if (M2C_FIELD(slots, s32 *, 0x6EF0) != 0) {
-                func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EF0));
+                getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EF0));
             }
-            if ((M2C_FIELD(slots, s32 *, 0x6EF4) != 0) && (func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EF4)) != 0)) {
+            if ((M2C_FIELD(slots, s32 *, 0x6EF4) != 0) && (getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EF4)) != 0)) {
 
             }
-        } else if (func_80318784(statusPtr) == 4) {
+        } else if (getVehicleState(statusPtr) == 4) {
             if (M2C_FIELD(slots, s32 *, 0x6EEC) != 0) {
-                func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EEC));
+                getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EEC));
             }
             if (M2C_FIELD(slots, s32 *, 0x6EF0) != 0) {
-                func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EF0));
+                getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EF0));
             }
             if (M2C_FIELD(slots, s32 *, 0x6EF4) != 0) {
-                func_80317D90((s32)M2C_FIELD(slots, s32 *, 0x6EF4));
+                getVehicleActive((s32)M2C_FIELD(slots, s32 *, 0x6EF4));
             }
         }
     }

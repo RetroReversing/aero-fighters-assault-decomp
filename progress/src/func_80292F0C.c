@@ -3,7 +3,7 @@ s32 getEntityPartMatrix(s32, s32, s32 *);
 s32 func_8028AD9C(s32, s32);
 s32 func_802AAA80(s32, s32 *);
 f32 scaleByLevelGap(u8 *, s32, f32, f32);
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_8033F3A4;
 extern f32 D_8033F3A8;
 s32 func_80292F0C(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
@@ -28,7 +28,7 @@ s32 func_80292F0C(u8 *arg0, f32 arg1, f32 arg2, s32 arg3)
     }
     while (0);
     *((f32 *) (arg0 + 0x4C)) = D_8033F3A8;
-    temp_v0_2 = func_802AAA80(D_8032B734, sp2C);
+    temp_v0_2 = func_802AAA80(gVehicleManager, sp2C);
     if (temp_v0_2 != 0)
     {
       func_8028AD9C(temp_v0_2, 0x41700000);

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80205C7C(s32, f32, f32, f32, f32, f32, f32); /* matched callee */
-s32 func_80206BE4();                            /* extern */
+s32 sortPendingEntries();                            /* extern */
 s32 drawPendingEntries(void *, s32, f32, f32);   /* extern */
 s32 func_802073D8(void *);                      /* extern */
 s32 func_8021BE28(void *, s32);             /* extern */
@@ -27,9 +27,9 @@ s32 func_8021D9E0(s32, u16);                        /* extern */
 s32 setFadeFog(s32);                     /* extern */
 s32 resetRdpDisplayState();                            /* extern */
 s32 func_8022149C(void *);                      /* extern */
-s32 func_80221B2C(void *);                      /* extern */
+s32 uploadModelMtx(void *);                      /* extern */
 s32 func_802223E0(s32);                         /* extern */
-s32 func_80222B90(s32);                         /* extern */
+s32 setGfxWindowScissor(s32);                         /* extern */
 s32 memsetBytes(s32 *, s32, s32);     /* extern */
 s32 func_8022E044(void *);                      /* extern */
 s32 func_80231EE0(); /* extern */
@@ -101,13 +101,13 @@ void func_80205FA0(s32 arg0) {
         }
         temp_a0 = temp_s0 + 8;
         sp30 = temp_a0;
-        func_80221B2C(temp_a0);
+        uploadModelMtx(temp_a0);
         func_8022149C(temp_s0 + 0xC8);
         temp_v0_2 = gDisplayListPtr;
         gDisplayListPtr = temp_v0_2 + 8;
         (((Rec_func_80205FA0 *) temp_v0_2)->m0) = 0xBC00000E;
         (((Rec_func_80205FA0 *) temp_v0_2)->m4) = (s32) (s16) (s32) (131072.0f / ((*(f32 *)((s8 *)temp_s0 + 0x134)) + (*(f32 *)((s8 *)temp_s0 + 0x130))));
-        func_80222B90(arg0);
+        setGfxWindowScissor(arg0);
         if (!((*(u8 *)((s8 *)temp_s0 + 0)) & 4)) {
             func_802223E0(arg0);
         }
@@ -212,20 +212,20 @@ void func_80205FA0(s32 arg0) {
             sp80[5] = temp_ft4;
             sp80[4] = temp_ft5;
             func_80205C7C((s32) ((s32) temp_s0 - (s32) gChanRecords) / 728, temp_ft4 * temp_fv1, temp_ft5 * temp_fv1, sp80[3] * (&temp_fv1)[0], sp80[2] * temp_fv1, temp_fa0 * temp_fv1, sp80[0]);
-            func_80221B2C(sp30);
+            uploadModelMtx(sp30);
             func_80231EE0(temp_s0, spA0, sp80[6]);
             setFadeFog(0);
             sp74[1] = gPendingEntryCountA;
-            func_80206BE4();
+            sortPendingEntries();
             drawPendingEntries(temp_s0, 0, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24), 1e12f);
             drawPendingEntries(temp_s0, 1, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24), 1e12f);
             resetRdpDisplayState();
             func_802223E0(arg0);
             func_80205C7C((s32) ((s32) temp_s0 - (s32) gChanRecords) / 728, sp80[5], sp80[4], sp80[3], sp80[2], sp80[1], sp80[0]);
-            func_80221B2C(sp30);
+            uploadModelMtx(sp30);
             func_80232004(temp_s0, spA0, sp80[6]);
             if (sp74[1] != gPendingEntryCountA) {
-                func_80206BE4();
+                sortPendingEntries();
             }
             drawPendingEntries(temp_s0, 0, 0.0f, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24));
             drawPendingEntries(temp_s0, 1, 0.0f, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24));
@@ -233,7 +233,7 @@ void func_80205FA0(s32 arg0) {
             if (spA0 != NULL) {
                 func_80231EE0(*(void **)&sFadeBlendThreshold, temp_s0, M2C_BITS_F32(spA0), 0);
             }
-            func_80206BE4();
+            sortPendingEntries();
             drawPendingEntries(temp_s0, 0, -1.0f, 1e12f);
             drawPendingEntries(temp_s0, 1, -1.0f, 1e12f);
         }

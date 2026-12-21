@@ -20,7 +20,7 @@ void gfxPopMatrix(void); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK setFadeFog(); /* extern */
 M2C_UNK func_80220C44(s32);                         /* extern */
-M2C_UNK func_80221B2C(void *);                      /* extern */
+M2C_UNK uploadModelMtx(void *);                      /* extern */
 M2C_UNK func_80222228(u8, u8, u8);                  /* extern */
 M2C_UNK gfxMatrixHandleCreate(f32 *);                       /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, u16, void *); /* extern */
@@ -154,7 +154,7 @@ loop_11:
         }
         temp_s6 = temp_s1 & 2;
         if (temp_s6 != 0) {
-            func_80221B2C(temp_fp + 0x48);
+            uploadModelMtx(temp_fp + 0x48);
         }
         math_mtx4Identity(&sp70);
         if (temp_s1 & 8) {
@@ -182,7 +182,7 @@ loop_11:
             } while (temp_t4 < (u8) (((Rec_func_8021D9E0_temp_s2 *) temp_s2)->m4));
         }
         if (temp_s6 != 0) {
-            func_80221B2C(temp_fp + 8);
+            uploadModelMtx(temp_fp + 8);
         }
         gfxPopMatrix();
         temp_t4 = arg0 + 1;

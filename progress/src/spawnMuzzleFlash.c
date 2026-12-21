@@ -1,7 +1,7 @@
 typedef f32 Mtx[4][4];
 
 void math_mtx4Identity(f32 *);
-void *func_802AAE40(s32, void *, s32, s32, f32, f32, s32, s32, s32);
+void *spawnPooledProjectile(s32, void *, s32, s32, f32, f32, s32, s32, s32);
 s32 findAimTargets(s32, void *, s32 *, f32 *, f32 *, s32, f32, f32, f32, f32);
 void func_802C47B8(void *);
 void getActorWorldMatrix(void *, void *);
@@ -59,7 +59,7 @@ typedef struct {
         func_802C47B8(mount);
         mtxRotateAxis(&sp4C, sp98[0] + ((__repair_record_arg0 *)mount)->field_104, 0x7A);
         mtxRotateAxis(&sp4C, sp90[0] + ((__repair_record_arg0 *)mount)->field_108, 0x78);
-        flash = func_802AAE40(
+        flash = spawnPooledProjectile(
             ((__repair_record_arg0 *)mount)->field_0,
             &sp4C,
             0x447A0000,

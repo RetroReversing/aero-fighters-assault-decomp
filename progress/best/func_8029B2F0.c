@@ -42,7 +42,7 @@ M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern M2C_UNK D_803245B4;
 extern M2C_UNK D_803245C8;
 extern M2C_UNK D_803245E8;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_8034052C;
 extern f32 D_80340530;
 extern f32 D_80340534;
@@ -83,21 +83,21 @@ void func_8029B2F0(u8 *arg0) {
         if (temp_v0_2 == 0x28) {
       f32 sp40[3];
             uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x1518), 0xAE);
-            func_802AA424(D_8032B734, M2C_FIELD(arg0, s32 *, 4), 7, 1);
-            func_802AA424(D_8032B734, M2C_FIELD(arg0, s32 *, 4), 5, 1);
-            func_802AA424(D_8032B734, M2C_FIELD(arg0, s32 *, 4), 2, 1);
-            func_802AA424(D_8032B734, M2C_FIELD(arg0, s32 *, 4), 3, 1);
-            func_802AA424(D_8032B734, M2C_FIELD(arg0, s32 *, 4), 8, 1);
-            func_802AA424(D_8032B734, M2C_FIELD(arg0, s32 *, 4), 6, 1);
-            func_802AA424(D_8032B734, M2C_FIELD(arg0, s32 *, 4), 1, 1);
-            func_802AA424(D_8032B734, M2C_FIELD(arg0, s32 *, 4), 4, 1);
-            temp_v0_3 = func_802AA424(D_8032B734, M2C_FIELD(arg0, s32 *, 4), 0xF, 1);
+            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 7, 1);
+            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 5, 1);
+            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 2, 1);
+            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 3, 1);
+            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 8, 1);
+            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 6, 1);
+            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 1, 1);
+            func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 4, 1);
+            temp_v0_3 = func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0xF, 1);
             sp40[0] = 0.0f;
             sp40[1] = 0.0f;
             sp40[2] = 15.0f;
             func_8028C384(temp_v0_3, *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
-            func_8028C384(func_802AA424(D_8032B734, M2C_FIELD(arg0, s32 *, 4), 0x10, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
-            func_8028C384(func_802AA424(D_8032B734, M2C_FIELD(arg0, s32 *, 4), 0x11, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
+            func_8028C384(func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0x10, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
+            func_8028C384(func_802AA424(gVehicleManager, M2C_FIELD(arg0, s32 *, 4), 0x11, 1), *(s32 *)&sp40[0], *(s32 *)&sp40[1], *(s32 *)&sp40[2]);
             uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x1518), 2);
         } else if (temp_v0_2 == 0x29) {
             uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x1518), 0xAF);
@@ -185,7 +185,7 @@ void func_8029B2F0(u8 *arg0) {
         math_mtx4Identity(&sp50);
         mtxTranslateBy(&sp50, 0.0f, 10.0f, 26.0f);
         func_803142B4(arg0 + 0x1140, 0x2F, &sp50, 1, M2C_FIELD(arg0, s32 *, 0x1518), 0x1A, 0x1B, 0);
-        temp_v0_5 = func_802AB4F0(D_8032B734, 0x11);
+        temp_v0_5 = func_802AB4F0(gVehicleManager, 0x11);
         M2C_FIELD(arg0, M2C_UNK **, 0x14D0) = temp_v0_5;
         temp_v1 = M2C_FIELD(temp_v0_5, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1, s16 *, 0xB0) + temp_v0_5, 1);
@@ -196,7 +196,7 @@ void func_8029B2F0(u8 *arg0) {
         setObjectPosition(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 20000.0f, 0.0f, 20000.0f);
         setObjectAngle(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 0.0f);
         func_802E7868(M2C_FIELD(arg0, M2C_UNK **, 0x14D0));
-        temp_v0_6 = func_802AB4F0(D_8032B734, 0x11);
+        temp_v0_6 = func_802AB4F0(gVehicleManager, 0x11);
         M2C_FIELD(arg0, M2C_UNK **, 0x14D4) = temp_v0_6;
         temp_v1_2 = M2C_FIELD(temp_v0_6, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1_2, s16 *, 0xB0) + temp_v0_6, 1);
@@ -207,7 +207,7 @@ void func_8029B2F0(u8 *arg0) {
         setObjectPosition(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 20000.0f, 0, 20000.0f);
         setObjectAngle(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 0);
         func_802E7868(M2C_FIELD(arg0, M2C_UNK **, 0x14D4));
-        temp_v0_7 = func_802AB4F0(D_8032B734, 0x11);
+        temp_v0_7 = func_802AB4F0(gVehicleManager, 0x11);
         M2C_FIELD(arg0, M2C_UNK **, 0x14D8) = temp_v0_7;
         temp_v1_3 = M2C_FIELD(temp_v0_7, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1_3, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1_3, s16 *, 0xB0) + temp_v0_7, 1);
@@ -218,7 +218,7 @@ void func_8029B2F0(u8 *arg0) {
         setObjectPosition(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 20000.0f, 0, 20000.0f);
         setObjectAngle(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 0);
         func_802E7868(M2C_FIELD(arg0, M2C_UNK **, 0x14D8));
-        temp_v0_8 = func_802AB4F0(D_8032B734, 0x11);
+        temp_v0_8 = func_802AB4F0(gVehicleManager, 0x11);
         M2C_FIELD(arg0, M2C_UNK **, 0x14DC) = temp_v0_8;
         temp_v1_4 = M2C_FIELD(temp_v0_8, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1_4, s16 *, 0xB0) + temp_v0_8, 1);

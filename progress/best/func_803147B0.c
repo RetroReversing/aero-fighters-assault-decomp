@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void scaleMatrix(void *, f32, f32, f32); /* matched callee */
-void * func_802AA8A4(u8 *, s32); /* matched callee */
+void * spawnBlastIfClear(u8 *, s32); /* matched callee */
 f32 func_802AED5C(void *); /* matched callee */
 void func_80315C0C(s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
@@ -31,7 +31,7 @@ M2C_UNK func_803146E0(void *);                      /* extern */
 M2C_UNK func_80315A84(void *, M2C_UNK, u8);         /* extern */
 M2C_UNK func_80315B5C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-extern u8 *D_8032B734;
+extern u8 *gVehicleManager;
 extern f32 D_803472F0;
 
 void func_803147B0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
@@ -63,7 +63,7 @@ void func_803147B0(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     f32 sp34;
     f32 sp30;
 
-    sp250[3] = func_802AED5C(D_8032B734);
+    sp250[3] = func_802AED5C(gVehicleManager);
     do { if (M2C_FIELD(arg0, u8 *, 0xDB8) == 1) {
         temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
         temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0xD8);
@@ -144,7 +144,7 @@ ladder_body_4:
             sp1BC[1] = sp17C[1] + (100.0f * sp148);
             sp1BC[2] = sp17C[2] + (40.0f * sp148);
             scaleMatrix(sp18C, 40.0f, 40.0f, 40.0f);
-            func_802AA8A4(D_8032B734, (s32) sp18C);
+            spawnBlastIfClear(gVehicleManager, (s32) sp18C);
         }
     }
 ladder_done_4:;
@@ -178,7 +178,7 @@ ladder_done_4:;
             spF4[0] = spB4[2];
             spF4[1] = spB4[1] + (125.0f * sp7C[0]);
             scaleMatrix(spC4, 40.0f, 40.0f, 40.0f);
-            func_802AA8A4(D_8032B734, (s32) spC4);
+            spawnBlastIfClear(gVehicleManager, (s32) spC4);
         }
     }
     if ((M2C_FIELD(arg0, u8 *, 0xDB8) == 5) && (M2C_FIELD(arg0, f32 *, 0xDBC) <= 15.0f)) {

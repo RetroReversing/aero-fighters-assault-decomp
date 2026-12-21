@@ -1,6 +1,6 @@
 s32 update_rgba();
 s32 drawTextAt();
-s32 func_8021EC9C();
+s32 flushSpriteDrawRequests();
 s32 func_8022FF90();
 s32 func_8023072C();
 s32 func_8023413C();
@@ -83,5 +83,5 @@ extern char D_80328784[];
   drawTextAt(0x28, 0x59, D_80328784);
   update_rgba(0xFF, 0xFF, 0xFF, 0xFF);
   drawTextAt((rightPad * 8) + 0xC8, 0xC1, &numBuf);
-  func_8021EC9C();
+  flushSpriteDrawRequests();
 }

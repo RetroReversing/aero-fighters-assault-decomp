@@ -2,10 +2,10 @@ void func_80205AA0(s32, s32);
 void func_8029DEDC(void *);
 void teardownStageState(void *);
 void debugPrintf(void *);
-s32 func_8029E39C(void *, s32, s32, void *);
+s32 updateStageEndPrompt(void *, s32, s32, void *);
 void func_802A6920(void *);
 void setupStageViewport(void *);
-void func_802CD3F8(void *, void *, void *, void *);
+void initMenuState(void *, void *, void *, void *);
 void func_802F6BA4(void *, s32);
 void func_8030BFA0(s32);
 extern u8 D_80325D70;
@@ -41,7 +41,7 @@ extern u8 D_80348B50;
                 *(u8 *)(arg0 + 0x3624) = 5;
             }
         }
-        if (func_8029E39C((arg0 + 0x3570), *(s32 *)(arg0 + 0x32A8), *(s32 *)(arg0 + 0x32B0), &D_80348B50) == 0) {
+        if (updateStageEndPrompt((arg0 + 0x3570), *(s32 *)(arg0 + 0x32A8), *(s32 *)(arg0 + 0x32B0), &D_80348B50) == 0) {
             s32 resultState = *(u8 *)(arg0 + 0x3624);
             switch (resultState) {
                 case 1:
@@ -64,7 +64,7 @@ extern u8 D_80348B50;
                         func_8030BFA0(0);
                         teardownStageState(arg0);
                         *(s32 *)(arg0 + 0x32A4) = 2;
-                        func_802CD3F8(arg0 + 0x32BC, arg0, arg0 + 0x3350, arg0 + 0x340C);
+                        initMenuState(arg0 + 0x32BC, arg0, arg0 + 0x3350, arg0 + 0x340C);
                         *(u8 *)(arg0 + 0x3343) = 1;
                     }
                     break;

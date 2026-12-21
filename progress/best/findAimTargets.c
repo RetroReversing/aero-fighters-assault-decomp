@@ -19,7 +19,7 @@ f32 angleDelta(f32, f32);                        /* extern */
 f32 func_802CF768(M2C_UNK *, M2C_UNK *);            /* extern */
 f32 func_802CF808(M2C_UNK *, M2C_UNK *);            /* extern */
 f32 func_802CF8D4(M2C_UNK *, M2C_UNK *);            /* extern */
-s32 func_80317D90(void *);                          /* extern */
+s32 getVehicleActive(void *);                          /* extern */
 s32 func_8031877C(void *);                          /* extern */
 s32 func_80319218(void *);                          /* extern */
 extern f32 D_80340EA0;
@@ -114,7 +114,7 @@ loop_22:
                     if ((M2C_FIELD(var_s0, M2C_UNK **, 0x6EEC)) != NULL)
     {
       temp_a2_2 = M2C_FIELD(var_s0, M2C_UNK **, 0x6EEC);
-      if ((func_80317D90((M2C_FIELD(var_s0, M2C_UNK **, 0x6EEC))) != 0))
+      if ((getVehicleActive((M2C_FIELD(var_s0, M2C_UNK **, 0x6EEC))) != 0))
       {
                         M2C_FIELD(temp_a2_2, M2C_VTableEntry **, 0x1A0)[12].fn(temp_a2_2 + M2C_FIELD(temp_a2_2, M2C_VTableEntry **, 0x1A0)[12].off, &sp74, temp_a2_2);
                         temp_fs0_2 = func_802CF8D4(spB4, &sp74);

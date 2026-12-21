@@ -25,7 +25,7 @@ void func_802CF03C(M2C_UNK, f32 *, f32 *, f32 *);
 void mtxGetPosAndAngles(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, M2C_UNK *);
 void mtxRotateAxis(f32 *, f32, M2C_UNK);
 extern s32 gSlotBase;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_8033EA30[];
 extern f32 D_8033EA34[];
 extern f32 vehicleSwayLerp[];
@@ -45,7 +45,7 @@ extern f32 vehicleSwayScale;
     M2C_UNK sp38;
     void *vehicleFuncs;
 
-    sp50[1] = func_802AED5C((void *)D_8032B734);
+    sp50[1] = func_802AED5C((void *)gVehicleManager);
     uvDobjGetPosm(M2C_FIELD(vehicle, s32 *, 4), 6, mtx);
     mtxRotateAxis(mtx, D_8033EA30[0] * (15.0f * sp50[1]), 0x7A);
     getEntityPartMatrix(M2C_FIELD(vehicle, s32 *, 4), 6, mtx);

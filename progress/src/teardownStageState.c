@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK func_8022BD80();                            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8029E4CC(void *, M2C_UNK);             /* extern */
@@ -47,7 +47,7 @@ void teardownStageState(u8 *arg0) {
     }
     debugPrintf(&D_80326004, &D_8032601C);
     func_8022BD80();
-    func_80224CA8(0x14);
+    loadLevelDs(0x14);
     D_803481C0 = 0;
     func_8029E4CC(arg0 + 0x3570, 0);
     M2C_FIELD(arg0, s8 *, 0x3627) = 0;

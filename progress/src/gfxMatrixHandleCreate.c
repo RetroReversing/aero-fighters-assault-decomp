@@ -7,29 +7,29 @@ s32 osVirtualToPhysical(s32);
 extern u16 gActiveBufferIdx;
 extern Gfx *gDisplayListPtr;
 extern s32 gDrawItemCount[];
-s32 gfxMatrixHandleCreate(void *arg0) {
-    f32 sp28[16];
-    s32 temp_v0;
+/* Copies a 4x4 matrix, clamps its translation to +-2.1e9, emits a matrix load into the display list, and returns the matrix's physical address. */ s32 gfxMatrixHandleCreate(void *srcMtx) {
+    f32 mtx[16];
+    s32 physAddr;
 
-    copy_matrix(sp28, arg0);
-    if (sp28[12] < -2100000000.0f) {
-        sp28[12] = -2100000000.0f;
-    } else if (sp28[12] > 2100000000.0f) {
-        sp28[12] = 2100000000.0f;
+    copy_matrix(mtx, srcMtx);
+    if (mtx[12] < -2100000000.0f) {
+        mtx[12] = -2100000000.0f;
+    } else if (mtx[12] > 2100000000.0f) {
+        mtx[12] = 2100000000.0f;
     }
-    if (sp28[13] < -2100000000.0f) {
-        sp28[13] = -2100000000.0f;
-    } else if (sp28[13] > 2100000000.0f) {
-        sp28[13] = 2100000000.0f;
+    if (mtx[13] < -2100000000.0f) {
+        mtx[13] = -2100000000.0f;
+    } else if (mtx[13] > 2100000000.0f) {
+        mtx[13] = 2100000000.0f;
     }
-    if (sp28[14] < -2100000000.0f) {
-        sp28[14] = -2100000000.0f;
-    } else if (sp28[14] > 2100000000.0f) {
-        sp28[14] = 2100000000.0f;
+    if (mtx[14] < -2100000000.0f) {
+        mtx[14] = -2100000000.0f;
+    } else if (mtx[14] > 2100000000.0f) {
+        mtx[14] = 2100000000.0f;
     }
-    func_80222CBC(sp28);
-    temp_v0 = osVirtualToPhysical(func_80222E24());
-    gRawWords(gDisplayListPtr++, 0x01060040, temp_v0);
+    func_80222CBC(mtx);
+    physAddr = osVirtualToPhysical(func_80222E24());
+    gRawWords(gDisplayListPtr++, 0x01060040, physAddr);
     gDrawItemCount[gActiveBufferIdx]++;
-    return temp_v0;
+    return physAddr;
 }

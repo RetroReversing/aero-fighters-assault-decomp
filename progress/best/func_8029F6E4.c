@@ -13,10 +13,10 @@ void mtxTranslateBy(void *, f32, f32, f32);
 f32 func_80234B48(f32);
 s32 func_802AEFE8(void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-void func_80302558(s32, void *, s32);
+void updateEmitterMtx(s32, void *, s32);
 s32 func_80309D2C(void);
 M2C_UNK func_8029F3C0(void *, s32, M2C_UNK *);
-f32 func_802AEE88(void *, s32, s32);
+f32 getStageMaxValue(void *, s32, s32);
 s32 lockOnTarget(void *, M2C_UNK *, M2C_UNK *, s32, f32, s32, s32);
 f32 fastSin(f32);
 M2C_UNK updateObjSoundEmitter(void *, M2C_UNK);
@@ -62,7 +62,7 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     mtxTranslateBy(((M2C_UNK *)(arg0 + 0xC)), 0.0f, var_fa1, var_ft4);
     copy_matrix(arg0 + 0x84, ((M2C_UNK *)(arg0 + 0xC)));
     ((__repair_record_arg0*)arg0)->field_12C = 1;
-    func_80302558((s32) (sGameState + 0x8F4), arg0 + 0x64, (s32) sp68);
+    updateEmitterMtx((s32) (sGameState + 0x8F4), arg0 + 0x64, (s32) sp68);
     temp_v0 = lockOnTarget(sGameState, sp68, ((M2C_UNK *)(arg0 + 0xC)), ((__repair_record_arg0*)arg0)->field_50, ((__repair_record_arg0*)arg0)->field_54, ((__repair_record_arg0*)arg0)->field_4C, 0);
     spB0 = temp_v0;
     if (temp_v0 != 0) {
@@ -82,7 +82,7 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         }
     }
     do { do { limit = 0.0f; } while (0); } while (0);
-    if ((func_80309D2C() == 0) && (sGameMode != 7) && ((((__repair_record_arg0*)arg0)->field_44 - func_802AEE88(sGameState, ((__repair_record_arg0*)arg0)->field_3C, ((__repair_record_arg0*)arg0)->field_40)) <= limit)) {
+    if ((func_80309D2C() == 0) && (sGameMode != 7) && ((((__repair_record_arg0*)arg0)->field_44 - getStageMaxValue(sGameState, ((__repair_record_arg0*)arg0)->field_3C, ((__repair_record_arg0*)arg0)->field_40)) <= limit)) {
         func_8029F3C0(arg0, 0, ((M2C_UNK *)(arg0 + 0xC)));
         updateObjSoundEmitter(arg0, 0);
         spB7 = 0;

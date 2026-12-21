@@ -42,7 +42,7 @@ f32 func_803181E8();
 s32 math_mtx4Identity();
 extern s32 gSlotBase;
 extern u8 sGameMode;
-extern void *D_8032B734;
+extern void *gVehicleManager;
 extern f32 D_80343C0C;
 extern f32 D_80343C10;
 extern f32 D_80343C14;
@@ -186,7 +186,7 @@ f32 __repair_operand;
     void *temp_v1_3;
     void *temp_v1_4;
 
-    sp140 = func_802AED5C(D_8032B734);
+    sp140 = func_802AED5C(gVehicleManager);
     sp13F = sGameMode;
     copy_matrix(&sp160, arg1);
     temp_a0 = arg0 + 0x1A4;
@@ -465,7 +465,7 @@ block_101:
             }
         }
         if ((func_802D298C(sp2C) > 0) && (M2C_FIELD(arg0, u8 *, 0x19C) == 0) && (randomUnitFloat() < D_80343C88)) {
-            func_802AB584(D_8032B734, arg0, 0x3F000000);
+            func_802AB584(gVehicleManager, arg0, 0x3F000000);
         }
     } else {
         temp_fv0_9 = func_802AED10(gSlotBase);
@@ -541,7 +541,7 @@ block_101:
     copy_matrix(arg0 + 0x3AC, &sp160);
     M2C_FIELD(arg0, s8 *, 0x454) = 1;
     if (M2C_FIELD(arg0, s32 *, 0x18) == 0x11) {
-        sp3C = M2C_FIELD(D_8032B734, f32 *, 0x32A8) * -2.0f;
+        sp3C = M2C_FIELD(gVehicleManager, f32 *, 0x32A8) * -2.0f;
         copy_matrix(&sp40, arg1);
         mtxRotateAxis(&sp40, -0.174533f, (s32 *)0x78);
         getEntityPartMatrix(M2C_FIELD(arg0, f32 *, 4), 0, &sp40);

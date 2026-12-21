@@ -8,16 +8,16 @@ void setTextFontIndex(s32);
 void update_rgba(s32, s32, s32, s32);
 s32 func_8021E83C(void *);
 void drawTextAt(s32, s32, void *);
-void func_8021EC9C(void);
+void flushSpriteDrawRequests(void);
 void func_8022149C(void *);
-void func_80221B2C(void *);
+void uploadModelMtx(void *);
 void uvGfxStatePush(void);
 void uvGfxStatePop(void);
 void uvGfxStateSetFlags(s32);
 void math_mtx4Ortho(void *, f32, f32, f32, f32);
 void func_8023072C(void *, void *, s32);
 s32 textCenteredX(void *, s32, s32);
-void func_802CEB1C(void *, s32, s32, s32, s32);
+void drawTitleBanner(void *, s32, s32, s32, s32);
 void drawLabelBox(void *, s32, s32, s32, s32);
 void func_802CED5C(void);
 s32 func_80309D2C(void);
@@ -54,7 +54,7 @@ void func_8029DF08(u8 *arg0) {
     }
     uvGfxStatePush();
     math_mtx4Ortho(&sp88, 16.0f, 304.0f, 16.0f, 224.0f);
-    func_80221B2C(&sp88);
+    uploadModelMtx(&sp88);
     math_mtx4Identity(&sp48);
     func_8022149C(&sp48);
     uvGfxStateSetFlags(0x04C20000);
@@ -63,7 +63,7 @@ void func_8029DF08(u8 *arg0) {
     switch (arg0[0xB4]) {
     case 1:
         drawLabelBox(&D_80324618, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_802CEB1C(D_80324614, 0, 0xFF, 0, 0xFF);
+        drawTitleBanner(D_80324614, 0, 0xFF, 0, 0xFF);
         drawPlayfieldOverlay(0, 0, 0, 0x80);
         break;
     case 2:
@@ -85,11 +85,11 @@ void func_8029DF08(u8 *arg0) {
         } else {
             arg0[0xB4] = 5;
         }
-        func_802CEB1C(D_80324614, 0, 0xFF, 0, 0xFF);
+        drawTitleBanner(D_80324614, 0, 0xFF, 0, 0xFF);
         break;
     case 3:
         drawLabelBox(&D_80324658, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_802CEB1C(D_80324614, 0, 0xFF, 0, 0xFF);
+        drawTitleBanner(D_80324614, 0, 0xFF, 0, 0xFF);
         break;
     case 5:
         if ((sp47 == 3) || (sp47 == 0xB)) {
@@ -98,23 +98,23 @@ void func_8029DF08(u8 *arg0) {
             drawPlayfieldOverlay(0, 0, 0, 0x80);
         }
         drawLabelBox(&D_80324664, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_802CEB1C(D_80324614, 0, 0xFF, 0, 0xFF);
+        drawTitleBanner(D_80324614, 0, 0xFF, 0, 0xFF);
         break;
     case 6:
         drawLabelBox(&D_80324670, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_802CEB1C(&D_80324680, 0, 0xFF, 0, 0xFF);
+        drawTitleBanner(&D_80324680, 0, 0xFF, 0, 0xFF);
         break;
     case 7:
         drawLabelBox(&D_80324690, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_802CEB1C(&D_803246A0, 0, 0xFF, 0, 0xFF);
+        drawTitleBanner(&D_803246A0, 0, 0xFF, 0, 0xFF);
         break;
     case 8:
         drawLabelBox(&D_803246B0, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_802CEB1C(&D_803246C0, 0, 0xFF, 0, 0xFF);
+        drawTitleBanner(&D_803246C0, 0, 0xFF, 0, 0xFF);
         break;
     }
     uvGfxStatePop();
-    func_8021EC9C();
+    flushSpriteDrawRequests();
     if (func_80309D2C() != 0) {
         func_8021CEF8(4, 3, D_803406A0, D_803406A0, 0);
     }

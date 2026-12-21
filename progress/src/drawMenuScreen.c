@@ -1,13 +1,13 @@
-s32 func_8021EC9C();
+s32 flushSpriteDrawRequests();
 s32 func_8022149C(s32 *);
-s32 func_80221B2C(s32 *);
+s32 uploadModelMtx(s32 *);
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
 s32 uvGfxStateSetFlags(s32);
 s32 math_mtx4Ortho(s32 *, f32, f32, f32, f32);
 s32 func_802CA400(void *);
 s32 drawControllerConfigMenu(void *);
-s32 func_802CA7AC(void *);
+s32 drawDeleteSaveScreen(void *);
 s32 func_802CA8E4(void *);
 s32 func_802CAA44(void *);
 s32 func_802CAC54(void *);
@@ -25,7 +25,7 @@ s32 math_mtx4Identity(s32 *);
 
     uvGfxStatePush();
     math_mtx4Ortho(&projMtx, 16.0f, 304.0f, 16.0f, 224.0f);
-    func_80221B2C(&projMtx);
+    uploadModelMtx(&projMtx);
     math_mtx4Identity(&viewMtx);
     func_8022149C(&viewMtx);
     uvGfxStateSetFlags(0xC20000);
@@ -40,7 +40,7 @@ s32 math_mtx4Identity(s32 *);
         drawControllerConfigMenu(menu);
         break;
     case 11:
-        func_802CA7AC(menu);
+        drawDeleteSaveScreen(menu);
         break;
     case 12:
         func_802CA8E4(menu);
@@ -68,5 +68,5 @@ s32 math_mtx4Identity(s32 *);
         break;
     }
     uvGfxStatePop();
-    func_8021EC9C();
+    flushSpriteDrawRequests();
 }

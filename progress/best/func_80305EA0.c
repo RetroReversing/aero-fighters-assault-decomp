@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 void math_mtx4Mult();
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-void func_80289A98();
-void * func_802AA9B0();
+void syncObjMatrices();
+void * vehicleAllocSlot();
 s32 func_802AEFA8();
 s32 func_802AF1D4();
 void mtxGetPosAndAngles();
@@ -45,7 +45,7 @@ extern void *D_8032A9B0;
 extern void *D_8032A9B4;
 extern void *D_8032A9B8;
 extern void *D_8032A9BC;
-extern s32 D_8032B734;
+extern s32 gVehicleManager;
 extern f32 D_80346260;
 extern f64 D_80346268;
 extern f64 D_80346270;
@@ -227,7 +227,7 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
                 if (D_8032A9A4 == NULL) {
                     temp_v0_8 = M2C_FIELD(arg0, s32 **, 0x1A0);
                     M2C_FIELD(temp_v0_8, s32 (**)(u8 *, s32 *), 0x64)(&arg0[M2C_FIELD(temp_v0_8, s16 *, 0x60)], &sp194);
-                    temp_v0_9 = func_802AA9B0(D_8032B734, (s32) &sp194);
+                    temp_v0_9 = vehicleAllocSlot(gVehicleManager, (s32) &sp194);
                     D_8032A9A4 = temp_v0_9;
                     if (temp_v0_9 != NULL) {
                         randomizeVehicleJitter(D_8032A9A4, 0x42480000);
@@ -265,13 +265,13 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
         if (D_8032A9A4 != NULL) {
             temp_v0_10 = M2C_FIELD(arg0, s32 **, 0x1A0);
             M2C_FIELD(temp_v0_10, s32 (**)(u8 *, s32 *), 0x64)(&arg0[M2C_FIELD(temp_v0_10, s16 *, 0x60)], &sp154);
-            func_80289A98(D_8032A9A4, &sp154);
+            syncObjMatrices(D_8032A9A4, &sp154);
         }
         if ((M2C_FIELD(arg0, f32 *, 0x368) > 1.0f) && (D_8032A9A8 == NULL)) {
             M2C_FIELD(arg0, u8 *, 0x364) = 7U;
             M2C_FIELD(arg0, f32 *, 0x368) = 1.0f;
             M2C_FIELD(D_8032A9A4, s16 *, 0x1890) = 0;
-            temp_v0_11 = func_802AAB50(D_8032B734, &sp154);
+            temp_v0_11 = func_802AAB50(gVehicleManager, &sp154);
             D_8032A9A8 = temp_v0_11;
             if (temp_v0_11 != NULL) {
                 func_803205B4(temp_v0_11, 75.0f, 75.0f, 50.0f);
@@ -341,7 +341,7 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     if ((D_8032A9B0 == NULL) && (sp10C < 10.0f)) {
         mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
-        temp_v0_13 = func_802AAB50(D_8032B734, &spD4);
+        temp_v0_13 = func_802AAB50(gVehicleManager, &spD4);
         D_8032A9B0 = temp_v0_13;
         if (temp_v0_13 != NULL) {
             func_803205B4(temp_v0_13, 15.0f, 20.0f, 10.0f);
@@ -363,7 +363,7 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     if ((D_8032A9B4 == NULL) && (sp10C < 10.0f)) {
         mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
-        temp_v0_15 = func_802AAB50(D_8032B734, &spD4);
+        temp_v0_15 = func_802AAB50(gVehicleManager, &spD4);
         D_8032A9B4 = temp_v0_15;
         if (temp_v0_15 != NULL) {
             func_803205B4(temp_v0_15, 15.0f, 20.0f, 10.0f);
@@ -385,7 +385,7 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     if ((D_8032A9B8 == NULL) && (sp10C < 10.0f)) {
         mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
-        temp_v0_17 = func_802AAB50(D_8032B734, &spD4);
+        temp_v0_17 = func_802AAB50(gVehicleManager, &spD4);
         D_8032A9B8 = temp_v0_17;
         if (temp_v0_17 != NULL) {
             func_803205B4(temp_v0_17, 15.0f, 20.0f, 10.0f);
@@ -407,7 +407,7 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
     if ((D_8032A9BC == NULL) && (sp10C < 10.0f)) {
         mtxGetPosAndAngles(&spD4, &spD0, &spCC, &spC8, &spC4, &spC0, &spBC);
         sp10C += 13.0f;
-        temp_v0_19 = func_802AAB50(D_8032B734, &spD4);
+        temp_v0_19 = func_802AAB50(gVehicleManager, &spD4);
         D_8032A9BC = temp_v0_19;
         if (temp_v0_19 != NULL) {
             func_803205B4(temp_v0_19, 15.0f, 20.0f, 10.0f);
@@ -418,7 +418,7 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
         M2C_FIELD(arg0, f32 *, 0x490) = (f32) (temp_fv0_4 + 5.0f);
         objGetPosition(arg0, (s32) &spB8, (s32) &spB4, (s32) &spB0);
         spB0 += 36.0f;
-        temp_v0_20 = func_80213BA8(func_802AEFA8((void *) D_8032B734), spB8, spB4, spB0, 90.0f, &spA8, &spA4, &spA0);
+        temp_v0_20 = func_80213BA8(func_802AEFA8((void *) gVehicleManager), spB8, spB4, spB0, 90.0f, &spA8, &spA4, &spA0);
         spAC = temp_v0_20;
         if (temp_v0_20 >= 3) {
             sp98 = -1;
@@ -437,7 +437,7 @@ void func_80305EA0(u8 *arg0, f32 arg1, f32 arg2) {
                         sp8C = (temp_fv0_5 * M2C_FIELD(temp_v0_21, f32 *, 8)) + spB0;
                         math_mtx4Identity(&sp4C);
                         mtxTranslateBy(&sp4C, sp94, sp90, sp8C);
-                        func_802AF1D4((void *) D_8032B734, *(s32 *)(spA8 + sp48) & 0xFFFFFF, 0, (s32) &sp4C, M2C_FIELD(arg0, s32 *, 0x14), 1);
+                        func_802AF1D4((void *) gVehicleManager, *(s32 *)(spA8 + sp48) & 0xFFFFFF, 0, (s32) &sp4C, M2C_FIELD(arg0, s32 *, 0x14), 1);
                         var_v1 = sp48;
                         sp9C = var_t0;
                         var_t0 = sp9C;

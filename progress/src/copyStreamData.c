@@ -1,5 +1,5 @@
 extern void debugPrintf(void *);
-extern void func_80231A40(s32, s32, u32);
+extern void uvDmaCopy(s32, s32, u32);
 extern s32 osPiReadIo(u32, u32 *);
 extern u8 sMediaCopyEvenSizeAssertMsg[];
 
@@ -38,7 +38,7 @@ extern u8 sMediaCopyEvenSizeAssertMsg[];
             s32 alignedDst = ((s32) dstCur + 7) & ~7;
             s32 headBytes = alignedDst - (s32) dstCur;
             if (size - headBytes != 0) {
-                func_80231A40(alignedDst, srcCur + headBytes, size - headBytes);
+                uvDmaCopy(alignedDst, srcCur + headBytes, size - headBytes);
             }
             osPiReadIo(srcCur, (u32 *) buf);
             osPiReadIo(srcCur + 4, (u32 *) (buf + 4));
@@ -46,7 +46,7 @@ extern u8 sMediaCopyEvenSizeAssertMsg[];
                 dstCur[index] = buf[index];
             }
         } else {
-            func_80231A40((s32) dstCur, srcCur, size);
+            uvDmaCopy((s32) dstCur, srcCur, size);
         }
     }
 }

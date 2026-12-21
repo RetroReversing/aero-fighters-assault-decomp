@@ -1,6 +1,6 @@
 s32 startSoundEmitter(s32, void *, s32, s32, s32);
 s32 func_80302394(s32, void *);
-s32 func_803025AC(s32, void *, f32);
+s32 setEmitterPitch(s32, void *, f32);
 s32 setMixerChannelGain(s32, void *, f32);
 s32 func_80305E10(s32, s32, s32);
 s32 func_80305E70(s32);
@@ -29,7 +29,7 @@ extern s32 sGameState;
     rate = func_8032072C(obj, func_803206F4(obj, 1));
     if (playing && (soundId != 0xFF)) {
         if (startSoundEmitter(sGameState + 0x8F4, obj + 0x64, soundId, func_80305E10(func_80305E70(*(s32 *)(obj + 0x4C)), 0x320, 0), 8) != 0) {
-            func_803025AC(sGameState + 0x8F4, obj + 0x64, gain);
+            setEmitterPitch(sGameState + 0x8F4, obj + 0x64, gain);
             setMixerChannelGain(sGameState + 0x8F4, obj + 0x64, rate);
         }
     }

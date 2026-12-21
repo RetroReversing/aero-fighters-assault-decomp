@@ -13,9 +13,9 @@ s32 func_80298F68(u8 *, s32, s32);
 u8 *getAuxSlot(u8 *, s32);
 u8 *getObjectSlot(u8 *, s32);
 s32 func_802F71A0(u8 *, s32);
-s32 func_802F834C(f32, u8 *, f32, f32, f32, f32, f32);
+s32 setStatGauges(f32, u8 *, f32, f32, f32, f32, f32);
 s32 func_802F9668(u8 *, s32);
-s32 func_80309B08(s32, s32, s32);
+s32 fillTileMap(s32, s32, s32);
 extern u8 D_80324220[];
 extern u8 D_8032425C[];
 extern u8 D_80324290[];
@@ -106,7 +106,7 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
                 func_803096C0(staged_value);
                 temp_v0_3 = *(u8 **)(arg0_in + 0x14);
                 *(f32 *)(temp_v0_3 + 0x6D0 + 0x170) = *(f32 *)(temp_v0_3 + 0x32AC) - *(f32 *)(temp_v0_3 + 0x32A8);
-                func_802F834C(*(f32 *)(temp_v0_3 + 0x32AC), temp_v0_3 + 0x6D0, sp64[1], sp64[0], sp48[3], sp48[2], sp48[1]);
+                setStatGauges(*(f32 *)(temp_v0_3 + 0x32AC), temp_v0_3 + 0x6D0, sp64[1], sp64[0], sp48[3], sp48[2], sp48[1]);
                 func_802F71A0(*(u8 **)(arg0_in + 0x14) + 0x6D0, 1);
                 temp_v0_4 = getAuxSlot(*(u8 **)(arg0_in + 0x14), 1);
                 *(s32 *)(temp_v0_4 + 0x78) = 0;
@@ -115,7 +115,7 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
                 func_802F9668(*(u8 **)(arg0_in + 0x14) + 0x10, 8);
                 func_802FA148(*(u8 **)(arg0_in + 0x14) + 0x10, 8);
                 func_8029025C(*(u8 **)(arg0_in + 0x14) + 0x78, 2);
-                func_80309B08(0, 0, 0);
+                fillTileMap(0, 0, 0);
                 *(arg0_in + 0xB75) = 1;
             }
         }

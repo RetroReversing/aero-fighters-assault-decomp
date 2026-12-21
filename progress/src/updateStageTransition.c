@@ -9,7 +9,7 @@ void *func_802A8C48(void *);
 s32 teardownStageState(void *);
 s32 initGameState(void *);
 s32 initGameplayState(void *);
-s32 func_802CD3F8(void *, void *, void *, void *);
+s32 initMenuState(void *, void *, void *, void *);
 s32 func_802F7444(void *, s32);
 s32 func_802F774C(void *);
 s32 func_802F7A50(void *, s32, s32);
@@ -32,7 +32,7 @@ void updateStageTransition(u8 *gameState)
                 teardownStageState(gameState);
                 if (D_8032AA90 != 0) {
                     *(s32 *)(gameState + 0x32A4) = 2;
-                    func_802CD3F8(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
+                    initMenuState(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
                     gameState[0x3343] = 1;
                     return;
                 }
@@ -41,7 +41,7 @@ void updateStageTransition(u8 *gameState)
                     case 0xD:
                     case 0xE:
                         *(s32 *)(gameState + 0x32A4) = 2;
-                        func_802CD3F8(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
+                        initMenuState(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
                         gameState[0x3343] = 1;
                         return;
                 }
@@ -74,7 +74,7 @@ void updateStageTransition(u8 *gameState)
                     return;
                 }
                 *(s32 *)(gameState + 0x32A4) = 2;
-                func_802CD3F8(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
+                initMenuState(gameState + 0x32BC, gameState, gameState + 0x3350, gameState + 0x340C);
                 gameState[0x3343] = 1;
             }
         } else {

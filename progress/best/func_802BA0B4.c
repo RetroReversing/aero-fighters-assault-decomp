@@ -21,7 +21,7 @@ f32 func_80318340(void *); /* matched callee */
 f32 func_80318348(void *); /* matched callee */
 void objGetPosition(void *, s32, s32, s32); /* matched callee */
 s32 func_8031877C(void *); /* matched callee */
-s32 func_80318784(void *); /* matched callee */
+s32 getVehicleState(void *); /* matched callee */
 u8 func_80319218(void *); /* matched callee */
 f32 func_80318490(void *, void *);             /* extern */
 extern f32 D_80341764;
@@ -53,7 +53,7 @@ s32 func_802BA0B4(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 
         return 0;
     }
     *arg3 = (s32) ((temp_fv1 * 144.0f) + 160.0f);
-    *arg4 = (s32) ((temp_fa0 * 104.0f) + 120.0f); sp34 = func_8031877C(arg2); sp30 = func_80318784(arg2); temp_fa0 = D_80341764;
+    *arg4 = (s32) ((temp_fa0 * 104.0f) + 120.0f); sp34 = func_8031877C(arg2); sp30 = getVehicleState(arg2); temp_fa0 = D_80341764;
     var_v1 = sp34;sp34=0;
     var_a2 = 0;
     temp = temp_fa0 - 1.0f;

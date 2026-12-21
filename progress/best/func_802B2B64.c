@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_802AFFF8(void *, f32); /* matched callee */
 void func_803096C0(f32); /* matched callee */
-u8 func_80317D90(void *); /* matched callee */
+u8 getVehicleActive(void *); /* matched callee */
 M2C_UNK func_802B23C8();                            /* extern */
 M2C_UNK func_802B26B0(void *, f32);                 /* extern */
 M2C_UNK func_802B27D4(void *, f32);                 /* extern */
@@ -96,7 +96,7 @@ s32 func_802B2B64(u8 *arg0, f32 arg1, f32 arg2, f32 unused_parameter) {
             do {
                 sp20 = var_v1;
                 sp33 = var_a1;
-                if (func_80317D90(var_s0) != 0) {
+                if (getVehicleActive(var_s0) != 0) {
                     var_a1 = 0;
                 }
                 var_v1 += 0x6A0;

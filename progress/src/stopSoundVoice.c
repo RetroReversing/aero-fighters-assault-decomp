@@ -1,0 +1,29 @@
+s32 alSndpGetState(void *);
+void alSndpSetVol(void *, s16);
+void alSndpStop(void *);
+void debugPrint(char *, ...);
+void fault_assert(char *, char *, s32);
+void func_80234E90(void *, s16);
+
+extern void *gSfxPlayer;
+extern char sDebugStoppingVoiceFmt[];
+extern char sDebugInvalidVoiceFmt[];
+extern s16 *gSfxSndHandles;
+extern char sFileNameAobjC8[];
+extern char sAssertSndpTargetNotMinusOne2[];
+
+void stopSoundVoice(u8 arg0) {
+    if (arg0 < 0x10) {
+        debugPrint(sDebugStoppingVoiceFmt, arg0);
+        func_80234E90(gSfxPlayer, gSfxSndHandles[arg0]);
+        if (*(s32 *)((u8 *)gSfxPlayer + 0x3C) == -1) {
+            fault_assert(sAssertSndpTargetNotMinusOne2, sFileNameAobjC8, 0x469);
+        }
+        if (alSndpGetState(gSfxPlayer) == 1) {
+            alSndpSetVol(gSfxPlayer, 0);
+        }
+        alSndpStop(gSfxPlayer);
+        return;
+    }
+    debugPrint(sDebugInvalidVoiceFmt, arg0);
+}

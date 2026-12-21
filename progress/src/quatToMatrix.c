@@ -1,12 +1,12 @@
-void quatToMatrix(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
+/* Converts a unit quaternion (x, y, z, w) into a 3x3 rotation matrix stored in mtx: rows are 0x10 bytes apart, with the entries at +0x00..+0x28. */ void quatToMatrix(void *mtx, f32 x, f32 y, f32 z, f32 w)
 {
-  *((f32 *)((s8 *)arg0 + 0x00)) = 1.0f - 2.0f * (arg2 * arg2 + arg3 * arg3);
-  *((f32 *)((s8 *)arg0 + 0x04)) = 2.0f * (arg1 * arg2 - arg3 * arg4);
-  *((f32 *)((s8 *)arg0 + 0x08)) = 2.0f * (arg3 * arg1 + arg2 * arg4);
-  *((f32 *)((s8 *)arg0 + 0x10)) = 2.0f * (arg1 * arg2 + arg3 * arg4);
-  *((f32 *)((s8 *)arg0 + 0x14)) = 1.0f - 2.0f * (arg3 * arg3 + arg1 * arg1);
-  *((f32 *)((s8 *)arg0 + 0x18)) = 2.0f * (arg2 * arg3 - arg1 * arg4);
-  *((f32 *)((s8 *)arg0 + 0x20)) = 2.0f * (arg3 * arg1 - arg2 * arg4);
-  *((f32 *)((s8 *)arg0 + 0x24)) = 2.0f * (arg2 * arg3 + arg1 * arg4);
-  *((f32 *)((s8 *)arg0 + 0x28)) = 1.0f - 2.0f * (arg2 * arg2 + arg1 * arg1);
+  *((f32 *)((s8 *)mtx + 0x00)) = 1.0f - 2.0f * (y * y + z * z);
+  *((f32 *)((s8 *)mtx + 0x04)) = 2.0f * (x * y - z * w);
+  *((f32 *)((s8 *)mtx + 0x08)) = 2.0f * (z * x + y * w);
+  *((f32 *)((s8 *)mtx + 0x10)) = 2.0f * (x * y + z * w);
+  *((f32 *)((s8 *)mtx + 0x14)) = 1.0f - 2.0f * (z * z + x * x);
+  *((f32 *)((s8 *)mtx + 0x18)) = 2.0f * (y * z - x * w);
+  *((f32 *)((s8 *)mtx + 0x20)) = 2.0f * (z * x - y * w);
+  *((f32 *)((s8 *)mtx + 0x24)) = 2.0f * (y * z + x * w);
+  *((f32 *)((s8 *)mtx + 0x28)) = 1.0f - 2.0f * (y * y + x * x);
 }

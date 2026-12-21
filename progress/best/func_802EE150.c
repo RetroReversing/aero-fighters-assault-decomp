@@ -3,7 +3,7 @@ void func_8021E6EC(f64, f64);
 void func_802F61B0(void *, s32);
 void update_rgba(u8, u8, u8, u8);
 void drawTextAt(s32, s32, s32 *);
-void func_8021EC9C();
+void flushSpriteDrawRequests();
 s32 func_8022FF90(s32 *);
 void func_8023072C();
 void func_802344F4(s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -532,7 +532,7 @@ void func_802EE150(void *arg0)
     update_rgba(0U, 0U, 0U, 0xFFU);
     drawTextAt((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);
   }
-  func_8021EC9C();
+  flushSpriteDrawRequests();
   setTextFontIndex(1);
   func_802344F4(((Rec_func_802EE150_arg0 *) arg0)->mC, 9, 0x13, 2, 0x112, 0x73, 0xB, 1, 0);
   func_802344F4(((Rec_func_802EE150_arg0 *) arg0)->m10, 9, 0x13, 2, 0x112, 0x8B, 0xB, 1, 0);
@@ -597,6 +597,6 @@ void func_802EE150(void *arg0)
   func_8021E6EC(D_80344390, D_80344390);
   update_rgba(0U, 0U, 0U, 0xFFU);
   drawTextAt(0x28, 0x26, &D_803285EC);
-  func_8021EC9C();
+  flushSpriteDrawRequests();
 }
 

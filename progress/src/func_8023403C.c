@@ -9,7 +9,7 @@ typedef struct {
 
 void drawSpriteObject(void *);
 void func_8023A700(s32 *);
-void func_8023CBF0(s32 *);
+void spResetRenderState(s32 *);
 extern s32 gDisplayListPtr;
 extern u16 gSprtCount;
 extern Sprite *gSpritePool;
@@ -18,7 +18,7 @@ void func_8023403C(void) {
     s32 i;
     Sprite *p;
 
-    func_8023CBF0(&gDisplayListPtr);
+    spResetRenderState(&gDisplayListPtr);
     for (i = 0; i < gSprtCount; i++) {
         p = &gSpritePool[i];
         if (p->unk0 == 0 || p->unk2 == 0) {

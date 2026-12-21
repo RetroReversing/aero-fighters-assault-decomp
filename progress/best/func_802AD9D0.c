@@ -26,7 +26,7 @@ u8 func_8028C3D0(void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 f32 func_802CF698(s32, s32);
 f32 func_802CF8D4(void *, void *);
-u8 func_80317D90(void *);
+u8 getVehicleActive(void *);
 s32 func_8031877C(void *);
 u8 func_80319218(void *);
 void math_mtx4Identity(float *);
@@ -151,7 +151,7 @@ block_5:
         if ((s32) FLD(arg0, u8, 0x6FB8) > 0) {
             do {
                 a2 = FLD(var_s3, void *, 0x6F94);
-                if ((a2 != NULL) && (func_80317D90(a2) != 0)) {
+                if ((a2 != NULL) && (getVehicleActive(a2) != 0)) {
                     obj = FLD(var_s3, void *, 0x6F94);
                     vt = FLD(obj, void *, 0x1A0);
                     ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, obj);
@@ -217,7 +217,7 @@ block_5:
         } while (var_a2 < 0xA0);
         a0 = arg0 + 0x4E3C;
         sp6C = a0;
-        if (func_80317D90(a0) != 0) {
+        if (getVehicleActive(a0) != 0) {
             vt = FLD(arg0, void *, 0x4FDC);
             ((void (*)(void *, f32 *))FLD(vt, void *, 0x64))(arg0 + FLD(vt, s16, 0x60) + 0x4E3C, spE0);
             d_arm = func_802CF8D4(arg1, spE0);
@@ -332,7 +332,7 @@ block_5:
         if ((s32) FLD(arg0, u8, 0x6EFC) > 0) {
             do {
                 a2 = FLD(var_s3_4, void *, 0x6EEC);
-                if ((a2 != NULL) && (func_80317D90(a2) != 0)) {
+                if ((a2 != NULL) && (getVehicleActive(a2) != 0)) {
                     obj = FLD(var_s3_4, void *, 0x6EEC);
                     vt = FLD(obj, void *, 0x1A0);
                     ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, obj);
@@ -388,7 +388,7 @@ block_5:
         if ((s32) FLD(arg0, u8, 0x6EFC) > 0) {
             do {
                 a2 = FLD(var_s3_5, void *, 0x6EEC);
-                if ((a2 != NULL) && (func_80317D90(a2) != 0)) {
+                if ((a2 != NULL) && (getVehicleActive(a2) != 0)) {
                     obj = FLD(var_s3_5, void *, 0x6EEC);
                     vt = FLD(obj, void *, 0x1A0);
                     ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, obj);

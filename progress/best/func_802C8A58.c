@@ -31,7 +31,7 @@ s32 uvDobjSetModel();
 s32 getEntityPartMatrix();
 s32 uvDobjSetFlags();
 s32 uvDobjFreeId();
-s32 func_80224CA8();
+s32 loadLevelDs();
 s32 debugPrintf();
 s32 func_8028AD9C(s32, f32);
 s32 func_802C8FA0();
@@ -39,7 +39,7 @@ s32 func_802C9108();
 s32 mtxRotateAxis(s32, f32, s32);
 s32 playMusicTrack();
 s32 func_80308C0C();
-s32 func_80309B08();
+s32 fillTileMap();
 extern s32 D_80326B94;
 extern s32 D_80326BAC;
 extern f32 D_80341F98;
@@ -96,7 +96,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         getEntityPartMatrix((*(s32 *)((s8 *)arg0 + 0x94CC)), 0, m);
         copy_matrix((*(s32 **)((s8 *)arg0 + 0x14)) + 0x490, m);
         }
-        func_80309B08(0, 0, 0);
+        fillTileMap(0, 0, 0);
         (*(s8 *)((s8 *)arg0 + 0x9518)) = 0;
         return;
     case 1:
@@ -105,7 +105,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
     case 2:
         (*(s8 *)((s8 *)arg0 + 0x9519)) = 1; (*(s8 *)((s8 *)arg0 + 0x9518)) = 1;
         (*(s16 *)((s8 *)arg0 + 0x95B6)) = 3;
-        func_80309B08(0, 0, 0);
+        fillTileMap(0, 0, 0);
         lit_0p5_2 = 0.5f;
         lit_50p0_2 = 50.0f;
         lit_255p0 = 255.0f;
@@ -155,11 +155,11 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         func_80308C0C((*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71CC)));
         func_80308C0C((*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x71D0)));
         (*(s8 *)((s8 *)arg0 + 0x9518)) = 0;
-        func_80224CA8(0x2F);
-        func_80224CA8(0x3E);
-        func_80309B08(0, 0, 0);
+        loadLevelDs(0x2F);
+        loadLevelDs(0x3E);
+        fillTileMap(0, 0, 0);
         func_80205AA0(0, 3);
-        func_80309B08(0, 0, 0);
+        fillTileMap(0, 0, 0);
         func_80205EBC(0, 6);
         (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x7168)) = 5;
         func_80205E0C(0, 5);

@@ -18,7 +18,7 @@ typedef struct {
 
 void func_80205AA0(s32, s32);
 void func_802AFFA4(s8 *, s32, s32);
-u8 func_80317D90(void *);
+u8 getVehicleActive(void *);
 f32 func_80318340(void *);
 f32 func_80318348(void *);
 void math_mtx4Identity(float *);
@@ -35,7 +35,7 @@ s32 func_802F71A0(s8 *, s32);
 
     mountCopy = mount;
     timeCopy = time;
-    if (func_80317D90(mountCopy->unk74) == 0) {
+    if (getVehicleActive(mountCopy->unk74) == 0) {
         func_802F71A0((s8 *)mountCopy->unk14 + 0x6D0, 0);
         math_mtx4Identity(mountCopy->unk14->mtx2);
         mtxRotateAxis((s8 *)mountCopy->unk14->mtx2, 0x4096CBE8, 0x7A);
@@ -45,7 +45,7 @@ s32 func_802F71A0(s8 *, s32);
         func_802AFFA4((s8 *)mountCopy->unk14, 6, (s32)mountCopy->unk14->mtx2);
         func_80205AA0(1, 0);
         setupStageViewport((s8 *)mountCopy->unk14);
-    } else if (func_80317D90(mountCopy->unk78) == 0) {
+    } else if (getVehicleActive(mountCopy->unk78) == 0) {
         func_802F71A0((s8 *)mountCopy->unk14 + 0x6D0, 0);
         math_mtx4Identity(mountCopy->unk14->mtx1);
         mtxRotateAxis((s8 *)mountCopy->unk14->mtx1, 0x4096CBE8, 0x7A);

@@ -1,4 +1,4 @@
-f32 func_80222E50();
+f32 getFrameTime();
 extern f32 gPoolPhaseLowReset;
 extern f32 gPoolPhaseHighReset;
 extern u16 gPoolFixedRecordCount;
@@ -19,7 +19,7 @@ void func_802333B0(void)
   register f32 temp_fv0;
   if (gPoolUpdateEnabled)
   {
-    temp_fv0 = func_80222E50();
+    temp_fv0 = getFrameTime();
     var_a1 = 0;
     var_a0 = (*(&gPoolFixedRecordCount)) + gPtrListCount;
     if (var_a0 > 0)

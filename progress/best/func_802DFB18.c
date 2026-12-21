@@ -20,11 +20,11 @@ void copy_matrix(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 f32 func_802D2574(void *); /* matched callee */
-f32 func_802AEE88();           /* extern */
+f32 getStageMaxValue();           /* extern */
 s32 checkSightLineHit(); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 extern u8 sGameMode;
-extern void *D_8032B734;
+extern void *gVehicleManager;
 
 void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
     M2C_UNK sp118;
@@ -77,7 +77,7 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
     sp158 = (sp164 - sp16C) * arg1;
     M2C_FIELD(arg0, f32 *, 0xA8) = func_802D2574(M2C_FIELD(arg0, M2C_UNK **, 0xC));
     sp7C = (s32) sGameMode;
-    sp78 = M2C_FIELD(D_8032B734, s32 *, 0x7168);
+    sp78 = M2C_FIELD(gVehicleManager, s32 *, 0x7168);
     if (M2C_FIELD(arg0, u8 *, 0x1D) != 0) {
         s32 sp88;
         f32 temp2;
@@ -101,22 +101,22 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
         if ((sp78 == 5) && (sp7C != 7)) {
             var_fv1 = 0.0f;
         } else {
-            var_fv1 = func_802AEE88(D_8032B734, sp108, sp10C);
+            var_fv1 = getStageMaxValue(gVehicleManager, sp108, sp10C);
         }
         if ((sp110 <= var_fv1) && (sp78 != 4) && (sp7C != 7)) {
             var_v1 = 5;
         } else {
-            var_v1 = checkSightLineHit(D_8032B734, &sp118, &spD8);
+            var_v1 = checkSightLineHit(gVehicleManager, &sp118, &spD8);
         }
         if (var_v1 == 0) {
             sp8C = var_v1;
             sp88 = 0;
-            if ((spD0 <= func_802AEE88(D_8032B734, spC8, spCC)) && (sp78 != 4) && (sp7C != 7)) {
+            if ((spD0 <= getStageMaxValue(gVehicleManager, spC8, spCC)) && (sp78 != 4) && (sp7C != 7)) {
                 sp88 = 5;
             } else {
                 sp8C = var_v1;var_v1=0;
                 var_v1 = sp8C;
-                sp88 = checkSightLineHit(D_8032B734, &spD8, sp98);
+                sp88 = checkSightLineHit(gVehicleManager, &spD8, sp98);
             }
         }
         if (((var_v1 != 0) && (var_v1 != 2) && (sp78 != 4)) || (var_v1 == 4)) {
@@ -138,21 +138,21 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
         if ((sp78 == 5) && (sp7C != 7)) {
             var_fv1_2 = 0.0f;
         } else {
-            var_fv1 = func_802AEE88(D_8032B734, sp108, sp10C);
+            var_fv1 = getStageMaxValue(gVehicleManager, sp108, sp10C);
         }
         if ((sp110 <= var_fv1) && (sp78 != 4) && (sp7C != 7)) {
             var_v1_2 = 5;
         } else {
             sp150 -= 50.0f;
-            var_v1_2 = checkSightLineHit(D_8032B734, &sp118, &spD8, 4);
+            var_v1_2 = checkSightLineHit(gVehicleManager, &sp118, &spD8, 4);
         }
         if (var_v1_2 == 0) {
             sp8C = var_v1_2;
-            if ((sp6C <= func_802AEE88(D_8032B734, sp64, sp68)) && (sp78 != 4) && (var_v0 = 5, (sp7C != 7))) {
+            if ((sp6C <= getStageMaxValue(gVehicleManager, sp64, sp68)) && (sp78 != 4) && (var_v0 = 5, (sp7C != 7))) {
 
             } else {
                 sp8C = var_v1_2;
-                var_v1 = checkSightLineHit(D_8032B734, &sp118, &sp34);
+                var_v1 = checkSightLineHit(gVehicleManager, &sp118, &sp34);
                 var_v1_2 = sp8C;
             }
             sp88 = var_v1;

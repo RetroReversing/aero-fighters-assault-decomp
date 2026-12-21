@@ -16,7 +16,7 @@ s32 setTextFontIndex();
 s32 update_rgba();
 s32 func_8021E83C();
 s32 drawTextAt();
-s32 func_8021EC9C();
+s32 flushSpriteDrawRequests();
 s32 func_8022FF90();
 s32 func_8023413C();
 s32 func_802344F4();
@@ -95,7 +95,7 @@ u32 __repair_phase_temp_a0;
         }
         drawTextAt(var_s2, (s32) 25.0f, spBC);
         var_s2 += func_8021E83C(spBC);
-        func_8021EC9C();
+        flushSpriteDrawRequests();
         temp_s0 = (var_s0 + 1) & 0xFF;
         var_s0 = (u32) temp_s0;
     }

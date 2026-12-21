@@ -1,5 +1,5 @@
 void uvGfxStatePush(void);
-s32 func_8021EC9C(void);
+s32 flushSpriteDrawRequests(void);
 s32 uvGfxStatePop(void);
 s32 uvGfxStateSetFlags(s32);
 s32 uvGfxStateClearFlags(s32);
@@ -96,5 +96,5 @@ extern u8 sGameMode;
         break;
     }
     uvGfxStatePop();
-    func_8021EC9C();
+    flushSpriteDrawRequests();
 }

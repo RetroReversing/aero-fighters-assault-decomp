@@ -19,7 +19,7 @@ s32 func_802AFFA4(s32, s32, s32 *);     /* extern */
 s32 mtxRotateAxis(s32 *, s32, s32); /* extern */
 s32 func_802F71A0(s32, s32);                /* extern */
 s32 func_802FA1D4(s32);                         /* extern */
-s32 func_80309B08(s32, s32, s32); /* extern */
+s32 fillTileMap(s32, s32, s32); /* extern */
 extern s32 gSlotBase;
 
 void func_802FF460(void *arg0, s32 arg1, s32 arg2) {
@@ -43,7 +43,7 @@ int *__repair_home1 = &arg1;
         func_802F71A0(temp_s0 + 0x6D0, 0);
         return;
     case 1:
-        func_80309B08(0, 0, 0);
+        fillTileMap(0, 0, 0);
         return;
     }
 }

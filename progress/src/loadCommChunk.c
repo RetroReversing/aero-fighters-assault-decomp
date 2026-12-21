@@ -1,6 +1,6 @@
 s32 readStreamBytes();
 s32 memsetBytes();
-u8 *func_8022B948();
+u8 *uvMemAlloc();
 extern char D_80280B68[];
 typedef struct 
 {
@@ -16,7 +16,7 @@ typedef struct
   s32 entryIndex;
   u8 hasData;
   u8 *chunk;
-  chunk = func_8022B948(0x2C, 4);
+  chunk = uvMemAlloc(0x2C, 4);
   readStreamBytes(chunk, &stream, 0x18);
   readStreamBytes(chunk + 0x18, &stream, 1);
   readStreamBytes(chunk + 0x19, &stream, 1);
@@ -24,7 +24,7 @@ typedef struct
   readStreamBytes(chunk + 0x20, &stream, 4);
   readStreamBytes(chunk + 0x24, &stream, 4);
   temp_lo = ((__repair_record_temp_v0 *) chunk)->field_18 * ((__repair_record_temp_v0 *) chunk)->field_19;
- *((u8 **) (((char *) chunk) + 0x28)) = func_8022B948(temp_lo * 0x4C, 4); entryIndex = 0; if (temp_lo > 0) { entryOffset = 0; do { entry = &(*((u8 **) (((char *) chunk) + 0x28)))[entryOffset];
+ *((u8 **) (((char *) chunk) + 0x28)) = uvMemAlloc(temp_lo * 0x4C, 4); entryIndex = 0; if (temp_lo > 0) { entryOffset = 0; do { entry = &(*((u8 **) (((char *) chunk) + 0x28)))[entryOffset];
       readStreamBytes(&hasData, &stream, 1);
       if (hasData == 0)
       {

@@ -29,7 +29,7 @@ void mtxSetFromPosAngles(f32, f32, f32, s32, s32, s32, void *); /* matched calle
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK quatToMatrix(M2C_UNK *, f32, f32, f32, f32); /* extern */
 f32 func_8022AE1C(f32, f32);                        /* extern */
-f32 func_802AEE88(void *, f32, f32);                /* extern */
+f32 getStageMaxValue(void *, f32, f32);                /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 f32 fastSin();                        /* extern */
 extern void *D_803278B4;
@@ -590,7 +590,7 @@ void func_802D53A8(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         mtxRotateAxis(sp4C, (((Rec_func_802D53A8_arg0 *) arg0)->m28), 0x79);
     }
     mtxTranslateBy(sp4C, 0.0f, (((Rec_func_802D53A8_arg0 *) arg0)->m10) * arg2, 0.0f);
-    temp_fv0_17 = func_802AEE88(D_803278B4, (((Rec_func_802D53A8_arg0 *) arg0)->m5C), (((Rec_func_802D53A8_arg0 *) arg0)->m60));
+    temp_fv0_17 = getStageMaxValue(D_803278B4, (((Rec_func_802D53A8_arg0 *) arg0)->m5C), (((Rec_func_802D53A8_arg0 *) arg0)->m60));
     (((Rec_func_802D53A8_arg0 *) arg0)->m4) = temp_fv0_17;
     (((Rec_func_802D53A8_arg0 *) arg0)->m8) = (f32) ((((Rec_func_802D53A8_arg0 *) arg0)->m64) - temp_fv0_17);
 }

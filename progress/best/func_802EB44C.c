@@ -21,7 +21,7 @@ void func_8021E6EC(f64, f64); /* matched callee */
 void func_802F61B0(void *, s32); /* matched callee */
 void update_rgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_8021EC9C();                            /* extern */
+M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 s32 func_8022FF90(M2C_UNK *);                       /* extern */
 M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32, s32); /* extern */
@@ -249,7 +249,7 @@ void func_802EB44C(void *arg0) {
         func_8023072C(&sp48, &D_80328424, temp_a2_27, temp_a3_3);
         drawTextAt(((func_8022FF90(&sp48) % 8) * -8) + 0x108, 0x26, &sp48);
     }
-    func_8021EC9C();
+    flushSpriteDrawRequests();
     updateFighterSelectRows(arg0, 3);
     if (((((Rec_func_802EB44C_arg0 *) arg0)->m1BC) == 7) && (sGameMode != 0xD)) {
         func_802F61B0(arg0, 4);
@@ -271,5 +271,5 @@ void func_802EB44C(void *arg0) {
     func_8021E6EC(D_803442C0, D_803442C0);
     update_rgba(0U, 0U, 0U, 0xFFU);
     drawTextAt(0x28, 0x26, &D_8032848C);
-    func_8021EC9C();
+    flushSpriteDrawRequests();
 }

@@ -2,7 +2,7 @@ s32 func_802E455C(void *, f32, s32);
 s32 func_802E557C(void *, f32, s32);
 s32 updateSubObjectFire(void *, f32, s32);
 s32 func_802E756C(void *, s32);
-s32 func_80317D90(void *);
+s32 getVehicleActive(void *);
 s32 func_80318C8C(void *);
 s32 func_80319210(void *);
 extern u8 gSubCycleStarted;
@@ -12,7 +12,7 @@ extern u8 gSubCycleDone;
 void updateSubObjectPair(u8 *actor)
 {
   s32 keepSecondary;
-  if ((func_80317D90((actor + 0x365C)) != 0) && ((*(s32 *)((s8 *)actor + 0x4E18)) != 0xD))
+  if ((getVehicleActive((actor + 0x365C)) != 0) && ((*(s32 *)((s8 *)actor + 0x4E18)) != 0xD))
   {
     if ((*(f32 *)((s8 *)actor + 0x32B4)) < ((*(f32 *)((s8 *)actor + 0x32A8))))
     {
@@ -37,7 +37,7 @@ void updateSubObjectPair(u8 *actor)
       func_802E756C((actor + 0x365C), 0);
     }
   }
-  if (func_80317D90((actor + 0x4E3C)) != 0)
+  if (getVehicleActive((actor + 0x4E3C)) != 0)
   {
     keepSecondary = 1;
     if ((*(s32 *)((s8 *)actor + 0x65B4)) != 0xD)

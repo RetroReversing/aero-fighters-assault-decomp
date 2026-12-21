@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK uvDobjFreeId(s32);                         /* extern */
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK func_8022BD80();                            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK clearSpriteSlot(s32);                         /* extern */
@@ -42,7 +42,7 @@ char *__repair_addr;
     }
     debugPrintf(&D_8032914C, &D_80329164);
     func_8022BD80();
-    func_80224CA8(0x14);
+    loadLevelDs(0x14);
 __repair_addr = (char *)(M2C_FIELD(arg0, M2C_UNK **, 0));
 
     M2C_FIELD(__repair_addr, s32 *, 0x7168) = -1;

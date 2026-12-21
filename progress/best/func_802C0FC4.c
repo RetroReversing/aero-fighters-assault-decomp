@@ -2,7 +2,7 @@ void copy_matrix(void *, void *);
 void func_802C11F8(void *, f32, f32, f32);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void math_mtx4Identity(float *);
-f64 func_80207130();
+f64 getTimerSeconds();
 s32 mtxRotateAxis();
 
 void func_802C0FC4(u8 *arg0, void *arg1) {
@@ -24,7 +24,7 @@ void func_802C0FC4(u8 *arg0, void *arg1) {
     *(f32 *) (arg0 + 0x6CC) = *(f32 *) ((u8 *) arg1 + 0x34);
     *(f32 *) (arg0 + 0x6D0) = *(f32 *) ((u8 *) arg1 + 0x38);
     copy_matrix(arg0 + 0x658, arg1);
-    *(f32 *) (arg0 + 0x75C) = (f32) func_80207130(0);
+    *(f32 *) (arg0 + 0x75C) = (f32) getTimerSeconds(0);
     mtxGetPosAndAngles(arg1, &sp54, &sp54, &sp54, (f32 *) &sp50, &sp4C, &sp48);
     *(s8 *) (arg0 + 0x438) = 0;
     mtxRotateAxis(temp_s2, sp50, 0x7A);

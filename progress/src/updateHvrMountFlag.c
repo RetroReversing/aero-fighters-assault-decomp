@@ -1,9 +1,9 @@
-s32 func_80318784(s32);
+s32 getVehicleState(s32);
 
 /* Sets the ready flag for the HVR tank mount that matches this part's type (types 3/4, 10, 1 and 2/11 each have a flag). The flag is set only when the mount state matches and a target is present; otherwise it is cleared. Unknown types clear flag 0x174. */ s32 updateHvrMountFlag(u8 *tank, s32 partId, u8 *mountState) {
     s32 partType;
 
-    partType = func_80318784(partId);
+    partType = getVehicleState(partId);
     switch (partType) {
     case 3:
     case 4:

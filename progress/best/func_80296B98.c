@@ -1,7 +1,7 @@
 #define FLD(p, t, o) (*(t *)((s8 *)(p) + (o)))
 void copy_matrix(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-u8 func_80317D90(void *);
+u8 getVehicleActive(void *);
 f32 func_80318340(void *);
 void math_mtx4Identity(float *);
 void func_802CF9F8(void *, void *, void *, void *);
@@ -63,15 +63,15 @@ s32 func_80296B98(u8 *arg0_in, f32 arg1, f32 arg2) {
             goto block_15;
         }
 block_15:
-        var_v1 = func_80317D90(FLD(arg0, void *, 0x5B18)) != 0;
+        var_v1 = getVehicleActive(FLD(arg0, void *, 0x5B18)) != 0;
         if (var_v1 != 0) {
-            var_v1 = func_80317D90(FLD(arg0, void *, 0x5B1C)) != 0;
+            var_v1 = getVehicleActive(FLD(arg0, void *, 0x5B1C)) != 0;
         }
         if ((var_v1 == 0) && (FLD(arg0, u8, 0x5B2C) == 0)) {
-            if (func_80317D90(FLD(arg0, void *, 0x5B18)) != 0) {
+            if (getVehicleActive(FLD(arg0, void *, 0x5B18)) != 0) {
                 FLD(arg0, u8, 0x5B21) = 0;
             }
-            if (func_80317D90(FLD(arg0, void *, 0x5B1C)) != 0) {
+            if (getVehicleActive(FLD(arg0, void *, 0x5B1C)) != 0) {
                 FLD(arg0, u8, 0x5B21) = 1;
             }
             FLD(arg0, u8, 0x5B2C) = 1;

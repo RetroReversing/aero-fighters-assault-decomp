@@ -3,7 +3,7 @@ void func_80205B0C(s32, s32, void *);
 void func_80205C7C(s32, f32, f32, f32, f32, f32, f32);
 void func_80205D70(s32, s32, s32, s32, s32);
 void *getObjectSlot(void *, s32);
-s32 func_80317D90(void *);
+s32 getVehicleActive(void *);
 void math_mtx4Identity(void *);
 extern f32 D_80340EE4;
 extern f32 D_80340EE8;
@@ -32,7 +32,7 @@ extern s32 func_802CE390;
     *(f32 *)(stageState + 0x71B8) = (f32)screenH / 208.0f;
     func_80205B0C(1, 1, &func_802CE390);
     *(s32 *)(stageState + 0x65B4) = 5;
-    if (func_80317D90(getObjectSlot(stageState, 2)) != 0) {
+    if (getVehicleActive(getObjectSlot(stageState, 2)) != 0) {
         slot = getObjectSlot(stageState, 2);
         slotClass = *(u8 **)(slot + 0x1A0);
         ((void (*)(void *, s32))(*(s32 *)(slotClass + 0xAC)))(*(s16 *)(slotClass + 0xA8) + slot, 0);

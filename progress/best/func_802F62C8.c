@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80318784(void *); /* matched callee */
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
+s32 getVehicleState(void *); /* matched callee */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf();        /* extern */
 u8 *uvSprtGetId();                                /* extern */
 M2C_UNK func_802344F4(u8 *, M2C_UNK, s32, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
@@ -64,7 +64,7 @@ void func_802F62C8(void *arg0, u8 arg1) {
     u8 temp_v0_2;
     u8 var_a0;
 
-    temp_ret = func_80318784(getObjectSlot(gSlotBase, 1));
+    temp_ret = getVehicleState(getObjectSlot(gSlotBase, 1));
     temp_v0 = temp_ret;
     if ((u32) (temp_v0 - 1) < 0xBU) {
         var_v1 = (u32) (u64) temp_ret;
@@ -283,7 +283,7 @@ switch_1_16:
         case 5:                                     /* switch 2 */
 switch_1_17:
             sp4C = var_v1;
-            func_80224CA8(0x10);
+            loadLevelDs(0x10);
             M2C_FIELD(arg0, u8 **, 0x5C) = uvSprtGetId();
             if (var_v1 & 1) {
                 sp54[0] = 2;

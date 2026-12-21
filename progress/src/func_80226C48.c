@@ -1,6 +1,6 @@
 s32 readStreamBytes(u16 *, s32 *, s32);
 s32 copyStreamData(s32, s32, u16);
-s32 func_8022B948(u16, s32);
+s32 uvMemAlloc(u16, s32);
 s32 debugPrintf(s32 *, u16);
 extern s32 sUvExpandTextureImgTooBigMsg;
 s32 func_80226C48(s32 arg0)
@@ -23,7 +23,7 @@ s32 func_80226C48(s32 arg0)
   readStreamBytes(sp28, &arg0, 4);
   readStreamBytes(sp2C, &arg0, 4);
   readStreamBytes(sp28, &arg0, 4);
-  temp_v0 = func_8022B948(sp30, 8);
+  temp_v0 = uvMemAlloc(sp30, 8);
   copyStreamData(temp_v0, arg0, sp30);
   return temp_v0;
 }

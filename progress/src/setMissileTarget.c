@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 s32 getObjectSlot(s32, M2C_UNK);                    /* extern */
 M2C_UNK func_802D4034(void *, s32);                 /* extern */
 s32 func_80318350(s32);                             /* extern */
-s32 func_80318784(s32);                             /* extern */
+s32 getVehicleState(s32);                             /* extern */
 M2C_UNK func_80318C84(s32, void *);                 /* extern */
 extern s32 sGameState;
 
@@ -32,8 +32,8 @@ void setMissileTarget(u8 *arg0, s32 arg1) {
       s32 sp20;
         temp = arg0 + 0x80;
         func_802D4034(temp, func_80318350(M2C_FIELD(arg0, s32 *, 0x19C)));
-        sp20 = func_80318784(getObjectSlot(sGameState, 1));
-        if (func_80318784(M2C_FIELD(arg0, s32 *, 0x19C)) == sp20) {
+        sp20 = getVehicleState(getObjectSlot(sGameState, 1));
+        if (getVehicleState(M2C_FIELD(arg0, s32 *, 0x19C)) == sp20) {
             func_80318C84(M2C_FIELD(arg0, s32 *, 0x19C), arg0);
         }
     }

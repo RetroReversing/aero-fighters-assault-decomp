@@ -1,8 +1,8 @@
 s32 alSndpGetState();
-s32 func_802011D0();
+s32 debugPrint();
 s32 func_802012BC();
 s32 func_80202E78();
-s32 func_80203654();
+s32 stopSoundVoice();
 s32 fault_assert();
 s32 func_80234E90();
 extern void *gSfxPlayer;
@@ -83,10 +83,10 @@ void func_8020292C(u8 arg0)
   {
     fault_assert(sAssertUsedEmitters, sFileNameAobj, 0x353);
   }
-  func_802011D0(sFmtInsertingObjectInPlaylist, arg0);
+  debugPrint(sFmtInsertingObjectInPlaylist, arg0);
   if ((((__repair_record_temp_s0 *) temp_s0)->field_98 & 0x10) && (((__repair_record_temp_s0 *) temp_s0)->field_A0 == 8))
   {
-    func_802011D0(sFmtCheckDeleteOneshot, arg0);
+    debugPrint(sFmtCheckDeleteOneshot, arg0);
     __repair_literal = 2;
     func_80234E90(gSfxPlayer, *((s32 *) (gSfxSndHandles + ((*((u8 *) (((char *) (gEmitterPool + sp44)) + 0xAD))) * __repair_literal))));
     temp_a0 = gSfxPlayer;
@@ -96,12 +96,12 @@ void func_8020292C(u8 arg0)
     }
     if (alSndpGetState(temp_a0) == 0)
     {
-      func_80203654(((__repair_record_temp_s0 *) temp_s0)->field_AD);
+      stopSoundVoice(((__repair_record_temp_s0 *) temp_s0)->field_AD);
       ((__repair_record_temp_s0 *) temp_s0)->field_AD = 0x11U;
       ((__repair_record_temp_s0 *) temp_s0)->field_A0 = 0;
       if (((__repair_record_temp_s0 *) temp_s0)->field_98 & 0x20)
       {
-        func_802011D0(sFmtObjectExpunged, arg0);
+        debugPrint(sFmtObjectExpunged, arg0);
         func_802012BC(temp_s0);
       }
     }
@@ -116,47 +116,47 @@ void func_8020292C(u8 arg0)
     if (gActiveEmitterCount == 0)
     {
       {
-        func_802011D0(sFmtObjectFirstInList, arg0);
+        debugPrint(sFmtObjectFirstInList, arg0);
       }
       gActiveEmitterIds[0] = arg0;
       gActiveEmitterCount += 1;
       if ((*((u8 *) (((char *) (gEmitterPool + sp44)) + 0xAD))) != 0x11)
       {
-        func_802011D0(sFmtObjectAlreadyHasVoice, arg0);
+        debugPrint(sFmtObjectAlreadyHasVoice, arg0);
         *(gVoiceSlotEmitterMap + (*((u8 *) (((char *) (gEmitterPool + sp44)) + 0xAD)))) = arg0;
       }
-      func_802011D0(sFmtUvUpdatePlayListDone, arg0);
+      debugPrint(sFmtUvUpdatePlayListDone, arg0);
       return;
     }
 
     temp_a1 = ((__repair_record_temp_s0 *) temp_s0)->field_A4 + ((__repair_record_temp_s0 *) temp_s0)->field_88;
     __repair_literal = temp_a1;
-    func_802011D0(sFmtPriorityForObject, (u8) temp_a1, arg0);
+    debugPrint(sFmtPriorityForObject, (u8) temp_a1, arg0);
     var_a2 = gActiveEmitterCount;
     var_s0 = 0;
     if (var_a2 > 0)
     {
       var_s2 = &data_80256DC0;
       loop_15:
-      func_802011D0(sFmtLoopIndex, var_s0);
+      debugPrint(sFmtLoopIndex, var_s0);
 
       temp_v0 = gEmitterPool + ((*((u8 *) var_s2)) * 0xB4);
       temp_s1 = ((__repair_record_temp_v0 *) temp_v0)->field_88 + ((__repair_record_temp_v0 *) temp_v0)->field_A4;
-      func_802011D0(sFmtNewPriority, temp_s1);
+      debugPrint(sFmtNewPriority, temp_s1);
       if (__repair_literal >= ((s32) temp_s1))
       {
         sp50 = 1;
-        func_802011D0(sFmtInsertingInPlaylist);
+        debugPrint(sFmtInsertingInPlaylist);
         temp_a2 = gActiveEmitterCount;
         if (temp_a2 == 0x10)
         {
-          func_802011D0(sFmtFlushingLastItem, *((u8 *) (((char *) (&gActiveEmitterIds[temp_a2])) + (-1))), (u8) temp_a2);
+          debugPrint(sFmtFlushingLastItem, *((u8 *) (((char *) (&gActiveEmitterIds[temp_a2])) + (-1))), (u8) temp_a2);
           var_a0 = *((u8 *) (((char *) (&gActiveEmitterIds[gActiveEmitterCount])) + (-1)));
           temp_v0_2 = *((u8 *) (((char *) (((s32) gEmitterPool) + (var_a0 * 0xB4))) + 0xAD));
           if (temp_v0_2 != 0x11)
           {
             *(gVoiceSlotEmitterMap + temp_v0_2) = 0xFF;
-            func_802011D0(sFmtObjectHadVoice, arg0);
+            debugPrint(sFmtObjectHadVoice, arg0);
             var_a0 = *((u8 *) (((char *) (&gActiveEmitterIds[gActiveEmitterCount])) + (-1)));
           }
           func_80202E78(var_a0);
@@ -183,7 +183,7 @@ void func_8020292C(u8 arg0)
           *(u16 *)(((long long) temp_v0_3) + (s32) gVoiceSlotEmitterMap) = arg0;
           do
           {
-            func_802011D0(sFmtObjectHadVoiceAfterInsert, arg0, (u8) temp_a2);
+            debugPrint(sFmtObjectHadVoiceAfterInsert, arg0, (u8) temp_a2);
           }
           while (0);
         }
@@ -198,7 +198,7 @@ void func_8020292C(u8 arg0)
     }
     if ((sp50 == 0) && (var_s0 == 0x10))
     {
-      func_802011D0(sFmtObjectFlushed, arg0, (u8) var_a2);
+      debugPrint(sFmtObjectFlushed, arg0, (u8) var_a2);
       temp_v0_4 = *((u8 *) (((char *) (gEmitterPool + sp44)) + 0xAD));
       if (temp_v0_4 != 0x11)
       {
@@ -209,15 +209,15 @@ void func_8020292C(u8 arg0)
     }
     if ((sp50 == 0) && (var_s0 == var_a2))
     {
-      func_802011D0(sFmtObjectLastInList, arg0, (u8) var_a2);
+      debugPrint(sFmtObjectLastInList, arg0, (u8) var_a2);
       gActiveEmitterCount += 1;
       gActiveEmitterIds[var_s0] = arg0;
       if ((*((u8 *) (((char *) (gEmitterPool + ((s32) sp44))) + 0xAD))) != 0x11)
       {
-        func_802011D0(sFmtObjectLastInListHasVoice, arg0);
+        debugPrint(sFmtObjectLastInListHasVoice, arg0);
         *(gVoiceSlotEmitterMap + (*((u8 *) (((char *) (gEmitterPool + sp44)) + 0xAD)))) = arg0;
       }
-      func_802011D0(sFmtUvUpdatePlayListDoneTail, arg0);
+      debugPrint(sFmtUvUpdatePlayListDoneTail, arg0);
       return;
     }
     if (var_a2 < 0x10)
@@ -227,8 +227,8 @@ void func_8020292C(u8 arg0)
       gActiveEmitterCount = temp_t7_2;
       var_a2 = temp_t7_2;
     }
-    func_802011D0(sFmtUsedVoices, (u8) var_a2, (u8) var_a2);
-    func_802011D0(sFmtUvUpdatePlayListExit);
+    debugPrint(sFmtUsedVoices, (u8) var_a2, (u8) var_a2);
+    debugPrint(sFmtUvUpdatePlayListExit);
   }
 }
 

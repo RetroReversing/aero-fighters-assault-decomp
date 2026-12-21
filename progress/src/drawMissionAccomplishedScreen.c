@@ -2,12 +2,12 @@ s32 setTextFontIndex(s32);
 s32 func_8021E6EC();
 s32 update_rgba(s32, s32, s32, s32);
 s32 drawTextAt(s32, s32, s32 *);
-s32 func_8021EC9C();
+s32 flushSpriteDrawRequests();
 s32 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
 s32 func_8022149C(s32 *);
-s32 func_80221B2C(s32 *);
+s32 uploadModelMtx(s32 *);
 s32 gfxPopMatrix();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
@@ -44,7 +44,7 @@ void drawMissionAccomplishedScreen(void *state)
   uvGfxStatePush();
   math_mtx4Identity(&mtx);
   math_mtx4Ortho(&mtx, 16.0f, 304.0f, 16.0f, 224.0f);
-  func_80221B2C(&mtx);
+  uploadModelMtx(&mtx);
   math_mtx4Identity(&mtx);
   func_8022149C(&mtx);
   uvGfxStateSetFlags(0x20000);
@@ -69,7 +69,7 @@ void drawMissionAccomplishedScreen(void *state)
   update_rgba(0, 0, 0, 0xFF);
   drawTextAt(0x64, 0xCC, &D_80328524);
   drawTextAt(0x64, 0x26, &D_80328534);
-  func_8021EC9C();
+  flushSpriteDrawRequests();
   if (((s32) D_80348BB9) > 0)
   {
     do { func_8021E6EC(1.0, 1.0);

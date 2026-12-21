@@ -19,14 +19,14 @@ void func_8029025C(s8 *, s32);
 void func_802B0AC4(void *);
 void func_802CFEC0(s32);
 void func_802FA1D4(s8 *);
-void func_803023CC(s8 *);
-void func_80302AB0(s8 *);
+void initSelectorTable(s8 *);
+void resetSelectorBank(s8 *);
 
 void func_8028D608(void *arg0) {
     s8 *temp;
     uvDobjFreeId(M2C_FIELD(arg0, s32 *, 0x1B0));
-    func_80302AB0((s8*)*(void**)arg0 + 0x8F4);
-    func_803023CC((s8*)*(void**)arg0 + 0x8F4);
+    resetSelectorBank((s8*)*(void**)arg0 + 0x8F4);
+    initSelectorTable((s8*)*(void**)arg0 + 0x8F4);
     M2C_FIELD(arg0, u8 *, 0x130) = 0;
     func_8028ECA4((s8*)*(void**)arg0 + 0x78);
     func_802FA1D4((s8*)*(void**)arg0 + 0x10);

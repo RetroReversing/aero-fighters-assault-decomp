@@ -5,16 +5,16 @@ s32 uvDobjFreeId(s32);
 s32 isButtonJustPressed(s32, s32);
 s32 mtxTranslateBy(s32 *, f32, s32, f32);
 s32 playMenuClickSound(s32);
-s32 func_802CA0CC(void *);
-s32 func_802CB998(void *, s32);
+s32 resetMainMenu(void *);
+s32 updateMenuNavigation(void *, s32);
 s32 func_802CBF18(void *);
-u8 func_802CD1F4(void *, s32);
+u8 setMenuState(void *, s32);
 s32 mtxRotateAxis(s32 *, f32, s32);
 s32 math_mtx4Identity(s32 *);
 extern s32 D_80327680;
 extern s32 D_80327690;
 extern s8 D_8032AA80;
-extern u8 D_8032AA84;
+extern u8 sMenuSelectedMode;
 
 /* Updates the controller config menu for one frame: A/Start confirms the selected option, B cancels, and moving the highlight updates the preview model. Returns the result of closing the menu when it ends. */ /* Updates the controller config menu for one frame: A/Start confirms the selected option, B closes it, and the highlighted option moves the preview model. Returns 0 when the menu should close. */ u8 updateControllerConfigMenu(u8 *menu) {
     u8 keepOpen;
@@ -39,15 +39,15 @@ extern u8 D_8032AA84;
             break;
         }
         D_8032AA80 = 0xD;
-        D_8032AA84 = *(menu + 0x84);
+        sMenuSelectedMode = *(menu + 0x84);
         keepOpen = 0;
     } else if (isButtonJustPressed(0, 0x4000) != 0) {
         uvDobjFreeId(*(s32 *)(menu + 0x78));
         playMenuClickSound(*(s32 *)(menu + 8));
-        func_802CA0CC(menu);
+        resetMainMenu(menu);
     } else {
         prevIndex = *(menu + 0x1B);
-        func_802CB998(menu, 1);
+        updateMenuNavigation(menu, 1);
         if (prevIndex != *(menu + 0x1B)) {
             s32 sp28[16];
             modelId = *(s32 *)((s8 *)&D_80327680 + (*(menu + 0x1B) * 4));
@@ -67,7 +67,7 @@ extern u8 D_8032AA84;
         uvDobjFreeId(*(s32 *)(menu + 0x78));
         *(s32 *)(menu + 0x78) = 0xFFFF;
         playMenuClickSound(*(s32 *)(menu + 8));
-        keepOpen = func_802CD1F4(menu, 8);
+        keepOpen = setMenuState(menu, 8);
     }
     return keepOpen;
 }

@@ -9,9 +9,9 @@ void mtxTranslateBy(void *, f32, f32, f32);
 void math_mtx4Identity(float *);
 s32 uvDobjSetModel(s32, s32);
 s32 getEntityPartMatrix(s32, s32, f32 *);
-s32 func_80220340();
+s32 gfxBegin();
 s32 func_80221BC4();
-s32 func_80224CA8(s32);
+s32 loadLevelDs(s32);
 s32 mtxRotateAxis(f32 *, f32, s32);
 s32 func_8030888C(s32, s32, s32, s32, s32, s32, f32, s32);
 s32 updateScreenFade(s32);
@@ -30,8 +30,8 @@ void runSelectScreenLoop(s32 screenArg)
   s32 dobjId;
 
   angle = 0.0f;
-  func_80224CA8(0xF);
-  func_80224CA8(6);
+  loadLevelDs(0xF);
+  loadLevelDs(6);
   dobjId = uvDobjAllocId();
   uvDobjSetModel(dobjId, 0x57);
   math_mtx4Identity(spB0);
@@ -56,7 +56,7 @@ void runSelectScreenLoop(s32 screenArg)
     copy_matrix(sp70, spB0);
     mtxRotateAxis(sp70, angle, 0x7A);
     getEntityPartMatrix(dobjId, 0, sp70);
-    func_80220340();
+    gfxBegin();
     func_80205BBC(0, spF0);
     func_80205F60(0);
     updateScreenFade(screenArg);

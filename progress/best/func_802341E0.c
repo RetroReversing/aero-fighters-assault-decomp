@@ -1,4 +1,4 @@
-s32 func_8022B948();
+s32 uvMemAlloc();
 s32 debugPrintf();
 extern void *gChanState;
 extern char sUvSprtSetBlitSizeWarnMsg[];
@@ -39,10 +39,10 @@ void func_802341E0(u8 *arg0, s32 arg1) {
     *(s16 *)(arg0 + 0x3C) = 0;
     *(s16 *)(arg0 + 0x3E) = 1;
     if (*(s32 *)(arg0 + 0x5C) == 0) {
-        *(s32 *)(arg0 + 0x5C) = func_8022B948(var_v1[7] * n * 8 + 0xC0, 8, arg0);
+        *(s32 *)(arg0 + 0x5C) = uvMemAlloc(var_v1[7] * n * 8 + 0xC0, 8, arg0);
     }
     if (*(s32 *)(arg0 + 0x60) == 0) {
-        *(s32 *)(arg0 + 0x60) = func_8022B948(var_v1[7] * n * 8 + 0xC0, 8, arg0);
+        *(s32 *)(arg0 + 0x60) = uvMemAlloc(var_v1[7] * n * 8 + 0xC0, 8, arg0);
     }
     d = (s16 *)(arg0 + 0x18);
     switch (var_v1[1]) {

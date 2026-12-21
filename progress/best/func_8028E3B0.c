@@ -29,11 +29,11 @@ M2C_UNK uvDobjSetModel(s32, s16);                    /* extern */
 M2C_UNK getEntityPartMatrix(s32, f32, f32 *);         /* extern */
 M2C_UNK uvDobjGetPosm(s32, M2C_UNK, f32 *);         /* extern */
 M2C_UNK uvDobjSetFlags(s32, f32);                /* extern */
-M2C_UNK func_80224CA8(M2C_UNK);                     /* extern */
+M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 M2C_UNK func_802F9668(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FA148(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80309B08(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK fillTileMap(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_80309CC8(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern M2C_UNK D_803236A4;
 extern M2C_UNK D_803236B0;
@@ -103,8 +103,8 @@ void func_8028E3B0(u8 *arg0) {
 
     sp24 = gSlotBase;
     M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
-    func_80224CA8(0x33);
-    func_80224CA8(8);
+    loadLevelDs(0x33);
+    loadLevelDs(8);
     temp_s0 = sp24 + 0x10;
     func_802F9668(temp_s0, 6);
     func_802FA148(temp_s0, 6);
@@ -302,5 +302,5 @@ void func_8028E3B0(u8 *arg0) {
     M2C_FIELD(arg0, f32 *, 0x11C) = (f32) D_8033F02C;
     M2C_FIELD(arg0, f32 *, 0x120) = (f32) D_8033F030;
     func_80309CC8(0, 0, 0);
-    func_80309B08(0, 0, 0);
+    fillTileMap(0, 0, 0);
 }
