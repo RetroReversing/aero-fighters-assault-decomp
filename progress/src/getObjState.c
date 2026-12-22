@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 getObjState(void *arg0) {
-    return M2C_FIELD(arg0, s16 *, 0xC4);
+/* Returns the 16-bit state field at offset 0xC4 of an object. */ s16 getObjState(void *obj) {
+    return M2C_FIELD(obj, s16 *, 0xC4);
 }

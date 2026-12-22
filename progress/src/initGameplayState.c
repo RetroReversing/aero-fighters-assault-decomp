@@ -15,15 +15,15 @@ void func_802E4E24(void *, s32, s32);
 s32 lookupVehicleStateCode(void *, s32);
 s32 getObjSlotHandle(void *, s32);
 s32 getSideIndex(void *, s32);
-void func_80318C14(void *, s32);
+void setObjWord20(void *, s32);
 void setVehicleControlState(void *, s32);
 void func_802E756C(void *, s32);
 void func_802BBE70(void *, void *, void *, s32);
 void setEmitterActive(void *, s32);
 s32 readIndexedByte(void *, s32);
 s32 readObjByteTable(void *, s32);
-void func_802E7DA0(void *, s32);
-void func_802E790C(void *, s32);
+void setObjField1524(void *, s32);
+void setObjWord1068(void *, s32);
 void setObjFloat32AC(void *, f32);
 void debugPrintf(void *);
 
@@ -67,7 +67,7 @@ void debugPrintf(void *);
             }
             if (D_80348B9B || 1) setVehicleControlState((state + 0x365C), (D_80348B9B + 1) & 0xFFFF);
         }
-        func_80318C14((state + 0x365C), 0);
+        setObjWord20((state + 0x365C), 0);
         func_802E756C((state + 0x365C), 1);
         if (sGameMode == 0xC) {
             func_802BBE70(state + 0x4B88, state, (state + 0x365C), 0);
@@ -82,22 +82,22 @@ void debugPrintf(void *);
         func_802E4E24((state + 0x4E3C), getObjSlotHandle(state + 0x340C, 2), 1);
         func_802E756C((state + 0x4E3C), 1);
         setVehicleControlState((state + 0x4E3C), getSideIndex(state + 0x340C, 2) & 0xFFFF);
-        func_80318C14((state + 0x4E3C), 1);
+        setObjWord20((state + 0x4E3C), 1);
         func_802BBE70(state + 0x6368, state, (state + 0x4E3C), 1);
         setEmitterActive(state + 0x6368, 1);
         *(s32 *)(state + 0x65B4) = 5;
         *(void **)(state + 0x4E1C) = (state + 0x365C);
         if (readIndexedByte(state + 0x32BC, 2) == 0) {
-            func_802E7DA0((state + 0x365C), 0x186A0);
+            setObjField1524((state + 0x365C), 0x186A0);
         }
         if (readIndexedByte(state + 0x32BC, 3) == 0) {
-            func_802E790C((state + 0x365C), 0x186A0);
+            setObjWord1068((state + 0x365C), 0x186A0);
         }
         if (readObjByteTable(state + 0x32BC, 2) == 0) {
-            func_802E7DA0((state + 0x4E3C), 0x186A0);
+            setObjField1524((state + 0x4E3C), 0x186A0);
         }
         if (readObjByteTable(state + 0x32BC, 3) == 0) {
-            func_802E790C((state + 0x4E3C), 0x186A0);
+            setObjWord1068((state + 0x4E3C), 0x186A0);
         }
         switch (readIndexedByte(state + 0x32BC, 1)) {
         case 0:

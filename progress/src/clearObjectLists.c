@@ -4,10 +4,10 @@ void resetObjectEffectSlots();
 void releaseSlot();
 void setSpathObjActive();
 void freeSpriteSet();
-void func_802D730C();
+void clearEntryByte14();
 void resetSlotPair();
 void releaseGameDobjSlot();
-u8 func_803096B0();
+u8 getGameDobjSlotByte60();
 void updateControllerChannels();
 void resetSubBlockState();
 void deactivateObjDobj();
@@ -97,7 +97,7 @@ extern u8 sGameMode;
     CLEAR_LIST(0x6850, 0x6851, 0x6834, resetObjAnimsAndCounter)
     CLEAR_LIST(0x6648, 0x6649, 0x6600, releaseObjFxSlot)
     CLEAR_LIST(0x67BC, 0x67BD, 0x67AC, initObjAnimState)
-    CLEAR_LIST(0x6674, 0x6675, 0x664C, func_802D730C)
+    CLEAR_LIST(0x6674, 0x6675, 0x664C, clearEntryByte14)
     CLEAR_LIST(0x6768, 0x6769, 0x6678, resetSubBlockState)
     CLEAR_LIST(0x67FC, 0x67FD, 0x67C0, stopObjAnimation)
     p = arg0;
@@ -150,7 +150,7 @@ extern u8 sGameMode;
     VBLOCK(0x6E60, 0x6E61, 0x6E58)
     VBLOCK(0x6EE8, 0x6EE9, 0x6EE0)
     resetSlotPair((s32 *)(arg0 + 0x10));
-    if (func_803096B0(arg0 + 0x70F8) != 0) {
+    if (getGameDobjSlotByte60(arg0 + 0x70F8) != 0) {
         releaseGameDobjSlot(arg0 + 0x70F8);
     }
     setSpathObjActive(arg0 + 0x20, 0);

@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getMusicSeqpState(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2C);
+/* Returns the word at +0x2C of the sequence player; callers treat nonzero as "sequence active". */ s32 getMusicSeqpState(void *seqPlayer) {
+    return M2C_FIELD(seqPlayer, s32 *, 0x2C);
 }

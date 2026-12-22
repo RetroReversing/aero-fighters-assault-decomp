@@ -1,9 +1,9 @@
 #define F(p, t, o) (*(t *)((s8 *)(p) + (o)))
 
-f32 func_802D254C(void *);
-f32 func_802D2574(void *);
+f32 getObjFloat14(void *);
+f32 getObjFloat10(void *);
 f32 getSubObjectF32(void *);
-f32 func_802D25E8(void *);
+f32 getObjFloat98(void *);
 void setObjPosition(void *, f32, f32, f32);
 void setVehicleVelocity(void *, f32);
 void func_802E07A0(void *, s32, s32);
@@ -22,9 +22,9 @@ extern f32 D_80343CD4;
     f32 speedMax;
     void *bodyOps;
 
-    F(arg0, f32, 0x94) = func_802D254C(F(arg0, void *, 0xC));
+    F(arg0, f32, 0x94) = getObjFloat14(F(arg0, void *, 0xC));
     F(arg0, f32, 0x8C) = getSubObjectF32(F(arg0, void *, 0xC));
-    F(arg0, f32, 0xA8) = func_802D2574(F(arg0, void *, 0xC));
+    F(arg0, f32, 0xA8) = getObjFloat10(F(arg0, void *, 0xC));
     body = F(arg0, void *, 0xC);
     bodyOps = F(body, void *, 0xD8);
     F(arg0, f32, 0x90) = ((f32 (*)(void *))F(bodyOps, void *, 0x5C))((void *)(F(bodyOps, s16, 0x58) + (s32)body));
@@ -79,10 +79,10 @@ extern f32 D_80343CD4;
         F(arg0, f32, 0xA0) = F(arg0, f32, 0xA0) * temp;
         F(arg0, f32, 0x9C) = F(arg0, f32, 0x9C) * temp;
     }
-    speedMin = func_802D25E8(F(arg0, void *, 0xC));
+    speedMin = getObjFloat98(F(arg0, void *, 0xC));
     speedMax = getSubObjectF32(F(arg0, void *, 0xC));
     if (F(arg0, s32, 0x28) != 0 && F(arg0, u8, 0x934) == 0) {
-        lo = func_802D25E8(F(arg0, void *, 0xC)) + (speedMax - speedMin) * 0.5f * (1.0f - F(arg0, f32, 0x38));
+        lo = getObjFloat98(F(arg0, void *, 0xC)) + (speedMax - speedMin) * 0.5f * (1.0f - F(arg0, f32, 0x38));
         hi = getSubObjectF32(F(arg0, void *, 0xC)) - (speedMax - speedMin) * 0.5f * (1.0f - F(arg0, f32, 0x38));
         if (F(arg0, f32, 0x98) < lo) {
             F(arg0, f32, 0x98) = lo;

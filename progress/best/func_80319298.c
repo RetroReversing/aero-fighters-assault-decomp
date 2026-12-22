@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802AECD8(void *); /* matched callee */
-s32 func_802AEE00(void *); /* matched callee */
+s32 getObjField6F00(void *); /* matched callee */
+s32 getObjField6FBC(void *); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
 f32 getStatCurrent(void *); /* matched callee */
 f32 getApproxActorDistance(void *, s32);                     /* extern */
@@ -94,12 +94,12 @@ s32 __block_var_s1;
             } while (__block_var_s1 < (s32) M2C_FIELD(gVehicleManager, u8 *, 0x6FB8));
         }
     }
-    if ((var_s4 == NULL) && (func_802AEE00(phi_a2) != 0)) {
-        var_s4 = func_802AEE00(gVehicleManager);
+    if ((var_s4 == NULL) && (getObjField6FBC(phi_a2) != 0)) {
+        var_s4 = getObjField6FBC(gVehicleManager);
         M2C_FIELD(arg0, s8 *, 0xEC) = 0;
     }
-    if ((var_s4 == NULL) && (func_802AECD8(gVehicleManager) != 0)) {
-        var_s4 = func_802AECD8(gVehicleManager);
+    if ((var_s4 == NULL) && (getObjField6F00(gVehicleManager) != 0)) {
+        var_s4 = getObjField6F00(gVehicleManager);
         M2C_FIELD(arg0, s8 *, 0xEC) = 0;
     }
     if (var_s4 == NULL) {

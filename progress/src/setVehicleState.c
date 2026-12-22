@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setVehicleState(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+/* Stores the state word (offset 0x28) of a vehicle. */ void setVehicleState(void *vehicle, s32 state) {
+    M2C_FIELD(vehicle, s32 *, 0x28) = state;
 }

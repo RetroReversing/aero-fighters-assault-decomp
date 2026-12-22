@@ -28,7 +28,7 @@ void setSlotFieldValue();
 void setVehicleMoveTarget(u8 *, s32, f32, f32, f32); /* matched callee */
 s32 classifyAbsDistanceBand(s32, f32); /* matched callee */
 void setEmitterActive();
-f32 func_802D2574();
+f32 getObjFloat10();
 s32 func_802AB0D4();
 s32 spawnUniqueWeapon();
 s32 triggerVehicleRumble();
@@ -800,7 +800,7 @@ s32 __repair_phase_temp_s0;
     if ((((Rec_func_802E557C_arg0 *) arg0)->m24) != 0)
     {
         stopEmitterSlot(gVehicleManager + 0x8F4, arg0 + 0x788);
-        if ((func_802D2574((((Rec_func_802E557C_arg0 *) arg0)->mC)) == 0.0f) && ((((Rec_func_802E557C_arg0 *) arg0)->m77D) != 0))
+        if ((getObjFloat10((((Rec_func_802E557C_arg0 *) arg0)->mC)) == 0.0f) && ((((Rec_func_802E557C_arg0 *) arg0)->m77D) != 0))
         {
             clearEntityFlags((((Rec_func_802E557C_arg0 *) arg0)->m4), 3);
             temp_a3_14 = (((Rec_func_802E557C_arg0 *) arg0)->m368);

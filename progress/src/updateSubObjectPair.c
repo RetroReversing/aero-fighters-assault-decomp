@@ -4,7 +4,7 @@ s32 updateSubObjectFire(void *, f32, s32);
 s32 func_802E756C(void *, s32);
 s32 getVehicleActive(void *);
 s32 isObjField0F4Set(void *);
-s32 func_80319210(void *);
+s32 getObjByteF9(void *);
 extern u8 gSubCycleStarted;
 extern u8 gSubCycleDone;
 
@@ -23,7 +23,7 @@ void updateSubObjectPair(u8 *actor)
     {
       gSubCycleStarted = 1;
     }
-    if ((gSubCycleStarted != 0) && (func_80319210((actor + 0x365C)) == 1))
+    if ((gSubCycleStarted != 0) && (getObjByteF9((actor + 0x365C)) == 1))
     {
       gSubCycleDone = 1;
     }

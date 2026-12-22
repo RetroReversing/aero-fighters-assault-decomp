@@ -1,7 +1,7 @@
 void initDebrisObjectState(void *, s32);
 void setSlotPoolEntry(void *, s32, s32);
-s32 func_802AEE80(s32);
-void func_802CE0A8(void *, s32);
+s32 getObjSubAddr70F8(s32);
+void setObjField280(void *, s32);
 void setVehicleSubObjectValue(void *, f32);
 void setActorFloat378(void *, f32);
 void setObjFloat37C(void *, f32);
@@ -56,7 +56,7 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_8030758C(temp_s0);
         temp_s1 = arg0 + 0xE80;
         initMetgovVehicle(temp_s1);
-        func_802CE0A8(temp_s1, (s32) temp_s0);
+        setObjField280(temp_s1, (s32) temp_s0);
         setSlotPoolEntry(*(void **)(arg0 + 0x5B34), (s32) temp_s1, (s32) temp_s0);
         storeMetgovPathPoint(temp_s0, 0, 4058.0f, -662.0f, 0.0f);
         storeMetgovPathPoint(temp_s0, 1, 3425.0f, -485.0f, 0.0f);
@@ -66,7 +66,7 @@ s32 func_80296310(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         setObjFloat37C(temp_s0, 23.0f);
         queueStageResourceList((s32) *(void **)(arg0 + 0x5B34));
         sp97 = 2;
-        initPartObj(func_802AEE80((s32) *(void **)(arg0 + 0x5B34)), 0x4096CBE8, 0);
+        initPartObj(getObjSubAddr70F8((s32) *(void **)(arg0 + 0x5B34)), 0x4096CBE8, 0);
         break;
     case 1:
         temp_fs2 = D_8033FD64;

@@ -44,7 +44,7 @@ typedef struct {
 s32 osVirtualToPhysical(void *);
 Acmd *alAudioFrame(Acmd *, s32 *, s16 *, s32);
 void faultAssert(const char *, const char *, s32);
-void *func_8022CA28(void *);
+void *getSysCtxMsgQueue(void *);
 u32 aiReadStatus(void);
 void audioServiceFrame(void);
 s32 aiSetNextBuffer(void *, u32);
@@ -104,7 +104,7 @@ extern s32 gSysCtx;
     t->list.t.dram_stack_size = 0;
     t->list.t.dram_stack = NULL;
     rspLogEvent(0, 0x2C);
-    osSendMesg(func_8022CA28(&gSysCtx), t, 1);
+    osSendMesg(getSysCtxMsgQueue(&gSysCtx), t, 1);
     gAudioBufferIndex ^= 1;
     return 1;
 }

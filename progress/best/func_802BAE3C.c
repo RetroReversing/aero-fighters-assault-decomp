@@ -28,7 +28,7 @@ M2C_UNK projectTimedNodePoint(void *, M2C_UNK32, M2C_UNK *, f32 *, f32 *); /* ex
 M2C_UNK mtxGetPosAndAngles(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f32 *, M2C_UNK *); /* extern */
 f32 calcAngularDistance(M2C_UNK *, M2C_UNK *);            /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
-f32 func_802E6DCC(void *);                          /* extern */
+f32 getObjFloat70Dup(void *);                          /* extern */
 f32 getObjTiltRadians(void *);                          /* extern */
 f32 fastSin(f32);                             /* extern */
 s32 startSoundEmitter(void *, void *, M2C_UNK, s32, s32); /* extern */
@@ -39,7 +39,7 @@ f32 updateTargetLink(void *);                          /* extern */
 f32 getStatCurrent(s32);                             /* extern */
 M2C_UNK vehicleGetPosition(void *, f32 *, f32 *, f32 *); /* extern */
 f32 getApproxActorDistance();          /* extern */
-s32 func_80318774(s32);                             /* extern */
+s32 getObjWordD8(s32);                             /* extern */
 s32 getVehicleState(void *);                          /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern u8 D_803267F4;
@@ -171,7 +171,7 @@ void func_802BAE3C(u8 *arg0, M2C_UNK32 arg1) {
             temp_a2 = temp_v0 + 0x365C;
             if (temp_a2 == M2C_FIELD(arg0, M2C_UNK **, 4)) {
                 sp15C = getApproxActorDistance(temp_v0 + 0x4E3C, temp_a2, temp_a2);
-                temp_fv0 = func_802E6DCC(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C);
+                temp_fv0 = getObjFloat70Dup(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C);
                 sp14C = temp_fv0;
                 if (sp15C < temp_fv0) {
                     vehicleGetPosition(M2C_FIELD(arg0, s8 **, 0) + 0x4E3C, &sp290, &sp28C, &sp288);
@@ -196,7 +196,7 @@ void func_802BAE3C(u8 *arg0, M2C_UNK32 arg1) {
                 return;
             }
             sp15C = getApproxActorDistance(temp_a2, temp_v0 + 0x4E3C, temp_a2);
-            temp_fv0_2 = func_802E6DCC(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C);
+            temp_fv0_2 = getObjFloat70Dup(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C);
             sp14C = temp_fv0_2;
             if (sp15C < temp_fv0_2) {
                 vehicleGetPosition(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C, &sp290, &sp28C, &sp288);
@@ -232,7 +232,7 @@ block_14:
             M2C_FIELD(arg0, s32 *, 0x238) = 0x11DF;
             return;
         }
-        sp14C = func_802E6DCC(M2C_FIELD(arg0, M2C_UNK **, 4));
+        sp14C = getObjFloat70Dup(M2C_FIELD(arg0, M2C_UNK **, 4));
         var_v1 = 0;
         var_s1 = 0;
         if ((s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u8 *, 0x6FB8) > 0) {
@@ -242,7 +242,7 @@ loop_19:
             if ((temp_a0 != 0) && (sp2A4 = var_v1, (getVehicleActive(temp_a0) != 0)) && (D_803417EC < getStatCurrent(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), s32 *, 0x6F94))) && (getApproxActorDistance(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), M2C_UNK **, 0x6F94), M2C_FIELD(arg0, M2C_UNK **, 4)) < sp14C)) {
                 sp15C = getApproxActorDistance(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), M2C_UNK **, 0x6F94), M2C_FIELD(arg0, M2C_UNK **, 4));
                 temp_s0_5 = M2C_FIELD(arg0, M2C_UNK **, 4);
-                if ((s32)func_80318774(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), s32 *, 0x6F94)) == (s32)temp_s0_5) {
+                if ((s32)getObjWordD8(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s1), s32 *, 0x6F94)) == (s32)temp_s0_5) {
                     sp70 = sp2A4;
                 } else {
                     if (sp15C < (__repair_pin_0 = 900.0f)) {

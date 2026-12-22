@@ -11,7 +11,7 @@ void resetVehicleSubObjects(u8 *);
 void func_802E4E24(u8 *, s32, s32);
 s32 lookupVehicleStateCode(u8 *, s32);
 void setVehicleControlState(u8 *, u16);
-void func_80318C14(u8 *, s32);
+void setObjWord20(u8 *, s32);
 void func_802E756C(u8 *, s32);
 void setObjLevel(u8 *, s32);
 void setObjectPosition(u8 *, s32, s32, f32);
@@ -67,7 +67,7 @@ void setObjStatus(u8 *, s32);
                 func_802E4E24(vehicle, lookupVehicleStateCode(stage + 0x3350, 1), 1);
             }
             { u8 c = menuCursorFlags[0x4B]; setVehicleControlState(vehicle, (u16)(c + 1)); }
-            func_80318C14(vehicle, 0);
+            setObjWord20(vehicle, 0);
             func_802E756C(vehicle, 1);
             setObjLevel(vehicle, 4);
             setObjectPosition(vehicle, posX, posZ, posY);

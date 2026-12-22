@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK mtxCopy(M2C_UNK *, M2C_UNK *);
 f32 randomUnitFloat();
 M2C_UNK randomizeVehicleJitter(void *, f32);
-void *func_802AEE00(s32);
+void *getObjField6FBC(s32);
 M2C_UNK startSoundEmitter(s32, void *, M2C_UNK, s32, s32);
 M2C_UNK updateEmitterMtx(s32, void *, M2C_UNK *);
 s32 sumVarArgs(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -67,7 +67,7 @@ s32 func_8028A038(s8 *arg0, M2C_UNK arg1, f32 arg2) {
         var_s4 = (M2C_UNK *)((s8 *)var_s4 + 0x1DC);
     } while (var_s2 != 0x94C);
     mtxCopy(&sp9C, temp_s7);
-    if ((func_802AEE00(M2C_FIELD(arg0, s32 *, 0x1894)) != NULL) && (M2C_FIELD(func_802AEE00(M2C_FIELD(arg0, s32 *, 0x1894)), u8 *, 0x19B) != 1)) {
+    if ((getObjField6FBC(M2C_FIELD(arg0, s32 *, 0x1894)) != NULL) && (M2C_FIELD(getObjField6FBC(M2C_FIELD(arg0, s32 *, 0x1894)), u8 *, 0x19B) != 1)) {
         temp_v0 = sumVarArgs(0x1388, 0x2EE, 0x3E8, 0);
         temp_s0 = arg0 + 0x1898;
         var_s2_2 = temp_v0;

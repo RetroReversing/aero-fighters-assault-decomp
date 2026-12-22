@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void drawChanIfInRange(s32); /* matched callee */
 f32 getFrameTime(void); /* matched callee */
 s32 isButtonJustPressed(s32, s32); /* matched callee */
-u8 func_80291664(void *); /* matched callee */
+u8 getObjFlagByte2(void *); /* matched callee */
 void teardownStageState(u8 *); /* matched callee */
 M2C_UNK setChanRecord(M2C_UNK, u8 *);               /* extern */
 f64 getTimerSeconds(M2C_UNK);                         /* extern */
@@ -120,7 +120,7 @@ block_14:
                             M2C_FIELD(stage, u8 *, 0x3343) = 1U;
                         } else {
 block_23:
-                                        if (func_80291664(stage + 0x20) != 0) {
+                                        if (getObjFlagByte2(stage + 0x20) != 0) {
                                 copyObjMatrixFrom20(stage + 0x10, stage + 0x4DD4);
                             }
 block_25:

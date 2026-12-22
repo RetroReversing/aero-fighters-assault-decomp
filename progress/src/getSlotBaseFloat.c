@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 getSlotBaseFloat(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x32A8);
+/* Returns the float stored at offset 0x32A8 of a slot base block. */ f32 getSlotBaseFloat(void *slotBase) {
+    return M2C_FIELD(slotBase, f32 *, 0x32A8);
 }

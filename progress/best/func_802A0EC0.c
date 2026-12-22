@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 s32 allocEntityId(void); /* matched callee */
-s32 func_802AEE00(void *); /* matched callee */
+s32 getObjField6FBC(void *); /* matched callee */
 void setVehicleMoveTarget(u8 *,  s32,  f32); /* matched callee */
 void setObjFloat32AC(void *, f32); /* matched callee */
 void animQueueBegin(s32); /* matched callee */
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void animQueueEnd(s32); /* matched callee */
 void accumulateFadeTimer(f32); /* matched callee */
-u8 func_803173BC(void *); /* matched callee */
+u8 getObjByte19B(void *); /* matched callee */
 void getTargetElevation(void *, s32); /* matched callee */
 f32 getStatCurrent(void *); /* matched callee */
 void vehicleGetPosition(void *, s32, s32, s32); /* matched callee */
@@ -69,15 +69,15 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
 
     M2C_FIELD(arg0, f32 *, 0x1C) = (f32) (M2C_FIELD(arg0, f32 *, 0x1C) + arg2);
     if ((M2C_FIELD(arg0, f32 *, 0x1C) >= 15.0f) && (D_80324724 == 0)) {
-        if (func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
+        if (getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
             temp_s0 = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            computeHeadingDeltaToTarget(temp_s0, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            computeHeadingDeltaToTarget(temp_s0, getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_s2 = getAngleSectorEntry(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             temp_s0 = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            getApproxActorDistance((void *) temp_s0, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            getApproxActorDistance((void *) temp_s0, getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)));
             __repair_phase_temp_s0 = classifyAbsDistanceBand(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             temp_s0 = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            getTargetElevation((void *) temp_s0, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            getTargetElevation((void *) temp_s0, getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)));
             classifyOffsetBand(M2C_FIELD(arg0, u8 **, 0x14), unset_f0, &spE4, &spE0);
             animQueueBegin((s32) ((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             queueAnimClip((s8 *)M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x88, 0.05f, 1.0f);
@@ -141,7 +141,7 @@ s32 __repair_phase_temp_s0; s32 sp88 ;
     do {
         if (M2C_FIELD(((u8 *) (arg0) + var_s2 * 1), u8 *, 0x5AAC) != 0) {
             temp_s0_5 = (void *)((char *)arg0 + (s32)((var_s2 * 0x8D4) + 0xE94));
-            if ((func_803173BC(temp_s0_5) != 0) && (getStatCurrent(temp_s0_5) <= 0.0f)) {
+            if ((getObjByte19B(temp_s0_5) != 0) && (getStatCurrent(temp_s0_5) <= 0.0f)) {
                 M2C_FIELD(((u8 *) (arg0) + var_s2 * 1), u8 *, 0x5AAC) = 0U;
                 temp_s1_2 = (void *)(arg0); temp_s1_2 = (void *)((char *)temp_s1_2 + (s32)((var_s2 * 4)));
                 M2C_FIELD(arg0, f32 *, 0x5AC8) = (f32) (M2C_FIELD(arg0, f32 *, 0x5AC8) - 2.5f);

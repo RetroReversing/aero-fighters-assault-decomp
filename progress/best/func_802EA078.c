@@ -21,7 +21,7 @@ f32 getSlotBaseFloat();                      /* extern */
 s32 readSubObjField18C();                  /* extern */
 s32 getObjSubField18C();                  /* extern */
 s32 calcRecordScore();  /* extern */
-s32 func_803173BC(s32,  s32);       /* extern */
+s32 getObjByte19B(s32,  s32);       /* extern */
 f32 getStatCurrent(s32);                             /* extern */
 f32 getStatMax();       /* extern */
 extern u8 *D_80328244;
@@ -231,7 +231,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
                 if (temp_a0 != 0) {
                     sp48 = var_v1;
                     sp24 = var_a1;
-                    if (func_803173BC(temp_a0,  var_a1) == 0) {
+                    if (getObjByte19B(temp_a0,  var_a1) == 0) {
                         s32 sp4C_a1;
                         s32 wide_sum_a1;
                         sp4C_a1 = (((Rec_func_802EA078_arg0 *) arg0)->mE8); wide_sum_a1 = sp4C_a1 + 1;

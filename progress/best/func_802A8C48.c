@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80294E30(void *, s32); /* matched callee */
+void setObjField70(void *, s32); /* matched callee */
 void allocPoolObj(s32 *); /* matched callee */
 void allocPartPool(s32 *); /* matched callee */
 void allocPoolObjD8(s32 *); /* matched callee */
@@ -40,65 +40,37 @@ void allocWorldStateInto(s32 *); /* matched callee */
 void allocPoolObjectWithHeapFallback(void **); /* matched callee */
 void allocWorldStateLargeInto(s32 *); /* matched callee */
 void allocPoolObjectC(void **); /* matched callee */
-M2C_UNK allocSmallPool(s32 *, void *);               /* extern */
-M2C_UNK allocCraftObjMem(s32 *, void *);               /* extern */
-M2C_UNK allocPoolObjectD(s32 *, void *);               /* extern */
-M2C_UNK allocTinyPool(s32 *, void *);               /* extern */
-M2C_UNK allocCraftObj(s32 *, void *);               /* extern */
-M2C_UNK allocSmallPoolObj(void **, void *);             /* extern */
-M2C_UNK allocParticlePoolMem(s32 *, void *);               /* extern */
-s32 func_802CD7A0(void *, void *);                  /* extern */
-s32 func_802CD7C8(void *);                          /* extern */
-s32 func_802CD7D0(void *);                          /* extern */
+M2C_UNK allocSmallPool(s32 *);               /* extern */
+M2C_UNK allocCraftObjMem(s32 *);               /* extern */
+M2C_UNK allocPoolObjectD(s32 *);               /* extern */
+M2C_UNK allocTinyPool(s32 *);               /* extern */
+M2C_UNK allocCraftObj(s32 *);               /* extern */
+M2C_UNK allocSmallPoolObj(void **);             /* extern */
+M2C_UNK allocParticlePoolMem(s32 *);               /* extern */
+u8 getObjByte84(void *);                  /* extern */
+u8 getObjByte85(void *);                          /* extern */
+u8 getObjByte86(void *);                          /* extern */
 M2C_UNK setPoolObjFlag(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80313D84(s32, s32);                    /* extern */
+M2C_UNK setObjWord3F8(s32, s32);                    /* extern */
 extern u8 sGameMode;
 
 s32 func_802A8C48(u8 *arg0) {
-    s32 spBC ; s32 spB4 ;
-    s32 sp24 ; s32 temp_v0 ;
+    s32 spBC;
+    s32 temp_v0;
+    s32 spB4;
     s32 var_a0;
     u8 *var_v1;
-    s32 spA8 ; s32 spA0 ;
-    s32 sp9C ; s32 sp98 ;
-    void *sp94;
-    s32 sp90;
-    void *sp8C;
-    s32 sp88;
-    void *sp84;
-    s32 sp80;
-    void *sp7C;
-    s32 sp78;
-    void *sp74;
-    s32 sp70;
-    void *sp6C;
-    s32 sp68;
-    void *sp64;
-    s32 sp60;
-    void *sp5C;
-    s32 sp58;
-    void *sp54;
-    s32 sp50;
-    void *sp4C;
-    s32 sp48 ; s32 sp44 ;
-    s32 sp40 ; s32 sp3C ;
-    void *sp38;
-    s32 sp34 ; s32 sp30 ;
-    s32 sp2C ; s32 sp28 ;
-    u32 temp;
-    u8 *__base_D_8032AA80;
+    s32 spA8;
+    s32 padA4;
+    s32 spA0;
+    s32 sp9C; s32 sp98;
+    void *sp94; s32 sp90; void *sp8C; s32 sp88; void *sp84; s32 sp80; void *sp7C; s32 sp78;
+    void *sp74; s32 sp70; void *sp6C; s32 sp68; void *sp64; s32 sp60; void *sp5C; s32 sp58;
+    void *sp54; s32 sp50; void *sp4C; s32 sp48; s32 sp44; s32 sp40; s32 sp3C; void *sp38;
+    s32 sp34; s32 sp30; s32 sp2C; s32 sp28; s32 sp24;
 
-    __base_D_8032AA80 = &sGameMode;
-
-    temp = (u32) ((*__base_D_8032AA80) - 1);
-    if (temp < 0x22U) {
-        switch ((*__base_D_8032AA80)) {
-case 0: break;
-                       /* switch 1 */
-case 35: goto switch_1_35;
-case 36: goto switch_1_36;
-case 37: goto switch_1_37;
-case 38: goto switch_1_38;
+    {
+        switch (sGameMode) {
         case 31:                                    /* switch 1 */
             allocPoolObj(&spA8);
             spBC = spA8;
@@ -215,38 +187,38 @@ case 38: goto switch_1_38;
             setPoolObjFlag((s32) sp4C, 0);
             break;
         case 9:                                     /* switch 1 */
-            allocSmallPool(&sp48, arg0);
+            allocSmallPool(&sp48);
             spBC = sp48;
             setPoolObjFlag(sp48, 0);
             break;
         case 11:                                    /* switch 1 */
-            allocCraftObjMem(&sp44, arg0);
+            allocCraftObjMem(&sp44);
             spBC = sp44;
             setPoolObjFlag(sp44, 0);
             break;
         case 26:                                    /* switch 1 */
-            allocPoolObjectD(&sp40, arg0);
+            allocPoolObjectD(&sp40);
             spBC = sp40;
             setPoolObjFlag(sp40, 0);
             break;
         case 34:                                    /* switch 1 */
-            allocTinyPool(&sp3C, arg0);
+            allocTinyPool(&sp3C);
             spBC = sp3C;
             setPoolObjFlag(sp3C, 0);
             break;
         case 15:                                    /* switch 1 */
-            allocCraftObj(&spB4, arg0);
+            allocCraftObj(&spB4);
             spBC = spB4;
             setPoolObjFlag(spB4, 0);
             break;
         case 12:                                    /* switch 1 */
-            allocSmallPoolObj(&sp38, arg0);
-            func_80294E30(sp38, func_802CD7C8(arg0 + 0x32BC));
+            allocSmallPoolObj(&sp38);
+            setObjField70(sp38, getObjByte85(arg0 + 0x32BC));
             spBC = sp38;
             setPoolObjFlag((s32) sp38, 0);
             break;
         case 13:                                    /* switch 1 */
-            temp_v0 = func_802CD7A0(arg0 + 0x32BC, arg0);
+            temp_v0 = getObjByte84(arg0 + 0x32BC);
             var_a0 = 2;
             M2C_FIELD(arg0, s32 *, 0x8B4) = 0;
             M2C_FIELD(arg0, s32 *, 0x8B8) = 0;
@@ -260,37 +232,33 @@ case 38: goto switch_1_38;
                 var_v1 += 0x10;
             } while (var_a0 != 0xA);
             switch (temp_v0) {                      /* switch 2 */
-case 16:
-switch_1_35:
             case 1:                                 /* switch 2 */
                 allocAuxPool(&sp34);
                 spBC = sp34;
-                (*__base_D_8032AA80) = 0xD;
+                sGameMode = 0xD;
                 break;
-switch_1_36:
             case 2:                                 /* switch 2 */
                 allocVehiclePool(&sp30);
                 spBC = sp30;
-                (*__base_D_8032AA80) = 0xD;
+                sGameMode = 0xD;
                 break;
-switch_1_37:
             case 3:                                 /* switch 2 */
                 allocWorldPool(&sp2C);
                 spBC = sp2C;
-                (*__base_D_8032AA80) = 0xD;
+                sGameMode = 0xD;
                 break;
-switch_1_38:
             case 4:                                 /* switch 2 */
                 allocBigPoolObj(&sp28);
                 spBC = sp28;
-                (*__base_D_8032AA80) = 0xD;
+                sGameMode = 0xD;
                 break;
+            case 5: break;
             }
             setPoolObjFlag(spBC, 1);
             break;
         case 14:                                    /* switch 1 */
-            allocParticlePoolMem(&sp24, arg0);
-            func_80313D84(sp24, func_802CD7D0(arg0 + 0x32BC));
+            allocParticlePoolMem(&sp24);
+            setObjWord3F8(sp24, getObjByte86(arg0 + 0x32BC));
             spBC = sp24;
             break;
         }

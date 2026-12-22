@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void mtxCopy(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
-f32 func_802D2574(void *); /* matched callee */
+f32 getObjFloat10(void *); /* matched callee */
 f32 getStageMaxValue();           /* extern */
 s32 checkSightLineHit(); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
@@ -75,7 +75,7 @@ void func_802DFB18(u8 *arg0, f32 arg1, void *arg2) {
     mtxGetPosAndAngles(&sp118, &sp174, &sp174, &sp174, &sp168, &sp164, &sp160);
     sp15C = (sp168 - sp170) * arg1;
     sp158 = (sp164 - sp16C) * arg1;
-    M2C_FIELD(arg0, f32 *, 0xA8) = func_802D2574(M2C_FIELD(arg0, M2C_UNK **, 0xC));
+    M2C_FIELD(arg0, f32 *, 0xA8) = getObjFloat10(M2C_FIELD(arg0, M2C_UNK **, 0xC));
     sp7C = (s32) sGameMode;
     sp78 = M2C_FIELD(gVehicleManager, s32 *, 0x7168);
     if (M2C_FIELD(arg0, u8 *, 0x1D) != 0) {

@@ -12,7 +12,7 @@ s32 setObjByte90(void *, s32);             /* extern */
 s32 setMountYawRange(void *, f32);             /* extern */
 s32 setMountPitchRange(void *, f32);             /* extern */
 s32 setMountRollRange(void *, f32);             /* extern */
-s32 func_802C57BC(void *, s32);             /* extern */
+s32 setObjField18C(void *, s32);             /* extern */
 s32 setObjByte1C(void *, s32);             /* extern */
 s32 storePathPoint(void *, s32, f32, f32, f32); /* extern */
 s32 setObjFloat1B0(void *, f32);             /* extern */
@@ -117,7 +117,7 @@ extern f32 D_8033EA4C;
     setMountYawRange(partObj, 10.0f);
     setMountPitchRange(partObj, 10.0f);
     setMountRollRange(partObj, -10.0f);
-    func_802C57BC(partObj, 0x3E8);
+    setObjField18C(partObj, 0x3E8);
     setObjByte90(partObj, 2);
     math_mtx4Identity(&partMtx);
     temp_a0_5 = boss + 0x9F4;
@@ -126,7 +126,7 @@ extern f32 D_8033EA4C;
     setMountYawRange(partObj, 10.0f);
     setMountPitchRange(partObj, 10.0f);
     setMountRollRange(partObj, -10.0f);
-    func_802C57BC(partObj, 0x3E8);
+    setObjField18C(partObj, 0x3E8);
     setObjByte90(partObj, 2);
     sWarningPlayed = 0;
     do { temp_v0_7 = (*(void **)((char *)(boss) + 0x1A0)); } while (0);

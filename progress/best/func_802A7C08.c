@@ -1,4 +1,4 @@
-s32 func_80320CE0(void *);
+s32 getSlotFlagByte(void *);
 
 #define ELEM(B) (*(void **)((s8 *)arg0 + i * 4 + (B)))
 #define OBJ_VT(p) (*(s8 **)((s8 *)(p) + 0x7C))
@@ -8,7 +8,7 @@ s32 func_80320CE0(void *);
     if ((s32)*(u8 *)(arg0 + (CNT)) > 0) { \
         i = 0; \
         do { \
-            if (ELEM(B) != NULL && func_80320CE0(ELEM(B)) != 0) { \
+            if (ELEM(B) != NULL && getSlotFlagByte(ELEM(B)) != 0) { \
                 if (!((((s32 (*)(void *, s32, s32, void *))VT_FN(OBJ_VT(ELEM(B)), 0x24))((s8 *)ELEM(B) + VT_S16(OBJ_VT(ELEM(B)), 0x20), *(s32 *)(arg0 + 0x32A8), *(s32 *)(arg0 + 0x32B0), ELEM(B))) & 0xFF)) { \
                     ((void (*)(void *, s32))VT_FN(OBJ_VT(ELEM(B)), 0x2C))((s8 *)ELEM(B) + VT_S16(OBJ_VT(ELEM(B)), 0x28), 0); \
                 } \

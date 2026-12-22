@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 getTargetRange(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 8);
+/* Returns the target's range field (offset 0x8). */ f32 getTargetRange(void *target) {
+    return M2C_FIELD(target, f32 *, 8);
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802AEE00(s32);                             /* extern */
+s32 getObjField6FBC(s32);                             /* extern */
 f32 calcVehicleTargetAngle(s32);                             /* extern */
 f32 getApproxActorDistance(s32, s32);                        /* extern */
 extern f32 D_80341808;
@@ -23,7 +23,7 @@ s32 isTargetAimedAt(void *obj) {
     f32 angleDeg;
 
     angleDeg = calcVehicleTargetAngle(M2C_FIELD(obj, s32 *, 4)) * D_80341808;
-    if ((getApproxActorDistance(M2C_FIELD(obj, s32 *, 4), func_802AEE00(M2C_FIELD(obj, s32 *, 0))) * D_8034180C) < angleDeg) {
+    if ((getApproxActorDistance(M2C_FIELD(obj, s32 *, 4), getObjField6FBC(M2C_FIELD(obj, s32 *, 0))) * D_8034180C) < angleDeg) {
         return 0;
     }
     return 1;

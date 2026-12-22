@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 f32 getSlotBaseFloat(void *); /* matched callee */
 f32 getVehicleFrameTime(void *); /* matched callee */
-s32 func_802D2544(void *); /* matched callee */
+s32 getObjField0C0(void *); /* matched callee */
 void setObjRadius(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK applyAnimLine(s32, M2C_UNK, f32);           /* extern */
@@ -188,7 +188,7 @@ typedef struct {
         temp_v1 = (((Rec_func_8029A5B0_arg0 *) vehicle)->m1A0);
         M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x64)((((Rec_func_8029A5B0_temp_v1 *) temp_v1)->m60) + vehicle, emitMtx);
         syncVehicleEmitters(vehicle, emitMtx, baseMtx);
-        if ((func_802D2544((((Rec_func_8029A5B0_arg0 *) vehicle)->mC)) == 4) && ((((Rec_func_8029A5B0_arg0 *) vehicle)->m151E) == 0)) {
+        if ((getObjField0C0((((Rec_func_8029A5B0_arg0 *) vehicle)->mC)) == 4) && ((((Rec_func_8029A5B0_arg0 *) vehicle)->m151E) == 0)) {
             temp = sumVarArgs(0x1F4, 0xFA, 0);
             temp_a1 = vehicle + 0x1510;
             if (startSoundEmitter(gVehicleManager + 0x8F4, temp_a1, 0x20, temp, 0x38) != 0) {
@@ -196,7 +196,7 @@ typedef struct {
             }
             (((Rec_func_8029A5B0_arg0 *) vehicle)->m151E) = 1U;
         }
-        if (func_802D2544((((Rec_func_8029A5B0_arg0 *) vehicle)->mC)) == 0) {
+        if (getObjField0C0((((Rec_func_8029A5B0_arg0 *) vehicle)->mC)) == 0) {
             func_80317114(vehicle, 0x20, 0.793f, 0xFF, 0xFF);
         } else {
             func_80317114(vehicle, 0xFF, 1.0f, 0xFF, 0xFF);
@@ -223,14 +223,14 @@ typedef struct {
         do { syncVehicleEmitters(vehicle, emitMtx, baseMtx); } while (0);
         subObj = (((Rec_func_8029A5B0_arg0 *) vehicle)->m14C8);
         if (subObj != NULL) {
-            if (func_802D2544((((Rec_func_8029A5B0_temp_v0_3 *) subObj)->mC)) == 0) {
+            if (getObjField0C0((((Rec_func_8029A5B0_temp_v0_3 *) subObj)->mC)) == 0) {
                 func_80317114((((Rec_func_8029A5B0_arg0 *) vehicle)->m14C8), 0x20, 0.793f, 0xFF, 0xFF);
             } else {
                 func_80317114((((Rec_func_8029A5B0_arg0 *) vehicle)->m14C8), 0xFF, 1.0f, 0xFF, 0xFF);
             }
         }
     }
-    if ((func_802D2544((((Rec_func_8029A5B0_arg0 *) vehicle)->mC)) == 0) && ((((Rec_func_8029A5B0_arg0 *) vehicle)->m14B8) == 0) && ((((Rec_func_8029A5B0_arg0 *) vehicle)->m14B9) == 0)) {
+    if ((getObjField0C0((((Rec_func_8029A5B0_arg0 *) vehicle)->mC)) == 0) && ((((Rec_func_8029A5B0_arg0 *) vehicle)->m14B8) == 0) && ((((Rec_func_8029A5B0_arg0 *) vehicle)->m14B9) == 0)) {
         (((Rec_func_8029A5B0_arg0 *) vehicle)->m14B8) = 1U;
         (((Rec_func_8029A5B0_arg0 *) vehicle)->m14B4) = getSlotBaseFloat(gSlotBase);
         if (((((Rec_func_8029A5B0_arg0 *) vehicle)->m18)) == 0x28) {
@@ -253,7 +253,7 @@ typedef struct {
             applyEntityProps((((Rec_func_8029A5B0_arg0 *) vehicle)->m1518), 2, 0x10, 0);
         }
     }
-    if (func_802D2544((((Rec_func_8029A5B0_arg0 *) vehicle)->mC)) == 4) {
+    if (getObjField0C0((((Rec_func_8029A5B0_arg0 *) vehicle)->mC)) == 4) {
         ctrlObj = (((Rec_func_8029A5B0_arg0 *) vehicle)->mC);
         temp_v1 = (((Rec_func_8029A5B0_temp_v0_5 *) ctrlObj)->mD8);
         sideX = emitMtx[14] + (fastSin(M2C_FIELD(temp_v1, f32 (**)(void *), 0x4C)((((Rec_func_8029A5B0_temp_v1_3 *) temp_v1)->m48) + ctrlObj)) * 200.0f);

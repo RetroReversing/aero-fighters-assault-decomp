@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 getStatCurrent(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x4C);
+/* Returns the float at +0x4C of an object; used as its current stat value. */ f32 getStatCurrent(void *obj) {
+    return M2C_FIELD(obj, f32 *, 0x4C);
 }

@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 getVehicleFrameTime(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x32B0);
+/* Returns the float stored at offset 0x32B0 of a vehicle, used as its frame time. */ f32 getVehicleFrameTime(void *vehicle) {
+    return M2C_FIELD(vehicle, f32 *, 0x32B0);
 }

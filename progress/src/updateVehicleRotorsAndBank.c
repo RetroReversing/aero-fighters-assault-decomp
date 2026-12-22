@@ -3,7 +3,7 @@ extern f32 D_80341640[];
 
 void math_mtx4Identity(f32 *);
 void mtxCopy(void *, void *);
-f32 func_802D2574(void *);
+f32 getObjFloat10(void *);
 void mtxRotateAxis(f32 *, f32, u8);
 void uvDobjGetPosm(s32, s32, f32 *);
 void getEntityPartMatrix(s32, s32, f32 *);
@@ -38,7 +38,7 @@ void getEntityPartMatrix(s32, s32, f32 *);
             getEntityPartMatrix(*(s32 *)(vehicle + 4), 2, partMtx);
         }
     }
-    targetAngle = func_802D2574(vehicle + 0x1A4);
+    targetAngle = getObjFloat10(vehicle + 0x1A4);
     limit = *(f32 *)(vehicle + 0x694);
     bank = targetAngle - *(f32 *)(vehicle + 0x690);
     do { if (limit < bank) {

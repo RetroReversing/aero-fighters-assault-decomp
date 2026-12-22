@@ -1,4 +1,4 @@
-/* identical to func_802BCC2C (matched), with its names changed by decompdecomp */
+/* identical to getObjByte8 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,6 +13,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 getVehicleActive(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 8);
+/* Returns the active flag byte (+0x8) of a vehicle. */ u8 getVehicleActive(void *vehicle) {
+    return M2C_FIELD(vehicle, u8 *, 8);
 }

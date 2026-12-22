@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 void mtxCopy(void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-s32 func_802AECD8(void *); /* matched callee */
-s32 func_802AEE00(void *); /* matched callee */
+s32 getObjField6F00(void *); /* matched callee */
+s32 getObjField6FBC(void *); /* matched callee */
 void setVehicleMoveTarget(u8 *, s32, f32, f32, f32); /* matched callee */
 s32 classifyAbsDistanceBand(s32, f32); /* matched callee */
 void animQueueBegin(s32); /* matched callee */
@@ -91,15 +91,15 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
 
     M2C_FIELD(arg0, f32 *, 0x1C) = (f32) (M2C_FIELD(arg0, f32 *, 0x1C) + arg2);
     if ((M2C_FIELD(arg0, f32 *, 0x1C) >= 15.0f) && (D_8032ABF4 == 0)) {
-        if (func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
+        if (getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
             sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            getTargetElevation(sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            getTargetElevation(sp15C, getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)));
             classifyOffsetBand(M2C_FIELD(arg0, u8 **, 0x14), unset_f0, &sp164, &sp160);
             sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            computeHeadingDeltaToTarget((s32) sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            computeHeadingDeltaToTarget((s32) sp15C, getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_s1 = getAngleSectorEntry(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             sp15C = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            getApproxActorDistance(sp15C, func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            getApproxActorDistance(sp15C, getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_s0 = classifyAbsDistanceBand((s32) M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             animQueueBegin((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             temp_fs0 = D_80346B10;
@@ -139,8 +139,8 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
     }
     if (D_8032ABFC == 0) {
         math_mtx4Identity(&sp114);
-        if (func_802AECD8(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
-            temp_v0 = getVehicleObj(func_802AECD8(M2C_FIELD(arg0, u8 **, 0x14)));
+        if (getObjField6F00(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
+            temp_v0 = getVehicleObj(getObjField6F00(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0xD8);
             M2C_FIELD(temp_v1, M2C_UNK (**)(void *, f32 *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0, &sp114);
             temp_v0_2 = queryEntitySpheres(sp144,  sp148,  sp14C,  0x43C80000,  &spF8);

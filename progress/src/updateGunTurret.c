@@ -1,5 +1,5 @@
 void mtxCopy(void *, void *);
-f32 func_802D2574(void *);
+f32 getObjFloat10(void *);
 void math_mtx4Identity(float *);
 s32 mtxRotateAxis(f32 *, s32, s32);
 extern u8 sGameMode;
@@ -16,7 +16,7 @@ extern u8 sGameMode;
     void *vtblB;
 
     if (*(u8 *)(obj + 0x364) != 0) {
-        angle = func_802D2574(obj + 0x1A4);
+        angle = getObjFloat10(obj + 0x1A4);
         vtblA = *(void **)(obj + 0x27C);
         {
             f32 prod = -15.0f * dt;

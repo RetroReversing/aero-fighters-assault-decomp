@@ -29,7 +29,7 @@ s32 getObjectSlot(s32, M2C_UNK);                    /* extern */
 s32 getObjField18C(void *);                          /* extern */
 M2C_UNK updateObjectBursts(void *, f32, f32, M2C_UNK *, f32); /* extern */
 M2C_UNK actorDispatchMode(void *, f32, f32);            /* extern */
-M2C_UNK func_802C57BC(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjField18C(void *, M2C_UNK);             /* extern */
 M2C_UNK getChanPosition(M2C_UNK, f32 *, f32 *, f32 *); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 f32 approxLength3(f32, f32, f32);                   /* extern */
@@ -420,7 +420,7 @@ f32 __repair_var_fv0_2;
             }
             else if (M2C_FIELD(arg0, f32 *, 0x2B0) < sp348)
             {
-                func_802C57BC(sp30, 3);
+                setObjField18C(sp30, 3);
             }
         }
         if (M2C_FIELD(arg0, u8 *, 0x28E) == 2)
@@ -606,19 +606,19 @@ f32 __repair_var_fv0_2;
                 temp_a0_10 = arg0 + 0x94C;
                 if (M2C_FIELD(arg0, f32 *, 0x2C8) > 0.0f)
                 {
-                    func_802C57BC(temp_a0_10, 3);
+                    setObjField18C(temp_a0_10, 3);
                 }
                 else
                 {
-                    func_802C57BC(temp_a0_10, 0);
+                    setObjField18C(temp_a0_10, 0);
                 }
                 if (M2C_FIELD(arg0, f32 *, 0x2CC) > 0.0f)
                 {
-                    func_802C57BC(sp2C, 3);
+                    setObjField18C(sp2C, 3);
                 }
                 else
                 {
-                    func_802C57BC(sp2C, 0);
+                    setObjField18C(sp2C, 0);
                 }
             }
         }

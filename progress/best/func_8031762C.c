@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 s32 isButtonJustPressed(s32, s32, s32, s32);               /* extern */
 M2C_UNK mtxTranslateBy(s32, s32, s32, s32);          /* extern */
-s32 func_802AECD8(s32);                             /* extern */
+s32 getObjField6F00(s32);                             /* extern */
 void *getActiveVehicle(s32);                           /* extern */
-s32 func_802AEE00(s32);                             /* extern */
+s32 getObjField6FBC(s32);                             /* extern */
 M2C_UNK mtxGetPosAndAngles(s32, s32 *, s32 *, s32 *, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK mtxRotateAxis(s32, s32, M2C_UNK);           /* extern */
 s32 func_80319298(void);            /* extern */
@@ -141,11 +141,11 @@ block_27:
         temp_v0_2 = isButtonJustPressed(temp_a2_5, var_a3_4, temp_a2_5, var_a3_4);
         if (sp67 != 0) {
             if (*arg2 == 9) {
-                if (func_802AEE00(gVehicleManager) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0xE8) = func_802AEE00(gVehicleManager);
+                if (getObjField6FBC(gVehicleManager) != 0) {
+                    M2C_FIELD(arg0, s32 *, 0xE8) = getObjField6FBC(gVehicleManager);
                     M2C_FIELD(arg0, u8 *, 0xEC) = 0U;
-                } else if (func_802AECD8(gVehicleManager) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0xE8) = func_802AECD8(gVehicleManager);
+                } else if (getObjField6F00(gVehicleManager) != 0) {
+                    M2C_FIELD(arg0, s32 *, 0xE8) = getObjField6F00(gVehicleManager);
                     M2C_FIELD(arg0, u8 *, 0xEC) = 0U;
                 }
             } else {

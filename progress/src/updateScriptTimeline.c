@@ -21,9 +21,9 @@ void debugPrintf(s32 *);
 s32 getObjActiveFlag(s32);
 s32 getObjStateS16(s32);
 void func_8028FC18(s32, f32, f32);
-s32 func_80291664(s32);
+s32 getObjFlagByte2(s32);
 void advanceSpathFollower(s32);
-s32 func_80291818(s32);
+s32 getObjFlagByteC(s32);
 void *getActiveVehicle(s32);
 void checkScriptTimeout(void *);
 void buildTimelineMtx(void *, s32);
@@ -45,7 +45,7 @@ s32 func_802F8CD0(void *, void *);
   now = (f32) getTimerSeconds(0);
   sub = base + 0x20;
   elapsed = now - rec->field_0;
-  if ((func_80291664(sub) != 0) || (func_80291818(sub) != 0))
+  if ((getObjFlagByte2(sub) != 0) || (getObjFlagByteC(sub) != 0))
   {
     advanceSpathFollower(sub);
   }

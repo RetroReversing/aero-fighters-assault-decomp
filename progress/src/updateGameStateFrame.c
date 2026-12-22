@@ -6,13 +6,13 @@ M2C_UNK func_8029DF08(void *);
 M2C_UNK drawPauseMenu(void *, M2C_UNK);
 M2C_UNK drawScreenFrame(void *, M2C_UNK);
 s32 isObjFlagSet(void *);
-s32 func_802BCC2C(void *);
+s32 getObjByte8(void *);
 M2C_UNK drawTargetHud(void *, s32, s32, M2C_UNK);
 M2C_UNK func_802D7314(void *);
 M2C_UNK drawSubSlotOverlay(void *);
 s32 getVehicleActive(void *);
 M2C_UNK func_8031A79C(M2C_UNK);
-s32 func_80320CE0(void *);
+s32 getSlotFlagByte(void *);
 M2C_UNK math_mtx4Identity(void *);
 extern u8 sGameMode;
 
@@ -29,22 +29,22 @@ extern u8 sGameMode;
                 func_8021CEF8(activeSlot, 3, 0.0, 0);
             }
             for (idx = 0; idx < (s32) M2C_FIELD(state, u8 *, 0x6D44); idx++) {
-                if ((((void **)(state + 0x6CE0))[idx] != NULL) && (func_80320CE0(((void **)(state + 0x6CE0))[idx]) != 0)) {
+                if ((((void **)(state + 0x6CE0))[idx] != NULL) && (getSlotFlagByte(((void **)(state + 0x6CE0))[idx]) != 0)) {
                     M2C_FIELD(M2C_FIELD(((u8 **)(state + 0x6CE0))[idx], void **, 0x7C), M2C_UNK (**)(void *, void *), 0x1C)(((u8 **)(state + 0x6CE0))[idx] + M2C_FIELD(M2C_FIELD(((u8 **)(state + 0x6CE0))[idx], void **, 0x7C), s16 *, 0x18), ((u8 **)(state + 0x6CE0))[idx]);
                 }
             }
             for (idx = 0; idx < (s32) M2C_FIELD(state, u8 *, 0x6DA8); idx++) {
-                if ((((void **)(state + 0x6D48))[idx] != NULL) && (func_80320CE0(((void **)(state + 0x6D48))[idx]) != 0)) {
+                if ((((void **)(state + 0x6D48))[idx] != NULL) && (getSlotFlagByte(((void **)(state + 0x6D48))[idx]) != 0)) {
                     M2C_FIELD(M2C_FIELD(((u8 **)(state + 0x6D48))[idx], void **, 0x7C), M2C_UNK (**)(void *, void *), 0x1C)(((u8 **)(state + 0x6D48))[idx] + M2C_FIELD(M2C_FIELD(((u8 **)(state + 0x6D48))[idx], void **, 0x7C), s16 *, 0x18), ((u8 **)(state + 0x6D48))[idx]);
                 }
             }
             for (idx = 0; idx < (s32) M2C_FIELD(state, u8 *, 0x6E3C); idx++) {
-                if ((((void **)(state + 0x6E28))[idx] != NULL) && (func_80320CE0(((void **)(state + 0x6E28))[idx]) != 0)) {
+                if ((((void **)(state + 0x6E28))[idx] != NULL) && (getSlotFlagByte(((void **)(state + 0x6E28))[idx]) != 0)) {
                     M2C_FIELD(M2C_FIELD(((u8 **)(state + 0x6E28))[idx], void **, 0x7C), M2C_UNK (**)(void *, void *), 0x1C)(((u8 **)(state + 0x6E28))[idx] + M2C_FIELD(M2C_FIELD(((u8 **)(state + 0x6E28))[idx], void **, 0x7C), s16 *, 0x18), ((u8 **)(state + 0x6E28))[idx]);
                 }
             }
             for (idx = 0; idx < (s32) M2C_FIELD(state, u8 *, 0x6EE8); idx++) {
-                if ((((void **)(state + 0x6EE0))[idx] != NULL) && (func_80320CE0(((void **)(state + 0x6EE0))[idx]) != 0)) {
+                if ((((void **)(state + 0x6EE0))[idx] != NULL) && (getSlotFlagByte(((void **)(state + 0x6EE0))[idx]) != 0)) {
                     M2C_FIELD(M2C_FIELD(((u8 **)(state + 0x6EE0))[idx], void **, 0x7C), M2C_UNK (**)(void *, void *), 0x1C)(((u8 **)(state + 0x6EE0))[idx] + M2C_FIELD(M2C_FIELD(((u8 **)(state + 0x6EE0))[idx], void **, 0x7C), s16 *, 0x18), ((u8 **)(state + 0x6EE0))[idx]);
                 }
             }
@@ -68,7 +68,7 @@ extern u8 sGameMode;
         M2C_FIELD(state, f32 *, 0x7188) = (f32) M2C_FIELD(state, f32 *, 0x71C0);
         M2C_FIELD(state, f32 *, 0x71A4) = 80.0f;
         M2C_FIELD(state, f32 *, 0x71A8) = 8.0f;
-        if ((func_802BCC2C(state + 0x6368) != 0) && (isObjFlagSet(state) == 0)) {
+        if ((getObjByte8(state + 0x6368) != 0) && (isObjFlagSet(state) == 0)) {
             if ((M2C_FIELD(state, s32 *, 0x65B4) == 5) || (M2C_FIELD(state, s32 *, 0x65B4) == 0xB) || (M2C_FIELD(state, s32 *, 0x65B4) == 9)) {
                 drawTargetHud(state + 0x6368, M2C_FIELD(state, s32 *, 0x32A8), M2C_FIELD(state, s32 *, 0x32B0), 1);
             } else {

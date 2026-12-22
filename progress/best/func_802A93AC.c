@@ -16,11 +16,11 @@ void *findPoolObjectByKind();
 s32 func_802AB800();
 s32 handleTargetDefeat();
 s32 handleVehicleEvent();
-s32 func_802D258C();
-s32 func_802D2594();
+s32 getObjByte1C();
+s32 getObjByte1D();
 s32 getVehicleActive();
 s32 getVehicleObj();
-s32 func_8031877C();
+s32 getObjWord14();
 
 s32 func_802A93AC(u8 *arg0, s32 arg1, u32 *arg2, f32 arg3, s32 arg4, s32 arg5, u8 arg6) {
     void *sp5C;
@@ -62,7 +62,7 @@ s32 func_802A93AC(u8 *arg0, s32 arg1, u32 *arg2, f32 arg3, s32 arg4, s32 arg5, u
         {
 loop_3:
             temp_v0 = M2C_FIELD(arg0, s32 **, 0x6FBC);
-            if ((temp_v0 != NULL) && (temp_v1 = M2C_FIELD(temp_v0, s32 **, 0x1A0), (M2C_FIELD(temp_v1, s32 (**)(void *, u32), 0x8C)(M2C_FIELD(temp_v1, s16 *, 0x88) + temp_v0, *(u32 *)var_s4) != 0)) && (func_8031877C(M2C_FIELD(arg0, s32 **, 0x6FBC)) != arg5))
+            if ((temp_v0 != NULL) && (temp_v1 = M2C_FIELD(temp_v0, s32 **, 0x1A0), (M2C_FIELD(temp_v1, s32 (**)(void *, u32), 0x8C)(M2C_FIELD(temp_v1, s16 *, 0x88) + temp_v0, *(u32 *)var_s4) != 0)) && (getObjWord14(M2C_FIELD(arg0, s32 **, 0x6FBC)) != arg5))
             {
                 if (arg3 != 0.0f)
                 {
@@ -109,7 +109,7 @@ loop_3:
                     {
                         temp_a0 = (void *) ((0x365C) + (s32) arg0);
                         sp5C = temp_a0;
-                        if (((func_8031877C(temp_a0) == 4) && (arg5 != 2) && (arg5 != 4)) || ((func_8031877C(sp5C) == 3) && (arg5 != 1) && (arg5 != 3)))
+                        if (((getObjWord14(temp_a0) == 4) && (arg5 != 2) && (arg5 != 4)) || ((getObjWord14(sp5C) == 3) && (arg5 != 1) && (arg5 != 3)))
                         {
                             if (arg3 != 0.0f)
                             {
@@ -127,7 +127,7 @@ loop_3:
                     else
                     {
                         temp_v0_6 = findPoolObjectByKind(arg0, *(u32 *)var_s4 & 0xFFFFFF);
-                        if ((temp_v0_6 != NULL) && (((func_8031877C(temp_v0_6) == 2) && (arg5 != 2) && (arg5 != 4)) || ((func_8031877C(temp_v0_6) == 1) && (arg5 != 1) && (arg5 != 3)) || ((func_8031877C(temp_v0_6) == 5) && (arg5 != 5))))
+                        if ((temp_v0_6 != NULL) && (((getObjWord14(temp_v0_6) == 2) && (arg5 != 2) && (arg5 != 4)) || ((getObjWord14(temp_v0_6) == 1) && (arg5 != 1) && (arg5 != 3)) || ((getObjWord14(temp_v0_6) == 5) && (arg5 != 5))))
                         {
                             if (arg3 != 0.0f)
                             {
@@ -139,7 +139,7 @@ loop_3:
                             {
                               var_s1 = 0;
                             }
-                            if ((func_8031877C(temp_v0_6) == 1) && ((arg5 == 2) || (arg5 == 4)))
+                            if ((getObjWord14(temp_v0_6) == 1) && ((arg5 == 2) || (arg5 == 4)))
                             {
                                 handleVehicleEvent(arg0, temp_v0_6, arg5);
                                 handleTargetDefeat(arg0, temp_v0_6, arg5);
@@ -153,7 +153,7 @@ loop_3:
                                     M2C_FIELD(temp_v0_7, s32 *, 0x8B4) += 1;
                                 }
                             }
-                            if ((func_802D258C(getVehicleObj(temp_v0_6)) != 0) || (func_802D2594(getVehicleObj(temp_v0_6)) != 0))
+                            if ((getObjByte1C(getVehicleObj(temp_v0_6)) != 0) || (getObjByte1D(getVehicleObj(temp_v0_6)) != 0))
                             {
                                 temp_v0_3 = 3;
                             }

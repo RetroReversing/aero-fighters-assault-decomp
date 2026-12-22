@@ -1,8 +1,8 @@
 void storeHvrPathPoint(void *, s32, f32, f32, f32);
 void setVehicleState(void *, s32);
-void func_80318E7C(void *, s32);
-void func_80318E84(void *, s32);
-void func_80318E94(void *, s32);
+void setObjWord2C(void *, s32);
+void setVehicleWord30(void *, s32);
+void setObjWord34(void *, s32);
 void setVehicleVelocityChecked(void *, f32);
 s32 addToSlotTable(s32, void *);
 s32 initHvrTank(void *);
@@ -96,9 +96,9 @@ s32 setObjectAngle(void *, f32);
         tankClass = *(void **)(tankBase + 0xDAC);
         ((void (*)(void *, s32))(*(s32 *)((u8 *)tankClass + 0xB4)))(*(s16 *)((u8 *)tankClass + 0xB0) + tankBase + 0xC0C, 5);
         setVehicleVelocityChecked(tank, 20.0f);
-        func_80318E7C(tank, 0);
-        func_80318E84(tank, 0);
-        func_80318E94(tank, 0);
+        setObjWord2C(tank, 0);
+        setVehicleWord30(tank, 0);
+        setObjWord34(tank, 0);
         setVehicleState(tank, 4);
         addToSlotTable(*(s32 *)(boss + 0x14), tank);
     }

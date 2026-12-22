@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_802E6E74(void *); /* matched callee */
+f32 getObjFloat78Dup(void *); /* matched callee */
 f32 getStatCurrent(void *); /* matched callee */
 f32 getStatMax(void *); /* matched callee */
 void vehicleGetPosition(void *, s32, s32, s32); /* matched callee */
-s32 func_8031877C(void *); /* matched callee */
+s32 getObjWord14(void *); /* matched callee */
 s32 getVehicleState(void *); /* matched callee */
-u8 func_80319218(void *); /* matched callee */
+u8 getObjByte1CDup(void *); /* matched callee */
 f32 getApproxActorDistance(void *, void *);             /* extern */
 extern f32 D_80341764;
 
@@ -53,7 +53,7 @@ s32 func_802BA0B4(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 
         return 0;
     }
     *arg3 = (s32) ((temp_fv1 * 144.0f) + 160.0f);
-    *arg4 = (s32) ((temp_fa0 * 104.0f) + 120.0f); sp34 = func_8031877C(arg2); sp30 = getVehicleState(arg2); temp_fa0 = D_80341764;
+    *arg4 = (s32) ((temp_fa0 * 104.0f) + 120.0f); sp34 = getObjWord14(arg2); sp30 = getVehicleState(arg2); temp_fa0 = D_80341764;
     var_v1 = sp34;sp34=0;
     var_a2 = 0;
     temp = temp_fa0 - 1.0f;
@@ -66,7 +66,7 @@ s32 func_802BA0B4(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 
     temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 4);
     if (temp_a0 != NULL) {
         sp34 = var_v1;
-        sp34 = func_8031877C(temp_a0);
+        sp34 = getObjWord14(temp_a0);
         var_a2_2 = sp34;
         if (sp34 == 4) {
             var_a2_2 = 2;
@@ -77,7 +77,7 @@ s32 func_802BA0B4(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 
         sp34 = var_v1;
         sp28 = getApproxActorDistance(M2C_FIELD(arg0, M2C_UNK **, 4), arg2);
         temp_fa0 = sp28;
-        temp = func_802E6E74(M2C_FIELD(arg0, M2C_UNK **, 4));
+        temp = getObjFloat78Dup(M2C_FIELD(arg0, M2C_UNK **, 4));
         var_a2 = var_a2_2;
     }
     if (var_v1 != var_a2) {
@@ -85,7 +85,7 @@ s32 func_802BA0B4(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 
         sp2C = var_a2;
         sp28 = temp_fa0;
         sp28 = temp;
-        if (func_80319218(arg2) != 0) {
+        if (getObjByte1CDup(arg2) != 0) {
             if (temp_fa0 > 500.0f) {
                 return var_a2;
             }

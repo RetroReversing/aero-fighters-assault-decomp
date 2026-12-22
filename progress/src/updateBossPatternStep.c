@@ -4,7 +4,7 @@ void uvDobjGetPosm(s32, s32, void *);
 void uvDobjSetFlags(s32, s32);
 s32 spawnBossPart(s32, s32, s32, s32);
 void setBossPattern(void *, s32, f32, void *);
-void func_802D6EA0(void *);
+void clearObjByteE0(void *);
 extern u8 D_8032B564[];
 extern u8 D_8032B57C[];
 extern u8 sBossStepStateTable[];
@@ -47,7 +47,7 @@ extern f32 kPi;
             *(f32 *)(boss + 0xDCC) = 0.0f;
         } else {
             *(f32 *)(boss + 0xDC4) = kPi;
-            func_802D6EA0(boss + 0x1A4);
+            clearObjByteE0(boss + 0x1A4);
         }
         *(f32 *)(boss + 0xDBC) = 0.0f;
         *(f32 *)(boss + 0xDC0) = (f32)D_8032B57C[boss[0xDBA]];

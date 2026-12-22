@@ -26,7 +26,7 @@ void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
 void setMountRange(void *, f32); /* matched callee */
-void func_802C57BC(void *, s32); /* matched callee */
+void setObjField18C(void *, s32); /* matched callee */
 void setMountTurnRate(void *, f32); /* matched callee */
 void setObjByte1C(void *, unsigned char); /* matched callee */
 void setObjByteE4(void *, unsigned short); /* matched callee */
@@ -224,7 +224,7 @@ typedef struct {
     setMountYawRange((boss + 0x490), 15.0f);
     setMountPitchRange((boss + 0x490), 90.0f);
     setMountRollRange((boss + 0x490), -90.0f);
-    func_802C57BC((boss + 0x490), 3);
+    setObjField18C((boss + 0x490), 3);
     setMountTurnRate((boss + 0x490), 0.5f);
     
     initWeaponMount((boss + 0x624), 0xB, sp40_rows[0], 1);
@@ -248,7 +248,7 @@ typedef struct {
     setMountYawRange((boss + 0x94C), 15.0f);
     setMountPitchRange((boss + 0x94C), 90.0f);
     setMountRollRange((boss + 0x94C), -90.0f);
-    func_802C57BC((boss + 0x94C), 3);
+    setObjField18C((boss + 0x94C), 3);
     setMountTurnRate((boss + 0x94C), 0.2f);
     
     initWeaponMount((boss + 0xAE0), 0x2D, sp40_rows[0], 1);
@@ -256,7 +256,7 @@ typedef struct {
     setMountYawRange((boss + 0xAE0), 15.0f);
     setMountPitchRange((boss + 0xAE0), 90.0f);
     setMountRollRange((boss + 0xAE0), -90.0f);
-    func_802C57BC((boss + 0xAE0), 3);
+    setObjField18C((boss + 0xAE0), 3);
     setMountTurnRate((boss + 0xAE0), 0.2f);
     
     initWeaponMount((boss + 0xC74), 0x16, sp40_rows[0], 1);
@@ -264,7 +264,7 @@ typedef struct {
     setMountYawRange((boss + 0xC74), 15.0f);
     setMountPitchRange((boss + 0xC74), 90.0f);
     setMountRollRange((boss + 0xC74), -90.0f);
-    func_802C57BC((boss + 0xC74), 0x3E8);
+    setObjField18C((boss + 0xC74), 0x3E8);
     setMountTurnRate((boss + 0xC74), 5.0f);
     setObjByte90((boss + 0xC74), 2U);
     spawnBossPart((((Rec_func_802BF998_arg0 *) boss)->m2E8), (((Rec_func_802BF998_arg0 *) boss)->m4), 4, 1);

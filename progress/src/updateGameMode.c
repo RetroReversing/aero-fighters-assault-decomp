@@ -1,7 +1,7 @@
 void setSubSlotState(void *, unsigned short); /* matched callee */
 s16 getObjModelId(void *); /* matched callee */
 void setupStageViewport(u8 *); /* matched callee */
-s16 func_802FB12C(void *); /* matched callee */
+s16 getObjHalf54(void *); /* matched callee */
 s32 getStatusFlagCode(void); /* matched callee */
 s32 getFurthestStageIndex(void); /* matched callee */
 void setCraftSelectCodeFromKey(s32); /* matched callee */
@@ -56,7 +56,7 @@ typedef struct {
     setupStageViewport(obj);
     if ((((Rec_func_802B1468_arg0 *) obj)->m3344) == 0) {
         s32 mode = sGameMode;
-        (((Rec_func_802B1468_arg0 *) obj)->m362A) = func_802FB12C(obj + 0x3350);
+        (((Rec_func_802B1468_arg0 *) obj)->m362A) = getObjHalf54(obj + 0x3350);
         if ((mode != 0xC) && (mode != 0xD) && (mode != 0xE)) {
             switch (((Rec_func_802B1468_arg0 *) obj)->m362A) {
             case 0x6D:

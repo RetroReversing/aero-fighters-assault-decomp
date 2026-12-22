@@ -2,7 +2,7 @@ s32 applySpriteProps(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_802333A0(s32);
 s32 allocObjSpriteIds(void *);
 s32 initPlainSpriteIds(void *);
-s32 func_802EB210(void *);
+s32 noopCallbackWithOneArgDup(void *);
 s32 initSpriteIds(void *);
 s32 func_802F62C8(void *, s32);
 s32 initObjSubWithTimer(void *, s32, s32, f32);
@@ -58,7 +58,7 @@ s32 func_802F7444(u8 *arg0, s32 arg1) {
         initPlainSpriteIds(arg0);
         break;
     case 1:
-        func_802EB210(arg0);
+        noopCallbackWithOneArgDup(arg0);
         break;
     case 2:
         initSpriteIds(arg0);

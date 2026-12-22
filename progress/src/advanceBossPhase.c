@@ -7,7 +7,7 @@ extern u8 *gVehicleManager;
 
 void debugPrintf(void *a0);
 void setBossPattern(void *a0, s32 a1, f32 a2, void *a3);
-void func_802D6EA0(void *a0);
+void clearObjByteE0(void *a0);
 void animQueueBegin(void *a0);
 void queueAnimClip(void *a0, s32 a1, f32 a2, f32 a3);
 void animQueueEnd(void *a0);
@@ -35,7 +35,7 @@ void animQueueEnd(void *a0);
         } else if (boss[0xDB9] == 4) {
             setBossPattern(boss + 0x1A4, 2, 1000.0f, D_8032B630);
         } else {
-            func_802D6EA0(boss + 0x1A4);
+            clearObjByteE0(boss + 0x1A4);
         }
         *(f32 *)(boss + 0xDBC) = 0.0f;
         *(f32 *)(boss + 0xDC0) = (f32)sPhaseDurationTable[boss[0xDBA]];

@@ -1,5 +1,5 @@
 void setTextFontIndex(s32);
-void func_802EA070(char *, int);
+void setObjByte1CA(char *, int);
 s32 tickSoundEmitter(s32);
 void setTextRgba(u8, u8, u8, u8);
 s32 drawTextAt(s32, s32, u8 *);
@@ -25,7 +25,7 @@ extern u8 D_803287D8[];
         if (*(s32 *)(counter + 0x158) > 0) {
             *(s32 *)(counter + 0x158) = shownCount - targetCount;
         }
-        func_802EA070(counter, counterId);
+        setObjByte1CA(counter, counterId);
     }
     if (shownCount == targetCount) {
         formatText(text, D_803287D4, finalCount);

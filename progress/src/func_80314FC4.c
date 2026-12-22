@@ -6,7 +6,7 @@ void mtxTranslateBy(void *, f32, f32, f32);
 s32 spawnBossPart(s32, s32, s32, s32);
 void setSubObjMatrix(void *, void *);
 void setBossPattern(void *, s32, f32, void *);
-void func_802D6EA0(void *);
+void clearObjByteE0(void *);
 void math_mtx4Identity(void *);
 extern u8 sBossStepStateTable[];
 extern u8 sBossStateTimeTable[];
@@ -45,7 +45,7 @@ void func_80314FC4(u8 *boss) {
         if (boss[0xDB9] == 7) {
             setBossPattern(boss + 0x1A4, 3, 0.0f, 0);
         } else {
-            func_802D6EA0(boss + 0x1A4);
+            clearObjByteE0(boss + 0x1A4);
         }
         if (boss[0xDB9] == 3) {
             *(f32 *)(boss + 0xDC4) = D_80347304;

@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setMarkerMode(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x190) = arg1;
+/* Sets the marker's mode field at +0x190. */ void setMarkerMode(void *marker, s32 mode) {
+    M2C_FIELD(marker, s32 *, 0x190) = mode;
 }

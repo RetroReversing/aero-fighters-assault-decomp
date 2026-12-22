@@ -6,11 +6,11 @@ void setMountYawRange(void *, f32);
 void setMountPitchRange(void *, f32);
 void setMountRollRange(void *, f32);
 void setMountRange(void *, f32);
-void func_802C57BC(void *, s32);
+void setObjField18C(void *, s32);
 void setMountTurnRate(void *, f32);
 void setObjFlagByte(void *, char);
 void setObjBoundsRadius(void *, f32);
-void func_80318E7C(void *, s32);
+void setObjWord2C(void *, s32);
 void math_mtx4Identity(float *);
 s32 uvDobjSetModel(s32, s32);
 s32 uvDobjSetFlags(s32, s32);
@@ -99,7 +99,7 @@ Ldone:
     vtbl = *(u8 **)(actor + 0x1A0);
     M2C_FIELD(vtbl, void (**)(void *, s32), 0xB4)(*(s16 *)(vtbl + 0xB0) + actor, 5);
     setObjBoundsRadius(actor, scaleCoinValue(duration, M2C_FIELD(actor, s32 *, 0x14), 0));
-    func_80318E7C(actor, 0);
+    setObjWord2C(actor, 0);
     M2C_FIELD(actor, f32 *, 0x690) = 0.0f;
     M2C_FIELD(actor, f32 *, 0x69C) = M2C_FIELD(actor, f32 *, 0x698) = 0.01f;
     M2C_FIELD(actor, f32 *, 0x694) = 0.0f;
@@ -111,13 +111,13 @@ Ldone:
     setMountRollRange(actor + 0x364, -75.0f);
     setMountRange(actor + 0x364, 750.0f);
     if (motionId == 0x54) {
-        func_802C57BC(actor + 0x364, 0);
+        setObjField18C(actor + 0x364, 0);
     }
     initWeaponMount(actor + 0x4F8, 0x2C, mtx, M2C_FIELD(actor, s32 *, 0x14));
     if ((motionId == 0x69) || (motionId == 0x54)) {
-        func_802C57BC(actor + 0x4F8, 0);
+        setObjField18C(actor + 0x4F8, 0);
     } else {
-        func_802C57BC(actor + 0x4F8, 0x3E8);
+        setObjField18C(actor + 0x4F8, 0x3E8);
     }
     setMountTurnRate(actor + 0x4F8, 4.0f);
     setMountYawRange(actor + 0x4F8, 180.0f);

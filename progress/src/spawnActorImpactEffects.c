@@ -11,7 +11,7 @@ void mtxTranslateBy(void *, f32, f32, f32);
 void setObjFloatC8(void *, f32);
 void scaleChildObjIfKind1(void *, f32);
 void *spawnEffectDobj(s32, void *, s32, f32, f32, f32, s32, s32, s32);
-s32 func_8031877C(void *);
+s32 getObjWord14(void *);
 void setObjEffectKind(void *, s32, s32);
 void func_802AB668(s32, s32);
 void *getObjectSlot(s32, s32);
@@ -43,10 +43,10 @@ extern f32 D_80341AE8;
         setObjFloatC8(effectC, 4.0f);
     }
     func_802AB668(M2C_FIELD(actor, s32 *, 0), M2C_FIELD(actor, s32 *, 0x8C));
-    if ((getObjectSlot(M2C_FIELD(actor, s32 *, 0), 1) != NULL) && (func_8031877C(getObjectSlot(M2C_FIELD(actor, s32 *, 0), 1)) == M2C_FIELD(actor, s32 *, 0x8C))) {
+    if ((getObjectSlot(M2C_FIELD(actor, s32 *, 0), 1) != NULL) && (getObjWord14(getObjectSlot(M2C_FIELD(actor, s32 *, 0), 1)) == M2C_FIELD(actor, s32 *, 0x8C))) {
         M2C_FIELD(getObjectSlot(M2C_FIELD(actor, s32 *, 0), 1), s8 *, 0xF9) = 1;
     }
-    if ((getObjectSlot(M2C_FIELD(actor, s32 *, 0), 2) != NULL) && (func_8031877C(getObjectSlot(M2C_FIELD(actor, s32 *, 0), 2)) == M2C_FIELD(actor, s32 *, 0x8C))) {
+    if ((getObjectSlot(M2C_FIELD(actor, s32 *, 0), 2) != NULL) && (getObjWord14(getObjectSlot(M2C_FIELD(actor, s32 *, 0), 2)) == M2C_FIELD(actor, s32 *, 0x8C))) {
         M2C_FIELD(getObjectSlot(M2C_FIELD(actor, s32 *, 0), 2), s8 *, 0xF9) = 1;
     }
     M2C_FIELD(actor, f32 *, 0xF4) = value;

@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getVehicleState(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+/* Returns the state word (offset 0x18) of a vehicle. */ s32 getVehicleState(void *vehicle) {
+    return M2C_FIELD(vehicle, s32 *, 0x18);
 }

@@ -1,6 +1,6 @@
 f32 randomFloat();
 f32 angleDelta(f32, f32);
-f32 func_802D25D8(s32);
+f32 getObjFloat6C(s32);
 f32 getTargetBearing(void *, s32);
 f32 getVehicleElevation(void *, s32);
 f32 objDistanceToTarget(void *, s32);
@@ -102,7 +102,7 @@ void func_802E2164(void *arg0, s32 arg1, f32 arg2)
       *((f32 *) (((char *) arg0) + 0x5CC)) = (f32) (*((f32 *) (((char *) arg0) + 0xAC)));
     }
     sp2C = (angleDelta(*((f32 *) (((char *) arg0) + 0x110)), sp38) * arg2) + ((*((f32 *) (((char *) arg0) + 0x10C))) * ((0, 5.0f)));
-    temp_fv0 = func_802D25D8(*((s32 *) (((char *) arg0) + 0xC)));
+    temp_fv0 = getObjFloat6C(*((s32 *) (((char *) arg0) + 0xC)));
     *((f32 *) (((char *) arg0) + 0x110)) = sp38;
     temp_fv1 = (-sp2C) / temp_fv0;
     *((f32 *) (((char *) arg0) + 0x9C)) = temp_fv1;

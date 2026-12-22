@@ -11,7 +11,7 @@ void setVehicleVelocity(void *, f32); /* matched callee */
 void setObjFloat1B0(void *, f32); /* matched callee */
 void setObjBoundsRadius(void *, f32); /* matched callee */
 void setVehicleState(void *, s32); /* matched callee */
-void func_80318E7C(void *, s32); /* matched callee */
+void setObjWord2C(void *, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 s32 uvDobjSetModel(s32, s32);                    /* extern */
 void uvDobjSetFlags(s32, s32);                /* extern */
@@ -74,6 +74,6 @@ extern s32 D_8032AB68;
     *(f32 *)(tank + 0x44) = hitRadius;
     setObjBoundsRadius(tank, speed);
     (*(void (**)(void *, s32))(*(u8 **)(tank + 0x1A0) + 0xBC))(tank + *(s16 *)(*(u8 **)(tank + 0x1A0) + 0xB8), kind);
-    func_80318E7C(tank, 0);
+    setObjWord2C(tank, 0);
     setVehicleState(tank, 2);
 }

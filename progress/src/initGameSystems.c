@@ -1,6 +1,6 @@
 s32 resetGameMemory();
 s32 initBootSystem(s32);
-s32 func_80230F60(s32);
+s32 identityS32(s32);
 s32 uvSysProps(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 allocAndInitGameState(s32 *);
 s32 destroyGame(s32 *, s32);
@@ -17,7 +17,7 @@ extern s32 *gSlotBase;
   gSlotBase = heap;
   createGameState(heap);
   runStageLoop(heap);
-  func_80230F60(0);
+  identityS32(0);
   destroyGame(heap, 2);
 }
 

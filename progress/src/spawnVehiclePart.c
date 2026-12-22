@@ -19,9 +19,9 @@ s32 getVehicleState(s32);                             /* extern */
 M2C_UNK setObjectAngle(void *, s32);                 /* extern */
 M2C_UNK setObjectPosition(void *, s32, s32, s32);       /* extern */
 M2C_UNK setVehicleState(void *, s32);                 /* extern */
-M2C_UNK func_80318E7C(void *, s32);                 /* extern */
-M2C_UNK func_80318E84(void *, s32);                 /* extern */
-M2C_UNK func_80318E94(void *, s32);                 /* extern */
+M2C_UNK setObjWord2C(void *, s32);                 /* extern */
+M2C_UNK setVehicleWord30(void *, s32);                 /* extern */
+M2C_UNK setObjWord34(void *, s32);                 /* extern */
 extern void *gSlotBase;
 
 /* Spawns a vehicle part from the slot pool: mode 2 first rejects a duplicate or conflicting part, then the part's init callback and its position/angle are set. Returns the part, or NULL. */ void *spawnVehiclePart(s32 arg0, s32 partId, s32 spawnMode, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
@@ -51,9 +51,9 @@ block_7:
         partVtbl = M2C_FIELD(part, M2C_UNK **, 0x1A0);
         M2C_FIELD(partVtbl, M2C_UNK (**)(void *, s32), 0xB4)(M2C_FIELD(partVtbl, s16 *, 0xB0) + part, spawnMode);
         setVehicleState(part, arg3);
-        func_80318E7C(part, arg4);
-        func_80318E84(part, arg5);
-        func_80318E94(part, arg6);
+        setObjWord2C(part, arg4);
+        setVehicleWord30(part, arg5);
+        setObjWord34(part, arg6);
         setObjectPosition(part, arg7, arg8, arg9);
         setObjectAngle(part, arg10);
     }

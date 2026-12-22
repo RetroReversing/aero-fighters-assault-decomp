@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 
 s32 getSubObjState(u8 *, s32);
 f32 getSlotBaseFloat(void *);
-s32 func_802AEE00(void *);
+s32 getObjField6FBC(void *);
 void setSlotFieldValue(u8 *, s32, s32);
-s32 func_802E7904(void *);
+s32 getObjWordF0Dup(void *);
 f32 approxActorDistance(f32, f32, f32, void *);
 s32 getObjectSlot(u8 *, M2C_UNK, void *);
 f32 getApproxActorDistance(s32, s32);
@@ -67,7 +67,7 @@ void func_802C815C(s32 temp_v0_2, void *arg1, s32 arg2) {
 
     arg0_in = (u8 *)(s32)temp_v0_2;
     sp20 = getObjectSlot((((Rec_func_802C815C_arg0 *) arg0_in)->m14), 1, arg2);
-    if (getApproxActorDistance(sp20, func_802AEE00((((Rec_func_802C815C_arg0 *) arg0_in)->m14))) < 1920.0f) {
+    if (getApproxActorDistance(sp20, getObjField6FBC((((Rec_func_802C815C_arg0 *) arg0_in)->m14))) < 1920.0f) {
         u8 *arg0_in_a1;
         arg0_in_a1 = (u8 *)(s32)temp_v0_2;
         if ((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m95AD) == 0) {
@@ -79,10 +79,10 @@ void func_802C815C(s32 temp_v0_2, void *arg1, s32 arg2) {
             }
             if (((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m95B0) + 3.0f) < temp_fv1) {
                 if (getSubObjState((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m14), sp20) == 1) {
-                    if (func_802E7904((void *) sp20) == 0xB) {
+                    if (getObjWordF0Dup((void *) sp20) == 0xB) {
                         setSlotFieldValue((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m14), sp20, 0xB);
                     }
-                    if (func_802E7904((void *) sp20) == 5) {
+                    if (getObjWordF0Dup((void *) sp20) == 5) {
                         setSlotFieldValue((((Rec_func_802C815C_arg0 *) arg0_in_a1)->m14), sp20, 5);
                     }
                 }

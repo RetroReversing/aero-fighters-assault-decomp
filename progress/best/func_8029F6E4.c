@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
 f32 absFloat(f32);
-s32 func_802AEFE8(void *);
+s32 getObjField70F4(void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void updateEmitterMtx(s32, void *, s32);
 s32 isSlotStateFour(void);
@@ -74,7 +74,7 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             if (spB0 == 1) {
                 spawnAimedWeaponEffect(arg0, 0, sp68);
             } else {
-                spawnAimedWeaponEffect(arg0, func_802AEFE8(sGameState), sp68);
+                spawnAimedWeaponEffect(arg0, getObjField70F4(sGameState), sp68);
             }
             spB7 = 0;
             updateObjSoundEmitter(arg0, 0);

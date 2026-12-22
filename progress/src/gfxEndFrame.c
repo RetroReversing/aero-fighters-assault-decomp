@@ -35,7 +35,7 @@ typedef struct {
 s32 dispatchAudioEvent(s32, s32);
 f64 getTimerSeconds(s32);
 s32 sampleClockRecord(s32);
-s32 func_8022CA28(void *);
+s32 getSysCtxMsgQueue(void *);
 void rspLogEvent();
 s32 waitSyncMesg(s32);
 s32 debugPrintf(void *);
@@ -123,7 +123,7 @@ extern u8 func_8024AF40[];
     task->output_buff_size = gDrawWorkBufEnd;
 
     rspLogEvent(0, 0x2B, func_8024AE70);
-    osSendMesg(func_8022CA28(&gSysCtx), gCurFrameTask, 1);
+    osSendMesg(getSysCtxMsgQueue(&gSysCtx), gCurFrameTask, 1);
     dispatchAudioEvent(1, 0);
 
     if (gFramesSubmittedCount == 0) {

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 getTimerSeconds(M2C_UNK);                         /* extern */
+f64 getTimerSeconds();                         /* extern */
 void setTextFontIndex(M2C_UNK);                     /* extern */
 void setTextScale(f64, f64);                    /* extern */
 M2C_UNK setTextRgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -21,7 +21,7 @@ s32 strLen(M2C_UNK *);                       /* extern */
 M2C_UNK formatText(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 M2C_UNK func_802ED694(void *);                      /* extern */
 M2C_UNK drawMissionResultPanel(void *);                      /* extern */
-M2C_UNK drawBannerQuad();                            /* extern */
+void drawBannerQuad(void);                            /* extern */
 M2C_UNK tickSoundEmitter(void *, s32 *);               /* extern */
 extern M2C_UNK D_8032874C;
 extern M2C_UNK D_80328750;
@@ -56,114 +56,95 @@ typedef struct {
     s32 m1D4;
 } Rec_func_802F2CE4_arg0;
 
-void func_802F2CE4(u8 *arg0_in) {
-  u8 * arg0;
-int __repair_literal;
-
-    s32 temp_a0;
-    s32 temp_v0;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    s32 temp_v1;
-    s32 var_a2;
-    u8 temp_v0_2;
-    u8 temp_v0_3;
+typedef Rec_func_802F2CE4_arg0 R;
+void func_802F2CE4(R *p) {
     s32 sp3C;
     char sp30[0xC];
-  arg0 = arg0_in;
+    s32 ten = 10;
 
     drawBannerQuad();
-    drawMissionResultPanel(arg0);
-    if ((((Rec_func_802F2CE4_arg0 *) arg0)->mBD) == 0) {
-        (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) = 1U;
-        (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) getTimerSeconds(0);
-        temp_v0 = ((((((Rec_func_802F2CE4_arg0 *) arg0)->m1D0) - (((Rec_func_802F2CE4_arg0 *) arg0)->mEC)) - (((Rec_func_802F2CE4_arg0 *) arg0)->mF0)) - (((Rec_func_802F2CE4_arg0 *) arg0)->mF4)) - (((Rec_func_802F2CE4_arg0 *) arg0)->mFC);
-        (((Rec_func_802F2CE4_arg0 *) arg0)->m164) = temp_v0;
-        D_80348238 = (((Rec_func_802F2CE4_arg0 *) arg0)->m1CC) + (((Rec_func_802F2CE4_arg0 *) arg0)->m1D4) + temp_v0;
-        (((Rec_func_802F2CE4_arg0 *) arg0)->mBD) = 1U;
+    drawMissionResultPanel(p);
+    if (p->mBD == 0) {
+        p->mA4 = 1;
+        p->mC4 = (f32) getTimerSeconds(0);
+        p->m164 = p->m1D0 - p->mEC - p->mF0 - p->mF4 - p->mFC;
+        D_80348238 = p->m1CC + p->m1D4 + p->m164;
+        p->mBD = 1;
     }
     setTextScale(D_803443B0, D_803443B0);
     setTextFontIndex(1);
-    temp_v0_2 = (((Rec_func_802F2CE4_arg0 *) arg0)->mA4);
-    switch (temp_v0_2) {
+    switch (p->mA4) {
     case 5:
         break;
     case 1:
         if (sGameMode != 8) {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mEC);
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x2710;
+            p->m15C = p->mEC;
+            p->m158 = 0x2710;
         } else {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mF0);
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
+            p->m15C = p->mF0;
+            p->m158 = 0x3E8;
         }
         break;
     case 2:
         if (sGameMode == 8) {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mFC);
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
+            p->m15C = p->mFC;
+            p->m158 = 0x3E8;
         } else if (sGameMode == 6) {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mF8);
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x2710;
+            p->m15C = p->mF8;
+            p->m158 = 0x2710;
         } else {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mF0);
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
+            p->m15C = p->mF0;
+            p->m158 = 0x3E8;
         }
         break;
     case 3:
         if (sGameMode == 8) {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mF4);
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m1D0) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->m1D0);
+            p->m15C = p->mF4;
+            p->m158 = 0x3E8;
+            p->m1D0 = p->m1D0;
         }
         if (sGameMode == 1) {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mF4);
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
+            p->m15C = p->mF4;
+            p->m158 = 0x3E8;
         }
         break;
     case 4:
         if (sGameMode == 1) {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = (s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mFC);
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
+            p->m15C = p->mFC;
+            p->m158 = 0x3E8;
         }
         if (sGameMode == 8) {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m15C) = 0;
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m158) = 0x3E8;
+            p->m15C = 0;
+            p->m158 = 0x3E8;
         }
         break;
     }
-    if ((s32) (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) >= 9) {
-        (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) = 8U;
+    if ((s32) p->mA4 >= 9) {
+        p->mA4 = 8;
     }
-    if ((getTimerSeconds(0) - (f64) (((Rec_func_802F2CE4_arg0 *) arg0)->mC4)) > 1.0) {
-        temp_v0_2 = (((Rec_func_802F2CE4_arg0 *) arg0)->mA4);
-        if (((s32) temp_v0_2 < 5) && (temp_v1 = (((Rec_func_802F2CE4_arg0 *) arg0)->m160), temp_a0 = (((Rec_func_802F2CE4_arg0 *) arg0)->m15C), ((temp_v1 < temp_a0) != 0)) && (temp_a0 != 0)) {
-            temp_v0_4 = (((Rec_func_802F2CE4_arg0 *) arg0)->m158);
-            temp_v1 += temp_v0_4;
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m160) = (s32) (temp_v1);
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m164) = (s32) ((((Rec_func_802F2CE4_arg0 *) arg0)->m164) + temp_v0_4);
-            D_80348238 += temp_v0_4;
-            tickSoundEmitter(arg0 + 0x180, &D_80348238);
+    if ((getTimerSeconds(0) - (f64) p->mC4) > 1.0) {
+        if (((s32) p->mA4 < 5) && (p->m160 < p->m15C) && (p->m15C != 0)) {
+            p->m160 += p->m158;
+            p->m164 += p->m158;
+            D_80348238 += p->m158;
+            tickSoundEmitter((u8 *) p + 0x180, &D_80348238);
         } else {
-            (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) = (u8) (temp_v0_2 + 1);
-            (((Rec_func_802F2CE4_arg0 *) arg0)->m160) = 0;
-            (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) getTimerSeconds(0);
+            p->mA4 = p->mA4 + 1;
+            p->m160 = 0;
+            p->mC4 = (f32) getTimerSeconds(0);
         }
     }
-    if ((((Rec_func_802F2CE4_arg0 *) arg0)->m15C) == 0) {
-        (((Rec_func_802F2CE4_arg0 *) arg0)->m160) = 0;
-        (((Rec_func_802F2CE4_arg0 *) arg0)->mA4) = (u8) ((((Rec_func_802F2CE4_arg0 *) arg0)->mA4) + 1);
-        (((Rec_func_802F2CE4_arg0 *) arg0)->mC4) = (f32) getTimerSeconds(0);
+    if (p->m15C == 0) {
+        p->m160 = 0;
+        p->mA4 = p->mA4 + 1;
+        p->mC4 = (f32) getTimerSeconds(0);
     }
     setTextFontIndex(7);
-    setTextScale(0.0, 0.0);
-    do { do { temp_v0_5 = (((Rec_func_802F2CE4_arg0 *) arg0)->m1D0); } while (0); } while (0);
-    var_a2 = (((Rec_func_802F2CE4_arg0 *) arg0)->m164);
-    if (temp_v0_5 < var_a2) {
-        (((Rec_func_802F2CE4_arg0 *) arg0)->m164) = temp_v0_5;
-        var_a2 = temp_v0_5;
+    setTextScale(1.0, 1.0);
+    if (p->m1D0 < p->m164) {
+        p->m164 = p->m1D0;
     }
-    formatText(sp30, &D_8032874C, var_a2);
+    formatText(sp30, &D_8032874C, p->m164);
     sp3C = 8 - (strLen(sp30) % 8);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt((sp3C * 8) + 0xBE, 0x7A, sp30);
@@ -172,17 +153,14 @@ int __repair_literal;
     drawTextAt(0x30, 0x7A, &D_80328750);
     setTextRgba(0, 0, 0, 0xFF);
     setTextFontIndex(7);
-    setTextScale(0.0, 0.0);
-    temp_v0_6 = (((Rec_func_802F2CE4_arg0 *) arg0)->m1D4) + (((Rec_func_802F2CE4_arg0 *) arg0)->m1CC) + (((Rec_func_802F2CE4_arg0 *) arg0)->m1D0);
-    if (temp_v0_6 < D_80348238) {
-        D_80348238 = temp_v0_6;
+    setTextScale(1.0, 1.0);
+    if (p->m1D4 + p->m1CC + p->m1D0 < D_80348238) {
+        D_80348238 = p->m1D4 + p->m1CC + p->m1D0;
     }
     formatText(sp30, &D_8032875C, D_80348238);
-__repair_literal = 8;
-
-    drawTextAt(((0xA - (strLen(sp30) % 10)) * __repair_literal) + 0xBE, 0x26, sp30);
+    drawTextAt(((ten - (strLen(sp30) % ten)) * 8) + 0xBE, 0x26, sp30);
     setTextFontIndex(0);
     setTextScale(D_803443D0, D_803443D0);
     drawTextAt(0x28, 0x26, &D_80328760);
-    func_802ED694(arg0);
+    func_802ED694(p);
 }

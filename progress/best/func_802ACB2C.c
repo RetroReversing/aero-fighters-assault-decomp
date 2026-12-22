@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_802BCC2C(void *); /* matched callee */
+u8 getObjByte8(void *); /* matched callee */
 void drawSubSlotOverlay(s32); /* matched callee */
 void drawScriptTrackHuds(s32 *); /* matched callee */
-u8 func_803096B0(void *); /* matched callee */
+u8 getGameDobjSlotByte60(void *); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
-u8 func_80320CE0(u8 *); /* matched callee */
+u8 getSlotFlagByte(u8 *); /* matched callee */
 void func_8021CEF8(s32, s32, f64, s32); /* extern */
 M2C_UNK uvEnvProps(s32, M2C_UNK, f32 *, M2C_UNK); /* extern */
 M2C_UNK func_8029DF08(void *);                      /* extern */
@@ -93,7 +93,7 @@ void func_802ACB2C(u8 *arg0) {
         do
         {
             temp_a1 = M2C_FIELD(var_s0_1, u8 **, 0x6CE0);
-            if ((temp_a1 != NULL) && (func_80320CE0(temp_a1) != 0))
+            if ((temp_a1 != NULL) && (getSlotFlagByte(temp_a1) != 0))
             {
                 temp_a1 = M2C_FIELD(var_s0_1, u8 **, 0x6CE0);
                 temp_v0 = M2C_FIELD(temp_a1, M2C_UNK **, 0x7C);
@@ -109,7 +109,7 @@ void func_802ACB2C(u8 *arg0) {
         do
         {
             temp_a1 = M2C_FIELD(var_s0_1, u8 **, 0x6D48);
-            if ((temp_a1 != NULL) && (func_80320CE0(temp_a1) != 0))
+            if ((temp_a1 != NULL) && (getSlotFlagByte(temp_a1) != 0))
             {
                 temp_a1_4 = M2C_FIELD(var_s0_1, u8 **, 0x6D48);
                 temp_v0_2 = M2C_FIELD(temp_a1_4, M2C_UNK **, 0x7C);
@@ -126,7 +126,7 @@ void func_802ACB2C(u8 *arg0) {
         do
         {
             temp_a1_5 = M2C_FIELD(var_s0_2_, u8 **, 0x6E28);
-            if ((temp_a1_5 != NULL) && (func_80320CE0(temp_a1_5) != 0))
+            if ((temp_a1_5 != NULL) && (getSlotFlagByte(temp_a1_5) != 0))
             {
                 temp_a1_6 = M2C_FIELD(var_s0_2_, u8 **, 0x6E28);
                 temp_v0_3 = M2C_FIELD(temp_a1_6, M2C_UNK **, 0x7C);
@@ -143,7 +143,7 @@ void func_802ACB2C(u8 *arg0) {
         do
         {
             temp_a1_7 = M2C_FIELD(var_s0_3, u8 **, 0x6EE0);
-            if ((temp_a1_7 != NULL) && (func_80320CE0(temp_a1_7) != 0))
+            if ((temp_a1_7 != NULL) && (getSlotFlagByte(temp_a1_7) != 0))
             {
                 temp_a1_8 = M2C_FIELD(var_s0_3, u8 **, 0x6EE0);
                 temp_v0_4 = M2C_FIELD(temp_a1_8, M2C_UNK **, 0x7C);
@@ -211,14 +211,14 @@ void func_802ACB2C(u8 *arg0) {
     }
     func_8031A79C(0);
     temp_s0_3 = arg0 + 0x70F8;
-    if (func_803096B0(temp_s0_3) != 0)
+    if (getGameDobjSlotByte60(temp_s0_3) != 0)
     {
         func_8030916C(temp_s0_3, M2C_FIELD(arg0, s32 *, 0x32A8), M2C_FIELD(arg0, s32 *, 0x32B0));
         drawSquareMarker(temp_s0_3);
     }
     M2C_FIELD(arg0, f32 *, 0x7174) = (f32) M2C_FIELD(arg0, f32 *, 0x71B4);
     M2C_FIELD(arg0, f32 *, 0x7188) = (f32) M2C_FIELD(arg0, f32 *, 0x71B8);
-    if (func_802BCC2C(arg0 + 0x6368) != 0)
+    if (getObjByte8(arg0 + 0x6368) != 0)
     {
         var_fv0 = 80.0f;
     }
@@ -239,7 +239,7 @@ void func_802ACB2C(u8 *arg0) {
     if ((s32) sp4B < 0x10)
     {
         temp_s0_4 = arg0 + 0x4B88;
-        if ((isObjFlagSet(arg0) == 0) && (func_802BCC2C(temp_s0_4) != 0))
+        if ((isObjFlagSet(arg0) == 0) && (getObjByte8(temp_s0_4) != 0))
         {
             temp_v0_5 = M2C_FIELD(arg0, s32 *, 0x4E18);
             if ((temp_v0_5 == 5) || (temp_v0_5 == 0xB) || (temp_v0_5 == 9))

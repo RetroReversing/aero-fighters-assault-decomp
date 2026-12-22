@@ -21,10 +21,10 @@ void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 s32 getSubObjState(u8 *, s32); /* matched callee */
 f32 getObjTiltRadians(void *); /* matched callee */
 f32 calcRampWeight(s32, f32); /* matched callee */
-u8 func_803173BC(void *); /* matched callee */
+u8 getObjByte19B(void *); /* matched callee */
 void updateTargetLink(void *); /* matched callee */
 void updateTargetLinkAlt(void *); /* matched callee */
-u8 func_80318410(void *); /* matched callee */
+u8 getObjByte1DDup(void *); /* matched callee */
 void getVehicleRoll(void *); /* matched callee */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
 M2C_UNK setObjSoundActive(void *, u8);                  /* extern */
@@ -74,7 +74,7 @@ s32 func_80316528(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
         M2C_FIELD(arg0, s16 *, 0xDA) = 1;
         M2C_FIELD(arg0, s16 *, 0x136) = M2C_FIELD(arg0, s16 *, 0xCC) = (s16) ((s32) (D_80347340 * 255.0f));
         M2C_FIELD(arg0, s16 *, 0x134) = M2C_FIELD(arg0, s16 *, 0x132) = M2C_FIELD(arg0, s16 *, 0x130) = (s16) ((s32) ((__repair_fmul_0 * 255.0f)));
-        if (func_80318410((temp_a2 = M2C_FIELD(arg0, M2C_UNK **, 0))) != 0) {
+        if (getObjByte1DDup((temp_a2 = M2C_FIELD(arg0, M2C_UNK **, 0))) != 0) {
             M2C_FIELD(arg0, u8 *, 0x1B7) = 1U;
         }
     } else {
@@ -85,7 +85,7 @@ s32 func_80316528(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
         M2C_FIELD(arg0, s16 *, 0x134) = (s16) (s32) (M2C_FIELD(arg0, f32 *, 0x4C) * 255.0f);
         M2C_FIELD(arg0, s16 *, 0xCC) = M2C_FIELD(arg0, s16 *, 0x136) = (s16) ((s32) (0.0f * 255.0f));
         M2C_FIELD(arg0, s16 *, 0xCA) = M2C_FIELD(arg0, s16 *, 0xC8) = M2C_FIELD(arg0, s16 *, 0xC6) = (s16) ((s32) (1.0f * 255.0f));
-        if (func_80318410(M2C_FIELD(arg0, M2C_UNK **, 0)) != 0) {
+        if (getObjByte1DDup(M2C_FIELD(arg0, M2C_UNK **, 0)) != 0) {
             M2C_FIELD(arg0, u8 *, 0x1B7) = 0U;
         }
     }
@@ -129,7 +129,7 @@ s32 func_80316528(u8 *arg0_in, M2C_UNK arg1, M2C_UNK arg2) {
     mtxTranslateBy(&sp70, var_fa1, var_ft4, sp64);
     mtxCopy(arg0 + 0x54, &sp70);
     M2C_FIELD(arg0, s8 *, 0xFC) = 1;
-    if ((func_80318410(M2C_FIELD(arg0, M2C_UNK **, 0)) != 0) && (func_803173BC(M2C_FIELD(arg0, M2C_UNK **, 0)) == 0)) {
+    if ((getObjByte1DDup(M2C_FIELD(arg0, M2C_UNK **, 0)) != 0) && (getObjByte19B(M2C_FIELD(arg0, M2C_UNK **, 0)) == 0)) {
         setObjSoundActive(arg0, M2C_FIELD(arg0, u8 *, 0x1B7));
     }
     return 1;

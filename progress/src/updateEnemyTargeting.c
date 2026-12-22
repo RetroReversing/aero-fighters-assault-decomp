@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_802D2554(void *); /* matched callee */
+f32 getObjFloatA0(void *); /* matched callee */
 f32 randomFloat();                                /* extern */
 s32 actorDispatchMode(void *, f32, s32);                /* extern */
 f32 angleDelta(f32, f32);                        /* extern */
@@ -127,7 +127,7 @@ s32 __repair_phase_temp_v0;
     }
     else
     {
-      (((Rec_func_802E1D30_arg0 *) enemy)->m98) = func_802D2554((((Rec_func_802E1D30_arg0 *) enemy)->mC));
+      (((Rec_func_802E1D30_arg0 *) enemy)->m98) = getObjFloatA0((((Rec_func_802E1D30_arg0 *) enemy)->mC));
     }
   }
   if (((((Rec_func_802E1D30_arg0 *) enemy)->m8C)) < (((Rec_func_802E1D30_arg0 *) enemy)->m98))

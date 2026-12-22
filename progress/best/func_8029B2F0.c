@@ -35,9 +35,9 @@ M2C_UNK setObjectAngle(void *, f32);             /* extern */
 M2C_UNK setObjectPosition(void *, f32, f32, f32);   /* extern */
 M2C_UNK setObjBoundsRadius(void *, f32);                 /* extern */
 M2C_UNK setVehicleState(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318E7C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318E84(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318E94(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjWord2C(void *, M2C_UNK);             /* extern */
+M2C_UNK setVehicleWord30(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjWord34(void *, M2C_UNK);             /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern M2C_UNK D_803245B4;
 extern M2C_UNK D_803245C8;
@@ -190,9 +190,9 @@ void func_8029B2F0(u8 *arg0) {
         temp_v1 = M2C_FIELD(temp_v0_5, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1, s16 *, 0xB0) + temp_v0_5, 1);
         setVehicleState(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 4);
-        func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
-        func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
-        func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
+        setObjWord2C(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
+        setVehicleWord30(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
+        setObjWord34(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 2);
         setObjectPosition(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 20000.0f, 0.0f, 20000.0f);
         setObjectAngle(M2C_FIELD(arg0, M2C_UNK **, 0x14D0), 0.0f);
         setVehicleFlag(M2C_FIELD(arg0, M2C_UNK **, 0x14D0));
@@ -201,9 +201,9 @@ void func_8029B2F0(u8 *arg0) {
         temp_v1_2 = M2C_FIELD(temp_v0_6, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1_2, s16 *, 0xB0) + temp_v0_6, 1);
         setVehicleState(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 4);
-        func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
-        func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
-        func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
+        setObjWord2C(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
+        setVehicleWord30(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
+        setObjWord34(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 2);
         setObjectPosition(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 20000.0f, 0, 20000.0f);
         setObjectAngle(M2C_FIELD(arg0, M2C_UNK **, 0x14D4), 0);
         setVehicleFlag(M2C_FIELD(arg0, M2C_UNK **, 0x14D4));
@@ -212,9 +212,9 @@ void func_8029B2F0(u8 *arg0) {
         temp_v1_3 = M2C_FIELD(temp_v0_7, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1_3, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1_3, s16 *, 0xB0) + temp_v0_7, 1);
         setVehicleState(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 4);
-        func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
-        func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
-        func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
+        setObjWord2C(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
+        setVehicleWord30(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
+        setObjWord34(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 2);
         setObjectPosition(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 20000.0f, 0, 20000.0f);
         setObjectAngle(M2C_FIELD(arg0, M2C_UNK **, 0x14D8), 0);
         setVehicleFlag(M2C_FIELD(arg0, M2C_UNK **, 0x14D8));
@@ -223,9 +223,9 @@ void func_8029B2F0(u8 *arg0) {
         temp_v1_4 = M2C_FIELD(temp_v0_8, M2C_UNK **, 0x1A0);
         M2C_FIELD(temp_v1_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v1_4, s16 *, 0xB0) + temp_v0_8, 1);
         setVehicleState(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 4);
-        func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);
-        func_80318E84(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);
-        func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);
+        setObjWord2C(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);
+        setVehicleWord30(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);
+        setObjWord34(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 2);
         setObjectPosition(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 20000.0f, 0, 20000.0f);
         setObjectAngle(M2C_FIELD(arg0, M2C_UNK **, 0x14DC), 0);
         setVehicleFlag(M2C_FIELD(arg0, M2C_UNK **, 0x14DC));

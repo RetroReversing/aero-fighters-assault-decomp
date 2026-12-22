@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initVehicleEffectSlots(void *);                      /* extern */
 M2C_UNK initDebrisObjectState(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8029C89C(void *, void *);              /* extern */
+M2C_UNK setGunMountPeer(void *, void *);              /* extern */
 M2C_UNK setSlotPoolEntry(s32, void *, void *);         /* extern */
 M2C_UNK setObjFloat44(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjectAngle(void *, f32);             /* extern */
@@ -52,5 +52,5 @@ extern s32 gSlotBase;
     setObjectAngle(rightMount, 0);
     setVehicleVelocityChecked(rightMount, 0x41000000);
     setSlotPoolEntry(M2C_FIELD(vehicle, s32 *, 0x14), rightMount, leftMount);
-    func_8029C89C(leftMount, rightMount);
+    setGunMountPeer(leftMount, rightMount);
 }

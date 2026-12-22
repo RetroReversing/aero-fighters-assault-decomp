@@ -25,7 +25,7 @@ void setMountYawRange(void *, f32); /* matched callee */
 void setMountPitchRange(void *, f32); /* matched callee */
 void setMountRollRange(void *, f32); /* matched callee */
 void setMountRange(void *, f32); /* matched callee */
-void func_802C57BC(void *, s32); /* matched callee */
+void setObjField18C(void *, s32); /* matched callee */
 void setMountTurnRate(void *, f32); /* matched callee */
 void setObjByte1C(void *, unsigned char); /* matched callee */
 void initWeaponMountParts(void *, s32, s32, s32, s32, s16, s16, s16); /* matched callee */
@@ -160,14 +160,14 @@ void func_802921A4(u8 *arg0) {
     setMountRollRange(temp_s0_6, 0.0f);
     setMountRange(temp_s0_6, 2000.0f);
     setMountTurnRate(temp_s0_6, 5.0f);
-    func_802C57BC(temp_s0_6, 0x2710);
+    setObjField18C(temp_s0_6, 0x2710);
     math_mtx4Identity(&spD0);
     temp_s0_7 = arg0 + 0xC84;
     initWeaponMount(temp_s0_7, 0x16, &spD0, 1);
     setMountYawRange(temp_s0_7, 10.0f);
     setMountPitchRange(temp_s0_7, 10.0f);
     setMountRollRange(temp_s0_7, -10.0f);
-    func_802C57BC(temp_s0_7, 0x3E8);
+    setObjField18C(temp_s0_7, 0x3E8);
     setObjByte90(temp_s0_7, 2U);
     gSpeedWarnLatch = 0;
 }

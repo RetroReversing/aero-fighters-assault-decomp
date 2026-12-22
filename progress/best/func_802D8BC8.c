@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
-s32 func_802AEE00(void *); /* matched callee */
+s32 getObjField6FBC(void *); /* matched callee */
 void setVehicleMoveTarget(u8 *, s32, f32, f32, f32); /* matched callee */
 s32 classifyAbsDistanceBand(s32, f32); /* matched callee */
 void animQueueBegin(s32); /* matched callee */
@@ -28,8 +28,8 @@ u8 getVehicleActive(void *); /* matched callee */
 void getTargetElevation(void *, s32); /* matched callee */
 f32 getStatCurrent(void *); /* matched callee */
 void getApproxActorDistance(void *, s32); /* matched callee */
-void func_80318E7C(void *, s32); /* matched callee */
-void func_80318E94(void *, s32); /* matched callee */
+void setObjWord2C(void *, s32); /* matched callee */
+void setObjWord34(void *, s32); /* matched callee */
 void computeHeadingDeltaToTarget(s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
@@ -55,35 +55,35 @@ s32 func_802D8BC8(u8 *arg0, f32 arg1, f32 arg2) {
     M2C_FIELD(arg0, u8 **, 0x14) = (u8 *) gSlotBase;
     if ((M2C_FIELD(arg0, u8 *, 0x28) == 0) && (M2C_FIELD(arg0, u8 *, 0x7FCC) == 0) && (getStatCurrent(M2C_FIELD(arg0, M2C_UNK **, 0x7FB8)) < 2.0f)) {
         if (getVehicleActive(M2C_FIELD(arg0, M2C_UNK **, 0x7FA8)) != 0) {
-            func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x7FA8), 1);
-            func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x7FA8), 0);
+            setObjWord2C(M2C_FIELD(arg0, M2C_UNK **, 0x7FA8), 1);
+            setObjWord34(M2C_FIELD(arg0, M2C_UNK **, 0x7FA8), 0);
         }
         if (getVehicleActive(M2C_FIELD(arg0, M2C_UNK **, 0x7FAC)) != 0) {
-            func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x7FAC), 0);
-            func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x7FAC), 0);
+            setObjWord2C(M2C_FIELD(arg0, M2C_UNK **, 0x7FAC), 0);
+            setObjWord34(M2C_FIELD(arg0, M2C_UNK **, 0x7FAC), 0);
         }
         if (getVehicleActive(M2C_FIELD(arg0, M2C_UNK **, 0x7FB0)) != 0) {
-            func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x7FB0), 0);
-            func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x7FB0), 0);
+            setObjWord2C(M2C_FIELD(arg0, M2C_UNK **, 0x7FB0), 0);
+            setObjWord34(M2C_FIELD(arg0, M2C_UNK **, 0x7FB0), 0);
         }
         if (getVehicleActive(M2C_FIELD(arg0, M2C_UNK **, 0x7FB4)) != 0) {
-            func_80318E7C(M2C_FIELD(arg0, M2C_UNK **, 0x7FB4), 0);
-            func_80318E94(M2C_FIELD(arg0, M2C_UNK **, 0x7FB4), 0);
+            setObjWord2C(M2C_FIELD(arg0, M2C_UNK **, 0x7FB4), 0);
+            setObjWord34(M2C_FIELD(arg0, M2C_UNK **, 0x7FB4), 0);
         }
         M2C_FIELD(arg0, u8 *, 0x7FCC) = 1U;
     }
     if ((M2C_FIELD(arg0, f32 *, 0x1C) >= 15.0f) && (D_80327974 == 0)) {
-        if (func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
+        if (getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)) != 0) {
             s32 temp;
             spC0[3] = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            computeHeadingDeltaToTarget(spC0[3], func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            computeHeadingDeltaToTarget(spC0[3], getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)));
             spC0[2] = getAngleSectorEntry(M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             spC0[3] = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            getApproxActorDistance((void *) spC0[3], func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            getApproxActorDistance((void *) spC0[3], getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)));
             spC0[1] = classifyAbsDistanceBand((s32) M2C_FIELD(arg0, u8 **, 0x14), unset_f0);
             debugPrintf(&D_803279B0);
             spC0[3] = getObjectSlot(M2C_FIELD(arg0, u8 **, 0x14), 1);
-            getTargetElevation((void *) spC0[3], func_802AEE00(M2C_FIELD(arg0, u8 **, 0x14)));
+            getTargetElevation((void *) spC0[3], getObjField6FBC(M2C_FIELD(arg0, u8 **, 0x14)));
             classifyOffsetBand(M2C_FIELD(arg0, u8 **, 0x14), unset_f0, spC0, &spBC);
             animQueueBegin((s32) (M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4));
             queueAnimClip(M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4, 0x88, 0.05f, 1.0f);

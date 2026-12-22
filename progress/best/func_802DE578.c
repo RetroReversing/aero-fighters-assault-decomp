@@ -31,11 +31,11 @@ f32 getVehicleFrameTime();
 f32 angleDelta(f32, f32);                        /* extern */
 s32 mtxRotateAxis();
 s32 getObjPosition();
-f32 func_802D2574();
+f32 getObjFloat10();
 s32 getSubObjectF32();
-f32 func_802D25E8();
-s32 func_802D26F0();
-s32 func_802D28FC(f32, s32);                        /* extern */
+f32 getObjFloat98();
+s32 getObjByte1F();
+s32 getObjByteA8(f32, s32);                        /* extern */
 s32 getObjState(f32);                             /* extern */
 s32 updateEffectRamp(f32, void *);                 /* extern */
 f32 updateTargetLinkAlt();
@@ -191,20 +191,20 @@ f32 __repair_operand;
     mtxCopy(&sp160, arg1);
     temp_a0 = arg0 + 0x1A4;
     sp2C = temp_a0;
-    temp_fv0 = func_802D2574(temp_a0);
+    temp_fv0 = getObjFloat10(temp_a0);
     sp154 = temp_fv0;
     if (temp_fv0 == 0.0f) {
         mtxCopy(&sp160, arg1);
         getEntityPartMatrix(M2C_FIELD(arg0, f32 *, 4), 0, &sp160);
     } else {
         sp120 = (updateTargetLinkAlt(arg0) - 1.0f) * D_80343C0C;
-        sp11C = func_802D25E8(sp2C);
+        sp11C = getObjFloat98(sp2C);
         getSubObjectF32(sp2C);
         temp_fv0_2 = M2C_FIELD(arg0, f32 *, 0x5E0);
         temp_fa0 = temp_fv0_2 + ((sp120 - temp_fv0_2) * D_80343C10);
         M2C_FIELD(arg0, f32 *, 0x5E0) = temp_fa0;
         sp15C = temp_fa0;
-        if (func_802D28FC(temp_fa0, sp2C) != 0) {
+        if (getObjByteA8(temp_fa0, sp2C) != 0) {
             M2C_FIELD(arg0, f32 *, 0x5E0) = 0.0f;
         }
         if (M2C_FIELD(arg0, u8 *, 0x24) != 0) {
@@ -304,7 +304,7 @@ f32 __repair_operand;
         applyAnimLine(var_fa0, M2C_FIELD(arg0, f32 *, 4), M2C_BITS_F32(19U), var_fa0);
     }
     if ((M2C_FIELD(arg0, u8 *, 0x1D) != 0) || (sp13F == 0x1E)) {
-        if ((M2C_FIELD(arg0, u16 *, 0x10) != 2) || (sp13F == 0x1E) || (func_802D26F0(M2C_FIELD(arg0, s32 **, 0xC)) != 0)) {
+        if ((M2C_FIELD(arg0, u16 *, 0x10) != 2) || (sp13F == 0x1E) || (getObjByte1F(M2C_FIELD(arg0, s32 **, 0xC)) != 0)) {
             var_v0 = M2C_FIELD(arg0, s32 *, 0x5DC);
             if (var_v0 >= 0xB) {
                 M2C_FIELD(arg0, f32 *, 0x5D4) = arg2;

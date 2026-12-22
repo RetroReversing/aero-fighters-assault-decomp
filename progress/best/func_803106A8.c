@@ -1,7 +1,7 @@
 typedef struct { s32 w[7]; } Blk7;
 
 void *getAuxSlot(s32, s32);
-s32 func_802AEE80(s32);
+s32 getObjSubAddr70F8(s32);
 void setSubObjectLink(void *);
 u8 playMusicTrack(s32, s32, f32);
 void initPartObj(s32, f32, f32);
@@ -59,7 +59,7 @@ s32 func_803106A8(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     setSubObjectLink(auxSlot);
     setFireBaseChanceMode2();
     setFireBaseChanceMode1();
-    part = func_802AEE80(*(s32 *)((s8 *)arg0 + 0x14));
+    part = getObjSubAddr70F8(*(s32 *)((s8 *)arg0 + 0x14));
     initPartObj(part, 4.712391f, 0.0f);
     return 1;
 }

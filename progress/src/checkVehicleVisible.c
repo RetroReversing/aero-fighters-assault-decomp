@@ -1,6 +1,6 @@
 void mtxCopy(void *, void *);
 void mtxTranslateBy(void *, f32, f32, f32);
-f32 func_802D2574(void *);
+f32 getObjFloat10(void *);
 f32 getStageMaxValue(void *, s32, s32);
 s32 checkSightLineHit(void *, void *, void *);
 void mtxRotateAxis(void *, f32, s32);
@@ -28,7 +28,7 @@ extern void *gVehicleManager;
     temp_v1 = *(void **)((s8 *)vehicle + 0xC);
     ctl = *(void **)((s8 *)temp_v1 + 0xD8);
     sp40[1] = (*(f32 (**)(void *))((s8 *)ctl + 0x6C))((s8 *)temp_v1 + *(s16 *)((s8 *)ctl + 0x68));
-    sp40[0] = func_802D2574(*(void **)((s8 *)vehicle + 0xC));
+    sp40[0] = getObjFloat10(*(void **)((s8 *)vehicle + 0xC));
     sp2C[1] = sGameMode;
     
     sp2C[0] = *(s32 *)((s8 *)gVehicleManager + 0x7168);

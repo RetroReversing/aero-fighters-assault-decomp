@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 s32 func_802AB800(s32, s32);                        /* extern */
 M2C_UNK queueSentence3IfEnabled(s32);                         /* extern */
-s32 func_80318764(s32);                             /* extern */
+s32 getObjWordDC(s32);                             /* extern */
 s32 getVehicleState(s32);                             /* extern */
 
 /* On event type 4, if the vehicle's target is valid and the owner is not busy, runs the follow-up handler for vehicles in an active state. */ /* On event type 4, if the vehicle's target is valid and the owner is not busy, runs the follow-up handler for vehicles in an active state. */ void handleVehicleEvent(s32 owner, s32 vehicle, s32 eventType) {
     s32 vehicleState;
 
-    if ((eventType == 4) && (func_80318764(vehicle) != 0) && (func_802AB800(owner, vehicle) == 0)) {
-        vehicleState = getVehicleState(func_80318764(vehicle));
+    if ((eventType == 4) && (getObjWordDC(vehicle) != 0) && (func_802AB800(owner, vehicle) == 0)) {
+        vehicleState = getVehicleState(getObjWordDC(vehicle));
         switch (vehicleState) {
         case 1:
         case 2:
@@ -33,7 +33,7 @@ s32 getVehicleState(s32);                             /* extern */
         case 4:
         case 10:
         case 11:
-            queueSentence3IfEnabled(func_80318764(vehicle));
+            queueSentence3IfEnabled(getObjWordDC(vehicle));
             break;
         }
     }

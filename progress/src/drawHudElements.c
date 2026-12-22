@@ -3,7 +3,7 @@ s32 drawCoordPanel();
 s32 anyHudSlotActive();
 void updateHudAlarm(void *arg0, f32 arg1);
 s32 func_802F8470();
-void func_802F87E8(s32 arg0);
+void noopCallbackWithOneArgDup2(s32 arg0);
 s32 drawTimedScreenFlash();
 s32 updateTimedTextRows();
 extern void *gSlotBase;
@@ -15,7 +15,7 @@ void drawHudElements(void *hud)
   f32 alarmTime;
   slot = gSlotBase;
   if (*((u8 *) hud + 0x1C) != 0) drawTimedScreenFlash();
-  if (*((u8 *) hud + 0xB) != 0) func_802F87E8(hud);
+  if (*((u8 *) hud + 0xB) != 0) noopCallbackWithOneArgDup2(hud);
   if (*((u8 *) hud + 0x14) != 0) func_802F8470(hud);
   if (anyHudSlotActive(slot + 0x78) != 0) updateTimedTextRows(hud);
   if (*((u8 *) hud + 0x34) != 0) {

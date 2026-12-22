@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 getActorDistSq(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x32AC);
+/* Returns the squared distance value stored at the actor's 0x32AC field. */ f32 getActorDistSq(void *actor) {
+    return M2C_FIELD(actor, f32 *, 0x32AC);
 }

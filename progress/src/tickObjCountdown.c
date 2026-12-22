@@ -1,5 +1,5 @@
 f32 scaleByLevelGap(void *arg0, f32 c, f32 x, f32 y);
-void func_802D6EA0(void *);
+void clearObjByteE0(void *);
 s32 startSoundEmitter(s32, void *, s32, s32, s32);
 s32 sumVarArgs(s32, s32, s32);
 extern s32 gVehicleManager;
@@ -48,7 +48,7 @@ s32 tickObjCountdown(u8 *obj, f32 gapY, f32 gapX, s32 level) {
             *(u8 *)(obj + 0xDB9) = 1;
             *(f32 *)(obj + 0xDC0) = 4.0f;
             *(f32 *)(obj + 0xDBC) = 0.0f;
-            func_802D6EA0(obj + 0x1A4);
+            clearObjByteE0(obj + 0x1A4);
             *(f32 *)(obj + 0xDD0) = 0.0f;
             oldHandle = *(s32 *)obj;
             *(s32 *)obj = 0;

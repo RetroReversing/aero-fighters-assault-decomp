@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getVehicleEntityId(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+/* Returns the entity id word at +0x4 of a vehicle. */ s32 getVehicleEntityId(void *vehicle) {
+    return M2C_FIELD(vehicle, s32 *, 4);
 }

@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK getActorWorldMatrix(M2C_UNK, M2C_UNK *);          /* extern */
-s32 func_802C5328(M2C_UNK);                         /* extern */
+s32 getObjField8C(M2C_UNK);                         /* extern */
 M2C_UNK mtxGetPosAndAngles(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f32 *, f32 *, M2C_UNK *); /* extern */
 f32 angleDelta(f32, f32);                        /* extern */
 f32 getPlanarAngleBetween(M2C_UNK *, M2C_UNK *);            /* extern */
 f32 getVertAngleBetween(M2C_UNK *, M2C_UNK *);            /* extern */
 f32 approxPosDistance(M2C_UNK *, M2C_UNK *);            /* extern */
 s32 getVehicleActive(void *);                          /* extern */
-s32 func_8031877C(void *);                          /* extern */
-s32 func_80319218(void *);                          /* extern */
+s32 getObjWord14(void *);                          /* extern */
+s32 getObjByte1CDup(void *);                          /* extern */
 extern f32 D_80340EA0;
 extern f32 D_80340EA8;
 
@@ -67,7 +67,7 @@ s32 findAimTargets(u8 *arg0_in, M2C_UNK arg1, void **arg2, f32 *arg3, f32 *arg4,
   arg0_in = 0;
 
     var_s3 = 0;
-    temp_s0 = func_802C5328(arg1);
+    temp_s0 = getObjField8C(arg1);
     getActorWorldMatrix(arg1, spB4);
     mtxGetPosAndAngles(spB4, &sp11C, &sp11C, &sp11C, &sp118, &sp114, &sp110);
     if ((temp_s0 == 1) || (temp_s0 == 3) || (temp_s0 == 5))
@@ -82,11 +82,11 @@ s32 findAimTargets(u8 *arg0_in, M2C_UNK arg1, void **arg2, f32 *arg3, f32 *arg4,
         {
             temp_fs3_2 = D_80340EA8;
             temp_s0_2 = arg0 + 0x365C;
-            if (func_8031877C(temp_s0_2) == 4)
+            if (getObjWord14(temp_s0_2) == 4)
             {
                 M2C_FIELD(arg0, M2C_VTableEntry **, 0x37FC)[12].fn(arg0 + 0x365C + M2C_FIELD(arg0, M2C_VTableEntry **, 0x37FC)[12].off, &sp74);
                 temp_fs0 = approxPosDistance(spB4, &sp74);
-                if (func_80319218(temp_s0_2) != 0)
+                if (getObjByte1CDup(temp_s0_2) != 0)
                 {
                     var_fv0 = 500.0f;
                 }
@@ -118,7 +118,7 @@ loop_22:
       {
                         M2C_FIELD(temp_a2_2, M2C_VTableEntry **, 0x1A0)[12].fn(temp_a2_2 + M2C_FIELD(temp_a2_2, M2C_VTableEntry **, 0x1A0)[12].off, &sp74, temp_a2_2);
                         temp_fs0_2 = approxPosDistance(spB4, &sp74);
-                        if (func_80319218(M2C_FIELD(var_s0, M2C_UNK **, 0x6EEC)) != 0)
+                        if (getObjByte1CDup(M2C_FIELD(var_s0, M2C_UNK **, 0x6EEC)) != 0)
                         {
                             var_fv0_2 = 500.0f;
                         }

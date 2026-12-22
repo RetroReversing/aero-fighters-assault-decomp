@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 getSubObjectF32(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0xC);
+/* Returns the float field at offset 0xC of a sub-object. */ f32 getSubObjectF32(void *subObj) {
+    return M2C_FIELD(subObj, f32 *, 0xC);
 }

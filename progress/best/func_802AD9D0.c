@@ -27,8 +27,8 @@ void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 f32 calcAngularDistance(s32, s32);
 f32 approxPosDistance(void *, void *);
 u8 getVehicleActive(void *);
-s32 func_8031877C(void *);
-u8 func_80319218(void *);
+s32 getObjWord14(void *);
+u8 getObjByte1CDup(void *);
 void math_mtx4Identity(float *);
 extern f32 D_80340EAC;
 extern f32 D_80340EB0;
@@ -126,12 +126,12 @@ block_5:
     temp_s3 = arg0 + 0x365C;
     if ((arg8 == 2) || (arg8 == 4)) {
         f32 d_arm;
-        if (func_8031877C(temp_s3) == 3) {
+        if (getObjWord14(temp_s3) == 3) {
             temp_v1 = FLD(arg0, void *, 0x37FC);
             ((void (*)(void *, f32 *))FLD(temp_v1, void *, 0x64))(arg0 + FLD(temp_v1, s16, 0x60) + 0x365C, spE0);
             d_arm = approxPosDistance(arg1, spE0);
             lim = arg6;
-            if (func_80319218(temp_s3) != 0) {
+            if (getObjByte1CDup(temp_s3) != 0) {
                 lim = 500.0f;
             }
             if (d_arm < lim) {
@@ -157,7 +157,7 @@ block_5:
                     ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, obj);
                     d_arm = approxPosDistance(arg1, spE0);
                     lim = arg6;
-                    if (func_80319218(FLD(var_s3, void *, 0x6F94)) != 0) {
+                    if (getObjByte1CDup(FLD(var_s3, void *, 0x6F94)) != 0) {
                         lim = 500.0f;
                     }
                     if (d_arm < lim) {
@@ -191,7 +191,7 @@ block_5:
                 ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, (void *) var_a2);
                 d_arm = approxPosDistance(arg1, spE0);
                 lim = arg6;
-                if (func_80319218(FLD(var_s3_2, void *, 0x7050)) != 0) {
+                if (getObjByte1CDup(FLD(var_s3_2, void *, 0x7050)) != 0) {
                     lim = 500.0f;
                 }
                 if (d_arm < lim) {
@@ -222,7 +222,7 @@ block_5:
             ((void (*)(void *, f32 *))FLD(vt, void *, 0x64))(arg0 + FLD(vt, s16, 0x60) + 0x4E3C, spE0);
             d_arm = approxPosDistance(arg1, spE0);
             lim = arg6;
-            if (func_80319218(sp6C) != 0) {
+            if (getObjByte1CDup(sp6C) != 0) {
                 lim = 500.0f;
             }
             if (d_arm < lim) {
@@ -303,12 +303,12 @@ block_5:
         var_fs0_2 = spB8[0];
         var_s0_2 = 1;
         SCAN(var_fs0_2, L_scan6)
-        if (func_8031877C(temp_s3) == 4) {
+        if (getObjWord14(temp_s3) == 4) {
             temp_v1 = FLD(arg0, void *, 0x37FC);
             ((void (*)(void *, f32 *))FLD(temp_v1, void *, 0x64))(arg0 + FLD(temp_v1, s16, 0x60) + 0x365C, spE0);
             d = approxPosDistance(arg1, spE0);
             lim = arg6;
-            if (func_80319218(temp_s3) != 0) {
+            if (getObjByte1CDup(temp_s3) != 0) {
                 lim = 500.0f;
             }
             if (d < lim) {
@@ -338,7 +338,7 @@ block_5:
                     ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, obj);
                     d = approxPosDistance(arg1, spE0);
                     lim = arg6;
-                    if (func_80319218(FLD(var_s3_4, void *, 0x6EEC)) != 0) {
+                    if (getObjByte1CDup(FLD(var_s3_4, void *, 0x6EEC)) != 0) {
                         lim = 500.0f;
                     }
                     if (d < lim) {
@@ -365,12 +365,12 @@ block_5:
         }
     }
     if (arg8 == 5) {
-        if (func_8031877C(arg0 + 0x365C) == 4) {
+        if (getObjWord14(arg0 + 0x365C) == 4) {
             temp_v1 = FLD(arg0, void *, 0x37FC);
             ((void (*)(void *, f32 *))FLD(temp_v1, void *, 0x64))(arg0 + FLD(temp_v1, s16, 0x60) + 0x365C, spE0);
             d = approxPosDistance(arg1, spE0);
             lim = arg6;
-            if (func_80319218(arg0 + 0x365C) != 0) {
+            if (getObjByte1CDup(arg0 + 0x365C) != 0) {
                 lim = 500.0f;
             }
             if (d < lim) {
@@ -394,7 +394,7 @@ block_5:
                     ((void (*)(void *, f32 *, void *))FLD(vt, void *, 0x64))(obj + FLD(vt, s16, 0x60), spE0, obj);
                     d = approxPosDistance(arg1, spE0);
                     lim = arg6;
-                    if (func_80319218(FLD(var_s3_5, void *, 0x6EEC)) != 0) {
+                    if (getObjByte1CDup(FLD(var_s3_5, void *, 0x6EEC)) != 0) {
                         lim = 500.0f;
                     }
                     if (d < lim) {

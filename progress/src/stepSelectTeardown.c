@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK resetMainMenu(void *);                      /* extern */
 M2C_UNK freeObjResources(s32);                         /* extern */
-s32 func_802FB1C0(s32);                             /* extern */
+s32 getObjByte53(s32);                             /* extern */
 M2C_UNK teardownSelectTwoPlayer(s32);                         /* extern */
-s32 func_802FC90C(s32);                             /* extern */
+s32 getObjByteB(s32);                             /* extern */
 extern s8 sGameMode;
 
 /* Runs one step of the select-screen teardown, keyed by the state byte at sel+0x18: state 8 frees the resources and waits, state 9 tears down two-player select. Returns 1 once the step is finished, 0 while still busy. */
@@ -30,7 +30,7 @@ u8 stepSelectTeardown(void *sel) {
     switch (state) {                              /* irregular */
     case 8:
         freeObjResources(M2C_FIELD(sel, s32 *, 0xC));
-        if (func_802FB1C0(M2C_FIELD(sel, s32 *, 0xC)) != 0) {
+        if (getObjByte53(M2C_FIELD(sel, s32 *, 0xC)) != 0) {
             M2C_FIELD(sel, u8 *, 0x18) = 0U;
             done = 0;
         } else {
@@ -41,7 +41,7 @@ u8 stepSelectTeardown(void *sel) {
         break;
     case 9:
         teardownSelectTwoPlayer(M2C_FIELD(sel, s32 *, 0x10));
-        if (func_802FC90C(M2C_FIELD(sel, s32 *, 0x10)) != 0) {
+        if (getObjByteB(M2C_FIELD(sel, s32 *, 0x10)) != 0) {
             M2C_FIELD(sel, u8 *, 0x18) = 0U;
             done = 0;
         } else {

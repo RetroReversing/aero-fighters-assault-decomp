@@ -1,4 +1,4 @@
-u8 func_80318410(void *);
+u8 getObjByte1DDup(void *);
 s32 getVehicleTimerState(void *);
 s32 spawnUniqueWeapon(s32, void *);
 s32 triggerVehicleRumble(s32, void *, s32);
@@ -29,7 +29,7 @@ extern f32 D_80347600;
             }
         }
         stepUsed = step;
-        if ((func_80318410(vehicle) == 0) || (getVehicleTimerState(vehicle) == 0)) {
+        if ((getObjByte1DDup(vehicle) == 0) || (getVehicleTimerState(vehicle) == 0)) {
             *(f32 *)((s8 *)vehicle + 0x4C) = *(f32 *)((s8 *)vehicle + 0x4C) - stepUsed;
         }
         if (active != 0) {
@@ -39,7 +39,7 @@ extern f32 D_80347600;
             *(f32 *)((s8 *)vehicle + 0x54) = 0.0f;
             *(f32 *)((s8 *)vehicle + 0x50) = 0.0f;
         }
-        if (func_80318410(vehicle) != 0) {
+        if (getObjByte1DDup(vehicle) != 0) {
             setFireBaseChanceMode1();
             triggerVehicleRumble(gVehicleManager, vehicle, 0x3DA3D70A);
             owner = *(void **)((s8 *)vehicle + 0xC);

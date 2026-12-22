@@ -47,30 +47,23 @@ void func_802ED694(void *arg0)
     }
     while (0);
     temp_v0_2 = *((u8 *) (((char *) arg0) + 0xA4));
-    switch (temp_v0_2)
+    if (temp_v0_2 == 2) goto L2_1;
+    if (temp_v0_2 == 1) goto L1_1;
+    if (temp_v0_2 != 0) {
+    if ((*((s32 *) (((char *) arg0) + 0xFC))) != 0)
     {
-      case 0:
-        break;
-
-      default:
-        if ((*((s32 *) (((char *) arg0) + 0xFC))) != 0)
-      {
         applySpriteProps(*((s32 *) (((char *) arg0) + 0x2C)), 9, 0, 0);
-      }
-
-      case 2:
-        if ((*((s32 *) (((char *) arg0) + 0xF0))) != 0)
-      {
+    }
+    L2_1:
+    if ((*((s32 *) (((char *) arg0) + 0xF0))) != 0)
+    {
         applySpriteProps(*((s32 *) (((char *) arg0) + 0x14)), 9, 0, 0);
-      }
-
-      case 1:
-        if ((*((s32 *) (((char *) arg0) + 0xEC))) != 0)
-      {
+    }
+    L1_1:
+    if ((*((s32 *) (((char *) arg0) + 0xEC))) != 0)
+    {
         applySpriteProps(*((s32 *) (((char *) arg0) + 0x10)), 9, 0, 0);
-      }
-        break;
-
+    }
     }
 
     uvSprtDraw(*((s32 *) (((char *) arg0) + 0x2C)));

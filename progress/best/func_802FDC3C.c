@@ -17,9 +17,9 @@ M2C_UNK initTankActor(void *, M2C_UNK);             /* extern */
 M2C_UNK storeNestedPathPoint(void *, M2C_UNK, f32, f32, f32); /* extern */
 M2C_UNK setObjectAngle(void *, f32);             /* extern */
 M2C_UNK setVehicleState(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318E7C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318E84(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318E94(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjWord2C(void *, M2C_UNK);             /* extern */
+M2C_UNK setVehicleWord30(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjWord34(void *, M2C_UNK);             /* extern */
 M2C_UNK setVehicleVelocityChecked(void *, f32);             /* extern */
 extern f32 D_80344A40;
 
@@ -151,9 +151,9 @@ void func_802FDC3C(u8 *arg0) {
         temp_s0_13 = M2C_FIELD((arg0 + var_s3), M2C_UNK **, 0x1994);
         M2C_FIELD(temp_s0_13, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_s0_13, s16 *, 0xB0) + (arg0 + var_s3) + 0x17F4, 5);
         setVehicleVelocityChecked(((arg0 + 0x17F4) + var_s3), 13.5f);
-        func_80318E7C(((arg0 + 0x17F4) + var_s3), 0);
-        func_80318E84(((arg0 + 0x17F4) + var_s3), 0);
-        func_80318E94(((arg0 + 0x17F4) + var_s3), 2);
+        setObjWord2C(((arg0 + 0x17F4) + var_s3), 0);
+        setVehicleWord30(((arg0 + 0x17F4) + var_s3), 0);
+        setObjWord34(((arg0 + 0x17F4) + var_s3), 2);
         setVehicleState(((arg0 + 0x17F4) + var_s3), 2);
         addToSlotTable(M2C_FIELD(arg0, s32 *, 0x14), ((arg0 + 0x17F4) + var_s3));
     }
@@ -229,9 +229,9 @@ void func_802FDC3C(u8 *arg0) {
         temp_s0_24 = M2C_FIELD(var_s1_2, M2C_UNK **, 0x6198);
         M2C_FIELD(temp_s0_24, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_s0_24, s16 *, 0xB0) + var_s1_2 + 0x5FF8, 5);
         setVehicleVelocityChecked((var_s3 = 0, var_s2_2), 13.5f);
-        func_80318E7C(var_s2_2, 0);
-        func_80318E84(var_s2_2, 0);
-        func_80318E94(var_s2_2, 2);
+        setObjWord2C(var_s2_2, 0);
+        setVehicleWord30(var_s2_2, 0);
+        setObjWord34(var_s2_2, 2);
         setVehicleState(var_s2_2, 2);
         addToSlotTable(M2C_FIELD(arg0, s32 *, 0x14), var_s2_2);
         var_s1_2 += 838;

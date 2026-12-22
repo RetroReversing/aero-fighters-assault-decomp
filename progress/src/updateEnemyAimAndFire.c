@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_802D2554(void *); /* matched callee */
-f32 func_802D25D8(void *); /* matched callee */
+f32 getObjFloatA0(void *); /* matched callee */
+f32 getObjFloat6C(void *); /* matched callee */
 f32 getSubObjectF32(void *); /* matched callee */
 f32 updateTargetLink(void *); /* matched callee */
 s32 getVehicleObj(void *); /* matched callee */
@@ -115,7 +115,7 @@ typedef struct {
         (((Rec_func_802E2868_arg0 *) enemy)->mA0) = -1.0f;
     }
     turnStep = (angleDelta((((Rec_func_802E2868_arg0 *) enemy)->m110), targetAngle) * dt) + ((((Rec_func_802E2868_arg0 *) enemy)->m10C) * 5.0f);
-    speedNorm = func_802D25D8((((Rec_func_802E2868_arg0 *) enemy)->mC));
+    speedNorm = getObjFloat6C((((Rec_func_802E2868_arg0 *) enemy)->mC));
     (((Rec_func_802E2868_arg0 *) enemy)->m110) = targetAngle;
     stepNorm = -turnStep / speedNorm;
     (((Rec_func_802E2868_arg0 *) enemy)->m9C) = stepNorm;
@@ -135,7 +135,7 @@ typedef struct {
     } else if (targetDist < 300.0f) {
         (((Rec_func_802E2868_arg0 *) enemy)->m98) = (f32) ((((Rec_func_802E2868_arg0 *) enemy)->m88) + ((1.0f - (((Rec_func_802E2868_arg0 *) enemy)->m38)) * 100.0f));
     } else {
-        (((Rec_func_802E2868_arg0 *) enemy)->m98) = func_802D2554((((Rec_func_802E2868_arg0 *) enemy)->mC));
+        (((Rec_func_802E2868_arg0 *) enemy)->m98) = getObjFloatA0((((Rec_func_802E2868_arg0 *) enemy)->mC));
     }
     speedCap = (((Rec_func_802E2868_arg0 *) enemy)->m8C);
     if (speedCap < (((Rec_func_802E2868_arg0 *) enemy)->m98)) {

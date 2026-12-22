@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 isScriptTrackActive(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xA);
+/* Returns the active flag byte (+0xA) of a script track. */ u8 isScriptTrackActive(void *track) {
+    return M2C_FIELD(track, u8 *, 0xA);
 }

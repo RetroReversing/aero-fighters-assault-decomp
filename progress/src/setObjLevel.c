@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802C5350(void *, s32); /* matched callee */
+void setSubPartLevel(void *, s32); /* matched callee */
 void setObjLevelWeights(void *, u32); /* matched callee */
 void setObjBoundsRadius(void *, f32); /* matched callee */
 void setObjLevelSlot(void *, s32); /* matched callee */
@@ -46,9 +46,9 @@ extern f32 D_80327BB4[];
     if (subObjB != NULL) {
         setObjLevelWeights(subObjB, (u32) subLevel);
     }
-    func_802C5350(obj + 0xEDC, M2C_FIELD(obj, s32 *, 0x14));
-    func_802C5350(obj + 0x1070, M2C_FIELD(obj, s32 *, 0x14));
-    func_802C5350(obj + 0x1204, M2C_FIELD(obj, s32 *, 0x14));
-    func_802C5350(obj + 0x1398, M2C_FIELD(obj, s32 *, 0x14));
+    setSubPartLevel(obj + 0xEDC, M2C_FIELD(obj, s32 *, 0x14));
+    setSubPartLevel(obj + 0x1070, M2C_FIELD(obj, s32 *, 0x14));
+    setSubPartLevel(obj + 0x1204, M2C_FIELD(obj, s32 *, 0x14));
+    setSubPartLevel(obj + 0x1398, M2C_FIELD(obj, s32 *, 0x14));
     setObjBoundsRadius(obj, scaleCoinValue(D_80327BB4[M2C_FIELD(obj, s32 *, 0x18)], M2C_FIELD(obj, s32 *, 0x14), 0));
 }

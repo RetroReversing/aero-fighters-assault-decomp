@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 M2C_UNK mtxTranslateBy(M2C_UNK *, f32, M2C_UNK, M2C_UNK); /* extern */
 f32 f32Sqrt(f32);                             /* extern */
 f32 getSlotBaseFloat(s32);                             /* extern */
-f32 func_802D2554(void *);                          /* extern */
-f32 func_802D2574(void *);                          /* extern */
-f32 func_802D25D0(void *);                     /* extern */
-f32 func_802D25E8(void *);                          /* extern */
+f32 getObjFloatA0(void *);                          /* extern */
+f32 getObjFloat10(void *);                          /* extern */
+f32 getObjFloat94(void *);                     /* extern */
+f32 getObjFloat98(void *);                          /* extern */
 s32 checkVehicleVisible(void *, M2C_UNK *, f32, f32);     /* extern */
 extern s32 gSlotBase;
 extern f32 D_80343CA8;
@@ -58,12 +58,12 @@ void func_802DF5EC(void *arg0) {
 
     { long long phantom_wide = var_t0; }
     sp34 = getSlotBaseFloat(gSlotBase);
-    temp_fv0 = func_802D2574(M2C_FIELD(arg0, M2C_UNK **, 0xC));
+    temp_fv0 = getObjFloat10(M2C_FIELD(arg0, M2C_UNK **, 0xC));
     sp5C = temp_fv0;
     sp58 = temp_fv0 * D_80343CA8;
-    temp_fa0 = func_802D2554(M2C_FIELD(arg0, M2C_UNK **, 0xC)) * D_80343CAC;
+    temp_fa0 = getObjFloatA0(M2C_FIELD(arg0, M2C_UNK **, 0xC)) * D_80343CAC;
     sp54 = temp_fa0;
-    temp_fv0_2 = func_802D25D0(M2C_FIELD(arg0, M2C_UNK **, 0xC));
+    temp_fv0_2 = getObjFloat94(M2C_FIELD(arg0, M2C_UNK **, 0xC));
     if (sp58 < temp_fa0) {
         var_fv1 = (((sp58 - 100.0f) / (temp_fa0 - 100.0f)) * (temp_fv0_2 - 1.0f)) + 1.0f;
     } else {
@@ -169,6 +169,6 @@ case 0: break;
     if (M2C_FIELD(arg0, u8 *, 0x5FA) != 0) {
         M2C_FIELD(arg0, f32 *, 0x9C) = (f32) (-sp3C[1] * sp30);
         M2C_FIELD(arg0, f32 *, 0xA0) = (f32) (sp3C[0] * sp30);
-        M2C_FIELD(arg0, f32 *, 0x98) = func_802D25E8(M2C_FIELD(arg0, M2C_UNK **, 0xC));
+        M2C_FIELD(arg0, f32 *, 0x98) = getObjFloat98(M2C_FIELD(arg0, M2C_UNK **, 0xC));
     }
 }

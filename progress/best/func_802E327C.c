@@ -16,15 +16,15 @@ f32 getSelectorTableFloat(s32, s32);                    /* extern */
 s32 testStateFlags(s32, s32);                        /* extern */
 s32 mtxSetFromPosAngles(f32, f32, f32, s32, f32, f32, s32 *); /* extern */
 f32 approxLength3(f32, f32, f32);                   /* extern */
-s32 func_802D254C(void *);                      /* extern */
-f32 func_802D2574(void *);                          /* extern */
+s32 getObjFloat14(void *);                      /* extern */
+f32 getObjFloat10(void *);                          /* extern */
 f32 getSubObjectF32(void *);                          /* extern */
-f32 func_802D25E8(void *);                          /* extern */
+f32 getObjFloat98(void *);                          /* extern */
 s32 setObjPosition(void *, f32, f32, s32);   /* extern */
 s32 setVehicleVelocity(void *, f32);                 /* extern */
 s32 setObjSpeed(void *, f32);                 /* extern */
-s32 func_802D644C(void *, s32);             /* extern */
-s32 func_802D6454(void *);                          /* extern */
+s32 setSubObjectMode(void *, s32);             /* extern */
+s32 getObjWordF0(void *);                          /* extern */
 f32 fastSin(f32);                             /* extern */
 s32 startSoundEmitter(s32, s32 *, s32, s32, s32); /* extern */
 s32 setEmitterVolumeIfValid(s32, s32 *, s32);     /* extern */
@@ -224,10 +224,10 @@ void func_802E327C(u8 *arg0_in, f32 arg1, f32 arg2) {
     s32 *temp;
   arg0 = arg0_in;
 
-    func_802D254C((((Rec_func_802E327C_arg0 *) arg0)->mC));
+    getObjFloat14((((Rec_func_802E327C_arg0 *) arg0)->mC));
     sp144 = getSubObjectF32((((Rec_func_802E327C_arg0 *) arg0)->mC));
-    sp140 = func_802D25E8((((Rec_func_802E327C_arg0 *) arg0)->mC));
-    sp130 = func_802D2574((((Rec_func_802E327C_arg0 *) arg0)->mC));
+    sp140 = getObjFloat98((((Rec_func_802E327C_arg0 *) arg0)->mC));
+    sp130 = getObjFloat10((((Rec_func_802E327C_arg0 *) arg0)->mC));
     temp = (((Rec_func_802E327C_arg0 *) arg0)->mC);
     temp_v0 = temp;
     do { (*(s32 (**)(void *))((s8 *)(((Rec_func_802E327C_temp_v0 *) temp_v0)->mD8) + 0x5C))((((Rec_func_802E327C_temp_s0 *) (((Rec_func_802E327C_temp_v0 *) temp_v0)->mD8))->m58) + temp_v0); } while (0);
@@ -455,7 +455,7 @@ block_65:
     {
         sp30 = (arg0 + 0x1A4);
         sp148 = sp144;
-        func_802D644C((arg0 + 0x1A4), 1);
+        setSubObjectMode((arg0 + 0x1A4), 1);
         (((Rec_func_802E327C_arg0 *) arg0)->m60) = 1;
         (((Rec_func_802E327C_arg0 *) arg0)->m58) = (f32) ((((Rec_func_802E327C_arg0 *) arg0)->m58) - (arg2 * 2.0f));
     }
@@ -477,7 +477,7 @@ block_65:
         {
             sp148 = sp140;
             sp30 = (arg0 + 0x1A4);
-            func_802D644C((arg0 + 0x1A4), 1);
+            setSubObjectMode((arg0 + 0x1A4), 1);
             (((Rec_func_802E327C_arg0 *) arg0)->m60) = 3;
             (((Rec_func_802E327C_arg0 *) arg0)->m58) = (f32) ((((Rec_func_802E327C_arg0 *) arg0)->m58) + arg2);
         }
@@ -512,12 +512,12 @@ block_65:
     {
         sp154 = getSelectorTableFloat((((Rec_func_802E327C_arg0 *) arg0)->m20), 0);
         sp150 = getSelectorTableFloat((((Rec_func_802E327C_arg0 *) arg0)->m20), 1);
-        if (func_802D6454(sp30) == 2)
+        if (getObjWordF0(sp30) == 2)
         {
             sp148 = sp140;
             if ((D_80343DFC * sp140) < sp130)
             {
-                func_802D644C(sp30, 1);
+                setSubObjectMode(sp30, 1);
             }
         }
     }
@@ -539,7 +539,7 @@ block_65:
                 setMixerChannelGain(gVehicleManager + 0x8F4, &stackBlock40, 0x3F800000);
                 (((Rec_func_802E327C_arg0 *) arg0)->m941) = 1U;
             }
-            func_802D644C(sp30, 2);
+            setSubObjectMode(sp30, 2);
             if ((((Rec_func_802E327C_arg0 *) arg0)->m650) == 0) {
                 var_fv1 = (((Rec_func_802E327C_arg0 *) arg0)->m658);
                 if (var_fv1 > 1.0f)

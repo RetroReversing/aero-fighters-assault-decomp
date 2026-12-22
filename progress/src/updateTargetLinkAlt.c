@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 debugPrintf();
-s32 func_802D257C();
+s32 getObjFloat90();
 extern char D_8032B95C[];
 extern char D_8032B970[];
 
@@ -27,5 +27,5 @@ extern char D_8032B970[];
         *(s32 *)NULL = 0x29A;
         linkedObj = M2C_FIELD(obj, s32 *, 0xC);
     }
-    func_802D257C(linkedObj);
+    getObjFloat90(linkedObj);
 }

@@ -1,6 +1,6 @@
 void setSubSlotState(u8 *, unsigned short);
 void initItemPickup(u8 *);
-s32 func_802AECD8(u8 *);
+s32 getObjField6F00(u8 *);
 void setupDefaultStageSlot(s32, s32);
 void setSubObjectLink(u8 *);
 void mtxGetPosAndAngles(u8 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
@@ -99,7 +99,7 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
             if ((sp64[1] < 6.0f) && (sp64[0] < 6.0f) && (sp48[3] < 4.0f) && (sp48[2] < 4.0f) && (sp48[0] < 10.0f)) {
                 debugPrintf(D_803242C8);
                 *(getObjectSlot(*(u8 **)(arg0_in + 0x14), 1) + 0x968) = 0;
-                temp_v0_2 = func_802AECD8(*(u8 **)(arg0_in + 0x14));
+                temp_v0_2 = getObjField6F00(*(u8 **)(arg0_in + 0x14));
                 temp_v1_2 = *(u8 **)(temp_v0_2 + 0x1A0);
                 ((void (*)(u8 *, s32))(*(s32 **)(temp_v1_2 + 0x104)))(temp_v0_2 + *(s16 *)(temp_v1_2 + 0x100), 1);
                 staged_value = *(f32 *)(*(u8 **)(arg0_in + 0x14) + 0x32A8);

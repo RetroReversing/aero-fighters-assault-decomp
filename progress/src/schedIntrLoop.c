@@ -248,7 +248,7 @@ void pushMsgQueueNode(void *arg0, void *arg1, s32 arg2) {
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022CA28(s32 arg0) {
+s32 getSysCtxMsgQueue(s32 arg0) {
     return arg0 + 0x78;
 }
 

@@ -1,6 +1,6 @@
 void debugPrintf(void *, void *, void *);
-s32 func_802AECD8(s32);
-s32 func_802AEE00(s32);
+s32 getObjField6F00(s32);
+s32 getObjField6FBC(s32);
 void getVertAngleBetween(void *, void *);
 void *getVehicleObj(s32);
 extern s32 gVehicleManager;
@@ -26,10 +26,10 @@ extern u8 D_8032B8E8[];
     targetVehicle = getVehicleObj(target);
     targetComp = *(u8 **)(targetVehicle + 0xD8);
     ((void (*)(void *, void *))(*(s32 *)(targetComp + 0x14)))(*(s16 *)(targetComp + 0x10) + targetVehicle, targetMtx);
-    if (func_802AECD8(gVehicleManager) == target) {
+    if (getObjField6F00(gVehicleManager) == target) {
         *(f32 *)(targetMtx + 0x38) = 450.0f;
     }
-    if (func_802AEE00(gVehicleManager) == target) {
+    if (getObjField6FBC(gVehicleManager) == target) {
         *(f32 *)(targetMtx + 0x38) = 50.0f;
     }
     getVertAngleBetween(ownerMtx, targetMtx);

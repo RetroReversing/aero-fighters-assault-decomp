@@ -12,9 +12,9 @@ f32 getVehicleHeading(void *);
 s32 setObjectAngle(void *, f32);
 s32 setObjectPosition(void *, f32, f32, f32);
 s32 setVehicleState(void *, s32);
-s32 func_80318E7C(void *, s32);
-s32 func_80318E84(void *, s32);
-s32 func_80318E94(void *, s32);
+s32 setObjWord2C(void *, s32);
+s32 setVehicleWord30(void *, s32);
+s32 setObjWord34(void *, s32);
 extern Blk D_8032B428;
 extern Blk D_8032B440;
 extern Blk D_8032B458;
@@ -78,9 +78,9 @@ void func_80312838(void *arg0) {
     temp_v1_2 = *(void **)((s8 *)temp_v0_3 + 0x1A0);
     ((void (*)(void *, s32))(*(s32 *)((s8 *)temp_v1_2 + 0xB4)))((s8 *)temp_v0_3 + *(s16 *)((s8 *)temp_v1_2 + 0xB0), 1); }
     setVehicleState(*(void **)((s8 *)arg0 + 0x3F0), 4);
-    func_80318E7C(*(void **)((s8 *)arg0 + 0x3F0), tbl[2].w[(*(s16 *)((s8 *)arg0 + 0x3F4))]);
-    func_80318E84(*(void **)((s8 *)arg0 + 0x3F0), tbl[1].w[(*(s16 *)((s8 *)arg0 + 0x3F4))]);
-    func_80318E94(*(void **)((s8 *)arg0 + 0x3F0), tbl[0].w[(*(s16 *)((s8 *)arg0 + 0x3F4))]);
+    setObjWord2C(*(void **)((s8 *)arg0 + 0x3F0), tbl[2].w[(*(s16 *)((s8 *)arg0 + 0x3F4))]);
+    setVehicleWord30(*(void **)((s8 *)arg0 + 0x3F0), tbl[1].w[(*(s16 *)((s8 *)arg0 + 0x3F4))]);
+    setObjWord34(*(void **)((s8 *)arg0 + 0x3F0), tbl[0].w[(*(s16 *)((s8 *)arg0 + 0x3F4))]);
     setObjectPosition(*(void **)((s8 *)arg0 + 0x3F0), sp48[2], sp48[1], sp48[0]);
     setObjectAngle(*(void **)((s8 *)arg0 + 0x3F0), sp34[0] + 180.0f);
     *(s8 *)((s8 *)*(void **)((s8 *)arg0 + 0x3F0) + 0x968) = 0;

@@ -1,7 +1,7 @@
 s32 vehicleAllocLaunchFx(s32, s32 *);
 void setVehicleMoveTarget(s32, void *, s32, s32, f32);
 void copyVehicleMtxSlots(s32, s32 *);
-f32 func_802D2574(void *);
+f32 getObjFloat10(void *);
 void initVehicleSlots(void *);
 void func_80317114(void *, s32, s32, s32, s32);
 extern s32 D_80329314;
@@ -39,7 +39,7 @@ extern f32 D_80344E20;
         if (D_80329314 != 0) {
             copyVehicleMtxSlots(D_80329314, pathBuf);
         }
-        pathPos = func_802D2574(vehicle + 0x1A4) + 3.0f * speed;
+        pathPos = getObjFloat10(vehicle + 0x1A4) + 3.0f * speed;
         ops = *(s8 **)(vehicle + 0x27C);
         (*(void (**)(s8 *, f32))(ops + 0x9C))(vehicle + *(s16 *)(ops + 0x98) + 0x1A4, pathPos);
         *(f32 *)(vehicle + 0x368) = *(f32 *)(vehicle + 0x368) + speed;

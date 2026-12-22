@@ -13,6 +13,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void animQueueEnd(s32 arg0) {
+/* Empty callback; ignores its single argument. */ void animQueueEnd(s32 unused) {
 
 }

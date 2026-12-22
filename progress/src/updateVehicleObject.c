@@ -86,14 +86,14 @@ s32 initNamedTwinParts(s32, Mtx4 *);
 void triggerVehicleRumble(s32, Obj *, f32);
 Obj *getObjectSlot(s32, s32);
 void getObjPosition(SubObj *, f32 *, f32 *, f32 *);
-f32 func_802D2564(SubObj *);
-u8 func_802D258C(SubObj *);
+f32 getObjFloat78(SubObj *);
+u8 getObjByte1C(SubObj *);
 f32 getSubObjectF32(SubObj *);
-u8 func_802D2984(SubObj *);
+u8 getObjByteC9(SubObj *);
 s32 isSlotFieldInRange(SubObj *);
 void setObjSizes(s32, f32);
-void func_80318E8C(s32, s32);
-void func_80318E9C(s32, s32);
+void setVehicleWordDC(s32, s32);
+void setVehicleWordD8(s32, s32);
 extern s32 gVehicleManager;
 }
 
@@ -110,10 +110,10 @@ extern s32 gVehicleManager;
     if (arg0->f19B != 0) {
         sp83 = 0;
     } else if ((arg0->f4C <= 1.0f) || (arg0->f24 != 0)) {
-        if ((func_802D2984(arg0->sub) == 0) && (arg0->f19C == 0)) {
+        if ((getObjByteC9(arg0->sub) == 0) && (arg0->f19C == 0)) {
             Mtx4 sp38;
             arg0->vf_64(&sp38);
-            if (func_802D258C(arg0->sub) != 0) {
+            if (getObjByte1C(arg0->sub) != 0) {
                 t1 = initNamedTwinParts(gVehicleManager, &sp38);
                 if (t1 != 0) {
                     setObjSizes(t1, 15.0f);
@@ -134,17 +134,17 @@ extern s32 gVehicleManager;
             if ((arg0->kind != 0xE) && (arg0->kind != 0xF) && (arg0->kind != 0x10)) {
                 s32 a = arg0->fDC;
                 if (a != 0) {
-                    func_80318E9C(a, 0);
+                    setVehicleWordD8(a, 0);
                 }
                 if (arg0->fD8 != 0) {
-                    func_80318E8C(arg0->fD8, 0);
+                    setVehicleWordDC(arg0->fD8, 0);
                 }
                 arg0->fF8 = 1;
             }
         }
         arg0->sub->vf_14(&sp90);
         getObjPosition(arg0->sub, &sp8C, &sp88, &sp84);
-        sp88 = func_802D2564(arg0->sub);
+        sp88 = getObjFloat78(arg0->sub);
         arg0->vf_14(&sp90, sp8C, sp88, sp84);
         if (isSlotFieldInRange(arg0->sub) != 0) {
             arg0->f19B = 1;
@@ -156,7 +156,7 @@ extern s32 gVehicleManager;
         arg0->sub->vf_74(arg1, arg2);
         arg0->sub->vf_14(&sp90);
         getObjPosition(arg0->sub, &sp8C, &sp88, &sp84);
-        sp88 = func_802D2564(arg0->sub);
+        sp88 = getObjFloat78(arg0->sub);
         arg0->vf_14(&sp90, sp8C, sp88, sp84);
         arg0->vf_EC(arg1);
         arg0->vf_5C(arg1, arg2);

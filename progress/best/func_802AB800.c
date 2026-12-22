@@ -20,17 +20,17 @@ M2C_UNK queueStartAnims(void *);                      /* extern */
 s32 func_8030A56C(M2C_UNK, u8);                     /* extern */
 M2C_UNK maskFlagByMode(M2C_UNK);                     /* extern */
 s32 getVehicleActive(void *);                          /* extern */
-s32 func_803183A8(void *);                          /* extern */
-void *func_80318764(void *);                        /* extern */
-s32 func_80318774(void *);                          /* extern */
-s32 func_8031877C(u8 *, void *);                          /* extern */
+s32 getVehicleWord28(void *);                          /* extern */
+void *getObjWordDC(void *);                        /* extern */
+s32 getObjWordD8(void *);                          /* extern */
+s32 getObjWord14(u8 *, void *);                          /* extern */
 s32 getVehicleState(void *);                          /* extern */
 M2C_UNK setVehicleState(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318E7C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318E84(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318E8C(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80318E94(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80318E9C(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjWord2C(void *, M2C_UNK);             /* extern */
+M2C_UNK setVehicleWord30(void *, M2C_UNK);             /* extern */
+M2C_UNK setVehicleWordDC(s32, M2C_UNK);                /* extern */
+M2C_UNK setObjWord34(void *, M2C_UNK);             /* extern */
+M2C_UNK setVehicleWordD8(void *, M2C_UNK);             /* extern */
 s32 getDefeatedFlag(void *);                          /* extern */
 extern M2C_UNK D_8032628C;
 extern M2C_UNK D_803262C0;
@@ -58,16 +58,16 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
     u8 *var_s1;
 
     sp143 = 0;
-    temp_v0 = func_80318764(arg1);
+    temp_v0 = getObjWordDC(arg1);
     if ((temp_v0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x7170) == 0)) {
         if (getVehicleState(temp_v0) == 1) {
             setVehicleState(temp_v0, 5);
-            if (func_80318774(temp_v0) != 0) {
-                func_80318E8C(func_80318774(temp_v0), 0);
-                func_80318E9C(temp_v0, 0);
+            if (getObjWordD8(temp_v0) != 0) {
+                setVehicleWordDC(getObjWordD8(temp_v0), 0);
+                setVehicleWordD8(temp_v0, 0);
             }
-            func_80318E7C(temp_v0, 2);
-            func_80318E94(temp_v0, 2);
+            setObjWord2C(temp_v0, 2);
+            setObjWord34(temp_v0, 2);
             if (getDefeatedFlag(temp_v0) == 0) {
                 queueAltSentenceIfEnabled(temp_v0);
                 sp143 = 1;
@@ -76,12 +76,12 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
             debugPrintf(&D_8032628C);
         } else if (getVehicleState(temp_v0) == 2) {
             setVehicleState(temp_v0, 4);
-            if (func_80318774(temp_v0) != 0) {
-                func_80318E8C(func_80318774(temp_v0), 0);
-                func_80318E9C(temp_v0, 0);
+            if (getObjWordD8(temp_v0) != 0) {
+                setVehicleWordDC(getObjWordD8(temp_v0), 0);
+                setVehicleWordD8(temp_v0, 0);
             }
-            func_80318E7C(temp_v0, 2);
-            func_80318E94(temp_v0, 2);
+            setObjWord2C(temp_v0, 2);
+            setObjWord34(temp_v0, 2);
             if (getDefeatedFlag(temp_v0) == 0) {
                 queueAltSentenceIfEnabled(temp_v0);
                 sp143 = 1;
@@ -99,12 +99,12 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
             }
         } else if (getVehicleState(temp_v0) == 3) {
             setVehicleState(temp_v0, 6);
-            if (func_80318774(temp_v0) != 0) {
-                func_80318E8C(func_80318774(temp_v0), 0);
-                func_80318E9C(temp_v0, 0);
+            if (getObjWordD8(temp_v0) != 0) {
+                setVehicleWordDC(getObjWordD8(temp_v0), 0);
+                setVehicleWordD8(temp_v0, 0);
             }
-            func_80318E7C(temp_v0, 2);
-            func_80318E94(temp_v0, 2);
+            setObjWord2C(temp_v0, 2);
+            setObjWord34(temp_v0, 2);
             maskFlagByMode(3);
             debugPrintf(&D_803262F0);
             if (getDefeatedFlag(temp_v0) == 0) {
@@ -115,9 +115,9 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
             }
         } else if ((getVehicleState(temp_v0) == 4) && (M2C_FIELD(arg0, s32 *, 0x6FBC) != 0)) {
             setVehicleState(temp_v0, 2);
-            if (func_80318774(temp_v0) != 0) {
-                func_80318E8C(func_80318774(temp_v0), 0);
-                func_80318E9C(temp_v0, 0);
+            if (getObjWordD8(temp_v0) != 0) {
+                setVehicleWordDC(getObjWordD8(temp_v0), 0);
+                setVehicleWordD8(temp_v0, 0);
             }
             maskFlagByMode(4);
             if (getDefeatedFlag(temp_v0) == 0) {
@@ -138,7 +138,7 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
         }
         M2C_FIELD(arg0, s32 *, 0x7170) = (s32) (M2C_FIELD(arg0, s32 *, 0x7170) + 1);
     }
-    if ((M2C_FIELD(arg0, s32 *, 0x7170) == 1) && (func_8031877C(arg0, arg1) == 1)) {
+    if ((M2C_FIELD(arg0, s32 *, 0x7170) == 1) && (getObjWord14(arg0, arg1) == 1)) {
         var_v0 = 0;
         var_s1 = arg0;
         if ((s32) M2C_FIELD(arg0, u8 *, 0x6EFC) > 0) {
@@ -149,9 +149,9 @@ u8 func_802AB800(u8 *arg0, void *arg1, f32 unused_parameter) {
                     sp38 = var_v0;
                     if ((getVehicleActive(temp_a0) != 0) && (getVehicleState(M2C_FIELD(var_s1, M2C_UNK **, 0x6EEC)) == 4)) {
                         temp_s0_5 = M2C_FIELD(var_s1, M2C_UNK **, 0x6EEC);
-                        if (((s32)func_803183A8(temp_s0_5) == (s32)2) && (((s32)func_80318774(arg1) == (s32)temp_s0_5) || (func_803183A8(arg1) == 3))) {
-                            func_80318E84(temp_s0_5, 2);
-                            func_80318E94(temp_s0_5, 2);
+                        if (((s32)getVehicleWord28(temp_s0_5) == (s32)2) && (((s32)getObjWordD8(arg1) == (s32)temp_s0_5) || (getVehicleWord28(arg1) == 3))) {
+                            setVehicleWord30(temp_s0_5, 2);
+                            setObjWord34(temp_s0_5, 2);
                             M2C_FIELD(arg0, s32 *, 0x7170) = (s32) (M2C_FIELD(arg0, s32 *, 0x7170) + 1);
                             if (getDefeatedFlag(temp_s0_5) == 0) {
                                 sp143 = 1;

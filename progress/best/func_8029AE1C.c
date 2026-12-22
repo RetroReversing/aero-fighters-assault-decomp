@@ -20,7 +20,7 @@ M2C_UNK mtxTranslateBy(M2C_UNK *, M2C_UNK, f32, f32); /* extern */
 M2C_UNK updateObjectBursts(void *, f32, M2C_UNK, M2C_UNK *, f32); /* extern */
 M2C_UNK actorDispatchMode(void *, f32, M2C_UNK);        /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK); /* extern */
-M2C_UNK func_802E78FC(s32);                         /* extern */
+M2C_UNK clearObjByte77C(s32);                         /* extern */
 M2C_UNK aimTurretAtTarget(void *, f32, M2C_UNK);        /* extern */
 f32 updateTargetLink(void *);                          /* extern */
 void *getVehicleObj(s32);                           /* extern */
@@ -105,7 +105,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
                 temp_v0_3 = getVehicleObj(M2C_FIELD(arg0, s32 *, 0x14D0));
                 temp_v1_2 = M2C_FIELD(temp_v0_3, M2C_UNK **, 0xD8);
                 M2C_FIELD(temp_v1_2, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_2, s16 *, 0xA8) + temp_v0_3, &sp120);
-                func_802E78FC(M2C_FIELD(arg0, s32 *, 0x14D0));
+                clearObjByte77C(M2C_FIELD(arg0, s32 *, 0x14D0));
                 { s32 __word_first = M2C_FIELD(arg0, s32 *, 0x14E4); M2C_FIELD(arg0, s32 *, 0x14E4) = (s32) (__word_first + 1); }
                 M2C_FIELD(arg0, f32 *, 0x14E0) = (f32) (arg1 + 20.0f);
             }
@@ -118,7 +118,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
                 temp_v0_5 = getVehicleObj(M2C_FIELD(arg0, s32 *, 0x14D4));
                 temp_v1_4 = M2C_FIELD(temp_v0_5, M2C_UNK **, 0xD8);
                 M2C_FIELD(temp_v1_4, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_4, s16 *, 0xA8) + temp_v0_5, &spDC);
-                func_802E78FC(M2C_FIELD(arg0, s32 *, 0x14D4));
+                clearObjByte77C(M2C_FIELD(arg0, s32 *, 0x14D4));
                 M2C_FIELD(arg0, f32 *, 0x14E0) = (f32) (arg1 + 20.0f);
                 M2C_FIELD(arg0, s32 *, 0x14E4) = (s32) (M2C_FIELD(arg0, s32 *, 0x14E4) + 1);
             }
@@ -131,7 +131,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
                 temp_v0_7 = getVehicleObj(M2C_FIELD(arg0, s32 *, 0x14D8));
                 temp_v1_6 = M2C_FIELD(temp_v0_7, M2C_UNK **, 0xD8);
                 M2C_FIELD(temp_v1_6, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_6, s16 *, 0xA8) + temp_v0_7, &sp9C);
-                func_802E78FC(M2C_FIELD(arg0, s32 *, 0x14D8));
+                clearObjByte77C(M2C_FIELD(arg0, s32 *, 0x14D8));
                 M2C_FIELD(arg0, f32 *, 0x14E0) = (f32) (arg1 + 20.0f);
                 M2C_FIELD(arg0, s32 *, 0x14E4) = (s32) (M2C_FIELD(arg0, s32 *, 0x14E4) + 1);
             }
@@ -144,7 +144,7 @@ void func_8029AE1C(u8 *arg0_in, f32 arg1, M2C_UNK arg2) {
                 temp_v0_9 = getVehicleObj(M2C_FIELD(arg0, s32 *, 0x14DC));
                 temp_v1_8 = M2C_FIELD(temp_v0_9, M2C_UNK **, 0xD8);
                 M2C_FIELD(temp_v1_8, M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(temp_v1_8, s16 *, 0xA8) + temp_v0_9, &sp5C);
-                func_802E78FC(M2C_FIELD(arg0, s32 *, 0x14DC));
+                clearObjByte77C(M2C_FIELD(arg0, s32 *, 0x14DC));
                 M2C_FIELD(arg0, s32 *, 0x14E4) = (s32) (M2C_FIELD(arg0, s32 *, 0x14E4) + 1);
             }
         }

@@ -1,6 +1,6 @@
 /* identical to acquirePoolSlot (matched), with its names changed by decompdecomp */
 s32 debugPrintf();
-s32 func_80320CE0();
+s32 getSlotFlagByte();
 s32 allocHudGauge();
 extern char D_80324F58[];
 extern char D_80324F78[];
@@ -17,7 +17,7 @@ extern char D_80324F78[];
     found = 0;
     for (i = 0; i < *slotCount; i++) {
         handle = slots[i];
-        if ((handle != 0) && (func_80320CE0(handle) == 0)) {
+        if ((handle != 0) && (getSlotFlagByte(handle) == 0)) {
             foundIndex = i;
             found = 1;
             break;
