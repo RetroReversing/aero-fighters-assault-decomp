@@ -6943,14 +6943,6 @@
   "score_after": 1330
  },
  {
-  "function": "func_802420E0",
-  "text": "Profile probe: this saved C scores 185 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474203.733522,
-  "score_before": 1900,
-  "score_after": 185
- },
- {
   "function": "func_80248C50",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2827 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3824 under its own settings (the saved C: 1959); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9725,14 +9717,6 @@
   "created_at": 1796647537.3092961,
   "score_before": 5361,
   "score_after": 5361
- },
- {
-  "function": "func_802420E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end, no compile. The saved C scores 1900 under its own profile and 185 under ido-7.1 -O1. Try the -O1 profile with try_compiler before more source edits. Its D_80251774 pointer is a struct cursor, and the draft's __base_ locals are a workaround, not the original code. Read the assembly for the D_80251774 writes and the D_A4400010 wait loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796647540.722442,
-  "score_before": 1900,
-  "score_after": 1900
  },
  {
   "function": "__osPackRamReadData",
@@ -20795,14 +20779,6 @@
   "score_after": 5361
  },
  {
-  "function": "func_802420E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending session for turn budget. Saved C scores 1900 under its own profile and 185 under ido-7.1 -O1 (not exact). Next step: try the saved C with try_compiler at -O1 flags, then rewrite the D_80251774 struct-cursor accesses from the assembly instead of the __base_ workaround locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694229.837972,
-  "score_before": 1900,
-  "score_after": 1900
- },
- {
   "function": "__osPackRamReadData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending session for turn budget. Saved best 7002 (revision 5f47e493d9808fdd61aa). Structure is a zero loop over D_80283970..D_802839B0, then a 0x24-byte buffer copy in 12-byte steps. Next step: from the saved best, find the source form giving lw src + swl/swr dst, and shrink the frame by 0x18.",
   "by": "api-claude-haiku-5-5-20",
@@ -29955,15 +29931,6 @@
   "created_at": 1796788523.318978,
   "score_before": 5361,
   "score_after": 5361
- },
- {
-  "function": "func_802420E0",
-  "text": "Not matched. Judged: ido-7.1 -O1 try_compiler on the saved C gives 6186 (worse than own-profile best 1900), so the -O1 profile hint is not helpful. Rewriting with plain globals (D_80251770/D_80251774 as u8*, D_80251710 as u8[]) gives 6370-6625: the frame is 0x18 and the original keeps the base pointer in t6 (lui t6,%hi(D_80251710); addiu t6; sw to D_80251770 via lui at; addiu t7,t6,0x30; sw to D_80251774). Using a local 'base' does not reproduce the t6 reuse, and the target re-reads the globals (lw t0,%lo(D_80251770)) rather than CSE. Remaining mismatch: the order of the sh 0x32(t6) store (base+0x32 = 1, done before the if chain), the sh to D_80251770+2 (done in the tail after loading D_80251770 into t0), and the D_80251778 stores; the second/third if branches use a2/at register compares. Next step: write the store order exactly as the assembly: (1) func call, (2) D_80251770 = base, (3) D_80251774 = base+0x30, (4) base->0x32 = 1 (s16), (5) if (D_80000300 == 0/2) chain storing ptr at D_80251774+8, (6) D_80251770 +2 = 1 via a reloaded global, then the 0x20/0xC stores. Verify the 0x32 vs +2 offsets against the assembly with get_assembly(focus='mismatch').",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788550.2995021,
-  "score_before": 6525,
-  "score_after": 6370,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
  },
  {
   "function": "__osPackRamReadData",
@@ -39399,14 +39366,6 @@
   "created_at": 1796814960.8371892,
   "score_before": 5361,
   "score_after": 5361
- },
- {
-  "function": "func_802420E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: ending the session on budget. Saved C scores 1900 under its own profile and 185 under ido-7.1 -O1 (not exact). The 'base' workaround locals are a poor fit. Next step: rewrite the D_80251774 struct-cursor accesses from the assembly (original keeps the base pointer in t6 and stores to D_80251770 via lui at), then compile_and_diff under the default profile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814967.280534,
-  "score_before": 1900,
-  "score_after": 1900
  },
  {
   "function": "__osPackRamReadData",
@@ -51083,14 +51042,6 @@
   "score_after": 5361
  },
  {
-  "function": "func_802420E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim; stopping for context budget. The saved C is not exact under the default profile (1900) and the -O1 try scored 185 (not exact). The original keeps the base pointer in t6 (lui t6,%hi(D_80251710); addiu; sw to D_80251770 via lui at; addiu t7,t6,0x30; sw to D_80251774). Next step: rewrite with plain globals (D_80251770/D_80251774 as pointers, D_80251710 as a u8 array) and no __base_ locals, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796843929.664653,
-  "score_before": 1900,
-  "score_after": 1900
- },
- {
   "function": "__osPackRamReadData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released on low effort budget. Best so far is saved_best 5f47e493d9808fdd61aa (score 7002), far from 0. Target: zero-fill loop over D_80283970..D_802839B0 (4-byte stores), set D_80283970+0x3C=1, build 0x28-byte stack buf (bytes 0xFF,3,0x21,2, halfword at +4 = func_8024A590(arg1,arg1)|(arg1<<5), byte 0x26=0xFF, byte-fill loop of buf[5..0x24]), then conditional zero-fill of dst by arg0 count, then copy 0xC-stride 4-byte words from buf into dst. The current revision has junk (arg0 = 0 re-assignments, goto mess) and should not be the starting point. Next step: rewrite cleanly from the assembly with a fresh C draft, starting from the saved best's loop structure, and fix the frame size (spills of a3/v1 around the jal at 0x4C/0x50 sp slots suggest a2/n/q locals are spilled).",
   "by": "api-claude-haiku-5-5-20",
@@ -56281,15 +56232,6 @@
   "score_before": 5361,
   "score_after": 5361,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:385cafedecffa50676efe598216cfce751d5b4319b64988e642a5d1368bd6c36"
- },
- {
-  "function": "func_802420E0",
-  "text": "Not matched. Saved best (1900, own profile) is still the best; my plain-global rewrites score 6425-6525. Findings: target reloads D_80251774 and D_80251770 from memory in many blocks (IDO rematerialises D_80251710 with lui/addiu in each block, 7 times); a base-pointer local (s8 *base = &D_80251710) CSEs these and drops ~13 instructions (70 vs 83). Best-so-far C (revision 6a2e7c49959119ae69d5, score 6425): D_80251770=(s32*)&D_80251710; D_80251774=(s8*)D_80251770+0x30; switch(D_80000300) with default first. Remaining mismatch: first row is regalloc (target lui t6 / sw t6,D770; compiled uses a3) and D_80251774 address computed too early (lui a0 before the D770 store). Ideas not yet tried: declare D_80251774 as void* with explicit reload per block; the 0x30 offset store order. Next step: keep the global-reload structure and reorder/rematerialise D_80251710 address per statement, then re-run try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855430.719339,
-  "score_before": 6370,
-  "score_after": 6370,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
  },
  {
   "function": "__osPackRamReadData",
@@ -70294,14 +70236,6 @@
   "score_after": 4135
  },
  {
-  "function": "func_802420E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session effort budget; released unworked. Best under own profile: rev 6a2e7c49959119ae69d5 (score 6420ish, see handoff). The original keeps the base pointer in t6 (lui t6,%hi(D_80251710); addiu; sw to D_80251770 via lui at; addiu t7,t6,0x30; sw to D_80251774). Next step: rewrite with plain globals and a base-pointer local (s8 *base = &D_80251710) so IDO CSEs the repeated lui/addiu, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009878.4504519,
-  "score_before": 1900,
-  "score_after": 1900
- },
- {
   "function": "__osPackRamReadData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session effort budget; released unworked. Saved best 7002 (rev 5f47e493d9808fdd61aa) has the right structure: zero loop over D_80283970..D_802839B0, 0x3C flag, 0x28-byte buffer, copy loop with 0xC stride. Open issues: the copy needs an lw source with swl/swr destination (dst pointer may be the unaligned type), and the frame is 0x18 too large (a2/n/q locals may be spilled). Next step: rewrite the messy goto form cleanly, then test the dst pointer type.",
   "by": "api-claude-haiku-5-5-20",
@@ -73943,14 +73877,6 @@
   "score_after": 4135
  },
  {
-  "function": "func_802420E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile on this claim; stopping for session budget. Per handoff: best under own profile is rev 6a2e7c49959119ae69d5 (~6420, lower is better). Target keeps the base pointer for D_80251710 in t6 and reloads D_80251770/D_80251774 in many blocks; a base-pointer local (s8 *base = &D_80251710) CSEs these and drops ~13 instructions. Next step: try the base-pointer local form, and check ido-7.1 -O1 (earlier draft scored 185).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019325.046765,
-  "score_before": 1900,
-  "score_after": 1900
- },
- {
   "function": "__osPackRamReadData",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile on this claim; stopping for session budget. Saved best 7002 (rev 5f47e493d9808fdd61aa) has the right structure: zero loop over D_80283970..D_802839B0, 0x3C flag, 0x28-byte buffer, copy loop with 0xC stride. Open issues: the copy needs an lw source with swl/swr destination (the dst pointer may need the unaligned type), and the frame is about 0x18 too big. Next step: find a source form that gives lw-src + swl/swr-dst, then shrink the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -74413,15 +74339,6 @@
   "score_before": 4997,
   "score_after": 4997,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23c0b07d758b76f1f7b3557b661bb0ed7e6c675d268111b50a4907047f44958f"
- },
- {
-  "function": "func_802420E0",
-  "text": "Not matched. Tried this session: (1) try_compiler ido-7.1 -O1 with the saved-best C gave 6186, not the 185 in the earlier note, so that result did not reproduce. (2) A plain-globals rewrite (no base-pointer locals, direct &gOsViContextBufA/gOsViNextContext/__osViCurr writes) scored 6525 under own profile -O2, worse than saved best 1900. Target keeps base pointers: lui t6,%hi(gOsViContextBufA) + addiu, reused for sw to gOsViNextContext and for the +0x30 __osViCurr store; the plain version makes the compiler reload and re-materialise addresses. Next step: start from the saved best (1900) and add a base-pointer local for &gOsViContextBufA only (not for D_80000300), keeping the __osViCurr store order: store base+0x30 into __osViCurr before the 0x32 halfword store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797022157.821939,
-  "score_before": 2700,
-  "score_after": 2700,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
  },
  {
   "function": "uvTileGetOffs",
@@ -76557,14 +76474,6 @@
   "created_at": 1797031292.0546932,
   "score_before": 4135,
   "score_after": 4135
- },
- {
-  "function": "func_802420E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget is nearly used. Note the -O1 profile earlier recorded 185 for this C (the own-profile best is ~1900). Next step: run try_compiler(ido-7.1, -O1 flags from the brief) on the saved C and, if it is still near 185, fix the remaining diffs there; keep the base-pointer locals so the D_80251710 base stays in t6.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031298.898706,
-  "score_before": 1900,
-  "score_after": 1900
  },
  {
   "function": "__osPackRamReadData",
@@ -79829,14 +79738,6 @@
   "score_after": 4135
  },
  {
-  "function": "func_802420E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for low session effort budget before any compile. Known: saved C (rev 45374dc5c694) under own profile is ~1900-2700; the -O1 profile score (185) did not reproduce (try_compiler gave 6186). Next step: keep the base-pointer locals for gOsViContextBufA (lui t6 / addiu pattern), recompile under ido-7.1 -O1 with try_compiler, then fix the D_A4400010 polling loop and the osViMode pointer stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039202.647559,
-  "score_before": 1900,
-  "score_after": 1900
- },
- {
   "function": "copyStreamData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked saved best (score 280, revision 1576997b92763cd8a37d). try_local_repairs: 6 families tried. Results: matched_integer_prototype (unsigned len in func_80231A40 prototype) 280, no change; entry_parameter_clobber 378; local_step_hoist 2608; guard_counter_compare 510 (worse); prologue_save_fence / do-while wrappers 280 (no change). Remaining diff is the prologue: target does sw $ra,0x24($sp) right after the frame allocation and before 'or $s1,$a1' and the 'bgez' test; ours schedules move $s1 first. Also register choice in (src|dst|len)&1 test (target uses or $t8,$s1,$s2 / or $t9,$t8,$s0) and the buf copy loop uses d/s vars that the target does not (target copies via $a0 pointer walk with sltu on $v0 count). Next step: restructure the byte-copy tail (the a3>0 loop reads from the stack buf at sp+0x3C, post-increment pointer $a0 walk with sb at -1($v1)) to match the target loop shape, then revisit the prologue ordering.",
   "by": "api-claude-haiku-5-5-20",
@@ -80233,14 +80134,6 @@
   "created_at": 1797040123.44399,
   "score_before": 4135,
   "score_after": 4135
- },
- {
-  "function": "func_802420E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-checked this session: try_compiler ido-7.1 -O1 on the saved C gives 6186, so the recorded 185 does not reproduce. Under the own profile the target uses gOsViContextBufA with a base-pointer local and the stores to __osViCurr and gOsViNextContext are scheduled interleaved; the register pattern (target t6/at/t7 vs candidate t6/t7/t9) and frame size 0x18 vs 0x28 differ. Next step: under the own profile, write the sequence in target order (call func_802481C0 first, then store gOsViNextContext, then __osViCurr, then the D_80000300 switch) and drop the extra 0x24($sp) spill of the context pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040129.032361,
-  "score_before": 1900,
-  "score_after": 1900
  },
  {
   "function": "initSpriteFromDataset",
@@ -92649,14 +92542,6 @@
   "score_after": 5361
  },
  {
-  "function": "func_802420E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, stopping before any compile. Next step: keep the base-pointer locals for gOsViContextBufA, compile under the own profile, and check the interleaving of the __osViCurr and gOsViNextContext stores against the target. The ido-7.1 -O1 score 185 recorded on the claim did not reproduce with try_compiler (6186), so verify it first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089593.1529322,
-  "score_before": 1900,
-  "score_after": 1900
- },
- {
   "function": "__osPackRamReadData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, stopping before any compile. Saved best is 7002 at revision 5f47e493d9808fdd61aa (the 4685 candidate is 57407d355de5bc7e370b). Next step: rewrite from the target structure, starting with the PIF zeroing loop (4-byte sw zero stride up to gVtoPTaskBuf), then the sb 0xFF/3/0x21/2 header bytes and the 0x24-byte copy.",
   "by": "api-claude-haiku-5-5-20",
@@ -99349,15 +99234,6 @@
   "score_after": 5361
  },
  {
-  "function": "func_802420E0",
-  "text": "My plain-global version (revision 21329adeb09b14b8a27c) scored 7120, far worse than the saved best 1900, so keep the saved best. Target: it stores t6=&gOsViContextBufA into gOsViNextContext first, then computes __osViCurr = t6+0x30, then sh 1 at 0x32(t6), then reloads gOsViNextContext for sh 1 at 2(t0). Candidate instead recomputes the address each time and makes an extra D_80251740 address. Next step: use one local base pointer (u8 *base = gOsViContextBufA) for all context stores and keep the reload of gOsViNextContext before the second sh, then fix the switch ordering (D_80000300 loaded before the gOsViModePal stores).",
-  "by": "claude-haiku-61",
-  "created_at": 1797275836.593646,
-  "score_before": 2700,
-  "score_after": 2700,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
- },
- {
   "function": "__osPackRamReadData",
   "text": "Released after 2 compiles this session, both worse than saved best 3718. The 4-arg and 2-arg signatures both give a 0x60 frame and buf at sp+0x38 vs target 0x50 and sp+0x24. Blocked on frame layout: the arg homes and the 0x28 buf need to sit at 0x24..0x4C. Next step: try `s32 i` declared after buf and a u8 buf[0x28] local with no extra pointer locals, then check the frame size before touching the copy loop (3x lw/swl/swr 12-byte stride plus a 4-byte tail, sentinel 0xFE at dst+0x28).",
   "by": "claude-haiku-61",
@@ -104994,15 +104870,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:385cafedecffa50676efe598216cfce751d5b4319b64988e642a5d1368bd6c36"
  },
  {
-  "function": "func_802420E0",
-  "text": "No match. Saved best 1900 is still the best; restore with get_candidate(base=\"saved_best\"). This claim: base-pointer candidate 2700 (67%); -O1 6186 (the recorded 185 did not reproduce); declaring gOsViContextBufA as s32 array left the score at 2700 (no effect).\n\nFindings: the compiler places the globals at unrelated symbols (gAlFxConfigType3+0x50, D_80251740+0x2, D_80000300) while the target addresses are gOsViContextBufA=0x80251740, __osViCurr=0x80251770, D_80000300=0x80000300. The stores and the `sh` offsets follow from that. Fixing the symbol placement needs the correct extern for __osViCurr and gOsViNextContext as they sit in the .data layout, not a type change.\n\nNext step: check the header's extern names for 0x80251740 and 0x80251770 (get_context) and use those exact names; then compare the sh stores at 0x32 and +2 before changing any ordering.",
-  "by": "claude-haiku-61",
-  "created_at": 1797353536.238296,
-  "score_before": 2700,
-  "score_after": 2700,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
- },
- {
   "function": "__osPackRamReadData",
   "text": "No match. Best measured is 3718 (57%) with the goto-form source (revision cba0dd978e4b / c7f6c313442d); restore it with get_candidate(base=\"saved_best\") or the revision above.\n\nTried this claim:\n- Goto-form source (m2c-style): 3718, frame 0x68 vs target 0x50.\n- Rewrite with one parameter, `for` loop fill of buf[0x28], while-loop zeroing of gContPifBuffer with `u8 gContPifBuffer[]`: 9580. Worse. The compiler turned the fill into a loop with buf at sp+0x1c/0x44 and lost the target's sp+0x24 base; the zero loop also reorders the lui pair.\n\nWhat the target needs (from the diff): two stores of the arg (sw $a1 at 0x54) and a 0x50 frame with buf at sp+0x24; target keeps `move $a3,$a0` (arg0 copy) and `lui $t0` as the record pointer. The two-arg signature is required for sw $a1 at 0x54.\n\nNext step: keep the two-argument signature (arg0_in, arg1), keep the goto-form control flow that scores 3718, and change only the buffer declaration so buf lands at sp+0x24 with frame 0x50 (try `s32 pad` before buf, as in osMotorStop, then `u8 buf[0x28]`). The unaligned lwl/lwr copy is last.",
   "by": "claude-haiku-61",
@@ -107449,15 +107316,6 @@
   "score_before": 1610,
   "score_after": 1610,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23c0b07d758b76f1f7b3557b661bb0ed7e6c675d268111b50a4907047f44958f"
- },
- {
-  "function": "func_802420E0",
-  "text": "Stopping here: this session is at low effort, and the remaining differences need header symbol work (get_context names for 0x80251740 and 0x80251770, which the candidate currently gets wrong as gAlFxConfigType3+0x50 and D_80251740) plus statement reordering. Recheck of the current candidate scored 2700, worse than the saved best 1900, so keep the saved best. Next step: confirm the header names for 0x80251740 and 0x80251770, then split the gOsViNextContext store and the __osViCurr store into separate statements to match the lui/addiu order (target: lui $at,__osViCurr before addiu ctx+0x30; sh 1 at 0x32 before the reload of gOsViNextContext for the sh at +2).",
-  "by": "claude-haiku-61",
-  "created_at": 1797381499.669113,
-  "score_before": 2700,
-  "score_after": 2700,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
  },
  {
   "function": "__osPackRamReadData",
@@ -112225,15 +112083,6 @@
   "score_before": 1610,
   "score_after": 1610,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23c0b07d758b76f1f7b3557b661bb0ed7e6c675d268111b50a4907047f44958f"
- },
- {
-  "function": "func_802420E0",
-  "text": "No match. Saved best 1900 stays. This session's rewrite (flat s32 globals, base pointer, s16 stores via char casts) scored 6370: the target's __osViCurr and gOsViNextContext addresses are mis-resolved (candidate emits gAlFxConfigType3+0x50 for __osViCurr, and D_80000300 is loaded through a hi/lo pair that differs from the target). Declare __osViCurr, gOsViNextContext and gOsViContextBufA with their real symbol names and types, not as s32, before reordering statements. Next step: fix the global declarations (check get_context names for 0x80251740, 0x80251770, 0x80251710) and then recompare the sh stores at +0x32 and +2; keep the saved 1900 C as the start.",
-  "by": "claude-haiku-61",
-  "created_at": 1797399879.059399,
-  "score_before": 2700,
-  "score_after": 2700,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
  },
  {
   "function": "__osPackRamReadData",
@@ -118935,15 +118784,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:23c0b07d758b76f1f7b3557b661bb0ed7e6c675d268111b50a4907047f44958f"
  },
  {
-  "function": "func_802420E0",
-  "text": "No match this claim. Saved best 1900 (rev 45374dc5c6941fd9a663) stays the start. Tried: (1) ido-7.1 -O1 on the saved 1900 C: 6186, so the recorded score-185 hypothesis does not reproduce. (2) Flat rewrite with gOsViContextBufA as u8[] and a local u8 *p = gOsViContextBufA after the call: 7120 (rev b4ae286bf6ba52d97d81), unchanged across two compiles. First mismatch is at the jal setup: the candidate loads the array address into a2 before the call, the target rematerializes it into t6 after the call. The candidate also folds gOsViContextBufA+0x30 into a constant lui/addiu, where the target does addiu from t6.\n-O1 compile of the saved 1900 C, and a flat u8-array rewrite using a local pointer after the call\n-O1: 6186. flat rewrite: 7120, no change on second compile",
-  "by": "claude-haiku-61",
-  "created_at": 1797427283.249043,
-  "score_before": 2700,
-  "score_after": 2700,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
- },
- {
   "function": "__osPackRamReadData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and reviewed only; no new compile this claim. Best measured remains 3718 (rev cba0dd978e4baf386c33 / c7f6c313442d) from the earlier handoff. Target layout confirmed: frame 0x50, the 0x28-byte buffer sits at sp+0x24 (sb 0xFF at 0x24, 3 at 0x25, 0x21 at 0x26, 2 at 0x27, halfword at 0x28, 0xFF at 0x4A), arg1 spilled to 0x54 and the saved a3 to 0x50. The zero loop uses gContPifBuffer..gVtoPTaskBuf with 4-byte stores. Next step: follow the earlier handoff (keep the goto-form source at 3718, fix only the buffer declaration so buf lands at sp+0x24), then add the tail copy last.",
   "by": "claude-haiku-61",
@@ -120509,15 +120349,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e576611f821faea8cbf4fd1b2916ad2dfc9c623fc3ef0d68b4d796a0ae78ad0d"
  },
  {
-  "function": "func_802420E0",
-  "text": "Profile probe: this saved C scores 35 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748888.2553759,
-  "score_before": 1900,
-  "score_after": 35,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
- },
- {
   "function": "initEffectBlock",
   "text": "Profile probe: this saved C scores 212 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 882 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -121585,15 +121416,6 @@
   "created_at": 1797783843.423664,
   "score_before": 5361,
   "score_after": 5361
- },
- {
-  "function": "func_802420E0",
-  "text": "Not matched. This session: the -O1 probe (try_compiler, ido-7.1 -O1) of the saved C gives 6186, so the recorded 35 did not reproduce on this source. A direct-global rewrite (no typed base locals, &gOsViContextBufA written inline) scores 6625 under -O2. Target keeps gOsViContextBufA's address in t6 for the stores and computes __osViCurr from it (t6+0x30) before the 0x32 store, and it reloads gOsViNextContext each time (lui/lw/sw per store). Mine hoists the address into a2 and reuses it. The saved 1900 C is still the best. Next step: start from the saved 1900 C and only change the order of the gOsViNextContext store relative to the __osViCurr store; verify the raw addresses flagged in the diff (0x80251740 vs 0x80251774) against the header before rescheduling.",
-  "by": "claude-haiku-60",
-  "created_at": 1797783875.690716,
-  "score_before": 2700,
-  "score_after": 2700,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
  },
  {
   "function": "__osPackRamReadData",
@@ -131845,5 +131667,183 @@
   "score_before": 5945,
   "score_after": 0,
   "handoff_inputs": "085a400f7f5dab002eb4d7edb5ea763058025d54342ea32b91fcc7cf373f85b7:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
+ },
+ {
+  "function": "func_802420E0",
+  "text": "Profile probe: this saved C scores 185 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474203.733522,
+  "score_before": 1900,
+  "score_after": 185
+ },
+ {
+  "function": "func_802420E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end, no compile. The saved C scores 1900 under its own profile and 185 under ido-7.1 -O1. Try the -O1 profile with try_compiler before more source edits. Its D_80251774 pointer is a struct cursor, and the draft's __base_ locals are a workaround, not the original code. Read the assembly for the D_80251774 writes and the D_A4400010 wait loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796647540.722442,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_802420E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending session for turn budget. Saved C scores 1900 under its own profile and 185 under ido-7.1 -O1 (not exact). Next step: try the saved C with try_compiler at -O1 flags, then rewrite the D_80251774 struct-cursor accesses from the assembly instead of the __base_ workaround locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694229.837972,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_802420E0",
+  "text": "Not matched. Judged: ido-7.1 -O1 try_compiler on the saved C gives 6186 (worse than own-profile best 1900), so the -O1 profile hint is not helpful. Rewriting with plain globals (D_80251770/D_80251774 as u8*, D_80251710 as u8[]) gives 6370-6625: the frame is 0x18 and the original keeps the base pointer in t6 (lui t6,%hi(D_80251710); addiu t6; sw to D_80251770 via lui at; addiu t7,t6,0x30; sw to D_80251774). Using a local 'base' does not reproduce the t6 reuse, and the target re-reads the globals (lw t0,%lo(D_80251770)) rather than CSE. Remaining mismatch: the order of the sh 0x32(t6) store (base+0x32 = 1, done before the if chain), the sh to D_80251770+2 (done in the tail after loading D_80251770 into t0), and the D_80251778 stores; the second/third if branches use a2/at register compares. Next step: write the store order exactly as the assembly: (1) func call, (2) D_80251770 = base, (3) D_80251774 = base+0x30, (4) base->0x32 = 1 (s16), (5) if (D_80000300 == 0/2) chain storing ptr at D_80251774+8, (6) D_80251770 +2 = 1 via a reloaded global, then the 0x20/0xC stores. Verify the 0x32 vs +2 offsets against the assembly with get_assembly(focus='mismatch').",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788550.2995021,
+  "score_before": 6525,
+  "score_after": 6370,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
+ },
+ {
+  "function": "func_802420E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: ending the session on budget. Saved C scores 1900 under its own profile and 185 under ido-7.1 -O1 (not exact). The 'base' workaround locals are a poor fit. Next step: rewrite the D_80251774 struct-cursor accesses from the assembly (original keeps the base pointer in t6 and stores to D_80251770 via lui at), then compile_and_diff under the default profile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814967.280534,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_802420E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim; stopping for context budget. The saved C is not exact under the default profile (1900) and the -O1 try scored 185 (not exact). The original keeps the base pointer in t6 (lui t6,%hi(D_80251710); addiu; sw to D_80251770 via lui at; addiu t7,t6,0x30; sw to D_80251774). Next step: rewrite with plain globals (D_80251770/D_80251774 as pointers, D_80251710 as a u8 array) and no __base_ locals, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843929.664653,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_802420E0",
+  "text": "Not matched. Saved best (1900, own profile) is still the best; my plain-global rewrites score 6425-6525. Findings: target reloads D_80251774 and D_80251770 from memory in many blocks (IDO rematerialises D_80251710 with lui/addiu in each block, 7 times); a base-pointer local (s8 *base = &D_80251710) CSEs these and drops ~13 instructions (70 vs 83). Best-so-far C (revision 6a2e7c49959119ae69d5, score 6425): D_80251770=(s32*)&D_80251710; D_80251774=(s8*)D_80251770+0x30; switch(D_80000300) with default first. Remaining mismatch: first row is regalloc (target lui t6 / sw t6,D770; compiled uses a3) and D_80251774 address computed too early (lui a0 before the D770 store). Ideas not yet tried: declare D_80251774 as void* with explicit reload per block; the 0x30 offset store order. Next step: keep the global-reload structure and reorder/rematerialise D_80251710 address per statement, then re-run try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855430.719339,
+  "score_before": 6370,
+  "score_after": 6370,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
+ },
+ {
+  "function": "func_802420E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session effort budget; released unworked. Best under own profile: rev 6a2e7c49959119ae69d5 (score 6420ish, see handoff). The original keeps the base pointer in t6 (lui t6,%hi(D_80251710); addiu; sw to D_80251770 via lui at; addiu t7,t6,0x30; sw to D_80251774). Next step: rewrite with plain globals and a base-pointer local (s8 *base = &D_80251710) so IDO CSEs the repeated lui/addiu, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009878.4504519,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_802420E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile on this claim; stopping for session budget. Per handoff: best under own profile is rev 6a2e7c49959119ae69d5 (~6420, lower is better). Target keeps the base pointer for D_80251710 in t6 and reloads D_80251770/D_80251774 in many blocks; a base-pointer local (s8 *base = &D_80251710) CSEs these and drops ~13 instructions. Next step: try the base-pointer local form, and check ido-7.1 -O1 (earlier draft scored 185).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019325.046765,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_802420E0",
+  "text": "Not matched. Tried this session: (1) try_compiler ido-7.1 -O1 with the saved-best C gave 6186, not the 185 in the earlier note, so that result did not reproduce. (2) A plain-globals rewrite (no base-pointer locals, direct &gOsViContextBufA/gOsViNextContext/__osViCurr writes) scored 6525 under own profile -O2, worse than saved best 1900. Target keeps base pointers: lui t6,%hi(gOsViContextBufA) + addiu, reused for sw to gOsViNextContext and for the +0x30 __osViCurr store; the plain version makes the compiler reload and re-materialise addresses. Next step: start from the saved best (1900) and add a base-pointer local for &gOsViContextBufA only (not for D_80000300), keeping the __osViCurr store order: store base+0x30 into __osViCurr before the 0x32 halfword store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797022157.821939,
+  "score_before": 2700,
+  "score_after": 2700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
+ },
+ {
+  "function": "func_802420E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget is nearly used. Note the -O1 profile earlier recorded 185 for this C (the own-profile best is ~1900). Next step: run try_compiler(ido-7.1, -O1 flags from the brief) on the saved C and, if it is still near 185, fix the remaining diffs there; keep the base-pointer locals so the D_80251710 base stays in t6.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031298.898706,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_802420E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for low session effort budget before any compile. Known: saved C (rev 45374dc5c694) under own profile is ~1900-2700; the -O1 profile score (185) did not reproduce (try_compiler gave 6186). Next step: keep the base-pointer locals for gOsViContextBufA (lui t6 / addiu pattern), recompile under ido-7.1 -O1 with try_compiler, then fix the D_A4400010 polling loop and the osViMode pointer stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039202.647559,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_802420E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-checked this session: try_compiler ido-7.1 -O1 on the saved C gives 6186, so the recorded 185 does not reproduce. Under the own profile the target uses gOsViContextBufA with a base-pointer local and the stores to __osViCurr and gOsViNextContext are scheduled interleaved; the register pattern (target t6/at/t7 vs candidate t6/t7/t9) and frame size 0x18 vs 0x28 differ. Next step: under the own profile, write the sequence in target order (call func_802481C0 first, then store gOsViNextContext, then __osViCurr, then the D_80000300 switch) and drop the extra 0x24($sp) spill of the context pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040129.032361,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_802420E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, stopping before any compile. Next step: keep the base-pointer locals for gOsViContextBufA, compile under the own profile, and check the interleaving of the __osViCurr and gOsViNextContext stores against the target. The ido-7.1 -O1 score 185 recorded on the claim did not reproduce with try_compiler (6186), so verify it first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089593.1529322,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_802420E0",
+  "text": "My plain-global version (revision 21329adeb09b14b8a27c) scored 7120, far worse than the saved best 1900, so keep the saved best. Target: it stores t6=&gOsViContextBufA into gOsViNextContext first, then computes __osViCurr = t6+0x30, then sh 1 at 0x32(t6), then reloads gOsViNextContext for sh 1 at 2(t0). Candidate instead recomputes the address each time and makes an extra D_80251740 address. Next step: use one local base pointer (u8 *base = gOsViContextBufA) for all context stores and keep the reload of gOsViNextContext before the second sh, then fix the switch ordering (D_80000300 loaded before the gOsViModePal stores).",
+  "by": "claude-haiku-61",
+  "created_at": 1797275836.593646,
+  "score_before": 2700,
+  "score_after": 2700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
+ },
+ {
+  "function": "func_802420E0",
+  "text": "No match. Saved best 1900 is still the best; restore with get_candidate(base=\"saved_best\"). This claim: base-pointer candidate 2700 (67%); -O1 6186 (the recorded 185 did not reproduce); declaring gOsViContextBufA as s32 array left the score at 2700 (no effect).\n\nFindings: the compiler places the globals at unrelated symbols (gAlFxConfigType3+0x50, D_80251740+0x2, D_80000300) while the target addresses are gOsViContextBufA=0x80251740, __osViCurr=0x80251770, D_80000300=0x80000300. The stores and the `sh` offsets follow from that. Fixing the symbol placement needs the correct extern for __osViCurr and gOsViNextContext as they sit in the .data layout, not a type change.\n\nNext step: check the header's extern names for 0x80251740 and 0x80251770 (get_context) and use those exact names; then compare the sh stores at 0x32 and +2 before changing any ordering.",
+  "by": "claude-haiku-61",
+  "created_at": 1797353536.238296,
+  "score_before": 2700,
+  "score_after": 2700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
+ },
+ {
+  "function": "func_802420E0",
+  "text": "Stopping here: this session is at low effort, and the remaining differences need header symbol work (get_context names for 0x80251740 and 0x80251770, which the candidate currently gets wrong as gAlFxConfigType3+0x50 and D_80251740) plus statement reordering. Recheck of the current candidate scored 2700, worse than the saved best 1900, so keep the saved best. Next step: confirm the header names for 0x80251740 and 0x80251770, then split the gOsViNextContext store and the __osViCurr store into separate statements to match the lui/addiu order (target: lui $at,__osViCurr before addiu ctx+0x30; sh 1 at 0x32 before the reload of gOsViNextContext for the sh at +2).",
+  "by": "claude-haiku-61",
+  "created_at": 1797381499.669113,
+  "score_before": 2700,
+  "score_after": 2700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
+ },
+ {
+  "function": "func_802420E0",
+  "text": "No match. Saved best 1900 stays. This session's rewrite (flat s32 globals, base pointer, s16 stores via char casts) scored 6370: the target's __osViCurr and gOsViNextContext addresses are mis-resolved (candidate emits gAlFxConfigType3+0x50 for __osViCurr, and D_80000300 is loaded through a hi/lo pair that differs from the target). Declare __osViCurr, gOsViNextContext and gOsViContextBufA with their real symbol names and types, not as s32, before reordering statements. Next step: fix the global declarations (check get_context names for 0x80251740, 0x80251770, 0x80251710) and then recompare the sh stores at +0x32 and +2; keep the saved 1900 C as the start.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399879.059399,
+  "score_before": 2700,
+  "score_after": 2700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
+ },
+ {
+  "function": "func_802420E0",
+  "text": "No match this claim. Saved best 1900 (rev 45374dc5c6941fd9a663) stays the start. Tried: (1) ido-7.1 -O1 on the saved 1900 C: 6186, so the recorded score-185 hypothesis does not reproduce. (2) Flat rewrite with gOsViContextBufA as u8[] and a local u8 *p = gOsViContextBufA after the call: 7120 (rev b4ae286bf6ba52d97d81), unchanged across two compiles. First mismatch is at the jal setup: the candidate loads the array address into a2 before the call, the target rematerializes it into t6 after the call. The candidate also folds gOsViContextBufA+0x30 into a constant lui/addiu, where the target does addiu from t6.\n-O1 compile of the saved 1900 C, and a flat u8-array rewrite using a local pointer after the call\n-O1: 6186. flat rewrite: 7120, no change on second compile",
+  "by": "claude-haiku-61",
+  "created_at": 1797427283.249043,
+  "score_before": 2700,
+  "score_after": 2700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
+ },
+ {
+  "function": "func_802420E0",
+  "text": "Profile probe: this saved C scores 35 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748888.2553759,
+  "score_before": 1900,
+  "score_after": 35,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
+ },
+ {
+  "function": "func_802420E0",
+  "text": "Not matched. This session: the -O1 probe (try_compiler, ido-7.1 -O1) of the saved C gives 6186, so the recorded 35 did not reproduce on this source. A direct-global rewrite (no typed base locals, &gOsViContextBufA written inline) scores 6625 under -O2. Target keeps gOsViContextBufA's address in t6 for the stores and computes __osViCurr from it (t6+0x30) before the 0x32 store, and it reloads gOsViNextContext each time (lui/lw/sw per store). Mine hoists the address into a2 and reuses it. The saved 1900 C is still the best. Next step: start from the saved 1900 C and only change the order of the gOsViNextContext store relative to the __osViCurr store; verify the raw addresses flagged in the diff (0x80251740 vs 0x80251774) against the header before rescheduling.",
+  "by": "claude-haiku-60",
+  "created_at": 1797783875.690716,
+  "score_before": 2700,
+  "score_after": 2700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
  }
 ]
