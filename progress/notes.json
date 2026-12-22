@@ -9770,14 +9770,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: I read the target (frame with a 0x60-byte local area; sets arg1+0, +4, +8, +0x65 via a1; zero-fill/0x80 loop over the local at sp+0x40..0x60 using a3=0x80 with sb at -1(v0); calls func_80246660(arg2,0x400,&local) and retries with (arg0,arg2,(s32*)0x400,...) when result==2; then func_80245710; checks local byte at sp+0x5F == 0x80, then fills D_802873F0/D_80287410 table in 4-stride loop, then func_8024A940 calls). The machine draft references D_802873F0, D_80287410, D_802872F0 which are not declared in the shared header, so it does not compile as-is; declare them (extern s32/u8 as appropriate) first, and rewrite the draft with the real argument order of func_80246660 (5 args: s32, s32, s32*, void*, s32 \u2014 the draft's cast of 0x400 to a pointer is wrong).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796647806.600904,
-  "score_before": 4946,
-  "score_after": 4946
- },
- {
   "function": "corrupted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; stopping for context budget. Pointers for the next agent: the saved m2c draft scores 5820 under ido-5.3 -O2 -mips2 -G 0 (5825 under ido-7.1). The draft's loop structure (first loop over arg0+0x64 with s1 = arg0+0x60 or 1, a nested 'loop_15' scanning u16 entries at arg2+s1*2 up to 0x100, and calls to func_80245404(arg0, arg2, 0, s2)) is the place to start; the M2C_FIELD on arg2 with 0x100/0x101 offsets suggests arg2 is a struct pointer (guess_struct would help). Next step: run guess_struct(function, \"arg2\") and rewrite the draft with real field names, then judge with try_compiler under ido-5.3.",
   "by": "api-claude-haiku-5-5-20",
@@ -20853,15 +20845,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "initMotorPak",
-  "text": "Unmatched; my rewrite scored 11078 (worse than saved 4087, so the saved best is kept). Target facts: frame 0x68, saves s0..s4 and ra; a2 kept in s4 across calls (move s4,a2); stores arg0->4(a1), arg2->8(a1), 0->(a1), 0x80->0x65(a1) with a3=0x80 constant. Fill loop: buf at sp+0x40, 0x20 bytes, 0x80 each (p++ then p[-1]=0x80 until sp+0x60). Calls: func_80246660(a0=a1-ish first arg, a1=s4=arg2, a2=0x400, a3=buf, 0), retry with a0 reloaded from the frame (arg0) when result==2; then func_80245710(a0=arg0, a1=s4, a2=0x400, a3=buf). Check buf[0x1F]==0x80 else return 0xB. Tail: two D_80287410/D_802873F0 table fill loops of 8 iterations, then func_8024A940 with s3=0x600 twice. Mistakes in my draft: the frame and spill slots (my args were spilled to 0x60..0x68 instead of s-regs), and first call's a0 must be taken from a register set before the call. Next step: type arg0 as char/s32 and arg2 as s32 kept in a callee-saved local (s4), write the arg1 stores before the buf loop, and match the 0x68 prologue first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694344.4059892,
-  "score_before": 4201,
-  "score_after": 4201,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
- },
- {
   "function": "corrupted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released for session context budget. Start from the saved m2c draft (score ~5820 under ido-5.3, 5825 under ido-7.1). Its structure: first loop over arg0+0x64 with s1 = arg0+0x60 when var_v0<=0 else 1; nested loop_15 scanning u16 entries at arg2+s1*2 up to 0x100; calls func_80245404(arg0, arg2, 0, s2&0xFF); bitmask test at arg2 + (arg1/4) + ((arg1%8)<<5) + 0x101. Next step: verify the byte-index arithmetic against the target assembly and fix the loop shape first.",
   "by": "api-claude-haiku-5-5-20",
@@ -30037,14 +30020,6 @@
   "created_at": 1796788570.7885382,
   "score_before": 4043,
   "score_after": 4043
- },
- {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session turn budget nearly used); no compile made. Start from the saved best (score about 4087-4201), not the current candidate, which has undeclared symbols and a broken fill loop. Target facts from the earlier handoff: frame 0x68, saves s0..s4 and ra, arg2 kept in s4 across calls; stores arg0->4(a1), arg2->8(a1), 0->0(a1), 0x80->0x65(a1); 0x20-byte local at sp+0x40 zero-filled with 0x80 via a3 counter; calls func_80246660(arg2,a1,0x400,local,0) and retries with arg0/arg2 swapped when the result is 2, then func_80245710. Next step: declare D_802873F0/D_80287410/D_802872F0 as extern u8 arrays (not s32) so the draft compiles, then fix the fill loop and the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788576.564908,
-  "score_before": 4087,
-  "score_after": 4087
  },
  {
   "function": "corrupted",
@@ -39498,14 +39473,6 @@
   "score_before": 4043,
   "score_after": 4043,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
- },
- {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile made. Start from saved best (about 4087), not the current candidate, which has undeclared symbols (D_802873F0, D_80287410, D_802872F0 need extern declarations matching the data symbols). Next step: fix the undeclared externs and rebuild the fill loop from the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815177.394808,
-  "score_before": 4087,
-  "score_after": 4087
  },
  {
   "function": "corrupted",
@@ -51197,14 +51164,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn/effort budget nearly used, no compile made on this claim. The current candidate has undeclared symbols (D_802873F0, D_80287410, D_802872F0 need extern declarations matching the data symbols) and a broken fill loop. Start from the saved best (about 4087-4201), not the current candidate. Next step: fix the externs, then rebuild the 0x80 fill loop and the 0x400 calls from the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844010.6731808,
-  "score_before": 4087,
-  "score_after": 4087
- },
- {
   "function": "corrupted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile on this claim. Start from the saved m2c draft (about 5820 under ido-5.3, 5825 under ido-7.1), not the current candidate. Next step: compile the draft with arg0 declared after the local arrays, then fix the loop_15 structure (u16 scan over arg2 + s1*2 with a 0x100 bound).",
   "by": "api-claude-haiku-5-5-20",
@@ -56413,14 +56372,6 @@
   "score_after": 4043
  },
  {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Current candidate 585e974c9c55614dc2e0 has undeclared symbols (D_802873F0, D_80287410, D_802872F0) and a broken fill loop; start from the saved best (about 4087) instead. Next step: add extern declarations for the data symbols, then rebuild the fill loop and the 0x400 calls from the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855449.298337,
-  "score_before": 4087,
-  "score_after": 4087
- },
- {
   "function": "corrupted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Start from the saved m2c draft (about 5820 under ido-5.3, 5825 under ido-7.1), not the current candidate. Next step: compile the draft with arg0 declared after the local arrays (parameter-copy trick), then fix the loop_15 structure (u16 scan over arg2 + s1*2 with a 0x100 bound).",
   "by": "api-claude-haiku-5-5-20",
@@ -60438,15 +60389,6 @@
   "score_before": 4043,
   "score_after": 3944,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
- },
- {
-  "function": "initMotorPak",
-  "text": "Not matched. Rewrote from the assembly: best clean attempt scores ~12229 (saved_best 4087 is from an older messy source with undeclared symbols). Structure read from asm: prologue saves s0-s4/ra with 0x68 frame; arg0/arg2 stored into arg1[1]/arg1[2], arg1[0]=0, arg1[0x65]=0x80; buf[32] (0x40..0x5F) filled with 0x80; func_80246660(arg0,arg2,0x400,buf,0) retried once on ret==2; func_80245710(arg0,0x400,buf) with ret==2->4; buf[31]!=0x80 -> return 0xB; then a dual-pointer byte loop over D_802873F0 (step 4, zeroes) and D_80287410 (step 4, ones) ending when ptr == D_80287410; then func_8024A940(loopEnd_a0, (arg2<<6)+&D_802872F0) and a second func_8024A940 whose a0 is NOT set in asm (a1 = (arg2<<6)+&D_802871F0). Dead s1/s2/s3 assignments (&D_80287410, s4, 0x600) appear before/after the calls, unexplained. Frame-size mismatch persists (mine 0x58-0x70 vs 0x68). Next step: try a second call whose first arg is an uninitialized/float-typed value so a0 is untouched (O32 positional: a float first arg leaves a0 alone and puts the int in a1); and get the frame to 0x68 with s4 holding arg2 across calls (move $s4,$a2 at entry).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796870571.137434,
-  "score_before": 4201,
-  "score_after": 4201,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
  },
  {
   "function": "mathSinf",
@@ -70449,14 +70391,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used. Handoff only: the claimed candidate 3888f33e419c8b66728b has undeclared-symbol errors (the draft references D_802873F0, D_80287410, D_802872F0 with extern declarations inconsistent with the source) and a broken fill loop. Next step: start from the saved best, add extern declarations for every data symbol used, then rebuild the 0x80 fill loop of sp40 and the 0x400 calls to func_80246660/func_80245710 from the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009938.734289,
-  "score_before": 4087,
-  "score_after": 4087
- },
- {
   "function": "osEepromWrite",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget is nearly used. Handoff: start from the -O1 draft (scored 3120 under ido-7.1 -O1 per the earlier note), not the -O2 best (8139). Next step: try_compiler with ido-7.1 -O1 flags on the -O1 C, then fix the 0x20-byte sp1C/sp20 locals and the sp30 loop shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -74123,14 +74057,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e7e5fdea84d0762536ebf779d396f2ef2bac0fc8ded0046b6c485a3cc690f9f6"
  },
  {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; no compile on this claim. Saved best is far off (score 4087 or 4201 from older messy sources with undeclared D_802873F0/D_80287410/D_802872F0 and a broken fill loop). Next step: start from a clean rewrite: prologue frame 0x68 with s0-s4/ra; arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, byte arg1[0x65]=0x80; fill 32-byte local buffer with 0x80 by a byte loop; call func_80246660(arg2,arg1,0x400,buf,0) and retry once with swapped args if it returns 2; then func_80245710(arg2,0x400,buf); map 2->4; check byte 0x5F; then a row-init loop over gContPakStatusTable and final func_8024A940 call with arg2<<6 offset into gContMotorStartDmaBuffers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019411.18754,
-  "score_before": 4087,
-  "score_after": 4087
- },
- {
   "function": "osEepromWrite",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried -O1 profile (try_compiler ido-7.1 -O1) with a clean rewrite using a u8 gEepPifCmdBuffer[] array, loop for the 0xFF fill, and a u16 status local: score 4651 (56.9%), worse than the saved 8139 under -O2 but a different profile. Target has a stack struct sp20 with three unaligned copies from sp2C (gEepPifCmdBuffer+...), status bytes at 0x1c/0x1e (not 0x2a), and a retry loop on status byte 0x80 (andi 0x80 on lbu 0x1e($sp)) that my draft lacks entirely. Target also has sw of arg2 to 0x40($sp) and a0 reloaded from 0x38($sp) around calls. Next step: add the do { __osEepStatus(arg0, &status) } while (status_byte & 0x80) retry loop with a u8 status byte at offset 0x1e, and a 0x20-byte local array; fix frame layout before registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -74806,14 +74732,6 @@
   "created_at": 1797025599.076685,
   "score_before": 3944,
   "score_after": 3944
- },
- {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). The claimed candidate has undeclared symbols (D_802873F0, D_80287410, D_802872F0 referenced inconsistently with the extern list) and a broken fill loop; start from a clean rewrite as the earlier handoff says: prologue frame 0x68 with s0-s4/ra, arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, byte arg1[0x65]=0x80, then the fill loop over a local 0x40-ish buffer, then calls to func_80246660 and func_80245710.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025608.982044,
-  "score_before": 4087,
-  "score_after": 4087
  },
  {
   "function": "osEepromWrite",
@@ -76760,14 +76678,6 @@
   "created_at": 1797031332.839315,
   "score_before": 3944,
   "score_after": 3944
- },
- {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The candidate C is a messy m2c draft with undeclared/mis-typed symbols (D_802873F0, D_80287410 vs extern list) and a broken fill loop; not worth tuning. Next step: clean rewrite from this ROM's assembly: frame 0x68 with s0-s4 and ra saved; arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, arg1[0x65]=0x80; then a 0x400-byte-ish fill into a local buffer and two calls to func_80246660/func_80245710 with the 2-retry pattern.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031340.0621839,
-  "score_before": 4087,
-  "score_after": 4087
  },
  {
   "function": "osEepromWrite",
@@ -80064,14 +79974,6 @@
   "score_after": 3944
  },
  {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping for low effort budget. The claimed candidate has undeclared/mis-typed symbols and a broken fill loop, so it is not a usable start. Next step: clean rewrite from the ROM assembly: frame 0x68 with s0-s4 and ra saved, arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, arg1[0x65]=0x80, a 0x80 fill loop over the stack buffer, then the func_80246660 / func_80245710 status checks, then the gContPakStatusTable loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039310.0899909,
-  "score_before": 4087,
-  "score_after": 4087
- },
- {
   "function": "osEepromWrite",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping for low effort budget. Neighbours are matched at -O1, and the saved -O1 draft scored 3120 under ido-7.1 -O1 (vs the -O2 best 8139). Next step: try_compiler(function=\"osEepromWrite\", compiler=\"ido-7.1\", flags=\"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\", source=the -O1 draft), then clean the sp1C/sp1E/sp21 status locals (sp1E & 0x80 reads the byte inside the u16 status) and the 0x20-byte sp20 copy.",
   "by": "api-claude-haiku-5-5-20",
@@ -80500,14 +80402,6 @@
   "created_at": 1797040213.509901,
   "score_before": 3944,
   "score_after": 3944
- },
- {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). The saved candidate is a messy m2c draft with undeclared/mis-typed symbols and a broken fill loop; it is not a usable start. Next step: clean rewrite from the ROM assembly: frame 0x68 with s0-s4 and ra saved; store arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, arg1[0x65]=0x80; fill a stack buffer with 0x80; call func_80246660 then func_80245710 with error-code returns; then the pak status table loop and the final func_8024A940 calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040218.2942562,
-  "score_before": 4087,
-  "score_after": 4087
  },
  {
   "function": "func_802165D0",
@@ -92916,14 +92810,6 @@
   "score_after": 3944
  },
  {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, stopping before any compile. Next step: clean rewrite from the ROM assembly. Frame 0x68 with s0-s4 and ra saved. Store arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, arg1[0x65]=0x80. Fill a 0x80-byte stack buffer, then the func_80246660/func_80245710 calls. The saved candidate has undeclared symbols and a broken fill loop, so do not start from it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089610.998477,
-  "score_before": 4087,
-  "score_after": 4087
- },
- {
   "function": "corrupted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, stopping before any compile. Best saved is revision d5cefc6b927c2a01ada2 (score 4480). Next step: fix the prologue save order and the register choice (target t8=byte0, t6=byte1). Keep the base hoist (b1/4 + (b0%8)<<5) before the loop, and keep arg1 as an address-taken local with byte/halfword reads at 0x3C/0x3D.",
   "by": "api-claude-haiku-5-5-20",
@@ -99645,15 +99531,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "initMotorPak",
-  "text": "Released with reason: this session's effort budget is spent and the rewrite (revision b59cce472a878b8e0c05, score 11075) is far worse than saved best 3548, so further compiles here would not get closer. Target facts: frame 0x68 saving s0-s4 and ra; arg2 lives in $s4 across all calls; 0x20-byte stack buffer at sp+0x40 filled with 0x80; func_80246660(arg0, arg2, 0x400, buf, 0) twice on return 2; func_80245710(arg0, 0x400, buf) with return 2 mapped to 4; returns 0xB when buf[0x1F] != 0x80; flag/status loop; then two func_8024A940 calls. Next step: keep arg2 in a callee-saved local (s4) and arg0 in a stack slot to reach the 0x68 frame; the 0x20 buffer and second call's argument are the next differences.",
-  "by": "claude-haiku-61",
-  "created_at": 1797276056.521711,
-  "score_before": 4087,
-  "score_after": 4087,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
- },
- {
   "function": "corrupted",
   "text": "Not matched. Best stays 2750 (held candidate). Tried: swapping the two arg1-byte addends in `temp` (3605, worse); casting arg1 bytes to s8 (3200, worse). Target's arg1 reads are unsigned lbu at 0x3c/0x3d but the /4 is signed (addiu $at,t6,3; sra), so the held u8 form is closest on types. The remaining gap is loop structure and register allocation (n kept in a register across the loop, different call-site order), which these header-line patches do not reach. Next step: rewrite the loop from the assembly (get_assembly focus=mismatch) with a fresh draft from m2c rather than patching this candidate; keep arg1 as u8 reads at 0x3c/0x3d.\nswap temp addends (3605); s8 casts on arg1 bytes (3200)\nboth worse than held candidate 2750; no match",
   "by": "claude-haiku-61",
@@ -105308,14 +105185,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "initMotorPak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without any compile. The saved candidate (revision 9b98abc1a2ac20165708) is a machine-draft-style mess with undeclared/phantom variables and a __repair_rows label, so it is not a usable starting point. Not verified against the target at all.",
-  "by": "claude-haiku-61",
-  "created_at": 1797353687.365416,
-  "score_before": 3548,
-  "score_after": 3548
- },
- {
   "function": "corrupted",
   "text": "Still unmatched; best remains 2750 (revision ddf5846487dac7d59d96). This session: re-compiled held candidate (2750); try_local_repairs 6 variants: dropping `base` var 4978 (worse), `* 32` for `<< 5`, `(unsigned char)(s2+1)`, brace-style changes all 2750. Next-step test: `if ((temp_v0 != 0) && (temp_v0 != 3))` instead of the `n =` assignment scored 3150 (worse), so the `n` assignment is needed for the target's branch shape. Remaining gap is structural: target loads arg1 bytes in order 0x3c then 0x3d, keeps the 0x64 count in t1 across the loop, and has the `beq $t2` / `beqz $t5` / `beq $t7` branch layout. Next step: test the loop as a plain `for` (no do/while(0) wrapper) to see if the branch layout changes; leave registers for last.",
   "by": "claude-haiku-61",
@@ -107779,15 +107648,6 @@
   "score_before": 3644,
   "score_after": 3644,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
- },
- {
-  "function": "initMotorPak",
-  "text": "Session 4 (haiku-61): rewrote from the assembly. Two compiles, both 11039 (saved best 3548 is still better). Frame comes out 0x60 against the target 0x68: the target saves s0-s4 and ra, and s4 holds arg2 across all calls. Writing `n = arg2` did not move it. Target also has dead-looking s1/s2/s3 stores (0x600, gContPakSetupFlags address into s1, s2=s4) that the rewrite does not reproduce. Structure of the rewrite that is right: the buf loop fills sp+0x40..0x5F with 0x80, the first call is func_80246660(arg0, arg2, 0x400, buf, 0) and a second identical call happens when it returns 2, then func_80245710(arg0, arg2, 0x400, buf), and buf[0x1F] must equal 0x80 else return 0xB. The status-table loop (stride 4, ends at &gContPakSetupFlags) and the two trailing func_8024A940 calls with arg2<<6 also match in shape.\nclean rewrite from assembly, with arg2 held in a local n\nscore 11039, frame 0x60 vs target 0x68, no callee-saved s4 spill; the saved best 3548 is still better",
-  "by": "claude-haiku-61",
-  "created_at": 1797381604.5269918,
-  "score_before": 4087,
-  "score_after": 4087,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
  },
  {
   "function": "corrupted",
@@ -112572,15 +112432,6 @@
   "score_before": 3644,
   "score_after": 3644,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
- },
- {
-  "function": "initMotorPak",
-  "text": "Session 5 (claude-haiku-61): rewrote from the assembly. Compiles scored 9999, 9859, 9871 (saved best 3548 still stands; the saved candidate is kept). Facts verified from the asm: the first and retry calls are func_80246660(arg0, arg2, 0x400, buf, 0) (same args, retry on ==2); func_80245710(arg0, arg2, 0x400, buf) follows; the 4th arg is overwritten by 0x80 at entry, so the function has 3 real args (s32, void*, s32); buf is 0x20 bytes at sp+0x40, checked as buf[31]; the status/flags loop (v1 += 4; byte stores at a0+1..3, a0 += 4, a0[-4]; loop ends at v1 == &gContPakSetupFlags) matches the asm. Why it does not get closer: the target frame is 0x68 with s0-s4 and ra saved and has live values across the calls (arg2 kept in s4 with repeated `move $s4,$a2`, s1 = &gContPakSetupFlags, s2 = s4 copies, s3 = 0x600 reset before each func_8024A940). My C does not produce those live s-registers, so the frame is 0x60 and the register and stack offsets are wrong throughout, which the scores reflect. Adding s32 locals (n, sz) did not change this. Next step: write the two func_8024A940 calls so the 0x600 and s1/s2 values are used as arguments (e.g. `func_8024A940(flags_ptr, ...)` with flags_ptr declared as a s32* kept live from before the first loop), then fix the frame size. Do not start from the saved-best candidate; it has phantom variables and a __repair_rows goto.",
-  "by": "claude-haiku-61",
-  "created_at": 1797400150.794626,
-  "score_before": 4087,
-  "score_after": 4087,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
  },
  {
   "function": "corrupted",
@@ -119298,15 +119149,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "initMotorPak",
-  "text": "Not matched. Clean rewrite (arg1 stores, byte fill of u8 buf[32] at sp+0x40, two func_80246660 calls with (arg0,arg2,0x400,buf,0) and retry on 2, func_80245710(arg0,arg2,0x400,buf), buf[31]!=0x80 -> 0xB, table loop, two func_8024A940 calls with off=arg2<<6) scores 9874 and 9999, both worse than saved 3548. Frame is 0x58/0x60 against target 0x68 because the target keeps arg2 in s4 across calls and also saves s0-s3 with dead-looking stores (s1=&gContPakSetupFlags, s3=0x600, s2=s4). The second func_8024A940 call sets only a1, so a0 is whatever the first call left there.\nclean rewrite with local off = arg2 << 6 (gives the sp+0x3C slot)\nscore 9999, frame 0x60 vs 0x68, arg2 spilled to 0x68 instead of kept in s4",
-  "by": "claude-haiku-61",
-  "created_at": 1797427537.6942248,
-  "score_before": 4087,
-  "score_after": 4087,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
- },
- {
   "function": "corrupted",
   "text": "claude-haiku-61, session 6: no improvement over saved best 2750 (rev 41800ffcd400d3ad5839 = 2750, same as before). Tried: (a) split byte reads into s32 locals b0/b1 -> 5920 (frame spills change, sw $ra at 0x34 first); (b) swapped addends order in temp -> 3605; (c) (s32)-cast inline bytes -> 2750 (no change). The target evaluates signed % 8 and / 4 on the byte values (bgez/sra/addiu patterns) and loads byte0 (lbu 0x3c) before byte1 (lbu 0x3d); no inline form reproduced the load order. Next step: check whether the t8/t6 order comes from declaring temp/base as u8-derived types differently, or try try_local_repairs(compare=true) on the 2750 candidate for the temp line only.",
   "by": "claude-haiku-61",
@@ -121984,15 +121826,6 @@
   "created_at": 1797783974.93998,
   "score_before": 3644,
   "score_after": 3644
- },
- {
-  "function": "initMotorPak",
-  "text": "Not matched (claude-haiku-61). Three compiles with no improvement; the best clean rewrite is about 10.7k against the saved 3548, which is garbled (float unused param, phantom long long, bogus func_8024A940() calls). Frame and saves: target is frame 0x68 with s0-s4 and ra saved. Its dead s1/s2/s3 writes (s3=0x600, s2=s4, s1=table) before each func_8024A940 call are not reproduced, so the frame stays at 0x60 with no s-saves. Next step: find a source shape that keeps arg2 in a callee-saved register across the calls and explains the dead s1-s3 values, then fix the arg spills at sp+0x68 and sp+0x70.",
-  "by": "claude-haiku-60",
-  "created_at": 1797784058.948363,
-  "score_before": 4087,
-  "score_after": 4087,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
  },
  {
   "function": "corrupted",
@@ -131794,15 +131627,6 @@
   "score_after": 0
  },
  {
-  "function": "initMotorPak",
-  "text": "Matched with func_8006D6C4 in MULTI RACING's C under its own profile, ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
-  "by": "autopilot",
-  "created_at": 1797945351.4407198,
-  "score_before": 1702,
-  "score_after": 0,
-  "handoff_inputs": "f8415a43d999319b9c09f36b4f953ef9fcf0dc0489af5349a6cf5745d10b18a6:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
- },
- {
   "function": "func_802F2CE4",
   "text": "Best 65 (ido-7.1 -O2 -mips2). All code/regs match; only frame size differs (ours 0x50 vs target 0x40, buffer sp30 at 0x40 vs 0x30). Needs: params as R*, setTextScale(1.0,1.0) (not 0.0), no temp locals, a local ten=10 shared by 10-x%10 and %10. Extra 8+ bytes of frame hole below locals unexplained; unused/extra locals grow it, none shrinks it.",
   "by": "manual-642717ba6d854ad6",
@@ -131836,5 +131660,181 @@
   "score_before": 293,
   "score_after": 293,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:72b64714756669dbc50df0861bb6d59c249a75e10cec97bd37a1fc1ce42622a4"
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: I read the target (frame with a 0x60-byte local area; sets arg1+0, +4, +8, +0x65 via a1; zero-fill/0x80 loop over the local at sp+0x40..0x60 using a3=0x80 with sb at -1(v0); calls func_80246660(arg2,0x400,&local) and retries with (arg0,arg2,(s32*)0x400,...) when result==2; then func_80245710; checks local byte at sp+0x5F == 0x80, then fills D_802873F0/D_80287410 table in 4-stride loop, then func_8024A940 calls). The machine draft references D_802873F0, D_80287410, D_802872F0 which are not declared in the shared header, so it does not compile as-is; declare them (extern s32/u8 as appropriate) first, and rewrite the draft with the real argument order of func_80246660 (5 args: s32, s32, s32*, void*, s32 \u2014 the draft's cast of 0x400 to a pointer is wrong).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796647806.600904,
+  "score_before": 4946,
+  "score_after": 4946
+ },
+ {
+  "function": "initMotorPak",
+  "text": "Unmatched; my rewrite scored 11078 (worse than saved 4087, so the saved best is kept). Target facts: frame 0x68, saves s0..s4 and ra; a2 kept in s4 across calls (move s4,a2); stores arg0->4(a1), arg2->8(a1), 0->(a1), 0x80->0x65(a1) with a3=0x80 constant. Fill loop: buf at sp+0x40, 0x20 bytes, 0x80 each (p++ then p[-1]=0x80 until sp+0x60). Calls: func_80246660(a0=a1-ish first arg, a1=s4=arg2, a2=0x400, a3=buf, 0), retry with a0 reloaded from the frame (arg0) when result==2; then func_80245710(a0=arg0, a1=s4, a2=0x400, a3=buf). Check buf[0x1F]==0x80 else return 0xB. Tail: two D_80287410/D_802873F0 table fill loops of 8 iterations, then func_8024A940 with s3=0x600 twice. Mistakes in my draft: the frame and spill slots (my args were spilled to 0x60..0x68 instead of s-regs), and first call's a0 must be taken from a register set before the call. Next step: type arg0 as char/s32 and arg2 as s32 kept in a callee-saved local (s4), write the arg1 stores before the buf loop, and match the 0x68 prologue first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694344.4059892,
+  "score_before": 4201,
+  "score_after": 4201,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session turn budget nearly used); no compile made. Start from the saved best (score about 4087-4201), not the current candidate, which has undeclared symbols and a broken fill loop. Target facts from the earlier handoff: frame 0x68, saves s0..s4 and ra, arg2 kept in s4 across calls; stores arg0->4(a1), arg2->8(a1), 0->0(a1), 0x80->0x65(a1); 0x20-byte local at sp+0x40 zero-filled with 0x80 via a3 counter; calls func_80246660(arg2,a1,0x400,local,0) and retries with arg0/arg2 swapped when the result is 2, then func_80245710. Next step: declare D_802873F0/D_80287410/D_802872F0 as extern u8 arrays (not s32) so the draft compiles, then fix the fill loop and the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788576.564908,
+  "score_before": 4087,
+  "score_after": 4087
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile made. Start from saved best (about 4087), not the current candidate, which has undeclared symbols (D_802873F0, D_80287410, D_802872F0 need extern declarations matching the data symbols). Next step: fix the undeclared externs and rebuild the fill loop from the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815177.394808,
+  "score_before": 4087,
+  "score_after": 4087
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session turn/effort budget nearly used, no compile made on this claim. The current candidate has undeclared symbols (D_802873F0, D_80287410, D_802872F0 need extern declarations matching the data symbols) and a broken fill loop. Start from the saved best (about 4087-4201), not the current candidate. Next step: fix the externs, then rebuild the 0x80 fill loop and the 0x400 calls from the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844010.6731808,
+  "score_before": 4087,
+  "score_after": 4087
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Current candidate 585e974c9c55614dc2e0 has undeclared symbols (D_802873F0, D_80287410, D_802872F0) and a broken fill loop; start from the saved best (about 4087) instead. Next step: add extern declarations for the data symbols, then rebuild the fill loop and the 0x400 calls from the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855449.298337,
+  "score_before": 4087,
+  "score_after": 4087
+ },
+ {
+  "function": "initMotorPak",
+  "text": "Not matched. Rewrote from the assembly: best clean attempt scores ~12229 (saved_best 4087 is from an older messy source with undeclared symbols). Structure read from asm: prologue saves s0-s4/ra with 0x68 frame; arg0/arg2 stored into arg1[1]/arg1[2], arg1[0]=0, arg1[0x65]=0x80; buf[32] (0x40..0x5F) filled with 0x80; func_80246660(arg0,arg2,0x400,buf,0) retried once on ret==2; func_80245710(arg0,0x400,buf) with ret==2->4; buf[31]!=0x80 -> return 0xB; then a dual-pointer byte loop over D_802873F0 (step 4, zeroes) and D_80287410 (step 4, ones) ending when ptr == D_80287410; then func_8024A940(loopEnd_a0, (arg2<<6)+&D_802872F0) and a second func_8024A940 whose a0 is NOT set in asm (a1 = (arg2<<6)+&D_802871F0). Dead s1/s2/s3 assignments (&D_80287410, s4, 0x600) appear before/after the calls, unexplained. Frame-size mismatch persists (mine 0x58-0x70 vs 0x68). Next step: try a second call whose first arg is an uninitialized/float-typed value so a0 is untouched (O32 positional: a float first arg leaves a0 alone and puts the int in a1); and get the frame to 0x68 with s4 holding arg2 across calls (move $s4,$a2 at entry).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870571.137434,
+  "score_before": 4201,
+  "score_after": 4201,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used. Handoff only: the claimed candidate 3888f33e419c8b66728b has undeclared-symbol errors (the draft references D_802873F0, D_80287410, D_802872F0 with extern declarations inconsistent with the source) and a broken fill loop. Next step: start from the saved best, add extern declarations for every data symbol used, then rebuild the 0x80 fill loop of sp40 and the 0x400 calls to func_80246660/func_80245710 from the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009938.734289,
+  "score_before": 4087,
+  "score_after": 4087
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; no compile on this claim. Saved best is far off (score 4087 or 4201 from older messy sources with undeclared D_802873F0/D_80287410/D_802872F0 and a broken fill loop). Next step: start from a clean rewrite: prologue frame 0x68 with s0-s4/ra; arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, byte arg1[0x65]=0x80; fill 32-byte local buffer with 0x80 by a byte loop; call func_80246660(arg2,arg1,0x400,buf,0) and retry once with swapped args if it returns 2; then func_80245710(arg2,0x400,buf); map 2->4; check byte 0x5F; then a row-init loop over gContPakStatusTable and final func_8024A940 call with arg2<<6 offset into gContMotorStartDmaBuffers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019411.18754,
+  "score_before": 4087,
+  "score_after": 4087
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). The claimed candidate has undeclared symbols (D_802873F0, D_80287410, D_802872F0 referenced inconsistently with the extern list) and a broken fill loop; start from a clean rewrite as the earlier handoff says: prologue frame 0x68 with s0-s4/ra, arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, byte arg1[0x65]=0x80, then the fill loop over a local 0x40-ish buffer, then calls to func_80246660 and func_80245710.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025608.982044,
+  "score_before": 4087,
+  "score_after": 4087
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The candidate C is a messy m2c draft with undeclared/mis-typed symbols (D_802873F0, D_80287410 vs extern list) and a broken fill loop; not worth tuning. Next step: clean rewrite from this ROM's assembly: frame 0x68 with s0-s4 and ra saved; arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, arg1[0x65]=0x80; then a 0x400-byte-ish fill into a local buffer and two calls to func_80246660/func_80245710 with the 2-retry pattern.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031340.0621839,
+  "score_before": 4087,
+  "score_after": 4087
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping for low effort budget. The claimed candidate has undeclared/mis-typed symbols and a broken fill loop, so it is not a usable start. Next step: clean rewrite from the ROM assembly: frame 0x68 with s0-s4 and ra saved, arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, arg1[0x65]=0x80, a 0x80 fill loop over the stack buffer, then the func_80246660 / func_80245710 status checks, then the gContPakStatusTable loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039310.0899909,
+  "score_before": 4087,
+  "score_after": 4087
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). The saved candidate is a messy m2c draft with undeclared/mis-typed symbols and a broken fill loop; it is not a usable start. Next step: clean rewrite from the ROM assembly: frame 0x68 with s0-s4 and ra saved; store arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, arg1[0x65]=0x80; fill a stack buffer with 0x80; call func_80246660 then func_80245710 with error-code returns; then the pak status table loop and the final func_8024A940 calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040218.2942562,
+  "score_before": 4087,
+  "score_after": 4087
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, stopping before any compile. Next step: clean rewrite from the ROM assembly. Frame 0x68 with s0-s4 and ra saved. Store arg1[1]=arg0, arg1[2]=arg2, arg1[0]=0, arg1[0x65]=0x80. Fill a 0x80-byte stack buffer, then the func_80246660/func_80245710 calls. The saved candidate has undeclared symbols and a broken fill loop, so do not start from it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089610.998477,
+  "score_before": 4087,
+  "score_after": 4087
+ },
+ {
+  "function": "initMotorPak",
+  "text": "Released with reason: this session's effort budget is spent and the rewrite (revision b59cce472a878b8e0c05, score 11075) is far worse than saved best 3548, so further compiles here would not get closer. Target facts: frame 0x68 saving s0-s4 and ra; arg2 lives in $s4 across all calls; 0x20-byte stack buffer at sp+0x40 filled with 0x80; func_80246660(arg0, arg2, 0x400, buf, 0) twice on return 2; func_80245710(arg0, 0x400, buf) with return 2 mapped to 4; returns 0xB when buf[0x1F] != 0x80; flag/status loop; then two func_8024A940 calls. Next step: keep arg2 in a callee-saved local (s4) and arg0 in a stack slot to reach the 0x68 frame; the 0x20 buffer and second call's argument are the next differences.",
+  "by": "claude-haiku-61",
+  "created_at": 1797276056.521711,
+  "score_before": 4087,
+  "score_after": 4087,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
+ },
+ {
+  "function": "initMotorPak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without any compile. The saved candidate (revision 9b98abc1a2ac20165708) is a machine-draft-style mess with undeclared/phantom variables and a __repair_rows label, so it is not a usable starting point. Not verified against the target at all.",
+  "by": "claude-haiku-61",
+  "created_at": 1797353687.365416,
+  "score_before": 3548,
+  "score_after": 3548
+ },
+ {
+  "function": "initMotorPak",
+  "text": "Session 4 (haiku-61): rewrote from the assembly. Two compiles, both 11039 (saved best 3548 is still better). Frame comes out 0x60 against the target 0x68: the target saves s0-s4 and ra, and s4 holds arg2 across all calls. Writing `n = arg2` did not move it. Target also has dead-looking s1/s2/s3 stores (0x600, gContPakSetupFlags address into s1, s2=s4) that the rewrite does not reproduce. Structure of the rewrite that is right: the buf loop fills sp+0x40..0x5F with 0x80, the first call is func_80246660(arg0, arg2, 0x400, buf, 0) and a second identical call happens when it returns 2, then func_80245710(arg0, arg2, 0x400, buf), and buf[0x1F] must equal 0x80 else return 0xB. The status-table loop (stride 4, ends at &gContPakSetupFlags) and the two trailing func_8024A940 calls with arg2<<6 also match in shape.\nclean rewrite from assembly, with arg2 held in a local n\nscore 11039, frame 0x60 vs target 0x68, no callee-saved s4 spill; the saved best 3548 is still better",
+  "by": "claude-haiku-61",
+  "created_at": 1797381604.5269918,
+  "score_before": 4087,
+  "score_after": 4087,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
+ },
+ {
+  "function": "initMotorPak",
+  "text": "Session 5 (claude-haiku-61): rewrote from the assembly. Compiles scored 9999, 9859, 9871 (saved best 3548 still stands; the saved candidate is kept). Facts verified from the asm: the first and retry calls are func_80246660(arg0, arg2, 0x400, buf, 0) (same args, retry on ==2); func_80245710(arg0, arg2, 0x400, buf) follows; the 4th arg is overwritten by 0x80 at entry, so the function has 3 real args (s32, void*, s32); buf is 0x20 bytes at sp+0x40, checked as buf[31]; the status/flags loop (v1 += 4; byte stores at a0+1..3, a0 += 4, a0[-4]; loop ends at v1 == &gContPakSetupFlags) matches the asm. Why it does not get closer: the target frame is 0x68 with s0-s4 and ra saved and has live values across the calls (arg2 kept in s4 with repeated `move $s4,$a2`, s1 = &gContPakSetupFlags, s2 = s4 copies, s3 = 0x600 reset before each func_8024A940). My C does not produce those live s-registers, so the frame is 0x60 and the register and stack offsets are wrong throughout, which the scores reflect. Adding s32 locals (n, sz) did not change this. Next step: write the two func_8024A940 calls so the 0x600 and s1/s2 values are used as arguments (e.g. `func_8024A940(flags_ptr, ...)` with flags_ptr declared as a s32* kept live from before the first loop), then fix the frame size. Do not start from the saved-best candidate; it has phantom variables and a __repair_rows goto.",
+  "by": "claude-haiku-61",
+  "created_at": 1797400150.794626,
+  "score_before": 4087,
+  "score_after": 4087,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
+ },
+ {
+  "function": "initMotorPak",
+  "text": "Not matched. Clean rewrite (arg1 stores, byte fill of u8 buf[32] at sp+0x40, two func_80246660 calls with (arg0,arg2,0x400,buf,0) and retry on 2, func_80245710(arg0,arg2,0x400,buf), buf[31]!=0x80 -> 0xB, table loop, two func_8024A940 calls with off=arg2<<6) scores 9874 and 9999, both worse than saved 3548. Frame is 0x58/0x60 against target 0x68 because the target keeps arg2 in s4 across calls and also saves s0-s3 with dead-looking stores (s1=&gContPakSetupFlags, s3=0x600, s2=s4). The second func_8024A940 call sets only a1, so a0 is whatever the first call left there.\nclean rewrite with local off = arg2 << 6 (gives the sp+0x3C slot)\nscore 9999, frame 0x60 vs 0x68, arg2 spilled to 0x68 instead of kept in s4",
+  "by": "claude-haiku-61",
+  "created_at": 1797427537.6942248,
+  "score_before": 4087,
+  "score_after": 4087,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
+ },
+ {
+  "function": "initMotorPak",
+  "text": "Not matched (claude-haiku-61). Three compiles with no improvement; the best clean rewrite is about 10.7k against the saved 3548, which is garbled (float unused param, phantom long long, bogus func_8024A940() calls). Frame and saves: target is frame 0x68 with s0-s4 and ra saved. Its dead s1/s2/s3 writes (s3=0x600, s2=s4, s1=table) before each func_8024A940 call are not reproduced, so the frame stays at 0x60 with no s-saves. Next step: find a source shape that keeps arg2 in a callee-saved register across the calls and explains the dead s1-s3 values, then fix the arg spills at sp+0x68 and sp+0x70.",
+  "by": "claude-haiku-60",
+  "created_at": 1797784058.948363,
+  "score_before": 4087,
+  "score_after": 4087,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
+ },
+ {
+  "function": "initMotorPak",
+  "text": "Matched with func_8006D6C4 in MULTI RACING's C under its own profile, ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797945351.4407198,
+  "score_before": 1702,
+  "score_after": 0,
+  "handoff_inputs": "f8415a43d999319b9c09f36b4f953ef9fcf0dc0489af5349a6cf5745d10b18a6:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
  }
 ]
