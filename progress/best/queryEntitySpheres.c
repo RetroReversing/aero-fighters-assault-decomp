@@ -32,7 +32,7 @@ extern s32 D_8025C3E4;
 extern M2C_UNK gPoolConfig;
 extern M2C_UNK gHitQueryCapacity;
 
-s32 func_80214E7C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
+s32 queryEntitySpheres(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
 char *__repair_addr;
 
     f32 __repair_fzero = 0.0f;

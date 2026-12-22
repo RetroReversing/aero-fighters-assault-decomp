@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK uvDbSortHits();                            /* extern */
-s32 func_80212E24(f32,  f32,  s32,  f32);    /* extern */
-s32 func_802160EC(void *, f32, f32, f32, f32 *, f32 *, M2C_UNK *, u16 *, u16 *, s32); /* extern */
+s32 uvSobjGetPt(f32,  f32,  s32,  f32);    /* extern */
+s32 terraLocateCell(void *, f32, f32, f32, f32 *, f32 *, M2C_UNK *, u16 *, u16 *, s32); /* extern */
 M2C_UNK func_802175F4(f32, f32, f32, f32, f32, f32, void *, f32); /* extern */
 M2C_UNK clipLineToRect(f32, f32, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
 M2C_UNK func_80218884(f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
@@ -206,7 +206,7 @@ s32 func_802141C8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         arg6 += temp_fs2 * ((arg5 - arg5) / temp_fs1);
     }
     if ((arg1 == arg4) && (arg2 == arg5) && (arg3 == arg6)) {
-        temp_v0_2 = func_80212E24(arg2,  arg4,  arg0,  arg1);
+        temp_v0_2 = uvSobjGetPt(arg2,  arg4,  arg0,  arg1);
         if (temp_v0_2 == -1) {
             *arg7 = NULL;
             *arg8 = NULL;
@@ -224,8 +224,8 @@ s32 func_802141C8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         goto block_34;
     }
 block_34:
-    temp_s0 = func_802160EC(sp164, arg1, arg2, arg3, &sp154, &sp150, &sp14C, &sp13E, &sp13A, 0) & 0xFF;
-    temp_t4 = func_802160EC(sp164, arg4, arg5, arg6, &sp148, &sp144, &sp140, &sp13C, &sp138, 0) & 0xFF;
+    temp_s0 = terraLocateCell(sp164, arg1, arg2, arg3, &sp154, &sp150, &sp14C, &sp13E, &sp13A, 0) & 0xFF;
+    temp_t4 = terraLocateCell(sp164, arg4, arg5, arg6, &sp148, &sp144, &sp140, &sp13C, &sp138, 0) & 0xFF;
     if ((temp_s0 == 0) && (temp_t4 == 0)) {
         *arg7 = NULL;
         *arg8 = NULL;

@@ -1,4 +1,4 @@
-s32 func_80302074(s32);
+s32 dumpEmitterTable(s32);
 s32 dumpWordEventList(void);
 typedef struct EmitterSlotTable { struct { f32 m0; char p4[0x1c]; } e[1]; } EmitterSlotTable;
 
@@ -14,7 +14,7 @@ s32 isEmitterRefValid(s32 slotTable, void *ref)
     }
     if (slotIdx >= 0x80) {
         dumpWordEventList();
-        func_80302074(slotTable);
+        dumpEmitterTable(slotTable);
         return 0;
     }
     if (*(f32 *)ref == (((EmitterSlotTable *)slotTable)->e[slotIdx].m0)) {

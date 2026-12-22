@@ -1,6 +1,6 @@
 s32 func_80213490(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
 s32 func_80213BA8(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
-s32 func_80214E7C(f32, f32, s32, f32, s32 *, s32 *, s32 *);
+s32 queryEntitySpheres(f32, f32, s32, f32, s32 *, s32 *, s32 *);
 s32 func_802A93AC(void *, s32, s32, s32, f32, s32, s32);
 s32 trySpawnPartEntry(void *, s32, s32, void *, s32, s32);
 f32 approxPosDistance(void *, void *);
@@ -30,7 +30,7 @@ s32 checkObjectContact(u8 *obj, void *pos, f32 radius, s32 extra, f32 extraF, s3
             result = trySpawnPartEntry(obj, count, hitIdx, pos, kind, (s32) flags);
         }
     }
-    count = func_80214E7C(*(f32 *)((u8 *)pos + 0x30), *(f32 *)((u8 *)pos + 0x34), *(s32 *)((u8 *)pos + 0x38), radius, &hitIdx, &hitA, &hitB);
+    count = queryEntitySpheres(*(f32 *)((u8 *)pos + 0x30), *(f32 *)((u8 *)pos + 0x34), *(s32 *)((u8 *)pos + 0x38), radius, &hitIdx, &hitA, &hitB);
     if (count > 0) {
         result = func_802A93AC(obj, count, hitIdx, extra, extraF, kind, (s32) flags);
     }

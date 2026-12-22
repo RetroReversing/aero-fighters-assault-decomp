@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void math_mtx4Mult(void *, void *, void *); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-s32 func_80214E7C(f32, f32, f32, f32, s32 **, s32 *, s32 *); /* extern */
+s32 queryEntitySpheres(f32, f32, f32, f32, s32 **, s32 *, s32 *); /* extern */
 void uvDobjGetPosm(s32, s32, f32 *);         /* extern */
 u8 *getObjectSlot(s32, s32);                  /* extern */
 void updateObjectBursts(void *, f32, f32, f32 *, f32); /* extern */
@@ -78,7 +78,7 @@ extern f32 D_8033F274;
             mtxRotateAxis(aimMtx, M2C_FIELD(actor, f32 *, 0x288), 'z');
             mtxTranslateBy(aimMtx, 0.0f, 360.0f, 0.0f);
             vehicle = getObjectSlot(gVehicleManager, 1);
-            hitCount = func_80214E7C(aimMtx[12], aimMtx[13], aimMtx[14], 70.0f, &hitIds, &hitScores, &hitPos);
+            hitCount = queryEntitySpheres(aimMtx[12], aimMtx[13], aimMtx[14], 70.0f, &hitIds, &hitScores, &hitPos);
             for (i = 0; i < hitCount; i++) {
                 vehicleVtbl = M2C_FIELD(vehicle, void **, 0x1A0);
                 if (M2C_FIELD(vehicleVtbl, s32 (**)(void *, s32), 0x8C)(M2C_FIELD(vehicleVtbl, s16 *, 0x88) + vehicle, hitIds[i]) != 0) {

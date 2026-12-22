@@ -11,7 +11,7 @@ extern void *chanState;
 extern s32 gLastHitPacked;
 
 struct __table_1C_s32 { char pad[0x1C]; s32 a[1]; };
-s16 func_80216BD8(f32 arg0, f32 arg1, s32 arg2, u16 *arg3, f32 arg4) {
+s16 terraHitTestSubObjs(f32 arg0, f32 arg1, s32 arg2, u16 *arg3, f32 arg4) {
     void *spE0;
     s32 spPad[2];
     s8 *spBase;

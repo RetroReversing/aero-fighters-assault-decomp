@@ -1,6 +1,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 isPointInTriangle(f32, f32, s32, u16, s32, s32, f32); /* extern */
-s32 func_802160EC(void *, f32, s32, f32, f32 *, f32 *, f32 *, u16 *, u16 *, s32); /* extern */
+s32 terraLocateCell(void *, f32, s32, f32, f32 *, f32 *, f32 *, u16 *, u16 *, s32); /* extern */
 s32 debugPrintf(void *, s32);
 extern void *chanState;
 extern s32 sUvTerraGetPtTerraUndefinedMsg;
@@ -30,7 +30,7 @@ u32 func_80211B08(s32 arg0, f32 arg1, s32 arg2, s32 *arg3) {
     if (temp_s0 == NULL) {
         debugPrintf(&sUvTerraGetPtTerraUndefinedMsg, arg0);
     }
-    if (func_802160EC(temp_s0, arg1, arg2, 0.0f, &sp94, &sp90, &sp8C, &sp6E, &sp76, 0) == 0) {
+    if (terraLocateCell(temp_s0, arg1, arg2, 0.0f, &sp94, &sp90, &sp8C, &sp6E, &sp76, 0) == 0) {
         *arg3 = 0;
         return 0U;
     }

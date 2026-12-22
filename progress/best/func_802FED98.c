@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80212E24(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 uvSobjGetPt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK sobjSetProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK spawnDustFx(s32);                         /* extern */
 void *getAuxSlot(s32, M2C_UNK);                  /* extern */
@@ -54,7 +54,7 @@ s32 func_802FED98(u8 *arg0_in_in, s32 arg1, M2C_UNK arg2, f32 unused_parameter, 
     setFireBaseChanceMode2();
     setFireBaseChanceMode1();
     spawnDustFx(arg1);
-    temp_v0_3 = func_80212E24(0xB, 0xC3480000, 0xC3870000, 0x42C80000);
+    temp_v0_3 = uvSobjGetPt(0xB, 0xC3480000, 0xC3870000, 0x42C80000);
     M2C_FIELD(arg0, s32 *, 0x9B30) = temp_v0_3;
     sobjSetProps(temp_v0_3, 2, 2, 0);
     sobjSetProps(M2C_FIELD(arg0, s32 *, 0x9B30), 2, 1, 0);

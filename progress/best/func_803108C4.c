@@ -32,7 +32,7 @@ void getApproxActorDistance(void *, s32); /* matched callee */
 s32 isObjField0F4Set(void *); /* matched callee */
 void computeHeadingDeltaToTarget(s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
-s32 func_80214E7C(f32,  f32,  s32,  M2C_UNK,  s32 *); /* extern */
+s32 queryEntitySpheres(f32,  f32,  s32,  M2C_UNK,  s32 *); /* extern */
 f32 randomUnitFloat();                                /* extern */
 void *getObjectSlot(u8 *, M2C_UNK);                 /* extern */
 s32 getAngleSectorEntry(u8 *, M2C_UNK);                   /* extern */
@@ -143,7 +143,7 @@ s32 func_803108C4(u8 *arg0_in, f32 arg1, f32 arg2) {
             temp_v0 = getVehicleObj(func_802AECD8(M2C_FIELD(arg0, u8 **, 0x14)));
             temp_v1 = M2C_FIELD(temp_v0, M2C_UNK **, 0xD8);
             M2C_FIELD(temp_v1, M2C_UNK (**)(void *, f32 *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0, &sp114);
-            temp_v0_2 = func_80214E7C(sp144,  sp148,  sp14C,  0x43C80000,  &spF8);
+            temp_v0_2 = queryEntitySpheres(sp144,  sp148,  sp14C,  0x43C80000,  &spF8);
             sp104 = temp_v0_2;
             var_s3 = 0;
             if (temp_v0_2 > 0) {

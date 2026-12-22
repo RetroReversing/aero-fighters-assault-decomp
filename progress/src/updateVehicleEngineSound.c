@@ -10,33 +10,33 @@ extern f32 D_8034753C;
 extern f32 D_80347540;
 extern f32 D_80347544;
 
-/* Keeps the vehicle's engine loop playing: picks a sound and pitch from speed (clamped to 0.0001-2.0), restarts the emitter when its sound changes, then sets pitch, volume and a 0.5 level. */ /* Keeps the vehicle's engine loop playing: picks the sound and a pitch from speed (clamped to 0.0001-2.0), restarts the emitter when its sound changes, and applies pitch, volume and pan. */ void updateVehicleEngineSound(u8 *vehicle, f32 speed, s32 volume) {
-    s32 *vehicleBaseRef;
-    f32 pitch = 1.0f;
-    f32 pitchRaw;
-    s32 soundId;
-    u8 *emitter;
+/* Updates the engine sound emitter for a vehicle: starts it if needed, then sets pitch from speed, volume and matrix. */ /* Keeps the vehicle's engine loop playing: picks a sound and pitch from speed (clamped to 0.0001-2.0), restarts the emitter when its sound changes, then sets pitch, volume and a 0.5 level. */ /* Keeps the vehicle's engine loop playing: picks the sound and a pitch from speed (clamped to 0.0001-2.0), restarts the emitter when its sound changes, and applies pitch, volume and pan. */ void updateVehicleEngineSound(u8 *vehicle, f32 speed, s32 volume) {
+    s32 *managerRef;
+    f32 clampedPitch = 1.0f;
+    f32 rawPitch;
+    s32 engineSoundId;
+    u8 *emitterSlot;
 
     if (vehicle[0xB8] != 0xFF) {
         do { if (*(s32 *)vehicle == 5) {
-            soundId = sumVarArgs(getEngineSoundParam(6), 0x1F4, 0);
+            engineSoundId = sumVarArgs(getEngineSoundParam(6), 0x1F4, 0);
         } else {
-            soundId = sumVarArgs(getEngineSoundParam(7), 0x1F4, 0);
-            pitchRaw = D_80347544 + D_80347540 * speed;
-            pitch = pitchRaw;
-            if (pitchRaw < 0.0001f) {
-                pitch = 0.0001f;
-            } else if (pitchRaw > 2.0f) {
-                pitch = 2.0f;
+            engineSoundId = sumVarArgs(getEngineSoundParam(7), 0x1F4, 0);
+            rawPitch = D_80347544 + D_80347540 * speed;
+            clampedPitch = rawPitch;
+            if (rawPitch < 0.0001f) {
+                clampedPitch = 0.0001f;
+            } else if (rawPitch > 2.0f) {
+                clampedPitch = 2.0f;
             }
         }
-        emitter = vehicle + 0xBC;
-        vehicleBaseRef = &gVehicleManager;
-        if (startSoundEmitter((*vehicleBaseRef) + 0x8F4, emitter, vehicle[0xB8], soundId, 8) != 0) {
-            setVehicleSlotFlag((*vehicleBaseRef) + 0x8F4, emitter, 0);
+        emitterSlot = vehicle + 0xBC;
+        managerRef = &gVehicleManager;
+        if (startSoundEmitter((*managerRef) + 0x8F4, emitterSlot, vehicle[0xB8], engineSoundId, 8) != 0) {
+            setVehicleSlotFlag((*managerRef) + 0x8F4, emitterSlot, 0);
         }
-        setMixerChannelGain((*vehicleBaseRef) + 0x8F4, emitter, pitch);
-        setEmitterVolumeIfValid((*vehicleBaseRef) + 0x8F4, emitter, 0.5f);
-        updateEmitterMtx((*vehicleBaseRef) + 0x8F4, emitter, volume); } while (0);
+        setMixerChannelGain((*managerRef) + 0x8F4, emitterSlot, clampedPitch);
+        setEmitterVolumeIfValid((*managerRef) + 0x8F4, emitterSlot, 0.5f);
+        updateEmitterMtx((*managerRef) + 0x8F4, emitterSlot, volume); } while (0);
     }
 }

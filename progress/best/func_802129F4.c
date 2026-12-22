@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 uvSurfGetNorm(s32, u16, u16, u16, void *);      /* extern */
-s32 func_802160EC(void *, f32, f32, f32, f32 *, f32 *, f32 *, s32 *, s32 *, s32); /* extern */
+s32 terraLocateCell(void *, f32, f32, f32, f32 *, f32 *, f32 *, s32 *, s32 *, s32); /* extern */
 s32 rotateVec2ByQuarterTurns(f32, f32, s32, void *, void *); /* extern */
 s32 debugPrintf(); /* extern */
 extern void *chanState;
@@ -52,7 +52,7 @@ void func_802129F4(s32 arg0, u32 arg1, f32 arg2, f32 arg3, f32 *arg4, u8 *arg5) 
   temp = *(s32 *)((s8 *)temp_s1 + 8);
   temp_s3 = (*(s32 *)((s8 *)(temp + (((arg1 >> 0xC) & 0x3FF) * 0x2C)) + 0x10)) + ((arg1 & 0xFFF) * 8);
   sp68 = (*(s32 *)((s8 *)temp_s1 + 0));
-  func_802160EC(temp_a0, arg2, arg3, 0.0f, &sp64, &sp60, &sp5C, &sp5A, &sp58, 0);
+  terraLocateCell(temp_a0, arg2, arg3, 0.0f, &sp64, &sp60, &sp5C, &sp5A, &sp58, 0);
   sp64 *= (*(f32 *)((s8 *)temp_s1 + 0x2C));
   sp60 *= (*(f32 *)((s8 *)temp_s1 + 0x2C));
   sp5C = sp5C * ((*(f32 *)((s8 *)temp_s1 + 0x2C)));

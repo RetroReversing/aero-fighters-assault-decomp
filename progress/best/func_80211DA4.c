@@ -21,7 +21,7 @@ s32 boxOverlap2D(f32, f32, f32, f32, f32, f32, f32, f32); /* matched callee */
 void clipLineToRect(f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* matched callee */
 s32 uvSysPropsCheckCapacity();
 s32 func_80215AA8(f32, f32, s32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *); /* extern */
-s32 func_802160EC();
+s32 terraLocateCell();
 s32 func_80218884(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
 u16 func_80218EAC(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
 s32 debugPrintf();
@@ -207,8 +207,8 @@ s32 func_80211DA4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         *arg8 = 0;
         return 0;
     }
-    temp_s0 = func_802160EC(arg4, arg5, sp184, arg1, arg2, arg3, &sp170, &sp16C, &sp168, &sp15A, &sp156, 0) & 0xFF;
-    temp_t1 = func_802160EC(M2C_BITS_F32(sp184), arg4, *(void **)&arg5, arg6, M2C_BITS_F32(&sp164), M2C_BITS_F32(&sp160), &sp15C, &sp158, &sp154, NULL) & 0xFF;
+    temp_s0 = terraLocateCell(arg4, arg5, sp184, arg1, arg2, arg3, &sp170, &sp16C, &sp168, &sp15A, &sp156, 0) & 0xFF;
+    temp_t1 = terraLocateCell(M2C_BITS_F32(sp184), arg4, *(void **)&arg5, arg6, M2C_BITS_F32(&sp164), M2C_BITS_F32(&sp160), &sp15C, &sp158, &sp154, NULL) & 0xFF;
     if ((temp_s0 == 0) && (temp_t1 == 0)) {
         *arg7 = 0;
         *arg8 = 0;
@@ -314,14 +314,14 @@ s32 func_80211DA4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
                                         var_s0 = (var_s0 | 2) & 0xFFFF;
                                     }
                                     var_s0_2 = 0;
-                                    func_802160EC(sp110, sp108, sp184, sp110, sp108, spF0, &sp170, &sp16C, &sp168, &sp15A, &sp156, var_s0);
+                                    terraLocateCell(sp110, sp108, sp184, sp110, sp108, spF0, &sp170, &sp16C, &sp168, &sp15A, &sp156, var_s0);
                                     if (sp10C == sp11C) {
                                         var_s0_2 = 1;
                                     }
                                     if (sp104 == sp114) {
                                         var_s0_2 = (var_s0_2 | 2) & 0xFFFF;
                                     }
-                                    func_802160EC(M2C_BITS_F32(sp184), sp10C, *(void **)&sp104, spEC, M2C_BITS_F32(&sp164), M2C_BITS_F32(&sp160), &sp15C, &sp158, &sp154, (u16 *) var_s0_2);
+                                    terraLocateCell(M2C_BITS_F32(sp184), sp10C, *(void **)&sp104, spEC, M2C_BITS_F32(&sp164), M2C_BITS_F32(&sp160), &sp15C, &sp158, &sp154, (u16 *) var_s0_2);
                                     if (sp154 != sp156) {
                                         sp154 = func_80218EAC(sp110, sp108, sp10C, sp104, sp170, (f32) sp16C, sp164, sp160, sp120, sp11C, sp114, sp118, temp_s1);
                                     }
