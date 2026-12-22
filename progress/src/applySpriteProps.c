@@ -34,7 +34,7 @@ extern char sUvSprtPropsUnknownTokenMsg[];
 extern u16 gSprtCount;
 extern Sprite *gSpritePool;
 
-/* Applies a variadic list of (property, value...) tokens to a sprite in gSpritePool, ending at token 0. */ void applySpriteProps(s32 spriteId, ...)
+void applySpriteProps(s32 spriteId, ...)
 {
     va_list ap;
     Sprite *spr;
