@@ -22,7 +22,7 @@ f32 getSubObjectF32(void *);                          /* extern */
 f32 func_802D25E8(void *);                          /* extern */
 s32 setObjPosition(void *, f32, f32, s32);   /* extern */
 s32 setVehicleVelocity(void *, f32);                 /* extern */
-s32 func_802D6440(void *, f32);                 /* extern */
+s32 setObjSpeed(void *, f32);                 /* extern */
 s32 func_802D644C(void *, s32);             /* extern */
 s32 func_802D6454(void *);                          /* extern */
 f32 fastSin(f32);                             /* extern */
@@ -648,6 +648,6 @@ if (((((Rec_func_802E327C_arg0 *) arg0)->m20) & 0xFF) == 1)
     temp_ft0 = sp150 * sp150 * (f32) ((sp150 >= 0.0f) ? 1 : -1);
     sp150 = temp_ft0;
     setObjPosition((((Rec_func_802E327C_arg0 *) arg0)->mC), sp154, temp_ft0, 0);
-    func_802D6440(sp30, (((Rec_func_802E327C_arg0 *) arg0)->m7BC) + (((Rec_func_802E327C_arg0 *) arg0)->m7C0));
+    setObjSpeed(sp30, (((Rec_func_802E327C_arg0 *) arg0)->m7BC) + (((Rec_func_802E327C_arg0 *) arg0)->m7C0));
     setVehicleVelocity((((Rec_func_802E327C_arg0 *) arg0)->mC), sp148);
 }

@@ -1,5 +1,5 @@
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_802FD400(void *, f32);
+void setObjFloat88(void *, f32);
 void func_802FD40C(void *, f32);
 void func_802FD418(void *, f32);
 void func_802FD424(void *, f32);
@@ -35,7 +35,7 @@ extern u8 gCraftSideFlag;
     func_802FD430(vehicle + 0x498, 1);
     func_802FD418(vehicle + 0x498, 4.0f);
     func_802FD424(vehicle + 0x498, 4.0f);
-    func_802FD400(vehicle + 0x498, 6.0f);
+    setObjFloat88(vehicle + 0x498, 6.0f);
     func_802FD40C(vehicle + 0x498, 9.0f);
     func_80317114(vehicle, 1, 0x3F800000, 0x21, 0x22);
     *(s32 *)(vehicle + 0x2A0) = 0x18;

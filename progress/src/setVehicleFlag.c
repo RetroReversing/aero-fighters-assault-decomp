@@ -1,4 +1,3 @@
-/* identical to noopCallback2 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802D50A8(s32 arg0, M2C_UNK arg1) {
-
+/* Sets the vehicle's flag byte at offset 0x77C to 1. */ void setVehicleFlag(void *vehicle) {
+    M2C_FIELD(vehicle, s8 *, 0x77C) = 1;
 }

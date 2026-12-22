@@ -23,7 +23,7 @@ M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
 M2C_UNK updateMountTargetFlag(void *, void *, void *);      /* extern */
 M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK initHvrTankSlots(void *);                      /* extern */
-M2C_UNK func_802FD400(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjFloat88(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD424(void *, M2C_UNK);             /* extern */
@@ -54,7 +54,7 @@ extern u8 gCraftSideFlag;
     func_802FD430(scratch, 4);
     func_802FD418(scratch, 0x40800000);
     func_802FD424(scratch, 0x40E00000);
-    func_802FD400(scratch, 0x41100000);
+    setObjFloat88(scratch, 0x41100000);
     func_802FD40C(scratch, 0x41000000);
     func_80317114(tank, 0, 0x3F800000, 0x21, 0x22);
     M2C_FIELD(tank, s32 *, 0x2A0) = 0x20;

@@ -17,7 +17,7 @@ M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK mtxTranslateBy(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
 M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_802FD400(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjFloat88(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD424(void *, M2C_UNK);             /* extern */
@@ -48,7 +48,7 @@ extern u8 sGameMode;
     func_802FD430(mtxLeft, 7);
     func_802FD418(mtxLeft, 0x40800000);
     func_802FD424(mtxLeft, 0x40B00000);
-    func_802FD400(mtxLeft, 0x40F00000);
+    setObjFloat88(mtxLeft, 0x40F00000);
     func_802FD40C(mtxLeft, 0x41180000);
     func_80317114(hvrTank, 1, 0x3F800000, 0x21, 0x22);
     M2C_FIELD(hvrTank, s32 *, 0x2A0) = -1;

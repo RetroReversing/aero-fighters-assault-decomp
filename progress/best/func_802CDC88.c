@@ -2,7 +2,7 @@ void mtxCopy(void *, void *);
 void scaleMatrix(void *, f32, f32, f32);
 s32 getCurStageValue(void *);
 s32 trySpawnPart(void *, s32, s32, s32, s32, char);
-void func_802F7A44(void *);
+void setObjFlagBF(void *);
 f32 getTargetBearing(void *, s32);
 f32 getApproxActorDistance(void *, s32);
 void math_mtx4Identity(float *);
@@ -39,7 +39,7 @@ void func_802CDC88(u8 *arg0, s32 arg1, f32 arg2) {
         *(s16 *)(arg0 + 0x284) = 1;
         *(f32 *)(arg0 + 0x288) = 0.0f;
         *(f32 *)(arg0 + 0x290) = 0.0f;
-        func_802F7A44(spC4 + 0x6D0);
+        setObjFlagBF(spC4 + 0x6D0);
         math_mtx4Identity(sp74);
         sp74[12] = -3296.0f;
         sp74[13] = 350.0f;

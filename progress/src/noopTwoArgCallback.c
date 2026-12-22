@@ -13,6 +13,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802D6EA8(s32 arg0, M2C_UNK arg1) {
+/* Does nothing; a placeholder callback that takes two arguments and ignores them. */ void noopTwoArgCallback(s32 unused0, M2C_UNK unused1) {
 
 }

@@ -23,7 +23,7 @@ M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
 M2C_UNK updateMountTargetFlag(void *, void *, void *);      /* extern */
 M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK initTwinEnginePartSet(void *);                      /* extern */
-M2C_UNK func_802FD400(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjFloat88(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD424(void *, M2C_UNK);             /* extern */
@@ -56,7 +56,7 @@ extern f32 D_80343B54;
     func_802FD430(part, 3);
     func_802FD418(part, 0x40800000);
     func_802FD424(part, 0x40B00000);
-    func_802FD400(part, 0x40F00000);
+    setObjFloat88(part, 0x40F00000);
     func_802FD40C(part, 0x41180000);
     func_80317114(vehicle, 1, 0x3F800000, 0x21, 0x22);
     M2C_FIELD(vehicle, s32 *, 0x2A0) = 0x11;

@@ -29,7 +29,7 @@ void setMountRange(void *, f32); /* matched callee */
 void func_802C57BC(void *, s32); /* matched callee */
 void setMountTurnRate(void *, f32); /* matched callee */
 void setObjByte1C(void *, unsigned char); /* matched callee */
-void func_802D68AC(void *, unsigned short); /* matched callee */
+void setObjByteE4(void *, unsigned short); /* matched callee */
 void initWeaponMountParts(void *, s32, s32, s32, s32, s16, s16, s16); /* matched callee */
 void applyAnimLine(s32, M2C_UNK, f32);     /* extern */
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
@@ -188,7 +188,7 @@ typedef struct {
     mtxTranslateBy(sp40_rows[1], 3.0f, 4000.0f, -55.0f);
     mtxRotateAxis(sp40_rows[1], M2C_FIELD(((((Rec_func_802BF998_arg0 *) boss)->m27C)), f32 (**)(void *), 0x44)(M2C_FIELD(((((Rec_func_802BF998_arg0 *) boss)->m27C)), s16 *, 0x40) + boss + 0x1A4), 0x7A);
     M2C_FIELD(((((Rec_func_802BF998_arg0 *) boss)->m27C)), M2C_UNK (**)(void *, M2C_UNK *), 0xAC)(M2C_FIELD(((((Rec_func_802BF998_arg0 *) boss)->m27C)), s16 *, 0xA8) + boss + 0x1A4, sp40_rows[1]);
-    func_802D68AC((boss + 0x1A4), 1U);
+    setObjByteE4((boss + 0x1A4), 1U);
     (((Rec_func_802BF998_arg0 *) boss)->m28E) = 0;
     (((Rec_func_802BF998_arg0 *) boss)->m28C) = 1;
     (((Rec_func_802BF998_arg0 *) boss)->m28D) = 0;

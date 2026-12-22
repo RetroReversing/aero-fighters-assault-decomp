@@ -8,8 +8,8 @@ void setSubObjMatrix(void *, void *);
 void setBossPattern(void *, s32, f32, void *);
 void func_802D6EA0(void *);
 void math_mtx4Identity(void *);
-extern u8 D_8032B594[];
-extern u8 D_8032B5B4[];
+extern u8 sBossStepStateTable[];
+extern u8 sBossStateTimeTable[];
 extern u8 sPhaseModeTable[];
 extern u8 sPhaseDurationTable[];
 extern s32 gVehicleManager;
@@ -41,7 +41,7 @@ void func_80314FC4(u8 *boss) {
             setSubObjMatrix(boss + 0x768, sp34);
             setSubObjMatrix(boss + 0xC24, sp34);
         }
-        boss[0xDB9] = D_8032B594[boss[0xDBA]];
+        boss[0xDB9] = sBossStepStateTable[boss[0xDBA]];
         if (boss[0xDB9] == 7) {
             setBossPattern(boss + 0x1A4, 3, 0.0f, 0);
         } else {
@@ -58,7 +58,7 @@ void func_80314FC4(u8 *boss) {
             *(f32 *)(boss + 0xDD0) = 0.0f;
         }
         *(f32 *)(boss + 0xDBC) = 0.0f;
-        *(f32 *)(boss + 0xDC0) = (f32)D_8032B5B4[boss[0xDB9]];
+        *(f32 *)(boss + 0xDC0) = (f32)sBossStateTimeTable[boss[0xDB9]];
         *(f32 *)(boss + 0xDD0) = 0.0f;
     }
 }

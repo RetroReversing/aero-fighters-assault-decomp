@@ -10693,7 +10693,7 @@
   "score_after": 2260
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on (session context nearly used). The draft is not valid C (uses (0, 1.0) comma expressions and an undefined temp_fv1). Rewrite from scratch: a Hermite/cubic-blend of arg1..arg4 vectors into arg5 with 4 float weights computed from t=arg0 (t*t, t*t*t, 0.5 scale). Use f32 locals only, check the target's double-precision usage (f64 cvt.d.s appears in the draft; verify in assembly before trusting it).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796652224.39125,
@@ -12005,6 +12005,14 @@
   "created_at": 1796656428.9124181,
   "score_before": 21634,
   "score_after": 21634
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending the session for context budget. The saved C is an m2c varargs-switch draft (jump table on the format code, cases 1,2,3,5,7,8,9,10,11) with undeclared D_802552A8/D_802552CC/D_802552FC/D_80255328 externs and the odd `__repair_home0` hack. Next step: declare the data as `char D_xxx[]` (already in the file for some), remove the repair hack, and rewrite as a plain while loop over `va`-style s32 cursor with the switch on the format byte.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796656431.582282,
+  "score_before": 2713,
+  "score_after": 2713
  },
  {
   "function": "func_802168C4",
@@ -21751,7 +21759,7 @@
   "score_after": 1244
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget reached). The draft is not valid C ((0, 1.0) comma expressions, undefined temp_fv1). Rewrite from scratch as a cubic blend of arg1..arg4 into arg5 with four float weights from t=arg0 (t*t, t*t*t, 0.5 scale). Check the target's double-precision usage first. Next step: write the rewrite with f32 locals only and compile once.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796695844.73474,
@@ -30221,7 +30229,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3668fe811e3c778cbeb02149936d828557f9212903024f1169edaf97bde9b6ef"
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "Math decoded from asm (t=arg0, t2=t*t, t3=t2*t, h=(f32)((1.0-(f64)0.0f)/2.0)=0.5, dh=(f64)h, ft4=2*dh, ft5=(f64)(h*t)): s2=(f32)((f64)(-h*t3)+ft4*t2 - ft5); s3=(f32)((2-dh)*t3+(dh-3)*t2+1); s4=(f32)((dh-2)*t3+(3-ft4)*t2+ft5); s5=h*t3-h*t2. Output: out[i]=a1[i]*s2+a2[i]*s3+a3[i]*s4+arg4[i]*s5 for 6 floats (0..0x14). Draft C in rev 5ffa7936fefc3fa83b11 gets the right math but score 7711: target keeps 2.0, 3.0, 1.0 double constants hoisted into fs1..fs5 (saves fs0-fs5, frame 0x68), while candidate reloads constants and uses frame 0x80. Variants tried (no gain): h=h; ft4=dh*2.0; s5 via f64 casts (7811); t3=arg0*sp40 (8376). Next step: declare the 2.0/3.0/1.0 constants as f64 locals at the top (e.g. f64 two=2.0; f64 three=3.0; f64 one=1.0) and compute all four weights before any f32 store, so the double registers stay live as the target does.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796789090.5640519,
@@ -31522,6 +31530,15 @@
   "score_before": 1730,
   "score_after": 1730,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ec85e05581c940508147e1c6eb9c879399c724839ecba9f36f8a0187ca673356"
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "Session out of context budget; not finished. The saved draft is a varargs formatter with a jump table (jtbl_80255358) and undeclared globals; the best saved is 2713 and my compile of the current draft is 3368 (frame 0x40 vs target 0x48: the varargs spill area a0-a3 sits at 0x40-0x54 in the target, so the frame needs 0x48 with the saved args at 0x48-0x54 and the local array after). Also the target's D_80283950 is used (not D_80283954 as the draft has), and the data at jtbl_80255358 differs from the draft's jump table entries, so case order/labels need to be re-derived from the ROM. Next step: fix the D_80283950 offset and the frame (locals beginning at 0x18 ra/s0 slots at 0x3c), then re-derive the switch cases from the jump table bytes via read_data(jtbl_80255358).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796793425.7017448,
+  "score_before": 2901,
+  "score_after": 2901,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
  },
  {
   "function": "func_802168C4",
@@ -39656,7 +39673,7 @@
   "score_after": 1244
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "Best now 5216 (rev 9bd8882c1862ee1d5488). Math verified from asm: t2=t*t, t3=t2*t (f32), h=0.5 computed at runtime via (1.0-0.0)/2.0 in double (IDO folds the plain constant form to 0x3f00 and mismatches; `(f64)arg0*0.0` trick keeps the runtime div and gives lui 0x3ff0 path), dh=(f64)h, ft4=2*dh, ft5=(f64)(h*t); s2=(f32)((f64)(-h*t3)+ft4*t2-ft5); s3=(f32)((2-dh)*t3+(dh-3)*t2+1); s4=(f32)((dh-2)*t3+(3-ft4)*t2+ft5); s5=h*t3-h*t2 (f32). out[i]=a1[i]*s2+a2[i]*s3+a3[i]*s4+a4[i]*s5 with left-to-right f32 sums. Target uses a 0x68 frame with sdc1 spills of fs0..fs5 and stores s2..s5 to stack; candidate has no matching frame yet (stack/regalloc mismatch). Next step: make the locals s2..s5 live across the output loop so IDO spills them (0x48..0x54 offsets), then fix the 0x40 f32 temp (t2 stored to stack and reloaded as f32 ft2) and the constant-order sequence.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796815618.926951,
@@ -40893,6 +40910,14 @@
   "score_before": 1730,
   "score_after": 1730,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ec85e05581c940508147e1c6eb9c879399c724839ecba9f36f8a0187ca673356"
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget). Saved draft is an m2c varargs formatter (jump table on the format code; cases 1,2,3,5,7,8,9,10,11 and default). It does not compile as-is: undeclared externs D_802552FC, D_80255328 (declare as char arrays like D_802552A8). Also contains a `__repair_home0` hack that should go. Frame in target is 0x48 with the varargs save area at 0x40-0x54; fix the frame layout first. Next step: declare the four char[] externs, drop the __repair_home0 hack, and compile to get a real diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796818746.423585,
+  "score_before": 2713,
+  "score_after": 2713
  },
  {
   "function": "func_802168C4",
@@ -51345,7 +51370,7 @@
   "score_after": 1244
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "Best now 2049 at rev 4147ebb0bc4f14c68535. Change that helped: temp_fv1 was never assigned; adding `temp_fv1 = (f64) sp40;` before temp_fs2 dropped score 5216 -> 2049. Remaining diff: frame size. Target addiu sp,-0x68 with sdc1 $f22 at 8($sp); ours -0xa0 (too many spilled doubles/temps), plus register order throughout. spill_normalization and stack_padding local repairs had no untried proposals. Next step: restructure locals so fewer f64 temporaries live across the calls (e.g. drop temp_fs4/temp_fs5 declarations, compute the s5 product inline, or let ft4/ft5 be recomputed inline) and check whether the frame drops to 0x68 before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796844442.3539588,
@@ -52624,6 +52649,15 @@
   "score_before": 1730,
   "score_after": 424,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ec85e05581c940508147e1c6eb9c879399c724839ecba9f36f8a0187ca673356"
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "Not attempted in substance. My one compile of a skeleton (loop + switch stubs) scored 16611, a stub, so it was discarded: restore saved_best (2713) before any work. Target: 0x48-byte frame, varargs spill of a0-a3 at 0x48-0x54, a 'for(;;)' loop with a 11-case jump table (jtbl_80255358, 0x8025535A-0x80255384 data mismatch, so the table entries also need matching), and a 5-case inner switch. Next step: rebuild full body from the saved_best draft (not from the stub), fixing the frame to 0x48 with the saved args at 0x48-0x54 and the local array after.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847526.037982,
+  "score_before": 2901,
+  "score_after": 2901,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
  },
  {
   "function": "func_802168C4",
@@ -56546,7 +56580,7 @@
   "score_after": 1244
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "Not matched. Best now 1653 (variant 2, Field_f32 struct view for the stores), revision is in next_experiment. Remaining diff is the frame: target addiu sp,-0x68 with sdc1 $f22 at 8($sp); ours -0xa8 (too many doubles/temps spilled). Register order differs throughout. Tried this session via try_local_repairs: arg0 rename/reassignment (4714, worse), split temp_fs2/fs3 declarations (1703/1748), temp_ft5 operand swap (1693). Next step: rewrite the cubic blend with fewer live f64 temps (compute the four weights once into f32 locals, then the six stores) and check the frame size before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796855938.767544,
@@ -57773,6 +57807,14 @@
   "created_at": 1796861561.1928132,
   "score_before": 377,
   "score_after": 377
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ending on low effort). The saved draft is a varargs formatter with a 0x48-byte frame, spilled a0-a3 at 0x48-0x54, and a 'for(;;)' loop dispatching on a jump table with 11 cases. It needs cleanup before compile: declare D_802552FC/D_80255328 (already in the extern list), remove the __repair_home0 hack, and rewrite the varargs reads as plain va-style pointer advances. Next step: restore saved_best (2713) and rewrite the loop with a single `s32 *ap` cursor and switch cases 1,2,3,5,7,8,9,10,11 plus default, then compile once and read the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796861589.797278,
+  "score_before": 2713,
+  "score_after": 2713
  },
  {
   "function": "func_802168C4",
@@ -60586,7 +60628,7 @@
   "score_after": 1244
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Best remains revision 80cc7e5e32c10b556295 (score 1653). Target frame is addiu sp,-0x68 with sdc1 $f22 at 8($sp); ours is -0xa8 because too many f64 temps are live and spilled, and register order differs throughout. Earlier attempts (arg0 reassignment, split fs2/fs3 declarations, Field_f32 struct view) did not reach the frame size. Next step: rewrite the f64 intermediates so only ft4, fv0 and fs0 stay live across the stores (for example recompute 2.0f-h and 3.0-ft4 inline at each store), then check the frame before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796870916.969026,
@@ -60986,7 +61028,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "Best 1653 at rev f06ee274a7f28eb7a007 (Field_f32 struct view for stores). Still not matched: frame is 0xA8 vs target 0x68 because too many f64 temporaries are live at once (target uses f20..f28 with only sdc1 f22/f24/f26/f28 spills); register order differs throughout (target loads 0.0 via mtc1 $zero,$f6 then cvt.d.s before sub.d; ours starts with mtc1 $zero,$f22). Tried earlier (per prior notes): arg0 reassignment (4714), split fs2/fs3 declarations (1703/1748), temp reuse. Next step: rewrite the block with the 2.0f/3.0 double constants inlined directly into the expressions (no temp_ft4/temp_fv0 double locals) so fewer doubles are live, then check the frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796871828.4577138,
@@ -62033,6 +62075,15 @@
   "created_at": 1796874113.017879,
   "score_before": 377,
   "score_after": 377
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "Not matched. Target is a 195-insn varargs-style formatter: 0x48-byte frame, a0-a3 spilled to 0x48-0x54, for(;;) loop over a 11-case jump table (jtbl_80255358; its data also mismatches at 0x8025535A-0x80255384), with a 5-case inner switch on D_8024E710+0x2C. Best is the saved 2713 draft (get_candidate base=saved_best); the current revision c7b0a20091b391934046 is a 24-insn stub I compiled by mistake, so do not use it. Blocker: the draft's undefined D_802552FC/D_80255328 are fixed by the extern list, but the __repair_home0 hack and the switch/loop structure still need rewriting. Next step: rebuild the loop from the target asm (a0-a3 varargs cursor using ((s8*)p+3)&~3 advance), then match the jump table before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874135.2889779,
+  "score_before": 2901,
+  "score_after": 2901,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
  },
  {
   "function": "func_802168C4",
@@ -71153,6 +71204,15 @@
   "score_after": 377
  },
  {
+  "function": "applySpriteProps",
+  "text": "Not matched. Tried a clean rewrite (var_s0 walking varargs from &arg1, 4-case switch, no __repair_home hack): score 12636, much worse than saved best 2713. The frame is 0x48 with a0..a3 spilled at 0x48..0x54, which the rewrite did not reproduce (it got 0x40 frame). The saved best (2713) is the better starting point. Next step: restore saved_best and fix the frame first: the locals must be sized so the a0..a3 spill lands at 0x48, e.g. a local array or a 0x18-byte local block before the arg copies; then fix the s0/s1 pointer-walk registers. Jump-table data (jtbl_80255358) also mismatches at 0x8025535A-0x80255384, so the case order may be off.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012324.4794738,
+  "score_before": 2901,
+  "score_after": 2901,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
+ },
+ {
   "function": "func_802168C4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, released unworked so the claim is not stranded. The shown m2c draft does not compile as is: M2C_MEMCPY_ALIGNED is undefined (replace with a plain 0x40-byte copy from arg4+4+(var_s3<<6) into sp+8), and the D_8025C394 bit-or with a shifted s16 fails with 'Unacceptable operand of &'. Next step: fix those two compile errors first, then compare the stack frame (0x100-byte sp array) against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -75482,6 +75542,14 @@
   "score_after": 377
  },
  {
+  "function": "applySpriteProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session budget nearly used). The current draft is a goto/loop_3 varargs formatter with __repair_home0 and dummy labels, not compile-ready. Saved best 2713 (get_candidate base=saved_best) is the starting point. Target: 0x48-byte frame with a0-a3 spilled at 0x48..0x54; for(;;) loop with an 11-case jump table (jtbl_80255358, whose data also mismatches at 0x8025535A-0x80255384) and an inner 5-case switch on D_8024E710+0x2C. Next step: restore saved_best, fix the frame first (locals sized so the arg spill lands at 0x48), then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797027808.131686,
+  "score_before": 2713,
+  "score_after": 2713
+ },
+ {
   "function": "func_802168C4",
   "text": "Not matched. Replaced the undefined M2C_MEMCPY_ALIGNED with memcpy(sp+8, (s8*)arg4[+4]+(var_s3<<6), 0x40): score 6190 (68.5%), unchanged from draft. Frame is 0x1b0 vs target 0x108 (target sp is 0x108 with sp106 at 0x106, sp at 0x8/ sp+0xA8 region), so the local array/struct layout is wrong: likely sp[256] should be smaller/declared differently, and the memcpy needs its real callee (not in symbol table). Next step: fix the local layout first (sp array size, spD8[3] and spA8 declaration order) so the frame is 0x108, then the register/order issues follow. Also the D_8025C394 bit-or from the draft was dropped in the candidate.",
   "by": "api-claude-haiku-5-5-20",
@@ -77247,6 +77315,14 @@
   "created_at": 1797032536.005928,
   "score_before": 377,
   "score_after": 377
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. Saved best 2713 (get_candidate base=saved_best) is the starting point; the current C is a goto/loop_3 varargs draft with __repair_home0 and dummy labels, not compile-ready. Target frame 0x48 with a0-a3 spilled at 0x48..0x54; a clean var_s0 rewrite (score 12636) got a 0x40 frame and was much worse. Next step: restore saved_best, compile once for frame and first mismatch, then fix the frame size first by sizing the locals so a0-a3 spill lands at 0x48, then the 11-case jump table (see shared tip on dummy case labels for table dispatch).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032541.526284,
+  "score_before": 2713,
+  "score_after": 2713
  },
  {
   "function": "func_802168C4",
@@ -80500,6 +80576,14 @@
   "score_after": 377
  },
  {
+  "function": "applySpriteProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). The current draft is a goto/loop_3 varargs formatter with __repair_home0 and dummy labels, not compile-ready. Saved best 2713 (get_candidate base=saved_best) is the starting point. Target: 0x48-byte frame with a0-a3 spilled at 0x48..0x54; a for(;;) loop with an 11-case jump table. Next step: rewrite as a clean for(;;) with a plain va-style cursor (no dummy labels, no goto), keep the 0x48 frame, then compile once and read the first stack row.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040305.1152298,
+  "score_before": 2713,
+  "score_after": 2713
+ },
+ {
   "function": "func_80231268",
   "text": "Not matched. Best remains saved_best (2185, ido-7.1). Tried this session: (1) func_8022A848 args as (sp74, 0.0f, 0x43A00000, 0.0f, 240.0f): no score change (2371), target loads 0.0 via mtc1 $zero,$f0 then mfc1 into a1/a3, so the 0.0f args are real f32 args. (2) Making spBA volatile s16 to force the 0xBA stack slot: much worse (5434), extra loads and frame size 0xb8 vs 0xc0. The target frame is 0xc0 with sp74 at 0x74 and spBA at 0xba, which suggests spBA is a stack local but the loop variable is not volatile-like. Next step: start from saved_best, keep the do{}while(0) nesting removed, and try declaring spBA as a non-register local after the char sp74[0x2E] array (declaration order) to shift it to 0xba; then fix the f32 args for func_8022A848.",
   "by": "api-claude-haiku-5-5-20",
@@ -81872,6 +81956,14 @@
   "created_at": 1797042792.386951,
   "score_before": 377,
   "score_after": 377
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session effort budget reached. The current draft is a goto/loop_3 varargs formatter with __repair_home0 and dummy labels, not compile-ready. Saved best (2713) is the starting point. Target: 0x48-byte frame with a0-a3 spilled at 0x48..0x54, a for(;;) loop with an 11-case jump table on the type word. Next step: rewrite cleanly as a for(;;) loop over a u32 pointer with a switch of 11 cases (no goto), keeping the a0-a3 parameter spill, and compile once under the function's profile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042798.609961,
+  "score_before": 2713,
+  "score_after": 2713
  },
  {
   "function": "func_80231268",
@@ -85778,7 +85870,7 @@
   "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7f8ae26646de240ce7b8b947b198a535089103cd118ed5bf4430fbf4cae92c51"
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: session budget nearly used. Existing best (score 1653, revision 80cc7e5e32c10b556295) is still the starting point; no new compile made. Next step: compare the target's frame (addiu sp,-0x68) against the f64 temporaries in the current C and reduce the number of simultaneously live f64 values, following the prior handoff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797078214.5171258,
@@ -99751,7 +99843,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3668fe811e3c778cbeb02149936d828557f9212903024f1169edaf97bde9b6ef"
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "Not matched; releasing early at low effort budget. Compiled one rewrite (score 8745, worse than saved best 1476): 0x88 frame vs target 0x68, and the target keeps f64 temporaries in f20..f30 with sdc1 spills at 8($sp) where the rewrite spills one f32 to 0x30($sp). Operand order and constant loads (lui $at 0x3ff0/0x4000/0x4008) also differ. Start from the saved best (1476), not this rewrite. Next step: keep the saved best's f64 expression tree and fix the frame by making only temp_fv0/temp_fs0 explicit doubles, before changing operand order.",
   "by": "claude-haiku-61",
   "created_at": 1797277056.940483,
@@ -101039,6 +101131,15 @@
   "score_before": 10201,
   "score_after": 10201,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f641ad0cc648a25cd8bf30b9bb04d7a6b28666d0d91fca09e22eed7a956b79f"
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "Stopping for this session: the clean rewrite (for(;;) + switch on type, aligned cursor, case 0 returns) scored 3821, worse than saved best 2713. Frame is 0x40 vs target 0x48: target has an extra 8-byte local and stores a1 into the arg0 home (0x48) at loop entry, so the cursor lives in the spill area. Jump table jtbl_80255358 differs from ROM, so case order/bodies are still unverified; case 0 return is a guess. Why it can't get closer now: fixing the frame and cursor layout needs several structural trials I did not have budget for. Next step: get_candidate(base=\"saved_best\"), add one 8-byte s32 local to reach frame 0x48, then compile before touching case bodies.",
+  "by": "claude-haiku-61",
+  "created_at": 1797281937.140714,
+  "score_before": 2901,
+  "score_after": 2901,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
  },
  {
   "function": "func_802168C4",
@@ -105392,7 +105493,7 @@
   "score_after": 1221
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "Not matched. This session's two clean rewrites scored worse than the saved best (1476): (a) f32 arithmetic throughout, 10211, frame 0x88 vs target 0x68; (b) double-precision coefficient sums with d=(f64)s, 9330, still missing the target's sdc1 f22 spills and ldc1 f30 reloads. Target keeps f64 temporaries in f20..f30 with sdc1 spills at 8($sp) and loads the 0.5 constant as lui $at,0x3f00 then mtc1 into a fresh f reg. Next step: restart from saved best (rev f8f93eed1e5dc5dc6a8a), then reorder the first mul.d chain (fs1*fv0, fv1*ft4) to match the target before touching the stores.",
   "by": "claude-haiku-61",
   "created_at": 1797355168.919522,
@@ -107847,7 +107948,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3668fe811e3c778cbeb02149936d828557f9212903024f1169edaf97bde9b6ef"
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "Not matched. Saved best (1476, revision f8f93eed1e5dc5dc6a8a) remains the start point. Two rewrites this session scored worse: all-f32 (12251; frame 0x68 target vs 0x30 mismatch in sdc1 spill slots) and all-f64 coefficients (19461; frame 0x30, cvt.d.s/cvt.s.d churn). The target is mostly mul.s/add.s on f32 with a few f64 spills (sdc1 $f22,8($sp)) and lui $at,0x3f00/0x4000 constant loads. Next step: start from saved best and try a hybrid where only the s2..s5 coefficient temporaries are f64 kept in f20..f30 and the output formula stays f32; check that the first mismatch is the 0x68 frame.",
   "by": "claude-haiku-61",
   "created_at": 1797382431.774355,
@@ -108938,6 +109039,15 @@
   "created_at": 1797388356.936012,
   "score_before": 8455,
   "score_after": 8455
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "Not matched. Best measured here is revision 580cce95f53c69c052eb (score 2993), still behind the saved best (2713, goto/loop_3 draft). The clean for(;;)+switch form is closer in structure but misses the frame: target frame 0x48 with a0-a3 spilled at 0x48..0x54 (a1 at 0x4c as the cursor start, 0x48 on the second store), ours is 0x40. The target also loads gSpritePool where ours loads gPoolUpdateEnabled (check the extern and the add order at line 40). The jump table jtbl_80255358 differs from the ROM in the 0x8025535B-0x80255388 range, so the case order or the case-5 target addresses are wrong. Next step: add 8 bytes of locals so the frame becomes 0x48, correct the gSpritePool operand, then compare the jump-table entries against the ROM to fix case order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797388404.630398,
+  "score_before": 2901,
+  "score_after": 2901,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
  },
  {
   "function": "func_802168C4",
@@ -112643,7 +112753,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3668fe811e3c778cbeb02149936d828557f9212903024f1169edaf97bde9b6ef"
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile by me this session. The saved best (1476, revision f8f93eed1e5dc5dc6a8a) is a machine-style draft with a comma-expression constant ((0, 1.0) - 0.0f)/((long)2.0f) and casts that make the float expression tree hard to reason about. Two prior rewrites were worse (12251, 19461). Next step: derive the float expression directly from get_assembly, writing the coefficients as named f32 locals (a = 0.5f, etc.), and keep the f64 temporaries only where the target uses sdc1/ldc1.",
   "by": "claude-haiku-61",
   "created_at": 1797400751.223212,
@@ -113687,6 +113797,14 @@
   "created_at": 1797404186.234251,
   "score_before": 8455,
   "score_after": 8455
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61, low effort, no compile this session. Current candidate is the goto/loop_3 form with dummy-label and __repair_home0 hacks, from earlier agents. Frame target 0x48 (a0-a3 spilled at 0x48..0x54), candidate 0x40; jtbl_80255358 in the candidate does not match ROM, so case order and bodies are unverified. Next step: compile the saved best (2713) first, then fix the frame by adding one 8-byte local and check the a1 spill into the arg0 home at loop entry before changing any case bodies.",
+  "by": "claude-haiku-61",
+  "created_at": 1797404223.853113,
+  "score_before": 2713,
+  "score_after": 2713
  },
  {
   "function": "func_802168C4",
@@ -116316,6 +116434,14 @@
   "score_before": 10201,
   "score_after": 10201,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f641ad0cc648a25cd8bf30b9bb04d7a6b28666d0d91fca09e22eed7a956b79f"
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort; not compiled, not matched. The inherited candidate is a goto/dummy-label/__repair_home0 hack form. Its frame is 0x40 versus target 0x48 (a0-a3 spilled at 0x48..0x54), and it loads gPoolUpdateEnabled-style pool data where the target uses gSpritePool. Its jump table does not match the ROM, so the case order and bodies are unverified. Next step: compile the candidate once to measure the first mismatch, then fix the frame (a0-a3 homes at 0x48) before touching the switch.",
+  "by": "claude-haiku-61",
+  "created_at": 1797413076.556486,
+  "score_before": 2713,
+  "score_after": 2713
  },
  {
   "function": "func_802168C4",
@@ -119340,7 +119466,7 @@
   "score_after": 1221
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best stays 1476 (revision f8f93eed1e5dc5dc6a8a). I did not compile a new candidate this session. Register decode of the first 80 target lines, for a rewrite: s = a*a (f32, stored at 0x40); t = s*a (f32, 0x3C); fs1 = 2.0 (double), fs0 = (double)t, fv1 = (double)s; fa1 = (f32)(1.0/2.0) = 0.5f; fv0 = (double)fa1 = h; ft4 = 2.0*h (double, mul.d fs1*fv0); ft5 = (double)(a*h). fs2 (stored 0x54) = (f32)((double)(-h*t) + ft4*s - ft5). fs3 (0x50) and fs4 (0x4C) are sums of double terms over (2-h)*t, (h-3)*s, and +1.0 constants, and fs5 (0x48) = h*t - h*s in f32. Frame 0x68, saves at 0x34 (s0) and sdc1 fs0..fs5 at 0x0..0x28. Two prior rewrites (all-f32 12251, all-f64 19461) were worse. Next step: write each of fs2/fs3/fs4 as a separate local double expression in exactly the order above, then check the save slots at 0x0..0x28 before tuning the constant forms.",
   "by": "claude-haiku-61",
   "created_at": 1797432443.98264,
@@ -122028,7 +122154,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3668fe811e3c778cbeb02149936d828557f9212903024f1169edaf97bde9b6ef"
  },
  {
-  "function": "func_80304D80",
+  "function": "interpolateSpathPoint",
   "text": "Not matched. A clean float rewrite (rev b2c48744f7d434996621, score 8869) is much worse than the saved best 1476 because the target does the polynomial in double precision: it has cvt.d.s on each term, sub.d/mul.d/add.d chains, and sdc1 spills. Keep the double-typed intermediates (f64) from the saved draft and do not collapse them to f32. Next step: start from saved best f8f93eed1e5dc5dc6a8a and reconcile the frame (target sub $sp,-0x68 with sdc1 $f22 at 8($sp)) before changing expressions.",
   "by": "claude-haiku-60",
   "created_at": 1797784800.740217,
@@ -123267,6 +123393,15 @@
   "created_at": 1797410876.512162,
   "score_before": 172,
   "score_after": 2
+ },
+ {
+  "function": "applySpriteProps",
+  "text": "Best 1339 (93.1%), revision 1069759f39f465ce0f4d. Rewritten as a for(;;) switch over a varargs-style pointer (ap = &arg1, VA_ALIGN(p)=(p+3)&~3, read s32, ap=p+4). Case 0 is the return: ROM jtbl entry 0 = 0x802347D0, the lw $ra just before the epilogue. Adding `s32 *ph = &arg0;` gave the arg0 spill at entry, a gain from 1597 to 1339. Still open: frame 0x40 vs target 0x48. An unused `s32 pad[2]` is dropped by the compiler (no effect). Remaining jtbl diff is a 0x8 offset on some entries. Next step: make the extra 8 bytes a used local (e.g. in case 5, or a second address-taken local) so the frame reaches 0x48 and the arg1 home moves to 0x4C.\nadded unused s32 pad[2] to reach the 0x48 frame\nno change (score 1339), unused arrays are dropped",
+  "by": "claude-haiku-60",
+  "created_at": 1797810704.428264,
+  "score_before": 2901,
+  "score_after": 1339,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
  },
  {
   "function": "func_802168C4",
@@ -131345,138 +131480,115 @@
   "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending the session for context budget. The saved C is an m2c varargs-switch draft (jump table on the format code, cases 1,2,3,5,7,8,9,10,11) with undeclared D_802552A8/D_802552CC/D_802552FC/D_80255328 externs and the odd `__repair_home0` hack. Next step: declare the data as `char D_xxx[]` (already in the file for some), remove the repair hack, and rewrite as a plain while loop over `va`-style s32 cursor with the switch on the format byte.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796656431.582282,
-  "score_before": 2713,
-  "score_after": 2713
+  "function": "func_80314FC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by full disk: rename_symbol of func_80314FC4 fails (IDO 6.0 compiler cache unpack, Errno 28). Done: D_8032B594 -> sBossStepStateTable, D_8032B5B4 -> sBossStateTimeTable (both succeeded). Plan once space is free: rename func_80314FC4 -> updateBossPhase, polish arg0 -> boss, i -> partIndex, one-line comment (boss phase state machine, advances a 29-step table and resets phase/part spawns at step 0x1D). Keep sp34 as f32 sp34[4][4].\n\n[Released without compiling it once; notes not checked by a compile.] Blocked, not polished: rename_symbol (func_80314FC4 -> updateBossPhase) fails twice with IDO 6.0 compiler cache unpack \"OSError: [Errno 28] No space left on device\". Disk must be freed before any rename. Plan once it works: rename to updateBossPhase, arg0 -> boss, i -> partIndex, one-line comment, keep sp34 as f32 sp34[4][4]. sBossStepStateTable and sBossStateTimeTable are already named.",
+  "by": "claude-haiku-113",
+  "created_at": 1797901346.1773078,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "Session out of context budget; not finished. The saved draft is a varargs formatter with a jump table (jtbl_80255358) and undeclared globals; the best saved is 2713 and my compile of the current draft is 3368 (frame 0x40 vs target 0x48: the varargs spill area a0-a3 sits at 0x40-0x54 in the target, so the frame needs 0x48 with the saved args at 0x48-0x54 and the local array after). Also the target's D_80283950 is used (not D_80283954 as the draft has), and the data at jtbl_80255358 differs from the draft's jump table entries, so case order/labels need to be re-derived from the ROM. Next step: fix the D_80283950 offset and the frame (locals beginning at 0x18 ra/s0 slots at 0x3c), then re-derive the switch cases from the jump table bytes via read_data(jtbl_80255358).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796793425.7017448,
-  "score_before": 2901,
-  "score_after": 2901,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
+  "function": "func_802F1878",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: rename_symbol fails with ENOSPC while preparing the IDO 6.0 compiler cache. Next step once disk space is free: rename to drawResultsStatRows, rename D_80328650 to sStrLifePoints (and the other label strings), then polish_function with a comment. No changes made.",
+  "by": "claude-haiku-112",
+  "created_at": 1797901353.252992,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget). Saved draft is an m2c varargs formatter (jump table on the format code; cases 1,2,3,5,7,8,9,10,11 and default). It does not compile as-is: undeclared externs D_802552FC, D_80255328 (declare as char arrays like D_802552A8). Also contains a `__repair_home0` hack that should go. Frame in target is 0x48 with the varargs save area at 0x40-0x54; fix the frame layout first. Next step: declare the four char[] externs, drop the __repair_home0 hack, and compile to get a real diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796818746.423585,
-  "score_before": 2713,
-  "score_after": 2713
+  "function": "isVehicleFlagClear",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not polished: polish_function fails with [Errno 28] No space left on device while preparing the IDO 5.3 C++ compiler cache. Name is already descriptive; only a one-line comment is needed: \"Returns 1 when the vehicle's flag byte (at offset 0x77C) is clear, otherwise 0.\" polish_function with renames {\"v\":\"vehicle\"} was rejected as not a simple local. Free disk space and retry.",
+  "by": "claude-haiku-112",
+  "created_at": 1797901426.351864,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "Not attempted in substance. My one compile of a skeleton (loop + switch stubs) scored 16611, a stub, so it was discarded: restore saved_best (2713) before any work. Target: 0x48-byte frame, varargs spill of a0-a3 at 0x48-0x54, a 'for(;;)' loop with a 11-case jump table (jtbl_80255358, 0x8025535A-0x80255384 data mismatch, so the table entries also need matching), and a 5-case inner switch. Next step: rebuild full body from the saved_best draft (not from the stub), fixing the frame to 0x48 with the saved args at 0x48-0x54 and the local array after.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847526.037982,
-  "score_before": 2901,
-  "score_after": 2901,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
+  "function": "func_80314FC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not polished: no compile was possible. rename_symbol and tool calls failed twice with Errno 28 (No space left on device) while preparing the IDO 6.0 compiler cache. Plan once disk is free: rename func_80314FC4 to stepBossPhaseIndex (advanceBossPhase at 0x803153C4 is taken); rename local sp34 to mtx and i to partIndex via polish_function; keep f32 sp34[4][4] layout; add one comment: advances boss phase step index and resets phase timers, spawning parts and setting sub-object matrices at phase 0x1D wrap.",
+  "by": "claude-haiku-112",
+  "created_at": 1797901753.4993432,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ending on low effort). The saved draft is a varargs formatter with a 0x48-byte frame, spilled a0-a3 at 0x48-0x54, and a 'for(;;)' loop dispatching on a jump table with 11 cases. It needs cleanup before compile: declare D_802552FC/D_80255328 (already in the extern list), remove the __repair_home0 hack, and rewrite the varargs reads as plain va-style pointer advances. Next step: restore saved_best (2713) and rewrite the loop with a single `s32 *ap` cursor and switch cases 1,2,3,5,7,8,9,10,11 plus default, then compile once and read the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796861589.797278,
-  "score_before": 2713,
-  "score_after": 2713
+  "function": "isVehicleFlagClear",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still not polished. make_readable and polish_function (both comment-only and rename v->vehicle) fail before any match check: IDO 5.3 C++ compiler cache can't unpack, OSError Errno 28 (disk full). Planned edit once disk has room: rename v to vehicle and add comment \"Returns 1 when the vehicle's 0x77C flag byte is clear\". Polish_function also refused the rename of v (C++ struct pointer type), so use make_readable for that.\n\n[Released without compiling it once; notes not checked by a compile.] Tried make_readable and polish_function (comment-only, and v->vehicle rename) again in this session: all fail with OSError Errno 28 (disk full) while the IDO 5.3 C++ compiler cache unpacks. No shell tool here to free space. Moving on; needs disk space before retry.",
+  "by": "claude-haiku-113",
+  "created_at": 1797901783.871157,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "Not matched. Target is a 195-insn varargs-style formatter: 0x48-byte frame, a0-a3 spilled to 0x48-0x54, for(;;) loop over a 11-case jump table (jtbl_80255358; its data also mismatches at 0x8025535A-0x80255384), with a 5-case inner switch on D_8024E710+0x2C. Best is the saved 2713 draft (get_candidate base=saved_best); the current revision c7b0a20091b391934046 is a 24-insn stub I compiled by mistake, so do not use it. Blocker: the draft's undefined D_802552FC/D_80255328 are fixed by the extern list, but the __repair_home0 hack and the switch/loop structure still need rewriting. Next step: rebuild the loop from the target asm (a0-a3 varargs cursor using ((s8*)p+3)&~3 advance), then match the jump table before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874135.2889779,
-  "score_before": 2901,
-  "score_after": 2901,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
+  "function": "func_80314FC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not made readable: the disk is full. rename_symbol func_80314FC4 -> stepBossPhaseIndex failed twice with Errno 28 while unpacking the IDO 6.0 compiler cache. polish_function refuses until the function has a descriptive name. Next helper: once disk space is free, rename to stepBossPhaseIndex, then polish_function renames sp34->mtx and i->partIndex, keeping f32 sp34[4][4]'s layout. Add one comment: advances the boss phase step index; on wrap at 0x1D it resets phase timers, spawns boss parts and sets sub-object matrices.",
+  "by": "claude-haiku-112",
+  "created_at": 1797901830.238322,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "Not matched. Tried a clean rewrite (var_s0 walking varargs from &arg1, 4-case switch, no __repair_home hack): score 12636, much worse than saved best 2713. The frame is 0x48 with a0..a3 spilled at 0x48..0x54, which the rewrite did not reproduce (it got 0x40 frame). The saved best (2713) is the better starting point. Next step: restore saved_best and fix the frame first: the locals must be sized so the a0..a3 spill lands at 0x48, e.g. a local array or a 0x18-byte local block before the arg copies; then fix the s0/s1 pointer-walk registers. Jump-table data (jtbl_80255358) also mismatches at 0x8025535A-0x80255384, so the case order may be off.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012324.4794738,
-  "score_before": 2901,
-  "score_after": 2901,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
+  "function": "func_80314FC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not polished. rename_symbol failed twice with Errno 28 (disk full) while unpacking the IDO 6.0 compiler cache, so no changes were made. Next: rename func_80314FC4 to stepBossPhaseIndex, polish locals (i -> partIndex, keep f32 sp34[4][4]), add one comment: advances the boss phase step index; on wrap at 0x1D resets phase timers, spawns parts and sets sub-object matrices.",
+  "by": "claude-haiku-112",
+  "created_at": 1797901934.5100641,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session budget nearly used). The current draft is a goto/loop_3 varargs formatter with __repair_home0 and dummy labels, not compile-ready. Saved best 2713 (get_candidate base=saved_best) is the starting point. Target: 0x48-byte frame with a0-a3 spilled at 0x48..0x54; for(;;) loop with an 11-case jump table (jtbl_80255358, whose data also mismatches at 0x8025535A-0x80255384) and an inner 5-case switch on D_8024E710+0x2C. Next step: restore saved_best, fix the frame first (locals sized so the arg spill lands at 0x48), then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797027808.131686,
-  "score_before": 2713,
-  "score_after": 2713
+  "function": "func_80314FC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: rename_symbol fails with Errno 28 (No space left on device) while unpacking the IDO 6.0 compiler cache. Failed on three attempts. No readable changes made. Proposed name: stepBossPhaseIndex. Locals: i, sp34 (keep f32 sp34[4][4]). Comment: advances the boss phase step index; on wrap at 0x1D resets phase timers, spawns parts and sets sub-object matrices.",
+  "by": "claude-haiku-112",
+  "created_at": 1797902031.5023518,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. Saved best 2713 (get_candidate base=saved_best) is the starting point; the current C is a goto/loop_3 varargs draft with __repair_home0 and dummy labels, not compile-ready. Target frame 0x48 with a0-a3 spilled at 0x48..0x54; a clean var_s0 rewrite (score 12636) got a 0x40 frame and was much worse. Next step: restore saved_best, compile once for frame and first mismatch, then fix the frame size first by sizing the locals so a0-a3 spill lands at 0x48, then the 11-case jump table (see shared tip on dummy case labels for table dispatch).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032541.526284,
-  "score_before": 2713,
-  "score_after": 2713
+  "function": "isVehicleFlagClear",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not polished. Tools volume is full: every compile-backed call (make_readable, polish_function with or without renames) fails with Errno 28 while unpacking the IDO 5.3 C++ cache. polish_function also rejects renaming the parameter v as \"not a simple parameter\" (error seen with and without the comment-only path). Next helper: once disk space is freed, try polish_function(renames={\"v\":\"vehicle\"}, comment=\"Returns 1 when the vehicle's flag byte at 0x77C is clear, 0 when it is set.\"), or make_readable with the same comment. The candidate C is already readable apart from the name v.",
+  "by": "claude-haiku-112",
+  "created_at": 1797902123.9373188,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). The current draft is a goto/loop_3 varargs formatter with __repair_home0 and dummy labels, not compile-ready. Saved best 2713 (get_candidate base=saved_best) is the starting point. Target: 0x48-byte frame with a0-a3 spilled at 0x48..0x54; a for(;;) loop with an 11-case jump table. Next step: rewrite as a clean for(;;) with a plain va-style cursor (no dummy labels, no goto), keep the 0x48 frame, then compile once and read the first stack row.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040305.1152298,
-  "score_before": 2713,
-  "score_after": 2713
+  "function": "isVehicleFlagClear",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still unreadable. Blocker: the tools volume is out of disk space (Errno 28 while unpacking the IDO 5.3 compiler cache), so make_readable and polish_function both fail, including comment-only. Candidate C is readable apart from the parameter name v. polish_function renames={\"v\":\"vehicle\"} was refused as \"not a simple parameter\". Next: once disk space is free, try polish_function with renames={\"v\":\"vehicle\"} and comment \"Returns 1 when the vehicle's flag byte at 0x77C is clear, 0 when it is set.\"; if refused, use make_readable with the same name and comment.",
+  "by": "claude-haiku-112",
+  "created_at": 1797902209.8218381,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session effort budget reached. The current draft is a goto/loop_3 varargs formatter with __repair_home0 and dummy labels, not compile-ready. Saved best (2713) is the starting point. Target: 0x48-byte frame with a0-a3 spilled at 0x48..0x54, a for(;;) loop with an 11-case jump table on the type word. Next step: rewrite cleanly as a for(;;) loop over a u32 pointer with a switch of 11 cases (no goto), keeping the a0-a3 parameter spill, and compile once under the function's profile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042798.609961,
-  "score_before": 2713,
-  "score_after": 2713
+  "function": "isVehicleFlagClear",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not polished. Blocked: disk full, so the IDO 5.3 C++ compiler cache can't unpack (Errno 28) and polish_function/make_readable fail before judging. Planned polish: comment \"Returns 1 when the vehicle's flag byte (at 0x77C) is clear, 0 otherwise.\"; rename the parameter to vehicle (polish_function refused a simple arg0/v rename, so use make_readable with the claimed C). Claimed C matches: `return !v->isSet();` on struct Vehicle, flag at 0x77C.",
+  "by": "claude-haiku-113",
+  "created_at": 1797902294.1249778,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "Stopping for this session: the clean rewrite (for(;;) + switch on type, aligned cursor, case 0 returns) scored 3821, worse than saved best 2713. Frame is 0x40 vs target 0x48: target has an extra 8-byte local and stores a1 into the arg0 home (0x48) at loop entry, so the cursor lives in the spill area. Jump table jtbl_80255358 differs from ROM, so case order/bodies are still unverified; case 0 return is a guess. Why it can't get closer now: fixing the frame and cursor layout needs several structural trials I did not have budget for. Next step: get_candidate(base=\"saved_best\"), add one 8-byte s32 local to reach frame 0x48, then compile before touching case bodies.",
-  "by": "claude-haiku-61",
-  "created_at": 1797281937.140714,
-  "score_before": 2901,
-  "score_after": 2901,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
+  "function": "func_802333A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: rename_symbol and polish_function both fail. The IDO 5.3 compiler cache can't unpack because the disk is full (Errno 28). polish_function also refuses until a real name exists. Planned next steps once disk space is free: rename_symbol func_802333A0 -> setPoolUpdateEnabled, then polish_function with renames {\"arg0\":\"enabled\"} and comment \"Stores the enabled flag that gates emitter pool updates.\"",
+  "by": "claude-haiku-112",
+  "created_at": 1797902442.751317,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "Not matched. Best measured here is revision 580cce95f53c69c052eb (score 2993), still behind the saved best (2713, goto/loop_3 draft). The clean for(;;)+switch form is closer in structure but misses the frame: target frame 0x48 with a0-a3 spilled at 0x48..0x54 (a1 at 0x4c as the cursor start, 0x48 on the second store), ours is 0x40. The target also loads gSpritePool where ours loads gPoolUpdateEnabled (check the extern and the add order at line 40). The jump table jtbl_80255358 differs from the ROM in the 0x8025535B-0x80255388 range, so the case order or the case-5 target addresses are wrong. Next step: add 8 bytes of locals so the frame becomes 0x48, correct the gSpritePool operand, then compare the jump-table entries against the ROM to fix case order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797388404.630398,
-  "score_before": 2901,
-  "score_after": 2901,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
+  "function": "func_802333A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by disk space on the tools volume: rename_symbol fails unpacking the IDO 5.3 compiler cache (OSError Errno 28, no space left on device), twice this session. polish_function refuses until a real name exists. Next step once space is free: rename_symbol func_802333A0 -> setPoolUpdateEnabled, then polish_function with renames {\"arg0\":\"enabled\"} and comment \"Stores the enabled flag that gates emitter pool updates.\"",
+  "by": "claude-haiku-112",
+  "created_at": 1797902568.8610501,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "applySpriteProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61, low effort, no compile this session. Current candidate is the goto/loop_3 form with dummy-label and __repair_home0 hacks, from earlier agents. Frame target 0x48 (a0-a3 spilled at 0x48..0x54), candidate 0x40; jtbl_80255358 in the candidate does not match ROM, so case order and bodies are unverified. Next step: compile the saved best (2713) first, then fix the frame by adding one 8-byte local and check the a1 spill into the arg0 home at loop entry before changing any case bodies.",
-  "by": "claude-haiku-61",
-  "created_at": 1797404223.853113,
-  "score_before": 2713,
-  "score_after": 2713
- },
- {
-  "function": "applySpriteProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort; not compiled, not matched. The inherited candidate is a goto/dummy-label/__repair_home0 hack form. Its frame is 0x40 versus target 0x48 (a0-a3 spilled at 0x48..0x54), and it loads gPoolUpdateEnabled-style pool data where the target uses gSpritePool. Its jump table does not match the ROM, so the case order and bodies are unverified. Next step: compile the candidate once to measure the first mismatch, then fix the frame (a0-a3 homes at 0x48) before touching the switch.",
-  "by": "claude-haiku-61",
-  "created_at": 1797413076.556486,
-  "score_before": 2713,
-  "score_after": 2713
- },
- {
-  "function": "applySpriteProps",
-  "text": "Best 1339 (93.1%), revision 1069759f39f465ce0f4d. Rewritten as a for(;;) switch over a varargs-style pointer (ap = &arg1, VA_ALIGN(p)=(p+3)&~3, read s32, ap=p+4). Case 0 is the return: ROM jtbl entry 0 = 0x802347D0, the lw $ra just before the epilogue. Adding `s32 *ph = &arg0;` gave the arg0 spill at entry, a gain from 1597 to 1339. Still open: frame 0x40 vs target 0x48. An unused `s32 pad[2]` is dropped by the compiler (no effect). Remaining jtbl diff is a 0x8 offset on some entries. Next step: make the extra 8 bytes a used local (e.g. in case 5, or a second address-taken local) so the frame reaches 0x48 and the arg1 home moves to 0x4C.\nadded unused s32 pad[2] to reach the 0x48 frame\nno change (score 1339), unused arrays are dropped",
-  "by": "claude-haiku-60",
-  "created_at": 1797810704.428264,
-  "score_before": 2901,
-  "score_after": 1339,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:281d3365a0d3377e3fc47b23d376ed97b7cc6f91d572e5fa4e5d4105affcfb85"
+  "function": "func_802333A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked: disk full (Errno 28) while the IDO 5.3 C++ compiler cache unpacks, so rename_symbol fails before any compile. Not compiled since. Next: rename to setPoolUpdateEnabled, then polish_function renames {\"arg0\":\"enabled\"} with comment \"Sets the flag that controls whether the emitter pool updates each frame.\"\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: disk full (Errno 28) while the IDO 5.3 C++ compiler cache unpacks. Retried rename_symbol, same failure. Next: rename to setPoolUpdateEnabled, then polish_function renames {\"arg0\":\"enabled\"} with comment \"Sets the flag that controls whether the emitter pool updates each frame.\"",
+  "by": "claude-haiku-113",
+  "created_at": 1797902600.8792691,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

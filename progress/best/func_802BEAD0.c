@@ -2,7 +2,7 @@
 
 void mtxCopy(void *, void *); /* matched callee */
 void clearEntityFlags(s32, s32); /* matched callee */
-void func_802D68AC(void *, unsigned short); /* matched callee */
+void setObjByteE4(void *, unsigned short); /* matched callee */
 void animQueueBegin(s32); /* matched callee */
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void animQueueEnd(s32); /* matched callee */
@@ -166,7 +166,7 @@ void func_802BEAD0(u8 *arg0, f32 arg1, f32 arg2) {
         clearEntityFlags((((Rec_func_802BEAD0_arg0 *) arg0)->mE10), 3);
         uvDobjFreeId((((Rec_func_802BEAD0_arg0 *) arg0)->mE10));
         (((Rec_func_802BEAD0_arg0 *) arg0)->mE10) = 0xFFFF;
-        func_802D68AC(arg0 + 0x1A4, 0U);
+        setObjByteE4(arg0 + 0x1A4, 0U);
         temp_v0 = (((Rec_func_802BEAD0_arg0 *) arg0)->m1A0);
         (((Rec_func_802BEAD0_arg0 *) arg0)->m28E) = 1U;
         do { (*(s32 (**)(void *, s32 *))((char *)(temp_v0) + 0x64))((((Rec_func_802BEAD0_temp_v0 *) temp_v0)->m60) + arg0, &sp14C); } while (0);

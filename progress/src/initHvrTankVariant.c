@@ -1,5 +1,5 @@
 void mtxTranslateBy(void *, f32, f32, f32);
-void func_802FD400(void *, f32);
+void setObjFloat88(void *, f32);
 void func_802FD40C(void *, f32);
 void func_802FD418(void *, f32);
 void func_802FD424(void *, f32);
@@ -33,7 +33,7 @@ extern u8 sGameMode;
     func_802FD430(hvrTank + 0x498, 6);
     func_802FD418(hvrTank + 0x498, 4.0f);
     func_802FD424(hvrTank + 0x498, 5.5f);
-    func_802FD400(hvrTank + 0x498, 7.5f);
+    setObjFloat88(hvrTank + 0x498, 7.5f);
     func_802FD40C(hvrTank + 0x498, 9.5f);
     func_80317114(hvrTank, 1, 0x3F800000, 0x21, 0x22);
     *(s32 *)(hvrTank + 0x2A0) = -1;

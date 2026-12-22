@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 allocEntityId(void); /* matched callee */
 s16 getObjModelId(void *); /* matched callee */
-void func_802FD400(void *, f32); /* matched callee */
+void setObjFloat88(void *, f32); /* matched callee */
 void func_802FD40C(void *, f32); /* matched callee */
 void func_802FD418(void *, f32); /* matched callee */
 void func_802FD424(void *, f32); /* matched callee */
@@ -158,7 +158,7 @@ void initCraftObject(u8 *arg0) {
         func_802FD430(temp_s0_4, 3U);
         func_802FD418(temp_s0_4, 4.0f);
         func_802FD424(temp_s0_4, 5.5f);
-        func_802FD400(temp_s0_4, 7.5f);
+        setObjFloat88(temp_s0_4, 7.5f);
         func_802FD40C(temp_s0_4, 9.5f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x93);
         break;
@@ -177,7 +177,7 @@ void initCraftObject(u8 *arg0) {
         func_802FD430(temp_s0_5, 3U);
         func_802FD418(temp_s0_5, 4.0f);
         func_802FD424(temp_s0_5, 5.5f);
-        func_802FD400(temp_s0_5, 7.5f);
+        setObjFloat88(temp_s0_5, 7.5f);
         func_802FD40C(temp_s0_5, 9.5f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x93);
         break;
@@ -186,7 +186,7 @@ void initCraftObject(u8 *arg0) {
         func_802FD430(temp_s0_6, 2U);
         func_802FD418(temp_s0_6, 4.0f);
         func_802FD424(temp_s0_6, 6.0f);
-        func_802FD400(temp_s0_6, 8.0f);
+        setObjFloat88(temp_s0_6, 8.0f);
         func_802FD40C(temp_s0_6, 10.0f);
         M2C_FIELD(arg0, f32 *, 0x4AC) = (f32) D_8033EFDC;
         M2C_FIELD(arg0, f32 *, 0x4B0) = (f32) D_8033EFE0;
@@ -205,7 +205,7 @@ void initCraftObject(u8 *arg0) {
         func_802FD430(temp_s0_7, 2U);
         func_802FD418(temp_s0_7, 4.0f);
         func_802FD424(temp_s0_7, 6.0f);
-        func_802FD400(temp_s0_7, 8.0f);
+        setObjFloat88(temp_s0_7, 8.0f);
         func_802FD40C(temp_s0_7, 10.0f);
         M2C_FIELD(arg0, f32 *, 0x4AC) = (f32) D_8033EFEC;
         M2C_FIELD(arg0, f32 *, 0x4B0) = (f32) D_8033EFF0;
@@ -234,7 +234,7 @@ void initCraftObject(u8 *arg0) {
         func_802FD430(temp_s0_8, 0xAU);
         func_802FD418(temp_s0_8, 4.0f);
         func_802FD424(temp_s0_8, 5.5f);
-        func_802FD400(temp_s0_8, 7.5f);
+        setObjFloat88(temp_s0_8, 7.5f);
         func_802FD40C(temp_s0_8, 9.5f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x91);
         break;
@@ -249,7 +249,7 @@ void initCraftObject(u8 *arg0) {
         func_802FD430(temp_s0_9, 0xBU);
         func_802FD418(temp_s0_9, 4.0f);
         func_802FD424(temp_s0_9, 5.5f);
-        func_802FD400(temp_s0_9, 7.5f);
+        setObjFloat88(temp_s0_9, 7.5f);
         func_802FD40C(temp_s0_9, 9.5f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x8D);
         break;
@@ -264,7 +264,7 @@ void initCraftObject(u8 *arg0) {
         func_802FD430(temp_s0_10, 1U);
         func_802FD418(temp_s0_10, 4.0f);
         func_802FD424(temp_s0_10, 4.0f);
-        func_802FD400(temp_s0_10, 6.0f);
+        setObjFloat88(temp_s0_10, 6.0f);
         func_802FD40C(temp_s0_10, 9.0f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x8F);
         break;
@@ -279,7 +279,7 @@ void initCraftObject(u8 *arg0) {
         func_802FD430(temp_s0_11, 1U);
         func_802FD418(temp_s0_11, 4.0f);
         func_802FD424(temp_s0_11, 4.0f);
-        func_802FD400(temp_s0_11, 6.0f);
+        setObjFloat88(temp_s0_11, 6.0f);
         func_802FD40C(temp_s0_11, 9.0f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x92);
         break;
@@ -289,7 +289,7 @@ void initCraftObject(u8 *arg0) {
         func_802FD430(temp_s0_12, 4U);
         func_802FD418(temp_s0_12, 4.0f);
         func_802FD424(temp_s0_12, 7.0f);
-        func_802FD400(temp_s0_12, 9.0f);
+        setObjFloat88(temp_s0_12, 9.0f);
         func_802FD40C(temp_s0_12, 8.0f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x94);
         break;

@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setSlotByte196(s32, s32);                    /* extern */
+M2C_UNK setSlotStateByte(s32, s32);                    /* extern */
 
 /* Sets the byte flag of the given slot (stored at slot + 0x1A4 + 0x196). */ void setSlotFlag(s32 slot, s32 flag) {
 int *__repair_home1 = &flag;
 
-    setSlotByte196(slot + 0x1A4, (*__repair_home1) & 0xFF);
+    setSlotStateByte(slot + 0x1A4, (*__repair_home1) & 0xFF);
 }
