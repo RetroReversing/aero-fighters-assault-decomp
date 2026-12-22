@@ -10,7 +10,7 @@ s32 uvGfxStatePop();
 s32 uvGfxStateSetFlags(s32);
 s32 uvGfxStateClearFlags(s32);
 s32 gfxSetRenderMode(s32);
-s32 func_8023072C(void *, void *, s32);
+s32 formatText(void *, void *, s32);
 s32 applySpriteProps(s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_80326804;
 extern u8 sGameMode;
@@ -145,7 +145,7 @@ void func_802B4848(void *arg0_in, f32 arg1) {
         {
             if ((var_s0 >= sp40) && ((temp_ft1 + 0xE1) >= var_s0))
             {
-                func_8023072C(&spC8, &D_80326804, var_s0);
+                formatText(&spC8, &D_80326804, var_s0);
                 drawTextAt((s32) ((254.0f * sp70[1]) + spA8), (s32) (((119.0f + ((f32) (var_s0 - temp_ft1) * 16.0f * D_80341678)) * sp70[0]) + var_t0), &spC8);
             }
             var_s0 += 0x64;

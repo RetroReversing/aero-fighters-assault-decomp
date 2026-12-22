@@ -1,7 +1,7 @@
 s32 addToSlotTable(s32, void *);
 f32 fastSin(f32);
 f32 scaleCoinValue(s32, s32, s32);
-s32 func_80318C08(void *, s32);
+s32 setObjFloat44(void *, s32);
 s32 setObjectAngle(void *, s32);
 s32 setObjectPosition(void *, f32, f32, s32);
 s32 setObjBoundsRadius(void *, f32);
@@ -39,7 +39,7 @@ void initRadialEffects(u8 *arg0) {
         temp_s0 = *(void **)(var_s1 + 0x2C68);
         (*(void (**)(void *, s32))((char *)temp_s0 + 0xBC))(*(s16 *)((char *)temp_s0 + 0xB8) + var_s1 + 0x2AC8, 0x17);
         setObjBoundsRadius(var_s2, scaleCoinValue(0x42800000, 5, 0));
-        func_80318C08(var_s2, 0x40E00000);
+        setObjFloat44(var_s2, 0x40E00000);
         setObjectPosition(var_s2, temp_fs1, temp_fs0_2, 0);
         setObjectAngle(var_s2, 0);
         setVehicleVelocityChecked(var_s2, 0x41000000);
@@ -63,7 +63,7 @@ void initRadialEffects(u8 *arg0) {
         temp_s0 = *(void **)(var_s1_2 + 0x5D28);
         (*(void (**)(void *, s32))((char *)temp_s0 + 0xBC))(*(s16 *)((char *)temp_s0 + 0xB8) + var_s1_2 + 0x5B88, 0x16);
         setObjBoundsRadius(var_s2_2, scaleCoinValue(0x42000000, 5, 0));
-        func_80318C08(var_s2_2, 0x40800000);
+        setObjFloat44(var_s2_2, 0x40800000);
         setObjectPosition(var_s2_2, temp_fs1_2, temp_fs0_4, 0xC0000000);
         setObjectAngle(var_s2_2, 0);
         setVehicleVelocityChecked(var_s2_2, 0x41000000);

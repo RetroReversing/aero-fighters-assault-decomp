@@ -13,6 +13,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80305DFC(s32 arg0, M2C_UNK arg1) {
+/* Empty callback: does nothing with its two arguments; same body as noopCallback2. */ void noopCallbackWithTwoArgs(s32 arg0, M2C_UNK arg1) {
 
 }

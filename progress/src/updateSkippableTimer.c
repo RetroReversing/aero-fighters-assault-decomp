@@ -1,7 +1,7 @@
 s32 isButtonJustPressed(s32, s32);
 s32 getSubObjState(void *, void *);
 s32 setSlotFieldValue(void *, void *, s32);
-s32 func_803087A4(s32, f32);
+s32 setObjFloat20(s32, f32);
 extern u8 sGameMode;
 
 /* Runs an owner's timed wait: a button press ends it early outside game modes 7 and 0xC, and the owner's state and timer are updated each frame. */ void updateSkippableTimer(u8 *owner) {
@@ -21,7 +21,7 @@ extern u8 sGameMode;
         setSlotFieldValue(owner, owner + 0x365C, 0);
         handle = *(s32 *)(owner + 0x65FC);
         if (handle != 0) {
-            func_803087A4(handle, *(f32 *)(owner + 0x32B4) - *(f32 *)(owner + 0x32A8));
+            setObjFloat20(handle, *(f32 *)(owner + 0x32B4) - *(f32 *)(owner + 0x32A8));
         }
     } else {
         if (getSubObjState(owner, owner + 0x365C) == 0) {

@@ -20,7 +20,7 @@ M2C_UNK setObjFloat88(void *, M2C_UNK);             /* extern */
 M2C_UNK setActorScale(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjFloat90Init(void *, M2C_UNK);             /* extern */
 M2C_UNK setActorSpeed(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjShort84(void *, M2C_UNK);             /* extern */
 M2C_UNK copyObjMatrixInto4(s32, void *);                 /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
@@ -44,7 +44,7 @@ extern u8 sGameMode;
     M2C_FIELD(tank, f32 *, 0x44) = 7.0f;
     M2C_FIELD(ctrlObj, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(ctrlObj, s16 *, 0xB8) + tank, 0xC);
     mtxLeft = tank + 0x498;
-    func_802FD430(mtxLeft, 0xC);
+    setObjShort84(mtxLeft, 0xC);
     setObjFloat90Init(mtxLeft, 0x40800000);
     setActorSpeed(mtxLeft, 0x40B00000);
     setObjFloat88(mtxLeft, 0x40F00000);

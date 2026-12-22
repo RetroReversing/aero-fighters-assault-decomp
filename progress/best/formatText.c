@@ -1,4 +1,4 @@
-void func_8023072C(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+void formatText(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     s32 pad[2];
     s32 idx;
     u8 buf[92];

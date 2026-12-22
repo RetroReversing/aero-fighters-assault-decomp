@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void setSlotPoolEntry(void *, s32, s32); /* matched callee */
 void func_802CE0A8(void *, s32); /* matched callee */
 void setVehicleSubObjectValue(void *, f32); /* matched callee */
-void func_80307DC4(void *, f32); /* matched callee */
+void setActorFloat378(void *, f32); /* matched callee */
 void storeMetgovPathPoint(void *, s32, f32, f32, f32); /* matched callee */
 M2C_UNK initMetgovVehicle(void *);                      /* extern */
 M2C_UNK func_8030758C(void *);                      /* extern */
@@ -39,7 +39,7 @@ M2C_UNK func_8030758C(void *);                      /* extern */
         func_802CE0A8(vehicle, (s32) pod);
         setSlotPoolEntry(M2C_FIELD(owner, M2C_UNK **, 0x14), (s32) vehicle, (s32) pod);
         storeMetgovPathPoint(pod, 0, 4058.0f, -662.0f, 0.0f);
-        func_80307DC4(pod, 0.0f);
+        setActorFloat378(pod, 0.0f);
     } else {
         func_8030758C(pod);
         vehicle2 = owner + 0x70;
@@ -47,7 +47,7 @@ M2C_UNK func_8030758C(void *);                      /* extern */
         func_802CE0A8(vehicle2, (s32) pod);
         setSlotPoolEntry(M2C_FIELD(owner, M2C_UNK **, 0x14), (s32) vehicle2, (s32) pod);
         storeMetgovPathPoint(pod, 0, 4058.0f, -662.0f, 500.0f);
-        func_80307DC4(pod, 500.0f);
+        setActorFloat378(pod, 500.0f);
     }
     storeMetgovPathPoint(pod, 1, 3425.0f, -485.0f, 0.0f);
     storeMetgovPathPoint(pod, 2, 2308.0f, -262.0f, 0.0f);

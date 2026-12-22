@@ -13,6 +13,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80308EEC(s32 arg0, M2C_UNK arg1) {
+/* Empty handler: accepts an event code and value and does nothing. */ void noopEventSinkB(s32 unused, M2C_UNK value) {
 
 }

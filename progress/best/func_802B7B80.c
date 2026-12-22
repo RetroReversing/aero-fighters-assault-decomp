@@ -13,7 +13,7 @@ s32 uvGfxStateClearFlags(s32);
 s32 gfxSetRenderMode(s32);
 s32 mtxCopy(f32 *, s32);
 s32 math_mtx4Ortho(void *, f32, f32, f32, f32);
-s32 func_8023072C(void *, void *, u8);
+s32 formatText(void *, void *, u8);
 s32 uvSprtDraw(s32);
 s32 getObjectSlot();
 u8 getResultScore(s32, s32);
@@ -275,11 +275,11 @@ void func_802B7B80(void *arg0, s32 arg1, s32 arg2) {
         }
         func_802B8708(arg0, temp_fs0_3, var_s4_5, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, __ptr_D_80341720->field_1, 0.0f, 0.0f, 0.0f, __ptr_D_80341720->field_1, 3);
         if (*(s32 *)((u8 *)arg0 + 0x78) & 0x4000) {
-            func_8023072C(&sp7C, &D_80326858, gCoinCount);
+            formatText(&sp7C, &D_80326858, gCoinCount);
             setTextRgba(0, 0xFF, 0, 0x64);
             setTextFontIndex(7);
             drawTextAt(0x16, 0x45, &sp7C);
-            func_8023072C(&sp7C, &D_80326860, getResultScore(*(s32 *)((u8 *)arg0 + 0), 1));
+            formatText(&sp7C, &D_80326860, getResultScore(*(s32 *)((u8 *)arg0 + 0), 1));
             setTextRgba(0xFF, 0xFF, 0xFF, 0x64);
             setTextFontIndex(4);
             drawTextAt(0x16, 0x12, &sp7C);

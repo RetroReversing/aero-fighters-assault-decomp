@@ -15,7 +15,7 @@ void uvGfxStatePush(void);
 void uvGfxStatePop(void);
 void uvGfxStateSetFlags(s32);
 void math_mtx4Ortho(void *, f32, f32, f32, f32);
-void func_8023072C(void *, void *, s32);
+void formatText(void *, void *, s32);
 s32 textCenteredX(void *, s32, s32);
 void drawTitleBanner(void *, s32, s32, s32, s32);
 void drawLabelBox(void *, s32, s32, s32, s32);
@@ -78,14 +78,14 @@ void func_8029DF08(u8 *arg0) {
             __repair_step_y = 0x7D;
             x = textCenteredX(&D_8032463C, 0, 0x140);
             drawTextAt(x, __repair_step_y, &D_8032463C);
-            func_8023072C(&sp24, &D_80324648, 0xA - (s32) *(f32 *)(arg0 + 0x1C));
+            formatText(&sp24, &D_80324648, 0xA - (s32) *(f32 *)(arg0 + 0x1C));
             x = textCenteredX(&sp24, 0, 0x140);
             __repair_step_y -= 0xD;
             drawTextAt(x, __repair_step_y, &sp24);
             setTextRgba(0, 0x80, 0, 0xFF);
             t = gCoinCount;
             arg0[0xB6] = t;
-            func_8023072C(&sp24, &D_8032464C, t & 0xFF);
+            formatText(&sp24, &D_8032464C, t & 0xFF);
             x = getCurFontTextWidth(&sp24);
             drawTextAt(0x121 - x, 0x41, &sp24);
         } else {

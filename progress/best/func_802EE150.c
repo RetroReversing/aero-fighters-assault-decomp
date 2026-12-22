@@ -5,7 +5,7 @@ void setTextRgba(u8, u8, u8, u8);
 void drawTextAt(s32, s32, s32 *);
 void flushSpriteDrawRequests();
 s32 strLen(s32 *);
-void func_8023072C();
+void formatText();
 void applySpriteProps(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawMissionResultPanel(void *);
 void drawBannerQuad();
@@ -514,11 +514,11 @@ void func_802EE150(void *arg0)
     temp_a2_90 = ((Rec_func_802EE150_arg0 *) arg0)->m1D4; temp_a3 = temp_a2_90 + ((Rec_func_802EE150_arg0 *) arg0)->m1CC;
     if (sGameMode != 9)
     {
-      func_8023072C(&sp40, &D_80328560, ((((temp_a3 ^ 0) + ((Rec_func_802EE150_arg0 *) arg0)->m100) + ((Rec_func_802EE150_arg0 *) arg0)->m104) + ((Rec_func_802EE150_arg0 *) arg0)->m108) + ((Rec_func_802EE150_arg0 *) arg0)->m10C);
+      formatText(&sp40, &D_80328560, ((((temp_a3 ^ 0) + ((Rec_func_802EE150_arg0 *) arg0)->m100) + ((Rec_func_802EE150_arg0 *) arg0)->m104) + ((Rec_func_802EE150_arg0 *) arg0)->m108) + ((Rec_func_802EE150_arg0 *) arg0)->m10C);
     }
     else
     {
-      func_8023072C(&sp40, &D_80328564, temp_a3);
+      formatText(&sp40, &D_80328564, temp_a3);
     }
     __repair_phase_sp4C = 0xA - (strLen(&sp40) % 10);
     setTextRgba(0U, 0U, 0U, 0xFFU);
@@ -527,7 +527,7 @@ void func_802EE150(void *arg0)
   }
   else
   {
-    func_8023072C(&sp40, &D_80328568);
+    formatText(&sp40, &D_80328568);
     __repair_phase_sp4C = 0xA - (strLen(&sp40) % 10);
     setTextRgba(0U, 0U, 0U, 0xFFU);
     drawTextAt((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);

@@ -9,7 +9,7 @@ void resetSlotPair(u8 *);
 void accumulateFadeTimer(f32);
 void setModeFlagBit(s32);
 void debugPrintf();
-s32 func_80298F68(u8 *, s32, s32);
+s32 updateObjTiltAnim(u8 *, s32, s32);
 u8 *getAuxSlot(u8 *, s32);
 u8 *getObjectSlot(u8 *, s32);
 s32 func_802F71A0(u8 *, s32);
@@ -125,7 +125,7 @@ s32 func_80298AB0(u8 *arg0_in_in, s32 arg1, f32 arg2) {
             *(arg0_in + 0xB74) = 1;
         }
     } else {
-        func_80298F68(arg0_in, 0, 0);
+        updateObjTiltAnim(arg0_in, 0, 0);
     }
     *(f32 *)(arg0_in + 0x1C) = *(f32 *)(arg0_in + 0x1C) + arg2;
     if (*(arg0_in + 0xC26) != 0) {

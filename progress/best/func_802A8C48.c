@@ -50,7 +50,7 @@ M2C_UNK allocParticlePoolMem(s32 *, void *);               /* extern */
 s32 func_802CD7A0(void *, void *);                  /* extern */
 s32 func_802CD7C8(void *);                          /* extern */
 s32 func_802CD7D0(void *);                          /* extern */
-M2C_UNK func_80308774(s32, M2C_UNK);                /* extern */
+M2C_UNK setPoolObjFlag(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80313D84(s32, s32);                    /* extern */
 extern u8 sGameMode;
 
@@ -102,148 +102,148 @@ case 38: goto switch_1_38;
         case 31:                                    /* switch 1 */
             allocPoolObj(&spA8);
             spBC = spA8;
-            func_80308774(spA8, 0);
+            setPoolObjFlag(spA8, 0);
             break;
         case 32:                                    /* switch 1 */
             allocPartPool(&spA0);
             spBC = spA0;
-            func_80308774(spA0, 0);
+            setPoolObjFlag(spA0, 0);
             break;
         case 33:                                    /* switch 1 */
             allocPoolObjD8(&sp9C);
             spBC = sp9C;
-            func_80308774(sp9C, 0);
+            setPoolObjFlag(sp9C, 0);
             break;
         case 30:                                    /* switch 1 */
             allocStagePool(&sp98);
             spBC = sp98;
-            func_80308774(sp98, 0);
+            setPoolObjFlag(sp98, 0);
             break;
         case 16:                                    /* switch 1 */
             allocPoolSubObject(&sp94);
             spBC = sp94;
-            func_80308774((s32) sp94, 0);
+            setPoolObjFlag((s32) sp94, 0);
             break;
         case 1:                                     /* switch 1 */
             allocBigPoolObj(&sp90);
             spBC = sp90;
-            func_80308774(sp90, 0);
+            setPoolObjFlag(sp90, 0);
             break;
         case 17:                                    /* switch 1 */
             allocPoolObject(&sp8C);
             spBC = sp8C;
-            func_80308774((s32) sp8C, 0);
+            setPoolObjFlag((s32) sp8C, 0);
             break;
         case 2:                                     /* switch 1 */
             allocWorldPool(&sp88);
             spBC = sp88;
-            func_80308774(sp88, 0);
+            setPoolObjFlag(sp88, 0);
             break;
         case 18:                                    /* switch 1 */
             allocPoolObject2(&sp84);
             spBC = sp84;
-            func_80308774((s32) sp84, 0);
+            setPoolObjFlag((s32) sp84, 0);
             break;
         case 3:                                     /* switch 1 */
             allocAuxPool(&sp80);
             spBC = sp80;
-            func_80308774(sp80, 0);
+            setPoolObjFlag(sp80, 0);
             break;
         case 19:                                    /* switch 1 */
             allocPoolObject3(&sp7C);
             spBC = sp7C;
-            func_80308774((s32) sp7C, 0);
+            setPoolObjFlag((s32) sp7C, 0);
             break;
         case 4:                                     /* switch 1 */
             allocVehiclePool(&sp78);
             spBC = sp78;
-            func_80308774(sp78, 0);
+            setPoolObjFlag(sp78, 0);
             break;
         case 20:                                    /* switch 1 */
             allocPoolObject4(&sp74);
             spBC = sp74;
-            func_80308774((s32) sp74, 0);
+            setPoolObjFlag((s32) sp74, 0);
             break;
         case 5:                                     /* switch 1 */
             allocVehicleObjMem(&sp70);
             spBC = sp70;
-            func_80308774(sp70, 0);
+            setPoolObjFlag(sp70, 0);
             break;
         case 25:                                    /* switch 1 */
             allocPoolObject5(&sp6C);
             spBC = sp6C;
-            func_80308774((s32) sp6C, 0);
+            setPoolObjFlag((s32) sp6C, 0);
             break;
         case 10:                                    /* switch 1 */
             allocLargeObject(&sp68);
             spBC = sp68;
-            func_80308774(sp68, 0);
+            setPoolObjFlag(sp68, 0);
             break;
         case 21:                                    /* switch 1 */
             allocPoolObject6(&sp64);
             spBC = sp64;
-            func_80308774((s32) sp64, 0);
+            setPoolObjFlag((s32) sp64, 0);
             break;
         case 6:                                     /* switch 1 */
             allocMiscPool(&sp60);
             spBC = sp60;
-            func_80308774(sp60, 0);
+            setPoolObjFlag(sp60, 0);
             break;
         case 22:                                    /* switch 1 */
             allocPoolObjectB(&sp5C);
             spBC = sp5C;
-            func_80308774((s32) sp5C, 0);
+            setPoolObjFlag((s32) sp5C, 0);
             break;
         case 7:                                     /* switch 1 */
             allocWorldStateInto(&sp58);
             spBC = sp58;
-            func_80308774(sp58, 0);
+            setPoolObjFlag(sp58, 0);
             break;
         case 23:                                    /* switch 1 */
             allocPoolObjectWithHeapFallback(&sp54);
             spBC = sp54;
-            func_80308774((s32) sp54, 0);
+            setPoolObjFlag((s32) sp54, 0);
             break;
         case 8:                                     /* switch 1 */
             allocWorldStateLargeInto(&sp50);
             spBC = sp50;
-            func_80308774(sp50, 0);
+            setPoolObjFlag(sp50, 0);
             break;
         case 24:                                    /* switch 1 */
             allocPoolObjectC(&sp4C);
             spBC = sp4C;
-            func_80308774((s32) sp4C, 0);
+            setPoolObjFlag((s32) sp4C, 0);
             break;
         case 9:                                     /* switch 1 */
             allocSmallPool(&sp48, arg0);
             spBC = sp48;
-            func_80308774(sp48, 0);
+            setPoolObjFlag(sp48, 0);
             break;
         case 11:                                    /* switch 1 */
             allocCraftObjMem(&sp44, arg0);
             spBC = sp44;
-            func_80308774(sp44, 0);
+            setPoolObjFlag(sp44, 0);
             break;
         case 26:                                    /* switch 1 */
             allocPoolObjectD(&sp40, arg0);
             spBC = sp40;
-            func_80308774(sp40, 0);
+            setPoolObjFlag(sp40, 0);
             break;
         case 34:                                    /* switch 1 */
             allocTinyPool(&sp3C, arg0);
             spBC = sp3C;
-            func_80308774(sp3C, 0);
+            setPoolObjFlag(sp3C, 0);
             break;
         case 15:                                    /* switch 1 */
             allocCraftObj(&spB4, arg0);
             spBC = spB4;
-            func_80308774(spB4, 0);
+            setPoolObjFlag(spB4, 0);
             break;
         case 12:                                    /* switch 1 */
             allocSmallPoolObj(&sp38, arg0);
             func_80294E30(sp38, func_802CD7C8(arg0 + 0x32BC));
             spBC = sp38;
-            func_80308774((s32) sp38, 0);
+            setPoolObjFlag((s32) sp38, 0);
             break;
         case 13:                                    /* switch 1 */
             temp_v0 = func_802CD7A0(arg0 + 0x32BC, arg0);
@@ -286,7 +286,7 @@ switch_1_38:
                 (*__base_D_8032AA80) = 0xD;
                 break;
             }
-            func_80308774(spBC, 1);
+            setPoolObjFlag(spBC, 1);
             break;
         case 14:                                    /* switch 1 */
             allocParticlePoolMem(&sp24, arg0);

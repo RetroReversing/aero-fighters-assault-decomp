@@ -27,7 +27,7 @@ M2C_UNK setObjFloat88(void *, M2C_UNK);             /* extern */
 M2C_UNK setActorScale(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjFloat90Init(void *, M2C_UNK);             /* extern */
 M2C_UNK setActorSpeed(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjShort84(void *, M2C_UNK);             /* extern */
 M2C_UNK copyObjMatrixInto4(s32, void *);                 /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
@@ -51,7 +51,7 @@ extern u8 gCraftSideFlag;
     M2C_FIELD(tank, f32 *, 0x44) = 9.0f;
     M2C_FIELD(ctrlObj, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(ctrlObj, s16 *, 0xB8) + tank, 4);
     scratch = tank + 0x498;
-    func_802FD430(scratch, 4);
+    setObjShort84(scratch, 4);
     setObjFloat90Init(scratch, 0x40800000);
     setActorSpeed(scratch, 0x40E00000);
     setObjFloat88(scratch, 0x41100000);

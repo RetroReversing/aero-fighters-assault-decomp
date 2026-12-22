@@ -18,7 +18,7 @@ void setTextScale(f64, f64);                    /* extern */
 M2C_UNK setTextRgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 s32 strLen(M2C_UNK *);                       /* extern */
-M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32);   /* extern */
+M2C_UNK formatText(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 M2C_UNK func_802ED694(void *);                      /* extern */
 M2C_UNK drawMissionResultPanel(void *);                      /* extern */
 M2C_UNK drawBannerQuad();                            /* extern */
@@ -163,7 +163,7 @@ int __repair_literal;
         (((Rec_func_802F2CE4_arg0 *) arg0)->m164) = temp_v0_5;
         var_a2 = temp_v0_5;
     }
-    func_8023072C(sp30, &D_8032874C, var_a2);
+    formatText(sp30, &D_8032874C, var_a2);
     sp3C = 8 - (strLen(sp30) % 8);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt((sp3C * 8) + 0xBE, 0x7A, sp30);
@@ -177,7 +177,7 @@ int __repair_literal;
     if (temp_v0_6 < D_80348238) {
         D_80348238 = temp_v0_6;
     }
-    func_8023072C(sp30, &D_8032875C, D_80348238);
+    formatText(sp30, &D_8032875C, D_80348238);
 __repair_literal = 8;
 
     drawTextAt(((0xA - (strLen(sp30) % 10)) * __repair_literal) + 0xBE, 0x26, sp30);

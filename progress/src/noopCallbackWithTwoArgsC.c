@@ -13,6 +13,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80317108(s32 arg0, M2C_UNK arg1) {
+/* Empty callback that takes a context and a value and does nothing. */ void noopCallbackWithTwoArgsC(s32 ctx, M2C_UNK value) {
 
 }

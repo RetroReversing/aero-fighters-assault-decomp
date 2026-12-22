@@ -30,7 +30,7 @@ M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
 M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
 s32 strLen(s32);                             /* extern */
-M2C_UNK func_8023072C(s32, M2C_UNK *, u8);          /* extern */
+M2C_UNK formatText(s32, M2C_UNK *, u8);          /* extern */
 M2C_UNK debugPrintf();               /* extern */
 M2C_UNK drawSaveListEntry(s32, s32, s32, s32, u32, s32); /* extern */
 M2C_UNK updateMusicVolume(s32, M2C_UNK32);              /* extern */
@@ -193,7 +193,7 @@ block_22:
                 var_v0 = temp_a1_b1;
             }
             M2C_FIELD(temp_v1_2, u8 *, 4) = var_v0;
-            func_8023072C(*temp_s0, &D_80327518, M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 4));
+            formatText(*temp_s0, &D_80327518, M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 4));
             drawSaveListEntry(arg0, *temp_s0, 0x77, 0x5A, 4U, (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x28), u8 *, 4));
             break;
         case 3:

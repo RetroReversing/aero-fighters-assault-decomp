@@ -24,7 +24,7 @@ M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK flushSpriteDrawRequests();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 s32 strLen(M2C_UNK *);                       /* extern */
-M2C_UNK func_8023072C(M2C_UNK *, M2C_UNK *, s32, s32); /* extern */
+M2C_UNK formatText(M2C_UNK *, M2C_UNK *, s32, s32); /* extern */
 M2C_UNK drawMissionResultPanel(void *);                      /* extern */
 M2C_UNK drawBannerQuad(void *);                      /* extern */
 M2C_UNK drawCountLabel(void *, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
@@ -242,11 +242,11 @@ void func_802EB44C(void *arg0) {
     temp_a3_3 = (((Rec_func_802EB44C_arg0 *) arg0)->m108);
     temp_a2_27 = (((Rec_func_802EB44C_arg0 *) arg0)->mA0);
     if ((temp_a2_27 >= (temp_t0 + temp_t1 + temp_v0 + temp_v1 + temp_a3_3)) || ((((Rec_func_802EB44C_arg0 *) arg0)->m1CA) == 5)) {
-        func_8023072C(&sp48, &D_80328420, temp_t0 + temp_v0 + temp_t1 + temp_v1 + temp_a3_3, temp_a3_3);
+        formatText(&sp48, &D_80328420, temp_t0 + temp_v0 + temp_t1 + temp_v1 + temp_a3_3, temp_a3_3);
         drawTextAt(((strLen(&sp48) % 8) * -8) + 0x108, 0x26, &sp48);
         (((Rec_func_802EB44C_arg0 *) arg0)->mC0) = 0;
     } else {
-        func_8023072C(&sp48, &D_80328424, temp_a2_27, temp_a3_3);
+        formatText(&sp48, &D_80328424, temp_a2_27, temp_a3_3);
         drawTextAt(((strLen(&sp48) % 8) * -8) + 0x108, 0x26, &sp48);
     }
     flushSpriteDrawRequests();

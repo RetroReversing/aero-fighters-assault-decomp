@@ -31,7 +31,7 @@ M2C_UNK uvVtxEndPoly();                            /* extern */
 M2C_UNK addMatrixCmd(f32 *, M2C_UNK);              /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK gfxSetRenderMode(M2C_UNK);                     /* extern */
-M2C_UNK func_802B63A4(void *, f32 *, s16, s16 *, f32); /* extern */
+M2C_UNK drawGaugeSlotValue(void *, f32 *, s16, s16 *, f32); /* extern */
 M2C_UNK mtxRotateAxis(f32 *, f32, M2C_UNK);         /* extern */
 extern M2C_UNK D_80326810;
 extern M2C_UNK D_80326818;
@@ -260,7 +260,7 @@ void func_802B5A88(void *arg0, f32 arg1, f32 arg2) {
         var_v1 = 0;
         do {
             sp9C = (s32) var_v1;
-            func_802B63A4(arg0, &spE0, var_v1, &spC0, sp3C);
+            drawGaugeSlotValue(arg0, &spE0, var_v1, &spC0, sp3C);
             var_v1 = sp9C + 1;
         } while (var_v1 != 3);
         setTextRgba(0xFFU, 0xFFU, 0xFFU, 0xFFU);

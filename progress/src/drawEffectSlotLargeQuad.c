@@ -34,40 +34,40 @@ typedef struct {
 
 #define FABS(x) ((x) > 0.0f ? (x) : -(x))
 
-void drawEffectSlotLargeQuad(SlotObj *slot) {
+/* Draws one effect slot as a larger scaled quad with a pulsing alpha; the wider-variant of drawEffectSlotQuad. */ void drawEffectSlotLargeQuad(SlotObj *slot) {
     f32 transform[16];
-    f32 yOffset;
-    f32 xScale;
-    f32 pulse;
-    f32 alpha;
+    f32 yShift;
+    f32 xFactor;
+    f32 pulseAmt;
+    f32 brightness;
     SlotBase *base;
 
-    alpha = 57.29578f * slot->unk_9C;
-    yOffset = FABS(alpha) * (1.0f / 89.0f);
-    yOffset = slot->unk_90 * yOffset;
-    alpha = 57.29578f * slot->unk_A0;
-    xScale = 1.0f - FABS(FABS(alpha) / 90.0f - 1.0f);
-    xScale = slot->unk_94 * xScale;
-    pulse = (2.0f * (slot->unk_A4 / 1500.0f)) * 5.0f;
+    brightness = 57.29578f * slot->unk_9C;
+    yShift = FABS(brightness) * (1.0f / 89.0f);
+    yShift = slot->unk_90 * yShift;
+    brightness = 57.29578f * slot->unk_A0;
+    xFactor = 1.0f - FABS(FABS(brightness) / 90.0f - 1.0f);
+    xFactor = slot->unk_94 * xFactor;
+    pulseAmt = (2.0f * (slot->unk_A4 / 1500.0f)) * 5.0f;
     uvGfxStatePush();
     uvGfxStateSetFlags(0xE00000);
     setStateRenderMode(slot, 1);
     mtxCopy(transform, slot->mtx);
-    scaleMatrix(transform, slot->unk_88 - xScale, slot->unk_8C - yOffset, 1.0f);
+    scaleMatrix(transform, slot->unk_88 - xFactor, slot->unk_8C - yShift, 1.0f);
     gfxMatrixHandleCreate(transform);
     base = slot->base;
-    alpha = (f32)(u32)base->unk_716D;
-    alpha -= (pulse * 5.0f) * 0.5f;
-    if (alpha < 0.0f) {
-        alpha = 0.0f;
-    } else if (alpha > 255.0f) {
-        alpha = 255.0f;
+    brightness = (f32)(u32)base->unk_716D;
+    brightness -= (pulseAmt * 5.0f) * 0.5f;
+    if (brightness < 0.0f) {
+        brightness = 0.0f;
+    } else if (brightness > 255.0f) {
+        brightness = 255.0f;
     }
     uvVtxSavePos();
-    geomVtxRecAppend(-1, -1, 0, -0x200, 0, 0, 0, 0, (s32)alpha);
-    geomVtxRecAppend(1, -1, 0, 0x200, 0, 0, 0, 0, (s32)alpha);
-    geomVtxRecAppend(1, 1, 0, 0x200, 0x3E0, 0, 0, 0, (s32)alpha);
-    geomVtxRecAppend(-1, 1, 0, -0x200, 0x3E0, 0, 0, 0, (s32)alpha);
+    geomVtxRecAppend(-1, -1, 0, -0x200, 0, 0, 0, 0, (s32)brightness);
+    geomVtxRecAppend(1, -1, 0, 0x200, 0, 0, 0, 0, (s32)brightness);
+    geomVtxRecAppend(1, 1, 0, 0x200, 0x3E0, 0, 0, 0, (s32)brightness);
+    geomVtxRecAppend(-1, 1, 0, -0x200, 0x3E0, 0, 0, 0, (s32)brightness);
     uvVtxEndPoly();
     gfxPopMatrix();
     uvGfxStatePop();

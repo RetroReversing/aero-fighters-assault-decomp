@@ -1,5 +1,5 @@
-void setDefeatedFlag(void *arg0, unsigned short arg1)
+/* Sets the defeated byte at +0x198 of a target object (called with 1 when the target is destroyed). */ void setDefeatedFlag(void *target, unsigned short defeated)
 {
-  *((s8 *) (((char *) arg0) + 0x198)) = arg1 & 0xFF;
+  *((s8 *) (((char *) target) + 0x198)) = defeated & 0xFF;
 }
 

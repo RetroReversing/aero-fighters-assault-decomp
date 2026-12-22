@@ -1,7 +1,7 @@
 s32 setTextFontIndex();
 s32 setTextRgba();
 s32 drawTextAt();
-s32 func_8023072C();
+s32 formatText();
 f32 getActorDistSq();
 s32 textCenteredX();
 s32 emitQuadPoly();
@@ -35,11 +35,11 @@ extern u8 sGameMode[];
       setTextFontIndex(7);
       if ((*((s32 *) (((char *) actor) + 0x78))) & 4)
       {
-        func_8023072C(text, sDistanceTextFormat, (s32) (getActorDistSq(*((s32 *) (((char *) actor) + 0))) - distOffset));
+        formatText(text, sDistanceTextFormat, (s32) (getActorDistSq(*((s32 *) (((char *) actor) + 0))) - distOffset));
       }
       else
       {
-        func_8023072C(text, D_8032680C);
+        formatText(text, D_8032680C);
       }
       if (gameMode == 0xE)
       {

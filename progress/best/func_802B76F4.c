@@ -10,7 +10,7 @@ s32 uvGfxStateSetFlags();
 s32 uvGfxStateClearFlags();
 s32 gfxSetRenderMode();
 s32 mtxCopy();
-s32 func_8023072C();
+s32 formatText();
 s32 uvSprtDraw();
 s32 applySpriteProps();
 f32 absFloat();
@@ -199,7 +199,7 @@ void func_802B76F4(void *arg0, f32 arg1)
     {
       if ((var_s0 >= m2c_initial_frame.view_sp4C.value) && ((temp_ft3 + 0xE1) >= var_s0))
       {
-        func_8023072C(&m2c_initial_frame.view_spCC.value, D_80326834, var_s0);
+        formatText(&m2c_initial_frame.view_spCC.value, D_80326834, var_s0);
         drawTextAt((s32) ((((f32) (0x43 - ((s32) (((f32) getCurFontTextWidth(&m2c_initial_frame.view_spCC.value)) * (1.0f / var_fs1_2))))) * m2c_initial_frame.view_sp78.value) + m2c_initial_frame.view_spAC.value), (s32) (((119.0f + ((((f32) (var_s0 - temp_ft3)) * 16.0f) * D_80341700[1])) * var_fs1_2) + m2c_initial_frame.view_spB0.value), &m2c_initial_frame.view_spCC.value);
       }
       var_s0 += 0x64;

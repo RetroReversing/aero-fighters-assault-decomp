@@ -16,7 +16,7 @@ M2C_UNK initVehicleEffectSlots(void *);                      /* extern */
 M2C_UNK initDebrisObjectState(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8029C89C(void *, void *);              /* extern */
 M2C_UNK setSlotPoolEntry(s32, void *, void *);         /* extern */
-M2C_UNK func_80318C08(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjFloat44(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjectAngle(void *, f32);             /* extern */
 M2C_UNK setObjectPosition(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK setVehicleVelocityChecked(void *, M2C_UNK);             /* extern */
@@ -47,7 +47,7 @@ extern s32 gSlotBase;
     M2C_FIELD(rightOps, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(rightOps, s16 *, 0xB0) + vehicle + 0x159C, 1);
     rightOps2 = M2C_FIELD(vehicle, M2C_UNK **, 0x173C);
     M2C_FIELD(rightOps2, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(rightOps2, s16 *, 0xB8) + vehicle + 0x159C, 0x29);
-    func_80318C08(rightMount, 0x41100000);
+    setObjFloat44(rightMount, 0x41100000);
     setObjectPosition(rightMount, 0x452F0000, 0xC1C80000, 0xC0400000);
     setObjectAngle(rightMount, 0);
     setVehicleVelocityChecked(rightMount, 0x41000000);

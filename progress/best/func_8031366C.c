@@ -11,7 +11,7 @@ void getCurFontTextWidth();
 f32 getActorDistSq();
 void drawShadowedText();
 s32 flushSpriteDrawRequests();
-s32 func_8023072C();
+s32 formatText();
 s32 getAuxSlot();
 s32 isObjFlagSet();
 s32 setEmitterActive();
@@ -64,21 +64,21 @@ void func_8031366C(u8 *arg0) {
                 case 3:
                 case 4:
                     func_80311EA8(arg0 + 0x70);
-                    func_8023072C(sp38, D_8032B4E8, *(u8 *)(arg0 + 0x3EB));
+                    formatText(sp38, D_8032B4E8, *(u8 *)(arg0 + 0x3EB));
                     drawShadowedText((s32)arg0, 0xD7, 0xD5, (s32)sp38);
                     break;
                 case 6:
-                    func_8023072C(sp38, D_8032B4F8, *(s16 *)(arg0 + 0x400) - *(u8 *)((s8 *)sp5C + 0x898));
+                    formatText(sp38, D_8032B4F8, *(s16 *)(arg0 + 0x400) - *(u8 *)((s8 *)sp5C + 0x898));
                     drawShadowedText((s32)arg0, 0xE6, 0xD5, (s32)sp38);
                     break;
                 case 7:
-                    func_8023072C(sp38, D_8032B504, 5 - *(s16 *)(arg0 + 0x3F4));
+                    formatText(sp38, D_8032B504, 5 - *(s16 *)(arg0 + 0x3F4));
                     drawShadowedText((s32)arg0, 0xE1, 0xD5, (s32)sp38);
                     break;
                 }
                 break;
             case 11:
-                func_8023072C(sp38, D_8032B510, (u8)(s32)(getActorDistSq(sp5C) - *(f32 *)((s8 *)sp5C + 0x32A8)));
+                formatText(sp38, D_8032B510, (u8)(s32)(getActorDistSq(sp5C) - *(f32 *)((s8 *)sp5C + 0x32A8)));
                 drawShadowedText((s32)arg0, 0x1A, 0xD5, (s32)sp38);
                 break;
             }

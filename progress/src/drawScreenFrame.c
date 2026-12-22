@@ -19,7 +19,7 @@ s32 uvGfxStatePop();
 s32 uvGfxStateSetFlags();
 s32 math_mtx4Identity();
 s32 math_mtx4Ortho(void *, f32, f32, f32, f32);
-s32 func_8023072C();
+s32 formatText();
 f32 getActorDistSq();
 s32 textCenteredX();
 s32 emitQuadPoly();
@@ -49,11 +49,11 @@ s32 emitQuadPoly();
       {
         if ((*((s32 *) (((char *) state) + 0x4C00))) & 4)
         {
-          func_8023072C(&bannerText, sDebugStageFmtValue, (s32) (getActorDistSq(state) - (*((f32 *) (((char *) state) + 0x32A8)))));
+          formatText(&bannerText, sDebugStageFmtValue, (s32) (getActorDistSq(state) - (*((f32 *) (((char *) state) + 0x32A8)))));
         }
         else
         {
-          func_8023072C(&bannerText, sDebugStageFmtNone);
+          formatText(&bannerText, sDebugStageFmtNone);
         }
         if (atBottom == 0)
         {

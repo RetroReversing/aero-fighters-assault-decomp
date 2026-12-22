@@ -15,7 +15,7 @@ s32 uvGfxStateSetFlags(s32);
 s32 math_mtx4Identity(s32 *);
 s32 math_mtx4Ortho(s32 *, f32, f32, f32, f32);
 s32 copyStreamData(s32 *, s32 *, s32);
-s32 func_8023072C(s32 *, s32 *, s32);
+s32 formatText(s32 *, s32 *, s32);
 s32 uvSprtDraw(s32);
 s32 drawBannerQuad();
 s32 func_802F1444(void *, s32, s32, s32);
@@ -75,7 +75,7 @@ void drawMissionAccomplishedScreen(void *state)
     do { setTextScale(1.0, 1.0);
     setTextFontIndex(7);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8023072C(D_8032851C, &D_80328540, D_80348B80);
+    formatText(D_8032851C, &D_80328540, D_80348B80);
     drawTextAt(0xD5, 0x70, D_8032851C);
     setTextFontIndex(0);
     setTextRgba(0xFF, 0xCA, 7, 0xFF);

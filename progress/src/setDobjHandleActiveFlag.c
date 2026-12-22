@@ -1,5 +1,5 @@
-void setDobjHandleActiveFlag(void *arg0, unsigned short arg1)
+/* Stores the active flag byte at offset 8 of a dobj handle. */ void setDobjHandleActiveFlag(void *handle, unsigned short active)
 {
-  *((s8 *) (((char *) arg0) + 8)) = arg1;
+  *((s8 *) (((char *) handle) + 8)) = active;
 }
 

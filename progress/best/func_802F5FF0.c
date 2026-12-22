@@ -25,7 +25,7 @@ void func_802F5FF0(Arg0 *arg0) {
     setTextFontIndex(7);
     old = D_80328870; sum = old + 0x457; if (1) { D_80328870 = sum; }
     if (D_80328870 > arg0->f1D0) { D_80328870 = arg0->f1D0; }
-    func_8023072C(sp24, &D_80328874, D_80328870);
+    formatText(sp24, &D_80328874, D_80328870);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt(0xC8, 0x80, sp24);
     setTextFontIndex(1);
@@ -41,7 +41,7 @@ void func_802F5FF0(Arg0 *arg0) {
     }
     old = D_80348234; sum = old + 0x457; if (1) { D_80348234 = sum; }
     if (D_80348234 > arg0->f1D4 + arg0->f1D0) { D_80348234 = arg0->f1D4 + arg0->f1D0; }
-    func_8023072C(sp24, &D_8032888C, D_80348234);
+    formatText(sp24, &D_8032888C, D_80348234);
     drawTextAt(0x28, 0x35, &D_80328894);
     drawTextAt(0xA8, 0x35, &D_8032889C);
     drawTextAt(0xC8, 0x35, sp24);

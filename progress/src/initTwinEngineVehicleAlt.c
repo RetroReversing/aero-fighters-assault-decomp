@@ -27,9 +27,9 @@ M2C_UNK setObjFloat88(void *, M2C_UNK);             /* extern */
 M2C_UNK setActorScale(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjFloat90Init(void *, M2C_UNK);             /* extern */
 M2C_UNK setActorSpeed(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjShort84(void *, M2C_UNK);             /* extern */
 M2C_UNK copyObjMatrixInto4(s32, void *);                 /* extern */
-M2C_UNK func_80316940(s32);                         /* extern */
+M2C_UNK markMatrixObjActive(s32);                         /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(void *);                  /* extern */
 extern u8 gCraftSideFlag;
@@ -53,7 +53,7 @@ extern f32 D_80343B54;
     M2C_FIELD(vehicle, f32 *, 0x44) = 4.0f;
     M2C_FIELD(model, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(model, s16 *, 0xB8) + vehicle, 3);
     part = vehicle + 0x498;
-    func_802FD430(part, 3);
+    setObjShort84(part, 3);
     setObjFloat90Init(part, 0x40800000);
     setActorSpeed(part, 0x40B00000);
     setObjFloat88(part, 0x40F00000);
@@ -85,8 +85,8 @@ extern f32 D_80343B54;
     mtxTranslateBy(engineMtx, 0x411B1EB8, 0xC0869FBE, 0xBE8AC083);
     copyObjMatrixInto4(M2C_FIELD(vehicle, s32 *, 0x770), part);
     copyObjMatrixInto4(M2C_FIELD(vehicle, s32 *, 0x774), engineMtx);
-    func_80316940(M2C_FIELD(vehicle, s32 *, 0x770));
-    func_80316940(M2C_FIELD(vehicle, s32 *, 0x774));
+    markMatrixObjActive(M2C_FIELD(vehicle, s32 *, 0x770));
+    markMatrixObjActive(M2C_FIELD(vehicle, s32 *, 0x774));
     M2C_FIELD(vehicle, s8 *, 0x7D0) = 0;
     M2C_FIELD(vehicle, s8 *, 0x7D1) = 0;
     M2C_FIELD(vehicle, s8 *, 0x7D2) = 0;

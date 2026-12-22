@@ -2,7 +2,7 @@
 
 s32 loadSfxBank();
 s32 loadMusicBank();
-s32 func_8023072C();
+s32 formatText();
 s32 debugPrintf();
 s32 initGameplayState();
 s32 setupStageViewport();
@@ -19,7 +19,7 @@ extern s8 gCraftSideExtraFlags;
 /* Logs the build banner, sets up the viewport and gameplay state, and switches the game mode to the gameplay state. */ void createGameState(void *game) {
     char buildInfo[0x64];
 
-    func_8023072C(buildInfo, D_80326518, D_80326548, D_80326554);
+    formatText(buildInfo, D_80326518, D_80326548, D_80326554);
     debugPrintf(D_80326560, buildInfo);
     setupStageViewport(game);
     sGameMode = 1;
