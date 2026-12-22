@@ -11,13 +11,14 @@ void drawObjWithMatrix(s32 gfxCtx, u8 *obj, u16 posX, u16 posY, s32 flags);
 extern PendingRecord gPendingRecordTable[];
 extern s32 gPendingRecordCount;
 
-void func_80232004(s32 arg0, s32 arg1, f32 arg2) {
+// Draws every pending record whose depth is below depthLimit; the second argument is unused.
+void drawPendingRecordsBelowDepth(s32 gfxCtx, s32 unusedArg1, f32 depthLimit) {
     s32 i;
 
     for (i = 0; i < gPendingRecordCount; i++) {
-        if (arg2 <= gPendingRecordTable[i].unk8) {
+        if (depthLimit <= gPendingRecordTable[i].unk8) {
             continue;
         }
-        drawObjWithMatrix(arg0, gPendingRecordTable[i].obj, gPendingRecordTable[i].unk6, gPendingRecordTable[i].unk4, 0);
+        drawObjWithMatrix(gfxCtx, gPendingRecordTable[i].obj, gPendingRecordTable[i].unk6, gPendingRecordTable[i].unk4, 0);
     }
 }

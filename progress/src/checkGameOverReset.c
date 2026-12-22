@@ -23,61 +23,61 @@ extern char D_80325F48[];
 extern char D_80325F7C[];
 extern u8 sGameMode;
 
-s32 checkGameOverReset(u8 *arg0) {
-    u8 *temp;
-    s32 mode;
-    u8 *obj1;
-    u8 *obj2;
+/* Checks for game over or a dead player-air state and, if so, resets the stage object and sets the next state; otherwise returns 1 after the mode checks. */ s32 checkGameOverReset(u8 *game) {
+    u8 *vehicleBase;
+    s32 gameMode;
+    u8 *carrierA;
+    u8 *carrierB;
 
-    mode = sGameMode;
-    if (M2C_FIELD(arg0, u8 *, 0x3343) != 0) {
+    gameMode = sGameMode;
+    if (M2C_FIELD(game, u8 *, 0x3343) != 0) {
         return 1;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x35E0) != 0) {
+    if (M2C_FIELD(game, u8 *, 0x35E0) != 0) {
         return 1;
     }
-    temp = arg0 + 0x365C;
-    if (getVehicleActive(temp) == 0) {
-        if (((obj1 = M2C_FIELD(arg0, u8 **, 0x6FBC)) != NULL &&
-             M2C_FIELD(M2C_FIELD(obj1, void **, 0x1A0), s32 (**)(void *), 0xFC)(M2C_FIELD(M2C_FIELD(obj1, void **, 0x1A0), s16 *, 0xF8) + obj1) == 0) ||
-            ((obj2 = M2C_FIELD(arg0, u8 **, 0x6F00)) != NULL &&
-             M2C_FIELD(M2C_FIELD(obj2, void **, 0x1A0), s32 (**)(void *), 0xFC)(M2C_FIELD(M2C_FIELD(obj2, void **, 0x1A0), s16 *, 0xF8) + obj2) == 0)) {
+    vehicleBase = game + 0x365C;
+    if (getVehicleActive(vehicleBase) == 0) {
+        if (((carrierA = M2C_FIELD(game, u8 **, 0x6FBC)) != NULL &&
+             M2C_FIELD(M2C_FIELD(carrierA, void **, 0x1A0), s32 (**)(void *), 0xFC)(M2C_FIELD(M2C_FIELD(carrierA, void **, 0x1A0), s16 *, 0xF8) + carrierA) == 0) ||
+            ((carrierB = M2C_FIELD(game, u8 **, 0x6F00)) != NULL &&
+             M2C_FIELD(M2C_FIELD(carrierB, void **, 0x1A0), s32 (**)(void *), 0xFC)(M2C_FIELD(M2C_FIELD(carrierB, void **, 0x1A0), s16 *, 0xF8) + carrierB) == 0)) {
             debugPrintf(D_80325F48);
-            func_802F71A0(arg0 + 0x6D0, 0);
-            initStageObject(arg0 + 0x3570, arg0 + 0x4DD4);
-            M2C_FIELD(arg0, u8 *, 0x3624) = 2;
-            setObjStatus(arg0 + 0x3570, 1);
-            M2C_FIELD(arg0, u8 *, 0x3628) = 3;
+            func_802F71A0(game + 0x6D0, 0);
+            initStageObject(game + 0x3570, game + 0x4DD4);
+            M2C_FIELD(game, u8 *, 0x3624) = 2;
+            setObjStatus(game + 0x3570, 1);
+            M2C_FIELD(game, u8 *, 0x3628) = 3;
             return 1;
         }
     }
-    temp = arg0 + 0x365C;
-    if (getVehicleActive(temp) == 0) {
-        if (mode == 6 || mode == 0xE || mode == 0xD) {
+    vehicleBase = game + 0x365C;
+    if (getVehicleActive(vehicleBase) == 0) {
+        if (gameMode == 6 || gameMode == 0xE || gameMode == 0xD) {
             debugPrintf(D_80325F7C);
-            func_802F71A0(arg0 + 0x6D0, 0);
-            initStageObject(arg0 + 0x3570, arg0 + 0x4DD4);
-            M2C_FIELD(arg0, u8 *, 0x3624) = 2;
-            setObjStatus(arg0 + 0x3570, 1);
-            M2C_FIELD(arg0, u8 *, 0x3628) = 3;
+            func_802F71A0(game + 0x6D0, 0);
+            initStageObject(game + 0x3570, game + 0x4DD4);
+            M2C_FIELD(game, u8 *, 0x3624) = 2;
+            setObjStatus(game + 0x3570, 1);
+            M2C_FIELD(game, u8 *, 0x3628) = 3;
             return 1;
         }
     }
-    if (mode != 2 && mode != 4 && mode != 7) {
-        if (M2C_FIELD(arg0, f32 *, 0x32AC) <= M2C_FIELD(arg0, f32 *, 0x32A8) &&
-            M2C_FIELD(arg0, f32 *, 0x32AC) < 1000.0f) {
-            if (mode != 9) {
-                M2C_FIELD(arg0, u8 *, 0x3624) = 2; M2C_FIELD(arg0, u8 *, 0x3628) = 5;
+    if (gameMode != 2 && gameMode != 4 && gameMode != 7) {
+        if (M2C_FIELD(game, f32 *, 0x32AC) <= M2C_FIELD(game, f32 *, 0x32A8) &&
+            M2C_FIELD(game, f32 *, 0x32AC) < 1000.0f) {
+            if (gameMode != 9) {
+                M2C_FIELD(game, u8 *, 0x3624) = 2; M2C_FIELD(game, u8 *, 0x3628) = 5;
             } else {
-                animQueueBegin(arg0 + 0x8F4);
-                queueAnimClip(arg0 + 0x8F4, 0x91, 0.05f, 1.0f);
-                animQueueEnd(arg0 + 0x8F4);
-                M2C_FIELD(arg0, u8 *, 0x3624) = 2;
-                M2C_FIELD(arg0, u8 *, 0x3628) = 5;
+                animQueueBegin(game + 0x8F4);
+                queueAnimClip(game + 0x8F4, 0x91, 0.05f, 1.0f);
+                animQueueEnd(game + 0x8F4);
+                M2C_FIELD(game, u8 *, 0x3624) = 2;
+                M2C_FIELD(game, u8 *, 0x3628) = 5;
             }
-            func_802F71A0(arg0 + 0x6D0, 0);
-            initStageObject(arg0 + 0x3570, arg0 + 0x4DD4);
-            setObjStatus(arg0 + 0x3570, 1);
+            func_802F71A0(game + 0x6D0, 0);
+            initStageObject(game + 0x3570, game + 0x4DD4);
+            setObjStatus(game + 0x3570, 1);
             return 1;
         }
     }

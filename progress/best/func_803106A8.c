@@ -21,12 +21,16 @@ extern u8 sMusicVolumeLevel;
 s32 func_803106A8(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     void *actorOps;
     void *auxSlot;
+    s32 part;
+    s32 slot1;
+    s32 slot2;
+    f32 progress;
     f32 curve[7];
     f32 curveAlt[7];
-    f32 progress;
 
     setupMetgovVehicle(arg0);
-    queueStageResourceList(*(s32 *)((s8 *)arg0 + 0x14));
+    slot1 = *(s32 *)((s8 *)arg0 + 0x14);
+    queueStageResourceList(slot1);
     if (*(u8 *)((s8 *)arg0 + 0x28) == 0) {
         spawnVehicleAltPartSet(arg0);
         spawnVehicleExtraParts(arg0);
@@ -47,13 +51,15 @@ s32 func_803106A8(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
         progress = curveAlt[sMusicVolumeLevel];
         playMusicTrack(*(s32 *)((s8 *)arg0 + 0x14) + 0x6B8, 5, progress);
     }
-    auxSlot = getAuxSlot(*(s32 *)((s8 *)arg0 + 0x14), 1);
+    slot2 = *(s32 *)((s8 *)arg0 + 0x14);
+    auxSlot = getAuxSlot(slot2, 1);
     if (*(u8 *)((s8 *)arg0 + 0x28) != 0) {
         *(s32 *)((s8 *)auxSlot + 0x78) = *(s32 *)((s8 *)auxSlot + 0x78) & ~0x2000;
     }
     setSubObjectLink(auxSlot);
     setFireBaseChanceMode2();
     setFireBaseChanceMode1();
-    initPartObj(func_802AEE80(*(s32 *)((s8 *)arg0 + 0x14)), 4.712391f, 0.0f);
+    part = func_802AEE80(*(s32 *)((s8 *)arg0 + 0x14));
+    initPartObj(part, 4.712391f, 0.0f);
     return 1;
 }

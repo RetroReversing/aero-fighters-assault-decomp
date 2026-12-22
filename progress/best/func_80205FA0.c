@@ -33,7 +33,7 @@ s32 setGfxWindowScissor(s32);                         /* extern */
 s32 memsetBytes(s32 *, s32, s32);     /* extern */
 s32 func_8022E044(void *);                      /* extern */
 s32 func_80231EE0(); /* extern */
-s32 func_80232004(void *, void *, f32);         /* extern */
+s32 drawPendingRecordsBelowDepth(void *, void *, f32);         /* extern */
 s32 func_802320B4(void *, u8);                  /* extern */
 s32 drawSpritePool();                            /* extern */
 extern void *chanState;
@@ -223,7 +223,7 @@ void func_80205FA0(s32 arg0) {
             appendGfxWindowSetup(arg0);
             setChanRegion((s32) ((s32) temp_s0 - (s32) chanRecords) / 728, sp80[5], sp80[4], sp80[3], sp80[2], sp80[1], sp80[0]);
             uploadModelMtx(sp30);
-            func_80232004(temp_s0, spA0, sp80[6]);
+            drawPendingRecordsBelowDepth(temp_s0, spA0, sp80[6]);
             if (sp74[1] != gPendingEntryCountA) {
                 sortPendingEntries();
             }

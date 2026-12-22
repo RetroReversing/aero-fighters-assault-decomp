@@ -4156,7 +4156,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6e0514d1ba376678ba755fb0b709e5d14721a49e5308574a8dd8df95c443fadb"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Not matched (best 2075, revision 06e863d245174807cc34). Target is a float-to-unsigned-byte conversion with IDO's exception-checked path: f=*(f32*)(a0+0x50); set FCSR RM=1 (ctc1 v0=1, then cvt.w.s, cfc1 check andi 0x78); if no exception use mfc1 value, else retry with sub.s f-2^31 (lui 0x4f00 constant), cvt.w.s, OR 0x80000000; negative result -> -1; final return (v & 0xFF). Plain (s32)f gives trunc.w.s (wrong, mips2 path), (u32)f gives cvt.w.s without the retry/exception branch. Next step: write the two-path structure explicitly, e.g. f32 g = f - 2147483648.0f on the overflow path with a u32 cast, and check if branch layout matches ('bnel v0,0' with addiu v0=-1 in delay slot).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796594018.892784,
@@ -5746,7 +5746,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "Target (-O2, 30 insns): lbu t6,8(a0); addiu at,0xFF; bne; lbu t7,9(a0); addiu at,0x51; addiu v0,a0,4; bne t7,at,ret; lbu t6,8(v0); lbu t8,7(v0); lw a2,0x18(a1); sll t7,t6,8; lbu t6,9(v0); sll t9,t8,16; or t8,t9,t7; or v1,t8,t6; mtc1 v1,f4; addiu t8,zero,0x1e8; beqz a2 -> store t8 at 0x24(a1); cvt.s.w; lwc1 f6,0x14(a2); mul.s; trunc.w.s; mfc1 t7; jr; sw t7,0x24(a1). Best 1060 (saved). Best attempt at revision 1c915abc596050452e00 scores 1170: p=arg0+4 declared in the && condition, v computed before a2 load. Remaining: IDO emits an extra 'move a2,a1' (the void* arg1 is copied to a2) and reorders the bytes. -O1 (neighbours use it) scored 2895 for a simple C, so -O2 is the profile to keep. Next step: avoid the arg1 copy, e.g. read a2 via a temp declared before v, or try the cvt/mul expression order `(f32)v * *(f32*)(a2+0x14)` with the int-to-float done after the branch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796609702.635011,
@@ -7841,7 +7841,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5a8ed4324d992fe454160cffb71cbee1f975bd68e0dfd05a196eb71ee8fc90f6"
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; session context nearly used. Machine draft (m2c) is a loop over a 0x10-byte table at D_80283530 with count D_80283930, calling func_80232EE0 with fields (+0 s32, +4 u8, +6 u16) and comparing arg2 (f32) with field +8. Needs D_80283930 and D_80283530 declared properly (s32 count, table of 0x10-byte entries) and a plain do-while; check the target's float compare branch order first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796613504.647773,
@@ -10152,7 +10152,7 @@
   "score_after": 395
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Not matched. Target: frame 0x10 with only fs0 (f20) saved; constants 255.0f (fa1), 248.0f (ft4), 1.0f (fs0), 0.0f (ft5) hoisted out of the loop; loop of 128 iters (v1 += 2, a2 += 4) with two identical half-bodies: clamp v0 (>=0xF9 -> 0xF8), fv0=v0/248; a0=v1 (clamp 0xF8 if >=0xF9), fa0=a0/248; fv1=fa0-fv0 (0 if fa0<fv0); fv1 = (fv0==1)?0:fv1/(1-fv0); store sh ((t<<8)|t) with t=(s32)(fv1*255). Current best 2027 (rev f53f7d0ecd90a8603db4 = C with var_a2 cast to (char*)). A rewrite with fewer locals (rev ef6e0375738f39de6a03) scored 2377 (worse): it spills f20/f22/f24 and recomputes constants. Next step: keep the original float-variable structure (var_fv1_2..4 etc.) and only try to make the 1.0f/0.0f constants shared: e.g. write `if (var_fv0 == 1.0f)` with fv1 = ft5-style zero via a single `f32 zero = 0.0f;` local declared before the loop; and try try_local_repairs(stack_padding) on f53f7d0.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796649628.5992498,
@@ -13022,7 +13022,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:04410b4878e50b50ad41529454d290335c9938c1990da495fe7e3cab36598cef"
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "Wrote a full plain-C rewrite from the asm (all 16 outer switch cases mapped; logic checked against the ROM: case 0 jal order is func_802404DC then __postNextSeqEvent / func_8024023C then __postNextSeqEvent; case 10 reads a halfword at +0x3C (lh), case 11 copies words at 0x3C/0x40/0x44, case 12 uses lbu 0x3C, case 16/17 are while loops over the list at +0x64 with node+4 as the voice, case 22/23 call the fn ptr at +0x74 and cast the f32 result). Best under this claim: revision d46ce247ade25a1c0d01, score 10481 (73%). Remaining mismatch: stack layout. Target frame is 0xD0 with sp88 (s16) at 0x88, spA8 (f32) at 0xA8, spBC at 0xBC, spC0/spC4/spC8 at 0xC0/0xC4/0xC8, sp50 (ptr = arg0+0x38) at 0x50, spill of s5 at 0x4C. My padding-array attempts moved sp88 to 0xEE and grew the frame to 0x130 (worse), so the locals must be sized to total 0xD0 exactly. Jump table jtbl_802558C8 differs because case block sizes differ, so it will fix itself once the body matches. Also the target keeps f20 (sdc1 $fs0) saved, i.e. a float is live across calls somewhere (maybe the case 23 product); not yet identified. Next step: try to make locals total 0xD0 without padding (e.g. drop padarr, declare sp88/spA8/spBC/spC0.. only, and pad only the 0x54-0x87 gap with one array), then fix s5/s2 register roles (target keeps arg0 in s2 and arg0+0x48 in s5, my version uses s3/s4 for them).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796658988.955449,
@@ -16282,7 +16282,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6e0514d1ba376678ba755fb0b709e5d14721a49e5308574a8dd8df95c443fadb"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Best candidate f4da5768122597158cac scores 1115 (was 2075): `u32 v;` instead of `s32 v;`, and the `if (v < 0) v = -1;` clamp removed. Target is IDO's unsigned float->int conversion: ctc1 RM=1, cvt.w.s, cfc1 check (andi 0x78), slow path sub 2^31 (lui 0x4f00) + cvt + OR 0x80000000, ctc1 restore; the target loads with lwc1 $f4 and the candidate uses $f0 (register order). Tried: inline `v=(u32)*(f32*)...` (1150, worse); `return (u8)v` (1115, no gain); reordering declarations (no gain). Next step: find how the FCSR-check sequence is emitted for (u32)f (try a local f32 declared after v, or a `-1` clamp via a separate variable) and compare the lwc1 register allocation.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796674260.644436,
@@ -16796,7 +16796,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6e0514d1ba376678ba755fb0b709e5d14721a49e5308574a8dd8df95c443fadb"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Not matched (best 1115, revision f4da5768122597158cac). Target is IDO float->unsigned conversion with FCSR save/restore: cfc1 t6 at entry, ctc1 RM=1, lwc1 into $f4, cvt.w.s $f6, cfc1 exception check (andi 0x78), slow path sub 2^31 (lui 0x4f00) + cvt + OR 0x80000000, bltz clamp on the fast-path result. Candidate lacks the entry cfc1 save and uses $f0/$f4 instead of $f4/$f6. Tried this session: s32 v with clamp (3935), u32 without clamp (1115, same), s32 no clamp (4215), (u8)v return (1115), early f<0 return (2795), local_repairs families assignment_at_use/target_constant/unsigned_conversion_width/float_hold_reuse/reload_temp_inline/reassigned_local_inline all worse. Next step: find a C shape that makes IDO save FCSR at entry (possibly a float-to-int conversion whose result is consumed as u8 in a separate path), and try declaring f as a separate value used twice to shift f into $f4.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796676084.515528,
@@ -18859,7 +18859,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "Rewrite with the 0xFF/0x51 guards and a local f32 temp (revision f5557d529c4c998d252b) scores 1240 under ido-7.1 -O2; saved best 960 is better. The target's pointer test is `lw a2,0x18(a1)` read early and branch `beqz a2` at the end (not a nested if), with the 0x1E8 store in the delay-slot-adjacent block. Neighbours mostly use -O1 (handoff note): a -O1 try is the untested next step: try_compiler(func, ido-7.1, \"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\") with the saved best source, and if it gets close, suggest() the profile for this function.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796685351.50458,
@@ -19189,7 +19189,7 @@
   "score_after": 85
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "Not matched. Best 1160 (rev 78997deeb8345a89a5d9, base-pointer form: s32 *base=&D_80283930; temp_v1=*base; else-branch uses *base*16). Target semantics: the loop's true branch uses the most recent load of D_80283930, so the else branch must RELOAD D_80283930 after the call (lui v1/lw v1 fresh), and the frame is 0x30 with only s0,s1,fs0(f20),ra saved (arg0 in s1, var_s0 in s0). Problem: IDO CSEs the &D_80283930 address (and the loaded value) across the call, forcing an extra callee-saved reg (s2/s3) and frame 0x38/0x40. Tried: plain direct global (1849), base pointer (1160), temp reassign in else (1635), volatile extern (no change, 1635), direct-multiply in else (1849). Next step: find a source form where the reload in the else branch does not CSE with the top read (e.g. reload via a separate helper or read D_80283930 through a different expression), or accept a structural mismatch. Note the m2c draft is semantically off because it uses a stale temp_v1 in the true branch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796688936.6903412,
@@ -21228,7 +21228,7 @@
   "score_after": 388
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Not matched. Best judged this session: the candidate as given (revision e4e3c21e07f66c9d094f) scores 2027, with the saved best at 1852 (revision 355de2e92a8ae78ebe44). The first mismatch is the frame: the target uses addiu sp,-0x10 with only fs0 saved, while the candidate spills two doubles (sdc1 f24/f22) and uses -0x20. Constants are loaded in a different order (target lui 0x437f then mtc1 into f14, the candidate loads 0x3f80 first). The target also has two identical half-bodies with the second using var_v0 clamped to 0xF8 inside a condition (v0-1 >= 0xF8), which the candidate models but IDO schedules differently. Next step: restructure so the 1.0f/0.0f/248.0f/255.0f constants are only three live float registers (use a single float temp for 1/248 and 0 rather than separate divides), then re-check the frame size before fixing registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796695116.022076,
@@ -22966,7 +22966,7 @@
   "score_after": 995
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Saved best 960 (-O2 profile). Neighbours mostly use -O1, and a -O1 draft scores 2365 with the current C. Next step: try_compiler(func, ido-7.1, \"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\") on a fresh C written for the target's pointer test (lw a2,0x18(a1) read early, beqz a2 at the end).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796698056.865309,
@@ -23882,7 +23882,7 @@
   "score_after": 995
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Saved best 960 (ido-7.1 -O2). Next step: a fresh C draft tested under -O1 via try_compiler (neighbours use -O1; the -O1 draft of the current C scored 2365, so write new C for the target's pointer test first: lw a2,0x18(a1) read early, beqz a2 at the end).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796766938.113564,
@@ -25452,7 +25452,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6e0514d1ba376678ba755fb0b709e5d14721a49e5308574a8dd8df95c443fadb"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Still 1115 (rev f4da5768122597158cac). Target is IDO (u32)f conversion with FCSR save/restore: entry cfc1 t6 (save), ctc1 RM=1 (v0=1), lwc1 $f4, cvt.w.s $f6, cfc1 check (andi 0x78); if overflow flagged: slow path sub.s 2^31 (lui 0x4f00 / mtc1), second cvt, cfc1 check (-1 on exception), mfc1 + lui 0x8000 + or; fast path: mfc1, bltz -> -1; tail: ctc1 t6 restore, andi 0xFF, return. Candidate uses $f0/$f4 instead of $f4/$f6 and lacks the entry cfc1. Tried this session (all worse): (s32)v<0 clamp (2075), f<0.0f clamp (2530), explicit `if (f>=2^31) v=(u32)(f-2^31)|0x80000000` after (u32)f (6130). Next step: write the body as the explicit slow-path IDO shape with `if (f >= 2147483648.0f)` as the FIRST branch (not after the cast) and keep the return type u8 / v u32; or check whether the caller uses the full u32 result (get_callers) so the return should be u32 rather than the &0xFF.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796772680.703587,
@@ -25959,7 +25959,7 @@
   "score_after": 360
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 1115 (rev f4da5768122597158cac) unchanged; no new compile this session. Target is IDO's float-to-u32 helper pattern with FCSR save/restore (cfc1 at entry, ctc1 RM=1, cvt.w.s, exception check andi 0x78, slow path subtracting 2^31 with lui 0x4f00 and OR 0x80000000, ctc1 restore, andi 0xFF). Candidate lacks the entry cfc1 and uses $f0/$f4 instead of $f4/$f6. Next step: check whether a sibling matched function already has this (u32)f conversion via find_similar, and copy its shape before rewriting.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796774423.017803,
@@ -26448,7 +26448,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Best stays 1115 (rev f4da5768122597158cac). Target is IDO's float->u32 sequence with FCSR save/restore: cfc1 t6 at entry, ctc1 with RM=1, cvt.w.s, cfc1 + andi 0x78 exception check (on exception result = -1), slow path sub.s 2^31 (lui 0x4f00) then second cvt.w.s and OR 0x80000000, ctc1 t6 restore, andi 0xFF. Tried this session: dropping the 'if (v<0)' guard with a plain 'return v & 0xFF' (still 1115, only register diffs; the candidate loses the bltz/bnel branch shape). Not yet tried: an explicit slow-path split `if (f >= 2147483648.0f)` with a second (u32) conversion, and the `-1` on exception written as a separate return. Next step: write the two-branch form with the 0x4F000000 constant as a float compare and check whether the bnel targets line up.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796775546.189609,
@@ -27646,7 +27646,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "Tried a fresh clean form this session (cnt local loaded from D_80283930 before loop, reloaded in else branch, s0 walk over D_80283530 with 16-byte stride, end pointer compare): scores 1635, worse than saved best 1160 (rev 78997deeb8345a89a5d9). Mismatch: target frame is 0x30 with only s0,s1,fs0 (ldc1 at 0x18) and ra saved; ours uses 0x38 with an extra s3 spill for the D_80283930 address, and the table base is CSE'd into s1 whereas target recomputes lui/addiu D_80283530 separately (lui t7 at loop head, lui t9 after the call). Also target keeps arg0 in s1 and the float arg2 in fs0 (double-aligned save). Next step: start from saved 1160 base-pointer form and write the address of D_80283530 twice (once in the true branch, once after the call) and make the float local a f32 so it lives in fs0 without an s3 address spill.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796780512.476377,
@@ -27943,7 +27943,7 @@
   "score_after": 995
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 960 under the function's -O2 profile. Neighbours mostly use -O1 and a -O1 draft of the current C scores 2365. Next step: write a fresh C for the target's pointer test (lw a2,0x18(a1) read early, beqz a2 at the end) and judge it with try_compiler at ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796781597.544727,
@@ -29545,7 +29545,7 @@
   "score_after": 388
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Not matched. The draft in the brief fails to compile unless `extern s16 D_8025C400;` is declared (the m2c draft and the handoff C reference it without a declaration). With the extern added, my rewrite (s16* var_a2 walking by 2/4 bytes) scores 2367, worse than the saved best 1852 (rev 355de2e9). Target frame is 0x10 with only fs0 saved; my version uses 0x20 with sdc1 f24/f22 spills. Constants 255.0f, 248.0f, 1.0f, 0.0f should be hoisted before the loop, and the target loads the 0xF8 clamp via addiu t1,zero,0xf8. Next step: recover saved_best (355de2e92a8ae78ebe44), keep its C, and remove the extra double-precision temporaries so the frame drops to 0x10; try a loop body that uses one clamp variable and a single shared 1.0f/248.0f constant.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796787227.13965,
@@ -32608,7 +32608,7 @@
   "score_after": 6878
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "Not matched. I wrote a clean plain-C rewrite of the 24-case u16 switch (revision a418c971af1414f6c54b, score 13862, worse than saved best 6899). Remaining gaps: target frame is 0xD0 vs ours 0x80; target has no 'spill' of several callee-saved regs (s2..s7, fp) that ours lacks; the ALEvent-like locals sp88 (s16 at 0x88), spBC (s16 at 0xBC) and spC0 (s32 at 0xC0, stored in cases 22/23) need to be a struct so frame and addiu $a1,$sp,0x88/0xBC match; case 0 in the target uses beql on arg0->0x18 with the default path in the delay slot. The jump table data also differs only because the case blocks are laid out differently. Next step: start from the saved best (6899) rather than this rewrite; first make the locals a single ALEvent-style struct (s16 type @0, s32 @4) to fix the 0xD0 frame, then reorder case 0 to the beql form.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796796708.73481,
@@ -33491,7 +33491,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:92f3d3a7145ff16edd43afb81f68dad7f19f8053b017e843e4482384f7737ffc"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Best stays 1115 (rev ee35e7cb8ce1f9ab7345 = plain f=*(f32*)(arg0+0x50); v=(u32)f; return v&0xFF). Compiling it reproduces IDO's own FCSR save/convert/exception sequence (cfc1/ctc1 RZ, cvt.w.s, andi 0x78, slow path sub.s 2^31 with lui 0x4f00), so the structure is close; remaining diffs are register/branch shape: target keeps f in $f4 and converts into $f6, ours f0/f4; bnel to 0x78 vs ours 0x74 (the -1 path is the bnel delay slot). Tried: s32 v with if (v<0) v=-1 (2075), (s32)v<0 form (2075), (s32)(u32)f with v<0 (2075). Next step: keep u32 v and write the -1 as an explicit `if (v == 0xFFFFFFFF)`-free branch structure, or add a second f32 local for the converted value so the allocator puts the load in f4 and the convert in f6.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796799037.039472,
@@ -33877,7 +33877,7 @@
   "score_after": 360
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending for capacity). Saved best 1115 (rev ee35e7cb8ce1f9ab7345) stands. Target is IDO's float-to-u32 sequence with FCSR save/restore (cfc1/ctc1 RM=1, cvt.w.s, exception check andi 0x78, slow path sub.s 2^31). Remaining diff: register and branch shape (f in $f4 vs ours $f0, bnel target 0x78 vs ours 0x74). Next step: try a two-stage conversion that keeps the first cvt result in a separate u32 before the 2^31 subtraction slow path, then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796800063.510241,
@@ -34249,7 +34249,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2fc4c695a0833a44905b19e1df54715bcfa60a77198948f83c1148203cab54ed"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not improved this session; saved best 1115 (rev ee35e7cb8ce1f9ab7345) left in place. Target is IDO's float->u32 sequence: cfc1/ctc1 RZ, cvt.w.s, exception-bit check (andi 0x78), slow path sub.s 2^31 with lui 0x4F000000, bltz on the s32 result returning -1 when negative, and an extra ctc1 restore on every return. The structure is produced by a (u32)/(s32) cast of an f32 with the v<0 test; the remaining mismatch is the branch shape (bnel to 0x78 vs ours 0x74) and register choice ($f4 vs $f0). Next step: try (s32)f with the sign test on the converted value as a separate statement, and move the slow-path subtraction into its own local f32 so it is computed after the exception check.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796801032.685997,
@@ -35993,7 +35993,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26175ce97eba400aa755a81ace2f76de78d0c25ddd01e9a0e95a5ff0effd0e2c"
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "Not matched. Best remains the saved 1160 (rev 78997deeb8345a89a5d9); my clean variant (d0f839932153ce9999b2, direct D_80283930 reads, else-branch reload) scored 1635: frame 0x38 with an extra s3 holding &D_80283930 (CSE of the address), arg0 copied to s2, and the loop uses s1/s0 swapped. Volatile reload and (s32) cast variants gave 1635 (no change). Target: frame 0x30, saves s0,s1,fs0(ldc1 0x18),ra; arg1 homed at 0x34 (unused); `lui v1/lw v1,%lo` loads D_80283930 directly; loop uses s0 pointer (step 0x10) and the else branch re-loads D_80283930 fresh. Next step: take 78997deeb8345a89a5d9 and remove the s3 address CSE by reading D_80283930 through a separate per-branch expression, aiming for a 0x30 frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796805553.854817,
@@ -36513,7 +36513,7 @@
   "score_after": 995
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 960 at revision a4b4b14979492d4d3f85 (ido-7.1 -O2). Neighbours mostly use -O1; a -O1 draft of the current C scores 2365. Next step: write a fresh C for the target's pointer test (lw a2,0x18(a1) read early, beqz a2 at the end) and judge it with try_compiler at ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796807123.72804,
@@ -36909,7 +36909,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 960 at a4b4b14979492d4d3f85 under -O2. Neighbours use -O1; try a fresh -O1 draft via try_compiler first (see brief). Next step: write fresh C for the target's pointer test (lw a2,0x18(a1) read early, beqz a2 at the end) and judge it with try_compiler at ido-7.1 -O1.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796808163.47859,
@@ -39056,7 +39056,7 @@
   "score_after": 388
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (effort budget nearly used). The saved best is rev 355de2e92a8ae78ebe44 (score 1852); the current candidate is worse (2027). The first mismatch is the frame: the target uses addiu sp,-0x10 with only fs0 saved, while the candidate spills two doubles (sdc1 f24/f22) and uses -0x20. The constants load in a different order (target lui 0x437f then mtc1 into f14). The C needs `extern s16 D_8025C400;` to compile. Next step: from 355de2e9, remove the second set of temporaries so only one f32 (var_fv1) is live across the loop, which should drop the saved doubles.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796813991.8242571,
@@ -41978,7 +41978,7 @@
   "score_after": 6878
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "Not matched. Tried a clean plain-C rewrite of the 24-case u16 switch (do { switch; ret = alEvtqNextEvent(); arg0[0x28]=ret; } while (ret==0); arg0[0x1C]+=ret;) at -O2: score 9947 (revision ee7849840e77bd9b7107), worse than saved best 6899. Also tried -O1 on the saved-best C: 51814, so -O1 is not the answer. Remaining differences: target frame 0xD0 (ra 0x44, fp 0x40, s7 0x3c, s6 0x38, s5 0x34, s4 0x30, s3 0x2c, s2 0x28, s1 0x24, s0 0x20, f20 0x18), ours 0x98 with fewer saved regs, so the target keeps many more values live across the calls (likely more temporaries per case, or struct-like locals). Linker reports jtbl_802558C8 data differs, which is expected once the case bodies differ. Next step: recover saved_best, then reshape the case bodies so that the loop-carried values (arg0, var_s5 = arg0+0x48, sp50 = arg0+0x38) stay in s registers. Try compile_patch on the case 16/17 loops first, since the target shows them as separate loops with lw/sw on 0x64.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796821619.982743,
@@ -43027,7 +43027,7 @@
   "score_after": 362
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending session for capacity. Saved best 1115 (rev ee35e7cb8ce1f9ab7345) stands. Target is IDO float->u32 with FCSR save/restore (cfc1/ctc1 RM), cvt.w.s, exception check andi 0x78, slow path sub.s 2^31 with lui 0x4F000000. Next step: start from the saved best and fix the f register ($f4 target vs $f0 ours) and the bnel target.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796825989.623465,
@@ -44059,7 +44059,7 @@
   "score_after": 85
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "Not matched. Saved best remains 1160 (rev 78997deeb8345a89a5d9). This session: (a) clean walk with separate cnt, else-branch reload and end pointer (rev 1a6b4d0db989ecc3fb9f) scores 1635: frame 0x38 with extra s3 holding &D_80283930 (IDO CSEs the global's address across the call), and arg0 copied to s2 instead of s1. (b) Same with a fresh D_80283930 read in the else-branch and no cnt variable (1849, frame 0x40, extra s4). (c) volatile reads (*(volatile s32*)&D_80283930) in either place still give 1635: the address CSE persists. Target keeps lui/lw folded per access and rematerialises D_80283530's lui inside the loop (t7 for then-branch, t9 for else), which our form does not reproduce. Target frame 0x30 saves s0,s1,fs0(sdc1 0x18),ra; a1 spilled at 0x34. Next step: try a form where the loop walks s0 and the then-branch address is computed from a fresh &D_80283530 expression in the same block (e.g. end = (char*)&D_80283530[0] + cnt*16), to stop the s3/s4 address CSE, or accept the 1160 permuter result.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796828419.276837,
@@ -44351,7 +44351,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "Not matched. Saved best 960 at a4b4b14979492d4d3f85 (-O2) remains best. Tried: clean -O2 rewrite (arg0[8]/arg0[9] tests, temp_v0=arg0+4, lw a2 read before the NULL test, shifts via temp_v0[8]/[7]/[9]) scores 1145 at 9be681016abe: wrong order (target loads a2 only after the two lbu's, and the 0x1E8 constant is materialised before beqz a2 and shared by both paths). -O1 via try_compiler of the same clean C: 2985 (wrong structure entirely), so -O2 stays. Next step: start from the 960 source and only reorder: make the NULL test on a2 happen after the mtc1 (value computed first, return store by a2 test), keeping 0x1E8 as a common temp t8.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796829353.6279821,
@@ -45416,7 +45416,7 @@
   "score_after": 362
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; saved best 1115 (rev ee35e7cb8ce1f9ab7345) stands. Next step: start from that best and address the f-register mismatch ($f4 target vs $f0 ours) and the bnel on the FCSR restore path.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796832076.196119,
@@ -45987,7 +45987,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6e0514d1ba376678ba755fb0b709e5d14721a49e5308574a8dd8df95c443fadb"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for capacity. Saved best 1115 (rev ee35e7cb8ce1f9ab7345) stands. Target is an IDO float->u32 with FCSR save/restore (cfc1/ctc1 RM), cvt.w.s, exception check andi 0x78, and a slow path sub.s 2^31 with lui 0x4F000000. Next step: start from the saved best and fix the f-register mismatch ($f4 target vs $f0 ours) and the bnel on the FCSR restore path.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796833097.068993,
@@ -47103,7 +47103,7 @@
   "score_after": 995
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 960 at rev a4b4b14979492d4d3f85 (-O2). Next step: as the brief says, try a fresh -O1 draft with try_compiler first, then the pointer test ordering: lw a2,0x18(a1) read early with beqz a2 at the end.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796835589.3058188,
@@ -48550,7 +48550,7 @@
   "score_after": 388
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked to end this session. Nothing new compiled this claim. Best is rev 355de2e92a8ae78ebe44 (score 1852). The current candidate scores worse (2027, and 2367 with the extern added). The frame is the first mismatch: the target is addiu sp,-0x10 with only fs0 saved, and our version spills doubles f24/f22 with a 0x20 frame. The constants load in a different order. Next step: keep a single f32 temp for the division result and avoid the second 0xF9 branch copy, so the frame drops to 0x10. Declare `extern s16 D_8025C400;` first so the draft compiles.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796838391.280472,
@@ -49317,7 +49317,7 @@
   "score_after": 995
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 960 at a4b4b14979492d4d3f85 (-O2) remains best. Neighbours suggest -O1; a fresh -O1 draft scored 2365 on the earlier C. Next step: write a fresh -O2 C in the target's load order (a2 read after the two lbu's, 0x1E8 materialised before beqz a2), and only then test -O1 via try_compiler.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796840043.817674,
@@ -50700,7 +50700,7 @@
   "score_after": 388
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this claim (session capacity). Start from saved best rev 355de2e92a8ae78ebe44 (score 1852); the current draft is worse (2027). The first mismatch is the frame: target is addiu sp,-0x10 with only fs0 saved, while the candidate spills doubles f24/f22 with a 0x20 frame. Next step: remove the float temporaries that force f22/f24 live (fewer simultaneous f32 locals, e.g. compute var_fv1 inline) and re-check the frame with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796842752.8482828,
@@ -53740,7 +53740,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ca8d0ad4259b10dae0d99d33bf16c5a760ba60e0a4b91a6e68d5d4ab71b07cd"
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: stopping for effort budget. No compile was run. The handoff notes already record the failed rewrites (clean switch rewrite 9947/13862, -O1 51814). The m2c draft has many casts and a leftover 'loop_goto_1' construct. Next step: rebuild the switch as a plain do-while over alEvtqNextEvent with the frame locals sp88 (s16), spBC (s16) and spC0 (s32) declared as a struct at the right offsets. Target frame is 0xD0 with s2..s7 and fp saved.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796849396.417609,
@@ -55934,7 +55934,7 @@
   "score_after": 388
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Not matched. Best candidate rev 46bc02dab49a2133249b (score 1832; saved best 355de2e92a8ae78ebe44 was 1852 in history, rechecked 2027). Change that helped: `if ((var_v0 - 1) >= (0xF9 - 1))` -> `if (var_v0 >= 0xF9)` in the second half (target uses slti v0,0xF9 on the clamped v0). Remaining first mismatch: frame. Target is addiu sp,-0x10 saving only fs0 ($f20 = 1.0f constant held across loop); candidate spills $f22/$f24 with 0x20 frame, because too many float temporaries (var_fv1_2/3/4, fa0 temps) are live at once and constants 255/248/0/1 get hoisted to extra FP regs. A from-scratch rewrite with a single fv1/fa0 pair scored 2387 (also 0x20 frame). Failed: spill_normalization/stack_padding local repairs (no applicable proposals); merging var_fv1_3/4 into var_fv1_2 patch batch was rejected (anchor mismatch). Next step: rewrite the loop body so only one f32 temp per half is live, e.g. declare fv1 inside each half and avoid the temp_fa0 variables, then compare frame with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796854418.573845,
@@ -58858,7 +58858,7 @@
   "score_after": 22798
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget this session. Saved best scores 6899 (6739 under ido-5.3 -O2). Neighbours suggest -O1 but a -O1 draft scored 51324 earlier. The C is a 24-case switch over the u16 event type at arg0+0x38, with an alEvtqNextEvent do/while loop. Its m2c form has a loop_goto_1 construct and undeclared D_80255928. Next step: rebuild as a plain do { switch; ret = alEvtqNextEvent(...); arg0[0x28] = ret; } while (ret == 0); arg0[0x1C] += ret, with D_80255928 declared, and check the frame against the target's 0xD0. Not compiled in this session.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796865770.086252,
@@ -59997,7 +59997,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c370de5e411ea089646407d76f3c6b95993d74e63d297fdc415aba484234a00f"
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; nothing compiled this claim. Best is rev 46bc02dab49a2133249b (score 1832 per handoff). Earlier note: the draft needs `extern s16 D_8025C400;`. Target frame is 0x10 saving only fs0 ($f20 = 1.0f held across the loop); the handoff rewrite with s16* walking and sdc1 spills used 0x20 and scored worse. Next step: write the loop so 1.0f is a single local held across iterations and the only stack use is one fs0 spill, then fix the stores to s16.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796869251.631061,
@@ -60317,7 +60317,7 @@
   "score_after": 91
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget). Brief: best 1832 at rev 46bc02dab49a2133249b. Remaining first mismatch is the frame: target is addiu sp,-0x10 saving only fs0 ($f20 = 1.0f held across the loop); the draft uses a larger frame. Next step: hoist the 1.0f constant into one local held across the loop and drop the second f32 temporary so only $f20 is spilled.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796870172.149169,
@@ -63386,7 +63386,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:60e4e96356df1ae69a90915a15bda385d23ed08028d5413bfefb1515fcfa7e27"
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "Not matched. Best stays the saved 6899. Dropping the unused __repair_unused_frame_0 local gives 6910 (frame 0xc8 vs target 0xd0, 82.4%). The target's jump-table data differs (jtbl_802558C8: entries at 0x802558CB onward mismatch), so the case-label grouping of the 24-way switch must be fixed before the frame matters. Remaining structure is the m2c draft's goto loop_goto_1 and the extra saved-fp/s7/s6 spills (target has 0xd0 frame with sw s5 at 0x34, ra at 0x44). Next step: rebuild the switch as a plain do-while over alEvtqNextEvent with the case order matching the jump table, then check the frame.\nRemoved unused __repair_unused_frame_0 local.\nScore 6899 -> 6910 (worse); frame 0xc8 vs 0xd0; jtbl_802558C8 data mismatch at 0x802558CB.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796877042.199753,
@@ -66219,7 +66219,7 @@
   "score_after": 13366
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). Handoff: the brief's saved C needs `extern s16 D_8025C400;` to compile. Target frame is 0x10 saving only fs0 (1.0f held across the loop), so the next step is one hoisted 1.0f local and no sdc1 spills; the 0x20-frame rewrite scored worse (2367 vs 1852). Next step: compile the saved best (rev 46bc02dab49a2133249b) with the extern added and check the frame via the first diff row before changing the loop body.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796958988.454782,
@@ -66511,7 +66511,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e2054a93412788857a095b30fa97fb40ae17dc24341ca7ebd7dda1e151518af"
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Not matched. Best stays the saved candidate (score 1827, rev 54b8d7197291), which needs `extern s16 D_8025C400;`. Tried hoisting 1.0f into one local `one` used in both divide-guards (rev 9c7fad48430904cefedc): worse, 2286. Target keeps three constants in registers across the loop (fa1=255.0, ft4=248.0, fs0=1.0, ft5=0.0 from mtc1 $zero) with only fs0 saved, frame 0x10; the local-constant version gets a 0x20 frame with extra sdc1/ldc1 spills. Structure (single clamp per half, second clamp reloads 0xF8/248 into fv0 only in the clamped branch) already matches the target. Next step: keep the saved 1827 source and try reducing live float values, e.g. compute `(s32)(fv1*255)` in the same expression as the store, or write the 1-fv0 in the first guard as `(1 - var_fv0)` int form to match the second half; check frame via try_local_repairs on the saved revision.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796959945.8671029,
@@ -66752,7 +66752,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e2054a93412788857a095b30fa97fb40ae17dc24341ca7ebd7dda1e151518af"
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Best stays 1827 (rev 010203ec38d53b5bcd37 / 54b8d7). Target frame is addiu sp,-0x10 saving only fs0 (1.0f held across loop, sdc1 $f20,8($sp)); 255.0f lives in $f14 (fa1), 248.0f in $f16, 0.0 in $f10. Ours spills f20/f22/f24 (frame 0x20) and puts 255 in $f16. Tried: splitting into fewer temporaries (rev 6824378, score 2387, worse); hoisting 1.0f into one local (cb130b7, still 1827, same diff). Next step: write the loop with only the fs0 constant live: e.g. compute both halves via one shared static helper-free expression so there are no var_fv1_3/var_fv1_4 duplicates; or try_local_repairs spill_normalization/stack_padding on rev cb130b7.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796960905.730288,
@@ -67285,7 +67285,7 @@
   "score_after": 85
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget). Saved best 1160 (rev 78997deeb8345a89a5d9) stays. Clean variants (direct D_80283930 reads, else-branch reload) score 1635 with an extra s3 holding &D_80283930. Next step: keep the saved 1160 source and try local repairs on the loop-variable order (s0/s1 swap) rather than rewriting the global reads.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796992658.1364732,
@@ -67868,7 +67868,7 @@
   "score_after": 85
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 1160 (rev 78997deeb8345a89a5d9) stays. Clean variants score 1635 (extra s3 holding &D_80283930). Next step: local repairs on loop-variable order (s0/s1 swap) from the saved 1160 source.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796995266.248113,
@@ -68563,7 +68563,7 @@
   "score_after": 85
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget). Saved best 1160 (rev 78997deeb8345a89a5d9) stays; the current m2c draft in the brief fails to compile (D_80283930/D_80283530 undefined; use gPendingRecordCount and gPendingRecordTable directly). Clean variants with direct reads scored 1635 with an extra s3 for &D_80283930. Next step: from saved 1160, try local repairs on the loop-variable order (s0/s1 swap), as the previous handoff says.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796999485.9799528,
@@ -68859,7 +68859,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session context nearly exhausted). Saved best 1160 (rev 78997deeb8345a89a5d9) stays; the m2c draft fails to compile (D_80283930/D_80283530 undefined) so use gPendingRecordCount and gPendingRecordTable directly. Clean direct-read variants scored 1635 (extra s3 holding &D_80283930). Next step: from the saved 1160 source, try local repairs on the loop-variable order (s0/s1 swap) and whether var_v0 should be computed from a fresh load of gPendingRecordCount.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797001166.682229,
@@ -70061,7 +70061,7 @@
   "score_after": 91
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run on this claim. Saved best 1827 (rev 010203ec38d53b5bcd37) is the baseline. The target frame is 0x10 and saves only $f20 (1.0f held across the loop), with 255.0f in $f14, 248.0f in $f16 and 0.0 in $f10. Ours spills f20/f22/f24 (frame 0x20) and puts 255 in $f16. Splitting the temporaries scored worse (2387). Next step: keep one hoisted 1.0f local, drop the extra f22/f24 temporaries, and compile before changing the 255/248 constant order. The saved C needs `extern s16 gFadeRampLut;` (the draft's D_8025C400 is undefined).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797009063.7639658,
@@ -71873,7 +71873,7 @@
   "score_after": 6249
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, ending early); no compile. Per the brief, neighbours look like -O1: try a fresh draft with try_compiler(ido-7.1, -O1) before tuning the -O2 C. Next step: strip the __repair_*/__fence_arg0 wrappers and goto loop_goto_1, and fix the jump-table case grouping (jtbl_802558C8 mismatch).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797013644.443501,
@@ -73702,7 +73702,7 @@
   "score_after": 91
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Tried a flattened rewrite (single temps fa/fb/fv0/fv1, p pointer, p[-1] store, i/a/b ints, rev 6aa0f5d1): scored 2882, worse than saved best 1827. Diff: target frame is 0x10 saving only $f20 (1.0f held in $f20 across loop, lui 0x3f80 / mtc1 into $f20 early); ours spills $f20/$f22/$f24 (frame 0x20) and loads 1.0f into $f22/$f24 separately. Target loads 255.0f into $f14 and 248.0f into $f16 and 0.0 into $f10. Next step: keep the saved-best (1827) C, but hoist a single `f32 one = 1.0f;` used for both (1.0f - fv0) and (fv0 == 1.0f) compare, and try making the divisor 248.0f a single hoisted local, to cut the extra 1.0f reloads and drop the $f22/$f24 spills.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797018547.320884,
@@ -74172,7 +74172,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:577d903a4bd46c95a32c8ba7f5a9242d586ea3c024b7da3d34aa76f6465aae73"
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best remains 1827 (rev 010203ec38d53b5bcd37). Target frame is 0x10 and saves only $f20 (1.0f held across the loop), with 255.0f in $f14, 248.0f in $f16 and 0.0 in $f10. The current C spills f20/f22/f24 (frame 0x20). Next step: write 1.0f as a single constant held in one register across the loop and use the 255.0f / 248.0f constants directly, so IDO keeps only $f20 live; check the frame size (0x10) before registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797019469.2907982,
@@ -76062,7 +76062,7 @@
   "score_after": 100
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "Clean direct-read variant (gPendingRecordCount read directly, no __base pointer, *(f32*)(var_s0+8) etc.) scored 1849, worse than saved best 1160. Its frame is 0x40 with an extra s4 holding &gPendingRecordCount; target is 0x30 with lui v1 reads and no s4. Next step: from saved best (rev 78997deeb8345a89a5d9), keep reads through a plain s32 local and avoid the second address-holding register, to get the 0x30 frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797029274.3457541,
@@ -76408,7 +76408,7 @@
   "score_after": 91
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (a compile_patch anchor failed on whitespace). Target: 0x100-step loop over gFadeRampLut (s16 pairs), computes ratio f = (clamp(i)/248 - clamp(v0)/248), uses fs0 (=1.0f) across loop with bc1fl branch-likely pairs and a div.s; frame should be 0x10 saving only $f20 per prior notes. Structure is unusual (branch-likely c.eq.s after c.lt.s with mov.s delay), so C with fewer temporaries may be needed. Saved best 1827 (rev 010203ec38d53b5bcd37) is from a prior session. Next step: from saved_best, replace the 1.0f comparisons with a single local `f32 one = 1.0f;` and check whether the bc1fl pattern appears when the (var_fv0 == 1.0f) branch is written as a ternary.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797030439.118964,
@@ -77989,7 +77989,7 @@
   "score_after": 6249
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session (low effort budget). Saved best remains 6899 under ido-7.1 (6739 under ido-5.3 per earlier record). The candidate is still a raw m2c draft full of __repair_* wrappers, a goto loop_goto_1 and a 24-way switch whose case grouping is wrong (jtbl_802558C8 mismatch). Next step: rewrite cleanly as a while/switch loop without repair wrappers, group the case labels to match the jump table, then try_compiler(ido-5.3 or ido-7.1, -O1) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797034011.533333,
@@ -78509,7 +78509,7 @@
   "score_after": 100
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context nearly exhausted). Saved best 1160 at rev 78997deeb8345a89a5d9 (per earlier handoff). Target frame 0x30; direct-read variants give 0x40 frame with extra s4/s3 address register. Next step: start from saved best, keep the record-table reads through one s32 local so no second address register is held, then check frame size first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797034994.047018,
@@ -78887,7 +78887,7 @@
   "score_after": 91
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Not matched. Target: frame 0x10, only $f20 (fs0=1.0f) saved; constants hoisted: 255.0f in $f14 (fa1), 248.0f in $f16 (ft4), 0.0f in $f18 (ft5), 1.0f in $f20. Structure of the C (clamp v0 persisting, fv0==1.0f ternary, bc1fl pairs) matches the asm. Every candidate I tried gets frame 0x20 and saves f22/f24 because the compiler keeps extra float temps live across the loop, and 1.0f/0.0f are loaded into different regs. Best this session: revision caaa464cb031c148cc89 (score 2512, clamp_copy_locals variant); saved best 1827 remains the recorded best. Tried: several rewrites (separate x/a3 vars, merged r/f1 temp) scored 2882-3177; local repairs gave 2512 at best. Next step: try to make the 0.0f not a separate live constant (e.g. write the 'fa0 < fv0' case as assignment of fa0-fv0 clamp or use a single f32 temp for both results) so the float live set is only {fv0, fa0, 1.0f} and frame drops to 0x10.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797035664.81985,
@@ -79045,7 +79045,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26175ce97eba400aa755a81ace2f76de78d0c25ddd01e9a0e95a5ff0effd0e2c"
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "Not matched. Best current: rev 82bc43a640fa1b2aca99 score 1635 (saved best 1160 is a messy repair loop). Target frame 0x30 saves only s0,s1,ra,fs0 (sdc1 0x18), no s2/s3/s4. Structure that works: count read once at top into s32 temp_v1; if-branch uses temp_v1*0x10+gPendingRecordTable; else-branch call then re-read gPendingRecordCount into temp_v1 (so temp_v1 is not live across the call). Problem left: IDO CSEs &gPendingRecordCount into an s-reg (lui s3 + addiu s3 + sw s3 spill, frame 0x38) where target does fresh lui v1 / lw v1,%lo(sym)(v1) each time, and gPendingRecordTable address is also kept in s1 instead of recomputed (target uses lui t7/lui t9 per branch). Variants tried with no gain: volatile read (1659), inner-block temp (1635), extra pad local (1635), dropping the __base pointer (1849 with frame 0x40). Next step: find a source form where the global address is not hoisted across the call (e.g. read the count via a separate expression in each branch, or write the table pointer inline in each branch as gPendingRecordTable + n*16 with no shared temp), and check frame is 0x30 before anything else.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797036231.889858,
@@ -79480,7 +79480,7 @@
   "score_after": 91
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn: session context nearly used. Start from the saved best (score 1827 per the prior handoff), not this draft. Target: frame 0x10 saving only $f20 (1.0f); constants 255.0f, 248.0f and 0.0f hoisted into $f14/$f16/$f18. Every candidate tried gets frame 0x20 and saves f22/f24. Next step: hoist the 1.0f/0.0f/248.0f constants into f32 locals declared before the loop so IDO keeps them in $f20/$f18/$f16.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797037082.320939,
@@ -81434,7 +81434,7 @@
   "score_after": 6249
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "Rewrote cleanly (no __repair_* wrappers, no goto) at revision 7092d6100dc0aceb7634: score 22535, worse than saved best 6899. Compile shows frame size mismatch (target addiu sp,-0xd0; mine -0x90) and the saved registers differ; the target keeps extra locals (likely spC0 and a second f32/s16 temp, which I dropped). Jump table jtbl_802558C8 mismatch: 24 entries, case-to-address grouping wrong (target entry0 = 0x...0d60, mine 0x...0d68). Next step: re-add the missing locals (s32 *spC0; f32 spA8 used by cases 22/23) so the frame reaches 0xd0, then fix case order by reading the 24 jtbl words from the ROM (read_data jtbl_802558C8) and matching each word to its case label.\nClean rewrite of the 24-case switch with local temps and no repair wrappers\nScore 22535 vs saved 6899; frame -0x90 vs target -0xd0; jump-table words differ",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797041768.3062668,
@@ -82367,7 +82367,7 @@
   "score_after": 6249
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget is used up, so I released without a compile. Nothing new verified. Saved best is 6899 under ido-7.1 and 6739 under ido-5.3. The draft is raw m2c with __repair_* wrappers, a goto loop_goto_1, and a 24-way switch whose case grouping is wrong (jtbl_802558C8 mismatch). The target frame is addiu sp,-0xd0 and the draft's is -0x90. Neighbours use -O1: a -O1 draft scored 51324, so keep -O2 for now. Next step: rewrite cleanly as a single switch with no goto, add back the extra locals (spC0 and a second f32/s16 temp), then compile once and fix the jump-table grouping.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797043407.457309,
@@ -83146,7 +83146,7 @@
   "score_after": 362
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session effort budget nearly used). Saved best 1115 at rev ee35e7cb8ce1f9ab7345; the current machine draft is not a match. Target is an IDO float-to-u32 with FCSR save/restore (cfc1/ctc1 rounding mode), cvt.w.s, the andi 0x78 exception check, and a slow path doing sub.s 2^31 (lui 0x4F000000). Next step: start from the saved best and fix the $f4 vs $f0 register mismatch and the bnel on the FCSR restore path.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797074172.9060612,
@@ -83972,7 +83972,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session allowance nearly used). Start from the saved best (rev 78997deeb8345a89a5d9, historical 1160) or current 82bc43a640fa1b2aca99 (1635). Target frame 0x30 saves only s0,s1,ra,fs0; the candidate's direct record-table reads give a 0x40 frame and an extra s3/s4 address register. Next step: keep the gPendingRecordCount read through one s32 local so no second address register is held across the call.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797075337.241197,
@@ -84229,7 +84229,7 @@
   "score_after": 995
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "Best now 470 at revision 46d16cd6bb0b74513f85 (-O2). Key change: declare temp_a2 read after the byte loads and move 0x1E8 into a temp_t8 before the null-check branch. Target order: lbu t6,8(v0); lbu t8,7(v0); lw a2,0x18(a1); sll t7,t6,8; lbu t6,9(v0); ... mtc1; addiu t8,0x1E8; beqz a2. Tried moving the a2 read between the two byte loads: worse (570). Remaining diffs: register allocation and a2 load order; the compiler still gives the a2 load to a1 and the 0x1E8 to t4. Next step: try -O1 via try_compiler as the neighbours suggest, or try statement order with the 0x1E8 store before the branch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797075824.04317,
@@ -85482,7 +85482,7 @@
   "score_after": 388
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Start from the saved best (score 1827), not the draft here. Target frame 0x10 saving only $f20 (1.0f); constants 255.0f/248.0f/0.0f hoisted into f14/f16/f18. Previous attempts get frame 0x20 and save f22/f24. Next step: hoist the 1.0f/0.0f/248.0f constants into locals declared before the loop so they stay in registers, and drop the extra float temps (temp_fa0_2, var_fv1_3) to shrink the frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797077581.233077,
@@ -87601,7 +87601,7 @@
   "score_after": 362
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, no compile. Saved best 1115 at rev ee35e7cb8ce1f9ab7345 stands. Target is an IDO float-to-u32 with FCSR save/restore (cfc1/ctc1 rounding mode), cvt.w.s, andi 0x78 exception check, and a slow path doing sub.s 2^31 (lui 0x4F000000). Next step: start from the saved best and fix the f-register mismatch first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797080798.492705,
@@ -88245,7 +88245,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6e0514d1ba376678ba755fb0b709e5d14721a49e5308574a8dd8df95c443fadb"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Compiled the draft (rev f4da5768122597158cac, 1115, same as saved best). Target: lwc1 f4,0x50(a0); cvt.w.s f6,f4; mfc1 v0,f6; if v0 != 0 bnel to tail; mtc1 at,f6 + sub.s f6,f4,f6 for values >= 2^31 (lui 0x4F000000 slow path), cvt.w.s f6,f6; mfc1; ctc1 rounding FCSR save/restore; andi t7,v0,0xff then move v0,t7 at return. Ours uses f0/f4 and andi into v0 directly; the float-register choice and the andi destination differ, plus the FCSR path (cfc1/ctc1, bltz) is not matched. Not tried further this session. Next step: from saved best, rename the float local so IDO allocates f4 for the loaded value (e.g. load into a local declared after the u32 temp), and write the return as `u32 r = v & 0xFF; return r;` to get the t7 temp.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797081762.937429,
@@ -89053,7 +89053,7 @@
   "score_after": 85
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile on this claim. Saved best 1160 (rev 78997deeb8345a89a5d9) and current 1635 (rev 82bc43a640fa1b2aca99) both stand. Target frame 0x30 saves only s0, s1, ra, fs0 (sdc1 at 0x18), with no s2/s3/s4. Next step: from rev 82bc43a640fa1b2aca99, keep the count read once into s32 temp_v1 at the top, and re-read gPendingRecordCount into temp_v1 in the else branch after the call so no temp is live across the call. Then run try_local_repairs on the register diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797083064.136889,
@@ -89607,7 +89607,7 @@
   "score_after": 85
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Saved best 1160 (rev 78997deeb8345a89a5d9); current 1635 (rev 82bc43a640fa1b2aca99). Target frame 0x30 saves only s0, s1, ra, fs0; candidate needs extra s3/s4 address registers. Next step: keep the gPendingRecordCount read in one s32 temp at the top, and re-check the record-table pointer loop on the saved best.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797084042.510562,
@@ -89771,7 +89771,7 @@
   "score_after": 120
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used. Saved best 470 at rev 46d16cd6bb0b74513f85 under the -O2 profile. Neighbours mostly use -O1 (fresh -O1 draft scored 2365, so C needs retuning for that level). Next step: try_compiler with the ido-7.1 -O1 profile on the saved C, then tune the load order (a2 read after the two lbu's, 0x1E8 materialised before beqz a2).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797084202.862968,
@@ -90237,7 +90237,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:351245727453eeff13ef611ce3f813f226ab5e8390aef63176a480dccbdfbc61"
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried try_compiler ido-7.1 -O1 on the saved -O2 C: score 2700, much worse (extra stack spills, different branch layout). The -O1 profile is not the right one for this function; keep -O2 (saved best 470 at rev 46d16cd6bb0b74513f85). Remaining diffs under -O2 are register allocation and the position of the a2 load relative to the byte loads. Next step: under -O2, try compile_variants on the saved revision that moves the arg1+0x18 load to just before the `temp_v0` byte loads, and compare the 470 baseline with the stack-spill-free variant (no temp2 stored to sp).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797085138.189908,
@@ -92114,7 +92114,7 @@
   "score_after": 110
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "No match. Saved best 1827 (rev 4dbbde579ea9561b4f30) stays best. Local repairs this session: variants 1-5 no change (1827); variant 6 (flip the 1.0f branch) worse at 2417. Rewrite with cleaner scalar locals and the 0.0f/1.0f branches inlined scored 7995 (worse). Target frame is 0x10 and saves only $f20 (1.0f); candidates get 0x20 and save f22/f24. Target loop keeps constants in $f14/$f16/$f18 and the loop index in $v1 with the table pointer in $a2. Next step: write the loop with the 255.0f scale and 248.0f divisor as hoisted locals declared before the do-loop, so the constants stay live in registers and the frame shrinks to 0x10.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797088398.01091,
@@ -92750,7 +92750,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (low-effort budget). Start from saved best rev 4dbbde579ea9561b4f30 (1827), not the draft. Target frame is 0x10 saving only $f20 (1.0f); the candidate gets 0x20 and saves f22/f24. Next step: hoist 1.0f, 0.0f and 248.0f constants into locals declared before the loop so they live in $f14/$f16/$f18, then check whether the frame drops to 0x10.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797089301.9129112,
@@ -94519,7 +94519,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9f8a1b9427e586a191e75555040998b80474c9f1d6b9caa1c298c31535033ca"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Not matched (best saved 1115, the `u32 v = (u32)f; if (v < 0) v = -1; return v & 0xFF;` form, whose sign check is dropped for u32). Target logic, decoded: IDO's f32->u32 sequence. It saves FCSR (cfc1 t6), sets RM=1 (RZ), does cvt.w.s, checks cause/flag bits (andi 0x78). If clear, it takes the int result and returns -1 when it is negative (bltz), else v&0xFF. If set, it recomputes (f - 2^31) with a second cvt, restores FCSR, ORs 0x80000000 and returns v&0xFF, or returns -1 if the second conversion also flagged. Tried: signed `(s32)v < 0` -> return 0xFF (2030), signed `(s32)v<0` -> v=-1 (2075). Neither gets the second-conversion path or the 0x80000000 OR. Next step: write the 2^31 fallback explicitly (`if (f >= 2147483648.0f)` style split) and check whether IDO emits the flag-check branch around it; the -1 paths map to the flag checks, not to a signed compare.",
   "by": "claude-haiku-61",
   "created_at": 1797178505.599802,
@@ -94998,7 +94998,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc80514ae667332690150f0e319a2e7abc1262eadc420d87030967c7a5f66793"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "No match. Best 1115 (rev 446dbd34430b429fe574): f = *(f32*)(arg0+0x50); v = (u32)f; if (v < 0) v = -1; return v & 0xFF. The (u32) cast gives the ctc1/cfc1 (round-toward-zero, cause mask 0x78) sequence. Remaining differences: float register choice ($f4 target, $f0 ours) and control flow: the target does bnel on the cause flags with addiu -1 in the delay slot, then restores FCSR (ctc1) on two separate return paths. Signed (s32)v < 0 test: 2075 (wrong branches). Cannot express the FCSR cause check in plain C; the 1115 form is the partial baseline. Next step: try compiler_experiments on the (u32)float cast under ido-7.1 -O2 (is the cause check from a different cast, e.g. a helper), or leave as partial.",
   "by": "claude-haiku-60",
   "created_at": 1797179854.469058,
@@ -95994,7 +95994,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ebec54ef73b31ac4b1baacbf948ec64cceda1757b6c70aca8b0bc8c1bd9f663d"
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "Best this session: saved best 1160 (m2c draft) stands; my variants (arg1 used, cached table pointer) scored 1849 and used s2-s4. Next step: keep the count read once into an s32 temp, avoid extra live variables; use the global name inside each expression.",
   "by": "claude-haiku-60",
   "created_at": 1797189731.761279,
@@ -96199,7 +96199,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5cbbd5a3e72f6af0f79ec021d4e63003b1a5b6f10210a365e3c50c4ec16c363"
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "Saved -O2 C (320, 89.3%): recompiled with the temp_t8 and pointer reloaded inline. Pointer local temp_a2 read after the byte loads (a63abb5b3c9895ec60e0): 570, worse. ido-7.1 -O1 on the same C: 2890.\n320 unchanged. The first remaining diff is the byte-load schedule: target does lbu t6,8(v0), lbu t8,7(v0), lw a2,0x18(a1), then sll/or; ours does the 8-byte load, sll, the 7-byte load, then the pointer load. Source-order changes did not move the scheduling.",
   "by": "claude-haiku-61",
   "created_at": 1797191249.125649,
@@ -97346,7 +97346,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "Tried 3 variants this session, none beat saved best 1160: (a) candidate with temp_v1 cached count (1849, uses s4 + 0x40 frame); (b) temp_v1 reloaded after the call (1635, 0x38 frame, count address kept in s3 via lui/addiu); (c) no temp, gPendingRecordCount used directly (1635). Target: frame 0x30, saves only s0,s1,ra,fs0 (arg2 held in fs0 via mtc1, spilled sdc1 0x18); count loaded into $v1 with lui/lw; no callee-saved register holds the count address. The extra s3/s4 comes from keeping the global's address live. Next step: try a form where the count is only read via `lw` in expressions not reused across the call (e.g. a loop-local count in s-less temp) and check whether arg2 being a float compare drives the fs0 save.",
   "by": "claude-haiku-61",
   "created_at": 1797196493.240378,
@@ -97373,7 +97373,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f193f50306e56dd19e0c07b35969c102b620a631f2364a5c44c835378f99a8b4"
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "Best 320 (same as saved; rev 0d9ac34add4cc11b509c or 54b2d018 family). Target order: lbu b8(v0)->t6; lbu b7(v0)->t8; lw a2,0x18(a1) (between the byte loads and the first sll); sll t7,t6,8; lbu b9->t6; sll t9,t8,16; or t8,t9,t7; or v1,t8,t6; mtc1; addiu t8,0x1e8; beqz a2; ... mul.s f0 (temp) first. Tried, all worse: single-expression (b8<<8)|(b7<<16)|b9 = 330; (b7<<16)|(b8<<8)|b9 = 330; hoisting lw a2 before byte loads = 470; separate hi temp = 570; swapping mul operands = 320 (no change). Next step: the byte expression needs an intermediate (b8<<8) held in its own register while the lw happens; try writing the pointer load as a separate statement after the second byte load, e.g. read arg1->0x18 into a local between the two temp2 statements.",
   "by": "claude-haiku-60",
   "created_at": 1797196604.120727,
@@ -99100,7 +99100,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e4de33782c061b918ab5327b2fde8aee8c7fb0b348467b5b092987898853176"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Not attempted this session (claimed in a batch, released unworked to keep the lease budget for functions with a clearer route). Saved best 1115 remains. Next step: unchanged from previous handoff: reproduce IDO's f32->u32 sequence (cfc1 save, RM=1 via ctc1, cvt.w.s, cause/flag test andi 0x78, bltz on the int result, else recompute f-2^31). Try compiler_experiments for the unsigned-conversion lowering before writing more C.",
   "by": "claude-haiku-61",
   "created_at": 1797268475.603246,
@@ -99225,7 +99225,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dbe09f344119bd9590f7e28bfdfcedddf05a9eac7d925eb5aafbd6b331d0b065"
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Tried this session: (a) current candidate rev 25784d23dbd0 = 1355; (b) same C with 1.0f/0.0f/248.0f literals inlined instead of locals (rev 9bca02d209b1) = 1355, no change. Target materializes 0xf8 via addiu $v0,$zero,0xf8 twice and does mtc1 into $f8, and uses slti $at,$v0,0xf9 for the clamp; the candidate uses a bnez-based branch instead. So the diff is in how the clamp (v>=0xF9 -> 0xF8) is compiled, not just register names. Next step: rewrite the clamp as `if (v0 > 0xF8) v0 = 0xF8;` (i.e. slti-style compare with 0xF9 constant form) on the v0 path only, leave the loop structure alone, and check whether the branch becomes beq/bnez matching. Do not reuse the 1827 saved rev as a start; it is older.",
   "by": "claude-haiku-61",
   "created_at": 1797272072.292075,
@@ -102359,7 +102359,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ca8d0ad4259b10dae0d99d33bf16c5a760ba60e0a4b91a6e68d5d4ab71b07cd"
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "Not matched. Clean rewrites: -O1 scores 54110; -O2 (rev a6afacab9a3b42f4f551) scores 16211, worse than saved best 6775 (rev 31a355ecb6394c1e48d9). Problems: frame -0x78 vs target -0xd0; jtbl_802558C8 differs from ROM (case order). Next: restore saved best, fix frame layout first (sp88 s16 at 0x88, spA8 f32 at 0xa8, spBC at 0xbc), then the case order so the jump table matches ROM.",
   "by": "claude-haiku-61",
   "created_at": 1797288807.274953,
@@ -103103,7 +103103,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:70edef41e168731164afd0e428c7a8cbeff8aec176ceb4dca96f326d8a281b94"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "No match. Best stays 1115 (u8 return, u32 v = (u32)f, return v & 0xFF). The target wraps the conversion in FCSR control: ctc1 rounding mode to RZ (v0=1), cfc1 + andi 0x78 cause-bit test, then a -1 fallback on fault, and it uses 0x4f000000 (2^31) with sub.s then or 0x80000000. Tried: s32 cast + (s32)v<0 (3980 stub); u32 with (s32)v<0 (2175); explicit if (f < 2^31) split (4705, stub-like). None reproduces the ctc1/cfc1 sequence, which the C form does not emit. Next step: check whether a sibling conversion helper in the game (search_flags / find_similar on the ctc1 pattern) already matches; if none, this likely needs a compiler-builtin source form. Not not_c: the code is compiled C from the IDO runtime, so the form is unknown rather than hand-written asm.",
   "by": "claude-haiku-61",
   "created_at": 1797328482.392308,
@@ -103217,7 +103217,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:70edef41e168731164afd0e428c7a8cbeff8aec176ceb4dca96f326d8a281b94"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Not matched; saved best 1115 (u32 cast version) still stands. Target is an IDO float\u2192u8 conversion: sets FCSR rounding to RZ (ctc1 $v0=1), cvt.w.s of *(f32*)(arg0+0x50), reads cause bits (andi 0x78), and on overflow falls to a second path that subtracts 0x4F000000 (2^31), converts, and ORs 0x80000000. Negative results become -1 (0xFF after the u8 mask). One fresh try this session: `s32 v = (s32) f; if (v < 0) v = -1; return (u8) v;` emitted a bare trunc.w.s and only 9 instructions (score 3935): it lacks the FCSR dance, so the (s32) cast is not the source form. Next step: keep the u32 form of the saved best (`v = (u32) f`) and only vary the return/mask (u8 return vs `v & 0xFF`), since the 2^31 subtraction path is what IDO emits for an unsigned cast.",
   "by": "claude-haiku-61",
   "created_at": 1797329979.287365,
@@ -103712,7 +103712,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2bbe443bb3e019e0bc98116f7401f7c2f83931446ae7e21d722294e1f68f7d2a"
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: the claim was queued behind the others and I stopped at the effort budget. The saved best (1160) is unchanged. Next step: start from the saved best, and check the frame (target 0x30, saves s0,s1,ra,fs0) before changing the count-loop locals.",
   "by": "claude-haiku-61",
   "created_at": 1797342063.160966,
@@ -103863,7 +103863,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3d2db12e4914a4ae03be497aadc49bf36b7a1e44509242ce1d2f9373c1bedbca"
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "Best stays 320 (saved: temp2 = temp_v0[8] << 8; temp2 |= temp_v0[7] << 16; then temp=(f32)(temp2|temp_v0[9]); if (arg1[6]!=0) arg1[9]=(s32)(temp*((f32*)arg1[6])[5]) else arg1[9]=0x1E8). Tried: single-expression (b8<<8)|(b7<<16) (325), hoisting a2 load into a local (575), swapping mul operands (325, no change). Remaining diffs: target loads byte 8 first into $t6 and loads a2 between byte loads; the candidate loads byte 7 first. Next step: write the two byte loads in order b8 then b7 with a2 = arg1[6] read between them (u8 b8 = temp_v0[8]; temp2 = b8<<8; a2 = ...; temp2 |= temp_v0[7]<<16), keeping the 320 layout.",
   "by": "claude-haiku-61",
   "created_at": 1797345203.921483,
@@ -104893,7 +104893,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dbe09f344119bd9590f7e28bfdfcedddf05a9eac7d925eb5aafbd6b331d0b065"
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Not matched. Best is 1355 (same as saved). Remaining diff: the target's clamp uses `addiu $v0,$zero,0xf8` twice with `mtc1` into $f8 and `slti $at,$v0,0xf9`, and loads gFadeRampLut into $a2 before the loop; the candidate uses a bnez branch and puts the pointer in $v1. Hoisting the 1.0f/0.0f/248.0f constants into locals did not change the score. Register-level diffs follow from the clamp shape.\nCurrent C with the pointer declared before v1 and the clamp rewritten as two separate if/else stores of 0xF8.\nUnchanged score 1355; diff is register allocation and the clamp branch shape.",
   "by": "claude-haiku-61",
   "created_at": 1797351631.9117901,
@@ -105898,7 +105898,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Not matched (saved best 1115). Target is a float->u32-style conversion that sets FCSR RM=RZ (ctc1 $v0=1) around cvt.w.s, tests cause bits (andi 0x78) for overflow, and on overflow recomputes f-2^31 with RM=1 and ORs 0x80000000. Source splits with (s32) casts score 4765: the compiler emits trunc.w.s with no FCSR save/restore and no cause test, so the C cannot reach this shape. Next step: only a compiler lowering that inserts cfc1/ctc1 around the conversion could match; try compiler_experiments on unsigned float conversion first.",
   "by": "claude-haiku-61",
   "created_at": 1797367658.594385,
@@ -106247,7 +106247,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26175ce97eba400aa755a81ace2f76de78d0c25ddd01e9a0e95a5ff0effd0e2c"
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "Best kept: revision 41c1937d2eda4a9ace03 scores 1635 here (saved historical 1160 from another source, not reverified). Correct signature: `void func_80232004(s32 arg0, s32 arg1, f32 arg2)`. arg2 arrives in $a2 and is moved with mtc1, so do NOT write `*(f32*)&arg2` (spill, scores 2498). Loop shape: if count>0 do { if (arg2 <= p->f8) end=table+count*16; else { func_80232EE0(arg0, *(s32*)p, *(u16*)(p+6), *(u8*)(p+4), 0); count=gPendingRecordCount; end=table+count*16; } p+=16; } while ((u32)p < (u32)end). Remaining problem: target frame 0x30 saves only s0,s1,f20 and ra; ours keeps &gPendingRecordCount in a saved reg ($s3), giving frame 0x38 and an extra sw. Tried this session: no local count at all, reading the global directly in both branches (still 1635, $s3 address reg still used). Next step: stop IDO CSE of the global address across the call, e.g. have the else branch read the count through a separate helper-free expression or reorder so the first read is after the call; check the frame reaches 0x30 before tuning registers.",
   "by": "claude-haiku-61",
   "created_at": 1797368746.99563,
@@ -107390,7 +107390,7 @@
   "score_after": 388
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Best saved C scores 1140 (rev 205bb7237ce5361e0f41): `s32 v0 = (s32)(arg0*255.0f);` moved above `s16 *p = &gFadeRampLut;` and `s32 v1 = 0;`. Remaining diff: target keeps pointer in $a2 (lui/addiu $a2), v1 in $v1, and its first clamp uses `slti $at,$v0,0xf9; bnez; or $a0,$v1,$zero` in the delay slot. Candidate puts pointer in $v1 and v1 in $a0, and the second clamp (`addiu $t1,$zero,0xf8` x2 in target) is shaped differently. Tried this session and worse: inlining fb/clamp shape (1635, bnel appears); declaring i as s16 (1825, compile-valid); dropping i with v1 clamp (compile error). try_local_repairs on 205bb7 retained baseline (no variant beat 1140). Next step: try a source where the pointer is declared after the v1 loop variable and the second clamp reuses v1 directly, or try compiler_experiments on the register-allocation family.",
   "by": "claude-haiku-61",
   "created_at": 1797379810.933696,
@@ -110095,7 +110095,7 @@
   "score_after": 6249
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "Not matched. Best saved 6775 (rev 31a355ecb6394c1e48d9). My clean switch rewrite (rev 10fe8e20102cf30de7b9) scores 13777: frame -0x80 vs target -0xd0, and the target keeps more callee-saved spills (s0-s7, fp, ra). Blocking issue: jtbl_802558C8 entries differ from ROM (case-to-label mapping; ROM starts 0d60/12cc/1074, ours 0d68/1284/1044), reported as a linker diagnostic, so no register-level tweak can match until the case order is right. Next step: reorder switch cases to match the jump table entries, then add locals to reach frame -0xd0 before touching registers.\nclean switch rewrite (rev 10fe8e20102cf30de7b9), scored 13777, worse than saved 6775\nframe -0x80 vs target -0xd0; jump-table entries differ from ROM",
   "by": "claude-haiku-61",
   "created_at": 1797392244.40559,
@@ -112142,7 +112142,7 @@
   "score_after": 388
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Saved best remains rev 205bb7237ce5361e0f41 (score 1140). Tried this session, all no better: (a) first-block clamp on `i` instead of `v1` (rev aab580f9ec7528ba1252) = 1140; (b) separate clamp temporaries c0/c1 with ternaries (rev dcbfafa14b750b945f24) = 2495, worse: target computes the float index from an int conversion in a different order (cvt.s.w/mtc1 of 0xF8 into the float path), and the candidate's ternary form introduces extra `b` branches. Target is 94 insns; best candidate 85. Next step: restore rev 205bb7237ce5361e0f41 and rewrite the loop as a single clamp that writes the index with `v0`-derived values before the first mtc1, or consider that the two `0xf8` clamps may come from a shared int-to-float expression evaluated once per iteration.",
   "by": "claude-haiku-61",
   "created_at": 1797398698.818997,
@@ -114778,7 +114778,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ca8d0ad4259b10dae0d99d33bf16c5a760ba60e0a4b91a6e68d5d4ab71b07cd"
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "claude-haiku-61, this session: not matched. Compiled the saved best (rev 31a355ecb6394c1e48d9, score 6775) and six local repairs: best stays 6775. Variant 1 (s16 cast on __vsVol result) scores 7265, variant 3 6810, variant 6 7420. Blocking issue: the linker reports jtbl_802558C8 differs from ROM (ours 80 24 0d 6c, ROM starts 0d60/12cc/1074), so the case-to-label mapping is wrong and register-level tweaks can't fix it. Frame is 0xd0 in target but the candidate adds extra fp/s6/s7 spills. Next step: rebuild the switch from scratch with the case bodies in the order the jump table names, then fix the frame.",
   "by": "claude-haiku-61",
   "created_at": 1797407366.769267,
@@ -115431,7 +115431,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Best stays at 1140 (rev 205bb7237ce5361e0f41). Four variants this session gave no change: clamping i instead of v1; simpler clamp; shared s32 lim=0xF8 (rev a90f6351612ba70341a6). Separate clamp temporaries scored 2495. Diff is loop register and clamp structure. Next step: restructure so the target's two clamp-compare-divide blocks are generated in the same order (two mtc1 $a0,$f4 and two addiu $t1,$zero,0xf8); compute both float indices before either division.\nFour variants at 1140, no change; separate clamp temporaries gave 2495.\nNo improvement in 4 compiles.",
   "by": "claude-haiku-61",
   "created_at": 1797409653.049015,
@@ -116670,7 +116670,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:70edef41e168731164afd0e428c7a8cbeff8aec176ceb4dca96f326d8a281b94"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "Cannot get closer from C: the best is 1115 (72.8%), revision 446dbd34430b429fe574. The target needs ctc1 (set FCSR RM=RZ) around cvt.w.s, a cause-bit test (andi 0x78) and an overflow path that subtracts 2^31 under RM=1 and ORs 0x80000000. Plain (u32)/(s32) casts compile to a bare trunc.w.s with no FCSR save/restore or cause test (score 4765 in earlier sessions), and no C source I tried produced ctc1. Next step: a person should decide whether this is an IDO float-to-unsigned lowering that needs a special construct, or a boundary/data issue.",
   "by": "claude-haiku-61",
   "created_at": 1797413854.510818,
@@ -117142,7 +117142,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26175ce97eba400aa755a81ace2f76de78d0c25ddd01e9a0e95a5ff0effd0e2c"
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "Not matched. Best kept 1160 is the m2c draft (historical). Target: frame 0x30, saves s0, s1, fs0(sdc1 f20). The global count is re-read with lui/lw each use, and table address is rebuilt, so IDO does not CSE the &gPendingRecordCount address. My versions that hold the count in a local (1635) or hold &gPendingRecordCount in a pointer (1849) kept the address in a saved reg (s3/s4), which adds stack. Tried: count local (1635), count pointer (1849). Next step: find a source form where the global is read directly each time without a live pointer; check whether the 0x10 loop stride and the \"end\" pointer are an arg-dependent expression.",
   "by": "claude-haiku-61",
   "created_at": 1797415247.775737,
@@ -117319,7 +117319,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:4233b7a678c5028b1134f55842a7182e551aec9a6ef128dd7f95b78545a1daaf"
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "Not matched; saved best 320 stands. Profile is -O2, not -O1: try_compiler at -O1 gives 2690 with stack spills the target does not have, so the neighbour -O1 hint does not fit. Tried at -O2: a2 = arg1[0x18] loaded between the byte loads (570, worse: move a2,a1 extra and wrong register order). Next step: from the saved 320 C, change only the byte-combine order so that lbu of byte 8 goes to t6 first and lw a2 sits between the byte 7 load and the first sll.",
   "by": "claude-haiku-61",
   "created_at": 1797416093.054208,
@@ -117497,7 +117497,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:05974a489b70875eceb4f582ced3dedd4847100285be5fe92773ece7fcb17ba6"
  },
  {
-  "function": "func_8031829C",
+  "function": "getObjFloat50AsByte",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Carries the existing handoff: saved best 1115 (the float->u32 conversion needs ctc1 RM=RZ, cause-bit test andi 0x78, and an overflow path that subtracts 2^31; plain casts give trunc.w.s with no FCSR handling). Next step: only a compiler lowering that emits ctc1 would match; check search_flags or try_compiler before more C attempts.",
   "by": "claude-haiku-61",
   "created_at": 1797417254.989828,
@@ -117800,7 +117800,7 @@
   "score_after": 100
  },
  {
-  "function": "func_80232004",
+  "function": "drawPendingRecordsBelowDepth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed in a batch but not attempted in this session (effort budget ended). No analysis recorded; start from the brief.",
   "by": "claude-haiku-61",
   "created_at": 1797418204.17312,
@@ -117948,7 +117948,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03eccdee8d0b8e01e4a5dad3c4de5199a3e78db0997e110cb8af80a645a6d585"
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "Not matched; saved best 320 (rev 048b2b6e62c6b044946c). -O1 gives 2690, so the -O2 profile stands. Tried: a2 loaded at the top of the inner block (470, worse); temp_t8 local kept as in the saved C (320, unchanged). Remaining diffs: target loads byte 8 into $t6 first and loads arg1[6] between the byte loads; candidate uses $v1 and loads a2 after the combine. Next step: write the two byte loads as separate statements in the order byte8, byte7, byte9 with a u8 temporary per byte, so IDO allocates $t6/$t8 for them.",
   "by": "claude-haiku-61",
   "created_at": 1797418539.455272,
@@ -118902,7 +118902,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dbe09f344119bd9590f7e28bfdfcedddf05a9eac7d925eb5aafbd6b331d0b065"
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Still 1140 (saved best rev 205bb7237ce5361e0f41). Declaration-order variant (v1 declared before v0 and p) gave 1355, worse. Target hoists two `addiu ...,0xf8` and two `mtc1` of the clamped index, which suggests the source clamp is written in a different form. Next step: try one shared clamped index used by both divisions, with the clamp written as a single expression in both places.",
   "by": "claude-haiku-61",
   "created_at": 1797422331.620633,
@@ -120472,7 +120472,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:83121169cc8c58a91afe70a11736b524ae42c164dab3b0bcea0eba317a76e441"
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16561 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 22496 under its own settings (the saved C: 6715); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797553226.717459,
@@ -121359,7 +121359,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fbc0e5bc6f4ca99d5e2cd9cdacadaf1e9196b4b76fe9d2868607b616bbb0a15c"
  },
  {
-  "function": "func_80240CFC",
+  "function": "seqpProcessEvents",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16561 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 22496 under its own settings (the saved C: 6715); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797749006.539788,
@@ -121623,7 +121623,7 @@
   "score_after": 388
  },
  {
-  "function": "func_8021CD80",
+  "function": "buildFadeRampLut",
   "text": "Not matched. Saved best 1140 (rev 205bb7237ce5361e0f41) still stands. One fresh rewrite this claim (explicit if/else blocks, p[1] store, i clamp in each half) scored 1605 (rev 4fa6a027df43ce3aed62), worse.\n\nDiffs in that rewrite: the target's first clamp is a single `bnez` skip (slti v0,0xF9 then addiu v0,0xF8), while mine emits `bnel`. The target also moves i with `move $a0,$v1` and uses $v1 as the loop counter for the second slti. Registers differ throughout: the target puts the gFadeRampLut base in $a2, and I put it in $v1.\n\nNext step: start from the saved best and only change the first clamp to the target's form: `if (v0 >= 0xF9) v0 = 0xF8;` followed by the division, with no else branch on the fv == one test. Then check whether the $a2 base register and `move $a0,$v1` order come out right.",
   "by": "claude-haiku-60",
   "created_at": 1797780815.023144,
@@ -123799,7 +123799,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8024023C",
+  "function": "seqpHandleMetaEvent",
   "text": "Conclusive SDK match: func_8024023C (0x8024023C..0x802402B4, 120 bytes) is unmodified libultra src/audio/seqplayer.c static void __handleMetaMsg(ALSeqPlayer *seqp, ALEvent *event). Compiling ultralib-source/src/audio/seqplayer.c unmodified with ido-5.3 -c -O3 -mips2 -G 0 -non_shared -Xcpluscomm -D_LANGUAGE_C -D_FINALROM -DNDEBUG -DBUILD_VERSION=7 emits all 120 bytes byte-for-byte identically at .text+0x55c..0x5d4 (directly between __postNextSeqEvent at +0x480/0x80240160 and __vsPan at +0x5d4/0x802402B4, both already marked asm/libultra). Standalone C cannot match because IDO -O3 IPRA on this static function swaps its argument registers ($a0=event, $a1=seqp) and restricts its temp pool to $t6-$t9 (and omits its ELF symbol from .symtab, which is why the SDK scanner missed it). Setting aside via propose_change(action=set_aside_sdk, apply=true).",
   "by": "manual-53f421847d304e3e",
   "created_at": 1797815756.7574909,
@@ -131281,5 +131281,14 @@
   "score_before": 7079,
   "score_after": 0,
   "handoff_inputs": "38d3ded26b55b76d7cf3124544c7734149609264a736154a77d6d18cfd5ec8ff:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:c16f49e677495e2871f99c190c9c64c004f88beb1d5eafc9f981720e122e5454"
+ },
+ {
+  "function": "seqpProcessEvents",
+  "text": "Matched with alSeqpProcessNextEvent in MULTI RACING's C under its own profile, ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797897559.41092,
+  "score_before": 6715,
+  "score_after": 0,
+  "handoff_inputs": "38d3ded26b55b76d7cf3124544c7734149609264a736154a77d6d18cfd5ec8ff:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:da274acc83e6f538b058fed869879f45cc9e557af786b3d6c2741acd6c861c53"
  }
 ]

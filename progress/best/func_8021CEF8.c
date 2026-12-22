@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021CD80(f32);         /* extern */
+M2C_UNK buildFadeRampLut(f32);         /* extern */
 M2C_UNK setFadeFog(f32);         /* extern */
 M2C_UNK debugPrintf(); /* extern */
 extern void *chanState;
@@ -108,7 +108,7 @@ loop_3:
         } else {
             M2C_FIELD(temp_s1, f32 *, 0x3C) = temp_fs0;
             M2C_FIELD(temp_s1, M2C_UNK **, 0x40) = &gFadeRampLut;
-            func_8021CD80(temp_fs0);
+            buildFadeRampLut(temp_fs0);
         }
         goto loop_3;
     case 4:
