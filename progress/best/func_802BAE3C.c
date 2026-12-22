@@ -24,7 +24,7 @@ M2C_UNK applySpriteProps(); /* extern */
 f32 absFloat(f32);                             /* extern */
 M2C_UNK projectPointByMtx(M2C_UNK *, f32 *, f32 *, M2C_UNK *, f32, f32, f32); /* extern */
 M2C_UNK func_802B459C(s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_802BBCB4(void *, M2C_UNK32, M2C_UNK *, f32 *, f32 *); /* extern */
+M2C_UNK projectTimedNodePoint(void *, M2C_UNK32, M2C_UNK *, f32 *, f32 *); /* extern */
 M2C_UNK mtxGetPosAndAngles(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f32 *, M2C_UNK *); /* extern */
 f32 calcAngularDistance(M2C_UNK *, M2C_UNK *);            /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
@@ -301,7 +301,7 @@ block_34:
         sp148 += var_fv0;
         if (D_80326868 == 0) {
             math_mtx4Identity(&sp78);
-            func_802BBCB4(arg0, arg1, &sp1A4, &sp268, &sp264);
+            projectTimedNodePoint(arg0, arg1, &sp1A4, &sp268, &sp264);
         } else {
             D_80326868 = 0;
         }

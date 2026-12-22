@@ -31,11 +31,11 @@ s32 setEmitterVolumeIfValid(s32, s32 *, s32);     /* extern */
 s32 setMixerChannelGain(s32, s32 *, s32);     /* extern */
 s32 sumVarArgs(s32, s32);                /* extern */
 extern u8 sGameMode;
-extern s32 D_8032AA94;
+extern s32 gMenuButtonMasksP1;
 extern s32 D_8032AA98;
 extern s32 D_8032AA9C;
 extern s32 D_8032AAA0;
-extern s32 D_8032AAC8;
+extern s32 gMenuButtonMasksP2;
 extern s32 D_8032AACC;
 extern s32 D_8032AAD0;
 extern s32 D_8032AAD4;
@@ -272,17 +272,17 @@ void func_802E327C(u8 *arg0_in, f32 arg1, f32 arg2) {
             {
                 if (((((Rec_func_802E327C_arg0 *) arg0)->m20) & 0xFF) == 0)
                 {
-                    var_s0_2 = D_8032AA94;
+                    var_s0_2 = gMenuButtonMasksP1;
                 }
                 else
                 {
                     if (((((Rec_func_802E327C_arg0 *) arg0)->m20) & 0xFF) == 1)
                     {
-                        var_s0_2 = D_8032AAC8;
+                        var_s0_2 = gMenuButtonMasksP2;
                     }
                     else
                     {
-                        var_s0_2 = D_8032AA94;
+                        var_s0_2 = gMenuButtonMasksP1;
                     }
                 }
                 if ((testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_2) != 0) && ((((Rec_func_802E327C_arg0 *) arg0)->m64C) == 2))
@@ -438,17 +438,17 @@ block_65:
     }
     if (((((Rec_func_802E327C_arg0 *) arg0)->m20) & 0xFF) == 0)
     {
-        var_s0_7 = D_8032AA94;
+        var_s0_7 = gMenuButtonMasksP1;
     }
     else
     {
         if (((((Rec_func_802E327C_arg0 *) arg0)->m20) & 0xFF) == 1)
         {
-            var_s0_7 = D_8032AAC8;
+            var_s0_7 = gMenuButtonMasksP2;
         }
         else
         {
-            var_s0_7 = D_8032AA94;
+            var_s0_7 = gMenuButtonMasksP1;
         }
     }
     if (testStateFlags((((Rec_func_802E327C_arg0 *) arg0)->m20), var_s0_7) != 0)

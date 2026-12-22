@@ -2,8 +2,8 @@ extern char D_80327014[];
 extern char D_8032705C[];
 extern char D_803270A4[];
 extern s32 D_803270BC;
-extern char D_8032AA94[];
-extern char D_8032AAC8[];
+extern char gMenuButtonMasksP1[];
+extern char gMenuButtonMasksP2[];
 void func_802C9E90(void *arg0_in)
 {
   s32 wide_sum;
@@ -55,17 +55,17 @@ void func_802C9E90(void *arg0_in)
     temp_a1 = temp;
     if (temp_a1 == 0)
     {
-      temp2 = *((s32 *) (((s8 *) D_8032AA94) + var_a2));
+      temp2 = *((s32 *) (((s8 *) gMenuButtonMasksP1) + var_a2));
       var_v1 = temp2;
     }
     else
       if (temp_a1 == 1)
     {
-      var_v1 = *((s32 *) (((s8 *) D_8032AAC8) + var_a2));
+      var_v1 = *((s32 *) (((s8 *) gMenuButtonMasksP2) + var_a2));
     }
     else
     {
-      var_v1 = *((s32 *) (((s8 *) D_8032AA94) + var_a2));
+      var_v1 = *((s32 *) (((s8 *) gMenuButtonMasksP1) + var_a2));
     }
     *((s32 *) (((char *) var_a3) + 0x38)) = var_v1;
     var_a1 = (*(s32 *)((s8 *)D_803270A4 + 0x18));

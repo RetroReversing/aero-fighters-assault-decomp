@@ -1,5 +1,5 @@
-extern void *D_8032AA94;
-extern void *D_8032AAC8;
+extern void *gMenuButtonMasksP1;
+extern void *gMenuButtonMasksP2;
 extern u8 menuCursorFlags[];
 extern u8 D_80348B58[];
 extern u8 gEntityFlags[];
@@ -37,8 +37,8 @@ void func_8030BFA0(s32);
             *(s32 *)(menuCursorFlags + 0x38) = 0;
             *(s32 *)(menuCursorFlags + 0x40) = 0;
             *(s8 *)(menuCursorFlags + 0x66) = 0;
-            initPadButtonMasks(&D_8032AA94);
-            initPadButtonMasks(&D_8032AAC8);
+            initPadButtonMasks(&gMenuButtonMasksP1);
+            initPadButtonMasks(&gMenuButtonMasksP2);
             func_8030BFA0(0);
             resetMainMenu(menu);
             state = **(u8 **)((s8 *)menu + 0x28);

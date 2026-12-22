@@ -32,7 +32,7 @@ s32 appendGfxWindowSetup(s32);                         /* extern */
 s32 setGfxWindowScissor(s32);                         /* extern */
 s32 memsetBytes(s32 *, s32, s32);     /* extern */
 s32 func_8022E044(void *);                      /* extern */
-s32 func_80231EE0(); /* extern */
+s32 drawPendingRecords(); /* extern */
 s32 drawPendingRecordsBelowDepth(void *, void *, f32);         /* extern */
 s32 func_802320B4(void *, u8);                  /* extern */
 s32 drawSpritePool();                            /* extern */
@@ -213,7 +213,7 @@ void func_80205FA0(s32 arg0) {
             sp80[4] = temp_ft5;
             setChanRegion((s32) ((s32) temp_s0 - (s32) chanRecords) / 728, temp_ft4 * temp_fv1, temp_ft5 * temp_fv1, sp80[3] * (&temp_fv1)[0], sp80[2] * temp_fv1, temp_fa0 * temp_fv1, sp80[0]);
             uploadModelMtx(sp30);
-            func_80231EE0(temp_s0, spA0, sp80[6]);
+            drawPendingRecords(temp_s0, spA0, sp80[6]);
             setFadeFog(0);
             sp74[1] = gPendingEntryCountA;
             sortPendingEntries();
@@ -231,7 +231,7 @@ void func_80205FA0(s32 arg0) {
             drawPendingEntries(temp_s0, 1, 0.0f, sp80[6] - (((Rec_func_80205FA0 *) spA0)->m24));
         } else {
             if (spA0 != NULL) {
-                func_80231EE0(*(void **)&sFadeBlendThreshold, temp_s0, M2C_BITS_F32(spA0), 0);
+                drawPendingRecords(*(void **)&sFadeBlendThreshold, temp_s0, M2C_BITS_F32(spA0), 0);
             }
             sortPendingEntries();
             drawPendingEntries(temp_s0, 0, -1.0f, 1e12f);

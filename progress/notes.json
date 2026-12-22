@@ -6911,7 +6911,7 @@
   "score_after": 1560
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "Profile probe: this saved C scores 1290 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 1640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796474130.450859,
@@ -7029,6 +7029,14 @@
   "created_at": 1796474305.588106,
   "score_before": 2893,
   "score_after": 2229
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "Profile probe: this saved C scores 3128 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 3562 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474320.038385,
+  "score_before": 3562,
+  "score_after": 3128
  },
  {
   "function": "func_8031E6E4",
@@ -8817,7 +8825,7 @@
   "score_after": 1760
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. Saved C scores 1290 under ido-5.3 (1640 under its own profile); not exact. The draft walks a circular list via offset 0x4C from the pointer at 0x220, tests arg1 against f32 fields 0 and 4, calls func_802CF148 with 6 output floats, then divides two dot products. Next step: try the saved C under ido-5.3 with try_compiler as the handoff says, then check the loop shape against the asm.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796641419.89677,
@@ -9388,7 +9396,7 @@
   "score_after": 465
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Best measured candidate 2f703260cbcdaaa5d347 (score 2002). Real fix found: func_802CB998 takes (void *, u8) \u2014 target passes arg0 in a0 and 0x89 in a1 (delay slot lbu). Remaining diff: stack frame 0x30 vs target 0x28 (target's only stack local is the byte at 0x20, used as sp20 spill around both calls; ours puts it at 0x22/0x27 with a bigger frame), and var_a3 lands in a2 instead of a3 (regalloc). Tried: s32 temp_v0 (frame 0x38, worse), dropping temp_v0 (2457, worse), s32 sp20/var_a3 (2712 worse), removing sp20 entirely (compile error/worse). Next step: try rewriting the 0x20 spill so only var_a3 is live across the first call (e.g. store sp20 only in the second || arm), or find what adds 8 bytes to the frame; also try the m2c shape with arg0 kept as s0 via a `u8 *p = arg0` alias.\nReplaced u8 temp_v0 with s32; removed temp_v0 entirely; s32 sp20/var_a3; pad variables; removed sp20 statement\nFrame size stays 0x30 (target 0x28) with u8 temp_v0; s32 variants grow frame to 0x38; removing temp_v0 gives 2457",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796645399.3171468,
@@ -9967,7 +9975,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7c443496b4e70cb5b446734a1eaf5aab5bd018f93bd962debdbf0c687cfc6366"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "Clean rewrite (revision 6e0766b960f3ff850134, score 1989; saved best 1224 is from the older messy candidate with __repair_rows/fence hacks). Structure matches: do-while loop over 16-byte records at D_80283530 guarded by D_80283930>0, f32 compare at +8 selects end=D_80283530+n*16, else calls func_80232EE0(arg0,*(p+0),*(u16)(p+6),*(u8)(p+4),1) then D_8025BEB8[(*(p+0)-*(arg1+0x28))/76]=1 and reloads n. Remaining mismatch: IDO hoists &D_80283930 into s7 (frame 0x48, extra sw s7) while target re-materializes lui $v1,%hi(D_80283930) at top and after the call, with no hoisted base; target also has s1=&D_8025BEB8, s2=76, s3=1 hoisted. Tried: n local vs global reads, end via &D_80283530[n*16], declaration reorder: all 1989, no change. try_local_repairs families exhausted. Next step: find a source shape that stops address CSE of D_80283930 across the call (e.g. reading it via a non-hoisted pointer per use), and get frame to 0x40 with s0..s5 only.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796648851.541883,
@@ -10520,6 +10528,15 @@
   "score_before": 3117,
   "score_after": 1972,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Not matched. Best valid attempt is the saved 1679 (revision 4e9c64618d6b57895a3d scores 1714). Structure is a varargs-style walker: it reads 4-byte-aligned argument words from &arg1 and switches on the type code (cases 0..9, with case 0 falling into the default). Two problems remain. (1) Frame: target is 0x38 with ra at 0x2C and s0..s5 at 0x14..0x28, and our saved slots sit 8 bytes higher, so the 'var_s0' local is probably not the first stack slot. (2) The jump table: the link reports jtbl_802530C8 data differing (ours 0x80211950.. vs ROM 0x80211960..), so the case order or the number of cases does not match the target's jump table; the case labels need to be laid out to match the table entries. Next step: check the jtbl_802530C8 entries against each case label (the ROM table is in data at 0x802530C8), reorder the cases so the table entries line up, then fix the frame by making the 'arg1' local address-taken only in the default path.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796651429.091253,
+  "score_before": 2494,
+  "score_after": 1714,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "appendFrameBufferSetupDl",
@@ -11410,6 +11427,14 @@
   "created_at": 1796655026.202239,
   "score_before": 4204,
   "score_after": 4204
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Use the saved C (score 3128 under ido-5.3 per the handoff, 3133 under ido-7.1). Its structure is a bounds-checked table lookup (arg0*0x24 record at D_8025C3E0, u16 index into D_8024E710+0x1C table, record field_20 f32 scale), then copy_matrix/func_80228DE0 call and a switch on sp20 (= arg1*2). Next step: fix the draft's undeclared temp_v0 use before sp1C (it is read before it is set) and the pointer casts, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655028.9744692,
+  "score_before": 2793,
+  "score_after": 2793
  },
  {
   "function": "hasMatchingEntry",
@@ -14095,7 +14120,7 @@
   "score_after": 460
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "Profile probe: this saved C scores 1146 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1496 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796662969.548922,
@@ -14317,6 +14342,14 @@
   "created_at": 1796664494.692661,
   "score_before": 2338,
   "score_after": 2082
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "Profile probe: this saved C scores 3128 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 3562 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796664578.218225,
+  "score_before": 3562,
+  "score_after": 3128
  },
  {
   "function": "scaleCoinValue",
@@ -14831,7 +14864,7 @@
   "score_after": 460
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "Profile probe: this saved C scores 1146 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1496 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796662969.548922,
@@ -15053,6 +15086,14 @@
   "created_at": 1796664494.692661,
   "score_before": 2338,
   "score_after": 2082
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "Profile probe: this saved C scores 3128 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 3562 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796664578.218225,
+  "score_before": 3562,
+  "score_after": 3128
  },
  {
   "function": "scaleCoinValue",
@@ -19874,7 +19915,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e3685d6399aabb1e8605cf2c65d67b8a5832ee21c87cac3ac2c005e3962a852"
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Best clean rewrite scores 1885 (78.8%), worse than saved 1954/2002 m2c-derived versions. Structure from asm: frame 0x28, s0=arg0, sp20 is the only stack local (u8 at 0x20, spilled before both func_80223FC4 calls and reloaded). Clean C: func_802CB998(arg0, arg0[0x89]); if (v==1) a3=arg0[0x1B] else arg0[0x1C]; ||-chain of func_80223FC4 calls; E branch -> func_8030AA50(arg0+0x38)+func_802B183C; D branch -> 0x34-byte loop storing arg0[0x38+i] into D_8032AA94 (if idx==0) or D_8032AAC8 (idx==1), then func_8030BFA0(0,a1) and fall into F/block17 (func_802B183C(arg0->8), func_802CA21C(arg0)); else non-DEF -> func_802CCF54. Unresolved: our sp20 lands at 0x26 not 0x20 (stack offset), and temp v0/a2 register choice (target keeps lbu 0x89 in v0 and a3 for var_a3). Next step: try removing temp_v0 entirely and using a single `s32 var_v0` for the 0x89 value so IDO puts the lbu in v0; check whether the stray 0x26 offset disappears once the extra local goes away.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796691790.473501,
@@ -20442,7 +20483,7 @@
   "score_after": 1559
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (session context budget reached). Best known: saved 1146 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler with the saved C). Structure from the draft: circular list walk from arg0->0x220 via next pointer at +0x4C, test arg1 against f32 fields at 0 and 4 of the node, call func_802CF148 with 6 f32 out-pointers (sp48..sp34), then two dot products divided by the last one. Next step: try the saved C under ido-5.3 with the dot-product sums written in the target's order (check the asm for the order of the three multiply-adds), then compare register use of the list pointer.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796693557.092431,
@@ -21019,7 +21060,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "Not matched. Best kept at 1989 (rev 7e8791f2b6ad928b64ce; saved best historically 1224 from older messy C with __repair_rows/fence hacks, so do not discard that). Clean loop is structurally right (count=D_80283930; if count>0; do { if (*(f32*)(p+8) < arg2) end=D_80283530+count*16; else { func_80232EE0(arg0,*(s32*)p,*(u16*)(p+6),*(u8*)(p+4),1); D_8025BEB8[(*(s32*)p - arg1[0xa])/76]=1; count=D_80283930; end=...; } p+=16; } while (p<end)). Remaining problem is the frame: target 0x40 frame saves only s0-s5+fs0 (arg0 in s4, arg1 in s5), ours 0x48 with extra s6/s7 because IDO hoists &D_80283930 into s7 (lui/lw pattern in target reloads per use). Tried: arg1 as s32* with arg1[10] (compile error: subscripting D_8025BEB8 incomplete type? no, the error came from arg1[10] inside D_8025BEB8 index expression with mismatched types; worse 2208), reordering count decl (no change), volatile extern D_80283930 (no change). Next step: keep arg1 as void* and try the struct-free form with D_8025BEB8 declared as u8[] and a separate `s32 *base = (s32*)&D_80283930` pattern, or try try_local_repairs on spill_normalization/stack_padding for the 0x48->0x40 frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796694675.528619,
@@ -21555,6 +21596,14 @@
   "created_at": 1796695707.244778,
   "score_before": 428,
   "score_after": 428
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session budget nearly used). Saved best per earlier handoff is revision 4e9c64618d6b57895a3d (score 1714); start from get_candidate(base=saved_best). Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then the switch structure; the candidate's temp_s0 pointer chain is noisy and should be cleaned up.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695710.454153,
+  "score_before": 1199,
+  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -24238,7 +24287,7 @@
   "score_after": 618
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: session capacity nearly used. Draft has undefined externs D_8032AA94 and D_8032AAC8 (declared as char arrays here but not seen by the compile: check declarations). Best measured is the 2002 candidate (revision 2f703260cbcdaaa5d347) per earlier notes, not this draft. Remaining per notes: frame 0x30 vs target 0x28 and the sp20 byte spill around both func_80223FC4 calls. Next step: from the 2002 candidate, fix the sp20 local so the frame becomes 0x28, then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796768171.1105359,
@@ -24747,7 +24796,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 with a clean C (list walk via *(u8**)(arg0+0x220), next via +0x4C, sp48..sp34 passed to func_802CF148, matrix terms on arg2 at 0/4,0xC/0x10/0x1C/0x14 etc.), score 1290. Remaining diff: target frame is 0x60 (ours 0x58); target locals sp48/44/40/3C/38/34 at 0x48..0x34 (ours 0x54..0x40), i.e. 8 bytes of extra space below the locals and the a3 home at 0x6C vs 0x64. Also arg2 field offsets in temp_fv0 expression order differ (target loads arg2+0 first for the sp48 term). Next step: add an extra 8-byte local (e.g. an unused f32 pair or a pointer temp) or reorder declarations to push locals down 8 bytes, and fix the temp_fv0 expression order to match the target's first load at arg2+0x0. Under ido-7.1 the best was 1214 (not explored further).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796769911.292592,
@@ -25123,7 +25172,7 @@
   "score_after": 618
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session on low effort. The draft's externs D_8032AA94 and D_8032AAC8 are declared as char arrays but the compile reports them undefined; the saved best is 1885 or 2002 (revision 2f703260cbcdaaa5d347). Next step: check the extern declarations against the data symbols, then start from the 2002 revision rather than this draft.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796771333.7485042,
@@ -28360,7 +28409,7 @@
   "score_after": 115
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; ending the session at low effort with context nearly used. This draft has undefined externs (D_8032AA94, D_8032AAC8 as char arrays do not compile in this build). Best measured is revision 2f703260cbcdaaa5d347 (score 2002). Next step: start from that revision, check extern declarations against the data symbols, and fix the frame size (0x30 target) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796783074.354937,
@@ -28909,7 +28958,7 @@
   "score_after": 1559
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget reached). Inherited: target frame 0x60 vs ours 0x58; locals sp48..sp34 need 8 extra bytes; best known is the ido-5.3 profile (1146). Next step: under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, add one 8-byte pad local (or reorder declarations) to reach frame 0x60, then fix the mul/add order of the two divide expressions.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796784789.866386,
@@ -29329,7 +29378,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the brief (session budget). Best is the saved 1989 clean rewrite (rev 6e0766b960f3ff850134 / 7e8791f2b6ad928b64ce per handoff); the older 1224 candidate has goto/fence hacks. Next step: compile the clean loop once and check the first mismatch (likely the f32 compare branch direction and the D_8025BEB8 index division, which the handoff says is structurally right); then tune the reload of D_80283930 for the second store path.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796786749.213564,
@@ -29874,6 +29923,14 @@
   "score_before": 428,
   "score_after": 428,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; releasing so it's free. Prior best saved_best revision 4e9c64618d6b57895a3d (score 1714). Machine draft uses undefined D_80252D1C/D_80252D50 (declare as extern char arrays). Structure is a varargs-style walker over arg1 words switching on type code 0..9. Next step: start from saved_best, fix frame (0x38, ra 0x2C, s0..s5 at 0x14..0x28), then the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788383.9708512,
+  "score_before": 1199,
+  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -30872,6 +30929,15 @@
   "score_before": 3177,
   "score_after": 3177,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e27ca1318d82d6784d52aa70c3359b2c85f088ccc1a20b20de60b0caa68d82a"
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "Not matched. Clean rewrite (revision 213250410c57f5a2cbba) scores 4621, worse than saved best 1748. Facts from target: no callee-saved registers at all (only ra saved, frame 0x30, arg1/arg2 stored at 0x34/0x38 and re-read from memory). The index idx=*(u16*)m (m=D_8025C3E0+arg0*36) is kept on the stack at 0x1C(sp) across calls, not in $s0; my version put it in $s0 and frame grew to 0x48. Checks: bound u16 at D_80280BC0+0x26 (vs arg0), u16 at +0x10 (vs idx), rec=((s32*)(D_8024E710+0x1C))[idx], rec->+4 u8 vs arg1, t9=arg1*2 used as byte offset into m->+4 table. Next step: force idx and sp20 (=arg1*2) to live in stack locals (e.g. declare them in an address-taken/volatile-free way, or reuse arg reloads) so IDO allocates no $s register; compare with the saved best's structure first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790988.9574158,
+  "score_before": 1762,
+  "score_after": 1762,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
  },
  {
   "function": "hasMatchingEntry",
@@ -37270,7 +37336,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ad641934d2bcf68b4654a078beb52e542c788e7c5e22d64e6fbc857212e1d39d"
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Working C (rev 69f7ff4a4989420e5385, score 1885): the draft's externs must be `extern s32 D_8032AA94; extern s32 D_8032AAC8;` with `*(s32 *)((s8 *)&D_8032AA94 + var_v0)` (the char[] externs did not compile). Structure matches the target (call 802CB998, a3 = v==1 ? [0x1B] : [0x1C], two func_80223FC4 calls with 0x1000 / 0x8000, 0xE/0xD/0xF dispatch, block_18 call 802CCF54). Remaining 54 rows are register/spill-slot: target keeps temp_v0 in $v0 and the constant 1 in $t3 (ours uses $a2 and $t1); a3 is spilled to sp+0x20 in the target but to sp+0x27 in ours. Tried without change (1885): dropping the sp20 copy, reordering u8 declarations (sp20 first or last), temp_v0 as s32, comparing arg0[0x89]==1 directly. Next step: try try_local_repairs(families=scratch_role_reuse, parameter_carriers) on rev 69f7ff4a4989420e5385, or declare temp_v0 as the only byte read after the call with `u8 sp20 = arg0[0x89]` pattern to pull the value into $v0.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796809473.91645,
@@ -37618,7 +37684,7 @@
   "score_after": 115
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile run. Saved C here does not build (char[] externs D_8032AA94/D_8032AAC8). Best measured per handoff is revision 2f703260cbcdaaa5d347 (score 2002); the 1885 working form declares them as extern s32 and indexes with *(s32 *)((s8 *)&D_8032AA94 + var_v0). Next step: start from 2f703260cbcdaaa5d347, fix the extern declarations to match the data, then compile and check the 0xD dispatch loop registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796810387.29229,
@@ -38136,7 +38202,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the draft scores 1149-1151 (try_compiler only, not saved). Declaration order of sp34..sp48 controls the stack layout: declaring sp48 first gives sp48 at 0x5c and sp34 at 0x48 (target: sp48 0x48, sp44 0x44, ..., sp34 0x34, i.e. sp48 first at the highest of the block but whole block 0x14 lower). Locals in target sit at 0x34..0x4b; ours at 0x48..0x5f, so the frame/locals offset is off by about 0x14, not just 8 bytes. Next step: under ido-5.3, check whether a pad local or moving the arg3/arg4 stores changes the locals' base; or try the sp34-first ordering with a 0x14-byte pad after the arrays.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796811734.133738,
@@ -38517,7 +38583,7 @@
   "score_after": 1558
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: ending for budget, no compiles run by me. Inherited: best 1214 under the function's profile; ido-5.3 profile gave 1146 for the draft. Next step: under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, add one 8-byte pad local to reach frame 0x60 (target sp48 at 0x48, sp34 at 0x34), then fix the float operand order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796812642.484894,
@@ -38821,7 +38887,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "Clean loop rewrite (count=D_80283930; if (count>0) do { if (p[8] < arg2) end=D_80283530+count*16; else { func_80232EE0(arg0,p0,p6,p4,1); D_8025BEB8[(p0-arg1[0x28])/76]=1; count=D_80283930; end=...; } p+=16; } while (p<end)) scores 1989, same as saved. Diff: IDO keeps &D_80283930 in $s7 (spill at 0x40, frame 0x48 vs target 0x40) and uses lw ($s7) instead of lui/lw %lo each time; target uses lui $v1,%hi + lw %lo for both reads, and keeps s0=&D_80283530, s1=&D_8025BEB8, s2=76 in registers. A volatile read did not change it. Next step: avoid the address CSE, e.g. read D_80283930 through a non-hoistable form in the else branch only, or restructure so the else-branch read is the only one needing the reload; also try the saved 1224 version's structure if it has no goto.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796813567.916141,
@@ -39325,6 +39391,14 @@
   "created_at": 1796814849.554663,
   "score_before": 661,
   "score_after": 661
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Start from saved_best (rev 4e9c64618d6b57895a3d, score 1714), not the current draft. Declare D_80252D1C and D_80252D50 as extern char arrays. Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then the switch structure. The draft's goto loop and cast chains are noisy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814857.149322,
+  "score_before": 1199,
+  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -40267,6 +40341,14 @@
   "created_at": 1796817322.081771,
   "score_before": 3167,
   "score_after": 3167
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context is nearly used. Leaving for the next agent. Per the previous handoff, the clean rewrite scored worse than the saved best; start from the saved best and keep the idx=*(u16*)m value on the stack (0x1C) rather than in $s0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817332.359213,
+  "score_before": 1748,
+  "score_after": 1748
  },
  {
   "function": "hasMatchingEntry",
@@ -44723,7 +44805,7 @@
   "score_after": 115
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: context budget nearly used; no compile run. Inherited draft fails to build: D_8032AA94 and D_8032AAC8 are declared as char[] and undefined here. Per the handoff, the working form (rev 69f7ff4a4989420e5385, score 1885; best measured 2002 at rev 2f703260cbcdaaa5d347) uses `extern s32 D_8032AA94; extern s32 D_8032AAC8;` and `*(s32 *)((s8 *)&D_8032AA94 + var_v0)`. Next step: start from that working form, then fix the remaining register-allocation rows.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796830539.055323,
@@ -47410,7 +47492,7 @@
   "score_after": 115
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: ending the session on context budget, no compile by me. The draft's externs D_8032AA94 and D_8032AAC8 are declared as char arrays but the compile reports them undefined; check them against the data symbols. The saved best is 1885 or 2002 (revision 2f703260cbcdaaa5d347), better than this draft. Next step: check the extern declarations, then start from the 2002 revision.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796836424.6752589,
@@ -47937,7 +48019,7 @@
   "score_after": 1558
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from the ido-5.3 profile note (1146 for the draft). Next step: under try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), add one 8-byte pad local to reach frame 0x60 (target sp48 at 0x48, sp34 at 0x34) and declare sp48 first so it sits highest; then fix the operand order of the final two divisions.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796837452.4002938,
@@ -48304,7 +48386,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context is nearly used. Start from the saved best clean loop (score 1989, revision 6e0766b960f3ff850134 per the handoff). Next step: compile that loop once, then check the first mismatch (the f32 compare branch direction and the lui/%lo reload of D_80283930 versus the spilled base pointer at 0x40).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796838134.067554,
@@ -49617,7 +49699,7 @@
   "score_after": 115
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping on context budget, no compile run on this claim. Draft's externs D_8032AA94 and D_8032AAC8 are declared as char arrays but the compile reports them undefined; check against the data symbols. Saved best is 1885 or 2002 (revision 2f703260cbcdaaa5d347), better than this draft. Next step: fix the extern declarations, then start from the 2002 revision.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796840507.684049,
@@ -50106,7 +50188,7 @@
   "score_after": 1558
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Checked the ido-5.3 profile this session: try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the saved candidate scores 1149 (not 1146 as the note said), not a match. Remaining diffs: stack slot layout (target sp34/38/3C/40/44/48 are the func_802CF148 out-params; ours land at 0x4C-0x5C, so the frame is too low by 0x18-ish and the out-params sit in the wrong order); the m2c field offsets for arg2 (target uses 0x0/0x10/0x20/0x30 for the first row, ours uses 0x0/0x10/0x1C/0x3C in places) and an operand reorder in the dot products (target: sp48*0x0 + sp44*0x10 + sp40*0x20 + 0x30 grouped in that order). Next step: under ido-5.3, declare sp34..sp48 in the reverse order (sp34 first) so the out-params take the target slots, then fix the arg2 offsets to match the target's lwc1 offsets (0x0,0x4,0x10,0x14,0x20,0x24,0x30,0x34 etc.).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796841409.000175,
@@ -50460,7 +50542,7 @@
   "score_after": 2
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used). Start from the saved best clean loop (score 1989, revision 6e0766b960f3ff850134). Next step: compile that loop once, then check the first mismatch: the f32 compare branch direction, and the lui/%lo reload of D_80283930 versus the spilled base pointer at 0x40 (IDO keeps &D_80283930 in $s7 and frame is 0x48 vs target 0x40).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796842314.650453,
@@ -50990,6 +51072,14 @@
   "created_at": 1796843740.3547719,
   "score_before": 428,
   "score_after": 428
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stay within context budget. No compile on this claim. Start from saved_best (rev 4e9c64618d6b57895a3d, score 1714 per the earlier handoff), not the current draft. Declare D_80252D1C and D_80252D50 as extern char arrays (draft errors). Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then rewrite the switch as a plain varargs-style walker over arg1 words for type codes 0..9, dropping the goto loop_4 form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843746.7227478,
+  "score_before": 1199,
+  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -51960,6 +52050,15 @@
   "created_at": 1796846337.304161,
   "score_before": 3167,
   "score_after": 3167
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "Not matched. Three clean rewrites this session scored 5613-5913, all worse than saved best 1748. Target facts: no callee-saved regs; frame 0x30 with ra at 0x14 and a1/a2 spilled at 0x34/0x38; idx (u16 at m, m=D_8025C3E0+arg0*36) kept on the stack at 0x1C. Field offsets: first range check reads D_80280BC0+0x26 (lhu 0x26($v1)), idx check reads +0x10 (lhu 0x10($v1)), and the record count check reads u8 at (rec->field_8)+4. My rewrites get a 0x48-0x50 frame, which is the main gap; they spill the args to 0x4c/0x50 and keep s0. Next step: start from saved_best (get_candidate base=saved_best), keep the 0x26/0x10 offsets, and reduce the locals (drop sp20 and the f/p block locals) so the frame drops to 0x30 before touching register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846381.267861,
+  "score_before": 1762,
+  "score_after": 1762,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
  },
  {
   "function": "hasMatchingEntry",
@@ -54661,7 +54760,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c3dec52998451f28c011d340aa521f5e8a20f1e84e6faa1476e20cd437131ef5"
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Extern fix done: D_8032AA94 and D_8032AAC8 must be declared as `extern s32 D_8032AA94;` / `extern s32 D_8032AAC8;` (char[] declarations fail to build). With that fix the draft scores 2380 (worse than saved best 1555 at its revision). Remaining diffs: the target loads the byte at 0x89 into $v0 (not $a2) and the 0x1B/0x1C bytes into $a3, and keeps the `var_a3` in $a3 across the 0x20($sp) spill; ours uses $v1 and spills at 0x27. Next step: start from saved best (1555) and fix the register choice for temp_v0 (declare temp_v0 before the func_802CB998 call's arg is evaluated) and the var_a3 home at sp+0x20.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796851390.551588,
@@ -55243,7 +55342,7 @@
   "score_after": 1558
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for budget). Start from the saved best (1214, own profile) or the ido-5.3 profile draft (1146, via try_compiler). Remaining diff per earlier notes: stack slot layout; the func_802CF148 out-params sp34..sp48 should sit at the bottom of the frame (target frame 0x60, sp48 at 0x48, sp34 at 0x34) instead of 0x4C-0x5C. Next step: add an 8-byte pad local and declare sp48 first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796852761.5968819,
@@ -55674,7 +55773,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1229452a928885ced44d5dfb65941829c1e64a68fc3a5773d8c31e71152c75ab"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "Not matched. Saved best remains 1224 (permuter output, rev f896b475045b37709a62, messy __fence/__repair_rows). My clean rewrite (rev 454522f077cffc2c0132, 2178) has the right control flow but: (1) the compiler keeps &D_80283930 in $fp and loads through it (lw $s5,($fp)) where target does lui $v1,%hi(D_80283930)+lw $v1 each time, and it spills 0x10 more bytes (frame 0x50 vs 0x40); (2) the loop base D_80283530 is recomputed into $t6/$s1 instead of target's lui s0/addiu s0 pre-loop, and D_8025BEB8 goes to s2 instead of s1. Target register map: s0=p (D_80283530 base), s1=&D_8025BEB8, s2=76, s3=1, s4=arg0, s5=arg1, f20=arg2, f0 compare on p+8. Tried: extern volatile s32 D_80283930 (no change). Structure to try next: keep p and end as the only loop vars, write the D_8025BEB8 index as ((s32)p->0 - arg1->0x28)/76 with arg1 as s32*, and reload D_80283930 only in the else arm (the true arm uses the pre-loop temp). Untested: the `&D_80283930` fence in the saved best may be what forces the reloads; compare against it.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796853968.8216372,
@@ -56196,6 +56295,15 @@
   "score_before": 421,
   "score_after": 415,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Rewrote as a clean for(;;)+switch parser (rev e4d7213470d94dd26d93, score 2449; saved best ebbdb97f876a is 1199 but has the messy goto/var structure). Control flow now matches: arg0==0xFFFF early return, NULL-record path calls func_80231A24(D_80252D1C,arg0), va-style aligned reads ((p+3)&-4, p=aligned+4), 10-case switch with default/case 0 -> func_80231A24(D_80252D50,cmd). Main remaining diff: frame. Target frame is 0x38 with arg homes at 0x38..0x47 (sw a0,0x38; a1 0x3C; a2 0x40; a3 0x44) and saved regs at 0x14..0x2C; ours is 0x30 with an extra sw a1,0x34 copy. Unused pad locals (s32[2], f64) do not change the frame. Next step: find what occupies 8 bytes at 0x30..0x37 in the target (maybe an address-taken 8-byte local or a different arg/vararg signature with extra params) and only then tune register allocation (target uses t9=a0 copy for ap/call arg, s0=sp+0x3C, s4=&D_80252D50 hoisted before loop, s3=0x24 constant hoisted). Also jtbl_802530C8 data differs only because case targets differ; should fix itself on matching.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855238.7587452,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -60223,6 +60331,14 @@
   "created_at": 1796870177.930939,
   "score_before": 267,
   "score_after": 267
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Best rev e4d7213470d94dd26d93 (score 2449 per handoff; saved best ebbdb97f876a is 1199). Draft errors: declare D_80252D1C and D_80252D50 as extern char arrays. Next step: compile the clean for(;;)+switch version once and fix the frame first (target 0x38, ra at 0x2C, s0..s2 saved), then the register order in the switch cases.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870183.9889889,
+  "score_before": 1199,
+  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -69531,7 +69647,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e3685d6399aabb1e8605cf2c65d67b8a5832ee21c87cac3ac2c005e3962a852"
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Structure recovered from target: func_802CB998(arg0, arg0[0x89]); v=arg0[0x89]; a3 = (v==1)?arg0[0x1B]:arg0[0x1C] (spilled to sp+0x20 around the calls); if (FC4(v-1,0x1000)!=0 || FC4(arg0[0x89]-1,0x8000)!=0) { E -> AA50(arg0+0x38), B183C(arg0[2]), return 1; D -> loop over 13 words (arg0+0x38+4i) stored to AA94/AAC8 by (arg0[0x89]-1)&0xFF, then BFA0(0,end); (E/F/D fall to) B183C(*(arg0+8)); CA21C(arg0) } else { if a3 not D/E/F: CCF54(arg0) }; return 1. Compiles at 1885 (rev 9a1eba81e98c90b0125c); saved best 1555 is from another revision. Remaining diffs: IDO register allocation puts the a3 value in $v1/$a2 instead of $a3 (target keeps it in $a3 and spills it to 0x20($sp) before each call), and the compare order is beq E first, then D, then F. Also the u8 spill slot lands at 0x27 not 0x20. Tried: temp_v0 local for arg0[0x89] (no gain), sp20 copy (no gain). Next step: test the spill as an explicit u8 local declared after var_a3 with sp20 assigned before the first call only, or get rid of the temp and let IDO reload arg0[0x89] for the first call; also compare with the 1555 revision (2f703260cbcdaaa5d347 per earlier notes).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797007733.1789849,
@@ -69822,7 +69938,7 @@
   "score_after": 285
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; session context is nearly exhausted. Saved best 1224 (messy permuter output); clean loop saved at 1989 (rev 6e0766b960f3ff850134). Next step: restore the clean loop revision, compile it once, and fix the first mismatch (f32 compare branch direction, then the lui/%lo reload of D_80283930 versus the spilled base pointer at 0x40). Do not use the __fence/__repair_rows wrappers in new drafts.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797008811.0040681,
@@ -70249,6 +70365,15 @@
   "created_at": 1797009713.688496,
   "score_before": 661,
   "score_after": 661
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Compiled current rev 72838b53a38762b574f0 once (no-op patch): score 1199 (126 target insns vs 128). Frame/regalloc differences: target saves ra at 0x2c, s0..s5 (no s6), a0 spill at 0x38; ours saves s0..s6, ra at 0x34. Target uses s1=-4 mask and s3=0x24, s4=&sUvModelGetPropsUnknownTypeMsg, s5=0x2000000 as hoisted constants; ours hoists an extra one (s6=-4) and computes sll $t8 separately. Also the jtbl_802530C8 data differs (entries point to different case addresses), so case bodies must match first. Next step: drop one hoisted constant (e.g. write the 0x2000000 test inline, or the 0x24 multiply inline as temp_lo already is) so only s0..s5 are used, then recheck frame size 0x38.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009737.0491421,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -70733,6 +70858,14 @@
   "score_before": 1195,
   "score_after": 1195,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e27ca1318d82d6784d52aa70c3359b2c85f088ccc1a20b20de60b0caa68d82a"
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and not compiled. Candidate d885167ff4f0 is a messy machine draft with repair-typed locals; the handoff says clean rewrites scored 5600+ and the saved best is 1748. Next step: start from the saved best (not the current draft), keep idx=*(u16*)m on the stack at 0x1C, and compile once before any other change.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011437.4652832,
+  "score_before": 1748,
+  "score_after": 1748
  },
  {
   "function": "hasMatchingEntry",
@@ -72683,7 +72816,7 @@
   "score_after": 115
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used); no compile on this claim. Inherited best 1555 at its revision (saved 1885/1875 on the current draft). The draft has a broken extern (D_8032AA94/D_8032AAC8 must be declared extern s32, not char[]) and the current C has a mis-indented goto block. Target: calls func_802CB998(arg0, arg0[0x89]), spills a3 to 0x20($sp) across calls, loads byte 0x89 into $v0 not $a2. Next step: fix the extern declarations first, compile the saved-best revision, then compare the register choice for byte 0x89 vs the spilled a3.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797016227.924119,
@@ -72991,7 +73124,7 @@
   "score_after": 537
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context budget nearly used). Saved best 1224 (messy permuter output); clean loop at 1989 (rev 6e0766b960f3ff850134). Next step: restore the clean loop revision, compile once, and fix the first mismatch: f32 compare branch direction, then the lui/%lo reload of D_80283930 versus the spilled base.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797016855.7042282,
@@ -73130,7 +73263,7 @@
   "score_after": 115
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Draft has undeclared externs D_8032AA94/D_8032AAC8 (must be extern s32, not char[]) and a mis-indented goto block; inherited best 1555 (saved 1875-1885 on the draft). Structure per the previous note: func_802CB998(arg0, arg0[0x89]); a3 = (v==1)?arg0[0x1B]:arg0[0x1C] spilled to sp+0x20; the guard calls func_80223FC4 twice. Next step: fix the externs, rewrite the branch structure to match the target's block order, then try register repairs.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797017177.1199832,
@@ -73446,7 +73579,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing at session capacity. Prior handoff: restore the clean loop revision 6e0766b960f3ff850134 (score 1989; saved best 1224 is messy permuter output). Next step: compile it once, then fix the f32 compare branch direction, then the lui/%lo reload of D_80283930 versus the spilled base.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797018221.739111,
@@ -73888,6 +74021,14 @@
   "created_at": 1797019203.529221,
   "score_before": 661,
   "score_after": 661
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for low effort budget). Saved best rev ebbdb97f876a (score 1199); the handoff's rev e4d7213470d94dd26d93 (2449) is a clean for(;;)+switch version. Draft errors: declare D_80252D1C and D_80252D50 as extern char arrays. Next step: compile the clean version once, then fix the frame first (target 0x38, ra at 0x2C, s0..s2 saved), then register rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019210.1790478,
+  "score_before": 1199,
+  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -74378,6 +74519,14 @@
   "score_before": 350,
   "score_after": 290,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4293677cfefa34881324876ba6352acc5df3a874c872148d4cc7f763d75e2a69"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Start from the saved best (rev 72838b53a38762b574f0 scores 1199 on the current compile; the previous handoff's clean for(;;)+switch version rev e4d7213470d94dd26d93 scored 2449). Next step: compile once, then fix frame (target ra at 0x2c, s0..s5 only, a0 spill at 0x38) and the hoisted constants (s1=-4 mask, s3=0x24, s4=&sUvModelGetPropsUnknownTypeMsg, s5=0x2000000); ours hoists an extra one (s6=-4).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797021240.887487,
+  "score_before": 1199,
+  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -75062,6 +75211,14 @@
   "score_before": 1195,
   "score_after": 1195,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e27ca1318d82d6784d52aa70c3359b2c85f088ccc1a20b20de60b0caa68d82a"
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not compiled, so no new evidence. The current draft is a messy repair-typed machine draft (score 5600+ per earlier notes). Start from the saved best (score 1748, or 1762 per the second handoff), not the draft. Target facts from the handoff: no callee-saved registers, frame 0x30 with ra at 0x14, a1/a2 spilled at 0x34/0x38, and idx (u16 at m, m=D_8025C3E0+arg0*36) kept on the stack at 0x1C. Field offsets: lhu 0x26 off D_80280BC0 for the first range check, lhu 0x10 for the idx check, and a u8 record count. Next step: compile the saved best once, then fix the stack slot for idx at 0x1C before touching register allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026574.1441689,
+  "score_before": 1748,
+  "score_after": 1748
  },
  {
   "function": "hasMatchingEntry",
@@ -76145,7 +76302,7 @@
   "score_after": 285
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on session budget. Do not start from the shown draft (repair-artifact output, goto and fence blocks). Start from the clean loop revision 6e0766b960f3ff850134 (score 1989) per earlier notes; the saved best 1224 is messy permuter output. Next step: compile the clean revision once, then fix the f32 compare branch direction (the < arg2 test selects the var_v0 branch), then the lui/%lo reload of D_80283930 versus the spilled base.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797030098.6563861,
@@ -76539,6 +76696,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
  },
  {
+  "function": "uvModelGetProps",
+  "text": "Tried a clean rewrite (for(;;) + switch with 0/1/2/default cases, ap = &arg1 walk with 4-byte alignment). Scored 9070, far worse than saved best 1199, so it is not a usable start. Target has a 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38 with ra at 0x2c, saves s0..s5, and a0 spill at 0x38. My version had 0x30 frame and only 3 cases. Next step: start from saved best rev 72838b53a38762b574f0 and fill in all 10 cases (types 0..9, with case 0 and default sharing the error message call) before tuning the frame. Case 1 stores a f32 field_1C, case 9 stores f32 field_20, case 8 a u8 field_11, case 2 a u8 field_10, case 4 a u8 at rec+4, case 5 a boolean from bit 0x02000000 of a nested pointer, case 7 multiplies an index by 0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031231.596372,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+ },
+ {
   "function": "func_80212E24",
   "text": "Compiled a plain rewrite (rev 302f7d88c7bcec72cd32, score 1822; saved best 1687 is better). Remaining diffs: the stack frame is 0x78 in the target with sp68..sp76 at 0x68..0x76 and outgoing args at 0x10..0x27; ours puts the locals at 0x58..0x66. Register differences: target loads the table entry into s0 and uses s0 as the null-checked pointer (move a1,a0 at the start), ours uses s3. Next step: start from saved best rev 00c558d4382a2f0abdfb and fix the frame first by making sp70/sp6C/sp68/sp74/sp76 the last declared locals (or adding a pad array before them), then reorder the s0/s3 assignments so the table load lands in s0.",
   "by": "api-claude-haiku-5-5-20",
@@ -76814,6 +76980,15 @@
   "created_at": 1797031793.786216,
   "score_before": 1195,
   "score_after": 1195
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "Not matched. Target: frame 0x30, ra at 0x14, no callee-saved regs (no $s0), spills: a1 at 0x34, a2 at 0x38, idx at 0x1C, part (arg1*2) at 0x20, rec at 0x28, m at 0x2C. Shape: check gPoolConfig+0x26 < arg0 -> msg(arg0); m = gEntityTable + arg0*36; idx=u16 *m; idx >= gPoolConfig+0x10 -> BadModel(idx); rec = ((void**)(gChanState+0x1C))[idx]; rec==0 -> NotInDataset(idx,rec,arg0); arg1 >= u8 at (rec->8)+4 -> PartUndefined(arg1,idx,arg0); part=arg1*2; func_80228DE0(gResourceDataBase + ((u16 at m->4+part) <<6), arg2, rec, arg0); part==0 -> if rec->0x20 != 1.0f call func_8022A210(ptr, 1/s, 1/s, 1/s) with signature (s32, f32, f32, f32) (1.0 in target is just the compare constant, not an arg); else three f32 *= rec->0x20 at ptr+0x30/34/38. Best judged in this session: revision b6022e7e5e74bf641616 score 5027 (plain s32 idx). u16 idx gave 5042; the first candidate with separate scale/inv locals gave 5407. Remaining diffs: extra callee-saved $s0 and 0x38 frame instead of 0x30; idx should be spilled/reloaded from 0x1C. Next step: make idx and part spill like the target (e.g. store idx to a stack-scoped local before the rec load) or test a version where rec/m are re-derived from arg0 instead of kept in locals to remove the $s0 use.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031871.984648,
+  "score_before": 1748,
+  "score_after": 1748,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
  },
  {
   "function": "hasMatchingEntry",
@@ -78607,7 +78782,7 @@
   "score_after": 285
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort nearly used); no compile run. Do not start from the shown draft or the saved best 1224 (messy permuter output). Start from the clean loop revision 6e0766b960f3ff850134 (score 1989). Next step: compile it once, then fix the f32 compare branch direction, then the lui/%lo reload of D_80283930 versus the spilled base.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797035449.821156,
@@ -79158,7 +79333,7 @@
   "score_after": 20
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending on turn budget. Do not start from the shown draft (repair artifacts, goto and fence blocks) or the saved best 1224 (permuter output). Start from the clean loop revision 6e0766b960f3ff850134 (score 1989). Next step: compile it once, then fix the f32 compare branch direction, then the lui/%lo reload of D_80283930.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797036726.6525068,
@@ -79817,6 +79992,14 @@
   "score_after": 411
  },
  {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for low session effort budget before any compile. Start from saved best rev 72838b53a38762b574f0 (score 1199), not the draft. Target facts from the handoff: 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38, ra at 0x2c, saves s0..s5, a0 spill at 0x38. Next step: compile the saved best once, then fix the frame size and the hoisted va_arg-style pointer walk (temp_s0 aligned by 4) so the switch dispatch becomes the 10-case jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039072.931883,
+  "score_before": 1199,
+  "score_after": 1199
+ },
+ {
   "function": "func_80212E24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for low session effort budget before any compile. Start from saved best rev 00c558d4382a2f0abdfb (score 1687), not the draft. Target facts from the handoff: frame 0x78 with outgoing args at 0x10..0x27, saved s0..s5/ra at 0x2C..0x44, locals sp68/sp6C/sp70/sp74/sp76 at 0x68..0x76. Next step: compile the saved best once, then fix the locals placement (move the u16/f32 out-params to the top of the frame) and the s0 vs s3 table-entry register choice.",
   "by": "api-claude-haiku-5-5-20",
@@ -80035,6 +80218,14 @@
   "score_after": 1195
  },
  {
+  "function": "getEntityPartMatrix",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for effort budget. The current C is a messy repair-typed draft with a stray uninitialised sp28 and sp1C used before set; do not start from it. Start from the saved best (1748). Target facts: no callee-saved regs, frame 0x30, ra at 0x14, spills a1 at 0x34, a2 at 0x38, idx at 0x1C, arg1*2 at 0x20, rec at 0x28, m at 0x2C. Next step: rewrite cleanly as: range check on D_80280BE6 vs arg0 -> msg; m = D_8025C3E0 + arg0*36; idx=u16 *m; idx >= D_80280BD0 -> BadModel; rec = ((s32*)(D_8024E710+0x1C))[idx]; rec==0 -> NotInDataset; then the part-range check, then the switch on arg1*2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039793.392503,
+  "score_before": 1748,
+  "score_after": 1748
+ },
+ {
   "function": "scanControllerPaks",
   "text": "Compiled saved best (rev 00a9cdacfc92f72979b6, score 668) and ran try_local_repairs with 6 variants: none beat 668 (branch flip 1128, sp5B unsigned/declaration order equal 668, switch-layout equal, call-arity 3663). Remaining mismatch is stack layout: target frame 0x60 and spills $s5 at 0x2c with `lui $s5,%hi(gSiMesgQueue)` early, so the target keeps gSiMesgQueue's address in a callee-saved register across the loop; candidate frame is 0x68. Untested next step: write gSiMesgQueue as a local pointer (e.g. `void *mq = gSiMesgQueue;` at the top) and pass it to the three calls so IDO keeps the high half in $s5 and drops the sp5B local's extra slot; check the frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -80212,6 +80403,14 @@
   "created_at": 1797040079.2463849,
   "score_before": 411,
   "score_after": 411
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile this claim. Start from saved best rev 72838b53a38762b574f0 (score 1199 historical; 2449 in recent trials), not this draft. Target: 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38, ra at 0x2c, saves s0..s5, a0 spill at 0x38. Next step: compile the saved best once, then fix the frame and case count.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040083.843147,
+  "score_before": 1199,
+  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -80598,6 +80797,15 @@
   "created_at": 1797040758.519999,
   "score_before": 1195,
   "score_after": 1195
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "Not matched. Best rewrite this session: revision b346a93492fb6f7bd137 (score 3189), built from the real symbol names (gPoolConfig, gEntityTable, gChanState, gResourceDataBase, sDobjPosm*Msg) rather than the header's D_ names, which were the main source of the first mismatch. Remaining diff: frame is 0x40 not 0x30 (target locals: idx@0x1C, part@0x20, rec@0x28, m@0x2C, a1@0x34, a2@0x38, ra@0x14); the 1.0f/rec->field_20 division path adds a 0x10 spill (swc1 $f0,0x10($sp)). Also the gPoolConfig base is loaded into v1 in target but v0 in mine, and idx lives in v0 in target (not s0). Tried: a version with the default-case stores written as direct expressions (score 3986, worse); a dummy-less version without the scale local (3189). Next step: drop the 'inv' local and the float division (inline 1.0f/field in a separate if-branch) and make idx/part/rec the only locals so the frame shrinks to 0x30; then try_local_repairs on the register diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040839.770675,
+  "score_before": 1748,
+  "score_after": 1748,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
  },
  {
   "function": "scanControllerPaks",
@@ -84383,7 +84591,7 @@
   "score_after": 115
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing at session budget with no compile on this claim. Inherited draft has undeclared externs: D_8032AA94 and D_8032AAC8 are used as s32 bases (indexed by var_v0) but declared char[]; the goto block is mis-indented. Inherited best 1555 (saved 1875-1885 on the draft). Next step: declare both as `extern s32 D_...` (or s32 *), restructure the `if (var_a3 != 0xF) goto block_18` nesting to match the target's branch order, then compile and diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797076265.624598,
@@ -84819,7 +85027,7 @@
   "score_after": 1558
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for budget. Start from saved best 1214 (own profile) or the ido-5.3 profile candidate (1149 via try_compiler). Remaining diff: stack slot layout for the func_802CF148 out-params (sp34..sp48 should sit at 0x34..0x48 with frame 0x60; ours land at 0x4C-0x5C). Next step: reorder the sp declarations so the out-params are allocated at the bottom of the frame, then re-check the float expression grouping.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797076992.163535,
@@ -85128,7 +85336,7 @@
   "score_after": 285
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. Do not start from the shown draft (repair artifacts, goto and fence blocks) or the saved best 1224 (permuter output). Start from the clean loop revision 6e0766b960f3ff850134 (score 1989). Next step: compile it once, then fix the f32 compare branch direction, then the lui/%lo reload of D_80283930.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797077331.5689971,
@@ -90020,7 +90228,7 @@
   "score_after": 710
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Cleaned the inherited draft: externs now `extern s32 D_8032AA94[]/D_8032AAC8[]` (were char[]), goto block restructured as `if (a3==0xD){loop} else if (a3!=0xF) goto block_18;`. Compiles; score 1885 (same as the saved draft; the 1555 inherited best is a different source). Remaining diff is structural: target loads arg0[0x89] AFTER the func_802CB998 call into v0 and compares it to 1 via t3 (ours loads into a2 and compares with t1), a3 is spilled to sp 0x20 (ours 0x27, stack slot layout off), and the loop reloads arg0[0x89] each iteration. Variants tried (s32 sp20, s32 temp_v0, extra temp) gave no gain (1885/1895). Next step: try writing the ternary as `if (arg0[0x89] == 1) a3 = arg0[0x1B]; else a3 = arg0[0x1C];` directly (no temp_v0), and make the spilled value a separate u8 declared before var_a3 so its slot lands at 0x20.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797085123.119631,
@@ -90623,7 +90831,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9233e6e61b32077b0793cd97940fcb114c1b4e0f2f582df8b088fbca611f787"
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Compiled the inherited draft with the extern fix (D_8032AA94/D_8032AAC8 as s32[]) and the cast-based indexing: score 1555 (82.5%), 53 diff rows. Control flow differs: target dispatches on var_a3 with beq chains (0xE then 0xD then 0xF) and loads arg0[0x89] into v0 after the func_802CB998 call, while ours reloads var_a3 into v1 and gets reordered branches. Frame differs too (sp20 vs sp27 store). Not resolved in this session. Next step: restructure as `u8 v = arg0[0x89]` read after the call and remove the sp20 alias (sp20 = var_a3 in the || clause may be causing the extra move); then check the 0xE block ordering.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797086048.9431171,
@@ -91086,7 +91294,7 @@
   "score_after": 1558
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: budget nearly used, no compile. Start from saved best 1214 (own profile), or try the ido-5.3 profile candidate (1146 via try_compiler) with flags \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\". Remaining diff: stack slot layout for the func_802CF148 out-params (sp34..sp48 should sit at 0x34..0x48 with frame 0x60; ours land at 0x4C-0x5C). Next step: reorder the sp declarations so the out-params are placed at the bottom of the frame, then fix the float expression order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797087075.2367098,
@@ -91585,7 +91793,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "Not matched. Tried a clean simplified loop (rev f76393942af2466226f6, score 2663): wrong structure (target keeps arg1 in s5 and spills s1..s6 with a 0x40 frame; my version uses 0x48 and a plain do-while). Target loop computes the row pointer as temp_v1*0x10 + 0x80283530 for the exit bound and has an f32 compare with bc1fl branch, plus a fence-like end-pointer recompute. Prior best (saved 1224) is permuter output; prior clean loop revision 6e0766b960f3ff850134 scored 1989. Next step: start from revision 6e0766b960f3ff850134, compile once, fix the stack frame to 0x40 (drop one 8-byte local/ spill) and the f32 compare branch direction (c.lt.s with bc1fl to the else arm).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797087892.177373,
@@ -91683,7 +91891,7 @@
   "score_after": 1558
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (low effort budget); no compile on this claim. Start from saved best 1214 (ido-7.1 profile), or the ido-5.3 profile candidate (score 1146 via try_compiler with flags \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\"). Remaining diff: stack slot layout of the func_802CF148 out-params (sp34..sp48 should sit at 0x34..0x48 with frame 0x60; ours land at 0x4C-0x5C). Next step: reorder the sp declarations so the 0x34..0x48 offsets match, then recheck under the ido-5.3 profile.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797087999.425375,
@@ -92080,7 +92288,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget is nearly exhausted, so I'm releasing without a compile. Start from the clean loop revision 6e0766b960f3ff850134 (saved score 1989), not the shown draft. Next step: compile it once, then fix the f32 compare branch direction and the row-pointer exit bound (temp_v1*0x10 + 0x80283530).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797088824.1493251,
@@ -92580,6 +92788,15 @@
   "created_at": 1797089321.251609,
   "score_before": 411,
   "score_after": 411
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Not matched. Best is saved revision 70189ab4b530f69788c2 (score 1199). Frame 0x38 and save set match. Remaining: jtbl_802530C8 entries differ from ROM (0x802530CB-0x802530E4), so case-body ordering/layout is wrong; loop register allocation differs ($t0/$v0 vs $t2/$s0); prologue var_s0 setup order differs (target: move $t9,$a0 and addiu $s0,$sp,0x3c early). Session budget is nearly used, so I stopped here. Next step: reorder case bodies to match the ROM jump-table order, then retry the prologue order. Do not start from the m2c draft.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089355.639146,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -96386,7 +96603,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e3685d6399aabb1e8605cf2c65d67b8a5832ee21c87cac3ac2c005e3962a852"
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Not matched. Best measured here 3037-3427 (rev 3e46f4fe360f with the shared D/E/F tail return); saved best 1184 is from the earlier draft and is the one to start from. The inherited draft does not build (D_8032AA94/D_8032AAC8 declared char[] but used as s32 bases). Verified target facts: frame 0x28 with s0 at 0x18, ra at 0x1c, one byte spill (sb a3, 0x20(sp)) reloaded after each func_80223FC4 call. func_802CB998(arg0, arg0[0x89]) first; a3 = (arg0[0x89]==1) ? arg0[0x1B] : arg0[0x1C]. The dispatch order in the target: 0xE test -> func_8030AA50 path; 0xD test -> 13-word copy loop then func_8030BFA0(0,end); D or F -> func_802B183C + func_802CA21C; otherwise D/E/F test again and func_802CCF54. Our frame stays 0x30 (var_a3 spill at 0x2f) across all three variants: removing the sp20 local, inlining loop temporaries, and the shared tail return. The frame, not the branches, is the first measured failure. Next step: find what makes the u8 local land at 0x20 instead of the top of the frame (try declaring var_a3 as s32 and storing as (u8) at the spill site, or drop the loop's second `& 0xFF` compare), then compare the dispatch branches.",
   "by": "claude-haiku-60",
   "created_at": 1797193423.817541,
@@ -96871,7 +97088,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "Not matched. ido-5.3 candidate under its own profile: 1286 (frame 0x58 vs target 0x60; a3 spill at 0x64 vs 0x6c). Adding an unused s32 spare[2] to the saved best left it at 1207. Remaining differences: arg2 matrix load offsets/order (target loads arg2[0] and arg2[0x10] early), sp44/sp40 slot swap, and register order in the final divides. Next step: find the 8 extra frame bytes (extra 8-byte local or double temp) so the a3 spill lands at 0x6c, then reorder the matrix products to the target's load order.",
   "by": "claude-haiku-60",
   "created_at": 1797195507.153975,
@@ -97702,7 +97919,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fc5846774cebd861a361dd6af984614f81d70b4f66d185c1f0c108fb15b37779"
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Not matched. Best clean candidate scores 2150 (saved best 1184 is from an older draft). Stack finding: IDO assigns u8 locals top-down in declaration order from 0x27; each extra u8 local declared before the spill moves it down one byte (declared 1st -> 0x27, 2nd -> 0x26, after temp_v0+temp_a0 -> 0x25). The target puts the spill at 0x20 with frame 0x28, so the real fix is reproducing whatever makes the spill the lowest slot, not dummy locals. Declaring temp_v1/var_v0 as s32 before the spill grows the frame to 0x38: avoid. Re-reading arg0[0x89] in the second call scores 2935: keep temp_v0. Remaining diffs are register allocation (target keeps 0x89 in $v0, hoists t3=1) and dispatch branch order (0xE/0xD/0xF). Next step: compile the 0x89-as-one-load version with `temp_v0 == 1` tested before the call (first call args order) to see if the t3=1 hoist appears; then fix the dispatch order.",
   "by": "claude-haiku-61",
   "created_at": 1797198759.5383239,
@@ -98469,7 +98686,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:0be22b996615cf4a43b3b97cc21d803e9b182e5f8d473e69ee86c23fa0dfbc7e:7830cc8974d2e6ec2afeabad277fcd5fdb4f75d78665e91f9c935fde708c2da6"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not re-attempted this session (low effort budget). Target: loop over gPendingRecordTable (16-byte rows, count gPendingRecordCount); bc1fl on c.lt.s of row+8 vs arg2 (fs0); divide by 76 (li 0x4C, div with trap check) on (row[0] - arg1->0x28) for gPendingCellFlags index; saves s0..s5 + fs0 with 0x40-ish frame. Saved best 1224 in notes family; the clean loop rev 6e0766b960f3ff850134 (1989) is the better start. Next step: compile the clean loop once, then fix the f32 compare branch direction (bc1fl vs bc1f) and the row-pointer exit bound (temp_v1*0x10 + 0x80283530).",
   "by": "claude-haiku-60",
   "created_at": 1797207278.984021,
@@ -98522,7 +98739,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2077e9d9592d18ba7ae590504755f6655b9ff60975f5ba54ece28692b8e5d2b"
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "Session (claude-haiku-5-5, low effort): compiled the clean rewrite under ido-5.3 -O2 profile: score 1294 (84%), not a match. Worse than the recorded 1142 ido-5.3 candidate, so that one remains the best under that profile. Diff: frame 0x58 vs target 0x60 (target spills a3 at 0x6c, mine at 0x64), so the 8 missing bytes come first. The target computes the sp-slot addresses in a different order (addiu t6,sp,0x3c x2 and a1 = sp+0x48), i.e. the out-params are sp48..sp34 mapped one slot higher than mine. Next step: add 8 bytes of frame (an 8-byte local or a 2-word spare struct placed after sp34), then re-check the out-param slot order before touching the matrix loads (target loads arg2[0] and arg2[0x10] early; mine reorder them).",
   "by": "claude-haiku-61",
   "created_at": 1797210081.798132,
@@ -98891,7 +99108,7 @@
   "score_after": 1115
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "Not matched. Saved best 1224 is the fence-hack form (revision de680b5492b8144cbe37); clean do/while forms score worse: local n reloaded after call -> 1989 (frame 0x48, extra s7); keeping cnt and reloading gPendingRecordCount in the else branch -> 2208 (frame 0x50, extra fp/s7). Renaming cnt vs n changed nothing (revision 9b09510b2919f1ecaebb, 2208). Target frame 0x40 saves only s0..s5, ra, fs0: the count is not a callee-saved local. Target reads the count into v1 (lui/lw, x3 total with the post-call reload), and arg0/arg1 go into s4/s5.\nNext step: make the post-call reload the only load of gPendingRecordCount (inline it into the 'end' expression in the else branch, no local), and try compile_variants over the two loop shapes (a do/while vs while with the compare first). Expect the frame fix from removing the loop-carried local, not from register choice.",
   "by": "claude-haiku-61",
   "created_at": 1797268598.844132,
@@ -100303,6 +100520,15 @@
   "score_before": 1090,
   "score_after": 1090,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e27ca1318d82d6784d52aa70c3359b2c85f088ccc1a20b20de60b0caa68d82a"
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "Not matched. Best saved score is 1521 (revision eb19a5707a92); my two rewrites scored 4732 and were no better. Target shape: frame 0x30, ra at 0x14, a1/a2 spilled at 0x34/0x38, idx spilled at 0x1C, off=arg1*2 spilled at 0x20; it calls the 4-arg function (dest, arg2, rec, arg0) first, then branches on off. Every compile of my rewrites starts with the wrong symbol: the target loads gPoolConfig's base into $v1 (lui+addiu) and reuses it for the 0x26 and 0x10 fields, but the candidate folds it to gEntityCount. Neither `PoolCfg *cfg = &gPoolConfig` nor `unsigned char *cfg = gPoolConfig` changed the diff. Next step: start from the saved best (1521), not my rewrites, and find a declaration for gPoolConfig that keeps the base address live in a register (try a struct tagged with the real symbol, not a shared-header alias for gEntityCount).",
+  "by": "claude-haiku-61",
+  "created_at": 1797279710.226507,
+  "score_before": 1748,
+  "score_after": 1748,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
  },
  {
   "function": "hasMatchingEntry",
@@ -104069,7 +104295,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "claude-haiku-61: not matched; released early at low effort budget. The plain *(f32*)(ptr+off) rewrite scored 1499 (rev 852f57311f342620ba7b), worse than saved best 1207, and the diff is the 0x60 vs 0x58 frame (a3 spill at 0x6c vs 0x64), the same 8-byte gap the earlier handoffs record. Next step: restore saved best (get_candidate base=saved_best), then add an 8-byte unused local before the sp48..sp34 array and check whether the arg spills move to 0x6c.",
   "by": "claude-haiku-61",
   "created_at": 1797348666.369179,
@@ -104281,7 +104507,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:96009e7fa6a9288ef511e1189a50c46a153b6ba15ca7dfab76fcc6be141bc371"
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Not matched; cannot get closer by these edits this session. Saved best 1184 (rev 9f9d2a066cd190b3735c, 86.6%) is the start point; do not start from rev ce565e0abce75e7c2eb4 (1380, from the temp-copy removal). Two compiles: temp-copy removal -> 1380 (worse). The spill slot is 0x27 in every variant against the target's 0x20, and the sp20 local (never needed) is the most likely cause; that removal was not compiled. Next step: on the 1184 revision, delete the sp20 local and its two assignments, then check that the spill moves to 0x20 with frame 0x28 before touching registers.",
   "by": "claude-haiku-61",
   "created_at": 1797349836.36585,
@@ -104552,7 +104778,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "Not matched. Clean rewrite (loop over gPendingRecordTable with 16-byte rows, do/while on row < end, end recomputed as table + count*16 in both branches, flag index (row[0]-arg1[0xA])/d with d=76 local, call func_80232EE0 with 5 args) scores 2039; saved best 1224 stays. Target facts from assembly: frame 0x40 with s0..s5, ra, fs0; the divisor 76 is kept in a register (s2=0x4C) with div-by-zero and -1 trap checks, so it is not folded to a constant multiply; the loop-bottom `end` uses the count reloaded after the call in the else path but the pre-loop value in the lt path. Mismatches are stack layout (0x48 vs 0x40 frame, extra sw s7 spill) and register order. Next step: start from saved_best (the fence form, revision de680b5492b8144cbe37); first fix the frame size by matching the 6 saved registers and removing the extra gPendingRecordCount local, then recheck the divisor as a register value.",
   "by": "claude-haiku-61",
   "created_at": 1797351166.055427,
@@ -104955,6 +105181,15 @@
   "score_before": 411,
   "score_after": 411,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Not matched; releasing now because the current C cannot get closer by local edits. Reason: the jump table jtbl_802530C8 is emitted from the switch case order, and the ROM's table entries (0x802530CB-0x802530E4) differ from ours, so the case bodies must be reordered to the original layout. The draft's casts and goto loop_4 are machine artifacts. Saved best rev 70189ab4b530f69788c2 (score 1199): frame 0x38 with ra at 0x2c and s0..s5 at 0x14..0x28, a0 spill at 0x38; target starts with move $t9,$a0 and addiu $s0,$sp,0x3c. Next step: rewrite from the assembly as a 10-case switch in target case order, verify the jump table entries against the ROM, then fix register allocation.",
+  "by": "claude-haiku-61",
+  "created_at": 1797353133.664941,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -106569,7 +106804,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "Not matched. Tried a clean `f32 sp[6]` array (indices &sp[5]..&sp[0] to func_802CF148), which reproduces the target's ascending slot order. Frame sizing is the blocker, and the pad size moves the array in step with the frame: no pad 0x58 frame, locals at 0x40..0x54 (score 1360); `s32 pad[2]` before the array, frame 0x60 with no frame diff, locals at 0x54 (score 1216, best this session, revision 3e9f5aa81fad0c9c0141); `pad[3]` before, locals at 0x50 (1216); `pad[5]`, frame 0x68 (1360). Target locals are 0x34..0x48 (sp[0]=0x34). The saved best (1207) is still better. Next step: keep pad[2] and find an 0x0c shift of the locals without changing the frame (e.g. a second pad or a local declared after the array), or try the `try_local_repairs(compare=true)` stack_padding family on revision 3e9f5aa81fad0c9c0141.",
   "by": "claude-haiku-61",
   "created_at": 1797378046.533121,
@@ -106782,7 +107017,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:96009e7fa6a9288ef511e1189a50c46a153b6ba15ca7dfab76fcc6be141bc371"
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked (claude-haiku-61, low effort; no compiles this claim). The handoff's saved best (1184, rev 9f9d2a066cd190b3735c) is the start point. Current draft has broken control flow (mis-nested if/else and goto block_18). Its D_8032AA94/D_8032AAC8 globals are undeclared and should be declared as arrays of s32 or char before use. Stack finding from the handoff: the spill sits at 0x27 vs target 0x20; the extra u8 locals move it down one byte each.",
   "by": "claude-haiku-61",
   "created_at": 1797378728.867577,
@@ -107049,7 +107284,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "Session 2 (claude-haiku-61): not matched. Clean rewrite (row pointer loop, end recomputed from gPendingRecordCount in both branches, flag index via ((s32)(row[0]-arg1[0x28])) / 76) scored 1989 vs saved 1224. Target frame is 0x40 with s0..s5/ra/fs0; my frame is 0x48 with an extra s7 spill, and the target reloads gPendingRecordCount with lui+lw three times rather than once into a register. Also the target keeps 0x4C in s2 with the div-by-zero/-1 trap check, which the flag-index expression should reproduce. Next step: start from the saved 1224 revision, not this clean one; the next untested idea is to write the count reload as three separate reads of gPendingRecordCount (one per branch plus the loop end) so ido keeps the lui/lw pairs, then check the frame.",
   "by": "claude-haiku-61",
   "created_at": 1797379521.290697,
@@ -107430,6 +107665,15 @@
   "created_at": 1797380727.99216,
   "score_before": 411,
   "score_after": 411
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Not matched. Saved best stays 1199 (rev 70189ab4b530). My clean rewrite (rev 0f9dea89c5c3, score 3743) is worse. Taking `&arg1` as the arg cursor and using `s32 *ap` with `((s32)ap+3)&~3` gives a 0x48 frame, 7 saved regs and a sw of every arg; the target is 0x38 with 6 saved regs (s0-s5). Target constants: s1=-4 (align mask), s3=0x24, s4=default msg pointer, s5=0x02000000. Case bodies in the asm are laid out in order 2,5,4,1,9,8,7,then default; the ROM jump table jtbl_802530C8 differs from ours (linker diagnostic 0x802530CB-0x802530F0), so case order in source likely needs to match that layout. Case semantics as I read them: arg cursor starts at &arg1; each read aligns up to 4 then advances 4; case 2 *dst=(u8)field_10; case 5 *(u8*)dst = (***(u32***)field_8 & 0x02000000)?1:0; case 4 *dst=((u8*)field_8)[4]; case 1 *(f32*)dst=field_1C; case 9 field_20; case 8 *dst=field_11; case 7 idx=next, dst=next, *dst=((u8*)(*(u8**)field_8))[idx*0x24+6]; default/0 -> func_80231A24(unknownMsg, op). Next step: try a version with the arg cursor as a plain u32 local (not &arg1) and the case order 2,5,4,1,9,8,7,default, to see if the frame drops to 0x38.",
+  "by": "claude-haiku-61",
+  "created_at": 1797381204.146454,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -108217,6 +108461,15 @@
   "score_before": 1090,
   "score_after": 1090,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e27ca1318d82d6784d52aa70c3359b2c85f088ccc1a20b20de60b0caa68d82a"
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "Not matched. Best current rewrite is revision 53eb94817d3f80484d12 at score 2918 (saved best 1521 is revision eb19a5707a92). Rewrote the C from the assembly: first call is copy_matrix(gResourceDataBase + ((u16)entry->p4[off] << 6), arg2), not the 4-arg func_80228DE0 the old draft used; idx is u16 spilled at 0x1C; rec is u8*; off = arg1*2 kept across the call; if off!=0 it scales f32 at +0x30/+0x34/+0x38 by rec->field_20, else if scale != 1.0f it calls func_8022A210(ptr, 1/s, 1/s, 1/s). Tried s32 idx (worse: $s0 use, frame 0x38, 2715-5142 range) and `entry = gEntityTable; entry += ...` (worse, 5741). Remaining diffs: the target loads gEntityTable before the index arithmetic, and the branch sense on off is reversed (target bnez off -> scale block). Next step: rewrite the off test as `if (off == 0) {...} else {...}` on 53eb94817d3f80484d12 and compile once.",
+  "by": "claude-haiku-61",
+  "created_at": 1797386319.33004,
+  "score_before": 1748,
+  "score_after": 1748,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
  },
  {
   "function": "hasMatchingEntry",
@@ -111416,7 +111669,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:96009e7fa6a9288ef511e1189a50c46a153b6ba15ca7dfab76fcc6be141bc371"
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Released as stalled: the saved best (1184) is still the start point; my two rewrites this session are far worse (3297, 3832) because the target's frame is 0x28 with a single byte spill at 0x20 and t3=1 live across the calls, and the structural changes I tried moved the spill/frame rather than fixing it. Control flow is fully read from the asm (summary in the earlier release attempt): mode = arg0[0x89]==1 ? arg0[0x1B] : arg0[0x1C]; if (f(a89-1,0x1000) || f(a89-1,0x8000)) { E: func_8030AA50(arg0+0x38); func_802B183C(arg0[2]); return 1; D: 13-iteration copy loop to D_8032AA94/D_8032AAC8 then func_8030BFA0(0,end); then D or F: func_802B183C; func_802CA21C; return 1 } if mode not in {D,E,F}: func_802CCF54(arg0); return 1. Next step: restore the 1184 source (get_candidate base=saved_best) and change only the mode local's type/declaration, not the loop.",
   "by": "claude-haiku-61",
   "created_at": 1797397210.19436,
@@ -111704,7 +111957,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by claude-haiku-61 in session 3 and released unworked, at low effort. Start from the saved 1224 fence-hack revision de680b5492b8144cbe37 and the prior handoff's next step: make the post-call reload of gPendingRecordCount the only load.",
   "by": "claude-haiku-61",
   "created_at": 1797398001.129912,
@@ -112205,6 +112458,15 @@
   "score_before": 411,
   "score_after": 411,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Not matched. I made a mistake: my compile was a stub I wrote to get a measured result, not the held candidate, so it scored 11514 and replaced the working revision (rev 417e15a12a125f1eabf5). The saved best (1199, rev 70189ab4b530f69788c2) is still the start; get_candidate(base=\"saved_best\") restores it. Previous handoff stands: the jump table jtbl_802530C8 entries differ from ours, so the switch case bodies must be reordered to the original layout before local edits help. The machine draft's va_list-style cursor gives a 0x48 frame with 7 saved regs; the target is 0x38 with 6 (s0-s5). Next step: restore the saved best, then reorder the switch cases to match the jump-table entries and compile once to measure the frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399600.174173,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -118078,7 +118340,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b964ed8c924d74f439421c4fbd0fe4ba13ddc39b9e63f3e289e07c21497f54d8"
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "claude-haiku-61: not matched. Saved best 1207 (rev 3211280d22d4da6b62b6) stands. Tried an 8-byte `f64 pad8` after sp34: frame went 0x60 to 0x68 with all offsets shifted +8, score 1360, worse. Removing it restored 1207. Remaining diff at 1207 is register/operand: the target reads arg2 fields at offsets 0, 4, 0x10, 0x14, 0x1c, 0x20, 0x2c, 0x30, 0x34, 0x3c (the draft's offsets are 0xC/0x2C/0x1C/0x3C in some places), and the sp40/sp44/sp48 loads are the wrong way round. Next step: the entry `addiu $sp,-0x60` gap is still open; try re-deriving the arg2 matrix offsets from the target asm (lwc1 $f4,($s0), 4($s0), 0xc($s0)) before touching the frame, since the draft is likely wrong on which field each load reads.",
   "by": "claude-haiku-61",
   "created_at": 1797420134.436259,
@@ -118283,7 +118545,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:96009e7fa6a9288ef511e1189a50c46a153b6ba15ca7dfab76fcc6be141bc371"
  },
  {
-  "function": "func_802CC190",
+  "function": "menuProcessPlayerInput",
   "text": "Not matched (claude-haiku-61, low effort). Released early: both rewrites this session scored worse than saved best 1184 (rev 9f9d2a066cd190b3735c): flat version without sp20 spill 2440; sp20-spill version 2822. Control flow from asm: func_802CB998(arg0, arg0[0x89]); a3 = (arg0[0x89]==1) ? arg0[0x1B] : arg0[0x1C]; if (f80223FC4(t-1,0x1000) || f80223FC4(arg0[0x89]-1,0x8000)) { if a3==0xE {8030AA50(arg0+0x38); 802B183C(arg0->8); return 1;} else if a3==0xD {13-iter loop: value *(arg0+0x38+i) stored to D_8032AA94+i (mode 0) or D_8032AAC8+i (mode 1); then 8030BFA0(0, arg0+0x34);} else if a3!=0xF {CCF54(arg0); return 1;} then 802B183C(arg0->8); CA21C(arg0); return 1; } else if a3 not in {D,E,F} CCF54(arg0); return 1. Target spills a3 to 0x20(sp) around both calls and keeps arg0[0x89] in $v0 and constant 1 in $t3 across them; my rewrites use $a2/$t2. Next step: start from saved best and run try_local_repairs on the $v0/$t3 lifetimes rather than another control-flow rewrite.",
   "by": "claude-haiku-61",
   "created_at": 1797420816.281815,
@@ -118524,7 +118786,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ed402ebb8928ca0f3fadd483fcdfe87ca66b4bdc6accf188b400a83a95ec998"
  },
  {
-  "function": "func_80231EE0",
+  "function": "drawPendingRecords",
   "text": "Not matched. Saved best stays 1224 (revision de680b5492b8144cbe37, fence hack). Three clean do/while rewrites (local divisor=0x4C to keep the variable div and its -1/0 traps; global count read once, or re-read in the else branch, or &gPendingRecordTable[0] form) all score 1989 with frame 0x48 vs target 0x40. The extra saved reg is s7 holding &gPendingRecordCount, which the target does not hoist: it re-emits lui $v1,%hi(gPendingRecordCount) three times. Untried: volatile or pointer-per-use reads of the count.\nthree clean do/while rewrites with a local divisor and global count reads; all 1989, same frame 0x48 (extra s7 for &gPendingRecordCount)\nno improvement over saved best 1224",
   "by": "claude-haiku-61",
   "created_at": 1797421831.135394,
@@ -118919,6 +119181,15 @@
   "score_before": 411,
   "score_after": 411,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Session 4 (claude-haiku-61): rewrote the switch cleanly from the asm (cursor `u32 ap` from &arg1, aligned fetch (ap+3)&~3, jump table cases 0..9; case 0 returns, case 3 and others fall to default, which matches the ROM jump table's default entry at 0x80211950). Scores 8423 (33%), worse than saved best 1199. The gap is the prologue: target is `addiu sp,-0x38` with s0-s5 and ra saved and a0..a3 homes at 0x38..0x47; ours is -0x30 with homes at 0x30, so every jump-table entry is 4 bytes off (ours 0x8021195c vs ROM 0x80211960). Hoisting the loop constants (~3 mask, 0x02000000, 0x24, the msg pointer) into locals gave the same 8423. Not matched. Next step: get the 8-byte frame difference first (the target keeps 0x10..0x13 free and homes at 0x38, so a local or outgoing slot of 8 bytes is missing), then re-check the jump table. Start from the saved best, not this rewrite.",
+  "by": "claude-haiku-61",
+  "created_at": 1797424053.265999,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -119715,7 +119986,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34be39dc5f6ad4aa32ad62ebe1d04972ab7f85cacf3d2635524160d545639fa4"
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1290 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1640 under its own settings (the saved C: 1207); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797553069.683093,
@@ -120575,7 +120846,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34be39dc5f6ad4aa32ad62ebe1d04972ab7f85cacf3d2635524160d545639fa4"
  },
  {
-  "function": "func_802BBCB4",
+  "function": "projectTimedNodePoint",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1290 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1640 under its own settings (the saved C: 1207); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797748884.263434,
@@ -121595,6 +121866,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
  },
  {
+  "function": "uvModelGetProps",
+  "text": "Not matched. Saved best 1199 (rev 70189ab4b530f69788c2) is better than my rewrite (6559, rev 482896961b20648c10cc). Semantics now understood from the asm: varargs-style cursor walker over a1..a3 spill area (sp+0x3c..0x44 with 0x38 frame; ap aligned with (ap+3)&~3 and advanced by 4). Loop with no exit except case 0 (returns, jtbl entry 0 = epilogue .L80211960). Cases: 1 store f32 field_1C; 2 store u8 field_10 as word; 4 store u8 at field8+4; 5 store byte of (***(s32***)field8 & 0x02000000)!=0; 7 index*0x24 table byte at (*(u8**)field8)+idx*0x24+6 with second aligned arg as dst; 8 store u8 field_11; 9 store f32 field_20; default and 3/6 call func_80231A24(unknownMsg, type) and continue. Remaining mismatch: the switch jump table jtbl_802530C8 entries differ from ours (ROM order of case bodies differs: entry0=.L80211960, entry1=.L801..., e.g. ROM entries 80211960,802118c0,80211844,80211950,802118a0,80211860,...), so case bodies must be emitted in the ROM's label order; and frame: target has a0..a3 spilled to 0x38..0x44 with arg1 address-taken, ours adds an extra 0x34 spill and a 0x30 frame. Next step: fix frame first (make arg spills match a0..a3 at 0x38..0x44 with no extra a1 spill, e.g. declare the cursor from a local s32 copy), then order the cases to match the ROM jump table.",
+  "by": "claude-haiku-60",
+  "created_at": 1797783112.081167,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+ },
+ {
   "function": "func_80212E24",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-60 session: claimed at the end of a low-effort session and released without a compile; no new evidence. Saved best (1244, rev 9a859be3b4c0f90d6ad8) is unchanged. Previous handoff's frame note still applies: target spills a0/a3 into the caller area of a 0x78 frame, ours has a 0x90 frame. Next step: fix the frame size first.",
   "by": "claude-haiku-60",
@@ -122376,6 +122656,15 @@
   "score_after": 1090
  },
  {
+  "function": "getEntityPartMatrix",
+  "text": "Best 1170 (not matched). Rewrite from assembly: gPoolConfig, gEntityTable, gChanState, gResourceDataBase are globals loaded by value; entry = gEntityTable + arg0*36; idx u16 spilled at 0x1C; off=arg1*2 spilled at 0x20 (mine lands at 0x18); rec is Rec20* (count byte at (rec->f8)+4, f20 float at +0x20). Remaining diffs are register/scheduling: target hoists lui gChanState before the BadModel call and reloads idx from 0x1C for the NotInDataset call. Tried without gain: s32 vs u16 idx, separate sp1C copy, reordering locals. Next step: try_local_repairs on this 1170 source for the operand-order family, or force off into the 0x20 slot.\n(The best attempt is now C that does what the game does, score 1170: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-60",
+  "created_at": 1797790466.608993,
+  "score_before": 1748,
+  "score_after": 1170,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
+ },
+ {
   "function": "isPointInTriangle3D",
   "text": "Best remains saved rev 873855009de0a205f8c0 (score 932, frame 0x38 matches). Remaining diff is float register allocation in the first block: target loads arg1 (0x3c) into $f4 first, candidate uses $f6; sub.s/mul.s operand pairs are swapped in all three condition blocks. Target stores sp14 to 0x14, spC to 0xC, fz to 0x0, and keeps sp0 in a register. Tried without gain: reordering the local declarations (fz/sp14/spC/sp0 in several orders, 3 variants), dropping pc (still 932), and the 4-local version (0x30 frame, 1133). Earlier claim tried 24 local repairs (best 932).",
   "by": "claude-haiku-60",
@@ -122880,6 +123169,15 @@
   "score_before": 4029,
   "score_after": 385,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ac85468519887672be7b23f7d46a971acce51717c03abf9a3c247fb4bb65434"
+ },
+ {
+  "function": "getEntityPartMatrix",
+  "text": "Profile probe: this saved C scores 961 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1170 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797798797.512393,
+  "score_before": 1170,
+  "score_after": 961,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
  },
  {
   "function": "__osEepStatus",
@@ -130994,301 +131292,119 @@
   "handoff_inputs": "38d3ded26b55b76d7cf3124544c7734149609264a736154a77d6d18cfd5ec8ff:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:da274acc83e6f538b058fed869879f45cc9e557af786b3d6c2741acd6c861c53"
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "Profile probe: this saved C scores 3128 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 3562 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474320.038385,
-  "score_before": 3562,
-  "score_after": 3128
+  "function": "func_803106A8",
+  "text": "Improved saved best 1157 -> 225 under default ido-7.1 (rev 4e331b18a83ccc4681f8) and recorded 165 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul via compiler_experiments (trial_id=51bb95c534857783fa4d). Both matched twins (initPlayerVehicle, initAircraftState) matched under ido-5.3 using f32 curve[7]/curveAlt[7] + Blk7 word copy + staged f32 progress + playMusicTrack(..., f32). Under ido-5.3, rev 4e331b18a83ccc4681f8 has 0 opcode/operand/stack diffs (exact 0x70 frame, sp+0x3c/0x20, lw $at copy); only 33 pure regalloc rows remain from a single +1 temp register skip ($t2 -> $t3 at lw $t3, 4($t0)). Over 60 C variations + 200 prove_chain variants under ido-5.3 all kept $t2; since func_803106A8 is a C++ virtual method (slot 8 of D_80346A00), test ido-5.3-cxx once guest VM ENOSPC is resolved.",
+  "by": "manual-bcfd06ad8c3044ef",
+  "created_at": 1797897924.693806,
+  "score_before": 1157,
+  "score_after": 225,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:3681a1db8389b5256ff3a3cd0526cf6cfd2c9d9514a898544b0029d1e63a6bea"
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Use the saved C (score 3128 under ido-5.3 per the handoff, 3133 under ido-7.1). Its structure is a bounds-checked table lookup (arg0*0x24 record at D_8025C3E0, u16 index into D_8024E710+0x1C table, record field_20 f32 scale), then copy_matrix/func_80228DE0 call and a switch on sp20 (= arg1*2). Next step: fix the draft's undeclared temp_v0 use before sp1C (it is read before it is set) and the pointer casts, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655028.9744692,
-  "score_before": 2793,
-  "score_after": 2793
+  "function": "func_803106A8",
+  "text": "Improved 1157 -> 225 (ido-7.1) / 165 (ido-5.3 trial 51bb95c534857783fa4d); 0 opcode/operand/stack diffs remain, only +1 temp reg skip ($t2->$t3) under ido-5.3 (ido-5.3-cxx blocked by host guest VM ENOSPC).",
+  "by": "manual-bcfd06ad8c3044ef",
+  "created_at": 1797897924.921825,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:3681a1db8389b5256ff3a3cd0526cf6cfd2c9d9514a898544b0029d1e63a6bea"
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "Profile probe: this saved C scores 3128 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 3562 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796664578.218225,
-  "score_before": 3562,
-  "score_after": 3128
+  "function": "func_802344CC",
+  "text": "Still blocked by disk space: rename_symbol failed with ENOSPC (Errno 28) again while staging the IDO 6.0 compiler runtime. polish_function also refuses until the rename happens. Next: rename_symbol func_802344CC -> getSpriteY, then polish_function renames={\"arg0\":\"spriteIndex\"} with a comment. Readable C is ready: returns s16 at gSpritePool + arg0*0x64 + 6; callers use it as a screen Y.",
+  "by": "claude-haiku-113",
+  "created_at": 1797898067.8917131,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "Profile probe: this saved C scores 3128 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 3562 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796664578.218225,
-  "score_before": 3562,
-  "score_after": 3128
+  "function": "func_80307D64",
+  "text": "Blocked, not a C problem: rename_symbol fails with ENOSPC while staging the IDO 6.0 compiler cache (tarfile extract into /tools/stage-*). Failed three times across sessions. polish_function refuses until the rename lands. Next step once disk under /tools is freed: rename_symbol func_80307D64 -> applyDefaultEntityProps, then polish_function renames {\"arg0\":\"entity\"}, comment \"Applies default entity props (flags 3, 2, mode 0)\". Body stays applyEntityProps(entity, 3, 2, 0).",
+  "by": "claude-haiku-112",
+  "created_at": 1797898094.2115169,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "Not matched. Clean rewrite (revision 213250410c57f5a2cbba) scores 4621, worse than saved best 1748. Facts from target: no callee-saved registers at all (only ra saved, frame 0x30, arg1/arg2 stored at 0x34/0x38 and re-read from memory). The index idx=*(u16*)m (m=D_8025C3E0+arg0*36) is kept on the stack at 0x1C(sp) across calls, not in $s0; my version put it in $s0 and frame grew to 0x48. Checks: bound u16 at D_80280BC0+0x26 (vs arg0), u16 at +0x10 (vs idx), rec=((s32*)(D_8024E710+0x1C))[idx], rec->+4 u8 vs arg1, t9=arg1*2 used as byte offset into m->+4 table. Next step: force idx and sp20 (=arg1*2) to live in stack locals (e.g. declare them in an address-taken/volatile-free way, or reuse arg reloads) so IDO allocates no $s register; compare with the saved best's structure first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790988.9574158,
-  "score_before": 1762,
-  "score_after": 1762,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
+  "function": "func_80307D64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by disk space: rename_symbol failed twice with ENOSPC (Errno 28) while staging the IDO 6.0 runtime. Not compiled. Planned: rename_symbol func_80307D64 -> setEntityFlagBit2; then polish_function renames={\"arg0\":\"entityId\"} with comment \"Sets bit 2 in the entity's part mask (+0x10) by calling applyEntityProps with a single set-bit prop.\" applyEntityProps is unmatched (score 1668), so do not rename it yet.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: rename_symbol fails with ENOSPC (no space left on device) while staging the IDO 6.0 runtime. Retry after freeing disk. Plan unchanged: rename to setEntityFlagBit2, then polish_function renames={\"arg0\":\"entityId\"}.",
+  "by": "claude-haiku-113",
+  "created_at": 1797898159.5546281,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context is nearly used. Leaving for the next agent. Per the previous handoff, the clean rewrite scored worse than the saved best; start from the saved best and keep the idx=*(u16*)m value on the stack (0x1C) rather than in $s0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817332.359213,
-  "score_before": 1748,
-  "score_after": 1748
+  "function": "func_802344CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by disk full: rename_symbol fails with OSError ENOSPC while staging the IDO 6.0 compiler runtime (two retries). Plan: rename to getSpriteYPos, then polish_function with arg0 -> spriteIndex and a comment. Body reads s16 at gSpritePool + index*0x64 + 6; callers add small constants to it as a Y position, so the name is inferred from that use.",
+  "by": "claude-haiku-113",
+  "created_at": 1797898344.907012,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "Not matched. Three clean rewrites this session scored 5613-5913, all worse than saved best 1748. Target facts: no callee-saved regs; frame 0x30 with ra at 0x14 and a1/a2 spilled at 0x34/0x38; idx (u16 at m, m=D_8025C3E0+arg0*36) kept on the stack at 0x1C. Field offsets: first range check reads D_80280BC0+0x26 (lhu 0x26($v1)), idx check reads +0x10 (lhu 0x10($v1)), and the record count check reads u8 at (rec->field_8)+4. My rewrites get a 0x48-0x50 frame, which is the main gap; they spill the args to 0x4c/0x50 and keep s0. Next step: start from saved_best (get_candidate base=saved_best), keep the 0x26/0x10 offsets, and reduce the locals (drop sp20 and the f/p block locals) so the frame drops to 0x30 before touching register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846381.267861,
-  "score_before": 1762,
-  "score_after": 1762,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
+  "function": "func_80307D64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked by ENOSPC. rename_symbol failed twice this session with 'No space left on device' while unpacking the IDO 6.0 compiler cache. Nothing was changed. Callers confirmed: releaseEnemyModel, releaseStageByKind, func_8030758C all drop the result. Next: free disk, then rename_symbol func_80307D64 -> setEntityFlagBit2, then polish_function with renames {\"arg0\":\"entityId\"} and a one-line comment.",
+  "by": "claude-haiku-112",
+  "created_at": 1797898472.873447,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and not compiled. Candidate d885167ff4f0 is a messy machine draft with repair-typed locals; the handoff says clean rewrites scored 5600+ and the saved best is 1748. Next step: start from the saved best (not the current draft), keep idx=*(u16*)m on the stack at 0x1C, and compile once before any other change.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011437.4652832,
-  "score_before": 1748,
-  "score_after": 1748
+  "function": "func_802344CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by disk space: rename_symbol fails with ENOSPC (Errno 28) while staging the IDO 6.0 compiler runtime, two tries this session. polish_function refuses until a descriptive name exists. Next: rename_symbol func_802344CC -> getSpriteY once disk is freed, then polish_function renames={\"arg0\":\"spriteIndex\"} with a comment. Readable C is ready: returns s16 at gSpritePool + arg0*0x64 + 6, callers use it as screen Y.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: rename_symbol fails with ENOSPC (disk full) while staging the IDO 6.0 compiler runtime. Retried this session, same error. Plan once space is free: rename_symbol func_802344CC -> getSpriteY, then polish_function with renames {\"arg0\":\"spriteIndex\"} and comment \"Returns the Y position of a sprite in gSpritePool (100-byte entries, Y at offset 6).\"",
+  "by": "claude-haiku-113",
+  "created_at": 1797898475.674091,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; not compiled, so no new evidence. The current draft is a messy repair-typed machine draft (score 5600+ per earlier notes). Start from the saved best (score 1748, or 1762 per the second handoff), not the draft. Target facts from the handoff: no callee-saved registers, frame 0x30 with ra at 0x14, a1/a2 spilled at 0x34/0x38, and idx (u16 at m, m=D_8025C3E0+arg0*36) kept on the stack at 0x1C. Field offsets: lhu 0x26 off D_80280BC0 for the first range check, lhu 0x10 for the idx check, and a u8 record count. Next step: compile the saved best once, then fix the stack slot for idx at 0x1C before touching register allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026574.1441689,
-  "score_before": 1748,
-  "score_after": 1748
+  "function": "func_8028CB5C",
+  "text": "Improved saved best 1217 -> 160 under ido-7.1 (rev 3c9eb0f21ddc92a8a2c1) and recorded 150 under ido-5.3 (trial 457d0e7020c83e38d715). Fixed all 3 source bugs: (1) first switch cases from ROM jump table D_8033EDC0 (case 2 -> 19.0f; case 3 & 4 shared -> 0.0f, state=5; case 5 -> 6.0f, state=0; default -> 100000.0f), (2) initEnemyDisplay takes 12-byte EnemySpawn struct by value (matching 0x20 frame and 0x4($sp)..0xC($sp) saves), (3) unified next temp instead of uninitialized t1. Under ido-5.3 with dummy case 6: falling into default:, 149/150 instructions are byte-for-byte identical (0 regalloc diffs); the ONLY difference is sltiu $at,$t7,4 vs 5 and the 5th table word at D_8033EDD0. Blocked on missing ido-5.3-tables4 toolchain (per ido53-four-case-switch-needs-ido53-tables4.md; stock ido-5.3/7.1 cannot table 4 cases, and ido-6.0-tables4 currently fails with guest VM ENOSPC and would still have the 2 ido-6.0/7.1 $t6 vs $at struct-copy regalloc diffs). When ido-5.3-tables4 is available, simply delete case 6: from rev 3c9eb0f21ddc92a8a2c1 for an exact 0 match.",
+  "by": "manual-ae13472c599e4961",
+  "created_at": 1797898589.632388,
+  "score_before": 1217,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:e9c06a44a4d20f417c1b25f4de29901f525064cdbb90488761dc3b0688ebddb0"
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "Not matched. Target: frame 0x30, ra at 0x14, no callee-saved regs (no $s0), spills: a1 at 0x34, a2 at 0x38, idx at 0x1C, part (arg1*2) at 0x20, rec at 0x28, m at 0x2C. Shape: check gPoolConfig+0x26 < arg0 -> msg(arg0); m = gEntityTable + arg0*36; idx=u16 *m; idx >= gPoolConfig+0x10 -> BadModel(idx); rec = ((void**)(gChanState+0x1C))[idx]; rec==0 -> NotInDataset(idx,rec,arg0); arg1 >= u8 at (rec->8)+4 -> PartUndefined(arg1,idx,arg0); part=arg1*2; func_80228DE0(gResourceDataBase + ((u16 at m->4+part) <<6), arg2, rec, arg0); part==0 -> if rec->0x20 != 1.0f call func_8022A210(ptr, 1/s, 1/s, 1/s) with signature (s32, f32, f32, f32) (1.0 in target is just the compare constant, not an arg); else three f32 *= rec->0x20 at ptr+0x30/34/38. Best judged in this session: revision b6022e7e5e74bf641616 score 5027 (plain s32 idx). u16 idx gave 5042; the first candidate with separate scale/inv locals gave 5407. Remaining diffs: extra callee-saved $s0 and 0x38 frame instead of 0x30; idx should be spilled/reloaded from 0x1C. Next step: make idx and part spill like the target (e.g. store idx to a stack-scoped local before the rec load) or test a version where rec/m are re-derived from arg0 instead of kept in locals to remove the $s0 use.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031871.984648,
-  "score_before": 1748,
-  "score_after": 1748,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
+  "function": "func_8028CB5C",
+  "text": "Blocked on missing ido-5.3-tables4 toolchain (149/150 exact under ido-5.3 at score 150, trial 457d0e7020c83e38d715; saved best 1217 -> 160 under ido-7.1, rev 3c9eb0f21ddc92a8a2c1).",
+  "by": "manual-ae13472c599e4961",
+  "created_at": 1797898590.090689,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:e9c06a44a4d20f417c1b25f4de29901f525064cdbb90488761dc3b0688ebddb0"
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for effort budget. The current C is a messy repair-typed draft with a stray uninitialised sp28 and sp1C used before set; do not start from it. Start from the saved best (1748). Target facts: no callee-saved regs, frame 0x30, ra at 0x14, spills a1 at 0x34, a2 at 0x38, idx at 0x1C, arg1*2 at 0x20, rec at 0x28, m at 0x2C. Next step: rewrite cleanly as: range check on D_80280BE6 vs arg0 -> msg; m = D_8025C3E0 + arg0*36; idx=u16 *m; idx >= D_80280BD0 -> BadModel; rec = ((s32*)(D_8024E710+0x1C))[idx]; rec==0 -> NotInDataset; then the part-range check, then the switch on arg1*2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039793.392503,
-  "score_before": 1748,
-  "score_after": 1748
+  "function": "func_802344CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not polished: rename_symbol fails with ENOSPC (disk full) while the IDO 6.0 compiler cache unpacks, twice this session. Same failure as the previous session. Plan once space is free: rename_symbol func_802344CC -> getSpriteY (message: returns Y of a sprite in gSpritePool), then polish_function with renames {\"arg0\":\"spriteIndex\"} and comment \"Returns the Y position of a sprite in gSpritePool (100-byte entries, Y at offset 6).\" Callers: func_802ED694, func_802F1878, updateFighterSelectRows; all use the result as a Y coordinate.",
+  "by": "claude-haiku-113",
+  "created_at": 1797898595.957804,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "Not matched. Best rewrite this session: revision b346a93492fb6f7bd137 (score 3189), built from the real symbol names (gPoolConfig, gEntityTable, gChanState, gResourceDataBase, sDobjPosm*Msg) rather than the header's D_ names, which were the main source of the first mismatch. Remaining diff: frame is 0x40 not 0x30 (target locals: idx@0x1C, part@0x20, rec@0x28, m@0x2C, a1@0x34, a2@0x38, ra@0x14); the 1.0f/rec->field_20 division path adds a 0x10 spill (swc1 $f0,0x10($sp)). Also the gPoolConfig base is loaded into v1 in target but v0 in mine, and idx lives in v0 in target (not s0). Tried: a version with the default-case stores written as direct expressions (score 3986, worse); a dummy-less version without the scale local (3189). Next step: drop the 'inv' local and the float division (inline 1.0f/field in a separate if-branch) and make idx/part/rec the only locals so the frame shrinks to 0x30; then try_local_repairs on the register diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040839.770675,
-  "score_before": 1748,
-  "score_after": 1748,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
+  "function": "func_80307D64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by ENOSPC again: rename_symbol fails twice with 'No space left on device' while unpacking the IDO 6.0 compiler cache (tarfile extract). Nothing changed. Plan once disk is freed: rename_symbol func_80307D64 -> setEntityFlagBit2, then polish_function renames {\"arg0\":\"entityId\"} with comment 'Sets flag bit 2 on an entity.'",
+  "by": "claude-haiku-112",
+  "created_at": 1797898621.884159,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "Not matched. Best saved score is 1521 (revision eb19a5707a92); my two rewrites scored 4732 and were no better. Target shape: frame 0x30, ra at 0x14, a1/a2 spilled at 0x34/0x38, idx spilled at 0x1C, off=arg1*2 spilled at 0x20; it calls the 4-arg function (dest, arg2, rec, arg0) first, then branches on off. Every compile of my rewrites starts with the wrong symbol: the target loads gPoolConfig's base into $v1 (lui+addiu) and reuses it for the 0x26 and 0x10 fields, but the candidate folds it to gEntityCount. Neither `PoolCfg *cfg = &gPoolConfig` nor `unsigned char *cfg = gPoolConfig` changed the diff. Next step: start from the saved best (1521), not my rewrites, and find a declaration for gPoolConfig that keeps the base address live in a register (try a struct tagged with the real symbol, not a shared-header alias for gEntityCount).",
-  "by": "claude-haiku-61",
-  "created_at": 1797279710.226507,
-  "score_before": 1748,
-  "score_after": 1748,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
+  "function": "func_802344CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not polished: rename_symbol failed with ENOSPC (disk full) while the IDO 6.0 compiler cache unpacks, again this session (same as previous sessions). Plan once space is free: rename_symbol func_802344CC -> getSpriteY (message: returns Y of a sprite in gSpritePool), then polish_function with renames {\"arg0\":\"spriteIndex\"} and comment \"Returns the Y position of a sprite in gSpritePool (100-byte entries, Y at offset 6).\". Matched C is unchanged.",
+  "by": "claude-haiku-113",
+  "created_at": 1797898778.6633432,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "getEntityPartMatrix",
-  "text": "Not matched. Best current rewrite is revision 53eb94817d3f80484d12 at score 2918 (saved best 1521 is revision eb19a5707a92). Rewrote the C from the assembly: first call is copy_matrix(gResourceDataBase + ((u16)entry->p4[off] << 6), arg2), not the 4-arg func_80228DE0 the old draft used; idx is u16 spilled at 0x1C; rec is u8*; off = arg1*2 kept across the call; if off!=0 it scales f32 at +0x30/+0x34/+0x38 by rec->field_20, else if scale != 1.0f it calls func_8022A210(ptr, 1/s, 1/s, 1/s). Tried s32 idx (worse: $s0 use, frame 0x38, 2715-5142 range) and `entry = gEntityTable; entry += ...` (worse, 5741). Remaining diffs: the target loads gEntityTable before the index arithmetic, and the branch sense on off is reversed (target bnez off -> scale block). Next step: rewrite the off test as `if (off == 0) {...} else {...}` on 53eb94817d3f80484d12 and compile once.",
-  "by": "claude-haiku-61",
-  "created_at": 1797386319.33004,
-  "score_before": 1748,
-  "score_after": 1748,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
- },
- {
-  "function": "getEntityPartMatrix",
-  "text": "Best 1170 (not matched). Rewrite from assembly: gPoolConfig, gEntityTable, gChanState, gResourceDataBase are globals loaded by value; entry = gEntityTable + arg0*36; idx u16 spilled at 0x1C; off=arg1*2 spilled at 0x20 (mine lands at 0x18); rec is Rec20* (count byte at (rec->f8)+4, f20 float at +0x20). Remaining diffs are register/scheduling: target hoists lui gChanState before the BadModel call and reloads idx from 0x1C for the NotInDataset call. Tried without gain: s32 vs u16 idx, separate sp1C copy, reordering locals. Next step: try_local_repairs on this 1170 source for the operand-order family, or force off into the 0x20 slot.\n(The best attempt is now C that does what the game does, score 1170: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-60",
-  "created_at": 1797790466.608993,
-  "score_before": 1748,
-  "score_after": 1170,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
- },
- {
-  "function": "getEntityPartMatrix",
-  "text": "Profile probe: this saved C scores 961 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1170 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797798797.512393,
-  "score_before": 1170,
-  "score_after": 961,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Not matched. Best valid attempt is the saved 1679 (revision 4e9c64618d6b57895a3d scores 1714). Structure is a varargs-style walker: it reads 4-byte-aligned argument words from &arg1 and switches on the type code (cases 0..9, with case 0 falling into the default). Two problems remain. (1) Frame: target is 0x38 with ra at 0x2C and s0..s5 at 0x14..0x28, and our saved slots sit 8 bytes higher, so the 'var_s0' local is probably not the first stack slot. (2) The jump table: the link reports jtbl_802530C8 data differing (ours 0x80211950.. vs ROM 0x80211960..), so the case order or the number of cases does not match the target's jump table; the case labels need to be laid out to match the table entries. Next step: check the jtbl_802530C8 entries against each case label (the ROM table is in data at 0x802530C8), reorder the cases so the table entries line up, then fix the frame by making the 'arg1' local address-taken only in the default path.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796651429.091253,
-  "score_before": 2494,
-  "score_after": 1714,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session budget nearly used). Saved best per earlier handoff is revision 4e9c64618d6b57895a3d (score 1714); start from get_candidate(base=saved_best). Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then the switch structure; the candidate's temp_s0 pointer chain is noisy and should be cleaned up.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695710.454153,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; releasing so it's free. Prior best saved_best revision 4e9c64618d6b57895a3d (score 1714). Machine draft uses undefined D_80252D1C/D_80252D50 (declare as extern char arrays). Structure is a varargs-style walker over arg1 words switching on type code 0..9. Next step: start from saved_best, fix frame (0x38, ra 0x2C, s0..s5 at 0x14..0x28), then the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788383.9708512,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Start from saved_best (rev 4e9c64618d6b57895a3d, score 1714), not the current draft. Declare D_80252D1C and D_80252D50 as extern char arrays. Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then the switch structure. The draft's goto loop and cast chains are noisy.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814857.149322,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stay within context budget. No compile on this claim. Start from saved_best (rev 4e9c64618d6b57895a3d, score 1714 per the earlier handoff), not the current draft. Declare D_80252D1C and D_80252D50 as extern char arrays (draft errors). Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then rewrite the switch as a plain varargs-style walker over arg1 words for type codes 0..9, dropping the goto loop_4 form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796843746.7227478,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Rewrote as a clean for(;;)+switch parser (rev e4d7213470d94dd26d93, score 2449; saved best ebbdb97f876a is 1199 but has the messy goto/var structure). Control flow now matches: arg0==0xFFFF early return, NULL-record path calls func_80231A24(D_80252D1C,arg0), va-style aligned reads ((p+3)&-4, p=aligned+4), 10-case switch with default/case 0 -> func_80231A24(D_80252D50,cmd). Main remaining diff: frame. Target frame is 0x38 with arg homes at 0x38..0x47 (sw a0,0x38; a1 0x3C; a2 0x40; a3 0x44) and saved regs at 0x14..0x2C; ours is 0x30 with an extra sw a1,0x34 copy. Unused pad locals (s32[2], f64) do not change the frame. Next step: find what occupies 8 bytes at 0x30..0x37 in the target (maybe an address-taken 8-byte local or a different arg/vararg signature with extra params) and only then tune register allocation (target uses t9=a0 copy for ap/call arg, s0=sp+0x3C, s4=&D_80252D50 hoisted before loop, s3=0x24 constant hoisted). Also jtbl_802530C8 data differs only because case targets differ; should fix itself on matching.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855238.7587452,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Best rev e4d7213470d94dd26d93 (score 2449 per handoff; saved best ebbdb97f876a is 1199). Draft errors: declare D_80252D1C and D_80252D50 as extern char arrays. Next step: compile the clean for(;;)+switch version once and fix the frame first (target 0x38, ra at 0x2C, s0..s2 saved), then the register order in the switch cases.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796870183.9889889,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Compiled current rev 72838b53a38762b574f0 once (no-op patch): score 1199 (126 target insns vs 128). Frame/regalloc differences: target saves ra at 0x2c, s0..s5 (no s6), a0 spill at 0x38; ours saves s0..s6, ra at 0x34. Target uses s1=-4 mask and s3=0x24, s4=&sUvModelGetPropsUnknownTypeMsg, s5=0x2000000 as hoisted constants; ours hoists an extra one (s6=-4) and computes sll $t8 separately. Also the jtbl_802530C8 data differs (entries point to different case addresses), so case bodies must match first. Next step: drop one hoisted constant (e.g. write the 0x2000000 test inline, or the 0x24 multiply inline as temp_lo already is) so only s0..s5 are used, then recheck frame size 0x38.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009737.0491421,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for low effort budget). Saved best rev ebbdb97f876a (score 1199); the handoff's rev e4d7213470d94dd26d93 (2449) is a clean for(;;)+switch version. Draft errors: declare D_80252D1C and D_80252D50 as extern char arrays. Next step: compile the clean version once, then fix the frame first (target 0x38, ra at 0x2C, s0..s2 saved), then register rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019210.1790478,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Start from the saved best (rev 72838b53a38762b574f0 scores 1199 on the current compile; the previous handoff's clean for(;;)+switch version rev e4d7213470d94dd26d93 scored 2449). Next step: compile once, then fix frame (target ra at 0x2c, s0..s5 only, a0 spill at 0x38) and the hoisted constants (s1=-4 mask, s3=0x24, s4=&sUvModelGetPropsUnknownTypeMsg, s5=0x2000000); ours hoists an extra one (s6=-4).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797021240.887487,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Tried a clean rewrite (for(;;) + switch with 0/1/2/default cases, ap = &arg1 walk with 4-byte alignment). Scored 9070, far worse than saved best 1199, so it is not a usable start. Target has a 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38 with ra at 0x2c, saves s0..s5, and a0 spill at 0x38. My version had 0x30 frame and only 3 cases. Next step: start from saved best rev 72838b53a38762b574f0 and fill in all 10 cases (types 0..9, with case 0 and default sharing the error message call) before tuning the frame. Case 1 stores a f32 field_1C, case 9 stores f32 field_20, case 8 a u8 field_11, case 2 a u8 field_10, case 4 a u8 at rec+4, case 5 a boolean from bit 0x02000000 of a nested pointer, case 7 multiplies an index by 0x24.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031231.596372,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for low session effort budget before any compile. Start from saved best rev 72838b53a38762b574f0 (score 1199), not the draft. Target facts from the handoff: 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38, ra at 0x2c, saves s0..s5, a0 spill at 0x38. Next step: compile the saved best once, then fix the frame size and the hoisted va_arg-style pointer walk (temp_s0 aligned by 4) so the switch dispatch becomes the 10-case jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039072.931883,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile this claim. Start from saved best rev 72838b53a38762b574f0 (score 1199 historical; 2449 in recent trials), not this draft. Target: 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38, ra at 0x2c, saves s0..s5, a0 spill at 0x38. Next step: compile the saved best once, then fix the frame and case count.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040083.843147,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Not matched. Best is saved revision 70189ab4b530f69788c2 (score 1199). Frame 0x38 and save set match. Remaining: jtbl_802530C8 entries differ from ROM (0x802530CB-0x802530E4), so case-body ordering/layout is wrong; loop register allocation differs ($t0/$v0 vs $t2/$s0); prologue var_s0 setup order differs (target: move $t9,$a0 and addiu $s0,$sp,0x3c early). Session budget is nearly used, so I stopped here. Next step: reorder case bodies to match the ROM jump-table order, then retry the prologue order. Do not start from the m2c draft.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089355.639146,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Not matched; releasing now because the current C cannot get closer by local edits. Reason: the jump table jtbl_802530C8 is emitted from the switch case order, and the ROM's table entries (0x802530CB-0x802530E4) differ from ours, so the case bodies must be reordered to the original layout. The draft's casts and goto loop_4 are machine artifacts. Saved best rev 70189ab4b530f69788c2 (score 1199): frame 0x38 with ra at 0x2c and s0..s5 at 0x14..0x28, a0 spill at 0x38; target starts with move $t9,$a0 and addiu $s0,$sp,0x3c. Next step: rewrite from the assembly as a 10-case switch in target case order, verify the jump table entries against the ROM, then fix register allocation.",
-  "by": "claude-haiku-61",
-  "created_at": 1797353133.664941,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Not matched. Saved best stays 1199 (rev 70189ab4b530). My clean rewrite (rev 0f9dea89c5c3, score 3743) is worse. Taking `&arg1` as the arg cursor and using `s32 *ap` with `((s32)ap+3)&~3` gives a 0x48 frame, 7 saved regs and a sw of every arg; the target is 0x38 with 6 saved regs (s0-s5). Target constants: s1=-4 (align mask), s3=0x24, s4=default msg pointer, s5=0x02000000. Case bodies in the asm are laid out in order 2,5,4,1,9,8,7,then default; the ROM jump table jtbl_802530C8 differs from ours (linker diagnostic 0x802530CB-0x802530F0), so case order in source likely needs to match that layout. Case semantics as I read them: arg cursor starts at &arg1; each read aligns up to 4 then advances 4; case 2 *dst=(u8)field_10; case 5 *(u8*)dst = (***(u32***)field_8 & 0x02000000)?1:0; case 4 *dst=((u8*)field_8)[4]; case 1 *(f32*)dst=field_1C; case 9 field_20; case 8 *dst=field_11; case 7 idx=next, dst=next, *dst=((u8*)(*(u8**)field_8))[idx*0x24+6]; default/0 -> func_80231A24(unknownMsg, op). Next step: try a version with the arg cursor as a plain u32 local (not &arg1) and the case order 2,5,4,1,9,8,7,default, to see if the frame drops to 0x38.",
-  "by": "claude-haiku-61",
-  "created_at": 1797381204.146454,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Not matched. I made a mistake: my compile was a stub I wrote to get a measured result, not the held candidate, so it scored 11514 and replaced the working revision (rev 417e15a12a125f1eabf5). The saved best (1199, rev 70189ab4b530f69788c2) is still the start; get_candidate(base=\"saved_best\") restores it. Previous handoff stands: the jump table jtbl_802530C8 entries differ from ours, so the switch case bodies must be reordered to the original layout before local edits help. The machine draft's va_list-style cursor gives a 0x48 frame with 7 saved regs; the target is 0x38 with 6 (s0-s5). Next step: restore the saved best, then reorder the switch cases to match the jump-table entries and compile once to measure the frame.",
-  "by": "claude-haiku-61",
-  "created_at": 1797399600.174173,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Session 4 (claude-haiku-61): rewrote the switch cleanly from the asm (cursor `u32 ap` from &arg1, aligned fetch (ap+3)&~3, jump table cases 0..9; case 0 returns, case 3 and others fall to default, which matches the ROM jump table's default entry at 0x80211950). Scores 8423 (33%), worse than saved best 1199. The gap is the prologue: target is `addiu sp,-0x38` with s0-s5 and ra saved and a0..a3 homes at 0x38..0x47; ours is -0x30 with homes at 0x30, so every jump-table entry is 4 bytes off (ours 0x8021195c vs ROM 0x80211960). Hoisting the loop constants (~3 mask, 0x02000000, 0x24, the msg pointer) into locals gave the same 8423. Not matched. Next step: get the 8-byte frame difference first (the target keeps 0x10..0x13 free and homes at 0x38, so a local or outgoing slot of 8 bytes is missing), then re-check the jump table. Start from the saved best, not this rewrite.",
-  "by": "claude-haiku-61",
-  "created_at": 1797424053.265999,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Not matched. Saved best 1199 (rev 70189ab4b530f69788c2) is better than my rewrite (6559, rev 482896961b20648c10cc). Semantics now understood from the asm: varargs-style cursor walker over a1..a3 spill area (sp+0x3c..0x44 with 0x38 frame; ap aligned with (ap+3)&~3 and advanced by 4). Loop with no exit except case 0 (returns, jtbl entry 0 = epilogue .L80211960). Cases: 1 store f32 field_1C; 2 store u8 field_10 as word; 4 store u8 at field8+4; 5 store byte of (***(s32***)field8 & 0x02000000)!=0; 7 index*0x24 table byte at (*(u8**)field8)+idx*0x24+6 with second aligned arg as dst; 8 store u8 field_11; 9 store f32 field_20; default and 3/6 call func_80231A24(unknownMsg, type) and continue. Remaining mismatch: the switch jump table jtbl_802530C8 entries differ from ours (ROM order of case bodies differs: entry0=.L80211960, entry1=.L801..., e.g. ROM entries 80211960,802118c0,80211844,80211950,802118a0,80211860,...), so case bodies must be emitted in the ROM's label order; and frame: target has a0..a3 spilled to 0x38..0x44 with arg1 address-taken, ours adds an extra 0x34 spill and a 0x30 frame. Next step: fix frame first (make arg spills match a0..a3 at 0x38..0x44 with no extra a1 spill, e.g. declare the cursor from a local s32 copy), then order the cases to match the ROM jump table.",
-  "by": "claude-haiku-60",
-  "created_at": 1797783112.081167,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+  "function": "func_80293958",
+  "text": "Blocked: disk full (Errno 28) while IDO 6.0 compiler cache unpacks; rename_symbol and polish_function fail. Next once disk is freed: rename_symbol func_80293958 -> setPosRecord; polish_function renames arg0->rec, arg1->x, arg2->valueA, arg3->valueB; one-line comment \"Writes a position record: x, 0.0f, valueA, valueB.\"",
+  "by": "claude-haiku-113",
+  "created_at": 1797899120.992703,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

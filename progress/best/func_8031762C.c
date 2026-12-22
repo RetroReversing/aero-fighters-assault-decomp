@@ -28,7 +28,7 @@ s32 findNearestActiveVehicle(void *);                          /* extern */
 s32 findNearestVehicle(void *);                          /* extern */
 M2C_UNK math_mtx4Identity(s32);                     /* extern */
 extern u8 sGameMode;
-extern M2C_UNK D_8032AA94;
+extern M2C_UNK gMenuButtonMasksP1;
 extern s32 D_8032AAE8;
 extern s32 D_8032AAEC;
 extern s32 D_8032AAF0;
@@ -81,13 +81,13 @@ void func_8031762C(u8 *arg0_in, s32 arg1, s32 *arg2) {
         temp_a2 = M2C_FIELD(arg0, s32 *, 0x20);
         temp_a0 = temp_a2 & 0xFF;
         if (temp_a0 == 0) {
-            hoist_D_8032AA94 = &D_8032AA94;
+            hoist_D_8032AA94 = &gMenuButtonMasksP1;
             var_a3 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x20);
         } else {
             if (temp_a0 == 1) {
                 var_a3 = D_8032AAE8;
             } else {
-                hoist_D_8032AA94 = &D_8032AA94;
+                hoist_D_8032AA94 = &gMenuButtonMasksP1;
                 var_a3 = M2C_FIELD(hoist_D_8032AA94, s32 *, 0x20);
             }
         }

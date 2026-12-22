@@ -1,6 +1,6 @@
 f32 getFrameTime(void);
 s32 updateControllerConfigMenu(void *);
-s32 func_802CC190(void *);
+s32 menuProcessPlayerInput(void *);
 s32 updateMenuInput(void *);
 s32 updateMainMenuInput(void *);
 s32 updateMainMenu(void *);
@@ -24,7 +24,7 @@ s32 updateModeSelectMenu(void *);
         result = func_802CC8B8(menu);
         break;
     case 3:
-        result = func_802CC190(menu);
+        result = menuProcessPlayerInput(menu);
         break;
     case 12:
         result = updateMainMenuInput(menu);

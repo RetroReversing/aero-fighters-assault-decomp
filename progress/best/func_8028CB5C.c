@@ -1,105 +1,109 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    s32 modelId;
+    s32 tag;
+    u8 kind;
+} EnemySpawn;
+
+typedef struct {
+    s8 *unk0;
+    s32 unk4;
+    s16 unk8;
+    f32 unkC;
+    u8 pad10[4];
+    u8 unk14;
+    u8 pad15[0x115];
+    s16 unk12A;
+    f32 unk12C;
+    u8 unk130;
+    u8 pad131[7];
+    EnemySpawn unk138[10];
+    s32 unk1B0;
+    u8 unk1B4;
+    u8 unk1B5;
+} Enemy;
 
 s32 isButtonJustPressed(s32, s32);
-void resetSelectorBank(s8 *);
-void initSelectorTable(s8 *);
-void setEnemyActive(s8 *, s32);
-s32 updateSelectorChannel(s32);
-void initEnemyDisplay(s8 *, s32, s32, s32);
-extern f32 D_8033EDD0;
+void resetSelectorBank(void *);
+volatile u8 initSelectorTable(void *);
+void setEnemyActive(Enemy *, u8);
+u8 updateSelectorChannel(s32);
+void initEnemyDisplay(Enemy *, EnemySpawn);
 
-void func_8028CB5C(s8 *arg0) {
-    s32 v0;
-    s32 t0;
-    s32 t1;
-    s32 t6;
+void func_8028CB5C(Enemy *enemy) {
+    s32 ch;
+    s32 next;
 
     if (isButtonJustPressed(0, 0x1000) != 0) {
-        switch (M2C_FIELD(arg0, s16 *, 8)) {
+        switch (enemy->unk8) {
         case 2:
-            M2C_FIELD(arg0, f32 *, 0xC) = 19.0f;
+            enemy->unkC = 19.0f;
             break;
         case 3:
-            if (M2C_FIELD(arg0, u8 *, 0x130) != 0) {
-                resetSelectorBank(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
-                initSelectorTable(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
-                M2C_FIELD(arg0, u8 *, 0x130) = 0;
-                M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
-            }
-            M2C_FIELD(arg0, s16 *, 8) = 5;
-            break;
         case 4:
-            if (M2C_FIELD(arg0, u8 *, 0x130) != 0) {
-                resetSelectorBank(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
-                initSelectorTable(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
-                M2C_FIELD(arg0, u8 *, 0x130) = 0;
-                M2C_FIELD(arg0, f32 *, 0xC) = 6.0f;
+            if (enemy->unk130 != 0) {
+                resetSelectorBank(enemy->unk0 + 0x8F4);
+                initSelectorTable(enemy->unk0 + 0x8F4);
+                enemy->unk130 = 0;
+                enemy->unkC = 0.0f;
             }
-            M2C_FIELD(arg0, s16 *, 8) = 0;
+            enemy->unk8 = 5;
+            break;
+        case 5:
+            if (enemy->unk130 != 0) {
+                resetSelectorBank(enemy->unk0 + 0x8F4);
+                initSelectorTable(enemy->unk0 + 0x8F4);
+                enemy->unk130 = 0;
+                enemy->unkC = 6.0f;
+            }
+            enemy->unk8 = 0;
             break;
         case 6:
-        case 5:
         default:
-            if (M2C_FIELD(arg0, u8 *, 0x130) != 0) {
-                resetSelectorBank(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
-                initSelectorTable(M2C_FIELD(arg0, s8 **, 0) + 0x8F4);
-                M2C_FIELD(arg0, u8 *, 0x130) = 0;
+            if (enemy->unk130 != 0) {
+                resetSelectorBank(enemy->unk0 + 0x8F4);
+                initSelectorTable(enemy->unk0 + 0x8F4);
+                enemy->unk130 = 0;
             }
-            M2C_FIELD(arg0, f32 *, 0xC) = D_8033EDD0;
+            enemy->unkC = 100000.0f;
             break;
         }
     }
     if (isButtonJustPressed(0, 0x8000) != 0) {
-        v0 = M2C_FIELD(arg0, s16 *, 8);
-        switch (v0) {
+        switch (enemy->unk8) {
         case 2:
-            M2C_FIELD(arg0, f32 *, 0xC) = 19.0f;
+            enemy->unkC = 19.0f;
             break;
         case 3:
-            if (M2C_FIELD(arg0, u8 *, 0x1B5) > 0) {
-                M2C_FIELD(arg0, s16 *, 8) = 4;
-                setEnemyActive(arg0, 0);
+            if (enemy->unk1B5 > 0) {
+                enemy->unk8 = 4;
+                setEnemyActive(enemy, 0);
             }
             break;
         case 4:
-            M2C_FIELD(arg0, s16 *, 8) = 3;
-            setEnemyActive(arg0, 1);
+            enemy->unk8 = 3;
+            setEnemyActive(enemy, 1);
             break;
         }
     }
-    v0 = M2C_FIELD(arg0, s16 *, 8);
-    if (v0 == 3 || v0 == 4) {
-        v0 = updateSelectorChannel(0);
-        t0 = v0;
-        if (M2C_FIELD(arg0, u8 *, 0x14) != 0) {
-            if (v0 != 0)
-                t1 = 3 - v0;
-            if (t1 != M2C_FIELD(arg0, s16 *, 0x12A)) {
-                M2C_FIELD(arg0, s16 *, 0x12A) = t1;
-                M2C_FIELD(arg0, f32 *, 0x12C) = 0.0f;
+    if (enemy->unk8 == 3 || enemy->unk8 == 4) {
+        ch = updateSelectorChannel(0);
+        next = ch;
+        if (enemy->unk14 != 0) {
+            if (ch != 0) {
+                next = 3 - ch;
+            }
+            if (next != enemy->unk12A) {
+                enemy->unk12A = next;
+                enemy->unk12C = 0.0f;
             }
         } else {
-            if (v0 != 0)
-                t0 = M2C_FIELD(arg0, u8 *, 0x1B5) - v0;
-            t1 = M2C_FIELD(arg0, u8 *, 0x1B4);
-            if (t0 != t1) {
-                M2C_FIELD(arg0, u8 *, 0x1B4) = t0;
-                initEnemyDisplay(arg0,
-                    M2C_FIELD((s8 *)arg0 + (u8)t0 * 12, s32 *, 0x138),
-                    M2C_FIELD((s8 *)arg0 + (u8)t0 * 12, s32 *, 0x13C),
-                    M2C_FIELD((s8 *)arg0 + (u8)t0 * 12, s32 *, 0x140));
-                M2C_FIELD(arg0, f32 *, 0x12C) = 0.0f;
+            if (ch != 0) {
+                next = enemy->unk1B5 - ch;
+            }
+            if (next != enemy->unk1B4) {
+                enemy->unk1B4 = next;
+                initEnemyDisplay(enemy, enemy->unk138[enemy->unk1B4]);
+                enemy->unk12C = 0.0f;
             }
         }
     }
