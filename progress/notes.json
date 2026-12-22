@@ -9746,14 +9746,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "corrupted",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; stopping for context budget. Pointers for the next agent: the saved m2c draft scores 5820 under ido-5.3 -O2 -mips2 -G 0 (5825 under ido-7.1). The draft's loop structure (first loop over arg0+0x64 with s1 = arg0+0x60 or 1, a nested 'loop_15' scanning u16 entries at arg2+s1*2 up to 0x100, and calls to func_80245404(arg0, arg2, 0, s2)) is the place to start; the M2C_FIELD on arg2 with 0x100/0x101 offsets suggests arg2 is a struct pointer (guess_struct would help). Next step: run guess_struct(function, \"arg2\") and rewrite the draft with real field names, then judge with try_compiler under ido-5.3.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796647811.072608,
-  "score_before": 5825,
-  "score_after": 5825
- },
- {
   "function": "osPfsFreeBlocks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget). Start from the saved m2c draft: it has an 16-entry s32 scratch array sp48 filled by func_80245404(arg0, (u16*)sp48, 0, s3&0xFF) per outer iteration, then counts entries equal to 3 over indices from var_a1 (1 or arg0+0x60) to 0x80 with a 4-way unrolled tail, then *arg1 = count<<8. Compile errors in the draft: pointer-type mismatches on &(&sp48[0])[i] (use u16 *base = (u16 *)sp48) and the loop end compare on &sp148 (use an integer end pointer). Next step: fix those types, then match the loop shape first (goto block_18 entry into the unrolled body), and check the 0x148 frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -20805,14 +20797,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "corrupted",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released for session context budget. Start from the saved m2c draft (score ~5820 under ido-5.3, 5825 under ido-7.1). Its structure: first loop over arg0+0x64 with s1 = arg0+0x60 when var_v0<=0 else 1; nested loop_15 scanning u16 entries at arg2+s1*2 up to 0x100; calls func_80245404(arg0, arg2, 0, s2&0xFF); bitmask test at arg2 + (arg1/4) + ((arg1%8)<<5) + 0x101. Next step: verify the byte-index arithmetic against the target assembly and fix the loop shape first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694348.1532218,
-  "score_before": 4490,
-  "score_after": 4490
- },
- {
   "function": "osPfsFreeBlocks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released for session context budget. Start from the saved m2c draft (best saved 4978 under ido-5.3 -O2 -mips2 -G 0; 14326 under ido-7.1 -O1). Structure: sp48 s32[16] scratch filled by func_80245404(arg0, sp48, 0, s3&0xFF) per outer iteration, then counts entries equal to 3 from index var_a1 (1 or arg0+0x60) up to 0x80 with a 4-way unrolled tail; *arg1 = count<<8. Next step: fix the draft's invalid pointer-compare (&sp148 is not the loop end) by using an explicit s16/u16 index loop and verify against the target's loop bounds.",
   "by": "api-claude-haiku-5-5-20",
@@ -29955,14 +29939,6 @@
   "created_at": 1796788570.7885382,
   "score_before": 4043,
   "score_after": 4043
- },
- {
-  "function": "corrupted",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session turn budget nearly used); no compile made. Start from the saved m2c draft (score about 5820 under ido-5.3 -O2 -mips2 -G 0, 5825 under ido-7.1), not the current candidate. Its structure: first loop over arg0+0x64 with s1 = arg0+0x60 when var_v0<=0 else 1; nested loop_15 scanning u16 entries at arg2+s1*2 up to 0x100; calls func_80245404(arg0, arg2, 0, s2&0xFF); bitmask test on arg2+0x101. Next step: rewrite the control flow with clean for/while loops (the draft's goto labels are m2c artifacts), then fix the u8/u16 types of the scan loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788582.9353979,
-  "score_before": 4490,
-  "score_after": 4490
  },
  {
   "function": "osPfsFreeBlocks",
@@ -39392,14 +39368,6 @@
   "score_before": 4043,
   "score_after": 4043,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
- },
- {
-  "function": "corrupted",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile made. Start from the saved m2c draft (about 5820 under ido-5.3 / 5825 under ido-7.1), not the current candidate. Next step: compile the draft with the parameter-copy trick (arg0 declared after the local arrays) and fix the loop_15 structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815185.4014468,
-  "score_before": 4490,
-  "score_after": 4490
  },
  {
   "function": "osPfsFreeBlocks",
@@ -51067,14 +51035,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "corrupted",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile on this claim. Start from the saved m2c draft (about 5820 under ido-5.3, 5825 under ido-7.1), not the current candidate. Next step: compile the draft with arg0 declared after the local arrays, then fix the loop_15 structure (u16 scan over arg2 + s1*2 with a 0x100 bound).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844027.376657,
-  "score_before": 4490,
-  "score_after": 4490
- },
- {
   "function": "osPfsFreeBlocks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile on this claim. Start from the saved best (4978 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), not the current candidate, which fails to compile at the do-while compare (pointer vs &sp148). Next step: compare as (s32)var_v0 != (s32)&sp148 in the saved best and check the sp48 scan loops with try_compiler under ido-5.3.",
   "by": "api-claude-haiku-5-5-20",
@@ -56258,14 +56218,6 @@
   "score_after": 4043
  },
  {
-  "function": "corrupted",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Start from the saved m2c draft (about 5820 under ido-5.3, 5825 under ido-7.1), not the current candidate. Next step: compile the draft with arg0 declared after the local arrays (parameter-copy trick), then fix the loop_15 structure (u16 scan over arg2 + s1*2 with a 0x100 bound).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855454.4443269,
-  "score_before": 4490,
-  "score_after": 4490
- },
- {
   "function": "osPfsFreeBlocks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Start from the saved best (4978 under ido-5.3 via try_compiler), not the current candidate, which has a do-while compare between a pointer and &sp148 that does not compile. Next step: compare as (s32)var_v0 != (s32)&sp148 (or an integer cursor) and retest.",
   "by": "api-claude-haiku-5-5-20",
@@ -60275,15 +60227,6 @@
   "created_at": 1796870584.2256892,
   "score_before": 450,
   "score_after": 450
- },
- {
-  "function": "corrupted",
-  "text": "Not matched. Three compiled attempts this session: (1) clean while-loop rewrite with plain s32 arg1: 5869, frame 0x40 vs target 0x38, arg1 not spilled at 0x3C. (2) reading arg1 bytes via *(s8*)&arg1 / *(u16*)&arg1 (target has lbu/lhu at 0x3C/0x3D and sw $a1,0x3C): 6509, frame blew to 0x68 and gets extra stack spills. Target reads the arg1 home at 0x3C as byte (x3), halfword (x2), and word compare; the spill is in the caller arg area (0x38 frame). Next step: find the C type of arg1 that makes IDO spill it to the arg home and reload narrow pieces (try u16/u8 param type in the signature with the same body), keeping the clean loop structure from attempt (1) (loop bound from u8 at 0x64, s1 = (idx<=0)?arg0->0x60:1, u16 scan of arg2+s1*2 with 0x100 bound).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796870649.4773161,
-  "score_before": 5825,
-  "score_after": 5825,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
  },
  {
   "function": "osPfsFreeBlocks",
@@ -85418,15 +85361,6 @@
   "score_after": 856
  },
  {
-  "function": "corrupted",
-  "text": "Not matched. Best d5cefc6b927c2a01ada2 (score 4480, beats saved 4490). arg1 is address-taken: byte0=*(u8*)&arg1 (lbu 0x3C), byte1=*(u8*)((s8*)&arg1+1) (lbu 0x3D), halfword *(u16*)&arg1 in scan loop. This gives frame 0x38 and sw $a1,0x3C. Precomputing base=(b1/4)+((b0%8)<<5) before the loop matches the target's s6 hoist. Remaining: prologue save order and register choice (target t8=byte0, t6=byte1; loop var v0 vs s2), lw s1 placement. Failed: signed-cast base (4865), s1=0 inside branch (4535). Next step: try_local_repairs on d5cefc6b927c2a01ada2 (register/temp families) or restructure loop so loop var is s2 directly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077996.108335,
-  "score_before": 5825,
-  "score_after": 4480,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
- },
- {
   "function": "osPfsFreeBlocks",
   "text": "Not matched; handing off with context budget nearly used. Current best e09ac9e01effe5fc786f (score 4988): sp48 enlarged to s32[64]; frame is 0x160 vs target 0x150, so the scratch array is about 0x100 bytes as the earlier note says, but reducing by 0x10 needs a different local layout (target sw $a1 at 0x154, i.e. arg1 home at caller arg slot). Loop structure differs: target keeps s3 as loop var, s5=0x80, s2=sp+0x148 end pointer, s1=3 constant; the candidate compares s0 vs 3 counts with different branch shape. Next step: rewrite the scan as a pointer loop with end pointer (sp+0x148) held in a local, compare as (s32) cursor != (s32)end, then retest frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -92566,14 +92500,6 @@
   "score_after": 3944
  },
  {
-  "function": "corrupted",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, stopping before any compile. Best saved is revision d5cefc6b927c2a01ada2 (score 4480). Next step: fix the prologue save order and the register choice (target t8=byte0, t6=byte1). Keep the base hoist (b1/4 + (b0%8)<<5) before the loop, and keep arg1 as an address-taken local with byte/halfword reads at 0x3C/0x3D.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089615.272217,
-  "score_before": 4480,
-  "score_after": 4480
- },
- {
   "function": "osPfsFreeBlocks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, stopping before any compile. Best saved is revision e09ac9e01effe5fc786f (score 4988). Next step: the scratch array should be 0x100 bytes (s32 sp48[64]), so the frame is 0x150 and not 0x160. Restructure the loop to match the target: var_s3 loop with the func_80245404 fill, then the scan from sp48 up to sp148.",
   "by": "api-claude-haiku-5-5-20",
@@ -99261,15 +99187,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "corrupted",
-  "text": "Not matched. Best stays 2750 (held candidate). Tried: swapping the two arg1-byte addends in `temp` (3605, worse); casting arg1 bytes to s8 (3200, worse). Target's arg1 reads are unsigned lbu at 0x3c/0x3d but the /4 is signed (addiu $at,t6,3; sra), so the held u8 form is closest on types. The remaining gap is loop structure and register allocation (n kept in a register across the loop, different call-site order), which these header-line patches do not reach. Next step: rewrite the loop from the assembly (get_assembly focus=mismatch) with a fresh draft from m2c rather than patching this candidate; keep arg1 as u8 reads at 0x3c/0x3d.\nswap temp addends (3605); s8 casts on arg1 bytes (3200)\nboth worse than held candidate 2750; no match",
-  "by": "claude-haiku-61",
-  "created_at": 1797276116.7046652,
-  "score_before": 4480,
-  "score_after": 2750,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
- },
- {
   "function": "osPfsFreeBlocks",
   "text": "Not matched; releasing on my own judgment after 2 compiles. Saved best stays 4848. Plain-loop rewrite scores 5623 with frame 0x158 vs target 0x150, and the target's unrolled scan (addiu a1,sp,0x48 x3; bne s1,t5 x3) is not reproduced by loops. Next step: start from the saved unrolled m2c-style draft with the 0x100-byte scratch array, and shrink the spill area (e.g. s32 sp48[62]) to reach 0x150 before tuning the scan.",
   "by": "claude-haiku-61",
@@ -104897,15 +104814,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "corrupted",
-  "text": "Still unmatched; best remains 2750 (revision ddf5846487dac7d59d96). This session: re-compiled held candidate (2750); try_local_repairs 6 variants: dropping `base` var 4978 (worse), `* 32` for `<< 5`, `(unsigned char)(s2+1)`, brace-style changes all 2750. Next-step test: `if ((temp_v0 != 0) && (temp_v0 != 3))` instead of the `n =` assignment scored 3150 (worse), so the `n` assignment is needed for the target's branch shape. Remaining gap is structural: target loads arg1 bytes in order 0x3c then 0x3d, keeps the 0x64 count in t1 across the loop, and has the `beq $t2` / `beqz $t5` / `beq $t7` branch layout. Next step: test the loop as a plain `for` (no do/while(0) wrapper) to see if the branch layout changes; leave registers for last.",
-  "by": "claude-haiku-61",
-  "created_at": 1797353717.229359,
-  "score_before": 2750,
-  "score_after": 2750,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
- },
- {
   "function": "osPfsFreeBlocks",
   "text": "Best score 3242 (revision 090502d511e8a01c8227): locals rv,start,count,i,j declared first, then `u16 sp48[128]` last. Loop body is a plain do/while + for over j<128, matches the instruction mix; remaining diffs are frame layout only. Frame size/array position: target frame 0x150 with sp48 at 0x48 (end 0x148). Array-last gives frame 0x140 with array at 0x3c; array-first gives frame 0x150 with array at 0x50 (8 too high) and 0x158 when a pad s32 is added before the array. Adding pad after the array gives 3250. Not matched. Also `bnel`/`blezl` vs `bne`/`blez` branch-likely differences remain, probably from the `if (i > 0)` / `else` shape. Next step: keep the array-first form (frame 0x150) and remove 8 bytes below the array (fewer scalar locals or fold count into a register-only variable) so the array lands at 0x48; then retry the `if (i>0)` as a ternary-free form for the blez/b pattern.",
   "by": "claude-haiku-61",
@@ -107343,15 +107251,6 @@
   "score_before": 3644,
   "score_after": 3644,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
- },
- {
-  "function": "corrupted",
-  "text": "Session 4 (haiku-61): rewrote from assembly. Two useful findings, neither beating saved best 2750. (1) The target reads the bytes of arg1 with lbu from the spilled slot (0x3c/0x3d), and the 16-bit compare with lhu 0x3c. Writing `*(u8 *)&arg1` inline in each use, instead of caching b0/b1/w into locals, moved the frame back to 0x38 and scored 4951 (the held revision 9cd85ded275237f701d0). (2) Caching into locals gave 6454 with a 0x68 frame, so keep the inline form. Remaining gap: the target keeps arg0 in $s4 (move $s4,$a0) and saves only s0..s6, but the rewrite also uses s7. The base expression should be computed as `(*(u8 *)&arg1 & 7) << 5` then `+ (b1 >> 2)`, and the loop index should stay in s2 with no extra s7 temp.\nrewrite with inline *(u8*)&arg1 reads instead of cached byte locals\nscore 4951 (frame now matches 0x38), still above saved best 2750; s7 saved, target has s4=arg0 and no s7",
-  "by": "claude-haiku-61",
-  "created_at": 1797381641.7168598,
-  "score_before": 2750,
-  "score_after": 2750,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
  },
  {
   "function": "osPfsFreeBlocks",
@@ -112110,15 +112009,6 @@
   "score_before": 3644,
   "score_after": 3644,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
- },
- {
-  "function": "corrupted",
-  "text": "claude-haiku-61, session 5: recompiled held candidate 873815a42c3d = 5364 (worse than saved best 2750). Reproduced the first mismatch: target saves s4 at 0x28 and moves a0 into s4 in the prologue; candidate spills ra at 0x34 first. Target frame is 0x38 with s0-s6 and ra saved. Candidate keeps fewer values live across the __osPfsRWInode calls. Untested next step: make arg0 (p) live in s4 and arg2 (q) in s3 from the start, so the saves at 0x28/0x2c match before the lbu reads of arg1 at 0x3c/0x3d.",
-  "by": "claude-haiku-61",
-  "created_at": 1797400207.614298,
-  "score_before": 2750,
-  "score_after": 2750,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
  },
  {
   "function": "osPfsFreeBlocks",
@@ -118810,15 +118700,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc886ab3395775c1936fff16ad25e95ba8e455ade7cf062064af3355beaed101"
  },
  {
-  "function": "corrupted",
-  "text": "claude-haiku-61, session 6: no improvement over saved best 2750 (rev 41800ffcd400d3ad5839 = 2750, same as before). Tried: (a) split byte reads into s32 locals b0/b1 -> 5920 (frame spills change, sw $ra at 0x34 first); (b) swapped addends order in temp -> 3605; (c) (s32)-cast inline bytes -> 2750 (no change). The target evaluates signed % 8 and / 4 on the byte values (bgez/sra/addiu patterns) and loads byte0 (lbu 0x3c) before byte1 (lbu 0x3d); no inline form reproduced the load order. Next step: check whether the t8/t6 order comes from declaring temp/base as u8-derived types differently, or try try_local_repairs(compare=true) on the 2750 candidate for the temp line only.",
-  "by": "claude-haiku-61",
-  "created_at": 1797427850.446832,
-  "score_before": 2750,
-  "score_after": 2750,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
- },
- {
   "function": "osPfsFreeBlocks",
   "text": "claude-haiku-61, session 6: no improvement; saved best 3242 (rev 090502d511e8a01c8227) remains. Tried: (a) array first + s32 pad[2] after it (rev accfd68a8cbca33abeab) 3250: frame 0x158, array at sp+0x58; (b) pad[2] declared before scalars (rev 3a871b12313aacd5f3f6) 3250, same; (c) count=0 hoisted before the access check and `!= 0` test (rev cfc70b80144b8a8d33ac) 3402, worse. Padding never moves the u16 array to sp+0x48: target frame is 0x150 with array at 0x48 and s2=sp+0x148, so the scalars must occupy 0x8 fewer bytes than the candidate's. Next step: drop one scalar (e.g. merge `start` into `j`) and check whether the array offset moves to 0x48 before changing the branch shape (target bne vs candidate bnel after __osCheckId).",
   "by": "claude-haiku-61",
@@ -121442,15 +121323,6 @@
   "created_at": 1797783974.93998,
   "score_before": 3644,
   "score_after": 3644
- },
- {
-  "function": "corrupted",
-  "text": "claude-haiku-61: a clean rewrite (base = ((u8)arg1 % 8 << 5) + ((u8)(arg1>>16) / 4); n = arg0[0x64]; do-while over index with s1 = (idx>0 ? 1 : arg0[0x60] word); mask test on arg2[base+0x101]; __osPfsRWInode call with 3-case return; inner u16 scan) scored 3785 (63.6%), which is worse than the saved 2750. Renaming the index/value locals changed nothing. Remaining diffs: the target keeps n in t1 and loads it before the blez, sets s2=0 in that delay slot, and orders the body differently. Next step: try a version with the outer if folded into the loop (no separate n>0 block) and see whether the blez placement matches; keep the saved 2750 source as the base for register tweaks.",
-  "by": "claude-haiku-60",
-  "created_at": 1797784121.211905,
-  "score_before": 2750,
-  "score_after": 2750,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
  },
  {
   "function": "osPfsFreeBlocks",
@@ -131845,5 +131717,142 @@
   "score_before": 2700,
   "score_after": 2700,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7a6385c3e17ac72a6c2ebb9abc551c67a6b6859d794d8e408678e51b14afc139"
+ },
+ {
+  "function": "corrupted",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; stopping for context budget. Pointers for the next agent: the saved m2c draft scores 5820 under ido-5.3 -O2 -mips2 -G 0 (5825 under ido-7.1). The draft's loop structure (first loop over arg0+0x64 with s1 = arg0+0x60 or 1, a nested 'loop_15' scanning u16 entries at arg2+s1*2 up to 0x100, and calls to func_80245404(arg0, arg2, 0, s2)) is the place to start; the M2C_FIELD on arg2 with 0x100/0x101 offsets suggests arg2 is a struct pointer (guess_struct would help). Next step: run guess_struct(function, \"arg2\") and rewrite the draft with real field names, then judge with try_compiler under ido-5.3.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796647811.072608,
+  "score_before": 5825,
+  "score_after": 5825
+ },
+ {
+  "function": "corrupted",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released for session context budget. Start from the saved m2c draft (score ~5820 under ido-5.3, 5825 under ido-7.1). Its structure: first loop over arg0+0x64 with s1 = arg0+0x60 when var_v0<=0 else 1; nested loop_15 scanning u16 entries at arg2+s1*2 up to 0x100; calls func_80245404(arg0, arg2, 0, s2&0xFF); bitmask test at arg2 + (arg1/4) + ((arg1%8)<<5) + 0x101. Next step: verify the byte-index arithmetic against the target assembly and fix the loop shape first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694348.1532218,
+  "score_before": 4490,
+  "score_after": 4490
+ },
+ {
+  "function": "corrupted",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session turn budget nearly used); no compile made. Start from the saved m2c draft (score about 5820 under ido-5.3 -O2 -mips2 -G 0, 5825 under ido-7.1), not the current candidate. Its structure: first loop over arg0+0x64 with s1 = arg0+0x60 when var_v0<=0 else 1; nested loop_15 scanning u16 entries at arg2+s1*2 up to 0x100; calls func_80245404(arg0, arg2, 0, s2&0xFF); bitmask test on arg2+0x101. Next step: rewrite the control flow with clean for/while loops (the draft's goto labels are m2c artifacts), then fix the u8/u16 types of the scan loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788582.9353979,
+  "score_before": 4490,
+  "score_after": 4490
+ },
+ {
+  "function": "corrupted",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile made. Start from the saved m2c draft (about 5820 under ido-5.3 / 5825 under ido-7.1), not the current candidate. Next step: compile the draft with the parameter-copy trick (arg0 declared after the local arrays) and fix the loop_15 structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815185.4014468,
+  "score_before": 4490,
+  "score_after": 4490
+ },
+ {
+  "function": "corrupted",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile on this claim. Start from the saved m2c draft (about 5820 under ido-5.3, 5825 under ido-7.1), not the current candidate. Next step: compile the draft with arg0 declared after the local arrays, then fix the loop_15 structure (u16 scan over arg2 + s1*2 with a 0x100 bound).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844027.376657,
+  "score_before": 4490,
+  "score_after": 4490
+ },
+ {
+  "function": "corrupted",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Start from the saved m2c draft (about 5820 under ido-5.3, 5825 under ido-7.1), not the current candidate. Next step: compile the draft with arg0 declared after the local arrays (parameter-copy trick), then fix the loop_15 structure (u16 scan over arg2 + s1*2 with a 0x100 bound).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855454.4443269,
+  "score_before": 4490,
+  "score_after": 4490
+ },
+ {
+  "function": "corrupted",
+  "text": "Not matched. Three compiled attempts this session: (1) clean while-loop rewrite with plain s32 arg1: 5869, frame 0x40 vs target 0x38, arg1 not spilled at 0x3C. (2) reading arg1 bytes via *(s8*)&arg1 / *(u16*)&arg1 (target has lbu/lhu at 0x3C/0x3D and sw $a1,0x3C): 6509, frame blew to 0x68 and gets extra stack spills. Target reads the arg1 home at 0x3C as byte (x3), halfword (x2), and word compare; the spill is in the caller arg area (0x38 frame). Next step: find the C type of arg1 that makes IDO spill it to the arg home and reload narrow pieces (try u16/u8 param type in the signature with the same body), keeping the clean loop structure from attempt (1) (loop bound from u8 at 0x64, s1 = (idx<=0)?arg0->0x60:1, u16 scan of arg2+s1*2 with 0x100 bound).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870649.4773161,
+  "score_before": 5825,
+  "score_after": 5825,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
+ },
+ {
+  "function": "corrupted",
+  "text": "Not matched. Best d5cefc6b927c2a01ada2 (score 4480, beats saved 4490). arg1 is address-taken: byte0=*(u8*)&arg1 (lbu 0x3C), byte1=*(u8*)((s8*)&arg1+1) (lbu 0x3D), halfword *(u16*)&arg1 in scan loop. This gives frame 0x38 and sw $a1,0x3C. Precomputing base=(b1/4)+((b0%8)<<5) before the loop matches the target's s6 hoist. Remaining: prologue save order and register choice (target t8=byte0, t6=byte1; loop var v0 vs s2), lw s1 placement. Failed: signed-cast base (4865), s1=0 inside branch (4535). Next step: try_local_repairs on d5cefc6b927c2a01ada2 (register/temp families) or restructure loop so loop var is s2 directly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077996.108335,
+  "score_before": 5825,
+  "score_after": 4480,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
+ },
+ {
+  "function": "corrupted",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, stopping before any compile. Best saved is revision d5cefc6b927c2a01ada2 (score 4480). Next step: fix the prologue save order and the register choice (target t8=byte0, t6=byte1). Keep the base hoist (b1/4 + (b0%8)<<5) before the loop, and keep arg1 as an address-taken local with byte/halfword reads at 0x3C/0x3D.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089615.272217,
+  "score_before": 4480,
+  "score_after": 4480
+ },
+ {
+  "function": "corrupted",
+  "text": "Not matched. Best stays 2750 (held candidate). Tried: swapping the two arg1-byte addends in `temp` (3605, worse); casting arg1 bytes to s8 (3200, worse). Target's arg1 reads are unsigned lbu at 0x3c/0x3d but the /4 is signed (addiu $at,t6,3; sra), so the held u8 form is closest on types. The remaining gap is loop structure and register allocation (n kept in a register across the loop, different call-site order), which these header-line patches do not reach. Next step: rewrite the loop from the assembly (get_assembly focus=mismatch) with a fresh draft from m2c rather than patching this candidate; keep arg1 as u8 reads at 0x3c/0x3d.\nswap temp addends (3605); s8 casts on arg1 bytes (3200)\nboth worse than held candidate 2750; no match",
+  "by": "claude-haiku-61",
+  "created_at": 1797276116.7046652,
+  "score_before": 4480,
+  "score_after": 2750,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
+ },
+ {
+  "function": "corrupted",
+  "text": "Still unmatched; best remains 2750 (revision ddf5846487dac7d59d96). This session: re-compiled held candidate (2750); try_local_repairs 6 variants: dropping `base` var 4978 (worse), `* 32` for `<< 5`, `(unsigned char)(s2+1)`, brace-style changes all 2750. Next-step test: `if ((temp_v0 != 0) && (temp_v0 != 3))` instead of the `n =` assignment scored 3150 (worse), so the `n` assignment is needed for the target's branch shape. Remaining gap is structural: target loads arg1 bytes in order 0x3c then 0x3d, keeps the 0x64 count in t1 across the loop, and has the `beq $t2` / `beqz $t5` / `beq $t7` branch layout. Next step: test the loop as a plain `for` (no do/while(0) wrapper) to see if the branch layout changes; leave registers for last.",
+  "by": "claude-haiku-61",
+  "created_at": 1797353717.229359,
+  "score_before": 2750,
+  "score_after": 2750,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
+ },
+ {
+  "function": "corrupted",
+  "text": "Session 4 (haiku-61): rewrote from assembly. Two useful findings, neither beating saved best 2750. (1) The target reads the bytes of arg1 with lbu from the spilled slot (0x3c/0x3d), and the 16-bit compare with lhu 0x3c. Writing `*(u8 *)&arg1` inline in each use, instead of caching b0/b1/w into locals, moved the frame back to 0x38 and scored 4951 (the held revision 9cd85ded275237f701d0). (2) Caching into locals gave 6454 with a 0x68 frame, so keep the inline form. Remaining gap: the target keeps arg0 in $s4 (move $s4,$a0) and saves only s0..s6, but the rewrite also uses s7. The base expression should be computed as `(*(u8 *)&arg1 & 7) << 5` then `+ (b1 >> 2)`, and the loop index should stay in s2 with no extra s7 temp.\nrewrite with inline *(u8*)&arg1 reads instead of cached byte locals\nscore 4951 (frame now matches 0x38), still above saved best 2750; s7 saved, target has s4=arg0 and no s7",
+  "by": "claude-haiku-61",
+  "created_at": 1797381641.7168598,
+  "score_before": 2750,
+  "score_after": 2750,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
+ },
+ {
+  "function": "corrupted",
+  "text": "claude-haiku-61, session 5: recompiled held candidate 873815a42c3d = 5364 (worse than saved best 2750). Reproduced the first mismatch: target saves s4 at 0x28 and moves a0 into s4 in the prologue; candidate spills ra at 0x34 first. Target frame is 0x38 with s0-s6 and ra saved. Candidate keeps fewer values live across the __osPfsRWInode calls. Untested next step: make arg0 (p) live in s4 and arg2 (q) in s3 from the start, so the saves at 0x28/0x2c match before the lbu reads of arg1 at 0x3c/0x3d.",
+  "by": "claude-haiku-61",
+  "created_at": 1797400207.614298,
+  "score_before": 2750,
+  "score_after": 2750,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
+ },
+ {
+  "function": "corrupted",
+  "text": "claude-haiku-61, session 6: no improvement over saved best 2750 (rev 41800ffcd400d3ad5839 = 2750, same as before). Tried: (a) split byte reads into s32 locals b0/b1 -> 5920 (frame spills change, sw $ra at 0x34 first); (b) swapped addends order in temp -> 3605; (c) (s32)-cast inline bytes -> 2750 (no change). The target evaluates signed % 8 and / 4 on the byte values (bgez/sra/addiu patterns) and loads byte0 (lbu 0x3c) before byte1 (lbu 0x3d); no inline form reproduced the load order. Next step: check whether the t8/t6 order comes from declaring temp/base as u8-derived types differently, or try try_local_repairs(compare=true) on the 2750 candidate for the temp line only.",
+  "by": "claude-haiku-61",
+  "created_at": 1797427850.446832,
+  "score_before": 2750,
+  "score_after": 2750,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
+ },
+ {
+  "function": "corrupted",
+  "text": "claude-haiku-61: a clean rewrite (base = ((u8)arg1 % 8 << 5) + ((u8)(arg1>>16) / 4); n = arg0[0x64]; do-while over index with s1 = (idx>0 ? 1 : arg0[0x60] word); mask test on arg2[base+0x101]; __osPfsRWInode call with 3-case return; inner u16 scan) scored 3785 (63.6%), which is worse than the saved 2750. Renaming the index/value locals changed nothing. Remaining diffs: the target keeps n in t1 and loads it before the blez, sets s2=0 in that delay slot, and orders the body differently. Next step: try a version with the outer if folded into the loop (no separate n>0 block) and see whether the blez placement matches; keep the saved 2750 source as the base for register tweaks.",
+  "by": "claude-haiku-60",
+  "created_at": 1797784121.211905,
+  "score_before": 2750,
+  "score_after": 2750,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
+ },
+ {
+  "function": "corrupted",
+  "text": "Matched with corrupted in HEXEN's C under its own profile, ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797975460.420489,
+  "score_before": 2750,
+  "score_after": 0,
+  "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
  }
 ]
