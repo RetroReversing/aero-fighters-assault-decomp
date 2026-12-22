@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern s32 gViSwapHold;
 
-void setViSwapHold(s32 arg0) {
-    gViSwapHold = arg0;
+/* Sets the video-interrupt swap hold flag (gViSwapHold) that pauses buffer swapping. */ void setViSwapHold(s32 hold) {
+    gViSwapHold = hold;
 }

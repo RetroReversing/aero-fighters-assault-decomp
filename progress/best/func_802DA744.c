@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 f64 getTimerSeconds(s32);           /* extern */
 s32 getEntityPartMatrix(s32, s32, void *);        /* extern */
 s32 debugPrintf(f32, f32, s32 *, s8);     /* extern */
-s32 func_80234990(u32, s32);                         /* extern */
+s32 setRandSeed(u32, s32);                         /* extern */
 f32 randomUnitFloat();                                /* extern */
 s32 initSwarmMemberDobj(void *);                      /* extern */
 s32 setSpinningPartRestPose(void *);                      /* extern */
@@ -47,7 +47,7 @@ void func_802DA744(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     (*(f32 *)((s8 *)arg0 + 8)) = arg2;
     (*(f32 *)((s8 *)arg0 + 0xC)) = arg3;
     sp64 = (s32) arg1;
-    func_80234990((u32) getTimerSeconds(0), arg1);
+    setRandSeed((u32) getTimerSeconds(0), arg1);
     if (sp64 > 0) {
         temp_fs2 = D_80343A38;
         do {

@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern s32 gFarObjectFlag;
 
-void setFarObjectFlag(s32 arg0) {
-    gFarObjectFlag = arg0;
+/* Sets the global flag that marks whether far objects are being drawn. */ void setFarObjectFlag(s32 enabled) {
+    gFarObjectFlag = enabled;
 }

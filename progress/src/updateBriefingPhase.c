@@ -20,7 +20,7 @@ void setChanEnvId(s32, s32); /* matched callee */
 void mtxTranslateBy(void *, f32, f32, f32); /* matched callee */
 void resetGameMemory(void); /* matched callee */
 void stopAllPortRumble(void); /* matched callee */
-s16 func_8028FAFC(void *); /* matched callee */
+s16 getObjStateS16(void *); /* matched callee */
 void setSubSlotState(void *, unsigned short); /* matched callee */
 void setSpathObjActive(void *, u8); /* matched callee */
 void initSlotBaseOnce(void); /* matched callee */
@@ -60,7 +60,7 @@ extern u8 sGameMode;
     f32 stepParam;
     u8 oldMode;
 
-    switch (func_8028FAFC(briefing + 0x78) - 1) {
+    switch (getObjStateS16(briefing + 0x78) - 1) {
     case 0:
         if (anyScriptTrackActive((s32 *)(briefing + 0x10)) != 0) {
             updateScriptTracks((s32 *)(briefing + 0x10), (s32)(briefing + 0x4DD4));

@@ -27,7 +27,7 @@ M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK math_mtx4Mult(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
 M2C_UNK func_802B4848(void *, f32);                 /* extern */
-M2C_UNK func_802B4C6C(void *);                      /* extern */
+M2C_UNK drawTargetHudBars(void *);                      /* extern */
 M2C_UNK drawTargetDistanceLabel(void *, s32);                 /* extern */
 M2C_UNK func_802B5064(void *, f32);                 /* extern */
 M2C_UNK func_802B5A88(void *, f32, f32);            /* extern */
@@ -67,7 +67,7 @@ M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
     math_mtx4Identity(chanModelMtx);
     drawRotatedViewMatrix(chanModelMtx);
     uvGfxStateSetFlags(0xC20FFF);
-    func_802B4C6C(hud);
+    drawTargetHudBars(hud);
     drawTargetDistanceLabel(hud, distOffset);
     if (showTargetHud != 0) {
         func_802B8B98(hud, targetMtx);

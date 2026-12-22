@@ -16,14 +16,14 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern Gfx *gDisplayListPtr;
-extern M2C_UNK gDrawBufferAccumA;
-extern M2C_UNK gDrawBufferAccumB;
+extern M2C_UNK gDrawBufferScrollX;
+extern M2C_UNK gDrawBufferScrollY;
 extern M2C_UNK D_80273BA8;
 extern s32 gGfxStateFlags;
 extern s32 gDisplayStateFlagsShadow;
 extern M2C_UNK gMaterialStateCache;
 extern s32 gMaterialTable;
-M2C_UNK func_802209A4(void *);
+M2C_UNK emitDrawRecordDl(void *);
 M2C_UNK setChanTextureScale(s32, M2C_UNK);
 M2C_UNK buildActiveLightGfx(void *);
 M2C_UNK addSceneLight(void *);
@@ -69,7 +69,7 @@ void emitGfxStateDl(void *arg0) {
     }
     var_t1_2 = (var_t1 | gRenderStateForceOn) & gRenderStateAllow;
     if (var_t1_2 & 0x02000000) {
-        func_802209A4(arg0);
+        emitDrawRecordDl(arg0);
         return;
     }
     if (var_t1_2 & 0x40000) {
@@ -303,9 +303,9 @@ block_111:
     if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
         gRawWords(gDisplayListPtr++, 0x06000000, M2C_FIELD(arg0, s32 *, 0xC));
         temp_t8 = gActiveDrawBuf * 4;
-        temp_a1 = (s32 *)(temp_t8 + (u8 *)&gDrawBufferAccumA);
+        temp_a1 = (s32 *)(temp_t8 + (u8 *)&gDrawBufferScrollX);
         *temp_a1 += M2C_FIELD(arg0, s16 *, 4);
-        temp_a2 = (s32 *)(temp_t8 + (u8 *)&gDrawBufferAccumB);
+        temp_a2 = (s32 *)(temp_t8 + (u8 *)&gDrawBufferScrollY);
         *temp_a2 += M2C_FIELD(arg0, s16 *, 6);
     }
 }

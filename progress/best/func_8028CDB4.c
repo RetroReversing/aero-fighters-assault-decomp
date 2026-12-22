@@ -1,4 +1,4 @@
-s32 func_8028FAFC(void *); /* extern */
+s32 getObjStateS16(void *); /* extern */
 void setPartActive(void *, s32); /* extern */
 void setEnemyActive(void *, s32); /* extern */
 s32 applyEntityProps(s32, s32, s32, s32); /* extern */
@@ -40,7 +40,7 @@ int *__repair_home1 = &arg1;
     temp = arg0->unk8;
     switch (temp - 1) {
     case 0:
-        if (func_8028FAFC((u8 *)arg0->unk0 + 0x78) == 2) {
+        if (getObjStateS16((u8 *)arg0->unk0 + 0x78) == 2) {
             arg0->unk8 = 2;
             if (sGameMode == 0x1A) {
                 arg0->unkC = 19.0f;

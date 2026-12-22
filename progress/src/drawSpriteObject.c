@@ -3,7 +3,7 @@ typedef struct Gfx {
     unsigned int w1;
 } Gfx;
 
-void func_8023CD40(void *, s32, s32);
+void setSpriteXY(void *, s32, s32);
 s32 spDraw(void *);
 void spScale(void *, f32, f32);
 extern void *chanState;
@@ -38,7 +38,7 @@ extern s32 gDisplayStateFlagsShadow;
     spriteState[0x19] = sprite[0xF];
     spriteState[0x1A] = sprite[0x10];
     spriteState[0x1B] = sprite[0x11];
-    func_8023CD40(spriteState, *(s16 *)(sprite + 8), (s16)(0xF0 - *(s16 *)(sprite + 0xA)));
+    setSpriteXY(spriteState, *(s16 *)(sprite + 8), (s16)(0xF0 - *(s16 *)(sprite + 0xA)));
     dlWord = spDraw(spriteState);
     if (dlWord != 0) {
         gfx = gDisplayListPtr++;

@@ -1,4 +1,4 @@
-u8 func_8028E184(void *arg0);
+u8 getObjActiveFlag(void *arg0);
 s32 drawCoordPanel();
 s32 anyHudSlotActive();
 void updateHudAlarm(void *arg0, f32 arg1);
@@ -21,6 +21,6 @@ void drawHudElements(void *hud)
   if (*((u8 *) hud + 0x34) != 0) {
     alarmTime = *(f32 *)(slot + 0x32A8);
     updateHudAlarm(slot + 0x78, alarmTime);
-    if (func_8028E184(slot + 0x78) != 0) drawCoordPanel(slot + 0x78);
+    if (getObjActiveFlag(slot + 0x78) != 0) drawCoordPanel(slot + 0x78);
   }
 }

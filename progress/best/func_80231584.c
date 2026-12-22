@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK gfxBegin();                            /* extern */
 M2C_UNK gfxEndFrame();                            /* extern */
 M2C_UNK func_80231268();                            /* extern */
-void *func_8023E6A0();                              /* extern */
+void *getFaultedThread();                              /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
@@ -30,7 +30,7 @@ void func_80231584(s32 arg0) {
     osCreateMesgQueue(&gFaultMesgQueue, &gFaultMesgBuf, 1);
     osSetEventMesg(0xC, &gFaultMesgQueue, 0x10);
     osRecvMesg(&gFaultMesgQueue, &sp1C, 1);
-    gDebugBitWord = M2C_FIELD(func_8023E6A0(), s32 *, 0x11C);
+    gDebugBitWord = M2C_FIELD(getFaultedThread(), s32 *, 0x11C);
 loop_1:
     gfxBegin();
     func_80231268();

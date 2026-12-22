@@ -18,8 +18,8 @@ extern s32 D_80328C5C;
 f64 getTimerSeconds(s32);
 s32 testStateFlags(s32, s32);
 void debugPrintf(s32 *);
-s32 func_8028E184(s32);
-s32 func_8028FAFC(s32);
+s32 getObjActiveFlag(s32);
+s32 getObjStateS16(s32);
 void func_8028FC18(s32, f32, f32);
 s32 func_80291664(s32);
 void advanceSpathFollower(s32);
@@ -52,7 +52,7 @@ s32 func_802F8CD0(void *, void *);
   if (getActiveVehicle(base) != NULL)
   {
     sub = base + 0x78;
-    if (func_8028FAFC(sub) == 1)
+    if (getObjStateS16(sub) == 1)
     {
       func_8028FC18(sub, now, elapsed);
     }
@@ -77,7 +77,7 @@ s32 func_802F8CD0(void *, void *);
     rec->field_8 += 1;
     rec->field_0 = now;
   }
-  if ((rec->field_34 != 0) && (func_8028E184(base + 0x78) != 0))
+  if ((rec->field_34 != 0) && (getObjActiveFlag(base + 0x78) != 0))
   {
     buildTimelineMtx(track, flags);
   }

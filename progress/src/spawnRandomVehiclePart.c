@@ -1,6 +1,6 @@
 f32 randomUnitFloat();
 f32 randomFloat();
-u8 func_80295900(s32, u8);
+u8 pickRandomVehiclePart(s32, u8);
 u8 pickRandomSide(s32);
 void *spawnVehiclePart(s32, u8, u8, u8, s32, s32, s32, f32, f32, f32, f32);
 
@@ -14,7 +14,7 @@ void *spawnVehiclePart(s32, u8, u8, u8, s32, s32, s32, f32, f32, f32, f32);
     f32 offsetZ;
     f32 offsetY;
 
-    partModel[0] = func_80295900(owner, partIndex);
+    partModel[0] = pickRandomVehiclePart(owner, partIndex);
     partParamB[0] = pickRandomSide(owner);
     partParamC[0] = pickRandomSide(owner);
     partParamD[0] = pickRandomSide(owner);

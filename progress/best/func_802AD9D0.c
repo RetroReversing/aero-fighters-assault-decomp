@@ -22,7 +22,7 @@
 
 u8 getSlotState(u8 *);
 void getPartWorldPos(void *, f32 *, f32 *, f32 *);
-u8 func_8028C3D0(void *);
+u8 getSlotByte1C(void *);
 void mtxGetPosAndAngles(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 f32 calcAngularDistance(s32, s32);
 f32 approxPosDistance(void *, void *);
@@ -255,7 +255,7 @@ block_5:
                     spE0[14] = sp9C;
                     d_arm = approxPosDistance(arg1, spE0);
                     lim = arg6;
-                    if (func_8028C3D0(FLD(var_s3_3, void *, 0x6FC0)) != 0) {
+                    if (getSlotByte1C(FLD(var_s3_3, void *, 0x6FC0)) != 0) {
                         lim = 500.0f;
                     }
                     if (d_arm < lim) {

@@ -27,7 +27,7 @@ s32 sampleClockRecord();
 s32 flushSubmittedFrame();
 void *uvLoadResourceByTag();
 s32 recordImgMemBlock();
-s32 func_8022D040();
+s32 setRspLogEnabled();
 s32 debugPrintf();
 s32 addObjPtrsToList();
 extern char sMemLoadDsLevelMissingMsg[];
@@ -113,7 +113,7 @@ void loadLevelDs(s32 arg0)
   void *temp_v0;
   flushSubmittedFrame();
   sampleClockRecord(0x68);
-  func_8022D040(0);
+  setRspLogEnabled(0);
   gResLoadBufCursor = gResLoadScratchBuf;
   gResLoadChunkRecPtr = &sp58;
   temp_v0 = uvLoadResourceByTag(0x55564C56, (unsigned) arg0);
@@ -453,6 +453,6 @@ void loadLevelDs(s32 arg0)
   {
     debugPrintf(sMemLoadDsIntoTxtImgDataMsg, (u16) gHeapOverflowBytes);
   }
-  func_8022D040(1);
+  setRspLogEnabled(1);
 }
 

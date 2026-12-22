@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void *_VirtualToPhysicalTask();                              /* extern */
-M2C_UNK func_80246F80(M2C_UNK);                     /* extern */
+M2C_UNK writeSpStatus(M2C_UNK);                     /* extern */
 s32 setRspPcIfHalted(M2C_UNK);                         /* extern */
 s32 __osSpRawStartDma(M2C_UNK, M2C_UNK, void *, s32);   /* extern */
 s32 spDmaBusy();                                /* extern */
@@ -37,7 +37,7 @@ extern M2C_UNK D_A0000000;
         }
     }
     osWritebackDCache(task, 0x40);
-    func_80246F80(0x2B00);
+    writeSpStatus(0x2B00);
     if (setRspPcIfHalted(0x04001000) == -1) {
         do {
 

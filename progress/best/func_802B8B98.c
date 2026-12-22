@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void uvGfxStatePush(void); /* matched callee */
-f32 func_8028C3B0(void *); /* matched callee */
+f32 getObjFloat18(void *); /* matched callee */
 void setObjFloat18(void *, f32); /* matched callee */
 f32 getSlotBaseFloat(void *); /* matched callee */
 s32 isTargetInRange(void *, s32); /* matched callee */
@@ -460,7 +460,7 @@ block_113:
                 temp_a0_8 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x6FC0);
                 if (sp168 == (void *)0x72)
                 {
-                    if (func_8028C3B0(temp_a0_8) == (__repair_pin_0 = 0.0f))
+                    if (getObjFloat18(temp_a0_8) == (__repair_pin_0 = 0.0f))
                     {
                         setObjFloat18(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x6FC0), temp_fs1);
                     }
@@ -469,7 +469,7 @@ block_113:
                 {
                     setObjFloat18(temp_a0_8, 0.0f);
                 }
-                temp_fv0_5 = func_8028C3B0(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x6FC0));
+                temp_fv0_5 = getObjFloat18(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x6FC0));
                 if (temp_fv0_5 != (__repair_pin_0 = 0.0f))
                 {
                     var_fa0_3 = (__repair_pin_1 = 8.0f) - ((__repair_pin_2 = 32.0f) * (temp_fs1 - temp_fv0_5));

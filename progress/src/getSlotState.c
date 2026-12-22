@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 getSlotState(u8 *arg0) {
-    return *arg0;
+/* Returns the state byte of a pool slot, given a pointer to that byte. */ u8 getSlotState(u8 *statePtr) {
+    return *statePtr;
 }

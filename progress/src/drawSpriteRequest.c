@@ -21,7 +21,7 @@ typedef struct {
 } MySprite;
 
 s16 buildStringBitmaps(MySprite *, void *, void *);       /* extern */
-M2C_UNK func_8023CD40(MySprite *, s32, s32);         /* extern */
+M2C_UNK setSpriteXY(MySprite *, s32, s32);         /* extern */
 M2C_UNK func_8023CD60(MySprite *, u8, u8, u8, s32);  /* extern */
 s32 spDraw(MySprite *);                              /* extern */
 M2C_UNK spScale(MySprite *, s32, s32);               /* extern */
@@ -45,7 +45,7 @@ extern s32 gDisplayStateFlagsShadow;
     sprite->width = buildStringBitmaps(sprite, request + 0x14, M2C_FIELD(request, M2C_UNK **, 0x48));
     sprite->bmfmt = M2C_FIELD(M2C_FIELD(request, M2C_UNK **, 0x48), u8 *, 8);
     sprite->bmsiz = M2C_FIELD(M2C_FIELD(request, M2C_UNK **, 0x48), u8 *, 9);
-    func_8023CD40(sprite, M2C_FIELD(request, s32 *, 0), M2C_FIELD(request, s32 *, 4));
+    setSpriteXY(sprite, M2C_FIELD(request, s32 *, 0), M2C_FIELD(request, s32 *, 4));
     func_8023CD60(sprite, M2C_FIELD(request, u8 *, 0x10), M2C_FIELD(request, u8 *, 0x11), M2C_FIELD(request, u8 *, 0x12), (s32) M2C_FIELD(request, u8 *, 0x13));
     spScale(sprite, M2C_FIELD(request, s32 *, 8), M2C_FIELD(request, s32 *, 0xC));
     dlWord = spDraw(sprite);

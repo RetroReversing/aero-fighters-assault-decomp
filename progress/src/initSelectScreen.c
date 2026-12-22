@@ -20,7 +20,7 @@ void setChanRecordState(s32, s32); /* matched callee */
 void setChanEnvId(s32, s32); /* matched callee */
 void setChanTerraId(s32, s32); /* matched callee */
 s32 controllerIsConnected(s32); /* matched callee */
-void func_80234990(s32); /* matched callee */
+void setRandSeed(s32); /* matched callee */
 void setSpathObjActive(void *, u8); /* matched callee */
 void setObjFloat32AC(void *, f32); /* matched callee */
 void setPathPoint(void *, s32, f32, f32, f32); /* matched callee */
@@ -135,7 +135,7 @@ s32 initSelectScreen(u8 *state, void *owner, f32 startValue) {
     M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0_4, s16 *, 0xB0) + state + 0x1460, 5);
     setObjBoundsRadius(sp2C, 9000.0f);
     addToSlotTable(M2C_FIELD(state, M2C_UNK **, 0x14), sp2C);
-    func_80234990(0);
+    setRandSeed(0);
     M2C_FIELD(state, s8 *, 0x1BF4) = 1;
     M2C_FIELD(state, s8 *, 0x1C2C) = 0;
     M2C_FIELD(state, s8 *, 0x1C2B) = 0;

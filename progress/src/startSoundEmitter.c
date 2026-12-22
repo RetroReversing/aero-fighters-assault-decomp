@@ -2,7 +2,7 @@ s32 assignModelToEmitter(s32, s32);
 s32 setEmitterVolume(s32, s32);
 s32 setEmitterPlaybackRate(s32, s32);
 s32 setEmitterPriority(s32, s32);
-s32 func_80201CE0(s32, s32, s32, s32, f64, s32, f64, s32);
+s32 setEmitterParams(s32, s32, s32, s32, f64, s32, f64, s32);
 s32 triggerEmitter(s32);
 unsigned int debugPrintf(void *, ...);
 s32 allocSoundSlot(s32, void *, s32, s32, s32);
@@ -57,7 +57,7 @@ extern f64 D_80345808;
       }
     }
     assignModelToEmitter(emitter[4], *((u8 *) ((((s8 *) pool) + (emitter[4] << 5)) + ((0, 0x1D)))));
-    func_80201CE0(emitter[4], 5, *((s32 *) ((((s8 *) pool) + (emitter[4] << 5)) + ((0, 0x14)))), 2, D_80345808, 1, -10.0, 0);
+    setEmitterParams(emitter[4], 5, *((s32 *) ((((s8 *) pool) + (emitter[4] << 5)) + ((0, 0x14)))), 2, D_80345808, 1, -10.0, 0);
     setEmitterVolume(emitter[4], *((s32 *) ((((s8 *) pool) + (emitter[4] << 5)) + ((0, 0x10)))));
     setEmitterPlaybackRate(emitter[4], (*((s32 *) ((((s8 *) pool) + (emitter[4] << 5)) + 0xC))) ^ (emitter[4] * 0));
     setEmitterPriority(emitter[4], *((s32 *) ((((s8 *) pool) + (emitter[4] << 5)) + ((0, 0x18)))));

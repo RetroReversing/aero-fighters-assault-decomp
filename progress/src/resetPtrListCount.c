@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern s32 gPtrListCount;
 
-void resetPtrListCount(void) {
+/* Clears the pointer-list entry counter (gPtrListCount); called from resetGameMemory. */ void resetPtrListCount(void) {
     gPtrListCount = 0;
 }

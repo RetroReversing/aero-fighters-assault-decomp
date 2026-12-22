@@ -9132,7 +9132,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:233a1e94289c2c371ab3455c7a2c47168741e2ba3b74459dbe014b4f8c520cf3"
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "Far from matched (best ~7726, 6% range). Target is a 124-insn body: copies 4 bytes from D_80324034 (lwl/lwr, plus lbu for bytes 4,5) into a 6-byte local at sp+0x20 and 4 bytes from D_8032403C into sp+0x1C via lwl/lwr, branches on (u8)arg1==2, then for each branch does func_8023499C() returning f32, multiplies by 4 (or 6) and performs a manual float-to-int conversion that saves/sets/restores the FCSR rounding mode (cfc1/ctc1 $31 with mask 0x78, `cvt.w.s`, `sub.s` by 2^31 fallback for large values) before indexing the local array with `% 4` / `% 6` (div by 6 via `div`/`mfhi`). The C-level (s32) cast in IDO is compiled with that FCSR dance, so the C needs the cast as a plain (s32) of f32 in the right form (the compiler, not the source, generates the cfc1/ctc1 sequence for (s32)f only when the value may exceed range; try `(s32)` of a `u8`-typed expression vs `(u8)` of the f32 directly). Also the sp frame is 0x28 and the 6-byte array is placed at 0x20, 4-byte array at 0x1C; the target copies via lwl/lwr unaligned loads (use M2C_UNALIGNED32-style memcpy of 4 bytes). Next step: write the unaligned 4-byte copies as memcpy-style and check the manual cast form, then fix the frame size.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796644117.357047,
@@ -11209,7 +11209,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98d806ca01078005b704fbbea57ca30bb671eaeee4cc154cc42d309b1590518"
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "Not matched. Best kept: saved 1861 (rev 4a734fdee8243ad4a57f, m2c structure with register sp5C/sp50 and __base pointers). A cleaner plain-f32 rewrite (rev f45d4507436c9ce1c95e) reaches 2458 (85% match) with frame 0x68 vs target 0x60; the only real remaining gap is the frame and spill slots. Target: frame 0x60, saves ra 0x4c and s0 0x48, stores the first func_80318348 result to 0x5C($sp) and reloads it after func_80318340 (sp5C), and does the same with 0x50 for the second block (sp50). Tried: a version with explicit sp5C/sp50 locals and goto block_6/block_15 (rev 5782f7813a2bf6e1dfac) scored 2603, frame 0x78, worse; try_local_repairs(stack_padding, spill_normalization) on the saved best found no applicable repair. Next step: take f45d and declare sp5C/sp50 as f32 locals assigned from the first-call results (f32 sp5C = func_80318348(...) and use sp5C as the divisor), keeping temp/temp2 and no goto, then check the frame size is 0x60 before tuning register order (target uses mtc1 $zero,$f2 / lui $at,0x3f80 in the else branch and bc1fl for the < 0 test).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796654402.124106,
@@ -11471,7 +11471,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b316ee0f4978255eace30e2a68c0920193d965d304af2181ffe2093ab844f51"
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Draft references undeclared symbols D_80280BFA (u16), D_80256DE4 (s32) and D_80251F44 (char[]): declare them before the first compile. The C is a varargs-style parser (the case 1/2/4/3/5 dispatch on a typed arg with f64 loads); the first step is to get a compiling baseline and then check the frame size.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796655128.448413,
@@ -11569,7 +11569,7 @@
   "score_after": 3155
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping on context budget. The machine draft is a display-list builder (sequences of 8-byte gfx words written through D_80273B90, osVirtualToPhysical calls). It fails to compile: the D_80273B98 / D_80273BA0 externs are declared as s32 but indexed as arrays (`&(&D_80273B98)[D_8024E874]`), so declare them as arrays (e.g. `extern s32 D_80273B98[];`) and replace the `temp_v1_9 = 0` stray line. Next step: fix those externs, compile, then compare the gfx word constants against the target's lui/ori sequence.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796655246.4189062,
@@ -20746,7 +20746,7 @@
   "score_after": 484
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; stopping for capacity. The saved best is score 3571 (per the handoff), which supersedes the draft above, so restore saved_best first. Next step: the target copies 4 bytes from D_80324034 with lwl/lwr, plus lbu for bytes 4 and 5, into a 6-byte local at sp+0x20. It also copies 4 bytes from D_8032403C into sp+0x1C. Match these copies exactly before touching the float-to-int conversion. The draft's (u8)(f*4.0f) conversion is probably not the target's manual conversion.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796694170.469534,
@@ -29211,7 +29211,7 @@
   "score_after": 474
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session capacity nearly used). Saved best per handoff is 3571 (far from matched; the draft shown is the older one). Next step: restore saved_best and compile once; the target copies D_80324034 (4 bytes via lwl/lwr plus lbu for bytes 4 and 5) into sp20 and D_8032403C into sp1C, then branches on (u8)arg1==2. Check the branch structure first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796786067.6101818,
@@ -30724,7 +30724,7 @@
   "score_after": 2814
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Handoff notes above still apply (best 1756 from rev 4a734fdee8243ad4a57f; frame 0x68 vs target 0x60). Next step: compile the plain-f32 rewrite (rev f45d4507436c9ce1c95e) and fix the spill slots first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796790486.602914,
@@ -30975,7 +30975,7 @@
   "score_after": 2658
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Draft references undeclared D_80280BFA (u16), D_80256DE4 (s32), D_80251F44 (char[]); they are already declared as extern in the candidate, so it should compile. Next step: compile the candidate once to get a baseline score, then fix the varargs-style parsing (va-arg pointer walk with 8-byte alignment) and the f64 loads.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796791127.966763,
@@ -31076,7 +31076,7 @@
   "score_after": 2670
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session effort budget reached). The machine draft is a display-list builder: 8-byte gfx words written through D_80273B90, osVirtualToPhysical calls, and D_8024E874-indexed updates at the end. It does not compile: D_80273B98 and D_80273BA0 are declared as scalar s32 but used as arrays (`&(&D_80273B98)[idx]`). Next step: declare them as arrays (e.g. s32 D_80273B98[N]) or as u32 with pointer arithmetic, drop the `register` and stray `temp_v1_9 = 0;` line, then compile once for the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796791472.374246,
@@ -38743,7 +38743,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:233a1e94289c2c371ab3455c7a2c47168741e2ba3b74459dbe014b4f8c520cf3"
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "Not matched; best stays 3571 (the 6-byte/4-byte local copy version, rev 846823b0e26f3dbfa118 is the same as saved_best). ido-5.3 gives 3496 but is not a match. Remaining differences are structural: target frame is 0x28 (sw a0/a1 at 0x28/0x2C, sp20 at 0x20), ours 0x30. Target copies D_80324034 with lui t8 + lwl/lwr at +0 and lbu at +4 and +5 into sp20 via swl/swr/sb with the 0x1F/0x25 offsets, and the D_8032403C copy uses swl at 0x1C. The float conversion in the target is an integer constant 4/6 loaded with addiu + mtc1 + cvt.s.w (not lui 0x4080), so the expression is probably int-to-float of a constant, e.g. (f * (f32)(s32)4) or a different multiply order. Next step: change `f * 4.0f` to a form that makes IDO emit addiu/mtc1/cvt.s.w, and restructure the sp20 copy so the frame shrinks to 0x28.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796813147.5484521,
@@ -40143,7 +40143,7 @@
   "score_after": 2814
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "Not matched. Best still 1756 (rev 36d3db5233ce02e87435, m2c structure). Frame is 0x78 vs target 0x60 (ra at 0x4c, s0 at 0x48; target spills sp50/sp5C within the frame). Tried this session: try_local_repairs 6 families (expanded_field_record_view, verified_caller_prototype, cfg_integer_lifetimes, signedness, declaration_order, split_scalar_lifetime): 1-5 stay 1756, split_scalar_lifetime worse 2276. compile_variants: dropping register on sp50/sp5C and removing temp2 (compile error) did not improve; a u32 temp scored 1758. Next step: compile the plain-f32 rewrite (handoff said rev f45d4507436c9ce1c95e reaches 2458 with frame 0x68), then reduce local count until the frame is 0x60 and the first spill is at 0x48/0x4c.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796816852.772017,
@@ -40383,7 +40383,7 @@
   "score_after": 2658
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: context nearly used. The draft compiles once D_80280BFA (u16), D_80256DE4 (s32) and D_80251F44 (char[]) are declared extern, which the candidate already does. Next step: compile the candidate once for a baseline, then rewrite the varargs walk as a single helper-free pointer walk (8-byte f64 args at ap aligned to 8) and check the case 1/2/4/3 blocks against the target's jump table.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796817370.635505,
@@ -40482,7 +40482,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "Clean rewrite (revision d2ac1b1e74f4de684b1a, score 3434, best compiling so far): each display-list word written as `gfx = D_80273B90; D_80273B90 = gfx + 2; gfx[0]=W0; gfx[1]=W1;`; the osVirtualToPhysical words keep the pointer in sp24 (and sp18) across the call; D_80273B98/BA0 declared as s32[] and updated with D_8024E874 index. Remaining diffs: (1) frame is 0x48 in target vs 0x28 in ours; target spills arg0 at 0x48 and sp24 at 0x24, so ~0x20 bytes of extra stack locals/arrays exist that I could not identify; (2) register allocation of lui/ori constants differs; (3) the two 0xB900031D/0x0C184A50 words are swapped in our output (word order of the gfx pair: target has lui 0xb900 first for word0 then 0x0C18 for word1 - check the store order of the words in target assembly around line 60 of the body). Next step: fix the 0x48 frame first (try a local array or an extra spilled temp such as the draft's temp_v1_N set), then the swapped 0xB900031D/0x0C184A50 pair.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796817595.007007,
@@ -48244,7 +48244,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:233a1e94289c2c371ab3455c7a2c47168741e2ba3b74459dbe014b4f8c520cf3"
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "Best 2876 at rev 54441301df32eef99c2e (sp20[6] declared before sp1C[4]; block-scope `s32 n4=4` / `s32 n6=6` multipliers so IDO emits addiu+mtc1+cvt.s.w like the target; `func_8023499C()*(f32)n` inline also 2876). Improvements found: a literal `4.0f` folds to a lui constant (wrong), so the int-then-cvt multiplier is needed; declaring f as a local costs a frame word; declaring sp20 before sp1C beats the reverse (3016->2876). Remaining: our frame is 0x30 vs target 0x28 (target sp1C at 0x1C, sp20 at 0x20, ra at 0x14, a0/a1 spilled to 0x28/0x2C; ours has sp20 at 0x28, sp1C at 0x24, a0 at 0x30). Local repairs (cast_only_param_narrow, block_local_merge, declaration_front, array_store_pointer_fence, argument_home_slot) all worse or equal. Next step: find a declaration/size shape that drops 8 bytes of frame (e.g. arrays as u8 in a union or a single u32/u16 array, or the sp1C copy done before sp20), keeping the lwl/lwr copies.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796837872.8286989,
@@ -50411,7 +50411,7 @@
   "score_after": 80
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used). No compile on this claim. Saved best 2876 at rev 54441301df32eef99c2e per prior handoff. Next step: compile 54441301df32eef99c2e first, then check the frame size difference (target frame 0x28, ours 0x30) per the prior notes.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796842008.932852,
@@ -51844,7 +51844,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0967726ca2714e24e90476f32edd7b004a16187fd7c256e293beb0bd9e323921"
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session context budget nearly used. Start from the previous handoff: best 1756 at rev 36d3db5233ce02e87435 (m2c structure); frame 0x78 vs target 0x60. Next step: compile the plain-f32 rewrite (rev f45d4507436c9ce1c95e) and fix the spill slots first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796846029.584204,
@@ -52095,7 +52095,7 @@
   "score_after": 2658
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. Handoff from prior agents: the draft's undeclared symbols (D_80280BFA u16, D_80256DE4 s32, D_80251F44 char[]) are already declared extern in the candidate, so compile it once for a baseline. The varargs walk (case 1-5 on a type tag, f64 args at 8-byte aligned slots) is messy. Next step: rewrite it as one clean pointer walk with the f64 loads at (ap+7)&~7 and compare the frame size.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796846485.118321,
@@ -52193,7 +52193,7 @@
   "score_after": 2670
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used. Start from best 3434 (rev d2ac1b1e74f4de684b1a, compiles). Next step: the target frame is 0x48 but ours is 0x28; declare D_80273B98/D_80273BA0 as s32 arrays (e.g. extern s32 D_80273B98[]) rather than scalars, and index them with D_8024E874 as in the draft, then check the frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796846690.0767412,
@@ -55627,7 +55627,7 @@
   "score_after": 474
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile on this claim (session allowance nearly used). Start from saved best 2876 at rev 54441301df32eef99c2e. Next step: compile that revision once, then check the frame (target 0x28, ours 0x30) and the sp20/sp1C order per the prior handoff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796853357.3401952,
@@ -57038,7 +57038,7 @@
   "score_after": 2814
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "Not matched; best 1756 at rev 36d3db5233ce02e87435 (m2c structure, 89.4%). This session: compiled once (1756 confirmed); try_local_repairs spill_normalization + stack_padding: no untried applicable repairs. Remaining diff: frame 0x78 vs target 0x60 (ra 0x4c, s0 0x48); target computes the first f32 call args in f0/f14 with the 0x6F00 pointer loads ordered t0/t1 (ours t8/t9); branch sense on temp_fv0<0 differs (target bc1fl to .L80, ours bc1tl). Next step: write the two float blocks as one shared helper-free sequence with 'if (temp_fv0 >= 0.0f) var_fa0 = temp_fv0; else var_fa0 = 0.0f;' form, and test whether the 0x60 frame follows from removing the sp5C/sp50 register-spilled temps.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796857395.421762,
@@ -57279,7 +57279,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b316ee0f4978255eace30e2a68c0920193d965d304af2181ffe2093ab844f51"
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "Not matched. Session effort was low, so I did a short exploration. Findings: (1) A minimal stub (guard + fault_assert + call) scores 11620; the target has a full varargs walk (141 insns), so the stub is far from it. (2) A rewrite with a switch over temp_a1 (case 1-5, default calling func_802011D0) scored 9261; it has the right shape but the register/stack layout is wrong (target keeps arg0 at 0x20($sp), locals at 0x23/0x24, frame 0x20; mine uses 0x18 frame). (3) The D_80251F44 extern array is the string \"Unknown property type...\" in the ROM (data mismatch shows when it is defined wrongly); keep it extern. The saved-best candidate (163647be) is the best at 1786 with the switch-based structure and the 0xFF guard. Next step: fix the frame first: the target's frame is 0x20 with arg0 spilled to 0x20($sp), so declare an extra local or array that pushes locals (the 0x24 slot is the varargs area, so the walk reads the stack args from sp+0x24 onward, i.e. &arg1 is at 0x24). Then try the case-3 bit-test chain, which compiles as a single andi in the target (`lbu t6,0x23(sp)` for the type byte).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796858417.3313012,
@@ -57371,7 +57371,7 @@
   "score_after": 2670
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile in this session; stopping on effort budget. Start from the saved best (rev d2ac1b1e74f4de684b1a, score 3434), not this draft (it has undeclared D_80273B98/D_80273BA0 and a bad osVirtualToPhysical prototype). Next step: declare D_80273B98 and D_80273BA0 as s32 arrays and check the 0x48 frame (ours 0x28).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796858900.3738282,
@@ -61169,7 +61169,7 @@
   "score_after": 2814
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best still 1756 at rev 36d3db5233ce02e87435 (m2c structure). Re-read the target this session: the bc1fl/delay-slot sequence after func_80318340 (mtc1 $zero,$fv1; c.lt.s fv0,fv1; bc1fl) means the source is `if (v < 0) fa0=0; else fa0=v;` (as the m2c has), so the control flow is probably right and the remaining gap is the frame (target 0x60, ours 0x78: ours spills sp5C and sp50 as separate 4-byte temps) and register order (target loads 0x6F00 pointer via t0 then t1; ours t8/t9). Next step: write the two f32 call-result temps as locals declared inside each if-block (not hoisted to the function top) so the frame shrinks to 0x60, then recheck the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796872115.057373,
@@ -61462,7 +61462,7 @@
   "score_after": 2658
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, released without a compile. The candidate is a varargs walk with a switch on the type tag (cases 1-5, default calling func_802011D0). It has the right shape, but its register and stack layout are wrong (earlier attempt 4727 at best, 9261 for a switch rewrite). Next step: compile the saved best once for a baseline, then fix the f64 slot alignment and the arg0 stack slot (target keeps arg0 at 0x20($sp)).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796872763.9468899,
@@ -61552,7 +61552,7 @@
   "score_after": 2670
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "Display-list builder: ~17 gDP-style commands, each `temp=D_80273B90; D_80273B90=temp+2; store two words` (word order varies per command), plus two osVirtualToPhysical calls whose results go into sp+0x24 / sp+0x18 stack slots. Clean rewrite (rev 7692198d570c60b2aa33, score 3812) gets the register/order mostly right but frame is 0x28 vs target 0x48 (ra at 0x14, arg0 home at 0x48, sp18/sp24 spill slots). Unused pad arrays are dropped by IDO; a used buf[8]/buf[10] local made it worse (5245/3921). Also: 0xBA001402 second word is a full s32 store (0x100000), not s16. Note the saved-best 2135 candidate has undeclared D_80273B98/BA0 scalars; use the array form. Next step: find what occupies frame bytes 0x28..0x44 (likely a local struct/array whose address is taken, e.g. passed to osVirtualToPhysical or a memcpy-like helper); try a 0x20-byte local struct whose field is used as the sp24/sp18 slots.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796872927.885833,
@@ -70717,7 +70717,7 @@
   "score_after": 3528
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best still 1756 at rev 36d3db5233ce02e87435 (m2c structure). Re-read the target: the first call-arg block loads 0x6F00 pointer via t0 and t1 (target order t0 then t1), computes f0/f14 args before the div. Frame is 0x78 vs target 0x60 (ra at 0x4c, s0 at 0x48), so the spill/local set differs. Branch sense of temp_fv0<0 uses bc1fl with mov.s in delay slot, matching `if (v<0) fa0=0; else fa0=v;`. Local repairs (spill_normalization, stack_padding) found nothing applicable. Next step: try declaring the two float locals (sp5C, sp50) as plain f32 locals after the pointer temps and reorder the 0x6F00 loads so t0 is loaded first, then compare the frame size with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797010785.993213,
@@ -70884,7 +70884,7 @@
   "score_after": 668
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "Session effort budget nearly used; not matched. Compiled the current varargs-switch C once (revision 6c3f7242caa7505d3fd5): 3546, worse than saved best 1786. Remaining diffs: frame layout (target spills arg0 at 0x20($sp), saves ra at 0x14; candidate spills s0 at 0x18, ra at 0x1c), target keeps gNumEmitters load before the arg0 compare, and the candidate uses s0 copy of arg0 that the target does not. Also linker check: the data symbol sMsgUnknownPropertyTypeAlt does not match ROM bytes (ROM at 0x80251F44 is the text \"Unknown property type 0x...\"; the candidate's extern points at a different table), so the symbol/string attribution needs review. Next step: restore saved_best (1786) as the start, fix the frame layout first (make arg0 a stack-homed local via the varargs area), then the gNumEmitters load order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797011504.057657,
@@ -70976,7 +70976,7 @@
   "score_after": 2078
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I stopped at my effort limit before any compile. Start from the saved best (rev d2ac1b1e74f4de684b1a, score 3434) or the clean rewrite rev 7692198d570c60b2aa33 (3812), not the draft above, which has undeclared D_80273B98/D_80273BA0 and a bad osVirtualToPhysical prototype. Target frame is 0x48 (ra at 0x14, arg0 home at 0x48, spill slots sp18/sp24); the rewrite gets 0x28. Next step: declare the two accumulators as extern s32 and add locals so the frame reaches 0x48, then compile once.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797011768.354583,
@@ -75067,7 +75067,7 @@
   "score_after": 3528
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used; no compile this session. Inherited best 1756 at rev 36d3db5233ce02e87435 (m2c structure). Next step: fix the frame size first (target 0x60 with ra at 0x4c and s0 at 0x48; ours 0x78) by reducing the register-pinned f32 locals, then re-check the first call-arg block order (t0 before t1 for the 0x6F00 load).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797026243.9215791,
@@ -75237,7 +75237,7 @@
   "score_after": 668
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of a low-effort session and released without a compile. Start from the saved best (score 1786), not the shown draft. The earlier varargs-switch C (rev 6c3f7242caa7505d3fd5) scored 3546, and a switch rewrite scored 9261. Remaining differences: frame layout (target spills arg0 at 0x20($sp) and saves ra at 0x14; the candidate spills s0 at 0x18 and ra at 0x1c). The target loads gNumEmitters before the arg0 compare, and the candidate keeps an s0 copy of arg0 that the target does not. Next step: compile the saved best once, then fix the arg0 spill slot and the gNumEmitters load order before touching the vararg walk.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797026616.738576,
@@ -75327,7 +75327,7 @@
   "score_after": 2078
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I ended the session at my effort limit before any compile, so there are no new findings. Start from the saved best (rev d2ac1b1e74f4de684b1a, score 3434) or the clean rewrite rev 7692198d570c60b2aa33 (3812), not the m2c draft above. The draft has undeclared D_80273B98/D_80273BA0 and a bad osVirtualToPhysical prototype. Target frame is 0x48 (ra at 0x14, arg0 home at 0x48, spill slots sp18/sp24). Next step: compile the clean rewrite, then add locals so the frame becomes 0x48 before touching registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797026799.376368,
@@ -76836,7 +76836,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98d806ca01078005b704fbbea57ca30bb671eaeee4cc154cc42d309b1590518"
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Inherited best 1756 at rev 36d3db5233ce02e87435 (m2c structure). Next step: compile that revision once, then fix the frame size first (target 0x60 with ra at 0x4c and s0 at 0x48; ours 0x78) by reducing the register-pinned f32 locals, then recheck the first call-arg block order (t0 before t1).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797031518.467128,
@@ -77007,7 +77007,7 @@
   "score_after": 668
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released because my session allowance is nearly used. Start from saved best (score 1786), not the shown varargs draft (rev 6c3f7242caa7505d3fd5 scored 3546). Remaining per earlier handoff: target spills arg0 at 0x20($sp) and saves ra at 0x14; candidate spills s0 at 0x18 and ra at 0x1c; target keeps the gNumEmitters load before the arg0 compare. Next step: restructure the arg-pointer walk so arg0 stays in its home slot, then compile once.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797031925.289199,
@@ -77096,7 +77096,7 @@
   "score_after": 2078
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; I stopped at my effort limit. The draft is an m2c display-list builder: it writes pairs of words through gDisplayListPtr (+8 per command), calls osVirtualToPhysical twice, and updates gDrawBufferAccumA/B by gActiveBufferIdx*4 at the end. The draft has undeclared/wrong prototypes (osVirtualToPhysical signature, D_80273B98/D_80273BA0), so do not start from it. Start from the clean rewrite noted in the earlier handoff (rev 7692198d570c60b2aa33, score 3812) or the saved best (d2ac1b1e74f4de684b1a, 3434), which are not reachable from this tool by hash. Target frame is 0x48 (ra at 0x14, arg0 home at 0x48 area). Next step: fix the osVirtualToPhysical prototype and declare the missing globals, then compare the frame size before the register work.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797032116.51893,
@@ -80235,7 +80235,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97da9fe96079b8e4241cfda6dbde00d5ea748882789fb64ab27a30158c441e09"
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released before any compile to keep the claim from sitting idle. Start from the saved best (score 1786), not the shown varargs draft. Next step: compile the saved best once and compare the frame: target spills arg0 at 0x20($sp) and saves ra at 0x14, while the candidate spills s0 at 0x18 and ra at 0x1c.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797039827.2814422,
@@ -80816,7 +80816,7 @@
   "score_after": 668
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (score 1786), not the shown varargs draft (rev 6c3f7242caa7505d3fd5 scored 3546). Next step: compile the saved best once and compare the frame: target spills arg0 at 0x20($sp) and saves ra at 0x14; the candidate spills s0 at 0x18 and ra at 0x1c.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797040854.807492,
@@ -85231,7 +85231,7 @@
   "score_after": 474
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "Compiled dee3979 (saved best 2876, 62 diff rows). Target frame 0x28 with args homed at 0x28/0x2c and sp1C/sp20 locals near 0x1C/0x20; ours frame 0x30, args at 0x30/0x2c, arrays at 0x28-0x2d, so ~8-12 bytes of extra stack. Target copies D_80324034 via lui t8 + lwl/lwr into $at (struct copy), ours goes through $v0 with extra lbu/sb. Tried: replacing n4/n6 locals with 4.0f/6.0f literals (3186/3316 worse), reordering sp1C/sp20 decls (3016), removing f (compile error), argument_home_slot / local_web_split / split_scalar_lifetime repairs (best 2883, none better). Next step: try declaring the frame-making locals as a single u8 sp1C/sp20 pair without the f local (f as temp in register) or a struct {u8 a[6]} combined local so the 10-byte block sits at 0x1C-0x25.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797077210.542727,
@@ -86264,7 +86264,7 @@
   "score_after": 2814
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "Not matched. Saved best 1756 at rev 36d3db5233ce02e87435 (m2c structure, frame 0x78 vs target 0x60 with ra at 0x4c, s0 at 0x48). This session I tried a rewrite with plain f32 locals and no __base pointer temps (rev aa14a861695f44ba3958): it scored 2498, worse, because the candidate computes lw $v0 for the first flag test and the f32 temporaries shift the register order (target uses $t6/$t7 for flag test, $t0/$t1 for the arg0 chain; mov.s $f14,$f0 x4 and bc1fl .L80 are missing). Next step: from saved best, reduce the frame to 0x60 by dropping the four __base_D_* pointer locals (use direct D_ globals) and try the bc1fl/bc1tl sense of the temp_fv0 < 0 test, then recheck the first call-arg block order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797078676.87998,
@@ -86461,7 +86461,7 @@
   "score_after": 4854
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at once because session capacity is nearly used, so there are no new compile results. Existing handoff stands: start from saved best rev d2ac1b1e74f4de684b1a (score 3434) or the clean rewrite rev 7692198d570c60b2aa33 (3812), not the m2c draft. Next step: fix the osVirtualToPhysical prototype and the undeclared gDrawBufferAccum/gActiveBufferIdx globals first, then compile the clean rewrite.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797078923.648017,
@@ -91682,7 +91682,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:233a1e94289c2c371ab3455c7a2c47168741e2ba3b74459dbe014b4f8c520cf3"
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "This session: adding `s32 pad;` to the locals of the saved-best source (dee3979) gave 3016, worse than saved 2876 (frame grew to 0x38; target 0x28). Saved best 2876 at rev 54441301df32eef99c2e is the best attempt. Remaining: the target keeps `D_80324034` base in t8 and copies the 6-byte struct with lwl/lwr into the stack array at 0x1C/0x20 (frame 0x28), ours grows the frame to 0x30+. Next step: from the saved best, drop the pad and try declaring sp1C before sp20 (or sp20 as a U4 + u8 pair) to pull the arrays down 8 bytes.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797087699.3270028,
@@ -92182,7 +92182,7 @@
   "score_after": 474
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile by me. Saved best 2876 at rev 54441301df32eef99c2e. Prior notes: target frame 0x28 with args at 0x28/0x2c and sp1C/sp20 near 0x1C/0x20; ours 0x30. Target copies D_80324034 via lui t8 + lwl/lwr into $at; ours goes through $v0 with extra lbu/sb. Next step: from 54441301, write the 6-byte copy as two overlapping u32/u16 copies matching the lwl/lwr pattern, and check the frame size before any register tuning.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797088653.003744,
@@ -98578,7 +98578,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:233a1e94289c2c371ab3455c7a2c47168741e2ba3b74459dbe014b4f8c520cf3"
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "Stopping: low effort budget, no improvement over saved best 2407 (80.5%) after 1 compile this session. Frame mismatch (0x30 vs 0x28) and the D_80324034 copy pattern (single t8 base + lwl/lwr, bytes 4/5 by sb from $at) are unresolved. Next step: try a 6-byte copy written as one U4 copy from D_80324034 plus two byte copies, without the separate sp20 pointer, and compare the frame; keep andi $t6,$a1,0xff computed once and reused.",
   "by": "claude-haiku-61",
   "created_at": 1797206292.913308,
@@ -98841,7 +98841,7 @@
   "score_after": 25
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "Best 2289 at rev 2f730490b38748584861 (dropped unused f32 third param; target spills only a0/a1; U6 struct copy). Still frame 0x30 vs target 0x28. Tried and rejected: per-branch `f32 f` (frame 0x38, worse); separate u8 sp20[6] with byte copies of [4],[5] first (score 4307, worse). Next step: the frame needs 8 fewer bytes; the target's ra is at 0x14 and arg spills at 0x28/0x2c, so the locals are only sp1C(4)+sp20(6)+one f32 temp. Try declaring sp20 as u8 sp20[6] with the copy done as U4 + two u8 stores from a second pointer, or find which local is dropped by the frame size.",
   "by": "claude-haiku-60",
   "created_at": 1797215112.525492,
@@ -100092,7 +100092,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0967726ca2714e24e90476f32edd7b004a16187fd7c256e293beb0bd9e323921"
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "Releasing now, asking again with the reason: the remaining gap is structural, not a register tweak. The target's first func_802B8708 call does not pass arg0 as the third argument ($a2=0x16 directly), so the prototype is wrong and every rewrite that keeps arg0 there shifts the whole call-arg block. Saved best 1756 (rev 36d3db5233ce02e87435) is the start point. Rewrites this session: plain f32 locals 2317; inlined flag tests 2431. Next step: read get_assembly(start=40, limit=40, focus=\"page\") to recover func_802B8708's real argument list, then fix the 0x60 frame (ra 0x4c, s0 0x48) by removing the temp/temp2 s32 locals.",
   "by": "claude-haiku-61",
   "created_at": 1797278002.904185,
@@ -100565,7 +100565,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b316ee0f4978255eace30e2a68c0920193d965d304af2181ffe2093ab844f51"
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "Releasing: this session's effort budget is nearly used, and the varargs walk needs a structural rewrite (arg slot layout, lbu 0x23 offsets) that I could not finish in the remaining budget. Compiled once: rev 9ea2155e93174d060d25 scored 3556, worse than saved best 1786. Also a linker diagnostic: sMsgUnknownPropertyTypeAlt differs from ROM (ROM text \"Unknown property type 0x...\"), so the extern array declaration is probably wrong. Next step: restore saved best (1786), fix the sMsgUnknownPropertyTypeAlt declaration first, then make the arg0 spill land at 0x20($sp) to match the frame.",
   "by": "claude-haiku-61",
   "created_at": 1797279781.901454,
@@ -100672,7 +100672,7 @@
   "score_after": 1967
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "Stopping here: 3 compiles this claim, best 3384 (rev ff52f5b445ceb75a34d0), not a match. Unused locals are dropped by IDO so they cannot set the 0x48 frame; the next agent needs used locals. Next step: write the display-list words through one s32 *dl pointer per command with the B9/FF pairs' w1 computed into a temp before the store, then compare the frame.",
   "by": "claude-haiku-61",
   "created_at": 1797280250.199923,
@@ -104410,7 +104410,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:233a1e94289c2c371ab3455c7a2c47168741e2ba3b74459dbe014b4f8c520cf3"
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "Not matched (claude-haiku-61). Compiled the claim's candidate once (rev 63827b1c6cb120298d31, score 2289). Saved best is 1769 per this compile (the older note said 2876; trust the 1769 figure). Remaining: frame 0x30 vs target 0x28 (the 6-byte D_80324034 copy goes through lwl/lwr into sp20 at 0x20 with the 4-byte sp1C), and the target copies with swl/swr; ours copies with sw after loading to t9, and has an extra andi $t1,$a1,0xff. Next step: start from the saved 1769 rev, drop the `(u8)arg1` compare for `(u8)arg1.v`-style or s32 arg1 test to remove the extra andi, and try sp20 declared as a 6-byte struct with a 4+2 split to get the 0x28 frame.",
   "by": "claude-haiku-61",
   "created_at": 1797349376.343229,
@@ -105679,7 +105679,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0967726ca2714e24e90476f32edd7b004a16187fd7c256e293beb0bd9e323921"
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "claude-haiku-61: compiled saved candidate ec328c9dcb38d24769a7, score 1756 (unchanged). Target frame is 0x60 with ra at 0x4c and s0 at 0x48; candidate is 0x78 with ra at 0x54 and s0 at 0x50. Also the `if (temp_fv0 < 0.0f)` branch comes out as bc1tl in the candidate while the target uses bc1fl, and the `0x2000` test reloads 0x78 into a fresh register. Logic of the draft matches the first 52 target lines (flag test, fv0 clamp, 1.0f fallback, divide then clamp). Next step: shrink the frame to 0x60 first (drop the register-declared __base_ pointers, which the frame does not need), then re-check the fv0 comparison polarity. No prototype change was tested.",
   "by": "claude-haiku-61",
   "created_at": 1797357133.260909,
@@ -106921,7 +106921,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:233a1e94289c2c371ab3455c7a2c47168741e2ba3b74459dbe014b4f8c520cf3"
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "Not matched. Saved best 1769 (rev bb771af86b5578258bda) is still the best. Three variants this claim: dropping f/n4/n6 locals (2955, worse: the target keeps an integer 4 and 6 converted to float, so n4/n6 locals stay); arg1 as s32 with (u8)arg1 == 2 and n4/n6 kept (2217, frame 0x30 vs target 0x28, sp20 at 0x24 vs 0x20). The target copies D_80324034 with lwl/lwr into $at and stores with swl/swr/sb to sp20, which the struct assignment does not reproduce. Next step: keep the saved-best copy structure, change only arg1's type to s32 with (u8)arg1 compare, and check whether a 6-byte copy as explicit byte stores removes the extra 8-byte frame.",
   "by": "claude-haiku-61",
   "created_at": 1797378460.469959,
@@ -108125,7 +108125,7 @@
   "score_after": 2715
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released for capacity. Saved best 1756 at revision 36d3db5233ce02e87435 (m2c-style draft). Measured gap from the previous agent: target frame 0x60 with ra@0x4c and s0@0x48; candidate 0x78 with ra@0x54, s0@0x50. The `if (temp_fv0 < 0.0f)` branch is bc1tl in the candidate but bc1fl in the target. The first func_802B8708 call in the target does not pass arg0 as the third argument ($a2 = 0x16 directly), so the prototype of func_802B8708 is probably wrong and shifts the call-argument block. Next step: fix func_802B8708's prototype (drop the void* third parameter, check the callers) before editing any other line.",
   "by": "claude-haiku-61",
   "created_at": 1797383504.20264,
@@ -108507,7 +108507,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b316ee0f4978255eace30e2a68c0920193d965d304af2181ffe2093ab844f51"
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "claude-haiku-61: Not matched. Best measured: rev 9ea2155e93174d060d25 scored 3556 (saved historical best 1786). A for(;;) switch rewrite scored 10862 (rev 19f904d97314594095a9); a u8-cast variant of the second condition scored 10767 (rev 94059ae760368020283e). Both rewrites lose the target's goto/loop shape. Target frame is 0x20: arg0 spilled at 0x20($sp), ra at 0x14($sp), and the second condition reads lbu 0x23($sp) (low byte of the arg0 slot) before the slt. Linker diagnostic: sMsgUnknownPropertyTypeAlt data differs from ROM (ROM text begins \"Unknown property type 0x...\"), so the extern char[] declaration or its placement also needs checking.\nKept the goto/loop varargs walk from the saved candidate and compiled once; no other change\nScore 3556, frame 0x18 vs target 0x20; first mismatch is the gNumEmitters load order. Two rewrites (for(;;) switch, u8 cast) scored 10k+ and were discarded.",
   "by": "claude-haiku-61",
   "created_at": 1797386423.911893,
@@ -108615,7 +108615,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "Best 1775 (not matched). Display-list writer: each command is DL_CMD(w0,w1) loading gDisplayListPtr, bumping by 8, storing both words. Two osVirtualToPhysical(addr, &gDisplayListPtr) calls, then accumulate arg0[3]/[2]/[3] into gDrawBufferAccumA/B[gActiveBufferIdx]. Frame 0x48 matches via s32 pad[8] (pad[0]=0). Remaining: register allocation (target loads pointer into $v1 once and reuses it for both stores; candidate uses $v0/$a2..$t2), a0 spill at 0x48 placed differently, and store order for the first two commands (target stores w1 at +4 before w0 at +0 for the FCFFFFFF pair). Rejected: s32 **dlp local (9857, changes store order), dropping the second call argument (1809 without pad). Next step: try_local_repairs on this source for spill_normalization and store order of the FCFFFFFF/-0x3C8 command.\n(The best attempt is now C that does what the game does, score 1775: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-61",
   "created_at": 1797386867.207743,
@@ -111562,7 +111562,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:233a1e94289c2c371ab3455c7a2c47168741e2ba3b74459dbe014b4f8c520cf3"
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "Not matched; saved best 1769 (rev bb771af86b5578258bda). Cannot get closer from this draft without a new struct hypothesis: the frame is 0x30 vs target 0x28 because the sp20 (6-byte) and sp1C (4-byte) slots sit 8 bytes high, and the target's 6-byte copy of D_80324034 is lwl/lwr plus swl/swr, which the current U6 struct-copy does not produce (ours uses lwl into $t9 and a word sw). Variants tried: dropping n4/n6 locals (2955, worse) and s32 arg1 (2217). Next step: split the D_80324034 copy into a u32 and a u16 assignment so the lwl/lwr pair maps to the 4-byte part, then recheck the 0x28 frame before touching register choice.",
   "by": "claude-haiku-61",
   "created_at": 1797396829.282276,
@@ -112912,7 +112912,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0967726ca2714e24e90476f32edd7b004a16187fd7c256e293beb0bd9e323921"
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "claude-haiku-61: not matched. Rewrote the draft without the register-local hacks (plain locals, `if (x & 8)` form). Scored 2364, worse than saved best 1756. Remaining diff: target frame 0x60 (ra@0x4c, s0@0x48) vs ours 0x70 (ra@0x54, s0@0x50); the `temp_fv0 < 0.0f` test should be `bc1fl` with `mov.s $f14,$f0` (ours uses bc1f and a nop); the flag word reloads use fresh registers. Next step: start from saved_best (1756), keep the m2c register-local form, and first fix the frame size by removing the extra `sp5C`/`sp50` spill slots before touching branches.",
   "by": "claude-haiku-61",
   "created_at": 1797401245.847025,
@@ -113307,7 +113307,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b316ee0f4978255eace30e2a68c0920193d965d304af2181ffe2093ab844f51"
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "Not matched. My rewrite (rev d36dc971f2cacedee110, 10432) is a stub: 61 of 141 target instructions. It uses a for(;;) walker over p = (u8*)&arg1 + 3 with a 4-byte-aligned read and a switch. The target's frame is 0x20 with arg0 at 0x20($sp), and it reads the low byte of arg0 via lbu 0x23($sp). My version got a 0x18 frame, so the arg spill layout is wrong. Target also loads gNumEmitters (lhu) and computes the pool offset as arg0*0xB4 via shifts/subu. Linker: sMsgUnknownPropertyTypeAlt differs from ROM at 0x80251F44-0x80251F58 (ROM text is \"Unknown property type 0x...\"), so the extern array declaration/data is wrong too. Next step: first get the 0x20 frame and the arg0 low-byte read (u8 *p = (u8*)&arg0 + 3 pattern from share notes), then rebuild the case-by-case alignment branches (cases 1, 2, 4, 3 with the and-7/and-2 checks) from the jump table at jtbl_8025269C before tuning registers.",
   "by": "claude-haiku-61",
   "created_at": 1797402465.380039,
@@ -113402,7 +113402,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "Not matched. Best stays 1775 (revision 2f303fe9bfba8543f201, pad[8] with pad[0]=0). Tried: removing pad[0]=0 gives 1809 with frame 0x20 (target 0x48), so the pad is needed for the frame. Remaining diff is register allocation: target loads gDisplayListPtr into $v1 once per command and keeps arg0 spill at 0x48(sp); candidate uses $v0/$a2/$a3/... for each load. Next step: try a single local s32 *dl captured from gDisplayListPtr across the block, or reorder the two osVirtualToPhysical calls, and check the spill slot first.",
   "by": "claude-haiku-61",
   "created_at": 1797402804.319026,
@@ -115885,7 +115885,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b316ee0f4978255eace30e2a68c0920193d965d304af2181ffe2093ab844f51"
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the handoff: the claimed candidate (rev 30f3f2c7c97760215dc7) is a goto/switch va_list-style rewrite that does not reproduce the target's loop shape; previous best rev 9ea2155e93174d060d25 scored 3556. Untested next step: model the varargs walk with explicit s32 *ap pointer arithmetic that matches the target's lbu 0x23($sp) read of arg0's low byte (see the handoff about the 0x20 frame) before tuning switch shape.",
   "by": "claude-haiku-61",
   "created_at": 1797411287.350423,
@@ -115963,7 +115963,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "Not matched. Best stays 1775 (revision 33a3b54f084eeebc6b48, the DL_CMD macro with pad[8] and pad[0]=0; it was re-measured this session at 1775). Measured this session: a function-scope `s32 *dl` in place of the macro gave 4005 (worse, arg0 spill lost). The remaining diff is the arg0 spill and the display-list pointer register: the target spills a0 to 0x48(sp) and reloads gDisplayListPtr into $v1 once per command, while this candidate spills a zero to 0x1c(sp) and keeps the pointer in $v0/$a2/$a3/$t0/$t1 for each command, so the frame layout (pad[] location) is wrong. Next step: move the pad[8] declaration so that the arg0 spill lands at 0x48, e.g. declare arg0-using temporaries before pad, and compile before touching registers.",
   "by": "claude-haiku-61",
   "created_at": 1797411536.671214,
@@ -118455,7 +118455,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:233a1e94289c2c371ab3455c7a2c47168741e2ba3b74459dbe014b4f8c520cf3"
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "Releasing without further compiles, with reason: this session could not get closer. Saved best 1769 (rev bb771af86b5578258bda). The gap is structural: the target copies the 6-byte D_80324034 with lwl/lwr into $at and stores with swl/swr to sp+0x20, and the 4-byte D_8032403C the same way. No U6/U4 struct copy or word store reproduces that, and the earlier variants (2217, 2955) scored worse. Next step: model the two table copies as explicit byte-wise u8 loads and stores, so the frame drops from 0x30 to 0x28.",
   "by": "claude-haiku-61",
   "created_at": 1797420402.412227,
@@ -119657,7 +119657,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0967726ca2714e24e90476f32edd7b004a16187fd7c256e293beb0bd9e323921"
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "Not matched. Saved best 1756 kept. This session: rewrote without gotos (if (num<0) num=0; ratio=num/den; if (ratio<=D && num>0) ratio=D) with plain locals. Scored 2572, worse. Frame is 0x68 vs target 0x60 (ra@0x4c, s0@0x48 in target). Target keeps a separate `b` path with mov.s $f14,$f0 copies and a bc1fl (not bc1f) for the num<0 test; the candidate's ratio division is emitted as div.s $f14,$f12,$f16 with extra mov.s $f12,$f0. The ratio/num structure in the target is not what this form produces. Next step: keep the goto block_6 structure from the saved best and only fix the frame (0x78 -> 0x60) by removing one of the four float locals.",
   "by": "claude-haiku-61",
   "created_at": 1797437770.808441,
@@ -120972,7 +120972,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
  },
  {
-  "function": "func_80295900",
+  "function": "pickRandomVehiclePart",
   "text": "Profile probe: this saved C scores 1479 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1769 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797748916.771862,
@@ -122321,7 +122321,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0967726ca2714e24e90476f32edd7b004a16187fd7c256e293beb0bd9e323921"
  },
  {
-  "function": "func_802B4C6C",
+  "function": "drawTargetHudBars",
   "text": "Not matched. Saved best 1756 (goto version) is still the best. Target frame is 0x60 (ra@0x4c, s0@0x48). Two f32 divisor spills: block1 at 0x5c, block2 at 0x50, so the two blocks need separate divisor values. Tried: (a) one shared `den` with no gotos, score 2572 (frame 0x60, ra at 0x54, spill at 0x58); (b) separate `den`/`den2` plus `ratio`, score 2647 (frame 0x68, spills at 0x5c/0x60). Both are worse: the extra local grows the frame. The `num<0` clamp also compiles to div.s in the wrong slot; the target uses bc1fl with mov.s $f14,$f0 and two `b .L98`.\nSeparate divisor locals per block (den, den2) plus a ratio local, and a shared-den version without gotos\n2572 (shared den) and 2647 (separate den2, frame 0x68); both worse than saved 1756",
   "by": "claude-haiku-60",
   "created_at": 1797786574.857179,
@@ -122691,7 +122691,7 @@
   "score_after": 2430
  },
  {
-  "function": "func_80201CE0",
+  "function": "setEmitterParams",
   "text": "Not matched. Saved best 1786 (rev 30f3f2c7c97760215dc7) is the pointer-scaled s32* walker: it has the 0x20 frame but wrong pointer arithmetic. My integer-arithmetic rewrite (rev 26e1131b7085f8fc9160, score 6267) has the right byte offsets but the frame is 0x18 vs target 0x20, and the arg1 spill sits at 0x1c instead of 0x24. The `s32 temp; u8 *pidx = (u8*)&arg0 + 3;` pattern did not fix the frame here. Target has no locals beyond ra at 0x14, and fault_assert needs a 16-byte home area, so the extra 8 bytes likely come from an address-taken or 8-byte local.\n\nByte-level model of the target walk (p = pointer after reading the type word, ap starts at &arg1):\n- aligned = (ap+3)&~3; type = *(u32*)aligned; ap = aligned+4.\n- Double, p&1: read f64 at p-0x17, ap = p+7.\n- Double, p&2 (p even): read f64 at p-0x26, ap = p+0xA.\n- Double, else: a = (p+7)&~7; read f64 at a, ap = a+8.\n- Cases 1,2 store (f32)d*(f32)d at emit+0x90 / +0x94. Cases 3,4 store (f32)d at emit+0x80 / +0x84. Case 5 copies the next aligned s32 to emit+0x98. Case 0 and default call func_802011D0(sMsgUnknownPropertyTypeAlt) and exit.\n- The index is (u8)arg0 read from the 0x23 spill and reloaded for the *0xB4 multiply; the emitter base is gEmitterPool.\n\nJump table jtbl_8025269C: the ROM entries are 80201F04, 80201DA8, 80201DF8, 80201E94, 80201E48, 80201EE0 (the case-to-block map is not yet confirmed by my compiles).\n\nNext step: start from the saved best and try to get the 0x20 frame with the integer byte arithmetic, e.g. make the double-read a single helper-like macro that is used once per branch, and check try_local_repairs(compare=true) for the frame/spill_normalization family.",
   "by": "claude-haiku-60",
   "created_at": 1797790770.576119,
@@ -122783,7 +122783,7 @@
   "score_after": 1967
  },
  {
-  "function": "func_802209A4",
+  "function": "emitDrawRecordDl",
   "text": "Recompiled saved revision 2f303fe9bfba8543f201 under the project profile: score 1775 (89.4%), unchanged. The target spills a0 to 0x48(sp) and loads gDisplayListPtr once into $v1 for the whole sequence of DL_CMD writes, while the candidate reloads it into a different register for each command (v0, a2, a3, t0, t1...). Declaring DL_CMD with a function-scope s32 *dl was tried by an earlier agent and scored worse (4005). Next step: write the sequence with one explicit local `s32 *dl = gDisplayListPtr;` threaded through every command and store gDisplayListPtr back only where osVirtualToPhysical needs it, so the compiler keeps the pointer in one register.",
   "by": "claude-haiku-60",
   "created_at": 1797791160.396819,
@@ -131622,5 +131622,31 @@
   "created_at": 1797904534.878575,
   "score_before": 1575,
   "score_after": 1575
+ },
+ {
+  "function": "func_8030CFB4",
+  "text": "Improved saved best 1640 -> 720 -> 480 (rev aa443859baf189846c46, 94.8%, 94/94 insns, 0 regalloc/opcode/operand, only 16 reordered rows in cases 1-4). Key findings: (1) Narrowing arg5/arg6/arg7 to u8 fixes all lbu 0x37/0x3b/0x3f($sp) loads; case 0, prologue, and epilogue are 100% exact. (2) Wrapping menuCursorFlags with (u8 *)(0 + (s32)menuCursorFlags) flips lui $v0, menuCursorFlags ahead of lui $v1, D_80348B7C..94 (1680 -> 480; 0+(s32)D_80348B7C alone gave 720). (3) Remaining 480 -> 0 blocker: in cases 1-4, the (0+(s32)menuCursorFlags) integer-cast pointer prevents as1 from hoisting lbu $t4/$t5/$t6 above sw $s0, 0x28($v0) / sb $a2, 0x2f($v0). Without the integer cast, every plain extern/struct/tentative/.data/pointer/postinc/block-scope/symbol-pad form under ido-7.1 -O2 -mips2 (and ido-5.3 -O2, ido-7.1 -g3, -O3, -mips1, -G4/-G8, ido-7.1-ncc) schedules lui $v1, D_80348B7C..94 before lui $v0, menuCursorFlags (1680). Guest-VM compilers (ido-5.3-cxx, ido-6.0-tables4) were unavailable due to host VM ENOSPC \u2014 worth testing ido-5.3-cxx / Cfront once VM space is restored.",
+  "by": "manual-ee6061155dcd43ff",
+  "created_at": 1797906511.955947,
+  "score_before": 720,
+  "score_after": 480,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:8e529ceff913bc9053ea1dda36c5e8ae394ac1fb63673c4756182adf132ac8a1"
+ },
+ {
+  "function": "func_8030CFB4",
+  "text": "Improved 1640 -> 480 (rev aa443859baf189846c46); remaining 16 reordered rows in cases 1-4 need lui $v0 before lui $v1 without blocking lbu hoisting past sw/sb; see function notes.",
+  "by": "manual-ee6061155dcd43ff",
+  "created_at": 1797906522.7838411,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:8e529ceff913bc9053ea1dda36c5e8ae394ac1fb63673c4756182adf132ac8a1"
+ },
+ {
+  "function": "func_80315224",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stopped: rename and polish blocked by 'No space left on device' while preparing the IDO 6.0 compiler cache. Planned: rename to updatePilotDeathState (debug string 'pilotDeath state=%d age=%3d'), then comment-only polish. Retry once disk space is free.",
+  "by": "claude-haiku-113",
+  "created_at": 1797906524.996764,
+  "score_before": 770,
+  "score_after": 770
  }
 ]

@@ -2,7 +2,7 @@
 
 u32 osGetCount();                                /* extern */
 s32 func_8024711C();                            /* extern */
-void *func_802474B0();                              /* extern */
+void *getOsViNextContext();                              /* extern */
 s32 __osViSwapContext();                            /* extern */
 s32 osRecvMesg(s32);           /* extern */
 s32 osSendMesg(s32, s32, s32);              /* extern */
@@ -31,7 +31,7 @@ void gl_viMgrMain(void *arg0) {
     __base_D_80285F64 = &D_80285F64;
 
     sp2C = NULL;
-    sp34 = func_802474B0();
+    sp34 = getOsViNextContext();
     sp24[1] = 0;
     temp_t7 = (*(u16 *)((char *)(sp34) + 2));
     __base_D_80284C00 = &gViMgrRetraceCountdown;
@@ -56,7 +56,7 @@ loop_3:
         (*__base_D_80284C00) = temp_t3;
         if (!(temp_t3 & 0xFFFF)) {
             temp_t6 = (*(s32 *)((char *)(sp34) + 0x10));
-            sp34 = func_802474B0();
+            sp34 = getOsViNextContext();
             if (temp_t6) {
                 osSendMesg(temp_t6, (*(s32 *)((char *)(sp34) + 0x14)), 0);
             }

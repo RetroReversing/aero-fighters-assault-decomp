@@ -119,7 +119,7 @@ extern M2C_UNK sDbgMsgRecoveredBadDL;
 extern u8 gRspTaskStateChar;
 extern u8 gRspTaskPendingFlag;
 extern M2C_UNK sSchedIntrQueue;
-extern s32 D_A4040010;
+extern s32 SP_STATUS_REG;
 
 void recoverFromBadDisplayList(void) {
     debugPrintf(&sDbgMsgRecoveredBadDL);

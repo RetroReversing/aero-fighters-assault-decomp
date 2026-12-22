@@ -1,7 +1,7 @@
 void setSubStateEnabled();
 void initStageActor();
 void releaseObjPart();
-s16 func_8028FAFC();
+s16 getObjStateS16();
 void setSpathObjActive();
 void resetObjMtxAndCopy();
 void addObjSpathPoint();
@@ -146,7 +146,7 @@ s32 func_802F8CD0(void *arg0, u8 *arg1) {
         if (temp_v0 != 0) {
             temp_a0 = (void *)(temp_s2 + 0x78);
             sp3C = temp_a0;
-            temp_v0_2 = func_8028FAFC(temp_a0);
+            temp_v0_2 = getObjStateS16(temp_a0);
             switch (temp_v0_2) {
             case 1:
                 func_802909F4(temp_a0, temp_s2, *(s16 *)(arg1 + 4));
