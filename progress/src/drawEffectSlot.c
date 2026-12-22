@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK drawEffectSlotQuad();                            /* extern */
-M2C_UNK func_802972F0(s32 *);                       /* extern */
+M2C_UNK drawEffectSlotLargeQuad(s32 *);                       /* extern */
 extern s32 gSlotBase;
 
 /* Stores the current effect base (gSlotBase) in slot, then draws the two effect layers for it. */ void drawEffectSlot(s32 *slot) {
     *slot = gSlotBase;
     drawEffectSlotQuad(slot);
-    func_802972F0(slot);
+    drawEffectSlotLargeQuad(slot);
 }

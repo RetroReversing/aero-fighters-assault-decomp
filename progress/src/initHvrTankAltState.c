@@ -17,9 +17,9 @@ M2C_UNK mtxTranslateBy(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
 M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK setObjFloat88(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802FD424(void *, M2C_UNK);             /* extern */
+M2C_UNK setActorScale(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjFloat90Init(void *, M2C_UNK);             /* extern */
+M2C_UNK setActorSpeed(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
 M2C_UNK copyObjMatrixInto4(s32, void *);                 /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
@@ -45,10 +45,10 @@ extern u8 sGameMode;
     M2C_FIELD(ctrlObj, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(ctrlObj, s16 *, 0xB8) + tank, 0xC);
     mtxLeft = tank + 0x498;
     func_802FD430(mtxLeft, 0xC);
-    func_802FD418(mtxLeft, 0x40800000);
-    func_802FD424(mtxLeft, 0x40B00000);
+    setObjFloat90Init(mtxLeft, 0x40800000);
+    setActorSpeed(mtxLeft, 0x40B00000);
     setObjFloat88(mtxLeft, 0x40F00000);
-    func_802FD40C(mtxLeft, 0x41180000);
+    setActorScale(mtxLeft, 0x41180000);
     func_80317114(tank, 1, 0x3F800000, 0x21, 0x22);
     M2C_FIELD(tank, s32 *, 0x2A0) = -1;
     M2C_FIELD(tank, s32 *, 0x2A4) = -1;

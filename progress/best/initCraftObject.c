@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 s32 allocEntityId(void); /* matched callee */
 s16 getObjModelId(void *); /* matched callee */
 void setObjFloat88(void *, f32); /* matched callee */
-void func_802FD40C(void *, f32); /* matched callee */
-void func_802FD418(void *, f32); /* matched callee */
-void func_802FD424(void *, f32); /* matched callee */
+void setActorScale(void *, f32); /* matched callee */
+void setObjFloat90Init(void *, f32); /* matched callee */
+void setActorSpeed(void *, f32); /* matched callee */
 void func_802FD430(void *, unsigned short); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK applyAnimLine(s32, M2C_UNK, M2C_UNK);       /* extern */
@@ -156,10 +156,10 @@ void initCraftObject(u8 *arg0) {
         M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *), 0x1C)(M2C_FIELD(temp_v0_4, s16 *, 0x18) + arg0 + 0x548);
         temp_s0_4 = arg0 + 0x364;
         func_802FD430(temp_s0_4, 3U);
-        func_802FD418(temp_s0_4, 4.0f);
-        func_802FD424(temp_s0_4, 5.5f);
+        setObjFloat90Init(temp_s0_4, 4.0f);
+        setActorSpeed(temp_s0_4, 5.5f);
         setObjFloat88(temp_s0_4, 7.5f);
-        func_802FD40C(temp_s0_4, 9.5f);
+        setActorScale(temp_s0_4, 9.5f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x93);
         break;
     case 0x6D:
@@ -175,19 +175,19 @@ void initCraftObject(u8 *arg0) {
         M2C_FIELD(temp_v0_6, M2C_UNK (**)(void *), 0x1C)(M2C_FIELD(temp_v0_6, s16 *, 0x18) + arg0 + 0x548);
         temp_s0_5 = arg0 + 0x364;
         func_802FD430(temp_s0_5, 3U);
-        func_802FD418(temp_s0_5, 4.0f);
-        func_802FD424(temp_s0_5, 5.5f);
+        setObjFloat90Init(temp_s0_5, 4.0f);
+        setActorSpeed(temp_s0_5, 5.5f);
         setObjFloat88(temp_s0_5, 7.5f);
-        func_802FD40C(temp_s0_5, 9.5f);
+        setActorScale(temp_s0_5, 9.5f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x93);
         break;
     case 0x6F:
         temp_s0_6 = arg0 + 0x364;
         func_802FD430(temp_s0_6, 2U);
-        func_802FD418(temp_s0_6, 4.0f);
-        func_802FD424(temp_s0_6, 6.0f);
+        setObjFloat90Init(temp_s0_6, 4.0f);
+        setActorSpeed(temp_s0_6, 6.0f);
         setObjFloat88(temp_s0_6, 8.0f);
-        func_802FD40C(temp_s0_6, 10.0f);
+        setActorScale(temp_s0_6, 10.0f);
         M2C_FIELD(arg0, f32 *, 0x4AC) = (f32) D_8033EFDC;
         M2C_FIELD(arg0, f32 *, 0x4B0) = (f32) D_8033EFE0;
         M2C_FIELD(arg0, f32 *, 0x4A8) = (f32) D_8033EFE4;
@@ -203,10 +203,10 @@ void initCraftObject(u8 *arg0) {
     case 0x71:
         temp_s0_7 = arg0 + 0x364;
         func_802FD430(temp_s0_7, 2U);
-        func_802FD418(temp_s0_7, 4.0f);
-        func_802FD424(temp_s0_7, 6.0f);
+        setObjFloat90Init(temp_s0_7, 4.0f);
+        setActorSpeed(temp_s0_7, 6.0f);
         setObjFloat88(temp_s0_7, 8.0f);
-        func_802FD40C(temp_s0_7, 10.0f);
+        setActorScale(temp_s0_7, 10.0f);
         M2C_FIELD(arg0, f32 *, 0x4AC) = (f32) D_8033EFEC;
         M2C_FIELD(arg0, f32 *, 0x4B0) = (f32) D_8033EFF0;
         M2C_FIELD(arg0, f32 *, 0x4A8) = (f32) D_8033EFF4;
@@ -232,10 +232,10 @@ void initCraftObject(u8 *arg0) {
         M2C_FIELD(temp_v0_12, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0_12, s16 *, 0x18) + arg0 + 0x548, 0);
         temp_s0_8 = arg0 + 0x364;
         func_802FD430(temp_s0_8, 0xAU);
-        func_802FD418(temp_s0_8, 4.0f);
-        func_802FD424(temp_s0_8, 5.5f);
+        setObjFloat90Init(temp_s0_8, 4.0f);
+        setActorSpeed(temp_s0_8, 5.5f);
         setObjFloat88(temp_s0_8, 7.5f);
-        func_802FD40C(temp_s0_8, 9.5f);
+        setActorScale(temp_s0_8, 9.5f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x91);
         break;
     case 0x75:
@@ -247,10 +247,10 @@ void initCraftObject(u8 *arg0) {
         M2C_FIELD(temp_v0_13, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0_13, s16 *, 0x18) + arg0 + 0x458, 0);
         temp_s0_9 = arg0 + 0x364;
         func_802FD430(temp_s0_9, 0xBU);
-        func_802FD418(temp_s0_9, 4.0f);
-        func_802FD424(temp_s0_9, 5.5f);
+        setObjFloat90Init(temp_s0_9, 4.0f);
+        setActorSpeed(temp_s0_9, 5.5f);
         setObjFloat88(temp_s0_9, 7.5f);
-        func_802FD40C(temp_s0_9, 9.5f);
+        setActorScale(temp_s0_9, 9.5f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x8D);
         break;
     case 0x6E:
@@ -262,10 +262,10 @@ void initCraftObject(u8 *arg0) {
         M2C_FIELD(temp_v0_14, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0_14, s16 *, 0x18) + arg0 + 0x458, 0);
         temp_s0_10 = arg0 + 0x364;
         func_802FD430(temp_s0_10, 1U);
-        func_802FD418(temp_s0_10, 4.0f);
-        func_802FD424(temp_s0_10, 4.0f);
+        setObjFloat90Init(temp_s0_10, 4.0f);
+        setActorSpeed(temp_s0_10, 4.0f);
         setObjFloat88(temp_s0_10, 6.0f);
-        func_802FD40C(temp_s0_10, 9.0f);
+        setActorScale(temp_s0_10, 9.0f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x8F);
         break;
     case 0x74:
@@ -277,20 +277,20 @@ void initCraftObject(u8 *arg0) {
         M2C_FIELD(temp_v0_15, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0_15, s16 *, 0x18) + arg0 + 0x458, 0);
         temp_s0_11 = arg0 + 0x364;
         func_802FD430(temp_s0_11, 1U);
-        func_802FD418(temp_s0_11, 4.0f);
-        func_802FD424(temp_s0_11, 4.0f);
+        setObjFloat90Init(temp_s0_11, 4.0f);
+        setActorSpeed(temp_s0_11, 4.0f);
         setObjFloat88(temp_s0_11, 6.0f);
-        func_802FD40C(temp_s0_11, 9.0f);
+        setActorScale(temp_s0_11, 9.0f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x92);
         break;
     case 0x70:
     case 0x73:
         temp_s0_12 = arg0 + 0x364;
         func_802FD430(temp_s0_12, 4U);
-        func_802FD418(temp_s0_12, 4.0f);
-        func_802FD424(temp_s0_12, 7.0f);
+        setObjFloat90Init(temp_s0_12, 4.0f);
+        setActorSpeed(temp_s0_12, 7.0f);
         setObjFloat88(temp_s0_12, 9.0f);
-        func_802FD40C(temp_s0_12, 8.0f);
+        setActorScale(temp_s0_12, 8.0f);
         uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x638), 0x94);
         break;
     }

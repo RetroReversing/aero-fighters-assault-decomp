@@ -24,9 +24,9 @@ M2C_UNK updateMountTargetFlag(void *, void *, void *);      /* extern */
 M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK initHvrTankPartEntries(void *);                      /* extern */
 M2C_UNK setObjFloat88(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802FD40C(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802FD418(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802FD424(void *, M2C_UNK);             /* extern */
+M2C_UNK setActorScale(void *, M2C_UNK);             /* extern */
+M2C_UNK setObjFloat90Init(void *, M2C_UNK);             /* extern */
+M2C_UNK setActorSpeed(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802FD430(void *, M2C_UNK);             /* extern */
 M2C_UNK copyObjMatrixInto4(s32, void *);                 /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
@@ -46,10 +46,10 @@ extern f32 D_80343B5C;
     M2C_FIELD(ctl, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(ctl, s16 *, 0xB8) + tank, 0xB);
     mountMtx = tank + 0x498;
     func_802FD430(mountMtx, 0xB);
-    func_802FD418(mountMtx, 0x40800000);
-    func_802FD424(mountMtx, 0x40B00000);
+    setObjFloat90Init(mountMtx, 0x40800000);
+    setActorSpeed(mountMtx, 0x40B00000);
     setObjFloat88(mountMtx, 0x40F00000);
-    func_802FD40C(mountMtx, 0x41180000);
+    setActorScale(mountMtx, 0x41180000);
     func_80317114(tank, 1, 0x3F800000, 0x21, 0x22);
     M2C_FIELD(tank, s32 *, 0x2A0) = 0x39;
     M2C_FIELD(tank, s32 *, 0x2A4) = 0x3A;

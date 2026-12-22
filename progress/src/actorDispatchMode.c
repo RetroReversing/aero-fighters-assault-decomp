@@ -5,7 +5,7 @@ s32 spawnActorImpactEffects(void *, f32, f32);
 s32 spawnActorBurstEffects(void *, f32, f32);
 s32 fireSabre(void *, f32, f32);
 s32 updateActorEmitter(void *, f32, f32);
-s32 func_802C2410(void *, f32, f32);
+s32 fireHomingMissiles(void *, f32, f32);
 s32 func_802C26D0(void *, f32, f32);
 s32 func_802C2AE8(void *, f32, f32);
 u8 fireActorProjectile(void *, f32, f32);
@@ -86,7 +86,7 @@ s32 setObjFloatF4(void *, f32);
         func_802C2AE8(actor, time, dt);
         break;
       case 0x21:
-        func_802C2410(actor, time, dt);
+        fireHomingMissiles(actor, time, dt);
         break;
       case 0x28:
         fireBeamShot(actor, time);

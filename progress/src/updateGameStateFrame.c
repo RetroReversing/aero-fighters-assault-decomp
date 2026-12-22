@@ -1,7 +1,7 @@
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 M2C_UNK func_8021CEF8(s32, M2C_UNK, f64, s32);
-M2C_UNK func_8021D228(s32, M2C_UNK, f32 *, M2C_UNK);
+M2C_UNK uvEnvProps(s32, M2C_UNK, f32 *, M2C_UNK);
 M2C_UNK func_8029DF08(void *);
 M2C_UNK drawPauseMenu(void *, M2C_UNK);
 M2C_UNK drawScreenFrame(void *, M2C_UNK);
@@ -25,7 +25,7 @@ extern u8 sGameMode;
         if ((M2C_FIELD(state, s32 *, 0x32A4) != 1) && (M2C_FIELD(state, s32 *, 0x32A4) != 2) && (M2C_FIELD(state, s32 *, 0x32A4) != 5) && (M2C_FIELD(state, s32 *, 0x32A4) != 6) && (M2C_FIELD(state, s32 *, 0x32A4) != 4) && (M2C_FIELD(state, s32 *, 0x32A4) != 8) && (M2C_FIELD(state, s32 *, 0x32A4) != 7)) {
             activeSlot = M2C_FIELD(state, s32 *, 0x7168);
             if (activeSlot >= 0) {
-                func_8021D228(activeSlot, 3, &slotParam, 0);
+                uvEnvProps(activeSlot, 3, &slotParam, 0);
                 func_8021CEF8(activeSlot, 3, 0.0, 0);
             }
             for (idx = 0; idx < (s32) M2C_FIELD(state, u8 *, 0x6D44); idx++) {

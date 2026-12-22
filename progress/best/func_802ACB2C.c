@@ -23,7 +23,7 @@ u8 func_803096B0(void *); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
 u8 func_80320CE0(u8 *); /* matched callee */
 void func_8021CEF8(s32, s32, f64, s32); /* extern */
-M2C_UNK func_8021D228(s32, M2C_UNK, f32 *, M2C_UNK); /* extern */
+M2C_UNK uvEnvProps(s32, M2C_UNK, f32 *, M2C_UNK); /* extern */
 M2C_UNK func_8029DF08(void *);                      /* extern */
 M2C_UNK drawPauseMenu(void *, M2C_UNK);             /* extern */
 M2C_UNK drawScreenFrame(void *, M2C_UNK);             /* extern */
@@ -83,7 +83,7 @@ void func_802ACB2C(u8 *arg0) {
     sp50 = temp_t7;
     if (temp_t7 >= 0)
     {
-        func_8021D228(temp_t7, 3, &sp4C, 0);
+        uvEnvProps(temp_t7, 3, &sp4C, 0);
         func_8021CEF8(sp50, 3, 0.0, 0);
     }
     var_s1 = 0;

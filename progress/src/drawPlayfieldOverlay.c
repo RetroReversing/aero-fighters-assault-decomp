@@ -1,5 +1,5 @@
 s32 func_8021CEF8(s32, s32, f64, s32);
-s32 func_8021D228(s32, s32, f32 *, s32);
+s32 uvEnvProps(s32, s32, f32 *, s32);
 s32 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 uvVtxSavePos();
 s32 uvVtxEndPoly();
@@ -24,7 +24,7 @@ extern void *gSlotBase;
   fadeHandle = fadeSlot;
   if (fadeSlot >= 0)
   {
-    func_8021D228(fadeSlot, 3, &fadeLevel, 0);
+    uvEnvProps(fadeSlot, 3, &fadeLevel, 0);
     func_8021CEF8(fadeHandle, 3, 0.0, 0);
   }
   uvGfxStatePush();
