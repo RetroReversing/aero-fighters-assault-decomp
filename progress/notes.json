@@ -10522,15 +10522,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
  },
  {
-  "function": "uvModelGetProps",
-  "text": "Not matched. Best valid attempt is the saved 1679 (revision 4e9c64618d6b57895a3d scores 1714). Structure is a varargs-style walker: it reads 4-byte-aligned argument words from &arg1 and switches on the type code (cases 0..9, with case 0 falling into the default). Two problems remain. (1) Frame: target is 0x38 with ra at 0x2C and s0..s5 at 0x14..0x28, and our saved slots sit 8 bytes higher, so the 'var_s0' local is probably not the first stack slot. (2) The jump table: the link reports jtbl_802530C8 data differing (ours 0x80211950.. vs ROM 0x80211960..), so the case order or the number of cases does not match the target's jump table; the case labels need to be laid out to match the table entries. Next step: check the jtbl_802530C8 entries against each case label (the ROM table is in data at 0x802530C8), reorder the cases so the table entries line up, then fix the frame by making the 'arg1' local address-taken only in the default path.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796651429.091253,
-  "score_before": 2494,
-  "score_after": 1714,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
   "function": "appendFrameBufferSetupDl",
   "text": "Display-list builder (about 42 Gfx words written via D_80273B90 bump pointer; two osVirtualToPhysical calls whose results go to w1 of the previous command). Best candidate 666940ad68da3cc0199a, score 1661 (saved best historically 733 from another source). Frame size now matches with `s32 pad[12];` (0x50 frame). Remaining: (1) register allocation: target reuses t7/t8/t9 for constant lui/ori pairs across commands, ours gives fresh temps (t1,t2,t3,...); (2) first osVirtualToPhysical spill is at 0x2C in target, ours 0x1C; second is 0x1C in target; (3) target loads lui $a0,%hi(D_80274388) early (before the F7 command), i.e. the call args are scheduled ahead of the store sequence. Tried: pad sizes 8-16 (12 is the only one matching frame), pad placement before/after g, extra s32 *h (worse), statement-order swaps of w0/w1 (kept the ones that matched the stores), local_repairs families (no gain). Next step: try compiling each command as a separate statement writing into a local struct or via `Gfx` typedef so IDO CSEs the constant loads; or test whether the constants are hoisted into the stored order by moving the osVirtualToPhysical calls before the F7 command.",
   "by": "api-claude-haiku-5-5-20",
@@ -21566,14 +21557,6 @@
   "score_after": 428
  },
  {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session budget nearly used). Saved best per earlier handoff is revision 4e9c64618d6b57895a3d (score 1714); start from get_candidate(base=saved_best). Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then the switch structure; the candidate's temp_s0 pointer chain is noisy and should be cleaned up.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695710.454153,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
   "function": "func_80212E24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Machine draft is usable as a start: a table lookup via D_8024E710+4 and +0x1C, a 0x4C-stride record at arg0's entry, and a 0x20-stride entry loop with a 0x4A halfword combined into D_8025C394. Next step: compile the current C first to get the real diff, then fix the frame and the D_80252F20/D_8025C394 symbol declarations.",
   "by": "api-claude-haiku-5-5-20",
@@ -29891,14 +29874,6 @@
   "score_before": 428,
   "score_after": 428,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; releasing so it's free. Prior best saved_best revision 4e9c64618d6b57895a3d (score 1714). Machine draft uses undefined D_80252D1C/D_80252D50 (declare as extern char arrays). Structure is a varargs-style walker over arg1 words switching on type code 0..9. Next step: start from saved_best, fix frame (0x38, ra 0x2C, s0..s5 at 0x14..0x28), then the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788383.9708512,
-  "score_before": 1199,
-  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -39350,14 +39325,6 @@
   "created_at": 1796814849.554663,
   "score_before": 661,
   "score_after": 661
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Start from saved_best (rev 4e9c64618d6b57895a3d, score 1714), not the current draft. Declare D_80252D1C and D_80252D50 as extern char arrays. Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then the switch structure. The draft's goto loop and cast chains are noisy.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814857.149322,
-  "score_before": 1199,
-  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -51025,14 +50992,6 @@
   "score_after": 428
  },
  {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stay within context budget. No compile on this claim. Start from saved_best (rev 4e9c64618d6b57895a3d, score 1714 per the earlier handoff), not the current draft. Declare D_80252D1C and D_80252D50 as extern char arrays (draft errors). Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then rewrite the switch as a plain varargs-style walker over arg1 words for type codes 0..9, dropping the goto loop_4 form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796843746.7227478,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
   "function": "func_80212E24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stay within context budget. No compile on this claim. Start from saved_best (score 1687 per the earlier handoff). Declare D_80252F20 as extern char[] and D_8025C394 as s32 so it builds, then compile once to read the real diff before changing the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -56239,15 +56198,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e240c3e4fe1492ccf6e0e10c8eeaf9eb33bdbf2110706c7de86fa93d88ee1929"
  },
  {
-  "function": "uvModelGetProps",
-  "text": "Rewrote as a clean for(;;)+switch parser (rev e4d7213470d94dd26d93, score 2449; saved best ebbdb97f876a is 1199 but has the messy goto/var structure). Control flow now matches: arg0==0xFFFF early return, NULL-record path calls func_80231A24(D_80252D1C,arg0), va-style aligned reads ((p+3)&-4, p=aligned+4), 10-case switch with default/case 0 -> func_80231A24(D_80252D50,cmd). Main remaining diff: frame. Target frame is 0x38 with arg homes at 0x38..0x47 (sw a0,0x38; a1 0x3C; a2 0x40; a3 0x44) and saved regs at 0x14..0x2C; ours is 0x30 with an extra sw a1,0x34 copy. Unused pad locals (s32[2], f64) do not change the frame. Next step: find what occupies 8 bytes at 0x30..0x37 in the target (maybe an address-taken 8-byte local or a different arg/vararg signature with extra params) and only then tune register allocation (target uses t9=a0 copy for ap/call arg, s0=sp+0x3C, s4=&D_80252D50 hoisted before loop, s3=0x24 constant hoisted). Also jtbl_802530C8 data differs only because case targets differ; should fix itself on matching.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855238.7587452,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
   "function": "func_80212E24",
   "text": "Compiles now (rev 21005e13a465cc5b2aaf scores 1822; db8a0937520681189069 with s32 pad_a[4] after `s32 i = 0;` scores 1815, best of my tries). Declared D_80252F20 as extern char[] and D_8025C394 as s32 and fixed the (s8*) casts; it is a clean linear form now. Remaining diff: frame. Target frame is 0x78: outgoing 0x10..0x27, saved s0..s5/ra at 0x2C..0x44, locals sp68/sp6C/sp70/sp74/sp76 at 0x68..0x76, and arg spills sw a0 at 0x78 and sw a3 at 0x84 (a3 reloaded before the call to func_802160EC). Ours has the locals ~0x10 lower and no arg spills. Unused pad arrays change the frame by 16 bytes per step (pad[4] gives 0x88, pad[2]/pad[1]/pad[3] also no match) so padding is not the fix. Register side: target loads the table entry into s0 and copies to s3 later (ours is reversed: s3 holds the entry). Next step: make arg0 and arg3 live across the func_802160EC call (e.g. use arg3 after the call, or reference arg0 after the call) to force the 0x78/0x84 spills, then re-check the local offsets before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -60273,14 +60223,6 @@
   "created_at": 1796870177.930939,
   "score_before": 267,
   "score_after": 267
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Best rev e4d7213470d94dd26d93 (score 2449 per handoff; saved best ebbdb97f876a is 1199). Draft errors: declare D_80252D1C and D_80252D50 as extern char arrays. Next step: compile the clean for(;;)+switch version once and fix the frame first (target 0x38, ra at 0x2C, s0..s2 saved), then the register order in the switch cases.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796870183.9889889,
-  "score_before": 1199,
-  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -70309,15 +70251,6 @@
   "score_after": 661
  },
  {
-  "function": "uvModelGetProps",
-  "text": "Compiled current rev 72838b53a38762b574f0 once (no-op patch): score 1199 (126 target insns vs 128). Frame/regalloc differences: target saves ra at 0x2c, s0..s5 (no s6), a0 spill at 0x38; ours saves s0..s6, ra at 0x34. Target uses s1=-4 mask and s3=0x24, s4=&sUvModelGetPropsUnknownTypeMsg, s5=0x2000000 as hoisted constants; ours hoists an extra one (s6=-4) and computes sll $t8 separately. Also the jtbl_802530C8 data differs (entries point to different case addresses), so case bodies must match first. Next step: drop one hoisted constant (e.g. write the 0x2000000 test inline, or the 0x24 multiply inline as temp_lo already is) so only s0..s5 are used, then recheck frame size 0x38.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009737.0491421,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
   "function": "func_80212E24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session effort budget. Handoff inherited from previous agent: best rev 21005e13a465cc5b2aaf (1822) or db8a0937520681189069 (1815). Remaining diff is the frame: target frame 0x78, outgoing args 0x10..0x27, saved s0..s5/ra at 0x2C..0x44, locals sp68/sp6C/sp70/sp74/sp76 at 0x68..0x76. Next step: compile the 1815 revision once and fix the local layout (declaration order of sp68/sp6C/sp70/sp74/sp76 relative to the arrays) before register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -73957,14 +73890,6 @@
   "score_after": 661
  },
  {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for low effort budget). Saved best rev ebbdb97f876a (score 1199); the handoff's rev e4d7213470d94dd26d93 (2449) is a clean for(;;)+switch version. Draft errors: declare D_80252D1C and D_80252D50 as extern char arrays. Next step: compile the clean version once, then fix the frame first (target 0x38, ra at 0x2C, s0..s2 saved), then register rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019210.1790478,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
   "function": "func_80212E24",
   "text": "Best remains 1687 (rev 00c558d4382a2f0abdfb, which is the same C as the candidate I was given but with a rewritten body; it compiles). Frame is the blocker: target frame 0x78 with locals sp70/sp6C/sp68/sp74/sp76 at 0x68..0x76 and a0/a3 homes at 0x78/0x84 (caller area); ours puts the locals at 0x58..0x66 with a smaller frame. Adding s32 pad[4] made the frame 0x88 and scored 1689 (worse). Next step: find a local layout that places the five sp-locals at 0x68..0x76 with a 0x78 frame (e.g. declare the u16 pair and f32/s32 triple in an order that puts sp68 at the top, or a single struct local holding them), then fix the mtc1/move $a1,$a0 register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -74453,14 +74378,6 @@
   "score_before": 350,
   "score_after": 290,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4293677cfefa34881324876ba6352acc5df3a874c872148d4cc7f763d75e2a69"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Start from the saved best (rev 72838b53a38762b574f0 scores 1199 on the current compile; the previous handoff's clean for(;;)+switch version rev e4d7213470d94dd26d93 scored 2449). Next step: compile once, then fix frame (target ra at 0x2c, s0..s5 only, a0 spill at 0x38) and the hoisted constants (s1=-4 mask, s3=0x24, s4=&sUvModelGetPropsUnknownTypeMsg, s5=0x2000000); ours hoists an extra one (s6=-4).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797021240.887487,
-  "score_before": 1199,
-  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -76620,15 +76537,6 @@
   "score_before": 411,
   "score_after": 411,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Tried a clean rewrite (for(;;) + switch with 0/1/2/default cases, ap = &arg1 walk with 4-byte alignment). Scored 9070, far worse than saved best 1199, so it is not a usable start. Target has a 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38 with ra at 0x2c, saves s0..s5, and a0 spill at 0x38. My version had 0x30 frame and only 3 cases. Next step: start from saved best rev 72838b53a38762b574f0 and fill in all 10 cases (types 0..9, with case 0 and default sharing the error message call) before tuning the frame. Case 1 stores a f32 field_1C, case 9 stores f32 field_20, case 8 a u8 field_11, case 2 a u8 field_10, case 4 a u8 at rec+4, case 5 a boolean from bit 0x02000000 of a nested pointer, case 7 multiplies an index by 0x24.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031231.596372,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -79909,14 +79817,6 @@
   "score_after": 411
  },
  {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for low session effort budget before any compile. Start from saved best rev 72838b53a38762b574f0 (score 1199), not the draft. Target facts from the handoff: 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38, ra at 0x2c, saves s0..s5, a0 spill at 0x38. Next step: compile the saved best once, then fix the frame size and the hoisted va_arg-style pointer walk (temp_s0 aligned by 4) so the switch dispatch becomes the 10-case jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039072.931883,
-  "score_before": 1199,
-  "score_after": 1199
- },
- {
   "function": "func_80212E24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for low session effort budget before any compile. Start from saved best rev 00c558d4382a2f0abdfb (score 1687), not the draft. Target facts from the handoff: frame 0x78 with outgoing args at 0x10..0x27, saved s0..s5/ra at 0x2C..0x44, locals sp68/sp6C/sp70/sp74/sp76 at 0x68..0x76. Next step: compile the saved best once, then fix the locals placement (move the u16/f32 out-params to the top of the frame) and the s0 vs s3 table-entry register choice.",
   "by": "api-claude-haiku-5-5-20",
@@ -80312,14 +80212,6 @@
   "created_at": 1797040079.2463849,
   "score_before": 411,
   "score_after": 411
- },
- {
-  "function": "uvModelGetProps",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile this claim. Start from saved best rev 72838b53a38762b574f0 (score 1199 historical; 2449 in recent trials), not this draft. Target: 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38, ra at 0x2c, saves s0..s5, a0 spill at 0x38. Next step: compile the saved best once, then fix the frame and case count.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040083.843147,
-  "score_before": 1199,
-  "score_after": 1199
  },
  {
   "function": "func_80212E24",
@@ -92688,15 +92580,6 @@
   "created_at": 1797089321.251609,
   "score_before": 411,
   "score_after": 411
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Not matched. Best is saved revision 70189ab4b530f69788c2 (score 1199). Frame 0x38 and save set match. Remaining: jtbl_802530C8 entries differ from ROM (0x802530CB-0x802530E4), so case-body ordering/layout is wrong; loop register allocation differs ($t0/$v0 vs $t2/$s0); prologue var_s0 setup order differs (target: move $t9,$a0 and addiu $s0,$sp,0x3c early). Session budget is nearly used, so I stopped here. Next step: reorder case bodies to match the ROM jump-table order, then retry the prologue order. Do not start from the m2c draft.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089355.639146,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -105074,15 +104957,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
  },
  {
-  "function": "uvModelGetProps",
-  "text": "Not matched; releasing now because the current C cannot get closer by local edits. Reason: the jump table jtbl_802530C8 is emitted from the switch case order, and the ROM's table entries (0x802530CB-0x802530E4) differ from ours, so the case bodies must be reordered to the original layout. The draft's casts and goto loop_4 are machine artifacts. Saved best rev 70189ab4b530f69788c2 (score 1199): frame 0x38 with ra at 0x2c and s0..s5 at 0x14..0x28, a0 spill at 0x38; target starts with move $t9,$a0 and addiu $s0,$sp,0x3c. Next step: rewrite from the assembly as a 10-case switch in target case order, verify the jump table entries against the ROM, then fix register allocation.",
-  "by": "claude-haiku-61",
-  "created_at": 1797353133.664941,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
   "function": "func_80212E24",
   "text": "Compiled once: saved best 1249 (rev 2bd523a29011231bdf1d). Target frame 0x78, ours 0x90. Target stores a0 at 0x78 and a3 at 0x84; the locals sp70/sp6C/sp68/sp74/sp76 sit at 0x68..0x76 in target, while ours puts them at 0x70..0x7e. Target calls func_802160EC with s0 = 'move $a1,$a0' (arg1 kept in a1), so the arg1/arg2 spill order differs too. Next step: restructure the arg spill (arg1/arg2 as f32 params passed to func_80231A24 from registers) and shrink pad_a so the frame is 0x78 before touching registers.",
   "by": "claude-haiku-61",
@@ -107556,15 +107430,6 @@
   "created_at": 1797380727.99216,
   "score_before": 411,
   "score_after": 411
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Not matched. Saved best stays 1199 (rev 70189ab4b530). My clean rewrite (rev 0f9dea89c5c3, score 3743) is worse. Taking `&arg1` as the arg cursor and using `s32 *ap` with `((s32)ap+3)&~3` gives a 0x48 frame, 7 saved regs and a sw of every arg; the target is 0x38 with 6 saved regs (s0-s5). Target constants: s1=-4 (align mask), s3=0x24, s4=default msg pointer, s5=0x02000000. Case bodies in the asm are laid out in order 2,5,4,1,9,8,7,then default; the ROM jump table jtbl_802530C8 differs from ours (linker diagnostic 0x802530CB-0x802530F0), so case order in source likely needs to match that layout. Case semantics as I read them: arg cursor starts at &arg1; each read aligns up to 4 then advances 4; case 2 *dst=(u8)field_10; case 5 *(u8*)dst = (***(u32***)field_8 & 0x02000000)?1:0; case 4 *dst=((u8*)field_8)[4]; case 1 *(f32*)dst=field_1C; case 9 field_20; case 8 *dst=field_11; case 7 idx=next, dst=next, *dst=((u8*)(*(u8**)field_8))[idx*0x24+6]; default/0 -> func_80231A24(unknownMsg, op). Next step: try a version with the arg cursor as a plain u32 local (not &arg1) and the case order 2,5,4,1,9,8,7,default, to see if the frame drops to 0x38.",
-  "by": "claude-haiku-61",
-  "created_at": 1797381204.146454,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -112340,15 +112205,6 @@
   "score_before": 411,
   "score_after": 411,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Not matched. I made a mistake: my compile was a stub I wrote to get a measured result, not the held candidate, so it scored 11514 and replaced the working revision (rev 417e15a12a125f1eabf5). The saved best (1199, rev 70189ab4b530f69788c2) is still the start; get_candidate(base=\"saved_best\") restores it. Previous handoff stands: the jump table jtbl_802530C8 entries differ from ours, so the switch case bodies must be reordered to the original layout before local edits help. The machine draft's va_list-style cursor gives a 0x48 frame with 7 saved regs; the target is 0x38 with 6 (s0-s5). Next step: restore the saved best, then reorder the switch cases to match the jump-table entries and compile once to measure the frame.",
-  "by": "claude-haiku-61",
-  "created_at": 1797399600.174173,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -119065,15 +118921,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
  },
  {
-  "function": "uvModelGetProps",
-  "text": "Session 4 (claude-haiku-61): rewrote the switch cleanly from the asm (cursor `u32 ap` from &arg1, aligned fetch (ap+3)&~3, jump table cases 0..9; case 0 returns, case 3 and others fall to default, which matches the ROM jump table's default entry at 0x80211950). Scores 8423 (33%), worse than saved best 1199. The gap is the prologue: target is `addiu sp,-0x38` with s0-s5 and ra saved and a0..a3 homes at 0x38..0x47; ours is -0x30 with homes at 0x30, so every jump-table entry is 4 bytes off (ours 0x8021195c vs ROM 0x80211960). Hoisting the loop constants (~3 mask, 0x02000000, 0x24, the msg pointer) into locals gave the same 8423. Not matched. Next step: get the 8-byte frame difference first (the target keeps 0x10..0x13 free and homes at 0x38, so a local or outgoing slot of 8 bytes is missing), then re-check the jump table. Start from the saved best, not this rewrite.",
-  "by": "claude-haiku-61",
-  "created_at": 1797424053.265999,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
- },
- {
   "function": "func_80212E24",
   "text": "Session 4 (claude-haiku-61): saved candidate under ido-7.1 scores 1244 (90.2%). Tried the msg-call argument order: changing func_80231A24 to (char *, f32, f32) and calling (msg, arg1, arg2) made it worse (1424, adds mfc1 $a1/$a2 that the target lacks), so that change is reverted and the saved best is kept. The target call passes the msg pointer alone in $a0 with the floats not moved, so the call is probably (char *) only or an int-typed helper. Remaining gap is frame placement: target locals sp70/sp6C/sp74/sp76 sit at 0x70/0x6c/0x74/0x76 with a0 spilled at 0x78 and a3 at 0x84; ours sits 0x10 lower at 0x60..0x64. Not matched. Next step: check the func_80231A24 prototype used by other callers (it may take a single char *), then find the missing 0x10 of frame below the locals.",
   "by": "claude-haiku-61",
@@ -121746,15 +121593,6 @@
   "score_before": 411,
   "score_after": 411,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
- },
- {
-  "function": "uvModelGetProps",
-  "text": "Not matched. Saved best 1199 (rev 70189ab4b530f69788c2) is better than my rewrite (6559, rev 482896961b20648c10cc). Semantics now understood from the asm: varargs-style cursor walker over a1..a3 spill area (sp+0x3c..0x44 with 0x38 frame; ap aligned with (ap+3)&~3 and advanced by 4). Loop with no exit except case 0 (returns, jtbl entry 0 = epilogue .L80211960). Cases: 1 store f32 field_1C; 2 store u8 field_10 as word; 4 store u8 at field8+4; 5 store byte of (***(s32***)field8 & 0x02000000)!=0; 7 index*0x24 table byte at (*(u8**)field8)+idx*0x24+6 with second aligned arg as dst; 8 store u8 field_11; 9 store f32 field_20; default and 3/6 call func_80231A24(unknownMsg, type) and continue. Remaining mismatch: the switch jump table jtbl_802530C8 entries differ from ours (ROM order of case bodies differs: entry0=.L80211960, entry1=.L801..., e.g. ROM entries 80211960,802118c0,80211844,80211950,802118a0,80211860,...), so case bodies must be emitted in the ROM's label order; and frame: target has a0..a3 spilled to 0x38..0x44 with arg1 address-taken, ours adds an extra 0x34 spill and a 0x30 frame. Next step: fix frame first (make arg spills match a0..a3 at 0x38..0x44 with no extra a1 spill, e.g. declare the cursor from a local s32 copy), then order the cases to match the ROM jump table.",
-  "by": "claude-haiku-60",
-  "created_at": 1797783112.081167,
-  "score_before": 1199,
-  "score_after": 1199,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  },
  {
   "function": "func_80212E24",
@@ -131290,5 +131128,167 @@
   "score_before": 1170,
   "score_after": 961,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:49d74e2c0bd98265ecf6dff12c48f5bd15412004c762443984aad8b2cbec3824"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Not matched. Best valid attempt is the saved 1679 (revision 4e9c64618d6b57895a3d scores 1714). Structure is a varargs-style walker: it reads 4-byte-aligned argument words from &arg1 and switches on the type code (cases 0..9, with case 0 falling into the default). Two problems remain. (1) Frame: target is 0x38 with ra at 0x2C and s0..s5 at 0x14..0x28, and our saved slots sit 8 bytes higher, so the 'var_s0' local is probably not the first stack slot. (2) The jump table: the link reports jtbl_802530C8 data differing (ours 0x80211950.. vs ROM 0x80211960..), so the case order or the number of cases does not match the target's jump table; the case labels need to be laid out to match the table entries. Next step: check the jtbl_802530C8 entries against each case label (the ROM table is in data at 0x802530C8), reorder the cases so the table entries line up, then fix the frame by making the 'arg1' local address-taken only in the default path.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796651429.091253,
+  "score_before": 2494,
+  "score_after": 1714,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session budget nearly used). Saved best per earlier handoff is revision 4e9c64618d6b57895a3d (score 1714); start from get_candidate(base=saved_best). Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then the switch structure; the candidate's temp_s0 pointer chain is noisy and should be cleaned up.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695710.454153,
+  "score_before": 1199,
+  "score_after": 1199
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; releasing so it's free. Prior best saved_best revision 4e9c64618d6b57895a3d (score 1714). Machine draft uses undefined D_80252D1C/D_80252D50 (declare as extern char arrays). Structure is a varargs-style walker over arg1 words switching on type code 0..9. Next step: start from saved_best, fix frame (0x38, ra 0x2C, s0..s5 at 0x14..0x28), then the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788383.9708512,
+  "score_before": 1199,
+  "score_after": 1199
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Start from saved_best (rev 4e9c64618d6b57895a3d, score 1714), not the current draft. Declare D_80252D1C and D_80252D50 as extern char arrays. Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then the switch structure. The draft's goto loop and cast chains are noisy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814857.149322,
+  "score_before": 1199,
+  "score_after": 1199
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stay within context budget. No compile on this claim. Start from saved_best (rev 4e9c64618d6b57895a3d, score 1714 per the earlier handoff), not the current draft. Declare D_80252D1C and D_80252D50 as extern char arrays (draft errors). Next step: fix the frame first (target 0x38, ra at 0x2C, s0..s5 at 0x14..0x28), then rewrite the switch as a plain varargs-style walker over arg1 words for type codes 0..9, dropping the goto loop_4 form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843746.7227478,
+  "score_before": 1199,
+  "score_after": 1199
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Rewrote as a clean for(;;)+switch parser (rev e4d7213470d94dd26d93, score 2449; saved best ebbdb97f876a is 1199 but has the messy goto/var structure). Control flow now matches: arg0==0xFFFF early return, NULL-record path calls func_80231A24(D_80252D1C,arg0), va-style aligned reads ((p+3)&-4, p=aligned+4), 10-case switch with default/case 0 -> func_80231A24(D_80252D50,cmd). Main remaining diff: frame. Target frame is 0x38 with arg homes at 0x38..0x47 (sw a0,0x38; a1 0x3C; a2 0x40; a3 0x44) and saved regs at 0x14..0x2C; ours is 0x30 with an extra sw a1,0x34 copy. Unused pad locals (s32[2], f64) do not change the frame. Next step: find what occupies 8 bytes at 0x30..0x37 in the target (maybe an address-taken 8-byte local or a different arg/vararg signature with extra params) and only then tune register allocation (target uses t9=a0 copy for ap/call arg, s0=sp+0x3C, s4=&D_80252D50 hoisted before loop, s3=0x24 constant hoisted). Also jtbl_802530C8 data differs only because case targets differ; should fix itself on matching.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855238.7587452,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Best rev e4d7213470d94dd26d93 (score 2449 per handoff; saved best ebbdb97f876a is 1199). Draft errors: declare D_80252D1C and D_80252D50 as extern char arrays. Next step: compile the clean for(;;)+switch version once and fix the frame first (target 0x38, ra at 0x2C, s0..s2 saved), then the register order in the switch cases.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870183.9889889,
+  "score_before": 1199,
+  "score_after": 1199
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Compiled current rev 72838b53a38762b574f0 once (no-op patch): score 1199 (126 target insns vs 128). Frame/regalloc differences: target saves ra at 0x2c, s0..s5 (no s6), a0 spill at 0x38; ours saves s0..s6, ra at 0x34. Target uses s1=-4 mask and s3=0x24, s4=&sUvModelGetPropsUnknownTypeMsg, s5=0x2000000 as hoisted constants; ours hoists an extra one (s6=-4) and computes sll $t8 separately. Also the jtbl_802530C8 data differs (entries point to different case addresses), so case bodies must match first. Next step: drop one hoisted constant (e.g. write the 0x2000000 test inline, or the 0x24 multiply inline as temp_lo already is) so only s0..s5 are used, then recheck frame size 0x38.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009737.0491421,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for low effort budget). Saved best rev ebbdb97f876a (score 1199); the handoff's rev e4d7213470d94dd26d93 (2449) is a clean for(;;)+switch version. Draft errors: declare D_80252D1C and D_80252D50 as extern char arrays. Next step: compile the clean version once, then fix the frame first (target 0x38, ra at 0x2C, s0..s2 saved), then register rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019210.1790478,
+  "score_before": 1199,
+  "score_after": 1199
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Start from the saved best (rev 72838b53a38762b574f0 scores 1199 on the current compile; the previous handoff's clean for(;;)+switch version rev e4d7213470d94dd26d93 scored 2449). Next step: compile once, then fix frame (target ra at 0x2c, s0..s5 only, a0 spill at 0x38) and the hoisted constants (s1=-4 mask, s3=0x24, s4=&sUvModelGetPropsUnknownTypeMsg, s5=0x2000000); ours hoists an extra one (s6=-4).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797021240.887487,
+  "score_before": 1199,
+  "score_after": 1199
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Tried a clean rewrite (for(;;) + switch with 0/1/2/default cases, ap = &arg1 walk with 4-byte alignment). Scored 9070, far worse than saved best 1199, so it is not a usable start. Target has a 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38 with ra at 0x2c, saves s0..s5, and a0 spill at 0x38. My version had 0x30 frame and only 3 cases. Next step: start from saved best rev 72838b53a38762b574f0 and fill in all 10 cases (types 0..9, with case 0 and default sharing the error message call) before tuning the frame. Case 1 stores a f32 field_1C, case 9 stores f32 field_20, case 8 a u8 field_11, case 2 a u8 field_10, case 4 a u8 at rec+4, case 5 a boolean from bit 0x02000000 of a nested pointer, case 7 multiplies an index by 0x24.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031231.596372,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for low session effort budget before any compile. Start from saved best rev 72838b53a38762b574f0 (score 1199), not the draft. Target facts from the handoff: 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38, ra at 0x2c, saves s0..s5, a0 spill at 0x38. Next step: compile the saved best once, then fix the frame size and the hoisted va_arg-style pointer walk (temp_s0 aligned by 4) so the switch dispatch becomes the 10-case jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039072.931883,
+  "score_before": 1199,
+  "score_after": 1199
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile this claim. Start from saved best rev 72838b53a38762b574f0 (score 1199 historical; 2449 in recent trials), not this draft. Target: 10-case jump table (sltiu 0xA, jtbl_802530C8), frame 0x38, ra at 0x2c, saves s0..s5, a0 spill at 0x38. Next step: compile the saved best once, then fix the frame and case count.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040083.843147,
+  "score_before": 1199,
+  "score_after": 1199
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Not matched. Best is saved revision 70189ab4b530f69788c2 (score 1199). Frame 0x38 and save set match. Remaining: jtbl_802530C8 entries differ from ROM (0x802530CB-0x802530E4), so case-body ordering/layout is wrong; loop register allocation differs ($t0/$v0 vs $t2/$s0); prologue var_s0 setup order differs (target: move $t9,$a0 and addiu $s0,$sp,0x3c early). Session budget is nearly used, so I stopped here. Next step: reorder case bodies to match the ROM jump-table order, then retry the prologue order. Do not start from the m2c draft.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089355.639146,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Not matched; releasing now because the current C cannot get closer by local edits. Reason: the jump table jtbl_802530C8 is emitted from the switch case order, and the ROM's table entries (0x802530CB-0x802530E4) differ from ours, so the case bodies must be reordered to the original layout. The draft's casts and goto loop_4 are machine artifacts. Saved best rev 70189ab4b530f69788c2 (score 1199): frame 0x38 with ra at 0x2c and s0..s5 at 0x14..0x28, a0 spill at 0x38; target starts with move $t9,$a0 and addiu $s0,$sp,0x3c. Next step: rewrite from the assembly as a 10-case switch in target case order, verify the jump table entries against the ROM, then fix register allocation.",
+  "by": "claude-haiku-61",
+  "created_at": 1797353133.664941,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Not matched. Saved best stays 1199 (rev 70189ab4b530). My clean rewrite (rev 0f9dea89c5c3, score 3743) is worse. Taking `&arg1` as the arg cursor and using `s32 *ap` with `((s32)ap+3)&~3` gives a 0x48 frame, 7 saved regs and a sw of every arg; the target is 0x38 with 6 saved regs (s0-s5). Target constants: s1=-4 (align mask), s3=0x24, s4=default msg pointer, s5=0x02000000. Case bodies in the asm are laid out in order 2,5,4,1,9,8,7,then default; the ROM jump table jtbl_802530C8 differs from ours (linker diagnostic 0x802530CB-0x802530F0), so case order in source likely needs to match that layout. Case semantics as I read them: arg cursor starts at &arg1; each read aligns up to 4 then advances 4; case 2 *dst=(u8)field_10; case 5 *(u8*)dst = (***(u32***)field_8 & 0x02000000)?1:0; case 4 *dst=((u8*)field_8)[4]; case 1 *(f32*)dst=field_1C; case 9 field_20; case 8 *dst=field_11; case 7 idx=next, dst=next, *dst=((u8*)(*(u8**)field_8))[idx*0x24+6]; default/0 -> func_80231A24(unknownMsg, op). Next step: try a version with the arg cursor as a plain u32 local (not &arg1) and the case order 2,5,4,1,9,8,7,default, to see if the frame drops to 0x38.",
+  "by": "claude-haiku-61",
+  "created_at": 1797381204.146454,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Not matched. I made a mistake: my compile was a stub I wrote to get a measured result, not the held candidate, so it scored 11514 and replaced the working revision (rev 417e15a12a125f1eabf5). The saved best (1199, rev 70189ab4b530f69788c2) is still the start; get_candidate(base=\"saved_best\") restores it. Previous handoff stands: the jump table jtbl_802530C8 entries differ from ours, so the switch case bodies must be reordered to the original layout before local edits help. The machine draft's va_list-style cursor gives a 0x48 frame with 7 saved regs; the target is 0x38 with 6 (s0-s5). Next step: restore the saved best, then reorder the switch cases to match the jump-table entries and compile once to measure the frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399600.174173,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Session 4 (claude-haiku-61): rewrote the switch cleanly from the asm (cursor `u32 ap` from &arg1, aligned fetch (ap+3)&~3, jump table cases 0..9; case 0 returns, case 3 and others fall to default, which matches the ROM jump table's default entry at 0x80211950). Scores 8423 (33%), worse than saved best 1199. The gap is the prologue: target is `addiu sp,-0x38` with s0-s5 and ra saved and a0..a3 homes at 0x38..0x47; ours is -0x30 with homes at 0x30, so every jump-table entry is 4 bytes off (ours 0x8021195c vs ROM 0x80211960). Hoisting the loop constants (~3 mask, 0x02000000, 0x24, the msg pointer) into locals gave the same 8423. Not matched. Next step: get the 8-byte frame difference first (the target keeps 0x10..0x13 free and homes at 0x38, so a local or outgoing slot of 8 bytes is missing), then re-check the jump table. Start from the saved best, not this rewrite.",
+  "by": "claude-haiku-61",
+  "created_at": 1797424053.265999,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
+ },
+ {
+  "function": "uvModelGetProps",
+  "text": "Not matched. Saved best 1199 (rev 70189ab4b530f69788c2) is better than my rewrite (6559, rev 482896961b20648c10cc). Semantics now understood from the asm: varargs-style cursor walker over a1..a3 spill area (sp+0x3c..0x44 with 0x38 frame; ap aligned with (ap+3)&~3 and advanced by 4). Loop with no exit except case 0 (returns, jtbl entry 0 = epilogue .L80211960). Cases: 1 store f32 field_1C; 2 store u8 field_10 as word; 4 store u8 at field8+4; 5 store byte of (***(s32***)field8 & 0x02000000)!=0; 7 index*0x24 table byte at (*(u8**)field8)+idx*0x24+6 with second aligned arg as dst; 8 store u8 field_11; 9 store f32 field_20; default and 3/6 call func_80231A24(unknownMsg, type) and continue. Remaining mismatch: the switch jump table jtbl_802530C8 entries differ from ours (ROM order of case bodies differs: entry0=.L80211960, entry1=.L801..., e.g. ROM entries 80211960,802118c0,80211844,80211950,802118a0,80211860,...), so case bodies must be emitted in the ROM's label order; and frame: target has a0..a3 spilled to 0x38..0x44 with arg1 address-taken, ours adds an extra 0x34 spill and a 0x30 frame. Next step: fix frame first (make arg spills match a0..a3 at 0x38..0x44 with no extra a1 spill, e.g. declare the cursor from a local s32 copy), then order the cases to match the ROM jump table.",
+  "by": "claude-haiku-60",
+  "created_at": 1797783112.081167,
+  "score_before": 1199,
+  "score_after": 1199,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0de0ec3ce7a779b53fc5dfa9d89d7c6f46f9e8bf7505eea850717919fdf33c42"
  }
 ]
