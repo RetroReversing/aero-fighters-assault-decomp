@@ -37,7 +37,7 @@ M2C_UNK func_802DF5EC();                            /* extern */
 M2C_UNK updateEnemyTargeting(u8 *, f32, s32);              /* extern */
 M2C_UNK updateTargetLock(u8 *, f32, s32);              /* extern */
 M2C_UNK func_802E2164(u8 *, f32, s32);              /* extern */
-M2C_UNK func_802E256C(u8 *, f32, s32);              /* extern */
+M2C_UNK updateEnemyPathFollow(u8 *, f32, s32);              /* extern */
 M2C_UNK func_802E2D28(u8 *, f32, s32, void *, u8 *); /* extern */
 s32 isVehicleFlagClear(s32);                             /* extern */
 M2C_UNK updateEnemyAimAndFire(u8 *, f32, s32);      /* extern */
@@ -611,7 +611,7 @@ block_214:
         temp_t1 = M2C_FIELD(arg0, s32 *, 0x29C);
         switch (temp_t1) {                          /* switch 2 */
         case 1:                                     /* switch 2 */
-            func_802E256C(arg0, arg1, arg2);
+            updateEnemyPathFollow(arg0, arg1, arg2);
             break;
         case 7:                                     /* switch 2 */
             if (M2C_FIELD(arg0, s32 *, 0xD8) != 0) {

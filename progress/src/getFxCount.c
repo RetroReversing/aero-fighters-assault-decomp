@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern s16 fxRecordCount;
 
-s16 getFxCount(void) {
+/* Returns how many effect records are loaded in the fx table. */ s16 getFxCount(void) {
     return fxRecordCount;
 }

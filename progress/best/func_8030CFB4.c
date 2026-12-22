@@ -9,9 +9,8 @@ extern u8 D_80348B8C[];
 extern u8 D_80348B94[];
 void setEntityFlag(s32, s32);
 
-void func_8030CFB4(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, u8 arg6, u8 arg7) {
+void func_8030CFB4(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7) {
     u8 *temp_v0;
-    u8 *temp_v1;
 
     switch (arg3) {
     case 0:
@@ -25,40 +24,36 @@ void func_8030CFB4(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, u
         setEntityFlag(arg4, arg1);
         return;
     case 1:
-        temp_v0 = menuCursorFlags;
+        temp_v0 = (u8 *)(0 + (s32)menuCursorFlags);
         *(s32 *)(temp_v0 + 0x28) = arg0;
         *(u8 *)(temp_v0 + 0x2F) = arg2;
-        temp_v1 = D_80348B7C;
-        temp_v1[0] = arg5;
-        temp_v1[1] = arg6;
-        temp_v1[2] = arg7;
+        D_80348B7C[0] = arg5;
+        D_80348B7C[1] = arg6;
+        D_80348B7C[2] = arg7;
         return;
     case 2:
-        temp_v0 = menuCursorFlags;
+        temp_v0 = (u8 *)(0 + (s32)menuCursorFlags);
         *(s32 *)(temp_v0 + 0x30) = arg0;
         *(u8 *)(temp_v0 + 0x37) = arg2;
-        temp_v1 = D_80348B84;
-        temp_v1[0] = arg5;
-        temp_v1[1] = arg6;
-        temp_v1[2] = arg7;
+        D_80348B84[0] = arg5;
+        D_80348B84[1] = arg6;
+        D_80348B84[2] = arg7;
         return;
     case 3:
-        temp_v0 = menuCursorFlags;
+        temp_v0 = (u8 *)(0 + (s32)menuCursorFlags);
         *(s32 *)(temp_v0 + 0x38) = arg0;
         *(u8 *)(temp_v0 + 0x3F) = arg2;
-        temp_v1 = D_80348B8C;
-        temp_v1[0] = arg5;
-        temp_v1[1] = arg6;
-        temp_v1[2] = arg7;
+        D_80348B8C[0] = arg5;
+        D_80348B8C[1] = arg6;
+        D_80348B8C[2] = arg7;
         return;
     case 4:
-        temp_v0 = menuCursorFlags;
+        temp_v0 = (u8 *)(0 + (s32)menuCursorFlags);
         *(s32 *)(temp_v0 + 0x40) = arg0;
         *(u8 *)(temp_v0 + 0x47) = arg2;
-        temp_v1 = D_80348B94;
-        temp_v1[0] = arg5;
-        temp_v1[1] = arg6;
-        temp_v1[2] = arg7;
+        D_80348B94[0] = arg5;
+        D_80348B94[1] = arg6;
+        D_80348B94[2] = arg7;
         return;
     default:
         return;

@@ -12,7 +12,7 @@ void *getObjectSlot(void *, s32);
 s32 setSubObjectLink(void *);
 s32 setObjFlags(void *, s32);
 s32 mtxRotateAxis(s32 *, f32, s32);
-s32 func_80313D8C(void *, s32);
+s32 loadGatePositions(void *, s32);
 s32 math_mtx4Identity(s32 *);
 extern s16 sUnitListCount;
 extern f32 sDegToRad;
@@ -33,10 +33,10 @@ extern f32 sDegToRad;
   if (1)
   switch ((*(u16 *)((s8 *)(getObjectSlot((*(s32 **)((s8 *)enemyGroup + 0x14)), 1)) + 0x10))) {
   case 1:
-    func_80313D8C(enemyGroup, 5);
+    loadGatePositions(enemyGroup, 5);
     break;
   default:
-    func_80313D8C(enemyGroup, 0);
+    loadGatePositions(enemyGroup, 0);
     break;
   }
   degToRad = sDegToRad;

@@ -23,7 +23,7 @@ void initObjAnimState();
 void stopObjAnimation();
 void resetObjSubHookF0();
 void releaseObjFxSlot();
-void func_8031A63C();
+void clearFxCount();
 void resetObjAnimsAndCounter();
 extern u8 sGameMode;
 
@@ -67,7 +67,7 @@ extern u8 sGameMode;
     s32 j = 0;
     s32 clearSubBlock;
 
-    func_8031A63C();
+    clearFxCount();
     *(s8 *)(arg0 + 0x716C) = 0;
     i = 0;
     CLEAR_LIST(0x6790, 0x6791, 0x676C, deactivateObjDobj)

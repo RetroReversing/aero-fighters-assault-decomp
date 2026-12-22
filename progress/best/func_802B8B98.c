@@ -26,7 +26,7 @@ u8 getVehicleActive(void *); /* matched callee */
 f32 getStatCurrent(void *); /* matched callee */
 s32 func_8031877C(void *); /* matched callee */
 f32 func_8031A328(void *); /* matched callee */
-void func_8031A330(void *, f32); /* matched callee */
+void setObjFloat6CAlt(void *, f32); /* matched callee */
 M2C_UNK uvGfxStatePop();                            /* extern */
 s32 func_802AD9D0(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32 *, s32, f32, f32, s32); /* extern */
 s32 func_802BA0B4(void *, s32, void *, M2C_UNK **, void **, M2C_UNK **, void **, M2C_UNK **, void **); /* extern */
@@ -245,12 +245,12 @@ block_24:
                         {
                             if (func_8031A328(temp_a0_5) == (__repair_pin_0 = 0.0f))
                             {
-                                func_8031A330(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94), temp_fs1);
+                                setObjFloat6CAlt(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94), temp_fs1);
                             }
                         }
                         else
                         {
-                            func_8031A330(temp_a0_5, 0.0f);
+                            setObjFloat6CAlt(temp_a0_5, 0.0f);
                         }
                         temp_fv0 = func_8031A328(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94));
                         if (temp_fv0 != (__repair_pin_0 = 0.0f))
@@ -355,12 +355,12 @@ block_69:
                 {
                     if (func_8031A328(temp_a0_7) == (__repair_pin_0 = 0.0f))
                     {
-                        func_8031A330(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050), temp_fs1);
+                        setObjFloat6CAlt(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050), temp_fs1);
                     }
                 }
                 else
                 {
-                    func_8031A330(temp_a0_7, 0.0f);
+                    setObjFloat6CAlt(temp_a0_7, 0.0f);
                 }
                 temp_fv0_3 = func_8031A328(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050));
                 if (temp_fv0_3 != (__repair_pin_0 = 0.0f))
@@ -580,12 +580,12 @@ block_160:
                         {
                             if (func_8031A328(temp_a0_10) == 0.0f)
                             {
-                                func_8031A330(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C, temp_fs1);
+                                setObjFloat6CAlt(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C, temp_fs1);
                             }
                         }
                         else
                         {
-                            func_8031A330(temp_a0_10, 0.0f);
+                            setObjFloat6CAlt(temp_a0_10, 0.0f);
                         }
                         temp_fv0_7 = func_8031A328(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C);
                         if (temp_fv0_7 != 0.0f)
@@ -689,12 +689,12 @@ block_204:
                         {
                             if (func_8031A328(temp_a0_12) == 0.0f)
                             {
-                                func_8031A330(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C, temp_fs1);
+                                setObjFloat6CAlt(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C, temp_fs1);
                             }
                         }
                         else
                         {
-                            func_8031A330(temp_a0_12, 0.0f);
+                            setObjFloat6CAlt(temp_a0_12, 0.0f);
                         }
                         temp_fv0_9 = func_8031A328(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C);
                         if (temp_fv0_9 != 0.0f)
