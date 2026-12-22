@@ -43,18 +43,17 @@ extern char sDobjPosmPartUndefinedMsg[];
 extern Dobj *gEntityTable;
 extern Mtx4F *gResourceDataBase;
 
-// Copies the matrix for one part of an entity's dobj into outMtx; part 0 is unscaled, other parts get their translation scaled.
-void getEntityPartMatrix(s32 entityId, s32 partIndex, Mtx4F outMtx)
+void getEntityPartMatrix(s32 objId, s32 part, Mtx4F arg2)
 {
     Dobj *dobj;
     Model *model;
     f32 invScale;
 
-    if (entityId > gPoolConfig.maxDobjs) {
-        debugPrintf(sDobjPosmInvalidIdMsg, entityId);
+    if (objId > gPoolConfig.maxDobjs) {
+        debugPrintf(sDobjPosmInvalidIdMsg, objId);
         return;
     }
-    dobj = &gEntityTable[entityId];
+    dobj = &gEntityTable[objId];
     if (dobj->id >= gPoolConfig.maxModels) {
         debugPrintf(sDobjPosmBadModelMsg, dobj->id);
         return;
@@ -64,19 +63,19 @@ void getEntityPartMatrix(s32 entityId, s32 partIndex, Mtx4F outMtx)
         debugPrintf(sDobjPosmModelNotInDatasetMsg, dobj->id);
         return;
     }
-    if (partIndex >= model->partInfo->numParts) {
-        debugPrintf(sDobjPosmPartUndefinedMsg, partIndex, dobj->id, entityId);
+    if (part >= model->partInfo->numParts) {
+        debugPrintf(sDobjPosmPartUndefinedMsg, part, dobj->id, objId);
         return;
     }
-    mtxCopy(gResourceDataBase[dobj->mtxIds[partIndex]], outMtx);
-    if (partIndex == 0) {
+    mtxCopy(gResourceDataBase[dobj->mtxIds[part]], arg2);
+    if (part == 0) {
         if (model->scale != 1.0f) {
             invScale = 1.0f / model->scale;
-            scaleMatrix(gResourceDataBase[dobj->mtxIds[partIndex]], invScale, invScale, invScale);
+            scaleMatrix(gResourceDataBase[dobj->mtxIds[part]], invScale, invScale, invScale);
         }
     } else {
-        gResourceDataBase[dobj->mtxIds[partIndex]][3][0] *= model->scale;
-        gResourceDataBase[dobj->mtxIds[partIndex]][3][1] *= model->scale;
-        gResourceDataBase[dobj->mtxIds[partIndex]][3][2] *= model->scale;
+        gResourceDataBase[dobj->mtxIds[part]][3][0] *= model->scale;
+        gResourceDataBase[dobj->mtxIds[part]][3][1] *= model->scale;
+        gResourceDataBase[dobj->mtxIds[part]][3][2] *= model->scale;
     }
 }
