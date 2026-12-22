@@ -7143,14 +7143,6 @@
   "score_after": 5447
  },
  {
-  "function": "gl_viMgrMain",
-  "text": "Profile probe: this saved C scores 3820 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474516.2016761,
-  "score_before": 5945,
-  "score_after": 3820
- },
- {
   "function": "func_802BBE70",
   "text": "Profile probe: this saved C scores 5980 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 6910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10425,14 +10417,6 @@
   "created_at": 1796650891.943947,
   "score_before": 3936,
   "score_after": 3936
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session context budget. Handoff: the saved C scores 5945 under its own profile and 3820 under ido-7.1 -O1; neighbours mostly use -O1, so try a fresh draft at -O1 (try_compiler with flags \"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\") before more source edits. Next step: write the message loop cleanly: osRecvMesg on the message queue at arg0+0xC, check the 0xD/0xE message type, and the frame-counter/time-accumulate block with sp24 as the saved previous time.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796650895.617621,
-  "score_before": 5945,
-  "score_after": 5945
  },
  {
   "function": "fireAudioEventCallbacks",
@@ -21474,14 +21458,6 @@
   "score_after": 3026
  },
  {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn; releasing to stop within the session budget. Best saved C scores 5945 under its own profile; the same C scores 3820 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, and most matched neighbours use -O1. Next step: write a fresh draft (not the m2c one with the broken if/else around 0xD/0xE) and test it with try_compiler at -O1 before editing source. The loop: osRecvMesg on the message queue at arg0+0xC, dispatch on msg 0xD (swap context, tick counter, timing accumulator with the carry on D_80285F60) and 0xE (func_8024711C), and the reset of D_80284C00 from the func_802474B0 table at +2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695457.590673,
-  "score_before": 5945,
-  "score_after": 5945
- },
- {
   "function": "fireAudioEventCallbacks",
   "text": "Audio-event frame-end handler (arg0 indexes a 0x54-byte queue struct at D_80257390; count at +0x50; entries are {fn,data} 8-byte pairs). Frame is 0xC0 and the local buffer must start at sp+0x64 (3 entries below sp+0x7C, then a 0x44 block to 0xC0). Using one AudioEvt buf[12] gives the right frame size (0xC0) but buf lands at sp+0x60, so every buf access is off by 4. buf[11] gives 0xB8. Index-based rewrite (score 11012) and pointer-based rewrite (14885) both mismatch on loop structure: the target's first loop (count&3 items, pointer-based) uses v1=n as bound, and the second loop walks 4 entries per iteration with 4 src pointers (v0,a2,a3,t0) and 4 dst pointers. Next step: find a local layout that puts buf at 0x64 with frame 0xC0 (e.g. two arrays sized 0x18 and 0x44 with the 0x18 one lower, or an extra 4-byte local), then match the loop shape with the pointer form that uses src v0 / dst s0 and bound a0.",
   "by": "api-claude-haiku-5-5-20",
@@ -29796,14 +29772,6 @@
   "created_at": 1796788012.544679,
   "score_before": 3026,
   "score_after": 3026
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Saved C scores 5945 under its own profile and 3820 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712; most matched neighbours use -O1. Next step: write a fresh clean draft (the saved m2c one has a broken if/else and register-based globals) and judge it with try_compiler at -O1 before editing further.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788017.069092,
-  "score_before": 5945,
-  "score_after": 5945
  },
  {
   "function": "fireAudioEventCallbacks",
@@ -39284,14 +39252,6 @@
   "created_at": 1796814664.289121,
   "score_before": 3026,
   "score_after": 3026
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for budget. Saved m2c-derived C is broken (if/else braces, register-qualified globals). Structure from the draft: sp34 = func_802474B0(); D_80284C00 = sp34->u16 at +2 (or 1 if zero); loop: osRecvMesg(arg0->+0xC, &sp2C, 1); on *sp2C==0xD: __osViSwapContext, decrement D_80284C00, on zero reload from func_802474B0 (+0x10 msg send with +0x14 arg), bump D_80285F6C, compute frame-time delta with func_80238B80 into D_80285F60/64/68 (64-bit accumulate with carry); on 0xE: func_8024711C; else loop. Next step: write a fresh -O1 draft (neighbours use -O1), no register globals, with the if(0xD)/else-if(0xE) structure, and judge it with compile_and_diff under -O1 via try_compiler.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814670.467105,
-  "score_before": 5945,
-  "score_after": 5945
  },
  {
   "function": "initGfxSystem",
@@ -50920,14 +50880,6 @@
   "score_after": 3026
  },
  {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; claimed and released without compiling. Next step: write a fresh clean draft (the saved m2c C has a broken if/else and register-based globals) and judge it at -O1 with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), since 8 of 9 matched neighbours use -O1. Structure: sp34 = func_802474B0(); D_80284C00 = sp34->u16 at +2 (or 1 if zero); loop: osRecvMesg(arg0->+0xC, &sp2C, 1); on *sp2C==0xD do __osViSwapContext, decrement D_80284C00, on zero reload from sp34 and osSendMesg; then the __osCurrentTime/__osBaseCounter update; on 0xE call func_8024711C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796843205.309698,
-  "score_before": 5945,
-  "score_after": 5945
- },
- {
   "function": "fireAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; released without compiling. Next step: start from the best recorded attempt (rev 8e8ff585477e55cdc086, score 14225; frame 0xC0 correct with sp64 at 0x64, layout `char sp7C[0x44]; AudioEvt sp64[3]; s32 pad;`). Sibling of func_80203FC4 (same copy loop, count at queue+0x50, 0x54-byte queue stride, 8-byte entries {fn,data}). Use the same fixes there: type sp64/sp7C so pointer compares compile, replace the do-while end test with an index compare.",
   "by": "api-claude-haiku-5-5-20",
@@ -56150,14 +56102,6 @@
   "score_after": 3026
  },
  {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used): claimed and released without compiling. Saved m2c C is broken (if/else braces misplaced, register-qualified globals). Next step: write a clean draft following the structure in the handoff (sp34 = func_802474B0(); D_80284C00 = sp34->u16 at +2, or 1 if zero; loop: osRecvMesg(arg0->+0xC, &sp2C, 1); on *sp2C==0xD: __osViSwapContext, decrement D_80284C00, reload on zero; on 0xE: func_8024711C) and judge it with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), since neighbours use -O1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854932.079571,
-  "score_before": 5945,
-  "score_after": 5945
- },
- {
   "function": "fireAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used): claimed and released without compiling. Sibling of func_80203FC4 (same copy loop; checks arg0 == 1 with string \"event == EVENT_FRM_END\" line 0x11E, arg1 line 0x11F, arg2 line 0x120). Start from the best recorded attempt on func_80203FC4 (rev 39af3c14bae5fd1efe7f compiles, score 17083) or the 14225 attempt noted in the sibling's handoff, not the m2c draft (which does not compile). Next step: fix the frame to 0xC0 by keeping arg0/arg1/arg2 live in s-registers across the fault_assert calls, then match the copy-loop register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -60126,14 +60070,6 @@
   "created_at": 1796869669.386799,
   "score_before": 3026,
   "score_after": 3026
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; released unworked. The saved C has a broken if/else and register-qualified globals. Next step: write a fresh clean draft following the handoff, then judge it at -O1 with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), since most matched neighbours use -O1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796869677.4125388,
-  "score_before": 5945,
-  "score_after": 5945
  },
  {
   "function": "initGfxSystem",
@@ -70213,14 +70149,6 @@
   "score_after": 1565
  },
  {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget nearly used; no compile). Both saved C versions are m2c output with broken if/else and register-qualified globals. Neighbours are mostly ido-7.1 -O1: a fresh draft at -O1 scored 3820 (vs 5945 under the function's own profile). Next step: write a clean draft (sp34 = func_802474B0(); gViMgrRetraceCountdown = sp34->u16 at +2, or 1 if zero; loop: osRecvMesg(arg0->+0xC, &sp2C, 1); if *sp2C == 0xD do the retrace bookkeeping, if 0xE call func_8024711C; else loop) and judge it with try_compiler at -O1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009553.8442922,
-  "score_before": 5945,
-  "score_after": 5945
- },
- {
   "function": "fireAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget nearly used; no compile). Sibling of func_80203FC4 (same copy loop, count at queue+0x50, 0x54-byte stride). Checks arg0 == 1 (string \"event == EVENT_FRM_END\", line 0x11E), arg1 (0x11F), arg2 (0x120). Start from the best recorded attempt on func_80203FC4 (rev 8e8ff585477e55cdc086 scored 14225: frame 0xC0 with sp64 at 0x64, layout `char sp7C[0x44]; AudioEvt sp64[3]; s32 pad;`) and port the changed arg0 check and string. Next step: compile that layout once and fix the loop structure.",
   "by": "api-claude-haiku-5-5-20",
@@ -73860,14 +73788,6 @@
   "score_after": 1565
  },
  {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; released without a compile. Saved C has a broken if/else and register-qualified globals. Neighbours mostly use ido-7.1 -O1; a -O1 draft scored 3820 earlier. Next step: write a fresh clean draft, then judge it with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019065.1464262,
-  "score_before": 5945,
-  "score_after": 5945
- },
- {
   "function": "fireAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; released without a compile. Sibling of func_80203FC4 (same queue-copy loop, checks arg0 == 1 at line 0x11E). Next step: apply the same fixes as func_80203FC4: sp64 as s32[6], sp7C as s32[17], pointer-vs-int loop end tests as s32 index compares, then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -74336,15 +74256,6 @@
   "score_before": 1565,
   "score_after": 1565,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:486c2dd5c556016f8e03991cb2d24abfd7f4c98bc7a09db51966ef863f58d5a5"
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "Tried a clean draft under the function's own profile (ido-7.1 -O2): score 13894, far worse than saved best 5945. Target frame is -0x38 with ra at 0x34 and gVideoFrameCounter/gViMgrRetraceCountdown accessed via a fresh `lui $at,%hi(...)` per access (many separate %lo loads and stores), which suggests the globals are accessed without CSE; my draft shares the pointer and keeps s-registers. Neighbours use -O1 (draft at -O1 scored 3820 earlier, see brief). Next step: try_compiler with -O1 on the m2c draft in the brief, then if the globals are re-lui'd per access, write each as a separate direct reference (e.g. gViMgrRetraceCountdown -= 1 twice) rather than through a local pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797020245.182785,
-  "score_before": 11846,
-  "score_after": 11846,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
  },
  {
   "function": "fireAudioEventCallbacks",
@@ -76512,14 +76423,6 @@
   "created_at": 1797030911.8864691,
   "score_before": 1565,
   "score_after": 1565
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget conserved). Saved best (score 5945) has a broken if/else and register-qualified globals. Neighbours mostly use ido-7.1 -O1, where a m2c-style draft scored 3820. Next step: write a clean draft and judge it with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712); if it is exact, save it with suggest(...) under that profile. Target frame is -0x38 with ra at 0x34; globals are reloaded via a fresh lui/%lo per access.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030920.201879,
-  "score_before": 5945,
-  "score_after": 5945
  },
  {
   "function": "fireAudioEventCallbacks",
@@ -79622,14 +79525,6 @@
   "score_after": 1565
  },
  {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the notes: released at session budget end without a compile. Saved best (score 5945, ido-7.1 -O2) is the start. Neighbours mostly use ido-7.1 -O1; a clean draft at -O1 scored 3820 in an earlier run. Next step: try_compiler(gl_viMgrMain, ido-7.1, \"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\") on a fresh clean draft (no register-qualified globals; the target re-loads each global via its own lui/%lo), then fix the if/else around the 0xD/0xE switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797037858.523159,
-  "score_before": 5945,
-  "score_after": 5945
- },
- {
   "function": "audioThreadLoop",
   "text": "Best candidate ae76a7d655210d239105 (score 2085, 35 diff rows). Clean C: osRecvMesg(gAudioSyncMesgQueue,&sp54,1); func_8022CA14(gSysCtx,sp48,gAudioCmdMesgQueue); do-loop with osRecvMesg(gAudioCmdMesgQueue,&sp54,1), func_8022D560(0,0x29), switch on ((AudioMsg*)sp54)->type (s16 at 0; case 1/4/10), alClose(gAudioALGlobals). Stack layout fixed by declaring `void *sp54;` BEFORE `s32 sp48[3];` (sp54 at 0x54, sp48 at 0x48). Remaining diff: IDO CSEs &gAudioCmdMesgQueue into s3 before the first osRecvMesg, while target recomputes lui a0/lui a2 per use. Tried without effect: &gAudioCmdMesgQueue[0], (void*) casts, extern u8[]/s32 declarations, dropping the func_8022CA14 line. Next step: try moving the sync osRecvMesg after func_8022CA14, or restructuring so the loop address is not a CSE-able lui.",
   "by": "api-claude-haiku-5-5-20",
@@ -79818,14 +79713,6 @@
   "created_at": 1797038859.887438,
   "score_before": 1565,
   "score_after": 1565
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Saved best (5945, ido-7.1 -O2) has a broken if/else and register-qualified globals. Neighbours mostly use ido-7.1 -O1, where a clean draft scored 3820. Next step: write a clean draft and judge it with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797038874.584525,
-  "score_before": 5945,
-  "score_after": 5945
  },
  {
   "function": "initGfxSystem",
@@ -85585,14 +85472,6 @@
   "created_at": 1797077811.237437,
   "score_before": 1565,
   "score_after": 1565
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. Saved best (5945, ido-7.1 -O2) has a broken if/else and register-qualified globals. Neighbours use ido-7.1 -O1; a clean draft at -O1 scored 3820 in an earlier run. Next step: write a clean draft and judge it with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077814.5782819,
-  "score_before": 5945,
-  "score_after": 5945
  },
  {
   "function": "appendFrameBufferSetupDl",
@@ -92563,14 +92442,6 @@
   "score_after": 1565
  },
  {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session effort budget nearly used; no match. Under ido-7.1 -O1 (try_compiler, not recorded), a clean draft scores 3168 (best of two): loop structure fixed to `if (cmd==0xD){...; continue;} if (cmd==0xE) func_8024711C();`. Remaining diffs: frame layout (target addiu sp,-0x38 with sw ra 0x1c, s0 saved 0x18, msg local at 0x2c, flag at 0x28, mgr at 0x34, an extra sw/lw of arg0 pair at 0x30); target keeps cmd in $s0 and msg pointer in stack slot; our temp for countdown (cnt) spills to stack, target does not (andi on t3 directly). Next step: make cnt a u16 computed inline as `gViMgrRetraceCountdown = t = gViMgrRetraceCountdown - 1;` and check `if (!(t & 0xFFFF))`, and try declaring cmd as u32 so it lives in $s0 and the msg pointer stays in memory (use &msg in osRecvMesg).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089228.181689,
-  "score_before": 5945,
-  "score_after": 5945
- },
- {
   "function": "fireAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile made. Saved best (719) stands. The machine draft does not compile (char/u8 stack arrays used in pointer arithmetic, pointer-vs-int loop end test, stray declarations). Sibling of func_80203FC4 (same queue-copy loop): reuse that function's structure once matched. Next step: rewrite the copy loop as in func_80203FC4 with a u32 remainder count (n&3) entry loop and a 4-entry unrolled group loop, using s32 temporaries for the 8-byte entries.",
   "by": "api-claude-haiku-5-5-20",
@@ -93954,14 +93825,6 @@
   "created_at": 1797108013.87984,
   "score_before": 15020,
   "score_after": 8978
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "Profile probe: this saved C scores 3168 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797108054.51146,
-  "score_before": 5945,
-  "score_after": 3168
  },
  {
   "function": "func_80238F10",
@@ -99332,15 +99195,6 @@
   "score_before": 1565,
   "score_after": 1270,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:486c2dd5c556016f8e03991cb2d24abfd7f4c98bc7a09db51966ef863f58d5a5"
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "Not matched. Under the function's own profile this draft scores 14094, which is worse than the saved best 5945; keep the saved best as the starting point for the own-profile path. Under ido-7.1 -O1 (try_compiler), the same C scores 3168 (72.5%), the best so far for this function. Remaining -O1 diffs: the target saves ra at 0x1c and s0 at 0x18 with arg0 at 0x38 and msg at 0x2c, and ours puts msg at 0x34 with an extra 8-byte local below it; cmd should stay in $s0 (lhu $s0,(msg); beq $s0,$at,0x80) rather than a temp; the target writes gViMgrRetraceCountdown directly (sh via %lo) with no sw/lw round trip for cnt; the else path goes to .L48 via a separate branch. Next step: at -O1, make cnt a u16 with no temporary, add a second s32 local used across osRecvMesg for the frame, and test whether the 0xE branch is a separate if. Only after the -O1 shape beats 3168 should a suggest() on that profile be considered.",
-  "by": "claude-haiku-61",
-  "created_at": 1797274181.59113,
-  "score_before": 11846,
-  "score_after": 11846,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
  },
  {
   "function": "fireAudioEventCallbacks",
@@ -104972,15 +104826,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:486c2dd5c556016f8e03991cb2d24abfd7f4c98bc7a09db51966ef863f58d5a5"
  },
  {
-  "function": "gl_viMgrMain",
-  "text": "Not matched. Own profile (ido-7.1 -O2): the candidate scores 14094 (saved best 5945 remains the better start). Under -O1 (try_compiler) the saved C scores 3168; the while(1) form with else-if gives the same 3168; a non-else second `if (cmd == 0xE)` gives 3303. None matched. Target differences that no variant touched: target keeps cmd in $s0 (frame 0x38, sw $ra 0x1c, sw $s0 0x18, a0 at 0x38, msg at 0x2c, flag at 0x28, mgr at 0x34); ours stores cmd at 0x22($sp) and saves only ra. Target also spills an extra temp at 0x30. Next step: restore saved_best (get_candidate base=saved_best) and try declaring cmd so it lives across the osRecvMesg call (e.g. u16 cmd read via a s32 temp), then reorder msg/flag/mgr declarations to move msg to 0x2c.",
-  "by": "claude-haiku-61",
-  "created_at": 1797352583.190711,
-  "score_before": 11846,
-  "score_after": 11846,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
- },
- {
   "function": "fireAudioEventCallbacks",
   "text": "Stopping this claim for session effort: a clean C version compiles (best 5189 with buf[3], 0xb8 frame with buf[12]), but the target's 0xc0 frame and unrolled 4-pair copy loop need a structure I have not worked out; the next agent should start from the handoff above. Next step: keep buf[12] to reach the 0xc0 frame (add 8 bytes of padding, e.g. a trailing s32 local), then rewrite the copy as explicit 4-pair blocks and check the stack offsets.",
   "by": "claude-haiku-61",
@@ -107464,14 +107309,6 @@
   "score_before": 1270,
   "score_after": 1259,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:486c2dd5c556016f8e03991cb2d24abfd7f4c98bc7a09db51966ef863f58d5a5"
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -O1 (try_compiler), the C from the handoff scores 3168 (72.5%); under the function's own profile the best is 5945. Remaining diff: the target keeps cmd in $s0 (ra at 0x1c, s0 at 0x18, arg0 at 0x38) and has a different if/else layout: beq $s0,$at for 0xD then a separate 0xE branch with b .L48 (the m2c draft's `if (cmd == 0xE)` is folded into an else-if). Our copy keeps msg at 0x34, target at 0x2c. Next step: declare cmd as s32 (not u16) so it is held in $s0, and make the second test a plain `else if (cmd == 0xE)` before the loop back edge.",
-  "by": "claude-haiku-61",
-  "created_at": 1797380412.379019,
-  "score_before": 5945,
-  "score_after": 5945
  },
  {
   "function": "fireAudioEventCallbacks",
@@ -112258,14 +112095,6 @@
   "score_before": 1259,
   "score_after": 1025,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:486c2dd5c556016f8e03991cb2d24abfd7f4c98bc7a09db51966ef863f58d5a5"
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-compiled the saved C under ido-7.1 -O1 (try_compiler): 3168 (72.5%), same as the handoff said. Mismatch is structural: the target keeps cmd in $s0 (sw $s0,0x18 and sw $ra,0x1c; frame 0x38, msg local at sp+0x2c). The -O1 candidate puts msg/cmd in sp+0x34/0x22 and adds a spill of the countdown temp (sw $t3,0x1c / lw $t4,0x1c) that the target does not have. Target dispatch is `beq s0,0xD` then a separate `beq s0,0xE` followed by `b .L48`, not the else-if form.\nNext step: write the 0xD/0xE dispatch as two sequential ifs with `cmd` declared `s32` (not u16) and the countdown read through a local `u16` so the sh uses the value directly. Try under -O1 with try_compiler first; only suggest the profile if exact.",
-  "by": "claude-haiku-61",
-  "created_at": 1797399430.989174,
-  "score_before": 5945,
-  "score_after": 5945
  },
  {
   "function": "fireAudioEventCallbacks",
@@ -118947,14 +118776,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cb2618207bd4391182e6724f1a6d88b16cf19debe01134a05826f419ad66799e"
  },
  {
-  "function": "gl_viMgrMain",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Judged under ido-7.1 -O1 via try_compiler (the neighbours' level, not the function's default). Best: 2691 (76.6%), source = locals in order {void *ctx; u16 *msg; s32 *mgr; s32 flag; u16 cmd; u32 t; u32 now;}, ctx = arg0 copied before the loop, `continue` at the end of the 0xD arm, `else if (cmd == 0xE)`. Other tried: ctx-less 3168; sequential ifs with s32 cmd 2971; register u16 cmd 2732 (cmd moves to s0 correctly, but the frame grows to 0x40 with an extra arg0 spill); sequential ifs without continue 2691 (same as best).\nRemaining diff: target frame 0x38 with msg at sp+0x2C, flag at sp+0x28, mgr at sp+0x34, ctx copy at sp+0x30, ra at 0x1C, s0 (cmd) at 0x18. Ours puts msg at 0x30 and mgr/ctx in the wrong slots. Target dispatch: `beq s0,0xD -> D-block out of line; addiu at,0xE; beq s0,at -> E-block; b loop`.\nNext step: keep `register u16 cmd` (s0) and fix the frame to 0x38 by dropping the extra arg0 spill: try `void *ctx = arg0;` declared as the first local with no separate `ctx` name reuse (use arg0 directly after `msg`, flag declared before mgr), then check that the copy `lw/sw 0x38` matches. Only then tune the D-arm order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797423325.422445,
-  "score_before": 5945,
-  "score_after": 5945
- },
- {
   "function": "fireAudioEventCallbacks",
   "text": "Not matched (claude-haiku-61). Tried this session: (a) clean AudioEvt buf[10] / AudioCbList version with a plain copy loop: 1037 (same as before). (b) n&3 prefix loop plus a hand-unrolled 4-copy loop using buf[i+k]: 12738, frame 0xC0 gets lost and the arg2 spill changes. (c) m2c draft with sp7C[0x3C] to reach frame 0xC0: 14514, args no longer kept in s3/s4 across the calls. Saved_best (m2c, 680) is still the closest structure. Facts: frame 0xC0; s0,s1,s2,s3,s4,ra saved; arg0->s3, arg1->s0, arg2->s4 across the fault_assert calls. Copy buffer is sp+0x64 with 8-byte entries; the second copy loop compares against sp+0x7C + count*8, i.e. &buf[count+3]. Copy structure: count&3 prefix loop (1 entry per iter), then a 4-entry-per-iter loop starting from index rem, and the dispatch loop goes over buf from sp+0x64. Next step: keep the m2c pointer loops (saved_best) and fix only the args kept in s3/s4 and the buffer size so the frame is 0xC0; try a volatile/pad array after the buffer instead of changing its length.",
   "by": "claude-haiku-61",
@@ -119963,15 +119784,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
  },
  {
-  "function": "gl_viMgrMain",
-  "text": "Profile probe: this saved C scores 2691 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553124.882299,
-  "score_before": 5945,
-  "score_after": 2691,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
- },
- {
   "function": "audioBuildFrameTask",
   "text": "Profile probe: this saved C scores 335 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 675 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -120776,15 +120588,6 @@
   "score_before": 7222,
   "score_after": 1954,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:077c415f45496a34b2f4aeb2c07e0abe12c8b86e07e1ce22e322649a87d1e4e5"
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "Profile probe: this saved C scores 2681 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748904.792382,
-  "score_before": 5945,
-  "score_after": 2681,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
  },
  {
   "function": "osEepromRead",
@@ -121619,15 +121422,6 @@
   "score_before": 680,
   "score_after": 680,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cb2618207bd4391182e6724f1a6d88b16cf19debe01134a05826f419ad66799e"
- },
- {
-  "function": "gl_viMgrMain",
-  "text": "Cannot get closer in this session: the -O1 drafts plateau at 2681-2691 and the -O2 own-profile draft is 14094 (saved best 5945). The frame/ctx-copy/msg layout and the dispatch shape differ from what the draft emits. Next step (untested): declare ctx after the mgr call so its copy lands at 0x30, and emit the 0xE arm as a plain if followed by continue. See the earlier handoff notes.",
-  "by": "claude-haiku-60",
-  "created_at": 1797782239.844399,
-  "score_before": 11846,
-  "score_after": 11846,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
  },
  {
   "function": "fireAudioEventCallbacks",
@@ -131836,5 +131630,220 @@
   "score_before": 1702,
   "score_after": 0,
   "handoff_inputs": "f8415a43d999319b9c09f36b4f953ef9fcf0dc0489af5349a6cf5745d10b18a6:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:efa28f31f040830b8b9690d0ef8cbb20906c94d8f7497ccb93679ae88c3f5ca1"
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "Profile probe: this saved C scores 3820 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474516.2016761,
+  "score_before": 5945,
+  "score_after": 3820
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session context budget. Handoff: the saved C scores 5945 under its own profile and 3820 under ido-7.1 -O1; neighbours mostly use -O1, so try a fresh draft at -O1 (try_compiler with flags \"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\") before more source edits. Next step: write the message loop cleanly: osRecvMesg on the message queue at arg0+0xC, check the 0xD/0xE message type, and the frame-counter/time-accumulate block with sp24 as the saved previous time.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796650895.617621,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn; releasing to stop within the session budget. Best saved C scores 5945 under its own profile; the same C scores 3820 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, and most matched neighbours use -O1. Next step: write a fresh draft (not the m2c one with the broken if/else around 0xD/0xE) and test it with try_compiler at -O1 before editing source. The loop: osRecvMesg on the message queue at arg0+0xC, dispatch on msg 0xD (swap context, tick counter, timing accumulator with the carry on D_80285F60) and 0xE (func_8024711C), and the reset of D_80284C00 from the func_802474B0 table at +2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695457.590673,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Saved C scores 5945 under its own profile and 3820 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712; most matched neighbours use -O1. Next step: write a fresh clean draft (the saved m2c one has a broken if/else and register-based globals) and judge it with try_compiler at -O1 before editing further.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788017.069092,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for budget. Saved m2c-derived C is broken (if/else braces, register-qualified globals). Structure from the draft: sp34 = func_802474B0(); D_80284C00 = sp34->u16 at +2 (or 1 if zero); loop: osRecvMesg(arg0->+0xC, &sp2C, 1); on *sp2C==0xD: __osViSwapContext, decrement D_80284C00, on zero reload from func_802474B0 (+0x10 msg send with +0x14 arg), bump D_80285F6C, compute frame-time delta with func_80238B80 into D_80285F60/64/68 (64-bit accumulate with carry); on 0xE: func_8024711C; else loop. Next step: write a fresh -O1 draft (neighbours use -O1), no register globals, with the if(0xD)/else-if(0xE) structure, and judge it with compile_and_diff under -O1 via try_compiler.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814670.467105,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; claimed and released without compiling. Next step: write a fresh clean draft (the saved m2c C has a broken if/else and register-based globals) and judge it at -O1 with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), since 8 of 9 matched neighbours use -O1. Structure: sp34 = func_802474B0(); D_80284C00 = sp34->u16 at +2 (or 1 if zero); loop: osRecvMesg(arg0->+0xC, &sp2C, 1); on *sp2C==0xD do __osViSwapContext, decrement D_80284C00, on zero reload from sp34 and osSendMesg; then the __osCurrentTime/__osBaseCounter update; on 0xE call func_8024711C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843205.309698,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used): claimed and released without compiling. Saved m2c C is broken (if/else braces misplaced, register-qualified globals). Next step: write a clean draft following the structure in the handoff (sp34 = func_802474B0(); D_80284C00 = sp34->u16 at +2, or 1 if zero; loop: osRecvMesg(arg0->+0xC, &sp2C, 1); on *sp2C==0xD: __osViSwapContext, decrement D_80284C00, reload on zero; on 0xE: func_8024711C) and judge it with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), since neighbours use -O1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854932.079571,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; released unworked. The saved C has a broken if/else and register-qualified globals. Next step: write a fresh clean draft following the handoff, then judge it at -O1 with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), since most matched neighbours use -O1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869677.4125388,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget nearly used; no compile). Both saved C versions are m2c output with broken if/else and register-qualified globals. Neighbours are mostly ido-7.1 -O1: a fresh draft at -O1 scored 3820 (vs 5945 under the function's own profile). Next step: write a clean draft (sp34 = func_802474B0(); gViMgrRetraceCountdown = sp34->u16 at +2, or 1 if zero; loop: osRecvMesg(arg0->+0xC, &sp2C, 1); if *sp2C == 0xD do the retrace bookkeeping, if 0xE call func_8024711C; else loop) and judge it with try_compiler at -O1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009553.8442922,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; released without a compile. Saved C has a broken if/else and register-qualified globals. Neighbours mostly use ido-7.1 -O1; a -O1 draft scored 3820 earlier. Next step: write a fresh clean draft, then judge it with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019065.1464262,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "Tried a clean draft under the function's own profile (ido-7.1 -O2): score 13894, far worse than saved best 5945. Target frame is -0x38 with ra at 0x34 and gVideoFrameCounter/gViMgrRetraceCountdown accessed via a fresh `lui $at,%hi(...)` per access (many separate %lo loads and stores), which suggests the globals are accessed without CSE; my draft shares the pointer and keeps s-registers. Neighbours use -O1 (draft at -O1 scored 3820 earlier, see brief). Next step: try_compiler with -O1 on the m2c draft in the brief, then if the globals are re-lui'd per access, write each as a separate direct reference (e.g. gViMgrRetraceCountdown -= 1 twice) rather than through a local pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797020245.182785,
+  "score_before": 11846,
+  "score_after": 11846,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget conserved). Saved best (score 5945) has a broken if/else and register-qualified globals. Neighbours mostly use ido-7.1 -O1, where a m2c-style draft scored 3820. Next step: write a clean draft and judge it with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712); if it is exact, save it with suggest(...) under that profile. Target frame is -0x38 with ra at 0x34; globals are reloaded via a fresh lui/%lo per access.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030920.201879,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the notes: released at session budget end without a compile. Saved best (score 5945, ido-7.1 -O2) is the start. Neighbours mostly use ido-7.1 -O1; a clean draft at -O1 scored 3820 in an earlier run. Next step: try_compiler(gl_viMgrMain, ido-7.1, \"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\") on a fresh clean draft (no register-qualified globals; the target re-loads each global via its own lui/%lo), then fix the if/else around the 0xD/0xE switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797037858.523159,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Saved best (5945, ido-7.1 -O2) has a broken if/else and register-qualified globals. Neighbours mostly use ido-7.1 -O1, where a clean draft scored 3820. Next step: write a clean draft and judge it with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797038874.584525,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. Saved best (5945, ido-7.1 -O2) has a broken if/else and register-qualified globals. Neighbours use ido-7.1 -O1; a clean draft at -O1 scored 3820 in an earlier run. Next step: write a clean draft and judge it with try_compiler(ido-7.1, -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077814.5782819,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session effort budget nearly used; no match. Under ido-7.1 -O1 (try_compiler, not recorded), a clean draft scores 3168 (best of two): loop structure fixed to `if (cmd==0xD){...; continue;} if (cmd==0xE) func_8024711C();`. Remaining diffs: frame layout (target addiu sp,-0x38 with sw ra 0x1c, s0 saved 0x18, msg local at 0x2c, flag at 0x28, mgr at 0x34, an extra sw/lw of arg0 pair at 0x30); target keeps cmd in $s0 and msg pointer in stack slot; our temp for countdown (cnt) spills to stack, target does not (andi on t3 directly). Next step: make cnt a u16 computed inline as `gViMgrRetraceCountdown = t = gViMgrRetraceCountdown - 1;` and check `if (!(t & 0xFFFF))`, and try declaring cmd as u32 so it lives in $s0 and the msg pointer stays in memory (use &msg in osRecvMesg).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089228.181689,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "Profile probe: this saved C scores 3168 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797108054.51146,
+  "score_before": 5945,
+  "score_after": 3168
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "Not matched. Under the function's own profile this draft scores 14094, which is worse than the saved best 5945; keep the saved best as the starting point for the own-profile path. Under ido-7.1 -O1 (try_compiler), the same C scores 3168 (72.5%), the best so far for this function. Remaining -O1 diffs: the target saves ra at 0x1c and s0 at 0x18 with arg0 at 0x38 and msg at 0x2c, and ours puts msg at 0x34 with an extra 8-byte local below it; cmd should stay in $s0 (lhu $s0,(msg); beq $s0,$at,0x80) rather than a temp; the target writes gViMgrRetraceCountdown directly (sh via %lo) with no sw/lw round trip for cnt; the else path goes to .L48 via a separate branch. Next step: at -O1, make cnt a u16 with no temporary, add a second s32 local used across osRecvMesg for the frame, and test whether the 0xE branch is a separate if. Only after the -O1 shape beats 3168 should a suggest() on that profile be considered.",
+  "by": "claude-haiku-61",
+  "created_at": 1797274181.59113,
+  "score_before": 11846,
+  "score_after": 11846,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "Not matched. Own profile (ido-7.1 -O2): the candidate scores 14094 (saved best 5945 remains the better start). Under -O1 (try_compiler) the saved C scores 3168; the while(1) form with else-if gives the same 3168; a non-else second `if (cmd == 0xE)` gives 3303. None matched. Target differences that no variant touched: target keeps cmd in $s0 (frame 0x38, sw $ra 0x1c, sw $s0 0x18, a0 at 0x38, msg at 0x2c, flag at 0x28, mgr at 0x34); ours stores cmd at 0x22($sp) and saves only ra. Target also spills an extra temp at 0x30. Next step: restore saved_best (get_candidate base=saved_best) and try declaring cmd so it lives across the osRecvMesg call (e.g. u16 cmd read via a s32 temp), then reorder msg/flag/mgr declarations to move msg to 0x2c.",
+  "by": "claude-haiku-61",
+  "created_at": 1797352583.190711,
+  "score_before": 11846,
+  "score_after": 11846,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -O1 (try_compiler), the C from the handoff scores 3168 (72.5%); under the function's own profile the best is 5945. Remaining diff: the target keeps cmd in $s0 (ra at 0x1c, s0 at 0x18, arg0 at 0x38) and has a different if/else layout: beq $s0,$at for 0xD then a separate 0xE branch with b .L48 (the m2c draft's `if (cmd == 0xE)` is folded into an else-if). Our copy keeps msg at 0x34, target at 0x2c. Next step: declare cmd as s32 (not u16) so it is held in $s0, and make the second test a plain `else if (cmd == 0xE)` before the loop back edge.",
+  "by": "claude-haiku-61",
+  "created_at": 1797380412.379019,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-compiled the saved C under ido-7.1 -O1 (try_compiler): 3168 (72.5%), same as the handoff said. Mismatch is structural: the target keeps cmd in $s0 (sw $s0,0x18 and sw $ra,0x1c; frame 0x38, msg local at sp+0x2c). The -O1 candidate puts msg/cmd in sp+0x34/0x22 and adds a spill of the countdown temp (sw $t3,0x1c / lw $t4,0x1c) that the target does not have. Target dispatch is `beq s0,0xD` then a separate `beq s0,0xE` followed by `b .L48`, not the else-if form.\nNext step: write the 0xD/0xE dispatch as two sequential ifs with `cmd` declared `s32` (not u16) and the countdown read through a local `u16` so the sh uses the value directly. Try under -O1 with try_compiler first; only suggest the profile if exact.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399430.989174,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Judged under ido-7.1 -O1 via try_compiler (the neighbours' level, not the function's default). Best: 2691 (76.6%), source = locals in order {void *ctx; u16 *msg; s32 *mgr; s32 flag; u16 cmd; u32 t; u32 now;}, ctx = arg0 copied before the loop, `continue` at the end of the 0xD arm, `else if (cmd == 0xE)`. Other tried: ctx-less 3168; sequential ifs with s32 cmd 2971; register u16 cmd 2732 (cmd moves to s0 correctly, but the frame grows to 0x40 with an extra arg0 spill); sequential ifs without continue 2691 (same as best).\nRemaining diff: target frame 0x38 with msg at sp+0x2C, flag at sp+0x28, mgr at sp+0x34, ctx copy at sp+0x30, ra at 0x1C, s0 (cmd) at 0x18. Ours puts msg at 0x30 and mgr/ctx in the wrong slots. Target dispatch: `beq s0,0xD -> D-block out of line; addiu at,0xE; beq s0,at -> E-block; b loop`.\nNext step: keep `register u16 cmd` (s0) and fix the frame to 0x38 by dropping the extra arg0 spill: try `void *ctx = arg0;` declared as the first local with no separate `ctx` name reuse (use arg0 directly after `msg`, flag declared before mgr), then check that the copy `lw/sw 0x38` matches. Only then tune the D-arm order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797423325.422445,
+  "score_before": 5945,
+  "score_after": 5945
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "Profile probe: this saved C scores 2691 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553124.882299,
+  "score_before": 5945,
+  "score_after": 2691,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "Profile probe: this saved C scores 2681 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748904.792382,
+  "score_before": 5945,
+  "score_after": 2681,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "Cannot get closer in this session: the -O1 drafts plateau at 2681-2691 and the -O2 own-profile draft is 14094 (saved best 5945). The frame/ctx-copy/msg layout and the dispatch shape differ from what the draft emits. Next step (untested): declare ctx after the mgr call so its copy lands at 0x30, and emit the 0xE arm as a plain if followed by continue. See the earlier handoff notes.",
+  "by": "claude-haiku-60",
+  "created_at": 1797782239.844399,
+  "score_before": 11846,
+  "score_after": 11846,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
+ },
+ {
+  "function": "gl_viMgrMain",
+  "text": "Matched with func_8007E298 in LAMBORGHINI's C under its own profile, ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797971838.1060321,
+  "score_before": 5945,
+  "score_after": 0,
+  "handoff_inputs": "085a400f7f5dab002eb4d7edb5ea763058025d54342ea32b91fcc7cf373f85b7:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:24eda6721792e13fe226250d43aa5f59ff1408e59eeee0bbb900062c6a1f89cf"
  }
 ]
