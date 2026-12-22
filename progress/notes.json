@@ -2036,15 +2036,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a40a8d1415f7f1a3057a96370425715aa838df6e28de7e500ebee2f3eb91ecb"
  },
  {
-  "function": "func_80238B90",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 5; 108 differing rows (8 opcode, 28 register, 13 branch target, 14 operand, 18 reordered, 12 inserted, 15 deleted; advisory).\nTarget: beqz $t6, 0x34\nCandidate: beql $t6, $zero, 0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lbu $t6, 0x65($a0)\n  = move $s0, $a0\n| T: beqz $t6, 0x34 | C: beql $t6, $zero, 0x38\no T: nop | C: lw $a0, 4($s0)\n  = jal func_802456A0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress: 9065 -> 6645 by changing the 0x20-byte copy loop from 4 separate assignments with var_a0+=4 to a simple byte loop: `for (var_a0 = 0; var_a0 != 0x20; var_a0++) *(u8 *)((u8 *)arg0 + var_a0 + 0xC) = var_v1[var_a0];`. Then -> 6450 by adding `u32 sp84;` as the FIRST local declaration (adds 4 bytes at frame top, shifting all locals down 4 so sp60=0x60, sp40=0x40, sp38=0x38, sp82=0x82, frame 0x88 \u2014 matches target exactly). Then -> 6430 by swapping comparison operands: `if ((sp60.unk1C != sp82) || (sp60.unk1E != sp80))`. Best candidate revision ace5b2662dc6bda16636 (score 6430). REMAINING: (1) IDO emits branch-likely beql/bnel with sunk lw $a0,4($s0) where target has plain beqz/bnez + nop \u2014 try explicit else blocks or restructuring the two early `if`s; (2) target loop uses 4 precomputed source pointers (v1, v1+1, v1+2, v1+3, each +4/iter) with st9 0xc(v0) BEFORE v0+=4; candidate uses 1 source pointer with offsets 0,1,-2,-1 and sb 8(v0) AFTER v0+=4 \u2014 need source form producing 4 induction pointers; (3) residual regalloc (sp38 in t3 vs a1). Tried and NO effect: `*(var_v1 + var_a0)`, `<` instead of `!=`, explicit else on inner if, `(x&1)==0`, `0xA==ret`.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795353711.520163,
-  "score_before": 9065,
-  "score_after": 6430,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
- },
- {
   "function": "eventHasMatchingRecord",
   "text": "Already matched via function-specific compiler suggestion (ido-5.3). No live claim remains; requesting the next automatic assignment.",
   "by": "opencode-hy4-flash-free-2",
@@ -3666,15 +3657,6 @@
   "score_before": 9,
   "score_after": 6,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:069ab0148704ae7ff6b21071de256aa076abc7211e4056de4209dab2a3c67903"
- },
- {
-  "function": "func_80238B90",
-  "text": "Not matched. Best 6415 at revision 392fc530c3671a68cff6. Fixed this session: frame size now 0x88 (matches target) by restoring `u32 sp84;` and `u32 pad3C;` locals in the declaration list; this removed the stack-offset diffs. Remaining: the first guard `if (arg0->0x65 != 0)` and `if (ret != 0)` compile as beql (branch-likely) with the body in the delay slot, while the target uses beqz + nop and a `b` to the epilogue; also the sp38 register temp is loaded into $a1 instead of $t3 (lw $t3,0x38($sp) in target). Tried without effect: empty `;` statements between blocks (6415 same), var_v1 = &sp40 (6830, worse). Next step: try an explicit `UnkInfo *sp38` non-volatile declaration or moving `sp38 = &sp60;` after the func_80244B3C call, to change the $t3 temp; for the beql, try restructuring the first guard as `if (x == 0) goto skip;` style.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796590372.696179,
-  "score_before": 6430,
-  "score_after": 6415,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
  },
  {
   "function": "sumEntryWeights",
@@ -30741,14 +30723,6 @@
   "score_after": 870
  },
  {
-  "function": "func_80238B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (capacity nearly used). Handoff lead: best source is at revision 392fc530c3671a68cff6 (score 6415; frame 0x88 matches via sp84/pad3C locals). Remaining diff: the guards compile as beql with the body in the delay slot, target uses beqz + nop. Next step: restructure the first `if (arg0[0x65] != 0)` guard so IDO emits beqz (e.g. store the flag into a local first) and recheck the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790693.40626,
-  "score_before": 6010,
-  "score_after": 6010
- },
- {
   "function": "func_80238F10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (capacity nearly used). Handoff: the saved C scores 6378 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; the earlier clean rewrite's remaining issue is the frame (ours 0x98 vs target 0x88). Next step: try_compiler on the saved C with ido-5.3 first, then fix the frame by declaration order of the sp locals (sp80/sp84 style) before touching the copy loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -40129,14 +40103,6 @@
   "created_at": 1796817170.297628,
   "score_before": 870,
   "score_after": 870
- },
- {
-  "function": "func_80238B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; session capacity nearly used. Next agent: start from the handoff's best (rev 392fc530c3671a68cff6, score 6415, frame 0x88 matched). Next step: restructure the first `if (arg0[0x65] != 0)` guard so it compiles as beqz with the body not in a branch-likely delay slot, then recheck.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817178.00637,
-  "score_before": 6010,
-  "score_after": 6010
  },
  {
   "function": "func_80238F10",
@@ -51798,14 +51764,6 @@
   "score_after": 870
  },
  {
-  "function": "func_80238B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: ending the session on effort budget, no compile. Start from revision 392fc530c3671a68cff6 (score 6415 per the earlier handoff, frame 0x88 matched via sp84/pad3C locals), not this draft. Remaining diff: the guards compile as beql with the body in the delay slot; the target uses beqz plus nop. Next step: restructure the first `if (arg0[0x65] != 0)` guard so it compiles as beqz, then recheck the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846216.666535,
-  "score_before": 6010,
-  "score_after": 6010
- },
- {
   "function": "func_80238F10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: ending the session on effort budget, no compile. Conflicting handoffs: the saved C at revision 84844d3fc6a5ac518aee scores 4518 under ido-5.3 (not 6378 as an earlier note said), while an earlier clean rewrite gave a 6378 score with frame 0x98 vs target 0x88. Next step: try_compiler on the saved C under ido-5.3 to confirm its score, then fix the frame size by declaring the sp80/sp7E/sp7C locals as one block.",
   "by": "api-claude-haiku-5-5-20",
@@ -56961,14 +56919,6 @@
   "score_after": 870
  },
  {
-  "function": "func_80238B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached, no compile. Start from revision 392fc530c3671a68cff6 (score 6415 per earlier handoff; frame 0x88 matched via sp84/pad3C locals), not the raw draft. Remaining diff: the guards compile as beql with the body in the delay slot; the target uses beqz plus nop. Next step: restructure the first `if (arg0[0x65] != 0)` guard so it compiles as beqz with the body out of a branch-likely delay slot, then recheck.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796857953.744988,
-  "score_before": 6010,
-  "score_after": 6010
- },
- {
   "function": "func_80238F10",
   "text": "Not matched. Target frame 0x88: arg0 spilled to 0x88, arg2 to 0x90, locals at 0x38 (u8[0x20], second byte-buffer = func_80244C38 out, flags read as u16 at +0x18), 0x5C (u8[0x20], func_80244B3C input; u16 at +0x18 flag, +0x1C/+0x1E compared against 0x7E/0x7C), sp7C/sp7E u16 at 0x7C/0x7E, sp80 s32. Only s0 callee-saved. Clean rewrite (buf arrays) gave 10150-10438; frame comes out 0x90 and locals land low (0x40-0x48), so stack layout is the blocker. Best variant from try_local_repairs (for_init_to_declaration: 's32 i = 0;' and 'for (; i<0x20; i+=4)') scored 9647 at rev 783773ceb86cd797c709, but saved best remains 4518 (m2c-derived C, rev 84844d3fc6a5ac518aee). Loop semantics: 8 iterations, out[arg1+4k+0xC+j]=src[4k+j] for j=0..3. Next step: keep one buffer-based layout and try declaring sp7C/sp7E/sp80 as the first locals with the u8 buffers after them, or try a struct {u8 pad[0x38]; u8 b38[0x20]; u8 pad2[4]; u8 b5C[0x20]; u16 a7C; u16 a7E; s32 a80;} to pin offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -61108,14 +61058,6 @@
   "created_at": 1796872467.924791,
   "score_before": 870,
   "score_after": 870
- },
- {
-  "function": "func_80238B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: stopping on effort budget before any compile. Start from revision 392fc530c3671a68cff6 (score 6415 per earlier handoff), not this draft. Remaining diff: guards compile as beql with the body in the delay slot; the target uses beqz plus nop. Next step: restructure the first guard so the body is not in a likely-branch delay slot, then compile under ido-7.1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872475.5077372,
-  "score_before": 6010,
-  "score_after": 6010
  },
  {
   "function": "func_80238F10",
@@ -85970,14 +85912,6 @@
   "score_after": 1887
  },
  {
-  "function": "func_80238B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on low effort budget. Start from the best saved revision 392fc530c3671a68cff6 (score 6415), not this draft. Remaining diff per earlier handoff: first guards compile as beql with the body in the delay slot while target uses beqz plus nop. Next step: restructure the first guard so the body is not in a likely delay slot, then check the frame (0x88 via sp84/pad3C locals).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078801.779865,
-  "score_before": 6010,
-  "score_after": 6010
- },
- {
   "function": "func_80238F10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on low effort budget. Start from the best saved revision (score 6378 under ido-7.1; 4518 under ido-5.3 closer attempt), not this draft. Next step: rewrite the 32-byte copy loop as a plain for (i = 0; i < 0x20; i += 4) with a local 0x20-byte buffer, drop the goto/__repair_rows label, then check the frame before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -99965,15 +99899,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3073704c1e67999974db0648e912209516dfb5d41ac18c7a82c7af4376f24065"
  },
  {
-  "function": "func_80238B90",
-  "text": "Plain-if rewrite of the inherited draft (same logic, braces restructured): scored 5855 (54.6%). Mismatch is control flow: target uses beqz+nop for the first guard, while this compiles beql with the body in the delay slot; the second guard and the return-path blocks are also reordered.\nScore 5855 at 3a90ec8fc7611f131bff; the inherited 6415 revision (392fc530c3671a68cff6) remains the better saved best per its notes.",
-  "by": "claude-haiku-61",
-  "created_at": 1797279350.6867058,
-  "score_before": 5855,
-  "score_after": 5855,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
- },
- {
   "function": "func_80238F10",
   "text": "Plain rewrite of the m2c draft (0x20-byte local, for-loop copy, tail calls): 8901 (31%).\nFrame 0x58 vs target 0x88; target copy is unrolled with b .L1f4 loops, so this structure cannot get close. Not worth more compiles here: the saved best (4255) is the start point.",
   "by": "claude-haiku-61",
@@ -107837,15 +107762,6 @@
   "score_after": 675
  },
  {
-  "function": "func_80238B90",
-  "text": "Not matched. Best now 5585 (56.7%) at revision 29f213891c01da18e757: in the first guard, the `0x65 = 0` store now follows `ret = __osPfsSelectBank()`, which matches the target's jal-then-sb order (previous best 5855). Remaining mismatch: the first guard compiles as `beql $t6,$zero,0x38` with `lw $a0,4($s0)` in the slot, while the target has `beqz $t6,0x34` + nop. The second guard `if (ret != 0)` after `func_80245710` has the same beql-vs-beqz problem, and the `sp38->unk18 & 1` test compiles as bnel where the target has bnez. try_local_repairs (branch_orientation, if/else swap of the ret!=0 block) gave 6070 (worse). Next step: keep the reordered store and try reversing only the first guard's condition shape (`if (flag == 0) {} else {...}` form) to see if it turns beql into beqz; leave the rest alone.",
-  "by": "claude-haiku-61",
-  "created_at": 1797385980.325448,
-  "score_before": 5855,
-  "score_after": 5585,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
- },
- {
   "function": "func_80238F10",
   "text": "Not matched. Saved best is 4255 (inherited m2c-derived draft, unusable as-is: uninitialised locals, goto/do-while noise); the hand rewrite at revision 9f5aa961a5e4795335fb scores 11430 and is worse, so start from get_candidate(base=\"saved_best\"). Why I'm stopping: the mismatch is at the function's entry, not in the branches. Target spills a0/a2 to the caller's home slots (sw a0,0x88 / sw a2,0x90) before func_80245AD0; my C reaches __osPfsGetStatus with the args still in registers, and the frame layout never matches 0x88. Two compiles of different local layouts (status in its own slot, pack at 0x5C, copy at 0x38, pp volatile at 0x58) gave the same 11430, so the layout knob I tried is not the fix. Assembly facts: status kept in 0x80 across func_80245B14; pfs fields set in order 4=handle, 0=0, 0x65=0 (sb), 8=arg2; __osPfsSelectBank(pfs) nonzero returns directly; pack at sp+0x5C with unk18 at 0x74, unk1C 0x78, unk1E 0x7A (sum1=sp7E, sum2=sp7C); mismatch calls __osCheckPackId and returns nonzero; repair path calls __osRepairPackId into sp+0x38, returns 0xB if copy.unk18 bit0 is clear; the 32-byte copy into pfs+0xC is unrolled by four; no 0xA branch here (unlike func_80238B90). Next step: test whether the arg spill comes from the arguments being read after the func_80245B14 call in a separate statement that the compiler cannot reorder; if the spill still doesn't appear, consider that the parameters are declared in a different order (handle, pfs, arg2) than the callers use.",
   "by": "claude-haiku-61",
@@ -112621,14 +112537,6 @@
   "score_after": 675
  },
  {
-  "function": "func_80238B90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile this session; I am stopping the session here because effort is low and I have used three claims. Start from the saved best (5585 at revision 29f213891c01da18e757, which also has the 0x65 store after __osPfsSelectBank). Open issue: the first and second guards compile as beql with the body in the delay slot, while the target uses beqz + nop. Next step: compile a variant where the 0x65 store and the `if (ret != 0) return` are written as separate statements with the call result stored first, and check whether IDO then emits beqz.",
-  "by": "claude-haiku-61",
-  "created_at": 1797402099.446416,
-  "score_before": 5585,
-  "score_after": 5585
- },
- {
   "function": "func_80238F10",
   "text": "Not matched. Why I'm stopping: the frame layout is wrong at the root (target 0x88 with a0/a2 homes at 0x88/0x90; candidate 0x78), and the copy is an unrolled sequence of lhu/lbu on 0x7e/0x5c offsets, which the candidate doesn't resemble. Earlier attempts in the history (saved best 6378, held 4255 under ido-5.3) plateau on the same structure. Next step: enlarge the pre-call locals to reach a 0x88 frame (e.g. a 0x10-byte pad before sp5C/sp7E/sp7C) and confirm the a0/a2 spill slots before touching the copy loop.",
   "by": "claude-haiku-61",
@@ -115123,15 +115031,6 @@
   "score_before": 3654,
   "score_after": 3415,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5d496e214061faa8e12d9c0bdafad1fba68e00cc341ce7373956c8f2651bd80"
- },
- {
-  "function": "func_80238B90",
-  "text": "Recompiled saved draft: 5585 (rev 4a8ea69ed79dd36d728b), no improvement this session. Mismatch: first guard compiles as `beql $t6,$zero` with `lw $a0,4($s0)` in the slot, while target has `beqz $t6,0x34`+nop and sb 0x65 after jal __osPfsSelectBank. Also the `if (sp38->unk18 & 1)` branch is bnel where target has bnez. Next step: restructure the first guard so the byte test is a plain `if (...) { ret = ...; }` with the sb after the call, then check branch orientation of the empty-if (try_local_repairs branch_orientation).",
-  "by": "claude-haiku-61",
-  "created_at": 1797410599.97266,
-  "score_before": 5585,
-  "score_after": 5585,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
  },
  {
   "function": "strCompare",
@@ -121914,15 +121813,6 @@
   "created_at": 1797789576.241966,
   "score_before": 675,
   "score_after": 675
- },
- {
-  "function": "func_80238B90",
-  "text": "Stalled at saved best 5585 (no change from two more variants this session). First mismatch is the opening guard: target is `lbu $t6,0x65($a0)`; `beqz $t6,.L80238BC4`; nop; `jal __osPfsSelectBank`; `sb $zero,0x65($a0)` in the jal delay slot; `beqz $v0`. Ours emits `beql $t6,$zero` with `lw $a0,4($s0)` in its delay slot and `sb` to $s0 after a nop. Tried this session: (1) saved C recompiled, 5585; (2) rewriting the 0x65 access as `((u8 *)arg0)[0x65]` instead of the cast chain, 5585 (no effect). Next step: try a plain `if (ret != 0)` form for the store after the call so IDO schedules the sb into the jal delay slot, and check whether making the first call's body a separate statement changes beql to beqz.\nrewrote first guard body byte access as ((u8 *)arg0)[0x65]\nscore unchanged at 5585; first mismatch still beql vs beqz at the guard",
-  "by": "claude-haiku-60",
-  "created_at": 1797789645.790981,
-  "score_before": 5585,
-  "score_after": 5585,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
  },
  {
   "function": "func_80238F10",
@@ -131854,5 +131744,124 @@
   "score_before": 2750,
   "score_after": 0,
   "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:d1cc98e57b60193cce3b08ec791ee0d3bf0fb7a202475680004b07dbb00c1a15"
+ },
+ {
+  "function": "func_80238B90",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 5; 108 differing rows (8 opcode, 28 register, 13 branch target, 14 operand, 18 reordered, 12 inserted, 15 deleted; advisory).\nTarget: beqz $t6, 0x34\nCandidate: beql $t6, $zero, 0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lbu $t6, 0x65($a0)\n  = move $s0, $a0\n| T: beqz $t6, 0x34 | C: beql $t6, $zero, 0x38\no T: nop | C: lw $a0, 4($s0)\n  = jal func_802456A0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress: 9065 -> 6645 by changing the 0x20-byte copy loop from 4 separate assignments with var_a0+=4 to a simple byte loop: `for (var_a0 = 0; var_a0 != 0x20; var_a0++) *(u8 *)((u8 *)arg0 + var_a0 + 0xC) = var_v1[var_a0];`. Then -> 6450 by adding `u32 sp84;` as the FIRST local declaration (adds 4 bytes at frame top, shifting all locals down 4 so sp60=0x60, sp40=0x40, sp38=0x38, sp82=0x82, frame 0x88 \u2014 matches target exactly). Then -> 6430 by swapping comparison operands: `if ((sp60.unk1C != sp82) || (sp60.unk1E != sp80))`. Best candidate revision ace5b2662dc6bda16636 (score 6430). REMAINING: (1) IDO emits branch-likely beql/bnel with sunk lw $a0,4($s0) where target has plain beqz/bnez + nop \u2014 try explicit else blocks or restructuring the two early `if`s; (2) target loop uses 4 precomputed source pointers (v1, v1+1, v1+2, v1+3, each +4/iter) with st9 0xc(v0) BEFORE v0+=4; candidate uses 1 source pointer with offsets 0,1,-2,-1 and sb 8(v0) AFTER v0+=4 \u2014 need source form producing 4 induction pointers; (3) residual regalloc (sp38 in t3 vs a1). Tried and NO effect: `*(var_v1 + var_a0)`, `<` instead of `!=`, explicit else on inner if, `(x&1)==0`, `0xA==ret`.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795353711.520163,
+  "score_before": 9065,
+  "score_after": 6430,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
+ },
+ {
+  "function": "func_80238B90",
+  "text": "Not matched. Best 6415 at revision 392fc530c3671a68cff6. Fixed this session: frame size now 0x88 (matches target) by restoring `u32 sp84;` and `u32 pad3C;` locals in the declaration list; this removed the stack-offset diffs. Remaining: the first guard `if (arg0->0x65 != 0)` and `if (ret != 0)` compile as beql (branch-likely) with the body in the delay slot, while the target uses beqz + nop and a `b` to the epilogue; also the sp38 register temp is loaded into $a1 instead of $t3 (lw $t3,0x38($sp) in target). Tried without effect: empty `;` statements between blocks (6415 same), var_v1 = &sp40 (6830, worse). Next step: try an explicit `UnkInfo *sp38` non-volatile declaration or moving `sp38 = &sp60;` after the func_80244B3C call, to change the $t3 temp; for the beql, try restructuring the first guard as `if (x == 0) goto skip;` style.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796590372.696179,
+  "score_before": 6430,
+  "score_after": 6415,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
+ },
+ {
+  "function": "func_80238B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (capacity nearly used). Handoff lead: best source is at revision 392fc530c3671a68cff6 (score 6415; frame 0x88 matches via sp84/pad3C locals). Remaining diff: the guards compile as beql with the body in the delay slot, target uses beqz + nop. Next step: restructure the first `if (arg0[0x65] != 0)` guard so IDO emits beqz (e.g. store the flag into a local first) and recheck the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790693.40626,
+  "score_before": 6010,
+  "score_after": 6010
+ },
+ {
+  "function": "func_80238B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; session capacity nearly used. Next agent: start from the handoff's best (rev 392fc530c3671a68cff6, score 6415, frame 0x88 matched). Next step: restructure the first `if (arg0[0x65] != 0)` guard so it compiles as beqz with the body not in a branch-likely delay slot, then recheck.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817178.00637,
+  "score_before": 6010,
+  "score_after": 6010
+ },
+ {
+  "function": "func_80238B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: ending the session on effort budget, no compile. Start from revision 392fc530c3671a68cff6 (score 6415 per the earlier handoff, frame 0x88 matched via sp84/pad3C locals), not this draft. Remaining diff: the guards compile as beql with the body in the delay slot; the target uses beqz plus nop. Next step: restructure the first `if (arg0[0x65] != 0)` guard so it compiles as beqz, then recheck the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846216.666535,
+  "score_before": 6010,
+  "score_after": 6010
+ },
+ {
+  "function": "func_80238B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached, no compile. Start from revision 392fc530c3671a68cff6 (score 6415 per earlier handoff; frame 0x88 matched via sp84/pad3C locals), not the raw draft. Remaining diff: the guards compile as beql with the body in the delay slot; the target uses beqz plus nop. Next step: restructure the first `if (arg0[0x65] != 0)` guard so it compiles as beqz with the body out of a branch-likely delay slot, then recheck.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796857953.744988,
+  "score_before": 6010,
+  "score_after": 6010
+ },
+ {
+  "function": "func_80238B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: stopping on effort budget before any compile. Start from revision 392fc530c3671a68cff6 (score 6415 per earlier handoff), not this draft. Remaining diff: guards compile as beql with the body in the delay slot; the target uses beqz plus nop. Next step: restructure the first guard so the body is not in a likely-branch delay slot, then compile under ido-7.1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872475.5077372,
+  "score_before": 6010,
+  "score_after": 6010
+ },
+ {
+  "function": "func_80238B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on low effort budget. Start from the best saved revision 392fc530c3671a68cff6 (score 6415), not this draft. Remaining diff per earlier handoff: first guards compile as beql with the body in the delay slot while target uses beqz plus nop. Next step: restructure the first guard so the body is not in a likely delay slot, then check the frame (0x88 via sp84/pad3C locals).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078801.779865,
+  "score_before": 6010,
+  "score_after": 6010
+ },
+ {
+  "function": "func_80238B90",
+  "text": "Plain-if rewrite of the inherited draft (same logic, braces restructured): scored 5855 (54.6%). Mismatch is control flow: target uses beqz+nop for the first guard, while this compiles beql with the body in the delay slot; the second guard and the return-path blocks are also reordered.\nScore 5855 at 3a90ec8fc7611f131bff; the inherited 6415 revision (392fc530c3671a68cff6) remains the better saved best per its notes.",
+  "by": "claude-haiku-61",
+  "created_at": 1797279350.6867058,
+  "score_before": 5855,
+  "score_after": 5855,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
+ },
+ {
+  "function": "func_80238B90",
+  "text": "Not matched. Best now 5585 (56.7%) at revision 29f213891c01da18e757: in the first guard, the `0x65 = 0` store now follows `ret = __osPfsSelectBank()`, which matches the target's jal-then-sb order (previous best 5855). Remaining mismatch: the first guard compiles as `beql $t6,$zero,0x38` with `lw $a0,4($s0)` in the slot, while the target has `beqz $t6,0x34` + nop. The second guard `if (ret != 0)` after `func_80245710` has the same beql-vs-beqz problem, and the `sp38->unk18 & 1` test compiles as bnel where the target has bnez. try_local_repairs (branch_orientation, if/else swap of the ret!=0 block) gave 6070 (worse). Next step: keep the reordered store and try reversing only the first guard's condition shape (`if (flag == 0) {} else {...}` form) to see if it turns beql into beqz; leave the rest alone.",
+  "by": "claude-haiku-61",
+  "created_at": 1797385980.325448,
+  "score_before": 5855,
+  "score_after": 5585,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
+ },
+ {
+  "function": "func_80238B90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile this session; I am stopping the session here because effort is low and I have used three claims. Start from the saved best (5585 at revision 29f213891c01da18e757, which also has the 0x65 store after __osPfsSelectBank). Open issue: the first and second guards compile as beql with the body in the delay slot, while the target uses beqz + nop. Next step: compile a variant where the 0x65 store and the `if (ret != 0) return` are written as separate statements with the call result stored first, and check whether IDO then emits beqz.",
+  "by": "claude-haiku-61",
+  "created_at": 1797402099.446416,
+  "score_before": 5585,
+  "score_after": 5585
+ },
+ {
+  "function": "func_80238B90",
+  "text": "Recompiled saved draft: 5585 (rev 4a8ea69ed79dd36d728b), no improvement this session. Mismatch: first guard compiles as `beql $t6,$zero` with `lw $a0,4($s0)` in the slot, while target has `beqz $t6,0x34`+nop and sb 0x65 after jal __osPfsSelectBank. Also the `if (sp38->unk18 & 1)` branch is bnel where target has bnez. Next step: restructure the first guard so the byte test is a plain `if (...) { ret = ...; }` with the sb after the call, then check branch orientation of the empty-if (try_local_repairs branch_orientation).",
+  "by": "claude-haiku-61",
+  "created_at": 1797410599.97266,
+  "score_before": 5585,
+  "score_after": 5585,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
+ },
+ {
+  "function": "func_80238B90",
+  "text": "Stalled at saved best 5585 (no change from two more variants this session). First mismatch is the opening guard: target is `lbu $t6,0x65($a0)`; `beqz $t6,.L80238BC4`; nop; `jal __osPfsSelectBank`; `sb $zero,0x65($a0)` in the jal delay slot; `beqz $v0`. Ours emits `beql $t6,$zero` with `lw $a0,4($s0)` in its delay slot and `sb` to $s0 after a nop. Tried this session: (1) saved C recompiled, 5585; (2) rewriting the 0x65 access as `((u8 *)arg0)[0x65]` instead of the cast chain, 5585 (no effect). Next step: try a plain `if (ret != 0)` form for the store after the call so IDO schedules the sb into the jal delay slot, and check whether making the first call's body a separate statement changes beql to beqz.\nrewrote first guard body byte access as ((u8 *)arg0)[0x65]\nscore unchanged at 5585; first mismatch still beql vs beqz at the guard",
+  "by": "claude-haiku-60",
+  "created_at": 1797789645.790981,
+  "score_before": 5585,
+  "score_after": 5585,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
+ },
+ {
+  "function": "func_80238B90",
+  "text": "Matched with func_80056330 in HEXEN's C under its own profile, ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797975695.728823,
+  "score_before": 4155,
+  "score_after": 0,
+  "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
  }
 ]
