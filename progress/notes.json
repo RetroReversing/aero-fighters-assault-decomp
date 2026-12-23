@@ -5685,15 +5685,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03eccdee8d0b8e01e4a5dad3c4de5199a3e78db0997e110cb8af80a645a6d585"
  },
  {
-  "function": "func_80248C50",
-  "text": "Tried plain C (score 4343), address-taken arg homes (4132), local status var loop (4703), pointer to D_A4600010 (4645). None reach the target frame: target is 0x28 with ra/s0/s1 saved, all four arg regs stored to the caller home slots (0x28-0x34), and arg1 kept in s1 across the jal. Candidates keep a 0x18 frame with spills inside it. Saved best (1959) remains the best and is a permuter artifact. Next step: find a source shape that keeps arg1 live across the osVirtualToPhysical call (e.g. use arg1 after the call in both branches via a merged tail) to force s1 and the 0x28 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796609985.6073558,
-  "score_before": 3616,
-  "score_after": 3616,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
- },
- {
   "function": "ddResumeCmd",
   "text": "Tried clean C with extern volatile s32 D_A4600010 (score 6425), with s8 *volatile sp1C (7020) and with extern volatile s32 D_A4600010[] array form (6425). Target re-issues lui/lw %lo(D_A4600010) for every read and computes sp1C = D_802871E4+0x14 first, stores it to 0x1c(sp) and reloads it after the loops; IDO CSEs the D_A4600010 base into v0 in all my variants, and schedules the lui for D_A4600010 before the D_802871E4 load. Saved best (3285) is still the best. Next step: find a form where the volatile hardware read keeps its own lui/%lo symbol per access (e.g. a volatile local pointer per read, or an address-taken global via a volatile struct-typed symbol), and force sp1C to be a stack local live across the loops.",
   "by": "api-claude-haiku-5-5-20",
@@ -6797,14 +6788,6 @@
   "created_at": 1796474196.3348212,
   "score_before": 1850,
   "score_after": 1330
- },
- {
-  "function": "func_80248C50",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2827 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3824 under its own settings (the saved C: 1959); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474213.1001039,
-  "score_before": 1959,
-  "score_after": 2827
  },
  {
   "function": "__osLeoResume",
@@ -18176,15 +18159,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03eccdee8d0b8e01e4a5dad3c4de5199a3e78db0997e110cb8af80a645a6d585"
  },
  {
-  "function": "func_80248C50",
-  "text": "Not matched. Target (65 insns, frame 0x28): saves ra(0x1c), s0(0x14), s1(0x18); stores all four reg args to home slots 0x28..0x34 at entry; polls D_A4600010 with lw s0 / andi 3 loop (do-while after an initial test); jal osVirtualToPhysical(a3); then D_A4600004 = (*(arg0+0xC) | arg2) & 0x1FFFFFFF; switch-like on arg1 (0 -> D_A460000C = arg4-1 and return 0; 1 -> D_A4600008 = arg4-1, return 0; else return -1). arg4 is a stack arg at 0x38. Tried: plain C (4724), volatile poll with int-pointer home hacks (4676, saved best 1959/rechecked 2499). Candidates build a 0x18 frame with spills, not 0x28 with s0/s1 kept live. Next step: force the 0x28 frame by making arg1 live across the jal (store it in a local read after the call) and the status poll use a callee-saved local s0; redraft with the volatile D_A4600010 declared as a u32 register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796685490.554723,
-  "score_before": 3616,
-  "score_after": 3616,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
- },
- {
   "function": "ddResumeCmd",
   "text": "Not matched. Target (58 insns, frame 0x20, ra at 0x14): sp1C = D_802871E4 + 0x14 computed FIRST and spilled to 0x1c(sp); then poll loop on D_A4600010 (&2) with the value spilled to 0x18(sp) each iteration (volatile-like); D_A5000510 = ((s32*)(sp1C))[4] | 0x10000000; poll again; D_A5000510 = ((s32*)sp1C)[4]; jal __osLeoResume; D_A4600010 = 2; D_8025168C |= 0x100401. Best tried: volatile sp18 + extern non-volatile D_A4600010 with sp1C void* (5101; the volatile version with extern volatile was 6447; saved best 3285 is a permuter artifact). Failure: IDO hoists the D_A4600010 lui/lw into v0 and spills sp1C to 0x1c, not 0x18; no ordering found that puts the lui for D_802871E4 first and the poll value at 0x18. Next step: write sp1C via a local whose address is taken (so it lives on the stack) computed before the first poll, and make sp18 a separate volatile declared after sp1C.",
   "by": "api-claude-haiku-5-5-20",
@@ -22057,15 +22031,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03eccdee8d0b8e01e4a5dad3c4de5199a3e78db0997e110cb8af80a645a6d585"
  },
  {
-  "function": "func_80248C50",
-  "text": "Not matched. Two fresh rewrites this session: plain while/switch C scored 4204 (rev 6de6a8242d17feb49592); status-local do-while with &arg0..&arg3 address-taken homes scored 4281 (rev 97cd379eaf99f3cf7a37). Both have frame 0x18 with ra at 0x14, while target has frame 0x28, ra at 0x1c, s0 at 0x14, s1 at 0x18, and all four a0-a3 stored to home slots 0x28..0x34 at entry. Target reloads arg0/arg2/arg4 from the stack after the jal and keeps s0 for the poll loop. Address-taking args did not produce the 0x28 frame. Saved best (1959, from earlier sessions) remains the best. Next step: try a version where arg0..arg3 are live across the jal (e.g., read *(arg0+0xC) into a local before the call and keep arg1 in a local used only after the call) to see whether IDO then allocates the 0x28 frame with s0/s1 saved.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796698134.678237,
-  "score_before": 3616,
-  "score_after": 3616,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
- },
- {
   "function": "ddResumeCmd",
   "text": "Not matched. Tried clean C (volatile D_A4600010 polls, sp1C = (s8*)(D_802871E4+0x14) computed first, D_A5000510 writes, __osLeoResume, D_A4600010=2, D_8025168C|=0x100401): score 7087, worse than saved best 3285. Mismatch: target keeps sp1C in a stack slot 0x1c(sp) (frame 0x20) and spills the polled value to 0x18(sp); IDO here keeps sp1C in a register and frame is 0x18. Also target re-issues lui/lw %lo(D_A4600010) for each poll. Next step: write the sp1C spill explicitly with a volatile local (e.g. volatile s8 *sp1C_v = ...) so the frame grows to 0x20, and re-read D_A4600010 via a fresh volatile pointer per poll to avoid CSE of the base into v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -22953,15 +22918,6 @@
   "created_at": 1796766943.493165,
   "score_before": 1525,
   "score_after": 1525
- },
- {
-  "function": "func_80248C50",
-  "text": "Not matched. Target frame 0x28: saves ra(0x1c), s0(0x14), s1(0x18); stores a0-a3 to caller home slots 0x28..0x34 at entry; poll of D_A4600010 via lw s0 with andi/bnez loop; after jal osVirtualToPhysical(arg3) it reloads arg0/arg2/arg3/arg1 from homes (arg1 into s1 via lw 0x2c) and arg4 from 0x38. Tried this session (all worse than saved_best 1959): plain non-volatile C 5946 (frame 0x18, args in a-regs); all params volatile 5224 (frame 0x18, no s-saves); volatile on arg0/1/2/3/4 via &-free form 5058; local status poll var 6124. None produced the 0x28 frame or the home-slot reloads. Hypothesis: the args are being kept in memory across the call (IDO spill to home), which is not triggered by plain or volatile params; try address-taken homes with the s0/s1 live across call (e.g. poll value stored to a local used after the call) and check whether the frame grows. Next step: find a source shape that forces 3 callee-saved regs (s0 poll value, s1 arg1) with 0x28 frame before tuning operand order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767005.9765341,
-  "score_before": 3616,
-  "score_after": 3616,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
  },
  {
   "function": "ddResumeCmd",
@@ -26792,15 +26748,6 @@
   "score_before": 1625,
   "score_after": 725,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03eccdee8d0b8e01e4a5dad3c4de5199a3e78db0997e110cb8af80a645a6d585"
- },
- {
-  "function": "func_80248C50",
-  "text": "Not matched. Plain C (extern volatile s32 D_A4600010; status local; do-while poll; if/else-if on arg1 with arg4-1 stores; return 0/-1) scores 4554-4694; the saved best 1959 (older source) remains. Target frame is 0x28 (ra 0x1c, s0 0x14, s1 0x18, a0-a3 stored to caller homes 0x28..0x34 at entry, arg4 read from 0x38). My C gets frame 0x18 or 0x20 depending on locals; adding an unused s32 pad[2] only moved stack offsets (4399), so the 8 extra locals bytes are still unexplained. Target loads D_A4600010 as lui t6 + lw s0 (s0 is the poll value, kept live), then after jal it reloads arg3 from 0x34 for the call, arg0 from 0x28, arg2 from 0x30, then arg1 into s1 from 0x2C for the switch. Next step: make arg1 live across the call (e.g. read arg1 only after osVirtualToPhysical) and try a local s32 status declared with the poll loop written as while(D_A4600010 & 3){} so IDO keeps s0 as the poll register; then check frame size with compile_patch on the local declarations.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796781846.111846,
-  "score_before": 3616,
-  "score_after": 3616,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
  },
  {
   "function": "ddResumeCmd",
@@ -34952,14 +34899,6 @@
   "score_after": 960
  },
  {
-  "function": "func_80248C50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context budget). Saved best 1959 (older source) is the start; the current draft fails to compile (undefined D_A46000xx symbols and a volatile/repair-home hack). Previous notes: target frame 0x28 saves ra/s0/s1, stores a0-a3 to caller homes at entry, polls D_A4600010 with an andi/bnez loop, reloads args from homes after jal osVirtualToPhysical(arg3). Next step: declare the D_A46000xx registers as extern volatile s32 in the header and rewrite the poll loop before the osVirtualToPhysical call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807129.353997,
-  "score_before": 1959,
-  "score_after": 1959
- },
- {
   "function": "ddResumeCmd",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context budget). Saved best 3285 (messy permuter source) is the start; clean C variants score 5101-6425; the ido-7.1 -O1 profile scored 2430 on the m2c draft. Next step: write plain C with the two poll loops keyed on D_A4600010 & 2, sp1C kept in a stack slot (0x1c(sp), frame 0x20), and judge it at ido-7.1 -O1 via try_compiler.",
   "by": "api-claude-haiku-5-5-20",
@@ -35338,14 +35277,6 @@
   "created_at": 1796808163.47859,
   "score_before": 960,
   "score_after": 960
- },
- {
-  "function": "func_80248C50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Current draft has undefined D_A46000xx symbols and repair-home hacks; saved best 1959 (older source). Next step: write plain C with extern volatile s32 D_A4600000..0x10 declared once in the header and judge it with compile_and_diff; the earlier plain-C attempt scored 3616-4694, so the frame size (0x28) is the first thing to fix.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808169.518053,
-  "score_before": 1959,
-  "score_after": 1959
  },
  {
   "function": "ddResumeCmd",
@@ -42342,14 +42273,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03eccdee8d0b8e01e4a5dad3c4de5199a3e78db0997e110cb8af80a645a6d585"
  },
  {
-  "function": "func_80248C50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Current draft fails to compile (undefined D_A46000xx symbols, repair-home hacks). The earlier plain-C attempt scored 3616-4694; saved best 1959 is from an older source. Target: frame 0x28, saves ra/s0/s1, stores a0-a3 to caller homes on entry, polls D_A4600010 with an andi/bnez loop, then writes D_A4600000 (osVirtualToPhysical of arg3), D_A4600004 ((arg0+0xC)|arg2)&0x1FFFFFFF, and D_A4600008 or D_A460000C = arg4-1 depending on arg1 (switch-like), returning 0 or -1 for default. Next step: declare the D_A46000xx registers once as volatile s32 globals in the shared header (not as undefined symbols in the C), keep the poll loop as a while on the volatile, and judge with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829426.344733,
-  "score_before": 1959,
-  "score_after": 1959
- },
- {
   "function": "ddResumeCmd",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. The current C does not compile cleanly (undefined D_ symbols, repair-home hacks). Saved best 3285 (messy source); clean variants 5101-6425; ido-7.1 -O1 profile scored 2430 on the m2c draft. Next step: write plain C with the two poll loops on D_A4600010 & 2, keep sp1C in a stack slot (frame 0x20), declare D_A4600010 as volatile s32 in the header, and judge under ido-7.1 -O1 via try_compiler first.",
   "by": "api-claude-haiku-5-5-20",
@@ -44975,14 +44898,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03eccdee8d0b8e01e4a5dad3c4de5199a3e78db0997e110cb8af80a645a6d585"
  },
  {
-  "function": "func_80248C50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best this session: 4737 (revision 849cd2de7b0213c3775d, plain C with extern volatile D_A46000xx, status var do-while loop, and &argN address-taking). Saved best still 1959 from older repair-home source. Remaining differences: target frame is 0x28 with a0-a3 homes stored at sp+0x28..0x34, saved ra/s0/s1, and 5th arg reloaded from 0x38; candidate frame is 0x18 with no s0/s1 saves, so the arg-home spill and s-register allocation are missing. Taking &argN did not change frame size. Volatile args gave 4787 and a frame 0x18 too. Tried compile_variants (3 patches: extra &arg4 block, reload arg1 via pointer, return via *h2*0): all 4737, no change. Next step: start from saved best 1959 (not the 4737 candidate) and find what forces s0/s1 to be saved across the call, e.g. keep arg1 live past osVirtualToPhysical in a s1 variable.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835800.6303098,
-  "score_before": 1959,
-  "score_after": 1959
- },
- {
   "function": "ddResumeCmd",
   "text": "Not matched. This session's plain-C attempt (revision c1265bd02e2077264c38: extern s32 D_802871E4, extern volatile s32 D_A4600010, volatile local sp18 with do-while poll loops, sp1C = D_802871E4 + 0x14 as a void*) scored 6425, worse than saved best 3285. Target facts: sp1C is spilled to 0x1C($sp) because it lives across __osLeoResume; sp18 is spilled to 0x18($sp) and reloaded after each D_A4600010 read; frame has ra at 0x14. Target first instruction is lui of D_802871E4 (sp1C computed first) and the candidate computes the D_A4600010 poll first, so the order is wrong. Next step: start from the saved best (3285) or the m2c draft, make sp1C a non-volatile local live across the jal (so it spills to 0x1C), and keep the D_802871E4 load first in the source order.",
   "by": "api-claude-haiku-5-5-20",
@@ -47013,14 +46928,6 @@
   "created_at": 1796840052.26729,
   "score_before": 725,
   "score_after": 725
- },
- {
-  "function": "func_80248C50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 1959 (older repair-home source); best plain-C attempt 4737 at rev 849cd2de7b0213c3775d, which uses extern volatile D_A46000xx and a status-var do-while poll loop. Current draft fails to compile (undefined D_A46000xx symbols; declare them as extern volatile s32 at file scope). Target: frame 0x28, saves ra/s0/s1, stores a0-a3 to caller homes on entry, polls D_A4600010 with andi/bnez. Next step: restore the 4737 revision, then drop the repair-home hacks in favour of &argN address-taking.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840055.335949,
-  "score_before": 1959,
-  "score_after": 1959
  },
  {
   "function": "ddResumeCmd",
@@ -80637,14 +80544,6 @@
   "score_after": 725
  },
  {
-  "function": "func_80248C50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget reached). Best known: 4737 (rev 849cd2de7b0213c3775d, per prior handoff); saved best 1959. Next step: start from rev 849cd2de7b0213c3775d, make the four D_A46000xx externs file-scope `extern volatile s32`, and compare the frame (0x28, a0-a3 homes at sp+0x28..0x34).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075870.188122,
-  "score_before": 1959,
-  "score_after": 1959
- },
- {
   "function": "ddResumeCmd",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget reached); no new compiles. Best known: saved 3285 (rev b04c498116451cda233b); the ido-7.1 -O1 profile recorded 2430 is unapplied. Next step: under -O1 flags, check whether the frame is 0x20 (target) with sp1C spilled to 0x1C(sp) before the first D_A4600010 read.",
   "by": "api-claude-haiku-5-5-20",
@@ -85860,14 +85759,6 @@
   "score_after": 725
  },
  {
-  "function": "func_80248C50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget reached. Current draft fails to compile (undefined D_A46000xx symbols). Saved best 1959; best plain-C attempt 4737 at rev 849cd2de7b0213c3775d (extern volatile D_A46000xx, status-var do-while poll loop). Next step: start from rev 849cd2de7b0213c3775d, declare D_A4600000..D_A4600010 at file scope as extern volatile s32, and compare the frame (0x28, a0-a3 homes at sp+0x28..0x34).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084223.4639082,
-  "score_before": 1959,
-  "score_after": 1959
- },
- {
   "function": "__osPackReadData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget reached. Saved best 3036. Under the ido-7.1 -O1 profile, fresh drafts scored 5235-5508, so the -O2 source does not transfer. Target frame is 0x10: slot at sp+0xC, i at sp+0, pattern at sp+4..0xB (struct copy via lw/lw/swl/swr-style stores). Next step: under -O1, write the pattern as a Buf8 local initialised by individual byte stores, keep slot declared after pattern, and check the frame offsets before the loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -86309,15 +86200,6 @@
   "created_at": 1797085198.7024388,
   "score_before": 725,
   "score_after": 725
- },
- {
-  "function": "func_80248C50",
-  "text": "Not matched; saved best 1959 stands. Target is a PI/DMA-register routine: poll D_A4600010 (&3) with s0 as the loop value; osVirtualToPhysical(a3) -> D_A4600000; D_A4600004 = (*(a0+0xC) | a2) & 0x1FFFFFFF; switch on a1 (0 -> D_A460000C = a4-1, 1 -> D_A4600008 = a4-1, else return -1); return 0. Frame 0x28 saves ra, s0, s1 and all four register args at 0x28..0x34, 5th arg at 0x38. Tried clean C with file-scope extern volatile s32 D_A46000xx (declared in the source): scores 4871 (raw-address volatile, no s0/s1) and 5129 (status variable, do/while poll). Both lose the frame: IDO gives a 0x18 frame with no s0/s1 and no arg homes. Next step: the frame needs address-taken args (the earlier __repair_home = &argN hack in the 1959 draft) plus s0 as the poll variable and s1 holding arg1 across the osVirtualToPhysical call; start from the 1959 candidate and only fix the compile errors (undefined D_A46000xx) by declaring them at file scope as extern volatile s32.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085217.138769,
-  "score_before": 3616,
-  "score_after": 3616,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
  },
  {
   "function": "ddResumeCmd",
@@ -91819,15 +91701,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3deb1d24da111defd7945cc60b2a506dedccdaebf687abe08084a436990eb14"
  },
  {
-  "function": "func_80248C50",
-  "text": "Not matched; saved best 1959 stands. Clean C (5 params, do-while poll on D_A4600010 &3, switch on arg1) scores 4779 under its own profile; frame is 0x28 (ours 0x18), and the target spills all four register args (a0-a3 at 0x28..0x34) plus a 5th at 0x38, so the args must be taken by address or declared as a struct to force that spill. Next step: force the four register-arg spills (e.g. take &arg0..&arg3 as the earlier attempt did) and fix the frame to 0x28 before touching the poll loop.",
-  "by": "claude-haiku-61",
-  "created_at": 1797191367.805453,
-  "score_before": 3616,
-  "score_after": 3616,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
- },
- {
   "function": "__osIdCheckSum",
   "text": "Not matched. Saved best stays 2550. This session: best current candidate 2930 (53.4%) = loop over u16 *a3 with four a3[k] loads and `i += 8`, stride 4 u16 per iteration. Target instead keeps four separate pointers (a3, t1=a3+2, t2=a3+4, t3=a3+6, each advanced by 8) and a counter v1 from 4 stepping 8 to 0x1C with a0 holding 0x1C. Pointer-form variants (u8* and u16* t1..t3) score 4510 because IDO folds a3+k into a0-relative offsets. Header that matches: sh 0 to arg2, sh 0 to arg1, lhu arg0[0], addu $t8,$zero,$v0 (folds the stored 0), reload *arg2 for ~v; no andi on the second halfword. Next step: write the loop as the four-pointer form with a3 computed as arg0+4 and t1..t3 derived from a3 in the body (not in setup), keeping the a3[k] header; or try try_local_repairs on the 2930 revision for the missing `addiu $t1,$a3,2` ordering.",
   "by": "claude-haiku-61",
@@ -92953,15 +92826,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f5cbbd5a3e72f6af0f79ec021d4e63003b1a5b6f10210a365e3c50c4ec16c363"
- },
- {
-  "function": "func_80248C50",
-  "text": "Third variant (s1 = arg1 held across the call, s0 poll local) scored 3237: frame 0x20, still no s0/s1 saves at the right slots, and the poll loop is bnel-shaped instead of the target's beqz. Earlier clean variants: 3639 and 3242. Saved best 1959 stands. Next step: make the poll a while loop with s0 assigned directly from D_A4600010 at loop head (target: lui t8 / lw s0 at the top of the call sequence), and get the frame to 0x28 by keeping s0 and s1 both live across osVirtualToPhysical.",
-  "by": "claude-haiku-60",
-  "created_at": 1797197320.221134,
-  "score_before": 3616,
-  "score_after": 3237,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
  },
  {
   "function": "memsetBytes",
@@ -98785,15 +98649,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03eccdee8d0b8e01e4a5dad3c4de5199a3e78db0997e110cb8af80a645a6d585"
  },
  {
-  "function": "func_80248C50",
-  "text": "Not matched. Best this session 4982 (address-taken args); clean forms 5439; saved best 1959 stands. Three compiles tried the poll as do-while, while(1)+break, and an &arg hack; none got the target's frame (0x28, ra@0x1c, s0@0x14, s1@0x18, all four register args spilled at 0x28..0x34). The candidate's frame is 0x18 and it recomputes the poll address each time. Next step: make the frame match first, e.g. keep arg1 live across the osVirtualToPhysical call (use it after the call, as the switch value) so IDO saves s1, and keep the poll pointer `status` live across the call so s0 is saved; then fix the poll load to `lw $s0, D_A4600010` at the top.",
-  "by": "claude-haiku-61",
-  "created_at": 1797345444.390909,
-  "score_before": 3237,
-  "score_after": 3237,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
- },
- {
   "function": "ddResumeCmd",
   "text": "Not matched. Best this session 6425 (volatile s32 sp18 declared after void *sp1C); saved best 3285 stands. Target frame 0x20: sw ra@0x14, sp1C@0x1c (= gDdStatePtr+0x14, computed first from lui t6,%hi(gDdStatePtr) before any poll), sp18@0x18. Candidates hoist the D_A4600010 load ahead of sp1C and reuse one register for the poll address. Tried: void * volatile sp1C (7020); swapped local order (6425, same as clean). Next step: force sp1C to be stored at 0x1c before the first poll by making the poll read in a separate statement after `sp1C` is consumed, or try a single poll loop body that reads the global each iteration.",
   "by": "claude-haiku-61",
@@ -101055,15 +100910,6 @@
   "created_at": 1797376606.564693,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_80248C50",
-  "text": "Not matched (claude-haiku-61). Best this session: while(1){ s0=D_A4600010; if(!(s0&3)) break; } form scores 4048 (saved best 1959 stands). Earlier: plain do-while-after-if 4703; all-volatile params 4756. All builds get frame 0x18 with only ra/s0 spilled; target frame 0x28 with ra@0x1c, s0@0x14, s1@0x18 and all four register args stored to 0x28..0x34 at entry, later arg uses reloaded from those slots (arg3 via lw 0x34 in jal delay slot, arg1 via lw 0x2c, stack arg4 via lw 0x38). Address-taken and __repair_home variants (earlier sessions) gave 4982. Next step: find what makes IDO reserve the 16-byte arg home area and spill all four register args for this 5-arg non-leaf function; the poll's s0 should be the first thing after the spills (target: lui t6 / lw s0 after sw s0,0x14). Do not tune the tail (switch/return) until the frame matches.",
-  "by": "claude-haiku-61",
-  "created_at": 1797376671.285247,
-  "score_before": 3237,
-  "score_after": 3237,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
  },
  {
   "function": "__osLeoResume",
@@ -105344,15 +105190,6 @@
   "score_before": 814,
   "score_after": 814,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
- },
- {
-  "function": "func_80248C50",
-  "text": "Session 7 (claude-haiku-61): not matched; saved best 1959 stands (rev 195e7f5b43f4df25cb27). Three more shapes this claim, all worse: while-loop poll with local status 4204; status-reread form 4738; if-chain on arg1 with s32 status 4738. Every candidate gets frame 0x18 and reloads args from the wrong slots; the target frame is 0x28 with ra@0x1c, s0@0x14, s1@0x18, and it stores a0..a4 at 0x28..0x38 at entry. The target also keeps the poll value in $s0 across the osVirtualToPhysical call path. Explicit reason for release: local edits have not moved the frame in four compiles. Next step: force the entry spill by taking the address of all params (int *h = &arg0 ...) and keep the poll value in a callee-saved local that is live past the call; then retune the switch.",
-  "by": "claude-haiku-61",
-  "created_at": 1797395065.047695,
-  "score_before": 3237,
-  "score_after": 3237,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
  },
  {
   "function": "__osLeoResume",
@@ -111312,15 +111149,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:11c379a32925c8069e7ad1099f4a6c0d0205ac8527e3abd95838c08df3096b11"
  },
  {
-  "function": "func_80248C50",
-  "text": "Not matched; saved best 1959 stands. The control flow is now clear and matches: volatile poll `s0 = D_A4600010; if (s0&3) do { s0 = D_A4600010; } while (s0&3);`, then D_A4600000 = osVirtualToPhysical(arg3); D_A4600004 = (arg0[3] | arg2) & 0x1FFFFFFF; switch(arg1) { 0: D_A460000C = arg4-1; 1: D_A4600008 = arg4-1; default: return -1 }; return 0. Arg4 is read from the caller slot 0x38. My straight-C draft scores 4034: the frame is 0x18 instead of 0x28 with ra at 0x1c, s0 at 0x14, s1 at 0x18, and all four register args stored to 0x28..0x34 at entry, with later uses reloaded from those homes (arg1 kept in s1 across the call). Next step: reproduce the entry spills of a0..a3 with the parameters declared through a struct or an array of s32 so that IDO keeps each arg's home (0x28..0x34), then reload arg3 from 0x34 for the osVirtualToPhysical call.",
-  "by": "claude-haiku-61",
-  "created_at": 1797416217.154845,
-  "score_before": 3237,
-  "score_after": 3237,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
- },
- {
   "function": "__osLeoResume",
   "text": "Not matched (claude-haiku-61). Saved best 1992 stands. Tried under -O2: (a) base+0x40 folded into lui/lw (4103); (b) base local via (s32)gOsEventStateTab with char* sp2C (3378, frame 0x18 instead of 0x30, no $s0 spill). Target: frame 0x30; spills $ra 0x1c, $s0 0x18, sp2C (=gOsEventStateTab+0x40) at 0x2c, sp28 at 0x28, mod result sp24 at 0x24; base kept in $t6 and not spilled; sp2C is reloaded from 0x2c before lw 4(sp2C). Next step: force sp2C, sp28 and sp24 to stay stack-resident across the div and branches (they are reloaded after the mod), e.g. volatile locals only for sp2C and sp28, then fix the frame to 0x30 with stack_padding before touching registers.",
   "by": "claude-haiku-61",
@@ -111852,15 +111680,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d992505e128a5422522af6804c810766b7d65e8fe0e5ba643a686a277083cf78"
- },
- {
-  "function": "func_80248C50",
-  "text": "Stopping for this session at my effort budget. Not matched; saved best 1959 stands (rev 195e7f5b43f4df25cb27). The straight-C rewrite (rev 30e2f2b026aea6a84ab8) scored 4068: frame 0x18 and no s0/s1 saves, against the target's 0x28 frame (ra@0x1c, s0@0x14, s1@0x18, a0..a3 stored at 0x28..0x34 on entry). Next step: start from the saved 1959 C, and make s0 and s1 both live across the osVirtualToPhysical call so the frame becomes 0x28; check the arg4 read from caller slot 0x38 before changing the poll loop.",
-  "by": "claude-haiku-61",
-  "created_at": 1797418549.547272,
-  "score_before": 3237,
-  "score_after": 3237,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
  },
  {
   "function": "__osLeoResume",
@@ -132017,5 +131836,186 @@
   "score_before": 914,
   "score_after": 914,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0adb7f16b9242ffa16f0f0ed463620aae8ee7b3ac8945adbeca022c11cab21eb"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Tried plain C (score 4343), address-taken arg homes (4132), local status var loop (4703), pointer to D_A4600010 (4645). None reach the target frame: target is 0x28 with ra/s0/s1 saved, all four arg regs stored to the caller home slots (0x28-0x34), and arg1 kept in s1 across the jal. Candidates keep a 0x18 frame with spills inside it. Saved best (1959) remains the best and is a permuter artifact. Next step: find a source shape that keeps arg1 live across the osVirtualToPhysical call (e.g. use arg1 after the call in both branches via a merged tail) to force s1 and the 0x28 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796609985.6073558,
+  "score_before": 3616,
+  "score_after": 3616,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2827 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3824 under its own settings (the saved C: 1959); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474213.1001039,
+  "score_before": 1959,
+  "score_after": 2827
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Not matched. Target (65 insns, frame 0x28): saves ra(0x1c), s0(0x14), s1(0x18); stores all four reg args to home slots 0x28..0x34 at entry; polls D_A4600010 with lw s0 / andi 3 loop (do-while after an initial test); jal osVirtualToPhysical(a3); then D_A4600004 = (*(arg0+0xC) | arg2) & 0x1FFFFFFF; switch-like on arg1 (0 -> D_A460000C = arg4-1 and return 0; 1 -> D_A4600008 = arg4-1, return 0; else return -1). arg4 is a stack arg at 0x38. Tried: plain C (4724), volatile poll with int-pointer home hacks (4676, saved best 1959/rechecked 2499). Candidates build a 0x18 frame with spills, not 0x28 with s0/s1 kept live. Next step: force the 0x28 frame by making arg1 live across the jal (store it in a local read after the call) and the status poll use a callee-saved local s0; redraft with the volatile D_A4600010 declared as a u32 register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796685490.554723,
+  "score_before": 3616,
+  "score_after": 3616,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Not matched. Two fresh rewrites this session: plain while/switch C scored 4204 (rev 6de6a8242d17feb49592); status-local do-while with &arg0..&arg3 address-taken homes scored 4281 (rev 97cd379eaf99f3cf7a37). Both have frame 0x18 with ra at 0x14, while target has frame 0x28, ra at 0x1c, s0 at 0x14, s1 at 0x18, and all four a0-a3 stored to home slots 0x28..0x34 at entry. Target reloads arg0/arg2/arg4 from the stack after the jal and keeps s0 for the poll loop. Address-taking args did not produce the 0x28 frame. Saved best (1959, from earlier sessions) remains the best. Next step: try a version where arg0..arg3 are live across the jal (e.g., read *(arg0+0xC) into a local before the call and keep arg1 in a local used only after the call) to see whether IDO then allocates the 0x28 frame with s0/s1 saved.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796698134.678237,
+  "score_before": 3616,
+  "score_after": 3616,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Not matched. Target frame 0x28: saves ra(0x1c), s0(0x14), s1(0x18); stores a0-a3 to caller home slots 0x28..0x34 at entry; poll of D_A4600010 via lw s0 with andi/bnez loop; after jal osVirtualToPhysical(arg3) it reloads arg0/arg2/arg3/arg1 from homes (arg1 into s1 via lw 0x2c) and arg4 from 0x38. Tried this session (all worse than saved_best 1959): plain non-volatile C 5946 (frame 0x18, args in a-regs); all params volatile 5224 (frame 0x18, no s-saves); volatile on arg0/1/2/3/4 via &-free form 5058; local status poll var 6124. None produced the 0x28 frame or the home-slot reloads. Hypothesis: the args are being kept in memory across the call (IDO spill to home), which is not triggered by plain or volatile params; try address-taken homes with the s0/s1 live across call (e.g. poll value stored to a local used after the call) and check whether the frame grows. Next step: find a source shape that forces 3 callee-saved regs (s0 poll value, s1 arg1) with 0x28 frame before tuning operand order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767005.9765341,
+  "score_before": 3616,
+  "score_after": 3616,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Not matched. Plain C (extern volatile s32 D_A4600010; status local; do-while poll; if/else-if on arg1 with arg4-1 stores; return 0/-1) scores 4554-4694; the saved best 1959 (older source) remains. Target frame is 0x28 (ra 0x1c, s0 0x14, s1 0x18, a0-a3 stored to caller homes 0x28..0x34 at entry, arg4 read from 0x38). My C gets frame 0x18 or 0x20 depending on locals; adding an unused s32 pad[2] only moved stack offsets (4399), so the 8 extra locals bytes are still unexplained. Target loads D_A4600010 as lui t6 + lw s0 (s0 is the poll value, kept live), then after jal it reloads arg3 from 0x34 for the call, arg0 from 0x28, arg2 from 0x30, then arg1 into s1 from 0x2C for the switch. Next step: make arg1 live across the call (e.g. read arg1 only after osVirtualToPhysical) and try a local s32 status declared with the poll loop written as while(D_A4600010 & 3){} so IDO keeps s0 as the poll register; then check frame size with compile_patch on the local declarations.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781846.111846,
+  "score_before": 3616,
+  "score_after": 3616,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context budget). Saved best 1959 (older source) is the start; the current draft fails to compile (undefined D_A46000xx symbols and a volatile/repair-home hack). Previous notes: target frame 0x28 saves ra/s0/s1, stores a0-a3 to caller homes at entry, polls D_A4600010 with an andi/bnez loop, reloads args from homes after jal osVirtualToPhysical(arg3). Next step: declare the D_A46000xx registers as extern volatile s32 in the header and rewrite the poll loop before the osVirtualToPhysical call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807129.353997,
+  "score_before": 1959,
+  "score_after": 1959
+ },
+ {
+  "function": "func_80248C50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Current draft has undefined D_A46000xx symbols and repair-home hacks; saved best 1959 (older source). Next step: write plain C with extern volatile s32 D_A4600000..0x10 declared once in the header and judge it with compile_and_diff; the earlier plain-C attempt scored 3616-4694, so the frame size (0x28) is the first thing to fix.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808169.518053,
+  "score_before": 1959,
+  "score_after": 1959
+ },
+ {
+  "function": "func_80248C50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for context budget. Current draft fails to compile (undefined D_A46000xx symbols, repair-home hacks). The earlier plain-C attempt scored 3616-4694; saved best 1959 is from an older source. Target: frame 0x28, saves ra/s0/s1, stores a0-a3 to caller homes on entry, polls D_A4600010 with an andi/bnez loop, then writes D_A4600000 (osVirtualToPhysical of arg3), D_A4600004 ((arg0+0xC)|arg2)&0x1FFFFFFF, and D_A4600008 or D_A460000C = arg4-1 depending on arg1 (switch-like), returning 0 or -1 for default. Next step: declare the D_A46000xx registers once as volatile s32 globals in the shared header (not as undefined symbols in the C), keep the poll loop as a while on the volatile, and judge with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829426.344733,
+  "score_before": 1959,
+  "score_after": 1959
+ },
+ {
+  "function": "func_80248C50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best this session: 4737 (revision 849cd2de7b0213c3775d, plain C with extern volatile D_A46000xx, status var do-while loop, and &argN address-taking). Saved best still 1959 from older repair-home source. Remaining differences: target frame is 0x28 with a0-a3 homes stored at sp+0x28..0x34, saved ra/s0/s1, and 5th arg reloaded from 0x38; candidate frame is 0x18 with no s0/s1 saves, so the arg-home spill and s-register allocation are missing. Taking &argN did not change frame size. Volatile args gave 4787 and a frame 0x18 too. Tried compile_variants (3 patches: extra &arg4 block, reload arg1 via pointer, return via *h2*0): all 4737, no change. Next step: start from saved best 1959 (not the 4737 candidate) and find what forces s0/s1 to be saved across the call, e.g. keep arg1 live past osVirtualToPhysical in a s1 variable.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835800.6303098,
+  "score_before": 1959,
+  "score_after": 1959
+ },
+ {
+  "function": "func_80248C50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). Saved best 1959 (older repair-home source); best plain-C attempt 4737 at rev 849cd2de7b0213c3775d, which uses extern volatile D_A46000xx and a status-var do-while poll loop. Current draft fails to compile (undefined D_A46000xx symbols; declare them as extern volatile s32 at file scope). Target: frame 0x28, saves ra/s0/s1, stores a0-a3 to caller homes on entry, polls D_A4600010 with andi/bnez. Next step: restore the 4737 revision, then drop the repair-home hacks in favour of &argN address-taking.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840055.335949,
+  "score_before": 1959,
+  "score_after": 1959
+ },
+ {
+  "function": "func_80248C50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget reached). Best known: 4737 (rev 849cd2de7b0213c3775d, per prior handoff); saved best 1959. Next step: start from rev 849cd2de7b0213c3775d, make the four D_A46000xx externs file-scope `extern volatile s32`, and compare the frame (0x28, a0-a3 homes at sp+0x28..0x34).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075870.188122,
+  "score_before": 1959,
+  "score_after": 1959
+ },
+ {
+  "function": "func_80248C50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget reached. Current draft fails to compile (undefined D_A46000xx symbols). Saved best 1959; best plain-C attempt 4737 at rev 849cd2de7b0213c3775d (extern volatile D_A46000xx, status-var do-while poll loop). Next step: start from rev 849cd2de7b0213c3775d, declare D_A4600000..D_A4600010 at file scope as extern volatile s32, and compare the frame (0x28, a0-a3 homes at sp+0x28..0x34).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084223.4639082,
+  "score_before": 1959,
+  "score_after": 1959
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Not matched; saved best 1959 stands. Target is a PI/DMA-register routine: poll D_A4600010 (&3) with s0 as the loop value; osVirtualToPhysical(a3) -> D_A4600000; D_A4600004 = (*(a0+0xC) | a2) & 0x1FFFFFFF; switch on a1 (0 -> D_A460000C = a4-1, 1 -> D_A4600008 = a4-1, else return -1); return 0. Frame 0x28 saves ra, s0, s1 and all four register args at 0x28..0x34, 5th arg at 0x38. Tried clean C with file-scope extern volatile s32 D_A46000xx (declared in the source): scores 4871 (raw-address volatile, no s0/s1) and 5129 (status variable, do/while poll). Both lose the frame: IDO gives a 0x18 frame with no s0/s1 and no arg homes. Next step: the frame needs address-taken args (the earlier __repair_home = &argN hack in the 1959 draft) plus s0 as the poll variable and s1 holding arg1 across the osVirtualToPhysical call; start from the 1959 candidate and only fix the compile errors (undefined D_A46000xx) by declaring them at file scope as extern volatile s32.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085217.138769,
+  "score_before": 3616,
+  "score_after": 3616,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Not matched; saved best 1959 stands. Clean C (5 params, do-while poll on D_A4600010 &3, switch on arg1) scores 4779 under its own profile; frame is 0x28 (ours 0x18), and the target spills all four register args (a0-a3 at 0x28..0x34) plus a 5th at 0x38, so the args must be taken by address or declared as a struct to force that spill. Next step: force the four register-arg spills (e.g. take &arg0..&arg3 as the earlier attempt did) and fix the frame to 0x28 before touching the poll loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797191367.805453,
+  "score_before": 3616,
+  "score_after": 3616,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Third variant (s1 = arg1 held across the call, s0 poll local) scored 3237: frame 0x20, still no s0/s1 saves at the right slots, and the poll loop is bnel-shaped instead of the target's beqz. Earlier clean variants: 3639 and 3242. Saved best 1959 stands. Next step: make the poll a while loop with s0 assigned directly from D_A4600010 at loop head (target: lui t8 / lw s0 at the top of the call sequence), and get the frame to 0x28 by keeping s0 and s1 both live across osVirtualToPhysical.",
+  "by": "claude-haiku-60",
+  "created_at": 1797197320.221134,
+  "score_before": 3616,
+  "score_after": 3237,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Not matched. Best this session 4982 (address-taken args); clean forms 5439; saved best 1959 stands. Three compiles tried the poll as do-while, while(1)+break, and an &arg hack; none got the target's frame (0x28, ra@0x1c, s0@0x14, s1@0x18, all four register args spilled at 0x28..0x34). The candidate's frame is 0x18 and it recomputes the poll address each time. Next step: make the frame match first, e.g. keep arg1 live across the osVirtualToPhysical call (use it after the call, as the switch value) so IDO saves s1, and keep the poll pointer `status` live across the call so s0 is saved; then fix the poll load to `lw $s0, D_A4600010` at the top.",
+  "by": "claude-haiku-61",
+  "created_at": 1797345444.390909,
+  "score_before": 3237,
+  "score_after": 3237,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Not matched (claude-haiku-61). Best this session: while(1){ s0=D_A4600010; if(!(s0&3)) break; } form scores 4048 (saved best 1959 stands). Earlier: plain do-while-after-if 4703; all-volatile params 4756. All builds get frame 0x18 with only ra/s0 spilled; target frame 0x28 with ra@0x1c, s0@0x14, s1@0x18 and all four register args stored to 0x28..0x34 at entry, later arg uses reloaded from those slots (arg3 via lw 0x34 in jal delay slot, arg1 via lw 0x2c, stack arg4 via lw 0x38). Address-taken and __repair_home variants (earlier sessions) gave 4982. Next step: find what makes IDO reserve the 16-byte arg home area and spill all four register args for this 5-arg non-leaf function; the poll's s0 should be the first thing after the spills (target: lui t6 / lw s0 after sw s0,0x14). Do not tune the tail (switch/return) until the frame matches.",
+  "by": "claude-haiku-61",
+  "created_at": 1797376671.285247,
+  "score_before": 3237,
+  "score_after": 3237,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Session 7 (claude-haiku-61): not matched; saved best 1959 stands (rev 195e7f5b43f4df25cb27). Three more shapes this claim, all worse: while-loop poll with local status 4204; status-reread form 4738; if-chain on arg1 with s32 status 4738. Every candidate gets frame 0x18 and reloads args from the wrong slots; the target frame is 0x28 with ra@0x1c, s0@0x14, s1@0x18, and it stores a0..a4 at 0x28..0x38 at entry. The target also keeps the poll value in $s0 across the osVirtualToPhysical call path. Explicit reason for release: local edits have not moved the frame in four compiles. Next step: force the entry spill by taking the address of all params (int *h = &arg0 ...) and keep the poll value in a callee-saved local that is live past the call; then retune the switch.",
+  "by": "claude-haiku-61",
+  "created_at": 1797395065.047695,
+  "score_before": 3237,
+  "score_after": 3237,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Not matched; saved best 1959 stands. The control flow is now clear and matches: volatile poll `s0 = D_A4600010; if (s0&3) do { s0 = D_A4600010; } while (s0&3);`, then D_A4600000 = osVirtualToPhysical(arg3); D_A4600004 = (arg0[3] | arg2) & 0x1FFFFFFF; switch(arg1) { 0: D_A460000C = arg4-1; 1: D_A4600008 = arg4-1; default: return -1 }; return 0. Arg4 is read from the caller slot 0x38. My straight-C draft scores 4034: the frame is 0x18 instead of 0x28 with ra at 0x1c, s0 at 0x14, s1 at 0x18, and all four register args stored to 0x28..0x34 at entry, with later uses reloaded from those homes (arg1 kept in s1 across the call). Next step: reproduce the entry spills of a0..a3 with the parameters declared through a struct or an array of s32 so that IDO keeps each arg's home (0x28..0x34), then reload arg3 from 0x34 for the osVirtualToPhysical call.",
+  "by": "claude-haiku-61",
+  "created_at": 1797416217.154845,
+  "score_before": 3237,
+  "score_after": 3237,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_80248C50",
+  "text": "Stopping for this session at my effort budget. Not matched; saved best 1959 stands (rev 195e7f5b43f4df25cb27). The straight-C rewrite (rev 30e2f2b026aea6a84ab8) scored 4068: frame 0x18 and no s0/s1 saves, against the target's 0x28 frame (ra@0x1c, s0@0x14, s1@0x18, a0..a3 stored at 0x28..0x34 on entry). Next step: start from the saved 1959 C, and make s0 and s1 both live across the osVirtualToPhysical call so the frame becomes 0x28; check the arg4 read from caller slot 0x38 before changing the poll loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418549.547272,
+  "score_before": 3237,
+  "score_after": 3237,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
  }
 ]
