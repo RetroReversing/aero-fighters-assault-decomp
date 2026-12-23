@@ -11646,15 +11646,6 @@
   "score_after": 9103
  },
  {
-  "function": "func_802E2164",
-  "text": "Best candidate 4b80e52737c7b0dd6175 scores 1876 (92.7%), not matched. Mismatch: target keeps arg0 in $s0 and reloads 0xD8 as `lw $a1,0xd8($s0)` before jal func_803185F8; candidate uses `lw $a0,0xd8($a0)`. Stack slot for sp3C is 0x3c in target vs 0x24 in candidate (frame layout off by 0x18). Target uses float 2.0f/1.0f/200.0f literals (lui 0x4000, 0x3f80, 0x4348); candidate has double promotions (cvt.d.s, add.d), so replacing `2.0`/`1` with `2.0f`/`1.0f` in the `if (((sp3C - 1) < ((sp34 * 2.0) - 1)) ...` line is needed. Tried float-literal variants of that line: all worse (4515-4630), so the structure around them is the bigger problem. Next step: restructure the entry/local declarations so sp3C/sp34 land at the target stack slots (0x3c, etc.), then fix literals with f suffixes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657275.611277,
-  "score_before": 1876,
-  "score_after": 1876,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
- },
- {
   "function": "func_802CDC88",
   "text": "Best candidate 302d9a1d89fcdba06884, score 3499 (86.7%), not matched. Frame now 0xc8 with `s32 spX[12];` pad (matches addiu -0xc8). Matrix `f32 sp74[16]` is at sp+0x74 (target), and the spA4 values are sp74[12..14] (the target's 0xa4..0xac are the matrix's translation row), so write them as sp74[12]=-3296, [13]=350, [14]=410 (not a separate array). spC0 (func_80318490 result, f32) must sit at 0xC0 and spC4 (u8*) at 0xC4, after the matrix; currently they land at 0x54/0x44. Tried: moving spC0/spC4 declarations before sp74 (compile error from duplicate decl; a clean retest was not done) and reordering sp30/sp70 (worse, 3519). Remaining diffs: saved-reg store order (target sw ra,0x24 then sw s0,0x20; candidate reverse), `lh` of 0x284 loaded once in target (v0) vs twice in candidate, and target 'addiu $at,$zero,1' cases. Next step: place `f32 spC0; u8 *spC4;` before sp74 with the duplicate declaration removed (one edit that deletes the old spC0 line), then check whether spC0 lands at 0xC0 and fix the flag load.",
   "by": "api-claude-haiku-5-5-20",
@@ -29402,15 +29393,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:688524173c732b88f06c8a410676678abefa3e85eb01811e40ecfceb7408c22b"
  },
  {
-  "function": "func_802E2164",
-  "text": "Best candidate 330692ec2c08c0afc19f scores 1771 (not matched). Remaining issues: (1) stack: target keeps sp3C at 0x3c($sp) (spilled right after jal func_803185F8), candidate puts it at 0x24; reordering the sp* local declarations did not change this (tried 3 orders, scores 1773-1783). (2) float literals: target uses float 2.0f/1.0f (lui 0x4000, mul.s, c.lt.s $f2,$f16) for `(sp3C - 1.0f) < (sp34 * 2.0f)`; switching the condition to float literals gave 4410 (worse), so the double-promoted form ((sp3C-1)<((sp34*2.0)-1)) currently scores best; the target's condition may be `(sp3C - 1.0f) < (sp34*2.0f)` with no trailing -1, but the other code paths need checking. Next step: try the float-literal condition together with a frame change (e.g. local temp for sp3C declared before the others, or a different order of the temp_fa1/sp38 locals), and verify with last_diff on the stack-offset rows first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794729.84851,
-  "score_before": 1771,
-  "score_after": 1771,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
- },
- {
   "function": "func_802CDC88",
   "text": "Best candidate f4de22c2fcd75616377f scores 2954 (not matched). Differences: stack layout (target: spC4 at 0xc4, spC0 at 0xc0, sp74[16] at 0x74, sp70 at 0x70, sp30 at 0x30, ra at 0x24, s0 at 0x20, frame 0xc8; candidate puts spC4 at 0x44, spC0 at 0x54, sp74 at 0x58). Tried: reordering local declarations (3 orders) -> 2954 unchanged; spX pad sizes 8/16/none -> 2974 / 2974 / worse. Target also saves ra before s0 (candidate saves s0 first). Next step: find which local IDO places at the frame top (0xc0/0xc4); try making spC0/spC4 the only locals after sp74 with the pad removed, or give sp74 a different element type (e.g. Mtx-like float[4][4] with the same 0x40 size) to change the allocation order.",
   "by": "api-claude-haiku-5-5-20",
@@ -37872,14 +37854,6 @@
   "created_at": 1796819620.417092,
   "score_before": 1805,
   "score_after": 1805
- },
- {
-  "function": "func_802E2164",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget); released unchanged. Starting point: best 1771 at 330692ec2c08c0afc19f. Next step: fix sp3C stack slot (target 0x3c, candidate 0x24) and float literal operands (2.0f, 1.0f, 200.0f as lui immediates).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819631.847902,
-  "score_before": 1771,
-  "score_after": 1771
  },
  {
   "function": "func_802CDC88",
@@ -48632,14 +48606,6 @@
   "score_after": 2105
  },
  {
-  "function": "func_802E2164",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near end of session; no compile by me. Best saved rev 330692ec2c08c0afc19f (score 1771). Known issues from prior notes: sp3C should sit at 0x3c(sp) right after jal func_803185F8 (candidate puts it at 0x24; reordering declarations did not change it); float literals 2.0f/1.0f/200.0f need real f32 constants (the draft has `(sp34 * 2.0)` double literals and `(0, 1.0f)` comma expressions that should be cleaned up). Next step: rewrite the float expressions with f32 literals first, then retune the sp3C declaration position.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848055.4118621,
-  "score_before": 1771,
-  "score_after": 1771
- },
- {
   "function": "func_802CDC88",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near end of session; no compile by me. Best saved rev f4de22c2fcd75616377f (score 2954). Stack-layout mismatch: target spC4 at 0xc4, spC0 at 0xc0, sp74[16] at 0x74, sp70 at 0x70, sp30 at 0x30, ra at 0x24, s0 at 0x20, frame 0xc8; candidate puts spC4 at 0x44, spC0 at 0x54, sp74 at 0x58. Declaration reorders (3) and spX pad sizes 8/16/none did not fix it. Next step: try a spX size of 0x30 or 0x2C (the gap between sp30 and sp70 suggests a larger array), and check whether the 0x34..0x6F area is one local block.",
   "by": "api-claude-haiku-5-5-20",
@@ -53318,14 +53284,6 @@
   "score_after": 1995
  },
  {
-  "function": "func_802E2164",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session; no compile by me. Released unchanged. Best saved revision 330692ec2c08c0afc19f (score 1771) is the starting point; the draft has the bad `(0, 5.0f)` comma-expression constants and `(2.0f * 1.0f)` float forms that should be plain literals. Next step: compile 330692ec2c08c0afc19f, then fix sp3C to land at 0x3c(sp) right after the jal func_803185F8, and replace the comma-expression constants with plain f32 literals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863151.438159,
-  "score_before": 1771,
-  "score_after": 1771
- },
- {
   "function": "func_802CDC88",
   "text": "Still unmatched; best remains saved rev f4de22c2fcd75616377f (score 2954). Tried this session: spX[12] vs spPad[4] added (2974), spX[8]/[16]/[2]/[4] (2974 or 2954), reordering declarations (sp30 first, spX[3] placed after sp74, etc.: 2974). Frame is 0xd8 with pad vs target 0xc8; scalar placement: target sp30@0x30, sp70@0x70, sp74@0x74..0xB3, spC0@0xC0, spC4@0xC4, ra@0x24, s0@0x20. Target also starts with `move $s0,$a0` before the first jal and loads a1 from 0x280($a0) (candidate uses $s0), so the prologue scheduling differs too. Next step: try spX[3] (12 bytes) declared AFTER sp74 with the other arrays arranged so that 0xB4..0xBF is the gap, and check whether IDO places sp74 at 0x74 when no other 0x40-0x73 locals exist (e.g. remove spX entirely and check the frame size first).",
   "by": "api-claude-haiku-5-5-20",
@@ -57434,14 +57392,6 @@
   "created_at": 1796875061.7237508,
   "score_before": 1995,
   "score_after": 1995
- },
- {
-  "function": "func_802E2164",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: this session is ending for capacity, so I released without a compile. The current draft has bad constants: the comma expressions (0, 5.0f), (0, 1.0f) and (2.0f * 1.0f) should be plain f32 literals. Better starting point: saved best rev 330692ec2c08c0afc19f (score 1771). Next step: compile that revision, fix the constants, then place sp3C at 0x3c(sp) right after the jal func_803185F8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875068.5636532,
-  "score_before": 1771,
-  "score_after": 1771
  },
  {
   "function": "func_802CDC88",
@@ -65786,15 +65736,6 @@
   "score_after": 7229
  },
  {
-  "function": "func_802E2164",
-  "text": "Not matched. Best stays saved_best 330692ec2c08c0afc19f / 656ee9a30bdc4166988c (score 1771). Tried this session: (0,5.0f)->5.0f (1776, worse); whole-line float literals (sp3C-1.0f, sp34*2.0f-1.0f) scored 4535; mixed (sp3C-1) < (sp34*2.0f-1) scored 2075, all worse than 1771. Remaining diffs: stack slot target 0x3c(sp) vs ours 0x24(sp) for the spill of func_80317E40 result (needs stack padding/local layout change); register allocation throughout; target uses float constants 0x4000 (2.0f) and 0x4348 (200.0f) with mul.s, while the double-promotion (cvt.d.s) appears when the subtraction has a double operand. Next step: from saved_best, change only the 2.0 expression in the sp34 check to a float-typed local (e.g. f32 two = 2.0f; sp34 * two) and try the sp3C spill slot by adding a 4-byte-or-larger local declared before sp34 to move the spill to 0x3c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012752.155405,
-  "score_before": 1771,
-  "score_after": 1771,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
- },
- {
   "function": "func_802F1444",
   "text": "Not matched. Tried a cleaned rewrite (rev e81cb057ef758da030e7, score 25426, worse than saved 18441): replaced the 6 if-chains with a static helper `pick()`, which is not a real symbol and fails to link. Helper must be inlined, as the target has no call there. Structure still to fix: the target is ~269 insns with a 0x60-byte frame (saved best has 0x68). The first block copies 0x30 bytes from D_803285F4 into a stack array (lw/sw loop, 12 words). Each D_80348B6D/B7F/B87/B8F/B97 byte-value chain maps 1,2,4,8,0x10,0x20 to D_80329044 offsets 0,8,4,0xC,0x10,0x14 (value 4 -> offset 4, 1 -> 0), with a default that reads the stack slot sp2C. Next step: write every chain inline as an explicit if-else, check the frame size with the 0x60 prologue, then fix the register allocation.",
   "by": "api-claude-haiku-5-5-20",
@@ -71473,14 +71414,6 @@
   "score_after": 7229
  },
  {
-  "function": "func_802E2164",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget used). Nothing new tested. Start from saved best revision 330692ec2c08c0afc19f (score 1771), not this draft. The draft's comma expressions (0, 5.0f), (0, 1.0f) and (2.0f * 1.0f) should be plain f32 literals; the whole-line float-literal variants were worse (4535, 2075). Remaining diff: the stack slot for the func_80317E40 spill is 0x3c(sp) in the target but 0x24(sp) in ours (needs stack padding or local layout). Next step: fix the frame layout first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032843.9655309,
-  "score_before": 1771,
-  "score_after": 1771
- },
- {
   "function": "func_802F1444",
   "text": "Not matched. Rewrote as nested else-if chains (no helper): Tbl30 struct copy of D_803285F4 (0x30 bytes, copied in target before the 1.0 constant load), chains on D_80348B6D[arg3], D_8032AA80 (0xE -> arg0->0x1BC 6/7 dispatch, 0xD -> B97 chain, else tbl[func_8030A36C(arg3)]), D_80348B7F/8F/87/97 chains. Each chain's innermost default keeps previous s0 (only the first chain's default reads uninitialised 0x2C slot). Score 25374 (saved best 18441 from older draft). Frame is 0x68 vs target 0x60 (my locals too large: sp2C + 0x30 tbl; need exact local layout). Target also hoists lui 0x3FF00000 for the 1.0 double before the copy; and it loads D_80329044 base once into v1 and uses offsets from it (compiler CSE of the base). Next step: make the frame 0x60 first (try a plain s32 tbl[12] copy loop or drop sp2C and read an uninit local), then fix the copy scheduling; consider compile_and_diff with the chain expressed as one shared base pointer `s32 *base = (s32*)D_80329044;` to match v1 reuse.",
   "by": "api-claude-haiku-5-5-20",
@@ -74742,14 +74675,6 @@
   "score_before": 7284,
   "score_after": 7284,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01666bcf151d46f8d6c5b44a30859e93329f98dbdc702c5a3ab291dc492bc7fd"
- },
- {
-  "function": "func_802E2164",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached after func_802215C8). Start from saved_best 330692ec2c08c0afc19f (score 1771), not the inherited draft. Prior handoff: comma expressions (0, 5.0f) etc. should be plain literals, but those edits were worse (1776, 4535, 2075). Remaining diff is the spill slot for the func_80317E40 result (target 0x3c(sp) vs ours 0x24(sp)); next step: try stack-layout changes by declaring sp3C/temp_fa1 in a different order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041084.9037702,
-  "score_before": 1771,
-  "score_after": 1771
  },
  {
   "function": "func_802F1444",
@@ -93108,15 +93033,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:816668dec21d7ade778e3360a07edbbf011f26bb4f83c4571a40434dce45f037"
  },
  {
-  "function": "func_802E2164",
-  "text": "Not matched; best stays 1771 (saved, rev 656ee9a30bdc). try_local_repairs on that revision (scalar lifetimes, loop-as-goto, signedness, declaration order) gave no improvement; an unsigned `value` field scored 3906. I then added `f32 sp_pad[4];` (rev de3a3182b307) to move the float spill: it scored 1800 and made the frame 0x50 against the target's 0x40, so the pad is the wrong direction. Remaining diff is stack layout: the target's float spill sits at 0x3c($sp) and its frame is 0x40. Next step: count the locals that spill in the target (sp34/sp38/sp2C/sp20/sp3C and the float temps) and shrink the frame to 0x40 by dropping the pad, then re-check the spill offsets before touching registers. Do not start from the m2c draft.",
-  "by": "claude-haiku-61",
-  "created_at": 1797283738.81794,
-  "score_before": 1771,
-  "score_after": 1771,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
- },
- {
   "function": "func_802CDC88",
   "text": "Not matched. Best is still revision f555eb8c989e1c7bd257 at 2944 (candidate with spX[12] pad, frame likely 0xc8 but sp74 at 0x80 instead of 0x74). Tried: spX[15] -> 2974 (frame 0xd0); spX removed -> 2974 (frame 0x98). Frame-size scaling suggests the 48-byte pad (spX[12]) is needed for the 0xc8 frame, so the remaining gap is slot placement: target has sp30 at 0x30, a 60-byte gap at 0x34..0x6f, sp70 at 0x70, sp74 at 0x74. Next step: keep spX[12] and find the declaration order that puts sp74 at 0x74 (try spX declared before sp74 and before sp30, and sp70 declared after sp74); do not tune registers until the frame and sp74 slot match.",
   "by": "claude-haiku-61",
@@ -99981,15 +99897,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:816668dec21d7ade778e3360a07edbbf011f26bb4f83c4571a40434dce45f037"
  },
  {
-  "function": "func_802E2164",
-  "text": "Not matched. Best stays saved 1771 (rev 656ee9a30bdc). Tried (0,5.0f)->5.0f: 1776, worse. Target frame spill is 0x3c, candidate 0x24. Target emits mul.s/c.lt.s for the `sp3C < 200.0f` branch and an extra sub.s, so the condition/division structure is wrong; local repairs cannot close it. Next step: restore saved best, then rewrite the `(sp3C - 1) < (sp34*2.0 - 1) || sp3C < 200.0f` condition and the sp34 division before touching the spill slot.",
-  "by": "claude-haiku-61",
-  "created_at": 1797389953.201805,
-  "score_before": 1771,
-  "score_after": 1771,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
- },
- {
   "function": "func_802CDC88",
   "text": "Not matched. Best saved 2944 (rev f555eb8c989e1c7bd257). Tried moving spX[12] before sp74 as spX[15]: 2974, worse, frame 0xd0 vs target 0xc8. Remaining diff is stack layout: target puts sp74 at 0x74, spC0 at 0xc0, spC4 at 0xc4, ra at 0x24, s0 at 0x20; candidate puts sp74 at 0x80 and pad elsewhere. Also the target saves ra before s0 and loads the pointer before the arg0 move. Next step: from saved best, find a pad size giving frame 0xc8 with sp74 at 0x74 (candidate puts it at 0x80 when the pad is spX[12]), then fix the spill order.",
   "by": "claude-haiku-61",
@@ -104107,15 +104014,6 @@
   "created_at": 1797405685.985781,
   "score_before": 8423,
   "score_after": 8423
- },
- {
-  "function": "func_802E2164",
-  "text": "Not matched; releasing without a match. Tried: full-body rewrite (hoisted locals, plain if/else clamps, `var_v0 ? var_v0 : -var_v0`, raw s32 offsets) scored 4286, worse than the saved best 1771. Frame 0x50 vs target 0x40 (a1/a2 spill at 0x54/0x58 vs target 0x44/0x48); target loads D_8032AA78/D_8032AA7C via lui %hi + lwc1, the rewrite builds 0x3e80/0x3f80 immediates. Cannot get closer in this session without restarting from the saved best (rev 656ee9a30bdc, the __repair_field_30 form). Next step: start from that saved best and shrink the frame by scoping the sp34/sp38/sp2C/sp20 locals so the frame drops 0x50 -> 0x40 before touching the condition at line 36.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405721.71965,
-  "score_before": 1771,
-  "score_after": 1771,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
  },
  {
   "function": "func_802CDC88",
@@ -132361,5 +132259,107 @@
   "score_before": 1152,
   "score_after": 1152,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cb0c6927742e6e240018613acc6b9bed078bb57ee54a68ac6e651753b67abe10"
+ },
+ {
+  "function": "func_802E2164",
+  "text": "Best candidate 4b80e52737c7b0dd6175 scores 1876 (92.7%), not matched. Mismatch: target keeps arg0 in $s0 and reloads 0xD8 as `lw $a1,0xd8($s0)` before jal func_803185F8; candidate uses `lw $a0,0xd8($a0)`. Stack slot for sp3C is 0x3c in target vs 0x24 in candidate (frame layout off by 0x18). Target uses float 2.0f/1.0f/200.0f literals (lui 0x4000, 0x3f80, 0x4348); candidate has double promotions (cvt.d.s, add.d), so replacing `2.0`/`1` with `2.0f`/`1.0f` in the `if (((sp3C - 1) < ((sp34 * 2.0) - 1)) ...` line is needed. Tried float-literal variants of that line: all worse (4515-4630), so the structure around them is the bigger problem. Next step: restructure the entry/local declarations so sp3C/sp34 land at the target stack slots (0x3c, etc.), then fix literals with f suffixes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657275.611277,
+  "score_before": 1876,
+  "score_after": 1876,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
+ },
+ {
+  "function": "func_802E2164",
+  "text": "Best candidate 330692ec2c08c0afc19f scores 1771 (not matched). Remaining issues: (1) stack: target keeps sp3C at 0x3c($sp) (spilled right after jal func_803185F8), candidate puts it at 0x24; reordering the sp* local declarations did not change this (tried 3 orders, scores 1773-1783). (2) float literals: target uses float 2.0f/1.0f (lui 0x4000, mul.s, c.lt.s $f2,$f16) for `(sp3C - 1.0f) < (sp34 * 2.0f)`; switching the condition to float literals gave 4410 (worse), so the double-promoted form ((sp3C-1)<((sp34*2.0)-1)) currently scores best; the target's condition may be `(sp3C - 1.0f) < (sp34*2.0f)` with no trailing -1, but the other code paths need checking. Next step: try the float-literal condition together with a frame change (e.g. local temp for sp3C declared before the others, or a different order of the temp_fa1/sp38 locals), and verify with last_diff on the stack-offset rows first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794729.84851,
+  "score_before": 1771,
+  "score_after": 1771,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
+ },
+ {
+  "function": "func_802E2164",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget); released unchanged. Starting point: best 1771 at 330692ec2c08c0afc19f. Next step: fix sp3C stack slot (target 0x3c, candidate 0x24) and float literal operands (2.0f, 1.0f, 200.0f as lui immediates).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819631.847902,
+  "score_before": 1771,
+  "score_after": 1771
+ },
+ {
+  "function": "func_802E2164",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near end of session; no compile by me. Best saved rev 330692ec2c08c0afc19f (score 1771). Known issues from prior notes: sp3C should sit at 0x3c(sp) right after jal func_803185F8 (candidate puts it at 0x24; reordering declarations did not change it); float literals 2.0f/1.0f/200.0f need real f32 constants (the draft has `(sp34 * 2.0)` double literals and `(0, 1.0f)` comma expressions that should be cleaned up). Next step: rewrite the float expressions with f32 literals first, then retune the sp3C declaration position.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848055.4118621,
+  "score_before": 1771,
+  "score_after": 1771
+ },
+ {
+  "function": "func_802E2164",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session; no compile by me. Released unchanged. Best saved revision 330692ec2c08c0afc19f (score 1771) is the starting point; the draft has the bad `(0, 5.0f)` comma-expression constants and `(2.0f * 1.0f)` float forms that should be plain literals. Next step: compile 330692ec2c08c0afc19f, then fix sp3C to land at 0x3c(sp) right after the jal func_803185F8, and replace the comma-expression constants with plain f32 literals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863151.438159,
+  "score_before": 1771,
+  "score_after": 1771
+ },
+ {
+  "function": "func_802E2164",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: this session is ending for capacity, so I released without a compile. The current draft has bad constants: the comma expressions (0, 5.0f), (0, 1.0f) and (2.0f * 1.0f) should be plain f32 literals. Better starting point: saved best rev 330692ec2c08c0afc19f (score 1771). Next step: compile that revision, fix the constants, then place sp3C at 0x3c(sp) right after the jal func_803185F8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875068.5636532,
+  "score_before": 1771,
+  "score_after": 1771
+ },
+ {
+  "function": "func_802E2164",
+  "text": "Not matched. Best stays saved_best 330692ec2c08c0afc19f / 656ee9a30bdc4166988c (score 1771). Tried this session: (0,5.0f)->5.0f (1776, worse); whole-line float literals (sp3C-1.0f, sp34*2.0f-1.0f) scored 4535; mixed (sp3C-1) < (sp34*2.0f-1) scored 2075, all worse than 1771. Remaining diffs: stack slot target 0x3c(sp) vs ours 0x24(sp) for the spill of func_80317E40 result (needs stack padding/local layout change); register allocation throughout; target uses float constants 0x4000 (2.0f) and 0x4348 (200.0f) with mul.s, while the double-promotion (cvt.d.s) appears when the subtraction has a double operand. Next step: from saved_best, change only the 2.0 expression in the sp34 check to a float-typed local (e.g. f32 two = 2.0f; sp34 * two) and try the sp3C spill slot by adding a 4-byte-or-larger local declared before sp34 to move the spill to 0x3c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012752.155405,
+  "score_before": 1771,
+  "score_after": 1771,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
+ },
+ {
+  "function": "func_802E2164",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget used). Nothing new tested. Start from saved best revision 330692ec2c08c0afc19f (score 1771), not this draft. The draft's comma expressions (0, 5.0f), (0, 1.0f) and (2.0f * 1.0f) should be plain f32 literals; the whole-line float-literal variants were worse (4535, 2075). Remaining diff: the stack slot for the func_80317E40 spill is 0x3c(sp) in the target but 0x24(sp) in ours (needs stack padding or local layout). Next step: fix the frame layout first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032843.9655309,
+  "score_before": 1771,
+  "score_after": 1771
+ },
+ {
+  "function": "func_802E2164",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached after func_802215C8). Start from saved_best 330692ec2c08c0afc19f (score 1771), not the inherited draft. Prior handoff: comma expressions (0, 5.0f) etc. should be plain literals, but those edits were worse (1776, 4535, 2075). Remaining diff is the spill slot for the func_80317E40 result (target 0x3c(sp) vs ours 0x24(sp)); next step: try stack-layout changes by declaring sp3C/temp_fa1 in a different order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041084.9037702,
+  "score_before": 1771,
+  "score_after": 1771
+ },
+ {
+  "function": "func_802E2164",
+  "text": "Not matched; best stays 1771 (saved, rev 656ee9a30bdc). try_local_repairs on that revision (scalar lifetimes, loop-as-goto, signedness, declaration order) gave no improvement; an unsigned `value` field scored 3906. I then added `f32 sp_pad[4];` (rev de3a3182b307) to move the float spill: it scored 1800 and made the frame 0x50 against the target's 0x40, so the pad is the wrong direction. Remaining diff is stack layout: the target's float spill sits at 0x3c($sp) and its frame is 0x40. Next step: count the locals that spill in the target (sp34/sp38/sp2C/sp20/sp3C and the float temps) and shrink the frame to 0x40 by dropping the pad, then re-check the spill offsets before touching registers. Do not start from the m2c draft.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283738.81794,
+  "score_before": 1771,
+  "score_after": 1771,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
+ },
+ {
+  "function": "func_802E2164",
+  "text": "Not matched. Best stays saved 1771 (rev 656ee9a30bdc). Tried (0,5.0f)->5.0f: 1776, worse. Target frame spill is 0x3c, candidate 0x24. Target emits mul.s/c.lt.s for the `sp3C < 200.0f` branch and an extra sub.s, so the condition/division structure is wrong; local repairs cannot close it. Next step: restore saved best, then rewrite the `(sp3C - 1) < (sp34*2.0 - 1) || sp3C < 200.0f` condition and the sp34 division before touching the spill slot.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389953.201805,
+  "score_before": 1771,
+  "score_after": 1771,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
+ },
+ {
+  "function": "func_802E2164",
+  "text": "Not matched; releasing without a match. Tried: full-body rewrite (hoisted locals, plain if/else clamps, `var_v0 ? var_v0 : -var_v0`, raw s32 offsets) scored 4286, worse than the saved best 1771. Frame 0x50 vs target 0x40 (a1/a2 spill at 0x54/0x58 vs target 0x44/0x48); target loads D_8032AA78/D_8032AA7C via lui %hi + lwc1, the rewrite builds 0x3e80/0x3f80 immediates. Cannot get closer in this session without restarting from the saved best (rev 656ee9a30bdc, the __repair_field_30 form). Next step: start from that saved best and shrink the frame by scoping the sp34/sp38/sp2C/sp20 locals so the frame drops 0x50 -> 0x40 before touching the condition at line 36.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405721.71965,
+  "score_before": 1771,
+  "score_after": 1771,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
  }
 ]
