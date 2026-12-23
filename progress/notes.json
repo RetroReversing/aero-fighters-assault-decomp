@@ -11792,14 +11792,6 @@
   "score_after": 15495
  },
  {
-  "function": "osPfsAllocateFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile. Looks like a printf-style/format-to-buffer wrapper: argument checks, func_80239120 and func_8023A324 calls, then a 16-entry copy loop and func_80246660. The draft does not compile (Error: \"Unacceptable operand of == or !=\" on the do-while comparing a u16* with sp28C; several pointer-type warnings on &sp8C[0] and &sp18C[0]). Also the 0x0/0x64/0x5C struct fields are guessed. Next step: fix the do-while to compare pointers as (u16 *)&sp28C, use real struct types for arg0, and check the copy-loop and sp6C/sp7C block against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657216.472749,
-  "score_before": 17861,
-  "score_after": 17861
- },
- {
   "function": "math_mtx4RotateAxis",
   "text": "Best stays the saved 652 (restored revision d634094659c1e849f3f0 is the one with the 0x78/0x79/0x7A switch). I tried a simplified 2-case rewrite (revision 3abf77586a7afd7e9e86): it scored 16314 and emits only 102 of 255 instructions, so it is a stub, not a lead. Observed: the target frame is 0x70, my frame is 0x68, so the locals are 8 bytes short (sp20[16] plus the f32 sp6C and the saved args). The target also stores the arg2 byte at 0x7B and reloads it, so the switch variable lives in the frame. Next step: start from the saved 652 C, keep the 0x79 and 0x7A arms, and add an 8-byte spare local (or move sp6C into the frame after sp20) to get the 0x70 frame before tuning the arms.",
   "by": "api-claude-haiku-5-5-20",
@@ -30113,14 +30105,6 @@
   "score_after": 8139
  },
  {
-  "function": "osPfsAllocateFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Candidate (rev c6632b12066088456f23) does not compile: 'Unacceptable operand of == or !=' on the do-while comparing a u16* with sp28C, and several incompatible pointer assignments (&sp8C[0], &sp18C[0]). Also has a bogus __repair_record_arg0 struct and duplicate-return nodes. Next step: discard it and rewrite from get_assembly. It is a format-to-buffer wrapper: argument checks (arg1/arg2 nonzero, flag bit 0 of arg0->field_0), calls func_80239120, func_802452EC, func_802469D0, a 16-entry u16 copy loop (sp18C -> sp8C), and ends with func_80246660. Use the ido-5.3 best (8661) only as a structural reference.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794356.0150468,
-  "score_before": 9062,
-  "score_after": 9062
- },
- {
   "function": "math_mtx4RotateAxis",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; no compile made by me. Inherited saved best is 652 (rev d634094659c1e849f3f0, with the 0x78/0x79/0x7A switch that builds sp20[16] as a 4x4 matrix via copy_matrix). Target frame 0x70 vs ours 0x68, so the locals are 8 bytes short. Next step: keep the saved-best switch and add 8 bytes of local storage (e.g. an extra s32 local or a larger temp) before checking the sp20 offset; the (arg0 - (-0x28)) spelling in the 0x78 case should be normalised to +0x28 (check that it still compiles to the same lw offset). Also, D_80253ED4 is undefined in the current candidate and needs set_global_type or a proper extern.",
   "by": "api-claude-haiku-5-5-20",
@@ -38816,14 +38800,6 @@
   "created_at": 1796819248.679892,
   "score_before": 8139,
   "score_after": 8139
- },
- {
-  "function": "osPfsAllocateFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). The draft does not compile: 'Unacceptable operand of == or !=' at the do-while comparing a u16* with sp28C, and incompatible pointer assignments for &sp8C[0] and &sp18C[0]. It also has a bogus __repair_record_arg0 struct and duplicate-return nodes. Next step: discard it, write a clean C version with sp18C/sp8C as u8 record buffers (s32 arrays of 16 entries, 4-byte records copied as u16 halves), and check the frame size first. Calls: func_80239120, func_8023A324, func_80245404, func_80246660.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819256.843872,
-  "score_before": 9062,
-  "score_after": 9062
  },
  {
   "function": "math_mtx4RotateAxis",
@@ -49831,14 +49807,6 @@
   "score_after": 8139
  },
  {
-  "function": "osPfsAllocateFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Candidate c6632b12066088456f23 does not compile: `while (var_v0_2 != sp28C)` compares u16* with an M2C_UNK, sp18C/sp8C are s32[16] but used as u16/u8 records, and &sp8C[0] assignments are incompatible. Also has a bogus __repair_record_arg0 struct. Next step: discard it and write clean C from the asm: two 16-entry record arrays (u16 x4 per entry copied in a loop until the sp28C end address), then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847940.6573849,
-  "score_before": 9062,
-  "score_after": 9062
- },
- {
   "function": "math_mtx4RotateAxis",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session (budget). Use the saved best (652, revision d634094659c1e849f3f0, with the 0x78/0x79/0x7A switch building sp20[16] as a 4x4 matrix via copy_matrix), not the m2c draft (which references undefined D_80253ED4 and scores 482). Target frame is 0x70 and ours is 0x68, so the locals are 8 bytes short. Next step: add 8 bytes of local storage to the saved best (e.g. an extra s32 pad[2] before sp20 or after it) and check the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -54648,14 +54616,6 @@
   "score_after": 8139
  },
  {
-  "function": "osPfsAllocateFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget), no compile. Inherited m2c candidate does not compile: u16* vs M2C_UNK comparison in the do-while (`var_v0_2 != sp28C`), `&sp8C[0]` and `&sp18C[0]` assigned to u16*/s32* incompatibly, a bogus __repair_record_arg0 struct, and goto/duplicate-return nodes. Structure: argument validation (arg1/arg2 nonzero, arg0 flag bit 0 at offset 0, func_802452EC == 2 check), func_80239120 twice, *arg6 == -1 checks, func_802469D0(arg0,&sp60) capacity check returning 7, then a per-record loop calling func_80245404 and func_8023A324 that fills two 16-entry s32 buffers (sp18C, sp8C), a 16-byte record copy loop, then a 0x10-byte-ish copy of arg3 into a local struct at sp6C, and a final func_80246660 call. Ido-5.3 closer attempt scored 8661 vs 9062 under ido-7.1 (recorded). Next step: write clean C with real local structs (sp18C/sp8C as u16 records of 8 bytes), replace the goto state machine with the while loops in the asm, compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796862720.172978,
-  "score_before": 9062,
-  "score_after": 9062
- },
- {
   "function": "math_mtx4RotateAxis",
   "text": "Near match at score 5 (revision be22daa1d4702df30fcf). Frame and stack layout now match. The fix was declaring `s32 pad[2];` right after `f32 sp6C;` (not after sp20). One remaining difference: instruction 202, in the case 0x7A line `sp20[7] = (temp_fv0 * (*((f32*)(arg0+0x1C)))) - ((*((f32*)(arg0+0xC))) * sp6C);`. Target is `mul.s $f10,$f0,$f16`, ours is `mul.s $f10,$f16,$f0`. Tried and judged: swapping to `(load * temp_fv0)` (10), `(sp6C * load)` on the second product (score 5, no change), `+ (-(...))` (5), `+ 0.0f` (5), try_local_repairs families (all worse: pad/switch layout changes 54 to 10955). Next step: change which float is loaded first, e.g. load `temp_fv0` after the other products, or move the sp20[7] statement to after sp20[6] in the source (statement order), and check whether the other case's sp20[3] line uses the same operand order.",
   "by": "api-claude-haiku-5-5-20",
@@ -58841,14 +58801,6 @@
   "created_at": 1796874745.389858,
   "score_before": 8139,
   "score_after": 8139
- },
- {
-  "function": "osPfsAllocateFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile was run this session. Inherited draft does not compile: `while (var_v0_2 != sp28C)` compares u16* with M2C_UNK (use the address of the array end, e.g. (s32)var_v0_2 != (s32)&sp28C, as the draft's own goto form does); sp18C/sp8C are s32[16] but used as u16/u8 record arrays (retype them as u8 buffers of 0x100 bytes and index via byte offsets); bogus __repair_record_arg0 struct; duplicate-return nodes. Ido-5.3 try recorded at 8661 under the old source. Next step: discard the draft, write clean C from the asm: argument validation (arg1/arg2 nonzero, flag bit 0 on arg0 struct, func_802452EC == 2 check), func_80239120 twice, then the loop over field_64 entries calling func_80245404 / func_8023A324, then the 0x88-stride copy and func_80246660 at the end.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874754.8386261,
-  "score_before": 9062,
-  "score_after": 9062
  },
  {
   "function": "math_mtx4Ortho",
@@ -82176,15 +82128,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b014eb9bc832916eaa327445d0e033c8eba659ca30240e3459256331e0d9395"
  },
  {
-  "function": "osPfsAllocateFile",
-  "text": "Not matched; releasing at session capacity. Inherited m2c candidate (saved 9062) does not compile cleanly: several 'Incompatible pointer type' warnings on &sp8C[0]/&sp18C[0] (declare them as u8/u16 byte buffers of 0x100 and 0x20 bytes instead of s32[16]), and the do-while compares u16* to M2C_UNK (use an s32 cast of &sp28C). Frame is 0x160 vs target 0x2A8, so the big record buffers need to be bigger (the target uses sp+0x2B0 for arg spills, i.e. a ~0x200-byte record array). Structure: arg validation (arg1/arg2 zero -> 5; field_0 & 1; func_802452EC == 2 -> 2), then record-loop over func_8023A324 with s1 counter up to field_64. Next step: fix the buffer types and sizes first, then re-measure the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079475.356601,
-  "score_before": 9252,
-  "score_after": 9062,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a83d1e8298a594383ed02a06c4755c8e4242a64ab471a91d35d8acab4bf336a"
- },
- {
   "function": "__osDevMgrMain",
   "text": "Not matched; releasing at session capacity. Inherited candidate (rev 5748498edbe0dba3cace) scores 19588 under its own profile (17% match) and is an m2c draft with broken returns (the switch cases use 'return' instead of break, which drops the post-switch code). Under ido-7.1 -O1 the same source scored ~1720-2561 per earlier notes. Target frame is 0x40 with sw $ra at 0x1c; ours 0x88. The jump table jtbl_80255A50 in our link differs from the ROM, so the switch needs cases in the original order (the 'case 10/11/12/15/16' dispatch). Next step: rewrite as a clean function with 'break' (not return) in each case, keep sp3C/sp34/sp38 as the only locals, and recheck the frame under -O1.",
   "by": "api-claude-haiku-5-5-20",
@@ -95437,14 +95380,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b014eb9bc832916eaa327445d0e033c8eba659ca30240e3459256331e0d9395"
  },
  {
-  "function": "osPfsAllocateFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile run. Inherited draft does not compile: the do-while compares u16* with M2C_UNK, and sp18C/sp8C are s32[16] but used as u16/u8 record arrays. Retype them as byte buffers (0x20 and 0x100 bytes). Frame target is 0x2A8. Next step: fix the compile errors first, then compile once and check the frame size.",
-  "by": "claude-haiku-61",
-  "created_at": 1797282994.148267,
-  "score_before": 8191,
-  "score_after": 8191
- },
- {
   "function": "__osDevMgrMain",
   "text": "Not matched. Best saved 19293 (8%); my probe candidate scored 21634 and was not kept. The draft's switch needs a real jump table: the linker reports jtbl_80255A50 differs from the ROM, so the case set and order must reproduce that table. The draft's 0x78 frame is far from the target's 0x40 (target spills a0 at 0x40 and keeps ra at 0x1c). Next step: restore the saved best, then rewrite the switch with cases 10,11,12,15,16 and default, and check the jump table before touching the loop.",
   "by": "claude-haiku-61",
@@ -102575,15 +102510,6 @@
   "score_after": 7963
  },
  {
-  "function": "osPfsAllocateFile",
-  "text": "Tried this session: replaced the draft's array buffers with u8 sp18C[0x20] / sp8C[0x100] and simplified to a stub. Compiled once: score 25541 (target 253 insns, candidate 55; frame 0x180 vs target 0x2A8). Stub is missing the main loop and the calls. Next step: rebuild the loop (__osPfsRWInode / __osPfsDeclearPage over 0..field_64) from the target assembly, use a 0x2A8 frame, then tune offsets (sp2A4/sp2A0/sp29C/sp298 are the loop outputs).",
-  "by": "claude-haiku-61",
-  "created_at": 1797389373.418515,
-  "score_before": 9062,
-  "score_after": 9062,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a83d1e8298a594383ed02a06c4755c8e4242a64ab471a91d35d8acab4bf336a"
- },
- {
   "function": "__osDevMgrMain",
   "text": "Compiled the saved -O1 profile source at revision c27e8359876f8e500801: 21634 under the function's own profile (ido-7.1 -O2). Frame 0x78 vs target 0x40. Target spills a0 at 0x40 and keeps ra at 0x1c, with a 4-word zero block at 0x28..0x3c. The jump-table data (jtbl_80255A50) differs from ROM over 0x80255A52-0x80255A6C, so the case order must be reconstructed from the table entries (ROM values 0x80249040, 0x80248F34, 0x80248F74, 0x80249060, ...). Next step: read the table from ROM with read_data(jtbl_80255A50) and write the switch in that case order before touching register allocation.",
   "by": "claude-haiku-61",
@@ -106882,15 +106808,6 @@
   "score_before": 8148,
   "score_after": 8148,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b014eb9bc832916eaa327445d0e033c8eba659ca30240e3459256331e0d9395"
- },
- {
-  "function": "osPfsAllocateFile",
-  "text": "Cannot get closer in this session at low effort: the candidate is a stub (88 of 253 target insns). The prologue validation matches the target's order, but the page loop (__osPfsRWInode/__osPfsDeclearPage over field_64 pages), the two copy loops, the stackBlock build and the final func_80246660 call are absent, and the frame is 0xb8 vs the target's 0x2a8. Saved best (8191) remains the start point. Next step: rebuild the page loop from get_assembly lines 52-140 with a 0x2a8 frame (u16 inode[0x10] and u16 page map sized 0x100 bytes), then compile once and fix the call argument setup.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405126.211843,
-  "score_before": 9062,
-  "score_after": 9062,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a83d1e8298a594383ed02a06c4755c8e4242a64ab471a91d35d8acab4bf336a"
  },
  {
   "function": "__osDevMgrMain",
@@ -132042,5 +131959,97 @@
   "score_before": 61,
   "score_after": 26,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6b57f47c26ad5dfefb00bb8e601e3d8535dc688e8d312f9716c36750dda6ac6d"
+ },
+ {
+  "function": "osPfsAllocateFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile. Looks like a printf-style/format-to-buffer wrapper: argument checks, func_80239120 and func_8023A324 calls, then a 16-entry copy loop and func_80246660. The draft does not compile (Error: \"Unacceptable operand of == or !=\" on the do-while comparing a u16* with sp28C; several pointer-type warnings on &sp8C[0] and &sp18C[0]). Also the 0x0/0x64/0x5C struct fields are guessed. Next step: fix the do-while to compare pointers as (u16 *)&sp28C, use real struct types for arg0, and check the copy-loop and sp6C/sp7C block against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657216.472749,
+  "score_before": 17861,
+  "score_after": 17861
+ },
+ {
+  "function": "osPfsAllocateFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Candidate (rev c6632b12066088456f23) does not compile: 'Unacceptable operand of == or !=' on the do-while comparing a u16* with sp28C, and several incompatible pointer assignments (&sp8C[0], &sp18C[0]). Also has a bogus __repair_record_arg0 struct and duplicate-return nodes. Next step: discard it and rewrite from get_assembly. It is a format-to-buffer wrapper: argument checks (arg1/arg2 nonzero, flag bit 0 of arg0->field_0), calls func_80239120, func_802452EC, func_802469D0, a 16-entry u16 copy loop (sp18C -> sp8C), and ends with func_80246660. Use the ido-5.3 best (8661) only as a structural reference.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794356.0150468,
+  "score_before": 9062,
+  "score_after": 9062
+ },
+ {
+  "function": "osPfsAllocateFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). The draft does not compile: 'Unacceptable operand of == or !=' at the do-while comparing a u16* with sp28C, and incompatible pointer assignments for &sp8C[0] and &sp18C[0]. It also has a bogus __repair_record_arg0 struct and duplicate-return nodes. Next step: discard it, write a clean C version with sp18C/sp8C as u8 record buffers (s32 arrays of 16 entries, 4-byte records copied as u16 halves), and check the frame size first. Calls: func_80239120, func_8023A324, func_80245404, func_80246660.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819256.843872,
+  "score_before": 9062,
+  "score_after": 9062
+ },
+ {
+  "function": "osPfsAllocateFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Candidate c6632b12066088456f23 does not compile: `while (var_v0_2 != sp28C)` compares u16* with an M2C_UNK, sp18C/sp8C are s32[16] but used as u16/u8 records, and &sp8C[0] assignments are incompatible. Also has a bogus __repair_record_arg0 struct. Next step: discard it and write clean C from the asm: two 16-entry record arrays (u16 x4 per entry copied in a loop until the sp28C end address), then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847940.6573849,
+  "score_before": 9062,
+  "score_after": 9062
+ },
+ {
+  "function": "osPfsAllocateFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget), no compile. Inherited m2c candidate does not compile: u16* vs M2C_UNK comparison in the do-while (`var_v0_2 != sp28C`), `&sp8C[0]` and `&sp18C[0]` assigned to u16*/s32* incompatibly, a bogus __repair_record_arg0 struct, and goto/duplicate-return nodes. Structure: argument validation (arg1/arg2 nonzero, arg0 flag bit 0 at offset 0, func_802452EC == 2 check), func_80239120 twice, *arg6 == -1 checks, func_802469D0(arg0,&sp60) capacity check returning 7, then a per-record loop calling func_80245404 and func_8023A324 that fills two 16-entry s32 buffers (sp18C, sp8C), a 16-byte record copy loop, then a 0x10-byte-ish copy of arg3 into a local struct at sp6C, and a final func_80246660 call. Ido-5.3 closer attempt scored 8661 vs 9062 under ido-7.1 (recorded). Next step: write clean C with real local structs (sp18C/sp8C as u16 records of 8 bytes), replace the goto state machine with the while loops in the asm, compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796862720.172978,
+  "score_before": 9062,
+  "score_after": 9062
+ },
+ {
+  "function": "osPfsAllocateFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile was run this session. Inherited draft does not compile: `while (var_v0_2 != sp28C)` compares u16* with M2C_UNK (use the address of the array end, e.g. (s32)var_v0_2 != (s32)&sp28C, as the draft's own goto form does); sp18C/sp8C are s32[16] but used as u16/u8 record arrays (retype them as u8 buffers of 0x100 bytes and index via byte offsets); bogus __repair_record_arg0 struct; duplicate-return nodes. Ido-5.3 try recorded at 8661 under the old source. Next step: discard the draft, write clean C from the asm: argument validation (arg1/arg2 nonzero, flag bit 0 on arg0 struct, func_802452EC == 2 check), func_80239120 twice, then the loop over field_64 entries calling func_80245404 / func_8023A324, then the 0x88-stride copy and func_80246660 at the end.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874754.8386261,
+  "score_before": 9062,
+  "score_after": 9062
+ },
+ {
+  "function": "osPfsAllocateFile",
+  "text": "Not matched; releasing at session capacity. Inherited m2c candidate (saved 9062) does not compile cleanly: several 'Incompatible pointer type' warnings on &sp8C[0]/&sp18C[0] (declare them as u8/u16 byte buffers of 0x100 and 0x20 bytes instead of s32[16]), and the do-while compares u16* to M2C_UNK (use an s32 cast of &sp28C). Frame is 0x160 vs target 0x2A8, so the big record buffers need to be bigger (the target uses sp+0x2B0 for arg spills, i.e. a ~0x200-byte record array). Structure: arg validation (arg1/arg2 zero -> 5; field_0 & 1; func_802452EC == 2 -> 2), then record-loop over func_8023A324 with s1 counter up to field_64. Next step: fix the buffer types and sizes first, then re-measure the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079475.356601,
+  "score_before": 9252,
+  "score_after": 9062,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a83d1e8298a594383ed02a06c4755c8e4242a64ab471a91d35d8acab4bf336a"
+ },
+ {
+  "function": "osPfsAllocateFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile run. Inherited draft does not compile: the do-while compares u16* with M2C_UNK, and sp18C/sp8C are s32[16] but used as u16/u8 record arrays. Retype them as byte buffers (0x20 and 0x100 bytes). Frame target is 0x2A8. Next step: fix the compile errors first, then compile once and check the frame size.",
+  "by": "claude-haiku-61",
+  "created_at": 1797282994.148267,
+  "score_before": 8191,
+  "score_after": 8191
+ },
+ {
+  "function": "osPfsAllocateFile",
+  "text": "Tried this session: replaced the draft's array buffers with u8 sp18C[0x20] / sp8C[0x100] and simplified to a stub. Compiled once: score 25541 (target 253 insns, candidate 55; frame 0x180 vs target 0x2A8). Stub is missing the main loop and the calls. Next step: rebuild the loop (__osPfsRWInode / __osPfsDeclearPage over 0..field_64) from the target assembly, use a 0x2A8 frame, then tune offsets (sp2A4/sp2A0/sp29C/sp298 are the loop outputs).",
+  "by": "claude-haiku-61",
+  "created_at": 1797389373.418515,
+  "score_before": 9062,
+  "score_after": 9062,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a83d1e8298a594383ed02a06c4755c8e4242a64ab471a91d35d8acab4bf336a"
+ },
+ {
+  "function": "osPfsAllocateFile",
+  "text": "Cannot get closer in this session at low effort: the candidate is a stub (88 of 253 target insns). The prologue validation matches the target's order, but the page loop (__osPfsRWInode/__osPfsDeclearPage over field_64 pages), the two copy loops, the stackBlock build and the final func_80246660 call are absent, and the frame is 0xb8 vs the target's 0x2a8. Saved best (8191) remains the start point. Next step: rebuild the page loop from get_assembly lines 52-140 with a 0x2a8 frame (u16 inode[0x10] and u16 page map sized 0x100 bytes), then compile once and fix the call argument setup.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405126.211843,
+  "score_before": 9062,
+  "score_after": 9062,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a83d1e8298a594383ed02a06c4755c8e4242a64ab471a91d35d8acab4bf336a"
+ },
+ {
+  "function": "osPfsAllocateFile",
+  "text": "Matched with osPfsAllocateFile in HEXEN's C under its own profile, ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797997490.9277718,
+  "score_before": 5455,
+  "score_after": 0,
+  "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:1a83d1e8298a594383ed02a06c4755c8e4242a64ab471a91d35d8acab4bf336a"
  }
 ]
