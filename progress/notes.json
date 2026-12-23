@@ -4969,15 +4969,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:441523f43f942d1cc84e685241e4b78889f8b731056f0022f6cb48fd0074fde2"
  },
  {
-  "function": "func_8028DB0C",
-  "text": "Loop copying 4 five-float records (+0x14 strides) to arg0 at offsets 0x1D4..0x1E0, then tail-call func_8028C3E0(arg0, 1, a2, a3). Best attempt f7aa649d7e72754587d1 scores 2755 (49.9%). The target keeps values in registers: t0=0 -> +1 before the beq against t3=4; a1=1 with `sll a0,a1,2` (not folded to 4). IDO folds my `t0=0; t0+=1; if(t0!=4)` and `i=1; a0=i<<2` into constants, so the target's non-folded shape is missing. Tried: m2c draft (2875), rewrite with t0/a0 as locals (2755), variant with i as an s32 counter (2760), no match. Next step: write the loop as a for/do over an index that is also the call argument, so the value of a1 stays live, then fix register order (target: a2=arg0 via move from a0, t1 from a0 later).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796601056.183646,
-  "score_before": 2885,
-  "score_after": 2755,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
- },
- {
   "function": "spawnUniqueWeapon",
   "text": "Best attempt d5e4658809e5940cc178 scores 862. Shape: loop over n=arg0[0x67BC] (u8) entries, pointer at 0x67AC stride 4, returns NULL if entry->u8[4]==1 && entry->s32[0]==arg1; then tail calls func_802A3610(arg0+0x67AC, arg0+0x67BC, 4, arg0+0x67BD, &D_803261FC), and if non-NULL calls func_802E8784(v,arg1,v), sets v->u8[4]=1 and calls the function pointer at (*(v+0xB8))+0x4C with arg v+ (s16)(*(v+0xB8)+0x48)+8. Keys that helped: n as s32 with `for(;;){...; if (i>=n) break;}` (7022->1157); `n != 0` guard (1157->1057); removing sp28 local (-> 862). Remaining: frame is 0x38 vs target 0x30 (target saves ra, s1=arg0, s0=arg1, spill of v at 0x28); register order differs (target p is a0, arg0 copy in s1, constant 1 hoisted into a1). Next step: find which extra 8-byte local is causing the frame size, e.g. drop the `s32 pad`, `s32 *t` locals, or make arg0 a saved copy so s1 holds it.",
   "by": "api-claude-haiku-5-5-20",
@@ -18028,15 +18019,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
  },
  {
-  "function": "func_8028DB0C",
-  "text": "Saved best 2404 (historical, from the brief) is still the best; a clean rewrite (t0=1 start, a0=4 const, v1 = arg1+4 then a3+4 per iteration, tail copy, call func_8028C3E0) scored 2770 and was worse. Target: a0 = a1<<2 is folded to the constant 4 only after a1=1 is set inside the loop; the target's register order is t0=0 first, a2=a0, a3=a1, t1=a0, t2=a1, t3=4 and the loop tests t0 against t3. Next step: write the loop to match that exact register ordering (declare t0=0 and t3=4 as locals before the pointer copies) and let the first store sit before the loop with the lwc1 of (t2) at the top.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796685017.1822348,
-  "score_before": 2755,
-  "score_after": 2755,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
- },
- {
   "function": "spawnUniqueWeapon",
   "text": "Best now 135 (revision 157fb665347ce774f88a): loop as for(;;) with p=arg0 (u8*) walking +4, v=*(void**)(p+0x67AC), i counter, body `if (i < n) continue; break;` (the `if (i<n) continue` form gave the 135 win over `if (i>=n) break`). Remaining diffs: frame 0x40 vs target 0x30 (stack-only shift of spill slot 0x28 vs 0x2c), plus regalloc: target uses a0 as the advancing pointer and a1=1 constant; ours uses separate v1 pointer and a0=1. Tried and worse/no change: do-while over i<n (IDO unrolls with andi/beqz, scores 6600); tbl[i] indexing (7270); separate base=arg0 local (frame 0x40, 425); declaration_order and spill/stack_padding local repairs (no change). Next step: find a source shape that drops the extra 0x10 frame (e.g. remove the `base`-style alias, or make `r` the only spill across the func_802E8784 call) and let the loop pointer be arg0 itself (e.g. write `arg0 = arg0 + 4`-style walk on the parameter).",
   "by": "api-claude-haiku-5-5-20",
@@ -21568,14 +21550,6 @@
   "score_after": 507
  },
  {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released to end the session; the best is far from matched). Recorded best 2404 is the saved one. Next step: start from the saved best, not the rewrite, and make the loop's induction variable the register that the target keeps as t0 (0 then 1 before the beq against 4), with a1=1 assigned before the sll.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697347.25726,
-  "score_before": 2404,
-  "score_after": 2404
- },
- {
   "function": "initVehicleObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released to end the session). Saved best 10 is the m2c-derived draft. Target has frame 0x30 with s0 at 0x18, ra at 0x1c, arg2 stored at 0x38 and arg3 at 0x3c, arg3 reloaded after the first call. Next step: start from the saved best and add the arg home stores (a2 to 0x38, a3 to 0x3c) by declaring those parameters as locals used after the calls.",
   "by": "api-claude-haiku-5-5-20",
@@ -22456,15 +22430,6 @@
   "score_before": 507,
   "score_after": 507,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
- },
- {
-  "function": "func_8028DB0C",
-  "text": "Compiled the saved C (score 2404, 56%). Target frame is 0x18 (ra 0x14, arg0 spill 0x18) and it does not use the arg0 spill as a loop-carried value; ours is 0x30 with a lw of the spill inside the loop. The loop is a 4-iteration unrolled copy of 0x14-stride blocks from arg1 (5 floats) into arg0 at +0x1D4..+0x1E0. Clean rewrites tried by earlier agents scored 2755/2770, worse. Next step: write the loop with a single pointer induction variable over arg1 (f32 *src += 5) and an s8 *dst += 0x14, with the first store hoisted before the loop, and keep t0 as the counter starting at 0 so the target's `addiu $t3,$zero,4` compare appears.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796765765.7984462,
-  "score_before": 2755,
-  "score_after": 2404,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
  },
  {
   "function": "initVehicleObject",
@@ -26140,14 +26105,6 @@
   "created_at": 1796779030.637311,
   "score_before": 472,
   "score_after": 472
- },
- {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 2404 is far from matched; the rewrite in the candidate is worse. Next step: start from the saved best, and make the loop induction variable the register target keeps as t0 (0 then 1 before the beq against 4); set a1=1 before the sll. Target frame is 0x18 (ra 0x14, arg0 spill 0x18) with no loop-carried spill; ours is 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796779039.0553432,
-  "score_before": 2404,
-  "score_after": 2404
  },
  {
   "function": "spawnUniqueWeapon",
@@ -33821,14 +33778,6 @@
   "score_after": 472
  },
  {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for capacity). Saved best 2404 (the candidate rewrite is worse). Target frame is 0x18 (ra 0x14, arg0 spill 0x18); ours 0x30 with an in-loop lw of the spill. Next step: start from the saved best, make the loop induction variable the one the target keeps in t0 (0, then 1 before the beq against 4), and set a1=1 before the sll.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804038.562977,
-  "score_before": 2404,
-  "score_after": 2404
- },
- {
   "function": "spawnUniqueWeapon",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for capacity). Saved best 135 (revision 157fb665347ce774f88a). Remaining: frame 0x40 vs target 0x30 (spill slot 0x28 vs 0x2c), and regalloc: target keeps the loop index i in a2, p in a0, n in a3, constant a1=1; ours puts p in v1 and i in v0. Prior tries: single-variable for(;;) form 150; cached-n do/while 6695 (IDO unrolls). Next step: from the 135 best, make the loop index the one with the constant-1 register by adding `i` before p in declaration order.",
   "by": "api-claude-haiku-5-5-20",
@@ -34193,14 +34142,6 @@
   "created_at": 1796805121.0693738,
   "score_before": 472,
   "score_after": 472
- },
- {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; ending). Brief handoff: saved best 2404 is far from matched; the candidate rewrite is worse. Target frame 0x18 (ra 0x14, arg0 spill 0x18); ours 0x30 with an in-loop reload of the spill. Next step: start from the saved best, make the loop induction variable the one the target keeps in t0 (0, then 1 before the beq against 4), set a1=1 before the sll, and remove the in-loop spill reload.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805127.474784,
-  "score_before": 2404,
-  "score_after": 2404
  },
  {
   "function": "spawnUniqueWeapon",
@@ -41688,14 +41629,6 @@
   "score_after": 472
  },
  {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. The current candidate is a poor rewrite (score far from matched); recover saved best (2404) before continuing. Target frame 0x18 (ra 0x14, arg0 spill 0x18); ours 0x30 with an in-loop reload of the spill. Next step: start from saved best, make the loop induction variable the one the target keeps in t0 (0, then 1 before the beq against 4), and remove the in-loop spill reload.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827948.656339,
-  "score_before": 2404,
-  "score_after": 2404
- },
- {
   "function": "spawnUniqueWeapon",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. The current candidate is a weak rewrite; recover saved best 135 (rev 157fb665347ce774f88a). Remaining: frame 0x40 vs target 0x30 (spill slot 0x28 vs 0x2c), and regalloc: target keeps loop index i in a2, p in a0, n in a3, constant a1=1; ours puts p in v1 and i in v0. Next step: from saved best, drop the extra temp and the do-while wrapper around p, and check whether a single pointer induction variable removes the 0x10 of frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -44392,15 +44325,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
  },
  {
-  "function": "func_8028DB0C",
-  "text": "Rewrite attempt (revision e01075a9e98ef00edc7f, score 2770) is worse than saved best 2404; not recorded as better. Target structure, read from asm: prologue sets t0=0, a2=arg0, a3=arg1, t1=arg0, t2=arg1, t3=4 (the loop bound is a literal 4 held in a register), then `lwc1 ft,0(t2)`, a1=1, a0=a1<<2 (=4), t0+=1, v1=a3+a0, `beq t0,t3` to the tail, store ft to t1+0x1D4 in the delay slot. Loop body: 4 stores v0+0x1D4..0x1E0 from v1[0..3] with v0=a2+a0, a3+=0x14, a2+=0x14, t1+=0x14, t2+=0x14, reload ft from t2 and store to t1+0x1D4 in the bne delay slot, v1=a3+a0. Tail repeats the body without the reload. Mismatch in the rewrite: the candidate drops the t3=4 literal (folds to 1), and register allocation puts a2/a3/t1 in the wrong registers (target: t0=0, a2=arg0, a3=arg1, t1=arg0). Next step: start from saved best 2404 rather than this rewrite; keep t3=4 as a live loop bound, and get the prologue move order (t0, a2, a3, t1, t2) right before touching the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834623.493376,
-  "score_before": 2404,
-  "score_after": 2404,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
- },
- {
   "function": "spawnUniqueWeapon",
   "text": "Best remains revision 5c07aff9c744c7ec30fd (saved best, score 15). Only 3 register rows differ: target keeps loop counter i in a2 (move a2,zero) while ours puts it in v1; p stays in a0 and n in a3, which matches. Tried this session: a clean do-while rewrite (revision f247aec728295a39a210, score 6595, IDO unrolls with andi/beqz, rejected); local repairs: loop_weight_scope 15, continue_step_guard 15, o0_step_spelling 15, constant_in_local_addend 511, global_update_weight_split 812, param_tail_copy_split 20; declaration reorder (s32 i after void *r) 15; moving i=0 into the if-block 18 (worse). Frame is 0x30 and matches. Next step: find a declaration or temp that gets i into a2, e.g. declare i as an unsigned/u8 counter or swap i with n in the loop comparison, then retry try_local_repairs on the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -46477,14 +46401,6 @@
   "created_at": 1796839191.2597692,
   "score_before": 472,
   "score_after": 472
- },
- {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget; no compile). The current candidate (3875b265377543aceffb, score ~2770) is a poor rewrite: recover saved_best (2404) before continuing. Target frame 0x18 (ra 0x14, arg0 spill 0x18); the saved best has 0x30 with an in-loop reload of the spill. Next step: from saved_best, make the loop counter the one that the literal bound 4 compares against, and avoid reloading arg0 inside the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839194.86166,
-  "score_before": 2404,
-  "score_after": 2404
  },
  {
   "function": "spawnUniqueWeapon",
@@ -79956,14 +79872,6 @@
   "score_after": 467
  },
  {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile. Inherited candidate 3875b265 (~2770) is worse than saved best 2404; recover saved_best first. Target frame 0x18 (ra 0x14, arg0 spill 0x18), saved best has 0x30 with in-loop reload. Next step: from saved_best, make the loop counter the literal 4 and reuse arg pointers as in the handoff notes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074968.1818712,
-  "score_before": 2404,
-  "score_after": 2404
- },
- {
   "function": "setEnemyActive",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile this session. Saved best 135 (rev c5dbe1ef552bfcfe2203) stands; frame 0x38 vs target 0x28 is the gap. Next step: from the saved best, keep scalar temps and find which local the target spills at 4/8/0xC($sp) (see previous notes).",
   "by": "api-claude-haiku-5-5-20",
@@ -84723,14 +84631,6 @@
   "score_after": 467
  },
  {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping to conserve effort). The current candidate (3875b265377543aceffb) is a poor rewrite; recover saved_best (2404) before continuing. Target frame 0x18 (ra at 0x14, arg0 spill at 0x18); saved best has 0x30 with in-loop reload. Next step: from saved_best, make the loop counter literal 4 and reuse the arg pointers, so the frame shrinks to 0x18.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082767.479715,
-  "score_before": 2404,
-  "score_after": 2404
- },
- {
   "function": "setEnemyActive",
   "text": "Saved best 135 (rev c5dbe1ef552bfcfe2203) still stands. Tried this session (low effort): (a) struct S3 tmp with field-wise copies tmp.a/b/c from temp_t2+0x138/13C/140: 620 (no $sp stack copies, frame mismatch persists); (b) whole-struct copy tmp = *(struct S3*)(temp_t2+0x138): 973, frame 0x40 vs target 0x28 and extra addiu for struct address. Target: frame 0x28, copies 0x138 word into 4($sp) via $at, loads a1 back from 4($sp), a2/a3 from 0x13C/0x140 with sw to 8/0xC($sp). Next step: from saved_best, keep tmp[3] array (score 135) and try reordering so the 3 stores to tmp happen in order a->4, b->8, c->0xC with a1 reloaded from tmp[0]; check frame size via stack_padding family.",
   "by": "api-claude-haiku-5-5-20",
@@ -85276,14 +85176,6 @@
   "created_at": 1797083747.4932249,
   "score_before": 467,
   "score_after": 467
- },
- {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping to conserve context. Recover saved_best (2404) first: the current candidate 3875b265 (~2770) is worse. Target frame 0x18 (ra at 0x14, arg0 spill at 0x18); saved best has 0x30 with an in-loop reload. Next step: from saved_best, use literal loop counter 4 and reuse the arg pointers directly, then compile once against 2404.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083752.148513,
-  "score_before": 2404,
-  "score_after": 2404
  },
  {
   "function": "setObjValueList",
@@ -91016,15 +90908,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
  },
  {
-  "function": "func_8028DB0C",
-  "text": "Not matched. Reason it can't get closer this session: the two rewrites tried (3380, 3390) are far from the saved best 2184, and the loop's register/pointer recurrence is not yet modelled correctly. Saved best 2184 stands; do not use my candidates. Target structure from asm: t0=0; a2=t1=arg0; a3=t2=arg1; entry loads f=*t2, sets a1=1, a0=a1<<2 (=4), t0+=1, v1=a3+a0, stores f to t1+0x1D4, then loops while t0!=4 copying 4 floats v1+0..0xC into v0+0x1D4..0x1E0 (v0=a2+a0), with a2/a3/t1/t2 each += 0x14 per iteration; tail copies once more and tail-calls func_8028C3E0(arg0,1,a2,a3). Frame 0x18 (ra at 0x14, arg0 spill at 0x18). Next step: model the loop from the saved best and fix the pointer increment order before the store.",
-  "by": "claude-haiku-61",
-  "created_at": 1797188007.204345,
-  "score_before": 2404,
-  "score_after": 2404,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
- },
- {
   "function": "ensureSharedBlock20",
   "text": "Claude Haiku 5.5: tried `extern s32 D_803481A0[]` with `(void *)D_803481A0` argument: still 60, same residual (target does lui a0 before sw ra). No new shape found. Next step: none cheap; likely needs a different callee prototype or a source form IDO schedules differently.",
   "by": "claude-haiku-60",
@@ -92338,15 +92221,6 @@
   "score_before": 280,
   "score_after": 280,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:302a3202b0d104775ffd7e55aec0efe30ce63c2cc61c916bf8d41590ba28a2ba"
- },
- {
-  "function": "func_8028DB0C",
-  "text": "Not matched; releasing because the measurement path is unreliable this session. Two compile_and_diff calls with my submitted source returned recorded candidates (scores 2379 and 2770) instead of judging my source, so I could not measure a rewrite. Target facts from asm: no call in the loop; frame 0x18 with ra at 0x14 and a0 spilled at 0x18; tail is `jal func_8028C3E0` with delay `lw $a0,0x18($sp)`. Prefix sets t0=1, a1=1, a0=4, v1=a3+4 and stores *t2 to t1+0x1D4. Loop runs 3 times (t0 1->4) with a 0x14 stride on a2/t1/t2 and a3. Saved best 2184 has frame 0x30 with an in-loop reload. Next step: from saved_best, drop the separate a0/v1 temporaries to reach frame 0x18, then confirm the source is judged, not a recorded candidate.",
-  "by": "claude-haiku-60",
-  "created_at": 1797195875.406118,
-  "score_before": 2404,
-  "score_after": 2379,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
  },
  {
   "function": "setEnemyActive",
@@ -98031,15 +97905,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
  },
  {
-  "function": "func_8028DB0C",
-  "text": "(claude-haiku-61) Not matched. Saved best 2184 stands; do not use my clean 5-iteration loop (9065). Asm: entry stores s[0] to d+0x1D4 and loads a0=4 as the offset; loop body (4 iterations, t0 counts 1..4) stores s[1..4] to d+0x1D8..0x1E4 for each row, with d stride 0x14 and s stride 0x14 bytes; a tail repeats one row and calls func_8028C3E0(arg0,1,a2,a3). Frame 0x18 with arg0 spilled at 0x18(sp). Next step: model it as a rolled loop with an explicit row-0 peel and the src pointer read via a 4-byte offset (v1 = a3 + 4) rather than my per-row index.",
-  "by": "claude-haiku-61",
-  "created_at": 1797333798.423055,
-  "score_before": 2379,
-  "score_after": 2379,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
- },
- {
   "function": "setObjValueList",
   "text": "Not matched. Saved best stays 280 (ido-7.1). The ido-5.3 C (score 35) is not reproduced under the project compiler. My compile of the clean typed-pointer form stalled: compile_and_diff ran over 5 minutes and then returned an older recorded attempt (1075), not my source, so that result is unreliable. Remaining diffs in the 1075 attempt: the target copies arg3 into $t0 with `move $t0,$a3` and never spills it, but ours reloads `lw $a3,0xc($sp)`; the target re-moves arg2 via `move $a2,$t9` x4, while ours spills arg2 to 0x8($sp). Next step: keep arg3 as a plain register (no temp copy of arg3 or arg2 at the top), use one shared pointer for the three cases with no pre-increment, then compile again.",
   "by": "claude-haiku-61",
@@ -100414,15 +100279,6 @@
   "score_before": 467,
   "score_after": 467,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
- },
- {
-  "function": "func_8028DB0C",
-  "text": "Not matched. Target copies 4 rows of 5 floats: row k stores src[5k] to arg0+0x14k+0x1D4, then src[5k+1..5k+4] to arg0+0x14k+0x1D8..0x1E4. One more row is the tail, then `jal func_8028C3E0` with a0 reloaded from the arg0 spill. Tried this session: plain 4-row do-while (8065, inner stores unrolled and misordered) and a pipelined form that stores src[0] before the loop and loads the next src[0] at the end of the body (5050, frame and spill off). Both are worse than the saved best 2184, so keep the saved C. Why it cannot get closer now: the loop's register roles and the arg0 spill layout differ in every form tried. Next step: take the pipelined form, write the first store as *(f32*)(arg0+0x1D4) = arg1[0], and check where the sw $a0,0x18($sp) spill and the t0 counter land.",
-  "by": "claude-haiku-61",
-  "created_at": 1797368109.572438,
-  "score_before": 2379,
-  "score_after": 2379,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
  },
  {
   "function": "setObjValueList",
@@ -104869,14 +104725,6 @@
   "score_after": 467
  },
  {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to hand back the claim without a compile. Saved best 2184 (ido-7.1 profile) stands; the draft's loop is a 4-iteration do-while that stores s[1..4] per row with stride 0x14 (src) and 0x14 (dst), and the tail row repeats before `jal func_8028C3E0(arg0,1,a2,a3)`. Frame 0x18 with arg0 spilled at 0x18($sp). Next step: write the loop as a for-loop over 4 rows with the tail as a separate row copy using a single s32 index, and check the first-row store (s[0] to +0x1D4) happens before the loop, not inside it.",
-  "by": "claude-haiku-61",
-  "created_at": 1797394429.731626,
-  "score_before": 2184,
-  "score_after": 2184
- },
- {
   "function": "setObjValueList",
   "text": "Not matched under ido-7.1. Saved best stays 280. This session: (a) the ido-5.3 C (score 35) does not transfer; the same C under ido-7.1 with plain pointer casts instead of M2C_FIELD (M2C_FIELD is not defined in this header) scores 545, and the local-repair variant 2 (sibling_block_head_decls) scores 515; (b) the s32 arg1/arg2 form with (s16) casts scores 1010. The first mismatch in every form: target sign-extends arg1 into $a1 after spilling it (sw $a1,4($sp); sll/sra) and sign-extends arg2 into $t9 then `move $a2,$t9` before the sh to 0x124, and the loop cursor and dst pointer registers are swapped ($v1=arg0 in target; candidate has $v1=arg3). Next step: start from the 515 revision and aim at the entry sequence (both args spilled to 4($sp)/8($sp), sign extension of a1 and a2 into temporaries that are reused), e.g. keep arg1 as s16 and arg2 as s16 with a single shared s16 temp for the store value; do not use the s32 parameter form.",
   "by": "claude-haiku-61",
@@ -105131,14 +104979,6 @@
   "score_after": 2695
  },
  {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61: Released unattempted at the end of the session; no compile this claim. Next step: start from the saved 2184 candidate (ido-7.1 profile per the notes above) and compile the 4-row copy loop as-is before changing it.",
-  "by": "claude-haiku-61",
-  "created_at": 1797395364.450967,
-  "score_before": 2184,
-  "score_after": 2184
- },
- {
   "function": "func_8030CFB4",
   "text": "claude-haiku-61: not matched; saved best 1640 stands. Tried this session: (a) saved candidate, unchanged 1640; (b) per-case shared base `u8 *b` inside braces with (u8)arg5: 1640, no effect; (c) `u8 *p5 = (u8 *)&arg5 + 3` with *p5 stores: 2360, worse (compiler emits lbu into $t4 then lui $at/sb, not target's lui $v1 + sb ($v1)). Target reads the arg5/6/7 bytes as lbu 0x37/0x3b/0x3f($sp) and sets $v1 base once per case. Next step: keep the saved 1640 candidate (get_candidate base=saved_best), and try writing the per-case stores through one u8 base pointer `temp_v1` loaded once before all three byte stores, so the lui/addiu for D_80348B7C is emitted before the lbu loads.",
   "by": "claude-haiku-61",
@@ -105326,15 +105166,6 @@
   "score_before": 468,
   "score_after": 468,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1325c9c09b530da615ce729f13aaa6b5c47382deb42e93f89790370a9ed3deb6"
- },
- {
-  "function": "func_8028DB0C",
-  "text": "Not matched (best 2755, 49.9%, from the first compile of the draft). Target header: t0=0, a2=arg0, a3=arg1, t1=arg0, t2=arg1, bound 4 kept in a register, lwc1 from t2[0], a1=1, a0=a1<<2, t0+=1, v1=a3+a0, beq to the tail with the swc1 to 0x1D4(t1) in the delay slot. Loop body: v0=a2+a0; four stores of v1[0..3] to v0+0x1D4..0x1E0; a3,a2,t1,t2 += 0x14 (a3 and t2 by 5 floats); reload t2[0]; v1=a3+a0; bne with the t1 store in its delay slot. Tried since: t0 declared first (2775); a separate `s32 end = 4` bound (11618: adding the local bumped the frame to 0x20 and spilled s0/s1, so the bound must stay a constant the compiler folds). Ruled out for now: the source-level unroll variants reorder registers without fixing the header. Next step: a single-variable loop with the stores written in index form (v0[i] via a 4-iteration for loop) may produce the same control flow with the constant-4 bound folded, and it avoids the separate tail block.",
-  "by": "claude-haiku-61",
-  "created_at": 1797396382.322181,
-  "score_before": 2379,
-  "score_after": 2379,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
  },
  {
   "function": "initHudGauge",
@@ -110540,15 +110371,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
  },
  {
-  "function": "func_8028DB0C",
-  "text": "Not matched (saved best 2755, rev f7aa649d7e72754587d1). Compiled the saved C under the function's own profile: 2755. Tried a do-while loop variant with t0 counting 1..4, pointers advanced by 5 floats and 0x14 bytes, stores unrolled (2775); the diff still shows the target keeping `move $t0,$zero` and `addiu $t3,$zero,4` as the loop bound in a register, with the loop tail reloading t2[0] before the bne. Next step (untested): write the loop as `for (t0 = 0; t0 != 4; t0++)` with the first swc1 to 0x1D4(t1) in the pre-loop and the bound held in a register; the ido-7.1 -DNON_MATCHING profile score (2184) is not a real match path, so don't use it.",
-  "by": "claude-haiku-61",
-  "created_at": 1797414587.475157,
-  "score_before": 2379,
-  "score_after": 2379,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
- },
- {
   "function": "setObjValueList",
   "text": "Not matched. Best this session: score 545 (s16 params, rev afc02207902cee4fbf4f); best structural shape 880 (s32 params with `arg1 = (s16)arg1; arg2 = (s16)arg2;`, rev 10f464f65526e18a32e7). Target prologue spills a1 and a2 to 4(sp)/8(sp) before the casts, which means the parameters are s32 and cast in place. Remaining diffs: target computes the a1 cast (sll/sra into a1) after a2's cast, and the loop src/dst registers are src=$t0 from $a3 and dst=$v1 from $a0. Declaring a separate s16 n2 makes IDO spill arg3 to 0xc(sp) and scores 1335, so don't do that.\ns32 params with arg1=(s16)arg1; arg2=(s16)arg2; then three if blocks with do-while loops\nscore 880; the remaining diffs are cast ordering and src/dst register roles",
   "by": "claude-haiku-61",
@@ -111218,14 +111040,6 @@
   "score_before": 467,
   "score_after": 467,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dfa44924f3714543c09ffe56c783c9554f4044a6d277a75d07687655745191c4"
- },
- {
-  "function": "func_8028DB0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61 (session 2): not matched; saved best 2755 (rev f7aa649d). Under ido-7.1 with -DNON_MATCHING the closer C scores 2184 (see brief). The target is an unrolled copy of 5-float strides: it keeps bound 4 in a register (t0 starts at 0, incremented before the loop), and reloads t2[0] before the bne, with the tail store to 0x1D4(t1) placed in the beq delay slot. Attempts that reshaped the loop (pointer-advance by 5 floats, unrolled tail) did not change the register roles. Next step: write the first iteration as an explicit pre-loop store (v1 from a3+a0 before the do-loop) and make the loop condition compare t0 against a named bound 4, then check whether the beq/bne form appears.",
-  "by": "claude-haiku-61",
-  "created_at": 1797417688.407716,
-  "score_before": 2184,
-  "score_after": 2184
  },
  {
   "function": "resetAllElemSlots",
@@ -132017,5 +131831,191 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "Loop copying 4 five-float records (+0x14 strides) to arg0 at offsets 0x1D4..0x1E0, then tail-call func_8028C3E0(arg0, 1, a2, a3). Best attempt f7aa649d7e72754587d1 scores 2755 (49.9%). The target keeps values in registers: t0=0 -> +1 before the beq against t3=4; a1=1 with `sll a0,a1,2` (not folded to 4). IDO folds my `t0=0; t0+=1; if(t0!=4)` and `i=1; a0=i<<2` into constants, so the target's non-folded shape is missing. Tried: m2c draft (2875), rewrite with t0/a0 as locals (2755), variant with i as an s32 counter (2760), no match. Next step: write the loop as a for/do over an index that is also the call argument, so the value of a1 stays live, then fix register order (target: a2=arg0 via move from a0, t1 from a0 later).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796601056.183646,
+  "score_before": 2885,
+  "score_after": 2755,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "Saved best 2404 (historical, from the brief) is still the best; a clean rewrite (t0=1 start, a0=4 const, v1 = arg1+4 then a3+4 per iteration, tail copy, call func_8028C3E0) scored 2770 and was worse. Target: a0 = a1<<2 is folded to the constant 4 only after a1=1 is set inside the loop; the target's register order is t0=0 first, a2=a0, a3=a1, t1=a0, t2=a1, t3=4 and the loop tests t0 against t3. Next step: write the loop to match that exact register ordering (declare t0=0 and t3=4 as locals before the pointer copies) and let the first store sit before the loop with the lwc1 of (t2) at the top.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796685017.1822348,
+  "score_before": 2755,
+  "score_after": 2755,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released to end the session; the best is far from matched). Recorded best 2404 is the saved one. Next step: start from the saved best, not the rewrite, and make the loop's induction variable the register that the target keeps as t0 (0 then 1 before the beq against 4), with a1=1 assigned before the sll.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697347.25726,
+  "score_before": 2404,
+  "score_after": 2404
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "Compiled the saved C (score 2404, 56%). Target frame is 0x18 (ra 0x14, arg0 spill 0x18) and it does not use the arg0 spill as a loop-carried value; ours is 0x30 with a lw of the spill inside the loop. The loop is a 4-iteration unrolled copy of 0x14-stride blocks from arg1 (5 floats) into arg0 at +0x1D4..+0x1E0. Clean rewrites tried by earlier agents scored 2755/2770, worse. Next step: write the loop with a single pointer induction variable over arg1 (f32 *src += 5) and an s8 *dst += 0x14, with the first store hoisted before the loop, and keep t0 as the counter starting at 0 so the target's `addiu $t3,$zero,4` compare appears.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796765765.7984462,
+  "score_before": 2755,
+  "score_after": 2404,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 2404 is far from matched; the rewrite in the candidate is worse. Next step: start from the saved best, and make the loop induction variable the register target keeps as t0 (0 then 1 before the beq against 4); set a1=1 before the sll. Target frame is 0x18 (ra 0x14, arg0 spill 0x18) with no loop-carried spill; ours is 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796779039.0553432,
+  "score_before": 2404,
+  "score_after": 2404
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for capacity). Saved best 2404 (the candidate rewrite is worse). Target frame is 0x18 (ra 0x14, arg0 spill 0x18); ours 0x30 with an in-loop lw of the spill. Next step: start from the saved best, make the loop induction variable the one the target keeps in t0 (0, then 1 before the beq against 4), and set a1=1 before the sll.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804038.562977,
+  "score_before": 2404,
+  "score_after": 2404
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; ending). Brief handoff: saved best 2404 is far from matched; the candidate rewrite is worse. Target frame 0x18 (ra 0x14, arg0 spill 0x18); ours 0x30 with an in-loop reload of the spill. Next step: start from the saved best, make the loop induction variable the one the target keeps in t0 (0, then 1 before the beq against 4), set a1=1 before the sll, and remove the in-loop spill reload.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805127.474784,
+  "score_before": 2404,
+  "score_after": 2404
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session budget. The current candidate is a poor rewrite (score far from matched); recover saved best (2404) before continuing. Target frame 0x18 (ra 0x14, arg0 spill 0x18); ours 0x30 with an in-loop reload of the spill. Next step: start from saved best, make the loop induction variable the one the target keeps in t0 (0, then 1 before the beq against 4), and remove the in-loop spill reload.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827948.656339,
+  "score_before": 2404,
+  "score_after": 2404
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "Rewrite attempt (revision e01075a9e98ef00edc7f, score 2770) is worse than saved best 2404; not recorded as better. Target structure, read from asm: prologue sets t0=0, a2=arg0, a3=arg1, t1=arg0, t2=arg1, t3=4 (the loop bound is a literal 4 held in a register), then `lwc1 ft,0(t2)`, a1=1, a0=a1<<2 (=4), t0+=1, v1=a3+a0, `beq t0,t3` to the tail, store ft to t1+0x1D4 in the delay slot. Loop body: 4 stores v0+0x1D4..0x1E0 from v1[0..3] with v0=a2+a0, a3+=0x14, a2+=0x14, t1+=0x14, t2+=0x14, reload ft from t2 and store to t1+0x1D4 in the bne delay slot, v1=a3+a0. Tail repeats the body without the reload. Mismatch in the rewrite: the candidate drops the t3=4 literal (folds to 1), and register allocation puts a2/a3/t1 in the wrong registers (target: t0=0, a2=arg0, a3=arg1, t1=arg0). Next step: start from saved best 2404 rather than this rewrite; keep t3=4 as a live loop bound, and get the prologue move order (t0, a2, a3, t1, t2) right before touching the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834623.493376,
+  "score_before": 2404,
+  "score_after": 2404,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget; no compile). The current candidate (3875b265377543aceffb, score ~2770) is a poor rewrite: recover saved_best (2404) before continuing. Target frame 0x18 (ra 0x14, arg0 spill 0x18); the saved best has 0x30 with an in-loop reload of the spill. Next step: from saved_best, make the loop counter the one that the literal bound 4 compares against, and avoid reloading arg0 inside the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839194.86166,
+  "score_before": 2404,
+  "score_after": 2404
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile. Inherited candidate 3875b265 (~2770) is worse than saved best 2404; recover saved_best first. Target frame 0x18 (ra 0x14, arg0 spill 0x18), saved best has 0x30 with in-loop reload. Next step: from saved_best, make the loop counter the literal 4 and reuse arg pointers as in the handoff notes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074968.1818712,
+  "score_before": 2404,
+  "score_after": 2404
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping to conserve effort). The current candidate (3875b265377543aceffb) is a poor rewrite; recover saved_best (2404) before continuing. Target frame 0x18 (ra at 0x14, arg0 spill at 0x18); saved best has 0x30 with in-loop reload. Next step: from saved_best, make the loop counter literal 4 and reuse the arg pointers, so the frame shrinks to 0x18.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082767.479715,
+  "score_before": 2404,
+  "score_after": 2404
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping to conserve context. Recover saved_best (2404) first: the current candidate 3875b265 (~2770) is worse. Target frame 0x18 (ra at 0x14, arg0 spill at 0x18); saved best has 0x30 with an in-loop reload. Next step: from saved_best, use literal loop counter 4 and reuse the arg pointers directly, then compile once against 2404.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083752.148513,
+  "score_before": 2404,
+  "score_after": 2404
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "Not matched. Reason it can't get closer this session: the two rewrites tried (3380, 3390) are far from the saved best 2184, and the loop's register/pointer recurrence is not yet modelled correctly. Saved best 2184 stands; do not use my candidates. Target structure from asm: t0=0; a2=t1=arg0; a3=t2=arg1; entry loads f=*t2, sets a1=1, a0=a1<<2 (=4), t0+=1, v1=a3+a0, stores f to t1+0x1D4, then loops while t0!=4 copying 4 floats v1+0..0xC into v0+0x1D4..0x1E0 (v0=a2+a0), with a2/a3/t1/t2 each += 0x14 per iteration; tail copies once more and tail-calls func_8028C3E0(arg0,1,a2,a3). Frame 0x18 (ra at 0x14, arg0 spill at 0x18). Next step: model the loop from the saved best and fix the pointer increment order before the store.",
+  "by": "claude-haiku-61",
+  "created_at": 1797188007.204345,
+  "score_before": 2404,
+  "score_after": 2404,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "Not matched; releasing because the measurement path is unreliable this session. Two compile_and_diff calls with my submitted source returned recorded candidates (scores 2379 and 2770) instead of judging my source, so I could not measure a rewrite. Target facts from asm: no call in the loop; frame 0x18 with ra at 0x14 and a0 spilled at 0x18; tail is `jal func_8028C3E0` with delay `lw $a0,0x18($sp)`. Prefix sets t0=1, a1=1, a0=4, v1=a3+4 and stores *t2 to t1+0x1D4. Loop runs 3 times (t0 1->4) with a 0x14 stride on a2/t1/t2 and a3. Saved best 2184 has frame 0x30 with an in-loop reload. Next step: from saved_best, drop the separate a0/v1 temporaries to reach frame 0x18, then confirm the source is judged, not a recorded candidate.",
+  "by": "claude-haiku-60",
+  "created_at": 1797195875.406118,
+  "score_before": 2404,
+  "score_after": 2379,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "(claude-haiku-61) Not matched. Saved best 2184 stands; do not use my clean 5-iteration loop (9065). Asm: entry stores s[0] to d+0x1D4 and loads a0=4 as the offset; loop body (4 iterations, t0 counts 1..4) stores s[1..4] to d+0x1D8..0x1E4 for each row, with d stride 0x14 and s stride 0x14 bytes; a tail repeats one row and calls func_8028C3E0(arg0,1,a2,a3). Frame 0x18 with arg0 spilled at 0x18(sp). Next step: model it as a rolled loop with an explicit row-0 peel and the src pointer read via a 4-byte offset (v1 = a3 + 4) rather than my per-row index.",
+  "by": "claude-haiku-61",
+  "created_at": 1797333798.423055,
+  "score_before": 2379,
+  "score_after": 2379,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "Not matched. Target copies 4 rows of 5 floats: row k stores src[5k] to arg0+0x14k+0x1D4, then src[5k+1..5k+4] to arg0+0x14k+0x1D8..0x1E4. One more row is the tail, then `jal func_8028C3E0` with a0 reloaded from the arg0 spill. Tried this session: plain 4-row do-while (8065, inner stores unrolled and misordered) and a pipelined form that stores src[0] before the loop and loads the next src[0] at the end of the body (5050, frame and spill off). Both are worse than the saved best 2184, so keep the saved C. Why it cannot get closer now: the loop's register roles and the arg0 spill layout differ in every form tried. Next step: take the pipelined form, write the first store as *(f32*)(arg0+0x1D4) = arg1[0], and check where the sw $a0,0x18($sp) spill and the t0 counter land.",
+  "by": "claude-haiku-61",
+  "created_at": 1797368109.572438,
+  "score_before": 2379,
+  "score_after": 2379,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to hand back the claim without a compile. Saved best 2184 (ido-7.1 profile) stands; the draft's loop is a 4-iteration do-while that stores s[1..4] per row with stride 0x14 (src) and 0x14 (dst), and the tail row repeats before `jal func_8028C3E0(arg0,1,a2,a3)`. Frame 0x18 with arg0 spilled at 0x18($sp). Next step: write the loop as a for-loop over 4 rows with the tail as a separate row copy using a single s32 index, and check the first-row store (s[0] to +0x1D4) happens before the loop, not inside it.",
+  "by": "claude-haiku-61",
+  "created_at": 1797394429.731626,
+  "score_before": 2184,
+  "score_after": 2184
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61: Released unattempted at the end of the session; no compile this claim. Next step: start from the saved 2184 candidate (ido-7.1 profile per the notes above) and compile the 4-row copy loop as-is before changing it.",
+  "by": "claude-haiku-61",
+  "created_at": 1797395364.450967,
+  "score_before": 2184,
+  "score_after": 2184
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "Not matched (best 2755, 49.9%, from the first compile of the draft). Target header: t0=0, a2=arg0, a3=arg1, t1=arg0, t2=arg1, bound 4 kept in a register, lwc1 from t2[0], a1=1, a0=a1<<2, t0+=1, v1=a3+a0, beq to the tail with the swc1 to 0x1D4(t1) in the delay slot. Loop body: v0=a2+a0; four stores of v1[0..3] to v0+0x1D4..0x1E0; a3,a2,t1,t2 += 0x14 (a3 and t2 by 5 floats); reload t2[0]; v1=a3+a0; bne with the t1 store in its delay slot. Tried since: t0 declared first (2775); a separate `s32 end = 4` bound (11618: adding the local bumped the frame to 0x20 and spilled s0/s1, so the bound must stay a constant the compiler folds). Ruled out for now: the source-level unroll variants reorder registers without fixing the header. Next step: a single-variable loop with the stores written in index form (v0[i] via a 4-iteration for loop) may produce the same control flow with the constant-4 bound folded, and it avoids the separate tail block.",
+  "by": "claude-haiku-61",
+  "created_at": 1797396382.322181,
+  "score_before": 2379,
+  "score_after": 2379,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "Not matched (saved best 2755, rev f7aa649d7e72754587d1). Compiled the saved C under the function's own profile: 2755. Tried a do-while loop variant with t0 counting 1..4, pointers advanced by 5 floats and 0x14 bytes, stores unrolled (2775); the diff still shows the target keeping `move $t0,$zero` and `addiu $t3,$zero,4` as the loop bound in a register, with the loop tail reloading t2[0] before the bne. Next step (untested): write the loop as `for (t0 = 0; t0 != 4; t0++)` with the first swc1 to 0x1D4(t1) in the pre-loop and the bound held in a register; the ido-7.1 -DNON_MATCHING profile score (2184) is not a real match path, so don't use it.",
+  "by": "claude-haiku-61",
+  "created_at": 1797414587.475157,
+  "score_before": 2379,
+  "score_after": 2379,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3cc42488a692c85c97ad1fa353b9c96c603a8705374a50a661da32394a1fa6f2"
+ },
+ {
+  "function": "func_8028DB0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61 (session 2): not matched; saved best 2755 (rev f7aa649d). Under ido-7.1 with -DNON_MATCHING the closer C scores 2184 (see brief). The target is an unrolled copy of 5-float strides: it keeps bound 4 in a register (t0 starts at 0, incremented before the loop), and reloads t2[0] before the bne, with the tail store to 0x1D4(t1) placed in the beq delay slot. Attempts that reshaped the loop (pointer-advance by 5 floats, unrolled tail) did not change the register roles. Next step: write the first iteration as an explicit pre-loop store (v1 from a3+a0 before the do-loop) and make the loop condition compare t0 against a named bound 4, then check whether the beq/bne form appears.",
+  "by": "claude-haiku-61",
+  "created_at": 1797417688.407716,
+  "score_before": 2184,
+  "score_after": 2184
  }
 ]
