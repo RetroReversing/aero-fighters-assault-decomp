@@ -190859,6 +190859,103 @@
    "vram": 2150282856,
    "unit": "local_source_51539608135",
    "mode": "rom"
+  },
+  "func_8028CB5C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "6742f67d7d2639072e186d240237be1c662cb25a"
+   },
+   "symbols_sha256": "75d97013f48ebe4630a83b12f167d0a38c3dbf422f1578020dc98fa58e659af2",
+   "recorded_at": 1798029667.778435,
+   "attempt_id": 51539718155,
+   "source_sha256": "e055a176fc23872db9bd839bdf824fd2e8bdb5495a8154349a260e7a01816daa",
+   "header_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca",
+   "context_version": 672,
+   "compiler": {
+    "toolchain": "ido-5.3-tables4",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3-tables4",
+    "registry_sha256": "22e7f09544ef2a9a0934cba1dfb789ae92b1b53d6c333db2b34fdaefc55d8931",
+    "install_sha256": "45a78cee34ea3e84532e62ca0d26562f277205737266d88c420d75dca3d8309b",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3-tables4",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-woff",
+      "649,838,712"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "6742f67d7d2639072e186d240237be1c662cb25a",
+     "game_code": "NERE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/usr/bin/env",
+     "LD_LIBRARY_PATH=/tools/8cd19a2284894d171dee6d3832c79b68/1",
+     "python3",
+     "/tools/8cd19a2284894d171dee6d3832c79b68/2/irix.py",
+     "--root",
+     "/tools/8cd19a2284894d171dee6d3832c79b68/0",
+     "--profile",
+     "ido-5.3-tables4",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "language": "c",
+    "context_unit": "local_source_51539607658",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca"
+   },
+   "target_sha256": "08a1ef88b4b93d3ebfe00c26abfb8f4da363a9e6aad458af3b81f4b1cbd8239c",
+   "relocations_sha256": "a49a8eac5c71b4620eab1883e706f7c1a202289a3639b3f56ef2a95e1262dea0",
+   "vram": 2150157148,
+   "unit": "local_source_51539607658",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -193435,7 +193532,8 @@
   "8e84dee5d1bf634c53ab2989beb5dce58f6e9007e1114d0899ac98d55754b2d2": "/* identical to func_8005F050 in HEXEN (matched), with its names changed by decompdecomp */\ntypedef struct {\n    u8 dummy;\n    u8 txsize;\n    u8 rxsize;\n    u8 cmd;\n    u8 addrh;\n    u8 addrl;\n    u8 data[32];\n    u8 datacrc;\n    u8 pad;\n} __OSContRamReadFormat;\nextern u8 gContPifRam[];\nextern u8 __osContLastCmd;\nvoid osSiGetAccess(void);\nvoid osSiRelAccess(void);\nvoid __osPackRamReadData(int channel, u16 address);\ns32 __osSiRawStartDma(s32 direction, void *dramAddr);\ns32 osRecvMesg(void *mq, void **msg, s32 flag);\nu8 func_8024A640(u8 *data);\ns32 __osPfsGetStatus(void *queue, int channel);\n\ns32 pfsReadBlock(void *mq, int channel, u16 address, u8 *buffer) {\n    s32 ret;\n    s32 i;\n    u8 *ptr;\n    __OSContRamReadFormat ramreadformat;\n    int retry;\n\n    retry = 2;\n    osSiGetAccess();\n    __osContLastCmd = 2;\n    __osPackRamReadData(channel, address);\n    ret = __osSiRawStartDma(1, gContPifRam);\n    osRecvMesg(mq, 0, 1);\n    do {\n        ret = __osSiRawStartDma(0, gContPifRam);\n        osRecvMesg(mq, 0, 1);\n        ptr = (u8 *)gContPifRam;\n        if (channel != 0) {\n            for (i = 0; i < channel; i++) {\n                ptr++;\n            }\n        }\n        ramreadformat = *(__OSContRamReadFormat *)ptr;\n        ret = (ramreadformat.rxsize & 0xC0) >> 4;\n        if (ret == 0) {\n            if (ramreadformat.datacrc != func_8024A640(ramreadformat.data)) {\n                ret = __osPfsGetStatus(mq, channel);\n                if (ret != 0) {\n                    osSiRelAccess();\n                    return ret;\n                }\n                ret = 4;\n            } else {\n                for (i = 0; i < 32; i++) {\n                    *buffer++ = ramreadformat.data[i];\n                }\n            }\n        } else {\n            ret = 1;\n        }\n        if (ret != 4) {\n            break;\n        }\n    } while (retry-- >= 0);\n    osSiRelAccess();\n    return ret;\n}\n",
   "a520c1dedc471d957c0aec044317208e88579c3adb2c861ef5b9e420953a4289": "/* identical to func_800DB420 in Chameleon Twist (matched), with its names changed by decompdecomp */\n/* identical to func_8005AD80 in HEXEN (matched), with its names changed by decompdecomp */\ntypedef struct { u32 errStatus; void *dramAddr; void *C2Addr; u32 sectorSize; u32 C1ErrNum; u32 C1ErrSector[4]; } __OSBlockInfo;\ntypedef struct { u32 cmdType; u16 transferMode; u16 blockNum; s32 sectorNum; u32 devAddr; u32 bmCtlShadow; u32 seqCtlShadow; __OSBlockInfo block[2]; } __OSTranxInfo;\ntypedef struct OSPiHandle_s {\n    struct OSPiHandle_s *next;\n    u8 type, latency, pageSize, relDuration, pulse, domain;\n    u32 baseAddress;\n    u32 speed;\n    __OSTranxInfo transferInfo;\n} OSPiHandle;\nextern OSPiHandle *gDdStatePtr;\nextern s32 gDdDetected;\nextern u32 gDdStatusFlags;\nvoid __osLeoResume(void);\nvoid ddResumeCmd(void);\ns32 func_80248C50(OSPiHandle *h, s32 dir, u32 devAddr, void *dramAddr, u32 size);\n#define IO_READ(a) (*(volatile u32 *)(a))\n#define IO_WRITE(a, d) (*(volatile u32 *)(a) = (d))\n#define WAIT_ON_IOBUSY(s) s = IO_READ(0xA4600010); while (s & 2) s = IO_READ(0xA4600010)\n\ns32 func_802482B0(void) {\n    u32 stat;\n    volatile u32 pi_stat;\n    u32 bm_stat;\n    __OSTranxInfo *info;\n    __OSBlockInfo *blockInfo;\n\n    if (gDdDetected == 0) {\n        return 0;\n    }\n    info = &gDdStatePtr->transferInfo;\n    blockInfo = &info->block[info->blockNum];\n    pi_stat = IO_READ(0xA4600010);\n    if (pi_stat & 1) {\n        IO_WRITE(0xA4600010, 3);\n        WAIT_ON_IOBUSY(pi_stat);\n        stat = IO_READ(0xA5000508);\n        if (stat & 0x02000000) {\n            WAIT_ON_IOBUSY(pi_stat);\n            IO_WRITE(0xA5000510, info->bmCtlShadow | 0x01000000);\n        }\n        blockInfo->errStatus = 75;\n        ddResumeCmd();\n        return 1;\n    }\n    WAIT_ON_IOBUSY(pi_stat);\n    stat = IO_READ(0xA5000508);\n    if (stat & 0x02000000) {\n        WAIT_ON_IOBUSY(pi_stat);\n        IO_WRITE(0xA5000510, info->bmCtlShadow | 0x01000000);\n        blockInfo->errStatus = 0;\n        return 0;\n    }\n    if (stat & 0x08000000) {\n        blockInfo->errStatus = 3;\n        __osLeoResume();\n        IO_WRITE(0xA4600010, 2);\n        gDdStatusFlags |= 0x00100401;\n        return 1;\n    }\n    if (info->cmdType == 1) {\n        if ((stat & 0x40000000) == 0) {\n            if (info->sectorNum + 1 != info->transferMode * 85) {\n                blockInfo->errStatus = 6;\n                ddResumeCmd();\n                return 1;\n            }\n            IO_WRITE(0xA4600010, 2);\n            gDdStatusFlags |= 0x00100401;\n            blockInfo->errStatus = 0;\n            __osLeoResume();\n            return 1;\n        } else {\n            blockInfo->dramAddr = (void *)((u32)blockInfo->dramAddr + blockInfo->sectorSize);\n            info->sectorNum++;\n            func_80248C50(gDdStatePtr, 1, 0x05000400, blockInfo->dramAddr, blockInfo->sectorSize);\n            return 1;\n        }\n    } else if (info->cmdType == 0) {\n        if (info->transferMode == 3) {\n            if (info->sectorNum > (s32)blockInfo->C1ErrNum + 17) {\n                blockInfo->errStatus = 0;\n                ddResumeCmd();\n                return 1;\n            }\n            if ((stat & 0x40000000) == 0) {\n                blockInfo->errStatus = 17;\n                ddResumeCmd();\n                return 1;\n            }\n        } else {\n            blockInfo->dramAddr = (void *)((u32)blockInfo->dramAddr + blockInfo->sectorSize);\n        }\n        bm_stat = IO_READ(0xA5000510);\n        if ((bm_stat & 0x00200000 && bm_stat & 0x00400000) || bm_stat & 0x02000000) {\n            if (blockInfo->C1ErrNum > 3) {\n                if (info->transferMode != 3 || info->sectorNum > 0x52) {\n                    blockInfo->errStatus = 17;\n                    ddResumeCmd();\n                    return 1;\n                }\n            } else {\n                int errNum = blockInfo->C1ErrNum;\n                blockInfo->C1ErrSector[errNum] = info->sectorNum + 1;\n            }\n            blockInfo->C1ErrNum++;\n        }\n        if (stat & 0x10000000) {\n            if (info->sectorNum != 87) {\n                blockInfo->errStatus = 6;\n                ddResumeCmd();\n            }\n            if (info->transferMode == 2 && info->blockNum == 0) {\n                info->blockNum = 1;\n                info->sectorNum = -1;\n                info->block[1].dramAddr = (void *)((u32)info->block[1].dramAddr - info->block[1].sectorSize);\n            } else {\n                IO_WRITE(0xA4600010, 2);\n                gDdStatusFlags |= 0x00100401;\n            }\n            func_80248C50(gDdStatePtr, 0, 0x05000000, blockInfo->C2Addr, blockInfo->sectorSize * 4);\n            blockInfo->errStatus = 0;\n            return 1;\n        }\n        if (info->sectorNum == -1 && info->transferMode == 2 && info->blockNum == 1) {\n            __OSBlockInfo *bptr = &info->block[0];\n            if (bptr->C1ErrNum == 0) {\n                if (((u32 *)bptr->C2Addr)[0] | ((u32 *)bptr->C2Addr)[1] | ((u32 *)bptr->C2Addr)[2] | ((u32 *)bptr->C2Addr)[3]) {\n                    blockInfo->errStatus = 6;\n                    ddResumeCmd();\n                    return 1;\n                }\n            }\n            blockInfo->errStatus = 0;\n            __osLeoResume();\n        }\n        info->sectorNum++;\n        if (stat & 0x40000000) {\n            if (info->sectorNum > 0x54) {\n                blockInfo->errStatus = 6;\n                ddResumeCmd();\n                return 1;\n            }\n            func_80248C50(gDdStatePtr, 0, 0x05000400, blockInfo->dramAddr, blockInfo->sectorSize);\n            blockInfo->errStatus = 0;\n            return 1;\n        } else if (info->sectorNum < 0x55) {\n            blockInfo->errStatus = 6;\n            ddResumeCmd();\n            return 1;\n        }\n        return 1;\n    } else {\n        blockInfo->errStatus = 75;\n        ddResumeCmd();\n        return 1;\n    }\n}\n",
   "e90cb1fc8424fe622ca4e4b0c767ace1b5b037a2cd49df761426aff9ac2648d0": "/* identical to func_800566B0 in HEXEN (matched), with its names changed by decompdecomp */\ntypedef struct {\n    s32 status;\n    void *queue;\n    s32 channel;\n    u8 id[32];\n    u8 label[32];\n    s32 version;\n    s32 dir_size;\n    s32 inode_table;\n    s32 minode_table;\n    s32 dir_table;\n    s32 inode_start_page;\n    u8 banks;\n    u8 activebank;\n} OSPfs;\ntypedef struct {\n    u32 repaired;\n    u32 random;\n    u64 serial_mid;\n    u64 serial_low;\n    u16 deviceid;\n    u8 banks;\n    u8 version;\n    u16 checksum;\n    u16 inverted_checksum;\n} __OSPackId;\ns32 __osPfsSelectBank(OSPfs *pfs);\ns32 pfsReadBlock(void *mq, s32 channel, u16 address, u8 *buffer);\ns32 __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum);\ns32 __osCheckPackId(OSPfs *pfs, __OSPackId *temp);\ns32 __osRepairPackId(OSPfs *pfs, __OSPackId *badid, __OSPackId *newid);\n\nvoid osSiGetAccess(void);\nvoid osSiRelAccess(void);\ns32 __osPfsGetStatus(void *queue, int channel);\ns32 osPfsChecker(OSPfs *pfs);\n\ns32 func_80238F10(void *queue, OSPfs *pfs, int channel) {\n    int k;\n    s32 ret;\n    u16 sum;\n    u16 isum;\n    u8 temp[32];\n    __OSPackId *id;\n    __OSPackId newid;\n\n    osSiGetAccess();\n    ret = __osPfsGetStatus(queue, channel);\n    osSiRelAccess();\n    if (ret != 0) return ret;\n    pfs->queue = queue;\n    pfs->channel = channel;\n    pfs->status = 0;\n    pfs->activebank = 0;\n    ret = __osPfsSelectBank(pfs);\n    if (ret != 0) return ret;\n    __osIdCheckSum((u16 *)temp, &sum, &isum);\n    id = (__OSPackId *)temp;\n    if (id->checksum != sum || id->inverted_checksum != isum) {\n        ret = __osCheckPackId(pfs, id);\n        if (ret != 0) return ret;\n        if (ret != 0) return ret;\n    }\n    if (!(id->deviceid & 1)) {\n        ret = __osRepairPackId(pfs, id, &newid);\n        if (ret != 0) return ret;\n        id = &newid;\n        if (!(id->deviceid & 1)) return 11;\n    }\n    for (k = 0; k < 32; k++) pfs->id[k] = *(u8 *)((u32)id + k);\n    pfs->version = id->version;\n    pfs->banks = id->banks;\n    pfs->inode_start_page = 1 + 2 * pfs->banks + 2;\n    pfs->dir_size = 16;\n    pfs->inode_table = 8;\n    pfs->minode_table = 8 + pfs->banks * 8;\n    pfs->dir_table = pfs->minode_table + pfs->banks * 8;\n    ret = pfsReadBlock(pfs->queue, pfs->channel, 7, pfs->label);\n    if (ret != 0) return ret;\n    ret = osPfsChecker(pfs);\n    pfs->status |= 1;\n    return ret;\n}\n",
-  "d1beb9e50eb17e3441341f9c36c03244d07e7deb5b87daff4f74fbe94855fc4f": "s32 debugPrintf();\ns32 getVehicleActive();\ns32 isVehicleFlagClear();\nextern u8 D_8032623C[];\ntypedef struct Veh { u8 pad[0xF9]; u8 flag; } Veh;\ntypedef struct Obj {\n    u8 pad0[0x6EEC];\n    Veh *b[4];\n    u8 nb;\n    u8 pad2[0x6F94 - 0x6EFD];\n    Veh *a[4];\n    u8 pad3[0x14];\n    u8 na;\n} Obj;\n\nvoid func_802AB668(Obj *arg0, s32 arg1)\n{\n    s32 i;\n    Veh *v;\n    switch (arg1) {\n    case 1:\n    case 3:\n        for (i = 0; i < arg0->na; i++) {\n            if (arg0->a[i] != NULL && getVehicleActive(arg0->a[i]) != 0 && isVehicleFlagClear(arg0->a[i]) != 0) {\n                v = arg0->a[i]; v->flag = 1;\n            }\n        }\n        break;\n    case 2:\n    case 4:\n        for (i = 0; i < arg0->nb; i++) {\n            if (arg0->b[i] != NULL && getVehicleActive(arg0->b[i]) != 0 && isVehicleFlagClear(arg0->b[i]) != 0) {\n                v = arg0->b[i]; v->flag = 1;\n            }\n        }\n        break;\n    default:\n        debugPrintf(D_8032623C);\n        break;\n    }\n}\n"
+  "d1beb9e50eb17e3441341f9c36c03244d07e7deb5b87daff4f74fbe94855fc4f": "s32 debugPrintf();\ns32 getVehicleActive();\ns32 isVehicleFlagClear();\nextern u8 D_8032623C[];\ntypedef struct Veh { u8 pad[0xF9]; u8 flag; } Veh;\ntypedef struct Obj {\n    u8 pad0[0x6EEC];\n    Veh *b[4];\n    u8 nb;\n    u8 pad2[0x6F94 - 0x6EFD];\n    Veh *a[4];\n    u8 pad3[0x14];\n    u8 na;\n} Obj;\n\nvoid func_802AB668(Obj *arg0, s32 arg1)\n{\n    s32 i;\n    Veh *v;\n    switch (arg1) {\n    case 1:\n    case 3:\n        for (i = 0; i < arg0->na; i++) {\n            if (arg0->a[i] != NULL && getVehicleActive(arg0->a[i]) != 0 && isVehicleFlagClear(arg0->a[i]) != 0) {\n                v = arg0->a[i]; v->flag = 1;\n            }\n        }\n        break;\n    case 2:\n    case 4:\n        for (i = 0; i < arg0->nb; i++) {\n            if (arg0->b[i] != NULL && getVehicleActive(arg0->b[i]) != 0 && isVehicleFlagClear(arg0->b[i]) != 0) {\n                v = arg0->b[i]; v->flag = 1;\n            }\n        }\n        break;\n    default:\n        debugPrintf(D_8032623C);\n        break;\n    }\n}\n",
+  "e055a176fc23872db9bd839bdf824fd2e8bdb5495a8154349a260e7a01816daa": "typedef struct {\n    s32 modelId;\n    s32 tag;\n    u8 kind;\n} EnemySpawn;\n\ntypedef struct {\n    s8 *unk0;\n    s32 unk4;\n    s16 unk8;\n    f32 unkC;\n    u8 pad10[4];\n    u8 unk14;\n    u8 pad15[0x115];\n    s16 unk12A;\n    f32 unk12C;\n    u8 unk130;\n    u8 pad131[7];\n    EnemySpawn unk138[10];\n    s32 unk1B0;\n    u8 unk1B4;\n    u8 unk1B5;\n} Enemy;\n\ns32 isButtonJustPressed(s32, s32);\nvoid resetSelectorBank(void *);\nvolatile u8 initSelectorTable(void *);\nvoid setEnemyActive(Enemy *, u8);\nu8 updateSelectorChannel(s32);\nvoid initEnemyDisplay(Enemy *, EnemySpawn);\n\nvoid func_8028CB5C(Enemy *enemy) {\n    s32 ch;\n    s32 next;\n\n    if (isButtonJustPressed(0, 0x1000) != 0) {\n        switch (enemy->unk8) {\n        case 2:\n            enemy->unkC = 19.0f;\n            break;\n        case 3:\n        case 4:\n            if (enemy->unk130 != 0) {\n                resetSelectorBank(enemy->unk0 + 0x8F4);\n                initSelectorTable(enemy->unk0 + 0x8F4);\n                enemy->unk130 = 0;\n                enemy->unkC = 0.0f;\n            }\n            enemy->unk8 = 5;\n            break;\n        case 5:\n            if (enemy->unk130 != 0) {\n                resetSelectorBank(enemy->unk0 + 0x8F4);\n                initSelectorTable(enemy->unk0 + 0x8F4);\n                enemy->unk130 = 0;\n                enemy->unkC = 6.0f;\n            }\n            enemy->unk8 = 0;\n            break;\n        default:\n            if (enemy->unk130 != 0) {\n                resetSelectorBank(enemy->unk0 + 0x8F4);\n                initSelectorTable(enemy->unk0 + 0x8F4);\n                enemy->unk130 = 0;\n            }\n            enemy->unkC = 100000.0f;\n            break;\n        }\n    }\n    if (isButtonJustPressed(0, 0x8000) != 0) {\n        switch (enemy->unk8) {\n        case 2:\n            enemy->unkC = 19.0f;\n            break;\n        case 3:\n            if (enemy->unk1B5 > 0) {\n                enemy->unk8 = 4;\n                setEnemyActive(enemy, 0);\n            }\n            break;\n        case 4:\n            enemy->unk8 = 3;\n            setEnemyActive(enemy, 1);\n            break;\n        }\n    }\n    if (enemy->unk8 == 3 || enemy->unk8 == 4) {\n        ch = updateSelectorChannel(0);\n        next = ch;\n        if (enemy->unk14 != 0) {\n            if (ch != 0) {\n                next = 3 - ch;\n            }\n            if (next != enemy->unk12A) {\n                enemy->unk12A = next;\n                enemy->unk12C = 0.0f;\n            }\n        } else {\n            if (ch != 0) {\n                next = enemy->unk1B5 - ch;\n            }\n            if (next != enemy->unk1B4) {\n                enemy->unk1B4 = next;\n                initEnemyDisplay(enemy, enemy->unk138[enemy->unk1B4]);\n                enemy->unk12C = 0.0f;\n            }\n        }\n    }\n}\n"
  },
  "headers": {
   "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c": "/* context.h for AERO FIGHTERS ASSAUL: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n",

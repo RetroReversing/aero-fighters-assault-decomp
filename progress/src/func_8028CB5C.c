@@ -57,7 +57,6 @@ void func_8028CB5C(Enemy *enemy) {
             }
             enemy->unk8 = 0;
             break;
-        case 6:
         default:
             if (enemy->unk130 != 0) {
                 resetSelectorBank(enemy->unk0 + 0x8F4);
