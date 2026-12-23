@@ -11301,15 +11301,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "osPfsDeleteFile",
-  "text": "Not matched. Saved best eb23d492c47e63afb358 (score 4984) is the m2c draft with a union frame; it has the wrong frame: target is addiu sp,-0x180 with saved s0-s4, ra, and a1/a2/a3 spilled at 0x184+ (a 0x180-byte local buffer, not the 0x50 frame of a simple layout). The m2c union view offsets (sp17C, sp50, sp54, sp74) are a guess and the candidate emits roughly half the target's instructions in the branch-heavy body. A short stub I compiled (rev 418edd2a) scores 12086 and is worse; ignore it. Next step: derive the locals from the target's lw/sw offsets relative to sp (e.g. 0x17C, 0x74, 0x54, 0x50) and rebuild the loop_21 body from the target assembly before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655171.8945,
-  "score_before": 7710,
-  "score_after": 7710,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
- },
- {
   "function": "clipLineToRect",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Best trial: candidate c0c2d05d6a649d233b59 with the equal-branch stores kept and an extra trailing `*arg0 = var_fv0;` after `*arg3 = var_fa1;` scores 80 (99.5%, trial ac3784f7e718827a384d). Baseline c0c2d05d scores 120 (99.3%). Remaining: the target stores arg0,arg1,arg2 in the else path then `b .L278` with `swc1 $f14,($a3)` in the delay slot, and the equal path has the same tail. Also tried: removing all branch stores and storing four values at the end (620, worse); removing equal-branch stores (3440); reordering equal-branch stores to 0,1,2 (125). Next step: the target's shared tail is an arg3 store in a delay slot; try keeping the else-path stores (arg0,arg1,arg2) and writing `*arg3 = var_fa1;` only as the final statement of the else path, with the equal path ending in its own `*arg3` store, to get the b-delay-slot shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -30230,14 +30221,6 @@
   "score_after": 1693
  },
  {
-  "function": "osPfsDeleteFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 4854 (rev 187e350b84bb94e5fff1) still has the wrong frame. Target: addiu sp,-0x180; saves s0-s4, ra at 0x3C; a1 stored to 0x184(sp) (arg spill), a0 kept in s3, a2 in s1, a3 in s2. The out-param for func_80239120 is &sp+0x17C (addiu $t0,$sp,0x17C passed as 6th arg via 0x14(sp)). Early exits return 5/2/3 via 'b' to a common epilogue at .L80239C20/C24. Loop calls func_80245404/func_80239C40/func_80245404 with sp+0x74 as struct pointer. Layout of the 0x17C..0x64 locals is not yet pinned down: the union view is a guess. Next step: derive the exact sp offsets for sp52/sp54/sp5A/sp5B/sp74/sp50 from the target's sh/sb/sw immediates in the lines after .L80239A6C, then rewrite with explicit local offsets (not a union) and compile once for the frame before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791373.350752,
-  "score_before": 4854,
-  "score_after": 4854
- },
- {
   "function": "func_802073D8",
   "text": "Not matched. Target frame is 0xB0 (sp84 f32[3] at 0x84, sp54 matrix at 0x54, out-array at 0x94..); current best under this profile remains 4569 (rev 479e8d22f8e5930988c4). Tried a for-loop rewrite of the first func_8022A4F4 loop (rev c8ca8a1eb5a1c631617a): worse (6593), frame became 0xD8 and the loop uses 0xC-stride induction with s3=12 constant, which the saved C's do/while u8 counter does not reproduce. Next step: derive the real frame layout from the stores (sp84 at 0x84, sp54 at 0x54, sp34/sp38 spills at 0x34/0x38, sp94/98/9C/A0/A4 pointer array) and keep the do-while u8-counter form for the first loop; the locals should be declared with explicit offsets, not as a union. Also the 0xB0 frame suggests fewer locals than the draft declares.",
   "by": "api-claude-haiku-5-5-20",
@@ -39312,14 +39295,6 @@
   "created_at": 1796817455.675192,
   "score_before": 1693,
   "score_after": 1693
- },
- {
-  "function": "osPfsDeleteFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Handoff: the brief's best is 4854 at revision 187e350b84bb94e5fff1, and the current candidate is the m2c union-frame draft. Target frame is addiu sp,-0x180 with s0-s4 and ra saved at 0x3C. a1 is stored at 0x184(sp) as an arg spill, a0 stays in s3, a2 in s1, a3 in s2. The out-param for func_80239120 is &sp+0x17C, passed as the 6th arg via 0x14(sp). Early exits return 5/2/3 via branches to a common epilogue. The union view is a guess. Next step: start from 187e350b84bb94e5fff1, replace the union with one 0x180-byte local buffer and take offsets from the target's sw/lw to 0x17C/0x184, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817463.036119,
-  "score_before": 4854,
-  "score_after": 4854
  },
  {
   "function": "func_802073D8",
@@ -50666,15 +50641,6 @@
   "created_at": 1796846515.5053692,
   "score_before": 1693,
   "score_after": 1693
- },
- {
-  "function": "osPfsDeleteFile",
-  "text": "Not matched. Saved best still 4854 (rev 187e350b84bb94e5fff1); my rewrites scored worse (6663-6703). Target logic is now clear: frame addiu sp,-0x180; saves s0@0x28,s1@0x2C,s2@0x30,s3@0x34,s4@0x38,ra@0x3C; a1 spilled to 0x184(sp); locals region 0x40..0x17F; out sp17C (passed as 6th arg via 0x14(sp)); out-buffer sp50 (u16 at 0x50, bytes 0x50/0x51), sp52 s16 zeroed first, sp54 s32 block (zeroed in block31, passed to func_80246660 as a3), sp5A/5B bytes from the buf (s0 = lbu 0x5A, s2 = lbu 0x5B), buf74 passed to func_80245404/func_80239C40. Loop: s0<arg0[0x64] check uses slt, s4=s0 copy. My C with `u8 buf[0x13C]` (buf at 0x40) gave frame 0x1a0/0x198 instead of 0x180 and buf base ended at 0x60 or so; declaration-order and removing temps did not fix the frame size. Next step: find which scalar/temp IDO spills above the buffer (try a buf-based struct with explicit 0x40 pad field, or `s32 sp17C` declared after buf with buf size 0x13C-4), and check whether arg1 spill at 0x184 requires arg1 to be declared as s32 rather than u16.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846657.810935,
-  "score_before": 4929,
-  "score_after": 4929,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
  },
  {
   "function": "func_802073D8",
@@ -84076,14 +84042,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4241726cc2391fdfb30447f8a18e493f43ff6124bcac028997f98006a3c2ec93"
  },
  {
-  "function": "osPfsDeleteFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released at once to leave it unclaimed, so I have no new compile results. Existing handoff stands: saved best 4854 at revision 187e350b84bb94e5fff1; target frame addiu sp,-0x180, ra/s0-s4 saved at 0x3C..0x28. Next step: compile the saved best unchanged, then fix the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078919.26084,
-  "score_before": 4854,
-  "score_after": 4854
- },
- {
   "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at once because session capacity is nearly used, so there are no new compile results. Existing handoff stands: start from saved best rev d2ac1b1e74f4de684b1a (score 3434) or the clean rewrite rev 7692198d570c60b2aa33 (3812), not the m2c draft. Next step: fix the osVirtualToPhysical prototype and the undeclared gDrawBufferAccum/gActiveBufferIdx globals first, then compile the clean rewrite.",
   "by": "api-claude-haiku-5-5-20",
@@ -97652,15 +97610,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "osPfsDeleteFile",
-  "text": "Not matched. Saved best stays 4668 (rev e0c43f637a9c01ea3f24). Last candidate (rev 06cd51c03b26969de08a) is a body-less stub scoring 13524; do not use it.\nFindings from get_assembly: target frame 0x180; saves s0-s4/ra at 0x28..0x3C; a1 spill at 0x184 (caller arg home); calls use outgoing 0x10/0x14/0x18. Locals in use: sp50 (u16 at 0x50, bytes 0x50/0x51), sp52 (halfword zeroed), sp54 (s32 block zeroed up to sp64 in a loop), sp5A/5B/5C/60..63 bytes, sp74 used as a buffer base passed to __osPfsRWInode (&sp74), and sp17C (s32, filled by osPfsFindFile via 0x14(sp)). Highest used local is 0x17C.\nFrame experiments: union bytes[384] at sp+0 -> frame 0x1f0; union bytes[320] shifted -0x40 -> 0x1b0; separate s32 sp17C + union bytes[128] -> 0xf0. Frame ~= union size + 0x70, so the target needs about 0x90 more bytes of locals before sp17C at 0x17C.\nNext step: try a single struct/buffer at sp74 covering up to 0x17C (about 0x108 bytes, since sp74 + size must reach 0x17C) with sp17C as the last s32, plus a small union for sp50..sp64 below 0x74. Keep the full body (the loop, the 0x5A/5B bytes and the __osPfsReleasePages call with 0x50 out-arg). Then fix the frame, then registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797280065.520566,
-  "score_before": 4929,
-  "score_after": 4668,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
- },
- {
   "function": "func_802073D8",
   "text": "Best 2794 (82.6%), revision d891390521d2337c07e4: a clean rewrite from the asm (f32 mtx[16] at the locals, count u8, void *pts[5], tbl = *(s32**)(gChanState+4), loops with (i+1)&0xFF, mtx[12..14]=0 between the two loops, if/else-if chain on func_8020765C's result, pts/count tail loop, arg0[0x2A8]=count). Remaining diff is the frame: target 0xB0 with mtx at sp+0x54, count at 0x52, pts at 0x94; ours is 0xB8 with everything shifted up 0xC (mtx at 0x78 in d891; pts at 0xA0 when mtx is declared before pts). Tried: declaration order (count/pts/mtx permutations) -> same 2794 or 2794 with shifted offsets; try_local_repairs families 1-6 -> none better (variant 6 2842, variant 3 3888, variant 4 3115). Next step: the extra 0xC is below mtx, so there are 3 more words of locals/spill slots in our frame than the target has in 0x30..0x51 (target uses 0x34/0x38 as a3/a2 spill slots and nothing else). Try removing the separate scalars fv, fv1, r and tbl (fold them into expressions, or keep only one f32 temp) to drop the extra 0xC, then re-check the branch order in the if/else chain.",
   "by": "claude-haiku-61",
@@ -105189,15 +105138,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "osPfsDeleteFile",
-  "text": "Released early: this session's effort budget is spent, so I can't work the fix through. My compile of a rewritten union draft at rev b61f4cacf9be scored 5494, worse than the saved best 4668 (rev e0c43f637a9c01ea3f24). Measured mismatch: frame 0x1e8 vs target 0x180. The cause is my union `bytes[384]`; the union should total about 0x180 bytes with sp17C as the last word. That frame error shifts every stack offset (sp50..sp74, sp17C), and the register and branch shape follows from it.\nNext step: start from the saved best (get_candidate base=saved_best), resize the union to 0x180 total so value lands at 0x17C, then fix the frame, then the branch forms (beql vs bnez delay slot), then registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797386657.935213,
-  "score_before": 4668,
-  "score_after": 4668,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
- },
- {
   "function": "func_802073D8",
   "text": "Stopping for effort budget, not difficulty. Best 2794 at rev d891390521d2337c07e4 (saved_best, restored). One compile this session: frame 0xb8 vs target 0xb0, so mtx sits at sp+0x78 instead of sp+0x54 (mtx[12..14] stores at 0xa8..0xb0 vs target 0x84..0x8c). try_local_repairs stack_padding had no applicable trials. Tried removing the fv local via compile_patch: compile error (fv still used in two branches), so that edit was discarded. Next step: rewrite the abs test without fv (e.g. compare fv1 directly against +/- sNearZeroEpsilon in both branches) so the frame can drop by 8, then re-check the mtx offset before touching register order.",
   "by": "claude-haiku-61",
@@ -109810,14 +109750,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "osPfsDeleteFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session; released unworked so it is not left held. The saved best (4668, rev e0c43f637a9c01ea3f24) is a machine draft with a big union frame. Per the earlier handoff, the next step is a single buffer at sp74 covering up to 0x17C with sp17C as the last s32, a small union for sp50..sp64 below 0x74, then the frame, then the branch forms and registers. Keep the loop, the 0x5A/0x5B bytes and the __osPfsReleasePages call with its 0x50 out-arg.",
-  "by": "claude-haiku-61",
-  "created_at": 1797402725.923789,
-  "score_before": 4668,
-  "score_after": 4668
- },
- {
   "function": "func_802073D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session; released unworked so the claim is not left held. Saved best 2794 (rev d891390521d2337c07e4). The remaining difference is the frame: target 0xB0 with mtx at sp+0x54, count at 0x52 and pts at 0x94; the saved best is 0xB8 with mtx at sp+0x78. Next step: reorder the locals so mtx lands at sp+0x54 and pts at 0x94 (mtx first, then count, then pts), then recompile before touching the branch forms.",
   "by": "claude-haiku-61",
@@ -112315,15 +112247,6 @@
   "created_at": 1797411427.76837,
   "score_before": 3153,
   "score_after": 3153
- },
- {
-  "function": "osPfsDeleteFile",
-  "text": "Still unmatched, saved best stays 4668 (rev e0c43f637a9c01ea3f24). This session: compiled the saved best (measured 4668, frame 0x1f0 vs target 0x180). Shrinking the union from bytes[384] to bytes[264] left the frame at 0x1f0 and the score unchanged (rev 4afac317deebbbd488ac), so the union size is not what sets the frame. Next step: find which other local or outgoing-arg area adds 0x70 (for example the four-arg call spill area or the sp74 buffer), by testing one local at a time, then fix the branch forms (target uses beqz/bnez with the delay slot filled, candidate uses beql/bnel).",
-  "by": "claude-haiku-61",
-  "created_at": 1797411459.672826,
-  "score_before": 4668,
-  "score_after": 4668,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
  },
  {
   "function": "func_802073D8",
@@ -118769,14 +118692,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "osPfsDeleteFile",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released at low effort without a new compile. Saved best 4668 (rev e0c43f637a9c) is still the m2c-style draft with a 384-byte union local. Prior attempts to resize the union (rewrite scored 5494) did not help. Under ido-5.3 -O2 -mips1 the saved C scores 3081, which is the closest. Next step: run try_compiler(function=osPfsDeleteFile, compiler=ido-5.3, flags=\"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the saved best, then fix the frame (target stack buffer must reach sp+0x17C) before touching branch forms or registers.",
-  "by": "claude-haiku-60",
-  "created_at": 1797791014.525595,
-  "score_before": 4668,
-  "score_after": 4668
- },
- {
   "function": "func_802073D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best C is the saved draft (rev a6c02f430e0c). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul it scores 502 (96.9%), vs 1022 under the project profile. Measured mismatch: frame 0xb8 vs target 0xb0. Target stores the swc1 temps at 0x84/0x88/0x8c, and its pts/array base is sp+0x54 (mine is sp+0x78). Tried: dropping the `s32 r` local and turning the fv abs into `if (!(fv > 0)) fv = -fv` gave 890, worse. Next step: under ido-5.3 shrink the frame by 8 bytes by changing the mtx/pts local sizes (e.g. make pts a u8 buffer or move count into an s32) before touching the fv branch, since the target's `bc1f` branch form depends on the original `fv1 > 0 ? fv1 : -fv1` shape.",
   "by": "claude-haiku-60",
@@ -125051,15 +124966,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:da75efed32e23ef5c550b76f83d8ab3410aedaa97b6132d8fe35dafb230991e8"
- },
- {
-  "function": "osPfsDeleteFile",
-  "text": "tb-d: libultra osPfsDeleteFile; this pfs cluster is IDO 5.3 -O2 -mips1 (siblings __osPfsReleasePages, osPfsFileState, osPfsReadWriteFile matched under it). Revision 475e3f6ed2055483c88e (libreultra-shaped source, locals: file_no, ret, int i, inode, dir, u16 sum, last_page, u8 startpage, u8 bank) scores 922 under ido-5.3 -mips1 (trial 3e4069b07f5ac82722e7). Left: target uses one more saved reg ($s4 = copy of bank used only for the bank<banks compares, $s0 = loaded bank passed with andi 0xff to __osPfsRWInode and unmasked as ReleasePages 5th arg); ours keeps bank in $s0 and spills the load. Fixing that adds 8 bytes of frame, which fixes all stack rows. Tried: int bank (1524), int bank+int startpage (2426), unprototyped ReleasePages (1724), while instead of for (1422).",
-  "by": "manual-01d1a2d1c245401c",
-  "created_at": 1797870929.338009,
-  "score_before": 4759,
-  "score_after": 4759,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
  },
  {
   "function": "resetPartList",
@@ -131983,5 +131889,108 @@
   "score_before": 709,
   "score_after": 709,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "Not matched. Saved best eb23d492c47e63afb358 (score 4984) is the m2c draft with a union frame; it has the wrong frame: target is addiu sp,-0x180 with saved s0-s4, ra, and a1/a2/a3 spilled at 0x184+ (a 0x180-byte local buffer, not the 0x50 frame of a simple layout). The m2c union view offsets (sp17C, sp50, sp54, sp74) are a guess and the candidate emits roughly half the target's instructions in the branch-heavy body. A short stub I compiled (rev 418edd2a) scores 12086 and is worse; ignore it. Next step: derive the locals from the target's lw/sw offsets relative to sp (e.g. 0x17C, 0x74, 0x54, 0x50) and rebuild the loop_21 body from the target assembly before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655171.8945,
+  "score_before": 7710,
+  "score_after": 7710,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 4854 (rev 187e350b84bb94e5fff1) still has the wrong frame. Target: addiu sp,-0x180; saves s0-s4, ra at 0x3C; a1 stored to 0x184(sp) (arg spill), a0 kept in s3, a2 in s1, a3 in s2. The out-param for func_80239120 is &sp+0x17C (addiu $t0,$sp,0x17C passed as 6th arg via 0x14(sp)). Early exits return 5/2/3 via 'b' to a common epilogue at .L80239C20/C24. Loop calls func_80245404/func_80239C40/func_80245404 with sp+0x74 as struct pointer. Layout of the 0x17C..0x64 locals is not yet pinned down: the union view is a guess. Next step: derive the exact sp offsets for sp52/sp54/sp5A/sp5B/sp74/sp50 from the target's sh/sb/sw immediates in the lines after .L80239A6C, then rewrite with explicit local offsets (not a union) and compile once for the frame before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791373.350752,
+  "score_before": 4854,
+  "score_after": 4854
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Handoff: the brief's best is 4854 at revision 187e350b84bb94e5fff1, and the current candidate is the m2c union-frame draft. Target frame is addiu sp,-0x180 with s0-s4 and ra saved at 0x3C. a1 is stored at 0x184(sp) as an arg spill, a0 stays in s3, a2 in s1, a3 in s2. The out-param for func_80239120 is &sp+0x17C, passed as the 6th arg via 0x14(sp). Early exits return 5/2/3 via branches to a common epilogue. The union view is a guess. Next step: start from 187e350b84bb94e5fff1, replace the union with one 0x180-byte local buffer and take offsets from the target's sw/lw to 0x17C/0x184, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817463.036119,
+  "score_before": 4854,
+  "score_after": 4854
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "Not matched. Saved best still 4854 (rev 187e350b84bb94e5fff1); my rewrites scored worse (6663-6703). Target logic is now clear: frame addiu sp,-0x180; saves s0@0x28,s1@0x2C,s2@0x30,s3@0x34,s4@0x38,ra@0x3C; a1 spilled to 0x184(sp); locals region 0x40..0x17F; out sp17C (passed as 6th arg via 0x14(sp)); out-buffer sp50 (u16 at 0x50, bytes 0x50/0x51), sp52 s16 zeroed first, sp54 s32 block (zeroed in block31, passed to func_80246660 as a3), sp5A/5B bytes from the buf (s0 = lbu 0x5A, s2 = lbu 0x5B), buf74 passed to func_80245404/func_80239C40. Loop: s0<arg0[0x64] check uses slt, s4=s0 copy. My C with `u8 buf[0x13C]` (buf at 0x40) gave frame 0x1a0/0x198 instead of 0x180 and buf base ended at 0x60 or so; declaration-order and removing temps did not fix the frame size. Next step: find which scalar/temp IDO spills above the buffer (try a buf-based struct with explicit 0x40 pad field, or `s32 sp17C` declared after buf with buf size 0x13C-4), and check whether arg1 spill at 0x184 requires arg1 to be declared as s32 rather than u16.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846657.810935,
+  "score_before": 4929,
+  "score_after": 4929,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released at once to leave it unclaimed, so I have no new compile results. Existing handoff stands: saved best 4854 at revision 187e350b84bb94e5fff1; target frame addiu sp,-0x180, ra/s0-s4 saved at 0x3C..0x28. Next step: compile the saved best unchanged, then fix the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078919.26084,
+  "score_before": 4854,
+  "score_after": 4854
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "Not matched. Saved best stays 4668 (rev e0c43f637a9c01ea3f24). Last candidate (rev 06cd51c03b26969de08a) is a body-less stub scoring 13524; do not use it.\nFindings from get_assembly: target frame 0x180; saves s0-s4/ra at 0x28..0x3C; a1 spill at 0x184 (caller arg home); calls use outgoing 0x10/0x14/0x18. Locals in use: sp50 (u16 at 0x50, bytes 0x50/0x51), sp52 (halfword zeroed), sp54 (s32 block zeroed up to sp64 in a loop), sp5A/5B/5C/60..63 bytes, sp74 used as a buffer base passed to __osPfsRWInode (&sp74), and sp17C (s32, filled by osPfsFindFile via 0x14(sp)). Highest used local is 0x17C.\nFrame experiments: union bytes[384] at sp+0 -> frame 0x1f0; union bytes[320] shifted -0x40 -> 0x1b0; separate s32 sp17C + union bytes[128] -> 0xf0. Frame ~= union size + 0x70, so the target needs about 0x90 more bytes of locals before sp17C at 0x17C.\nNext step: try a single struct/buffer at sp74 covering up to 0x17C (about 0x108 bytes, since sp74 + size must reach 0x17C) with sp17C as the last s32, plus a small union for sp50..sp64 below 0x74. Keep the full body (the loop, the 0x5A/5B bytes and the __osPfsReleasePages call with 0x50 out-arg). Then fix the frame, then registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797280065.520566,
+  "score_before": 4929,
+  "score_after": 4668,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "Released early: this session's effort budget is spent, so I can't work the fix through. My compile of a rewritten union draft at rev b61f4cacf9be scored 5494, worse than the saved best 4668 (rev e0c43f637a9c01ea3f24). Measured mismatch: frame 0x1e8 vs target 0x180. The cause is my union `bytes[384]`; the union should total about 0x180 bytes with sp17C as the last word. That frame error shifts every stack offset (sp50..sp74, sp17C), and the register and branch shape follows from it.\nNext step: start from the saved best (get_candidate base=saved_best), resize the union to 0x180 total so value lands at 0x17C, then fix the frame, then the branch forms (beql vs bnez delay slot), then registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797386657.935213,
+  "score_before": 4668,
+  "score_after": 4668,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session; released unworked so it is not left held. The saved best (4668, rev e0c43f637a9c01ea3f24) is a machine draft with a big union frame. Per the earlier handoff, the next step is a single buffer at sp74 covering up to 0x17C with sp17C as the last s32, a small union for sp50..sp64 below 0x74, then the frame, then the branch forms and registers. Keep the loop, the 0x5A/0x5B bytes and the __osPfsReleasePages call with its 0x50 out-arg.",
+  "by": "claude-haiku-61",
+  "created_at": 1797402725.923789,
+  "score_before": 4668,
+  "score_after": 4668
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "Still unmatched, saved best stays 4668 (rev e0c43f637a9c01ea3f24). This session: compiled the saved best (measured 4668, frame 0x1f0 vs target 0x180). Shrinking the union from bytes[384] to bytes[264] left the frame at 0x1f0 and the score unchanged (rev 4afac317deebbbd488ac), so the union size is not what sets the frame. Next step: find which other local or outgoing-arg area adds 0x70 (for example the four-arg call spill area or the sp74 buffer), by testing one local at a time, then fix the branch forms (target uses beqz/bnez with the delay slot filled, candidate uses beql/bnel).",
+  "by": "claude-haiku-61",
+  "created_at": 1797411459.672826,
+  "score_before": 4668,
+  "score_after": 4668,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released at low effort without a new compile. Saved best 4668 (rev e0c43f637a9c) is still the m2c-style draft with a 384-byte union local. Prior attempts to resize the union (rewrite scored 5494) did not help. Under ido-5.3 -O2 -mips1 the saved C scores 3081, which is the closest. Next step: run try_compiler(function=osPfsDeleteFile, compiler=ido-5.3, flags=\"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the saved best, then fix the frame (target stack buffer must reach sp+0x17C) before touching branch forms or registers.",
+  "by": "claude-haiku-60",
+  "created_at": 1797791014.525595,
+  "score_before": 4668,
+  "score_after": 4668
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "tb-d: libultra osPfsDeleteFile; this pfs cluster is IDO 5.3 -O2 -mips1 (siblings __osPfsReleasePages, osPfsFileState, osPfsReadWriteFile matched under it). Revision 475e3f6ed2055483c88e (libreultra-shaped source, locals: file_no, ret, int i, inode, dir, u16 sum, last_page, u8 startpage, u8 bank) scores 922 under ido-5.3 -mips1 (trial 3e4069b07f5ac82722e7). Left: target uses one more saved reg ($s4 = copy of bank used only for the bank<banks compares, $s0 = loaded bank passed with andi 0xff to __osPfsRWInode and unmasked as ReleasePages 5th arg); ours keeps bank in $s0 and spills the load. Fixing that adds 8 bytes of frame, which fixes all stack rows. Tried: int bank (1524), int bank+int startpage (2426), unprototyped ReleasePages (1724), while instead of for (1422).",
+  "by": "manual-01d1a2d1c245401c",
+  "created_at": 1797870929.338009,
+  "score_before": 4759,
+  "score_after": 4759,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
+ },
+ {
+  "function": "osPfsDeleteFile",
+  "text": "Matched with osPfsDeleteFile in HEXEN's C under its own profile, ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797991274.600277,
+  "score_before": 3105,
+  "score_after": 0,
+  "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:14cc523ff204dc391eb7c02261e27ebcc3e085ce9835d4b605132b4ae4655268"
  }
 ]
