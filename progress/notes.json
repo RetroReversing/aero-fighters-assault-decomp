@@ -11526,14 +11526,6 @@
   "score_after": 6256
  },
  {
-  "function": "func_80231268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending the session for context budget. The draft has an undeclared extern D_80280C8C (declared `extern s32 D_80280C8C;` in the file but the compile error still says undefined, so check the shared header/globals for that symbol) and nested do/while(0) noise. Next step: compile once to confirm the extern, then simplify the loop to a single for (spBA 0..0x1F) with temp_s4 computed once, and check the 0x14/0xF stride arithmetic against the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796656437.75794,
-  "score_before": 2197,
-  "score_after": 2197
- },
- {
   "function": "handleRetraceRspTasks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending the session for context budget. The saved draft is a message-queue handler with many undeclared globals (D_80278720, D_80281218, D_80254598 used as arrays/strings). Next step: declare each global with its real type first (compile_patch will report undefined symbols), then restructure the if-chain against the assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -29814,15 +29806,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc92e308f4f102c651a2e7f27df58bfc143ae11223dddd2ab2f639aad6503a3"
  },
  {
-  "function": "func_80231268",
-  "text": "Session out of context budget; not finished. Best 2185 at revision ebaa6a56bec9adef57c8 (saved). Remaining: the func_8022A848 call's float argument 240.0f must be passed through $f0 (mtc1 $zero,$f0 / mfc1 $a1,$f0 / mfc1 $a3,$f0), so the 0x43A00000 and 240.0f args are being mis-typed; the target also has a sh $zero,0xba($sp)/lh $t4 round trip (spBA kept in a stack short, declared register s16 spBA). Next step: pass the float as an f32 parameter (declare func_8022A848 as (void*, s32, f32, s32, f32)) and check the spBA stack short; use D_80280C8C as s32 array index as now.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796793454.323166,
-  "score_before": 2738,
-  "score_after": 2185,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
- },
- {
   "function": "handleRetraceRspTasks",
   "text": "Session out of context budget; not finished. Best 552 at revision 7d3b22f09a98ad09ad76 (saved), a near match: remaining diffs are frame 0x40 vs target 0x38 (drop one 4-byte local, probably the __base_D_80278720 pointer copy or the temp int), plus register allocation (target uses a2 for D_80278729 and a1 for the func_80231A24 arg; D_8027872D/D_80278718 store order: lbu D_8027872D once, reuse). Next step: remove the `__base_D_80278720` local and index D_80278720 directly, and the `int temp` local, to get the 0x38 frame; then swap the D_80278729 value into a2 by declaring it as a local `u8 t = D_80278729;`.",
   "by": "api-claude-haiku-5-5-20",
@@ -38514,14 +38497,6 @@
   "created_at": 1796818753.272748,
   "score_before": 6256,
   "score_after": 6256
- },
- {
-  "function": "func_80231268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (effort budget). Draft has nested do{}while(0) noise and an undeclared-looking extern D_80280C8C (declared as s32[] in the file; compile says undefined, so check the shared header). Saved best 2185 at ebaa6a56bec9adef57c8. Open issues per prior notes: the func_8022A848 float arg 240.0f must go through $f0 (mtc1/mfc1), and spBA is a stack short (sh/lh round trip). Next step: remove the do/while(0) wrappers, fix the extern, and compile_and_diff from the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796818761.7418728,
-  "score_before": 2185,
-  "score_after": 2185
  },
  {
   "function": "handleRetraceRspTasks",
@@ -49507,14 +49482,6 @@
   "score_after": 6256
  },
  {
-  "function": "func_80231268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. The saved draft is at 2185 and has nested do{}while(0) noise. Its `D_80280C8C[0]` use fails to compile as written ('undefined'), so check the shared header declaration. The func_8022A848 float arg 240.0f must go through $f0 (mtc1/mfc1 pair). Next step: fix the extern declaration, remove the do/while(0) wrappers, then compile and check the float-arg pass.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847535.597429,
-  "score_before": 2185,
-  "score_after": 2185
- },
- {
   "function": "handleRetraceRspTasks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Saved best 552 at 7d3b22f09a98ad09ad76 is a near match. Remaining diffs: frame 0x40 vs target 0x38 (one 4-byte local too many, probably the __base_D_80278720 copy or temp), and register allocation (target uses a2 for D_80278729 and a1 for the func_80231A24 arg; lbu D_8027872D once, reuse). Next step: drop the __base_D_80278720 local and read D_80278720 directly, then recheck the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -54306,14 +54273,6 @@
   "score_after": 6256
  },
  {
-  "function": "func_80231268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ending on low effort). Draft cleanup needed: remove the nested do{}while(0) blocks; D_80280C8C must be declared as a s32 array in the shared header (compile says undefined when used as bare name; the array form D_80280C8C[0] is used in the candidate). The func_8022A848 float arg 240.0f must go through $f0 (mtc1/mfc1). Note from earlier: ido-5.3 -O2 profile scored 2090 vs 2185 under the function's own profile, so try_compiler with ido-5.3 first. Next step: try_compiler(ido-5.3) on the saved C, then fix the float argument and the spBA/temp_s5 register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796861671.0103061,
-  "score_before": 2185,
-  "score_after": 2185
- },
- {
   "function": "handleRetraceRspTasks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ending on low effort). Saved best 552 (rev 7d3b22f09a98ad09ad76) is a near match. Remaining: frame 0x40 vs target 0x38 (one 4-byte local too many: the __base_D_80278720 copy or the temp int), and register allocation (target uses a2 for D_80278729 and a1 for the func_80231A24 arg; lbu D_8027872D once and reuse). Next step: from the saved best, remove the `temp` local (inline D_8027872E*4) and the __base copy, then compile once to read the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -58409,14 +58368,6 @@
   "created_at": 1796874144.136218,
   "score_before": 6256,
   "score_after": 6256
- },
- {
-  "function": "func_80231268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (low effort budget). Draft has nested do{}while(0) noise to remove. D_80280C8C must be declared as an s32 array in the shared header; the bare-name use fails to compile, so use D_80280C8C[0]. The func_8022A848 float arg 240.0f must go through $f0. Recorded ido-5.3 profile scored 2090 vs 2185 under the default profile; try that profile first. Next step: strip the do{}while(0) wrappers, fix the declaration, and compile to see the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874152.5619562,
-  "score_before": 2185,
-  "score_after": 2185
  },
  {
   "function": "handleRetraceRspTasks",
@@ -67177,14 +67128,6 @@
   "score_after": 6190
  },
  {
-  "function": "func_80231268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used; released unworked so the claim is not stranded. Next step: remove the nested do{}while(0) noise; declare D_80280C8C as an s32 array (use D_80280C8C[0]); pass 240.0f to func_8022A848 through $f0. The recorded ido-5.3 profile scored 2090 vs 2185 under the function's own profile; try that profile first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012335.818686,
-  "score_before": 2185,
-  "score_after": 2185
- },
- {
   "function": "handleRetraceRspTasks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used; released so the claim is not stranded. Saved best 552 (from saved_best) is the starting point. Remaining diffs per earlier handoffs: frame 0x40 vs target 0x38 (the locals block is 8 bytes too big), sp34 slot at 0x34, and register choice (target loads D_8027872D once and reuses it). Next step: from saved_best, remove only the sp34 declaration and keep the other locals, then retest the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -71309,15 +71252,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc92e308f4f102c651a2e7f27df58bfc143ae11223dddd2ab2f639aad6503a3"
  },
  {
-  "function": "func_80231268",
-  "text": "Not matched. Tried the handoff fixes: declared D_80280C8C as extern s32[] (it is used as gDebugBitWord[0] here, so the bare-name error goes away), removed the do{}while(0) nesting, and kept 240.0f as a literal float arg. Result 2370 (88%), worse than the saved best 2185. Target order differs: the target loads 240.0f via mfc1 $a1/$a3 from $f0 with mtc1 $zero,$f0 (so the 0 and 240.0f float args are passed through f0 pairs), the candidate passes move $a0,$s0 and zeros as integers. Also the target has sh $zero,0xba($sp) / lh $t4,0xba($sp) (a s16 local at sp+0xBA zeroed and reloaded before the loop), which the candidate lacks. Next step: keep the nested do-while(0) form from the saved best (2185), then add a s16 local for spBA that is zeroed by a store and reloaded (not a register variable), and check the float-arg (0x43A00000 / 240.0f) argument order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797027863.423777,
-  "score_before": 2185,
-  "score_after": 2185,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
- },
- {
   "function": "handleRetraceRspTasks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (low effort budget); released so the claim is not stranded. Saved best 552 from saved_best remains the starting point. Per earlier handoffs: frame 0x40 vs target 0x38 (locals block 8 bytes too big), sp34 slot at 0x34, and register choice (target loads D_8027872D once and reuses it). Next step: from saved_best, try removing only the sp34 declaration/temp and keep __base_D_80278720 as in saved best, then check the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -73025,14 +72959,6 @@
   "created_at": 1797032546.696069,
   "score_before": 6190,
   "score_after": 6190
- },
- {
-  "function": "func_80231268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. Saved best 2185 (ido-5.3 profile scores 2090, not exact). Previous attempt with D_80280C8C as s32 array and literal 240.0f gave 2370 (worse). Remaining: target passes 240.0f via $f0 (mtc1 $zero,$f0 for the 0 float arg); the nested do{}while(0) noise should go. Next step: under ido-5.3, rewrite the loop body without the nested do-while wrappers, declare temp_s4 as s16 computed from temp_s5/4, and check the spBA register-variable placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032551.98145,
-  "score_before": 2185,
-  "score_after": 2185
  },
  {
   "function": "handleRetraceRspTasks",
@@ -76157,15 +76083,6 @@
   "score_after": 2713
  },
  {
-  "function": "func_80231268",
-  "text": "Not matched. Best remains saved_best (2185, ido-7.1). Tried this session: (1) func_8022A848 args as (sp74, 0.0f, 0x43A00000, 0.0f, 240.0f): no score change (2371), target loads 0.0 via mtc1 $zero,$f0 then mfc1 into a1/a3, so the 0.0f args are real f32 args. (2) Making spBA volatile s16 to force the 0xBA stack slot: much worse (5434), extra loads and frame size 0xb8 vs 0xc0. The target frame is 0xc0 with sp74 at 0x74 and spBA at 0xba, which suggests spBA is a stack local but the loop variable is not volatile-like. Next step: start from saved_best, keep the do{}while(0) nesting removed, and try declaring spBA as a non-register local after the char sp74[0x2E] array (declaration order) to shift it to 0xba; then fix the f32 args for func_8022A848.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040329.953372,
-  "score_before": 2185,
-  "score_after": 2185,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
- },
- {
   "function": "osEepromRead",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the carried -O1 C under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: score 2710 (78%), not matched. Target keeps the status bytes in a stack slot read directly (lhu $t9,0x28($sp); lbu 0x2a($sp)), while the C reads via a u8* alias (addiu t9,sp,0x28; lhu (t9)), causing extra address adds and a branch-target shift. Also the do-while over gEepPifCmdBuffer and the 0x30 loop counter register choice differ (target uses t5/t7). Next step: make st a u16 status plus u8 st[2] view or write the status test as `*(u16 *)st` directly on the stack array with no temp pointer; then fix loop variable register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -77497,14 +77414,6 @@
   "created_at": 1797042798.609961,
   "score_before": 2713,
   "score_after": 2713
- },
- {
-  "function": "func_80231268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping on session budget. Saved best 2185 (ido-7.1); the ido-5.3 profile scores 2090 with the closer attempt. Target frame 0xc0; the 240.0f arg is passed via $f0 (mtc1 $zero,$f0 for the 0.0 float args). Next step: under ido-5.3, strip the nested do{}while(0) scaffolding around temp_s4 and compile once to read the first mismatch in the frame/stack layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042804.5412538,
-  "score_before": 2185,
-  "score_after": 2185
  },
  {
   "function": "handleRetraceRspTasks",
@@ -94997,15 +94906,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc92e308f4f102c651a2e7f27df58bfc143ae11223dddd2ab2f639aad6503a3"
  },
  {
-  "function": "func_80231268",
-  "text": "Not matched. Saved best is 2185 under ido-7.1 (restore with get_candidate(base=\"saved_best\")). Under ido-5.3 the `register s16 spBA` candidate scores 2090 (89.5%), the best seen. Tried this session: (1) ido-5.3, dropping `register` on spBA -> 2275 (worse). (2) Under ido-7.1 the current revision fafdd791043e64109a22 (spBA plain s16, flattened loop) -> 2370 (worse than saved best). Target keeps spBA in memory: `sh $zero,0xba($sp)` once and `lh 0xba($sp)` three times in the loop; also `mtc1 $zero,$f0`, `mfc1 $a1,$f0`, `mfc1 $a3,$f0` for the 0.0f args of func_8022A848 (the f32 args go in a1/a3). Next step: under ido-5.3 keep the `register` version as base, make spBA a volatile s16 only at the reload sites (or use a separate s16 local that shares the 0xba slot), then pass the two 0.0f constants as f32 params to func_8022A848 so the mfc1 moves appear.",
-  "by": "claude-haiku-61",
-  "created_at": 1797281992.967695,
-  "score_before": 2185,
-  "score_after": 2185,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
- },
- {
   "function": "handleRetraceRspTasks",
   "text": "Not matched. Saved best 552 (rev 75c595a79152b2b49a24, m2c draft) is the start; restore with get_candidate(base=\"saved_best\"). Frame 0x40 vs target 0x38 (target: sw ra 0x1c, sw s0 0x18, sp34 at 0x34). Tried: (1) removing `s32 temp_v0;` and `int temp;` together -> compile error (uses left behind); (2) keeping temp_v0 and inlining `temp` as `gRspTaskSlotOffset * 4` -> 567 (worse; frame still 0x40). Remaining diffs: gRspTaskStateChar should be loaded once into a2 and reused (candidate loads into a1 and reloads it); an extra lbu of gRspTaskQueueWriteIdx at the ^=1 site; lbu 0x37($sp) where target has lw 0x34($sp) for the (u8)sp34 arg. Next step (untested): from the 552 draft, declare sp34 as s32 and pass (u8)sp34 only in the func_80231A24 call, to remove the extra byte reload and the 0x40 frame. Why release now: four compiles in a row showed no gain, and the remaining diffs are in the frame and locals, so more register-level tweaks are unlikely to close it.",
   "by": "claude-haiku-61",
@@ -102117,15 +102017,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc92e308f4f102c651a2e7f27df58bfc143ae11223dddd2ab2f639aad6503a3"
  },
  {
-  "function": "func_80231268",
-  "text": "Not matched; released at low effort budget. Best measured: ido-5.3 with `register s16 spBA` scores 2090 (89.5%), the closest seen; under ido-7.1 the saved best is 2185 and the flattened revision 43cd9002c25e2d3c5bab scores 2370. Remaining diffs: the target keeps spBA in memory (sh $zero,0xba($sp) and lh 0xba($sp) reloads, three sites), so the register declaration is wrong for the target; the func_8022A848 float arg should use mtc1 $zero,$f0 with mfc1 $a1/$a3 (0.0f in $f0 for two args); gDebugBitWord is loaded before the 0x1f-spBA subtraction in the target. Next step: under ido-5.3, make spBA a plain s16 local that is reset inside the loop head so IDO spills it to 0xba($sp), then recompare the three reload sites.",
-  "by": "claude-haiku-61",
-  "created_at": 1797388438.141286,
-  "score_before": 2185,
-  "score_after": 2185,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
- },
- {
   "function": "handleRetraceRspTasks",
   "text": "Not matched; best still 552 (saved rev 75c595a79152b2b49a24). Tried this session, all with frame still 0x40 vs target 0x38: (1) sp34 as s32 with `sp34 = 0` (rev 1a0d88391827d88f7c33): 552, no change. (2) same plus dropping `temp` and inlining `gRspTaskSlotOffset * 4` (rev b2c1bd03fba11383d108): 567, worse. Remaining diffs: the frame size (first mismatch); an extra `lbu` of gRspTaskQueueWriteIdx and a `lw 0x34($sp)` reload in the queue-insert branch; the target reuses a loaded value where we reload. Next step: the frame is wrong by 8 bytes, which IDO only changes through local lifetime. Try moving the `sp34` declaration to block scope inside the `if (osRecvMesg(...))` branch, or make `temp_v0` a block-local inside the `loop_17` label, then compile once and check whether the frame goes to 0x38 before touching registers.",
   "by": "claude-haiku-61",
@@ -106442,15 +106333,6 @@
   "score_after": 6190
  },
  {
-  "function": "func_80231268",
-  "text": "Not matched; saved best 2185 (rev d7b74f205bc6255946d5) kept. This session: (a) volatile s16 spBA + math_mtx4Identity: 3560 (frame 0xd0 with sp74[0x46], worse); (b) volatile s16 spBA, math_mtx4Identity, float args to func_8022A848 (0.0f,320.0f,0.0f,240.0f) with prototype (s32,f32,f32,f32,f32): 2469 (frame 0xb8 vs target 0xc0; spBA at 0xb6 vs target 0xba). Target facts: sp74 at 0x74, spBA at 0xBA in memory (sh/lh 0xba), ra 0x54, fp 0x50, call to math_mtx4Identity(sp74) not func_8022970C. Next step: keep the float-arg call and math_mtx4Identity, then add 8 bytes of frame (e.g. one extra s32 local or enlarge sp74 by 8 while keeping spBA at 0xba) to reach frame 0xC0 before judging registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797404293.413785,
-  "score_before": 2185,
-  "score_after": 2185,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
- },
- {
   "function": "terraHitTestSubObjs",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a new compile by claude-haiku-61 at low effort. Saved best (2683 under ido-7.1) and the ido-5.3 probe (2402) are unchanged. The open issue is stack slot placement: under ido-5.3 the target has sp9C[3] at 0x9c and spE0 at 0xe0, but the saved C puts spE0 at 0x9c. Next step: reorder the locals (spE0 after sp9C and spCC) and check slot offsets with compile_and_diff before touching the loop body.",
   "by": "claude-haiku-61",
@@ -108954,14 +108836,6 @@
   "score_before": 6190,
   "score_after": 6190,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc92e308f4f102c651a2e7f27df58bfc143ae11223dddd2ab2f639aad6503a3"
- },
- {
-  "function": "func_80231268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still not matched. Rechecked the recorded ido-5.3 variant (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) with try_compiler: score 2090 (89.5%), same as recorded. Not saved as a match. Remaining diffs: target keeps spBA in memory (sh $zero,0xba($sp) and lh 0xba($sp) reloads at three sites), so the `register s16 spBA` declaration is wrong; the first func_8022A848 call has its float args in the wrong registers (target does mtc1 $zero,$f0 then mfc1 $a1/$a3 from $f0); loop temporaries are assigned to different registers (s5/s6/s7 vs t4/t5). Next step: drop `register` from spBA so it lives in the frame, then fix the func_8022A848 float-argument order before touching the loop.",
-  "by": "claude-haiku-61",
-  "created_at": 1797413123.705948,
-  "score_before": 2185,
-  "score_after": 2185
  },
  {
   "function": "terraHitTestSubObjs",
@@ -115362,15 +115236,6 @@
   "created_at": 1797079384.435698,
   "score_before": 52,
   "score_after": 52
- },
- {
-  "function": "func_80231268",
-  "text": "Not matched. This session: (a) ido-5.3 variant 2090 (earlier recheck). (b) Dropped `register` on spBA: 2370, worse. (c) math_mtx4Ortho(sp74, 0.0f, 320.0f, 0.0f, 240.0f): 2565, worse. Float args removed the mtc1/mfc1 pattern, but the lui $a2,0x43a0 load and extra addiu $a2 remain, so the prototype is probably wrong. Saved best (2185, rev d7b74f205bc6255946d5) is the start point; the candidate at bb1eba51e450d1de2e42 has a broken C body, so do not start from it. Next step: verify the math_mtx4Ortho prototype (guess_struct or find_similar) before more edits, then test the spBA-in-memory (sh/lh 0xba) pattern.",
-  "by": "claude-haiku-60",
-  "created_at": 1797811076.340812,
-  "score_before": 2185,
-  "score_after": 2185,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
  },
  {
   "function": "buildActiveLightGfx",
@@ -132060,5 +131925,156 @@
   "score_before": 293,
   "score_after": 0,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:72b64714756669dbc50df0861bb6d59c249a75e10cec97bd37a1fc1ce42622a4"
+ },
+ {
+  "function": "func_80231268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending the session for context budget. The draft has an undeclared extern D_80280C8C (declared `extern s32 D_80280C8C;` in the file but the compile error still says undefined, so check the shared header/globals for that symbol) and nested do/while(0) noise. Next step: compile once to confirm the extern, then simplify the loop to a single for (spBA 0..0x1F) with temp_s4 computed once, and check the 0x14/0xF stride arithmetic against the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796656437.75794,
+  "score_before": 2197,
+  "score_after": 2197
+ },
+ {
+  "function": "func_80231268",
+  "text": "Session out of context budget; not finished. Best 2185 at revision ebaa6a56bec9adef57c8 (saved). Remaining: the func_8022A848 call's float argument 240.0f must be passed through $f0 (mtc1 $zero,$f0 / mfc1 $a1,$f0 / mfc1 $a3,$f0), so the 0x43A00000 and 240.0f args are being mis-typed; the target also has a sh $zero,0xba($sp)/lh $t4 round trip (spBA kept in a stack short, declared register s16 spBA). Next step: pass the float as an f32 parameter (declare func_8022A848 as (void*, s32, f32, s32, f32)) and check the spBA stack short; use D_80280C8C as s32 array index as now.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796793454.323166,
+  "score_before": 2738,
+  "score_after": 2185,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
+ },
+ {
+  "function": "func_80231268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (effort budget). Draft has nested do{}while(0) noise and an undeclared-looking extern D_80280C8C (declared as s32[] in the file; compile says undefined, so check the shared header). Saved best 2185 at ebaa6a56bec9adef57c8. Open issues per prior notes: the func_8022A848 float arg 240.0f must go through $f0 (mtc1/mfc1), and spBA is a stack short (sh/lh round trip). Next step: remove the do/while(0) wrappers, fix the extern, and compile_and_diff from the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796818761.7418728,
+  "score_before": 2185,
+  "score_after": 2185
+ },
+ {
+  "function": "func_80231268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. The saved draft is at 2185 and has nested do{}while(0) noise. Its `D_80280C8C[0]` use fails to compile as written ('undefined'), so check the shared header declaration. The func_8022A848 float arg 240.0f must go through $f0 (mtc1/mfc1 pair). Next step: fix the extern declaration, remove the do/while(0) wrappers, then compile and check the float-arg pass.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847535.597429,
+  "score_before": 2185,
+  "score_after": 2185
+ },
+ {
+  "function": "func_80231268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ending on low effort). Draft cleanup needed: remove the nested do{}while(0) blocks; D_80280C8C must be declared as a s32 array in the shared header (compile says undefined when used as bare name; the array form D_80280C8C[0] is used in the candidate). The func_8022A848 float arg 240.0f must go through $f0 (mtc1/mfc1). Note from earlier: ido-5.3 -O2 profile scored 2090 vs 2185 under the function's own profile, so try_compiler with ido-5.3 first. Next step: try_compiler(ido-5.3) on the saved C, then fix the float argument and the spBA/temp_s5 register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796861671.0103061,
+  "score_before": 2185,
+  "score_after": 2185
+ },
+ {
+  "function": "func_80231268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (low effort budget). Draft has nested do{}while(0) noise to remove. D_80280C8C must be declared as an s32 array in the shared header; the bare-name use fails to compile, so use D_80280C8C[0]. The func_8022A848 float arg 240.0f must go through $f0. Recorded ido-5.3 profile scored 2090 vs 2185 under the default profile; try that profile first. Next step: strip the do{}while(0) wrappers, fix the declaration, and compile to see the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874152.5619562,
+  "score_before": 2185,
+  "score_after": 2185
+ },
+ {
+  "function": "func_80231268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used; released unworked so the claim is not stranded. Next step: remove the nested do{}while(0) noise; declare D_80280C8C as an s32 array (use D_80280C8C[0]); pass 240.0f to func_8022A848 through $f0. The recorded ido-5.3 profile scored 2090 vs 2185 under the function's own profile; try that profile first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012335.818686,
+  "score_before": 2185,
+  "score_after": 2185
+ },
+ {
+  "function": "func_80231268",
+  "text": "Not matched. Tried the handoff fixes: declared D_80280C8C as extern s32[] (it is used as gDebugBitWord[0] here, so the bare-name error goes away), removed the do{}while(0) nesting, and kept 240.0f as a literal float arg. Result 2370 (88%), worse than the saved best 2185. Target order differs: the target loads 240.0f via mfc1 $a1/$a3 from $f0 with mtc1 $zero,$f0 (so the 0 and 240.0f float args are passed through f0 pairs), the candidate passes move $a0,$s0 and zeros as integers. Also the target has sh $zero,0xba($sp) / lh $t4,0xba($sp) (a s16 local at sp+0xBA zeroed and reloaded before the loop), which the candidate lacks. Next step: keep the nested do-while(0) form from the saved best (2185), then add a s16 local for spBA that is zeroed by a store and reloaded (not a register variable), and check the float-arg (0x43A00000 / 240.0f) argument order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797027863.423777,
+  "score_before": 2185,
+  "score_after": 2185,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
+ },
+ {
+  "function": "func_80231268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. Saved best 2185 (ido-5.3 profile scores 2090, not exact). Previous attempt with D_80280C8C as s32 array and literal 240.0f gave 2370 (worse). Remaining: target passes 240.0f via $f0 (mtc1 $zero,$f0 for the 0 float arg); the nested do{}while(0) noise should go. Next step: under ido-5.3, rewrite the loop body without the nested do-while wrappers, declare temp_s4 as s16 computed from temp_s5/4, and check the spBA register-variable placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032551.98145,
+  "score_before": 2185,
+  "score_after": 2185
+ },
+ {
+  "function": "func_80231268",
+  "text": "Not matched. Best remains saved_best (2185, ido-7.1). Tried this session: (1) func_8022A848 args as (sp74, 0.0f, 0x43A00000, 0.0f, 240.0f): no score change (2371), target loads 0.0 via mtc1 $zero,$f0 then mfc1 into a1/a3, so the 0.0f args are real f32 args. (2) Making spBA volatile s16 to force the 0xBA stack slot: much worse (5434), extra loads and frame size 0xb8 vs 0xc0. The target frame is 0xc0 with sp74 at 0x74 and spBA at 0xba, which suggests spBA is a stack local but the loop variable is not volatile-like. Next step: start from saved_best, keep the do{}while(0) nesting removed, and try declaring spBA as a non-register local after the char sp74[0x2E] array (declaration order) to shift it to 0xba; then fix the f32 args for func_8022A848.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040329.953372,
+  "score_before": 2185,
+  "score_after": 2185,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
+ },
+ {
+  "function": "func_80231268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping on session budget. Saved best 2185 (ido-7.1); the ido-5.3 profile scores 2090 with the closer attempt. Target frame 0xc0; the 240.0f arg is passed via $f0 (mtc1 $zero,$f0 for the 0.0 float args). Next step: under ido-5.3, strip the nested do{}while(0) scaffolding around temp_s4 and compile once to read the first mismatch in the frame/stack layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042804.5412538,
+  "score_before": 2185,
+  "score_after": 2185
+ },
+ {
+  "function": "func_80231268",
+  "text": "Not matched. Saved best is 2185 under ido-7.1 (restore with get_candidate(base=\"saved_best\")). Under ido-5.3 the `register s16 spBA` candidate scores 2090 (89.5%), the best seen. Tried this session: (1) ido-5.3, dropping `register` on spBA -> 2275 (worse). (2) Under ido-7.1 the current revision fafdd791043e64109a22 (spBA plain s16, flattened loop) -> 2370 (worse than saved best). Target keeps spBA in memory: `sh $zero,0xba($sp)` once and `lh 0xba($sp)` three times in the loop; also `mtc1 $zero,$f0`, `mfc1 $a1,$f0`, `mfc1 $a3,$f0` for the 0.0f args of func_8022A848 (the f32 args go in a1/a3). Next step: under ido-5.3 keep the `register` version as base, make spBA a volatile s16 only at the reload sites (or use a separate s16 local that shares the 0xba slot), then pass the two 0.0f constants as f32 params to func_8022A848 so the mfc1 moves appear.",
+  "by": "claude-haiku-61",
+  "created_at": 1797281992.967695,
+  "score_before": 2185,
+  "score_after": 2185,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
+ },
+ {
+  "function": "func_80231268",
+  "text": "Not matched; released at low effort budget. Best measured: ido-5.3 with `register s16 spBA` scores 2090 (89.5%), the closest seen; under ido-7.1 the saved best is 2185 and the flattened revision 43cd9002c25e2d3c5bab scores 2370. Remaining diffs: the target keeps spBA in memory (sh $zero,0xba($sp) and lh 0xba($sp) reloads, three sites), so the register declaration is wrong for the target; the func_8022A848 float arg should use mtc1 $zero,$f0 with mfc1 $a1/$a3 (0.0f in $f0 for two args); gDebugBitWord is loaded before the 0x1f-spBA subtraction in the target. Next step: under ido-5.3, make spBA a plain s16 local that is reset inside the loop head so IDO spills it to 0xba($sp), then recompare the three reload sites.",
+  "by": "claude-haiku-61",
+  "created_at": 1797388438.141286,
+  "score_before": 2185,
+  "score_after": 2185,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
+ },
+ {
+  "function": "func_80231268",
+  "text": "Not matched; saved best 2185 (rev d7b74f205bc6255946d5) kept. This session: (a) volatile s16 spBA + math_mtx4Identity: 3560 (frame 0xd0 with sp74[0x46], worse); (b) volatile s16 spBA, math_mtx4Identity, float args to func_8022A848 (0.0f,320.0f,0.0f,240.0f) with prototype (s32,f32,f32,f32,f32): 2469 (frame 0xb8 vs target 0xc0; spBA at 0xb6 vs target 0xba). Target facts: sp74 at 0x74, spBA at 0xBA in memory (sh/lh 0xba), ra 0x54, fp 0x50, call to math_mtx4Identity(sp74) not func_8022970C. Next step: keep the float-arg call and math_mtx4Identity, then add 8 bytes of frame (e.g. one extra s32 local or enlarge sp74 by 8 while keeping spBA at 0xba) to reach frame 0xC0 before judging registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797404293.413785,
+  "score_before": 2185,
+  "score_after": 2185,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
+ },
+ {
+  "function": "func_80231268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still not matched. Rechecked the recorded ido-5.3 variant (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) with try_compiler: score 2090 (89.5%), same as recorded. Not saved as a match. Remaining diffs: target keeps spBA in memory (sh $zero,0xba($sp) and lh 0xba($sp) reloads at three sites), so the `register s16 spBA` declaration is wrong; the first func_8022A848 call has its float args in the wrong registers (target does mtc1 $zero,$f0 then mfc1 $a1/$a3 from $f0); loop temporaries are assigned to different registers (s5/s6/s7 vs t4/t5). Next step: drop `register` from spBA so it lives in the frame, then fix the func_8022A848 float-argument order before touching the loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797413123.705948,
+  "score_before": 2185,
+  "score_after": 2185
+ },
+ {
+  "function": "func_80231268",
+  "text": "Not matched. This session: (a) ido-5.3 variant 2090 (earlier recheck). (b) Dropped `register` on spBA: 2370, worse. (c) math_mtx4Ortho(sp74, 0.0f, 320.0f, 0.0f, 240.0f): 2565, worse. Float args removed the mtc1/mfc1 pattern, but the lui $a2,0x43a0 load and extra addiu $a2 remain, so the prototype is probably wrong. Saved best (2185, rev d7b74f205bc6255946d5) is the start point; the candidate at bb1eba51e450d1de2e42 has a broken C body, so do not start from it. Next step: verify the math_mtx4Ortho prototype (guess_struct or find_similar) before more edits, then test the spBA-in-memory (sh/lh 0xba) pattern.",
+  "by": "claude-haiku-60",
+  "created_at": 1797811076.340812,
+  "score_before": 2185,
+  "score_after": 2185,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:34f69d8662b9c521e6d38f6a9f8ccb2714d2c60da072ed53317706b686115987"
+ },
+ {
+  "function": "func_80231268",
+  "text": "Plain typed C (ido-7.1 -O2, math_mtx4Ortho(void*,f32,f32,f32,f32), quad order (x,y),(x+10,y),(x+10,y+10),(x,y+10), s16 i, u8 r/g/b, s16 x/y) judges 217; only frame size (0xC8 vs 0xC0) and register numbers left. Needed first: func_80231584 waits on it (dead-epilogue alignment).",
+  "by": "manual-95230ae46d0d46c7",
+  "created_at": 1797993812.477516,
+  "score_before": 2185,
+  "score_after": 2185
+ },
+ {
+  "function": "func_80231268",
+  "text": "MATCHED under ido-5.3 -O2 -mips2 (per-function profile; ido-7.1 cannot do it: its s16 truncations land in the saved register, 5.3 puts them in a temp and moves). Frame: locals u8 r,g,b; s16 i; s16 x; s32 bit; u8 buf[0x40], y inlined with an (s16) cast. The file (main, func_80231584, gameThreadEntry, bootMainThread) is probably ido-5.3 too.",
+  "by": "manual-82847bc5dd5d40ad",
+  "created_at": 1797998010.045016,
+  "score_before": 217,
+  "score_after": 0
  }
 ]
