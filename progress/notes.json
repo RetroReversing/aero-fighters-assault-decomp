@@ -10892,14 +10892,6 @@
   "score_after": 120
  },
  {
-  "function": "func_802129F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session ending on context budget. The machine draft has a compile error (sp64 declared as f32 but used as an indexed pointer `sp64[1]` in an earlier revision; the current C uses sp64 as f32 passed to func_802160EC). Next step: compile the draft with the struct layout from guess_struct(arg0/temp_s1) and fix the (u16 *) index typing before any register tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655240.7038,
-  "score_before": 2094,
-  "score_after": 2094
- },
- {
   "function": "func_80211B08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending the session on context budget. The machine draft does not compile: `M2C_FIELD(temp_s1, u16 *, 0x16) sp76` is missing its `&` operator (the bitwise-and between the u16 field and sp76 was dropped), and the `for (;;)` / goto block_15/block_16 structure is unreadable. Next step: fix the `&` operators, rewrite the inner loop as a plain for-loop over var_s0 with the same two branches, then compile before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -28576,15 +28568,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802129F4",
-  "text": "Not matched. Best 1869 at rev f996da18ce014f633ac5 (draft cleaned of casts; compiles). Target stack: sp58/sp5A at 0x58/0x5a, sp5C 0x5c, sp60 0x60, sp64 0x64, sp68 0x68, sp78 later; ours places them descending (sp58 at 0x7c), so the local declaration order is reversed. Tried: s16 sp58/sp5A (1880, worse); local_repairs families single_use_inline, address_temporary, stack_params_entry_copy, lwc1_cvt_int_table_load, stack_run_array, pointer_byte_offset_cast: all equal or worse (1880-2920). Next step: on rev f996da18ce014f633ac5, reorder the local declarations to ascending address (sp58, sp5A, sp5C, sp60, sp64, sp68 declared in that order, or reverse) and check the stack offsets before touching register order; the reg diff (srl $t2 vs $t1) follows the frame layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791454.424483,
-  "score_before": 1889,
-  "score_after": 1869,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf9d11322384ca02b53defbd7a820b151dcd3b00155b9d912ca40d458685bb7e"
- },
- {
   "function": "func_80211B08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session effort budget reached). The machine draft does not compile: `M2C_FIELD(temp_s1, u16 *, 0x16) sp76` and `M2C_FIELD(temp_v0, u16 *, 6) sp76` lost their `&` operator; the for(;;)/goto block_16 structure needs rewriting as a plain loop. Also the `__repair_home2` and `__base_D_80252DA4` hacks should be removed. Next step: restore the `&` operators, rewrite the inner search loop with a normal for loop, and compile once to get the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -37051,14 +37034,6 @@
   "created_at": 1796817455.675192,
   "score_before": 1693,
   "score_after": 1693
- },
- {
-  "function": "func_802129F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Handoff: best is 1869 at revision f996da18ce014f633ac5 (draft cleaned of casts, compiles). Stack layout is reversed: target has sp58/sp5A at 0x58/0x5a, sp5C 0x5c, sp60 0x60, sp64 0x64, sp68 0x68, sp78 later, and ours places them descending (sp58 at 0x7c). The current candidate's sp64 is used both as f32 and as an indexed pointer, so fix that first. Next step: start from f996da18ce014f633ac5, reorder the local declarations to ascend (sp58, sp5A, sp5C, sp60, sp64, sp68, sp78), then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817480.009278,
-  "score_before": 1869,
-  "score_after": 1869
  },
  {
   "function": "func_80211B08",
@@ -47731,14 +47706,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802129F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used. Start from saved best 1869 (rev f996da18ce014f633ac5). Handoff from earlier notes: target stack order is reversed relative to ours (sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60, sp64, sp68 ascending; ours descends). Next step: fix the sp64 f32 declaration/use (the draft's sp64[1] line does not compile; use separate f32 locals) and try declaration order to match the ascending stack.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846682.858547,
-  "score_before": 1869,
-  "score_after": 1869
- },
- {
   "function": "func_80211B08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used. Start from saved best 5412 (rev 0f88c2fdb8f12a9613cb, clean rewrite). Next step: from the clean rewrite, keep arg1 as f32 (mtc1/mfc1 round-trip into func_802160EC), use plain nested for-loops with the inner break on var_s2 >= limit instead of the draft's for(;;)/goto block_16, and drop the __repair_home2 and __base_D_80252DA4 hacks.",
   "by": "api-claude-haiku-5-5-20",
@@ -52391,14 +52358,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802129F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile in this session; stopping on effort budget. Start from saved best f996da18ce014f633ac5 (1869; local repairs reached 1880). The current candidate has a float/void* type error on sp64. Next step: keep the stack order (sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60 0x60, sp64 0x64, sp68 0x68) and fix the sp64 declaration.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796858852.977299,
-  "score_before": 1869,
-  "score_after": 1869
- },
- {
   "function": "func_80211B08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile in this session; stopping on effort budget. Start from the saved clean rewrite (rev 0f88c2fdb8f12a9613cb, score 5412), not the draft (it has syntax errors at the sp76 tests). Key facts: arg1 is f32 (mtc1/mfc1 round-trip into func_802160EC). Next step: plain nested for-loops with the inner break on var_s2 >= limit.",
   "by": "api-claude-haiku-5-5-20",
@@ -56265,14 +56224,6 @@
   "created_at": 1796872849.9770648,
   "score_before": 1693,
   "score_after": 1693
- },
- {
-  "function": "func_802129F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget); no compile made. Start from saved best f996da18ce014f633ac5 (1869; local repairs reached 1880), not this candidate, which has a float/void* type error on sp64 (sp64[1] in the draft). Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60 0x60, sp64 0x64, sp68 0x68 (ours descends). Next step: fix the sp64 f32 declaration and use, keep the stack order, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872865.328011,
-  "score_before": 1869,
-  "score_after": 1869
  },
  {
   "function": "func_80211B08",
@@ -65055,14 +65006,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802129F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I stopped at my effort limit before any compile. Start from the saved best f996da18ce014f633ac5 (1869; local repairs reached 1880), not the draft-based candidate above, which has a float/void* type error on sp64. Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60 0x60, sp64 0x64, sp68 0x68. Next step: keep that stack order and fix the sp64 declaration to f32 in the saved best, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011748.336734,
-  "score_before": 1869,
-  "score_after": 1869
- },
- {
   "function": "func_80211B08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I stopped at my effort limit before any compile. Start from the saved best (rev fbf812e891a1c76cc710, score 2078; frame 0x98 matches), not the draft above. The remaining difference is that the u16 locals sp6E and sp76 land at 0x88/0x8a, while the target has them at 0x6e/0x76. Declaration-order tries gave 2089 or 2078 (see prior notes). Next step: try taking the address of sp6E and sp76 in a different order, or give them a struct local that places them at the target offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -69077,14 +69020,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802129F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I ended the session at my effort limit before any compile, so there are no new findings. Start from the saved best f996da18ce014f633ac5 (score 1869; local repairs reached 1880), not the draft-based candidate, which has a float/void* type error on sp64. Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C at 0x5C, sp60 at 0x60, sp64 at 0x64, sp68 at 0x68. Next step: compile the saved best, then reorder the sp58..sp68 declarations so the frame offsets ascend.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026785.4299579,
-  "score_before": 1869,
-  "score_after": 1869
- },
- {
   "function": "func_80211B08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I ended the session at my effort limit before any compile, so there are no new findings. Start from the saved best (rev fbf812e891a1c76cc710, score 2078; frame 0x98 matches), not the draft above. The remaining difference is that the u16 locals sp6E and sp76 land at 0x88/0x8a, while the target has them at 0x6e/0x76. Declaration-order tries gave 2089 or 2078 (see the history). Next step: try the u16 locals as s16 with the same declaration position, or move them before sp94..sp8C.",
   "by": "api-claude-haiku-5-5-20",
@@ -70730,14 +70665,6 @@
   "score_before": 1728,
   "score_after": 1693,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
- },
- {
-  "function": "func_802129F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled the candidate 705cfbb2fa2cb083c4e6 (score 1869). Local repairs: sp58 as u32 (2) gives equal score; sp5A declaration moved (3) equal; a typed struct-view variant (1) is worse at 2019. First mismatch is register allocation at the first srl: target srl $t2,$s2,0x16 and andi $t3,$t2 vs candidate srl $t1 and andi $t2,$t1. The temps around gChanState loads are in different registers, so the (arg1>>0x16) expression needs its own temp declared earlier. Stack slots sp58..sp68 also look ascending in the target. Next step: add a named temp for (arg1 >> 0x16) & 0x3FF before temp_t0 and check the register order; the saved_best C (f996da18ce01, 1869/1880) is not visible through this tool, so get it with get_candidate(base=saved_best) first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032093.7429209,
-  "score_before": 1869,
-  "score_after": 1869
  },
  {
   "function": "func_80211B08",
@@ -73764,14 +73691,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802129F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (rev f996da18ce014f633ac5, score 1869; local repairs reached 1880), not the draft, which has a float/void* type error on sp64. Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C at 0x5C. Next step: compile the saved best once and fix the first srl register allocation (target srl $t2,$s2,0x16 then andi $t3,$t2).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039863.320014,
-  "score_before": 1869,
-  "score_after": 1869
- },
- {
   "function": "func_80211B08",
   "text": "Best this session: rev 9ec4e99c87f609e25af4 (score 2078), which moves u16 locals sp6E/sp76 below the f32 locals. Still wrong: the candidate puts sp6E/sp76 at 0x8a/0x88 while the target has 0x6e/0x76, so the target has a ~0x14-byte gap at 0x78-0x8b. Tried: removing __repair_home2 (2509), reordering u16 before f32 (2078), dropping the u16 locals (2089-ish/worse), adding dummy arrays s32 sp78[5]/[4] or s16 sp78[6] (2097, worse). Next step: find a local of ~0x14 bytes (maybe a struct or s16 array that is used) that sits at 0x78-0x8b in the target, so the u16s fall to 0x6e/0x76.\nReordered u16 locals before f32 locals; added dummy s32/s16 arrays at 0x78\nReorder gives 2078 with sp6E/sp76 at 0x8a/0x88; dummy arrays made it worse (2097)",
   "by": "api-claude-haiku-5-5-20",
@@ -74302,14 +74221,6 @@
   "created_at": 1797040889.810653,
   "score_before": 1693,
   "score_after": 1693
- },
- {
-  "function": "func_802129F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (rev f996da18ce014f633ac5, score 1869; local repairs reached 1880), not the m2c draft, which has a float/void* type error on sp64. Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C at 0x5C. Known first mismatch on the 705cfbb2fa2cb083c4e6 candidate: register allocation at the first srl (target srl $t2,$s2,0x16 then andi $t3,$t2; candidate srl $t1 then andi $t2,$t1). Next step: change the order of the arg1 bitfield extractions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040900.471992,
-  "score_before": 1869,
-  "score_after": 1869
  },
  {
   "function": "func_80211B08",
@@ -91852,15 +91763,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "func_802129F4",
-  "text": "Not matched. Best stays the saved 1806 (get_candidate base=saved_best). My clean rewrite (revision f00bac68379a906de42a) scores 1866: the s32 temp chain is right, but IDO's register order differs (target computes arg1>>0x16 into t2 then t3 = t2&0x3ff; ours uses t1 then t2). Stack: target locals ascend sp58/sp5A (s16 pair, &sp58/&sp5A passed to func_802160EC), sp5C, sp60, sp64, sp68; ours sits at 0x70..0x7c. Next step: start from saved 1806 and fix the local order first (declare sp58/sp5A/sp5C/sp60/sp64/sp68 in ascending address order), then retry the arg1 index expression ((arg1 >> 0x16) & 0x3FF) * 0x4C to get the t2/t3 chain.",
-  "by": "claude-haiku-61",
-  "created_at": 1797280189.934663,
-  "score_before": 1869,
-  "score_after": 1866,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf9d11322384ca02b53defbd7a820b151dcd3b00155b9d912ca40d458685bb7e"
- },
- {
   "function": "func_80211B08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of this session with no compile of my own. Inherited C (revision 1e55252ade617a4eed76) is the saved 1967 (ido-7.1) source; the prior handoff reports 1377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (not exact), and 21 explicit patches under ido-7.1 stalled at 2078 with u16 sp6E/sp76 at sp+0x88/0x8a versus the target's 0x6e/0x76. Next step: try_compiler(function=\"func_80211B08\", compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the inherited C, then fix the u16 local placement.",
   "by": "claude-haiku-61",
@@ -98677,15 +98579,6 @@
   "score_before": 1668,
   "score_after": 1668,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
- },
- {
-  "function": "func_802129F4",
-  "text": "Not matched. Best in this session: revision 80b8e1b08c6f4549d1f6, score 1854 (saved historical best 1806 via get_candidate base=saved_best). Tried: adding `s32 pad[2];` after `u8 b;` (frame reaches 0x80 but scores 1860-1895); declaring s16 sp58/sp5A before f32 sp5C/sp60/sp64 (best, 1854); removing pad again (1889, worse). Remaining diff: target locals are sp58/sp5A (s16), sp5C, sp60, sp64, sp68 at ascending offsets 0x58..0x68 with frame 0x80 (a2/a3 spills at 0x88/0x8c). Current candidates still place the f32 slots out of order (sp64 lands at 0x5c or 0x64 depending on pad), so the frame layout is the main mismatch; register order (srl $t2 vs $t1 chain) follows from it.\nNext step: from revision 80b8e1b08c6f4549d1f6, add one more 8-byte local (e.g. an s32 or f64 temp declared last) so the frame is 0x80 with sp58..sp68 at 0x58..0x68, then fix lwc1/swc1 offsets before touching registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797386771.137014,
-  "score_before": 1866,
-  "score_after": 1854,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf9d11322384ca02b53defbd7a820b151dcd3b00155b9d912ca40d458685bb7e"
  },
  {
   "function": "func_80211B08",
@@ -110978,14 +110871,6 @@
   "score_before": 1668,
   "score_after": 1668,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
- },
- {
-  "function": "func_802129F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with a new compile this session; released at low effort. Carried-over state: saved best 1806 (get_candidate base=saved_best), best this claim 1854 (rev 80b8e1b08c6f). Remaining mismatch per prior notes: frame layout (sp58/sp5A s16 pair passed to func_802160EC, sp5C..sp68 locals) and IDO register order for (arg1>>0x16)&0x3FF. Next step: from the saved best, add one 8-byte local declared last so the frame becomes 0x80, then fix the lwc1/swc1 offsets before touching registers.",
-  "by": "claude-haiku-60",
-  "created_at": 1797791100.946684,
-  "score_before": 1806,
-  "score_after": 1806
  },
  {
   "function": "func_80211B08",
@@ -132405,5 +132290,137 @@
   "score_before": 335,
   "score_after": 250,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:9d93672857a71dd94343e58beaffcb5a83614ab60f71b7ecb372cb059c474cd8"
+ },
+ {
+  "function": "func_802129F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session ending on context budget. The machine draft has a compile error (sp64 declared as f32 but used as an indexed pointer `sp64[1]` in an earlier revision; the current C uses sp64 as f32 passed to func_802160EC). Next step: compile the draft with the struct layout from guess_struct(arg0/temp_s1) and fix the (u16 *) index typing before any register tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655240.7038,
+  "score_before": 2094,
+  "score_after": 2094
+ },
+ {
+  "function": "func_802129F4",
+  "text": "Not matched. Best 1869 at rev f996da18ce014f633ac5 (draft cleaned of casts; compiles). Target stack: sp58/sp5A at 0x58/0x5a, sp5C 0x5c, sp60 0x60, sp64 0x64, sp68 0x68, sp78 later; ours places them descending (sp58 at 0x7c), so the local declaration order is reversed. Tried: s16 sp58/sp5A (1880, worse); local_repairs families single_use_inline, address_temporary, stack_params_entry_copy, lwc1_cvt_int_table_load, stack_run_array, pointer_byte_offset_cast: all equal or worse (1880-2920). Next step: on rev f996da18ce014f633ac5, reorder the local declarations to ascending address (sp58, sp5A, sp5C, sp60, sp64, sp68 declared in that order, or reverse) and check the stack offsets before touching register order; the reg diff (srl $t2 vs $t1) follows the frame layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791454.424483,
+  "score_before": 1889,
+  "score_after": 1869,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf9d11322384ca02b53defbd7a820b151dcd3b00155b9d912ca40d458685bb7e"
+ },
+ {
+  "function": "func_802129F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Handoff: best is 1869 at revision f996da18ce014f633ac5 (draft cleaned of casts, compiles). Stack layout is reversed: target has sp58/sp5A at 0x58/0x5a, sp5C 0x5c, sp60 0x60, sp64 0x64, sp68 0x68, sp78 later, and ours places them descending (sp58 at 0x7c). The current candidate's sp64 is used both as f32 and as an indexed pointer, so fix that first. Next step: start from f996da18ce014f633ac5, reorder the local declarations to ascend (sp58, sp5A, sp5C, sp60, sp64, sp68, sp78), then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817480.009278,
+  "score_before": 1869,
+  "score_after": 1869
+ },
+ {
+  "function": "func_802129F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used. Start from saved best 1869 (rev f996da18ce014f633ac5). Handoff from earlier notes: target stack order is reversed relative to ours (sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60, sp64, sp68 ascending; ours descends). Next step: fix the sp64 f32 declaration/use (the draft's sp64[1] line does not compile; use separate f32 locals) and try declaration order to match the ascending stack.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846682.858547,
+  "score_before": 1869,
+  "score_after": 1869
+ },
+ {
+  "function": "func_802129F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile in this session; stopping on effort budget. Start from saved best f996da18ce014f633ac5 (1869; local repairs reached 1880). The current candidate has a float/void* type error on sp64. Next step: keep the stack order (sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60 0x60, sp64 0x64, sp68 0x68) and fix the sp64 declaration.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796858852.977299,
+  "score_before": 1869,
+  "score_after": 1869
+ },
+ {
+  "function": "func_802129F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget); no compile made. Start from saved best f996da18ce014f633ac5 (1869; local repairs reached 1880), not this candidate, which has a float/void* type error on sp64 (sp64[1] in the draft). Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60 0x60, sp64 0x64, sp68 0x68 (ours descends). Next step: fix the sp64 f32 declaration and use, keep the stack order, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872865.328011,
+  "score_before": 1869,
+  "score_after": 1869
+ },
+ {
+  "function": "func_802129F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I stopped at my effort limit before any compile. Start from the saved best f996da18ce014f633ac5 (1869; local repairs reached 1880), not the draft-based candidate above, which has a float/void* type error on sp64. Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60 0x60, sp64 0x64, sp68 0x68. Next step: keep that stack order and fix the sp64 declaration to f32 in the saved best, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011748.336734,
+  "score_before": 1869,
+  "score_after": 1869
+ },
+ {
+  "function": "func_802129F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I ended the session at my effort limit before any compile, so there are no new findings. Start from the saved best f996da18ce014f633ac5 (score 1869; local repairs reached 1880), not the draft-based candidate, which has a float/void* type error on sp64. Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C at 0x5C, sp60 at 0x60, sp64 at 0x64, sp68 at 0x68. Next step: compile the saved best, then reorder the sp58..sp68 declarations so the frame offsets ascend.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026785.4299579,
+  "score_before": 1869,
+  "score_after": 1869
+ },
+ {
+  "function": "func_802129F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled the candidate 705cfbb2fa2cb083c4e6 (score 1869). Local repairs: sp58 as u32 (2) gives equal score; sp5A declaration moved (3) equal; a typed struct-view variant (1) is worse at 2019. First mismatch is register allocation at the first srl: target srl $t2,$s2,0x16 and andi $t3,$t2 vs candidate srl $t1 and andi $t2,$t1. The temps around gChanState loads are in different registers, so the (arg1>>0x16) expression needs its own temp declared earlier. Stack slots sp58..sp68 also look ascending in the target. Next step: add a named temp for (arg1 >> 0x16) & 0x3FF before temp_t0 and check the register order; the saved_best C (f996da18ce01, 1869/1880) is not visible through this tool, so get it with get_candidate(base=saved_best) first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032093.7429209,
+  "score_before": 1869,
+  "score_after": 1869
+ },
+ {
+  "function": "func_802129F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (rev f996da18ce014f633ac5, score 1869; local repairs reached 1880), not the draft, which has a float/void* type error on sp64. Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C at 0x5C. Next step: compile the saved best once and fix the first srl register allocation (target srl $t2,$s2,0x16 then andi $t3,$t2).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039863.320014,
+  "score_before": 1869,
+  "score_after": 1869
+ },
+ {
+  "function": "func_802129F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (rev f996da18ce014f633ac5, score 1869; local repairs reached 1880), not the m2c draft, which has a float/void* type error on sp64. Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C at 0x5C. Known first mismatch on the 705cfbb2fa2cb083c4e6 candidate: register allocation at the first srl (target srl $t2,$s2,0x16 then andi $t3,$t2; candidate srl $t1 then andi $t2,$t1). Next step: change the order of the arg1 bitfield extractions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040900.471992,
+  "score_before": 1869,
+  "score_after": 1869
+ },
+ {
+  "function": "func_802129F4",
+  "text": "Not matched. Best stays the saved 1806 (get_candidate base=saved_best). My clean rewrite (revision f00bac68379a906de42a) scores 1866: the s32 temp chain is right, but IDO's register order differs (target computes arg1>>0x16 into t2 then t3 = t2&0x3ff; ours uses t1 then t2). Stack: target locals ascend sp58/sp5A (s16 pair, &sp58/&sp5A passed to func_802160EC), sp5C, sp60, sp64, sp68; ours sits at 0x70..0x7c. Next step: start from saved 1806 and fix the local order first (declare sp58/sp5A/sp5C/sp60/sp64/sp68 in ascending address order), then retry the arg1 index expression ((arg1 >> 0x16) & 0x3FF) * 0x4C to get the t2/t3 chain.",
+  "by": "claude-haiku-61",
+  "created_at": 1797280189.934663,
+  "score_before": 1869,
+  "score_after": 1866,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf9d11322384ca02b53defbd7a820b151dcd3b00155b9d912ca40d458685bb7e"
+ },
+ {
+  "function": "func_802129F4",
+  "text": "Not matched. Best in this session: revision 80b8e1b08c6f4549d1f6, score 1854 (saved historical best 1806 via get_candidate base=saved_best). Tried: adding `s32 pad[2];` after `u8 b;` (frame reaches 0x80 but scores 1860-1895); declaring s16 sp58/sp5A before f32 sp5C/sp60/sp64 (best, 1854); removing pad again (1889, worse). Remaining diff: target locals are sp58/sp5A (s16), sp5C, sp60, sp64, sp68 at ascending offsets 0x58..0x68 with frame 0x80 (a2/a3 spills at 0x88/0x8c). Current candidates still place the f32 slots out of order (sp64 lands at 0x5c or 0x64 depending on pad), so the frame layout is the main mismatch; register order (srl $t2 vs $t1 chain) follows from it.\nNext step: from revision 80b8e1b08c6f4549d1f6, add one more 8-byte local (e.g. an s32 or f64 temp declared last) so the frame is 0x80 with sp58..sp68 at 0x58..0x68, then fix lwc1/swc1 offsets before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797386771.137014,
+  "score_before": 1866,
+  "score_after": 1854,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf9d11322384ca02b53defbd7a820b151dcd3b00155b9d912ca40d458685bb7e"
+ },
+ {
+  "function": "func_802129F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with a new compile this session; released at low effort. Carried-over state: saved best 1806 (get_candidate base=saved_best), best this claim 1854 (rev 80b8e1b08c6f). Remaining mismatch per prior notes: frame layout (sp58/sp5A s16 pair passed to func_802160EC, sp5C..sp68 locals) and IDO register order for (arg1>>0x16)&0x3FF. Next step: from the saved best, add one 8-byte local declared last so the frame becomes 0x80, then fix the lwc1/swc1 offsets before touching registers.",
+  "by": "claude-haiku-60",
+  "created_at": 1797791100.946684,
+  "score_before": 1806,
+  "score_after": 1806
+ },
+ {
+  "function": "func_802129F4",
+  "text": "aero-s51: best local C is /tmp-free summary: 240 (saved 1806). Typed rewrite: callee rotateVec2ByQuarterTurns(s16,f32*,f32*), sp58/sp5A as s16 with (s32*) casts passed 58 then 5A, f32 vx/vy/vz locals before the nz test, sum written arg5[1]*(vy-sp60)+arg5[0]*(vx-sp64), arg5 as f32*, family base_offset_record_address on vert. Only register rows left: target keeps the record pointer (temp_t0) in $t0 and the rows pointer in $v1; ours puts them in $v1/$v0 (a one-register shift in every temp of the first chain). Declaration order, ido-5.3/6.0/5.2, -g3, -O3, empty ifs on call results: no change.",
+  "by": "manual-5ff78bf863e94a64",
+  "created_at": 1798039375.583311,
+  "score_before": 297,
+  "score_after": 297,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:bf9d11322384ca02b53defbd7a820b151dcd3b00155b9d912ca40d458685bb7e"
+ },
+ {
+  "function": "func_802129F4",
+  "text": "aero-o13: typed rewrite from the target (records, no m2c casts) judges 235 in fast_judge (ido-7.1 -O2 -mips2, isolated; the app's compile tools were down). Only register rows remain: target has the row pointer in $v1 and the cell in $t0, ours $v0/$v1.\n\ntypedef struct { s16 ob[3]; u8 pad[10]; } PlVtx;\ntypedef struct { u16 v0, v1, v2, flags; } PlTri;\ntypedef struct { u8 pad0[0x10]; PlTri *tris; u8 pad14[0x18]; } PlRow;\ntypedef struct { PlVtx *vtx; s32 unk4; PlRow *rows; u8 padC[0x20]; f32 scale; } PlMesh;\ntypedef struct { u8 pad0[0x38]; f32 z; u8 pad3C[4]; PlMesh *mesh; u8 pad44[4]; u8 turns; u8 pad49[3]; } PlCell;\ntypedef struct { u8 pad0[0x28]; PlCell *cells; } PlTerra;\ntypedef struct { s32 unk0; PlTerra **terras; } PlState;\ntypedef struct { f32 x, y, z; } PlVec;\ns32 uvSurfGetNorm(PlVtx *, s32, s32, s32, PlVec *);\ns32 terraLocateCell(PlTerra *, f32, f32, f32, f32 *, f32 *, f32 *, s16 *, s16 *, s32);\nvoid rotateVec2ByQuarterTurns(s16, f32 *, f32 *);\nvoid debugPrintf(char *, ...);\nextern PlState *chanState;\nextern char sUvTerraGetPlaneNullSurfaceMsg[];\nextern char sUvTerraGetPlaneNotInDatasetMsg[];\nextern char sUvTerraGetPlaneBadSidMsg[];\n\nvoid func_802129F4(s32 terraId, u32 sid, f32 x, f32 y, f32 *height, PlVec *pl) {\n    PlTerra *terra;\n    PlCell *cell;\n    PlMesh *mesh;\n    PlRow *row;\n    PlTri *tri;\n    PlVtx *vtx;\n    f32 lx;\n    f32 ly;\n    f32 lz;\n    s16 row2;\n    s16 col;\n    PlVtx *v;\n    f32 vx;\n    f32 vy;\n    f32 vz;\n\n    if (sid == (u32)-1) {\n        debugPrintf(sUvTerraGetPlaneNullSurfaceMsg);\n        return;\n    }\n    terra = chanState->terras[terraId];\n    if (terra == NULL) {\n        debugPrintf(sUvTerraGetPlaneNotInDatasetMsg, terraId);\n        return;\n    }\n    cell = &terra->cells[(sid >> 22) & 0x3FF];\n    mesh = cell->mesh;\n    row = &mesh->rows[(sid >> 12) & 0x3FF];\n    tri = &row->tris[sid & 0xFFF];\n    vtx = mesh->vtx;\n    terraLocateCell(terra, x, y, 0.0f, &lx, &ly, &lz, &row2, &col, 0);\n    lx *= mesh->scale;\n    ly *= mesh->scale;\n    lz *= mesh->scale;\n    if (uvSurfGetNorm(vtx, tri->v0, tri->v1, tri->v2, pl) == 0) {\n        debugPrintf(sUvTerraGetPlaneBadSidMsg, terraId, sid, x, y);\n        pl->x = 0.0f;\n        pl->y = 0.0f;\n        pl->z = 1.0f;\n    }\n    v = (PlVtx *)((s32)vtx + tri->v0 * 16);\n    vx = v->ob[0];\n    vy = v->ob[1];\n    vz = v->ob[2];\n    if (pl->z != 0.0f) {\n        *height = (pl->x * (vx - lx) + pl->y * (vy - ly)) / pl->z + vz;\n        *height /= mesh->scale;\n        *height += cell->z;\n    }\n    if (cell->turns != 0) {\n        rotateVec2ByQuarterTurns(-cell->turns, &pl->x, &pl->y);\n    }\n}",
+  "by": "manual-3f6493ac219640bb",
+  "created_at": 1798039663.439363,
+  "score_before": 297,
+  "score_after": 297
  }
 ]
