@@ -8813,15 +8813,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
  },
  {
-  "function": "func_802C9E90",
-  "text": "Best candidate: revision 1b3d75399c56eae4b1c5, score 2335 (saved_best historical 2215 uses a different source). Structure now matches well: byte store of the index (`*((s8*)*(s32**)(arg0+0x28) + v0) = t0`) in the inner loop, inner loop as do/while with break, and the table select if/else. Remaining diffs are register/order: target loads arg0->0x28 (t7) first, then uses v1=0x10 and a1=0xF as shared constant registers, and later computes v1-1 twice (0x32, 0x33). Tried and judged: (a) adding a temp_t7 local for arg0->0x28 at top: 2835 (worse); (b) try_local_repairs on 1b3d: all variants equal or worse (switch form 2730, u32 var_a1 equal, counter-decl variant 2515). Next step: try compile_patch that writes the 0x32/0x33 stores as `(s8)(0x10 - 1)`-style values or a shared local `s32 c = 0x10;` for 0x19/0x1A and `c-1` for 0x32/0x33; the target shows v1 reused across 0x19,0x1A and t9 = v1-1 for 0x32.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796644725.023508,
-  "score_before": 2980,
-  "score_after": 2335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
- },
- {
   "function": "initTwinEnginePartSet",
   "text": "Best: revision b3aa7e611a9f92f35a03 (m2c-style C with *(s8*)(arg0+0x968) etc. and `f32 temp_fs1 = D_80343B68`), score 315 (95.8%). Only diff: register swap of f20/f22. Target keeps 1.0f in $f20 (lui at,0x3f80; mtc1 at,$f20 loaded first, saved at 0x18($sp)) and D_80343B68 in $f22 (saved at 0x20). Ours does the reverse. Tried, judged: try_local_repairs (6 families): no change, or worse (statement swap 540/720/570). Adding `f32 temp_fs0 = 1.0f` local and passing it to all calls: same 315 (instruction diff unchanged). Next step: make 1.0f the first-declared f32 local and temp_fs1 second, or pass `(f32)1.0` through a separate local declared before the D_80343B68 load, to flip which float gets f20.",
   "by": "api-claude-haiku-5-5-20",
@@ -18826,15 +18817,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
  },
  {
-  "function": "func_802C9E90",
-  "text": "No match. Current revision 20d9c2e844d53a12ba1d scores 2610, worse than the saved 2100 (revision 1b3d75399c56 at 2335 under the other source). Problem: the inherited C sets `arg0 = 0;` after copying arg0_in, so every struct store goes to $zero; the target keeps the struct pointer in $a0 (lw $t7,0x28($a0) first). Remove that line and use arg0_in as the struct pointer. Also the `if (1) {}` placeholders and the `(s32 **)` casts on the D_ globals give incompatible-pointer warnings; declare them as the real types. Target loads 0x10 and 0xF constants into v1/a1 (a2/a3 here). Next step: drop `arg0 = 0;`, rebuild from the 2335 source, then fix the register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691468.694638,
-  "score_before": 2105,
-  "score_after": 2105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
- },
- {
   "function": "drawDeleteSaveScreen",
   "text": "No match. Best clean C is revision 22e185607f7503032e70 (score 893); saved best 589 is the machine draft. Control flow is right (sp44==0 gate, loop to 2, D_80327250+sp44*8+s1*4, the 0x1B/0x28 byte pointer). Main diff: target frame keeps 8 callee-saved regs (s0..s7, s7=0x48 hoisted as a loop constant, s6 saved at 0x34), mine saves only s0..s6 so everything shifts. The 0x48 constant is propagated to an immediate even through `var_s7 = 0x48`; placing it in three different spots (compile_variants) left score at 893. sp44 is read from 0x44($sp) and never written, so it is an uninitialised local in the original. Next step: find a 0x48 source the optimiser cannot fold (for example a volatile-like read or a value kept live across the first call), then re-check the frame before touching register names.",
   "by": "api-claude-haiku-5-5-20",
@@ -22892,14 +22874,6 @@
   "score_after": 655
  },
  {
-  "function": "func_802C9E90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed late in the session; not worked beyond reading the handoff. Best is revision 1b3d75399c56eae4b1c5 (score 2335 under current source; saved historical 2100). The inherited C sets `arg0 = 0;` after copying arg0_in, so struct stores go to $zero; the target keeps the struct pointer in $a0 (lw t7,0x28(a0) first). Next step: delete the `arg0 = 0;` line, use arg0_in as the struct pointer, remove the `if (1) {}` placeholders, and compile once against the 1b3d75399c56 structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767882.292136,
-  "score_before": 2100,
-  "score_after": 2100
- },
- {
   "function": "drawDeleteSaveScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed late in the session; not worked beyond reading the handoff. Best clean C is revision 8f286a6cb2346f4db152 (score 893); saved best is the machine draft 247b949e12b342253ca0 (589). Control flow is right (sp44==0 gate, loop to 2, D_80327250+sp44*8+s1*4, byte index at arg0+0x1B via arg0+0x28). Remaining diff is frame layout: target keeps s0..s7 callee-saved (s7 holds the 0x48 constant hoisted as a loop constant, s6 saved at 0x34), frame 0x48. Next step: keep the clean C, add a local holding 0x48 to force s7 allocation, and compile once to check the frame size before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -23653,15 +23627,6 @@
   "score_before": 655,
   "score_after": 655,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
- },
- {
-  "function": "func_802C9E90",
-  "text": "Not matched. Removing the stray `arg0 = 0;` (so struct stores go through $a0) gives score 2130 at revision 7f040d94e632c5639614, just behind the saved best 2100. Remaining diffs: register allocation (target uses $t0 for D_80327014 and $a1 for 0xF; candidate uses $a1/$a2), the D_803270A4 load order, and the loop's control flow (target has bnez $a1 and addiu $t9,$v1,-1 twice; candidate has bnez $a2, bne $a2,$t2). The `if (1) {}` placeholders are unlikely to be needed. Next step: restructure the loop with `temp_a1` as the single switch-selector and remove the three empty ifs; try declaring the D_80327014 pointer before the byte stores to pull its load to the front.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796770950.742203,
-  "score_before": 2105,
-  "score_after": 2105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
  },
  {
   "function": "drawDeleteSaveScreen",
@@ -26706,14 +26671,6 @@
   "created_at": 1796782883.882657,
   "score_before": 655,
   "score_after": 655
- },
- {
-  "function": "func_802C9E90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stop on context budget, no compile run. Saved best stays at 2100 (rev 1b3d75399c56eae4b1c5 is the best under current source at 2335; 7f040d94e632c5639614 scored 2130 by removing the stray arg0 = 0). Next step: from 7f040d94e632c5639614, fix the register allocation (target uses $t0 for D_80327014 and $a1 for the 0xF store; candidate uses $a1/$a2) and the loop's bnez/addiu $t9,$v1,-1 control flow.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782890.70294,
-  "score_before": 2100,
-  "score_after": 2100
  },
  {
   "function": "drawDeleteSaveScreen",
@@ -35052,15 +35009,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
  },
  {
-  "function": "func_802C9E90",
-  "text": "Not matched. Saved best still 2100 (a322b5ff55f9). Rewrote C cleanly (no stray arg0=0, no if(1) blocks, D_803270BC taken as &D_803270BC not a load from D_803270A4+0x18, inner search as do/while with break, v0 increments once per outer iteration, not only on match). That scored 3315 (worse): prologue register allocation differs (target uses $t0=D_80327014 loaded first, $v1=0x10, $a1=0xF; ours uses $t1/$a3/$t0). Local repairs best 3120 (variant 5: inner loop indexing via &D_803270BC + t0*4). Target structure: arg0 is a live param used as base; wide_sum loads from old *(arg0+0x28) before it is overwritten with D_8032705C; the 0x10/0xF constants are reused as addiu $t9,$v1,-1 (0xF stored at 0x32/0x33). Next step: start from saved_best and fix the prologue register order with a temporary for the 0x10 constant (u8 k=0x10 used in both stores and in (k-1) stores) before touching the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809009.5030131,
-  "score_before": 2105,
-  "score_after": 2105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
- },
- {
   "function": "drawDeleteSaveScreen",
   "text": "Not matched. Saved best remains the m2c draft (589, rev 247b949e12b342253ca0). Clean rewrite (rev 1058b63d678127cc079f, score 893) has the right control flow; the diff is entirely frame/register allocation: target saves 8 callee-saved regs (s0..s7, frame 0x48, sw s6 at 0x34, s7 holds the 0x48 constant passed to func_802CB730, s5=&D_80327250, s4=2 loop bound, s2=sp44 loaded from 0x44($sp)). Mine saves fewer; declaring c48 as a local did not change the output. sp44 reads 0x44($sp) with no store in the function, so it is an uninitialized stack local in the original (or a value the caller leaves there). Tried: c48 local (no change), removing a duplicate temp_v0 line (no change). Next step: make the loop bound (2) and the 0x48 constant both live across the calls (e.g. a local `s32 n = 2;` and use it in the loop condition), and check whether the func_802CB730 argument list pushes sp44 and var_s1 to stack at 0x10/0x14 as target does.",
   "by": "api-claude-haiku-5-5-20",
@@ -41950,14 +41898,6 @@
   "score_after": 655
  },
  {
-  "function": "func_802C9E90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context budget; no compile run). Saved best 2100 at a322b5ff55f9 is the messy draft (stray arg0 = 0, if(1) blocks). Clean rewrite scored 3315 (prologue register allocation differs: target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from 7f040d94e632c5639614 (2130, stray arg0 = 0 removed) and fix register allocation in the prologue only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830195.880754,
-  "score_before": 2100,
-  "score_after": 2100
- },
- {
   "function": "drawDeleteSaveScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context budget; no compile run). Saved best 589 at 247b949e12b342253ca0 is the m2c draft. Clean rewrite rev 7a5ffe90bee71716e9ce (score 893) has the right control flow; the remaining diff is frame and register allocation (target saves s0..s7, frame 0x48, s6 at 0x34, s7 holds constant 0x48 across the loop, s4 = loop bound 2, s5 = &D_80327250 hoisted). Next step: from the clean rewrite, hoist D_80327250 into a local pointer before the loop and keep 0x48 in a variable passed to func_802CB730 to force the callee-saved set.",
   "by": "api-claude-haiku-5-5-20",
@@ -44513,14 +44453,6 @@
   "score_after": 655
  },
  {
-  "function": "func_802C9E90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for session allowance; no compile run). Saved best 2100 at a322b5ff55f9 stays (messy draft with stray arg0=0 and if(1) blocks). Clean rewrite scored 3315: prologue register allocation differs (target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from 7f040d94e632c5639614 (2130) and fix the prologue load order before touching the search loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836303.5481222,
-  "score_before": 2100,
-  "score_after": 2100
- },
- {
   "function": "drawDeleteSaveScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for session allowance; no compile run). Saved best 589 at 247b949e12b342253ca0 (m2c draft) stays; clean rewrite 7a5ffe90bee71716e9ce scores 893 with the right control flow. Remaining diff is frame and register allocation: target saves ra and s0..s7 (frame 0x48, s6 at 0x34), keeps s7=0x48 across the loop, s4=loop bound 2, s5=&D_80327250 hoisted. Next step: start from 7a5ffe90bee71716e9ce and make the hoisted base pointers live across the loop (declare them before the loop), then check the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -46487,14 +46419,6 @@
   "created_at": 1796840382.5814028,
   "score_before": 655,
   "score_after": 655
- },
- {
-  "function": "func_802C9E90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile. Best stays 2100 at a322b5ff55f9 (messy draft with stray arg0 = 0 and if(1) blocks). Clean rewrite scored 3315: prologue register allocation differs (target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from 7f040d94e632c5639614 (2130) and fix the prologue load order, then the stray if(1) blocks.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840386.924726,
-  "score_before": 2100,
-  "score_after": 2100
  },
  {
   "function": "drawDeleteSaveScreen",
@@ -79456,14 +79380,6 @@
   "score_after": 655
  },
  {
-  "function": "func_802C9E90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Best stays 2100 at a322b5ff55f9 (messy draft). Clean rewrite scored 3315 with prologue register allocation differing (target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from rev 7f040d94e632c5639614 (2130) and fix the prologue register order before touching the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076184.74635,
-  "score_before": 2100,
-  "score_after": 2100
- },
- {
   "function": "drawDeleteSaveScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Best stays 537 at rev 7faba61c8c5fcbdc7f42. Next step: restore that revision and compile once to see the frame mismatch (target saves s0..s7 + ra, frame 0x48, s7 holds constant 0x48 hoisted before the loop); keep the constant live in C rather than folding it.",
   "by": "api-claude-haiku-5-5-20",
@@ -84624,15 +84540,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
  },
  {
-  "function": "func_802C9E90",
-  "text": "Not matched. Best saved stays 2100 (old messy draft, rev a322b5ff55f9). Clean rewrite rev 9d9069d853b6 scores 2335 and is structurally right in its control flow but registers differ. Target semantics (decoded from asm): sets fields 0x18..0x1C (3,0x10,0x10,0xF,0xF), 0x20 and 0x24 = D_80327014; 0x89 = *(u8*)(OLD 0x28 ptr +5)+1 (old 0x28 read before it is overwritten); 0x2C=D_803270A4; 0x28=D_8032705C; 0x30=0,0x31=0,0x32=0xF,0x33=0xF,0x34=1,0x35=1. Outer loop 13 iterations: reload 0x89 each iteration, pick table by (0x89-1)&0xFF (0->D_8032AA94, 1->D_8032AAC8, else AA94), store to arg0+0x38+4i, linear search D_803270BC[0..12] for it; on hit store index byte to (0x28 ptr)[v0]; v0++ in both cases. Remaining diff: register allocation (target uses v1=0x10, a1=0xF, a2 = offset, a3 = arg0+4i pointer, and 0x32/0x33 are computed as v1-1 twice), plus the 0x89 load/add scheduled earlier. Next step: from 9d9069d853b6 try making the 0x10 constant a v1-live temp (declare it after the 0x89 store, e.g. `s32 c = 0x10;` used for 0x19/0x1A and `c - 1` for 0x32/0x33) and inspect with last_diff; or use try_local_repairs on scratch_role_reuse / parameter_carriers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084822.4911108,
-  "score_before": 2105,
-  "score_after": 2105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
- },
- {
   "function": "drawDeleteSaveScreen",
   "text": "Not matched. Best saved 537 at rev 7faba61c8c5fcbdc7f42. Tried adding an unused s32 c48b local (rev f1847cacba40): score unchanged at 537, frame still 0x58 vs target 0x48. Target saves s0..s7+ra with frame 0x48, saves s6 at 0x34(sp) and s7 at 0x38(sp), keeps arg0 in s6 (not s7), and uses s7=0x48 as a hoisted constant. Our C has the wrong number of live locals (frame too big by 0x10), and the loop uses var_s3/var_s1 with s2 instead of s3. Next step: drop the sp44/c48 locals so the frame shrinks to 0x48, and make arg0 the first saved reg (s6) by keeping it live across the calls; then fix the loop register order (s3 = 0x7B, s1 = 0 move after it).",
   "by": "api-claude-haiku-5-5-20",
@@ -85089,14 +84996,6 @@
   "created_at": 1797085734.016772,
   "score_before": 655,
   "score_after": 655
- },
- {
-  "function": "func_802C9E90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort). Saved best 2100 (rev a322b5ff55f9) unchanged; clean rewrite rev 9d9069d853b6 scores 2335 with prologue register allocation differing (target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from rev 7f040d94e632c5639614 (2130) and fix the prologue register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085738.182166,
-  "score_before": 2100,
-  "score_after": 2100
  },
  {
   "function": "drawDeleteSaveScreen",
@@ -90441,15 +90340,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9d134dff0c6831b8e25cfa6856191a430aab52d99bfc802e4f9bdcb8c153447"
  },
  {
-  "function": "func_802C9E90",
-  "text": "Not matched. Saved best 2085 remains best. This session: clean rewrite (rev 7d8a99132184aa45c670) scored 2930; a local-constant variant (rev 6ee86f7ee034cfd6a30b) also 2930 with no effect. Target structure from asm: prologue stores 3,0x10,0x10,0xF,0xF to 0x18..0x1C with 0x10/0xF kept in registers (0x32/0x33 use v1-1); 0x89 = old *(0x28)[5]+1 is read before 0x28 is overwritten; main loop i=0..12 with a2 = 4*i into D_8032AA94 (D_8032AAC8 when (u8)(arg0[0x89]-1)==1), stores value at arg0+0x38+4*i, then inner search over D_803270BC counting t to 13, storing t into (*(0x28))[i] on match. Why I stopped: the remaining diffs are prologue register allocation and inner-loop branch order (bnel on match, t++ in delay slot), and the local-constant form did not change the instruction stream, so I cannot get closer within this budget without a new structural hypothesis. Next step: start from the saved best (2085) and change only the inner-loop branch order to match the target, not a new rewrite.",
-  "by": "claude-haiku-61",
-  "created_at": 1797192999.253761,
-  "score_before": 2105,
-  "score_after": 2105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
- },
- {
   "function": "updateMenuInput",
   "text": "Stalled, not closer. Saved best 50 (rev d03c976b3eae47477cfd) is the start. Two more compiles this session did not improve it: plain stores scored 180, pointer-local variant scored 1790. The remaining difference is the compiler's placement of lui $a2,%hi(D_80348B58) relative to the B70 and D_8032AA94 address setup, which statement reordering and pointer temporaries do not move. Next step: use try_local_repairs on saved_best for temporary lifetimes of the B58 address only.",
   "by": "claude-haiku-61",
@@ -91549,15 +91439,6 @@
   "score_before": 974,
   "score_after": 974,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
- },
- {
-  "function": "func_802C9E90",
-  "text": "Not matched. Saved best 2085 remains best; I could not beat it. Three rewrites scored 2515 (rev 8e9f18d2ae06: prologue constants in a1/a3), 2940 (rev 3680bf2c34d4: locals p/k10/kF, worse) and 5265 (rev 060b191c93bc35c5c0c7: loaded 0x28 into a temp first and reordered the sb stores, much worse). Confirmed structure from asm: prologue stores 3,0x10,0x10,0xF,0xF to 0x18..0x1C with 0x10 and 0xF in registers and D_80327014 loaded into t0 first, then lw t7 0x28(a0) before the stores; 0x20 and 0x24 = D_80327014; 0x89 = old *(0x28)[5]+1 read before 0x28 is overwritten; 0x2C = D_803270A4; 0x28 = D_8032705C; bytes 0x30..0x35 = 0,0xF,0,0xF,1,1. Loop i=0..12: sel=(u8)(*0x89-1); v1 = (sel==1)? D_8032AAC8[i] : D_8032AA94[i]; store v1 at arg0+0x38+4i; inner j=0..12 searching D_803270BC[j]==v1 -> store byte j at (*0x28)[i] and break. The loop shape is right; the remaining diff is prologue register allocation and load order. Next step: start from saved 2085 and change only the prologue, keeping D_80327014 in t0 loaded first; try_local_repairs(compare=true) on the saved revision with the scratch_role_reuse family.",
-  "by": "claude-haiku-60",
-  "created_at": 1797198556.215682,
-  "score_before": 2105,
-  "score_after": 2105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
  },
  {
   "function": "playVehicleEngineSound",
@@ -97334,15 +97215,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
  },
  {
-  "function": "func_802C9E90",
-  "text": "Releasing early with reason: this session is low effort and two prior agents already spent many compiles here. My rewrite (rev 2954becb420323e144e4) scored 3480 vs saved best 2085, and the remaining mismatch is the inner match loop's control-flow shape (bnel with delay-slot increment, and the sb of the counter into the 0x28 array), which needs a deeper rewrite than I can finish now. Next step: restart from saved best 2085 (get_candidate base=saved_best) and reshape the inner loop to the bnel/delay-slot form before adjusting the prologue registers ($v1=0x10, $a1=0xF).",
-  "by": "claude-haiku-61",
-  "created_at": 1797349663.885994,
-  "score_before": 2105,
-  "score_after": 2105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
- },
- {
   "function": "drawDeleteSaveScreen",
   "text": "Best 412 (rev bd1d239fe642e1f8d22f, 94.7% match), not matched. Remaining gap: frame is 0x58 vs target 0x48, the spill set is off (target saves s6 at 0x34 and s7 at 0x38, and has no lw of 0x48 for sp44). The draft declares sp44 as a local the target keeps in a register, and c48 is an uninitialised local that the target does not spill. Next step: remove the c48 and sp44 locals from the frame (pass constants where the target does), then recheck the frame size before touching register choice.",
   "by": "claude-haiku-61",
@@ -99537,14 +99409,6 @@
   "score_before": 655,
   "score_after": 655,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
- },
- {
-  "function": "func_802C9E90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the handoff. The candidate C in the claim is a messy m2c draft with `if (1)` blocks and undefined externs (D_8032AA94, D_8032AAC8, D_803270BC), so it does not compile cleanly. Prior agents' best is 2085 (saved). Their rewrites scored 2515, 2940, 5265, and 3480 (rev 2954becb420323e144e4). The open mismatch is the inner match loop's control flow (bnel with delay-slot increment, and the sb of the counter into the 0x28 array). Next step: restart from the saved 2085 source, not from this draft. Compile once with the externs declared as arrays, then fix the inner loop shape before touching the prologue stores.",
-  "by": "claude-haiku-61",
-  "created_at": 1797378559.265593,
-  "score_before": 2085,
-  "score_after": 2085
  },
  {
   "function": "drawDeleteSaveScreen",
@@ -103746,15 +103610,6 @@
   "score_before": 655,
   "score_after": 655,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
- },
- {
-  "function": "func_802C9E90",
-  "text": "Read the full target. Structure: prologue stores 0x18..0x1C (3,0x10,0x10,0xF,0xF), 0x20/0x24 = D_80327014, 0x89 = byte at (*(0x28)+5)+1, 0x2C = D_803270A4, 0x28 = D_8032705C, 0x30..0x35 = 0,0,0xF,0xF,1,1. Outer loop over 13 entries: v1 = (0x89-1)&0xFF ==1 ? D_8032AAC8[a2] : D_8032AA94[a2]; stores v1 at a3+0x38. Inner: a1 walks D_803270BC[] (13 words) with t0 counter; on match sb t0 into *(0x28)+v0 and skip the t0 increment; outer adds v0, a2, a3 by 4/1/4.\nTried: (1) straightforward do/while version, score 2745 (worse than saved 2085); (2) same with constant 0x10 held in a local and 0xF-1 stores, score unchanged 2745. Prologue register numbering and the inner loop branch shape (target uses bnel with delay-slot t0++ and a goto-style loop) are what differ. Saved best 2085 remains the better start.\nNext step: start from saved_best (2085) and rewrite only the inner match loop as goto loop_7 with the bnel shape; leave the prologue alone.",
-  "by": "claude-haiku-61",
-  "created_at": 1797397001.511838,
-  "score_before": 2105,
-  "score_after": 2105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
  },
  {
   "function": "drawDeleteSaveScreen",
@@ -110008,15 +109863,6 @@
   "score_before": 655,
   "score_after": 655,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fff66ad599ff82333f52e368a1ec21842dd73c7a887b4c0f410c1c37ab9f5ed4"
- },
- {
-  "function": "func_802C9E90",
-  "text": "Not matched. Saved best 2085 (rev da01a623c28e3f38028f) stays. Tried a clean rewrite (rev 9916ec77b51fae967391, 2385): drops the junk if(1) blocks, fixes the byte store to u8 at (base + v0) with a for(;;) inner loop over D_803270BC, which matches the target's sb of t0. Remaining diff is the prologue: the target loads D_80327014 into $t0 before the constant stores (lui/addiu $t0 first, then li 0x10, 0xF), and the clean form reorders those. Next step: put `s32 *tbl = (s32*)D_80327014;` as the first statement and assign the 0x20/0x24 stores from it, to pin the $t0 lifetime before the byte stores.",
-  "by": "claude-haiku-61",
-  "created_at": 1797420614.753035,
-  "score_before": 2105,
-  "score_after": 2105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
  },
  {
   "function": "drawDeleteSaveScreen",
@@ -132145,5 +131991,159 @@
   "score_before": 700,
   "score_after": 0,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "Best candidate: revision 1b3d75399c56eae4b1c5, score 2335 (saved_best historical 2215 uses a different source). Structure now matches well: byte store of the index (`*((s8*)*(s32**)(arg0+0x28) + v0) = t0`) in the inner loop, inner loop as do/while with break, and the table select if/else. Remaining diffs are register/order: target loads arg0->0x28 (t7) first, then uses v1=0x10 and a1=0xF as shared constant registers, and later computes v1-1 twice (0x32, 0x33). Tried and judged: (a) adding a temp_t7 local for arg0->0x28 at top: 2835 (worse); (b) try_local_repairs on 1b3d: all variants equal or worse (switch form 2730, u32 var_a1 equal, counter-decl variant 2515). Next step: try compile_patch that writes the 0x32/0x33 stores as `(s8)(0x10 - 1)`-style values or a shared local `s32 c = 0x10;` for 0x19/0x1A and `c-1` for 0x32/0x33; the target shows v1 reused across 0x19,0x1A and t9 = v1-1 for 0x32.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796644725.023508,
+  "score_before": 2980,
+  "score_after": 2335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "No match. Current revision 20d9c2e844d53a12ba1d scores 2610, worse than the saved 2100 (revision 1b3d75399c56 at 2335 under the other source). Problem: the inherited C sets `arg0 = 0;` after copying arg0_in, so every struct store goes to $zero; the target keeps the struct pointer in $a0 (lw $t7,0x28($a0) first). Remove that line and use arg0_in as the struct pointer. Also the `if (1) {}` placeholders and the `(s32 **)` casts on the D_ globals give incompatible-pointer warnings; declare them as the real types. Target loads 0x10 and 0xF constants into v1/a1 (a2/a3 here). Next step: drop `arg0 = 0;`, rebuild from the 2335 source, then fix the register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691468.694638,
+  "score_before": 2105,
+  "score_after": 2105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed late in the session; not worked beyond reading the handoff. Best is revision 1b3d75399c56eae4b1c5 (score 2335 under current source; saved historical 2100). The inherited C sets `arg0 = 0;` after copying arg0_in, so struct stores go to $zero; the target keeps the struct pointer in $a0 (lw t7,0x28(a0) first). Next step: delete the `arg0 = 0;` line, use arg0_in as the struct pointer, remove the `if (1) {}` placeholders, and compile once against the 1b3d75399c56 structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767882.292136,
+  "score_before": 2100,
+  "score_after": 2100
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "Not matched. Removing the stray `arg0 = 0;` (so struct stores go through $a0) gives score 2130 at revision 7f040d94e632c5639614, just behind the saved best 2100. Remaining diffs: register allocation (target uses $t0 for D_80327014 and $a1 for 0xF; candidate uses $a1/$a2), the D_803270A4 load order, and the loop's control flow (target has bnez $a1 and addiu $t9,$v1,-1 twice; candidate has bnez $a2, bne $a2,$t2). The `if (1) {}` placeholders are unlikely to be needed. Next step: restructure the loop with `temp_a1` as the single switch-selector and remove the three empty ifs; try declaring the D_80327014 pointer before the byte stores to pull its load to the front.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796770950.742203,
+  "score_before": 2105,
+  "score_after": 2105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stop on context budget, no compile run. Saved best stays at 2100 (rev 1b3d75399c56eae4b1c5 is the best under current source at 2335; 7f040d94e632c5639614 scored 2130 by removing the stray arg0 = 0). Next step: from 7f040d94e632c5639614, fix the register allocation (target uses $t0 for D_80327014 and $a1 for the 0xF store; candidate uses $a1/$a2) and the loop's bnez/addiu $t9,$v1,-1 control flow.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782890.70294,
+  "score_before": 2100,
+  "score_after": 2100
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "Not matched. Saved best still 2100 (a322b5ff55f9). Rewrote C cleanly (no stray arg0=0, no if(1) blocks, D_803270BC taken as &D_803270BC not a load from D_803270A4+0x18, inner search as do/while with break, v0 increments once per outer iteration, not only on match). That scored 3315 (worse): prologue register allocation differs (target uses $t0=D_80327014 loaded first, $v1=0x10, $a1=0xF; ours uses $t1/$a3/$t0). Local repairs best 3120 (variant 5: inner loop indexing via &D_803270BC + t0*4). Target structure: arg0 is a live param used as base; wide_sum loads from old *(arg0+0x28) before it is overwritten with D_8032705C; the 0x10/0xF constants are reused as addiu $t9,$v1,-1 (0xF stored at 0x32/0x33). Next step: start from saved_best and fix the prologue register order with a temporary for the 0x10 constant (u8 k=0x10 used in both stores and in (k-1) stores) before touching the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809009.5030131,
+  "score_before": 2105,
+  "score_after": 2105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for context budget; no compile run). Saved best 2100 at a322b5ff55f9 is the messy draft (stray arg0 = 0, if(1) blocks). Clean rewrite scored 3315 (prologue register allocation differs: target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from 7f040d94e632c5639614 (2130, stray arg0 = 0 removed) and fix register allocation in the prologue only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830195.880754,
+  "score_before": 2100,
+  "score_after": 2100
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for session allowance; no compile run). Saved best 2100 at a322b5ff55f9 stays (messy draft with stray arg0=0 and if(1) blocks). Clean rewrite scored 3315: prologue register allocation differs (target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from 7f040d94e632c5639614 (2130) and fix the prologue load order before touching the search loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836303.5481222,
+  "score_before": 2100,
+  "score_after": 2100
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile. Best stays 2100 at a322b5ff55f9 (messy draft with stray arg0 = 0 and if(1) blocks). Clean rewrite scored 3315: prologue register allocation differs (target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from 7f040d94e632c5639614 (2130) and fix the prologue load order, then the stray if(1) blocks.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840386.924726,
+  "score_before": 2100,
+  "score_after": 2100
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Best stays 2100 at a322b5ff55f9 (messy draft). Clean rewrite scored 3315 with prologue register allocation differing (target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from rev 7f040d94e632c5639614 (2130) and fix the prologue register order before touching the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076184.74635,
+  "score_before": 2100,
+  "score_after": 2100
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "Not matched. Best saved stays 2100 (old messy draft, rev a322b5ff55f9). Clean rewrite rev 9d9069d853b6 scores 2335 and is structurally right in its control flow but registers differ. Target semantics (decoded from asm): sets fields 0x18..0x1C (3,0x10,0x10,0xF,0xF), 0x20 and 0x24 = D_80327014; 0x89 = *(u8*)(OLD 0x28 ptr +5)+1 (old 0x28 read before it is overwritten); 0x2C=D_803270A4; 0x28=D_8032705C; 0x30=0,0x31=0,0x32=0xF,0x33=0xF,0x34=1,0x35=1. Outer loop 13 iterations: reload 0x89 each iteration, pick table by (0x89-1)&0xFF (0->D_8032AA94, 1->D_8032AAC8, else AA94), store to arg0+0x38+4i, linear search D_803270BC[0..12] for it; on hit store index byte to (0x28 ptr)[v0]; v0++ in both cases. Remaining diff: register allocation (target uses v1=0x10, a1=0xF, a2 = offset, a3 = arg0+4i pointer, and 0x32/0x33 are computed as v1-1 twice), plus the 0x89 load/add scheduled earlier. Next step: from 9d9069d853b6 try making the 0x10 constant a v1-live temp (declare it after the 0x89 store, e.g. `s32 c = 0x10;` used for 0x19/0x1A and `c - 1` for 0x32/0x33) and inspect with last_diff; or use try_local_repairs on scratch_role_reuse / parameter_carriers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084822.4911108,
+  "score_before": 2105,
+  "score_after": 2105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort). Saved best 2100 (rev a322b5ff55f9) unchanged; clean rewrite rev 9d9069d853b6 scores 2335 with prologue register allocation differing (target loads D_80327014 into $t0 first, $v1=0x10, $a1=0xF). Next step: start from rev 7f040d94e632c5639614 (2130) and fix the prologue register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085738.182166,
+  "score_before": 2100,
+  "score_after": 2100
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "Not matched. Saved best 2085 remains best. This session: clean rewrite (rev 7d8a99132184aa45c670) scored 2930; a local-constant variant (rev 6ee86f7ee034cfd6a30b) also 2930 with no effect. Target structure from asm: prologue stores 3,0x10,0x10,0xF,0xF to 0x18..0x1C with 0x10/0xF kept in registers (0x32/0x33 use v1-1); 0x89 = old *(0x28)[5]+1 is read before 0x28 is overwritten; main loop i=0..12 with a2 = 4*i into D_8032AA94 (D_8032AAC8 when (u8)(arg0[0x89]-1)==1), stores value at arg0+0x38+4*i, then inner search over D_803270BC counting t to 13, storing t into (*(0x28))[i] on match. Why I stopped: the remaining diffs are prologue register allocation and inner-loop branch order (bnel on match, t++ in delay slot), and the local-constant form did not change the instruction stream, so I cannot get closer within this budget without a new structural hypothesis. Next step: start from the saved best (2085) and change only the inner-loop branch order to match the target, not a new rewrite.",
+  "by": "claude-haiku-61",
+  "created_at": 1797192999.253761,
+  "score_before": 2105,
+  "score_after": 2105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "Not matched. Saved best 2085 remains best; I could not beat it. Three rewrites scored 2515 (rev 8e9f18d2ae06: prologue constants in a1/a3), 2940 (rev 3680bf2c34d4: locals p/k10/kF, worse) and 5265 (rev 060b191c93bc35c5c0c7: loaded 0x28 into a temp first and reordered the sb stores, much worse). Confirmed structure from asm: prologue stores 3,0x10,0x10,0xF,0xF to 0x18..0x1C with 0x10 and 0xF in registers and D_80327014 loaded into t0 first, then lw t7 0x28(a0) before the stores; 0x20 and 0x24 = D_80327014; 0x89 = old *(0x28)[5]+1 read before 0x28 is overwritten; 0x2C = D_803270A4; 0x28 = D_8032705C; bytes 0x30..0x35 = 0,0xF,0,0xF,1,1. Loop i=0..12: sel=(u8)(*0x89-1); v1 = (sel==1)? D_8032AAC8[i] : D_8032AA94[i]; store v1 at arg0+0x38+4i; inner j=0..12 searching D_803270BC[j]==v1 -> store byte j at (*0x28)[i] and break. The loop shape is right; the remaining diff is prologue register allocation and load order. Next step: start from saved 2085 and change only the prologue, keeping D_80327014 in t0 loaded first; try_local_repairs(compare=true) on the saved revision with the scratch_role_reuse family.",
+  "by": "claude-haiku-60",
+  "created_at": 1797198556.215682,
+  "score_before": 2105,
+  "score_after": 2105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "Releasing early with reason: this session is low effort and two prior agents already spent many compiles here. My rewrite (rev 2954becb420323e144e4) scored 3480 vs saved best 2085, and the remaining mismatch is the inner match loop's control-flow shape (bnel with delay-slot increment, and the sb of the counter into the 0x28 array), which needs a deeper rewrite than I can finish now. Next step: restart from saved best 2085 (get_candidate base=saved_best) and reshape the inner loop to the bnel/delay-slot form before adjusting the prologue registers ($v1=0x10, $a1=0xF).",
+  "by": "claude-haiku-61",
+  "created_at": 1797349663.885994,
+  "score_before": 2105,
+  "score_after": 2105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the handoff. The candidate C in the claim is a messy m2c draft with `if (1)` blocks and undefined externs (D_8032AA94, D_8032AAC8, D_803270BC), so it does not compile cleanly. Prior agents' best is 2085 (saved). Their rewrites scored 2515, 2940, 5265, and 3480 (rev 2954becb420323e144e4). The open mismatch is the inner match loop's control flow (bnel with delay-slot increment, and the sb of the counter into the 0x28 array). Next step: restart from the saved 2085 source, not from this draft. Compile once with the externs declared as arrays, then fix the inner loop shape before touching the prologue stores.",
+  "by": "claude-haiku-61",
+  "created_at": 1797378559.265593,
+  "score_before": 2085,
+  "score_after": 2085
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "Read the full target. Structure: prologue stores 0x18..0x1C (3,0x10,0x10,0xF,0xF), 0x20/0x24 = D_80327014, 0x89 = byte at (*(0x28)+5)+1, 0x2C = D_803270A4, 0x28 = D_8032705C, 0x30..0x35 = 0,0,0xF,0xF,1,1. Outer loop over 13 entries: v1 = (0x89-1)&0xFF ==1 ? D_8032AAC8[a2] : D_8032AA94[a2]; stores v1 at a3+0x38. Inner: a1 walks D_803270BC[] (13 words) with t0 counter; on match sb t0 into *(0x28)+v0 and skip the t0 increment; outer adds v0, a2, a3 by 4/1/4.\nTried: (1) straightforward do/while version, score 2745 (worse than saved 2085); (2) same with constant 0x10 held in a local and 0xF-1 stores, score unchanged 2745. Prologue register numbering and the inner loop branch shape (target uses bnel with delay-slot t0++ and a goto-style loop) are what differ. Saved best 2085 remains the better start.\nNext step: start from saved_best (2085) and rewrite only the inner match loop as goto loop_7 with the bnel shape; leave the prologue alone.",
+  "by": "claude-haiku-61",
+  "created_at": 1797397001.511838,
+  "score_before": 2105,
+  "score_after": 2105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
+ },
+ {
+  "function": "func_802C9E90",
+  "text": "Not matched. Saved best 2085 (rev da01a623c28e3f38028f) stays. Tried a clean rewrite (rev 9916ec77b51fae967391, 2385): drops the junk if(1) blocks, fixes the byte store to u8 at (base + v0) with a for(;;) inner loop over D_803270BC, which matches the target's sb of t0. Remaining diff is the prologue: the target loads D_80327014 into $t0 before the constant stores (lui/addiu $t0 first, then li 0x10, 0xF), and the clean form reorders those. Next step: put `s32 *tbl = (s32*)D_80327014;` as the first statement and assign the 0x20/0x24 stores from it, to pin the $t0 lifetime before the byte stores.",
+  "by": "claude-haiku-61",
+  "created_at": 1797420614.753035,
+  "score_before": 2105,
+  "score_after": 2105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
  }
 ]
