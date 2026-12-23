@@ -30,8 +30,7 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     s32 spB0;
     f32 temp_fv1;
     f32 var_fa1;
-    f32 var_ft4;
-    s32 sp68[15];
+    s32 sp68[16];
     f32 sp64;
     f32 sp60;
     f32 sp5C;
@@ -40,6 +39,7 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
     s32 temp_v0;
     s32 var_a0;
     float limit;
+    f32 var_ft4;
 
     spB7 = 1;
     mtxCopy(sp68, ((M2C_UNK *)(arg0 + 0xC)));
@@ -49,16 +49,22 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
         mtxGetPosAndAngles(((M2C_UNK *)(arg0 + 0xC)), &sp64, &sp64, &sp64, &sp60, &sp5C, &sp58);
         ((__repair_record_arg0*)arg0)->field_1A4 = (f32) (((__repair_record_arg0*)arg0)->field_1A4 + (4.0f * arg2));
         sp54 = -fastSin(sp5C) * ((__repair_record_arg0*)arg0)->field_1A4;
-        var_ft4 = -absFloat(fastSin(sp5C + 1.57079637f)) * ((__repair_record_arg0*)arg0)->field_1A4;
-        temp = ((__repair_record_arg0*)arg0)->field_19C;
-        temp_fv1 = temp * arg2;
+        
+        temp = fastSin(sp5C + 1.57079637f);
+        if (var_fa1) {} if (var_ft4) {} 
+        temp = absFloat(temp);
+        
+        var_ft4 = -temp * ((__repair_record_arg0*)arg0)->field_1A4;
+        
+        temp_fv1 = ((__repair_record_arg0*)arg0)->field_19C * arg2;
         ((__repair_record_arg0*)arg0)->field_1A0 = temp_fv1;
         var_fa1 = sp54 + temp_fv1;
     } else {
         var_ft4 = 0.0f;
         do { do { var_fa1 = arg2; } while (0); } while (0);
-        var_fa1 *= ((((__repair_record_arg0*)arg0)->field_19C));
+        var_fa1 = ((__repair_record_arg0*)arg0)->field_19C * var_fa1;
     }
+        if (var_ft4) {}
     mtxTranslateBy(((M2C_UNK *)(arg0 + 0xC)), 0.0f, var_fa1, var_ft4);
     mtxCopy(arg0 + 0x84, ((M2C_UNK *)(arg0 + 0xC)));
     ((__repair_record_arg0*)arg0)->field_12C = 1;
@@ -81,8 +87,7 @@ u8 func_8029F6E4(u8 *arg0, M2C_UNK arg1, f32 arg2) {
             updateActorShadow(arg0, spB0, ((M2C_UNK *)(arg0 + 0xC)));
         }
     }
-    do { do { limit = 0.0f; } while (0); } while (0);
-    if ((isSlotStateFour() == 0) && (sGameMode != 7) && ((((__repair_record_arg0*)arg0)->field_44 - getStageMaxValue(sGameState, ((__repair_record_arg0*)arg0)->field_3C, ((__repair_record_arg0*)arg0)->field_40)) <= limit)) {
+    if ((isSlotStateFour() == 0) && (sGameMode != 7) && ((limit = ((__repair_record_arg0*)arg0)->field_44 - getStageMaxValue(sGameState, ((__repair_record_arg0*)arg0)->field_3C, ((__repair_record_arg0*)arg0)->field_40)) <= 0.0f)) {
         spawnAimedWeaponEffect(arg0, 0, ((M2C_UNK *)(arg0 + 0xC)));
         updateObjSoundEmitter(arg0, 0);
         spB7 = 0;

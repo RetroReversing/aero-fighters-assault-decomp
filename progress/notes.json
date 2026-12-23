@@ -11103,15 +11103,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a5b2492c6412561bbc4dbd12de4809ef91caf67013a7f8f0a2965fa60ce8f0f0"
  },
  {
-  "function": "func_8029F6E4",
-  "text": "Best 669 (96%) with the saved candidate fd23dbe7ff94e8e7810c. Frame is 0xb8 in target vs 0x88 in ours: copy_matrix writes 16 words to sp+0x68, so the local at 0x68 is a 4x4 float matrix. Declaring sp68 as f32[16] made frame 0xC0 and score 817 (worse). Not yet tried: keep sp68 as f32[16] and shrink the scalars above/below it (target has spB7 at 0xB7, spB0 at 0xB0, sw a1 at 0x38, lw a0 at 0x38 for sp38), i.e. maybe spB0/spB7 or sp38 are inside the matrix area. Next step: with sp68 as f32[16], drop 8 bytes of scalar locals (try removing spB7 as a separate u8 and fold it into an int or check whether sp38 is M2C_UNK* in the target layout).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796654620.2869701,
-  "score_before": 669,
-  "score_after": 669,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
- },
- {
   "function": "lockOnTarget",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Machine draft does not compile as-is: undefined D_80324964 (needs extern s8/u8 decl matching the target) and D_8032AA80 (declare extern u8). Draft uses raw *((s32*)((char*)arg0+off)) accesses; rewrite with M2C_FIELD-style struct offsets. Calls to func_80211DA4/func_802141C8/func_802151B8/func_802A9928/func_802A93AC/func_802B09E0 need real prototypes; func_802141C8 returns short in the draft. Next step: fix the two undefined globals, compile once to see the score, then compare callee arg types with get_callers/find_similar.",
   "by": "api-claude-haiku-5-5-20",
@@ -30299,14 +30290,6 @@
   "score_after": 836
  },
  {
-  "function": "func_8029F6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: ending the session on effort budget. Use get_candidate(base=\"saved_best\") (the earlier note reports 122; the raw draft here is worse). Target frame is 0xB8 with copy_matrix writing 16 words at sp+0x68. Declaring sp68 as f32[16] gave frame 0xC0 (worse). Next step: keep sp68 as an s32[16]-sized block, and shrink the scalars around it (spB7, spB0) to reach 0xB8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790568.293679,
-  "score_before": 122,
-  "score_after": 122
- },
- {
   "function": "initExplosionEffect",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: ending the session on effort budget. Use get_candidate(base=\"saved_best\") (score 1583 per the earlier note); the raw draft here has leftover do/while wrappers and a wrong loop-index shape. Next step: rewrite the loop cleanly with one index, using the 0x1194 and 0x1248 struct arrays, and check the callee prototypes (D_80323490 is char[] in this draft, so it needs a matching extern type).",
   "by": "api-claude-haiku-5-5-20",
@@ -39513,14 +39496,6 @@
   "created_at": 1796816966.8585868,
   "score_before": 836,
   "score_after": 836
- },
- {
-  "function": "func_8029F6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (ending on effort budget); no compile. Start from get_candidate(base=\"saved_best\") (score 122 per the earlier note; the raw draft here is worse). Target frame is 0xB8 with copy_matrix writing 16 words at sp+0x68, so sp68 is a 4x4 float block. Declaring sp68 as f32[16] gave frame 0xC0 and score 817 (worse). Next step: keep sp68 as s32[16] and shrink the scalar locals (spB7 at 0xB7, spB0 at 0xB0) so the frame reaches 0xB8, then tune registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816973.521378,
-  "score_before": 122,
-  "score_after": 122
  },
  {
   "function": "initExplosionEffect",
@@ -50985,15 +50960,6 @@
   "score_after": 212
  },
  {
-  "function": "func_8029F6E4",
-  "text": "No match. Best stays saved_best b903832fccc644ee8e21 (score 122, uses __repair_record_arg0 header struct). Tried this session: (1) rewriting the saved-best source fully without the header's typedef -> syntax error (must keep the header); (2) af3f3fe9c4e65f432573 (score 817, uses M2C_FIELD and a local sp38 alias for arg0+0xC, sp68 as a local array) with sp68 changed to s32[16]: frame is 0xC0 vs target 0xB8, score unchanged at 817. Target frame 0xB8 has copy_matrix target at sp+0x68 and locals at sp+0x64/0x60/0x5C/0x58, sp+0x38 holds the arg0+0xC pointer. Next step: start from saved_best, change only the locals declared before sp68 so the frame shrinks by 8 (e.g. drop the separate sp38/temp_a1 pair, which uses an extra 4-byte home), then recheck the stack offsets with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846168.9055202,
-  "score_before": 122,
-  "score_after": 122,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
- },
- {
   "function": "initExplosionEffect",
   "text": "No match. Best remains saved_best (1583). Tried a cleaned version without the do/while wrappers: score 3012 (worse), frame 0x138 vs target 0x140, with the sp100/spC0 locals at sp+0xF8/0xB8 vs target 0x100/0xC0 (the target has 8 more bytes of frame below them). Also the loop reorders the global loads: target loads D_80323490 into s7 early (before s3/s4 setup) and uses it as the 4-byte source; the cleaned version loads D_8033EB38/3C instead, so the constant-load order differs. Next step: start from saved_best and keep its do/while wrappers, then add 8 bytes of stack (e.g. an extra s32 local between sp74 and the struct locals) and check that D_80323490 is loaded first.",
   "by": "api-claude-haiku-5-5-20",
@@ -56082,15 +56048,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
  },
  {
-  "function": "func_8029F6E4",
-  "text": "Not matched; saved best stays 122 (rev b903832fccc644ee8e21). Tried sp68[16] (rev cd8136ed058207b78d02): 136, frame becomes 0xC0 vs target 0xB8, so the array size alone is not the fix. Target layout: sp68 block at 0x68..0xA8, scalars sp54/sp58/sp5C/sp60/sp64 at 0x54..0x64 (below the block), 0xBC=ra, 0xC0 = a2 spill in caller area (sw $a2,0xc0($sp) before frame setup is not right; check whether it is the 'arg2' spill that the draft keeps as an extra local). Next step: keep the saved best, then try a frame-size-first pass: declare the five float scalars (sp54,sp58,sp5C,sp60,sp64) before sp68 in declaration order, and drop the extra spB0/spB7 locals if they cost a slot; judge the stack offsets before any register work.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796857646.717242,
-  "score_before": 122,
-  "score_after": 122,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
- },
- {
   "function": "initExplosionEffect",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on effort budget before any compile. The machine draft references undefined D_80323490 (declared as extern char D_80323490[] in the header of the candidate, so it needs declaring) and has do/while wrappers. Start from get_candidate(base=\"saved_best\") (score 1583; 3152/3976 in later tries), not this draft. Next step: rewrite the loop with a single index, and check the frame (target 0x140; saved best 0x138 per earlier notes): add 8 bytes below sp100/spC0 before re-judging register work.",
   "by": "api-claude-haiku-5-5-20",
@@ -60155,14 +60112,6 @@
   "created_at": 1796872332.8410418,
   "score_before": 3944,
   "score_after": 3944
- },
- {
-  "function": "func_8029F6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: effort budget nearly used. Start from get_candidate(base=\"saved_best\") (score 122, rev b903832fccc644ee8e21), not the m2c draft on the claim. Residual on the saved best: target loads lwc1 $f6,0xc0($sp) while ours loads lwc1 $f18,0xc8($sp) (f32 local placement; the sp68 array size is part of it). Next step: keep sp68 as s32[16] and move the f32 scalars sp54..sp64 so they sit below the block, then recheck the 0xB8 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872338.517099,
-  "score_before": 122,
-  "score_after": 122
  },
  {
   "function": "initExplosionEffect",
@@ -81013,14 +80962,6 @@
   "score_after": 16713
  },
  {
-  "function": "func_8029F6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session, no new compile on this function. Saved best per notes is 106 (permuter, rev e5fd64b2a4e09692ffda, saved_best). Frame target 0xB8 with copy_matrix writing sp+0x68; the draft's sp68[15] plus the scalar block gives a different frame. Next step: start from saved_best, compile once to re-measure, then fix frame size first (sp68 as s32[16] with the five scalars sp54..sp64 below it at 0x54..0x64; ra at 0xBC), then register order in the func_802AF29C argument setup.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043550.850583,
-  "score_before": 122,
-  "score_after": 122
- },
- {
   "function": "updateVehicleAimPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session. Re-measured rev e9945a5a06028d4472dc: score 20 (only stack layout differs; frame 0xE8 vs target 0xD8). Tried reordering the local declarations (sp4C first; sp58/sp98 swapped): scores 40, 20, 40 (no gain). Observed: sp98 (0x40 bytes) and sp58 (0x40 bytes) plus sp4C (12 bytes) account for the 0x98 top; target has sp98 at 0x98 and sp4C at 0x4C, so the extra 0x10 is in the spCC[2]/spC8 scalars region below sp4C (ours at 0x3C). Next step: try removing or merging spCC[2]/spC8 into one local (e.g., a f32 array of 3 declared with sp4C, or a single scalar), since the target seems to have only 0xC of scalar slack below sp4C; then re-check residual 'lw $a1' offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -81325,15 +81266,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3546600575ae456a0c6c616575dad7442e661f22c9054446abe47b9073e6d221"
  },
  {
-  "function": "func_8029F6E4",
-  "text": "Re-measured saved best e5fd64b2a4e09692ffda: score 106. Only frame differs: ours 0xC0 vs target 0xB8 (8 bytes too big), and the register/stack rows follow from it. Tried: dropping the unused `limit` local (compile error since it is still referenced; the 0.0f literal version scores 301), and removing arg2_late (compile error, name still used elsewhere) -> no gain. Next step: find which 8-byte local is extra (e.g. spB7/spB0 packing or sp68 size 15 vs 14 with a scalar moved), keeping the sp54..sp64 scalars at 0x54..0x64 and sp68 block at 0x68.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797044527.565402,
-  "score_before": 106,
-  "score_after": 106,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
- },
- {
   "function": "func_8022F490",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Reviewed the saved draft and target asm (238 lines). The draft is not compilable as-is: M2C_MEMCPY_ALIGNED is unknown (two uses: a 0x40 copy into sp and a 0x3C copy into sp+8), subroutine_arg0..3 are used uninitialised, spBC/spC0/spC4 accumulate before init. The target loop body reads arg0+0x1C as a bitmask with sllv on s4 and branches via bnel, which the draft's goto/var_s2 form only approximates. Next step: replace the memcpy calls with a plain typed copy loop (or sp-indexed s32 stores), set subroutine_arg0..3 from the 0x40-byte record, zero spBC/spC0/spC4 before the loop, then compile once and check the first mismatch with mismatch:0.",
   "by": "api-claude-haiku-5-5-20",
@@ -81439,15 +81371,6 @@
   "score_before": 8320,
   "score_after": 6127,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3546600575ae456a0c6c616575dad7442e661f22c9054446abe47b9073e6d221"
- },
- {
-  "function": "func_8029F6E4",
-  "text": "Best remains saved e5fd64b2a4e09692ffda (106). Findings this session: (1) removing arg2_late (use arg2 directly) alone: compile error unless its declaration and do-while are removed together; with both removed (plus the rest unchanged) score 129: frame now 0xB8 but every local is 4 bytes lower than target (sp68 at 0x64 vs 0x68, spB7 at 0xB3 vs 0xB7, sp54 at 0x50 vs 0x54), so there is one extra 4-byte slot sitting above sp68 in ours. (2) Removing `float limit` and comparing with 0.0f literal: 605, because the target keeps the mtc1 $zero/sub.s/c.le.s ordering that needs limit as a real float local. Keep `limit`. Next step: from saved best, drop arg2_late plus its do-while but keep limit; then find which single 4-byte local sits above sp68 (candidate: the f32 temp in the if block, or spB0/spB7 order) and move it so sp68 lands at 0x68 and sp54..sp64 at 0x54..0x64.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797045536.966779,
-  "score_before": 106,
-  "score_after": 106,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
  },
  {
   "function": "func_8022F7F4",
@@ -98262,15 +98185,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
  },
  {
-  "function": "func_8029F6E4",
-  "text": "Saved best e5fd64b2a4e09692ffda (106) remains the start; do not use the clean rewrite. Clean rewrite (rev 98fc57a0efc74891fe58, 1684) and its local-reorder variant (rev 17f40696f93860fb3c3d, 1684, no change) both give frame 0xB0 vs target 0xB8 with spB7 at 0xAF vs 0xB7 and sp68 at 0x6C vs 0x68. Reordering declarations alone did not move the frame, so the frame gap needs an 8-byte local the clean version lacks. The saved best's do-while/limit/arg2_late hacks supply that. Next step: start from the saved best and remove only one hack at a time, checking that the frame becomes 0xB8.\nclean rewrite of the logic; declaration reorder with spB7/spB0 first\n1684 both times; frame 0xB0 vs 0xB8, spB7 0xAF vs 0xB7; no change from reorder",
-  "by": "claude-haiku-61",
-  "created_at": 1797278205.2584288,
-  "score_before": 106,
-  "score_after": 106,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
- },
- {
   "function": "initExplosionEffect",
   "text": "Not matched. Best current candidate c78871fcf4c20267fb81 (score 4757, frame 0x140 now matches). Clean rewrite from assembly: loop does an discarded func_8023499C() call, then term=((f32)i*2.0f*D_8033EB38)/15.0f, A=func_8023499C(), sum=A+term, B=func_803003A4(sum+D_8033EB3C), C=func_8023499C(), D=func_803003A4(sum). sp74[0]=arg1*D34, sp74[1]=arg1*0.125f, sp80=arg1*arg1*D30 pre-loop. Still differing: (1) frame locals: target has sp74 at 0x74, sp80 at 0x80, spC0 at 0xC0, sp100 at 0x100; candidate puts sp74 at 0xB4 and spC0/sp100 8 bytes low (spPad[2] after sp74 gives frame 0x140 but wrong slots); (2) target loads D_80323490 hi/lo before the loop (s7) and my `s7 = D_80323490` pointer did not move it; (3) an extra `sw a2,0x70(sp)` spill after func_8020664C(0,1,&sp100). Next step: try declaring sp74 before spC0/sp100 or after sp80 with no padding, and check whether the 0x8 slack needs a spill-free layout for the sp100 call.",
   "by": "claude-haiku-61",
@@ -99167,24 +99081,6 @@
   "score_before": 10552,
   "score_after": 9163,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:442cfdcb2e32cd39d74f2900bddfe494075169f84e663f81b471d73aeabd9dd2"
- },
- {
-  "function": "func_8029F6E4",
-  "text": "Improved saved best 106 -> 80 (rev 1bd02010c6878152f0b4, 99.5%, 0 stack/opcode/order diffs, 16 float regalloc diffs). Key findings: (1) D_80340738[0] is float literal 1.57079637f (0x3fc90fdb, pi/2), which fixes lwc1 $f18/$f8 before func_803003A4; (2) dropping arg2_late and moving limit below sp54 fixes the 0xC0 -> 0xB8 frame and all 6 stack diffs; (3) clean C (f32 sp68[16], 1.57079637f, f32 diff = field_44 - func_802AEE88(...); if (diff <= 0.0f)) has 0 stack/opcode/order diffs across ido-7.1, ido-7.1-ncc, and ido-5.3, but all three allocate var_fa1=$f14 and var_ft4=$f12 (leaving $f16 in the temp pool), whereas both target func_8029F6E4 and look-alike func_802E8FAC (both C++ virtual methods) allocate var_fa1=$f14 and var_ft4=$f16 and never assign $f12 to any local. Tested -O2/-O3/-O1/-g3/-mips1/-float/-ansi/-xansi, cross-jumped func_8022A0D0, pre-init 0.0f, Vec3, inverted if, switch, register f32, staging every intermediate, and prove_chain all (400 variants): none made uopt skip $f12 without a third local stealing $f12 in block 4. Worth testing on ido-5.3-cxx (Linux runner) or checking how C++ frontend ucode reserves $f12.",
-  "by": "manual-5abcd2ae8c564ddd",
-  "created_at": 1797281778.701097,
-  "score_before": 106,
-  "score_after": 80,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
- },
- {
-  "function": "func_8029F6E4",
-  "text": "Improved 106 -> 80 (0 stack/opcode/order diffs, 16 float regalloc diffs). Blocked on IDO uopt allocating $f12 to var_ft4 instead of skipping $f12 -> $f16 (same in look-alike func_802E8FAC); see note.",
-  "by": "manual-5abcd2ae8c564ddd",
-  "created_at": 1797281778.803936,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
  },
  {
   "function": "updateProjectile",
@@ -103670,15 +103566,6 @@
   "score_before": 212,
   "score_after": 212,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
- },
- {
-  "function": "func_8029F6E4",
-  "text": "Releasing at effort budget limit, not for lack of options. Best stays rev addacc503887ad46f25a, score 80: 0 stack/opcode/order diffs, 16 float register-allocation diffs only. Six try_local_repairs variants all scored 100 or worse. Next step (untested): give the lwc1 0xc0($sp) reloads separate temporaries so the $f6/$f8 lifetimes match target lines 51-56.",
-  "by": "claude-haiku-61",
-  "created_at": 1797358320.001112,
-  "score_before": 80,
-  "score_after": 80,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
  },
  {
   "function": "initExplosionEffect",
@@ -110691,14 +110578,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
  },
  {
-  "function": "func_8029F6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session. Inherited best score 80 (16 float regalloc diffs, 0 stack/opcode/order diffs). Handoff from earlier sessions: IDO uopt assigns $f12 to var_ft4 instead of skipping it. Next untested step: separate temporaries for the lwc1 0xc0($sp) reloads so $f6/$f8 lifetimes match target lines 51-56.",
-  "by": "claude-haiku-61",
-  "created_at": 1797401394.806154,
-  "score_before": 80,
-  "score_after": 80
- },
- {
   "function": "func_802B23C8",
   "text": "Not matched this session. Compiled the saved 5542 lineage (frame 0xe8, extra fp/s6/s7 saves) and a variant that drops the q=arg0+0x7FFF local and indexes arg0[0xEDAC] directly with a while loop: 8813, worse. Target frame 0xc8 saves only ra, s0-s5, f20-f30. The target loads the byte once, does mtc1 from it, and keeps constant 5 in $s5 for both the lim multu and the loop bound (addiu $s5,$zero,5). Candidates keep an extra pointer live across calls in $s7/$fp, which inflates the frame. Next step: make `5` a live s32 local used for both lim and the bound, remove any pointer live across calls, then judge the frame size before tuning registers.",
   "by": "claude-haiku-61",
@@ -113254,14 +113133,6 @@
   "score_before": 12,
   "score_after": 12,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8f9cad8b46fb7020a2713df6480e5440dcc86d72a619236a34f080942cfe3ef7"
- },
- {
-  "function": "func_8029F6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session, so nothing new. The saved best (score 80, rev addacc503887ad46f25a) is still the best; the current revision 1bd02010c6878152f0b4 is a messy m2c draft with repair macros and is not a good starting point, so start from addacc503887ad46f25a. The only residual recorded is 16 float regalloc differences with no stack or order diffs. Next step: from addacc503887ad46f25a, give the lwc1 0xc0($sp) reloads separate temporaries so the $f6/$f8 lifetimes match target lines 51-56.",
-  "by": "claude-haiku-61",
-  "created_at": 1797410098.39311,
-  "score_before": 80,
-  "score_after": 80
  },
  {
   "function": "func_802B23C8",
@@ -119790,14 +119661,6 @@
   "score_before": 832,
   "score_after": 832,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a5b2492c6412561bbc4dbd12de4809ef91caf67013a7f8f0a2965fa60ce8f0f0"
- },
- {
-  "function": "func_8029F6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best stays 80 (rev 1bd02010c6878152f0b4; the handoff's addacc503887ad46f25a was not returned by get_candidate). try_local_repairs on it: 6 variants, none better (operand-order 80, scope wraps 80, goto 80, u16 temp_v0 400, do-wrap 1855). Remaining 16 diffs are all float register allocation (target lwc1 $f6 at 0xc0($sp) vs candidate $f18). Next step: separate temporaries for the lwc1 0xc0($sp) reloads so their lifetimes match the target's $f6/$f8.",
-  "by": "claude-haiku-60",
-  "created_at": 1797786799.029526,
-  "score_before": 80,
-  "score_after": 80
  },
  {
   "function": "initExplosionEffect",
@@ -131908,5 +131771,167 @@
   "score_before": 4155,
   "score_after": 0,
   "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "Best 669 (96%) with the saved candidate fd23dbe7ff94e8e7810c. Frame is 0xb8 in target vs 0x88 in ours: copy_matrix writes 16 words to sp+0x68, so the local at 0x68 is a 4x4 float matrix. Declaring sp68 as f32[16] made frame 0xC0 and score 817 (worse). Not yet tried: keep sp68 as f32[16] and shrink the scalars above/below it (target has spB7 at 0xB7, spB0 at 0xB0, sw a1 at 0x38, lw a0 at 0x38 for sp38), i.e. maybe spB0/spB7 or sp38 are inside the matrix area. Next step: with sp68 as f32[16], drop 8 bytes of scalar locals (try removing spB7 as a separate u8 and fold it into an int or check whether sp38 is M2C_UNK* in the target layout).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796654620.2869701,
+  "score_before": 669,
+  "score_after": 669,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: ending the session on effort budget. Use get_candidate(base=\"saved_best\") (the earlier note reports 122; the raw draft here is worse). Target frame is 0xB8 with copy_matrix writing 16 words at sp+0x68. Declaring sp68 as f32[16] gave frame 0xC0 (worse). Next step: keep sp68 as an s32[16]-sized block, and shrink the scalars around it (spB7, spB0) to reach 0xB8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790568.293679,
+  "score_before": 122,
+  "score_after": 122
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (ending on effort budget); no compile. Start from get_candidate(base=\"saved_best\") (score 122 per the earlier note; the raw draft here is worse). Target frame is 0xB8 with copy_matrix writing 16 words at sp+0x68, so sp68 is a 4x4 float block. Declaring sp68 as f32[16] gave frame 0xC0 and score 817 (worse). Next step: keep sp68 as s32[16] and shrink the scalar locals (spB7 at 0xB7, spB0 at 0xB0) so the frame reaches 0xB8, then tune registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816973.521378,
+  "score_before": 122,
+  "score_after": 122
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "No match. Best stays saved_best b903832fccc644ee8e21 (score 122, uses __repair_record_arg0 header struct). Tried this session: (1) rewriting the saved-best source fully without the header's typedef -> syntax error (must keep the header); (2) af3f3fe9c4e65f432573 (score 817, uses M2C_FIELD and a local sp38 alias for arg0+0xC, sp68 as a local array) with sp68 changed to s32[16]: frame is 0xC0 vs target 0xB8, score unchanged at 817. Target frame 0xB8 has copy_matrix target at sp+0x68 and locals at sp+0x64/0x60/0x5C/0x58, sp+0x38 holds the arg0+0xC pointer. Next step: start from saved_best, change only the locals declared before sp68 so the frame shrinks by 8 (e.g. drop the separate sp38/temp_a1 pair, which uses an extra 4-byte home), then recheck the stack offsets with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846168.9055202,
+  "score_before": 122,
+  "score_after": 122,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "Not matched; saved best stays 122 (rev b903832fccc644ee8e21). Tried sp68[16] (rev cd8136ed058207b78d02): 136, frame becomes 0xC0 vs target 0xB8, so the array size alone is not the fix. Target layout: sp68 block at 0x68..0xA8, scalars sp54/sp58/sp5C/sp60/sp64 at 0x54..0x64 (below the block), 0xBC=ra, 0xC0 = a2 spill in caller area (sw $a2,0xc0($sp) before frame setup is not right; check whether it is the 'arg2' spill that the draft keeps as an extra local). Next step: keep the saved best, then try a frame-size-first pass: declare the five float scalars (sp54,sp58,sp5C,sp60,sp64) before sp68 in declaration order, and drop the extra spB0/spB7 locals if they cost a slot; judge the stack offsets before any register work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796857646.717242,
+  "score_before": 122,
+  "score_after": 122,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: effort budget nearly used. Start from get_candidate(base=\"saved_best\") (score 122, rev b903832fccc644ee8e21), not the m2c draft on the claim. Residual on the saved best: target loads lwc1 $f6,0xc0($sp) while ours loads lwc1 $f18,0xc8($sp) (f32 local placement; the sp68 array size is part of it). Next step: keep sp68 as s32[16] and move the f32 scalars sp54..sp64 so they sit below the block, then recheck the 0xB8 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872338.517099,
+  "score_before": 122,
+  "score_after": 122
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session, no new compile on this function. Saved best per notes is 106 (permuter, rev e5fd64b2a4e09692ffda, saved_best). Frame target 0xB8 with copy_matrix writing sp+0x68; the draft's sp68[15] plus the scalar block gives a different frame. Next step: start from saved_best, compile once to re-measure, then fix frame size first (sp68 as s32[16] with the five scalars sp54..sp64 below it at 0x54..0x64; ra at 0xBC), then register order in the func_802AF29C argument setup.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043550.850583,
+  "score_before": 122,
+  "score_after": 122
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "Re-measured saved best e5fd64b2a4e09692ffda: score 106. Only frame differs: ours 0xC0 vs target 0xB8 (8 bytes too big), and the register/stack rows follow from it. Tried: dropping the unused `limit` local (compile error since it is still referenced; the 0.0f literal version scores 301), and removing arg2_late (compile error, name still used elsewhere) -> no gain. Next step: find which 8-byte local is extra (e.g. spB7/spB0 packing or sp68 size 15 vs 14 with a scalar moved), keeping the sp54..sp64 scalars at 0x54..0x64 and sp68 block at 0x68.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797044527.565402,
+  "score_before": 106,
+  "score_after": 106,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "Best remains saved e5fd64b2a4e09692ffda (106). Findings this session: (1) removing arg2_late (use arg2 directly) alone: compile error unless its declaration and do-while are removed together; with both removed (plus the rest unchanged) score 129: frame now 0xB8 but every local is 4 bytes lower than target (sp68 at 0x64 vs 0x68, spB7 at 0xB3 vs 0xB7, sp54 at 0x50 vs 0x54), so there is one extra 4-byte slot sitting above sp68 in ours. (2) Removing `float limit` and comparing with 0.0f literal: 605, because the target keeps the mtc1 $zero/sub.s/c.le.s ordering that needs limit as a real float local. Keep `limit`. Next step: from saved best, drop arg2_late plus its do-while but keep limit; then find which single 4-byte local sits above sp68 (candidate: the f32 temp in the if block, or spB0/spB7 order) and move it so sp68 lands at 0x68 and sp54..sp64 at 0x54..0x64.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797045536.966779,
+  "score_before": 106,
+  "score_after": 106,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "Saved best e5fd64b2a4e09692ffda (106) remains the start; do not use the clean rewrite. Clean rewrite (rev 98fc57a0efc74891fe58, 1684) and its local-reorder variant (rev 17f40696f93860fb3c3d, 1684, no change) both give frame 0xB0 vs target 0xB8 with spB7 at 0xAF vs 0xB7 and sp68 at 0x6C vs 0x68. Reordering declarations alone did not move the frame, so the frame gap needs an 8-byte local the clean version lacks. The saved best's do-while/limit/arg2_late hacks supply that. Next step: start from the saved best and remove only one hack at a time, checking that the frame becomes 0xB8.\nclean rewrite of the logic; declaration reorder with spB7/spB0 first\n1684 both times; frame 0xB0 vs 0xB8, spB7 0xAF vs 0xB7; no change from reorder",
+  "by": "claude-haiku-61",
+  "created_at": 1797278205.2584288,
+  "score_before": 106,
+  "score_after": 106,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "Improved saved best 106 -> 80 (rev 1bd02010c6878152f0b4, 99.5%, 0 stack/opcode/order diffs, 16 float regalloc diffs). Key findings: (1) D_80340738[0] is float literal 1.57079637f (0x3fc90fdb, pi/2), which fixes lwc1 $f18/$f8 before func_803003A4; (2) dropping arg2_late and moving limit below sp54 fixes the 0xC0 -> 0xB8 frame and all 6 stack diffs; (3) clean C (f32 sp68[16], 1.57079637f, f32 diff = field_44 - func_802AEE88(...); if (diff <= 0.0f)) has 0 stack/opcode/order diffs across ido-7.1, ido-7.1-ncc, and ido-5.3, but all three allocate var_fa1=$f14 and var_ft4=$f12 (leaving $f16 in the temp pool), whereas both target func_8029F6E4 and look-alike func_802E8FAC (both C++ virtual methods) allocate var_fa1=$f14 and var_ft4=$f16 and never assign $f12 to any local. Tested -O2/-O3/-O1/-g3/-mips1/-float/-ansi/-xansi, cross-jumped func_8022A0D0, pre-init 0.0f, Vec3, inverted if, switch, register f32, staging every intermediate, and prove_chain all (400 variants): none made uopt skip $f12 without a third local stealing $f12 in block 4. Worth testing on ido-5.3-cxx (Linux runner) or checking how C++ frontend ucode reserves $f12.",
+  "by": "manual-5abcd2ae8c564ddd",
+  "created_at": 1797281778.701097,
+  "score_before": 106,
+  "score_after": 80,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "Improved 106 -> 80 (0 stack/opcode/order diffs, 16 float regalloc diffs). Blocked on IDO uopt allocating $f12 to var_ft4 instead of skipping $f12 -> $f16 (same in look-alike func_802E8FAC); see note.",
+  "by": "manual-5abcd2ae8c564ddd",
+  "created_at": 1797281778.803936,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "Releasing at effort budget limit, not for lack of options. Best stays rev addacc503887ad46f25a, score 80: 0 stack/opcode/order diffs, 16 float register-allocation diffs only. Six try_local_repairs variants all scored 100 or worse. Next step (untested): give the lwc1 0xc0($sp) reloads separate temporaries so the $f6/$f8 lifetimes match target lines 51-56.",
+  "by": "claude-haiku-61",
+  "created_at": 1797358320.001112,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session. Inherited best score 80 (16 float regalloc diffs, 0 stack/opcode/order diffs). Handoff from earlier sessions: IDO uopt assigns $f12 to var_ft4 instead of skipping it. Next untested step: separate temporaries for the lwc1 0xc0($sp) reloads so $f6/$f8 lifetimes match target lines 51-56.",
+  "by": "claude-haiku-61",
+  "created_at": 1797401394.806154,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session, so nothing new. The saved best (score 80, rev addacc503887ad46f25a) is still the best; the current revision 1bd02010c6878152f0b4 is a messy m2c draft with repair macros and is not a good starting point, so start from addacc503887ad46f25a. The only residual recorded is 16 float regalloc differences with no stack or order diffs. Next step: from addacc503887ad46f25a, give the lwc1 0xc0($sp) reloads separate temporaries so the $f6/$f8 lifetimes match target lines 51-56.",
+  "by": "claude-haiku-61",
+  "created_at": 1797410098.39311,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best stays 80 (rev 1bd02010c6878152f0b4; the handoff's addacc503887ad46f25a was not returned by get_candidate). try_local_repairs on it: 6 variants, none better (operand-order 80, scope wraps 80, goto 80, u16 temp_v0 400, do-wrap 1855). Remaining 16 diffs are all float register allocation (target lwc1 $f6 at 0xc0($sp) vs candidate $f18). Next step: separate temporaries for the lwc1 0xc0($sp) reloads so their lifetimes match the target's $f6/$f8.",
+  "by": "claude-haiku-60",
+  "created_at": 1797786799.029526,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "aero-s10: stuck at 80, 16 pure FP register rows (IDO 7.1 -O2, ugen temp allocation). Model that fits the target: ugen temps $f4,$f6,$f8,$f10,$f18 come from a FIFO free queue (regs freed after last use go to the back); uopt vars take $f2 ($f2 = temp_fv1 and the sub result, so the compare needs a named `diff = field_44 - getStageMaxValue(..)` and a literal 0.0f, which makes the sub land in $f2 and the frame homes stay right if `limit` is dropped). In the target var_fa1=$f14 and var_ft4=$f16 and the field_19C load in the then arm is a ugen temp ($f10), arg2 reload $f8, sp54 reload $f18; in the saved best `temp = field_19C` is a uopt var in $f12, which skips one slot of the queue and shifts everything after it. The target must have a 4th uopt float var that holds $f12 across the then block without emitting any instruction (so var_fa1/var_ft4 are pushed to $f14/$f16) and whose home keeps the frame at 0xB8; temp as 19c holder, temp as sin arg/sin result/abs result/sum, limit at top, t58 hoist, do-while wrappers, decl permutations (300+800 random), else-arm operand orders, 5C/58 compare mirrors all fail to reach it (best stays 80). Dead ends: `<= 0.0f` literal in the condition folds to x <= y (595); `register f32 t58` shifts the pointer home 0x38 to 0x34.",
+  "by": "manual-0c032d20e36743c7",
+  "created_at": 1797986175.287251,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 80 (16 FP register rows, IDO 7.1 -O2): the target needs a 4th uopt float var in $f12 over the then block so var_fa1/var_ft4 land in $f14/$f16 while the field_19C load is a ugen temp ($f10); see the note. About 1,500 hand/random variants tried, no change to the saved best.",
+  "by": "manual-0c032d20e36743c7",
+  "created_at": 1797986183.081177,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8029F6E4",
+  "text": "aero-o2: MATCHED (80 -> 0). The missing fourth float in $f12 was the second fastSin result made to span blocks: `temp = fastSin(sp5C + PI/2); if (var_fa1) {} if (var_ft4) {} var_ft4 = -absFloat(temp) * f1A4;` (empty tests read the not-yet-set outputs, so their ranges overlap temp in $f12; ugen dead loads removed by as1). Also needed: `if (var_ft4) {}` after the if/else (15 without), 19C*arg2 with no named local, else `var_fa1 = arg2 (fenced); var_fa1 = f19C * var_fa1` (30 without), `(limit = f44 - getStageMaxValue(..)) <= 0.0f` (60 with the old tail), s32 sp68[16] with var_ft4 declared after limit. The empty ifs on uninitialised locals are scaffolding with no behaviour.",
+  "by": "manual-1b28ff900da440e2",
+  "created_at": 1797987978.06493,
+  "score_before": 25,
+  "score_after": 0,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
  }
 ]
