@@ -9338,14 +9338,6 @@
   "score_after": 10226
  },
  {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget). Draft is not compilable: the loop end compares a pointer against (var_s0 + 0x24) with a non-pointer type, and the union frame is a guess. Target shape matches func_80245924's copy tail (3 words per 12 bytes with unaligned swl/swr stores, aligned lw loads, then a final word and an 0x28-byte store) and its zero-fill / 0xFF-fill loops, so reuse the notes from func_80245924 (revision 5f47e493d9808fdd61aa) for the copy and fill tails. Next step: write the signature from the callers (5 args: s32, s32, s32 halfword via &0xFFFF, void*, s32), fix the pointer-typed loop end, then match the copy tail first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796647834.3643782,
-  "score_before": 8932,
-  "score_after": 8932
- },
- {
   "function": "queueMatrixCmd",
   "text": "Best candidate 09a1d865d2eced272701 scores 1117 (was 2213). Fix that worked: call func_80222D4C(arg0,arg1,arg2,arg3) and copy the 16 incoming args via `typedef struct {s32 w[16];} Blk; Blk blk = *(Blk*)&arg0;` then pass blk.w[0..3]. Remaining diff is a frame-layout mismatch: target frame is 0x50 with the 0x40-byte copy at sp+0 (overlapping outgoing arg slots), ra at 0x44, sp4B at 0x4B; ours is 0x70 with blk at sp+0x30 and ra at 0x14. Tried without effect: declaration order of blk/sp4B/var_t0, s32 array instead of struct, spill_normalization and stack_padding families. Next step: find a declaration shape that places the 0x40 copy at the bottom of the frame (e.g. fewer named params or a different copy form) and check the D_80273B90 display-list write ordering (target stores dl[0] after lw of D_80273B90 and sll/ori order).",
   "by": "api-claude-haiku-5-5-20",
@@ -19674,14 +19666,6 @@
   "score_after": 10226
  },
  {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget). Draft does not compile: the loop end compares a pointer with (var_s0+0x24) (use u8* arithmetic). Structure matches func_80245924's copy tail (12-byte steps with unaligned swl/swr). Also calls func_8024685C(arg1, arg2&0xFFFF, arg3), so it follows func_8024685C (still unmatched). Next step: fix the copy-loop types and the 128-byte frame union, then compare with func_80245924's matched-looking candidate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694367.39603,
-  "score_before": 8932,
-  "score_after": 8932
- },
- {
   "function": "drawSpriteRequest",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context budget reached. Saved best is 100 (ido-7.1 and ido-5.3, -O2 -mips2). Next step: replace the M2C_FIELD/__base_D_8024E750 pointer hack with a plain struct pointer for the spDraw display-list state and recheck the D_8024E724 s16 store and the gRawWords(D_80273B90++ ...) sequence.",
   "by": "api-claude-haiku-5-5-20",
@@ -28176,14 +28160,6 @@
   "score_before": 10226,
   "score_after": 10226,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ac85468519887672be7b23f7d46a971acce51717c03abf9a3c247fb4bb65434"
- },
- {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the machine draft does not compile (loop end compares a pointer with an int-based expression, and the frame union is a guess). The draft's control flow (arg4!=1 early return, DMA/osRecvMesg sequence, 12-byte unaligned copy loop, goto loop_5 retry with s3 countdown) needs to be rebuilt from the target asm. Next step: write the copy loop with u8* arithmetic and match func_80245924's copy tail first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788699.2529862,
-  "score_before": 8932,
-  "score_after": 8932
  },
  {
   "function": "func_803106A8",
@@ -36888,14 +36864,6 @@
   "created_at": 1796815215.614718,
   "score_before": 10226,
   "score_after": 10226
- },
- {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile made. The machine draft does not compile (the loop end compares a pointer with a pointer+0x24 expression; the frame union is a guess). Its control flow (arg4 != 1 early return, DMA/osRecvMesg sequence, 12-byte unaligned copy loop, goto loop_5 retry with a countdown) should be rebuilt from the target asm, following func_8024685C's copy tail. Next step: fix the loop end compare with u8* arithmetic and compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815222.019564,
-  "score_before": 8932,
-  "score_after": 8932
  },
  {
   "function": "func_803106A8",
@@ -47741,14 +47709,6 @@
   "score_after": 10226
  },
  {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile on this claim. The machine draft does not compile (the loop end compares a pointer with a pointer+0x24 expression; the frame union is a guess). Rebuild from the target asm: arg4 != 1 early return, DMA and osRecvMesg sequence, 12-byte unaligned copy loop, goto loop_5 retry with an s3 countdown. Next step: write a clean C with a 0x28-byte local and compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844061.0353768,
-  "score_before": 8932,
-  "score_after": 8932
- },
- {
   "function": "func_803106A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile on this claim. Start from the saved best (rev 3ce500f75145a04f9b79, score 2955), not the current draft. Its two local arrays are s32 sp3C[7] and sp20[7], frame 0x70. Next step: compile the saved best, then fix the frame size to 0x70.",
   "by": "api-claude-haiku-5-5-20",
@@ -52552,15 +52512,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ac85468519887672be7b23f7d46a971acce51717c03abf9a3c247fb4bb65434"
  },
  {
-  "function": "pfsWriteBlock",
-  "text": "Not matched. Target is -O2 style (s0..s7 saved, args moved into s-regs at entry). Rewrite from asm is in the candidate; structure: arg4 (0x90) != 1 early return when n<7 and n!=0; DMA/osRecvMesg sequence; Duff-style arg1 loops; 12-byte chunk copy 3x then 4-byte tail; buf[2]&0xC0 status; buf[38] compared against func_8024A640(arg3); countdown s3 in 2,1,0 with goto loop_5. Frame layout still differs (0x78 vs 0x80).\nRewrote from the asm: 12-byte chunk copy loop (Chunk12 struct) to buf plus 4-byte tail copy, Duff-style arg1 loops kept with goto loop_12, s3 countdown via neg flag, buf[2] and buf[38] for the status bytes. Built at -O2 (own profile), buf[40] then buf[48].\nScore 19936 then 19790 (0.0%). Frame 0x78 vs target 0x80. Target moves args into s-regs (move $s4,$a0; move $s1,$a1; move $s7,$a3) and saves s0-s7; ours spills args to the stack (sw $a0,0x80($sp)) and reloads them. At -O1 it is far worse (15233), so -O2 is the right profile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855670.112214,
-  "score_before": 11272,
-  "score_after": 11272,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
- },
- {
   "function": "func_803106A8",
   "text": "Not matched. Compiled the work-packet C (rev af3c7cb.., score 4736): frame was 0x68 vs target 0x70. Adding `s32 spad[2];` after sp3C (rev 7285b8f3..., score 4725) moved the first mismatch to the `lbu $t8,0x28($s0)` register (target uses t8 for the branch, we use v0). Removing temp2 assignments made it worse (4995). Remaining diffs: target's second half has a different order/register layout for the sp3C/sp20 copies (target: lw $at,0($t0) / sw $at,0($v0) with addiu $v0,$sp,0x3C, lui $t0 first; ours loads D_8032AC00 into t8 with sp slot 0x30). Saved-best rev 3ce500f75145a04f9b79 (score 2955) was not re-verified here.\nNext step: start from saved best 3ce500f75145a04f9b79 (2955), and try declaring the copies via a single pointer `s32 *p = sp3C; p[0]=D_8032AC00;` or copying with `*(__repair_block6*)` on sp3C so the address is computed via addiu $v0,$sp,0x3C before the lw of D_8032AC00 (target order: lui t0, addiu t0, lw at, addiu v0 sp+0x3C, lui t4 D_80348B9F, sw at,(v0)).",
   "by": "api-claude-haiku-5-5-20",
@@ -56406,14 +56357,6 @@
   "created_at": 1796870680.7156181,
   "score_before": 10226,
   "score_after": 10226
- },
- {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used, released without compiling. The saved candidate (11272) has the arg4 != 1 early return, DMA/osRecvMesg sequence, 12-byte unaligned copy loop and goto loop_5 retry, but the frame layout still differs. Next step: rebuild the frame as a plain struct with the 12-byte chunk copy, check -O2 register assignment for s0..s7, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796870687.8213298,
-  "score_before": 8932,
-  "score_after": 8932
  },
  {
   "function": "func_803106A8",
@@ -65913,14 +65856,6 @@
   "score_after": 10226
  },
  {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used. Handoff: the saved best (8932) is the -O2 profile; the target is -O2 style (s0..s7 saved, args moved into s-regs at entry). Next step: rebuild the frame as a plain struct holding the 12-byte chunk copy and the 4-byte tail, then check the register assignment of arg0..arg4 into s-regs. The m2c draft here is unusable (undeclared frame, goto loop_5 structure).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010075.185768,
-  "score_before": 8932,
-  "score_after": 8932
- },
- {
   "function": "initEnemyFormation",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used. Still at the saved best 125 (register-only, candidate e6d3dec0072b9bf3afad). Remaining diff: the target keeps the func_802AEDD4 lhu result in $v1 (lhu $v1,0x10($v0)); the candidate puts it in $t8. Next step: declare a dedicated u16 local for the status check before temp_fs0, so its lifetime ends before the lbu of the 0x550 struct, then compile.",
   "by": "api-claude-haiku-5-5-20",
@@ -69365,14 +69300,6 @@
   "score_after": 10226
  },
  {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; no compile on this claim. The machine draft is loose (goto-based loops, loop_12 jumping into a do-while, union frame view) and the body is a PIF command routine: arg4 != 1 early-out with a 7-byte check, __osContLastCmd = 3, func_8024685C command build, DMA out/in with osRecvMesg, a 12-byte-chunk unaligned copy out of gContPifBuffer into a frame buffer, status byte check (&0xC0 >> 4), a func_8024A640 compare, and a retry loop (var_s3 counting down from 2) that jumps back to loop_5. Next step: rebuild the frame as a plain struct with the 12-byte chunk copy and 4-byte tail (target frame is -O2, s0..s7 saved, args moved into s-regs at entry), then fix the retry loop before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019437.6719239,
-  "score_before": 8932,
-  "score_after": 8932
- },
- {
   "function": "initEnemyFormation",
   "text": "Still best 125 (saved_best e6d3dec0072b9bf3afad, register-only). Tried this session: adding a dedicated u16 local 'st' declared after var_s2 (rev cc2eecfc739f9d54d493) gave 128, but the frame grew from 0x98 to 0xa0 (sp offsets for sp54 shift to 0x5c), so the local is not usable as declared. The status check is not yet written through st. Next step: use the saved best; instead of adding a local, keep the status load inline but change the temp_t2 / var_s2 declaration order so the lhu result lands in $v1 (target: lhu $v1,0x10($v0) then bne $v1,$at). Do not add locals: the frame must stay 0x98.",
   "by": "api-claude-haiku-5-5-20",
@@ -70022,14 +69949,6 @@
   "created_at": 1797025654.97496,
   "score_before": 10226,
   "score_after": 10226
- },
- {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used); no compile on this claim. Read the first 40 target lines: it is a -O2 PIF routine with args saved to s-regs (s7=a3, s6, s5, s4=arg0, s1=arg1, s0=arg2&0xFFFF), an early-out on arg4!=1 with a 7-byte check, __osContLastCmd=3, func_8024685C command build, DMA out/in with osRecvMesg, and a loop that copies 12-byte chunks from gContPifBuffer into a frame at sp+0x4C. The machine draft's goto-based loops are wrong. Next step: write the copy loop as a plain for over arg1 bytes with an explicit 12-byte stride, then judge the s-reg assignment of args.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025685.465835,
-  "score_before": 8932,
-  "score_after": 8932
  },
  {
   "function": "initEnemyFormation",
@@ -80302,14 +80221,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ea81b333ac88aa9394c59a283cd864ec93071251b550e8588bc3acddd6507ea7"
  },
  {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context budget nearly used, so no compile on this claim. Draft is loose (goto loops, loop_12 jumping into a do-while, union frame view). Target is a -O2 PIF routine: args saved to s-regs (s4=arg0, s1=arg1, s0=arg2&0xFFFF, s7=a3), early-out on arg4!=1 with a 7-byte check, __osContLastCmd=3, func_8024685C command build, DMA out/in with osRecvMesg. Next step: compile a clean rewrite of the sequence first (no goto), then fix the 12-byte-chunk copy loop structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078010.2984588,
-  "score_before": 8932,
-  "score_after": 8932
- },
- {
   "function": "func_803106A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used, so no compile on this claim. Start from the saved best (rev 3ce500f75145a04f9b79, score 2955), not the current draft. Its two local arrays are s32 sp3C[7] and sp20[7], frame 0x70. Next step: compile the saved best, then fix the frame size to 0x70 and the address order for D_8032AC00 (target: lui t0, addiu, lw at, addiu v0=sp+0x3C, lui t4 D_80348B9F, sw at,(v0)).",
   "by": "api-claude-haiku-5-5-20",
@@ -86827,14 +86738,6 @@
   "score_after": 10226
  },
  {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the draft is loose (goto loops, loop_12 jumping into a do-while, union frame view). Target is a -O2 PIF routine: args saved to s-regs (s4=arg0, s1=arg1, s0=arg2&0xFFFF, s7=a3), early-out on arg4!=1 with a 7-byte check, __osContLastCmd=3, func_8024685C command build, DMA out/in with osRecvMesg. Next step: rewrite from the target assembly (get_assembly) with a clean loop structure, and check the -O1 profile first since neighbours are -O1 (try_compiler on the rewritten C).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089717.435898,
-  "score_before": 8932,
-  "score_after": 8932
- },
- {
   "function": "func_803106A8",
   "text": "Best 1175 (91%) at rev d6bc70bdc18f2f607e27 (or 7a4e87e41e4b80353018, same score, decls swapped). Key fix: the D_8032AC00 copy must be one `*(__repair_block7 *)&sp3C[0] = *(__repair_block7 *)&D_8032AC00;` (was 6-word + scalar split, 2955). Remaining diff: stack layout. Target arrays sit at sp+0x20 (sp20) and sp+0x3C (sp3C), frame 0x70, ra at 0x1C, s0 at 0x18. Mine place them 0x18 higher (0x38/0x54), so something ~0x18 bytes is extra below the arrays in my frame, likely spilled temps (temp_v0, temp_v0_2, temp2). Dummy unused locals (spX[6]) changed nothing or worsened (1186). Local repairs tried: unused param, late constant, stack address temp, extra arg to func_8030F7B8, call signature variants: all 1175 or worse. Next step: remove the temp_v0/temp_v0_2 locals (inline into the expression) to check whether the 0x18-byte spill disappears, then re-check the 0x3C/0x20 offsets. Also target loads D_8032AC00 address (lui t0 / addiu t0) before the lw/sw pairs, and computes addiu v0,sp,0x3C after the first lw.",
   "by": "api-claude-haiku-5-5-20",
@@ -92840,15 +92743,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ac85468519887672be7b23f7d46a971acce51717c03abf9a3c247fb4bb65434"
  },
  {
-  "function": "pfsWriteBlock",
-  "text": "Not matched. Best 6021 (52.5%, revision 03f0d6b934d8a27f97ed): the 128-byte buf is removed and the loop reads gContPifBuffer directly (frame 0x38 vs target 0x80). The buf version (revision 85ec45f66f3414b74be9) scores 7740, frame 0xd0. Target is 127 insns vs ours 89, so real work is missing, probably a struct copy with lwl/lwr at offset 3 from $t1 and a larger local at the top of the frame (target sp+0x50..0x7c). Next step: identify that local, add it, then fix spills (target: s7 at 0x30, s4 at 0x24, s3 at 0x20). Frame should become 0x80.",
-  "by": "claude-haiku-61",
-  "created_at": 1797276469.489676,
-  "score_before": 7740,
-  "score_after": 6021,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
- },
- {
   "function": "func_803106A8",
   "text": "Not matched. Best measured: 1157 (saved, earlier agent), 1186 latest (rev e4de2f36a216, struct-copy version). Under ido-5.3 the struct version scored 1175; with a `f32 w[7]` param-typed func_803036F8 the target's lwc1/mfc1 pair appears, which the struct version lacks (it emits lw). Frame is the open problem: target frame is 0x70 with sp20 at 0x20 and sp3C at 0x3c; ours is 0x68 with sp3C at 0x30/0x38. Target also has a 0x20 gap before sp3C.\nNext step: add a 4-byte pad (or one extra s32 local) so the frame becomes 0x70 and sp3C lands at 0x3c, then use `f32 v = sp3C.w[D_80348B9F]; func_803036F8(..., v);` to force lwc1 + mfc1 before the call. Compile that first; do not tune registers until the stack offsets line up.",
   "by": "claude-haiku-61",
@@ -97864,15 +97758,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ac85468519887672be7b23f7d46a971acce51717c03abf9a3c247fb4bb65434"
  },
  {
-  "function": "pfsWriteBlock",
-  "text": "Not matched. Best is 6021 (52.5%, revision 03f0d6b934d8a27f97ed), compiled this session and unchanged. Frame is 0x38 vs the target's 0x80, so the first mismatch is the stack layout. The target keeps 0x90($sp) as the 5th arg (arg4) and saves s0,s1,s3..s7, which points to a 0x60-0x70 byte local that is missing from this draft. The earlier buf version (revision 85ec45f66f3414b74be9, 7740) has frame 0xd0 and is too big. Next step: add a local sized so the frame is 0x80 with arg4 at 0x90, e.g. a 0x40-0x50-byte array whose use is the gContPifBuffer copy, then check the spill order (s7 at 0x30, s3 at 0x20, s4 at 0x24).",
-  "by": "claude-haiku-61",
-  "created_at": 1797353932.397704,
-  "score_before": 6021,
-  "score_after": 6021,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
- },
- {
   "function": "func_803106A8",
   "text": "Not matched. Saved best is 1157 (91.1%) under the function's own -O2 profile. The current candidate c62f644a is 1247 because I changed the func_803036F8 third param to f32; that edit was worse and is not kept. The target loads the two float table entries with lwc1 and passes them by mfc1, while the candidate copies s32 words and converts with mtc1/cvt.s.w. Next step: start from the saved 1157 source, change sp20/sp3C and __repair_block7 to f32 element type (keeping func_803036F8's third param as s32), then compile once before touching registers.",
   "by": "claude-haiku-61",
@@ -100009,14 +99894,6 @@
   "created_at": 1797381707.124157,
   "score_before": 9593,
   "score_after": 9593
- },
- {
-  "function": "pfsWriteBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the assembly. Target frame 0x80, with a 0x24-byte struct copy from gContPifBuffer (a count loop over s1, s0 as the source pointer) into a local at sp+0x4C, using lwl/lwr source loads and aligned sw dest, in a 12-byte unrolled loop. Our 6021 draft (no buffer local) misses that loop, so the frame (0x38 vs 0x80) and instruction count (89 vs 127) are both wrong. Next step: restore a local byte array at sp+0x4C and write the loop as a pointer-advancing copy of 12 bytes per iteration, reading gContPifBuffer from the s0 pointer.",
-  "by": "claude-haiku-61",
-  "created_at": 1797381718.007842,
-  "score_before": 6021,
-  "score_after": 6021
  },
  {
   "function": "func_803106A8",
@@ -104327,15 +104204,6 @@
   "score_before": 10226,
   "score_after": 10009,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ac85468519887672be7b23f7d46a971acce51717c03abf9a3c247fb4bb65434"
- },
- {
-  "function": "pfsWriteBlock",
-  "text": "Not matched. Best stays 6021 (52.5%, revision 03f0d6b934d8a27f97ed). Why it cannot get closer this session: the -O1 profile scores 10703, so the function's own -O2 profile is right, but the target needs a 0x80 frame with a 0x24-byte local at sp+0x4C copied from gContPifBuffer in a 12-byte unrolled lwl/lwr + aligned sw loop, and it keeps the 5th arg at 0x90($sp). The current draft has no such local (frame 0x38), so every stack access and the register assignment follow from a missing structure, not from small edits. Next step: add `u8 tmp[0x24];` as a local, fill it from gContPifBuffer with a loop, and check whether the frame reaches 0x80 before touching registers. The buf version (revision 85ec45f66f3414b74be9, 7740) already has a 0xd0 frame and is a different layout, so start from the 6021 revision and add the local there.",
-  "by": "claude-haiku-61",
-  "created_at": 1797400297.977232,
-  "score_before": 6021,
-  "score_after": 6021,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
  },
  {
   "function": "func_803106A8",
@@ -110412,15 +110280,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ac85468519887672be7b23f7d46a971acce51717c03abf9a3c247fb4bb65434"
  },
  {
-  "function": "pfsWriteBlock",
-  "text": "Best 4200 (66.9%, revision b35889457a474936d46f), down from 6021. The 0x80 frame and the 0x24-byte Blk36 copy from gContPifBuffer+arg1 now line up. Remaining diff is register assignment: target keeps s7=arg3 (sw s7 at 0x30), s4=arg0 (0x24), s3=tries (0x20), and computes andi arg2 into s0 first; ours puts arg3 in fp and arg0 in s5. Tried: try_local_repairs compare (argument_home_slot, local_read_fence, unused_parameter: 4405, 5315, 4200); reordering local declarations (loc/tries/st/src/i): still 4200. Next step: express the arg2 mask as a separate s32 local assigned before the first call, and make tries an s32 declared before the loop-counter i.",
-  "by": "claude-haiku-61",
-  "created_at": 1797432056.558977,
-  "score_before": 6021,
-  "score_after": 4200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
- },
- {
   "function": "func_803106A8",
   "text": "Not matched. Best stays saved 1157 (earlier agent). Clean rewrite with explicit copy loops for the two 7-word tables compiles at 7106 (rev c4b8dd234e507545a75c): frame 0x78 vs target 0x70, and the target does straight-line copies where mine loops. Next step: restore saved 1157, keep the struct-copy form (*(block7*)&sp3C[0] = *(block7*)&D_8032AC00), drop one 4-byte local so the frame is 0x70 with sp20 at 0x20 and sp3C at 0x3c, then check the D_8032AC00 offset before touching registers.",
   "by": "claude-haiku-61",
@@ -112885,15 +112744,6 @@
   "score_before": 4039,
   "score_after": 4039,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ac85468519887672be7b23f7d46a971acce51717c03abf9a3c247fb4bb65434"
- },
- {
-  "function": "pfsWriteBlock",
-  "text": "Re-compiled the saved candidate (b35889457a47): still 4200 (66.9%), 127 target vs 124 ours insns. Stack-layout mismatch is the main issue: target stores s7=arg3 at 0x30, s4=arg0 at 0x24, s3=tries at 0x20; ours uses fp/s5/s2 at 0x38/0x2c/0x20. Target also has the 0x24-byte Blk36 copy loop with lwl/lwr source loads and an aligned sw dest, which our C does not reproduce. Not tried this session beyond this compile. Next step: rewrite the copy as an explicit byte-wise copy into loc (no struct assignment) so IDO emits the lwl/lwr pattern, then re-check the saved-register assignment.",
-  "by": "claude-haiku-60",
-  "created_at": 1797784354.922324,
-  "score_before": 4200,
-  "score_after": 4200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
  },
  {
   "function": "func_803106A8",
@@ -132171,5 +132021,164 @@
   "score_before": 13561,
   "score_after": 0,
   "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:1070d7ccb9c580d4668af18bb091109a83ed1d7f1a2d3c16c125f939e19e5dd5:85cc23ba771fd5a874b83beb8d790e8c29ff8c154e10ac7e80be41d3a8f79f39"
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget). Draft is not compilable: the loop end compares a pointer against (var_s0 + 0x24) with a non-pointer type, and the union frame is a guess. Target shape matches func_80245924's copy tail (3 words per 12 bytes with unaligned swl/swr stores, aligned lw loads, then a final word and an 0x28-byte store) and its zero-fill / 0xFF-fill loops, so reuse the notes from func_80245924 (revision 5f47e493d9808fdd61aa) for the copy and fill tails. Next step: write the signature from the callers (5 args: s32, s32, s32 halfword via &0xFFFF, void*, s32), fix the pointer-typed loop end, then match the copy tail first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796647834.3643782,
+  "score_before": 8932,
+  "score_after": 8932
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget). Draft does not compile: the loop end compares a pointer with (var_s0+0x24) (use u8* arithmetic). Structure matches func_80245924's copy tail (12-byte steps with unaligned swl/swr). Also calls func_8024685C(arg1, arg2&0xFFFF, arg3), so it follows func_8024685C (still unmatched). Next step: fix the copy-loop types and the 128-byte frame union, then compare with func_80245924's matched-looking candidate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694367.39603,
+  "score_before": 8932,
+  "score_after": 8932
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the machine draft does not compile (loop end compares a pointer with an int-based expression, and the frame union is a guess). The draft's control flow (arg4!=1 early return, DMA/osRecvMesg sequence, 12-byte unaligned copy loop, goto loop_5 retry with s3 countdown) needs to be rebuilt from the target asm. Next step: write the copy loop with u8* arithmetic and match func_80245924's copy tail first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788699.2529862,
+  "score_before": 8932,
+  "score_after": 8932
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile made. The machine draft does not compile (the loop end compares a pointer with a pointer+0x24 expression; the frame union is a guess). Its control flow (arg4 != 1 early return, DMA/osRecvMesg sequence, 12-byte unaligned copy loop, goto loop_5 retry with a countdown) should be rebuilt from the target asm, following func_8024685C's copy tail. Next step: fix the loop end compare with u8* arithmetic and compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815222.019564,
+  "score_before": 8932,
+  "score_after": 8932
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile on this claim. The machine draft does not compile (the loop end compares a pointer with a pointer+0x24 expression; the frame union is a guess). Rebuild from the target asm: arg4 != 1 early return, DMA and osRecvMesg sequence, 12-byte unaligned copy loop, goto loop_5 retry with an s3 countdown. Next step: write a clean C with a 0x28-byte local and compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844061.0353768,
+  "score_before": 8932,
+  "score_after": 8932
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "Not matched. Target is -O2 style (s0..s7 saved, args moved into s-regs at entry). Rewrite from asm is in the candidate; structure: arg4 (0x90) != 1 early return when n<7 and n!=0; DMA/osRecvMesg sequence; Duff-style arg1 loops; 12-byte chunk copy 3x then 4-byte tail; buf[2]&0xC0 status; buf[38] compared against func_8024A640(arg3); countdown s3 in 2,1,0 with goto loop_5. Frame layout still differs (0x78 vs 0x80).\nRewrote from the asm: 12-byte chunk copy loop (Chunk12 struct) to buf plus 4-byte tail copy, Duff-style arg1 loops kept with goto loop_12, s3 countdown via neg flag, buf[2] and buf[38] for the status bytes. Built at -O2 (own profile), buf[40] then buf[48].\nScore 19936 then 19790 (0.0%). Frame 0x78 vs target 0x80. Target moves args into s-regs (move $s4,$a0; move $s1,$a1; move $s7,$a3) and saves s0-s7; ours spills args to the stack (sw $a0,0x80($sp)) and reloads them. At -O1 it is far worse (15233), so -O2 is the right profile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855670.112214,
+  "score_before": 11272,
+  "score_after": 11272,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used, released without compiling. The saved candidate (11272) has the arg4 != 1 early return, DMA/osRecvMesg sequence, 12-byte unaligned copy loop and goto loop_5 retry, but the frame layout still differs. Next step: rebuild the frame as a plain struct with the 12-byte chunk copy, check -O2 register assignment for s0..s7, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870687.8213298,
+  "score_before": 8932,
+  "score_after": 8932
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used. Handoff: the saved best (8932) is the -O2 profile; the target is -O2 style (s0..s7 saved, args moved into s-regs at entry). Next step: rebuild the frame as a plain struct holding the 12-byte chunk copy and the 4-byte tail, then check the register assignment of arg0..arg4 into s-regs. The m2c draft here is unusable (undeclared frame, goto loop_5 structure).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010075.185768,
+  "score_before": 8932,
+  "score_after": 8932
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; no compile on this claim. The machine draft is loose (goto-based loops, loop_12 jumping into a do-while, union frame view) and the body is a PIF command routine: arg4 != 1 early-out with a 7-byte check, __osContLastCmd = 3, func_8024685C command build, DMA out/in with osRecvMesg, a 12-byte-chunk unaligned copy out of gContPifBuffer into a frame buffer, status byte check (&0xC0 >> 4), a func_8024A640 compare, and a retry loop (var_s3 counting down from 2) that jumps back to loop_5. Next step: rebuild the frame as a plain struct with the 12-byte chunk copy and 4-byte tail (target frame is -O2, s0..s7 saved, args moved into s-regs at entry), then fix the retry loop before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019437.6719239,
+  "score_before": 8932,
+  "score_after": 8932
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used); no compile on this claim. Read the first 40 target lines: it is a -O2 PIF routine with args saved to s-regs (s7=a3, s6, s5, s4=arg0, s1=arg1, s0=arg2&0xFFFF), an early-out on arg4!=1 with a 7-byte check, __osContLastCmd=3, func_8024685C command build, DMA out/in with osRecvMesg, and a loop that copies 12-byte chunks from gContPifBuffer into a frame at sp+0x4C. The machine draft's goto-based loops are wrong. Next step: write the copy loop as a plain for over arg1 bytes with an explicit 12-byte stride, then judge the s-reg assignment of args.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025685.465835,
+  "score_before": 8932,
+  "score_after": 8932
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context budget nearly used, so no compile on this claim. Draft is loose (goto loops, loop_12 jumping into a do-while, union frame view). Target is a -O2 PIF routine: args saved to s-regs (s4=arg0, s1=arg1, s0=arg2&0xFFFF, s7=a3), early-out on arg4!=1 with a 7-byte check, __osContLastCmd=3, func_8024685C command build, DMA out/in with osRecvMesg. Next step: compile a clean rewrite of the sequence first (no goto), then fix the 12-byte-chunk copy loop structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078010.2984588,
+  "score_before": 8932,
+  "score_after": 8932
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the draft is loose (goto loops, loop_12 jumping into a do-while, union frame view). Target is a -O2 PIF routine: args saved to s-regs (s4=arg0, s1=arg1, s0=arg2&0xFFFF, s7=a3), early-out on arg4!=1 with a 7-byte check, __osContLastCmd=3, func_8024685C command build, DMA out/in with osRecvMesg. Next step: rewrite from the target assembly (get_assembly) with a clean loop structure, and check the -O1 profile first since neighbours are -O1 (try_compiler on the rewritten C).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089717.435898,
+  "score_before": 8932,
+  "score_after": 8932
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "Not matched. Best 6021 (52.5%, revision 03f0d6b934d8a27f97ed): the 128-byte buf is removed and the loop reads gContPifBuffer directly (frame 0x38 vs target 0x80). The buf version (revision 85ec45f66f3414b74be9) scores 7740, frame 0xd0. Target is 127 insns vs ours 89, so real work is missing, probably a struct copy with lwl/lwr at offset 3 from $t1 and a larger local at the top of the frame (target sp+0x50..0x7c). Next step: identify that local, add it, then fix spills (target: s7 at 0x30, s4 at 0x24, s3 at 0x20). Frame should become 0x80.",
+  "by": "claude-haiku-61",
+  "created_at": 1797276469.489676,
+  "score_before": 7740,
+  "score_after": 6021,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "Not matched. Best is 6021 (52.5%, revision 03f0d6b934d8a27f97ed), compiled this session and unchanged. Frame is 0x38 vs the target's 0x80, so the first mismatch is the stack layout. The target keeps 0x90($sp) as the 5th arg (arg4) and saves s0,s1,s3..s7, which points to a 0x60-0x70 byte local that is missing from this draft. The earlier buf version (revision 85ec45f66f3414b74be9, 7740) has frame 0xd0 and is too big. Next step: add a local sized so the frame is 0x80 with arg4 at 0x90, e.g. a 0x40-0x50-byte array whose use is the gContPifBuffer copy, then check the spill order (s7 at 0x30, s3 at 0x20, s4 at 0x24).",
+  "by": "claude-haiku-61",
+  "created_at": 1797353932.397704,
+  "score_before": 6021,
+  "score_after": 6021,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the assembly. Target frame 0x80, with a 0x24-byte struct copy from gContPifBuffer (a count loop over s1, s0 as the source pointer) into a local at sp+0x4C, using lwl/lwr source loads and aligned sw dest, in a 12-byte unrolled loop. Our 6021 draft (no buffer local) misses that loop, so the frame (0x38 vs 0x80) and instruction count (89 vs 127) are both wrong. Next step: restore a local byte array at sp+0x4C and write the loop as a pointer-advancing copy of 12 bytes per iteration, reading gContPifBuffer from the s0 pointer.",
+  "by": "claude-haiku-61",
+  "created_at": 1797381718.007842,
+  "score_before": 6021,
+  "score_after": 6021
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "Not matched. Best stays 6021 (52.5%, revision 03f0d6b934d8a27f97ed). Why it cannot get closer this session: the -O1 profile scores 10703, so the function's own -O2 profile is right, but the target needs a 0x80 frame with a 0x24-byte local at sp+0x4C copied from gContPifBuffer in a 12-byte unrolled lwl/lwr + aligned sw loop, and it keeps the 5th arg at 0x90($sp). The current draft has no such local (frame 0x38), so every stack access and the register assignment follow from a missing structure, not from small edits. Next step: add `u8 tmp[0x24];` as a local, fill it from gContPifBuffer with a loop, and check whether the frame reaches 0x80 before touching registers. The buf version (revision 85ec45f66f3414b74be9, 7740) already has a 0xd0 frame and is a different layout, so start from the 6021 revision and add the local there.",
+  "by": "claude-haiku-61",
+  "created_at": 1797400297.977232,
+  "score_before": 6021,
+  "score_after": 6021,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "Best 4200 (66.9%, revision b35889457a474936d46f), down from 6021. The 0x80 frame and the 0x24-byte Blk36 copy from gContPifBuffer+arg1 now line up. Remaining diff is register assignment: target keeps s7=arg3 (sw s7 at 0x30), s4=arg0 (0x24), s3=tries (0x20), and computes andi arg2 into s0 first; ours puts arg3 in fp and arg0 in s5. Tried: try_local_repairs compare (argument_home_slot, local_read_fence, unused_parameter: 4405, 5315, 4200); reordering local declarations (loc/tries/st/src/i): still 4200. Next step: express the arg2 mask as a separate s32 local assigned before the first call, and make tries an s32 declared before the loop-counter i.",
+  "by": "claude-haiku-61",
+  "created_at": 1797432056.558977,
+  "score_before": 6021,
+  "score_after": 4200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "Re-compiled the saved candidate (b35889457a47): still 4200 (66.9%), 127 target vs 124 ours insns. Stack-layout mismatch is the main issue: target stores s7=arg3 at 0x30, s4=arg0 at 0x24, s3=tries at 0x20; ours uses fp/s5/s2 at 0x38/0x2c/0x20. Target also has the 0x24-byte Blk36 copy loop with lwl/lwr source loads and an aligned sw dest, which our C does not reproduce. Not tried this session beyond this compile. Next step: rewrite the copy as an explicit byte-wise copy into loc (no struct assignment) so IDO emits the lwl/lwr pattern, then re-check the saved-register assignment.",
+  "by": "claude-haiku-60",
+  "created_at": 1797784354.922324,
+  "score_before": 4200,
+  "score_after": 4200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
+ },
+ {
+  "function": "pfsWriteBlock",
+  "text": "Matched with func_8005F3C0 in HEXEN's C under its own profile, ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1798004168.428426,
+  "score_before": 1195,
+  "score_after": 0,
+  "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
  }
 ]
