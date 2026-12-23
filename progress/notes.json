@@ -10530,14 +10530,6 @@
   "score_after": 1756
  },
  {
-  "function": "func_802CCF54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not started. The draft has a goto-based 13-way chain of func_80223FC4 bit tests, which an unrolled if-chain would have to reproduce, and a stray D_803270BC array with a syntax issue. Next step: write the chain from the asm with its own prototypes, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796653673.2890382,
-  "score_before": 5702,
-  "score_after": 5702
- },
- {
   "function": "fireHomingMissiles",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not started. The draft has a bogus u8 sp[256] local and a do/while(0) wrapper, and its func_802AAF98 prototype is guessed. Next step: read the asm from line 0 and rewrite with the real frame (0x0 to 0x100 region) and prototypes.",
   "by": "api-claude-haiku-5-5-20",
@@ -20975,14 +20967,6 @@
   "score_after": 878
  },
  {
-  "function": "func_802CCF54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Draft has a goto-based 13-way chain of func_80223FC4 bit tests (bits 1,2,4,...,0x8000) and an undefined D_803270BC array; the sp24 stores repeat before each test. Next step: write the chain from the asm with its own prototypes and declare D_803270BC as an s32 array, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696322.483082,
-  "score_before": 2537,
-  "score_after": 2537
- },
- {
   "function": "fireHomingMissiles",
   "text": "[Released without compiling it once; notes not checked by a compile.] Unstarted: released at the end of my session budget. The draft has bogus sp[256] local, do/while(0) wrappers and guessed func_802AAF98 prototype; needs asm read from line 0 and a fresh C.",
   "by": "api-claude-haiku-5-5-20",
@@ -28854,15 +28838,6 @@
   "created_at": 1796789580.8150852,
   "score_before": 878,
   "score_after": 878
- },
- {
-  "function": "func_802CCF54",
-  "text": "Rewrote from the asm: the 16-way func_80223FC4(v-1, mask) chain (masks 1,2,4,8,0x10,0x20,0x100,...,0x8000 -> index 0..0xC, goto found), then tab=(s32*)(arg0+0x38), a1=D_803270BC[i], t0=tab[a3], a loop over i<0xD with swap-xor stores, then func_802B183C(*(arg0+8)); return 0. Clean rewrite scores 8487-8682, worse than saved best 2537 (m2c-style draft with sp24 spills). Mismatch that persists in all variants: target frame is 0x30 (ra@0x1C, s0@0x18, a3 spilled to sp+0x24 with sb before every jal and lbu after), mine is 0x28 with a3 spilled at 0x27 or not at all. Also target loads 0x89 into v0 and uses v0 for the first call's a0=v0-1; mine picks v1. Tried: s32 vs u8 for a3/i/sp24; removing sp24 spills. None fixed the frame. Next step: from the saved best (2537), add an 8-byte local so the frame becomes 0x30 and force a3 to live at 0x24 (u8 sp24 declared after an s32 local), then fix the first-call register (v0 for v).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789685.248777,
-  "score_before": 5697,
-  "score_after": 5697,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
  },
  {
   "function": "fireHomingMissiles",
@@ -37657,14 +37632,6 @@
   "created_at": 1796816206.629468,
   "score_before": 878,
   "score_after": 878
- },
- {
-  "function": "func_802CCF54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Shown draft is goto-based with a 13-way func_80223FC4 bit-test chain (bits 1,2,4,...,0x8000 -> var_v0 0..0xC) and an undeclared D_803270BC array (declare as extern s32[]). Previous agent's clean rewrite scored 8487-8682, worse than the m2c-style draft (2537). Next step: keep the chain, declare D_803270BC as an s32 array, then compare the sp24 spill pattern against the asm.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816212.15131,
-  "score_before": 2537,
-  "score_after": 2537
  },
  {
   "function": "fireHomingMissiles",
@@ -48633,14 +48600,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d05e9d52c795ffb6b4666995dae49a375281cc6d504dd2cf9496ef86e7399f"
  },
  {
-  "function": "func_802CCF54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited draft is in the handoff: the best saved C scores 2537 under the function's own profile, and an ido-5.3 trial scored 2377 earlier. Next step: compile the ido-5.3 variant with try_compiler(function, compiler=ido-5.3, flags='-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul'), then compare the first mismatch in the 16-way func_80223FC4 chain and the loop_32 swap block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796845301.1593401,
-  "score_before": 2387,
-  "score_after": 2387
- },
- {
   "function": "fireHomingMissiles",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The draft is uncompiled and has junk (sp[256] local, do/while wrappers, guessed fu...). Asm facts from the handoff: frame 0x100, saves s0-s7/fp/ra and fs0-fs5 (sdc1); arg1 is passed in a1 and stored at 0x104(sp) then reloaded with lwc1. Next step: write clean C from the asm with arg1 as f32, compile once, then fix the stack layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -53509,14 +53468,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d05e9d52c795ffb6b4666995dae49a375281cc6d504dd2cf9496ef86e7399f"
  },
  {
-  "function": "func_802CCF54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not improved this session. try_compiler ido-5.3 with the saved C gives 2377 (85.9%): the target has a 0x30 frame and a flat per-bit loop (sb a3,0x24(sp) / lbu reload around each func_80223FC4 call, var_v0 set per branch, bnez to a shared block), while the 5.3 output builds a 0x58 frame and hoists the arg into a3 with move/addu. Ido-7.1 draft is 2387/2537 and the goto-based shape is structurally off. Next step: write the function as a 13-iteration loop-free sequence of `if (func_80223FC4(x, bit) != 0) { var_v0 = N; goto block_30; }` with sp24 = var_a3 stores before each call (as the saved C), under ido-5.3, and compare the frame size first (0x30 target).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856425.844866,
-  "score_before": 2387,
-  "score_after": 2387
- },
- {
   "function": "fireHomingMissiles",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of a long session and context budget is nearly used. The machine draft is junk (sp[256] local, do/while(0) wrappers, guessed func names). Start from the asm: frame 0x100, saves s0-s7/fp/ra and fs0-fs5; arg1 stored at 0x104(sp) and reloaded via lwc1. Next step: write clean C from the asm with f32 arg1, then compile and diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -57426,14 +57377,6 @@
   "created_at": 1796871342.326685,
   "score_before": 733,
   "score_after": 733
- },
- {
-  "function": "func_802CCF54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (budget nearly used). Best under the function's own profile is 2387/2537 per handoff; ido-5.3 gives 2377. The draft shown has `goto block_30` and an undefined D_803270BC (declared extern s32 in the header but the judge may lack it) and a fence/do-while wrapper that should be removed. Target: frame 0x30, a flat per-bit loop with `sb a3,0x24(sp)` and an lbu reload around each func_80223FC4 call, var_v0 set per branch, bnez to a shared block. Next step: rewrite the 13-call chain as a for loop over a bit table (mask = 1 << i, with i from 0 to 12), keeping the sp24 store inside the loop, and compare the frame size against 0x30 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871348.1938019,
-  "score_before": 2387,
-  "score_after": 2387
  },
  {
   "function": "__osPackRamWriteData",
@@ -66893,14 +66836,6 @@
   "score_after": 733
  },
  {
-  "function": "func_802CCF54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for session budget. Start from saved best (score 2387 under ido-7.1; 2377 under ido-5.3 per try_compiler). Do not use the shown draft as is: goto block_30 into the if-body, the fence wrapper and the undefined D_803270BC declaration need removing. Target facts: frame 0x30, a flat per-bit loop with sb a3,0x24(sp) and lbu reload around each func_80223FC4 call, var_v0 set per branch, bnez to a shared block. The ido-5.3 output builds a 0x58 frame instead. Next step: rewrite as one loop over bit masks with a shared exit block, keeping sp24 as the only stack local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010500.874515,
-  "score_before": 2387,
-  "score_after": 2387
- },
- {
   "function": "initBossParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 10 (99.9%), not exact. Remaining diff is stack layout: target frame 0xd0 with sp6C (Vec3Block) at 0x6c and sp90 (f32[16]) at 0x90; ours frame 0xe8 with sp6C at 0x84 and sp90 at 0xa8, i.e. 0x18 extra bytes above the locals. Also one regalloc: target add.s $f16,$f20,$f10 vs ours add.s $f16,$f10,$f20 (operand order). Next step: find what occupies the extra 0x18 bytes (likely a spill or an extra temp local, such as a copied Vec3f) and remove it; then try swapping the operands of the final add in the func_802C57CC/temp_fs2 expression to fix the add.s order.",
   "by": "api-claude-haiku-5-5-20",
@@ -71070,14 +71005,6 @@
   "score_after": 733
  },
  {
-  "function": "func_802CCF54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping for session budget. Do not use the shown draft as is: it has goto block_30 into the if-body, a fence wrapper and an undefined D_803270BC declaration. Start from saved best (2387 under ido-7.1; 2377 under ido-5.3). Target facts: frame 0x30, a flat per-bit loop over 13 entries with an XOR swap between arg0 records of stride 12 (0x38 field). Next step: rewrite the per-bit scan as a plain for-loop over var_v0 with the D_803270BC table indexed directly, and drop the goto.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026027.5564091,
-  "score_before": 2387,
-  "score_after": 2387
- },
- {
   "function": "initBossParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the closer C (brief) scores 10; remaining diff is only stack frame size: target addiu sp,-0xD0 (sp6C at 0x6c, sp90 at 0x90, FP saves fs0-fs4 at 0x10..0x30), ours 0xE8. Also one regalloc: target `add.s $f16,$f20,$f10`, ours `add.s $f16,$f10,$f20` (operand order in the final loop). Tried under ido-5.3 (diagnostic, not applied): swapping sp90/sp6C decl order (10); adding an unused f32 sp_pad[N] after temp_fs2: N=2 ->7 (frame 0xF0), N=4 ->7 (frame 0xF0 on the 0x100 side), N=6 ->7 (frame 0x100), N=3 ->10; pad after sp6C ->10; pad after sp90 ->8; replacing temp_fs2 with D_803439C0 directly in loop ->1165; sp6C-free rewrite not tried. Pads only change the frame size, never bring it to 0xD0, so the extra ~0x18 bytes are not a plain pad. Next step: under ido-5.3 check which FP values are live across calls (target saves 5 doubles fs0..fs4: maybe the 3.0f+var_s2*3.0f term or 10.0f is hoisted into an fs reg), and try removing one of the two FP temporaries so only 3 FP regs are saved (would shrink the frame by 0x18).",
   "by": "api-claude-haiku-5-5-20",
@@ -71997,14 +71924,6 @@
   "created_at": 1797028735.103449,
   "score_before": 733,
   "score_after": 733
- },
- {
-  "function": "func_802CCF54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Do not use the shown draft as is: goto block_30 into the if-body, the fence wrapper and the undefined D_803270BC declaration need removing. Start from saved best (2387 under ido-7.1; 2377 under ido-5.3 per try_compiler). Target: frame 0x30, flat per-bit loop over 13 entries with XOR swap between arg0 records. Next step: restructure the 13-way func_80223FC4 chain as a loop over a bit table (or keep the chain but drop the goto), declare D_803270BC as an array extern, then judge with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028741.709269,
-  "score_before": 2387,
-  "score_after": 2387
  },
  {
   "function": "initBossParts",
@@ -81613,15 +81532,6 @@
   "created_at": 1797078335.563164,
   "score_before": 2715,
   "score_after": 2715
- },
- {
-  "function": "func_802CCF54",
-  "text": "Not matched. Target frame is 0x30 (ra at 0x1C, s0 at 0x18, a3 spill at 0x24); my rewrites give 0x28 and far worse scores (8557-8882 vs saved best 2387). Target semantics (verified from asm): a3 = (arg0[0x89]==1)?arg0[0x1B]:arg0[0x1C]; 13 sequential calls func_80223FC4(arg0[0x89]-1, mask) for masks 1,2,4,8,0x10,0x20,0x100,0x200,0x400,0x800,0x2000,0x4000,0x8000 (no 0x40/0x80), index k on hit else return 1; then target=D_803270BC[k]; base=(s32*)(arg0+0x38); if target==base[a3] return 1; loop i=0..12: if target==base[i] && i!=a3 -> XOR swap base[i]/base[a3] and break; then func_802B183C(*(s32*)(arg0+8)); return 0. Next step: start from saved best (2387), which has the right frame/structure, and fix the a3 spill and frame size (the 0x30 frame likely needs one more 4-byte local kept live across the calls), rather than the nested-else form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078385.678175,
-  "score_before": 5697,
-  "score_after": 5697,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
  },
  {
   "function": "fireHomingMissiles",
@@ -94677,15 +94587,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d05e9d52c795ffb6b4666995dae49a375281cc6d504dd2cf9496ef86e7399f"
  },
  {
-  "function": "func_802CCF54",
-  "text": "Not matched. Stopping this claim: my rewrite f8b9fee02ecee651365e (16682) is a stub that omits the XOR-swap loop over the 13-entry table and the func_802B183C call, so it cannot be tuned from here. Saved best 2097 is the start; keep its loop body. Target frame 0x30 (ra 0x1C, s0 0x18, byte spill at 0x24 reloaded via lbu after each call). Next step: restore saved best, then fix the frame and the 13-call chain before the loop.",
-  "by": "claude-haiku-61",
-  "created_at": 1797279038.46614,
-  "score_before": 5697,
-  "score_after": 5697,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
- },
- {
   "function": "fireHomingMissiles",
   "text": "Tried one clean rewrite (no do/while wrappers, spFC/spF8 as s32[16] arrays, arg accesses via *(T*)((u8*)arg0+off)): score 1894, saved best 1461 is elsewhere. Frame is 0x170 vs target 0x100: the spA8 char[0x3C] and the spFC/spF8 arrays are too big or placed wrong; target puts spFC at 0xfc/spF8 at 0xf8 area and arg1 at 0x104(sp), so the arrays should be ~0x40-0x50 bytes total before arg1. Float math differs too: target computes 2.0f*var_s0 via mul.s with a constant in $f22 and the loop counter as float; mine uses add.s. Next step: shrink the arrays first (frame 0x100 is the hard constraint), then fix the float loop expression. Not matched.",
   "by": "claude-haiku-61",
@@ -101840,15 +101741,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d05e9d52c795ffb6b4666995dae49a375281cc6d504dd2cf9496ef86e7399f"
  },
  {
-  "function": "func_802CCF54",
-  "text": "Not matched. Flat if-else chain over 13 func_80223FC4(arg0[0x89]-1, mask) calls scored 10772 (saved best 1777 remains). Target frame is 0x30 with ra at 0x1C, s0 at 0x18; my draft gives 0x20 and the wrong register set. Target keeps a3 = (arg0[0x89]==1)?arg0[0x1B]:arg0[0x1C] alive across calls by spilling it to 0x24(sp) before each call and reloading it with lbu after, and the post-loop code compares arg0[0x89] with a3 indexing. The per-call reload of arg0[0x89] (lbu from 0x89(s0)) is also in the target each time, so the call args are recomputed, not hoisted.\nNext step: restore saved_best (get_candidate base=saved_best) and first fix the frame size by making a3 a live u8 across all 13 calls (declare it before idx), then fix the spill layout before touching the loop tail.\nflat if-else chain of 13 func_80223FC4 calls with idx, return 1 if no hit\nscore 10772, frame 0x20 vs target 0x30, wrong spill/reg allocation; saved best 1777 is better",
-  "by": "claude-haiku-61",
-  "created_at": 1797385668.826253,
-  "score_before": 5697,
-  "score_after": 5697,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
- },
- {
   "function": "func_802C3084",
   "text": "Clean rewrite of the saved m2c candidate (scalar sp54 f32 temp, sp5C[15] array, u8 var_v1 index, s16 field stores): one compile, score 4459, saved best 2974 is better.\nFrame is 0x98 vs target 0xa0; the arg spills sit at 0x9c/0xa0 instead of 0xa4/0xa8, and the sp54 temp is an integer load (lw) where the target does lwc1 from 0xe0 into sp+0x54. Register choices differ too (f2 vs f0 for 0.0f, t2 vs t3 for the lh).",
   "by": "claude-haiku-61",
@@ -106253,15 +106145,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d05e9d52c795ffb6b4666995dae49a375281cc6d504dd2cf9496ef86e7399f"
  },
  {
-  "function": "func_802CCF54",
-  "text": "Not matched. Saved best stays 1777 (rev 8408392b1426cf90e14d). This session: a clean rewrite with a k-index if/else chain over the 13 func_80223FC4 calls, a for-loop swap, and idx/k locals scored 3779 (better than the 10772 chain, worse than 1777). Remaining diff: target frame 0x30 (ra at 0x1C, s0 at 0x18, sp24 spill at 0x24); the rewrite gets 0x28 with ra at 0x1C and s1 at 0x18, and it reloads arg0 into s1 instead of s0. Next step: keep the saved 1777 base and make the spilled byte sp24 a u8 local that is live across the calls so the frame grows to 0x30 before touching the loop tail.",
-  "by": "claude-haiku-61",
-  "created_at": 1797401844.87187,
-  "score_before": 5697,
-  "score_after": 3779,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
- },
- {
   "function": "fireHomingMissiles",
   "text": "Releasing without the remaining compiles: my rewrite (4647) is far from the saved best (1461), and the gap is structural (the float loop and the 0x100 frame layout were not reconstructed from the assembly). More compiles of the same draft would not close it. Next step: rebuild the frame from the target (0x100 total, sw s4 at 0x78, addiu s4,sp,0xa8, arg1 at 0x104(sp)), then write the float loop from get_assembly, not from the m2c draft.",
   "by": "claude-haiku-61",
@@ -108650,15 +108533,6 @@
   "score_before": 2698,
   "score_after": 2698,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:20953b8dc246f52a599e619a3a1440c1c271cdecab77e9946f1b7a39d4a1353f"
- },
- {
-  "function": "func_802CCF54",
-  "text": "Not matched. Best 1777 (89.4%, rev dfc849e0a8bac3aba285). Why I'm releasing: the remaining gap is the frame (0x38 vs 0x30) and the byte spill slot placement, which the flat 13-call chain cannot express by local edits; the only other shape tried (k-index rewrite) scored 3779. Next step: restructure the spill so the byte lives in the 0x24 slot (a u8 local declared after the ra/s0 slots), then re-measure the frame before touching the loop tail.",
-  "by": "claude-haiku-61",
-  "created_at": 1797410215.18065,
-  "score_before": 3779,
-  "score_after": 1777,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
  },
  {
   "function": "fireHomingMissiles",
@@ -114967,15 +114841,6 @@
   "score_before": 733,
   "score_after": 733,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:64d05e9d52c795ffb6b4666995dae49a375281cc6d504dd2cf9496ef86e7399f"
- },
- {
-  "function": "func_802CCF54",
-  "text": "Stopping here. The next step (move the u8 sp24 into the 0x24 slot) was not compiled: this session's only compile was the rewrite that scored 2218, and I did not get back to the 1777 layout. Saved best 1777 is intact. Next agent: start from the saved 1777 draft, do not use the rewrite, and first compile the frame-only change described in the earlier note.",
-  "by": "claude-haiku-60",
-  "created_at": 1797788058.124224,
-  "score_before": 1777,
-  "score_after": 1777,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
  },
  {
   "function": "fireHomingMissiles",
@@ -124048,15 +123913,6 @@
   "score_after": 0
  },
  {
-  "function": "func_802CCF54",
-  "text": "aero-469: 1777->510 (ido-7.1 -O2). Shape: if/else-if chain over 13 button masks sets idx (reused as loop counter), then swap-by-xor of D_803270BC[idx] binding with the slot holding it. Key: cur is spilled around every call in a3 (sb $a3,0x24) = a u32 cur copied from a u8 sp24 (two vars) + 2 s32 + 3 u8 unused locals to reach frame 0x30/home 0x24 (scaffolding). Remaining: idx/i in $v1 not $v0, target loop tail uses t7 temp (andi t7; slti; bnez; move v0,t7), addu operand order for cur ptr.",
-  "by": "manual-6479519660fd4828",
-  "created_at": 1797948676.329855,
-  "score_before": 510,
-  "score_after": 510,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
- },
- {
   "function": "func_802AB800",
   "text": "aero-471 (unmatched, best saved 1137 kept): real signature is (arg0, arg1) only, getObjWord14(arg1), getVehicleActive/getDefeatedFlag return u8. At IDO -O2 every scalar local takes a frame word: with locals var_v0,sp143,t + sp38 and arrays the frame is 0x148 like the target. Open problem: target keeps 4 saved regs (s3=arg0, s2=obj, s1=array ptr for spFC then loop ptr, s0=temp) and loop object copy in s2; ours uses 3. Candidates scored 2000+ because regalloc differs everywhere, so none submitted.",
   "by": "manual-ffc3e2dc26194332",
@@ -132042,5 +131898,149 @@
   "score_before": 2232,
   "score_after": 2232,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not started. The draft has a goto-based 13-way chain of func_80223FC4 bit tests, which an unrolled if-chain would have to reproduce, and a stray D_803270BC array with a syntax issue. Next step: write the chain from the asm with its own prototypes, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796653673.2890382,
+  "score_before": 5702,
+  "score_after": 5702
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Draft has a goto-based 13-way chain of func_80223FC4 bit tests (bits 1,2,4,...,0x8000) and an undefined D_803270BC array; the sp24 stores repeat before each test. Next step: write the chain from the asm with its own prototypes and declare D_803270BC as an s32 array, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696322.483082,
+  "score_before": 2537,
+  "score_after": 2537
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "Rewrote from the asm: the 16-way func_80223FC4(v-1, mask) chain (masks 1,2,4,8,0x10,0x20,0x100,...,0x8000 -> index 0..0xC, goto found), then tab=(s32*)(arg0+0x38), a1=D_803270BC[i], t0=tab[a3], a loop over i<0xD with swap-xor stores, then func_802B183C(*(arg0+8)); return 0. Clean rewrite scores 8487-8682, worse than saved best 2537 (m2c-style draft with sp24 spills). Mismatch that persists in all variants: target frame is 0x30 (ra@0x1C, s0@0x18, a3 spilled to sp+0x24 with sb before every jal and lbu after), mine is 0x28 with a3 spilled at 0x27 or not at all. Also target loads 0x89 into v0 and uses v0 for the first call's a0=v0-1; mine picks v1. Tried: s32 vs u8 for a3/i/sp24; removing sp24 spills. None fixed the frame. Next step: from the saved best (2537), add an 8-byte local so the frame becomes 0x30 and force a3 to live at 0x24 (u8 sp24 declared after an s32 local), then fix the first-call register (v0 for v).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789685.248777,
+  "score_before": 5697,
+  "score_after": 5697,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Shown draft is goto-based with a 13-way func_80223FC4 bit-test chain (bits 1,2,4,...,0x8000 -> var_v0 0..0xC) and an undeclared D_803270BC array (declare as extern s32[]). Previous agent's clean rewrite scored 8487-8682, worse than the m2c-style draft (2537). Next step: keep the chain, declare D_803270BC as an s32 array, then compare the sp24 spill pattern against the asm.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816212.15131,
+  "score_before": 2537,
+  "score_after": 2537
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Inherited draft is in the handoff: the best saved C scores 2537 under the function's own profile, and an ido-5.3 trial scored 2377 earlier. Next step: compile the ido-5.3 variant with try_compiler(function, compiler=ido-5.3, flags='-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul'), then compare the first mismatch in the 16-way func_80223FC4 chain and the loop_32 swap block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796845301.1593401,
+  "score_before": 2387,
+  "score_after": 2387
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not improved this session. try_compiler ido-5.3 with the saved C gives 2377 (85.9%): the target has a 0x30 frame and a flat per-bit loop (sb a3,0x24(sp) / lbu reload around each func_80223FC4 call, var_v0 set per branch, bnez to a shared block), while the 5.3 output builds a 0x58 frame and hoists the arg into a3 with move/addu. Ido-7.1 draft is 2387/2537 and the goto-based shape is structurally off. Next step: write the function as a 13-iteration loop-free sequence of `if (func_80223FC4(x, bit) != 0) { var_v0 = N; goto block_30; }` with sp24 = var_a3 stores before each call (as the saved C), under ido-5.3, and compare the frame size first (0x30 target).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856425.844866,
+  "score_before": 2387,
+  "score_after": 2387
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (budget nearly used). Best under the function's own profile is 2387/2537 per handoff; ido-5.3 gives 2377. The draft shown has `goto block_30` and an undefined D_803270BC (declared extern s32 in the header but the judge may lack it) and a fence/do-while wrapper that should be removed. Target: frame 0x30, a flat per-bit loop with `sb a3,0x24(sp)` and an lbu reload around each func_80223FC4 call, var_v0 set per branch, bnez to a shared block. Next step: rewrite the 13-call chain as a for loop over a bit table (mask = 1 << i, with i from 0 to 12), keeping the sp24 store inside the loop, and compare the frame size against 0x30 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871348.1938019,
+  "score_before": 2387,
+  "score_after": 2387
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for session budget. Start from saved best (score 2387 under ido-7.1; 2377 under ido-5.3 per try_compiler). Do not use the shown draft as is: goto block_30 into the if-body, the fence wrapper and the undefined D_803270BC declaration need removing. Target facts: frame 0x30, a flat per-bit loop with sb a3,0x24(sp) and lbu reload around each func_80223FC4 call, var_v0 set per branch, bnez to a shared block. The ido-5.3 output builds a 0x58 frame instead. Next step: rewrite as one loop over bit masks with a shared exit block, keeping sp24 as the only stack local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010500.874515,
+  "score_before": 2387,
+  "score_after": 2387
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping for session budget. Do not use the shown draft as is: it has goto block_30 into the if-body, a fence wrapper and an undefined D_803270BC declaration. Start from saved best (2387 under ido-7.1; 2377 under ido-5.3). Target facts: frame 0x30, a flat per-bit loop over 13 entries with an XOR swap between arg0 records of stride 12 (0x38 field). Next step: rewrite the per-bit scan as a plain for-loop over var_v0 with the D_803270BC table indexed directly, and drop the goto.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026027.5564091,
+  "score_before": 2387,
+  "score_after": 2387
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Do not use the shown draft as is: goto block_30 into the if-body, the fence wrapper and the undefined D_803270BC declaration need removing. Start from saved best (2387 under ido-7.1; 2377 under ido-5.3 per try_compiler). Target: frame 0x30, flat per-bit loop over 13 entries with XOR swap between arg0 records. Next step: restructure the 13-way func_80223FC4 chain as a loop over a bit table (or keep the chain but drop the goto), declare D_803270BC as an array extern, then judge with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028741.709269,
+  "score_before": 2387,
+  "score_after": 2387
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "Not matched. Target frame is 0x30 (ra at 0x1C, s0 at 0x18, a3 spill at 0x24); my rewrites give 0x28 and far worse scores (8557-8882 vs saved best 2387). Target semantics (verified from asm): a3 = (arg0[0x89]==1)?arg0[0x1B]:arg0[0x1C]; 13 sequential calls func_80223FC4(arg0[0x89]-1, mask) for masks 1,2,4,8,0x10,0x20,0x100,0x200,0x400,0x800,0x2000,0x4000,0x8000 (no 0x40/0x80), index k on hit else return 1; then target=D_803270BC[k]; base=(s32*)(arg0+0x38); if target==base[a3] return 1; loop i=0..12: if target==base[i] && i!=a3 -> XOR swap base[i]/base[a3] and break; then func_802B183C(*(s32*)(arg0+8)); return 0. Next step: start from saved best (2387), which has the right frame/structure, and fix the a3 spill and frame size (the 0x30 frame likely needs one more 4-byte local kept live across the calls), rather than the nested-else form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078385.678175,
+  "score_before": 5697,
+  "score_after": 5697,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "Not matched. Stopping this claim: my rewrite f8b9fee02ecee651365e (16682) is a stub that omits the XOR-swap loop over the 13-entry table and the func_802B183C call, so it cannot be tuned from here. Saved best 2097 is the start; keep its loop body. Target frame 0x30 (ra 0x1C, s0 0x18, byte spill at 0x24 reloaded via lbu after each call). Next step: restore saved best, then fix the frame and the 13-call chain before the loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797279038.46614,
+  "score_before": 5697,
+  "score_after": 5697,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "Not matched. Flat if-else chain over 13 func_80223FC4(arg0[0x89]-1, mask) calls scored 10772 (saved best 1777 remains). Target frame is 0x30 with ra at 0x1C, s0 at 0x18; my draft gives 0x20 and the wrong register set. Target keeps a3 = (arg0[0x89]==1)?arg0[0x1B]:arg0[0x1C] alive across calls by spilling it to 0x24(sp) before each call and reloading it with lbu after, and the post-loop code compares arg0[0x89] with a3 indexing. The per-call reload of arg0[0x89] (lbu from 0x89(s0)) is also in the target each time, so the call args are recomputed, not hoisted.\nNext step: restore saved_best (get_candidate base=saved_best) and first fix the frame size by making a3 a live u8 across all 13 calls (declare it before idx), then fix the spill layout before touching the loop tail.\nflat if-else chain of 13 func_80223FC4 calls with idx, return 1 if no hit\nscore 10772, frame 0x20 vs target 0x30, wrong spill/reg allocation; saved best 1777 is better",
+  "by": "claude-haiku-61",
+  "created_at": 1797385668.826253,
+  "score_before": 5697,
+  "score_after": 5697,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "Not matched. Saved best stays 1777 (rev 8408392b1426cf90e14d). This session: a clean rewrite with a k-index if/else chain over the 13 func_80223FC4 calls, a for-loop swap, and idx/k locals scored 3779 (better than the 10772 chain, worse than 1777). Remaining diff: target frame 0x30 (ra at 0x1C, s0 at 0x18, sp24 spill at 0x24); the rewrite gets 0x28 with ra at 0x1C and s1 at 0x18, and it reloads arg0 into s1 instead of s0. Next step: keep the saved 1777 base and make the spilled byte sp24 a u8 local that is live across the calls so the frame grows to 0x30 before touching the loop tail.",
+  "by": "claude-haiku-61",
+  "created_at": 1797401844.87187,
+  "score_before": 5697,
+  "score_after": 3779,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "Not matched. Best 1777 (89.4%, rev dfc849e0a8bac3aba285). Why I'm releasing: the remaining gap is the frame (0x38 vs 0x30) and the byte spill slot placement, which the flat 13-call chain cannot express by local edits; the only other shape tried (k-index rewrite) scored 3779. Next step: restructure the spill so the byte lives in the 0x24 slot (a u8 local declared after the ra/s0 slots), then re-measure the frame before touching the loop tail.",
+  "by": "claude-haiku-61",
+  "created_at": 1797410215.18065,
+  "score_before": 3779,
+  "score_after": 1777,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "Stopping here. The next step (move the u8 sp24 into the 0x24 slot) was not compiled: this session's only compile was the rewrite that scored 2218, and I did not get back to the 1777 layout. Saved best 1777 is intact. Next agent: start from the saved 1777 draft, do not use the rewrite, and first compile the frame-only change described in the earlier note.",
+  "by": "claude-haiku-60",
+  "created_at": 1797788058.124224,
+  "score_before": 1777,
+  "score_after": 1777,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
+ },
+ {
+  "function": "func_802CCF54",
+  "text": "aero-469: 1777->510 (ido-7.1 -O2). Shape: if/else-if chain over 13 button masks sets idx (reused as loop counter), then swap-by-xor of D_803270BC[idx] binding with the slot holding it. Key: cur is spilled around every call in a3 (sb $a3,0x24) = a u32 cur copied from a u8 sp24 (two vars) + 2 s32 + 3 u8 unused locals to reach frame 0x30/home 0x24 (scaffolding). Remaining: idx/i in $v1 not $v0, target loop tail uses t7 temp (andi t7; slti; bnez; move v0,t7), addu operand order for cur ptr.",
+  "by": "manual-6479519660fd4828",
+  "created_at": 1797948676.329855,
+  "score_before": 510,
+  "score_after": 510,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
  }
 ]
