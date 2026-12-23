@@ -8368,15 +8368,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
  },
  {
-  "function": "func_802B26B0",
-  "text": "Not matched; saved best stays 2808 (ad60a43938c4 with pad). Findings: target frame 0x38 (ra@0x24, s0@0x20, temp_a1 spilled @0x2C, arg1 spilled @0x3C). Target computes the byte at arg0+0xEDB6 via addiu at,s0,0x7FFF + sb 0x6DB7(at), but the float at arg0+0xEDB8 via lui at,1; addu at,at,s0; lwc1 -0x1248(at) (so float address is NOT s+0x6DB8 in the source; use arg0+0xEDB8 for floats). Dropping `s` and using arg0[0xEDB6] directly gave 3257; keeping s for bytes and arg0+0xEDB8 for floats gave 3032; removing `s32 pad` gave 2811 (frame still 0x40 vs 0x38). Next step: keep the s-pointer for the byte accesses but make the float go through a separate `u8 *f = arg0 + 0x10000 - 0x1248`-style local or `*(f32*)(arg0 + 0xEDB8)` with s declared AFTER temp_a1; try to get frame to 0x38 by removing the pad and reordering locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796640311.310509,
-  "score_before": 2808,
-  "score_after": 2808,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
- },
- {
   "function": "setRowEntries",
   "text": "Not matched. Best historical is permuter output 1370 (rev 9143419b91904bf5b0fc, ugly). Clean rewrite with arg2 as s16 (signature `s16 arg2`) gets 2640: target casts arg2 to s16 first (sll 16/sra 16 into t8) then uses t8*0x3A computed as ((t8<<3)-t8)<<2 + t8 << 1; target spills a1/a2/a3 to 4/8/0xC($sp) in prologue; arg3 is masked to n (andi t9) and reassigned into a3 (`move a3,t9`) before loop; loop index in t0, arg4 reloaded from 0x10($sp). Local variants (try_local_repairs families) gave no change; declaring `u32 i` worsened to 3315. Next step: figure out why IDO spills a1/a2/a3 home slots (maybe arg address-taken or unused cast), or rewrite the loop with index s16 to match the t0 register and 'sra t6,t0,1' pattern.",
   "by": "api-claude-haiku-5-5-20",
@@ -19437,15 +19428,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
  },
  {
-  "function": "func_802B26B0",
-  "text": "Not matched. Plain-offset rewrite (arg0[0xEDB6], *(f32*)(arg0+0xEDB8), no 0x7FFF adjust) scored 3041, worse than saved best 2232. Target keeps s0=arg0 and computes byte address as addiu at,s0,0x7FFF + sb 0x6DB7(at) and float address via lui at,0x1; addu at,at,s0; lwc1 -0x1248(at); so the source likely uses a 0x7FFF-biased pointer for the byte store (e.g. a local `u8 *p = arg0 + 0x7FFF` used only for byte accesses) while floats use arg0 directly. Target frame 0x38 with ra@0x24, s0@0x20, arg1 spilled @0x3C, temp_a1 @0x2C. Next step: start from saved_best (2232) and only change the byte-store pointer to a separate 0x7FFF-biased local; keep the float accesses on arg0+0xEDB8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693178.828643,
-  "score_before": 2232,
-  "score_after": 2232,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
- },
- {
   "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; I did not run new compiles on this one. Inherited best is 2640 under the function's own profile; the ido-5.3 variant scored 1275 but is not verified exact. Next step: try_compiler with ido-5.3 on the inherited C and check the loop shape (the arg2 s16 cast and the 0x3A multiply) against the target before further rewriting.",
   "by": "api-claude-haiku-5-5-20",
@@ -23467,14 +23449,6 @@
   "score_after": 15
  },
  {
-  "function": "func_802B26B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Saved best 2808 (ad60a43938c4 with pad); the 2232 plain-offset rewrite is worse. Key finding from earlier notes: target frame 0x38 (ra@0x24, s0@0x20, temp_a1 spill @0x2C, arg1 spill @0x3C); the byte at arg0+0xEDB6 is written via addiu at,s0,0x7FFF + sb 0x6DB7(at), while floats at arg0+0xEDB8 use lui at,1; addu; lwc1 -0x1248(at). Next step: use a 0x7FFF-biased local only for the byte store and keep float accesses on arg0+0xEDB8; the current candidate is not compiling (the m14 + 0x6D0 expression is invalid).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768924.791316,
-  "score_before": 2232,
-  "score_after": 2232
- },
- {
   "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Inherited best 2640 under the function's own profile (clean rewrite with arg2 as s16). The ido-5.3 variant scored 1275 but is not verified exact. Next step: try_compiler(function, compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the arg2-as-s16 rewrite, then check the loop shape (s16 cast and the 0x3A multiply as ((t8<<3)-t8)<<2 + t8<<1) against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -27361,14 +27335,6 @@
   "score_before": 361,
   "score_after": 361,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
- },
- {
-  "function": "func_802B26B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget ending). Handoff only: prior notes say the byte store at arg0+0xEDB6 is emitted as addiu at,s0,0x7FFF + sb 0x6DB7(at); the current saved best 2808 uses the pad form. Next step: keep s0=arg0 and try a local `u8 *p = arg0 + 0x7FFF;` used only for the byte store, leaving the float store on arg0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784426.731489,
-  "score_before": 2232,
-  "score_after": 2232
  },
  {
   "function": "setRowEntries",
@@ -36094,14 +36060,6 @@
   "score_after": 15
  },
  {
-  "function": "func_802B26B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile made. Current draft is messy; saved best is 2808 (ad60a43938c4, with pad). Target frame 0x38 (ra@0x24, s0@0x20, temp_a1 spill @0x2C, arg1 spill @0x3C); the byte store at arg0+0xEDB6 is emitted as addiu at,s0,0x7FFF + sb 0x6DB7(at), while float stores use s0 directly. Next step: keep s0=arg0 and use a local `u8 *p = arg0 + 0x7FFF;` only for the byte store, leaving the float stores on arg0; judge with compile_patch from ad60a43938c4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811196.287092,
-  "score_before": 2232,
-  "score_after": 2232
- },
- {
   "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile made. Inherited C is messy (repair temporaries); best 1280 under the function's own profile, 1275 under ido-5.3 (not exact). Next step: write a clean C rewrite from the target assembly (arg2 as s16, loop over arg3 count with the *2 stride), then try_compiler with ido-5.3 flags \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\" and compare the loop shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -36347,15 +36305,6 @@
   "created_at": 1796812114.828369,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_802B26B0",
-  "text": "Not matched. Best-scoring candidate here is saved_best (2232, arg0_in += 0x7FFF form), but it is wrong for the float field. Findings: the target reads the byte as `addiu v0,a0,0x7FFF; lbu v0,0x6DB7(v0)` (a fresh temp each use), and the float field at arg0+0xEDB8 is computed as `lui at,1; addu at,at,s0; lwc1 -0x1248(at)` (IDO splits offsets >0x7FFF this way). Writing the float as arg0+0xEDB8 with the byte via `u8 *p = arg0+0x7FFF; p[0x6DB7]` (rev 163e9508c83112bf5d11, score 2836) makes IDO CSE a0+0x8000 into s1 and use s1 for both, which is wrong. Casting the float address to (s32) gives identical output (2836). Frame is 0x38 (ra@0x24, s0@0x20, a1 spill @0x2C/0x3C); the candidate gets 0x30. Next step: find a way to stop CSE of arg0+0x8000 (e.g. make the byte pointer come from a separate variable reassigned after the float accesses, or write the byte via an `s32` index), and add an extra spilled local to reach frame 0x38.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812171.957571,
-  "score_before": 2232,
-  "score_after": 2232,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
   "function": "setRowEntries",
@@ -45306,15 +45255,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
  },
  {
-  "function": "func_802B26B0",
-  "text": "Not matched. Best kept: saved 2232 at rev a6c2e3898c23e08e050b (arg0_in += 0x7FFF form). Target facts: frame 0x38, s0 = UNSHIFTED arg0 (move $s0,$a0 comes after the first byte load). The first byte read is a temp: addiu $v0,$a0,0x7FFF; lbu $v0,0x6DB7($v0) (byte at arg0+0xEDB6). Float field arg0+0xEDB8 is addressed as lui $at,1; addu $at,$at,$s0; lwc1 -0x1248($at) in some places and as ori $at,$zero,0x8000; addu $v0,$s0,$at; lwc1 0x6DB8($v0) in others. Tried: 0x7FFF-folded-offset rewrite with arg0 unshifted (score 4000: wrong spills, s2 used, extra ori/addu), float offset 0x6DB9 on the saved best (worse 2707-3212). Next step: keep arg0 unshifted in s0 and write the byte access as (arg0 + 0x7FFF)[0x6DB7] inside the compare only (not stored in a shifted variable), so the shifted pointer is a temporary; and get the 0x38 frame (sw $a1,0x3C; sw $s0,0x20; sw $ra,0x24) before tuning floats.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837167.254832,
-  "score_before": 2232,
-  "score_after": 2232,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
- },
- {
   "function": "setRowEntries",
   "text": "Not matched; best 1280 (rev ade3410a180e5340cbe1, the inherited messy C). Target first does sll $t7,$a2,0x16? : arg2 is used as s16 (sll t7,a2,0x10; sra t8,t7,0x10), then index = t8*58 via (t8<<3)-t8<<2 +t8 <<1 (same pattern as func_8028EF24 row*58), and a1/a2/a3 are spilled to 4/8/0xC($sp) at entry (sw $a2,8($sp), sw $a3,0xc($sp)). Current C lacks the s16 cast on arg2 so the index is computed from a2 directly. Next step: make arg2 an s16 (s16 idx = (s16)arg2_in) and use idx*58 via the shift/sub/add chain; then reorder the spills. Not retried further this session.",
   "by": "api-claude-haiku-5-5-20",
@@ -47273,15 +47213,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0247e0a1b2330df651374b91e52e16397b63f34d464847a28460c759fd4de4e1"
- },
- {
-  "function": "func_802B26B0",
-  "text": "Far from matched. Best saved remains 2232 (arg0_in += 0x7FFF form, per earlier agent). Findings: (1) the param arg1 is a f32 passed in $a1 (integer convention), spilled to its home slot (sw $a1,0x3C) and reloaded with lwc1; declaring `s32 arg1` and using `*(f32 *)&arg1` reproduces the spill/reload shape (good). (2) Target's first statement is `addiu $v0,$a0,0x7FFF; lbu $v0,0x6DB7($v0)` BEFORE `or $s0,$a0,$zero`, so arg0 is not yet in s0 at the first load; s0 is the unshifted arg0 (used later for lw 0x14($s0) and addiu 0x70). (3) Float field arg0+0xEDB8 is split two ways in the target: `ori $at,$zero,0x8000; addu $v0,$s0,$at; lwc1 0x6DB8($v0)` in the compare/add tail, and `lui $at,1; addu $at,$at,$s0; lwc1 -0x1248($at)` in the 0xC-store branches. Byte stores use `addiu $at,$s0,0x7FFF; sb 0x6DB7($at)`. A plain `p = arg0 + 0x7FFF` local gave 3001 (wrong frame 0x30 vs 0x38, extra s1 save). Next step: try `arg1` as s32 with `*(f32*)&arg1`, first byte read as `((u8*)(arg0 + 0x7FFF))[0x6DB7]` written inline before s0 is assigned, and write the float writes as `*(f32*)(arg0 + 0xEDB8)` vs `*(f32*)((u8*)arg0 + 0x6DB8 + 0x8000)` to get the lui/ori split; check frame size 0x38 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796841044.973618,
-  "score_before": 2232,
-  "score_after": 2232,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
   "function": "setRowEntries",
@@ -52103,15 +52034,6 @@
   "created_at": 1796852230.2272298,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_802B26B0",
-  "text": "Not matched; saved best stays 2232 (rev a6c2e3898c23e08e050b). Tried this pass: unshifted arg0 with every access written as `arg0 + 0x7FFF + 0x6DB7` / `+0x6DB8` (rev 3250d45e454fdc252023, score 4846). It fails: the compiler folds the offsets differently (ori 0x8000/addu for the byte accesses, and lwl/lwr pairs for the float field, which suggests the float accesses are not plain f32 derefs). Target has s0 = unshifted arg0 and the first byte read through a temp `addiu $v0,$a0,0x7FFF; lbu $v0,0x6DB7($v0)`, then `move $s0,$a0`. Next step: write the first read as an explicit temp `u8 *t = arg0 + 0x7FFF;` before the branch and keep arg0 unshifted, then check whether the float accesses use `lui 0x1; addu; lwc1 -0x1248` (i.e. offset 0xEDB8 from s0) rather than the 0x7FFF base.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852259.0888078,
-  "score_before": 2232,
-  "score_after": 2232,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
   "function": "setRowEntries",
@@ -80677,14 +80599,6 @@
   "score_after": 361
  },
  {
-  "function": "func_802B26B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Start from saved best rev a6c2e3898c23e08e050b (score 2232), not the served C (served C has an undeclared D_8032AA80 and a stage local). Prior findings: arg1 is f32 passed in $a1 (declare s32 arg1 and read *(f32*)&arg1 to get spill/reload shape); target's first statement is addiu $v0,$a0,0x7FFF; lbu $v0,0x6DB7($v0) before $s0 setup. Unshifted-arg0 form with +0x6DB7 offsets scored 4846 (worse). Next step: keep the arg0_in += 0x7FFF base and place the lbu test first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076589.641842,
-  "score_before": 2232,
-  "score_after": 2232
- },
- {
   "function": "setRowEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Best kept: rev ade3410a180e (score 1280; 1275 under ido-5.3). Target facts: arg2 is s16 (sll 16 / sra 16 at entry), spills a1/a2/a3 to 4/8/0xC(sp), arg4 reloaded from 0x10(sp); base index arg2*58 is computed as ((idx<<3)-idx)<<2 + idx)<<1 in the first branch. Clean rewrite scored 3245 (worse). Next step: rewrite with s16 arg2 and s16 *arg4 params, p = arg0 + k*0x3A, keep the two loops, then tune the entry spill order.",
   "by": "api-claude-haiku-5-5-20",
@@ -86318,15 +86232,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
  },
  {
-  "function": "func_802B26B0",
-  "text": "Not matched. Saved best stays 2232 (rev a6c2e3898c23e08e050b). Facts from target asm: arg0 stays in s0 (unshifted); byte test is `addiu v0,a0,0x7fff; lbu v0,0x6db7(v0)` (so the compiler keeps the +0x7FFF as a separate temp, not folded); s = arg0+0x70 is computed in the beq delay slot into a1; the 0xA branch calls func_802B1F64(s, s) with two args; a1 (=s) is spilled to 0x2C and reloaded for func_802AFEF0(*(arg0+0x14), s, 0xC3A28000, 0x44160000, 500.0f); the float field is at arg0+0xEDB8 (lui 1; addu; lwc1 -0x1248). Tried this pass: `self = arg0 + 0x7FFF` pointer (2732, 3121), and direct `(arg0 + 0x7FFF)[0x6DB7]` with `(arg0+0xEDB8)` float (3121). Compiler folds the 0x7FFF into 0x8000 and offsets the byte to 0x6DB6 when the shifted pointer is written inline. Next step: keep `u8 *t = arg0 + 0x7FFF;` as a local only for the byte load/store while the float uses arg0 directly, and check whether the call's a2 stays unset (two-arg prototype).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086191.6755462,
-  "score_before": 2232,
-  "score_after": 2232,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
- },
- {
   "function": "setRowEntries",
   "text": "Clean rewrite (u8 *arg0, s16 arg2, u8 *p=arg0+arg2*0x3A, loops with j/m, final sh m to 0x1A2 and 0 to 0x1D8) compiles but scores 3250 (rev e9b2bb936c7154f2e817), worse than saved best 1280 (rev ade3410a180e). Target facts: arg2 sign-extended via sll16/sra16 and idx*58 computed as ((idx<<3)-idx)<<2 + idx)<<1; a1/a2/a3 spilled to 4/8/0xC(sp) at entry, arg4 reloaded from 0x10(sp) inside both loops; in the first (arg1!=0) loop the store offsets are both 2*j with arg4 byte offset j. Diff shows the compiler keeps arg2 in a2 instead of a separate temp and orders the entry differently. Next step: keep the entry as `s32 idx = (s16)arg2;` and compute p from idx with the explicit ((idx*8-idx)*4+idx)*2 expression, then fix the spill order with arg1/arg2/arg3 copies before the first branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -86626,14 +86531,6 @@
   "created_at": 1797087093.097513,
   "score_before": 19,
   "score_after": 19
- },
- {
-  "function": "func_802B26B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: budget nearly used, no compile. Start from saved best rev a6c2e3898c23e08e050b (score 2232), not the served C, which has an undeclared D_8032AA80 and a stage local. Target facts: arg0 stays in s0 (unshifted); the byte test is addiu v0,a0,0x7fff; lbu v0,0x6db7(v0), so the +0x7FFF is kept as a separate temp; s = arg0+0x70 is computed in the beq delay slot into a1; the 0xA branch calls func_802B1F64(s, s); a1 (=s) is spilled to 0x2C and reloaded. arg1 is f32 passed in $a1. Next step: declare arg1 as s32 and read *(f32*)&arg1 to get the spill/reload shape, then keep the +0x7FFF as a separate temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087097.297232,
-  "score_before": 2232,
-  "score_after": 2232
  },
  {
   "function": "initEffectObj",
@@ -91769,15 +91666,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9233e6e61b32077b0793cd97940fcb114c1b4e0f2f582df8b088fbca611f787"
  },
  {
-  "function": "func_802B26B0",
-  "text": "Releasing as stuck: the clean forms are 2684 (base-pointer) and 6157 (inline +0x7FFF folds into unaligned lwl/lwr); the saved 2232 permuter product remains the best. Next step: keep arg0 unshifted, compute base only for the first byte test, and recompute arg0+0x7FFF at each store (target keeps arg0 in s0); the frame must drop from 0x40 to 0x38.",
-  "by": "claude-haiku-60",
-  "created_at": 1797194584.049656,
-  "score_before": 2232,
-  "score_after": 2232,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
- },
- {
   "function": "setRowEntries",
   "text": "Releasing as stuck: clean rewrite (rev fe30da17e4aa) 2485 and all-s32 params (rev 7cbba3a5275e) 2625 are both worse than the saved best. The target's entry spills (sw a1/a2/a3 at 4/8/C(sp)) and the 58x index order are not reproduced by either form. Next step: try_local_repairs entry_parameter_clobber on the saved best, then re-check the index math.",
   "by": "claude-haiku-60",
@@ -92928,15 +92816,6 @@
   "score_before": 468,
   "score_after": 468,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1325c9c09b530da615ce729f13aaa6b5c47382deb42e93f89790370a9ed3deb6"
- },
- {
-  "function": "func_802B26B0",
-  "text": "Best 2232 (rev a6c2e3898c23e08e050b, 69.4%), compiled once this session with no change. Target is 73 insns vs our 63. Targets keep arg0 unshifted in $s0 and do `addiu v0,a0,0x7fff; lbu v0,0x6db7(v0)` for the first test; the stores use `addiu at,s0,0x7fff` (sb 0x6db7(at)) and the f32 at 0x6db8 is read via `lwc1 ...,-0x1248(at)`. Ours shifts arg0 once, so the branch shape (beq vs bne, and missing beql/lui 0x41a0 stores) differs. Same `0x7FFF` fold blocker as func_802C8444. Next step: write the first test as `(arg0 + 0x7FFF)[0x6DB7]` on the unshifted pointer, recompute arg0+0x7FFF at each store, and check the frame drops from 0x40 to 0x38.",
-  "by": "claude-haiku-61",
-  "created_at": 1797204295.254724,
-  "score_before": 2232,
-  "score_after": 2232,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
   "function": "setRowEntries",
@@ -98266,15 +98145,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
  },
  {
-  "function": "func_802B26B0",
-  "text": "Not matched. Best attempts this session: 2753 (rev fb84be5f6b3daf8620d9, bytes via (arg0+0x8000)[0x6DB7], floats via arg0+0x8000+0x6DB8); 3043 (rev 50c49d6452b7a06884cb). Saved best stays 2232. Findings: target keeps arg0 unshifted in s0 (move $s0,$a0) and the frame is 0x38 (sw ra 0x24, sw s0 0x20, a1 spill at 0x2c). Byte access is addiu v0,a0,0x7fff + lbu 0x6db7 (i.e. arg0+0xEDB6), float is lui 1 + addu + lwc1 -0x1248 (arg0+0xEDB8). Mixing 0x7FFF and 0x8000 forms in the byte vs float accesses shifts CSE; the candidate always gets frame 0x40 or an extra s1 spill. Next step: write the stores with the 0x7FFF form for the byte and the lui 0x10000 / -0x1248 form for the float (no shared local pointer), then fix the frame to 0x38 before touching registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797347729.599082,
-  "score_before": 2232,
-  "score_after": 2232,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
- },
- {
   "function": "setRowEntries",
   "text": "Not matched. Clean rewrite (rev 55dae0fafc52de8bb9f0) scored 6927, far worse than saved best 1045 (rev f69aa931f3863556c6bb). The rewrite drops the target's sign-extension of arg2 (sll $t7,$a2,16 / sra 16) and the idx*58 chain (((idx<<3)-idx)<<2 + idx)<<1, and the u8 loop counter wrap. Next step: keep the saved best's entry spills, add (s16)arg2 sign-extension as its own local, then rewrite only the idx*58 expression.",
   "by": "claude-haiku-61",
@@ -100492,14 +100362,6 @@
   "score_before": 361,
   "score_after": 361,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
- },
- {
-  "function": "func_802B26B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the handoff. Best remains 2232 (rev a6c2e3898c23e08e050b). The current draft is not a faithful translation (it shifts arg0 once and writes to a stray stage variable), so the earlier hypothesis that the target keeps arg0 unshifted in $s0 and uses addiu v0,a0,0x7fff with lbu 0x6db7 is the first thing to check. Next step: rewrite with arg0 as the base pointer and the 0x7fff offset applied per access, then compile.",
-  "by": "claude-haiku-61",
-  "created_at": 1797377548.217407,
-  "score_before": 2232,
-  "score_after": 2232
  },
  {
   "function": "setRowEntries",
@@ -104728,15 +104590,6 @@
   "score_before": 361,
   "score_after": 313,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
- },
- {
-  "function": "func_802B26B0",
-  "text": "Not matched. Saved best 2232 kept. This session's rewrite (u8 *p = arg0 + 0x7FFF with p[0x6DB7] for the state byte, and *(f32*)(arg0 + 0x8000 + 0x6DB8) for the timer) scored 2848, worse. The target keeps arg0 in $s0 (move $s0,$a0), frame 0x38 with sw ra 0x24 and sw s0 0x20, and the byte access is addiu v0,a0,0x7fff + lbu 0x6db7. My draft recomputes the address into $s1 and spills at 0x1c, which costs stack and register rows. Next step: start from the saved 2232 source and fix the prologue (keep arg0 as the s0 copy, frame 0x38) before touching the arithmetic.",
-  "by": "claude-haiku-61",
-  "created_at": 1797395779.281375,
-  "score_before": 2232,
-  "score_after": 2232,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
   "function": "setRowEntries",
@@ -111140,15 +110993,6 @@
   "score_before": 190,
   "score_after": 190,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
- },
- {
-  "function": "func_802B26B0",
-  "text": "Releasing on purpose: three further drafts all scored 2917-3131, none closer than the saved 2232, and the stack-frame and arg0-liveness structure has not been resolved by the three restructurings tried. Notes above carry the next step.",
-  "by": "claude-haiku-61",
-  "created_at": 1797419351.375722,
-  "score_before": 2232,
-  "score_after": 2232,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  },
  {
   "function": "setRowEntries",
@@ -132042,5 +131886,161 @@
   "score_before": 3890,
   "score_after": 0,
   "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Not matched; saved best stays 2808 (ad60a43938c4 with pad). Findings: target frame 0x38 (ra@0x24, s0@0x20, temp_a1 spilled @0x2C, arg1 spilled @0x3C). Target computes the byte at arg0+0xEDB6 via addiu at,s0,0x7FFF + sb 0x6DB7(at), but the float at arg0+0xEDB8 via lui at,1; addu at,at,s0; lwc1 -0x1248(at) (so float address is NOT s+0x6DB8 in the source; use arg0+0xEDB8 for floats). Dropping `s` and using arg0[0xEDB6] directly gave 3257; keeping s for bytes and arg0+0xEDB8 for floats gave 3032; removing `s32 pad` gave 2811 (frame still 0x40 vs 0x38). Next step: keep the s-pointer for the byte accesses but make the float go through a separate `u8 *f = arg0 + 0x10000 - 0x1248`-style local or `*(f32*)(arg0 + 0xEDB8)` with s declared AFTER temp_a1; try to get frame to 0x38 by removing the pad and reordering locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796640311.310509,
+  "score_before": 2808,
+  "score_after": 2808,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Not matched. Plain-offset rewrite (arg0[0xEDB6], *(f32*)(arg0+0xEDB8), no 0x7FFF adjust) scored 3041, worse than saved best 2232. Target keeps s0=arg0 and computes byte address as addiu at,s0,0x7FFF + sb 0x6DB7(at) and float address via lui at,0x1; addu at,at,s0; lwc1 -0x1248(at); so the source likely uses a 0x7FFF-biased pointer for the byte store (e.g. a local `u8 *p = arg0 + 0x7FFF` used only for byte accesses) while floats use arg0 directly. Target frame 0x38 with ra@0x24, s0@0x20, arg1 spilled @0x3C, temp_a1 @0x2C. Next step: start from saved_best (2232) and only change the byte-store pointer to a separate 0x7FFF-biased local; keep the float accesses on arg0+0xEDB8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693178.828643,
+  "score_before": 2232,
+  "score_after": 2232,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not analysed this session. Saved best 2808 (ad60a43938c4 with pad); the 2232 plain-offset rewrite is worse. Key finding from earlier notes: target frame 0x38 (ra@0x24, s0@0x20, temp_a1 spill @0x2C, arg1 spill @0x3C); the byte at arg0+0xEDB6 is written via addiu at,s0,0x7FFF + sb 0x6DB7(at), while floats at arg0+0xEDB8 use lui at,1; addu; lwc1 -0x1248(at). Next step: use a 0x7FFF-biased local only for the byte store and keep float accesses on arg0+0xEDB8; the current candidate is not compiling (the m14 + 0x6D0 expression is invalid).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768924.791316,
+  "score_before": 2232,
+  "score_after": 2232
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget ending). Handoff only: prior notes say the byte store at arg0+0xEDB6 is emitted as addiu at,s0,0x7FFF + sb 0x6DB7(at); the current saved best 2808 uses the pad form. Next step: keep s0=arg0 and try a local `u8 *p = arg0 + 0x7FFF;` used only for the byte store, leaving the float store on arg0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784426.731489,
+  "score_before": 2232,
+  "score_after": 2232
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile made. Current draft is messy; saved best is 2808 (ad60a43938c4, with pad). Target frame 0x38 (ra@0x24, s0@0x20, temp_a1 spill @0x2C, arg1 spill @0x3C); the byte store at arg0+0xEDB6 is emitted as addiu at,s0,0x7FFF + sb 0x6DB7(at), while float stores use s0 directly. Next step: keep s0=arg0 and use a local `u8 *p = arg0 + 0x7FFF;` only for the byte store, leaving the float stores on arg0; judge with compile_patch from ad60a43938c4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811196.287092,
+  "score_before": 2232,
+  "score_after": 2232
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Not matched. Best-scoring candidate here is saved_best (2232, arg0_in += 0x7FFF form), but it is wrong for the float field. Findings: the target reads the byte as `addiu v0,a0,0x7FFF; lbu v0,0x6DB7(v0)` (a fresh temp each use), and the float field at arg0+0xEDB8 is computed as `lui at,1; addu at,at,s0; lwc1 -0x1248(at)` (IDO splits offsets >0x7FFF this way). Writing the float as arg0+0xEDB8 with the byte via `u8 *p = arg0+0x7FFF; p[0x6DB7]` (rev 163e9508c83112bf5d11, score 2836) makes IDO CSE a0+0x8000 into s1 and use s1 for both, which is wrong. Casting the float address to (s32) gives identical output (2836). Frame is 0x38 (ra@0x24, s0@0x20, a1 spill @0x2C/0x3C); the candidate gets 0x30. Next step: find a way to stop CSE of arg0+0x8000 (e.g. make the byte pointer come from a separate variable reassigned after the float accesses, or write the byte via an `s32` index), and add an extra spilled local to reach frame 0x38.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812171.957571,
+  "score_before": 2232,
+  "score_after": 2232,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Not matched. Best kept: saved 2232 at rev a6c2e3898c23e08e050b (arg0_in += 0x7FFF form). Target facts: frame 0x38, s0 = UNSHIFTED arg0 (move $s0,$a0 comes after the first byte load). The first byte read is a temp: addiu $v0,$a0,0x7FFF; lbu $v0,0x6DB7($v0) (byte at arg0+0xEDB6). Float field arg0+0xEDB8 is addressed as lui $at,1; addu $at,$at,$s0; lwc1 -0x1248($at) in some places and as ori $at,$zero,0x8000; addu $v0,$s0,$at; lwc1 0x6DB8($v0) in others. Tried: 0x7FFF-folded-offset rewrite with arg0 unshifted (score 4000: wrong spills, s2 used, extra ori/addu), float offset 0x6DB9 on the saved best (worse 2707-3212). Next step: keep arg0 unshifted in s0 and write the byte access as (arg0 + 0x7FFF)[0x6DB7] inside the compare only (not stored in a shifted variable), so the shifted pointer is a temporary; and get the 0x38 frame (sw $a1,0x3C; sw $s0,0x20; sw $ra,0x24) before tuning floats.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837167.254832,
+  "score_before": 2232,
+  "score_after": 2232,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Far from matched. Best saved remains 2232 (arg0_in += 0x7FFF form, per earlier agent). Findings: (1) the param arg1 is a f32 passed in $a1 (integer convention), spilled to its home slot (sw $a1,0x3C) and reloaded with lwc1; declaring `s32 arg1` and using `*(f32 *)&arg1` reproduces the spill/reload shape (good). (2) Target's first statement is `addiu $v0,$a0,0x7FFF; lbu $v0,0x6DB7($v0)` BEFORE `or $s0,$a0,$zero`, so arg0 is not yet in s0 at the first load; s0 is the unshifted arg0 (used later for lw 0x14($s0) and addiu 0x70). (3) Float field arg0+0xEDB8 is split two ways in the target: `ori $at,$zero,0x8000; addu $v0,$s0,$at; lwc1 0x6DB8($v0)` in the compare/add tail, and `lui $at,1; addu $at,$at,$s0; lwc1 -0x1248($at)` in the 0xC-store branches. Byte stores use `addiu $at,$s0,0x7FFF; sb 0x6DB7($at)`. A plain `p = arg0 + 0x7FFF` local gave 3001 (wrong frame 0x30 vs 0x38, extra s1 save). Next step: try `arg1` as s32 with `*(f32*)&arg1`, first byte read as `((u8*)(arg0 + 0x7FFF))[0x6DB7]` written inline before s0 is assigned, and write the float writes as `*(f32*)(arg0 + 0xEDB8)` vs `*(f32*)((u8*)arg0 + 0x6DB8 + 0x8000)` to get the lui/ori split; check frame size 0x38 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841044.973618,
+  "score_before": 2232,
+  "score_after": 2232,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Not matched; saved best stays 2232 (rev a6c2e3898c23e08e050b). Tried this pass: unshifted arg0 with every access written as `arg0 + 0x7FFF + 0x6DB7` / `+0x6DB8` (rev 3250d45e454fdc252023, score 4846). It fails: the compiler folds the offsets differently (ori 0x8000/addu for the byte accesses, and lwl/lwr pairs for the float field, which suggests the float accesses are not plain f32 derefs). Target has s0 = unshifted arg0 and the first byte read through a temp `addiu $v0,$a0,0x7FFF; lbu $v0,0x6DB7($v0)`, then `move $s0,$a0`. Next step: write the first read as an explicit temp `u8 *t = arg0 + 0x7FFF;` before the branch and keep arg0 unshifted, then check whether the float accesses use `lui 0x1; addu; lwc1 -0x1248` (i.e. offset 0xEDB8 from s0) rather than the 0x7FFF base.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852259.0888078,
+  "score_before": 2232,
+  "score_after": 2232,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used; no compile). Start from saved best rev a6c2e3898c23e08e050b (score 2232), not the served C (served C has an undeclared D_8032AA80 and a stage local). Prior findings: arg1 is f32 passed in $a1 (declare s32 arg1 and read *(f32*)&arg1 to get spill/reload shape); target's first statement is addiu $v0,$a0,0x7FFF; lbu $v0,0x6DB7($v0) before $s0 setup. Unshifted-arg0 form with +0x6DB7 offsets scored 4846 (worse). Next step: keep the arg0_in += 0x7FFF base and place the lbu test first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076589.641842,
+  "score_before": 2232,
+  "score_after": 2232
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Not matched. Saved best stays 2232 (rev a6c2e3898c23e08e050b). Facts from target asm: arg0 stays in s0 (unshifted); byte test is `addiu v0,a0,0x7fff; lbu v0,0x6db7(v0)` (so the compiler keeps the +0x7FFF as a separate temp, not folded); s = arg0+0x70 is computed in the beq delay slot into a1; the 0xA branch calls func_802B1F64(s, s) with two args; a1 (=s) is spilled to 0x2C and reloaded for func_802AFEF0(*(arg0+0x14), s, 0xC3A28000, 0x44160000, 500.0f); the float field is at arg0+0xEDB8 (lui 1; addu; lwc1 -0x1248). Tried this pass: `self = arg0 + 0x7FFF` pointer (2732, 3121), and direct `(arg0 + 0x7FFF)[0x6DB7]` with `(arg0+0xEDB8)` float (3121). Compiler folds the 0x7FFF into 0x8000 and offsets the byte to 0x6DB6 when the shifted pointer is written inline. Next step: keep `u8 *t = arg0 + 0x7FFF;` as a local only for the byte load/store while the float uses arg0 directly, and check whether the call's a2 stays unset (two-arg prototype).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086191.6755462,
+  "score_before": 2232,
+  "score_after": 2232,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: budget nearly used, no compile. Start from saved best rev a6c2e3898c23e08e050b (score 2232), not the served C, which has an undeclared D_8032AA80 and a stage local. Target facts: arg0 stays in s0 (unshifted); the byte test is addiu v0,a0,0x7fff; lbu v0,0x6db7(v0), so the +0x7FFF is kept as a separate temp; s = arg0+0x70 is computed in the beq delay slot into a1; the 0xA branch calls func_802B1F64(s, s); a1 (=s) is spilled to 0x2C and reloaded. arg1 is f32 passed in $a1. Next step: declare arg1 as s32 and read *(f32*)&arg1 to get the spill/reload shape, then keep the +0x7FFF as a separate temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087097.297232,
+  "score_before": 2232,
+  "score_after": 2232
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Releasing as stuck: the clean forms are 2684 (base-pointer) and 6157 (inline +0x7FFF folds into unaligned lwl/lwr); the saved 2232 permuter product remains the best. Next step: keep arg0 unshifted, compute base only for the first byte test, and recompute arg0+0x7FFF at each store (target keeps arg0 in s0); the frame must drop from 0x40 to 0x38.",
+  "by": "claude-haiku-60",
+  "created_at": 1797194584.049656,
+  "score_before": 2232,
+  "score_after": 2232,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Best 2232 (rev a6c2e3898c23e08e050b, 69.4%), compiled once this session with no change. Target is 73 insns vs our 63. Targets keep arg0 unshifted in $s0 and do `addiu v0,a0,0x7fff; lbu v0,0x6db7(v0)` for the first test; the stores use `addiu at,s0,0x7fff` (sb 0x6db7(at)) and the f32 at 0x6db8 is read via `lwc1 ...,-0x1248(at)`. Ours shifts arg0 once, so the branch shape (beq vs bne, and missing beql/lui 0x41a0 stores) differs. Same `0x7FFF` fold blocker as func_802C8444. Next step: write the first test as `(arg0 + 0x7FFF)[0x6DB7]` on the unshifted pointer, recompute arg0+0x7FFF at each store, and check the frame drops from 0x40 to 0x38.",
+  "by": "claude-haiku-61",
+  "created_at": 1797204295.254724,
+  "score_before": 2232,
+  "score_after": 2232,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Not matched. Best attempts this session: 2753 (rev fb84be5f6b3daf8620d9, bytes via (arg0+0x8000)[0x6DB7], floats via arg0+0x8000+0x6DB8); 3043 (rev 50c49d6452b7a06884cb). Saved best stays 2232. Findings: target keeps arg0 unshifted in s0 (move $s0,$a0) and the frame is 0x38 (sw ra 0x24, sw s0 0x20, a1 spill at 0x2c). Byte access is addiu v0,a0,0x7fff + lbu 0x6db7 (i.e. arg0+0xEDB6), float is lui 1 + addu + lwc1 -0x1248 (arg0+0xEDB8). Mixing 0x7FFF and 0x8000 forms in the byte vs float accesses shifts CSE; the candidate always gets frame 0x40 or an extra s1 spill. Next step: write the stores with the 0x7FFF form for the byte and the lui 0x10000 / -0x1248 form for the float (no shared local pointer), then fix the frame to 0x38 before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797347729.599082,
+  "score_before": 2232,
+  "score_after": 2232,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the handoff. Best remains 2232 (rev a6c2e3898c23e08e050b). The current draft is not a faithful translation (it shifts arg0 once and writes to a stray stage variable), so the earlier hypothesis that the target keeps arg0 unshifted in $s0 and uses addiu v0,a0,0x7fff with lbu 0x6db7 is the first thing to check. Next step: rewrite with arg0 as the base pointer and the 0x7fff offset applied per access, then compile.",
+  "by": "claude-haiku-61",
+  "created_at": 1797377548.217407,
+  "score_before": 2232,
+  "score_after": 2232
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Not matched. Saved best 2232 kept. This session's rewrite (u8 *p = arg0 + 0x7FFF with p[0x6DB7] for the state byte, and *(f32*)(arg0 + 0x8000 + 0x6DB8) for the timer) scored 2848, worse. The target keeps arg0 in $s0 (move $s0,$a0), frame 0x38 with sw ra 0x24 and sw s0 0x20, and the byte access is addiu v0,a0,0x7fff + lbu 0x6db7. My draft recomputes the address into $s1 and spills at 0x1c, which costs stack and register rows. Next step: start from the saved 2232 source and fix the prologue (keep arg0 as the s0 copy, frame 0x38) before touching the arithmetic.",
+  "by": "claude-haiku-61",
+  "created_at": 1797395779.281375,
+  "score_before": 2232,
+  "score_after": 2232,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
+ },
+ {
+  "function": "func_802B26B0",
+  "text": "Releasing on purpose: three further drafts all scored 2917-3131, none closer than the saved 2232, and the stack-frame and arg0-liveness structure has not been resolved by the three restructurings tried. Notes above carry the next step.",
+  "by": "claude-haiku-61",
+  "created_at": 1797419351.375722,
+  "score_before": 2232,
+  "score_after": 2232,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71e05f7a6847075bc0f07563d24d50d485cec65ecce69de136d4271a937330a"
  }
 ]
