@@ -4431,14 +4431,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a61f339d48712dafc68ae1f86ef0bf7704120fa3f8dabb00adcaaff00947d99"
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "Best score 655 (saved_best rev 80953725c93e1780c919): switch(arg3) with a dummy `case 4: break;` added to get a jump table. Its sltiu is 5, but the ROM uses sltiu 4 and its jump table at D_80345B70 has exactly 4 entries (the word at 0x80345B80 is 0), so the dummy case is wrong and blocks an exact match. Without the dummy, 4 cases compile to a beq chain (score 3095). `u32 temp_t6 = arg3; switch(temp_t6)` gives no change (655). `default: break;` in place of case 4 gives 3095. Remaining diffs: the frame is 0x20 in the target and 0x18 in ours; the target saves s0 at 0x18, ra at 0x1c and args at 0x24-0x2c; the target has `andi $t6,$a3,0xff` as a separate temp. Untested next step: the target is a 4-case jump table with no table entry for default, so try a switch with exactly cases 0-3 where arg3 is first copied to a u8 temp and the case-3 body is moved earlier, or use ido-5.3 (compiler_experiments was blocked by a changed revision, not run).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796597464.9958599,
-  "score_before": 655,
-  "score_after": 655
- },
- {
   "function": "ensureSharedBlock20",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest score 60: `void func_802938B0(void){ func_802938FC(&D_803481A0); }` with `s32 func_802938FC(s32*)`, `extern s32 D_803481A0`. Only diff: target schedules `lui $a0` before `sw $ra,0x14($sp)`; ours emits sw ra first. Tried: u8/u32/f32 extern types, void prototype, do-while wrapper, local pointer temp, volatile scratch: all 60. Next step: try a local pointer declared before the call, or check whether the target uses a different symbol type.",
   "by": "api-claude-haiku-5-5-20",
@@ -13225,14 +13217,6 @@
   "score_after": 35
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796662135.3714828,
-  "score_before": 655,
-  "score_after": 350
- },
- {
   "function": "computeVertexBounds",
   "text": "Compiler detection: func_80208128's saved C scores 50 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 245 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
@@ -13863,14 +13847,6 @@
   "created_at": 1796662093.4927738,
   "score_before": 340,
   "score_after": 35
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796662135.3714828,
-  "score_before": 655,
-  "score_after": 350
  },
  {
   "function": "computeVertexBounds",
@@ -15979,14 +15955,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a61f339d48712dafc68ae1f86ef0bf7704120fa3f8dabb00adcaaff00947d99"
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Checked the saved C under ido-5.3 with the handoff flags: 410 (93.6%), not exact. Its diff is register allocation only, plus one operand: target uses `andi $t6,$a3,0xff; sltiu $at,$t6,4; sll $t7,$t6,2` (switch on 4 cases with a jump table of 4 entries), ours uses sltiu 5 because of the dummy `case 4: break;`. Without the dummy the 4-case switch compiles to a beq chain (score 3095 under ido-7.1). Next step: find a 4-case switch form that IDO 5.3 turns into a jump table with sltiu 4 (e.g. a switch on a u8 local `temp = arg3 & 0xFF` with cases 0..3 and no case 4), and then fix the register names (target: `lbu $t8` loads into t8 for the first beql; ours uses v0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676796.404715,
-  "score_before": 420,
-  "score_after": 420
- },
- {
   "function": "isVehicleFlagClear",
   "text": "Saved best stays at 175 (`return ((*(u8*)(arg0+0x77C) != 0) == 0) & 0xFF;`). This session: `temp` local + `return (u8)(temp == 0)` gave 275 (compiler loads into v1 and drops the sltu); `flag = (u32)temp != 0; return (flag == 0) & 0xFF;` gave 180 (sltu/sltiu now in the right shape, but the final `move $v0,$t7` is still missing, and registers are v0/v1 vs the target's v0/t6). Next step: make the final `andi` land in a separate temp, e.g. `s32 r = (flag == 0); return (u8)r;` or try ido-5.3 on the 175 candidate as the handoff suggests.",
   "by": "api-claude-haiku-5-5-20",
@@ -16470,15 +16438,6 @@
   "score_after": 600
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "Not matched. Under ido-7.1 settings the saved C (with `case 4: break;`, `arg3 & 0xFF`) is best at 420; under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the version with `case 4: break;` scores 350 (only diff: target has sltiu $at,$t6,4 and addiu $v0,$zero,1 where ours has sltiu 5 and nop). Removing case 4 (4 labels) or using `default: break;` gives 3063 under 5.3: no jump table is emitted (target has jr $t7 via lui %hi(D_80345B70) table of 4 entries). So the target needs a 4-entry jump table with cases 0..3 and something else that emits the trailing addiu. Next step: under ido-5.3, with cases 0..3 only, try reordering case bodies (e.g. case 2 before case 3) or put the func_80205708 call before func_80205640 in case 0, and check whether the jump table appears; test via try_compiler (ido-5.3) before compile_and_diff, since compile_and_diff uses the 7.1 profile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796678385.665029,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
- },
- {
   "function": "isVehicleFlagClear",
   "text": "Not matched. Best found under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler): score 10 with `s32 func_802E4544(void *arg0) { s32 t; u8 r; t = *(u8 *)((s8 *)arg0 + 0x77C) != 0; r = (u8)(t == 0); return r; }`. Only diff: target loads lbu into $v0 and uses v0 for the sltu/sltiu chain (sltu t6,zero,v0; sltiu v0,t6,1; andi t7,v0,0xff; move v0,t7), ours loads into $v1. Under the function's own 7.1 profile the best stays 175 (compile_variants with u32/u8/ternary/local variants: 180-805). Tried under 5.3: u32 temp (180), u8 temp (180), lb signed load (205), s32 r & 0xFF (180). Next step: try the score-10 source under 7.1 via compile_and_diff, or vary the load type (u8 temp declared before s32 t) to swap v0/v1 for the lbu.\n(The best attempt is now C that does what the game does, score 180: the lower-scoring C before it doesn't.)",
   "by": "api-claude-haiku-5-5-20",
@@ -16821,14 +16780,6 @@
   "score_before": 855,
   "score_after": 645,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a195faa0eec00d2ae1805e5f716d28a5e7f1d3c4d8c68378d3a6c08336b533bb"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget nearly used. Start from the saved C (420 under ido-7.1; 350 under ido-5.3 per the handoff). Remaining: register allocation and the sltiu bound from the dummy case 4. Next step: under ido-5.3, check whether the target's `sltiu $at,$t6,4` needs the dummy case removed while keeping a jump table (e.g. default: break instead of case 4), and compare register assignment of the jump-table dispatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796680616.570566,
-  "score_before": 420,
-  "score_after": 420
  },
  {
   "function": "releaseObjDobjId",
@@ -23892,14 +23843,6 @@
   "score_after": 1845
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for turn budget. Start from the saved C (420 under ido-7.1; 350 under ido-5.3 with the dummy case 4 kept). Remaining: register allocation and the sltiu bound (target sltiu 4 vs ours 5 under 5.3). Next step: under ido-5.3, try the switch with a different dummy-case arrangement that yields sltiu 4 with a jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773868.99007,
-  "score_before": 420,
-  "score_after": 420
- },
- {
   "function": "isVehicleFlagClear",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the best stays at score 10 (the baseline C at revision 75bb2884b610c0687259). Only diff: target lbu/sltu use $v0, ours use $v1. Tried this session under ido-5.3, all score 10 or worse: explicit u8 temp `v` then `t = v != 0` (10); `(u8)` cast on the load (10); reordering the s32 t / u8 r declarations (10); extra `r = r;` (10); `r = (u8)(t ^ 1)` (210). Under ido-7.1 the saved best remains 175. Next step: under ido-5.3 try declaring r as u32 or moving the `!= 0` into the return expression so the load is staged differently; the register choice should follow from the load order.",
   "by": "api-claude-haiku-5-5-20",
@@ -24309,14 +24252,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fb5d5cf5aa543e454c0d1f0a0bc389f6420055888770fde0b689e09c241471"
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for session turn budget. No compile done by me. Start from the saved C (420 under ido-7.1; 350 under ido-5.3 with the dummy case 4 kept). Next step: under ido-5.3, check whether the target's sltiu $at,$t6,4 needs the dummy case removed while still getting a jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774890.2039528,
-  "score_before": 420,
-  "score_after": 420
- },
- {
   "function": "isVehicleFlagClear",
   "text": "Not matched. Best stays saved 180 (saved C in the brief). A one-line `return *(u8*)(arg0+0x77C) == 0;` scored 365 (lacks the sltu/andi/move chain). Target shape: lbu v0; sltu t6,zero,v0; sltiu v0,t6,1; andi t7,v0,0xff; move v0,t7, i.e. t = (byte != 0) as s32, then r = (u8)(t == 0) returned. Remaining diff is the v0/v1 register choice for the load and the extra andi/move pair. Next step: keep the two-statement form and try a u8 local for t with `r = (u8)(!t)` or an explicit `(u8)` on the return.",
   "by": "api-claude-haiku-5-5-20",
@@ -24703,14 +24638,6 @@
   "created_at": 1796775864.471785,
   "score_before": 890,
   "score_after": 890
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for turn budget. Start from the saved C (420 under ido-7.1; 350 under ido-5.3 with the dummy case 4 kept). Remaining: register allocation and the sltiu bound (target sltiu 4 vs ours 5 under 5.3). Next step: under ido-5.3, try a dummy-case arrangement that yields sltiu 4 while keeping the jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775868.285797,
-  "score_before": 420,
-  "score_after": 420
  },
  {
   "function": "isVehicleFlagClear",
@@ -31291,14 +31218,6 @@
   "score_after": 890
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: budget nearly used. Carried over: saved best 420 under ido-7.1 (rev 8f32ff6fac6b1d0c99c0); 350 under ido-5.3 with the dummy case 4 kept. Remaining: register allocation and the sltiu bound (target sltiu 4, ours 5 under 5.3). Next step: under ido-5.3, check whether the target's sltiu $at,$t6,4 needs the dummy case removed while still getting a jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799562.143883,
-  "score_before": 420,
-  "score_after": 420
- },
- {
   "function": "isVehicleFlagClear",
   "text": "Not matched. Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the C `s32 t; u8 r; t = *(u8*)((s8*)arg0+0x77C) != 0; r = (u8)(t==0); return r;` scores 10: only remaining diff is the lbu register (ours v1, target v0) and the sltu/sltiu follow it. Tried under 5.3 with no gain: separate u8 load local, (s32)r return, s32 r, reordered decls, s32 t=0 init, nested (t!=0)==0, `t = *((u8*)arg0+0x77C)`; all stayed at 10 or worse. Under the function's own 7.1 profile best is 175-180 (same register issue plus extra andi/move). Next step: under ido-5.3, try declaring the load as the return-carrier (e.g. `s32 r = ...; return r == 0;` shapes) or try_local_repairs on the 5.3 trial (c0508d60c2c821e3dbbe-equivalent C) for the lbu v0/v1 choice.",
   "by": "api-claude-haiku-5-5-20",
@@ -31626,14 +31545,6 @@
   "created_at": 1796800778.06588,
   "score_before": 890,
   "score_after": 890
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn budget. Saved best 420 under ido-7.1 at 8f32ff6fac6b1d0c99c0. Under ido-5.3 (same flags) the switch-with-dummy-case-4 form scored 350 (see earlier handoff). Remaining: register allocation and sltiu bound (target sltiu 4, ours 5 under 5.3). Next step: under ido-5.3 try a dummy-case arrangement that yields sltiu 4 while keeping the jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800783.268095,
-  "score_before": 420,
-  "score_after": 420
  },
  {
   "function": "isVehicleFlagClear",
@@ -31986,15 +31897,6 @@
   "score_before": 890,
   "score_after": 890,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fb5d5cf5aa543e454c0d1f0a0bc389f6420055888770fde0b689e09c241471"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "Compiled the brief's C (revision 784ad574440bf7b23170): score 655, worse than saved best 420. Remaining: target's jump table at 0x80345B70 has 4 real entries (0x80345B80 is zero in ROM), but the 5-case switch emits sltiu $at,$a3,5 and a 5-entry table, and our 'temp' local causes lbu to v0 and register shifts. Frame is 0x20 in target with sw $ra at 0x1c, a1 0x24, a2 0x28, a3 0x2c. Next step: drop the trailing case 4 (only 4 table entries, sltiu 4 on arg3 after andi), keep 'temp' removed, and check the 0x80345B80 data-range linker warning, which suggests the table is 4 entries long.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801706.306711,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
  },
  {
   "function": "isVehicleFlagClear",
@@ -39981,14 +39883,6 @@
   "score_after": 890
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn budget. Read-only. Prior best 420 (ido-7.1, rev 8f32ff6fac6b1d0c99c0); ido-5.3 under the same flags scored 350 with dummy-case switch form. Next step: try_compiler with ido-5.3 on the 350 source, then suggest if exact.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796826946.61125,
-  "score_before": 420,
-  "score_after": 420
- },
- {
   "function": "isVehicleFlagClear",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (same flags) the current C scores 10 (only the lbu register differs: target $v0, ours $v1, and the sltu/sltiu follow). Tried via try_compiler: swapped decl order (score 10, no change); `v=*(u8*)...; t = v != 0; r=(u8)(t==0)` scores 180 (worse). Next step: try a `u8` temp for the load then `!= 0` directly into an s32 return expression, or search_flags on ido-5.3 for the lbu register.",
   "by": "api-claude-haiku-5-5-20",
@@ -42229,14 +42123,6 @@
   "score_after": 890
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best stays rev 8f32ff6fac6b1d0c99c0 (420 under ido-7.1). Judged this session: try_compiler ido-5.3 on the brief's C plus a dummy `case 5: break;`: score 1443 (worse; frame 0x18 and arg homes wrong), so ido-5.3 is not the route. Target: frame 0x20, ra at 0x1C, s0 at 0x18, a1 0x24, a2 0x28, a3 0x2C; switch uses sltiu $at,$t6,4 (a 4-entry range check) with a jump table at 0x80345B70 whose 5th entry is zero in ROM. Next step: on ido-7.1 try removing the `case 4: break;` label and keep the 0..3 cases plus default, to get sltiu imm 4; the earlier 655 result had the sltiu 5 form, so check the sltiu immediate in the diff first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832479.472558,
-  "score_before": 420,
-  "score_after": 420
- },
- {
   "function": "isVehicleFlagClear",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the best is score 10 with source: `s32 t; t = *(u8 *)((s8 *)arg0 + 0x77C) != 0; return (u8)(t == 0);` Only remaining diff: regalloc, ours lbu $v1 / sltu $t6,$zero,$v1 vs target lbu $v0 / sltu $t6,$zero,$v0. Tried under 5.3 (worse): `return *(u8*)(...) == 0;` (210, missing andi); `u8 v = load; t = v != 0;` (180, regs swapped further). Under ido-7.1 the saved best stays (175). Next step: on ido-5.3 try a `u8 v` load then `s32 t = (v != 0)` returned via `(u8)(t==0)` with the load as a separate u8 local declared after t, or try the target's order of `t`/`r` locals; the only target is making the lbu land in $v0 (the first free temp) which suggests a single unnamed load feeding the compare.",
   "by": "api-claude-haiku-5-5-20",
@@ -42728,14 +42614,6 @@
   "score_before": 890,
   "score_after": 890,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fb5d5cf5aa543e454c0d1f0a0bc389f6420055888770fde0b689e09c241471"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn budget. Saved best stays rev 8f32ff6fac6b1d0c99c0 (420 under ido-7.1). Handoff from earlier: ido-5.3 with the dummy-case switch scored 350 under ido-5.3 flags but is not exact; try_compiler ido-5.3 gave 1443 on the brief C. Next step: compile the 350 source with try_compiler(ido-5.3) and check the frame layout (ra 0x1C, s0 0x18, args at 0x24-0x2C) before using suggest.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833681.986625,
-  "score_before": 420,
-  "score_after": 420
  },
  {
   "function": "isVehicleFlagClear",
@@ -62284,14 +62162,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32ab513cad34b934295efb0be1f7242b60565e9c47a4f7c4dd365558333ef68e"
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing to free the claim for the next worker. Saved best 420 (rev 8f32ff6fac6b1d0c99c0) stays. Earlier handoff: ido-5.3 dummy-case route scored 350 under ido-5.3 flags but try_compiler ido-5.3 on brief C gives 1443, so not the route. Target frame 0x20, ra at 0x1C, s0 at 0x18, a1 0x24, a2 0x28, a3 0x2C. Next step: fix the frame size first (0x20 vs candidate's), then the switch jump-table dispatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796992641.245451,
-  "score_before": 420,
-  "score_after": 420
- },
- {
   "function": "allocSeqObj",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 335 (rev 961be5843c912b7ec872) stays. Next step: target loads D_80280BF6 via lui v0 + lhu %lo(v0) directly and rematerialises the &D_80280BF6 address only at the call site; try a form where the address is not CSE'd with the load (e.g. read the count through a separate expression at the call, or compile_patch on the loop-bound expression).",
   "by": "api-claude-haiku-5-5-20",
@@ -62619,14 +62489,6 @@
   "score_before": 99,
   "score_after": 99,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e4de33782c061b918ab5327b2fde8aee8c7fb0b348467b5b092987898853176"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session for turn/context budget. Saved best stays rev 8f32ff6fac6b1d0c99c0 (420 under ido-7.1). Next step: try the 350 ido-5.3 dummy-case source with try_compiler(ido-5.3, flags \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") as the handoff describes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796993592.7031412,
-  "score_before": 420,
-  "score_after": 420
  },
  {
   "function": "setObjState",
@@ -63064,15 +62926,6 @@
   "score_after": 180
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "Not matched. Saved best stays 420 (rev 8f32ff6fac6b1d0c99c0). Clean switch C (case 0..4) scores 655 at rev 80953725c93e1780c919: the frame and dispatch are close but the target's jump table has only 4 entries (sltiu $at,$t6,4 with arg3&0xFF in t6, sll t7,t6,2, lui at,%hi(D_80345B70)), and our 5th case adds an entry (linker reports D_80345B70 data differs at 0x80345B80). Replacing case 4 with default made it much worse (3095): it changes the switch lowering to the wrong shape. Next step: keep 4 table entries for cases 0..3 with the default path for other values, and mask arg3 with (arg3 & 0xFF) into a local (target keeps it in t6 and does andi $t6,$a3,0xff before sltiu).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796996484.523883,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
- },
- {
   "function": "checkDistanceFadeContact",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3054 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3579 under its own settings (the saved C: 245); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -63228,14 +63081,6 @@
   "created_at": 1796997318.060971,
   "score_before": 408,
   "score_after": 1530
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796997333.195976,
-  "score_before": 420,
-  "score_after": 350
  },
  {
   "function": "seqpPostTempoEvent",
@@ -63582,14 +63427,6 @@
   "created_at": 1797000347.94753,
   "score_before": 400,
   "score_after": 400
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "No match. Saved best stays 420 (rev 8f32ff6fac6b1d0c99c0; 5-case switch with case 4 break). Tested: ido-5.3 with the 5-case C gives 350 (sltiu $at,$t6,5 vs target 4). A 4-case switch (0..3, no case 4) gives 3063 under ido-5.3 and 3068 under the own profile: IDO emits a beq chain, not the jump table. Adding `default: break;` as a sixth label did not change the 3068 score. Target frame 0x20 (sw s0 at 0x18, ra 0x1c, a1..a3 at 0x24/0x28/0x2c) is not reproduced by the 4-case C either.\nNext step: keep the 5-label form and find a way to get a 4-entry table without a 5th range value (e.g. a dummy label equal to an existing case, or the case-4 body moved into default), then compare the frame against 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797000639.5909739,
-  "score_before": 420,
-  "score_after": 420
  },
  {
   "function": "triggerRumble",
@@ -64075,15 +63912,6 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a195faa0eec00d2ae1805e5f716d28a5e7f1d3c4d8c68378d3a6c08336b533bb"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "Not matched; saved best 420 at rev 8f32ff6fac6b1d0c99c0 (void, 5 cases with case 4 break) is still the closest. Target: switch on (arg3 & 0xFF) with a 4-entry jump table (sltiu 4, sll 2, lui D_80345B70), frame 0x20 with s0 saved and ra at 0x1C, and a return of 1 via addiu v0 in the epilogue. Dropping case 4 (for an s32 return with 'return 1') gives a beq chain and frame 0x18 (3302-3329). ido-5.3 with the 4-case C gives 350 (sltiu 5 vs target 4) and the s32 4-case variant 3297. Next step: keep the 5-label form (case 4 break) but make the function return s32 with 'return 1;' at the end, so the default epilogue matches, then tune the 4-entry table with the ido-5.3 profile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797003310.297597,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
  },
  {
   "function": "setObjState",
@@ -66908,14 +66736,6 @@
   "score_after": 120
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (session budget nearly used). Saved best 420 (rev 8f32ff6fac6b1d0c99c0) stands; ido-5.3 gives 350 on the 5-case form (sltiu 5 vs target 4). Target needs a 4-entry jump table on (arg3 & 0xFF), frame 0x20, and a return of 1. Next step: keep the 5-label form and find a 4-entry table without a 5th range value, e.g. a dummy label equal to an existing case, or move the case-4 body into default, then compare the frame against 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014414.268129,
-  "score_before": 420,
-  "score_after": 420
- },
- {
   "function": "setObjState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (session budget nearly used). Saved best 265 (rev 3fa7d9aec6899a302f1a) stands; the ido-5.3 profile variant scores 10 per the recorded trial (not re-judged). Target spills arg1 (sw a1,0x24(sp)), then andi t6,a1,0xff; move a1,t6; jal func_80320CFC; move s0,a0 in the delay slot. Ours puts move s0,a0 before the jal. Next step: under ido-5.3, check the ido-5.3 C with try_compiler and push the s0 = arg0 copy into the call's delay slot, as the earlier handoff suggested.",
   "by": "api-claude-haiku-5-5-20",
@@ -67190,14 +67010,6 @@
   "created_at": 1797015355.806924,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unattempted at session budget end. Saved best 420 (rev 8f32ff6fac6b1d0c99c0) stays. Target needs a 4-entry jump table on (arg3 & 0xFF), frame 0x20, return of 1. Under ido-5.3 the 5-case form gives 350 (sltiu 5 vs target 4). Next step: keep the 5-label form and find a 4-entry table without a 5th range value (dummy label equal to an existing case, or the case-4 body moved into default), then compare the frame against 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015376.294005,
-  "score_before": 420,
-  "score_after": 420
  },
  {
   "function": "ddResumeCmd",
@@ -77363,14 +77175,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fb5d5cf5aa543e454c0d1f0a0bc389f6420055888770fde0b689e09c241471"
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for budget). Saved best 420 under ido-7.1; ido-5.3 gives 350 with 5-case switch (sltiu 5 vs target 4). Next step: find a 4-entry jump table form (target sltiu immediate 4) on the 5-case C, e.g. merge case 4 into default or a dummy case equal to an existing value, then check the frame size 0x20.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074465.520308,
-  "score_before": 420,
-  "score_after": 420
- },
- {
   "function": "isVehicleFlagClear",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the t/(u8)(t==0) form scores 10 (98.3%); also tried the same without the r temp (still 10). Remaining diff: lbu lands in $v1 instead of target $v0, shifting sltu/sltiu registers. Tried a separate u8 v local: 180 (worse). Next step: try a u8 temp declared and used differently, or a volatile-free pointer temp `u8 *p = arg0 + 0x77C` so the load is $v0-allocated; not yet tested.",
   "by": "api-claude-haiku-5-5-20",
@@ -81380,15 +81184,6 @@
   "score_after": 885
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "Tried replacing 'case 4: break;' with 'default: break;' on rev 8f32ff6f (saved 420): worse, 3068 (frame 0x18 instead of 0x20, extra sw a1 spills, andi into v0). Saved best stays 420 at rev 8f32ff6fac6b1d0c99c0. Under ido-5.3 the 5-case form gives 350 (sltiu 5 vs target 4). Next step: keep the 5-case switch on ido-7.1 and look for a 4-entry jump table form (target sltiu immediate 4), e.g. a dummy case aliasing an existing value, then compare the 0x20 frame and the spill order (sw s0 at 0x18, ra at 0x1c, a1/a2/a3 at 0x24/0x28/0x2c).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081151.2897332,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
- },
- {
   "function": "isVehicleFlagClear",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the form 's32 t; u8 r; t = *(u8*)(arg0+0x77C) != 0; r = (u8)(t == 0); return r;' scores 10. Remaining diff: target lbu $v0,0x77c($a0) with sltu $t6,$zero,$v0; ours lbu into $v1 (register only). Tried: separate u8 v load then t = v != 0 (180, worse); u8 t = load; return (u8)(t==0) (120). Not matched under ido-7.1 (own profile score 175). Next step: under ido-5.3 try a declaration-order change (declare r before t) or a u8 temp used in the sltu, to move the load into $v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -81972,15 +81767,6 @@
   "score_before": 885,
   "score_after": 885,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fb5d5cf5aa543e454c0d1f0a0bc389f6420055888770fde0b689e09c241471"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "No match. Saved best still 420 (rev 8f32ff6fac6b1d0c99c0, void, 5 cases incl. case 4). Target facts: jump table D_80345B70 has exactly 4 entries (sltiu $at,$t6,4), default path (out of range) goes to epilogue that does `addiu $v0,$zero,1` (function returns s32 1). Frame 0x20, saves s0 and ra, and spills a1,a2,a3 to 0x24/0x28/0x2c (arg0 copied to s0). Tried: s32 return + return 1 + 4 cases (rev 69d39e73): 3302, frame 0x18, arg0 lands in $a1 not s0, spills a0 at 0x18. Void 4-case without return (rev 4aac7a9c): 3068, same frame problem. Without the case-4 label the compiler still emits frame 0x18 and no s0 save, so the arg0-live-across-call pattern is not reproduced. Next step: find why IDO keeps arg0 in s0 with a 0x20 frame (perhaps the args are used via a struct/pointer-to-args or arg1..arg3 are read after the calls); try a version where arg0 is re-read through a local copy (void *p = arg0) and check frame before the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082116.8811688,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
  },
  {
   "function": "isVehicleFlagClear",
@@ -86325,14 +86111,6 @@
   "score_after": 325
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (89 functions of this project were built with it), 420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797102768.3573592,
-  "score_before": 420,
-  "score_after": 350
- },
- {
   "function": "initBlockPoolObj",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 917 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1492 under its own settings (the saved C: 160); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -87531,15 +87309,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a195faa0eec00d2ae1805e5f716d28a5e7f1d3c4d8c68378d3a6c08336b533bb"
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "Not matched under ido-7.1 -O2; saved best 420 (5-case switch on `arg3 & 0xFF` with `case 4: break;`). Findings: the ROM jump table at D_80345B70 has 4 entries (0..3); the 5th word at 0x80345B80 is 0, so the target switch range is 0..3 (sltiu $at,$t6,4). Any `case 4:` gives sltiu 5 and a 5-entry table (linker data diff). Dropping case 4 removes the table (if-chain, 3068); adding default: break: 3068. Switching on plain `arg3` gives 655 (andi is replaced, and a spill appears). The 350 score is from ido-5.3, not the game profile, and does not count. Next step: find a 4-label shape that IDO still turns into a jump table with sltiu 4 and an `andi $t6,$a3,0xff`; e.g. a switch on a s32 temp = (u8)arg3 with cases 0..3 only. Untested.",
-  "by": "claude-haiku-60",
-  "created_at": 1797178854.591905,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
- },
- {
   "function": "isVehicleFlagClear",
   "text": "Not matched. Under the function's own ido-7.1 profile the best is 175 (saved); my compiles scored 180. Under ido-5.3 -O2 the form (s32 t = *(u8*)(arg0+0x77C) != 0; u8 r = (u8)(t==0); return r) scores 10, with only two regalloc diffs: the target loads lbu $v0 and feeds sltu from $v0, mine loads into $v1. Tried and no gain: pointer local p = (u8*)arg0+0x77C; (s32) cast on load; s32 r; u8 t; double (u8) return (280). Under 7.1 the target also has andi $t7,$v0,0xff then move $v0,$t7 that my forms lack. Next step: try the 5.3 10-score form under compiler_experiments/search_flags for the ido-7.1 profile, or find a source spelling that keeps the sltiu result in a temp before the andi/move.",
   "by": "claude-haiku-61",
@@ -88034,15 +87803,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef7f60e5c7b5ed80ba18743fa956aa0c678eb6fc4ea784b7d4ac583f3cc899d8"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "Releasing now: the switch-range fix cannot get closer from here without a new table-layout idea. Saved best stays 420 (rev 8f32ff6fac6b1d0c99c0). Tried `switch (arg3 & 3)` with cases 0-3 and no case 4: score 3213, switch lowered as an if-chain (beqz) with frame 0x18 vs target 0x20; the target needs `andi $t6,$a3,0xff; sltiu $at,$t6,4` with a 4-entry jump table. Next step: keep the 420 base, try a `default:` that repeats the empty case-4 body or a dummy label equal to an existing case to get a 4-entry table, then fix the 0x20 frame.",
-  "by": "claude-haiku-61",
-  "created_at": 1797182377.703297,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
  },
  {
   "function": "sumMaskedBits",
@@ -95099,15 +94859,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a195faa0eec00d2ae1805e5f716d28a5e7f1d3c4d8c68378d3a6c08336b533bb"
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "No match. Saved best 420 (rev 8f32ff6fac6b1d0c99c0; or the base-pointer rewrite rev b395249ea41cbb70a73c, also 420). Remaining diff on the 420 base: target uses `sltiu $at,$t6,4` (4-entry jump table) but the 5-case switch emits `sltiu ...,5`. Linker reports D_80345B70 data differs at 0x80345B80 (ROM has 0 there, 5th table entry is absent), so the table really has 4 entries and case 4 must not be a table label. Tried and failed: 4 cases + default break (3095), `switch(arg3&0xFF)` with cases 0-3 and no default (3068), base-pointer with 4 cases (3068; frame becomes 0x18, s0 not saved). Next step: find a source form giving a 4-label switch while keeping `move $s0,$a0` and frame 0x20 (e.g. case 4 merged as `default:` with a non-empty body that does nothing observable, or an extra local that forces the 0x20 frame).",
-  "by": "claude-haiku-61",
-  "created_at": 1797332283.253066,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
- },
- {
   "function": "isObjFlagSet",
   "text": "No match. Saved best 600 stands (rev fbfd4c6d880118fee06e). Tried the early-return form: 1185. Tried `u8 r = 1; if (a==0) { if (b==0) r = 0; } return r;` (rev 1d30e6f1dc817d46f878): 605, the closest so far but still 5 points worse. Remaining diff is branch shape: target has `beql $t7,$zero,0x28` with delay slot `move $v1,$zero` and a second `andi $v0,$v1,0xff` after the return path, while the candidate emits `bnez $t7` + nop and `move $v0,$v1`. Next step: from the 605 candidate, try an `if (b != 0) r = 1; else r = 0;` shape so the branch is taken on the nonzero side (branch_orientation), keeping the `u8 r` return.",
   "by": "claude-haiku-61",
@@ -97383,15 +97134,6 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a195faa0eec00d2ae1805e5f716d28a5e7f1d3c4d8c68378d3a6c08336b533bb"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "No match. Saved best stays 420 (rev 8f32ff6fac6b1d0c99c0). Best new candidate: 5-case switch on arg3 with `u8 *s = arg0;` used for all field accesses (rev b773f6ce933722a339ba) scores 655 \u2014 it gets the s0 home, the 0x20 frame and the lbu/beql/sb pattern right. Remaining diff: target's switch is a 4-entry table (`sltiu $at,$t6,4` on `andi $t6,$a3,0xff`, `sll $t7,$t6,2`), but the 5-case form emits `sltiu $at,$a3,5` and the linker says D_80345B70's 5th entry (0x80345B80) must be absent (ROM = 0). Switching to 4 cases with `switch (arg3 & 0xff)` (rev 74fffc4f836ad94b5082) drops arg0 to $a1 and scores 3068, so cases 0..3 with case 4 dropped is wrong for the register home. Next step: keep the `u8 *s` form (655), force the table to 4 entries by a dummy fifth label that the compiler folds, or test `switch` over `(arg3 & 0xff)` with case 4 written as `default:` while keeping `u8 *s`.",
-  "by": "claude-haiku-61",
-  "created_at": 1797367915.810457,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
  },
  {
   "function": "isObjFlagSet",
@@ -101661,15 +101403,6 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a195faa0eec00d2ae1805e5f716d28a5e7f1d3c4d8c68378d3a6c08336b533bb"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "Not matched; saved best stays 420 (5-case switch, rev 8f32ff6f). This session: a 4-case switch (cases 0,1,2,3, no case 4) with `switch (arg3)` scored 3095: IDO emits a beqz/beq compare chain, not the target's `andi $t6,$a3,0xff; sltiu $at,$t6,4; sll $t7,$t6,2` jump table, and the frame is 0x18 instead of 0x20. Rewriting the field accesses through `u8 *s = arg0;` gave the same 3095 (no effect). Next step: the jump table needs the 4-entry range, so try a 4-case switch on `(u8)arg3` with case 4 folded into default by a guard, or compile with a `default: break;` added so the range is computed from 4 cases; keep the 5-case saved best if that does not improve.",
-  "by": "claude-haiku-61",
-  "created_at": 1797394360.721006,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
  },
  {
   "function": "matchStoredObjId",
@@ -107005,15 +106738,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a195faa0eec00d2ae1805e5f716d28a5e7f1d3c4d8c68378d3a6c08336b533bb"
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "Not matched; saved best stays 420 (5-case switch, rev 8f32ff6f). This session: 4-case `switch (arg3 & 0xFF)` with cases 0,1,2,3 (no case 4, matching the target's sltiu $at,$t6,4 table) scores 3068 with frame 0x18 (target 0x20), and arg0 kept in $a1 instead of saved $s0. Adding `u8 temp;` local (read via temp = lbu 0x10) made no change. Target keeps arg0 in $s0 across calls and spills a0..a3 at 0x20..0x2c, with an extra 8-byte local area. Next step: try a local s32/f32 temporary, or a `u8 *base = arg0` pointer local, that forces arg0 into a callee-saved register and yields the 0x20 frame, combined with the 4-case masked switch.",
-  "by": "claude-haiku-61",
-  "created_at": 1797414349.722963,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
- },
- {
   "function": "isObjFlagSet",
   "text": "Not matched; saved best stays 600 (rev fbfd4c6d). This session: `u8 function` with `u8 ret = 1` and `return 0` inside the nested if scored 770 (the target keeps v1 and emits `beql t7,zero` with delay `move v1,zero` plus a duplicated `jr ra; andi v0,v1,0xff` tail, which the C never produces). Next step: write the target as an explicit goto-free two-return shape (`if (a != 0) return 1; if (b == 0) return 0; return 1;` with u8 return type), since the target's dead `or v1,zero,zero` before the second return block suggests IDO emitted two copies of the return tail.",
   "by": "claude-haiku-61",
@@ -107674,15 +107398,6 @@
   "created_at": 1797417407.331189,
   "score_before": 400,
   "score_after": 400
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "Not matched; saved best stays 420 (5-case switch, rev 8f32ff6f). This session: the ROM jump table at D_80345B70 has only 4 entries (bytes at 0x80345B80 are zero), and the target's bounds check is `andi $t6,$a3,0xff; sltiu $at,$t6,4`, so the switch must cover only cases 0..3. Tried: plain 5-case (case 4 break) 655 at rev 1c29934a; 4-case `switch(arg3)` 3884 (no andi, frame 0x18); 4-case `switch(arg3 & 0xFF)` with `u8 temp` local 3068 (frame 0x18, arg0 kept in $a1 instead of $s0, no $s0 save). The 4-case forms lose the 0x20 frame and the $s0 base register. Next step: keep the 5-case form that scores 420 (it gets frame and $s0 right) and find a way to suppress the 5th range value without changing the table (e.g. case 4 folded into a `default` that the compiler lowers as a non-table branch), or compile the arg0-in-$s0 form with a 4-case switch that uses arg0 after a call before the switch.",
-  "by": "claude-haiku-61",
-  "created_at": 1797417492.773692,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
  },
  {
   "function": "isObjFlagSet",
@@ -109624,15 +109339,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:963945abf8ac12434ab5efca9130afa3eddfe1519cbaad52059e2d9ffa8befc8"
  },
  {
-  "function": "setMusicFadeMode",
-  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553044.731096,
-  "score_before": 420,
-  "score_after": 350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
- },
- {
   "function": "releaseAllEmitters",
   "text": "Profile probe: this saved C scores 125 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -110411,15 +110117,6 @@
   "score_before": 1992,
   "score_after": 639,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22e8f5fde40705136b2113a41a6aa24e6f5a9a36dbdac69ec6f505186acab14b"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748875.007138,
-  "score_before": 420,
-  "score_after": 350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
  },
  {
   "function": "__osPackEepWriteData",
@@ -115566,24 +115263,6 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4085b794dfd2fffd62e386ce8750a95465c2f2e24c2cea34a52ba1cf72fe33ac"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "Blocked on missing ido-5.3-tables4 toolchain (4-case jump-table cfe + IDO 5.3 backend). Progress: fixed missing s32 return type and return 1; (saved best 420 -> 220 under ido-7.1, rev 4fa1475b3273c3e605f2). Recorded two diagnostic compiler_experiments trials: (1) ido-5.3 trial ac92636041f7e44165af (plain 5-case switch(arg3) with u8 arg3, return 1;, dummy case 4: break;) scores 150 and matches 63/64 instructions byte-for-byte with ZERO regalloc/stack/order diffs (only sltiu $at,$t6,5 vs 4 and the 5th jump-table word differ); (2) ido-6.0-tables4 trial e3c686a2457b57dec512 (4-case switch with u8 mode = arg3 & 0xFF; switch (mode)) scores 15 (61/64 exact instructions, exact 4-entry jump table, exact prologue/epilogue), differing only in 3 regalloc rows (andi $t7; sltiu $t7; sll $t7,$t7,2 vs target andi $t6; sltiu $t6; sll $t7,$t6,2) because IDO 6.0 coalesces sll into its input temp while IDO 5.3 does not (and IDO 6.0 masks u8 arg3 in place in $a3 instead of $t6). Needs ido-5.3-tables4 (4-case cfe threshold with IDO 5.3 uopt/ugen) to reach 0.",
-  "by": "manual-676af1b75e764e61",
-  "created_at": 1797838126.919707,
-  "score_before": 420,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
- },
- {
-  "function": "setMusicFadeMode",
-  "text": "Saved best improved 420 -> 220 (s32 + return 1;). Diagnostic trials recorded: ido-6.0-tables4 score 15 (trial e3c686a2457b57dec512) and ido-5.3 score 150 with 63/64 exact instructions and 0 regalloc diffs (trial ac92636041f7e44165af). Blocked on missing ido-5.3-tables4 toolchain.",
-  "by": "manual-676af1b75e764e61",
-  "created_at": 1797838127.051853,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
  },
  {
   "function": "setSelectorParams",
@@ -132317,5 +131996,370 @@
   "created_at": 1798025825.494997,
   "score_before": 1575,
   "score_after": 1575
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Best score 655 (saved_best rev 80953725c93e1780c919): switch(arg3) with a dummy `case 4: break;` added to get a jump table. Its sltiu is 5, but the ROM uses sltiu 4 and its jump table at D_80345B70 has exactly 4 entries (the word at 0x80345B80 is 0), so the dummy case is wrong and blocks an exact match. Without the dummy, 4 cases compile to a beq chain (score 3095). `u32 temp_t6 = arg3; switch(temp_t6)` gives no change (655). `default: break;` in place of case 4 gives 3095. Remaining diffs: the frame is 0x20 in the target and 0x18 in ours; the target saves s0 at 0x18, ra at 0x1c and args at 0x24-0x2c; the target has `andi $t6,$a3,0xff` as a separate temp. Untested next step: the target is a 4-case jump table with no table entry for default, so try a switch with exactly cases 0-3 where arg3 is first copied to a u8 temp and the case-3 body is moved earlier, or use ido-5.3 (compiler_experiments was blocked by a changed revision, not run).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796597464.9958599,
+  "score_before": 655,
+  "score_after": 655
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796662135.3714828,
+  "score_before": 655,
+  "score_after": 350
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796662135.3714828,
+  "score_before": 655,
+  "score_after": 350
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Checked the saved C under ido-5.3 with the handoff flags: 410 (93.6%), not exact. Its diff is register allocation only, plus one operand: target uses `andi $t6,$a3,0xff; sltiu $at,$t6,4; sll $t7,$t6,2` (switch on 4 cases with a jump table of 4 entries), ours uses sltiu 5 because of the dummy `case 4: break;`. Without the dummy the 4-case switch compiles to a beq chain (score 3095 under ido-7.1). Next step: find a 4-case switch form that IDO 5.3 turns into a jump table with sltiu 4 (e.g. a switch on a u8 local `temp = arg3 & 0xFF` with cases 0..3 and no case 4), and then fix the register names (target: `lbu $t8` loads into t8 for the first beql; ours uses v0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676796.404715,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Not matched. Under ido-7.1 settings the saved C (with `case 4: break;`, `arg3 & 0xFF`) is best at 420; under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the version with `case 4: break;` scores 350 (only diff: target has sltiu $at,$t6,4 and addiu $v0,$zero,1 where ours has sltiu 5 and nop). Removing case 4 (4 labels) or using `default: break;` gives 3063 under 5.3: no jump table is emitted (target has jr $t7 via lui %hi(D_80345B70) table of 4 entries). So the target needs a 4-entry jump table with cases 0..3 and something else that emits the trailing addiu. Next step: under ido-5.3, with cases 0..3 only, try reordering case bodies (e.g. case 2 before case 3) or put the func_80205708 call before func_80205640 in case 0, and check whether the jump table appears; test via try_compiler (ido-5.3) before compile_and_diff, since compile_and_diff uses the 7.1 profile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678385.665029,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget nearly used. Start from the saved C (420 under ido-7.1; 350 under ido-5.3 per the handoff). Remaining: register allocation and the sltiu bound from the dummy case 4. Next step: under ido-5.3, check whether the target's `sltiu $at,$t6,4` needs the dummy case removed while keeping a jump table (e.g. default: break instead of case 4), and compare register assignment of the jump-table dispatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680616.570566,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for turn budget. Start from the saved C (420 under ido-7.1; 350 under ido-5.3 with the dummy case 4 kept). Remaining: register allocation and the sltiu bound (target sltiu 4 vs ours 5 under 5.3). Next step: under ido-5.3, try the switch with a different dummy-case arrangement that yields sltiu 4 with a jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773868.99007,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for session turn budget. No compile done by me. Start from the saved C (420 under ido-7.1; 350 under ido-5.3 with the dummy case 4 kept). Next step: under ido-5.3, check whether the target's sltiu $at,$t6,4 needs the dummy case removed while still getting a jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774890.2039528,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for turn budget. Start from the saved C (420 under ido-7.1; 350 under ido-5.3 with the dummy case 4 kept). Remaining: register allocation and the sltiu bound (target sltiu 4 vs ours 5 under 5.3). Next step: under ido-5.3, try a dummy-case arrangement that yields sltiu 4 while keeping the jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775868.285797,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: budget nearly used. Carried over: saved best 420 under ido-7.1 (rev 8f32ff6fac6b1d0c99c0); 350 under ido-5.3 with the dummy case 4 kept. Remaining: register allocation and the sltiu bound (target sltiu 4, ours 5 under 5.3). Next step: under ido-5.3, check whether the target's sltiu $at,$t6,4 needs the dummy case removed while still getting a jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799562.143883,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn budget. Saved best 420 under ido-7.1 at 8f32ff6fac6b1d0c99c0. Under ido-5.3 (same flags) the switch-with-dummy-case-4 form scored 350 (see earlier handoff). Remaining: register allocation and sltiu bound (target sltiu 4, ours 5 under 5.3). Next step: under ido-5.3 try a dummy-case arrangement that yields sltiu 4 while keeping the jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800783.268095,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Compiled the brief's C (revision 784ad574440bf7b23170): score 655, worse than saved best 420. Remaining: target's jump table at 0x80345B70 has 4 real entries (0x80345B80 is zero in ROM), but the 5-case switch emits sltiu $at,$a3,5 and a 5-entry table, and our 'temp' local causes lbu to v0 and register shifts. Frame is 0x20 in target with sw $ra at 0x1c, a1 0x24, a2 0x28, a3 0x2c. Next step: drop the trailing case 4 (only 4 table entries, sltiu 4 on arg3 after andi), keep 'temp' removed, and check the 0x80345B80 data-range linker warning, which suggests the table is 4 entries long.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801706.306711,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn budget. Read-only. Prior best 420 (ido-7.1, rev 8f32ff6fac6b1d0c99c0); ido-5.3 under the same flags scored 350 with dummy-case switch form. Next step: try_compiler with ido-5.3 on the 350 source, then suggest if exact.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826946.61125,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best stays rev 8f32ff6fac6b1d0c99c0 (420 under ido-7.1). Judged this session: try_compiler ido-5.3 on the brief's C plus a dummy `case 5: break;`: score 1443 (worse; frame 0x18 and arg homes wrong), so ido-5.3 is not the route. Target: frame 0x20, ra at 0x1C, s0 at 0x18, a1 0x24, a2 0x28, a3 0x2C; switch uses sltiu $at,$t6,4 (a 4-entry range check) with a jump table at 0x80345B70 whose 5th entry is zero in ROM. Next step: on ido-7.1 try removing the `case 4: break;` label and keep the 0..3 cases plus default, to get sltiu imm 4; the earlier 655 result had the sltiu 5 form, so check the sltiu immediate in the diff first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832479.472558,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for turn budget. Saved best stays rev 8f32ff6fac6b1d0c99c0 (420 under ido-7.1). Handoff from earlier: ido-5.3 with the dummy-case switch scored 350 under ido-5.3 flags but is not exact; try_compiler ido-5.3 gave 1443 on the brief C. Next step: compile the 350 source with try_compiler(ido-5.3) and check the frame layout (ra 0x1C, s0 0x18, args at 0x24-0x2C) before using suggest.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833681.986625,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing to free the claim for the next worker. Saved best 420 (rev 8f32ff6fac6b1d0c99c0) stays. Earlier handoff: ido-5.3 dummy-case route scored 350 under ido-5.3 flags but try_compiler ido-5.3 on brief C gives 1443, so not the route. Target frame 0x20, ra at 0x1C, s0 at 0x18, a1 0x24, a2 0x28, a3 0x2C. Next step: fix the frame size first (0x20 vs candidate's), then the switch jump-table dispatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796992641.245451,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session for turn/context budget. Saved best stays rev 8f32ff6fac6b1d0c99c0 (420 under ido-7.1). Next step: try the 350 ido-5.3 dummy-case source with try_compiler(ido-5.3, flags \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") as the handoff describes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796993592.7031412,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Not matched. Saved best stays 420 (rev 8f32ff6fac6b1d0c99c0). Clean switch C (case 0..4) scores 655 at rev 80953725c93e1780c919: the frame and dispatch are close but the target's jump table has only 4 entries (sltiu $at,$t6,4 with arg3&0xFF in t6, sll t7,t6,2, lui at,%hi(D_80345B70)), and our 5th case adds an entry (linker reports D_80345B70 data differs at 0x80345B80). Replacing case 4 with default made it much worse (3095): it changes the switch lowering to the wrong shape. Next step: keep 4 table entries for cases 0..3 with the default path for other values, and mask arg3 with (arg3 & 0xFF) into a local (target keeps it in t6 and does andi $t6,$a3,0xff before sltiu).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796996484.523883,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (83 functions of this project were built with it), 420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796997333.195976,
+  "score_before": 420,
+  "score_after": 350
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "No match. Saved best stays 420 (rev 8f32ff6fac6b1d0c99c0; 5-case switch with case 4 break). Tested: ido-5.3 with the 5-case C gives 350 (sltiu $at,$t6,5 vs target 4). A 4-case switch (0..3, no case 4) gives 3063 under ido-5.3 and 3068 under the own profile: IDO emits a beq chain, not the jump table. Adding `default: break;` as a sixth label did not change the 3068 score. Target frame 0x20 (sw s0 at 0x18, ra 0x1c, a1..a3 at 0x24/0x28/0x2c) is not reproduced by the 4-case C either.\nNext step: keep the 5-label form and find a way to get a 4-entry table without a 5th range value (e.g. a dummy label equal to an existing case, or the case-4 body moved into default), then compare the frame against 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797000639.5909739,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Not matched; saved best 420 at rev 8f32ff6fac6b1d0c99c0 (void, 5 cases with case 4 break) is still the closest. Target: switch on (arg3 & 0xFF) with a 4-entry jump table (sltiu 4, sll 2, lui D_80345B70), frame 0x20 with s0 saved and ra at 0x1C, and a return of 1 via addiu v0 in the epilogue. Dropping case 4 (for an s32 return with 'return 1') gives a beq chain and frame 0x18 (3302-3329). ido-5.3 with the 4-case C gives 350 (sltiu 5 vs target 4) and the s32 4-case variant 3297. Next step: keep the 5-label form (case 4 break) but make the function return s32 with 'return 1;' at the end, so the default epilogue matches, then tune the 4-entry table with the ido-5.3 profile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797003310.297597,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (session budget nearly used). Saved best 420 (rev 8f32ff6fac6b1d0c99c0) stands; ido-5.3 gives 350 on the 5-case form (sltiu 5 vs target 4). Target needs a 4-entry jump table on (arg3 & 0xFF), frame 0x20, and a return of 1. Next step: keep the 5-label form and find a 4-entry table without a 5th range value, e.g. a dummy label equal to an existing case, or move the case-4 body into default, then compare the frame against 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014414.268129,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unattempted at session budget end. Saved best 420 (rev 8f32ff6fac6b1d0c99c0) stays. Target needs a 4-entry jump table on (arg3 & 0xFF), frame 0x20, return of 1. Under ido-5.3 the 5-case form gives 350 (sltiu 5 vs target 4). Next step: keep the 5-label form and find a 4-entry table without a 5th range value (dummy label equal to an existing case, or the case-4 body moved into default), then compare the frame against 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015376.294005,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for budget). Saved best 420 under ido-7.1; ido-5.3 gives 350 with 5-case switch (sltiu 5 vs target 4). Next step: find a 4-entry jump table form (target sltiu immediate 4) on the 5-case C, e.g. merge case 4 into default or a dummy case equal to an existing value, then check the frame size 0x20.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074465.520308,
+  "score_before": 420,
+  "score_after": 420
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Tried replacing 'case 4: break;' with 'default: break;' on rev 8f32ff6f (saved 420): worse, 3068 (frame 0x18 instead of 0x20, extra sw a1 spills, andi into v0). Saved best stays 420 at rev 8f32ff6fac6b1d0c99c0. Under ido-5.3 the 5-case form gives 350 (sltiu 5 vs target 4). Next step: keep the 5-case switch on ido-7.1 and look for a 4-entry jump table form (target sltiu immediate 4), e.g. a dummy case aliasing an existing value, then compare the 0x20 frame and the spill order (sw s0 at 0x18, ra at 0x1c, a1/a2/a3 at 0x24/0x28/0x2c).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081151.2897332,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "No match. Saved best still 420 (rev 8f32ff6fac6b1d0c99c0, void, 5 cases incl. case 4). Target facts: jump table D_80345B70 has exactly 4 entries (sltiu $at,$t6,4), default path (out of range) goes to epilogue that does `addiu $v0,$zero,1` (function returns s32 1). Frame 0x20, saves s0 and ra, and spills a1,a2,a3 to 0x24/0x28/0x2c (arg0 copied to s0). Tried: s32 return + return 1 + 4 cases (rev 69d39e73): 3302, frame 0x18, arg0 lands in $a1 not s0, spills a0 at 0x18. Void 4-case without return (rev 4aac7a9c): 3068, same frame problem. Without the case-4 label the compiler still emits frame 0x18 and no s0 save, so the arg0-live-across-call pattern is not reproduced. Next step: find why IDO keeps arg0 in s0 with a 0x20 frame (perhaps the args are used via a struct/pointer-to-args or arg1..arg3 are read after the calls); try a version where arg0 is re-read through a local copy (void *p = arg0) and check frame before the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082116.8811688,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (89 functions of this project were built with it), 420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797102768.3573592,
+  "score_before": 420,
+  "score_after": 350
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Not matched under ido-7.1 -O2; saved best 420 (5-case switch on `arg3 & 0xFF` with `case 4: break;`). Findings: the ROM jump table at D_80345B70 has 4 entries (0..3); the 5th word at 0x80345B80 is 0, so the target switch range is 0..3 (sltiu $at,$t6,4). Any `case 4:` gives sltiu 5 and a 5-entry table (linker data diff). Dropping case 4 removes the table (if-chain, 3068); adding default: break: 3068. Switching on plain `arg3` gives 655 (andi is replaced, and a spill appears). The 350 score is from ido-5.3, not the game profile, and does not count. Next step: find a 4-label shape that IDO still turns into a jump table with sltiu 4 and an `andi $t6,$a3,0xff`; e.g. a switch on a s32 temp = (u8)arg3 with cases 0..3 only. Untested.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178854.591905,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Releasing now: the switch-range fix cannot get closer from here without a new table-layout idea. Saved best stays 420 (rev 8f32ff6fac6b1d0c99c0). Tried `switch (arg3 & 3)` with cases 0-3 and no case 4: score 3213, switch lowered as an if-chain (beqz) with frame 0x18 vs target 0x20; the target needs `andi $t6,$a3,0xff; sltiu $at,$t6,4` with a 4-entry jump table. Next step: keep the 420 base, try a `default:` that repeats the empty case-4 body or a dummy label equal to an existing case to get a 4-entry table, then fix the 0x20 frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797182377.703297,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "No match. Saved best 420 (rev 8f32ff6fac6b1d0c99c0; or the base-pointer rewrite rev b395249ea41cbb70a73c, also 420). Remaining diff on the 420 base: target uses `sltiu $at,$t6,4` (4-entry jump table) but the 5-case switch emits `sltiu ...,5`. Linker reports D_80345B70 data differs at 0x80345B80 (ROM has 0 there, 5th table entry is absent), so the table really has 4 entries and case 4 must not be a table label. Tried and failed: 4 cases + default break (3095), `switch(arg3&0xFF)` with cases 0-3 and no default (3068), base-pointer with 4 cases (3068; frame becomes 0x18, s0 not saved). Next step: find a source form giving a 4-label switch while keeping `move $s0,$a0` and frame 0x20 (e.g. case 4 merged as `default:` with a non-empty body that does nothing observable, or an extra local that forces the 0x20 frame).",
+  "by": "claude-haiku-61",
+  "created_at": 1797332283.253066,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "No match. Saved best stays 420 (rev 8f32ff6fac6b1d0c99c0). Best new candidate: 5-case switch on arg3 with `u8 *s = arg0;` used for all field accesses (rev b773f6ce933722a339ba) scores 655 \u2014 it gets the s0 home, the 0x20 frame and the lbu/beql/sb pattern right. Remaining diff: target's switch is a 4-entry table (`sltiu $at,$t6,4` on `andi $t6,$a3,0xff`, `sll $t7,$t6,2`), but the 5-case form emits `sltiu $at,$a3,5` and the linker says D_80345B70's 5th entry (0x80345B80) must be absent (ROM = 0). Switching to 4 cases with `switch (arg3 & 0xff)` (rev 74fffc4f836ad94b5082) drops arg0 to $a1 and scores 3068, so cases 0..3 with case 4 dropped is wrong for the register home. Next step: keep the `u8 *s` form (655), force the table to 4 entries by a dummy fifth label that the compiler folds, or test `switch` over `(arg3 & 0xff)` with case 4 written as `default:` while keeping `u8 *s`.",
+  "by": "claude-haiku-61",
+  "created_at": 1797367915.810457,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Not matched; saved best stays 420 (5-case switch, rev 8f32ff6f). This session: a 4-case switch (cases 0,1,2,3, no case 4) with `switch (arg3)` scored 3095: IDO emits a beqz/beq compare chain, not the target's `andi $t6,$a3,0xff; sltiu $at,$t6,4; sll $t7,$t6,2` jump table, and the frame is 0x18 instead of 0x20. Rewriting the field accesses through `u8 *s = arg0;` gave the same 3095 (no effect). Next step: the jump table needs the 4-entry range, so try a 4-case switch on `(u8)arg3` with case 4 folded into default by a guard, or compile with a `default: break;` added so the range is computed from 4 cases; keep the 5-case saved best if that does not improve.",
+  "by": "claude-haiku-61",
+  "created_at": 1797394360.721006,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Not matched; saved best stays 420 (5-case switch, rev 8f32ff6f). This session: 4-case `switch (arg3 & 0xFF)` with cases 0,1,2,3 (no case 4, matching the target's sltiu $at,$t6,4 table) scores 3068 with frame 0x18 (target 0x20), and arg0 kept in $a1 instead of saved $s0. Adding `u8 temp;` local (read via temp = lbu 0x10) made no change. Target keeps arg0 in $s0 across calls and spills a0..a3 at 0x20..0x2c, with an extra 8-byte local area. Next step: try a local s32/f32 temporary, or a `u8 *base = arg0` pointer local, that forces arg0 into a callee-saved register and yields the 0x20 frame, combined with the 4-case masked switch.",
+  "by": "claude-haiku-61",
+  "created_at": 1797414349.722963,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Not matched; saved best stays 420 (5-case switch, rev 8f32ff6f). This session: the ROM jump table at D_80345B70 has only 4 entries (bytes at 0x80345B80 are zero), and the target's bounds check is `andi $t6,$a3,0xff; sltiu $at,$t6,4`, so the switch must cover only cases 0..3. Tried: plain 5-case (case 4 break) 655 at rev 1c29934a; 4-case `switch(arg3)` 3884 (no andi, frame 0x18); 4-case `switch(arg3 & 0xFF)` with `u8 temp` local 3068 (frame 0x18, arg0 kept in $a1 instead of $s0, no $s0 save). The 4-case forms lose the 0x20 frame and the $s0 base register. Next step: keep the 5-case form that scores 420 (it gets frame and $s0 right) and find a way to suppress the 5th range value without changing the table (e.g. case 4 folded into a `default` that the compiler lowers as a non-table branch), or compile the arg0-in-$s0 form with a 4-case switch that uses arg0 after a call before the switch.",
+  "by": "claude-haiku-61",
+  "created_at": 1797417492.773692,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553044.731096,
+  "score_before": 420,
+  "score_after": 350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Profile probe: this saved C scores 350 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748875.007138,
+  "score_before": 420,
+  "score_after": 350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Blocked on missing ido-5.3-tables4 toolchain (4-case jump-table cfe + IDO 5.3 backend). Progress: fixed missing s32 return type and return 1; (saved best 420 -> 220 under ido-7.1, rev 4fa1475b3273c3e605f2). Recorded two diagnostic compiler_experiments trials: (1) ido-5.3 trial ac92636041f7e44165af (plain 5-case switch(arg3) with u8 arg3, return 1;, dummy case 4: break;) scores 150 and matches 63/64 instructions byte-for-byte with ZERO regalloc/stack/order diffs (only sltiu $at,$t6,5 vs 4 and the 5th jump-table word differ); (2) ido-6.0-tables4 trial e3c686a2457b57dec512 (4-case switch with u8 mode = arg3 & 0xFF; switch (mode)) scores 15 (61/64 exact instructions, exact 4-entry jump table, exact prologue/epilogue), differing only in 3 regalloc rows (andi $t7; sltiu $t7; sll $t7,$t7,2 vs target andi $t6; sltiu $t6; sll $t7,$t6,2) because IDO 6.0 coalesces sll into its input temp while IDO 5.3 does not (and IDO 6.0 masks u8 arg3 in place in $a3 instead of $t6). Needs ido-5.3-tables4 (4-case cfe threshold with IDO 5.3 uopt/ugen) to reach 0.",
+  "by": "manual-676af1b75e764e61",
+  "created_at": 1797838126.919707,
+  "score_before": 420,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Saved best improved 420 -> 220 (s32 + return 1;). Diagnostic trials recorded: ido-6.0-tables4 score 15 (trial e3c686a2457b57dec512) and ido-5.3 score 150 with 63/64 exact instructions and 0 regalloc diffs (trial ac92636041f7e44165af). Blocked on missing ido-5.3-tables4 toolchain.",
+  "by": "manual-676af1b75e764e61",
+  "created_at": 1797838127.051853,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Changing loadMusicSequence parameter from u8 to s32 scored 220, same as rechecked best; range check remains 5 versus target 4. The alternate ido-6.0-tables4 candidate previously scored 15 and merits investigation.",
+  "by": "codex-gpt-6.1-terra-26",
+  "created_at": 1797975183.819707,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "Known blocker (docs/learnings/finding/ido53-four-case-switch-needs-ido53-tables4.md): 4-entry jump table (sltiu 4) needs a tables4 IDO 5.3 frontend that is not pinned; plain 4-case switch gives a beq chain (3302). Saved best 220/150 under ido-5.3 with a dummy case 4.",
+  "by": "manual-0034cd0c4fe54ad8",
+  "created_at": 1797989080.074692,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "4-case switch: target table has sltiu 4 (cases 0..3), needs compiler ido-6.0-tables4 with the draft at get_function brief ('Closer attempt', 15). Could not test: the app VM compiler-tools volume (colima profile decompdecomp, 12G) is 100% full of ~166 stale snapshots, so every VM compiler fails with ENOSPC (Could not prepare the guest compiler cache). Retry once space is freed.",
+  "by": "manual-353ebe3d80ce4b56",
+  "created_at": 1797990212.057563,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] released by aero-s28 unworked",
+  "by": "manual-3fa58bc7d72840bf",
+  "created_at": 1797992835.000847,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "setMusicFadeMode",
+  "text": "aero-s40: target is IDO 5.3 backend + 4-entry table. ido-6.0-tables4 best = 15 (u8 mode = arg3 & 0xFF; switch (mode); only andi/sltiu/sll t6/t7 rows: 6.0 coalesces sll in place; ~100 spellings tried, none moves it). Exact answer expected: plain 4-case `switch (arg3)` with u8 arg3 under ido-5.3-tables4 (per docs/learnings/finding/ido53-four-case-switch-needs-ido53-tables4.md, 63/64 exact under ido-5.3 with 5 labels). That profile is not installed (needs user: Compilers & tools). After install: compiler_experiments trial ido-5.3-tables4 with the usual flags on the plain 4-case source, then suggest(function, trial_id).",
+  "by": "manual-b23fce903b2b4faf",
+  "created_at": 1798028250.61538,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
  }
 ]

@@ -3,11 +3,9 @@ void restartMusicSequence(void);
 void stopMusicSequence(void);
 
 s32 setMusicFadeMode(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
-  u8 temp;
-    switch (arg3 & 0xFF) {
+    switch (arg3) {
     case 0:
-        temp = *(u8 *)((s8 *)arg0 + 0x10);
-        if (temp != 0) {
+        if (*(u8 *)((s8 *)arg0 + 0x10) != 0) {
             stopMusicSequence();
         }
         *(u8 *)((s8 *)arg0 + 0x10) = 1;
@@ -34,8 +32,6 @@ s32 setMusicFadeMode(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
         break;
     case 2:
         *(f32 *)((s8 *)arg0 + 0xC) = -0.5f;
-        break;
-    case 4:
         break;
     }
     return 1;
