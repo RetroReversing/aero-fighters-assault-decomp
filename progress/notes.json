@@ -15815,15 +15815,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ef4f27c37c144caaa67e41177d42d4cdae712b81444278671deeae2acd08b53"
  },
  {
-  "function": "func_802450E8",
-  "text": "Not matched. Best stays 4aad83159722a7252a18 (score 6010, frame 0x88 matches). Target: early-return structure with shared epilogue (b .L802452E0 / lw ra) and branch delay slots filled with nop at the first guard (beqz $t6 + nop, not beql). Tried: removing volatile on sp38 (6010 -> 8977 worse), single-exit ret-variable rewrite (12533, much worse, loses early-return shape). Next step: keep the early-return form of the best, and try to make IDO emit beqz+nop at the flag guard (e.g. write the guard as if-block whose body ends in a call with trailing return, or restructure sp38 as non-volatile with the epilogue join).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796672783.247233,
-  "score_before": 6010,
-  "score_after": 6010,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
- },
- {
   "function": "eepromFileRead",
   "text": "Best 75 (98.7%) on revision 80ab9df04c0d5135b207 (uses != (arg1 * 0) in the call-result test). Remaining diff: target computes the /8 quotient into t0 (sra t0,s0,3 / sra t0,at,3 on the bgez split) then andi a1,t0,0xff, and emits lui/addiu a0,D_80280C58 after that; ours emits sra a1 directly and the a0 lui/addiu first. Tried: (u8)(arg1/8) cast (710, worse); signed-divide variants (equal 75, or worse); a separate temp_t0 = arg1/8 local (no effect, still 75). Next step: try the division written as an explicit if/else assigning a temp on both sides (arg1 >= 0 ? arg1 : arg1 + 7) >> 3 with the temp declared at top, or move the D_80280C58 argument to a later statement.",
   "by": "api-claude-haiku-5-5-20",
@@ -32831,14 +32822,6 @@
   "score_after": 311
  },
  {
-  "function": "func_802450E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending session for capacity. Best remains 4aad83159722a7252a18 (score 6010, frame 0x88 matches). Per the brief: target uses early returns with a shared epilogue and nop-filled delay slots at the first guard (beqz + nop, not beql). Tried earlier: dropping volatile on sp38 (8977, worse); single-exit ret rewrite (12533, worse). Next step: keep the early-return shape and rewrite only the first guard as a plain if with the nop delay slot, then compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798724.019836,
-  "score_before": 6010,
-  "score_after": 6010
- },
- {
   "function": "func_8030361C",
   "text": "Best stays revision d3913e69f0afffaa7ffe (score 10). This session: return (temp_t6 != (temp_t7 & 0xFFu)) & 0xFF gives 15; (u8)(temp_t6 != temp_t7) gives 20; swapped comparison operands 170. Register-only residual: target xor $v1,$t6,$t7 then sltu $t8,$zero,$v1; ours puts the xor in $t8. Next step: try a separate s32 temp for the xor result declared after temp_t7, then return (0 < x) & 0xFF, using a u8 cast on the xor only.",
   "by": "api-claude-haiku-5-5-20",
@@ -41996,14 +41979,6 @@
   "score_before": 311,
   "score_after": 311,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ef4f27c37c144caaa67e41177d42d4cdae712b81444278671deeae2acd08b53"
- },
- {
-  "function": "func_802450E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending session for capacity. Best stays 4aad83159722a7252a18 (score 6010). Target shape: early returns with shared epilogue and nop-filled delay slot at first guard (beqz + nop, not beql). Next step: keep the early-return structure, restructure only the first guard to emit beqz with nop delay slot, then re-judge.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823784.4210792,
-  "score_before": 6010,
-  "score_after": 6010
  },
  {
   "function": "initSlotPool",
@@ -53543,15 +53518,6 @@
   "score_after": 311
  },
  {
-  "function": "func_802450E8",
-  "text": "Compiled best 4aad83159722a7252a18 (6010) on this claim. Top mismatch: first guard `if (*(u8*)(arg0+0x65) != 0)` compiles to beql with the lw delay slot filled, target uses beqz + nop (nothing movable in delay slot). Same for `if (ret != 0)` after func_80245710 (beql vs beqz+nop). Tried this claim: (a) empty else{} after first guard -> 6010 (no change); (b) removing `sp38 = &sp60;` pre-assignment -> 6370 (worse); (c) `ret = 0;` inside the sp38->unk18&1 empty block -> 6010 (no change). Target also has sw $a1,0x38($sp) at a later point (sp38 spill is late, after the bne/beq compare chain) and a second copy of the arg setup for func_80244C38. Next step: the target delay slots are nops at each early-return guard, which suggests the guards' bodies are not plain `return ret;` blocks in the source; try writing each guard as `if (ret == 0) { ...rest... } return ret;` shape (single fall-through tail) so the delay slot of the branch is a nop, and check whether the sp38 store moves after the compare. Not explored due to budget.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850595.2873979,
-  "score_before": 6010,
-  "score_after": 6010,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
- },
- {
   "function": "func_80309CC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at end of session on capacity; not worked. Saved best 685 (rev d82d6cb701e09e23420f). Next step: compile the saved revision, then make the loop pointer use t2 with the addiu %lo(D_80100002) at loop top, per earlier handoff.",
   "by": "api-claude-haiku-5-5-20",
@@ -58546,14 +58512,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ef4f27c37c144caaa67e41177d42d4cdae712b81444278671deeae2acd08b53"
  },
  {
-  "function": "func_802450E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending for session capacity. Saved best 4aad83159722a7252a18 (score 6010). Next step: keep the early-return structure, rewrite only the first guard so it emits beqz with a nop delay slot (target shape) instead of beql with the lw filled into the delay slot, then compare the stack/sp38 layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796867675.760384,
-  "score_before": 6010,
-  "score_after": 6010
- },
- {
   "function": "initBlockPoolObj",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending for session capacity. Saved best 362 (c140d81323eaf605ddb9, the do{}while(0) form). Prior notes: the clean rewrite without the sp24 local gives 851 (frame right at 0x28 but spill at 0x20 instead of 0x24, reloads reordered). Removing the do-while wrapper gives 852 (frame 0x38). Next step: keep the do-while and sp24, and move the sp24 spill so it lands at 0x24 (declare sp24 after var_s0 or reorder the swc1 stores) before anything else.",
   "by": "api-claude-haiku-5-5-20",
@@ -63129,14 +63087,6 @@
   "created_at": 1796878664.267405,
   "score_before": 311,
   "score_after": 311
- },
- {
-  "function": "func_802450E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending the session for low effort budget. Saved best 4aad83159722a7252a18 (score 6010). The top mismatch is the first guard: the target uses beqz with a nop delay slot, but the candidate emits beql with the lw filled into the delay slot. Next step: rewrite only the first guard so it compiles to beqz plus nop, then compare the stack layout (sp38 and the sp40/sp60 order).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796878670.994431,
-  "score_before": 6010,
-  "score_after": 6010
  },
  {
   "function": "func_802A0EC0",
@@ -85974,14 +85924,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ef4f27c37c144caaa67e41177d42d4cdae712b81444278671deeae2acd08b53"
  },
  {
-  "function": "func_802450E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session at low effort. Saved best 4aad83159722a7252a18 (6010). Next step: rewrite only the first guard so it emits beqz with a nop delay slot (target shape) instead of beql with the lw in the delay slot, then compare the sp38 stack layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080535.978519,
-  "score_before": 6010,
-  "score_after": 6010
- },
- {
   "function": "func_8030361C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session at low effort. Saved best 313f04ebe155d36190be (score 5). Residual: target stores the andi'd temp (sb $t6) and xors it with the lbu value; ours stores arg1 directly. Next step: try a store through a separate u8 temp declared after the diff, using compile_patch on the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -101197,15 +101139,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
  },
  {
-  "function": "func_802450E8",
-  "text": "Stopping at low effort with no match. Compiled a deliberately partial first-guard stub (rev 18367766d0dfe3351a8a, 11974), which only checks the body start and is not a real candidate; the saved best is 5855 (not my C, the saved 6010 from an earlier claim has since improved). Target is 145 insns with a 0x88 frame and many call sites (func_80245710 x6, __osIdCheckSum, __osCheckPackId, __osRepairPackId, __osPfsSelectBank). Next step: rebuild the full control flow from the target listing first (guard at 0x65 -> beqz/nop shape; then func_80245710 result checks; then sp60/sp40 pack-id branches; then the 0x20-byte copy loop and the field stores at 0x4C/0x58/0x60/0x50/0x5C/0x54/0x64), and only then tune registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797328384.008588,
-  "score_before": 6010,
-  "score_after": 6010,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
- },
- {
   "function": "crossVec3f",
   "text": "No match after 3 compiles this session (scores 1775, 1232, and a repeat). Saved best 690 remains the best; the 0x30 frame needs the unused-padding trick the saved candidate already uses, and register order does not follow from the frame yet. Handing off for a fresh look at the frame and load order.",
   "by": "claude-haiku-61",
@@ -108607,15 +108540,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
  },
  {
-  "function": "func_802450E8",
-  "text": "(claude-haiku-61, session 2) Best saved draft rev 6b02a07f6304 scores 5855 (54.6%); it is still the start. Remaining mismatches are branch shape in the first guard: target uses `beqz` with a nop delay slot, the candidate uses `beql` with the lw in the slot. Same on the `ret != 0` guard after func_80245710 and the `else if` guard. The `if (ret == 0) return 0;` restructure (branch_orientation repair) scored 6070, worse. Next step: write the guards so the then-block is a call-free return path, or use a volatile sp38 pattern to force plain beqz, and compare the sp38 stack slot at 0x38.",
-  "by": "claude-haiku-61",
-  "created_at": 1797394221.185373,
-  "score_before": 6010,
-  "score_after": 5855,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
- },
- {
   "function": "findTableEntryById",
   "text": "[Released without compiling it once; notes not checked by a compile.] (claude-haiku-61, session 2) No improvement; saved best rev 817ead280df4 stays at 425 (91.3%). try_local_repairs (6 variants): signedness 815, declaration_order 425 (no change), branch_orientation 1440, sum_shape 425, reused_counter_split_scope 525, reused_temp_split 425. The remaining diff is register roles only: target loads n into $a3 (lw $a3,0x300($a0)) with the mask in $v0 and the scan pointer in $t0; the candidate loads n into $v0. Next step: declare n with a different live range (for example load it into a separate s32 after the mask is computed) so IDO assigns $a3 to n.",
   "by": "claude-haiku-61",
@@ -113152,15 +113076,6 @@
   "created_at": 1797409500.375307,
   "score_before": 639,
   "score_after": 639
- },
- {
-  "function": "func_802450E8",
-  "text": "Still 5855 (54.6%). Branch shape mismatch: target uses beqz+nop on the 0x65 guard, the ret!=0 guard and the else-if guard; candidate emits beql with lw in the delay slot. Rewriting the guards (branch_orientation, assignment-in-if) did not change the shape. Untested: pointer-typed arg0 for the first guard, or a different local declaration order to change how IDO schedules the delay slot.\ntry_local_repairs branch_orientation (if (ret == 0) return 0 restructure); compile_patch on first guard using ret = assignment inside if\nbranch_orientation variant 6070 (worse); compile_patch variant unchanged at 5855 with the same beql/lw-in-slot shape",
-  "by": "claude-haiku-61",
-  "created_at": 1797409532.314469,
-  "score_before": 5855,
-  "score_after": 5855,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
  },
  {
   "function": "func_802C9108",
@@ -131899,5 +131814,99 @@
   "score_before": 40,
   "score_after": 0,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "func_802450E8",
+  "text": "Not matched. Best stays 4aad83159722a7252a18 (score 6010, frame 0x88 matches). Target: early-return structure with shared epilogue (b .L802452E0 / lw ra) and branch delay slots filled with nop at the first guard (beqz $t6 + nop, not beql). Tried: removing volatile on sp38 (6010 -> 8977 worse), single-exit ret-variable rewrite (12533, much worse, loses early-return shape). Next step: keep the early-return form of the best, and try to make IDO emit beqz+nop at the flag guard (e.g. write the guard as if-block whose body ends in a call with trailing return, or restructure sp38 as non-volatile with the epilogue join).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796672783.247233,
+  "score_before": 6010,
+  "score_after": 6010,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
+ },
+ {
+  "function": "func_802450E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending session for capacity. Best remains 4aad83159722a7252a18 (score 6010, frame 0x88 matches). Per the brief: target uses early returns with a shared epilogue and nop-filled delay slots at the first guard (beqz + nop, not beql). Tried earlier: dropping volatile on sp38 (8977, worse); single-exit ret rewrite (12533, worse). Next step: keep the early-return shape and rewrite only the first guard as a plain if with the nop delay slot, then compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798724.019836,
+  "score_before": 6010,
+  "score_after": 6010
+ },
+ {
+  "function": "func_802450E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending session for capacity. Best stays 4aad83159722a7252a18 (score 6010). Target shape: early returns with shared epilogue and nop-filled delay slot at first guard (beqz + nop, not beql). Next step: keep the early-return structure, restructure only the first guard to emit beqz with nop delay slot, then re-judge.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823784.4210792,
+  "score_before": 6010,
+  "score_after": 6010
+ },
+ {
+  "function": "func_802450E8",
+  "text": "Compiled best 4aad83159722a7252a18 (6010) on this claim. Top mismatch: first guard `if (*(u8*)(arg0+0x65) != 0)` compiles to beql with the lw delay slot filled, target uses beqz + nop (nothing movable in delay slot). Same for `if (ret != 0)` after func_80245710 (beql vs beqz+nop). Tried this claim: (a) empty else{} after first guard -> 6010 (no change); (b) removing `sp38 = &sp60;` pre-assignment -> 6370 (worse); (c) `ret = 0;` inside the sp38->unk18&1 empty block -> 6010 (no change). Target also has sw $a1,0x38($sp) at a later point (sp38 spill is late, after the bne/beq compare chain) and a second copy of the arg setup for func_80244C38. Next step: the target delay slots are nops at each early-return guard, which suggests the guards' bodies are not plain `return ret;` blocks in the source; try writing each guard as `if (ret == 0) { ...rest... } return ret;` shape (single fall-through tail) so the delay slot of the branch is a nop, and check whether the sp38 store moves after the compare. Not explored due to budget.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850595.2873979,
+  "score_before": 6010,
+  "score_after": 6010,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
+ },
+ {
+  "function": "func_802450E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending for session capacity. Saved best 4aad83159722a7252a18 (score 6010). Next step: keep the early-return structure, rewrite only the first guard so it emits beqz with a nop delay slot (target shape) instead of beql with the lw filled into the delay slot, then compare the stack/sp38 layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796867675.760384,
+  "score_before": 6010,
+  "score_after": 6010
+ },
+ {
+  "function": "func_802450E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending the session for low effort budget. Saved best 4aad83159722a7252a18 (score 6010). The top mismatch is the first guard: the target uses beqz with a nop delay slot, but the candidate emits beql with the lw filled into the delay slot. Next step: rewrite only the first guard so it compiles to beqz plus nop, then compare the stack layout (sp38 and the sp40/sp60 order).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796878670.994431,
+  "score_before": 6010,
+  "score_after": 6010
+ },
+ {
+  "function": "func_802450E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session at low effort. Saved best 4aad83159722a7252a18 (6010). Next step: rewrite only the first guard so it emits beqz with a nop delay slot (target shape) instead of beql with the lw in the delay slot, then compare the sp38 stack layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080535.978519,
+  "score_before": 6010,
+  "score_after": 6010
+ },
+ {
+  "function": "func_802450E8",
+  "text": "Stopping at low effort with no match. Compiled a deliberately partial first-guard stub (rev 18367766d0dfe3351a8a, 11974), which only checks the body start and is not a real candidate; the saved best is 5855 (not my C, the saved 6010 from an earlier claim has since improved). Target is 145 insns with a 0x88 frame and many call sites (func_80245710 x6, __osIdCheckSum, __osCheckPackId, __osRepairPackId, __osPfsSelectBank). Next step: rebuild the full control flow from the target listing first (guard at 0x65 -> beqz/nop shape; then func_80245710 result checks; then sp60/sp40 pack-id branches; then the 0x20-byte copy loop and the field stores at 0x4C/0x58/0x60/0x50/0x5C/0x54/0x64), and only then tune registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797328384.008588,
+  "score_before": 6010,
+  "score_after": 6010,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
+ },
+ {
+  "function": "func_802450E8",
+  "text": "(claude-haiku-61, session 2) Best saved draft rev 6b02a07f6304 scores 5855 (54.6%); it is still the start. Remaining mismatches are branch shape in the first guard: target uses `beqz` with a nop delay slot, the candidate uses `beql` with the lw in the slot. Same on the `ret != 0` guard after func_80245710 and the `else if` guard. The `if (ret == 0) return 0;` restructure (branch_orientation repair) scored 6070, worse. Next step: write the guards so the then-block is a call-free return path, or use a volatile sp38 pattern to force plain beqz, and compare the sp38 stack slot at 0x38.",
+  "by": "claude-haiku-61",
+  "created_at": 1797394221.185373,
+  "score_before": 6010,
+  "score_after": 5855,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
+ },
+ {
+  "function": "func_802450E8",
+  "text": "Still 5855 (54.6%). Branch shape mismatch: target uses beqz+nop on the 0x65 guard, the ret!=0 guard and the else-if guard; candidate emits beql with lw in the delay slot. Rewriting the guards (branch_orientation, assignment-in-if) did not change the shape. Untested: pointer-typed arg0 for the first guard, or a different local declaration order to change how IDO schedules the delay slot.\ntry_local_repairs branch_orientation (if (ret == 0) return 0 restructure); compile_patch on first guard using ret = assignment inside if\nbranch_orientation variant 6070 (worse); compile_patch variant unchanged at 5855 with the same beql/lw-in-slot shape",
+  "by": "claude-haiku-61",
+  "created_at": 1797409532.314469,
+  "score_before": 5855,
+  "score_after": 5855,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
+ },
+ {
+  "function": "func_802450E8",
+  "text": "Matched with func_80056330 in HEXEN's C under its own profile, ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797986703.549931,
+  "score_before": 4155,
+  "score_after": 0,
+  "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:a3c6beba64e457d54a32e239449276c5ad0d22f6c9032391dad2965fa6ac6336"
  }
 ]
