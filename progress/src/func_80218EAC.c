@@ -28,6 +28,7 @@ u16 func_80218EAC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         var_fs0 = arg4;
     }
     sp50 = arg9 - arg8;
+    sp4C = arg10 - arg11;
     temp_fa0 = 0.25f * sp50;
     if (arg5 < arg7) {
         var_fs1 = arg5;
@@ -38,7 +39,6 @@ u16 func_80218EAC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
     }
     temp_ft4 = 2.0f * temp_fa0;
     var_fv0 = -temp_fa0;
-    sp4C = arg10 - arg11;
     var_v0 = 0;
     temp_fa1 = 0.25f * sp4C;
     var_fv1 = -temp_fa1;

@@ -11319,14 +11319,6 @@
   "score_after": 6402
  },
  {
-  "function": "func_80218EAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Declare func_802190E8 with its real prototype before compiling. The draft's float/u16 mix in the return expression is suspect; start from the draft's loop structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655134.752491,
-  "score_before": 1410,
-  "score_after": 1410
- },
- {
   "function": "appendGfxWindowSetup",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. The draft is a display-list builder (F3D command words, osVirtualToPhysical). Declare D_80274388 and D_8024E858 as extern s32 before compiling. The draft's do/while(0) wrappers and dummy labels are likely artifacts to remove. Note that a closer ido-5.3 profile was recorded (score 1240) but not verified.",
   "by": "api-claude-haiku-5-5-20",
@@ -30476,15 +30468,6 @@
   "score_after": 5942
  },
  {
-  "function": "func_80218EAC",
-  "text": "Compiled the handoff candidate (score 1301, 90.9%). Target frame is 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34; candidate has all of these 8 bytes higher (sdc1 f24 at 0x30, sw ra at 0x3c), so the locals block is 8 bytes too big. Target also spills a2/a3 to 0x98/0x9c; candidate spills a2 to 0x98 and a3 to 0x9c too but in a different order. Tried removing the unused-looking sp5A/sp58 locals and their assignments: no change in score (1301). Not tried: changing the temp/var_fv0 spill pattern (candidate has swc1 at 0x58/0x40 vs target 0x50/0x38). Next step: remove the 'temp' local and recompute var_fv0 directly, to see if the spill slots shrink by 8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791165.384993,
-  "score_before": 1301,
-  "score_after": 1301,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
- },
- {
   "function": "appendGfxWindowSetup",
   "text": "Not matched. Clean rewrite (Gfx {u32 w0,w1} with D_80273B90 as Gfx*, 15 display-list blocks in order E7/0, B9/0F0A4000, E7/0, BA001402/300000, E7/0, F7/FFFCFFFC, E7/0, FF10013F/vtop(D_80274388), E7/0, computed F6 word from Rec fields fA/fC and f8/fE with (0xF0-x)&0x3FF<<2, E7/0, FF10013F/vtop(D_8024E858), E7/0, BA001402/100000, E7/0) compiles but scores 5467: the target frame is 0x50 (ra at 0x14, arg0 at 0x50, spills at 0x2C/0x1C/0x4C) while mine is 0x30. Tried `*(&arg0)` to force the arg0 home and a `Rec *sp4C = t5` live across the first jal: frame unchanged. Next step: find what makes a 4-byte slot at 0x4C (maybe a dummy `void *` local assigned before the first jal and read after, plus a second spill); the old saved-best candidate (788) used do{}while(0) wrappers and dummy labels, which may be needed for scheduling. Next step: recover saved_best and compile try_local_repairs on stack-layout families.",
   "by": "api-claude-haiku-5-5-20",
@@ -39670,15 +39653,6 @@
   "score_before": 5987,
   "score_after": 5987,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
-  "function": "func_80218EAC",
-  "text": "Not matched. Saved best 1301 (87.6-91% range). My trial (revision eb54138a48e9700f56b5, score 1768) dropped sp5A/sp58 and changed the return to (s32)(u16)(...); it is worse. Target frame is 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, and spills a2 at 0x98, a3 at 0x9c. Candidate is consistently 8 bytes too high in the locals block (sdc1 f24 at 0x30, sw ra at 0x3c), and the swc1 temps at 0x58/0x50/0x40 are off by 8. Register differences: target has var_a0/var_a1 in a0/a1 (move a0,zero) while candidate puts them in a2/a3. Next step: start from saved_best, remove one 8-byte local (likely the sp5A/sp58 pair, but keep the return expression identical to the saved one) and check whether the frame becomes 0x90; then try swapping var_a0/var_a1 declaration order so they land in a0/a1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817425.90351,
-  "score_before": 1301,
-  "score_after": 1301,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
  },
  {
   "function": "appendGfxWindowSetup",
@@ -51144,14 +51118,6 @@
   "score_after": 5942
  },
  {
-  "function": "func_80218EAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. Restore the saved best (1301, 90.9%) rather than the inherited candidate; trial eb54138a (1768) dropped sp5A/sp58 and was worse. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, spills a2/a3 at 0x98/0x9c. The candidate's locals block is 8 bytes too big (sdc1 f24 at 0x30, sw ra at 0x3c). Next step: remove one 8-byte-or-larger local slot (for example the unused-looking f32 temp or one of the var_fv temps) to pull the locals block down by 8, then recheck the spill order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846493.5355608,
-  "score_before": 1301,
-  "score_after": 1301
- },
- {
   "function": "appendGfxWindowSetup",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. Best known: ido-5.3 profile trial, score 788 (see brief). The candidate in the brief is a messy m2c draft with many do/while(0) wrappers; the clean rewrite scored 5467 under ido-7.1. Frame is 0x50 in the target (ra at 0x14). Declare D_80274388 and D_8024E858 extern before compiling. Next step: try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on a cleaned version of the display-list writes, one Gfx pair per statement, and check the frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -56221,14 +56187,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
  },
  {
-  "function": "func_80218EAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget reached before any compile. Start from the saved best (1301), not the inherited candidate. Per the earlier handoff, the target frame is 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, and a2/a3 spills at 0x98/0x9c; the candidate's locals block sits 8 bytes too high. Next step: compile the saved best once, then adjust the local declarations (sp5A/sp58 placement) to pull the locals block down 8 bytes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796858463.039191,
-  "score_before": 1301,
-  "score_after": 1301
- },
- {
   "function": "appendGfxWindowSetup",
   "text": "Rewrote as a clean DL builder: each command is `g = D_80273B90; D_80273B90 = g + 2; g[0]=..; g[1]=..;` with osVirtualToPhysical calls, `sp4C` (s16* rec from arg0<<5 + D_80274398), `sp2C` (s32* holding the 0x FF10013F word across the call). Using `s32 *__repair_home0 = &arg0;` gets arg0 stored to caller slot (0x50 target) in the expected way. Remaining blocker: our frame is 0x28 (ra at 0x24 area), target is 0x50 (ra 0x14, spills at 0x1C, 0x2C, 0x4C, arg at 0x50). The extra ~0x28 of frame is unexplained; plain locals do not produce it. Also the target's first DL word block (0x0F0A4000/0xB900031D) is stored w1 first then w0, and the 0xE7000000 blocks are interleaved with v1 reloads that the compiler orders differently. Best of this session: score 4356 (revision e451c6c77885d6cb455d). Saved best 1273 (ido-7.1) and 788 under ido-5.3 try_compiler profile remain better. Next step: under try_compiler ido-5.3 with the saved 788 source, add a dummy local array (e.g. s32 pad[10]) to reach the 0x50 frame, then fix the register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -60310,14 +60268,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5bc3072db55983d9b1607412043ee483847434b4c99b6f94307a0c92cbe6996"
- },
- {
-  "function": "func_80218EAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session effort budget reached before any compile. Restore saved best (1301) rather than inherited candidate c27b0801. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; candidate locals block sits 8 bytes too high. Next step: compile saved best once, then fix the frame size by adjusting the u16 locals (sp5A/sp58) and the float locals block before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872824.978107,
-  "score_before": 1301,
-  "score_after": 1301
  },
  {
   "function": "startEmitterVoice",
@@ -69603,15 +69553,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
  },
  {
-  "function": "func_80218EAC",
-  "text": "Compiled saved-best-equivalent candidate e86f6d4ca0bd14a75c90 (score 1301). Removing the dead sp5A/sp58 stores (revision 2bc55686f8aa8ed8a19e) changed nothing. Remaining diff is stack layout: target frame 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; candidate puts f24 at 0x30 and swc1 locals 8 bytes high. Also register differences (target var_a0/var_a1 in a0/a1, candidate in a2/a3) and mul.s operand order at line 45. Next step: try reducing or reordering the f32 local temporaries (var_fs0..var_fs2, temp) declarations so the saved-FP area lands at 0x28/0x20/0x18, then fix var_a0/var_a1 register assignment via declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011597.4653618,
-  "score_before": 1301,
-  "score_after": 1301,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
- },
- {
   "function": "appendGfxWindowSetup",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Checked the closer ido-5.3 attempt (try_compiler, same flags): score 1218 (91.5%), not 788 as recorded. Its first structural mismatch: target frame is 0x50 (sw ra 0x14, sw a0 0x50, addiu sp -0x50), ours is 0x58 with sw ra 0x14 and sw a0 0x58, and ours also has an extra lw/lui gGfxWindowTable load and an extra lw $t7,0x58(sp) reload. Target loads gGfxWindowTable early (lui $t8 %hi; lw $t8 %lo before the sll/addu). Register assignments differ throughout the display-list stores (v1 vs v0/a0/a2 chain). Next step: remove the __repair_literal local and the extra sp4C/sp2C address locals to shrink the frame by 8, so that the gGfxWindowTable load is hoisted to the top, then fix register order via declaration order.",
   "by": "api-claude-haiku-5-5-20",
@@ -73855,15 +73796,6 @@
   "score_after": 5942
  },
  {
-  "function": "func_80218EAC",
-  "text": "Compiled a rewrite (revision 17a04f59e278) scoring 1512, worse than saved best 1301. Dropped the sp5A/sp58 stores and changed the loop structure; the frame became 0x88 instead of 0x90, and a0/a1 were allocated as a2/a3. Target frame 0x90 needs sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, and a2/a3 spills at 0x98/0x9c. Next step: restore saved best (397a91d2fbe8, score 1301) and find a source change that makes the frame 0x90 (for example an extra 8-byte local array or a different local count). Do not spend more compiles on the loop-structure rewrite.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026657.1314611,
-  "score_before": 1301,
-  "score_after": 1301,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
- },
- {
   "function": "appendGfxWindowSetup",
   "text": "Rewrote as a clean display-list writer (v = gDisplayListPtr; gDisplayListPtr = v + 2; v[0]/v[1] pairs) but it did not compile: my source lacked the __repair_record_temp_t5 typedef and used a mixed | / & precedence form. Nothing is matched yet. Target: 0x50 frame (ra at 0x14, arg0 at 0x50). Pairs go E7000000/0, 0x0F0A4000/B900031D, E7000000/0, BA001402/0x300000, E7000000/0, F7000000/FFFCFFFC, E7000000/0, FF10013F/osVirtualToPhysical(gAuxFrameBufferAddr), E7000000/0, F6000000 record pair, E7000000/0, FF10013F/osVirtualToPhysical(gCurFrameBufferAddr), E7000000/0, BA001402/0x100000, E7000000/0. Next step: add the typedef for the record struct (fields at 0x8,0xA,0xC,0xE), fix the operator precedence with explicit parentheses, then compare the frame size to 0x50 and find the local that makes it.",
   "by": "api-claude-haiku-5-5-20",
@@ -75599,14 +75531,6 @@
   "created_at": 1797031935.783623,
   "score_before": 5942,
   "score_after": 5942
- },
- {
-  "function": "func_80218EAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released because my session allowance is nearly used. Start from saved best (score 1301), not the inherited machine draft. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; the candidate locals block sits 8 bytes too high. Next step: compile saved best once and fix the local block offset first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031944.752091,
-  "score_before": 898,
-  "score_after": 898
  },
  {
   "function": "appendGfxWindowSetup",
@@ -78788,14 +78712,6 @@
   "score_after": 5942
  },
  {
-  "function": "func_80218EAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (score 1301), not the inherited machine draft. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; the candidate locals block sits 8 bytes too high. Next step: compile the saved best once, then move the f32 locals block so the sdc1 slots land at 0x18/0x20/0x28.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039838.425002,
-  "score_before": 898,
-  "score_after": 898
- },
- {
   "function": "startEmitterVoice",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (rev ab6a054a8313, score 130), not the shown draft. Frame and calls match; 26 register-only rows remain. Target loads lw $t5,($s1) before lui $t1,%hi(gSfxAlBank), while ours loads into $t1 and uses $t7 for the lui. Next step: try a source form where temp_v is loaded from a separate statement placed before the gSfxAlBank read.",
   "by": "api-claude-haiku-5-5-20",
@@ -79351,14 +79267,6 @@
   "created_at": 1797040860.3685791,
   "score_before": 5942,
   "score_after": 5942
- },
- {
-  "function": "func_80218EAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (score 1301), not the inherited machine draft. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; the candidate locals block sits 8 bytes too high. Next step: compile the saved best once and fix the frame offsets first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040867.3704371,
-  "score_before": 898,
-  "score_after": 898
  },
  {
   "function": "startEmitterVoice",
@@ -98587,15 +98495,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
  },
  {
-  "function": "func_80218EAC",
-  "text": "Near match, not exact. Best: rev a0377d6085463e68a017, score 567 (saved best 563 from rev ce0a11721592b9ae61a1 under the older source). Inlining the sp38/sp40/sp4C/sp50 locals (rev be7b51177fee121e14c4) brought the frame from 0xa8 to 0x98, still 8 bytes over the target 0x90, with score unchanged at 567. Remaining diffs: frame, `move $a1,$t8` x3 (the 0x8888 bit-or temp should reuse the $t8 register), and `sll/ori` register choice in the second loop. Branch-orientation swaps (if arg4>=arg6 etc.) scored 787-1347, all worse, so don't retry them. Next step: remove one more 8-byte stack slot (try dropping temp_fv0 and computing 2.0f*temp_fa1 inline in the loop condition) and check the frame is 0x90 before touching registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797279827.999122,
-  "score_before": 563,
-  "score_after": 563,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
- },
- {
   "function": "appendGfxWindowSetup",
   "text": "Releasing: this session's effort budget is used up, and the function needs a fresh redraft from the target assembly (display-list builder, 0x50 frame, two osVirtualToPhysical calls, loop over gGfxWindowTable). My one compile (rev 004f52716a3a183b4ae5) was a 45-instruction stub at score 11830, so it isn't a usable base. Keep the saved best (620; profile-probe note says 788 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Next step: try the saved best under ido-5.3 with try_compiler, then redraft the loop from the target assembly.",
   "by": "claude-haiku-61",
@@ -106237,15 +106136,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
  },
  {
-  "function": "func_80218EAC",
-  "text": "Not matched. Saved best is 563 (rev ce0a11721592b9ae61a1). Current best this session: rev 1f78a2f6e6c70dcdf1a5, score 567, frame 0xa0 vs target 0x90. Dropping the sp58/sp5A locals and inlining 2*temp_fa0 / 2*temp_fa1 moved the frame from 0xa8 to 0xa0. Still open: the frame is 0x10 too big, the arg spills (a2/a3 at 0x98/0x9c in target) sit 0x10 too high, and the 0x8888 and 0xF000 loops pick $a1/$t8 and $t9/$t8 differently.\nRemoved sp58/sp5A and inlined the 2*temp factors (score 568->567, frame 0xa8->0xa0). try_local_repairs stack_padding/spill_normalization: no applicable trials left.\nFrame 0xa0 now; 0x10 still over target 0x90; a2/a3 spills at 0xa8/0xac vs target 0x98/0x9c; register choice in both loops still differs.",
-  "by": "claude-haiku-61",
-  "created_at": 1797386498.2184231,
-  "score_before": 563,
-  "score_after": 563,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
- },
- {
   "function": "appendGfxWindowSetup",
   "text": "Not matched. Saved best is 620 (historical; the source in the claim). I compiled a trimmed version of it (rev 6b2a139cf0525b8c5136, score 10492) that drops the do-while loops and the second vertex block, so it is not a usable base. Target: 0x50 frame, sw $ra at 0x14, a0 spilled at 0x50, lw gDisplayListPtr into $v1 before the first addiu, gGfxWindowTable read via lui/lw $t8. The inherited draft is machine-generated with dummy labels and do-while(0) wrappers; a fresh redraft from the assembly is needed.\nCompiled a trimmed copy of the saved-best draft; the trim dropped the loops, scoring 10492, which is worse than the saved 620.\nFrame 0x48 vs target 0x50; $ra spill and a0 spill ordering differ; first load should be lw $v1 from gDisplayListPtr, not $v0.",
   "by": "claude-haiku-61",
@@ -110902,15 +110792,6 @@
   "created_at": 1797402471.109812,
   "score_before": 5186,
   "score_after": 5186
- },
- {
-  "function": "func_80218EAC",
-  "text": "Not matched. Best candidate this session: rev 051e2bd6ac0b1ddee6e6 (score 567, frame 0x98 vs target 0x90). It drops the sp38/sp40/sp50/sp4C locals and passes temp_ft2/temp_ft0 directly to the callee. Removing the sp40 local as well (rev 989ecac210e9c78dff2c) gave 568 and kept the 0x98 frame. The remaining frame gap is 8 bytes; local stack offsets are still 8 bytes too high. The 0x8888 loop uses $a1 where the target uses $t8, and the 0xF000 loop uses $t8 where the target uses $t9.\nNext step: find the last 8 bytes of frame. The likely cause is one more f32 temporary (temp_fa0/temp_fa1 spilled across the callee). Try reusing the loop-invariant temps, then fix the register choice in the two loops last.\nDropped sp38/sp40/sp50/sp4C f32 locals and passed temp_ft2/temp_ft0 straight to the callee; also tried also removing sp40 (568, worse).\nFrame 0xa8 -> 0x98 (target 0x90); score 567 unchanged on the best revision; 0x8888 and 0xF000 loop registers still differ.",
-  "by": "claude-haiku-61",
-  "created_at": 1797402516.181536,
-  "score_before": 563,
-  "score_after": 563,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
  },
  {
   "function": "appendGfxWindowSetup",
@@ -119971,15 +119852,6 @@
   "score_after": 5186
  },
  {
-  "function": "func_80218EAC",
-  "text": "Not matched. Saved best 563 (rev ce0a11721592b9ae61a1, frame 0x98 vs target 0x90). A fresh rewrite scored 7070 (discard). Dropping the dead sp58 local and the sp5A block gives rev 58350d767ec3e053e520 at 567 with frame 0xa8 vs target 0x90; the arg spills sit at sp+0xa8..0xb4 instead of sp+0x90..0x9c. try_local_repairs (stack_padding, spill_normalization) had no applicable trials. Move on: the frame gap is a structural local-set question, not a register-level one.\nRemoved dead sp58 local and sp5A block; kept sp38/sp40/sp50/sp4C float locals.\nScore 563 -> 567; frame 0xa8 vs 0x90; the 0x18 extra is the remaining stack gap.",
-  "by": "claude-haiku-60",
-  "created_at": 1797790888.4957929,
-  "score_before": 563,
-  "score_after": 563,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
- },
- {
   "function": "appendGfxWindowSetup",
   "text": "Not matched. Saved best 620 (rev ea05858db7a3fe2ca651) is a macro-scaffolded display-list builder with goto/do-while fences. Clean rewrites: an inline-bump version scored 6292 (rev 66aff0d3779a982624f7) and a helper-function version scored 16127 (helper dl_word is not a game symbol, so it fails to link). Both miss the 0x50 frame: the target spills a0 to 0x50(sp) (caller arg slot), while the rewrites give a 0x20 frame. Target globals are gDisplayListPtr (lui/addiu %lo) and gGfxWindowTable, not the D_ names used in the saved best.\nClean inline pointer bump over gDisplayListPtr, arg0 address-taken as *(&arg0), gGfxWindowTable for t5.\nScore 6292; frame 0x20 vs target 0x50; a0 not spilled to 0x50(sp); t5 load registers are t7 not t8.",
   "by": "claude-haiku-60",
@@ -126263,15 +126135,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
-  "function": "func_80218EAC",
-  "text": "Saved best improved 563 -> 542 under ido-7.1 -O2 (rev a4fceb48e4582c76ff84), and recorded score 2 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (compiler_experiments trial_id=729219d463fa6422c449). Target has IDO 5.3 andi+move fingerprint in 3 places; fixing getObjBoxMask & func_80218EAC return type to u16, dropping explicit & 0xFFFF, using (u16)(var_a0 & var_a1) & res, and matching the 0x90 frame yields 141/143 byte-identical insns under ido-5.3. Remaining blocker (score 2): only swc1 $f4, 0x48($sp) and lwc1 $f14, 0x48($sp) vs target 0x4c($sp). Exhaustively tested ido-5.2/5.3/5.3-cxx/6.0/6.0-tables4/7.1/7.1-ncc, flags (-O1/-O2/-O3/-g0/-g3/-G0/-G4/-G8/-float/-signed/-ansi/-xansi/-cckr), decl order, struct/array, 12-23 locals, nested scopes, for/do-while/goto, CSE/inlining, and prove_chain: whenever all 4 floats (-stepX, -stepY, sp4C, sp50) spill before loop 1 under ido-5.3 -O2 -mips2, uopt spaces them rigidly 8 bytes apart (0x38, 0x40, 0x48, 0x50) vs target (0x38, 0x40, 0x4c, 0x50).",
-  "by": "manual-b9307be06e7f408e",
-  "created_at": 1797863376.560098,
-  "score_before": 563,
-  "score_after": 542,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
- },
- {
   "function": "bootMainThread",
   "text": "Re-verified placement blocker (IDO 7.1 dead-epilogue 32-byte alignment, docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md). Faithful 3-arg C matches 61/61 instructions under ido-7.1 -O2 differing only by 7 extra alignment nops (score 700). Current predecessor status back to 0x80230F60 (0 mod 32): func_80230F60..main are matched, gameThreadEntry is matched, but func_80231268 (796B, open, 2185) and func_80231584 (172B, open, 100) remain open; additionally reaching 0x80230F60 needs 8 predecessors (9 functions total), exceeding predecessor_context.MAX_FUNCTIONS=8. Once func_80231268 is matched, func_80231584 (7 functions back) can match via predecessor_context, and raising MAX_FUNCTIONS to 9 will unblock bootMainThread.",
   "by": "manual-e4301fb186e5442b",
@@ -131933,5 +131796,142 @@
   "score_before": 25,
   "score_after": 0,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Declare func_802190E8 with its real prototype before compiling. The draft's float/u16 mix in the return expression is suspect; start from the draft's loop structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655134.752491,
+  "score_before": 1410,
+  "score_after": 1410
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "Compiled the handoff candidate (score 1301, 90.9%). Target frame is 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34; candidate has all of these 8 bytes higher (sdc1 f24 at 0x30, sw ra at 0x3c), so the locals block is 8 bytes too big. Target also spills a2/a3 to 0x98/0x9c; candidate spills a2 to 0x98 and a3 to 0x9c too but in a different order. Tried removing the unused-looking sp5A/sp58 locals and their assignments: no change in score (1301). Not tried: changing the temp/var_fv0 spill pattern (candidate has swc1 at 0x58/0x40 vs target 0x50/0x38). Next step: remove the 'temp' local and recompute var_fv0 directly, to see if the spill slots shrink by 8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791165.384993,
+  "score_before": 1301,
+  "score_after": 1301,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "Not matched. Saved best 1301 (87.6-91% range). My trial (revision eb54138a48e9700f56b5, score 1768) dropped sp5A/sp58 and changed the return to (s32)(u16)(...); it is worse. Target frame is 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, and spills a2 at 0x98, a3 at 0x9c. Candidate is consistently 8 bytes too high in the locals block (sdc1 f24 at 0x30, sw ra at 0x3c), and the swc1 temps at 0x58/0x50/0x40 are off by 8. Register differences: target has var_a0/var_a1 in a0/a1 (move a0,zero) while candidate puts them in a2/a3. Next step: start from saved_best, remove one 8-byte local (likely the sp5A/sp58 pair, but keep the return expression identical to the saved one) and check whether the frame becomes 0x90; then try swapping var_a0/var_a1 declaration order so they land in a0/a1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817425.90351,
+  "score_before": 1301,
+  "score_after": 1301,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. Restore the saved best (1301, 90.9%) rather than the inherited candidate; trial eb54138a (1768) dropped sp5A/sp58 and was worse. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, spills a2/a3 at 0x98/0x9c. The candidate's locals block is 8 bytes too big (sdc1 f24 at 0x30, sw ra at 0x3c). Next step: remove one 8-byte-or-larger local slot (for example the unused-looking f32 temp or one of the var_fv temps) to pull the locals block down by 8, then recheck the spill order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846493.5355608,
+  "score_before": 1301,
+  "score_after": 1301
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget reached before any compile. Start from the saved best (1301), not the inherited candidate. Per the earlier handoff, the target frame is 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, and a2/a3 spills at 0x98/0x9c; the candidate's locals block sits 8 bytes too high. Next step: compile the saved best once, then adjust the local declarations (sp5A/sp58 placement) to pull the locals block down 8 bytes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796858463.039191,
+  "score_before": 1301,
+  "score_after": 1301
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session effort budget reached before any compile. Restore saved best (1301) rather than inherited candidate c27b0801. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; candidate locals block sits 8 bytes too high. Next step: compile saved best once, then fix the frame size by adjusting the u16 locals (sp5A/sp58) and the float locals block before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872824.978107,
+  "score_before": 1301,
+  "score_after": 1301
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "Compiled saved-best-equivalent candidate e86f6d4ca0bd14a75c90 (score 1301). Removing the dead sp5A/sp58 stores (revision 2bc55686f8aa8ed8a19e) changed nothing. Remaining diff is stack layout: target frame 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; candidate puts f24 at 0x30 and swc1 locals 8 bytes high. Also register differences (target var_a0/var_a1 in a0/a1, candidate in a2/a3) and mul.s operand order at line 45. Next step: try reducing or reordering the f32 local temporaries (var_fs0..var_fs2, temp) declarations so the saved-FP area lands at 0x28/0x20/0x18, then fix var_a0/var_a1 register assignment via declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011597.4653618,
+  "score_before": 1301,
+  "score_after": 1301,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "Compiled a rewrite (revision 17a04f59e278) scoring 1512, worse than saved best 1301. Dropped the sp5A/sp58 stores and changed the loop structure; the frame became 0x88 instead of 0x90, and a0/a1 were allocated as a2/a3. Target frame 0x90 needs sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, and a2/a3 spills at 0x98/0x9c. Next step: restore saved best (397a91d2fbe8, score 1301) and find a source change that makes the frame 0x90 (for example an extra 8-byte local array or a different local count). Do not spend more compiles on the loop-structure rewrite.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026657.1314611,
+  "score_before": 1301,
+  "score_after": 1301,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released because my session allowance is nearly used. Start from saved best (score 1301), not the inherited machine draft. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; the candidate locals block sits 8 bytes too high. Next step: compile saved best once and fix the local block offset first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031944.752091,
+  "score_before": 898,
+  "score_after": 898
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (score 1301), not the inherited machine draft. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; the candidate locals block sits 8 bytes too high. Next step: compile the saved best once, then move the f32 locals block so the sdc1 slots land at 0x18/0x20/0x28.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039838.425002,
+  "score_before": 898,
+  "score_after": 898
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (score 1301), not the inherited machine draft. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; the candidate locals block sits 8 bytes too high. Next step: compile the saved best once and fix the frame offsets first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040867.3704371,
+  "score_before": 898,
+  "score_after": 898
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "Near match, not exact. Best: rev a0377d6085463e68a017, score 567 (saved best 563 from rev ce0a11721592b9ae61a1 under the older source). Inlining the sp38/sp40/sp4C/sp50 locals (rev be7b51177fee121e14c4) brought the frame from 0xa8 to 0x98, still 8 bytes over the target 0x90, with score unchanged at 567. Remaining diffs: frame, `move $a1,$t8` x3 (the 0x8888 bit-or temp should reuse the $t8 register), and `sll/ori` register choice in the second loop. Branch-orientation swaps (if arg4>=arg6 etc.) scored 787-1347, all worse, so don't retry them. Next step: remove one more 8-byte stack slot (try dropping temp_fv0 and computing 2.0f*temp_fa1 inline in the loop condition) and check the frame is 0x90 before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797279827.999122,
+  "score_before": 563,
+  "score_after": 563,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "Not matched. Saved best is 563 (rev ce0a11721592b9ae61a1). Current best this session: rev 1f78a2f6e6c70dcdf1a5, score 567, frame 0xa0 vs target 0x90. Dropping the sp58/sp5A locals and inlining 2*temp_fa0 / 2*temp_fa1 moved the frame from 0xa8 to 0xa0. Still open: the frame is 0x10 too big, the arg spills (a2/a3 at 0x98/0x9c in target) sit 0x10 too high, and the 0x8888 and 0xF000 loops pick $a1/$t8 and $t9/$t8 differently.\nRemoved sp58/sp5A and inlined the 2*temp factors (score 568->567, frame 0xa8->0xa0). try_local_repairs stack_padding/spill_normalization: no applicable trials left.\nFrame 0xa0 now; 0x10 still over target 0x90; a2/a3 spills at 0xa8/0xac vs target 0x98/0x9c; register choice in both loops still differs.",
+  "by": "claude-haiku-61",
+  "created_at": 1797386498.2184231,
+  "score_before": 563,
+  "score_after": 563,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "Not matched. Best candidate this session: rev 051e2bd6ac0b1ddee6e6 (score 567, frame 0x98 vs target 0x90). It drops the sp38/sp40/sp50/sp4C locals and passes temp_ft2/temp_ft0 directly to the callee. Removing the sp40 local as well (rev 989ecac210e9c78dff2c) gave 568 and kept the 0x98 frame. The remaining frame gap is 8 bytes; local stack offsets are still 8 bytes too high. The 0x8888 loop uses $a1 where the target uses $t8, and the 0xF000 loop uses $t8 where the target uses $t9.\nNext step: find the last 8 bytes of frame. The likely cause is one more f32 temporary (temp_fa0/temp_fa1 spilled across the callee). Try reusing the loop-invariant temps, then fix the register choice in the two loops last.\nDropped sp38/sp40/sp50/sp4C f32 locals and passed temp_ft2/temp_ft0 straight to the callee; also tried also removing sp40 (568, worse).\nFrame 0xa8 -> 0x98 (target 0x90); score 567 unchanged on the best revision; 0x8888 and 0xF000 loop registers still differ.",
+  "by": "claude-haiku-61",
+  "created_at": 1797402516.181536,
+  "score_before": 563,
+  "score_after": 563,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "Not matched. Saved best 563 (rev ce0a11721592b9ae61a1, frame 0x98 vs target 0x90). A fresh rewrite scored 7070 (discard). Dropping the dead sp58 local and the sp5A block gives rev 58350d767ec3e053e520 at 567 with frame 0xa8 vs target 0x90; the arg spills sit at sp+0xa8..0xb4 instead of sp+0x90..0x9c. try_local_repairs (stack_padding, spill_normalization) had no applicable trials. Move on: the frame gap is a structural local-set question, not a register-level one.\nRemoved dead sp58 local and sp5A block; kept sp38/sp40/sp50/sp4C float locals.\nScore 563 -> 567; frame 0xa8 vs 0x90; the 0x18 extra is the remaining stack gap.",
+  "by": "claude-haiku-60",
+  "created_at": 1797790888.4957929,
+  "score_before": 563,
+  "score_after": 563,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
+ },
+ {
+  "function": "func_80218EAC",
+  "text": "Saved best improved 563 -> 542 under ido-7.1 -O2 (rev a4fceb48e4582c76ff84), and recorded score 2 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (compiler_experiments trial_id=729219d463fa6422c449). Target has IDO 5.3 andi+move fingerprint in 3 places; fixing getObjBoxMask & func_80218EAC return type to u16, dropping explicit & 0xFFFF, using (u16)(var_a0 & var_a1) & res, and matching the 0x90 frame yields 141/143 byte-identical insns under ido-5.3. Remaining blocker (score 2): only swc1 $f4, 0x48($sp) and lwc1 $f14, 0x48($sp) vs target 0x4c($sp). Exhaustively tested ido-5.2/5.3/5.3-cxx/6.0/6.0-tables4/7.1/7.1-ncc, flags (-O1/-O2/-O3/-g0/-g3/-G0/-G4/-G8/-float/-signed/-ansi/-xansi/-cckr), decl order, struct/array, 12-23 locals, nested scopes, for/do-while/goto, CSE/inlining, and prove_chain: whenever all 4 floats (-stepX, -stepY, sp4C, sp50) spill before loop 1 under ido-5.3 -O2 -mips2, uopt spaces them rigidly 8 bytes apart (0x38, 0x40, 0x48, 0x50) vs target (0x38, 0x40, 0x4c, 0x50).",
+  "by": "manual-b9307be06e7f408e",
+  "created_at": 1797863376.560098,
+  "score_before": 563,
+  "score_after": 542,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
  }
 ]
