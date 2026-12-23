@@ -11604,14 +11604,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cfb165f8b3eb8c79f54a531d8715cad6f445017c1c5c4ba7be3cc2ffe6be469d"
  },
  {
-  "function": "func_80313950",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile. The m2c draft does not compile: 'Cast a pointer into a non-integral type' at the func_802AFF60 calls that pass M2C_BITWISE(f32, ...) of a pointer field (0x14), and the 0x14 field is a struct pointer (used with +0x8F4, +0x6D0, +0x8A0 offsets), so those casts are wrong. Next step: give arg0 a real struct type (guess_struct), make the 0x14 field a typed pointer, and keep the switch on u16 at 0x618 with cases 0..6 (the target uses a jump table). Then compile the case 0 block alone.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657229.341164,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "updateVehicleObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile. Draft is a virtual-call-heavy object update: arg0 is an object whose field 0xC is a pointer to a second object, and many calls go through vtable-like pointers at 0xD8, 0x1A0 with offsets 0x34/0x14/0x74/0xEC/0x5C/0x94/0x44. The draft has Incompatible-pointer warnings on the 0xC field reads. Next step: type arg0 with guess_struct, give the 0xC and 0x1A0 fields real struct pointer types, and check the f32 (0x41700000 = 15.0f, 0x3F000000 = 0.5f) constants against the target before tuning.",
   "by": "api-claude-haiku-5-5-20",
@@ -29341,14 +29333,6 @@
   "score_after": 19772
  },
  {
-  "function": "func_80313950",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; no compile by me. The machine draft (rev a307c108b3949ce8278b) does not compile: M2C_BITWISE(s32, arg2) and M2C_BITWISE(s32, ...) on f32 values are invalid casts of a pointer-ish field, and the m14 field is a struct pointer used with offsets +0x6D0, +0x8F4, +0x8A0, +0x32AC. Next step: write a real struct for arg0 (m14 pointer at 0x14, f32 timer at 0x1C, u16 state at 0x618, u8 flags at 0x548/0x549/0x3EB), pass f32 args as f32 (not M2C_BITWISE), and match the switch on the state value (cases 0..6) with a jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794383.5704901,
-  "score_before": 1979,
-  "score_after": 1979
- },
- {
   "function": "updateVehicleObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; no compile by me. The machine draft (rev 908c04277b6592d3e272) is a virtual-call-heavy object update: arg0 has a pointer at 0xC to a second object (fields 0xD8 and 0x1A0 are vtable-like pointers; calls at offsets 0x14/0x34/0x5C/0x74/0x94/0xEC). It has 'Incompatible pointer type' warnings on reads of the 0xC field. Next step: define a struct for arg0 with a pointer at 0xC, and for the second object with pointers at 0xD8/0x1A0, then rewrite the three branches (sp83 flag, else branch, final f32 timer block at 0x50/0x54) and compile with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -37803,15 +37787,6 @@
   "score_before": 21634,
   "score_after": 19588,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b0d9f5c33e5e7d9fc26049463710dc4da0dba67b22a0aaa3061fc972cc1eb5d2"
- },
- {
-  "function": "func_80313950",
-  "text": "Best this claim: 2327 (from m2c draft, no compile errors) at rev 023cb24407765d702f73; saved best from earlier is 1979, so not improved. Findings: (1) the m2c prototypes must be placed in source text: without them, f32 args (func_80302908 0.05f, 1.0f) get promoted to double (cvt.d.s). (2) Frame 0x98 is reached with `s32 sp40[14];` (sp40 at 0x40); 16 gives 0xa0, 22 gives 0xb8. (3) func_802CF1FC's 3rd arg is loaded with lw (integer), 4th/5th f32 mul results, 6th f32 fv0; declared prototype in header (f32,f32,f32,s32,s32,s32,void*) is wrong: use (f32,f32,s32,f32,f32,f32,void*). (4) Remaining diffs: switch var t6 allocated to v0 (target lhu t6 ... sltiu at,t6,7), so every later register is shifted; the three sum blocks use loads in order 8A4,8A0,89C with v0 and the arg0+0xC4 pointer is folded to 0x614 by the compiler (target keeps addiu v1,s0,0xC4 then lw 0x550(v1)). Jump-table data at D_8034717C differs only because of case-block addresses. Next step: fix the switch variable register (try declaring t6 as s32 or using the switch on a copy `s32 sw = t6;`), then the sum-load ordering via separate temps, then the v1=arg0+0xC4 pointer kept as a variable not folded into 0x614.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819598.798275,
-  "score_before": 1979,
-  "score_after": 1979,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
  },
  {
   "function": "updateVehicleObject",
@@ -48540,14 +48515,6 @@
   "score_after": 19588
  },
  {
-  "function": "func_80313950",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at end of session; no compile by me. The m2c draft does not compile (M2C_BITWISE(s32, f32) casts, struct pointer fields +0x6D0/+0x8F4/+0x8A0/+0x32AC). Inherited best 2327/1979. Next step: write a real struct for arg0 (m14 pointer, m1C f32 timer, m548/m549 flags, m618 state u16, m3EB/m3F0/m3F4/m3F8/m400 fields) and use f32 params for func_80302908 (0.05f, 1.0f) and func_802CF1FC; keep the switch on m618 with the case 1/2/4 fallthrough to break.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848039.582567,
-  "score_before": 1979,
-  "score_after": 1979
- },
- {
   "function": "updateVehicleObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near end of session; no compile by me. Draft is virtual-call heavy: arg0 field 0xC is a pointer to a second object (offset 0xD8 gives a vtable-like pointer; calls use ptr+off where off is read from ptr+s16 field, e.g. 0x30/0x70/0x10/0x58). Draft has M2C_UNK casts that give incompatible-pointer warnings. Next step: guess_struct(arg0) and guess_struct for the 0xC object, then a typed struct for arg0 with f32 fields at 0x4C/0x50/0x54/0x8C/0x90 and u8 flags at 0x19B/0x19C/0xF8/0xB8, then redraft. Also `arg0_in` / `arg0` split in the draft should be merged into a single parameter.",
   "by": "api-claude-haiku-5-5-20",
@@ -53207,14 +53174,6 @@
   "score_after": 19588
  },
  {
-  "function": "func_80313950",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget), no compile. Current C (rev e00f3c7b73e55f9eacaf) is the m2c draft with struct casts. Known from the previous claim: the prototypes must appear in the source text so f32 args (0.05f, 1.0f) are not promoted to double; frame 0x98 reached with `s32 sp40[14];`. The 0x32AC/0x6D0/0x8F4 field accesses on arg0->m14 need a real struct. Next step: write a clean struct for arg0 (m14 pointer, m1C f32 timer, m548/m549 flags, m618 u16 state, m3EB/m3F0/m3F4/m3F8/m400), place the callee prototypes first, and compile once to read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796862932.0882502,
-  "score_before": 1969,
-  "score_after": 1969
- },
- {
   "function": "updateVehicleObject",
   "text": "Rewrote the m2c draft with a FLD(p,type,off) macro and explicit (s8*)base + vtable-offset calls (no M2C_UNK). Compiles; score 831 (saved best 682 is from an older source). Remaining diff is the stack frame: target frame is 0xd0 (sp83 at 0x83, &sp38 passed as the 0x38 local, sp84/88/8C and sp90 locals, arg1/arg2 spilled at 0xd4/0xd8), mine is 0x68 (sp83 at 0x4f, sp38 at 0x54). Changing sp38 to u8[0x44]/[0x48]/[0x4C] left the score at 831. Untested: find what local (~0x3C bytes, around 0x94..0xD0) the target has beyond the ones the draft declares; the arg1/arg2 spills suggest they're live across calls. Next step: try_local_repairs(stack_padding) on revision 86341124bd6404116802, or look for a second local array the function passes by address.",
   "by": "api-claude-haiku-5-5-20",
@@ -57285,14 +57244,6 @@
   "score_after": 19588
  },
  {
-  "function": "func_80313950",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget, no compile). The m2c draft at rev e00f3c7b73e55f9eacaf does not compile as is (M2C_BITWISE casts, sp38/temp_v1 struct casts, __repair_addr hack). Best known is 1979 (inherited). Next step: replace the cast-heavy draft with one real struct for arg0 (m14 pointer, m1C f32 timer, m548/m549 flags, m618 u16 state, m3EB/m3F0/m3F4/m3F8/m400, 0x32AC/0x6D0/0x8F4 accessed through m14) and keep the prototypes in the source so f32 args (0.05f, 1.0f) are not promoted to double.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874893.111137,
-  "score_before": 1969,
-  "score_after": 1969
- },
- {
   "function": "updateVehicleObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Start from the saved best (rev 908c04277b6592d3e272 per the handoff, score 682 older; 831 for the FLD rewrite). Remaining diff is the stack frame: target frame 0xD0 (sp83 at 0x83, &sp38 at 0x38, arg1/arg2 spilled at 0xD4/0xD8), ours 0x68 (or 0xB8 in the m2c draft). Next step: make the locals large enough (a u8 buffer of 0x44 for sp38, plus sp84/sp88/sp8C/sp90 as 4-byte locals) so the frame reaches 0xD0 before tuning offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -57620,15 +57571,6 @@
   "score_before": 579,
   "score_after": 579,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:459659080644e982d93307586548ed8104378f60896dfca4a7aa20fb713fb5cf"
- },
- {
-  "function": "func_80313950",
-  "text": "Low-effort attempt. Rewrote the m2c draft as plain C (u8 *arg0 with inline offsets, no M2C casts): compiles, score 4289 (worse than saved best 1969; use saved_best). Findings: (1) target frame is 0x98 (sw a1 at 0x9c, addiu a2,sp,0x40), so the locals are larger than sp40[14]; frame came out 0x88 with sp40[14]. (2) The jump-table data at D_8034717C differs (ROM entries 0x80313998, 0x80313D70 x2, 0x80313A88, ...; ours 0x80313D74/0x80313A7C), so case-block addresses are off by 4 in the case 0 / case 3 region: the case bodies' code layout is wrong, not just registers. (3) The target keeps obj in s0-relative loads (lw a0,0x14(s0) each time) rather than CSE'ing it into a stack slot; do not introduce a local obj that spills. Next step: fix the switch case layout first (check the jump-table entries against the ROM), then frame size by adding a 0x40-byte-offset local array. Untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875924.0373492,
-  "score_before": 1969,
-  "score_after": 1969,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
  },
  {
   "function": "func_8021C5AC",
@@ -58016,15 +57958,6 @@
   "score_before": 2426,
   "score_after": 2426,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0016befdb4d8e1658acb5923be53d0017ad7df67bc8a0baf521e36aa4413c976"
- },
- {
-  "function": "func_80313950",
-  "text": "Best: saved_best a307c108b3949ce8278b (score 1979; local repair variant 2 gives 1969 at e00f3c7b73e55f9eacaf, but it adds a global __repair_addr hack and does not compile cleanly as a real fix). Findings: target frame is 0x98 but candidate frame is 0x68 (missing ~0x30 bytes of locals; sp40 is 4 bytes only, the target has a larger local area, likely a struct/array local for the call at func_802CF1FC or the sp38 temp). Jump table D_8034717C entries differ from ROM: ROM has 0x80313D70 for several cases where candidate gives 0x80313D7C/0x80313D80, so case-body block layout (case 3/5 ordering or extra break/empty cases) also differs. The draft's m2c structs/casts should be replaced by one real struct for arg0 (m14 pointer, m1C f32 timer, m548/m549 flags, m618 u16 state, m3EB/m3F0/m3F4/m3F8/m400 fields). Next step: fix the frame size first (add a local array of 0x30 bytes or a struct sp for the func_802CF1FC output, verifying offsets sp38/sp40), then reorder switch cases to match the jump table entries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876888.3037372,
-  "score_before": 1969,
-  "score_after": 1969,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
  },
  {
   "function": "func_802ED694",
@@ -79983,15 +79916,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b0d9f5c33e5e7d9fc26049463710dc4da0dba67b22a0aaa3061fc972cc1eb5d2"
  },
  {
-  "function": "func_80313950",
-  "text": "Tried a clean rewrite (single temp_s = *(s32*)(arg0+0x14), direct u16 switch on arg0+0x618, no casts, no __repair_addr hack), rev c8c6f761ea6e454669f2: score 11376, worse than saved best 1961. Frame in candidate is 0x80, target 0x98 (target keeps more live locals / sp40 array of 13+ words and a sp38 slot for the arg0+0xC4 pointer). Ordering: target reloads arg0->m14 (lw 0x14) per case instead of caching it in a saved register, so the temp_s caching is wrong. Also the jump table data at D_8034717C differs (case targets), which means the switch's case order/jump targets must match exactly. Next step: start from saved_best (1961), keep the original per-use lw of arg0+0x14 (no temp), and fix the frame size first (0x98) by enlarging sp40 and matching the sp38 slot before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079531.045603,
-  "score_before": 1961,
-  "score_after": 1961,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
- },
- {
   "function": "updateVehicleObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Read of the inherited m2c draft only, no compile. Remaining diff per the handoff is the stack frame: target frame 0xD0 (sp83 at 0x83, &sp38 passed as a local address, arg1/arg2 spilled at 0xD4/0xD8), drafts give 0x68. Next step: start from saved best (rev 908c04277b6592d3e272, score 682), replace the M2C_FIELD macros with one struct for arg0 (fields 0x0C, 0x18, 0x19B, 0x19C, 0x1A0, 0xD8, 0xF8, 0xB8), then enlarge the stack arrays until the frame is 0xD0 before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -92823,15 +92747,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b0d9f5c33e5e7d9fc26049463710dc4da0dba67b22a0aaa3061fc972cc1eb5d2"
  },
  {
-  "function": "func_80313950",
-  "text": "Not matched. Saved best stays 1644. My rewrite (rev 989a8ecfbdd3dbe0acba, score 2080) is worse. It uses raw *(T*)(arg0+off) accesses instead of m2c struct casts and compiles. Remaining diffs: (1) frame 0x88 vs target 0x98. The target keeps the call arg area at sp+0x40 and spills a1 at 0x9c. (2) Register and operand order in the func_802F6BA4 call setup: target loads 0x8a4 first. (3) Target has an extra `addiu v1,s0,0xc4` before the switch-arm call; my p = arg0+0xc4 is placed differently. (4) Linker: jump-table data D_8034717C differs in its case-arm addresses (ROM ...3d70 vs mine ...3d7c), so block order in the case arms is off. Next step: start from saved best 1644, get the 0x98 frame with an s32 sp40[14] array (no scalar `sp40 = 0` line), then fix case-arm ordering to match the jump table before touching registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797283152.599812,
-  "score_before": 1644,
-  "score_after": 1644,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
- },
- {
   "function": "updateVehicleObject",
   "text": "Best 668 (rev 0a4db071617c27534b91; saved 682 before). Frame now matches: 0xd0 via an extra `s32 sp60[6];` local after `M2C_UNK sp90;`. Remaining diff is local stack placement. Target offsets: sp38 at 0x38, sp8C/sp88/sp84 at 0x8c/0x88/0x84, sp90 at 0x90, sp83 at 0x83, arg1/arg2 spilled at 0xd4/0xd8. Ours: sp38 at 0x9c, sp90 at 0xc8, sp8C at 0xac, sp88 at 0xa8, sp84 at 0xa4, arg spills at 0xec/0xf0. Also in the call setup, `beq/bne` operands are swapped (target compares s0 with v0 in the opposite order). Next step: the target puts sp38 at the bottom of the frame (below sp84..sp90), so declare sp38 and the float/s32 temps before sp60, and try sp60 sized to 0x20 or 0x2c with the others after it. Check the frame stays 0xd0 after each change.",
   "by": "claude-haiku-61",
@@ -99679,15 +99594,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b0d9f5c33e5e7d9fc26049463710dc4da0dba67b22a0aaa3061fc972cc1eb5d2"
  },
  {
-  "function": "func_80313950",
-  "text": "Not matched. Tried the m2c-style candidate under ido-5.3 -O2 (the profile of the saved 1644 result) with u8* temps for arg0+0xC4. Score 2039 (92.4%), worse than saved 1644. Frame is 0x60 vs target 0x98, and the target's a1 spill is at 0x9c. The target reloads lw 0x14 per case, while mine keeps it in a register and reorders the 0x8a4/0x8a0/0x89c field loads. Local repairs on the saved candidate (2 trials) all scored 2009, worse than 1979.",
-  "by": "claude-haiku-61",
-  "created_at": 1797389478.7197282,
-  "score_before": 1644,
-  "score_after": 1644,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
- },
- {
   "function": "updateVehicleObject",
   "text": "Still 668 (97.5%). Best C is rev 0a4db071617c27534b91; the moved-sp38 variant (rev 578315b3722dcdb66744) also scores 668 but keeps sp38 at 0xc8. Observed in this build: a local declared earlier gets a higher stack slot (sp38 declared first -> 0xc8; declared last -> 0x9c). Target has sp38 at the bottom (0x38), sp8C/88/84 just under sp90 (0x90). Local repairs (branch flip 908, do-while regroup 703, goto wrapper 668) did not help. Next step: declare sp38 last with an explicit extra spacer local so it lands lowest, or try the target's order sp38, sp84, sp88, sp8C, sp90 (declared in reverse of the target's addresses).\nmoved M2C_UNK sp38 declaration to the top of the locals\nscore 668 unchanged; sp38 slot moved from 0x9c to 0xc8 (higher), so earlier-declared locals get higher slots",
   "by": "claude-haiku-61",
@@ -103799,14 +103705,6 @@
   "score_before": 19588,
   "score_after": 19588,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b0d9f5c33e5e7d9fc26049463710dc4da0dba67b22a0aaa3061fc972cc1eb5d2"
- },
- {
-  "function": "func_80313950",
-  "text": "Not matched; no progress this session. One compile attempt (rev 7b9894772a993afd0bca) failed because I sent only the function body without the typedefs/prototypes from the candidate header, so it was a syntax error, not a score. Saved best remains 1644 (ido-5.3 -O2 profile); function's own profile best 1979. Nothing new learned about the target.\nNext step: compile the full candidate (typedefs + prototypes + body) under the function's own profile with a single local repair targeting the frame size (0x98 target vs 0x60 current): enlarge the locals block before touching case bodies.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405287.753113,
-  "score_before": 1644,
-  "score_after": 1644
  },
  {
   "function": "updateVehicleObject",
@@ -109249,15 +109147,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
  },
  {
-  "function": "func_80313950",
-  "text": "Profile probe: this saved C scores 1644 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1979 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553206.80972,
-  "score_before": 1979,
-  "score_after": 1644,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
- },
- {
   "function": "updatePauseMenu",
   "text": "Profile probe: this saved C scores 384 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 624 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -110020,15 +109909,6 @@
   "score_before": 2408,
   "score_after": 1815,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ccf55114f6e21dc43706e280bae638e575669b9b58ef46e073583bcaebfad13"
- },
- {
-  "function": "func_80313950",
-  "text": "Profile probe: this saved C scores 1644 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1979 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748977.4956641,
-  "score_before": 1979,
-  "score_after": 1644,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
  },
  {
   "function": "func_80296310",
@@ -132361,5 +132241,125 @@
   "score_before": 2960,
   "score_after": 2960,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:45d514e7b6c1a835d146f6479583bc9e5af0a7f2f146fdaa61eaf1631030022c"
+ },
+ {
+  "function": "func_80313950",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile. The m2c draft does not compile: 'Cast a pointer into a non-integral type' at the func_802AFF60 calls that pass M2C_BITWISE(f32, ...) of a pointer field (0x14), and the 0x14 field is a struct pointer (used with +0x8F4, +0x6D0, +0x8A0 offsets), so those casts are wrong. Next step: give arg0 a real struct type (guess_struct), make the 0x14 field a typed pointer, and keep the switch on u16 at 0x618 with cases 0..6 (the target uses a jump table). Then compile the case 0 block alone.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657229.341164,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80313950",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; no compile by me. The machine draft (rev a307c108b3949ce8278b) does not compile: M2C_BITWISE(s32, arg2) and M2C_BITWISE(s32, ...) on f32 values are invalid casts of a pointer-ish field, and the m14 field is a struct pointer used with offsets +0x6D0, +0x8F4, +0x8A0, +0x32AC. Next step: write a real struct for arg0 (m14 pointer at 0x14, f32 timer at 0x1C, u16 state at 0x618, u8 flags at 0x548/0x549/0x3EB), pass f32 args as f32 (not M2C_BITWISE), and match the switch on the state value (cases 0..6) with a jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794383.5704901,
+  "score_before": 1979,
+  "score_after": 1979
+ },
+ {
+  "function": "func_80313950",
+  "text": "Best this claim: 2327 (from m2c draft, no compile errors) at rev 023cb24407765d702f73; saved best from earlier is 1979, so not improved. Findings: (1) the m2c prototypes must be placed in source text: without them, f32 args (func_80302908 0.05f, 1.0f) get promoted to double (cvt.d.s). (2) Frame 0x98 is reached with `s32 sp40[14];` (sp40 at 0x40); 16 gives 0xa0, 22 gives 0xb8. (3) func_802CF1FC's 3rd arg is loaded with lw (integer), 4th/5th f32 mul results, 6th f32 fv0; declared prototype in header (f32,f32,f32,s32,s32,s32,void*) is wrong: use (f32,f32,s32,f32,f32,f32,void*). (4) Remaining diffs: switch var t6 allocated to v0 (target lhu t6 ... sltiu at,t6,7), so every later register is shifted; the three sum blocks use loads in order 8A4,8A0,89C with v0 and the arg0+0xC4 pointer is folded to 0x614 by the compiler (target keeps addiu v1,s0,0xC4 then lw 0x550(v1)). Jump-table data at D_8034717C differs only because of case-block addresses. Next step: fix the switch variable register (try declaring t6 as s32 or using the switch on a copy `s32 sw = t6;`), then the sum-load ordering via separate temps, then the v1=arg0+0xC4 pointer kept as a variable not folded into 0x614.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819598.798275,
+  "score_before": 1979,
+  "score_after": 1979,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
+ },
+ {
+  "function": "func_80313950",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at end of session; no compile by me. The m2c draft does not compile (M2C_BITWISE(s32, f32) casts, struct pointer fields +0x6D0/+0x8F4/+0x8A0/+0x32AC). Inherited best 2327/1979. Next step: write a real struct for arg0 (m14 pointer, m1C f32 timer, m548/m549 flags, m618 state u16, m3EB/m3F0/m3F4/m3F8/m400 fields) and use f32 params for func_80302908 (0.05f, 1.0f) and func_802CF1FC; keep the switch on m618 with the case 1/2/4 fallthrough to break.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848039.582567,
+  "score_before": 1979,
+  "score_after": 1979
+ },
+ {
+  "function": "func_80313950",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget), no compile. Current C (rev e00f3c7b73e55f9eacaf) is the m2c draft with struct casts. Known from the previous claim: the prototypes must appear in the source text so f32 args (0.05f, 1.0f) are not promoted to double; frame 0x98 reached with `s32 sp40[14];`. The 0x32AC/0x6D0/0x8F4 field accesses on arg0->m14 need a real struct. Next step: write a clean struct for arg0 (m14 pointer, m1C f32 timer, m548/m549 flags, m618 u16 state, m3EB/m3F0/m3F4/m3F8/m400), place the callee prototypes first, and compile once to read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796862932.0882502,
+  "score_before": 1969,
+  "score_after": 1969
+ },
+ {
+  "function": "func_80313950",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget, no compile). The m2c draft at rev e00f3c7b73e55f9eacaf does not compile as is (M2C_BITWISE casts, sp38/temp_v1 struct casts, __repair_addr hack). Best known is 1979 (inherited). Next step: replace the cast-heavy draft with one real struct for arg0 (m14 pointer, m1C f32 timer, m548/m549 flags, m618 u16 state, m3EB/m3F0/m3F4/m3F8/m400, 0x32AC/0x6D0/0x8F4 accessed through m14) and keep the prototypes in the source so f32 args (0.05f, 1.0f) are not promoted to double.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874893.111137,
+  "score_before": 1969,
+  "score_after": 1969
+ },
+ {
+  "function": "func_80313950",
+  "text": "Low-effort attempt. Rewrote the m2c draft as plain C (u8 *arg0 with inline offsets, no M2C casts): compiles, score 4289 (worse than saved best 1969; use saved_best). Findings: (1) target frame is 0x98 (sw a1 at 0x9c, addiu a2,sp,0x40), so the locals are larger than sp40[14]; frame came out 0x88 with sp40[14]. (2) The jump-table data at D_8034717C differs (ROM entries 0x80313998, 0x80313D70 x2, 0x80313A88, ...; ours 0x80313D74/0x80313A7C), so case-block addresses are off by 4 in the case 0 / case 3 region: the case bodies' code layout is wrong, not just registers. (3) The target keeps obj in s0-relative loads (lw a0,0x14(s0) each time) rather than CSE'ing it into a stack slot; do not introduce a local obj that spills. Next step: fix the switch case layout first (check the jump-table entries against the ROM), then frame size by adding a 0x40-byte-offset local array. Untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875924.0373492,
+  "score_before": 1969,
+  "score_after": 1969,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
+ },
+ {
+  "function": "func_80313950",
+  "text": "Best: saved_best a307c108b3949ce8278b (score 1979; local repair variant 2 gives 1969 at e00f3c7b73e55f9eacaf, but it adds a global __repair_addr hack and does not compile cleanly as a real fix). Findings: target frame is 0x98 but candidate frame is 0x68 (missing ~0x30 bytes of locals; sp40 is 4 bytes only, the target has a larger local area, likely a struct/array local for the call at func_802CF1FC or the sp38 temp). Jump table D_8034717C entries differ from ROM: ROM has 0x80313D70 for several cases where candidate gives 0x80313D7C/0x80313D80, so case-body block layout (case 3/5 ordering or extra break/empty cases) also differs. The draft's m2c structs/casts should be replaced by one real struct for arg0 (m14 pointer, m1C f32 timer, m548/m549 flags, m618 u16 state, m3EB/m3F0/m3F4/m3F8/m400 fields). Next step: fix the frame size first (add a local array of 0x30 bytes or a struct sp for the func_802CF1FC output, verifying offsets sp38/sp40), then reorder switch cases to match the jump table entries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876888.3037372,
+  "score_before": 1969,
+  "score_after": 1969,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
+ },
+ {
+  "function": "func_80313950",
+  "text": "Tried a clean rewrite (single temp_s = *(s32*)(arg0+0x14), direct u16 switch on arg0+0x618, no casts, no __repair_addr hack), rev c8c6f761ea6e454669f2: score 11376, worse than saved best 1961. Frame in candidate is 0x80, target 0x98 (target keeps more live locals / sp40 array of 13+ words and a sp38 slot for the arg0+0xC4 pointer). Ordering: target reloads arg0->m14 (lw 0x14) per case instead of caching it in a saved register, so the temp_s caching is wrong. Also the jump table data at D_8034717C differs (case targets), which means the switch's case order/jump targets must match exactly. Next step: start from saved_best (1961), keep the original per-use lw of arg0+0x14 (no temp), and fix the frame size first (0x98) by enlarging sp40 and matching the sp38 slot before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079531.045603,
+  "score_before": 1961,
+  "score_after": 1961,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
+ },
+ {
+  "function": "func_80313950",
+  "text": "Not matched. Saved best stays 1644. My rewrite (rev 989a8ecfbdd3dbe0acba, score 2080) is worse. It uses raw *(T*)(arg0+off) accesses instead of m2c struct casts and compiles. Remaining diffs: (1) frame 0x88 vs target 0x98. The target keeps the call arg area at sp+0x40 and spills a1 at 0x9c. (2) Register and operand order in the func_802F6BA4 call setup: target loads 0x8a4 first. (3) Target has an extra `addiu v1,s0,0xc4` before the switch-arm call; my p = arg0+0xc4 is placed differently. (4) Linker: jump-table data D_8034717C differs in its case-arm addresses (ROM ...3d70 vs mine ...3d7c), so block order in the case arms is off. Next step: start from saved best 1644, get the 0x98 frame with an s32 sp40[14] array (no scalar `sp40 = 0` line), then fix case-arm ordering to match the jump table before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283152.599812,
+  "score_before": 1644,
+  "score_after": 1644,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
+ },
+ {
+  "function": "func_80313950",
+  "text": "Not matched. Tried the m2c-style candidate under ido-5.3 -O2 (the profile of the saved 1644 result) with u8* temps for arg0+0xC4. Score 2039 (92.4%), worse than saved 1644. Frame is 0x60 vs target 0x98, and the target's a1 spill is at 0x9c. The target reloads lw 0x14 per case, while mine keeps it in a register and reorders the 0x8a4/0x8a0/0x89c field loads. Local repairs on the saved candidate (2 trials) all scored 2009, worse than 1979.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389478.7197282,
+  "score_before": 1644,
+  "score_after": 1644,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
+ },
+ {
+  "function": "func_80313950",
+  "text": "Not matched; no progress this session. One compile attempt (rev 7b9894772a993afd0bca) failed because I sent only the function body without the typedefs/prototypes from the candidate header, so it was a syntax error, not a score. Saved best remains 1644 (ido-5.3 -O2 profile); function's own profile best 1979. Nothing new learned about the target.\nNext step: compile the full candidate (typedefs + prototypes + body) under the function's own profile with a single local repair targeting the frame size (0x98 target vs 0x60 current): enlarge the locals block before touching case bodies.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405287.753113,
+  "score_before": 1644,
+  "score_after": 1644
+ },
+ {
+  "function": "func_80313950",
+  "text": "Profile probe: this saved C scores 1644 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1979 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553206.80972,
+  "score_before": 1979,
+  "score_after": 1644,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
+ },
+ {
+  "function": "func_80313950",
+  "text": "Profile probe: this saved C scores 1644 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1979 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748977.4956641,
+  "score_before": 1979,
+  "score_after": 1644,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
  }
 ]
