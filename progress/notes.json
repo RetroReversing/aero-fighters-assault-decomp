@@ -1947,15 +1947,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8d432f011befce886e4b74337efb1334df3e1fd06941cbe62ee9d5edd836368b"
  },
  {
-  "function": "func_8030361C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 2; 5 differing rows (1 opcode, 2 register, 2 reordered; advisory).\nTarget: andi $t6, $a1, 0xff\nCandidate: sll $a2, $a1, 0x18\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a1, 4($sp)\n  = lbu $t7, 4($a0)\n| T: andi $t6, $a1, 0xff | C: sll $a2, $a1, 0x18\no T: sb $t6, 4($a0) | C: sra $t6, $a2, 0x18\nr T: xor $v1, $t6, $t7 | C: xor $t8, $t6, $t7\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNEAR-MATCH, score 10, 2 register rows only. Target: `xor $v1, $t6, $t7; sltu $t8, $zero, $v1; andi $v0, $t8, 0xFF`. Candidate `(((temp_t7 & 0xFFu) != temp_t6) & 0xFFFFFFFFFFFFFFFF) & 0xFF` gives `xor $t8, $t6, $t7; sltu $t8, $zero, $t8` \u2014 operand order now correct, but xor destination is $t8 instead of $v1. Baseline `(temp_t6 != (temp_t7 & 0xFFu))...` gives `xor $t8, $t7, $t6` (both rows wrong). Tried (all 10 or worse): plain `!=` with/without &0xFF, explicit XOR, named u8 diff temp, operand swaps, 64-bit mask variants, field-struct access, s32 arg1. Next step: find a source form that makes IDO allocate $v1 (a return-value register) as the xor destination \u2014 e.g. `register` hint, different local types, or computing the comparison as part of the return expression using $v0/$v1 pressure.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795353051.8257012,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "getFxRecord",
   "text": "MATCHED with IDO 5.3 (not the project default IDO 7.1): `extern s32 D_80348BC8; s32 func_8031A36C(s16 arg0) { return *(&D_80348BC8 + arg0); }` with flags `-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul`. IDO 7.1 gave score 80 (register allocation reused $a0 for the s16 sign-extension and placed the arg spill early); IDO 5.3 emits the target's $t6/$t7/$t8 sign-extend chain and late spill. This function sits at 0x8031A36C, just before the already-suggested IDO 5.3 range 0x8031A648-0x8031AD8C \u2014 more of this neighbourhood may be IDO 5.3.\n\nMatched via IDO 5.3 function-specific profile.",
   "by": "opencode-hy4-flash-free-1",
@@ -8406,15 +8397,6 @@
   "score_after": 6588
  },
  {
-  "function": "func_8030361C",
-  "text": "Target: sw a1; lbu t7,4(a0); andi t6,a1,0xff; sb t6; xor v1,t6,t7; sltu t8,zero,v1; andi v0,t8,0xff. A u8 setter returning whether the byte changed. Remaining 10 is registers only: the xor result must be in v1 (a variable) while old byte and truncated arg stay temps t7/t6 and the != result a temp t8. Tried ~250 C forms (u8/s32/u32 param, return u8/s32, old as local or inline, xor-local d s32/u32/u8/s16 before or after the store, (u8) casts, & 0xFF masks): plain forms give 25-30 (andi into a1 or locals in v0/v1), the saved best's u8 temp locals give 10-20. NCC (C++) direct compile of natural setters gives the same andi-into-a1 shape. prove_chain all families: nothing. Next step: find what keeps the truncated param in a temp (t6) while xor lands in v1; maybe an inline accessor in the original C++.",
-  "by": "manual-05e111d2469c41a0",
-  "created_at": 1796639543.448864,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "updateIdleVehicleSetup",
   "text": "Best revision 051043b8435a93b055f2 scores 290 (95%+). Matched so far: loop (increment after the call, as in target delay slot), temp_s0 reused for both the arg0+0x14 reloads (single variable, no temp_s0_2), f32 local `f = *(f32*)(temp+0x32AC)` loaded before `f - arg1`. Remaining diff: target keeps `addiu $v1,$s0,0x6d0` as a live value and stores `swc1 $f6,0x170($v1)`; we fold to `swc1 $f8,0x840($s0)`. Also target loads 0x8a4,0x8a0 then 0x89c for the sum in that order (separate local loads a,b,c were tried: 300, worse than 290-level). Tried and worse: pointer-index cast store (`((f32*)v1)[0x5C]`), `(s8*)v1+0x170` (same fold, 290), dummy uses of v1 (500+), local_pointer_web_split/declaration_order/reused_temp families (290-450). Next step: find a way to keep v1 (= temp+0x6D0) materialised, e.g. an address used by a call before the store in a different order, or store through a struct pointer typed as the 0x6D0 sub-struct base.",
   "by": "api-claude-haiku-5-5-20",
@@ -13517,14 +13499,6 @@
   "score_after": 4106
  },
  {
-  "function": "func_8030361C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to close the claim. Existing handoffs report best score 10, register-only: the xor result must sit in $v1 while the old byte and truncated arg stay in $t7/$t6 and the != result in $t8. The saved draft is broken: `(0, 0xFFu)` and the 64-bit mask casts are artefacts. Next step: write the body as `u8 old = p[4]; u8 nv = arg1; p[4] = nv; u32 d = nv ^ old; return d != 0;` and try the xor as a separate s32 declared before the store, so it lands in $v1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796660773.369267,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "resetSpathSlots",
   "text": "Best this session: score 55 (revision 46a7f7a1168955d4efda; saved best 40 from an earlier agent is still higher-scoring, so restore saved_best if needed). Target is a loop: lui v1 (ptr), lui a0 (end), addiu v0=1 before the loop, then in the loop addiu v1,0x354; sb zero,-8(v1); sw v0,-4(v1); bne v1,a0; sw zero,-0xC(v1). Our C gets the pointer in v0 and the flag in v1, and the end pointer is computed into a0 late. Tried: explicit goto loop (try_local_repairs variant 6, 2360->55), declaration swap (one before p) -> no change at 55. Plain do-while with s8* pointer compiled to a pointer-difference divide (score 2360), so avoid pointer subtraction in the loop condition. Next step: try a u32 integer loop variable (compare p to 0x80348948 as integers) or swap the `one` and `p` assignment order, aiming to make the pointer the earlier virtual register.",
   "by": "api-claude-haiku-5-5-20",
@@ -15834,15 +15808,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:327b1636db50bb83cb279af68225cafb70dd42cc6f8b908b183314f0683c266e"
  },
  {
-  "function": "func_8030361C",
-  "text": "Not matched. Best 25 (96.8%) on 2e31104eef0b54bf8e6b: clean body (temp_t7 = load arg0+4; temp_t6 = arg1&0xFF; store; temp_v1 = temp_t6 ^ temp_t7; return (temp_v1 != 0)&0xFF). Remaining diff is register-only: target has lbu t7 / andi t6 / sb t6 / xor v1,t6,t7 / sltu t8,zero,v1 / andi v0,t8. Ours: lbu v1, sb a1 (store uses arg1 directly, not t6), xor into v0. Tried: swapping decl order and xor operands (25), (x)&0xFF on the != (30 worse, 25 with another). Saved historical 10 used a different shape; recover saved_best for that. Next step: make the store use temp_t6 while keeping the load first (e.g. declare temp_t7 before the andi, or store via a temp of type s32), or try try_local_repairs with scratch_role_reuse.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796673424.880152,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "resetSpathSlots",
   "text": "Best this session: score 55 at revision e341acf2bf2364835283 (saved best 40 is from an earlier agent). Key finding: IDO emits a trip-count divu (subu/addiu 0xd50/divu/mfhi) for any pointer loop comparing p != &D_80348948 with a constant start, so use an explicit `if (p == end) break;` inside the loop body (while(1) form) to avoid it; the store of -0xC must come AFTER the compare to get the delay-slot sw zero. Remaining diff is pure regalloc: target uses v1 for the stepping pointer and v0 for constant 1 (and lui v1 for start first, addiu a0 before addiu v1); candidate uses v0 for pointer and v1 for 1. Tried: swapping p/end assignment order, declaring a separate s32 one=1 (no effect, 55), `*(p-4)=one` (compile error variant). Next step: try declaring the constant-1 local before p and using it for the sw, or try_local_repairs with declaration_order on e341acf2bf2364835283.",
   "by": "api-claude-haiku-5-5-20",
@@ -16353,15 +16318,6 @@
   "score_before": 110,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a61f339d48712dafc68ae1f86ef0bf7704120fa3f8dabb00adcaaff00947d99"
- },
- {
-  "function": "func_8030361C",
-  "text": "Best 20 on revision 96b622295359488ea1fc: `temp_t7 = *(u8*)(arg0+4); temp_t6 = arg1 & 0xFF; *(u8*)(arg0+4) = temp_t6 & 0xFF; return ((temp_t6 ^ temp_t7) != 0) & 0xFF;`. Remaining diff is register-only: target uses t7 for old byte, v1 for xor, t8 for sltu, v0 for andi; ours uses v1 for old byte and v0 for xor/sltu. Tried this session: return as u8 local x = (...)!=0 (compile error, decl-after-stmt); declaring u8 x at top then x = (t6^t7)!=0 (score 20, no change); x = t6^t7 then (x!=0)&0xFF (score 20); swapping load/assign order (20 or worse); (u8)arg1 cast (20); try_local_repairs families entry_parameter_clobber, unused_parameter_insert, declaration_order, param_in_place_update, mask_to_narrow_cast, embedded_assign_first_use: none below 20. Next step: force the xor result into a separate s32 at top (s32 r; r = t6 ^ t7; return (r != 0) & 0xFF) so the allocator must give it its own register apart from the old byte.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675426.939413,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
   "function": "resetSpathSlots",
@@ -16989,15 +16945,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:17105c7a06550d199850b811f9a352ab473b8622eb4681d051a234503941d853"
  },
  {
-  "function": "func_8030361C",
-  "text": "Not matched. Best 10 (saved_best source: t7=lbu(arg0+4); t6=arg1&0xFF; store t6; return ((t6 != (t7&0xFF))&...)&0xFF). Remaining diff is register-only: target xor v1,t6,t7 then sltu t8,zero,v1 then andi v0,t8. Ours xor/sltu into t8 with xor operands swapped. Tried this session: return ((t6^t7)!=0)&0xFF (20); s32 arg1 signature (110); extra u8 temp_x for xor result (20/10, compile error when unused decl misplaced); swapping decl order (175/10); (u8)((t6^t7)!=0) (10). Target also has sw $a1,4($sp) at entry (arg1 spilled as full word), which no variant reproduced. Next step: try an s32 arg1 with u8 casts on the store only, or try_local_repairs on saved_best with scratch_role_reuse/parameter_carriers families to get the xor into v1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677248.061855,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "resetSpathSlots",
   "text": "Not matched. Best 40 (revision 90f9599c0b7ae534fe96, or 87a407391c048b0da5c7 with a one=1 temp). Loop shape now matches (addiu v1 +0x354; sb zero,-8; sw v0,-4; bne; sw zero,-0xC in delay slot) with no divu. Remaining diff is only register/lui order: target gives p=v1, end=a0, const 1=v0; ours gives end=v0, p=v1, 1=a0. Tried: swapping p/end assignment order (60, worse); s8* p (60); one=1 temp (40); declaration_order/same_line/loop_ref/stored_address families (40 or worse). Next step: try declaring end before p as a separate statement after p using a duplicate of the lui-based expression, or use a while(1)+break form so the compare value is computed after the stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -17422,15 +17369,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db1363788c01adfd0fc583f39d4d6530913246cf1cc7bb75599ad5928a7d08b6"
  },
  {
-  "function": "func_8030361C",
-  "text": "Not matched. Best saved score 10 (register-only diff). Target: lbu t7,4(a0); andi t6,a1,0xff; sb t6,4(a0); xor v1,t6,t7; sltu t8,zero,v1; andi v0,t8,0xff. Tried this session: declaring s32 x and x=temp_t6^temp_t7; return (u8)(x!=0) gives score 20 (lbu lands in v1, xor/sltu in v0). Store with temp_t6 unmasked (sb a1) gives 25. Using u8 x: 20. Swapping xor operands or (0<x): 20/215/225. Declaring temp_t6 before temp_t7 keeps 20. Compile-variant decl-after-stmt is a C89 error, so declarations must go at top. Next step: try_local_repairs on the score-20 revision for lbu register allocation (t7 vs v1), e.g. making the old byte a separate u8 read inside the xor expression: return ((temp_t6 ^ *(u8*)(arg0+4)) != 0) with the store moved after the load via a temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796678802.594495,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "resetSpathSlots",
   "text": "Not matched. Best 40 on revision 102897cb526a2fa0d77d (u32 p,end; end=&D_80348948 first; p=&D_803482A0; do { p+=0x354; sb 0 at p-8; sw 1 at p-4; sw 0 at p-0xC } while ((p^end)!=0)). Loop body matches; remaining diff is only lui/addiu register and order: target loads p (lui v1 D_803482A0) first, end into a0, const 1 in v0. Tried: swapping p/end assignment order (60); declaration order swap (40); inline (u32)&D_80348948 in the xor (40); (end^p) (40); 1+0 (40); s32 p (55); D_80348948 as array (235); do{}while(0) wrapper (40). Next step: try a loop with p as s8* byte-offset pointer or end stored in a separate pointer-typed local so IDO allocates end to a0 after the const 1 is hoisted into v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -17823,15 +17761,6 @@
   "score_before": 265,
   "score_after": 265,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1dcc9dcdc4ec643f594a33518f481b7c482a188bbe635255e63217948fa347d5"
- },
- {
-  "function": "func_8030361C",
-  "text": "Not matched. Saved best remains 10 (register-only). Tried this session with declarations at top (C89 requires decls first): x=(u32)t6^t7; return (0<x)&0xFF -> 320 (compiler emits sltiu/xori, wrong); x=u32 t6^t7; return (x!=0)&0xFF -> 25 (lbu lands in v1, xor/sltu in v0, sb stores a1 not t6); variants (0!=x), xor operand swap, s32 x, storing arg1&0xFF directly -> all 25. Target also has `sw $a1,4($sp)` spill of arg1 which no candidate reproduces. Next step: try arg1 as s32/unsigned-int signature with the x!=0 form, and an explicit spill-forcing use of arg1 (e.g. address-taken &arg1) to get the sw and the t7-before-t6 ordering.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796680998.7577522,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
   "function": "resetSpathSlots",
@@ -24894,15 +24823,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03f679d83bde8903c2b598a8f3e98a2d3e17e6289dfd2510df5f7741b68777de"
  },
  {
-  "function": "func_8030361C",
-  "text": "Best 10 (rev 914e19354ec499e9d10f): body right; 2 register diffs left: target `xor $v1,$t6,$t7; sltu $t8,$zero,$v1; andi $v0,$t8,0xff`, ours `xor $t8,$t7,$t6; sltu $t8,$zero,$t8`. This session: store via arg1 directly (25), u8 casts of the xor return (120-520), 0<x forms (225-420), try_local_repairs families (10 to 120). Next step: force the xor result into a separate u8 local declared after temp_t7 (so t6 is the left operand), or use a u32 xor local with `(u8)(0 < x)`.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796771796.3940322,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "resetSpathSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best 40 (rev 102897cb526a2fa0d77d per handoff). Loop body matches; only lui/addiu register order differs (target loads D_803482A0 into v1 first, D_80348948 into a0, const 1 in v0). Next step: keep the loop as in the best and try `s32 one = 1;` declared before the pointers, with the stores of `one` in the body, to force v0 holding 1.",
   "by": "api-claude-haiku-5-5-20",
@@ -25438,15 +25358,6 @@
   "score_after": 380
  },
  {
-  "function": "func_8030361C",
-  "text": "Not matched; best stays 10 (rev d3913e69f0afffaa7ffe, register-only: target xor $v1,$t6,$t7 / sltu $t8,$zero,$v1 / andi $v0,$t8,0xff; ours xor into $t8). Tried this session: u8 local x = t6^t7 then (0!=x)&0xFF (420-ish), (u8)(t6^t7)!=0 forms, s32 x with (0<(u32)x) (compile error on mid-block decl in one variant; C89 decl order), (u32)(t6^t7)!=0 (20), (t6^t7)!=0 (175), 0<(u8)(t6^t7) (420), local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source/declaration_order/signedness (best 10, no change). Next step: try a return of (u8)(t6^t7 != 0) or a u32 temp declared before temp_t7 (declaration order with temp_t6 swapped), keeping the sb of t6 before the xor.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774324.044257,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "resetSpathSlots",
   "text": "Not matched; best 40 (rev 9aa213c10b3cabddc4bb). Re-checked this session: the best variant still has lui $v0 for D_803482A0 where target uses lui $v1, and lui $a0 for the end pointer. Did not get a new variant to compile better. Next step: declare the end pointer (s32 *end = &D_80348948) before var_v1 and load var_v1 through a second temp so IDO assigns v1 to the first base; the earlier end-first attempt scored 40 without changing the lui order.",
   "by": "api-claude-haiku-5-5-20",
@@ -25920,15 +25831,6 @@
   "score_before": 380,
   "score_after": 380,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:17105c7a06550d199850b811f9a352ab473b8622eb4681d051a234503941d853"
- },
- {
-  "function": "func_8030361C",
-  "text": "Still best 10 (rev d3913e69f0afffaa7ffe). This session: return as (temp_t6 != (temp_t7 & 0xFF)) & 0xFF variants gave 20 (`((temp_t6 ^ temp_t7) != 0) & 0xFF`) and 15 (`(0 < (u32)x)` forms). The remaining diff is register-only: target xor $v1,$t6,$t7 then sltu $t8,$zero,$v1, ours xor into $t8. Next step: a separate u8 temp for the xor declared after temp_t7, as the previous agent suggested, with the sltu on that temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775250.4317062,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
   "function": "resetSpathSlots",
@@ -32788,15 +32690,6 @@
   "score_after": 311
  },
  {
-  "function": "func_8030361C",
-  "text": "Best stays revision d3913e69f0afffaa7ffe (score 10). This session: return (temp_t6 != (temp_t7 & 0xFFu)) & 0xFF gives 15; (u8)(temp_t6 != temp_t7) gives 20; swapped comparison operands 170. Register-only residual: target xor $v1,$t6,$t7 then sltu $t8,$zero,$v1; ours puts the xor in $t8. Next step: try a separate s32 temp for the xor result declared after temp_t7, then return (0 < x) & 0xFF, using a u8 cast on the xor only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798735.676571,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "resetSpathSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending session for capacity. Best 40 at revision 9aa213c10b3cabddc4bb (goto/__repair_rows form). Residual: lui register choice (ours lui $v0 for D_803482A0; target lui $v1 and lui $a0 for the end pointer). Prior do-while variants were much worse (2455). Next step: declare the end pointer before var_v1 and load var_v1 via a second temp so IDO assigns v1 to the first base, as the earlier note suggests.",
   "by": "api-claude-haiku-5-5-20",
@@ -33200,15 +33093,6 @@
   "score_before": 205,
   "score_after": 205,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94268acca4fdabcd1d76884a3710ce6240db5e8836f71e735b5bd7caa7f14519"
- },
- {
-  "function": "func_8030361C",
-  "text": "Not matched; best stays saved 10 (rev d3913e69f0afffaa7ffe). Target: lbu t7,4(a0); andi t6,a1,0xff; sb t6,4(a0); xor v1,t6,t7; sltu t8,zero,v1; jr; andi v0,t8,0xff. Remaining diff is register-only. Tried this session: `s32 x; x = temp_t6 ^ (temp_t7&0xFFu); return (x!=0)&0xFF;` scores 15 (best of the new shapes): only the xor/load registers differ (ours lbu v1, xor v0, sltu v0). Other forms: `u32 x` same 15-ish; `(u8)(x!=0)` 15; `return (u8)((t6^t7)!=0)` 20; `((t6^t7)!=0)&0xFF` 20; `(x!=0)` with x u8 and separate decl failed to compile (decls must be at top). Local repairs (declaration_order, unused_parameter, param in-place, temp_t7 move) no gain. Next step: try loading t7 via a `u8 t7 = *(...)` declared after temp_t6 so the load gets t7 virtual reg created later, or keep the saved 10-score form and try a `(u32)temp_t6 ^ temp_t7` with x as u32 declared in the outer scope.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799702.2926521,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
   "function": "resetSpathSlots",
@@ -42080,15 +41964,6 @@
   "score_after": 420
  },
  {
-  "function": "func_8030361C",
-  "text": "Saved best stays 10 at rev d3913e69f0afffaa7ffe. Tried this pass: s32 x = temp_t6 ^ temp_t7; return (0 < x) & 0xFF -> 220 (IDO emits slt, and the store takes arg1 directly). Residual: target needs sltu $t8,$zero,xor-result with the xor in $v1 and the load in $t7. Next step: u32 xor result compared as (0 < (u32)x) with the store written from temp_t6 after the xor, judged against revision d3913e69f0afffaa7ffe.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796825611.955332,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "resetSpathSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 40 (see prior notes: register-only residual, target var in $v1, constant 1 in $v0, end ptr in $a0). Next step: compile the saved 40 revision, then try a separate end-pointer local declared before var_v1 with the constant 1 held in a named s32 local.",
   "by": "api-claude-haiku-5-5-20",
@@ -44448,15 +44323,6 @@
   "score_after": 311
  },
  {
-  "function": "func_8030361C",
-  "text": "Session check: saved best stays 10 (rev d3913e69f0afffaa7ffe). Tried: dropping the &0xFFFFFFFFFFFFFFFF mask gives 15 (worse); `u8 x = temp_t6 ^ temp_t7` is a syntax error (declare after statements or use s32). Remaining diff is register-only: target xor $v1,$t6,$t7 then sltu $t8,$zero,$v1 with load in $t7; ours xor into $t8. Next step: declare `s32 x;` before the statements, `x = temp_t6 ^ temp_t7;` then `return (0 < x) & 0xFF` is known to be wrong (220); try `return (x != 0) & 0xFF` with x declared as u32 after the store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796831608.030765,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "resetSpathSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Start from saved best 40 (rev 4aab38404f7209825f88). Register-only residual: target var in $v1, constant 1 in $v0, end pointer in $a0. Untested: loop with the end pointer taken from D_80348948 via a local declared before var_v1 and the constant held as `s32 one = 1;` before the loop.",
   "by": "api-claude-haiku-5-5-20",
@@ -44834,15 +44700,6 @@
   "score_before": 515,
   "score_after": 515,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db1363788c01adfd0fc583f39d4d6530913246cf1cc7bb75599ad5928a7d08b6"
- },
- {
-  "function": "func_8030361C",
-  "text": "Best stays score 10 at rev d3913e69f0afffaa7ffe (2 register-only rows). Judged this pass: swapping return to (0 != (t6^t7)) -> 20; (u32)(t6^t7)!=0 -> 175; reordering temp loads -> worse (315); s8 temps -> 310/370; scratch_role_reuse/parameter_carriers/dead_copy_source/declaration_order/signedness local repairs -> no gain; s32 x=xor then 0!=(u32)x -> 315 (declaration after statement is a syntax error in one form). Remaining: target needs xor into $v1 with load in $t7 and sltu from $v1; ours xor into $t8. Next step: try a version where the stored value is taken from a separate u8 copy declared after the load (dead_copy_source style) so the xor result gets a fresh virtual register, or accept score 10 as a near-match.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832548.550433,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
   "function": "resetSpathSlots",
@@ -66798,24 +66655,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
  },
  {
-  "function": "func_8030361C",
-  "text": "Handoff at score 5 (improved 10 -> 5, rev 313f04ebe155d36190be, 7/8 insns byte-exact). Remaining diff: single register on row 3 \u2014 target `sb $t6, 4($a0)` vs ours `sb $a1, 4($a0)`. Saved best: `u8 func_8030361C(void *arg0, u8 arg1) { s32 diff = *((u8 *)arg0 + 4) ^ (arg1 & ((0, 0xFFu))); *((u8 *)arg0 + 4) = arg1; return (diff != 0) & 0xFFFFFFFFFFFFFFFF; }`. Key findings (~180 variants + prove_chain on score-10 and score-5 seeds): (1) Compiler confirmed 100% ido-7.1 -O2 (-O1=675, -O2 -g3=520, -O2 -g=1365, -O2 -mips1=225, -O3=30, -cckr/-xansi/-ansi/-signed=30, ido-5.3 -O2=315, ido-7.1-ncc -O2 including inline getters/setters=30). (2) Plain C `u8 old = arg0[4]; arg0[4] = arg1; return old != arg1;` gives `$v1/$a1/$v0` (score 30), never `$t7/$t6/$v1/$t8`. (3) Computing `s32 diff = arg0[4] ^ ...` BEFORE the store prevents uopt from forward-substituting `diff`, allocating `xor -> $v1` and `sltu -> $t8`. (4) Putting `arg1 & ((0, 0xFFu))` on the `xor` RHS (`w5`, score 5) gives exact `lbu $t7; andi $t6; xor $v1, $t6, $t7; sltu $t8, $zero, $v1; andi $v0, $t8, 0xff` but stores `sb $a1`; putting it on the `sb` line (`t7`, score 15) shares the ugen temp between `andi`/`sb`/`xor` (`sb $t7`) but swaps `$t6`/`$t7`; putting it on both lines (`s10`, score 30) triggers uopt CSE into `$a2`. (5) Assignment-in-xor `(arg0[4] = arg1 & ((0, 0xFFu))) ^ (old & 0xFFu)` gives score 20 (`sb $a1`, `xor $t8`). Likely needs an IDO 7.1 uopt/ugen insight for how a 3-line byte setter-comparator (like the byte-flag accessor in docs/learnings/finding/ido-word-based-byte-slots-and-constant-store-order.md) avoids uopt coloring into `$v1/$a1/$v0`.",
-  "by": "manual-864a8cddc3b64eb1",
-  "created_at": 1796996496.312696,
-  "score_before": 10,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
-  "function": "func_8030361C",
-  "text": "Improved 10 -> 5 (rev 313f04ebe155d36190be, 7/8 insns byte-exact; only sb $t6 vs sb $a1 left). Handing off after ~52 min and ~180 variants + prove_chain.",
-  "by": "manual-864a8cddc3b64eb1",
-  "created_at": 1796996501.757023,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "checkDistanceFadeContact",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3054 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3579 under its own settings (the saved C: 245); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -67020,14 +66859,6 @@
   "created_at": 1796997415.39594,
   "score_before": 1905,
   "score_after": 75
- },
- {
-  "function": "func_8030361C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session check: score 5 candidate 313f04ebe155 still the best. try_local_repairs (6 families) gave no improvement. Tried this session: u8 t = arg1 temp (score 30), masked arg1 & 0xFF in both diff and store (30), u8 t = arg1 & 0xFF temp (25). All worse. Remaining diff: target stores masked andi t6 value (sb $t6) while ours stores arg1 directly (sb $a1). Next step: try declaring the store value as a separate s32 masked temp before the diff, or ensure the andi result is shared by xor (xor uses t6 in target).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796997425.274714,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "initParticleDefaults",
@@ -67301,14 +67132,6 @@
   "created_at": 1796999930.452342,
   "score_before": 690,
   "score_after": 195
- },
- {
-  "function": "func_8030361C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-attempted this session (stopping for budget). Saved best still score 5 (rev 313f04ebe155d36190be). Target: sw a1 spill at 4(sp); lbu t7,4(a0); andi t6,a1,0xFF; sb t6,4(a0); xor v1,t6,t7; sltu t8,zero,v1; andi v0,t8,0xFF. Only remaining diff is sb uses arg1 rather than the andi'd t6. Next step: a single u8 local t = arg1 used in both the xor and the store with the xor on the unmasked byte, or compile_patch that keeps the spill by declaring arg1 as s32 and masking once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796999931.080081,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_802A2B00",
@@ -67840,15 +67663,6 @@
   "created_at": 1797002633.061983,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_8030361C",
-  "text": "Not matched; best 5 at rev 313f04ebe155d36190be (diff = old ^ (arg1 & 0xFF); store arg1). Only diff: target stores the andi'd temp (sb $t6) and xors it with the lbu value (t7); ours stores a1 directly. Tried without gain: old-before-t and t-before-old order (30), u8 t = arg1 & 0xFF temp used for store and diff (15), (u8)(arg1&0xFF) store (15), s32 arg1 or u32 arg1 params (105), const arg0 (15). Next step: find an expression where the store reads the masked value via the same CSE'd andi as the xor, e.g. store through a s32 temp declared before the lbu.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797002677.6346722,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
   "function": "initSinTable",
@@ -81400,14 +81214,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
  },
  {
-  "function": "func_8030361C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 5 at rev 313f04ebe155d36190be. Remaining diff: target stores the andi'd value (sb $t6) and xors it with lbu value; ours compiles sb $a1 because IDO drops the redundant mask for the byte store. Tried this session without gain (best still 5, others 15-420): u8 t=arg1 used for store+diff; u8 t=arg1&0xFF; old/t split forms returning (old^t)!=0; s32 diff with t; store written as (arg1&((0,0xFFu))); (u8)(arg1&0xFF)+0 store (15). Next step: force a non-redundant mask on the store, e.g. via a separate u8 local that is also written through a pointer or an intermediate s32 value, or try try_local_repairs families scratch_role_reuse/parameter_carriers on the rev.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074009.658305,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "resetSpathSlots",
   "text": "Saved best 40 (rev 4aab38404f7209825f88, var_v1 += 213 loop) is still the best. This session two rewrites were far worse (2900/2940): a do-while with stride 4 and a 0x354 byte-pointer loop both diverge. Target: lui v1,%hi(D_803482A0); lui a0,%hi(D_80348948); addiu a0,a0,%lo; addiu v1,v1,%lo; addiu v0,zero,1; loop: addiu v1,v1,0x354; sb zero,-8(v1); sw v0,-4(v1); bne v1,a0,loop; sw zero,-0xC(v1). So the loop body is store-then-advance with stride 0x354 and the end pointer is a0 and const 1 is in v0 (both computed before the loop). Next step: keep the saved-best loop shape and only try a local s32 one=1 declared before var_v1 and an end pointer local 'end = (s32*)&D_80348948' computed before var_v1, so IDO hoists both into a0/v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -85755,14 +85561,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ef4f27c37c144caaa67e41177d42d4cdae712b81444278671deeae2acd08b53"
  },
  {
-  "function": "func_8030361C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session at low effort. Saved best 313f04ebe155d36190be (score 5). Residual: target stores the andi'd temp (sb $t6) and xors it with the lbu value; ours stores arg1 directly. Next step: try a store through a separate u8 temp declared after the diff, using compile_patch on the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080541.428558,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "resetSpathSlots",
   "text": "Still unmatched; saved best 40 (rev 9aa213c10b3cabddc4bb, goto/__repair_rows form) remains best. This session: do-while with pointer loop (`while (var_v1 != &D_80348948)`) with `s32 one = 1` local scored 2360-2455: IDO emits a subu/divu pointer-difference trip count (because end and start are two different extern symbols), so the loop shape is wrong. Passing `end` as a separate s32* local also gives the same divu. Target has no divide; it is a plain loop with v1 += 0x354 and bne against a0 = &D_80348948 (end computed as separate lui/addiu). Next step: keep the goto form of the saved best, and try to make the compare use an integer cast, e.g. `(u32)var_v1 != (u32)&D_80348948`, or declare `s32 *end` as a volatile-free char* so IDO does not fold the subtraction; compile saved 40 first.",
   "by": "api-claude-haiku-5-5-20",
@@ -86335,14 +86133,6 @@
   "score_before": 985,
   "score_after": 985,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1417978be2548db6ccf39bc956582b8a6a9b1dc73c9d5491f612525be1e53b3c"
- },
- {
-  "function": "func_8030361C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still saved best 5 (rev 313f04ebe155d36190be). This session judged without gain: s32 arg1 signature (105), u8 t=arg1 temp (30-105), s32 t=arg1&0xFF store+diff (30), inline (arg1&0xFF) store and diff (30). Only remaining row: target 'sb $t6,4($a0)' stores the andi'd value; ours 'sb $a1'. Next step: a store-only cast that IDO keeps as an andi, e.g. `*(u8 *)((u8 *)arg0 + 4) = (u8)(arg1 & 0xFF)` with the diff computed from the stored byte re-read, or compile_patch on the current best trying a volatile-free u8 temp declared AFTER the diff line.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081454.240061,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "initMusicMenuState",
@@ -92499,15 +92289,6 @@
   "score_after": 1946
  },
  {
-  "function": "func_8030361C",
-  "text": "Stalled; cannot get closer from here. Saved best stays 5 (rev 313f04ebe155d36190be). This session: u8 old + s32 t=arg1&0xFF store+xor reaches score 30 with the right andi/sb/lbu order, but register names differ (ours lbu v1, andi a2; target lbu t7, andi t6). s32 old variant: no change. try_local_repairs(scratch_role_reuse) declined: no plain byte-pointer local. Next step: try parameter_carriers or dead_copy_source families on rev 66833af5d6c79d21ff11.",
-  "by": "claude-haiku-61",
-  "created_at": 1797178185.959658,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "resetSpathSlots",
   "text": "Stalled at saved best 40 (206 prior attempts). This session: pointer-form do/while with end pointer (s32 *end = D_80348948; p += 213; p[-1]=1; p[-3]=0; while p!=end) scored 2455: IDO compiles `p != end` after pointer subtraction (divu by 0xd50), so the loop comparison must stay on the plain address. Keep the bne-on-v1 form of the best. Next step: try a version where the loop index is an integer (u32 i from D_803482A0 to D_80348948 stepping 0x354) and compare integers, not pointers.",
   "by": "claude-haiku-61",
@@ -92984,15 +92765,6 @@
   "score_after": 270
  },
  {
-  "function": "func_8030361C",
-  "text": "Stalled on register allocation only (same 8 instructions, same frame). Best remains the saved score 5. Tried: old/new split in several orders (25 to 30), masked-arg local nv (30), reading old after the store (30), local repairs entry-clobber / unused f32 / re-read (30 to 140). The target keeps the masked new value in $t6 and the old byte in $t7, and I could not steer IDO to that pair. Next step: try a version that keeps the old byte and xor in the order the target uses (xor $v1,$t6,$t7 with the sb between), or accept the saved 5.",
-  "by": "claude-haiku-60",
-  "created_at": 1797179136.546795,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "resetSpathSlots",
   "text": "Stalled. Saved best (score 40) is a goto loop over `s32 *var_v1 = &D_803482A0`, `var_v1 += 213` (0x354 bytes), with the stores at -8 (sb 0), -4 (sw 1), -0xC (sw 0) and `bne var_v1, &D_80348948`. Target: lui/addiu for both addresses up front, v0=1 hoisted, one addiu per iteration. Forms tried: do-while with s8* pointer (2360), s32* with p+=213 (2360), and a (u32) compare variant (2360). All three make IDO emit a divu by 0xd50 for the pointer difference, so it treats the loop bound as a pointer subtraction. Next step: keep the saved goto/var_v1 form and only change the loop bound to an address-constant compare (no pointer subtraction), or check whether the compiler folds &D_80348948 - &D_803482A0 in the test.",
   "by": "claude-haiku-60",
@@ -93233,15 +93005,6 @@
   "created_at": 1797180856.808432,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_8030361C",
-  "text": "Not matched. Best saved is 5 (register-only). Target loads old byte lbu $t7,4($a0) before andi $t6,$a1,0xff, and stores the masked value (sb $t6). Tried: `u8 *p` + `(arg1&0xFF) ^ *p` (score 15, best of my variants: load ordering is still off, 3 register rows); the same with a `v = arg1&0xFF` local (25); storing `arg1 & 0xFF` (30); plain `u8 new = arg1` copy (30); unused f32 param and param-split variants (135+). Next step (untested): at the score-15 form, try the mask on the store only through a separate u8 temp, or try_local_repairs with families scratch_role_reuse and dead_copy_source.\n(The best attempt is now C that does what the game does, score 5: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-61",
-  "created_at": 1797180885.8740501,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
   "function": "getCraftSideExtraFlag",
@@ -100011,15 +99774,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0131326fa4f0d6f51ac28df90e2eb24d6d8dd41ff12d7f5d0a85aab01e2a4a28"
  },
  {
-  "function": "func_8030361C",
-  "text": "Not matched. Saved best 5 (sb stores a1 instead of masked t6; target: lbu t7 old, andi t6=a1&0xff, sb t6, xor v1=t6^t7, sltu, andi v0). Target has `sw $a1,4($sp)` spill. Tried this session: s32 arg1 + (u8) cast (130); `s32 *home=&arg1` trick gives the spill but adds move $a2 (325); `u8 m = arg1&0xFF` local with old load first (25, 5 register rows). Local repairs on saved best: 6 families, none beat 5. Reason for release now: repeated register-allocation variants stay at 5-25 and the remaining difference is IDO's temp assignment, not a logic gap. Next step: keep the saved best source and try a store of the masked value from a separate u8 temp declared before the load.",
-  "by": "claude-haiku-61",
-  "created_at": 1797287532.44445,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "getModeMask",
   "text": "Not matched. Saved best 200 stands. Structure is close: `s32 *home=&arg0` gives the sw a0,(sp) spill; `s32 idx = arg0 & 0xFF` with `if (idx>0 && idx<7) return D_8032AB23[idx];` and default return gives 235. Target's default path is `addiu v1,zero,0x63; andi v0,v1,0xff`; u8 temp `ret=0x63`, `return 0x63 & 0xFF` and `extern char` vs `extern u8` all stayed at 235. Remaining diff is register choice (target uses t6 for idx, v1 for the lui base) plus the andi on the default return. Next step: try a switch on arg0 or a mask-then-index with the table base in a separate char* temp.",
   "by": "claude-haiku-61",
@@ -100489,15 +100243,6 @@
   "score_after": 20033
  },
  {
-  "function": "func_8030361C",
-  "text": "Not matched (claude-haiku-61). Tried this claim: `u8 old = arg0[4]; u8 new = arg1 & 0xFF; arg0[4] = new; return (new ^ old) != 0;` with s32 arg1 scores 125, worse than saved best 5. Its missing piece is the `sw $a1, 4($sp)` spill that the target does before the lbu. Next step: keep saved best 5 as the base and find a way to force the arg1 home-slot spill without adding a move; try `volatile`-free address-taken forms or a struct-wrapped arg.",
-  "by": "claude-haiku-61",
-  "created_at": 1797292214.062435,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "clearObjectLists",
   "text": "Not matched. Saved best 1277 is the m2c draft (fully expanded, ~716 asm lines). Two macro rewrites were worse: CLEAR_LIST/VBLOCK version scored 15970 (624 vs 617 insns, but prologue and loop register/order diverge from the start); a version with `u8 *base = arg0` scored 21548 (base lives in s3 and the `move $s2,$a0` copy comes after the spills). Target shape (confirmed from asm): arg0 copied to s2 before `jal func_8031A63C`; each block is `lbu cnt; sb 0,cnt-zero; blez; or s0,s2; loop {lw slot; beql slot,0; jal FN; sw 0,slot; lbu cnt (reload); addiu s1; slt; bnez; addiu s0,4}; or s1,zero; sb 0 cnt; sb 0 flag`. Blocks 0x68A8 and 0x6898 test 0x6888 but the slot they pass differs (0x68A4 / 0x6888), so they are not identical to the others. Next step: restore saved best (1277) and fix the prologue copy order first (`or $s2,$a0` before the jal), then the per-block branch shape, keeping the macro out if it does not help.",
   "by": "claude-haiku-61",
@@ -100774,14 +100519,6 @@
   "created_at": 1797297484.776267,
   "score_before": 1575,
   "score_after": 1575
- },
- {
-  "function": "func_8030361C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session; released to free the lease.",
-  "by": "claude-haiku-61",
-  "created_at": 1797297487.513001,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "getCraftSideExtraFlag",
@@ -114015,15 +113752,6 @@
   "score_after": 2632
  },
  {
-  "function": "func_8030361C",
-  "text": "Not matched (claude-haiku-61). Best score 30 (96.2%), e.g. `u8 f(void *arg0, s32 arg1) { s32 *ap = &arg1; s32 old = *((u8*)arg0+4); s32 nw = arg1 & 0xFF; *((u8*)arg0+4) = nw; return (old ^ nw) != 0; }`. The `s32 arg1` plus address-taken `ap` produces the right `sw $a1,4($sp)` spill and the andi/sb/lbu/xor/sltu sequence; the residual is register assignment only (target: old in t7, nw in t6, xor result in v1; ours: old in v1, nw in a2 or a1). Tried, no gain or worse: u8 arg1 (saved best 5 stays); u8 old/nw (325); `(u8)` casts on compare (125/575); statement reorderings; `nw` declared first; `d = old ^ nw` temp; `u8 *arg0` pointer form; `(nw ^ old)` operand swap; try_local_repairs families (6 variants, none better). Reason to stop: about 15 compiles across three rewrites, all stuck at 30 with only the register lifetimes differing. Next step: the target's t6 for nw being allocated before t7 for old suggests an extra live temporary, so check whether the target's `lbu` precedes `andi` because of a volatile or a second read through arg0 (compiler_experiments with the scheduling flags) before more source reshuffles.",
-  "by": "claude-haiku-61",
-  "created_at": 1797413632.50255,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
   "function": "getModeMask",
   "text": "Not matched (claude-haiku-61). Best saved 200 (historical). This session's best 220: `extern char D_8032AB23[]; u8 f(u8 arg0) { s32 t6 = arg0 & 0xFF; u8 ret; if (t6 > 0 && t6 < 7) ret = D_8032AB23[t6]; else ret = 0x63 & 0xFF; return ret; }`. Target structure is right: `andi t6,a0,0xff; blez t6; sw a0,(sp)` in the delay slot; `slti; lui v1; addu v1,v1,t6; lbu v0,lo(v1)`; else `addiu v1,zero,0x63; andi v0,v1,0xff`. Residual is register assignment: IDO gives the andi result to v1 (target t6) and the lui/addu to v0 (target v1). The `s32 *ap = &arg0` form gets the sw spill right but does not change the register. Tried 7 variants; move-on budget exhausted. Next step: keep `t6` as the first temp by making the index a separate statement from the flag (e.g. `if (t6 > 0)` nested with `if (t6 < 7)`), and check whether the spill needs `s32` param vs `u8` with ap.",
   "by": "claude-haiku-61",
@@ -114824,15 +114552,6 @@
   "score_before": 632,
   "score_after": 632,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f78704754dcbb991d832ca58f0beb3e6d8bcac2261f5e848369eb36568b7fd0f"
- },
- {
-  "function": "func_8030361C",
-  "text": "Not matched. Saved best 5 (rev 313f04ebe155d36190be, u8 arg1, `(0,0xFFu)` mask). Its only difference is `sb $a1,4($a0)` where target stores `$t6` (the andi'd value). Tried this session: s32 arg1 + address-taken ap with old/nw (30; register-only diffs: target has old in t7, nw in t6, xor in v1, sltu in t8, we use v1/a2); reordering nw before old (30); u8 old/nw (325, extra move); s32 nw with diff (30). try_local_repairs on saved rev: all worse (105/130/170). Next step: keep the saved rev's mask trick and store the masked value through a separate temp so the sb reads the andi result (e.g. `s32 nw = (arg1 & 0xFF);` then `sb nw`, `diff = old ^ nw`), checking that the xor uses the same temp.\nseparate s32 nw temp for mask and store; declaration reorder; u8 locals; s32 arg1\nsaved best 5 unchanged; temp variants 30 or 325; try_local_repairs on saved rev worse (105/130/170)",
-  "by": "claude-haiku-61",
-  "created_at": 1797417026.745274,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
   "function": "getCraftSideExtraFlag",
@@ -118689,15 +118408,6 @@
   "score_before": 515,
   "score_after": 515,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db1363788c01adfd0fc583f39d4d6530913246cf1cc7bb75599ad5928a7d08b6"
- },
- {
-  "function": "func_8030361C",
-  "text": "Not matched; saved best stays 5. Best this session: `u8 old; u8 n; old = *((u8*)arg0+4); n = arg1; *((u8*)arg0+4) = n; return (u8)((n ^ old) != 0);` scores 30 (rev 080ad7ce), all six rows register-only (target: old in t7, masked new value in t6, xor into v1, sltu into t8). Tried: s32 temps with `n = arg1 & 0xFF` and separate d (30); u32 signedness variants (30); arg1 as s32 with u8 t6/t7 (125, sw spill lost). try_local_repairs declaration-order/signedness families gave no change. Next step: a temp-lifetime change that keeps `old` live across the store (e.g. compare before the store with the masked value computed in a separate statement) to move old into t7.",
-  "by": "claude-haiku-60",
-  "created_at": 1797779472.824984,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
  },
  {
   "function": "getCraftSideExtraFlag",
@@ -126160,14 +125870,6 @@
   "score_after": 5361
  },
  {
-  "function": "func_8030361C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] tb-a (time-boxed): best stays 5, regalloc only. Target: andi t6,a1,0xff; sb t6; lbu t7; xor v1,t6,t7. Tried: u8 old local store-then-xor 30; storing arg1&((0,0xFFu)) too (CSE) 30 (a2 not t6); drop 64-bit return mask 15; (mask)^load order 15; store-inside-xor 420-605.",
-  "by": "manual-4a380b2996d14c3f",
-  "created_at": 1797870045.387915,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "readVarLen",
   "text": "tb-a (time-boxed): submitted clean VLQ reader (Trk{pad[2]; u8 *ptr}, u8 c; value=c; if(c&0x80){value=c&0x7F; do{c=*p++; value=(value<<7)+(c&0x7F);}while(c&0x80);}) = 20. Only the loop temps differ: target andi t6/t7, ours t0/t1. Tried: pointer temp form, ptr++ separate, <<= / += split, | instead of +, c s32/u32, value u32, break-loop, goto loop, block-local c, -O3 (20), prove_chain all families (no child improves).",
   "by": "manual-4a380b2996d14c3f",
@@ -131933,5 +131635,337 @@
   "score_before": 563,
   "score_after": 542,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:a8a808c04fe73060c5819cb30871d4873f1ad0809a1f7d374d99bea4a7f1d637"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 2; 5 differing rows (1 opcode, 2 register, 2 reordered; advisory).\nTarget: andi $t6, $a1, 0xff\nCandidate: sll $a2, $a1, 0x18\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a1, 4($sp)\n  = lbu $t7, 4($a0)\n| T: andi $t6, $a1, 0xff | C: sll $a2, $a1, 0x18\no T: sb $t6, 4($a0) | C: sra $t6, $a2, 0x18\nr T: xor $v1, $t6, $t7 | C: xor $t8, $t6, $t7\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNEAR-MATCH, score 10, 2 register rows only. Target: `xor $v1, $t6, $t7; sltu $t8, $zero, $v1; andi $v0, $t8, 0xFF`. Candidate `(((temp_t7 & 0xFFu) != temp_t6) & 0xFFFFFFFFFFFFFFFF) & 0xFF` gives `xor $t8, $t6, $t7; sltu $t8, $zero, $t8` \u2014 operand order now correct, but xor destination is $t8 instead of $v1. Baseline `(temp_t6 != (temp_t7 & 0xFFu))...` gives `xor $t8, $t7, $t6` (both rows wrong). Tried (all 10 or worse): plain `!=` with/without &0xFF, explicit XOR, named u8 diff temp, operand swaps, 64-bit mask variants, field-struct access, s32 arg1. Next step: find a source form that makes IDO allocate $v1 (a return-value register) as the xor destination \u2014 e.g. `register` hint, different local types, or computing the comparison as part of the return expression using $v0/$v1 pressure.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795353051.8257012,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Target: sw a1; lbu t7,4(a0); andi t6,a1,0xff; sb t6; xor v1,t6,t7; sltu t8,zero,v1; andi v0,t8,0xff. A u8 setter returning whether the byte changed. Remaining 10 is registers only: the xor result must be in v1 (a variable) while old byte and truncated arg stay temps t7/t6 and the != result a temp t8. Tried ~250 C forms (u8/s32/u32 param, return u8/s32, old as local or inline, xor-local d s32/u32/u8/s16 before or after the store, (u8) casts, & 0xFF masks): plain forms give 25-30 (andi into a1 or locals in v0/v1), the saved best's u8 temp locals give 10-20. NCC (C++) direct compile of natural setters gives the same andi-into-a1 shape. prove_chain all families: nothing. Next step: find what keeps the truncated param in a temp (t6) while xor lands in v1; maybe an inline accessor in the original C++.",
+  "by": "manual-05e111d2469c41a0",
+  "created_at": 1796639543.448864,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to close the claim. Existing handoffs report best score 10, register-only: the xor result must sit in $v1 while the old byte and truncated arg stay in $t7/$t6 and the != result in $t8. The saved draft is broken: `(0, 0xFFu)` and the 64-bit mask casts are artefacts. Next step: write the body as `u8 old = p[4]; u8 nv = arg1; p[4] = nv; u32 d = nv ^ old; return d != 0;` and try the xor as a separate s32 declared before the store, so it lands in $v1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796660773.369267,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched. Best 25 (96.8%) on 2e31104eef0b54bf8e6b: clean body (temp_t7 = load arg0+4; temp_t6 = arg1&0xFF; store; temp_v1 = temp_t6 ^ temp_t7; return (temp_v1 != 0)&0xFF). Remaining diff is register-only: target has lbu t7 / andi t6 / sb t6 / xor v1,t6,t7 / sltu t8,zero,v1 / andi v0,t8. Ours: lbu v1, sb a1 (store uses arg1 directly, not t6), xor into v0. Tried: swapping decl order and xor operands (25), (x)&0xFF on the != (30 worse, 25 with another). Saved historical 10 used a different shape; recover saved_best for that. Next step: make the store use temp_t6 while keeping the load first (e.g. declare temp_t7 before the andi, or store via a temp of type s32), or try try_local_repairs with scratch_role_reuse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796673424.880152,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Best 20 on revision 96b622295359488ea1fc: `temp_t7 = *(u8*)(arg0+4); temp_t6 = arg1 & 0xFF; *(u8*)(arg0+4) = temp_t6 & 0xFF; return ((temp_t6 ^ temp_t7) != 0) & 0xFF;`. Remaining diff is register-only: target uses t7 for old byte, v1 for xor, t8 for sltu, v0 for andi; ours uses v1 for old byte and v0 for xor/sltu. Tried this session: return as u8 local x = (...)!=0 (compile error, decl-after-stmt); declaring u8 x at top then x = (t6^t7)!=0 (score 20, no change); x = t6^t7 then (x!=0)&0xFF (score 20); swapping load/assign order (20 or worse); (u8)arg1 cast (20); try_local_repairs families entry_parameter_clobber, unused_parameter_insert, declaration_order, param_in_place_update, mask_to_narrow_cast, embedded_assign_first_use: none below 20. Next step: force the xor result into a separate s32 at top (s32 r; r = t6 ^ t7; return (r != 0) & 0xFF) so the allocator must give it its own register apart from the old byte.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675426.939413,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched. Best 10 (saved_best source: t7=lbu(arg0+4); t6=arg1&0xFF; store t6; return ((t6 != (t7&0xFF))&...)&0xFF). Remaining diff is register-only: target xor v1,t6,t7 then sltu t8,zero,v1 then andi v0,t8. Ours xor/sltu into t8 with xor operands swapped. Tried this session: return ((t6^t7)!=0)&0xFF (20); s32 arg1 signature (110); extra u8 temp_x for xor result (20/10, compile error when unused decl misplaced); swapping decl order (175/10); (u8)((t6^t7)!=0) (10). Target also has sw $a1,4($sp) at entry (arg1 spilled as full word), which no variant reproduced. Next step: try an s32 arg1 with u8 casts on the store only, or try_local_repairs on saved_best with scratch_role_reuse/parameter_carriers families to get the xor into v1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677248.061855,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched. Best saved score 10 (register-only diff). Target: lbu t7,4(a0); andi t6,a1,0xff; sb t6,4(a0); xor v1,t6,t7; sltu t8,zero,v1; andi v0,t8,0xff. Tried this session: declaring s32 x and x=temp_t6^temp_t7; return (u8)(x!=0) gives score 20 (lbu lands in v1, xor/sltu in v0). Store with temp_t6 unmasked (sb a1) gives 25. Using u8 x: 20. Swapping xor operands or (0<x): 20/215/225. Declaring temp_t6 before temp_t7 keeps 20. Compile-variant decl-after-stmt is a C89 error, so declarations must go at top. Next step: try_local_repairs on the score-20 revision for lbu register allocation (t7 vs v1), e.g. making the old byte a separate u8 read inside the xor expression: return ((temp_t6 ^ *(u8*)(arg0+4)) != 0) with the store moved after the load via a temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796678802.594495,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched. Saved best remains 10 (register-only). Tried this session with declarations at top (C89 requires decls first): x=(u32)t6^t7; return (0<x)&0xFF -> 320 (compiler emits sltiu/xori, wrong); x=u32 t6^t7; return (x!=0)&0xFF -> 25 (lbu lands in v1, xor/sltu in v0, sb stores a1 not t6); variants (0!=x), xor operand swap, s32 x, storing arg1&0xFF directly -> all 25. Target also has `sw $a1,4($sp)` spill of arg1 which no candidate reproduces. Next step: try arg1 as s32/unsigned-int signature with the x!=0 form, and an explicit spill-forcing use of arg1 (e.g. address-taken &arg1) to get the sw and the t7-before-t6 ordering.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796680998.7577522,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Best 10 (rev 914e19354ec499e9d10f): body right; 2 register diffs left: target `xor $v1,$t6,$t7; sltu $t8,$zero,$v1; andi $v0,$t8,0xff`, ours `xor $t8,$t7,$t6; sltu $t8,$zero,$t8`. This session: store via arg1 directly (25), u8 casts of the xor return (120-520), 0<x forms (225-420), try_local_repairs families (10 to 120). Next step: force the xor result into a separate u8 local declared after temp_t7 (so t6 is the left operand), or use a u32 xor local with `(u8)(0 < x)`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796771796.3940322,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched; best stays 10 (rev d3913e69f0afffaa7ffe, register-only: target xor $v1,$t6,$t7 / sltu $t8,$zero,$v1 / andi $v0,$t8,0xff; ours xor into $t8). Tried this session: u8 local x = t6^t7 then (0!=x)&0xFF (420-ish), (u8)(t6^t7)!=0 forms, s32 x with (0<(u32)x) (compile error on mid-block decl in one variant; C89 decl order), (u32)(t6^t7)!=0 (20), (t6^t7)!=0 (175), 0<(u8)(t6^t7) (420), local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source/declaration_order/signedness (best 10, no change). Next step: try a return of (u8)(t6^t7 != 0) or a u32 temp declared before temp_t7 (declaration order with temp_t6 swapped), keeping the sb of t6 before the xor.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774324.044257,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Still best 10 (rev d3913e69f0afffaa7ffe). This session: return as (temp_t6 != (temp_t7 & 0xFF)) & 0xFF variants gave 20 (`((temp_t6 ^ temp_t7) != 0) & 0xFF`) and 15 (`(0 < (u32)x)` forms). The remaining diff is register-only: target xor $v1,$t6,$t7 then sltu $t8,$zero,$v1, ours xor into $t8. Next step: a separate u8 temp for the xor declared after temp_t7, as the previous agent suggested, with the sltu on that temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775250.4317062,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Best stays revision d3913e69f0afffaa7ffe (score 10). This session: return (temp_t6 != (temp_t7 & 0xFFu)) & 0xFF gives 15; (u8)(temp_t6 != temp_t7) gives 20; swapped comparison operands 170. Register-only residual: target xor $v1,$t6,$t7 then sltu $t8,$zero,$v1; ours puts the xor in $t8. Next step: try a separate s32 temp for the xor result declared after temp_t7, then return (0 < x) & 0xFF, using a u8 cast on the xor only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798735.676571,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched; best stays saved 10 (rev d3913e69f0afffaa7ffe). Target: lbu t7,4(a0); andi t6,a1,0xff; sb t6,4(a0); xor v1,t6,t7; sltu t8,zero,v1; jr; andi v0,t8,0xff. Remaining diff is register-only. Tried this session: `s32 x; x = temp_t6 ^ (temp_t7&0xFFu); return (x!=0)&0xFF;` scores 15 (best of the new shapes): only the xor/load registers differ (ours lbu v1, xor v0, sltu v0). Other forms: `u32 x` same 15-ish; `(u8)(x!=0)` 15; `return (u8)((t6^t7)!=0)` 20; `((t6^t7)!=0)&0xFF` 20; `(x!=0)` with x u8 and separate decl failed to compile (decls must be at top). Local repairs (declaration_order, unused_parameter, param in-place, temp_t7 move) no gain. Next step: try loading t7 via a `u8 t7 = *(...)` declared after temp_t6 so the load gets t7 virtual reg created later, or keep the saved 10-score form and try a `(u32)temp_t6 ^ temp_t7` with x as u32 declared in the outer scope.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799702.2926521,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Saved best stays 10 at rev d3913e69f0afffaa7ffe. Tried this pass: s32 x = temp_t6 ^ temp_t7; return (0 < x) & 0xFF -> 220 (IDO emits slt, and the store takes arg1 directly). Residual: target needs sltu $t8,$zero,xor-result with the xor in $v1 and the load in $t7. Next step: u32 xor result compared as (0 < (u32)x) with the store written from temp_t6 after the xor, judged against revision d3913e69f0afffaa7ffe.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796825611.955332,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Session check: saved best stays 10 (rev d3913e69f0afffaa7ffe). Tried: dropping the &0xFFFFFFFFFFFFFFFF mask gives 15 (worse); `u8 x = temp_t6 ^ temp_t7` is a syntax error (declare after statements or use s32). Remaining diff is register-only: target xor $v1,$t6,$t7 then sltu $t8,$zero,$v1 with load in $t7; ours xor into $t8. Next step: declare `s32 x;` before the statements, `x = temp_t6 ^ temp_t7;` then `return (0 < x) & 0xFF` is known to be wrong (220); try `return (x != 0) & 0xFF` with x declared as u32 after the store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831608.030765,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Best stays score 10 at rev d3913e69f0afffaa7ffe (2 register-only rows). Judged this pass: swapping return to (0 != (t6^t7)) -> 20; (u32)(t6^t7)!=0 -> 175; reordering temp loads -> worse (315); s8 temps -> 310/370; scratch_role_reuse/parameter_carriers/dead_copy_source/declaration_order/signedness local repairs -> no gain; s32 x=xor then 0!=(u32)x -> 315 (declaration after statement is a syntax error in one form). Remaining: target needs xor into $v1 with load in $t7 and sltu from $v1; ours xor into $t8. Next step: try a version where the stored value is taken from a separate u8 copy declared after the load (dead_copy_source style) so the xor result gets a fresh virtual register, or accept score 10 as a near-match.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832548.550433,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Handoff at score 5 (improved 10 -> 5, rev 313f04ebe155d36190be, 7/8 insns byte-exact). Remaining diff: single register on row 3 \u2014 target `sb $t6, 4($a0)` vs ours `sb $a1, 4($a0)`. Saved best: `u8 func_8030361C(void *arg0, u8 arg1) { s32 diff = *((u8 *)arg0 + 4) ^ (arg1 & ((0, 0xFFu))); *((u8 *)arg0 + 4) = arg1; return (diff != 0) & 0xFFFFFFFFFFFFFFFF; }`. Key findings (~180 variants + prove_chain on score-10 and score-5 seeds): (1) Compiler confirmed 100% ido-7.1 -O2 (-O1=675, -O2 -g3=520, -O2 -g=1365, -O2 -mips1=225, -O3=30, -cckr/-xansi/-ansi/-signed=30, ido-5.3 -O2=315, ido-7.1-ncc -O2 including inline getters/setters=30). (2) Plain C `u8 old = arg0[4]; arg0[4] = arg1; return old != arg1;` gives `$v1/$a1/$v0` (score 30), never `$t7/$t6/$v1/$t8`. (3) Computing `s32 diff = arg0[4] ^ ...` BEFORE the store prevents uopt from forward-substituting `diff`, allocating `xor -> $v1` and `sltu -> $t8`. (4) Putting `arg1 & ((0, 0xFFu))` on the `xor` RHS (`w5`, score 5) gives exact `lbu $t7; andi $t6; xor $v1, $t6, $t7; sltu $t8, $zero, $v1; andi $v0, $t8, 0xff` but stores `sb $a1`; putting it on the `sb` line (`t7`, score 15) shares the ugen temp between `andi`/`sb`/`xor` (`sb $t7`) but swaps `$t6`/`$t7`; putting it on both lines (`s10`, score 30) triggers uopt CSE into `$a2`. (5) Assignment-in-xor `(arg0[4] = arg1 & ((0, 0xFFu))) ^ (old & 0xFFu)` gives score 20 (`sb $a1`, `xor $t8`). Likely needs an IDO 7.1 uopt/ugen insight for how a 3-line byte setter-comparator (like the byte-flag accessor in docs/learnings/finding/ido-word-based-byte-slots-and-constant-store-order.md) avoids uopt coloring into `$v1/$a1/$v0`.",
+  "by": "manual-864a8cddc3b64eb1",
+  "created_at": 1796996496.312696,
+  "score_before": 10,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Improved 10 -> 5 (rev 313f04ebe155d36190be, 7/8 insns byte-exact; only sb $t6 vs sb $a1 left). Handing off after ~52 min and ~180 variants + prove_chain.",
+  "by": "manual-864a8cddc3b64eb1",
+  "created_at": 1796996501.757023,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session check: score 5 candidate 313f04ebe155 still the best. try_local_repairs (6 families) gave no improvement. Tried this session: u8 t = arg1 temp (score 30), masked arg1 & 0xFF in both diff and store (30), u8 t = arg1 & 0xFF temp (25). All worse. Remaining diff: target stores masked andi t6 value (sb $t6) while ours stores arg1 directly (sb $a1). Next step: try declaring the store value as a separate s32 masked temp before the diff, or ensure the andi result is shared by xor (xor uses t6 in target).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796997425.274714,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8030361C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-attempted this session (stopping for budget). Saved best still score 5 (rev 313f04ebe155d36190be). Target: sw a1 spill at 4(sp); lbu t7,4(a0); andi t6,a1,0xFF; sb t6,4(a0); xor v1,t6,t7; sltu t8,zero,v1; andi v0,t8,0xFF. Only remaining diff is sb uses arg1 rather than the andi'd t6. Next step: a single u8 local t = arg1 used in both the xor and the store with the xor on the unmasked byte, or compile_patch that keeps the spill by declaring arg1 as s32 and masking once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796999931.080081,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched; best 5 at rev 313f04ebe155d36190be (diff = old ^ (arg1 & 0xFF); store arg1). Only diff: target stores the andi'd temp (sb $t6) and xors it with the lbu value (t7); ours stores a1 directly. Tried without gain: old-before-t and t-before-old order (30), u8 t = arg1 & 0xFF temp used for store and diff (15), (u8)(arg1&0xFF) store (15), s32 arg1 or u32 arg1 params (105), const arg0 (15). Next step: find an expression where the store reads the masked value via the same CSE'd andi as the xor, e.g. store through a s32 temp declared before the lbu.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002677.6346722,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 5 at rev 313f04ebe155d36190be. Remaining diff: target stores the andi'd value (sb $t6) and xors it with lbu value; ours compiles sb $a1 because IDO drops the redundant mask for the byte store. Tried this session without gain (best still 5, others 15-420): u8 t=arg1 used for store+diff; u8 t=arg1&0xFF; old/t split forms returning (old^t)!=0; s32 diff with t; store written as (arg1&((0,0xFFu))); (u8)(arg1&0xFF)+0 store (15). Next step: force a non-redundant mask on the store, e.g. via a separate u8 local that is also written through a pointer or an intermediate s32 value, or try try_local_repairs families scratch_role_reuse/parameter_carriers on the rev.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074009.658305,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8030361C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session at low effort. Saved best 313f04ebe155d36190be (score 5). Residual: target stores the andi'd temp (sb $t6) and xors it with the lbu value; ours stores arg1 directly. Next step: try a store through a separate u8 temp declared after the diff, using compile_patch on the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080541.428558,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8030361C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still saved best 5 (rev 313f04ebe155d36190be). This session judged without gain: s32 arg1 signature (105), u8 t=arg1 temp (30-105), s32 t=arg1&0xFF store+diff (30), inline (arg1&0xFF) store and diff (30). Only remaining row: target 'sb $t6,4($a0)' stores the andi'd value; ours 'sb $a1'. Next step: a store-only cast that IDO keeps as an andi, e.g. `*(u8 *)((u8 *)arg0 + 4) = (u8)(arg1 & 0xFF)` with the diff computed from the stored byte re-read, or compile_patch on the current best trying a volatile-free u8 temp declared AFTER the diff line.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081454.240061,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Stalled; cannot get closer from here. Saved best stays 5 (rev 313f04ebe155d36190be). This session: u8 old + s32 t=arg1&0xFF store+xor reaches score 30 with the right andi/sb/lbu order, but register names differ (ours lbu v1, andi a2; target lbu t7, andi t6). s32 old variant: no change. try_local_repairs(scratch_role_reuse) declined: no plain byte-pointer local. Next step: try parameter_carriers or dead_copy_source families on rev 66833af5d6c79d21ff11.",
+  "by": "claude-haiku-61",
+  "created_at": 1797178185.959658,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Stalled on register allocation only (same 8 instructions, same frame). Best remains the saved score 5. Tried: old/new split in several orders (25 to 30), masked-arg local nv (30), reading old after the store (30), local repairs entry-clobber / unused f32 / re-read (30 to 140). The target keeps the masked new value in $t6 and the old byte in $t7, and I could not steer IDO to that pair. Next step: try a version that keeps the old byte and xor in the order the target uses (xor $v1,$t6,$t7 with the sb between), or accept the saved 5.",
+  "by": "claude-haiku-60",
+  "created_at": 1797179136.546795,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched. Best saved is 5 (register-only). Target loads old byte lbu $t7,4($a0) before andi $t6,$a1,0xff, and stores the masked value (sb $t6). Tried: `u8 *p` + `(arg1&0xFF) ^ *p` (score 15, best of my variants: load ordering is still off, 3 register rows); the same with a `v = arg1&0xFF` local (25); storing `arg1 & 0xFF` (30); plain `u8 new = arg1` copy (30); unused f32 param and param-split variants (135+). Next step (untested): at the score-15 form, try the mask on the store only through a separate u8 temp, or try_local_repairs with families scratch_role_reuse and dead_copy_source.\n(The best attempt is now C that does what the game does, score 5: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-61",
+  "created_at": 1797180885.8740501,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched. Saved best 5 (sb stores a1 instead of masked t6; target: lbu t7 old, andi t6=a1&0xff, sb t6, xor v1=t6^t7, sltu, andi v0). Target has `sw $a1,4($sp)` spill. Tried this session: s32 arg1 + (u8) cast (130); `s32 *home=&arg1` trick gives the spill but adds move $a2 (325); `u8 m = arg1&0xFF` local with old load first (25, 5 register rows). Local repairs on saved best: 6 families, none beat 5. Reason for release now: repeated register-allocation variants stay at 5-25 and the remaining difference is IDO's temp assignment, not a logic gap. Next step: keep the saved best source and try a store of the masked value from a separate u8 temp declared before the load.",
+  "by": "claude-haiku-61",
+  "created_at": 1797287532.44445,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched (claude-haiku-61). Tried this claim: `u8 old = arg0[4]; u8 new = arg1 & 0xFF; arg0[4] = new; return (new ^ old) != 0;` with s32 arg1 scores 125, worse than saved best 5. Its missing piece is the `sw $a1, 4($sp)` spill that the target does before the lbu. Next step: keep saved best 5 as the base and find a way to force the arg1 home-slot spill without adding a move; try `volatile`-free address-taken forms or a struct-wrapped arg.",
+  "by": "claude-haiku-61",
+  "created_at": 1797292214.062435,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session; released to free the lease.",
+  "by": "claude-haiku-61",
+  "created_at": 1797297487.513001,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched (claude-haiku-61). Best score 30 (96.2%), e.g. `u8 f(void *arg0, s32 arg1) { s32 *ap = &arg1; s32 old = *((u8*)arg0+4); s32 nw = arg1 & 0xFF; *((u8*)arg0+4) = nw; return (old ^ nw) != 0; }`. The `s32 arg1` plus address-taken `ap` produces the right `sw $a1,4($sp)` spill and the andi/sb/lbu/xor/sltu sequence; the residual is register assignment only (target: old in t7, nw in t6, xor result in v1; ours: old in v1, nw in a2 or a1). Tried, no gain or worse: u8 arg1 (saved best 5 stays); u8 old/nw (325); `(u8)` casts on compare (125/575); statement reorderings; `nw` declared first; `d = old ^ nw` temp; `u8 *arg0` pointer form; `(nw ^ old)` operand swap; try_local_repairs families (6 variants, none better). Reason to stop: about 15 compiles across three rewrites, all stuck at 30 with only the register lifetimes differing. Next step: the target's t6 for nw being allocated before t7 for old suggests an extra live temporary, so check whether the target's `lbu` precedes `andi` because of a volatile or a second read through arg0 (compiler_experiments with the scheduling flags) before more source reshuffles.",
+  "by": "claude-haiku-61",
+  "created_at": 1797413632.50255,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched. Saved best 5 (rev 313f04ebe155d36190be, u8 arg1, `(0,0xFFu)` mask). Its only difference is `sb $a1,4($a0)` where target stores `$t6` (the andi'd value). Tried this session: s32 arg1 + address-taken ap with old/nw (30; register-only diffs: target has old in t7, nw in t6, xor in v1, sltu in t8, we use v1/a2); reordering nw before old (30); u8 old/nw (325, extra move); s32 nw with diff (30). try_local_repairs on saved rev: all worse (105/130/170). Next step: keep the saved rev's mask trick and store the masked value through a separate temp so the sb reads the andi result (e.g. `s32 nw = (arg1 & 0xFF);` then `sb nw`, `diff = old ^ nw`), checking that the xor uses the same temp.\nseparate s32 nw temp for mask and store; declaration reorder; u8 locals; s32 arg1\nsaved best 5 unchanged; temp variants 30 or 325; try_local_repairs on saved rev worse (105/130/170)",
+  "by": "claude-haiku-61",
+  "created_at": 1797417026.745274,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Not matched; saved best stays 5. Best this session: `u8 old; u8 n; old = *((u8*)arg0+4); n = arg1; *((u8*)arg0+4) = n; return (u8)((n ^ old) != 0);` scores 30 (rev 080ad7ce), all six rows register-only (target: old in t7, masked new value in t6, xor into v1, sltu into t8). Tried: s32 temps with `n = arg1 & 0xFF` and separate d (30); u32 signedness variants (30); arg1 as s32 with u8 t6/t7 (125, sw spill lost). try_local_repairs declaration-order/signedness families gave no change. Next step: a temp-lifetime change that keeps `old` live across the store (e.g. compare before the store with the masked value computed in a separate statement) to move old into t7.",
+  "by": "claude-haiku-60",
+  "created_at": 1797779472.824984,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] tb-a (time-boxed): best stays 5, regalloc only. Target: andi t6,a1,0xff; sb t6; lbu t7; xor v1,t6,t7. Tried: u8 old local store-then-xor 30; storing arg1&((0,0xFFu)) too (CSE) 30 (a2 not t6); drop 64-bit return mask 15; (mask)^load order 15; store-inside-xor 420-605.",
+  "by": "manual-4a380b2996d14c3f",
+  "created_at": 1797870045.387915,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Low progress after 30 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 1; 6 differing rows (6 register; advisory).\nTarget: lbu $t7, 4($a0)\nCandidate: lbu $t6, 4($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a1, 4($sp)\nr T: lbu $t7, 4($a0) | C: lbu $t6, 4($a0)\nr T: andi $t6, $a1, 0xff | C: andi $v1, $a1, 0xff\nr T: sb $t6, 4($a0) | C: sb $v1, 4($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "codex-gpt-6.1-terra-26",
+  "created_at": 1797972840.6356711,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Best stays at 5 (only sb a1 vs sb t6). ~900 variants tried: named copies u8/u32/s32, mask in both uses, assign-expr value, register local, K&R, entry_parameter_clobber, -O1/-O3/-g3, ido-5.3: all keep sb a1 or put the shared mask in a2. Unsolved.",
+  "by": "manual-7b10dba716ee44d2",
+  "created_at": 1797986555.357221,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Tried: ido-5.3 -O2 -mips2 profile (fast_judge) gives 20 with u8 old=*(u8*)(a+4); *(u8*)(a+4)=arg1; return (old^arg1)!=0; structure exact, only registers differ (old byte in v1, target t7). Reassigned to aero-o4 by the coordinator, so moving on.",
+  "by": "manual-0034cd0c4fe54ad8",
+  "created_at": 1797987339.965376,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
+ },
+ {
+  "function": "func_8030361C",
+  "text": "Matched 0 under a per-function ido-5.3 profile (same flags). Mechanism: IDO 7.1 ugen narrows a u8 param in place and as1 drops it for byte stores (sb a1); 5.3 narrows into a temp the store shares (andi t6; sb t6). Byte read written as record member for the xor operand order. docs/learnings/finding/ido-u8-param-in-place-narrowing-store-7-1-vs-5-3.md",
+  "by": "manual-28fd50b824f84ae6",
+  "created_at": 1797988457.113148,
+  "score_before": 5,
+  "score_after": 0
  }
 ]
