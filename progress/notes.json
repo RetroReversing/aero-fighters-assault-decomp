@@ -8606,14 +8606,6 @@
   "score_after": 802
  },
  {
-  "function": "func_802A3610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: same search-and-call family (func_802A2030 and siblings), data D_80324FE8/D_80325008, calls func_802A56E8. Next step: a clean for-loop rewrite aimed at a 0x38 frame (drop the sp24/sp30 temporaries), then try_compiler with ido-5.3 flags.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796640913.5453482,
-  "score_before": 716,
-  "score_after": 716
- },
- {
   "function": "func_802A3740",
   "text": "No match. Best clean rewrite: revision 289ba0e5efabc47a6db3 (score 3601, 52.6%), better than the 3665 rewrite but far from saved best 893 (messy permuter source, ee0a2a03c6af6ce0abea). Semantics recovered from asm: args a0=s32* table, a1=u8* count (lbu), arg2 masked to u8 (andi 0xFF) passed as a2 and a3 to func_802A575C(slot,arg1,m,m); arg3=u8* counter (+1 on fall-through), arg4 passed through to both func_80231A24 calls; loop over idx with (idx+1)&0xFF while idx<count, break when table[idx]!=0 && byte[0x275]==0; return table[hit] if found, else after call return *slot. Stack: target frame 0x38 saves only ra and s0 at 0x18 (homes at 0x38..0x44). Our clean version spills an extra callee-saved reg (s1 holds masked arg2 across the loop), giving 0x40 frame. Next step: make the masked arg2 not live in a callee-saved reg (e.g. recompute `arg2 & 0xFF` inline at the call sites and the compare, or drop the local `slot` and index arg0 directly), so only s0 is used and the frame becomes 0x38; then tune t1/t3/t2/t0 register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -19938,14 +19930,6 @@
   "score_after": 624
  },
  {
-  "function": "func_802A3610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Same family (calls func_802A56E8, flag offset 0x04 in this variant, data D_80324FE8/D025008). Inherited C is repair scaffolding (716). Next step: as for func_802A34E0: try_compiler with ido-5.3 flags on a clean loop (no sp24/sp30 temps), aiming at the 0x38 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693309.8018491,
-  "score_before": 709,
-  "score_after": 709
- },
- {
   "function": "func_802A3740",
   "text": "No match. Best in my session: revision ce69cd40afe41b9e220e (score 3118), which uses s32 *arg0, u8 *arg1, u8 arg2, u8 *arg3, s32 arg4; loop with found/sp2F break, returns via ret/else-if; slot=&arg0[i] before func_802A575C(slot,arg1,arg2,arg2). Target frame is 0x38 with only s0 saved (ra 0x1c, s0 0x18, spills at 0x24/0x2f/0x30, arg1/arg3 reloaded from their home slots 0x3c/0x44 after calls). Mine gets 0x40 frame with extra s1 (probably slot or arg1/arg3 live across call). Tried: s32 arg2 with explicit &0xFF (3494), return-style rewrite (4481), recomputing arg0[i] after call (3735), try_local_repairs on 3118 (no gain; variants 1-6 all worse). Next step: from ce69, eliminate the s1 by keeping arg1/arg3 reads in-place (e.g. write *arg1 via a temp pointer declared after the call) so that only s0 is callee-saved, then check the 0x38 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -24151,14 +24135,6 @@
   "score_after": 624
  },
  {
-  "function": "func_802A3610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; stopping for budget. Same search-loop family as func_802A2B00, func_802A2FF0, func_802A34E0. Inherited C is scaffolding (716 under its own profile). Next step: a clean for-loop rewrite (arg2 = arg2 & 0xFF up front, found/idx/ret, n and i locals), then try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. The clean template scored 868 in this family under ido-5.3, so expect register-order work after that.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796769399.296443,
-  "score_before": 709,
-  "score_after": 709
- },
- {
   "function": "func_802A3AF0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; stopping for budget. Same search-loop family (func_802A2B00, 2FF0, 34E0, 3610, 3740). Inherited C is messy scaffolding (755 under ido-5.3). Next step: clean for-loop rewrite with arg2 masked to a u8 local up front, locals ordered n/i/found/ret, arg2 passed through to func_80231A24 as the 4th argument on the i>=arg2 path, then try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Expect register-order work after that.",
   "by": "api-claude-haiku-5-5-20",
@@ -28176,15 +28152,6 @@
   "created_at": 1796784626.246878,
   "score_before": 624,
   "score_after": 624
- },
- {
-  "function": "func_802A3610",
-  "text": "Tried a clean for-loop rewrite (u8 i/fi/n/lim, found flag, ret var): score 1493, worse than saved best 709. Remaining diffs: target spills arg2/arg3 to 0x40/0x44($sp) and found index as u8 at 0x2f($sp); frame is 0x38 with sw $ra at 0x1c, sw $s0 at 0x18; target uses lbu for the n-byte and andi of arg2 into t6 then move to a2. Same search-loop family as func_802A2B00/func_802A2FF0/func_802A34E0. Next step: keep the saved best (709) as base; try compile_patch that stores the found index via a u8 local whose address is taken (sp2F-style) and the andi of arg2 assigned to a temp before the loop, then try_compiler with ido-5.3 -O2 -mips2 -G 0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784665.8274188,
-  "score_before": 709,
-  "score_after": 709,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
  },
  {
   "function": "func_802A3740",
@@ -37139,14 +37106,6 @@
   "score_after": 624
  },
  {
-  "function": "func_802A3610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: releasing unchanged to end the session at the context limit. Same search-loop family (flag byte at 0x4, func_802A56E8 call, data D_80324FE8/D_80325008). Saved best 709 is the start point; a clean for-loop rewrite scored 1493 (worse). Next step: arg2 = arg2 & 0xFF up front, found/idx/ret locals, then try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811464.700214,
-  "score_before": 709,
-  "score_after": 709
- },
- {
   "function": "func_802A3740",
   "text": "No match. Best saved is 893 (historical, from earlier attempts); my two rewrites scored 1124 (f85e0538, loop + tail with ret var) and 2542 (656a8de7, early returns, no ret var). Target facts: frame 0x38, only s0 saved; arg2 masked once at entry into t6 then moved to a2 (andi t6,a2,0xff; or a2,t6); arg2 home 0x40, arg3 home 0x44, arg4 at caller 0x48; loop index i is u8 kept in t0, found index stored in 0x2f($sp) via sb, found flag in t2, result in t3 (initialised 0), v spilled to 0x30 across the func_80231A24 call; slot &arr[i] spilled at 0x24 across func_802A575C(slot,arg1,arg4,arg2&0xFF). Mine always gets a 0x40 frame and wrong register order (t0/v1 swapped). Next step: start from saved_best, add `u8 a2m = (u8)arg2;` at entry and use it for both the slt and the call, and keep result in a single s32 that is initialised to 0 before the loop to get t3 as the result register; try_local_repairs spill_normalization/stack_padding on that.",
   "by": "api-claude-haiku-5-5-20",
@@ -37494,14 +37453,6 @@
   "created_at": 1796812455.520446,
   "score_before": 624,
   "score_after": 624
- },
- {
-  "function": "func_802A3610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Same search-loop family (flag byte 0x4, call func_802A56E8, data D_80324FE8/D_80325008). Saved best 709; clean for-loop rewrite scored 1493. Next step: from the saved C, make the found index a u8 stored at 0x2f($sp), spill arg2/arg3 to 0x40/0x44, then fix t0/t3 register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812465.975769,
-  "score_before": 709,
-  "score_after": 709
  },
  {
   "function": "func_802A3740",
@@ -46657,14 +46608,6 @@
   "score_after": 624
  },
  {
-  "function": "func_802A3610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session; not examined or compiled. Same search-loop family (flag byte at 0x4, func_802A56E8 call, D_80324FE8/D_80325008). Saved best 709; a clean for-loop rewrite scored 1493. Next step: from the saved C, make the found index a u8 at 0x2f($sp), spill arg2/arg3 to 0x40/0x44 (target frame 0x38), then fix the t0/t3 register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837362.963147,
-  "score_before": 709,
-  "score_after": 709
- },
- {
   "function": "func_802A3740",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session; not compiled this time. Same search-loop family (flag byte 0x275, func_802A575C call, D_80325030/D80325050). Saved best 893; the current candidate is a mangled version (about 3601). Target: frame 0x38, only s0 saved, arg2 masked once at entry (andi t6,a2,0xff; or a2,t6), arg2 home 0x40, arg3 home 0x44, arg4 at caller 0x48. Next step: rebuild a clean C from the target assembly (not from the mangled candidate), with the found index as u8 at 0x2f($sp), then fix register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -48767,14 +48710,6 @@
   "created_at": 1796841284.869237,
   "score_before": 624,
   "score_after": 624
- },
- {
-  "function": "func_802A3610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Same u8 index-search family (flag byte at +0x4, call func_802A56E8, data D_80324FE8/D_80325008). Saved best 709; a clean for-loop rewrite scored 1493. Next step: from the saved C, store the found index as a u8 at 0x2f($sp), spill arg2/arg3 to 0x40/0x44 (target frame 0x38), then fix t0/t3 register order. Strip the temp2 and do{}while(0) scaffolding first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796841293.45231,
-  "score_before": 709,
-  "score_after": 709
  },
  {
   "function": "func_802A3740",
@@ -53756,14 +53691,6 @@
   "created_at": 1796852482.219361,
   "score_before": 624,
   "score_after": 624
- },
- {
-  "function": "func_802A3610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: twelfth member of the func_802A2030 family (flag offset 0x4, calls func_802A56E8). Not compiled by me. Saved best 709. Next step: from the saved C, make the found index a u8 at 0x2F($sp), spill arg2/arg3 to 0x40/0x44 (target frame 0x38), then fix the t0/t3 register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852488.596705,
-  "score_before": 709,
-  "score_after": 709
  },
  {
   "function": "func_802A3740",
@@ -82714,14 +82641,6 @@
   "score_after": 624
  },
  {
-  "function": "func_802A3610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Same func_802A2030 family (flag byte offset 0x4, calls func_802A56E8, data D_80324FE8/D_80325008). Saved best 709; earlier clean for-loop rewrite 1493. Shared wall across the family: IDO gives 0x40 frame for clean C, target is 0x38 with u8 found idx at 0x2F, a2/a3 homes at 0x40/0x44, return value spilled at 0x30. Next step: fix the frame on func_802A2750 first, then port.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076816.8309498,
-  "score_before": 709,
-  "score_after": 709
- },
- {
   "function": "func_802A3740",
   "text": "Not matched. Best 783 at revision 742f57471eb4b0029293. Key findings: (1) the target's frame is 0x38 and arg2 must be declared `u8 arg2` in the signature (this makes IDO spill a2 at 0x40 like the target; `s32 arg2` spills a3 only). (2) Frame 0x38 is achieved with locals idx(u8), i(u8), ret, found, p, lim(s32) and no separate n local (use *arg1 directly in the loop condition and in the not-found branch). (3) Remaining diffs: target does `andi $t6,a2,0xff; or a2,t6,0` (masked copy via a temp) while ours does andi in place; target also copies arg0 to s0 early and sets ret=t3, found=t2 (ours is swapped). idx sits at 0x2F in target, ours at a different offset. Tried, all worse or equal: arg2 = arg2&0xFF; lim=arg2 (1488/798); n removed with lim (1191 earlier); declaration reorders (1278-1477); p-alias and for-loop rewrites (783 / 798 / 1898). Next step: try the target's order exactly: `n` read first (lbu t1), then `arg0` kept in its own copy, and make the masked lim a separate statement `lim = (u8)(arg2 & 0xFF)` after `ret`/`found` init, or try a register-pressure hint via scratch variable named t6 to force the andi temp.",
   "by": "api-claude-haiku-5-5-20",
@@ -88633,14 +88552,6 @@
   "score_after": 624
  },
  {
-  "function": "func_802A3610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unattempted (effort budget nearly used). Same func_802A2030 loop family (flag offset 0x4, calls func_802A56E8). The saved C is scaffolding-heavy. Next step: clean rewrite from the func_802A23C0 twin, with the found index as u8 at 0x2F(sp) and a2/a3 spilled to 0x40/0x44 (frame 0x38), then fix the t0/t3 register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086613.3818471,
-  "score_before": 709,
-  "score_after": 709
- },
- {
   "function": "func_802A3740",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unattempted (effort budget nearly used). Same u8 index-search family (flag byte +0x275, calls func_802A575C). Saved best 783 at 742f57471eb4b0029293 per the prior handoff (u8 arg2 in the signature gives the a2 spill at 0x40). Next step: from that saved best, get the frame to 0x38 (only s0 saved, arg2 masked), then fix the branch order.",
   "by": "api-claude-haiku-5-5-20",
@@ -89103,15 +89014,6 @@
   "created_at": 1797087526.553609,
   "score_before": 624,
   "score_after": 624
- },
- {
-  "function": "func_802A3610",
-  "text": "Session with low effort budget: one clean rewrite (for-loop over u8 i, found idx, lim path calls func_80231A24(D_80324FE8,arg4,n+1,lim) then (*arg3)++, else func_802A56E8(&arr[i]) then zero/nonzero branches) scored 1614 (saved best 709 stays). Remaining diffs: target does andi $t6,$a2,0xff; move $a2,$t6 up front (limit kept in a2 and reused), and keeps arg0 in $s0 before the loop; my C puts idx at 0x33(sp) vs target 0x2F(sp); regalloc of loop pointer (v1 vs v0, t0 vs t4) differs. Target's frame is 0x38 with a2/a3 homes at 0x40/0x44 and return value spilled at 0x30, same wall as the sibling func_802A2030 family. Next step: start from the saved 709 C and try declaring the limit as `s32 lim = (u8)arg2;` and the idx as a separate u8 declared after the pointer temp, to move idx to 0x2F.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087571.551959,
-  "score_before": 709,
-  "score_after": 709,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
  },
  {
   "function": "func_802A3740",
@@ -94339,15 +94241,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7272fcacab381104d21ff0421a47f86690b16228f99793a641a8b969562835e0"
  },
  {
-  "function": "func_802A3610",
-  "text": "No match after 4 compiles. Best fresh result is still 1885 (rev bb6e8cd4e2bbe3f2592f). Tried: `volatile s32 arg2` (3301, adds a 0x38 arg2 spill and frame 0x30, wrong); a separate `base = arg0` pointer (2325, frame 0x40, no gain). The residual is the same frame/spill layout as func_802A2FF0 (target frame 0x38, a2/a3 spilled at 0x40/0x44, ret spill 0x30, idx at 0x2f, arg0 kept in $s0). Next step: from the 1885 revision, find the source form that yields frame 0x38 with a2/a3 spilled at entry and no extra local; the two functions share the answer, so fix one and apply it to the other.",
-  "by": "claude-haiku-60",
-  "created_at": 1797195212.416877,
-  "score_before": 709,
-  "score_after": 709,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
- },
- {
   "function": "func_802A3740",
   "text": "Cannot get closer in this session: the family's blocker (frame 0x38 with a2/a3 spilled at entry, arg0 in $s0) is the same one I failed to break on func_802A2FF0 and func_802A3610 across about 8 variants; the best here is 1885 and every structural change made it worse. Handoff: same as func_802A2FF0 notes. Next step: solve the entry spill and frame form on func_802A2FF0 first, then apply it here.",
   "by": "claude-haiku-60",
@@ -95675,15 +95568,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:165d06de32f76adb43dbe20d5bf41c73b1dc552386d0cfa8bc488ac5852e6550"
- },
- {
-  "function": "func_802A3610",
-  "text": "claude-haiku-61 (final): cannot get closer from here. Same family as func_802A24F0/2750/2FF0: every source spelling tried (including the clean `arg2 = (u8)arg2;` form, 2222 here vs saved 709) keeps the 0x40 frame vs target 0x38 and the wrong t0/t1/t2/t3 allocation, and the `andi t6,a2,0xff; move a2,t6` pair never appears. Next step for a fresh agent: start from saved_best (709) and test compiler_experiments on the frame/spill profile, not another rewrite of this family.",
-  "by": "claude-haiku-61",
-  "created_at": 1797204842.252644,
-  "score_before": 709,
-  "score_after": 709,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
  },
  {
   "function": "drawCenteredTextPair",
@@ -101198,15 +101082,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7272fcacab381104d21ff0421a47f86690b16228f99793a641a8b969562835e0"
  },
  {
-  "function": "func_802A3610",
-  "text": "claude-haiku-61: no match. Clean while-loop rewrite scored 2990 (inherited saved best 709). Stuck in the same family as func_802A2FF0: target frame 0x38 with sw $ra at 0x1c and a2/a3 at 0x40/0x44; the rewrite puts a0 at 0x38 and idx at 0x2b (target 0x2f). Next step: start from saved_best (709); fix the frame/idx stack slot first (idx must be a byte at 0x2f), then the t0-t3 allocation.",
-  "by": "claude-haiku-61",
-  "created_at": 1797348480.58261,
-  "score_before": 709,
-  "score_after": 709,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
- },
- {
   "function": "func_802A3740",
   "text": "Not solved. Clean rewrite scored 1890 vs saved best 678. Blocker is the frame/spill layout shared with func_802A2FF0 and func_802A3610 (target saves $ra at 0x1c, $s0 at 0x18; mine saves $s1 at 0x18, $s0 at 0x14). Loop body is not the problem. Next step: restore saved best, then test an extra s32 local so $s0 holds arg0 and $s1 is unused, before touching the loop.\nclean u8 loop rewrite with arg2 cast and ret via *p\nscore 1890 (worse than saved best 678); frame saves $s1 at 0x18 and $s0 at 0x14 instead of $s0 at 0x18",
   "by": "claude-haiku-61",
@@ -103580,14 +103455,6 @@
   "score_before": 618,
   "score_after": 618,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7272fcacab381104d21ff0421a47f86690b16228f99793a641a8b969562835e0"
- },
- {
-  "function": "func_802A3610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61 (session 2): not compiled. Same family wall as func_802A2FF0/34E0 (0x38 target frame vs 0x40/0x50 candidate frame, a2/a3 spill slots, t0-t3 allocation). The inherited clean rewrite is recorded at 2990/2222 against saved best 709. Released without a compile to avoid burning compiles on a known wall. Next step: start from saved_best (709), and solve the shared frame layout once on func_802A1A30 before porting to this family.",
-  "by": "claude-haiku-61",
-  "created_at": 1797377878.950362,
-  "score_before": 709,
-  "score_after": 709
  },
  {
   "function": "func_802A3740",
@@ -107999,15 +107866,6 @@
   "created_at": 1797396113.529911,
   "score_before": 618,
   "score_after": 618
- },
- {
-  "function": "func_802A3610",
-  "text": "Haiku-61 (session 3): compiled once. The clean loop rewrite (with the found check at +4) scored 3428, against saved_best 709. Same family as func_802A34E0: target frame 0x38 with sw $ra at 0x1c, a2/a3 homes at 0x40/0x44; the rewrite puts a0 at 0x38 and a2 at 0x40 instead. Not solved. Next step: from saved_best (709), change only the frame/spill layout (a2/a3 homes at 0x40/0x44, ra at 0x1c) before touching the loop.",
-  "by": "claude-haiku-61",
-  "created_at": 1797396145.263548,
-  "score_before": 709,
-  "score_after": 709,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
  },
  {
   "function": "func_802A3740",
@@ -114683,15 +114541,6 @@
   "created_at": 1797419886.478192,
   "score_before": 618,
   "score_after": 618
- },
- {
-  "function": "func_802A3610",
-  "text": "claude-haiku-61 (session 4): func_802A3610 is an instruction-for-instruction twin of func_802A34E0 (same loop, same a2/a3 spills, same 0x38 frame; only the field offset 0x4 vs 0x14 and the callees differ). The same clean rewrite compiled to 2232 against saved best 709. Same frame wall: our frame is 0x40 with the idx spill at 0x37, target 0x38 with spills 0x40/0x44 and sb idx at 0x2F. Next step: solve func_802A34E0 first (frame 0x38 layout), then apply the same source here with offset 0x4.",
-  "by": "claude-haiku-61",
-  "created_at": 1797419937.906784,
-  "score_before": 709,
-  "score_after": 709,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
  },
  {
   "function": "func_802A3740",
@@ -131983,5 +131832,156 @@
   "score_before": 565,
   "score_after": 565,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cb8271fa70c4199e99ca2d3c14d60eb4af33ddbaa3d7a71712041ea678f9048"
+ },
+ {
+  "function": "func_802A3610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: same search-and-call family (func_802A2030 and siblings), data D_80324FE8/D_80325008, calls func_802A56E8. Next step: a clean for-loop rewrite aimed at a 0x38 frame (drop the sp24/sp30 temporaries), then try_compiler with ido-5.3 flags.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796640913.5453482,
+  "score_before": 716,
+  "score_after": 716
+ },
+ {
+  "function": "func_802A3610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Same family (calls func_802A56E8, flag offset 0x04 in this variant, data D_80324FE8/D025008). Inherited C is repair scaffolding (716). Next step: as for func_802A34E0: try_compiler with ido-5.3 flags on a clean loop (no sp24/sp30 temps), aiming at the 0x38 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693309.8018491,
+  "score_before": 709,
+  "score_after": 709
+ },
+ {
+  "function": "func_802A3610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; stopping for budget. Same search-loop family as func_802A2B00, func_802A2FF0, func_802A34E0. Inherited C is scaffolding (716 under its own profile). Next step: a clean for-loop rewrite (arg2 = arg2 & 0xFF up front, found/idx/ret, n and i locals), then try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. The clean template scored 868 in this family under ido-5.3, so expect register-order work after that.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796769399.296443,
+  "score_before": 709,
+  "score_after": 709
+ },
+ {
+  "function": "func_802A3610",
+  "text": "Tried a clean for-loop rewrite (u8 i/fi/n/lim, found flag, ret var): score 1493, worse than saved best 709. Remaining diffs: target spills arg2/arg3 to 0x40/0x44($sp) and found index as u8 at 0x2f($sp); frame is 0x38 with sw $ra at 0x1c, sw $s0 at 0x18; target uses lbu for the n-byte and andi of arg2 into t6 then move to a2. Same search-loop family as func_802A2B00/func_802A2FF0/func_802A34E0. Next step: keep the saved best (709) as base; try compile_patch that stores the found index via a u8 local whose address is taken (sp2F-style) and the andi of arg2 assigned to a temp before the loop, then try_compiler with ido-5.3 -O2 -mips2 -G 0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784665.8274188,
+  "score_before": 709,
+  "score_after": 709,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
+ },
+ {
+  "function": "func_802A3610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: releasing unchanged to end the session at the context limit. Same search-loop family (flag byte at 0x4, func_802A56E8 call, data D_80324FE8/D_80325008). Saved best 709 is the start point; a clean for-loop rewrite scored 1493 (worse). Next step: arg2 = arg2 & 0xFF up front, found/idx/ret locals, then try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811464.700214,
+  "score_before": 709,
+  "score_after": 709
+ },
+ {
+  "function": "func_802A3610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Same search-loop family (flag byte 0x4, call func_802A56E8, data D_80324FE8/D_80325008). Saved best 709; clean for-loop rewrite scored 1493. Next step: from the saved C, make the found index a u8 stored at 0x2f($sp), spill arg2/arg3 to 0x40/0x44, then fix t0/t3 register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812465.975769,
+  "score_before": 709,
+  "score_after": 709
+ },
+ {
+  "function": "func_802A3610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session; not examined or compiled. Same search-loop family (flag byte at 0x4, func_802A56E8 call, D_80324FE8/D_80325008). Saved best 709; a clean for-loop rewrite scored 1493. Next step: from the saved C, make the found index a u8 at 0x2f($sp), spill arg2/arg3 to 0x40/0x44 (target frame 0x38), then fix the t0/t3 register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837362.963147,
+  "score_before": 709,
+  "score_after": 709
+ },
+ {
+  "function": "func_802A3610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Same u8 index-search family (flag byte at +0x4, call func_802A56E8, data D_80324FE8/D_80325008). Saved best 709; a clean for-loop rewrite scored 1493. Next step: from the saved C, store the found index as a u8 at 0x2f($sp), spill arg2/arg3 to 0x40/0x44 (target frame 0x38), then fix t0/t3 register order. Strip the temp2 and do{}while(0) scaffolding first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841293.45231,
+  "score_before": 709,
+  "score_after": 709
+ },
+ {
+  "function": "func_802A3610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: twelfth member of the func_802A2030 family (flag offset 0x4, calls func_802A56E8). Not compiled by me. Saved best 709. Next step: from the saved C, make the found index a u8 at 0x2F($sp), spill arg2/arg3 to 0x40/0x44 (target frame 0x38), then fix the t0/t3 register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852488.596705,
+  "score_before": 709,
+  "score_after": 709
+ },
+ {
+  "function": "func_802A3610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Same func_802A2030 family (flag byte offset 0x4, calls func_802A56E8, data D_80324FE8/D_80325008). Saved best 709; earlier clean for-loop rewrite 1493. Shared wall across the family: IDO gives 0x40 frame for clean C, target is 0x38 with u8 found idx at 0x2F, a2/a3 homes at 0x40/0x44, return value spilled at 0x30. Next step: fix the frame on func_802A2750 first, then port.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076816.8309498,
+  "score_before": 709,
+  "score_after": 709
+ },
+ {
+  "function": "func_802A3610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unattempted (effort budget nearly used). Same func_802A2030 loop family (flag offset 0x4, calls func_802A56E8). The saved C is scaffolding-heavy. Next step: clean rewrite from the func_802A23C0 twin, with the found index as u8 at 0x2F(sp) and a2/a3 spilled to 0x40/0x44 (frame 0x38), then fix the t0/t3 register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086613.3818471,
+  "score_before": 709,
+  "score_after": 709
+ },
+ {
+  "function": "func_802A3610",
+  "text": "Session with low effort budget: one clean rewrite (for-loop over u8 i, found idx, lim path calls func_80231A24(D_80324FE8,arg4,n+1,lim) then (*arg3)++, else func_802A56E8(&arr[i]) then zero/nonzero branches) scored 1614 (saved best 709 stays). Remaining diffs: target does andi $t6,$a2,0xff; move $a2,$t6 up front (limit kept in a2 and reused), and keeps arg0 in $s0 before the loop; my C puts idx at 0x33(sp) vs target 0x2F(sp); regalloc of loop pointer (v1 vs v0, t0 vs t4) differs. Target's frame is 0x38 with a2/a3 homes at 0x40/0x44 and return value spilled at 0x30, same wall as the sibling func_802A2030 family. Next step: start from the saved 709 C and try declaring the limit as `s32 lim = (u8)arg2;` and the idx as a separate u8 declared after the pointer temp, to move idx to 0x2F.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087571.551959,
+  "score_before": 709,
+  "score_after": 709,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
+ },
+ {
+  "function": "func_802A3610",
+  "text": "No match after 4 compiles. Best fresh result is still 1885 (rev bb6e8cd4e2bbe3f2592f). Tried: `volatile s32 arg2` (3301, adds a 0x38 arg2 spill and frame 0x30, wrong); a separate `base = arg0` pointer (2325, frame 0x40, no gain). The residual is the same frame/spill layout as func_802A2FF0 (target frame 0x38, a2/a3 spilled at 0x40/0x44, ret spill 0x30, idx at 0x2f, arg0 kept in $s0). Next step: from the 1885 revision, find the source form that yields frame 0x38 with a2/a3 spilled at entry and no extra local; the two functions share the answer, so fix one and apply it to the other.",
+  "by": "claude-haiku-60",
+  "created_at": 1797195212.416877,
+  "score_before": 709,
+  "score_after": 709,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
+ },
+ {
+  "function": "func_802A3610",
+  "text": "claude-haiku-61 (final): cannot get closer from here. Same family as func_802A24F0/2750/2FF0: every source spelling tried (including the clean `arg2 = (u8)arg2;` form, 2222 here vs saved 709) keeps the 0x40 frame vs target 0x38 and the wrong t0/t1/t2/t3 allocation, and the `andi t6,a2,0xff; move a2,t6` pair never appears. Next step for a fresh agent: start from saved_best (709) and test compiler_experiments on the frame/spill profile, not another rewrite of this family.",
+  "by": "claude-haiku-61",
+  "created_at": 1797204842.252644,
+  "score_before": 709,
+  "score_after": 709,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
+ },
+ {
+  "function": "func_802A3610",
+  "text": "claude-haiku-61: no match. Clean while-loop rewrite scored 2990 (inherited saved best 709). Stuck in the same family as func_802A2FF0: target frame 0x38 with sw $ra at 0x1c and a2/a3 at 0x40/0x44; the rewrite puts a0 at 0x38 and idx at 0x2b (target 0x2f). Next step: start from saved_best (709); fix the frame/idx stack slot first (idx must be a byte at 0x2f), then the t0-t3 allocation.",
+  "by": "claude-haiku-61",
+  "created_at": 1797348480.58261,
+  "score_before": 709,
+  "score_after": 709,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
+ },
+ {
+  "function": "func_802A3610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61 (session 2): not compiled. Same family wall as func_802A2FF0/34E0 (0x38 target frame vs 0x40/0x50 candidate frame, a2/a3 spill slots, t0-t3 allocation). The inherited clean rewrite is recorded at 2990/2222 against saved best 709. Released without a compile to avoid burning compiles on a known wall. Next step: start from saved_best (709), and solve the shared frame layout once on func_802A1A30 before porting to this family.",
+  "by": "claude-haiku-61",
+  "created_at": 1797377878.950362,
+  "score_before": 709,
+  "score_after": 709
+ },
+ {
+  "function": "func_802A3610",
+  "text": "Haiku-61 (session 3): compiled once. The clean loop rewrite (with the found check at +4) scored 3428, against saved_best 709. Same family as func_802A34E0: target frame 0x38 with sw $ra at 0x1c, a2/a3 homes at 0x40/0x44; the rewrite puts a0 at 0x38 and a2 at 0x40 instead. Not solved. Next step: from saved_best (709), change only the frame/spill layout (a2/a3 homes at 0x40/0x44, ra at 0x1c) before touching the loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797396145.263548,
+  "score_before": 709,
+  "score_after": 709,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
+ },
+ {
+  "function": "func_802A3610",
+  "text": "claude-haiku-61 (session 4): func_802A3610 is an instruction-for-instruction twin of func_802A34E0 (same loop, same a2/a3 spills, same 0x38 frame; only the field offset 0x4 vs 0x14 and the callees differ). The same clean rewrite compiled to 2232 against saved best 709. Same frame wall: our frame is 0x40 with the idx spill at 0x37, target 0x38 with spills 0x40/0x44 and sb idx at 0x2F. Next step: solve func_802A34E0 first (frame 0x38 layout), then apply the same source here with offset 0x4.",
+  "by": "claude-haiku-61",
+  "created_at": 1797419937.906784,
+  "score_before": 709,
+  "score_after": 709,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:086600946b066095b42eb7fa34c0ced641f6aede7f40502380e32fb91a5da7aa"
  }
 ]
