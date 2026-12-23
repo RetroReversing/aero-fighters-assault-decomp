@@ -80,8 +80,6 @@ void func_80303A74(u8 *arg0_in, f32 arg1) {
             setupDefaultStageSlot((*(s32 **)((s8 *)arg0 + 0x14)), 2);
         }
         break;
-    case 5:
-        break;
     }
     (*(f32 *)((s8 *)arg0 + 0x1408)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x1408)) + arg1);
 }
