@@ -8331,14 +8331,6 @@
   "score_after": 20
  },
  {
-  "function": "func_802AB668",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. Machine draft has a switch on arg1 (cases 1/3, 2/4, 0/default), two loops over an array of pointers at 0x6F94/0x6EEC with a count at 0x6FB8/0x6EFC, and a call to func_80231A24(&D_8032623C) in default. Next step: compile a clean switch version and check whether the case grouping produces a jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796641253.40002,
-  "score_before": 760,
-  "score_after": 760
- },
- {
   "function": "initSlotPool",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. The machine draft does not compile (f32 arg0 assigned to a u8* pointer); its loop calls through a function pointer at +0xB0/+0x1C and sets fields at 0xAC, 0x130C/0x1308/0x1304. Next step: fix the arg0 type (it is a struct pointer, not f32) and write a clean loop with a 0x1DC stride, then compile.",
   "by": "api-claude-haiku-5-5-20",
@@ -13379,14 +13371,6 @@
   "score_after": 846
  },
  {
-  "function": "func_802AB668",
-  "text": "Profile probe: this saved C scores 460 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796662830.341855,
-  "score_before": 760,
-  "score_after": 460
- },
- {
   "function": "projectTimedNodePoint",
   "text": "Profile probe: this saved C scores 1146 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1496 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14041,14 +14025,6 @@
   "created_at": 1796662517.883104,
   "score_before": 1747,
   "score_after": 846
- },
- {
-  "function": "func_802AB668",
-  "text": "Profile probe: this saved C scores 460 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796662830.341855,
-  "score_before": 760,
-  "score_after": 460
  },
  {
   "function": "projectTimedNodePoint",
@@ -19147,15 +19123,6 @@
   "score_after": 1250
  },
  {
-  "function": "func_802AB668",
-  "text": "No match. Under ido-7.1 -O3 (try_compiler) the m2c-style draft (cases 0..4 + default) scores 425; the switch(arg1) version with cases 1,3 / 2,4 / default (-O2 and -O3) scores 2135 because IDO emits a beq chain for 4 case labels. Target uses a jump table with min=1 and 4 entries (sltiu $t6,$a1-1,4; table D_80340E90 has 4 entries). Adding a dummy `case 5: break;` (revision 41747a1ad236adfeed00) gives a jump table and scores 190 (best), but the range is sltiu 5 and the table has 5 entries (data mismatch). Switch(arg1-1) with cases 0,2 / 1,3 / default scores 1995 (beq chain); the same with default moved after switch also beq chain. Next step: find a way to get IDO to emit a jump table over exactly 4 entries (1..4) with no default-range entry, e.g. try a case label whose body is the default call placed under a separate label, or test -O1/-O2 with case 0 alias sharing the default body but excluded from the table (compare table size via compiler_experiments).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693458.010514,
-  "score_before": 425,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
- },
- {
   "function": "initSlotPool",
   "text": "Partial. Best revision 89721a315c1ccfef872c (score 2349): loop over 0x1298 bytes step 0x1DC, fn ptr at s0+0xB0 (+0x1C call with (s0 + (s16)(+0x18), 0.0f)), copy_matrix(arg0+4+i, arg1), s0[0xAC]=1, and stores arg1 +0x38/+0x34/+0x30 into arg0+0x130C/0x1308/0x1304 via s1 (step 0xC); then func_8029EFE0(arg0, 0x41F00000) and func_8029F11C(arg0, 0x3F800000, 0x3F800000, 0x3F000000, 1.0f, 0.5f, 0.5f). Remaining diff: frame 0x58 with 10 saved regs including fp (arg0 kept in $fp, not s7) and ra; mine is 0x50 with 9 saved regs. Target keeps arg0 in fp, i in s3, arg0+4 in s4, arg1 in s5, const 1 in s6, const 0x1298 in s7, and s2 = s0 copy used for the 0xAC store after the call. Tried: separate temp_s2 / var_s2 = s0 copy (no change). Next step: make the first-call function pointer typed as f32-taking (void (*)(void*, f32)) already done; try arg0 as a struct pointer with s32 fields so fp is kept for arg0 across the loop, or compare with the sibling functions around 0x8029EE1C (find_similar) to see the register convention.",
   "by": "api-claude-haiku-5-5-20",
@@ -23121,14 +23088,6 @@
   "score_after": 371
  },
  {
-  "function": "func_802AB668",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Start from the saved best revision 41747a1ad236adfeed00 (dummy case 5 added to the switch to force the jump table; best recorded 190). Target uses a jump table with min=1 and 4 entries (sltiu $t6,$a1-1,4; table D_80340E90). Next step: on revision 41747a1ad236adfeed00, adjust the case/default layout (e.g. one extra dummy case or moving the default body) to match the jump-table dispatch, then compare the remaining diff, which is in the two loops over p[] with offsets 0x6F94 and 0x6EEC.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796769416.9104168,
-  "score_before": 190,
-  "score_after": 190
- },
- {
   "function": "initSlotPool",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Start from the saved best revision 89721a315c1ccfef872c (score 2349). Its loop is over 0x1298 bytes with step 0x1DC, calls through the function pointer at s2+0x1C with (s0 + (s16)(s2+0x18), 0.0f), copy_matrix(arg0+4+i, arg1), and stores arg1 +0x38/+0x34/+0x30 into arg0+0x130C/0x1308/0x1304 via a 0xC-stepped pointer. Next step: on that revision, fix the arg0 type (u8 * pointer, not f32) and check the call prototypes against the target's float argument passing.",
   "by": "api-claude-haiku-5-5-20",
@@ -26955,15 +26914,6 @@
   "created_at": 1796784436.223967,
   "score_before": 1250,
   "score_after": 1250
- },
- {
-  "function": "func_802AB668",
-  "text": "Best remains revision 41747a1ad236adfeed00 (score 190). Remaining diffs: (1) target uses sltiu $at,$t6,4 (jump table of exactly 4 entries, min case 1, table D_80340E90 entries: 1,2,3,4 -> b6a8,b710,b6a8,b710), but the dummy 'case 5: break;' that forces the jump table makes the table 5 entries and sltiu 5, so the 5th table word (0x80340EA0) mismatches (ROM has data 42652EE1 there). (2) register allocation: target loads count (lbu) into t7 and element into v0 in the case 1/3 block; ours uses v0 for the count and t7 for the element; same swap in the case 2/4 block (t9). target_constant family: no untried repairs. Next step: find a switch shape with exactly 4 labels (1..4) that IDO still lowers to a jump table (e.g. try -O1 or ido-5.3 via try_compiler with source unchanged minus case 5); if none, accept 190 and only attack the register swap by reordering the 'count' and 'p' declarations.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784724.226291,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
   "function": "initSlotPool",
@@ -35576,14 +35526,6 @@
   "score_after": 630
  },
  {
-  "function": "func_802AB668",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-tuned this session; inherited best 190 (revision 41747a1ad236adfeed00). Remaining: target switch is sltiu $at,$t6,4 after addiu $t6,$a1,-1 (range 1..4, 4-entry jump table), but the dummy 'case 5: break;' needed to force a jump table makes it sltiu 5 and adds a 5th table word that mismatches. 4 real cases alone give a beq chain. Next step: find a way to get a 4-entry jump table without the dummy 5th label (e.g. make arg1 case 5 fall into default, or move the default body so case 5 is not a label), then register order in the case 2/4 block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811553.655875,
-  "score_before": 190,
-  "score_after": 190
- },
- {
   "function": "initSlotPool",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for budget. Start from the saved best 89721a315c1ccfef872c (score 2349). Next step: compile the saved best once and read the first mismatch in the fn-pointer call (s2+0x1C with f32 zero argument) and the f32 stores to arg0+0x130C/0x1308/0x1304.",
   "by": "api-claude-haiku-5-5-20",
@@ -35800,15 +35742,6 @@
   "score_before": 522,
   "score_after": 522,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a63b20bdd98f474d7dff1e1204665f3ed295dc08be91f8e77e9ba5d61d9d2080"
- },
- {
-  "function": "func_802AB668",
-  "text": "Stalled at 190 (revision 41747a1ad236adfeed00). Judged this session: (a) adding case 5/6/7 merged with break: still 190, jump table mismatch in data words (5th/6th entries). (b) removing case 5 entirely (default only): score 2135. (c) case 0 + case 5: score 445. The 4-real-case version gives a beq chain; a 5-entry jump table gives sltiu 5. Target needs jump table of exactly 4 entries (cases 1..4: 1,3->b6a8, 2,4->b710) with sltiu 4 and addiu -1, and the default path calls func_80231A24(D_8032623C). Next step: find a way to make IDO emit a 4-entry table with default (e.g. switch on a derived variable or a different default body shape such as the default merged with case 5 via goto-free structure), not more dummy case counts.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812502.926267,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
   "function": "initSlotPool",
@@ -44603,14 +44536,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
  },
  {
-  "function": "func_802AB668",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session; not compiled this time. Inherited best 190 (revision 41747a1ad236adfeed00) is the start point. Target switch: addiu t6,a1,-1; sltiu at,t6,4; 4-entry jump table for cases 1..4. Four real cases give a beq chain; adding a dummy case 5 gives sltiu 5 and an extra table word that mismatches. Next step: try a switch whose case labels are 1..4 with a dummy case that does not add a table entry (e.g. case 0 reached only via the default range or an unreachable label that the compiler folds), or try the 4-case switch with the default body moved so the range check uses 4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837373.737292,
-  "score_before": 190,
-  "score_after": 190
- },
- {
   "function": "seedSlotVelocities",
   "text": "Saved best stays 7bf517a9f97d363a63de (score 10). Tried moving 'tmp = p3;' after the v3 computation: worse (420), with the mul.s now in $f2 and the store using v0 instead of s0. Remaining diff: the last mul.s result is in $f2 but the target uses $f16, and the store pointer is s0 (= s6) rather than a copy. Next step: from the saved best, keep 'tmp = p3' before v3 and try declaring v3 as a 'register f32' or move 'half' load after the third call so $f16 is free for the product.",
   "by": "api-claude-haiku-5-5-20",
@@ -46536,14 +46461,6 @@
   "score_before": 2265,
   "score_after": 2265,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
- },
- {
-  "function": "func_802AB668",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Best stays at 190 (revision 41747a1ad236adfeed00). Target dispatch: addiu t6,a1,-1; sltiu at,t6,4; a 4-entry jump table for cases 1..4. Four real cases give a beq chain; adding a dummy case 5 gives sltiu 5 and an extra table word, which mismatches. Next step: keep 4 table entries but make the switch a jump table by another route, e.g. cases 1..4 with a different default or a case 0 that falls into the same body, and compare the sltiu immediate in the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796841307.8733492,
-  "score_before": 190,
-  "score_after": 190
  },
  {
   "function": "seedSlotVelocities",
@@ -51252,15 +51169,6 @@
   "score_before": 2265,
   "score_after": 2265,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
- },
- {
-  "function": "func_802AB668",
-  "text": "Best stays 190 (revision 41747a1ad236adfeed00). ROM: addiu t6,a1,-1; sltiu at,t6,4; jump table D_80340E90 with 4 words (cases 1..4), then float data 0x42652EE1 right after. Current C has case 5 -> sltiu 5 and a 5th table word (mismatch). Dropping case 5 gives a beq chain (earlier notes). Also tried this session: moving case 5 before/after default (same 190 but still sltiu 5), try_local_repairs families (unused param, extra case 0, do-while wrap, arg0 copy): all worse or equal. Next step: find a 4-case source shape that IDO lowers to a jump table (e.g. cases 1..4 with the two pairs (1,3),(2,4) each merged, but with the default body reached by a non-case path), or check the table's last word belongs to data, implying the switch has exactly 4 entries and only 4 distinct labels.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852669.69151,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
   "function": "seedSlotVelocities",
@@ -79184,15 +79092,6 @@
   "score_after": 1250
  },
  {
-  "function": "func_802AB668",
-  "text": "Still best 190 (revision 41747a1ad236adfeed00). Judged this session: (1) moving default before case 5 -> 2135 (worse); (2) goto-based case-4 split -> 275, table gets 5 entries again; (3) reordering default/case5 -> 190, still sltiu 5. Target table has exactly 4 words (cases 1..4: a8,10,a8,10) and sltiu 4, so the target switch has no case-5 table entry. Dropping case 5 gives a beq chain in IDO. Next step: find a source form that yields a 4-entry jump table with 4 distinct case values (perhaps a switch on a derived value or a range check with a separate jump table). Untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076945.708247,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
- },
- {
   "function": "advanceTextRows",
   "text": "Not matched. Structure from asm: block(base,0x1DB: if flag && counter(base+0x1D8) < limit(base+0x1A2)-1 then counter++, D_80323650=0); block(base,0x215: counter 0x212, limit 0x1DC); then base=arg0+0x74 (the code computes it as v0=2 * 0x3A via sll/subu/sll/addu/sll, so IDO keeps it as a runtime value, not a folded constant) and the same two blocks again for flags 0x24F/0x289 (counters 0x24C/0x286, limits 0x216/0x250). Plain straight-line C with arg0+0x74 gives addiu 0x74 and a different shape; two tries with idx=0/2 variables scored 4275 (worse than saved 1095). Target has no loop, it is unrolled. Next step: try a loop `for (i = 0; i < 2; i++)` form or a helper that takes base and loop index with 2*(i) multiplier so IDO emits the sll chain; keep saved best 1095 as start.",
   "by": "api-claude-haiku-5-5-20",
@@ -84785,15 +84684,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6733665ac5b57af4619b6e7a70d2f369ced18cba77b4c3ee5b1d215e9f02e47f"
  },
  {
-  "function": "func_802AB668",
-  "text": "Stalled at 190 (saved best, revision 41747a1ad236adfeed00). Target jump table has exactly 4 words (cases 1..4: a8,10,a8,10), sltiu 4, default calls func_80231A24(D_8032623C) at L802AB778. Tried this session: (1) dropping 'case 5: break;' -> beq chain, 2135; (2) switch(arg1-1) with cases 0,2 / 1,3 and default, no case 5 -> still beq chain, 1995. Conclusion: with only 4 case labels plus default, IDO emits beq chain, and any 5th label widens the sltiu range. Next step: find a source shape that makes IDO emit a 4-entry table, e.g. separate (non-fallthrough) bodies for each case or a 5th label whose value is outside the table range while the table still has 4 words; or check whether the 4 'case' labels with a default inside a nested block changes the count heuristic.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086665.586734,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
- },
- {
   "function": "advanceTextRows",
   "text": "Not matched. Correct structure from asm: no loop, no backedge. Block A(p): if p[0x1DB] && p16[0x1D8] < p16[0x1A2]-1 { p16[0x1D8]++; D_80323650=0 }; Block B(p): if p[0x215] && p16[0x212] < p16[0x1DC]-1 { p16[0x212]++; D_80323650=0 }. Run A,B on p=arg0 (v0 is arg0 directly, no shift), then run A,B on p=arg0+0x74. The m2c draft is wrong: it applies offsets 0x24F/0x289 to arg0+0x74 (double-counts the base); the second half should use offsets 0x1DB/0x215/0x1D8/0x1A2/0x212/0x1DC relative to base. Tried: straight-line version with p=arg0+2*0x3A (scored 6070; compiler folds 2*0x3A to addiu 0x74, target instead computes it at runtime via v0=2 with sll/subu/sll/addu/sll, i.e. the index 2 is a value merged from two branch arms, both set to 2); for-loop version i=0;i<4;i+=2 (7325, loop backedge wrong). Next step: make the index a non-folded merge, e.g. `s32 i; if (cond) { ...; i = 2; } else { i = 2; }` style or assign i=2 in both arms of block B's if/else, then keep the sll-chain form for arg0 + i*0x3A.",
   "by": "api-claude-haiku-5-5-20",
@@ -85135,14 +85025,6 @@
   "created_at": 1797087490.241992,
   "score_before": 2,
   "score_after": 2
- },
- {
-  "function": "func_802AB668",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to conserve the low effort budget. Saved best 190 (revision 41747a1ad236adfeed00) is still stuck on the switch: the target jump table has 4 words (cases 1..4) with sltiu 4, but adding case 5 makes IDO emit a 5-entry table, while dropping it gives a beq chain (2135). Earlier attempts: moving default before case 5 (2135), goto-split of case 4 (275), reordering default/case 5 (190). Next step: try a switch on (arg1 - 1) with exactly cases 0..3 and a default placed after them, with the case-5 dummy removed, and check the sltiu immediate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087586.1281862,
-  "score_before": 190,
-  "score_after": 190
  },
  {
   "function": "initGameState",
@@ -90079,15 +89961,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
  },
  {
-  "function": "func_802AB668",
-  "text": "Stopping here: this low-effort session can't close the gap. Prior agents made 11+ compiles on this exact source and the 4-word jump table vs 5-entry table is a structural problem, not a register one. Untested next step for a stronger agent: make the switch emit a 4-entry table without a case 5 label (for example an explicit `if (arg1 == 5) break;` ahead of a switch over cases 1-4 with default), then check whether the range check becomes sltiu 4 and the data D_80340E90 matches. Saved best 190 at rev 41747a1ad236adfeed00.",
-  "by": "claude-haiku-60",
-  "created_at": 1797195306.352554,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
- },
- {
   "function": "advanceTextRows",
   "text": "Stopping for session budget (claude-haiku-61), not matched. Saved best 1095 remains the start; my draft (revision 7d2cd4b52342a1d6b1e0, 6070) drifted from it. Next step: start from the saved 1095 C, keep the group-1 blocks (base arg0; offsets 0x1DB/0x1D8/0x1A2 and 0x215/0x212/0x1DC), then model group 2 with a runtime base: i = 2 on both join paths, base = arg0 + i*0x3A via shifts (not folded), and add the 0x24F/0x289 blocks against that base. Check the first diff with get_assembly(focus=\"mismatch\").\nclean four-block C with folded second base (arg0 + 2*0x3A)\n6070, worse than saved 1095; first diff is base register and missing 0x24F/0x289 blocks",
   "by": "claude-haiku-61",
@@ -91255,15 +91128,6 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8217ddd351b3345c72b0fe13f08b50ec6fdd567eed8334d1f33b32019fc0b09a"
- },
- {
-  "function": "func_802AB668",
-  "text": "Cannot get closer from here in this session: both structural variants tried (early-return on arg1==5; case 5 folded into default) make IDO emit beq chains instead of the 4-entry sltiu/jr jump table the target uses, scoring 2335 and 2385 vs saved best 190. Next step for a stronger agent: start from saved_best (190); keep the switch over exactly cases 1..4 with case 5 excluded by a separate test that does not add a compare-chain to the switch, and check whether the target's s2/s3 role assignment (arg0 in s2, loop pointer in s0) is produced by a different declaration order of the locals.",
-  "by": "claude-haiku-61",
-  "created_at": 1797205045.224177,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
   "function": "acquirePoolSlot",
@@ -96393,15 +96257,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
  },
  {
-  "function": "func_802AB668",
-  "text": "Not solved. Tried the suggested split: an early `if (arg1 == 5) return;` before a switch over 1..4 with default. Scored 2335, worse than saved best 190. The target has `addiu t6,a1,-1; sltiu at,t6,4; beqz; sll t6,t6,2; lui at,%hi(D_80340E90)`, so it is a 4-entry jump table indexed by arg1-1, not a switch over the raw values. Our versions emit beq chains. Target frame saves s2 at 0x1c and s3 at 0x20; mine swaps them. Next step: write the dispatch as `switch (arg1 - 1)` with cases 0..3 and a default that covers case 5, then check whether the table is emitted. Restore saved best (190) first.\nearly return on arg1==5, then switch over cases 1..4 with default\nscore 2335, worse than saved best 190; beq chains instead of jump table",
-  "by": "claude-haiku-61",
-  "created_at": 1797348559.1784298,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
- },
- {
   "function": "advanceTextRows",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released for budget. Saved best (1095, rev 23b00037d13d4b7e2468) is still m2c-style output with raw offsets. Next step: rewrite the two groups as struct-style accesses on arg0 (group 1 at 0x1DB/0x1D8/0x1A2, 0x215/0x212/0x1DC) and derive group 2 from a runtime base arg0 + 2*0x3A (keep the index unfolded), then compile.",
   "by": "claude-haiku-61",
@@ -98565,15 +98420,6 @@
   "score_before": 1450,
   "score_after": 1450,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
- },
- {
-  "function": "func_802AB668",
-  "text": "Released early: the one measured mismatch is the jump-table bound (target sltiu $at,$t6,4 over arg1-1; ours 5). Compiles this session: saved source 190 (the 4-entry sltiu difference is the only real row, with a D_80340E90 data mismatch at 0x80340EA0-0x80340EA4 from the table contents); case 5 folded into default with an if (arg1 != 5) guard gave 2385 (IDO emits beq chains, not a table). Earlier handoffs also tried the early return on arg1==5 (2335). Next step: keep the switch over exactly cases 1..4 and test whether the table data at D_80340E90 (entry 4 = 0x80 2a b7 84 vs ROM 42 65 2e e1, so the jump table may point to data that is not code) means the function's extent ends before those entries; check boundary evidence before more C edits.",
-  "by": "claude-haiku-61",
-  "created_at": 1797377925.610623,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
   "function": "advanceTextRows",
@@ -102680,15 +102526,6 @@
   "score_before": 1450,
   "score_after": 1450,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
- },
- {
-  "function": "func_802AB668",
-  "text": "claude-haiku-61: released; cannot get closer by local edits. Target's switch is over arg1 in 1..4 (addiu t6,a1,-1; sltiu at,t6,4; beqz to default which calls func_80231A24 with D_8032623C), and case 5 is not special. Dropping `case 5:` and the unused `count` local gives 2125 (saved best 190 still better). Putting default first scores 2595. In all variants IDO emits a beq chain (beq a1,at x4) instead of the jump table through D_80340E90, so the switch lowering is the blocker, not the bodies or frame (frame 0x28, s2 at 0x1c, s3 at 0x20 match). Next step: find the case-label set or 4-case form that makes IDO emit the table (e.g., cases written with a separate body per label, or a switch on a value with a different min), then reuse the two loop blocks from the current C.",
-  "by": "claude-haiku-61",
-  "created_at": 1797396211.099371,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
  },
  {
   "function": "advanceTextRows",
@@ -108863,15 +108700,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
  },
  {
-  "function": "func_802AB668",
-  "text": "claude-haiku-61 (session 4): 1 compile. Variant with an `if (arg1 == 5) return;` guard before a switch over cases 1..4 and default: 2335, worse than saved 190. IDO lowered it to a beq chain (beq a1,at x4) rather than the target's `addiu t6,a1,-1; sltiu at,t6,4; beqz` jump-table bound, and the s2/s3 pointer register assignment is also swapped. Still the switch-lowering wall noted by earlier agents. Next step: the target's jump table needs cases exactly 1..4 with the switch on (arg1 - 1) or with an explicit `switch (arg1 - 1)` (cases 0..3, default for the rest); test that form first, since only the lowering differs.",
-  "by": "claude-haiku-61",
-  "created_at": 1797420011.220795,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
- },
- {
   "function": "advanceTextRows",
   "text": "claude-haiku-61 (session 4, after restart): 2 compiles, both 1245 (saved best 1095, unchanged). The closest candidate differs only in the base register choice and in the folded `arg0 + 0x74` index; the target keeps arg0 in $v0 and computes 2*0x3A with runtime shifts at a join where i=2 on both paths. Compiler folds it, so the source must express the index as a non-constant at the join, which I could not find from the assembly. The same join wall is recorded on the 1100 notes. Why not more compiles: the remaining variants only permute the same base-register choice, which try_local_repairs already exhausted. Next step: a different index source at the join (not a literal 2) is the only untested route.",
   "by": "claude-haiku-61",
@@ -110938,14 +110766,6 @@
   "created_at": 1797560804.113586,
   "score_before": 175,
   "score_after": 175
- },
- {
-  "function": "func_802AB668",
-  "text": "Blocked on ido-6.0-tables4 (Linux compiler runner not ready on this macOS host). Target has a 4-entry IDO jump table at D_80340E90 (addiu $t6,$a1,-1; sltiu $at,$t6,4; entries 802AB6A8, 802AB710, 802AB6A8, 802AB710; 0x80340EA0 is 0x42652EE1, not a table entry). Per docs/learnings/finding/ido-four-case-switch-never-a-jump-table.md, no stock IDO cfe tables 4 cases (hardcoded threshold 5); saved best (190) uses a dummy case 5 to force a 5-entry table. Next step once ido-6.0-tables4 is available: delete case 5: break; (and test plain for-loop without count local + u8 func_80317D90() if the 8 $t7/$t9/$v0 register diffs remain under IDO 6.0) and apply via compiler_experiments + suggest.",
-  "by": "manual-9dff2f22364c45a4",
-  "created_at": 1797562373.227038,
-  "score_before": 190,
-  "score_after": 190
  },
  {
   "function": "maskFlagByMode",
@@ -132207,5 +132027,202 @@
   "score_before": 3020,
   "score_after": 0,
   "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:cc86c090f9c317ab60bbac79460ee21d81320215e304ddf9d327581e120c84b3"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end for context budget. Machine draft has a switch on arg1 (cases 1/3, 2/4, 0/default), two loops over an array of pointers at 0x6F94/0x6EEC with a count at 0x6FB8/0x6EFC, and a call to func_80231A24(&D_8032623C) in default. Next step: compile a clean switch version and check whether the case grouping produces a jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796641253.40002,
+  "score_before": 760,
+  "score_after": 760
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Profile probe: this saved C scores 460 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796662830.341855,
+  "score_before": 760,
+  "score_after": 460
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Profile probe: this saved C scores 460 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796662830.341855,
+  "score_before": 760,
+  "score_after": 460
+ },
+ {
+  "function": "func_802AB668",
+  "text": "No match. Under ido-7.1 -O3 (try_compiler) the m2c-style draft (cases 0..4 + default) scores 425; the switch(arg1) version with cases 1,3 / 2,4 / default (-O2 and -O3) scores 2135 because IDO emits a beq chain for 4 case labels. Target uses a jump table with min=1 and 4 entries (sltiu $t6,$a1-1,4; table D_80340E90 has 4 entries). Adding a dummy `case 5: break;` (revision 41747a1ad236adfeed00) gives a jump table and scores 190 (best), but the range is sltiu 5 and the table has 5 entries (data mismatch). Switch(arg1-1) with cases 0,2 / 1,3 / default scores 1995 (beq chain); the same with default moved after switch also beq chain. Next step: find a way to get IDO to emit a jump table over exactly 4 entries (1..4) with no default-range entry, e.g. try a case label whose body is the default call placed under a separate label, or test -O1/-O2 with case 0 alias sharing the default body but excluded from the table (compare table size via compiler_experiments).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693458.010514,
+  "score_before": 425,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Start from the saved best revision 41747a1ad236adfeed00 (dummy case 5 added to the switch to force the jump table; best recorded 190). Target uses a jump table with min=1 and 4 entries (sltiu $t6,$a1-1,4; table D_80340E90). Next step: on revision 41747a1ad236adfeed00, adjust the case/default layout (e.g. one extra dummy case or moving the default body) to match the jump-table dispatch, then compare the remaining diff, which is in the two loops over p[] with offsets 0x6F94 and 0x6EEC.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796769416.9104168,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Best remains revision 41747a1ad236adfeed00 (score 190). Remaining diffs: (1) target uses sltiu $at,$t6,4 (jump table of exactly 4 entries, min case 1, table D_80340E90 entries: 1,2,3,4 -> b6a8,b710,b6a8,b710), but the dummy 'case 5: break;' that forces the jump table makes the table 5 entries and sltiu 5, so the 5th table word (0x80340EA0) mismatches (ROM has data 42652EE1 there). (2) register allocation: target loads count (lbu) into t7 and element into v0 in the case 1/3 block; ours uses v0 for the count and t7 for the element; same swap in the case 2/4 block (t9). target_constant family: no untried repairs. Next step: find a switch shape with exactly 4 labels (1..4) that IDO still lowers to a jump table (e.g. try -O1 or ido-5.3 via try_compiler with source unchanged minus case 5); if none, accept 190 and only attack the register swap by reordering the 'count' and 'p' declarations.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784724.226291,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-tuned this session; inherited best 190 (revision 41747a1ad236adfeed00). Remaining: target switch is sltiu $at,$t6,4 after addiu $t6,$a1,-1 (range 1..4, 4-entry jump table), but the dummy 'case 5: break;' needed to force a jump table makes it sltiu 5 and adds a 5th table word that mismatches. 4 real cases alone give a beq chain. Next step: find a way to get a 4-entry jump table without the dummy 5th label (e.g. make arg1 case 5 fall into default, or move the default body so case 5 is not a label), then register order in the case 2/4 block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811553.655875,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Stalled at 190 (revision 41747a1ad236adfeed00). Judged this session: (a) adding case 5/6/7 merged with break: still 190, jump table mismatch in data words (5th/6th entries). (b) removing case 5 entirely (default only): score 2135. (c) case 0 + case 5: score 445. The 4-real-case version gives a beq chain; a 5-entry jump table gives sltiu 5. Target needs jump table of exactly 4 entries (cases 1..4: 1,3->b6a8, 2,4->b710) with sltiu 4 and addiu -1, and the default path calls func_80231A24(D_8032623C). Next step: find a way to make IDO emit a 4-entry table with default (e.g. switch on a derived variable or a different default body shape such as the default merged with case 5 via goto-free structure), not more dummy case counts.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812502.926267,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session; not compiled this time. Inherited best 190 (revision 41747a1ad236adfeed00) is the start point. Target switch: addiu t6,a1,-1; sltiu at,t6,4; 4-entry jump table for cases 1..4. Four real cases give a beq chain; adding a dummy case 5 gives sltiu 5 and an extra table word that mismatches. Next step: try a switch whose case labels are 1..4 with a dummy case that does not add a table entry (e.g. case 0 reached only via the default range or an unreachable label that the compiler folds), or try the 4-case switch with the default body moved so the range check uses 4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837373.737292,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "func_802AB668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Best stays at 190 (revision 41747a1ad236adfeed00). Target dispatch: addiu t6,a1,-1; sltiu at,t6,4; a 4-entry jump table for cases 1..4. Four real cases give a beq chain; adding a dummy case 5 gives sltiu 5 and an extra table word, which mismatches. Next step: keep 4 table entries but make the switch a jump table by another route, e.g. cases 1..4 with a different default or a case 0 that falls into the same body, and compare the sltiu immediate in the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841307.8733492,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Best stays 190 (revision 41747a1ad236adfeed00). ROM: addiu t6,a1,-1; sltiu at,t6,4; jump table D_80340E90 with 4 words (cases 1..4), then float data 0x42652EE1 right after. Current C has case 5 -> sltiu 5 and a 5th table word (mismatch). Dropping case 5 gives a beq chain (earlier notes). Also tried this session: moving case 5 before/after default (same 190 but still sltiu 5), try_local_repairs families (unused param, extra case 0, do-while wrap, arg0 copy): all worse or equal. Next step: find a 4-case source shape that IDO lowers to a jump table (e.g. cases 1..4 with the two pairs (1,3),(2,4) each merged, but with the default body reached by a non-case path), or check the table's last word belongs to data, implying the switch has exactly 4 entries and only 4 distinct labels.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852669.69151,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Still best 190 (revision 41747a1ad236adfeed00). Judged this session: (1) moving default before case 5 -> 2135 (worse); (2) goto-based case-4 split -> 275, table gets 5 entries again; (3) reordering default/case5 -> 190, still sltiu 5. Target table has exactly 4 words (cases 1..4: a8,10,a8,10) and sltiu 4, so the target switch has no case-5 table entry. Dropping case 5 gives a beq chain in IDO. Next step: find a source form that yields a 4-entry jump table with 4 distinct case values (perhaps a switch on a derived value or a range check with a separate jump table). Untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076945.708247,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Stalled at 190 (saved best, revision 41747a1ad236adfeed00). Target jump table has exactly 4 words (cases 1..4: a8,10,a8,10), sltiu 4, default calls func_80231A24(D_8032623C) at L802AB778. Tried this session: (1) dropping 'case 5: break;' -> beq chain, 2135; (2) switch(arg1-1) with cases 0,2 / 1,3 and default, no case 5 -> still beq chain, 1995. Conclusion: with only 4 case labels plus default, IDO emits beq chain, and any 5th label widens the sltiu range. Next step: find a source shape that makes IDO emit a 4-entry table, e.g. separate (non-fallthrough) bodies for each case or a 5th label whose value is outside the table range while the table still has 4 words; or check whether the 4 'case' labels with a default inside a nested block changes the count heuristic.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086665.586734,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to conserve the low effort budget. Saved best 190 (revision 41747a1ad236adfeed00) is still stuck on the switch: the target jump table has 4 words (cases 1..4) with sltiu 4, but adding case 5 makes IDO emit a 5-entry table, while dropping it gives a beq chain (2135). Earlier attempts: moving default before case 5 (2135), goto-split of case 4 (275), reordering default/case 5 (190). Next step: try a switch on (arg1 - 1) with exactly cases 0..3 and a default placed after them, with the case-5 dummy removed, and check the sltiu immediate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087586.1281862,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Stopping here: this low-effort session can't close the gap. Prior agents made 11+ compiles on this exact source and the 4-word jump table vs 5-entry table is a structural problem, not a register one. Untested next step for a stronger agent: make the switch emit a 4-entry table without a case 5 label (for example an explicit `if (arg1 == 5) break;` ahead of a switch over cases 1-4 with default), then check whether the range check becomes sltiu 4 and the data D_80340E90 matches. Saved best 190 at rev 41747a1ad236adfeed00.",
+  "by": "claude-haiku-60",
+  "created_at": 1797195306.352554,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Cannot get closer from here in this session: both structural variants tried (early-return on arg1==5; case 5 folded into default) make IDO emit beq chains instead of the 4-entry sltiu/jr jump table the target uses, scoring 2335 and 2385 vs saved best 190. Next step for a stronger agent: start from saved_best (190); keep the switch over exactly cases 1..4 with case 5 excluded by a separate test that does not add a compare-chain to the switch, and check whether the target's s2/s3 role assignment (arg0 in s2, loop pointer in s0) is produced by a different declaration order of the locals.",
+  "by": "claude-haiku-61",
+  "created_at": 1797205045.224177,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Not solved. Tried the suggested split: an early `if (arg1 == 5) return;` before a switch over 1..4 with default. Scored 2335, worse than saved best 190. The target has `addiu t6,a1,-1; sltiu at,t6,4; beqz; sll t6,t6,2; lui at,%hi(D_80340E90)`, so it is a 4-entry jump table indexed by arg1-1, not a switch over the raw values. Our versions emit beq chains. Target frame saves s2 at 0x1c and s3 at 0x20; mine swaps them. Next step: write the dispatch as `switch (arg1 - 1)` with cases 0..3 and a default that covers case 5, then check whether the table is emitted. Restore saved best (190) first.\nearly return on arg1==5, then switch over cases 1..4 with default\nscore 2335, worse than saved best 190; beq chains instead of jump table",
+  "by": "claude-haiku-61",
+  "created_at": 1797348559.1784298,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Released early: the one measured mismatch is the jump-table bound (target sltiu $at,$t6,4 over arg1-1; ours 5). Compiles this session: saved source 190 (the 4-entry sltiu difference is the only real row, with a D_80340E90 data mismatch at 0x80340EA0-0x80340EA4 from the table contents); case 5 folded into default with an if (arg1 != 5) guard gave 2385 (IDO emits beq chains, not a table). Earlier handoffs also tried the early return on arg1==5 (2335). Next step: keep the switch over exactly cases 1..4 and test whether the table data at D_80340E90 (entry 4 = 0x80 2a b7 84 vs ROM 42 65 2e e1, so the jump table may point to data that is not code) means the function's extent ends before those entries; check boundary evidence before more C edits.",
+  "by": "claude-haiku-61",
+  "created_at": 1797377925.610623,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "claude-haiku-61: released; cannot get closer by local edits. Target's switch is over arg1 in 1..4 (addiu t6,a1,-1; sltiu at,t6,4; beqz to default which calls func_80231A24 with D_8032623C), and case 5 is not special. Dropping `case 5:` and the unused `count` local gives 2125 (saved best 190 still better). Putting default first scores 2595. In all variants IDO emits a beq chain (beq a1,at x4) instead of the jump table through D_80340E90, so the switch lowering is the blocker, not the bodies or frame (frame 0x28, s2 at 0x1c, s3 at 0x20 match). Next step: find the case-label set or 4-case form that makes IDO emit the table (e.g., cases written with a separate body per label, or a switch on a value with a different min), then reuse the two loop blocks from the current C.",
+  "by": "claude-haiku-61",
+  "created_at": 1797396211.099371,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "claude-haiku-61 (session 4): 1 compile. Variant with an `if (arg1 == 5) return;` guard before a switch over cases 1..4 and default: 2335, worse than saved 190. IDO lowered it to a beq chain (beq a1,at x4) rather than the target's `addiu t6,a1,-1; sltiu at,t6,4; beqz` jump-table bound, and the s2/s3 pointer register assignment is also swapped. Still the switch-lowering wall noted by earlier agents. Next step: the target's jump table needs cases exactly 1..4 with the switch on (arg1 - 1) or with an explicit `switch (arg1 - 1)` (cases 0..3, default for the rest); test that form first, since only the lowering differs.",
+  "by": "claude-haiku-61",
+  "created_at": 1797420011.220795,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Blocked on ido-6.0-tables4 (Linux compiler runner not ready on this macOS host). Target has a 4-entry IDO jump table at D_80340E90 (addiu $t6,$a1,-1; sltiu $at,$t6,4; entries 802AB6A8, 802AB710, 802AB6A8, 802AB710; 0x80340EA0 is 0x42652EE1, not a table entry). Per docs/learnings/finding/ido-four-case-switch-never-a-jump-table.md, no stock IDO cfe tables 4 cases (hardcoded threshold 5); saved best (190) uses a dummy case 5 to force a 5-entry table. Next step once ido-6.0-tables4 is available: delete case 5: break; (and test plain for-loop without count local + u8 func_80317D90() if the 8 $t7/$t9/$v0 register diffs remain under IDO 6.0) and apply via compiler_experiments + suggest.",
+  "by": "manual-9dff2f22364c45a4",
+  "created_at": 1797562373.227038,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Saved best now 150 (src s5): every register row exact; only difference is the 4-entry jump table (target sltiu 4; ours sltiu 5 because the pinned IDO needs 5 labels). Remove `case 5: break;` and judge under toolchain ido-6.0-tables4 (docs/learnings/finding/ido-four-case-switch-never-a-jump-table.md) with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712; if the 6.0 backend shifts registers try the 5.3 backend notes (ido53-four-case-switch-needs-ido53-tables4.md). Needed for the register rows: function-level `Veh *v;` and `v = arg0->a[i]; v->flag = 1;` for the store (230 -> 150). Could not run tables4: the colima tools volume decompdecomp-compiler-tools is full (12GiB, 168 stale cache keys) so the VM cannot unpack the compiler.",
+  "by": "manual-d3b37890b5be431f",
+  "created_at": 1797991592.594506,
+  "score_before": 190,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:9874b7ed4d44262cc96c3c80ec6052a7431120e9df8ed6f138e2e65a3ed393c2"
+ },
+ {
+  "function": "func_802AB668",
+  "text": "Still blocked at saved 150: needs ido-6.0-tables4 (or an ido-5.3 tables4) for the 4-entry table; every other row is exact. Today the dedicated colima profile `decompdecomp` data disk (/dev/vdb1, 12G, mounted at /mnt/lima-colima-decompdecomp) is 100% full with 166 compiler cache keys, so unpack_part fails with ENOSPC for any VM toolchain (fast_judge --toolchain ido-6.0-tables4 cannot run). Once space is freed (not by agents), delete case 5 from the saved C and judge under ido-6.0-tables4 with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712; if backend register rows shift see ido53-four-case-switch-needs-ido53-tables4.md.",
+  "by": "manual-43617527dee34564",
+  "created_at": 1797993433.409669,
+  "score_before": 150,
+  "score_after": 150
  }
 ]
