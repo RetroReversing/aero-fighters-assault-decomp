@@ -79,14 +79,13 @@ typedef struct {
 } Rec_func_802EB44C_arg0;
 
 void func_802EB44C(void *arg0) {
-    M2C_UNK sp48;
     s32 temp_a2_27;
     s32 temp_a3_3;
+    char sp48[8];
     s32 temp_t0;
     s32 temp_t1;
     s32 temp_v0;
     s32 temp_v1;
-    u8 temp_t8;
 
     uvGfxStateSetFlags(0x800000);
     drawMissionResultPanel(arg0);
@@ -242,12 +241,12 @@ void func_802EB44C(void *arg0) {
     temp_a3_3 = (((Rec_func_802EB44C_arg0 *) arg0)->m108);
     temp_a2_27 = (((Rec_func_802EB44C_arg0 *) arg0)->mA0);
     if ((temp_a2_27 >= (temp_t0 + temp_t1 + temp_v0 + temp_v1 + temp_a3_3)) || ((((Rec_func_802EB44C_arg0 *) arg0)->m1CA) == 5)) {
-        formatText(&sp48, &D_80328420, temp_t0 + temp_v0 + temp_t1 + temp_v1 + temp_a3_3, temp_a3_3);
-        drawTextAt(((strLen(&sp48) % 8) * -8) + 0x108, 0x26, &sp48);
+        formatText(sp48, &D_80328420, temp_t0 + temp_v0 + temp_t1 + temp_v1 + temp_a3_3, temp_a3_3);
+        drawTextAt((-(strLen(sp48) % 8) * 8) + 0x108, 0x26, sp48);
         (((Rec_func_802EB44C_arg0 *) arg0)->mC0) = 0;
     } else {
-        formatText(&sp48, &D_80328424, temp_a2_27, temp_a3_3);
-        drawTextAt(((strLen(&sp48) % 8) * -8) + 0x108, 0x26, &sp48);
+        formatText(sp48, &D_80328424, temp_a2_27, temp_a3_3);
+        drawTextAt((-(strLen(sp48) % 8) * 8) + 0x108, 0x26, sp48);
     }
     flushSpriteDrawRequests();
     updateFighterSelectRows(arg0, 3);
@@ -273,3 +272,4 @@ void func_802EB44C(void *arg0) {
     drawTextAt(0x28, 0x26, &D_8032848C);
     flushSpriteDrawRequests();
 }
+
