@@ -11527,14 +11527,6 @@
   "score_after": 3707
  },
  {
-  "function": "__osRepairPackId",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending this session for context budget. The m2c draft has goto-heavy control flow and an invalid `var_v0_4 == &sp9C` comparison (char* vs s32 cast needed: `(s32)var_v0_4 == (s32)&sp9C`, which the draft already tries in one arm). Next step: compile the draft with the declared externs (func_80238B80 etc.), then rewrite the two do/while and the compare loops with plain u8 pointers and check the stack layout (sp7C/sp7D/sp9C) against the target before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796656426.290773,
-  "score_before": 7743,
-  "score_after": 7743
- },
- {
   "function": "__osDevMgrMain",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending the session for context budget. Next step: compile the restored C with try_compiler ido-7.1 -O1 flags as the handoff suggests, then check the switch (cases 10,11,12,15,16 with jump table) and the sp34/sp38 osRecvMesg address-taken locals against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -30213,14 +30205,6 @@
   "score_after": 482
  },
  {
-  "function": "__osRepairPackId",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; ending this session for budget. The machine draft (rev ae17f24ee3ecbd4f1665) does not compile: '==' between char* and &sp9C/&sp7C (use (s32) casts), and the loops are goto-heavy. It is a compare-and-retry routine: calls func_802456A0, func_80245710 and func_80246660 with a 0x7C-byte buffer, XORs a 0x7D.. range, and compares two 0x20-byte blocks. Next step: rewrite with the (s32) pointer compares, then compare the sp7C/sp9C frame size (0x9C vs target) with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794369.1016388,
-  "score_before": 6981,
-  "score_after": 6981
- },
- {
   "function": "__osDevMgrMain",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile by me this session. Inherited saved C (the m2c draft with M2C_FIELD casts) scores 1720 under ido-7.1 -O1 (the probe), 21634 under its own settings. The candidate in rev 6d8da27147356159d36c has `return;` inside each switch case, which is wrong: the target falls through to the `if (sp30 != 0) goto loop_1` tail, so those returns should be `break;`. Next step: replace the `return;` lines in the switch with `break;`, keep the osRecvMesg/osSendMesg tail, and compile under ido-7.1 -O1 via try_compiler; then check the sp34/sp38 address-taken locals and the jump table (cases 10,11,12,15,16).",
   "by": "api-claude-haiku-5-5-20",
@@ -38959,14 +38943,6 @@
   "score_before": 482,
   "score_after": 65,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cfb165f8b3eb8c79f54a531d8715cad6f445017c1c5c4ba7be3cc2ffe6be469d"
- },
- {
-  "function": "__osRepairPackId",
-  "text": "Not matched. The m2c draft (rev ae17f24ee3ecbd4f1665) has `==` between char* and &sp9C/&sp7C, which does not compile; I tried a cleaned rewrite (dropped the M2C_FIELD macro block by mistake, so it failed with syntax errors, rev bd4677d24be1169ec62f). Nothing measured. The function is a goto-heavy compare-and-retry loop (calls func_802456A0, func_80245710, func_80246660, func_80244B3C, func_80238B80) with a 0x9C-byte stack layout. Next step: keep the M2C_DEFINES header, use (u32) casts for every pointer compare against &sp7C/&sp9C/&sp50, compile once to get a baseline score, then fix the frame size (sp9C, sp7D, sp7C, sp5C, sp50, sp48[4]) before control flow.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819412.0433862,
-  "score_before": 6981,
-  "score_after": 6981
  },
  {
   "function": "__osDevMgrMain",
@@ -50016,15 +49992,6 @@
   "score_after": 5
  },
  {
-  "function": "__osRepairPackId",
-  "text": "Not matched. Best measured this session: rev c16900d39000132a8f4b, score 7879 (clean rewrite: u8 *args, FW(p,off) s32 accessors, u8 sp7C[0x20], u8 sp5C[0x20], u16 sp48[4], goto block_28 structure, sp48 loop as for(i<4)). Its frame is 0xB0 vs target 0xA0 (target: ra at 0x3C, s6=arg1, s4=arg2, s2=arg0, s3=loop counter, s5=&sp7C; locals occupy 0x40..0x9F). Rev 857d614dd5f2b819ddbc (sp50/sp9C used as end pointers) scored 12355, worse; declaration-only variants (extra u8 sp40[8], sp54[8], sp9D[3]) did not change the frame size or score. Next step: rewrite the top part so arg1 is kept in a callee-saved reg across the first calls (target saves s6 for arg1 and s5 holds &sp7C), and check if an unused-looking 8-byte gap at 0x40 / 0x54 is a real local (e.g. a u16/u32 array used only by callees); compile on c16900 base, not 857d.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848030.4679968,
-  "score_before": 7146,
-  "score_after": 7146,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
- },
- {
   "function": "__osDevMgrMain",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at end of session; no compile by me. Inherited notes say the jump table bytes (jtbl_80255A50) differ from the ROM, so the switch cases need reconstruction; saved rev 5748498edbe0dba3cace (score 19588) is the best. Next step: check the switch dispatch with get_assembly before editing; the case bodies with `return` in the candidate are wrong (target falls through to `if (sp30 != 0) goto loop_1`).",
   "by": "api-claude-haiku-5-5-20",
@@ -54868,14 +54835,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cfb165f8b3eb8c79f54a531d8715cad6f445017c1c5c4ba7be3cc2ffe6be469d"
  },
  {
-  "function": "__osRepairPackId",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget), no compile. The inherited m2c draft does not compile: `var_v0_4 == &sp9C` and `var_v1 == &sp7C` compare char* with an array address of different types, and the do/while uses `&sp9C` the same way. Structure: arg0 flag byte at 0x65 cleared, then a retry loop (s3 counter 0..0x3D) that calls func_802456A0/func_80245710/func_80246660 and compares 0x20-byte buffers sp7C and sp5C; a final loop over sp48[4] = {1,3,4,6} calls func_80246660 and then a 4-byte-stride compare returning 0xA on mismatch. Previous best 6981 (rev ae17f24ee3ecbd4f1665 draft). Next step: type sp7C/sp5C as u8[0x20] and use byte pointers with casts for the end comparisons, keep the goto block_28 layout, then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796862865.083893,
-  "score_before": 6981,
-  "score_after": 6981
- },
- {
   "function": "__osDevMgrMain",
   "text": "[Released without compiling it once; notes not checked by a compile.] Checked the inherited best (rev 5748498edbe0dba3cace) under try_compiler ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: score 2561 (89.1%), better than the function's own profile (19588) but still not a match. Remaining diffs under -O1: frame 0x58 vs target 0x40; a pointer-arithmetic bug: `(*(s32 **)((s8*)m+0x14)) + 0x14` scales by 4 (gives +0x50 instead of +0x14). Fix: cast to u8 *, e.g. `(u8 *)(*(s32 **)((s8 *)m + 0x14)) + 0x14`, and same for the `+ 0x14` on temp_t4 use. Also several extra sw/lw spills of sp20/sp24/sp2C (target keeps sp20 only). Next step: apply the u8* cast fix, then re-run try_compiler with -O1 on that source, then compare the stack-frame size (target 0x40) and the switch with the 11/12/15/16/10 cases (target uses a jump table with the default at the end).",
   "by": "api-claude-haiku-5-5-20",
@@ -59117,14 +59076,6 @@
   "created_at": 1796874872.597554,
   "score_before": 3,
   "score_after": 3
- },
- {
-  "function": "__osRepairPackId",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget, no compile). Start from the best per the handoff (rev c16900d39000132a8f4b, score 7879 under the function's own profile; the ido-5.3 profile trial scored 6976 on the m2c draft). Frame is 0xB0 vs target 0xA0. Next step: compile the clean-rewrite under ido-5.3 with try_compiler, then fix the sp7C/sp5C/sp9C frame layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874877.737352,
-  "score_before": 6981,
-  "score_after": 6981
  },
  {
   "function": "__osDevMgrMain",
@@ -82541,15 +82492,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a83d1e8298a594383ed02a06c4755c8e4242a64ab471a91d35d8acab4bf336a"
  },
  {
-  "function": "__osRepairPackId",
-  "text": "Not matched; releasing at session capacity. Best 6981 (rev ae17f24ee3ecbd4f1665, compiles with one warning at 'var_s0 = sp48' \u2014 declare sp48 as u16 var_s0 pointer type fix). Differences: target reads arg0+0x65 into t6 (ours v0, register only), and the copy of arg1 fields into arg2 is ordered 0xC,8 interleaved with 0x14,0x10 differently (target: lw 0xC, lw 0x14 then 0x10 ordering, ours 0xC,8,0x14,0x10). Frame matches (0xA0-ish). Next step: reorder the four arg1->arg2 field copies statements (0xC, 0x8, 0x14, 0x10 in the target's order) and check the lbu/temp register with try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079487.271382,
-  "score_before": 7146,
-  "score_after": 6981,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
- },
- {
   "function": "__osDevMgrMain",
   "text": "Not matched; releasing at session capacity. Inherited candidate (rev 5748498edbe0dba3cace) scores 19588 under its own profile (17% match) and is an m2c draft with broken returns (the switch cases use 'return' instead of break, which drops the post-switch code). Under ido-7.1 -O1 the same source scored ~1720-2561 per earlier notes. Target frame is 0x40 with sw $ra at 0x1c; ours 0x88. The jump table jtbl_80255A50 in our link differs from the ROM, so the switch needs cases in the original order (the 'case 10/11/12/15/16' dispatch). Next step: rewrite as a clean function with 'break' (not return) in each case, keep sp3C/sp34/sp38 as the only locals, and recheck the frame under -O1.",
   "by": "api-claude-haiku-5-5-20",
@@ -95862,15 +95804,6 @@
   "score_after": 8191
  },
  {
-  "function": "__osRepairPackId",
-  "text": "Not matched. Best 4371 (79%, rev 6f7ed3935d7a6cbd9831, same score as f74afa7c01e5d34a5d15). Control flow is right: retry loop, 32-byte inverted buffer, func_80246660 with 5th arg 0/1, final 32-byte compare returning 0xA. Remaining gap is the frame: candidate 0xA8, target 0xA0. Removing the v temporary did not change the frame. Splitting a/b temporaries made it worse (5493). Next step: make one local 8 bytes smaller (e.g. drop i or a/b) before touching register order.\nRemoved v temporary (inline ternary) on the 4371 base; split a/b temporaries gave 5493.\nUnchanged 4371; frame still 0xA8 vs 0xA0.",
-  "by": "claude-haiku-61",
-  "created_at": 1797283081.697212,
-  "score_before": 6981,
-  "score_after": 4371,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
- },
- {
   "function": "__osDevMgrMain",
   "text": "Not matched. Best saved 19293 (8%); my probe candidate scored 21634 and was not kept. The draft's switch needs a real jump table: the linker reports jtbl_80255A50 differs from the ROM, so the case set and order must reproduce that table. The draft's 0x78 frame is far from the target's 0x40 (target spills a0 at 0x40 and keeps ra at 0x1c). Next step: restore the saved best, then rewrite the switch with cases 10,11,12,15,16 and default, and check the jump table before touching the loop.",
   "by": "claude-haiku-61",
@@ -103044,15 +102977,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a83d1e8298a594383ed02a06c4755c8e4242a64ab471a91d35d8acab4bf336a"
  },
  {
-  "function": "__osRepairPackId",
-  "text": "Results: (1) Saved-best version (a/b temporaries, buf2 then buf, tbl, v): 4371, frame 0xA8 vs 0xA0. try_local_repairs (spill_normalization, stack_padding) had no applicable repairs. (2) Direct copy without a/b temporaries, tbl declared first: 5493, worse. Target puts buf at sp+0x7c and the copy-loop pointers at 0x9c/0x7c; the candidate puts buf at sp+0x58, so the target's layout is shifted about 0x24 higher. Next step: keep the a/b version and try moving the tbl[4] (8 bytes) to the top of the frame next to the ret/s3/i/v locals, which may shift buf up to sp+0x7c. Then compile once and check the frame size.",
-  "by": "claude-haiku-61",
-  "created_at": 1797389399.219745,
-  "score_before": 4371,
-  "score_after": 4371,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
- },
- {
   "function": "__osDevMgrMain",
   "text": "Compiled the saved -O1 profile source at revision c27e8359876f8e500801: 21634 under the function's own profile (ido-7.1 -O2). Frame 0x78 vs target 0x40. Target spills a0 at 0x40 and keeps ra at 0x1c, with a 4-word zero block at 0x28..0x3c. The jump-table data (jtbl_80255A50) differs from ROM over 0x80255A52-0x80255A6C, so the case order must be reconstructed from the table entries (ROM values 0x80249040, 0x80248F34, 0x80248F74, 0x80249060, ...). Next step: read the table from ROM with read_data(jtbl_80255A50) and write the switch in that case order before touching register allocation.",
   "by": "claude-haiku-61",
@@ -107387,15 +107311,6 @@
   "score_before": 9062,
   "score_after": 9062,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1a83d1e8298a594383ed02a06c4755c8e4242a64ab471a91d35d8acab4bf336a"
- },
- {
-  "function": "__osRepairPackId",
-  "text": "Reordering the declarations to buf, buf2, tbl improved the score 4371 -> 4301 (79.6%); this candidate is now the best (rev 255dab6601ba6dc85dc7). Still open: frame 0xa8 vs target 0xa0, and the copy from arg1 into arg2 (the target loads the words in 0xc/0x8/0x14/0x10 order into different temps and uses buf at sp+0x7c, candidate at sp+0x88). Tried this session: the 3 compiles without improvement after this one. Next step: replace the a/b temporaries with direct struct-style copies of arg1 fields to arg2 (two s32 at a time) and check whether dropping buf2 in favour of a second pass over buf changes the frame size.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405141.475847,
-  "score_before": 4371,
-  "score_after": 4301,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
  },
  {
   "function": "__osDevMgrMain",
@@ -132033,5 +131948,99 @@
   "score_before": 516,
   "score_after": 516,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c972014a03ad3858fd94930c28f36b5d55bc98ec2161cfa28d0640ff020c5c1b"
+ },
+ {
+  "function": "__osRepairPackId",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending this session for context budget. The m2c draft has goto-heavy control flow and an invalid `var_v0_4 == &sp9C` comparison (char* vs s32 cast needed: `(s32)var_v0_4 == (s32)&sp9C`, which the draft already tries in one arm). Next step: compile the draft with the declared externs (func_80238B80 etc.), then rewrite the two do/while and the compare loops with plain u8 pointers and check the stack layout (sp7C/sp7D/sp9C) against the target before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796656426.290773,
+  "score_before": 7743,
+  "score_after": 7743
+ },
+ {
+  "function": "__osRepairPackId",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; ending this session for budget. The machine draft (rev ae17f24ee3ecbd4f1665) does not compile: '==' between char* and &sp9C/&sp7C (use (s32) casts), and the loops are goto-heavy. It is a compare-and-retry routine: calls func_802456A0, func_80245710 and func_80246660 with a 0x7C-byte buffer, XORs a 0x7D.. range, and compares two 0x20-byte blocks. Next step: rewrite with the (s32) pointer compares, then compare the sp7C/sp9C frame size (0x9C vs target) with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794369.1016388,
+  "score_before": 6981,
+  "score_after": 6981
+ },
+ {
+  "function": "__osRepairPackId",
+  "text": "Not matched. The m2c draft (rev ae17f24ee3ecbd4f1665) has `==` between char* and &sp9C/&sp7C, which does not compile; I tried a cleaned rewrite (dropped the M2C_FIELD macro block by mistake, so it failed with syntax errors, rev bd4677d24be1169ec62f). Nothing measured. The function is a goto-heavy compare-and-retry loop (calls func_802456A0, func_80245710, func_80246660, func_80244B3C, func_80238B80) with a 0x9C-byte stack layout. Next step: keep the M2C_DEFINES header, use (u32) casts for every pointer compare against &sp7C/&sp9C/&sp50, compile once to get a baseline score, then fix the frame size (sp9C, sp7D, sp7C, sp5C, sp50, sp48[4]) before control flow.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819412.0433862,
+  "score_before": 6981,
+  "score_after": 6981
+ },
+ {
+  "function": "__osRepairPackId",
+  "text": "Not matched. Best measured this session: rev c16900d39000132a8f4b, score 7879 (clean rewrite: u8 *args, FW(p,off) s32 accessors, u8 sp7C[0x20], u8 sp5C[0x20], u16 sp48[4], goto block_28 structure, sp48 loop as for(i<4)). Its frame is 0xB0 vs target 0xA0 (target: ra at 0x3C, s6=arg1, s4=arg2, s2=arg0, s3=loop counter, s5=&sp7C; locals occupy 0x40..0x9F). Rev 857d614dd5f2b819ddbc (sp50/sp9C used as end pointers) scored 12355, worse; declaration-only variants (extra u8 sp40[8], sp54[8], sp9D[3]) did not change the frame size or score. Next step: rewrite the top part so arg1 is kept in a callee-saved reg across the first calls (target saves s6 for arg1 and s5 holds &sp7C), and check if an unused-looking 8-byte gap at 0x40 / 0x54 is a real local (e.g. a u16/u32 array used only by callees); compile on c16900 base, not 857d.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848030.4679968,
+  "score_before": 7146,
+  "score_after": 7146,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
+ },
+ {
+  "function": "__osRepairPackId",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget), no compile. The inherited m2c draft does not compile: `var_v0_4 == &sp9C` and `var_v1 == &sp7C` compare char* with an array address of different types, and the do/while uses `&sp9C` the same way. Structure: arg0 flag byte at 0x65 cleared, then a retry loop (s3 counter 0..0x3D) that calls func_802456A0/func_80245710/func_80246660 and compares 0x20-byte buffers sp7C and sp5C; a final loop over sp48[4] = {1,3,4,6} calls func_80246660 and then a 4-byte-stride compare returning 0xA on mismatch. Previous best 6981 (rev ae17f24ee3ecbd4f1665 draft). Next step: type sp7C/sp5C as u8[0x20] and use byte pointers with casts for the end comparisons, keep the goto block_28 layout, then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796862865.083893,
+  "score_before": 6981,
+  "score_after": 6981
+ },
+ {
+  "function": "__osRepairPackId",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget, no compile). Start from the best per the handoff (rev c16900d39000132a8f4b, score 7879 under the function's own profile; the ido-5.3 profile trial scored 6976 on the m2c draft). Frame is 0xB0 vs target 0xA0. Next step: compile the clean-rewrite under ido-5.3 with try_compiler, then fix the sp7C/sp5C/sp9C frame layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874877.737352,
+  "score_before": 6981,
+  "score_after": 6981
+ },
+ {
+  "function": "__osRepairPackId",
+  "text": "Not matched; releasing at session capacity. Best 6981 (rev ae17f24ee3ecbd4f1665, compiles with one warning at 'var_s0 = sp48' \u2014 declare sp48 as u16 var_s0 pointer type fix). Differences: target reads arg0+0x65 into t6 (ours v0, register only), and the copy of arg1 fields into arg2 is ordered 0xC,8 interleaved with 0x14,0x10 differently (target: lw 0xC, lw 0x14 then 0x10 ordering, ours 0xC,8,0x14,0x10). Frame matches (0xA0-ish). Next step: reorder the four arg1->arg2 field copies statements (0xC, 0x8, 0x14, 0x10 in the target's order) and check the lbu/temp register with try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079487.271382,
+  "score_before": 7146,
+  "score_after": 6981,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
+ },
+ {
+  "function": "__osRepairPackId",
+  "text": "Not matched. Best 4371 (79%, rev 6f7ed3935d7a6cbd9831, same score as f74afa7c01e5d34a5d15). Control flow is right: retry loop, 32-byte inverted buffer, func_80246660 with 5th arg 0/1, final 32-byte compare returning 0xA. Remaining gap is the frame: candidate 0xA8, target 0xA0. Removing the v temporary did not change the frame. Splitting a/b temporaries made it worse (5493). Next step: make one local 8 bytes smaller (e.g. drop i or a/b) before touching register order.\nRemoved v temporary (inline ternary) on the 4371 base; split a/b temporaries gave 5493.\nUnchanged 4371; frame still 0xA8 vs 0xA0.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283081.697212,
+  "score_before": 6981,
+  "score_after": 4371,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
+ },
+ {
+  "function": "__osRepairPackId",
+  "text": "Results: (1) Saved-best version (a/b temporaries, buf2 then buf, tbl, v): 4371, frame 0xA8 vs 0xA0. try_local_repairs (spill_normalization, stack_padding) had no applicable repairs. (2) Direct copy without a/b temporaries, tbl declared first: 5493, worse. Target puts buf at sp+0x7c and the copy-loop pointers at 0x9c/0x7c; the candidate puts buf at sp+0x58, so the target's layout is shifted about 0x24 higher. Next step: keep the a/b version and try moving the tbl[4] (8 bytes) to the top of the frame next to the ret/s3/i/v locals, which may shift buf up to sp+0x7c. Then compile once and check the frame size.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389399.219745,
+  "score_before": 4371,
+  "score_after": 4371,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
+ },
+ {
+  "function": "__osRepairPackId",
+  "text": "Reordering the declarations to buf, buf2, tbl improved the score 4371 -> 4301 (79.6%); this candidate is now the best (rev 255dab6601ba6dc85dc7). Still open: frame 0xa8 vs target 0xa0, and the copy from arg1 into arg2 (the target loads the words in 0xc/0x8/0x14/0x10 order into different temps and uses buf at sp+0x7c, candidate at sp+0x88). Tried this session: the 3 compiles without improvement after this one. Next step: replace the a/b temporaries with direct struct-style copies of arg1 fields to arg2 (two s32 at a time) and check whether dropping buf2 in favour of a second pass over buf changes the frame size.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405141.475847,
+  "score_before": 4371,
+  "score_after": 4301,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
+ },
+ {
+  "function": "__osRepairPackId",
+  "text": "Matched with __osRepairPackId in HEXEN's C under its own profile, ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797995880.057485,
+  "score_before": 3890,
+  "score_after": 0,
+  "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:ebf449f3d3b732f67cc62c769a6fd7b9470e39c8adc7eac5c72dbcb8f98e19e9"
  }
 ]
