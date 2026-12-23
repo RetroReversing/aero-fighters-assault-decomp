@@ -6821,14 +6821,6 @@
   "score_after": 3530
  },
  {
-  "function": "func_8023288C",
-  "text": "Profile probe: this saved C scores 2783 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 5213 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474292.434617,
-  "score_before": 5213,
-  "score_after": 2783
- },
- {
   "function": "setVoicePitchAndGain",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2868 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3499 under its own settings (the saved C: 2886); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -12558,14 +12550,6 @@
   "score_after": 14229
  },
  {
-  "function": "func_8023288C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Measured under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 2783 (93%). The ido-7.1 own-profile score is 5213. Main structural gap: target frame is 0x18 (no real locals, only the arg spill slots at 0x24..0x44 in the caller area) but the candidate's frame is 0x78 because of the `f32 sp0` local and many temporaries that are spilled. Also the C itself is garbled in places (the `else if` after `if (arg8 == 0.0f)` and `if (temp_fa0_3 >= 0)` with int compare, and `temp_ft2` used before assignment via sp0), so the control flow should be rewritten cleanly from the asm first. Target uses 0x24/0x28..0x38 for the args and 0x43 for arg10 (lbu). Next step: remove sp0 and every spill local (use the float temps inline in each branch), keep the 2 branch structures (c.eq.s on arg8 against D_80255180 first), then re-measure the frame size under ido-5.3 before touching registers. Not worked further this session.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659046.32036,
-  "score_before": 2783,
-  "score_after": 2783
- },
- {
   "function": "func_80219500",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Measured the current draft under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 24628 (41%). Frame gap: target 0x150 (ra at 0x64, s0-s7/fp saved at 0x40-0x68, args a2/a3 spilled at 0x158/0x15c), draft 0x160. The draft also has a stray `sdc1 $f22` / `mtc1 $a3,$f22` pair and a second f32 vector (sp104/sp108/sp100/spFC/spF8) whose stores go to 0x104/0x108/0xF8 in the target but 0x110/0x104 in the draft. The draft's control flow is wrong in the sp98 loop (the do/while plus goto loop_19 and block_29 labels with an inverted if chain), and the 0xB8000000 / 0x04000000 opcode dispatch needs to be rewritten as a plain switch on (temp & 0xFF000000). Next step: rewrite the loop from the assembly first (opcode dispatch with 0x0 / 0x4 / 0xB8 cases), then fix the frame. Not worked further this session.",
   "by": "api-claude-haiku-5-5-20",
@@ -13902,14 +13886,6 @@
   "score_after": 337
  },
  {
-  "function": "func_8023288C",
-  "text": "Profile probe: this saved C scores 2783 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 4963 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796666553.269065,
-  "score_before": 4963,
-  "score_after": 2783
- },
- {
   "function": "func_802482B0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7447 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 39408 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14596,14 +14572,6 @@
   "created_at": 1796666380.00398,
   "score_before": 1905,
   "score_after": 337
- },
- {
-  "function": "func_8023288C",
-  "text": "Profile probe: this saved C scores 2783 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 4963 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796666553.269065,
-  "score_before": 4963,
-  "score_after": 2783
  },
  {
   "function": "func_802482B0",
@@ -30847,14 +30815,6 @@
   "score_after": 13843
  },
  {
-  "function": "func_8023288C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled in this session. The saved best C is garbled (lost newlines, mixed/unreachable branches, uses temp_ft2 before assignment, 'do {...} while(0)' wrapper, `if (temp_fa0_3 >= 0)` int compare on float), so its 4963/2783 scores are not a good base. Function is ~405 insns, float-heavy with many s16 stores and 0.5f round-to-nearest pattern ((x*y)>=0 ? x+0.5f : x-0.5f) then (s16)(s32). Next step: write a clean C rewrite from the assembly with the arithmetic order preserved (the rounding helper pattern repeats many times; consider a static inline-free helper macro), starting with the first branch arm (arg8 == D_80255180 block) and compile it alone before the rest.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796796616.437958,
-  "score_before": 2388,
-  "score_after": 2388
- },
- {
   "function": "func_80219500",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this session. The m2c draft is not usable as-is: it has a goto into a do/while (loop_19 / block_29) mixed with a do-while over the arg7 record list, an invalid `*(D_8025C39C + ...)` deref (D_8025C39C is s32, needs a cast), and `var_a0 = D_80000000` incompatible pointer. Frame target 0x150 (ra at 0x64, s0-s7/fp saved at 0x40-0x68, a2/a3 spilled at 0x158/0x15c); draft 0x160. Next step: rewrite the record loop from the assembly with a plain while loop and fixed signed/unsigned casts on the 0xB8000000 / 0x04000000 opcode tests, then compile and read the frame size before register work.",
   "by": "api-claude-haiku-5-5-20",
@@ -39548,14 +39508,6 @@
   "created_at": 1796821531.4819431,
   "score_before": 13843,
   "score_after": 13843
- },
- {
-  "function": "func_8023288C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: stopping for effort budget. The candidate C is garbled (lost newlines, `do { ... } while (0)` wrappers, unreachable/mixed branches, `temp_ft2` read before assignment, and `temp_fa0_3 >= 0` int compare on a float). Its 'D_80255180' undefined error needs `extern f32 D_80255180;` in the shared header or a file-level declaration. Best known: 2388 (saved); the 2783 probe was under ido-5.3. Next step: rewrite cleanly from the target assembly (three branches by sign of arg8 and position of temp_fa0_3 vs arg6/arg5), then try_compiler under ido-5.3 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796821539.605325,
-  "score_before": 2388,
-  "score_after": 2388
  },
  {
   "function": "func_80219500",
@@ -50560,14 +50512,6 @@
   "score_after": 13843
  },
  {
-  "function": "func_8023288C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released on the low effort budget. Current saved C (candidate d8a7c24e) is a broken m2c draft (text is mangled: several statements run together on one line, `sp0 = temp_ft2;` uses an uninitialised temp, `if (temp_fa0_3 >= 0)` compares a float with an int, `goto`-free but a broken else-if chain, and `D_80255180` is referenced but undeclared in the header of the other revision). Profile probe: under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 2783 (ido-7.1 own profile 4963). Structure: a 2-axis clip of a segment (arg3..arg8 = endpoints, arg6/arg5 = bounds, arg11/arg12 = scale factors) writing three s16 outputs arg0 (*arg0 = clipped start, -1 for none), arg1 (end), arg2 (flag). Rewrite it cleanly from the target: 3 branches on the sign of (arg8*arg3+arg7) relative to arg6 and arg5, with a 0.5-round-to-nearest helper pattern ((x>=0)? x+0.5 : x-0.5) repeated. Next step: rebuild with clean if/else from the target asm, then match the frame size (0x... ) before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849349.834769,
-  "score_before": 945,
-  "score_after": 945
- },
- {
   "function": "func_80219500",
   "text": "Not matched. This session I only read the work packet and the first ~50 asm lines, plus one rewrite attempt that failed to compile (M2C_UNK typedef not in the shared header, so use s32). That rewrite also dropped the real per-record loop body, so it is not a usable base. The m2c draft's loop has the goto/do-while mess described in the earlier handoffs. Structure to rebuild by hand: prologue calls func_8022A2F0(&sp110, arg6) and func_8022A4F4 twice; then a branch on arg8[0x11]&2 (calls func_80219B84 and returns -1 on 0); then a branch on &4. The &4 path fills sp98[16] with -1, loops over arg7's records (16-byte stride, count at arg7[4]), and dispatches on the top byte of each word (0xB8000000, 0x04000000, else calls func_80215AA8). Next step: write the loop body directly from the asm (get_assembly page starting at line 52), not from the m2c draft. Consider the ido-5.3 profile noted in the brief, which scored 21884.",
   "by": "api-claude-haiku-5-5-20",
@@ -55347,14 +55291,6 @@
   "score_after": 13843
  },
  {
-  "function": "func_8023288C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget this session. The saved C is a broken m2c draft (it does not compile: the `sp0 = temp_ft2;` line uses an undefined temp, the `if (temp_fa0_3 >= 0)` compares float to int, several statements run together, and `D_80255180` is undeclared). Rewrite from the assembly with clean if/else chains and a plain f32 temp set. Then compile and fix the frame and register differences. Not compiled in this session.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796865714.084555,
-  "score_before": 945,
-  "score_after": 945
- },
- {
   "function": "func_80219500",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget this session. The m2c draft is a 1668-byte record-parsing loop with goto block_29 and goto loop_19 crossing a do/while, an incompatible `var_a0 = D_80000000` assignment, and a deref of s32 D_8025C39C. Rebuild the loop by hand from the assembly, using a while loop with no gotos, and declare D_8025C39C and D_8025C3A0 as pointers or cast them. Target frame is 0x150. Not compiled in this session.",
   "by": "api-claude-haiku-5-5-20",
@@ -59715,15 +59651,6 @@
   "score_before": 13871,
   "score_after": 13843,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
- },
- {
-  "function": "func_8023288C",
-  "text": "Not matched. Compiles now at revision d39fd55dcb267424286c (score 945, 97.6%): removed the stray `sp0 = temp_ft2;` line that referenced an undefined temp. Remaining gap: frame 0x50 vs target 0x18 (the target has almost no stack locals; the only spills are a3 at 0x24 and the f32 temps), so the unused/extra locals (sp0, arg12_late, the many temp_* f32s) are the stack-size source. Removing arg12_late gives a compile error (it is still used in one branch: replacing it with arg12 scored 1647, worse). Next step: drop the `sp0` locals by rewriting the two `sp0 = ...; var_fv0 = sp0 - 0.5f` branches as inline expressions, and remove the extra declarations, then check the frame is 0x18 before tuning registers.\nRemoved the sp0 = temp_ft2 line; removed arg12_late (compile error) and replaced its use with arg12 (score 1647, worse).\nCompiles at 945 (97.6%); frame 0x50 vs target 0x18.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877013.1611211,
-  "score_before": 945,
-  "score_after": 945,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72b64714756669dbc50df0861bb6d59c249a75e10cec97bd37a1fc1ce42622a4"
  },
  {
   "function": "func_80219500",
@@ -67862,14 +67789,6 @@
   "score_after": 4241
  },
  {
-  "function": "func_8023288C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, ending early). Saved candidate revision d39fd55dcb267424286c compiles at score 945. Remaining gaps: frame 0x50 vs target 0x18 (target has almost no stack locals; the spills are a3 at 0x24 and f32 temps), so remove the unused locals (sp0, arg12_late, extra temp_* f32s) before touching registers. Next step: rewrite the body as clean if/else chains with plain f32 temps and recheck the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013625.623845,
-  "score_before": 945,
-  "score_after": 945
- },
- {
   "function": "func_80219500",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, ending early); no compile. Saved draft has goto block_29/goto loop_19 across a do/while, an invalid `var_a0 = D_80000000` assignment, and a deref of an s32 (gHitIdArray). Next step: rebuild the record loop from the assembly as a plain while loop with no gotos, declare gHitIdArray/gHitScoreArray/gHitPosArray as pointers, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -73723,14 +73642,6 @@
   "score_after": 4241
  },
  {
-  "function": "func_8023288C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, ending early); no compile on this claim. Saved revision d39fd55dcb267424286c compiles at 945. Remaining gap: frame 0x50 vs target 0x18. Remove the stray sp0 / arg12_late / extra temp_* f32 locals and the nested { { { } } } and do{}while(0) wrappers, then retry. Next step: compile once after removing the unused locals and check the stack diff first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033977.7384021,
-  "score_before": 945,
-  "score_after": 945
- },
- {
   "function": "func_80219500",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, ending early); no compile on this claim. Saved best 22798 (ido-7.1), 21884 under ido-5.3. Draft has goto block_29 / goto loop_19 across a do/while, an invalid var_a0 = (M2C_UNK*)0x80000000 assignment, and a deref of s32 gHitIdArray (compile error at 'gHitIdArray + (var_s1_2*4)'). Frame 0x158 vs target 0x150. Next step: declare gHitIdArray as a pointer (e.g. extern s32 *), replace the gotos with a plain while loop, then compile under ido-7.1.",
   "by": "api-claude-haiku-5-5-20",
@@ -77048,14 +76959,6 @@
   "score_after": 4241
  },
  {
-  "function": "func_8023288C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget; ending). Saved revision d39fd55dcb267424286c compiles at 945. Remaining gap: frame 0x50 vs target 0x18. Next step: remove the stray sp0 / arg12_late / extra temp_* f32 locals and the nested {{{ }}} and do{}while(0) wrappers, compile once, then retry the stack-frame mismatch before touching register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041718.4506922,
-  "score_before": 945,
-  "score_after": 945
- },
- {
   "function": "func_80219500",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget; ending). Saved draft does not compile: goto block_29 / goto loop_19 across a do/while, invalid 'var_a0 = (M2C_UNK*)0x80000000' and a deref of s32 gHitIdArray (cfe error at '*(gHitIdArray + (var_s1_2*4))'; declare gHitIdArray/gHitScoreArray/gHitPosArray as pointers e.g. s32 *). Next step: rebuild the record loop (the 0x04000000 / 0xB8000000 command-word switch over sp98[16]) as a plain while loop with no gotos, then compile under ido-7.1 and compare the frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -77971,14 +77874,6 @@
   "created_at": 1797043384.733917,
   "score_before": 411,
   "score_after": 411
- },
- {
-  "function": "func_8023288C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget is used up, so I released without a compile. Nothing new verified. Saved revision d39fd55dcb267424286c compiles at 945, with a frame of 0x50 vs target 0x18. The draft has stray sp0, arg12_late and extra temp_* f32 locals, plus nested {{{ }}} and do{}while(0) wrappers. Next step: strip those from the saved revision, compile once, then fix the frame size to 0x18 before touching the operand order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043390.8536499,
-  "score_before": 945,
-  "score_after": 945
  },
  {
   "function": "func_80219500",
@@ -96223,14 +96118,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
  },
  {
-  "function": "func_8023288C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so it isn't held. The inherited draft is syntactically broken (stray `sp0 = temp_ft2;` with temp_ft2 undeclared, unbalanced braces, `arg12_late` used before a clean definition, and a `do{}while(0)` wrapper). Saved best d39fd55dcb267424286c compiles at 945 with frame 0x50 vs target 0x18. Next step: rewrite cleanly with no wrappers, declare all temporaries once, compile once, then fix the stack frame size first.",
-  "by": "claude-haiku-61",
-  "created_at": 1797288548.33091,
-  "score_before": 945,
-  "score_after": 945
- },
- {
   "function": "func_80205FA0",
   "text": "Not matched. Best stays 6249 (rev 8c5ecb84e22f9d7ed2b0, ido-7.1). Tried: replacing (&temp_fv1)[0] with temp_fv1 -> 6868 (worse, rev ee1e25f44e6cf4888804, not saved). Frame is -0xd8 vs target -0xa8 (48 bytes too big); the sp80[7] float array plus the M2C_BITS_F32 hack in the else branch are likely the cause. compile reports m2c_bits as unknown symbol: that hack must be removed before the linker is happy. Next step: remove M2C_BITS_F32 / m2c_bits use (cast spA0 directly or drop that call), then try shrinking sp80 or the sp74 array to reach the 0xa8 frame before touching registers.",
   "by": "claude-haiku-61",
@@ -103204,15 +103091,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
  },
  {
-  "function": "func_8023288C",
-  "text": "claude-haiku-61: Cannot get closer in this run. The fix needs a full body rewrite (only sp0 and var_fv0 as f32 locals, other temps inlined, nested {{{ }}} and do{}while(0) stripped), and the tooling found no local repairs for the stack. Score 945 at 81b4d2d1f8e4581af678 (removed the undeclared sp0 = temp_ft2 line, which compiles). Target frame 0x18 vs candidate 0x50; the 0x38 gap equals 14 declared f32 locals. Next step: rewrite the body with only sp0 and var_fv0 as f32 locals and compile once to check the frame reads 0x18 before changing control flow.\ntry_local_repairs compare with stack_padding and spill_normalization: no applicable repairs\nscore 945 unchanged; frame 0x50 vs target 0x18",
-  "by": "claude-haiku-61",
-  "created_at": 1797392165.144255,
-  "score_before": 945,
-  "score_after": 945,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72b64714756669dbc50df0861bb6d59c249a75e10cec97bd37a1fc1ce42622a4"
- },
- {
   "function": "func_80219500",
   "text": "Not matched. Cleaned rewrite without the loops scored 32322 (stub, 180 of 417 target instructions), worse than saved best 20727. Cannot get closer in this session without rebuilding the full body: target has frame 0x150, a 16-word sp98 table filled in a loop, nested loops over arg7 entries (stride 0x10) with 0x04000000 / 0xB8000000 opcode branches. Settled: gHitQueryCapacity is u16 but func_80231C58 takes u16*, so `&gHitQueryCapacity` gives an incompatible-pointer warning (declare it as s32 or cast). gHitIdArray/gHitScoreArray/gHitPosArray work as s32 with `*(s32 *)(x + off)`.\nCleaned rewrite dropping the sp98 loops and the opcode dispatch\nScored 32322 (stub, 180 of 417 instructions); worse than saved best 20727",
   "by": "claude-haiku-61",
@@ -107462,15 +107340,6 @@
   "score_before": 13274,
   "score_after": 13274,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
- },
- {
-  "function": "func_8023288C",
-  "text": "Releasing early, with reason: this session's effort budget is spent. Not matched. Revision 81b4d2d1f8e4581af678 (removed the broken `sp0 = temp_ft2;` line so it compiles) scores 945 (97.6%). The remaining gap is the frame: the target is 0x18, the candidate 0x50, and the 0x38 difference matches about 14 declared f32 temp locals. Next step: remove the temp_* f32 declarations (inline temporaries into expressions, keeping only sp0 and var_fv0), recompile once to see whether the frame drops to 0x18, then change control flow. Also strip the nested { { { } } } and do{}while(0) wrappers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407247.640496,
-  "score_before": 945,
-  "score_after": 945,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72b64714756669dbc50df0861bb6d59c249a75e10cec97bd37a1fc1ce42622a4"
  },
  {
   "function": "func_80219500",
@@ -123655,15 +123524,6 @@
   "score_after": 1137
  },
  {
-  "function": "func_8023288C",
-  "text": "aero-475: prove_chain 945->889 (ido_float_literal_mul_comma_rhs) ->343 (outer_local_reuse) ->293 (arm_private_rename); saved 293. Remaining: frame 0x50 vs target 0x18 (14 f32 locals each take a 4-byte home; removing any single unused local scores 343, so the saved best is scaffolded). Needs a faithful rewrite from scratch with ~6 locals; no more prove_chain children improve (1688 judged). Source has scaffolding (uninitialised temp_ft2, do-while(0), (0,1.0f)).",
-  "by": "manual-557e7c81019f4871",
-  "created_at": 1797949225.806482,
-  "score_before": 293,
-  "score_after": 293,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:72b64714756669dbc50df0861bb6d59c249a75e10cec97bd37a1fc1ce42622a4"
- },
- {
   "function": "initMotorPak",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: I read the target (frame with a 0x60-byte local area; sets arg1+0, +4, +8, +0x65 via a1; zero-fill/0x80 loop over the local at sp+0x40..0x60 using a3=0x80 with sb at -1(v0); calls func_80246660(arg2,0x400,&local) and retries with (arg0,arg2,(s32*)0x400,...) when result==2; then func_80245710; checks local byte at sp+0x5F == 0x80, then fills D_802873F0/D_80287410 table in 4-stride loop, then func_8024A940 calls). The machine draft references D_802873F0, D_80287410, D_802872F0 which are not declared in the shared header, so it does not compile as-is; declare them (extern s32/u8 as appropriate) first, and rewrite the draft with the real argument order of func_80246660 (5 args: s32, s32, s32*, void*, s32 \u2014 the draft's cast of 0x400 to a pointer is wrong).",
   "by": "api-claude-haiku-5-5-20",
@@ -132051,5 +131911,154 @@
   "score_before": 5455,
   "score_after": 0,
   "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:1a83d1e8298a594383ed02a06c4755c8e4242a64ab471a91d35d8acab4bf336a"
+ },
+ {
+  "function": "func_8023288C",
+  "text": "Profile probe: this saved C scores 2783 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 5213 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474292.434617,
+  "score_before": 5213,
+  "score_after": 2783
+ },
+ {
+  "function": "func_8023288C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Measured under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 2783 (93%). The ido-7.1 own-profile score is 5213. Main structural gap: target frame is 0x18 (no real locals, only the arg spill slots at 0x24..0x44 in the caller area) but the candidate's frame is 0x78 because of the `f32 sp0` local and many temporaries that are spilled. Also the C itself is garbled in places (the `else if` after `if (arg8 == 0.0f)` and `if (temp_fa0_3 >= 0)` with int compare, and `temp_ft2` used before assignment via sp0), so the control flow should be rewritten cleanly from the asm first. Target uses 0x24/0x28..0x38 for the args and 0x43 for arg10 (lbu). Next step: remove sp0 and every spill local (use the float temps inline in each branch), keep the 2 branch structures (c.eq.s on arg8 against D_80255180 first), then re-measure the frame size under ido-5.3 before touching registers. Not worked further this session.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659046.32036,
+  "score_before": 2783,
+  "score_after": 2783
+ },
+ {
+  "function": "func_8023288C",
+  "text": "Profile probe: this saved C scores 2783 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 4963 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796666553.269065,
+  "score_before": 4963,
+  "score_after": 2783
+ },
+ {
+  "function": "func_8023288C",
+  "text": "Profile probe: this saved C scores 2783 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 4963 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796666553.269065,
+  "score_before": 4963,
+  "score_after": 2783
+ },
+ {
+  "function": "func_8023288C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled in this session. The saved best C is garbled (lost newlines, mixed/unreachable branches, uses temp_ft2 before assignment, 'do {...} while(0)' wrapper, `if (temp_fa0_3 >= 0)` int compare on float), so its 4963/2783 scores are not a good base. Function is ~405 insns, float-heavy with many s16 stores and 0.5f round-to-nearest pattern ((x*y)>=0 ? x+0.5f : x-0.5f) then (s16)(s32). Next step: write a clean C rewrite from the assembly with the arithmetic order preserved (the rounding helper pattern repeats many times; consider a static inline-free helper macro), starting with the first branch arm (arg8 == D_80255180 block) and compile it alone before the rest.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796796616.437958,
+  "score_before": 2388,
+  "score_after": 2388
+ },
+ {
+  "function": "func_8023288C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: stopping for effort budget. The candidate C is garbled (lost newlines, `do { ... } while (0)` wrappers, unreachable/mixed branches, `temp_ft2` read before assignment, and `temp_fa0_3 >= 0` int compare on a float). Its 'D_80255180' undefined error needs `extern f32 D_80255180;` in the shared header or a file-level declaration. Best known: 2388 (saved); the 2783 probe was under ido-5.3. Next step: rewrite cleanly from the target assembly (three branches by sign of arg8 and position of temp_fa0_3 vs arg6/arg5), then try_compiler under ido-5.3 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796821539.605325,
+  "score_before": 2388,
+  "score_after": 2388
+ },
+ {
+  "function": "func_8023288C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released on the low effort budget. Current saved C (candidate d8a7c24e) is a broken m2c draft (text is mangled: several statements run together on one line, `sp0 = temp_ft2;` uses an uninitialised temp, `if (temp_fa0_3 >= 0)` compares a float with an int, `goto`-free but a broken else-if chain, and `D_80255180` is referenced but undeclared in the header of the other revision). Profile probe: under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 2783 (ido-7.1 own profile 4963). Structure: a 2-axis clip of a segment (arg3..arg8 = endpoints, arg6/arg5 = bounds, arg11/arg12 = scale factors) writing three s16 outputs arg0 (*arg0 = clipped start, -1 for none), arg1 (end), arg2 (flag). Rewrite it cleanly from the target: 3 branches on the sign of (arg8*arg3+arg7) relative to arg6 and arg5, with a 0.5-round-to-nearest helper pattern ((x>=0)? x+0.5 : x-0.5) repeated. Next step: rebuild with clean if/else from the target asm, then match the frame size (0x... ) before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849349.834769,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "func_8023288C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget this session. The saved C is a broken m2c draft (it does not compile: the `sp0 = temp_ft2;` line uses an undefined temp, the `if (temp_fa0_3 >= 0)` compares float to int, several statements run together, and `D_80255180` is undeclared). Rewrite from the assembly with clean if/else chains and a plain f32 temp set. Then compile and fix the frame and register differences. Not compiled in this session.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796865714.084555,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "func_8023288C",
+  "text": "Not matched. Compiles now at revision d39fd55dcb267424286c (score 945, 97.6%): removed the stray `sp0 = temp_ft2;` line that referenced an undefined temp. Remaining gap: frame 0x50 vs target 0x18 (the target has almost no stack locals; the only spills are a3 at 0x24 and the f32 temps), so the unused/extra locals (sp0, arg12_late, the many temp_* f32s) are the stack-size source. Removing arg12_late gives a compile error (it is still used in one branch: replacing it with arg12 scored 1647, worse). Next step: drop the `sp0` locals by rewriting the two `sp0 = ...; var_fv0 = sp0 - 0.5f` branches as inline expressions, and remove the extra declarations, then check the frame is 0x18 before tuning registers.\nRemoved the sp0 = temp_ft2 line; removed arg12_late (compile error) and replaced its use with arg12 (score 1647, worse).\nCompiles at 945 (97.6%); frame 0x50 vs target 0x18.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877013.1611211,
+  "score_before": 945,
+  "score_after": 945,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72b64714756669dbc50df0861bb6d59c249a75e10cec97bd37a1fc1ce42622a4"
+ },
+ {
+  "function": "func_8023288C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, ending early). Saved candidate revision d39fd55dcb267424286c compiles at score 945. Remaining gaps: frame 0x50 vs target 0x18 (target has almost no stack locals; the spills are a3 at 0x24 and f32 temps), so remove the unused locals (sp0, arg12_late, extra temp_* f32s) before touching registers. Next step: rewrite the body as clean if/else chains with plain f32 temps and recheck the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013625.623845,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "func_8023288C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, ending early); no compile on this claim. Saved revision d39fd55dcb267424286c compiles at 945. Remaining gap: frame 0x50 vs target 0x18. Remove the stray sp0 / arg12_late / extra temp_* f32 locals and the nested { { { } } } and do{}while(0) wrappers, then retry. Next step: compile once after removing the unused locals and check the stack diff first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033977.7384021,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "func_8023288C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget; ending). Saved revision d39fd55dcb267424286c compiles at 945. Remaining gap: frame 0x50 vs target 0x18. Next step: remove the stray sp0 / arg12_late / extra temp_* f32 locals and the nested {{{ }}} and do{}while(0) wrappers, compile once, then retry the stack-frame mismatch before touching register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041718.4506922,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "func_8023288C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget is used up, so I released without a compile. Nothing new verified. Saved revision d39fd55dcb267424286c compiles at 945, with a frame of 0x50 vs target 0x18. The draft has stray sp0, arg12_late and extra temp_* f32 locals, plus nested {{{ }}} and do{}while(0) wrappers. Next step: strip those from the saved revision, compile once, then fix the frame size to 0x18 before touching the operand order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043390.8536499,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "func_8023288C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so it isn't held. The inherited draft is syntactically broken (stray `sp0 = temp_ft2;` with temp_ft2 undeclared, unbalanced braces, `arg12_late` used before a clean definition, and a `do{}while(0)` wrapper). Saved best d39fd55dcb267424286c compiles at 945 with frame 0x50 vs target 0x18. Next step: rewrite cleanly with no wrappers, declare all temporaries once, compile once, then fix the stack frame size first.",
+  "by": "claude-haiku-61",
+  "created_at": 1797288548.33091,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "func_8023288C",
+  "text": "claude-haiku-61: Cannot get closer in this run. The fix needs a full body rewrite (only sp0 and var_fv0 as f32 locals, other temps inlined, nested {{{ }}} and do{}while(0) stripped), and the tooling found no local repairs for the stack. Score 945 at 81b4d2d1f8e4581af678 (removed the undeclared sp0 = temp_ft2 line, which compiles). Target frame 0x18 vs candidate 0x50; the 0x38 gap equals 14 declared f32 locals. Next step: rewrite the body with only sp0 and var_fv0 as f32 locals and compile once to check the frame reads 0x18 before changing control flow.\ntry_local_repairs compare with stack_padding and spill_normalization: no applicable repairs\nscore 945 unchanged; frame 0x50 vs target 0x18",
+  "by": "claude-haiku-61",
+  "created_at": 1797392165.144255,
+  "score_before": 945,
+  "score_after": 945,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72b64714756669dbc50df0861bb6d59c249a75e10cec97bd37a1fc1ce42622a4"
+ },
+ {
+  "function": "func_8023288C",
+  "text": "Releasing early, with reason: this session's effort budget is spent. Not matched. Revision 81b4d2d1f8e4581af678 (removed the broken `sp0 = temp_ft2;` line so it compiles) scores 945 (97.6%). The remaining gap is the frame: the target is 0x18, the candidate 0x50, and the 0x38 difference matches about 14 declared f32 temp locals. Next step: remove the temp_* f32 declarations (inline temporaries into expressions, keeping only sp0 and var_fv0), recompile once to see whether the frame drops to 0x18, then change control flow. Also strip the nested { { { } } } and do{}while(0) wrappers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407247.640496,
+  "score_before": 945,
+  "score_after": 945,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:72b64714756669dbc50df0861bb6d59c249a75e10cec97bd37a1fc1ce42622a4"
+ },
+ {
+  "function": "func_8023288C",
+  "text": "aero-475: prove_chain 945->889 (ido_float_literal_mul_comma_rhs) ->343 (outer_local_reuse) ->293 (arm_private_rename); saved 293. Remaining: frame 0x50 vs target 0x18 (14 f32 locals each take a 4-byte home; removing any single unused local scores 343, so the saved best is scaffolded). Needs a faithful rewrite from scratch with ~6 locals; no more prove_chain children improve (1688 judged). Source has scaffolding (uninitialised temp_ft2, do-while(0), (0,1.0f)).",
+  "by": "manual-557e7c81019f4871",
+  "created_at": 1797949225.806482,
+  "score_before": 293,
+  "score_after": 293,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:72b64714756669dbc50df0861bb6d59c249a75e10cec97bd37a1fc1ce42622a4"
+ },
+ {
+  "function": "func_8023288C",
+  "text": "MATCHED (0). Scaffolding: empty if (arg5) {} before the redundant if (arg5 < b) arm (swaps f16/f18 priority), two unused f32 locals (frame pad 0x18), joined if-return lines (as1 ties). Rest is RND macro over repeated expressions with no named temps.",
+  "by": "manual-40f93e65676a4054",
+  "created_at": 1797997755.371601,
+  "score_before": 293,
+  "score_after": 0,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:72b64714756669dbc50df0861bb6d59c249a75e10cec97bd37a1fc1ce42622a4"
  }
 ]
