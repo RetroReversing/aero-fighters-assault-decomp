@@ -8462,15 +8462,6 @@
   "score_after": 20
  },
  {
-  "function": "func_802A1A30",
-  "text": "Best: rev e8f9ab4d4b1045a29437 (score 671, 91%; the repair-generated C from the claim with volatile arg2). Remaining diffs: (1) the volatile arg2 causes an extra `lbu $t2,0x43($sp)` reload (target has arg2 in $a2 and does `andi $t6,a2,0xff; move a2,t6`); removing volatile gives 952 (wrong register allocation: lbu t0, andi t6,t1). (2) stack: target frame 0x38 with sw a2->0x40, a3->0x44, sp2F (found index) at 0x2F; ours has frame 0x40-ish and idx at 0x33. (3) register order: target loads *arg1 into t1 and uses t0 as loop index. Tried: clean rewrite with local idx/res/found (2476, 2434, frame 0x40/register mismatch), `arg2 = arg2 & 0xFF` in place (2434). Structure of target: found-loop over arg0[i] (i = t0, u8), break with idx=t0 & found=t2=1; if found res=arg0[idx]; else if t0 < n: func_802A4C7C(&arg0[t0]); res=*p; if res==0 func_80231A24(D_80324990,4,arg4) else (*arg1)++; else func_80231A24(D_80324970,arg4,cnt+1,n) and (*arg3)++; res=0. Next step: keep volatile arg2 but drop the separate __repair_phase_temp_t6 (use `arg2 = arg2 & 0xFF` after the volatile read) to try to remove the extra stack reload while keeping the 671 allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796640567.2776818,
-  "score_before": 671,
-  "score_after": 671,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
- },
- {
   "function": "func_802A1CA0",
   "text": "Sibling of func_802A1A30 (same loop shape; offset 0x1891 instead of 0x18; callee func_802A4D64). Best here: rev 3bb37dd9eac5be3d2e0f, score 671 (91.1%) using the 1A30 repair-generated source with the names/offset swapped. Same remaining diff as 1A30: volatile arg2 causes an extra `lbu $t2,0x43($sp)` and `andi t6,t0,0xff` instead of target's `andi t6,a2,0xff; move a2,t6` (target keeps arg2 in $a2, and the frame is 0x38 with a2/a3 homes at 0x40/0x44). ido-5.3 gives 686 (worse, frame 0x50). Non-volatile arg2 gives 952. Next step: see func_802A1A30 handoff: try removing __repair_phase_temp_t6 and using `arg2 = arg2 & 0xFF` directly while keeping volatile.",
   "by": "api-claude-haiku-5-5-20",
@@ -19708,14 +19699,6 @@
   "score_after": 1250
  },
  {
-  "function": "func_802A1A30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Inherited best 661 under own profile; the ido-5.3 -O2 variant scored 646 (not exact). Next step: try_compiler on the inherited C with ido-5.3 flags, then rewrite the arg2 handling as in the target (andi t6,a2,0xff; move a2,t6) without a volatile qualifier, which the notes say changes register allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796693188.624054,
-  "score_before": 661,
-  "score_after": 661
- },
- {
   "function": "func_802A1CA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Sibling of func_802A1A30 with the same arg2/volatile register issue (target andi t6,a2,0xff; move a2,t6). Inherited best 650. Next step: apply the same fix as for 1A30 (remove volatile, express the masked arg2 as a separate temp moved back into the argument register), checking with try_compiler under ido-5.3 -O2 first.",
   "by": "api-claude-haiku-5-5-20",
@@ -23880,14 +23863,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
  },
  {
-  "function": "func_802A1A30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Checked the handoff: try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the inherited C gives 646 (91.5%), not exact. Remaining diff is register allocation in the first loop (target: lbu t1 from a1, andi t6=a2&0xff then move a2,t6; loop counter t0 with sll t7,t0,2 / addu t8 / lw v1; beql/bnel on v1 and 0x18(v1)) plus the extra lbu $t2,0x43($sp) reload caused by volatile arg2. Not attempted further in this claim. Next step: write a fresh clean C for the loop with arg2 as a plain u8 and assign `arg2 = (u8)arg2` style masking to get the andi/move pair, then judge under ido-5.3 with try_compiler.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796769135.407186,
-  "score_before": 661,
-  "score_after": 661
- },
- {
   "function": "func_802A1CA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this claim. Same shape as func_802A1A30 (sibling): remaining diff is the volatile/arg2 register handling (target andi t6,a2,0xff then move a2,t6; the current C takes arg2 through __repair_home2 and gets an extra stack reload). Next step: apply the same clean rewrite worked out for func_802A1A30 (plain u8 arg2, masked temp moved back), judged under ido-5.3 -O2 with try_compiler.",
   "by": "api-claude-haiku-5-5-20",
@@ -27871,15 +27846,6 @@
   "created_at": 1796784436.223967,
   "score_before": 1250,
   "score_after": 1250
- },
- {
-  "function": "func_802A1A30",
-  "text": "Did not improve on the inherited best (661, own profile; 646 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Tried this session: (a) removing `volatile` from arg2 in the signature on rev 868da65f3f913028a31b: score 946 (worse); (b) also adding `arg2 = __repair_phase_temp_t6;` after the andi: 1116 (worse); (c) a rewritten ido-5.3 version with u8 arg2, `arg2 = arg2 & 0xFF` at top and locals reordered: 906, with target frame 0x38 vs 0x58 (frame wrong). Under the inherited C the frame and stack offsets already match except the sw a2/a3 homes; the remaining diff is the first loop's register allocation (target: lbu t1 = *arg1 bound, andi t6,a2,0xff; move a2,t6; loop counter t0; sll t7,t0,2; lw v1; beql v1; sb t0 to 0x2f(sp)). Next step: keep the volatile version, and try expressing the loop counter as a separate u8 var declared before the bound temp (so t0 is the counter and t1 holds *arg1), then compile_patch the `andi $t6, a2` temp to be assigned into arg2 via `arg2 = (u8)(arg2 & 0xFF)` only after the loop starts.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796784483.054348,
-  "score_before": 661,
-  "score_after": 661,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
  },
  {
   "function": "func_802A1CA0",
@@ -36760,14 +36726,6 @@
   "score_after": 1250
  },
  {
-  "function": "func_802A1A30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile made. Inherited C is repair-polluted (goto/label wrappers, volatile arg2). Best 661 under its own profile, 646 under ido-5.3 (not exact). Prior attempts: removing volatile from arg2 gave 946; adding an extra arg2 reassignment gave 1116. Remaining diff is register allocation in the first loop: target does lbu t1 from a1, andi t6 = a2&0xff then move a2,t6; loop counter in t0 with sll t7,t0,2 / addu t8 / lw v1; beql/bnel on v1. Next step: a clean rewrite of the first loop (scan arg0[0..n) for a non-null entry with byte at +0x18 == 0) in ido-5.3 -O2 -mips2 flags, then compare the loop shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811212.613611,
-  "score_before": 661,
-  "score_after": 661
- },
- {
   "function": "func_802A1CA0",
   "text": "Not matched. Saved best 650 (rev 281985..., uses int *__repair_home2=&arg2 and a register-u8 sp2F hack; frame 0x50 vs target 0x38). Clean rewrite (plain u8 loop vars, lim = arg2 & 0xFF; arg2 = lim; func_80231A24(D_80324A00, arg4, n+1, arg2) in the no-slot branch) scores 1345-1359: remaining diff is the stack homes. Target prologue stores raw a2 at 0x40 and a3 at 0x44 BEFORE the lbu of *arg1 (a2 home is the raw arg, then andi t6,a2,0xff; move a2,t6). Forcing homes with &arg2 / &arg3 pointer locals gives frame 0x40 and 1432 (worse). Found index sp2F sits at 0x2F (a stack u8 local), which the clean version does not reproduce (it lands at 0x35). Next step: find a declaration pattern that makes IDO spill raw arg2 and arg3 to their caller homes at entry with frame 0x38 and keeps the found index as a u8 stack local at 0x2F; the sibling funcs func_802A1A30 and func_802A3AF0 share this shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -37109,15 +37067,6 @@
   "score_before": 2265,
   "score_after": 2265,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
- },
- {
-  "function": "func_802A1A30",
-  "text": "Best 661 (91.3%) at rev 391c29e62829be0be9e8 (own profile). Remaining diff is register allocation and one extra stack load: target loads lbu $t1,(a1) into t1 and keeps the loop counter in t0; mine loads into t0, adds an extra lbu 0x43($sp) (the volatile arg2 reload) and uses a2 for the counter. try_local_repairs (6 families): entry_copy_cse_barrier, single_use_inline, branch_polarity, else_arm_copy_split, branch_local_ptr_split, array_address_rebase: none beat 661 (1156-1846 or compile errors). Next step: restructure the arg2 read so it is one andi from the volatile load, and compare under ido-5.3 (646 there, recorded); the saved C is the best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796812311.4289541,
-  "score_before": 661,
-  "score_after": 661,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
  },
  {
   "function": "func_802A1CA0",
@@ -46230,14 +46179,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
  },
  {
-  "function": "func_802A1A30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: inherited C is repair-polluted (goto/label wrappers, volatile arg2, undefined D_ symbols in the compile error). Best recorded 661 under own profile (rev 391c29e62829be0be9e8), 646 under ido-5.3. Remaining diff per prior notes: register allocation (target loads lbu t1,(a1) into t1 and keeps the loop counter in t0; ours loads into t0 and adds an extra arg2 reload from 0x43($sp)). Next step: start from rev 391c29e62829be0be9e8, remove the volatile on arg2 only as a test, and write the loop as a plain for over arg1's count with the counter declared before the pointer temp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837193.2649422,
-  "score_before": 661,
-  "score_after": 661
- },
- {
   "function": "func_802A1CA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending session for budget). Inherited C is repair-polluted: the int *__repair_home2 = &arg2 line forces a stack home (frame 0x50 vs target 0x38). Best 650 at rev 281985adff1589ac7143 (own profile). Next step: drop the address-taken arg2 by making arg2 a plain s32 copy with lim = arg2 & 0xFF, then compare the prologue stores (target keeps raw a2 at 0x40 and a3 at 0x44 before the lbu of *arg1). Same family as func_802A1A30.",
   "by": "api-claude-haiku-5-5-20",
@@ -48318,14 +48259,6 @@
   "score_before": 2265,
   "score_after": 2265,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
- },
- {
-  "function": "func_802A1A30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth this session (context budget). Target (from asm): loop over arg0 pointer array (lw t8 = arg0[t0*4]), tests element non-null and byte at +0x18 == 0 (bnel/beql), sets sb t0 -> 0x2F(sp) and t2=1 on hit; post-loop branch on t2, then func_80231A24(D_80324970, arg4, n+1) and *arg3 += 1 path, else func_802A4C7C(&arg0[t0]) and *arg1 += 1 path with D_80324990. Current C is repair-polluted (goto/dummy labels, volatile arg2, undefined D_ symbols); best 661 at rev 391c29e62829be0be9e8. Next step: write a clean version from the asm (no goto/labels, sp2F as a plain u8 local, arg2 as plain u8), then match register allocation (target loads lbu t1,(a1) into t1 and keeps the loop counter in t0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796841172.048523,
-  "score_before": 661,
-  "score_after": 661
  },
  {
   "function": "func_802A1CA0",
@@ -53272,14 +53205,6 @@
   "score_before": 2265,
   "score_after": 2265,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
- },
- {
-  "function": "func_802A1A30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping here to stay within the effort budget. Inherited C is repair-polluted (goto/dummy labels, volatile arg2, undefined D_80324970/D_80324990 in the compile error). Best known 646 under ido-5.3 (661 under own profile). Next step: rewrite cleanly from the asm (loop over arg0 pointer array, test non-null and byte at +0x18 == 0, sb t0 to 0x2F(sp), post-loop branch on t2) with the extern data declared as proper symbols, then compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852390.292444,
-  "score_before": 661,
-  "score_after": 661
  },
  {
   "function": "func_802A1CA0",
@@ -82178,15 +82103,6 @@
   "score_after": 1250
  },
  {
-  "function": "func_802A1A30",
-  "text": "Rewrote C cleanly from asm (loop over s32 *arg0[i], test non-null and byte 0x18==0, break with found_i; else post-loop branches on i>=limit calling func_80231A24(D_80324970,arg4,count+1,limit)+(*arg3)++, else func_802A4C7C(&arg0[i],arg1) then ret=arg0[i], zero -> func_80231A24(D_80324990,4,arg4), nonzero -> (*arg1)++). Own profile score 1764: control flow roughly right but frame is 0x40 vs target 0x38 (target spills a2/a3 at 0x40/0x44 and uses slots 0x24,0x2F,0x30,0x3C), and register allocation differs (target count in t1, i in t0, ret in t3). ido-5.3 gives 2304. Making limit volatile/`volatile unsigned char arg2` raised it to 2369-2898. Saved best remains 646 (ido-5.3, inherited repair-polluted C) / 661 own profile. Next step: start from the saved_best C and fix frame size first: try declaring locals so total frame is 0x38 (e.g. make the saved sp2F a u8 declared after an s32 sp24 pointer temp), and keep the one-break loop with the i++ only on non-found paths.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076645.8742359,
-  "score_before": 661,
-  "score_after": 661,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
- },
- {
   "function": "func_802A1CA0",
   "text": "Sibling of func_802A1A30 (same code shape; only difference is the byte test at +0x1891 instead of +0x18, as in the asm). Clean rewrite (s32 *arg0, u8 *arg1, s32 arg2, ...; limit = arg2 & 0xFF) scores 2572; with explicit sp2F/sp30/sp24 locals 2252; dropping the arg2 reassignment and making arg2 volatile unsigned char gives 2034 (best this session, still far from inherited 650). Core issue: target frame is 0x38 with a2/a3 homes at 0x40/0x44 and no separate arg2 spill; our C always gets 0x40-0x48 frame and a2 spill at a different slot. Target has `andi t6,a2,0xff; or a2,t6,0` (limit kept in a2 register, not a new home). Next step: start from saved_best (650 inherited C with the address-taken arg2 hack), remove `int *__repair_home2 = &arg2;` and rely on the volatile arg2 signature plus `limit=arg2&0xFF`, then check frame size before touching register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -88014,15 +87930,6 @@
   "score_after": 1250
  },
  {
-  "function": "func_802A1A30",
-  "text": "Clean rewrite from asm (s32 *arg0 array loop over u8 i with do-while, found/fi, post-loop i<arg2 branch to func_802A4C7C(&arg0[i]) etc.) compiles at 1565; statement_slide variant gives 1225 (rev f7dcbecf73ca9f2cdc9f), both worse than saved best 661 (rev 1701fd0d94f9aa41bd28). Remaining diff is the stack frame: target 0x38 (saved a2/a3 at 0x40/0x44), ours 0x40, plus register allocation (target uses t0 for i, t1 for count; ours swaps). Local repairs tried: unused_parameter, statement_slide, entry_copy, signed_zero flip, kc_ const, found=i=0 chain. Next step: reduce locals by removing fi/found (e.g. compute found index with a goto out of loop) so the frame shrinks to 0x38, then re-check register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086290.315192,
-  "score_before": 661,
-  "score_after": 661,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
- },
- {
   "function": "drawControllerConfigMenu",
   "text": "Still unmatched; best stays 367 at rev 0f8532a6ef77bf80fa1e. Target keeps two separately computed end pointers live: fp = D130 + (s3<<2) via its own sll t0, and s7 = D130 + (s3<<2) via a second sll t9, so both are live across the loop (10 saved regs, frame 0x40). Candidate CSEs them into one register (9 saved regs, frame 0x38). Judged this session: separate end/end2 with different expression forms (&D130[s3] not valid C; (s32)&D130+var_s3*4; &D130+var_s3 for both) scored 367 or 913; using (u32) casts in compares or recomputing end2 inside the loop also gave 367 or 913. Lim (s5) and tgt (s6) are separate lui pairs and look right. Next step: find a source form that IDO will not CSE, e.g. computing end2 from a differently typed index (u8 vs s32 var_s3 widened at different points), or moving the end2 computation into the loop body before the second update_rgba so it is a distinct expression.",
   "by": "api-claude-haiku-5-5-20",
@@ -88400,14 +88307,6 @@
   "score_before": 2265,
   "score_after": 1450,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
- },
- {
-  "function": "func_802A1A30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the handoff; no new compile. Saved best 661 (rev 1701fd0d94f9aa41bd28) stays. Known: ido-5.3 profile scores 646 for the saved C (not exact). Remaining diff is the 0x38 vs 0x40 frame and register allocation (target saves a2/a3 at 0x40/0x44). Next step: from saved best, try declaring the sp2F/sp30 locals in a different order or removing the redundant sp30=0 double-store, and check the ido-5.3 profile with try_compiler before more source edits.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087227.627346,
-  "score_before": 661,
-  "score_after": 661
  },
  {
   "function": "checkSightLineHit",
@@ -93666,15 +93565,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10c07261323e8ccff51366329c625875c73f2f1475ecf8e5c24e54fc68c07f17"
  },
  {
-  "function": "func_802A1A30",
-  "text": "Releasing as stuck after 4 non-improving compiles: the best structural draft (rev 9fd28069bb43, 1189) is still below the saved 661, and the frame (0x38 target vs 0x40) did not move with `ret`/`found`/`n` changes. Next step: the single-pointer variant (one s32 *p used for both v and the call argument) to drop the extra 8-byte local.",
-  "by": "claude-haiku-60",
-  "created_at": 1797194682.771541,
-  "score_before": 661,
-  "score_after": 661,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
- },
- {
   "function": "setSlotColors",
   "text": "Releasing: the named-local rewrites (17365, 17595) make the candidate 170 insns vs 76 and add a frame plus an s-reg spill that the target does not have; the saved best 1250 is closer. Handoff is in the previous release note; next step is in that note.",
   "by": "claude-haiku-61",
@@ -94969,15 +94859,6 @@
   "score_before": 19,
   "score_after": 19,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a7ead9f1ab0af3ec6320bd070b98b4eca9624ee2d5ac4a087d7699358e883459"
- },
- {
-  "function": "func_802A1A30",
-  "text": "Early release, reason: the one remaining structural idea was tested. Dropping `volatile` on arg2 (rev 45c1da735f59318c0874) regressed to 946: the target's `move a2,t6` reuse does not appear, and the andi moved to the wrong operand. Best 661 (rev 1701fd0d94f9aa41bd28, 91.3%) keeps the volatile form. Remaining: target computes the masked count in t6 from a2 and moves it back into a2; the target's loop registers are t0/t2/t3 (ours a0/t2). Frame 0x38 vs 0x40. Next step: keep volatile, and try an s32 local `cnt = arg2 & 0xFF` used for the blez and loop, leaving arg2 untouched.",
-  "by": "claude-haiku-61",
-  "created_at": 1797204390.222734,
-  "score_before": 661,
-  "score_after": 661,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
  },
  {
   "function": "initEffectObj",
@@ -100441,14 +100322,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
  },
  {
-  "function": "func_802A1A30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 661 (rev 1701fd0d94f9aa41bd28) unchanged. I did not compile here: the saved draft is a repair-phase mess (goto dummy_label, unused temp_t6 assignments), and I could not derive a cleaner structure at low effort. Target: a loop over arg0 pointer table (4-byte entries, stride 4), first-entry test on *(entry+0x18)==0, then a call to func_802A4C7C and a func_80231A24 call on each path. Per prior notes: frame target 0x38 vs candidate 0x40; a2 is volatile and is masked into t6 then moved back into a2 in the target. Next step: rewrite from the assembly with one s32 *p for both the table walk and the call argument, keep the volatile on arg2, and set the masked count as a separate local before the loop.",
-  "by": "claude-haiku-61",
-  "created_at": 1797347848.729272,
-  "score_before": 661,
-  "score_after": 661
- },
- {
   "function": "func_802A24F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged so the next agent can take it fresh. Same family as func_802A1A30 (byte-test loop over arg0[] at +0x1305 with a func_802A5090 call on the else path); the m2c draft here has a 0x40 frame vs target 0x38. Next step: read get_assembly first and compare the spill of a2/a3 with the target's 0x40/0x44 slots before rewriting.",
   "by": "claude-haiku-61",
@@ -102796,15 +102669,6 @@
   "score_before": 1450,
   "score_after": 1450,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
- },
- {
-  "function": "func_802A1A30",
-  "text": "Not matched. Saved best 661 (rev 1701fd0d94f9aa41bd28) is still the best. This session I tried a clean plain-loop rewrite (found/idx/break, volatile u8 arg2 kept): it scored 2246 (rev d80dc865a34d56df65a4). Its differences: the target's a3 spill at 0x44(sp), the andi/move pair on a2, and the target's loop counter in t0 with the count in t1, which my version does not reproduce.\nclean plain-loop rewrite (found/idx/break, volatile u8 arg2 kept)\nscored 2246, worse than saved 661; missing a3 spill and the andi/move on a2 pair",
-  "by": "claude-haiku-61",
-  "created_at": 1797377653.688473,
-  "score_before": 661,
-  "score_after": 661,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
  },
  {
   "function": "func_802A1CA0",
@@ -107191,15 +107055,6 @@
   "score_before": 1450,
   "score_after": 1450,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
- },
- {
-  "function": "func_802A1A30",
-  "text": "Not matched. Best is 661 (rev 868da65f3f913028a31b, 91.3%): the saved draft with the volatile unsigned char arg2 kept and the undefined D_80324970/D_80324990 externs declared. Changing arg2 to plain s32 gave 961 (rev 420cd8abf97745a6d470), so keep volatile. Remaining diff: the target spills a2 at 0x40(sp) and a3 at 0x44(sp) and has an extra `andi t6,a2,0xff; move a2,t6` pair; my version spills a3 to 0x44 and reads 0x43(sp) with an extra lbu. Next step: from rev 868da65f3f913028a31b, express the a2 byte as a separate (u8) local used in the loop bound, so the spill at 0x40 is an s32 and no extra lbu is emitted.",
-  "by": "claude-haiku-61",
-  "created_at": 1797395882.686837,
-  "score_before": 661,
-  "score_after": 661,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
  },
  {
   "function": "findOrAllocPoolSlot",
@@ -113807,15 +113662,6 @@
   "score_before": 1450,
   "score_after": 1450,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5500b15c265281c1fe8e1e79c303d9ea6148b32674614c951f272642fbeadc6f"
- },
- {
-  "function": "func_802A1A30",
-  "text": "Not matched (claude-haiku-61, session 2). Saved best 661 stays best. My clean rewrites scored 4278-5198 (best of mine 4278 rev 664b311d21417a72799a via local repair variant 2). Verified from asm: frame 0x38; ra at 0x1c, s0 at 0x18 (arg0 copied to s0 at entry, used after calls); a2 spilled raw to 0x40 then andi'd into a2; a3 spilled to 0x44 and reloaded as arg3 after a call (*arg3 += 1); arg1 saved to 0x3c across func_802A4C7C; ptr &arg0[i] saved to 0x24; result saved to 0x30 across func_80231A24; found index byte at 0x2f. Loop: count=*arg1 (lbu), loop i with i=(i+1)&0xff, test (v!=0 && byte18==0) then break; after loop found => return arg0[idx]; else i<(u8)a2 => call func_802A4C7C(&arg0[i]) then v==0 -> func_80231A24(D_80324990,4,arg4) return 0, else *arg1+=1 return v; else func_80231A24(D_80324970,arg4,count+1), *arg3+=1, return 0. The frame is the main gap: my versions give 0x40/0x48 because they keep extra locals (base, result) live. Next step: keep only s0 (arg0), a1 (spilled at 0x3c), and the result variable live across the calls; drop `base` and `idx` as separate locals so only the 0x2f byte remains; then check whether the 0x30 spill comes from `result` carrying the v==0 value into the return.",
-  "by": "claude-haiku-61",
-  "created_at": 1797419563.244042,
-  "score_before": 661,
-  "score_after": 661,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
  },
  {
   "function": "func_802A1CA0",
@@ -132017,5 +131863,159 @@
   "created_at": 1797419886.478192,
   "score_before": 618,
   "score_after": 618
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "Best: rev e8f9ab4d4b1045a29437 (score 671, 91%; the repair-generated C from the claim with volatile arg2). Remaining diffs: (1) the volatile arg2 causes an extra `lbu $t2,0x43($sp)` reload (target has arg2 in $a2 and does `andi $t6,a2,0xff; move a2,t6`); removing volatile gives 952 (wrong register allocation: lbu t0, andi t6,t1). (2) stack: target frame 0x38 with sw a2->0x40, a3->0x44, sp2F (found index) at 0x2F; ours has frame 0x40-ish and idx at 0x33. (3) register order: target loads *arg1 into t1 and uses t0 as loop index. Tried: clean rewrite with local idx/res/found (2476, 2434, frame 0x40/register mismatch), `arg2 = arg2 & 0xFF` in place (2434). Structure of target: found-loop over arg0[i] (i = t0, u8), break with idx=t0 & found=t2=1; if found res=arg0[idx]; else if t0 < n: func_802A4C7C(&arg0[t0]); res=*p; if res==0 func_80231A24(D_80324990,4,arg4) else (*arg1)++; else func_80231A24(D_80324970,arg4,cnt+1,n) and (*arg3)++; res=0. Next step: keep volatile arg2 but drop the separate __repair_phase_temp_t6 (use `arg2 = arg2 & 0xFF` after the volatile read) to try to remove the extra stack reload while keeping the 671 allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796640567.2776818,
+  "score_before": 671,
+  "score_after": 671,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Inherited best 661 under own profile; the ido-5.3 -O2 variant scored 646 (not exact). Next step: try_compiler on the inherited C with ido-5.3 flags, then rewrite the arg2 handling as in the target (andi t6,a2,0xff; move a2,t6) without a volatile qualifier, which the notes say changes register allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796693188.624054,
+  "score_before": 661,
+  "score_after": 661
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Checked the handoff: try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the inherited C gives 646 (91.5%), not exact. Remaining diff is register allocation in the first loop (target: lbu t1 from a1, andi t6=a2&0xff then move a2,t6; loop counter t0 with sll t7,t0,2 / addu t8 / lw v1; beql/bnel on v1 and 0x18(v1)) plus the extra lbu $t2,0x43($sp) reload caused by volatile arg2. Not attempted further in this claim. Next step: write a fresh clean C for the loop with arg2 as a plain u8 and assign `arg2 = (u8)arg2` style masking to get the andi/move pair, then judge under ido-5.3 with try_compiler.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796769135.407186,
+  "score_before": 661,
+  "score_after": 661
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "Did not improve on the inherited best (661, own profile; 646 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Tried this session: (a) removing `volatile` from arg2 in the signature on rev 868da65f3f913028a31b: score 946 (worse); (b) also adding `arg2 = __repair_phase_temp_t6;` after the andi: 1116 (worse); (c) a rewritten ido-5.3 version with u8 arg2, `arg2 = arg2 & 0xFF` at top and locals reordered: 906, with target frame 0x38 vs 0x58 (frame wrong). Under the inherited C the frame and stack offsets already match except the sw a2/a3 homes; the remaining diff is the first loop's register allocation (target: lbu t1 = *arg1 bound, andi t6,a2,0xff; move a2,t6; loop counter t0; sll t7,t0,2; lw v1; beql v1; sb t0 to 0x2f(sp)). Next step: keep the volatile version, and try expressing the loop counter as a separate u8 var declared before the bound temp (so t0 is the counter and t1 holds *arg1), then compile_patch the `andi $t6, a2` temp to be assigned into arg2 via `arg2 = (u8)(arg2 & 0xFF)` only after the loop starts.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796784483.054348,
+  "score_before": 661,
+  "score_after": 661,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile made. Inherited C is repair-polluted (goto/label wrappers, volatile arg2). Best 661 under its own profile, 646 under ido-5.3 (not exact). Prior attempts: removing volatile from arg2 gave 946; adding an extra arg2 reassignment gave 1116. Remaining diff is register allocation in the first loop: target does lbu t1 from a1, andi t6 = a2&0xff then move a2,t6; loop counter in t0 with sll t7,t0,2 / addu t8 / lw v1; beql/bnel on v1. Next step: a clean rewrite of the first loop (scan arg0[0..n) for a non-null entry with byte at +0x18 == 0) in ido-5.3 -O2 -mips2 flags, then compare the loop shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811212.613611,
+  "score_before": 661,
+  "score_after": 661
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "Best 661 (91.3%) at rev 391c29e62829be0be9e8 (own profile). Remaining diff is register allocation and one extra stack load: target loads lbu $t1,(a1) into t1 and keeps the loop counter in t0; mine loads into t0, adds an extra lbu 0x43($sp) (the volatile arg2 reload) and uses a2 for the counter. try_local_repairs (6 families): entry_copy_cse_barrier, single_use_inline, branch_polarity, else_arm_copy_split, branch_local_ptr_split, array_address_rebase: none beat 661 (1156-1846 or compile errors). Next step: restructure the arg2 read so it is one andi from the volatile load, and compare under ido-5.3 (646 there, recorded); the saved C is the best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796812311.4289541,
+  "score_before": 661,
+  "score_after": 661,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: inherited C is repair-polluted (goto/label wrappers, volatile arg2, undefined D_ symbols in the compile error). Best recorded 661 under own profile (rev 391c29e62829be0be9e8), 646 under ido-5.3. Remaining diff per prior notes: register allocation (target loads lbu t1,(a1) into t1 and keeps the loop counter in t0; ours loads into t0 and adds an extra arg2 reload from 0x43($sp)). Next step: start from rev 391c29e62829be0be9e8, remove the volatile on arg2 only as a test, and write the loop as a plain for over arg1's count with the counter declared before the pointer temp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837193.2649422,
+  "score_before": 661,
+  "score_after": 661
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth this session (context budget). Target (from asm): loop over arg0 pointer array (lw t8 = arg0[t0*4]), tests element non-null and byte at +0x18 == 0 (bnel/beql), sets sb t0 -> 0x2F(sp) and t2=1 on hit; post-loop branch on t2, then func_80231A24(D_80324970, arg4, n+1) and *arg3 += 1 path, else func_802A4C7C(&arg0[t0]) and *arg1 += 1 path with D_80324990. Current C is repair-polluted (goto/dummy labels, volatile arg2, undefined D_ symbols); best 661 at rev 391c29e62829be0be9e8. Next step: write a clean version from the asm (no goto/labels, sp2F as a plain u8 local, arg2 as plain u8), then match register allocation (target loads lbu t1,(a1) into t1 and keeps the loop counter in t0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841172.048523,
+  "score_before": 661,
+  "score_after": 661
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping here to stay within the effort budget. Inherited C is repair-polluted (goto/dummy labels, volatile arg2, undefined D_80324970/D_80324990 in the compile error). Best known 646 under ido-5.3 (661 under own profile). Next step: rewrite cleanly from the asm (loop over arg0 pointer array, test non-null and byte at +0x18 == 0, sb t0 to 0x2F(sp), post-loop branch on t2) with the extern data declared as proper symbols, then compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852390.292444,
+  "score_before": 661,
+  "score_after": 661
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "Rewrote C cleanly from asm (loop over s32 *arg0[i], test non-null and byte 0x18==0, break with found_i; else post-loop branches on i>=limit calling func_80231A24(D_80324970,arg4,count+1,limit)+(*arg3)++, else func_802A4C7C(&arg0[i],arg1) then ret=arg0[i], zero -> func_80231A24(D_80324990,4,arg4), nonzero -> (*arg1)++). Own profile score 1764: control flow roughly right but frame is 0x40 vs target 0x38 (target spills a2/a3 at 0x40/0x44 and uses slots 0x24,0x2F,0x30,0x3C), and register allocation differs (target count in t1, i in t0, ret in t3). ido-5.3 gives 2304. Making limit volatile/`volatile unsigned char arg2` raised it to 2369-2898. Saved best remains 646 (ido-5.3, inherited repair-polluted C) / 661 own profile. Next step: start from the saved_best C and fix frame size first: try declaring locals so total frame is 0x38 (e.g. make the saved sp2F a u8 declared after an s32 sp24 pointer temp), and keep the one-break loop with the i++ only on non-found paths.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076645.8742359,
+  "score_before": 661,
+  "score_after": 661,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "Clean rewrite from asm (s32 *arg0 array loop over u8 i with do-while, found/fi, post-loop i<arg2 branch to func_802A4C7C(&arg0[i]) etc.) compiles at 1565; statement_slide variant gives 1225 (rev f7dcbecf73ca9f2cdc9f), both worse than saved best 661 (rev 1701fd0d94f9aa41bd28). Remaining diff is the stack frame: target 0x38 (saved a2/a3 at 0x40/0x44), ours 0x40, plus register allocation (target uses t0 for i, t1 for count; ours swaps). Local repairs tried: unused_parameter, statement_slide, entry_copy, signed_zero flip, kc_ const, found=i=0 chain. Next step: reduce locals by removing fi/found (e.g. compute found index with a goto out of loop) so the frame shrinks to 0x38, then re-check register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086290.315192,
+  "score_before": 661,
+  "score_after": 661,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the handoff; no new compile. Saved best 661 (rev 1701fd0d94f9aa41bd28) stays. Known: ido-5.3 profile scores 646 for the saved C (not exact). Remaining diff is the 0x38 vs 0x40 frame and register allocation (target saves a2/a3 at 0x40/0x44). Next step: from saved best, try declaring the sp2F/sp30 locals in a different order or removing the redundant sp30=0 double-store, and check the ido-5.3 profile with try_compiler before more source edits.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087227.627346,
+  "score_before": 661,
+  "score_after": 661
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "Releasing as stuck after 4 non-improving compiles: the best structural draft (rev 9fd28069bb43, 1189) is still below the saved 661, and the frame (0x38 target vs 0x40) did not move with `ret`/`found`/`n` changes. Next step: the single-pointer variant (one s32 *p used for both v and the call argument) to drop the extra 8-byte local.",
+  "by": "claude-haiku-60",
+  "created_at": 1797194682.771541,
+  "score_before": 661,
+  "score_after": 661,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "Early release, reason: the one remaining structural idea was tested. Dropping `volatile` on arg2 (rev 45c1da735f59318c0874) regressed to 946: the target's `move a2,t6` reuse does not appear, and the andi moved to the wrong operand. Best 661 (rev 1701fd0d94f9aa41bd28, 91.3%) keeps the volatile form. Remaining: target computes the masked count in t6 from a2 and moves it back into a2; the target's loop registers are t0/t2/t3 (ours a0/t2). Frame 0x38 vs 0x40. Next step: keep volatile, and try an s32 local `cnt = arg2 & 0xFF` used for the blez and loop, leaving arg2 untouched.",
+  "by": "claude-haiku-61",
+  "created_at": 1797204390.222734,
+  "score_before": 661,
+  "score_after": 661,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 661 (rev 1701fd0d94f9aa41bd28) unchanged. I did not compile here: the saved draft is a repair-phase mess (goto dummy_label, unused temp_t6 assignments), and I could not derive a cleaner structure at low effort. Target: a loop over arg0 pointer table (4-byte entries, stride 4), first-entry test on *(entry+0x18)==0, then a call to func_802A4C7C and a func_80231A24 call on each path. Per prior notes: frame target 0x38 vs candidate 0x40; a2 is volatile and is masked into t6 then moved back into a2 in the target. Next step: rewrite from the assembly with one s32 *p for both the table walk and the call argument, keep the volatile on arg2, and set the masked count as a separate local before the loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797347848.729272,
+  "score_before": 661,
+  "score_after": 661
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "Not matched. Saved best 661 (rev 1701fd0d94f9aa41bd28) is still the best. This session I tried a clean plain-loop rewrite (found/idx/break, volatile u8 arg2 kept): it scored 2246 (rev d80dc865a34d56df65a4). Its differences: the target's a3 spill at 0x44(sp), the andi/move pair on a2, and the target's loop counter in t0 with the count in t1, which my version does not reproduce.\nclean plain-loop rewrite (found/idx/break, volatile u8 arg2 kept)\nscored 2246, worse than saved 661; missing a3 spill and the andi/move on a2 pair",
+  "by": "claude-haiku-61",
+  "created_at": 1797377653.688473,
+  "score_before": 661,
+  "score_after": 661,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "Not matched. Best is 661 (rev 868da65f3f913028a31b, 91.3%): the saved draft with the volatile unsigned char arg2 kept and the undefined D_80324970/D_80324990 externs declared. Changing arg2 to plain s32 gave 961 (rev 420cd8abf97745a6d470), so keep volatile. Remaining diff: the target spills a2 at 0x40(sp) and a3 at 0x44(sp) and has an extra `andi t6,a2,0xff; move a2,t6` pair; my version spills a3 to 0x44 and reads 0x43(sp) with an extra lbu. Next step: from rev 868da65f3f913028a31b, express the a2 byte as a separate (u8) local used in the loop bound, so the spill at 0x40 is an s32 and no extra lbu is emitted.",
+  "by": "claude-haiku-61",
+  "created_at": 1797395882.686837,
+  "score_before": 661,
+  "score_after": 661,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
+ },
+ {
+  "function": "func_802A1A30",
+  "text": "Not matched (claude-haiku-61, session 2). Saved best 661 stays best. My clean rewrites scored 4278-5198 (best of mine 4278 rev 664b311d21417a72799a via local repair variant 2). Verified from asm: frame 0x38; ra at 0x1c, s0 at 0x18 (arg0 copied to s0 at entry, used after calls); a2 spilled raw to 0x40 then andi'd into a2; a3 spilled to 0x44 and reloaded as arg3 after a call (*arg3 += 1); arg1 saved to 0x3c across func_802A4C7C; ptr &arg0[i] saved to 0x24; result saved to 0x30 across func_80231A24; found index byte at 0x2f. Loop: count=*arg1 (lbu), loop i with i=(i+1)&0xff, test (v!=0 && byte18==0) then break; after loop found => return arg0[idx]; else i<(u8)a2 => call func_802A4C7C(&arg0[i]) then v==0 -> func_80231A24(D_80324990,4,arg4) return 0, else *arg1+=1 return v; else func_80231A24(D_80324970,arg4,count+1), *arg3+=1, return 0. The frame is the main gap: my versions give 0x40/0x48 because they keep extra locals (base, result) live. Next step: keep only s0 (arg0), a1 (spilled at 0x3c), and the result variable live across the calls; drop `base` and `idx` as separate locals so only the 0x2f byte remains; then check whether the 0x30 spill comes from `result` carrying the v==0 value into the return.",
+  "by": "claude-haiku-61",
+  "created_at": 1797419563.244042,
+  "score_before": 661,
+  "score_after": 661,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d59b2406b9e541dec1facdbff39cfe296834cc2aebc9efc9824e7181d16ce02"
  }
 ]

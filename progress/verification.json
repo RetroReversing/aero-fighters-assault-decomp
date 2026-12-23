@@ -187830,6 +187830,98 @@
    "vram": 2150248432,
    "unit": "local_source_51539608003",
    "mode": "rom"
+  },
+  "func_802A1A30": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "6742f67d7d2639072e186d240237be1c662cb25a"
+   },
+   "symbols_sha256": "75d97013f48ebe4630a83b12f167d0a38c3dbf422f1578020dc98fa58e659af2",
+   "recorded_at": 1797991409.656359,
+   "attempt_id": 51539718029,
+   "source_sha256": "5922656ac2f803f3096c1697156cd6397838db777f1be9eacda6e5dbbfb2c2b9",
+   "header_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca",
+   "context_version": 651,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "2b59e1c633fcfbfeed32867335b3aa65d29ecb9c831d083121b02a84b92db78d",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-woff",
+      "649,838,712"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "6742f67d7d2639072e186d240237be1c662cb25a",
+     "game_code": "NERE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_51539607985",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca"
+   },
+   "target_sha256": "c2da1b292382e1346577e3813fa70912b64130124119bebe2635fe609e888725",
+   "relocations_sha256": "8e0d0ad7eb2965340b9061e261a6348f41b75a44ea1951569da5d3e861efb5ce",
+   "vram": 2150242864,
+   "unit": "local_source_51539607985",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -190373,7 +190465,8 @@
   "16094b339dbcf254da7ec4b51e218ae151c93afe1b6d59b9f9cd960fcef15c24": "/* identical to osPfsDeleteFile in HEXEN (matched), with its names changed by decompdecomp */\ntypedef struct {\n    s32 status;\n    void *queue;\n    s32 channel;\n    u8 id[32];\n    u8 label[32];\n    s32 version;\n    s32 dir_size;\n    s32 inode_table;\n    s32 minode_table;\n    s32 dir_table;\n    s32 inode_start_page;\n    u8 banks;\n    u8 activebank;\n} OSPfs;\ntypedef union {\n    struct { u8 bank; u8 page; } inode_t;\n    u16 ipage;\n} __OSInodeUnit;\ntypedef struct { __OSInodeUnit inode_page[128]; } __OSInode;\ntypedef struct {\n    u32 game_code;\n    u16 company_code;\n    __OSInodeUnit start_page;\n    u8 status;\n    s8 reserved;\n    u16 data_sum;\n    u8 ext_name[4];\n    u8 game_name[16];\n} __OSDir;\ns32 osPfsFindFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 *file_no);\ns32 __osPfsReleasePages(OSPfs *pfs, __OSInode *inode, u8 start_page, u16 *sum, u8 bank, __OSInodeUnit *last_page, int flag);\ns32 __osCheckId(OSPfs *pfs);\ns32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);\ns32 __osPfsSelectBank(OSPfs *pfs);\ns32 pfsReadBlock(void *mq, s32 channel, u16 address, u8 *buffer);\ns32 pfsWriteBlock(void *mq, s32 channel, u16 address, u8 *buffer, s32 force);\ns32 osPfsDeleteFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name) {\n    s32 file_no;\n    int k;\n    s32 ret;\n    __OSInode inode;\n    __OSDir dir;\n    u16 sum = 0;\n    __OSInodeUnit last_page;\n    u8 start_page;\n    u8 bank;\n\n    if (company_code == 0 || game_code == 0) return 5;\n    if (!(pfs->status & 1)) return 5;\n    if (__osCheckId(pfs) == 2) return 2;\n    if (pfs->activebank != 0) {\n        pfs->activebank = 0;\n        ret = __osPfsSelectBank(pfs);\n        if (ret != 0) return ret;\n    }\n    ret = osPfsFindFile(pfs, company_code, game_code, game_name, ext_name, &file_no);\n    if (ret != 0) return ret;\n    if (file_no == -1) return 5;\n    ret = pfsReadBlock(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir);\n    if (ret != 0) return ret;\n    start_page = dir.start_page.inode_t.page;\n    for (bank = dir.start_page.inode_t.bank; bank < pfs->banks;) {\n        ret = __osPfsRWInode(pfs, &inode, 0, bank);\n        if (ret != 0) return ret;\n        ret = __osPfsReleasePages(pfs, &inode, start_page, &sum, bank, &last_page, 1);\n        if (ret != 0) return ret;\n        ret = __osPfsRWInode(pfs, &inode, 1, bank);\n        if (ret != 0) return ret;\n        if (last_page.ipage == 1) break;\n        bank = last_page.inode_t.bank;\n        start_page = last_page.inode_t.page;\n    }\n    if (bank >= pfs->banks) return 3;\n    dir.game_code = 0;\n    dir.company_code = 0;\n    dir.start_page.ipage = 0;\n    dir.data_sum = 0;\n    for (k = 0; k < 16; k++)\n    {\n        dir.game_name[k] = 0;\n    }\n    for (k = 0; k < sizeof(dir.ext_name) / sizeof(dir.ext_name[0]); k++)\n    {\n        dir.ext_name[k] = 0;\n    }\n    dir.status = 0;\n    return pfsWriteBlock(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir, 0);\n}\n",
   "5e6f7930c7949d69a2e1a4f6593661bca706aec6d18734e75048ff298920d542": "void debugPrintf();\ns32 allocSmallBlockMem();\nextern char D_80324D60[];\nextern char D_80324D80[];\n\ns32 func_802A2B00(s32 *slots, u8 *slotCount, u8 maxSlots, u8 *failCount, s32 ownerTag) {\n    s32 handle;\n    s32 result;\n    u8 foundIndex;\n    u8 found;\n    u8 i;\n    s32 h2;\n\n    result = 0;\n    found = 0;\n    for (i = 0; i < *slotCount; i++) {\n        handle = slots[i];\n        if (handle != 0) { if (slots[i]) {} if (*(u8 *)(handle + 0) == 0) {\n            foundIndex = i;\n            found = 1;\n            break;\n        }\n        }\n    }\n    if (found != 0) {\n        result = slots[foundIndex];\n    } else if ((s32) i >= (s32) maxSlots) {\n        debugPrintf(D_80324D60, ownerTag, *slotCount + 1, maxSlots);\n        *failCount += 1;\n    } else {\n        foundIndex = allocSmallBlockMem((s32 *)((u32)slots + (u32)i * 4));\n        h2 = *(s32 *)((u32)slots + (u32)i * 4);\n        result = h2;\n        if (h2 == 0) {\n            if (foundIndex) {}\n            debugPrintf(D_80324D80, 4, ownerTag);\n        } else {\n            *slotCount += 1;\n        }\n    }\n    return result;\n}\n",
   "3dcea8ac80be5b2894e27c77cb07118075c2586699ffcea6844fb661c944e33c": "extern void func_8003B244();\nvoid func_802D9FC8(u8 *arg0) {\n    arg0[0x24] = 1;\n    if ((u32) arg0 < 0) {\n        func_8003B244(&arg0);\n    }\n}\n",
-  "ffa6c4f4a99e3d523a1753ab7ed280b6033386b917905587a677fc8226143802": "void debugPrintf();\ns32 allocSubObject();\nextern char D_80324E80[];\nextern char D_80324EA0[];\n\ns32 func_802A2FF0(s32 *slots, u8 *slotCount, u8 maxSlots, u8 *failCount, s32 ownerTag) {\n    s32 handle;\n    s32 result;\n    u8 foundIndex;\n    u8 found;\n    u8 i;\n    s32 h2;\n\n    result = 0;\n    found = 0;\n    for (i = 0; i < *slotCount; i++) {\n        handle = slots[i];\n        if (handle != 0) { if (slots[i]) {} if (*(u8 *)(handle + 0x1E1) == 0) {\n            foundIndex = i;\n            found = 1;\n            break;\n        }\n        }\n    }\n    if (found != 0) {\n        result = slots[foundIndex];\n    } else if ((s32) i >= (s32) maxSlots) {\n        debugPrintf(D_80324E80, ownerTag, *slotCount + 1, maxSlots);\n        *failCount += 1;\n    } else {\n        foundIndex = allocSubObject((s32 *)((u32)slots + (u32)i * 4));\n        h2 = *(s32 *)((u32)slots + (u32)i * 4);\n        result = h2;\n        if (h2 == 0) {\n            if (foundIndex) {}\n            debugPrintf(D_80324EA0, 4, ownerTag);\n        } else {\n            *slotCount += 1;\n        }\n    }\n    return result;\n}\n"
+  "ffa6c4f4a99e3d523a1753ab7ed280b6033386b917905587a677fc8226143802": "void debugPrintf();\ns32 allocSubObject();\nextern char D_80324E80[];\nextern char D_80324EA0[];\n\ns32 func_802A2FF0(s32 *slots, u8 *slotCount, u8 maxSlots, u8 *failCount, s32 ownerTag) {\n    s32 handle;\n    s32 result;\n    u8 foundIndex;\n    u8 found;\n    u8 i;\n    s32 h2;\n\n    result = 0;\n    found = 0;\n    for (i = 0; i < *slotCount; i++) {\n        handle = slots[i];\n        if (handle != 0) { if (slots[i]) {} if (*(u8 *)(handle + 0x1E1) == 0) {\n            foundIndex = i;\n            found = 1;\n            break;\n        }\n        }\n    }\n    if (found != 0) {\n        result = slots[foundIndex];\n    } else if ((s32) i >= (s32) maxSlots) {\n        debugPrintf(D_80324E80, ownerTag, *slotCount + 1, maxSlots);\n        *failCount += 1;\n    } else {\n        foundIndex = allocSubObject((s32 *)((u32)slots + (u32)i * 4));\n        h2 = *(s32 *)((u32)slots + (u32)i * 4);\n        result = h2;\n        if (h2 == 0) {\n            if (foundIndex) {}\n            debugPrintf(D_80324EA0, 4, ownerTag);\n        } else {\n            *slotCount += 1;\n        }\n    }\n    return result;\n}\n",
+  "5922656ac2f803f3096c1697156cd6397838db777f1be9eacda6e5dbbfb2c2b9": "void debugPrintf();\ns32 allocSpriteObj();\nextern char D_80324970[];\nextern char D_80324990[];\n\ns32 func_802A1A30(s32 *slots, u8 *slotCount, u8 maxSlots, u8 *failCount, s32 ownerTag) {\n    s32 handle;\n    s32 result;\n    u8 foundIndex;\n    u8 found;\n    u8 i;\n    s32 h2;\n\n    result = 0;\n    found = 0;\n    for (i = 0; i < *slotCount; i++) {\n        handle = slots[i];\n        if (handle != 0) { if (slots[i]) {} if (*(u8 *)(handle + 0x18) == 0) {\n            foundIndex = i;\n            found = 1;\n            break;\n        }\n        }\n    }\n    if (found != 0) {\n        result = slots[foundIndex];\n    } else if ((s32) i >= (s32) maxSlots) {\n        debugPrintf(D_80324970, ownerTag, *slotCount + 1, maxSlots);\n        *failCount += 1;\n    } else {\n        foundIndex = allocSpriteObj((s32 *)((u32)slots + (u32)i * 4));\n        h2 = *(s32 *)((u32)slots + (u32)i * 4);\n        result = h2;\n        if (h2 == 0) {\n            if (foundIndex) {}\n            debugPrintf(D_80324990, 4, ownerTag);\n        } else {\n            *slotCount += 1;\n        }\n    }\n    return result;\n}\n"
  },
  "headers": {
   "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c": "/* context.h for AERO FIGHTERS ASSAUL: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n",
