@@ -6797,14 +6797,6 @@
   "score_after": 3128
  },
  {
-  "function": "func_8031E6E4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2685 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 3215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474326.294945,
-  "score_before": 3215,
-  "score_after": 2685
- },
- {
   "function": "func_8030A010",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4192 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5265 under its own settings (the saved C: 2330); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10068,14 +10060,6 @@
   "score_before": 7797,
   "score_after": 4401,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8abafeef7cf4c5f256ebcef90a6fa8154bc72d6df9a0bfaa4385e0e9b7ff9f79"
- },
- {
-  "function": "func_8031E6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (via try_compiler, not recorded on the function's 7.1 profile), best score 1760 (not exact). Findings: (1) the dynamic-array base at 0xDC must be read as `s8 **` (or void*) and offset by bytes; with `M2C_UNK **` IDO scales the +temp_lo by 4 (extra `sll ...,2`), which the target does not do (target: `mflo $a2; addu $a3,$t4,$a2`). (2) The loop index: target does one sign-extension per iteration `addiu v0,-1; sll t8,v0,16; sra t9,t8,16; move v0,t9` and loops on `bgtz t9`. Writing `temp_t9 = var-1; var = temp_t9; while (temp_t9>0)` with s16 var gives a duplicate sext on the copy; using `var = (s16)(var-1); while(var>0)` gives the right sext but no separate move/t9 register. (3) Remaining 42 regalloc rows are register permutations around these. Next step: try the s16-var shape `var_v0=(s16)(var_v0-1)` with `while (var_v0 > 0)` plus a separate `temp_t9` copy written as `temp_t9 = var_v0;` after the decrement, to produce the target's move, then fix the first-block sext (`temp_v0_2` s16 then var_v0 = temp_v0_2).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796651899.5858428,
-  "score_before": 3215,
-  "score_after": 3215
  },
  {
   "function": "func_803106A8",
@@ -13661,14 +13645,6 @@
   "score_after": 6378
  },
  {
-  "function": "func_8031E6E4",
-  "text": "Profile probe: this saved C scores 1760 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 3215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796664432.293466,
-  "score_before": 3215,
-  "score_after": 1760
- },
- {
   "function": "loadGatePositions",
   "text": "Profile probe: this saved C scores 5331 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 6029 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14347,14 +14323,6 @@
   "created_at": 1796664394.6927109,
   "score_before": 8711,
   "score_after": 6378
- },
- {
-  "function": "func_8031E6E4",
-  "text": "Profile probe: this saved C scores 1760 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 3215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796664432.293466,
-  "score_before": 3215,
-  "score_after": 1760
  },
  {
   "function": "loadGatePositions",
@@ -20425,14 +20393,6 @@
   "created_at": 1796695746.5632582,
   "score_before": 2806,
   "score_after": 2806
- },
- {
-  "function": "func_8031E6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Checked the saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul via try_compiler: 1800 (86.2%), the same profile the earlier note reports. Remaining diffs: the target computes the decremented counter (addiu t1,v0,1 / sh) earlier and reloads lh v0,0xd4 after the float block; the 0xc2 test is structured differently (bnel chain at 0x184 vs 0x180); the loop bound uses a separate sll/sra chain; and the target's loop uses lw $at,-0xc/-8 with the 0xDC base reloaded into t4 (ours into t9), plus an extra `sll $t0,$a2,2` in ours that the target lacks. Next step: rewrite the do/while loop so the 3-word copy uses the base pointer loaded once into a register declared before the counter, and move the `lh 0xd4` reload to after the float subtractions; then judge under ido-5.3 with try_compiler before touching the float statements.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695753.650351,
-  "score_before": 1855,
-  "score_after": 1855
  },
  {
   "function": "func_803106A8",
@@ -28233,14 +28193,6 @@
   "created_at": 1796788699.2529862,
   "score_before": 8932,
   "score_after": 8932
- },
- {
-  "function": "func_8031E6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; ending it for context reasons. Saved C scores 1760 under ido-5.3 -O2 (per the recorded profile probe), not exact. Next step: try_compiler(function=\"func_8031E6E4\", compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\", source=saved best) and then fix the remaining diffs noted by the previous agent (decrement counter computed earlier, lh 0xd4 reload after the float block, 0xc2 test ordering).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788704.3531818,
-  "score_before": 1855,
-  "score_after": 1855
  },
  {
   "function": "func_803106A8",
@@ -36961,14 +36913,6 @@
   "created_at": 1796815222.019564,
   "score_before": 8932,
   "score_after": 8932
- },
- {
-  "function": "func_8031E6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile made. Start from the saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (1760-1800, about 86%), not the -O1 default profile (1855). Remaining diffs: the target computes the decremented counter (addiu t1,v0,1 / sh) earlier and reloads lh v0,0xd4 after the float block. Next step: try_compiler under ido-5.3 with the saved C, then move the counter decrement ahead of the float block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815229.661171,
-  "score_before": 1855,
-  "score_after": 1855
  },
  {
   "function": "func_803106A8",
@@ -47831,14 +47775,6 @@
   "score_after": 8932
  },
  {
-  "function": "func_8031E6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile on this claim. The saved C scores 1760 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (about 86%), not exact. Remaining diffs: the target computes the decremented counter (addiu t1,v0,1 / sh) earlier and reloads lh v0,0xd4 after it. Next step: try_compiler on the saved C with the ido-5.3 profile, then move the counter decrement to just before the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844071.660308,
-  "score_before": 1855,
-  "score_after": 1855
- },
- {
   "function": "func_803106A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile on this claim. Start from the saved best (rev 3ce500f75145a04f9b79, score 2955), not the current draft. Its two local arrays are s32 sp3C[7] and sp20[7], frame 0x70. Next step: compile the saved best, then fix the frame size to 0x70.",
   "by": "api-claude-haiku-5-5-20",
@@ -52659,14 +52595,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
  },
  {
-  "function": "func_8031E6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget). Handoff from the earlier attempt stands: the -O1 default scores 1855, the saved C under ido-5.3 -O2 scores 1760 (about 86%, not exact). Next step: try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the saved C and fix the decrement/reload order (target computes the decremented counter before reloading lh 0xd4).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855675.849696,
-  "score_before": 1855,
-  "score_after": 1855
- },
- {
   "function": "func_803106A8",
   "text": "Not matched. Compiled the work-packet C (rev af3c7cb.., score 4736): frame was 0x68 vs target 0x70. Adding `s32 spad[2];` after sp3C (rev 7285b8f3..., score 4725) moved the first mismatch to the `lbu $t8,0x28($s0)` register (target uses t8 for the branch, we use v0). Removing temp2 assignments made it worse (4995). Remaining diffs: target's second half has a different order/register layout for the sp3C/sp20 copies (target: lw $at,0($t0) / sw $at,0($v0) with addiu $v0,$sp,0x3C, lui $t0 first; ours loads D_8032AC00 into t8 with sp slot 0x30). Saved-best rev 3ce500f75145a04f9b79 (score 2955) was not re-verified here.\nNext step: start from saved best 3ce500f75145a04f9b79 (2955), and try declaring the copies via a single pointer `s32 *p = sp3C; p[0]=D_8032AC00;` or copying with `*(__repair_block6*)` on sp3C so the address is computed via addiu $v0,$sp,0x3C before the lw of D_8032AC00 (target order: lui t0, addiu t0, lw at, addiu v0 sp+0x3C, lui t4 D_80348B9F, sw at,(v0)).",
   "by": "api-claude-haiku-5-5-20",
@@ -56528,14 +56456,6 @@
   "created_at": 1796870687.8213298,
   "score_before": 8932,
   "score_after": 8932
- },
- {
-  "function": "func_8031E6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used, released without compiling. Best known: saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 1760 (not exact). Remaining diff: target computes the decremented counter (addiu t1,v0,1 / sh) earlier and reloads lh v0,0xd4 after it. Next step: try_compiler on the ido-5.3 saved C, then reorder the counter decrement and the 0xD4 reload.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796870693.69721,
-  "score_before": 1855,
-  "score_after": 1855
  },
  {
   "function": "func_803106A8",
@@ -80440,14 +80360,6 @@
   "score_after": 8932
  },
  {
-  "function": "func_8031E6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used, so no compile on this claim. Handoff stands: saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 1760 (not exact). Next step: try_compiler(ido-5.3, that flag set) on the saved C, then fix the decrement/reload order (target computes the decremented counter earlier, then reloads lh v0,0xd4 after it). Note the current candidate uses compound assignments on f32 fields; the loop body needs temp_a3 reassignment (see the candidate C).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078015.185117,
-  "score_before": 1855,
-  "score_after": 1855
- },
- {
   "function": "func_803106A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used, so no compile on this claim. Start from the saved best (rev 3ce500f75145a04f9b79, score 2955), not the current draft. Its two local arrays are s32 sp3C[7] and sp20[7], frame 0x70. Next step: compile the saved best, then fix the frame size to 0x70 and the address order for D_8032AC00 (target: lui t0, addiu, lw at, addiu v0=sp+0x3C, lui t4 D_80348B9F, sw at,(v0)).",
   "by": "api-claude-haiku-5-5-20",
@@ -86981,14 +86893,6 @@
   "score_after": 8932
  },
  {
-  "function": "func_8031E6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session effort nearly used. One try_compiler under ido-5.3 -O2 failed to compile only because my source omitted the M2C_DEFINES header block and used M2C_FIELD without it; the saved 1760 C (ido-5.3 profile) was not re-measured. Next step: resend the saved ido-5.3 C with the full M2C_DEFINES preamble via try_compiler, then fix the decrement/reload order (target computes temp = v0-1 / sh before reloading lh 0xd4).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089730.059078,
-  "score_before": 1855,
-  "score_after": 1855
- },
- {
   "function": "func_803106A8",
   "text": "Best 1175 (91%) at rev d6bc70bdc18f2f607e27 (or 7a4e87e41e4b80353018, same score, decls swapped). Key fix: the D_8032AC00 copy must be one `*(__repair_block7 *)&sp3C[0] = *(__repair_block7 *)&D_8032AC00;` (was 6-word + scalar split, 2955). Remaining diff: stack layout. Target arrays sit at sp+0x20 (sp20) and sp+0x3C (sp3C), frame 0x70, ra at 0x1C, s0 at 0x18. Mine place them 0x18 higher (0x38/0x54), so something ~0x18 bytes is extra below the arrays in my frame, likely spilled temps (temp_v0, temp_v0_2, temp2). Dummy unused locals (spX[6]) changed nothing or worsened (1186). Local repairs tried: unused param, late constant, stack address temp, extra arg to func_8030F7B8, call signature variants: all 1175 or worse. Next step: remove the temp_v0/temp_v0_2 locals (inline into the expression) to check whether the 0x18-byte spill disappears, then re-check the 0x3C/0x20 offsets. Also target loads D_8032AC00 address (lui t0 / addiu t0) before the lw/sw pairs, and computes addiu v0,sp,0x3C after the first lw.",
   "by": "api-claude-haiku-5-5-20",
@@ -93003,15 +92907,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
  },
  {
-  "function": "func_8031E6E4",
-  "text": "Session ended with budget nearly used. Best remains saved 1280 (revision cd1e6aa9ac22, m2c-derived, not reverified this session). My clean-C rewrite with a real record-copy loop over arg0+0xDC (3 floats per 12-byte record, shifted up by k) compiled at 6300 (revision 9ac3433c4b32), worse than saved best. Diff: the target computes `addiu $t1,$v0,1` and stores it before the decrement path; my version reorders the f32 -= sequence (target does 0x3C/0x38 loads differently) and the loop uses address recomputation (sll/subu/addu) instead of a hoisted base pointer lw $t4,0xdc. Target loop body is 3 lwc1/swc1 pairs plus adds of arg0+0xC8/0xCC/0xD0 into the record, so the loop I wrote is structurally wrong for the copy direction (it copies from k-1 to k, but target also adds the velocity fields).\nNext step: restore saved_best (get_candidate base=saved_best), then rewrite only the for-loop body: hoist `base = *(f32 **)(arg0+0xDC)` once, copy the record at index k-1 into k, then add arg0+0xC8/0xCC/0xD0 to the new record's x/y/z. Compile that before touching the rest.",
-  "by": "claude-haiku-61",
-  "created_at": 1797276605.476564,
-  "score_before": 1280,
-  "score_after": 1280,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
- },
- {
   "function": "func_803106A8",
   "text": "Not matched. Best measured: 1157 (saved, earlier agent), 1186 latest (rev e4de2f36a216, struct-copy version). Under ido-5.3 the struct version scored 1175; with a `f32 w[7]` param-typed func_803036F8 the target's lwc1/mfc1 pair appears, which the struct version lacks (it emits lw). Frame is the open problem: target frame is 0x70 with sp20 at 0x20 and sp3C at 0x3c; ours is 0x68 with sp3C at 0x30/0x38. Target also has a 0x20 gap before sp3C.\nNext step: add a 4-byte pad (or one extra s32 local) so the frame becomes 0x70 and sp3C lands at 0x3c, then use `f32 v = sp3C.w[D_80348B9F]; func_803036F8(..., v);` to force lwc1 + mfc1 before the call. Compile that first; do not tune registers until the stack offsets line up.",
   "by": "claude-haiku-61",
@@ -98045,15 +97940,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
  },
  {
-  "function": "func_8031E6E4",
-  "text": "Not matched. The best saved C is 1280 (revision cd1e6aa9ac22, m2c-derived). My rewrite this session (no loop, record copy dropped, revision 34ac8d735b91) measured 6935, which is worse, so do not start from it. The target has a loop over the records (0xDC base, 12-byte records, index k-1 copied into k, then arg0+0xC8/0xCC/0xD0 added to the new record's x/y/z) that the draft misses. Next step: restore saved_best (get_candidate base=saved_best), then rewrite only the copy loop as the handoff above says (hoist base = *(f32 **)(arg0+0xDC), copy record k-1 into k, add the offsets to the new record), and compile that before touching the rest.",
-  "by": "claude-haiku-61",
-  "created_at": 1797353951.804708,
-  "score_before": 1280,
-  "score_after": 1280,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
- },
- {
   "function": "func_803106A8",
   "text": "Not matched. Saved best is 1157 (91.1%) under the function's own -O2 profile. The current candidate c62f644a is 1247 because I changed the func_803036F8 third param to f32; that edit was worse and is not kept. The target loads the two float table entries with lwc1 and passes them by mfc1, while the candidate copies s32 words and converts with mtc1/cvt.s.w. Next step: start from the saved 1157 source, change sp20/sp3C and __repair_block7 to f32 element type (keeping func_803036F8's third param as s32), then compile once before touching registers.",
   "by": "claude-haiku-61",
@@ -100198,15 +100084,6 @@
   "created_at": 1797381718.007842,
   "score_before": 6021,
   "score_after": 6021
- },
- {
-  "function": "func_8031E6E4",
-  "text": "Not matched. Best is the m2c-derived saved draft (revision cd1e6aa9ac22, score 1280); try_local_repairs narrow_store_unsigned_operand_cast variant 1 gives 1275 (revision 23935f209d83646fe154). Hand-written C with a local struct (pad-offset layout, s16 loop index k) reached 3435; rewriting the record loop as do{i=k;k--;rec[i]=rec[k];...}while(k>0) gave 4435 and reordered the sD4+1 block. Target facts: loop index and n are s16 (sll/sra after each decrement); the record copy uses the old index for the address (multu k*12 once, DC reloaded per access); the first branch is `if (sD4==0) {sD4=1; sC2=0;} else if (sD4<sB4 && sC2==0) sD4++;`. Next step: from the 1280 draft, compile_patch the else-if block so sD4+1 is computed into t1 right after the beql, keeping the C2 reload after the bnel.",
-  "by": "claude-haiku-61",
-  "created_at": 1797381813.808179,
-  "score_before": 1280,
-  "score_after": 1275,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
  },
  {
   "function": "func_803106A8",
@@ -104537,15 +104414,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
  },
  {
-  "function": "func_8031E6E4",
-  "text": "Not matched. Saved best stays 1275 (m2c-derived, revision cd1e6aa9ac22 with narrow_store_unsigned_operand_cast, revision 23935f209d83646fe154). Hand-written record-shift variants: 3670 (revision e50cf1caf1f10ebc48fe, `i = k; k--; rec[i] = rec[k]`) and 4345 (revision 15e1d630919f53f77385, `k--; rec[k+1] = rec[k]`). The second is worse because the separate `*(s16*)(arg0+0xD4) + 1` store turned into a branch-shape mismatch at the else-if (bnel with a different encoding, and an extra addiu the target doesn't have). Findings: the target computes `k = D4 - 1` once and keeps it in $t3 for both the loop guard and the index; it also loads rec=arg0->0xDC after the k computation (move $v0,$t3 then lw $t4,0xdc). Both C variants recompute the sll/sra pair for the loop, and the target does not. Next step: restore saved_best, then write the else-if as a plain `if (D4 < B4) { if (C2 == 0) D4 = D4 + 1; }` to match the bnel encoding, and only then change the loop body.",
-  "by": "claude-haiku-61",
-  "created_at": 1797400320.193661,
-  "score_before": 1275,
-  "score_after": 1275,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
- },
- {
   "function": "func_803106A8",
   "text": "Not matched. This session: tried the suggested next step (f32 v = sp3C[...] before the call, to force lwc1/mfc1). Score 1170 (91.0%), worse than saved best 1157. The stack layout is still off: sp3C lands at 0x38 and sp20 at 0x54, target has sp20 at 0x20 and sp3C at 0x3c. The f32 temp did not fix the frame. Untested next step: put both arrays in one s32 block[14] (sp20 = block[0..6], sp3C = block[7..13]) so the offsets are forced before touching registers.",
   "by": "claude-haiku-61",
@@ -107241,15 +107109,6 @@
   "score_before": 856,
   "score_after": 856,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:973e1be6d45361587aa6f67c7fd404ff4ee4d1608d24979750758973a4cc9499"
- },
- {
-  "function": "func_8031E6E4",
-  "text": "Compiles now (rev 57f787d136c8e5f3367b, 1290, 90%), but the saved best 1275 (rev cd1e6aa9ac22) is still better. The fix that made the draft compile was casting the mDC base to u8 * before adding temp_lo (the draft's \"unacceptable operand of '+'\" error). Remaining diff is mostly register allocation in the record-shift loop and the 0xC2 test, plus the final `move $v0,$t3` the target has. Next step: restore saved_best and try the handoff's record-copy rewrite (hoist base once, copy record k-1 into k, then add arg0+0xC8/0xCC/0xD0 to the new record) to see whether it beats 1275.",
-  "by": "claude-haiku-61",
-  "created_at": 1797409805.49108,
-  "score_before": 1275,
-  "score_after": 1275,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
  },
  {
   "function": "updateBossPatternStep",
@@ -110647,15 +110506,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
  },
  {
-  "function": "func_8031E6E4",
-  "text": "Best stays saved 1275 (rev cd1e6aa9ac22, m2c-derived with phantom_wide/__repair_store hacks). Clean typed rewrites tried this session: 6625 (rev 2beca0f6df2c0f519de6) and 7810 (rev ecd1b621355b39e7c64b, with idx = *(s16*)(arg0+0xC2) hoisted). Both differ mainly in the branch shape of the `if (i==0) ... else if (i<limit && idx==0)` block: target uses a bnel/beql form and keeps v1=1 as the constant for the 0xD4 store, which my rewrites do not reproduce. Next step: start from saved 1275 and only hoist the 0xC2 read in the else-if condition; do not use the clean rewrites as base.",
-  "by": "claude-haiku-61",
-  "created_at": 1797432083.796272,
-  "score_before": 1275,
-  "score_after": 1275,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
- },
- {
   "function": "func_803106A8",
   "text": "Not matched. Best stays saved 1157 (earlier agent). Clean rewrite with explicit copy loops for the two 7-word tables compiles at 7106 (rev c4b8dd234e507545a75c): frame 0x78 vs target 0x70, and the target does straight-line copies where mine loops. Next step: restore saved 1157, keep the struct-copy form (*(block7*)&sp3C[0] = *(block7*)&D_8032AC00), drop one 4-byte local so the frame is 0x70 with sp20 at 0x20 and sp3C at 0x3c, then check the D_8032AC00 offset before touching registers.",
   "by": "claude-haiku-61",
@@ -111411,15 +111261,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "func_8031E6E4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2685 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 3305 under its own settings (the saved C: 1275); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553161.5172648,
-  "score_before": 1275,
-  "score_after": 2685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
- },
- {
   "function": "func_802073D8",
   "text": "Profile probe: this saved C scores 502 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1022 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -112161,15 +112002,6 @@
   "score_before": 411,
   "score_after": 325,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a2e386c7a47d0aef84d891681d556f772809a1e0bc0d7481fc02beb8ff266185"
- },
- {
-  "function": "func_8031E6E4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2685 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 3305 under its own settings (the saved C: 1275); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748917.692328,
-  "score_before": 1275,
-  "score_after": 2685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
  },
  {
   "function": "audioBuildFrameTask",
@@ -113147,15 +112979,6 @@
   "score_before": 4200,
   "score_after": 4200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
- },
- {
-  "function": "func_8031E6E4",
-  "text": "Tried a clean rewrite (FLD macro, no __repair stores, record copy as rec[0..2] = rec[-3..-1] in a for-loop over k = n..1). Scored 4115, worse than the saved best 1275, so not kept. Diff: target computes `addiu $t1,$v0,1` (s16 +1 for D4) before the sh, and the loop's counter uses `sll $t2,$v0,0x10; sra $t3,$t2,0x10` (a s16 cast of k) that we lack; our sub.s order for C8/CC/D0 also differs (target does x, then z/y with lwc1 0x3c before 0xd0). Next step: restore saved_best (get_candidate base=saved_best), keep the saved 1275 structure, and only change the loop counter to a s16 variable (var_v0 as s16) so the sll/sra pair appears.",
-  "by": "claude-haiku-60",
-  "created_at": 1797784376.460848,
-  "score_before": 1275,
-  "score_after": 1275,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
  },
  {
   "function": "func_803106A8",
@@ -122297,22 +122120,6 @@
   "created_at": 1797900639.7599921,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "func_8031E6E4",
-  "text": "Confirmed IDO 5.3 C++ (slot 0 of gSubObjectBaseVtable, 12-byte Vec3f struct copy uses $at/$t6/$at idiom, mfhi after break 6, sll/subu/sll/addu/sll *100 with move $a1,$t7). Clean struct-based C with s16 loop counter, Vec3f struct copy arg0->unk_DC[i] = arg0->unk_DC[i-1], and unk_C2=(unk_C2+1)%unk_C0 before unk_BE+=unk_C4 drops score from 1275 (ido-7.1) to 365 (plain p=&arg0->unk_DC[i]), 290 (p=arg0->unk_DC; p[i].x+=..., trial_id=90fb87b604807bda0765 under ido-5.3 -O2), and 185 (static Vec3f* vec3_add_ret returning dst, trial_id=da1e0c101aad2879df6e under ido-5.3 -O3: top 45 and bottom 45 insns 100% byte-identical, only 17 regalloc + 1 missing dead move $a1,$a3 inside the loop). Remaining single missing insn (move $a1,$a3 after addu $a3,$t7,$a2) is a cfront inline Vec3f::operator+= artifact; blocked on this host because ido-5.3-cxx guest VM currently fails with ENOSPC. Next step once ido-5.3-cxx VM is fixed: compile trial 90fb87b604807bda0765 / da1e0c101aad2879df6e as real C++ with inline Vec3f::operator+=(const Vec3f&) returning *this under ido-5.3-cxx -O2.",
-  "by": "manual-fbfa7735701b4792",
-  "created_at": 1797900980.550211,
-  "score_before": 1275,
-  "score_after": 1275
- },
- {
-  "function": "func_8031E6E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Reduced 1275 -> 290 (ido-5.3 -O2, trial 90fb87b604807bda0765) and 185 (ido-5.3 -O3, trial da1e0c101aad2879df6e); 129/130 insns exact, remaining 1 missing move $a1,$a3 requires ido-5.3-cxx (currently blocked by guest VM ENOSPC).",
-  "by": "manual-fbfa7735701b4792",
-  "created_at": 1797900981.290736,
-  "score_before": 1275,
-  "score_after": 1275
  },
  {
   "function": "isVehicleFlagClear",
@@ -132145,5 +131952,215 @@
   "score_before": 2105,
   "score_after": 2105,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:930dafb51efd97ea180e5dd5b205e368f0ec12ead8be82be694017d2d9d6fc07"
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2685 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), the saved C scores 3215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474326.294945,
+  "score_before": 3215,
+  "score_after": 2685
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (via try_compiler, not recorded on the function's 7.1 profile), best score 1760 (not exact). Findings: (1) the dynamic-array base at 0xDC must be read as `s8 **` (or void*) and offset by bytes; with `M2C_UNK **` IDO scales the +temp_lo by 4 (extra `sll ...,2`), which the target does not do (target: `mflo $a2; addu $a3,$t4,$a2`). (2) The loop index: target does one sign-extension per iteration `addiu v0,-1; sll t8,v0,16; sra t9,t8,16; move v0,t9` and loops on `bgtz t9`. Writing `temp_t9 = var-1; var = temp_t9; while (temp_t9>0)` with s16 var gives a duplicate sext on the copy; using `var = (s16)(var-1); while(var>0)` gives the right sext but no separate move/t9 register. (3) Remaining 42 regalloc rows are register permutations around these. Next step: try the s16-var shape `var_v0=(s16)(var_v0-1)` with `while (var_v0 > 0)` plus a separate `temp_t9` copy written as `temp_t9 = var_v0;` after the decrement, to produce the target's move, then fix the first-block sext (`temp_v0_2` s16 then var_v0 = temp_v0_2).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796651899.5858428,
+  "score_before": 3215,
+  "score_after": 3215
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Profile probe: this saved C scores 1760 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 3215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796664432.293466,
+  "score_before": 3215,
+  "score_after": 1760
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Profile probe: this saved C scores 1760 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 3215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796664432.293466,
+  "score_before": 3215,
+  "score_after": 1760
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Checked the saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul via try_compiler: 1800 (86.2%), the same profile the earlier note reports. Remaining diffs: the target computes the decremented counter (addiu t1,v0,1 / sh) earlier and reloads lh v0,0xd4 after the float block; the 0xc2 test is structured differently (bnel chain at 0x184 vs 0x180); the loop bound uses a separate sll/sra chain; and the target's loop uses lw $at,-0xc/-8 with the 0xDC base reloaded into t4 (ours into t9), plus an extra `sll $t0,$a2,2` in ours that the target lacks. Next step: rewrite the do/while loop so the 3-word copy uses the base pointer loaded once into a register declared before the counter, and move the `lh 0xd4` reload to after the float subtractions; then judge under ido-5.3 with try_compiler before touching the float statements.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695753.650351,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; ending it for context reasons. Saved C scores 1760 under ido-5.3 -O2 (per the recorded profile probe), not exact. Next step: try_compiler(function=\"func_8031E6E4\", compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\", source=saved best) and then fix the remaining diffs noted by the previous agent (decrement counter computed earlier, lh 0xd4 reload after the float block, 0xc2 test ordering).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788704.3531818,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile made. Start from the saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (1760-1800, about 86%), not the -O1 default profile (1855). Remaining diffs: the target computes the decremented counter (addiu t1,v0,1 / sh) earlier and reloads lh v0,0xd4 after the float block. Next step: try_compiler under ido-5.3 with the saved C, then move the counter decrement ahead of the float block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815229.661171,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile on this claim. The saved C scores 1760 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (about 86%), not exact. Remaining diffs: the target computes the decremented counter (addiu t1,v0,1 / sh) earlier and reloads lh v0,0xd4 after it. Next step: try_compiler on the saved C with the ido-5.3 profile, then move the counter decrement to just before the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844071.660308,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget). Handoff from the earlier attempt stands: the -O1 default scores 1855, the saved C under ido-5.3 -O2 scores 1760 (about 86%, not exact). Next step: try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the saved C and fix the decrement/reload order (target computes the decremented counter before reloading lh 0xd4).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855675.849696,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used, released without compiling. Best known: saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 1760 (not exact). Remaining diff: target computes the decremented counter (addiu t1,v0,1 / sh) earlier and reloads lh v0,0xd4 after it. Next step: try_compiler on the ido-5.3 saved C, then reorder the counter decrement and the 0xD4 reload.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870693.69721,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used, so no compile on this claim. Handoff stands: saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 1760 (not exact). Next step: try_compiler(ido-5.3, that flag set) on the saved C, then fix the decrement/reload order (target computes the decremented counter earlier, then reloads lh v0,0xd4 after it). Note the current candidate uses compound assignments on f32 fields; the loop body needs temp_a3 reassignment (see the candidate C).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078015.185117,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session effort nearly used. One try_compiler under ido-5.3 -O2 failed to compile only because my source omitted the M2C_DEFINES header block and used M2C_FIELD without it; the saved 1760 C (ido-5.3 profile) was not re-measured. Next step: resend the saved ido-5.3 C with the full M2C_DEFINES preamble via try_compiler, then fix the decrement/reload order (target computes temp = v0-1 / sh before reloading lh 0xd4).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089730.059078,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Session ended with budget nearly used. Best remains saved 1280 (revision cd1e6aa9ac22, m2c-derived, not reverified this session). My clean-C rewrite with a real record-copy loop over arg0+0xDC (3 floats per 12-byte record, shifted up by k) compiled at 6300 (revision 9ac3433c4b32), worse than saved best. Diff: the target computes `addiu $t1,$v0,1` and stores it before the decrement path; my version reorders the f32 -= sequence (target does 0x3C/0x38 loads differently) and the loop uses address recomputation (sll/subu/addu) instead of a hoisted base pointer lw $t4,0xdc. Target loop body is 3 lwc1/swc1 pairs plus adds of arg0+0xC8/0xCC/0xD0 into the record, so the loop I wrote is structurally wrong for the copy direction (it copies from k-1 to k, but target also adds the velocity fields).\nNext step: restore saved_best (get_candidate base=saved_best), then rewrite only the for-loop body: hoist `base = *(f32 **)(arg0+0xDC)` once, copy the record at index k-1 into k, then add arg0+0xC8/0xCC/0xD0 to the new record's x/y/z. Compile that before touching the rest.",
+  "by": "claude-haiku-61",
+  "created_at": 1797276605.476564,
+  "score_before": 1280,
+  "score_after": 1280,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Not matched. The best saved C is 1280 (revision cd1e6aa9ac22, m2c-derived). My rewrite this session (no loop, record copy dropped, revision 34ac8d735b91) measured 6935, which is worse, so do not start from it. The target has a loop over the records (0xDC base, 12-byte records, index k-1 copied into k, then arg0+0xC8/0xCC/0xD0 added to the new record's x/y/z) that the draft misses. Next step: restore saved_best (get_candidate base=saved_best), then rewrite only the copy loop as the handoff above says (hoist base = *(f32 **)(arg0+0xDC), copy record k-1 into k, add the offsets to the new record), and compile that before touching the rest.",
+  "by": "claude-haiku-61",
+  "created_at": 1797353951.804708,
+  "score_before": 1280,
+  "score_after": 1280,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Not matched. Best is the m2c-derived saved draft (revision cd1e6aa9ac22, score 1280); try_local_repairs narrow_store_unsigned_operand_cast variant 1 gives 1275 (revision 23935f209d83646fe154). Hand-written C with a local struct (pad-offset layout, s16 loop index k) reached 3435; rewriting the record loop as do{i=k;k--;rec[i]=rec[k];...}while(k>0) gave 4435 and reordered the sD4+1 block. Target facts: loop index and n are s16 (sll/sra after each decrement); the record copy uses the old index for the address (multu k*12 once, DC reloaded per access); the first branch is `if (sD4==0) {sD4=1; sC2=0;} else if (sD4<sB4 && sC2==0) sD4++;`. Next step: from the 1280 draft, compile_patch the else-if block so sD4+1 is computed into t1 right after the beql, keeping the C2 reload after the bnel.",
+  "by": "claude-haiku-61",
+  "created_at": 1797381813.808179,
+  "score_before": 1280,
+  "score_after": 1275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Not matched. Saved best stays 1275 (m2c-derived, revision cd1e6aa9ac22 with narrow_store_unsigned_operand_cast, revision 23935f209d83646fe154). Hand-written record-shift variants: 3670 (revision e50cf1caf1f10ebc48fe, `i = k; k--; rec[i] = rec[k]`) and 4345 (revision 15e1d630919f53f77385, `k--; rec[k+1] = rec[k]`). The second is worse because the separate `*(s16*)(arg0+0xD4) + 1` store turned into a branch-shape mismatch at the else-if (bnel with a different encoding, and an extra addiu the target doesn't have). Findings: the target computes `k = D4 - 1` once and keeps it in $t3 for both the loop guard and the index; it also loads rec=arg0->0xDC after the k computation (move $v0,$t3 then lw $t4,0xdc). Both C variants recompute the sll/sra pair for the loop, and the target does not. Next step: restore saved_best, then write the else-if as a plain `if (D4 < B4) { if (C2 == 0) D4 = D4 + 1; }` to match the bnel encoding, and only then change the loop body.",
+  "by": "claude-haiku-61",
+  "created_at": 1797400320.193661,
+  "score_before": 1275,
+  "score_after": 1275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Compiles now (rev 57f787d136c8e5f3367b, 1290, 90%), but the saved best 1275 (rev cd1e6aa9ac22) is still better. The fix that made the draft compile was casting the mDC base to u8 * before adding temp_lo (the draft's \"unacceptable operand of '+'\" error). Remaining diff is mostly register allocation in the record-shift loop and the 0xC2 test, plus the final `move $v0,$t3` the target has. Next step: restore saved_best and try the handoff's record-copy rewrite (hoist base once, copy record k-1 into k, then add arg0+0xC8/0xCC/0xD0 to the new record) to see whether it beats 1275.",
+  "by": "claude-haiku-61",
+  "created_at": 1797409805.49108,
+  "score_before": 1275,
+  "score_after": 1275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Best stays saved 1275 (rev cd1e6aa9ac22, m2c-derived with phantom_wide/__repair_store hacks). Clean typed rewrites tried this session: 6625 (rev 2beca0f6df2c0f519de6) and 7810 (rev ecd1b621355b39e7c64b, with idx = *(s16*)(arg0+0xC2) hoisted). Both differ mainly in the branch shape of the `if (i==0) ... else if (i<limit && idx==0)` block: target uses a bnel/beql form and keeps v1=1 as the constant for the 0xD4 store, which my rewrites do not reproduce. Next step: start from saved 1275 and only hoist the 0xC2 read in the else-if condition; do not use the clean rewrites as base.",
+  "by": "claude-haiku-61",
+  "created_at": 1797432083.796272,
+  "score_before": 1275,
+  "score_after": 1275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2685 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 3305 under its own settings (the saved C: 1275); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553161.5172648,
+  "score_before": 1275,
+  "score_after": 2685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2685 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 3305 under its own settings (the saved C: 1275); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748917.692328,
+  "score_before": 1275,
+  "score_after": 2685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Tried a clean rewrite (FLD macro, no __repair stores, record copy as rec[0..2] = rec[-3..-1] in a for-loop over k = n..1). Scored 4115, worse than the saved best 1275, so not kept. Diff: target computes `addiu $t1,$v0,1` (s16 +1 for D4) before the sh, and the loop's counter uses `sll $t2,$v0,0x10; sra $t3,$t2,0x10` (a s16 cast of k) that we lack; our sub.s order for C8/CC/D0 also differs (target does x, then z/y with lwc1 0x3c before 0xd0). Next step: restore saved_best (get_candidate base=saved_best), keep the saved 1275 structure, and only change the loop counter to a s16 variable (var_v0 as s16) so the sll/sra pair appears.",
+  "by": "claude-haiku-60",
+  "created_at": 1797784376.460848,
+  "score_before": 1275,
+  "score_after": 1275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Confirmed IDO 5.3 C++ (slot 0 of gSubObjectBaseVtable, 12-byte Vec3f struct copy uses $at/$t6/$at idiom, mfhi after break 6, sll/subu/sll/addu/sll *100 with move $a1,$t7). Clean struct-based C with s16 loop counter, Vec3f struct copy arg0->unk_DC[i] = arg0->unk_DC[i-1], and unk_C2=(unk_C2+1)%unk_C0 before unk_BE+=unk_C4 drops score from 1275 (ido-7.1) to 365 (plain p=&arg0->unk_DC[i]), 290 (p=arg0->unk_DC; p[i].x+=..., trial_id=90fb87b604807bda0765 under ido-5.3 -O2), and 185 (static Vec3f* vec3_add_ret returning dst, trial_id=da1e0c101aad2879df6e under ido-5.3 -O3: top 45 and bottom 45 insns 100% byte-identical, only 17 regalloc + 1 missing dead move $a1,$a3 inside the loop). Remaining single missing insn (move $a1,$a3 after addu $a3,$t7,$a2) is a cfront inline Vec3f::operator+= artifact; blocked on this host because ido-5.3-cxx guest VM currently fails with ENOSPC. Next step once ido-5.3-cxx VM is fixed: compile trial 90fb87b604807bda0765 / da1e0c101aad2879df6e as real C++ with inline Vec3f::operator+=(const Vec3f&) returning *this under ido-5.3-cxx -O2.",
+  "by": "manual-fbfa7735701b4792",
+  "created_at": 1797900980.550211,
+  "score_before": 1275,
+  "score_after": 1275
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reduced 1275 -> 290 (ido-5.3 -O2, trial 90fb87b604807bda0765) and 185 (ido-5.3 -O3, trial da1e0c101aad2879df6e); 129/130 insns exact, remaining 1 missing move $a1,$a3 requires ido-5.3-cxx (currently blocked by guest VM ENOSPC).",
+  "by": "manual-fbfa7735701b4792",
+  "created_at": 1797900981.290736,
+  "score_before": 1275,
+  "score_after": 1275
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Real compiler is ido-5.3 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (score 185 with a static helper Vec3 *vec3_add_ret(dst,src) inlined for the DC[i].xyz += C8 add; saved as compiler_experiments trial 67caea7f115bcef6ca87). Only rows left: the inlined helper return var. Target keeps a dead `or $a1,$a3,$zero` and loop counter i in $v0; ours puts the inline return var in $v0 (uopt ugen: move $2,$7, as1 deletes it) so i lands in $v1 and mflo/addu shift a1->a2->a3. ~120 variants tried (helper return types/void, p locals, register, arg1 param, copy helper, chain, manual add, f32* helper, loop shapes, extra return-type): all 185 or worse. Not tried: finding C that makes uopt colour the inline result away from $v0.",
+  "by": "manual-bdfdfe8b15394875",
+  "created_at": 1797997974.785463,
+  "score_before": 1275,
+  "score_after": 1275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:01c26153ae8f271eaa2cf3991b0e54e061eff7324e327a92254e278cd2a04363"
+ },
+ {
+  "function": "func_8031E6E4",
+  "text": "Matched under ido-5.3 -O3 (per-function profile). Scaffolding: extra param p kept live by if (p) {} around the copy, loop-local s16 r = unk_D4 tested by if (r) {}; void inlined helper. Finding: docs/learnings/finding/ido-53-loop-local-empty-if-blocks-v1.md (#8477); repair request 1798000675-0639.",
+  "by": "manual-1a584c1b73e64207",
+  "created_at": 1798000679.558591,
+  "score_before": 1275,
+  "score_after": 0
  }
 ]
