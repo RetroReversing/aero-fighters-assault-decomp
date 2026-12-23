@@ -12078,14 +12078,6 @@
   "score_after": 12373
  },
  {
-  "function": "func_8029DF08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 2067 (92.9%), vs 2457 under the function's default ido-7.1 profile. Target frame is 0xc8 with sb of sp47 at 0x47, sw a0 at 0xc8, math_mtx4Identity and func_8022A848/func_80221B2C operate on sp+0x88 and sp+0x48, which look like f32[16] matrices (sp88[16], sp48[16]; that moved the frame to 0xb8, still 16 bytes short). A 9-word or 8-word sp24 array did not change the score (both 2067). Next step: find the 16 missing bytes (perhaps sp24 is a 0x20 array at 0x24 plus a separate local at 0x44) and check the register allocation of the switch dispatch (target does addiu t9,t8,-1 with lbu t8 from 0xb4, ours lbu v1).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657946.957404,
-  "score_before": 2457,
-  "score_after": 2457
- },
- {
   "function": "drawScreenFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on (session stopping for context budget). The machine draft references D_803265B4 and D_803265B0 as extern char arrays which are undefined in the default profile compile; declare them in the header before judging. Local sp48[0x4C] looks like a matrix plus padding; check the frame against the target before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -13937,14 +13929,6 @@
   "score_after": 5981
  },
  {
-  "function": "func_8029DF08",
-  "text": "Profile probe: this saved C scores 2067 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2457 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796666135.133035,
-  "score_before": 2457,
-  "score_after": 2067
- },
- {
   "function": "func_80226790",
   "text": "Profile probe: this saved C scores 10577 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 15020 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14639,14 +14623,6 @@
   "created_at": 1796665618.5997949,
   "score_before": 12941,
   "score_after": 5981
- },
- {
-  "function": "func_8029DF08",
-  "text": "Profile probe: this saved C scores 2067 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2457 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796666135.133035,
-  "score_before": 2457,
-  "score_after": 2067
  },
  {
   "function": "func_80226790",
@@ -30588,14 +30564,6 @@
   "score_after": 12373
  },
  {
-  "function": "func_8029DF08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked for turn budget. Best saved is 1325 (historical 2067 under ido-5.3, 2457 under ido-7.1). Known issues: the m2c M2C_FIELD casts are fine, but the `do { ... } while (0)` wrapper in case 2 and `sp47`/`sp88`/`sp48`/`sp24` stack locals need sizing. Target frame is 0xc8 and math_mtx4Identity/func_8022A848 operate on sp+0x88 and sp+0x48. Next step: compile the ido-5.3 variant once with try_compiler, then fix the frame locals to 0xc8 (add a 0x40 struct spacer before sp88 if needed).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795270.363463,
-  "score_before": 1325,
-  "score_after": 1325
- },
- {
   "function": "drawScreenFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked for turn budget. The draft needs extern char D_803265B0[] and D_803265B4[] declared in the source (they are in the header only in the saved best). Known issues: sp48[0x4C] local is a matrix plus padding, and the frame should be checked against the target before tuning registers. Next step: compile once with the two externs added, then compare the frame size with the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -39394,14 +39362,6 @@
   "created_at": 1796820513.821235,
   "score_before": 12373,
   "score_after": 12373
- },
- {
-  "function": "func_8029DF08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. The saved C is m2c output with do/while(0) wrappers and M2C_UNK types. Stack locals (sp24, sp88, sp48, sp47) need sizing; the target frame is 0xc8. Profile note: this C scores 2067 under ido-5.3 and 2457 under its own settings. Next step: try_compiler with ido-5.3 first, then clean the wrappers and size the locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820520.850989,
-  "score_before": 1325,
-  "score_after": 1325
  },
  {
   "function": "drawScreenFrame",
@@ -50519,15 +50479,6 @@
   "score_after": 12373
  },
  {
-  "function": "func_8029DF08",
-  "text": "Progress 1325 -> 901 (not matched). Fixes that helped: sp88[16], sp48[16] as s32 arrays (frame and mtx/sp88 offsets now match 0xc8 frame); sp24 as s32[6]; case 2 rewritten with a single `u8 t` (declared at top, C89) read once from D_80348B98, `arg0[0xB6]=t; func(&sp24,&D_8032464C,t & 0xFF);` which restores one lbu + andi. Remaining diffs: (1) sp24 sits at sp+0x2c in ours vs 0x24 in target (sp24[6]; sp24 sizes 1-8 and reorderings of sp88/sp48/sp24/sp47/t all tried, none fixed it or were better); (2) first call func_8021CEF8(4,3,0,0,0): target uses addiu $a2,$zero,0 / addiu $a3,$zero,0 while we emit move; literal 0x0, (s32)0, u32/void* prototypes did not change it; (3) switch case-1 and case-5 register allocation (t1 vs t0). Jump table D_8034067C entries differ slightly (case 3..8 shifted by 4 bytes), consistent with case-2 body still differing by one instruction. Next step: work on sp24 offset (try declaring sp24 as a struct/f32 array or moving it before sp88 with [6]) and check whether the addiu-vs-move on the first call is from scheduling with the beqz delay slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848479.29933,
-  "score_before": 1325,
-  "score_after": 901,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
- },
- {
   "function": "drawScreenFrame",
   "text": "Draft compiles now (externs D_803265B0/B4 are in the source). Best this session 1339 at revision 54e6bbacd798b4181b14 (saved best 1324 is from older source; check it). Found: func_80221F44 prototype (s32,s32,f32,f32) and calls func_80221F44(0,0,0.0f,255.0f) match the target's arg passing for the two calls (the target passes 0.0 via mtc1 $zero,$f12 / mfc1 $a2 / mov.s $f14). Remaining diffs: our 0.0f is loaded as addiu $a2,$zero,0 instead of the mtc1/mfc1/mov.s round-trip (try a f32 local zero, e.g. f32 z = 0.0f; passing z); the lw of arg0 uses $v1 where target uses $v0 (register choice); sp34 sits at 0x30 vs target 0x34 (stack layout, try declaring sp34 before sp40/sp48 or changing sp48 size). Next step: try `f32 z = 0.0f;` local for the 3rd arg and reorder locals sp34/sp40/sp48.",
   "by": "api-claude-haiku-5-5-20",
@@ -55384,14 +55335,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ecf6e51912a40928b3137eda622c300e99e67a33f02b02b37af1dd70b49e7949"
  },
  {
-  "function": "func_8029DF08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; releasing at session budget end. Inherited saved best scores 901 (from the previous handoff: sp88[16]/sp48[16] s32 arrays fix the 0xc8 frame; sp24 is at sp+0x2c vs target 0x24; single u8 t for case 2 restores one lbu+andi). Next step: change sp24 to the position that gives sp+0x24 (e.g. move its declaration above sp47/t or shrink sp24 to a layout that puts it at 0x24), then re-check the case 2 store sequence with try_compiler(ido-5.3) first, since that profile scored better in the handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864166.7155552,
-  "score_before": 901,
-  "score_after": 901
- },
- {
   "function": "drawScreenFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; released to end the session within the context budget. Inherited best 1339 (rev 54e6bbacd798b4181b14). Draft needs externs D_803265B0/B4 (already in the candidate source). Next step: compile the best revision once, then check the frame: sp48[0x4C] matrix + sp94/sp34/sp40 locals against the target's frame size, and the func_80221F44(0,0,0.0f,255.0f) float-argument passing noted in the handoff.",
   "by": "api-claude-haiku-5-5-20",
@@ -59705,14 +59648,6 @@
   "score_after": 12373
  },
  {
-  "function": "func_8029DF08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Inherited saved best is 901 (sp88[16] and sp48[16] s32 arrays give the 0xC8 frame; case 2 uses a single u8 t). Remaining known diff: sp24 sits at sp+0x2C instead of target sp+0x24. Next step: move the sp24[6] declaration relative to sp88/sp48/sp47/t so that it lands at sp+0x24, then recheck the case 2 lbu/andi pattern.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875536.405171,
-  "score_before": 901,
-  "score_after": 901
- },
- {
   "function": "drawScreenFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Inherited best is 1339 (revision 54e6bbacd798b4181b14; saved best 1324 is older). Known points: the draft's externs D_803265B0/B4 are declared but the judge reported them undefined on the inherited revision, so check that they are in the header. func_80221F44(0,0,0.0f,255.0f) matches the target's argument passing for the two calls. Next step: compile revision 54e6bbacd798b4181b14 once, then check the frame size (sp48[0x4C] matrix plus sp94/sp34/sp40) against the target before editing registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -62646,14 +62581,6 @@
   "score_after": 2565
  },
  {
-  "function": "func_8029DF08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 901 (rev ed4bc3b45d246b774b61 is the current 901 candidate). This session: reordering sp24 relative to sp88/sp48 (sp24 first: 908; sp24 after sp48: 904), both worse. Remaining: sp24 at sp+0x2C vs target 0x24; also the 'addiu $a2,$zero,0' vs 'move' for the zero args, which suggests the call args should be written as literal 0 with typed arg; untested. Next step: try the sp24 position with sp47/t moved between sp48 and sp24, and check the call args (0 vs NULL) with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796957228.767497,
-  "score_before": 901,
-  "score_after": 901
- },
- {
   "function": "drawScreenFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile, ending for session budget. Inherited best 1339 (rev 54e6bbacd798b4181b14). Next step: compile that revision once, then compare the frame against the target (sp48[0x4C] matrix plus sp94/sp34/sp40 locals), and check that D_803265B0/B4 are declared in the header.",
   "by": "api-claude-haiku-5-5-20",
@@ -63001,14 +62928,6 @@
   "score_after": 8196
  },
  {
-  "function": "func_8029DF08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session effort budget nearly used. Saved best 901 (rev ed4bc3b45d246b774b61). Remaining: sp24 sits at sp+0x2C instead of target sp+0x24. Reordering sp24 relative to sp88/sp48 gave 908 and 904 (both worse). Also the zero-arg calls use addiu $a2,$zero,0 in target vs move in candidate, so write those literal args directly. Next step: keep sp88/sp48 order and shrink the frame by 8 before sp24 (e.g. drop t or sp47 into one u8 pad), then recheck sp24's offset.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796958414.7632809,
-  "score_before": 901,
-  "score_after": 901
- },
- {
   "function": "drawScreenFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile. Inherited best 1339 (rev 54e6bbacd798b4181b14; saved best 1324 is older). Next step: compile that revision once, check the frame against target (sp48[0x4C] matrix plus sp94/sp34/sp40 locals), and confirm D_803265B0/B4 are declared in the header (judge reported them undefined on the inherited revision).",
   "by": "api-claude-haiku-5-5-20",
@@ -63284,14 +63203,6 @@
   "created_at": 1796959365.892067,
   "score_before": 8196,
   "score_after": 8196
- },
- {
-  "function": "func_8029DF08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort budget; no compile this claim. Saved best rev ed4bc3b45d246b774b61 scores 901. Remaining diff: sp24 sits at sp+0x2C vs target sp+0x24. Earlier reorders of sp24 against sp88/sp48 scored 908 and 904, both worse. The zero-arg calls use 'addiu $a2,$zero,0' in the target where the candidate uses a move, so write those literal args directly. Next step: keep the saved best, try sp24 declared as s32 sp24[6] after sp88 with a 2-word padding local, then compare with get_assembly(focus=\"mismatch:1\").",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796959381.09283,
-  "score_before": 901,
-  "score_after": 901
  },
  {
   "function": "drawScreenFrame",
@@ -68222,14 +68133,6 @@
   "created_at": 1797013137.150475,
   "score_before": 12373,
   "score_after": 12373
- },
- {
-  "function": "func_8029DF08",
-  "text": "No progress this claim. A compile_and_diff of a hand-pasted C with the header declarations omitted failed (undefined D_ symbols), which moved the working revision to 5e6149d8624527bb77b7 (broken). Recover with get_candidate(base=\"saved_best\") (saved 901, rev ed4bc3b45d246b774b61) before patching. Target starts with func_8021CEF8(...) with 'addiu $a3,$zero,0' and 'sw $zero,0x10($sp)'. Remaining diff per earlier notes: sp24 at sp+0x2C vs target sp+0x24; zero-arg calls use 'addiu $aN,$zero,0' in target but a move in the candidate. Next step: from saved_best, write the zero-valued args as literal 0 (not a copy of a register) in the func_8021CEF8 and func_8021E66C calls and re-check the sp24 offset with one compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013154.5075881,
-  "score_before": 901,
-  "score_after": 901
  },
  {
   "function": "drawScreenFrame",
@@ -74112,14 +74015,6 @@
   "score_after": 12373
  },
  {
-  "function": "func_8029DF08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Tried 3 declaration-order variants of the locals (sp24 before/after sp88/sp48/t): 908, 904, 901 (no gain). Saved best 901 (rev ed4bc3b45d246b774b61) is still the best. Target emits `addiu $a2,$zero,0` / `addiu $a3,$zero,0` for the trailing zero args of func_8021CEF8(4,3,0,0,0), while the candidate emits `move $a2,$zero`, so the zero args are probably not literal constants in the original. Next step: try the call with the zero args passed through a typed value (e.g. a s32 local set to 0, or a cast of 0 to a different type) to get addiu, then fix the sp24 offset (+0x2C vs +0x24).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033268.629848,
-  "score_before": 901,
-  "score_after": 901
- },
- {
   "function": "drawScreenFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget; no compile this claim. Inherited best 1339 (rev 54e6bbacd798b4181b14; saved best 1324 is older). Declarations in the inherited C are incomplete: the judge reported D_803265B0/D_803265B4 as undefined, so add `extern char D_803265B0[], D_803265B4[];` to the shared header or the file before judging. Frame: target matrix sp48[0x4C] plus sp94/sp34/sp40 locals; the candidate's stack is not yet compared. Next step: compile rev 54e6bbacd798b4181b14 once, then read the first stack row with last_diff and fix the sp40/sp34 order.",
   "by": "api-claude-haiku-5-5-20",
@@ -77455,14 +77350,6 @@
   "created_at": 1797041215.035892,
   "score_before": 12373,
   "score_after": 12373
- },
- {
-  "function": "func_8029DF08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile on this claim (low effort budget). Saved best 901 (rev ed4bc3b45d246b774b61). Declaration-order variants of sp24 gave 908, 904 and 901, so no gain there. Target emits addiu $a2,$zero,0 and addiu $a3,$zero,0 for the trailing zero arguments of func_8021CEF8(4,3,0,0,0), and sw $zero,0x10($sp); the candidate emits move $a2,$zero. Next step: try passing the zero arguments through a volatile or a zero-valued local so IDO emits addiu rather than move, and check the stack-store order around sp88/sp48.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041220.899647,
-  "score_before": 901,
-  "score_after": 901
  },
  {
   "function": "drawScreenFrame",
@@ -96480,15 +96367,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ecf6e51912a40928b3137eda622c300e99e67a33f02b02b37af1dd70b49e7949"
  },
  {
-  "function": "func_8029DF08",
-  "text": "Not matched. Best stays 901 (rev ed4bc3b45d246b774b61). Tried this session: (a) `s32 z = 0;` local as trailing args of func_8021CEF8 -> still 901, still `move $a2,$zero`; (b) moving sp24 before sp47/t -> 904 (worse, sp47 moves to 0x2f, sp24 to 0x30). Target has sp24 at 0x24 and sp47 at 0x47, so sp47 sits ~0x20 above sp24 and something unseen fills 0x3c..0x46; the local frame is not just a declaration-order problem. Next step: find what occupies 0x3c..0x47 (maybe an extra s32 pad or a larger sp88/sp48 offset) before reordering again. Restored saved best; no compile was made after restoring.",
-  "by": "claude-haiku-61",
-  "created_at": 1797283598.143394,
-  "score_before": 901,
-  "score_after": 901,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
- },
- {
   "function": "func_80298AB0",
   "text": "Not matched. Best saved score 6427 (historical); current candidate 8350 (rev 318b9efc53c5d491ee7a). Target frame is 0x100 and my draft is 0xe8: every local in the target sits 0x18 higher (spBC at 0xbc vs my 0xa4, sp88 at 0x7c vs 0x64), and the arg spills are at 0x104/0x108 vs 0xec/0xf0. Changing spBC from [0x3C] to [0x54] did not move any offset, so the extra 0x18 is not in spBC. Also the target calls func_802AEDD4 before loading arg0+0x14 (lw after jal in my order is reversed) and uses bnel on the B75 test. Next step: find the object that adds 0x18 at the bottom of the frame (outgoing-arg area or an unused-by-name local such as a 6-word array passed by address), then fix the float-abs pattern (target uses sub.s then mfc1/abs-like sequences, not my -(x) form).",
   "by": "claude-haiku-61",
@@ -103723,15 +103601,6 @@
   "score_after": 12373
  },
  {
-  "function": "func_8029DF08",
-  "text": "Not matched; saved best stays 901 (rev ed4bc3b45d246b774b61). Frame-layout experiments this session, none better: sp24[8] -> 919 (frame 0xd0, sp24 at 0x2c); sp24[6] with `s32 pad[2]` after it -> 919 (sp24 at 0x34); pad before sp24 -> 919 (sp24 at 0x2c, frame 0xd0). Any added local grows the frame to 0xd0. The baseline [6] layout (frame 0xc8, sp88 at 0x88, sp48 at 0x48, sp47 at 0x47) already matches the target except sp24 sits at 0x2c where the target has 0x24. Trailing zeros still emit `move $a2/$a3,$zero`, not `addiu ...,0`. Next step: find what occupies 0x24..0x2b in the target (an 8-byte local of a different type or alignment, e.g. an f32 or u8 array) rather than adding plain s32 locals.",
-  "by": "claude-haiku-61",
-  "created_at": 1797389858.398853,
-  "score_before": 901,
-  "score_after": 901,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
- },
- {
   "function": "func_80298AB0",
   "text": "Not matched. Best 6272 (79.2%) at revision 21f931d49d63b8c02071: the draft now compiles after dropping the (f64) casts on the func_80231A24 calls (they are plain f32 args on an unprototyped callee). Remaining differences: the entry branch order (target has `bnel` at the top of the if, and the `mtc1 $zero,$f2` zero load), the sign-select pattern for sp64[1]/sp64[0]/sp48[*] (target uses `sub.s` then `neg.s` in the other order), and the call-argument regs for func_802CF148 (target's &sp74..&sp84 pointers are in t1/t2, ours in t0/t1, so the local declaration order is off). Next step: rewrite the if-else sign-select blocks as the target's `neg.s` form and reorder the declarations of sp84/sp80/sp7C/sp78/sp74 so their addresses come out as 0x78/0x74 in the right registers.",
   "by": "claude-haiku-61",
@@ -108108,15 +107977,6 @@
   "score_before": 12523,
   "score_after": 12523,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ecf6e51912a40928b3137eda622c300e99e67a33f02b02b37af1dd70b49e7949"
- },
- {
-  "function": "func_8029DF08",
-  "text": "Not matched; best stays 901 (96.9%, rev 036b162688ffbbb838ec, the saved draft). Measured residual: (1) target uses `addiu $a2,$zero,0` / `addiu $a3,$zero,0` for the trailing zeros of func_8021CEF8(4,3,0,0,0) where mine uses `move`. (2) Frame: target frame is 0xc8 and sp24 is at 0x24; mine is 0xc8 but sp24 is at 0x2c. Shrinking sp88 to [14] gives frame 0xc0 (912, worse), so sp88[16] is right for the frame size and the 8 bytes sit in the locals above sp24 or the order of sp47/t/sp24 is off. Declaration-order tries gave 904-908 earlier. (3) Register allocation of `t` (target lbu via t8, mine via v0) and the case-5 sb/addiu $t1 vs $t0 swap. Next step: find which 8-byte local sits above sp24 in the target (try a separate s32 pad that is used, or split sp88 into a 2-word and 14-word part) so sp24 lands at 0x24 while the frame stays 0xc8.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405609.67382,
-  "score_before": 901,
-  "score_after": 901,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
  },
  {
   "function": "func_80298AB0",
@@ -123771,24 +123631,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8029DF08",
-  "text": "Reduced func_8029DF08 from 901 -> 165 under default ido-7.1 (rev 010306817910ecc0ed86) and to score 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (compiler_experiments trial_id=6f28cd15d2a1a500ee16). Key fixes: (1) func_8021CEF8 is varargs (s32, ...) taking f64: 0.0 at entry and 0.9959 (D_803406A0) at exit (901 -> 249); (2) staging nested call results (textCenteredX, getCurFontTextWidth) into s32 x and stepping y=0x7D / y-=0xD fixes the sp24 stack offset (0x24) and move $a0,$v0 reorder (249 -> 165 under ido-7.1); (3) under ido-5.3, folding t=gCoinCount; arg0[0xB6]=t; func_8023072C(..., t & 0xFF) into func_8023072C(..., (arg0[0xB6] = gCoinCount) & 0xFF) puts gCoinCount in $t8 instead of $v0 and eliminates all 33 regalloc diffs down to 4 rows (score 20). Remaining blocker (20 -> 0): single $t8 <-> $t9 swap on the 5th-arg 0xFF of case 6 drawTitleBanner(&D_80324680, ...) and case 7 drawLabelBox(&D_80324690, ...). 450+ C variants under ido-5.3 all stay at 20. Note func_8029DF08 is a C++ virtual method (slot 11 of gDerivedSubObjVtable); retry with ido-5.3-cxx / ido-6.0-tables4 once guest VM ENOSPC is resolved.",
-  "by": "manual-2eada21e8c6e4b01",
-  "created_at": 1797888551.164747,
-  "score_before": 231,
-  "score_after": 165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
- },
- {
-  "function": "func_8029DF08",
-  "text": "Reduced 901 -> 165 (ido-7.1) and score 20 (ido-5.3 trial_id=6f28cd15d2a1a500ee16); 4 regalloc rows ($t8/$t9 swap in case 6/7) remain across 450+ ido-5.3 C variants; likely needs ido-5.3-cxx / ido-6.0-tables4 once guest VM ENOSPC is fixed.",
-  "by": "manual-2eada21e8c6e4b01",
-  "created_at": 1797888582.983313,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
- },
- {
   "function": "initSubObjectBase",
   "text": "Not matched. Saved best 3005 (saved_best; the machine-draft C with `__base_D_803476A0` and `register void *temp_v0`). My clean rewrite (s1 local, direct `D_803476A0` loads, conditional extra SystemHeap_Malloc(0xC) calls) scored 4202: frame 0x20 vs target 0x18, and the pointer lives in $a1 (move a1,a0 / move a1,v0) with spills `sw a1,0x18(sp)` around the two conditional SystemHeap_Malloc(0xC) calls and reload after each. Our version keeps it in v1 with spill at 0x1c. Target also loads D_803476A0 into f12 via `lui at / lwc1 f12` and computes the 0x7F/0xFA float products with mul.s before the trunc.w.s stores. Next step: from saved_best, drop the `temp_ft2`/`temp_ft4` float temps and instead write the constant stores as literal 255/0 where IDO folds them, and use a single `void *a1` local (reassigned by the two guarded allocs) so IDO keeps the pointer in $a1 and frame at 0x18.",
   "by": "api-claude-haiku-5-5-20",
@@ -132017,5 +131859,163 @@
   "score_before": 3237,
   "score_after": 3237,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:08aadc0847f99a1b0d6cef2f82ded0960aded678a0da2af8ae1e2541eb05c58e"
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 2067 (92.9%), vs 2457 under the function's default ido-7.1 profile. Target frame is 0xc8 with sb of sp47 at 0x47, sw a0 at 0xc8, math_mtx4Identity and func_8022A848/func_80221B2C operate on sp+0x88 and sp+0x48, which look like f32[16] matrices (sp88[16], sp48[16]; that moved the frame to 0xb8, still 16 bytes short). A 9-word or 8-word sp24 array did not change the score (both 2067). Next step: find the 16 missing bytes (perhaps sp24 is a 0x20 array at 0x24 plus a separate local at 0x44) and check the register allocation of the switch dispatch (target does addiu t9,t8,-1 with lbu t8 from 0xb4, ours lbu v1).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657946.957404,
+  "score_before": 2457,
+  "score_after": 2457
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "Profile probe: this saved C scores 2067 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2457 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796666135.133035,
+  "score_before": 2457,
+  "score_after": 2067
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "Profile probe: this saved C scores 2067 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2457 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796666135.133035,
+  "score_before": 2457,
+  "score_after": 2067
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked for turn budget. Best saved is 1325 (historical 2067 under ido-5.3, 2457 under ido-7.1). Known issues: the m2c M2C_FIELD casts are fine, but the `do { ... } while (0)` wrapper in case 2 and `sp47`/`sp88`/`sp48`/`sp24` stack locals need sizing. Target frame is 0xc8 and math_mtx4Identity/func_8022A848 operate on sp+0x88 and sp+0x48. Next step: compile the ido-5.3 variant once with try_compiler, then fix the frame locals to 0xc8 (add a 0x40 struct spacer before sp88 if needed).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795270.363463,
+  "score_before": 1325,
+  "score_after": 1325
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. The saved C is m2c output with do/while(0) wrappers and M2C_UNK types. Stack locals (sp24, sp88, sp48, sp47) need sizing; the target frame is 0xc8. Profile note: this C scores 2067 under ido-5.3 and 2457 under its own settings. Next step: try_compiler with ido-5.3 first, then clean the wrappers and size the locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820520.850989,
+  "score_before": 1325,
+  "score_after": 1325
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "Progress 1325 -> 901 (not matched). Fixes that helped: sp88[16], sp48[16] as s32 arrays (frame and mtx/sp88 offsets now match 0xc8 frame); sp24 as s32[6]; case 2 rewritten with a single `u8 t` (declared at top, C89) read once from D_80348B98, `arg0[0xB6]=t; func(&sp24,&D_8032464C,t & 0xFF);` which restores one lbu + andi. Remaining diffs: (1) sp24 sits at sp+0x2c in ours vs 0x24 in target (sp24[6]; sp24 sizes 1-8 and reorderings of sp88/sp48/sp24/sp47/t all tried, none fixed it or were better); (2) first call func_8021CEF8(4,3,0,0,0): target uses addiu $a2,$zero,0 / addiu $a3,$zero,0 while we emit move; literal 0x0, (s32)0, u32/void* prototypes did not change it; (3) switch case-1 and case-5 register allocation (t1 vs t0). Jump table D_8034067C entries differ slightly (case 3..8 shifted by 4 bytes), consistent with case-2 body still differing by one instruction. Next step: work on sp24 offset (try declaring sp24 as a struct/f32 array or moving it before sp88 with [6]) and check whether the addiu-vs-move on the first call is from scheduling with the beqz delay slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848479.29933,
+  "score_before": 1325,
+  "score_after": 901,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; releasing at session budget end. Inherited saved best scores 901 (from the previous handoff: sp88[16]/sp48[16] s32 arrays fix the 0xc8 frame; sp24 is at sp+0x2c vs target 0x24; single u8 t for case 2 restores one lbu+andi). Next step: change sp24 to the position that gives sp+0x24 (e.g. move its declaration above sp47/t or shrink sp24 to a layout that puts it at 0x24), then re-check the case 2 store sequence with try_compiler(ido-5.3) first, since that profile scored better in the handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864166.7155552,
+  "score_before": 901,
+  "score_after": 901
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Inherited saved best is 901 (sp88[16] and sp48[16] s32 arrays give the 0xC8 frame; case 2 uses a single u8 t). Remaining known diff: sp24 sits at sp+0x2C instead of target sp+0x24. Next step: move the sp24[6] declaration relative to sp88/sp48/sp47/t so that it lands at sp+0x24, then recheck the case 2 lbu/andi pattern.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875536.405171,
+  "score_before": 901,
+  "score_after": 901
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 901 (rev ed4bc3b45d246b774b61 is the current 901 candidate). This session: reordering sp24 relative to sp88/sp48 (sp24 first: 908; sp24 after sp48: 904), both worse. Remaining: sp24 at sp+0x2C vs target 0x24; also the 'addiu $a2,$zero,0' vs 'move' for the zero args, which suggests the call args should be written as literal 0 with typed arg; untested. Next step: try the sp24 position with sp47/t moved between sp48 and sp24, and check the call args (0 vs NULL) with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796957228.767497,
+  "score_before": 901,
+  "score_after": 901
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session effort budget nearly used. Saved best 901 (rev ed4bc3b45d246b774b61). Remaining: sp24 sits at sp+0x2C instead of target sp+0x24. Reordering sp24 relative to sp88/sp48 gave 908 and 904 (both worse). Also the zero-arg calls use addiu $a2,$zero,0 in target vs move in candidate, so write those literal args directly. Next step: keep sp88/sp48 order and shrink the frame by 8 before sp24 (e.g. drop t or sp47 into one u8 pad), then recheck sp24's offset.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958414.7632809,
+  "score_before": 901,
+  "score_after": 901
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort budget; no compile this claim. Saved best rev ed4bc3b45d246b774b61 scores 901. Remaining diff: sp24 sits at sp+0x2C vs target sp+0x24. Earlier reorders of sp24 against sp88/sp48 scored 908 and 904, both worse. The zero-arg calls use 'addiu $a2,$zero,0' in the target where the candidate uses a move, so write those literal args directly. Next step: keep the saved best, try sp24 declared as s32 sp24[6] after sp88 with a 2-word padding local, then compare with get_assembly(focus=\"mismatch:1\").",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796959381.09283,
+  "score_before": 901,
+  "score_after": 901
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "No progress this claim. A compile_and_diff of a hand-pasted C with the header declarations omitted failed (undefined D_ symbols), which moved the working revision to 5e6149d8624527bb77b7 (broken). Recover with get_candidate(base=\"saved_best\") (saved 901, rev ed4bc3b45d246b774b61) before patching. Target starts with func_8021CEF8(...) with 'addiu $a3,$zero,0' and 'sw $zero,0x10($sp)'. Remaining diff per earlier notes: sp24 at sp+0x2C vs target sp+0x24; zero-arg calls use 'addiu $aN,$zero,0' in target but a move in the candidate. Next step: from saved_best, write the zero-valued args as literal 0 (not a copy of a register) in the func_8021CEF8 and func_8021E66C calls and re-check the sp24 offset with one compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013154.5075881,
+  "score_before": 901,
+  "score_after": 901
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried 3 declaration-order variants of the locals (sp24 before/after sp88/sp48/t): 908, 904, 901 (no gain). Saved best 901 (rev ed4bc3b45d246b774b61) is still the best. Target emits `addiu $a2,$zero,0` / `addiu $a3,$zero,0` for the trailing zero args of func_8021CEF8(4,3,0,0,0), while the candidate emits `move $a2,$zero`, so the zero args are probably not literal constants in the original. Next step: try the call with the zero args passed through a typed value (e.g. a s32 local set to 0, or a cast of 0 to a different type) to get addiu, then fix the sp24 offset (+0x2C vs +0x24).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033268.629848,
+  "score_before": 901,
+  "score_after": 901
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile on this claim (low effort budget). Saved best 901 (rev ed4bc3b45d246b774b61). Declaration-order variants of sp24 gave 908, 904 and 901, so no gain there. Target emits addiu $a2,$zero,0 and addiu $a3,$zero,0 for the trailing zero arguments of func_8021CEF8(4,3,0,0,0), and sw $zero,0x10($sp); the candidate emits move $a2,$zero. Next step: try passing the zero arguments through a volatile or a zero-valued local so IDO emits addiu rather than move, and check the stack-store order around sp88/sp48.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041220.899647,
+  "score_before": 901,
+  "score_after": 901
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "Not matched. Best stays 901 (rev ed4bc3b45d246b774b61). Tried this session: (a) `s32 z = 0;` local as trailing args of func_8021CEF8 -> still 901, still `move $a2,$zero`; (b) moving sp24 before sp47/t -> 904 (worse, sp47 moves to 0x2f, sp24 to 0x30). Target has sp24 at 0x24 and sp47 at 0x47, so sp47 sits ~0x20 above sp24 and something unseen fills 0x3c..0x46; the local frame is not just a declaration-order problem. Next step: find what occupies 0x3c..0x47 (maybe an extra s32 pad or a larger sp88/sp48 offset) before reordering again. Restored saved best; no compile was made after restoring.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283598.143394,
+  "score_before": 901,
+  "score_after": 901,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "Not matched; saved best stays 901 (rev ed4bc3b45d246b774b61). Frame-layout experiments this session, none better: sp24[8] -> 919 (frame 0xd0, sp24 at 0x2c); sp24[6] with `s32 pad[2]` after it -> 919 (sp24 at 0x34); pad before sp24 -> 919 (sp24 at 0x2c, frame 0xd0). Any added local grows the frame to 0xd0. The baseline [6] layout (frame 0xc8, sp88 at 0x88, sp48 at 0x48, sp47 at 0x47) already matches the target except sp24 sits at 0x2c where the target has 0x24. Trailing zeros still emit `move $a2/$a3,$zero`, not `addiu ...,0`. Next step: find what occupies 0x24..0x2b in the target (an 8-byte local of a different type or alignment, e.g. an f32 or u8 array) rather than adding plain s32 locals.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389858.398853,
+  "score_before": 901,
+  "score_after": 901,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "Not matched; best stays 901 (96.9%, rev 036b162688ffbbb838ec, the saved draft). Measured residual: (1) target uses `addiu $a2,$zero,0` / `addiu $a3,$zero,0` for the trailing zeros of func_8021CEF8(4,3,0,0,0) where mine uses `move`. (2) Frame: target frame is 0xc8 and sp24 is at 0x24; mine is 0xc8 but sp24 is at 0x2c. Shrinking sp88 to [14] gives frame 0xc0 (912, worse), so sp88[16] is right for the frame size and the 8 bytes sit in the locals above sp24 or the order of sp47/t/sp24 is off. Declaration-order tries gave 904-908 earlier. (3) Register allocation of `t` (target lbu via t8, mine via v0) and the case-5 sb/addiu $t1 vs $t0 swap. Next step: find which 8-byte local sits above sp24 in the target (try a separate s32 pad that is used, or split sp88 into a 2-word and 14-word part) so sp24 lands at 0x24 while the frame stays 0xc8.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405609.67382,
+  "score_before": 901,
+  "score_after": 901,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "Reduced func_8029DF08 from 901 -> 165 under default ido-7.1 (rev 010306817910ecc0ed86) and to score 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (compiler_experiments trial_id=6f28cd15d2a1a500ee16). Key fixes: (1) func_8021CEF8 is varargs (s32, ...) taking f64: 0.0 at entry and 0.9959 (D_803406A0) at exit (901 -> 249); (2) staging nested call results (textCenteredX, getCurFontTextWidth) into s32 x and stepping y=0x7D / y-=0xD fixes the sp24 stack offset (0x24) and move $a0,$v0 reorder (249 -> 165 under ido-7.1); (3) under ido-5.3, folding t=gCoinCount; arg0[0xB6]=t; func_8023072C(..., t & 0xFF) into func_8023072C(..., (arg0[0xB6] = gCoinCount) & 0xFF) puts gCoinCount in $t8 instead of $v0 and eliminates all 33 regalloc diffs down to 4 rows (score 20). Remaining blocker (20 -> 0): single $t8 <-> $t9 swap on the 5th-arg 0xFF of case 6 drawTitleBanner(&D_80324680, ...) and case 7 drawLabelBox(&D_80324690, ...). 450+ C variants under ido-5.3 all stay at 20. Note func_8029DF08 is a C++ virtual method (slot 11 of gDerivedSubObjVtable); retry with ido-5.3-cxx / ido-6.0-tables4 once guest VM ENOSPC is resolved.",
+  "by": "manual-2eada21e8c6e4b01",
+  "created_at": 1797888551.164747,
+  "score_before": 231,
+  "score_after": 165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
+ },
+ {
+  "function": "func_8029DF08",
+  "text": "Reduced 901 -> 165 (ido-7.1) and score 20 (ido-5.3 trial_id=6f28cd15d2a1a500ee16); 4 regalloc rows ($t8/$t9 swap in case 6/7) remain across 450+ ido-5.3 C variants; likely needs ido-5.3-cxx / ido-6.0-tables4 once guest VM ENOSPC is fixed.",
+  "by": "manual-2eada21e8c6e4b01",
+  "created_at": 1797888582.983313,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
  }
 ]

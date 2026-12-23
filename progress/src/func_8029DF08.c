@@ -46,8 +46,7 @@ void func_8029DF08(u8 *arg0) {
     u8 sp47;
     s32 x;
     s32 __repair_step_y;
-    u8 t;
-    char sp24[20];
+    char sp24[24];
 
     sp47 = sGameMode;
     if (isSlotStateFour() != 0) {
@@ -83,9 +82,8 @@ void func_8029DF08(u8 *arg0) {
             __repair_step_y -= 0xD;
             drawTextAt(x, __repair_step_y, &sp24);
             setTextRgba(0, 0x80, 0, 0xFF);
-            t = gCoinCount;
-            arg0[0xB6] = t;
-            formatText(&sp24, &D_8032464C, t & 0xFF);
+            arg0[0xB6] = gCoinCount;
+            formatText(&sp24, &D_8032464C, arg0[0xB6]);
             x = getCurFontTextWidth(&sp24);
             drawTextAt(0x121 - x, 0x41, &sp24);
         } else {
