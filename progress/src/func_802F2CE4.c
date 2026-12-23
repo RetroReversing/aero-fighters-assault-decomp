@@ -60,7 +60,6 @@ typedef Rec_func_802F2CE4_arg0 R;
 void func_802F2CE4(R *p) {
     s32 sp3C;
     char sp30[0xC];
-    s32 ten = 10;
 
     drawBannerQuad();
     drawMissionResultPanel(p);
@@ -71,7 +70,7 @@ void func_802F2CE4(R *p) {
         D_80348238 = p->m1CC + p->m1D4 + p->m164;
         p->mBD = 1;
     }
-    setTextScale(D_803443B0, D_803443B0);
+    setTextScale(1.3f, 1.3f);
     setTextFontIndex(1);
     switch (p->mA4) {
     case 5:
@@ -145,7 +144,7 @@ void func_802F2CE4(R *p) {
         p->m164 = p->m1D0;
     }
     formatText(sp30, &D_8032874C, p->m164);
-    sp3C = 8 - (strLen(sp30) % 8);
+    { sp3C = 8 - (strLen(sp30) % 8);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
     drawTextAt((sp3C * 8) + 0xBE, 0x7A, sp30);
     setTextFontIndex(1);
@@ -158,9 +157,10 @@ void func_802F2CE4(R *p) {
         D_80348238 = p->m1D4 + p->m1CC + p->m1D0;
     }
     formatText(sp30, &D_8032875C, D_80348238);
-    drawTextAt(((ten - (strLen(sp30) % ten)) * 8) + 0xBE, 0x26, sp30);
+    sp3C = 10;
+    drawTextAt(((sp3C - (strLen(sp30) % sp3C)) * 8) + 0xBE, 0x26, sp30);
     setTextFontIndex(0);
-    setTextScale(D_803443D0, D_803443D0);
+    setTextScale(0.9f, 0.9f);
     drawTextAt(0x28, 0x26, &D_80328760);
     func_802ED694(p);
-}
+} }

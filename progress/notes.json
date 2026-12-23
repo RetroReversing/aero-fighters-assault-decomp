@@ -12283,14 +12283,6 @@
   "score_after": 1363
  },
  {
-  "function": "func_802F2CE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further: session context nearly used. Best-known C is the m2c draft (score 3914 under own profile; 3614 under the -DNON_MATCHING profile). Remaining issues to check first: the draft's temp_v0_2 is u8 but the case-3/4 branches write the field back (possible spill-only artifact), the s32 cast in the 0xA4 >= 9 check, and the redundant self-assignment `M2C_FIELD(arg0,s32*,0x1D0) = M2C_FIELD(arg0,s32*,0x1D0)` in case 3, which may need removal to match. Next step: compile the candidate with that self-assignment removed and compare the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657556.674926,
-  "score_before": 3914,
-  "score_after": 3914
- },
- {
   "function": "updateFighterSelectRows",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft does not compile: `var_s0 != sp60` and `&sp54`/`&sp44` pointer assignments are rejected or warned (s32 array vs s32* types; sp54/sp60 are arrays, so use `s32 *var_s0` with `var_s0 != &sp60[0]`-style compare and `s32 *` locals for sp44). The switch at the top is a fallthrough cascade (cases 5->4->3->2->1, 'if (var_v0 >= 6) var_v0=5' clamp). Next step: fix the pointer declarations so it compiles, then compile_and_diff and look at the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -31547,15 +31539,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
  },
  {
-  "function": "func_802F2CE4",
-  "text": "Best 2530 (91.7%) at revision 9ee80f4836d0292f2bc7 (saved draft with whitespace-only edit). Main mismatch: stack frame 0x58 vs target 0x40 (locals sp3C/sp30 and a 0x30-byte scratch in the target at sp+0x30 vs ours sp+0x50), and the case-1..4 register allocation of the m158/m15C stores (target loads mF0 into t5 before storing 0x3E8 into t6; ours reverses). The draft's temp_v0_2 is u8 and written back in the case branches; fixing the frame needs removing the stack-local temporaries (possibly no sp30 array in the original: target passes sp+0x30 to func_8023072C). Next step: try a single `M2C_UNK sp30` removal / move to a `s32 sp30[..]` with a 0x10-byte size, and declare the f64 call result via a temp so the mov.d ops disappear. Not yet tried: try_local_repairs(stack_padding, spill_normalization).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795005.720503,
-  "score_before": 2530,
-  "score_after": 2530,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
- },
- {
   "function": "updateFighterSelectRows",
   "text": "Best score 14 at revision 659144fc40fe85338cfb (from 229 at start of this claim). Fixes that helped: sp54 must be a single s32[6] array (sp54[0..2] at 0x54..0x5C, sp54[3..5]=sp60, loop walks var_s0[0] and var_s0[3] until sp54+3); declare sp54 before sp44; `var_v0 = 5U; *(u8*)(arg0+0x1CA)=var_v0;` swapped to `*(u8*)(arg0+0x1CA)=5U; var_v0=*(u8*)(arg0+0x1CA);` (score 212->37); var_v0 as s32 (37->14). Remaining diffs: (1) loop end `addiu $t6,$sp,0x60` compiled as $t7 (register only; sp54+3 and &sp54[3] both give t7); (2) second loop spills: target sw v1 at 0x34($sp) and v0 at 0x30($sp), ours at 0x30 and 0x3c, so frame temps differ (the held/var_v0_2 pointer-walk spill slots). Tried without gain: try_local_repairs on 659144 (none better), declaring held before sp44 (compile error), pointer-walk index variant (score 80), dummy-variable variants not tried. Next step: restructure second loop (sp44 walk with var_v0_2 declared before held, or index form) to fix spill slots 0x30/0x34; then the 0x60 register.",
   "by": "api-claude-haiku-5-5-20",
@@ -40754,14 +40737,6 @@
   "score_before": 225,
   "score_after": 225,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
- },
- {
-  "function": "func_802F2CE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session context budget nearly used. Saved best 2530 (91.7%) at rev 9ee80f4836d0292f2bc7 is the m2c draft with whitespace edits. Known issues: frame 0x58 vs target 0x40 (sp3C/sp30 locals, target has a 0x30-byte scratch at sp+0x30 while ours uses sp+0x50); case 1..4 store order of m158/m15C (target loads mF0 into t5 before storing 0x3E8 into t6, ours reverses). Also the draft's temp_v0_2 is u8 and written back in case 3/4 (possible spill artifact). Under ido-5.3 the draft scored 2490 (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Next step: fix the frame first (drop sp3C/sp30 to match 0x40 frame), then the case 1..4 store order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819977.8301508,
-  "score_before": 2530,
-  "score_after": 2530
  },
  {
   "function": "updateFighterSelectRows",
@@ -52343,14 +52318,6 @@
   "score_after": 225
  },
  {
-  "function": "func_802F2CE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, ending here. Saved best 2530 (91.7%) at rev 9ee80f4836d0292f2bc7. Next step: fix the frame (0x58 in ours vs 0x40 in the target: the target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, while ours uses sp+0x50), then the case 1..4 store order of m158/m15C (the target loads mF0 into t5 before storing 0x3E8 into t6).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848300.8574479,
-  "score_before": 2530,
-  "score_after": 2530
- },
- {
   "function": "updateFighterSelectRows",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, ending here. Saved best 14 (superseded note says 12 is best now). Next step: take the best saved revision, fix the remaining loop-end register (target uses $t6 for the first-loop end address, ours $t7) and the second-loop spill order (target spills the count to 0x34 and the pointer to 0x30). Also, the draft's pointer-typed locals must be s32 * to avoid 'incompatible pointer' warnings.",
   "by": "api-claude-haiku-5-5-20",
@@ -57412,14 +57379,6 @@
   "score_after": 225
  },
  {
-  "function": "func_802F2CE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget exhausted). Saved best 2530 at rev 9ee80f4836d0292f2bc7 (91.7%); ido-5.3 profile scored 2490 earlier. Known issues from the handoff: frame 0x58 vs target 0x40 (target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, ours uses sp+0x50); case 1..4 store order of m158/m15C (target loads mF0 into t5 before the branch). Note: the current C uses `func_80207130(0)` where the draft used uvClkGetSec(0); both are the same call, so keep whichever matches the callee's extern. Next step: fix the frame layout first (declare the 0x30-byte scratch as a local before sp3C), then re-check the store order of the case 1..4 writes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863661.604736,
-  "score_before": 2530,
-  "score_after": 2530
- },
- {
   "function": "updateFighterSelectRows",
   "text": "Best candidate 2f8929335f080f3ec0a1, score 12 (320 insns, only 4 rows differ). Remaining diffs: (1) first do-while loop end uses $t6 in target, ours $t7 (addiu/bne at row 298-299); (2) second loop spill of v0 in target at 0x30($sp), ours 0x3c. Tried this session, all score 12 or worse: try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (no applicable repairs); loop end written as &sp54[3] (12); var_s0 = var_s0 + 1 (12); var_s0=&sp54[0] (12); arg1 > 0 cast dropped (12); reordering sp54/sp44/held declarations (29 or 12); reordering var_s0/var_v0_2 declarations (12).",
   "by": "api-claude-haiku-5-5-20",
@@ -61764,14 +61723,6 @@
   "created_at": 1796875174.274266,
   "score_before": 225,
   "score_after": 225
- },
- {
-  "function": "func_802F2CE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for low effort budget. Saved best 2530 (91.7%) at rev 9ee80f4836d0292f2bc7; ido-5.3 profile scored 2490 earlier on the saved C (verify with try_compiler). Remaining: frame 0x58 (ours) vs 0x40 (target): target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, ours uses sp+0x50; then the case 1..4 store order of m158/m15C. Next step: from the saved best, shrink the frame by dropping the temp_v0_5 double-do wrapper and checking the sp30 scratch placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875180.3751419,
-  "score_before": 2530,
-  "score_after": 2530
  },
  {
   "function": "updateFighterSelectRows",
@@ -70507,14 +70458,6 @@
   "score_after": 225
  },
  {
-  "function": "func_802F2CE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; ending for low effort. Saved best 2530 (91.7%) at rev 9ee80f4836d0292f2bc7; the ido-5.3 profile scored 2490 earlier (verify with try_compiler). Remaining diffs (from the handoff): frame 0x58 (ours) vs 0x40 (target). Target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, ours uses sp+0x50. Case 1..4 store order of m158/m15C also differs (target loads mF0 first). Next step: shrink the frame first by making the scratch a 0x30 local and dropping the extra temp_v0 locals, then fix the store order in the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012910.795935,
-  "score_before": 2530,
-  "score_after": 2530
- },
- {
   "function": "func_8029678C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; ending for low effort budget. The current draft (rev 5571e88b31107f58e6c5) is the m2c draft with `__repair_phase_temp_a0` and `spBC[2]`. Saved best is 8196 from the m2c draft, and the declared draft scored 9527 (rev 5bb818742f82307d5670), so keep the 8196 base. Declare D_803240E0 as s32 and D_8033FD78 as f64 before compiling. Main mismatch: the target frame is 0xC0 with ra at 0x74, s0-s7 at 0x54-0x70 and f20-f30 saved via sdc1 at 0x20-0x48, so the locals must reach that frame size first. Next step: add f64 locals for the f20-f30 path (fs0-fs5) so the frame grows to 0xC0, then compare the register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -76512,15 +76455,6 @@
   "score_after": 225
  },
  {
-  "function": "func_802F2CE4",
-  "text": "Still not matched; saved best stays 2530 (rev ca23732714160c4b411d / 9ee80f4836d0292f2bc7). Checked: try_compiler ido-5.3 on the best attempt gives 2490 (91.9%), same frame problem (ours 0x58 vs target 0x40; target's &sp30 buffer is at sp+0x30 with the saved value at 0x3C, ours at 0x50). Changing sp30 to s32 sp30[3] made the frame 0x60 (worse, 2530 unchanged in score). The rest is a register-only permutation of the arg0->m158/m15C stores (t5/t6, t7/t8, t1/t2 swapped). Next step: first find which local the 0x30 buffer really is (maybe the struct return sp30 is 0x10+ and sp3C is a separate s32 after it), then re-run local repairs for the store-order permutations.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033063.5157812,
-  "score_before": 2530,
-  "score_after": 2530,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
- },
- {
   "function": "func_8028A038",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort budget, no compile). Saved best 9284 at c1f85bfac1e4fa4d2b89 (earlier 11499 at 0a7e3b24fc500759e4b8). Draft has compile errors in the M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 pointer arithmetic at the func_803021B8/func_80302558 calls; fix with (s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4 and the nested func_802AEE00 call. Next step: fix those compile errors first, then compare the frame (spCC[3] + sp9C) against the target's frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -79911,14 +79845,6 @@
   "created_at": 1797041128.740659,
   "score_before": 225,
   "score_after": 225
- },
- {
-  "function": "func_802F2CE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled this session (session budget reached). Saved best 2530 at rev ca23732714160c4b411d (ido-5.3 profile gives 2490 per earlier record). Remaining: frame 0x58 vs target 0x40; target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30 with saved value at 0x3C, ours at 0x50. Next step: under ido-5.3, try making sp30 an s32 array sized to hold only the 0x30 scratch and move sp3C declaration after it, then compare frame size with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041141.8828878,
-  "score_before": 2530,
-  "score_after": 2530
  },
  {
   "function": "func_8028A038",
@@ -100190,15 +100116,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
  },
  {
-  "function": "func_802F2CE4",
-  "text": "Not matched. Best this session: rev bece683dadd2c83c82c3 at score 3378 (saved best is 1097, so restore saved_best to start). Tried: (a) cleaned struct-pointer rewrite with no repair hacks, 4653 at cc162616df215ea60720; (b) same plus `extern f64 func_80207130(s32);`, which fixed the int-vs-float return mismatch (4653 -> 3378). Residuals: target frame 0x40 vs ours 0x50, and target uses addiu a0,sp,0x30 x6 (ours sp+0x40). Target's switch loads a0 via lbu, then the case-3/case-4 stores pick up a different field order (ours stores mF4 via sw $t3,0x15c where target writes sw $t5,0x1d0 first). Linker also reports D_803443B8 data differing in 0x803443C7-0x803443CC, which suggests the double constants around 0x803443B0/0x803443D0 are not laid out as the externs assume. Next step: fix the D_803443B8 data/extern layout first, then try a 0x40 frame by shrinking sp30 (char[0xC] -> char[0x8] or moving sp3C into a register) before touching register allocation.",
-  "by": "claude-haiku-61",
-  "created_at": 1797284047.940842,
-  "score_before": 1097,
-  "score_after": 1097,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
- },
- {
   "function": "func_802171F0",
   "text": "Compiled saved_best revision f85efefaa5decd2fe750 once: score 11565 (55% match, 257 target insns vs 260). No match. Frame mismatch dominates: target frame 0x100 with saved regs at 0x74..0x50 and sp84 at 0x8c; ours 0x128 with saved regs at 0x84+ and sp84 at 0xf4. Target spills arg0..arg5 at 0x100..0x10C. The m2c draft has __repair_ artifacts, goto structure, and phantom locals; a clean rewrite (no goto, no __repair_pin, no phantom_wide, no typedef hack, fewer locals) is the better start. Next step: rewrite the loop as a plain for/while over var_s3 with spA8[3] declared at function scope, then use try_local_repairs(spill_normalization, stack_padding) to fix the frame size before touching registers.",
   "by": "claude-haiku-61",
@@ -107898,15 +107815,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
  },
  {
-  "function": "func_802F2CE4",
-  "text": "Not matched. Compiled my struct-free raw-offset rewrite (no repair hacks): score 7500, far worse than saved best 1097. Frame 0x70 vs target 0x40. Linker reports data at D_803443B8 differs from ROM (ours 80 2f 2d a8 80 2f 2d e0..., ROM 80 2f 2d a8 80 2f 2d e8 80 2f 2e 44...), so the table the C reads is likely not the one the target uses; that must be checked before instruction tuning makes sense. Next step: get_candidate(base=\"saved_best\"), then check the D_803443B8 table and the two-argument call types for func_8023072C / func_8021E87C (ido warns on sp30 pointer type).",
-  "by": "claude-haiku-61",
-  "created_at": 1797390446.587504,
-  "score_before": 1097,
-  "score_after": 1097,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
- },
- {
   "function": "func_802171F0",
   "text": "Not matched. Compiled saved_best once (revision f85efefaa5decd2fe750): score 11565, 55% match, 260 vs 257 insns. Frame is the first mismatch: target 0x100 with saved regs at 0x74..0x50 and sp84 float array at 0x8c; ours 0x128 with saved regs at 0x84+ and sp84 at 0xf4, so the locals block is about 0x40 too large. Draft is messy (__repair_ artifacts, goto, phantom locals), so it's not a good base. Next step: write a clean version without the repair hacks, shrink the spA8/spD8/spC0.. locals so the frame comes out 0x100, then recompile.",
   "by": "claude-haiku-61",
@@ -112480,15 +112388,6 @@
   "score_before": 215,
   "score_after": 215,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae15c418bffc442286582ba8844aaebad250b2fca6ac21d269ed307db4bbd390"
- },
- {
-  "function": "func_802F2CE4",
-  "text": "Compiled once this session: rev c411423d9b68, score 2919 (saved best 1097 at b8e841c97e27 is still better; restore it as the starting point). Remaining: frame 0x50 vs target 0x40; target does `addiu a0,sp,0x30` x6 but ours uses 0x3c; register order differs in the m15C/m158 store blocks; linker says D_803443B8 data differs from ROM at 0x803443C7-0x803443CC (table words 2F2DE8/2F2E9C/2F2EE0 region), so the table the C reads is not what the target uses. Also warnings 709: sp30 passed where int* expected; D_8032874C/D_8032875C declared s32 but are passed by address. Next step (untested): fix the data first (confirm the 0x803443B8 table content and the D_8032874C/D_8032875C types), then drop the sp30 array to char[0x10] or similar and recompile to get the 0x40 frame.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405890.405393,
-  "score_before": 1097,
-  "score_after": 1097,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
  },
  {
   "function": "func_802171F0",
@@ -129708,15 +129607,6 @@
   "score_after": 0
  },
  {
-  "function": "func_802F2CE4",
-  "text": "Best 65 (ido-7.1 -O2 -mips2). All code/regs match; only frame size differs (ours 0x50 vs target 0x40, buffer sp30 at 0x40 vs 0x30). Needs: params as R*, setTextScale(1.0,1.0) (not 0.0), no temp locals, a local ten=10 shared by 10-x%10 and %10. Extra 8+ bytes of frame hole below locals unexplained; unused/extra locals grow it, none shrinks it.",
-  "by": "manual-642717ba6d854ad6",
-  "created_at": 1797947874.254419,
-  "score_before": 77,
-  "score_after": 65,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
- },
- {
   "function": "func_802CCF54",
   "text": "aero-469: 1777->510 (ido-7.1 -O2). Shape: if/else-if chain over 13 button masks sets idx (reused as loop counter), then swap-by-xor of D_803270BC[idx] binding with the slot holding it. Key: cur is spilled around every call in a3 (sb $a3,0x24) = a u32 cur copied from a u8 sp24 (two vars) + 2 s32 + 3 u8 unused locals to reach frame 0x30/home 0x24 (scaffolding). Remaining: idx/i in $v1 not $v0, target loop tail uses t7 temp (andi t7; slti; bnez; move v0,t7), addu operand order for cur ptr.",
   "by": "manual-6479519660fd4828",
@@ -131881,5 +131771,115 @@
   "created_at": 1797871703.042469,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further: session context nearly used. Best-known C is the m2c draft (score 3914 under own profile; 3614 under the -DNON_MATCHING profile). Remaining issues to check first: the draft's temp_v0_2 is u8 but the case-3/4 branches write the field back (possible spill-only artifact), the s32 cast in the 0xA4 >= 9 check, and the redundant self-assignment `M2C_FIELD(arg0,s32*,0x1D0) = M2C_FIELD(arg0,s32*,0x1D0)` in case 3, which may need removal to match. Next step: compile the candidate with that self-assignment removed and compare the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657556.674926,
+  "score_before": 3914,
+  "score_after": 3914
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "Best 2530 (91.7%) at revision 9ee80f4836d0292f2bc7 (saved draft with whitespace-only edit). Main mismatch: stack frame 0x58 vs target 0x40 (locals sp3C/sp30 and a 0x30-byte scratch in the target at sp+0x30 vs ours sp+0x50), and the case-1..4 register allocation of the m158/m15C stores (target loads mF0 into t5 before storing 0x3E8 into t6; ours reverses). The draft's temp_v0_2 is u8 and written back in the case branches; fixing the frame needs removing the stack-local temporaries (possibly no sp30 array in the original: target passes sp+0x30 to func_8023072C). Next step: try a single `M2C_UNK sp30` removal / move to a `s32 sp30[..]` with a 0x10-byte size, and declare the f64 call result via a temp so the mov.d ops disappear. Not yet tried: try_local_repairs(stack_padding, spill_normalization).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795005.720503,
+  "score_before": 2530,
+  "score_after": 2530,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session context budget nearly used. Saved best 2530 (91.7%) at rev 9ee80f4836d0292f2bc7 is the m2c draft with whitespace edits. Known issues: frame 0x58 vs target 0x40 (sp3C/sp30 locals, target has a 0x30-byte scratch at sp+0x30 while ours uses sp+0x50); case 1..4 store order of m158/m15C (target loads mF0 into t5 before storing 0x3E8 into t6, ours reverses). Also the draft's temp_v0_2 is u8 and written back in case 3/4 (possible spill artifact). Under ido-5.3 the draft scored 2490 (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Next step: fix the frame first (drop sp3C/sp30 to match 0x40 frame), then the case 1..4 store order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819977.8301508,
+  "score_before": 2530,
+  "score_after": 2530
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, ending here. Saved best 2530 (91.7%) at rev 9ee80f4836d0292f2bc7. Next step: fix the frame (0x58 in ours vs 0x40 in the target: the target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, while ours uses sp+0x50), then the case 1..4 store order of m158/m15C (the target loads mF0 into t5 before storing 0x3E8 into t6).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848300.8574479,
+  "score_before": 2530,
+  "score_after": 2530
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget exhausted). Saved best 2530 at rev 9ee80f4836d0292f2bc7 (91.7%); ido-5.3 profile scored 2490 earlier. Known issues from the handoff: frame 0x58 vs target 0x40 (target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, ours uses sp+0x50); case 1..4 store order of m158/m15C (target loads mF0 into t5 before the branch). Note: the current C uses `func_80207130(0)` where the draft used uvClkGetSec(0); both are the same call, so keep whichever matches the callee's extern. Next step: fix the frame layout first (declare the 0x30-byte scratch as a local before sp3C), then re-check the store order of the case 1..4 writes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863661.604736,
+  "score_before": 2530,
+  "score_after": 2530
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for low effort budget. Saved best 2530 (91.7%) at rev 9ee80f4836d0292f2bc7; ido-5.3 profile scored 2490 earlier on the saved C (verify with try_compiler). Remaining: frame 0x58 (ours) vs 0x40 (target): target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, ours uses sp+0x50; then the case 1..4 store order of m158/m15C. Next step: from the saved best, shrink the frame by dropping the temp_v0_5 double-do wrapper and checking the sp30 scratch placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875180.3751419,
+  "score_before": 2530,
+  "score_after": 2530
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; ending for low effort. Saved best 2530 (91.7%) at rev 9ee80f4836d0292f2bc7; the ido-5.3 profile scored 2490 earlier (verify with try_compiler). Remaining diffs (from the handoff): frame 0x58 (ours) vs 0x40 (target). Target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30, ours uses sp+0x50. Case 1..4 store order of m158/m15C also differs (target loads mF0 first). Next step: shrink the frame first by making the scratch a 0x30 local and dropping the extra temp_v0 locals, then fix the store order in the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012910.795935,
+  "score_before": 2530,
+  "score_after": 2530
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "Still not matched; saved best stays 2530 (rev ca23732714160c4b411d / 9ee80f4836d0292f2bc7). Checked: try_compiler ido-5.3 on the best attempt gives 2490 (91.9%), same frame problem (ours 0x58 vs target 0x40; target's &sp30 buffer is at sp+0x30 with the saved value at 0x3C, ours at 0x50). Changing sp30 to s32 sp30[3] made the frame 0x60 (worse, 2530 unchanged in score). The rest is a register-only permutation of the arg0->m158/m15C stores (t5/t6, t7/t8, t1/t2 swapped). Next step: first find which local the 0x30 buffer really is (maybe the struct return sp30 is 0x10+ and sp3C is a separate s32 after it), then re-run local repairs for the store-order permutations.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033063.5157812,
+  "score_before": 2530,
+  "score_after": 2530,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled this session (session budget reached). Saved best 2530 at rev ca23732714160c4b411d (ido-5.3 profile gives 2490 per earlier record). Remaining: frame 0x58 vs target 0x40; target keeps sp3C/sp30 and a 0x30-byte scratch at sp+0x30 with saved value at 0x3C, ours at 0x50. Next step: under ido-5.3, try making sp30 an s32 array sized to hold only the 0x30 scratch and move sp3C declaration after it, then compare frame size with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041141.8828878,
+  "score_before": 2530,
+  "score_after": 2530
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "Not matched. Best this session: rev bece683dadd2c83c82c3 at score 3378 (saved best is 1097, so restore saved_best to start). Tried: (a) cleaned struct-pointer rewrite with no repair hacks, 4653 at cc162616df215ea60720; (b) same plus `extern f64 func_80207130(s32);`, which fixed the int-vs-float return mismatch (4653 -> 3378). Residuals: target frame 0x40 vs ours 0x50, and target uses addiu a0,sp,0x30 x6 (ours sp+0x40). Target's switch loads a0 via lbu, then the case-3/case-4 stores pick up a different field order (ours stores mF4 via sw $t3,0x15c where target writes sw $t5,0x1d0 first). Linker also reports D_803443B8 data differing in 0x803443C7-0x803443CC, which suggests the double constants around 0x803443B0/0x803443D0 are not laid out as the externs assume. Next step: fix the D_803443B8 data/extern layout first, then try a 0x40 frame by shrinking sp30 (char[0xC] -> char[0x8] or moving sp3C into a register) before touching register allocation.",
+  "by": "claude-haiku-61",
+  "created_at": 1797284047.940842,
+  "score_before": 1097,
+  "score_after": 1097,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "Not matched. Compiled my struct-free raw-offset rewrite (no repair hacks): score 7500, far worse than saved best 1097. Frame 0x70 vs target 0x40. Linker reports data at D_803443B8 differs from ROM (ours 80 2f 2d a8 80 2f 2d e0..., ROM 80 2f 2d a8 80 2f 2d e8 80 2f 2e 44...), so the table the C reads is likely not the one the target uses; that must be checked before instruction tuning makes sense. Next step: get_candidate(base=\"saved_best\"), then check the D_803443B8 table and the two-argument call types for func_8023072C / func_8021E87C (ido warns on sp30 pointer type).",
+  "by": "claude-haiku-61",
+  "created_at": 1797390446.587504,
+  "score_before": 1097,
+  "score_after": 1097,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "Compiled once this session: rev c411423d9b68, score 2919 (saved best 1097 at b8e841c97e27 is still better; restore it as the starting point). Remaining: frame 0x50 vs target 0x40; target does `addiu a0,sp,0x30` x6 but ours uses 0x3c; register order differs in the m15C/m158 store blocks; linker says D_803443B8 data differs from ROM at 0x803443C7-0x803443CC (table words 2F2DE8/2F2E9C/2F2EE0 region), so the table the C reads is not what the target uses. Also warnings 709: sp30 passed where int* expected; D_8032874C/D_8032875C declared s32 but are passed by address. Next step (untested): fix the data first (confirm the 0x803443B8 table content and the D_8032874C/D_8032875C types), then drop the sp30 array to char[0x10] or similar and recompile to get the 0x40 frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405890.405393,
+  "score_before": 1097,
+  "score_after": 1097,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
+ },
+ {
+  "function": "func_802F2CE4",
+  "text": "Best 65 (ido-7.1 -O2 -mips2). All code/regs match; only frame size differs (ours 0x50 vs target 0x40, buffer sp30 at 0x40 vs 0x30). Needs: params as R*, setTextScale(1.0,1.0) (not 0.0), no temp locals, a local ten=10 shared by 10-x%10 and %10. Extra 8+ bytes of frame hole below locals unexplained; unused/extra locals grow it, none shrinks it.",
+  "by": "manual-642717ba6d854ad6",
+  "created_at": 1797947874.254419,
+  "score_before": 77,
+  "score_after": 65,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
  }
 ]
