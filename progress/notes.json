@@ -10760,14 +10760,6 @@
   "score_after": 2232
  },
  {
-  "function": "pfsReadBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; session capacity nearly used. The machine draft is not compilable as is (func_8024A640 arg type mismatch, var_v0 vs &sp74 comparison error). Structure to recover from assembly: osRecvMesg/__osSiRawStartDma loop with a 4-way unrolled copy from D_80283970 into a 0x24-byte struct (12-byte stride), a func_8024A640 checksum compare, and func_80238E34 retry path. Next step: rewrite from the assembly with the copy loops as explicit u8/s32 pointer arithmetic, starting with a compile of just the prologue calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796654758.36709,
-  "score_before": 15914,
-  "score_after": 15914
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; session capacity nearly used. Neighbours are ido-7.1 -O1 (6/6 matched), so start the draft with try_compiler at -O1 rather than -O2. The -O2 draft has a bogus __repair_home0 hack; drop it. Next step: write a clean C from the assembly (zeroing loops over D_80285F80, 8-byte status struct built on the stack, __osSiRawStartDma(1/0) with osRecvMesg, then copy-out into arg1) and judge it at -O1 first.",
   "by": "api-claude-haiku-5-5-20",
@@ -29172,14 +29164,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
  },
  {
-  "function": "pfsReadBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session turn budget nearly used. The m2c draft does not compile as is (sp74/sp5A type mismatches, func_8024A640 arg type, goto/label scaffolding). Structure: osRecvMesg + __osSiRawStartDma loop, copy from D_80283970 into a 0x24-byte struct with 12-byte stride, then func_8024A640 compare. Next step: rewrite cleanly from the assembly, starting with the struct and loop, then check the ido-5.3 profile noted in the handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791730.762175,
-  "score_before": 15914,
-  "score_after": 15914
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Neighbours are ido-7.1 -O1, so start with a fresh draft at -O1 (try_compiler), not -O2. Drop the __repair_home0 hack. Structure: zero loops over D_80285F80 (16 words, then 4 bytes), 8-byte status struct built on stack from sp1C..sp23, __osSiRawStartDma(1/0) + osRecvMesg pairs, D_80285EB0=5, D_80285FBC=1, then copy the status into arg1 (u8 at +3 from sp1E&0xC0>>4, s16 at +0 from sp21/sp20, u8 at +2 from sp22). Next step: write clean C from the assembly and judge it at -O1.",
   "by": "api-claude-haiku-5-5-20",
@@ -37822,14 +37806,6 @@
   "created_at": 1796817717.358589,
   "score_before": 2016,
   "score_after": 2016
- },
- {
-  "function": "pfsReadBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (effort budget). The draft does not compile: `goto` into a do-loop (loop_8), `__repair_rows` block, `sp7A != func_8024A640(&sp5A)` pointer/int mismatch, and `var_v0 != &sp74` comparison. Structure: osRecvMesg + __osSiRawStartDma loop; copies D_80283970 into a 0x24-byte struct at sp54 with 12-byte stride; then compares sp7A with func_8024A640 and copies 4-byte entries to arg3. Next step: strip the goto/repair scaffolding, write the copy loops as plain for-loops, and compile_and_diff. Note the earlier ido-5.3 trial (score 15839) recorded in the claim history.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817725.9287071,
-  "score_before": 15914,
-  "score_after": 15914
  },
  {
   "function": "__osEepStatus",
@@ -48681,15 +48657,6 @@
   "score_after": 2016
  },
  {
-  "function": "pfsReadBlock",
-  "text": "Rewrote cleanly: score 15914 -> 5588 (revision 27335f2ca395a2698971). Structure now matches: osRecvMesg/DMA calls, 40-byte block copy from D_80283970+arg1 into local u8 sp54[0x28] (Blk struct), byte-shuffle loop into arg3, func_8024A640 compare, s5 retry counter. Remaining diff: frame is 0x88 in target but ours is 8 bytes smaller (ra at 0x34 vs 0x3C); target locals sit at 0x54..0x7B for the buffer. Unused pad locals were optimized away (score 5590, no gain). Register allocation also differs (target keeps arg2 in s0 via andi $s0,$a2,0xFFFF before calls, and uses $fp=4 and $s7=sp+0x54 across loop). Next step: make the 0x24-ish struct/local layout reproduce the +8 frame (e.g. a second 8-byte local used after the copy), then fix s-register order (arg2 masked into s0 first, arg3 into s1, arg1 into s2). The ido-5.3 attempt is not needed.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846922.332285,
-  "score_before": 15914,
-  "score_after": 5588,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried at ido-7.1 -O1 (try_compiler; the -O2 profile is the function's own). Two rewrites: a clean u8 sp1C[8] + loop version scored 7950; a version with sp24/sp28 as stack-like locals scored 8993. Target keeps the loop pointer (sp24) and counter (sp28) in stack slots and reloads them each iteration (lw/sw 0x24/0x28($sp)), so the counter/pointer must be address-taken or otherwise forced to memory; the 0x1C..0x23 status struct is at sp1C with sb stores (target stores via sb $t8,0x1c($sp) x8). The m2c -O1 draft (5091) is the best starting point. Next step: at -O1, make sp24 and sp28 volatile-like (e.g. declare them as locals whose address is taken, or use `s32 *pz` loops) and check whether the status struct is built byte-by-byte into sp1C rather than with Blk8 copy (target has no lwl/lwr here).",
   "by": "api-claude-haiku-5-5-20",
@@ -53442,14 +53409,6 @@
   "score_after": 2016
  },
  {
-  "function": "pfsReadBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Current C (rev 27335f2ca395a2698971, score 5588) has the right structure (osRecvMesg/DMA loop, 40-byte block copy, byte-shuffle into arg3, func_8024A640 compare, retry counter s5). Remaining diff: target frame 0x88 with ra at 0x3C-ish, ours 8 bytes smaller (ra at 0x34); target locals sit at 0x54..0x7B. Next step: enlarge the local sp54 area or add a second 8-byte local so the frame becomes 0x88, then re-read the stack offsets with last_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796859283.268199,
-  "score_before": 5588,
-  "score_after": 5588
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried ido-7.1 -O1 (via try_compiler) with clean u8 sp1C[8] + u8*/s32 loops: 8395 (non-volatile), 9082 (volatile i only), 10067 (volatile i and p). Target frame is 0x30 with ra at 0x14, sp24 (ptr) at 0x24, sp28 (counter) at 0x28, sp2C at 0x2c, no callee-saved regs; both loops reload the counter and pointer from the stack every iteration, which register-allocated C never reproduces. Volatile overshoots frame size (0x40). Untested next step: find a declaration shape that forces address-taken or stack-resident loop vars at -O1 without volatile (e.g. a local struct/array holding ptr+counter, or taking &sp28 in a dummy); keep the sp1C 8-byte struct as u8 array and the 0x1C..0x23 sb stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -57454,15 +57413,6 @@
   "created_at": 1796873187.5115469,
   "score_before": 2016,
   "score_after": 2016
- },
- {
-  "function": "pfsReadBlock",
-  "text": "Session: no improvement over saved best 5588 (rev 27335f2ca395a2698971). Target frame is 0x88 (ra at 0x3C, s0..fp saved at 0x18..0x38, sp54 block at 0x54..0x7B), ours 0x90 or 0x80-ish; the block copy and byte loop structure match. Tried splitting the index loop into (arg1&3) single steps plus step-4 loop (rev c0264959392c2174d2e1): worse, 7238. Target's index loop is: blez arg1; andi a0,arg1,3; beqz -> step-4 loop; else step-1 loop until v1==a0 then step-4 loop. Next step: try rewriting the loop body with an explicit remainder check to get that exact branch shape, then fix the frame by declaring one extra s32 local (target uses s0..fp, 9 saved regs).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796873235.9677818,
-  "score_before": 5588,
-  "score_after": 5588,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
  },
  {
   "function": "__osEepStatus",
@@ -66400,14 +66350,6 @@
   "score_after": 2016
  },
  {
-  "function": "pfsReadBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Start from the saved best (rev 27335f2ca395a2698971, score 5588), which has the right structure (osRecvMesg/DMA loop, 40-byte block copy, byte shuffle into arg3, func_8024A640 compare, retry counter). Remaining diff per earlier handoff: target frame 0x88 with ra near 0x3C, ours about 8 bytes smaller. Next step: compile the saved best and compare the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012010.131747,
-  "score_before": 5588,
-  "score_after": 5588
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Profile first: six matched neighbours use ido-7.1 -O1, so try the clean draft under try_compiler(ido-7.1, \"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\") before tuning. Previous -O1 best was 4201 (the sp24/sp1C byte-local variant, frame 0x40, target frame 0x30). Next step: compare the frame size and loop reloads of the -O1 draft against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -70478,14 +70420,6 @@
   "score_after": 2016
  },
  {
-  "function": "pfsReadBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Controller read (osRecvMesg/DMA loop), 532 bytes. Not compiled this session (effort budget). Start from the saved best (rev 27335f2ca395a2698971, score 5588); the structure matches. Open diff: target frame 0x88 (ra at 0x3C, s0..fp at 0x18..0x38, sp54 block at 0x54..0x7B); ours differs. Splitting the index loop (rev c0264959392c2174d2e1) scored worse (7238). Next step: match the frame size first by moving the sp54 block declaration, then re-check the index loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797027009.625952,
-  "score_before": 5588,
-  "score_after": 5588
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] EEPROM status probe, 548 bytes. Not compiled this session (effort budget). Six matched neighbours use ido-7.1 -O1; the best -O1 result is 4201 (sp24/sp1C byte-local variant, frame 0x40). Saved best under -O2 is 9871. Next step: compile the -O1 variant with try_compiler and check the first mismatch in the frame and the sp1C 8-byte copy.",
   "by": "api-claude-haiku-5-5-20",
@@ -72172,14 +72106,6 @@
   "created_at": 1797032246.714012,
   "score_before": 2016,
   "score_after": 2016
- },
- {
-  "function": "pfsReadBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget used up. Start from the saved best (rev 27335f2ca395a2698971, score 5588), not this draft. Open diff per the earlier handoff: target frame 0x88 (ra at 0x3C, s0..fp at 0x18..0x38, sp54 block at 0x54..0x7B) vs ours. Next step: compile the saved best once, then fix the frame size first (local array sizes/declaration order), then the retry-counter loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032254.019854,
-  "score_before": 5588,
-  "score_after": 5588
  },
  {
   "function": "__osEepStatus",
@@ -80884,14 +80810,6 @@
   "created_at": 1797078956.485549,
   "score_before": 2513,
   "score_after": 2513
- },
- {
-  "function": "pfsReadBlock",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget nearly used. Start from the saved best (rev 27335f2ca395a2698971, score 5588), not the machine draft; compile it once first, then fix the frame size (target 0x88) before register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078960.250376,
-  "score_before": 5588,
-  "score_after": 5588
  },
  {
   "function": "__osPfsRWInode",
@@ -93692,15 +93610,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
  },
  {
-  "function": "pfsReadBlock",
-  "text": "Two compiles, no match. Candidate b4cafd21 scores 5659 (saved best 4804, rev 27335f2c). Padding (rev 30d65ba0) grew frame to 0x90, same score. Target frame is 0x88 with sp54 addressed via addiu s7,sp,0x54. Next step: start from saved best and restructure sp54 access before touching frame size.",
-  "by": "claude-haiku-61",
-  "created_at": 1797280481.288108,
-  "score_before": 5588,
-  "score_after": 5588,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the notes' C under ido-7.1 -O1 once via try_compiler: 4075 (70.3%), not exact. Remaining diffs are regalloc on the two do-while loops (t7/t9 swapped for sp28 loads, extra lw of 0x28/0x24 spills). Next step: write the first loop with a single temp and re-compile at -O1 before touching the struct stores.",
   "by": "claude-haiku-61",
@@ -100706,15 +100615,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
  },
  {
-  "function": "pfsReadBlock",
-  "text": "Not matched. Compiled the inherited candidate once: 9367, worse than saved best 4804. Measured: target frame 0x88 with ra at 0x3c, mine 0x68 with ra at 0x1c; target keeps the arg values in callee-saved s0/s1/s2/s6 (move s6,a0; move s2,a1; move s1,a3) and computes andi s0,a2,0xffff up front, which the draft does not do. Next step: start from saved best (get_candidate base=saved_best), then make the arg copies into s-registers explicit before changing the sp54 block, then fix frame size 0x88.",
-  "by": "claude-haiku-61",
-  "created_at": 1797387141.068179,
-  "score_before": 5588,
-  "score_after": 5588,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
- },
- {
   "function": "__osEepStatus",
   "text": "Not matched. Results: saved best under own -O2 profile 9871 (27% match); under ido-7.1 -O1 the saved C scores 4075 (70.3%), a temp-split first loop 4775, and an entry-time `sp24 = gEepPifCmdBuffer` version 4095. The -O2 compile of the -O1 candidate scored 10012 (worse). Target frame is 0x30, ra at 0x14, arg0/arg1 spilled at 0x30/0x34; drafts sit at 0x38 and reorder spill slots. Target hoists `lui/addiu t6, gEepPifCmdBuffer` before the first loop. Remaining diffs are mostly regalloc in the two do-while loops (t7/t9 swap, extra lw of 0x28). Next step: at -O1, remove one u8 local to get frame 0x30, then recompile before touching the loops.",
   "by": "claude-haiku-61",
@@ -105008,15 +104908,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
  },
  {
-  "function": "pfsReadBlock",
-  "text": "Not matched. Saved best 4804 (historical); current 65bd92d7e8aaec359bec scores 4809. Gap is structural: frame 0x98 vs target 0x88, 98 differing rows, and an extra arg1 copy (move s3,a1). try_local_repairs had no applicable repairs for stack_padding or spill_normalization. The next step needs a hand rewrite of the sp54 access and the arg copies, which is beyond this session's low effort budget. Next step: start from saved_best, drop the extra arg1 copy so arg1 is used directly, then shrink the frame from 0x98 to 0x88.\nRemoved the phantom_wide line (saved candidate 91bb1b6e837eef2a7fb9). Scored 4809. try_local_repairs (stack_padding, spill_normalization) found nothing applicable.\n4809, 98 differing rows. Frame 0x98 vs target 0x88. Target spills s6 at 0x30, s2 at 0x20, s7 at 0x34, s3 at 0x24. Ours has an extra move s3,a1.",
-  "by": "claude-haiku-61",
-  "created_at": 1797403044.1545222,
-  "score_before": 5588,
-  "score_after": 4809,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
- },
- {
   "function": "__osEepStatus",
   "text": "Not matched. Under the function's own -O2 profile, the -O1-tuned C scores 10012 (26.9%), worse than saved best 9871. Under ido-7.1 -O1 (try_compiler) it scores 4075 (70.3%). Remaining -O1 differences: the two do-while loops have swapped temps (t7/t9 for the sp28 reloads), an extra lw of the 0x28 spill, and an extra 0x18 temp in the second loop. Frame and spill slots (0x24/0x28/0x1c) line up. Next step: at -O1, rewrite the first loop with one temp (temp_t7 used directly in the while), recompile with try_compiler at -O1 before touching the struct stores. Confirm the -O1 profile with suggest() only once an exact match is reached.",
   "by": "claude-haiku-61",
@@ -107426,15 +107317,6 @@
   "score_after": 2016
  },
  {
-  "function": "pfsReadBlock",
-  "text": "Not matched. Best now 4784 (revision 45f0f6e58d5dc4c86f94): the extra `s32 pad[2]` local with `pad[0]=0` gives the target's 0x88 frame. Remaining diffs: s-register assignment (target: move s6,a0; move s2,a1; move s1,a3; andi s0,a2,0xffff up front, with s7=sp+0x54 and s3=sp+0x74 as end pointer), the ra/s-save offsets (target ra at 0x3c, ours 0x34), and the __osContLastCmd store order (target stores 2 after the spill of a2 at 0x90). Retry counter s5 starts at 2 before func_80245AD0. Tried a clean goto-based rewrite (4866) and the pad local (4784).",
-  "by": "claude-haiku-61",
-  "created_at": 1797411840.708844,
-  "score_before": 4809,
-  "score_after": 4784,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
- },
- {
   "function": "__osEepStatus",
   "text": "Not matched. Under ido-7.1 -O1 (the neighbours' profile, -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712) the saved C scores 4075 (70.3%), reproduced this session. A variant with a temp in the first do-while loop scores 4201 (worse). Under the function's own -O2 profile the saved C scores 10012 (saved best 9871). Remaining differences at -O1: the target frame is 0x30 with spills at 0x30/0x34/0x28/0x24; the candidate uses 0x38 and extra temps (0x18/0x20 spills for the loop counter). Saved registers also differ. Next step: under -O1, drop the extra loop temp so the second loop counter reuses sp28 as the first does, then check the frame against 0x30 before touching register order.",
   "by": "claude-haiku-61",
@@ -107696,15 +107578,6 @@
   "score_before": 3017,
   "score_after": 3017,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
- },
- {
-  "function": "pfsReadBlock",
-  "text": "Not matched. Saved best stays 4784 (revision 45f0f6e58d5dc4c86f94). Two attempts this session: (1) same source again, 4784, no change. (2) Copying args into locals a0c/a1c/a2c/a3c before use gave 4984 (revision 6fb8697b59adcc33c3d2). That made the frame 0xa0 (target 0x88) and put s7 for arg0, so it is worse. Target copy order: a0->s6, a1->s2, a3->s1, andi s0,a2,0xffff; s7=sp+0x54 and s3=sp+0x74 are the loop/copy pointers. Next step: keep the 0x88 frame (pad[2] local) and change only the arg-copy statements so the a0/a1/a3 moves land in s6/s2/s1, then fix the saved-register offsets (target ra at 0x3c, s6 at 0x30).",
-  "by": "claude-haiku-61",
-  "created_at": 1797412795.316102,
-  "score_before": 4784,
-  "score_after": 4784,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
  },
  {
   "function": "updateVehicleMotion",
@@ -113494,15 +113367,6 @@
   "score_before": 2101,
   "score_after": 2101,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
- },
- {
-  "function": "pfsReadBlock",
-  "text": "Not matched; saved best 4784 stays the start point. This session's one extra compile (the saved C with clean loop/copy form, revision d785fa63af63) also scored 4784, so no gain. The control flow checks out against the assembly: s4=(sp54[2]&0xC0)>>4; the 0x24-byte copy loop plus one word is the 40-byte *(Blk*)sp54=*(Blk*)p copy; the s5 countdown (old=s5<0; s5-- always when s4==4; goto loop if !old) matches; the dst copy (dst[0]=p[6], dst[1..3]=p[3..5] after p+=4) matches.\nWhat still differs is frame and register layout, so the next agent should not touch the logic. Target frame 0x88 with ra at 0x3c, s6 0x30, s5 0x2c, fp 0x38, s7 0x34, s4 0x28, s3 0x24, s2 0x20, s1 0x1c, s0 0x18, and the arg homes at 0x90 (a2). Target registers: s0 = gContPifBuffer pointer (reloaded each loop), s1 = arg3 dst, s2 = arg1, s3 = sp+0x74 end ptr, s7 = sp+0x54, fp = 4 constant. Ours has ra at 0x34 and a pad-based 0x44 slot, so the 16 bytes of locals before sp54 are the problem.\nNext step: declare the locals so the sp54 buffer sits at 0x54 with 20 bytes of other locals below it (e.g. two s32s plus a u8 temp), and remove the pad[2] array, which adds a store at 0x44 the target does not have.",
-  "by": "claude-haiku-60",
-  "created_at": 1797791740.790144,
-  "score_before": 4784,
-  "score_after": 4784,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
  },
  {
   "function": "__osEepStatus",
@@ -132180,5 +132044,150 @@
   "score_before": 1195,
   "score_after": 0,
   "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:c98e8b0092c7fa1ca9b6b87dd693365034561acb15cd182bfe80f7d4da082280"
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; session capacity nearly used. The machine draft is not compilable as is (func_8024A640 arg type mismatch, var_v0 vs &sp74 comparison error). Structure to recover from assembly: osRecvMesg/__osSiRawStartDma loop with a 4-way unrolled copy from D_80283970 into a 0x24-byte struct (12-byte stride), a func_8024A640 checksum compare, and func_80238E34 retry path. Next step: rewrite from the assembly with the copy loops as explicit u8/s32 pointer arithmetic, starting with a compile of just the prologue calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796654758.36709,
+  "score_before": 15914,
+  "score_after": 15914
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session turn budget nearly used. The m2c draft does not compile as is (sp74/sp5A type mismatches, func_8024A640 arg type, goto/label scaffolding). Structure: osRecvMesg + __osSiRawStartDma loop, copy from D_80283970 into a 0x24-byte struct with 12-byte stride, then func_8024A640 compare. Next step: rewrite cleanly from the assembly, starting with the struct and loop, then check the ido-5.3 profile noted in the handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791730.762175,
+  "score_before": 15914,
+  "score_after": 15914
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (effort budget). The draft does not compile: `goto` into a do-loop (loop_8), `__repair_rows` block, `sp7A != func_8024A640(&sp5A)` pointer/int mismatch, and `var_v0 != &sp74` comparison. Structure: osRecvMesg + __osSiRawStartDma loop; copies D_80283970 into a 0x24-byte struct at sp54 with 12-byte stride; then compares sp7A with func_8024A640 and copies 4-byte entries to arg3. Next step: strip the goto/repair scaffolding, write the copy loops as plain for-loops, and compile_and_diff. Note the earlier ido-5.3 trial (score 15839) recorded in the claim history.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817725.9287071,
+  "score_before": 15914,
+  "score_after": 15914
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "Rewrote cleanly: score 15914 -> 5588 (revision 27335f2ca395a2698971). Structure now matches: osRecvMesg/DMA calls, 40-byte block copy from D_80283970+arg1 into local u8 sp54[0x28] (Blk struct), byte-shuffle loop into arg3, func_8024A640 compare, s5 retry counter. Remaining diff: frame is 0x88 in target but ours is 8 bytes smaller (ra at 0x34 vs 0x3C); target locals sit at 0x54..0x7B for the buffer. Unused pad locals were optimized away (score 5590, no gain). Register allocation also differs (target keeps arg2 in s0 via andi $s0,$a2,0xFFFF before calls, and uses $fp=4 and $s7=sp+0x54 across loop). Next step: make the 0x24-ish struct/local layout reproduce the +8 frame (e.g. a second 8-byte local used after the copy), then fix s-register order (arg2 masked into s0 first, arg3 into s1, arg1 into s2). The ido-5.3 attempt is not needed.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846922.332285,
+  "score_before": 15914,
+  "score_after": 5588,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Current C (rev 27335f2ca395a2698971, score 5588) has the right structure (osRecvMesg/DMA loop, 40-byte block copy, byte-shuffle into arg3, func_8024A640 compare, retry counter s5). Remaining diff: target frame 0x88 with ra at 0x3C-ish, ours 8 bytes smaller (ra at 0x34); target locals sit at 0x54..0x7B. Next step: enlarge the local sp54 area or add a second 8-byte local so the frame becomes 0x88, then re-read the stack offsets with last_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796859283.268199,
+  "score_before": 5588,
+  "score_after": 5588
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "Session: no improvement over saved best 5588 (rev 27335f2ca395a2698971). Target frame is 0x88 (ra at 0x3C, s0..fp saved at 0x18..0x38, sp54 block at 0x54..0x7B), ours 0x90 or 0x80-ish; the block copy and byte loop structure match. Tried splitting the index loop into (arg1&3) single steps plus step-4 loop (rev c0264959392c2174d2e1): worse, 7238. Target's index loop is: blez arg1; andi a0,arg1,3; beqz -> step-4 loop; else step-1 loop until v1==a0 then step-4 loop. Next step: try rewriting the loop body with an explicit remainder check to get that exact branch shape, then fix the frame by declaring one extra s32 local (target uses s0..fp, 9 saved regs).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873235.9677818,
+  "score_before": 5588,
+  "score_after": 5588,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Start from the saved best (rev 27335f2ca395a2698971, score 5588), which has the right structure (osRecvMesg/DMA loop, 40-byte block copy, byte shuffle into arg3, func_8024A640 compare, retry counter). Remaining diff per earlier handoff: target frame 0x88 with ra near 0x3C, ours about 8 bytes smaller. Next step: compile the saved best and compare the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012010.131747,
+  "score_before": 5588,
+  "score_after": 5588
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Controller read (osRecvMesg/DMA loop), 532 bytes. Not compiled this session (effort budget). Start from the saved best (rev 27335f2ca395a2698971, score 5588); the structure matches. Open diff: target frame 0x88 (ra at 0x3C, s0..fp at 0x18..0x38, sp54 block at 0x54..0x7B); ours differs. Splitting the index loop (rev c0264959392c2174d2e1) scored worse (7238). Next step: match the frame size first by moving the sp54 block declaration, then re-check the index loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797027009.625952,
+  "score_before": 5588,
+  "score_after": 5588
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget used up. Start from the saved best (rev 27335f2ca395a2698971, score 5588), not this draft. Open diff per the earlier handoff: target frame 0x88 (ra at 0x3C, s0..fp at 0x18..0x38, sp54 block at 0x54..0x7B) vs ours. Next step: compile the saved best once, then fix the frame size first (local array sizes/declaration order), then the retry-counter loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032254.019854,
+  "score_before": 5588,
+  "score_after": 5588
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget nearly used. Start from the saved best (rev 27335f2ca395a2698971, score 5588), not the machine draft; compile it once first, then fix the frame size (target 0x88) before register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078960.250376,
+  "score_before": 5588,
+  "score_after": 5588
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "Two compiles, no match. Candidate b4cafd21 scores 5659 (saved best 4804, rev 27335f2c). Padding (rev 30d65ba0) grew frame to 0x90, same score. Target frame is 0x88 with sp54 addressed via addiu s7,sp,0x54. Next step: start from saved best and restructure sp54 access before touching frame size.",
+  "by": "claude-haiku-61",
+  "created_at": 1797280481.288108,
+  "score_before": 5588,
+  "score_after": 5588,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "Not matched. Compiled the inherited candidate once: 9367, worse than saved best 4804. Measured: target frame 0x88 with ra at 0x3c, mine 0x68 with ra at 0x1c; target keeps the arg values in callee-saved s0/s1/s2/s6 (move s6,a0; move s2,a1; move s1,a3) and computes andi s0,a2,0xffff up front, which the draft does not do. Next step: start from saved best (get_candidate base=saved_best), then make the arg copies into s-registers explicit before changing the sp54 block, then fix frame size 0x88.",
+  "by": "claude-haiku-61",
+  "created_at": 1797387141.068179,
+  "score_before": 5588,
+  "score_after": 5588,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "Not matched. Saved best 4804 (historical); current 65bd92d7e8aaec359bec scores 4809. Gap is structural: frame 0x98 vs target 0x88, 98 differing rows, and an extra arg1 copy (move s3,a1). try_local_repairs had no applicable repairs for stack_padding or spill_normalization. The next step needs a hand rewrite of the sp54 access and the arg copies, which is beyond this session's low effort budget. Next step: start from saved_best, drop the extra arg1 copy so arg1 is used directly, then shrink the frame from 0x98 to 0x88.\nRemoved the phantom_wide line (saved candidate 91bb1b6e837eef2a7fb9). Scored 4809. try_local_repairs (stack_padding, spill_normalization) found nothing applicable.\n4809, 98 differing rows. Frame 0x98 vs target 0x88. Target spills s6 at 0x30, s2 at 0x20, s7 at 0x34, s3 at 0x24. Ours has an extra move s3,a1.",
+  "by": "claude-haiku-61",
+  "created_at": 1797403044.1545222,
+  "score_before": 5588,
+  "score_after": 4809,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "Not matched. Best now 4784 (revision 45f0f6e58d5dc4c86f94): the extra `s32 pad[2]` local with `pad[0]=0` gives the target's 0x88 frame. Remaining diffs: s-register assignment (target: move s6,a0; move s2,a1; move s1,a3; andi s0,a2,0xffff up front, with s7=sp+0x54 and s3=sp+0x74 as end pointer), the ra/s-save offsets (target ra at 0x3c, ours 0x34), and the __osContLastCmd store order (target stores 2 after the spill of a2 at 0x90). Retry counter s5 starts at 2 before func_80245AD0. Tried a clean goto-based rewrite (4866) and the pad local (4784).",
+  "by": "claude-haiku-61",
+  "created_at": 1797411840.708844,
+  "score_before": 4809,
+  "score_after": 4784,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "Not matched. Saved best stays 4784 (revision 45f0f6e58d5dc4c86f94). Two attempts this session: (1) same source again, 4784, no change. (2) Copying args into locals a0c/a1c/a2c/a3c before use gave 4984 (revision 6fb8697b59adcc33c3d2). That made the frame 0xa0 (target 0x88) and put s7 for arg0, so it is worse. Target copy order: a0->s6, a1->s2, a3->s1, andi s0,a2,0xffff; s7=sp+0x54 and s3=sp+0x74 are the loop/copy pointers. Next step: keep the 0x88 frame (pad[2] local) and change only the arg-copy statements so the a0/a1/a3 moves land in s6/s2/s1, then fix the saved-register offsets (target ra at 0x3c, s6 at 0x30).",
+  "by": "claude-haiku-61",
+  "created_at": 1797412795.316102,
+  "score_before": 4784,
+  "score_after": 4784,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "Not matched; saved best 4784 stays the start point. This session's one extra compile (the saved C with clean loop/copy form, revision d785fa63af63) also scored 4784, so no gain. The control flow checks out against the assembly: s4=(sp54[2]&0xC0)>>4; the 0x24-byte copy loop plus one word is the 40-byte *(Blk*)sp54=*(Blk*)p copy; the s5 countdown (old=s5<0; s5-- always when s4==4; goto loop if !old) matches; the dst copy (dst[0]=p[6], dst[1..3]=p[3..5] after p+=4) matches.\nWhat still differs is frame and register layout, so the next agent should not touch the logic. Target frame 0x88 with ra at 0x3c, s6 0x30, s5 0x2c, fp 0x38, s7 0x34, s4 0x28, s3 0x24, s2 0x20, s1 0x1c, s0 0x18, and the arg homes at 0x90 (a2). Target registers: s0 = gContPifBuffer pointer (reloaded each loop), s1 = arg3 dst, s2 = arg1, s3 = sp+0x74 end ptr, s7 = sp+0x54, fp = 4 constant. Ours has ra at 0x34 and a pad-based 0x44 slot, so the 16 bytes of locals before sp54 are the problem.\nNext step: declare the locals so the sp54 buffer sits at 0x54 with 20 bytes of other locals below it (e.g. two s32s plus a u8 temp), and remove the pad[2] array, which adds a store at 0x44 the target does not have.",
+  "by": "claude-haiku-60",
+  "created_at": 1797791740.790144,
+  "score_before": 4784,
+  "score_after": 4784,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
+ },
+ {
+  "function": "pfsReadBlock",
+  "text": "Matched with func_8005F050 in HEXEN's C under its own profile, ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1798008679.278653,
+  "score_before": 2070,
+  "score_after": 0,
+  "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:40bd297492180e9e146d82b61b00f9149d358e38af393a52384168e8d69fd10c"
  }
 ]
