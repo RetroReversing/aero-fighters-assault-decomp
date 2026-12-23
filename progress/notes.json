@@ -12039,14 +12039,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
  },
  {
-  "function": "func_802AB800",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort nearly used. Machine draft does not compile: func_80318774/func_803183A8 are used in ==/!= comparisons without casts (wrap them as (s32)); func_80231A24 takes M2C_UNK* but is called with &D_... of u8/M2C_UNK types (declare the extern as u8 or void* to clear the warning). Next step: fix those two casts and compile_and_diff to get the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658389.278763,
-  "score_before": 1290,
-  "score_after": 1290
- },
- {
   "function": "func_802921A4",
   "text": "Not matched. Start from saved best (revision d6393fd75bb96f4582ea, score 5594), not the struct rewrite. Target frame is 0x110 with locals at sp+0x60 (5 Vec3 copied from D_8032384C via lw/sw loop, 0x3C bytes), sp+0x9C (3 Vec3 from D_80323828, 0x24 bytes), sp+0xC0 (3 words from D_8032381C, copied as direct lw/sw), sp+0xD0 (4x4 f32 matrix, passed to math_mtx4Identity). My rewrite with Vec5/Vec3x3 typed arrays and index loops scored 11102 (frame 0x128-0x130, wrong copy order/registers). Declaration reordering did not change frame size. Next step: fix the local-array declaration so frame is 0x110 with spD0 at 0xD0 (try declaring spD0 f32[16] last and sp60 first, or keep scalar locals as in the saved best and only fix the stack offsets), then fix the 0x43FA0000 float-argument loads (target uses lui/mtc1 into $f0, then mfc1 into $a1).",
   "by": "api-claude-haiku-5-5-20",
@@ -29747,14 +29739,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
  },
  {
-  "function": "func_802AB800",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released unworked because the session's effort budget is nearly used. The machine draft does not compile as-is: func_803183A8 and func_80318774 are used in ==/!= without casts, and func_80231A24 is called with &D_... of u8/M2C_UNK type. Next step: fix those casts and the extern declarations, compile once, then start on the frame and call-argument layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795908.13884,
-  "score_before": 1157,
-  "score_after": 1157
- },
- {
   "function": "func_802921A4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked to stop at the session's effort limit. Start from saved best d6393fd75bb96f4582ea (score 5594), not the machine draft. Per the earlier handoff, the frame is 0x110 with locals at sp+0x60 (5 Vec3 copied from D_8032384C), sp+0x9C (3 Vec3 from D_80323828, 0x24 bytes), sp+0xC0 (3 words from D_8032381C), and sp+0xD0 (4x4 f32 matrix for math_mtx4Identity). Next step: keep the saved-best layout and fix the copy loops and call-argument order. Use compile_and_diff on the saved best first.",
   "by": "api-claude-haiku-5-5-20",
@@ -38186,14 +38170,6 @@
   "created_at": 1796820969.5194418,
   "score_before": 8007,
   "score_after": 8007
- },
- {
-  "function": "func_802AB800",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The draft does not compile: func_80318774 and func_803183A8 are used in ==/!= comparisons (wrap in (s32) casts, the draft's (s32)func_803183A8 casts are inconsistent with the later bare call func_803183A8(arg1) == 3); func_80231A24 is declared as taking M2C_UNK* but called with &D_80326xxx (u8/M2C_UNK) and D_803262F0 without &. The do { ... } while (0) wrapper with sp38 and var_v0 is an m2c artefact; the loop is a plain for over the 0x6EFC count stepping var_s1 by 4. Next step: clean the externs to matching types, remove the do/while(0) wrapper, compile once, then check the sp143 return and the 0x7170 counter increments.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820980.286547,
-  "score_before": 1157,
-  "score_after": 1157
  },
  {
   "function": "func_802921A4",
@@ -48925,15 +48901,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fb5d5cf5aa543e454c0d1f0a0bc389f6420055888770fde0b689e09c241471"
  },
  {
-  "function": "func_802AB800",
-  "text": "Compiles now at rev c2c9ab4e926c44b42017 (score 1157, 96.3%). The draft's ==/!= casts are fixed: wrap func_803183A8 and func_80318774 results in (s32). Remaining diff: frame size 0x148 in the target vs 0x70 here, so the locals block is far too small. The target keeps s3 for arg0, s2 for the temp_v0 result, and stores arg1 at 0x14c($sp). Stack slots sp143 (0x143) and sp3C/sp7C/spBC/spFC are 0x3C-0x7C-0xBC and the 0x14c slot holds arg1 spill. Next step: enlarge the frame by adding a dummy u8/M2C_UNK local block (or a big array) sized so sp143 lands at 0x143 and the M2C_UNK locals sit at 0x3C/0x7C/0xBC, then re-measure the saved registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848924.124649,
-  "score_before": 1157,
-  "score_after": 1157,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d93672857a71dd94343e58beaffcb5a83614ab60f71b7ecb372cb059c474cd8"
- },
- {
   "function": "func_802921A4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: session effort budget nearly used. Start from saved best (rev d6393fd75bb96f4582ea, score 5594), not the machine draft shown here. The draft's M2C_MEMCPY_ALIGNED and M2C_FIELD(&spC0,...) copies do not match. Target copies D_8032384C (5 Vec3, 0x3C bytes) into a local, and D_80323828 (0x24 bytes) into another. Next step: replace the memcpy-style copies with plain struct or array assignments, then check the frame size (0x110 per earlier notes).",
   "by": "api-claude-haiku-5-5-20",
@@ -53552,14 +53519,6 @@
   "score_after": 8007
  },
  {
-  "function": "func_802AB800",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Best compiling candidate c2c9ab4e926c44b42017 (score 1157, ~96.3%). Remaining: target frame 0x148 vs 0x70 here (locals block too small); target keeps s3 for arg0, s2 for the temp_v0 result, and stores arg1 at 0x14c($sp). The current draft in the claim does NOT compile: `func_803183A8(temp_s0_5) == 2` / `func_80318774(arg1) == ...` need (s32) casts on the call results (the draft mixes (s32) casts and bare calls). Next step: restore c2c9ab4e926c44b42017 and enlarge the locals block to match the 0x148 frame before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864950.419147,
-  "score_before": 1157,
-  "score_after": 1157
- },
- {
   "function": "func_802921A4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Start from saved best (rev d6393fd75bb96f4582ea, score 5594), not this machine draft. The draft's M2C_MEMCPY_ALIGNED and M2C_FIELD(&spC0,...) copies do not match. Target copies D_8032384C (5 Vec3, 0x3C bytes) into a local array and D_80323828 (0x24 bytes) into another; use plain struct/array copies or explicit element assignments. Next step: replace the M2C_MEMCPY_ALIGNED calls with f32 element copies from the data symbols and check the frame offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -57741,14 +57700,6 @@
   "created_at": 1796876408.601345,
   "score_before": 8881,
   "score_after": 8881
- },
- {
-  "function": "func_802AB800",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, nothing compiled. Best compiling candidate is c2c9ab4e926c44b42017 (score 1157, 96.3%). The draft in the claim does not compile as-is (==/!= on func_803183A8 results; wrap them in (s32)). Remaining diff: target frame 0x148 vs 0x70 here, so the locals block is too small; target keeps s3 for arg0, s2 for the temp_v0 result, and stores arg1 at 0x14c($sp). Next step: start from c2c9ab4e926c44b42017, enlarge the locals block to match the 0x148 frame (add 0x3C/0x7C/0xBC/0xFC-sized scratch arrays) and check the arg1 spill slot at 0x14c.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876414.987159,
-  "score_before": 1157,
-  "score_after": 1157
  },
  {
   "function": "func_802921A4",
@@ -79956,14 +79907,6 @@
   "score_after": 8007
  },
  {
-  "function": "func_802AB800",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best compiling is c2c9ab4e926c44b42017 (1157); the claimed draft 3f1446e8 compiles and also scores 1157. Tried: changing the four M2C_UNK locals spFC/spBC/sp7C/sp3C to f32[16] arrays (64-byte, guessing the 0x148 frame is four matrices plus locals). Judged: score unchanged at 1157, frame still 0x70, so the arrays are not what drives the frame (possibly unused or folded). Remaining: target keeps s3 for arg0 and s2 for the temp_v0 result (candidate uses s2 for arg0), and stores arg1 at 0x14c($sp). Next step: find which locals the target keeps live across the calls (check whether arg0 is stored in a 0x14c-slot local and whether there is a 0x100-byte struct local used only through its address in the vcall at 0x64 of temp_s0). Try a single struct-typed local u8 sp[0x100] before the arrays.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079834.723466,
-  "score_before": 1157,
-  "score_after": 1157
- },
- {
   "function": "func_802A7C08",
   "text": "Not matched. Best: 2300 at revision db4d568ce19fa501129d (earlier m2c-style draft 5645). The C is nine copies of one loop written as a macro LOOP(CNT, B): ELEM(B)=*(void**)(arg0+i*4+B), OBJ_VT(p)=*(s8**)(p+0x7C), helper macros VT_FN/VT_S16. Loop body: i=0; do { if (elem && func_80320CE0(elem)) { if (!(vt[0x24](p+s16 vt[0x20], *(s32*)(arg0+0x32A8), *(s32*)(arg0+0x32B0), p) & 0xFF)) vt[0x2C](p+s16 vt[0x28], 0); } i=i+1; j=i&0xFF; i=j; } while (j < count). Key finding: advancing as i=i+1; j=i&0xFF; i=j with the while on j gives the andi/slt/move order. Remaining diffs: (a) target has one more instruction in the prologue before the first blez (blez at 0xAC, mine 0xA8); (b) count-register allocation differs (target reloads lbu 0x6D44 after the i=0 reset; mine reuses). Local repair families (scoped i, volatile i, u32 i, const arg0, declaration order) gave no gain. Next step: find the extra prologue instruction in get_assembly lines 0-12 and make the first count load / i reset happen in the order the target uses.",
   "by": "api-claude-haiku-5-5-20",
@@ -92933,15 +92876,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4ec8be3665d8ea418acc2b2986d613dbcd28c87356eeb044c61df0752ad16510"
  },
  {
-  "function": "func_802AB800",
-  "text": "Best is 1137 (96.4%). The working revision is 69798f00f8c70fd31595 with the cast fix applied; the saved best is equivalent. Local repairs (6 variants) gave nothing better: 1642, 1137 (equal), 1176, 1497, 1157. Sharing the spFC/spBC arrays with the branch-4 arrays gave 1446. Remaining diff: frame 0x160 vs target 0x148, and registers are one step off (target arg0 in $s3, temp_v0 in $s2). Next step: find the 0x18 of frame that is extra (the sp38 local and the four 16-word arrays are the candidates) and move arg0 into $s3 before any other change.",
-  "by": "claude-haiku-61",
-  "created_at": 1797284431.173238,
-  "score_before": 1137,
-  "score_after": 1137,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d93672857a71dd94343e58beaffcb5a83614ab60f71b7ecb372cb059c474cd8"
- },
- {
   "function": "func_802921A4",
   "text": "Cannot get closer in this session: my plain-C rewrite is far from the target (score 38697 vs saved best 5147). It needs a full rebuild of the 327-insn control flow with the struct offsets, and my effort budget for this session is nearly used. Next step: start from saved_best rev d6393fd75bb96f4582ea (score 5147), not the m2c draft. Fix the 0x110 frame first: the target spills s0-s5 and f20 at 0x2c..0x44 and puts the spD0 temp at 0xd0. Then rebuild the three call loops.",
   "by": "claude-haiku-61",
@@ -99769,14 +99703,6 @@
   "score_after": 22961
  },
  {
-  "function": "func_802AB800",
-  "text": "Tried: restored saved best (revision 69798f00f8c70fd31595, score 1137) and ran try_local_repairs with 6 variants. No variant beat 1137: fence/backedge 1137 (equal) and 1176; call_initialization 1217; u32 var_v0 1332; declaration_order 1143; temp_s1 rewrite 1137 (equal). Remaining mismatch: target frame addiu -0x148 vs candidate -0x160 (0x18 too large), and target spills $s3 (move $s3,$a0) where candidate uses $s2. Working C from get_function(section=work) lost the M2C_UNK typedef preamble and does not compile, so always rebuild from the full saved preamble. Next step: shrink the frame by 0x18 first (shorten the four s32[16] arrays spFC/spBC/sp7C/sp3C or remove sp38), then recheck whether arg0 moves to $s3.",
-  "by": "claude-haiku-61",
-  "created_at": 1797390733.929147,
-  "score_before": 1137,
-  "score_after": 1137
- },
- {
   "function": "func_802921A4",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session. The current candidate is the m2c draft (revision 7a19f27588da7aad8cba), which the previous attempt scored far off the saved best (38697 vs 5147). Saved best is revision d6393fd75bb96f4582ea at 5147. The target is 327 instructions with a 0x110 frame, and arg0 lives in $s5. Next step: start from the saved best d6393fd75bb96f4582ea, not the draft. Rebuild the control flow from get_assembly before tuning locals or registers.",
   "by": "claude-haiku-61",
@@ -103830,15 +103756,6 @@
   "score_before": 22961,
   "score_after": 22961,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4ec8be3665d8ea418acc2b2986d613dbcd28c87356eeb044c61df0752ad16510"
- },
- {
-  "function": "func_802AB800",
-  "text": "Not matched; saved best is 1137 (96.4%), revision 7be0c1a55c5cce5ab126. This session: removing the sp38 temp scored 3512 (worse, not kept). Earlier local repairs (12 trials, handoffs) all stayed at or above 1137. Remaining gap is frame and register layout: target frame 0x148 vs ours 0x160; target keeps arg0 in $s3 and temp_v0 in $s2, saves $s0-$s3 at 0x14-0x20, a1/a2 homes at 0x14c/0x150. Next step: shrink one of spFC/spBC/sp7C/sp3C from s32[16] to a smaller array to cut 24 bytes of locals, then re-check where arg0 lands; keep sp38.",
-  "by": "claude-haiku-61",
-  "created_at": 1797406210.4625459,
-  "score_before": 1137,
-  "score_after": 1137,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d93672857a71dd94343e58beaffcb5a83614ab60f71b7ecb372cb059c474cd8"
  },
  {
   "function": "func_802921A4",
@@ -119798,14 +119715,6 @@
   "score_after": 0
  },
  {
-  "function": "func_802AB800",
-  "text": "aero-471 (unmatched, best saved 1137 kept): real signature is (arg0, arg1) only, getObjWord14(arg1), getVehicleActive/getDefeatedFlag return u8. At IDO -O2 every scalar local takes a frame word: with locals var_v0,sp143,t + sp38 and arrays the frame is 0x148 like the target. Open problem: target keeps 4 saved regs (s3=arg0, s2=obj, s1=array ptr for spFC then loop ptr, s0=temp) and loop object copy in s2; ours uses 3. Candidates scored 2000+ because regalloc differs everywhere, so none submitted.",
-  "by": "manual-ffc3e2dc26194332",
-  "created_at": 1797948720.799583,
-  "score_before": 1137,
-  "score_after": 1137
- },
- {
   "function": "initMotorPak",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: I read the target (frame with a 0x60-byte local area; sets arg1+0, +4, +8, +0x65 via a1; zero-fill/0x80 loop over the local at sp+0x40..0x60 using a3=0x80 with sb at -1(v0); calls func_80246660(arg2,0x400,&local) and retries with (arg0,arg2,(s32*)0x400,...) when result==2; then func_80245710; checks local byte at sp+0x5F == 0x80, then fills D_802873F0/D_80287410 table in 4-stride loop, then func_8024A940 calls). The machine draft references D_802873F0, D_80287410, D_802872F0 which are not declared in the shared header, so it does not compile as-is; declare them (extern s32/u8 as appropriate) first, and rewrite the draft with the real argument order of func_80246660 (5 args: s32, s32, s32*, void*, s32 \u2014 the draft's cast of 0x400 to a pointer is wrong).",
   "by": "api-claude-haiku-5-5-20",
@@ -132378,5 +132287,123 @@
   "created_at": 1798034507.848159,
   "score_before": 827,
   "score_after": 827
+ },
+ {
+  "function": "func_802AB800",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort nearly used. Machine draft does not compile: func_80318774/func_803183A8 are used in ==/!= comparisons without casts (wrap them as (s32)); func_80231A24 takes M2C_UNK* but is called with &D_... of u8/M2C_UNK types (declare the extern as u8 or void* to clear the warning). Next step: fix those two casts and compile_and_diff to get the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658389.278763,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "func_802AB800",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released unworked because the session's effort budget is nearly used. The machine draft does not compile as-is: func_803183A8 and func_80318774 are used in ==/!= without casts, and func_80231A24 is called with &D_... of u8/M2C_UNK type. Next step: fix those casts and the extern declarations, compile once, then start on the frame and call-argument layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795908.13884,
+  "score_before": 1157,
+  "score_after": 1157
+ },
+ {
+  "function": "func_802AB800",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The draft does not compile: func_80318774 and func_803183A8 are used in ==/!= comparisons (wrap in (s32) casts, the draft's (s32)func_803183A8 casts are inconsistent with the later bare call func_803183A8(arg1) == 3); func_80231A24 is declared as taking M2C_UNK* but called with &D_80326xxx (u8/M2C_UNK) and D_803262F0 without &. The do { ... } while (0) wrapper with sp38 and var_v0 is an m2c artefact; the loop is a plain for over the 0x6EFC count stepping var_s1 by 4. Next step: clean the externs to matching types, remove the do/while(0) wrapper, compile once, then check the sp143 return and the 0x7170 counter increments.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820980.286547,
+  "score_before": 1157,
+  "score_after": 1157
+ },
+ {
+  "function": "func_802AB800",
+  "text": "Compiles now at rev c2c9ab4e926c44b42017 (score 1157, 96.3%). The draft's ==/!= casts are fixed: wrap func_803183A8 and func_80318774 results in (s32). Remaining diff: frame size 0x148 in the target vs 0x70 here, so the locals block is far too small. The target keeps s3 for arg0, s2 for the temp_v0 result, and stores arg1 at 0x14c($sp). Stack slots sp143 (0x143) and sp3C/sp7C/spBC/spFC are 0x3C-0x7C-0xBC and the 0x14c slot holds arg1 spill. Next step: enlarge the frame by adding a dummy u8/M2C_UNK local block (or a big array) sized so sp143 lands at 0x143 and the M2C_UNK locals sit at 0x3C/0x7C/0xBC, then re-measure the saved registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848924.124649,
+  "score_before": 1157,
+  "score_after": 1157,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d93672857a71dd94343e58beaffcb5a83614ab60f71b7ecb372cb059c474cd8"
+ },
+ {
+  "function": "func_802AB800",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Best compiling candidate c2c9ab4e926c44b42017 (score 1157, ~96.3%). Remaining: target frame 0x148 vs 0x70 here (locals block too small); target keeps s3 for arg0, s2 for the temp_v0 result, and stores arg1 at 0x14c($sp). The current draft in the claim does NOT compile: `func_803183A8(temp_s0_5) == 2` / `func_80318774(arg1) == ...` need (s32) casts on the call results (the draft mixes (s32) casts and bare calls). Next step: restore c2c9ab4e926c44b42017 and enlarge the locals block to match the 0x148 frame before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864950.419147,
+  "score_before": 1157,
+  "score_after": 1157
+ },
+ {
+  "function": "func_802AB800",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, nothing compiled. Best compiling candidate is c2c9ab4e926c44b42017 (score 1157, 96.3%). The draft in the claim does not compile as-is (==/!= on func_803183A8 results; wrap them in (s32)). Remaining diff: target frame 0x148 vs 0x70 here, so the locals block is too small; target keeps s3 for arg0, s2 for the temp_v0 result, and stores arg1 at 0x14c($sp). Next step: start from c2c9ab4e926c44b42017, enlarge the locals block to match the 0x148 frame (add 0x3C/0x7C/0xBC/0xFC-sized scratch arrays) and check the arg1 spill slot at 0x14c.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876414.987159,
+  "score_before": 1157,
+  "score_after": 1157
+ },
+ {
+  "function": "func_802AB800",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best compiling is c2c9ab4e926c44b42017 (1157); the claimed draft 3f1446e8 compiles and also scores 1157. Tried: changing the four M2C_UNK locals spFC/spBC/sp7C/sp3C to f32[16] arrays (64-byte, guessing the 0x148 frame is four matrices plus locals). Judged: score unchanged at 1157, frame still 0x70, so the arrays are not what drives the frame (possibly unused or folded). Remaining: target keeps s3 for arg0 and s2 for the temp_v0 result (candidate uses s2 for arg0), and stores arg1 at 0x14c($sp). Next step: find which locals the target keeps live across the calls (check whether arg0 is stored in a 0x14c-slot local and whether there is a 0x100-byte struct local used only through its address in the vcall at 0x64 of temp_s0). Try a single struct-typed local u8 sp[0x100] before the arrays.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079834.723466,
+  "score_before": 1157,
+  "score_after": 1157
+ },
+ {
+  "function": "func_802AB800",
+  "text": "Best is 1137 (96.4%). The working revision is 69798f00f8c70fd31595 with the cast fix applied; the saved best is equivalent. Local repairs (6 variants) gave nothing better: 1642, 1137 (equal), 1176, 1497, 1157. Sharing the spFC/spBC arrays with the branch-4 arrays gave 1446. Remaining diff: frame 0x160 vs target 0x148, and registers are one step off (target arg0 in $s3, temp_v0 in $s2). Next step: find the 0x18 of frame that is extra (the sp38 local and the four 16-word arrays are the candidates) and move arg0 into $s3 before any other change.",
+  "by": "claude-haiku-61",
+  "created_at": 1797284431.173238,
+  "score_before": 1137,
+  "score_after": 1137,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d93672857a71dd94343e58beaffcb5a83614ab60f71b7ecb372cb059c474cd8"
+ },
+ {
+  "function": "func_802AB800",
+  "text": "Tried: restored saved best (revision 69798f00f8c70fd31595, score 1137) and ran try_local_repairs with 6 variants. No variant beat 1137: fence/backedge 1137 (equal) and 1176; call_initialization 1217; u32 var_v0 1332; declaration_order 1143; temp_s1 rewrite 1137 (equal). Remaining mismatch: target frame addiu -0x148 vs candidate -0x160 (0x18 too large), and target spills $s3 (move $s3,$a0) where candidate uses $s2. Working C from get_function(section=work) lost the M2C_UNK typedef preamble and does not compile, so always rebuild from the full saved preamble. Next step: shrink the frame by 0x18 first (shorten the four s32[16] arrays spFC/spBC/sp7C/sp3C or remove sp38), then recheck whether arg0 moves to $s3.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390733.929147,
+  "score_before": 1137,
+  "score_after": 1137
+ },
+ {
+  "function": "func_802AB800",
+  "text": "Not matched; saved best is 1137 (96.4%), revision 7be0c1a55c5cce5ab126. This session: removing the sp38 temp scored 3512 (worse, not kept). Earlier local repairs (12 trials, handoffs) all stayed at or above 1137. Remaining gap is frame and register layout: target frame 0x148 vs ours 0x160; target keeps arg0 in $s3 and temp_v0 in $s2, saves $s0-$s3 at 0x14-0x20, a1/a2 homes at 0x14c/0x150. Next step: shrink one of spFC/spBC/sp7C/sp3C from s32[16] to a smaller array to cut 24 bytes of locals, then re-check where arg0 lands; keep sp38.",
+  "by": "claude-haiku-61",
+  "created_at": 1797406210.4625459,
+  "score_before": 1137,
+  "score_after": 1137,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d93672857a71dd94343e58beaffcb5a83614ab60f71b7ecb372cb059c474cd8"
+ },
+ {
+  "function": "func_802AB800",
+  "text": "aero-471 (unmatched, best saved 1137 kept): real signature is (arg0, arg1) only, getObjWord14(arg1), getVehicleActive/getDefeatedFlag return u8. At IDO -O2 every scalar local takes a frame word: with locals var_v0,sp143,t + sp38 and arrays the frame is 0x148 like the target. Open problem: target keeps 4 saved regs (s3=arg0, s2=obj, s1=array ptr for spFC then loop ptr, s0=temp) and loop object copy in s2; ours uses 3. Candidates scored 2000+ because regalloc differs everywhere, so none submitted.",
+  "by": "manual-ffc3e2dc26194332",
+  "created_at": 1797948720.799583,
+  "score_before": 1137,
+  "score_after": 1137
+ },
+ {
+  "function": "func_802AB800",
+  "text": "aero-s44: best 335 (was 1137). Real signature is (arg0,arg1); getObjWord14(arg1) one arg. Frame/homes match with: decl order [sp143, temp_s0] above arrays, `s32 var_v0` after arrays, then temp_v0, var_s1 (no temp_a0 merge: keep temp_a0 first); temp_s1 merged into var_s1 (one pointer variable for the spFC array pointer, arg0+0x365C and the loop pointer); loop body wrapped in do{...}while(0) (makes the counter spill to 0x38 with only 4 s-regs). 4th saved reg comes from a SECOND variable copy of the loop element (lw s0; move s2,s0): IDO copy-propagates `B=A` away unless the copy is conditional; `if (arg0 != NULL) temp_v0 = temp_s0;` keeps it at the cost of one extra beqz row. Remaining: that beqz, counter in v1 not v0 (count in v0 not t5), and delay-slot order of updateObjPartEntries(move a0 vs andi). Unconditional copy, chain assign, s32 type, register hint, empty ifs, -g3, ido-5.3 all tried: no help.",
+  "by": "manual-28cbcf4a21e642b8",
+  "created_at": 1798034732.443897,
+  "score_before": 1137,
+  "score_after": 335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:9d93672857a71dd94343e58beaffcb5a83614ab60f71b7ecb372cb059c474cd8"
+ },
+ {
+  "function": "func_802AB800",
+  "text": "best 335, see notes",
+  "by": "manual-28cbcf4a21e642b8",
+  "created_at": 1798034745.858426,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:9d93672857a71dd94343e58beaffcb5a83614ab60f71b7ecb372cb059c474cd8"
+ },
+ {
+  "function": "func_802AB800",
+  "text": "aero-s51 (released on coordinator order, Opus handover has exact source): only the second loop differed. Dropping m2c `if (arg0 != NULL) temp_v0 = temp_s0;` and writing `temp_s0 = L; temp_v0 = L;` (L = the list[i] read) plus an empty `if (temp_v0 != NULL) {}` after the loop gave 250 (saved 335). Left: loop counter in $v1 vs target $v0, lw into $a0 then two moves vs target lw $s0; move $s2,$s0 (copy not propagated).",
+  "by": "manual-5ff78bf863e94a64",
+  "created_at": 1798035815.193674,
+  "score_before": 335,
+  "score_after": 250,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:9d93672857a71dd94343e58beaffcb5a83614ab60f71b7ecb372cb059c474cd8"
  }
 ]
