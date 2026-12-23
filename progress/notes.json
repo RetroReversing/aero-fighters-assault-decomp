@@ -1982,15 +1982,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ecbec35fa2c2450f50c4fc6f4e671b8628dc12845bb10c42fd466c5c4f2e21f"
  },
  {
-  "function": "func_8028BD94",
-  "text": "Best 347 (rev 0a24dad82c2cc01c431f, 11 diffs). Adapted matched twin func_80287430. Key fix: `base = *(void**)&arg0` forces reload from spill slot, removing $s0 save and matching 0x68 frame. Remaining: extra `base` local creates 4-byte stack shift (sp20 at 0x24 vs 0x20, sp28 offsets +4), missing `sw $a2,0x68(sp)` respill before jalr, schedule reorder (lw t9/lh t6 swapped), missing nop after jalr, regalloc $t7/$t8 vs $t6/$t7. Tried: inlining *&arg0 reads (worse, 371/1135), scoped base, volatile arg0, sp28 size/type tweaks, declaration reorder (base before sp28 gave 347), reusing sp20 name. No improvement past 347.",
-  "by": "opencode-big-pickle-3",
-  "created_at": 1795353449.268791,
-  "score_before": 1179,
-  "score_after": 347,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
- },
- {
   "function": "initObjModel",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 18 differing rows (1 register, 9 stack, 2 branch target, 1 operand, 2 reordered, 2 inserted, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x38\n  = sw $ra, 0x1c($sp)\n  = sw $s0, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 402 (rev 38c6980e4ebe69017f7d), essentially identical codegen to func_8028BAB4's issue. Apply the same fixes: arg0/temp_a2/sp20 must be `s8 *` so the indirect call's `s16 field + pointer` compiles; fnptr1 `(s8*,s32,s8*)`, fnptr2/3 `(s8*,s32)`; externs `void func_8021ACB0(s32,s32); void func_8021B838(s32,s32); s32 func_8021BA90(void); void func_80231A24(s32,...); void func_802D378C(void*); void func_80318E00(void*,f32)`. Adding one UNUSED `s8 *first_arg;` local improved 404 -> 402 by fixing the a2 spill offset 0x24 -> 0x20 (matching target). Remaining: frame 0x40 vs target 0x28; `lw $v0,0x27c($s0)` vs target `lw $v0,0xd8($a2)`; `addu $a0,$t6,$s0; addiu $a0,$a0,0x1a4` vs target single `addu $a0,$t6,$a2`; two bnel branch targets off by 4 (consequence). MEASURED frame-size trend: 7 named locals -> 0x40; 4 locals (v,a,p,q) -> 0x38; target 0x28. Fewer locals shrink the frame, so try progressively fewer locals while preserving the spill-offset sweet spot. Inert/negative: u32/s32/array-index/struct expression barriers, register hints, fnptr-in-a-local (1287, much worse), prototype reverts, ido-5.3, all flag variants. Next step: find the local-count/declaration combination that yields frame 0x28 and keeps `sw $a2,0x20($sp)`.",
   "by": "opencode-big-pickle-2",
@@ -6363,14 +6354,6 @@
   "created_at": 1796473626.406904,
   "score_before": 300,
   "score_after": 250
- },
- {
-  "function": "func_8028BD94",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 456 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1319 under its own settings (the saved C: 340); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473642.2503748,
-  "score_before": 340,
-  "score_after": 456
  },
  {
   "function": "destroySystemHeapBlocks",
@@ -15336,14 +15319,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8028BD94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released to end the session at effort budget. Saved best 347 (revision 0a24dad82c2cc01c431f) from the twin func_80287430 adaptation: `base = *(void**)&arg0` forces a reload from the spill slot, removing the $s0 save. Remaining: an extra local causes a 4-byte stack shift (sp20 at 0x24 vs 0x20), a missing sw $a2,0x68(sp) respill before jalr, lw t9/lh t6 schedule swap, and a missing nop after jalr. Next step: start from the saved 347 revision and drop the extra local to fix the stack offset.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796668269.4809449,
-  "score_before": 340,
-  "score_after": 340
- },
- {
   "function": "setVehicleWarningSound",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released at effort budget. Saved best 20 (manual handoff) and 150 under the probed ido-5.3 profile. Next step: start from the best saved revision, not the current candidate (which fails to compile: D_8032B734 must be declared as an extern of the right type, e.g. extern s32 or char array, before use).",
   "by": "api-claude-haiku-5-5-20",
@@ -18527,15 +18502,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
- },
- {
-  "function": "func_8028BD94",
-  "text": "Not matched. Best remains saved_best 340 (rev fdb090fe377d7d08c77b, the base = *(void**)&arg0 form). Target frame is 0x68 with sp28 buffer at sp+0x28 and args spilled at 0x68/0x6C/0x70 (a0,a1,a2). Tried this session: (1) cleaner arg0 form with char sp28[0x38]: 1311 (stack/order differ). (2) (s32*)sp28 with arg0 cast variant: 344 (frame ok-ish, sp28 at 0x30 not 0x28, bne reg differs). (3) sp28[0x40]: 1121, frame 0x60 vs 0x68. (4) sp28[0x38] with base = *(void**)&arg0 reading: 1274, frame 0x60. Frame size appears to need sp28 sized so locals sit at 0x28 and the total frame is 0x68; the spill of a0 at 0x68 is the caller's slot. Next step: keep saved_best and try sp28 declared as s32 sp28[0xE] (0x38 bytes) plus a dummy 4-byte local to reach 0x68 frame with the args at top, untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796683937.916642,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
  },
  {
   "function": "setVehicleWarningSound",
@@ -26899,15 +26865,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8028BD94",
-  "text": "Best 340 (rev fdb090fe377d7d08c77b, base=*(void**)&arg0 form). Stack frame, sp28 at 0x28, and arg spills now match; remaining diff: target does `or $a2,$a0`, `addiu $a1,sp,0x28`, `lh t6`, then `sw $a2,0x68($sp)` (re-store of arg0 to its home) before `lw t9`, then `addu a0,t6,a0; jalr`. Ours loads t9 before lh and lacks the 0x68 re-store; register t7/t8 vs t6/t7 also differs. Tried this session: base=arg0 (340, same), extra arg2=(s32)arg0 cast (1319), base=arg0 with arg0 reassigned from base (635), third call arg = base with base=arg0 pre-call (440). Next step: find a source shape that makes IDO emit the sw a2,0x68 re-store (e.g. an assignment to arg0 after the call-arg computation, or passing a local copy whose address is taken), then check the lh/lw ordering.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796777806.102252,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
- },
- {
   "function": "setVehicleWarningSound",
   "text": "Best 20 (rev 98e8d4f171a71794ca37). Only 4 register diffs remain: target lbu 0x36C into $t7 and andi arg1&0xFF into $t6; ours lbu into $v0, andi into $t7. Judged this session (all 20 or worse): (a) s32 flag/extra u8 pad locals, (b) temp as s32, (c) `if (temp - 0xFF)`, (d) inline `if (*(u8*)(arg0+0x36C) != 0xFF)` without temp (30), (e) `((*home)&0xFF)!=0` and `*home & 0xFF` forms (20/20), (f) decl order swap of __repair_home1 and temp (20), (g) local_repairs families reloaded_global/home_pointer_narrow/mask_to_narrow/address_local_scope/field_copy_reread/pointer_param_scalar_reuse (130-637). Next step: try moving the andi into a named s32 computed BEFORE the lbu (`s32 f = arg1 & 0xFF;` declared first, then temp load), or a compiler_experiments run with -O1 on this single function to see if allocation differs.",
   "by": "api-claude-haiku-5-5-20",
@@ -35045,14 +35002,6 @@
   "score_after": 1010
  },
  {
-  "function": "func_8028BD94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). Best still 340 (rev fdb090fe377d7d08c77b). Remaining diff per prior notes: target does or a2,a0; addiu a1,sp,0x28; lh t6; sw a2,0x68(sp) re-store of arg0 before lw t9; ours loads t9 before lh and lacks the re-store. Next step: force arg0 re-store by reading arg0 after the indirect call setup, e.g. pass a local copy `void *a = arg0;` declared after sp28 so IDO spills it to the 0x68 home.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796803624.915788,
-  "score_before": 340,
-  "score_after": 340
- },
- {
   "function": "setVehicleWarningSound",
   "text": "Still 20 (4 register-only diffs). This session: `u8 flag = arg1 & 0xFF;` declared before temp (compile error, since the anchor left __repair_home1 referenced); `u8 flag2 = arg1 & 0xFF;` inside the function before the temp load (30, worse); `if (arg1 & 0xFF)` with no repair home (variant 4, 20). Target wants lbu into $t7 and andi into $t6; ours gives lbu $v0, andi $t7. Next step: on revision bf0e26358070788824b0, rewrite the whole function cleanly (no __repair_home1) with `u8 flag = arg1 & 0xFF;` declared first and then the temp load, and check whether the register order flips.",
   "by": "api-claude-haiku-5-5-20",
@@ -35508,14 +35457,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
  },
  {
-  "function": "func_8028BD94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used; no compile). Best 340 stands at rev fdb090fe377d7d08c77b. Prior handoff applies: target does `or a2,a0`, `addiu a1,sp,0x28`, `lh t6`, then re-stores arg0 to 0x68(sp) before `lw t9`; ours loads t9 earlier and lacks the re-store. Next step: force the arg0 re-store by reading arg0 after the indirect call, as the prior handoff suggests.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796804786.699788,
-  "score_before": 340,
-  "score_after": 340
- },
- {
   "function": "setVehicleWarningSound",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used; no compile). Best 20 stands (rev bf0e26358070788824b0 / 98e8d4f171a71794ca37). Still 4 register-only diffs: target lbu 0x36C into $t7 and andi arg1&0xFF into $t6; ours lbu into $v0, andi into $t7. Prior tries all 20 or worse. Next step: compile a version where the arg1 flag is computed into a separate local declared after temp, or try compiler_experiments with the ido-5.3 profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -35845,15 +35786,6 @@
   "score_before": 615,
   "score_after": 190,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28e5c35f11a196bb272eaac0f3c6a8ef206602418b3bcd87b48acf69924d7fec"
- },
- {
-  "function": "func_8028BD94",
-  "text": "Best 340 at rev fdb090fe377d7d08c77b (unchanged). Target order: lw v0,0x1A0(a0); or a2,a0; addiu a1,sp,0x28; lh t6,0x60(v0); sw a2,0x68(sp) (re-store of arg0 home); lw t9,0x64(v0); addu a0,t6,a0; jalr t9. Ours loads t9 before lh and lacks the re-store. Tried this session (all no gain): local repairs 6 families (best 340), struct-view typedefs (340/550), temp_v0 split (344), `arg0 = arg0;` before base load (340/1319), `base = arg0;` (340). Next step: make the 3rd call arg a distinct copy (e.g. `void *a2v = arg0;` after the callee-pointer load) so IDO emits a separate move and the spill to the arg0 home after the lh.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796805750.017292,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
  },
  {
   "function": "setVehicleWarningSound",
@@ -43454,14 +43386,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
  },
  {
-  "function": "func_8028BD94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 340 (rev fdb090fe377d7d08c77b) stands. Next step: per the earlier handoff, the target re-stores arg0 to 0x68(sp) before the `lw t9`; try forcing that re-store by reading arg0 after the 0x60 load via a volatile-free copy, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796827819.151338,
-  "score_before": 340,
-  "score_after": 340
- },
- {
   "function": "setVehicleWarningSound",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 20 (rev bf0e26358070788824b0) stands. Residual is register-only: target loads the 0x36C byte into $t7 and computes arg1&0xFF into $t6; ours uses $v0 and $a1 for those. Next step: declare the arg1 flag as its own `u8 flag = (u8)arg1;` before `temp`, so the flag and the byte load swap their virtual registers, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -46280,14 +46204,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8028BD94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; I'm near my context allowance. Saved best 340 (rev fdb090fe377d7d08c77b) stands. Next step: the prior handoff's untested idea, forcing the arg0 re-store to 0x68(sp) before the lw t9 by reading arg0 after the 0x60 load, then one compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796834276.9567292,
-  "score_before": 340,
-  "score_after": 340
- },
- {
   "function": "setVehicleWarningSound",
   "text": "Tried this session (all worse than saved best 20, rev bf0e26358070788824b0): (a) `u8 flag=(u8)arg1;` before temp with `if (flag)` -> 130 (target wants sw a1 to 0x24 and andi $t6,$a1,0xff, not a flag local); (b) plus `int *__repair_home1=&arg1; u8 flag=(u8)(*__repair_home1);` -> 220 (flag became a stack lbu 0x27). Target keeps the arg1 home at 0x24 and the flag computed as andi from $a1; the lbu of 0x36C goes to $t7 while ours uses $v0. Next step: restore saved_best, then try a u8 temp declared before any arg1 home (e.g. `u8 temp = *(u8*)((s8*)arg0+0x36C);` as first statement with `if (temp != 0xFF)` and the __repair_home1 line after it) to move the temp into t7.",
   "by": "api-claude-haiku-5-5-20",
@@ -48555,14 +48471,6 @@
   "created_at": 1796839027.4068859,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_8028BD94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session (context allowance nearly used). Inherited: best 340 at rev fdb090fe377d7d08c77b. Next step: the target re-stores arg0 to 0x68(sp) before the lw t9; try forcing that re-store by reading arg0 after the 0x60 load, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839031.574389,
-  "score_before": 340,
-  "score_after": 340
  },
  {
   "function": "setVehicleWarningSound",
@@ -83105,14 +83013,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
  },
  {
-  "function": "func_8028BD94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 340 at rev fdb090fe377d7d08c77b. Next step: per prior handoff, force the arg0 re-store to 0x68(sp) before the lw t9 by reading arg0 after the 0x60 load, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074873.503223,
-  "score_before": 340,
-  "score_after": 340
- },
- {
   "function": "initOrAllocVehicle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 120 at rev b4fc5a39cc9bca3e8074 (logical-OR form). Per prior notes the target does sw s0,0x18 before `or s0,a0`, and bnez a0 carries sw ra in its delay slot; ours emits sw ra before bnez. Next step: one compile of a form that stores the saved register before the move, judged against the 120 baseline.",
   "by": "api-claude-haiku-5-5-20",
@@ -88153,14 +88053,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8028BD94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 340 at rev fdb090fe377d7d08c77b. Next step: the target re-stores arg0 to 0x68(sp) before the lw t9; try forcing that re-store by reading arg0 after the 0x60 load, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797082679.592043,
-  "score_before": 340,
-  "score_after": 340
- },
- {
   "function": "initOrAllocVehicle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 120 at rev b4fc5a39cc9bca3e8074 (logical-OR form). Next step: one compile of a form that stores the saved register s0 before the or, so the sw ra lands in the bnez delay slot as in the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -88713,14 +88605,6 @@
   "created_at": 1797083631.5460129,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_8028BD94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Best 340 at rev fdb090fe377d7d08c77b. Next step, as in the inherited handoff: force the arg0 re-store to 0x68(sp) before the lw t9 by reading arg0 after the 0x60 load, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083635.647638,
-  "score_before": 340,
-  "score_after": 340
  },
  {
   "function": "initOrAllocVehicle",
@@ -94899,15 +94783,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4519ce4b291f8a7c1dbc6e32b13cfef150dbf2220217331e5436fb4e1c94ad4c"
  },
  {
-  "function": "func_8028BD94",
-  "text": "Tried the handoff's idea, reading arg0 for the base after the call: scored 1311 at rev 54e2dc8d15ef (worse than saved 340). Target stores a0 into the arg0 home at 0x68(sp) as the call's third argument, then reloads it for the 0x18 check. Writing `arg0` directly, as here, makes the compiler use a separate $s0 copy and a 0x2c sp28 offset, so it's the wrong direction. Next step: keep the saved 340 base (`base = *(void **)&arg0`), and keep sp28 at offset 0x28 by declaring it before the locals, or try `arg0 = arg0;` before the call.",
-  "by": "claude-haiku-61",
-  "created_at": 1797186943.913017,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
- },
- {
   "function": "func_802AB0D4",
   "text": "Tried a while-loop rewrite with the increment in both branches (u8 var_v0): scored 265, worse than the saved 15. The target is a do-while-style loop with a pre-check `blez`, and the increment is after the call. Keep the saved 15 structure. The remaining diff is register-only: vtable load `lw 0xB8` goes to $v1 in the target but $v0 in candidates. Next step: try declaring `temp_v1` before `temp_a1` (decl order) on the saved 15 base, and check whether `var_s1` moves to $s1 with `var_s0` in $s0.",
   "by": "claude-haiku-61",
@@ -94976,14 +94851,6 @@
   "created_at": 1797187690.886153,
   "score_before": 32,
   "score_after": 32
- },
- {
-  "function": "func_8028BD94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping to leave it to a deeper pass. Start from the saved 340 form (vtable call through 0x1A0/0x64 with sp28 char[0x38]). Target frame is 0x68 with arg0/arg1/arg2 spilled at 0x68/0x6C/0x70 and a2 = arg0 copy before the call; check the spill layout first.",
-  "by": "claude-haiku-60",
-  "created_at": 1797187836.652502,
-  "score_before": 340,
-  "score_after": 340
  },
  {
   "function": "func_802AB0D4",
@@ -101324,15 +101191,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
  },
  {
-  "function": "func_8028BD94",
-  "text": "Best clean source: score 340 at revision 427a43260c5c15720e62 (frame 0x68 matches; base = *(void **)&arg0 trick; sp28[16]; temp_v0 local removed). Remaining: the target spills a2 (arg0 copy) to 0x68 after the 0x1A0 loads, and lh/lw register order t6/t7. Tried since: temp_v0 kept with base (354/344), base passed to the call (1564), explicit off local (1564), base=arg0 copy before call (35 via an automatic local-pass hack, which uses an address-of-arg1 repair and is not clean C; do not reuse). Next step: find a clean source that stores a copy of arg0 into a stack local at the spill slot after the lh.",
-  "by": "claude-haiku-61",
-  "created_at": 1797287179.070242,
-  "score_before": 340,
-  "score_after": 33,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
- },
- {
   "function": "func_802D9FC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Target is 9 insns with sw $ra but no jal/jalr, a non-leaf frame. The previous agent's probes (dead calls under -O1/-O2/-O3, C++ forms) found no clean match; best 110/200. Likely needs an extent check: the non-leaf prologue without a call may mean a dead or removed call. Next step: check with get_boundary_evidence whether the target ends where the jr/nop does, then consider propose_change on the extent.\n\n[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Target: 9 insns, sw $ra with no jal/jalr, non-leaf frame. Previous probes (dead calls at -O1/-O2/-O3, C++ forms) gave best 110/200 with no clean match. Likely an extent question: check get_boundary_evidence and whether the function is a dead-call artifact before more compiles.",
   "by": "claude-haiku-61",
@@ -101871,15 +101729,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2f19700cd4c0dd45b3e70b8f93c53138771aaa9035ce3ff57801c276b852cc39"
- },
- {
-  "function": "func_8028BD94",
-  "text": "Improved saved score 33 -> 22 (rev c0486277f6c5e800a486, 99.3%, 34/34 insns): removed __repair_home1 = &arg1 scaffolding, changed sp28[16] -> s32 sp28[14] (0x38 bytes, matching func_80287430), declared temp_v0/base before sp28 and added sp20 = (u8 *)base + 0x2B4. Frame (-0x68), sp28 (0x28), sp20 (0x20), and all arg1/arg2 home accesses (0x6C/0x70) now match. Remaining 6 rows (4 reg, 2 stack): base spills to 0x60($sp) instead of arg0 home slot 0x68($sp), and lh/lw use $t7/$t8 instead of $t6/$t7 because of base = *(void **)&arg0. Key findings: (1) Under ido-7.1 -O2, plain void *arg0 with 1 post-call use (like matched sibling func_80287430) emits the exact first 14 insns including sw $a0, 0x68($sp) AND sw $a2, 0x68($sp) with lh $t6, but adding the second post-call use ((u8 *)arg0 + 0x2B4 inside if) pushes arg0 over uopt $s0 threshold -> allocates $s0 (score 1319). (2) Passing arg0 as a 4-byte struct Ptr { u8 *p; } avoids $s0 and matches all registers ($t6/$t7/$v0) and all stack offsets (score 320, 0 reg/stack diffs), missing only sw $a2, 0x68($sp). (3) Tested and ruled out: ido-7.1 -O3 (295), -O1 (1416), -mips1 (1759), -g3 (1477); ido-5.3 -O2/-O3/-O1; ido-7.1-ncc -O2 (1324/1461) and -O3 (300); volatile/const/u32/s32 arg0, switch/while/ternary/&&/goto/p=arg0+0x18; prove_chain --families all on rev 22 (0 improvements).",
-  "by": "manual-8150fec8e3654eee",
-  "created_at": 1797294690.236715,
-  "score_before": 33,
-  "score_after": 22,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
  },
  {
   "function": "clearObjectLists",
@@ -102590,15 +102439,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
- },
- {
-  "function": "func_8028BD94",
-  "text": "Stopping for session budget. Best 22 (revision c0486277 / 53150ea6). Remaining: target spills base (arg0 via &arg0) to 0x68($sp) in the caller-arg home with frame 0x68; ours spills to 0x60, and the first lh lands in $t6 in target vs $t7 here. Tried base = arg0 directly -> 1319 (frame 0x70, arg0 kept in s0; do not repeat). Next step: make the base spill land at 0x68 while keeping frame 0x68, e.g. change the sp28 length or the sp20 declaration order, then check lh register.",
-  "by": "claude-haiku-61",
-  "created_at": 1797333262.313777,
-  "score_before": 22,
-  "score_after": 22,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
  },
  {
   "function": "matchStoredObjId",
@@ -105201,15 +105041,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da75efed32e23ef5c550b76f83d8ab3410aedaa97b6132d8fe35dafb230991e8"
- },
- {
-  "function": "func_8028BD94",
-  "text": "No match. Saved best stays 22 (rev 53150ea614ed527e828d; 34/34 insns, 6 rows left: base spill at 0x60 instead of 0x68, and the $t6/$t7 register roles follow from it). Tried this session: declaration reorder (22, no change); extra `s32 pad` local between sp28 and sp20 (rev 5bd96f62bc8f778bff9b, 33): it grows the frame to 0x70 and moves every arg home by 8, so an added scalar is the wrong lever. Next step: keep frame 0x68 and move only the base spill. Try the base as a `s32` with its address taken (`s32 base_w = (s32)arg0;` used via `(u8 *)base_w`), or a `void *base` declared after sp20, rather than adding locals.",
-  "by": "claude-haiku-61",
-  "created_at": 1797367960.847717,
-  "score_before": 22,
-  "score_after": 22,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
  },
  {
   "function": "matchStoredObjId",
@@ -109902,15 +109733,6 @@
   "score_before": 420,
   "score_after": 420,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:88fdacdbab7bae1698b177561b24e99bc45212d50cbcb3facf076ef1ae1bce4d"
- },
- {
-  "function": "func_8028BD94",
-  "text": "Not matched; best stays 22 (rev 53150ea6), 34/34 instructions, 6 rows differ. Re-verified this session: the diff is only the base spill slot and the register roles that follow from it. Target spills the copy `base` into 0x68($sp), which is the same slot as arg0's entry home (sw $a0,0x68 at entry), and the sp28[14] array ends at 0x60. Ours spills `base` to 0x60 (just past the array). Next step: the spill slot needs to coincide with arg0's home, so make base the address-taken arg0 itself (arg0 is spilled at 0x68 by its address in `*(void **)&arg0`) and keep sp28 as it is; do not add a scalar or enlarge sp28 (adding a pad moves every home by 8, scored 33).",
-  "by": "claude-haiku-61",
-  "created_at": 1797394384.431701,
-  "score_before": 22,
-  "score_after": 22,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
  },
  {
   "function": "matchStoredObjId",
@@ -115899,15 +115721,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
  },
  {
-  "function": "func_8028BD94",
-  "text": "Not matched; saved best stays 22 (rev 53150ea6). This session: `base = arg0;` (plain copy, no &arg0 trick) scored 1319: it drops the entry spill of arg0 to 0x68 and uses $s0 with a 0x70 frame (target 0x68, no s0). The `*(void **)&arg0` form of the best is what forces arg0 onto its entry home; keep it. Next step: from the 22 form, change only the sp28 array length or the base declaration so the frame is 0x68 with base spilled at 0x68 (the arg0 home); do not add scalar locals (adds 8 to frame).",
-  "by": "claude-haiku-61",
-  "created_at": 1797414419.060171,
-  "score_before": 22,
-  "score_after": 22,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
- },
- {
   "function": "matchStoredObjId",
   "text": "claude-haiku-61: best this session 995 (rev 516d2ac236f809a6f458), worse than saved 645. Structure matches (early match return; do-while loop 1 with +4 and i<0x14, match sets v1=1, stores, breaks; loop 2 resets counter, +4, i!=0xC). Remaining diff is register roles: target uses $a3 as counter and $t0 as pointer; candidate gets a2 counter / a3 pointer. Tried: declaration reordering, s32* pointer with word indexing (no change). Next step: start from saved 645 source's compare order, and try the second loop written as a single loop that also breaks to the same return, to see if the register assignment shifts; or try_local_repairs on the register rows.",
   "by": "claude-haiku-61",
@@ -116665,15 +116478,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8c4a97a3b216f58708222402a001081861059e17659405023f5a55fd023b8d2"
- },
- {
-  "function": "func_8028BD94",
-  "text": "(claude-haiku-61) Best 22 (14-entry sp28, revision c0486277). Tried sp28[15] (33), sp28[16] (29), pad[2] before sp28 (29), pad[2] after sp28 with sp20 declared earlier (31). Target frame is 0x68 with sp20 at 0x20 and sp28 at 0x28, so the frame needs 8 extra bytes that none of these shift correctly. Next step: find a local layout that puts sp28 at 0x28 and sp20 at 0x20 with frame 0x68 (e.g. a 2-word local after sp28 and sp20 as s32 rather than void*).",
-  "by": "claude-haiku-61",
-  "created_at": 1797417603.091158,
-  "score_before": 22,
-  "score_after": 22,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
  },
  {
   "function": "logActiveMinutes",
@@ -118872,15 +118676,6 @@
   "score_before": 2065,
   "score_after": 1750,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acaaafd5332bf8967a39194b096ac6a71e4c8d6d42f3597c91cdaa53409a951e"
- },
- {
-  "function": "func_8028BD94",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 456 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1319 under its own settings (the saved C: 22); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553034.743495,
-  "score_before": 22,
-  "score_after": 456,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
  },
  {
   "function": "__osBlockSum",
@@ -128446,14 +128241,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:dfa4f50deca474b881a539b8ca1a3d4e6ad37875757b51da90af53ac6b046cd5:17919482a4e24fc7506e0f8b0ca24cf5b2805ea8f2b54af3d350b4af47f43340"
  },
  {
-  "function": "func_8028BD94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] tb-a (time-boxed): saved best 22 = base (copy of arg0 passed as the vcall 3rd arg) spilled at 0x60 where the target spills it into arg0 own home 0x68 (no s-reg, frame 0x68), plus t6/t7 numbering. Saved best forces this with base = *(void **)&arg0. Plain base = arg0 / arg0 used directly / s32 arg0: 1319 (IDO picks $s0, frame 0x70). Address-taken arg0 everywhere: 1917. All 24 declaration orders: 22. Likely need a form where arg0 is not address-taken (home free for the spill) yet not kept in $s0.",
-  "by": "manual-4a380b2996d14c3f",
-  "created_at": 1797871892.507762,
-  "score_before": 22,
-  "score_after": 22
- },
- {
   "function": "__osCheckPackId",
   "text": "[Released without compiling it once; notes not checked by a compile.] make_readable timed out at >14 min with the full readable rewrite (renames pages/packId/sum/isum, one comment, same statement shape). Not retried further. Next attempt: same rewrite via make_readable, or polish_function on locals only (temp->packId, index->pages) first.",
   "by": "claude-haiku-112",
@@ -131863,5 +131650,218 @@
   "score_before": 527,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:acfaa0008996c151b2fe46c672c3e86816d0de0b9a29338ba5779b0db0c0b2e2"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Best 347 (rev 0a24dad82c2cc01c431f, 11 diffs). Adapted matched twin func_80287430. Key fix: `base = *(void**)&arg0` forces reload from spill slot, removing $s0 save and matching 0x68 frame. Remaining: extra `base` local creates 4-byte stack shift (sp20 at 0x24 vs 0x20, sp28 offsets +4), missing `sw $a2,0x68(sp)` respill before jalr, schedule reorder (lw t9/lh t6 swapped), missing nop after jalr, regalloc $t7/$t8 vs $t6/$t7. Tried: inlining *&arg0 reads (worse, 371/1135), scoped base, volatile arg0, sp28 size/type tweaks, declaration reorder (base before sp28 gave 347), reusing sp20 name. No improvement past 347.",
+  "by": "opencode-big-pickle-3",
+  "created_at": 1795353449.268791,
+  "score_before": 1179,
+  "score_after": 347,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 456 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1319 under its own settings (the saved C: 340); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473642.2503748,
+  "score_before": 340,
+  "score_after": 456
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released to end the session at effort budget. Saved best 347 (revision 0a24dad82c2cc01c431f) from the twin func_80287430 adaptation: `base = *(void**)&arg0` forces a reload from the spill slot, removing the $s0 save. Remaining: an extra local causes a 4-byte stack shift (sp20 at 0x24 vs 0x20), a missing sw $a2,0x68(sp) respill before jalr, lw t9/lh t6 schedule swap, and a missing nop after jalr. Next step: start from the saved 347 revision and drop the extra local to fix the stack offset.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796668269.4809449,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Not matched. Best remains saved_best 340 (rev fdb090fe377d7d08c77b, the base = *(void**)&arg0 form). Target frame is 0x68 with sp28 buffer at sp+0x28 and args spilled at 0x68/0x6C/0x70 (a0,a1,a2). Tried this session: (1) cleaner arg0 form with char sp28[0x38]: 1311 (stack/order differ). (2) (s32*)sp28 with arg0 cast variant: 344 (frame ok-ish, sp28 at 0x30 not 0x28, bne reg differs). (3) sp28[0x40]: 1121, frame 0x60 vs 0x68. (4) sp28[0x38] with base = *(void**)&arg0 reading: 1274, frame 0x60. Frame size appears to need sp28 sized so locals sit at 0x28 and the total frame is 0x68; the spill of a0 at 0x68 is the caller's slot. Next step: keep saved_best and try sp28 declared as s32 sp28[0xE] (0x38 bytes) plus a dummy 4-byte local to reach 0x68 frame with the args at top, untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796683937.916642,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Best 340 (rev fdb090fe377d7d08c77b, base=*(void**)&arg0 form). Stack frame, sp28 at 0x28, and arg spills now match; remaining diff: target does `or $a2,$a0`, `addiu $a1,sp,0x28`, `lh t6`, then `sw $a2,0x68($sp)` (re-store of arg0 to its home) before `lw t9`, then `addu a0,t6,a0; jalr`. Ours loads t9 before lh and lacks the 0x68 re-store; register t7/t8 vs t6/t7 also differs. Tried this session: base=arg0 (340, same), extra arg2=(s32)arg0 cast (1319), base=arg0 with arg0 reassigned from base (635), third call arg = base with base=arg0 pre-call (440). Next step: find a source shape that makes IDO emit the sw a2,0x68 re-store (e.g. an assignment to arg0 after the call-arg computation, or passing a local copy whose address is taken), then check the lh/lw ordering.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796777806.102252,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). Best still 340 (rev fdb090fe377d7d08c77b). Remaining diff per prior notes: target does or a2,a0; addiu a1,sp,0x28; lh t6; sw a2,0x68(sp) re-store of arg0 before lw t9; ours loads t9 before lh and lacks the re-store. Next step: force arg0 re-store by reading arg0 after the indirect call setup, e.g. pass a local copy `void *a = arg0;` declared after sp28 so IDO spills it to the 0x68 home.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796803624.915788,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used; no compile). Best 340 stands at rev fdb090fe377d7d08c77b. Prior handoff applies: target does `or a2,a0`, `addiu a1,sp,0x28`, `lh t6`, then re-stores arg0 to 0x68(sp) before `lw t9`; ours loads t9 earlier and lacks the re-store. Next step: force the arg0 re-store by reading arg0 after the indirect call, as the prior handoff suggests.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796804786.699788,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Best 340 at rev fdb090fe377d7d08c77b (unchanged). Target order: lw v0,0x1A0(a0); or a2,a0; addiu a1,sp,0x28; lh t6,0x60(v0); sw a2,0x68(sp) (re-store of arg0 home); lw t9,0x64(v0); addu a0,t6,a0; jalr t9. Ours loads t9 before lh and lacks the re-store. Tried this session (all no gain): local repairs 6 families (best 340), struct-view typedefs (340/550), temp_v0 split (344), `arg0 = arg0;` before base load (340/1319), `base = arg0;` (340). Next step: make the 3rd call arg a distinct copy (e.g. `void *a2v = arg0;` after the callee-pointer load) so IDO emits a separate move and the spill to the arg0 home after the lh.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796805750.017292,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for context budget; no compile). Saved best 340 (rev fdb090fe377d7d08c77b) stands. Next step: per the earlier handoff, the target re-stores arg0 to 0x68(sp) before the `lw t9`; try forcing that re-store by reading arg0 after the 0x60 load via a volatile-free copy, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796827819.151338,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; I'm near my context allowance. Saved best 340 (rev fdb090fe377d7d08c77b) stands. Next step: the prior handoff's untested idea, forcing the arg0 re-store to 0x68(sp) before the lw t9 by reading arg0 after the 0x60 load, then one compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796834276.9567292,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session (context allowance nearly used). Inherited: best 340 at rev fdb090fe377d7d08c77b. Next step: the target re-stores arg0 to 0x68(sp) before the lw t9; try forcing that re-store by reading arg0 after the 0x60 load, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839031.574389,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 340 at rev fdb090fe377d7d08c77b. Next step: per prior handoff, force the arg0 re-store to 0x68(sp) before the lw t9 by reading arg0 after the 0x60 load, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074873.503223,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; stopping to conserve context. Inherited best 340 at rev fdb090fe377d7d08c77b. Next step: the target re-stores arg0 to 0x68(sp) before the lw t9; try forcing that re-store by reading arg0 after the 0x60 load, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797082679.592043,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session allowance nearly used. Best 340 at rev fdb090fe377d7d08c77b. Next step, as in the inherited handoff: force the arg0 re-store to 0x68(sp) before the lw t9 by reading arg0 after the 0x60 load, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083635.647638,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Tried the handoff's idea, reading arg0 for the base after the call: scored 1311 at rev 54e2dc8d15ef (worse than saved 340). Target stores a0 into the arg0 home at 0x68(sp) as the call's third argument, then reloads it for the 0x18 check. Writing `arg0` directly, as here, makes the compiler use a separate $s0 copy and a 0x2c sp28 offset, so it's the wrong direction. Next step: keep the saved 340 base (`base = *(void **)&arg0`), and keep sp28 at offset 0x28 by declaring it before the locals, or try `arg0 = arg0;` before the call.",
+  "by": "claude-haiku-61",
+  "created_at": 1797186943.913017,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping to leave it to a deeper pass. Start from the saved 340 form (vtable call through 0x1A0/0x64 with sp28 char[0x38]). Target frame is 0x68 with arg0/arg1/arg2 spilled at 0x68/0x6C/0x70 and a2 = arg0 copy before the call; check the spill layout first.",
+  "by": "claude-haiku-60",
+  "created_at": 1797187836.652502,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Best clean source: score 340 at revision 427a43260c5c15720e62 (frame 0x68 matches; base = *(void **)&arg0 trick; sp28[16]; temp_v0 local removed). Remaining: the target spills a2 (arg0 copy) to 0x68 after the 0x1A0 loads, and lh/lw register order t6/t7. Tried since: temp_v0 kept with base (354/344), base passed to the call (1564), explicit off local (1564), base=arg0 copy before call (35 via an automatic local-pass hack, which uses an address-of-arg1 repair and is not clean C; do not reuse). Next step: find a clean source that stores a copy of arg0 into a stack local at the spill slot after the lh.",
+  "by": "claude-haiku-61",
+  "created_at": 1797287179.070242,
+  "score_before": 340,
+  "score_after": 33,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Improved saved score 33 -> 22 (rev c0486277f6c5e800a486, 99.3%, 34/34 insns): removed __repair_home1 = &arg1 scaffolding, changed sp28[16] -> s32 sp28[14] (0x38 bytes, matching func_80287430), declared temp_v0/base before sp28 and added sp20 = (u8 *)base + 0x2B4. Frame (-0x68), sp28 (0x28), sp20 (0x20), and all arg1/arg2 home accesses (0x6C/0x70) now match. Remaining 6 rows (4 reg, 2 stack): base spills to 0x60($sp) instead of arg0 home slot 0x68($sp), and lh/lw use $t7/$t8 instead of $t6/$t7 because of base = *(void **)&arg0. Key findings: (1) Under ido-7.1 -O2, plain void *arg0 with 1 post-call use (like matched sibling func_80287430) emits the exact first 14 insns including sw $a0, 0x68($sp) AND sw $a2, 0x68($sp) with lh $t6, but adding the second post-call use ((u8 *)arg0 + 0x2B4 inside if) pushes arg0 over uopt $s0 threshold -> allocates $s0 (score 1319). (2) Passing arg0 as a 4-byte struct Ptr { u8 *p; } avoids $s0 and matches all registers ($t6/$t7/$v0) and all stack offsets (score 320, 0 reg/stack diffs), missing only sw $a2, 0x68($sp). (3) Tested and ruled out: ido-7.1 -O3 (295), -O1 (1416), -mips1 (1759), -g3 (1477); ido-5.3 -O2/-O3/-O1; ido-7.1-ncc -O2 (1324/1461) and -O3 (300); volatile/const/u32/s32 arg0, switch/while/ternary/&&/goto/p=arg0+0x18; prove_chain --families all on rev 22 (0 improvements).",
+  "by": "manual-8150fec8e3654eee",
+  "created_at": 1797294690.236715,
+  "score_before": 33,
+  "score_after": 22,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Stopping for session budget. Best 22 (revision c0486277 / 53150ea6). Remaining: target spills base (arg0 via &arg0) to 0x68($sp) in the caller-arg home with frame 0x68; ours spills to 0x60, and the first lh lands in $t6 in target vs $t7 here. Tried base = arg0 directly -> 1319 (frame 0x70, arg0 kept in s0; do not repeat). Next step: make the base spill land at 0x68 while keeping frame 0x68, e.g. change the sp28 length or the sp20 declaration order, then check lh register.",
+  "by": "claude-haiku-61",
+  "created_at": 1797333262.313777,
+  "score_before": 22,
+  "score_after": 22,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "No match. Saved best stays 22 (rev 53150ea614ed527e828d; 34/34 insns, 6 rows left: base spill at 0x60 instead of 0x68, and the $t6/$t7 register roles follow from it). Tried this session: declaration reorder (22, no change); extra `s32 pad` local between sp28 and sp20 (rev 5bd96f62bc8f778bff9b, 33): it grows the frame to 0x70 and moves every arg home by 8, so an added scalar is the wrong lever. Next step: keep frame 0x68 and move only the base spill. Try the base as a `s32` with its address taken (`s32 base_w = (s32)arg0;` used via `(u8 *)base_w`), or a `void *base` declared after sp20, rather than adding locals.",
+  "by": "claude-haiku-61",
+  "created_at": 1797367960.847717,
+  "score_before": 22,
+  "score_after": 22,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Not matched; best stays 22 (rev 53150ea6), 34/34 instructions, 6 rows differ. Re-verified this session: the diff is only the base spill slot and the register roles that follow from it. Target spills the copy `base` into 0x68($sp), which is the same slot as arg0's entry home (sw $a0,0x68 at entry), and the sp28[14] array ends at 0x60. Ours spills `base` to 0x60 (just past the array). Next step: the spill slot needs to coincide with arg0's home, so make base the address-taken arg0 itself (arg0 is spilled at 0x68 by its address in `*(void **)&arg0`) and keep sp28 as it is; do not add a scalar or enlarge sp28 (adding a pad moves every home by 8, scored 33).",
+  "by": "claude-haiku-61",
+  "created_at": 1797394384.431701,
+  "score_before": 22,
+  "score_after": 22,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Not matched; saved best stays 22 (rev 53150ea6). This session: `base = arg0;` (plain copy, no &arg0 trick) scored 1319: it drops the entry spill of arg0 to 0x68 and uses $s0 with a 0x70 frame (target 0x68, no s0). The `*(void **)&arg0` form of the best is what forces arg0 onto its entry home; keep it. Next step: from the 22 form, change only the sp28 array length or the base declaration so the frame is 0x68 with base spilled at 0x68 (the arg0 home); do not add scalar locals (adds 8 to frame).",
+  "by": "claude-haiku-61",
+  "created_at": 1797414419.060171,
+  "score_before": 22,
+  "score_after": 22,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "(claude-haiku-61) Best 22 (14-entry sp28, revision c0486277). Tried sp28[15] (33), sp28[16] (29), pad[2] before sp28 (29), pad[2] after sp28 with sp20 declared earlier (31). Target frame is 0x68 with sp20 at 0x20 and sp28 at 0x28, so the frame needs 8 extra bytes that none of these shift correctly. Next step: find a local layout that puts sp28 at 0x28 and sp20 at 0x20 with frame 0x68 (e.g. a 2-word local after sp28 and sp20 as s32 rather than void*).",
+  "by": "claude-haiku-61",
+  "created_at": 1797417603.091158,
+  "score_before": 22,
+  "score_after": 22,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 456 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1319 under its own settings (the saved C: 22); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553034.743495,
+  "score_before": 22,
+  "score_after": 456,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:422d70b30e158074227aa6cc06d9abd1b447ed2ab81d2d60af6a84744be99eeb"
+ },
+ {
+  "function": "func_8028BD94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] tb-a (time-boxed): saved best 22 = base (copy of arg0 passed as the vcall 3rd arg) spilled at 0x60 where the target spills it into arg0 own home 0x68 (no s-reg, frame 0x68), plus t6/t7 numbering. Saved best forces this with base = *(void **)&arg0. Plain base = arg0 / arg0 used directly / s32 arg0: 1319 (IDO picks $s0, frame 0x70). Address-taken arg0 everywhere: 1917. All 24 declaration orders: 22. Likely need a form where arg0 is not address-taken (home free for the spill) yet not kept in $s0.",
+  "by": "manual-4a380b2996d14c3f",
+  "created_at": 1797871892.507762,
+  "score_before": 22,
+  "score_after": 22
  }
 ]
