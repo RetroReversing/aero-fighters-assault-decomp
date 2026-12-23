@@ -9891,15 +9891,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5004405439f01cee8af5fbbacc7a59f5ee3f6af3fc3b27188a97d483de749aad"
  },
  {
-  "function": "func_8021F50C",
-  "text": "Not matched. Clean rewrite (s16 difference, do-while with 0x10 cap, 0xBF000000 display-list-like stores through D_80273B90 pointer, 8-byte stride) scored 2756 at revision ff3e1bfcc3f2fb0fe9dd; saved best from others is 1815. Frame differs: target saves s0 and s1 (s1 holds &D_80271B60, sw s0 at 0x14 is an extra spilled local), mine only uses s0. Register/order mismatches throughout. Next step: keep a second saved local that lives across the inner loop (e.g. var_t0 or the loaded D_80271B60 value) so IDO spills s0 to 0x14 and uses s1 for the &D_80271B60 base; then re-check the subu/sll/sra sequence for var_t3 (target uses sll then sra on the subtraction result).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796651103.620905,
-  "score_before": 3395,
-  "score_after": 2756,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
- },
- {
   "function": "applyEmitterVoice",
   "text": "Clean rewrite using inline `*(u8*)((s8*)D_80256DE4 + off + 0xAD)` accesses (off = (arg0&0xFF)*0xB4), D_8025B988 read as halfword table via `*(s16*)((s8*)D_8025B988 + voice*2)`, fault_assert branches, then the four alSndpSet* calls. Scores 3687 (70%). Mismatches: (1) target keeps arg0 spilled at 0x20(sp) and s0 at 0x18, ra at 0x1C; ours uses 0x14 and an extra s1 spill. (2) The target reloads `lui/lw %lo(D_80256DE4)` from the global at every use (9 times), but IDO here CSEs the base address into s1 (addiu s1,%lo) in our version. Next step: write the accesses so the global is re-read after each call (e.g., via a volatile-free re-dereference after each fault_assert/func call) and make arg0 live across calls so it's spilled at 0x20; also the first `andi` must come from a0 directly (target: andi a2,a0,0xff then sll s0,a2,2) rather than from a copy.",
   "by": "api-claude-haiku-5-5-20",
@@ -19893,14 +19884,6 @@
   "score_after": 440
  },
  {
-  "function": "func_8021F50C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context budget nearly used). Saved best is 1815 (another agent's attempt); the clean rewrite at revision ff3e1bfcc3f2fb0fe9dd scored 2756. Frame differs: the target saves s0 and s1 (s1 holds &D_80271B60), and the mine-only version uses just s0. Next step: start from the saved best and make the display-list pointer D_80273B90 a local held in a callee-saved register before tuning the 8-byte stride stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695595.150778,
-  "score_before": 1815,
-  "score_after": 1815
- },
- {
   "function": "applyEmitterVoice",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context budget nearly used). Saved C does not compile: D_8025B988 and D_8024E5B4 are undeclared as used, and the typed record cast is mixed with raw offsets. Saved best is 1112 (another agent's attempt). Next step: start from the saved best, declare D_8025B988 as extern s16 array and D_8024E5B4 as extern void *, then rewrite the arg0 record accesses to one u8 *rec = D_80256DE4 + (arg0&0xFF)*0xB4 pointer before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -27482,14 +27465,6 @@
   "created_at": 1796788242.348615,
   "score_before": 355,
   "score_after": 355
- },
- {
-  "function": "func_8021F50C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used; no compile on this claim. Next step: start from the saved best (1815 per handoff) and confirm its score; target saves s0 and s1 (s1 = &D_80271B60) while the clean rewrite uses only s0, so add a second pointer local for the display-list store base before tuning register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788249.862699,
-  "score_before": 1815,
-  "score_after": 1815
  },
  {
   "function": "applyEmitterVoice",
@@ -36004,14 +35979,6 @@
   "created_at": 1796814796.0874119,
   "score_before": 355,
   "score_after": 355
- },
- {
-  "function": "func_8021F50C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Start from the saved best (1815, confirm first). Next step: the target saves s0 and s1 (s1 = &D_80271B60); add a second pointer local for the display-list store base, then tune register order. The draft's extern names (D_80271B58, D_80271B60, D_80273B90) need correct types.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814801.237458,
-  "score_before": 1815,
-  "score_after": 1815
  },
  {
   "function": "applyEmitterVoice",
@@ -46618,15 +46585,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5004405439f01cee8af5fbbacc7a59f5ee3f6af3fc3b27188a97d483de749aad"
  },
  {
-  "function": "func_8021F50C",
-  "text": "Not matched. Rechecked saved C (rev f64ccd2ee6b46a831f9a) scores 2020 now (historical 1815). Candidate 88c39811ce9d4d977ac9 (recompiled draft) also 2020. try_local_repairs on f64cc: variants changing s16 var_a1 to s32 (8827), moving loop increment (3610), if(var_t0==0) swap (2260) are worse; unsigned-char narrowing and inlining temp_lo variants are equal (2020). Target differences: t3 is sign-extended via sll t7,t3,16 / sra t3,t7,16 (four times) with a separate t7 temp, target saves s0 and s1 (s1=&D_80271B60), loop base uses a2 for D_80273B90, and the first loop block loads lh D_80271B60 into t6 before beql. Next step: add a second pointer local for the display-list store base (D_80273B90 via a separate var), and write the s16 narrowing as an explicit (s16) temp so IDO emits the sll/sra pair into a fresh register; then tune register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796843465.803364,
-  "score_before": 2756,
-  "score_after": 2020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
- },
- {
   "function": "applyEmitterVoice",
   "text": "Best kept: revision 235d50d3fa215e7e9aeb (score 1112; the saved C with the struct cast form). Tried: removing unused temp_s0 and __base_D_80256DE4 (no change, still 1112); temp_a2 as u8 (1432, worse); rewriting all global reads as D_80256DE4 + arg0 + off with plain integer base (4189, much worse: the compiler then keeps the global in s1 and reloads through ($s1) while target does lui/lw %lo of D_80256DE4 each time, so keep the &D_80256DE4 __base pointer form that makes IDO reload the global via lui). Remaining mismatch on 235d50 (1112): target frame addiu sp,-0x20 with sw s0,0x18 / ra 0x1C / arg0 home at 0x20; ours is -0x40 with a spill of v0 to 0x30 (a value kept live across the first call, probably the temp_a2 / masked index, which the target does not spill). Also the target sets a2 = 0xFF&a0 and reuses a2 for the multiply, ours uses v0. Next step: find which local is spilled to 0x30 (try making temp_a2 be recomputed as 0xFF & arg0 at each use instead of a shared local) and drop the extra spill to get a -0x20 frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -51296,14 +51254,6 @@
   "score_after": 355
  },
  {
-  "function": "func_8021F50C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used): claimed and released without compiling. Saved best 2020 at rev f64ccd2ee6b46a831f9a (historical 1815, which was from an earlier draft). Draft externs D_80271B60, D_80273B90 and D_80271B58 need declarations (the 1815 handoff says s1 = &D_80271B60 and the function saves s0/s1). Next step: add a second pointer local for the display-list store base and tune register order per the earlier handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854971.75358,
-  "score_before": 1815,
-  "score_after": 1815
- },
- {
   "function": "applyEmitterVoice",
   "text": "Not matched. Structure: idx=arg0&0xFF, off=idx*0xB4 (sll/subu chain); calls func_802011D0(D_80252474, rec[0xAD]), fault_assert x4 (strings D_80252498/D_802524D0/D_80252504/D_80252538 with files D_802524C8/D_802524FC/D_80252530/D_80252550, lines 0x453/0x454/0x456/0x45A), func_80234E90(D_8024E5B4, sfxId), then alSndpSetVol/Pitch/FXMix/Pan on D_8024E5B4 with record fields 0xA6 (s16), 0x9C (s32), 0xAF, 0xAE (u8). Best attempts: 1112 (saved, struct-cast form), 3632 and 4007 with plain `s32` globals (worse). Problem: with plain globals IDO keeps &D_80256DE4 in $s1 (addiu s1) and reloads through ($s1); target re-emits lui %hi / lw %lo(D_80256DE4) in each block, and the target frame is 0x20 with s0 saved at 0x18 and arg0 spilled at 0x20 (arg0 spill suggests arg0 is live/addressed across calls). Next step: start from the saved 1112 struct version, and try to make the global loads block-local (e.g. re-read D_80256DE4 via a volatile-free separate expression per use) and find why arg0 is spilled to 0x20(sp).",
   "by": "api-claude-haiku-5-5-20",
@@ -54960,14 +54910,6 @@
   "created_at": 1796869914.9215841,
   "score_before": 5,
   "score_after": 5
- },
- {
-  "function": "func_8021F50C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed at the end of the session and released without compiling, to avoid holding it. Saved best 2020 at rev f64ccd2ee6b46a831f9a (the same score as in the previous handoff). Next step: declare the externs D_80271B60 (s16), D_80273B90 (void *) and D_80271B58 correctly in the shared header, then compile the saved C once before trying changes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796869926.289054,
-  "score_before": 1815,
-  "score_after": 1815
  },
  {
   "function": "applyEmitterVoice",
@@ -64334,14 +64276,6 @@
   "score_after": 355
  },
  {
-  "function": "func_8021F50C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly spent). Released unworked. Start from the saved best 2020 at rev f64ccd2ee6b46a831f9a. Next step: declare the externs D_80271B60 (s16), D_80273B90 (void *) and D_80271B58 correctly in the shared header (the function keeps s1 = &D_80271B60 and saves s0/s1), then compile and fix the register rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009673.990352,
-  "score_before": 1815,
-  "score_after": 1815
- },
- {
   "function": "applyEmitterVoice",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly spent). Released unworked. Start from the saved best 1112 at rev 235d50d3fa215e7e9aeb, not this draft. Next step: declare D_8025B988 (s32), D_8024E5B4 (void *) and the alSndp*/fault_assert prototypes in the shared header, then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -67686,14 +67620,6 @@
   "score_after": 355
  },
  {
-  "function": "func_8021F50C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; stopping now). Start from saved best rev f64ccd2ee6b46a831f9a (score 2020), not the current draft. Next step: declare externs D_80271B60 (s16), D_80273B90 (void *) and D_80271B58 correctly in the shared header, then compile and fix the register rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019167.963609,
-  "score_before": 1815,
-  "score_after": 1815
- },
- {
   "function": "applyEmitterVoice",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for low effort budget). Start from saved best rev 235d50d3fa215e7e9aeb (score 1112), not this draft. Next step: declare D_8025B988 (s32), D_8024E5B4 (void *) and the alSndp*/fault_assert prototypes in the shared header, then compile the saved C once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -68138,15 +68064,6 @@
   "created_at": 1797020463.7981791,
   "score_before": 355,
   "score_after": 355
- },
- {
-  "function": "func_8021F50C",
-  "text": "Tried this session on rev 70d9 (score 2020 when recompiled; the 1815 history entry did not reproduce). Variants: a local s16 'mark = gRecordSubmitMark' loaded before the subtraction (2045, worse: target loads gRecordCursor first, then gRecordSubmitMark into v0 later); (s16)-cast subtraction (2020, same); 'var_t3 = cursor; var_t3 -= mark' (2060, worse). Remaining diff: target keeps the truncated temp in $t7 (sll t7,t3,16 / sra t3,t7,16) while mine reuses t3, and the loop uses s1=&gRecordSubmitMark for reloads. Register rows (a2/a1/a0/a3 vs t0/a3/a1) persist. Next step: try declaring var_t3 as s32 and truncating only at the 'var_t3 += 2' and 'var_t3 -= var_a3' sites, or the temp_a3 = (s16) form, so that the subtraction result lives in a separate virtual register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797020528.940442,
-  "score_before": 2020,
-  "score_after": 2020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
  },
  {
   "function": "applyEmitterVoice",
@@ -70180,15 +70097,6 @@
   "created_at": 1797030982.442039,
   "score_before": 355,
   "score_after": 355
- },
- {
-  "function": "func_8021F50C",
-  "text": "Not matched. Recompiled current draft (rev 3f7b0df36bc2ba626b63): score 2020, 79 differing rows. Saved historical best 1815 is a different source; start from saved_best, not this draft. Structural gap: target keeps sll $t7,$t3,0x10 / sra $t3,$t7,0x10 pairs (4x, i.e. the s16 truncation of var_t3 goes through a separate temp), uses beql $t4,$t6 with addiu $t7,$a3,-1 before the loop back-branch, and loads the mark/cursor in a different order. Local s16/cast variants stayed at 2020-2060. Next step: model var_t3 as an s32 temp and truncate with (s16) only at the store/compare sites, to get the sll/sra pairs; then fix the beql operand register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030995.1082098,
-  "score_before": 2020,
-  "score_after": 2020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
  },
  {
   "function": "applyEmitterVoice",
@@ -73278,14 +73186,6 @@
   "score_after": 355
  },
  {
-  "function": "func_8021F50C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort budget). Start from saved best/current rev 70d917999afb8d4f5e96 (score 2020). Prior agent's remaining diff: target keeps truncated s16 temp via sll/sra pairs and uses beql $t4,$t6 with addiu $t7,$a3,-1 before the loop back-branch. Next step: write the s16 cursor-mark difference as an explicit s16 local (var_t3 = (s16)(cursor - mark)) inside the do-loop body and compare scheduling.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797038926.7411652,
-  "score_before": 1815,
-  "score_after": 1815
- },
- {
   "function": "applyEmitterVoice",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort budget, no compile). Start from saved best rev 235d50d3fa215e7e9aeb (score 1112), not the m2c draft at a143635d81ec6d656fd7 (placeholder __repair_record_temp_a0 struct and __base_ pointer hacks). Next step: declare D_8025B988 (s32), D_8024E5B4 (void *) and the alSndp*/fault_assert prototypes in the shared header, then compile the saved C once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -73650,14 +73550,6 @@
   "created_at": 1797040053.681411,
   "score_before": 355,
   "score_after": 355
- },
- {
-  "function": "func_8021F50C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile this claim. Start from saved best (score 1815 in history) or current rev 70d917999afb8d4f5e96 (score 2020). Next step: write the s16 cursor-mark difference as an explicit s16 temp (sll/sra pairs), then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040059.25999,
-  "score_before": 1815,
-  "score_after": 1815
  },
  {
   "function": "applyEmitterVoice",
@@ -84742,15 +84634,6 @@
   "score_after": 355
  },
  {
-  "function": "func_8021F50C",
-  "text": "Low-effort session. Saved/current rev 70d917999afb8d4f5e96 is the base (recheck score 2020). Tried this claim: casting temp_a3 to s16 (rev 599e18c6568144396560) scored 2225, worse; do not use. Remaining diff per target: s16 cursor math is kept truncated via sll/sra $16 pairs (sll $t7,$t3,0x10 x3 / sra), target uses beql $t4,$t6 and addiu $t7,$a3,-1 before the back-branch; yours uses beql $t4,$t7 and addiu $t6,$t9,-0x10. Next step: write var_t3 as an explicit s16 local updated with `var_t3 = (s16)(var_t3 + 2)` and `var_t3 = (s16)(var_t3 - var_a3)` (not casts on temp_a3), then compile once and compare the sll/sra count.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089291.2824252,
-  "score_before": 2020,
-  "score_after": 2020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
- },
- {
   "function": "buildFadeRampLut",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (low-effort budget). Start from saved best rev 4dbbde579ea9561b4f30 (1827), not the draft. Target frame is 0x10 saving only $f20 (1.0f); the candidate gets 0x20 and saves f22/f24. Next step: hoist 1.0f, 0.0f and 248.0f constants into locals declared before the loop so they live in $f14/$f16/$f18, then check whether the frame drops to 0x10.",
   "by": "api-claude-haiku-5-5-20",
@@ -90657,15 +90540,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5004405439f01cee8af5fbbacc7a59f5ee3f6af3fc3b27188a97d483de749aad"
  },
  {
-  "function": "func_8021F50C",
-  "text": "Saved best 70d917999afb8d4f5e96 (score 2020, rechecked) is still the best. Tried this session: a full rewrite with explicit s16/u8 locals (8302, much worse; frame 0x28 vs 0x20, do not use). try_local_repairs on the saved best: 6 variants, none better (best equal 2020 from disjoint_local_merge / single_use_inline / narrowing; the rest 2215-3150). Remaining diff is the s16 cursor math (target keeps sll $t7,$t3,0x10 / sra $t3,$t7,0x10 with a separate temp) and the register assignment for flag/k (target uses t0/a1, saved best too). Next step: rewrite only the first cursor line as an explicit s16 temp `s16 t = cnt - ...` and compare; otherwise treat as a low-yield function.",
-  "by": "claude-haiku-61",
-  "created_at": 1797274470.503628,
-  "score_before": 2020,
-  "score_after": 2020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
- },
- {
   "function": "applyEmitterVoice",
   "text": "Haiku session, release requested with reason: the 3 compiles since claim were the best I can get from this shape. Non-volatile clean version: 3977 (rev 812fed116e4404939394). Volatile gEmitterPool: 7277 (worse). Saved best 1112 (rev 235d50d3fa215e7e9aeb) is still the best start. Facts established from the assembly: stride 45 (not 0xB4); the 3 fault_assert calls are 3-arg (expr, file, line), including the sndp one; only s0 is saved; frame 0x20 with ra at 0x1C and s0 at 0x18; target reloads gEmitterPool per use (lui+lw), and the candidate CSEs it into s1, which is the main remaining mismatch, along with the extra `sw a0,0x20(sp)` arg spill. Next step: find a matched function with the same assert-plus-index shape (find_similar on the alSndp callers) and copy its block structure before tuning register lifetimes.",
   "by": "claude-haiku-61",
@@ -95477,15 +95351,6 @@
   "score_after": 355
  },
  {
-  "function": "func_8021F50C",
-  "text": "No match. Best stays at score 2020 (saved best 1815 from an earlier revision, 70d917999afb). This session: compiled the saved candidate (3f7b0df36bc2, score 2020); a variant with var_t4 = (s16) gRecordSubmitMark gave no change (8047cc2711da). Remaining diff: the target computes the s16 cast of var_t3 with sll/sra through $t7 (x4 each) and uses beql $t4,$t6 / addiu $t7,$a3,-1; ours uses beql $t4,$t7 and addiu $t6,$t9,-0x10. Register and order differences follow from that. Next step: try the target's sll-through-$t7 form for var_t3 with the loop-counter as a separate s16 local, or try_local_repairs on the saved best 1815 candidate.\ns16 var_t4 cast on 3f7b0df36bc2; full rewrite with explicit s16/u8 locals (8302, worse)\nvar_t4 cast: no effect (2020)",
-  "by": "claude-haiku-61",
-  "created_at": 1797352914.584519,
-  "score_before": 2020,
-  "score_after": 2020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
- },
- {
   "function": "applyEmitterVoice",
   "text": "Haiku session, stopping for budget. Clean rewrite scores 6591 (saved best 1112 is better). Diffs: target frame is 0x20 with s0 saved at 0x18(sp), no arg0 spill; clean form gets 0x38 with an arg0 spill. The pool pointer is read from 0x80256DE4 in the target; the clean externs (gEmitterPool, D_80256DE4) resolve to 0x8024E5B4 in the diff, so the saved best's `&gEmitterPool` / __base_ form is the one that gets the addresses right. Index math in the target is sll/subu/sll/addu, i.e. idx*45 (stride 45 per the other agent's note), then <<2 is not used. Next step: start from saved best rev 235d50d3fa215e7e9aeb, keep its address form, and only fix the frame and the idx*45 sequence.",
   "by": "claude-haiku-61",
@@ -97590,15 +97455,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5004405439f01cee8af5fbbacc7a59f5ee3f6af3fc3b27188a97d483de749aad"
- },
- {
-  "function": "func_8021F50C",
-  "text": "Not matched. Saved best is 1815 (earlier revision 70d917999afb8d4f5e96). This session's compile of the 2020 C (revision 31f28710807921be4c9a) confirmed the same state: 83.5%, 79 differing rows, mostly register allocation. Specific mismatches: the target computes var_t3 as s16 via sll $t7,$t3,16 / sra $t3,$t7,16 (x4 each), with move $t0,$zero and the gDisplayListPtr base in $a2; our draft uses sll/sra on $t3 in place, and the lui for gDisplayListPtr is in $a1. The earlier handoff says try_local_repairs produced no better result than 2020 from the saved candidate. Next step: write the s16 casts as explicit temporaries (t7 = (s32)var_t3 << 16; var_t3 = t7 >> 16) so the sll uses a separate register, then retry from saved best 70d917999afb8d4f5e96.",
-  "by": "claude-haiku-61",
-  "created_at": 1797380467.115799,
-  "score_before": 2020,
-  "score_after": 2020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
  },
  {
   "function": "applyEmitterVoice",
@@ -101740,14 +101596,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5004405439f01cee8af5fbbacc7a59f5ee3f6af3fc3b27188a97d483de749aad"
- },
- {
-  "function": "func_8021F50C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Best stays at saved score 1815 (revision 70d917999afb8d4f5e96) per prior handoff; the 2020-scored C is the worse one. Remaining diff per earlier notes: the target computes var_t3 as s16 through sll/sra on $t7 (four times) and uses `beql $t4,$t6` with `addiu $t7,$a3,-1`; ours uses `beql $t4,$t7`. The gDisplayListPtr base sits in $a2 in the target. Next step: rewrite the outer loop with the s16 truncation written once per iteration (`s16 n = var_t3;` before the inner loop), and check the branch operand against the target's $t6 rather than $t7.",
-  "by": "claude-haiku-61",
-  "created_at": 1797399533.460458,
-  "score_before": 1815,
-  "score_after": 1815
  },
  {
   "function": "func_8020835C",
@@ -107565,15 +107413,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5004405439f01cee8af5fbbacc7a59f5ee3f6af3fc3b27188a97d483de749aad"
  },
  {
-  "function": "func_8021F50C",
-  "text": "Not matched; saved best stays 1815 (revision 70d917999afb8d4f5e96). Tried this session, all worse: s16 retyping of var_t3/var_t4/var_a1 (+ s16 var_a3/temp_a3) -> 2480; same with s32 var_a3/temp_a3 -> 2125; s32 temp_sub = gRecordCursor - gRecordSubmitMark then var_t3 = temp_sub -> 2250 (extra sll/sra pair on var_t3 and the lh goes to $v1 rather than $v0). The residual diff is register allocation plus the sll/sra-16 on var_t3 (the target does sll $t7/sra $t3 once for the subtraction and the rest are on $t3). Next step: keep the saved 1815 C and only attack the first block: `var_t0 = 0` in $t0 vs $a2 and the gRecordSubmitMark load (lh) order; no s16 retyping of the loop vars.\ns16 retyping of var_t3/var_t4/var_a1; s32 temp_sub variant\n2480 / 2125 / 2250 vs 1815 saved; all worse",
-  "by": "claude-haiku-61",
-  "created_at": 1797423706.884953,
-  "score_before": 2020,
-  "score_after": 2020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
- },
- {
   "function": "applyEmitterVoice",
   "text": "Not matched, 91.0% (score 1112, saved best; re-measured this session at revision d8c49825364bd0664b75). Measured diff: target frame is 0x20 with `sw $a0,0x20($sp)` (arg0 spilled) and `sw $ra,0x1c($sp)`; ours is 0x40 with `sw $ra,0x1c($sp)` and a `sw $v0,0x30($sp)` spill. The temp_a2 = 0xFF & arg0 value lives in $a2 in the target and $v0 in ours, so every later address is in the wrong register. Also the target's gSfxPlayer load is done twice via lui $a0 / lw $a0 rather than from a saved temp. Next step: make the frame 0x20 by declaring arg0 as the only spilled local (drop temp_a0/temp_s0 from the frame) and force temp_a2 into $a2 with an explicit `s32 temp_a2 = arg0 & 0xFF` declared before the first call.",
   "by": "claude-haiku-61",
@@ -108416,15 +108255,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b1b1d76c299f81acb0c0f37d4c765c16b9de2d1b5b2177cfa5abde2e1b08611"
  },
  {
-  "function": "func_8021F50C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3332 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 4207 under its own settings (the saved C: 1815); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553132.294333,
-  "score_before": 1815,
-  "score_after": 3332,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
- },
- {
   "function": "scaleCoinValue",
   "text": "Profile probe: this saved C scores 800 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -109088,15 +108918,6 @@
   "score_before": 782,
   "score_after": 2944,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4c0c713ef2e35d8bfcf5381a0a2bfe48c018ce836fdb6c090a83be9676f03cb1"
- },
- {
-  "function": "func_8021F50C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3332 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 4207 under its own settings (the saved C: 1815); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748913.4366632,
-  "score_before": 1815,
-  "score_after": 3332,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
  },
  {
   "function": "pickRandomVehiclePart",
@@ -109876,15 +109697,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5004405439f01cee8af5fbbacc7a59f5ee3f6af3fc3b27188a97d483de749aad"
- },
- {
-  "function": "func_8021F50C",
-  "text": "Not matched; saved best 1815 remains (best 2020 in earlier trials). Rewrote from the assembly: outer loop is `t3=(s16)(cursor-mark); if (t3<3) msg; t4=mark; if (t3>0) do {...} while (t3>0)`; per-iteration: a1=0, a3=16, `if (t4!=mark) t3+=2`, `if (t3<16) a3=t3`, word0 = (((a3-1)*16)&0xFF)<<16 | 0x04000000 | ((a3*16)&0xFFFF), word1 = t4*16+gGeomVtxRecBuf+0x80000000, then t3-=a3, a3-=2, t4+=a3, and an inner do-while over a1<a3 that alternates t0 between the two colour-word orders (t0==0 uses +0xA then +0x14 in the low byte). Result 3015, then 3355 once the outer loop was wrapped (worse). Remaining diffs are register allocation plus the s16 sll/sra pairs on t3/t4 and the pre-loop t0 load. Next step: take the saved 1815 C as the base; only the inner colour-word expression order and the (s16) truncations need checking, using compile_patch, not a full rewrite.",
-  "by": "claude-haiku-60",
-  "created_at": 1797782637.407513,
-  "score_before": 2020,
-  "score_after": 2020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
  },
  {
   "function": "applyEmitterVoice",
@@ -132438,5 +132250,210 @@
   "created_at": 1798039597.249215,
   "score_before": 1891,
   "score_after": 1891
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Not matched. Clean rewrite (s16 difference, do-while with 0x10 cap, 0xBF000000 display-list-like stores through D_80273B90 pointer, 8-byte stride) scored 2756 at revision ff3e1bfcc3f2fb0fe9dd; saved best from others is 1815. Frame differs: target saves s0 and s1 (s1 holds &D_80271B60, sw s0 at 0x14 is an extra spilled local), mine only uses s0. Register/order mismatches throughout. Next step: keep a second saved local that lives across the inner loop (e.g. var_t0 or the loaded D_80271B60 value) so IDO spills s0 to 0x14 and uses s1 for the &D_80271B60 base; then re-check the subu/sll/sra sequence for var_t3 (target uses sll then sra on the subtraction result).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796651103.620905,
+  "score_before": 3395,
+  "score_after": 2756,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context budget nearly used). Saved best is 1815 (another agent's attempt); the clean rewrite at revision ff3e1bfcc3f2fb0fe9dd scored 2756. Frame differs: the target saves s0 and s1 (s1 holds &D_80271B60), and the mine-only version uses just s0. Next step: start from the saved best and make the display-list pointer D_80273B90 a local held in a callee-saved register before tuning the 8-byte stride stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695595.150778,
+  "score_before": 1815,
+  "score_after": 1815
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used; no compile on this claim. Next step: start from the saved best (1815 per handoff) and confirm its score; target saves s0 and s1 (s1 = &D_80271B60) while the clean rewrite uses only s0, so add a second pointer local for the display-list store base before tuning register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788249.862699,
+  "score_before": 1815,
+  "score_after": 1815
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Start from the saved best (1815, confirm first). Next step: the target saves s0 and s1 (s1 = &D_80271B60); add a second pointer local for the display-list store base, then tune register order. The draft's extern names (D_80271B58, D_80271B60, D_80273B90) need correct types.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814801.237458,
+  "score_before": 1815,
+  "score_after": 1815
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Not matched. Rechecked saved C (rev f64ccd2ee6b46a831f9a) scores 2020 now (historical 1815). Candidate 88c39811ce9d4d977ac9 (recompiled draft) also 2020. try_local_repairs on f64cc: variants changing s16 var_a1 to s32 (8827), moving loop increment (3610), if(var_t0==0) swap (2260) are worse; unsigned-char narrowing and inlining temp_lo variants are equal (2020). Target differences: t3 is sign-extended via sll t7,t3,16 / sra t3,t7,16 (four times) with a separate t7 temp, target saves s0 and s1 (s1=&D_80271B60), loop base uses a2 for D_80273B90, and the first loop block loads lh D_80271B60 into t6 before beql. Next step: add a second pointer local for the display-list store base (D_80273B90 via a separate var), and write the s16 narrowing as an explicit (s16) temp so IDO emits the sll/sra pair into a fresh register; then tune register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843465.803364,
+  "score_before": 2756,
+  "score_after": 2020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used): claimed and released without compiling. Saved best 2020 at rev f64ccd2ee6b46a831f9a (historical 1815, which was from an earlier draft). Draft externs D_80271B60, D_80273B90 and D_80271B58 need declarations (the 1815 handoff says s1 = &D_80271B60 and the function saves s0/s1). Next step: add a second pointer local for the display-list store base and tune register order per the earlier handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854971.75358,
+  "score_before": 1815,
+  "score_after": 1815
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed at the end of the session and released without compiling, to avoid holding it. Saved best 2020 at rev f64ccd2ee6b46a831f9a (the same score as in the previous handoff). Next step: declare the externs D_80271B60 (s16), D_80273B90 (void *) and D_80271B58 correctly in the shared header, then compile the saved C once before trying changes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869926.289054,
+  "score_before": 1815,
+  "score_after": 1815
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly spent). Released unworked. Start from the saved best 2020 at rev f64ccd2ee6b46a831f9a. Next step: declare the externs D_80271B60 (s16), D_80273B90 (void *) and D_80271B58 correctly in the shared header (the function keeps s1 = &D_80271B60 and saves s0/s1), then compile and fix the register rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009673.990352,
+  "score_before": 1815,
+  "score_after": 1815
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; stopping now). Start from saved best rev f64ccd2ee6b46a831f9a (score 2020), not the current draft. Next step: declare externs D_80271B60 (s16), D_80273B90 (void *) and D_80271B58 correctly in the shared header, then compile and fix the register rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019167.963609,
+  "score_before": 1815,
+  "score_after": 1815
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Tried this session on rev 70d9 (score 2020 when recompiled; the 1815 history entry did not reproduce). Variants: a local s16 'mark = gRecordSubmitMark' loaded before the subtraction (2045, worse: target loads gRecordCursor first, then gRecordSubmitMark into v0 later); (s16)-cast subtraction (2020, same); 'var_t3 = cursor; var_t3 -= mark' (2060, worse). Remaining diff: target keeps the truncated temp in $t7 (sll t7,t3,16 / sra t3,t7,16) while mine reuses t3, and the loop uses s1=&gRecordSubmitMark for reloads. Register rows (a2/a1/a0/a3 vs t0/a3/a1) persist. Next step: try declaring var_t3 as s32 and truncating only at the 'var_t3 += 2' and 'var_t3 -= var_a3' sites, or the temp_a3 = (s16) form, so that the subtraction result lives in a separate virtual register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797020528.940442,
+  "score_before": 2020,
+  "score_after": 2020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Not matched. Recompiled current draft (rev 3f7b0df36bc2ba626b63): score 2020, 79 differing rows. Saved historical best 1815 is a different source; start from saved_best, not this draft. Structural gap: target keeps sll $t7,$t3,0x10 / sra $t3,$t7,0x10 pairs (4x, i.e. the s16 truncation of var_t3 goes through a separate temp), uses beql $t4,$t6 with addiu $t7,$a3,-1 before the loop back-branch, and loads the mark/cursor in a different order. Local s16/cast variants stayed at 2020-2060. Next step: model var_t3 as an s32 temp and truncate with (s16) only at the store/compare sites, to get the sll/sra pairs; then fix the beql operand register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030995.1082098,
+  "score_before": 2020,
+  "score_after": 2020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort budget). Start from saved best/current rev 70d917999afb8d4f5e96 (score 2020). Prior agent's remaining diff: target keeps truncated s16 temp via sll/sra pairs and uses beql $t4,$t6 with addiu $t7,$a3,-1 before the loop back-branch. Next step: write the s16 cursor-mark difference as an explicit s16 local (var_t3 = (s16)(cursor - mark)) inside the do-loop body and compare scheduling.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797038926.7411652,
+  "score_before": 1815,
+  "score_after": 1815
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile this claim. Start from saved best (score 1815 in history) or current rev 70d917999afb8d4f5e96 (score 2020). Next step: write the s16 cursor-mark difference as an explicit s16 temp (sll/sra pairs), then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040059.25999,
+  "score_before": 1815,
+  "score_after": 1815
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Low-effort session. Saved/current rev 70d917999afb8d4f5e96 is the base (recheck score 2020). Tried this claim: casting temp_a3 to s16 (rev 599e18c6568144396560) scored 2225, worse; do not use. Remaining diff per target: s16 cursor math is kept truncated via sll/sra $16 pairs (sll $t7,$t3,0x10 x3 / sra), target uses beql $t4,$t6 and addiu $t7,$a3,-1 before the back-branch; yours uses beql $t4,$t7 and addiu $t6,$t9,-0x10. Next step: write var_t3 as an explicit s16 local updated with `var_t3 = (s16)(var_t3 + 2)` and `var_t3 = (s16)(var_t3 - var_a3)` (not casts on temp_a3), then compile once and compare the sll/sra count.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089291.2824252,
+  "score_before": 2020,
+  "score_after": 2020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Saved best 70d917999afb8d4f5e96 (score 2020, rechecked) is still the best. Tried this session: a full rewrite with explicit s16/u8 locals (8302, much worse; frame 0x28 vs 0x20, do not use). try_local_repairs on the saved best: 6 variants, none better (best equal 2020 from disjoint_local_merge / single_use_inline / narrowing; the rest 2215-3150). Remaining diff is the s16 cursor math (target keeps sll $t7,$t3,0x10 / sra $t3,$t7,0x10 with a separate temp) and the register assignment for flag/k (target uses t0/a1, saved best too). Next step: rewrite only the first cursor line as an explicit s16 temp `s16 t = cnt - ...` and compare; otherwise treat as a low-yield function.",
+  "by": "claude-haiku-61",
+  "created_at": 1797274470.503628,
+  "score_before": 2020,
+  "score_after": 2020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "No match. Best stays at score 2020 (saved best 1815 from an earlier revision, 70d917999afb). This session: compiled the saved candidate (3f7b0df36bc2, score 2020); a variant with var_t4 = (s16) gRecordSubmitMark gave no change (8047cc2711da). Remaining diff: the target computes the s16 cast of var_t3 with sll/sra through $t7 (x4 each) and uses beql $t4,$t6 / addiu $t7,$a3,-1; ours uses beql $t4,$t7 and addiu $t6,$t9,-0x10. Register and order differences follow from that. Next step: try the target's sll-through-$t7 form for var_t3 with the loop-counter as a separate s16 local, or try_local_repairs on the saved best 1815 candidate.\ns16 var_t4 cast on 3f7b0df36bc2; full rewrite with explicit s16/u8 locals (8302, worse)\nvar_t4 cast: no effect (2020)",
+  "by": "claude-haiku-61",
+  "created_at": 1797352914.584519,
+  "score_before": 2020,
+  "score_after": 2020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Not matched. Saved best is 1815 (earlier revision 70d917999afb8d4f5e96). This session's compile of the 2020 C (revision 31f28710807921be4c9a) confirmed the same state: 83.5%, 79 differing rows, mostly register allocation. Specific mismatches: the target computes var_t3 as s16 via sll $t7,$t3,16 / sra $t3,$t7,16 (x4 each), with move $t0,$zero and the gDisplayListPtr base in $a2; our draft uses sll/sra on $t3 in place, and the lui for gDisplayListPtr is in $a1. The earlier handoff says try_local_repairs produced no better result than 2020 from the saved candidate. Next step: write the s16 casts as explicit temporaries (t7 = (s32)var_t3 << 16; var_t3 = t7 >> 16) so the sll uses a separate register, then retry from saved best 70d917999afb8d4f5e96.",
+  "by": "claude-haiku-61",
+  "created_at": 1797380467.115799,
+  "score_before": 2020,
+  "score_after": 2020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Best stays at saved score 1815 (revision 70d917999afb8d4f5e96) per prior handoff; the 2020-scored C is the worse one. Remaining diff per earlier notes: the target computes var_t3 as s16 through sll/sra on $t7 (four times) and uses `beql $t4,$t6` with `addiu $t7,$a3,-1`; ours uses `beql $t4,$t7`. The gDisplayListPtr base sits in $a2 in the target. Next step: rewrite the outer loop with the s16 truncation written once per iteration (`s16 n = var_t3;` before the inner loop), and check the branch operand against the target's $t6 rather than $t7.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399533.460458,
+  "score_before": 1815,
+  "score_after": 1815
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Not matched; saved best stays 1815 (revision 70d917999afb8d4f5e96). Tried this session, all worse: s16 retyping of var_t3/var_t4/var_a1 (+ s16 var_a3/temp_a3) -> 2480; same with s32 var_a3/temp_a3 -> 2125; s32 temp_sub = gRecordCursor - gRecordSubmitMark then var_t3 = temp_sub -> 2250 (extra sll/sra pair on var_t3 and the lh goes to $v1 rather than $v0). The residual diff is register allocation plus the sll/sra-16 on var_t3 (the target does sll $t7/sra $t3 once for the subtraction and the rest are on $t3). Next step: keep the saved 1815 C and only attack the first block: `var_t0 = 0` in $t0 vs $a2 and the gRecordSubmitMark load (lh) order; no s16 retyping of the loop vars.\ns16 retyping of var_t3/var_t4/var_a1; s32 temp_sub variant\n2480 / 2125 / 2250 vs 1815 saved; all worse",
+  "by": "claude-haiku-61",
+  "created_at": 1797423706.884953,
+  "score_before": 2020,
+  "score_after": 2020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3332 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 4207 under its own settings (the saved C: 1815); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553132.294333,
+  "score_before": 1815,
+  "score_after": 3332,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3332 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 4207 under its own settings (the saved C: 1815); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748913.4366632,
+  "score_before": 1815,
+  "score_after": 3332,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Not matched; saved best 1815 remains (best 2020 in earlier trials). Rewrote from the assembly: outer loop is `t3=(s16)(cursor-mark); if (t3<3) msg; t4=mark; if (t3>0) do {...} while (t3>0)`; per-iteration: a1=0, a3=16, `if (t4!=mark) t3+=2`, `if (t3<16) a3=t3`, word0 = (((a3-1)*16)&0xFF)<<16 | 0x04000000 | ((a3*16)&0xFFFF), word1 = t4*16+gGeomVtxRecBuf+0x80000000, then t3-=a3, a3-=2, t4+=a3, and an inner do-while over a1<a3 that alternates t0 between the two colour-word orders (t0==0 uses +0xA then +0x14 in the low byte). Result 3015, then 3355 once the outer loop was wrapped (worse). Remaining diffs are register allocation plus the s16 sll/sra pairs on t3/t4 and the pre-loop t0 load. Next step: take the saved 1815 C as the base; only the inner colour-word expression order and the (s16) truncations need checking, using compile_patch, not a full rewrite.",
+  "by": "claude-haiku-60",
+  "created_at": 1797782637.407513,
+  "score_before": 2020,
+  "score_after": 2020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3332 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 4207 under its own settings (the saved C: 1815); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015069.7658281,
+  "score_before": 1815,
+  "score_after": 3332,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b303b85c9caf384f33879a1f8940996ff3dba10e24b5aeb693719908761d9829"
+ },
+ {
+  "function": "func_8021F50C",
+  "text": "Not matched (app score 1815 unchanged, compile tools down). Under ido-5.3 (-O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul) a typed rewrite (s16 count/start/n/i, ternary n=(count<16)?count:16, (n-1)<<4 masks, n-=2 reuse, u32 *p) is instruction-exact and judged 1166 by fast_judge; only register allocation differs (flag should be in t0, a0 unused). Dead-variable scaffolding (d=count; e=k; if (d){}) brings it to 30 (6 reg rows). Source kept at /tmp/dd-aero-s52-keep/func_8021F50C_ido53_score30.c (may vanish on restart). Next: find faithful way to raise flag priority above BF/10 constants; apply ido-5.3 per-function profile via compiler_experiments when app is back.",
+  "by": "manual-80860a77b05f430b",
+  "created_at": 1798040859.419323,
+  "score_before": 1815,
+  "score_after": 1815
  }
 ]
