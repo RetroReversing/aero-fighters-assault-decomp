@@ -25,15 +25,15 @@ typedef struct {
 
 void mtxCopy(void *, void *);
 void mtxTransformPoint(void *, void *, void *);
-s32 pickNearestOfFour(void *, void *, void *, void *);
+u16 pickNearestOfFour(void *, void *, void *, void *);
 void emitQuadItemsInRange(s32, void *, void *, void *, void *, void *);
 void func_80207C20(void **, u8 *);
 extern ChanState *chanState;
 extern f32 sNearZeroEpsilon;
 
 void func_802073D8(Obj *arg0) {
+    s32 r;
     Vec3f *v;
-    f32 fv;
     void *pts[5];
     f32 mtx[16];
     u8 i;
@@ -43,22 +43,16 @@ void func_802073D8(Obj *arg0) {
     for (i = 0; i < 6; i++) {
         mtxTransformPoint(mtx, &arg0->out1[i], &arg0->in1[i]);
     }
-    mtx[13] = 0.0f;
-    mtx[12] = 0.0f;
-    mtx[14] = 0.0f;
+    mtx[12] = mtx[13] = mtx[14] = 0.0f;
     for (i = 0; i < 6; i++) {
         mtxTransformPoint(mtx, &arg0->out2[i], &arg0->in2[i]);
     }
 
     if (chanState->tbl[arg0->idx] != 0) {
         v = arg0->out1;
-        if (arg0->valE0 > 0.0f) {
-            fv = arg0->valE0;
-        } else {
-            fv = -arg0->valE0;
-        }
-        if (fv <= sNearZeroEpsilon) {
-            switch (pickNearestOfFour(&v[0], &v[1], &v[2], &v[3])) {
+        if ((arg0->valE0 > 0.0f ? arg0->valE0 : -arg0->valE0) <= sNearZeroEpsilon) {
+            r = pickNearestOfFour(&v[0], &v[1], &v[2], &v[3]);
+            switch (r) {
                 case 0:
                     pts[0] = &v[5];
                     pts[1] = &v[1];

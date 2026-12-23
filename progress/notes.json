@@ -28584,15 +28584,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802073D8",
-  "text": "Not matched. Target frame is 0xB0 (sp84 f32[3] at 0x84, sp54 matrix at 0x54, out-array at 0x94..); current best under this profile remains 4569 (rev 479e8d22f8e5930988c4). Tried a for-loop rewrite of the first func_8022A4F4 loop (rev c8ca8a1eb5a1c631617a): worse (6593), frame became 0xD8 and the loop uses 0xC-stride induction with s3=12 constant, which the saved C's do/while u8 counter does not reproduce. Next step: derive the real frame layout from the stores (sp84 at 0x84, sp54 at 0x54, sp34/sp38 spills at 0x34/0x38, sp94/98/9C/A0/A4 pointer array) and keep the do-while u8-counter form for the first loop; the locals should be declared with explicit offsets, not as a union. Also the 0xB0 frame suggests fewer locals than the draft declares.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791413.2812328,
-  "score_before": 4669,
-  "score_after": 4669,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
- },
- {
   "function": "func_802129F4",
   "text": "Not matched. Best 1869 at rev f996da18ce014f633ac5 (draft cleaned of casts; compiles). Target stack: sp58/sp5A at 0x58/0x5a, sp5C 0x5c, sp60 0x60, sp64 0x64, sp68 0x68, sp78 later; ours places them descending (sp58 at 0x7c), so the local declaration order is reversed. Tried: s16 sp58/sp5A (1880, worse); local_repairs families single_use_inline, address_temporary, stack_params_entry_copy, lwc1_cvt_int_table_load, stack_run_array, pointer_byte_offset_cast: all equal or worse (1880-2920). Next step: on rev f996da18ce014f633ac5, reorder the local declarations to ascending address (sp58, sp5A, sp5C, sp60, sp64, sp68 declared in that order, or reverse) and check the stack offsets before touching register order; the reg diff (srl $t2 vs $t1) follows the frame layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -37076,14 +37067,6 @@
   "created_at": 1796817455.675192,
   "score_before": 1693,
   "score_after": 1693
- },
- {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Handoff: the brief's best is 4569 at revision 479e8d22f8e5930988c4, and the same C scores 4561 under ido-5.3. The target frame is 0xB0 (sp84 f32[3] at 0x84, sp54 matrix at 0x54, out-array at 0x94). The draft still has M2C macros and do{}while(0) wrappers that should be stripped. Next step: start from the saved best, clean the wrappers, fix the frame by declaring sp84 and sp54 with the target offsets, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817470.726567,
-  "score_before": 4569,
-  "score_after": 4569
  },
  {
   "function": "func_802129F4",
@@ -47772,15 +47755,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802073D8",
-  "text": "Not matched. Saved best 4569 (rev 479e8d22f8e5930988c4, ido-7.1); the same C under ido-5.3 scores 4561 (try_compiler confirmed, still not a match). A clean rewrite I tried (for-loops, sp94[5] pointer array, sp54[12] matrix, if-chain for func_8020765C result) scored 11643 (worse): frame came out 0xB8 with s-saves at 0x20..0x2C; target saves are s0@0x1C, s1@0x20, s2@0x24, s3@0x28, ra@0x2C, frame 0xB0; sp84 f32[3] at 0x84, sp54 matrix at 0x54, pointer out-array at 0x94..; loop multiplies index by 12 via multu with s3=12 kept live (the draft's do/while u8 counter does not reproduce it). Next step: keep the m2c draft structure (do/while with u8 counter and the sp94 pointer array) under ido-5.3, and fix the frame by shrinking the sp54 matrix/sp84 ordering rather than rewriting the loops.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846678.846228,
-  "score_before": 4669,
-  "score_after": 4669,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
- },
- {
   "function": "func_802129F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used. Start from saved best 1869 (rev f996da18ce014f633ac5). Handoff from earlier notes: target stack order is reversed relative to ours (sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60, sp64, sp68 ascending; ours descends). Next step: fix the sp64 f32 declaration/use (the draft's sp64[1] line does not compile; use separate f32 locals) and try declaration order to match the ascending stack.",
   "by": "api-claude-haiku-5-5-20",
@@ -52450,14 +52424,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile in this session; stopping on effort budget. Start from the saved best (rev 479e8d22f8e5930988c4, 4569). Target frame 0xB0 (sp84 f32[3] at 0x84, sp54 matrix at 0x54, out array at 0x94; s0@0x1C..ra@0x2C). Next step: strip the do{}while(0) wrappers and M2C macros, then fix the frame size before registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796858823.860684,
-  "score_before": 4569,
-  "score_after": 4569
- },
- {
   "function": "func_802129F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile in this session; stopping on effort budget. Start from saved best f996da18ce014f633ac5 (1869; local repairs reached 1880). The current candidate has a float/void* type error on sp64. Next step: keep the stack order (sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60 0x60, sp64 0x64, sp68 0x68) and fix the sp64 declaration.",
   "by": "api-claude-haiku-5-5-20",
@@ -56342,14 +56308,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget); no compile made. Saved best 4569 (rev 479e8d22f8e5930988c4, ido-7.1); ido-5.3 gives 4561, still not a match. Target frame 0xB0: sp84 f32[3] at 0x84, sp54 matrix at 0x54, out array at 0x94; s0@0x1C, s1@0x20, s2@0x24, s3@0x28, ra@0x2C. A clean for-loop rewrite scored 11643 (frame 0xB8, wrong s-save layout). Next step: start from saved best, strip the do{}while(0) wrappers and M2C macros, then fix the frame size to 0xB0 before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872857.565161,
-  "score_before": 4569,
-  "score_after": 4569
- },
- {
   "function": "func_802129F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget); no compile made. Start from saved best f996da18ce014f633ac5 (1869; local repairs reached 1880), not this candidate, which has a float/void* type error on sp64 (sp64[1] in the draft). Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60 0x60, sp64 0x64, sp68 0x68 (ours descends). Next step: fix the sp64 f32 declaration and use, keep the stack order, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -59268,15 +59226,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e56037565a3ecc9ba7adfaec9e477d99deafa41b174739cbd32408a3536298f"
  },
  {
-  "function": "func_802073D8",
-  "text": "Not matched. A hand-simplified rewrite (loops over 6 with arg0+i*0xC offsets, a fabs-compare, and a 0xA0 frame) scored 13050, worse than the saved 4564. The target frame is 0xB0 with sp84 f32[3] at 0x84, sp54 matrix at 0x54, out array at 0x94, and it saves s0-s4 and ra. The two 6-iteration loops are not written as simple for loops: the target uses a counter-stride pattern (addiu s3,zero,0xc). Next step: start from the saved best (4564, m2c-based, rev 479e8d22f8e5930988c4), not this candidate; get the frame to 0xB0 first (the extra s-register saves come from the pointer-based inner loops), then fix the sp84 offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796899380.0896351,
-  "score_before": 4669,
-  "score_after": 4669,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
- },
- {
   "function": "func_80205FA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session; no compile made on this claim. Large 1708-byte function with a display-list builder (writes D_80273B90 pairs of 0xBC/0xE7/0xB7/0xB9 words). Saved best is the m2c draft (6868 per prior notes, frame -0xd8 vs target -0xa8). Next step: compile the saved best once, then fix the frame size first by giving the repeated display-list writes a single gdl pointer local, as the earlier handoff suggests; leave register allocation for last.",
   "by": "api-claude-haiku-5-5-20",
@@ -59354,14 +59303,6 @@
   "score_after": 2807
  },
  {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget ended before any compile). Previous best 4564 remains; the m2c draft's two 6-iteration loops and the sp84/sp94 out-array layout are still wrong. Next step: write the two 6-iteration loops as the target's counter-stride pattern (addiu s3,zero,0xc) and check frame 0xB0 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796900359.283684,
-  "score_before": 4564,
-  "score_after": 4564
- },
- {
   "function": "func_80205FA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget ended before any compile). Saved best is the m2c-derived draft (6249). Next step: compile the saved best once, then fix the frame size first (target frame -0xa8 vs draft -0xd8) by reducing the sp80/sp74/spA0 locals.",
   "by": "api-claude-haiku-5-5-20",
@@ -59403,14 +59344,6 @@
   "score_before": 3092,
   "score_after": 3092,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
- },
- {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Compiled saved candidate c3d0ace9 (score 4564). Target frame is 0xB0 (saves s0-s4, ra); candidate frame is 0xC8, so the stack layout is wrong from the start. Local repairs: address_temporary variant 4680 (worse), arm_private_rename variant 4564 (no change). The two 6-iteration loops over arg0+i*0xC need the counter-stride form (addiu s3,zero,0xC; multu s0,s3). The sp84 f32[3] zeroing and the sp94/sp98/sp9C out-array layout are still wrong. Next step: fix the frame to 0xB0 first (move sp84/sp54 declarations and the out array to match), then rebuild the two loops as the counter-stride form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796901321.7675421,
-  "score_before": 4564,
-  "score_after": 4564
  },
  {
   "function": "removeAudioEventCallbacks",
@@ -65171,14 +65104,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I stopped at my effort limit before any compile. Saved best 4564 (ido-7.1); the ido-5.3 attempt recorded 4346. Target frame is 0xB0 (saves s0-s4 and ra); the candidate's frame is 0xC8, so the stack layout is wrong from the start. The two 6-iteration loops over arg0+i*0xC need the counter-stride pattern (addiu s3,zero,0xc). Next step: rewrite those two loops as plain counter loops over arg0+i*0xC, then compile once and check that the frame is 0xB0 before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011743.060574,
-  "score_before": 4564,
-  "score_after": 4564
- },
- {
   "function": "func_802129F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I stopped at my effort limit before any compile. Start from the saved best f996da18ce014f633ac5 (1869; local repairs reached 1880), not the draft-based candidate above, which has a float/void* type error on sp64. Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C 0x5C, sp60 0x60, sp64 0x64, sp68 0x68. Next step: keep that stack order and fix the sp64 declaration to f32 in the saved best, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -69201,14 +69126,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I ended the session at my effort limit before any compile, so there are no new findings. Saved best 4564 (ido-7.1); ido-5.3 recorded 4346 (not verified). Target frame is 0xB0 (saves s0-s4 and ra); the candidate frame is 0xC8, so the stack layout is wrong from the start. The two 6-iteration loops over arg0+i*0xC need the counter-stride pattern. Next step: strip the do{do{...}} wrappers and M2C_FIELD macros, then fix the frame size with the spill locals (sp84, sp94..sp9C, spA0/spA4) before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026777.8553941,
-  "score_before": 4564,
-  "score_after": 4564
- },
- {
   "function": "func_802129F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I ended the session at my effort limit before any compile, so there are no new findings. Start from the saved best f996da18ce014f633ac5 (score 1869; local repairs reached 1880), not the draft-based candidate, which has a float/void* type error on sp64. Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C at 0x5C, sp60 at 0x60, sp64 at 0x64, sp68 at 0x68. Next step: compile the saved best, then reorder the sp58..sp68 declarations so the frame offsets ascend.",
   "by": "api-claude-haiku-5-5-20",
@@ -70862,14 +70779,6 @@
   "score_before": 1728,
   "score_after": 1693,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
- },
- {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; I reviewed the target and the saved candidate only. Target: frame 0xB0, saves s0-s4 and ra. Structure is a 6-iteration loop calling func_8022A4F4 with arg0+i*0xC offsets (+0x188/+0x140, then +0x218/+0x1D0, using multu by 0xC with s3 = 0xC), then a gChanState-indexed branch on a u16 at arg0+4, then a 3-way helper dispatch via func_8020765C that fills a 4-pointer array on the stack, and a 0x260/0x264 store loop. Saved candidate frame is 0xC8, so the stack layout is wrong from the start. Next step: fix the local array sizes first (sp84[3], sp54, sp52, pointer array sp94..spA4) to reach the 0xB0 frame before touching the loops. The ido-5.3 profile recorded 4346 is unverified.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032078.6325219,
-  "score_before": 4564,
-  "score_after": 4564
  },
  {
   "function": "func_802129F4",
@@ -73904,14 +73813,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (score 4564, ido-7.1; ido-5.3 recorded 4346, unverified), not the m2c draft. Target frame is 0xB0 (saves s0-s4 and ra); the candidate frame is 0xC8, so the stack layout is wrong from the start. Next step: compile the saved best once and fix the frame size, then the two 6-iteration loops over arg0+i*0xC.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039858.731286,
-  "score_before": 4564,
-  "score_after": 4564
- },
- {
   "function": "func_802129F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (rev f996da18ce014f633ac5, score 1869; local repairs reached 1880), not the draft, which has a float/void* type error on sp64. Target stack order is ascending: sp58/sp5A at 0x58/0x5A, sp5C at 0x5C. Next step: compile the saved best once and fix the first srl register allocation (target srl $t2,$s2,0x16 then andi $t3,$t2).",
   "by": "api-claude-haiku-5-5-20",
@@ -74450,14 +74351,6 @@
   "created_at": 1797040889.810653,
   "score_before": 1693,
   "score_after": 1693
- },
- {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (score 4564, ido-7.1; ido-5.3 recorded 4346, unverified), not the m2c draft. Target frame is 0xB0 (saves s0-s4 and ra); the candidate frame is 0xC8, so the stack layout is wrong from the start. Next step: compile the saved best once and fix the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040894.438772,
-  "score_before": 4564,
-  "score_after": 4564
  },
  {
   "function": "func_802129F4",
@@ -92016,15 +91909,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "func_802073D8",
-  "text": "Best 2794 (82.6%), revision d891390521d2337c07e4: a clean rewrite from the asm (f32 mtx[16] at the locals, count u8, void *pts[5], tbl = *(s32**)(gChanState+4), loops with (i+1)&0xFF, mtx[12..14]=0 between the two loops, if/else-if chain on func_8020765C's result, pts/count tail loop, arg0[0x2A8]=count). Remaining diff is the frame: target 0xB0 with mtx at sp+0x54, count at 0x52, pts at 0x94; ours is 0xB8 with everything shifted up 0xC (mtx at 0x78 in d891; pts at 0xA0 when mtx is declared before pts). Tried: declaration order (count/pts/mtx permutations) -> same 2794 or 2794 with shifted offsets; try_local_repairs families 1-6 -> none better (variant 6 2842, variant 3 3888, variant 4 3115). Next step: the extra 0xC is below mtx, so there are 3 more words of locals/spill slots in our frame than the target has in 0x30..0x51 (target uses 0x34/0x38 as a3/a2 spill slots and nothing else). Try removing the separate scalars fv, fv1, r and tbl (fold them into expressions, or keep only one f32 temp) to drop the extra 0xC, then re-check the branch order in the if/else chain.",
-  "by": "claude-haiku-61",
-  "created_at": 1797280173.657133,
-  "score_before": 4669,
-  "score_after": 2794,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
- },
- {
   "function": "func_802129F4",
   "text": "Not matched. Best stays the saved 1806 (get_candidate base=saved_best). My clean rewrite (revision f00bac68379a906de42a) scores 1866: the s32 temp chain is right, but IDO's register order differs (target computes arg1>>0x16 into t2 then t3 = t2&0x3ff; ours uses t1 then t2). Stack: target locals ascend sp58/sp5A (s16 pair, &sp58/&sp5A passed to func_802160EC), sp5C, sp60, sp64, sp68; ours sits at 0x70..0x7c. Next step: start from saved 1806 and fix the local order first (declare sp58/sp5A/sp5C/sp60/sp64/sp68 in ascending address order), then retry the arg1 index expression ((arg1 >> 0x16) & 0x3FF) * 0x4C to get the t2/t3 chain.",
   "by": "claude-haiku-61",
@@ -98861,15 +98745,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "func_802073D8",
-  "text": "Stopping for effort budget, not difficulty. Best 2794 at rev d891390521d2337c07e4 (saved_best, restored). One compile this session: frame 0xb8 vs target 0xb0, so mtx sits at sp+0x78 instead of sp+0x54 (mtx[12..14] stores at 0xa8..0xb0 vs target 0x84..0x8c). try_local_repairs stack_padding had no applicable trials. Tried removing the fv local via compile_patch: compile error (fv still used in two branches), so that edit was discarded. Next step: rewrite the abs test without fv (e.g. compare fv1 directly against +/- sNearZeroEpsilon in both branches) so the frame can drop by 8, then re-check the mtx offset before touching register order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797386718.449093,
-  "score_before": 2794,
-  "score_after": 2794,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
- },
- {
   "function": "func_802129F4",
   "text": "Not matched. Best in this session: revision 80b8e1b08c6f4549d1f6, score 1854 (saved historical best 1806 via get_candidate base=saved_best). Tried: adding `s32 pad[2];` after `u8 b;` (frame reaches 0x80 but scores 1860-1895); declaring s16 sp58/sp5A before f32 sp5C/sp60/sp64 (best, 1854); removing pad again (1889, worse). Remaining diff: target locals are sp58/sp5A (s16), sp5C, sp60, sp64, sp68 at ascending offsets 0x58..0x68 with frame 0x80 (a2/a3 spills at 0x88/0x8c). Current candidates still place the f32 slots out of order (sp64 lands at 0x5c or 0x64 depending on pad), so the frame layout is the main mismatch; register order (srl $t2 vs $t1 chain) follows from it.\nNext step: from revision 80b8e1b08c6f4549d1f6, add one more 8-byte local (e.g. an s32 or f64 temp declared last) so the frame is 0x80 with sp58..sp68 at 0x58..0x68, then fix lwc1/swc1 offsets before touching registers.",
   "by": "claude-haiku-61",
@@ -103049,14 +102924,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session; released unworked so the claim is not left held. Saved best 2794 (rev d891390521d2337c07e4). The remaining difference is the frame: target 0xB0 with mtx at sp+0x54, count at 0x52 and pts at 0x94; the saved best is 0xB8 with mtx at sp+0x78. Next step: reorder the locals so mtx lands at sp+0x54 and pts at 0x94 (mtx first, then count, then pts), then recompile before touching the branch forms.",
-  "by": "claude-haiku-61",
-  "created_at": 1797402732.666252,
-  "score_before": 2794,
-  "score_after": 2794
- },
- {
   "function": "func_80211B08",
   "text": "Not solved. Target frame is 0x98 with u16 sp6E/sp76 at 0x6e/0x76 and f32 sp8C/sp90/sp94 at 0x8c-0x94. Best stays 1967 (inherited C, ido-7.1). Tried: float-first reorder 1974; s32 pad[5] after u16s 2130 (frame 0xb0); s32 pad[4] before u16s 2123 (frame 0xa8). All worse: padding shifts the whole frame rather than filling the gap. ido-5.3 gives 1377 (not exact). Next step: try grouping the u16 pair in a union/struct local (for example union {u16 h[4]; s32 w[2];}) instead of padding, and check the frame reaches 0x98 before tuning registers.\nPadding and reordering the stack locals (1974, 2130, 2123), all worse than saved best 1967\nFrame not 0x98 in any variant; u16s not at 0x6e/0x76",
   "by": "claude-haiku-61",
@@ -105385,15 +105252,6 @@
   "created_at": 1797411427.76837,
   "score_before": 3153,
   "score_after": 3153
- },
- {
-  "function": "func_802073D8",
-  "text": "Stopping for effort budget, not difficulty: one more compile is not feasible in this low-effort session. Saved best 2794 (rev d891390521d2337c07e4) is unchanged. Tried the mtx/pts declaration swap (rev 40a06eb8035c604d3aad): no improvement, frame still 0xb8 vs 0xb0. Next step: remove 8 bytes of stack locals so the frame is 0xb0 and mtx lands at sp+0x54, then fix registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797411469.582706,
-  "score_before": 2794,
-  "score_after": 2794,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
  },
  {
   "function": "func_80211B08",
@@ -108967,15 +108825,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "func_802073D8",
-  "text": "Profile probe: this saved C scores 502 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1022 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553166.981787,
-  "score_before": 1022,
-  "score_after": 502,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
- },
- {
   "function": "func_802879C0",
   "text": "Profile probe: this saved C scores 2051 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 2715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -109693,15 +109542,6 @@
   "score_before": 13076,
   "score_after": 3088,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ab05e7d41e23fcd084f65497a353048147b618da4d10ecee2d5fd9bbc57e74d0"
- },
- {
-  "function": "func_802073D8",
-  "text": "Profile probe: this saved C scores 472 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1022 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748936.204573,
-  "score_before": 1022,
-  "score_after": 472,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
  },
  {
   "function": "applyEntityProps",
@@ -111221,14 +111061,6 @@
   "score_before": 1668,
   "score_after": 1668,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
- },
- {
-  "function": "func_802073D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best C is the saved draft (rev a6c02f430e0c). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul it scores 502 (96.9%), vs 1022 under the project profile. Measured mismatch: frame 0xb8 vs target 0xb0. Target stores the swc1 temps at 0x84/0x88/0x8c, and its pts/array base is sp+0x54 (mine is sp+0x78). Tried: dropping the `s32 r` local and turning the fv abs into `if (!(fv > 0)) fv = -fv` gave 890, worse. Next step: under ido-5.3 shrink the frame by 8 bytes by changing the mtx/pts local sizes (e.g. make pts a u8 buffer or move count into an s32) before touching the fv branch, since the target's `bc1f` branch form depends on the original `fv1 > 0 ? fv1 : -fv1` shape.",
-  "by": "claude-haiku-60",
-  "created_at": 1797791084.426756,
-  "score_before": 1022,
-  "score_after": 1022
  },
  {
   "function": "func_802129F4",
@@ -119069,15 +118901,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
- },
- {
-  "function": "func_802073D8",
-  "text": "Improved saved best 1022 -> 827 (rev 2b647c24eb6beedf0e9b, ido-7.1 -O2) and recorded ido-5.3 trials: score 287 under ido-5.3 -O2 (trial 008224394953fb27ae43, 0 structural/opcode/order diffs, all 161 insns exact) and score 257 under ido-5.3 -O3 (trial 0597f97cdd1ebba89c50). Key fixes: (1) u8 i with for-loops gives ido-5.3 andi $t7, $s0, 0xff / move $s0, $t7 in all 3 loops (ido-7.1 always coalesces to andi $s0 / nop); (2) typed Obj struct with Vec3f[6] arrays at 0x140/0x188/0x1D0/0x218/0x260 and u8 count at 0x2A8; (3) dropped tbl local so chanState->tbl[arg0->idx] reloads lw $t5, 4($v0) before emitQuadItemsInRange; (4) declared Vec3f *v; f32 fv; void *pts[5]; f32 mtx[16]; u8 i; u8 count; (or void *pts[6] without fv) to hit exact 0xB0 frame with pts@0x94, mtx@0x54, count@0x52, and mtx[13]=0; mtx[12]=0; mtx[14]=0; order. Remaining 3 diffs under ido-5.3 -O2: (a) $f0/$f2 swapped on arg0->valE0 vs abs(valE0) (invariant across all C abs spellings, -O2/-O3/7.1); (b) &v[2]/&v[3] in $v1/$t0 instead of $t0/$t1 shifting all ~50 downstream $t regs by -1 (-O3 fixes all 50 $t regs to $t0/$t1 but adds 2 move $a2/$a3 insns); (c) spills at 0x38/0x3c (ternary abs) or 0x3c/0x40 (f32 fv) vs target 0x34/0x38. Note: guest-VM compilers (ido-5.3-cxx, ido-6.0-tables4) could not be tested due to guest VM ENOSPC; test rev 2b647c24eb6beedf0e9b (or its void *pts[6] + ternary abs variant) on ido-5.3-cxx / ido-6.0 once VM space is restored.",
-  "by": "manual-ccc1627888404fff",
-  "created_at": 1797892263.970382,
-  "score_before": 1022,
-  "score_after": 827,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
  },
  {
   "function": "initEffectFromOwner",
@@ -132361,5 +132184,199 @@
   "score_before": 1979,
   "score_after": 1644,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Not matched. Target frame is 0xB0 (sp84 f32[3] at 0x84, sp54 matrix at 0x54, out-array at 0x94..); current best under this profile remains 4569 (rev 479e8d22f8e5930988c4). Tried a for-loop rewrite of the first func_8022A4F4 loop (rev c8ca8a1eb5a1c631617a): worse (6593), frame became 0xD8 and the loop uses 0xC-stride induction with s3=12 constant, which the saved C's do/while u8 counter does not reproduce. Next step: derive the real frame layout from the stores (sp84 at 0x84, sp54 at 0x54, sp34/sp38 spills at 0x34/0x38, sp94/98/9C/A0/A4 pointer array) and keep the do-while u8-counter form for the first loop; the locals should be declared with explicit offsets, not as a union. Also the 0xB0 frame suggests fewer locals than the draft declares.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791413.2812328,
+  "score_before": 4669,
+  "score_after": 4669,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Handoff: the brief's best is 4569 at revision 479e8d22f8e5930988c4, and the same C scores 4561 under ido-5.3. The target frame is 0xB0 (sp84 f32[3] at 0x84, sp54 matrix at 0x54, out-array at 0x94). The draft still has M2C macros and do{}while(0) wrappers that should be stripped. Next step: start from the saved best, clean the wrappers, fix the frame by declaring sp84 and sp54 with the target offsets, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817470.726567,
+  "score_before": 4569,
+  "score_after": 4569
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Not matched. Saved best 4569 (rev 479e8d22f8e5930988c4, ido-7.1); the same C under ido-5.3 scores 4561 (try_compiler confirmed, still not a match). A clean rewrite I tried (for-loops, sp94[5] pointer array, sp54[12] matrix, if-chain for func_8020765C result) scored 11643 (worse): frame came out 0xB8 with s-saves at 0x20..0x2C; target saves are s0@0x1C, s1@0x20, s2@0x24, s3@0x28, ra@0x2C, frame 0xB0; sp84 f32[3] at 0x84, sp54 matrix at 0x54, pointer out-array at 0x94..; loop multiplies index by 12 via multu with s3=12 kept live (the draft's do/while u8 counter does not reproduce it). Next step: keep the m2c draft structure (do/while with u8 counter and the sp94 pointer array) under ido-5.3, and fix the frame by shrinking the sp54 matrix/sp84 ordering rather than rewriting the loops.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846678.846228,
+  "score_before": 4669,
+  "score_after": 4669,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile in this session; stopping on effort budget. Start from the saved best (rev 479e8d22f8e5930988c4, 4569). Target frame 0xB0 (sp84 f32[3] at 0x84, sp54 matrix at 0x54, out array at 0x94; s0@0x1C..ra@0x2C). Next step: strip the do{}while(0) wrappers and M2C macros, then fix the frame size before registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796858823.860684,
+  "score_before": 4569,
+  "score_after": 4569
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget); no compile made. Saved best 4569 (rev 479e8d22f8e5930988c4, ido-7.1); ido-5.3 gives 4561, still not a match. Target frame 0xB0: sp84 f32[3] at 0x84, sp54 matrix at 0x54, out array at 0x94; s0@0x1C, s1@0x20, s2@0x24, s3@0x28, ra@0x2C. A clean for-loop rewrite scored 11643 (frame 0xB8, wrong s-save layout). Next step: start from saved best, strip the do{}while(0) wrappers and M2C macros, then fix the frame size to 0xB0 before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872857.565161,
+  "score_before": 4569,
+  "score_after": 4569
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Not matched. A hand-simplified rewrite (loops over 6 with arg0+i*0xC offsets, a fabs-compare, and a 0xA0 frame) scored 13050, worse than the saved 4564. The target frame is 0xB0 with sp84 f32[3] at 0x84, sp54 matrix at 0x54, out array at 0x94, and it saves s0-s4 and ra. The two 6-iteration loops are not written as simple for loops: the target uses a counter-stride pattern (addiu s3,zero,0xc). Next step: start from the saved best (4564, m2c-based, rev 479e8d22f8e5930988c4), not this candidate; get the frame to 0xB0 first (the extra s-register saves come from the pointer-based inner loops), then fix the sp84 offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796899380.0896351,
+  "score_before": 4669,
+  "score_after": 4669,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget ended before any compile). Previous best 4564 remains; the m2c draft's two 6-iteration loops and the sp84/sp94 out-array layout are still wrong. Next step: write the two 6-iteration loops as the target's counter-stride pattern (addiu s3,zero,0xc) and check frame 0xB0 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796900359.283684,
+  "score_before": 4564,
+  "score_after": 4564
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Compiled saved candidate c3d0ace9 (score 4564). Target frame is 0xB0 (saves s0-s4, ra); candidate frame is 0xC8, so the stack layout is wrong from the start. Local repairs: address_temporary variant 4680 (worse), arm_private_rename variant 4564 (no change). The two 6-iteration loops over arg0+i*0xC need the counter-stride form (addiu s3,zero,0xC; multu s0,s3). The sp84 f32[3] zeroing and the sp94/sp98/sp9C out-array layout are still wrong. Next step: fix the frame to 0xB0 first (move sp84/sp54 declarations and the out array to match), then rebuild the two loops as the counter-stride form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796901321.7675421,
+  "score_before": 4564,
+  "score_after": 4564
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I stopped at my effort limit before any compile. Saved best 4564 (ido-7.1); the ido-5.3 attempt recorded 4346. Target frame is 0xB0 (saves s0-s4 and ra); the candidate's frame is 0xC8, so the stack layout is wrong from the start. The two 6-iteration loops over arg0+i*0xC need the counter-stride pattern (addiu s3,zero,0xc). Next step: rewrite those two loops as plain counter loops over arg0+i*0xC, then compile once and check that the frame is 0xB0 before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011743.060574,
+  "score_before": 4564,
+  "score_after": 4564
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I ended the session at my effort limit before any compile, so there are no new findings. Saved best 4564 (ido-7.1); ido-5.3 recorded 4346 (not verified). Target frame is 0xB0 (saves s0-s4 and ra); the candidate frame is 0xC8, so the stack layout is wrong from the start. The two 6-iteration loops over arg0+i*0xC need the counter-stride pattern. Next step: strip the do{do{...}} wrappers and M2C_FIELD macros, then fix the frame size with the spill locals (sp84, sp94..sp9C, spA0/spA4) before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026777.8553941,
+  "score_before": 4564,
+  "score_after": 4564
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; I reviewed the target and the saved candidate only. Target: frame 0xB0, saves s0-s4 and ra. Structure is a 6-iteration loop calling func_8022A4F4 with arg0+i*0xC offsets (+0x188/+0x140, then +0x218/+0x1D0, using multu by 0xC with s3 = 0xC), then a gChanState-indexed branch on a u16 at arg0+4, then a 3-way helper dispatch via func_8020765C that fills a 4-pointer array on the stack, and a 0x260/0x264 store loop. Saved candidate frame is 0xC8, so the stack layout is wrong from the start. Next step: fix the local array sizes first (sp84[3], sp54, sp52, pointer array sp94..spA4) to reach the 0xB0 frame before touching the loops. The ido-5.3 profile recorded 4346 is unverified.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032078.6325219,
+  "score_before": 4564,
+  "score_after": 4564
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (score 4564, ido-7.1; ido-5.3 recorded 4346, unverified), not the m2c draft. Target frame is 0xB0 (saves s0-s4 and ra); the candidate frame is 0xC8, so the stack layout is wrong from the start. Next step: compile the saved best once and fix the frame size, then the two 6-iteration loops over arg0+i*0xC.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039858.731286,
+  "score_before": 4564,
+  "score_after": 4564
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (score 4564, ido-7.1; ido-5.3 recorded 4346, unverified), not the m2c draft. Target frame is 0xB0 (saves s0-s4 and ra); the candidate frame is 0xC8, so the stack layout is wrong from the start. Next step: compile the saved best once and fix the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040894.438772,
+  "score_before": 4564,
+  "score_after": 4564
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Best 2794 (82.6%), revision d891390521d2337c07e4: a clean rewrite from the asm (f32 mtx[16] at the locals, count u8, void *pts[5], tbl = *(s32**)(gChanState+4), loops with (i+1)&0xFF, mtx[12..14]=0 between the two loops, if/else-if chain on func_8020765C's result, pts/count tail loop, arg0[0x2A8]=count). Remaining diff is the frame: target 0xB0 with mtx at sp+0x54, count at 0x52, pts at 0x94; ours is 0xB8 with everything shifted up 0xC (mtx at 0x78 in d891; pts at 0xA0 when mtx is declared before pts). Tried: declaration order (count/pts/mtx permutations) -> same 2794 or 2794 with shifted offsets; try_local_repairs families 1-6 -> none better (variant 6 2842, variant 3 3888, variant 4 3115). Next step: the extra 0xC is below mtx, so there are 3 more words of locals/spill slots in our frame than the target has in 0x30..0x51 (target uses 0x34/0x38 as a3/a2 spill slots and nothing else). Try removing the separate scalars fv, fv1, r and tbl (fold them into expressions, or keep only one f32 temp) to drop the extra 0xC, then re-check the branch order in the if/else chain.",
+  "by": "claude-haiku-61",
+  "created_at": 1797280173.657133,
+  "score_before": 4669,
+  "score_after": 2794,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Stopping for effort budget, not difficulty. Best 2794 at rev d891390521d2337c07e4 (saved_best, restored). One compile this session: frame 0xb8 vs target 0xb0, so mtx sits at sp+0x78 instead of sp+0x54 (mtx[12..14] stores at 0xa8..0xb0 vs target 0x84..0x8c). try_local_repairs stack_padding had no applicable trials. Tried removing the fv local via compile_patch: compile error (fv still used in two branches), so that edit was discarded. Next step: rewrite the abs test without fv (e.g. compare fv1 directly against +/- sNearZeroEpsilon in both branches) so the frame can drop by 8, then re-check the mtx offset before touching register order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797386718.449093,
+  "score_before": 2794,
+  "score_after": 2794,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session; released unworked so the claim is not left held. Saved best 2794 (rev d891390521d2337c07e4). The remaining difference is the frame: target 0xB0 with mtx at sp+0x54, count at 0x52 and pts at 0x94; the saved best is 0xB8 with mtx at sp+0x78. Next step: reorder the locals so mtx lands at sp+0x54 and pts at 0x94 (mtx first, then count, then pts), then recompile before touching the branch forms.",
+  "by": "claude-haiku-61",
+  "created_at": 1797402732.666252,
+  "score_before": 2794,
+  "score_after": 2794
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Stopping for effort budget, not difficulty: one more compile is not feasible in this low-effort session. Saved best 2794 (rev d891390521d2337c07e4) is unchanged. Tried the mtx/pts declaration swap (rev 40a06eb8035c604d3aad): no improvement, frame still 0xb8 vs 0xb0. Next step: remove 8 bytes of stack locals so the frame is 0xb0 and mtx lands at sp+0x54, then fix registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797411469.582706,
+  "score_before": 2794,
+  "score_after": 2794,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Profile probe: this saved C scores 502 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1022 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553166.981787,
+  "score_before": 1022,
+  "score_after": 502,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Profile probe: this saved C scores 472 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1022 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748936.204573,
+  "score_before": 1022,
+  "score_after": 472,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best C is the saved draft (rev a6c02f430e0c). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul it scores 502 (96.9%), vs 1022 under the project profile. Measured mismatch: frame 0xb8 vs target 0xb0. Target stores the swc1 temps at 0x84/0x88/0x8c, and its pts/array base is sp+0x54 (mine is sp+0x78). Tried: dropping the `s32 r` local and turning the fv abs into `if (!(fv > 0)) fv = -fv` gave 890, worse. Next step: under ido-5.3 shrink the frame by 8 bytes by changing the mtx/pts local sizes (e.g. make pts a u8 buffer or move count into an s32) before touching the fv branch, since the target's `bc1f` branch form depends on the original `fv1 > 0 ? fv1 : -fv1` shape.",
+  "by": "claude-haiku-60",
+  "created_at": 1797791084.426756,
+  "score_before": 1022,
+  "score_after": 1022
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Improved saved best 1022 -> 827 (rev 2b647c24eb6beedf0e9b, ido-7.1 -O2) and recorded ido-5.3 trials: score 287 under ido-5.3 -O2 (trial 008224394953fb27ae43, 0 structural/opcode/order diffs, all 161 insns exact) and score 257 under ido-5.3 -O3 (trial 0597f97cdd1ebba89c50). Key fixes: (1) u8 i with for-loops gives ido-5.3 andi $t7, $s0, 0xff / move $s0, $t7 in all 3 loops (ido-7.1 always coalesces to andi $s0 / nop); (2) typed Obj struct with Vec3f[6] arrays at 0x140/0x188/0x1D0/0x218/0x260 and u8 count at 0x2A8; (3) dropped tbl local so chanState->tbl[arg0->idx] reloads lw $t5, 4($v0) before emitQuadItemsInRange; (4) declared Vec3f *v; f32 fv; void *pts[5]; f32 mtx[16]; u8 i; u8 count; (or void *pts[6] without fv) to hit exact 0xB0 frame with pts@0x94, mtx@0x54, count@0x52, and mtx[13]=0; mtx[12]=0; mtx[14]=0; order. Remaining 3 diffs under ido-5.3 -O2: (a) $f0/$f2 swapped on arg0->valE0 vs abs(valE0) (invariant across all C abs spellings, -O2/-O3/7.1); (b) &v[2]/&v[3] in $v1/$t0 instead of $t0/$t1 shifting all ~50 downstream $t regs by -1 (-O3 fixes all 50 $t regs to $t0/$t1 but adds 2 move $a2/$a3 insns); (c) spills at 0x38/0x3c (ternary abs) or 0x3c/0x40 (f32 fv) vs target 0x34/0x38. Note: guest-VM compilers (ido-5.3-cxx, ido-6.0-tables4) could not be tested due to guest VM ENOSPC; test rev 2b647c24eb6beedf0e9b (or its void *pts[6] + ternary abs variant) on ido-5.3-cxx / ido-6.0 once VM space is restored.",
+  "by": "manual-ccc1627888404fff",
+  "created_at": 1797892263.970382,
+  "score_before": 1022,
+  "score_after": 827,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Profile probe: this saved C scores 287 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 827 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015077.407367,
+  "score_before": 827,
+  "score_after": 287,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:026385036495cea9dfabf412074b2166e4b4768bc82ecde9dd8527459a6e95d8"
+ },
+ {
+  "function": "func_802073D8",
+  "text": "Profile ido-5.3 -O3 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul gets the saved C to 267 (O2: 287; ido-7.1 827). Only ~10 rows left at O3: (1) float: target loads valE0 in $f2 and abs result in $f0, ours swapped; (2) then-branch pickNearestOfFour args v[2],v[3] computed directly into $a2/$a3 then spilled at 0x34/0x38 and reloaded into $t0/$t1; ours computes in $t0/$t1, moves to $a2/$a3, spill slots at 0x3c/0x40 (two extra ugen temp homes below the spills). Tried without effect: local decl permutations, ternary/temp fv, explicit arg0->out1 args, p2/p3 locals, statement/case order grid (288), -g3, prove_chain all families (267->230 scaffolding only).",
+  "by": "manual-bde29acc40ca4a63",
+  "created_at": 1798034507.848159,
+  "score_before": 827,
+  "score_after": 827
  }
 ]
