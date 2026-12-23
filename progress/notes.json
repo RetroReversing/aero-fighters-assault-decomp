@@ -3555,15 +3555,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9298ca1e7d17fafaf06166638ad65345b996ff0b95a7488754f1b4814175d827"
  },
  {
-  "function": "func_80309F58",
-  "text": "Not matched (best under own profile 2330 historical; my re-tries worse: 3125-4790). Target: arg0 is andi'd to $t6 then moved to $a0 before jal func_8030CEA8 (u8 arg0 copy); after call, lbu arg1 from 0x1F($sp) into $t7; jump table on arg1-1 with sltiu 4 (cases 1..4, default out of range), each case `lui/lbu D_8034 8BBn; and $v1,reg,$v0; andi 0xff into temp; move $v1,temp`; the 4 cases fall to shared return with andi $v0,$v1,0xff. Tried: u8 ret with 4 cases (switch becomes compare chain, 3630); int ret with case 0 + default (table range 0..4 -> sltiu 5, 3125); 4 cases no case 0 (compare chain, 4790). ido-5.3 profile 2220 is not exact either. Next step: find a source form giving a 4-entry jump table with a range 1..4 (e.g. ret declared u8 with (u8) casts on each case plus a case-0 comment-free default), and a u8 copy of arg0 passed to the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796588189.8192132,
-  "score_before": 3360,
-  "score_after": 3125,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
- },
- {
   "function": "maskFlagByMode",
   "text": "Not matched. Target: jal func_8030CEA8(D_8032AA80 as u8) then `slti $at,$v0,0x21; beqz` guard, `or $v1,$v0,$zero` (v kept in v1); lbu arg0 from 0x1B($sp); jump table jtbl_803465F8 with `addiu t7,t6,-1; sltiu $at,t7,4` (cases 1..4 only), each case `lbu Dn; lui $at,Dn; and; sb` read-modify-write on u8 globals D_80348BB1..4, `b` to end. Tried: 4 cases, no case 0 -> compare chain (2715); + default: no change (2715); + case 5 empty -> jump table but sltiu 5 (score 570, best so far, candidate 140f6560bd364f75ae51); (s32)arg0 switch no change. Next step: find a way to get a 4-entry (range 1..4) table, e.g. a case 5 whose body is not an empty break (e.g. a no-op store), or check whether the 5th label is absorbed when it has a different body; then fix the v/m temp (target keeps v in $v1 via `or`, use `s32 v` assigned directly).",
   "by": "api-claude-haiku-5-5-20",
@@ -6738,14 +6729,6 @@
   "created_at": 1796474251.6397629,
   "score_before": 2235,
   "score_after": 1260
- },
- {
-  "function": "func_80309F58",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4192 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5265 under its own settings (the saved C: 2330); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474258.932965,
-  "score_before": 2330,
-  "score_after": 4192
  },
  {
   "function": "func_802086CC",
@@ -13186,14 +13169,6 @@
   "score_after": 65
  },
  {
-  "function": "func_80309F58",
-  "text": "Profile probe: this saved C scores 1925 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796661453.201605,
-  "score_before": 2330,
-  "score_after": 1925
- },
- {
   "function": "func_8030A010",
   "text": "Profile probe: this saved C scores 1925 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -13842,14 +13817,6 @@
   "score_after": 65
  },
  {
-  "function": "func_80309F58",
-  "text": "Profile probe: this saved C scores 1925 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796661453.201605,
-  "score_before": 2330,
-  "score_after": 1925
- },
- {
   "function": "func_8030A010",
   "text": "Profile probe: this saved C scores 1925 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14483,14 +14450,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  },
  {
-  "function": "func_80309F58",
-  "text": "Profile probe: this saved C scores 750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796667604.472012,
-  "score_before": 1835,
-  "score_after": 750
- },
- {
   "function": "parseCommChunkData",
   "text": "Profile probe: this saved C scores 15913 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 17769 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15059,15 +15018,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc9a075c10cfdcd36d6d9129e6c95723f23d3462ace05fef8c3a62b6e21ffa58"
- },
- {
-  "function": "func_80309F58",
-  "text": "Not matched. Target: switch(arg1&0xFF) jump table with 4 entries (cases 1..4 only): addiu idx,a,-1; sltiu at,idx,4; beqz at,default; table jtbl_803465CC has 4 words (80309fd0,80309fb8,80309fa0,80309fe8). Case 0 must NOT be a label (with case 0 the table is 0..4, sltiu 5 \u2014 score 1835 version). Without case 0 (4 cases + default) IDO emits a beq chain (5265). Adding a dummy 'case 5: break;' gives a jump table (1575) but table has 5 entries, sltiu 5, so still wrong. Also the target has `andi $t6,$a0,0xff; move $a0,$t6` (arg0 masked before the call) and the result is `andi $v0,$v1,0xff`. Next step: find how to get a 4-entry jump table from 4 labels (maybe ret/val typed differently, or a default-only path), try cases 1..4 with `default` merged into case 0-less form via `if (arg1 == 0) ...` pre-check.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796673207.352631,
-  "score_before": 1835,
-  "score_after": 1575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
  },
  {
   "function": "maskFlagByMode",
@@ -15887,14 +15837,6 @@
   "score_after": 115
  },
  {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Saved best 1575 kept. Next step: the `case 5: break;` dummy version reaches the jump-table form per the shared switch tip; try it on the saved best and then tune the sltiu immediate. The ido-5.3 profile probe (750) is worth a try_compiler run first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796676266.0989308,
-  "score_before": 1575,
-  "score_after": 1575
- },
- {
   "function": "maskFlagByMode",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Saved best kept. Next step: the case-5 dummy version of the switch (already in the saved candidate) plus a try_compiler run under ido-5.3 to see if the jump-table dispatch appears; then tune the sltiu immediate and the guard order.",
   "by": "api-claude-haiku-5-5-20",
@@ -16414,14 +16356,6 @@
   "score_after": 115
  },
  {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Best saved 1575 under the function's profile. Next step: try_compiler on the saved best with ido-5.3 (score 750 there), then tune the dummy case count so the sltiu immediate matches the 4-entry jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796677926.247905,
-  "score_before": 1575,
-  "score_after": 1575
- },
- {
   "function": "maskFlagByMode",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Saved best 200 (rev from the previous handoff). Target switches on arg0 with cases 1..4 as a jump table (sltiu immediate 4) after a v<0x21 guard; the 4-case form emits a beq chain. Next step: from the saved best, try the ido-5.3 profile with try_compiler, then tune the dummy case count.",
   "by": "api-claude-haiku-5-5-20",
@@ -16789,15 +16723,6 @@
   "created_at": 1796679727.860374,
   "score_before": 115,
   "score_after": 115
- },
- {
-  "function": "func_80309F58",
-  "text": "Not matched. Target uses a 4-entry jump table (sltiu $at,$t8,4), so the dummy case 5 tip gives sltiu 5 and a jtbl mismatch (ours 80309f9c.. vs ROM 80309fd0..). Tried: dummy case 5 break (1730, worse than saved 1575). Target order: andi t6,a0,0xff then move a0,t6 before the jal to func_8030CEA8; the table case bodies load lbu from D_80348BB1..4 with t9/t1/t3/t5 regs; case 4 is lbu (unsigned) in target but our build emits lb. Next step: keep the 4-case switch (no dummy), make case 4 read u8 (D_80348BB4 declared u8[]) and check the register order of the lui/lbu pairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796679741.4890728,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
  },
  {
   "function": "maskFlagByMode",
@@ -23865,15 +23790,6 @@
   "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:430af24c26b5ccf09138ce243ed700081633b620e9ba998cc5838ef92d8cf43b"
  },
  {
-  "function": "func_80309F58",
-  "text": "Not matched. Target: 4-way jump table (sltiu $t8,4 on arg1-1), arg0 masked andi and passed in a0 (andi t6,a0,0xff; move a0,t6) before jal func_8030CEA8, arg1 spilled as u8 at 0x1f($sp), frame 0x18 with ra at 0x14. Jump table in ROM has 5 entries (9fd0,9fb8,9fa0,9fe8,a088) which does not fit a simple 4-case switch; our tables differ in the entries. Tried: u8 types with D_80348BB4 as u8 (2930); arg1&0xFF switch with arg0&0xFF pre-masked (3743, frame 0x20, wrong). Best saved remains 1575 (ido-5.3 gives 750 in an earlier trial). Next step: decide the switch shape first (case count/default placement) from the jump-table entries, then fix the frame size (0x18) by removing the extra temp; try the arg0 andi-then-move form via `u8 t = arg0; val = func_8030CEA8(t);`.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796773244.835951,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
- },
- {
   "function": "maskFlagByMode",
   "text": "Current C (rev 8d98a4005a1c6b384005) scores 270; saved best 200 is from the earlier attempt. Diff: target has `move $v1,$v0` after the v<0x21 guard and uses v1 for the ANDs; target switch is sltiu 4 (jump table of 4 entries), ours has sltiu 5 because of the case 5 dummy. Tried: dropping case 5 (2715, worse: becomes beq chain), `s32 m; m = v;` (no change, 270). Jump-table entries in ROM (jtbl_803465F8: 9fb0 ... ca68) do not match ours, so the case-to-target mapping is also off. Next step: from saved best 200, keep the case 5 dummy, and try making v the and-operand directly (replace `s32 m = v;` with using v in the ANDs) to get the move into v1; check the jump table entries after that.",
   "by": "api-claude-haiku-5-5-20",
@@ -24292,14 +24208,6 @@
   "created_at": 1796774562.976485,
   "score_before": 686,
   "score_after": 686
- },
- {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end cleanly. Start from saved best 1575 (rev 2bc4882dd3f365ef5844). Carry-over: target uses a 4-entry jump table (sltiu on arg1-1); dummy case 5 gave 1730 (worse). Next step: match the table entries and the lbu/andi order in the case bodies.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774566.949069,
-  "score_before": 1575,
-  "score_after": 1575
  },
  {
   "function": "maskFlagByMode",
@@ -24729,15 +24637,6 @@
   "score_before": 696,
   "score_after": 696,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
- },
- {
-  "function": "func_80309F58",
-  "text": "Own profile (ido-7.1 -O2): saved best 1575 (rev 2bc4882) stays best. Findings: ido-5.3 -O2 with the 4 case labels and no `case 0`/`case 5` gives the right sltiu-4 jump table shape (addiu t8,t7,-1; sltiu 4), score 750 under 5.3 (not applied). Under 7.1, removing `case 0:` and dropping case 5 gave 3630 (worse); adding `case 5: break;` gives 2890 but its jump table data (9c,b0,c4,d8,e8) differs from ROM (9fd0,9fb8,9fa0,9fe8), so the case-body/table layout is still wrong. Target masks arg0 into t6 (`andi t6,a0,0xff; move a0,t6`) before jal func_8030CEA8 and the lbu of arg1 is from 0x1f($sp) into t7; our C never reproduces the separate t6 mask. Next step: keep the 4-case switch (no case 5), write arg0 as an explicit u8 temp passed to func_8030CEA8 (e.g. `u8 t = arg0; func_8030CEA8(t)` or `(u8)(arg0 & 0xFF)` with a local), and check the table entries order in the case bodies (target blocks: BB1 at table entry 0 = +0x78).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775719.1988869,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
  },
  {
   "function": "maskFlagByMode",
@@ -31307,14 +31206,6 @@
   "score_after": 686
  },
  {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Saved best 1575 (rev 2bc4882dd3f365ef5844, ido-7.1 -O2). Next step: match the 4-entry jump table and the lbu/andi order in the case bodies; ido-5.3 gives the right sltiu shape (score 750, via try_compiler).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799202.2755032,
-  "score_before": 1575,
-  "score_after": 1575
- },
- {
   "function": "maskFlagByMode",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Saved best 200 (earlier attempt). Current C scores 270. Next step: from the saved best, keep the switch at 4 cases (no case 5) and fix the v < 0x21 guard placement.",
   "by": "api-claude-haiku-5-5-20",
@@ -31651,14 +31542,6 @@
   "score_before": 696,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
- },
- {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: ending on turn/context allowance. Inherited state: saved best 1575 under ido-7.1 -O2; ido-5.3 try_compiler reported 750 (not verified). Next step: compile the ido-5.3 candidate from the brief and check the sltiu-4 jump table shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800455.055962,
-  "score_before": 1575,
-  "score_after": 1575
  },
  {
   "function": "maskFlagByMode",
@@ -32034,15 +31917,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
- },
- {
-  "function": "func_80309F58",
-  "text": "Not matched. Saved best 1575 (rev 2bc4882dd3f365ef5844) stays. Findings this session: target is a 4-entry jump table (addiu t8,t7,-1; sltiu $at,$t8,4; min case 1, max case 4, no case 0 label) with arg1 reloaded as u8 from 0x1f(sp); target masks arg0 before the call (andi t6,a0,0xff; move a0,t6); each case does lbu D_..., and v1, andi 0xff, move v1 (ret = (u8)(x & val)). ido-5.3 with 4 cases gives a beq chain (3335). ido-7.1 with 4 cases and default: break gives 3630 (no jump table). Adding case 5 (ido-5.3 on the previous C) gave 750 with sltiu 5 (wrong immediate). Next step: find a switch shape with exactly 4 real cases that still produces the jump table (try arg1 spilled to a u8 local, or `switch (arg1 & 0xFF)` with `case 0:` merged into default), and mask the call argument (u8)arg0 by declaring arg0 as s32 for the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796801418.739977,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
  },
  {
   "function": "maskFlagByMode",
@@ -40052,14 +39926,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Best stays 1575 under ido-7.1. The ido-5.3 candidate in the brief (score 750) fails to compile as written: D_80348BB2..4 are undeclared in that profile's build, so the extern declarations need checking before judging. Next step: try_compiler with ido-5.3 flags on the brief's C, fix the extern/undefined errors, then compare the jump-table shape (4 cases plus dummy case for the sltiu immediate).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796826674.191539,
-  "score_before": 1575,
-  "score_after": 1575
- },
- {
   "function": "maskFlagByMode",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance used). Start from saved best 200 rather than the 270 C. Keep 4 cases (drop the case-5 label), and place the v < 0x21 guard as the brief describes. Next step: compile the 200 form once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -42305,14 +42171,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Best stays 1575 at 2bc4882dd3f365ef5844 under ido-7.1. Next step: fix the ido-5.3 candidate's undeclared D_80348BB2..4 (extern declarations are missing in that profile build), then judge with try_compiler on ido-5.3 flags; the jump-table dispatch with 4 cases needs the dummy-case trick from the shared knowledge (add a trailing `case 5: break;`, already in the 5.3 candidate).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832192.5096729,
-  "score_before": 1575,
-  "score_after": 1575
- },
- {
   "function": "maskFlagByMode",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Best 270 at 140f6560bd364f75ae51 (saved 200 form is the one to start from, per prior note). Next step: compile the 200 form once and read the first mismatch; target guard is slti $at,$v0,0x21; beqz before the switch with move v1,v0 right after the call.",
   "by": "api-claude-haiku-5-5-20",
@@ -42828,15 +42686,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
- },
- {
-  "function": "func_80309F58",
-  "text": "Best 1575 (rev 2bc4882dd3f365ef5844) stands; 65.7%. Key structure: target switch has sltiu $at,$t8,4 (4 case values 1..4), so the dummy `case 5: break;` in the current C is wrong for this build; removing it (compile_variants) gave 5265, so the removal needs the arg1 switch restructured too, not just deleting the label. Also the jtbl_803465CC data differs (linker diagnostic), so the jump table entries must come from the case set matching the target. Target calls func_8030CEA8 with (arg0 & 0xFF) via andi t6 + move a0,t6, and keeps arg0 in a spill at 0x18; ours uses the u8 parameter directly. Untested next step: pass `(u8)(arg0)` through a temp like `u8 t = arg0;` before the call, and rebuild the switch with cases 1-4 plus default only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796833448.403015,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
  },
  {
   "function": "maskFlagByMode",
@@ -77492,14 +77341,6 @@
   "score_after": 20
  },
  {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending on turn budget. Best 1575 at rev 2bc4882dd3f365ef5844 (ido-7.1). Next step: remove the dummy case 5 and restructure so the switch emits 4 cases (sltiu 4); the ido-5.3 profile needs the D_80348BB2..4 externs declared (they are undefined in that build). The 750 ido-5.3 source in the record is the starting point for try_compiler.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074267.545011,
-  "score_before": 1575,
-  "score_after": 1575
- },
- {
   "function": "maskFlagByMode",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending on turn budget. Best 270 at rev 140f6560bd364f75ae51 (ido-7.1; the saved 200 form is a starting point). Next step: compile the 200 form once and read the first mismatch; the target guard is slti $at,$v0,0x21 with beqz before the switch and move v1,v0 right after the call. Note 4 cases alone give a beq chain; the target needs the jump table (sltiu 4 or 5 per the dummy-case trick).",
   "by": "api-claude-haiku-5-5-20",
@@ -81522,15 +81363,6 @@
   "score_after": 20
  },
  {
-  "function": "func_80309F58",
-  "text": "Not matched. Best stays 1575 (rev 2bc4882dd3f365ef5844, dummy case 5 + default). Target: arg1 loaded from stack (lbu 0x1F), addiu -1, sltiu $at,4, jump table with 5 ROM entries (9fd0,9fb8,9fa0,9fe8,a088 at jtbl_803465CC) with default path zeroing v1 at function start. Without a dummy case, IDO emits a beq chain (score 5265); removing case 5 but keeping default and switch(arg1) also gave 5265; switch(arg1) with default gave 1745 (jtbl data mismatch). Next step: find a switch shape where min case=1 and jump table has 5 entries (try case 0 label plus cases 1..4 with switch on arg1 as u8 and a default that does not write v1, or restructure with an explicit table-like form), then compare the jtbl diagnostic.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080949.708261,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
- },
- {
   "function": "maskFlagByMode",
   "text": "Not matched. Current 270 (rev 8d98a4005a1c6b384005); saved best 200 is older form. Target: call func_8030CEA8 with D_8032AA80, result moved to v1 (move $v1,$v0) before slti $at,$v0,0x21 guard; switch on arg0-1 with sltiu $at,$t7,4 and jump table jtbl_803465F8 (5 ROM entries). Tried this session: 4 cases only -> beq chain (2715); default instead of case 5 -> 2715; case 0 instead of case 5 -> 450 (jtbl diff); switch(arg0&0xFF) with case 5 -> 360. Remaining: target keeps v in v1 (use a v1-allocated copy) and get sltiu 4 with a jump table of 5 entries. Next step: restructure so the table has 4 case targets but IDO still emits the jump table; try arg0 typed s32 or the m copy declared before the call.",
   "by": "api-claude-haiku-5-5-20",
@@ -82125,14 +81957,6 @@
   "created_at": 1797081950.814532,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Inherited state: best 1575 under ido-7.1 at rev 2bc4882dd3f365ef5844; ido-5.3 profile gives 750 with the D_80348BB* externs declared. Next step: under ido-7.1, drop the dummy case 5 and restructure so the switch emits a 4-entry jump table (sltiu 4), per the handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081955.5633001,
-  "score_before": 1575,
-  "score_after": 1575
  },
  {
   "function": "maskFlagByMode",
@@ -86940,14 +86764,6 @@
   "score_after": 8916
  },
  {
-  "function": "func_80309F58",
-  "text": "Profile probe: this saved C scores 750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797105241.0635378,
-  "score_before": 1575,
-  "score_after": 750
- },
- {
   "function": "func_8030A010",
   "text": "Profile probe: this saved C scores 150 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -87676,14 +87492,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33686551733448bde87a8240fefc4d92eaf1a50489039f70ed7658d6655796a8"
  },
  {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 555 with extern u8 D_80348BB4[] (not s8), case 1..4 plus `case 0: default: break;`, ret as u8 (no case 5). Target needs a 4-entry jump table (addiu t8,a,-1; sltiu 4; jtbl_803465CC), but the variant with case 0 emits sltiu 5 and dropping case 0 gives a compare chain (3330). Next step: find a source shape that makes IDO use arg1-1 with range 4, e.g. switch on (arg1-1) or make ret the s32 accumulator with final (u8) cast.",
-  "by": "claude-haiku-61",
-  "created_at": 1797178529.012189,
-  "score_before": 1575,
-  "score_after": 1575
- },
- {
   "function": "allocBlockPoolObj",
   "text": "Same family as func_8031CEA0 (identical shape, constants 0x5A0/0x64/15.0f/0x41700000). Best hand-written form scores 521: frame 0x28 now matches (the `(arg0 != NULL) || ((arg0 = SystemHeap_Malloc(0x5A0)) != NULL)` guard with `void *sp24`), the only remaining difference is the sp24 spill at 0x20 (target 0x24) and reordered float/global loads. `s32 sp24` and `u8*` forms did not move it. Plain `if (arg0 == NULL)` guard gives 1296 (wrong branch layout). Next step: find a local that puts the sp24 spill at 0x24 while keeping frame 0x28 (try a 4-byte local declared before sp24, or moving the arg0+0xF0 computation to after func_8031C3FC).",
   "by": "claude-haiku-60",
@@ -88162,15 +87970,6 @@
   "score_before": 57,
   "score_after": 57,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33686551733448bde87a8240fefc4d92eaf1a50489039f70ed7658d6655796a8"
- },
- {
-  "function": "func_80309F58",
-  "text": "claude-haiku-5-5 session: no match. Under ido-5.3 -O2 the 0..4 switch with `case 0: default:` is best (555). Target jump table is 4 entries indexed by arg1-1: `addiu t8,t7,-1; sltiu $at,t8,4; sll; lui jtbl_803465CC`. Tried: cases 1..4 + default with switch(arg1) (if-chain, 3335); saved candidate recompiled under function profile (3025, the `andi $t6,$a0,0xff` / `move $a0,$t6` prologue differs). Jump-table data also differs from ROM (ROM 80309fd0,80309fb8,80309fa0,80309fe8,...). Next step: find a spelling where IDO emits a 4-entry table at base 1 (the table ROM words point at 0x80309FA0..0x80309FE8 which suggests the case bodies are in a different order than cases 1..4 in source).",
-  "by": "claude-haiku-60",
-  "created_at": 1797180668.084063,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
  },
  {
   "function": "setObjSoundEmitter",
@@ -95279,15 +95078,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0291f08889736957edf48a1e2451d616d8af17aa3eeaa90badb31795abbe5bfc"
  },
  {
-  "function": "func_80309F58",
-  "text": "Saved best 1575 (ido-7.1) still best. This session: the jump-table shape is reached with the 4-case switch on arg1 (`ret = D_x & val` with u8 ret, `return ret;`) and no case 5 (score 3630 with default: break; 2930 with case 5 + default). Target does `andi $t6,a0,0xff; move a0,t6` before the call (arg0 cast), keeps ret in $v1 (`move $v1,$zero`), and its table has 4 entries (sltiu 4). Ours still uses sltiu 5 when case 5 is present and differs in register and branch order when absent. Next step: start from the 1575 saved C; try the cast form `func_8030CEA8((u8)arg0)` in a separate statement and the `and`/`andi` pairing before storing to ret.",
-  "by": "claude-haiku-61",
-  "created_at": 1797329061.057873,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
- },
- {
   "function": "initParticleSlotBlock",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the two prior handoffs (saved 180, best 182 local repairs / 222 patches) already cover the register-allocation swap (i in $a0, 0xFFFF in $v0 in target) and the extra beq before the second loop test. Next step: try writing the second loop as `for (; i != 0x1B; i += 4)` with p2 derived from arg0 directly, to remove the extra compare.",
   "by": "claude-haiku-61",
@@ -95364,14 +95154,6 @@
   "created_at": 1797331046.6306329,
   "score_before": 180,
   "score_after": 180
- },
- {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; the handoff's ido-5.3 candidate (555) was not recompiled. Saved best 1575 stands. Next step: compile the ido-5.3 candidate with try_compiler, and try a 4-entry switch on arg1-1 to match the sltiu 4 jump table.",
-  "by": "claude-haiku-61",
-  "created_at": 1797331047.186907,
-  "score_before": 1575,
-  "score_after": 1575
  },
  {
   "function": "findTableEntryById",
@@ -97677,15 +97459,6 @@
   "score_before": 750,
   "score_after": 612,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c9d90bacb2d40a9473d5f6741370cdb1917d781bcb4f812dcc18281b352c341"
- },
- {
-  "function": "func_80309F58",
-  "text": "claude-haiku-61, this session: no match. Under ido-7.1 (own profile): switch on (arg1-1) with s32 ret -> 5025 (if-chain, no jump table); switch on arg1 cases 1..4 with (u8)arg0 call cast and u8 ret -> 3630 (still if-chain). Handoff's ido-5.3 candidate recompiled -> 5245, not a match. Target's jtbl has 4 entries with range check `addiu t8,t7,-1; sltiu at,t8,4`, but these 4-case switches compile to beq chains. Saved best 1575 stands. Next step: try a switch with an explicit jump-table-triggering shape (e.g. extra dense case 0 folded to default) or accept as blocked on compiler lowering.",
-  "by": "claude-haiku-61",
-  "created_at": 1797367805.658749,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
  },
  {
   "function": "findTableEntryById",
@@ -107271,15 +107044,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:05974a489b70875eceb4f582ced3dedd4847100285be5fe92773ece7fcb17ba6"
  },
  {
-  "function": "func_80309F58",
-  "text": "claude-haiku-61: no match. Target: arg0 and arg1 are both spilled to 0x18/0x1c (s32 params), andi t6=arg0&0xff moved to a0 for the call, then lbu of the arg1 spill at 0x1f (u8 view) drives a jump table on arg1-1 with sltiu 4 (cases 1..4, no case 5). Best candidates: u8 params 4790; s32 params with (u8) casts and switch(arg1&0xFF) with case 5 reached 3165 but still uses the chain not the table (jtbl_803465CC data differs). Note the jtbl data at 0x803465CC does not match the ROM, so table entries (case targets) are likely wrong in the data, not the C. Next step: keep the s32 params and switch((u8)arg1) form, and check the spill order sw a0 before the call.",
-  "by": "claude-haiku-61",
-  "created_at": 1797413944.762081,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
- },
- {
   "function": "maskFlagByMode",
   "text": "claude-haiku-61: near match, not exact. Best 270 (94.1%, rev 8d98a4005a1c6b384005 is the saved C with case 5 present; saved best 200 still stands). Remaining diffs: (1) target switch range check is sltiu 4 (4 table entries, cases 1..4); our case 5 gives sltiu 5, and dropping case 5 (or adding default) makes IDO emit a compare chain (2715). The ROM jtbl_803465F8 has 4 entries, ours 5, so the table itself is the clue. (2) target copies v0 to v1 before the ands (`move $v1,$v0`) and ands use $v1; our ands use $v0. Tried `s32 m; m = v;` (no change). Next step: find a switch shape with exactly 4 table entries and a default that keeps jump-table code (e.g. cases 1..4 with `default:` using the outer if), and try declaring m as a separate s32 after the call so it lands in v1.",
   "by": "claude-haiku-61",
@@ -109863,15 +109627,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
  },
  {
-  "function": "func_80309F58",
-  "text": "Profile probe: this saved C scores 555 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553025.023985,
-  "score_before": 1575,
-  "score_after": 555,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
- },
- {
   "function": "checkDistanceFadeContact",
   "text": "Profile probe: this saved C scores 245 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -110758,15 +110513,6 @@
   "score_before": 1575,
   "score_after": 150,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:544d132f757c20a648d24382d8c9b7e1473885d18b5ed6b98dc30a2656587fa6"
- },
- {
-  "function": "func_80309F58",
-  "text": "Profile probe: this saved C scores 555 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748868.810376,
-  "score_before": 1575,
-  "score_after": 555,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
  },
  {
   "function": "sumMaskedBits",
@@ -121174,22 +120920,6 @@
   "created_at": 1797902600.8792691,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "func_80309F58",
-  "text": "Blocked on guest VM ENOSPC for ido-6.0-tables4. func_80309F58 has a 4-entry jump table (jtbl_803465CC: +0x78/+0x60/+0x48/+0x90 => case 3: D_80348BB1, case 2: D_80348BB2, case 1: D_80348BB3, case 4: D_80348BB4), matching the exact pattern of matched neighbours maskFlagByMode and func_8030C9EC (both matched under ido-6.0-tables4 -O2 -mips2 -G 0 -32 -non_shared -Xcpluscomm -woff 649,838,712). Verified under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul with dummy `case 5: break;` (trial_id=167fb1c3dc8bbbfee920, score 150): 45/46 instructions and all 4 real jump-table entries are byte-identical, with only `sltiu $at, $t8, 4` vs `5` differing. Once ido-6.0-tables4 is available, drop `case 5: break;` from trial 167fb1c3dc8bbbfee920 (using `u8 mask; s32 ret;` and `ret = (u8)(D_80348BBx & mask);`) and run compiler_experiments + suggest on ido-6.0-tables4 for an immediate score 0.",
-  "by": "manual-e3670556d9b943fd",
-  "created_at": 1797904517.656457,
-  "score_before": 1575,
-  "score_after": 1575
- },
- {
-  "function": "func_80309F58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on guest VM ENOSPC for ido-6.0-tables4. func_80309F58 has a 4-entry jump table (jtbl_803465CC: +0x78/+0x60/+0x48/+0x90 => case 3: D_80348BB1, case 2: D_80348BB2, case 1: D_80348BB3, case 4: D_80348BB4), matching the exact pattern of matched neighbours maskFlagByMode and func_8030C9EC (both matched under ido-6.0-tables4 -O2 -mips2 -G 0 -32 -non_shared -Xcpluscomm -woff 649,838,712). Verified under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul with dummy `case 5: break;` (trial_id=167fb1c3dc8bbbfee920, score 150): 45/46 instructions and all 4 real jump-table entries are byte-identical, with only `sltiu $at, $t8, 4` vs `5` differing. Once ido-6.0-tables4 is available, drop `case 5: break;` from trial 167fb1c3dc8bbbfee920 (using `u8 mask; s32 ret;` and `ret = (u8)(D_80348BBx & mask);`) and run compiler_experiments + suggest on ido-6.0-tables4 for an immediate score 0.",
-  "by": "manual-e3670556d9b943fd",
-  "created_at": 1797904517.774924,
-  "score_before": 1575,
-  "score_after": 1575
  },
  {
   "function": "func_8030A010",
@@ -132266,5 +131996,309 @@
   "created_at": 1798025697.321227,
   "score_before": 160,
   "score_after": 160
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Not matched (best under own profile 2330 historical; my re-tries worse: 3125-4790). Target: arg0 is andi'd to $t6 then moved to $a0 before jal func_8030CEA8 (u8 arg0 copy); after call, lbu arg1 from 0x1F($sp) into $t7; jump table on arg1-1 with sltiu 4 (cases 1..4, default out of range), each case `lui/lbu D_8034 8BBn; and $v1,reg,$v0; andi 0xff into temp; move $v1,temp`; the 4 cases fall to shared return with andi $v0,$v1,0xff. Tried: u8 ret with 4 cases (switch becomes compare chain, 3630); int ret with case 0 + default (table range 0..4 -> sltiu 5, 3125); 4 cases no case 0 (compare chain, 4790). ido-5.3 profile 2220 is not exact either. Next step: find a source form giving a 4-entry jump table with a range 1..4 (e.g. ret declared u8 with (u8) casts on each case plus a case-0 comment-free default), and a u8 copy of arg0 passed to the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796588189.8192132,
+  "score_before": 3360,
+  "score_after": 3125,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4192 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5265 under its own settings (the saved C: 2330); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474258.932965,
+  "score_before": 2330,
+  "score_after": 4192
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Profile probe: this saved C scores 1925 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796661453.201605,
+  "score_before": 2330,
+  "score_after": 1925
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Profile probe: this saved C scores 1925 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796661453.201605,
+  "score_before": 2330,
+  "score_after": 1925
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Profile probe: this saved C scores 750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796667604.472012,
+  "score_before": 1835,
+  "score_after": 750
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Not matched. Target: switch(arg1&0xFF) jump table with 4 entries (cases 1..4 only): addiu idx,a,-1; sltiu at,idx,4; beqz at,default; table jtbl_803465CC has 4 words (80309fd0,80309fb8,80309fa0,80309fe8). Case 0 must NOT be a label (with case 0 the table is 0..4, sltiu 5 \u2014 score 1835 version). Without case 0 (4 cases + default) IDO emits a beq chain (5265). Adding a dummy 'case 5: break;' gives a jump table (1575) but table has 5 entries, sltiu 5, so still wrong. Also the target has `andi $t6,$a0,0xff; move $a0,$t6` (arg0 masked before the call) and the result is `andi $v0,$v1,0xff`. Next step: find how to get a 4-entry jump table from 4 labels (maybe ret/val typed differently, or a default-only path), try cases 1..4 with `default` merged into case 0-less form via `if (arg1 == 0) ...` pre-check.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796673207.352631,
+  "score_before": 1835,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Saved best 1575 kept. Next step: the `case 5: break;` dummy version reaches the jump-table form per the shared switch tip; try it on the saved best and then tune the sltiu immediate. The ido-5.3 profile probe (750) is worth a try_compiler run first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796676266.0989308,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Best saved 1575 under the function's profile. Next step: try_compiler on the saved best with ido-5.3 (score 750 there), then tune the dummy case count so the sltiu immediate matches the 4-entry jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796677926.247905,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Not matched. Target uses a 4-entry jump table (sltiu $at,$t8,4), so the dummy case 5 tip gives sltiu 5 and a jtbl mismatch (ours 80309f9c.. vs ROM 80309fd0..). Tried: dummy case 5 break (1730, worse than saved 1575). Target order: andi t6,a0,0xff then move a0,t6 before the jal to func_8030CEA8; the table case bodies load lbu from D_80348BB1..4 with t9/t1/t3/t5 regs; case 4 is lbu (unsigned) in target but our build emits lb. Next step: keep the 4-case switch (no dummy), make case 4 read u8 (D_80348BB4 declared u8[]) and check the register order of the lui/lbu pairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796679741.4890728,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Not matched. Target: 4-way jump table (sltiu $t8,4 on arg1-1), arg0 masked andi and passed in a0 (andi t6,a0,0xff; move a0,t6) before jal func_8030CEA8, arg1 spilled as u8 at 0x1f($sp), frame 0x18 with ra at 0x14. Jump table in ROM has 5 entries (9fd0,9fb8,9fa0,9fe8,a088) which does not fit a simple 4-case switch; our tables differ in the entries. Tried: u8 types with D_80348BB4 as u8 (2930); arg1&0xFF switch with arg0&0xFF pre-masked (3743, frame 0x20, wrong). Best saved remains 1575 (ido-5.3 gives 750 in an earlier trial). Next step: decide the switch shape first (case count/default placement) from the jump-table entries, then fix the frame size (0x18) by removing the extra temp; try the arg0 andi-then-move form via `u8 t = arg0; val = func_8030CEA8(t);`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796773244.835951,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end cleanly. Start from saved best 1575 (rev 2bc4882dd3f365ef5844). Carry-over: target uses a 4-entry jump table (sltiu on arg1-1); dummy case 5 gave 1730 (worse). Next step: match the table entries and the lbu/andi order in the case bodies.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774566.949069,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Own profile (ido-7.1 -O2): saved best 1575 (rev 2bc4882) stays best. Findings: ido-5.3 -O2 with the 4 case labels and no `case 0`/`case 5` gives the right sltiu-4 jump table shape (addiu t8,t7,-1; sltiu 4), score 750 under 5.3 (not applied). Under 7.1, removing `case 0:` and dropping case 5 gave 3630 (worse); adding `case 5: break;` gives 2890 but its jump table data (9c,b0,c4,d8,e8) differs from ROM (9fd0,9fb8,9fa0,9fe8), so the case-body/table layout is still wrong. Target masks arg0 into t6 (`andi t6,a0,0xff; move a0,t6`) before jal func_8030CEA8 and the lbu of arg1 is from 0x1f($sp) into t7; our C never reproduces the separate t6 mask. Next step: keep the 4-case switch (no case 5), write arg0 as an explicit u8 temp passed to func_8030CEA8 (e.g. `u8 t = arg0; func_8030CEA8(t)` or `(u8)(arg0 & 0xFF)` with a local), and check the table entries order in the case bodies (target blocks: BB1 at table entry 0 = +0x78).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775719.1988869,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Saved best 1575 (rev 2bc4882dd3f365ef5844, ido-7.1 -O2). Next step: match the 4-entry jump table and the lbu/andi order in the case bodies; ido-5.3 gives the right sltiu shape (score 750, via try_compiler).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799202.2755032,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: ending on turn/context allowance. Inherited state: saved best 1575 under ido-7.1 -O2; ido-5.3 try_compiler reported 750 (not verified). Next step: compile the ido-5.3 candidate from the brief and check the sltiu-4 jump table shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800455.055962,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Not matched. Saved best 1575 (rev 2bc4882dd3f365ef5844) stays. Findings this session: target is a 4-entry jump table (addiu t8,t7,-1; sltiu $at,$t8,4; min case 1, max case 4, no case 0 label) with arg1 reloaded as u8 from 0x1f(sp); target masks arg0 before the call (andi t6,a0,0xff; move a0,t6); each case does lbu D_..., and v1, andi 0xff, move v1 (ret = (u8)(x & val)). ido-5.3 with 4 cases gives a beq chain (3335). ido-7.1 with 4 cases and default: break gives 3630 (no jump table). Adding case 5 (ido-5.3 on the previous C) gave 750 with sltiu 5 (wrong immediate). Next step: find a switch shape with exactly 4 real cases that still produces the jump table (try arg1 spilled to a u8 local, or `switch (arg1 & 0xFF)` with `case 0:` merged into default), and mask the call argument (u8)arg0 by declaring arg0 as s32 for the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796801418.739977,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Best stays 1575 under ido-7.1. The ido-5.3 candidate in the brief (score 750) fails to compile as written: D_80348BB2..4 are undeclared in that profile's build, so the extern declarations need checking before judging. Next step: try_compiler with ido-5.3 flags on the brief's C, fix the extern/undefined errors, then compare the jump-table shape (4 cases plus dummy case for the sltiu immediate).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796826674.191539,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Best stays 1575 at 2bc4882dd3f365ef5844 under ido-7.1. Next step: fix the ido-5.3 candidate's undeclared D_80348BB2..4 (extern declarations are missing in that profile build), then judge with try_compiler on ido-5.3 flags; the jump-table dispatch with 4 cases needs the dummy-case trick from the shared knowledge (add a trailing `case 5: break;`, already in the 5.3 candidate).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832192.5096729,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Best 1575 (rev 2bc4882dd3f365ef5844) stands; 65.7%. Key structure: target switch has sltiu $at,$t8,4 (4 case values 1..4), so the dummy `case 5: break;` in the current C is wrong for this build; removing it (compile_variants) gave 5265, so the removal needs the arg1 switch restructured too, not just deleting the label. Also the jtbl_803465CC data differs (linker diagnostic), so the jump table entries must come from the case set matching the target. Target calls func_8030CEA8 with (arg0 & 0xFF) via andi t6 + move a0,t6, and keeps arg0 in a spill at 0x18; ours uses the u8 parameter directly. Untested next step: pass `(u8)(arg0)` through a temp like `u8 t = arg0;` before the call, and rebuild the switch with cases 1-4 plus default only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796833448.403015,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending on turn budget. Best 1575 at rev 2bc4882dd3f365ef5844 (ido-7.1). Next step: remove the dummy case 5 and restructure so the switch emits 4 cases (sltiu 4); the ido-5.3 profile needs the D_80348BB2..4 externs declared (they are undefined in that build). The 750 ido-5.3 source in the record is the starting point for try_compiler.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074267.545011,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Not matched. Best stays 1575 (rev 2bc4882dd3f365ef5844, dummy case 5 + default). Target: arg1 loaded from stack (lbu 0x1F), addiu -1, sltiu $at,4, jump table with 5 ROM entries (9fd0,9fb8,9fa0,9fe8,a088 at jtbl_803465CC) with default path zeroing v1 at function start. Without a dummy case, IDO emits a beq chain (score 5265); removing case 5 but keeping default and switch(arg1) also gave 5265; switch(arg1) with default gave 1745 (jtbl data mismatch). Next step: find a switch shape where min case=1 and jump table has 5 entries (try case 0 label plus cases 1..4 with switch on arg1 as u8 and a default that does not write v1, or restructure with an explicit table-like form), then compare the jtbl diagnostic.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080949.708261,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Inherited state: best 1575 under ido-7.1 at rev 2bc4882dd3f365ef5844; ido-5.3 profile gives 750 with the D_80348BB* externs declared. Next step: under ido-7.1, drop the dummy case 5 and restructure so the switch emits a 4-entry jump table (sltiu 4), per the handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081955.5633001,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Profile probe: this saved C scores 750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797105241.0635378,
+  "score_before": 1575,
+  "score_after": 750
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 555 with extern u8 D_80348BB4[] (not s8), case 1..4 plus `case 0: default: break;`, ret as u8 (no case 5). Target needs a 4-entry jump table (addiu t8,a,-1; sltiu 4; jtbl_803465CC), but the variant with case 0 emits sltiu 5 and dropping case 0 gives a compare chain (3330). Next step: find a source shape that makes IDO use arg1-1 with range 4, e.g. switch on (arg1-1) or make ret the s32 accumulator with final (u8) cast.",
+  "by": "claude-haiku-61",
+  "created_at": 1797178529.012189,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "claude-haiku-5-5 session: no match. Under ido-5.3 -O2 the 0..4 switch with `case 0: default:` is best (555). Target jump table is 4 entries indexed by arg1-1: `addiu t8,t7,-1; sltiu $at,t8,4; sll; lui jtbl_803465CC`. Tried: cases 1..4 + default with switch(arg1) (if-chain, 3335); saved candidate recompiled under function profile (3025, the `andi $t6,$a0,0xff` / `move $a0,$t6` prologue differs). Jump-table data also differs from ROM (ROM 80309fd0,80309fb8,80309fa0,80309fe8,...). Next step: find a spelling where IDO emits a 4-entry table at base 1 (the table ROM words point at 0x80309FA0..0x80309FE8 which suggests the case bodies are in a different order than cases 1..4 in source).",
+  "by": "claude-haiku-60",
+  "created_at": 1797180668.084063,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Saved best 1575 (ido-7.1) still best. This session: the jump-table shape is reached with the 4-case switch on arg1 (`ret = D_x & val` with u8 ret, `return ret;`) and no case 5 (score 3630 with default: break; 2930 with case 5 + default). Target does `andi $t6,a0,0xff; move a0,t6` before the call (arg0 cast), keeps ret in $v1 (`move $v1,$zero`), and its table has 4 entries (sltiu 4). Ours still uses sltiu 5 when case 5 is present and differs in register and branch order when absent. Next step: start from the 1575 saved C; try the cast form `func_8030CEA8((u8)arg0)` in a separate statement and the `and`/`andi` pairing before storing to ret.",
+  "by": "claude-haiku-61",
+  "created_at": 1797329061.057873,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; the handoff's ido-5.3 candidate (555) was not recompiled. Saved best 1575 stands. Next step: compile the ido-5.3 candidate with try_compiler, and try a 4-entry switch on arg1-1 to match the sltiu 4 jump table.",
+  "by": "claude-haiku-61",
+  "created_at": 1797331047.186907,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "claude-haiku-61, this session: no match. Under ido-7.1 (own profile): switch on (arg1-1) with s32 ret -> 5025 (if-chain, no jump table); switch on arg1 cases 1..4 with (u8)arg0 call cast and u8 ret -> 3630 (still if-chain). Handoff's ido-5.3 candidate recompiled -> 5245, not a match. Target's jtbl has 4 entries with range check `addiu t8,t7,-1; sltiu at,t8,4`, but these 4-case switches compile to beq chains. Saved best 1575 stands. Next step: try a switch with an explicit jump-table-triggering shape (e.g. extra dense case 0 folded to default) or accept as blocked on compiler lowering.",
+  "by": "claude-haiku-61",
+  "created_at": 1797367805.658749,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "claude-haiku-61: no match. Target: arg0 and arg1 are both spilled to 0x18/0x1c (s32 params), andi t6=arg0&0xff moved to a0 for the call, then lbu of the arg1 spill at 0x1f (u8 view) drives a jump table on arg1-1 with sltiu 4 (cases 1..4, no case 5). Best candidates: u8 params 4790; s32 params with (u8) casts and switch(arg1&0xFF) with case 5 reached 3165 but still uses the chain not the table (jtbl_803465CC data differs). Note the jtbl data at 0x803465CC does not match the ROM, so table entries (case targets) are likely wrong in the data, not the C. Next step: keep the s32 params and switch((u8)arg1) form, and check the spill order sw a0 before the call.",
+  "by": "claude-haiku-61",
+  "created_at": 1797413944.762081,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Profile probe: this saved C scores 555 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553025.023985,
+  "score_before": 1575,
+  "score_after": 555,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Profile probe: this saved C scores 555 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748868.810376,
+  "score_before": 1575,
+  "score_after": 555,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Blocked on guest VM ENOSPC for ido-6.0-tables4. func_80309F58 has a 4-entry jump table (jtbl_803465CC: +0x78/+0x60/+0x48/+0x90 => case 3: D_80348BB1, case 2: D_80348BB2, case 1: D_80348BB3, case 4: D_80348BB4), matching the exact pattern of matched neighbours maskFlagByMode and func_8030C9EC (both matched under ido-6.0-tables4 -O2 -mips2 -G 0 -32 -non_shared -Xcpluscomm -woff 649,838,712). Verified under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul with dummy `case 5: break;` (trial_id=167fb1c3dc8bbbfee920, score 150): 45/46 instructions and all 4 real jump-table entries are byte-identical, with only `sltiu $at, $t8, 4` vs `5` differing. Once ido-6.0-tables4 is available, drop `case 5: break;` from trial 167fb1c3dc8bbbfee920 (using `u8 mask; s32 ret;` and `ret = (u8)(D_80348BBx & mask);`) and run compiler_experiments + suggest on ido-6.0-tables4 for an immediate score 0.",
+  "by": "manual-e3670556d9b943fd",
+  "created_at": 1797904517.656457,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on guest VM ENOSPC for ido-6.0-tables4. func_80309F58 has a 4-entry jump table (jtbl_803465CC: +0x78/+0x60/+0x48/+0x90 => case 3: D_80348BB1, case 2: D_80348BB2, case 1: D_80348BB3, case 4: D_80348BB4), matching the exact pattern of matched neighbours maskFlagByMode and func_8030C9EC (both matched under ido-6.0-tables4 -O2 -mips2 -G 0 -32 -non_shared -Xcpluscomm -woff 649,838,712). Verified under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul with dummy `case 5: break;` (trial_id=167fb1c3dc8bbbfee920, score 150): 45/46 instructions and all 4 real jump-table entries are byte-identical, with only `sltiu $at, $t8, 4` vs `5` differing. Once ido-6.0-tables4 is available, drop `case 5: break;` from trial 167fb1c3dc8bbbfee920 (using `u8 mask; s32 ret;` and `ret = (u8)(D_80348BBx & mask);`) and run compiler_experiments + suggest on ido-6.0-tables4 for an immediate score 0.",
+  "by": "manual-e3670556d9b943fd",
+  "created_at": 1797904517.774924,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] needs a 4-entry jump table (sltiu 4); only ido-6.0-tables4 can (VM, ENOSPC) per docs/learnings/finding/ido-four-case-switch-never-a-jump-table.md. Skipped.",
+  "by": "manual-8fc38f4824d64ec5",
+  "created_at": 1797992685.144034,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] aero-s29: target has sltiu $at,$t8,4 (4-entry jump table, ido-6.0-tables4 blocked); skipped",
+  "by": "manual-0b14dcf2d4574933",
+  "created_at": 1797993747.209183,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "func_80309F58",
+  "text": "Profile probe: this saved C scores 150 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015065.12537,
+  "score_before": 1575,
+  "score_after": 150,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
+ },
+ {
+  "function": "func_80309F58",
+  "text": "aero-s41: EXACT (0, byte-identical incl. jump table) under ido-5.3-tables4 (PR #8572, not merged/installed in the app yet) flags -O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul, judged locally with fast_judge in a scratch toolchains root. Source: u8 getModeMask(u8) extern; s32 val = getModeMask(arg0); s32 ret = 0; switch (arg1) { case 3: ret = D_80348BB1[0] & val; ret = (u8)ret; break; case 2: BB2 same; case 1: BB3 same; case 4: BB4 same; } return (u8)ret; (source case order 3,2,1,4 gives the jump table order; u8 externs). Apply with suggest(trial_id) once ido-5.3-tables4 is available. Not recorded in the app.",
+  "by": "manual-f4e889d70a4e4fac",
+  "created_at": 1798025784.080566,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
  }
 ]
