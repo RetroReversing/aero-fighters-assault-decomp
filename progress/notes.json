@@ -9514,15 +9514,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c537845e0ee4b7c304e3cdc3b393129f53afe623d5d16b352e97f82227b0b6e"
  },
  {
-  "function": "func_802F5FF0",
-  "text": "Best score 963 (revision 51ac4014c2823f2d5b68). Progress: frame 0x30 now matches with `s32 sp24[2];` (8 bytes); externs D_80328870/D_80348234 declared `volatile s32` (this made the reload-after-store pattern appear; 1218 -> 963). Remaining: (1) stack: mine places sp24 at sp+0x28, target at sp+0x24 (all 4 sp24 refs off by 4); adding pad_x before/after sp24 gave 970 (worse). (2) target stores D_80328870 via `lui $at,%hi; sw $t7,%lo(at)` while reading through v1 = &D_80328870 (lui/addiu v1 computed once); mine stores through (v1). Also second block uses D_80348234 similarly. Next step: try `s32 sp24[2]` replaced by a struct/array with different alignment, or write the store as `*(volatile s32 *)&D_80328870 = ...` style, or try the 0x0 offset `temp_v0` ordering. Note the m2c `var_a2 = (s32)&D_80328870` is a wrong reading: the compare uses the loaded value.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796646804.1155999,
-  "score_before": 415,
-  "score_after": 415,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
- },
- {
   "function": "fireMountedWeapon",
   "text": "Best score 909 (revision c9ffbfdfe14715ab9b99). Structure: sp4C = f32[16] matrix (mtx4Identity target, translation at sp4C[12..14] swapped with sp3C[0..2]); sp3C[3] holds s32 temp_v0 (use *(s32*)&sp3C[3]); 600.0f/3.0f/100.0f/5.0f/10.0f/1.0f/0.5f float constants; arg1 f32 stored to arg0+0xF4. Frame now 0xA8 matches with a leading `f32 padA[4];`. Remaining: the local placement: target spA0 (s32 out-param for func_802AD4E8/802C47CC) at sp+0xA0 and sp98/sp90 at 0x98/0x90; mine has spA0 at 0x8C. Reordering spA0/sp98/sp90 around padA gave 909-1191 (worse). Also the order of the float loads: target loads arg0+0x104 before the sp98 load (lwc1 f18,0x98 after lwc1 f4 etc.), mine reversed the add operands; try writing `*(f32 *)((s8 *)arg0 + 0x104) + sp98` instead. Next step: try spA0 declared as f32/unsigned long, or moving sp98/sp90 into one f32 array sp90[2] (sp90 at 0x90, sp98 at 0x98 = adjacent words).",
   "by": "api-claude-haiku-5-5-20",
@@ -19904,15 +19895,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c537845e0ee4b7c304e3cdc3b393129f53afe623d5d16b352e97f82227b0b6e"
  },
  {
-  "function": "func_802F5FF0",
-  "text": "Not matched. Best rechecked score 1085 (revision 08728e11df5e1610d654, the m2c-based source; saved-best label 415 is historical). Main mismatch: frame 0x38 vs target 0x30. Target: sw ra at 0x14(sp), sp24 at sp+0x24, arg0 spilled to 0x30(sp). Tried: sp24 as s32[2]/[3]/[4], f64, extra pad arrays (s32 pad[2]/[3]) before sp24, volatile externs D_80328870/D_80348234 (score 1085 or worse, 1135-1335 with the &sp24 pointer edits). Frame size never changed with any local declaration, so the extra 8 bytes come from elsewhere (possibly the f64 call to func_8021E6EC or the 0x457 handling). try_local_repairs (stack_padding, spill_normalization) found nothing applicable. Next step: test a source without the __repair_constant/var_a2 temporaries (write D_80328870 += 0x457 directly and compare frame), or check whether a single-use temp in the if-block changes the frame to 0x30.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796692753.059649,
-  "score_before": 415,
-  "score_after": 415,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
- },
- {
   "function": "fireMountedWeapon",
   "text": "Not matched. Best rechecked score 844 at revision 24ae54c6abfe327a967e (duplicate `extern f32 D_80341B14;` line lowered it from 1191). Remaining: stack layout. Target: spA0 at sp+0xA0, sp98 at 0x98, sp90 at 0x90, a2=sp+0xa0 for func_802AD4E8 arg; ours has spA0 at 0x8c, sp98 at 0x94, sp90 at 0x90. Tried reorderings of the padA[4]/sp98/sp90/spA0 block (scores 846-1126, worse), padA moved after temp_v0 or after sp4C (857-997, worse). Next step: find a declaration order that puts spA0 at 0xA0 and sp98 at 0x98 (try padding of 0x14 bytes between sp90 and spA0, e.g. f32 pad[5] placed right after sp90), then fix the lwc1 operand order (target loads sp98/sp90 before the 0x104/0x108 field loads).",
   "by": "api-claude-haiku-5-5-20",
@@ -28262,14 +28244,6 @@
   "created_at": 1796783877.496877,
   "score_before": 33,
   "score_after": 33
- },
- {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Prior notes: best 963 at rev 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 matching target; externs D_80328870/D_80348234 as volatile s32 helped). Remaining: sp24 sits at sp+0x28 vs target sp+0x24, and D_80328870 store order differs. Next step: start from 51ac4014c2823f2d5b68 and move the 8-byte sp24 declaration or the arg0 spill to shift it by 4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783897.6259289,
-  "score_before": 415,
-  "score_after": 415
  },
  {
   "function": "fireMountedWeapon",
@@ -37091,14 +37065,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
  },
  {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no new compile. Prior handoff stands: best revision 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 like target). Next step: start from 51ac4014c2823f2d5b68 and fix sp24 placement (sp+0x28 vs target sp+0x24) and D_80328870 store order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810142.831061,
-  "score_before": 415,
-  "score_after": 415
- },
- {
   "function": "fireMountedWeapon",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile. Next step: start from 24ae54c6abfe327a967e (844), fix stack layout: spA0 should sit at sp+0xA0 (ours 0x8c), sp98 at 0x98 (ours 0x94), sp90 at 0x90.",
   "by": "api-claude-haiku-5-5-20",
@@ -37375,14 +37341,6 @@
   "score_before": 33,
   "score_after": 33,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c537845e0ee4b7c304e3cdc3b393129f53afe623d5d16b352e97f82227b0b6e"
- },
- {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). The current candidate 08728e11 is a messy repair-record draft, not the best. Previous notes point to rev 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 like target; volatile s32 externs D_80328870/D_80348234 helped). Remaining: sp24 at sp+0x28 vs target sp+0x24, and D_80328870 store order. Next step: start from 51ac4014c2823f2d5b68, confirm its score with compile_patch, then move sp24 to sp+0x24 by declaring it before the other local.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811075.0906081,
-  "score_before": 415,
-  "score_after": 415
  },
  {
   "function": "fireMountedWeapon",
@@ -37755,14 +37713,6 @@
   "score_before": 856,
   "score_after": 856,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf044d05bf8672ef210106b80d0e6452cb55d4e1ddd084baaa200af9522a6edb"
- },
- {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Carries prior handoff: start from rev 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 like target; volatile s32 externs D_80328870/D_80348234 helped). Remaining: sp24 at sp+0x28 vs target sp+0x24, and D_80328870 store order. Next step: start from 51ac4014c2823f2d5b68 and fix sp24 placement first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796811988.813231,
-  "score_before": 415,
-  "score_after": 415
  },
  {
   "function": "findPoolObjectByKind",
@@ -47048,15 +46998,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c537845e0ee4b7c304e3cdc3b393129f53afe623d5d16b352e97f82227b0b6e"
  },
  {
-  "function": "func_802F5FF0",
-  "text": "Not matched. Best measured source: rev 6a039df08202b17c742f (score 978, sp24 as s32[2]). Remaining: sp24 lands at sp+0x28 (target sp+0x24) for every array/scalar/reorder variant tried (s32[1], s32[2] moved after var_a2/temp_v0, u8[8], &sp24 forms: all 978 or worse). Frame is 0x30 at 978. The variant with the do-while/old-add-sum temp block (rev 675f69aa, score 355) fixes nothing structurally and grows the frame to 0x40, so it is not the base to continue from. Also the arg0->0x1D0/0x1D4 load order is swapped (target loads 0x1D0 into t5 first, 0x1D4 into t4, then addu t4,t5). Next step: try a sp24 declared as a scalar s32 placed after the arg-field temp_v0 with temp_v0 declared inside a block, to shift sp24 down 4 bytes; or check whether the extra 4-byte slot at 0x24 is a temp from the D_80328870 += path.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836858.374885,
-  "score_before": 415,
-  "score_after": 355,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
- },
- {
   "function": "updateTimedEffectPose",
   "text": "Best score 10 (rev 2e878cb4a7d9ea590df1, or equal 69f9909fd02d323b0f17 with a `f32 k240` local set to 240.0f right before the call). Still two register rows: the target loads 240.0f (lui/mtc1 into $f18) before lwc1 of field 0xC8 into $f4; ours has them swapped. Tried, all worse or equal: explicit temp for field before the call (235), temp_fv0 field load + k240 (235), commuted product (235), local-repair families (best still 10, others 24-253). Next step: try moving the func_802C5150 call or the 240 literal into a separate statement before the sp40 call, or try a `static const f32` constant.",
   "by": "api-claude-haiku-5-5-20",
@@ -49189,14 +49130,6 @@
   "score_before": 33,
   "score_after": 33,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c537845e0ee4b7c304e3cdc3b393129f53afe623d5d16b352e97f82227b0b6e"
- },
- {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Start from the handoff's best (rev 6a039df08202b17c742f, score 978 with sp24 as s32[2]) or the saved best 355 (rev 675f69aac1ee3c1d8e9e). Next step: fix sp24 at sp+0x28 vs target sp+0x24 by trying the arg-order/stack-slot repair families.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840847.6439328,
-  "score_before": 355,
-  "score_after": 355
  },
  {
   "function": "updateTimedEffectPose",
@@ -54171,14 +54104,6 @@
   "score_after": 472
  },
  {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved best 355 stands per history (earlier note said 415; check). Previous notes suggest starting from rev 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 like target; volatile s32 externs D_80328870/D_80348234 helped). Remaining: sp24 at sp+0x28 vs target sp+0x24, and D_80328870 store order. Next step: start from 51ac4014c2823f2d5b68 and fix the sp24 offset by moving its declaration relative to var_a2/temp_v0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851840.43312,
-  "score_before": 330,
-  "score_after": 330
- },
- {
   "function": "func_802FEBD4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Best stays rev 46e2e90963e9bf9d3e2e (score 4990). Target frame is 0x58 with sp34 at 0x34 and only s0 saved; ours is 0x30 and saves s1. Next step: restructure the byte stores so each recomputes arg0+0x7FFF (addiu $at,$a0,0x7fff; sb 0x1B2B($at)) as the target does, then re-check the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -58893,14 +58818,6 @@
   "score_after": 33
  },
  {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context nearly used, no compile. Best saved 355 (per history) stays. Carry the prior handoff: start from rev 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 like target; volatile s32 externs D_80328870/D_80348234 helped). Remaining: sp24 at sp+0x28 vs target sp+0x24, and D_80328870 store order. Next step: from 51ac4014c2823f2d5b68, shift the sp24 array offset by -4 (e.g. declare an s32 pad before sp24) and judge with compile_patch before touching the D_80328870 store order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796868388.467124,
-  "score_before": 330,
-  "score_after": 330
- },
- {
   "function": "func_802FEBD4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context nearly used, no compile. Best saved 4990 (rev 46e2e90963e9bf9d3e2e) stays; a 5555 variant was judged earlier. Target frame 0x58 with sp34 at 0x34 and only s0 saved; ours is 0x30 and saves s1. Next step: from 46e2e90963e9bf9d3e2e, rewrite the byte stores so each recomputes arg0+0x7FFF (p = arg0 + 0x7FFF per store, as the target does with addiu $at,$a0,0x7fff; sb 0x1B2B($at)) and judge the frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -59186,14 +59103,6 @@
   "created_at": 1796869287.439252,
   "score_before": 320,
   "score_after": 320
- },
- {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Nothing compiled this claim (ending for capacity). Best saved is rev 51ac4014c2823f2d5b68 (score 355 per history; check get_candidate saved_best). Sp24 as s32[2] gives frame 0x30 like the target, and volatile s32 externs D_80328870/D_80348234 helped. Remaining: sp24 sits at sp+0x28 vs target sp+0x24, and the D_80328870 store order differs. Next step: from the saved best, move sp24 down to offset 0x24 (e.g. declare it before the other locals), then compile once to see whether the D_80328870 store order follows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796869310.614898,
-  "score_before": 330,
-  "score_after": 330
  },
  {
   "function": "buildEulerRotMtx",
@@ -68740,14 +68649,6 @@
   "score_after": 33
  },
  {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Start from saved best rev 51ac4014c2823f2d5b68 (saved score 355; the current candidate 4034b80c6909d2812777 is the draft). sp24 as s32[2] gives frame 0x30 like the target; volatile s32 externs D_80328870/D_80348234 helped. Remaining: sp24 sits at sp+0x28 vs target sp+0x24, and the D_80328870 store order differs. Next step: from saved best, swap the 0x1D0/0x1D4 reads so the D_80348234 path loads first, and check the sp24 offset.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797007912.155888,
-  "score_before": 330,
-  "score_after": 330
- },
- {
   "function": "func_802FEBD4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Best saved 4990 (rev 46e2e90963e9bf9d3e2e); a 5555 variant was judged earlier. Target frame is 0x58 with sp34 at 0x34 and only s0 saved; ours is 0x30 and saves s1. Next step: from 46e2e90963e9bf9d3e2e, restructure the byte stores so each recomputes arg0+0x7FFF (addiu $at,$a0,0x7fff; sb 0x1B2B($at)) as the target does, then re-check the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -71873,14 +71774,6 @@
   "score_after": 1992
  },
  {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (capacity nearly used); no compile. Start from saved best rev 51ac4014c2823f2d5b68 (score 355), not the current draft 4034b80c6909d2812777 (330 per its note). sp24 as s32[2] gives frame 0x30 like the target, and volatile s32 externs D_80328870/D_80348234 helped. Remaining: sp24 sits at sp+0x28 vs target sp+0x24, and the D_80328870 store order differs. Next step: from the saved best, remove the nested do-while(0) wrappers and test the D_80328870 read-modify-write as a single statement to fix the store order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016354.071896,
-  "score_before": 330,
-  "score_after": 330
- },
- {
   "function": "func_802FEBD4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (capacity nearly used); no compile. Saved best 46e2e90963e9bf9d3e2e scores 4990 (a 5555 variant was judged earlier). Target frame is 0x58 with sp34 at 0x34 and only s0 saved; ours is 0x30 and saves s1. Next step: from 46e2e90963e9bf9d3e2e, rewrite the byte stores so each recomputes arg0+0x7FFF instead of sharing p, and check whether sp34[7] needs to be declared as a larger local so the frame reaches 0x58.",
   "by": "api-claude-haiku-5-5-20",
@@ -72294,14 +72187,6 @@
   "created_at": 1797017346.387657,
   "score_before": 33,
   "score_after": 33
- },
- {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used); no compile on this claim. Start from saved best rev 51ac4014c2823f2d5b68 (saved score 355), not the draft 4034b80c6909d2812777. Per the prior handoff: sp24 as s32[2] gives the 0x30 frame; volatile s32 externs D_80328870/D_80348234 helped. Next step: from the saved best, check the sp24 offset (target sp+0x2x vs ours sp+0x28) and the do-while(0) nesting that generates the D_80328870 read/write sequence.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797017357.222815,
-  "score_before": 330,
-  "score_after": 330
  },
  {
   "function": "func_802FEBD4",
@@ -83546,14 +83431,6 @@
   "score_after": 33
  },
  {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session effort budget, no compile. Start from the saved best rev 51ac4014c2823f2d5b68 (score 355), not the current draft 4034b80c6909d2812777. Per the prior handoff, sp24 as s32[2] gives frame 0x30 like the target, and volatile s32 externs D_80328870/D_80348234 helped. Next step: from the saved best, check the sp24 stack slot offset (ours sp+0x28, target sp+0x2C-ish) by moving sp24 relative to the volatile externs, then re-measure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076483.6462421,
-  "score_before": 330,
-  "score_after": 330
- },
- {
   "function": "fireMountedWeapon",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session effort budget (no new compile). Saved best rev 27e950dd8f332939fcd0 (score 844; the claimed candidate 07a08f6eb4d0c0520433 measured 844 too). Remaining diff is stack layout: target spA0 at 0xA0, sp98 at 0x98, sp90 at 0x90, frame 0xA8; ours 4 bytes lower, frame 0x98, so arg loads and the lwc1 operand order for sp98/sp90 flip. Padding experiments (padA[4], padX/padY) plateaued at 846-848. Next step: declare the f32 pair sp98/sp90 after the sp4C/sp3C arrays (or make sp3C[4] into a 0x14-sized block) so spA0 lands at 0xA0 and check the frame reaches 0xA8.",
   "by": "api-claude-haiku-5-5-20",
@@ -89444,15 +89321,6 @@
   "score_after": 33
  },
  {
-  "function": "func_802F5FF0",
-  "text": "Not matched. Session effort budget is low. I compiled one variant that removed the do{...}while(0) wrappers from the D_80328870 read/modify/write block; it scored 1005, worse than the saved best 330. Target keeps the D_80328870 address in $v1 and reuses it for the store, with the store address built via lui $at. Start from saved_best (rev 51ac4014c2823f2d5b68), not the draft. Next step: keep the nested do-while structure from saved_best, and try try_local_repairs on it to fix the register ordering (scratch_role_reuse, parameter_carriers).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085960.922582,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
- },
- {
   "function": "drawEraseSaveConfirm",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget is nearly used, so I stopped before any compile. The inherited draft does not build as-is: D_803272A8, D_803272C4 and D_8032727C are declared char[] but used as pointers, and sp44 is read uninitialised in the loop guard. Next step: declare D_803272A8 and D_803272C4 as extern void *, make D_8032727C an extern s32 * (or void *), initialise sp44 from the target's 0x44($sp) load, then compile once and check the diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -89897,14 +89765,6 @@
   "created_at": 1797086935.307698,
   "score_before": 33,
   "score_after": 33
- },
- {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget); no compile on this claim. Start from the saved best rev 51ac4014c2823f2d5b68 (score 355), not the current draft 4034b80c6909d2812777. Per the prior handoff, sp24 as s32[2] gives frame 0x30 like the target, and volatile s32 externs D_80328870/D_80348234 helped. Next step: from the saved best, keep the nested do{}while(0) read-modify-write of D_80328870 and make the store reuse the address held in $v1 (target builds the store address via lui $at), then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086946.3022861,
-  "score_before": 330,
-  "score_after": 330
  },
  {
   "function": "fireMountedWeapon",
@@ -95351,15 +95211,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03ecd5b88a4f4f7ba08e7b4baf9e944ab751c42e6dcfc1dc03a1b6e381ab7f8d"
  },
  {
-  "function": "func_802F5FF0",
-  "text": "Not matched after 4 compiles and one try_local_repairs batch (no variant beat 330). Best: 330 (97.0%), revision 6d8957d87aa62f27ec07 (do-while-wrapped D_80328870 read/write, volatile D_80348230/D_80348234). Tried: simplified source without wrappers (1015); arg0 load hoisted before the D_80328870 block (1270, worse); signedness/label/lifetime repairs (all 330 or worse). Remaining diff: target keeps D_80328870 address in $v1 and computes the sum into $t7 after reloading arg0 from 0x30($sp) into $t8; ours uses $v0/$t6 and stores with $a0 base. Next step: try the store as `D_80328870 = sum` via a volatile-free pointer `s32 *p = &D_80328870;` with `*p` read and write, to force the address register $v1 to be shared between load and store.",
-  "by": "claude-haiku-61",
-  "created_at": 1797194247.5173812,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
- },
- {
   "function": "func_802FEBD4",
   "text": "Stopping for session effort budget, not because no progress is possible. Best remains the saved 2427 (rev 7f78fd571ebc15c4fc73, own profile). The cleaned-up rewrite scored 3243 and is worse. Next step: restore saved_best and fix only the duplicate 0x9B2A/0x1B2B byte-store ordering, keeping one fresh `addiu $at,$a0,0x7fff` per byte store; do not hoist q across calls.",
   "by": "claude-haiku-61",
@@ -96620,14 +96471,6 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52c43bfe45d6ac4956f95f83ac84804560a416ca14a2619a66bc259e0df62ec4"
- },
- {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Best recorded is 330 (rev 6d8957d87aa62f27ec07) per the prior handoff; the current draft 4034b80c6909d2812777 is the uncompiled candidate, so start from the saved best. Remaining diff: D_80328870 spill/reload layout around the do-while-wrapped read/write and the volatile D_80348230/D_80348234 pair. Next step: keep the saved best and compile one variant that moves only the D_80348230 zero-check after the D_80328870 block.",
-  "by": "claude-haiku-60",
-  "created_at": 1797199780.764856,
-  "score_before": 330,
-  "score_after": 330
  },
  {
   "function": "func_802FEBD4",
@@ -102981,24 +102824,6 @@
   "score_after": 2610
  },
  {
-  "function": "func_802F5FF0",
-  "text": "Saved best stays 330 (rev 6d8957d87aa62f27ec07; 97%). Re-verified this session: candidate 4034b80c6909d2812777 scores 330. The remaining diff is register allocation in the D_80328870 read/write block (target loads old into $t6 and reloads arg0 from 0x30($sp) into $t8). One operand difference: the target emits a `lui $at, %hi(D_80348234)` that is missing in ours, and the store to D_80328870 is ordered differently. Both the do-while wrapping and the no-wrapper variant were tried in earlier sessions.",
-  "by": "claude-haiku-61",
-  "created_at": 1797350455.0418282,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
- },
- {
-  "function": "func_802F5FF0",
-  "text": "Tried: flattening the do-while wrappers into a single `s32 old` read/write of D_80328870 (candidate rev 50e6d15d5764d59d5d27) scored 1005, worse than saved best 330 (rev 6d8957d87aa62f27ec07). Target keeps the D_80328870 address in $v1 (lui $v1 / addiu $v1 reused for the load, the store, and the later compare) and uses $at for the store, while the flattened form uses $a0. The arg0 reload ends up in $t7 instead of $t8. Next step: restore saved best (get_candidate base=saved_best) and try to make the D_80328870 address a shared pointer local (s32 *p = &D_80328870; old = *p; *p = sum;) to pull the address into $v1 before the 0x1D0 read.",
-  "by": "claude-haiku-61",
-  "created_at": 1797350596.586284,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
- },
- {
   "function": "fireMountedWeapon",
   "text": "Stopping for this session on effort budget. Explicit pad variables (s32 pad8C/pad94/pad9C between sp4C, sp90, sp98, spA0) scored 1004, worse than saved best 724 (rev 88ba237893645bf67a4c). Target frame is ascending: sp3C at 0x3c, sp4C at 0x4c (ends 0x8c), sp90 at 0x90, sp98 at 0x98, spA0 at 0xa0. Our layout puts sp4C at 0x58, so declaration-order padding does not reproduce it. Next step: from saved best 724, try one struct/union grouping the f32 block (mtx[16] + sp90/sp98/spA0 with padding) so IDO assigns offsets in one pass.",
   "by": "claude-haiku-61",
@@ -105418,14 +105243,6 @@
   "score_before": 2610,
   "score_after": 2610,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fe77539cefdf0f3425c2ad8002745846915cadf3596f50bc60e8a4e53e9c285f"
- },
- {
-  "function": "func_802F5FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session; the saved best 330 (revision 6d8957d87aa62f27ec07) stands. Re-verified candidate 4034b80c6909d2812777 scores 330. Prior agents' remaining-diff notes still apply: register allocation in the D_80328870 read/write block (target keeps the address in $v1 and uses $at for the store), a missing `lui $at, %hi(D_80348234)`, and the reload of arg0 from 0x30($sp). Next step: write the D_80328870 update as a single statement with the address held in a local pointer `s32 *p = &D_80328870;` and compare.",
-  "by": "claude-haiku-61",
-  "created_at": 1797379086.409881,
-  "score_before": 330,
-  "score_after": 330
  },
  {
   "function": "fireMountedWeapon",
@@ -116684,15 +116501,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fe77539cefdf0f3425c2ad8002745846915cadf3596f50bc60e8a4e53e9c285f"
  },
  {
-  "function": "func_802F5FF0",
-  "text": "Not matched; saved best 330 (rev 9a95f407fd99351f4349) stands. Why it can't get closer from here: the remaining diff is 16 register rows plus one missing `lui $at, %hi(D_80348234)`, and prior agents' 31+ trials did not move it off 330; flattening the wrappers scored 1005. Next step: keep the saved best and try declaring sum before old in the wrapped block to shift the temp assignment.\nOwn-profile re-verification of the saved C.\nScore 330 unchanged: register rows only, plus one missing lui for D_80348234.",
-  "by": "claude-haiku-61",
-  "created_at": 1797421411.394305,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
- },
- {
   "function": "fireMountedWeapon",
   "text": "Saved best stays 724 (rev 88ba237893645bf67a4c). Stopping early: this session tried three stack layouts, none beat 724. (a) sp3C[4], sp4C[16], padA[4], sp98, sp90, spA0 = 724 (saved best). (b) sp3C, sp4C, pad8C, sp90, pad94, sp98, pad9C, spA0 = 1004. (c) sp4C declared before sp3C, rest as (a) = 864. Every variant moves the 16-float block off 0x4c, which is the layout the target needs (sp3C 0x3c..0x48, sp4C 0x4c..0x8c, sp90 0x90, sp98 0x98, spA0 0xa0, arg1 spill 0xac). Declaration order and padding alone do not reproduce it. Next step: test whether sp4C is passed through a different base (e.g. a struct holding f32 m[16] plus the three translation floats) so IDO's frame allocation follows the target, rather than reordering scalar locals.",
   "by": "claude-haiku-61",
@@ -122396,24 +122204,6 @@
   "created_at": 1797412768.976461,
   "score_before": 705,
   "score_after": 705
- },
- {
-  "function": "func_802F5FF0",
-  "text": "Improved saved best 330 -> 85 (rev b18f0e8246aa5ee9363d; 112/112 exact insns, 0 stack/opcode/operand/order diffs, 17 register rows only). Key findings: (1) Missing arg0 on func_802EDD04(arg0) fixed; (2) Original source is C++ with function-local statics: `static s32 bonus = 0;` (D_80328870 in .data before \"%08d\", \":\", \"EXTRA BONUS\") and `static s32 total = arg0->f1D4;` (guard D_80348230 + value D_80348234 in .bss); compiling that with ido-7.1-ncc reproduces every .data/.bss offset, guard branch, 0x30 frame (char sp24[12] at 0x24($sp)), and all 10 scratch registers ($t6-$t9,$t0-$t5), except ido-7.1-ncc folds `X += 0x457; if (X > lim)` to `sw $a2, ($v1)` without the target `lui $at; addiu $tB,$tA,0x457; sw $tB,%lo(X)($at); lw $a2,($v1)`. (3) Saved best 85 uses `s32 old; char sp24[8]; s32 sum;` + `old = X; sum = old + 0x457; if (1) { X = sum; }` on both blocks, which recovers `lui $at; sw %lo(X)($at); lw $a2,($v1)` and exact 0x24($sp), leaving only `old` taking $v0 instead of $t6/$t2 (shifting all 17 reg rows by 1). Tried: ido-7.1/ido-5.3/ido-7.1-ncc (-O2/-O3/-g3/-mips1/-mips3/-G8), volatile decl/casts (560: 0 regalloc/stack diffs, but `sw $t7,($v1)` instead of `lui $at`), 0+(s32) alias barrier, C++ inline helpers/refs/Counter::operator+=, &&/||/?:/bitfields, prove_chain (87/87 on 85). Next step: check whether ido-5.3-cxx (unavailable natively on macOS) or another C++/uopt idiom emits `lui $at; sw %lo(X)($at); lw $a2,($v1)` without a named `old` local.",
-  "by": "manual-d8086ec1465d4c62",
-  "created_at": 1797817949.88014,
-  "score_before": 330,
-  "score_after": 85,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
- },
- {
-  "function": "func_802F5FF0",
-  "text": "Handed off at score 85 (down from 330; 112/112 exact insns, 17 regalloc rows only from `old` taking $v0 instead of $t6/$t2). See detailed note on C++ static-local / ido-7.1-ncc / lui $at findings.",
-  "by": "manual-d8086ec1465d4c62",
-  "created_at": 1797817950.147247,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
  },
  {
   "function": "initFighterSelectScreen",
@@ -131881,5 +131671,215 @@
   "score_before": 77,
   "score_after": 65,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "Best score 963 (revision 51ac4014c2823f2d5b68). Progress: frame 0x30 now matches with `s32 sp24[2];` (8 bytes); externs D_80328870/D_80348234 declared `volatile s32` (this made the reload-after-store pattern appear; 1218 -> 963). Remaining: (1) stack: mine places sp24 at sp+0x28, target at sp+0x24 (all 4 sp24 refs off by 4); adding pad_x before/after sp24 gave 970 (worse). (2) target stores D_80328870 via `lui $at,%hi; sw $t7,%lo(at)` while reading through v1 = &D_80328870 (lui/addiu v1 computed once); mine stores through (v1). Also second block uses D_80348234 similarly. Next step: try `s32 sp24[2]` replaced by a struct/array with different alignment, or write the store as `*(volatile s32 *)&D_80328870 = ...` style, or try the 0x0 offset `temp_v0` ordering. Note the m2c `var_a2 = (s32)&D_80328870` is a wrong reading: the compare uses the loaded value.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796646804.1155999,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "Not matched. Best rechecked score 1085 (revision 08728e11df5e1610d654, the m2c-based source; saved-best label 415 is historical). Main mismatch: frame 0x38 vs target 0x30. Target: sw ra at 0x14(sp), sp24 at sp+0x24, arg0 spilled to 0x30(sp). Tried: sp24 as s32[2]/[3]/[4], f64, extra pad arrays (s32 pad[2]/[3]) before sp24, volatile externs D_80328870/D_80348234 (score 1085 or worse, 1135-1335 with the &sp24 pointer edits). Frame size never changed with any local declaration, so the extra 8 bytes come from elsewhere (possibly the f64 call to func_8021E6EC or the 0x457 handling). try_local_repairs (stack_padding, spill_normalization) found nothing applicable. Next step: test a source without the __repair_constant/var_a2 temporaries (write D_80328870 += 0x457 directly and compare frame), or check whether a single-use temp in the if-block changes the frame to 0x30.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796692753.059649,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Prior notes: best 963 at rev 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 matching target; externs D_80328870/D_80348234 as volatile s32 helped). Remaining: sp24 sits at sp+0x28 vs target sp+0x24, and D_80328870 store order differs. Next step: start from 51ac4014c2823f2d5b68 and move the 8-byte sp24 declaration or the arg0 spill to shift it by 4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783897.6259289,
+  "score_before": 415,
+  "score_after": 415
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no new compile. Prior handoff stands: best revision 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 like target). Next step: start from 51ac4014c2823f2d5b68 and fix sp24 placement (sp+0x28 vs target sp+0x24) and D_80328870 store order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810142.831061,
+  "score_before": 415,
+  "score_after": 415
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget). The current candidate 08728e11 is a messy repair-record draft, not the best. Previous notes point to rev 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 like target; volatile s32 externs D_80328870/D_80348234 helped). Remaining: sp24 at sp+0x28 vs target sp+0x24, and D_80328870 store order. Next step: start from 51ac4014c2823f2d5b68, confirm its score with compile_patch, then move sp24 to sp+0x24 by declaring it before the other local.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811075.0906081,
+  "score_before": 415,
+  "score_after": 415
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Carries prior handoff: start from rev 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 like target; volatile s32 externs D_80328870/D_80348234 helped). Remaining: sp24 at sp+0x28 vs target sp+0x24, and D_80328870 store order. Next step: start from 51ac4014c2823f2d5b68 and fix sp24 placement first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796811988.813231,
+  "score_before": 415,
+  "score_after": 415
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "Not matched. Best measured source: rev 6a039df08202b17c742f (score 978, sp24 as s32[2]). Remaining: sp24 lands at sp+0x28 (target sp+0x24) for every array/scalar/reorder variant tried (s32[1], s32[2] moved after var_a2/temp_v0, u8[8], &sp24 forms: all 978 or worse). Frame is 0x30 at 978. The variant with the do-while/old-add-sum temp block (rev 675f69aa, score 355) fixes nothing structurally and grows the frame to 0x40, so it is not the base to continue from. Also the arg0->0x1D0/0x1D4 load order is swapped (target loads 0x1D0 into t5 first, 0x1D4 into t4, then addu t4,t5). Next step: try a sp24 declared as a scalar s32 placed after the arg-field temp_v0 with temp_v0 declared inside a block, to shift sp24 down 4 bytes; or check whether the extra 4-byte slot at 0x24 is a temp from the D_80328870 += path.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836858.374885,
+  "score_before": 415,
+  "score_after": 355,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Start from the handoff's best (rev 6a039df08202b17c742f, score 978 with sp24 as s32[2]) or the saved best 355 (rev 675f69aac1ee3c1d8e9e). Next step: fix sp24 at sp+0x28 vs target sp+0x24 by trying the arg-order/stack-slot repair families.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840847.6439328,
+  "score_before": 355,
+  "score_after": 355
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved best 355 stands per history (earlier note said 415; check). Previous notes suggest starting from rev 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 like target; volatile s32 externs D_80328870/D_80348234 helped). Remaining: sp24 at sp+0x28 vs target sp+0x24, and D_80328870 store order. Next step: start from 51ac4014c2823f2d5b68 and fix the sp24 offset by moving its declaration relative to var_a2/temp_v0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851840.43312,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context nearly used, no compile. Best saved 355 (per history) stays. Carry the prior handoff: start from rev 51ac4014c2823f2d5b68 (sp24 as s32[2] gives frame 0x30 like target; volatile s32 externs D_80328870/D_80348234 helped). Remaining: sp24 at sp+0x28 vs target sp+0x24, and D_80328870 store order. Next step: from 51ac4014c2823f2d5b68, shift the sp24 array offset by -4 (e.g. declare an s32 pad before sp24) and judge with compile_patch before touching the D_80328870 store order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796868388.467124,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Nothing compiled this claim (ending for capacity). Best saved is rev 51ac4014c2823f2d5b68 (score 355 per history; check get_candidate saved_best). Sp24 as s32[2] gives frame 0x30 like the target, and volatile s32 externs D_80328870/D_80348234 helped. Remaining: sp24 sits at sp+0x28 vs target sp+0x24, and the D_80328870 store order differs. Next step: from the saved best, move sp24 down to offset 0x24 (e.g. declare it before the other locals), then compile once to see whether the D_80328870 store order follows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869310.614898,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Start from saved best rev 51ac4014c2823f2d5b68 (saved score 355; the current candidate 4034b80c6909d2812777 is the draft). sp24 as s32[2] gives frame 0x30 like the target; volatile s32 externs D_80328870/D_80348234 helped. Remaining: sp24 sits at sp+0x28 vs target sp+0x24, and the D_80328870 store order differs. Next step: from saved best, swap the 0x1D0/0x1D4 reads so the D_80348234 path loads first, and check the sp24 offset.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007912.155888,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (capacity nearly used); no compile. Start from saved best rev 51ac4014c2823f2d5b68 (score 355), not the current draft 4034b80c6909d2812777 (330 per its note). sp24 as s32[2] gives frame 0x30 like the target, and volatile s32 externs D_80328870/D_80348234 helped. Remaining: sp24 sits at sp+0x28 vs target sp+0x24, and the D_80328870 store order differs. Next step: from the saved best, remove the nested do-while(0) wrappers and test the D_80328870 read-modify-write as a single statement to fix the store order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016354.071896,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used); no compile on this claim. Start from saved best rev 51ac4014c2823f2d5b68 (saved score 355), not the draft 4034b80c6909d2812777. Per the prior handoff: sp24 as s32[2] gives the 0x30 frame; volatile s32 externs D_80328870/D_80348234 helped. Next step: from the saved best, check the sp24 offset (target sp+0x2x vs ours sp+0x28) and the do-while(0) nesting that generates the D_80328870 read/write sequence.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797017357.222815,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session effort budget, no compile. Start from the saved best rev 51ac4014c2823f2d5b68 (score 355), not the current draft 4034b80c6909d2812777. Per the prior handoff, sp24 as s32[2] gives frame 0x30 like the target, and volatile s32 externs D_80328870/D_80348234 helped. Next step: from the saved best, check the sp24 stack slot offset (ours sp+0x28, target sp+0x2C-ish) by moving sp24 relative to the volatile externs, then re-measure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076483.6462421,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "Not matched. Session effort budget is low. I compiled one variant that removed the do{...}while(0) wrappers from the D_80328870 read/modify/write block; it scored 1005, worse than the saved best 330. Target keeps the D_80328870 address in $v1 and reuses it for the store, with the store address built via lui $at. Start from saved_best (rev 51ac4014c2823f2d5b68), not the draft. Next step: keep the nested do-while structure from saved_best, and try try_local_repairs on it to fix the register ordering (scratch_role_reuse, parameter_carriers).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085960.922582,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget); no compile on this claim. Start from the saved best rev 51ac4014c2823f2d5b68 (score 355), not the current draft 4034b80c6909d2812777. Per the prior handoff, sp24 as s32[2] gives frame 0x30 like the target, and volatile s32 externs D_80328870/D_80348234 helped. Next step: from the saved best, keep the nested do{}while(0) read-modify-write of D_80328870 and make the store reuse the address held in $v1 (target builds the store address via lui $at), then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086946.3022861,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "Not matched after 4 compiles and one try_local_repairs batch (no variant beat 330). Best: 330 (97.0%), revision 6d8957d87aa62f27ec07 (do-while-wrapped D_80328870 read/write, volatile D_80348230/D_80348234). Tried: simplified source without wrappers (1015); arg0 load hoisted before the D_80328870 block (1270, worse); signedness/label/lifetime repairs (all 330 or worse). Remaining diff: target keeps D_80328870 address in $v1 and computes the sum into $t7 after reloading arg0 from 0x30($sp) into $t8; ours uses $v0/$t6 and stores with $a0 base. Next step: try the store as `D_80328870 = sum` via a volatile-free pointer `s32 *p = &D_80328870;` with `*p` read and write, to force the address register $v1 to be shared between load and store.",
+  "by": "claude-haiku-61",
+  "created_at": 1797194247.5173812,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Best recorded is 330 (rev 6d8957d87aa62f27ec07) per the prior handoff; the current draft 4034b80c6909d2812777 is the uncompiled candidate, so start from the saved best. Remaining diff: D_80328870 spill/reload layout around the do-while-wrapped read/write and the volatile D_80348230/D_80348234 pair. Next step: keep the saved best and compile one variant that moves only the D_80348230 zero-check after the D_80328870 block.",
+  "by": "claude-haiku-60",
+  "created_at": 1797199780.764856,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "Saved best stays 330 (rev 6d8957d87aa62f27ec07; 97%). Re-verified this session: candidate 4034b80c6909d2812777 scores 330. The remaining diff is register allocation in the D_80328870 read/write block (target loads old into $t6 and reloads arg0 from 0x30($sp) into $t8). One operand difference: the target emits a `lui $at, %hi(D_80348234)` that is missing in ours, and the store to D_80328870 is ordered differently. Both the do-while wrapping and the no-wrapper variant were tried in earlier sessions.",
+  "by": "claude-haiku-61",
+  "created_at": 1797350455.0418282,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "Tried: flattening the do-while wrappers into a single `s32 old` read/write of D_80328870 (candidate rev 50e6d15d5764d59d5d27) scored 1005, worse than saved best 330 (rev 6d8957d87aa62f27ec07). Target keeps the D_80328870 address in $v1 (lui $v1 / addiu $v1 reused for the load, the store, and the later compare) and uses $at for the store, while the flattened form uses $a0. The arg0 reload ends up in $t7 instead of $t8. Next step: restore saved best (get_candidate base=saved_best) and try to make the D_80328870 address a shared pointer local (s32 *p = &D_80328870; old = *p; *p = sum;) to pull the address into $v1 before the 0x1D0 read.",
+  "by": "claude-haiku-61",
+  "created_at": 1797350596.586284,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session; the saved best 330 (revision 6d8957d87aa62f27ec07) stands. Re-verified candidate 4034b80c6909d2812777 scores 330. Prior agents' remaining-diff notes still apply: register allocation in the D_80328870 read/write block (target keeps the address in $v1 and uses $at for the store), a missing `lui $at, %hi(D_80348234)`, and the reload of arg0 from 0x30($sp). Next step: write the D_80328870 update as a single statement with the address held in a local pointer `s32 *p = &D_80328870;` and compare.",
+  "by": "claude-haiku-61",
+  "created_at": 1797379086.409881,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "Not matched; saved best 330 (rev 9a95f407fd99351f4349) stands. Why it can't get closer from here: the remaining diff is 16 register rows plus one missing `lui $at, %hi(D_80348234)`, and prior agents' 31+ trials did not move it off 330; flattening the wrappers scored 1005. Next step: keep the saved best and try declaring sum before old in the wrapped block to shift the temp assignment.\nOwn-profile re-verification of the saved C.\nScore 330 unchanged: register rows only, plus one missing lui for D_80348234.",
+  "by": "claude-haiku-61",
+  "created_at": 1797421411.394305,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "Improved saved best 330 -> 85 (rev b18f0e8246aa5ee9363d; 112/112 exact insns, 0 stack/opcode/operand/order diffs, 17 register rows only). Key findings: (1) Missing arg0 on func_802EDD04(arg0) fixed; (2) Original source is C++ with function-local statics: `static s32 bonus = 0;` (D_80328870 in .data before \"%08d\", \":\", \"EXTRA BONUS\") and `static s32 total = arg0->f1D4;` (guard D_80348230 + value D_80348234 in .bss); compiling that with ido-7.1-ncc reproduces every .data/.bss offset, guard branch, 0x30 frame (char sp24[12] at 0x24($sp)), and all 10 scratch registers ($t6-$t9,$t0-$t5), except ido-7.1-ncc folds `X += 0x457; if (X > lim)` to `sw $a2, ($v1)` without the target `lui $at; addiu $tB,$tA,0x457; sw $tB,%lo(X)($at); lw $a2,($v1)`. (3) Saved best 85 uses `s32 old; char sp24[8]; s32 sum;` + `old = X; sum = old + 0x457; if (1) { X = sum; }` on both blocks, which recovers `lui $at; sw %lo(X)($at); lw $a2,($v1)` and exact 0x24($sp), leaving only `old` taking $v0 instead of $t6/$t2 (shifting all 17 reg rows by 1). Tried: ido-7.1/ido-5.3/ido-7.1-ncc (-O2/-O3/-g3/-mips1/-mips3/-G8), volatile decl/casts (560: 0 regalloc/stack diffs, but `sw $t7,($v1)` instead of `lui $at`), 0+(s32) alias barrier, C++ inline helpers/refs/Counter::operator+=, &&/||/?:/bitfields, prove_chain (87/87 on 85). Next step: check whether ido-5.3-cxx (unavailable natively on macOS) or another C++/uopt idiom emits `lui $at; sw %lo(X)($at); lw $a2,($v1)` without a named `old` local.",
+  "by": "manual-d8086ec1465d4c62",
+  "created_at": 1797817949.88014,
+  "score_before": 330,
+  "score_after": 85,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
+ },
+ {
+  "function": "func_802F5FF0",
+  "text": "Handed off at score 85 (down from 330; 112/112 exact insns, 17 regalloc rows only from `old` taking $v0 instead of $t6/$t2). See detailed note on C++ static-local / ido-7.1-ncc / lui $at findings.",
+  "by": "manual-d8086ec1465d4c62",
+  "created_at": 1797817950.147247,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
  }
 ]

@@ -23,7 +23,7 @@ void func_802F5FF0(Arg0 *arg0) {
     drawMissionResultPanel(arg0);
     drawBannerQuad(arg0);
     setTextFontIndex(7);
-    old = D_80328870; sum = old + 0x457; if (1) { D_80328870 = sum; }
+    sum = 0x457; if (1) { D_80328870 += sum; }
     if (D_80328870 > arg0->f1D0) { D_80328870 = arg0->f1D0; }
     formatText(sp24, &D_80328874, D_80328870);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
@@ -39,7 +39,7 @@ void func_802F5FF0(Arg0 *arg0) {
         D_80348230 = 1;
         D_80348234 = arg0->f1D4;
     }
-    old = D_80348234; sum = old + 0x457; if (1) { D_80348234 = sum; }
+    sum = 0x457; if (1) { D_80348234 += sum; }
     if (D_80348234 > arg0->f1D4 + arg0->f1D0) { D_80348234 = arg0->f1D4 + arg0->f1D0; }
     formatText(sp24, &D_8032888C, D_80348234);
     drawTextAt(0x28, 0x35, &D_80328894);
