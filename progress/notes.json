@@ -9514,14 +9514,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85d4f837424cb59d9a13f3601e7130243642a46e05ee31987543a539eafe6ac4"
  },
  {
-  "function": "applyAnimLine",
-  "text": "Not matched; no compiling candidate yet (the draft has an undefined-symbol/type mess). Structure from asm: frame uses $fp; temp = ((u8**)(*(s32*)(D_8024E710+0x3C)))[arg1]; if NULL: func_80231A24(D_80251C10, arg1) and return. Else n = temp[9] (lbu 0x9) and four variable-length stack blocks are allocated in order: p0 = n*16, p1 = n*12, p2 = n*12, p3 = n (each rounded up to 8 with (x+7)&~7 and subu $sp), stored into a struct at fp+0x34..0x3F (4 pointers), then fp+0x44 = 0 (u8), fp+0x45 = 7 (u8), fp+0x46 = n (u16). Calls func_80200C28(arg2 f32 via mtc1 a2->fa0, &struct, arg2, 0xC) then func_802009A8(arg0, &struct). IDO rejects VLA arrays in this C mode (\"missing size for array\"), so this needs an alloca-style construct or another way to produce the dynamic frame. Next step: find how the project expresses alloca (search similar functions with $fp-based dynamic stack, e.g. search_rom for 'subu $sp, $sp' ) before writing C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796648010.8975601,
-  "score_before": 4496,
-  "score_after": 4496
- },
- {
   "function": "initLightPools",
   "text": "Under ido-7.1 (project compiler) best is 2235 (restore saved_best); my best 2370 (rev 9ce325f3c73a5400347a) has the right call arguments but register/order mismatch: target computes `sll` into t6 then moves to a0 in the delay slot, target keeps s0=&D_80275A44 and s1=&D_80280BC0 live. Accessing the u16 fields as *(u16*)(D_80280BC0+0x3E) matches the fields. Under ido-5.3 the same C scores ~1165-1190 (trial d5c26fdb9400c88498aa uses byte stores `*(s8 *)(D_80275A44 + off) = 0;` for both loop stores, which matches sb in target). The loop init order matters: target does `off=0` into v0 and `i` into v1 (i.e. off zeroed first); ido-5.3 still gives i in a0. Remaining tail in target writes D_80275A30 via v0 and D_80275A5C via v1 pointers, unmatched. Next step: under ido-5.3 try pointer temps for D_80275A30/D_80275A5C with the sb loop, and check blezl branch-likely shape (if-with-do-while); no ido-7.1 exact match found.",
   "by": "api-claude-haiku-5-5-20",
@@ -20134,14 +20126,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85d4f837424cb59d9a13f3601e7130243642a46e05ee31987543a539eafe6ac4"
  },
  {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session allowance nearly used). Handoff from earlier draft: temp = ((u8**)(*(s32*)(D_8024E710+0x3C)))[arg1]; NULL -> func_80231A24(D_80251C10, arg1) and return. Otherwise four variable-length stack blocks (n*16, n*12, n*12, n, each rounded to 8 via subu $sp) with n = temp[9]. The saved draft has a broken type mess (D_8024E710 as void*, bogus masking). Next step: write it with D_8024E710 declared as s32 and check the VLA allocation with a char-pointer alloca form; verify the frame/fp usage first with get_assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694457.706251,
-  "score_before": 4486,
-  "score_after": 4486
- },
- {
   "function": "readStreamSegments",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the current C (revision 9bf4531b5e569a38d28f) scores 10 (99.9%): only 2 regalloc differences. Target has `slt $v0,$s0,$s2; beqz $v0` for `if (var_s0 < arg4)`, ours uses $at. Tried under ido-5.3: `if (arg4 > var_s0)` (15, worse) and swapped `arg3 == var_v0` (not better than 10 on the probe). Session allowance is nearly used, so I stopped here. Next step: under ido-5.3, try declaring the loop counter compare into a temporary (e.g. `s32 cmp = var_s0 < arg4; if (cmp)`) or the var_s0/var_s1 init order to move the slt result into v0; the earlier-noted s6/s7 swap of arg3/arg5 is a separate issue under ido-7.1.",
   "by": "api-claude-haiku-5-5-20",
@@ -28063,14 +28047,6 @@
   "score_before": 883,
   "score_after": 883,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26d0c88a79185795e9202f93fb4dc2f3aba736c8f07690c6120744b4b9cebe30"
- },
- {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile; session context nearly used. Structure from asm (target): frame uses $fp; temp = ((u8**)(*(s32*)(D_8024E710+0x3C)))[arg1] (lw from D_8024E710 +0x3C, then index by arg1*4); if temp == NULL call func_80231A24(D_80251C10) and return (lw ra 0x2C($fp) on that path). Otherwise n = temp[9] (lbu 0x9) and four variable-length stack blocks are carved with subu $sp: p0 = n*16, p1 = n*12, p2 = n*12, p3 = n, each rounded up with (x+7)&~7 and stored at $fp+0x34/0x38/0x3C/0x40-ish, each block base = sp+0x10. Saved draft is broken (undefined symbols and an invalid & 0xFFFFFFFFFFFFFFFF cast): rewrite with real VLA locals (e.g. s8 p0[n*16] style, or IDO VLA) and check the first differing row. Next step: write a clean VLA version with arg1 as u8 index and compile once to see the frame mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786262.48049,
-  "score_before": 4486,
-  "score_after": 4486
  },
  {
   "function": "readStreamSegments",
@@ -37085,14 +37061,6 @@
   "created_at": 1796813198.253131,
   "score_before": 883,
   "score_after": 883
- },
- {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile done this session. The saved candidate has a broken cast chain (`& 0xFF` and `& 0xFFFFFFFFFFFFFFFFu` on pointers) and is not a usable base. Target structure: temp = ((void**)*(s32*)(D_8024E710+0x3C))[arg1]; if NULL, call func_80231A24(D_80251C10) and return. Otherwise n = temp[9] (lbu 0x9) and four variable-length stack blocks, each sized as n*16, n*12, n*12, n, rounded up to 8 via addiu +7 / and -8 / subu $sp, with the block base at $sp+0x10 stored into the 0x34/0x38/0x3C/0x40 locals. Next step: write a fresh C from scratch using `alloca`-free variable sizing (e.g. local char arrays are not possible, so try a small test of how IDO lowers `char buf[n*16]` with a 0x10 pad), then check the four stores and the call to func_80200C28(arg2, &blk, arg2, 0xC).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813222.646723,
-  "score_before": 4486,
-  "score_after": 4486
  },
  {
   "function": "readStreamSegments",
@@ -46191,14 +46159,6 @@
   "score_after": 883
  },
  {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). The saved candidate has broken casts (`& 0xFF`, `& 0xFFFFFFFFFFFFFFFFu` on pointers) and is not a usable base. Target: temp = ((void**)*(s32*)(D_8024E710+0x3C))[arg1]; if NULL call func_80231A24(D_80251C10) and return; else n = temp[9] (lbu 0x9) and four variable-length args. Next step: write clean C from the target asm (frame uses $fp), with `void **tbl = *(void ***)((s8*)D_8024E710 + 0x3C); void *temp = tbl[arg1];`, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837926.493044,
-  "score_before": 4486,
-  "score_after": 4486
- },
- {
   "function": "readStreamSegments",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still 10 at rev 9bf4531b5e569a38d28f (2 regalloc rows: target slt $v0,$s0,$s2 / beqz $v0 inside loop; ours slt $at). This session's try_local_repairs (6 variants: sp3C placement, loop_weight wraps) gave 10, 12, 115. Next step: a source form where the compare result is needed only as a branch condition after a value in v0 is dead, e.g. compute `s32 c = var_s0 < arg4;` in a block after the func_8022393C result is consumed, or switch the loop to `while` form.",
   "by": "api-claude-haiku-5-5-20",
@@ -48217,14 +48177,6 @@
   "created_at": 1796842047.291494,
   "score_before": 883,
   "score_after": 883
- },
- {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used). No compile on this claim. The saved candidate has broken pointer casts and is not a usable base. Next step: write clean C per the target: temp = ((void**)*(s32*)(D_8024E710+0x3C))[arg1]; if NULL call func_80231A24(D_80251C10) and return; else n = temp[9] (lbu 0x9), then four variable-length args.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842052.9643462,
-  "score_before": 4486,
-  "score_after": 4486
  },
  {
   "function": "readStreamSegments",
@@ -53177,15 +53129,6 @@
   "created_at": 1796853377.9644,
   "score_before": 883,
   "score_after": 883
- },
- {
-  "function": "applyAnimLine",
-  "text": "Not matched. Target is a variable-size stack function: four dynamic stack blocks sized from n = temp[9] (u8), with sizes (n*16+7)&~7, (n*12+7)&~7 twice, (n+7)&~7, subu $sp, and the pointers stored at fp+0x34..0x40 (an s32 *p[4] array), followed by byte fields 0x44=0, 0x45=7, short 0x46=n (so the local is struct {void *p[4]; u8 a; u8 b; u16 c;} at fp+0x34, size 0x14). Calls: func_80200C28(&s, arg1, arg2 as mfc1 $a2, 0xC) and func_802009A8(arg0, &s). The early-out is func_80231A24(D_80251C10) when temp is NULL. Tried: (1) VLA `s8 v0[n*16]` etc.: IDO 7.1 cfe rejects with 'missing size for array'. (2) alloca(): compiles, but alloca is a real call (jal ?alloca), not the inline subu sequence, so it does not match. (3) gcc-2.7.2-kmc VLA: accepted but different code (7532). The saved-best 4486 candidate has broken casts and is unusable as a base. Next step: find a way to express an inline dynamic stack allocation in IDO (e.g. check if another IDO version accepts VLAs, or whether the original used a stack-size computed by a helper), and only then fix the struct layout and the 0x48 arg-save slot.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796853454.9721332,
-  "score_before": 5242,
-  "score_after": 5242,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5b487fd660bffd5df96beb0157920556d14261d3f7d10ae28909fd53d84ae298"
  },
  {
   "function": "readStreamSegments",
@@ -67019,14 +66962,6 @@
   "score_after": 883
  },
  {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: stopping on session budget. No compile on this claim. The shown candidate has broken pointer casts and is not a usable base; saved best 5242 per the earlier handoff. Target is a variable-size stack function: temp = ((void**)*(s32*)(D_8024E710+0x3C))[arg1]; if NULL, call func_80231A24 and return; else n = temp[9] (lbu 0x9), four dynamic stack blocks sized from n, pointers stored at fp+0x34..0x40, byte fields 0x44=0, 0x45=7, short 0x46=n. Next step: write clean C per that description and compile it once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797008678.9973,
-  "score_before": 4486,
-  "score_after": 4486
- },
- {
   "function": "initSpritePool",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: stopping on session budget. No compile on this claim. Saved best 115 at rev 8de290825f76773be0e9 (current 673e05830768dd039be2 also 115). Remaining diffs are register allocation of the field loads: target loads n=gPoolConfig+0x2C into $a0 for the first call and computes n*100 via sll/subu chain, then reloads n into $a2 for the second call; the loop bound load goes to $t9/$t4. Next step: from the saved 115 revision, try declaring the loop bound as its own u16 local read once before the loop so the reload is shared.",
   "by": "api-claude-haiku-5-5-20",
@@ -70123,14 +70058,6 @@
   "score_after": 883
  },
  {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Shown candidate has broken pointer casts; start from saved best 5242 rather than the shown draft. Target is a variable-size stack function (four dynamic blocks sized from n = temp[9], pointers at fp+0x34..0x40, byte fields 0x44/0x45 and short 0x46). Next step: rewrite the local as struct {void *p[4]; u8 a; u8 b; u16 c;} with VLA-style sizing and re-score.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016575.8492439,
-  "score_before": 4486,
-  "score_after": 4486
- },
- {
   "function": "initSpritePool",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Saved best 115 (98.3%) at rev 8de290825f76773be0e9. All remaining rows are register allocation of the gPoolConfig+0x2C halfword loads: target loads the first into $a0 for the n*100 chain (sll/subu/sll/addu), the second into $a2, loop bound into $t9/$t4; ours puts the first load in $v1. Next step: declare separate u16 locals for n (first call) and n (loop bound) so each load gets its own virtual register.",
   "by": "api-claude-haiku-5-5-20",
@@ -70557,14 +70484,6 @@
   "score_before": 883,
   "score_after": 883,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26d0c88a79185795e9202f93fb4dc2f3aba736c8f07690c6120744b4b9cebe30"
- },
- {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used up on func_80222FE0). No compile on this claim. The shown candidate has broken pointer casts; start from the saved best (about 5242) per earlier handoff, not the shown draft. Target is a variable-size stack function with four dynamic blocks sized from temp[9]. Next step: rebuild the candidate from scratch with proper pointer types and check the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797017977.497621,
-  "score_before": 4486,
-  "score_after": 4486
  },
  {
   "function": "initSpritePool",
@@ -73225,14 +73144,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d7af9a4f71f58983328fc461693f19bf30ad235419a9b3e1243328aad2ee8b0e"
  },
  {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used. The shown draft has broken pointer casts (gChanState chain, u8 masking) and scores far worse than the saved best (~5242). Next step: start from saved_best, not the shown draft; target is a variable-size stack function (four dynamic blocks sized from temp[9]), so rebuild the stack layout from the assembly first and check sp10/sp34..sp40 offsets before editing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797029877.1344771,
-  "score_before": 4486,
-  "score_after": 4486
- },
- {
   "function": "initSpritePool",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly used. Saved best 115 (98.3%) at rev 8de290825f76773be0e9 is register-only (gPoolConfig+0x2C halfword loads: target puts first load in $a0 and second in $a2, loop bound in $t9). Prior tries: split into s32 local with reload (no change), local repairs 12 trials and patches 11 trials best 115. Next step: from saved_best, try declaring the loop bound as a separate u16 local loaded before the loop, or reordering the n*100 expression so the first load feeds the sll/subu chain directly.",
   "by": "api-claude-haiku-5-5-20",
@@ -75664,14 +75575,6 @@
   "score_after": 100
  },
  {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at the end of a low-effort session, no compile on this claim. The shown candidate has broken pointer casts (gChanState chain, u8 masking) and is far worse than saved best (~5242). Target is a variable-size stack function with four dynamic blocks sized from temp[9]. Next step: start from saved_best, not the shown draft, and rebuild the stack layout from the target prologue before tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035342.466586,
-  "score_before": 4486,
-  "score_after": 4486
- },
- {
   "function": "initSpritePool",
   "text": "Still 115 (23 register rows). This session: a `u16 n` local loaded once and reused in both loops gave a compile error (incompatible pointer warning at the func_8022B780 call) and a score of 1682 when patched in; try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source had no applicable proposals. Target loads the gPoolConfig+0x2C halfword into $a0 first (used for the sll/subu multiply by 0x64 chain), while ours loads it into $v1. Next step: try declaring the loop bound as a separate s32 local loaded after the call (not before) so the register pressure at the first load changes, or try a `u16` typed local for only the call-argument multiply.",
   "by": "api-claude-haiku-5-5-20",
@@ -76196,14 +76099,6 @@
   "created_at": 1797036507.794143,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile on this claim, ending for effort budget. The shown draft has broken pointer casts and scores worse than the saved best (~5242). Next step: start from saved_best, not the shown draft. The target is a variable-size stack function with four dynamic blocks sized from temp[9], so rebuild the stack layout from the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036513.667347,
-  "score_before": 4486,
-  "score_after": 4486
  },
  {
   "function": "initSpritePool",
@@ -81935,14 +81830,6 @@
   "created_at": 1797077227.3244748,
   "score_before": 883,
   "score_after": 883
- },
- {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released at low-effort budget. The shown draft has broken pointer casts (gChanState chain, u8 masking) and is worse than saved best (~5242). Target is a variable-size stack function with four dynamic blocks sized from temp[9]. Next step: compile saved_best once, then rebuild the stack layout with arrays sized from temp[9] and clean typed pointer reads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077232.071361,
-  "score_before": 4486,
-  "score_after": 4486
  },
  {
   "function": "initSpritePool",
@@ -87977,14 +87864,6 @@
   "score_after": 883
  },
  {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session capacity. The shown draft has broken pointer casts and scores worse than saved best (~5242, score 4486 here). Next step: start from get_candidate(base=\"saved_best\"), not this draft. Target is a variable-size stack function with four dynamic blocks sized from temp[9]; rebuild the stack layout with arrays sized from that value and compare the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087719.975317,
-  "score_before": 4486,
-  "score_after": 4486
- },
- {
   "function": "initSpritePool",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session capacity. Saved best 115 at rev 8de290825f76 stands (23 register rows). Next step: compile the saved best once, then make the gPoolConfig+0x2C halfword load its own first statement so it lands in $a0 (used for the sll/subu multiply), the second load into $a2, loop bound in $t9.",
   "by": "api-claude-haiku-5-5-20",
@@ -88474,14 +88353,6 @@
   "created_at": 1797088707.556166,
   "score_before": 883,
   "score_after": 883
- },
- {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and not compiled. The shown draft has broken pointer casts and is worse than saved best (~5242). Next step: start from get_candidate(base=\"saved_best\"), compile it once, then rebuild the variable-size stack layout with arrays sized from temp[9].",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088711.871713,
-  "score_before": 4486,
-  "score_after": 4486
  },
  {
   "function": "initSpritePool",
@@ -94418,15 +94289,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26d0c88a79185795e9202f93fb4dc2f3aba736c8f07690c6120744b4b9cebe30"
  },
  {
-  "function": "applyAnimLine",
-  "text": "Compiled the draft once: 4486 (32%), with incompatible pointer warnings on sp34..sp40 = sp10 (char[] to s32*). The target is a variable-size stack function (subu sp by (temp[9]+7)&~7 four times, with frame-pointer fp). Our draft has no VLA, so it cannot produce the subu/fp pattern. Next step: write the four blocks as C VLAs sized from the byte at offset 9 of temp_v0 (e.g. `u8 n = ((u8 *)temp_v0)[9]; char buf[n + 7 & ~7]`), and fix the pointer types to char *.",
-  "by": "claude-haiku-61",
-  "created_at": 1797206362.390543,
-  "score_before": 5242,
-  "score_after": 4486,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5b487fd660bffd5df96beb0157920556d14261d3f7d10ae28909fd53d84ae298"
- },
- {
   "function": "initSpritePool",
   "text": "Cannot get closer this session: the n-local variant scored 1832 against saved best 115 (rev 31a8b19ea39a3b3a83f9), so the saved best stays. Next step: start from saved best, keep the original gPoolConfig loads, and try to remove the 0x30 frame spill by dropping the n local.",
   "by": "claude-haiku-61",
@@ -94699,14 +94561,6 @@
   "score_before": 883,
   "score_after": 883,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26d0c88a79185795e9202f93fb4dc2f3aba736c8f07690c6120744b4b9cebe30"
- },
- {
-  "function": "applyAnimLine",
-  "text": "Cannot get closer in this session: IDO 7.1 rejects C VLAs (\"missing size for array\"), and the target needs four dynamic `subu $sp` blocks with a $fp frame pointer, which plain C under this compiler does not express. Current candidate 5bb87e3519fe096c7c35 is a non-compiling VLA draft; the best compiling attempt is the saved draft (4486, revision c0e416341cd76136ea20). Next step: investigate whether any IDO-compatible construct produces dynamic stack growth (or treat as not_c / boundary review if the original used a non-C idiom).",
-  "by": "claude-haiku-60",
-  "created_at": 1797217067.735829,
-  "score_before": 4486,
-  "score_after": 4486
  },
  {
   "function": "initGoliathObject",
@@ -100052,14 +99906,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26d0c88a79185795e9202f93fb4dc2f3aba736c8f07690c6120744b4b9cebe30"
  },
  {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is a variable-size stack function (four dynamic subu $sp blocks sized from a byte at offset 9 of temp_v0, with a $fp frame pointer). IDO 7.1 rejects C VLAs, so the saved draft (score 4486, rev c0e416341cd76136ea20) cannot express the pattern. Previous agents reached the same conclusion. Not attempted further this session.",
-  "by": "claude-haiku-61",
-  "created_at": 1797350845.718057,
-  "score_before": 4486,
-  "score_after": 4486
- },
- {
   "function": "allocBill",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session at low effort; not attempted. Prior best 445 (rev 7e450cc3b402bb534454) is register-only off: target keeps gEntryPoolCount in $a0 via lui/lhu %lo($a0) and reuses it for blez and slt. Next step: compile rev 7e450cc3b402bb534454 and try a single-reload form of the count.",
   "by": "claude-haiku-61",
@@ -102350,15 +102196,6 @@
   "score_before": 883,
   "score_after": 883,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26d0c88a79185795e9202f93fb4dc2f3aba736c8f07690c6120744b4b9cebe30"
- },
- {
-  "function": "applyAnimLine",
-  "text": "claude-haiku-61 session: not C-expressible under IDO 7.1 -O2 as far as tested. The target (66 insns) sets $fp as a frame pointer and makes four dynamic `subu $sp,$sp,$t3` blocks sized from ((byte at offset 9 of temp_v0)+7)&~7 (addiu/and/subu/addiu chain). IDO 7.1 rejects VLAs (\"missing size for array\") and there is no alloca. Saved draft 4486 (rev c0e416341cd76136ea20) matches only the prologue shape; it scores 32% (66 vs 33 insns). Evidence: compiled the saved draft this session, the target's dynamic-stack pattern is not reproduced. Not verified beyond IDO's rejection of VLAs.",
-  "by": "claude-haiku-61",
-  "created_at": 1797379310.681531,
-  "score_before": 4486,
-  "score_after": 4486,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5b487fd660bffd5df96beb0157920556d14261d3f7d10ae28909fd53d84ae298"
  },
  {
   "function": "allocBill",
@@ -106770,14 +106607,6 @@
   "score_before": 883,
   "score_after": 883,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26d0c88a79185795e9202f93fb4dc2f3aba736c8f07690c6120744b4b9cebe30"
- },
- {
-  "function": "applyAnimLine",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61: Not attempted this session. The target is a variable-size stack function (four dynamic `subu $sp,$sp,$t3` blocks sized from a byte at offset 9 of the chan struct, with $fp as frame pointer). IDO 7.1 has no VLA or alloca, so the saved draft (4486) matches only the prologue. Previous agents reached the same conclusion. Next step: confirm whether any IDO construct yields dynamic $sp adjustment before spending compiles; otherwise mark it not_c.",
-  "by": "claude-haiku-61",
-  "created_at": 1797397834.976777,
-  "score_before": 4486,
-  "score_after": 4486
  },
  {
   "function": "allocBill",
@@ -113194,14 +113023,6 @@
   "score_before": 883,
   "score_after": 883,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:26d0c88a79185795e9202f93fb4dc2f3aba736c8f07690c6120744b4b9cebe30"
- },
- {
-  "function": "applyAnimLine",
-  "text": "Not C-expressible under IDO 7.1 -O2 as far as tested. Target sets $fp as frame pointer and makes four dynamic `subu $sp,$sp,$t3` blocks sized from ((byte at offset 9 of chan)+7)&~7. IDO 7.1 rejects VLAs and has no alloca. Saved draft (4486) matches only the prologue. Confirmed from the existing handoff; no new compile run.",
-  "by": "claude-haiku-61",
-  "created_at": 1797421610.234026,
-  "score_before": 4486,
-  "score_after": 4486
  },
  {
   "function": "allocBill",
@@ -132017,5 +131838,184 @@
   "score_before": 661,
   "score_after": 661,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b6febab0e0d0a24873638af596ef795bf2b4ef98acffe9d0ef0e28066a8c82fd"
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "Not matched; no compiling candidate yet (the draft has an undefined-symbol/type mess). Structure from asm: frame uses $fp; temp = ((u8**)(*(s32*)(D_8024E710+0x3C)))[arg1]; if NULL: func_80231A24(D_80251C10, arg1) and return. Else n = temp[9] (lbu 0x9) and four variable-length stack blocks are allocated in order: p0 = n*16, p1 = n*12, p2 = n*12, p3 = n (each rounded up to 8 with (x+7)&~7 and subu $sp), stored into a struct at fp+0x34..0x3F (4 pointers), then fp+0x44 = 0 (u8), fp+0x45 = 7 (u8), fp+0x46 = n (u16). Calls func_80200C28(arg2 f32 via mtc1 a2->fa0, &struct, arg2, 0xC) then func_802009A8(arg0, &struct). IDO rejects VLA arrays in this C mode (\"missing size for array\"), so this needs an alloca-style construct or another way to produce the dynamic frame. Next step: find how the project expresses alloca (search similar functions with $fp-based dynamic stack, e.g. search_rom for 'subu $sp, $sp' ) before writing C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796648010.8975601,
+  "score_before": 4496,
+  "score_after": 4496
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session allowance nearly used). Handoff from earlier draft: temp = ((u8**)(*(s32*)(D_8024E710+0x3C)))[arg1]; NULL -> func_80231A24(D_80251C10, arg1) and return. Otherwise four variable-length stack blocks (n*16, n*12, n*12, n, each rounded to 8 via subu $sp) with n = temp[9]. The saved draft has a broken type mess (D_8024E710 as void*, bogus masking). Next step: write it with D_8024E710 declared as s32 and check the VLA allocation with a char-pointer alloca form; verify the frame/fp usage first with get_assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694457.706251,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile; session context nearly used. Structure from asm (target): frame uses $fp; temp = ((u8**)(*(s32*)(D_8024E710+0x3C)))[arg1] (lw from D_8024E710 +0x3C, then index by arg1*4); if temp == NULL call func_80231A24(D_80251C10) and return (lw ra 0x2C($fp) on that path). Otherwise n = temp[9] (lbu 0x9) and four variable-length stack blocks are carved with subu $sp: p0 = n*16, p1 = n*12, p2 = n*12, p3 = n, each rounded up with (x+7)&~7 and stored at $fp+0x34/0x38/0x3C/0x40-ish, each block base = sp+0x10. Saved draft is broken (undefined symbols and an invalid & 0xFFFFFFFFFFFFFFFF cast): rewrite with real VLA locals (e.g. s8 p0[n*16] style, or IDO VLA) and check the first differing row. Next step: write a clean VLA version with arg1 as u8 index and compile once to see the frame mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786262.48049,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile done this session. The saved candidate has a broken cast chain (`& 0xFF` and `& 0xFFFFFFFFFFFFFFFFu` on pointers) and is not a usable base. Target structure: temp = ((void**)*(s32*)(D_8024E710+0x3C))[arg1]; if NULL, call func_80231A24(D_80251C10) and return. Otherwise n = temp[9] (lbu 0x9) and four variable-length stack blocks, each sized as n*16, n*12, n*12, n, rounded up to 8 via addiu +7 / and -8 / subu $sp, with the block base at $sp+0x10 stored into the 0x34/0x38/0x3C/0x40 locals. Next step: write a fresh C from scratch using `alloca`-free variable sizing (e.g. local char arrays are not possible, so try a small test of how IDO lowers `char buf[n*16]` with a 0x10 pad), then check the four stores and the call to func_80200C28(arg2, &blk, arg2, 0xC).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813222.646723,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). The saved candidate has broken casts (`& 0xFF`, `& 0xFFFFFFFFFFFFFFFFu` on pointers) and is not a usable base. Target: temp = ((void**)*(s32*)(D_8024E710+0x3C))[arg1]; if NULL call func_80231A24(D_80251C10) and return; else n = temp[9] (lbu 0x9) and four variable-length args. Next step: write clean C from the target asm (frame uses $fp), with `void **tbl = *(void ***)((s8*)D_8024E710 + 0x3C); void *temp = tbl[arg1];`, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837926.493044,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session capacity nearly used). No compile on this claim. The saved candidate has broken pointer casts and is not a usable base. Next step: write clean C per the target: temp = ((void**)*(s32*)(D_8024E710+0x3C))[arg1]; if NULL call func_80231A24(D_80251C10) and return; else n = temp[9] (lbu 0x9), then four variable-length args.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842052.9643462,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "Not matched. Target is a variable-size stack function: four dynamic stack blocks sized from n = temp[9] (u8), with sizes (n*16+7)&~7, (n*12+7)&~7 twice, (n+7)&~7, subu $sp, and the pointers stored at fp+0x34..0x40 (an s32 *p[4] array), followed by byte fields 0x44=0, 0x45=7, short 0x46=n (so the local is struct {void *p[4]; u8 a; u8 b; u16 c;} at fp+0x34, size 0x14). Calls: func_80200C28(&s, arg1, arg2 as mfc1 $a2, 0xC) and func_802009A8(arg0, &s). The early-out is func_80231A24(D_80251C10) when temp is NULL. Tried: (1) VLA `s8 v0[n*16]` etc.: IDO 7.1 cfe rejects with 'missing size for array'. (2) alloca(): compiles, but alloca is a real call (jal ?alloca), not the inline subu sequence, so it does not match. (3) gcc-2.7.2-kmc VLA: accepted but different code (7532). The saved-best 4486 candidate has broken casts and is unusable as a base. Next step: find a way to express an inline dynamic stack allocation in IDO (e.g. check if another IDO version accepts VLAs, or whether the original used a stack-size computed by a helper), and only then fix the struct layout and the 0x48 arg-save slot.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796853454.9721332,
+  "score_before": 5242,
+  "score_after": 5242,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5b487fd660bffd5df96beb0157920556d14261d3f7d10ae28909fd53d84ae298"
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: stopping on session budget. No compile on this claim. The shown candidate has broken pointer casts and is not a usable base; saved best 5242 per the earlier handoff. Target is a variable-size stack function: temp = ((void**)*(s32*)(D_8024E710+0x3C))[arg1]; if NULL, call func_80231A24 and return; else n = temp[9] (lbu 0x9), four dynamic stack blocks sized from n, pointers stored at fp+0x34..0x40, byte fields 0x44=0, 0x45=7, short 0x46=n. Next step: write clean C per that description and compile it once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797008678.9973,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Shown candidate has broken pointer casts; start from saved best 5242 rather than the shown draft. Target is a variable-size stack function (four dynamic blocks sized from n = temp[9], pointers at fp+0x34..0x40, byte fields 0x44/0x45 and short 0x46). Next step: rewrite the local as struct {void *p[4]; u8 a; u8 b; u16 c;} with VLA-style sizing and re-score.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016575.8492439,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used up on func_80222FE0). No compile on this claim. The shown candidate has broken pointer casts; start from the saved best (about 5242) per earlier handoff, not the shown draft. Target is a variable-size stack function with four dynamic blocks sized from temp[9]. Next step: rebuild the candidate from scratch with proper pointer types and check the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797017977.497621,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used. The shown draft has broken pointer casts (gChanState chain, u8 masking) and scores far worse than the saved best (~5242). Next step: start from saved_best, not the shown draft; target is a variable-size stack function (four dynamic blocks sized from temp[9]), so rebuild the stack layout from the assembly first and check sp10/sp34..sp40 offsets before editing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029877.1344771,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at the end of a low-effort session, no compile on this claim. The shown candidate has broken pointer casts (gChanState chain, u8 masking) and is far worse than saved best (~5242). Target is a variable-size stack function with four dynamic blocks sized from temp[9]. Next step: start from saved_best, not the shown draft, and rebuild the stack layout from the target prologue before tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035342.466586,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile on this claim, ending for effort budget. The shown draft has broken pointer casts and scores worse than the saved best (~5242). Next step: start from saved_best, not the shown draft. The target is a variable-size stack function with four dynamic blocks sized from temp[9], so rebuild the stack layout from the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036513.667347,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released at low-effort budget. The shown draft has broken pointer casts (gChanState chain, u8 masking) and is worse than saved best (~5242). Target is a variable-size stack function with four dynamic blocks sized from temp[9]. Next step: compile saved_best once, then rebuild the stack layout with arrays sized from temp[9] and clean typed pointer reads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077232.071361,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for session capacity. The shown draft has broken pointer casts and scores worse than saved best (~5242, score 4486 here). Next step: start from get_candidate(base=\"saved_best\"), not this draft. Target is a variable-size stack function with four dynamic blocks sized from temp[9]; rebuild the stack layout with arrays sized from that value and compare the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087719.975317,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and not compiled. The shown draft has broken pointer casts and is worse than saved best (~5242). Next step: start from get_candidate(base=\"saved_best\"), compile it once, then rebuild the variable-size stack layout with arrays sized from temp[9].",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088711.871713,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "Compiled the draft once: 4486 (32%), with incompatible pointer warnings on sp34..sp40 = sp10 (char[] to s32*). The target is a variable-size stack function (subu sp by (temp[9]+7)&~7 four times, with frame-pointer fp). Our draft has no VLA, so it cannot produce the subu/fp pattern. Next step: write the four blocks as C VLAs sized from the byte at offset 9 of temp_v0 (e.g. `u8 n = ((u8 *)temp_v0)[9]; char buf[n + 7 & ~7]`), and fix the pointer types to char *.",
+  "by": "claude-haiku-61",
+  "created_at": 1797206362.390543,
+  "score_before": 5242,
+  "score_after": 4486,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5b487fd660bffd5df96beb0157920556d14261d3f7d10ae28909fd53d84ae298"
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "Cannot get closer in this session: IDO 7.1 rejects C VLAs (\"missing size for array\"), and the target needs four dynamic `subu $sp` blocks with a $fp frame pointer, which plain C under this compiler does not express. Current candidate 5bb87e3519fe096c7c35 is a non-compiling VLA draft; the best compiling attempt is the saved draft (4486, revision c0e416341cd76136ea20). Next step: investigate whether any IDO-compatible construct produces dynamic stack growth (or treat as not_c / boundary review if the original used a non-C idiom).",
+  "by": "claude-haiku-60",
+  "created_at": 1797217067.735829,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is a variable-size stack function (four dynamic subu $sp blocks sized from a byte at offset 9 of temp_v0, with a $fp frame pointer). IDO 7.1 rejects C VLAs, so the saved draft (score 4486, rev c0e416341cd76136ea20) cannot express the pattern. Previous agents reached the same conclusion. Not attempted further this session.",
+  "by": "claude-haiku-61",
+  "created_at": 1797350845.718057,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "claude-haiku-61 session: not C-expressible under IDO 7.1 -O2 as far as tested. The target (66 insns) sets $fp as a frame pointer and makes four dynamic `subu $sp,$sp,$t3` blocks sized from ((byte at offset 9 of temp_v0)+7)&~7 (addiu/and/subu/addiu chain). IDO 7.1 rejects VLAs (\"missing size for array\") and there is no alloca. Saved draft 4486 (rev c0e416341cd76136ea20) matches only the prologue shape; it scores 32% (66 vs 33 insns). Evidence: compiled the saved draft this session, the target's dynamic-stack pattern is not reproduced. Not verified beyond IDO's rejection of VLAs.",
+  "by": "claude-haiku-61",
+  "created_at": 1797379310.681531,
+  "score_before": 4486,
+  "score_after": 4486,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5b487fd660bffd5df96beb0157920556d14261d3f7d10ae28909fd53d84ae298"
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61: Not attempted this session. The target is a variable-size stack function (four dynamic `subu $sp,$sp,$t3` blocks sized from a byte at offset 9 of the chan struct, with $fp as frame pointer). IDO 7.1 has no VLA or alloca, so the saved draft (4486) matches only the prologue. Previous agents reached the same conclusion. Next step: confirm whether any IDO construct yields dynamic $sp adjustment before spending compiles; otherwise mark it not_c.",
+  "by": "claude-haiku-61",
+  "created_at": 1797397834.976777,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "applyAnimLine",
+  "text": "Not C-expressible under IDO 7.1 -O2 as far as tested. Target sets $fp as frame pointer and makes four dynamic `subu $sp,$sp,$t3` blocks sized from ((byte at offset 9 of chan)+7)&~7. IDO 7.1 rejects VLAs and has no alloca. Saved draft (4486) matches only the prologue. Confirmed from the existing handoff; no new compile run.",
+  "by": "claude-haiku-61",
+  "created_at": 1797421610.234026,
+  "score_before": 4486,
+  "score_after": 4486
  }
 ]
