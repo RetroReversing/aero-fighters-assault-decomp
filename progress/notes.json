@@ -8089,15 +8089,6 @@
   "score_after": 5
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "Best candidate df4158e1730f94734528 scores 2233 (not matched). Logic is now understood: v0 = min(D_8032AA80,6) as u8; sp1C=(f32)(v0-1)*D_803465C0; sp40=(f32)(D_80348B9A-1)*0.5f kept live across calls (spilled at 0x40, reloaded and *40.0f after the calls); if (D_8032AA80<0xF) {sp30=func_802AEDD4(*(s32*)&D_8032AA74,1); sp24=func_80318348(func_802AEDD4(D_8032AA74,1)); fv1=((func_80318340(sp30)/sp24)-D_803465C4)*D_803465C8;} else fv1=1.0f; if(fv1<0) fv1=0; D_8032AA7C=((sp1C*40)+(sp40*40)+(fv1*20))/100. Remaining mismatch: target frame is 0x48 (needs a 0x40 spill slot for sp40 that our compile does not create, we get 0x30); target loads D_8032AA80 into v1 first, ours into v0/a0 regalloc. Tried: local type changes (s32 v1), declaration reorder, dummy pad locals (no change or worse), spill/stack-padding local repairs (none applicable). Next step: make the compiler keep sp40 live across the first jal (e.g. compute sp40 after the first call, or store temp before call with different ordering) to get the 0x40 slot first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796637987.77142,
-  "score_before": 5435,
-  "score_after": 2233,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
- },
- {
   "function": "getCraftModelId",
   "text": "Best: switch version (score 680, 91% match), source = the m2c switch with sp4 and D_8032AA88 stores (extern s8 D_8032AA88; u8 D_80348BA1). Target is a linear beq chain in SOURCE order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20), no range check, sp4 spilled to 4(sp) in each case and reloaded at a common tail, frame 0x8. Ours emits a slti 0x45 binary split first plus different case order. An if/else-if chain (score 5615) gives bne orientation and is worse. Adding default: break; changes nothing. Next step: find a switch form that IDO lowers to a linear chain (maybe fewer/grouped cases, or the sp4 spill arises from a different variable declaration); try dummy-case trick from the proposals for the switch lowering.",
   "by": "api-claude-haiku-5-5-20",
@@ -19256,15 +19247,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af154b46db366266535f45320138c63076b19be5dd283bd98590b60c0dd5f88b"
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "Not matched. My clean rewrite (f5e6652b058ff02c1758, score 2238) is worse than the saved best 1148. Frame: target 0x48 with ra at 0x14, spills at 0x1C (sp1C float), 0x24 (sp24), 0x30 (sp30 int from func_802AEDD4), 0x40 (sp40 float kept across calls); mine gets 0x30 and reuses registers differently. Target loads D_8032AA80 into v1 and copies to v0 (v0 = v1 or 6), which IDO did not reproduce. Also the target uses fv1 = 1.0f else-branch and a c.lt.s/bc1f clamp, not a branch to store. Next step: start from saved_best (1148) and try to reproduce the 0x48 frame by keeping sp40 and sp1C live across the calls (declare them before the call-site temporaries) and fixing the v0/v1 order via the duplicate-load trick.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796690497.062839,
-  "score_before": 1158,
-  "score_after": 1158,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
- },
- {
   "function": "getCraftModelId",
   "text": "Not matched. Saved best 680 (m2c-style switch) stays. My if/else-if chain (d8771c5719f49e0a12c1, score 5620) is far worse: the target is a linear beq chain on v0 in source order, with each case's `addiu $at,$zero,N` + `beq` preceding its body, and the 0x41 case's `addiu $t6,$zero,0x6D` hoisted before the first beq (the sp4 constants are scheduled ahead of the compares, so each case value is precomputed in a temp). Frame 0x8 with sp4 at 4($sp) reloaded at the tail (`lw $v0,4($sp)`). Next step: write each case's constant into a separate local (or try a switch of the 10 cases in source order with a default that does nothing) and compare; keep the saved 680 unless the beq chain shape appears.",
   "by": "api-claude-haiku-5-5-20",
@@ -22731,14 +22713,6 @@
   "score_after": 3120
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn allowance nearly used). Start from the best saved candidate (df4158e1730f94734528, score 2233 per earlier handoff), not the m2c draft. Known gaps: frame 0x48 with ra at 0x14; spills at 0x1C, 0x24, 0x30, 0x40; sp40 float kept live across the calls and reloaded after them. The v0 = min(D_8032AA80, 6) logic is understood.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796698235.220523,
-  "score_before": 1148,
-  "score_after": 1148
- },
- {
   "function": "getCraftModelId",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn allowance nearly used). Best is the m2c switch with sp4 and D_8032AA88 stores (score 680). Target is a linear beq chain in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20), no range check, sp4 spilled to 4(sp) and reloaded at a common tail, frame 0x8. The if/else-if chain scored 5620 (worse). Next step: keep the switch and add dummy cases or reorder to get the linear beq order.",
   "by": "api-claude-haiku-5-5-20",
@@ -23625,14 +23599,6 @@
   "created_at": 1796767067.579328,
   "score_before": 3120,
   "score_after": 3120
- },
- {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of session budget; no compile on this claim. Saved best (about 1148) stays. Known gaps: frame 0x48 with ra at 0x14; spills at 0x1C, 0x24, 0x30, 0x40; sp40 float kept live across the calls. Next step: start from saved_best, not the m2c draft, and test copying D_8032AA80 through v1 before the v0 = min(.., 6) select.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767071.114111,
-  "score_before": 1148,
-  "score_after": 1148
  },
  {
   "function": "getCraftModelId",
@@ -27662,15 +27628,6 @@
   "score_before": 3260,
   "score_after": 3260,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:be8148138a571ee352e8a9899854814f575d00407169a0836b8ed09db15d86cf"
- },
- {
-  "function": "setFireBaseChanceMode1",
-  "text": "Compiled a clean rewrite (locals sp30/sp24/fv1/sp40/sp1C/v0/once_0, the 0x0F/0x07 branches, D_8032AA7C store): score 1763 (rev c761f2dbc240), 78 vs 77 insns. Main gap is the frame: target is addiu sp,-0x48 with ra at 0x14 and spills at 0x1C (sp1C), 0x24 (sp24), 0x30 (sp30 int), 0x40 (sp40 float); mine is -0x30 with spills at 0x20/0x28/0x2c. Also target keeps the v0 byte in v1 (lbu $v1 then move $v0,$v1) while mine uses $a0. The saved best (1148) still stands. Next step: the frame size needs more live 8-byte or float locals across the calls; try keeping sp40 live across both jal calls by declaring it before v0/once_0 and using it in the store, and test copying D_8032AA80 through a v1-typed temp before the v0 = min(.., 6) step.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782093.6545799,
-  "score_before": 1158,
-  "score_after": 1158,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
  },
  {
   "function": "getCraftModelId",
@@ -36082,14 +36039,6 @@
   "score_after": 3120
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: reached the per-session claim maximum; no compile on this claim. Saved best (about 1158, rev c761f2dbc240 scored 1763 in the handoff) stays. Known gaps: frame 0x48 with ra at 0x14 vs ours 0x30; spills at 0x1C (sp1C), 0x24 (sp24), 0x30 (sp30 int), 0x40 (sp40 float). Next step: start from saved_best, not the m2c draft, and test copying D_8032AA80 through v1 before the v0 = min(.., 6) store, as the handoff suggests.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807334.770612,
-  "score_before": 1148,
-  "score_after": 1148
- },
- {
   "function": "getCraftModelId",
   "text": "Target: linear beq chain on v0 (no range check) in source order 0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20; all 10 case constants hoisted into temps before the chain; sp4 spilled to 4(sp) at each case and reloaded at a common tail; frame 0x8. Tried this session: (a) volatile s32 sp4 / sp4=0 pre-init on the m2c switch: volatile gives 8010 (worse), pre-init 680 (no change). (b) if-chain with u8 copy and separate ifs: 10550 (worse; IDO emits move/bne per if, not the hoisted chain). Saved best remains 680 (m2c switch). Next step: find a switch shape IDO lowers to a straight beq chain without slti range check (try a switch with the sparse cases written as if/else-if with sp4 assigned via a single shared temp and the D_8032AA88 store after the switch), or try a try_local_repairs pass on the 680 candidate's register/order differences.",
   "by": "api-claude-haiku-5-5-20",
@@ -36451,14 +36400,6 @@
   "created_at": 1796808359.412407,
   "score_before": 3120,
   "score_after": 3120
- },
- {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Start from the saved best (about 1158, rev c761f2dbc240 scored 1763 in the earlier handoff), not the m2c draft. Known gaps: frame 0x48 with ra at 0x14 vs ours 0x30; spills at 0x1C, 0x24, 0x30 (int), 0x40 (float). Next step: compile the saved best once and fix the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808367.035475,
-  "score_before": 1148,
-  "score_after": 1148
  },
  {
   "function": "getCraftModelId",
@@ -43787,14 +43728,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:be8148138a571ee352e8a9899854814f575d00407169a0836b8ed09db15d86cf"
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Start from saved_best (about 1158, rev c761f2dbc240), not the m2c draft. Known gaps: frame 0x48 with ra at 0x14 vs ours 0x30; spills at 0x1C, 0x24, 0x30 (int), 0x40 (float). Next step: compile saved_best once and fix the frame layout first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829804.0502489,
-  "score_before": 1148,
-  "score_after": 1148
- },
- {
   "function": "getCraftModelId",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Start from the saved best (680), not the m2c draft. Target is a linear beq chain on D_80348BA1 in source order (0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20); constants hoisted; sp4 spilled and reloaded at a common tail; frame 0x8. Next step: write the if-chain with the case constants hoisted and the spill/reload tail, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -46461,14 +46394,6 @@
   "score_after": 3120
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget used up. No compile on this claim. Start from saved_best rather than the m2c draft. Next step: compile the saved best once, then fix the frame (0x48 with ra at 0x14 in the target, vs 0x30 here) and the spill offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835919.7319129,
-  "score_before": 1148,
-  "score_after": 1148
- },
- {
   "function": "getCraftModelId",
   "text": "Not matched. Best remains 680 (saved switch, rev 293649284cb405c5a77f) but it compiles to a jump table (slti 0x45 / bnez), not the target's beq chain. Target: lbu D_80348BA1; a linear chain of `beq $v0,$at` in source order 0x41,0x81,0x42,0x82,0x44,0x84,0x48,0x88,0x10,0x20, each with the next constant loaded in the delay-slot area, bodies placed after the chain in the same order, each body ends with `b` to a shared `lw v0,4(sp)`; frame 0x8. Tried this session: if/else-if chain with hoisted locals -> 6880 (bne orientation, wrong); switch with (u32)/&0xFF/+0/|0 casts -> 680 or worse; sp4 as u32/s16/u16/s8 -> 680/4980/780. Next step: find a C shape that makes IDO emit a beq chain for 10 sparse cases (e.g. a switch with a case-count/density that suppresses the jump table, or a switch on an s32 copy with the second half of cases in a nested switch), not more casts on sp4.",
   "by": "api-claude-haiku-5-5-20",
@@ -48636,14 +48561,6 @@
   "created_at": 1796840125.784959,
   "score_before": 3120,
   "score_after": 3120
- },
- {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used); released unchanged so the claim is free. The current C in the brief is messy (phantom/goto repair hacks); start from saved_best (about 1158, revision c761f2dbc240), not this draft. Next step: compile saved_best once, then fix the frame (target 0x48 with ra at 0x14, ours 0x30) and the spill offsets (0x1C, 0x24, 0x30 int, 0x40 float).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840129.563756,
-  "score_before": 1148,
-  "score_after": 1148
  },
  {
   "function": "getCraftModelId",
@@ -82984,14 +82901,6 @@
   "score_after": 2025
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget); no compile on this claim. Start from saved_best (about 1158, rev c761f2dbc240), not the messy draft shown in the brief (phantom/goto hacks). Next step: compile saved_best once, then fix the frame (target 0x48 with ra at 0x14; ours 0x30) and the spill offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075946.4276428,
-  "score_before": 1148,
-  "score_after": 1148
- },
- {
   "function": "updateObjSoundEmitter",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget); no compile on this claim. Start from saved best 8cf15354b0ee (score 287); frame is 0x50 vs target 0x48. Next step: drop one more 8-byte local (sp28 or sp2C) to shrink the frame, keeping the arg1 type as u8.",
   "by": "api-claude-haiku-5-5-20",
@@ -88457,14 +88366,6 @@
   "score_after": 2025
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Start from saved_best (about 1158, rev c761f2dbc240), not the messy draft in the brief (phantom/goto repair hacks). Next step: compile saved_best once, then fix the frame (target 0x48 with ra at 0x14; ours 0x30) and the spill offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084366.7427552,
-  "score_before": 1148,
-  "score_after": 1148
- },
- {
   "function": "updateObjSoundEmitter",
   "text": "Still 0x50 frame vs target 0x48; best 287 (no match). Removing pad_unused gives 292 (same frame). Adding unused s32 sp30 gives 287 at revision 7ac4a944c271427ed4dd. Removing temp_v0 fails to compile (it is used). stack_padding/spill_normalization local repairs had nothing untried. Target layout: arg1 home at 0x4C (sw a1,0x4C), sp47 at 0x47, sp40/sp38 floats at 0x40/0x38, sp2C at 0x2C, sp28 at 0x28, temp_v0 in v0 (no spill). Candidate puts arg1 home at 0x54 and sp47 at 0x4F, so the extra 8 bytes sit below the arg home. Next step: find which local is the extra 8-byte slot (try making sp47 a s32 temp inside the branch or moving sp40 assignment after the calls).\nAdded unused s32 sp30 and removed temp_v0 declaration variants; removed pad_unused.\nScore 287 at best, frame still 0x50 vs 0x48; arg1 home at 0x54 vs 0x4C.",
   "by": "api-claude-haiku-5-5-20",
@@ -88875,14 +88776,6 @@
   "created_at": 1797085306.1037838,
   "score_before": 2025,
   "score_after": 2025
- },
- {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, so no compile on this claim. Do not start from the messy draft in the brief (phantom/goto repair hacks). Start from saved_best (about 1158, rev c761f2dbc240), compile it once, then fix the frame (target 0x48 with ra at 0x14; ours 0x30) and the spill offsets. Next step: compile saved_best once, then fix the frame and spill offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085311.935318,
-  "score_before": 1148,
-  "score_after": 1148
  },
  {
   "function": "updateObjSoundEmitter",
@@ -94754,15 +94647,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8c763b9b212f77c2ce4f8050f6595b3eb26c904edcae37ed19f200ca41a2f0f4"
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "Compiled 3 variants this session, none matched; the best is 2317 (rev 8c20810e5c5e90fca5b8). The saved 949 is a hacked permuter result and was not used. Remaining difference is the frame: the target is 0x48 with ra at 0x14, and the target's locals sit at 0x1c/0x24/0x30/0x40. Ours is 0x28-0x30 with locals at 0x18-0x28. Sp30 is spilled to 0x30 in the target and sp24 to 0x24, sp1C to 0x1c, sp40 to 0x40. Reordering the locals did not change the frame. Next step: find what makes the target frame 0x48 (likely an extra 0x10-byte local or call-arg area) before tuning the registers; also the target loads D_8032AA80 into $v1 and clamps via $v0, while ours uses $v0 throughout.\nlocal declaration reordering (sp1C, sp24, sp30, sp40) with the same body\nscore 2317 vs 2323 baseline; frame still 0x30 vs target 0x48; no match",
-  "by": "claude-haiku-61",
-  "created_at": 1797191864.7914171,
-  "score_before": 1158,
-  "score_after": 1158,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
- },
- {
   "function": "createHudGauge",
   "text": "Tried one clean rewrite with the float literals folded at their uses: score 5273, worse than saved best 632. The target does its float multiplies at runtime (mtc1 of 0x4170 / 15.0, mul.s, trunc.w.s), so 1.0f*255.0f folding removed the work. The frame is also 0x28 in the target, vs 0x30 here. Do not fold the literals. Next step: start from the saved best (rev 43bb75d0e6f49c2792e5, score 632) and keep the five float locals, since the handoff's inlining idea conflicts with the runtime float ops in the target.",
   "by": "claude-haiku-61",
@@ -96050,15 +95934,6 @@
   "score_before": 1830,
   "score_after": 1825,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:be8148138a571ee352e8a9899854814f575d00407169a0836b8ed09db15d86cf"
- },
- {
-  "function": "setFireBaseChanceMode1",
-  "text": "Not matched. Best 2184 (rev d1b4fb34a6c3c514ae5c); saved best 949 stands. Three layout variants (pad[4], pad[3] with reordered locals) all stayed at 2184 with frame 0x38 vs target 0x48. Stack slot placement is the blocker, not the expression: target spills sp1C at 0x1c, sp24 at 0x24, sp30 at 0x30, sp40 at 0x40, ra at 0x14. Next step: try an explicit 0x48 frame with an array filler sized so sp40 lands at 0x40, or compile_variants over local orderings. The C math/call order already matches the asm.",
-  "by": "claude-haiku-60",
-  "created_at": 1797197627.521635,
-  "score_before": 1158,
-  "score_after": 1158,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
  },
  {
   "function": "updateObjSoundEmitter",
@@ -102163,15 +102038,6 @@
   "score_after": 1825
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "Not matched. Best clean candidate: revision e261751c61c4d052aaa4 (score 2097); try_local_repairs option 1 (reload_temp_inline, 2081, revision 4e9bb09c75b01f71e70d) is the best measured. Frame 0x48 matched by an unused s32 pad[6] local, but it is fragile. Still differs: register choice (target keeps v in $v1, t in $v0; declaration order and the reload_temp_inline variant did not fix it), and the fv1<0 clamp (target bc1f with mov.s from a zero in $fv0; ours bc1fl). The saved best 949 is a permuter hack with goto/phantom repairs; do not use it as a base. Next step: rewrite the fv1 clamp so the zero is hoisted and the else arm sets fv1 1.0f before the test, then retry the v/t register order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797346378.254977,
-  "score_before": 1158,
-  "score_after": 1158,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
- },
- {
   "function": "updateObjSoundEmitter",
   "text": "Not matched. Saved best 287 (rev 8cf15354b0ee) stays. Dropping the sp28 and temp locals and using arg0+0x64 inline gives frame 0x48 and score 288 (rev 570cbaebce4babbdd796): the diff is sp40 at 0x40 (ours 0x3c) and the sp47 test. Swapping to `(arg1 != 0) && (sp47 != 0xFF)` scored 517 (rev 3c399a5a3f6371ec859e) and grew the frame to 0x50, so do not repeat it. Next step: keep the 288 form, add a local so sp40 lands at 0x40 (e.g. move sp40 declaration above sp47), and leave the test order as is.",
   "by": "claude-haiku-61",
@@ -104580,15 +104446,6 @@
   "score_before": 1825,
   "score_after": 1825,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:be8148138a571ee352e8a9899854814f575d00407169a0836b8ed09db15d86cf"
- },
- {
-  "function": "setFireBaseChanceMode1",
-  "text": "Not matched. I replaced the hacked candidate (phantom_wide, goto join_0, __repair_branch_sp30_0) with a clean version of the same logic; it scored 1764 (77%, rev c5842753752028a84292), better than the handed-over 2081 but worse than the saved 949 (a hacked permuter result, not used). Remaining diffs: the target's frame is 0x48 with ra at 0x14 and the locals at 0x1c/0x24/0x30/0x40, while ours is 0x30 with locals at 0x18-0x28; the target also keeps the byte value in $v1 (lbu $v1) and needs a bc1f (ours emits bc1fl). Next step: find which local layout gives a 0x48 frame (e.g. an extra 16-byte s32 pad array) before any register tuning.\nClean C rewrite of the handed-over logic, removing the goto/phantom hacks\nScore 1764 (77%); frame 0x30 vs target 0x48; byte load in $a0 not $v1; bc1fl vs bc1f",
-  "by": "claude-haiku-61",
-  "created_at": 1797376832.944242,
-  "score_before": 1158,
-  "score_after": 1158,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
  },
  {
   "function": "updateObjSoundEmitter",
@@ -109053,15 +108910,6 @@
   "score_before": 1825,
   "score_after": 1825,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:be8148138a571ee352e8a9899854814f575d00407169a0836b8ed09db15d86cf"
- },
- {
-  "function": "setFireBaseChanceMode1",
-  "text": "Not matched. Best clean candidate revision 79dda7193f3e3b303e27 (score 2097): same as the earlier clean draft plus `s32 pad[6];` local, which makes the frame 0x48 like the target. Tried: no pad (2238, frame 0x30 wrong); sp40 computed before sp1C (3397, worse); clamp as ternary `fv1 = (fv1 < 0.0f) ? 0.0f : fv1;` (no effect, still 2097). Remaining diffs: register choice (target loads D_8032AA80 into $v1 and keeps raw idx in $v1, c in $v0) and the clamp compiles to bc1fl instead of target's bc1f with mov.s from zeroed $fv0. Next step: try declaring idx as u8 and reading it into c via a separate statement, or try the clamp with a zero f32 local.\npad[6] frame fix; sp1C/sp40 order swap; ternary clamp\npad fix matches frame 0x48 but score 2097; swap 3397; ternary no effect",
-  "by": "claude-haiku-61",
-  "created_at": 1797395293.813004,
-  "score_before": 1158,
-  "score_after": 1158,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
  },
  {
   "function": "dumpEmitterTable",
@@ -115284,14 +115132,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:be8148138a571ee352e8a9899854814f575d00407169a0836b8ed09db15d86cf"
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claude Haiku 61, no compile this claim. Inherited candidate uses hacks (phantom_wide, goto join_0, __repair_branch_sp30_0) and is not clean C. Earlier agents: clean draft with `s32 pad[6];` gives frame 0x48 (matches target) at 2097; without pad frame 0x30 (2238); clean rewrite 1764 (rev c5842753752028a84292). Saved best 1158 is a permuter result, not used. Next step: from the clean 1764 draft, fix the frame to 0x48 with ra at 0x14 and locals at 0x1c/0x24/0x30/0x40, then the D_8032AA80 register choice.",
-  "by": "claude-haiku-61",
-  "created_at": 1797416569.211948,
-  "score_before": 949,
-  "score_after": 949
- },
- {
   "function": "updateObjSoundEmitter",
   "text": "Not matched. New saved best 285 (rev 36248a2b1ddf): the frame is now 0x48 and matches. The shape is `u8 sp47; f32 sp40; s32 pad; f32 sp38;` with arg0+0x64 inline, sp40 = 0.0f first, and `if ((sp47 != 0xFF) && (arg1 != 0))`. Remaining diff: the target loads sp47 from 0x4f via `lbu $t8` + `beqz $t8` (the `beq $v0,$at,0xff` form ours emits is different), and has `lbu $v0,0x47`. Failed: swapping the condition to `(arg1 != 0) && (sp47 != 0xFF)` gave 517 (frame 0x50). Pad before sp40 (290), f32 order swapped without pad (295), pad between the f32s (285 = best). Next step: try a union {s32 w; u8 b[4];} for the sp47 slot, or a `(s32)sp47` compare, to get the lbu from 0x4f and the beqz form.",
   "by": "claude-haiku-61",
@@ -115849,15 +115689,6 @@
   "score_before": 1825,
   "score_after": 1825,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:be8148138a571ee352e8a9899854814f575d00407169a0836b8ed09db15d86cf"
- },
- {
-  "function": "setFireBaseChanceMode1",
-  "text": "Not matched. The saved best (949) is a permuter output that uses hacks (phantom_wide, goto join_0, __repair_branch_sp30_0), so it is not a clean basis. Best clean candidate this session: rev fc5ae7f111fca01e40d1 (score 1758), a hack-free rewrite with `s32 pad[6];` and a local `t` for the func_802AEDD4 result. Its remaining diff is a frame size of 0x50 (target 0x48) and the register lifetimes of D_8032AA80 (target loads it into $v1 and moves to $v0). Inlining the second func_802AEDD4 call (rev 85e53322c40791500d74) scored 2131 (worse). Next step: from fc5ae7f111fca01e40d1, drop the `t` local and keep pad[6] only, then check whether the frame lands at 0x48; then fix the lbu register so the value stays in $v1.",
-  "by": "claude-haiku-61",
-  "created_at": 1797418745.759592,
-  "score_before": 1158,
-  "score_after": 1158,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
  },
  {
   "function": "updateObjSoundEmitter",
@@ -126722,14 +126553,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:da75efed32e23ef5c550b76f83d8ab3410aedaa97b6132d8fe35dafb230991e8"
  },
  {
-  "function": "setFireBaseChanceMode1",
-  "text": "[Released without compiling it once; notes not checked by a compile.] tb-b: clean rewrite (lvl=min(sGameMode,6); mode=(f32)(lvl-1)*D_803465C0; coin=(f32)(gCoinPresetIndex-1)*0.5f; if(sGameMode<15){slot=getObjectSlot(gSlotBase,1); max=getStatMax(getObjectSlot(gSlotBase,1)); h=(getStatCurrent(slot)/max-C4)*C8;} else h=1; if(h<0)h=0; G=(mode*40+coin*40+h*20)/100) has every instruction but scores 2238 (ido-7.1 and 5.3 alike): frame 0x30 vs target 0x48 (spill slots 0x1c mode, 0x24 max, 0x30 slot, 0x40 coin) and the target's bc1f+nop where ours gets bc1fl. Saved best's goto/phantom-long-long scaffolding is what gets the frame and bc1f; the real source likely has more locals.",
-  "by": "manual-562eb7c138324f0b",
-  "created_at": 1797870904.696398,
-  "score_before": 949,
-  "score_after": 949
- },
- {
   "function": "osPfsDeleteFile",
   "text": "tb-d: libultra osPfsDeleteFile; this pfs cluster is IDO 5.3 -O2 -mips1 (siblings __osPfsReleasePages, osPfsFileState, osPfsReadWriteFile matched under it). Revision 475e3f6ed2055483c88e (libreultra-shaped source, locals: file_no, ret, int i, inode, dir, u16 sum, last_page, u8 startpage, u8 bank) scores 922 under ido-5.3 -mips1 (trial 3e4069b07f5ac82722e7). Left: target uses one more saved reg ($s4 = copy of bank used only for the bank<banks compares, $s0 = loaded bank passed with andi 0xff to __osPfsRWInode and unmasked as ReleasePages 5th arg); ours keeps bank in $s0 and spills the load. Fixing that adds 8 bytes of frame, which fixes all stack rows. Tried: int bank (1524), int bank+int startpage (2426), unprototyped ReleasePages (1724), while instead of for (1422).",
   "by": "manual-01d1a2d1c245401c",
@@ -128416,15 +128239,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
- },
- {
-  "function": "setFireBaseChanceMode1",
-  "text": "Improved clean faithful C from 949 -> 279 -> 80 (98.9% match, 77/77 exact insns in exact order, stripped phantom_wide/goto join_0/__repair_branch scaffolding). Key findings: (1) Hoisting coinTerm *= 40.0f before if (healthTerm < 0.0f) shares the 40.0f constant, emits in-place mul.s before bc1f, and keeps bc1f+nop instead of bc1fl (1915 -> 279; landed as decomp-repair#3958 float_scale_before_clamp). (2) Putting slot=getObjectSlot(...) and max=getStatMax(...) on one line (or under ido-7.1-ncc C++ as getSlot(gSlotBase,1)->getCur() / getSlot(gSlotBase,1)->getMax()) fixes sw $v0 scheduling (279 -> 80). (3) Remaining blocker for 80 -> 0: frame 0x48 vs 0x30 (spills 0x1c modeTerm, 0x24 max, 0x30 slot, 0x40 coinTerm; adding 5 pad locals + do{do{if(healthTerm<0.0f)...}} gets 40) and final 8 tail float regalloc rows where target emits mul.s $f0,$f4,$f12 and mul.s $f2,$f2,$f6 in the last block. passes.py ugen listing proves ido-7.1/ido-5.3/ido-7.1-ncc ugen never allocates $f0/$f2 for single-block expression temps (only $f4/$f6/$f8/$f10/$f16/$f18); target needs uopt-colored $f0/$f2 or a different compiler (ido-5.3-cxx / ido-6.0-tables4 unavailable due to guest VM ENOSPC).",
-  "by": "manual-8222ee0b32e84ae5",
-  "created_at": 1797889993.116525,
-  "score_before": 279,
-  "score_after": 80,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
  },
  {
   "function": "func_802073D8",
@@ -131881,5 +131695,209 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a9ec15af6365d410c8ee2770be38b6177151858d7a63440199e735ea7915ef37"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "Best candidate df4158e1730f94734528 scores 2233 (not matched). Logic is now understood: v0 = min(D_8032AA80,6) as u8; sp1C=(f32)(v0-1)*D_803465C0; sp40=(f32)(D_80348B9A-1)*0.5f kept live across calls (spilled at 0x40, reloaded and *40.0f after the calls); if (D_8032AA80<0xF) {sp30=func_802AEDD4(*(s32*)&D_8032AA74,1); sp24=func_80318348(func_802AEDD4(D_8032AA74,1)); fv1=((func_80318340(sp30)/sp24)-D_803465C4)*D_803465C8;} else fv1=1.0f; if(fv1<0) fv1=0; D_8032AA7C=((sp1C*40)+(sp40*40)+(fv1*20))/100. Remaining mismatch: target frame is 0x48 (needs a 0x40 spill slot for sp40 that our compile does not create, we get 0x30); target loads D_8032AA80 into v1 first, ours into v0/a0 regalloc. Tried: local type changes (s32 v1), declaration reorder, dummy pad locals (no change or worse), spill/stack-padding local repairs (none applicable). Next step: make the compiler keep sp40 live across the first jal (e.g. compute sp40 after the first call, or store temp before call with different ordering) to get the 0x40 slot first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796637987.77142,
+  "score_before": 5435,
+  "score_after": 2233,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "Not matched. My clean rewrite (f5e6652b058ff02c1758, score 2238) is worse than the saved best 1148. Frame: target 0x48 with ra at 0x14, spills at 0x1C (sp1C float), 0x24 (sp24), 0x30 (sp30 int from func_802AEDD4), 0x40 (sp40 float kept across calls); mine gets 0x30 and reuses registers differently. Target loads D_8032AA80 into v1 and copies to v0 (v0 = v1 or 6), which IDO did not reproduce. Also the target uses fv1 = 1.0f else-branch and a c.lt.s/bc1f clamp, not a branch to store. Next step: start from saved_best (1148) and try to reproduce the 0x48 frame by keeping sp40 and sp1C live across the calls (declare them before the call-site temporaries) and fixing the v0/v1 order via the duplicate-load trick.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690497.062839,
+  "score_before": 1158,
+  "score_after": 1158,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (turn allowance nearly used). Start from the best saved candidate (df4158e1730f94734528, score 2233 per earlier handoff), not the m2c draft. Known gaps: frame 0x48 with ra at 0x14; spills at 0x1C, 0x24, 0x30, 0x40; sp40 float kept live across the calls and reloaded after them. The v0 = min(D_8032AA80, 6) logic is understood.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796698235.220523,
+  "score_before": 1148,
+  "score_after": 1148
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of session budget; no compile on this claim. Saved best (about 1148) stays. Known gaps: frame 0x48 with ra at 0x14; spills at 0x1C, 0x24, 0x30, 0x40; sp40 float kept live across the calls. Next step: start from saved_best, not the m2c draft, and test copying D_8032AA80 through v1 before the v0 = min(.., 6) select.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767071.114111,
+  "score_before": 1148,
+  "score_after": 1148
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "Compiled a clean rewrite (locals sp30/sp24/fv1/sp40/sp1C/v0/once_0, the 0x0F/0x07 branches, D_8032AA7C store): score 1763 (rev c761f2dbc240), 78 vs 77 insns. Main gap is the frame: target is addiu sp,-0x48 with ra at 0x14 and spills at 0x1C (sp1C), 0x24 (sp24), 0x30 (sp30 int), 0x40 (sp40 float); mine is -0x30 with spills at 0x20/0x28/0x2c. Also target keeps the v0 byte in v1 (lbu $v1 then move $v0,$v1) while mine uses $a0. The saved best (1148) still stands. Next step: the frame size needs more live 8-byte or float locals across the calls; try keeping sp40 live across both jal calls by declaring it before v0/once_0 and using it in the store, and test copying D_8032AA80 through a v1-typed temp before the v0 = min(.., 6) step.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782093.6545799,
+  "score_before": 1158,
+  "score_after": 1158,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: reached the per-session claim maximum; no compile on this claim. Saved best (about 1158, rev c761f2dbc240 scored 1763 in the handoff) stays. Known gaps: frame 0x48 with ra at 0x14 vs ours 0x30; spills at 0x1C (sp1C), 0x24 (sp24), 0x30 (sp30 int), 0x40 (sp40 float). Next step: start from saved_best, not the m2c draft, and test copying D_8032AA80 through v1 before the v0 = min(.., 6) store, as the handoff suggests.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807334.770612,
+  "score_before": 1148,
+  "score_after": 1148
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Start from the saved best (about 1158, rev c761f2dbc240 scored 1763 in the earlier handoff), not the m2c draft. Known gaps: frame 0x48 with ra at 0x14 vs ours 0x30; spills at 0x1C, 0x24, 0x30 (int), 0x40 (float). Next step: compile the saved best once and fix the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808367.035475,
+  "score_before": 1148,
+  "score_after": 1148
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget is nearly used, so no compile on this claim. Start from saved_best (about 1158, rev c761f2dbc240), not the m2c draft. Known gaps: frame 0x48 with ra at 0x14 vs ours 0x30; spills at 0x1C, 0x24, 0x30 (int), 0x40 (float). Next step: compile saved_best once and fix the frame layout first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829804.0502489,
+  "score_before": 1148,
+  "score_after": 1148
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget used up. No compile on this claim. Start from saved_best rather than the m2c draft. Next step: compile the saved best once, then fix the frame (0x48 with ra at 0x14 in the target, vs 0x30 here) and the spill offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835919.7319129,
+  "score_before": 1148,
+  "score_after": 1148
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context nearly used); released unchanged so the claim is free. The current C in the brief is messy (phantom/goto repair hacks); start from saved_best (about 1158, revision c761f2dbc240), not this draft. Next step: compile saved_best once, then fix the frame (target 0x48 with ra at 0x14, ours 0x30) and the spill offsets (0x1C, 0x24, 0x30 int, 0x40 float).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840129.563756,
+  "score_before": 1148,
+  "score_after": 1148
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget); no compile on this claim. Start from saved_best (about 1158, rev c761f2dbc240), not the messy draft shown in the brief (phantom/goto hacks). Next step: compile saved_best once, then fix the frame (target 0x48 with ra at 0x14; ours 0x30) and the spill offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075946.4276428,
+  "score_before": 1148,
+  "score_after": 1148
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Start from saved_best (about 1158, rev c761f2dbc240), not the messy draft in the brief (phantom/goto repair hacks). Next step: compile saved_best once, then fix the frame (target 0x48 with ra at 0x14; ours 0x30) and the spill offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084366.7427552,
+  "score_before": 1148,
+  "score_after": 1148
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, so no compile on this claim. Do not start from the messy draft in the brief (phantom/goto repair hacks). Start from saved_best (about 1158, rev c761f2dbc240), compile it once, then fix the frame (target 0x48 with ra at 0x14; ours 0x30) and the spill offsets. Next step: compile saved_best once, then fix the frame and spill offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085311.935318,
+  "score_before": 1148,
+  "score_after": 1148
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "Compiled 3 variants this session, none matched; the best is 2317 (rev 8c20810e5c5e90fca5b8). The saved 949 is a hacked permuter result and was not used. Remaining difference is the frame: the target is 0x48 with ra at 0x14, and the target's locals sit at 0x1c/0x24/0x30/0x40. Ours is 0x28-0x30 with locals at 0x18-0x28. Sp30 is spilled to 0x30 in the target and sp24 to 0x24, sp1C to 0x1c, sp40 to 0x40. Reordering the locals did not change the frame. Next step: find what makes the target frame 0x48 (likely an extra 0x10-byte local or call-arg area) before tuning the registers; also the target loads D_8032AA80 into $v1 and clamps via $v0, while ours uses $v0 throughout.\nlocal declaration reordering (sp1C, sp24, sp30, sp40) with the same body\nscore 2317 vs 2323 baseline; frame still 0x30 vs target 0x48; no match",
+  "by": "claude-haiku-61",
+  "created_at": 1797191864.7914171,
+  "score_before": 1158,
+  "score_after": 1158,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "Not matched. Best 2184 (rev d1b4fb34a6c3c514ae5c); saved best 949 stands. Three layout variants (pad[4], pad[3] with reordered locals) all stayed at 2184 with frame 0x38 vs target 0x48. Stack slot placement is the blocker, not the expression: target spills sp1C at 0x1c, sp24 at 0x24, sp30 at 0x30, sp40 at 0x40, ra at 0x14. Next step: try an explicit 0x48 frame with an array filler sized so sp40 lands at 0x40, or compile_variants over local orderings. The C math/call order already matches the asm.",
+  "by": "claude-haiku-60",
+  "created_at": 1797197627.521635,
+  "score_before": 1158,
+  "score_after": 1158,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "Not matched. Best clean candidate: revision e261751c61c4d052aaa4 (score 2097); try_local_repairs option 1 (reload_temp_inline, 2081, revision 4e9bb09c75b01f71e70d) is the best measured. Frame 0x48 matched by an unused s32 pad[6] local, but it is fragile. Still differs: register choice (target keeps v in $v1, t in $v0; declaration order and the reload_temp_inline variant did not fix it), and the fv1<0 clamp (target bc1f with mov.s from a zero in $fv0; ours bc1fl). The saved best 949 is a permuter hack with goto/phantom repairs; do not use it as a base. Next step: rewrite the fv1 clamp so the zero is hoisted and the else arm sets fv1 1.0f before the test, then retry the v/t register order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797346378.254977,
+  "score_before": 1158,
+  "score_after": 1158,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "Not matched. I replaced the hacked candidate (phantom_wide, goto join_0, __repair_branch_sp30_0) with a clean version of the same logic; it scored 1764 (77%, rev c5842753752028a84292), better than the handed-over 2081 but worse than the saved 949 (a hacked permuter result, not used). Remaining diffs: the target's frame is 0x48 with ra at 0x14 and the locals at 0x1c/0x24/0x30/0x40, while ours is 0x30 with locals at 0x18-0x28; the target also keeps the byte value in $v1 (lbu $v1) and needs a bc1f (ours emits bc1fl). Next step: find which local layout gives a 0x48 frame (e.g. an extra 16-byte s32 pad array) before any register tuning.\nClean C rewrite of the handed-over logic, removing the goto/phantom hacks\nScore 1764 (77%); frame 0x30 vs target 0x48; byte load in $a0 not $v1; bc1fl vs bc1f",
+  "by": "claude-haiku-61",
+  "created_at": 1797376832.944242,
+  "score_before": 1158,
+  "score_after": 1158,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "Not matched. Best clean candidate revision 79dda7193f3e3b303e27 (score 2097): same as the earlier clean draft plus `s32 pad[6];` local, which makes the frame 0x48 like the target. Tried: no pad (2238, frame 0x30 wrong); sp40 computed before sp1C (3397, worse); clamp as ternary `fv1 = (fv1 < 0.0f) ? 0.0f : fv1;` (no effect, still 2097). Remaining diffs: register choice (target loads D_8032AA80 into $v1 and keeps raw idx in $v1, c in $v0) and the clamp compiles to bc1fl instead of target's bc1f with mov.s from zeroed $fv0. Next step: try declaring idx as u8 and reading it into c via a separate statement, or try the clamp with a zero f32 local.\npad[6] frame fix; sp1C/sp40 order swap; ternary clamp\npad fix matches frame 0x48 but score 2097; swap 3397; ternary no effect",
+  "by": "claude-haiku-61",
+  "created_at": 1797395293.813004,
+  "score_before": 1158,
+  "score_after": 1158,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claude Haiku 61, no compile this claim. Inherited candidate uses hacks (phantom_wide, goto join_0, __repair_branch_sp30_0) and is not clean C. Earlier agents: clean draft with `s32 pad[6];` gives frame 0x48 (matches target) at 2097; without pad frame 0x30 (2238); clean rewrite 1764 (rev c5842753752028a84292). Saved best 1158 is a permuter result, not used. Next step: from the clean 1764 draft, fix the frame to 0x48 with ra at 0x14 and locals at 0x1c/0x24/0x30/0x40, then the D_8032AA80 register choice.",
+  "by": "claude-haiku-61",
+  "created_at": 1797416569.211948,
+  "score_before": 949,
+  "score_after": 949
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "Not matched. The saved best (949) is a permuter output that uses hacks (phantom_wide, goto join_0, __repair_branch_sp30_0), so it is not a clean basis. Best clean candidate this session: rev fc5ae7f111fca01e40d1 (score 1758), a hack-free rewrite with `s32 pad[6];` and a local `t` for the func_802AEDD4 result. Its remaining diff is a frame size of 0x50 (target 0x48) and the register lifetimes of D_8032AA80 (target loads it into $v1 and moves to $v0). Inlining the second func_802AEDD4 call (rev 85e53322c40791500d74) scored 2131 (worse). Next step: from fc5ae7f111fca01e40d1, drop the `t` local and keep pad[6] only, then check whether the frame lands at 0x48; then fix the lbu register so the value stays in $v1.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418745.759592,
+  "score_before": 1158,
+  "score_after": 1158,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "[Released without compiling it once; notes not checked by a compile.] tb-b: clean rewrite (lvl=min(sGameMode,6); mode=(f32)(lvl-1)*D_803465C0; coin=(f32)(gCoinPresetIndex-1)*0.5f; if(sGameMode<15){slot=getObjectSlot(gSlotBase,1); max=getStatMax(getObjectSlot(gSlotBase,1)); h=(getStatCurrent(slot)/max-C4)*C8;} else h=1; if(h<0)h=0; G=(mode*40+coin*40+h*20)/100) has every instruction but scores 2238 (ido-7.1 and 5.3 alike): frame 0x30 vs target 0x48 (spill slots 0x1c mode, 0x24 max, 0x30 slot, 0x40 coin) and the target's bc1f+nop where ours gets bc1fl. Saved best's goto/phantom-long-long scaffolding is what gets the frame and bc1f; the real source likely has more locals.",
+  "by": "manual-562eb7c138324f0b",
+  "created_at": 1797870904.696398,
+  "score_before": 949,
+  "score_after": 949
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "Improved clean faithful C from 949 -> 279 -> 80 (98.9% match, 77/77 exact insns in exact order, stripped phantom_wide/goto join_0/__repair_branch scaffolding). Key findings: (1) Hoisting coinTerm *= 40.0f before if (healthTerm < 0.0f) shares the 40.0f constant, emits in-place mul.s before bc1f, and keeps bc1f+nop instead of bc1fl (1915 -> 279; landed as decomp-repair#3958 float_scale_before_clamp). (2) Putting slot=getObjectSlot(...) and max=getStatMax(...) on one line (or under ido-7.1-ncc C++ as getSlot(gSlotBase,1)->getCur() / getSlot(gSlotBase,1)->getMax()) fixes sw $v0 scheduling (279 -> 80). (3) Remaining blocker for 80 -> 0: frame 0x48 vs 0x30 (spills 0x1c modeTerm, 0x24 max, 0x30 slot, 0x40 coinTerm; adding 5 pad locals + do{do{if(healthTerm<0.0f)...}} gets 40) and final 8 tail float regalloc rows where target emits mul.s $f0,$f4,$f12 and mul.s $f2,$f2,$f6 in the last block. passes.py ugen listing proves ido-7.1/ido-5.3/ido-7.1-ncc ugen never allocates $f0/$f2 for single-block expression temps (only $f4/$f6/$f8/$f10/$f16/$f18); target needs uopt-colored $f0/$f2 or a different compiler (ido-5.3-cxx / ido-6.0-tables4 unavailable due to guest VM ENOSPC).",
+  "by": "manual-8222ee0b32e84ae5",
+  "created_at": 1797889993.116525,
+  "score_before": 279,
+  "score_after": 80,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "aero-s11: saved 80 -> 40 (recorded). Source: /tmp/dd-aero-s11 is gone after stop; shape = locals declared in order clamped, coinTerm, healthTerm, limit(f32), pad0, slot, pad1, pad2, max, pad3, modeTerm, pad4 (all function scope; IDO gives each declared local a frame word in reverse declaration order, so this puts spills at 0x40/0x30/0x24/0x1c and frame 0x48), limit = do{do{limit=0.0f;}while(0);}while(0); health clamp uses limit; everything else as before. Only 8 register rows remain in the last block: target colours mul.s $f0=mode*40 and $f2=health*20 (uopt-colored, not ugen temps; ugen round-robin then gives 20.0->f6, 100.0->f16, f8,f10,f18) but ours leaves mode*40 a single-block ugen temp (f6). Tried: named scaled locals, register keyword, limit reuse, healthTerm *= 20 (in place f2 works but reorders the 20.0 load, 940), modeTerm *= 40 (hoists, 1084), dead second use; prove_chain all families finds nothing. Repair request queued for the pad interleave.",
+  "by": "manual-4bd8bf3d081543ff",
+  "created_at": 1797986213.643249,
+  "score_before": 80,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
+ },
+ {
+  "function": "setFireBaseChanceMode1",
+  "text": "aero-o3: matched 40 -> 0. Mechanism: uopt colours only values that cross blocks; `f32 lead = modeTerm * 40.0f; if (lead) {}` (empty if emits nothing) puts the product in $f0, and `healthTerm *= 20.0f;` keeps health in $f2; then `G = (lead + coinTerm + healthTerm) / 100.0f;`. The do/while fence around limit = 0.0f is unneeded (plain also 0); pads kept. Rule ido_float_sum_lead_product_live_across_empty_if (decomp-repair#4754).",
+  "by": "manual-5ff038c3133949f6",
+  "created_at": 1797986857.226638,
+  "score_before": 40,
+  "score_after": 0,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:689f2b23504707248c659104e02f19c34cfb021a5e15ed82a64c416ba132f9ac"
  }
 ]
