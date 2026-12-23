@@ -11981,14 +11981,6 @@
   "score_after": 20952
  },
  {
-  "function": "func_802F6BA4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; no compile this claim. The m2c draft has undefined locals (unset_t0, unset_t2 used as pointers) and must be rebuilt before judging. Structure: a switch on func_802FB134 result (cases 1,2,3,4,10,11 map to sp38 = 4,2,1,8,0x10,0x20, plus goto-shared cases 12-22 from a second switch on byte at D_80348B50+0x6C), then a branch on temp_v1 (D_8032AA80) against 0xD / 0xE / other, with range checks on the D_80348B58 table. Next step: declare the shared base as a real struct pointer (the arg0-relative and D_80348B50-relative accesses look like the same object), then match the 0xD/0xE branch layout first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658233.099761,
-  "score_before": 23951,
-  "score_after": 23951
- },
- {
   "function": "func_802E700C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; no compile this claim, released so it is not held. The m2c draft uses __repair_pin_* temporaries and a do/while over var_s0 (100..1000 step 100) that calls func_80231A24 with f64 varargs; the pins are artefacts and should be removed before judging. Next step: write the loop body plainly with f32 temps, then compare the 13-way if-chain on arg0+0x18 with the target's jump table (IDO may need the case order to match).",
   "by": "api-claude-haiku-5-5-20",
@@ -29671,14 +29663,6 @@
   "score_after": 5752
  },
  {
-  "function": "func_802F6BA4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). The current draft uses undefined locals (unset_t0, unset_t2 used as pointers) and must be rebuilt before judging; it is not compilable as is. Saved best under ido-5.3 is 15217 (own profile 15282). Structure: a switch on func_802FB134's result mapping cases 1,2,3,4,10,11 to sp38 = 4,2,1,8,0x10,0x20, a second switch on the byte at D_80348B50+0x6C with the same mapping, then a switch on temp_v1 (0xD, 0xE, default) that calls func_8030CFB4 with threshold comparisons on arg1. Next step: give unset_t0/unset_t2 real types (they are the arg1 thresholds and pointer loads from D_80348B58/D_80348B7C tables) and rebuild the draft, then judge the first switch's jump-table dispatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795637.957321,
-  "score_before": 15282,
-  "score_after": 15282
- },
- {
   "function": "func_802E700C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Draft (rev 8dc0e5a54cd4f1ff6bd5) has __repair_pin_* temporaries and a do/while over var_s0 (100..1000, step 100) calling func_80231A24 with f64 varargs; the pins are artefacts and must be removed before judging. Next step: write the loop body plainly with f32 temps, keep the (f64) casts on the printf-style args, then compile once for the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -38096,14 +38080,6 @@
   "created_at": 1796820864.466144,
   "score_before": 5752,
   "score_after": 5752
- },
- {
-  "function": "func_802F6BA4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). The current draft does not compile: unset_t0 and unset_t2 are used as pointers without being set. Structure: func_802FB134 result switch maps cases 1,2,3,4,10,11 to sp38 = 4,2,1,8,0x10,0x20, with goto-shared cases 12-22 from a second switch on the byte at D_80348B50+0x6C; a switch on temp_v1 (0xD, 0xE, default) then makes the func_8030CFB4 calls. Saved best 15217 under ido-5.3 (own profile 15282). Next step: replace the unset_t0/unset_t2 pointers with the real base (arg0 / D_8032AA74 field loads), remove the goto hacks, and compile once before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820871.739433,
-  "score_before": 15282,
-  "score_after": 15282
  },
  {
   "function": "func_802E700C",
@@ -48810,14 +48786,6 @@
   "score_after": 5752
  },
  {
-  "function": "func_802F6BA4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: low effort budget. The draft (saved 15217 under ido-5.3, 15282 under its own profile) does not compile: unset_t0 and unset_t2 are used as pointers, and the switch-2 goto labels are tangled. Next step: rebuild from the asm. Start with the switch on func_802FB134's result (cases 1,2,3,4,10,11 map to sp38 = 4,2,1,8,0x10,0x20), then the second switch on the byte at D_80348B50+0x6C, then the temp_v1 switch with its 0xD/0xE/default arms. Declare the missing locals before compiling.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848788.69176,
-  "score_before": 15282,
-  "score_after": 15282
- },
- {
   "function": "func_802E700C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The current draft (rev 8dc0e5a54cd4f1ff6bd5) still has __repair_pin_* temporaries and a stray __repair___repair_pin_1_1, so it is not a clean source. The best recorded attempt (5394, 84%) is a plain-f32 rewrite. Its frame is correct (addiu -0xa8) but the locals sit in the wrong slots: the target saves ra at 0x6c and spills spA0 at 0xa0, sp9C 0x9c, sp98 0x98, sp70[2] at 0x70. Next step: from the 5394 source, drop the remaining pins and the stray name, then declare the f32 spills in the order spA0, sp9C, sp98, sp8C so they land at 0xa0/0x9c/0x98/0x8C.",
   "by": "api-claude-haiku-5-5-20",
@@ -53429,15 +53397,6 @@
   "score_after": 5752
  },
  {
-  "function": "func_802F6BA4",
-  "text": "Not matched. Best remains saved_best 04f4249cbdad (score 15282; use get_candidate base=saved_best). Its draft does not compile: unset_t0/unset_t2 are used as pointers without being set (should come from D_8032AA74 / a computed base loaded at prologue, and the 0xD arg pointer chain), and the switch-2 goto labels are tangled. Target structure: prologue loads D_8032AA74 and lbu 0x3344 (if nonzero -> switch on byte D_80348B50+0x6C, else func_802FB134(D_8032AA74+0x3350,1) with sp38 mapping cases 1,2,3,4,10,11 -> 4,2,1,8,0x10,0x20), then a jump table on temp_v1 (D_8032AA80). Next step: rebuild the function from the asm starting with the first branch (bnez on 0x3344) and the jump table at D_80344494 for the func_802FB134 switch, with unset pointers replaced by real locals; do not use the stub placeholder (I compiled a stub once, which replaced the working candidate revision; restore saved_best first).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864841.845866,
-  "score_before": 25911,
-  "score_after": 25911,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca4055cb9e9a674aba8c4688d93ad01b2921799a90dcff7f6800026b30863a32"
- },
- {
   "function": "func_802E700C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached after func_802F6BA4. Start from saved_best (5394, plain-f32 rewrite), not the current draft with __repair_pin temporaries. Frame size addiu -0xa8 matches; locals are in the wrong slots (target ra at 0x6c, spA0 at 0xa0, sp9C 0x9c, sp98 0x98, sp70[2] at 0x70; candidate has extra ~8 bytes of locals). Next step: remove the extra local (__repair_unused_frame_0 / __repair_pin_*) and reorder declarations so the f32 spill slots line up.",
   "by": "api-claude-haiku-5-5-20",
@@ -57594,14 +57553,6 @@
   "created_at": 1796876325.228678,
   "score_before": 5752,
   "score_after": 5752
- },
- {
-  "function": "func_802F6BA4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending at the session budget. The saved draft does not compile: unset_t0/unset_t2 are used as pointers without being set, and the switch-2 goto labels are tangled. Next step: rebuild from the asm, starting from the prologue loads of D_8032AA74 (+0x3344 test) and the switch on func_802FB134's result (cases 1,2,3,4,10,11 map to sp38 = 4,2,1,8,0x10,0x20).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876332.000179,
-  "score_before": 15282,
-  "score_after": 15282
  },
  {
   "function": "func_802E700C",
@@ -79785,14 +79736,6 @@
   "score_after": 5752
  },
  {
-  "function": "func_802F6BA4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly exhausted. Saved best 15282 (rev 04f4249cbdad, use get_candidate base=saved_best); the draft does not compile (unset_t0/unset_t2 used as pointers, tangled goto labels into switch 2). Earlier note: ido-5.3 profile scored 15217 (not exact). Next step: rebuild from the asm: prologue loads D_8032AA74 and tests lbu 0x3344; if zero, call func_802FB134(D_8032AA74+0x3350,1) and switch on its result (cases 0,1-4,10,11,12-15,21,22); else switch on D_80348B50+0x6C. Then the three-way arg1 compare chain against D_80348B58 +0/+4/+8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079751.953655,
-  "score_before": 15282,
-  "score_after": 15282
- },
- {
   "function": "func_802E700C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget reached. Start from saved_best (5394, plain-f32 rewrite), not the current draft (__repair_pin_* temporaries and a stray __repair___repair_pin_1_1). Frame addiu -0xa8 matches; target slots: ra 0x6c, spA0 0xa0, sp9C 0x9c, sp98 0x98, sp70[2] at 0x70. Next step: compile saved_best, then fix the local declaration order so the slots line up before touching the arithmetic.",
   "by": "api-claude-haiku-5-5-20",
@@ -92882,15 +92825,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56f134c52507333980fca2e9af283f5661d5b8c8730cf4dc7237112c8a511aad"
  },
  {
-  "function": "func_802F6BA4",
-  "text": "Not matched. I compiled only a stub (return 0) to get a measured result, so its score (33685) is meaningless; the saved best (15252) remains the start. The saved draft (rev 04f4249cbdad) doesn't compile: unset_t0/unset_t2 are used as pointers and never set, and the switch-2 goto labels are tangled. Target: 340 insns, 0x40 frame, prologue loads D_8032AA74 and tests byte at +0x3344, then a switch on func_802FB134's result and a switch on D_80348B50+0x6C, then three arg1 range tests (0xd, 0xe, default). Next step: restore saved_best, declare the unset temporaries as real locals (or pointers loaded from D_8032AA74), and compile a version that has the full control flow before tuning registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797285493.445437,
-  "score_before": 25911,
-  "score_after": 25911,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca4055cb9e9a674aba8c4688d93ad01b2921799a90dcff7f6800026b30863a32"
- },
- {
   "function": "func_802E700C",
   "text": "Not matched; releasing early because this needs a full rewrite I did not get to. My clean rewrite (rev ea224f663f4ae34258f8) was a stub that dropped the printf-style calls and float formulas, so its score (23480) says nothing about the real function. Target: 368 asm lines, frame 0xa8, ra at 0x6c, s0-s3 spills, f20/f30 double saves. Structure: a 12-way if/else chain on *(s32*)(arg0+0x18), each calling func_80231A24 with D_803278xx/D_803279xx strings (branches are `addiu $at,$zero,N; bne; lui/addiu $a0; jal; b end` blocks, with a shared tail at .L802E71B8), then func_80231A24(D_80328044); then a do/while loop var_s0 = 100..1000 step 100 with four one-shot flags (var_s1..s3) and f64 printf-style calls (cvt.d.s). Floats come from func_802D25E8/2554/25E0/25D0 on arg0+0xC. Next step: get_candidate(base=\"saved_best\") (3386), keep the 0xa8 frame, then write the if/else chain and the loop body from get_assembly pages 52+ before judging registers.",
   "by": "claude-haiku-61",
@@ -99700,15 +99634,6 @@
   "score_after": 5412
  },
  {
-  "function": "func_802F6BA4",
-  "text": "Not matched. Best candidate rev 73e081f1da62c6cfef93 at score 8084 (76%); target 340 insns, mine 338. Body rewritten from asm as an if/else tree: mode switch (0xE / 0xD / default), sel = arg0->0x1BC, three D_80348B58 range blocks, two switch tables for sp38. Control flow and call argument lists agree with the asm; the remaining diff is register allocation and ordering: the target keeps mode (D_8032AA80) in $v1 and loads the address once, mine reloads via $a2 and recomputes it, and the sel==7 test lowers differently (target beql, mine bnel). try_local_repairs (scratch_role_reuse, dead_copy_source) had no applicable repair. Tried with no gain: moving the sp38 declaration, dropping a temp, splitting sel into a local, dropping the v temp. Next step: write the mode dispatch so the target's first load of D_8032AA80 feeds the 0xE/0xD compares directly (no separate mode variable), then recheck the stack slots (sp38 at 0x38, t1 at 0x30).",
-  "by": "claude-haiku-61",
-  "created_at": 1797391165.222658,
-  "score_before": 25911,
-  "score_after": 8084,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca4055cb9e9a674aba8c4688d93ad01b2921799a90dcff7f6800026b30863a32"
- },
- {
   "function": "func_802E700C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted for a compile. Read the draft only: it has a 12-way if/else chain on *(s32*)(arg0+0x18) that calls func_80231A24 with D_80327C54..D_80328194 strings, then a float loop (var_s0 from 100 to 1000 step 100) with f32 formulas via func_802D25xx and func_8022AA40. The draft has __repair_pin_* temporaries and a stray __repair___repair_pin_1_1 that should be removed; the float constants and the 0x64/0x3E8 loop bounds look right. Target is 368 asm lines with frame 0xa8 and f20/f30 saves. Next step: rewrite from the asm with plain f32 locals (no repair pins), keep the 12-arm string chain, then compile.",
   "by": "claude-haiku-61",
@@ -103755,15 +103680,6 @@
   "score_before": 5754,
   "score_after": 5705,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:56f134c52507333980fca2e9af283f5661d5b8c8730cf4dc7237112c8a511aad"
- },
- {
-  "function": "func_802F6BA4",
-  "text": "Not matched. Best is the saved candidate rev 73e081f1da62c6cfef93 at 8084 (76%, 338 vs 340 insns). Recompiling the saved candidate gives 8084, so the control flow is there; the remaining diff is stack and register layout. The target keeps sp38 at 0x30($sp) and the mode value in a 0x34 slot, while the candidate puts sp38 at 0x38 and the later temporaries at 0x3c. Tried: making `mode` a u8 local (rev a84585617289e34ffc2a). It scored 8199, worse, because it adds an sb/lbu pair at 0x37($sp) that the target does not have, so I did not keep it. Next step: keep `mode` as s32 and only change the declaration order of sp38/v/t1 to move sp38 to the 0x30 slot, then check whether the 0x34 slot holds v. Do not change the mode type.\nChanged mode to u8 local (rev a84585617289e34ffc2a).\nScore 8199, worse than 8084; adds sb/lbu at 0x37($sp).",
-  "by": "claude-haiku-61",
-  "created_at": 1797406601.081683,
-  "score_before": 8084,
-  "score_after": 8084,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca4055cb9e9a674aba8c4688d93ad01b2921799a90dcff7f6800026b30863a32"
  },
  {
   "function": "func_802E700C",
@@ -132422,5 +132338,97 @@
   "created_at": 1798039663.439363,
   "score_before": 297,
   "score_after": 297
+ },
+ {
+  "function": "func_802F6BA4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; no compile this claim. The m2c draft has undefined locals (unset_t0, unset_t2 used as pointers) and must be rebuilt before judging. Structure: a switch on func_802FB134 result (cases 1,2,3,4,10,11 map to sp38 = 4,2,1,8,0x10,0x20, plus goto-shared cases 12-22 from a second switch on byte at D_80348B50+0x6C), then a branch on temp_v1 (D_8032AA80) against 0xD / 0xE / other, with range checks on the D_80348B58 table. Next step: declare the shared base as a real struct pointer (the arg0-relative and D_80348B50-relative accesses look like the same object), then match the 0xD/0xE branch layout first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658233.099761,
+  "score_before": 23951,
+  "score_after": 23951
+ },
+ {
+  "function": "func_802F6BA4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). The current draft uses undefined locals (unset_t0, unset_t2 used as pointers) and must be rebuilt before judging; it is not compilable as is. Saved best under ido-5.3 is 15217 (own profile 15282). Structure: a switch on func_802FB134's result mapping cases 1,2,3,4,10,11 to sp38 = 4,2,1,8,0x10,0x20, a second switch on the byte at D_80348B50+0x6C with the same mapping, then a switch on temp_v1 (0xD, 0xE, default) that calls func_8030CFB4 with threshold comparisons on arg1. Next step: give unset_t0/unset_t2 real types (they are the arg1 thresholds and pointer loads from D_80348B58/D_80348B7C tables) and rebuild the draft, then judge the first switch's jump-table dispatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795637.957321,
+  "score_before": 15282,
+  "score_after": 15282
+ },
+ {
+  "function": "func_802F6BA4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). The current draft does not compile: unset_t0 and unset_t2 are used as pointers without being set. Structure: func_802FB134 result switch maps cases 1,2,3,4,10,11 to sp38 = 4,2,1,8,0x10,0x20, with goto-shared cases 12-22 from a second switch on the byte at D_80348B50+0x6C; a switch on temp_v1 (0xD, 0xE, default) then makes the func_8030CFB4 calls. Saved best 15217 under ido-5.3 (own profile 15282). Next step: replace the unset_t0/unset_t2 pointers with the real base (arg0 / D_8032AA74 field loads), remove the goto hacks, and compile once before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820871.739433,
+  "score_before": 15282,
+  "score_after": 15282
+ },
+ {
+  "function": "func_802F6BA4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: low effort budget. The draft (saved 15217 under ido-5.3, 15282 under its own profile) does not compile: unset_t0 and unset_t2 are used as pointers, and the switch-2 goto labels are tangled. Next step: rebuild from the asm. Start with the switch on func_802FB134's result (cases 1,2,3,4,10,11 map to sp38 = 4,2,1,8,0x10,0x20), then the second switch on the byte at D_80348B50+0x6C, then the temp_v1 switch with its 0xD/0xE/default arms. Declare the missing locals before compiling.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848788.69176,
+  "score_before": 15282,
+  "score_after": 15282
+ },
+ {
+  "function": "func_802F6BA4",
+  "text": "Not matched. Best remains saved_best 04f4249cbdad (score 15282; use get_candidate base=saved_best). Its draft does not compile: unset_t0/unset_t2 are used as pointers without being set (should come from D_8032AA74 / a computed base loaded at prologue, and the 0xD arg pointer chain), and the switch-2 goto labels are tangled. Target structure: prologue loads D_8032AA74 and lbu 0x3344 (if nonzero -> switch on byte D_80348B50+0x6C, else func_802FB134(D_8032AA74+0x3350,1) with sp38 mapping cases 1,2,3,4,10,11 -> 4,2,1,8,0x10,0x20), then a jump table on temp_v1 (D_8032AA80). Next step: rebuild the function from the asm starting with the first branch (bnez on 0x3344) and the jump table at D_80344494 for the func_802FB134 switch, with unset pointers replaced by real locals; do not use the stub placeholder (I compiled a stub once, which replaced the working candidate revision; restore saved_best first).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864841.845866,
+  "score_before": 25911,
+  "score_after": 25911,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca4055cb9e9a674aba8c4688d93ad01b2921799a90dcff7f6800026b30863a32"
+ },
+ {
+  "function": "func_802F6BA4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending at the session budget. The saved draft does not compile: unset_t0/unset_t2 are used as pointers without being set, and the switch-2 goto labels are tangled. Next step: rebuild from the asm, starting from the prologue loads of D_8032AA74 (+0x3344 test) and the switch on func_802FB134's result (cases 1,2,3,4,10,11 map to sp38 = 4,2,1,8,0x10,0x20).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876332.000179,
+  "score_before": 15282,
+  "score_after": 15282
+ },
+ {
+  "function": "func_802F6BA4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly exhausted. Saved best 15282 (rev 04f4249cbdad, use get_candidate base=saved_best); the draft does not compile (unset_t0/unset_t2 used as pointers, tangled goto labels into switch 2). Earlier note: ido-5.3 profile scored 15217 (not exact). Next step: rebuild from the asm: prologue loads D_8032AA74 and tests lbu 0x3344; if zero, call func_802FB134(D_8032AA74+0x3350,1) and switch on its result (cases 0,1-4,10,11,12-15,21,22); else switch on D_80348B50+0x6C. Then the three-way arg1 compare chain against D_80348B58 +0/+4/+8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079751.953655,
+  "score_before": 15282,
+  "score_after": 15282
+ },
+ {
+  "function": "func_802F6BA4",
+  "text": "Not matched. I compiled only a stub (return 0) to get a measured result, so its score (33685) is meaningless; the saved best (15252) remains the start. The saved draft (rev 04f4249cbdad) doesn't compile: unset_t0/unset_t2 are used as pointers and never set, and the switch-2 goto labels are tangled. Target: 340 insns, 0x40 frame, prologue loads D_8032AA74 and tests byte at +0x3344, then a switch on func_802FB134's result and a switch on D_80348B50+0x6C, then three arg1 range tests (0xd, 0xe, default). Next step: restore saved_best, declare the unset temporaries as real locals (or pointers loaded from D_8032AA74), and compile a version that has the full control flow before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797285493.445437,
+  "score_before": 25911,
+  "score_after": 25911,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca4055cb9e9a674aba8c4688d93ad01b2921799a90dcff7f6800026b30863a32"
+ },
+ {
+  "function": "func_802F6BA4",
+  "text": "Not matched. Best candidate rev 73e081f1da62c6cfef93 at score 8084 (76%); target 340 insns, mine 338. Body rewritten from asm as an if/else tree: mode switch (0xE / 0xD / default), sel = arg0->0x1BC, three D_80348B58 range blocks, two switch tables for sp38. Control flow and call argument lists agree with the asm; the remaining diff is register allocation and ordering: the target keeps mode (D_8032AA80) in $v1 and loads the address once, mine reloads via $a2 and recomputes it, and the sel==7 test lowers differently (target beql, mine bnel). try_local_repairs (scratch_role_reuse, dead_copy_source) had no applicable repair. Tried with no gain: moving the sp38 declaration, dropping a temp, splitting sel into a local, dropping the v temp. Next step: write the mode dispatch so the target's first load of D_8032AA80 feeds the 0xE/0xD compares directly (no separate mode variable), then recheck the stack slots (sp38 at 0x38, t1 at 0x30).",
+  "by": "claude-haiku-61",
+  "created_at": 1797391165.222658,
+  "score_before": 25911,
+  "score_after": 8084,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca4055cb9e9a674aba8c4688d93ad01b2921799a90dcff7f6800026b30863a32"
+ },
+ {
+  "function": "func_802F6BA4",
+  "text": "Not matched. Best is the saved candidate rev 73e081f1da62c6cfef93 at 8084 (76%, 338 vs 340 insns). Recompiling the saved candidate gives 8084, so the control flow is there; the remaining diff is stack and register layout. The target keeps sp38 at 0x30($sp) and the mode value in a 0x34 slot, while the candidate puts sp38 at 0x38 and the later temporaries at 0x3c. Tried: making `mode` a u8 local (rev a84585617289e34ffc2a). It scored 8199, worse, because it adds an sb/lbu pair at 0x37($sp) that the target does not have, so I did not keep it. Next step: keep `mode` as s32 and only change the declaration order of sp38/v/t1 to move sp38 to the 0x30 slot, then check whether the 0x34 slot holds v. Do not change the mode type.\nChanged mode to u8 local (rev a84585617289e34ffc2a).\nScore 8199, worse than 8084; adds sb/lbu at 0x37($sp).",
+  "by": "claude-haiku-61",
+  "created_at": 1797406601.081683,
+  "score_before": 8084,
+  "score_after": 8084,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ca4055cb9e9a674aba8c4688d93ad01b2921799a90dcff7f6800026b30863a32"
+ },
+ {
+  "function": "func_802F6BA4",
+  "text": "EXACT in the isolated judge (fast_judge 0, byte-identical) under the function's own profile (ido-7.1 -O2 -mips2); not yet submitted because the app's compile tools are failing. From the saved 450: S32AT((u32) menuCursorFlags, K) for its loads and U8AT((s32) menuCursorFlags, K) for its stores (450 -> 30: ugen then writes no .noalias, as1 keeps the sb above the lbu's), and an empty statement on the line after each t1 = 1; that ends a block (30 -> 0). Submit this source:\nextern u8 *gSlotBase;\nextern u8 sGameMode;\nextern u8 menuCursorFlags[];\nextern s32 D_80348B58[];\nextern s32 D_80348B5C;\nextern u8 D_80348B64[];\nextern u8 D_80348B6D;\nextern u8 D_80348B6E;\nextern u8 D_80348B7C[];\nextern u8 D_80348B8C[];\nextern u8 D_80348B94[];\n\ns32 getEntityTypeCode(s32);\ns32 lookupVehicleStateCode(void *, s32);\nvoid func_8030CFB4(s32, s32, s32, s32, s32, s32, s32, s32);\n\n#define S32AT(p, off) (*(s32 *)((u8 *)(p) + (off)))\n#define U8AT(p, off) (*((u8 *)(p) + (off)))\n\ns32 func_802F6BA4(void *arg0, s32 arg1) {\n  u8 sGameMode_stage;\n    s32 sp38;\n    s32 mode;\n    s32 t1 = 0;\n\n    mode = sGameMode;\n    if (gSlotBase[0x3344] == 0) {\n        s32 v = lookupVehicleStateCode(gSlotBase + 0x3350, 1);\n        switch (v) {\n        case 1: sp38 = 4; break;\n        case 2: sp38 = 2; break;\n        case 3: sp38 = 1; break;\n        case 4: sp38 = 8; break;\n        case 10: sp38 = 0x10; break;\n        case 11: sp38 = 0x20; break;\n        }\n    } else {\n        switch (menuCursorFlags[0x6C]) {\n        case 1: sp38 = 4; break;\n        case 2: sp38 = 2; break;\n        case 3: sp38 = 1; break;\n        case 4: sp38 = 8; break;\n        case 10: sp38 = 0x10; break;\n        case 11: sp38 = 0x20; break;\n        }\n    }\n\n    if (mode == 0xE) goto caseE;\n    if (mode != 0xD) goto caseDef;\n    goto caseD;\ncaseE:\n    {\n        switch (S32AT(arg0, 0x1BC)) {\n        case 6:\n        {\n            if (arg1 >= S32AT((u32) menuCursorFlags, 0x28)) {\n                S32AT(arg0, 0x114) = 0;\n                U8AT((s32) menuCursorFlags, 0x68) = 1;\n                func_8030CFB4(arg1, 2, sp38, 1, D_80348B7C[0], (sGameMode_stage = sGameMode, sGameMode_stage), D_80348B7C[1], D_80348B7C[2]);\n                t1 = 1;\n;\n            }\n        }\n        break;\n        case 7:\n        {\n            if (arg1 >= S32AT((u32) menuCursorFlags, 0x38)) {\n                S32AT(arg0, 0x114) = 0;\n                U8AT((s32) menuCursorFlags, 0x6A) = 1;\n                func_8030CFB4(arg1, 2, sp38, 3, (sGameMode_stage = sGameMode), D_80348B8C[0], D_80348B8C[1], D_80348B8C[2]);\n                t1 = 1;\n;\n            }\n        }\n        break;\n        default:\n        {\n            if (arg1 >= S32AT((u32) menuCursorFlags, 0x30)) {\n                S32AT(arg0, 0x114) = 0;\n                U8AT((s32) menuCursorFlags, 0x69) = 1;\n                func_8030CFB4(arg1, 2, sp38, 2, (sGameMode_stage = sGameMode), D_80348B94[0], D_80348B94[1], D_80348B94[2]);\n                t1 = 1;\n;\n            }\n        }\n        }\n    }\n    goto done;\ncaseD:\n    {\n        if (arg1 >= S32AT((u32) menuCursorFlags, 0x40)) {\n            S32AT(arg0, 0x114) = 0;\n            U8AT((s32) menuCursorFlags, 0x6B) = 1;\n            func_8030CFB4(arg1, 2, sp38, 4, (sGameMode_stage = sGameMode), D_80348B94[0], D_80348B94[1], D_80348B94[2]);\n            t1 = 1;\n;\n        }\n    }\n    goto done;\ncaseDef:\n    {\n        if (arg1 >= D_80348B58[0]) {\n            S32AT(arg0, 0x114) = 0;\n            func_8030CFB4(D_80348B5C, 2, D_80348B6E, 0, getEntityTypeCode(1), D_80348B64[6], D_80348B64[7], D_80348B64[8]);\n            func_8030CFB4(D_80348B58[0], 1, D_80348B6D, 0, getEntityTypeCode(0), D_80348B64[3], D_80348B64[4], D_80348B64[5]);\n            sGameMode_stage = sGameMode;\n            func_8030CFB4(arg1, 0, sp38, 0, sGameMode_stage, D_80348B64[0], D_80348B64[1], D_80348B64[2]);\n            t1 = 1;\n;\n        }\n        if (arg1 >= D_80348B58[1] && arg1 < D_80348B58[0]) {\n            S32AT(arg0, 0x114) = 1;\n            func_8030CFB4(D_80348B5C, 2, D_80348B6E, 0, getEn",
+  "by": "manual-128f8f6d57434c55",
+  "created_at": 1798039656.162448,
+  "score_before": 450,
+  "score_after": 450
  }
 ]
