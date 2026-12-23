@@ -12082,14 +12082,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:62f16fde674624f9a6e096ac67fe07d6331a8eac364d133579816a2b4c563a72"
  },
  {
-  "function": "func_802A8C48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (low effort budget). The machine draft does not compile: the goto-into-switch layout (switch_1_35..38 labels inside a nested switch) and the call func_802A40D0(&sp34, 0xA) has an extra argument versus its declaration (declared as void (s32 *)). Next step: rebuild the switch as a plain jump-table switch with the 35-38 cases written as ordinary cases (the target has a jump table for D_8032AA80-1 < 0x22), fix func_802A40D0's signature to take one argument, then compile and diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658479.16867,
-  "score_before": 2779,
-  "score_after": 2779
- },
- {
   "function": "func_802A7C08",
   "text": "Not matched. Best 6500 (80.6%) at revision f9ffed78a0e45f4412ae; the m2c draft's structure (nine copies of the same loop: for each slot, if ptr && func_80320CE0(ptr), call vtable fn at +0x24 with (ptr+off, arg0+0x32A8, arg0+0x32B0, ptr) and if it returns 0 call vtable +0x2C with (ptr+off2, 0)) is right, with the 0x6CDC/0x6D44/0x6DA8/0x6E24/0x6E3C/0x6E54/0x6E60/0x6EDC/0x6EE8 counts and 0x6C3C/0x6CE0/0x6D48/0x6DAC/0x6E28/0x6E40/0x6E58/0x6E64/0x6EE0 pointer arrays. Remaining diff is register allocation: target keeps the array base in $s2 (move $s2,$a0) and the loop index in $s1; the draft has them swapped, and each loop's pointer temp is loaded into $a3 in the target. Also the temp_a3 extra move (target uses $a3 as the call arg). Next step: try_local_repairs(paired_integer_lifetimes) on the 6500 revision, or swap the names of the index and base so the loop index is declared first; then fix temp_a3 pointer types (declare as u8 *, not void *) to remove the warnings.",
   "by": "api-claude-haiku-5-5-20",
@@ -13617,14 +13609,6 @@
   "score_after": 4681
  },
  {
-  "function": "func_802A8C48",
-  "text": "Profile probe: this saved C scores 2479 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2779 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796666243.6334789,
-  "score_before": 2779,
-  "score_after": 2479
- },
- {
   "function": "func_802A93AC",
   "text": "Profile probe: this saved C scores 4111 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 7892 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14247,14 +14231,6 @@
   "created_at": 1796666173.044013,
   "score_before": 6938,
   "score_after": 4681
- },
- {
-  "function": "func_802A8C48",
-  "text": "Profile probe: this saved C scores 2479 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2779 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796666243.6334789,
-  "score_before": 2779,
-  "score_after": 2479
  },
  {
   "function": "func_802A93AC",
@@ -29848,14 +29824,6 @@
   "score_after": 5594
  },
  {
-  "function": "func_802A8C48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked at the session's effort limit. Start from the saved C (score 2479 under ido-7.1 -O3 -mips2 -G 0, per the earlier profile probe) and try_compiler it with that compiler before editing spellings. The machine draft does not compile: func_802A40D0 is declared with one argument but called with two (&sp34, 0xA), and the goto-into-switch layout (switch_1_35..38) is invalid. Next step: rebuild the nested switch as a plain switch and fix the func_802A40D0 declaration.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795921.693156,
-  "score_before": 1215,
-  "score_after": 1215
- },
- {
   "function": "func_802A7C08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Checked ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul with try_compiler on the saved C: score 5610, not a match. The remaining diff is almost all register allocation: the target keeps arg0 in $s2 and the loop index in $s1 (candidate has them swapped), so every loop's lbu/lw/addu/sll uses the wrong register, and the target's inner loop pointer is $a3 where the candidate uses $a0 or $v1. Structure (nine copies of the same loop, the vtable calls at +0x24 and +0x2C) looks right. Next step: under ido-5.3, reverse the index and base roles (e.g. declare the byte-index variable before arg0 is copied, or use `u8 *base = arg0;` and compute the index from base), then judge with compile_and_diff. Do not change the loop structure.",
   "by": "api-claude-haiku-5-5-20",
@@ -38328,14 +38296,6 @@
   "created_at": 1796820988.504512,
   "score_before": 5594,
   "score_after": 5594
- },
- {
-  "function": "func_802A8C48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The machine draft does not compile: func_802A40D0 is declared with one argument but called as func_802A40D0(&sp34, 0xA) in the draft's switch-2 bodies (the declaration takes s32* only; fix the call or prototype). The draft also has the switch-case goto labels (switch_1_35..38) placed inside switch 2, and M2C_FIELD/__fence_var_v1 artefacts in case 13 (a do/while(0) wrapper around a store loop with var_a0 counting to 0xA). The saved C scores 2479 under ido-7.1 -O3 and 2779 under its own settings, so the optimisation level may be wrong. Next step: try_compiler the saved C with the -O3 profile first to confirm, then rewrite case 13 as a plain loop writing 0x8B4/0x8B8/0x8BC/0x8C0 with stride 0x10 and remove the goto labels.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820998.01537,
-  "score_before": 1215,
-  "score_after": 1215
  },
  {
   "function": "func_802A7C08",
@@ -49109,14 +49069,6 @@
   "score_after": 5594
  },
  {
-  "function": "func_802A8C48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: session effort budget nearly used. Start from saved C (score 1215 under ido-7.1; an earlier profile probe gave 2479 under ido-7.1 -O3 -mips2 -G 0). The machine draft does not compile: func_802A40D0 is declared with one argument but called as func_802A40D0(&sp34, 0xA). Fix the prototype or the call first. Next step: fix the declaration, compile once, then check the switch-1 jump-table dispatch (the case list is non-contiguous: 0..38) against the target's sltiu immediate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848933.936039,
-  "score_before": 1215,
-  "score_after": 1215
- },
- {
   "function": "func_802A7C08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: session effort budget nearly used. Start from the saved C (5645 under its own profile; 5610 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, per the earlier try_compiler). The remaining diff is mostly register allocation: the target keeps arg0 in $s2 and the loop index in $s1, while the candidate has them swapped. Next step: under ido-5.3, declare the loop index before arg0 is used, or try try_local_repairs on the loop bodies.",
   "by": "api-claude-haiku-5-5-20",
@@ -53776,14 +53728,6 @@
   "score_after": 5594
  },
  {
-  "function": "func_802A8C48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Start from saved C (score 1215 under ido-7.1). The machine draft does not compile: func_802A40D0 is declared with one argument (s32 *) but called as func_802A40D0(&sp34, 0xA) in the switch-2 bodies; fix the call or prototype first. The draft also has goto-based switch-2 labels (switch_1_35..38) placed inside case bodies; untangle them into a plain second switch. Next step: fix that call, compile, then check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864968.6940212,
-  "score_before": 1215,
-  "score_after": 1215
- },
- {
   "function": "func_802A7C08",
   "text": "Function is 9 consecutive loops of the same shape (count at arg0+0x6CDC/0x6D44/0x6DA8/0x6E24/0x6E3C/0x6E54/0x6E60/0x6EDC/0x6EE8; array at +0x6C3C/0x6CE0/0x6D48/0x6DAC/0x6E28/0x6E40/0x6E58/0x6E64/0x6EE0; each loop: if (p!=NULL && func_80320CE0(p)) { vt=p->0x7C; if(!vt->0x24(p+vt->0x20, arg0->0x32A8, arg0->0x32B0, p)&0xFF) vt->0x2C(p+vt->0x28,0); } i=(i+1)&0xFF while i<count; i=0). Target keeps arg0 in $s2, index in $s1, frame 0x28 with ra,s2,s1,s0 only. Tried: m2c-style 5645 (saved best) ; macro-expanded 9-loop C scored 11813 (extra s3 saved, regs wrong); single-loop stub 29908 (not a full body). Next step: write the full 9-loop body with a single shared loop-body shape (e.g. one loop per block but with the count reloaded from arg0 each iteration, index in s1 via i declared as s32 and arg0 as u8* but p computed as (u8*)arg0 + i*4 inline, not via a temp s0 pointer), and fix the first mismatch (stack: 4 saved regs only).",
   "by": "api-claude-haiku-5-5-20",
@@ -58014,14 +57958,6 @@
   "created_at": 1796876420.240521,
   "score_before": 5594,
   "score_after": 5594
- },
- {
-  "function": "func_802A8C48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, nothing compiled. Start from the saved C (score 1215 under ido-7.1; an earlier profile probe gave 2479 under ido-7.1 -O3 -mips2 -G 0), not the machine draft. The draft does not compile: func_802A40D0 is declared with one argument but called as func_802A40D0(&sp34, 0xA) in the switch-2 bodies. Fix the prototype or call first; the goto-based switch-2 labels also need rewriting. Next step: rebuild the switch as a plain switch with the 0x22-range jump table and check the frame size (target 0x148-ish, see brief).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876428.53089,
-  "score_before": 1215,
-  "score_after": 1215
  },
  {
   "function": "func_802A7C08",
@@ -80345,15 +80281,6 @@
   "score_after": 1157
  },
  {
-  "function": "func_802A8C48",
-  "text": "Not matched. Best current: 2173 at revision 6429a4547ff139c83946 (saved best 1215 at 620c446120c97486e280 is still the historical best; the draft fails to compile as-is because of a 1-arg/2-arg func_802A40D0 mismatch, fixed by using the 1-arg prototype). Findings: (1) removing the `if (temp < 0x22U)` wrapper and switching directly on D_8032AA80 (cases 1..34, default none) makes the outer dispatch match the target jump-table form (lbu; addiu -1; sltiu 0x22; sll; lw D_80340DF8; jr). (2) Remaining: frame is 0xB8 vs target 0xC0, and every spill slot is 8 bytes too low (target spA8 at 0xA8, mine 0xAC-ish). (3) Switch-2 (temp_v0, cases 1..4 plus label case 16) compiles to a beq chain; target uses a jump table (sltiu ...,4 / sll / lw from a table), so add dummy trailing case labels (see share_knowledge #51539607566) to get the table, which may also fix the frame. Next step: from 6429a45 add dummy cases to the switch-2 (e.g. case 5..8: break) and check frame size 0xC0 before touching register order.\nRemoved the if(temp<0x22U) wrapper so the outer switch becomes the jump-table dispatch; restored draft spBC/spB4 declaration order.\nOuter dispatch now matches target (lbu/addiu/sltiu/sll/lw/jr). Frame still 0xB8 vs 0xC0; spill slots 8 bytes low; switch-2 still beq chain. Score 2173 (worse than saved 1215).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079897.196625,
-  "score_before": 1215,
-  "score_after": 1215,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cb0c6927742e6e240018613acc6b9bed078bb57ee54a68ac6e651753b67abe10"
- },
- {
   "function": "func_802A7C08",
   "text": "Not matched. Best: 2300 at revision db4d568ce19fa501129d (earlier m2c-style draft 5645). The C is nine copies of one loop written as a macro LOOP(CNT, B): ELEM(B)=*(void**)(arg0+i*4+B), OBJ_VT(p)=*(s8**)(p+0x7C), helper macros VT_FN/VT_S16. Loop body: i=0; do { if (elem && func_80320CE0(elem)) { if (!(vt[0x24](p+s16 vt[0x20], *(s32*)(arg0+0x32A8), *(s32*)(arg0+0x32B0), p) & 0xFF)) vt[0x2C](p+s16 vt[0x28], 0); } i=i+1; j=i&0xFF; i=j; } while (j < count). Key finding: advancing as i=i+1; j=i&0xFF; i=j with the while on j gives the andi/slt/move order. Remaining diffs: (a) target has one more instruction in the prologue before the first blez (blez at 0xAC, mine 0xA8); (b) count-register allocation differs (target reloads lbu 0x6D44 after the i=0 reset; mine reuses). Local repair families (scoped i, volatile i, u32 i, const arg0, declaration order) gave no gain. Next step: find the extra prologue instruction in get_assembly lines 0-12 and make the first count load / i reset happen in the order the target uses.",
   "by": "api-claude-haiku-5-5-20",
@@ -93377,15 +93304,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:62f16fde674624f9a6e096ac67fe07d6331a8eac364d133579816a2b4c563a72"
  },
  {
-  "function": "func_802A8C48",
-  "text": "Best is saved rev 5e4c915a0a8345cd9713 at score 1152 (34 differing rows, mostly registers and stack). The first mismatch is register choice: the target loads D_8032AA80 with lui $v0/lbu $v0, the candidate uses $t6. Local repairs gave nothing better: fence-edge move (1282), goto-based loop (1152, no change), u32 var_a0 (1152), switch-case 0 insert (1407, compile error on variant 6). Frame target is 0xc0, which I did not fix. I did not compile this session beyond the repair batch. Next step: apply the switch-2 restructure from the draft, then rename the base-pointer temp so the lui/lbu land in $v0. Leave the variant with the case-0 insertion out.",
-  "by": "claude-haiku-61",
-  "created_at": 1797284482.343814,
-  "score_before": 1152,
-  "score_after": 1152,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cb0c6927742e6e240018613acc6b9bed078bb57ee54a68ac6e651753b67abe10"
- },
- {
   "function": "func_802A7C08",
   "text": "Not matched. Best stays at 2300, rev db4d568ce19fa501129d (restored after the 6070 trial). Tried `j = (i + 1) & 0xFF; i = j;` tail: 6070, swaps arg0/i registers, discard. Target keeps arg0 in $s2 and i in $s1 and reloads the count (lbu $t3,0x6CDC($s2)) in each branch delay slot before the loop-tail join; the candidate loads it once into $t2. Next step: keep the 2300 candidate and try to duplicate the count reload onto each path before the loop-tail join (read the count inside each branch arm); fix i/arg0 register roles before anything else.",
   "by": "claude-haiku-61",
@@ -100256,15 +100174,6 @@
   "score_after": 5147
  },
  {
-  "function": "func_802A8C48",
-  "text": "Not matched; saved best rev 5e4c915a0a8345cd9713 (1152) is still best. Clean macro-case rewrite (rev 74442b0118c9c87c95c0) scored 10307: frame 0xb8 vs 0xc0, and the jump table at D_80340DF8 does not match. ROM table is 35 word entries (0x80340DF8..0x80340E84) pointing to func_802A8C48+0xD8, +0x118, +0x158, +0x198, +0x1D8, +0x258, +0x298, +0x2D8, +0x318, +0x218, +0x338, +0x3B8, +0x3F4, +0x4E8, +0x398, +0x0B8, and more. Each entry is a case body address; the case-value to entry mapping must be read off the assembly. Next step: map each table entry's target address to its case body in get_assembly, rebuild the case set from the saved best, then fix the 0xc0 frame. Not finished in this claim.",
-  "by": "claude-haiku-61",
-  "created_at": 1797390797.332073,
-  "score_before": 1152,
-  "score_after": 1152,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cb0c6927742e6e240018613acc6b9bed078bb57ee54a68ac6e651753b67abe10"
- },
- {
   "function": "func_802A7C08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile in this session. Saved best rev db4d568ce19fa501129d (2300) is unchanged. Previous handoff says the target reloads the count (lbu from 0x6CDC(arg0)) in each branch delay slot before the loop-tail join, while the candidate loads it once. Next step: duplicate the count reload into both branch delay slots of the loop tail, then compile.",
   "by": "claude-haiku-61",
@@ -104362,15 +104271,6 @@
   "score_before": 5594,
   "score_after": 5147,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:62f16fde674624f9a6e096ac67fe07d6331a8eac364d133579816a2b4c563a72"
- },
- {
-  "function": "func_802A8C48",
-  "text": "Not matched. Saved best rev 5e4c915a0a8345cd9713 (1152) is unchanged. This session: try_local_repairs ran six families (fence_edge_in, goto loop, u32 var_a0, extra case 0, signature change). None beat 1152, and the case-0 insert gave 1407. First mismatch is still register choice at the top: target loads D_8032AA80 via $v0 (lui $v0), candidate uses $t6. Frame is 0xc0 in the target versus 0xb8 in the candidate. The draft has invalid C (case labels placed after switch labels), so do not start from it. Next step: rebuild the switch as a clean 35-way dispatch with the case order from the jump table, then check the frame before tuning registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797406251.313937,
-  "score_before": 1152,
-  "score_after": 1152,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cb0c6927742e6e240018613acc6b9bed078bb57ee54a68ac6e651753b67abe10"
  },
  {
   "function": "func_802A7C08",
@@ -132361,5 +132261,105 @@
   "created_at": 1797554533.581585,
   "score_before": 150,
   "score_after": 150
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (low effort budget). The machine draft does not compile: the goto-into-switch layout (switch_1_35..38 labels inside a nested switch) and the call func_802A40D0(&sp34, 0xA) has an extra argument versus its declaration (declared as void (s32 *)). Next step: rebuild the switch as a plain jump-table switch with the 35-38 cases written as ordinary cases (the target has a jump table for D_8032AA80-1 < 0x22), fix func_802A40D0's signature to take one argument, then compile and diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658479.16867,
+  "score_before": 2779,
+  "score_after": 2779
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "Profile probe: this saved C scores 2479 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2779 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796666243.6334789,
+  "score_before": 2779,
+  "score_after": 2479
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "Profile probe: this saved C scores 2479 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2779 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796666243.6334789,
+  "score_before": 2779,
+  "score_after": 2479
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked at the session's effort limit. Start from the saved C (score 2479 under ido-7.1 -O3 -mips2 -G 0, per the earlier profile probe) and try_compiler it with that compiler before editing spellings. The machine draft does not compile: func_802A40D0 is declared with one argument but called with two (&sp34, 0xA), and the goto-into-switch layout (switch_1_35..38) is invalid. Next step: rebuild the nested switch as a plain switch and fix the func_802A40D0 declaration.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795921.693156,
+  "score_before": 1215,
+  "score_after": 1215
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The machine draft does not compile: func_802A40D0 is declared with one argument but called as func_802A40D0(&sp34, 0xA) in the draft's switch-2 bodies (the declaration takes s32* only; fix the call or prototype). The draft also has the switch-case goto labels (switch_1_35..38) placed inside switch 2, and M2C_FIELD/__fence_var_v1 artefacts in case 13 (a do/while(0) wrapper around a store loop with var_a0 counting to 0xA). The saved C scores 2479 under ido-7.1 -O3 and 2779 under its own settings, so the optimisation level may be wrong. Next step: try_compiler the saved C with the -O3 profile first to confirm, then rewrite case 13 as a plain loop writing 0x8B4/0x8B8/0x8BC/0x8C0 with stride 0x10 and remove the goto labels.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820998.01537,
+  "score_before": 1215,
+  "score_after": 1215
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: session effort budget nearly used. Start from saved C (score 1215 under ido-7.1; an earlier profile probe gave 2479 under ido-7.1 -O3 -mips2 -G 0). The machine draft does not compile: func_802A40D0 is declared with one argument but called as func_802A40D0(&sp34, 0xA). Fix the prototype or the call first. Next step: fix the declaration, compile once, then check the switch-1 jump-table dispatch (the case list is non-contiguous: 0..38) against the target's sltiu immediate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848933.936039,
+  "score_before": 1215,
+  "score_after": 1215
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Start from saved C (score 1215 under ido-7.1). The machine draft does not compile: func_802A40D0 is declared with one argument (s32 *) but called as func_802A40D0(&sp34, 0xA) in the switch-2 bodies; fix the call or prototype first. The draft also has goto-based switch-2 labels (switch_1_35..38) placed inside case bodies; untangle them into a plain second switch. Next step: fix that call, compile, then check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864968.6940212,
+  "score_before": 1215,
+  "score_after": 1215
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, nothing compiled. Start from the saved C (score 1215 under ido-7.1; an earlier profile probe gave 2479 under ido-7.1 -O3 -mips2 -G 0), not the machine draft. The draft does not compile: func_802A40D0 is declared with one argument but called as func_802A40D0(&sp34, 0xA) in the switch-2 bodies. Fix the prototype or call first; the goto-based switch-2 labels also need rewriting. Next step: rebuild the switch as a plain switch with the 0x22-range jump table and check the frame size (target 0x148-ish, see brief).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876428.53089,
+  "score_before": 1215,
+  "score_after": 1215
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "Not matched. Best current: 2173 at revision 6429a4547ff139c83946 (saved best 1215 at 620c446120c97486e280 is still the historical best; the draft fails to compile as-is because of a 1-arg/2-arg func_802A40D0 mismatch, fixed by using the 1-arg prototype). Findings: (1) removing the `if (temp < 0x22U)` wrapper and switching directly on D_8032AA80 (cases 1..34, default none) makes the outer dispatch match the target jump-table form (lbu; addiu -1; sltiu 0x22; sll; lw D_80340DF8; jr). (2) Remaining: frame is 0xB8 vs target 0xC0, and every spill slot is 8 bytes too low (target spA8 at 0xA8, mine 0xAC-ish). (3) Switch-2 (temp_v0, cases 1..4 plus label case 16) compiles to a beq chain; target uses a jump table (sltiu ...,4 / sll / lw from a table), so add dummy trailing case labels (see share_knowledge #51539607566) to get the table, which may also fix the frame. Next step: from 6429a45 add dummy cases to the switch-2 (e.g. case 5..8: break) and check frame size 0xC0 before touching register order.\nRemoved the if(temp<0x22U) wrapper so the outer switch becomes the jump-table dispatch; restored draft spBC/spB4 declaration order.\nOuter dispatch now matches target (lbu/addiu/sltiu/sll/lw/jr). Frame still 0xB8 vs 0xC0; spill slots 8 bytes low; switch-2 still beq chain. Score 2173 (worse than saved 1215).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079897.196625,
+  "score_before": 1215,
+  "score_after": 1215,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cb0c6927742e6e240018613acc6b9bed078bb57ee54a68ac6e651753b67abe10"
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "Best is saved rev 5e4c915a0a8345cd9713 at score 1152 (34 differing rows, mostly registers and stack). The first mismatch is register choice: the target loads D_8032AA80 with lui $v0/lbu $v0, the candidate uses $t6. Local repairs gave nothing better: fence-edge move (1282), goto-based loop (1152, no change), u32 var_a0 (1152), switch-case 0 insert (1407, compile error on variant 6). Frame target is 0xc0, which I did not fix. I did not compile this session beyond the repair batch. Next step: apply the switch-2 restructure from the draft, then rename the base-pointer temp so the lui/lbu land in $v0. Leave the variant with the case-0 insertion out.",
+  "by": "claude-haiku-61",
+  "created_at": 1797284482.343814,
+  "score_before": 1152,
+  "score_after": 1152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cb0c6927742e6e240018613acc6b9bed078bb57ee54a68ac6e651753b67abe10"
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "Not matched; saved best rev 5e4c915a0a8345cd9713 (1152) is still best. Clean macro-case rewrite (rev 74442b0118c9c87c95c0) scored 10307: frame 0xb8 vs 0xc0, and the jump table at D_80340DF8 does not match. ROM table is 35 word entries (0x80340DF8..0x80340E84) pointing to func_802A8C48+0xD8, +0x118, +0x158, +0x198, +0x1D8, +0x258, +0x298, +0x2D8, +0x318, +0x218, +0x338, +0x3B8, +0x3F4, +0x4E8, +0x398, +0x0B8, and more. Each entry is a case body address; the case-value to entry mapping must be read off the assembly. Next step: map each table entry's target address to its case body in get_assembly, rebuild the case set from the saved best, then fix the 0xc0 frame. Not finished in this claim.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390797.332073,
+  "score_before": 1152,
+  "score_after": 1152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cb0c6927742e6e240018613acc6b9bed078bb57ee54a68ac6e651753b67abe10"
+ },
+ {
+  "function": "func_802A8C48",
+  "text": "Not matched. Saved best rev 5e4c915a0a8345cd9713 (1152) is unchanged. This session: try_local_repairs ran six families (fence_edge_in, goto loop, u32 var_a0, extra case 0, signature change). None beat 1152, and the case-0 insert gave 1407. First mismatch is still register choice at the top: target loads D_8032AA80 via $v0 (lui $v0), candidate uses $t6. Frame is 0xc0 in the target versus 0xb8 in the candidate. The draft has invalid C (case labels placed after switch labels), so do not start from it. Next step: rebuild the switch as a clean 35-way dispatch with the case order from the jump table, then check the frame before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797406251.313937,
+  "score_before": 1152,
+  "score_after": 1152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cb0c6927742e6e240018613acc6b9bed078bb57ee54a68ac6e651753b67abe10"
  }
 ]

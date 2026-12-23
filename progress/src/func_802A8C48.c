@@ -70,7 +70,8 @@ s32 func_802A8C48(u8 *arg0) {
     s32 sp34; s32 sp30; s32 sp2C; s32 sp28; s32 sp24;
 
     {
-        switch (sGameMode) {
+        u8 mode = sGameMode;
+        switch (mode) {
         case 31:                                    /* switch 1 */
             allocPoolObj(&spA8);
             spBC = spA8;
@@ -219,18 +220,8 @@ s32 func_802A8C48(u8 *arg0) {
             break;
         case 13:                                    /* switch 1 */
             temp_v0 = getObjByte84(arg0 + 0x32BC);
-            var_a0 = 2;
-            M2C_FIELD(arg0, s32 *, 0x8B4) = 0;
-            M2C_FIELD(arg0, s32 *, 0x8B8) = 0;
-            var_v1 = arg0 + 8;
-            do {
-                var_a0 += 4;
-                { u8 *__fence_var_v1; do { __fence_var_v1 = var_v1; } while (0); M2C_FIELD(__fence_var_v1, s32 *, 0x8B4) = 0; }
-                M2C_FIELD(var_v1, s32 *, 0x8B8) = 0;
-                M2C_FIELD(var_v1, s32 *, 0x8BC) = 0;
-                M2C_FIELD(var_v1, s32 *, 0x8C0) = 0;
-                var_v1 += 0x10;
-            } while (var_a0 != 0xA);
+            for (var_a0 = 0; var_a0 < 10; var_a0++) { ((s32 *)arg0)[0x8B4 / 4 + var_a0] = 0; }
+
             switch (temp_v0) {                      /* switch 2 */
             case 1:                                 /* switch 2 */
                 allocAuxPool(&sp34);
@@ -252,7 +243,7 @@ s32 func_802A8C48(u8 *arg0) {
                 spBC = sp28;
                 sGameMode = 0xD;
                 break;
-            case 5: break;
+
             }
             setPoolObjFlag(spBC, 1);
             break;
