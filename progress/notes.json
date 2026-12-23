@@ -10903,14 +10903,6 @@
   "score_after": 5702
  },
  {
-  "function": "func_802F71A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not started. The draft uses undefined D_ symbols (D_80328AF0, D_8032AA74, D_8032AA80 as u8, D_80348B50) and calls func_802EA078 with 10 args. Next step: fix the data declarations, read the asm from line 0, then compile a fresh C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796653675.995127,
-  "score_before": 902,
-  "score_after": 902
- },
- {
   "function": "fireHomingMissiles",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not started. The draft has a bogus u8 sp[256] local and a do/while(0) wrapper, and its func_802AAF98 prototype is guessed. Next step: read the asm from line 0 and rewrite with the real frame (0x0 to 0x100 region) and prototypes.",
   "by": "api-claude-haiku-5-5-20",
@@ -21920,15 +21912,6 @@
   "score_after": 2537
  },
  {
-  "function": "func_802F71A0",
-  "text": "Not matched. Best revision f2c724c2e2c95ce720c8 (score 2804, historical saved best 547 is from another source). The draft's C was rewritten from asm: arg0[0xBE]=arg1; D_80328AF0 init from D_8032AA74; func_802EA078 calls with arg0+offsets (args 5+ on stack, 0x10..0x24); branch on D_8032AA80==0xC for a second call sequence; two duplicate \"if (mBE==0 ...) zero 1D4/1D0/1CC\" blocks; tail updates D_80348B50+4. Remaining diffs: (1) frame is 0x78 vs target 0x70, stack locals layout differs (target keeps temps at 0x3C/0x40/0x44 and call results at 0x6C); (2) target loads globals through a single hoisted address (lui/addiu v0=&D_80328AF0, lw 0(v0), sw 0(v0)), mine uses separate lui/lw/sw; (3) D_80348B50 target uses one base &D_80348B50 with lw 4(v0) x3 and sw 4(v0) x2, mine recomputes address. Tried: pointer alias p=&D_80328AF0 (score 3149-3187, frame 0x80), q=&D_80348B50 pointer (2804 with frame 0x78), inlining func_802AEDD4 into arg (no change). Next step: try declaring q=&D_80348B50 pointer ONLY for the tail block (keep globals direct for D_80328AF0), and reorder the locals sp54..sp68 so the frame drops to 0x70; or try try_local_repairs(spill_normalization, stack_padding) on f2c724c2e2c95ce720c8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696396.544123,
-  "score_before": 547,
-  "score_after": 547,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
- },
- {
   "function": "fireHomingMissiles",
   "text": "[Released without compiling it once; notes not checked by a compile.] Unstarted: released at the end of my session budget. The draft has bogus sp[256] local, do/while(0) wrappers and guessed func_802AAF98 prototype; needs asm read from line 0 and a fresh C.",
   "by": "api-claude-haiku-5-5-20",
@@ -30335,15 +30318,6 @@
   "score_before": 5697,
   "score_after": 5697,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
- },
- {
-  "function": "func_802F71A0",
-  "text": "func_802F71A0 best = revision 152e52f889594db9c960 (score 537, 96.8%, frame 0x70 matches). Remaining diffs: (1) register choice: target does lui $t7 for D_8032AA74 and uses v0 as the flag, mine picks t6/v1 (regalloc); (2) one spill slot: target spills arg0+0x9C at 0x44 (sw v1,0x44 / lw v1,0x44), mine at 0x38. Tried: separate void *sp44 local -> spill at 0x44 but frame 0x78 (score 699). Tried: sp40/sp3C locals -> frame 0x80 (1717). Reordering sp54..sp6C declarations did not fix frame. The D_80328AF0 init as 'if(a2==0){D_80328AF0=D_8032AA74;} a2=D_80328AF0; v0=func(a2,1)' gave the bnez/addiu-in-delay shape (917 -> then 1507 base). Flag via v0 (v0=0; if(D==0xC) v0=1; if(v0!=0)) matches the target's move/b/addiu shape.\nAdded a separate void *sp44 local (=arg0+0x9C, used in both func_802EA078 calls) to move the spill from 0x38 to 0x44.\nSpill moved to 0x44 as in target, but frame grew 0x70->0x78 and score fell to 699 (worse than 537).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789816.752331,
-  "score_before": 542,
-  "score_after": 537,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
  },
  {
   "function": "fireHomingMissiles",
@@ -39740,15 +39714,6 @@
   "created_at": 1796816212.15131,
   "score_before": 2537,
   "score_after": 2537
- },
- {
-  "function": "func_802F71A0",
-  "text": "Best now 522 at revision a06eb18cc1f5e29ded5d (from try_local_repairs scalar_storage_reuse on 152e52f: the flag-sum block uses v0 instead of t8). Six further local-repair families on a06eb18 all worse (682-2794). Remaining mismatch: target uses lui $t7 for D_8032AA74 and a `lw $a2,($v0)` / `bnez $a2` sequence after the first call; our lui is $t6. Spill of arg0+0x9C should be at 0x44 (target), ours 0x38. Next step: try moving the `if (a2 == 0)` guard to read D_80328AF0 into v0 directly (address-register temp), then recheck the register of the D_8032AA74 lui.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816242.360333,
-  "score_before": 537,
-  "score_after": 522,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
  },
  {
   "function": "fireHomingMissiles",
@@ -51392,14 +51357,6 @@
   "score_after": 2387
  },
  {
-  "function": "func_802F71A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from the saved best (522, rev a06eb18cc1f5e29ded5d per handoff) rather than the uncompiled draft. Next step: read the asm from line 0 and check the lui $t7 vs $t6 choice for D_8032AA74 and the lw $a2/bnez sequence after the first call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796845306.4796412,
-  "score_before": 302,
-  "score_after": 302
- },
- {
   "function": "fireHomingMissiles",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The draft is uncompiled and has junk (sp[256] local, do/while wrappers, guessed fu...). Asm facts from the handoff: frame 0x100, saves s0-s7/fp/ra and fs0-fs5 (sdc1); arg1 is passed in a1 and stored at 0x104(sp) then reloaded with lwc1. Next step: write clean C from the asm with arg1 as f32, compile once, then fix the stack layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -56560,15 +56517,6 @@
   "score_after": 2387
  },
  {
-  "function": "func_802F71A0",
-  "text": "Progress 302 -> 117 (not matched). Changes that helped: (1) tail uses D_80348B50[1] reloads replaced by `D_80348B50[1] += *(s32*)(arg0+0x1D4); *(s32*)(arg0+0x1D4)=D_80348B50[1]; D_80348B50[1] = D_80348B50[1] + (*(s32*)(arg0+0x1D0) + *(s32*)(arg0+0x1CC));` (222 -> 117 with the last grouping); (2) `*(s32*)(arg0+0xA0) += *(s32*)(arg0+0x8);` to reuse the loaded value. Remaining: regalloc throughout (target first lui is $t7 not $t6 for D_8032AA74; target's temps are shifted by one register vs ours, e.g. addiu $t8/$t9 vs our $t7/$t8), and stack offsets: target sp-slot for &sp68 is 0x3C and sp68-dependent spill 0x40 vs ours 0x40/0x44. Reordering the sp54..sp6C declarations (3 variants) was worse (120-129). Variants with a separate `a2` copy for the tail were worse (237). Next step: try a different first statement shape for the `if (D_80328AF0 == 0)` block (e.g. `if (!D_80328AF0) D_80328AF0 = D_8032AA74;` with no a2 temp) to shift the $t7 allocation, and check whether the 0x3C/0x40 stack swap comes from declaring sp68 as a separate local versus the &sp68 pointer being taken first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856483.777697,
-  "score_before": 302,
-  "score_after": 117,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
- },
- {
   "function": "fireHomingMissiles",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of a long session and context budget is nearly used. The machine draft is junk (sp[256] local, do/while(0) wrappers, guessed func names). Start from the asm: frame 0x100, saves s0-s7/fp/ra and fs0-fs5; arg1 stored at 0x104(sp) and reloaded via lwc1. Next step: write clean C from the asm with f32 arg1, then compile and diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -60570,15 +60518,6 @@
   "score_after": 2387
  },
  {
-  "function": "func_802F71A0",
-  "text": "Best is 117 (99.3%, same instruction count). Remaining diffs are register allocation and stack slot placement of the sp54-sp6C locals. Target loads D_8032AA74 via lui $t7 (candidate uses $t6) and puts &sp68 at 0x3c($sp), sp54/temps at 0x40/0x44. Tried this session: reversing/reordering the sp54..sp6C declarations: all worse (129, 129, 131). Next step: try moving the D_80328AF0 zero-check into a separate if-with-temp or changing the a2 local to be declared after the sp variables, and check whether the arg0+0x1D4/0x1D0 pointer args should be computed through a single temp pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871375.6727622,
-  "score_before": 117,
-  "score_after": 117,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
- },
- {
   "function": "__osPackRamWriteData",
   "text": "Not matched. Best remains 15d5ee1343d4b1b95cd5 (3944). This session: dropping the arg0_in/arg1_in copies (params used directly, revision 012a08811edc0aa2658e) scored 3951, worse: the candidate then puts dst in a3 and saves a1/a2 differently, still frame 0x60 with buf at 0x20. try_local_repairs (param_init_copy_drop, narrow_widening, loop_limit_reassign) on 012a: no improvement (loop_limit variant is a compile error; narrow_widening gives 4001). Target facts: frame 0x58, s0 saved at 0x18 (move s0,a0 at entry), buf at 0x2c, a1 spilled to 0x5c and a2 to 0x60 in caller arg home, arg1 reloaded with lhu 0x5e($sp) after the call, final copy uses swl/swr. Next step: start from 15d5 (keep arg0_in copy and arg0 local), and try getting the frame to 0x58 by declaring buf before the param-copy locals and making the zero loop use a0 as end pointer (lui $a0,%hi(D_802839B0) loaded before the loop), so the s0 save appears.",
   "by": "api-claude-haiku-5-5-20",
@@ -60953,14 +60892,6 @@
   "created_at": 1796872300.281315,
   "score_before": 733,
   "score_after": 733
- },
- {
-  "function": "func_802F71A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: effort budget nearly used. Start from the saved best (score 117, 99.3%), not the draft shown in the brief, which has undefined externs. Remaining diff is register allocation and the sp54..sp6C stack slot placement (target loads D_8032AA74 via lui $t7 where ours uses $t6; target puts &sp68 at 0x3c($sp)). Next step: from the saved best, try moving the D_80328AF0 zero-check into a separate statement so the reload of D_80328AF0 is a fresh load.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872307.6874392,
-  "score_before": 117,
-  "score_after": 117
  },
  {
   "function": "updateActorWeaponsAndTargeting",
@@ -64103,15 +64034,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3ff1a7232dd0069bbba3fddaff51219850ffac441dd4211427d3b4e0d143e1ea"
  },
  {
-  "function": "func_802F71A0",
-  "text": "Best 87 (99.4%) at rev 902073688b6bcfd62169. Remaining diff is register allocation: target does lui $t7 for D_8032AA74 (ours $t6), shifts the later temps by one register, and puts a stack slot at 0x44($sp) where we have 0x38. Tried this session: local repairs (scratch_role_reuse, parameter_carriers, dead_copy_source) found nothing applicable; explicit patches: routing D_8032AA74 through a2 (107), inlining the first a2 read (117), extra a2=0 (87, no change). Next step: try making the D_8032AA74 load a separate statement before the call that uses v0 as the scratch, or reorder the first `if (a2 == 0)` block relative to the func_802AEDD4 call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796897145.145004,
-  "score_before": 87,
-  "score_after": 87,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
- },
- {
   "function": "updateObjectPools",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, released unworked so the claim is not held. Start from saved best (score 1270, rev ead458263df86832b9cf) not the brief draft. Next step: compile the saved best once, then write one loop per block (0x6EEC/0x6F94/0x7050) with plain casts.",
   "by": "api-claude-haiku-5-5-20",
@@ -64195,15 +64117,6 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3ff1a7232dd0069bbba3fddaff51219850ffac441dd4211427d3b4e0d143e1ea"
- },
- {
-  "function": "func_802F71A0",
-  "text": "Stalled at saved best 87 (rev 902073688b6bcfd62169). This session tried a pointer form `s32 *p = &D_80328AF0;` (declared at top; mid-block decl is a syntax error in this build) with `a2 = *p; if (a2==0) *p = D_8032AA74; a2 = *p;`: score 974. The target takes &D_80328AF0 into $v0 (lui/addiu v0) and loads/stores through it, but the candidate frame grows to 0x78 vs target 0x70 and registers shift (lui $a2 instead of $v0). Not a win. Remaining diff at 87 is register allocation (lui $t7 vs $t6 for D_8032AA74) plus stack slot placement. Next step: try the pointer form only on the first read/compare (keep the later D_80328AF0 reads as globals), or reduce locals (sp54..sp6C) to shrink frame to 0x70.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796898096.2716339,
-  "score_before": 87,
-  "score_after": 87,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
  },
  {
   "function": "updateObjectPools",
@@ -64297,14 +64210,6 @@
   "created_at": 1796898999.579844,
   "score_before": 50,
   "score_after": 50
- },
- {
-  "function": "func_802F71A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session (ran out of budget after func_80203654). Target keeps &D_80328AF0 in $v0 and loads through it (lui $v0/addiu, lw $a2,0($v0)), uses lui $t7 for D_8032AA74, and has a 0x70 frame with stack args at 0x10..0x24 and 0x3C/0x40 spills. Pointer-form attempt noted in history scored 974 (worse). Next step: keep the saved best (87) and try a source shape that forces the D_8032AA74 address to be materialised before the first load of D_80328AF0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796899009.788374,
-  "score_before": 87,
-  "score_after": 87
  },
  {
   "function": "updateObjectPools",
@@ -85577,15 +85482,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
  },
  {
-  "function": "func_802F71A0",
-  "text": "Best candidate here scores 107 (rev 02f918e6263d82f99c6f: removed the second `a2 = D_80328AF0` reload, instruction-identical, only register differences). Saved best 87 is elsewhere. Remaining diff is register-only: target keeps &D_80328AF0 in $v0 (lui/addiu v0, lw a2,(v0), later sw a2,(v0)), and allocates the D_8032AA74 lui to $t7, the arg0+0x70/0x74/0x1D0 addiu temps to t8/t9/t1, and the D_8032AA80 load to $v1. Tried this session with no gain: try_local_repairs families (6 variants: volatile-ish do-while, struct-cast global, staged globals, stack block struct, typeof-first load). Stack-block struct variant moved sp slots; staging D_8032AA80 into locals scored 2729. Next step: start from saved best (87), and try a pointer `s32 *p = &D_80328AF0;` declared at top (not mid-block) with `a2 = *p; if (a2 == 0) *p = D_8032AA74; v0 = func_802AEDD4(*p, 1);` while keeping the frame at 0x70 (previous pointer form grew it to 0x78).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078404.741365,
-  "score_before": 87,
-  "score_after": 87,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
- },
- {
   "function": "fireHomingMissiles",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ran out of session budget before compiling. The shown m2c draft is unusable (sp[256] local, do/while(0) wrappers, guessed callee names). Asm facts from earlier handoffs: frame 0x100, saves s0-s7/fp/ra and fs0-fs5 (sdc1); arg1 (f32) passed in a1, stored at 0x104(sp) and reloaded via lwc1. Next step: write clean C from the asm with f32 arg1 and a local array for the 0x100 frame, then compile once and check the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -99417,24 +99313,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
  },
  {
-  "function": "func_802F71A0",
-  "text": "Progress 87 -> 2 (99.9%, rev 55890cf258819eba7e90, ido-7.1 -O2 -mips2 -G 0). All 169/169 instructions and all registers now match 100%. Two fixes closed all 17 regalloc rows: (1) `*(u8 *)(arg0 + 0xBE) = arg1 & 0xFF;` (or `u16 arg1` with `(u16)(s16)arg1`) burns $t6 in IDO 7.1 ugen before `lui $t7, %hi(D_8032AA74)`, fixing all top-half temps; (2) staging `tmp = D_8032AA80; if (tmp == 0xC)` puts D_8032AA80 in $v1 instead of $t7 (removing `a2` keeps frame 0x70), resyncing the entire rest of the function. Remaining diff is 2 stack-offset rows only: target spills `arg0 + 0x9C` to `0x44($sp)` while candidate spills it to `0x38($sp)` (`arg0 + 0x1D4` at `0x40($sp)` and `arg0 + 0xB8` at `0x3C($sp)` both match). Diagnostic finding: the nested call `func_802EA078(..., func_802AEDD4(D_80328AF0, 1))` creates an implicit 4-byte temp at `0x44($sp)`; splitting Call 4 removes that slot so the 3 CSE spills land at `0x44/0x40/0x3C` (score 7), but in order `(0x1D4, 0xB8, 0x9C)` instead of target `(0x9C, 0x1D4, 0xB8)`. Exhausted: ido-7.1 -O2/-O3, ido-7.1-ncc, ido-5.3, struct arg0, s32[6]/s32[7] locals, p9c locals (copy-propagated by uopt), nested-call splits, declaration/scope orders, and prove_chain stack/spill families. Next step: investigate what uopt CSE spill-slot ordering or C++ cfront pattern places `arg0 + 0x9C` at `0x44($sp)` ahead of `0x1D4` (`0x40`) and `0xB8` (`0x3C`).",
-  "by": "manual-9034084a9b6f48ac",
-  "created_at": 1797277558.146974,
-  "score_before": 87,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
- },
- {
-  "function": "func_802F71A0",
-  "text": "Improved 87 -> 2 (rev 55890cf258819eba7e90, all 169 insns and all registers exact). Remaining 2 stack-offset rows (0x44 vs 0x38 for arg0+0x9C) stalled after exhausting compiler variants, nested-call splits, struct/array locals, p9c locals, and prove_chain stack/spill families.",
-  "by": "manual-9034084a9b6f48ac",
-  "created_at": 1797277569.694255,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
- },
- {
   "function": "func_80231584",
   "text": "Placement blocker (IDO 7.1 infinite-loop dead-epilogue 32-byte alignment; see docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md). Saved best (score 100, rev 0661ce52dd1f6d8ffad8) already matches every real instruction under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; the only diff is 1 extra nop before the unreachable epilogue lw $ra, 0x14($sp). IDO aligns the dead epilogue after an infinite loop to a 32-byte boundary of .text: target vram 0x80231584 is 4 mod 32 (after 0x84 bytes -> 0x80231608, 6 padding nops + 1 delay nop = 7 nops to reach 0x80231620), whereas standalone compilation starts at offset 0 mod 32 (after 0x84 bytes -> 0x84, 7 padding nops + 1 delay nop = 8 nops to reach 0xA0). No C spelling changes this padding. It can only match via real matched contiguous predecessors in compiler context (app/predecessor_context.py); currently predecessors func_80231268 (0x80231268, best 2185) and main (0x80231150, best 583) are still open. Do not grind C loop spellings here; revisit once the preceding TU functions back to a 32-byte boundary are matched.",
   "by": "manual-48b21ea3ecfd4103",
@@ -99826,15 +99704,6 @@
   "score_before": 5697,
   "score_after": 5697,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
- },
- {
-  "function": "func_802F71A0",
-  "text": "Best stays 2 (all 169 insns match; only the stack slot of the v0_a1 spill differs: target sw $v1 at 0x44($sp), ours 0x38). Tried this session, all worse: (1) splitting v0_a1 straight into sp6C (did not compile); (2) hoisting `s32 v0_a1;` to function scope (score 24, frame grows to 0x78 vs target 0x70, so every slot shifts). try_local_repairs(spill_normalization, stack_padding) found no untried repairs. Next step: keep the scoped v0_a1 and try hoisting only one of the sp54..sp68 locals, or move `s32 sp54` declaration after sp58 to shift the 0x38 slot up by 0xC without changing the frame size.",
-  "by": "claude-haiku-61",
-  "created_at": 1797279076.149003,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
  },
  {
   "function": "fireHomingMissiles",
@@ -107702,14 +107571,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
  },
  {
-  "function": "func_802F71A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a new compile this session. Candidate rev 55890cf258819eba7e90 (score 2) is still the best: all 169 instructions match, only the stack slot of the v0_a1 spill differs (target sw $v1 at 0x44($sp), ours 0x38). Earlier handoff already tried splitting v0_a1 into sp6C and hoisting it to function scope (both worse). Next step: try declaring the sp-locals in a different order than sp6C/sp68/sp64 so the spill lands at 0x44 without changing frame size.",
-  "by": "claude-haiku-61",
-  "created_at": 1797385676.722844,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_802C3084",
   "text": "Clean rewrite of the saved m2c candidate (scalar sp54 f32 temp, sp5C[15] array, u8 var_v1 index, s16 field stores): one compile, score 4459, saved best 2974 is better.\nFrame is 0x98 vs target 0xa0; the arg spills sit at 0x9c/0xa0 instead of 0xa4/0xa8, and the sp54 temp is an integer load (lw) where the target does lwc1 from 0xe0 into sp+0x54. Register choices differ too (f2 vs f0 for 0.0f, t2 vs t3 for the lh).",
   "by": "claude-haiku-61",
@@ -112467,15 +112328,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
  },
  {
-  "function": "func_802F71A0",
-  "text": "Best remains score 2 (revision 55890cf258819eba7e90): all 169 insns match, only the spill slot of v0_a1 differs (target sw $v1 at 0x44($sp), ours 0x38). Tried this session, all worse: (1) sp54..sp6C declared in ascending order: 14, all sp slots move; (2) extra `s32 pad44;` in the if block: 24, frame 0x78; (3) removing the `tmp` temp (compare D_8032AA80 directly): 322, the lbu reloads into a different register and the frame is unchanged, so tmp does not own the 0x44 slot. Target has three spills in 0x3c..0x44 (v1, t0, v1) and ours has six words between 0x38 and 0x50, so the difference is the number of cross-call temporaries kept below sp54, not the sp54..sp6C locals. Stopping here: the remaining diff needs a different temp lifetime, and my last three structural probes all moved more slots than they fixed. Next step: check whether v0 (the first func_802AEDD4 result, reused for the if-block flag) should be a separate variable, so one slot disappears from the 0x38..0x50 band.",
-  "by": "claude-haiku-61",
-  "created_at": 1797401891.223372,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
- },
- {
   "function": "fireHomingMissiles",
   "text": "Releasing without the remaining compiles: my rewrite (4647) is far from the saved best (1461), and the gap is structural (the float loop and the 0x100 frame layout were not reconstructed from the assembly). More compiles of the same draft would not close it. Next step: rebuild the frame from the target (0x100 total, sw s4 at 0x78, addiu s4,sp,0xa8, arg1 at 0x104(sp)), then write the float loop from get_assembly, not from the m2c draft.",
   "by": "claude-haiku-61",
@@ -114951,15 +114803,6 @@
   "score_before": 3779,
   "score_after": 1777,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
- },
- {
-  "function": "func_802F71A0",
-  "text": "Saved best remains score 2 (revision 55890cf258819eba7e90): all instructions match except the spill slot of v0_a1 (target sw $v1 at 0x44($sp), ours 0x38). Tried this session, all worse or equal: extra `s32 pad[3];` local (24, frame 0x80); try_local_repairs families on the saved revision: reordering v0/tmp declarations (16), struct block for sp68/sp6C (2, no change), splitting the sum update through upd1 (109), __cmp_global temp (159), load-first in the sum (compile error), do/while wrapper (422). Next step: a frame-size change that moves only the v0_a1 spill, not the sp54..sp6C slots; e.g. a single s32 local declared before sp6C to push the spill up by 0xc.",
-  "by": "claude-haiku-61",
-  "created_at": 1797410248.774271,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
  },
  {
   "function": "fireHomingMissiles",
@@ -119512,15 +119355,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e3ffe752641fed4632b733b9d88a3fe4967bdcb54bcca9110d87ab828e210845"
  },
  {
-  "function": "func_802F71A0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1244 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1487 under its own settings (the saved C: 2); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553170.66651,
-  "score_before": 2,
-  "score_after": 1244,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
- },
- {
   "function": "uvVtxEndPoly",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4561 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 5967 under its own settings (the saved C: 3915); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -120343,15 +120177,6 @@
   "score_before": 1967,
   "score_after": 1377,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
- },
- {
-  "function": "func_802F71A0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1244 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1487 under its own settings (the saved C: 2); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748940.436655,
-  "score_before": 2,
-  "score_after": 1244,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
  },
  {
   "function": "initSpriteFromDataset",
@@ -121743,15 +121568,6 @@
   "score_before": 1777,
   "score_after": 1777,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c75f138d9639778b755e64eecb275f670de5b7700fea18ba2e007fb0de42de4f"
- },
- {
-  "function": "func_802F71A0",
-  "text": "Near-match, not matched. Best score 2 (rev da40b7de5960cb0b7945; the same draft as the saved 2 with the temp renamed to tmp2). The only difference is one spill slot: target `sw $v1,0x44($sp)` / `lw $v1,0x44($sp)`, ours 0x38. Tried: moving v0_a1 to the top (still 2), renaming it tmp2 (still 2), reversing the sp54..sp6C declaration order (14, worse). ido-5.3 gives 377, so ido-7.1 is the right compiler.\nNext step: the slot holds the value that feeds `arg0 + 0x84`. Try turning the `tmp2` path into a plain `*(s32 *)(arg0 + 0x84) = func_802EA078(...)` call with `tmp2` declared before `tmp` (so it takes the other slot), then re-measure. Keep the sp54..sp6C order fixed.",
-  "by": "claude-haiku-60",
-  "created_at": 1797788230.1472309,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
  },
  {
   "function": "fireHomingMissiles",
@@ -128306,14 +128122,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:da75efed32e23ef5c550b76f83d8ab3410aedaa97b6132d8fe35dafb230991e8"
  },
  {
-  "function": "func_802F71A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] tb-a (time-boxed): saved best 2 = only the spill slot of arg0+0x9C (target 0x44, ours 0x38; 0x3C/0x40 spills of arg0+0xB8/arg0+0x1D4 agree; target never uses 0x38). Tried: v0_a1 at function scope (2), dropping v0_a1 for sp6C (7), explicit p9C local (24), v0/tmp decl swap (2), extra local/pad arrays (24, frame grows to 0x78), v0=(sGameMode==0xC) (1047).",
-  "by": "manual-4a380b2996d14c3f",
-  "created_at": 1797870840.955076,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "setFireBaseChanceMode1",
   "text": "[Released without compiling it once; notes not checked by a compile.] tb-b: clean rewrite (lvl=min(sGameMode,6); mode=(f32)(lvl-1)*D_803465C0; coin=(f32)(gCoinPresetIndex-1)*0.5f; if(sGameMode<15){slot=getObjectSlot(gSlotBase,1); max=getStatMax(getObjectSlot(gSlotBase,1)); h=(getStatCurrent(slot)/max-C4)*C8;} else h=1; if(h<0)h=0; G=(mode*40+coin*40+h*20)/100) has every instruction but scores 2238 (ido-7.1 and 5.3 alike): frame 0x30 vs target 0x48 (spill slots 0x1c mode, 0x24 max, 0x30 slot, 0x40 coin) and the target's bc1f+nop where ours gets bc1fl. Saved best's goto/phantom-long-long scaffolding is what gets the frame and bc1f; the real source likely has more locals.",
   "by": "manual-562eb7c138324f0b",
@@ -131863,5 +131671,197 @@
   "score_before": 4155,
   "score_after": 0,
   "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:deb34a7ae7eab70ecaf9016d64af077fb21480416c3336bebc270c3d2f37e70b"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not started. The draft uses undefined D_ symbols (D_80328AF0, D_8032AA74, D_8032AA80 as u8, D_80348B50) and calls func_802EA078 with 10 args. Next step: fix the data declarations, read the asm from line 0, then compile a fresh C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796653675.995127,
+  "score_before": 902,
+  "score_after": 902
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Not matched. Best revision f2c724c2e2c95ce720c8 (score 2804, historical saved best 547 is from another source). The draft's C was rewritten from asm: arg0[0xBE]=arg1; D_80328AF0 init from D_8032AA74; func_802EA078 calls with arg0+offsets (args 5+ on stack, 0x10..0x24); branch on D_8032AA80==0xC for a second call sequence; two duplicate \"if (mBE==0 ...) zero 1D4/1D0/1CC\" blocks; tail updates D_80348B50+4. Remaining diffs: (1) frame is 0x78 vs target 0x70, stack locals layout differs (target keeps temps at 0x3C/0x40/0x44 and call results at 0x6C); (2) target loads globals through a single hoisted address (lui/addiu v0=&D_80328AF0, lw 0(v0), sw 0(v0)), mine uses separate lui/lw/sw; (3) D_80348B50 target uses one base &D_80348B50 with lw 4(v0) x3 and sw 4(v0) x2, mine recomputes address. Tried: pointer alias p=&D_80328AF0 (score 3149-3187, frame 0x80), q=&D_80348B50 pointer (2804 with frame 0x78), inlining func_802AEDD4 into arg (no change). Next step: try declaring q=&D_80348B50 pointer ONLY for the tail block (keep globals direct for D_80328AF0), and reorder the locals sp54..sp68 so the frame drops to 0x70; or try try_local_repairs(spill_normalization, stack_padding) on f2c724c2e2c95ce720c8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696396.544123,
+  "score_before": 547,
+  "score_after": 547,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "func_802F71A0 best = revision 152e52f889594db9c960 (score 537, 96.8%, frame 0x70 matches). Remaining diffs: (1) register choice: target does lui $t7 for D_8032AA74 and uses v0 as the flag, mine picks t6/v1 (regalloc); (2) one spill slot: target spills arg0+0x9C at 0x44 (sw v1,0x44 / lw v1,0x44), mine at 0x38. Tried: separate void *sp44 local -> spill at 0x44 but frame 0x78 (score 699). Tried: sp40/sp3C locals -> frame 0x80 (1717). Reordering sp54..sp6C declarations did not fix frame. The D_80328AF0 init as 'if(a2==0){D_80328AF0=D_8032AA74;} a2=D_80328AF0; v0=func(a2,1)' gave the bnez/addiu-in-delay shape (917 -> then 1507 base). Flag via v0 (v0=0; if(D==0xC) v0=1; if(v0!=0)) matches the target's move/b/addiu shape.\nAdded a separate void *sp44 local (=arg0+0x9C, used in both func_802EA078 calls) to move the spill from 0x38 to 0x44.\nSpill moved to 0x44 as in target, but frame grew 0x70->0x78 and score fell to 699 (worse than 537).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789816.752331,
+  "score_before": 542,
+  "score_after": 537,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Best now 522 at revision a06eb18cc1f5e29ded5d (from try_local_repairs scalar_storage_reuse on 152e52f: the flag-sum block uses v0 instead of t8). Six further local-repair families on a06eb18 all worse (682-2794). Remaining mismatch: target uses lui $t7 for D_8032AA74 and a `lw $a2,($v0)` / `bnez $a2` sequence after the first call; our lui is $t6. Spill of arg0+0x9C should be at 0x44 (target), ours 0x38. Next step: try moving the `if (a2 == 0)` guard to read D_80328AF0 into v0 directly (address-register temp), then recheck the register of the D_8032AA74 lui.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816242.360333,
+  "score_before": 537,
+  "score_after": 522,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from the saved best (522, rev a06eb18cc1f5e29ded5d per handoff) rather than the uncompiled draft. Next step: read the asm from line 0 and check the lui $t7 vs $t6 choice for D_8032AA74 and the lw $a2/bnez sequence after the first call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796845306.4796412,
+  "score_before": 302,
+  "score_after": 302
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Progress 302 -> 117 (not matched). Changes that helped: (1) tail uses D_80348B50[1] reloads replaced by `D_80348B50[1] += *(s32*)(arg0+0x1D4); *(s32*)(arg0+0x1D4)=D_80348B50[1]; D_80348B50[1] = D_80348B50[1] + (*(s32*)(arg0+0x1D0) + *(s32*)(arg0+0x1CC));` (222 -> 117 with the last grouping); (2) `*(s32*)(arg0+0xA0) += *(s32*)(arg0+0x8);` to reuse the loaded value. Remaining: regalloc throughout (target first lui is $t7 not $t6 for D_8032AA74; target's temps are shifted by one register vs ours, e.g. addiu $t8/$t9 vs our $t7/$t8), and stack offsets: target sp-slot for &sp68 is 0x3C and sp68-dependent spill 0x40 vs ours 0x40/0x44. Reordering the sp54..sp6C declarations (3 variants) was worse (120-129). Variants with a separate `a2` copy for the tail were worse (237). Next step: try a different first statement shape for the `if (D_80328AF0 == 0)` block (e.g. `if (!D_80328AF0) D_80328AF0 = D_8032AA74;` with no a2 temp) to shift the $t7 allocation, and check whether the 0x3C/0x40 stack swap comes from declaring sp68 as a separate local versus the &sp68 pointer being taken first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856483.777697,
+  "score_before": 302,
+  "score_after": 117,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Best is 117 (99.3%, same instruction count). Remaining diffs are register allocation and stack slot placement of the sp54-sp6C locals. Target loads D_8032AA74 via lui $t7 (candidate uses $t6) and puts &sp68 at 0x3c($sp), sp54/temps at 0x40/0x44. Tried this session: reversing/reordering the sp54..sp6C declarations: all worse (129, 129, 131). Next step: try moving the D_80328AF0 zero-check into a separate if-with-temp or changing the a2 local to be declared after the sp variables, and check whether the arg0+0x1D4/0x1D0 pointer args should be computed through a single temp pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871375.6727622,
+  "score_before": 117,
+  "score_after": 117,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: effort budget nearly used. Start from the saved best (score 117, 99.3%), not the draft shown in the brief, which has undefined externs. Remaining diff is register allocation and the sp54..sp6C stack slot placement (target loads D_8032AA74 via lui $t7 where ours uses $t6; target puts &sp68 at 0x3c($sp)). Next step: from the saved best, try moving the D_80328AF0 zero-check into a separate statement so the reload of D_80328AF0 is a fresh load.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872307.6874392,
+  "score_before": 117,
+  "score_after": 117
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Best 87 (99.4%) at rev 902073688b6bcfd62169. Remaining diff is register allocation: target does lui $t7 for D_8032AA74 (ours $t6), shifts the later temps by one register, and puts a stack slot at 0x44($sp) where we have 0x38. Tried this session: local repairs (scratch_role_reuse, parameter_carriers, dead_copy_source) found nothing applicable; explicit patches: routing D_8032AA74 through a2 (107), inlining the first a2 read (117), extra a2=0 (87, no change). Next step: try making the D_8032AA74 load a separate statement before the call that uses v0 as the scratch, or reorder the first `if (a2 == 0)` block relative to the func_802AEDD4 call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796897145.145004,
+  "score_before": 87,
+  "score_after": 87,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Stalled at saved best 87 (rev 902073688b6bcfd62169). This session tried a pointer form `s32 *p = &D_80328AF0;` (declared at top; mid-block decl is a syntax error in this build) with `a2 = *p; if (a2==0) *p = D_8032AA74; a2 = *p;`: score 974. The target takes &D_80328AF0 into $v0 (lui/addiu v0) and loads/stores through it, but the candidate frame grows to 0x78 vs target 0x70 and registers shift (lui $a2 instead of $v0). Not a win. Remaining diff at 87 is register allocation (lui $t7 vs $t6 for D_8032AA74) plus stack slot placement. Next step: try the pointer form only on the first read/compare (keep the later D_80328AF0 reads as globals), or reduce locals (sp54..sp6C) to shrink frame to 0x70.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796898096.2716339,
+  "score_before": 87,
+  "score_after": 87,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session (ran out of budget after func_80203654). Target keeps &D_80328AF0 in $v0 and loads through it (lui $v0/addiu, lw $a2,0($v0)), uses lui $t7 for D_8032AA74, and has a 0x70 frame with stack args at 0x10..0x24 and 0x3C/0x40 spills. Pointer-form attempt noted in history scored 974 (worse). Next step: keep the saved best (87) and try a source shape that forces the D_8032AA74 address to be materialised before the first load of D_80328AF0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796899009.788374,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Best candidate here scores 107 (rev 02f918e6263d82f99c6f: removed the second `a2 = D_80328AF0` reload, instruction-identical, only register differences). Saved best 87 is elsewhere. Remaining diff is register-only: target keeps &D_80328AF0 in $v0 (lui/addiu v0, lw a2,(v0), later sw a2,(v0)), and allocates the D_8032AA74 lui to $t7, the arg0+0x70/0x74/0x1D0 addiu temps to t8/t9/t1, and the D_8032AA80 load to $v1. Tried this session with no gain: try_local_repairs families (6 variants: volatile-ish do-while, struct-cast global, staged globals, stack block struct, typeof-first load). Stack-block struct variant moved sp slots; staging D_8032AA80 into locals scored 2729. Next step: start from saved best (87), and try a pointer `s32 *p = &D_80328AF0;` declared at top (not mid-block) with `a2 = *p; if (a2 == 0) *p = D_8032AA74; v0 = func_802AEDD4(*p, 1);` while keeping the frame at 0x70 (previous pointer form grew it to 0x78).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078404.741365,
+  "score_before": 87,
+  "score_after": 87,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Progress 87 -> 2 (99.9%, rev 55890cf258819eba7e90, ido-7.1 -O2 -mips2 -G 0). All 169/169 instructions and all registers now match 100%. Two fixes closed all 17 regalloc rows: (1) `*(u8 *)(arg0 + 0xBE) = arg1 & 0xFF;` (or `u16 arg1` with `(u16)(s16)arg1`) burns $t6 in IDO 7.1 ugen before `lui $t7, %hi(D_8032AA74)`, fixing all top-half temps; (2) staging `tmp = D_8032AA80; if (tmp == 0xC)` puts D_8032AA80 in $v1 instead of $t7 (removing `a2` keeps frame 0x70), resyncing the entire rest of the function. Remaining diff is 2 stack-offset rows only: target spills `arg0 + 0x9C` to `0x44($sp)` while candidate spills it to `0x38($sp)` (`arg0 + 0x1D4` at `0x40($sp)` and `arg0 + 0xB8` at `0x3C($sp)` both match). Diagnostic finding: the nested call `func_802EA078(..., func_802AEDD4(D_80328AF0, 1))` creates an implicit 4-byte temp at `0x44($sp)`; splitting Call 4 removes that slot so the 3 CSE spills land at `0x44/0x40/0x3C` (score 7), but in order `(0x1D4, 0xB8, 0x9C)` instead of target `(0x9C, 0x1D4, 0xB8)`. Exhausted: ido-7.1 -O2/-O3, ido-7.1-ncc, ido-5.3, struct arg0, s32[6]/s32[7] locals, p9c locals (copy-propagated by uopt), nested-call splits, declaration/scope orders, and prove_chain stack/spill families. Next step: investigate what uopt CSE spill-slot ordering or C++ cfront pattern places `arg0 + 0x9C` at `0x44($sp)` ahead of `0x1D4` (`0x40`) and `0xB8` (`0x3C`).",
+  "by": "manual-9034084a9b6f48ac",
+  "created_at": 1797277558.146974,
+  "score_before": 87,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Improved 87 -> 2 (rev 55890cf258819eba7e90, all 169 insns and all registers exact). Remaining 2 stack-offset rows (0x44 vs 0x38 for arg0+0x9C) stalled after exhausting compiler variants, nested-call splits, struct/array locals, p9c locals, and prove_chain stack/spill families.",
+  "by": "manual-9034084a9b6f48ac",
+  "created_at": 1797277569.694255,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Best stays 2 (all 169 insns match; only the stack slot of the v0_a1 spill differs: target sw $v1 at 0x44($sp), ours 0x38). Tried this session, all worse: (1) splitting v0_a1 straight into sp6C (did not compile); (2) hoisting `s32 v0_a1;` to function scope (score 24, frame grows to 0x78 vs target 0x70, so every slot shifts). try_local_repairs(spill_normalization, stack_padding) found no untried repairs. Next step: keep the scoped v0_a1 and try hoisting only one of the sp54..sp68 locals, or move `s32 sp54` declaration after sp58 to shift the 0x38 slot up by 0xC without changing the frame size.",
+  "by": "claude-haiku-61",
+  "created_at": 1797279076.149003,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a new compile this session. Candidate rev 55890cf258819eba7e90 (score 2) is still the best: all 169 instructions match, only the stack slot of the v0_a1 spill differs (target sw $v1 at 0x44($sp), ours 0x38). Earlier handoff already tried splitting v0_a1 into sp6C and hoisting it to function scope (both worse). Next step: try declaring the sp-locals in a different order than sp6C/sp68/sp64 so the spill lands at 0x44 without changing frame size.",
+  "by": "claude-haiku-61",
+  "created_at": 1797385676.722844,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Best remains score 2 (revision 55890cf258819eba7e90): all 169 insns match, only the spill slot of v0_a1 differs (target sw $v1 at 0x44($sp), ours 0x38). Tried this session, all worse: (1) sp54..sp6C declared in ascending order: 14, all sp slots move; (2) extra `s32 pad44;` in the if block: 24, frame 0x78; (3) removing the `tmp` temp (compare D_8032AA80 directly): 322, the lbu reloads into a different register and the frame is unchanged, so tmp does not own the 0x44 slot. Target has three spills in 0x3c..0x44 (v1, t0, v1) and ours has six words between 0x38 and 0x50, so the difference is the number of cross-call temporaries kept below sp54, not the sp54..sp6C locals. Stopping here: the remaining diff needs a different temp lifetime, and my last three structural probes all moved more slots than they fixed. Next step: check whether v0 (the first func_802AEDD4 result, reused for the if-block flag) should be a separate variable, so one slot disappears from the 0x38..0x50 band.",
+  "by": "claude-haiku-61",
+  "created_at": 1797401891.223372,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Saved best remains score 2 (revision 55890cf258819eba7e90): all instructions match except the spill slot of v0_a1 (target sw $v1 at 0x44($sp), ours 0x38). Tried this session, all worse or equal: extra `s32 pad[3];` local (24, frame 0x80); try_local_repairs families on the saved revision: reordering v0/tmp declarations (16), struct block for sp68/sp6C (2, no change), splitting the sum update through upd1 (109), __cmp_global temp (159), load-first in the sum (compile error), do/while wrapper (422). Next step: a frame-size change that moves only the v0_a1 spill, not the sp54..sp6C slots; e.g. a single s32 local declared before sp6C to push the spill up by 0xc.",
+  "by": "claude-haiku-61",
+  "created_at": 1797410248.774271,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1244 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1487 under its own settings (the saved C: 2); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553170.66651,
+  "score_before": 2,
+  "score_after": 1244,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1244 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1487 under its own settings (the saved C: 2); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748940.436655,
+  "score_before": 2,
+  "score_after": 1244,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "Near-match, not matched. Best score 2 (rev da40b7de5960cb0b7945; the same draft as the saved 2 with the temp renamed to tmp2). The only difference is one spill slot: target `sw $v1,0x44($sp)` / `lw $v1,0x44($sp)`, ours 0x38. Tried: moving v0_a1 to the top (still 2), renaming it tmp2 (still 2), reversing the sp54..sp6C declaration order (14, worse). ido-5.3 gives 377, so ido-7.1 is the right compiler.\nNext step: the slot holds the value that feeds `arg0 + 0x84`. Try turning the `tmp2` path into a plain `*(s32 *)(arg0 + 0x84) = func_802EA078(...)` call with `tmp2` declared before `tmp` (so it takes the other slot), then re-measure. Keep the sp54..sp6C order fixed.",
+  "by": "claude-haiku-60",
+  "created_at": 1797788230.1472309,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44a4916e666f5df434294ce1a95687cd10373d40b0a386d208951f8981bead69"
+ },
+ {
+  "function": "func_802F71A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] tb-a (time-boxed): saved best 2 = only the spill slot of arg0+0x9C (target 0x44, ours 0x38; 0x3C/0x40 spills of arg0+0xB8/arg0+0x1D4 agree; target never uses 0x38). Tried: v0_a1 at function scope (2), dropping v0_a1 for sp6C (7), explicit p9C local (24), v0/tmp decl swap (2), extra local/pad arrays (24, frame grows to 0x78), v0=(sGameMode==0xC) (1047).",
+  "by": "manual-4a380b2996d14c3f",
+  "created_at": 1797870840.955076,
+  "score_before": 2,
+  "score_after": 2
  }
 ]

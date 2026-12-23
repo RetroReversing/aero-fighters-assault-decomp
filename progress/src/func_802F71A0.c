@@ -17,6 +17,7 @@ void func_802F71A0(u8 *arg0, u8 arg1) {
     s32 v0;
     s32 tmp;
 
+    tmp = (s32)(arg0 + 0x9C);
     *(u8 *)(arg0 + 0xBE) = arg1 & 0xFF;
     if (D_80328AF0 == 0) {
         D_80328AF0 = gSlotBase;
@@ -31,10 +32,8 @@ void func_802F71A0(u8 *arg0, u8 arg1) {
         v0 = 0;
     }
     if (v0 != 0) {
-        s32 v0_a1;
-        v0_a1 = getObjectSlot(D_80328AF0, 2);
-        sp6C = v0_a1;
-        *(s32 *)(arg0 + 0x84) = func_802EA078(arg0, arg0 + 0x88, arg0 + 0x8C, arg0 + 0x90, arg0 + 0x94, arg0 + 0x98, arg0 + 0x9C, &sp68, arg0 + 0xB8, v0_a1);
+        sp6C = getObjectSlot(D_80328AF0, 2);
+        *(s32 *)(arg0 + 0x84) = func_802EA078(arg0, arg0 + 0x88, arg0 + 0x8C, arg0 + 0x90, arg0 + 0x94, arg0 + 0x98, arg0 + 0x9C, &sp68, arg0 + 0xB8, sp6C);
         func_802EA078(arg0, &sp68, &sp64, &sp60, &sp5C, &sp58, arg0 + 0x9C, arg0 + 0xB4, &sp68, sp6C);
         *(s32 *)(arg0 + 0xAC) = (*(s32 *)(arg0 + 0x8C) + *(s32 *)(arg0 + 0x90)) + (*(s32 *)(arg0 + 0x88));
     }
