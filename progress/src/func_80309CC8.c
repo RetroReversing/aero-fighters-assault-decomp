@@ -12,5 +12,6 @@ void func_80309CC8(u8 r, u8 g, u8 b) {
     for (i = 0; i < n; i++) {
         fb1[i] = color;
         fb2[i] = color;
+        continue;
     }
 }

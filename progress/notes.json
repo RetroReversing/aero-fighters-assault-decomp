@@ -3808,15 +3808,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e3ff734e35f6553ced1b2ba752e1d6e5d162740de7e18a4d37984df0e87af0e9"
  },
  {
-  "function": "func_80309CC8",
-  "text": "Not matched; best saved 995 (restore with get_candidate saved_best). Target: loop over t2 from D_80100002 (lui/addiu t2 inside loop, sltu against a3=0x80125800), stores temp to 0(t0) (t0 starts 0x800DA800, +2 per iter) and -2(t2) (t2 +2 per iter). Ours with var_t2=0x80100000 gives address mismatches (t2 base must be D_80100002 symbol, not constant). Best attempts: var_t2 = (u32)D_80100002 + loop with s16 temp: 1245 (regalloc/ordering wrong, lui t2 hoisted outside loop in target is not present). Tried: term-based increments (1690, 2385). Next step: write the loop as `s16 *p = (s16*)D_80100002; ... p++` with a0-derived temp computed in an s32 variable, and check the lui/addiu of D_80100002 sits inside the loop label (target has addiu t2 at loop head, so the symbol load is repeated each iteration: try a non-hoisted extern reference inside the do body).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796592207.719171,
-  "score_before": 1585,
-  "score_after": 1245,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
- },
- {
   "function": "allocInitVehiclePart",
   "text": "Matched (score 0) at revision a6c114ea60e648fe7316: uses arg0 directly in the OR null-check and return, no var_s0. The var_s0 version scored 120 (ra saved in prologue instead of bnez delay slot).",
   "by": "api-claude-haiku-5-5-20",
@@ -15829,15 +15820,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a232d68fd9fe6444c31a3f4954ce1cb0fa15413fe914a9df01fff335a7f08248"
  },
  {
-  "function": "func_80309CC8",
-  "text": "Not matched. Best 685 (revision d82d6cb701e09e23420f): saved C with var_t2 = (s32 *)0x80100000 instead of D_80100002 (the target's loop has lui hi(0x80100000) outside and addiu %lo(D_80100002) inside, i.e. the loop var starts at 0x80100000 and is bumped by 2 each iteration, sltu against 0x80125800 on the bumped value, store -2(t2) after the bump). Tried: var_t2 += 2 at loop top with u32 counter (score 2090, IDO unrolls/folds constants; wrong), var_t2 = D_80100002 - 2 (1120), bump inside loop with s32* (1055). Remaining diff: register allocation (target uses a2/a3/t8 for arg2 and 0x80125800 in a3) and the arg-store order (target sw a0 at 0(sp) first). Next step: try arg2 declared as u8 parameter used directly (no &= 0xFF) with the 0x80125800 compare written as a local u32 end constant, and check whether the stack spills order follows parameter names.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796673864.3514922,
-  "score_before": 945,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the direct C (arg0 byte-offset fields, D_80348B50 via u8 offset) scores 65, not exact. Remaining diff: target computes addu t1,a0,t0 (a0 first), then sh t9,0xce(a0), then lh t2,0xc0(t1); ours puts the sh before the sll and writes addu as t0,a0. Tried a pointer p = arg0 + temp*2 computed before the store with p[0x60] read: still 65, same order. Not yet tried: forcing the store after the address with a pointer computed from arg0 after the store statement, or a volatile-free two-statement split of the compare. Next step: try a version where the store to 0xCE happens after 'p' is formed but the compare reads (s16*)(arg0+temp*2+0xC0) directly with temp declared as s32.",
   "by": "api-claude-haiku-5-5-20",
@@ -16420,15 +16402,6 @@
   "score_before": 80,
   "score_after": 80,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a232d68fd9fe6444c31a3f4954ce1cb0fa15413fe914a9df01fff335a7f08248"
- },
- {
-  "function": "func_80309CC8",
-  "text": "Best stays 685 (saved C, revision d82d6cb701e09e23420f). Tried: u32 t2 counter from 0x80100000 with t2 += 2 before the stores (2090, the loop body is reordered and the address constants shift by 6/8). Target loop: t2 starts at D_80100002 (lui/addiu inside loop), sltu against a3=0x80125800, sh -2(t2) and sh 0(t0), t0 starts 0x800DA800 and is bumped by 2. Also the arg2 &= 0xFF lands in a different register. Next step: keep the saved C and write the loop with `t2 = (u32)D_80100002` declared via an extern char array, moving the arg2 mask after temp_t1, then check the register order of the sll/or chain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796675886.465935,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
  },
  {
   "function": "initBlockPoolObjDefaults",
@@ -24819,14 +24792,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a232d68fd9fe6444c31a3f4954ce1cb0fa15413fe914a9df01fff335a7f08248"
  },
  {
-  "function": "func_80309CC8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 685 (rev d82d6cb701e09e23420f, saved C with var_t2=0x80100000 and while((u32)D_80100002 < 0x80125800U)). Target loop: lui t2,%hi(D_80100002) hoisted, addiu t2,t2,%lo(D_80100002) inside the loop (so t2 += 2 per iteration starting at 0x80100000), sh t1,-2(t2) after the bump, sltu t2 vs a3=0x80125800. Judged this session: `var_t2 += (u32)D_80100002 & 0xFFFF` at loop top (1070, arg2 and shifts moved to wrong registers); var_t2 += 2 at loop bottom with while((u32)var_t2 < ...) (2090). Next step: keep the bump-at-top form but find a source form where arg2&0xFF stays in t8 (e.g. compute temp_t1 inline without the arg2 local) before attempting the loop again.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796772105.993119,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the m2c-style C scores 65 (not exact); ido-7.1 best 270 stays saved. Remaining diff under 5.3: ours emits `sh t9,0xCE(a0)` before `addu t1,a0,t0` and with operands as `addu t1,t0,a0`; target has `addu t1,a0,t0` first, then the sh. Tried under 5.3 (all 65 or worse): separate s16 *p pointer computed before the store; u8 *temp_t1 = arg0 + temp*2; temp*2 as temp<<1; zero-into-temp_v0 before store (1150, changes semantics of the store/reload). Next step: find a source form that forces the address add before the field store under ido-5.3, e.g. compute the address from arg0 into a u8* before temp_v0 is computed, or use an s32 index temp.",
   "by": "api-claude-haiku-5-5-20",
@@ -25326,14 +25291,6 @@
   "score_after": 25
  },
  {
-  "function": "func_80309CC8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 685 (rev d82d6cb701e09e23420f). Target loop: t2 starts at D_80100002 with lui/addiu inside the loop, sh -2(t2) after the bump, sltu against 0x80125800; t0 starts 0x800DA800 and bumps by 2. Next step: write the loop with the bump of t2 as an explicit pointer local declared after the t0 pointer, and compare the lui/addiu placement with the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796774360.9989572,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under ido-7.1 (best 270). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the plain C scores 65 (97.4%): remaining diff is order only. Target: sll t0,t9,1; addu t1,a0,t0; sh t9,0xCE(a0); lh t2,0xC0(t1). Ours emits sh before addu (scheduler hoists the store), and addu operands swapped. Tried under 5.3: pointer local p = arg0 + temp*2 declared before the store (still 65). Next step: try the store to 0xCE after the lh-compare (e.g., compare first into a temp, then store), or u8 *p computed from arg0 with the store on a separate line after the if.",
   "by": "api-claude-haiku-5-5-20",
@@ -25801,15 +25758,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
- },
- {
-  "function": "func_80309CC8",
-  "text": "Not matched; saved best 685 (rev d82d6cb701e09e23420f, while((u32)D_80100002 < 0x80125800U) form). Target: t1 = packed halfword (arg0<<11 | arg1<<6 | arg2*2) computed first (sra 16 of sll 16); lui a3 0x80125800 and lui t0 0x800DA800 hoisted; saves a0..a2 to 0/4/8(sp); loop top `addiu t2,t2,%lo(D_80100002)` (t2 = lui 0x80100000 hoisted, +2 per iter), sh t1,0(t0); sltu at,t2,a3; sh t1,-2(t2); bnez; addiu t0,t0,2 in delay slot. Tried this session: var_t2 as char* bumped at loop top with var_t0 as s16* += 1 -> 1950 (compiler unrolls/reorders into 4 stores, no loop); not worth more compiles. Next step: keep the 685 form and try moving the `temp_t1` computation into a separate local typed s16 declared before var_t2 so the hoisted lui of 0x80125800 lands in a3, or write the bump as `var_t2 = (s32*)((char*)var_t2 + 2)` at loop top while keeping the 685 compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796775389.0267031,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
  },
  {
   "function": "checkCodeSequenceInput",
@@ -32651,14 +32599,6 @@
   "score_after": 80
  },
  {
-  "function": "func_80309CC8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 685 (rev d82d6cb701e09e23420f). Target loop keeps t2 and t0 as separate pointers with the lui/addiu of D_80100002 inside the loop, and the sltu compares t2 to 0x80125800. Next step: rebuild the loop as two pointer locals (s16 *p0 from 0x800DA800, s16 *p1 from 0x80100000 declared after p0), with the end test on p1 against 0x80125800, and compare the diff against the target loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798804.999681,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 270 under ido-7.1. The earlier ido-5.3 trial scored 65 with the u8 cast on D_80348B50+0x5C; remaining diff is order only (sh of 0xCE hoisted before addu t1,a0,t0). Next step: try_compiler with ido-5.3 on the saved C, then compare the addu operand order and the sh position.",
   "by": "api-claude-haiku-5-5-20",
@@ -33058,15 +32998,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a232d68fd9fe6444c31a3f4954ce1cb0fa15413fe914a9df01fff335a7f08248"
  },
  {
-  "function": "func_80309CC8",
-  "text": "Not matched; saved best 685 remains at rev d82d6cb701e09e23420f (while((u32)D_80100002 < 0x80125800U) form). Target loop: t2 is a pointer incremented by addiu t2,t2,%lo(D_80100002) at loop top (=+2), t0 is a s16 pointer from 0x800DA800 incremented by 2; each iter does sh t1,0(t0) then sltu at,t2,a3 then sh t1,-2(t2). Our attempts this session: `var_t2 += 2` at loop top with s16 *var_t0 and `var_t0 += 1` (scored 1950-2090, IDO hoists extra lui/ori and emits 4 unrolled-looking stores; the loop body was duplicated by the compiler); `char *` var_t2 forms are worse. Next step: keep the 685 while-form and only change the store order (store to var_t0 before the t2-2 store) with `var_t2` declared as s32*; or try the arg2 mask via `(s16)arg2` to match andi $t8,$a2,0xff register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796799904.869071,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the best is score 60 with: extern s32 D_80348B50; temp_v0 = *(s16*)(arg0+0xCE)+1; *(s16*)(arg0+0xCE)=temp_v0; if (arg1 != ((s16*)(arg0+0xC0))[temp_v0]) *(s16*)(arg0+0xCE)=0; if (*(s16*)(arg0+0xCE)==6) *(u8*)((char*)&D_80348B50+0x5C) = (u8)(*(u8*)((char*)&D_80348B50+0x5C)|0x10). Remaining diff: ido-5.3 emits sh of temp_v0 AFTER addu t1,a0,t0 in target, but ours hoists sh before sll/addu; addu operand order matches. Tried variants that did not help (all 60 or worse): separate pointer p=arg0+temp*2 before the store; u8*/s16* pointer temps; int idx with idx*2 (595); pointer-to-element p=&tbl[temp]. Next step: find a C shape that keeps the sh after the address computation (e.g. store through a pointer computed from the element address, or swap store to after a separate load of tbl element), then try ido-7.1 on the same shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -33382,15 +33313,6 @@
   "score_before": 515,
   "score_after": 515,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db1363788c01adfd0fc583f39d4d6530913246cf1cc7bb75599ad5928a7d08b6"
- },
- {
-  "function": "func_80309CC8",
-  "text": "Not matched; saved best stays 685 (rev d82d6cb701e09e23420f). Target: the three args are stored to 0x0/0x4/0x8($sp) at the start (sw a0,a1,a2), then the temp is built with sll/or in the order a1-first (andi t7,a1; andi t8,a2; sll t3,t7,6; sll t9,a0,11; or; sll t5,t8,1; or t1; sll/sra 16 for s16). Loop: addiu t2,t2,%lo(D_80100002) at loop top (t2 = lui-only 0x80100000 before loop), sh t1,0(t0); sltu at,t2,a3; sh t1,-2(t2); addiu t0,2; bnez. This session: var_t2 = D_80100002 inside loop (965/1950, worse, with a Warning 709 on the s16* cast), and var_t2 += 2 at loop top (worse). Next step: keep the 685 C and first match the arg-expression order (the sw spills and the a1-first andi/sll order), e.g. by writing temp_t1 as `((arg1&0xFF)<<6) | (arg0<<11) | ((arg2&0xFF)<<1)` order variants, judged with compile_variants; the loop part is secondary.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796800854.976214,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
  },
  {
   "function": "releaseObjDobjId",
@@ -41915,14 +41837,6 @@
   "score_after": 80
  },
  {
-  "function": "func_80309CC8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 685 at rev d82d6cb701e09e23420f. Target stores args to 0x0/0x4/0x8(sp) first, builds the halfword with sll/or in a1-first order, and loops with t2 pointer incremented by addiu %lo(D_80100002) at loop top. Next step: compile the saved revision and make the loop's pointer increment a separate statement at the top of the body, judged against that revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796825645.3579211,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 270 under ido-7.1; the earlier note reports 60 under ido-5.3 with the temp_v0 form (not re-verified here). Next step: try_compiler with ido-5.3 flags on the saved C, then suggest() if exact.",
   "by": "api-claude-haiku-5-5-20",
@@ -44279,15 +44193,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a232d68fd9fe6444c31a3f4954ce1cb0fa15413fe914a9df01fff335a7f08248"
  },
  {
-  "function": "func_80309CC8",
-  "text": "Best remains saved 685 at d82d6cb701e09e23420f (`extern char D_80100002[]`, loop `while (((u32)D_80100002) < 0x80125800U)`; the compare reads the symbol's address, which matches the target's t2 reuse). Target: args stored to 0/4/8(sp) first; temp built a1-first (andi t7,a1; andi t8,a2; sll t3,t7,6; sll t9,a0,11; or; sll t5,t8,1; or; sll/sra 16); lui a3=0x80125800 and lui t0=0x800DA800 are hoisted above the loop; loop top is `addiu t2,t2,%lo(D_80100002)` (t2 is lui-only 0x80100000 before the loop), then sh t1,0(t0); sltu; sh t1,-2(t2); bnez; addiu t0,2. Tried, all worse: a do-while with u32 counter (2345, IDO unrolls and reorders the temp), char* counter with var_t2 += 2 at top (2345). Next step: keep the saved loop, but write the store as `*(s16 *)((char *)var_t2 - 2)` after the increment in the same statement order as the target, and make the temp expression's operand order a1-first (`((arg1 & 0xFF) << 6) | (arg0 << 11) | ((arg2 & 0xFF) << 1)`), then judge.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796831862.11097,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (try_compiler, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the C with `extern u8 D_80348B50`, `temp_v0 = *(s16*)(arg0+0xCE)+1; *(s16*)(arg0+0xCE)=temp_v0; if (arg1 != ((s16*)(arg0+0xC0))[temp_v0]) *(s16*)(arg0+0xCE)=0; if (*(s16*)(arg0+0xCE)==6) *(u8*)(&D_80348B50+0x5C) |= 0x10;` scores 60 (97.6%). Only diff: target stores `sh t9,0xCE(a0)` AFTER `addu t1,a0,t0` (before `lh t2,0xC0(t1)`); ours stores before the addu. Tried under ido-5.3: pointer temp `p = (s16*)(arg0+0xC0)+temp_v0` (still store first, 60); `p = (s16*)(arg0+temp_v0*2+0xC0); if (arg1 != *p)` (65, addu operand swapped and regalloc off). Next step: make the store come after the address computation without changing the operand order, e.g. compute `u8 *q = arg0 + temp_v0*2` then `*(s16*)(arg0+0xCE)=temp_v0` then `arg1 != *(s16*)(q+0xC0)`. Not verified on ido-7.1 (the function's own profile scores 270).",
   "by": "api-claude-haiku-5-5-20",
@@ -44720,14 +44625,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:460c42010c9054da029eae3295ea020f52be721a3846fc7c192d16963fa9efe2"
- },
- {
-  "function": "func_80309CC8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used; no compile). Saved best 685 at rev d82d6cb701e09e23420f. Next step: compile the saved revision and make the loop's pointer use t2 with the addiu %lo(D_80100002) at loop top, as in the existing handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796832769.9325929,
-  "score_before": 435,
-  "score_after": 435
  },
  {
   "function": "getScriptElapsedTime",
@@ -51541,14 +51438,6 @@
   "score_after": 695
  },
  {
-  "function": "func_80309CC8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (no compile); ending the session on budget. Saved best 685 at d82d6cb701e09e23420f. Next step: compile the saved revision, then make the loop pointer use t2 with the addiu %lo(D_80100002) at loop top, as the earlier handoff says.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847767.191614,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "func_8021FFB4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (no compile); ending session on budget. Read the brief only. Best saved 5045 (ido-7.1). The ido-5.3 profile probe gave 3510 for the same C, so check that first with try_compiler(compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\"). Next step: fix the compile errors on D_80271B80/D_80271B88/D_80273B88 (declare them as extern arrays or use an address-cast form) and the D_802744B4 line, then rebuild from the asm, not from the m2c draft.",
   "by": "api-claude-haiku-5-5-20",
@@ -53186,14 +53075,6 @@
   "score_after": 311
  },
  {
-  "function": "func_80309CC8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at end of session on capacity; not worked. Saved best 685 (rev d82d6cb701e09e23420f). Next step: compile the saved revision, then make the loop pointer use t2 with the addiu %lo(D_80100002) at loop top, per earlier handoff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850600.882947,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "updateBossState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at session end; not worked this session. Best 150 at f43daf9c218a6916a3fc (45 prior trials). Remaining diff: sltiu $at,$t7,4 in target vs 5 in candidate; the 5th label widens the switch range, but dropping it gives beq chain. Next step: try a switch on a u8-cast local or an explicit `if` range guard `if ((u32)(arg0[0xDB8]-1) < 4) switch(...)` with 4 cases and no default, to get a jump table of size 4.",
   "by": "api-claude-haiku-5-5-20",
@@ -53503,15 +53384,6 @@
   "created_at": 1796851504.985462,
   "score_before": 1,
   "score_after": 1
- },
- {
-  "function": "func_80309CC8",
-  "text": "Not matched. Key finding: the signature must be (s32 arg0, u8 arg1, u8 arg2) with NO f32 parameter; the 4-arg version put arg2 in a3 and was far worse (965-1505). Best now 715 at revision 75782cf63dddc4a9fd6a (3 params, arg2 &= 0xFF, temp = ((arg0<<0xB)|((arg1&0xFF)<<6))|(((short)arg2)*2)). Remaining diff: target keeps arg-spill order sw a0,a1,a2 at 0,4,8 and uses lui t2,%hi(D_80100002) hoisted with addiu %lo inside the loop (loop var = D_80100002 address, store at -2(t2), compare against 0x80125800); the candidate uses lui v1,%hi(D_80100002) and a constant -2 address. Tried: var_t2=D_80100002 and loop compare on var_t2 (worse 995-2245), temp as (s16) single expression (worse). Next step: at 75782cf, keep the 3-param signature and try loop variable declared as s32 with the store address computed via `(s32)D_80100002 - 2` and separate `do { ... } while` order swap.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851557.285481,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
  },
  {
   "function": "updateBossState",
@@ -81111,14 +80983,6 @@
   "score_after": 80
  },
  {
-  "function": "func_80309CC8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Saved best is 685 (rev d82d6cb701e09e23420f); a 715 variant at 75782cf63dddc4a9fd6a was reported earlier. Signature must be (s32 arg0, u8 arg1, u8 arg2) with no f32 parameter. Next step: from the saved best, make the loop pointer use t2 with the addiu %lo(D_80100002) at loop top, and keep the arg spill order sw a0,a1,a2 at 0,4,8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797074069.704618,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] ido-5.3 check this session: the 60-score source (extern u8 D_80348B50[]; temp_v0 = *(s16*)(arg0+0xCE)+1; *(s16*)(arg0+0xCE)=temp_v0; compare with ((s16*)(arg0+0xC0))[temp_v0]; reset; check ==6 then |=0x10 on D_80348B50[0x5C]) confirmed 60 under ido-5.3 (not exact). Remaining: the target stores sh t9,0xce(a0) AFTER the addu/lh index computation, and the compare uses beql with lh of 0xCE reloaded for the ==6 test. Hoisting the 0xC0 load before the store (w = table[temp]) gave 390 under ido-5.3 (worse: register/branch shape changed). Next step: keep the 60 form and try writing the ==6 test as a re-read of 0xCE only after the if, or a branch-likely shape via a second s16 local compared against 6 with a separate reload.",
   "by": "api-claude-haiku-5-5-20",
@@ -85442,15 +85306,6 @@
   "score_after": 80
  },
  {
-  "function": "func_80309CC8",
-  "text": "Session: one fresh rewrite (u32 loop counter t2 starting at 0x80100000, `temp_t2 += 2`, store at temp_t2-2, separate s16* pointer for 0x800DA800, cond `temp_t2 < 0x80125800U`) scored 2525, much worse than saved best 675. IDO unrolled/duplicated the stores and emitted extra lui's. Saved best (675, rev d82d6cb701e09e23420f / 715 at 75782cf63dddc4a9fd6a) is the reference; not restored here (the saved best is kept automatically). Target facts: arg2 is masked and combined into temp before loop; loop top `addiu t2,t2,%lo(D_80100002)` after `lui t2,%hi(D_80100002)`; `sltu at,t2,a3` with a3=0x80125800; stores `sh t1,0(t0)` and `sh t1,-2(t2)`; `addiu t0,t0,2` in delay slot. Next step: reproduce the loop with the store to t0 first and a do-while whose counter is read via D_80100002 extern (the saved-best shape), then try_local_repairs on the saved best rather than new rewrites.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080688.111996,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Checked the 60-score ido-5.3 source with try_compiler: confirmed 60 (97.6%), not exact. Remaining diff: target computes the index (sll/addu) then stores `sh t9,0xce(a0)` AFTER the addu, before the lh of 0xC0(t1). Ours stores before the sll. Variant that moves the reset into a temp (`temp_v0 = 0` in the if, store after) scored 1145 (worse). Next step: under ido-5.3, try a statement order where the 0xCE store is written after `((s16*)(arg0+0xC0))[idx]` address is formed but before the load, e.g. a local `s16 *p = (s16*)(arg0+0xC0) + temp_v0;` declared before the store.",
   "by": "api-claude-haiku-5-5-20",
@@ -86030,14 +85885,6 @@
   "created_at": 1797081594.7437792,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "func_80309CC8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session context nearly used. Saved best is 685 (rev d82d6cb701e09e23420f; a 715 variant at 75782cf63dddc4a9fd6a). Previous attempts show a u32 loop-counter rewrite is much worse (2525) because IDO unrolls and duplicates the stores. Next step: start from the saved best, not the current candidate, and change only the loop-bound expression (compare against D_80100002 address load via a u32 cast) with one compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797081601.3994591,
-  "score_before": 435,
-  "score_after": 435
  },
  {
   "function": "checkCodeSequenceInput",
@@ -92140,15 +91987,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
  },
  {
-  "function": "func_80309CC8",
-  "text": "Not matched. Target is a store loop: t0 = 0x800DA800 (s16 stores), t2 = D_80100002 with sh at -2(t2) and t2 += 2, loop until D_80100002 >= 0x80125800; halfword value packs arg0<<11, (arg1&0xFF)<<6, (arg2&0xFF)<<1. A rewrite with s32 temporaries scored 1450 (worse; do not reuse). Saved best 625 is the better start. Next step: start from saved best, and make the loop pointer a separate s32 local before the packing expression.",
-  "by": "claude-haiku-60",
-  "created_at": 1797178315.451517,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "Best under ido-7.1 stays 270 (rev 89070aa98cffdb90161a). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the m2c draft scores 65: remaining diff is the sh of 0xCE placed after the sll/addu index (target: sll, addu, sh, lh) and one regalloc. Under ido-7.1, all variants tried (typed s16 t, p = (s16*)arg0 + t, p[0x60] index, explicit lh/sh through arg0) keep the sh before the sll (score 270, 3 tries). Next step: under ido-5.3, move the store of 0xCE to after the pointer/index computation (p declared before the store, compare via *(s16*)((u8*)p+0xC0)) and check the regalloc of the 0x5C or.",
   "by": "claude-haiku-61",
@@ -92659,15 +92497,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8391866f4c7ac47ef7fe67cbbecfa2750d0365b17b895fb72a5ffa5d71c9ce77"
- },
- {
-  "function": "func_80309CC8",
-  "text": "Best stays 625 (saved). This session's variants: pointer-based loop with var_t2 as char* using D_80100002 directly (1390); same with s16* var_t2 and [-1] index (1390); an unrolled-order rewrite (2525, worse). Target loop: lui/addiu of &D_80100002 then sh at -2($t2), sltu against 0x80125800, and it spills a0/a1/a2 at entry, which none of my variants reproduce. Next step: test whether arg0..arg2 must be declared as one s32 pointer-typed param or take their address, to reproduce the sw spills.",
-  "by": "claude-haiku-61",
-  "created_at": 1797179484.287941,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
  },
  {
   "function": "isIdInList",
@@ -100406,15 +100235,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3353ff874fefe796c7db3bdaac61ec320be334fa2ef8e96debae4d7a39c3aa47"
  },
  {
-  "function": "func_80309CC8",
-  "text": "Not matched after 3 compiles this session; the saved best (625) remains the start. Tried: char* q reassigned to D_80100002 inside the loop (1390), s16* p++ with D_80100002-2 store (1390). Target spills a0/a1/a2 at entry and packs the value in the order andi a2, sll a0<<11, andi a1, sll a1<<6, sll a2<<1; none of my variants reproduce the arg spills or the sh-at--2(t2) loop. Next step: the packed value as explicit s32 temporaries in target order (andi a2 first) with the loop pointer as a separate s32 local.",
-  "by": "claude-haiku-61",
-  "created_at": 1797298971.491912,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
- },
- {
   "function": "func_8030C9EC",
   "text": "Not matched this session. Current 5-case switch form scores 2715 (worse than saved 270); the target does addiu t7,t6,-1 then sltiu 4 (a 4-entry jump table, cases 1..4 with no default case in the table), and the candidate emits if-chains (beq per case) instead of a jump table. Saved best 270 (candidate 30a3cbfc0c8d) is the start. Next step: write the switch as a 4-case switch on (arg0 - 1) with the same per-case body, as the func_8030A010 ido-5.3 form that scored 150 suggests, and compare the jump table size.",
   "by": "claude-haiku-61",
@@ -100518,15 +100338,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
- },
- {
-  "function": "func_80309CC8",
-  "text": "Not matched; saved best 625 (permuter source) stands. Target is a fill loop: `lui $t2,%hi(D_80100002)` outside the loop, then `addiu $t2,$t2,%lo(D_80100002)` INSIDE the loop, then `sh t1,-2(t2)`, `sltu` vs 0x80125800 (a3). The loop counter is therefore the address-valued register, not a folded constant. Tried this session with s32 params and a char* counter: (a) `var_t2 = D_80100002` with `+=2` (1565); (b) counter from 0x80100000 with `+=2` before the store (2705, IDO unrolls the stores and folds the -2 offset). Both lose the in-loop addiu. Next step: find a source form that keeps the counter as a non-foldable value, e.g. a volatile-free `u32` counter with `(char*)` cast on the store, or compare with the symbol address directly; the arg spills `sw a0/a1/a2` to 0..8(sp) need arg0/arg1/arg2 used after the loop start.",
-  "by": "claude-haiku-61",
-  "created_at": 1797329613.644257,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
  },
  {
   "function": "checkCodeSequenceInput",
@@ -113497,15 +113308,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
  },
  {
-  "function": "func_80309CC8",
-  "text": "Not matched (claude-haiku-61). Compiled the handoff candidate once with the warning-producing casts removed (`var_t0 = (char *) 0x800DA800`, `var_t2 = (s32 *) 0x80100000`, no `arg2` copy chain): score 675, worse than saved best 625. Measured residual: the target takes the three args from $a1..$a3 via `andi $t8,$a2`, `sll $t3,$t7,6`, `sll $t9,$a0,0xb` (arg2 is the andi source, not arg3), and spills nothing before the loop; ours spills a1/a2 at entry (`sw $a2,8($sp)`, `sw $a1,4($sp)`) and loads the 0x800D upper half into $v0. The 0x80100000 compare is also off by two (row 25 shows 0x800FFFFE vs 0x80100000), so the loop-counter pointer is the first thing to fix. Next step: keep arg2 as the only parameter read through `(u8)`, and derive the loop counter from `D_80100002` with `-2` folded into the store, as the handoff suggests. Not pursued further this session.",
-  "by": "claude-haiku-61",
-  "created_at": 1797413727.422126,
-  "score_before": 685,
-  "score_after": 675,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
- },
- {
   "function": "checkCodeSequenceInput",
   "text": "Under ido-7.1 the best stays at score 270 (89%), source as in saved best. Mismatch: target keeps arg1 in $a1 and computes sll/sra into fresh temps ($t6,$t7), then does `sll $t0,$t9,1` before the store; ours stores idx (`sh $v0,0xce`) before the addu and reuses $a1. Under ido-5.3 -O2 the best is 65 (97.4%): remaining diff is only that the target emits addu before `sh idx`. Tried for ido-5.3: separate pointer local (65), s32 idx (425), if/else store form (805), idx<<1 (worse). Next step: try the ido-5.3 form with a temp pointer that is computed from the pre-increment value, or split the store into its own statement after the if; try_local_repairs on the ido-5.3 candidate for operand order.",
   "by": "claude-haiku-61",
@@ -114288,15 +114090,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2d6e796d5c2ef494795bfc93798765c972557c6da0910347b97bffcb922c265b"
- },
- {
-  "function": "func_80309CC8",
-  "text": "Not matched. Saved best 625 (rev db34e0f52fa48a8a35fe, permuter output, odd form with var_t2 = 0x80100000 and compare on D_80100002). Target shape: spills a0,a1,a2; t6 = (arg0<<11)|((arg1&0xff)<<6)|((arg2&0xff)<<1) then sra 16 gives the s16 value; `lui t0,0x800D` and `lui a3,0x8012` set up both loop ends; loop = addiu t2 (+%lo(D_80100002)) at top, then sh t1,(t0), sh t1,-2(t2), t0+=2, sltu t2 vs a3. Tried: non-unrolled extern-D_80100002 forms: 1245 / 1255 / 1390 (the closest non-unrolled one is 1245 with `q = D_80100002`, `q += 2`, store q-2 after the *p store). Clean pointer forms with constant 0x80100000 get unrolled by IDO (2385-2525). Next step: keep the 1245 loop shape (extern D_80100002, lui outside loop) and make the `+2` the first op of the loop body with the `D_80100002 - 2` init folded so no separate addiu sits before the loop.\nextern D_80100002 loop variants; constant-address unrolled variants\n1245-2525 versus saved 625; permuter-form 625 is the best",
-  "by": "claude-haiku-61",
-  "created_at": 1797417090.981812,
-  "score_before": 675,
-  "score_after": 675,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
  },
  {
   "function": "checkCodeSequenceInput",
@@ -126075,24 +125868,6 @@
   "score_after": 0
  },
  {
-  "function": "func_80309CC8",
-  "text": "Verified byte-identical match (score 0) locally via fast_judge.py under ido-5.3-cxx -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul by adding extern \"C\" to revision 2f5ba845a7211000d4fa (saved best 435 under ido-7.1 -O2; 270 under plain C ido-5.3 -O2). App compiler_experiments for ido-5.3-cxx failed with guest VM OSError: [Errno 28] No space left on device when preparing the guest compiler cache (trial_id=75158648e086c1efef94). Once guest VM space is freed, run compiler_experiments + suggest with extern \"C\" + ido-5.3-cxx -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul for score 0. Learning note merged in RetroReversing/decompdecomp#7389.",
-  "by": "manual-f752d40710e54ce9",
-  "created_at": 1797873851.139242,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
- },
- {
-  "function": "func_80309CC8",
-  "text": "Saved clean C (rev 2f5ba845a7211000d4fa, score 435 under ido-7.1 -O2, 270 under ido-5.3 -O2 trial a4301d8116eed78ce440). Verified byte-identical score 0 locally with extern \"C\" under ido-5.3-cxx -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, but app compiler_experiments for ido-5.3-cxx failed with guest VM OSError: [Errno 28] No space left on device.",
-  "by": "manual-f752d40710e54ce9",
-  "created_at": 1797873878.432449,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
- },
- {
   "function": "func_80307D64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: rename_symbol and polish_function both fail on the IDO 6.0 compiler cache with \"No space left on device\" (retried 3 times). Free disk space under /tools, then retry. Planned: rename func_80307D64 to releaseDobjProps, arg0 to objId, comment \"Releases the dobj props of an object: sets props 3, 2, 0 on it.\" Body stays setDobjProps(objId, 3, 2, 0). setDobjProps is still open (best 1668), so it is untouched.",
   "by": "claude-haiku-112",
@@ -131967,5 +131742,246 @@
   "created_at": 1797409500.375307,
   "score_before": 639,
   "score_after": 639
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Not matched; best saved 995 (restore with get_candidate saved_best). Target: loop over t2 from D_80100002 (lui/addiu t2 inside loop, sltu against a3=0x80125800), stores temp to 0(t0) (t0 starts 0x800DA800, +2 per iter) and -2(t2) (t2 +2 per iter). Ours with var_t2=0x80100000 gives address mismatches (t2 base must be D_80100002 symbol, not constant). Best attempts: var_t2 = (u32)D_80100002 + loop with s16 temp: 1245 (regalloc/ordering wrong, lui t2 hoisted outside loop in target is not present). Tried: term-based increments (1690, 2385). Next step: write the loop as `s16 *p = (s16*)D_80100002; ... p++` with a0-derived temp computed in an s32 variable, and check the lui/addiu of D_80100002 sits inside the loop label (target has addiu t2 at loop head, so the symbol load is repeated each iteration: try a non-hoisted extern reference inside the do body).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796592207.719171,
+  "score_before": 1585,
+  "score_after": 1245,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Not matched. Best 685 (revision d82d6cb701e09e23420f): saved C with var_t2 = (s32 *)0x80100000 instead of D_80100002 (the target's loop has lui hi(0x80100000) outside and addiu %lo(D_80100002) inside, i.e. the loop var starts at 0x80100000 and is bumped by 2 each iteration, sltu against 0x80125800 on the bumped value, store -2(t2) after the bump). Tried: var_t2 += 2 at loop top with u32 counter (score 2090, IDO unrolls/folds constants; wrong), var_t2 = D_80100002 - 2 (1120), bump inside loop with s32* (1055). Remaining diff: register allocation (target uses a2/a3/t8 for arg2 and 0x80125800 in a3) and the arg-store order (target sw a0 at 0(sp) first). Next step: try arg2 declared as u8 parameter used directly (no &= 0xFF) with the 0x80125800 compare written as a local u32 end constant, and check whether the stack spills order follows parameter names.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796673864.3514922,
+  "score_before": 945,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Best stays 685 (saved C, revision d82d6cb701e09e23420f). Tried: u32 t2 counter from 0x80100000 with t2 += 2 before the stores (2090, the loop body is reordered and the address constants shift by 6/8). Target loop: t2 starts at D_80100002 (lui/addiu inside loop), sltu against a3=0x80125800, sh -2(t2) and sh 0(t0), t0 starts 0x800DA800 and is bumped by 2. Also the arg2 &= 0xFF lands in a different register. Next step: keep the saved C and write the loop with `t2 = (u32)D_80100002` declared via an extern char array, moving the arg2 mask after temp_t1, then check the register order of the sll/or chain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796675886.465935,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 685 (rev d82d6cb701e09e23420f, saved C with var_t2=0x80100000 and while((u32)D_80100002 < 0x80125800U)). Target loop: lui t2,%hi(D_80100002) hoisted, addiu t2,t2,%lo(D_80100002) inside the loop (so t2 += 2 per iteration starting at 0x80100000), sh t1,-2(t2) after the bump, sltu t2 vs a3=0x80125800. Judged this session: `var_t2 += (u32)D_80100002 & 0xFFFF` at loop top (1070, arg2 and shifts moved to wrong registers); var_t2 += 2 at loop bottom with while((u32)var_t2 < ...) (2090). Next step: keep the bump-at-top form but find a source form where arg2&0xFF stays in t8 (e.g. compute temp_t1 inline without the arg2 local) before attempting the loop again.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796772105.993119,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 685 (rev d82d6cb701e09e23420f). Target loop: t2 starts at D_80100002 with lui/addiu inside the loop, sh -2(t2) after the bump, sltu against 0x80125800; t0 starts 0x800DA800 and bumps by 2. Next step: write the loop with the bump of t2 as an explicit pointer local declared after the t0 pointer, and compare the lui/addiu placement with the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796774360.9989572,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Not matched; saved best 685 (rev d82d6cb701e09e23420f, while((u32)D_80100002 < 0x80125800U) form). Target: t1 = packed halfword (arg0<<11 | arg1<<6 | arg2*2) computed first (sra 16 of sll 16); lui a3 0x80125800 and lui t0 0x800DA800 hoisted; saves a0..a2 to 0/4/8(sp); loop top `addiu t2,t2,%lo(D_80100002)` (t2 = lui 0x80100000 hoisted, +2 per iter), sh t1,0(t0); sltu at,t2,a3; sh t1,-2(t2); bnez; addiu t0,t0,2 in delay slot. Tried this session: var_t2 as char* bumped at loop top with var_t0 as s16* += 1 -> 1950 (compiler unrolls/reorders into 4 stores, no loop); not worth more compiles. Next step: keep the 685 form and try moving the `temp_t1` computation into a separate local typed s16 declared before var_t2 so the hoisted lui of 0x80125800 lands in a3, or write the bump as `var_t2 = (s32*)((char*)var_t2 + 2)` at loop top while keeping the 685 compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796775389.0267031,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity). Best stays 685 (rev d82d6cb701e09e23420f). Target loop keeps t2 and t0 as separate pointers with the lui/addiu of D_80100002 inside the loop, and the sltu compares t2 to 0x80125800. Next step: rebuild the loop as two pointer locals (s16 *p0 from 0x800DA800, s16 *p1 from 0x80100000 declared after p0), with the end test on p1 against 0x80125800, and compare the diff against the target loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798804.999681,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Not matched; saved best 685 remains at rev d82d6cb701e09e23420f (while((u32)D_80100002 < 0x80125800U) form). Target loop: t2 is a pointer incremented by addiu t2,t2,%lo(D_80100002) at loop top (=+2), t0 is a s16 pointer from 0x800DA800 incremented by 2; each iter does sh t1,0(t0) then sltu at,t2,a3 then sh t1,-2(t2). Our attempts this session: `var_t2 += 2` at loop top with s16 *var_t0 and `var_t0 += 1` (scored 1950-2090, IDO hoists extra lui/ori and emits 4 unrolled-looking stores; the loop body was duplicated by the compiler); `char *` var_t2 forms are worse. Next step: keep the 685 while-form and only change the store order (store to var_t0 before the t2-2 store) with `var_t2` declared as s32*; or try the arg2 mask via `(s16)arg2` to match andi $t8,$a2,0xff register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796799904.869071,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Not matched; saved best stays 685 (rev d82d6cb701e09e23420f). Target: the three args are stored to 0x0/0x4/0x8($sp) at the start (sw a0,a1,a2), then the temp is built with sll/or in the order a1-first (andi t7,a1; andi t8,a2; sll t3,t7,6; sll t9,a0,11; or; sll t5,t8,1; or t1; sll/sra 16 for s16). Loop: addiu t2,t2,%lo(D_80100002) at loop top (t2 = lui-only 0x80100000 before loop), sh t1,0(t0); sltu at,t2,a3; sh t1,-2(t2); addiu t0,2; bnez. This session: var_t2 = D_80100002 inside loop (965/1950, worse, with a Warning 709 on the s16* cast), and var_t2 += 2 at loop top (worse). Next step: keep the 685 C and first match the arg-expression order (the sw spills and the a1-first andi/sll order), e.g. by writing temp_t1 as `((arg1&0xFF)<<6) | (arg0<<11) | ((arg2&0xFF)<<1)` order variants, judged with compile_variants; the loop part is secondary.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796800854.976214,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass (session effort budget nearly used). Saved best 685 at rev d82d6cb701e09e23420f. Target stores args to 0x0/0x4/0x8(sp) first, builds the halfword with sll/or in a1-first order, and loops with t2 pointer incremented by addiu %lo(D_80100002) at loop top. Next step: compile the saved revision and make the loop's pointer increment a separate statement at the top of the body, judged against that revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796825645.3579211,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Best remains saved 685 at d82d6cb701e09e23420f (`extern char D_80100002[]`, loop `while (((u32)D_80100002) < 0x80125800U)`; the compare reads the symbol's address, which matches the target's t2 reuse). Target: args stored to 0/4/8(sp) first; temp built a1-first (andi t7,a1; andi t8,a2; sll t3,t7,6; sll t9,a0,11; or; sll t5,t8,1; or; sll/sra 16); lui a3=0x80125800 and lui t0=0x800DA800 are hoisted above the loop; loop top is `addiu t2,t2,%lo(D_80100002)` (t2 is lui-only 0x80100000 before the loop), then sh t1,0(t0); sltu; sh t1,-2(t2); bnez; addiu t0,2. Tried, all worse: a do-while with u32 counter (2345, IDO unrolls and reorders the temp), char* counter with var_t2 += 2 at top (2345). Next step: keep the saved loop, but write the store as `*(s16 *)((char *)var_t2 - 2)` after the increment in the same statement order as the target, and make the temp expression's operand order a1-first (`((arg1 & 0xFF) << 6) | (arg0 << 11) | ((arg2 & 0xFF) << 1)`), then judge.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796831862.11097,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used; no compile). Saved best 685 at rev d82d6cb701e09e23420f. Next step: compile the saved revision and make the loop's pointer use t2 with the addiu %lo(D_80100002) at loop top, as in the existing handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796832769.9325929,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (no compile); ending the session on budget. Saved best 685 at d82d6cb701e09e23420f. Next step: compile the saved revision, then make the loop pointer use t2 with the addiu %lo(D_80100002) at loop top, as the earlier handoff says.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847767.191614,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at end of session on capacity; not worked. Saved best 685 (rev d82d6cb701e09e23420f). Next step: compile the saved revision, then make the loop pointer use t2 with the addiu %lo(D_80100002) at loop top, per earlier handoff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850600.882947,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Not matched. Key finding: the signature must be (s32 arg0, u8 arg1, u8 arg2) with NO f32 parameter; the 4-arg version put arg2 in a3 and was far worse (965-1505). Best now 715 at revision 75782cf63dddc4a9fd6a (3 params, arg2 &= 0xFF, temp = ((arg0<<0xB)|((arg1&0xFF)<<6))|(((short)arg2)*2)). Remaining diff: target keeps arg-spill order sw a0,a1,a2 at 0,4,8 and uses lui t2,%hi(D_80100002) hoisted with addiu %lo inside the loop (loop var = D_80100002 address, store at -2(t2), compare against 0x80125800); the candidate uses lui v1,%hi(D_80100002) and a constant -2 address. Tried: var_t2=D_80100002 and loop compare on var_t2 (worse 995-2245), temp as (s16) single expression (worse). Next step: at 75782cf, keep the 3-param signature and try loop variable declared as s32 with the store address computed via `(s32)D_80100002 - 2` and separate `do { ... } while` order swap.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851557.285481,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Saved best is 685 (rev d82d6cb701e09e23420f); a 715 variant at 75782cf63dddc4a9fd6a was reported earlier. Signature must be (s32 arg0, u8 arg1, u8 arg2) with no f32 parameter. Next step: from the saved best, make the loop pointer use t2 with the addiu %lo(D_80100002) at loop top, and keep the arg spill order sw a0,a1,a2 at 0,4,8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797074069.704618,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Session: one fresh rewrite (u32 loop counter t2 starting at 0x80100000, `temp_t2 += 2`, store at temp_t2-2, separate s16* pointer for 0x800DA800, cond `temp_t2 < 0x80125800U`) scored 2525, much worse than saved best 675. IDO unrolled/duplicated the stores and emitted extra lui's. Saved best (675, rev d82d6cb701e09e23420f / 715 at 75782cf63dddc4a9fd6a) is the reference; not restored here (the saved best is kept automatically). Target facts: arg2 is masked and combined into temp before loop; loop top `addiu t2,t2,%lo(D_80100002)` after `lui t2,%hi(D_80100002)`; `sltu at,t2,a3` with a3=0x80125800; stores `sh t1,0(t0)` and `sh t1,-2(t2)`; `addiu t0,t0,2` in delay slot. Next step: reproduce the loop with the store to t0 first and a do-while whose counter is read via D_80100002 extern (the saved-best shape), then try_local_repairs on the saved best rather than new rewrites.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080688.111996,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session context nearly used. Saved best is 685 (rev d82d6cb701e09e23420f; a 715 variant at 75782cf63dddc4a9fd6a). Previous attempts show a u32 loop-counter rewrite is much worse (2525) because IDO unrolls and duplicates the stores. Next step: start from the saved best, not the current candidate, and change only the loop-bound expression (compare against D_80100002 address load via a u32 cast) with one compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797081601.3994591,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Not matched. Target is a store loop: t0 = 0x800DA800 (s16 stores), t2 = D_80100002 with sh at -2(t2) and t2 += 2, loop until D_80100002 >= 0x80125800; halfword value packs arg0<<11, (arg1&0xFF)<<6, (arg2&0xFF)<<1. A rewrite with s32 temporaries scored 1450 (worse; do not reuse). Saved best 625 is the better start. Next step: start from saved best, and make the loop pointer a separate s32 local before the packing expression.",
+  "by": "claude-haiku-60",
+  "created_at": 1797178315.451517,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Best stays 625 (saved). This session's variants: pointer-based loop with var_t2 as char* using D_80100002 directly (1390); same with s16* var_t2 and [-1] index (1390); an unrolled-order rewrite (2525, worse). Target loop: lui/addiu of &D_80100002 then sh at -2($t2), sltu against 0x80125800, and it spills a0/a1/a2 at entry, which none of my variants reproduce. Next step: test whether arg0..arg2 must be declared as one s32 pointer-typed param or take their address, to reproduce the sw spills.",
+  "by": "claude-haiku-61",
+  "created_at": 1797179484.287941,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Not matched after 3 compiles this session; the saved best (625) remains the start. Tried: char* q reassigned to D_80100002 inside the loop (1390), s16* p++ with D_80100002-2 store (1390). Target spills a0/a1/a2 at entry and packs the value in the order andi a2, sll a0<<11, andi a1, sll a1<<6, sll a2<<1; none of my variants reproduce the arg spills or the sh-at--2(t2) loop. Next step: the packed value as explicit s32 temporaries in target order (andi a2 first) with the loop pointer as a separate s32 local.",
+  "by": "claude-haiku-61",
+  "created_at": 1797298971.491912,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Not matched; saved best 625 (permuter source) stands. Target is a fill loop: `lui $t2,%hi(D_80100002)` outside the loop, then `addiu $t2,$t2,%lo(D_80100002)` INSIDE the loop, then `sh t1,-2(t2)`, `sltu` vs 0x80125800 (a3). The loop counter is therefore the address-valued register, not a folded constant. Tried this session with s32 params and a char* counter: (a) `var_t2 = D_80100002` with `+=2` (1565); (b) counter from 0x80100000 with `+=2` before the store (2705, IDO unrolls the stores and folds the -2 offset). Both lose the in-loop addiu. Next step: find a source form that keeps the counter as a non-foldable value, e.g. a volatile-free `u32` counter with `(char*)` cast on the store, or compare with the symbol address directly; the arg spills `sw a0/a1/a2` to 0..8(sp) need arg0/arg1/arg2 used after the loop start.",
+  "by": "claude-haiku-61",
+  "created_at": 1797329613.644257,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Not matched (claude-haiku-61). Compiled the handoff candidate once with the warning-producing casts removed (`var_t0 = (char *) 0x800DA800`, `var_t2 = (s32 *) 0x80100000`, no `arg2` copy chain): score 675, worse than saved best 625. Measured residual: the target takes the three args from $a1..$a3 via `andi $t8,$a2`, `sll $t3,$t7,6`, `sll $t9,$a0,0xb` (arg2 is the andi source, not arg3), and spills nothing before the loop; ours spills a1/a2 at entry (`sw $a2,8($sp)`, `sw $a1,4($sp)`) and loads the 0x800D upper half into $v0. The 0x80100000 compare is also off by two (row 25 shows 0x800FFFFE vs 0x80100000), so the loop-counter pointer is the first thing to fix. Next step: keep arg2 as the only parameter read through `(u8)`, and derive the loop counter from `D_80100002` with `-2` folded into the store, as the handoff suggests. Not pursued further this session.",
+  "by": "claude-haiku-61",
+  "created_at": 1797413727.422126,
+  "score_before": 685,
+  "score_after": 675,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Not matched. Saved best 625 (rev db34e0f52fa48a8a35fe, permuter output, odd form with var_t2 = 0x80100000 and compare on D_80100002). Target shape: spills a0,a1,a2; t6 = (arg0<<11)|((arg1&0xff)<<6)|((arg2&0xff)<<1) then sra 16 gives the s16 value; `lui t0,0x800D` and `lui a3,0x8012` set up both loop ends; loop = addiu t2 (+%lo(D_80100002)) at top, then sh t1,(t0), sh t1,-2(t2), t0+=2, sltu t2 vs a3. Tried: non-unrolled extern-D_80100002 forms: 1245 / 1255 / 1390 (the closest non-unrolled one is 1245 with `q = D_80100002`, `q += 2`, store q-2 after the *p store). Clean pointer forms with constant 0x80100000 get unrolled by IDO (2385-2525). Next step: keep the 1245 loop shape (extern D_80100002, lui outside loop) and make the `+2` the first op of the loop body with the `D_80100002 - 2` init folded so no separate addiu sits before the loop.\nextern D_80100002 loop variants; constant-address unrolled variants\n1245-2525 versus saved 625; permuter-form 625 is the best",
+  "by": "claude-haiku-61",
+  "created_at": 1797417090.981812,
+  "score_before": 675,
+  "score_after": 675,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Verified byte-identical match (score 0) locally via fast_judge.py under ido-5.3-cxx -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul by adding extern \"C\" to revision 2f5ba845a7211000d4fa (saved best 435 under ido-7.1 -O2; 270 under plain C ido-5.3 -O2). App compiler_experiments for ido-5.3-cxx failed with guest VM OSError: [Errno 28] No space left on device when preparing the guest compiler cache (trial_id=75158648e086c1efef94). Once guest VM space is freed, run compiler_experiments + suggest with extern \"C\" + ido-5.3-cxx -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul for score 0. Learning note merged in RetroReversing/decompdecomp#7389.",
+  "by": "manual-f752d40710e54ce9",
+  "created_at": 1797873851.139242,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Saved clean C (rev 2f5ba845a7211000d4fa, score 435 under ido-7.1 -O2, 270 under ido-5.3 -O2 trial a4301d8116eed78ce440). Verified byte-identical score 0 locally with extern \"C\" under ido-5.3-cxx -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, but app compiler_experiments for ido-5.3-cxx failed with guest VM OSError: [Errno 28] No space left on device.",
+  "by": "manual-f752d40710e54ce9",
+  "created_at": 1797873878.432449,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "Under ido-5.3 (not 7.1) -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 this is 60 (7.1: 225-285), only the sltu position in the loop differs (target: addiu t2; sh fb1; sltu; sh fb2; bnez; addiu t0). Best C: u8 r,g,b; decls on separate lines \"void f(u8 r, u8 g, u8 b) {\\ns16 color; s16 *fb1;\\ns16 *fb2;\\ns32 i;\\ns32 n; color = (r << 11) | (g << 6) | (b << 1); fb1 = (s16 *)0x800DA800; fb2 = (s16 *)0x80100000; n = 320 * 240;\\nfor (i = 0; i < n; i++) { fb1[i] = color; fb2[i] = color; } }\" (line breaks matter: all on one line 450). prove_chain families temporary_hoist_pair + or_operand_commute reach 65 (int temp = (r<<11)|(g<<6); color=(b<<1)|temp). Not helping the sltu: do-while/pointer loops unroll (>800), i init outside the for unrolls, extern arrays worse, decl order/types/statement order no effect. Try the 5.3 profile with compiler_experiments.",
+  "by": "manual-cd037eff1979451c",
+  "created_at": 1797989784.461806,
+  "score_before": 285,
+  "score_after": 285
+ },
+ {
+  "function": "func_80309CC8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 60 under ido-5.3 profile, see note; only sltu placement differs",
+  "by": "manual-cd037eff1979451c",
+  "created_at": 1797989821.510479,
+  "score_before": 285,
+  "score_after": 285
  }
 ]
