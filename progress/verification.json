@@ -192236,6 +192236,92 @@
    "vram": 2149709068,
    "unit": "local_source_51539610010",
    "mode": "rom"
+  },
+  "func_802D2C08": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "6742f67d7d2639072e186d240237be1c662cb25a"
+   },
+   "symbols_sha256": "75d97013f48ebe4630a83b12f167d0a38c3dbf422f1578020dc98fa58e659af2",
+   "recorded_at": 1798042952.501955,
+   "attempt_id": 51539718182,
+   "source_sha256": "5f4209cf774329c53c69d4824d367f9ad647edd4891264c5676208a94a14409e",
+   "header_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca",
+   "context_version": 684,
+   "compiler": {
+    "toolchain": "ido-7.1-ncc",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-7.1-ncc",
+    "registry_sha256": "11805fb9dc6ddb9c7b7a7969c95996b74444fea661c3d70bb0ee55f381c2c334",
+    "install_sha256": "a89e916fb5a463b9f6862f83fe4f534e7bdb08442efb62e910e45801908e2552",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-7.1-ncc",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "6742f67d7d2639072e186d240237be1c662cb25a",
+     "game_code": "NERE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-7.1/NCC",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c++",
+    "context_unit": "local_source_51539608627",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca"
+   },
+   "target_sha256": "d4f5b0fb681854075bc495ffb2b7e0a36d7dc82f396cd03873ef76382540e5c5",
+   "relocations_sha256": "aa1d01343a2262c4afd680d44797c7c20a29374939be4850c94c8a34f841b455",
+   "vram": 2150444040,
+   "unit": "local_source_51539608627",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -194827,7 +194913,8 @@
   "29b899f1ab3d1dbaf95011cebcb325c144bd8784e70390d3ff90a9486b10378d": "typedef struct { s16 ob[3]; u8 pad[10]; } PlVtx;\ntypedef struct { u16 v0, v1, v2, flags; } PlTri;\ntypedef struct { u8 pad0[0x10]; PlTri *tris; u8 pad14[0x18]; } PlRow;\ntypedef struct { PlVtx *vtx; s32 unk4; PlRow *rows; u8 padC[0x20]; f32 scale; } PlMesh;\ntypedef struct { u8 pad0[0x38]; f32 z; u8 pad3C[4]; PlMesh *mesh; u8 pad44[4]; u8 turns; u8 pad49[3]; } PlCell;\ntypedef struct { u8 pad0[0x28]; PlCell *cells; } PlTerra;\ntypedef struct { s32 unk0; PlTerra **terras; } PlState;\ntypedef struct { f32 x, y, z; } PlVec;\ns32 uvSurfGetNorm(PlVtx *, s32, s32, s32, PlVec *);\ns32 terraLocateCell(PlTerra *, f32, f32, f32, f32 *, f32 *, f32 *, s16 *, s16 *, s32);\nvoid rotateVec2ByQuarterTurns(s16, f32 *, f32 *);\nvoid debugPrintf(char *, ...);\nextern PlState *chanState;\nextern char sUvTerraGetPlaneNullSurfaceMsg[];\nextern char sUvTerraGetPlaneNotInDatasetMsg[];\nextern char sUvTerraGetPlaneBadSidMsg[];\n\nvoid func_802129F4(s32 terraId, u32 sid, f32 x, f32 y, f32 *height, PlVec *pl) {\n    PlTerra *terra;\n    PlCell *cell;\n    PlMesh *mesh;\n    PlRow *row;\n    PlTri *tri;\n    PlVtx *vtx;\n    f32 lx;\n    f32 ly;\n    f32 lz;\n    s16 row2;\n    s16 col;\n    PlVtx *v;\n    f32 vx;\n    f32 vy;\n    f32 vz;\n\n    if (sid == (u32)-1) {\n        debugPrintf(sUvTerraGetPlaneNullSurfaceMsg);\n        return;\n    }\n    terra = chanState->terras[terraId];\n    if (terra == NULL) {\n        debugPrintf(sUvTerraGetPlaneNotInDatasetMsg, terraId);\n        return;\n    }\n    cell = &terra->cells[(sid >> 22) & 0x3FF];\n    mesh = cell->mesh;\n    row = &mesh->rows[(sid >> 12) & 0x3FF];\n    tri = &row->tris[sid & 0xFFF];\n    vtx = cell->mesh->vtx;\n    terraLocateCell(terra, x, y, 0.0f, &lx, &ly, &lz, &row2, &col, 0);\n    lx *= mesh->scale;\n    ly *= mesh->scale;\n    lz *= mesh->scale;\n    if (uvSurfGetNorm(vtx, tri->v0, tri->v1, tri->v2, pl) == 0) {\n        debugPrintf(sUvTerraGetPlaneBadSidMsg, terraId, sid, x, y);\n        pl->x = 0.0f;\n        pl->y = 0.0f;\n        pl->z = 1.0f;\n    }\n    \n    vx = vtx[tri->v0].ob[0];\n    vy = vtx[tri->v0].ob[1];\n    vz = vtx[tri->v0].ob[2];\n    if (pl->z != 0.0f) {\n        *height = (pl->x * (vx - lx) + pl->y * (vy - ly)) / pl->z + vz;\n        *height /= mesh->scale;\n        *height += cell->z;\n    }\n    if (cell->turns != 0) {\n        rotateVec2ByQuarterTurns(-cell->turns, &pl->x, &pl->y);\n    }\n}\n",
   "1e140b65175da753cfd69f4471a674480d288ecd4a28946f5e5df524f6330afb": "extern u8 *gSlotBase;\nextern u8 sGameMode;\nextern u8 menuCursorFlags[];\nextern s32 D_80348B58[];\nextern s32 D_80348B5C;\nextern u8 D_80348B64[];\nextern u8 D_80348B6D;\nextern u8 D_80348B6E;\nextern u8 D_80348B7C[];\nextern u8 D_80348B8C[];\nextern u8 D_80348B94[];\n\ns32 getEntityTypeCode(s32);\ns32 lookupVehicleStateCode(void *, s32);\nvoid func_8030CFB4(s32, s32, s32, s32, s32, s32, s32, s32);\n\n#define S32AT(p, off) (*(s32 *)((u8 *)(p) + (off)))\n#define U8AT(p, off) (*((u8 *)(p) + (off)))\n\ns32 func_802F6BA4(void *arg0, s32 arg1) {\n  u8 sGameMode_stage;\n    s32 sp38;\n    s32 mode;\n    s32 t1 = 0;\n\n    mode = sGameMode;\n    if (gSlotBase[0x3344] == 0) {\n        s32 v = lookupVehicleStateCode(gSlotBase + 0x3350, 1);\n        switch (v) {\n        case 1: sp38 = 4; break;\n        case 2: sp38 = 2; break;\n        case 3: sp38 = 1; break;\n        case 4: sp38 = 8; break;\n        case 10: sp38 = 0x10; break;\n        case 11: sp38 = 0x20; break;\n        }\n    } else {\n        switch (menuCursorFlags[0x6C]) {\n        case 1: sp38 = 4; break;\n        case 2: sp38 = 2; break;\n        case 3: sp38 = 1; break;\n        case 4: sp38 = 8; break;\n        case 10: sp38 = 0x10; break;\n        case 11: sp38 = 0x20; break;\n        }\n    }\n\n    if (mode == 0xE) goto caseE;\n    if (mode != 0xD) goto caseDef;\n    goto caseD;\ncaseE:\n    {\n        switch (S32AT(arg0, 0x1BC)) {\n        case 6:\n        {\n            if (arg1 >= S32AT((u32) menuCursorFlags, 0x28)) {\n                S32AT(arg0, 0x114) = 0;\n                U8AT((s32) menuCursorFlags, 0x68) = 1;\n                func_8030CFB4(arg1, 2, sp38, 1, D_80348B7C[0], (sGameMode_stage = sGameMode, sGameMode_stage), D_80348B7C[1], D_80348B7C[2]);\n                t1 = 1;\n;\n            }\n        }\n        break;\n        case 7:\n        {\n            if (arg1 >= S32AT((u32) menuCursorFlags, 0x38)) {\n                S32AT(arg0, 0x114) = 0;\n                U8AT((s32) menuCursorFlags, 0x6A) = 1;\n                func_8030CFB4(arg1, 2, sp38, 3, (sGameMode_stage = sGameMode), D_80348B8C[0], D_80348B8C[1], D_80348B8C[2]);\n                t1 = 1;\n;\n            }\n        }\n        break;\n        default:\n        {\n            if (arg1 >= S32AT((u32) menuCursorFlags, 0x30)) {\n                S32AT(arg0, 0x114) = 0;\n                U8AT((s32) menuCursorFlags, 0x69) = 1;\n                func_8030CFB4(arg1, 2, sp38, 2, (sGameMode_stage = sGameMode), D_80348B94[0], D_80348B94[1], D_80348B94[2]);\n                t1 = 1;\n;\n            }\n        }\n        }\n    }\n    goto done;\ncaseD:\n    {\n        if (arg1 >= S32AT((u32) menuCursorFlags, 0x40)) {\n            S32AT(arg0, 0x114) = 0;\n            U8AT((s32) menuCursorFlags, 0x6B) = 1;\n            func_8030CFB4(arg1, 2, sp38, 4, (sGameMode_stage = sGameMode), D_80348B94[0], D_80348B94[1], D_80348B94[2]);\n            t1 = 1;\n;\n        }\n    }\n    goto done;\ncaseDef:\n    {\n        if (arg1 >= D_80348B58[0]) {\n            S32AT(arg0, 0x114) = 0;\n            func_8030CFB4(D_80348B5C, 2, D_80348B6E, 0, getEntityTypeCode(1), D_80348B64[6], D_80348B64[7], D_80348B64[8]);\n            func_8030CFB4(D_80348B58[0], 1, D_80348B6D, 0, getEntityTypeCode(0), D_80348B64[3], D_80348B64[4], D_80348B64[5]);\n            sGameMode_stage = sGameMode;\n            func_8030CFB4(arg1, 0, sp38, 0, sGameMode_stage, D_80348B64[0], D_80348B64[1], D_80348B64[2]);\n            t1 = 1;\n;\n        }\n        if (arg1 >= D_80348B58[1] && arg1 < D_80348B58[0]) {\n            S32AT(arg0, 0x114) = 1;\n            func_8030CFB4(D_80348B5C, 2, D_80348B6E, 0, getEntityTypeCode(1), D_80348B64[6], D_80348B64[7], D_80348B64[8]);\n            sGameMode_stage = sGameMode;\n            func_8030CFB4(arg1, 1, sp38, 0, sGameMode_stage, D_80348B64[3], D_80348B64[4], D_80348B64[5]);\n            t1 = 1;\n;\n        }\n        if (arg1 >= D_80348B58[2] && arg1 < D_80348B58[1]) {\n            S32AT(arg0, 0x114) = 2;\n            func_8030CFB4(arg1, 2, sp38, 0, (sGameMode_stage = sGameMode), D_80348B64[6], D_80348B64[7], D_80348B64[8]);\n            t1 = 1;\n;\n        }\n    }\ndone:\n    return t1 & 0xFF;\n}\n",
   "73aa5e80de8526b2fb33fab804af91073d659320ae6c6aa06d953a64fefc45e8": "f32 angleDelta(f32, f32);\nf32 getTargetBearing(void *, s32);\nf32 getVehicleElevation(void *, s32);\nf32 getApproxActorDistance(void *, s32);\nextern f32 gFireBaseChanceMode2;\nextern f32 gFireBaseChanceMode1;\nextern f32 D_80343DB4;\nextern f32 D_80343DB8;\nextern f32 D_80343DBC;\nextern f32 D_80343DC0;\ntypedef struct {\n  unsigned char pad_0[20];\n  int field_14;\n  unsigned char pad_18[28];\n  int field_34;\n  float field_38;\n  float field_3C;\n  unsigned char pad_40[92];\n  float field_9C;\n  float field_A0;\n  unsigned char pad_A4[12];\n  float field_B0;\n} Rec;\nvoid func_802E2D28(Rec *arg0, s32 arg1, f32 arg2, s32 arg3, f32 *arg4)\n{\n  f32 dist;\n  f32 padA;\n  f32 padB;\n  f32 t;\n  f32 padE;\n  f32 step;\n  f32 rate;\n  dist = getApproxActorDistance(arg0, arg3);\n  if (dist < 300.0f)\n  {\n    if (*arg4 != 0.0f)\n    {\n      rate = (*arg4 - dist) / arg2;\n      padA = D_80343DB4;\n      padB = dist - 40.0f;\n      if (padB < padA)\n      {\n        padB = padA;\n      }\n      t = padB / rate;\n      if (rate < 0.0f)\n      {\n        t = D_80343DB8;\n      }\n      if (t < 2.0f)\n      {\n        if (angleDelta(arg0->field_B0, getTargetBearing(arg0, arg3)) >= 0.0f)\n        {\n          step = 0.25f / t;\n          arg0->field_9C = arg0->field_9C + step;\n        }\n        else\n        {\n          step = 0.25f / t;\n          arg0->field_9C = arg0->field_9C - step;\n        }\n        if (getVehicleElevation(arg0, arg3) >= 0.0f)\n        {\n          arg0->field_A0 = arg0->field_A0 + step;\n        }\n        else\n        {\n          arg0->field_A0 = arg0->field_A0 - step;\n        }\n        if (arg0->field_14 == 2)\n        {\n          arg0->field_38 = (gFireBaseChanceMode2 * 0.5f) + (arg0->field_34 * 0.25f);\n        }\n        else if (arg0->field_14 == 1)\n        {\n          arg0->field_38 = (gFireBaseChanceMode1 * 0.5f) + (arg0->field_34 * 0.25f);\n        }\n        arg0->field_3C = (arg0->field_38 * D_80343DBC) + D_80343DC0;\n      }\n    }\n    *arg4 = dist;\n    return;\n  }\n  *arg4 = 0;\n}\n",
-  "5fe35c3f82100652113cb5062003e3b00b066de4fb45b8f5e2b72a6d71371e4f": "typedef struct { u32 w0; u32 w1; } GfxW;\ntypedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } VtxR;\ns32 debugPrintf(s32 *);\nextern s32 sEndTmeshNotEnoughVtxsMsg;\nextern VtxR *gGeomVtxRecBuf;\nextern s16 gRecordCursor;\nextern s16 gRecordSubmitMark;\nextern GfxW *gDisplayListPtr;\n#define SH(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define SPVTX(pkt, v, n, v0) { GfxW *_g = (pkt); _g->w0 = (SH(4, 24, 8) | SH((((n) - 1) << 4) | (v0), 16, 8) | SH(sizeof(VtxR) * (n), 0, 16)); _g->w1 = (u32) (v); }\n#define SPTRI(pkt, a, b, c, f) { GfxW *_g = (pkt); _g->w0 = SH(0xBF, 24, 8); _g->w1 = (SH((f), 24, 8) | SH((a) * 10, 16, 8) | SH((b) * 10, 8, 8) | SH((c) * 10, 0, 8)); }\nvoid func_8021F50C(void)\n{\n  s16 n;\n  s16 count;\n  s16 start;\n  s16 i;\n  u8 flag;\n  count = gRecordCursor - gRecordSubmitMark;\n  flag = 0;\n  if (count < 3)\n  {\n    debugPrintf(&sEndTmeshNotEnoughVtxsMsg);\n    return;\n  }\n  start = gRecordSubmitMark;\n  while (count > 0)\n  {\n    if (start != gRecordSubmitMark)\n    {\n      count += 2;\n    }\n    if (count < 16) { n = count; } else { n = 16; }\n    SPVTX(gDisplayListPtr++, (u32) &gGeomVtxRecBuf[start] + 0x80000000, n, 0);\n    count -= n;\n    n -= 2;\n    start += n;\n    for (i = 0; i < n; i++)\n    {\n      if (flag) { SPTRI(gDisplayListPtr++, i, i + 2, i + 1, 0); }\n      else { SPTRI(gDisplayListPtr++, i, i + 1, i + 2, 0); }\n      flag ^= 1;\n    }\n  }\n}\n"
+  "5fe35c3f82100652113cb5062003e3b00b066de4fb45b8f5e2b72a6d71371e4f": "typedef struct { u32 w0; u32 w1; } GfxW;\ntypedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } VtxR;\ns32 debugPrintf(s32 *);\nextern s32 sEndTmeshNotEnoughVtxsMsg;\nextern VtxR *gGeomVtxRecBuf;\nextern s16 gRecordCursor;\nextern s16 gRecordSubmitMark;\nextern GfxW *gDisplayListPtr;\n#define SH(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define SPVTX(pkt, v, n, v0) { GfxW *_g = (pkt); _g->w0 = (SH(4, 24, 8) | SH((((n) - 1) << 4) | (v0), 16, 8) | SH(sizeof(VtxR) * (n), 0, 16)); _g->w1 = (u32) (v); }\n#define SPTRI(pkt, a, b, c, f) { GfxW *_g = (pkt); _g->w0 = SH(0xBF, 24, 8); _g->w1 = (SH((f), 24, 8) | SH((a) * 10, 16, 8) | SH((b) * 10, 8, 8) | SH((c) * 10, 0, 8)); }\nvoid func_8021F50C(void)\n{\n  s16 n;\n  s16 count;\n  s16 start;\n  s16 i;\n  u8 flag;\n  count = gRecordCursor - gRecordSubmitMark;\n  flag = 0;\n  if (count < 3)\n  {\n    debugPrintf(&sEndTmeshNotEnoughVtxsMsg);\n    return;\n  }\n  start = gRecordSubmitMark;\n  while (count > 0)\n  {\n    if (start != gRecordSubmitMark)\n    {\n      count += 2;\n    }\n    if (count < 16) { n = count; } else { n = 16; }\n    SPVTX(gDisplayListPtr++, (u32) &gGeomVtxRecBuf[start] + 0x80000000, n, 0);\n    count -= n;\n    n -= 2;\n    start += n;\n    for (i = 0; i < n; i++)\n    {\n      if (flag) { SPTRI(gDisplayListPtr++, i, i + 2, i + 1, 0); }\n      else { SPTRI(gDisplayListPtr++, i, i + 1, i + 2, 0); }\n      flag ^= 1;\n    }\n  }\n}\n",
+  "5f4209cf774329c53c69d4824d367f9ad647edd4891264c5676208a94a14409e": "\nstruct Deb {\n    char pad0[0x10];\n    f32 m10;\n    char pad14[0x18];\n    f32 mtx[12];\n    f32 m5C;\n    f32 m60;\n    f32 m64;\n    char pad68[0x6C];\n    f32 mD4;\n    char padD8[0x4];\n    s32 mDC;\n    f32 mE0, mE4, mE8, mEC, mF0, mF4, mF8, mFC, m100;\n    char pad104[0x10];\n    f32 m114;\n    char pad118[0x4];\n    f32 m11C, m120, m124;\n};\nextern \"C\" {\nvoid math_mtx4Identity(float *);\nf32 randomUnitFloat();\nvoid mtxRotateAxis(f32 *, f32, s32);\nf32 fastSin(f32);\nextern f32 D_80342CD4, D_80342CD8, D_80342CE8, D_80342CEC, D_80342CF0, D_80342CF4;\nextern f64 D_80342CE0;\n}\nextern \"C\" void func_802D2C08(Deb *p, f32 arg1, f32 arg2) {\n    f32 dt;\n    f32 t;\n    f32 angle;\n    f32 s;\n    f32 ry;\n    f32 rx;\n    f32 a;\n\n    if (p->m124 == 0.0f) {\n        p->m124 = arg1;\n        if ((p->mDC == 0x28) || (p->mDC == 0x29)) {\n            p->mFC = randomUnitFloat();\n        } else {\n            p->mFC = (randomUnitFloat() - 0.5f) * D_80342CD4;\n        }\n        p->m100 = (randomUnitFloat() - 0.5f) * D_80342CD8;\n    }\n\n    t = p->m124 + (arg1 - p->m124) / (D_80342CE0 * (arg1 - p->m124) + 1.0);\n    angle = t * D_80342CE8 / p->mE8 * D_80342CEC * 2.0f;\n    angle += p->mE4;\n    p->m114 = p->m64;\n    math_mtx4Identity(p->mtx);\n    p->m5C = fastSin(angle + D_80342CF0) * p->mE0;\n    p->m60 = fastSin(angle) * p->mE0;\n    mtxRotateAxis(p->mtx, angle, 0x7A);\n    p->m11C -= arg2;\n    p->m120 -= arg2;\n    rx = fastSin(arg1 / p->mEC + p->m11C);\n    ry = fastSin(arg1 / p->mF0 + p->m120);\n    dt = arg1 - p->m124;\n    s = dt + 20.0f;\n    a = rx * p->mF4 + p->mFC * dt / s;\n    ry = ry * p->mF8 + p->m100 * dt / s;\n    mtxRotateAxis(p->mtx, a, 0x78);\n    mtxRotateAxis(p->mtx, ry, 0x79);\n\n    p->m64 = p->m114 - arg2 * D_80342CF4 * (arg1 - p->m124);\n    if ((p->mDC == 0x29) && (p->m114 < -15.0f)) {\n        p->mD4 = arg1;\n        p->m10 = 0.0f;\n        return;\n    }\n    if (p->m114 < -200.0f) {\n        p->mD4 = arg1;\n        p->m10 = 0.0f;\n    }\n}\n"
  },
  "headers": {
   "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c": "/* context.h for AERO FIGHTERS ASSAUL: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n",
