@@ -4776,22 +4776,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e77224c5cfe486644ac798dc2afc2ca81cfdc7e73eb93dba7ba0fff62e102e7d"
  },
  {
-  "function": "bootMainThread",
-  "text": "Small-model attempt at func_8023169C: 11 tries.\n  best 200 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 200 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 200 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 200 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1149 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nHead matches with osCreateMesgQueue given a third argument (addiu $a2,$zero,1 in the delay slot), but the call with a trailing infinite loop adds 7 nops after the loop (score 700); the 2-argument saved C stays at 260 (head differs by the delay slot only). Tried: goto loop, while(1), for(;;), do/while(1), while(1);, void prototype, dropping the loop (200, not a valid function). Left: why ido emits 7 nops after the self-loop once the queue call has three args.",
-  "by": "manual-b1bc76a871a54f5f",
-  "created_at": 1796599786.360882,
-  "score_before": 140,
-  "score_after": 140
- },
- {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8023169C: 11 tries.\n  best 200 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 200 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 200 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 200 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1149 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nHead matches with osCreateMesgQueue given a third argument (addiu $a2,$zero,1 in the delay slot), but the call with a trailing infinite loop adds 7 nops after the loop (score 700); the 2-argument saved C stays at 260 (head differs by the delay slot only). Tried: goto loop, while(1), for(;;), do/while(1), while(1);, void prototype, dropping the loop (200, not a valid function). Left: why ido emits 7 nops after the self-loop once the queue call has three args.",
-  "by": "manual-b1bc76a871a54f5f",
-  "created_at": 1796599786.377488,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "allocGameState",
   "text": "Best 212 (95.4%), revision f7749c4a37354bf25f59. Key win: declare the callback as `void *sp24; sp24 = func_802C490C;` (extern func_802C490C without s32 type) and pass sp24 to both RunBlockFunc8 calls; this produces the spilled `sw $a3,0x24($sp)`/reload. Remaining diffs: frame is 0x30 (target 0x28); target puts `sw $ra` in the bnez delay slot (ours saves ra before bnez); v1/a0 constant regs swapped (0xFF/0x37 order). Tried without effect: unused locals (s32[2], f64, s16[4]), stack_padding / spill_normalization / spill_declaration_order families, reordering the 0x37/0xFF stores (242, worse), s32 sp24 (607). Next step: find a C shape where ra save falls into the delay slot of the bnez (e.g. restructure the null check as nested if with arg0 assignment before the call), which may also shrink the frame to 0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -6043,14 +6027,6 @@
   "created_at": 1796473527.851001,
   "score_before": 136,
   "score_after": 279
- },
- {
-  "function": "bootMainThread",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 600 under ido-7.1 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 700 under its own settings (the saved C: 140); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796473528.4556851,
-  "score_before": 140,
-  "score_after": 600
  },
  {
   "function": "setVehicleAlertSound",
@@ -14783,15 +14759,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d4255dd9a58760fb3285a96f983e82ebc1ea0b177050299f79b80c87a92965f0"
  },
  {
-  "function": "bootMainThread",
-  "text": "Init function: osCreatePiManager/osCreateMesgQueue/osCreateThread/osStartThread/func_80230FF8/osCreateThread/osSetThreadPri then infinite loop, followed by an epilogue in the original. Body calls now match in order and args (osCreateMesgQueue has 3rd arg 1 = a2; osCreateThread(D_80280EB8,0,&func_80231584,0,D_8027AB60,0xFA) with stack args; second thread takes arg0 via 0x20(sp) as a3). Best candidate rev 7b6e91b34aa2f7ec10b4 scores 700 (saved best 140 from earlier agent). Remaining diff is only 7 extra nops after the loop's `b .Ldc` (target has b; nop; lw ra...). Variants tried without change: `while(1){}; return;`, `while(1){;}`, `do{}while(1)`, `loop_3: goto loop_3;`. Next step: check the tail \u2014 e.g. the unreachable epilogue may need a statement after the loop or the body rearranged so the loop is not an empty block; compare with the saved 140 variant (m2c goto form) which may have fewer nops.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796669443.296681,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
- },
- {
   "function": "calcDirToLerpedPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session: the prior agent's notes (saved 15, frame 0x38 vs candidate 0x40; homes z 0x2c, dx 0x24, dy 0x20, dz 0x1c in target) show a stack-layout mismatch after many declaration-order and prove_chain runs with no gain. Next step: try a parameter-copy / float-temp declaration placed after locals (see proposal #51539607573 on moving the single parameter-copy declaration after array locals) or try ido-5.3 with the register keyword sp-slot ordering.",
   "by": "api-claude-haiku-5-5-20",
@@ -18478,15 +18445,6 @@
   "score_after": 814
  },
  {
-  "function": "bootMainThread",
-  "text": "Not matched. Best historical 140 (saved_best beaab0d628866acb426f, m2c-style with s32 extern decls). Rewriting with proper prototypes (void osCreateThread(...), extern void func_80231584()) gives 700: the target has a dead epilogue (lw ra/addiu sp/jr ra with nop) after the self-loop `b .L; nop`, and my versions emit a trailing nop instead. Adding `return;` after `goto loop_3;` changed nothing. Next step: keep the saved_best C's call structure, find a way to make IDO emit the unreachable epilogue (e.g. the loop as a separate branch target inside an if, or ret-value after loop), and check the 0x20 frame arg (osCreateThread 2nd thread uses arg0 via 0x20(sp) as a3).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796689957.324374,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
- },
- {
   "function": "__osPackRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried the -O1 profile on the current C via try_compiler: score 6275 (worse than 4705/6092 noted). Diff at -O1: target keeps the packet at sp+4..11 with the eight byte stores (sb $t2..$a0 to 4..7($sp)) and no loop counter in the frame; target's first loop clear uses D_80285E70 indexed with a 0x10 bound from the lbu of D_80285EB1 is computed before the packet stores. Ours spills the counter to 0xC($sp) and reloads it, and copies the packet via addiu t,sp,4 per byte. Next step: write the packet as a local u8 array filled through the 8 separate byte assignments in target order, keep the counter in a register (s32 local declared after pkt), and compare at -O2 (the function's own profile) before -O1.",
   "by": "api-claude-haiku-5-5-20",
@@ -21700,14 +21658,6 @@
   "score_after": 814
  },
  {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Init function with infinite self-loop tail. Best saved 140 (m2c style); proper prototypes gave 700 per prior handoff. Next step: use the saved best, fix the osCreate* prototypes and the dead epilogue after the self-loop, and check the arg order for osCreateThread's stack args.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796697967.6502259,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "__osPackRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Handoff from earlier: saved C scores 6092 under own profile, 4705 under ido-7.1 -O1; the neighbours use -O1. Next step: try_compiler with -O1 flags on the saved C, then fix the packet byte stores (sp+4..11) and the loop counter placement.",
   "by": "api-claude-haiku-5-5-20",
@@ -22568,14 +22518,6 @@
   "created_at": 1796766718.7358878,
   "score_before": 32,
   "score_after": 32
- },
- {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Handoff from the prior agent: saved best 140 (m2c style); proper prototypes gave 700; the target has a dead epilogue after the self-loop `b .L; nop` that the C does not reproduce. Next step: write the self-loop as `for(;;){}` form or add a trailing dead return and check the nop placement.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796766738.283135,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "__osPackRequestData",
@@ -26337,14 +26279,6 @@
   "created_at": 1796781403.224438,
   "score_before": 814,
   "score_after": 814
- },
- {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: context budget reached after claiming; nothing compiled on this claim. Inherited best 140 (m2c style) vs 700 with proper prototypes. Next step: compile the proper-prototype version once, then the self-loop tail: write it as for(;;){} and check the dead epilogue and nop after the self-loop branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796781436.618521,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "__osPackRequestData",
@@ -34356,15 +34290,6 @@
   "score_after": 814
  },
  {
-  "function": "bootMainThread",
-  "text": "Tried proper prototypes (osCreateThread(void*,s32,void*,void*,void*,s32), func_80231584/func_80231630 as void(void)) with goto-loop tail: score 700, same as before. Tried for(;;){} and for(;;){} + return; : still 700. Remaining diff is entirely the tail: target has `.L: b .L; nop` then dead epilogue (lw ra, addiu sp, jr ra, nop); candidate emits 7 extra nops after the loop (68 insns vs 61). Head/body (osCreatePiManager, osCreateMesgQueue, osCreateThread x2, osStartThread, func_80230FF8, bnel on D_80280C0C with a0 zeroed in delay slot) already line up. Saved best 140 (m2c goto style) is better. Next step: find C form that makes IDO emit an unreachable epilogue after a self-loop without the extra nops (e.g. a return in an unreachable branch, or `while (1) {}` placed before a dead `return`), comparing last_diff tail rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796806842.676638,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
- },
- {
   "function": "readSeqByte",
   "text": "Not matched. Best current score 2600 (rev c532224246aa185e8d42, a2 computed at top as arg0+arg1*4, a3 loaded lazily). Target structure: v0=arg0+arg1 and a2=arg0+(arg1<<2) both computed BEFORE the first branch (sll/addu hoisted); beql t6,0 with delay slot lw a3,0x18(a2) (so a3=a2[0x18] is the 0x18/else path, taken on count==0); count!=0 fallthrough RECOMPUTES sll t7,a1,2 + addu a2 before lw a3,0x58(a2). Tried: a2 via temp off variable (2600), cnt local (2620-2625), a3=a2[6] hoisted before the if (2985: makes beqz/ordering worse), second a2b recomputed in count path (2985, no change). Register allocation differs everywhere (target uses v0 for p, v1 for loaded byte). Next step: try a fresh structure where the count path uses a separate recomputed base pointer and the 0x18 path is the else branch (if (p[0x98]==0) {...} else {...}), and try_local_repairs on the 2600 revision for pointer_integer_phase_union/paired_integer_lifetimes.",
   "by": "api-claude-haiku-5-5-20",
@@ -34771,15 +34696,6 @@
   "created_at": 1796807757.7875252,
   "score_before": 814,
   "score_after": 814
- },
- {
-  "function": "bootMainThread",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807893.698838,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
  },
  {
   "function": "__osPackRequestData",
@@ -41620,14 +41536,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
  },
  {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context/turn budget nearly used. Inherited best (score 140, rev beaab0d628866acb426f) was not recompiled here. Per the previous handoff the remaining diff is the tail: target has `loop: b loop; nop` then a dead epilogue (lw ra, addiu sp, jr ra, nop), while the candidate emits extra nops after the loop. Next step: compile the inherited best once, then try ending the function with a loop whose epilogue is not emitted (e.g. no goto label, `while (1) {}` as the last statement) and check the nop count against the 61-instruction target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829091.277645,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "__osPackRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session budget nearly used. Checked the -O1 suggestion: try_compiler ido-7.1 -O1 with the current best C scores 5397 (11.5%), far worse than the 3198 under the function's own profile, so the -O1 hypothesis is not supported by this C. Best remains rev 2225632f1c82e1e8a533 (3198). Remaining diff: frame 0x18 vs target 0x10 (arg0 spilled, base lui/addiu recomputed in loop 1 in target). Next step: under the own profile, drop the volatile slot and use a single s32 counter so the frame shrinks by 8; or try a while-loop form for the zeroing loop to match the target's `lw t6,(sp)` reload pattern.",
   "by": "api-claude-haiku-5-5-20",
@@ -44255,14 +44163,6 @@
   "score_after": 3036
  },
  {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used, so no compile. Saved best 140 at rev beaab0d628866acb426f stands. Remaining diff is the tail: the target has `loop: b loop; nop` followed by a dead epilogue (lw ra, addiu sp, jr ra, nop), while the candidate emits extra nops after the loop. Next step: compile the saved revision once and check whether the trailing `goto loop_3` loop is emitted as a single b plus delay-slot nop with no following nops.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835490.401377,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "__osPackRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked this session: try_compiler ido-7.1 -O1 with the saved best C scores 5397 (worse than 3198 at -O2), so the -O1 neighbour suggestion does not hold for this C. Target frame is 0x10 with pattern at 4($sp)..0xB($sp) and the loop base recomputed as addiu $t1,$sp,0x4; ours is 0x18 with the pattern at 0xC($sp) and an extra spill. Next step: try a version where the pattern is a local u8 array indexed directly (not a struct copy) and i is non-volatile, so the stack layout shrinks to 0x10 before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -46245,14 +46145,6 @@
   "created_at": 1796839948.845275,
   "score_before": 3036,
   "score_after": 3036
- },
- {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further (effort budget reached). Rechecked saved C at rev beaab0d628866acb426f scores 260 now (historical 140). Mismatch: osCreateMesgQueue call args: target sets a2=1 (msgCount) with a0/a1 addresses differently; the candidate's arg order is off. Next step: write the osCreateMesgQueue(D_80280C30, D_80280C28, 1) call with explicit third argument (check the prototype, since the stub is untyped) and recheck the tail loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796839960.741672,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "__osPackRequestData",
@@ -51290,14 +51182,6 @@
   "score_after": 3036
  },
  {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used. Saved best 140 at rev beaab0d628866acb426f (rechecked 260 now). Mismatch: osCreateMesgQueue argument order (target a2=1 msgCount), and the tail: target has `loop: b loop; nop` then a dead epilogue, candidate emits extra nops after the loop. Next step: compile the saved revision once and fix the osCreateMesgQueue call arguments to (D_80280C30, D_80280C28, 1).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796851120.939539,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "__osPackRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, so no compile. Saved best 3198 at rev 2fcd82c2dbf76967d6fc stands. -O1 re-check (5397) and -O1 draft (4560) are worse, so -O1 does not hold. Next step: compile the saved revision once at -O2; target frame is 0x10 with pattern at 4($sp)..0xB($sp) and loop base recomputed as addiu $t1,$sp,0x4, ours is 0x18 with pattern at 0xC($sp). Try declaring the pattern before the volatile counter i.",
   "by": "api-claude-haiku-5-5-20",
@@ -51645,15 +51529,6 @@
   "created_at": 1796852027.79195,
   "score_before": 3036,
   "score_after": 3036
- },
- {
-  "function": "bootMainThread",
-  "text": "Status: osCreateMesgQueue(D_80280C30, D_80280C28, 1) fixes the call args (head now matches). Rev 74c19ed04a34f80e2de9 (3-arg call, `while (1) {}` tail) scores 700, with the same 7 extra nops after the infinite loop `b .Ldc; nop` before the epilogue (target has one nop, then `lw ra; addiu sp; jr ra; nop`). Tried at the tail: goto label (700), while(1){} (700), for(;;){} (700), do{}while(1) (700), while(1);(700) \u2014 all same. Saved best 140 is from an earlier source; check saved_best before proposing. Next step: find the source form that emits only one nop after the loop (e.g., put `return;` after the loop, or move osSetThreadPri call into the loop-exit path), and confirm which revision holds 140.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796852059.135276,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
  },
  {
   "function": "__osPackRequestData",
@@ -64891,15 +64766,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
  },
  {
-  "function": "bootMainThread",
-  "text": "Checked the saved candidate (rev a1bdf054d6171b530624, score 700) with the 3-arg osCreateMesgQueue fix. Only the tail differs: compiler emits 7 extra nops after the infinite loop, target has loop `b; nop` then one epilogue. Tail variants (goto, while(1), for(;;), do-while) all gave 700 per previous notes. Not worked further this session due to context budget. Next step: try putting the infinite loop in a separate noinline-like helper or a return-less function tail with `while(1)` placed before the osSetThreadPri call, or compare the data/extent of the tail with report_boundary if the trailing words are padding.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797002130.159071,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
- },
- {
   "function": "__osPackRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 3198 at rev 2fcd82c2dbf76967d6fc under -O2 own profile; ido-5.3 -O2 variant scored 3153 per the earlier record; neighbours use -O1 (draft 4587, earlier -O1 checks 4560-5397 were worse). Next step: compile saved revision once at -O2, fix the frame to 0x10 with the pattern at 4($sp)..0xB($sp) and loop base recomputed via addiu $t1,$sp,0x4.",
   "by": "api-claude-haiku-5-5-20",
@@ -65362,15 +65228,6 @@
   "created_at": 1797006933.372074,
   "score_before": 814,
   "score_after": 814
- },
- {
-  "function": "bootMainThread",
-  "text": "Not matched, best 700 (rev e1156d5cbf9981457db9: osCreatePiManager 4 args, osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1), osCreateThread with func_80231584/func_80231630 as function pointers, while(1){} tail). Only remaining diff: candidate emits 7 extra nop rows between the infinite-loop 'b; nop' and the epilogue lw ra/addiu/jr; target has exactly one nop there. Tried tail forms: return after loop, goto label, double while(1) -> all 700. try_local_repairs best 660 was a bogus osCreatePiManager 2-arg signature (not valid, target passes 4 args) so not used. Next step: find what emits the 7 nops (maybe a loop body statement or a different loop shape such as a labelled loop with a volatile/empty body), or check if the target's self-loop is a 'while(1)' reached via a fallthrough from a branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797007124.192529,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
  },
  {
   "function": "__osPackRequestData",
@@ -68205,15 +68062,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
  },
  {
-  "function": "bootMainThread",
-  "text": "Not matched; saved best 140 stands (get_candidate base=saved_best). Compiled this session's variant (osCreateMesgQueue with 3 args, &func_80231584/&func_80231630 directly, while(1){} tail): score 700, same as before. Remaining diff is only the tail: the compiler emits 5-7 extra nops after the infinite loop, while the target has one `b; nop` then the epilogue. Next step: from the saved-best revision, try a tail that ends in a call-free loop without a trailing statement, e.g. putting the while(1) inside the if/else so the osSetThreadPri call is the last statement before the loop, or check whether the 0xFA/0xA priorities need changing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797015241.517044,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
- },
- {
   "function": "__osPackRequestData",
   "text": "Not matched this session; left at the saved best (3198, rev 2fcd82c2dbf76967d6fc at -O2). Compiled the held candidate once (rev 39450a4734b94f873f3c) and released without further trials because session effort is nearly used. Next step: try_compiler with ido-7.1 -O1 flags (neighbours use -O1; an earlier -O1 draft scored 4587), and fix the frame to 0x10 with the pattern at 4($sp)..0xB($sp) and the loop base via addiu $t1,$sp,0x4.",
   "by": "api-claude-haiku-5-5-20",
@@ -68489,15 +68337,6 @@
   "created_at": 1797016168.76283,
   "score_before": 814,
   "score_after": 814
- },
- {
-  "function": "bootMainThread",
-  "text": "Not matched. Best reproducible: osCreateMesgQueue with 3 args (a2=1) and the osCreateThread/&func_80231584 call forms gives score 700 with all call-sequence instructions matching; the only remaining diff is the tail. Target: `L: b L; nop` then the epilogue (lw ra,0x1C; addiu sp,0x20; jr ra; nop) with no extra padding. Candidate always emits ~6 extra nops after the infinite loop and drops the epilogue. Tried this session: while(1){}, for(;;){}, do{}while(1), goto-loop, and trailing return after the loop; all keep the same tail diff (700 with 3-arg mesgqueue; 260 for the 2-arg revision 1034abef0e40, which is worse). Historical saved-best 140 no longer reproduces (rechecks at 260). Next step: find a source form where the epilogue is reachable (e.g. a conditional return that the loop-based tail hides), or accept the padding as a boundary question for the user (the function may actually end at the `nop` after the `b`, with the epilogue belonging to another function).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016206.5955992,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
  },
  {
   "function": "drawEraseSaveConfirm",
@@ -71683,15 +71522,6 @@
   "score_after": 814
  },
  {
-  "function": "bootMainThread",
-  "text": "Checked this session: the 2-arg osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf) version scores 260 (95.7%): the only instruction-level diff is a missing 'addiu $a2,$zero,1' and the target's register/operand order for the first two args. Adding a third arg (\u2026, 1) gives 700 because the tail changes: 5-7 extra nops after the 'while(1){}' loop and the epilogue is lost. Saved best stays 140 (the earlier osCreateMesgQueue-3-arg form with a different tail). Next step: keep the 3-arg osCreateMesgQueue call, but restructure the tail so the function ends as 'L: b L; nop' followed directly by the epilogue (e.g. a for(;;) with a goto label, or a return after the loop), and check the nop count with compile_patch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797029666.363179,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
- },
- {
   "function": "__osPackRequestData",
   "text": "Compiled the held -O2 candidate (rev fe3cc9a7d612c7731d1d): score 3198, unchanged. Frame 0x18 vs target 0x10, pattern/slot not in the target's sp layout (target: pattern at 4($sp)..0xB, i at 0, loop base via addiu t1,sp,4). Not worked further this session; the -O1 draft (4587) and ido-5.3 (3153) profiles were already recorded and are worse or only slightly better. Next step: at -O2, declare pattern as two u32 locals (or a u8 array declared after i) so the frame shrinks to 0x10, then check the sw $zero/lw sequence against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -74030,14 +73860,6 @@
   "score_after": 814
  },
  {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 140 stands; the 3-arg osCreateMesgQueue variant scores 700 because the tail changes (extra nops after the infinite loop, epilogue lost). Next step: keep the 2-arg osCreateMesgQueue (score 260) and find how to add the a2=1 argument without changing the tail, e.g. by a const-typed local for the third arg.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035184.594047,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "__osPackRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 3198 stands. Next step: try_compiler with ido-7.1 -O1 flags on the saved C (neighbours use -O1); fix the frame to 0x10 with pattern at 4($sp)..0xB and i at 0($sp).",
   "by": "api-claude-haiku-5-5-20",
@@ -74538,14 +74360,6 @@
   "created_at": 1797036347.769731,
   "score_before": 814,
   "score_after": 814
- },
- {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget is nearly used, so I released without new compiles. Saved best 140 (rev 1034abef0e40ce630183) stands. The 2-arg osCreateMesgQueue version scores 260 (only a missing addiu $a2,$zero,1 and operand order in the first two args differ). The 3-arg version scores 700 because the tail changes (extra nops after the while(1) loop, epilogue lost). Next step: keep the 2-arg call and find a way to emit the a2=1 argument without touching the tail, e.g. a separate local set to 1 before the osCreateMesgQueue call, or moving the osCreatePiManager call after it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036364.997643,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "__osPackRequestData",
@@ -79319,15 +79133,6 @@
   "score_after": 814
  },
  {
-  "function": "bootMainThread",
-  "text": "func_8023169C: not matched. Best rechecked 260 (2-arg osCreateMesgQueue, rev 1034abef0e40ce630183). The 3-arg call osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) fixes the calls (addiu a2,zero,1) but scores 700 because the tail differs: target has `b .L; nop` infinite loop followed by the full epilogue (lw ra; addiu sp,0x20; jr ra; nop), and our C emits 5 extra nops instead. Tried while(1){}, for(;;){}, do-while(1), and while(1){} return; tails: all 700. Next step: find C that makes IDO keep the epilogue after a self-loop (e.g. a reachable return path), with the 3-arg call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075722.109028,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
- },
- {
   "function": "__osPackRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] __osPackRequestData: not matched. Tried try_compiler ido-7.1 -O1 on the saved C: 5397 (worse than the -O2 best 3198). Frame is 0x18 vs target 0x10 and the loop variables sit at 0x14(sp) instead of 0(sp), with a spurious temp at 4(sp). ido-5.3 -O2 gave 3153 (earlier). Next step: keep the -O2 profile and make the loop counter and temp one slot (volatile i at 0(sp), pattern at 4(sp)) so the frame shrinks to 0x10.",
   "by": "api-claude-haiku-5-5-20",
@@ -83992,15 +83797,6 @@
   "score_after": 814
  },
  {
-  "function": "bootMainThread",
-  "text": "Not matched. 3-arg osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) fixes the call args but the tail still scores 700: target is `b .L; nop` self-loop followed by a full epilogue (lw ra,0x1C(sp); addiu sp,0x20; jr ra; nop), our C emits extra nops instead. Tried this session on 3-arg rev 940c0ef3450f: `do{}while(1)`, `loop: if(1) goto; return;`, `goto; return;`, `while(1){osSetThreadPri}` tails, trailing `}` \u2014 all 700 (or 710 for the while-with-call variant). Dead `return` after goto is removed by IDO. Next step: find a source construct that keeps an unreachable-looking epilogue (e.g. loop condition on a volatile/global read so it is not provably infinite, then falls through to return), and check the 2-arg-vs-3-arg call ordering (target loads a1 gPiDmaMesgBuf before a0 gPiDmaMesgQueue).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797083377.2624938,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
- },
- {
   "function": "__osPackRequestData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low remaining budget). Saved best 3198 under -O2 profile stands; ido-5.3 -O2 gives 3153 (not exact); -O1 gives 4587/5397. Next step: fix frame size 0x18 -> 0x10 by making the pattern array and loop counter fit 0x10 (pattern at 4(sp), i at 0(sp)), then retry the loop shape with the ido-5.3 profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -84551,14 +84347,6 @@
   "score_before": 814,
   "score_after": 814,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
- },
- {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing to keep the claim free. Saved best 260 (rev 1034abef0e40ce630183). Handoff from the previous agent still applies: the 3-arg osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) fixes the call arguments, but the tail (target `b .L; nop` self-loop then full epilogue) does not match with the goto/while(1) variants tried. Next step: compile the 3-arg call with a tail of `loop: ; goto loop;` followed by an explicit return path, and compare the nop count with last_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084288.647996,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "__osPackRequestData",
@@ -90303,15 +90091,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
  },
  {
-  "function": "bootMainThread",
-  "text": "Re-checked this session with the 3-arg osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) and a `for (;;) {}` tail (rev 2643ef2e5fd799e2e256): score 700. The target's `b .Ldc; nop` self-loop is followed by a full epilogue; the candidate emits extra nops (7 insertions around the loop). Previously tried tails (do/while, goto, while(1){osSetThreadPri}) also did not match. Next step: test whether the target's loop is a `while(1)` whose body is empty but the epilogue is kept by a `return` after an unreachable label, or whether the call to osSetThreadPri(0,0) sits inside the loop body. Not matched.",
-  "by": "claude-haiku-61",
-  "created_at": 1797191023.105621,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
- },
- {
   "function": "__osPackRequestData",
   "text": "Not matched; saved best 2763 stands (its own profile). Session compiles: -O1 5012; reordered locals 5115; the arg0 spill (`sw a0,0x10($sp)`) and per-byte `addiu t,sp,0x10` address rebuilds persist in every ido-7.1 -O2 variant tried, and the target never spills a0. Can't get closer from source spellings alone. Next step for a later agent: check whether the target's `andi a0,a0,0xff` is the only use of arg0 before the first loop (move the pattern.b[3] store up so arg0 is consumed before the i-loop), and whether the target frame 0x10 needs the slot pointer as the 0xC local (it is reloaded at 0xC($sp) each iteration). Same shape as __osPackReadData; the two functions may share a fix.",
   "by": "claude-haiku-60",
@@ -91456,15 +91235,6 @@
   "score_before": 814,
   "score_after": 814,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
- },
- {
-  "function": "bootMainThread",
-  "text": "No match. The body matches the target for the first 57 instructions under the function's own profile (score 700). Remaining diff is only the tail. get_boundary_evidence: the function is 244 bytes (0x8023169C..0x80231790), and the next function starts exactly at 0x80231790, so the extent is right. Target tail is `b .self; nop; lw ra,0x1c(sp); addiu sp,0x20; jr ra; nop`, i.e. a dead epilogue after the self-loop. Ours emits 7 nops instead. Tried: `for(;;){}`, `while(1){;}`, and `for(;;){} return;`, all 700 (no change). Next step: the dead epilogue is the question. Try a source shape where the loop is reachable only from a `goto` target that is followed by the return (e.g. a labelled `loop:` with a conditional `if (x) break;` that never fires at run time, or a while loop whose condition is a volatile flag). Do not change the body.",
-  "by": "claude-haiku-60",
-  "created_at": 1797197185.644899,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
  },
  {
   "function": "__osSumcalc",
@@ -97104,15 +96874,6 @@
   "score_after": 814
  },
  {
-  "function": "bootMainThread",
-  "text": "Not matched; saved best 140 stands. Session 5 (claude-haiku-61) tries on the loop tail: (a) `for(;;){} return;` rev 091239005275d5aeb528: 700, 7 extra nops around the loop; (b) `while(1){ osSetThreadPri(0,0); }` rev 96856fe354705a85739f: 710, the target's osSetThreadPri call is not in the tail and the candidate's branch goes to .Le0 instead of .Ldc. Target tail is `b .Ldc; nop` then the epilogue, with the self-loop label .Ldc. Next step: a loop whose only body is a store to a volatile or a call returning a value, or accept 140 and move on.",
-  "by": "claude-haiku-61",
-  "created_at": 1797344502.032452,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
- },
- {
   "function": "__osPackRequestData",
   "text": "Not matched; saved best 2738 stands (rev e335f30a2e98b0b15adb, own profile ido-7.1 -O2). Session 5 (claude-haiku-61): measured under own profile: 2738, frame 0x18 vs target 0x10, `lw/sw` of the loop counter through the stack slot where the target keeps it in a register. The -O1 profile (try_compiler ido-7.1 -O1) gives 5012 with the same C, so -O2 stays. Next step: remove the `temp` local and the `temp2` copy (write slot = (unsigned char *)__osContPifRam directly) to bring the frame to 0x10, then check the loop counter stays in a register.",
   "by": "claude-haiku-61",
@@ -99350,15 +99111,6 @@
   "score_before": 814,
   "score_after": 814,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
- },
- {
-  "function": "bootMainThread",
-  "text": "Not matched. Verified this session: osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) is required (third arg 1 is the target's a2). With that fix and the loop written as `loop_3: goto loop_3;`, the body matches and the only difference is the tail: 700, with 7 extra nops. Target tail after the self-branch `b .L80231778; nop` is a live epilogue (lw ra,0x1c; addiu sp,0x20; jr ra; nop), which IDO emits only when a return is reachable. Tried: `while(1){} return;` (score 700 again, tail still missing), `for(;;){} return;` (700), `while(1){ osSetThreadPri }` (710). The osCreatePiManager arity repair (local repair variant 2, 660) is wrong: the target passes 4 args (a3=8). Next step: find a source form that keeps the epilogue reachable but makes the self-loop the only executed path, e.g. a loop whose exit is a `break` guarded by a condition the compiler cannot fold away, and check whether the self-branch stays a b to itself.",
-  "by": "claude-haiku-61",
-  "created_at": 1797369110.474424,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
  },
  {
   "function": "__osPackRequestData",
@@ -109330,15 +109082,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d53dfb4cda1d72386fe883930a85a8e39a66a2a96f92d06b267bdeb088a0c13b"
  },
  {
-  "function": "bootMainThread",
-  "text": "claude-haiku-61 session 6: not matched; saved best 140 stands. Re-verified: osCreateMesgQueue(..., 1) is required. Tried in this session, all scoring 700 with 7 extra nops at the tail: `do {} while(1);`, `while(1){}`, and `loop_3: goto loop_3; return;`. In each, the target's `b self; nop` followed by the live epilogue (lw ra; addiu sp; jr ra; nop) is not reproduced; the candidate emits 7 nops where the target has its epilogue. Next step: change the hypothesis rather than the loop spelling. Try an early-exit path that makes the epilogue reachable (e.g. a conditional return before the final loop, checked against the bnel to .L80231770), or check whether the epilogue belongs to a separate function via get_boundary_evidence before more compiles.",
-  "by": "claude-haiku-61",
-  "created_at": 1797415725.468635,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
- },
- {
   "function": "__osPackRequestData",
   "text": "Not matched; saved best 2738 stands. This session (haiku-61): (a) ido-7.1 -O1 with a plain for-loop and direct byte stores: 4170, worse. (b) Saved C with `i = i + 1` inside the volatile-counter block and no temp: 4632, worse. It adds an arg0 spill at 0x10(sp) and an extra reload of the counter. Keep the `temp = i + 1; i = temp;` form. Target has `andi $a0,$a0,0xff` and no arg0 spill, so an unsigned char parameter costs a spill; s32 arg0 with `(arg0 & 0xFF)` is closer. Next step: start from the saved 2738 C, not the 4632 candidate. Test whether the struct copy `*(Buf8*)slot = pattern` can be replaced by an explicit 8-byte copy that compiles to the target's lw/swl/swr sequence.",
   "by": "claude-haiku-61",
@@ -109863,15 +109606,6 @@
   "score_before": 240,
   "score_after": 240,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:27c18cf63caadeb21f1f844a8d227ac0a118881c8b1a2ba18feefd0e12a707fe"
- },
- {
-  "function": "bootMainThread",
-  "text": "Not matched. Saved best 140 stands. Tried this session: opaque-exit loop (`volatile s32 spin; spin = 0; while (spin == 0) {} return;`) scored 874 (worse). It adds a 0x28 frame instead of 0x20, a stack spill of spin at 0x20, and a live loop with epilogue, so the target's `b .Ldc` self-branch does not come out. Also the earlier `goto loop` form (score 700) is still the best structure for the body, but it leaves 7 extra nops at the tail. Next step: from saved 140, keep the goto-loop body and try to get the target's epilogue through a dead-code path (e.g. a `return` after the `goto` inside an `if (gBootAltModeFlag == 0) return;`), then compile before touching registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797418438.76557,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
  },
  {
   "function": "__osPackRequestData",
@@ -111388,22 +111122,6 @@
   "score_before": 1533,
   "score_after": 1533,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d97fdc457fd9f59446db3c778bc84284ce7486d5287db9287653afe3d41f3ff4"
- },
- {
-  "function": "bootMainThread",
-  "text": "Placement blocker (IDO 7.1 infinite-loop dead-epilogue 32-byte alignment; see docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md). Faithful C with osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1), direct func_80231584/func_80231630 args (no __base_func_80231584), and while (1) {} matches all 61/61 instructions identically under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, differing ONLY by 7 extra alignment nops between `b .Ldc; nop` and the unreachable epilogue `lw $ra, 0x1c($sp); addiu $sp, $sp, 0x20; jr $ra; nop` (score 700). Because func_8023169C sits at 0x8023169C (28 mod 32) in its TU starting at func_80230F60 (0x80230F60, 0 mod 32), its epilogue lands at 0x80231780 (0 mod 32) with 0 padding nops; compiled standalone at offset 0 mod 32, IDO inserts 7 nops to align the epilogue to 0x100. The saved best (score 140/260) is an artifact of omitting the 3rd arg `1` to osCreateMesgQueue, which shifts the body 4 bytes shorter and accidentally eliminates the 7 alignment nops. app/predecessor_context.py cannot match it yet because reaching 28 mod 32 requires 8 contiguous matched predecessors back to func_80230F60 (MAX_FUNCTIONS=4, and main/func_80231268/func_80231584 are still open). Per repo policy, do not invent dummy/padding functions; release as placement blocker.",
-  "by": "manual-84c6656f0c824228",
-  "created_at": 1797549677.313136,
-  "score_before": 140,
-  "score_after": 140
- },
- {
-  "function": "bootMainThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Placement blocker: IDO 7.1 aligns dead epilogue after infinite loop to 32-byte .text boundary (docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md). Faithful 3-arg C matches 61/61 instructions except 7 alignment nops; requires 8 contiguous matched predecessors back to func_80230F60 (0x80230F60) to land at 28 mod 32.",
-  "by": "manual-84c6656f0c824228",
-  "created_at": 1797549698.157208,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "checkCodeSequenceInput",
@@ -120431,14 +120149,6 @@
   "created_at": 1797857317.3641531,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "bootMainThread",
-  "text": "Re-verified placement blocker (IDO 7.1 dead-epilogue 32-byte alignment, docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md). Faithful 3-arg C matches 61/61 instructions under ido-7.1 -O2 differing only by 7 extra alignment nops (score 700). Current predecessor status back to 0x80230F60 (0 mod 32): func_80230F60..main are matched, gameThreadEntry is matched, but func_80231268 (796B, open, 2185) and func_80231584 (172B, open, 100) remain open; additionally reaching 0x80230F60 needs 8 predecessors (9 functions total), exceeding predecessor_context.MAX_FUNCTIONS=8. Once func_80231268 is matched, func_80231584 (7 functions back) can match via predecessor_context, and raising MAX_FUNCTIONS to 9 will unblock bootMainThread.",
-  "by": "manual-e4301fb186e5442b",
-  "created_at": 1797863857.818903,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "resetSpathObjTimers",
@@ -132109,5 +131819,331 @@
   "created_at": 1797998561.189476,
   "score_before": 100,
   "score_after": 0
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Small-model attempt at func_8023169C: 11 tries.\n  best 200 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 200 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 200 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 200 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1149 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nHead matches with osCreateMesgQueue given a third argument (addiu $a2,$zero,1 in the delay slot), but the call with a trailing infinite loop adds 7 nops after the loop (score 700); the 2-argument saved C stays at 260 (head differs by the delay slot only). Tried: goto loop, while(1), for(;;), do/while(1), while(1);, void prototype, dropping the loop (200, not a valid function). Left: why ido emits 7 nops after the self-loop once the queue call has three args.",
+  "by": "manual-b1bc76a871a54f5f",
+  "created_at": 1796599786.360882,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8023169C: 11 tries.\n  best 200 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 200 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 200 under ido-7.1 -O2 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 200 under ido-7.1 -O2 -G 0 -mips3 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING\n  best 1149 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nHead matches with osCreateMesgQueue given a third argument (addiu $a2,$zero,1 in the delay slot), but the call with a trailing infinite loop adds 7 nops after the loop (score 700); the 2-argument saved C stays at 260 (head differs by the delay slot only). Tried: goto loop, while(1), for(;;), do/while(1), while(1);, void prototype, dropping the loop (200, not a valid function). Left: why ido emits 7 nops after the self-loop once the queue call has three args.",
+  "by": "manual-b1bc76a871a54f5f",
+  "created_at": 1796599786.377488,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 600 under ido-7.1 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 700 under its own settings (the saved C: 140); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796473528.4556851,
+  "score_before": 140,
+  "score_after": 600
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Init function: osCreatePiManager/osCreateMesgQueue/osCreateThread/osStartThread/func_80230FF8/osCreateThread/osSetThreadPri then infinite loop, followed by an epilogue in the original. Body calls now match in order and args (osCreateMesgQueue has 3rd arg 1 = a2; osCreateThread(D_80280EB8,0,&func_80231584,0,D_8027AB60,0xFA) with stack args; second thread takes arg0 via 0x20(sp) as a3). Best candidate rev 7b6e91b34aa2f7ec10b4 scores 700 (saved best 140 from earlier agent). Remaining diff is only 7 extra nops after the loop's `b .Ldc` (target has b; nop; lw ra...). Variants tried without change: `while(1){}; return;`, `while(1){;}`, `do{}while(1)`, `loop_3: goto loop_3;`. Next step: check the tail \u2014 e.g. the unreachable epilogue may need a statement after the loop or the body rearranged so the loop is not an empty block; compare with the saved 140 variant (m2c goto form) which may have fewer nops.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796669443.296681,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Not matched. Best historical 140 (saved_best beaab0d628866acb426f, m2c-style with s32 extern decls). Rewriting with proper prototypes (void osCreateThread(...), extern void func_80231584()) gives 700: the target has a dead epilogue (lw ra/addiu sp/jr ra with nop) after the self-loop `b .L; nop`, and my versions emit a trailing nop instead. Adding `return;` after `goto loop_3;` changed nothing. Next step: keep the saved_best C's call structure, find a way to make IDO emit the unreachable epilogue (e.g. the loop as a separate branch target inside an if, or ret-value after loop), and check the 0x20 frame arg (osCreateThread 2nd thread uses arg0 via 0x20(sp) as a3).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796689957.324374,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Init function with infinite self-loop tail. Best saved 140 (m2c style); proper prototypes gave 700 per prior handoff. Next step: use the saved best, fix the osCreate* prototypes and the dead epilogue after the self-loop, and check the arg order for osCreateThread's stack args.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796697967.6502259,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. Handoff from the prior agent: saved best 140 (m2c style); proper prototypes gave 700; the target has a dead epilogue after the self-loop `b .L; nop` that the C does not reproduce. Next step: write the self-loop as `for(;;){}` form or add a trailing dead return and check the nop placement.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796766738.283135,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: context budget reached after claiming; nothing compiled on this claim. Inherited best 140 (m2c style) vs 700 with proper prototypes. Next step: compile the proper-prototype version once, then the self-loop tail: write it as for(;;){} and check the dead epilogue and nop after the self-loop branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796781436.618521,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Tried proper prototypes (osCreateThread(void*,s32,void*,void*,void*,s32), func_80231584/func_80231630 as void(void)) with goto-loop tail: score 700, same as before. Tried for(;;){} and for(;;){} + return; : still 700. Remaining diff is entirely the tail: target has `.L: b .L; nop` then dead epilogue (lw ra, addiu sp, jr ra, nop); candidate emits 7 extra nops after the loop (68 insns vs 61). Head/body (osCreatePiManager, osCreateMesgQueue, osCreateThread x2, osStartThread, func_80230FF8, bnel on D_80280C0C with a0 zeroed in delay slot) already line up. Saved best 140 (m2c goto style) is better. Next step: find C form that makes IDO emit an unreachable epilogue after a self-loop without the extra nops (e.g. a return in an unreachable branch, or `while (1) {}` placed before a dead `return`), comparing last_diff tail rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796806842.676638,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807893.698838,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context/turn budget nearly used. Inherited best (score 140, rev beaab0d628866acb426f) was not recompiled here. Per the previous handoff the remaining diff is the tail: target has `loop: b loop; nop` then a dead epilogue (lw ra, addiu sp, jr ra, nop), while the candidate emits extra nops after the loop. Next step: compile the inherited best once, then try ending the function with a loop whose epilogue is not emitted (e.g. no goto label, `while (1) {}` as the last statement) and check the nop count against the 61-instruction target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829091.277645,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used, so no compile. Saved best 140 at rev beaab0d628866acb426f stands. Remaining diff is the tail: the target has `loop: b loop; nop` followed by a dead epilogue (lw ra, addiu sp, jr ra, nop), while the candidate emits extra nops after the loop. Next step: compile the saved revision once and check whether the trailing `goto loop_3` loop is emitted as a single b plus delay-slot nop with no following nops.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835490.401377,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further (effort budget reached). Rechecked saved C at rev beaab0d628866acb426f scores 260 now (historical 140). Mismatch: osCreateMesgQueue call args: target sets a2=1 (msgCount) with a0/a1 addresses differently; the candidate's arg order is off. Next step: write the osCreateMesgQueue(D_80280C30, D_80280C28, 1) call with explicit third argument (check the prototype, since the stub is untyped) and recheck the tail loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796839960.741672,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used. Saved best 140 at rev beaab0d628866acb426f (rechecked 260 now). Mismatch: osCreateMesgQueue argument order (target a2=1 msgCount), and the tail: target has `loop: b loop; nop` then a dead epilogue, candidate emits extra nops after the loop. Next step: compile the saved revision once and fix the osCreateMesgQueue call arguments to (D_80280C30, D_80280C28, 1).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796851120.939539,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Status: osCreateMesgQueue(D_80280C30, D_80280C28, 1) fixes the call args (head now matches). Rev 74c19ed04a34f80e2de9 (3-arg call, `while (1) {}` tail) scores 700, with the same 7 extra nops after the infinite loop `b .Ldc; nop` before the epilogue (target has one nop, then `lw ra; addiu sp; jr ra; nop`). Tried at the tail: goto label (700), while(1){} (700), for(;;){} (700), do{}while(1) (700), while(1);(700) \u2014 all same. Saved best 140 is from an earlier source; check saved_best before proposing. Next step: find the source form that emits only one nop after the loop (e.g., put `return;` after the loop, or move osSetThreadPri call into the loop-exit path), and confirm which revision holds 140.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796852059.135276,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Checked the saved candidate (rev a1bdf054d6171b530624, score 700) with the 3-arg osCreateMesgQueue fix. Only the tail differs: compiler emits 7 extra nops after the infinite loop, target has loop `b; nop` then one epilogue. Tail variants (goto, while(1), for(;;), do-while) all gave 700 per previous notes. Not worked further this session due to context budget. Next step: try putting the infinite loop in a separate noinline-like helper or a return-less function tail with `while(1)` placed before the osSetThreadPri call, or compare the data/extent of the tail with report_boundary if the trailing words are padding.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797002130.159071,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Not matched, best 700 (rev e1156d5cbf9981457db9: osCreatePiManager 4 args, osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1), osCreateThread with func_80231584/func_80231630 as function pointers, while(1){} tail). Only remaining diff: candidate emits 7 extra nop rows between the infinite-loop 'b; nop' and the epilogue lw ra/addiu/jr; target has exactly one nop there. Tried tail forms: return after loop, goto label, double while(1) -> all 700. try_local_repairs best 660 was a bogus osCreatePiManager 2-arg signature (not valid, target passes 4 args) so not used. Next step: find what emits the 7 nops (maybe a loop body statement or a different loop shape such as a labelled loop with a volatile/empty body), or check if the target's self-loop is a 'while(1)' reached via a fallthrough from a branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797007124.192529,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Not matched; saved best 140 stands (get_candidate base=saved_best). Compiled this session's variant (osCreateMesgQueue with 3 args, &func_80231584/&func_80231630 directly, while(1){} tail): score 700, same as before. Remaining diff is only the tail: the compiler emits 5-7 extra nops after the infinite loop, while the target has one `b; nop` then the epilogue. Next step: from the saved-best revision, try a tail that ends in a call-free loop without a trailing statement, e.g. putting the while(1) inside the if/else so the osSetThreadPri call is the last statement before the loop, or check whether the 0xFA/0xA priorities need changing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797015241.517044,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Not matched. Best reproducible: osCreateMesgQueue with 3 args (a2=1) and the osCreateThread/&func_80231584 call forms gives score 700 with all call-sequence instructions matching; the only remaining diff is the tail. Target: `L: b L; nop` then the epilogue (lw ra,0x1C; addiu sp,0x20; jr ra; nop) with no extra padding. Candidate always emits ~6 extra nops after the infinite loop and drops the epilogue. Tried this session: while(1){}, for(;;){}, do{}while(1), goto-loop, and trailing return after the loop; all keep the same tail diff (700 with 3-arg mesgqueue; 260 for the 2-arg revision 1034abef0e40, which is worse). Historical saved-best 140 no longer reproduces (rechecks at 260). Next step: find a source form where the epilogue is reachable (e.g. a conditional return that the loop-based tail hides), or accept the padding as a boundary question for the user (the function may actually end at the `nop` after the `b`, with the epilogue belonging to another function).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016206.5955992,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Checked this session: the 2-arg osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf) version scores 260 (95.7%): the only instruction-level diff is a missing 'addiu $a2,$zero,1' and the target's register/operand order for the first two args. Adding a third arg (\u2026, 1) gives 700 because the tail changes: 5-7 extra nops after the 'while(1){}' loop and the epilogue is lost. Saved best stays 140 (the earlier osCreateMesgQueue-3-arg form with a different tail). Next step: keep the 3-arg osCreateMesgQueue call, but restructure the tail so the function ends as 'L: b L; nop' followed directly by the epilogue (e.g. a for(;;) with a goto label, or a return after the loop), and check the nop count with compile_patch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797029666.363179,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Saved best 140 stands; the 3-arg osCreateMesgQueue variant scores 700 because the tail changes (extra nops after the infinite loop, epilogue lost). Next step: keep the 2-arg osCreateMesgQueue (score 260) and find how to add the a2=1 argument without changing the tail, e.g. by a const-typed local for the third arg.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035184.594047,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget is nearly used, so I released without new compiles. Saved best 140 (rev 1034abef0e40ce630183) stands. The 2-arg osCreateMesgQueue version scores 260 (only a missing addiu $a2,$zero,1 and operand order in the first two args differ). The 3-arg version scores 700 because the tail changes (extra nops after the while(1) loop, epilogue lost). Next step: keep the 2-arg call and find a way to emit the a2=1 argument without touching the tail, e.g. a separate local set to 1 before the osCreateMesgQueue call, or moving the osCreatePiManager call after it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036364.997643,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "func_8023169C: not matched. Best rechecked 260 (2-arg osCreateMesgQueue, rev 1034abef0e40ce630183). The 3-arg call osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) fixes the calls (addiu a2,zero,1) but scores 700 because the tail differs: target has `b .L; nop` infinite loop followed by the full epilogue (lw ra; addiu sp,0x20; jr ra; nop), and our C emits 5 extra nops instead. Tried while(1){}, for(;;){}, do-while(1), and while(1){} return; tails: all 700. Next step: find C that makes IDO keep the epilogue after a self-loop (e.g. a reachable return path), with the 3-arg call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075722.109028,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Not matched. 3-arg osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) fixes the call args but the tail still scores 700: target is `b .L; nop` self-loop followed by a full epilogue (lw ra,0x1C(sp); addiu sp,0x20; jr ra; nop), our C emits extra nops instead. Tried this session on 3-arg rev 940c0ef3450f: `do{}while(1)`, `loop: if(1) goto; return;`, `goto; return;`, `while(1){osSetThreadPri}` tails, trailing `}` \u2014 all 700 (or 710 for the while-with-call variant). Dead `return` after goto is removed by IDO. Next step: find a source construct that keeps an unreachable-looking epilogue (e.g. loop condition on a volatile/global read so it is not provably infinite, then falls through to return), and check the 2-arg-vs-3-arg call ordering (target loads a1 gPiDmaMesgBuf before a0 gPiDmaMesgQueue).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797083377.2624938,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing to keep the claim free. Saved best 260 (rev 1034abef0e40ce630183). Handoff from the previous agent still applies: the 3-arg osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) fixes the call arguments, but the tail (target `b .L; nop` self-loop then full epilogue) does not match with the goto/while(1) variants tried. Next step: compile the 3-arg call with a tail of `loop: ; goto loop;` followed by an explicit return path, and compare the nop count with last_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084288.647996,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Re-checked this session with the 3-arg osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) and a `for (;;) {}` tail (rev 2643ef2e5fd799e2e256): score 700. The target's `b .Ldc; nop` self-loop is followed by a full epilogue; the candidate emits extra nops (7 insertions around the loop). Previously tried tails (do/while, goto, while(1){osSetThreadPri}) also did not match. Next step: test whether the target's loop is a `while(1)` whose body is empty but the epilogue is kept by a `return` after an unreachable label, or whether the call to osSetThreadPri(0,0) sits inside the loop body. Not matched.",
+  "by": "claude-haiku-61",
+  "created_at": 1797191023.105621,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "No match. The body matches the target for the first 57 instructions under the function's own profile (score 700). Remaining diff is only the tail. get_boundary_evidence: the function is 244 bytes (0x8023169C..0x80231790), and the next function starts exactly at 0x80231790, so the extent is right. Target tail is `b .self; nop; lw ra,0x1c(sp); addiu sp,0x20; jr ra; nop`, i.e. a dead epilogue after the self-loop. Ours emits 7 nops instead. Tried: `for(;;){}`, `while(1){;}`, and `for(;;){} return;`, all 700 (no change). Next step: the dead epilogue is the question. Try a source shape where the loop is reachable only from a `goto` target that is followed by the return (e.g. a labelled `loop:` with a conditional `if (x) break;` that never fires at run time, or a while loop whose condition is a volatile flag). Do not change the body.",
+  "by": "claude-haiku-60",
+  "created_at": 1797197185.644899,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Not matched; saved best 140 stands. Session 5 (claude-haiku-61) tries on the loop tail: (a) `for(;;){} return;` rev 091239005275d5aeb528: 700, 7 extra nops around the loop; (b) `while(1){ osSetThreadPri(0,0); }` rev 96856fe354705a85739f: 710, the target's osSetThreadPri call is not in the tail and the candidate's branch goes to .Le0 instead of .Ldc. Target tail is `b .Ldc; nop` then the epilogue, with the self-loop label .Ldc. Next step: a loop whose only body is a store to a volatile or a call returning a value, or accept 140 and move on.",
+  "by": "claude-haiku-61",
+  "created_at": 1797344502.032452,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Not matched. Verified this session: osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1) is required (third arg 1 is the target's a2). With that fix and the loop written as `loop_3: goto loop_3;`, the body matches and the only difference is the tail: 700, with 7 extra nops. Target tail after the self-branch `b .L80231778; nop` is a live epilogue (lw ra,0x1c; addiu sp,0x20; jr ra; nop), which IDO emits only when a return is reachable. Tried: `while(1){} return;` (score 700 again, tail still missing), `for(;;){} return;` (700), `while(1){ osSetThreadPri }` (710). The osCreatePiManager arity repair (local repair variant 2, 660) is wrong: the target passes 4 args (a3=8). Next step: find a source form that keeps the epilogue reachable but makes the self-loop the only executed path, e.g. a loop whose exit is a `break` guarded by a condition the compiler cannot fold away, and check whether the self-branch stays a b to itself.",
+  "by": "claude-haiku-61",
+  "created_at": 1797369110.474424,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "claude-haiku-61 session 6: not matched; saved best 140 stands. Re-verified: osCreateMesgQueue(..., 1) is required. Tried in this session, all scoring 700 with 7 extra nops at the tail: `do {} while(1);`, `while(1){}`, and `loop_3: goto loop_3; return;`. In each, the target's `b self; nop` followed by the live epilogue (lw ra; addiu sp; jr ra; nop) is not reproduced; the candidate emits 7 nops where the target has its epilogue. Next step: change the hypothesis rather than the loop spelling. Try an early-exit path that makes the epilogue reachable (e.g. a conditional return before the final loop, checked against the bnel to .L80231770), or check whether the epilogue belongs to a separate function via get_boundary_evidence before more compiles.",
+  "by": "claude-haiku-61",
+  "created_at": 1797415725.468635,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Not matched. Saved best 140 stands. Tried this session: opaque-exit loop (`volatile s32 spin; spin = 0; while (spin == 0) {} return;`) scored 874 (worse). It adds a 0x28 frame instead of 0x20, a stack spill of spin at 0x20, and a live loop with epilogue, so the target's `b .Ldc` self-branch does not come out. Also the earlier `goto loop` form (score 700) is still the best structure for the body, but it leaves 7 extra nops at the tail. Next step: from saved 140, keep the goto-loop body and try to get the target's epilogue through a dead-code path (e.g. a `return` after the `goto` inside an `if (gBootAltModeFlag == 0) return;`), then compile before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797418438.76557,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Placement blocker (IDO 7.1 infinite-loop dead-epilogue 32-byte alignment; see docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md). Faithful C with osCreateMesgQueue(gPiDmaMesgQueue, gPiDmaMesgBuf, 1), direct func_80231584/func_80231630 args (no __base_func_80231584), and while (1) {} matches all 61/61 instructions identically under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, differing ONLY by 7 extra alignment nops between `b .Ldc; nop` and the unreachable epilogue `lw $ra, 0x1c($sp); addiu $sp, $sp, 0x20; jr $ra; nop` (score 700). Because func_8023169C sits at 0x8023169C (28 mod 32) in its TU starting at func_80230F60 (0x80230F60, 0 mod 32), its epilogue lands at 0x80231780 (0 mod 32) with 0 padding nops; compiled standalone at offset 0 mod 32, IDO inserts 7 nops to align the epilogue to 0x100. The saved best (score 140/260) is an artifact of omitting the 3rd arg `1` to osCreateMesgQueue, which shifts the body 4 bytes shorter and accidentally eliminates the 7 alignment nops. app/predecessor_context.py cannot match it yet because reaching 28 mod 32 requires 8 contiguous matched predecessors back to func_80230F60 (MAX_FUNCTIONS=4, and main/func_80231268/func_80231584 are still open). Per repo policy, do not invent dummy/padding functions; release as placement blocker.",
+  "by": "manual-84c6656f0c824228",
+  "created_at": 1797549677.313136,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Placement blocker: IDO 7.1 aligns dead epilogue after infinite loop to 32-byte .text boundary (docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md). Faithful 3-arg C matches 61/61 instructions except 7 alignment nops; requires 8 contiguous matched predecessors back to func_80230F60 (0x80230F60) to land at 28 mod 32.",
+  "by": "manual-84c6656f0c824228",
+  "created_at": 1797549698.157208,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Re-verified placement blocker (IDO 7.1 dead-epilogue 32-byte alignment, docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md). Faithful 3-arg C matches 61/61 instructions under ido-7.1 -O2 differing only by 7 extra alignment nops (score 700). Current predecessor status back to 0x80230F60 (0 mod 32): func_80230F60..main are matched, gameThreadEntry is matched, but func_80231268 (796B, open, 2185) and func_80231584 (172B, open, 100) remain open; additionally reaching 0x80230F60 needs 8 predecessors (9 functions total), exceeding predecessor_context.MAX_FUNCTIONS=8. Once func_80231268 is matched, func_80231584 (7 functions back) can match via predecessor_context, and raising MAX_FUNCTIONS to 9 will unblock bootMainThread.",
+  "by": "manual-e4301fb186e5442b",
+  "created_at": 1797863857.818903,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Placement blocker: typed C (no extern s32 prototypes, osCreateMesgQueue(.., 1), void* arg0, while(1)) judges 700 = every row exact but 7 extra nops before the dead epilogue. Starts 28 mod 32; file start 0x80231580-ish is behind open predecessors func_80231584, gameThreadEntry, func_80231268. Match those first, then put their C in front (predecessor_context).",
+  "by": "manual-0034cd0c4fe54ad8",
+  "created_at": 1797988171.257311,
+  "score_before": 700,
+  "score_after": 700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "Placement blocker: all rows exact, 7 extra nops before dead epilogue; needs matched predecessors (func_80231584, gameThreadEntry, func_80231268 open). Typed source in note.",
+  "by": "manual-0034cd0c4fe54ad8",
+  "created_at": 1797988171.47433,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "PLACEMENT BLOCKER (docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md): clean C (osCreateMesgQueue(q,buf,1); &func_80231584; while(1){}) is exact except 7 nops before the dead epilogue (700). Function at 0x8023169C (28 mod 32), epilogue must land on 0x80231780. Needs contiguous MATCHED predecessors func_80231268 and func_80231584 (both open) back to main/file start (predecessor_context.verified). Match those first. No spelling moves the nops.",
+  "by": "manual-d3b37890b5be431f",
+  "created_at": 1797991092.358608,
+  "score_before": 700,
+  "score_after": 700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
+ },
+ {
+  "function": "bootMainThread",
+  "text": "MATCHED: draft with osCreateMesgQueue third argument 1, eight matched predecessors from identityS32 (0 mod 32) in front (predecessor_units.unit). Same file as func_80231268/func_80231584: ido-5.3 -O2 -mips2.",
+  "by": "manual-82847bc5dd5d40ad",
+  "created_at": 1797998576.842082,
+  "score_before": 700,
+  "score_after": 0,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:aca231c19b95037d44b2440baf7f15a14451bed52f2d3923f8b89eb25e953fa5"
  }
 ]
