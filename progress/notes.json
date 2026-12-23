@@ -15641,15 +15641,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cd59dd0cba72d4ff91c487ffccf973f9c51b76bfaeb931e85f26bfd1f4f167f8"
  },
  {
-  "function": "allocEffectFromPool",
-  "text": "Not matched. Best historical is 639 (saved_best 616c3a995ef5, a messy retargeted draft); my clean rewrites score ~1970-2159. Target: n (lbu t1) loaded first, then `andi t6,a2,0xff; move a2,t6` (arg2 truncated to u8 up front), ret in t3 and found in t2 initialised to 0, idx in t0, slot stored to 0x2F(sp) in the loop (stack, not reg), arg2/arg3 spilled to 0x40/0x44(sp) for later use. Patch attempts that failed: n as s32, reordering ret/found decls, u8 slot uninitialised (1970), a separate `u8 lim = arg2` (compile error since patches are not cumulative). Next step: write the arg2 truncation explicitly (e.g. `arg2 = (u8)arg2;` as the first statement) and make slot a stack-resident local (e.g. address taken or declared before found) to force the 0x2F(sp) store.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796672063.5187662,
-  "score_before": 639,
-  "score_after": 639,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
- },
- {
   "function": "acquireSecondaryPoolSlot",
   "text": "Not matched. Best current candidate 995c0b48c9e77357566a scores 750 (saved_best historical 438 is a different m2c draft). Progress: stack layout now matches target (frame 0x40, ret at 0x38, found 0x36, slot 0x37, a2/a3 spills at 0x48/0x4c) after declaring `s32 *sp2C;` first, then `u8 slot;` before `u8 found`, then `s32 ret`. Remaining diff is the loop tail: target does `addiu s0,s0,1; andi t0,s0,0xff; slt at,t0,t1(n reloaded via s2); bnez; move s0,t0`, and the sp2C store is at 0x2c (candidate uses 0x28). Tried: `idx++; nxt=idx;` (945, worse), `nxt=(u8)(idx+1); idx=nxt;` (750, current). Next step: make the spilled sp2C live across the call so it lands at 0x2c, and try a `do { } while (nxt < *arg1)` loop shape to get the bnez-back-edge form.\nloop tail as nxt=(u8)(idx+1); idx=nxt; if (nxt>=*arg1) break;\nscore 750; remaining diff: andi/addiu registers v0/v1 instead of s0/t0 and sp2C at 0x28 not 0x2c",
   "by": "api-claude-haiku-5-5-20",
@@ -32542,14 +32533,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc9a075c10cfdcd36d6d9129e6c95723f23d3462ace05fef8c3a62b6e21ffa58"
  },
  {
-  "function": "allocEffectFromPool",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (effort limit). Observations from the target: loop over arg0 pointer array (sll t7,t0,2; addu; lw v1) with beql/bnel (branch-likely) for `v1 != NULL && *(u8*)(v1+0xF1) == 0`, found index stored to 0x2F(sp) (u8 spill), flag t2 = 1 on found; the not-found path increments idx with andi 0xFF and compares slt against t1 (= lbu of *arg1). Target keeps arg2 truncated `andi t6,a2,0xff` before the loop. Best historical 639 draft is messy (__repair_ labels, sp30 hacks); clean rewrites scored ~1970-2159. Next step: rewrite the loop as `do { idx = ...; } while` with u8 idx and the found index in a u8 local, and check whether branch-likely needs `if (v1 != NULL) { if (*(u8*)(v1+0xF1) == 0) ...}` nesting instead of &&.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798580.901249,
-  "score_before": 639,
-  "score_after": 639
- },
- {
   "function": "acquireSecondaryPoolSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort limit); no new compile. Previous handoff stands: stack layout matched with `s32 *sp2C;` first, then `u8 slot;` before `u8 found`, then `s32 ret` (frame 0x40, ret at 0x38, found 0x36, slot 0x37, a2/a3 spills 0x48/0x4c). Remaining diff is the loop tail (index advance via `v = (u8) i; i = v;` and the `i >= arg2` test). Next step: compile the saved best (311) and fix the loop tail only, leaving the frame layout as is.",
   "by": "api-claude-haiku-5-5-20",
@@ -41656,14 +41639,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc9a075c10cfdcd36d6d9129e6c95723f23d3462ace05fef8c3a62b6e21ffa58"
- },
- {
-  "function": "allocEffectFromPool",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (effort limit); no compile in this session. Starting point: the saved best 639 (rev 616c3a995ef5) is a messy retargeted m2c draft with repair artifacts (__repair_rows label, dummy_label, sp30 and sp2F). Previous clean rewrites scored about 1970. Target structure from the earlier handoff: temp = *arg1 loaded first; arg2 truncated to u8 (andi t6,a2,0xff; move a2,t6); loop over arg0 pointer array with beql/bnel on *(u8*)(v1+0xF1)==0; found index spilled to 0x2F(sp); arg2/arg3 spilled to 0x40/0x44(sp). Next step: rewrite from the target assembly as one clean function (no repair artifacts), with the loop as a plain for and the index as u8, then fix the register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796823685.528051,
-  "score_before": 639,
-  "score_after": 639
  },
  {
   "function": "acquireSecondaryPoolSlot",
@@ -53128,14 +53103,6 @@
   "score_after": 75
  },
  {
-  "function": "allocEffectFromPool",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; session context nearly used. Saved best 639 (rev 616c3a995ef5) is a repair-artifact draft (__repair_rows label, dummy_label_9038, sp30/sp2F, __repair_home2); clean rewrites scored about 1970. Target: loop over arg0 pointer array (sll t7,t0,2; addu; lw v1) with branch-likely for `v1 != NULL && *(u8*)(v1+0xF1)==0`, found index spilled to 0x2F(sp) as u8, flag t2=1 on found; not-found path increments idx with andi 0xFF and compares against arg1 byte. Next step: rewrite cleanly from the target assembly (not from this draft): loop with u8 index, the found-flag, and the two func_80231A24 error paths with D_80324B68/D_80324B88 declared as char arrays; then fix frame layout by declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850490.17217,
-  "score_before": 639,
-  "score_after": 639
- },
- {
   "function": "acquireSecondaryPoolSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for context budget. Sibling of func_802A2290 (same loop/found/error-path shape, D_80324CD0/D_80324CF0 error strings). Previous handoffs: stack layout matched with `s32 *sp2C;` first, then `u8 slot;`, then `u8 found`, then `s32 ret` (frame 0x40, ret at 0x38, found 0x36, slot 0x37). Remaining diff is the loop tail (index advance via `v = (u8) i; i = v;`). Next step: compile the current C once with compile_patch on the loop tail only; try `i = (u8)(i + 1);` in place of the v-temp, and check the func_80231A24 calls' argument order against the target (the draft has arg0 first; the error call in the target passes D_80324CD0 as the first argument).",
   "by": "api-claude-haiku-5-5-20",
@@ -58097,14 +58064,6 @@
   "score_after": 75
  },
  {
-  "function": "allocEffectFromPool",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled 616c3a99 once: score 639 (saved best; frame 0x58 vs target 0x38). The saved best is a repair-artifact draft (__repair_rows label, dummy_label_9038, sp30/sp2F, __repair_home2); clean rewrites reportedly scored ~1970. Target: loop over arg0 pointer array (sll t7,t0,2; addu; lw v1) with a branch-likely on v1 != NULL && *(u8*)(v1+0xF1). Next step: write a clean version without repair artifacts: a plain for-loop over var_t0 < temp (temp = *arg1), spill arg2 & 0xFF only once, and shrink locals so the frame is 0x38 (ra at 0x1c, s0 at 0x18). Unverified; I did not test a clean rewrite this claim.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796867444.327092,
-  "score_before": 639,
-  "score_after": 639
- },
- {
   "function": "acquireSecondaryPoolSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Compiled ffd5f06a once: score 311 (saved best). Frame/stack mostly matches with the previous agent's layout (s32 *sp2C first, then u8 slot, u8 found, s32 ret). Remaining: register roles in the loop tail. Target loads the limit into $t1 (lbu $t1,($s2)) and computes the index in $t0 (andi $t0,$s0,0xff; slt $at,$t0,$t1); ours loads the limit into $t0 and uses $v0 for the index. Local branch_orientation variant (swap if/else on v != 0) scored 1132, worse. Next step: declare the limit as a separate u8 local `u8 lim = *arg1;` used in both the loop test and the `if (s32) *arg1 > 0` guard, so IDO allocates it to $t1; keep the index as `u8 idx` to get $t0. Unverified.",
   "by": "api-claude-haiku-5-5-20",
@@ -62650,14 +62609,6 @@
   "created_at": 1796878549.273049,
   "score_before": 75,
   "score_after": 75
- },
- {
-  "function": "allocEffectFromPool",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context nearly used). Best stays rev 616c3a995ef5 (score 639), a repair-artifact draft. Target frame is 0x38 vs 0x58 here. Next step: write a clean C for the loop (for over arg0 pointer array, branch-likely on temp_v1 != NULL && *(u8*)(temp_v1+0xF1) == 0 at the head), drop the __repair_* labels and dummy_label, and check frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796878555.2112389,
-  "score_before": 639,
-  "score_after": 639
  },
  {
   "function": "acquireSecondaryPoolSlot",
@@ -85369,15 +85320,6 @@
   "score_after": 270
  },
  {
-  "function": "allocEffectFromPool",
-  "text": "Clean rewrite (loop over arg0 pointer array with 0xF1 check, found path returns arg0[sp2F], not-found path calls func_80231A24(D_80324B68,arg4,count+1,limit) and bumps *arg3, else calls func_802A4FA8(&arg0[idx]) and checks result). Tried: (a) local `u8 limit=(u8)arg2` -> score 3262; (b) `arg2=(u8)arg2;` at top -> 3372 (target does sw a2,0x40 spill, andi t6,a2,0xff, move a2,t6 at entry, which is a 3-pass spill of arg2 then reuse). Both worse than saved best 639. Target register picture: count in t1, idx in t0, found/ret in t2/t3, s0=arg0. Mine puts count in t0 and s0 gets arg0 late. Next step: write the entry as `s32 a2s = (u8)arg2;` style so the arg2 home is stored at 0x40 before andi, and reorder declarations so count (lbu t1) is declared before idx; or start from saved best 616c3a99 (639).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080445.5377889,
-  "score_before": 639,
-  "score_after": 639,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
- },
- {
   "function": "acquireSecondaryPoolSlot",
   "text": "Key fix found: arg2 must be declared s32 (target spills a2 at 0x48, reads its low byte via lbu 0x4B(sp)), using (s32)(u8)arg2 in the compare and the error-call. With that the C scores 502 (93.7%), better than the saved 311? No: saved best 311 remains the global best; 502 is revision 34e81687110ee4c0798c. Remaining diff: loop tail. Target: addiu s0,s0,1; andi t0,s0,0xff; lbu t1,0(s2); slt at,t0,t1; bnez at,loop; move s0,t0 (loop-carried i kept in s0, condition from t0). Mine uses bnel with sll at loop head. Changing to temp v=(u8)(i+1); i=v; while(v<*arg1) gave 507 (worse), so the tail shape is still wrong. Next step: try a do/while whose condition reads *arg1 via a fresh deref and an explicit u8 temp for the increment, or try_local_repairs(structured_backedge, branch_orientation) on revision 34e81687110ee4c0798c.",
   "by": "api-claude-haiku-5-5-20",
@@ -100499,15 +100441,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ba40b36f04b2f0f366a0afee3566f2ff2fdab3bf14af809bfd098d330eb1691"
  },
  {
-  "function": "allocEffectFromPool",
-  "text": "No match. Best saved score remains 639 (rev 616c3a995ef5, repair-artifact draft). Best clean C from this session: rev ec6e443d04909925d7fc, score 3410 (no `found`/`limit`/`v` locals; `(u8)arg2` inline; ret doubles as found flag). Structure matches the asm loop, but the candidate still spills arg3 at 0x44 instead of raw arg2 at 0x40 (target does `sw $a2,0x40` before any andi, then `andi t6,a2,0xff; move a2,t6`), and the register allocation/loop layout differ. Other tried: `arg2 = (u8)arg2;` at top (rev 84f7e19fadd673ff1627, 3766, adds a 0x48 spill and frame 0x40). Asm facts: arg4 lives at 0x48(sp); a1 spilled 0x3C only on found-with-idx<limit path; hit index stored as byte at 0x2F; t3 spilled at 0x30 across the func_80231A24 call; idx is incremented via branch delay slots. Next step: make the arg2 raw spill first (declare arg2 as s32 and keep the raw value in a2 until the andi, e.g. a separate `u8 limit = arg2;` placed AFTER the loop so the compiler keeps it in a2), then run try_local_repairs(spill_normalization).",
-  "by": "claude-haiku-61",
-  "created_at": 1797328369.168579,
-  "score_before": 639,
-  "score_after": 639,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
- },
- {
   "function": "crossVec3f",
   "text": "No match after 3 compiles this session (scores 1775, 1232, and a repeat). Saved best 690 remains the best; the 0x30 frame needs the unused-padding trick the saved candidate already uses, and register order does not follow from the frame yet. Handing off for a fresh look at the frame and load order.",
   "by": "claude-haiku-61",
@@ -107865,15 +107798,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fb0f2fc413b621c5edf0e2e8ada6599739fa6e546dd668586d289aac0efaa56f"
  },
  {
-  "function": "allocEffectFromPool",
-  "text": "(claude-haiku-61, session 2) No match. Clean rewrites from the assembly did not beat the saved best (639). Results: clean loop with raw s32 arg2: 5050. `arg2 = (u8)arg2;` at top: 4515, but IDO reloads arg2 from 0x43 and spills the wrong slot. `u8 limit = arg2;` local: 5050 (same as the clean loop). Target spills raw a2 at 0x40 first, then andi/move a2, and a3 at 0x44; no candidate reproduced this. Next step: start from the saved best (get_candidate base=saved_best), keep the raw a2 spill at entry, and fix the frame and argument spills before registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797394207.618231,
-  "score_before": 639,
-  "score_after": 639,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
- },
- {
   "function": "findTableEntryById",
   "text": "[Released without compiling it once; notes not checked by a compile.] (claude-haiku-61, session 2) No improvement; saved best rev 817ead280df4 stays at 425 (91.3%). try_local_repairs (6 variants): signedness 815, declaration_order 425 (no change), branch_orientation 1440, sum_shape 425, reused_counter_split_scope 525, reused_temp_split 425. The remaining diff is register roles only: target loads n into $a3 (lw $a3,0x300($a0)) with the mask in $v0 and the scan pointer in $t0; the candidate loads n into $v0. Next step: declare n with a different live range (for example load it into a separate s32 after the mask is computed) so IDO assigns $a3 to n.",
   "by": "claude-haiku-61",
@@ -112376,14 +112300,6 @@
   "created_at": 1797409495.891167,
   "score_before": 270,
   "score_after": 270
- },
- {
-  "function": "allocEffectFromPool",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed and released without a compile to end the session cleanly). The saved draft is a repair-artifact mess (__repair_home2, goto labels, dummy_label); a clean rewrite from the assembly is the suggested start, not the draft. Earlier notes: best saved 639; clean rewrite 3410.",
-  "by": "claude-haiku-61",
-  "created_at": 1797409500.375307,
-  "score_before": 639,
-  "score_after": 639
  },
  {
   "function": "func_802C9108",
@@ -131967,5 +131883,89 @@
   "created_at": 1797851379.819231,
   "score_before": 480,
   "score_after": 480
+ },
+ {
+  "function": "allocEffectFromPool",
+  "text": "Not matched. Best historical is 639 (saved_best 616c3a995ef5, a messy retargeted draft); my clean rewrites score ~1970-2159. Target: n (lbu t1) loaded first, then `andi t6,a2,0xff; move a2,t6` (arg2 truncated to u8 up front), ret in t3 and found in t2 initialised to 0, idx in t0, slot stored to 0x2F(sp) in the loop (stack, not reg), arg2/arg3 spilled to 0x40/0x44(sp) for later use. Patch attempts that failed: n as s32, reordering ret/found decls, u8 slot uninitialised (1970), a separate `u8 lim = arg2` (compile error since patches are not cumulative). Next step: write the arg2 truncation explicitly (e.g. `arg2 = (u8)arg2;` as the first statement) and make slot a stack-resident local (e.g. address taken or declared before found) to force the 0x2F(sp) store.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796672063.5187662,
+  "score_before": 639,
+  "score_after": 639,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
+ },
+ {
+  "function": "allocEffectFromPool",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (effort limit). Observations from the target: loop over arg0 pointer array (sll t7,t0,2; addu; lw v1) with beql/bnel (branch-likely) for `v1 != NULL && *(u8*)(v1+0xF1) == 0`, found index stored to 0x2F(sp) (u8 spill), flag t2 = 1 on found; the not-found path increments idx with andi 0xFF and compares slt against t1 (= lbu of *arg1). Target keeps arg2 truncated `andi t6,a2,0xff` before the loop. Best historical 639 draft is messy (__repair_ labels, sp30 hacks); clean rewrites scored ~1970-2159. Next step: rewrite the loop as `do { idx = ...; } while` with u8 idx and the found index in a u8 local, and check whether branch-likely needs `if (v1 != NULL) { if (*(u8*)(v1+0xF1) == 0) ...}` nesting instead of &&.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798580.901249,
+  "score_before": 639,
+  "score_after": 639
+ },
+ {
+  "function": "allocEffectFromPool",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (effort limit); no compile in this session. Starting point: the saved best 639 (rev 616c3a995ef5) is a messy retargeted m2c draft with repair artifacts (__repair_rows label, dummy_label, sp30 and sp2F). Previous clean rewrites scored about 1970. Target structure from the earlier handoff: temp = *arg1 loaded first; arg2 truncated to u8 (andi t6,a2,0xff; move a2,t6); loop over arg0 pointer array with beql/bnel on *(u8*)(v1+0xF1)==0; found index spilled to 0x2F(sp); arg2/arg3 spilled to 0x40/0x44(sp). Next step: rewrite from the target assembly as one clean function (no repair artifacts), with the loop as a plain for and the index as u8, then fix the register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796823685.528051,
+  "score_before": 639,
+  "score_after": 639
+ },
+ {
+  "function": "allocEffectFromPool",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; session context nearly used. Saved best 639 (rev 616c3a995ef5) is a repair-artifact draft (__repair_rows label, dummy_label_9038, sp30/sp2F, __repair_home2); clean rewrites scored about 1970. Target: loop over arg0 pointer array (sll t7,t0,2; addu; lw v1) with branch-likely for `v1 != NULL && *(u8*)(v1+0xF1)==0`, found index spilled to 0x2F(sp) as u8, flag t2=1 on found; not-found path increments idx with andi 0xFF and compares against arg1 byte. Next step: rewrite cleanly from the target assembly (not from this draft): loop with u8 index, the found-flag, and the two func_80231A24 error paths with D_80324B68/D_80324B88 declared as char arrays; then fix frame layout by declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850490.17217,
+  "score_before": 639,
+  "score_after": 639
+ },
+ {
+  "function": "allocEffectFromPool",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Compiled 616c3a99 once: score 639 (saved best; frame 0x58 vs target 0x38). The saved best is a repair-artifact draft (__repair_rows label, dummy_label_9038, sp30/sp2F, __repair_home2); clean rewrites reportedly scored ~1970. Target: loop over arg0 pointer array (sll t7,t0,2; addu; lw v1) with a branch-likely on v1 != NULL && *(u8*)(v1+0xF1). Next step: write a clean version without repair artifacts: a plain for-loop over var_t0 < temp (temp = *arg1), spill arg2 & 0xFF only once, and shrink locals so the frame is 0x38 (ra at 0x1c, s0 at 0x18). Unverified; I did not test a clean rewrite this claim.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796867444.327092,
+  "score_before": 639,
+  "score_after": 639
+ },
+ {
+  "function": "allocEffectFromPool",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context nearly used). Best stays rev 616c3a995ef5 (score 639), a repair-artifact draft. Target frame is 0x38 vs 0x58 here. Next step: write a clean C for the loop (for over arg0 pointer array, branch-likely on temp_v1 != NULL && *(u8*)(temp_v1+0xF1) == 0 at the head), drop the __repair_* labels and dummy_label, and check frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796878555.2112389,
+  "score_before": 639,
+  "score_after": 639
+ },
+ {
+  "function": "allocEffectFromPool",
+  "text": "Clean rewrite (loop over arg0 pointer array with 0xF1 check, found path returns arg0[sp2F], not-found path calls func_80231A24(D_80324B68,arg4,count+1,limit) and bumps *arg3, else calls func_802A4FA8(&arg0[idx]) and checks result). Tried: (a) local `u8 limit=(u8)arg2` -> score 3262; (b) `arg2=(u8)arg2;` at top -> 3372 (target does sw a2,0x40 spill, andi t6,a2,0xff, move a2,t6 at entry, which is a 3-pass spill of arg2 then reuse). Both worse than saved best 639. Target register picture: count in t1, idx in t0, found/ret in t2/t3, s0=arg0. Mine puts count in t0 and s0 gets arg0 late. Next step: write the entry as `s32 a2s = (u8)arg2;` style so the arg2 home is stored at 0x40 before andi, and reorder declarations so count (lbu t1) is declared before idx; or start from saved best 616c3a99 (639).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080445.5377889,
+  "score_before": 639,
+  "score_after": 639,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
+ },
+ {
+  "function": "allocEffectFromPool",
+  "text": "No match. Best saved score remains 639 (rev 616c3a995ef5, repair-artifact draft). Best clean C from this session: rev ec6e443d04909925d7fc, score 3410 (no `found`/`limit`/`v` locals; `(u8)arg2` inline; ret doubles as found flag). Structure matches the asm loop, but the candidate still spills arg3 at 0x44 instead of raw arg2 at 0x40 (target does `sw $a2,0x40` before any andi, then `andi t6,a2,0xff; move a2,t6`), and the register allocation/loop layout differ. Other tried: `arg2 = (u8)arg2;` at top (rev 84f7e19fadd673ff1627, 3766, adds a 0x48 spill and frame 0x40). Asm facts: arg4 lives at 0x48(sp); a1 spilled 0x3C only on found-with-idx<limit path; hit index stored as byte at 0x2F; t3 spilled at 0x30 across the func_80231A24 call; idx is incremented via branch delay slots. Next step: make the arg2 raw spill first (declare arg2 as s32 and keep the raw value in a2 until the andi, e.g. a separate `u8 limit = arg2;` placed AFTER the loop so the compiler keeps it in a2), then run try_local_repairs(spill_normalization).",
+  "by": "claude-haiku-61",
+  "created_at": 1797328369.168579,
+  "score_before": 639,
+  "score_after": 639,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
+ },
+ {
+  "function": "allocEffectFromPool",
+  "text": "(claude-haiku-61, session 2) No match. Clean rewrites from the assembly did not beat the saved best (639). Results: clean loop with raw s32 arg2: 5050. `arg2 = (u8)arg2;` at top: 4515, but IDO reloads arg2 from 0x43 and spills the wrong slot. `u8 limit = arg2;` local: 5050 (same as the clean loop). Target spills raw a2 at 0x40 first, then andi/move a2, and a3 at 0x44; no candidate reproduced this. Next step: start from the saved best (get_candidate base=saved_best), keep the raw a2 spill at entry, and fix the frame and argument spills before registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797394207.618231,
+  "score_before": 639,
+  "score_after": 639,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c8c8465bbfaef742866edb9ca4de5a951cd4ca3e62a4e517d1ec10dc15dcab4e"
+ },
+ {
+  "function": "allocEffectFromPool",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed and released without a compile to end the session cleanly). The saved draft is a repair-artifact mess (__repair_home2, goto labels, dummy_label); a clean rewrite from the assembly is the suggested start, not the draft. Earlier notes: best saved 639; clean rewrite 3410.",
+  "by": "claude-haiku-61",
+  "created_at": 1797409500.375307,
+  "score_before": 639,
+  "score_after": 639
  }
 ]
