@@ -6,8 +6,7 @@ extern f32 sPiF32;
 
 f32 approxAtan2(f32 arg0, f32 arg1)
 {
-  volatile s32 sp0;
-  volatile s32 sp0b[4];
+  f32 u0, u1, u2, u3, u4;
   volatile f32 sp8;
   volatile f32 sp4;
   f32 ratio;
@@ -16,6 +15,7 @@ f32 approxAtan2(f32 arg0, f32 arg1)
   f32 var_fv0;
   f32 var_ft4_2;
   s32 var_v0;
+  f32 n1, n0;
 
   if ((arg1 == 0.0f) && (arg0 == 0.0f)) {
     return 0.0f;
@@ -23,12 +23,17 @@ f32 approxAtan2(f32 arg0, f32 arg1)
   if (arg1 > 0.0f) {
     var_fv0 = arg1;
   } else {
-    var_fv0 = -arg1;
+    n1 = -arg1;
+    if (n1 == 1.0f) {}
+    var_fv0 = n1;
   }
   if (arg0 > 0.0f) {
     var_ft4_2 = arg0;
   } else {
-    var_ft4_2 = -arg0;
+    n0 = -arg0;
+    if (n0) {}
+    if (n0 == 3.0f) {}
+    var_ft4_2 = n0;
   }
   var_v0 = 0;
   if (var_fv0 < var_ft4_2) {
@@ -61,3 +66,4 @@ f32 approxAtan2(f32 arg0, f32 arg1)
   }
   return -var_ft4;
 }
+

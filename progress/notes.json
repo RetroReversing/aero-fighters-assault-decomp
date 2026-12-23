@@ -9697,14 +9697,6 @@
   "score_after": 1105
  },
  {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; released unanalysed. Draft is an atan2-style float function (abs values, swap when |y|<|x|, ratio sp4 = min/max, polynomial with constants D_80253F5C..F6C, sign fixes by arg1/arg0). The candidate has a broken local (__repair_sp8_1 vs sp8 declared inside a block). Next step: rewrite with plain locals and check the constant order in the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796649143.981905,
-  "score_before": 1286,
-  "score_after": 1286
- },
- {
   "function": "resetRdpDisplayState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; released unanalysed. Display-list setup: conditional on D_8024E870 > 0 it emits a G-command pair (0xB7000000 with 0x12205 or 0x2205), then 0x06000000 with &D_8024E7A0, 0xFE000000 with D_80274388 and a virtual-to-physical word, then stores 0x520FFF / -1 words into D_80274350 +0x24..0x2C, and globals D_8027434C, D_8024E848, D_8024E84C, D_8024E8A4, then func_80220534(D_8024E870). The candidate is m2c output with a garbled block; rewrite with a Gfx-style helper and the if/else first. Next step: compile a clean version.",
   "by": "api-claude-haiku-5-5-20",
@@ -20299,14 +20291,6 @@
   "score_after": 470
  },
  {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C is an unfinished atan2-style draft with a broken local (__repair_sp8_1 declared outside the block that assigns sp8) and undefined constants. Next step: rewrite with plain locals, declare D_80253F5C..F6C as f32 externs, and compare the polynomial order against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694697.165118,
-  "score_before": 1286,
-  "score_after": 1286
- },
- {
   "function": "resetRdpDisplayState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C is a broken m2c draft (undeclared globals, a temp_v0_3 used before assignment, and a garbled brace block). Next step: rewrite from asm as a plain display-list setup: if (D_8024E870 > 0) emit 0xB7000000 pair (0x12205 or 0x2205), then 0x06000000 with &D_8024E7A0, 0xFE000000 with D_80274388 and its virtual address, then the constant stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -28214,14 +28198,6 @@
   "created_at": 1796786880.654185,
   "score_before": 470,
   "score_after": 470
- },
- {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Saved draft is an atan2-style float function with a broken local (__repair_sp8_1 declared outside the block that assigns sp8) and undefined externs D_80253F5C..F6C. Next step: declare those as f32 externs, use one plain local for the difference, and compare the polynomial order against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786886.778253,
-  "score_before": 1286,
-  "score_after": 1286
  },
  {
   "function": "resetRdpDisplayState",
@@ -37223,15 +37199,6 @@
   "created_at": 1796813726.2866838,
   "score_before": 470,
   "score_after": 470
- },
- {
-  "function": "approxAtan2",
-  "text": "Function is atan2-like: returns 0 if both args 0; a=|arg1|, b=|arg0|; swap if a<b (v0 flag); sp4=b/a; sp8=+/-(b-a) via a compare branch; ft4=sp4*D5C + (D60*sp8)*sp4; if arg1>=0 {if v0: ft4=D64-ft4} else {v0 ? ft4+=D68 : ft4=D6C-ft4}; return arg0>=0 ? ft4 : -ft4. Logic is confirmed from asm, but my clean C (plain locals, b57790bf832b86064399) scores 3660: target has `addiu sp,-0x20` and spills sp4/sp8 to 0x4(sp)/0x8(sp), mine has no frame. Variants adding pad locals (f32 pad) gave no change; `f32 sp4[2]` fails to compile (sp4 not lvalue). Next step: keep sp4/sp8 live across the branch merge so IDO spills them, e.g. move the sp8 computation into the two branch blocks as separate locals, or try an s32/union trick to force memory; the saved best (1286) draft has a broken __repair local, so it is not a good base.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813778.1059961,
-  "score_before": 3635,
-  "score_after": 3635,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
   "function": "resetRdpDisplayState",
@@ -46318,14 +46285,6 @@
   "score_after": 470
  },
  {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session budget nearly used). Per prior handoffs: atan2-like f32 function; saved draft has broken __repair_sp8_1 local and undefined externs D_80253F5C..F6C (declare as f32, already done in candidate header). Target frame 0x20 with sp4/sp8 spilled; clean rewrite scored 3660, so the spill layout is the open issue. Next step: write sp4 and sp8 as explicit f32 locals declared in the order the spills appear (sp4 at lower address), compile once, and check the stack offsets with the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838304.6070058,
-  "score_before": 1286,
-  "score_after": 1286
- },
- {
   "function": "resetRdpDisplayState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (budget nearly used). Saved best 997 (rev 4a7b2dbd9d62767f2079) is the display-list emitter with a messy brace block; the saved draft here has undeclared globals (D_8027434C, D_8024E848, D_8024E84C, D_8024E8A4 need types: s32, s32, u32, s8). Target frame 0x30. Next step: recover saved_best, declare the globals with the types above, rewrite the DL emits as plain statements in target order (D_8024E870 > 0 picks 0x12205 vs 0x2205 stored first), then compile once and read the stack offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -48325,15 +48284,6 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a18aff396da00008ffa15681fe9f5da201f867d4da5d67dcf2d5d2af0cbaa41d"
- },
- {
-  "function": "approxAtan2",
-  "text": "Not matched. Target: atan2-like, frame 0x20, sp4 and sp8 spilled via swc1 to 0x4($sp)/0x8($sp) (sp8 reloaded later as lwc1 $ft5). Plain-local rewrite (a/b/swapped, ternary sp8) scored 3855 (worse than saved best 1286). Compiler emits separate constant-zero mtc1 per compare, so the zero-compare structure differs; the saved 1286 candidate (rev 53d126a88a1833bcb412) is the best base. Next step: on rev 53d126a88a1833bcb412, try declaring sp4 and sp8 as plain f32 locals assigned in the asm order (sp4 spill before the branch on v0), and use a single shared f32 zero local so one mtc1 feeds all compares.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842435.925364,
-  "score_before": 3635,
-  "score_after": 3635,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
   "function": "resetRdpDisplayState",
@@ -53293,14 +53243,6 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a18aff396da00008ffa15681fe9f5da201f867d4da5d67dcf2d5d2af0cbaa41d"
- },
- {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Ran try_local_repairs on saved best rev 53d126a88a1833bcb412 (score 1286, the best base). 6 families judged: signedness 1286 (equal), branch_orientation 2131, split_scalar_lifetime 3155, declaration_scope_hoist 1295, default_into_else 1696, default_into_then 1891. None improves. Remaining mismatch: first row is mtc1 $zero into $f2 in target vs $f18 in candidate (zero constant register allocation), plus the sp8 spill layout. Next step: try a version where the zero constant is written as a literal in the compare (e.g. compare against 0.0f inline with arg1 > 0.0f ordering), or use compiler_experiments on the 1286 revision to test whether the sp8 store must come before the swap branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854069.337976,
-  "score_before": 1286,
-  "score_after": 1286
  },
  {
   "function": "resetRdpDisplayState",
@@ -67061,14 +67003,6 @@
   "score_after": 470
  },
  {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Keep the saved best (rev 53d126a88a18, score 1286); the current machine-draft candidate has broken extern names (D_8025xxxx undefined) and a malformed else-if, so do not start from it. Untested next step: from rev 53d126a88a18, keep the sp8 spill as a plain f32 local assigned in the else branch and check the zero-compare structure (separate constant-zero mtc1 per compare).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797008926.0762088,
-  "score_before": 1286,
-  "score_after": 1286
- },
- {
   "function": "resetRdpDisplayState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Start from the saved best (rev 2facf96802cb, score 357) rather than the current machine draft: that draft has `register`-qualified temps and a malformed brace block with a misplaced temp_v0_3 assignment. Target frame is 0x30 (ours 0x20). Untested next step: write a clean sequence of gDisplayListPtr writes (word pairs at +0/+4) with explicit s32 pointer locals per packet, then fix the frame size with one extra 4-word local.",
   "by": "api-claude-haiku-5-5-20",
@@ -70165,14 +70099,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a18aff396da00008ffa15681fe9f5da201f867d4da5d67dcf2d5d2af0cbaa41d"
  },
  {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session turn budget nearly used). Start from saved best rev 53d126a88a1833bcb412 (score 1286), not the current machine-draft candidate (undefined D_ names, malformed else-if). Untested next step: keep the sp8 spill as a plain f32 local assigned in the else branch, and check the f32 atan2-style compare structure against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797016945.042346,
-  "score_before": 1286,
-  "score_after": 1286
- },
- {
   "function": "resetRdpDisplayState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn budget nearly used). Start from the saved best rev 2facf96802cb6d554c06 (score 357), not the current draft (register temps, malformed brace block, undeclared D_ globals). Target frame is 0x30 vs ours 0x20. Untested next step: rewrite as a clean sequence of gDisplayListPtr appends, with the two-branch G_ opcode pair (0xB7000000 / 0x12205 vs 0x2205) first, then 0x06000000 store, then the fixed 0xFE000000 pair.",
   "by": "api-claude-haiku-5-5-20",
@@ -70584,15 +70510,6 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a18aff396da00008ffa15681fe9f5da201f867d4da5d67dcf2d5d2af0cbaa41d"
- },
- {
-  "function": "approxAtan2",
-  "text": "Not matched. Clean rewrite (rev 4ea058d6100366978f74, a/b abs with swap, sp4=b/a, sp8 = +-(b-a), res = sp4*pi/4 + coeff*sp8*sp4, sign fixups) scores 3855: IDO does not CSE the 0.0f constant (one mtc1 $zero per compare in mine vs one in target) and my version has no 0x20 stack frame, while target spills sp4 to 4($sp) and sp8 to 8($sp) and has addiu $sp,-0x20. Also target's abs for arg1 is computed as `0 < arg1` with zero in a register. Saved best 1286 (rev 53d126a88a18) is a different, closer structure: start from it, not from the machine-draft candidate (undefined D_ names). Next step: from the saved best, make sp4 and sp8 live across the branches in a way that forces the 0x20 frame (e.g. the else-branch sp8 as a plain local assigned in both arms, or a volatile-free address-taken local), and check the constant-zero CSE by comparing against 0.0f via a single local `f32 zero = 0.0f;`.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797018355.73764,
-  "score_before": 3635,
-  "score_after": 3635,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
   "function": "func_802FEBD4",
@@ -73235,14 +73152,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a18aff396da00008ffa15681fe9f5da201f867d4da5d67dcf2d5d2af0cbaa41d"
  },
  {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context budget used up after two claims). Start from saved best (rev 53d126a88a1833bcb412, score 1286) rather than the machine draft (undefined D_ names, malformed else-if). Untested next step: keep the sp8 spill as a plain f32 local assigned in the else branch and check the f32 compare structure against the target's abs/swap sequence.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030229.653441,
-  "score_before": 1286,
-  "score_after": 1286
- },
- {
   "function": "resetRdpDisplayState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from the saved best (rev 2facf96802cb6d554c06, score 357 historical), not the machine draft (register temps, malformed brace block, undeclared D_ globals). Target frame 0x30 vs ours 0x20. Untested next step: rewrite as a clean sequence of gDisplayListPtr appends with the two-branch fade-blend (gFadeBlendAmount > 0) setup, then compile.",
   "by": "api-claude-haiku-5-5-20",
@@ -75665,14 +75574,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a18aff396da00008ffa15681fe9f5da201f867d4da5d67dcf2d5d2af0cbaa41d"
  },
  {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context budget). Handoff from prior notes: start from saved best rev 53d126a88a1833bcb412 (score 1286), not the machine draft (undefined D_ names, malformed else-if). Target spills sp4 to 4($sp) and sp8 to 8($sp) with addiu $sp,-0x20; the sp8 spill should be a plain f32 local assigned in the else branch. Next step: keep sp8 as a plain f32 local in both branches and check the 0.0f compare structure (IDO does not CSE the 0.0f constant, one mtc1 $zero per compare).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797035526.257056,
-  "score_before": 1286,
-  "score_after": 1286
- },
- {
   "function": "resetRdpDisplayState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used; no compile). Start from the saved best (rev 2facf96802cb6d554c06, historical score 200-357), not the machine draft above (malformed brace block, register temps, undeclared D_ globals). Target frame is 0x30 vs ours 0x20. Next step: rewrite as a clean sequence of gDisplayListPtr appends (each: p = gDisplayListPtr; gDisplayListPtr = p + 2 words; store two words), with the gFadeBlendAmount branch selecting the word order of the first pair, and check whether the extra 0x10 of frame comes from a local kept across the osVirtualToPhysical call.",
   "by": "api-claude-haiku-5-5-20",
@@ -76246,14 +76147,6 @@
   "created_at": 1797036848.553036,
   "score_before": 470,
   "score_after": 470
- },
- {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; session budget nearly used. Start from saved best rev 53d126a88a1833bcb412 (score 1286), not the current draft (undefined/malformed else-if). Next step: keep the sp8 spill as a plain f32 local assigned in the else branch, then check the f32 compare structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797036858.171693,
-  "score_before": 1286,
-  "score_after": 1286
  },
  {
   "function": "resetRdpDisplayState",
@@ -81942,14 +81835,6 @@
   "created_at": 1797077363.950159,
   "score_before": 470,
   "score_after": 470
- },
- {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). Saved best rev 53d126a88a1833bcb412 (score 1286) per prior handoff; the current candidate is malformed (else-if with stray braces, undeclared sp8 in one branch). Next step: start from saved best, keep the sp8 spill as a plain f32 local assigned in the else branch, then check the f32 compare structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077368.6801128,
-  "score_before": 1286,
-  "score_after": 1286
  },
  {
   "function": "resetRdpDisplayState",
@@ -87987,15 +87872,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a18aff396da00008ffa15681fe9f5da201f867d4da5d67dcf2d5d2af0cbaa41d"
  },
  {
-  "function": "approxAtan2",
-  "text": "Not matched; session budget nearly used. Saved best rev 53d126a88a1833bcb412 (score 1286) is still the best and was not reverified. My clean rewrite (rev 3788b04aa993ebd7e643, score 2501) uses a ternary abs and an unconditional sp8 local, which adds a 0x10 frame with a sdc1 $f20 spill the target does not have (target has a 0x20 frame, no f20 use, and the zero constant in $f2). Next step: from saved best, keep the sp8 spill as a plain f32 local, avoid the f20 spill by keeping values in f2/f0, and match the c.lt.s operand order (c.lt.s $f2,$f14 with the zero in $f2).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087953.6124082,
-  "score_before": 3635,
-  "score_after": 2501,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
- },
- {
   "function": "resetRdpDisplayState",
   "text": "Not matched; session budget nearly used. Current rev 43a10c117f81e19bb592 scores 367 (saved best rev 2facf96802cb6d554c06 scores 200 and was not reverified). Remaining: frame is 0x20 vs target 0x30 (the target has extra stack for locals, likely a 16-byte spill or a local struct); the display-list writes are ordered differently (target writes the 0x06000000 word with separate lui t5 after the 0xB7 pair; the w1 stores go to +4 first in the target for the 0xB7 branch). Next step: from saved best 2facf96802cb6d554c06, add a 0x10-byte local (e.g. an unused s32 array) to reach frame 0x30, then reorder the first two p[0]/p[1] stores so the 0xB7 word is written to +4 before +0 in the fade branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -88475,14 +88351,6 @@
   "created_at": 1797088893.42842,
   "score_before": 107,
   "score_after": 107
- },
- {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. The served C is malformed (else-if with stray braces, sp8 declared in one branch only). Start from the saved best rev 53d126a88a1833bcb412 (score 1286). Next step: keep the sp8 spill as a plain f32 local assigned in the else branch, and check the f32 compare structure against the target's zero constant in $f2 and the 0x20 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088897.249161,
-  "score_before": 1286,
-  "score_after": 1286
  },
  {
   "function": "resetRdpDisplayState",
@@ -94770,15 +94638,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9d862833058f9e5afa101fdb552d19c12ae629db725540a1afca7a8604667c8f"
  },
  {
-  "function": "approxAtan2",
-  "text": "Not matched. Clean rewrite compiled at 2601 (worse than saved best 1286). The extra f32 sp8 local and ternary abs cause an $f20 callee-saved spill (addiu -0x10, sdc1 $f20) that the target lacks; target is a 0x20 frame with $f2 as the shared zero. Further compiles here are unlikely to close the gap at this effort level. Next step: start from saved best e34167f1276215a7b769 (score 1286); keep sp8 as a plain f32 local assigned only in the else branch; share one zero register across sign/zero compares; do not introduce a separate f20 temporary.",
-  "by": "claude-haiku-61",
-  "created_at": 1797268828.40665,
-  "score_before": 2501,
-  "score_after": 2501,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
- },
- {
   "function": "resetRdpDisplayState",
   "text": "Stalled on frame size. Target frame is 0x30 (ra at 0x14, osVirtualToPhysical result's dl pointer spilled at 0x1C, nothing else visible in 0x18..0x2c). Clean straightforward C (dl/sp1C locals, no pad) scores 637 and gives a 0x20 frame; the saved best (rev 2facf96802cb6d554c06, score 200) has the same frame problem. Adding unused pads does not change the frame (compiler drops them). Untested idea: a live-across-call local that is larger than one word (e.g. a small local array or struct that is used after the call) is needed to push the frame to 0x30. Compile server was very slow this session (compile_and_diff took 7+ min, project_info needed retries).\nclean dl/sp1C version and padding locals\nscore 637, still 0x20 frame",
   "by": "claude-haiku-61",
@@ -100001,14 +99860,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a18aff396da00008ffa15681fe9f5da201f867d4da5d67dcf2d5d2af0cbaa41d"
  },
  {
-  "function": "approxAtan2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile this session. The served draft is malformed (else-if with stray braces, sp8 declared in only one branch). Previous best 1286 (rev 53d126a88a1833bcb412). A clean rewrite scored 2601: the extra f32 local and ternary abs cause an $f20 callee-saved spill the target lacks. Next step: start from the saved best, keep the sp8 spill as a plain f32 local assigned in the else branch, and check the f32 compare structure.",
-  "by": "claude-haiku-61",
-  "created_at": 1797351297.35738,
-  "score_before": 1286,
-  "score_after": 1286
- },
- {
   "function": "resetRdpDisplayState",
   "text": "Not matched. Clean rewrite with dl pointer and sp1C local (sp1C = gDisplayListPtr for the osVirtualToPhysical result) scores 452 (rev 911d23caedcf), worse than saved best 200 (rev 2facf96802cb). Body is about 94% right. Remaining diffs: target frame is 0x30 (ours 0x20) and the constant loads are scheduled in a different order, so the register and order rows follow from the frame. Next step: from the saved best, test a local that is live across the jal (the 0x1c spill) plus one more 4-byte local to reach 0x30, and check the dl[0]/dl[1] constant order inside the if branch.",
   "by": "claude-haiku-61",
@@ -102294,15 +102145,6 @@
   "created_at": 1797379553.085296,
   "score_before": 470,
   "score_after": 470
- },
- {
-  "function": "approxAtan2",
-  "text": "Not matched. Saved best stays 1286 (rev e34167f1276215a7b769). Tried this session: (1) rev ad6e09b47d5b20aae200 (same C as saved best), 1286; try_local_repairs with scratch_role_reuse, parameter_carriers, dead_copy_source had no applicable repair. (2) rev 16bc653b8601a20ac9cd, a rewrite with ax/ay locals, plain f32 sp8 and an `else if`, scored 2321: the new locals push a 0x30 frame with sdc1 $f20 spill, which the target (0x20 frame, $f2 as shared zero, swc1 sp4/sp8 at 4($sp)) lacks. Both untried routes that keep the target's frame are the ones with the f20 problem. Not worth more compiles at this effort. Next step: start from the saved best (1286) and test whether the target's `return 0.0f` branch jumps to the common epilogue (b .L138) by moving the zero test after the abs computation, keeping only two f32 locals.",
-  "by": "claude-haiku-61",
-  "created_at": 1797379583.412787,
-  "score_before": 2501,
-  "score_after": 1286,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
   "function": "resetRdpDisplayState",
@@ -106696,15 +106538,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a18aff396da00008ffa15681fe9f5da201f867d4da5d67dcf2d5d2af0cbaa41d"
  },
  {
-  "function": "approxAtan2",
-  "text": "Best 551 (rev c7de01dbf2c177d47a40; saved 1286 originally). Not matched. Key changes: sp4/sp8 declared `volatile f32` (forces the target's stack spills); a leading `volatile s32 sp0` shifts them to 4/8 offsets. Remaining diff is frame size: target addiu sp,-0x20 (ours -0x10); and the target's sp4 at 4($sp) / sp8 at 8($sp) while the stores in ours alternate between 4 and 8. Tried and worse: volatile s32 sp0[4] (572, frame 0x18); volatile s32 pad[4] after sp8 (no effect, 572). Register allocation still differs ($f2 vs $f18 for the zero/|arg0| path). Next step: try a volatile f32 sp0 placeholder of 8 bytes (s32 sp0[2]) or declare sp8 before sp4 to swap slot order, then check the frame. Not tried: try_local_repairs(compare=true) on this revision.",
-  "by": "claude-haiku-61",
-  "created_at": 1797398179.120302,
-  "score_before": 1286,
-  "score_after": 551,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
- },
- {
   "function": "updateSlotTrajectories",
   "text": "Best stays 327 (rev 2a106c8af736a6beef54). Not matched. Finding from the asm: the expression after the loop's `sp58[14]` uses the constant 2.0f (lui $at,0x4000; mtc1 into $fs0 after the add.s that consumes arg2), not a2f. So `(a2f * m138C * temp*temp)` should be `(2.0f * m138C * temp * temp)`. But that edit alone scored 1552 (rev d89a28320a318525da05), because arg2 is no longer kept in callee-saved $f20: the target does `mtc1 $a2,$f20` at entry, `sdc1 $f20,0x18($sp)`, and the frame is 0x98 with sp58 at 0x58 and s-regs from 0x20. Ours reloads arg2 from 0xa0($sp) and has frame 0xa0. Next step: combine the 2.0f constant with a version where arg2 is held in $f20 across math_mtx4Identity (e.g. a2f assigned before the call, consumed only after it), then fix the frame. Not tried: combining 2.0f with the 327 argument_home_slot variant.",
   "by": "claude-haiku-61",
@@ -106978,15 +106811,6 @@
   "score_before": 1793,
   "score_after": 1793,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:790b8860aa0f48421917170f6808ba24d3ec3d476d44632c89a5ad2842ec9712"
- },
- {
-  "function": "approxAtan2",
-  "text": "Best is 551 (93%), revision 7632dbe58e6dcd8be278 (the saved C plus an unused volatile f32 sp12 that didn't change the score). Remaining diffs: frame is 0x10 in ours vs 0x20 in target, and the target's spills are at 4($sp) for sp4 and 8($sp) for sp8, while ours swap them. Also the target has the zero constant in $f2 where ours uses $f18, and arg0's sign-flip uses $f16 where ours uses $f2. Tried this session: adding a volatile f32 sp12 (no change). Next step: try a sp12 that is used (not unused), or move sp0 to after sp8, to get the 0x20 frame and fix the 4/8 slot order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797399135.287364,
-  "score_before": 551,
-  "score_after": 551,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
   "function": "updateSlotTrajectories",
@@ -110003,15 +109827,6 @@
   "score_before": 3749,
   "score_after": 3654,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5d496e214061faa8e12d9c0bdafad1fba68e00cc341ce7373956c8f2651bd80"
- },
- {
-  "function": "approxAtan2",
-  "text": "claude-haiku-61 (low effort): still 551 (93.1%). Candidate rev c7de01dbf2c177d47a40 (or 83b77c7f55d92d4ec001 with an unused `volatile s32 sp12[2]`, same score, not a useful change). Remaining diff: target frame 0x20 vs ours 0x10, and `mtc1 $zero` goes to $f2 in target vs $f18 in ours. try_local_repairs(stack_padding, spill_normalization) had no untried repairs. Unused locals do not change the frame in IDO. Next step: make the frame grow by a value that is really used (e.g. a second live volatile temp written and read), or inline the products into the store expressions as in the past exact repair #51539608460, then recheck the sp4/sp8 offsets.",
-  "by": "claude-haiku-61",
-  "created_at": 1797409607.745886,
-  "score_before": 551,
-  "score_after": 551,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
   "function": "initSpriteRenderState",
@@ -113122,15 +112937,6 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a18aff396da00008ffa15681fe9f5da201f867d4da5d67dcf2d5d2af0cbaa41d"
- },
- {
-  "function": "approxAtan2",
-  "text": "Session 4 (claude-haiku-61): not matched; best improved 551 -> 549, revision 2712bd39c85895ce15e8. The volatile s32 sp0b[4] pad gives the target's 0x20 frame. Remaining diff is register allocation only: target keeps 0.0f in $f2 and the negated value in $f16; ours uses $f18 for zero and $f2 for the negation. Tried: try_local_repairs families (scratch_role_reuse declined because volatile access must stay; parameter_carriers, dead_copy_source found nothing); a named zero temp (revision 211e679f38dccce43024): same 549, no effect. Next step: restructure the abs-value computation so the negated copies go through a separate f32 temp before the compare, to push the sign-flip into $f16.\nvolatile s32 sp0b[4] frame pad; named zero temp; scratch_role_reuse, parameter_carriers repairs\nscore 551 -> 549; frame matches, register allocation still differs",
-  "by": "claude-haiku-61",
-  "created_at": 1797422003.080006,
-  "score_before": 551,
-  "score_after": 549,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  },
  {
   "function": "resetRdpDisplayState",
@@ -123039,24 +122845,6 @@
   "score_after": 0
  },
  {
-  "function": "approxAtan2",
-  "text": "Improved 549 -> 155 (rev 8c496f80985633d6c7b3, 98.0% match, 80/80 exact insns, 0 stack/order/extra/missing diffs) under default ido-7.1 -O2 -mips2. Changes: (1) declare volatile f32 sp8 before sp4 so sp4 is at 4($sp) and sp8 at 8($sp); (2) read ratio = sp4 right after sp4 = var_ft4_2 / var_fv0 so lwc1 $f18, 4($sp) fills the bc1f delay slot and swc1 $f4, 4($sp) fills the c.lt.s hazard slot; (3) combine var_ft4 = (sp4 * sPiOver4F32) + ((sAtan2CorrectionCoeffF32 * sp8) * ratio) and commute sAtan2HalfPiNegSideF32 + var_ft4. Remaining diff is purely a 31-row 3-cycle of ($f2, $f16, $f18): target allocates 0.0f->$f2, var_ft4_2/var_ft4->$f16, temp_ft5/ratio->$f18; ours allocates var_ft4_2/var_ft4->$f2, temp_ft5/ratio->$f16, 0.0f->$f18. Tested and ruled out: ido-5.3 (155), ido-5.3-cxx (155), ido-7.1-ncc (157), ido-6.0-tables4 (255, missing nop), -O3 (155), -g3 (450), -float (155), -G 8 (1370), -cckr (13351), clean no-volatile across all 5 IDO toolchains (3755-3855, 0.0f rematerialized 8x), register/local zero, merging var_ft4_2/var_ft4 and temp_ft5/ratio, ABS((var_ft4_2 - var_fv0) > 0.0f) (155, confirms macro), float literals (155), comparison/branch flips, volatile arrays/ptrs, and prove_chain.py (120 general + 7 targeted float/IDO children). Next step: investigate why IDO uopt gives 0.0f higher coloring priority than var_ft4_2 and temp_ft5/ratio (or whether a non-volatile C construct produces the 0x20 frame and 4/8($sp) spills while freeing 0.0f to take $f2).",
-  "by": "manual-e03b8b508d8a4334",
-  "created_at": 1797862382.206192,
-  "score_before": 549,
-  "score_after": 155,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
- },
- {
-  "function": "approxAtan2",
-  "text": "Improved 549 -> 155 (80/80 exact insns); blocked on pure ($f2, $f16, $f18) 3-cycle where IDO uopt allocates rematerializable 0.0f last ($f18) instead of $f2.",
-  "by": "manual-e03b8b508d8a4334",
-  "created_at": 1797862396.203542,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
- },
- {
   "function": "bootMainThread",
   "text": "Re-verified placement blocker (IDO 7.1 dead-epilogue 32-byte alignment, docs/learnings/finding/ido-infinite-loop-epilogue-alignment.md). Faithful 3-arg C matches 61/61 instructions under ido-7.1 -O2 differing only by 7 extra alignment nops (score 700). Current predecessor status back to 0x80230F60 (0 mod 32): func_80230F60..main are matched, gameThreadEntry is matched, but func_80231268 (796B, open, 2185) and func_80231584 (172B, open, 100) remain open; additionally reaching 0x80230F60 needs 8 predecessors (9 functions total), exceeding predecessor_context.MAX_FUNCTIONS=8. Once func_80231268 is matched, func_80231584 (7 functions back) can match via predecessor_context, and raising MAX_FUNCTIONS to 9 will unblock bootMainThread.",
   "by": "manual-e4301fb186e5442b",
@@ -132017,5 +131805,217 @@
   "created_at": 1797421610.234026,
   "score_before": 4486,
   "score_after": 4486
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session; released unanalysed. Draft is an atan2-style float function (abs values, swap when |y|<|x|, ratio sp4 = min/max, polynomial with constants D_80253F5C..F6C, sign fixes by arg1/arg0). The candidate has a broken local (__repair_sp8_1 vs sp8 declared inside a block). Next step: rewrite with plain locals and check the constant order in the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796649143.981905,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session stopping on low effort setting. Saved C is an unfinished atan2-style draft with a broken local (__repair_sp8_1 declared outside the block that assigns sp8) and undefined constants. Next step: rewrite with plain locals, declare D_80253F5C..F6C as f32 externs, and compare the polynomial order against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694697.165118,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Saved draft is an atan2-style float function with a broken local (__repair_sp8_1 declared outside the block that assigns sp8) and undefined externs D_80253F5C..F6C. Next step: declare those as f32 externs, use one plain local for the difference, and compare the polynomial order against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786886.778253,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "Function is atan2-like: returns 0 if both args 0; a=|arg1|, b=|arg0|; swap if a<b (v0 flag); sp4=b/a; sp8=+/-(b-a) via a compare branch; ft4=sp4*D5C + (D60*sp8)*sp4; if arg1>=0 {if v0: ft4=D64-ft4} else {v0 ? ft4+=D68 : ft4=D6C-ft4}; return arg0>=0 ? ft4 : -ft4. Logic is confirmed from asm, but my clean C (plain locals, b57790bf832b86064399) scores 3660: target has `addiu sp,-0x20` and spills sp4/sp8 to 0x4(sp)/0x8(sp), mine has no frame. Variants adding pad locals (f32 pad) gave no change; `f32 sp4[2]` fails to compile (sp4 not lvalue). Next step: keep sp4/sp8 live across the branch merge so IDO spills them, e.g. move the sp8 computation into the two branch blocks as separate locals, or try an s32/union trick to force memory; the saved best (1286) draft has a broken __repair local, so it is not a good base.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813778.1059961,
+  "score_before": 3635,
+  "score_after": 3635,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session budget nearly used). Per prior handoffs: atan2-like f32 function; saved draft has broken __repair_sp8_1 local and undefined externs D_80253F5C..F6C (declare as f32, already done in candidate header). Target frame 0x20 with sp4/sp8 spilled; clean rewrite scored 3660, so the spill layout is the open issue. Next step: write sp4 and sp8 as explicit f32 locals declared in the order the spills appear (sp4 at lower address), compile once, and check the stack offsets with the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838304.6070058,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "Not matched. Target: atan2-like, frame 0x20, sp4 and sp8 spilled via swc1 to 0x4($sp)/0x8($sp) (sp8 reloaded later as lwc1 $ft5). Plain-local rewrite (a/b/swapped, ternary sp8) scored 3855 (worse than saved best 1286). Compiler emits separate constant-zero mtc1 per compare, so the zero-compare structure differs; the saved 1286 candidate (rev 53d126a88a1833bcb412) is the best base. Next step: on rev 53d126a88a1833bcb412, try declaring sp4 and sp8 as plain f32 locals assigned in the asm order (sp4 spill before the branch on v0), and use a single shared f32 zero local so one mtc1 feeds all compares.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842435.925364,
+  "score_before": 3635,
+  "score_after": 3635,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Ran try_local_repairs on saved best rev 53d126a88a1833bcb412 (score 1286, the best base). 6 families judged: signedness 1286 (equal), branch_orientation 2131, split_scalar_lifetime 3155, declaration_scope_hoist 1295, default_into_else 1696, default_into_then 1891. None improves. Remaining mismatch: first row is mtc1 $zero into $f2 in target vs $f18 in candidate (zero constant register allocation), plus the sp8 spill layout. Next step: try a version where the zero constant is written as a literal in the compare (e.g. compare against 0.0f inline with arg1 > 0.0f ordering), or use compiler_experiments on the 1286 revision to test whether the sp8 store must come before the swap branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854069.337976,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Keep the saved best (rev 53d126a88a18, score 1286); the current machine-draft candidate has broken extern names (D_8025xxxx undefined) and a malformed else-if, so do not start from it. Untested next step: from rev 53d126a88a18, keep the sp8 spill as a plain f32 local assigned in the else branch and check the zero-compare structure (separate constant-zero mtc1 per compare).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797008926.0762088,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session turn budget nearly used). Start from saved best rev 53d126a88a1833bcb412 (score 1286), not the current machine-draft candidate (undefined D_ names, malformed else-if). Untested next step: keep the sp8 spill as a plain f32 local assigned in the else branch, and check the f32 atan2-style compare structure against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797016945.042346,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "Not matched. Clean rewrite (rev 4ea058d6100366978f74, a/b abs with swap, sp4=b/a, sp8 = +-(b-a), res = sp4*pi/4 + coeff*sp8*sp4, sign fixups) scores 3855: IDO does not CSE the 0.0f constant (one mtc1 $zero per compare in mine vs one in target) and my version has no 0x20 stack frame, while target spills sp4 to 4($sp) and sp8 to 8($sp) and has addiu $sp,-0x20. Also target's abs for arg1 is computed as `0 < arg1` with zero in a register. Saved best 1286 (rev 53d126a88a18) is a different, closer structure: start from it, not from the machine-draft candidate (undefined D_ names). Next step: from the saved best, make sp4 and sp8 live across the branches in a way that forces the 0x20 frame (e.g. the else-branch sp8 as a plain local assigned in both arms, or a volatile-free address-taken local), and check the constant-zero CSE by comparing against 0.0f via a single local `f32 zero = 0.0f;`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018355.73764,
+  "score_before": 3635,
+  "score_after": 3635,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context budget used up after two claims). Start from saved best (rev 53d126a88a1833bcb412, score 1286) rather than the machine draft (undefined D_ names, malformed else-if). Untested next step: keep the sp8 spill as a plain f32 local assigned in the else branch and check the f32 compare structure against the target's abs/swap sequence.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030229.653441,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (context budget). Handoff from prior notes: start from saved best rev 53d126a88a1833bcb412 (score 1286), not the machine draft (undefined D_ names, malformed else-if). Target spills sp4 to 4($sp) and sp8 to 8($sp) with addiu $sp,-0x20; the sp8 spill should be a plain f32 local assigned in the else branch. Next step: keep sp8 as a plain f32 local in both branches and check the 0.0f compare structure (IDO does not CSE the 0.0f constant, one mtc1 $zero per compare).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797035526.257056,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; session budget nearly used. Start from saved best rev 53d126a88a1833bcb412 (score 1286), not the current draft (undefined/malformed else-if). Next step: keep the sp8 spill as a plain f32 local assigned in the else branch, then check the f32 compare structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797036858.171693,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). Saved best rev 53d126a88a1833bcb412 (score 1286) per prior handoff; the current candidate is malformed (else-if with stray braces, undeclared sp8 in one branch). Next step: start from saved best, keep the sp8 spill as a plain f32 local assigned in the else branch, then check the f32 compare structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077368.6801128,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "Not matched; session budget nearly used. Saved best rev 53d126a88a1833bcb412 (score 1286) is still the best and was not reverified. My clean rewrite (rev 3788b04aa993ebd7e643, score 2501) uses a ternary abs and an unconditional sp8 local, which adds a 0x10 frame with a sdc1 $f20 spill the target does not have (target has a 0x20 frame, no f20 use, and the zero constant in $f2). Next step: from saved best, keep the sp8 spill as a plain f32 local, avoid the f20 spill by keeping values in f2/f0, and match the c.lt.s operand order (c.lt.s $f2,$f14 with the zero in $f2).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087953.6124082,
+  "score_before": 3635,
+  "score_after": 2501,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. The served C is malformed (else-if with stray braces, sp8 declared in one branch only). Start from the saved best rev 53d126a88a1833bcb412 (score 1286). Next step: keep the sp8 spill as a plain f32 local assigned in the else branch, and check the f32 compare structure against the target's zero constant in $f2 and the 0x20 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088897.249161,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "Not matched. Clean rewrite compiled at 2601 (worse than saved best 1286). The extra f32 sp8 local and ternary abs cause an $f20 callee-saved spill (addiu -0x10, sdc1 $f20) that the target lacks; target is a 0x20 frame with $f2 as the shared zero. Further compiles here are unlikely to close the gap at this effort level. Next step: start from saved best e34167f1276215a7b769 (score 1286); keep sp8 as a plain f32 local assigned only in the else branch; share one zero register across sign/zero compares; do not introduce a separate f20 temporary.",
+  "by": "claude-haiku-61",
+  "created_at": 1797268828.40665,
+  "score_before": 2501,
+  "score_after": 2501,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
+ },
+ {
+  "function": "approxAtan2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile this session. The served draft is malformed (else-if with stray braces, sp8 declared in only one branch). Previous best 1286 (rev 53d126a88a1833bcb412). A clean rewrite scored 2601: the extra f32 local and ternary abs cause an $f20 callee-saved spill the target lacks. Next step: start from the saved best, keep the sp8 spill as a plain f32 local assigned in the else branch, and check the f32 compare structure.",
+  "by": "claude-haiku-61",
+  "created_at": 1797351297.35738,
+  "score_before": 1286,
+  "score_after": 1286
+ },
+ {
+  "function": "approxAtan2",
+  "text": "Not matched. Saved best stays 1286 (rev e34167f1276215a7b769). Tried this session: (1) rev ad6e09b47d5b20aae200 (same C as saved best), 1286; try_local_repairs with scratch_role_reuse, parameter_carriers, dead_copy_source had no applicable repair. (2) rev 16bc653b8601a20ac9cd, a rewrite with ax/ay locals, plain f32 sp8 and an `else if`, scored 2321: the new locals push a 0x30 frame with sdc1 $f20 spill, which the target (0x20 frame, $f2 as shared zero, swc1 sp4/sp8 at 4($sp)) lacks. Both untried routes that keep the target's frame are the ones with the f20 problem. Not worth more compiles at this effort. Next step: start from the saved best (1286) and test whether the target's `return 0.0f` branch jumps to the common epilogue (b .L138) by moving the zero test after the abs computation, keeping only two f32 locals.",
+  "by": "claude-haiku-61",
+  "created_at": 1797379583.412787,
+  "score_before": 2501,
+  "score_after": 1286,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
+ },
+ {
+  "function": "approxAtan2",
+  "text": "Best 551 (rev c7de01dbf2c177d47a40; saved 1286 originally). Not matched. Key changes: sp4/sp8 declared `volatile f32` (forces the target's stack spills); a leading `volatile s32 sp0` shifts them to 4/8 offsets. Remaining diff is frame size: target addiu sp,-0x20 (ours -0x10); and the target's sp4 at 4($sp) / sp8 at 8($sp) while the stores in ours alternate between 4 and 8. Tried and worse: volatile s32 sp0[4] (572, frame 0x18); volatile s32 pad[4] after sp8 (no effect, 572). Register allocation still differs ($f2 vs $f18 for the zero/|arg0| path). Next step: try a volatile f32 sp0 placeholder of 8 bytes (s32 sp0[2]) or declare sp8 before sp4 to swap slot order, then check the frame. Not tried: try_local_repairs(compare=true) on this revision.",
+  "by": "claude-haiku-61",
+  "created_at": 1797398179.120302,
+  "score_before": 1286,
+  "score_after": 551,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
+ },
+ {
+  "function": "approxAtan2",
+  "text": "Best is 551 (93%), revision 7632dbe58e6dcd8be278 (the saved C plus an unused volatile f32 sp12 that didn't change the score). Remaining diffs: frame is 0x10 in ours vs 0x20 in target, and the target's spills are at 4($sp) for sp4 and 8($sp) for sp8, while ours swap them. Also the target has the zero constant in $f2 where ours uses $f18, and arg0's sign-flip uses $f16 where ours uses $f2. Tried this session: adding a volatile f32 sp12 (no change). Next step: try a sp12 that is used (not unused), or move sp0 to after sp8, to get the 0x20 frame and fix the 4/8 slot order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399135.287364,
+  "score_before": 551,
+  "score_after": 551,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
+ },
+ {
+  "function": "approxAtan2",
+  "text": "claude-haiku-61 (low effort): still 551 (93.1%). Candidate rev c7de01dbf2c177d47a40 (or 83b77c7f55d92d4ec001 with an unused `volatile s32 sp12[2]`, same score, not a useful change). Remaining diff: target frame 0x20 vs ours 0x10, and `mtc1 $zero` goes to $f2 in target vs $f18 in ours. try_local_repairs(stack_padding, spill_normalization) had no untried repairs. Unused locals do not change the frame in IDO. Next step: make the frame grow by a value that is really used (e.g. a second live volatile temp written and read), or inline the products into the store expressions as in the past exact repair #51539608460, then recheck the sp4/sp8 offsets.",
+  "by": "claude-haiku-61",
+  "created_at": 1797409607.745886,
+  "score_before": 551,
+  "score_after": 551,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
+ },
+ {
+  "function": "approxAtan2",
+  "text": "Session 4 (claude-haiku-61): not matched; best improved 551 -> 549, revision 2712bd39c85895ce15e8. The volatile s32 sp0b[4] pad gives the target's 0x20 frame. Remaining diff is register allocation only: target keeps 0.0f in $f2 and the negated value in $f16; ours uses $f18 for zero and $f2 for the negation. Tried: try_local_repairs families (scratch_role_reuse declined because volatile access must stay; parameter_carriers, dead_copy_source found nothing); a named zero temp (revision 211e679f38dccce43024): same 549, no effect. Next step: restructure the abs-value computation so the negated copies go through a separate f32 temp before the compare, to push the sign-flip into $f16.\nvolatile s32 sp0b[4] frame pad; named zero temp; scratch_role_reuse, parameter_carriers repairs\nscore 551 -> 549; frame matches, register allocation still differs",
+  "by": "claude-haiku-61",
+  "created_at": 1797422003.080006,
+  "score_before": 551,
+  "score_after": 549,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
+ },
+ {
+  "function": "approxAtan2",
+  "text": "Improved 549 -> 155 (rev 8c496f80985633d6c7b3, 98.0% match, 80/80 exact insns, 0 stack/order/extra/missing diffs) under default ido-7.1 -O2 -mips2. Changes: (1) declare volatile f32 sp8 before sp4 so sp4 is at 4($sp) and sp8 at 8($sp); (2) read ratio = sp4 right after sp4 = var_ft4_2 / var_fv0 so lwc1 $f18, 4($sp) fills the bc1f delay slot and swc1 $f4, 4($sp) fills the c.lt.s hazard slot; (3) combine var_ft4 = (sp4 * sPiOver4F32) + ((sAtan2CorrectionCoeffF32 * sp8) * ratio) and commute sAtan2HalfPiNegSideF32 + var_ft4. Remaining diff is purely a 31-row 3-cycle of ($f2, $f16, $f18): target allocates 0.0f->$f2, var_ft4_2/var_ft4->$f16, temp_ft5/ratio->$f18; ours allocates var_ft4_2/var_ft4->$f2, temp_ft5/ratio->$f16, 0.0f->$f18. Tested and ruled out: ido-5.3 (155), ido-5.3-cxx (155), ido-7.1-ncc (157), ido-6.0-tables4 (255, missing nop), -O3 (155), -g3 (450), -float (155), -G 8 (1370), -cckr (13351), clean no-volatile across all 5 IDO toolchains (3755-3855, 0.0f rematerialized 8x), register/local zero, merging var_ft4_2/var_ft4 and temp_ft5/ratio, ABS((var_ft4_2 - var_fv0) > 0.0f) (155, confirms macro), float literals (155), comparison/branch flips, volatile arrays/ptrs, and prove_chain.py (120 general + 7 targeted float/IDO children). Next step: investigate why IDO uopt gives 0.0f higher coloring priority than var_ft4_2 and temp_ft5/ratio (or whether a non-volatile C construct produces the 0x20 frame and 4/8($sp) spills while freeing 0.0f to take $f2).",
+  "by": "manual-e03b8b508d8a4334",
+  "created_at": 1797862382.206192,
+  "score_before": 549,
+  "score_after": 155,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
+ },
+ {
+  "function": "approxAtan2",
+  "text": "Improved 549 -> 155 (80/80 exact insns); blocked on pure ($f2, $f16, $f18) 3-cycle where IDO uopt allocates rematerializable 0.0f last ($f18) instead of $f2.",
+  "by": "manual-e03b8b508d8a4334",
+  "created_at": 1797862396.203542,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:6d50b16ff3a9c78c3b01af4fc02e86ad6b0d016c1cb6abcdf6e847b6282cdbb2"
  }
 ]
