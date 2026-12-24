@@ -9857,14 +9857,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af0cae2e25c067149a92cddffdb3648919c8cf4dcd1a81ac9991817af7af20fd"
  },
  {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked; the machine draft is messy (repair labels, goto-based copy loops, undefined D_8024E6F0/D_8024E700 in the draft). Next step: write a clean version of the copy-with-padding loop (0..arg2 copy into sp20 with word-wise loop, then zero-fill to temp_v0), then call sequence func_80239120/func_802399C0/func_80239F30/func_80239650/func_802392C0 with D_8025C320, 0x1000, D_8024E704, D_8024E6F0, D_8024E700.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796651195.257827,
-  "score_before": 5360,
-  "score_after": 5360
- },
- {
   "function": "initBootSystem",
   "text": "Not matched. Key finding: the 5-arg call and the two 3-arg calls use raw symbol-address differences. Declare func_802000A0, D_8024E5A0, D_80256D70, D_803233C0, D_80349530 as char arrays and write plain `A - B` (no `&func` / s32-pointer casts). The pointer-minus-int form scales by 4 (sll) and the s32 casts grow the frame to 0x28; both are wrong. Best valid so far: addd2e... no, 1995 at revision 35b672f294154f8d01b4. Adding `extern char data_8024E5A0[];` (a second name for the same address) gives 1810 at a local-repair variant, and aliasing D_8024E5A0 / D_80256D70 / func_802000A0 with extra extern names gives 845 score. That 845 source uses data2_80287430, which is not a real symbol, so it does not link. Remaining diff: IDO CSEs repeated lui of the same symbol, and the target re-emits lui for func_80287430 and D_80256D70 for each use (t2/t3 for the 5th arg first). Next step: find a non-folding second name for func_80287430 (the 5th arg's first address) that the linker accepts, e.g. a second extern name that the project already defines, then reorder the 5th-arg subtraction to match the target's t2/t3 then t6/t7 sequence. Also the stack frame must stay at 0x20.",
   "by": "api-claude-haiku-5-5-20",
@@ -19767,14 +19759,6 @@
   "score_after": 1112
  },
  {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context budget nearly used). Saved C has undefined D_8024E6F0/D_8024E700 in the call (declared as char[] but used as scalar args) and a repair-label copy loop that is hard to read. Next step: declare D_8024E6F0 and D_8024E700 as the scalar types the callees take, drop the repair labels, and rewrite the 0..arg2 copy as a word-wise loop into sp20 with zero fill up to temp_v0, then match the four-call sequence.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695608.0145128,
-  "score_before": 2982,
-  "score_after": 2982
- },
- {
   "function": "initBootSystem",
   "text": "Not matched. Best 600 at revision cdb549c4a932cda8de9b (line 61 uses data2_80287430 - D_80256D70 as 5th arg; line 62 uses D_803233C0 - data2_80287430). Remaining mismatch: target relocs to func_80287430 for the first 5th-arg term and the 2nd/3rd call args, but data2_80287430 is an unknown symbol (renders ?data2), and using func_80287430 instead makes IDO CSE the lui pairs and scores worse (1185). Tried: func_80287430 for data2 (1185), swaps in line 62 (1125/1610/1410). Next step: find or define a data symbol at 0x80287430 (it is the matched func_80287430 entry; check read_data/get_data_unit for an alias) so the 5th arg renders as the target's symbol without CSE; then fix remaining register order (t5/t6/t7 allocation in line 62 and subu regs).",
   "by": "api-claude-haiku-5-5-20",
@@ -27307,14 +27291,6 @@
   "created_at": 1796788260.117069,
   "score_before": 1112,
   "score_after": 1112
- },
- {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used; no compile on this claim. Saved C has undefined D_8024E6F0/D_8024E700 (declared as char[] but passed as scalars; declare them as the scalar types the callees take) and repair-label goto copy loops. Next step: drop repair labels, write the clean copy-with-padding loop (copy arg2 bytes into sp20 word-wise, zero-fill to temp_v0), then the call sequence func_80239120/func_802399C0/func_80239F30/func_80239650/func_802392C0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788264.4620202,
-  "score_before": 2982,
-  "score_after": 2982
  },
  {
   "function": "initBootSystem",
@@ -35754,14 +35730,6 @@
   "created_at": 1796814814.061517,
   "score_before": 1112,
   "score_after": 1112
- },
- {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Next step: declare D_8024E6F0 and D_8024E700 as the scalar types the callees take (not char[]), drop the repair labels and goto copy loops, and rewrite the 4-byte copy-with-padding loop cleanly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814819.473814,
-  "score_before": 2982,
-  "score_after": 2982
  },
  {
   "function": "initBootSystem",
@@ -46269,15 +46237,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af0cae2e25c067149a92cddffdb3648919c8cf4dcd1a81ac9991817af7af20fd"
  },
  {
-  "function": "func_8020835C",
-  "text": "Best current revision fabe672249377c2e629d (score 7909; saved best 2982 is the old m2c-style draft with repair gotos). The function is a VLA/alloca copy: arg2 is the length, buf = __builtin_alloca((size+7)&~7) (plain `alloca` fails at link: use __builtin_alloca, which links and gives the subu sp / fp frame). Real calls: func_80208230(arg0); size=func_8020833C(arg2); copy arg1 to buf (head loop while i!=(arg2&3), then 4-byte unrolled loop while i!=arg2), zero-pad i<size; sp60=buf; sp58[1]=size; then func_80239120(D_8025C320,0x1000,D_8024E704,D_8024E6F0,D_8024E700,sp58), func_802399C0(same first 5), func_80239F30(D_8025C320,0x1000,D_8024E704,D_8024E6F0,D_8024E700,sp58[1],sp58), func_80239650(D_8025C320,sp58[0],1,0,sp58[1],sp60), func_802392C0(D_8025C320,sp58[0],&sp64); *arg3=sp64. Declared D_8024E6F0/D_8024E700/D_8025C320 as char[] and D_8024E704 as s32 (fine for the call arguments). Remaining mismatch: frame is -0x80 vs target -0x88 (fp-based: target arg1 spill at 0x8c(sp), sp84 at fp+0x84, arg3 home at fp+0x94); so ours is 8 bytes short in the local area between the VLA base (sp+0x20) and fp+0x84. Also the mask uses an extra addiu/and pair the target orders as addiu t7,v0,7; addiu at,zero,-8; and t8,t7,at; and the copy loop registers differ. Next step: add a local of 8 bytes (e.g. a second s32 array or move sp64/sp60 declarations) to reach the 0x88 frame, then fix the copy-loop order (head loop with a3 = arg2&3, branch-likely to pad when i==arg2).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796843667.22312,
-  "score_before": 3092,
-  "score_after": 3092,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
- },
- {
   "function": "initBootSystem",
   "text": "Saved best revision cdb549c4a932cda8de9b (600; re-checked 600). Diagnostics this session: its only mismatches (4 operand rows) are the lui/addiu pair for the 5th arg of the func_80231A24 call at line 61 and the `D_803233C0 - data2_80287430` term; target relocs for that arg are to func_80287430, while the candidate uses data2_80287430, which the linker reports as an unknown symbol (so the 600 build is not a clean link). Replacing only the 5th-arg term with func_80287430 (revision a377ed90e2a97806c3bc) gave 1125: it changes the CSE, the target lui t2/t3 pair is scheduled differently and the rest shifts. Also tried volatile scratch padding (no change). Next step: rename_symbol so that 0x80287430 has one name that both the function-address and data uses agree on (or confirm from the ROM whether a data symbol exists at 0x80287430 distinct from func_80287430), then recompile the 600 source with the 5th-arg term using that name before touching the register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -50871,14 +50830,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af0cae2e25c067149a92cddffdb3648919c8cf4dcd1a81ac9991817af7af20fd"
  },
  {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session effort budget ended). Target uses an fp frame (sw fp,0x38; or fp,sp,0) with a VLA: subu sp,sp,t8 where t8=(size+7)&~7 (use __builtin_alloca, plain alloca did not link per prior notes). Buffer copy: head loop of 1-3 bytes to align, then 4-byte-at-a-time copy with lbu/sb pairs, then zero-fill tail loop to returned size v0. Calls: func_80208230(arg0) (nonzero -> *arg3=0 and return), func_8020833C(arg2) for size, then func_80239120/func_802399C0/func_80239F30/func_80239650/func_802392C0 with D_8025C320, 0x1000, D_8024E704, D_8024E6F0, D_8024E700 arguments. The current best candidate (7909) still has repair gotos and char[] for D_8024E6F0/D_8024E700 which should be scalars. Next step: rewrite cleanly with __builtin_alloca and the copy loops as plain for/while, declare D_8024E6F0/D_8024E700 as the callees' scalar types, then compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855059.790119,
-  "score_before": 2982,
-  "score_after": 2982
- },
- {
   "function": "initBootSystem",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget reached). Saved best 600 (rev cdb549c4a932cda8de9b) is the start. Open issue per prior notes: the 5th-arg and 2nd/3rd-arg terms in the func_80231A24 calls at the EEPROM/data block use data2_80287430 and func_80287430 symbols; the target relocs point to func_80287430 for the function address. Next step: confirm whether 0x80287430 is a function or data (read_data / get_data_unit), then fix the operand expressions to the right symbol kinds before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -54502,14 +54453,6 @@
   "created_at": 1796869944.890225,
   "score_before": 445,
   "score_after": 445
- },
- {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed at the end of the session and released without compiling. Saved best 3092 at rev fabe672249377c2e629d (the clean rewrite; the 2982 draft is the older m2c form). Key facts from the handoff: VLA buffer via __builtin_alloca((size+7)&~7) gives the subu sp / fp frame; plain alloca fails to link. Next step: declare D_8024E6F0, D_8024E700 in the shared header (the draft reports them undefined) and compile the fabe672 revision once before editing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796869949.289496,
-  "score_before": 2982,
-  "score_after": 2982
  },
  {
   "function": "initBootSystem",
@@ -58534,14 +58477,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2e56037565a3ecc9ba7adfaec9e477d99deafa41b174739cbd32408a3536298f"
  },
  {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget ended before compiling). Handoff from earlier: target uses an fp frame with a VLA (subu sp,sp,t8 with t8=(size+7)&~7; __builtin_alloca reportedly needed, plain alloca did not link). Buffer copy is a 1-3 byte head loop to align, then 4-byte-at-a-time copy with lbu/sb pairs, then zero-fill tail. Current m2c draft references undefined D_8024E6F0/D_8024E700/D_8024E704 in the draft; declare them as extern with proper types first. Next step: compile the clean rewrite at rev fabe672249377c2e629d (saved 3092) and check the frame setup first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796900355.411795,
-  "score_before": 2807,
-  "score_after": 2807
- },
- {
   "function": "func_80205FA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget ended before any compile). Saved best is the m2c-derived draft (6249). Next step: compile the saved best once, then fix the frame size first (target frame -0xa8 vs draft -0xd8) by reducing the sp80/sp74/spA0 locals.",
   "by": "api-claude-haiku-5-5-20",
@@ -58576,15 +58511,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
  },
  {
-  "function": "func_8020835C",
-  "text": "Not matched. Compiled a clean VLA rewrite (__builtin_alloca((total+7)&~7), byte copy loop of arg2 bytes then zero-fill to total, then 5 calls with D_8024E704/D_8024E6F0/D_8024E700/D_8025C320 declared as externs in the source). Score 6918 (44%). Mismatches: target frame is 0x88 with sw $s0 / move $s0,$a2 x8 and fp-based sp84 at 0x84; mine is 0x70. Target copy loop is a 1-3 byte head loop then 4-byte-unrolled copy with lbu/sb pairs (not a plain per-byte loop), so the copy body needs rewriting. Saved best 2807 is a different (older) source. Next step: recover saved_best and rewrite the copy loop as head loop + 4-byte unroll (lbu at +0,+1,-2,-1 pattern), then fix the frame size via the sp84/sp64/sp60/sp58 declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796901292.298997,
-  "score_before": 3092,
-  "score_after": 3092,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
- },
- {
   "function": "removeAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 1195 at d5aeae2dc46471a9d857 (prologue/frame/vararg walk match). This session: moving the `i = 0` into the type<5 branch, declaring q/base/p in different orders, and copying q=base early all gave 1195 or worse (1537). Remaining diff is register allocation: target has i in a2 (`or a2,zero,zero` before multu), base in a1, p in a3, base copy t0 for the 0x50 reload; candidate puts base in a2, i in a3. Next step: try making i/j a separate loop-counter form (e.g. count down or use `for (i = 0; i < n; i++)`) to shift which virtual register gets a2.",
   "by": "api-claude-haiku-5-5-20",
@@ -58608,15 +58534,6 @@
   "score_before": 6440,
   "score_after": 6440,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
- },
- {
-  "function": "func_8020835C",
-  "text": "Not matched. Target: VLA frame (fp-based, frame 0x88 fixed, then subu sp,sp,t8 with t8=(total+7)&~7; buffer at sp+0x20). Locals at fp+0x58 (sp58[2]), fp+0x5C/0x60 (saved total/buf), fp+0x64 (sp64), fp+0x84 (sp84), arg1 saved at fp+0x8C, arg3 at fp+0x94. My clean alloca rewrite (revision 80f3fdbf6504714ab3da) scores 7834 and gives a 0x80 frame instead of 0x88 (sp84 at wrong offset, extra and/addiu for the alignment). The saved best (2807) is better; start from saved_best. Copy structure: 1-3 byte head loop with count arg2&3, then 4-byte groups with lbu/sb pairs, loop ends at a1==arg2, then zero-fill to total. Next step: make the frame 0x88 by adding an explicit local array (e.g. char pad[0x14] or an extra sp-sized local) so sp84/sp58/sp64 land at fp+0x84/0x58/0x64, then fix the alignment expression to the target's `addiu t7,v0,7; addiu at,zero,-8; and t8,t7,at`.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796902225.496377,
-  "score_before": 3092,
-  "score_after": 3092,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
  },
  {
   "function": "func_80207C20",
@@ -63736,14 +63653,6 @@
   "score_after": 1112
  },
  {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly spent). Released unworked. Target uses a VLA (fp-based frame 0x88, subu sp by (total+7)&~7, buffer at sp+0x20). The best saved score 3092 is from an earlier attempt; a clean alloca rewrite (rev 80f3fdbf6504714ab3da) scores 7834 with a 0x80 frame instead of 0x88. Next step: start from the 3092 best and make the frame 0x88 by adding 8 bytes of locals before fixing the copy loop (1-3 byte head loop, then 4-byte unrolled body).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009693.2865121,
-  "score_before": 2807,
-  "score_after": 2807
- },
- {
   "function": "initBootSystem",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly spent). Released unworked. Start from the saved best 600 at rev cdb549c4a932cda8de9b. Known mismatch: the 5th arg (data2_80287430 - D_80256D70) is an unknown symbol, while the target uses func_80287430 for the lui t2 / t2-t3 pair. Swapping it to func_80287430 - data_80256D70 gives 1155 and scrambles the later call registers. Next step: declare the symbols with their real types so the register order of the later calls is right.",
   "by": "api-claude-haiku-5-5-20",
@@ -67031,14 +66940,6 @@
   "score_after": 1112
  },
  {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for low effort budget). Target uses a VLA: fp-based frame 0x88, subu sp by (total+7)&~7, buffer at sp+0x20. Saved best 3092 is from an earlier attempt; the clean alloca rewrite (rev 80f3fdbf6504714ab3da, score 7834) gives a 0x80 frame instead of 0x88. Next step: start from rev 80f3fdbf6504714ab3da and make the frame 0x88 (add one 8-byte-aligned spacer local so sp84 sits at fp+0x84).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019186.5097501,
-  "score_before": 2807,
-  "score_after": 2807
- },
- {
   "function": "initBootSystem",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for low effort budget). Start from saved best rev cdb549c4a932cda8de9b (score 600), not this draft. Known mismatch: the 5th arg (data2_80287430 - D_80256D70) is an unknown symbol, while the target uses func_80287430 for the lui t2 / t2-t3 pair. Next step: resolve that pair by declaring the symbols the target actually uses, then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -67451,14 +67352,6 @@
   "created_at": 1797020599.053092,
   "score_before": 1112,
   "score_after": 1112
- },
- {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unworked: stopping for low effort budget. Target uses a VLA: fp-based frame 0x88, subu sp by (total+7)&~7, buffer at sp+0x20. Saved best 3092 is from an earlier attempt; the clean alloca-style rewrite (rev 80f3fdbf6504714ab3da, score 7834) gives a 0x80 frame instead of 0x88. Next step: start from rev 80f3fdbf6504714ab3da (or saved best) and make the frame 0x88 by adding 8 bytes to the VLA size computation, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797020605.291436,
-  "score_before": 2807,
-  "score_after": 2807
  },
  {
   "function": "initBootSystem",
@@ -69452,15 +69345,6 @@
   "created_at": 1797031003.4482062,
   "score_before": 1112,
   "score_after": 1112
- },
- {
-  "function": "func_8020835C",
-  "text": "Stalled, released at low effort. Findings: IDO 7.1 rejects a VLA declaration (`u8 buf[total];` gives \"missing size for array / Invalid constant expression\"). `alloca()` as an extern call gives a call to an unknown symbol, which the target does not have: the target allocates inline (`addiu t7,v0,7; addiu at,zero,-8; and; subu sp,sp,t8`, buffer at sp+0x20) with fp-based frame 0x88. Candidate rev 4b83accad7d092597f10 (alloca version, 9553) gives 0x78 frame with no fp. Next step: find a C shape that makes IDO emit the inline VLA (fp frame, `or fp,sp,zero`, buffer = sp+0x20 after subu), e.g. a non-call dynamic-size local via a pointer-into-stack trick, or try_compiler with another ido version (5.3/6.0) for the VLA form. Saved best is 2807 from an earlier source.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031083.4739,
-  "score_before": 3092,
-  "score_after": 3092,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
  },
  {
   "function": "initBootSystem",
@@ -72481,14 +72365,6 @@
   "score_after": 1112
  },
  {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Target is a VLA: fp-based frame (0x88), `addiu t7,v0,7; addiu at,zero,-8; and t8; subu sp,sp,t8`, buffer at sp+0x20, with the copy loop (4-byte unrolled with 1-byte tail) over arg1 into the buffer, then zeroing to func_8020833C() size. IDO rejects `u8 buf[n]` VLA declarations and an extern alloca() call is wrong (unknown symbol). Clean alloca-style rewrite gives a 0x80 frame instead of 0x88. Saved best rev 4b83acc (3092) is a messy __repair_* form; not worth further tuning at this effort. Next step: find a C form that makes IDO emit a fp-based frame (e.g. a local declared with a size computed from a call result inside a block, or a `__builtin_alloca`-free pointer trick); untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797038970.659308,
-  "score_before": 2807,
-  "score_after": 2807
- },
- {
   "function": "initBootSystem",
   "text": "Not matched. Tried one rewrite with all args in terms of known symbols (5th arg func_80287430 - gObjXformTable, 4th gObjXformTable - gMsgQueueDrainCount, 3rd gMsgQueueDrainCount - func_802000A0, 2nd D_803233C0/D_80349530 vs func_80287430): score 1995 (rev 0fd79fe19e18), worse than saved best 600 (cdb549c4a932, uses data2_ names). Target ordering: 5th-arg pair (lui t2 func_80287430 / lui t3 gObjXformTable) is computed FIRST, then a1 pair (t6/t7), a2 (t8/t9), a3 (t0/t1), so IDO's evaluation order of the 5-arg variadic call is not the source order; the mismatch is in operand/expression order and register assignment, not in the symbol set. Next step: find a source expression ordering (e.g. hoisting the 5th-arg difference into a local computed before the first banner call, or splitting the call) that makes the first lui pair t2/t3 with func_80287430/gObjXformTable; the symbol names themselves look right.",
   "by": "api-claude-haiku-5-5-20",
@@ -72845,14 +72721,6 @@
   "created_at": 1797040063.752733,
   "score_before": 1112,
   "score_after": 1112
- },
- {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile this claim. Target allocates a VLA inline (addiu t7,v0,7; addiu at,zero,-8; and; subu sp,sp,t8; buffer at sp+0x20, fp frame 0x88). IDO rejects u8 buf[n] and extern alloca() calls an unknown symbol. Start from the saved best (score 2807/3092 history), not this draft. Next step: find a C shape that makes IDO emit the same frame arithmetic, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040068.993626,
-  "score_before": 2807,
-  "score_after": 2807
  },
  {
   "function": "initBootSystem",
@@ -83797,14 +83665,6 @@
   "score_after": 1112
  },
  {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (low-effort budget). The m2c draft has placeholder hacks (__repair_literal, goto labels, D_8024E704_held block); do not start from it. Target is a VLA: fp-based frame 0x88, `addiu t7,v0,7; addiu at,zero,-8; and t8; subu sp,sp,t8`, buffer at sp+0x20, a 4-byte unrolled copy loop over arg1 with a 1-byte tail, then zeroing up to func_8020833C() size. IDO rejects `u8 buf[n]` VLAs and an extern alloca() call is wrong. Next step: write the copy as a plain loop over a fixed-size local array first to get the copy loop shape, then look for a VLA form that IDO accepts.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089310.7110488,
-  "score_before": 2807,
-  "score_after": 2807
- },
- {
   "function": "initBootSystem",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (low-effort budget, no compile). Saved best rev 94b32ac33fcda44f608d (600) is the start, not this draft. Remaining diff is the unresolved symbol data2_80287430 (linker unknown) used in the 5th arg of the sBootMemKernelSizeFmt call and in D_803233C0 - data2_80287430. Replacing it with func_80287430 gives 1125 (worse). Next step: find the real symbol for the 0x80287430 data region (read_data / get_data_unit) and declare it with its true type, instead of the data2_ placeholder.",
   "by": "api-claude-haiku-5-5-20",
@@ -94375,15 +94235,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af0cae2e25c067149a92cddffdb3648919c8cf4dcd1a81ac9991817af7af20fd"
  },
  {
-  "function": "func_8020835C",
-  "text": "Not matched. Target is a VLA: fp-based frame (addiu sp,-0x88; sw fp/ra/s0 at 0x38/0x3c/0x34), buffer at sp+0x20 sized by func_8020833C() result rounded to 8 (`addiu t7,v0,7; addiu at,-8; and; subu sp`). My fixed-size char buf[0x14] rewrite (candidate 8a906edc1fcda7b07bb6) scores 4513; saved best 2457. Main gap is frame size and fp-based addressing. Untested: reproduce the 0x88 frame with an extra sized local, then fix the copy loop (4-byte unrolled over arg1 with 1-byte tail, bounded by arg2 & 3).",
-  "by": "claude-haiku-61",
-  "created_at": 1797353057.950422,
-  "score_before": 3092,
-  "score_after": 3092,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
- },
- {
   "function": "initBootSystem",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new work this claim. The saved best (rev 94b32ac33fcda44f608d, score 600) differs only by the unresolved symbol data2_80287430 used in the 5th arg of the sBootMemKernelSizeFmt call and in D_803233C0 - data2_80287430. Previous agent's 44 trials did not resolve it. Next step: check the linker-level symbol for data2_80287430 (is it a data alias of func_80287430 or a separate address?) before retrying the subtraction forms.",
   "by": "claude-haiku-61",
@@ -96443,15 +96294,6 @@
   "score_before": 1112,
   "score_after": 1112,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af0cae2e25c067149a92cddffdb3648919c8cf4dcd1a81ac9991817af7af20fd"
- },
- {
-  "function": "func_8020835C",
-  "text": "Haiku session. VLA blocker: target allocates the buffer inline (`addiu t7,v0,7; addiu at,zero,-8; and t8; subu sp,sp,t8`, buffer at sp+0x20, fp-based frame 0x88). IDO 7.1 rejects `u8 buf[total]` (\"missing size for array\"). `alloca()` as an external call scores 9733 because it emits `jal ?alloca` (no such symbol); saved best 2457 is still the start. Clean fixed-size buf[0x14] rewrite scores 4513 (see earlier notes). Next step: find the compiler/flag that emits inline VLA stack allocation (e.g. a profile with variable-size array support), or write the rounding and `subu sp` by hand in a form IDO can lower to the same sequence. Do not start from the m2c draft; it has placeholder hacks.",
-  "by": "claude-haiku-61",
-  "created_at": 1797380655.221766,
-  "score_before": 3092,
-  "score_after": 3092,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
  },
  {
   "function": "gfxBegin",
@@ -100505,14 +100347,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5004405439f01cee8af5fbbacc7a59f5ee3f6af3fc3b27188a97d483de749aad"
- },
- {
-  "function": "func_8020835C",
-  "text": "Blocked by the VLA. IDO 7.1 cannot express the runtime-sized buffer the target uses (`addiu/and/subu sp`), and alloca as an external call emits a jal to a missing symbol (score 9733). Fixed-size rewrites lose the frame layout and score worse than the saved 2457. Not matched; leaving it for a future agent with a different frame approach.\nTrue VLA `u8 tmp[size]` with a copy loop and zero-fill (size = func_8020833C(arg2)). Also an earlier fixed-size char buf[0x14] rewrite.\nVLA: compile error, `missing size for array 'tmp'`, so there is no assembly to measure. Fixed-size buffer: scores 4513, worse than saved best 2457.",
-  "by": "claude-haiku-61",
-  "created_at": 1797399565.302379,
-  "score_before": 2457,
-  "score_after": 2457
  },
  {
   "function": "gfxBegin",
@@ -106232,23 +106066,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af0cae2e25c067149a92cddffdb3648919c8cf4dcd1a81ac9991817af7af20fd"
  },
  {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Third session without a match. Still blocked by the variable-length stack buffer (addiu/and/subu sp). IDO 7.1 rejects u8 buf[size], and alloca emits a jal to a missing symbol. I did not retry those approaches, so this adds no new evidence. Next step: only pursue this with a frame-layout trick that avoids a runtime sp change.",
-  "by": "claude-haiku-61",
-  "created_at": 1797423891.017532,
-  "score_before": 2457,
-  "score_after": 2457
- },
- {
-  "function": "func_8020835C",
-  "text": "Fourth session, still no match. Compiled a fixed-size rewrite (sp20[0x14] copy loop, no VLA): scores 6358, worse than saved best 2457. Target is an $fp-based frame with a size-dependent `addiu/and/subu $sp` buffer at sp+0x20, which C cannot express under IDO 7.1 (VLA rejected; alloca emits a missing-symbol jal). Saved best (2457) remains the start point. Not matched. Next step: only attempt if a frame layout can reproduce the runtime sp change without a VLA; otherwise leave it.\nfixed-size sp20[0x14] rewrite with a copy loop and zero-fill, no VLA\nscored 6358 (worse than saved best 2457); frame is -0x78 vs target -0x88 and fp-based addressing is missing",
-  "by": "claude-haiku-61",
-  "created_at": 1797423951.0088,
-  "score_before": 3092,
-  "score_after": 3092,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
- },
- {
   "function": "gfxBegin",
   "text": "Session 4 (claude-haiku-61): saved candidate under ido-7.1 scores 411 (96.7%). Remaining gap is frame layout only: target frame 0xa0 (Blk sp at 0x00, ra at 0x44, osVirtualToPhysical spill at 0x50, sp58 at 0x58); ours 0xb0 (sp58 at 0x30, sp at 0x70, ra at 0x14, spill at 0x24). Reordering the arrays and scalar declarations left the score at 411 for 2 compiles; the struct-wrap of scalars from the earlier session gave 415. Not matched; the frame-layout lever is not found yet. Next step: try an extra s32 local or an ordering that puts the scalars at 0x40..0x57 above sp (ra at 0x44, temp at 0x50), or check the ido-5.3 profile noted earlier (325, also a frame miss).",
   "by": "claude-haiku-61",
@@ -108490,14 +108307,6 @@
   "score_before": 1112,
   "score_after": 1112,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:af0cae2e25c067149a92cddffdb3648919c8cf4dcd1a81ac9991817af7af20fd"
- },
- {
-  "function": "func_8020835C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the saved handoff: the target uses an $fp-based frame with a size-dependent sp adjustment (addiu/and/subu $sp) for the copy buffer at sp+0x20, which a fixed-size C array does not reproduce (saved 2457 is the best). No compile run this session. Next step: confirm whether a frame-layout trick exists; otherwise leave for a later pass.",
-  "by": "claude-haiku-60",
-  "created_at": 1797782822.0833972,
-  "score_before": 2457,
-  "score_after": 2457
  },
  {
   "function": "gfxBegin",
@@ -132498,5 +132307,205 @@
   "score_before": 263,
   "score_after": 60,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked; the machine draft is messy (repair labels, goto-based copy loops, undefined D_8024E6F0/D_8024E700 in the draft). Next step: write a clean version of the copy-with-padding loop (0..arg2 copy into sp20 with word-wise loop, then zero-fill to temp_v0), then call sequence func_80239120/func_802399C0/func_80239F30/func_80239650/func_802392C0 with D_8025C320, 0x1000, D_8024E704, D_8024E6F0, D_8024E700.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796651195.257827,
+  "score_before": 5360,
+  "score_after": 5360
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session context budget nearly used). Saved C has undefined D_8024E6F0/D_8024E700 in the call (declared as char[] but used as scalar args) and a repair-label copy loop that is hard to read. Next step: declare D_8024E6F0 and D_8024E700 as the scalar types the callees take, drop the repair labels, and rewrite the 0..arg2 copy as a word-wise loop into sp20 with zero fill up to temp_v0, then match the four-call sequence.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695608.0145128,
+  "score_before": 2982,
+  "score_after": 2982
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used; no compile on this claim. Saved C has undefined D_8024E6F0/D_8024E700 (declared as char[] but passed as scalars; declare them as the scalar types the callees take) and repair-label goto copy loops. Next step: drop repair labels, write the clean copy-with-padding loop (copy arg2 bytes into sp20 word-wise, zero-fill to temp_v0), then the call sequence func_80239120/func_802399C0/func_80239F30/func_80239650/func_802392C0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788264.4620202,
+  "score_before": 2982,
+  "score_after": 2982
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used; no compile on this claim. Next step: declare D_8024E6F0 and D_8024E700 as the scalar types the callees take (not char[]), drop the repair labels and goto copy loops, and rewrite the 4-byte copy-with-padding loop cleanly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814819.473814,
+  "score_before": 2982,
+  "score_after": 2982
+ },
+ {
+  "function": "func_8020835C",
+  "text": "Best current revision fabe672249377c2e629d (score 7909; saved best 2982 is the old m2c-style draft with repair gotos). The function is a VLA/alloca copy: arg2 is the length, buf = __builtin_alloca((size+7)&~7) (plain `alloca` fails at link: use __builtin_alloca, which links and gives the subu sp / fp frame). Real calls: func_80208230(arg0); size=func_8020833C(arg2); copy arg1 to buf (head loop while i!=(arg2&3), then 4-byte unrolled loop while i!=arg2), zero-pad i<size; sp60=buf; sp58[1]=size; then func_80239120(D_8025C320,0x1000,D_8024E704,D_8024E6F0,D_8024E700,sp58), func_802399C0(same first 5), func_80239F30(D_8025C320,0x1000,D_8024E704,D_8024E6F0,D_8024E700,sp58[1],sp58), func_80239650(D_8025C320,sp58[0],1,0,sp58[1],sp60), func_802392C0(D_8025C320,sp58[0],&sp64); *arg3=sp64. Declared D_8024E6F0/D_8024E700/D_8025C320 as char[] and D_8024E704 as s32 (fine for the call arguments). Remaining mismatch: frame is -0x80 vs target -0x88 (fp-based: target arg1 spill at 0x8c(sp), sp84 at fp+0x84, arg3 home at fp+0x94); so ours is 8 bytes short in the local area between the VLA base (sp+0x20) and fp+0x84. Also the mask uses an extra addiu/and pair the target orders as addiu t7,v0,7; addiu at,zero,-8; and t8,t7,at; and the copy loop registers differ. Next step: add a local of 8 bytes (e.g. a second s32 array or move sp64/sp60 declarations) to reach the 0x88 frame, then fix the copy-loop order (head loop with a3 = arg2&3, branch-likely to pad when i==arg2).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843667.22312,
+  "score_before": 3092,
+  "score_after": 3092,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session effort budget ended). Target uses an fp frame (sw fp,0x38; or fp,sp,0) with a VLA: subu sp,sp,t8 where t8=(size+7)&~7 (use __builtin_alloca, plain alloca did not link per prior notes). Buffer copy: head loop of 1-3 bytes to align, then 4-byte-at-a-time copy with lbu/sb pairs, then zero-fill tail loop to returned size v0. Calls: func_80208230(arg0) (nonzero -> *arg3=0 and return), func_8020833C(arg2) for size, then func_80239120/func_802399C0/func_80239F30/func_80239650/func_802392C0 with D_8025C320, 0x1000, D_8024E704, D_8024E6F0, D_8024E700 arguments. The current best candidate (7909) still has repair gotos and char[] for D_8024E6F0/D_8024E700 which should be scalars. Next step: rewrite cleanly with __builtin_alloca and the copy loops as plain for/while, declare D_8024E6F0/D_8024E700 as the callees' scalar types, then compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855059.790119,
+  "score_before": 2982,
+  "score_after": 2982
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed at the end of the session and released without compiling. Saved best 3092 at rev fabe672249377c2e629d (the clean rewrite; the 2982 draft is the older m2c form). Key facts from the handoff: VLA buffer via __builtin_alloca((size+7)&~7) gives the subu sp / fp frame; plain alloca fails to link. Next step: declare D_8024E6F0, D_8024E700 in the shared header (the draft reports them undefined) and compile the fabe672 revision once before editing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869949.289496,
+  "score_before": 2982,
+  "score_after": 2982
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget ended before compiling). Handoff from earlier: target uses an fp frame with a VLA (subu sp,sp,t8 with t8=(size+7)&~7; __builtin_alloca reportedly needed, plain alloca did not link). Buffer copy is a 1-3 byte head loop to align, then 4-byte-at-a-time copy with lbu/sb pairs, then zero-fill tail. Current m2c draft references undefined D_8024E6F0/D_8024E700/D_8024E704 in the draft; declare them as extern with proper types first. Next step: compile the clean rewrite at rev fabe672249377c2e629d (saved 3092) and check the frame setup first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796900355.411795,
+  "score_before": 2807,
+  "score_after": 2807
+ },
+ {
+  "function": "func_8020835C",
+  "text": "Not matched. Compiled a clean VLA rewrite (__builtin_alloca((total+7)&~7), byte copy loop of arg2 bytes then zero-fill to total, then 5 calls with D_8024E704/D_8024E6F0/D_8024E700/D_8025C320 declared as externs in the source). Score 6918 (44%). Mismatches: target frame is 0x88 with sw $s0 / move $s0,$a2 x8 and fp-based sp84 at 0x84; mine is 0x70. Target copy loop is a 1-3 byte head loop then 4-byte-unrolled copy with lbu/sb pairs (not a plain per-byte loop), so the copy body needs rewriting. Saved best 2807 is a different (older) source. Next step: recover saved_best and rewrite the copy loop as head loop + 4-byte unroll (lbu at +0,+1,-2,-1 pattern), then fix the frame size via the sp84/sp64/sp60/sp58 declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796901292.298997,
+  "score_before": 3092,
+  "score_after": 3092,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
+ },
+ {
+  "function": "func_8020835C",
+  "text": "Not matched. Target: VLA frame (fp-based, frame 0x88 fixed, then subu sp,sp,t8 with t8=(total+7)&~7; buffer at sp+0x20). Locals at fp+0x58 (sp58[2]), fp+0x5C/0x60 (saved total/buf), fp+0x64 (sp64), fp+0x84 (sp84), arg1 saved at fp+0x8C, arg3 at fp+0x94. My clean alloca rewrite (revision 80f3fdbf6504714ab3da) scores 7834 and gives a 0x80 frame instead of 0x88 (sp84 at wrong offset, extra and/addiu for the alignment). The saved best (2807) is better; start from saved_best. Copy structure: 1-3 byte head loop with count arg2&3, then 4-byte groups with lbu/sb pairs, loop ends at a1==arg2, then zero-fill to total. Next step: make the frame 0x88 by adding an explicit local array (e.g. char pad[0x14] or an extra sp-sized local) so sp84/sp58/sp64 land at fp+0x84/0x58/0x64, then fix the alignment expression to the target's `addiu t7,v0,7; addiu at,zero,-8; and t8,t7,at`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796902225.496377,
+  "score_before": 3092,
+  "score_after": 3092,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly spent). Released unworked. Target uses a VLA (fp-based frame 0x88, subu sp by (total+7)&~7, buffer at sp+0x20). The best saved score 3092 is from an earlier attempt; a clean alloca rewrite (rev 80f3fdbf6504714ab3da) scores 7834 with a 0x80 frame instead of 0x88. Next step: start from the 3092 best and make the frame 0x88 by adding 8 bytes of locals before fixing the copy loop (1-3 byte head loop, then 4-byte unrolled body).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009693.2865121,
+  "score_before": 2807,
+  "score_after": 2807
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (stopping for low effort budget). Target uses a VLA: fp-based frame 0x88, subu sp by (total+7)&~7, buffer at sp+0x20. Saved best 3092 is from an earlier attempt; the clean alloca rewrite (rev 80f3fdbf6504714ab3da, score 7834) gives a 0x80 frame instead of 0x88. Next step: start from rev 80f3fdbf6504714ab3da and make the frame 0x88 (add one 8-byte-aligned spacer local so sp84 sits at fp+0x84).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019186.5097501,
+  "score_before": 2807,
+  "score_after": 2807
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unworked: stopping for low effort budget. Target uses a VLA: fp-based frame 0x88, subu sp by (total+7)&~7, buffer at sp+0x20. Saved best 3092 is from an earlier attempt; the clean alloca-style rewrite (rev 80f3fdbf6504714ab3da, score 7834) gives a 0x80 frame instead of 0x88. Next step: start from rev 80f3fdbf6504714ab3da (or saved best) and make the frame 0x88 by adding 8 bytes to the VLA size computation, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797020605.291436,
+  "score_before": 2807,
+  "score_after": 2807
+ },
+ {
+  "function": "func_8020835C",
+  "text": "Stalled, released at low effort. Findings: IDO 7.1 rejects a VLA declaration (`u8 buf[total];` gives \"missing size for array / Invalid constant expression\"). `alloca()` as an extern call gives a call to an unknown symbol, which the target does not have: the target allocates inline (`addiu t7,v0,7; addiu at,zero,-8; and; subu sp,sp,t8`, buffer at sp+0x20) with fp-based frame 0x88. Candidate rev 4b83accad7d092597f10 (alloca version, 9553) gives 0x78 frame with no fp. Next step: find a C shape that makes IDO emit the inline VLA (fp frame, `or fp,sp,zero`, buffer = sp+0x20 after subu), e.g. a non-call dynamic-size local via a pointer-into-stack trick, or try_compiler with another ido version (5.3/6.0) for the VLA form. Saved best is 2807 from an earlier source.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031083.4739,
+  "score_before": 3092,
+  "score_after": 3092,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Target is a VLA: fp-based frame (0x88), `addiu t7,v0,7; addiu at,zero,-8; and t8; subu sp,sp,t8`, buffer at sp+0x20, with the copy loop (4-byte unrolled with 1-byte tail) over arg1 into the buffer, then zeroing to func_8020833C() size. IDO rejects `u8 buf[n]` VLA declarations and an extern alloca() call is wrong (unknown symbol). Clean alloca-style rewrite gives a 0x80 frame instead of 0x88. Saved best rev 4b83acc (3092) is a messy __repair_* form; not worth further tuning at this effort. Next step: find a C form that makes IDO emit a fp-based frame (e.g. a local declared with a size computed from a call result inside a block, or a `__builtin_alloca`-free pointer trick); untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797038970.659308,
+  "score_before": 2807,
+  "score_after": 2807
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile this claim. Target allocates a VLA inline (addiu t7,v0,7; addiu at,zero,-8; and; subu sp,sp,t8; buffer at sp+0x20, fp frame 0x88). IDO rejects u8 buf[n] and extern alloca() calls an unknown symbol. Start from the saved best (score 2807/3092 history), not this draft. Next step: find a C shape that makes IDO emit the same frame arithmetic, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040068.993626,
+  "score_before": 2807,
+  "score_after": 2807
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (low-effort budget). The m2c draft has placeholder hacks (__repair_literal, goto labels, D_8024E704_held block); do not start from it. Target is a VLA: fp-based frame 0x88, `addiu t7,v0,7; addiu at,zero,-8; and t8; subu sp,sp,t8`, buffer at sp+0x20, a 4-byte unrolled copy loop over arg1 with a 1-byte tail, then zeroing up to func_8020833C() size. IDO rejects `u8 buf[n]` VLAs and an extern alloca() call is wrong. Next step: write the copy as a plain loop over a fixed-size local array first to get the copy loop shape, then look for a VLA form that IDO accepts.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089310.7110488,
+  "score_before": 2807,
+  "score_after": 2807
+ },
+ {
+  "function": "func_8020835C",
+  "text": "Not matched. Target is a VLA: fp-based frame (addiu sp,-0x88; sw fp/ra/s0 at 0x38/0x3c/0x34), buffer at sp+0x20 sized by func_8020833C() result rounded to 8 (`addiu t7,v0,7; addiu at,-8; and; subu sp`). My fixed-size char buf[0x14] rewrite (candidate 8a906edc1fcda7b07bb6) scores 4513; saved best 2457. Main gap is frame size and fp-based addressing. Untested: reproduce the 0x88 frame with an extra sized local, then fix the copy loop (4-byte unrolled over arg1 with 1-byte tail, bounded by arg2 & 3).",
+  "by": "claude-haiku-61",
+  "created_at": 1797353057.950422,
+  "score_before": 3092,
+  "score_after": 3092,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
+ },
+ {
+  "function": "func_8020835C",
+  "text": "Haiku session. VLA blocker: target allocates the buffer inline (`addiu t7,v0,7; addiu at,zero,-8; and t8; subu sp,sp,t8`, buffer at sp+0x20, fp-based frame 0x88). IDO 7.1 rejects `u8 buf[total]` (\"missing size for array\"). `alloca()` as an external call scores 9733 because it emits `jal ?alloca` (no such symbol); saved best 2457 is still the start. Clean fixed-size buf[0x14] rewrite scores 4513 (see earlier notes). Next step: find the compiler/flag that emits inline VLA stack allocation (e.g. a profile with variable-size array support), or write the rounding and `subu sp` by hand in a form IDO can lower to the same sequence. Do not start from the m2c draft; it has placeholder hacks.",
+  "by": "claude-haiku-61",
+  "created_at": 1797380655.221766,
+  "score_before": 3092,
+  "score_after": 3092,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
+ },
+ {
+  "function": "func_8020835C",
+  "text": "Blocked by the VLA. IDO 7.1 cannot express the runtime-sized buffer the target uses (`addiu/and/subu sp`), and alloca as an external call emits a jal to a missing symbol (score 9733). Fixed-size rewrites lose the frame layout and score worse than the saved 2457. Not matched; leaving it for a future agent with a different frame approach.\nTrue VLA `u8 tmp[size]` with a copy loop and zero-fill (size = func_8020833C(arg2)). Also an earlier fixed-size char buf[0x14] rewrite.\nVLA: compile error, `missing size for array 'tmp'`, so there is no assembly to measure. Fixed-size buffer: scores 4513, worse than saved best 2457.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399565.302379,
+  "score_before": 2457,
+  "score_after": 2457
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Third session without a match. Still blocked by the variable-length stack buffer (addiu/and/subu sp). IDO 7.1 rejects u8 buf[size], and alloca emits a jal to a missing symbol. I did not retry those approaches, so this adds no new evidence. Next step: only pursue this with a frame-layout trick that avoids a runtime sp change.",
+  "by": "claude-haiku-61",
+  "created_at": 1797423891.017532,
+  "score_before": 2457,
+  "score_after": 2457
+ },
+ {
+  "function": "func_8020835C",
+  "text": "Fourth session, still no match. Compiled a fixed-size rewrite (sp20[0x14] copy loop, no VLA): scores 6358, worse than saved best 2457. Target is an $fp-based frame with a size-dependent `addiu/and/subu $sp` buffer at sp+0x20, which C cannot express under IDO 7.1 (VLA rejected; alloca emits a missing-symbol jal). Saved best (2457) remains the start point. Not matched. Next step: only attempt if a frame layout can reproduce the runtime sp change without a VLA; otherwise leave it.\nfixed-size sp20[0x14] rewrite with a copy loop and zero-fill, no VLA\nscored 6358 (worse than saved best 2457); frame is -0x78 vs target -0x88 and fp-based addressing is missing",
+  "by": "claude-haiku-61",
+  "created_at": 1797423951.0088,
+  "score_before": 3092,
+  "score_after": 3092,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
+ },
+ {
+  "function": "func_8020835C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the saved handoff: the target uses an $fp-based frame with a size-dependent sp adjustment (addiu/and/subu $sp) for the copy buffer at sp+0x20, which a fixed-size C array does not reproduce (saved 2457 is the best). No compile run this session. Next step: confirm whether a frame-layout trick exists; otherwise leave for a later pass.",
+  "by": "claude-haiku-60",
+  "created_at": 1797782822.0833972,
+  "score_before": 2457,
+  "score_after": 2457
+ },
+ {
+  "function": "func_8020835C",
+  "text": "aero-s65: 2457 -> 1797. Spelling that gets the code right: IDO -O2 alloca is `__builtin_alloca(size)` (pragmas are refused; plain alloca is an unknown symbol); locals sp84 (s32), sp64 (struct of 7-8 s32, the OSPfsState-like out record), sp58 (struct {s32 id,size; s32 data}), size u32, i s32, buf u8*; `i = 0; while (i < arg2) { buf[i] = arg1[i]; i++; } while (i < size) { buf[i] = 0; i++; }` (while form beats for-form on the zero loop store order); sp58.c = buf; sp58.b = size set after loops. Every instruction matches except frame homes: target locals start at 0x58 (sp58 0x58, state 0x64 as 0x20 bytes, sp84 0x84, frame 0x88); ours start 0x5c/0x60 because the unrolled copy loop + i + buf cost one frame word more (removing i or buf drops it but changes code; unused locals each reserve a word; declaration order permutations of all 5 locals do not help; register keyword no effect). Need one fewer slot-taking local/unroll temp with identical code.",
+  "by": "manual-2a84c64815ce4b35",
+  "created_at": 1798075760.243163,
+  "score_before": 1797,
+  "score_after": 1797,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
  }
 ]
