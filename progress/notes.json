@@ -12349,15 +12349,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36b36476cfa768e51ae482c02bb708fc79913742b0d813c0c4fdb5e3fd9c7a59"
  },
  {
-  "function": "func_802F7A50",
-  "text": "Not attempted in depth; session budget nearly used. Draft is m2c output with a u8 sp[256] local (the target's stack frame should be checked first) and several casts that fail to compile (D_80348B94 field writes through arg0 ->m118 etc.: 'Reference of an expression of void type'). Ido-5.3 profile gave 17432 in an earlier compile, so the profile is not the blocker. Next step: fix the void-pointer derefs (*(u8 **)(arg0+0x118)) so it compiles, then check the frame size against target (sp array size) before touching control flow.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659363.9757628,
-  "score_before": 17442,
-  "score_after": 17147,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
- },
- {
   "function": "initCraftObject",
   "text": "Not worked; session budget nearly used. Draft has compile warnings (incompatible pointer types on math_mtx4Identity(arg0 + 0x13C), temp_s0_2 = arg0 + 0x84, temp_s0_3 = arg0 + 0x418, func_80231A24(D_803236A4) with an M2C_UNK* prototype). Fix by declaring those as u8* / f32* consistently and checking the switch-case jump table (cases 0x6D..0x7C) against the target before editing bodies. Next step: make the draft compile, then compare the switch dispatch first.",
   "by": "api-claude-haiku-5-5-20",
@@ -29776,14 +29767,6 @@
   "score_after": 34720
  },
  {
-  "function": "func_802F7A50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Draft issues: (1) the local u8 sp[256] is a guess, check the target frame first; (2) the 'Reference of an expression of void type' errors come from *M2C_FIELD(arg0, u8 **, 0x118) dereferences: use M2C_FIELD(arg0, u8 **, 0x118)[0] style (u8 *p = *(u8 **)(arg0+0x118); *p) with a typed temp; (3) the D_80328B8C/B90/B94 and D_80348Bxx globals are byte arrays, declare them as u8 arrays. Ido-5.3 probe of this C scored 17132 (earlier), so the profile is not the main blocker. Next step: fix the void-deref casts, compile once, then size the frame against the target's first stack rows.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797399.4342558,
-  "score_before": 17147,
-  "score_after": 17147
- },
- {
   "function": "initCraftObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Draft is a per-actor init: sets arg0 fields, calls func_80224CA8, func_802F9668/func_802FA148, math_mtx4Identity(arg0+0x13C), then a switch on the s16 at arg0+0x1E with cases 0x6D..0x7C (0x70/0x73 share a body, 0x6D/0x6E/0x6F/0x71/0x72/0x74/0x75/0x7C) that each set f32 fields at 0x4A8..0x4B0 and 0x598..0x5A0 from D_8033EFxx constants and call func_802FD4xx(temp_s0 = arg0+0x364, f32). Compile errors: arg0+0x84 and arg0+0x418 are passed as f32* (declare temp as u8* and cast at the call), D_803236A4/B0/BC are passed to func_80231A24 as addresses (declare as u8 arrays or pass &). Next step: fix those, compile once, then check whether the switch compiles to a jump table (cases 0x6D..0x7C with 0x70/0x73 shared) before tuning bodies.",
   "by": "api-claude-haiku-5-5-20",
@@ -38071,14 +38054,6 @@
   "created_at": 1796822284.3627279,
   "score_before": 34720,
   "score_after": 34720
- },
- {
-  "function": "func_802F7A50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; low-effort session. Target is 2300 bytes (630 asm lines), a large switch-style state machine over arg0 fields (0x4, 0x110, 0x112, 0x113, 0x114, 0x118..0x120, 0x128, 0x1BC, 0x1C8, 0x1CA) with many func_80223FC4 button checks and a func_80223E48 dispatch. Current draft has a 256-byte u8 sp[] guess (the real frame uses sp+0x38 for a 0x60-byte memcpy of D_80328B20 and sp+0xA8 spill), and struct-field writes via *M2C_FIELD(arg0,u8**,0x118) that fail with 'void type' errors; use typed locals instead. Next step: first get the stack layout right (sp38 array of 0x60 bytes, spA4 flag), then fix the u8** deref forms, then compile the first 40 lines via compile_patch and fix from the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822307.880075,
-  "score_before": 17147,
-  "score_after": 17147
  },
  {
   "function": "initCraftObject",
@@ -48608,15 +48583,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36b36476cfa768e51ae482c02bb708fc79913742b0d813c0c4fdb5e3fd9c7a59"
  },
  {
-  "function": "func_802F7A50",
-  "text": "Not matched; session context nearly used. Only a stub was compiled (ignore score; saved best 15887, use get_candidate(base=saved_best)). Target is 575 insns, frame 0xA8, args a0/a1/a2 spilled at 0xA8/0xAC/0xB0, first op computes arg0+0xC8 / +0xCC f32 adjustments with arg2. Saved draft has a 256-byte u8 sp[] guess (check the real frame first), an unresolved switch on arg0[0x113] (cases 3,4) and several *M2C_FIELD(arg0, u8 **, 0x118) void-deref errors that need `u8 *p = *(u8 **)(arg0+0x118); *p` style. Next step: fix the void-deref errors and the frame size, then the state-machine branches from the target asm.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849704.2389178,
-  "score_before": 17147,
-  "score_after": 17147,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
- },
- {
   "function": "initCraftObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; session context nearly exhausted, so I am stopping here. Target 2060 bytes: per-actor init; arg0 field stores; calls func_80224CA8(0x33), func_80224CA8(8), func_802F9668/func_802FA148(sp24+0x10, 6); math_mtx4Identity(arg0+0x13C); switch on s16 at arg0+0x1E (cases 0x6D,0x6E,0x6F,0x70/0x73,0x71,0x72,0x74,0x75,0x7C) each setting f32 fields 0x4A8/0x4AC/0x4B0 from D_8033EFxx constants and func_802FD4xx calls on arg0+0x364. Draft fixes needed: the 'M2C_FIELD(arg0, s16*, 0x1E) = func_802AED98(sp24)' pattern and the temp_s0/temp_v0 pointer typedefs (use void*), and the fallthrough from a switch on s16 with no default. Next step: compile a version with the prologue (arg0->0xC=0, two func_80224CA8 calls, the func_802F9668/func_802FA148 pair) before the switch, then match the switch jump table.",
   "by": "api-claude-haiku-5-5-20",
@@ -53079,15 +53045,6 @@
   "score_after": 34485
  },
  {
-  "function": "func_802F7A50",
-  "text": "Not matched; low-effort session, stopping this function. Tried: (1) replaced `u8 sp[256]` with `s32 sp38[24]` (sp38[temp_v0_7] for the 0x38-offset read): compiles, but frame grows to 0xD8 vs target 0xA8; the extra stack comes from temporaries (sw t8/t7 to 0x2478/0xd4 sp) and the 0x60 struct copy is written as M2C_MEMCPY_ALIGNED (unknown symbol, needs an explicit loop/struct copy: target does lw/sw 3-word unrolled loop from D_80328B20 into sp+0x38). Score stayed 15887. Facts: spA4 lives at 0xA4, args spill at 0xA8/0xAC/0xB0, sp38 at 0x38..0x98. Data symbol D_80344550 (jump table in rodata) differs from the ROM: the compiled table entries don't match ROM entries (ROM 80 2f 82 d8, 80 2f 83 0c, ...), so the case labels/table layout need fixing too. Next step: replace the struct memcpy with an explicit 0x60-byte copy via a typed struct so IDO produces the 3-word loop, then fix the frame size before touching registers; check the jump table D_80344550 via get_data_unit.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866232.082239,
-  "score_before": 17147,
-  "score_after": 15887,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
- },
- {
   "function": "initCraftObject",
   "text": "Not matched; low-effort session. Best saved score 9000 (82.5%, revision aaf13e891512efc8724e, draft unchanged). Judged: changing the extern prototype func_8021B838 from (s32,f32) to (s32,s32) removes the bogus `lui $a1,0x4000` (target has `addiu $a1,$zero,2` for func_8021B838(temp_v0_2, 2)) but total score rose to 9040, so the prototype change alone is a net loss. Remaining diffs: target uses `lwc1 $f0,%lo(D_8033EFCC)($at)` loads and `mfc1 $a2,$f0` where ours loads through `$v1` pointer arithmetic and `move $a2,$zero`; the D_8033EF7C data (jump table of case addresses) differs from ROM, so the switch lowering is wrong; and 0.0f/0 int args need the right per-callee types. Next step: from saved best, make the switch on arg0 s16 at 0x1E use a jump-table-friendly shape (a case list covering 0x6D..0x75 with the missing default cases) and check D_8033EF7C with get_data_unit before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -57129,15 +57086,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36b36476cfa768e51ae482c02bb708fc79913742b0d813c0c4fdb5e3fd9c7a59"
  },
  {
-  "function": "func_802F7A50",
-  "text": "Not matched. Best candidate 95e54689fb26ac665ccd (score 14123, ~75% by the scored metric). Done so far: removed the unknown M2C_MEMCPY_ALIGNED line (that alone took it 15887->14433); changed sp38 to s32 sp38[24] and dropped the u8 sp[256] (score 14123). Remaining mismatches: (1) frame is 0x178 vs target 0xA8; the big frame is probably from the float temporaries/struct copy, not sp38 alone; target spills a0/a1/a2 at 0xA8/0xAC/0xB0 and has a 0x38 region copy of D_80328B20 (0x60 bytes, lw/sw pairs) before the first call. (2) Link diagnostic: rodata D_80344550 (likely a jump table for the switch on arg0[0x113] or the case 5/3/4 switch) differs from the ROM; the switch needs a real jump table (add dummy cases per proposal #51539607566). (3) Register differences: lbu/ldc1 ordering and the c.lt.d comparisons against D_80344540/D_80344548 need reordering. Next step: fix the frame size first (replace the 0x60 copy with an explicit loop into the 24-entry array declared after the float locals), then add dummy switch cases to get the jump table. Start from the candidate 95e54689fb26ac665ccd (get_candidate with base=saved_best should return it).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877286.597182,
-  "score_before": 15887,
-  "score_after": 14123,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
- },
- {
   "function": "func_802D8BC8",
   "text": "Not matched; saved best fdf25e47a2c47d62fa4a stays at 1940 (~95%). Remaining: frame 0xD8 vs target 0xD0 (8 bytes too big), with the same stack offsets shifted. Tried this session, all worse or equal: signedness of spBC (u32, equal 1940); temp2 float hoist for the 0x1C update (2436); s8 *temp_v0 (equal); extern prototypes switched to s32 (1990/1950); swapping the if/else arg1<600.0f order (2885); spC0[5]->[4] with sp34[10]/sp74[10]/sp64 removed (2239-2401). Structure: locals are spC0[5], spBC, and an inner block with spA4[3], sp74[12], sp64[3], sp34[12] (sp64 is copied into spA4 but never written). Next step: find an 8-byte-smaller layout that keeps sp74 and sp34 at their current offsets (e.g. keep spC0[5] and drop only spA4 to spA4[1] while keeping sp64, or move spBC inside the block), and check the call-order block around spC0/spBC: target loads D_8032AA74 before the func_802AEDD4/func_802AEE00 chain.",
   "by": "api-claude-haiku-5-5-20",
@@ -57581,15 +57529,6 @@
   "score_after": 155183
  },
  {
-  "function": "func_802F7A50",
-  "text": "Not matched. Best 13140 at revision 3ea5d5a2272d124add09. Target frame is 0xA8 with the 0x68-byte struct copy at sp+0x38 and spA4 at 0xA4; ours is 0xE0. The extra stack does not come from the struct alone (14728 with the copy removed still has frame 0xE0). Jump table D_80344550 also differs.\nStruct Blob68 {s32 b[26];} sp38 for the 0x60+8 copy from D_80328B20 (lw/sw pairs); reordered locals; inlined f64 temps; try_local_repairs stack_padding/spill_normalization (none applicable).\nScore 13140 (best). Frame 0xE0 vs target 0xA8: struct lands at sp+0x70, spA4/sp34 move to 0xD8/0xDC. Frame stays 0xE0 with the copy removed (14728), so the extra 0x38 bytes come from elsewhere. Jump table D_80344550 also differs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796878277.705222,
-  "score_before": 14123,
-  "score_after": 13140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
- },
- {
   "function": "func_802D8BC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still 1940 at saved best fdf25e47a2c47d62fa4a. Frame is 0xD8 vs target 0xD0; stack offsets are shifted by 8. Tried this session, all worse: spC0[5]->[4] (2401), sp34[12]->[10] (2242), sp74[12]->[10] (2239), spA4[3]->[4] (2401), sp64[3]->[4] (2401), spBC->spBC[2] (2600). Next step: find which local is 8 bytes too big, e.g. the nested-block arrays or an extra spill.",
   "by": "api-claude-haiku-5-5-20",
@@ -57827,14 +57766,6 @@
   "score_after": 1940
  },
  {
-  "function": "func_802F7A50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (effort budget reached); candidate unchanged at 3ea5d5a2272d124add09 (13140). Frame 0xE0 vs target 0xA8; the 0x68-byte struct copy from D_80328B20 is at sp+0x38 in target. Next step: write the copy as an explicit Blob68 struct assignment (already in candidate) and check which other locals inflate the frame by 0x38 (try removing the (s32*)&sp38 indexing temporaries first).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796879241.601634,
-  "score_before": 13140,
-  "score_after": 13140
- },
- {
   "function": "allocBlockPoolObjB",
   "text": "Not matched. Best stays 177 at rev 59db266399afde102b85 (saved_best). Only mismatch: frame 0x38 vs target 0x28 (ra at 0x1c, s0 at 0x18, sp24 spill at 0x24, same body order otherwise). Tried this session: (a) `||` form with direct malloc into var_s0 and no temp_v0 -> still 0x38, 177; (b) nested-if form without || -> 1086 (worse); (c) arg0-only form with sp24 local (rev 42c95be7) -> 521, spill lands at 0x20 and scheduling differs; (d) try_local_repairs stack_padding/spill_normalization on saved best -> no untried repairs applicable. Next step: find which local/temporary adds the extra 0x10 of frame (try dropping temp_v0 with a plain `var_s0 = SystemHeap_Malloc` inside an if, keeping sp24 as the single spilled local), or try a compile where the spill slot is declared as `s32 sp24` instead of a pointer.",
   "by": "api-claude-haiku-5-5-20",
@@ -57885,15 +57816,6 @@
   "score_before": 31566,
   "score_after": 31566,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0703e3984094626710b72400f4bb995f654b94c14b7495e517ab0b612964fa5f"
- },
- {
-  "function": "func_802F7A50",
-  "text": "Not matched. Restored saved_best (rev 3ea5d5a2272d124add09, historical 13140, not re-verified). A full clean rewrite (plain arg0[i] indexing, no M2C_FIELD casts) compiled at rev a9f7284f0f3be117cdef scored 18244 (worse): frame 0xE0 vs target 0xA8, spA4 at sp+0x74 instead of 0xA4, the 0x68-byte copy from D_80328B20 sits at sp+0x78 instead of sp+0x38, and the jump table D_80344550 contents differ (it is data derived from case label addresses, so it should fix itself once the switch matches). Target's frame is smaller: the struct copy and spA4 need to be laid out so the 0x60+ byte struct is at the bottom of the frame. Next step: try the Blob68 copy as a local declared AFTER other locals, or check whether func_80223E48 takes an argument (calls with (5) at one site and () elsewhere), since the objective is a call-signature mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796880182.266551,
-  "score_before": 13140,
-  "score_after": 13140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
  },
  {
   "function": "func_802A0EC0",
@@ -64826,14 +64748,6 @@
   "score_after": 34485
  },
  {
-  "function": "func_802F7A50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved best 13140 at rev 3ea5d5a2272d124add09 (not re-verified). The current draft in the brief has compile errors: `(void)0;` leftover, `*M2C_FIELD(arg0, u8 **, 0x118)` deref of a void expression, and the `D_80348B94.m1` style references. Target frame 0xA8 vs candidate 0xE0 from the clean rewrite (rev a9f7284f0f3be117cdef, 18244). The 0x68-byte copy from D_80328B20 must sit at sp+0x38; the jump table D_80344550 contents differ. Next step: keep the Blob68 sp38 copy from saved_best, shrink the other locals to reach frame 0xA8, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013729.722663,
-  "score_before": 13140,
-  "score_after": 13140
- },
- {
   "function": "initCraftObject",
   "text": "Saved best aaf13e891512efc8724e (score 9000) re-verified; try_local_repairs (6 families/variants) gave no improvement: scalar_storage_reuse, declaration_order, sp24 type, temp_s0 cast, func_802FD430 int param (9670, worse). Remaining first mismatch: func_8021B838(temp_v0_2, 2) emits lui $a1,0x4000 (float 2.0) where target has addiu $a1,$zero,2, so that callee's 2nd param must be integer in this call while the 0.0f calls use float; a cast function-pointer costs t9 load (9200). Untested next step: find a second extern name or split the prototype so the integer-argument call sites use an s32 signature while 0.0f sites keep f32 (both calls to same symbol). Structure of the function (switch on s16 at arg0+0x1E with 11 cases, many f32 constants D_8033EFxx) is otherwise plausible but 157 mismatch rows remain.",
   "by": "api-claude-haiku-5-5-20",
@@ -70270,14 +70184,6 @@
   "score_after": 34485
  },
  {
-  "function": "func_802F7A50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget); releasing so the claim is not stuck. Saved best 13140 at rev 3ea5d5a2272d124add09 (not re-verified this session). The brief's draft does not build: `(void)0;` leftover, `*M2C_FIELD(arg0, u8 **, 0x118)` dereferences a void expression, and D_80348B94.m1/m2 references are invalid. Target frame is 0xA8 vs the candidate's 0xE0. A clean rewrite with plain arg0[i] indexing scored 18244, which is worse. Next step: fix the frame size first by checking the sp38 Blob68 local and spA4 placement against the target, then fix the D_80348B94 declarations so the draft compiles.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034162.4313989,
-  "score_before": 13140,
-  "score_after": 13140
- },
- {
   "function": "updateVehicleWeaponFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget); releasing without a new attempt. Saved best 149 at rev 97145347509fac2332b8 (earlier notes say the 0x40 matrix passed as sp60 without & gave 538/539 instructions at rev e0720cf090be2d8f358d, score 207). The remaining diff is stack layout only: the target has sp60 at 0x60, spA0[0x30] at 0xA0, spD0[3] at 0xD0, and sp44/sp4C near 0x44/0x4C, with frame 0xE0. The candidate frame is 0x118. Next step: remove the unused __repair_* and sp44_a1 locals, then declare the locals in the target order (spD0, spA0, sp60, sp4C, sp44) so the frame shrinks to 0xE0.",
   "by": "api-claude-haiku-5-5-20",
@@ -73387,14 +73293,6 @@
   "created_at": 1797041867.300183,
   "score_before": 34485,
   "score_after": 34485
- },
- {
-  "function": "func_802F7A50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). The brief draft does not build: a stray `(void)0;` after the temp_v0 load, `M2C_FIELD(arg0, u8 **, 0x118)` dereferences in several places (the 0x118/0x11C/0x120 slots are pointers to u8, so write them as `*(u8 **)(arg0+0x118)` and deref once), and D_80348B94 is declared as u8 but then used with .m1/.m2 fields in the draft (use the u8 byte directions). The switch on temp_v0_2 has a goto into block_41 that should become a plain fallthrough. Saved best 13140 at rev 3ea5d5a2272d124add09 (not re-verified); target frame 0xA8 vs candidate 0xE0 suggests the Blob68 local and sp38 are oversized. Next step: remove the (void)0 and goto, fix the pointer-slot derefs, shrink the locals to match 0xA8 frame, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041876.496514,
-  "score_before": 13140,
-  "score_after": 13140
  },
  {
   "function": "updateVehicleWeaponFx",
@@ -84532,14 +84430,6 @@
   "score_after": 240489
  },
  {
-  "function": "func_802F7A50",
-  "text": "Profile probe: this saved C scores 1986 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 2391 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797111570.3019361,
-  "score_before": 2391,
-  "score_after": 1986
- },
- {
   "function": "func_8021D9E0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5960 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 6896 under its own settings (the saved C: 3596); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -84658,14 +84548,6 @@
   "created_at": 1797112814.861443,
   "score_before": 3625,
   "score_after": 5960
- },
- {
-  "function": "func_802F7A50",
-  "text": "Profile probe: this saved C scores 1946 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 2351 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797116394.6422021,
-  "score_before": 2351,
-  "score_after": 1946
  },
  {
   "function": "resetSpathSlots",
@@ -91653,15 +91535,6 @@
   "score_before": 34844,
   "score_after": 34844,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36b36476cfa768e51ae482c02bb708fc79913742b0d813c0c4fdb5e3fd9c7a59"
- },
- {
-  "function": "func_802F7A50",
-  "text": "Saved best (rev e66d574753e2ac238916) compiles at 1759, not a match. Local repairs on its branch orientation (6 variants) all scored worse (1969-2619), so the baseline was kept. Concrete fixes for the next agent: (1) the f64 literals `-0.799999999999998` must be `-0.8` (ROM D_80344548 = bf e9 99 99 99 99 99 9a, which is -0.8 exactly); (2) frame is 0xe0 in candidate vs 0xa8 in target, so the `Blob68 sp38` (26 words) local is too big for the target, and the `chain_0`/`goto` construct is a draft artifact and should be removed; (3) `Rec_` struct casts were replaced by `__repair_field_114` in the saved C, check that the `value` field offset (0x114) matches the asm before tuning. Next step: fix the -0.8 literal and shrink sp38 so the frame is 0xa8, then compile.",
-  "by": "claude-haiku-61",
-  "created_at": 1797291211.22715,
-  "score_before": 1759,
-  "score_after": 1759,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
  },
  {
   "function": "emitGfxStateDl",
@@ -107369,15 +107242,6 @@
   "score_before": 15715,
   "score_after": 13811,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
- },
- {
-  "function": "func_802F7A50",
-  "text": "Profile probe: this saved C scores 1454 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1759 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797749022.429517,
-  "score_before": 1759,
-  "score_after": 1454,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
  },
  {
   "function": "func_802EA078",
@@ -132533,5 +132397,159 @@
   "created_at": 1797784236.100435,
   "score_before": 8847,
   "score_after": 8847
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Not attempted in depth; session budget nearly used. Draft is m2c output with a u8 sp[256] local (the target's stack frame should be checked first) and several casts that fail to compile (D_80348B94 field writes through arg0 ->m118 etc.: 'Reference of an expression of void type'). Ido-5.3 profile gave 17432 in an earlier compile, so the profile is not the blocker. Next step: fix the void-pointer derefs (*(u8 **)(arg0+0x118)) so it compiles, then check the frame size against target (sp array size) before touching control flow.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659363.9757628,
+  "score_before": 17442,
+  "score_after": 17147,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Draft issues: (1) the local u8 sp[256] is a guess, check the target frame first; (2) the 'Reference of an expression of void type' errors come from *M2C_FIELD(arg0, u8 **, 0x118) dereferences: use M2C_FIELD(arg0, u8 **, 0x118)[0] style (u8 *p = *(u8 **)(arg0+0x118); *p) with a typed temp; (3) the D_80328B8C/B90/B94 and D_80348Bxx globals are byte arrays, declare them as u8 arrays. Ido-5.3 probe of this C scored 17132 (earlier), so the profile is not the main blocker. Next step: fix the void-deref casts, compile once, then size the frame against the target's first stack rows.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797399.4342558,
+  "score_before": 17147,
+  "score_after": 17147
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; low-effort session. Target is 2300 bytes (630 asm lines), a large switch-style state machine over arg0 fields (0x4, 0x110, 0x112, 0x113, 0x114, 0x118..0x120, 0x128, 0x1BC, 0x1C8, 0x1CA) with many func_80223FC4 button checks and a func_80223E48 dispatch. Current draft has a 256-byte u8 sp[] guess (the real frame uses sp+0x38 for a 0x60-byte memcpy of D_80328B20 and sp+0xA8 spill), and struct-field writes via *M2C_FIELD(arg0,u8**,0x118) that fail with 'void type' errors; use typed locals instead. Next step: first get the stack layout right (sp38 array of 0x60 bytes, spA4 flag), then fix the u8** deref forms, then compile the first 40 lines via compile_patch and fix from the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822307.880075,
+  "score_before": 17147,
+  "score_after": 17147
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Not matched; session context nearly used. Only a stub was compiled (ignore score; saved best 15887, use get_candidate(base=saved_best)). Target is 575 insns, frame 0xA8, args a0/a1/a2 spilled at 0xA8/0xAC/0xB0, first op computes arg0+0xC8 / +0xCC f32 adjustments with arg2. Saved draft has a 256-byte u8 sp[] guess (check the real frame first), an unresolved switch on arg0[0x113] (cases 3,4) and several *M2C_FIELD(arg0, u8 **, 0x118) void-deref errors that need `u8 *p = *(u8 **)(arg0+0x118); *p` style. Next step: fix the void-deref errors and the frame size, then the state-machine branches from the target asm.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849704.2389178,
+  "score_before": 17147,
+  "score_after": 17147,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Not matched; low-effort session, stopping this function. Tried: (1) replaced `u8 sp[256]` with `s32 sp38[24]` (sp38[temp_v0_7] for the 0x38-offset read): compiles, but frame grows to 0xD8 vs target 0xA8; the extra stack comes from temporaries (sw t8/t7 to 0x2478/0xd4 sp) and the 0x60 struct copy is written as M2C_MEMCPY_ALIGNED (unknown symbol, needs an explicit loop/struct copy: target does lw/sw 3-word unrolled loop from D_80328B20 into sp+0x38). Score stayed 15887. Facts: spA4 lives at 0xA4, args spill at 0xA8/0xAC/0xB0, sp38 at 0x38..0x98. Data symbol D_80344550 (jump table in rodata) differs from the ROM: the compiled table entries don't match ROM entries (ROM 80 2f 82 d8, 80 2f 83 0c, ...), so the case labels/table layout need fixing too. Next step: replace the struct memcpy with an explicit 0x60-byte copy via a typed struct so IDO produces the 3-word loop, then fix the frame size before touching registers; check the jump table D_80344550 via get_data_unit.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866232.082239,
+  "score_before": 17147,
+  "score_after": 15887,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Not matched. Best candidate 95e54689fb26ac665ccd (score 14123, ~75% by the scored metric). Done so far: removed the unknown M2C_MEMCPY_ALIGNED line (that alone took it 15887->14433); changed sp38 to s32 sp38[24] and dropped the u8 sp[256] (score 14123). Remaining mismatches: (1) frame is 0x178 vs target 0xA8; the big frame is probably from the float temporaries/struct copy, not sp38 alone; target spills a0/a1/a2 at 0xA8/0xAC/0xB0 and has a 0x38 region copy of D_80328B20 (0x60 bytes, lw/sw pairs) before the first call. (2) Link diagnostic: rodata D_80344550 (likely a jump table for the switch on arg0[0x113] or the case 5/3/4 switch) differs from the ROM; the switch needs a real jump table (add dummy cases per proposal #51539607566). (3) Register differences: lbu/ldc1 ordering and the c.lt.d comparisons against D_80344540/D_80344548 need reordering. Next step: fix the frame size first (replace the 0x60 copy with an explicit loop into the 24-entry array declared after the float locals), then add dummy switch cases to get the jump table. Start from the candidate 95e54689fb26ac665ccd (get_candidate with base=saved_best should return it).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877286.597182,
+  "score_before": 15887,
+  "score_after": 14123,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Not matched. Best 13140 at revision 3ea5d5a2272d124add09. Target frame is 0xA8 with the 0x68-byte struct copy at sp+0x38 and spA4 at 0xA4; ours is 0xE0. The extra stack does not come from the struct alone (14728 with the copy removed still has frame 0xE0). Jump table D_80344550 also differs.\nStruct Blob68 {s32 b[26];} sp38 for the 0x60+8 copy from D_80328B20 (lw/sw pairs); reordered locals; inlined f64 temps; try_local_repairs stack_padding/spill_normalization (none applicable).\nScore 13140 (best). Frame 0xE0 vs target 0xA8: struct lands at sp+0x70, spA4/sp34 move to 0xD8/0xDC. Frame stays 0xE0 with the copy removed (14728), so the extra 0x38 bytes come from elsewhere. Jump table D_80344550 also differs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796878277.705222,
+  "score_before": 14123,
+  "score_after": 13140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (effort budget reached); candidate unchanged at 3ea5d5a2272d124add09 (13140). Frame 0xE0 vs target 0xA8; the 0x68-byte struct copy from D_80328B20 is at sp+0x38 in target. Next step: write the copy as an explicit Blob68 struct assignment (already in candidate) and check which other locals inflate the frame by 0x38 (try removing the (s32*)&sp38 indexing temporaries first).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796879241.601634,
+  "score_before": 13140,
+  "score_after": 13140
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Not matched. Restored saved_best (rev 3ea5d5a2272d124add09, historical 13140, not re-verified). A full clean rewrite (plain arg0[i] indexing, no M2C_FIELD casts) compiled at rev a9f7284f0f3be117cdef scored 18244 (worse): frame 0xE0 vs target 0xA8, spA4 at sp+0x74 instead of 0xA4, the 0x68-byte copy from D_80328B20 sits at sp+0x78 instead of sp+0x38, and the jump table D_80344550 contents differ (it is data derived from case label addresses, so it should fix itself once the switch matches). Target's frame is smaller: the struct copy and spA4 need to be laid out so the 0x60+ byte struct is at the bottom of the frame. Next step: try the Blob68 copy as a local declared AFTER other locals, or check whether func_80223E48 takes an argument (calls with (5) at one site and () elsewhere), since the objective is a call-signature mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796880182.266551,
+  "score_before": 13140,
+  "score_after": 13140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved best 13140 at rev 3ea5d5a2272d124add09 (not re-verified). The current draft in the brief has compile errors: `(void)0;` leftover, `*M2C_FIELD(arg0, u8 **, 0x118)` deref of a void expression, and the `D_80348B94.m1` style references. Target frame 0xA8 vs candidate 0xE0 from the clean rewrite (rev a9f7284f0f3be117cdef, 18244). The 0x68-byte copy from D_80328B20 must sit at sp+0x38; the jump table D_80344550 contents differ. Next step: keep the Blob68 sp38 copy from saved_best, shrink the other locals to reach frame 0xA8, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013729.722663,
+  "score_before": 13140,
+  "score_after": 13140
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget); releasing so the claim is not stuck. Saved best 13140 at rev 3ea5d5a2272d124add09 (not re-verified this session). The brief's draft does not build: `(void)0;` leftover, `*M2C_FIELD(arg0, u8 **, 0x118)` dereferences a void expression, and D_80348B94.m1/m2 references are invalid. Target frame is 0xA8 vs the candidate's 0xE0. A clean rewrite with plain arg0[i] indexing scored 18244, which is worse. Next step: fix the frame size first by checking the sp38 Blob68 local and spA4 placement against the target, then fix the D_80348B94 declarations so the draft compiles.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034162.4313989,
+  "score_before": 13140,
+  "score_after": 13140
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). The brief draft does not build: a stray `(void)0;` after the temp_v0 load, `M2C_FIELD(arg0, u8 **, 0x118)` dereferences in several places (the 0x118/0x11C/0x120 slots are pointers to u8, so write them as `*(u8 **)(arg0+0x118)` and deref once), and D_80348B94 is declared as u8 but then used with .m1/.m2 fields in the draft (use the u8 byte directions). The switch on temp_v0_2 has a goto into block_41 that should become a plain fallthrough. Saved best 13140 at rev 3ea5d5a2272d124add09 (not re-verified); target frame 0xA8 vs candidate 0xE0 suggests the Blob68 local and sp38 are oversized. Next step: remove the (void)0 and goto, fix the pointer-slot derefs, shrink the locals to match 0xA8 frame, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041876.496514,
+  "score_before": 13140,
+  "score_after": 13140
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Profile probe: this saved C scores 1986 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 2391 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797111570.3019361,
+  "score_before": 2391,
+  "score_after": 1986
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Profile probe: this saved C scores 1946 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 2351 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797116394.6422021,
+  "score_before": 2351,
+  "score_after": 1946
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Saved best (rev e66d574753e2ac238916) compiles at 1759, not a match. Local repairs on its branch orientation (6 variants) all scored worse (1969-2619), so the baseline was kept. Concrete fixes for the next agent: (1) the f64 literals `-0.799999999999998` must be `-0.8` (ROM D_80344548 = bf e9 99 99 99 99 99 9a, which is -0.8 exactly); (2) frame is 0xe0 in candidate vs 0xa8 in target, so the `Blob68 sp38` (26 words) local is too big for the target, and the `chain_0`/`goto` construct is a draft artifact and should be removed; (3) `Rec_` struct casts were replaced by `__repair_field_114` in the saved C, check that the `value` field offset (0x114) matches the asm before tuning. Next step: fix the -0.8 literal and shrink sp38 so the frame is 0xa8, then compile.",
+  "by": "claude-haiku-61",
+  "created_at": 1797291211.22715,
+  "score_before": 1759,
+  "score_after": 1759,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Profile probe: this saved C scores 1454 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1759 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797749022.429517,
+  "score_before": 1759,
+  "score_after": 1454,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Profile probe: this saved C scores 1441 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 1759 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015145.899895,
+  "score_before": 1759,
+  "score_after": 1441,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
+ },
+ {
+  "function": "func_802F7A50",
+  "text": "Profile probe: the attempt kept under another profile scores 1441 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), the saved C scores 1759 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798133886.245313,
+  "score_before": 1759,
+  "score_after": 1441,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
  }
 ]
