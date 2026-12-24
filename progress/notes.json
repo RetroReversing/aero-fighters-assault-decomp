@@ -9816,15 +9816,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
  },
  {
-  "function": "func_802326D0",
-  "text": "Not matched. Clean rewrite reached 2645 (76%) at revision 0ce03584bfe342f0f441. Structure confirmed from asm: x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0); if (arg3&0xFF) branch: d=y-x, reject d in {1,0,-0x3F}, x+=1, y-=1; else: reject d in {-1,0,0x3F}, x-=1, y+=1; both wrap x and y into [0,63] (>=0x40 subtract, <0 add), return *(u16*)(D_8024E8C0 + y*0x80 + x*2). Remaining diff: target spills arg1 to 4(sp) and arg2 to 8(sp) at entry (before the subu's, with move t7,a1 / move t9,a2 copies), and spills arg3 to 0xC(sp) later; candidate spills a3 first and does andi early. Local repairs (declaration_order, mask_to_narrow_cast, etc.) didn't beat 2645. Next step: try copying args into locals first (s32 a1c = arg1; s32 a2c = arg2;) before the subu so the spills and move-copies line up, and keep arg3 test as (arg3 & 0xFF) placed after the t computation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796650882.0933938,
-  "score_before": 3790,
-  "score_after": 2645,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
- },
- {
   "function": "mathSinf",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session context budget. Start from the m2c draft/best attempt (score 1995 under ido-7.1; ido-5.3 -O2 gives 1910 per the recorded note). Next step: check the ido-5.3 profile with try_compiler on the saved C before hand-editing the float sin range reduction (temp_fv0 * D_80253F38 rounding, var_v0 +/-0.5 branch).",
   "by": "api-claude-haiku-5-5-20",
@@ -19762,14 +19753,6 @@
   "score_after": 3535
  },
  {
-  "function": "func_802326D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn; releasing to stop within the session budget. Saved candidate is a messy draft (scores around 2125-2645 per brief). Structure per the brief: x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0); branch on arg3&0xFF; reject d in {1,0,-0x3F} or {-1,0,0x3F}; step x and y by one, wrap both into [0,63]; return *(u16*)(D_8024E8C0 + y*0x80 + x*2). Next step: write the index as (y<<7)+(x<<1) in one expression and keep the wrap as two if/else-if pairs per axis, then check whether the wrap uses the 0x40 compare or the sign test first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695440.886324,
-  "score_before": 2125,
-  "score_after": 2125
- },
- {
   "function": "mathSinf",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn; releasing to stop within the session budget. Per the brief, the best saved C is the m2c float sine-style range reduction (score 1780 under ido-7.1; 1695 recorded under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, via try_compiler then suggest). Next step: check the ido-5.3 profile with try_compiler on the saved C first, then fix the rounding branch (var_v0 = (s32)(x*D_80253F38 +/- 0.5)) and the odd/even sign handling, keeping the __repair_operand line only if it helps.",
   "by": "api-claude-haiku-5-5-20",
@@ -27334,14 +27317,6 @@
   "created_at": 1796787996.985161,
   "score_before": 3535,
   "score_after": 3535
- },
- {
-  "function": "func_802326D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (budget nearly used). Saved best 2125 is messy; the clean rewrite at rev 0ce03584bfe342f0f441 reached 2645. Structure: x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0); branch on arg3&0xFF; reject d=y-x in {1,0,-0x3F} (forward) or {-1,0,0x3F} (backward); step x,y by +-1, wrap both into [0,63]; return *(u16*)(D_8024E8C0 + y*0x80 + x*2). Next step: write the two branches as separate code paths with the wrap done on s16 locals in the same order as the target, and check the index expression order (y<<7 + x*2).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788000.977227,
-  "score_before": 2125,
-  "score_after": 2125
  },
  {
   "function": "mathSinf",
@@ -35847,15 +35822,6 @@
   "created_at": 1796814571.3838148,
   "score_before": 3535,
   "score_after": 3535
- },
- {
-  "function": "func_802326D0",
-  "text": "Not matched. Structure is clear: x=(s16)(a1-16*a0), y=(s16)(a2-16*a0); if a3&0xFF: d=y-x, reject d in {1,0,-0x3F}, x1=x+1, y1=y-1, wrap both into [0,64) (>=0x40 subtract, <0 add), return u16 at D_8024E8C0 + x1*128 + y1*2. else: reject d in {-1,0,0x3F}, x1=x-1, y1=y+1, wrap, return at D_8024E8C0 + y1*128 + x1*2. Best judged: rev 95464e1c15ef21535e39 scored 2385 (arg1/arg2 reassigned in place, locals x1/y1 s16). Remaining diff: target prologue stores homes sw a1,4(sp); sw a2,8(sp); copies move t7,a1; move t9,a2; then sw a3,0xc(sp) and andi t0,a3,0xff come after the subu/sll/sra of x,y. Local-copy variants (x=arg1 via temp t) scored 3940 (worse). Next step: try declaring arg3 as u8 with the andi applied after x/y computed and force arg1/arg2 stores by reassigning them to local copies in the exact order (store a1, copy, store a2, copy); or try_local_repairs on rev 95464e1c15ef21535e39.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814636.4446368,
-  "score_before": 2645,
-  "score_after": 2385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
  },
  {
   "function": "mathSinf",
@@ -46410,14 +46376,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
  },
  {
-  "function": "func_802326D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context/turn budget nearly used. Claimed and released unworked. Current candidate (rev 449041afd41153c49adb) does not compile: D_8024E8C0 is undefined in the candidate context (declared extern at top; check the header). Next step: declare D_8024E8C0 in the header, then start from the clean version in the brief (x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0), wrap into [0,63], return u16 at D_8024E8C0 + ...), and compare against the saved best 2125.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796843180.492298,
-  "score_before": 2125,
-  "score_after": 2125
- },
- {
   "function": "mathSinf",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; claimed and released without compiling. Next step: try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the saved m2c C (scored 1695 there, vs 1780 under ido-7.1). Then clean up the double temporaries (remove __repair_operand, use plain locals). Target spills arg0 to stack (swc1 f12,(sp)) and reloads it as integer for the exponent test and as float for the small-|x| return.",
   "by": "api-claude-haiku-5-5-20",
@@ -51071,15 +51029,6 @@
   "created_at": 1796854776.973449,
   "score_before": 3535,
   "score_after": 3535
- },
- {
-  "function": "func_802326D0",
-  "text": "Not matched. Best compiling candidate: rev 155b50ffffd4ce27050e, score 2540 (saved-best 2125 source does not compile, do not restore it). Structure of the target is clear: x=(s16)(a1-16*a0), y=(s16)(a2-16*a0). If a3!=0: reject d=y-x in {1,0,-0x3F}; x+=1, y-=1; wrap each into [0,64) (>=0x40 subtract, <0 add); return u16 at D+x*128+y*2. Else: reject d in {-1,0,0x3F}; x-=1, y+=1; wrap; return at D+y*128+x*2. Remaining diff is in the prologue: target spills arg1, arg2, arg3 to 4/8/0xC($sp) (sw a1,4; sw a2,8; sw a3,0xC) before copying them into temps (move t7,a1; move t9,a2). My C does not reproduce these stores. Tried: arg3 & 0xFF instead of !=0 (2490); a1/a2 copy locals (2490); variadic f(s32 arg0, ...) with *((s32*)&arg0+k) reads (3775, wrong: target reads regs directly, no stack loads); local repairs families (best still 2540, no gain). Next step: find a matched function in this game with the same prologue spill of a1..a3 (find_similar) to learn what source shape causes IDO to home args; then rebuild the wrap logic on that shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854850.336384,
-  "score_before": 2385,
-  "score_after": 2385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
  },
  {
   "function": "mathSinf",
@@ -64055,14 +64004,6 @@
   "score_after": 3535
  },
  {
-  "function": "func_802326D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Candidate rev 494f6cd9b32a6a8f34b3 has undeclared D_8024E8C0 in the judge context and mixed-up temporaries; saved best 2125 source does not compile. Best compiling candidate per earlier notes: rev 155b50ffffd4ce27050e (score 2540). Next step: declare `extern s32 D_8024E8C0;` (or the header's name for the wrapped 64x64 u16 grid) in the header, then restart from the clean structure in the notes: x=(s16)(a1-16*a0), y=(s16)(a2-16*a0); if a3 != 0 reject d=y-x in {1,0,-0x3F} else in {-1,0,0x3F}; step x/y, wrap each into [0,64), return u16 at base + x*128 + y*2 (a3 != 0) or base + y*128 + x*2 (otherwise).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009522.3692539,
-  "score_before": 2125,
-  "score_after": 2125
- },
- {
   "function": "runAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Current m2c draft does not compile (pointer arithmetic on sp64/sp7C arrays; do-while end test compares pointer to int). Compiling candidate rev 39af3c14bae5fd1efe7f scores 17083 (worse than saved 719). Structure: three fault_assert checks on arg0/arg1/arg2; rec = gAudioEventCallbackLists + arg0*0x54; count = *(s32*)(rec+0x50); if count>0 copy (fn,arg) 8-byte entries from rec into a local array sp64 (unrolled by 4 with remainder loop), then call each entry's fn(arg0, arg, arg2) in order. Next step: type sp64 as s32[6] and sp7C as s32[17], replace the pointer-compare do-while end tests with integer index compares, and compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -67389,15 +67330,6 @@
   "score_after": 3535
  },
  {
-  "function": "func_802326D0",
-  "text": "Not matched. Best compiling candidate this session: rev 0726289c21efedb22e7d, score 2600 (76.5%); the saved-best 2125 source does not compile, so do not restore it. Structure now correct: x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0); arg3!=0 branch: d=y-x, reject d in {1,0,-0x3F}, x+=1,y-=1; arg3==0 branch: reject d in {-1,0,0x3F}, x-=1,y+=1; wrap each into [0,64); return u16 at gWrappedCellGrid + x*128+y*2 (arg3!=0) or y*128+x*2 (arg3==0). Remaining diff: target copies arg1/arg2 to temps and spills them to 4($sp)/8($sp) before the subu (sw a1,4; move t7,a1; sw a2,8; move t9,a2); the arg3 andi t0,a3,0xff comes after the x/y sll/sra and before the arg3 beqz; my version emits andi/bnez first and spill of arg3 at 0xC. Variants that reassign params (arg1=(s16)(arg1-v0)) scored 5355 (worse); s32 temp locals 4920-4930; (arg3&0xFF)==0 gave 2550 (worse). Next step: keep 0726 source, try s32 temps for arg1/arg2 read via copies declared so the spill is emitted before the subu, and move the arg3 &0xFF test after the x/y s16 casts.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019021.148288,
-  "score_before": 2385,
-  "score_after": 2385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
- },
- {
   "function": "runAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used; released unworked. Current m2c draft has compile errors (pointer arithmetic on sp64/sp7C arrays, pointer-vs-int do-while test). Next step: type sp64 as s32[6] and sp7C as s32[17], rewrite the loop end tests as s32 index compares, then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -67833,14 +67765,6 @@
   "created_at": 1797020154.438467,
   "score_before": 3535,
   "score_after": 3535
- },
- {
-  "function": "func_802326D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end. Current candidate rev 494f6cd9b32a6a8f34b3 has undeclared D_8024E8C0 and mixed temporaries (judge error at lines 35 and 53). Best compiling candidate per earlier notes: rev 155b50ffffd4ce27050e (score 2540); rev 0726289c21efedb22e7d scored 2600. Next step: start from rev 155b50ffffd4ce27050e, declare extern s32 D_8024E8C0; in the header, then compile and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797020165.502204,
-  "score_before": 2125,
-  "score_after": 2125
  },
  {
   "function": "runAudioEventCallbacks",
@@ -69860,14 +69784,6 @@
   "score_before": 10535,
   "score_after": 10505,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
- },
- {
-  "function": "func_802326D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Current candidate rev 494f6cd9b32a6a8f34b3 has an undeclared D_8024E8C0 and mixed temporaries. Next step: start from the best compiling rev 0726289c21efedb22e7d (score 2600) or 155b50ffffd4ce27050e (2540), then fix the wrap logic on the arg3 branches and regroup temporaries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030896.7180228,
-  "score_before": 2125,
-  "score_after": 2125
  },
  {
   "function": "runAudioEventCallbacks",
@@ -72765,15 +72681,6 @@
   "score_after": 3535
  },
  {
-  "function": "func_802326D0",
-  "text": "Rewrote from the assembly as clean C (rev ed3518beaa6d42e092cf, score 2795, compiles). Control flow matches the target's semantics: arg3!=0 branch returns 0xFFFF on d==1/0/-0x3F, else a1+=1, a2-=1, wrap both into [0,0x40), index = a2*128 + a1*2 from gWrappedCellGrid. arg3==0 branch: d==-1/0/0x3F (with a1-1 compare), a1-=1, a2+=1, same wrap. Remaining mismatch is structural: target spills arg1/arg2 to 4($sp)/8($sp) and keeps copies in $t7/$t9 (move before the sll), i.e. the original keeps the raw args live across the stack; candidate computes off first and spills a3. Variants tried (score 2930/2940, worse): arg3 as s32 with (arg3&0xFF)!=0, and arg1=arg1 copy. Next step: try declaring the raw args as separate locals (s32 t7 = arg1; s32 t9 = arg2;) before computing off = arg0<<4, and make the arg3 test a u8 (andi then beqz) so the first ops are sll/sw/move as in the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797037827.742978,
-  "score_before": 2385,
-  "score_after": 2385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
- },
- {
   "function": "runAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session budget end without a compile. Current m2c draft does not compile (sp64/sp7C are char arrays used in pointer arithmetic; stray 'u8 *var_s0;' declarations inside blocks; do-while end test compares pointer with int). Next step: declare sp64 as s32[6] and sp7C as s32[17], use s32 index compares in the loops, then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -72954,14 +72861,6 @@
   "created_at": 1797038833.711094,
   "score_before": 3535,
   "score_after": 3535
- },
- {
-  "function": "func_802326D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Current candidate 494f6cd9b32a6a8f34b3 has an undeclared D_8024E8C0 and mixed temporaries. Start from the best compiling revision 0726289c21efedb22e7d (score 2600) or the clean rewrite ed3518beaa6d42e092cf (2795, compiles, control flow right). Next step: fix the wrap logic on the arg3 branches and regroup temporaries, then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797038838.691658,
-  "score_before": 2125,
-  "score_after": 2125
  },
  {
   "function": "runAudioEventCallbacks",
@@ -78210,14 +78109,6 @@
   "created_at": 1797077798.2809758,
   "score_before": 3535,
   "score_after": 3535
- },
- {
-  "function": "func_802326D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. Current candidate 494f6cd9b32a6a8f34b3 has an undeclared D_8024E8C0 and mixed temporaries. Start from clean rewrite ed3518beaa6d42e092cf (score 2795, compiles) or best compiling 0726289c21efedb22e7d (2600). Next step: fix the arg3 branch wrap logic and the arg1/arg2 spill layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077802.258624,
-  "score_before": 2125,
-  "score_after": 2125
  },
  {
   "function": "runAudioEventCallbacks",
@@ -84357,14 +84248,6 @@
   "score_after": 3535
  },
  {
-  "function": "func_802326D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort kept low; ending). Current candidate 494f6cd9b32a6a8f34b3 has an undeclared D_8024E8C0 and mixed temporaries. Start from the clean rewrite ed3518beaa6d42e092cf (score 2795, compiles, control flow right) or best compiling 0726289c21efedb22e7d (2600). Next step: fix the arg3-branch wrap logic and the arg1/arg2 spill layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089189.604127,
-  "score_before": 2125,
-  "score_after": 2125
- },
- {
   "function": "runAudioEventCallbacks",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort kept low; ending). The m2c draft rev bd37b5015826c03dd725 does not compile: sp64 and sp7C are char arrays used in pointer arithmetic, stray 'u8 *var_s0;' declarations inside blocks, do-while ends compare pointer with int. Next step: type sp64 as s32[6] and sp7C as s32[17], use s32 indices, and rewrite the two loops as plain for loops.",
   "by": "api-claude-haiku-5-5-20",
@@ -90279,15 +90162,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
  },
  {
-  "function": "func_802326D0",
-  "text": "Not matched. Rewrite 10357bbde83db2c742fd (the saved candidate with the messy `(arg0 & 0xFFFFFFFFu)` chain removed and wrap logic as plain if/else) scores 2720, saved best 2125 is still better. Remaining diff: the target spills a1 and a2 to the caller slots (`sw $a1,4($sp)`, `sw $a2,8($sp)`) and copies them into t7/t9 before the subtractions; and a3 is spilled to 0xc($sp) after the t0 test. My rewrite does not keep the arg spills. Next step: keep arg1/arg2 live across the whole function (e.g. use them in a later expression) so IDO spills them at entry, then fix the register order of the subu/sll pairs.\nplain if/else wrap rewrite of the saved candidate\nscore 2125 saved best -> 2720 this rewrite; arg spills missing",
-  "by": "claude-haiku-61",
-  "created_at": 1797274025.342426,
-  "score_before": 2385,
-  "score_after": 2385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
- },
- {
   "function": "runAudioEventCallbacks",
   "text": "Not matched; releasing early at 2 compiles. Best C I have (score 10902, revision 0cf0e16899ca289e7bbf) is far worse than saved-best (680, revision 70ee5af0211c10d0163d), which is the m2c draft and does not compile as-is. My rewrite has the right operations (count = *(s32*)(src+0x50); prefix loop for count&3; 4-at-a-time copy loop; final calls buf[i].fn(arg0, buf[i].arg, arg2)) but the frame is 0xB8 vs 0xC0 and the copy loops are shaped wrongly. Next step: write the copy loops with pointer induction variables (dst/src advanced by 8 and 0x20) so the target's single-pointer loops appear, and enlarge the local array so the frame is 0xC0 (buf starts at sp+0x64; sp+0x7C is buf+3).",
   "by": "claude-haiku-61",
@@ -95082,15 +94956,6 @@
   "score_after": 3535
  },
  {
-  "function": "func_802326D0",
-  "text": "Not matched; releasing at low effort. Logic derived from the target asm: x=(s16)(arg1-arg0*16), y=(s16)(arg2-arg0*16), d=y-x. If (arg3&0xFF)==0: return 0xFFFF when d in {-1,0,63}, else X=x-1, Y=y+1. If arg3&0xFF!=0: return 0xFFFF when d in {1,0,-63}, else X=x+1, Y=y-1. Then wrap X and Y into [0,64) (>=64: -=64; <0: +=64) and return *(u16*)((s8*)&gWrappedCellGrid + (Y<<7) + (X<<1)).\nTried: clean if/else version (candidate 4f9b5212669285cd2b9a): compiles, score 8900, worse than saved best 2125. Diff: target spills a1/a2 to 4($sp)/8($sp) and copies them to t7/t9 before the subtractions; a3 spilled to 0xC($sp) after the t0 test; target tests the raw a3 byte with beqz, not andi+bnez; my version sign-extends temporaries twice.\nNext step: start from the saved best 2125 (494f6cd9b32a6a8f34b3, which has an undeclared-looking mix of temporaries) and rewrite it to the logic above with the arg spills kept as s32 args; compile once and fix structure before registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797352411.458319,
-  "score_before": 2385,
-  "score_after": 2385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
- },
- {
   "function": "runAudioEventCallbacks",
   "text": "Not matched. Best compiling C (revision 9beb7689ee8f3dd2f74f, score 12633) is far worse than saved best (680, m2c draft, which does not compile). Layout facts from the target: frame 0xC0; saved s0..s4 + ra at 0x18..0x2C; buf of 8-byte {fn,arg} entries at sp+0x64; count at list+0x50 with list = gAudioEventCallbackLists + arg0*0x54; arg0 in s3, arg2 in s4, count in s2, i in s1, arg1 in s0 (only used for the assert, then reused as a pointer). Prefix count&3 is computed once and kept in v1. Problems with my versions: struct copies per entry add temporaries, and IDO allocates s5/s6 extra and frame grows to 0xE8-0xF0. Next step: compile with the prefix copy as explicit word copies (s32 pointers src/dst, no struct assignment), keep count&3 in one local, and drop the list variable so only s0..s4 are live across the calls.",
   "by": "claude-haiku-61",
@@ -97194,15 +97059,6 @@
   "score_before": 10310,
   "score_after": 8940,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
- },
- {
-  "function": "func_802326D0",
-  "text": "Unmatched. Saved best 2125 stands (get_candidate(saved_best) first; the handoffs disagree on the revision). This session's compile (rev 795bef0d) was a stub I wrote without the full logic: 55 of the target's 111 instructions, score 9260. Do not reuse it.\nThe target's real shape: it spills arg1 and arg2 to 4($sp) and 8($sp) and copies them to t7/t9 before the two subtractions by arg0*16; it tests arg3 as a byte (andi 0xff) and spills arg3 to 0xc($sp) after the first test; the wrap for v (+/-0x40) uses slti/bnez and bgezl branch shapes, not ternaries.\nNext step: start from saved best 2125 and fix only the spill and copy sequence (sw a1 to 4($sp), move t7,a1; sw a2 to 8($sp), move t9,a2), then compile once and check the instruction count reaches 111 before touching any branch or register.",
-  "by": "claude-haiku-61",
-  "created_at": 1797380312.588711,
-  "score_before": 2385,
-  "score_after": 2385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
  },
  {
   "function": "runAudioEventCallbacks",
@@ -101318,14 +101174,6 @@
   "score_before": 245,
   "score_after": 245,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:103cae489f712ebddc565e3037b40f6692bf5d3776f38ab0abf4348b5569f692"
- },
- {
-  "function": "func_802326D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session; released unchanged so it is not left held. Saved best (2125, rev 494f6cd9b32a6a8f34b3) is a messy draft with undeclared-looking temporaries and doesn't match. Next step: rewrite from scratch as s32 args with the logic x=(s16)(arg1-arg0*16), y=(s16)(arg2-arg0*16), d=y-x, then the wrap-by-0x40 cases and a gWrappedCellGrid u16 lookup; compile once and fix structure before registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797399342.180088,
-  "score_before": 2125,
-  "score_after": 2125
  },
  {
   "function": "runAudioEventCallbacks",
@@ -107099,15 +106947,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
  },
  {
-  "function": "func_802326D0",
-  "text": "claude-haiku-61 (session 4): clean rewrite from the asm logic (x=(s16)(arg1-arg0*16), y=(s16)(arg2-arg0*16); arg3!=0 branch: d=y-x, returns 0xFFFF on d==1/0/-0x3F, index x*128+y*2; arg3==0 branch: d==-1/0/0x3F, x-=1, y+=1, index y*128+x*2; both wrap at 0x40) compiles to 111 insns but scores 3080, worse than saved 2125. Remaining diff is the entry spills: target stores a1,a2,a3 to 4/8/0xC($sp) (sw a1 4(sp), move t7,a1, sw a2 8(sp), move t9,a2) before any arithmetic, and my version uses andi a3 first. Also the 0x3F comparison order differs.\nNext step: start from the saved 2125 source and force the entry spills by keeping args live into the second branch (e.g. read arg1/arg2 again after the branch), then compile once and check the spill order before touching registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797423050.525777,
-  "score_before": 2385,
-  "score_after": 2385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
- },
- {
   "function": "runAudioEventCallbacks",
   "text": "Not matched. Best this session: revision 6fd37d89924102fd5efb, score 12534 (u8 *base = gAudioEventCallbackLists + arg0*0x54, local AudioEvt buf[10], unrolled copy). Also tried: list-pointer variant 12529 (afe937b422f3ae971e18); direct global indexing 18894; inline-base 16409 (54cf9ee82b670f511970); src/dst pointer peel 14488 (97917ec2af3af82c210e). Saved best 680 is an m2c draft that does not compile, so it is not a usable start.\nFacts: buf is at sp+0x64, 0x50 bytes; target frame 0xC0 saves s0-s4 + ra (arg1 in s0 only tested, arg0 in s3, arg2 in s4, n in s2, i in s1). Every variant gets 0xE0-0xF0 frames and saves s5-s7/fp because the pointer/index locals stay live across the asserts. The peel loop in the target does i++ and dst+=8 before the stores (stores at -8/-4 offsets from the advanced dst), and the unrolled loop's end test is against buf+3+n. The call loop uses s0 as the buf cursor.\nNext step: keep ALL of src, dst, base, n out of locals that live across the asserts: compute n and src only AFTER the three asserts (they already are) and make the peel loop's dst a plain buf index, so only arg0, arg2, n survive the calls. If the frame still doesn't drop to 0xC0, test whether a second local (~0x34 bytes at sp+0x30) is needed.",
   "by": "claude-haiku-61",
@@ -109383,15 +109222,6 @@
   "score_before": 8462,
   "score_after": 8462,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
- },
- {
-  "function": "func_802326D0",
-  "text": "Not matched. Saved best 2125 stands. Best this claim: 2540 (clean rewrite, both arg3 paths from the asm; 108 insns vs 111). Moving the arg1/arg2 reads into the arg3 branch scored 2930 and added a stack frame (addiu sp,-8), so that is wrong. Copying arg1/arg2 to s32 locals at entry (t7/t9) also scored 2930 with the same frame, so the entry spills need a different form. Target: sw a1 to 4($sp) and sw a2 to 8($sp) at entry, move t7,a1 / move t9,a2, and sw a3 to 0xC($sp); there is no separate frame growth. Next step: write the entry as spilled args without any new locals (keep arg1/arg2 as the params, use them directly for the subu), and check the frame is 0x18 before touching the branch order.",
-  "by": "claude-haiku-60",
-  "created_at": 1797781858.641277,
-  "score_before": 2385,
-  "score_after": 2385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
  },
  {
   "function": "runAudioEventCallbacks",
@@ -132471,5 +132301,175 @@
   "score_before": 1950,
   "score_after": 1950,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2900eabbb6cb7a963a59b1a4151355ed8accfa270a4c0627f58aa2b420407a10"
+ },
+ {
+  "function": "func_802326D0",
+  "text": "Not matched. Clean rewrite reached 2645 (76%) at revision 0ce03584bfe342f0f441. Structure confirmed from asm: x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0); if (arg3&0xFF) branch: d=y-x, reject d in {1,0,-0x3F}, x+=1, y-=1; else: reject d in {-1,0,0x3F}, x-=1, y+=1; both wrap x and y into [0,63] (>=0x40 subtract, <0 add), return *(u16*)(D_8024E8C0 + y*0x80 + x*2). Remaining diff: target spills arg1 to 4(sp) and arg2 to 8(sp) at entry (before the subu's, with move t7,a1 / move t9,a2 copies), and spills arg3 to 0xC(sp) later; candidate spills a3 first and does andi early. Local repairs (declaration_order, mask_to_narrow_cast, etc.) didn't beat 2645. Next step: try copying args into locals first (s32 a1c = arg1; s32 a2c = arg2;) before the subu so the spills and move-copies line up, and keep arg3 test as (arg3 & 0xFF) placed after the t computation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796650882.0933938,
+  "score_before": 3790,
+  "score_after": 2645,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
+ },
+ {
+  "function": "func_802326D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn; releasing to stop within the session budget. Saved candidate is a messy draft (scores around 2125-2645 per brief). Structure per the brief: x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0); branch on arg3&0xFF; reject d in {1,0,-0x3F} or {-1,0,0x3F}; step x and y by one, wrap both into [0,63]; return *(u16*)(D_8024E8C0 + y*0x80 + x*2). Next step: write the index as (y<<7)+(x<<1) in one expression and keep the wrap as two if/else-if pairs per axis, then check whether the wrap uses the 0x40 compare or the sign test first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695440.886324,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
+  "function": "func_802326D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session (budget nearly used). Saved best 2125 is messy; the clean rewrite at rev 0ce03584bfe342f0f441 reached 2645. Structure: x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0); branch on arg3&0xFF; reject d=y-x in {1,0,-0x3F} (forward) or {-1,0,0x3F} (backward); step x,y by +-1, wrap both into [0,63]; return *(u16*)(D_8024E8C0 + y*0x80 + x*2). Next step: write the two branches as separate code paths with the wrap done on s16 locals in the same order as the target, and check the index expression order (y<<7 + x*2).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788000.977227,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
+  "function": "func_802326D0",
+  "text": "Not matched. Structure is clear: x=(s16)(a1-16*a0), y=(s16)(a2-16*a0); if a3&0xFF: d=y-x, reject d in {1,0,-0x3F}, x1=x+1, y1=y-1, wrap both into [0,64) (>=0x40 subtract, <0 add), return u16 at D_8024E8C0 + x1*128 + y1*2. else: reject d in {-1,0,0x3F}, x1=x-1, y1=y+1, wrap, return at D_8024E8C0 + y1*128 + x1*2. Best judged: rev 95464e1c15ef21535e39 scored 2385 (arg1/arg2 reassigned in place, locals x1/y1 s16). Remaining diff: target prologue stores homes sw a1,4(sp); sw a2,8(sp); copies move t7,a1; move t9,a2; then sw a3,0xc(sp) and andi t0,a3,0xff come after the subu/sll/sra of x,y. Local-copy variants (x=arg1 via temp t) scored 3940 (worse). Next step: try declaring arg3 as u8 with the andi applied after x/y computed and force arg1/arg2 stores by reassigning them to local copies in the exact order (store a1, copy, store a2, copy); or try_local_repairs on rev 95464e1c15ef21535e39.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814636.4446368,
+  "score_before": 2645,
+  "score_after": 2385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
+ },
+ {
+  "function": "func_802326D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context/turn budget nearly used. Claimed and released unworked. Current candidate (rev 449041afd41153c49adb) does not compile: D_8024E8C0 is undefined in the candidate context (declared extern at top; check the header). Next step: declare D_8024E8C0 in the header, then start from the clean version in the brief (x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0), wrap into [0,63], return u16 at D_8024E8C0 + ...), and compare against the saved best 2125.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843180.492298,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
+  "function": "func_802326D0",
+  "text": "Not matched. Best compiling candidate: rev 155b50ffffd4ce27050e, score 2540 (saved-best 2125 source does not compile, do not restore it). Structure of the target is clear: x=(s16)(a1-16*a0), y=(s16)(a2-16*a0). If a3!=0: reject d=y-x in {1,0,-0x3F}; x+=1, y-=1; wrap each into [0,64) (>=0x40 subtract, <0 add); return u16 at D+x*128+y*2. Else: reject d in {-1,0,0x3F}; x-=1, y+=1; wrap; return at D+y*128+x*2. Remaining diff is in the prologue: target spills arg1, arg2, arg3 to 4/8/0xC($sp) (sw a1,4; sw a2,8; sw a3,0xC) before copying them into temps (move t7,a1; move t9,a2). My C does not reproduce these stores. Tried: arg3 & 0xFF instead of !=0 (2490); a1/a2 copy locals (2490); variadic f(s32 arg0, ...) with *((s32*)&arg0+k) reads (3775, wrong: target reads regs directly, no stack loads); local repairs families (best still 2540, no gain). Next step: find a matched function in this game with the same prologue spill of a1..a3 (find_similar) to learn what source shape causes IDO to home args; then rebuild the wrap logic on that shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854850.336384,
+  "score_before": 2385,
+  "score_after": 2385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
+ },
+ {
+  "function": "func_802326D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Candidate rev 494f6cd9b32a6a8f34b3 has undeclared D_8024E8C0 in the judge context and mixed-up temporaries; saved best 2125 source does not compile. Best compiling candidate per earlier notes: rev 155b50ffffd4ce27050e (score 2540). Next step: declare `extern s32 D_8024E8C0;` (or the header's name for the wrapped 64x64 u16 grid) in the header, then restart from the clean structure in the notes: x=(s16)(a1-16*a0), y=(s16)(a2-16*a0); if a3 != 0 reject d=y-x in {1,0,-0x3F} else in {-1,0,0x3F}; step x/y, wrap each into [0,64), return u16 at base + x*128 + y*2 (a3 != 0) or base + y*128 + x*2 (otherwise).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009522.3692539,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
+  "function": "func_802326D0",
+  "text": "Not matched. Best compiling candidate this session: rev 0726289c21efedb22e7d, score 2600 (76.5%); the saved-best 2125 source does not compile, so do not restore it. Structure now correct: x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0); arg3!=0 branch: d=y-x, reject d in {1,0,-0x3F}, x+=1,y-=1; arg3==0 branch: reject d in {-1,0,0x3F}, x-=1,y+=1; wrap each into [0,64); return u16 at gWrappedCellGrid + x*128+y*2 (arg3!=0) or y*128+x*2 (arg3==0). Remaining diff: target copies arg1/arg2 to temps and spills them to 4($sp)/8($sp) before the subu (sw a1,4; move t7,a1; sw a2,8; move t9,a2); the arg3 andi t0,a3,0xff comes after the x/y sll/sra and before the arg3 beqz; my version emits andi/bnez first and spill of arg3 at 0xC. Variants that reassign params (arg1=(s16)(arg1-v0)) scored 5355 (worse); s32 temp locals 4920-4930; (arg3&0xFF)==0 gave 2550 (worse). Next step: keep 0726 source, try s32 temps for arg1/arg2 read via copies declared so the spill is emitted before the subu, and move the arg3 &0xFF test after the x/y s16 casts.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019021.148288,
+  "score_before": 2385,
+  "score_after": 2385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
+ },
+ {
+  "function": "func_802326D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end. Current candidate rev 494f6cd9b32a6a8f34b3 has undeclared D_8024E8C0 and mixed temporaries (judge error at lines 35 and 53). Best compiling candidate per earlier notes: rev 155b50ffffd4ce27050e (score 2540); rev 0726289c21efedb22e7d scored 2600. Next step: start from rev 155b50ffffd4ce27050e, declare extern s32 D_8024E8C0; in the header, then compile and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797020165.502204,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
+  "function": "func_802326D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used). Current candidate rev 494f6cd9b32a6a8f34b3 has an undeclared D_8024E8C0 and mixed temporaries. Next step: start from the best compiling rev 0726289c21efedb22e7d (score 2600) or 155b50ffffd4ce27050e (2540), then fix the wrap logic on the arg3 branches and regroup temporaries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030896.7180228,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
+  "function": "func_802326D0",
+  "text": "Rewrote from the assembly as clean C (rev ed3518beaa6d42e092cf, score 2795, compiles). Control flow matches the target's semantics: arg3!=0 branch returns 0xFFFF on d==1/0/-0x3F, else a1+=1, a2-=1, wrap both into [0,0x40), index = a2*128 + a1*2 from gWrappedCellGrid. arg3==0 branch: d==-1/0/0x3F (with a1-1 compare), a1-=1, a2+=1, same wrap. Remaining mismatch is structural: target spills arg1/arg2 to 4($sp)/8($sp) and keeps copies in $t7/$t9 (move before the sll), i.e. the original keeps the raw args live across the stack; candidate computes off first and spills a3. Variants tried (score 2930/2940, worse): arg3 as s32 with (arg3&0xFF)!=0, and arg1=arg1 copy. Next step: try declaring the raw args as separate locals (s32 t7 = arg1; s32 t9 = arg2;) before computing off = arg0<<4, and make the arg3 test a u8 (andi then beqz) so the first ops are sll/sw/move as in the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797037827.742978,
+  "score_before": 2385,
+  "score_after": 2385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
+ },
+ {
+  "function": "func_802326D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Current candidate 494f6cd9b32a6a8f34b3 has an undeclared D_8024E8C0 and mixed temporaries. Start from the best compiling revision 0726289c21efedb22e7d (score 2600) or the clean rewrite ed3518beaa6d42e092cf (2795, compiles, control flow right). Next step: fix the wrap logic on the arg3 branches and regroup temporaries, then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797038838.691658,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
+  "function": "func_802326D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. Current candidate 494f6cd9b32a6a8f34b3 has an undeclared D_8024E8C0 and mixed temporaries. Start from clean rewrite ed3518beaa6d42e092cf (score 2795, compiles) or best compiling 0726289c21efedb22e7d (2600). Next step: fix the arg3 branch wrap logic and the arg1/arg2 spill layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077802.258624,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
+  "function": "func_802326D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort kept low; ending). Current candidate 494f6cd9b32a6a8f34b3 has an undeclared D_8024E8C0 and mixed temporaries. Start from the clean rewrite ed3518beaa6d42e092cf (score 2795, compiles, control flow right) or best compiling 0726289c21efedb22e7d (2600). Next step: fix the arg3-branch wrap logic and the arg1/arg2 spill layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089189.604127,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
+  "function": "func_802326D0",
+  "text": "Not matched. Rewrite 10357bbde83db2c742fd (the saved candidate with the messy `(arg0 & 0xFFFFFFFFu)` chain removed and wrap logic as plain if/else) scores 2720, saved best 2125 is still better. Remaining diff: the target spills a1 and a2 to the caller slots (`sw $a1,4($sp)`, `sw $a2,8($sp)`) and copies them into t7/t9 before the subtractions; and a3 is spilled to 0xc($sp) after the t0 test. My rewrite does not keep the arg spills. Next step: keep arg1/arg2 live across the whole function (e.g. use them in a later expression) so IDO spills them at entry, then fix the register order of the subu/sll pairs.\nplain if/else wrap rewrite of the saved candidate\nscore 2125 saved best -> 2720 this rewrite; arg spills missing",
+  "by": "claude-haiku-61",
+  "created_at": 1797274025.342426,
+  "score_before": 2385,
+  "score_after": 2385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
+ },
+ {
+  "function": "func_802326D0",
+  "text": "Not matched; releasing at low effort. Logic derived from the target asm: x=(s16)(arg1-arg0*16), y=(s16)(arg2-arg0*16), d=y-x. If (arg3&0xFF)==0: return 0xFFFF when d in {-1,0,63}, else X=x-1, Y=y+1. If arg3&0xFF!=0: return 0xFFFF when d in {1,0,-63}, else X=x+1, Y=y-1. Then wrap X and Y into [0,64) (>=64: -=64; <0: +=64) and return *(u16*)((s8*)&gWrappedCellGrid + (Y<<7) + (X<<1)).\nTried: clean if/else version (candidate 4f9b5212669285cd2b9a): compiles, score 8900, worse than saved best 2125. Diff: target spills a1/a2 to 4($sp)/8($sp) and copies them to t7/t9 before the subtractions; a3 spilled to 0xC($sp) after the t0 test; target tests the raw a3 byte with beqz, not andi+bnez; my version sign-extends temporaries twice.\nNext step: start from the saved best 2125 (494f6cd9b32a6a8f34b3, which has an undeclared-looking mix of temporaries) and rewrite it to the logic above with the arg spills kept as s32 args; compile once and fix structure before registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797352411.458319,
+  "score_before": 2385,
+  "score_after": 2385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
+ },
+ {
+  "function": "func_802326D0",
+  "text": "Unmatched. Saved best 2125 stands (get_candidate(saved_best) first; the handoffs disagree on the revision). This session's compile (rev 795bef0d) was a stub I wrote without the full logic: 55 of the target's 111 instructions, score 9260. Do not reuse it.\nThe target's real shape: it spills arg1 and arg2 to 4($sp) and 8($sp) and copies them to t7/t9 before the two subtractions by arg0*16; it tests arg3 as a byte (andi 0xff) and spills arg3 to 0xc($sp) after the first test; the wrap for v (+/-0x40) uses slti/bnez and bgezl branch shapes, not ternaries.\nNext step: start from saved best 2125 and fix only the spill and copy sequence (sw a1 to 4($sp), move t7,a1; sw a2 to 8($sp), move t9,a2), then compile once and check the instruction count reaches 111 before touching any branch or register.",
+  "by": "claude-haiku-61",
+  "created_at": 1797380312.588711,
+  "score_before": 2385,
+  "score_after": 2385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
+ },
+ {
+  "function": "func_802326D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session; released unchanged so it is not left held. Saved best (2125, rev 494f6cd9b32a6a8f34b3) is a messy draft with undeclared-looking temporaries and doesn't match. Next step: rewrite from scratch as s32 args with the logic x=(s16)(arg1-arg0*16), y=(s16)(arg2-arg0*16), d=y-x, then the wrap-by-0x40 cases and a gWrappedCellGrid u16 lookup; compile once and fix structure before registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399342.180088,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
+  "function": "func_802326D0",
+  "text": "claude-haiku-61 (session 4): clean rewrite from the asm logic (x=(s16)(arg1-arg0*16), y=(s16)(arg2-arg0*16); arg3!=0 branch: d=y-x, returns 0xFFFF on d==1/0/-0x3F, index x*128+y*2; arg3==0 branch: d==-1/0/0x3F, x-=1, y+=1, index y*128+x*2; both wrap at 0x40) compiles to 111 insns but scores 3080, worse than saved 2125. Remaining diff is the entry spills: target stores a1,a2,a3 to 4/8/0xC($sp) (sw a1 4(sp), move t7,a1, sw a2 8(sp), move t9,a2) before any arithmetic, and my version uses andi a3 first. Also the 0x3F comparison order differs.\nNext step: start from the saved 2125 source and force the entry spills by keeping args live into the second branch (e.g. read arg1/arg2 again after the branch), then compile once and check the spill order before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797423050.525777,
+  "score_before": 2385,
+  "score_after": 2385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
+ },
+ {
+  "function": "func_802326D0",
+  "text": "Not matched. Saved best 2125 stands. Best this claim: 2540 (clean rewrite, both arg3 paths from the asm; 108 insns vs 111). Moving the arg1/arg2 reads into the arg3 branch scored 2930 and added a stack frame (addiu sp,-8), so that is wrong. Copying arg1/arg2 to s32 locals at entry (t7/t9) also scored 2930 with the same frame, so the entry spills need a different form. Target: sw a1 to 4($sp) and sw a2 to 8($sp) at entry, move t7,a1 / move t9,a2, and sw a3 to 0xC($sp); there is no separate frame growth. Next step: write the entry as spilled args without any new locals (keep arg1/arg2 as the params, use them directly for the subu), and check the frame is 0x18 before touching the branch order.",
+  "by": "claude-haiku-60",
+  "created_at": 1797781858.641277,
+  "score_before": 2385,
+  "score_after": 2385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
  }
 ]
