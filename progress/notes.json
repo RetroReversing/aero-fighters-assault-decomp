@@ -8594,15 +8594,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7308496c74a766214e8e4f9473924449d18fae2710d2ec42371bef4a88ecee94"
  },
  {
-  "function": "setEffectKind",
-  "text": "Best 2675 (77.8%) at revision 62f5bd395903b364fb96: an if-chain in source order 3,0,2,5,6,0x1A7,0x1CC, each block storing s16 fields at 0x104/0x106/0x108/0x110/0x112 and f32 0x10C, with func_80287D64/D58 calls in cases 5,6,0x1A7. A switch gives slti range compares (3710), so use if-chain. Remaining: target hoists the common 0x20 constant into $v0 before the chain (and $v1=2 / $at=5/6 compares are scheduled up front), so the compiler's order of compares differs (target: beq 3 -> beqz 0 -> beq 2 -> ... ); a local c20=0x20 did not change it (2675). Next step: try a source where the shared constants are computed before the first compare (e.g. `s32 k = 0x20;` at top, and the 0x40/0x20 case 5 handled separately), or check whether the sw/sh order per block matches target (target stores 0x110 before 0x112 in case 3).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796644007.06395,
-  "score_before": 4780,
-  "score_after": 2675,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
- },
- {
   "function": "checkObjectContact",
   "text": "Best 517 (95.7%) at revision 209a7ccb8772233d4c50. Signature fixed: arg2 is f32 (stored at 0xA0 and reloaded as lwc1 / as `*(s32*)&arg2` into func_80214E7C a3), arg3 s32 (spilled 0xA4), arg4 f32 at stack 0xA8, arg5 s32 at 0xAC, arg6 u8 at 0xB3. All calls match in shape. Remaining mismatch is purely stack layout: target frame 0x98 with sp80/84/88/8C at 0x80..0x8C and f32 sp38[16] at 0x38; mine is 0xA0 with sp38 at 0x50 and locals at 0x90..0x9C. Declaration reordering of sp38 vs sp8C..sp80 (3 variants) gave no change. Next step: try the mtx as a struct/union or `f32 sp38[16]` declared after a pad local, or check whether the 8-byte gap 0x78..0x80 means an extra 8-byte local (e.g. f64 or s32 pad[2]) declared between sp38 and sp80.",
   "by": "api-claude-haiku-5-5-20",
@@ -19048,14 +19039,6 @@
   "score_after": 430
  },
  {
-  "function": "setEffectKind",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; stopping for capacity. The saved best is 2350 (the handoff says), which supersedes the 2675 if-chain above. Restore saved_best first. Next step: the if-chain in source order (3, 0, 2, 5, 6, 0x1A7, 0x1CC) is the right shape, since a switch gives slti range compares. The open diff is that the target hoists the common 0x20 constant into $v0 before the chain. Try writing the 0x20 stores with a shared local `s16 c = 0x20;` declared at the top.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694164.661742,
-  "score_before": 2350,
-  "score_after": 2350
- },
- {
   "function": "checkObjectContact",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; stopping for capacity. The saved best is score 484 (per the handoff), which supersedes the 517 above. Restore saved_best first. The open diff is stack layout only: the target frame is 0x98, with sp80/84/88/8C at 0x80..0x8C. Next step: check the declaration order of sp80..sp8C and sp38 against the target offsets, then try the parameter-copy declaration after the arrays (proposal 51539607573).",
   "by": "api-claude-haiku-5-5-20",
@@ -26702,14 +26685,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7308496c74a766214e8e4f9473924449d18fae2710d2ec42371bef4a88ecee94"
- },
- {
-  "function": "setEffectKind",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session capacity nearly used). Saved best per handoff is 2350 (if-chain in source order 3,0,2,5,6,0x1A7,0x1CC; a switch gives slti range compares). Open diff: target hoists the common 0x20 constant into $v0 before the chain. Next step: restore saved_best (get_candidate base=saved_best), compile once, then try a single shared `s16 k = 0x20;` local assigned before the if-chain to force the hoist.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796786053.243521,
-  "score_before": 2350,
-  "score_after": 2350
  },
  {
   "function": "checkObjectContact",
@@ -35218,15 +35193,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7308496c74a766214e8e4f9473924449d18fae2710d2ec42371bef4a88ecee94"
- },
- {
-  "function": "setEffectKind",
-  "text": "Not matched; best stays 2350 (saved_best rev 28e0ad0bd187f2f4303b, the if-chain with returns in source order 3,0,2,5,6,0x1A7,0x1CC). Tried: (1) same chain without the `return;`s (if/else-if): 2350, no change. (2) switch with break: 3450, worse (IDO emits slti range compares). Remaining diff: target dispatches with a beq chain in order 3,0,2,5,6,0x1A7,0x1CC, with each body placed OUT of line after the dispatch and ending in `b` to the common epilogue (.L80288028: lw ra; addiu sp; jr ra); the 0x20 constant is hoisted into $v0 before the chain. Ours emits bne-skips with inline bodies. Next step: find a C shape that makes IDO move bodies out of line (e.g. put the dispatch in a separate if-chain that sets a value and the bodies in a second chain, or test `arg1 != N` with the body in the else). Also the 0x40 block for case 5 needs a reg ordering fix after the chain is right.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796813111.2235122,
-  "score_before": 2370,
-  "score_after": 2350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
  },
  {
   "function": "checkObjectContact",
@@ -43856,15 +43822,6 @@
   "score_after": 430
  },
  {
-  "function": "setEffectKind",
-  "text": "Best 2350 at rev 28e0ad0bd187f2f4303b (if-chain, source order 3,0,2,5,6,0x1A7,0x1CC). Not improved this session. Target: beq chain in order 3,0,2,5,6,0x1A7,0x1CC with the common 0x20 constant hoisted to $v0 before the chain and bodies placed out of line; ours emits bne-chains with inline bodies. Tried previously: if/else-if without returns (2350), switch with break (3450). Next step: write each body so the common constants (0x20 for 0x104/0x106) are assigned before the chain (e.g. a shared local initialised to 0x20), and check whether the compiler then emits the target's order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796837802.893721,
-  "score_before": 2350,
-  "score_after": 2350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
- },
- {
   "function": "checkObjectContact",
   "text": "Best 474 at rev 35de4efe2274d9a53f80. Stack: target frame 0x98 with sp80/84/88/8C at 0x80..0x8C and sp38 block below; ours is 0x10 high (0x90..0x9C, frame 0xD8 when sp38 hoisted to function scope = 498, worse). Tried: hoisting f32 sp38[16] to top (498). Next step: keep the nested sp38 block, and try declaring sp80..sp8C in a nested block inside the if that uses them, or shrink the sp38 array use (math_mtx4Identity on a 16-float block) to see which 16 bytes are extra.",
   "by": "api-claude-haiku-5-5-20",
@@ -45748,14 +45705,6 @@
   "created_at": 1796841873.3984919,
   "score_before": 430,
   "score_after": 430
- },
- {
-  "function": "setEffectKind",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for session budget). Best stays 2350 at rev 28e0ad0bd187f2f4303b. Next step: the target is a beq chain in source order 3,0,2,5,6,0x1A7,0x1CC with the shared 0x20 constant hoisted before the chain; ours emits bne chains with inline bodies. Try writing the chain as `if (arg1 == 3) goto` style or with each body moved into a trailing block so IDO places them out of line.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796841879.055318,
-  "score_before": 2350,
-  "score_after": 2350
  },
  {
   "function": "checkObjectContact",
@@ -50287,15 +50236,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7308496c74a766214e8e4f9473924449d18fae2710d2ec42371bef4a88ecee94"
- },
- {
-  "function": "setEffectKind",
-  "text": "Best stays 2350 at rev 28e0ad0bd187f2f4303b (if-chain). Tried this session: hoisting the shared 0x20 into a local `s16 c = 0x20` used in all stores (rev 0ae148e3...): 2350 unchanged, still bne chains. Target: first compare is `beq $a1,$at,3-block` with out-of-line bodies, then beqz for 0, beq for 2, 5, 6, 0x1A7, 0x1CC; each body ends with `b` to a common epilogue (0x80288028 / 0x8028802C). Ours emits bne chains with inline bodies. Next step: try a switch on arg1 with the same bodies (case 3 first in source, each body ending `break`), or add an explicit `goto`-free early structure where the 0x40 and 0x20 values are assigned before the chain; the switch-with-break form was previously 3450 so the shape must differ.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796853141.037282,
-  "score_before": 2350,
-  "score_after": 2350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
  },
  {
   "function": "initBlockPoolObj",
@@ -77317,14 +77257,6 @@
   "score_after": 430
  },
  {
-  "function": "setEffectKind",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile by me. Saved best 2350 at rev 28e0ad0bd187f2f4303b (if-chain). Target is a beq chain in source order 3,0,2,5,6,0x1A7,0x1CC with out-of-line bodies that each `b` to a common epilogue; ours emits bne chains with inline bodies. Next step: write the chain as an if/else-if ladder on arg1 with the shared 0x20 stores hoisted, or use compiler_experiments to see how the body placement follows the order of the cases.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077183.0759628,
-  "score_before": 2350,
-  "score_after": 2350
- },
- {
   "function": "checkObjectContact",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile by me. Saved best 474 at rev 35de4efe2274d9a53f80. Frame: target 0x98 with sp80..sp8C at 0x80..0x8C; ours puts them at 0x90..0x9C (16 bytes too high), extra 16 bytes sit between the sp8x locals and the nested f32 sp38[16] block. Next step: from 35de4efe, drop the declared-but-unused s32 temp_v0_3/temp_v0_4 locals or move the sp38 block to function scope with the others, checking the frame size first with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
@@ -82927,15 +82859,6 @@
   "score_after": 430
  },
  {
-  "function": "setEffectKind",
-  "text": "Tried this session: (1) switch(arg1) with breaks, same bodies: 3450, IDO emits slti/bnez range checks, not the beq chain. (2) else-if chain without returns, source order 3,0,2,5,6,1A7,1CC: 2350 (ties saved best), still bne chains with inline bodies. Target: compare chain is all beq (3 first, then beqz 0, beq 2,5,6,1A7,1CC), bodies out-of-line, each ending in `b` to the common epilogue (0x8028802C path with lw ra in delay slot). Saved best 2350 (if-chain with returns). Next step: try a switch whose case bodies are placed in a different source order (e.g. 0 before 3 in the switch) or a do{}while(0)/goto-style exit so the bodies fall to a shared end label; ido-5.3 was not tried on the else-if form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797087649.359926,
-  "score_before": 2350,
-  "score_after": 2350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
- },
- {
   "function": "advanceTextRows",
   "text": "Structure confirmed from asm: group 1 (base = arg0, no shift) does blocks 0x1DB(counter 0x1D8, limit 0x1A2) and 0x215(counter 0x212, limit 0x1DC), each: if flag && cnt < lim-1 { cnt++; D_80323650=0; }. Group 2 base = arg0 + 0x74: target computes it at runtime (v0 = const 2 set on both join paths, then sll/subu/sll/addu/sll = 2*58), NOT folded. Tried: p=arg0; i=2; p=arg0+i*0x3A (3380, folded to addiu $v0,$a0,0x74 at once); declaring i and assigning in group 1 (same 3380). Target also has extra 0x24F/0x289 blocks reading 0x216/0x24C and 0x250/0x286 with the cnt++ and D_80323650 store. Saved best 1095 is from an earlier source. Next step: force the index to survive the join, e.g. assign i=2 inside both arms of the 0x215 if (volatile-free trick: `i = flag ? 2 : 2;`) or pass the index through a non-constant source, and check whether IDO keeps the 2 in v0 across the beql.",
   "by": "api-claude-haiku-5-5-20",
@@ -83419,14 +83342,6 @@
   "created_at": 1797088627.543788,
   "score_before": 430,
   "score_after": 430
- },
- {
-  "function": "setEffectKind",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Saved best 2350 at rev 28e0ad0bd187f2f4303b. Target: compare chain is all beq (arg1==3 first, then beqz 0, beq 2,5,6,0x1A7,0x1CC), bodies out-of-line, each ending in `b` to the common epilogue at 0x8028802C. Ours emits bne chains with inline bodies. Next step: restructure so each case is a separate block that jumps to a shared return (e.g. a goto-free form with a `switch`-free chain where the return path is shared, or a chain of `if (arg1 == N) { body; } else if ...` with the body placed after all compares), and check whether the 0x1A7/0x1CC compares use beq with 16-bit immediates (addiu $v1 loaded constants in the chain, so compare against a register holding the constant).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088644.5371048,
-  "score_before": 2350,
-  "score_after": 2350
  },
  {
   "function": "checkObjectContact",
@@ -88963,15 +88878,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:51505a79949c0394bec2d87fb8899c3516154b9bf18f14c676e1dd982cc83e52"
  },
  {
-  "function": "setEffectKind",
-  "text": "Not matched. Best is 2260 (rev b5f54f2ec0632053312a, if/else-if chain with bodies inline, order 3,0,2,5,6,0x1A7,0x1CC). The switch form scores 3450, so avoid it. Remaining mismatch: the target compares with beq chains (beq $a1,$at 3 first, then beqz $a1 for 0, then beq for 2/5/6/0x1A7/0x1CC) and its bodies sit out of line, each ending in `b` to a common epilogue. Ours inlines bodies and emits bne. Linker also reports \"your code refers to .rodata+0x0\" for the f32 literals, so check whether the target loads those constants from rodata at all (0.0f may be `mtc1 $zero`). Next step: try the same bodies with `return;` after each (the earlier if-with-return form scored 3450, so compare with a single shared tail), or check the f32 constants first.",
-  "by": "claude-haiku-61",
-  "created_at": 1797206116.181079,
-  "score_before": 2350,
-  "score_after": 2260,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
- },
- {
   "function": "initVehicleParts",
   "text": "Progress: best 415 (rev 2a2abc1c266d41fbfae5, 96.6%). Changes that helped: sp54 declared as M2C_UNK sp54[15] (frame now matches 0x98); stores to the loop fields reordered to 0x1808 = sp54[14], 0x1804 = sp54[12], 0x180C = __repair_pin_0 (the m2c order was wrong). Remaining diff: (1) the loop's temp load: target loads sp54[13] into $f2 then stores it to 0x180c, we load it into $f0; (2) an extra `swc1` to 0x1814 after the 0x1808 store, which the target lacks; (3) `addiu $s0,$s0,1` placement, (4) the cvt.s.w register chain at the second loop (mtc1 into $f10 vs $f16). The 0x1814 store suggests the 0x1808 field is an f32 pair (maybe a struct with pos/vel), so try writing that store as a single field assignment or move var_s0 += 1 after the three stores. Untested: a typed struct for the loop element. Next step: try moving `var_s0 += 1` and `var_s2 += 0x1DC` below the three stores.",
   "by": "claude-haiku-61",
@@ -89200,15 +89106,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7308496c74a766214e8e4f9473924449d18fae2710d2ec42371bef4a88ecee94"
- },
- {
-  "function": "setEffectKind",
-  "text": "Not matched; releasing now. Best kept at 2260 (if/else-if chain, rev b5f54f2ec063, order 3,0,2,5,6,0x1A7,0x1CC). The switch in target case order scores 3450: IDO emits a slti/jump-table dispatch with a .rodata reference the ROM lacks, so the switch form is wrong. Target is a linear beq chain with each body out of line, ending in b to the common epilogue at 0x8028802C; frame 0x18 saves ra for the calls to func_80287D64/func_80287D58. Compile tool hangs for 8-10 minutes at a time this session, so I cannot run more trials. Next step: keep the if-chain as base and find a source form that gives beq-to-body with out-of-line bodies instead of the bne skip-over.",
-  "by": "claude-haiku-60",
-  "created_at": 1797214109.235846,
-  "score_before": 2260,
-  "score_after": 2260,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
  },
  {
   "function": "initEffectObj",
@@ -93909,15 +93806,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7308496c74a766214e8e4f9473924449d18fae2710d2ec42371bef4a88ecee94"
  },
  {
-  "function": "setEffectKind",
-  "text": "Not matched (claude-haiku-61, session 2). Best still 2260 (rev 9ba86a16fd9e4661a784). Tried the else-if chain form (rev 1778273a6adf39999a36): also 2260, identical diff. Two forms now both give the same diff, so the mismatch is not from the if/else nesting. The target puts the case bodies out of line, each ending in `b` to the common epilogue at 0x8028802C, and dispatches with a beq chain (beq $a1,$at,3 first, beqz for 0, beq for 2/5/6/0x1A7/0x1CC). Neither C form makes IDO emit that layout. The switch form scores 3450 (jump table with a .rodata reference the ROM lacks), so avoid it. Next step: check whether the target's bodies are shared tails (e.g. several cases fall into one store block) that a goto-free rewrite could reproduce; otherwise a compiler_experiments pass on the -O level for this unit.",
-  "by": "claude-haiku-61",
-  "created_at": 1797349329.193352,
-  "score_before": 2260,
-  "score_after": 2260,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
- },
- {
   "function": "checkObjectContact",
   "text": "Not matched (claude-haiku-61). Saved best stays 472 (rev e7fe5fa354dbc129eb50 per get_candidate, or 35de4efe). Findings: (1) scalar order: declaring sp8C, sp88, sp84, sp80 (in that order) is the right direction, since the target has sp80=0x80, sp84=0x84, sp88=0x88, sp8C=0x8C. Rev e42c9123a164d3a3dae9 scores 493. (2) With f32 sp38[16] the frame is 0x98 (matches target) but the array sits at 0x3c and scalars at 0x88..0x94, so there is a 4-byte gap between the array and the scalars that the target lacks. (3) sp38[14] (rev 60eb24020ed7ecb98ac4, 492) gives frame 0x90 (too small), so the array length alone is not the fix. Next step: keep sp38[16] and the reversed scalar order; remove the 4-byte gap by moving the scalars or the array (e.g. declare the scalars before sp38 in the block, or make the array the last local); the callee writes math_mtx4Identity to +0..+0x3c, so the array must span 0x38..0x78.",
   "by": "claude-haiku-61",
@@ -95995,15 +95883,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7308496c74a766214e8e4f9473924449d18fae2710d2ec42371bef4a88ecee94"
- },
- {
-  "function": "setEffectKind",
-  "text": "Session (haiku-61): no improvement; saved best stays 2260 (if-chain, rev 9ba86a16fd9e4661a784). Tried: if-chain with order 3,0,2,5,6,0x1A7,0x1CC (a1852fb3, 2260, no change); switch with break per case in the same order (decadfdb0, 3450, worse: IDO emits slti/bnez range checks). Target is a linear beq chain in the order 3, 0, 2, 5, 6, 0x1A7, 0x1CC, with each body out of line and ending in b to the common epilogue. Next step: write the bodies as if-else-if where each body is a single store sequence that ends with a shared tail assignment, to see whether IDO then emits the out-of-line bodies.",
-  "by": "claude-haiku-61",
-  "created_at": 1797378374.104554,
-  "score_before": 2260,
-  "score_after": 2260,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
  },
  {
   "function": "checkObjectContact",
@@ -99948,15 +99827,6 @@
   "score_before": 950,
   "score_after": 950,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326907e7db2e98705ba35788618cf8ad7ff05f293080de43ed2282beecdcd4e9"
- },
- {
-  "function": "setEffectKind",
-  "text": "Not matched; saved best 2260 (rev 9ba86a16fd9e4661a784) stays. Switch form with break per case (rev decadfdb0a1eae3489b6) scored 3450: IDO emits slti/bnez range checks instead of the target's beq chain, so the switch shape is wrong here. The if-chain in several orders (2260) and the else-if form (2260, identical diff) show nesting is not the cause. Why it can't get closer: every source shape tried gives either 2260 or worse, and the residual is the out-of-line body placement, which no C ordering has reproduced. Next step: check compiler_experiments for the switch jump-table threshold before retrying a switch, and otherwise leave it for a human pass on the body placement.",
-  "by": "claude-haiku-61",
-  "created_at": 1797396805.830441,
-  "score_before": 2260,
-  "score_after": 2260,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
  },
  {
   "function": "checkObjectContact",
@@ -105846,15 +105716,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7308496c74a766214e8e4f9473924449d18fae2710d2ec42371bef4a88ecee94"
- },
- {
-  "function": "setEffectKind",
-  "text": "Releasing without further compiles: this session could not get closer. The saved best 2260 (rev 9ba86a16fd9e4661a784) is the start point. The target is a beq chain on arg1 (order 3, 0, 2, 5, 6, 0x1A7, 0x1CC) with each body out of line and jumping to a shared epilogue. Every source shape tried (if-chain in several orders, else-if, switch with break 3450) gives either bne-guarded bodies or slti/bnez range checks. Next step: try a switch whose case bodies end in a shared `break`, with the case labels in the target's order, and check whether IDO keeps beq chains when the case values are not dense.",
-  "by": "claude-haiku-61",
-  "created_at": 1797420377.202714,
-  "score_before": 2260,
-  "score_after": 2260,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
  },
  {
   "function": "checkObjectContact",
@@ -132489,5 +132350,144 @@
   "created_at": 1797780983.393274,
   "score_before": 2181,
   "score_after": 2181
+ },
+ {
+  "function": "setEffectKind",
+  "text": "Best 2675 (77.8%) at revision 62f5bd395903b364fb96: an if-chain in source order 3,0,2,5,6,0x1A7,0x1CC, each block storing s16 fields at 0x104/0x106/0x108/0x110/0x112 and f32 0x10C, with func_80287D64/D58 calls in cases 5,6,0x1A7. A switch gives slti range compares (3710), so use if-chain. Remaining: target hoists the common 0x20 constant into $v0 before the chain (and $v1=2 / $at=5/6 compares are scheduled up front), so the compiler's order of compares differs (target: beq 3 -> beqz 0 -> beq 2 -> ... ); a local c20=0x20 did not change it (2675). Next step: try a source where the shared constants are computed before the first compare (e.g. `s32 k = 0x20;` at top, and the 0x40/0x20 case 5 handled separately), or check whether the sw/sh order per block matches target (target stores 0x110 before 0x112 in case 3).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796644007.06395,
+  "score_before": 4780,
+  "score_after": 2675,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
+ },
+ {
+  "function": "setEffectKind",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; stopping for capacity. The saved best is 2350 (the handoff says), which supersedes the 2675 if-chain above. Restore saved_best first. Next step: the if-chain in source order (3, 0, 2, 5, 6, 0x1A7, 0x1CC) is the right shape, since a switch gives slti range compares. The open diff is that the target hoists the common 0x20 constant into $v0 before the chain. Try writing the 0x20 stores with a shared local `s16 c = 0x20;` declared at the top.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694164.661742,
+  "score_before": 2350,
+  "score_after": 2350
+ },
+ {
+  "function": "setEffectKind",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session capacity nearly used). Saved best per handoff is 2350 (if-chain in source order 3,0,2,5,6,0x1A7,0x1CC; a switch gives slti range compares). Open diff: target hoists the common 0x20 constant into $v0 before the chain. Next step: restore saved_best (get_candidate base=saved_best), compile once, then try a single shared `s16 k = 0x20;` local assigned before the if-chain to force the hoist.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796786053.243521,
+  "score_before": 2350,
+  "score_after": 2350
+ },
+ {
+  "function": "setEffectKind",
+  "text": "Not matched; best stays 2350 (saved_best rev 28e0ad0bd187f2f4303b, the if-chain with returns in source order 3,0,2,5,6,0x1A7,0x1CC). Tried: (1) same chain without the `return;`s (if/else-if): 2350, no change. (2) switch with break: 3450, worse (IDO emits slti range compares). Remaining diff: target dispatches with a beq chain in order 3,0,2,5,6,0x1A7,0x1CC, with each body placed OUT of line after the dispatch and ending in `b` to the common epilogue (.L80288028: lw ra; addiu sp; jr ra); the 0x20 constant is hoisted into $v0 before the chain. Ours emits bne-skips with inline bodies. Next step: find a C shape that makes IDO move bodies out of line (e.g. put the dispatch in a separate if-chain that sets a value and the bodies in a second chain, or test `arg1 != N` with the body in the else). Also the 0x40 block for case 5 needs a reg ordering fix after the chain is right.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796813111.2235122,
+  "score_before": 2370,
+  "score_after": 2350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
+ },
+ {
+  "function": "setEffectKind",
+  "text": "Best 2350 at rev 28e0ad0bd187f2f4303b (if-chain, source order 3,0,2,5,6,0x1A7,0x1CC). Not improved this session. Target: beq chain in order 3,0,2,5,6,0x1A7,0x1CC with the common 0x20 constant hoisted to $v0 before the chain and bodies placed out of line; ours emits bne-chains with inline bodies. Tried previously: if/else-if without returns (2350), switch with break (3450). Next step: write each body so the common constants (0x20 for 0x104/0x106) are assigned before the chain (e.g. a shared local initialised to 0x20), and check whether the compiler then emits the target's order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796837802.893721,
+  "score_before": 2350,
+  "score_after": 2350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
+ },
+ {
+  "function": "setEffectKind",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for session budget). Best stays 2350 at rev 28e0ad0bd187f2f4303b. Next step: the target is a beq chain in source order 3,0,2,5,6,0x1A7,0x1CC with the shared 0x20 constant hoisted before the chain; ours emits bne chains with inline bodies. Try writing the chain as `if (arg1 == 3) goto` style or with each body moved into a trailing block so IDO places them out of line.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796841879.055318,
+  "score_before": 2350,
+  "score_after": 2350
+ },
+ {
+  "function": "setEffectKind",
+  "text": "Best stays 2350 at rev 28e0ad0bd187f2f4303b (if-chain). Tried this session: hoisting the shared 0x20 into a local `s16 c = 0x20` used in all stores (rev 0ae148e3...): 2350 unchanged, still bne chains. Target: first compare is `beq $a1,$at,3-block` with out-of-line bodies, then beqz for 0, beq for 2, 5, 6, 0x1A7, 0x1CC; each body ends with `b` to a common epilogue (0x80288028 / 0x8028802C). Ours emits bne chains with inline bodies. Next step: try a switch on arg1 with the same bodies (case 3 first in source, each body ending `break`), or add an explicit `goto`-free early structure where the 0x40 and 0x20 values are assigned before the chain; the switch-with-break form was previously 3450 so the shape must differ.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796853141.037282,
+  "score_before": 2350,
+  "score_after": 2350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
+ },
+ {
+  "function": "setEffectKind",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile by me. Saved best 2350 at rev 28e0ad0bd187f2f4303b (if-chain). Target is a beq chain in source order 3,0,2,5,6,0x1A7,0x1CC with out-of-line bodies that each `b` to a common epilogue; ours emits bne chains with inline bodies. Next step: write the chain as an if/else-if ladder on arg1 with the shared 0x20 stores hoisted, or use compiler_experiments to see how the body placement follows the order of the cases.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077183.0759628,
+  "score_before": 2350,
+  "score_after": 2350
+ },
+ {
+  "function": "setEffectKind",
+  "text": "Tried this session: (1) switch(arg1) with breaks, same bodies: 3450, IDO emits slti/bnez range checks, not the beq chain. (2) else-if chain without returns, source order 3,0,2,5,6,1A7,1CC: 2350 (ties saved best), still bne chains with inline bodies. Target: compare chain is all beq (3 first, then beqz 0, beq 2,5,6,1A7,1CC), bodies out-of-line, each ending in `b` to the common epilogue (0x8028802C path with lw ra in delay slot). Saved best 2350 (if-chain with returns). Next step: try a switch whose case bodies are placed in a different source order (e.g. 0 before 3 in the switch) or a do{}while(0)/goto-style exit so the bodies fall to a shared end label; ido-5.3 was not tried on the else-if form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797087649.359926,
+  "score_before": 2350,
+  "score_after": 2350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
+ },
+ {
+  "function": "setEffectKind",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Saved best 2350 at rev 28e0ad0bd187f2f4303b. Target: compare chain is all beq (arg1==3 first, then beqz 0, beq 2,5,6,0x1A7,0x1CC), bodies out-of-line, each ending in `b` to the common epilogue at 0x8028802C. Ours emits bne chains with inline bodies. Next step: restructure so each case is a separate block that jumps to a shared return (e.g. a goto-free form with a `switch`-free chain where the return path is shared, or a chain of `if (arg1 == N) { body; } else if ...` with the body placed after all compares), and check whether the 0x1A7/0x1CC compares use beq with 16-bit immediates (addiu $v1 loaded constants in the chain, so compare against a register holding the constant).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088644.5371048,
+  "score_before": 2350,
+  "score_after": 2350
+ },
+ {
+  "function": "setEffectKind",
+  "text": "Not matched. Best is 2260 (rev b5f54f2ec0632053312a, if/else-if chain with bodies inline, order 3,0,2,5,6,0x1A7,0x1CC). The switch form scores 3450, so avoid it. Remaining mismatch: the target compares with beq chains (beq $a1,$at 3 first, then beqz $a1 for 0, then beq for 2/5/6/0x1A7/0x1CC) and its bodies sit out of line, each ending in `b` to a common epilogue. Ours inlines bodies and emits bne. Linker also reports \"your code refers to .rodata+0x0\" for the f32 literals, so check whether the target loads those constants from rodata at all (0.0f may be `mtc1 $zero`). Next step: try the same bodies with `return;` after each (the earlier if-with-return form scored 3450, so compare with a single shared tail), or check the f32 constants first.",
+  "by": "claude-haiku-61",
+  "created_at": 1797206116.181079,
+  "score_before": 2350,
+  "score_after": 2260,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
+ },
+ {
+  "function": "setEffectKind",
+  "text": "Not matched; releasing now. Best kept at 2260 (if/else-if chain, rev b5f54f2ec063, order 3,0,2,5,6,0x1A7,0x1CC). The switch in target case order scores 3450: IDO emits a slti/jump-table dispatch with a .rodata reference the ROM lacks, so the switch form is wrong. Target is a linear beq chain with each body out of line, ending in b to the common epilogue at 0x8028802C; frame 0x18 saves ra for the calls to func_80287D64/func_80287D58. Compile tool hangs for 8-10 minutes at a time this session, so I cannot run more trials. Next step: keep the if-chain as base and find a source form that gives beq-to-body with out-of-line bodies instead of the bne skip-over.",
+  "by": "claude-haiku-60",
+  "created_at": 1797214109.235846,
+  "score_before": 2260,
+  "score_after": 2260,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
+ },
+ {
+  "function": "setEffectKind",
+  "text": "Not matched (claude-haiku-61, session 2). Best still 2260 (rev 9ba86a16fd9e4661a784). Tried the else-if chain form (rev 1778273a6adf39999a36): also 2260, identical diff. Two forms now both give the same diff, so the mismatch is not from the if/else nesting. The target puts the case bodies out of line, each ending in `b` to the common epilogue at 0x8028802C, and dispatches with a beq chain (beq $a1,$at,3 first, beqz for 0, beq for 2/5/6/0x1A7/0x1CC). Neither C form makes IDO emit that layout. The switch form scores 3450 (jump table with a .rodata reference the ROM lacks), so avoid it. Next step: check whether the target's bodies are shared tails (e.g. several cases fall into one store block) that a goto-free rewrite could reproduce; otherwise a compiler_experiments pass on the -O level for this unit.",
+  "by": "claude-haiku-61",
+  "created_at": 1797349329.193352,
+  "score_before": 2260,
+  "score_after": 2260,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
+ },
+ {
+  "function": "setEffectKind",
+  "text": "Session (haiku-61): no improvement; saved best stays 2260 (if-chain, rev 9ba86a16fd9e4661a784). Tried: if-chain with order 3,0,2,5,6,0x1A7,0x1CC (a1852fb3, 2260, no change); switch with break per case in the same order (decadfdb0, 3450, worse: IDO emits slti/bnez range checks). Target is a linear beq chain in the order 3, 0, 2, 5, 6, 0x1A7, 0x1CC, with each body out of line and ending in b to the common epilogue. Next step: write the bodies as if-else-if where each body is a single store sequence that ends with a shared tail assignment, to see whether IDO then emits the out-of-line bodies.",
+  "by": "claude-haiku-61",
+  "created_at": 1797378374.104554,
+  "score_before": 2260,
+  "score_after": 2260,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
+ },
+ {
+  "function": "setEffectKind",
+  "text": "Not matched; saved best 2260 (rev 9ba86a16fd9e4661a784) stays. Switch form with break per case (rev decadfdb0a1eae3489b6) scored 3450: IDO emits slti/bnez range checks instead of the target's beq chain, so the switch shape is wrong here. The if-chain in several orders (2260) and the else-if form (2260, identical diff) show nesting is not the cause. Why it can't get closer: every source shape tried gives either 2260 or worse, and the residual is the out-of-line body placement, which no C ordering has reproduced. Next step: check compiler_experiments for the switch jump-table threshold before retrying a switch, and otherwise leave it for a human pass on the body placement.",
+  "by": "claude-haiku-61",
+  "created_at": 1797396805.830441,
+  "score_before": 2260,
+  "score_after": 2260,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
+ },
+ {
+  "function": "setEffectKind",
+  "text": "Releasing without further compiles: this session could not get closer. The saved best 2260 (rev 9ba86a16fd9e4661a784) is the start point. The target is a beq chain on arg1 (order 3, 0, 2, 5, 6, 0x1A7, 0x1CC) with each body out of line and jumping to a shared epilogue. Every source shape tried (if-chain in several orders, else-if, switch with break 3450) gives either bne-guarded bodies or slti/bnez range checks. Next step: try a switch whose case bodies end in a shared `break`, with the case labels in the target's order, and check whether IDO keeps beq chains when the case values are not dense.",
+  "by": "claude-haiku-61",
+  "created_at": 1797420377.202714,
+  "score_before": 2260,
+  "score_after": 2260,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
  }
 ]
