@@ -10239,15 +10239,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6296f354c19250e182b785b6115a4f5fd87558b8faf3f163e4773ac2ba038e4f"
  },
  {
-  "function": "func_802C1660",
-  "text": "Best candidate 1720a760da51648c8fb5, score 5400 (saved best before this was 5901). Layout now matches: frame 0x110 and spAC/sp9C copies via a local typedef struct { s32 a[4]; } S16 with *(S16*)spAC = *(S16*)D_80326A74. Prototypes: f32 params are passed in int regs (a1/a2/a3, stack) when not first, so f32 everywhere works for callees; func_802AA674 is (s32, s32*, f32, f32, f32, f32, s32, s32, s32). Remaining diffs: register allocation (target starts with lui $t7 for D_80326A74, ours lui $t6), spD0 stack slot (target s6=sp+0xD0, ours 0x100 when declared last), and loop scheduling. Declaration-order permutations of sp9C/spAC/spBC/spCC/spD0 only moved the score between 5400 and 5410. Next step: try a struct for spD0 (0x40 bytes) or move the typedef copies to use D_80326A74 via a pointer local so the lui lands in t7.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796653547.551442,
-  "score_before": 7658,
-  "score_after": 5400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
- },
- {
   "function": "func_802DA744",
   "text": "Best candidate 8e25f217a5f862171414, score 3624 (match is 0; target is 160 insns). Structure is right: count = (u8)arg1; func_80231A24(f32,f32,s32*,s8) and func_80207130 returns f64 with args (0, count, arg2, arg3); the target's float args arg2/arg3 arrive in a2/a3 and are moved to f12/f14 only at the calls (a bit-copy). Declaring them s32 and using *(f32*)&x (locals) made it worse (4060): it spills them. Remaining diffs: target spills a1 at 0x94(sp) (ours spills s0 at 0x30), frame 0x90 with sp88/sp84 at 0x84/0x88, and the loop's register order (lw a2 from 0x84/0x88 vs our mfc1). Next step: try a 0x90 frame by moving sp88/sp84 declarations after temp_fs2/temp_s1, and try an arg1 copy so IDO spills it (e.g. use arg1 after the first call).",
   "by": "api-claude-haiku-5-5-20",
@@ -20082,14 +20073,6 @@
   "score_after": 2
  },
  {
-  "function": "func_802C1660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best per handoff is 3551 (ido-7.1). The shown C has compile errors (D_80341AE0 undeclared in the draft, var_s0 pointer-type mismatch, comparison of s32* with &spCC). Next step: compile the saved best once to get the current score, then fix the errors and the frame/loop structure first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796696306.188278,
-  "score_before": 3551,
-  "score_after": 3551
- },
- {
   "function": "func_802DA744",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best per handoff is 2760 (ido-7.1). Shown draft has compile errors (func_80231A24 arg casts, undefined D_80343A38, broken do/while nesting). Next step: rewrite the do/while nest cleanly (the inner loop with arg1 and sp88/sp84 out-params), then fix the float args arg2/arg3 (passed through a2/a3 and moved to f12/f14 at calls).",
   "by": "api-claude-haiku-5-5-20",
@@ -27662,14 +27645,6 @@
   "created_at": 1796789537.88967,
   "score_before": 1791,
   "score_after": 1791
- },
- {
-  "function": "func_802C1660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). The shown draft has compile errors: D_80341AE0 is undeclared in the header used for the judge (declare as extern f32), var_s0 is s32* assigned &sp9C_rows[2] (type mismatch), and the loop compares var_s0 with &sp9C_rows[2][4] (use a s32* end pointer). Next step: fix those errors, compile once, then check frame size vs the target prologue (saved best 3551 under ido-7.1; 5400 earlier notes).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789561.367352,
-  "score_before": 3551,
-  "score_after": 3551
  },
  {
   "function": "func_802DA744",
@@ -36017,15 +35992,6 @@
   "created_at": 1796816000.143296,
   "score_before": 1791,
   "score_after": 1791
- },
- {
-  "function": "func_802C1660",
-  "text": "Layout decoded from target asm (frame 0x110): spA s32[4] at sp+0x9C = copy of D_80326A84; spB s32[4] at sp+0xAC = copy of D_80326A74 (copied FIRST); spBC s32*[4] at 0xBC (loop pointer s0 from 0xBC to 0xCC, stores func_802AA674 results); spD0 f32[16] at 0xD0 (passed to func_802C5150). Need an extra 4-byte local (spCC) after spBC to get frame 0x110 (without it frame is 0x108). Call args: a2 of func_802AA674 is an lw of the f32 field at 0xE0 (integer bit copy), the divided one is mfc1 - keep f32 params. Loop: s1 byte offset 0..0xC, a1 = spA[i]*2.0f via lwc1/mul.s, a3 = spB[i] via lw. Best candidate here: revision 9e334e67042a53a76bc0 (variant with spCC added), score 5405 \u2014 worse than saved best 3551 (recover saved_best first). Struct-copy form *(S16*)spB = *(S16*)D_... gives the closest copy pattern; scalar element copies scored 6750. Declaration reorders of spA/spB/spBC/spCC all stayed 5405. Remaining diff is register allocation (t6 vs t7 for D_80326A74 base, s-register choices) and extra lui/addiu for the D_80326A84 copy. Next step: try the 3551 saved_best source, add spCC after spBC to fix the frame size, and check whether the 0x110 frame also fixes its offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816111.347137,
-  "score_before": 5125,
-  "score_after": 5125,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
  },
  {
   "function": "func_802DA744",
@@ -46482,15 +46448,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14e31c3d19e5dfc29011b0da23159aa0c07771cbc2521e98c5a898f904cb0bf7"
  },
  {
-  "function": "func_802C1660",
-  "text": "Not matched. Best 3236 at rev 6a121c5ed5b0c57fab68 (compiles; clean C written from the draft: sp9C[3][4] rows, s32 spCC unused placeholder declared between sp9C and f32 spD0[16]; this brought frame 0x100->0x108). Target frame is 0x110: spD0 at 0xD0, sp9C at 0x9C (rows 0x9C/0xAC/0xBC), loop end &sp9C[2][4]=0xCC. Target saves 7 s-regs (s0..s6 at 0x60..0x78), ra at 0x7C, and 6 doubles fs0..fs5 at 0x30..0x58; ours saves only s0..s5 and f24..f30 (4 doubles). Target keeps 0.0f, 5.0f, 2.0f, 600.0f, 20.0f and D_80341AE0 in fs0..fs5 across the loop, and holds the spD0 address in s6 (we use s4). Tried: a local `f32 c5 = 5.0f` (no effect). Next step: make the spD0 address live across calls in a 7th s-reg (e.g. pass a pointer local `f32 *pD0 = spD0;` and use it everywhere) and hoist the float constants 0.0f/5.0f/2.0f/600.0f/20.0f into locals declared before the first call, to force the six fs saves and the 0x110 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844966.290581,
-  "score_before": 5125,
-  "score_after": 3236,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
- },
- {
   "function": "func_802DA744",
   "text": "Not matched; my clean rewrite (rev 98d1cdd826b805453e32, score 3412) is worse than saved best 2715, so use saved_best. Target frame 0x90 with sw a1 at 0x94 (arg1 kept live as s32 in its own slot), ra at 0x54, s0..s7/fp saved; ours uses s0 for arg1 and frame 0x88, so the arg1 copy and the andi $t6,$a1,0xff step (for the loop counter) are the first differences. Next step: keep arg1 as a plain s32 parameter that is spilled to 0x94 (declare a local s32 copy after the early returns, not before), add the `andi` byte-truncation on the loop counter (var = (x+1)&0xFF) as in the draft, then fix the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -51028,14 +50985,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:14e31c3d19e5dfc29011b0da23159aa0c07771cbc2521e98c5a898f904cb0bf7"
  },
  {
-  "function": "func_802C1660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Previous handoff says the best C is at rev 6a121c5ed5b0c57fab68 (score 3236). Known compile issues in the draft: D_80341AE0 must be declared extern f32 (the header used by the judge lacks it); var_s0 is assigned &sp9C[2] as s32* (type mismatch), and the loop end compares to &sp9C[2][4] which must be an s32* end pointer (not `!=` on a pointer to a s32 array row). Target frame is 0x110 with 7 s-regs and 6 doubles; current frame 0x108. Next step: fix the three compile errors above on rev 6a121c5ed5b0c57fab68, compile once, then fix the frame size first (add the missing 8 bytes of saved doubles/locals) before tuning register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856298.3113768,
-  "score_before": 3236,
-  "score_after": 3236
- },
- {
   "function": "func_802DA744",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Keep the best attempt, rev 1976f0fecdbc5817295c (score 2905 by the previous agent; recover saved_best before comparing). Facts from asm: frame 0x90; sp64 holds the arg1 copy (stored 0x64); sp84/sp88 are out-params of func_802DA584; arg4 sits at 0xA0(sp). The draft's inner do/while(0) wrappers and the 'break' scaffold are m2c noise: rewrite the inner loop as a plain for-loop with an 8-bit counter (andi 0xFF), keeping arg1 as an s32 parameter. Next step: compile the rev 1976f0 C once, then fix the frame size (0x88 vs 0x90) by declaring the sp64 copy before the sp84/sp88 locals.",
   "by": "api-claude-haiku-5-5-20",
@@ -54667,14 +54616,6 @@
   "created_at": 1796871311.6370199,
   "score_before": 36,
   "score_after": 36
- },
- {
-  "function": "func_802C1660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (budget nearly used). Saved best 3236 at rev 6a121c5ed5b0c57fab68 (candidate compiles). Known issues in the draft: D_80341AE0 must be declared extern f32 (already in the candidate header block, but the judge's header may lack it); `var_s0 = &spBC` is an incompatible pointer assignment, and `while (var_s0 != &spCC)` is an unacceptable operand (use `&sp9C[2][4]` as the end pointer, as the candidate does). Target frame is 0x110 with spD0 at 0xD0, sp9C at 0x9C, 7 saved s-regs at 0x60..0x78, ra at 0x7C, and six doubles fs0..fs5 spilled. Next step: from rev 6a121c5ed5b0c57fab68, add the six f64 spill slots (or a `f64 pad[6]` block declared after spD0) so the frame grows from 0x108 to 0x110 and the spD0/sp9C offsets match.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871318.855998,
-  "score_before": 3236,
-  "score_after": 3236
  },
  {
   "function": "func_802DA744",
@@ -63553,14 +63494,6 @@
   "score_after": 200
  },
  {
-  "function": "func_802C1660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session budget nearly used, so releasing cleanly. Saved best draft (rev 6a121c5ed5b0c57fab68, score 3236) has compile errors in the judge header: D_80341AE0 undefined (declare extern f32 in the shared header), var_s0 = &sp9C[2] typed s32* vs sp9C being s32[3][4] (incompatible pointer warning), and the loop end compares var_s0 against &spCC (should compare against &sp9C[2][4] with the same element type). Next step: fix those three declarations first, compile once, then judge the 640-byte body structure (stack layout of sp9C/spCC/spD0 and the do-while loop).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010482.468519,
-  "score_before": 3236,
-  "score_after": 3236
- },
- {
   "function": "func_802DA744",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for session budget. Do not compile the shown draft: broken do/while nesting and arg1 reused as the loop counter. Start from saved best (rev 1976f0fecdbc5817295c, score 2905 per the prior handoff). Frame 0x90, ra at 0x54, s0..s7 and fp saved. Next step: rewrite the outer loop over var_s7 with a separate s32 index, and move the inner attempt loop (func_802DA584/func_802DA46C) out of the arg1 variable.",
   "by": "api-claude-haiku-5-5-20",
@@ -67420,14 +67353,6 @@
   "score_after": 200
  },
  {
-  "function": "func_802C1660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best rev 6a121c5ed5b0c57fab68 (score 3236) has judge errors to fix first: D_80341AE0 is undeclared in the judge header (declare extern f32 there with edit_context), 'var_s0 = &spBC' is an incompatible pointer assignment (sp9C[2] is s32*, so use var_s0 = sp9C[2]), and the loop condition 'var_s0 != &spCC' is invalid (use != &sp9C[2][4] or a s32 index). Next step: fix those three, compile once, then compare the loop/stack layout against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026002.695939,
-  "score_before": 3236,
-  "score_after": 3236
- },
- {
   "function": "func_802DA744",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping for session budget. Do not compile the shown draft: its do/while nesting is broken and arg1 is reused as the loop counter. Start from saved best rev 1976f0fecdbc5817295c (score 2905 per prior handoff). Frame 0x90, ra at 0x54, s0..s7 and fp saved. Next step: rewrite the outer loop over var_s7 with a separate counter and remove the nested do/while wrappers.",
   "by": "api-claude-haiku-5-5-20",
@@ -68266,14 +68191,6 @@
   "created_at": 1797028708.4746351,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_802C1660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Saved best rev 6a121c5ed5b0c57fab68 (score 3236) has judge errors that must be fixed first: D_80341AE0 is undeclared in the judge header (declare extern f32 via edit_context), 'var_s0 = &spBC' is an incompatible pointer assignment (use var_s0 = &sp9C[2][0] or a s32 index), and the loop condition 'var_s0 != &spCC' is invalid (use the index form). Only after the errors are gone is the 3236 figure meaningful. Next step: fix those three, compile once, then compare the stack layout of sp9C/spD0/spCC against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797028719.0947149,
-  "score_before": 3236,
-  "score_after": 3236
  },
  {
   "function": "func_802DA744",
@@ -72079,14 +71996,6 @@
   "score_after": 308
  },
  {
-  "function": "func_802C1660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Saved best rev 6a121c5ed5b0c57fab68 (score 3236) has a judge error: `} while (var_s0 != &spCC);` is an unacceptable operand (the other copy uses &sp9C[2][4]; use that form in the loop condition). Also D_80341AE0 must be declared in the shared header. Next step: fix the loop condition, compile, then try the ido-5.3 profile noted on the claim (scored 3196 there).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039639.245654,
-  "score_before": 3236,
-  "score_after": 3236
- },
- {
   "function": "spawnActorImpactEffects",
   "text": "Still 733 (95.5%). Tried this session on rev 3ab8: (a) replacing k_7p0 local with direct 7.0f -> rev 7ef648c5cf25 still 733; (b) changing func_802AA674 prototype arg1 to void* and dropping (s32) casts on &sp48 -> no change; (c) try_local_repairs families expanded_field_record_view / m2c_field_record_view score 882 (worse), nested_guard 733. Remaining diff: target passes &sp48 as addiu $a1,$sp,0x48 twice, candidate spills it to 0x3c($sp) and reloads (stack layout of the locals: frame 0x90 vs target 0x88). Next step: from rev 7ef648c5cf25, shrink local frame by 8 bytes (e.g. make sp44/sp40/sp3C a single array or drop one scalar) so that the sp48[12] array and scalar slots land at target offsets 0x48/0x44/0x40/0x3C with no spill slot for the sp48 address.",
   "by": "api-claude-haiku-5-5-20",
@@ -72551,14 +72460,6 @@
   "score_before": 308,
   "score_after": 308,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7171de5744e55395797f8f7065cb8b16864286796aa662b6bda272a9c7ffc20"
- },
- {
-  "function": "func_802C1660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Saved rev 6a121c5ed5b0c57fab68 has judge errors to fix first: `while (var_s0 != &spCC)` is an unacceptable operand (use `&sp9C[2][4]`, as the other copy does); `var_s0 = &spBC` style pointer assignments must be `s32 *` from sp9C[2]. D_80341AE0 must be declared in the shared header (extern f32). Next step: fix those errors with compile_patch, then compare the stack layout of sp9C[3][4] / spCC / spD0[16].",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040618.228569,
-  "score_before": 3236,
-  "score_after": 3236
  },
  {
   "function": "spawnActorImpactEffects",
@@ -73629,14 +73530,6 @@
   "created_at": 1797042639.8997939,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_802C1660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget nearly spent. Nothing compiled. The saved C has a judge error: `while (var_s0 != &spCC)` is an unacceptable operand. Use `&sp9C[2][4]` in that loop condition, as the other copy does. Also declare D_80341AE0 in the shared header. Next step: fix the loop condition, compile, then compare under ido-5.3 (the recorded 3196 variant).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042646.793552,
-  "score_before": 3236,
-  "score_after": 3236
  },
  {
   "function": "spawnActorImpactEffects",
@@ -89628,15 +89521,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1ba23584f1605a9bcd62aa6a0639042125c56d623a1f630280f409b2e50583c5"
  },
  {
-  "function": "func_802C1660",
-  "text": "Release reason: the function's frame and register allocation are wrong in a way that needs a full re-derivation of the local layout (sp9C at 0xac vs 0xf0, saved s5/s6 and $ra at 0x7c), and the best scored 3201 vs current 3546. Repeated compiles under this low-effort budget are not closing the gap. Handoff: the judge-error fix above is applied in revision 816db7bd53fd2c78f427. Next step: restart from the saved best (3201), not this candidate, and derive the local layout first (sp9C[3][4] at 0xac, spD0[16] at 0x100-ish, spCC) before editing the loop body.",
-  "by": "claude-haiku-61",
-  "created_at": 1797278906.986697,
-  "score_before": 3236,
-  "score_after": 3236,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
- },
- {
   "function": "func_802DA744",
   "text": "Not matched. Current best from this session: revision 290519f4c555dea8e1b6, score 2895 (saved best 2405 under another source, recover with get_candidate(base=\"saved_best\") before comparing). Rewrote the outer loop from asm: outer counter s7 masked &0xFF, inner search loop is do/while with s0 counter, sp64 reloaded each iteration. Float args to func_802DA3D0 / func_802DA46C are passed as raw int bits (mfc1/lw into a1,a2), so declared f32 params; sp84/sp88 are f32 locals. func_80231A24 takes (void*, s32) not floats. Remaining diffs: frame is 0x80 vs target 0x90 (arg1 spilled at 0x94 is not reproduced; target spills arg1 to 0x64 via v0 copy), arg1 is kept in s0 rather than v0, and the early-return branches differ (bnez a1 vs bnez t6). Next step: fix the frame/arg1 spill first (keep a copy of arg1 in a separate s32 local used before the rand call), then re-check the early-return block layout.\nrewrote loop nest from asm; added s32 spA0[4] for frame\nscore 2895, unchanged diff in frame size and arg1 spill",
   "by": "claude-haiku-61",
@@ -96225,15 +96109,6 @@
   "score_after": 195
  },
  {
-  "function": "func_802C1660",
-  "text": "Stalled; no match. Saved best 3201 remains best. My rewrites score 3686-3691 (rev ea116ccfcc35cf535f85 is the latest). Remaining diff: frame size 0x108 vs 0x110, saved-register block and fp-constant register allocation (target keeps fs0..fs5 as 0.0/5.0/7.0 etc.). Facts: sp9C[3][4] at 0x9C..0xCC, spD0[16] at 0xD0..0x110, arg1 at 0x114, arg2 at 0x118. Loop runs over sp9C[2] (s0 from sp+0xBC to sp+0xCC). Call 1 loads *(s32*)(arg0+0xE0) as an integer (lw into a2); call 2 passes div.s(*(f32*)(arg0+0xE0), 2.0f) as float bits (`*(s32*)&tmp` in my version, which spills and differs). Next step: start from saved_best (3201) and fix only the frame: make the locals total 0x74 so spD0 lands at 0xD0, then check whether the fp callee-saves reach 6 doubles.",
-  "by": "claude-haiku-61",
-  "created_at": 1797385537.925349,
-  "score_before": 3236,
-  "score_after": 3236,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
- },
- {
   "function": "func_802DA744",
   "text": "No match. Saved best 2405 (rev 290519f4c555dea8e1b6 scored 2895 in an earlier run) remains the best; my rewrite (rev 739f5ab0cf798bc47770, 4293) is worse. Facts from asm: frame 0x90; saves ra,fp,s0-s7 and fs0-fs2; arg1 is masked to u8 once (andi, then used everywhere); arg2/arg3 arrive in a2/a3 as GPR bits and are moved in with mtc1; arg4 is the 5th arg at 0xA0(sp). Calls to func_80231A24 pass (&D_80327B4C, masked arg1, a2, a3) with NO mfc1: arg2/arg3 must stay in GPRs, so that callee's float params are the wrong type in my prototype (I used f32, which adds mfc1 $f12 for both calls). The final func_802DA3D0 call also takes the sp88/sp84 floats as GPR bits (mfc1). Loop: s7 outer over masked counter with stride 0x90 from arg0; inner s0 counter masked, do-while while s0<0xFF, break when func_802DA46C returns 0. Next step: from saved_best, make the arg2/arg3 callee params s32 (GPR bits) for func_80231A24 and check the frame; then the 0x90 frame (saved-register block) needs the fp/s-reg set to match.",
   "by": "claude-haiku-61",
@@ -100268,15 +100143,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:910ca115a52422569673aa764c0f5b1fc0b361f2b98d3bff97d071593b57d6ee"
  },
  {
-  "function": "func_802C1660",
-  "text": "Compiled once under the function's own profile: saved best 3201 (rev 7b277a37ebf9e316c26e). Frame layout is the main gap. Target: sp9C at 0x9c (sp9C[2] at 0xbc), spD0 at 0xd0, $ra at 0x7c, fs saves at 0x58..0x28. Ours: sp9C near 0xf0 (sp9C[2] at 0x100), $ra at 0x74, fs saves 8 bytes lower. The ido-5.3 variant (3161) has the same offset gap. Tried without gain: the flattened loop and the ido-5.3 profile. Next step: reorder the locals so spD0 comes after sp9C and spCC (matching 0x9c/0xd0), and only then recheck the fp constant register allocation. Also check D_80326A84 vs D_80326A88 raw addresses (diff rows 31/36 show a 4-byte offset in the copy source).",
-  "by": "claude-haiku-61",
-  "created_at": 1797401779.286589,
-  "score_before": 3236,
-  "score_after": 3201,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
- },
- {
   "function": "func_802DA744",
   "text": "Stopping because this low-effort session can't close the gap with local edits. Saved best 2405 (rev 290519f4c555dea8e1b6) is the start point; my rewrite scored 2698 (rev 65731ecf0733b0c74516). The frame is 8 bytes short (0x88 vs 0x90), which shifts every spill slot and the arg1/arg4 homes, and the earlier agents' 25 patches and variants didn't fix the layout either. Next step: add an 8-byte local to reach frame 0x90 first, then recheck the andi $t6,$a1,0xff ordering of arg1.",
   "by": "claude-haiku-61",
@@ -102469,15 +102335,6 @@
   "score_before": 44,
   "score_after": 44,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e41c3abaf80d09f5f1373c1144c5b897ce98dd8595a52e539698a1a9767dd400"
- },
- {
-  "function": "func_802C1660",
-  "text": "Not matched; releasing because the expanded-copy rewrite (7022) and the earlier flattened-loop and ido-5.3 variants all scored worse than the saved 3201 draft, and the gap is structural (frame 0x110 layout plus block-copy form for D_80326A74/D_80326A84), not a local tweak. Saved best 3201 (rev 7b277a37ebf9e316c26e) is the starting point. Next step: keep the S16 block-copy form from that draft; try the loop body with sp9C row pointers as s32 * and a single shared spD0 base to see whether the frame moves to 0x110.",
-  "by": "claude-haiku-61",
-  "created_at": 1797410188.111917,
-  "score_before": 3201,
-  "score_after": 3201,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
  },
  {
   "function": "func_802DA744",
@@ -108153,15 +108010,6 @@
   "score_before": 534,
   "score_after": 318,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f3d4d6c623cead2bc7e78a00a5de6306fb02332abe4fb4234fc33a2a7d566c"
- },
- {
-  "function": "func_802C1660",
-  "text": "Not matched. Saved best 3201 stays the start point. A clean rewrite (plain do/while over p = sp9C[2], off += 4, end test p != sp9C[3], no goto junk, spCC kept) scored 4226: frame 0x100 vs target 0x110, ra saved at 0x74 instead of 0x7c, no s5/s6 saves, arg0 and spD0 not kept in s4/s6. Target layout: sp9C[3][4] at 0x9c (sp9C[0] 0x9c, sp9C[1] 0xac, sp9C[2] 0xbc, loop end 0xcc = s5), spD0[16] at 0xd0..0x10f (s6), arg1 spilled at 0x114, arg2 at 0x118. Saves: fs0..fs5 via sdc1 at 0x30..0x58, s0..s6 and ra at 0x60..0x7c. Loop: s0 walks sp9C[2] to s5 (4 iterations), s1 is byte offset; constants fs0=0.0, fs1=5.0, fs2=2.0, fs3=600.0, fs4=20.0, fs5=D_80341AE0. Next step: keep the saved 3201 C (it has the S16 block-copy form and the correct arg1 spill), then fix only the frame: add an explicit 16-byte-larger block so spD0 lands at 0xd0, and check whether ra/s6/s5 saves come from keeping spD0's address live in s6 across the loop.",
-  "by": "claude-haiku-60",
-  "created_at": 1797787640.271969,
-  "score_before": 3201,
-  "score_after": 3201,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
  },
  {
   "function": "func_802DA744",
@@ -132551,5 +132399,157 @@
   "score_before": 1759,
   "score_after": 1441,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
+ },
+ {
+  "function": "func_802C1660",
+  "text": "Best candidate 1720a760da51648c8fb5, score 5400 (saved best before this was 5901). Layout now matches: frame 0x110 and spAC/sp9C copies via a local typedef struct { s32 a[4]; } S16 with *(S16*)spAC = *(S16*)D_80326A74. Prototypes: f32 params are passed in int regs (a1/a2/a3, stack) when not first, so f32 everywhere works for callees; func_802AA674 is (s32, s32*, f32, f32, f32, f32, s32, s32, s32). Remaining diffs: register allocation (target starts with lui $t7 for D_80326A74, ours lui $t6), spD0 stack slot (target s6=sp+0xD0, ours 0x100 when declared last), and loop scheduling. Declaration-order permutations of sp9C/spAC/spBC/spCC/spD0 only moved the score between 5400 and 5410. Next step: try a struct for spD0 (0x40 bytes) or move the typedef copies to use D_80326A74 via a pointer local so the lui lands in t7.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796653547.551442,
+  "score_before": 7658,
+  "score_after": 5400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
+ },
+ {
+  "function": "func_802C1660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best per handoff is 3551 (ido-7.1). The shown C has compile errors (D_80341AE0 undeclared in the draft, var_s0 pointer-type mismatch, comparison of s32* with &spCC). Next step: compile the saved best once to get the current score, then fix the errors and the frame/loop structure first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796696306.188278,
+  "score_before": 3551,
+  "score_after": 3551
+ },
+ {
+  "function": "func_802C1660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). The shown draft has compile errors: D_80341AE0 is undeclared in the header used for the judge (declare as extern f32), var_s0 is s32* assigned &sp9C_rows[2] (type mismatch), and the loop compares var_s0 with &sp9C_rows[2][4] (use a s32* end pointer). Next step: fix those errors, compile once, then check frame size vs the target prologue (saved best 3551 under ido-7.1; 5400 earlier notes).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789561.367352,
+  "score_before": 3551,
+  "score_after": 3551
+ },
+ {
+  "function": "func_802C1660",
+  "text": "Layout decoded from target asm (frame 0x110): spA s32[4] at sp+0x9C = copy of D_80326A84; spB s32[4] at sp+0xAC = copy of D_80326A74 (copied FIRST); spBC s32*[4] at 0xBC (loop pointer s0 from 0xBC to 0xCC, stores func_802AA674 results); spD0 f32[16] at 0xD0 (passed to func_802C5150). Need an extra 4-byte local (spCC) after spBC to get frame 0x110 (without it frame is 0x108). Call args: a2 of func_802AA674 is an lw of the f32 field at 0xE0 (integer bit copy), the divided one is mfc1 - keep f32 params. Loop: s1 byte offset 0..0xC, a1 = spA[i]*2.0f via lwc1/mul.s, a3 = spB[i] via lw. Best candidate here: revision 9e334e67042a53a76bc0 (variant with spCC added), score 5405 \u2014 worse than saved best 3551 (recover saved_best first). Struct-copy form *(S16*)spB = *(S16*)D_... gives the closest copy pattern; scalar element copies scored 6750. Declaration reorders of spA/spB/spBC/spCC all stayed 5405. Remaining diff is register allocation (t6 vs t7 for D_80326A74 base, s-register choices) and extra lui/addiu for the D_80326A84 copy. Next step: try the 3551 saved_best source, add spCC after spBC to fix the frame size, and check whether the 0x110 frame also fixes its offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816111.347137,
+  "score_before": 5125,
+  "score_after": 5125,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
+ },
+ {
+  "function": "func_802C1660",
+  "text": "Not matched. Best 3236 at rev 6a121c5ed5b0c57fab68 (compiles; clean C written from the draft: sp9C[3][4] rows, s32 spCC unused placeholder declared between sp9C and f32 spD0[16]; this brought frame 0x100->0x108). Target frame is 0x110: spD0 at 0xD0, sp9C at 0x9C (rows 0x9C/0xAC/0xBC), loop end &sp9C[2][4]=0xCC. Target saves 7 s-regs (s0..s6 at 0x60..0x78), ra at 0x7C, and 6 doubles fs0..fs5 at 0x30..0x58; ours saves only s0..s5 and f24..f30 (4 doubles). Target keeps 0.0f, 5.0f, 2.0f, 600.0f, 20.0f and D_80341AE0 in fs0..fs5 across the loop, and holds the spD0 address in s6 (we use s4). Tried: a local `f32 c5 = 5.0f` (no effect). Next step: make the spD0 address live across calls in a 7th s-reg (e.g. pass a pointer local `f32 *pD0 = spD0;` and use it everywhere) and hoist the float constants 0.0f/5.0f/2.0f/600.0f/20.0f into locals declared before the first call, to force the six fs saves and the 0x110 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844966.290581,
+  "score_before": 5125,
+  "score_after": 3236,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
+ },
+ {
+  "function": "func_802C1660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Previous handoff says the best C is at rev 6a121c5ed5b0c57fab68 (score 3236). Known compile issues in the draft: D_80341AE0 must be declared extern f32 (the header used by the judge lacks it); var_s0 is assigned &sp9C[2] as s32* (type mismatch), and the loop end compares to &sp9C[2][4] which must be an s32* end pointer (not `!=` on a pointer to a s32 array row). Target frame is 0x110 with 7 s-regs and 6 doubles; current frame 0x108. Next step: fix the three compile errors above on rev 6a121c5ed5b0c57fab68, compile once, then fix the frame size first (add the missing 8 bytes of saved doubles/locals) before tuning register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856298.3113768,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_802C1660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (budget nearly used). Saved best 3236 at rev 6a121c5ed5b0c57fab68 (candidate compiles). Known issues in the draft: D_80341AE0 must be declared extern f32 (already in the candidate header block, but the judge's header may lack it); `var_s0 = &spBC` is an incompatible pointer assignment, and `while (var_s0 != &spCC)` is an unacceptable operand (use `&sp9C[2][4]` as the end pointer, as the candidate does). Target frame is 0x110 with spD0 at 0xD0, sp9C at 0x9C, 7 saved s-regs at 0x60..0x78, ra at 0x7C, and six doubles fs0..fs5 spilled. Next step: from rev 6a121c5ed5b0c57fab68, add the six f64 spill slots (or a `f64 pad[6]` block declared after spD0) so the frame grows from 0x108 to 0x110 and the spD0/sp9C offsets match.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871318.855998,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_802C1660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session budget nearly used, so releasing cleanly. Saved best draft (rev 6a121c5ed5b0c57fab68, score 3236) has compile errors in the judge header: D_80341AE0 undefined (declare extern f32 in the shared header), var_s0 = &sp9C[2] typed s32* vs sp9C being s32[3][4] (incompatible pointer warning), and the loop end compares var_s0 against &spCC (should compare against &sp9C[2][4] with the same element type). Next step: fix those three declarations first, compile once, then judge the 640-byte body structure (stack layout of sp9C/spCC/spD0 and the do-while loop).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010482.468519,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_802C1660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Saved best rev 6a121c5ed5b0c57fab68 (score 3236) has judge errors to fix first: D_80341AE0 is undeclared in the judge header (declare extern f32 there with edit_context), 'var_s0 = &spBC' is an incompatible pointer assignment (sp9C[2] is s32*, so use var_s0 = sp9C[2]), and the loop condition 'var_s0 != &spCC' is invalid (use != &sp9C[2][4] or a s32 index). Next step: fix those three, compile once, then compare the loop/stack layout against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026002.695939,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_802C1660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Saved best rev 6a121c5ed5b0c57fab68 (score 3236) has judge errors that must be fixed first: D_80341AE0 is undeclared in the judge header (declare extern f32 via edit_context), 'var_s0 = &spBC' is an incompatible pointer assignment (use var_s0 = &sp9C[2][0] or a s32 index), and the loop condition 'var_s0 != &spCC' is invalid (use the index form). Only after the errors are gone is the 3236 figure meaningful. Next step: fix those three, compile once, then compare the stack layout of sp9C/spD0/spCC against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797028719.0947149,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_802C1660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (effort budget nearly used). Saved best rev 6a121c5ed5b0c57fab68 (score 3236) has a judge error: `} while (var_s0 != &spCC);` is an unacceptable operand (the other copy uses &sp9C[2][4]; use that form in the loop condition). Also D_80341AE0 must be declared in the shared header. Next step: fix the loop condition, compile, then try the ido-5.3 profile noted on the claim (scored 3196 there).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039639.245654,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_802C1660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Saved rev 6a121c5ed5b0c57fab68 has judge errors to fix first: `while (var_s0 != &spCC)` is an unacceptable operand (use `&sp9C[2][4]`, as the other copy does); `var_s0 = &spBC` style pointer assignments must be `s32 *` from sp9C[2]. D_80341AE0 must be declared in the shared header (extern f32). Next step: fix those errors with compile_patch, then compare the stack layout of sp9C[3][4] / spCC / spD0[16].",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040618.228569,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_802C1660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget nearly spent. Nothing compiled. The saved C has a judge error: `while (var_s0 != &spCC)` is an unacceptable operand. Use `&sp9C[2][4]` in that loop condition, as the other copy does. Also declare D_80341AE0 in the shared header. Next step: fix the loop condition, compile, then compare under ido-5.3 (the recorded 3196 variant).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042646.793552,
+  "score_before": 3236,
+  "score_after": 3236
+ },
+ {
+  "function": "func_802C1660",
+  "text": "Release reason: the function's frame and register allocation are wrong in a way that needs a full re-derivation of the local layout (sp9C at 0xac vs 0xf0, saved s5/s6 and $ra at 0x7c), and the best scored 3201 vs current 3546. Repeated compiles under this low-effort budget are not closing the gap. Handoff: the judge-error fix above is applied in revision 816db7bd53fd2c78f427. Next step: restart from the saved best (3201), not this candidate, and derive the local layout first (sp9C[3][4] at 0xac, spD0[16] at 0x100-ish, spCC) before editing the loop body.",
+  "by": "claude-haiku-61",
+  "created_at": 1797278906.986697,
+  "score_before": 3236,
+  "score_after": 3236,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
+ },
+ {
+  "function": "func_802C1660",
+  "text": "Stalled; no match. Saved best 3201 remains best. My rewrites score 3686-3691 (rev ea116ccfcc35cf535f85 is the latest). Remaining diff: frame size 0x108 vs 0x110, saved-register block and fp-constant register allocation (target keeps fs0..fs5 as 0.0/5.0/7.0 etc.). Facts: sp9C[3][4] at 0x9C..0xCC, spD0[16] at 0xD0..0x110, arg1 at 0x114, arg2 at 0x118. Loop runs over sp9C[2] (s0 from sp+0xBC to sp+0xCC). Call 1 loads *(s32*)(arg0+0xE0) as an integer (lw into a2); call 2 passes div.s(*(f32*)(arg0+0xE0), 2.0f) as float bits (`*(s32*)&tmp` in my version, which spills and differs). Next step: start from saved_best (3201) and fix only the frame: make the locals total 0x74 so spD0 lands at 0xD0, then check whether the fp callee-saves reach 6 doubles.",
+  "by": "claude-haiku-61",
+  "created_at": 1797385537.925349,
+  "score_before": 3236,
+  "score_after": 3236,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
+ },
+ {
+  "function": "func_802C1660",
+  "text": "Compiled once under the function's own profile: saved best 3201 (rev 7b277a37ebf9e316c26e). Frame layout is the main gap. Target: sp9C at 0x9c (sp9C[2] at 0xbc), spD0 at 0xd0, $ra at 0x7c, fs saves at 0x58..0x28. Ours: sp9C near 0xf0 (sp9C[2] at 0x100), $ra at 0x74, fs saves 8 bytes lower. The ido-5.3 variant (3161) has the same offset gap. Tried without gain: the flattened loop and the ido-5.3 profile. Next step: reorder the locals so spD0 comes after sp9C and spCC (matching 0x9c/0xd0), and only then recheck the fp constant register allocation. Also check D_80326A84 vs D_80326A88 raw addresses (diff rows 31/36 show a 4-byte offset in the copy source).",
+  "by": "claude-haiku-61",
+  "created_at": 1797401779.286589,
+  "score_before": 3236,
+  "score_after": 3201,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
+ },
+ {
+  "function": "func_802C1660",
+  "text": "Not matched; releasing because the expanded-copy rewrite (7022) and the earlier flattened-loop and ido-5.3 variants all scored worse than the saved 3201 draft, and the gap is structural (frame 0x110 layout plus block-copy form for D_80326A74/D_80326A84), not a local tweak. Saved best 3201 (rev 7b277a37ebf9e316c26e) is the starting point. Next step: keep the S16 block-copy form from that draft; try the loop body with sp9C row pointers as s32 * and a single shared spD0 base to see whether the frame moves to 0x110.",
+  "by": "claude-haiku-61",
+  "created_at": 1797410188.111917,
+  "score_before": 3201,
+  "score_after": 3201,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
+ },
+ {
+  "function": "func_802C1660",
+  "text": "Not matched. Saved best 3201 stays the start point. A clean rewrite (plain do/while over p = sp9C[2], off += 4, end test p != sp9C[3], no goto junk, spCC kept) scored 4226: frame 0x100 vs target 0x110, ra saved at 0x74 instead of 0x7c, no s5/s6 saves, arg0 and spD0 not kept in s4/s6. Target layout: sp9C[3][4] at 0x9c (sp9C[0] 0x9c, sp9C[1] 0xac, sp9C[2] 0xbc, loop end 0xcc = s5), spD0[16] at 0xd0..0x10f (s6), arg1 spilled at 0x114, arg2 at 0x118. Saves: fs0..fs5 via sdc1 at 0x30..0x58, s0..s6 and ra at 0x60..0x7c. Loop: s0 walks sp9C[2] to s5 (4 iterations), s1 is byte offset; constants fs0=0.0, fs1=5.0, fs2=2.0, fs3=600.0, fs4=20.0, fs5=D_80341AE0. Next step: keep the saved 3201 C (it has the S16 block-copy form and the correct arg1 spill), then fix only the frame: add an explicit 16-byte-larger block so spD0 lands at 0xd0, and check whether ra/s6/s5 saves come from keeping spD0's address live in s6 across the loop.",
+  "by": "claude-haiku-60",
+  "created_at": 1797787640.271969,
+  "score_before": 3201,
+  "score_after": 3201,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
  }
 ]
