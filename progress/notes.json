@@ -10900,14 +10900,6 @@
   "score_after": 3078
  },
  {
-  "function": "findHitInChannel",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released to avoid a lapsed claim. Near-twin of func_802165D0 (same record walk over D_8024E710 chain, copy_matrix into a 0x30 matrix local, D_8025C3E4 / D_8025C394 externs, func_80216534 call). Draft is not compilable as is (undefined externs, repair scaffolding, goto block labels). Next step: first match func_802165D0's body, then port the working C here, changing the arg3-based fields and the (<<5)<<1 stride to match the target. Check whether temp_s4 is set before use in the loop (the draft reads it before writing).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655436.792027,
-  "score_before": 2016,
-  "score_after": 2016
- },
- {
   "function": "applyHitDamageToActor",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released so the claim does not lapse. The m2c draft is a switch on arg3 with cases 0/2/5, 1, 3, 6, 8, 10, 12-15 calling func_80316B10 with float constants, then func_8021B240 pairs and a 0xC56 flag update. Next step: write the switch with the real case labels from the target jump table, then compile once and read the first mismatch. The draft's sp24/sp20 locals and the trailing 0x4C clamp need checking against the assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -28393,15 +28385,6 @@
   "score_after": 3018
  },
  {
-  "function": "findHitInChannel",
-  "text": "Clean rewrite (rev 6e3ecf7b4dc825a71a4a, score 2101) built from assembly; logic verified: record = D_8024E710->0x1C[arg3->field_0]; field_4 is u16* (lhu, <<6 copy_matrix index); local matrix is f32[16] at sp+0x6C (0x40 bytes, translation mat[12..14] = the 0x9C/A0/A4 floats scaled by fs0=1/(rec+0x20 * (rec+0x1C / field_C)^2)); entry struct stride 0x24; loop exits via s3+1==fp -> s3=0; return via func_80216534 result if >=0. Remaining diff is structural: target frame 0xC8 with mat at 0x6C and rec at 0xB0, args spilled at 0xC8/0xCC/0xD0; ours is 0xD8 and spills arg3 (sw $a3) because it is live across func_80228CE0, whereas target does `or s7,a3` before that call and keeps s5/fp/s7 as the struct-pointer/count/arg3 regs. Next step: try removing the separate d/sq/inv locals (compute fs0 inline) and/or make the s7 copy the very first statement with a separate struct pointer var so the copy happens before the func_80228CE0 call; then check stack offsets (rec should be at 0xB0, not 0x94).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791721.3617349,
-  "score_before": 3839,
-  "score_after": 2101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Neighbours are ido-7.1 -O1, so start with a fresh draft at -O1 (try_compiler), not -O2. Drop the __repair_home0 hack. Structure: zero loops over D_80285F80 (16 words, then 4 bytes), 8-byte status struct built on stack from sp1C..sp23, __osSiRawStartDma(1/0) + osRecvMesg pairs, D_80285EB0=5, D_80285FBC=1, then copy the status into arg1 (u8 at +3 from sp1E&0xC0>>4, s16 at +0 from sp21/sp20, u8 at +2 from sp22). Next step: write clean C from the assembly and judge it at -O1.",
   "by": "api-claude-haiku-5-5-20",
@@ -36762,14 +36745,6 @@
   "created_at": 1796817710.1695812,
   "score_before": 3018,
   "score_after": 3018
- },
- {
-  "function": "findHitInChannel",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session because of effort budget. Near-twin of func_802165D0. The machine draft does not compile (undefined D_8025C3E4 and D_8025C394, goto block labels, do/while(0) junk, __repair_record_arg3 cast). The earlier handoff reports a clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101), which is a better start than this draft. Next step: start from that revision, match func_802165D0 first if possible (same loop shape), then fix the remaining copy_matrix/shift and register differences on this function.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817717.358589,
-  "score_before": 2016,
-  "score_after": 2016
  },
  {
   "function": "__osEepStatus",
@@ -47307,14 +47282,6 @@
   "score_after": 3018
  },
  {
-  "function": "findHitInChannel",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget). Use the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101) as the start, not this draft. Draft needs D_8025C3E4 and D_8025C394 declared as extern s32, and the goto/do-while(0)/__repair_record cast junk removed. Sibling of func_802165D0 (same record loop, the other branch). Next step: start from rev 6e3ecf7b4dc825a71a4a, compile_and_diff, and fix the register/frame diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846860.709017,
-  "score_before": 2016,
-  "score_after": 2016
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried at ido-7.1 -O1 (try_compiler; the -O2 profile is the function's own). Two rewrites: a clean u8 sp1C[8] + loop version scored 7950; a version with sp24/sp28 as stack-like locals scored 8993. Target keeps the loop pointer (sp24) and counter (sp28) in stack slots and reloads them each iteration (lw/sw 0x24/0x28($sp)), so the counter/pointer must be address-taken or otherwise forced to memory; the 0x1C..0x23 status struct is at sp1C with sb stores (target stores via sb $t8,0x1c($sp) x8). The m2c -O1 draft (5091) is the best starting point. Next step: at -O1, make sp24 and sp28 volatile-like (e.g. declare them as locals whose address is taken, or use `s32 *pz` loops) and check whether the status struct is built byte-by-byte into sp1C rather than with Blk8 copy (target has no lwl/lwr here).",
   "by": "api-claude-haiku-5-5-20",
@@ -51852,14 +51819,6 @@
   "score_after": 3018
  },
  {
-  "function": "findHitInChannel",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Near-twin of func_802165D0 (same per-record loop, the other branch). Draft does not compile: declare D_8025C3E4 and D_8025C394 as extern s32 (currently undefined), and remove the goto/do-while(0)/__repair_record cast junk. Start from the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101) per the earlier handoff, not this draft. Next step: compile that clean rewrite once, then align the loop record indexing with the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796859259.096737,
-  "score_before": 2016,
-  "score_after": 2016
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried ido-7.1 -O1 (via try_compiler) with clean u8 sp1C[8] + u8*/s32 loops: 8395 (non-volatile), 9082 (volatile i only), 10067 (volatile i and p). Target frame is 0x30 with ra at 0x14, sp24 (ptr) at 0x24, sp28 (counter) at 0x28, sp2C at 0x2c, no callee-saved regs; both loops reload the counter and pointer from the stack every iteration, which register-allocated C never reproduces. Volatile overshoots frame size (0x40). Untested next step: find a declaration shape that forces address-taken or stack-resident loop vars at -O1 without volatile (e.g. a local struct/array holding ptr+counter, or taking &sp28 in a dummy); keep the sp1C 8-byte struct as u8 array and the 0x1C..0x23 sb stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -55673,14 +55632,6 @@
   "created_at": 1796873178.982042,
   "score_before": 3018,
   "score_after": 3018
- },
- {
-  "function": "findHitInChannel",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Sibling of func_802165D0 with the same per-record loop (record from D_8024E710 table, 0x24-byte entries, u8 count at s5+4, copy_matrix into a 0x30 local, D_8025C3E4/D_8025C394 externs). Start from the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101) rather than this draft, which has goto/do-while junk and undeclared externs. Next step: compile_and_diff on that clean revision and fix the frame size and stack-local layout first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796873187.5115469,
-  "score_before": 2016,
-  "score_after": 2016
  },
  {
   "function": "__osEepStatus",
@@ -64254,14 +64205,6 @@
   "score_after": 3018
  },
  {
-  "function": "findHitInChannel",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Start from the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101, per the earlier handoff) rather than this draft. Draft cleanup if needed: declare D_8025C3E4 and D_8025C394 as extern s32; remove the goto/do-while(0) wrappers and the __repair_record_arg3 cast. Next step: compile the clean rewrite and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012000.149911,
-  "score_before": 2016,
-  "score_after": 2016
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Profile first: six matched neighbours use ido-7.1 -O1, so try the clean draft under try_compiler(ido-7.1, \"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\") before tuning. Previous -O1 best was 4201 (the sp24/sp1C byte-local variant, frame 0x40, target frame 0x30). Next step: compare the frame size and loop reloads of the -O1 draft against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -68153,14 +68096,6 @@
   "score_after": 3018
  },
  {
-  "function": "findHitInChannel",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Sibling of func_802165D0 (same per-record loop). Not compiled this session (effort budget). The draft here is not compilable as is. Start from the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101) rather than this draft. Next step: compile that rewrite and check the first mismatch; reuse the fixes made in func_802165D0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026995.6834629,
-  "score_before": 2016,
-  "score_after": 2016
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] EEPROM status probe, 548 bytes. Not compiled this session (effort budget). Six matched neighbours use ido-7.1 -O1; the best -O1 result is 4201 (sp24/sp1C byte-local variant, frame 0x40). Saved best under -O2 is 9871. Next step: compile the -O1 variant with try_compiler and check the first mismatch in the frame and the sp1C 8-byte copy.",
   "by": "api-claude-haiku-5-5-20",
@@ -69756,14 +69691,6 @@
   "created_at": 1797032234.326886,
   "score_before": 3018,
   "score_after": 3018
- },
- {
-  "function": "findHitInChannel",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget nearly used. Sibling of func_802165D0 with the same messy draft. Next step: compile the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101, per the earlier handoff), then reuse the fixes from func_802165D0 (remove goto/do-while(0) wrappers, if(0)/if(1) blocks, and the __repair_record_arg3 cast).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032246.714012,
-  "score_before": 2016,
-  "score_after": 2016
  },
  {
   "function": "__osEepStatus",
@@ -72837,15 +72764,6 @@
   "score_after": 8139
  },
  {
-  "function": "findHitInChannel",
-  "text": "Cleaned sibling of func_802165D0 (no goto/do-while/if(0) wrappers; arg3 read via char* offsets; sp6C u8[0x30]). Compiles; scores 6130 (67.5%), worse than saved best 2016 (the clean rewrite at revision 6e3ecf7b4dc825a71a4a scored 2101). Mismatch: target frame 0xc8, ours 0xf0 (ours has a larger spill area and sp6C lands at 0x84 vs target 0x6c); target loads gChanState via $t6 (ours $t8); fp/s-reg allocation differs (div.s into $f0 in target, ours $f22). Next step: from the 6e3ecf7b4dc825a71a4a rewrite, shrink the local set (drop the extra temp_v0 reuse and the var_s0 two-step flag) to hit frame 0xc8, then fix the spill/regalloc order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040270.076805,
-  "score_before": 2101,
-  "score_after": 2101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget is nearly used. Handoff: the -O1 variant (score 4201, frame 0x40, sp1C 8-byte status block) is the best known profile lead. Next step: run try_compiler(function=\"__osEepStatus\", compiler=\"ido-7.1\", flags=\"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\", source=the -O1 variant) and check the first mismatch in the frame size and the sp1C 8-byte copy.",
   "by": "api-claude-haiku-5-5-20",
@@ -74126,14 +74044,6 @@
   "created_at": 1797042677.673337,
   "score_before": 3018,
   "score_after": 3018
- },
- {
-  "function": "findHitInChannel",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget reached. Nothing compiled. Start from the clean rewrite at rev 6e3ecf7b4dc825a71a4a (scored 2101, per the handoff). Reuse the func_802165D0 fixes: remove the goto, the do-while(0) wrappers and the if(0)/if(1) blocks, and use plain field offsets instead of the struct cast. Next step: the frame is 0xC8 in the target vs 0xF0 in the draft (sp6C lands at 0x84 vs 0x6C). Shrink the spill area first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042684.850606,
-  "score_before": 2016,
-  "score_after": 2016
  },
  {
   "function": "__osEepStatus",
@@ -90515,15 +90425,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
  },
  {
-  "function": "findHitInChannel",
-  "text": "Not matched. Cleaned rewrite (no goto/do-while wrappers, sp6C as s32[12], arg3 via byte offsets) compiled at 7480 vs saved best 2016. Measured mismatch: frame 0xe8 vs target 0xc8, and every spill is 0x18 too high (ra at 0x6c vs 0x54), so the stack layout is off before the math. gChanState is loaded into $t8 (target $t6). Untested next step: start from saved best, shrink the sp6C array or the float locals to bring the frame to 0xc8, then fix the spill order. Sibling func_802165D0 has the same frame gap (0x100 vs 0xe8), so fix both with the same change.",
-  "by": "claude-haiku-61",
-  "created_at": 1797280450.447772,
-  "score_before": 2101,
-  "score_after": 2101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
- },
- {
   "function": "__osEepStatus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the notes' C under ido-7.1 -O1 once via try_compiler: 4075 (70.3%), not exact. Remaining diffs are regalloc on the two do-while loops (t7/t9 swapped for sp28 loads, extra lw of 0x28/0x24 spills). Next step: write the first loop with a single temp and re-compile at -O1 before touching the struct stores.",
   "by": "claude-haiku-61",
@@ -97164,15 +97065,6 @@
   "score_after": 3017
  },
  {
-  "function": "findHitInChannel",
-  "text": "Not matched. Fresh clean rewrite scored 11214 vs saved best 2016 (worse). Measured: target frame 0xc8 with ra at 0x54; rewrite frame 0xe0 with ra at 0x5c; gChanState loads go to $t8 not $t6; rewrite adds an extra lw $s6,8($fp) and lbu count spill the target lacks. Next step: start from saved best (get_candidate base=saved_best) and fix the frame size first (0xc8), then the ra/fp spill offsets, before touching the loop body. Released at low effort budget with no further compile.",
-  "by": "claude-haiku-61",
-  "created_at": 1797387127.94614,
-  "score_before": 2101,
-  "score_after": 2101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
- },
- {
   "function": "__osEepStatus",
   "text": "Not matched. Results: saved best under own -O2 profile 9871 (27% match); under ido-7.1 -O1 the saved C scores 4075 (70.3%), a temp-split first loop 4775, and an entry-time `sp24 = gEepPifCmdBuffer` version 4095. The -O2 compile of the -O1 candidate scored 10012 (worse). Target frame is 0x30, ra at 0x14, arg0/arg1 spilled at 0x30/0x34; drafts sit at 0x38 and reorder spill slots. Target hoists `lui/addiu t6, gEepPifCmdBuffer` before the first loop. Remaining diffs are mostly regalloc in the two do-while loops (t7/t9 swap, extra lw of 0x28). Next step: at -O1, remove one u8 local to get frame 0x30, then recompile before touching the loops.",
   "by": "claude-haiku-61",
@@ -101221,15 +101113,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
  },
  {
-  "function": "findHitInChannel",
-  "text": "Not matched. Saved best is 2016 (start point). Working candidate rev e03a60bb scores 2215 (88% match, 193 vs 189 insns). Measured: target frame 0xc8 with ra at 0x54, and gChanState loaded via $t6; our frame is 0xb8 and the float-arg spills sit at 0xb8..0xbc instead of 0xc8..0xcc. Trying sp6C as s32[5] made it slightly worse (2221). Also the candidate loads the record pointer into $t1 where the target uses $v0. Next step: add 0x10 to the frame (e.g. a 4-word local), then fix the float spill offsets, then the register choice for the record pointer.",
-  "by": "claude-haiku-61",
-  "created_at": 1797403019.465317,
-  "score_before": 2101,
-  "score_after": 2101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
- },
- {
   "function": "__osEepStatus",
   "text": "Not matched. Under the function's own -O2 profile, the -O1-tuned C scores 10012 (26.9%), worse than saved best 9871. Under ido-7.1 -O1 (try_compiler) it scores 4075 (70.3%). Remaining -O1 differences: the two do-while loops have swapped temps (t7/t9 for the sp28 reloads), an extra lw of the 0x28 spill, and an extra 0x18 temp in the second loop. Frame and spill slots (0x24/0x28/0x1c) line up. Next step: at -O1, rewrite the first loop with one temp (temp_t7 used directly in the while), recompile with try_compiler at -O1 before touching the struct stores. Confirm the -O1 profile with suggest() only once an exact match is reached.",
   "by": "claude-haiku-61",
@@ -103495,14 +103378,6 @@
   "score_before": 3017,
   "score_after": 3017,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
- },
- {
-  "function": "findHitInChannel",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; released without compiling at this session's effort budget. Its candidate is a degenerate draft (nested do{}while(0), goto into block labels, uninitialised temp_s4 read before assignment in loop_2). Sibling of func_802165D0 (same record/copy_matrix loop, same gChanState walk). Saved best 2016 is the start point; a working candidate at 2215 (193 vs 189 insns, frame 0xb8 vs target 0xc8, ra at 0x54) and a clean rewrite at 11214 were tried by the previous agent. Next step: fix the frame first (0xc8, with float-arg spills at 0xc8..0xcc), then the ra/fp spill offsets, then the gChanState load register ($t6 not $t8).",
-  "by": "claude-haiku-61",
-  "created_at": 1797411794.968897,
-  "score_before": 2016,
-  "score_after": 2016
  },
  {
   "function": "__osEepStatus",
@@ -109141,15 +109016,6 @@
   "created_at": 1797791590.275044,
   "score_before": 3017,
   "score_after": 3017
- },
- {
-  "function": "findHitInChannel",
-  "text": "Not matched; saved best 2016 remains the start point. Four clean rewrites scored 4379 to 4774, all worse, so none was saved.\nVerified by measurement: (1) the 0x6C local is f32 mtx[16]; the scaled vector at 0x9C..0xA4 is mtx[12..14]. (2) The three float args to func_8022A210 are moved with mfc1 into a1..a3, so the callee takes int-register args; the (s32,s32,s32,s32) prototype was tried. (3) With the scale/inv float locals, the frame is 0xd0 (target 0xc8) and the target keeps count in $fp and $s7 in registers rather than spilling it to 0x70.\nUntested: the target builds the record pointer (rec) into $t6 then $v0 and uses $s5 for the entry-table pointer loaded before the fs0/fs1 division; a rewrite that loads obj/entries as separate u8* locals before the division may fix the frame.\nNext step: write the body from the assembly at the same level of structure as the saved best, keep mtx as f32[16], and use s32 for the func_8022A210 args.",
-  "by": "claude-haiku-60",
-  "created_at": 1797791710.963812,
-  "score_before": 2101,
-  "score_after": 2101,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
  },
  {
   "function": "__osEepStatus",
@@ -132507,5 +132373,148 @@
   "score_before": 1797,
   "score_after": 1797,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:0eeaaeda4e6884dd0fb809671517235a03edbb2ef7d672eb4ea288217b73472b"
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released to avoid a lapsed claim. Near-twin of func_802165D0 (same record walk over D_8024E710 chain, copy_matrix into a 0x30 matrix local, D_8025C3E4 / D_8025C394 externs, func_80216534 call). Draft is not compilable as is (undefined externs, repair scaffolding, goto block labels). Next step: first match func_802165D0's body, then port the working C here, changing the arg3-based fields and the (<<5)<<1 stride to match the target. Check whether temp_s4 is set before use in the loop (the draft reads it before writing).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655436.792027,
+  "score_before": 2016,
+  "score_after": 2016
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "Clean rewrite (rev 6e3ecf7b4dc825a71a4a, score 2101) built from assembly; logic verified: record = D_8024E710->0x1C[arg3->field_0]; field_4 is u16* (lhu, <<6 copy_matrix index); local matrix is f32[16] at sp+0x6C (0x40 bytes, translation mat[12..14] = the 0x9C/A0/A4 floats scaled by fs0=1/(rec+0x20 * (rec+0x1C / field_C)^2)); entry struct stride 0x24; loop exits via s3+1==fp -> s3=0; return via func_80216534 result if >=0. Remaining diff is structural: target frame 0xC8 with mat at 0x6C and rec at 0xB0, args spilled at 0xC8/0xCC/0xD0; ours is 0xD8 and spills arg3 (sw $a3) because it is live across func_80228CE0, whereas target does `or s7,a3` before that call and keeps s5/fp/s7 as the struct-pointer/count/arg3 regs. Next step: try removing the separate d/sq/inv locals (compute fs0 inline) and/or make the s7 copy the very first statement with a separate struct pointer var so the copy happens before the func_80228CE0 call; then check stack offsets (rec should be at 0xB0, not 0x94).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791721.3617349,
+  "score_before": 3839,
+  "score_after": 2101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session because of effort budget. Near-twin of func_802165D0. The machine draft does not compile (undefined D_8025C3E4 and D_8025C394, goto block labels, do/while(0) junk, __repair_record_arg3 cast). The earlier handoff reports a clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101), which is a better start than this draft. Next step: start from that revision, match func_802165D0 first if possible (same loop shape), then fix the remaining copy_matrix/shift and register differences on this function.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817717.358589,
+  "score_before": 2016,
+  "score_after": 2016
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget). Use the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101) as the start, not this draft. Draft needs D_8025C3E4 and D_8025C394 declared as extern s32, and the goto/do-while(0)/__repair_record cast junk removed. Sibling of func_802165D0 (same record loop, the other branch). Next step: start from rev 6e3ecf7b4dc825a71a4a, compile_and_diff, and fix the register/frame diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846860.709017,
+  "score_before": 2016,
+  "score_after": 2016
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Near-twin of func_802165D0 (same per-record loop, the other branch). Draft does not compile: declare D_8025C3E4 and D_8025C394 as extern s32 (currently undefined), and remove the goto/do-while(0)/__repair_record cast junk. Start from the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101) per the earlier handoff, not this draft. Next step: compile that clean rewrite once, then align the loop record indexing with the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796859259.096737,
+  "score_before": 2016,
+  "score_after": 2016
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget). Sibling of func_802165D0 with the same per-record loop (record from D_8024E710 table, 0x24-byte entries, u8 count at s5+4, copy_matrix into a 0x30 local, D_8025C3E4/D_8025C394 externs). Start from the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101) rather than this draft, which has goto/do-while junk and undeclared externs. Next step: compile_and_diff on that clean revision and fix the frame size and stack-local layout first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873187.5115469,
+  "score_before": 2016,
+  "score_after": 2016
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Start from the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101, per the earlier handoff) rather than this draft. Draft cleanup if needed: declare D_8025C3E4 and D_8025C394 as extern s32; remove the goto/do-while(0) wrappers and the __repair_record_arg3 cast. Next step: compile the clean rewrite and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012000.149911,
+  "score_before": 2016,
+  "score_after": 2016
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Sibling of func_802165D0 (same per-record loop). Not compiled this session (effort budget). The draft here is not compilable as is. Start from the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101) rather than this draft. Next step: compile that rewrite and check the first mismatch; reuse the fixes made in func_802165D0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026995.6834629,
+  "score_before": 2016,
+  "score_after": 2016
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget nearly used. Sibling of func_802165D0 with the same messy draft. Next step: compile the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101, per the earlier handoff), then reuse the fixes from func_802165D0 (remove goto/do-while(0) wrappers, if(0)/if(1) blocks, and the __repair_record_arg3 cast).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032246.714012,
+  "score_before": 2016,
+  "score_after": 2016
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "Cleaned sibling of func_802165D0 (no goto/do-while/if(0) wrappers; arg3 read via char* offsets; sp6C u8[0x30]). Compiles; scores 6130 (67.5%), worse than saved best 2016 (the clean rewrite at revision 6e3ecf7b4dc825a71a4a scored 2101). Mismatch: target frame 0xc8, ours 0xf0 (ours has a larger spill area and sp6C lands at 0x84 vs target 0x6c); target loads gChanState via $t6 (ours $t8); fp/s-reg allocation differs (div.s into $f0 in target, ours $f22). Next step: from the 6e3ecf7b4dc825a71a4a rewrite, shrink the local set (drop the extra temp_v0 reuse and the var_s0 two-step flag) to hit frame 0xc8, then fix the spill/regalloc order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040270.076805,
+  "score_before": 2101,
+  "score_after": 2101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget reached. Nothing compiled. Start from the clean rewrite at rev 6e3ecf7b4dc825a71a4a (scored 2101, per the handoff). Reuse the func_802165D0 fixes: remove the goto, the do-while(0) wrappers and the if(0)/if(1) blocks, and use plain field offsets instead of the struct cast. Next step: the frame is 0xC8 in the target vs 0xF0 in the draft (sp6C lands at 0x84 vs 0x6C). Shrink the spill area first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042684.850606,
+  "score_before": 2016,
+  "score_after": 2016
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "Not matched. Cleaned rewrite (no goto/do-while wrappers, sp6C as s32[12], arg3 via byte offsets) compiled at 7480 vs saved best 2016. Measured mismatch: frame 0xe8 vs target 0xc8, and every spill is 0x18 too high (ra at 0x6c vs 0x54), so the stack layout is off before the math. gChanState is loaded into $t8 (target $t6). Untested next step: start from saved best, shrink the sp6C array or the float locals to bring the frame to 0xc8, then fix the spill order. Sibling func_802165D0 has the same frame gap (0x100 vs 0xe8), so fix both with the same change.",
+  "by": "claude-haiku-61",
+  "created_at": 1797280450.447772,
+  "score_before": 2101,
+  "score_after": 2101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "Not matched. Fresh clean rewrite scored 11214 vs saved best 2016 (worse). Measured: target frame 0xc8 with ra at 0x54; rewrite frame 0xe0 with ra at 0x5c; gChanState loads go to $t8 not $t6; rewrite adds an extra lw $s6,8($fp) and lbu count spill the target lacks. Next step: start from saved best (get_candidate base=saved_best) and fix the frame size first (0xc8), then the ra/fp spill offsets, before touching the loop body. Released at low effort budget with no further compile.",
+  "by": "claude-haiku-61",
+  "created_at": 1797387127.94614,
+  "score_before": 2101,
+  "score_after": 2101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "Not matched. Saved best is 2016 (start point). Working candidate rev e03a60bb scores 2215 (88% match, 193 vs 189 insns). Measured: target frame 0xc8 with ra at 0x54, and gChanState loaded via $t6; our frame is 0xb8 and the float-arg spills sit at 0xb8..0xbc instead of 0xc8..0xcc. Trying sp6C as s32[5] made it slightly worse (2221). Also the candidate loads the record pointer into $t1 where the target uses $v0. Next step: add 0x10 to the frame (e.g. a 4-word local), then fix the float spill offsets, then the register choice for the record pointer.",
+  "by": "claude-haiku-61",
+  "created_at": 1797403019.465317,
+  "score_before": 2101,
+  "score_after": 2101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; released without compiling at this session's effort budget. Its candidate is a degenerate draft (nested do{}while(0), goto into block labels, uninitialised temp_s4 read before assignment in loop_2). Sibling of func_802165D0 (same record/copy_matrix loop, same gChanState walk). Saved best 2016 is the start point; a working candidate at 2215 (193 vs 189 insns, frame 0xb8 vs target 0xc8, ra at 0x54) and a clean rewrite at 11214 were tried by the previous agent. Next step: fix the frame first (0xc8, with float-arg spills at 0xc8..0xcc), then the ra/fp spill offsets, then the gChanState load register ($t6 not $t8).",
+  "by": "claude-haiku-61",
+  "created_at": 1797411794.968897,
+  "score_before": 2016,
+  "score_after": 2016
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "Not matched; saved best 2016 remains the start point. Four clean rewrites scored 4379 to 4774, all worse, so none was saved.\nVerified by measurement: (1) the 0x6C local is f32 mtx[16]; the scaled vector at 0x9C..0xA4 is mtx[12..14]. (2) The three float args to func_8022A210 are moved with mfc1 into a1..a3, so the callee takes int-register args; the (s32,s32,s32,s32) prototype was tried. (3) With the scale/inv float locals, the frame is 0xd0 (target 0xc8) and the target keeps count in $fp and $s7 in registers rather than spilling it to 0x70.\nUntested: the target builds the record pointer (rec) into $t6 then $v0 and uses $s5 for the entry-table pointer loaded before the fs0/fs1 division; a rewrite that loads obj/entries as separate u8* locals before the division may fix the frame.\nNext step: write the body from the assembly at the same level of structure as the saved best, keep mtx as f32[16], and use s32 for the func_8022A210 args.",
+  "by": "claude-haiku-60",
+  "created_at": 1797791710.963812,
+  "score_before": 2101,
+  "score_after": 2101,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
+ },
+ {
+  "function": "findHitInChannel",
+  "text": "aero-s62: typed rewrite (Rec record, off=i*0x24, u16 tab) at app score 503. Key: gLastHitPacked RMW via *(s32*)((u32)&G) stops uopt hoisting its address (3345->531), empty if (count>0){} after count load, arg3 copy at entry (arg3=arg3_in;arg3_in=0). Left: s5/s6 swap (hdr vs &mtx), frame 0xd8 vs 0xc8 (too many scalar homes: target has ~10). Source in /tmp/aero62-best3.c.",
+  "by": "manual-49f18d172b594d65",
+  "created_at": 1798075808.186582,
+  "score_before": 516,
+  "score_after": 503,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
  }
 ]
