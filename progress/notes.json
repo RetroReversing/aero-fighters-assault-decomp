@@ -9222,14 +9222,6 @@
   "score_after": 8139
  },
  {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget). The machine draft is not usable as-is: it dereferences an unset pointer (saved_reg_s1), uses unset_f16/unset_f5 uninitialised floats, and M2C_MEMCPY_ALIGNED / M2C_FIELD on &sp68 for a 0x3C-byte table copy from D_80251A10. Structure visible in the draft: an arg0==0 early path returning 0x7FFF/0 with a store through a s32* out pointer, a float power loop (do/while over var_s0 with squaring, using _frexpf(arg1/..., &exp)), and a final (s16) store/return. Next step: read the target asm with get_assembly(focus=body), write the float ops with explicit f32/f64 locals, and fix the out-pointer parameter (likely a 3rd arg, not a saved register).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796647827.097087,
-  "score_before": 10764,
-  "score_after": 10764
- },
- {
   "function": "osEepromRead",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget). Sibling of osEepromWrite (same call sequence: func_80245AD0, __osEepStatus(arg0,&status), status check 0x8000, __osPackEepReadData(arg1), __osSiRawStartDma(1,&D_80285F80), osRecvMesg, clear 16 bytes with 0xFF, DMA(0), D_80285EB0=4, osRecvMesg, copy 3 words to a local, then when result==0 copy 8 bytes from a 256-byte local buffer to arg2, func_80245B14). The -O1 draft scores 3906 vs 10226 under -O2 (this function's own profile), so keep -O2 as primary. The draft's status-byte offsets (sp2A/sp1D) and the 256-byte sp[] array are wrong; derive them from get_assembly before editing. Next step: fix the offsets, then use the osEepromWrite notes.",
   "by": "api-claude-haiku-5-5-20",
@@ -19112,14 +19104,6 @@
   "score_after": 8139
  },
  {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget). The machine draft is unusable as-is (unset pointer saved_reg_s1, uninitialised unset_f16/unset_f5, M2C_MEMCPY_ALIGNED on a 0x3C-byte table from D_80251A10). Next step: rebuild the pow-by-squaring loop and frexpf-based table lookup from the target assembly, starting with the arg0==0 early path (returns 0x7FFF or 0 and stores through a pointer arg).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796694360.5781708,
-  "score_before": 10764,
-  "score_after": 10764
- },
- {
   "function": "osEepromRead",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget). Sibling of osEepromWrite. Neighbours use -O1 (7 of 7); the -O1 draft scores 3906 vs 10226 under -O2. Next step: try the -O1 profile with a fresh C via try_compiler, then fix the 256-byte local buffer and the copy loop from sp+0x20.",
   "by": "api-claude-haiku-5-5-20",
@@ -27363,15 +27347,6 @@
   "created_at": 1796788597.971901,
   "score_before": 8139,
   "score_after": 8139
- },
- {
-  "function": "calcEnvRamp",
-  "text": "Not matched. Findings from target asm: prologue is only `addiu sp,-0xE8; sw ra,0x14(sp)` but the body uses s0, s1 and s2 (s2=sp+0x68 table base, s1 = output pointer for the `sh` stores) without saving them. A C function cannot produce that unless the caller sets s1 (a hidden output pointer) and the callee never saves it, so the C signature is unresolved; the sole caller func_80243ED4 (at 0x80243FDC and 0x80244034) does `sh $v0,0x26/0x2C(s3)` after the call, so s1 may be set by the caller. Arg0 is s32 (converted via mtc1/cvt.d.w), arg1 is f64 in $f14. Algorithm: if arg0==0 then compare arg1 to a double and store 0xFFFF/0 via s1; else clamp arg1>=1.0, n = (s32)((1.0/arg0)*2^30), copy a 0x3C-byte table from D_80251A10 to sp+0x68 and set its word at 0x3C from D_80251A4C, call _frexpf(arg1/..., &sp+0xB0), then binary exponentiation loop on n, then squaring twice and sh stores. The machine draft's uninitialised vars and my stub (21 insns) are not usable. Next step: confirm with get_call_hints on func_80243D04 what s1 holds at entry; if it's a fixed global, express it as a global pointer read; otherwise report the boundary/signature to the user.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788643.9443011,
-  "score_before": 10764,
-  "score_after": 10764,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a316cba7fba2a5dae02dea768c5771e176625673f4a7022e7e98de20d94e8ba"
  },
  {
   "function": "osEepromRead",
@@ -35751,14 +35726,6 @@
   "created_at": 1796815201.280135,
   "score_before": 8139,
   "score_after": 8139
- },
- {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile made. The machine draft is unusable (unset pointer saved_reg_s1, uninitialised unset_f16/unset_f5, M2C_MEMCPY_ALIGNED of a 0x3C-byte table from D_80251A10). Target prologue saves only ra yet body uses s0-s2, so the signature/caller is unresolved; see the earlier handoff. Next step: rebuild the pow-by-squaring loop and frexpf table lookup from the target assembly, starting with the arg0==0 early-out.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815208.0158222,
-  "score_before": 10764,
-  "score_after": 10764
  },
  {
   "function": "osEepromRead",
@@ -46241,14 +46208,6 @@
   "score_after": 8139
  },
  {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile on this claim. The machine draft is unusable (unset pointer saved_reg_s1, uninitialised unset_f16 and unset_f5, M2C_MEMCPY_ALIGNED of a 0x3C-byte table from D_80251A10). The target prologue saves only ra, yet the body uses s0, s1 and s2 (s1 is the output pointer for the sh stores). The C signature is unresolved, so check the caller func_80243ED4 before writing C. Next step: resolve the hidden output pointer from the caller, then rebuild with a proper signature.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844045.4607801,
-  "score_before": 10764,
-  "score_after": 10764
- },
- {
   "function": "osEepromRead",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile on this claim. Sibling of osEepromWrite. Use the -O1 profile (neighbours use -O1; draft scores 3839 there, saved -O2 best 10226). Replace the 256-byte local with the 12-byte buf at sp+0x1C; the target frame is 0x38. Next step: try_compiler with -O1 on a rewritten C with the buf layout from the earlier handoff.",
   "by": "api-claude-haiku-5-5-20",
@@ -50810,14 +50769,6 @@
   "score_after": 8139
  },
  {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: context budget nearly used. The machine draft is unusable (unset saved_reg_s1 used as a pointer, uninitialised unset_f16/unset_f5, M2C_MEMCPY_ALIGNED of a 0x3C-byte table from D_80251A10). The target prologue saves only ra but the body uses s0-s2, so the real signature and the output pointer need resolving first (check callers with get_callers). Next step: resolve the signature from the callers, then rebuild the float table as a local copy.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855465.877247,
-  "score_before": 10764,
-  "score_after": 10764
- },
- {
   "function": "osEepromRead",
   "text": "Best under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler only, not recorded): score 3305 (73.3%). The -O2 own-profile attempts were 10894+ and worse. Key facts: target is -O1-style (locals live in memory across blocks). Frame: buf u8[12] at 0x1C (read as 12-byte struct copy from p, buf[1]&0xC0>>4 is the return value, buf[4+i] copied to arg2 for 8 bytes), st u8[4] at 0x28 (lhu 0x28 == 0x8000 check, byte 0x2A&0x80 busy loop), p u8* at 0x2C, i at 0x30, ret at 0x34. Declarations that work: extern u8 __osContLastCmd; extern s32 D_80285F80[]; extern s32 D_80285FBC; typedef struct {u8 b[12];} Eep12; decl order ret,i,p,st,buf plus an extra unused `s32 pad;` at the end gave the 0x1C/0x28/0x2C layout (without pad 3602). Loops: `do { D_80285F80[i]=0xFF; } while ((i = i + 1) < 0x10);` and `do { i = i+1; p++; } while (i<4);` and last `do { *arg2 = buf[4+i]; arg2++; } while ((i = i+1) < 8);`. Remaining diffs: target reloads sp30 twice in loop1 (lw t5 and lw t7 both before sll/addiu), we load once; target uses lhu 0x28($sp) directly while we compute addiu t9,sp,0x28 first; the 4 extra regalloc diffs. Next step: try_compiler at -O1 with the source above, then vary the loop1 read pattern to force a second load of i (e.g. index via a separate statement) and the st-access form to get direct sp-relative lhu/lbu; if it becomes exact, suggest(...) with -O1 flags to save it for this function.",
   "by": "api-claude-haiku-5-5-20",
@@ -54457,14 +54408,6 @@
   "created_at": 1796870668.783852,
   "score_before": 8139,
   "score_after": 8139
- },
- {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used, so released without compiling. Machine draft is unusable as is: saved_reg_s1 is used as a pointer, unset_f16/unset_f5 are uninitialised, and the M2C_MEMCPY_ALIGNED of the 0x3C-byte table from D_80251A10 needs a real local array. Target prologue saves only ra but the body uses s0-s2, so resolve the signature and output pointer first (the sh stores go through an output pointer). Next step: rebuild the C from the assembly with the output pointer as an explicit parameter, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796870674.945893,
-  "score_before": 10764,
-  "score_after": 10764
  },
  {
   "function": "osEepromRead",
@@ -63550,14 +63493,6 @@
   "score_after": 8139
  },
  {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used. The machine draft is unusable as is (saved_reg_s1 dereferenced as a pointer, unset_f16/unset_f5 uninitialised, M2C_MEMCPY_ALIGNED of the 0x3C-byte table needs a real local array). Next step: read the target prologue and confirm the real signature and the output pointer (it uses s0-s2 but the prologue saves only ra, so check the callers), then rewrite from the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797010027.584019,
-  "score_before": 10764,
-  "score_after": 10764
- },
- {
   "function": "osEepromRead",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used. Handoff: use the -O1 profile (try_compiler ido-7.1 with -O1 flags). The saved -O1 C scores 3305 there; the -O2 best is 10226. Next step: rebuild the buf[12] at sp+0x1C as a 12-byte struct copy from the 0x20-offset read, keep the 4-byte status at sp+0x1A/0x1C, and fix the sp30 loop shape. Target frame is 0x38.",
   "by": "api-claude-haiku-5-5-20",
@@ -66839,14 +66774,6 @@
   "score_after": 8139
  },
  {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile on this claim. The machine draft is unusable: saved_reg_s1 is dereferenced as a pointer, unset_f16/unset_f5 are uninitialised, and the 0x3C-byte table copy from gAlFxPowTable needs a real local array. The body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, a binary-exponentiation loop on var_s0, then a s16 result plus a store through an out pointer). Next step: confirm the real signature and output pointer from the prologue (the target saves s0-s2 while the draft only saves ra), then rewrite with explicit f64 locals and a local 0x3C-byte array before comparing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019426.260176,
-  "score_before": 10764,
-  "score_after": 10764
- },
- {
   "function": "osEepromRead",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile on this claim. Carried-over -O1 C scores 3305 under ido-7.1 -O1 (per handoff). Same family as osEepromWrite (same __osEepStatus retry loop, same PIF command buffer clearing loop, same 3-word copy of the response). The response copy is to a 12-byte local, with the output bytes taken from offset 0x20 of the PIF buffer. Next step: the same plan as osEepromWrite: fix the frame layout first (target frame 0x38, status at sp+0x1A/0x1C, buf at sp+0x1C), then the sp30 loop shape, then registers. Ideally share the osEepromWrite fix with this function.",
   "by": "api-claude-haiku-5-5-20",
@@ -67439,14 +67366,6 @@
   "created_at": 1797025617.653839,
   "score_before": 8139,
   "score_after": 8139
- },
- {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). The machine draft is unusable: saved_reg_s1 is dereferenced as a pointer, unset_f16/unset_f5 uninitialised, the 0x3C-byte table copy from gAlFxPowTable needs a real local array. Body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, binary-exponentiation loop). Next step: read the target prologue to confirm the real signature and the output pointer (it's passed in a register and stored through), then rewrite with real locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797025626.2609558,
-  "score_before": 10764,
-  "score_after": 10764
  },
  {
   "function": "osEepromRead",
@@ -69196,14 +69115,6 @@
   "created_at": 1797031347.59599,
   "score_before": 8139,
   "score_after": 8139
- },
- {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The machine draft is unusable: saved_reg_s1 is dereferenced as a pointer, unset_f16/unset_f5 are uninitialised, and the 0x3C-byte table copy from gAlFxPowTable needs a real local array. Body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, binary-exponentiation loop on var_s0). Next step: rewrite from the assembly with a local u8 table copy of 0x3C bytes, the frexp call, and the square-and-multiply loop, then compare the float op order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031353.9901068,
-  "score_before": 10764,
-  "score_after": 10764
  },
  {
   "function": "osEepromRead",
@@ -72213,14 +72124,6 @@
   "score_after": 8139
  },
  {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping for low effort budget. The machine draft is unusable: saved_reg_s1 is dereferenced as a pointer, unset_f16/unset_f5 are uninitialised, and the 0x3C-byte table copy from gAlFxPowTable needs a real local array. The body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, binary-exponentiation loop). Next step: rewrite the function from the target assembly with proper float constants and out-pointer params, then judge it.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039379.0281699,
-  "score_before": 10764,
-  "score_after": 10764
- },
- {
   "function": "osEepromRead",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping for low effort budget. Same family as osEepromWrite. Neighbours are matched at -O1, and the saved -O1 C scored 2710 under ido-7.1 -O1 (vs the -O2 best 10226). Next step: try_compiler(function=\"osEepromRead\", compiler=\"ido-7.1\", flags=\"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\", source=the -O1 C). If still off, fix the status locals (st[2] at sp+0x2A is the status byte the loop tests; the response is read at 0x20-offset from the PIF buffer) and the 0x8000 check.",
   "by": "api-claude-haiku-5-5-20",
@@ -72610,14 +72513,6 @@
   "created_at": 1797040279.09631,
   "score_before": 10927,
   "score_after": 10927
- },
- {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved draft is unusable: saved_reg_s1 is dereferenced as a pointer and unset_f16/unset_f5 are uninitialised; the 0x3C-byte copy from gAlFxPowTable needs a real local array. Body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, binary exponentiation loop). Next step: rewrite with real parameters (s32 arg0, f64 arg1, plus out pointers) and a local u8 table copy, then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040283.613328,
-  "score_before": 10764,
-  "score_after": 10764
  },
  {
   "function": "spawnActorBurstEffects",
@@ -83515,14 +83410,6 @@
   "score_after": 8139
  },
  {
-  "function": "calcEnvRamp",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Saved draft is unusable as-is (saved_reg_s1 dereferenced as pointer, unset_f16/unset_f5 uninitialised, 0x3C-byte gAlFxPowTable copy needs a real local array). Body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, binary exponentiation loop). Next step: rewrite from the target assembly with real locals for the table copy and the two out-params, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089673.569352,
-  "score_before": 10764,
-  "score_after": 10764
- },
- {
   "function": "osEepromRead",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under the -O1 profile (try_compiler, ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), score improved 2710 -> 1697 (86.3%) by reading the status bytes through a struct `typedef struct { u16 a; u8 b; u8 c; } EepSt;` (st.a != 0x8000, st.b & 0x80), matching the target's lhu 0x28($sp) / lbu 0x2a($sp) direct stack reads. Remaining diff: the 12-byte copy `*(Eep12*)buf = *(Eep12*)p` is emitted as swl/swr stores; target uses lwl/lwr loads plus aligned `sw $at,...` stores, so buf must be treated as aligned (tried s32 buf[3] with u8* access: same 1697). Also loop-counter register swaps and a stack slot (sw to 0x2c vs 0x30) differ. Not tried: copying the 12 bytes as three explicit word loads/stores via an unaligned-source cast, or a memcpy-like loop. Next step: try_compiler at -O1 with the EepSt version, then experiment with the 12-byte copy shape (e.g. copy via u8 loop, or word-wise via `*(s32*)(buf+k) = ...` after casting p to a u8-based unaligned struct).",
   "by": "api-claude-haiku-5-5-20",
@@ -89302,15 +89189,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:077c415f45496a34b2f4aeb2c07e0abe12c8b86e07e1ce22e322649a87d1e4e5"
  },
  {
-  "function": "calcEnvRamp",
-  "text": "Releasing now: the held candidate is a stub (55 of 116 target instructions) with an unresolved memcpy symbol, so compile-by-compile tuning cannot move it closer. Needs a fresh rewrite from the assembly. Target: frame 0xe8, a 12-byte-stride copy of gAlFxPowTable into a local table (no memcpy), then a float pow loop using _frexpf, gLn2Const, gU16MaxF. The saved draft's uninitialised locals and pointer deref make it unusable. Next step: write the copy as an explicit loop, then the binary exponentiation loop, then compile.",
-  "by": "claude-haiku-61",
-  "created_at": 1797276277.382706,
-  "score_before": 10764,
-  "score_after": 10072,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a316cba7fba2a5dae02dea768c5771e176625673f4a7022e7e98de20d94e8ba"
- },
- {
   "function": "osEepromRead",
   "text": "Releasing now: the held candidate (own -O2 profile, 10894) is a structurally wrong draft (frame 0x50 vs 0x38, call setup differs), and the -O1 best (1697) is blocked on one repair I could not reach within this session: the destination of the 12-byte copy is emitted as swl/swr, while the target uses aligned sw. Three variants tried, none fixes it. Next step: at -O1, a 4-aligned union destination for the copy, then the status offsets 0x28/0x2a.\n-O1 EepSt struct + 12-byte struct copy; s32 buf[3] variants\n1697 best at -O1; 2082 word-copy variant; 10894 at -O2",
   "by": "claude-haiku-61",
@@ -94030,15 +93908,6 @@
   "score_before": 7761,
   "score_after": 7761,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:077c415f45496a34b2f4aeb2c07e0abe12c8b86e07e1ce22e322649a87d1e4e5"
- },
- {
-  "function": "calcEnvRamp",
-  "text": "Likely not compilable C as written. The body uses $s0, $s1 and $s2 without saving them in the prologue (only $ra is saved at 0x14($sp)), keeps $s0 live across `jal _frexpf`, and stores through $s1, which is never set inside the function. A C-compiled function would save every callee-saved register it touches, so this looks like hand-written or SDK asm, or a fragment whose caller owns $s1. Boundary evidence shows a normal start at 0x80243D04 and the next function at 0x80243ED4, with no incomplete-end warning. Saved drafts are unusable (uninitialised f16/f5, the 0x3C copy needs a real local). Next step for a reviewer: confirm this is hand-written asm, or check whether the real entry is earlier.",
-  "by": "claude-haiku-61",
-  "created_at": 1797353869.686962,
-  "score_before": 9882,
-  "score_after": 9882,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a316cba7fba2a5dae02dea768c5771e176625673f4a7022e7e98de20d94e8ba"
  },
  {
   "function": "osEepromRead",
@@ -108013,14 +107882,6 @@
   "score_before": 3787,
   "score_after": 3787,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:077c415f45496a34b2f4aeb2c07e0abe12c8b86e07e1ce22e322649a87d1e4e5"
- },
- {
-  "function": "calcEnvRamp",
-  "text": "Not C: prologue is `addiu $sp,-0xE8` and saves only $ra (0x14), yet the body stores through $s1 (`sh $zero,0($s1)`, `sh $t6,0($s1)`) and uses $s2/$s0 without saving them. $s1 is never set in this function, so it depends on the caller's register. This looks like a fragment or a hand-written routine (float pow/frexp loop with a 0x3C-byte table copy). Needs a boundary check: the real start may differ, or the body may be a continuation of a larger routine.",
-  "by": "claude-haiku-60",
-  "created_at": 1797784236.100435,
-  "score_before": 8847,
-  "score_after": 8847
  },
  {
   "function": "osEepromRead",
@@ -132533,5 +132394,144 @@
   "created_at": 1798078978.505518,
   "score_before": 2695,
   "score_after": 2695
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget). The machine draft is not usable as-is: it dereferences an unset pointer (saved_reg_s1), uses unset_f16/unset_f5 uninitialised floats, and M2C_MEMCPY_ALIGNED / M2C_FIELD on &sp68 for a 0x3C-byte table copy from D_80251A10. Structure visible in the draft: an arg0==0 early path returning 0x7FFF/0 with a store through a s32* out pointer, a float power loop (do/while over var_s0 with squaring, using _frexpf(arg1/..., &exp)), and a final (s16) store/return. Next step: read the target asm with get_assembly(focus=body), write the float ops with explicit f32/f64 locals, and fix the out-pointer parameter (likely a 3rd arg, not a saved register).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796647827.097087,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget). The machine draft is unusable as-is (unset pointer saved_reg_s1, uninitialised unset_f16/unset_f5, M2C_MEMCPY_ALIGNED on a 0x3C-byte table from D_80251A10). Next step: rebuild the pow-by-squaring loop and frexpf-based table lookup from the target assembly, starting with the arg0==0 early path (returns 0x7FFF or 0 and stores through a pointer arg).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796694360.5781708,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "Not matched. Findings from target asm: prologue is only `addiu sp,-0xE8; sw ra,0x14(sp)` but the body uses s0, s1 and s2 (s2=sp+0x68 table base, s1 = output pointer for the `sh` stores) without saving them. A C function cannot produce that unless the caller sets s1 (a hidden output pointer) and the callee never saves it, so the C signature is unresolved; the sole caller func_80243ED4 (at 0x80243FDC and 0x80244034) does `sh $v0,0x26/0x2C(s3)` after the call, so s1 may be set by the caller. Arg0 is s32 (converted via mtc1/cvt.d.w), arg1 is f64 in $f14. Algorithm: if arg0==0 then compare arg1 to a double and store 0xFFFF/0 via s1; else clamp arg1>=1.0, n = (s32)((1.0/arg0)*2^30), copy a 0x3C-byte table from D_80251A10 to sp+0x68 and set its word at 0x3C from D_80251A4C, call _frexpf(arg1/..., &sp+0xB0), then binary exponentiation loop on n, then squaring twice and sh stores. The machine draft's uninitialised vars and my stub (21 insns) are not usable. Next step: confirm with get_call_hints on func_80243D04 what s1 holds at entry; if it's a fixed global, express it as a global pointer read; otherwise report the boundary/signature to the user.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788643.9443011,
+  "score_before": 10764,
+  "score_after": 10764,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a316cba7fba2a5dae02dea768c5771e176625673f4a7022e7e98de20d94e8ba"
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile made. The machine draft is unusable (unset pointer saved_reg_s1, uninitialised unset_f16/unset_f5, M2C_MEMCPY_ALIGNED of a 0x3C-byte table from D_80251A10). Target prologue saves only ra yet body uses s0-s2, so the signature/caller is unresolved; see the earlier handoff. Next step: rebuild the pow-by-squaring loop and frexpf table lookup from the target assembly, starting with the arg0==0 early-out.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815208.0158222,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile on this claim. The machine draft is unusable (unset pointer saved_reg_s1, uninitialised unset_f16 and unset_f5, M2C_MEMCPY_ALIGNED of a 0x3C-byte table from D_80251A10). The target prologue saves only ra, yet the body uses s0, s1 and s2 (s1 is the output pointer for the sh stores). The C signature is unresolved, so check the caller func_80243ED4 before writing C. Next step: resolve the hidden output pointer from the caller, then rebuild with a proper signature.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844045.4607801,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: context budget nearly used. The machine draft is unusable (unset saved_reg_s1 used as a pointer, uninitialised unset_f16/unset_f5, M2C_MEMCPY_ALIGNED of a 0x3C-byte table from D_80251A10). The target prologue saves only ra but the body uses s0-s2, so the real signature and the output pointer need resolving first (check callers with get_callers). Next step: resolve the signature from the callers, then rebuild the float table as a local copy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855465.877247,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used, so released without compiling. Machine draft is unusable as is: saved_reg_s1 is used as a pointer, unset_f16/unset_f5 are uninitialised, and the M2C_MEMCPY_ALIGNED of the 0x3C-byte table from D_80251A10 needs a real local array. Target prologue saves only ra but the body uses s0-s2, so resolve the signature and output pointer first (the sh stores go through an output pointer). Next step: rebuild the C from the assembly with the output pointer as an explicit parameter, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870674.945893,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used. The machine draft is unusable as is (saved_reg_s1 dereferenced as a pointer, unset_f16/unset_f5 uninitialised, M2C_MEMCPY_ALIGNED of the 0x3C-byte table needs a real local array). Next step: read the target prologue and confirm the real signature and the output pointer (it uses s0-s2 but the prologue saves only ra, so check the callers), then rewrite from the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797010027.584019,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile on this claim. The machine draft is unusable: saved_reg_s1 is dereferenced as a pointer, unset_f16/unset_f5 are uninitialised, and the 0x3C-byte table copy from gAlFxPowTable needs a real local array. The body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, a binary-exponentiation loop on var_s0, then a s16 result plus a store through an out pointer). Next step: confirm the real signature and output pointer from the prologue (the target saves s0-s2 while the draft only saves ra), then rewrite with explicit f64 locals and a local 0x3C-byte array before comparing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019426.260176,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). The machine draft is unusable: saved_reg_s1 is dereferenced as a pointer, unset_f16/unset_f5 uninitialised, the 0x3C-byte table copy from gAlFxPowTable needs a real local array. Body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, binary-exponentiation loop). Next step: read the target prologue to confirm the real signature and the output pointer (it's passed in a register and stored through), then rewrite with real locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797025626.2609558,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The machine draft is unusable: saved_reg_s1 is dereferenced as a pointer, unset_f16/unset_f5 are uninitialised, and the 0x3C-byte table copy from gAlFxPowTable needs a real local array. Body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, binary-exponentiation loop on var_s0). Next step: rewrite from the assembly with a local u8 table copy of 0x3C bytes, the frexp call, and the square-and-multiply loop, then compare the float op order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031353.9901068,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; stopping for low effort budget. The machine draft is unusable: saved_reg_s1 is dereferenced as a pointer, unset_f16/unset_f5 are uninitialised, and the 0x3C-byte table copy from gAlFxPowTable needs a real local array. The body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, binary-exponentiation loop). Next step: rewrite the function from the target assembly with proper float constants and out-pointer params, then judge it.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039379.0281699,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Saved draft is unusable: saved_reg_s1 is dereferenced as a pointer and unset_f16/unset_f5 are uninitialised; the 0x3C-byte copy from gAlFxPowTable needs a real local array. Body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, binary exponentiation loop). Next step: rewrite with real parameters (s32 arg0, f64 arg1, plus out pointers) and a local u8 table copy, then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040283.613328,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Saved draft is unusable as-is (saved_reg_s1 dereferenced as pointer, unset_f16/unset_f5 uninitialised, 0x3C-byte gAlFxPowTable copy needs a real local array). Body is a float pow/frexp routine (_frexpf, gLn2Const, gU16MaxF, binary exponentiation loop). Next step: rewrite from the target assembly with real locals for the table copy and the two out-params, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089673.569352,
+  "score_before": 10764,
+  "score_after": 10764
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "Releasing now: the held candidate is a stub (55 of 116 target instructions) with an unresolved memcpy symbol, so compile-by-compile tuning cannot move it closer. Needs a fresh rewrite from the assembly. Target: frame 0xe8, a 12-byte-stride copy of gAlFxPowTable into a local table (no memcpy), then a float pow loop using _frexpf, gLn2Const, gU16MaxF. The saved draft's uninitialised locals and pointer deref make it unusable. Next step: write the copy as an explicit loop, then the binary exponentiation loop, then compile.",
+  "by": "claude-haiku-61",
+  "created_at": 1797276277.382706,
+  "score_before": 10764,
+  "score_after": 10072,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a316cba7fba2a5dae02dea768c5771e176625673f4a7022e7e98de20d94e8ba"
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "Likely not compilable C as written. The body uses $s0, $s1 and $s2 without saving them in the prologue (only $ra is saved at 0x14($sp)), keeps $s0 live across `jal _frexpf`, and stores through $s1, which is never set inside the function. A C-compiled function would save every callee-saved register it touches, so this looks like hand-written or SDK asm, or a fragment whose caller owns $s1. Boundary evidence shows a normal start at 0x80243D04 and the next function at 0x80243ED4, with no incomplete-end warning. Saved drafts are unusable (uninitialised f16/f5, the 0x3C copy needs a real local). Next step for a reviewer: confirm this is hand-written asm, or check whether the real entry is earlier.",
+  "by": "claude-haiku-61",
+  "created_at": 1797353869.686962,
+  "score_before": 9882,
+  "score_after": 9882,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8a316cba7fba2a5dae02dea768c5771e176625673f4a7022e7e98de20d94e8ba"
+ },
+ {
+  "function": "calcEnvRamp",
+  "text": "Not C: prologue is `addiu $sp,-0xE8` and saves only $ra (0x14), yet the body stores through $s1 (`sh $zero,0($s1)`, `sh $t6,0($s1)`) and uses $s2/$s0 without saving them. $s1 is never set in this function, so it depends on the caller's register. This looks like a fragment or a hand-written routine (float pow/frexp loop with a 0x3C-byte table copy). Needs a boundary check: the real start may differ, or the body may be a continuation of a larger routine.",
+  "by": "claude-haiku-60",
+  "created_at": 1797784236.100435,
+  "score_before": 8847,
+  "score_after": 8847
  }
 ]
