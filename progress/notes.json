@@ -11352,15 +11352,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:047b1cbb272092bd9623a073ea9189062cae1707fe21b70b25a87e05c54eaf41"
  },
  {
-  "function": "func_802333B0",
-  "text": "Best saved remains 3852 (7f18a1868c76, m2c-derived with register-decl tricks). Tried a rewrite with the two float constants hoisted into locals lo=D_80255350/hi=D_80255354 (declared after the func_80222E50 call) and pointer/arith cleaned up with a do-while: scores 5803 (rev 63be769a6811c29d2dbe). Target keeps lo in $f22 and hi in $f20 and saves them (frame 0x28, sdc1 fs1/fs0); the candidate's frame is 0x20 with no fp saves, so the fp-save behaviour is the main remaining gap. Adding register qualifiers to lo/hi/temp_fv0 and reordering the assignments gave no change (5803). Target's loop tail re-tests `slt $at,$a1,$v1` (lhu of D_80280BF4) before the branch-back, and the 0x1C stride is done with multu. Next step: find what makes IDO save $f20/$f22 across the call (maybe the constants must be live across the func_80222E50 call, e.g. loaded before it), then fix the lhu/lui register ordering.\nhoist D_80255350/D_80255354 into f32 locals after the func_80222E50 call; do-while loop; register qualifiers on lo/hi/temp_fv0\nscore 5803 (from 6713 for the earlier m2c-style candidate); register qualifiers and assignment order made no change",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796656929.8578281,
-  "score_before": 4948,
-  "score_after": 4948,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
- },
- {
   "function": "func_802048EC",
   "text": "Best now 4565 at rev cb1e349e02d02140753c (m2c source with prototypes as s32/void*, `f32 one = 1.0f` local instead of literal 1.0f to keep the mul.s). Remaining diffs: target saves arg0 in $s4 at 0x2c($sp) and frame is 0x48; ours saves $s3 at 0x28 (one extra saved reg is shifted). Target stores sp40 in $f0 and div.s writes $f0; ours uses $f2. Also target puts the alHeapDBAlloc loop-limit reg as s-reg and uses `blezl` for the 2nd loop. try_local_repairs (6 families) gave no improvement: loop_limit_reassign 4735, join_store_split 5333, global staging 5275. Next step: try getting sp40 into $f0 (e.g. return-value style temp) and check whether the arg0 copy is in the first statement order; the frame/s-reg difference suggests one extra local live across the call.",
   "by": "api-claude-haiku-5-5-20",
@@ -28763,14 +28754,6 @@
   "score_after": 2667
  },
  {
-  "function": "func_802333B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Saved best is rev 7f18a1868c76 (3852) per the handoff, and the superseded note says 3577 is now best. Target keeps lo in $f22 and hi in $f20 (D_80255350/D_80255354 loaded once, saved in the frame, frame 0x28). Next step: start from the best saved C, hoist the two float constants into register locals declared after the func_80222E50 call, and check the saved-register frame first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794245.5858262,
-  "score_before": 3577,
-  "score_after": 3577
- },
- {
   "function": "func_802048EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Best saved is 4565 (rev cb1e349e02d0) per the handoff. Remaining: target saves arg0 in $s4 at 0x2c($sp) with frame 0x48, ours saves $s3 at 0x28 (extra saved reg shifts the frame); sp40 target in $f0 with div.s writing $f0, ours $f2. Next step: start from rev cb1e349e02d0, fix the saved-register set first (arg0 held in s4), then the f0/f2 division register; note the current draft C above fails to compile on the `do {...} while (var_s0_2 != &D_80257634)` comparison (use (u32) casts).",
   "by": "api-claude-haiku-5-5-20",
@@ -37025,14 +37008,6 @@
   "created_at": 1796819126.4517949,
   "score_before": 2667,
   "score_after": 2667
- },
- {
-  "function": "func_802333B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond the brief. The current C does not compile: D_80255350/D_80255354 are used before they are declared in that scope (extern declarations at file top are present, so check the header/shared declarations), and the m2c 'register' locals are noise. Best saved is 3577 (per the handoff; 5803 for the hoisted-constants rewrite is worse). Target keeps lo in $f22 and hi in $f20 and saves them (frame 0x28, sdc1). Next step: restart from the 3577 C, load D_80255350/D_80255354 once into f32 locals declared before the func_80222E50 call, and check the frame with compiler_passes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819135.127813,
-  "score_before": 3577,
-  "score_after": 3577
  },
  {
   "function": "func_802048EC",
@@ -47528,14 +47503,6 @@
   "score_after": 2667
  },
  {
-  "function": "func_802333B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (no compile); ending session on budget. Current C does not compile: D_80255350/D_80255354 are used before declaration in that scope, and the m2c `register` locals are noise. Best saved is 3577 by the handoff, and 5803 for the hoisted-constant variant. Target keeps lo in $f22 and hi in $f20 (D_80255350/D_80255354 loaded once and saved in the frame, frame 0x28). Next step: start from the best saved C, hoist the two float constants into file-scope externs (declared before the function), drop the register locals, and check the frame and the f20/f22 saves with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847789.918559,
-  "score_before": 3577,
-  "score_after": 3577
- },
- {
   "function": "func_802048EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (no compile); ending session on budget. The current C has a compile error at `} while (var_s0_2 != D_80257634);` (s32 compared with a pointer; cast &D_80257634 or declare it as a pointer). Best saved 4565 (rev cb1e349e02d0); 6095 from an explicit-patch trial. Open issues: target saves arg0 in $s4 at 0x2c($sp), frame 0x48; ours saves $s3 at 0x28 (the extra saved register shifts the frame). sp40 is in $f0 in the target (div.s writes $f0), ours $f2. Next step: from rev cb1e349e02d0, fix the pointer compare, then fix the saved-register choice for arg0 before touching the float registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -52011,14 +51978,6 @@
   "score_after": 2667
  },
  {
-  "function": "func_802333B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to stop on budget. Saved best 5803 (hoisted-constant variant, per the handoff). The current draft does not compile: D_80255350/D_80255354 are used before declaration in that scope, and the register-qualified locals are m2c noise. Next step: start from the saved best, declare D_80255350/D_80255354 as file-scope externs, drop the register locals, then match the loop's lo/hi register use (target keeps lo in $f22 and hi in $f20).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796862255.76803,
-  "score_before": 3577,
-  "score_after": 3577
- },
- {
   "function": "func_802048EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to stop on budget. Best saved 6095 from an explicit-patch trial (local repairs best 4565, rev cb1e349e02d0). The current C has a compile error at `} while (var_s0_2 != &D_80257634);`: s32 compared with a pointer. Fix by declaring the loop cursor as a pointer or casting. Open issues: target saves arg0 in $s4 (0x2c($sp)), frame 0x48. Next step: fix the compile error on the saved best first, then match the arg0 spill and frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -55857,15 +55816,6 @@
   "created_at": 1796874488.638457,
   "score_before": 2667,
   "score_after": 2667
- },
- {
-  "function": "func_802333B0",
-  "text": "Not matched. Best compiled this session: 6e7249677309 (score 10303) and 8188 for e2b655be26f1 (lo/hi as locals). Saved best is 3577 (7d07faeaebe4), which is the recommended starting point. Findings from target asm: the first loop branch reads base from D_80283940 (lw 0(&D_80283940)), i*0x1C via multu; the else branch loads *(D_8028394C + i*4 - D_80280BF4*4) with NO &0xFF mask (the saved draft's mask is wrong). Count n = D_80280BF4 + D_80283948 is reloaded per iteration. Target prologue saves $fs0/$fs1 (f20/f22) with frame 0x28, and the constants 0.0f/1.0f are hoisted into f16/f18/f14, so the loop variables are in callee-saved float regs. Candidate using D_80255350/D_80255354 directly (no locals) gets the wrong frame and register allocation. Next step: keep the 6e72 pointer/base fix, and make lo/hi f32 locals loaded after the call (target loads lwc1 $fs1 from D_80255350 and $fs0 from D_80255354 before the loop), then fix the frame to 0x28 with sdc1 f22/f20 saves.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874547.643203,
-  "score_before": 3627,
-  "score_after": 3627,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
  },
  {
   "function": "advanceKeyframeSequence",
@@ -64086,14 +64036,6 @@
   "score_after": 2667
  },
  {
-  "function": "func_802333B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on budget. The saved candidate has undefined D_80255350/D_80255354 (they are the gPoolPhaseLowReset/HighReset-style float constants, the target loads them from the .rodata literal pool) and a goto __repair_rows wrapper. Known: saved best 3577 (7d07faeaebe4), ido-5.3 hoisted-constant variant 5803. Next step: start from the saved best, replace the goto loop with a plain for over var_a1 < var_a0, and judge with compile_and_diff; the first mismatch is the float-literal load order in the phase-reset branches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012615.4080052,
-  "score_before": 3577,
-  "score_after": 3577
- },
- {
   "function": "func_802048EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on budget. Saved best 3530 (84.8%) at revision 7e04d90113ca5ca45224 (the do-while compare is fixed by casting both sides to u32). Remaining differences per the earlier agent: the sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 vs t8/t9 order for the arg0+0x18 loads), and the D_80257634/D_80257628 loop cursors have their roles swapped. Next step: start from revision 7e04d90113ca5ca45224, judge it with compile_and_diff, then fix the cursor roles (the target compares against the raw address 0x80257634) before tuning the sp40 register.",
   "by": "api-claude-haiku-5-5-20",
@@ -69496,14 +69438,6 @@
   "score_after": 5053
  },
  {
-  "function": "func_802333B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used). Nothing tested. Next step: start from the saved best (7d07faeaebe4, score 3577), not the current draft: it has undefined D_80255350/D_80255354 and a goto __repair_rows wrapper. Read the loop from the target asm (base from D_80283940, i*0x1C via multu, else-branch load with no &0xFF mask).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032772.750905,
-  "score_before": 3577,
-  "score_after": 3577
- },
- {
   "function": "func_802048EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used). Nothing tested. Next step: start from the saved best at revision 7e04d90113ca5ca45224 (score 3530, 84.8%), not this draft. Remaining diffs per earlier notes: the sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 order for arg0+0x18 loads), and the D_80257634/D_80257628 loop cursors have roles swapped.",
   "by": "api-claude-haiku-5-5-20",
@@ -72594,14 +72528,6 @@
   "score_after": 2667
  },
  {
-  "function": "func_802333B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping on session budget before any compile. Nothing new tested. Next step: start from the saved best (7d07faeaebe4, score 3577), not the current draft (undefined D_80255350/D_80255354 and a goto wrapper). Read the loop from target asm: base from D_80283940, i*0x1C via multu, else-branch load with no &0xFF mask; the float literals come from .rodata.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040981.0565891,
-  "score_before": 3577,
-  "score_after": 3577
- },
- {
   "function": "func_802048EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping on session budget before any compile. Nothing new tested. Next step: start from the saved best at revision 7e04d90113ca5ca45224 (score 3530), not this draft. Remaining per earlier notes: the sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 order for arg0+0x18 loads), and the D_80257634 loop compare.",
   "by": "api-claude-haiku-5-5-20",
@@ -73651,14 +73577,6 @@
   "created_at": 1797042959.234742,
   "score_before": 2667,
   "score_after": 2667
- },
- {
-  "function": "func_802333B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session ending; no compile made on this claim. Start from the saved best (7d07faeaebe4, score 3577), not this draft: it has undefined D_80255350 usage (should be &gPoolPhaseLowReset via local pointer) and a goto __repair_rows wrapper. Loop reads base from *(0x80283948) for i < gPoolFixedRecordCount with stride 0x1C (multu), else-branch indexes gPtrListArray without &0xFF mask. Next step: rewrite as a plain for-loop on the saved best and compile_patch the else-branch address calculation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042964.850444,
-  "score_before": 3577,
-  "score_after": 3577
  },
  {
   "function": "func_802048EC",
@@ -90273,15 +90191,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:047b1cbb272092bd9623a073ea9189062cae1707fe21b70b25a87e05c54eaf41"
  },
  {
-  "function": "func_802333B0",
-  "text": "Not matched. One clean rewrite of the m2c draft (rev 3f7a154d8110ff84d80e, typed u8* rec, gPoolPhaseLowReset/HighReset read directly, do-while over i<n) scored 6633, worse than saved best 3577. Target differs at the top: frame 0x28 with ra at 0x24 and sdc1 f22/f20 spills at 0x18/0x10; the candidate uses a 0x18 frame and branches with beql. Target also hoists lwc1 of gPoolPhaseLowReset and loads gPoolPhaseHighReset address early (lui $at), so the constant loads are scheduled before the branch chain. Also the record base is loaded from *(0x80283948) in the loop. Next step: start from the saved best (saved score 3577), not from this rewrite; keep the i*0x1C multu and the (i*4)&0xFF pointer-list index; try structured_backedge and guard_forward_jump repairs on the saved best.",
-  "by": "claude-haiku-61",
-  "created_at": 1797282724.369266,
-  "score_before": 3627,
-  "score_after": 3627,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
- },
- {
   "function": "func_802048EC",
   "text": "Best candidate scores 3315 (85.7% of rows match), well above 0. Compiles now run clean (casts added on alHeapDBAlloc stores). Remaining diffs are structural: (1) the target keeps arg0 in $s4 and spills it at 0x2c($sp), while the candidate uses $s3 at 0x28; (2) sp40 is at 0x40($sp) in the target, 0x44 in the candidate, so one 4-byte stack slot is missing or extra before sp40; (3) var_v0 lives in $v0 in the target and $s0 in the candidate (register allocation follows from the loop shape); (4) the second loop (gPoolConfig-1 do-while, then the alHeapDBAlloc loop over D_80257630) is where the lhu/blezl/sll differences are. Tried: adding a second `s32 *obj` local (no score change, 3315). Next step: restructure the two alHeapDBAlloc loops first (they account for most of the unmapped rows), then the stack slots. Stopping here because the remaining differences need a frame/loop rewrite, not local edits.",
   "by": "claude-haiku-61",
@@ -96837,15 +96746,6 @@
   "created_at": 1797389055.129567,
   "score_before": 2542,
   "score_after": 2542
- },
- {
-  "function": "func_802333B0",
-  "text": "Not matched this session. Best candidate measured: revision c52323e5eb2992718629 (score 4937, saved historical best 3577 is still better). It is a clean for-loop rewrite of the m2c draft: loop bound n = fixed + ptrlist count, record pointer from *(0x80283948) for i < fixed, else gPtrListArray[i - fixed]. Measured: loading lo/hi before the func_80222E50 call scores 5792; loading them after the call scores 4937. Frame is 0x20 vs target 0x28: target saves ra at 0x24 and sdc1 f22/f20 at 0x18/0x10, candidate has no FP spills. Adding `register` to lo/hi had no effect. Next step: keep lo/hi loaded after the call and make them live across the loop so the compiler saves f20/f22, then fix the frame to 0x28.",
-  "by": "claude-haiku-61",
-  "created_at": 1797389104.522131,
-  "score_before": 3627,
-  "score_after": 3627,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
  },
  {
   "function": "func_802048EC",
@@ -132569,5 +132469,105 @@
   "score_before": 2104,
   "score_after": 1527,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
+ },
+ {
+  "function": "func_802333B0",
+  "text": "Best saved remains 3852 (7f18a1868c76, m2c-derived with register-decl tricks). Tried a rewrite with the two float constants hoisted into locals lo=D_80255350/hi=D_80255354 (declared after the func_80222E50 call) and pointer/arith cleaned up with a do-while: scores 5803 (rev 63be769a6811c29d2dbe). Target keeps lo in $f22 and hi in $f20 and saves them (frame 0x28, sdc1 fs1/fs0); the candidate's frame is 0x20 with no fp saves, so the fp-save behaviour is the main remaining gap. Adding register qualifiers to lo/hi/temp_fv0 and reordering the assignments gave no change (5803). Target's loop tail re-tests `slt $at,$a1,$v1` (lhu of D_80280BF4) before the branch-back, and the 0x1C stride is done with multu. Next step: find what makes IDO save $f20/$f22 across the call (maybe the constants must be live across the func_80222E50 call, e.g. loaded before it), then fix the lhu/lui register ordering.\nhoist D_80255350/D_80255354 into f32 locals after the func_80222E50 call; do-while loop; register qualifiers on lo/hi/temp_fv0\nscore 5803 (from 6713 for the earlier m2c-style candidate); register qualifiers and assignment order made no change",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796656929.8578281,
+  "score_before": 4948,
+  "score_after": 4948,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
+ },
+ {
+  "function": "func_802333B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Saved best is rev 7f18a1868c76 (3852) per the handoff, and the superseded note says 3577 is now best. Target keeps lo in $f22 and hi in $f20 (D_80255350/D_80255354 loaded once, saved in the frame, frame 0x28). Next step: start from the best saved C, hoist the two float constants into register locals declared after the func_80222E50 call, and check the saved-register frame first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794245.5858262,
+  "score_before": 3577,
+  "score_after": 3577
+ },
+ {
+  "function": "func_802333B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond the brief. The current C does not compile: D_80255350/D_80255354 are used before they are declared in that scope (extern declarations at file top are present, so check the header/shared declarations), and the m2c 'register' locals are noise. Best saved is 3577 (per the handoff; 5803 for the hoisted-constants rewrite is worse). Target keeps lo in $f22 and hi in $f20 and saves them (frame 0x28, sdc1). Next step: restart from the 3577 C, load D_80255350/D_80255354 once into f32 locals declared before the func_80222E50 call, and check the frame with compiler_passes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819135.127813,
+  "score_before": 3577,
+  "score_after": 3577
+ },
+ {
+  "function": "func_802333B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (no compile); ending session on budget. Current C does not compile: D_80255350/D_80255354 are used before declaration in that scope, and the m2c `register` locals are noise. Best saved is 3577 by the handoff, and 5803 for the hoisted-constant variant. Target keeps lo in $f22 and hi in $f20 (D_80255350/D_80255354 loaded once and saved in the frame, frame 0x28). Next step: start from the best saved C, hoist the two float constants into file-scope externs (declared before the function), drop the register locals, and check the frame and the f20/f22 saves with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847789.918559,
+  "score_before": 3577,
+  "score_after": 3577
+ },
+ {
+  "function": "func_802333B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to stop on budget. Saved best 5803 (hoisted-constant variant, per the handoff). The current draft does not compile: D_80255350/D_80255354 are used before declaration in that scope, and the register-qualified locals are m2c noise. Next step: start from the saved best, declare D_80255350/D_80255354 as file-scope externs, drop the register locals, then match the loop's lo/hi register use (target keeps lo in $f22 and hi in $f20).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796862255.76803,
+  "score_before": 3577,
+  "score_after": 3577
+ },
+ {
+  "function": "func_802333B0",
+  "text": "Not matched. Best compiled this session: 6e7249677309 (score 10303) and 8188 for e2b655be26f1 (lo/hi as locals). Saved best is 3577 (7d07faeaebe4), which is the recommended starting point. Findings from target asm: the first loop branch reads base from D_80283940 (lw 0(&D_80283940)), i*0x1C via multu; the else branch loads *(D_8028394C + i*4 - D_80280BF4*4) with NO &0xFF mask (the saved draft's mask is wrong). Count n = D_80280BF4 + D_80283948 is reloaded per iteration. Target prologue saves $fs0/$fs1 (f20/f22) with frame 0x28, and the constants 0.0f/1.0f are hoisted into f16/f18/f14, so the loop variables are in callee-saved float regs. Candidate using D_80255350/D_80255354 directly (no locals) gets the wrong frame and register allocation. Next step: keep the 6e72 pointer/base fix, and make lo/hi f32 locals loaded after the call (target loads lwc1 $fs1 from D_80255350 and $fs0 from D_80255354 before the loop), then fix the frame to 0x28 with sdc1 f22/f20 saves.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874547.643203,
+  "score_before": 3627,
+  "score_after": 3627,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
+ },
+ {
+  "function": "func_802333B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on budget. The saved candidate has undefined D_80255350/D_80255354 (they are the gPoolPhaseLowReset/HighReset-style float constants, the target loads them from the .rodata literal pool) and a goto __repair_rows wrapper. Known: saved best 3577 (7d07faeaebe4), ido-5.3 hoisted-constant variant 5803. Next step: start from the saved best, replace the goto loop with a plain for over var_a1 < var_a0, and judge with compile_and_diff; the first mismatch is the float-literal load order in the phase-reset branches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012615.4080052,
+  "score_before": 3577,
+  "score_after": 3577
+ },
+ {
+  "function": "func_802333B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used). Nothing tested. Next step: start from the saved best (7d07faeaebe4, score 3577), not the current draft: it has undefined D_80255350/D_80255354 and a goto __repair_rows wrapper. Read the loop from the target asm (base from D_80283940, i*0x1C via multu, else-branch load with no &0xFF mask).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032772.750905,
+  "score_before": 3577,
+  "score_after": 3577
+ },
+ {
+  "function": "func_802333B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping on session budget before any compile. Nothing new tested. Next step: start from the saved best (7d07faeaebe4, score 3577), not the current draft (undefined D_80255350/D_80255354 and a goto wrapper). Read the loop from target asm: base from D_80283940, i*0x1C via multu, else-branch load with no &0xFF mask; the float literals come from .rodata.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040981.0565891,
+  "score_before": 3577,
+  "score_after": 3577
+ },
+ {
+  "function": "func_802333B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session ending; no compile made on this claim. Start from the saved best (7d07faeaebe4, score 3577), not this draft: it has undefined D_80255350 usage (should be &gPoolPhaseLowReset via local pointer) and a goto __repair_rows wrapper. Loop reads base from *(0x80283948) for i < gPoolFixedRecordCount with stride 0x1C (multu), else-branch indexes gPtrListArray without &0xFF mask. Next step: rewrite as a plain for-loop on the saved best and compile_patch the else-branch address calculation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042964.850444,
+  "score_before": 3577,
+  "score_after": 3577
+ },
+ {
+  "function": "func_802333B0",
+  "text": "Not matched. One clean rewrite of the m2c draft (rev 3f7a154d8110ff84d80e, typed u8* rec, gPoolPhaseLowReset/HighReset read directly, do-while over i<n) scored 6633, worse than saved best 3577. Target differs at the top: frame 0x28 with ra at 0x24 and sdc1 f22/f20 spills at 0x18/0x10; the candidate uses a 0x18 frame and branches with beql. Target also hoists lwc1 of gPoolPhaseLowReset and loads gPoolPhaseHighReset address early (lui $at), so the constant loads are scheduled before the branch chain. Also the record base is loaded from *(0x80283948) in the loop. Next step: start from the saved best (saved score 3577), not from this rewrite; keep the i*0x1C multu and the (i*4)&0xFF pointer-list index; try structured_backedge and guard_forward_jump repairs on the saved best.",
+  "by": "claude-haiku-61",
+  "created_at": 1797282724.369266,
+  "score_before": 3627,
+  "score_after": 3627,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
+ },
+ {
+  "function": "func_802333B0",
+  "text": "Not matched this session. Best candidate measured: revision c52323e5eb2992718629 (score 4937, saved historical best 3577 is still better). It is a clean for-loop rewrite of the m2c draft: loop bound n = fixed + ptrlist count, record pointer from *(0x80283948) for i < fixed, else gPtrListArray[i - fixed]. Measured: loading lo/hi before the func_80222E50 call scores 5792; loading them after the call scores 4937. Frame is 0x20 vs target 0x28: target saves ra at 0x24 and sdc1 f22/f20 at 0x18/0x10, candidate has no FP spills. Adding `register` to lo/hi had no effect. Next step: keep lo/hi loaded after the call and make them live across the loop so the compiler saves f20/f22, then fix the frame to 0x28.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389104.522131,
+  "score_before": 3627,
+  "score_after": 3627,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
  }
 ]
