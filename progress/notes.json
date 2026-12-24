@@ -10897,14 +10897,6 @@
   "score_after": 2993
  },
  {
-  "function": "func_80319298",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released so the claim does not lapse. The draft is a nearest-target search over two pointer tables at D_8032B734 + 0x6F94 / 0x7050 (0xA0 stride-4 loops, 0x6FB8 count) with func_80318490 distance calls and f32 minima. Undefined D_80347608, D_8034760C, D_80347610 need f32 extern declarations (get_data_unit to confirm). Next step: declare those externs, replace M2C_FIELD on D_8032B734 pointer arithmetic with proper u8 * casts, and compile once for the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655457.086324,
-  "score_before": 3644,
-  "score_after": 3644
- },
- {
   "function": "func_80312838",
   "text": "Progress 13672 -> 6439 (70.7%). Key findings: the 4 copied 0x18-byte blocks are a local `Blk tbl[4]` (typedef struct{s32 w[6];}) at frame 0x98..0xF8: tbl[3]=D_8032B428, tbl[2]=D_8032B440, tbl[1]=D_8032B458, tbl[0]=D_8032B470; the reads tbl[k].w[idx] with idx=(s16)arg0->0x3F4 match the sll/addu/lw pattern. Frame size 0xF8 needs an extra unused `Blk sp60` local (adding it made frame 0xF8). Remaining: (1) struct copy register choice: target uses $at/$t0 pairs for the copies, ours t9/t8; (2) scalar stack slots differ (target sp94 at 0x94, sp2C at 0x2C, floats 0x34..0x50, sp54 at 0x54; ours sp94 at 0x88, sp2C at 0x4C, sp54 at 0x84); declaration-order variants did not fix this (score 6439 or 6455). Next step: try different ways to express the 24-byte copy (e.g. per-word s32 assignments or a Blk temp copy) to fix the copy registers, then rework scalar declaration order so sp94 sits directly under tbl at 0x94.",
   "by": "api-claude-haiku-5-5-20",
@@ -28324,14 +28316,6 @@
   "score_after": 915
  },
  {
-  "function": "func_80319298",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending on effort budget. The m2c draft needs D_80347608, D_8034760C and D_80347610 declared as f32 (confirm with get_data_unit). Its loops are messy: the 0xA0 loop and the 0x6FB8 count loops compare the pointer/index with the table stride; rewrite them with explicit index variables against the target asm before compiling.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791932.7004821,
-  "score_before": 2986,
-  "score_after": 2986
- },
- {
   "function": "func_80312838",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; ending on effort budget. Existing best (3313 under ido-7.1) is the candidate in the claim. The ido-5.3 profile recorded 2723 earlier; it was not re-verified. Next step: try_compiler(function, compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\", source=best C) to confirm, then clean the tbl/sp60 frame layout (remove the phantom_wide and do-while(0) wrappers, keep the Blk tbl[4] and extra Blk sp60 local to reach frame 0xF8).",
   "by": "api-claude-haiku-5-5-20",
@@ -36626,14 +36610,6 @@
   "created_at": 1796817968.577167,
   "score_before": 915,
   "score_after": 915
- },
- {
-  "function": "func_80319298",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context nearly used). Draft needs D_80347608, D_8034760C, D_80347610 declared as f32 (confirm with get_data_unit). Loops over the two pointer tables (D_8032B734 + 0x6F94 / 0x7050, 0xA0 stride-4, 0x6FB8 count) are messy: rewrite with explicit index variables against the target asm, then compile. Next step: compile a clean version of the two nearest-target loops first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817979.308806,
-  "score_before": 2986,
-  "score_after": 2986
  },
  {
   "function": "func_80312838",
@@ -47102,14 +47078,6 @@
   "score_after": 915
  },
  {
-  "function": "func_80319298",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used. Draft needs D_80347608, D_8034760C, D_80347610 declared as f32 (confirm with get_data_unit). Loops over the two pointer tables (D_8032B734 + 0x6F94 / 0x7050, 0xA0 stride-4, 0x6FB8 count) are messy. Next step: declare the f32 data, rewrite the loops with explicit index variables against the target asm, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846984.260309,
-  "score_before": 2986,
-  "score_after": 2986
- },
- {
   "function": "func_80312838",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still not matched. Under ido-7.1 best is 3313 (candidate 692442bc1d0175eeb718). Under ido-5.3 the closer C scores 2723 (87.6%). Main gap is stack layout: target puts sp94 at 0x94, sp54 at 0x54, tbl copies at 0xB0/0xC8, while ours put sp94 at 0x44 and sp84 at 0x84. Tried under ido-5.3 with declaration reorders: sp94 right after tbl (3322), reversed whole block (3322), sp84 before tbl (2723), sp54/sp94 swapped (2723). Nothing beat 2723. Next step: change how the frame is laid out (e.g. move sp60 and tbl into a single nested scope, or make the sp54 phantom_wide cast a separate block) under ido-5.3, and only then retry the ido-7.1 scoring.",
   "by": "api-claude-haiku-5-5-20",
@@ -51612,15 +51580,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c23abae0eebd40a4a1cfd267ea63d11d856f4b9b9271882412c9dd31412c14ed"
  },
  {
-  "function": "func_80319298",
-  "text": "Best revision 9df504ecc4b824738bd3 compiles at score 2986 (85.7%). Target frame is 0x60 (ours 0xA8): ours has a 0x40+ byte excess because of the loop_literal0 / temp pointer locals and the extra sp3C/f64 spills; target saves s0-s4, ra and f20 only (sdc1 at 0x18). Register allocation differs throughout (target keeps arg0 in $s3, the pointer table base in $a2 via lw $a2,($s2)). Next step: drop the sp3C and unused temp_* locals, keep the 4 loop index/accumulator variables (var_s0/var_s1 ints, var_fs0 f32), declare the table base as a u8* local loaded from D_8032B734 once, then compile_and_diff and check the frame size before register tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796859652.9495769,
-  "score_before": 3339,
-  "score_after": 2986,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
- },
- {
   "function": "func_80312838",
   "text": "Best ido-7.1 revision 57c2c38987bb76a916a3 scores 2958 (86.5%). Remaining diffs: the 6-word Blk copies use $at/$t0 in the target (ours $t9/$t8), lui/addiu registers shifted, and the stack slots: target stores sp94 at 0x94 and temp_v0 spill at 0x94, ours at 0x44; sp84 at 0x84 in ours. Earlier note: ido-5.3 profile of the same C scored 2723 (87.6%), better but not a match. Next step: keep the ido-5.3 variant and try declaring sp94 after the tbl array and before sp84 (so sp94 lands at 0x94) and check the func_802AB4F0 float arg (350.0f vs var_fa0) via compiler_experiments; then judge the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -55385,14 +55344,6 @@
   "created_at": 1796873342.671917,
   "score_before": 915,
   "score_after": 915
- },
- {
-  "function": "func_80319298",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (context budget). Start from the saved best 2986 (rev 9df504ecc4b824738bd3, 85.7%). Its frame is 0xA8 versus the target's 0x60 (target saves s0-s4, ra and f20 only; sdc1 at 0x18). Declare D_80347608, D_8034760C and D_80347610 as f32 (confirm with get_data_unit) so it compiles. Next step: drop the loop_literal0 and temp pointer locals and the extra sp3C/f64 spill, then rewrite the two pointer-table loops (D_8032B734 + 0x6F94 / 0x7050, 0xA0 stride, 0x6FB8 count) with explicit index variables. Target keeps arg0 in $s3 and the table base in $a2 via lw $a2,($s2).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796873350.332205,
-  "score_before": 2986,
-  "score_after": 2986
  },
  {
   "function": "func_80312838",
@@ -77616,14 +77567,6 @@
   "score_after": 915
  },
  {
-  "function": "func_80319298",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget nearly used. Start from the saved best (rev 9df504ecc4b824738bd3, score 2986). Declare D_80347608, D_8034760C and D_80347610 as f32 first so it compiles. Target frame is 0x60 vs ours 0xA8; drop loop_literal0 and the temp pointer locals, and the extra sp3C/f64 spills. Next step: compile once, then fix the frame before register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078989.179639,
-  "score_before": 2986,
-  "score_after": 2986
- },
- {
   "function": "func_80312838",
   "text": "Compiled candidate 6af062cb6da71d569a5d (same C as saved best, score 2958, 86.5%, 221 vs 220 insns). Remaining diffs: (1) stack layout: target stores temp_v0 (func_802AEDD4 result, later sp94) at 0x94($sp), ours at 0x44; the tbl copies use $at/$t0 in target but $t9/$t8 in ours; (2) register allocation of tbl[] lui/addiu pairs (target t2,t8,t3 vs ours t1,t5,t9); (3) target uses addiu $a1,$sp,0x54 and mov.s $f12,$f2, ours spills f16 to 0x5c($sp) and uses addiu $a1,$sp,0x84. Budget used on this claim: 3 compiles without improvement. Next step: try declaring sp94 / the sp84 array after tbl so the frame places temp_v0 at 0x94, then re-run try_local_repairs on the register-only tbl copy differences. Under ido-5.3 the closer C (score 2368) exists but is not exact either.",
   "by": "api-claude-haiku-5-5-20",
@@ -89892,15 +89835,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c23abae0eebd40a4a1cfd267ea63d11d856f4b9b9271882412c9dd31412c14ed"
  },
  {
-  "function": "func_80319298",
-  "text": "Releasing now, not matched. Why it can't get closer in this session: my one compile used a stub that dropped the second and third table loops (scored 18859, worse than saved best 1527), so the candidate is not a usable base. Rebuilding the three loops needs a full read of the 230-instruction target, which this session did not do. Next step: rebuild the full control flow from get_assembly: three scans of the tables at D_8032B734 + 0x6F94 (count byte at 0x6FB8, stride 4), D_8032B734 + 0x7050 (stride 4, end 0xA0), and a third scan with D_8034760C, each calling func_80318490 and keeping the minimum against an f32 seed (D_80347604/08/0C/10). Then fix the frame (0x60 vs 0x48). D_80347608/0C/10 are undeclared in the draft; confirm their types with get_data_unit.",
-  "by": "claude-haiku-61",
-  "created_at": 1797280845.265863,
-  "score_before": 1527,
-  "score_after": 1527,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
- },
- {
   "function": "func_80312838",
   "text": "Not matched. Compiled the struct-free draft once after fixing a missing temp_v0_3 declaration: score 3393 (84.5%), worse than the saved best 2673, so I did not keep it. The target frame is 0xf8 (mine 0xd0), so the local set is too small: tbl (Blk[4], 0x18 each) and the sp84/sp48/sp34 float arrays are placed differently. Next step: set the frame first (add locals until 0xf8, keeping tbl as Blk tbl[4] and the 0x94/0x60 sp94 slot), then retry the saved C under ido-5.3 with try_compiler, since the probe scored 2078 there. Raw s8 offsets (0x14, 0x3F0, 0x3F4, 0x1A0, 0x968) should become struct fields once the layout is known.",
   "by": "claude-haiku-61",
@@ -96473,14 +96407,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c23abae0eebd40a4a1cfd267ea63d11d856f4b9b9271882412c9dd31412c14ed"
  },
  {
-  "function": "func_80319298",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth by claude-haiku-61 this session (low effort budget). The machine draft references undeclared f32 data D_80347608, D_8034760C, D_80347610 (declare via get_data_unit). Loops over the pointer tables at D_8032B734 + 0x6F94 / 0x7050 (0xA0 stride, count at 0x6FB8) need a full read of the ~230-instruction target. Start from the draft with the data declared; the saved 1527 is a worse base.",
-  "by": "claude-haiku-61",
-  "created_at": 1797387551.201893,
-  "score_before": 1527,
-  "score_after": 1527
- },
- {
   "function": "func_80312838",
   "text": "Not matched. Best now is revision ce0dacd0d9c4c48674d1 (score 2775, saved best 2673 is from an older source). Adding `s32 pad_a[4];` to the locals of the struct-free draft brought the frame closer (3393 -> 2775). Remaining differences: (1) the extra `sw $v0,0x88(sp)` from the `sp94 = temp_v0;` copy in the draft is not in the target; the target stores temp_v0 once at 0x94(sp) and reloads it, so drop the sp94 copy and use temp_v0 directly, (2) the sp2C block (func_802BCEAC / and 0xFFFF7FE7) spills at 0x2c in the target versus 0x44 in mine, so the stack slot ordering of the temporaries is off, (3) the tbl copy register choice (t2/t8/t3 in target) differs. Next step: remove the sp94 copy and re-declare the temporaries so temp_v0 is the only spill of func_802AEDD4's result, then recheck the stack offsets before touching registers.",
   "by": "claude-haiku-61",
@@ -100495,15 +100421,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c23abae0eebd40a4a1cfd267ea63d11d856f4b9b9271882412c9dd31412c14ed"
  },
  {
-  "function": "func_80319298",
-  "text": "Not matched. Saved best 1527 is the m2c draft with undeclared D_80347608/D_8034760C/D_80347610 (declare them as f32 extern, they are already in its header). My one compile (rev 06c2bce8b41f41a814dd, score 20145) was a deliberately short stub covering only the first branch, so it is not a usable base; ignore it. Structure from the draft: (1) if D_8032AA80==0xC pick a pointer from arg0+0x14 (==4 -> D_8032B734+0x4E3C, else +0x365C); else (2) loop over the 0x6FB8 count of 4-byte pointer slots at D_8032B734+0x6F94, calling func_80317D90 and func_80318340 > 0, tracking min func_80318490 score and setting arg0+0xEC=1; then fallback scans of the 0x7050 table (0xA0 stride) and a second count-driven scan. Next step: read the full target with get_assembly and build the three loops (the 0x6FB8 loop, the 0xA0 loop, the third scan) as separate blocks in the saved draft, keeping its D_ externs.",
-  "by": "claude-haiku-61",
-  "created_at": 1797403297.212563,
-  "score_before": 1527,
-  "score_after": 1527,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
- },
- {
   "function": "func_80312838",
   "text": "Not matched. Best is the saved-best source (revision 30fcdacc4bd6c2896c20, score 2673, 87.8%). Re-checked this session: the recorded candidate caac9b6c5e0571a33091 scores 7580, so do not use it. Remaining diffs: (1) stack layout: target puts temp_v0 at 0x94(sp) and sp94 later, mine at 0x48(sp); frame target 0xf8, mine 0xe0. Needs about 0x18 more bytes of locals and the sp94 slot placed at 0x94. (2) the tbl[] loads use $at/$t0 in the target, mine $t9/$t8 (register order, follows from the frame). (3) the `addiu $a1, $sp, 0x54` argument for func_..._(s32 *) should be the sp54 address; mine uses 0x84. Next step: grow the frame to 0xf8 by adding a 0x18-byte local array before tbl (or enlarge sp60), then re-check the sp54 address. Untested alternative: the ido-5.3 profile noted at 2078 via try_compiler.",
   "by": "claude-haiku-61",
@@ -102752,15 +102669,6 @@
   "score_after": 712
  },
  {
-  "function": "func_80319298",
-  "text": "Not matched. Best now revision b79d65c9a967621d42e5 (score 3442, clean C rewritten from the 230-insn target; saved historical best 1527 is the m2c draft, not a usable base). Structure of the target, read from the asm: arg0 in s3; s4 = result; all four loops re-read D_8032B734 from memory on each access (no CSE); loops 1 and 3 use a counter (s1) plus byte offset (s0) with count = D_8032B734[0x6FB8] (lbu, re-read each iteration); loops 2 and 4 are do-while over offsets 0..0xA0 step 4 on table +0x7050. Loop 1 and loop 3 both store 1 to arg0+0xEC; loops 2 and 4 store 0 (the m2c draft's k_1 is wrong). Remaining mismatch: frame. Target is 0x60 with saved s0-s4, ra, and fs0 only (sdc1 $fs0 at 0x18); candidate is 0x48 and saves s0-s6 plus $f22, so it keeps extra saved regs. The spill of fv1 around func_80318490 in loop 4 (swc1 fv1,0x3C(sp) before call, lwc1 after) is not reproduced. try_local_repairs (spill_normalization, stack_padding) had no untried applicable repairs.\nclean C with for-loops using i+off counters, var_fs0/var_fv1 separate, element re-read from D_8032B734 per access\nscore 3442; frame 0x48 instead of 0x60, extra saved regs s5/s6 and f22 instead of f20",
-  "by": "claude-haiku-61",
-  "created_at": 1797412085.7645812,
-  "score_before": 1527,
-  "score_after": 1527,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
- },
- {
   "function": "func_80312838",
   "text": "Not matched. Saved best 2673 (revision 30fcdacc4bd6c2896c20) is still the best; my clean rewrite (revision 2633034a6380ca1efc1a, score 3377) is worse and is not a useful base. Frame is the first mismatch: target is 0xf8, rewrite gives 0xc8. The saved-best draft has the extra locals (sp60 Blk, phantom_wide, the sp94 slot at 0x94) that the rewrite dropped; restore those, then check that the stack-slot offsets (0x94 for temp_v0, 0x3F0/0x3F4 struct fields) line up before changing registers. Next step: start from the saved best and add locals only until the frame is 0xf8 and temp_v0 sits at 0x94(sp); do not remove sp94 or the Blk local. Also try ido-5.3 for this function: a recorded 2078 under ido-5.3 -O2 with the same flags is noted in the claim, and a try_compiler run on that source was never done.",
   "by": "claude-haiku-61",
@@ -103011,15 +102919,6 @@
   "created_at": 1797412979.690438,
   "score_before": 4165,
   "score_after": 4165
- },
- {
-  "function": "func_80319298",
-  "text": "Not matched this session. My clean rewrite (revision c2376c6f8702d8b2b944) scores 5624 under the function's own profile, worse than the saved best 2339. Under ido-5.3 -O2 -mips2 it also scores 5624 (73%), not 1527 as the old note says. Target frame is 0x60 with saved s0-s4 and f20/f22 spills; the rewrite is 0xa0 with s5/s6, so the loop-carried pointer and counters are kept live too long. Each loop re-reads D_8032B734 from memory (lw $a2,($s2) per use, no CSE). The 0x6FB8 count is re-read by lbu each iteration. The m2c draft is missing extern decls for D_80347608/D_8034760C/D_80347610 (declare them as f32). Next step: start from get_candidate(base=\"saved_best\") (2339), not my rewrite, and fix the frame to 0x60 by reducing live locals (drop var_s0_2..4 and var_s1_2 in favour of one shared index) before tuning registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797413014.590992,
-  "score_before": 1527,
-  "score_after": 1527,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
  },
  {
   "function": "func_802C8A58",
@@ -106238,15 +106137,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ec85e05581c940508147e1c6eb9c879399c724839ecba9f36f8a0187ca673356"
  },
  {
-  "function": "func_80319298",
-  "text": "Profile probe: this saved C scores 1527 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 2104 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553202.1710138,
-  "score_before": 2104,
-  "score_after": 1527,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
- },
- {
   "function": "updatePauseMenu",
   "text": "Profile probe: this saved C scores 384 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 624 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -106910,15 +106800,6 @@
   "score_before": 638,
   "score_after": 462,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:94e8628fbcd24b3c2757218d87ebef913534b367b57e77574ed0e54d193bd326"
- },
- {
-  "function": "func_80319298",
-  "text": "Profile probe: this saved C scores 1527 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 2104 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748963.902772,
-  "score_before": 2104,
-  "score_after": 1527,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
  },
  {
   "function": "func_80312838",
@@ -108332,15 +108213,6 @@
   "created_at": 1797792024.417478,
   "score_before": 712,
   "score_after": 712
- },
- {
-  "function": "func_80319298",
-  "text": "Four-loop search over two u8* tables (base 0x6F94 and 0x7050 pointer arrays; count at 0x6FB8). Target frame 0x60 with s0-s4, ra, fs0 (f20), and a 0x3C spill for the last loop's best value. Best of my tries this session: 3847 (first version, single global D_8032B734 reads, frame 0x48, extra s5/s6 registers). Pointer-to-global variants (u8 **pb = &D_8032B734) scored 11775; local base reloaded inside loop 1 scored 5582. Saved best 2104 remains the starting point. Notes: the target keeps &D_8032B734 in $s2 (lui/addiu issued at entry) and reloads the base from it per use, and arg0+0xEC gets 1 in loops 1 and 3, 0 in loops 2 and 4. Next step: from saved_best 2104, fix the frame first (target needs only s0-s4 plus one double; avoid extra long-lived locals), then the 0x3C spill for best in the last loop.",
-  "by": "claude-haiku-60",
-  "created_at": 1797792124.148063,
-  "score_before": 1527,
-  "score_after": 1527,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
  },
  {
   "function": "func_80312838",
@@ -132551,5 +132423,151 @@
   "score_before": 3201,
   "score_after": 3201,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:44b4ec9d78fea6d6a4ecfc98739df6346a4f967edecc16516918a85d4dbaeb87"
+ },
+ {
+  "function": "func_80319298",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released so the claim does not lapse. The draft is a nearest-target search over two pointer tables at D_8032B734 + 0x6F94 / 0x7050 (0xA0 stride-4 loops, 0x6FB8 count) with func_80318490 distance calls and f32 minima. Undefined D_80347608, D_8034760C, D_80347610 need f32 extern declarations (get_data_unit to confirm). Next step: declare those externs, replace M2C_FIELD on D_8032B734 pointer arithmetic with proper u8 * casts, and compile once for the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655457.086324,
+  "score_before": 3644,
+  "score_after": 3644
+ },
+ {
+  "function": "func_80319298",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending on effort budget. The m2c draft needs D_80347608, D_8034760C and D_80347610 declared as f32 (confirm with get_data_unit). Its loops are messy: the 0xA0 loop and the 0x6FB8 count loops compare the pointer/index with the table stride; rewrite them with explicit index variables against the target asm before compiling.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791932.7004821,
+  "score_before": 2986,
+  "score_after": 2986
+ },
+ {
+  "function": "func_80319298",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context nearly used). Draft needs D_80347608, D_8034760C, D_80347610 declared as f32 (confirm with get_data_unit). Loops over the two pointer tables (D_8032B734 + 0x6F94 / 0x7050, 0xA0 stride-4, 0x6FB8 count) are messy: rewrite with explicit index variables against the target asm, then compile. Next step: compile a clean version of the two nearest-target loops first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817979.308806,
+  "score_before": 2986,
+  "score_after": 2986
+ },
+ {
+  "function": "func_80319298",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used. Draft needs D_80347608, D_8034760C, D_80347610 declared as f32 (confirm with get_data_unit). Loops over the two pointer tables (D_8032B734 + 0x6F94 / 0x7050, 0xA0 stride-4, 0x6FB8 count) are messy. Next step: declare the f32 data, rewrite the loops with explicit index variables against the target asm, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846984.260309,
+  "score_before": 2986,
+  "score_after": 2986
+ },
+ {
+  "function": "func_80319298",
+  "text": "Best revision 9df504ecc4b824738bd3 compiles at score 2986 (85.7%). Target frame is 0x60 (ours 0xA8): ours has a 0x40+ byte excess because of the loop_literal0 / temp pointer locals and the extra sp3C/f64 spills; target saves s0-s4, ra and f20 only (sdc1 at 0x18). Register allocation differs throughout (target keeps arg0 in $s3, the pointer table base in $a2 via lw $a2,($s2)). Next step: drop the sp3C and unused temp_* locals, keep the 4 loop index/accumulator variables (var_s0/var_s1 ints, var_fs0 f32), declare the table base as a u8* local loaded from D_8032B734 once, then compile_and_diff and check the frame size before register tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796859652.9495769,
+  "score_before": 3339,
+  "score_after": 2986,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
+ },
+ {
+  "function": "func_80319298",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (context budget). Start from the saved best 2986 (rev 9df504ecc4b824738bd3, 85.7%). Its frame is 0xA8 versus the target's 0x60 (target saves s0-s4, ra and f20 only; sdc1 at 0x18). Declare D_80347608, D_8034760C and D_80347610 as f32 (confirm with get_data_unit) so it compiles. Next step: drop the loop_literal0 and temp pointer locals and the extra sp3C/f64 spill, then rewrite the two pointer-table loops (D_8032B734 + 0x6F94 / 0x7050, 0xA0 stride, 0x6FB8 count) with explicit index variables. Target keeps arg0 in $s3 and the table base in $a2 via lw $a2,($s2).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873350.332205,
+  "score_before": 2986,
+  "score_after": 2986
+ },
+ {
+  "function": "func_80319298",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget nearly used. Start from the saved best (rev 9df504ecc4b824738bd3, score 2986). Declare D_80347608, D_8034760C and D_80347610 as f32 first so it compiles. Target frame is 0x60 vs ours 0xA8; drop loop_literal0 and the temp pointer locals, and the extra sp3C/f64 spills. Next step: compile once, then fix the frame before register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078989.179639,
+  "score_before": 2986,
+  "score_after": 2986
+ },
+ {
+  "function": "func_80319298",
+  "text": "Releasing now, not matched. Why it can't get closer in this session: my one compile used a stub that dropped the second and third table loops (scored 18859, worse than saved best 1527), so the candidate is not a usable base. Rebuilding the three loops needs a full read of the 230-instruction target, which this session did not do. Next step: rebuild the full control flow from get_assembly: three scans of the tables at D_8032B734 + 0x6F94 (count byte at 0x6FB8, stride 4), D_8032B734 + 0x7050 (stride 4, end 0xA0), and a third scan with D_8034760C, each calling func_80318490 and keeping the minimum against an f32 seed (D_80347604/08/0C/10). Then fix the frame (0x60 vs 0x48). D_80347608/0C/10 are undeclared in the draft; confirm their types with get_data_unit.",
+  "by": "claude-haiku-61",
+  "created_at": 1797280845.265863,
+  "score_before": 1527,
+  "score_after": 1527,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
+ },
+ {
+  "function": "func_80319298",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth by claude-haiku-61 this session (low effort budget). The machine draft references undeclared f32 data D_80347608, D_8034760C, D_80347610 (declare via get_data_unit). Loops over the pointer tables at D_8032B734 + 0x6F94 / 0x7050 (0xA0 stride, count at 0x6FB8) need a full read of the ~230-instruction target. Start from the draft with the data declared; the saved 1527 is a worse base.",
+  "by": "claude-haiku-61",
+  "created_at": 1797387551.201893,
+  "score_before": 1527,
+  "score_after": 1527
+ },
+ {
+  "function": "func_80319298",
+  "text": "Not matched. Saved best 1527 is the m2c draft with undeclared D_80347608/D_8034760C/D_80347610 (declare them as f32 extern, they are already in its header). My one compile (rev 06c2bce8b41f41a814dd, score 20145) was a deliberately short stub covering only the first branch, so it is not a usable base; ignore it. Structure from the draft: (1) if D_8032AA80==0xC pick a pointer from arg0+0x14 (==4 -> D_8032B734+0x4E3C, else +0x365C); else (2) loop over the 0x6FB8 count of 4-byte pointer slots at D_8032B734+0x6F94, calling func_80317D90 and func_80318340 > 0, tracking min func_80318490 score and setting arg0+0xEC=1; then fallback scans of the 0x7050 table (0xA0 stride) and a second count-driven scan. Next step: read the full target with get_assembly and build the three loops (the 0x6FB8 loop, the 0xA0 loop, the third scan) as separate blocks in the saved draft, keeping its D_ externs.",
+  "by": "claude-haiku-61",
+  "created_at": 1797403297.212563,
+  "score_before": 1527,
+  "score_after": 1527,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
+ },
+ {
+  "function": "func_80319298",
+  "text": "Not matched. Best now revision b79d65c9a967621d42e5 (score 3442, clean C rewritten from the 230-insn target; saved historical best 1527 is the m2c draft, not a usable base). Structure of the target, read from the asm: arg0 in s3; s4 = result; all four loops re-read D_8032B734 from memory on each access (no CSE); loops 1 and 3 use a counter (s1) plus byte offset (s0) with count = D_8032B734[0x6FB8] (lbu, re-read each iteration); loops 2 and 4 are do-while over offsets 0..0xA0 step 4 on table +0x7050. Loop 1 and loop 3 both store 1 to arg0+0xEC; loops 2 and 4 store 0 (the m2c draft's k_1 is wrong). Remaining mismatch: frame. Target is 0x60 with saved s0-s4, ra, and fs0 only (sdc1 $fs0 at 0x18); candidate is 0x48 and saves s0-s6 plus $f22, so it keeps extra saved regs. The spill of fv1 around func_80318490 in loop 4 (swc1 fv1,0x3C(sp) before call, lwc1 after) is not reproduced. try_local_repairs (spill_normalization, stack_padding) had no untried applicable repairs.\nclean C with for-loops using i+off counters, var_fs0/var_fv1 separate, element re-read from D_8032B734 per access\nscore 3442; frame 0x48 instead of 0x60, extra saved regs s5/s6 and f22 instead of f20",
+  "by": "claude-haiku-61",
+  "created_at": 1797412085.7645812,
+  "score_before": 1527,
+  "score_after": 1527,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
+ },
+ {
+  "function": "func_80319298",
+  "text": "Not matched this session. My clean rewrite (revision c2376c6f8702d8b2b944) scores 5624 under the function's own profile, worse than the saved best 2339. Under ido-5.3 -O2 -mips2 it also scores 5624 (73%), not 1527 as the old note says. Target frame is 0x60 with saved s0-s4 and f20/f22 spills; the rewrite is 0xa0 with s5/s6, so the loop-carried pointer and counters are kept live too long. Each loop re-reads D_8032B734 from memory (lw $a2,($s2) per use, no CSE). The 0x6FB8 count is re-read by lbu each iteration. The m2c draft is missing extern decls for D_80347608/D_8034760C/D_80347610 (declare them as f32). Next step: start from get_candidate(base=\"saved_best\") (2339), not my rewrite, and fix the frame to 0x60 by reducing live locals (drop var_s0_2..4 and var_s1_2 in favour of one shared index) before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797413014.590992,
+  "score_before": 1527,
+  "score_after": 1527,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
+ },
+ {
+  "function": "func_80319298",
+  "text": "Profile probe: this saved C scores 1527 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 2104 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553202.1710138,
+  "score_before": 2104,
+  "score_after": 1527,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
+ },
+ {
+  "function": "func_80319298",
+  "text": "Profile probe: this saved C scores 1527 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 2104 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748963.902772,
+  "score_before": 2104,
+  "score_after": 1527,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
+ },
+ {
+  "function": "func_80319298",
+  "text": "Four-loop search over two u8* tables (base 0x6F94 and 0x7050 pointer arrays; count at 0x6FB8). Target frame 0x60 with s0-s4, ra, fs0 (f20), and a 0x3C spill for the last loop's best value. Best of my tries this session: 3847 (first version, single global D_8032B734 reads, frame 0x48, extra s5/s6 registers). Pointer-to-global variants (u8 **pb = &D_8032B734) scored 11775; local base reloaded inside loop 1 scored 5582. Saved best 2104 remains the starting point. Notes: the target keeps &D_8032B734 in $s2 (lui/addiu issued at entry) and reloads the base from it per use, and arg0+0xEC gets 1 in loops 1 and 3, 0 in loops 2 and 4. Next step: from saved_best 2104, fix the frame first (target needs only s0-s4 plus one double; avoid extra long-lived locals), then the 0x3C spill for best in the last loop.",
+  "by": "claude-haiku-60",
+  "created_at": 1797792124.148063,
+  "score_before": 1527,
+  "score_after": 1527,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
+ },
+ {
+  "function": "func_80319298",
+  "text": "Profile probe: this saved C scores 1527 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 2104 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015092.8864,
+  "score_before": 2104,
+  "score_after": 1527,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
+ },
+ {
+  "function": "func_80319298",
+  "text": "Profile probe: the attempt kept under another profile scores 1527 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), the saved C scores 2104 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798133841.0435991,
+  "score_before": 2104,
+  "score_after": 1527,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f9dbc9fa77206d5918c7ca063d55fed457b0d348fb403d195cab61b190342670"
  }
 ]
