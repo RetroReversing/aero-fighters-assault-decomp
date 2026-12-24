@@ -12606,14 +12606,6 @@
   "score_after": 5980
  },
  {
-  "function": "func_802BEAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. Machine draft is a 3212-byte state machine (m2c-style, many M2C_FIELD casts, multiple var_v0 state transitions, f32 compares against D_80341A4C..A74 constants, and several indirect calls through struct vtable-like pointers at offsets 0x64/0x1C/0x14). Best historical score 5009 after 38 attempts by prior agents; the function is too large for a quick match. Next step: split into smaller logical blocks (e.g. the final F30/F28/F29 block and the state-4 block) and match them separately, starting by compiling the saved best with compile_and_diff to get the first mismatch location.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796660043.839767,
-  "score_before": 5009,
-  "score_after": 5009
- },
- {
   "function": "func_80211DA4",
   "text": "Best 52562 (33% match, 788 target insns vs 916), revision 0f0b1ad6375a44e422aa. Not a near-match. Blockers: (1) the draft uses M2C_BITS_F32/M2C_BITWISE/m2c_bits/m2c_fbits helpers that the linker rejects ('m2c_bits is not a known symbol'); these float-bit casts must be rewritten as real C (or removed) before any layout comparison is meaningful. (2) The draft contains nonsense like arg1 - arg1 and (arg1 != arg1) which need to be reconstructed from the target's real compares. (3) Stack frame is 0x200 vs target 0x188, so many locals are spurious. Next step: rewrite the body from the target assembly in smaller pieces (first the prologue + D_8025C398 init + early-return compares, which the diff shows match in shape), fix the frame size with the locals, then extend block by block.",
   "by": "api-claude-haiku-5-5-20",
@@ -30123,14 +30115,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6c1d510fdc7f7753b4b453ed20f84ea62fa7861094fa59c4e8e37c89d6c020f2"
  },
  {
-  "function": "func_802BEAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released to keep the session lean. The machine draft is a 3212-byte state machine (var_v0 state 0..4 transitions, many f32 compares vs D_80341A4C..A74, indirect calls through the 0x64/0x1C/0x14 vtable slots, D_803268C8/CC/D4/D8 one-shot flags). Its struct typedefs are noisy (Rec_* per temp) and the goto block_90 / do-while wrappers should be removed in a clean rewrite. Next step: compile the draft once with compile_and_diff, then fix the state-machine ordering from the first mismatch, starting with the sp34 (arg2*0.25f) and sp38 stack slot usage.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797795.068914,
-  "score_before": 4510,
-  "score_after": 4510
- },
- {
   "function": "func_80211DA4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released. The draft is a large 3152-byte float-heavy routine (line-clipping/sprite-batch loop with D_8025C398/39C/3A0 output arrays). It still uses M2C_BITS_F32/M2C_BITWISE/*(void**)&arg5 casts that the linker rejects (m2c_bits unknown), and sp154/sp156/sp158 aliasing is unclear. Next step: remove all M2C_BITS_F32/M2C_BITWISE helpers first (use plain f32 locals and bit-correct casts or the real float variables), then compile_and_diff to get the first mismatch; the saved best (40775) is far off, so expect a full rewrite of the loop nest.",
   "by": "api-claude-haiku-5-5-20",
@@ -38475,15 +38459,6 @@
   "created_at": 1796822620.230855,
   "score_before": 994,
   "score_after": 994
- },
- {
-  "function": "func_802BEAD0",
-  "text": "Best now 4491 (from 4510) at revision c5d2991896cc1b27650d: stack arrays `s32 sp14C[16]; s32 sp104[16]; s32 spC0[16]; s32 sp80[14];` replacing the M2C_UNK scalars. Frame now matches-ish (sp14C slot 0x14C in target vs 0x158 in mine; frame 0x190 target vs 0x198 mine earlier with sp80[16]). Remaining: var_v0 register swap (target lbu $v0 for 0x28e, mine $v1) cascades into bnez/andi; `move $a1,$zero` vs `addiu $a1,$zero,0` at the 0x1C call; `beql`/`bc1fl` vs target `beq`/`bc1f` (likely the if-condition shape with sub-expressions). Untested next step: rewrite the first if-block so var_v0 is loaded as a plain u8 before the condition (pattern `u8 var_v0 = arg0->m28E;` declared first), and try sp104 sizes 12/14 (variant 3/4 were equal or worse at 16 only in batch). Variant with sp104[12] was not reported cleanly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822685.468095,
-  "score_before": 4510,
-  "score_after": 4491,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
  },
  {
   "function": "func_80211DA4",
@@ -49079,14 +49054,6 @@
   "score_after": 990
  },
  {
-  "function": "func_802BEAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); reviewed the saved best (4491, revision c5d2991896cc1b27650d per prior notes). The C is still the m2c state machine with Rec_* per-temp typedefs, dead_count_0..4 scaffolding, a do{}while(0) wrapper, and a repair_tail_label. Target has var_v0 register swap at 0x28E (target lbu $v0, ours $v1) which cascades into bnez/andi. Next step: strip the scaffolding into one clean if/else state machine using a single typed arg0 struct (m28E u8, m290 u8, m294 u8, m28C/m28F u8), keep sp14C[16]/sp104[16]/spC0[16]/sp80[14] stack arrays, then fix the 0x28E load by declaring var_v0 as u8 and reading it once per state; compile before reordering anything else.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850043.505871,
-  "score_before": 665,
-  "score_after": 665
- },
- {
   "function": "func_80211DA4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Saved best 40775 (44b6982d86ff1e8f7318) is far off and still uses M2C_BITS_F32 / M2C_BITWISE / *(void**)&arg5 casts that the linker rejects (m2c_bits unknown), so the layout comparison is not meaningful yet. Frame in target is 0x188 vs 0x200 in candidate. Next step: remove every M2C_BITS_F32/M2C_BITWISE/M2C_PTR_FROM_F32 use (use plain f32 locals and a union or direct f32 assignments), then fix the stack layout to 0x188 by shrinking the sp arrays, then compile once to see the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -53583,14 +53550,6 @@
   "score_after": 990
  },
  {
-  "function": "func_802BEAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); reviewed the packet only. The candidate is still the raw m2c state machine (Rec_* per-temp typedefs, dead_count_0..4 scaffolding, do{}while(0) wrappers, repair_tail_label, and a block_90 goto). The prior best (around 4491 per the sibling notes, revision c5d2991896cc1b27650d) has the stack arrays sized right, but its var_v0 register swap (target lbu $v0 at 0x28E, ours $v1) cascades into the bnez/andi order. Next step: start from the saved 4491 C, delete the dead_count_* scaffolding and repair labels, then fix the 0x28E byte-load register by declaring the m28E read as a local u8 used in both the == 1 and == 2 tests.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866713.9161012,
-  "score_before": 665,
-  "score_after": 665
- },
- {
   "function": "func_80211DA4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); reviewed the packet only. The candidate still uses M2C_BITS_F32 / M2C_BITWISE / m2c_bits / m2c_fbits, which the linker rejects (\"m2c_bits is not a known symbol\"). Those must be rewritten as plain C first (remove the casts, or write a union for the f32 reinterpretations), and the `s32 sp16C ;` style declarations cleaned up. Frame is 0x188 in the target and 0x200 in the candidate, so the locals need shrinking. Next step: strip the m2c helper macros, get it to compile, then compare the frame size before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -57729,14 +57688,6 @@
   "created_at": 1796877738.87115,
   "score_before": 990,
   "score_after": 990
- },
- {
-  "function": "func_802BEAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; reviewed the work packet only. func_802BEAD0 is a 3212-byte state machine (m28E state 0..4, float thresholds, many func_8021B240/8021BAE0/803029xx calls). Current C is raw m2c output: Rec_* per-temp typedefs, dead_count_0..4 scaffolding, do{}while(0) wrappers, repair_tail_label and a block_90 goto. Those scaffolds need removing before any tuning. Suggested plan: rewrite as a clean if-chain on m28E (states 1-4 as separate blocks, one shared helper for the repeated 'D_803268C8/CC/D8 once-init' blocks), using the struct layout above (mE0C..mE1C, mF20..mF30). Next step: compile a clean rewrite with compile_and_diff, then fix the first mismatch in the m28E==1 branch. Saved best is revision c5d2991896cc1b27650d (score ~4491 per old notes) and f008502b29199b9920f7 scores 665.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877766.5736032,
-  "score_before": 665,
-  "score_after": 665
  },
  {
   "function": "func_80211DA4",
@@ -65370,14 +65321,6 @@
   "score_after": 30075
  },
  {
-  "function": "func_802BEAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); reviewed the packet only. func_802BEAD0 is a 3212-byte m28E state machine (states 0..4, float thresholds, many func_8021B240/8021BAE0/803029xx calls). The candidate is still raw m2c output (Rec_* per-temp typedefs, dead_count_0..4 scaffolding, do{}while(0) wrappers, repair_tail_label, block_90 goto). Prior best 4491 (revision c5d2991896cc1b27650d) came from stripping that scaffolding. Next step: start from the c5d2991896cc1b27650d revision, remove the Rec_* typedefs and dead_count scaffolding, then split the function into per-state blocks and compile each state separately to localise the mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014023.898327,
-  "score_before": 665,
-  "score_after": 665
- },
- {
   "function": "func_80211DA4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The saved candidate is raw m2c and cannot link: it still uses M2C_BITS_F32, M2C_BITWISE, M2C_PTR_FROM_F32 and the m2c_bits/m2c_fbits globals, and it has broken declarations (`s32 sp15A ;`, `*(void **)&arg5`). Next step: first rewrite those reinterpretations as plain C (or a union) so the candidate compiles, then compare the frame size (target 0x188, candidate 0x200) by fixing the local declarations. Then match the outer loop (gHitCount/gHitIdArray block) before the inner state.",
   "by": "api-claude-haiku-5-5-20",
@@ -70927,14 +70870,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6cd6c272d716733051c7871bf2862f19f45812e2898a418a028d2f98ee30dfc6"
  },
  {
-  "function": "func_802BEAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending on effort budget. Saved best (score 665 per handoff, the brief's best 4491 variant is historical) is a raw m2c state machine: Rec_* typedefs, dead_count_0..4 scaffolding, do{}while(0) wrappers, repair_tail_label and block_90 goto. Those scaffolds should be removed first, then compare the stack frame against the target. Next step: strip the dead_count/repair scaffolding and the do-while wrappers from the saved best, compile once, and check the frame size (sp14C/sp104/spC0/sp80 arrays are likely over-sized: 16+16+16+14 words).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034468.47326,
-  "score_before": 665,
-  "score_after": 665
- },
- {
   "function": "func_80211DA4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate is raw m2c and cannot link: it uses M2C_BITS_F32, M2C_BITWISE, M2C_PTR_FROM_F32, m2c_bits/m2c_fbits, and has broken declarations (`s32 sp15A ;`, `*(void **)&arg5`). The function is 3152 bytes with a 0x200 candidate frame against a 0x188 target frame, so it needs a full clean rewrite before any score means anything. Next step: replace the reinterpretation macros with a union or plain C, fix declarations, then compile and compare frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -74087,15 +74022,6 @@
   "score_after": 18810
  },
  {
-  "function": "func_802BEAD0",
-  "text": "Compiled revision ef7e6731128c4b6fa75f (score 665, 99.1%, 803 insns both). Only change: `3 & 0xFF` -> `3` (no score change, kept). Remaining diffs are stack-layout: target sp14C at 0x14c (cand 0x144), spC0 at 0xc0 (cand 0xc4), sp80 at 0x80 (cand 0x8c), sp3C at 0x3c (cand 0x184); plus andi $v0,$t6,0xff vs addiu $v0,$zero,N for flag stores (the `X & 0xFF` pattern on var_v0_2/var_v0_3/temp_v0_4 assignments: target uses andi on a u8 var loaded from a register, so assignments may need to go through a u8 variable). Also the lbu 0x28e reorder. Raw m2c scaffolding (Rec_* typedefs, dead_count_0..4, do{}while(0), repair_tail_label, block_90 goto) still present and should be cleaned first. Next step: remove the dead_count_* scaffolding and goto, rebuild the locals with sp arrays declared in the order that puts sp3C at 0x3c, then retry the stack offsets. Low effort budget this session; not exhausted.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042181.650385,
-  "score_before": 665,
-  "score_after": 665,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
- },
- {
   "function": "func_80211DA4",
   "text": "Not attempted in this session (low effort budget). Saved candidate is raw m2c: uses M2C_BITS_F32/M2C_BITWISE/M2C_PTR_FROM_F32 and m2c_bits globals, broken declarations (`s32 sp15A ;`, `*(void **)&arg5`), dead gotos (block_78 label inside else), and a 0x200-byte candidate frame vs target 0x188. Needs a full clean rewrite: replace float reinterpretations with plain C (union or direct f32 args), declare the stack arrays to match target frame size, then work the stack offsets. Next step: rewrite the function cleanly in one pass and compile_and_diff it.",
   "by": "api-claude-haiku-5-5-20",
@@ -74921,14 +74847,6 @@
   "created_at": 1797043637.833237,
   "score_before": 18810,
   "score_after": 18810
- },
- {
-  "function": "func_802BEAD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best known score is 665 (about 99% of rows, 803 instructions on each side) from an earlier revision ef7e6731128c4b6fa75f. The current candidate f008502b29199b9920f7 is the raw m2c state machine, with Rec_* typedefs, dead_count_0..4 scaffolding, do{}while(0) wrappers, a repair_tail_label and a block_90 goto. I did not compile it this claim. Remaining diffs in the 665 version are stack layout only: target sp14C at 0x14c (ours 0x144), spC0 at 0xc0 (ours 0xc4), sp80 at 0x80 (ours 0x8c), sp3C at 0x3c (ours 0x184). Also `andi $v0,$t6,0xff` in the target where ours uses `addiu $v0,$zero,N` for the flag stores (the `X & 0xFF` pattern on var_v0_2/var_v0_3). Next step: start from ef7e6731128c4b6fa75f, delete the dead_count and do-while scaffolding, then fix the array sizes (sp14C/sp104/spC0/sp80) so the frame and offsets line up before touching the flag-store expressions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043644.671447,
-  "score_before": 665,
-  "score_after": 665
  },
  {
   "function": "func_8022F7F4",
@@ -92535,15 +92453,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6c1d510fdc7f7753b4b453ed20f84ea62fa7861094fa59c4e8e37c89d6c020f2"
  },
  {
-  "function": "func_802BEAD0",
-  "text": "Stopping at 448 (99.4%, revision 298ae19a3f37e07fb97b) on this claim; the remaining gap is the spill-array stack layout (sp3C/sp80/spC0 offsets), which I did not get to. Next step: fix the local declaration order/sizes to get 0x3c/0x80/0xc0 offsets before touching registers. Also replace the other `var_v0_3 = 1 & 0xFF;` (line ~361) with the same `= (((Rec...)->m294) = 1U)` form as var_v0_2, which the diff pattern suggests.",
-  "by": "claude-haiku-61",
-  "created_at": 1797295878.43991,
-  "score_before": 663,
-  "score_after": 448,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
- },
- {
   "function": "func_802C0174",
   "text": "Compiled once: 18220 (77.3%) at revision d850b55bc1cd1552b5f5, frame 0x160 against target 0x220. Not matched. Mismatch is structural: the goto/chain_0 scaffolding and the unused record_index/unused_choice pair produce extra stores (sw $a1/$a2/$a3 spills, sw $zero 0x148), and the D_80341A7C jump table data differs from the ROM (case layout). Next step: rewrite the body without the goto scaffolding as a plain switch on arg3 with the E14/E18/E1C branches, then fix the frame size (0x220) before any register work. Untested.",
   "by": "claude-haiku-61",
@@ -99056,15 +98965,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6c1d510fdc7f7753b4b453ed20f84ea62fa7861094fa59c4e8e37c89d6c020f2"
  },
  {
-  "function": "func_802BEAD0",
-  "text": "Session attempt: compiled a hand-simplified rewrite (single Rec struct pointer `a`, dropped dead_count/do-while scaffolding) -> score 27880, much worse than saved best 423 (rev 74fc1a0ce45fffc5edf2, which the best-attempt keep should retain). Main mismatch: target frame is addiu $sp,-0x190 with a1 spilled at 0x194 and a2 at 0x198; mine is -0x148. Local arrays must total the right size with the arg spill above them. Also the vtable call at 0x1a0/0x64 in the target uses `lh` of the 0x60 field and adds arg0 (first arg is (s16)m60 + arg0), which the simplified rewrite dropped. Next step: start from the saved best (423), fix the frame size first (array lengths / arg spill), then the 0x1a0 vtable call with the lh+addu form, and only then registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797393415.868313,
-  "score_before": 423,
-  "score_after": 423,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
- },
- {
   "function": "func_802C0174",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; claimed and released to avoid holding it. Candidate is 3216-byte m2c output with goto chain_0 / chain_once_0 scaffolding and a dead do-while; the handoff from the previous agent says the saved best is 18810 (rev b1b5e1e1c013f39831c6). Next step: start from that best, remove the chain_0 goto scaffolding, check the frame size against the target's addiu $sp first, then the vtable call at 0x1a0/0x64 with the lh+addu form.",
   "by": "claude-haiku-61",
@@ -103006,15 +102906,6 @@
   "created_at": 1797408506.431906,
   "score_before": 795,
   "score_after": 795
- },
- {
-  "function": "func_802BEAD0",
-  "text": "Session (claude-haiku-61, low effort): kept saved best rev 74fc1a0ce45fffc5edf2 (score 423). try_local_repairs on it: 6 variants, none better (best equal 423; m28C/m28F type and dead_count reorder variants 443-3823). Tried replacing the `temp_v0_4 == 2` test on the D_80341A50 branch with a direct `m28E == 2` load: score 1423, worse; target keeps one cached lbu of m28E at the top, draft adds several extra move $v1,$v0 copies. Not tried: rewriting the state-machine locals to reach frame -0x190 (a1 spill at 0x194, a2 at 0x198). Next step: start from saved best 423 and make one cached read of m28E per state block, so the first mismatch is the single lbu at 0x28e.",
-  "by": "claude-haiku-61",
-  "created_at": 1797408549.050338,
-  "score_before": 423,
-  "score_after": 423,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
  },
  {
   "function": "func_802C0174",
@@ -132489,5 +132380,123 @@
   "score_before": 2260,
   "score_after": 2260,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2428b228081f4df9135ab4ddc1d5c9df178bbd8ab93061c38142ecf4f717a78"
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. Machine draft is a 3212-byte state machine (m2c-style, many M2C_FIELD casts, multiple var_v0 state transitions, f32 compares against D_80341A4C..A74 constants, and several indirect calls through struct vtable-like pointers at offsets 0x64/0x1C/0x14). Best historical score 5009 after 38 attempts by prior agents; the function is too large for a quick match. Next step: split into smaller logical blocks (e.g. the final F30/F28/F29 block and the state-4 block) and match them separately, starting by compiling the saved best with compile_and_diff to get the first mismatch location.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796660043.839767,
+  "score_before": 5009,
+  "score_after": 5009
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released to keep the session lean. The machine draft is a 3212-byte state machine (var_v0 state 0..4 transitions, many f32 compares vs D_80341A4C..A74, indirect calls through the 0x64/0x1C/0x14 vtable slots, D_803268C8/CC/D4/D8 one-shot flags). Its struct typedefs are noisy (Rec_* per temp) and the goto block_90 / do-while wrappers should be removed in a clean rewrite. Next step: compile the draft once with compile_and_diff, then fix the state-machine ordering from the first mismatch, starting with the sp34 (arg2*0.25f) and sp38 stack slot usage.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797795.068914,
+  "score_before": 4510,
+  "score_after": 4510
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "Best now 4491 (from 4510) at revision c5d2991896cc1b27650d: stack arrays `s32 sp14C[16]; s32 sp104[16]; s32 spC0[16]; s32 sp80[14];` replacing the M2C_UNK scalars. Frame now matches-ish (sp14C slot 0x14C in target vs 0x158 in mine; frame 0x190 target vs 0x198 mine earlier with sp80[16]). Remaining: var_v0 register swap (target lbu $v0 for 0x28e, mine $v1) cascades into bnez/andi; `move $a1,$zero` vs `addiu $a1,$zero,0` at the 0x1C call; `beql`/`bc1fl` vs target `beq`/`bc1f` (likely the if-condition shape with sub-expressions). Untested next step: rewrite the first if-block so var_v0 is loaded as a plain u8 before the condition (pattern `u8 var_v0 = arg0->m28E;` declared first), and try sp104 sizes 12/14 (variant 3/4 were equal or worse at 16 only in batch). Variant with sp104[12] was not reported cleanly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822685.468095,
+  "score_before": 4510,
+  "score_after": 4491,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); reviewed the saved best (4491, revision c5d2991896cc1b27650d per prior notes). The C is still the m2c state machine with Rec_* per-temp typedefs, dead_count_0..4 scaffolding, a do{}while(0) wrapper, and a repair_tail_label. Target has var_v0 register swap at 0x28E (target lbu $v0, ours $v1) which cascades into bnez/andi. Next step: strip the scaffolding into one clean if/else state machine using a single typed arg0 struct (m28E u8, m290 u8, m294 u8, m28C/m28F u8), keep sp14C[16]/sp104[16]/spC0[16]/sp80[14] stack arrays, then fix the 0x28E load by declaring var_v0 as u8 and reading it once per state; compile before reordering anything else.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850043.505871,
+  "score_before": 665,
+  "score_after": 665
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); reviewed the packet only. The candidate is still the raw m2c state machine (Rec_* per-temp typedefs, dead_count_0..4 scaffolding, do{}while(0) wrappers, repair_tail_label, and a block_90 goto). The prior best (around 4491 per the sibling notes, revision c5d2991896cc1b27650d) has the stack arrays sized right, but its var_v0 register swap (target lbu $v0 at 0x28E, ours $v1) cascades into the bnez/andi order. Next step: start from the saved 4491 C, delete the dead_count_* scaffolding and repair labels, then fix the 0x28E byte-load register by declaring the m28E read as a local u8 used in both the == 1 and == 2 tests.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866713.9161012,
+  "score_before": 665,
+  "score_after": 665
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; reviewed the work packet only. func_802BEAD0 is a 3212-byte state machine (m28E state 0..4, float thresholds, many func_8021B240/8021BAE0/803029xx calls). Current C is raw m2c output: Rec_* per-temp typedefs, dead_count_0..4 scaffolding, do{}while(0) wrappers, repair_tail_label and a block_90 goto. Those scaffolds need removing before any tuning. Suggested plan: rewrite as a clean if-chain on m28E (states 1-4 as separate blocks, one shared helper for the repeated 'D_803268C8/CC/D8 once-init' blocks), using the struct layout above (mE0C..mE1C, mF20..mF30). Next step: compile a clean rewrite with compile_and_diff, then fix the first mismatch in the m28E==1 branch. Saved best is revision c5d2991896cc1b27650d (score ~4491 per old notes) and f008502b29199b9920f7 scores 665.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877766.5736032,
+  "score_before": 665,
+  "score_after": 665
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); reviewed the packet only. func_802BEAD0 is a 3212-byte m28E state machine (states 0..4, float thresholds, many func_8021B240/8021BAE0/803029xx calls). The candidate is still raw m2c output (Rec_* per-temp typedefs, dead_count_0..4 scaffolding, do{}while(0) wrappers, repair_tail_label, block_90 goto). Prior best 4491 (revision c5d2991896cc1b27650d) came from stripping that scaffolding. Next step: start from the c5d2991896cc1b27650d revision, remove the Rec_* typedefs and dead_count scaffolding, then split the function into per-state blocks and compile each state separately to localise the mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014023.898327,
+  "score_before": 665,
+  "score_after": 665
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending on effort budget. Saved best (score 665 per handoff, the brief's best 4491 variant is historical) is a raw m2c state machine: Rec_* typedefs, dead_count_0..4 scaffolding, do{}while(0) wrappers, repair_tail_label and block_90 goto. Those scaffolds should be removed first, then compare the stack frame against the target. Next step: strip the dead_count/repair scaffolding and the do-while wrappers from the saved best, compile once, and check the frame size (sp14C/sp104/spC0/sp80 arrays are likely over-sized: 16+16+16+14 words).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034468.47326,
+  "score_before": 665,
+  "score_after": 665
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "Compiled revision ef7e6731128c4b6fa75f (score 665, 99.1%, 803 insns both). Only change: `3 & 0xFF` -> `3` (no score change, kept). Remaining diffs are stack-layout: target sp14C at 0x14c (cand 0x144), spC0 at 0xc0 (cand 0xc4), sp80 at 0x80 (cand 0x8c), sp3C at 0x3c (cand 0x184); plus andi $v0,$t6,0xff vs addiu $v0,$zero,N for flag stores (the `X & 0xFF` pattern on var_v0_2/var_v0_3/temp_v0_4 assignments: target uses andi on a u8 var loaded from a register, so assignments may need to go through a u8 variable). Also the lbu 0x28e reorder. Raw m2c scaffolding (Rec_* typedefs, dead_count_0..4, do{}while(0), repair_tail_label, block_90 goto) still present and should be cleaned first. Next step: remove the dead_count_* scaffolding and goto, rebuild the locals with sp arrays declared in the order that puts sp3C at 0x3c, then retry the stack offsets. Low effort budget this session; not exhausted.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042181.650385,
+  "score_before": 665,
+  "score_after": 665,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best known score is 665 (about 99% of rows, 803 instructions on each side) from an earlier revision ef7e6731128c4b6fa75f. The current candidate f008502b29199b9920f7 is the raw m2c state machine, with Rec_* typedefs, dead_count_0..4 scaffolding, do{}while(0) wrappers, a repair_tail_label and a block_90 goto. I did not compile it this claim. Remaining diffs in the 665 version are stack layout only: target sp14C at 0x14c (ours 0x144), spC0 at 0xc0 (ours 0xc4), sp80 at 0x80 (ours 0x8c), sp3C at 0x3c (ours 0x184). Also `andi $v0,$t6,0xff` in the target where ours uses `addiu $v0,$zero,N` for the flag stores (the `X & 0xFF` pattern on var_v0_2/var_v0_3). Next step: start from ef7e6731128c4b6fa75f, delete the dead_count and do-while scaffolding, then fix the array sizes (sp14C/sp104/spC0/sp80) so the frame and offsets line up before touching the flag-store expressions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043644.671447,
+  "score_before": 665,
+  "score_after": 665
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "Stopping at 448 (99.4%, revision 298ae19a3f37e07fb97b) on this claim; the remaining gap is the spill-array stack layout (sp3C/sp80/spC0 offsets), which I did not get to. Next step: fix the local declaration order/sizes to get 0x3c/0x80/0xc0 offsets before touching registers. Also replace the other `var_v0_3 = 1 & 0xFF;` (line ~361) with the same `= (((Rec...)->m294) = 1U)` form as var_v0_2, which the diff pattern suggests.",
+  "by": "claude-haiku-61",
+  "created_at": 1797295878.43991,
+  "score_before": 663,
+  "score_after": 448,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "Session attempt: compiled a hand-simplified rewrite (single Rec struct pointer `a`, dropped dead_count/do-while scaffolding) -> score 27880, much worse than saved best 423 (rev 74fc1a0ce45fffc5edf2, which the best-attempt keep should retain). Main mismatch: target frame is addiu $sp,-0x190 with a1 spilled at 0x194 and a2 at 0x198; mine is -0x148. Local arrays must total the right size with the arg spill above them. Also the vtable call at 0x1a0/0x64 in the target uses `lh` of the 0x60 field and adds arg0 (first arg is (s16)m60 + arg0), which the simplified rewrite dropped. Next step: start from the saved best (423), fix the frame size first (array lengths / arg spill), then the 0x1a0 vtable call with the lh+addu form, and only then registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797393415.868313,
+  "score_before": 423,
+  "score_after": 423,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "Session (claude-haiku-61, low effort): kept saved best rev 74fc1a0ce45fffc5edf2 (score 423). try_local_repairs on it: 6 variants, none better (best equal 423; m28C/m28F type and dead_count reorder variants 443-3823). Tried replacing the `temp_v0_4 == 2` test on the D_80341A50 branch with a direct `m28E == 2` load: score 1423, worse; target keeps one cached lbu of m28E at the top, draft adds several extra move $v1,$v0 copies. Not tried: rewriting the state-machine locals to reach frame -0x190 (a1 spill at 0x194, a2 at 0x198). Next step: start from saved best 423 and make one cached read of m28E per state block, so the first mismatch is the single lbu at 0x28e.",
+  "by": "claude-haiku-61",
+  "created_at": 1797408549.050338,
+  "score_before": 423,
+  "score_after": 423,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
+ },
+ {
+  "function": "func_802BEAD0",
+  "text": "aero-s60: saved best 263 -> 60. Frame/stack now exact (declared scalars = 5 words placed in the buffer gaps; sp34/sp38 spill locals inlined; sp3C[15] passed as sp3C-1; var_v0_2 is s32, shared by cases 2/3; case 3 uses var = m294 after m294=1;m290=0). Only 2 reordered rows left, in the block after `m4C <= m2EC*D_80341A4C && state==1 { m290=1; reload }`: target emits lwc1 m4C, lwc1 m2EC, lbu 0x28E at the block end, we emit lbu first (the reload statement). Tried: direct m28E reads in cond 1/2/3 (scores 900-1800, state lands in t0), #line, single-line, -g3/-O3/5.3/ncc (same 60), prove_chain all families (no child).",
+  "by": "manual-d2962b88b6f04dfa",
+  "created_at": 1798072532.301318,
+  "score_before": 263,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5f25d84d8a6be13580edc58c567d0945a5e8c5ecc84aba250984c07b47154f63"
  }
 ]
