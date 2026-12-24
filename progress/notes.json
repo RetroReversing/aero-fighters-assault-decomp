@@ -9601,15 +9601,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:115707778cc6bf2505a1c6feab248d3b8b31438ba7f7e24a27e77aa0204ffa0a"
  },
  {
-  "function": "uvSobjGetIds",
-  "text": "Clean rewrite (revision f680e256f66045fd0187) scores 5505, far worse than the saved best 2485, so the saved best stays. Facts from the target: the record fields at t3+0x18 and t3+0x19 are u8 (lbu), count = product of them is computed once in the early path; the outer loop is do-while over t2 (+0x4C per record, from t3+0x28) with limit 76*count, and the code recomputes count (lbu again) on each exit path, so IDO keeps several copies of 76*count (sll/addu/subu chain, not a multiply by 76). Inner loop: i from 0 to rec->0x40->0x14 (u16), base is rec->0x40->0x10, entry is 32 bytes; match on arg1==0xFFFE or u16 at entry == arg1; store word at D_80278750[a3] = ((rec->0x4A & 0xFFF) << 12) | (i & 0xFFF); a3 is incremented and returns 0x80 when it reaches 0x80; a1 is reloaded from rec->0x40->0x14 after each store. Next step: write the goto-free version with the per-iteration recomputation of count (u8 fields) and the 76*count as sll/subu chain (use (count*19)<<2 written as ((count<<2)+count)<<2 - count)<<2), then check the register order of D_80278750 (lui t0 used both for the store and the *arg2 write).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796649903.679477,
-  "score_before": 3655,
-  "score_after": 3655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
- },
- {
   "function": "func_8022FCDC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: the session is near its context budget. Next agent: the machine draft mixes a 256-byte u8 sp[] buffer with an M2C_MEMCPY_ALIGNED copy of 0x3C bytes; the float paths (1.0f / field at 0x20, divide by temp_fa0 when arg1 == 0, and the f32 scaling of arg2 fields 0x30/0x34/0x38) need checking against the assembly, plus the argument order of func_80228F38 (5 args, with the f32 first). Start from get_assembly(function) and find_similar before editing the draft.",
   "by": "api-claude-haiku-5-5-20",
@@ -19548,15 +19539,6 @@
   "score_after": 419
  },
  {
-  "function": "uvSobjGetIds",
-  "text": "Two clean rewrites this session: do/while over t2 with a nested for over i (inner compares u16 at addr, not s32), store is s32 at D_80278750+a3*4, early return when count<=0 returns a3. Scores 3925 and 3930, both worse than saved best 2485, so the saved best stays. Target facts: count loads lbu 0x19 first into t5 then lbu 0x18 into t4 (multu t4,t5 before blezl); limit is 76*count computed as sll/addu/sll/subu/sll (count*19*4), and it is recomputed on inner-loop exit; the a2==NULL and v1==NULL paths jump to the limit check. Remaining diffs are register allocation (target uses t0 for the D_80278750 base and t1 for 0xFFFE) and the shift-add limit form, plus a missing early mflo-based limit. Next step: start from saved_best and try a limit expression written as `count * 0x13 * 4` with count kept in a variable reused from the early multu, and try_local_repairs on register-only residue.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695207.3692648,
-  "score_before": 3655,
-  "score_after": 3655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
- },
- {
   "function": "func_8022FCDC",
   "text": "Best candidate 4bce95c906ed914c6330 scores 2758 (saved best; was 3906). Corrected the m2c draft: no 256-byte buffer. Target copies 0x3C bytes from temp_t6 (= *(v0+4) + (arg1<<6)) to sp+0 (5x 12-byte loop), then word src[0x3C] to sp+0x44; a2/a3 for func_80228F38 are sp[2], sp[3]; call is func_80228F38(arg2, temp_t4, sp[2], sp[3]) with only 4 args. Spills: t4 at 0x58, fa0 at 0x5C, v0 at 0x6C, fv1 at 0x64. Remaining problem: candidate frame is 0x88 (target 0x70), ra at 0x1c instead of 0x54, so the local buffer/spill layout is wrong. Tried: sp[0x11], u8 sp[0x48], sp[0x13], extra pad, stack_padding/spill_normalization: no improvement. Next step: try declaring the buffer as a struct with explicit fields at 0x0..0x44 (e.g. s32 a[2], s32 b[2], then rest) so IDO's frame shrinks to 0x70, or check whether temp_t4/temp_fa0/temp_v0 need to be declared before sp to move spill slots.",
   "by": "api-claude-haiku-5-5-20",
@@ -27104,14 +27086,6 @@
   "created_at": 1796787253.316876,
   "score_before": 374,
   "score_after": 374
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session (context budget). Draft does not compile: D_8024E710, D_80254A40, D_80278750 need extern declarations, and the `*arg2 = (s32 *) D_80278750` line is a type error. Prior agents' facts: count = field_18 * field_19 (both lbu), outer loop steps t2 by 0x4C per record, limit 76*count, inner loop compares u16 at +0x14 of the record pointed to by +0x40; store is s32/u16 at D_80278750 + a3*4. The saved best (2485) is far from exact; clean rewrites scored 3925-5505. Next step: fix the externs, then match the early-return path (count<=0 returns a3) before the loop structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796787262.21556,
-  "score_before": 2485,
-  "score_after": 2485
  },
  {
   "function": "func_8022FCDC",
@@ -35618,14 +35592,6 @@
   "created_at": 1796814158.3117309,
   "score_before": 374,
   "score_after": 374
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session (context budget nearly used). Machine draft does not compile: D_8024E710, D_80254A40, D_80278750 need extern declarations, and `*arg2 = D_80278750` is a pointer type error (cast to s32*). Prior facts: count = field_18*field_19 (both lbu, load field_19 first), outer loop steps t2 by 0x4C per record, limit 76*count, inner loop compares u16 at record+0x14 entries of 32 bytes, store is s32 at D_80278750+a3*4 (not u16). Saved best 2485 is far from exact. Next step: rewrite from target assembly with the store and loop shape above and compare the frame first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814163.255741,
-  "score_before": 2485,
-  "score_after": 2485
  },
  {
   "function": "func_8022FCDC",
@@ -44266,14 +44232,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:115707778cc6bf2505a1c6feab248d3b8b31438ba7f7e24a27e77aa0204ffa0a"
  },
  {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a long session and released without compiling. Not started. The machine draft does not compile: D_8024E710, D_80254A40 and D_80278750 need extern declarations, and `*arg2 = D_80278750` is a pointer-type error. Prior handoff facts: count = field_18*field_19, outer loop steps by 0x4C per record, and the inner loop compares a u16 at the record. Next step: declare the externs, fix the pointer cast, and compile the draft once to get a baseline before editing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796838555.189665,
-  "score_before": 2485,
-  "score_after": 2485
- },
- {
   "function": "func_8022FCDC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a long session; released without work. Not started. Prior handoff stands: the saved best (2758, rev 4bce95c906ed914c6330) has the frame inverted (ours 0x88 with saves at 0x18/0x1c; target 0x70 with s0 at 0x50, ra at 0x54, t4 at 0x58, fa0 at 0x5C, args at 0x70/0x74). Also, the ido-5.3 profile scored 2718. Next step: check the stack layout first, by reducing the sp[] array and making the Blk copy a struct-typed local.",
   "by": "api-claude-haiku-5-5-20",
@@ -46161,15 +46119,6 @@
   "created_at": 1796842768.0291798,
   "score_before": 374,
   "score_after": 374
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "Not matched. Rewrote cleanly as do-while with continue for the NULL checks; limit = count*0x4C (count = field18*field19, reloaded inside the loop). Best this session: 2540 (rev 52bb14cafa959ec9f4d9; rewritten C, no local copy of arg1 changes it). Remaining structural diff: IDO spills arg2 to 0x28($sp) and reloads it (target keeps only ra and s0=arg1 in the frame and does `sw t0,0(a2)` after the NULL check, with t0 = D_80278750 computed before the bnez). Also the candidate reads count fields with signed lb when rec is s8*; using ((u8*)rec)[0x18] made it worse (2840, rev 38423f01551442bcef92). Target order: field loads in the outer loop are lbu 0x19 then lbu 0x18. Next step: try typing rec as a struct pointer with unsigned char fields (field_18, field_19 as u8, field_28 void*) in the 2540 candidate, and keep arg2 unused after the call (for example, store *arg2 before the NULL test) so the frame drops to ra+s0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796842833.589385,
-  "score_before": 3655,
-  "score_after": 2540,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
  },
  {
   "function": "func_8022FCDC",
@@ -50808,14 +50757,6 @@
   "created_at": 1796854455.475958,
   "score_before": 374,
   "score_after": 374
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (ending for capacity). Prior best rev 52bb14cafa959ec9f4d9 scored 2540 with a rewritten do-while using continue for NULL checks; limit = count*0x4C with count reloaded in the loop. Remaining diff: IDO spills arg2 to 0x28($sp) and reloads it, while target keeps only ra and s0=arg1 in the frame and stores t0 to 0(a2) directly. Next step: avoid reusing arg2 after the first store (store *arg2 once, then keep it in a register), and check the frame size with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854460.478519,
-  "score_before": 2485,
-  "score_after": 2485
  },
  {
   "function": "func_8022FCDC",
@@ -63803,14 +63744,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:115707778cc6bf2505a1c6feab248d3b8b31438ba7f7e24a27e77aa0204ffa0a"
  },
  {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity). Handoff: the machine draft uses an invalid struct cast pattern (__repair_record_temp_t3) and goto-heavy flow; the prior best rev 52bb14cafa959ec9f4d9 (score 2540) is the better starting point. Next step: check the loop bounds against the asm (count = field18*field19, loop stride 0x4C) and rewrite as a plain for loop over the 0x4C records, then fix the arg2 spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009196.673381,
-  "score_before": 2485,
-  "score_after": 2485
- },
- {
   "function": "func_8022FCDC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity). Keep the inherited best (2758, rev 4bce95c906ed914c6330). Handoff: frame 0x88 vs target 0x70; the sp[0x12] block copy must land at target offsets (s0 0x50, ra 0x54, t4 0x58, fa0 0x5C). Next step: shrink the Blk/sp local so the frame becomes 0x70, then fix the register order around gChanState loads.",
   "by": "api-claude-haiku-5-5-20",
@@ -67110,14 +67043,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:115707778cc6bf2505a1c6feab248d3b8b31438ba7f7e24a27e77aa0204ffa0a"
  },
  {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released unworked because the session effort budget is nearly used. Handoff: the machine draft uses invalid struct-cast patterns and goto-heavy flow. The best prior revision 52bb14cafa959ec9f4d9 (score 2540, rewritten do-while with continue for NULL checks) is the better start. Loop limit = count*0x4C with count reloaded in the loop. Remaining diff: IDO spills arg2 to 0x28($sp) and reloads it, while the target keeps only ra and s0=arg1 in the frame. Next step: compile the 2540 revision once, then fix the frame (remove the arg2 spill by reading arg2 once into a register-only local).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797018662.49215,
-  "score_before": 2485,
-  "score_after": 2485
- },
- {
   "function": "func_8022FCDC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget nearly used, so I released it unworked. Keep the inherited best (2758, rev 4bce95c906ed914c6330). Frame is 0x88 vs target 0x70; the sp[0x12] copy block must sit at the target offsets (s0 0x50, ra 0x54, temp_t4 0x58, fa0 0x5C). Next step: shrink the Blk/sp local so the frame becomes 0x70, then fix register order around gChanState.",
   "by": "api-claude-haiku-5-5-20",
@@ -67551,14 +67476,6 @@
   "created_at": 1797019754.628042,
   "score_before": 374,
   "score_after": 374
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on, no compile run. Session budget nearly used. Next step: start from the prior best rev 52bb14cafa959ec9f4d9 (score 2540, per handoff) rather than the machine draft, and check the loop bound (count = field18*field19, stride 0x4C) against the asm.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019759.803456,
-  "score_before": 2485,
-  "score_after": 2485
  },
  {
   "function": "func_8022FCDC",
@@ -69588,14 +69505,6 @@
   "created_at": 1797030495.396091,
   "score_before": 374,
   "score_after": 374
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim. The current machine draft is goto-heavy with invalid struct patterns (ignore it). Prior best rev 52bb14cafa959ec9f4d9 (score 2540 per handoff) is a better starting point: rewritten do-while with continue for NULL checks. Structure: func_8022EE60(arg0 index into gChanState->table, arg1 id or 0xFFFE, arg2 out pointer to gUvSobjIdList); loop over count = field18*field19 entries with stride 0x4C; each entry's sub-record at +0x40 gives a list of 0x20-byte items (u16 count at +0x14, items at +0x10) whose first word matches arg1; output u16 packed ((field 0x4A & 0xFFF)<<3<<9)|(index&0xFFF), capped at 0x80 results. Next step: from 52bb14, check that the loop limit count*0x4C (var_v0 = count*0x13 *4) matches the asm and fix register allocation of var_a3 / var_a0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030502.095905,
-  "score_before": 2485,
-  "score_after": 2485
  },
  {
   "function": "uvSysProps",
@@ -72435,15 +72344,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:115707778cc6bf2505a1c6feab248d3b8b31438ba7f7e24a27e77aa0204ffa0a"
  },
  {
-  "function": "uvSobjGetIds",
-  "text": "Not matched. Saved best stays 2485 (rev 52bb14cafa959ec9f4d9 lineage). My plain-C rewrite (do/while loops, obj/chan/nent locals, no goto) scores 5598 under ido-7.1: frame 0x18 with only ra, target is 0x20 with ra+s0 saved, and target does `or $s0,$a1,$zero` at entry (arg1 kept live in s0 across the func_80231A24 call on the NULL-record path). Adding `s32 id = arg1` early did not change the output, so the s0 spill is not produced by that alone. Target also uses `sll/addu/subu` for the *19 (x0x4C-style) multiply by 0x13*4 expression on the early-exit paths, i.e. the exit bound is var_a0*0x13*4 (not count*0x4C) on the NULL-obj and NULL-chan branches; my rewrite folded those into count*0x4C, which is probably wrong. Next step: keep the early-exit bound as (count*19)*4 on the obj==NULL / chan==NULL gotos, add `s32 keep = arg1;` used after the call on the rec==NULL path to force s0 spill, then compare frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797037337.7219121,
-  "score_before": 2540,
-  "score_after": 2540,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
- },
- {
   "function": "uvSysProps",
   "text": "Session: stuck at score 87 (best rev 11a32450994710c7e0a5 / d5e6006f0a173bd086ce with unused spare[2]). Only diff is frame: target sp -0x30 with args at sp+0x30..0x3c, ours -0x28 with args at 0x28. Tried this session without improvement: adding arg4/arg5 params (no effect, 87); spare[4] made to be used via address-taking stores (888, frame 0x48, worse, rejected). Unused spare locals are optimized away. Next step: find a 8-byte local layout that IDO keeps (e.g. a used u8/s16 local, or key/val declared as s16/u8 pair) without adding stores; or check whether the target's extra 8 bytes is a frame-only pad by testing `s32 pad[2]` declared before ap.\nspare[2] unused local; arg4/arg5 extra params; spare[4] with address-taking stores\nno change (87) for first two; spare[4] stores worse (888)",
   "by": "api-claude-haiku-5-5-20",
@@ -72648,15 +72548,6 @@
   "score_before": 372,
   "score_after": 280,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:115707778cc6bf2505a1c6feab248d3b8b31438ba7f7e24a27e77aa0204ffa0a"
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "Plain do/while rewrite (candidate d74869410eb9c49ef9e7) scores 4005 under ido-7.1, worse than saved best 2485 (rev 52bb14cafa959ec9f4d9). Its frame and register allocation differ: target keeps ra+s0 (frame 0x20), gUvSobjIdList address is computed into $t0 before the loop (ours into $t1), and n = rec[0x18]*rec[0x19] is loaded as lbu 0x19 first. Target's loop-end term is `var_a0*0x13` shifted by 2, i.e. count*76 arithmetic (sll 2, addu, subu, sll 2 chain), which the plain form does not reproduce. try_local_repairs on the rewrite: all six families worse (4170-4665). Next step: start from saved best 52bb14cafa959ec9f4d9 and only fix the gUvSobjIdList address placement (hoist `*arg2 = gUvSobjIdList` before the record lookup) and the var_a0*0x13 end-of-loop arithmetic.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797038376.9930692,
-  "score_before": 2540,
-  "score_after": 2540,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
  },
  {
   "function": "uvSysProps",
@@ -77857,14 +77748,6 @@
   "created_at": 1797077593.40215,
   "score_before": 520,
   "score_after": 520
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Start from saved best rev 52bb14cafa959ec9f4d9 (score 2485), not the draft here. Target frame 0x20 with ra and s0 saved; the saved C's frame and register allocation differ (gUvSobjIdList address should be computed into $t0 before the loop; n = rec[0x18]*rec[0x19] loaded as lbu 0x19 first; entry `or $s0,$a1,$zero` keeps arg1 live across the func_80231A24 call). Next step: keep arg1 in a callee-saved local declared at the top so it lives in s0, then fix the loop-end term var_a0*0x13 shifted by 2.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077597.145165,
-  "score_before": 2485,
-  "score_after": 2485
  },
  {
   "function": "uvSysProps",
@@ -83899,14 +83782,6 @@
   "score_after": 280
  },
  {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. Start from the saved best rev 52bb14cafa959ec9f4d9 (score 2485), not the served C (it has goto/block labels and an unsafe loop_end term). Next step: compute the gUvSobjIdList address into $t0 before the loop, load n = rec[0x18]*rec[0x19] with lbu 0x19 first, and keep the frame at 0x20 with ra and s0 saved.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797088918.138736,
-  "score_before": 2485,
-  "score_after": 2485
- },
- {
   "function": "func_8022FCDC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best rev 7875fb672b96e62ebfb7 (score 2309). Target copies 15 words from temp_t6 into the frame with a 3-words-per-iteration unrolled loop (lw/addiu 0xC/bne, ending at t6+0x3C) then one more word; the candidate's Blk struct copy does not reproduce this loop, and the frame layout (block at sp+0, s0 0x50, ra 0x54, temp_t4 0x58, fa0 0x5C, v1 spill 0x6C) is 0x70 in target vs 0x88-0x90 in candidate. Prior 16+ patches did not fix frame size. Next step: try a declaration that gives frame 0x70 first (e.g. fewer named locals, copy via explicit s32 temporaries in a loop-friendly shape), then fix the block copy. Low expected yield from this route.",
   "by": "api-claude-haiku-5-5-20",
@@ -84461,14 +84336,6 @@
   "created_at": 1797089867.013831,
   "score_before": 280,
   "score_after": 280
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from saved best rev 52bb14cafa959ec9f4d9 (score 2485), not the served C (goto/block labels and an unsafe loop_end term). Target frame 0x20 with ra and s0 saved. Next step: compute the gUvSobjIdList address into $t0 before the loop; load n = rec[0x18]*rec[0x19] with lbu 0x19 first; keep the loop as a plain do/while over the record list.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089871.188704,
-  "score_before": 2485,
-  "score_after": 2485
  },
  {
   "function": "func_8022FCDC",
@@ -89912,15 +89779,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:115707778cc6bf2505a1c6feab248d3b8b31438ba7f7e24a27e77aa0204ffa0a"
  },
  {
-  "function": "uvSobjGetIds",
-  "text": "Unmatched. Tried this session on a clean natural rewrite (u16 compare `arg1 == *(u16*)e`, the lhu in target, plus `cnt`/`obj` re-read after a match): score 3630. Bound variants `off < n*0x4C` and `off < n*0x13*4` gave the same 3630 (no effect). The saved best (2485) is still the best. Findings: the target computes 76*n with an sll/addu/subu chain (5n, 20n, 19n, 76n), not a mult, and recomputes rec[0x18]*rec[0x19] with multu only on the inner-loop natural-exit path, while the cnt<=0 path reuses a0. A plain C loop cannot reproduce that path split. The target also keeps gUvSobjIdList in $t0 from function entry (lui/addiu before the branch), which my form does not do. Next step: start from saved best c5584c6344e39c676b68 (not this rewrite), and try a goto-shaped inner loop that re-reads rec[0x18]*rec[0x19] only on the natural-exit path. Keep the item==NULL/obj==NULL branches jumping to the loop-condition block with v0 = n*76.",
-  "by": "claude-haiku-61",
-  "created_at": 1797272706.170919,
-  "score_before": 2540,
-  "score_after": 2540,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
- },
- {
   "function": "func_8022FCDC",
   "text": "Unmatched after 2 rewrites this session. Best this session: 2363 (rev ecb1f892c06ec780af59, Blk struct copy). Replacing the struct copy with an explicit 15-word loop scored 4239, worse: the frame grew to 0xa0 and arg homes moved to sp+0xa0. Target frame 0x70 is fixed: sw a0/a1 homes at 0x70/0x74, ra 0x54, s0 0x50, a1 (t4) at 0x58, fa0 spill at 0x5C, temp_v0 spill at 0x6C, and sp[0..0x44] is the 18-word block. Our frame is too big because the compiler allocates the array above the spill slots. Next step: check the inherited best (2181) under ido-5.3 with try_compiler first, since the brief shows 2125 there. Then try the sp[0x12] array declared as a single local with fa0 and temp_v0 declared after it, to see if the frame comes out at 0x70.",
   "by": "claude-haiku-61",
@@ -94709,14 +94567,6 @@
   "score_after": 520
  },
  {
-  "function": "uvSobjGetIds",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile run. Start from the saved best (rev 52bb14cafa959ec9f4d9, score 2485), not the served C: it has goto/block labels and an unsafe loop_end term. Target frame 0x20 with ra and s0 saved. Next step: load gUvSobjIdList into $t0 before the loop, compute n = rec[0x18]*rec[0x19] with lbu 0x19, and keep 76*n as sll/addu/subu (5n, 20n, 19n, 76n) rather than mult.",
-  "by": "claude-haiku-61",
-  "created_at": 1797351742.04934,
-  "score_before": 2485,
-  "score_after": 2485
- },
- {
   "function": "func_8022FCDC",
   "text": "Tried this session: (1) clean rewrite without repair hacks (rev 1b1f07082c4f5ab4af07): score 2309, frame 0x90 vs target 0x70. (2) Scoped temps: the 18-word block and the v0_2/fv0/fv1 locals declared inside their blocks (rev a75b5c680e3e81735f35): still 2309, frame still 0x90. Neither changed the frame, so the 0x20 gap is not from local lifetimes in these forms. Target arg homes sit at 0x70/0x74 with ra 0x54 and s0 0x50, so the block plus the saved-register area must total 0x70 with no extra 0x20 temp area. Next step: check whether the target uses sp[] as an 0x48-byte block *without* the 16th word (sp[0x11] stored via a separate local), since the target's last spill is sw $v1,0x6c($sp), which suggests the 16th word is a scalar local at 0x6c, not sp[0x11]. Try declaring that word as its own s32 local and sp as s32 sp[0x11].",
   "by": "claude-haiku-61",
@@ -96808,15 +96658,6 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc1f615aab0e81a8f34d1a5727f466140487d25d9ffb6a8d70799c438a703944"
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "Not matched. Released early by choice: the one clean rewrite this session scored 6489, far worse than the saved best 2485, and the earlier attempts (2485, 2540, 3630) all stalled on the same loop shape. Start from the saved best rev 52bb14cafa959ec9f4d9, not from my rewrite. Target: frame 0x20 with ra at 0x1c and s0 at 0x18; record loaded from gChanState+4 indexed by arg0*4; loop computes 76*n with sll/addu/subu (5n,20n,19n,76n), not a mult. Next step: keep one s0 for the record pointer and get the 0x20 frame first, then the 76*n chain.\nclean while-loop rewrite with Rec struct\nscored 6489 (worse than saved best 2485); frame came out 0x18",
-  "by": "claude-haiku-61",
-  "created_at": 1797379908.868701,
-  "score_before": 2540,
-  "score_after": 2540,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
  },
  {
   "function": "func_8022FCDC",
@@ -100880,15 +100721,6 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dc1f615aab0e81a8f34d1a5727f466140487d25d9ffb6a8d70799c438a703944"
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "claude-haiku-61: not matched. Two rewrites scored 4605 (nested for loops) and 5470 (while form), both worse than the saved best 2485. Start from the saved best (rev 52bb14cafa959ec9f4d9), not my rewrites. Facts from the asm: rec = *(s32*)(gChanState+4)[arg0]; the key is a u16 at entry+0 (lhu); the id store is a 32-bit sw into gUvSobjIdList[cnt]; id = ((e->0x4A & 0xFFF)<<12)|(i&0xFFF); cap at 0x80 via slti on cnt; loop bound 76*n with n recomputed at loop exit; rec->0x28 hoisted into t6 before the loop.\nNested-for and while rewrites of the loop\nScores 4605 and 5470 vs saved best 2485; no match",
-  "by": "claude-haiku-61",
-  "created_at": 1797398867.195858,
-  "score_before": 2540,
-  "score_after": 2540,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
  },
  {
   "function": "func_8022FCDC",
@@ -106671,15 +106503,6 @@
   "score_after": 425
  },
  {
-  "function": "uvSobjGetIds",
-  "text": "Not matched (claude-haiku-61). One clean for-loop rewrite (rev c2d5961fca252045f88a) scored 8090, worse than the saved best 2485. Its frame is wrong: target has a 0x20 frame with ra at 0x1c, s0 at 0x18 and a0-a3 spills, and my version lost the callee-saved s0 holding arg1. Also the 0x80 cap is compared on cnt&0xFF and the record stride is 0x4C per entry, with an inner stride of 0x20 over the sub-table. Next step: start from saved best rev 52bb14cafa959ec9f4d9 (not from c2d5961f), keep the outer loop as in that revision, and fix only the frame (s0 = arg1 saved across the func_80231A24 call path) before touching the inner loop.",
-  "by": "claude-haiku-61",
-  "created_at": 1797422464.844882,
-  "score_before": 2540,
-  "score_after": 2540,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
- },
- {
   "function": "func_8022FCDC",
   "text": "Not matched (claude-haiku-61). Three compiles, all 2181: handoff C (frame 0x98), sp declared at top (0x98), and sp[0x10] (frame 0x90, target 0x70). Shrinking the array moved the frame by 8, not 0x28, so the array is not the whole story. The target stores the 4th stack word at 0x6c and the arg homes at 0x70; ours put the extra spill at 0x8c. Next step: the target's frame of 0x70 may need the Blk copy as an s32 array of 0xF written through a pointer (no struct temp), so the frame holds only sp[0..0xE] plus the one extra word. Try sp[0xF] with the copy as a word loop, one compile.",
   "by": "claude-haiku-61",
@@ -108976,15 +108799,6 @@
   "created_at": 1797780867.026943,
   "score_before": 425,
   "score_after": 425
- },
- {
-  "function": "uvSobjGetIds",
-  "text": "Not matched. Saved best 2485 (rev 52bb14cafa959ec9f4d9) still stands. The best rewrite this claim scored 2865 (rev 44f378ab84db33bf020a), which is worse. Structure and frame are right; the rest is register allocation.\n\nWhat the asm shows, which I checked against it:\n- rec = ((u8**)*(s32*)(gChanState+4))[arg0]. Null rec calls func_80231A24(sUvSobjGetIdsNotInMemFmt) and returns 0.\n- total = rec[0x19] * rec[0x18] (both lbu, 0x19 loaded first). Outer loop only if total > 0.\n- lim = total*76 with NO multu: it's ((((total<<2)+total)<<2)-total)<<2. Writing total*0x13*4 made IDO emit multu by 0x4C, which is wrong.\n- Entry key is lhu at ent+0 compared to arg1, with arg1 == 0xFFFE matching everything. Store is a 32-bit sw to gUvSobjIdList[cnt] of ((u16 at ent+0x4A & 0xFFF)<<12) | (i & 0xFFF).\n- The cap is slti on cnt (unmasked), returning 0x80 when cnt >= 0x80. The previous \"cnt & 0xFF\" version is wrong.\n- Inner loop i has stride 0x20 over sub->0x10. Outer off steps 0x4C; the end test is off < lim.\n\nRemaining diffs (all regalloc): the target uses $t0 for the gUvSobjIdList base and $t1 for 0xFFFE, and it holds lim in $t4. Mine rotates these.\n\nNext step: try_local_repairs(compare=true) on the 2865 candidate, aimed at the gUvSobjIdList base register and the lim/total temp lifetimes. Do not rewrite the loop again: the control flow already matches.",
-  "by": "claude-haiku-60",
-  "created_at": 1797780931.558398,
-  "score_before": 2540,
-  "score_after": 2540,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
  },
  {
   "function": "func_8022FCDC",
@@ -132480,5 +132294,200 @@
   "score_before": 1830,
   "score_after": 425,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "Clean rewrite (revision f680e256f66045fd0187) scores 5505, far worse than the saved best 2485, so the saved best stays. Facts from the target: the record fields at t3+0x18 and t3+0x19 are u8 (lbu), count = product of them is computed once in the early path; the outer loop is do-while over t2 (+0x4C per record, from t3+0x28) with limit 76*count, and the code recomputes count (lbu again) on each exit path, so IDO keeps several copies of 76*count (sll/addu/subu chain, not a multiply by 76). Inner loop: i from 0 to rec->0x40->0x14 (u16), base is rec->0x40->0x10, entry is 32 bytes; match on arg1==0xFFFE or u16 at entry == arg1; store word at D_80278750[a3] = ((rec->0x4A & 0xFFF) << 12) | (i & 0xFFF); a3 is incremented and returns 0x80 when it reaches 0x80; a1 is reloaded from rec->0x40->0x14 after each store. Next step: write the goto-free version with the per-iteration recomputation of count (u8 fields) and the 76*count as sll/subu chain (use (count*19)<<2 written as ((count<<2)+count)<<2 - count)<<2), then check the register order of D_80278750 (lui t0 used both for the store and the *arg2 write).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796649903.679477,
+  "score_before": 3655,
+  "score_after": 3655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "Two clean rewrites this session: do/while over t2 with a nested for over i (inner compares u16 at addr, not s32), store is s32 at D_80278750+a3*4, early return when count<=0 returns a3. Scores 3925 and 3930, both worse than saved best 2485, so the saved best stays. Target facts: count loads lbu 0x19 first into t5 then lbu 0x18 into t4 (multu t4,t5 before blezl); limit is 76*count computed as sll/addu/sll/subu/sll (count*19*4), and it is recomputed on inner-loop exit; the a2==NULL and v1==NULL paths jump to the limit check. Remaining diffs are register allocation (target uses t0 for the D_80278750 base and t1 for 0xFFFE) and the shift-add limit form, plus a missing early mflo-based limit. Next step: start from saved_best and try a limit expression written as `count * 0x13 * 4` with count kept in a variable reused from the early multu, and try_local_repairs on register-only residue.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695207.3692648,
+  "score_before": 3655,
+  "score_after": 3655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session (context budget). Draft does not compile: D_8024E710, D_80254A40, D_80278750 need extern declarations, and the `*arg2 = (s32 *) D_80278750` line is a type error. Prior agents' facts: count = field_18 * field_19 (both lbu), outer loop steps t2 by 0x4C per record, limit 76*count, inner loop compares u16 at +0x14 of the record pointed to by +0x40; store is s32/u16 at D_80278750 + a3*4. The saved best (2485) is far from exact; clean rewrites scored 3925-5505. Next step: fix the externs, then match the early-return path (count<=0 returns a3) before the loop structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796787262.21556,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session (context budget nearly used). Machine draft does not compile: D_8024E710, D_80254A40, D_80278750 need extern declarations, and `*arg2 = D_80278750` is a pointer type error (cast to s32*). Prior facts: count = field_18*field_19 (both lbu, load field_19 first), outer loop steps t2 by 0x4C per record, limit 76*count, inner loop compares u16 at record+0x14 entries of 32 bytes, store is s32 at D_80278750+a3*4 (not u16). Saved best 2485 is far from exact. Next step: rewrite from target assembly with the store and loop shape above and compare the frame first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814163.255741,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a long session and released without compiling. Not started. The machine draft does not compile: D_8024E710, D_80254A40 and D_80278750 need extern declarations, and `*arg2 = D_80278750` is a pointer-type error. Prior handoff facts: count = field_18*field_19, outer loop steps by 0x4C per record, and the inner loop compares a u16 at the record. Next step: declare the externs, fix the pointer cast, and compile the draft once to get a baseline before editing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796838555.189665,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "Not matched. Rewrote cleanly as do-while with continue for the NULL checks; limit = count*0x4C (count = field18*field19, reloaded inside the loop). Best this session: 2540 (rev 52bb14cafa959ec9f4d9; rewritten C, no local copy of arg1 changes it). Remaining structural diff: IDO spills arg2 to 0x28($sp) and reloads it (target keeps only ra and s0=arg1 in the frame and does `sw t0,0(a2)` after the NULL check, with t0 = D_80278750 computed before the bnez). Also the candidate reads count fields with signed lb when rec is s8*; using ((u8*)rec)[0x18] made it worse (2840, rev 38423f01551442bcef92). Target order: field loads in the outer loop are lbu 0x19 then lbu 0x18. Next step: try typing rec as a struct pointer with unsigned char fields (field_18, field_19 as u8, field_28 void*) in the 2540 candidate, and keep arg2 unused after the call (for example, store *arg2 before the NULL test) so the frame drops to ra+s0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796842833.589385,
+  "score_before": 3655,
+  "score_after": 2540,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (ending for capacity). Prior best rev 52bb14cafa959ec9f4d9 scored 2540 with a rewritten do-while using continue for NULL checks; limit = count*0x4C with count reloaded in the loop. Remaining diff: IDO spills arg2 to 0x28($sp) and reloads it, while target keeps only ra and s0=arg1 in the frame and stores t0 to 0(a2) directly. Next step: avoid reusing arg2 after the first store (store *arg2 once, then keep it in a register), and check the frame size with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854460.478519,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (ending for capacity). Handoff: the machine draft uses an invalid struct cast pattern (__repair_record_temp_t3) and goto-heavy flow; the prior best rev 52bb14cafa959ec9f4d9 (score 2540) is the better starting point. Next step: check the loop bounds against the asm (count = field18*field19, loop stride 0x4C) and rewrite as a plain for loop over the 0x4C records, then fix the arg2 spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009196.673381,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released unworked because the session effort budget is nearly used. Handoff: the machine draft uses invalid struct-cast patterns and goto-heavy flow. The best prior revision 52bb14cafa959ec9f4d9 (score 2540, rewritten do-while with continue for NULL checks) is the better start. Loop limit = count*0x4C with count reloaded in the loop. Remaining diff: IDO spills arg2 to 0x28($sp) and reloads it, while the target keeps only ra and s0=arg1 in the frame. Next step: compile the 2540 revision once, then fix the frame (remove the arg2 spill by reading arg2 once into a register-only local).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018662.49215,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on, no compile run. Session budget nearly used. Next step: start from the prior best rev 52bb14cafa959ec9f4d9 (score 2540, per handoff) rather than the machine draft, and check the loop bound (count = field18*field19, stride 0x4C) against the asm.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019759.803456,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim. The current machine draft is goto-heavy with invalid struct patterns (ignore it). Prior best rev 52bb14cafa959ec9f4d9 (score 2540 per handoff) is a better starting point: rewritten do-while with continue for NULL checks. Structure: func_8022EE60(arg0 index into gChanState->table, arg1 id or 0xFFFE, arg2 out pointer to gUvSobjIdList); loop over count = field18*field19 entries with stride 0x4C; each entry's sub-record at +0x40 gives a list of 0x20-byte items (u16 count at +0x14, items at +0x10) whose first word matches arg1; output u16 packed ((field 0x4A & 0xFFF)<<3<<9)|(index&0xFFF), capped at 0x80 results. Next step: from 52bb14, check that the loop limit count*0x4C (var_v0 = count*0x13 *4) matches the asm and fix register allocation of var_a3 / var_a0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030502.095905,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "Not matched. Saved best stays 2485 (rev 52bb14cafa959ec9f4d9 lineage). My plain-C rewrite (do/while loops, obj/chan/nent locals, no goto) scores 5598 under ido-7.1: frame 0x18 with only ra, target is 0x20 with ra+s0 saved, and target does `or $s0,$a1,$zero` at entry (arg1 kept live in s0 across the func_80231A24 call on the NULL-record path). Adding `s32 id = arg1` early did not change the output, so the s0 spill is not produced by that alone. Target also uses `sll/addu/subu` for the *19 (x0x4C-style) multiply by 0x13*4 expression on the early-exit paths, i.e. the exit bound is var_a0*0x13*4 (not count*0x4C) on the NULL-obj and NULL-chan branches; my rewrite folded those into count*0x4C, which is probably wrong. Next step: keep the early-exit bound as (count*19)*4 on the obj==NULL / chan==NULL gotos, add `s32 keep = arg1;` used after the call on the rec==NULL path to force s0 spill, then compare frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797037337.7219121,
+  "score_before": 2540,
+  "score_after": 2540,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "Plain do/while rewrite (candidate d74869410eb9c49ef9e7) scores 4005 under ido-7.1, worse than saved best 2485 (rev 52bb14cafa959ec9f4d9). Its frame and register allocation differ: target keeps ra+s0 (frame 0x20), gUvSobjIdList address is computed into $t0 before the loop (ours into $t1), and n = rec[0x18]*rec[0x19] is loaded as lbu 0x19 first. Target's loop-end term is `var_a0*0x13` shifted by 2, i.e. count*76 arithmetic (sll 2, addu, subu, sll 2 chain), which the plain form does not reproduce. try_local_repairs on the rewrite: all six families worse (4170-4665). Next step: start from saved best 52bb14cafa959ec9f4d9 and only fix the gUvSobjIdList address placement (hoist `*arg2 = gUvSobjIdList` before the record lookup) and the var_a0*0x13 end-of-loop arithmetic.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797038376.9930692,
+  "score_before": 2540,
+  "score_after": 2540,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Start from saved best rev 52bb14cafa959ec9f4d9 (score 2485), not the draft here. Target frame 0x20 with ra and s0 saved; the saved C's frame and register allocation differ (gUvSobjIdList address should be computed into $t0 before the loop; n = rec[0x18]*rec[0x19] loaded as lbu 0x19 first; entry `or $s0,$a1,$zero` keeps arg1 live across the func_80231A24 call). Next step: keep arg1 in a callee-saved local declared at the top so it lives in s0, then fix the loop-end term var_a0*0x13 shifted by 2.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077597.145165,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile run. Start from the saved best rev 52bb14cafa959ec9f4d9 (score 2485), not the served C (it has goto/block labels and an unsafe loop_end term). Next step: compute the gUvSobjIdList address into $t0 before the loop, load n = rec[0x18]*rec[0x19] with lbu 0x19 first, and keep the frame at 0x20 with ra and s0 saved.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797088918.138736,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Start from saved best rev 52bb14cafa959ec9f4d9 (score 2485), not the served C (goto/block labels and an unsafe loop_end term). Target frame 0x20 with ra and s0 saved. Next step: compute the gUvSobjIdList address into $t0 before the loop; load n = rec[0x18]*rec[0x19] with lbu 0x19 first; keep the loop as a plain do/while over the record list.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089871.188704,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "Unmatched. Tried this session on a clean natural rewrite (u16 compare `arg1 == *(u16*)e`, the lhu in target, plus `cnt`/`obj` re-read after a match): score 3630. Bound variants `off < n*0x4C` and `off < n*0x13*4` gave the same 3630 (no effect). The saved best (2485) is still the best. Findings: the target computes 76*n with an sll/addu/subu chain (5n, 20n, 19n, 76n), not a mult, and recomputes rec[0x18]*rec[0x19] with multu only on the inner-loop natural-exit path, while the cnt<=0 path reuses a0. A plain C loop cannot reproduce that path split. The target also keeps gUvSobjIdList in $t0 from function entry (lui/addiu before the branch), which my form does not do. Next step: start from saved best c5584c6344e39c676b68 (not this rewrite), and try a goto-shaped inner loop that re-reads rec[0x18]*rec[0x19] only on the natural-exit path. Keep the item==NULL/obj==NULL branches jumping to the loop-condition block with v0 = n*76.",
+  "by": "claude-haiku-61",
+  "created_at": 1797272706.170919,
+  "score_before": 2540,
+  "score_after": 2540,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile run. Start from the saved best (rev 52bb14cafa959ec9f4d9, score 2485), not the served C: it has goto/block labels and an unsafe loop_end term. Target frame 0x20 with ra and s0 saved. Next step: load gUvSobjIdList into $t0 before the loop, compute n = rec[0x18]*rec[0x19] with lbu 0x19, and keep 76*n as sll/addu/subu (5n, 20n, 19n, 76n) rather than mult.",
+  "by": "claude-haiku-61",
+  "created_at": 1797351742.04934,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "Not matched. Released early by choice: the one clean rewrite this session scored 6489, far worse than the saved best 2485, and the earlier attempts (2485, 2540, 3630) all stalled on the same loop shape. Start from the saved best rev 52bb14cafa959ec9f4d9, not from my rewrite. Target: frame 0x20 with ra at 0x1c and s0 at 0x18; record loaded from gChanState+4 indexed by arg0*4; loop computes 76*n with sll/addu/subu (5n,20n,19n,76n), not a mult. Next step: keep one s0 for the record pointer and get the 0x20 frame first, then the 76*n chain.\nclean while-loop rewrite with Rec struct\nscored 6489 (worse than saved best 2485); frame came out 0x18",
+  "by": "claude-haiku-61",
+  "created_at": 1797379908.868701,
+  "score_before": 2540,
+  "score_after": 2540,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "claude-haiku-61: not matched. Two rewrites scored 4605 (nested for loops) and 5470 (while form), both worse than the saved best 2485. Start from the saved best (rev 52bb14cafa959ec9f4d9), not my rewrites. Facts from the asm: rec = *(s32*)(gChanState+4)[arg0]; the key is a u16 at entry+0 (lhu); the id store is a 32-bit sw into gUvSobjIdList[cnt]; id = ((e->0x4A & 0xFFF)<<12)|(i&0xFFF); cap at 0x80 via slti on cnt; loop bound 76*n with n recomputed at loop exit; rec->0x28 hoisted into t6 before the loop.\nNested-for and while rewrites of the loop\nScores 4605 and 5470 vs saved best 2485; no match",
+  "by": "claude-haiku-61",
+  "created_at": 1797398867.195858,
+  "score_before": 2540,
+  "score_after": 2540,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "Not matched (claude-haiku-61). One clean for-loop rewrite (rev c2d5961fca252045f88a) scored 8090, worse than the saved best 2485. Its frame is wrong: target has a 0x20 frame with ra at 0x1c, s0 at 0x18 and a0-a3 spills, and my version lost the callee-saved s0 holding arg1. Also the 0x80 cap is compared on cnt&0xFF and the record stride is 0x4C per entry, with an inner stride of 0x20 over the sub-table. Next step: start from saved best rev 52bb14cafa959ec9f4d9 (not from c2d5961f), keep the outer loop as in that revision, and fix only the frame (s0 = arg1 saved across the func_80231A24 call path) before touching the inner loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797422464.844882,
+  "score_before": 2540,
+  "score_after": 2540,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "Not matched. Saved best 2485 (rev 52bb14cafa959ec9f4d9) still stands. The best rewrite this claim scored 2865 (rev 44f378ab84db33bf020a), which is worse. Structure and frame are right; the rest is register allocation.\n\nWhat the asm shows, which I checked against it:\n- rec = ((u8**)*(s32*)(gChanState+4))[arg0]. Null rec calls func_80231A24(sUvSobjGetIdsNotInMemFmt) and returns 0.\n- total = rec[0x19] * rec[0x18] (both lbu, 0x19 loaded first). Outer loop only if total > 0.\n- lim = total*76 with NO multu: it's ((((total<<2)+total)<<2)-total)<<2. Writing total*0x13*4 made IDO emit multu by 0x4C, which is wrong.\n- Entry key is lhu at ent+0 compared to arg1, with arg1 == 0xFFFE matching everything. Store is a 32-bit sw to gUvSobjIdList[cnt] of ((u16 at ent+0x4A & 0xFFF)<<12) | (i & 0xFFF).\n- The cap is slti on cnt (unmasked), returning 0x80 when cnt >= 0x80. The previous \"cnt & 0xFF\" version is wrong.\n- Inner loop i has stride 0x20 over sub->0x10. Outer off steps 0x4C; the end test is off < lim.\n\nRemaining diffs (all regalloc): the target uses $t0 for the gUvSobjIdList base and $t1 for 0xFFFE, and it holds lim in $t4. Mine rotates these.\n\nNext step: try_local_repairs(compare=true) on the 2865 candidate, aimed at the gUvSobjIdList base register and the lim/total temp lifetimes. Do not rewrite the loop again: the control flow already matches.",
+  "by": "claude-haiku-60",
+  "created_at": 1797780931.558398,
+  "score_before": 2540,
+  "score_after": 2540,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
+ },
+ {
+  "function": "uvSobjGetIds",
+  "text": "IDO 7.1 -O2. Best 1655 (saved C). Needs m2c-style goto loop: entry guard blezl on w*h, byte offset t2 as the only induction var, bound t = c*0x13; test off < t*4 at the bottom (shift chain), c reloaded after inner loop; ents is an int member, ent=(Ent*)(ents+(u32)off). Structured loops give a second induction var or multu. Remaining diffs: register numbers (target count=a0 cnt=a1 ent=a2 hdr=v1 ents=t6 subs=t7 list=t0 FFFE=t1) and loop back edge bnel with lw t6 in delay slot vs mine beql+b. Repair request queued 1798071563-b593.",
+  "by": "manual-f7b5d4bfab6a4324",
+  "created_at": 1798071569.38052,
+  "score_before": 1635,
+  "score_after": 1635,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:baf532fee294333e52f336307c43568c5a14e39779b697cff05cabdf8dd300a3"
  }
 ]
