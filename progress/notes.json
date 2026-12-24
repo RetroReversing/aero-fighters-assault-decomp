@@ -9902,15 +9902,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c282255386215f5721cc7405178548b0586110f9fad144036729f639f31559f"
  },
  {
-  "function": "func_80208E78",
-  "text": "Not matched. Frame insight: target is 8-byte frame, prologue stores a1,a2,a3 to 0xC/0x10/0x14 (caller home slots) before the arg0 sign test; the va-list start is sp+0x10 (aligned sp+0x13 & -4). Best fit is prototype `s32 f(s32 arg0, s32 arg1, ...)` with ap=(s32)&arg1+4, mask read from arg1 (revision 3a7a33c85bcc084f8bc2, score 9490). That has the right spill offsets, but IDO emits extra `move $a2,$sp; addiu` and a different spill order. Four-explicit-param variants with &arg2 (revision cd60d35ca83acec4e5ea, 6013) put spills at sp+4/8/C, wrong. Target also has `sll $t6,$a0,0` before `bgez`, which my C does not reproduce (casts (s16)/(u32) tried, no gain). Body: per-bit blocks each do aligned ap, store via pointer loaded from ap, ap=+4; the final bit 0x100 has no extra block. Next step: try the variadic prototype with the body written as the target's ladder (each block: v0=(ap+3)&~3; store *(*v0) = value; v0+=4), and try a cast on arg0 that produces the sll t6 copy.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796651755.112149,
-  "score_before": 7890,
-  "score_after": 6013,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
- },
- {
   "function": "__osPfsDeclearPage",
   "text": "Not matched. Best candidate b6dd61906301376631f9 scores 4401 (rewritten body: sp54 loop zeroing via sb stores, `s32 i` loop counter, `u16 *p` scans, sp78 scalar). Remaining big issue: frame is 0x90, target is 0x80 (target arg4 read at 0x93(sp), a3 home at 0x8C, saved regs s0..s7/fp/ra at 0x18..0x3C, array sp54 at 0x54..0x73, end marker sp74 at 0x74, sp78 at 0x78). Saved-register order also differs (target saves s4 at 0x28 and s6 at 0x30 with fp at 0x38, so s-register assignment differs). Tried: removing unused locals and shrinking the array to 6 entries (no frame change). Next step: find the local layout that produces a 0x80 frame, e.g. declare sp74 as a separate scalar after the array, and check whether the extra 0x10 comes from the byte-zero loop or from sp78; then fix the s-register order (s3 for the first scan counter, s4 for the constant 3).",
   "by": "api-claude-haiku-5-5-20",
@@ -19800,14 +19791,6 @@
   "score_after": 642
  },
  {
-  "function": "func_80208E78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Target is a variadic va-list writer: it spills a1..a3 to caller home slots, reads a bit-mask from the first arg (low bits select 16-bit/8-bit stores), and walks the va pointer with (ap+3)&~3 alignment. The current saved candidate (364eca8c77841a5eab00, best 3031) is a messy m2c draft with bogus `temp_v0` uses before assignment and a `__repair_home1` hack; it should be rewritten from scratch rather than patched. Next step: write a clean prototype `s32 f(s32 arg0, s32 arg1, ...)` using a local `va_list`-style cursor starting at (s32)&arg1+4 aligned, then compare the first mismatch in the prologue spill order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695738.3420448,
-  "score_before": 3031,
-  "score_after": 3031
- },
- {
   "function": "__osPfsDeclearPage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. Target frame is 0x80 with saved regs s0-s7/fp/ra at 0x18..0x3C, a3 home at 0x8C, a0 home at 0x80, arg4 read at 0x93(sp). Best saved candidate (score 2806, 36 attempts) still uses a 0x90-ish frame: the sp54 zeroing loop and the stack layout (sp54 at 0x54, sp78 at 0x78) are the main mismatch. Next step: fix the local array/scalar offsets first (sp54 at 0x54, sp78 at 0x78, end marker at 0x74) by declaration order, then the saved-register order, before touching the loop bodies.",
   "by": "api-claude-haiku-5-5-20",
@@ -27334,14 +27317,6 @@
   "created_at": 1796788394.3035169,
   "score_before": 642,
   "score_after": 642
- },
- {
-  "function": "func_80208E78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session budget nearly used. Target is a variadic writer: 8-byte frame, a1..a3 spilled to caller home slots 0xC/0x10/0x14, arg0 sign test selects the table (D_8024E710 +0x24 vs +0x1C). Saved best 3031 (revision 364eca8c77841a5eab00 is the messy draft). Earlier agent's best fit is prototype s32 f(s32 arg0, s32 arg1, ...) with ap=&arg1+4 and the mask read from arg1 (revision 3a7a33c85bcc084f8bc2, score 9490 in its notes, so check the saved best first). Next step: rewrite cleanly with the variadic prototype and compile from the saved best.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796788399.2584581,
-  "score_before": 3031,
-  "score_after": 3031
  },
  {
   "function": "__osPfsDeclearPage",
@@ -35754,14 +35729,6 @@
   "score_before": 642,
   "score_after": 642,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c282255386215f5721cc7405178548b0586110f9fad144036729f639f31559f"
- },
- {
-  "function": "func_80208E78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Target is a variadic writer (per prior handoff): spills a1..a3 to caller home slots, reads a bit mask from arg0, walks the va pointer with (ap+3)&~3. The saved draft (rev 364eca8c77841a5eab00) is messy m2c output with invalid references (D_8024E710 undefined in header, temp_v0 used before set). Next step: rewrite cleanly from the assembly with a plain va-style pointer walk (s32 *ap = &arg1) and check the mask-bit branch order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814917.266712,
-  "score_before": 3031,
-  "score_after": 3031
  },
  {
   "function": "__osPfsDeclearPage",
@@ -46261,15 +46228,6 @@
   "score_after": 642
  },
  {
-  "function": "func_80208E78",
-  "text": "Rewrote as clean variadic-style writer: ap=(s32)&arg2, per field p=(ap+3)&~3; dst=*(s8**)p; ap=p+4; store from v1+off (v1 = base(arg0 sign-selects 0x24/0x1C of *D_8024E710, index bits 16..30) + (arg0&0xFFFF)*16). Best 5914 at rev b99ce35ad0527786f578 (saved best 3031 is messy draft). Remaining diff: the frame. Target has addiu sp,-8 prologue and stores a1/a2/a3 to 0xC/0x10/0x14 (caller home slots). Ours has no frame and stores to 4/8/0xC. Adding address-taken locals (&arg1, &arg3) helped (8915->5914) but a pad/loc local variant made no change in compile_variants. Next step: find a way to force an 8-byte frame with arg homes at +8..+0x14 (e.g. address-taken locals of size 4 or a struct, or take &arg0 without storing it), then fix branch orientation (target bgez to the 0x1C path) and the register order of lui t7 / t6 base loads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796843847.119636,
-  "score_before": 4146,
-  "score_after": 4146,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
- },
- {
   "function": "applyMusicTrackVolume",
   "text": "Best this claim: rev 3058bea6f679560fe8af (score 1095): frame now 0x40 (single local f32 sp18[10] gives the right frame; an extra scalar local f makes it 0x48). Remaining: IDO emits 'move $a2,$a0' and loads arg0 via a2 (target uses a0 directly, lw t6,0x4c(a0)); the 7-word copy is ordered as lw at/sw at with t0 pairs, and target does the D_8032AA74 reload before the sp18 index. Tried: arg0 as s32*, extra call before copy (2290), local s16 *p (frame back to 0x48, 1147). Next step: find a spelling that keeps arg0 in a0 with no move (e.g. compute the first call argument inline, or copy the arg0 field in a separate statement) while keeping the single-array frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -50848,14 +50806,6 @@
   "score_after": 592
  },
  {
-  "function": "func_80208E78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping to stay within context budget. No compile on this claim. Start from the best recorded attempt (rev b99ce35ad0527786f578, score 5914), not the machine draft (rev 364eca8c77841a5eab00, which has undefined D_8024E710 and messy casts). Next step: compile b99ce35ad0527786f578 once, then fix the frame (target has an addiu sp,-8 prologue, and stores a1/a2/a3 into caller home slots 0xC/0x10/0x14).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855282.6606982,
-  "score_before": 3031,
-  "score_after": 3031
- },
- {
   "function": "__osPfsDeclearPage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping to stay within context budget. No compile on this claim. Start from the saved best (rev b6dd61906301376631f9, score 4401), not the machine draft. Its frame is 0x90 vs target 0x80: remove one 0x10 of locals (candidates: the a3 home, the arg4 read at 0x93(sp), the sp74 end marker, or the sp78 scalar). Next step: compile the saved best once, then drop one local and check the frame and the sp54 array offsets.",
   "by": "api-claude-haiku-5-5-20",
@@ -54493,15 +54443,6 @@
   "created_at": 1796870197.1800041,
   "score_before": 592,
   "score_after": 592
- },
- {
-  "function": "func_80208E78",
-  "text": "Best current C: rev e312cfed5d05723e4a13 (score 3335): reads like va_arg-style writer. Mask in arg1 (address-taken via `s32 *home1=&arg1`), ap=(s32)&arg2, each field: d=*(u8**)((ap+3)&~3); ap=((ap+3)&~3)+4; store halfword v1+{0,2,4,8,0xA} or byte v1+{0xC..0xF}. arg0<0 selects table offset 0x24, else 0x1C of *D_8024E710. Remaining diff: target has a real 8-byte frame (addiu sp,-8; stores a1/a2/a3 to 0xC/0x10/0x14), mine has no frame (stores at 4/8/0xC). Tried and failed: dummy locals (s32 pad, pad[2], s8 buf[8], address-taken local): optimized away, no frame change; homing arg0 too (3995). Next step: find what makes IDO allocate an 8-byte frame in a leaf (perhaps a local whose address is really used, or a different arg type for arg0), then compare the register lines.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796870292.2976918,
-  "score_before": 4146,
-  "score_after": 3335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
  },
  {
   "function": "__osPfsDeclearPage",
@@ -63645,14 +63586,6 @@
   "score_after": 592
  },
  {
-  "function": "func_80208E78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session effort budget; released unworked. Best recorded is rev e312cfed5d05723e4a13 (score 3335), not the current candidate (which is messy). Target is a va_arg-style field writer: mask in arg1, ap=&arg2, each field reads a pointer from the aligned va slot and stores a halfword or byte from the record at v1 plus offsets 0,2,4,8,0xA (halfwords) and 0xC..0xF (bytes). Remaining diff: the target has a real 8-byte frame (addiu sp,-8; stores of a1/a2/a3). Next step: compile e312cfed5d05723e4a13 once, then fix the frame size and spill of arg1 before register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009823.5596611,
-  "score_before": 3031,
-  "score_after": 3031
- },
- {
   "function": "__osPackEepWriteData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session effort budget; released unworked. Best under own profile: rev 6342 (see handoff). Sibling of __osPackEepReadData. At -O1 a draft scored 5179. Next step: write a fresh own-C draft from the assembly (4-byte clear loop over the 0x285F80 table, 8-byte copy from arg1 into the frame buffer at offset 0xC, 0xFE tail, header bytes 0xA,1,5,arg0), then try_compiler at -O1 flags first.",
   "by": "api-claude-haiku-5-5-20",
@@ -66933,14 +66866,6 @@
   "score_after": 3053
  },
  {
-  "function": "func_80208E78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached); no compile on this claim. Best recorded is rev e312cfed5d05723e4a13 (score 3335, lower is better) per handoff. Next step: compile e312cfed5d05723e4a13 once, then fix the 8-byte frame (addiu sp,-8; stores of a1/a2 into the home slots) before register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797019287.912514,
-  "score_before": 3031,
-  "score_after": 3031
- },
- {
   "function": "__osPackEepWriteData",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile on this claim; stopping for session budget. Sibling of __osPackEepReadData. Saved C is an m2c draft (sp is u8[256], loop counter at 4(sp), 4-byte clear loop over gEepPifCmdBuffer, 8-byte copy from arg1 into the frame at offset 0xC). Earlier -O1 draft scored 5179; own-profile best 6342 (lower is better). Next step: fresh C from the target asm; try_compiler at ido-7.1 -O1 flags first.",
   "by": "api-claude-haiku-5-5-20",
@@ -67345,14 +67270,6 @@
   "created_at": 1797021347.7813709,
   "score_before": 592,
   "score_after": 592
- },
- {
-  "function": "func_80208E78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Start from the recorded best rev e312cfed5d05723e4a13 (score 3335, lower is better), not the current messy candidate. Next step: compile it once, then fix the 8-byte frame (addiu sp,-8; stores of a1/a2 into the home slots) before register order. Target is a va_arg-style field writer: mask in arg1, ap=&arg2, each field reads a pointer from the aligned va slot and stores a halfword or byte from the record at v1.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797021743.752613,
-  "score_before": 3031,
-  "score_after": 3031
  },
  {
   "function": "__osPackEepWriteData",
@@ -77399,15 +77316,6 @@
   "score_after": 592
  },
  {
-  "function": "func_80208E78",
-  "text": "Target is a vararg-style field writer: prologue addiu sp,-8; sw a1/a2/a3 to 0xC/0x10/0x14(sp) (arg1 at 0xC, arg2 char at 0x13, arg3 at 0x14); ap starts at sp+0x10; each flag bit in a1 pops a word pointer (round-up ap to 4, ap+=4) and copies a s16/u8 from a src base (chosen by arg0 sign: gChanState+0x24 vs +0x1C table index (arg0>>16 &0x7FFF)*4, plus (arg0&0xFFFF)*16). Attempts: clean rewrite with &arg2 and h1=&arg1/h3=&arg3 forcing spills scored 7910 (saved best 3031 from messy earlier candidate with undefined temp_v0 use). Mismatches: arg spill stores not placed at prologue correctly (IDO emits sw a3 first, then addiu a3,zero,-4 mask), and the src table load order (lw of 0x24/0x1C) differs. Next step: write the two if-branches fully inline (each computing var_v1 separately like the original, as in saved_best) and force the spill order with arg3 address taken before arg1; or try compiler_experiments on the 7910 candidate revision 4a3b23e2b3db42441195.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077887.9827359,
-  "score_before": 3335,
-  "score_after": 3335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
- },
- {
   "function": "__osPfsDeclearPage",
   "text": "Judged this session: compiled the claim's current C (rev ef0a629e34584cd77de4, score 4581), a cleaned-up version with sp54[2] local and the loop rewritten with break. Still worse than saved best 2806. Mismatch: target frame 0x80 vs ours 0x68; target spills a0 to 0x80(sp), a2 to 0x? and a3 to 0x8c(sp), reads arg4 from 0x93(sp) (the u8 arg4 spilled at its home byte); ours spills a2 to 0x70 and a3 to 0x74. Target allocation: s4=arg4, fp=a1 (arg1 u16*), s7=a2, s6=end limit 0x80, t0=var_t0; ours swapped fp/s7 (fp=a0). Next step: start from saved best (rev b6dd61906301376631f9) and enlarge the frame by adding a 0x18 bytes of locals (sp54 plus a spilled arg4 byte local) so the spill slots match 0x80/0x8c/0x93 before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -83618,15 +83526,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c282255386215f5721cc7405178548b0586110f9fad144036729f639f31559f"
  },
  {
-  "function": "func_80208E78",
-  "text": "Not matched. Target is a va_list-style field writer: prologue addiu sp,-8 and stores of a1/a2/a3 to 0xC/0x10/0x14(sp) (so arg1, arg2, arg3 are all address-taken). Ap starts at (&arg2)&~3 (sp+0x10) for the first bit, then (ap+3)&~3 before each later bit, pops a word pointer, ap+=4. Base is **(gChanState+0x24 or +0x1C table + idx*4) + (arg0&0xFFFF)*16, branch on arg0<0. Best judged this session: revision bfa0d35982660ded2127, score 5362 (58% match; the 3031 saved best is from another source). Failed: removing the odd &arg-based chain gave 15850. Address-taking arg1/arg3 via s32 *home pointers fixed the spill order partly. Remaining: frame still differs (candidate lacks the addiu sp,-8 prologue and the stores land at 4/8/0xC), and register allocation of gChanState base (target t7, mine t6). Next step: make arg2 a real stack home at 0x13 (e.g. take &arg2 before arg1 use) so the frame is 8 bytes, then fix register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089445.2597172,
-  "score_before": 3335,
-  "score_after": 3335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
- },
- {
   "function": "audioThreadLoop",
   "text": "Not matched. Saved best remains 138 (91f5a353f21a4cbc4e54). Judged this session: a clean rewrite without the repair junk (single s32 arg0, no unused f32, s16 switch on *(s16*)sp54, direct field loads) scores 2344 (revision b77962afedc48e2424fc). Target stores a0 to its caller-side home at 0x60($sp) (so the incoming a0 spill is present), frame 0x60, sp48[3] at 0x48 and sp54 at 0x54. Ours puts sp48 at 0x50 and sp54 at 0x4c, so the local ordering is inverted: sp48 must sit below sp54 with the a0 home stored. Also the target uses gSysCtx in a0 and gAudioCmdMesgQueue in a2 for the func_8022CA14 call, and the loop keeps D_8025B8C0 in s7 and gAudioPoolBufs in s6. Next step: keep the 2-param signature (arg0 plus unused f32, which produced the a0 home in the 138 candidate) and try declaring sp48 before sp54 with an explicit pad local so sp54 lands at 0x54 and sp48 at 0x48; then fix the switch to use s16 temp loaded before the do-loop body so lh targets $v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -89432,15 +89331,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c282255386215f5721cc7405178548b0586110f9fad144036729f639f31559f"
  },
  {
-  "function": "func_80208E78",
-  "text": "No match. Saved best stays 2904 (messy m2c-style draft, rev 34b604d056d034064fbf). Clean rewrites scored worse: rev 370b79c32c0e2cac2f01 (9370; ap=(s32)&arg2, per field p=(ap+3)&~3, flags from arg1) and rev ff468c4db6b57e685167 (9208; flags via s32 *home=&arg1). A variadic prototype `s32 f(s32, ...)` test (rev 2ee204bc93a8d9145964) was a truncated stub (41 insns), so it says nothing about the arg-spill layout. Target facts: prologue addiu sp,-8; sw a1/a2/a3 to 0xC/0x10/0x14(sp); flag word read from 0xC(sp); ap starts at sp+0x13 (low byte of a2's word) and the first field uses (ap & ~3); later fields use (ap+3)&~3 then +4; base = *(u8**)(*(s32*)(gChanState+0x24 or +0x1C) + ((arg0 & 0x7FFF0000)>>16)*4) + (arg0&0xFFFF)*16, with the sign of arg0 choosing the table. Next step: write the full variadic body first (all eight flag branches, all 0x2-byte and byte stores), compile it once, and only then look at the arg-spill layout.",
-  "by": "claude-haiku-61",
-  "created_at": 1797274861.639798,
-  "score_before": 3335,
-  "score_after": 3335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
- },
- {
   "function": "__osPfsDeclearPage",
   "text": "Not matched. Compiled a simplified rewrite (plain sp54[2] zeroing, break-based scan): scored 4581, worse than saved best 2776. Its frame is 0x68 vs target 0x80, and the spills are in the wrong slots (target a0 at 0x80, a3 at 0x8c, arg4 lbu from 0x93; ours from 0x7b). Saved regs order also differs (target s4 at 0x28, ours s6 at 0x30). Next step: start from saved best 2776, not this candidate. Frame needs 16 more bytes: the target's arg slots sit above the frame at 0x80+, so the locals sp54/sp78 probably need to be larger (e.g. sp54 spanning 0x54..0x74 plus a separate end-marker word at 0x74 and sp78 at 0x78). Try a 0x80 frame by adding a dummy s32 local before sp54 and check the frame size first.",
   "by": "claude-haiku-61",
@@ -94180,15 +94070,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c282255386215f5721cc7405178548b0586110f9fad144036729f639f31559f"
  },
  {
-  "function": "func_80208E78",
-  "text": "Not matched. Saved best stays 2904 (m2c-style draft, rev 34b604d0). Best clean attempt 6185 (rev b2b5b0b4). Findings: the target is a variadic-style writer. Prologue spills a1, a2 and a3 to 0xc/0x10/0x14 (so the prototype must be `s32 f(s32 arg0, s32 arg1, ...)`, not fixed args; with fixed s32/s8 params the a2/a3 spills go missing and the score is 11495). ap starts at sp+0x10 = &arg1+4. The arg0 sign branch loads gChanState+0x24 (negative arg0) or +0x1C (positive), and both branches compute src fully before merging, which the candidate matches. Remaining diffs are register allocation (the target loads gChanState into t7 and uses t8/t9 for the index) and the ap round-up: the target's first step is `addiu t8,sp,0x13; and` (a char slot at 0x13), not the `(ap+3)&~3` form I used. Tried: fixed-arg prototype (11495), variadic with ap temporaries (7980, 6185). Next step: keep the variadic prototype and try to reproduce the first-step `&~3` on the 0x13 char address (e.g. a char local at the vararg slot), then fix the gChanState load register order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797353278.578263,
-  "score_before": 3335,
-  "score_after": 3335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
- },
- {
   "function": "__osPfsDeclearPage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; no compile was run on it. Start from the saved best (2776), not the simplified rewrite in the claim notes (that scored 4581, frame 0x68 vs target 0x80). Target: addiu sp,-0x80; a0 spilled at 0x80(sp), a3 at 0x8c(sp); arg4 is read as lbu from 0x93(sp); s0-s7, fp, ra saved at 0x18-0x3c. Next step: fix the 0x80 frame by sizing the local array and spill slots before touching the loop body.",
   "by": "claude-haiku-61",
@@ -96229,14 +96110,6 @@
   "score_before": 592,
   "score_after": 592,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c282255386215f5721cc7405178548b0586110f9fad144036729f639f31559f"
- },
- {
-  "function": "func_80208E78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released with no compile by me. The variadic-style writer's prologue spills (a1/a2/a3 at 0xc/0x10/0x14) and the ap cursor are the open issues. The saved draft (rev 34b604d0, score 2904) is the starting point. Next step: check the arg-spill layout with the variadic prototype `s32 f(s32, s32, ...)` before rewriting the field loop.",
-  "by": "claude-haiku-61",
-  "created_at": 1797381300.805835,
-  "score_before": 2904,
-  "score_after": 2904
  },
  {
   "function": "__osPfsDeclearPage",
@@ -100275,15 +100148,6 @@
   "score_before": 592,
   "score_after": 592,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c282255386215f5721cc7405178548b0586110f9fad144036729f639f31559f"
- },
- {
-  "function": "func_80208E78",
-  "text": "Not matched; saved best stays 2904 (rev 34b604d0). I compiled one stub (12450) to test the variadic prototype; it is not a usable starting point, so disregard it. Why I'm releasing: the target is a variadic-style writer with prologue spills of a1/a2/a3 at 0xc/0x10/0x14, a bit-test loop over the 9 flag bits (0x1..0x100) that reads 'addiu $t8,$sp,0x13' (the big-endian low byte of an s8 arg2 slot), and aligned cursor advances ('addiu $t4,$v0,3' then '& ~3', +4) with lw/sh and lw/sb stores. My rewrite without the bit-loop body doesn't reproduce those 128 instructions. Next step: rebuild the full control flow from get_assembly page 52.. before tuning: a char* cursor starting at &arg1, the 9 if-blocks with (cursor+3)&~3 reads, and the arg2 byte via (u8*)&arg2+3.",
-  "by": "claude-haiku-61",
-  "created_at": 1797399714.99561,
-  "score_before": 3335,
-  "score_after": 3335,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
  },
  {
   "function": "__osPfsDeclearPage",
@@ -105977,15 +105841,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c282255386215f5721cc7405178548b0586110f9fad144036729f639f31559f"
  },
  {
-  "function": "func_80208E78",
-  "text": "Session 4 (claude-haiku-61): recompiled the saved draft (ido-7.1): score 2904 (77.3%), no better in 1 compile; not matched. Why I'm releasing now: the draft is structurally wrong, not just off by registers. Target frame is 8 bytes, a1/a2/a3 spilled at 0xc/0x10/0x14 (caller area), and the flag test reads the big-endian low byte at 0x13 (arg2 slot, u8 bits 0x1..0x100 across two words), while the draft uses a 0x28 frame and a separate `&arg2` cursor mixed with s8 arg2. A correct version needs the variadic cursor starting at the a1 home (s32 cursor = aligned (&arg1)) and the flag word taken from the arg2 slot, which I did not get to test. Next step: rewrite from the asm with `s32 arg1, s32 arg2, s32 arg3` (no s8 arg2) and a cursor from &arg1, then check the prologue is `addiu sp,-8`.",
-  "by": "claude-haiku-61",
-  "created_at": 1797424120.03049,
-  "score_before": 3335,
-  "score_after": 2904,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
- },
- {
   "function": "__osPfsDeclearPage",
   "text": "Session (claude-haiku-61): rewrote the candidate from the target asm. Scored 4336 (saved best 2776, still the start point). The frame layout and control flow are now correct: s32 sp54[8] at 0x54 (the old sp54[2] was wrong), sp78 at 0x78, arg4 is the u8 at 0x93 (s4), arg5 at 0x94 (s2), arg6 at 0x98, arg3 spilled at 0x8c, arg0 spilled at 0x80. Remaining mismatch is register allocation: target keeps arg1 in fp and reloads arg0 from 0x80 for the __osClearPage calls and the arg0->0x60 read. Mine keeps arg0 in fp, and the 9 live values in loops force one of them to the stack. Why I am stopping: I have one no-improvement compile on this revision, and I could not find a source change that moves the arg0 spill without guessing. Next step: make arg0 the spilled value (for example, use arg0 only in the else branch and the calls, and keep arg1 as the most-used pointer), then check the s4/s5 and s6/s7 swap.",
   "by": "claude-haiku-61",
@@ -108225,14 +108080,6 @@
   "score_before": 592,
   "score_after": 592,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c282255386215f5721cc7405178548b0586110f9fad144036729f639f31559f"
- },
- {
-  "function": "func_80208E78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Released without a compile, so no new evidence. The saved draft (rev 34b604d0, score 2904) is m2c output with broken repair scaffolding (undefined temps, `arg0_in = 0`, `__repair_home1` on arg1). Start from the target assembly, not the draft. The target is a variadic-style writer: spills a1/a2/a3 at 0xc/0x10/0x14, then a bit-test loop over flag bits 0x1..0x100 that reads the big-endian low byte at 0x13. Next step: write a clean version with an explicit va-style cursor and compile the prologue spill layout first.",
-  "by": "claude-haiku-60",
-  "created_at": 1797783467.854144,
-  "score_before": 2904,
-  "score_after": 2904
  },
  {
   "function": "__osPfsDeclearPage",
@@ -132516,5 +132363,167 @@
   "score_before": 516,
   "score_after": 503,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:4a061cd7c3dd6c1ee1e4ccf714809548fc548d18ce953166655661aef888b38b"
+ },
+ {
+  "function": "func_80208E78",
+  "text": "Not matched. Frame insight: target is 8-byte frame, prologue stores a1,a2,a3 to 0xC/0x10/0x14 (caller home slots) before the arg0 sign test; the va-list start is sp+0x10 (aligned sp+0x13 & -4). Best fit is prototype `s32 f(s32 arg0, s32 arg1, ...)` with ap=(s32)&arg1+4, mask read from arg1 (revision 3a7a33c85bcc084f8bc2, score 9490). That has the right spill offsets, but IDO emits extra `move $a2,$sp; addiu` and a different spill order. Four-explicit-param variants with &arg2 (revision cd60d35ca83acec4e5ea, 6013) put spills at sp+4/8/C, wrong. Target also has `sll $t6,$a0,0` before `bgez`, which my C does not reproduce (casts (s16)/(u32) tried, no gain). Body: per-bit blocks each do aligned ap, store via pointer loaded from ap, ap=+4; the final bit 0x100 has no extra block. Next step: try the variadic prototype with the body written as the target's ladder (each block: v0=(ap+3)&~3; store *(*v0) = value; v0+=4), and try a cast on arg0 that produces the sll t6 copy.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796651755.112149,
+  "score_before": 7890,
+  "score_after": 6013,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
+ },
+ {
+  "function": "func_80208E78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Target is a variadic va-list writer: it spills a1..a3 to caller home slots, reads a bit-mask from the first arg (low bits select 16-bit/8-bit stores), and walks the va pointer with (ap+3)&~3 alignment. The current saved candidate (364eca8c77841a5eab00, best 3031) is a messy m2c draft with bogus `temp_v0` uses before assignment and a `__repair_home1` hack; it should be rewritten from scratch rather than patched. Next step: write a clean prototype `s32 f(s32 arg0, s32 arg1, ...)` using a local `va_list`-style cursor starting at (s32)&arg1+4 aligned, then compare the first mismatch in the prologue spill order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695738.3420448,
+  "score_before": 3031,
+  "score_after": 3031
+ },
+ {
+  "function": "func_80208E78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session budget nearly used. Target is a variadic writer: 8-byte frame, a1..a3 spilled to caller home slots 0xC/0x10/0x14, arg0 sign test selects the table (D_8024E710 +0x24 vs +0x1C). Saved best 3031 (revision 364eca8c77841a5eab00 is the messy draft). Earlier agent's best fit is prototype s32 f(s32 arg0, s32 arg1, ...) with ap=&arg1+4 and the mask read from arg1 (revision 3a7a33c85bcc084f8bc2, score 9490 in its notes, so check the saved best first). Next step: rewrite cleanly with the variadic prototype and compile from the saved best.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796788399.2584581,
+  "score_before": 3031,
+  "score_after": 3031
+ },
+ {
+  "function": "func_80208E78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session budget nearly used). Target is a variadic writer (per prior handoff): spills a1..a3 to caller home slots, reads a bit mask from arg0, walks the va pointer with (ap+3)&~3. The saved draft (rev 364eca8c77841a5eab00) is messy m2c output with invalid references (D_8024E710 undefined in header, temp_v0 used before set). Next step: rewrite cleanly from the assembly with a plain va-style pointer walk (s32 *ap = &arg1) and check the mask-bit branch order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814917.266712,
+  "score_before": 3031,
+  "score_after": 3031
+ },
+ {
+  "function": "func_80208E78",
+  "text": "Rewrote as clean variadic-style writer: ap=(s32)&arg2, per field p=(ap+3)&~3; dst=*(s8**)p; ap=p+4; store from v1+off (v1 = base(arg0 sign-selects 0x24/0x1C of *D_8024E710, index bits 16..30) + (arg0&0xFFFF)*16). Best 5914 at rev b99ce35ad0527786f578 (saved best 3031 is messy draft). Remaining diff: the frame. Target has addiu sp,-8 prologue and stores a1/a2/a3 to 0xC/0x10/0x14 (caller home slots). Ours has no frame and stores to 4/8/0xC. Adding address-taken locals (&arg1, &arg3) helped (8915->5914) but a pad/loc local variant made no change in compile_variants. Next step: find a way to force an 8-byte frame with arg homes at +8..+0x14 (e.g. address-taken locals of size 4 or a struct, or take &arg0 without storing it), then fix branch orientation (target bgez to the 0x1C path) and the register order of lui t7 / t6 base loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843847.119636,
+  "score_before": 4146,
+  "score_after": 4146,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
+ },
+ {
+  "function": "func_80208E78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping to stay within context budget. No compile on this claim. Start from the best recorded attempt (rev b99ce35ad0527786f578, score 5914), not the machine draft (rev 364eca8c77841a5eab00, which has undefined D_8024E710 and messy casts). Next step: compile b99ce35ad0527786f578 once, then fix the frame (target has an addiu sp,-8 prologue, and stores a1/a2/a3 into caller home slots 0xC/0x10/0x14).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855282.6606982,
+  "score_before": 3031,
+  "score_after": 3031
+ },
+ {
+  "function": "func_80208E78",
+  "text": "Best current C: rev e312cfed5d05723e4a13 (score 3335): reads like va_arg-style writer. Mask in arg1 (address-taken via `s32 *home1=&arg1`), ap=(s32)&arg2, each field: d=*(u8**)((ap+3)&~3); ap=((ap+3)&~3)+4; store halfword v1+{0,2,4,8,0xA} or byte v1+{0xC..0xF}. arg0<0 selects table offset 0x24, else 0x1C of *D_8024E710. Remaining diff: target has a real 8-byte frame (addiu sp,-8; stores a1/a2/a3 to 0xC/0x10/0x14), mine has no frame (stores at 4/8/0xC). Tried and failed: dummy locals (s32 pad, pad[2], s8 buf[8], address-taken local): optimized away, no frame change; homing arg0 too (3995). Next step: find what makes IDO allocate an 8-byte frame in a leaf (perhaps a local whose address is really used, or a different arg type for arg0), then compare the register lines.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796870292.2976918,
+  "score_before": 4146,
+  "score_after": 3335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
+ },
+ {
+  "function": "func_80208E78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping for session effort budget; released unworked. Best recorded is rev e312cfed5d05723e4a13 (score 3335), not the current candidate (which is messy). Target is a va_arg-style field writer: mask in arg1, ap=&arg2, each field reads a pointer from the aligned va slot and stores a halfword or byte from the record at v1 plus offsets 0,2,4,8,0xA (halfwords) and 0xC..0xF (bytes). Remaining diff: the target has a real 8-byte frame (addiu sp,-8; stores of a1/a2/a3). Next step: compile e312cfed5d05723e4a13 once, then fix the frame size and spill of arg1 before register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009823.5596611,
+  "score_before": 3031,
+  "score_after": 3031
+ },
+ {
+  "function": "func_80208E78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached); no compile on this claim. Best recorded is rev e312cfed5d05723e4a13 (score 3335, lower is better) per handoff. Next step: compile e312cfed5d05723e4a13 once, then fix the 8-byte frame (addiu sp,-8; stores of a1/a2 into the home slots) before register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797019287.912514,
+  "score_before": 3031,
+  "score_after": 3031
+ },
+ {
+  "function": "func_80208E78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used. Start from the recorded best rev e312cfed5d05723e4a13 (score 3335, lower is better), not the current messy candidate. Next step: compile it once, then fix the 8-byte frame (addiu sp,-8; stores of a1/a2 into the home slots) before register order. Target is a va_arg-style field writer: mask in arg1, ap=&arg2, each field reads a pointer from the aligned va slot and stores a halfword or byte from the record at v1.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797021743.752613,
+  "score_before": 3031,
+  "score_after": 3031
+ },
+ {
+  "function": "func_80208E78",
+  "text": "Target is a vararg-style field writer: prologue addiu sp,-8; sw a1/a2/a3 to 0xC/0x10/0x14(sp) (arg1 at 0xC, arg2 char at 0x13, arg3 at 0x14); ap starts at sp+0x10; each flag bit in a1 pops a word pointer (round-up ap to 4, ap+=4) and copies a s16/u8 from a src base (chosen by arg0 sign: gChanState+0x24 vs +0x1C table index (arg0>>16 &0x7FFF)*4, plus (arg0&0xFFFF)*16). Attempts: clean rewrite with &arg2 and h1=&arg1/h3=&arg3 forcing spills scored 7910 (saved best 3031 from messy earlier candidate with undefined temp_v0 use). Mismatches: arg spill stores not placed at prologue correctly (IDO emits sw a3 first, then addiu a3,zero,-4 mask), and the src table load order (lw of 0x24/0x1C) differs. Next step: write the two if-branches fully inline (each computing var_v1 separately like the original, as in saved_best) and force the spill order with arg3 address taken before arg1; or try compiler_experiments on the 7910 candidate revision 4a3b23e2b3db42441195.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077887.9827359,
+  "score_before": 3335,
+  "score_after": 3335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
+ },
+ {
+  "function": "func_80208E78",
+  "text": "Not matched. Target is a va_list-style field writer: prologue addiu sp,-8 and stores of a1/a2/a3 to 0xC/0x10/0x14(sp) (so arg1, arg2, arg3 are all address-taken). Ap starts at (&arg2)&~3 (sp+0x10) for the first bit, then (ap+3)&~3 before each later bit, pops a word pointer, ap+=4. Base is **(gChanState+0x24 or +0x1C table + idx*4) + (arg0&0xFFFF)*16, branch on arg0<0. Best judged this session: revision bfa0d35982660ded2127, score 5362 (58% match; the 3031 saved best is from another source). Failed: removing the odd &arg-based chain gave 15850. Address-taking arg1/arg3 via s32 *home pointers fixed the spill order partly. Remaining: frame still differs (candidate lacks the addiu sp,-8 prologue and the stores land at 4/8/0xC), and register allocation of gChanState base (target t7, mine t6). Next step: make arg2 a real stack home at 0x13 (e.g. take &arg2 before arg1 use) so the frame is 8 bytes, then fix register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089445.2597172,
+  "score_before": 3335,
+  "score_after": 3335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
+ },
+ {
+  "function": "func_80208E78",
+  "text": "No match. Saved best stays 2904 (messy m2c-style draft, rev 34b604d056d034064fbf). Clean rewrites scored worse: rev 370b79c32c0e2cac2f01 (9370; ap=(s32)&arg2, per field p=(ap+3)&~3, flags from arg1) and rev ff468c4db6b57e685167 (9208; flags via s32 *home=&arg1). A variadic prototype `s32 f(s32, ...)` test (rev 2ee204bc93a8d9145964) was a truncated stub (41 insns), so it says nothing about the arg-spill layout. Target facts: prologue addiu sp,-8; sw a1/a2/a3 to 0xC/0x10/0x14(sp); flag word read from 0xC(sp); ap starts at sp+0x13 (low byte of a2's word) and the first field uses (ap & ~3); later fields use (ap+3)&~3 then +4; base = *(u8**)(*(s32*)(gChanState+0x24 or +0x1C) + ((arg0 & 0x7FFF0000)>>16)*4) + (arg0&0xFFFF)*16, with the sign of arg0 choosing the table. Next step: write the full variadic body first (all eight flag branches, all 0x2-byte and byte stores), compile it once, and only then look at the arg-spill layout.",
+  "by": "claude-haiku-61",
+  "created_at": 1797274861.639798,
+  "score_before": 3335,
+  "score_after": 3335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
+ },
+ {
+  "function": "func_80208E78",
+  "text": "Not matched. Saved best stays 2904 (m2c-style draft, rev 34b604d0). Best clean attempt 6185 (rev b2b5b0b4). Findings: the target is a variadic-style writer. Prologue spills a1, a2 and a3 to 0xc/0x10/0x14 (so the prototype must be `s32 f(s32 arg0, s32 arg1, ...)`, not fixed args; with fixed s32/s8 params the a2/a3 spills go missing and the score is 11495). ap starts at sp+0x10 = &arg1+4. The arg0 sign branch loads gChanState+0x24 (negative arg0) or +0x1C (positive), and both branches compute src fully before merging, which the candidate matches. Remaining diffs are register allocation (the target loads gChanState into t7 and uses t8/t9 for the index) and the ap round-up: the target's first step is `addiu t8,sp,0x13; and` (a char slot at 0x13), not the `(ap+3)&~3` form I used. Tried: fixed-arg prototype (11495), variadic with ap temporaries (7980, 6185). Next step: keep the variadic prototype and try to reproduce the first-step `&~3` on the 0x13 char address (e.g. a char local at the vararg slot), then fix the gChanState load register order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797353278.578263,
+  "score_before": 3335,
+  "score_after": 3335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
+ },
+ {
+  "function": "func_80208E78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released with no compile by me. The variadic-style writer's prologue spills (a1/a2/a3 at 0xc/0x10/0x14) and the ap cursor are the open issues. The saved draft (rev 34b604d0, score 2904) is the starting point. Next step: check the arg-spill layout with the variadic prototype `s32 f(s32, s32, ...)` before rewriting the field loop.",
+  "by": "claude-haiku-61",
+  "created_at": 1797381300.805835,
+  "score_before": 2904,
+  "score_after": 2904
+ },
+ {
+  "function": "func_80208E78",
+  "text": "Not matched; saved best stays 2904 (rev 34b604d0). I compiled one stub (12450) to test the variadic prototype; it is not a usable starting point, so disregard it. Why I'm releasing: the target is a variadic-style writer with prologue spills of a1/a2/a3 at 0xc/0x10/0x14, a bit-test loop over the 9 flag bits (0x1..0x100) that reads 'addiu $t8,$sp,0x13' (the big-endian low byte of an s8 arg2 slot), and aligned cursor advances ('addiu $t4,$v0,3' then '& ~3', +4) with lw/sh and lw/sb stores. My rewrite without the bit-loop body doesn't reproduce those 128 instructions. Next step: rebuild the full control flow from get_assembly page 52.. before tuning: a char* cursor starting at &arg1, the 9 if-blocks with (cursor+3)&~3 reads, and the arg2 byte via (u8*)&arg2+3.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399714.99561,
+  "score_before": 3335,
+  "score_after": 3335,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
+ },
+ {
+  "function": "func_80208E78",
+  "text": "Session 4 (claude-haiku-61): recompiled the saved draft (ido-7.1): score 2904 (77.3%), no better in 1 compile; not matched. Why I'm releasing now: the draft is structurally wrong, not just off by registers. Target frame is 8 bytes, a1/a2/a3 spilled at 0xc/0x10/0x14 (caller area), and the flag test reads the big-endian low byte at 0x13 (arg2 slot, u8 bits 0x1..0x100 across two words), while the draft uses a 0x28 frame and a separate `&arg2` cursor mixed with s8 arg2. A correct version needs the variadic cursor starting at the a1 home (s32 cursor = aligned (&arg1)) and the flag word taken from the arg2 slot, which I did not get to test. Next step: rewrite from the asm with `s32 arg1, s32 arg2, s32 arg3` (no s8 arg2) and a cursor from &arg1, then check the prologue is `addiu sp,-8`.",
+  "by": "claude-haiku-61",
+  "created_at": 1797424120.03049,
+  "score_before": 3335,
+  "score_after": 2904,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
+ },
+ {
+  "function": "func_80208E78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Released without a compile, so no new evidence. The saved draft (rev 34b604d0, score 2904) is m2c output with broken repair scaffolding (undefined temps, `arg0_in = 0`, `__repair_home1` on arg1). Start from the target assembly, not the draft. The target is a variadic-style writer: spills a1/a2/a3 at 0xc/0x10/0x14, then a bit-test loop over flag bits 0x1..0x100 that reads the big-endian low byte at 0x13. Next step: write a clean version with an explicit va-style cursor and compile the prologue spill layout first.",
+  "by": "claude-haiku-60",
+  "created_at": 1797783467.854144,
+  "score_before": 2904,
+  "score_after": 2904
+ },
+ {
+  "function": "func_80208E78",
+  "text": "Score 25 (recorded). It is a true varargs function f(u32 id, s32 mask, ...) with 9 mask-selected out-pointer stores. Best C is in the scratchpad file w1.c (aero-s67): hand va_arg as comma-form (ap=align; ap+=4; ap-4), id sign test as (id & 0x80000000), s32 return type with no return, and a trailing empty if (ap) {} that keeps the final cursor step alive. Only 5 temp-register rows remain in the 9th arm (target allocates the mask lw before the align temp). return ap puts the cursor in v1 (worse). Repair request 1798078964-209b.",
+  "by": "manual-548f59fd0f9d4180",
+  "created_at": 1798078969.536474,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
  }
 ]
