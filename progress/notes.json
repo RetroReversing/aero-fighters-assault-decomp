@@ -7879,15 +7879,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f78704754dcbb991d832ca58f0beb3e6d8bcac2261f5e848369eb36568b7fd0f"
  },
  {
-  "function": "updateFxTimers",
-  "text": "Best scored 2695 (saved; not matched). Current-revision 181dd9fc058846021051 scores 3960 with the `arg1 & 0xFF` form (the `arg1 != 0` form is 4180, worse). Declared return type must be s32 with `(s16)`-free returns for the prologue to match. Remaining mismatch: target return values are materialised as `sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero` (an s16 value routed through t4, shared across the 'return 0' exits), which our code folds to `move $v0,$zero`. Also the target loads D_8032BCD4 (the f32 constant) before the `if` join and uses the 0x3F800000 constant via lui $at+mtc1, and temp_v0 is s16-typed (lh $v0 then bne $a1,$v0 with a1=2, i.e. the `temp_v0 == 2` compares against a register holding the constant 2). Tried: `return (s16) 0/1` casts (no change, equal to 3960). Next step: write the return values through an s16 local (e.g. `s16 ret; ret = 0; return ret;` at each exit) to get the sll/sra/or chain, and declare temp_v0 as s16 to match `lh $v0,0x68`.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796638240.921351,
-  "score_before": 3800,
-  "score_after": 3800,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
- },
- {
   "function": "initStageSessionB",
   "text": "Best score 45 (99.4%, 86/86 insns). Key fix: the 10 func_80224CA8 calls take integer constants (0x41,0x25,0x2E,0x19,0x11,0x13,0x15,0x3F,0x23) with the prototype changed to s32 func_80224CA8(s32); the float-literal casts were wrong. Remaining diff is register-only: target reuses $v0 for each reload of *(arg0+0x14) (lw $v0 at rows 55,59,75) and the 0x32/0xFF temps are t1/t0 order; candidate uses t1,t3,t5 for the reloads. Tried a shared `void *temp` reassigned per statement: 225 (worse, IDO v1 and one fewer reload). Next step: try an explicit `void *p` reloaded inside each statement's own expression with the 0x7168 store moved, or try_local_repairs on the 45 candidate with scratch_role_reuse.",
   "by": "api-claude-haiku-5-5-20",
@@ -18012,14 +18003,6 @@
   "score_after": 120
  },
  {
-  "function": "updateFxTimers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session; ending for session allowance. Best saved 3800/2695 (current 3960 with `arg1 & 0xFF`). Next step: the target materialises the s16 return via `sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero`, shared across the return paths; try a single shared s16 temp for the return value and the `-2`/`-1` status stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796690580.9299169,
-  "score_before": 2695,
-  "score_after": 2695
- },
- {
   "function": "initStageSessionB",
   "text": "Not matched; best 10 (99.8%, 2 register diffs) stays at revision e3d3ddcf148d2139b91c. Remaining: the final `*(arg0+0x14)` load before `swc1 $f8,0x7160(...)` is `lw $t3` in ours but `lw $v0` in the target. Tried: a temp reassignment (225), a second temp with a fresh declaration (205), and the same-statement inline form (10). Next step: try a fresh `temp` reload before the `func_80309B08` call (so the last base register is loaded after the call), or try_local_repairs on e3d3ddcf148d2139b91c with scratch_role_reuse.",
   "by": "api-claude-haiku-5-5-20",
@@ -21156,15 +21139,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
  },
  {
-  "function": "updateFxTimers",
-  "text": "Not matched. Saved best 2695 (historical). This session: the s16-return rewrite (declaring the return type s16 with literal returns) scored 4240, worse than the saved best; a `(s16) 0` return change had no effect. The target materialises each s16 return as `sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero` (shared through t4), and the `arg1 & 0xFF` prologue is `andi $t6` then `beqz $t6`, so the arg1 test needs a temp. Next step: keep the saved best (2695) and try a single shared s16 local `ret` assigned on every path and returned once, so the sll/sra/or chain is emitted once per return site; the `-2`/`-1` status stores are `addiu` then `sh` into 0x68.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796698327.475585,
-  "score_before": 3800,
-  "score_after": 3800,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
- },
- {
   "function": "initStageSessionB",
   "text": "Best stays 10 at revision 04c7ebc635f2e01b2b2c (99.8%, 2 register diffs). Remaining: final `lw $v0,0x14($s0)` before `swc1 $f8,0x7160($v0)` is `lw $t3` in ours. Judged this session: a fresh `temp` reload before the final store scored 225 (worse); `temp` reload before the 0x716D store scored 225/230; keeping the inline reload form is best. Next step: try a different pointer name for the final reload (e.g. a second `void *t2;` declared after temp) or move the `*(arg0+0x14)` reload to just before func_8030888C so the call's clobbers force v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -22007,15 +21981,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
- },
- {
-  "function": "updateFxTimers",
-  "text": "Not matched. Current best measured here: 4020 (d51ba89ae24a91dbee63, s16 return type with literal returns); s32 return with an s16 ret local (203a816f) also 4020, no change. Target materialises every return value as `sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero` with a shared t4 (returns 0/1 via the shared path), and the -2/-1 status stores precede a shared return. Our output uses plain `move $v0,$zero`. Also target's `if (temp_v0 == 2)` loads lh into v0 directly (`lh $v0,0x68($a0)`), then `bne $a1,$v0` (compares with a1=2 constant). The prologue spills a1 at 4($sp) (sw $a1,0x4($sp)) before the andi/beqz, suggesting arg1 is kept as u8 type with a stack copy. Next step: try a return-type s16 with the `(s16)` cast on the if-chain's status variable (a single s16 temp assigned in each branch then one return), and try arg1 declared as s32 with `(u8)` mask in the first test. Also check the 0x74 byte test (`lbu t9,0x74`) as beql form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796767270.322855,
-  "score_before": 3800,
-  "score_after": 3800,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
  },
  {
   "function": "initStageSessionB",
@@ -25709,14 +25674,6 @@
   "created_at": 1796782160.400092,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "updateFxTimers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Historical best 2695 (earlier handoff says 4020 with s16 return type, which is worse than the best kept). Open: target materialises each s16 return via sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero with a shared t4, and the -2/-1 status stores precede a shared return; prologue tests arg1 & 0xFF via andi $t6 then beqz. Next step: start from the saved best, not this draft, and try a single shared return label with an s16 local holding the status.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796782167.220932,
-  "score_before": 2695,
-  "score_after": 2695
  },
  {
   "function": "initStageSessionB",
@@ -33478,15 +33435,6 @@
   "score_after": 2936
  },
  {
-  "function": "updateFxTimers",
-  "text": "Not matched. Best measured here: 4010 (s16 return type, candidate 0ca3fc12f8e947f685d6); saved historical best 2695 (2a37599abf2fc944be49 is the current baseline). Target materialises every return as `sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero` (shared t4 for literal 0/1 returns), and the -2/-1 status stores precede a shared return. Our compiles use `move $v0,$zero` / plain literal returns and the compare-branch order differs (target c.lt.s before the sll/sra block; ours has an extra nop). The `if (temp_v0 == 2)` branch is `bne $a1,$v0` in target vs `bne $v0,$a1` in ours. Next step: try a s16 local `ret` assigned 0/1 at each return point and returned once at the end (e.g. `s16 ret = 0; ... ret = 1; return ret;`), which may produce the shared t4 path; then fix the compare orientation. Low effort budget; not explored further.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796807465.7194529,
-  "score_before": 3800,
-  "score_after": 3800,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
- },
- {
   "function": "initStageSessionB",
   "text": "Still best 10 (99.8%, rev 04c7ebc635f2). Judged this session: replacing the final store with `temp = *(arg0+0x14); *((f32*)(temp+0x7160)) = 8.0f;` gives 225 (worse; adds a reload and register shift). Remaining diff: the final reload before swc1 $f8,0x7160 should be `lw $v0` (target) but ours uses the register that holds temp. Next step: try a different temp declaration type (e.g. s32 temp holding the pointer via cast) or a separate reload variable declared before the 0x716C store, scored by compile_patch on rev 04c7ebc635f2.",
   "by": "api-claude-haiku-5-5-20",
@@ -33788,14 +33736,6 @@
   "created_at": 1796808443.6482759,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "updateFxTimers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Start from the saved best (rev 0ca3fc12f8e947f685d6, 4010 per the earlier handoff; the current baseline 2a37599abf2fc944be49 is worse on the historical score). Open: the target materialises each s16 return via sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero with a shared t4 for the literal 0/1 returns, and the -2/-1 status stores precede a shared return. Next step: write the returns as one s16 variable assigned on each path and returned at the end, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796808451.5251288,
-  "score_before": 2695,
-  "score_after": 2695
  },
  {
   "function": "initStageSessionB",
@@ -40360,14 +40300,6 @@
   "score_after": 120
  },
  {
-  "function": "updateFxTimers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session context nearly used). Best measured remains 4010 at rev 0ca3fc12f8e947f685d6 (s16 return type). Target materialises each s16 return via sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero with a shared t4 for literal 0/1 returns; -2/-1 status stores precede a shared return. Next step: from 0ca3fc12f8e947f685d6, make the return type s16 and write the status returns through a single shared return variable so IDO emits the shared t4 sign-extension sequence; one patch at a time.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796829858.960897,
-  "score_before": 2695,
-  "score_after": 2695
- },
- {
   "function": "initStageSessionB",
   "text": "Not matched. Saved best is 10 (99.8%, rev 04c7ebc635f2b2c). Tried: the final store as temp reload (b9595adc79e4a970b4f6) scored 225, worse; the register for the 0x716C/0x716D stores comes out as $v1, target uses $v0 for them (lw $v0,0x14($s0) before sb). Next step: from 04c7ebc635f2, make the 0x716C/0x716D stores use one temp declared as a different pointer type (e.g. s32 or u8 *) so IDO allocates $v0 for the first reload, and check whether the final reload (target line 76, lw $v0) needs its own declaration.",
   "by": "api-claude-haiku-5-5-20",
@@ -42891,14 +42823,6 @@
   "score_after": 120
  },
  {
-  "function": "updateFxTimers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context budget nearly used, so no compile. Start from the saved best (rev 0ca3fc12f8e947f685d6, score 4010, s16 return type), not the current draft 2a37599abf2fc944be49 (worse). Target materialises each s16 return via sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero with a shared t4 for the literal 0/1 returns; -2/-1 status stores precede a shared return. Next step: from 0ca3fc12f8e947f685d6, make the -2/-1 status stores fall into one shared return block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796835990.416607,
-  "score_before": 2695,
-  "score_after": 2695
- },
- {
   "function": "initStageSessionB",
   "text": "Score 10 (99.8%) at rev 66f70940a816b766d22d (temp declared as s32 instead of void*). Two register rows remain: the target uses $v0 for the lw 0x14 reloads feeding the sb 0x716C/0x716D stores and the final swc1 at 0x7160; the candidate uses $t3 (or $v1 in variants). Tried: splitting the final store into a temp reload (7da3d03fb436) scored 225, worse, because the reload moved to $v1 and an extra lw appeared. Next step: from 66f70940a816, keep the single-statement final store and try declaring temp as u8 * for the two byte stores only, to shift the allocation to $v0.",
   "by": "api-claude-haiku-5-5-20",
@@ -44820,15 +44744,6 @@
   "created_at": 1796840162.693006,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "updateFxTimers",
-  "text": "Not matched. Best measured is saved_best (score 2695, source as in the saved draft with s16 return). This session: s16 return with direct returns scored 3950 (rev 814ed6f24e49d848345a); a goto-done shared-return variant with `s16 ret` scored 3985 (rev 5dacb06d204ef3967ebd); the current draft 2a37599 has a compile error (D_8032BCD4 undefined in the old header) and is worse. Target materialises each s16 literal return as sll $v0,$zero,16; sra $t4,$v0,16; then move $v0,$t4 (shared t4 for 0 and 1 returns), and the c.lt.s/bc1fl branch uses .L68 for the negative test. Untried: a single s16 result variable assigned from the sll/sra pattern in the first branch, and matching the branch orientation of `temp_fv1 < 0x5C` before the store of -1. Next step: start from saved_best and fix the s16 return materialisation first (registers last).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840184.493675,
-  "score_before": 3800,
-  "score_after": 3800,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
  },
  {
   "function": "initStageSessionB",
@@ -76193,14 +76108,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
  },
  {
-  "function": "updateFxTimers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: out of working budget, no compile. Start from saved best (rev 0ca3fc12f8e947f685d6, score 4010 per prior notes, or 2695 in another record), not the current draft 2a37599 which fails to compile (undefined D_8032BCD4; needs extern declared in context). Target materialises each s16 return via sll/sra/or with a shared zero temp. Next step: declare extern f32 D_8032BCD4 in the header, then compile the direct-return variant.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797075974.256164,
-  "score_before": 2695,
-  "score_after": 2695
- },
- {
   "function": "initBossParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: session budget exhausted, no compile. Best-known source is the f61763c0 draft (score 101 under ido-7.1; 96 under ido-5.3 per prior record). Remaining diff is stack layout: target sp24 array at sp+0x24, candidate at 0x2c. Next step: try_compiler with ido-5.3 on the saved C to confirm 96, then adjust local declaration sizes/order to move the array 8 bytes lower.",
   "by": "api-claude-haiku-5-5-20",
@@ -81141,14 +81048,6 @@
   "score_after": 120
  },
  {
-  "function": "updateFxTimers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Start from saved best (rev 0ca3fc12f8e947f685d6, score 2695 or 4010 in another record), not the current draft 2a37599, which fails to compile because D_8032BCD4 is undeclared in the header. The s16 return values must be materialised with sll/sra/or; the direct-return form scored 3950 (rev 814ed6f24e49d848345a). Next step: keep the saved best and try a single shared return with an s32 temp, checking the sll/sra pair against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797084479.5062232,
-  "score_before": 2695,
-  "score_after": 2695
- },
- {
   "function": "initBossParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Best stays 101 under ido-7.1 at rev f61763c0255cd223e0e5 (ido-5.3 gave 96 earlier, unconfirmed). Remaining diff: target's sp24 array sits at sp+0x24, candidate at 0x2c. Next step: confirm the ido-5.3 score with try_compiler on the saved C, then move the sp24 declaration relative to the fv local to shift the array offset.",
   "by": "api-claude-haiku-5-5-20",
@@ -81565,14 +81464,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
- },
- {
-  "function": "updateFxTimers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort nearly used); no compile on this claim. Current draft 2a37599 fails to compile: D_8032BCD4 is undeclared in context (the extern is in the candidate but not the header). Start from the saved best rev 0ca3fc12f8e947f685d6 (score 2695). Next step: materialise each s16 return via sll/sra/or as the target does, then compare the branch structure.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085442.517216,
-  "score_before": 2695,
-  "score_after": 2695
  },
  {
   "function": "initBossParams",
@@ -86713,15 +86604,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2ef101c5ff67a555f5ecd1304cf3b31ec3fe988e14326ac8662aace2ae3c3b2"
  },
  {
-  "function": "updateFxTimers",
-  "text": "Best this session: 2695 (saved-best source from rev 2a37599, rebuilt as cbcbb285a05494a359fc). Changing the return type to s16 gave no change (eb3fbb60e24d2ba7ef84). The rewrite with plain if/else (1a5577a6e7be) scores 4180, worse. Remaining diff: the target materialises the returns with `sll $v0,$zero,0x10; sra $t4,$v0,0x10; move $v0,$t4` (x7 / x4). Our build lacks those and compares the branches differently (`bne $v1,$a1` vs target `bne $a1,$v0`). Next step: start from cbcbb285a05494a359fc and write the return values as explicit s16 temporaries (`s16 t = 0; return t;`, with the s16 locals declared before use), and try (u8)arg1 compared as `if ((s32)(u8)arg1 != 0)`. Do not reuse the s16 return type alone; it did nothing.",
-  "by": "claude-haiku-60",
-  "created_at": 1797192083.230717,
-  "score_before": 3800,
-  "score_after": 2695,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
- },
- {
   "function": "func_8030CFB4",
   "text": "Cannot get closer with the current hypotheses. Best stays 1640 (saved C, s32 arg5); u8 arg5 variant (rev aedda24715ec4bacbf68) is 1680. Compiles this session with no gain at 1680: array-index stores D_80348B7C[k] (rev 8fe62abffb61cd7fa4d2), temp_v1 assigned before the v0 store (rev a589964f9ff9225b6268). The diff is only scheduling: the candidate hoists `lui $v1, D_80348B7C` to the top of each case, while the target does lui/addiu $v0 (D_80348B50), then lui $v1, then the three lbu loads from 0x37/0x3B/0x3F(sp), then addiu $v1, then the stores. Next step (untested): look for a source form that makes the arg5..7 loads come before the v1 address is formed, e.g. read arg5..arg7 into locals at the top of each case, or a single shared store helper. Otherwise leave for a person.",
   "by": "claude-haiku-61",
@@ -87803,15 +87685,6 @@
   "score_before": 345,
   "score_after": 345,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e5bbbe95a17f7bcf467f42465d98d9d2a506d28cce2b1bdde1070ef345963861"
- },
- {
-  "function": "updateFxTimers",
-  "text": "Not matched. Saved best 2695 (rev 2a37599, s32 return; compiles once extern D_8032BCD4 is visible). Compiles this claim: saved source 2695; s16 return type with s16 ret local 2755; s32 return with s16 r temp on every return path 2755 (identical diff). The target returns every value via `sll $v0,$zero,0x10; sra $t4,$v0,0x10; move $v0,$t4`, which my variants do not reproduce, and the lh 0x68 compare order is inverted (target `bne $a1,$v0`, mine `bne $v0,$a1`). Next step: write the `== 2` test as `2 == temp_v0` or compare against a s16 constant local to flip the bne operands, and check whether the return temp needs to be a separate s16 assigned from a plain `0`/`1` expression, not a variable. Untested beyond these.",
-  "by": "claude-haiku-61",
-  "created_at": 1797197792.788413,
-  "score_before": 2695,
-  "score_after": 2695,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
  },
  {
   "function": "initStageSubState",
@@ -93137,15 +93010,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f78704754dcbb991d832ca58f0beb3e6d8bcac2261f5e848369eb36568b7fd0f"
  },
  {
-  "function": "updateFxTimers",
-  "text": "claude-haiku-61: clean rewrite (if (arg1) without the andi, plain returns, 254.0f without the comma expression) scored 4180, worse than saved best 2695 (rev 2a37599abf2fc944be49). Target keeps every return value in $t4 via `sll $v0,$zero,0x10; sra $t4,$v0,0x10; move $v0,$t4` and tests arg1 as `andi $t6,$a1,0xff; beqz $t6`, which the rewrite does not reproduce. Not matched. Next step: start from saved best 2695 and add one s16 temp `r` assigned on every return path (the sll/sra pattern) plus `(u8)arg1` in the if condition; do not use the plain-return rewrite.",
-  "by": "claude-haiku-61",
-  "created_at": 1797346566.337427,
-  "score_before": 2695,
-  "score_after": 2695,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
- },
- {
   "function": "func_8030CFB4",
   "text": "claude-haiku-61: tried a shared `u8 *base = D_80348B50;` at function top (rev 307f9bb28e9ed5171910): scored 3900, worse than saved 1640. The target reloads arg5/arg6/arg7 bytes via lbu from 0x37($sp) etc., while the candidate keeps them in a 0x34($sp) word; the byte-spill layout looks like the real mismatch, not the base pointer. Saved best 1640 (rev f6c8145e015e6c17a6b0 per get_candidate saved_best) stands. Next step: model arg5..arg7 as one s32 spilled word read back as bytes (union or *((u8*)&x + k)) before touching addresses.",
   "by": "claude-haiku-61",
@@ -95193,15 +95057,6 @@
   "score_before": 632,
   "score_after": 632,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f78704754dcbb991d832ca58f0beb3e6d8bcac2261f5e848369eb36568b7fd0f"
- },
- {
-  "function": "updateFxTimers",
-  "text": "Not matched after 2 compiles this claim beyond the saved candidate. Saved best 2695 (rev 2a37599, s32 return) remains the best. Current candidate e62484e5 scores 3960; try_local_repairs (3 variants) none better. Tried routing all returns through an s16 `ret` local (f64b62f5): 4020, worse. The target's sll/sra pattern appears on the value returned from each exit, and the lh 0x68 compare is in $v0 with inverted bne sense (bne $a1,$v0). The remaining gap looks like IDO's handling of the s16 return variable and needs a different return-shape hypothesis, not more register tuning.",
-  "by": "claude-haiku-61",
-  "created_at": 1797377007.033929,
-  "score_before": 2695,
-  "score_after": 2695,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
  },
  {
   "function": "func_8030CFB4",
@@ -99067,14 +98922,6 @@
   "score_before": 632,
   "score_after": 632,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f78704754dcbb991d832ca58f0beb3e6d8bcac2261f5e848369eb36568b7fd0f"
- },
- {
-  "function": "updateFxTimers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61: Not matched; no new compiles this claim. Saved best 2695 (rev 2a37599abf2fc944be49) remains the best; the rewrite with plain returns scored 4180 and the try_local_repairs variants 3960 (both worse). Target returns each value via sll/sra into $t4 then move to $v0, and tests arg1 with andi $t6,$a1,0xff; beqz. Next step: start from saved best 2695 and reproduce the sll/sra return path before touching the branch structure.",
-  "by": "claude-haiku-61",
-  "created_at": 1797395359.833092,
-  "score_before": 2695,
-  "score_after": 2695
  },
  {
   "function": "func_8030CFB4",
@@ -104948,15 +104795,6 @@
   "created_at": 1797418853.177443,
   "score_before": 632,
   "score_after": 632
- },
- {
-  "function": "updateFxTimers",
-  "text": "claude-haiku-61: Not matched; releasing early. Best stays the saved 2695 (rev 2a37599). Four compiles this claim, none better: s32 return with the 254.0f cleanup 4065; s16 return type 4065; s16 `ret` local with shared return 4065. Target keeps every return value in an s16 temp (`sll $v0,$zero,16; sra $t4,$v0,16; move $v0,$t4`) and its early-exit float compares are `c.lt.s` with the operands in the other order and no nop before `bc1fl`; the candidates all emit `c.lt.s`+`nop` and `move $v0,$zero`. Those rewrites do not change the branch shape, so the gap is in the compare/branch lowering, not the return type. Next step: start from the saved 2695 candidate and only try operand-swapped float compares (`0.0f > x` / `x > 0.0f` forms) against the early returns, using try_local_repairs(branch_orientation).",
-  "by": "claude-haiku-61",
-  "created_at": 1797418889.910723,
-  "score_before": 2695,
-  "score_after": 2695,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
  },
  {
   "function": "func_8030CFB4",
@@ -132525,5 +132363,175 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:dde99956a722b2214f411a74c6b08ae3ce1d6ca9711e4be078aa3cfe6c4981bd"
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "Best scored 2695 (saved; not matched). Current-revision 181dd9fc058846021051 scores 3960 with the `arg1 & 0xFF` form (the `arg1 != 0` form is 4180, worse). Declared return type must be s32 with `(s16)`-free returns for the prologue to match. Remaining mismatch: target return values are materialised as `sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero` (an s16 value routed through t4, shared across the 'return 0' exits), which our code folds to `move $v0,$zero`. Also the target loads D_8032BCD4 (the f32 constant) before the `if` join and uses the 0x3F800000 constant via lui $at+mtc1, and temp_v0 is s16-typed (lh $v0 then bne $a1,$v0 with a1=2, i.e. the `temp_v0 == 2` compares against a register holding the constant 2). Tried: `return (s16) 0/1` casts (no change, equal to 3960). Next step: write the return values through an s16 local (e.g. `s16 ret; ret = 0; return ret;` at each exit) to get the sll/sra/or chain, and declare temp_v0 as s16 to match `lh $v0,0x68`.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796638240.921351,
+  "score_before": 3800,
+  "score_after": 3800,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session; ending for session allowance. Best saved 3800/2695 (current 3960 with `arg1 & 0xFF`). Next step: the target materialises the s16 return via `sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero`, shared across the return paths; try a single shared s16 temp for the return value and the `-2`/`-1` status stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796690580.9299169,
+  "score_before": 2695,
+  "score_after": 2695
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "Not matched. Saved best 2695 (historical). This session: the s16-return rewrite (declaring the return type s16 with literal returns) scored 4240, worse than the saved best; a `(s16) 0` return change had no effect. The target materialises each s16 return as `sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero` (shared through t4), and the `arg1 & 0xFF` prologue is `andi $t6` then `beqz $t6`, so the arg1 test needs a temp. Next step: keep the saved best (2695) and try a single shared s16 local `ret` assigned on every path and returned once, so the sll/sra/or chain is emitted once per return site; the `-2`/`-1` status stores are `addiu` then `sh` into 0x68.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796698327.475585,
+  "score_before": 3800,
+  "score_after": 3800,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "Not matched. Current best measured here: 4020 (d51ba89ae24a91dbee63, s16 return type with literal returns); s32 return with an s16 ret local (203a816f) also 4020, no change. Target materialises every return value as `sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero` with a shared t4 (returns 0/1 via the shared path), and the -2/-1 status stores precede a shared return. Our output uses plain `move $v0,$zero`. Also target's `if (temp_v0 == 2)` loads lh into v0 directly (`lh $v0,0x68($a0)`), then `bne $a1,$v0` (compares with a1=2 constant). The prologue spills a1 at 4($sp) (sw $a1,0x4($sp)) before the andi/beqz, suggesting arg1 is kept as u8 type with a stack copy. Next step: try a return-type s16 with the `(s16)` cast on the if-chain's status variable (a single s16 temp assigned in each branch then one return), and try arg1 declared as s32 with `(u8)` mask in the first test. Also check the 0x74 byte test (`lbu t9,0x74`) as beql form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796767270.322855,
+  "score_before": 3800,
+  "score_after": 3800,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Historical best 2695 (earlier handoff says 4020 with s16 return type, which is worse than the best kept). Open: target materialises each s16 return via sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero with a shared t4, and the -2/-1 status stores precede a shared return; prologue tests arg1 & 0xFF via andi $t6 then beqz. Next step: start from the saved best, not this draft, and try a single shared return label with an s16 local holding the status.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796782167.220932,
+  "score_before": 2695,
+  "score_after": 2695
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "Not matched. Best measured here: 4010 (s16 return type, candidate 0ca3fc12f8e947f685d6); saved historical best 2695 (2a37599abf2fc944be49 is the current baseline). Target materialises every return as `sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero` (shared t4 for literal 0/1 returns), and the -2/-1 status stores precede a shared return. Our compiles use `move $v0,$zero` / plain literal returns and the compare-branch order differs (target c.lt.s before the sll/sra block; ours has an extra nop). The `if (temp_v0 == 2)` branch is `bne $a1,$v0` in target vs `bne $v0,$a1` in ours. Next step: try a s16 local `ret` assigned 0/1 at each return point and returned once at the end (e.g. `s16 ret = 0; ... ret = 1; return ret;`), which may produce the shared t4 path; then fix the compare orientation. Low effort budget; not explored further.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796807465.7194529,
+  "score_before": 3800,
+  "score_after": 3800,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Start from the saved best (rev 0ca3fc12f8e947f685d6, 4010 per the earlier handoff; the current baseline 2a37599abf2fc944be49 is worse on the historical score). Open: the target materialises each s16 return via sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero with a shared t4 for the literal 0/1 returns, and the -2/-1 status stores precede a shared return. Next step: write the returns as one s16 variable assigned on each path and returned at the end, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796808451.5251288,
+  "score_before": 2695,
+  "score_after": 2695
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session context nearly used). Best measured remains 4010 at rev 0ca3fc12f8e947f685d6 (s16 return type). Target materialises each s16 return via sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero with a shared t4 for literal 0/1 returns; -2/-1 status stores precede a shared return. Next step: from 0ca3fc12f8e947f685d6, make the return type s16 and write the status returns through a single shared return variable so IDO emits the shared t4 sign-extension sequence; one patch at a time.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796829858.960897,
+  "score_before": 2695,
+  "score_after": 2695
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session context budget nearly used, so no compile. Start from the saved best (rev 0ca3fc12f8e947f685d6, score 4010, s16 return type), not the current draft 2a37599abf2fc944be49 (worse). Target materialises each s16 return via sll $v0,$zero,16; sra $t4,$v0,16; or $v0,$t4,$zero with a shared t4 for the literal 0/1 returns; -2/-1 status stores precede a shared return. Next step: from 0ca3fc12f8e947f685d6, make the -2/-1 status stores fall into one shared return block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796835990.416607,
+  "score_before": 2695,
+  "score_after": 2695
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "Not matched. Best measured is saved_best (score 2695, source as in the saved draft with s16 return). This session: s16 return with direct returns scored 3950 (rev 814ed6f24e49d848345a); a goto-done shared-return variant with `s16 ret` scored 3985 (rev 5dacb06d204ef3967ebd); the current draft 2a37599 has a compile error (D_8032BCD4 undefined in the old header) and is worse. Target materialises each s16 literal return as sll $v0,$zero,16; sra $t4,$v0,16; then move $v0,$t4 (shared t4 for 0 and 1 returns), and the c.lt.s/bc1fl branch uses .L68 for the negative test. Untried: a single s16 result variable assigned from the sll/sra pattern in the first branch, and matching the branch orientation of `temp_fv1 < 0x5C` before the store of -1. Next step: start from saved_best and fix the s16 return materialisation first (registers last).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840184.493675,
+  "score_before": 3800,
+  "score_after": 3800,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: out of working budget, no compile. Start from saved best (rev 0ca3fc12f8e947f685d6, score 4010 per prior notes, or 2695 in another record), not the current draft 2a37599 which fails to compile (undefined D_8032BCD4; needs extern declared in context). Target materialises each s16 return via sll/sra/or with a shared zero temp. Next step: declare extern f32 D_8032BCD4 in the header, then compile the direct-return variant.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797075974.256164,
+  "score_before": 2695,
+  "score_after": 2695
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget nearly used); no compile on this claim. Start from saved best (rev 0ca3fc12f8e947f685d6, score 2695 or 4010 in another record), not the current draft 2a37599, which fails to compile because D_8032BCD4 is undeclared in the header. The s16 return values must be materialised with sll/sra/or; the direct-return form scored 3950 (rev 814ed6f24e49d848345a). Next step: keep the saved best and try a single shared return with an s32 temp, checking the sll/sra pair against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797084479.5062232,
+  "score_before": 2695,
+  "score_after": 2695
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort nearly used); no compile on this claim. Current draft 2a37599 fails to compile: D_8032BCD4 is undeclared in context (the extern is in the candidate but not the header). Start from the saved best rev 0ca3fc12f8e947f685d6 (score 2695). Next step: materialise each s16 return via sll/sra/or as the target does, then compare the branch structure.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085442.517216,
+  "score_before": 2695,
+  "score_after": 2695
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "Best this session: 2695 (saved-best source from rev 2a37599, rebuilt as cbcbb285a05494a359fc). Changing the return type to s16 gave no change (eb3fbb60e24d2ba7ef84). The rewrite with plain if/else (1a5577a6e7be) scores 4180, worse. Remaining diff: the target materialises the returns with `sll $v0,$zero,0x10; sra $t4,$v0,0x10; move $v0,$t4` (x7 / x4). Our build lacks those and compares the branches differently (`bne $v1,$a1` vs target `bne $a1,$v0`). Next step: start from cbcbb285a05494a359fc and write the return values as explicit s16 temporaries (`s16 t = 0; return t;`, with the s16 locals declared before use), and try (u8)arg1 compared as `if ((s32)(u8)arg1 != 0)`. Do not reuse the s16 return type alone; it did nothing.",
+  "by": "claude-haiku-60",
+  "created_at": 1797192083.230717,
+  "score_before": 3800,
+  "score_after": 2695,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "Not matched. Saved best 2695 (rev 2a37599, s32 return; compiles once extern D_8032BCD4 is visible). Compiles this claim: saved source 2695; s16 return type with s16 ret local 2755; s32 return with s16 r temp on every return path 2755 (identical diff). The target returns every value via `sll $v0,$zero,0x10; sra $t4,$v0,0x10; move $v0,$t4`, which my variants do not reproduce, and the lh 0x68 compare order is inverted (target `bne $a1,$v0`, mine `bne $v0,$a1`). Next step: write the `== 2` test as `2 == temp_v0` or compare against a s16 constant local to flip the bne operands, and check whether the return temp needs to be a separate s16 assigned from a plain `0`/`1` expression, not a variable. Untested beyond these.",
+  "by": "claude-haiku-61",
+  "created_at": 1797197792.788413,
+  "score_before": 2695,
+  "score_after": 2695,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "claude-haiku-61: clean rewrite (if (arg1) without the andi, plain returns, 254.0f without the comma expression) scored 4180, worse than saved best 2695 (rev 2a37599abf2fc944be49). Target keeps every return value in $t4 via `sll $v0,$zero,0x10; sra $t4,$v0,0x10; move $v0,$t4` and tests arg1 as `andi $t6,$a1,0xff; beqz $t6`, which the rewrite does not reproduce. Not matched. Next step: start from saved best 2695 and add one s16 temp `r` assigned on every return path (the sll/sra pattern) plus `(u8)arg1` in the if condition; do not use the plain-return rewrite.",
+  "by": "claude-haiku-61",
+  "created_at": 1797346566.337427,
+  "score_before": 2695,
+  "score_after": 2695,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "Not matched after 2 compiles this claim beyond the saved candidate. Saved best 2695 (rev 2a37599, s32 return) remains the best. Current candidate e62484e5 scores 3960; try_local_repairs (3 variants) none better. Tried routing all returns through an s16 `ret` local (f64b62f5): 4020, worse. The target's sll/sra pattern appears on the value returned from each exit, and the lh 0x68 compare is in $v0 with inverted bne sense (bne $a1,$v0). The remaining gap looks like IDO's handling of the s16 return variable and needs a different return-shape hypothesis, not more register tuning.",
+  "by": "claude-haiku-61",
+  "created_at": 1797377007.033929,
+  "score_before": 2695,
+  "score_after": 2695,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61: Not matched; no new compiles this claim. Saved best 2695 (rev 2a37599abf2fc944be49) remains the best; the rewrite with plain returns scored 4180 and the try_local_repairs variants 3960 (both worse). Target returns each value via sll/sra into $t4 then move to $v0, and tests arg1 with andi $t6,$a1,0xff; beqz. Next step: start from saved best 2695 and reproduce the sll/sra return path before touching the branch structure.",
+  "by": "claude-haiku-61",
+  "created_at": 1797395359.833092,
+  "score_before": 2695,
+  "score_after": 2695
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "claude-haiku-61: Not matched; releasing early. Best stays the saved 2695 (rev 2a37599). Four compiles this claim, none better: s32 return with the 254.0f cleanup 4065; s16 return type 4065; s16 `ret` local with shared return 4065. Target keeps every return value in an s16 temp (`sll $v0,$zero,16; sra $t4,$v0,16; move $v0,$t4`) and its early-exit float compares are `c.lt.s` with the operands in the other order and no nop before `bc1fl`; the candidates all emit `c.lt.s`+`nop` and `move $v0,$zero`. Those rewrites do not change the branch shape, so the gap is in the compare/branch lowering, not the return type. Next step: start from the saved 2695 candidate and only try operand-swapped float compares (`0.0f > x` / `x > 0.0f` forms) against the early returns, using try_local_repairs(branch_orientation).",
+  "by": "claude-haiku-61",
+  "created_at": 1797418889.910723,
+  "score_before": 2695,
+  "score_after": 2695,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e6a30b97154b8b10c699266596c5df9ddf33011d6d45d80b319e6668a9e9a62e"
+ },
+ {
+  "function": "updateFxTimers",
+  "text": "Profile is ido-5.3 -O2 (not 7.1): 7.1 scores 3555 for the typed rewrite, 5.3 scores 1885. Returns s16; the sll/sra of $zero/1 are the return conversion of a WIDE local (u32/s32 ret) with several defs reaching ONE final return (single exit, if/else-if chain, ret assigned per arm). s16 ret or early returns fold the conversion away (5130). Typed Fx record: t5C,t60,t64 f32, st s16 @0x68, a72 s16 @0x72, f74 u8 @0x74. Remaining: ret temp is $t3 not $t4 (target spends $t3 on a second chain in the st!=1 arm: sll v1,a2,16; sra t3,v1,16; move v1,t3 then ret sext again = two non-folded s16 conversions), and target returns inside the st==2 arm (own jr ra) with the 0xFF arm falling to a shared jr/move tail. Source: /tmp/dd-aero-s66/w/q4.c (1885 under 5.3).",
+  "by": "manual-bbb3f2cdfaa946a5",
+  "created_at": 1798078978.505518,
+  "score_before": 2695,
+  "score_after": 2695
  }
 ]
