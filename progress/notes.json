@@ -10908,14 +10908,6 @@
   "score_after": 3910
  },
  {
-  "function": "updateActiveEmitters",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released without compiling. The saved m2c draft has undefined symbols (D_8025B988, D_802523E8 as used), goto-based loop and casts such as (*((u8 *)...) & 0xFFFFFFFFFFFFFFFFu) that need cleaning. Next step: rewrite the loop cleanly as a for-loop over var_s3 with the s0/s1 scan of D_80256DD0 (u8 slots, 0xFF terminator, 0xF limit) as one while-loop, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655400.433525,
-  "score_before": 2335,
-  "score_after": 2335
- },
- {
   "function": "func_80221F44",
   "text": "Not matched. Saved best remains 2732 (own profile, revision 0d2a73c0d389e6f46c4d); ido-5.3 profile gives 2707 but is not exact. I tried a clean rewrite (packing RGBA into two u32 words, (u32)(f*255) & 0xFF conversions, p[0]/p[1] stores) at revision 1c137bcb76d2842557a0: score 7975, worse. The target's float-to-int conversions go through cfc1/ctc1 rounding-mode checks (the (u32) cast of a float expands to the cvt.w.s + 0x4F000000 bias sequence), which the clean form does not reproduce, and the target keeps D_80273B90 in $t2 across the whole body. Next step: keep the 0d2a73c saved-best structure (volatile temp_t9 and temp_t6/temp_t4 chains) and try to reproduce the 0xFA000000 store then the per-channel ordering with the ido-5.3 profile, or try compiler_experiments on the cast form of arg*255.0f.",
   "by": "api-claude-haiku-5-5-20",
@@ -28486,14 +28478,6 @@
   "score_after": 3910
  },
  {
-  "function": "updateActiveEmitters",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending session on context budget. Draft still has undefined externs (D_8025B988 must be declared as a data pointer/array, D_802523E8 as char array, both declared but used with wrong types) and the goto loop plus `& 0xFFFFFFFFFFFFFFFFu` casts that should be removed. Next step: replace the goto loop with a for-loop over the D_80256DD0 slots, declare D_8025B988 as s32 *, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791600.99443,
-  "score_before": 1830,
-  "score_after": 1830
- },
- {
   "function": "func_80221F44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further; ending session on context budget. Saved C does not compile as written (D_80273B90 declared extern void* but the candidate uses it in odd casts; the `& 0xFFFFFFFFu` chains and `(0, temp_t9)` comma expressions are m2c artifacts). Best known 2707 under ido-5.3 -O2, 2732 own profile. Next step: write the four color-channel packing as plain expressions (e.g. `(u32)(arg0*255.0f) & 0xFF`), then compare under ido-5.3; the f->u32 conversions use cfc1/ctc1 rounding, so check the cast form against the target asm.",
   "by": "api-claude-haiku-5-5-20",
@@ -36903,14 +36887,6 @@
   "created_at": 1796817650.7452219,
   "score_before": 3910,
   "score_after": 3910
- },
- {
-  "function": "updateActiveEmitters",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session budget). Draft has undefined externs: D_8025B988 must be declared as a data pointer/array, D_802523E8 as char array; remove the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise and the goto loop. Next step: rewrite as a for-loop over var_s3 (count D_80256DE0) with the s0/s1 scan of D_80256DD0 (u8 slots, 0xFF = empty, 0xF max), then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817660.059415,
-  "score_before": 1830,
-  "score_after": 1830
  },
  {
   "function": "func_80221F44",
@@ -47525,14 +47501,6 @@
   "score_after": 3910
  },
  {
-  "function": "updateActiveEmitters",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget). Draft fixes before compiling: declare D_8025B988 as a data pointer/array (it is indexed as a base: *(s32*)(D_8025B988 + idx*2)), D_802523E8 as char[]; remove the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise; replace the goto loop_5 with a for-loop scanning D_80256DD0 (u8 slots, 0xFF = empty, 0xF limit). Next step: rewrite as a for-loop over var_s3 (count D_80256DE0), compile, then fix the scan.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846838.648457,
-  "score_before": 1830,
-  "score_after": 1830
- },
- {
   "function": "func_80221F44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget). Draft is a display-list writer: 4 float colours (arg0..arg3) scaled by 255 and packed into two gfx words (0xFA000000 prim colour; 0xF7000000 and the 5-5-5 packed value). Fix before compiling: D_80273B90 is void* (cast the pointer uses, drop the m2c `& 0xFFFFFFFFu` chains and `(0, temp_t9)` comma). Next step: write the two stores plainly as ((u32)(x*255.0f) & 0xFF) fields, compile against the target, and check the float-to-int path (cfc1/ctc1 vs trunc) first.",
   "by": "api-claude-haiku-5-5-20",
@@ -52119,14 +52087,6 @@
   "score_after": 3910
  },
  {
-  "function": "updateActiveEmitters",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Draft cannot compile as written: D_8025B988 must be declared as a pointer/array (indexed as base with 2-byte stride: *(s32 *)(D_8025B988 + idx*2)), D_802523E8 as char[], and the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise must go (the byte index is just *(u8*)(entry+0xAD)). The goto loop_5 scan of D_80256DD0 (u8 slots, 0xFF = free, up to 0xF) should become a plain for-loop. Next step: rewrite with those fixes, compile once, then compare the scan loop and the state==2 branch against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796859145.385045,
-  "score_before": 1830,
-  "score_after": 1830
- },
- {
   "function": "func_80221F44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Draft needs cleanup before any compile: D_80273B90 is void* and must be declared as such (the 'undefined' error is from the header missing the extern; keep the extern line), drop the `& 0xFFFFFFFFu` chains, `(0, temp_t9)` comma and `& 0xFFFFFFFFFFFFFFFFu` noise. Function: 4 f32 colours scaled by 255 and packed into two 8-byte gfx words (0xFA000000 prim colour; 0xF7000000 plus 5-5-5 packed value into both halves). Next step: rewrite the clean version with explicit (u32)(x*255.0f) & 0xFF per channel, compile once, and compare the float-to-int conversion sequence (cfc1/ctc1 style) against the target before touching register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -55962,14 +55922,6 @@
   "created_at": 1796873055.316254,
   "score_before": 3910,
   "score_after": 3910
- },
- {
-  "function": "updateActiveEmitters",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context nearly used). The draft does not compile: D_8025B988 needs a pointer/array declaration (indexed with 2-byte stride: *(s32 *)(D_8025B988 + idx*2)), D_802523E8 needs char[], and the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise must go (the byte index is *(u8 *)(entry + 0xAD)). Replace the goto loop_5 with a for-loop scanning D_80256DD0 (u8 slots, 0xFF = empty, max 0xF). Next step: fix declarations, compile once, read the first mismatch in the scan loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796873062.0149188,
-  "score_before": 1830,
-  "score_after": 1830
  },
  {
   "function": "func_80221F44",
@@ -64669,14 +64621,6 @@
   "score_after": 3910
  },
  {
-  "function": "updateActiveEmitters",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Draft fixes before the first compile: D_8025B988 must be a pointer/array (indexed as base with 2-byte stride: *(s32 *)(D_8025B988 + idx*2)); D_802523E8 needs char[]; the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise must go (the byte index is *(u8 *)(entry + 0xAD)); gSfxSndHandles is undefined in the draft (declare it). Next step: clean those, compile, read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011961.038451,
-  "score_before": 1830,
-  "score_after": 1830
- },
- {
   "function": "func_80221F44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Keep the earlier handoff's plan: the target masks each colour channel in place (andi/or on the converted value), so write a clean version and let IDO choose registers. Draft cleanup first: drop the `& 0xFFFFFFFFu` chains, the `(0, temp_t9)` comma and the `& 0xFFFFFFFFFFFFFFFFu` noise; gDisplayListPtr is void*; D_80273B90 needs its extern. Next step: compile the cleaned draft and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -68632,14 +68576,6 @@
   "score_after": 3910
  },
  {
-  "function": "updateActiveEmitters",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Sound voice-allocation loop, 740 bytes. Not compiled this session (effort budget). Draft does not compile: gSfxSndHandles and D_802523E8 are undeclared; D_8025B988/D_80256DD0 need pointer/array types. Clean up the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise: the byte index is *(u8 *)(entry + 0xAD). Next step: fix the declarations, compile once, then compare the loop with find_similar matches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026923.822678,
-  "score_before": 1830,
-  "score_after": 1830
- },
- {
   "function": "func_80221F44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Display-list colour packer, 740 bytes. Not compiled this session (effort budget). Saved best 2732 under ido-7.1 -O2; ido-5.3 -O2 gave 2707 on an earlier draft. The draft still has `& 0xFFFFFFFFu` chains and a `(0, temp_t9)` comma that must go. Next step: write a clean version that masks each channel in place, so IDO reuses the register as the target does; judge it with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -70259,15 +70195,6 @@
   "created_at": 1797032149.2899032,
   "score_before": 3910,
   "score_after": 3910
- },
- {
-  "function": "updateActiveEmitters",
-  "text": "Compiles now (rev f62e3f244a2d, score 3165; saved best 1830 is still better). Key fixes: drop the local idx and re-index gActiveEmitterIds[i] at each use (target reloads lbu from $s3 every time); declare gEmitterPool as u8*, gSfxSndHandles as void*[], and gActiveEmitterCount as s32. Remaining diffs: target keeps gEmitterPool in $s6 with 0xB4 in $s7 and uses sll/subu/addu patterns (idx*0xB4 is maybe not a plain multu in the first use); frame is 0x40 vs candidate 0x58 (fewer spills needed). Next step: compile saved_best-style source with the stack frame reduced: try replacing the per-use index with a single u8 *ip = &gActiveEmitterIds[i] pointer, and check whether the target's idx*0xB4 is computed as ((idx*3)<<2) (sll/subu/addu), which suggests idx*180 written as (idx*45)<<2 or similar.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032196.5440052,
-  "score_before": 1830,
-  "score_after": 1830,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
  },
  {
   "function": "func_80221F44",
@@ -73383,14 +73310,6 @@
   "score_after": 3910
  },
  {
-  "function": "updateActiveEmitters",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping at my effort limit before compiling. Handoff: saved best 1830; a previous agent reached 3165 at rev f62e3f244a2d (compiles) by dropping the local idx and re-indexing gActiveEmitterIds[i] at each use (target reloads lbu from $s3 every time). Current draft does not compile as-is: gSfxSndHandles and D_802523E8 are undeclared, and the (0, 0xAD) cast and the & 0xFFFFFFFFFFFFFFFFu noise must be cleaned to *(u8 *)(entry + 0xAD). Next step: start from rev f62e3f244a2d and fix the declarations; keep gEmitterPool in $s6 with 0xB4 in $s7.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040196.690866,
-  "score_before": 1830,
-  "score_after": 1830
- },
- {
   "function": "__osPackRamWriteData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session (low effort budget). Read the target: the frame is 0x58, not 0x60 as in the saved draft; $s0 holds arg0 across the jal func_8024A590 (beqz $s0 later); $v1 (dst) and $a2 (arg2) are spilled to 0x54/0x60($sp) around the call, and the buf stores go to 0x2C..0x52($sp). Saved candidate c2a8860c20dc scores 3944 and compiles. Same family as func_80245924.",
   "by": "api-claude-haiku-5-5-20",
@@ -74706,14 +74625,6 @@
   "created_at": 1797042663.755319,
   "score_before": 3910,
   "score_after": 3910
- },
- {
-  "function": "updateActiveEmitters",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget reached. Nothing compiled. Start from rev f62e3f244a2d (compiles, 3165); the saved best 1830 is still better. Next step: keep the local idx dropped and re-index gActiveEmitterIds[i] at each use, then match the gEmitterPool register allocation (target keeps it in $s6, with 0xB4 in $s7).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042669.445728,
-  "score_before": 1830,
-  "score_after": 1830
  },
  {
   "function": "func_802165D0",
@@ -91227,15 +91138,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6f01f5896e8b6eae240d7de56e65492fd76fec76f971f119662449ec8604b795"
  },
  {
-  "function": "updateActiveEmitters",
-  "text": "Not matched. The compiling revision f62e3f244a2d is not recoverable here (get_candidate has no source for it). My cleaned rewrite (indexed loop, no goto) compiles but scores 11792 (saved best 1830). Measured mismatch: target walks gActiveEmitterIds through a pointer ($s3, lbu from ($s3) each use) with gEmitterPool in $s6 and 0xB4 in $s7, and frame 0x40; candidate uses indexed loads, frame 0x48, and an extra spill at 0x44. Next step: restore the saved best (1830) with get_candidate(saved_best), then write the loop with `u8 *idp = gActiveEmitterIds;` and `*idp` at each use (not gActiveEmitterIds[i]), and keep the id in a register via reloads; fix the call arguments after that.",
-  "by": "claude-haiku-61",
-  "created_at": 1797280366.621927,
-  "score_before": 1830,
-  "score_after": 1830,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
- },
- {
   "function": "func_80221F44",
   "text": "No match. Saved best 2732 remains the best; I did not beat it this session. Session attempts: clean rewrite (rev 6e979a20067e5e99d52c, score 6140) and the saved-best source recompiled (rev b429fb9a80c74f99858e, score 2772). The target loads gDisplayListPtr (lui/addiu/lw) before the float->u32 conversions and does the cvt.w.s / cfc1 / ctc1 rounding dance per channel. Remaining diffs in the saved-best family: target uses `move $a0,$t9` x5 and `beql $a0,$zero` / `bnez $a0` / `bltz $a0` on the conversion result, and the `lui $t7,0xf700` second-block store comes right after the rounding sequence, not before it. Next step: start from saved_best (2732) and try making the second display-list store's pointer reload (lw from gDisplayListPtr) happen before the 0xFA000000 store, so the frame and stack-slot offsets (target sw a2 at 8($sp), sw a3 at 0xc($sp)) line up.",
   "by": "claude-haiku-61",
@@ -97966,15 +97868,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6f01f5896e8b6eae240d7de56e65492fd76fec76f971f119662449ec8604b795"
  },
  {
-  "function": "updateActiveEmitters",
-  "text": "Session 3 (claude-haiku-61): best of my three rewrites scored 3270 (indexed-free loop with `p++` in the for, gVoiceSlotEmitterMap used as a global array); saved best 1830 is still better. Target multiplies the id by 0xB4 in several ways: the `sll $t8,$s2,2` / `subu` sequences (x*3 then shifts) appear 8 times, while my code uses multu by a 0xB4 register in 2 places. Target keeps gEmitterPool in $s6 and 0xB4 in $s7, and gVoiceSlotEmitterMap is not loaded into a register at entry. Next step: restore saved_best 1830 and try a version that writes the record offset as a local (s32 off = *p * 0xB4) only where the target has multu, then compare the sll/subu pattern (the target may compute `*p * 0xB4` as (x*45)<<2 via an intermediate).",
-  "by": "claude-haiku-61",
-  "created_at": 1797387063.79598,
-  "score_before": 1830,
-  "score_after": 1830,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
- },
- {
   "function": "func_80221F44",
   "text": "Session 3 (claude-haiku-61): clean rewrite (r/g/b/a locals, dl[0]/dl[1] stores, packed 16-bit colour) scored 6140, worse than saved best 2732. Target loads gDisplayListPtr before the float->u32 conversions and uses the cvt/ctc1 rounding sequence per channel, with `move $a0,$t9` x5 and `sra $t5,$a2,2` where my code uses `srl`. Next step: restore saved_best 2732 and try the float->u32 casts as (s32)/(u32) on a temporary per channel, with the gDisplayListPtr load placed before the conversions.",
   "by": "claude-haiku-61",
@@ -102074,15 +101967,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6f01f5896e8b6eae240d7de56e65492fd76fec76f971f119662449ec8604b795"
  },
  {
-  "function": "updateActiveEmitters",
-  "text": "Why it can't get closer this session: a clean rewrite (local `id` copy of *var_s3, while-loop slot search, pointer-based emitter access) scored 11352 against saved best 1830, and the mismatch is structural, not a register nudge. Target frame is 0x40 (mine 0x48), it re-reads `lbu ($s3)` at each use instead of keeping a local id, and it keeps gEmitterPool in $s6 and 0xB4 in $s7 with multu/sll-subu forms for x*3. Next step: start from saved best 1830, remove the `id` local so every use reads *var_s3 directly, and match the 0x40 frame before touching register choices.",
-  "by": "claude-haiku-61",
-  "created_at": 1797402919.090532,
-  "score_before": 1830,
-  "score_after": 1830,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
- },
- {
   "function": "func_80221F44",
   "text": "Session 4 (claude-haiku-61): two clean rewrites with plain (u32)(argN*255.0f)&0xFF casts. (a) gDisplayListPtr loaded, stores deferred, both DL words written at end: 5250. (b) pointer advanced right after load, before conversions, per target order: 8835. Both worse than saved best 2732. Target does each channel's float->u32 as an inlined sequence (cfc1/ctc1 rounding-mode switch, lui 0x4F000000 threshold, cvt.w.s, bltz fixup with 0x80000000 OR) and spills a3 to 0xc($sp) before the first DL word. Plain casts do not reproduce that. Next step: find the source form that emits the per-channel cfc1/ctc1 block; or try the ido-5.3 profile per the earlier note (2707).\n(The best attempt is now C that does what the game does, score 2772: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-61",
@@ -104375,15 +104259,6 @@
   "created_at": 1797411725.554907,
   "score_before": 3910,
   "score_after": 3910
- },
- {
-  "function": "updateActiveEmitters",
-  "text": "claude-haiku-61 session 4: best this session is rev 127e485ac3284b5e1aa1 scoring 6097 (saved best still 1830, so not saved as better). Changes: pointer walk `p = &gActiveEmitterIds; ... p++` with *p in place of the lbu reloads, and slot search as a while loop. This removed the big multiply chain (11702 -> 6097). Remaining diff: frame is 0x48 vs target 0x40; target hoists gEmitterPool into $s6 and keeps 0xB4 multiplies as sll/subu (x*3 then shifts, ~8 times) plus a `move $fp,$zero` in place of my `sw $zero,0x44($sp)` (i is not spilled in the target). Next step: restore saved_best and try keeping `i` as the only counter (drop the separate i and loop on p < &gActiveEmitterIds + gActiveEmitterCount) so the 0x44 spill disappears and the frame drops to 0x40.",
-  "by": "claude-haiku-61",
-  "created_at": 1797411754.393776,
-  "score_before": 1830,
-  "score_after": 1830,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
  },
  {
   "function": "func_80219210",
@@ -110092,15 +109967,6 @@
   "created_at": 1797791441.081866,
   "score_before": 3910,
   "score_after": 3910
- },
- {
-  "function": "updateActiveEmitters",
-  "text": "Not matched. Saved best 8ff32a0b07a93ac3d851 (1830) rechecked; it is the best this session. Local repairs (3 families, compare=true) gave 3012/3065/1900, none better. Two clean rewrites I tried were worse: 5587 (locals p, base, slot, state, i) and 13382 (single u8 id local). Target facts: slot search is do/while over gVoiceSlotEmitterMap (stop at 0xFF or slot==0xF); fault_assert(sAssertSndpTargetExpr, sFileNameAobjC, 0x411); gSfxSndHandles is read with lh (s16*), not s32; gEmitterPool is a pointer variable (lw 0(gEmitterPool)). Target frame 0x40 keeps i in $fp, pool in $s6, 0xB4/0xF/0xFF hoisted to $s7/$s5/$s4, and re-reads lbu from the gActiveEmitterIds pointer at each use. Next step: write the loop with pool pointer held in a local (s6), constants hoisted, and no spilled counter; the saved best's s32 gEmitterPool cast chains are the main structural mismatch.",
-  "by": "claude-haiku-60",
-  "created_at": 1797791525.389857,
-  "score_before": 1830,
-  "score_after": 1830,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
  },
  {
   "function": "func_80221F44",
@@ -132471,5 +132337,148 @@
   "score_before": 2385,
   "score_after": 2385,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:eb4855fc2ede5328745990094e70c2c72d75930480e093fe53cf7c465326bf1c"
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released without compiling. The saved m2c draft has undefined symbols (D_8025B988, D_802523E8 as used), goto-based loop and casts such as (*((u8 *)...) & 0xFFFFFFFFFFFFFFFFu) that need cleaning. Next step: rewrite the loop cleanly as a for-loop over var_s3 with the s0/s1 scan of D_80256DD0 (u8 slots, 0xFF terminator, 0xF limit) as one while-loop, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655400.433525,
+  "score_before": 2335,
+  "score_after": 2335
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending session on context budget. Draft still has undefined externs (D_8025B988 must be declared as a data pointer/array, D_802523E8 as char array, both declared but used with wrong types) and the goto loop plus `& 0xFFFFFFFFFFFFFFFFu` casts that should be removed. Next step: replace the goto loop with a for-loop over the D_80256DD0 slots, declare D_8025B988 as s32 *, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791600.99443,
+  "score_before": 1830,
+  "score_after": 1830
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session budget). Draft has undefined externs: D_8025B988 must be declared as a data pointer/array, D_802523E8 as char array; remove the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise and the goto loop. Next step: rewrite as a for-loop over var_s3 (count D_80256DE0) with the s0/s1 scan of D_80256DD0 (u8 slots, 0xFF = empty, 0xF max), then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817660.059415,
+  "score_before": 1830,
+  "score_after": 1830
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget). Draft fixes before compiling: declare D_8025B988 as a data pointer/array (it is indexed as a base: *(s32*)(D_8025B988 + idx*2)), D_802523E8 as char[]; remove the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise; replace the goto loop_5 with a for-loop scanning D_80256DD0 (u8 slots, 0xFF = empty, 0xF limit). Next step: rewrite as a for-loop over var_s3 (count D_80256DE0), compile, then fix the scan.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846838.648457,
+  "score_before": 1830,
+  "score_after": 1830
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Draft cannot compile as written: D_8025B988 must be declared as a pointer/array (indexed as base with 2-byte stride: *(s32 *)(D_8025B988 + idx*2)), D_802523E8 as char[], and the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise must go (the byte index is just *(u8*)(entry+0xAD)). The goto loop_5 scan of D_80256DD0 (u8 slots, 0xFF = free, up to 0xF) should become a plain for-loop. Next step: rewrite with those fixes, compile once, then compare the scan loop and the state==2 branch against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796859145.385045,
+  "score_before": 1830,
+  "score_after": 1830
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context nearly used). The draft does not compile: D_8025B988 needs a pointer/array declaration (indexed with 2-byte stride: *(s32 *)(D_8025B988 + idx*2)), D_802523E8 needs char[], and the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise must go (the byte index is *(u8 *)(entry + 0xAD)). Replace the goto loop_5 with a for-loop scanning D_80256DD0 (u8 slots, 0xFF = empty, max 0xF). Next step: fix declarations, compile once, read the first mismatch in the scan loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873062.0149188,
+  "score_before": 1830,
+  "score_after": 1830
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Draft fixes before the first compile: D_8025B988 must be a pointer/array (indexed as base with 2-byte stride: *(s32 *)(D_8025B988 + idx*2)); D_802523E8 needs char[]; the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise must go (the byte index is *(u8 *)(entry + 0xAD)); gSfxSndHandles is undefined in the draft (declare it). Next step: clean those, compile, read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011961.038451,
+  "score_before": 1830,
+  "score_after": 1830
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Sound voice-allocation loop, 740 bytes. Not compiled this session (effort budget). Draft does not compile: gSfxSndHandles and D_802523E8 are undeclared; D_8025B988/D_80256DD0 need pointer/array types. Clean up the `& 0xFFFFFFFFFFFFFFFFu` and `(0, 0xAD)` cast noise: the byte index is *(u8 *)(entry + 0xAD). Next step: fix the declarations, compile once, then compare the loop with find_similar matches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026923.822678,
+  "score_before": 1830,
+  "score_after": 1830
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "Compiles now (rev f62e3f244a2d, score 3165; saved best 1830 is still better). Key fixes: drop the local idx and re-index gActiveEmitterIds[i] at each use (target reloads lbu from $s3 every time); declare gEmitterPool as u8*, gSfxSndHandles as void*[], and gActiveEmitterCount as s32. Remaining diffs: target keeps gEmitterPool in $s6 with 0xB4 in $s7 and uses sll/subu/addu patterns (idx*0xB4 is maybe not a plain multu in the first use); frame is 0x40 vs candidate 0x58 (fewer spills needed). Next step: compile saved_best-style source with the stack frame reduced: try replacing the per-use index with a single u8 *ip = &gActiveEmitterIds[i] pointer, and check whether the target's idx*0xB4 is computed as ((idx*3)<<2) (sll/subu/addu), which suggests idx*180 written as (idx*45)<<2 or similar.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032196.5440052,
+  "score_before": 1830,
+  "score_after": 1830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping at my effort limit before compiling. Handoff: saved best 1830; a previous agent reached 3165 at rev f62e3f244a2d (compiles) by dropping the local idx and re-indexing gActiveEmitterIds[i] at each use (target reloads lbu from $s3 every time). Current draft does not compile as-is: gSfxSndHandles and D_802523E8 are undeclared, and the (0, 0xAD) cast and the & 0xFFFFFFFFFFFFFFFFu noise must be cleaned to *(u8 *)(entry + 0xAD). Next step: start from rev f62e3f244a2d and fix the declarations; keep gEmitterPool in $s6 with 0xB4 in $s7.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040196.690866,
+  "score_before": 1830,
+  "score_after": 1830
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget reached. Nothing compiled. Start from rev f62e3f244a2d (compiles, 3165); the saved best 1830 is still better. Next step: keep the local idx dropped and re-index gActiveEmitterIds[i] at each use, then match the gEmitterPool register allocation (target keeps it in $s6, with 0xB4 in $s7).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042669.445728,
+  "score_before": 1830,
+  "score_after": 1830
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "Not matched. The compiling revision f62e3f244a2d is not recoverable here (get_candidate has no source for it). My cleaned rewrite (indexed loop, no goto) compiles but scores 11792 (saved best 1830). Measured mismatch: target walks gActiveEmitterIds through a pointer ($s3, lbu from ($s3) each use) with gEmitterPool in $s6 and 0xB4 in $s7, and frame 0x40; candidate uses indexed loads, frame 0x48, and an extra spill at 0x44. Next step: restore the saved best (1830) with get_candidate(saved_best), then write the loop with `u8 *idp = gActiveEmitterIds;` and `*idp` at each use (not gActiveEmitterIds[i]), and keep the id in a register via reloads; fix the call arguments after that.",
+  "by": "claude-haiku-61",
+  "created_at": 1797280366.621927,
+  "score_before": 1830,
+  "score_after": 1830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "Session 3 (claude-haiku-61): best of my three rewrites scored 3270 (indexed-free loop with `p++` in the for, gVoiceSlotEmitterMap used as a global array); saved best 1830 is still better. Target multiplies the id by 0xB4 in several ways: the `sll $t8,$s2,2` / `subu` sequences (x*3 then shifts) appear 8 times, while my code uses multu by a 0xB4 register in 2 places. Target keeps gEmitterPool in $s6 and 0xB4 in $s7, and gVoiceSlotEmitterMap is not loaded into a register at entry. Next step: restore saved_best 1830 and try a version that writes the record offset as a local (s32 off = *p * 0xB4) only where the target has multu, then compare the sll/subu pattern (the target may compute `*p * 0xB4` as (x*45)<<2 via an intermediate).",
+  "by": "claude-haiku-61",
+  "created_at": 1797387063.79598,
+  "score_before": 1830,
+  "score_after": 1830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "Why it can't get closer this session: a clean rewrite (local `id` copy of *var_s3, while-loop slot search, pointer-based emitter access) scored 11352 against saved best 1830, and the mismatch is structural, not a register nudge. Target frame is 0x40 (mine 0x48), it re-reads `lbu ($s3)` at each use instead of keeping a local id, and it keeps gEmitterPool in $s6 and 0xB4 in $s7 with multu/sll-subu forms for x*3. Next step: start from saved best 1830, remove the `id` local so every use reads *var_s3 directly, and match the 0x40 frame before touching register choices.",
+  "by": "claude-haiku-61",
+  "created_at": 1797402919.090532,
+  "score_before": 1830,
+  "score_after": 1830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "claude-haiku-61 session 4: best this session is rev 127e485ac3284b5e1aa1 scoring 6097 (saved best still 1830, so not saved as better). Changes: pointer walk `p = &gActiveEmitterIds; ... p++` with *p in place of the lbu reloads, and slot search as a while loop. This removed the big multiply chain (11702 -> 6097). Remaining diff: frame is 0x48 vs target 0x40; target hoists gEmitterPool into $s6 and keeps 0xB4 multiplies as sll/subu (x*3 then shifts, ~8 times) plus a `move $fp,$zero` in place of my `sw $zero,0x44($sp)` (i is not spilled in the target). Next step: restore saved_best and try keeping `i` as the only counter (drop the separate i and loop on p < &gActiveEmitterIds + gActiveEmitterCount) so the 0x44 spill disappears and the frame drops to 0x40.",
+  "by": "claude-haiku-61",
+  "created_at": 1797411754.393776,
+  "score_before": 1830,
+  "score_after": 1830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "Not matched. Saved best 8ff32a0b07a93ac3d851 (1830) rechecked; it is the best this session. Local repairs (3 families, compare=true) gave 3012/3065/1900, none better. Two clean rewrites I tried were worse: 5587 (locals p, base, slot, state, i) and 13382 (single u8 id local). Target facts: slot search is do/while over gVoiceSlotEmitterMap (stop at 0xFF or slot==0xF); fault_assert(sAssertSndpTargetExpr, sFileNameAobjC, 0x411); gSfxSndHandles is read with lh (s16*), not s32; gEmitterPool is a pointer variable (lw 0(gEmitterPool)). Target frame 0x40 keeps i in $fp, pool in $s6, 0xB4/0xF/0xFF hoisted to $s7/$s5/$s4, and re-reads lbu from the gActiveEmitterIds pointer at each use. Next step: write the loop with pool pointer held in a local (s6), constants hoisted, and no spilled counter; the saved best's s32 gEmitterPool cast chains are the main structural mismatch.",
+  "by": "claude-haiku-60",
+  "created_at": 1797791525.389857,
+  "score_before": 1830,
+  "score_after": 1830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
+ },
+ {
+  "function": "updateActiveEmitters",
+  "text": "425 (was 1830). Every row matches except register choice. Draft fixes: faultAssert(sAssertSndpTargetExpr, sFileNameAobjC, 0x411); handle table s16 (lh); a second & 0xFFFFFFFF reload in the state==1 block gives the shift-form *0xB4; drop var_v0-as-id reuse (state var must not live across calls: target state is $v0, id $s2); empty if (var_s1) {} after the startEmitterVoice call. Remaining: target colours loop-pointer/slot web $s0 and counter $s1 (uopt order: counter priority 85 takes $s0 first, loop ptr goes to $v0, &map[i] CSE temp gets $s1); need source where loop ptr and slot are one web. Declaration-order shuffles and empty-if inserts exhausted.",
+  "by": "manual-00ee8d79a0aa49da",
+  "created_at": 1798071529.674536,
+  "score_before": 1830,
+  "score_after": 425,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:28d80a07d42b2895527a185fccb0d525891f3a4a7f5787eda6b498fe0f4b3f23"
  }
 ]

@@ -192497,6 +192497,98 @@
    "vram": 2149787344,
    "unit": "local_source_51539610236",
    "mode": "rom"
+  },
+  "updateActiveEmitters": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "6742f67d7d2639072e186d240237be1c662cb25a"
+   },
+   "symbols_sha256": "75d97013f48ebe4630a83b12f167d0a38c3dbf422f1578020dc98fa58e659af2",
+   "recorded_at": 1798071854.822832,
+   "attempt_id": 51539718193,
+   "source_sha256": "4987594c39b5f4c7d8ac46363949c14094dd1b6576da4e55ddc6aef417efc5c6",
+   "header_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca",
+   "context_version": 331,
+   "compiler": {
+    "toolchain": "ido-7.1",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-7.1",
+    "registry_sha256": "254fbf480d44570c62b98a1caeaf39a9e058cf5e8c050f98de6da203233ecd1e",
+    "install_sha256": "a89e916fb5a463b9f6862f83fe4f534e7bdb08442efb62e910e45801908e2552",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-7.1",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-woff",
+      "649,838,712"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "6742f67d7d2639072e186d240237be1c662cb25a",
+     "game_code": "NERE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-7.1/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca"
+   },
+   "target_sha256": "e9e8579a5f76361ac9b1e6118a5c6a2624ab867da7e2eec44f81ae9e0acabd09",
+   "relocations_sha256": "c1e8e8ff783e6b6b364680b1d9b8a3fdca6bda6d9e45ac5ee9d5fad8d418ff5a",
+   "vram": 2149592888,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -195091,7 +195183,8 @@
   "5fe35c3f82100652113cb5062003e3b00b066de4fb45b8f5e2b72a6d71371e4f": "typedef struct { u32 w0; u32 w1; } GfxW;\ntypedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } VtxR;\ns32 debugPrintf(s32 *);\nextern s32 sEndTmeshNotEnoughVtxsMsg;\nextern VtxR *gGeomVtxRecBuf;\nextern s16 gRecordCursor;\nextern s16 gRecordSubmitMark;\nextern GfxW *gDisplayListPtr;\n#define SH(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define SPVTX(pkt, v, n, v0) { GfxW *_g = (pkt); _g->w0 = (SH(4, 24, 8) | SH((((n) - 1) << 4) | (v0), 16, 8) | SH(sizeof(VtxR) * (n), 0, 16)); _g->w1 = (u32) (v); }\n#define SPTRI(pkt, a, b, c, f) { GfxW *_g = (pkt); _g->w0 = SH(0xBF, 24, 8); _g->w1 = (SH((f), 24, 8) | SH((a) * 10, 16, 8) | SH((b) * 10, 8, 8) | SH((c) * 10, 0, 8)); }\nvoid func_8021F50C(void)\n{\n  s16 n;\n  s16 count;\n  s16 start;\n  s16 i;\n  u8 flag;\n  count = gRecordCursor - gRecordSubmitMark;\n  flag = 0;\n  if (count < 3)\n  {\n    debugPrintf(&sEndTmeshNotEnoughVtxsMsg);\n    return;\n  }\n  start = gRecordSubmitMark;\n  while (count > 0)\n  {\n    if (start != gRecordSubmitMark)\n    {\n      count += 2;\n    }\n    if (count < 16) { n = count; } else { n = 16; }\n    SPVTX(gDisplayListPtr++, (u32) &gGeomVtxRecBuf[start] + 0x80000000, n, 0);\n    count -= n;\n    n -= 2;\n    start += n;\n    for (i = 0; i < n; i++)\n    {\n      if (flag) { SPTRI(gDisplayListPtr++, i, i + 2, i + 1, 0); }\n      else { SPTRI(gDisplayListPtr++, i, i + 1, i + 2, 0); }\n      flag ^= 1;\n    }\n  }\n}\n",
   "5f4209cf774329c53c69d4824d367f9ad647edd4891264c5676208a94a14409e": "\nstruct Deb {\n    char pad0[0x10];\n    f32 m10;\n    char pad14[0x18];\n    f32 mtx[12];\n    f32 m5C;\n    f32 m60;\n    f32 m64;\n    char pad68[0x6C];\n    f32 mD4;\n    char padD8[0x4];\n    s32 mDC;\n    f32 mE0, mE4, mE8, mEC, mF0, mF4, mF8, mFC, m100;\n    char pad104[0x10];\n    f32 m114;\n    char pad118[0x4];\n    f32 m11C, m120, m124;\n};\nextern \"C\" {\nvoid math_mtx4Identity(float *);\nf32 randomUnitFloat();\nvoid mtxRotateAxis(f32 *, f32, s32);\nf32 fastSin(f32);\nextern f32 D_80342CD4, D_80342CD8, D_80342CE8, D_80342CEC, D_80342CF0, D_80342CF4;\nextern f64 D_80342CE0;\n}\nextern \"C\" void func_802D2C08(Deb *p, f32 arg1, f32 arg2) {\n    f32 dt;\n    f32 t;\n    f32 angle;\n    f32 s;\n    f32 ry;\n    f32 rx;\n    f32 a;\n\n    if (p->m124 == 0.0f) {\n        p->m124 = arg1;\n        if ((p->mDC == 0x28) || (p->mDC == 0x29)) {\n            p->mFC = randomUnitFloat();\n        } else {\n            p->mFC = (randomUnitFloat() - 0.5f) * D_80342CD4;\n        }\n        p->m100 = (randomUnitFloat() - 0.5f) * D_80342CD8;\n    }\n\n    t = p->m124 + (arg1 - p->m124) / (D_80342CE0 * (arg1 - p->m124) + 1.0);\n    angle = t * D_80342CE8 / p->mE8 * D_80342CEC * 2.0f;\n    angle += p->mE4;\n    p->m114 = p->m64;\n    math_mtx4Identity(p->mtx);\n    p->m5C = fastSin(angle + D_80342CF0) * p->mE0;\n    p->m60 = fastSin(angle) * p->mE0;\n    mtxRotateAxis(p->mtx, angle, 0x7A);\n    p->m11C -= arg2;\n    p->m120 -= arg2;\n    rx = fastSin(arg1 / p->mEC + p->m11C);\n    ry = fastSin(arg1 / p->mF0 + p->m120);\n    dt = arg1 - p->m124;\n    s = dt + 20.0f;\n    a = rx * p->mF4 + p->mFC * dt / s;\n    ry = ry * p->mF8 + p->m100 * dt / s;\n    mtxRotateAxis(p->mtx, a, 0x78);\n    mtxRotateAxis(p->mtx, ry, 0x79);\n\n    p->m64 = p->m114 - arg2 * D_80342CF4 * (arg1 - p->m124);\n    if ((p->mDC == 0x29) && (p->m114 < -15.0f)) {\n        p->mD4 = arg1;\n        p->m10 = 0.0f;\n        return;\n    }\n    if (p->m114 < -200.0f) {\n        p->mD4 = arg1;\n        p->m10 = 0.0f;\n    }\n}\n",
   "24eb2572fbd17c455b559ca8955dccd2b828e8318dcd2932e1ebd5306d3c6f7e": "u16 getChanIdByIndex(s32);\ns32 addrInRangeList(s32, s32);\n\ntypedef struct {\n    s32 field_0;\n    s32 field_4;\n    s32 field_8;\n    s32 field_C;\n} Leaf;\n\ntypedef struct {\n    Leaf *leaves;\n    u8 count;\n    u8 pad_5[0x1F];\n} Mid;\n\ntypedef struct {\n    Mid *mids;\n    u8 count;\n} Top;\n\ntypedef struct {\n    u8 pad_0[8];\n    Top *tops;\n    u8 pad_C[4];\n    u8 count;\n} Rec;\n\ns32 func_802086CC(Rec *list, s32 target, s32 filterFlags, s32 cmpMode, s32 cmpValue) {\n    s32 i;\n    s32 j;\n    s32 k;\n    Mid *mid;\n    Leaf *leaf;\n    Top *top;\n    s32 entryId;\n    s32 value;\n\n    for (i = 0; i < list->count; i++) {\n        top = &list->tops[i];\n        for (j = 0; j < top->count; j++) {\n            mid = &top->mids[j];\n            for (k = 0; k < mid->count; k++) {\n                leaf = &mid->leaves[k];\n                entryId = leaf->field_0 & 0xFFF;\n                if (filterFlags & 0x200) {\n                    if (entryId == 0xFFF) {\n                        continue;\n                    }\n                    value = getChanIdByIndex(entryId);\n                    if ((cmpMode & 1) && (value != cmpValue)) {\n                        continue;\n                    }\n                    if ((cmpMode & 2) && (cmpValue < value)) {\n                        continue;\n                    }\n                    if ((cmpMode & 4) && (value < cmpValue)) {\n                        continue;\n                    }\n                }\n                if (filterFlags & 0x400) {\n                    if ((cmpMode & 1) && (entryId != cmpValue)) {\n                        continue;\n                    }\n                    if ((cmpMode & 2) && (cmpValue < entryId)) {\n                        continue;\n                    }\n                    if ((cmpMode & 4) && (entryId < cmpValue)) {\n                        continue;\n                    }\n                }\n                if (addrInRangeList(target, leaf->field_C) != 0) {\n                    return 1;\n                }\n            }\n        }\n    }\n    return 0;\n}\n",
-  "f839397656ff9cd8918901a72276d62f1c5b81c37bd50ffbb763ca52f688a231": "extern u16 gWrappedCellGrid[64][64];\nu16 func_802326D0(s32 arg0, s16 arg1, s16 arg2, u8 arg3) {\n    s16 d;\n    arg1 = arg1 - arg0 * 16;\n    arg2 = arg2 - arg0 * 16;\n    if (arg3 != 0) {\n        d = arg2 - arg1;\n        if (d == 1 || d == 0 || d == -0x3F) {\n            return 0xFFFF;\n        }\n        arg1 = arg1 + 1;\n        arg2 = arg2 - 1;\n        if (arg1 >= 0x40) {\n            arg1 -= 0x40;\n        } else if (arg1 < 0) {\n            arg1 += 0x40;\n        }\n        if (arg2 >= 0x40) {\n            arg2 -= 0x40;\n        } else if (arg2 < 0) {\n            arg2 += 0x40;\n        }\n        return gWrappedCellGrid[arg1][arg2];\n    }\n    d = arg2 - arg1;\n    if (d == -1 || d == 0 || d == 0x3F) {\n        return 0xFFFF;\n    }\n    arg1 = arg1 - 1;\n    arg2 = arg2 + 1;\n    if (arg1 >= 0x40) {\n        arg1 -= 0x40;\n    } else if (arg1 < 0) {\n        arg1 += 0x40;\n    }\n    if (arg2 >= 0x40) {\n        arg2 -= 0x40;\n    } else if (arg2 < 0) {\n        arg2 += 0x40;\n    }\n    return gWrappedCellGrid[arg2][arg1];\n}\n"
+  "f839397656ff9cd8918901a72276d62f1c5b81c37bd50ffbb763ca52f688a231": "extern u16 gWrappedCellGrid[64][64];\nu16 func_802326D0(s32 arg0, s16 arg1, s16 arg2, u8 arg3) {\n    s16 d;\n    arg1 = arg1 - arg0 * 16;\n    arg2 = arg2 - arg0 * 16;\n    if (arg3 != 0) {\n        d = arg2 - arg1;\n        if (d == 1 || d == 0 || d == -0x3F) {\n            return 0xFFFF;\n        }\n        arg1 = arg1 + 1;\n        arg2 = arg2 - 1;\n        if (arg1 >= 0x40) {\n            arg1 -= 0x40;\n        } else if (arg1 < 0) {\n            arg1 += 0x40;\n        }\n        if (arg2 >= 0x40) {\n            arg2 -= 0x40;\n        } else if (arg2 < 0) {\n            arg2 += 0x40;\n        }\n        return gWrappedCellGrid[arg1][arg2];\n    }\n    d = arg2 - arg1;\n    if (d == -1 || d == 0 || d == 0x3F) {\n        return 0xFFFF;\n    }\n    arg1 = arg1 - 1;\n    arg2 = arg2 + 1;\n    if (arg1 >= 0x40) {\n        arg1 -= 0x40;\n    } else if (arg1 < 0) {\n        arg1 += 0x40;\n    }\n    if (arg2 >= 0x40) {\n        arg2 -= 0x40;\n    } else if (arg2 < 0) {\n        arg2 += 0x40;\n    }\n    return gWrappedCellGrid[arg2][arg1];\n}\n",
+  "4987594c39b5f4c7d8ac46363949c14094dd1b6576da4e55ddc6aef417efc5c6": "typedef struct {\n    u8 pad[0x8C];\n    u8 soundIdx;\n    u8 pad2[0x13];\n    s32 state;\n    s32 unkA4;\n    s32 unkA8;\n    u8 unkAC;\n    u8 voiceIdx;\n    u8 pad3[2];\n    s8 unkB0;\n    u8 pad4[3];\n} Emitter;\ns32 alSndpGetState(void *);\nvoid debugPrint(void *, ...);\nvoid startEmitterVoice(u8);\nvoid applyEmitterVoice(u8);\nvoid dumpEmitterDebug(u8);\nvoid faultAssert(char *, char *, s32);\nvoid setSfxPlayerIndex(void *, s16);\nextern s8 *gSfxPlayer;\nextern char sFmtUvPlayVoicesBusy[];\nextern char sFmtPlayingObject[];\nextern char sFmtObjectGettingNewVoice[];\nextern char sFmtCheckingObjectPlaying[];\nextern char sFmtObjectIsPlaying[];\nextern u8 gActiveEmitterIds[];\nextern u8 gVoiceSlotEmitterMap[];\nextern s32 gActiveEmitterCount;\nextern Emitter *gEmitterPool;\nextern s16 *gSfxSndHandles;\nextern char sFileNameAobjC[];\nextern char sAssertSndpTargetExpr[];\nvoid updateActiveEmitters(void) {\n    s32 i;\n    s32 j;\n\n    debugPrint(sFmtUvPlayVoicesBusy, gActiveEmitterCount);\n    for (i = 0; i < gActiveEmitterCount; i++) {\n        debugPrint(sFmtPlayingObject, gActiveEmitterIds[i]);\n        dumpEmitterDebug(gActiveEmitterIds[i]);\n        if (gEmitterPool[gActiveEmitterIds[i]].state == 0) {\n            j = 0;\n while (gVoiceSlotEmitterMap[j] != 0xFF && j != 0xF) { j++; }\n            debugPrint(sFmtObjectGettingNewVoice, gActiveEmitterIds[i], gVoiceSlotEmitterMap[j], j);\n            gVoiceSlotEmitterMap[j] = gActiveEmitterIds[i];\n            gEmitterPool[gActiveEmitterIds[i]].voiceIdx = j;\n            startEmitterVoice(gActiveEmitterIds[i]);\n        }\n        if (gEmitterPool[gActiveEmitterIds[i]].state == 1) {\n            startEmitterVoice(gActiveEmitterIds[i]);\n        }\n        if (gEmitterPool[gActiveEmitterIds[i]].state == 2) {\n            debugPrint(sFmtCheckingObjectPlaying, gActiveEmitterIds[i]);\n            setSfxPlayerIndex(gSfxPlayer, gSfxSndHandles[gEmitterPool[gActiveEmitterIds[i]].voiceIdx]);\n            if (*(s32 *) (gSfxPlayer + 0x3C) == -1) {\n                faultAssert(sAssertSndpTargetExpr, sFileNameAobjC, 0x411);\n            }\n            if (alSndpGetState(gSfxPlayer) == 1) {\n                debugPrint(sFmtObjectIsPlaying, gActiveEmitterIds[i]);\n                gEmitterPool[gActiveEmitterIds[i]].state = 8;\n                gEmitterPool[gActiveEmitterIds[i]].unkB0 = 0;\n            }\n        }\n        if (gEmitterPool[gActiveEmitterIds[i]].state == 8) {\n            applyEmitterVoice(gActiveEmitterIds[i]);\n        }\n    }\n}\n"
  },
  "headers": {
   "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c": "/* context.h for AERO FIGHTERS ASSAUL: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n",
