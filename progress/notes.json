@@ -12248,15 +12248,6 @@
   "score_after": 16044
  },
  {
-  "function": "func_8020D790",
-  "text": "Not matched. Saved best remains 5901 (rev 446108ef90090b02047c). Changing func_80209914's prototype to void scored worse (6041, rev a043689aa3ff8191e13c), so I did not keep it. Target frame is 0xC8, candidate 0xF0: the candidate keeps too many float temps live across the loop (spills to 0xD8..0xE8), and the target loads the 0x437F0000 (255.0f) constant into a register at loop entry while the candidate uses 0x4F80 (2^32 unsigned-fix constant) first. Next step: rework the local float temps so the sp98/sp90/sp94 and arg4/arg3 reassignments match the target's register/spill order, starting from the saved best rather than the void-prototype variant. Two outer-function call signatures (func_802096F4, func_80209914) are still uncertain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657197.1678221,
-  "score_before": 18094,
-  "score_after": 6041,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
- },
- {
   "function": "clipSegmentToCellBox",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; I did not compile. The inherited best (score 11242) and the candidate are clip/interpolation code with about 250 instructions. The candidate reads locals before assignment (__repair_var_fs1_2 in the early return, __repair_var_fs0_1 in a compare, __repair_temp_fv0_2_arg7 in an else branch), so it is not a valid C reference and should be rewritten from the assembly rather than tuned. Next step: derive a fresh clip routine from the target's first 40 instructions (argument loads a0..a3 and stack args at 0x78/0x7C), with every local initialised before use, then compile the early-return branch alone.",
   "by": "api-claude-haiku-5-5-20",
@@ -31760,14 +31751,6 @@
   "score_after": 13793
  },
  {
-  "function": "func_8020D790",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched after 91+ prior attempts. This session: ido-5.3 variant of the saved C scored 5642 (77.4%, same as recorded); the frame differs (target 0xC8, ours 0xF0), and the target loads f32 args arg4..arg7 from the caller's stack (0xDC/0xE0/0xE4/0xD8) and keeps a2/a3 in fs5/fs4 regs; ours keeps more float temps live across the loop (spills at 0xD8-0xE8). The callee prototype mismatch (func_80209914 declared s32 but defined void) was noted by the reviewer; changing it previously scored worse. Next step: rewrite the float-argument pass-through as a function taking arg4..arg7 only through locals in the target's order (load arg5/arg6/arg7 into locals before computing temp_fv0/temp_fv1), and check the 0xC8 frame with a reduced set of spill-size locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794327.073318,
-  "score_before": 5777,
-  "score_after": 5777
- },
- {
   "function": "clipSegmentToCellBox",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match this session. The inherited candidate (rev 5367fa757c9098ecd028) is unreliable: it is full of __repair_* artifacts and reads locals before assignment (e.g. __repair_var_fs1_2, __repair_var_fs0_1, __repair_temp_fv0_2_arg7), and it compares arg7 with itself. Next step: discard it and write a clean C version from get_assembly, using the saved best (rev with score 6175) only as a reference for the clip/interpolation structure: the function loads 6 f32 values through pointer args, does a divide by (arg7 - *arg3), clamps against arg6/arg8/arg9, then stores back through all six pointers.",
   "by": "api-claude-haiku-5-5-20",
@@ -41105,14 +41088,6 @@
   "created_at": 1796819217.658598,
   "score_before": 13793,
   "score_after": 13793
- },
- {
-  "function": "func_8020D790",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). Prior history: 91+ attempts, best about 5777 to 5901. Target frame 0xC8, candidate 0xF0: the candidate keeps too many float temps live across the loop. Next step: remove the duplicated do{}while(0) wrappers and the unused register temps (temp_t8, temp_t7), keep only the live float temps, and aim at the frame size before register tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819223.7512891,
-  "score_before": 5777,
-  "score_after": 5777
  },
  {
   "function": "clipSegmentToCellBox",
@@ -52845,14 +52820,6 @@
   "score_after": 13793
  },
  {
-  "function": "func_8020D790",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Prior notes: 91+ attempts, best 5777 (ido-7.1) / 5642 (ido-5.3). Target frame 0xC8 vs ours 0xF0; ours keeps too many float temps live across the loop. Next step: drop the do{}while(0) wrappers and unused temps (temp_t8, temp_t7), keep only live float temps, and check whether the target loads arg4..arg7 from the caller's stack (0xD8..0xE4) as the ido-5.3 note says.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847925.803523,
-  "score_before": 5777,
-  "score_after": 5777
- },
- {
   "function": "clipSegmentToCellBox",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). The inherited candidate is unusable: __repair_* artifacts, locals read before assignment, arg7 compared with itself. Next step: discard it and write a clean clip/interpolation version from the target asm, one local per float temp, then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -57978,15 +57945,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3546600575ae456a0c6c616575dad7442e661f22c9054446abe47b9073e6d221"
  },
  {
-  "function": "func_8020D790",
-  "text": "Tried the suggested cleanup: removed do{}while(0) wrappers and unused temp_t8/temp_t7 from the saved C. Compiled as revision 14dc6c1d117bda41e361, score 6051, worse than saved best 5777. Frame is 0xe8 vs target 0xc8. Target loads 255.0f as lui 0x437f0000, candidate uses 0x4f80 (the unsigned-conversion constant) for the 4294967296.0f adds, and register allocation of the float temps differs throughout. Next step: keep saved best (0439c65e587c) as the base. Try making the (f32)u8 conversions match the target by writing the sign-check as an unsigned compare on a loaded u8 local, and check whether the target keeps sp94/sp90/sp98 in stack slots at 0x94/0x90/0x98 (as in our best). Not promising in small steps; the target's frame layout needs a different local set.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796862572.0119581,
-  "score_before": 5781,
-  "score_after": 5781,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
- },
- {
   "function": "clipSegmentToCellBox",
   "text": "Wrote a clean rewrite (one local per load, ternary-style clamps) from the inherited candidate's logic and compiled it once: revision 291618a96e5618836c19, score 24153. It is a stub (99 of 252 insns): I dropped the second clamp/division block (c.eq.s on t0==v0 branch, the (arg8 - temp)/temp_fv0_2 updates, and the sp4C/sp48 correction branches). The target has a 0x68 frame with sdc1 of $f20/$f22/$f24/$f26 at 0x8..0x20, and its first loads are lwc1 $f4,($a3), lwc1 $f0,($a2), lwc1 $f24,($a1), lwc1 $f16,($a0), with *arg4 read from 0x78($sp) (stack arg). Inherited candidate (saved best 6175) has __repair_* artifacts and reads uninitialised locals, so it is not a valid base; the rewrite needs the full control flow rebuilt from the assembly. Next step: rebuild the complete function from the target asm (the f32 clip of 6 values by arg6..arg9, division s0=d1/d0, then the two correction branches that store sp4C/sp48 to arg2/arg5), with the 4 callee-saved float locals, and compile once to read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -62305,14 +62263,6 @@
   "created_at": 1796874715.417404,
   "score_before": 13793,
   "score_after": 13793
- },
- {
-  "function": "func_8020D790",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Checked this session: try_compiler ido-5.3 with the saved C gives 5672 (77.3%), no better than the 5642 noted. Frame still 0xf0 vs target 0xc8. Target saves arg0/arg1 into s4/s3 (move $s4,$a0; move $s3,$a1) and reloads float args from the caller frame at 0xd8/0xdc/0xe0/0xe4, while ours keeps extra float temps (lwc1 0x100..0x10c) live. Target also loads 255.0f via lui 0x437f0000 then mtc1, while ours uses 0x4f80 for unsigned-conversion adds. Next step: rewrite from the assembly as a fresh clean C with only the live float temps (f20,f22,f24,f26,f28,f30 in the target), arg0/arg1 copied to locals before the loop, then fix frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874726.317076,
-  "score_before": 5777,
-  "score_after": 5777
  },
  {
   "function": "clipSegmentToCellBox",
@@ -86658,15 +86608,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:70b8a82b4a323eb62d9bc6516abdbf3d7f6573f86065ef38f4fdfee159819578"
  },
  {
-  "function": "func_8020D790",
-  "text": "Not matched. Clean rewrite (no do/while wrappers, no register locals, loop via u8* p = arg0 + i*0x10) scored 7085 vs saved best 5777. Frame 0xd8 vs target 0xc8. The target keeps the float args in $f12/$f14 and reloads caller-frame floats at 0xdc/0xe0/0xe4/0xf4 region; the candidate treats arg2..arg7 as float-in-int-reg and uses more saved FP regs ($f20-$f30), and the loop pointer goes to s2 in the target vs s0 in ours. Next step: restore saved_best (5777) and try the ido-5.3 profile noted on the claim (5642) before further edits; the first fix is the frame size (drop the extra fa0/fa1/fv0 temps and the 'i' counter so the loop uses p directly).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079452.4019651,
-  "score_before": 5781,
-  "score_after": 5781,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
- },
- {
   "function": "clipSegmentToCellBox",
   "text": "Not matched; session capacity nearly used, so releasing unworked-beyond-one-compile. Inherited candidate (cee24f45da5325879a36, score 6172) is still full of __repair_* artifacts and wrong frame: candidate frame 0x98 vs target 0x68. Target saves sdc1 $f26 @0x20, $f24 @0x18 (and $f22/$f20/$f30 style pairs), loads *arg2 via $f0 and *arg1 via $f24 first, *arg0 into $f16. Next step: write a clean version with only the real locals (no repair temps, no reassigned parameters), use 4 double-width saved FP locals so the frame reaches 0x68, then reorder the arg loads to match target line 1-8.",
   "by": "api-claude-haiku-5-5-20",
@@ -101228,15 +101169,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3546600575ae456a0c6c616575dad7442e661f22c9054446abe47b9073e6d221"
  },
  {
-  "function": "func_8020D790",
-  "text": "Releasing early, at effort limit: this session compiled one rewrite (rev df737135b06d, 9771) that is worse than the saved best (4846). Prior notes record 91+ attempts with best 5777 under ido-7.1, so this function needs a careful expression-tree reconstruction, not a local repair. Key facts: target frame 0xc8 (ours 0xd8); the 1.0f constant is loaded via lui $at,0x3f80 / mtc1 into $f12 before the (1.0f - argN) subtractions; a2/a3 are moved from int regs into $f12/$f14 (mtc1 $a2,$f12); the loop body is a 0x10-stride walk over bytes +0xC/+0xD/+0xE scaled by 1/255, then written back \u00d7255 as u8, with the +6 u16 flag selecting between two blends. Next step: start from the saved best (4846), keep its arg typing, and reorder only the (1.0f - argN) terms to match the target's operand order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797282919.628946,
-  "score_before": 5781,
-  "score_after": 5781,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
- },
- {
   "function": "clipSegmentToCellBox",
   "text": "Compiled once: clean stub scored 23252 (87 of 252 target insns), worse than saved best 6125, so the saved best is the start. Diff shows the target frame is 0x68 with callee-saved sdc1 $f20/$f22/$f24/$f26 at 0x8..0x20; my stub frame was 0x40 and had no saves. Stack args: 0x78 = a4 pointer, 0x7C = a5 pointer, 0x80..0x8C = f32 a6..a9. Loads: *a0 -> ft4, *a1 -> fs2, *a2 -> fv0, *a3 -> fs3, *a4 -> fs1, *a5 -> fv1, all spilled to 0x2C..0x48. Structure is a 252-insn clip/interpolation with a div.s slope when p3 != p0, and a straight-clamp branch when equal. Next step: write the whole control flow from get_assembly lines 0-284 with every branch (bc1f/bc1fl/bc1t) as its own if-chain, keep one f32 local per spilled float, then compile once and read the stack rows first.",
   "by": "claude-haiku-61",
@@ -109114,14 +109046,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3546600575ae456a0c6c616575dad7442e661f22c9054446abe47b9073e6d221"
  },
  {
-  "function": "func_8020D790",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not worked this session. Saved best 5777 (from prior notes, 91+ attempts). Both rewrites tried in this handoff chain were worse (9771, 7085). Target frame 0xc8 vs ours 0xd8. Target keeps arg2..arg5 floats in $f12/$f14 and reloads caller-frame floats at 0xdc/0xe0/0xe4/0xf4. The candidate treats arg2..arg7 as int-register floats and spills extra FP regs ($f20-$f30).\nNext step: rebuild the expression tree from the target assembly (the (1.0f - argN) * argM terms and the byte-channel loop) with the float args as f32 params in f12/f14, not int-reg floats. Fix the frame size before registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797389266.667397,
-  "score_before": 4846,
-  "score_after": 4846
- },
- {
   "function": "clipSegmentToCellBox",
   "text": "Not matched. My clean rewrite (clip with slope, 6 f32 loads, chained clamps) compiled to 73 insns vs target 252, score 21221, worse than saved best 6125. The target is a large clip/interpolation routine with heavy branching, callee-saved fs/f20..f26 spills (frame 0x68, sdc1 at 0x8..0x20), and stack args 0x78=a4 ptr, 0x7C=a5 ptr, 0x80..0x8C=f32 a6..a9. The inherited candidate has undeclared __repair_* names and uninitialised uses, so it is not a usable base. Next step: split the 252-insn body into labelled branch blocks using get_assembly pages of 40 lines, write the full control flow before any register tuning.\nclean rewrite of the clip/interpolation logic as a stub\nscored 21221 (73 of 252 insns); worse than saved best 6125",
   "by": "claude-haiku-61",
@@ -113822,15 +113746,6 @@
   "score_before": 4052,
   "score_after": 4052,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3546600575ae456a0c6c616575dad7442e661f22c9054446abe47b9073e6d221"
- },
- {
-  "function": "func_8020D790",
-  "text": "claude-haiku-61: released early at session effort limit, not matched. Two fresh rewrites compiled, both worse than saved best 4846: (a) per-channel loop with hoisted kx/ky/kz/kw/ka, rev dee6b347f4ae3fbca6ad, 8667, frame 0x100; (b) do-while with i++ and the three precomputed products as locals, rev fb58d26a52f80b7b3c8e, 8342, frame 0xd8. Target frame is 0xc8 with f20-f30 saved and spills at 0x90/0x94/0x98 (sp98/sp94/sp90 products) and 0xd8. Target loads 1.0f via lui $at,0x3f80 once and keeps 1-arg5/1-arg6/1-z values live across the loop. Ours recomputes 1.0f in the loop and reads arg4..arg7 spilled at 0xec/0xf0/0xf4, so the source is missing the cross-loop live values. Next step: start from get_candidate(base=saved_best) and convert the products sp98/sp94/sp90 into one-time-computed f32 locals that the loop body reads, then fix frame to 0xc8 before any register work.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405041.635125,
-  "score_before": 5781,
-  "score_after": 5781,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
  },
  {
   "function": "clipSegmentToCellBox",
@@ -133913,5 +133828,90 @@
   "score_before": 8007,
   "score_after": 8007,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
+ },
+ {
+  "function": "func_8020D790",
+  "text": "Not matched. Saved best remains 5901 (rev 446108ef90090b02047c). Changing func_80209914's prototype to void scored worse (6041, rev a043689aa3ff8191e13c), so I did not keep it. Target frame is 0xC8, candidate 0xF0: the candidate keeps too many float temps live across the loop (spills to 0xD8..0xE8), and the target loads the 0x437F0000 (255.0f) constant into a register at loop entry while the candidate uses 0x4F80 (2^32 unsigned-fix constant) first. Next step: rework the local float temps so the sp98/sp90/sp94 and arg4/arg3 reassignments match the target's register/spill order, starting from the saved best rather than the void-prototype variant. Two outer-function call signatures (func_802096F4, func_80209914) are still uncertain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657197.1678221,
+  "score_before": 18094,
+  "score_after": 6041,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
+ },
+ {
+  "function": "func_8020D790",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched after 91+ prior attempts. This session: ido-5.3 variant of the saved C scored 5642 (77.4%, same as recorded); the frame differs (target 0xC8, ours 0xF0), and the target loads f32 args arg4..arg7 from the caller's stack (0xDC/0xE0/0xE4/0xD8) and keeps a2/a3 in fs5/fs4 regs; ours keeps more float temps live across the loop (spills at 0xD8-0xE8). The callee prototype mismatch (func_80209914 declared s32 but defined void) was noted by the reviewer; changing it previously scored worse. Next step: rewrite the float-argument pass-through as a function taking arg4..arg7 only through locals in the target's order (load arg5/arg6/arg7 into locals before computing temp_fv0/temp_fv1), and check the 0xC8 frame with a reduced set of spill-size locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794327.073318,
+  "score_before": 5777,
+  "score_after": 5777
+ },
+ {
+  "function": "func_8020D790",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). Prior history: 91+ attempts, best about 5777 to 5901. Target frame 0xC8, candidate 0xF0: the candidate keeps too many float temps live across the loop. Next step: remove the duplicated do{}while(0) wrappers and the unused register temps (temp_t8, temp_t7), keep only the live float temps, and aim at the frame size before register tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819223.7512891,
+  "score_before": 5777,
+  "score_after": 5777
+ },
+ {
+  "function": "func_8020D790",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Prior notes: 91+ attempts, best 5777 (ido-7.1) / 5642 (ido-5.3). Target frame 0xC8 vs ours 0xF0; ours keeps too many float temps live across the loop. Next step: drop the do{}while(0) wrappers and unused temps (temp_t8, temp_t7), keep only live float temps, and check whether the target loads arg4..arg7 from the caller's stack (0xD8..0xE4) as the ido-5.3 note says.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847925.803523,
+  "score_before": 5777,
+  "score_after": 5777
+ },
+ {
+  "function": "func_8020D790",
+  "text": "Tried the suggested cleanup: removed do{}while(0) wrappers and unused temp_t8/temp_t7 from the saved C. Compiled as revision 14dc6c1d117bda41e361, score 6051, worse than saved best 5777. Frame is 0xe8 vs target 0xc8. Target loads 255.0f as lui 0x437f0000, candidate uses 0x4f80 (the unsigned-conversion constant) for the 4294967296.0f adds, and register allocation of the float temps differs throughout. Next step: keep saved best (0439c65e587c) as the base. Try making the (f32)u8 conversions match the target by writing the sign-check as an unsigned compare on a loaded u8 local, and check whether the target keeps sp94/sp90/sp98 in stack slots at 0x94/0x90/0x98 (as in our best). Not promising in small steps; the target's frame layout needs a different local set.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796862572.0119581,
+  "score_before": 5781,
+  "score_after": 5781,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
+ },
+ {
+  "function": "func_8020D790",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Checked this session: try_compiler ido-5.3 with the saved C gives 5672 (77.3%), no better than the 5642 noted. Frame still 0xf0 vs target 0xc8. Target saves arg0/arg1 into s4/s3 (move $s4,$a0; move $s3,$a1) and reloads float args from the caller frame at 0xd8/0xdc/0xe0/0xe4, while ours keeps extra float temps (lwc1 0x100..0x10c) live. Target also loads 255.0f via lui 0x437f0000 then mtc1, while ours uses 0x4f80 for unsigned-conversion adds. Next step: rewrite from the assembly as a fresh clean C with only the live float temps (f20,f22,f24,f26,f28,f30 in the target), arg0/arg1 copied to locals before the loop, then fix frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874726.317076,
+  "score_before": 5777,
+  "score_after": 5777
+ },
+ {
+  "function": "func_8020D790",
+  "text": "Not matched. Clean rewrite (no do/while wrappers, no register locals, loop via u8* p = arg0 + i*0x10) scored 7085 vs saved best 5777. Frame 0xd8 vs target 0xc8. The target keeps the float args in $f12/$f14 and reloads caller-frame floats at 0xdc/0xe0/0xe4/0xf4 region; the candidate treats arg2..arg7 as float-in-int-reg and uses more saved FP regs ($f20-$f30), and the loop pointer goes to s2 in the target vs s0 in ours. Next step: restore saved_best (5777) and try the ido-5.3 profile noted on the claim (5642) before further edits; the first fix is the frame size (drop the extra fa0/fa1/fv0 temps and the 'i' counter so the loop uses p directly).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079452.4019651,
+  "score_before": 5781,
+  "score_after": 5781,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
+ },
+ {
+  "function": "func_8020D790",
+  "text": "Releasing early, at effort limit: this session compiled one rewrite (rev df737135b06d, 9771) that is worse than the saved best (4846). Prior notes record 91+ attempts with best 5777 under ido-7.1, so this function needs a careful expression-tree reconstruction, not a local repair. Key facts: target frame 0xc8 (ours 0xd8); the 1.0f constant is loaded via lui $at,0x3f80 / mtc1 into $f12 before the (1.0f - argN) subtractions; a2/a3 are moved from int regs into $f12/$f14 (mtc1 $a2,$f12); the loop body is a 0x10-stride walk over bytes +0xC/+0xD/+0xE scaled by 1/255, then written back \u00d7255 as u8, with the +6 u16 flag selecting between two blends. Next step: start from the saved best (4846), keep its arg typing, and reorder only the (1.0f - argN) terms to match the target's operand order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797282919.628946,
+  "score_before": 5781,
+  "score_after": 5781,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
+ },
+ {
+  "function": "func_8020D790",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not worked this session. Saved best 5777 (from prior notes, 91+ attempts). Both rewrites tried in this handoff chain were worse (9771, 7085). Target frame 0xc8 vs ours 0xd8. Target keeps arg2..arg5 floats in $f12/$f14 and reloads caller-frame floats at 0xdc/0xe0/0xe4/0xf4. The candidate treats arg2..arg7 as int-register floats and spills extra FP regs ($f20-$f30).\nNext step: rebuild the expression tree from the target assembly (the (1.0f - argN) * argM terms and the byte-channel loop) with the float args as f32 params in f12/f14, not int-reg floats. Fix the frame size before registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389266.667397,
+  "score_before": 4846,
+  "score_after": 4846
+ },
+ {
+  "function": "func_8020D790",
+  "text": "claude-haiku-61: released early at session effort limit, not matched. Two fresh rewrites compiled, both worse than saved best 4846: (a) per-channel loop with hoisted kx/ky/kz/kw/ka, rev dee6b347f4ae3fbca6ad, 8667, frame 0x100; (b) do-while with i++ and the three precomputed products as locals, rev fb58d26a52f80b7b3c8e, 8342, frame 0xd8. Target frame is 0xc8 with f20-f30 saved and spills at 0x90/0x94/0x98 (sp98/sp94/sp90 products) and 0xd8. Target loads 1.0f via lui $at,0x3f80 once and keeps 1-arg5/1-arg6/1-z values live across the loop. Ours recomputes 1.0f in the loop and reads arg4..arg7 spilled at 0xec/0xf0/0xf4, so the source is missing the cross-loop live values. Next step: start from get_candidate(base=saved_best) and convert the products sp98/sp94/sp90 into one-time-computed f32 locals that the loop body reads, then fix frame to 0xc8 before any register work.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405041.635125,
+  "score_before": 5781,
+  "score_after": 5781,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
  }
 ]
