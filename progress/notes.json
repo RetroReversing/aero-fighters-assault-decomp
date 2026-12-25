@@ -123957,14 +123957,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
  },
  {
-  "function": "loadLevelDs",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has undefined externs (D_802751E0, D_80275F88, D_80253B94) and messy temporaries with broken expressions such as `(0 & 0xFFFFFFFFFFFFFFFFu)`. Next step: declare the externs, simplify the temporaries, then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659249.926731,
-  "score_before": 16793,
-  "score_after": 16793
- },
- {
   "function": "fillTileMap",
   "text": "Not matched. Target is a VRAM fill (0x800DA800 halfword stores paired with D_80100000 stores, same offset), 4 halfwords per loop iteration, 0x140-halfword rows. The color is computed as (arg0<<11)|((arg1&0xFF)<<6)|((arg2&0xFF)<<1), stored in $t1. The target has odd dead-looking code after an unconditional `b` (a bne loop with a3=0) and a 16x unrolled body, so simple nested for-loops score 11960 (far worse than saved 6255). The m2c draft's D_80100000 extern and &(&D_80100000)[i] form does not compile. Next step: model the two row loops by byte offsets from u8 bases (`(u8*)0x800DA800 + off`, `(u8*)&D_80100000 + off`), then match the 0x130-count third loop (+0x260 offset, t2 uses %lo(D_80100008)) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -124032,14 +124024,6 @@
   "score_after": 152
  },
  {
-  "function": "loadLevelDs",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this session's context budget is nearly used. The draft's externs are declared now (D_802751E0, D_80275F88, D_80253B94 appear in the extern list). It still has broken casts like `(D_80275F7C & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu`, a dangling `else if (var_s1)` and a few do{}while(0) wrappers; the nested loops need collapsing to the target's shape. Untested Next step: compile once after replacing the 64-bit masks with plain `D_80275F7C` and removing the `else\\n if (var_s1)` construct, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797266.114756,
-  "score_before": 16793,
-  "score_after": 16793
- },
- {
   "function": "fillTileMap",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); no compile on this claim. Saved best 6255 (revision 0c4fab4f970effadd3f4 is the draft; prior best 11850 per handoff). Next step: rewrite as plain nested loops (outer over rows of 0x140 halfwords, inner 4 halfwords per iteration) with D_80100000 declared as an s16 array so the address math compiles, then judge it.",
   "by": "api-claude-haiku-5-5-20",
@@ -124079,15 +124063,6 @@
   "created_at": 1796812041.8538911,
   "score_before": 152,
   "score_after": 152
- },
- {
-  "function": "loadLevelDs",
-  "text": "No match. My three compiles this session were stubs (only the prologue, the limit checks and the func_8022BBAC call), so they scored 47k-48k and tell nothing about the loops. The saved best (16793) is the full-body draft and is still the one to start from. Facts from the target: frame 0xC0 (ra at 0x34, s0 at 0x18, s6 at 0x30, s3 at 0x24, s2 at 0x20, s1 at 0x1c); s0 = &D_80280BC0 is loaded once and used as a u16 limit table (offsets 0x2,0xA,0xC,0xE,0x10,0x12,0x16,0x1C), and the 0x3C limit check compares against 0x1C; the object is stored in D_80280B68. Each of the 11 list loops follows one pattern: count = u16 at obj+N, list ptr = s32 at obj+N-4, for each id: if table[id]==0, table[id]=func_80224ABC(magic,id); then D_80280Bxx = count. The lists at 0x2C use a remap through D_802751E0 (u16 count at +0, u16 table at +4, u16 ids at +8). Next step: take the saved-best C, put the s0 limit table behind a local `char *s0 = D_80280BC0` (not as a global per-offset extern, which codegen turns into lui/lh of D_80280BC8+4), and fix the frame size before any register work.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822217.9418728,
-  "score_before": 23400,
-  "score_after": 23400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6481f8d51998667ab971c72c6038384670d8da711442372cd8f7e9f8fd5a279"
  },
  {
   "function": "fillTileMap",
@@ -124131,76 +124106,12 @@
   "score_after": 152
  },
  {
-  "function": "loadLevelDs",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked, with no new compile, because the session's effort budget is nearly used. The saved best is 16793 (full-body draft; the 23400 entry was stub-only and is not informative). Target facts: frame 0xC0, ra at 0x34, s0 at 0x18, s6 at 0x30, s3 at 0x24, s2 at 0x20, s1 at 0x1C; s0 = &D_80280BC0 loaded once. The draft still has broken casts (`(D_80275F7C & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu`), a dangling `else if (var_s1)`, and undefined externs (D_802751E0, D_80275F88, D_80253B94 are declared but the last compile reported them undefined). The nested do/while loops are repeated per table; the same loop shape repeats 9 times and should be written once with a helper pattern. Next step: fix the casts and the dangling else, then compile once to get the frame and first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849545.401243,
-  "score_before": 16793,
-  "score_after": 16793
- },
- {
   "function": "initStageObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked to end the session cleanly; no compile was run on this claim. The current C as served has undeclared D_8032AA74 and D_8032AA80 (compile error). Start from saved best rev 451baa277a62ace7c3a2 (score 157, frame 0x38 matches). Remaining diff: spill slot sw $a0 at 0x2c in target vs 0x28 in ours; byte-counter block shape (target: lbu; addiu; andi; move; sb, then branch on the andi result). Next step: compile 451baa277a62ace7c3a2 once, then try moving the temp_a0 declaration to shift the spill slot by 4.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796852167.5671182,
   "score_before": 152,
   "score_after": 152
- },
- {
-  "function": "loadLevelDs",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The saved candidate (score 16793) is the full-body m2c draft and does not build. It uses undeclared globals D_802751E0, D_80275F88 and D_80253B94 (they are declared in the header above, so check the header is included), and it has malformed `else if (var_s1)` and `do { } while (0)` wrappers. Target facts from the handoff: frame 0xC0, ra at 0x34, s0 at 0x18, s6 at 0x30, s3 at 0x24, s2 at 0x20, s1 at 0x1C; s0 = &D_80280BC0 is loaded once. Next step: remove the broken wrappers and the 64-bit `& 0xFFFFFFFFFFFFFFFF` casts, make the loop body one shared template since most blocks differ only in the hash constant, the global, and the field offset, then compile once and read the stack offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866048.875563,
-  "score_before": 16793,
-  "score_after": 16793
- },
- {
-  "function": "loadLevelDs",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. Fix the draft first: the globals D_802751E0, D_80275F88, D_80253B94 are used but not declared before use (they are declared in the header, so check the header is included). Remove the malformed `else if (var_s1)` wrapper and the `do { } while (0)` wrappers, and fix the `(D_80275F7C & 0xFFFFFFFFFFFFFFFFu) & ...` expression to a plain load. Then compile once for a real score. Next step: compile the repaired draft and check the frame size (target 0xC0) against the prologue.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877194.955866,
-  "score_before": 16793,
-  "score_after": 16793
- },
- {
-  "function": "loadLevelDs",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). The saved candidate (score 16793) is the raw full-body m2c draft and does not build. Fix needed: remove the malformed `else if (var_s1)` and the do{}while(0) wrappers, and the `(0 & ...)` / comma-expression residue. Globals are declared in the header above. Next step: rewrite the function as a sequence of the same per-table loops (each: load count and table pointer from v0, loop over u16 indices, fill gPoolBlockX[idx] via func_80224ABC when zero, then store the count to D_80280Bxx), compile once, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013703.7412171,
-  "score_before": 16793,
-  "score_after": 16793
- },
- {
-  "function": "loadLevelDs",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used; no compile). Saved candidate (16793) is the raw full-body m2c draft and does not build: remove the malformed `else if (var_s1)` wrapper in the gPoolBlockC loop, remove the do{}while(0) wrappers, and clean the `(0 & ...)`/comma residue. Next step: rewrite each of the ~10 table-fill loops in one shared form (count from *(u16*)(temp_v0+off), index from the table pointer at off-4, fill-if-null via func_80224ABC), then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034115.9595819,
-  "score_before": 16793,
-  "score_after": 16793
- },
- {
-  "function": "loadLevelDs",
-  "text": "No compile this session (low effort budget). Saved candidate 16793 is raw m2c and does not build: remove the malformed `else if (var_s1)` wrapper in the gPoolBlockC loop, remove the do{}while(0) wrappers, and clean the (0 & ...) and comma residue. Next step: rewrite each of the ~10 table-fill loops as a plain for/while over the u16 list, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041803.724564,
-  "score_before": 16793,
-  "score_after": 16793
- },
- {
-  "function": "loadLevelDs",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved candidate 16793 is raw m2c and does not build: remove the malformed `else if (var_s1)` wrapper in the gPoolBlockC loop, remove the do{}while(0) wrappers, and clean the (0 & ...) and comma residue. Next step: rewrite each of the ~10 table-fill loops as a plain for/while over the u16 list, then compile once and check the diff for register/order mismatches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041821.915288,
-  "score_before": 16793,
-  "score_after": 16793
- },
- {
-  "function": "loadLevelDs",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session allowance is nearly used. Saved candidate 16793 is raw m2c and does not build. Fixes needed before scoring: remove the malformed `else if (var_s1)` / `else if` residue around the gPoolBlockC loop (use a plain else with func_80231A24); remove the do{}while(0) wrappers (around var_s1_2, var_s1_9); remove the (u16)/long/register residue and the `(gHeapCurPtr & 0xFFFFFFFFFFFFFFFF...)` expression (use gHeapCurPtr); `if (0) {}` blocks; and the table-fill loops (about 10 of them, each reading u16 list at +0x28/+0x10/+0x18/+0x20/+0x30/+0x38/+0x40/+0x48, count at +0x2C/+0x14/+0x1C/+0x24/+0x34/+0x3C/+0x44/+0x4C) can be rewritten as one plain for loop per table over a u16 index. Next step: rewrite each table-fill loop as a plain `for (i = 0; i < count; i++)` over the u16 list, compile once, then fix the frame and gResRemapTable remap loop order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043484.854833,
-  "score_before": 16793,
-  "score_after": 16793
  },
  {
   "function": "fillTileMap",
@@ -124289,15 +124200,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
  },
  {
-  "function": "loadLevelDs",
-  "text": "Stub rewrite compiled once: score 47754 (134 vs 479 insns). It drops the ten table-fill loops, so it is not a valid direction on its own. Target begins with a 0xc0-byte frame and saves s0..s6/ra; the saved-best 16793 draft is the only candidate with the loops present. Next step: start from the saved best (get_candidate base=saved_best) and fix only the malformed residue (else-if wrapper around gPoolBlockC loop, do{}while(0) wrappers, comma/0& expressions), compiling after each loop rewrite. Do not use the stub; it does not reach the loop structure.",
-  "by": "claude-haiku-61",
-  "created_at": 1797289718.424489,
-  "score_before": 23400,
-  "score_after": 23400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6481f8d51998667ab971c72c6038384670d8da711442372cd8f7e9f8fd5a279"
- },
- {
   "function": "fillTileMap",
   "text": "Still unmatched; saved best 6255 (rev 0c4fab4f970e) stands. This session: recompiling the saved draft's logic as clean C scored 9190 (worse, the target spills a0 at (sp) and computes the two bases 0x800DA800 and D_80100000 with separate lui/ori hoists). Next step: restart from the saved 6255 draft, not my rewrite; first match the prologue (sw $a0,($sp) and the andi $t8 register order) before touching the loop bodies.",
   "by": "claude-haiku-61",
@@ -124334,15 +124236,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9db4eadaa49568069d730df7ac05ffb1b6dad90c7e6a25cd31f4f8933ad5b71c"
  },
  {
-  "function": "loadLevelDs",
-  "text": "Not matched. My compile of a cleaned-up rewrite (revision ce72a91e40206eb7034d) was a stub, not a real candidate: it dropped the ten table-fill loops and scored 47744 (126 vs 479 insns). Do not use it as a base. Target has a 0xc0 frame and saves s0..s6 and ra. The saved best 16793 is the only candidate that keeps the loops, but it is raw m2c and does not build (malformed else-if around the gPoolBlockC loop, do{}while(0) wrappers, mixed var_s1 names). Next step: restore saved_best, then fix only the build errors and the else-if residue (plain else calling func_80231A24) before judging the diff.",
-  "by": "claude-haiku-61",
-  "created_at": 1797392538.354668,
-  "score_before": 23400,
-  "score_after": 23400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6481f8d51998667ab971c72c6038384670d8da711442372cd8f7e9f8fd5a279"
- },
- {
   "function": "fillTileMap",
   "text": "No match. This session: compiled the clean rewrite from the handoff; it scored 9190 (worse than saved best 6255). Measured diffs: target spills a0 at (sp) and a1 at 4(sp), a2 at 8(sp); the rewrite spills a1 at 4(sp) only, and the target computes the 0x800DA800 base with lui $at/ori $at hoisted, while the rewrite uses lui $t2 + ori $t2 and %hi(D_80100000) in a separate lui. Register allocation (andi $t8 vs $a2) also differs. Saved best 6255 (rev 0c4fab4f970e) stands. Next step: start from saved best, not the rewrite, and first match the prologue spills (sw $a0,($sp); sw $a1,4($sp); sw $a2,8($sp)) so the arg homes line up; then fix the two base hoists (lui $at,0x800d; ori $at,$at,0xa800) before the loops.\nclean rewrite of the two-stage loop (single-stage nested do/while with separate bases)\nworse: 9190 vs saved best 6255; spill layout and base hoists differ",
   "by": "claude-haiku-61",
@@ -124358,15 +124251,6 @@
   "created_at": 1797395733.99384,
   "score_before": 152,
   "score_after": 152
- },
- {
-  "function": "loadLevelDs",
-  "text": "Releasing now, and the reason is that this session cannot get closer: I have not built a full 479-instruction body, and both of my compiles were stubs I wrote by mistake (scores 45539 and 47744), so they measure nothing useful. Saved best 16793 keeps the loops but is raw m2c that does not build (malformed else-if around the gPoolBlockC loop, do{...}while(0) wrappers). Target: 479 insns, frame 0xc0, saves ra and s0..s6. Next step: get_candidate(base=\"saved_best\"), fix only the build residue to get a compiling body, then compare the full body against the target before touching registers or the frame.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407649.866906,
-  "score_before": 23400,
-  "score_after": 23400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6481f8d51998667ab971c72c6038384670d8da711442372cd8f7e9f8fd5a279"
  },
  {
   "function": "fillTileMap",
@@ -134056,5 +133940,121 @@
   "score_before": 11814,
   "score_after": 11337,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has undefined externs (D_802751E0, D_80275F88, D_80253B94) and messy temporaries with broken expressions such as `(0 & 0xFFFFFFFFFFFFFFFFu)`. Next step: declare the externs, simplify the temporaries, then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659249.926731,
+  "score_before": 16793,
+  "score_after": 16793
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this session's context budget is nearly used. The draft's externs are declared now (D_802751E0, D_80275F88, D_80253B94 appear in the extern list). It still has broken casts like `(D_80275F7C & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu`, a dangling `else if (var_s1)` and a few do{}while(0) wrappers; the nested loops need collapsing to the target's shape. Untested Next step: compile once after replacing the 64-bit masks with plain `D_80275F7C` and removing the `else\\n if (var_s1)` construct, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797266.114756,
+  "score_before": 16793,
+  "score_after": 16793
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "No match. My three compiles this session were stubs (only the prologue, the limit checks and the func_8022BBAC call), so they scored 47k-48k and tell nothing about the loops. The saved best (16793) is the full-body draft and is still the one to start from. Facts from the target: frame 0xC0 (ra at 0x34, s0 at 0x18, s6 at 0x30, s3 at 0x24, s2 at 0x20, s1 at 0x1c); s0 = &D_80280BC0 is loaded once and used as a u16 limit table (offsets 0x2,0xA,0xC,0xE,0x10,0x12,0x16,0x1C), and the 0x3C limit check compares against 0x1C; the object is stored in D_80280B68. Each of the 11 list loops follows one pattern: count = u16 at obj+N, list ptr = s32 at obj+N-4, for each id: if table[id]==0, table[id]=func_80224ABC(magic,id); then D_80280Bxx = count. The lists at 0x2C use a remap through D_802751E0 (u16 count at +0, u16 table at +4, u16 ids at +8). Next step: take the saved-best C, put the s0 limit table behind a local `char *s0 = D_80280BC0` (not as a global per-offset extern, which codegen turns into lui/lh of D_80280BC8+4), and fix the frame size before any register work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822217.9418728,
+  "score_before": 23400,
+  "score_after": 23400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6481f8d51998667ab971c72c6038384670d8da711442372cd8f7e9f8fd5a279"
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked, with no new compile, because the session's effort budget is nearly used. The saved best is 16793 (full-body draft; the 23400 entry was stub-only and is not informative). Target facts: frame 0xC0, ra at 0x34, s0 at 0x18, s6 at 0x30, s3 at 0x24, s2 at 0x20, s1 at 0x1C; s0 = &D_80280BC0 loaded once. The draft still has broken casts (`(D_80275F7C & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu`), a dangling `else if (var_s1)`, and undefined externs (D_802751E0, D_80275F88, D_80253B94 are declared but the last compile reported them undefined). The nested do/while loops are repeated per table; the same loop shape repeats 9 times and should be written once with a helper pattern. Next step: fix the casts and the dangling else, then compile once to get the frame and first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849545.401243,
+  "score_before": 16793,
+  "score_after": 16793
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The saved candidate (score 16793) is the full-body m2c draft and does not build. It uses undeclared globals D_802751E0, D_80275F88 and D_80253B94 (they are declared in the header above, so check the header is included), and it has malformed `else if (var_s1)` and `do { } while (0)` wrappers. Target facts from the handoff: frame 0xC0, ra at 0x34, s0 at 0x18, s6 at 0x30, s3 at 0x24, s2 at 0x20, s1 at 0x1C; s0 = &D_80280BC0 is loaded once. Next step: remove the broken wrappers and the 64-bit `& 0xFFFFFFFFFFFFFFFF` casts, make the loop body one shared template since most blocks differ only in the hash constant, the global, and the field offset, then compile once and read the stack offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866048.875563,
+  "score_before": 16793,
+  "score_after": 16793
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. Fix the draft first: the globals D_802751E0, D_80275F88, D_80253B94 are used but not declared before use (they are declared in the header, so check the header is included). Remove the malformed `else if (var_s1)` wrapper and the `do { } while (0)` wrappers, and fix the `(D_80275F7C & 0xFFFFFFFFFFFFFFFFu) & ...` expression to a plain load. Then compile once for a real score. Next step: compile the repaired draft and check the frame size (target 0xC0) against the prologue.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877194.955866,
+  "score_before": 16793,
+  "score_after": 16793
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). The saved candidate (score 16793) is the raw full-body m2c draft and does not build. Fix needed: remove the malformed `else if (var_s1)` and the do{}while(0) wrappers, and the `(0 & ...)` / comma-expression residue. Globals are declared in the header above. Next step: rewrite the function as a sequence of the same per-table loops (each: load count and table pointer from v0, loop over u16 indices, fill gPoolBlockX[idx] via func_80224ABC when zero, then store the count to D_80280Bxx), compile once, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013703.7412171,
+  "score_before": 16793,
+  "score_after": 16793
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used; no compile). Saved candidate (16793) is the raw full-body m2c draft and does not build: remove the malformed `else if (var_s1)` wrapper in the gPoolBlockC loop, remove the do{}while(0) wrappers, and clean the `(0 & ...)`/comma residue. Next step: rewrite each of the ~10 table-fill loops in one shared form (count from *(u16*)(temp_v0+off), index from the table pointer at off-4, fill-if-null via func_80224ABC), then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034115.9595819,
+  "score_before": 16793,
+  "score_after": 16793
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "No compile this session (low effort budget). Saved candidate 16793 is raw m2c and does not build: remove the malformed `else if (var_s1)` wrapper in the gPoolBlockC loop, remove the do{}while(0) wrappers, and clean the (0 & ...) and comma residue. Next step: rewrite each of the ~10 table-fill loops as a plain for/while over the u16 list, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041803.724564,
+  "score_before": 16793,
+  "score_after": 16793
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved candidate 16793 is raw m2c and does not build: remove the malformed `else if (var_s1)` wrapper in the gPoolBlockC loop, remove the do{}while(0) wrappers, and clean the (0 & ...) and comma residue. Next step: rewrite each of the ~10 table-fill loops as a plain for/while over the u16 list, then compile once and check the diff for register/order mismatches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041821.915288,
+  "score_before": 16793,
+  "score_after": 16793
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session allowance is nearly used. Saved candidate 16793 is raw m2c and does not build. Fixes needed before scoring: remove the malformed `else if (var_s1)` / `else if` residue around the gPoolBlockC loop (use a plain else with func_80231A24); remove the do{}while(0) wrappers (around var_s1_2, var_s1_9); remove the (u16)/long/register residue and the `(gHeapCurPtr & 0xFFFFFFFFFFFFFFFF...)` expression (use gHeapCurPtr); `if (0) {}` blocks; and the table-fill loops (about 10 of them, each reading u16 list at +0x28/+0x10/+0x18/+0x20/+0x30/+0x38/+0x40/+0x48, count at +0x2C/+0x14/+0x1C/+0x24/+0x34/+0x3C/+0x44/+0x4C) can be rewritten as one plain for loop per table over a u16 index. Next step: rewrite each table-fill loop as a plain `for (i = 0; i < count; i++)` over the u16 list, compile once, then fix the frame and gResRemapTable remap loop order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043484.854833,
+  "score_before": 16793,
+  "score_after": 16793
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "Stub rewrite compiled once: score 47754 (134 vs 479 insns). It drops the ten table-fill loops, so it is not a valid direction on its own. Target begins with a 0xc0-byte frame and saves s0..s6/ra; the saved-best 16793 draft is the only candidate with the loops present. Next step: start from the saved best (get_candidate base=saved_best) and fix only the malformed residue (else-if wrapper around gPoolBlockC loop, do{}while(0) wrappers, comma/0& expressions), compiling after each loop rewrite. Do not use the stub; it does not reach the loop structure.",
+  "by": "claude-haiku-61",
+  "created_at": 1797289718.424489,
+  "score_before": 23400,
+  "score_after": 23400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6481f8d51998667ab971c72c6038384670d8da711442372cd8f7e9f8fd5a279"
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "Not matched. My compile of a cleaned-up rewrite (revision ce72a91e40206eb7034d) was a stub, not a real candidate: it dropped the ten table-fill loops and scored 47744 (126 vs 479 insns). Do not use it as a base. Target has a 0xc0 frame and saves s0..s6 and ra. The saved best 16793 is the only candidate that keeps the loops, but it is raw m2c and does not build (malformed else-if around the gPoolBlockC loop, do{}while(0) wrappers, mixed var_s1 names). Next step: restore saved_best, then fix only the build errors and the else-if residue (plain else calling func_80231A24) before judging the diff.",
+  "by": "claude-haiku-61",
+  "created_at": 1797392538.354668,
+  "score_before": 23400,
+  "score_after": 23400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6481f8d51998667ab971c72c6038384670d8da711442372cd8f7e9f8fd5a279"
+ },
+ {
+  "function": "loadLevelDs",
+  "text": "Releasing now, and the reason is that this session cannot get closer: I have not built a full 479-instruction body, and both of my compiles were stubs I wrote by mistake (scores 45539 and 47744), so they measure nothing useful. Saved best 16793 keeps the loops but is raw m2c that does not build (malformed else-if around the gPoolBlockC loop, do{...}while(0) wrappers). Target: 479 insns, frame 0xc0, saves ra and s0..s6. Next step: get_candidate(base=\"saved_best\"), fix only the build residue to get a compiling body, then compare the full body against the target before touching registers or the frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407649.866906,
+  "score_before": 23400,
+  "score_after": 23400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6481f8d51998667ab971c72c6038384670d8da711442372cd8f7e9f8fd5a279"
  }
 ]
