@@ -12832,15 +12832,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10ce0ae905966e76537b0525edd53bceddc5934068a481d00bbab72a1f0457a9"
  },
  {
-  "function": "func_80202424",
-  "text": "Best candidate 7b0a5ffd39c4cb314c21 scores 13186 (59% match; from saved_best 932f0ed with `(u8 *)&D_80256D70` cast). Target frame 0xC0 (saves a0 at 0xC0, a1 at 0xC4), ours 0xD8; sp-offset layout differs (target sp38/sp34/sp30 at 0x38/0x34/0x30, ours at 0x84/0x80/0x7C). Register differences: target computes temp_a1 as a2=(arg1&0xFFFF) then sll 2/addu/sll 4 with lui t7 for D_80256D70; ours uses other temps. Also sp28 stored at 0x28 in target, our sp28 at 0x74. Untested next step: declare the locals in the order the target stores them (sp28/sp24/sp20 low stack, float sp30/34/38 at 0x30-0x38), and take temp_a1 via explicit `u8 *temp_a1 = D_80256D70 + ((arg1 & 0xFFFF) * 0x50)` plus `temp_v0 = D_80256DE4 + temp_v1` with the field reads through typed pointers. Expect many register-level differences after frame fix.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658630.203016,
-  "score_before": 13331,
-  "score_after": 13186,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
- },
- {
   "function": "mtxToFixedPoint",
   "text": "Clean rewrite works structurally (frame 0xE8 now matches with `s32 dst[24]` + `s16 spA0[32]`, spA0 at 0xA0). Best = revision 8cd6a70aed2f077383a2, score 13222 (58.8%). Structure: the 16 float->fixed (hi/lo s16 pair, hi at index i, lo at index i+16) stores are straight-line; floats 12-14 clamp to 0x7FFF/-0x8000 with calls to func_80231A24 then `*(s8*)1=0; *(s8*)2=0;` (real target code writes to addresses 1 and 2). Tail: if s0==arg1 copy 0x3C bytes spA0->dst and call func_80228EB0(arg0,arg1,dst[2],dst[3]). Remaining diff: target keeps arg1 in s1 (`move $s1,$a1`, saves s1 at 0x50 and s0 at 0x4C; our saves are s0 at 0x28). Tried `src = arg1` copy: it spilled a1 to the stack instead, frame grew to 0xF0, worse (13504). Untested next step: keep arg1 as the only pointer but force a call-surviving use, e.g. read the floats through `f32 *var_s1 = arg1;` declared AFTER spA0/dst so IDO picks s1; or check the order of the first conversion so that `lwc1 ($s1)` appears before the first call.",
   "by": "api-claude-haiku-5-5-20",
@@ -32243,14 +32234,6 @@
   "score_after": 1342
  },
  {
-  "function": "func_80202424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly spent. Handoff: best candidate 7b0a5ffd39c4cb314c21 scores 13186 (the earlier 9690 note is superseded per the brief). The draft references D_80256DE4 and D_802526B4 as undefined externs (declared at top as s32/f32, check their types against the data). Target frame is 0xC0 (a0 at 0xC0, a1 at 0xC4); ours is 0xD8 and the sp offsets differ (target sp38/sp34/sp30 at 0x38/0x34/0x30). Next step: restore the best candidate, then fix the local declaration order so the frame drops by 0x18 before touching the arithmetic.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796796381.8156679,
-  "score_before": 9690,
-  "score_after": 9690
- },
- {
   "function": "mtxToFixedPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly spent. Handoff: best revision 8cd6a70aed2f077383a2 scores 13222 (the 9861 note is superseded per the brief). The frame now matches (s32 dst[24], s16 spA0[32]). The draft has invalid writes `*(s8 *)1 = 0` / `*(s8 *)2`, which are m2c garbage for the lo/hi bytes of a void pointer: remove them, and the func_80231A24 calls have wrong argument lists (compare with the target). Next step: fix those and check the float->fixed store order with get_assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -41533,14 +41516,6 @@
   "score_before": 1342,
   "score_after": 1342,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ec77734f558387c8ca99ace78ec20862150c6f6837d942337defcfb41bb697a2"
- },
- {
-  "function": "func_80202424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: effort budget is low, so I released it without a build. The draft still has undefined externs D_80256DE4 and D_802526B4 (the compile errors cite them; check their real types and that they are data, not functions). Target frame is 0xC0 (ra/a0 at 0xC0/0xC4); the candidate frame is 0xD8, and the sp38/sp34/sp30 spill slots sit at different offsets. Next step: fix the extern declarations, then compile the best saved candidate (7b0a5ffd39c4cb314c21, 13186) and align the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796821197.677723,
-  "score_before": 9690,
-  "score_after": 9690
  },
  {
   "function": "mtxToFixedPoint",
@@ -53244,14 +53219,6 @@
   "score_after": 1342
  },
  {
-  "function": "func_80202424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for effort budget. Undefined externs in the draft: D_80256DE4 (used as an address offset, so it is likely a s32 or pointer-valued data symbol, not a float) and D_802526B4 (used as f32 multiplier). Check their real types with get_data_unit before compiling. Per the handoff the best candidate is 7b0a5ffd39c4cb314c21 (13186). Target frame 0xC0 (ra/a0 at 0xC0/0xC4) vs candidate 0xD8. Next step: fix the two extern types, compile, then rebuild the sp layout from the target offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849185.249863,
-  "score_before": 9690,
-  "score_after": 9690
- },
- {
   "function": "mtxToFixedPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for effort budget. The draft's `*(s8 *)1 = 0;` and `*(s8 *)2 = 0;` lines (after the func_80231A24 calls in the clamp branches) are invalid m2c output and must be removed or replaced by the real stores. Best saved revision is 8cd6a70aed2f077383a2 (13222); start from it, not this draft. Next step: remove those lines from the best revision and compile.",
   "by": "api-claude-haiku-5-5-20",
@@ -58303,14 +58270,6 @@
   "score_after": 1342
  },
  {
-  "function": "func_80202424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released without compile; out of effort budget). The draft has undefined externs: D_80256DE4 is used as an address offset (declare as s32 or a u8 array base, check with get_data_unit), and D_802526B4 is the f32 multiplier. Target frame 0xC0 (ra/a0 at 0xC0/0xC4); candidate frame 0xD8. Next step: fix the extern types, compile, then shrink the frame by removing unused sp slots (sp24/sp28/sp2C and the Rec_sp2C struct locals).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796865217.538371,
-  "score_before": 9690,
-  "score_after": 9690
- },
- {
   "function": "mtxToFixedPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released without compile; out of effort budget). Start from the saved best rev 8cd6a70aed2f077383a2 (score 13222), not this draft. The draft's `*(s8 *)1 = 0;` and `*(s8 *)2 = 0;` lines are invalid m2c output; remove them or replace them with the real stores. Frame already matches (s32 dst[24], s16 spA0[32]). Next step: compile the saved best with those lines removed, then fix the clamp branch stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -62744,14 +62703,6 @@
   "score_before": 1342,
   "score_after": 1342,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ec77734f558387c8ca99ace78ec20862150c6f6837d942337defcfb41bb697a2"
- },
- {
-  "function": "func_80202424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at my effort budget without a compile. The claimed draft does not compile: D_80256DE4 is undefined (used as an address offset; `temp_v0 = temp_v1 + D_80256DE4`, so declare it as a data address/s32 after get_data_unit check), and D_802526B4 is undefined (f32 multiplier at the mA4 store). Target frame 0xC0 (ra/a0 at 0xC0/0xC4); the draft is 0xD8. Next step: add the two externs, compile, and fix the frame by removing the unused sp-locals (sp40/sp44/sp6C/sp70/sp74 are only used as f32 in the hull path; declare as f32 if the target stores them as floats).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876675.755695,
-  "score_before": 9690,
-  "score_after": 9690
  },
  {
   "function": "mtxToFixedPoint",
@@ -71206,14 +71157,6 @@
   "score_after": 5476
  },
  {
-  "function": "func_80202424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim (low effort budget). The draft has undefined externs: D_80256DE4 (used as an address offset in temp_v0 = temp_v1 + D_80256DE4; check with get_data_unit) and D_802526B4 (f32 multiplier at the mA4 store). Target frame 0xC0 (ra/a0 at 0xC0/0xC4), candidate frame 0xD8. Next step: declare the two data symbols, fix the frame by dropping unused spill locals, then judge.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013449.5921469,
-  "score_before": 9690,
-  "score_after": 9690
- },
- {
   "function": "mtxToFixedPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim (low effort budget). Do not start from this draft: the `*(s8 *)1 = 0;` and `*(s8 *)2 = 0;` lines (after the func_80231A24 calls) are m2c garbage that fails to compile, and the func_80231A24 argument lists are wrong. Start from the saved best (13222, rev 8cd6a70aed2f077383a2). Next step: delete those invalid stores and fix the call argument order to match the target, then judge.",
   "by": "api-claude-haiku-5-5-20",
@@ -77286,15 +77229,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b36ee4fd9fa737aba43aca4e4e4c343a9fab738ee92f83277c917a3c37ff3ebd"
  },
  {
-  "function": "func_80202424",
-  "text": "Draft's undefined externs fixed (gEmitterPool as u8*, gObjXformTable as u8, field loads written as *(f32*)(gEmitterPool+sp24+0x74) etc.). Compiles; best 9978 at rev 101669f9889ba3e99574 (saved historical 9690 is the old draft). Mismatch: frame 0xD0 vs target 0xC0 (target saves ra at 0x14, a0 at 0xC0, a1 at 0xC4 i.e. args above frame); the target's ordering of sp30/sp34/sp38 and the sp3C matrix differs, and register order for the andi/sll address chain (target: a2 holds arg1&0xFFFF, lui of gObjXformTable comes after) differs. try_local_repairs (independent_statement_swap, run_weight_scope, param_in_place_update, reloaded_global_array, lwc1_cvt_int_table_load, parameter_width): none improved on 9978 (best variant 9978 equal; others worse). Next step: rewrite with the temp_a1 address computed as `(arg1 & 0xFFFF) * 0x50` before `arg0` math, and shrink locals by 0x10 (remove the spB8/spA0-range scalars) to get the 0xC0 frame first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033664.428033,
-  "score_before": 9690,
-  "score_after": 9690,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
- },
- {
   "function": "mtxToFixedPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released without a compile to end the session at low effort. The draft does not compile: `*(s8 *)1 = 0;` / `*(s8 *)2 = 0;` (void deref) must be deleted, and the func_80231A24 argument lists are wrong (f and the format symbol are swapped in the Lo branches). Saved best (13222 at rev 8cd6a70aed2f077383a2) is the better start. Next step: delete the invalid lines, fix the argument order from the target's call sites, then compile.",
   "by": "api-claude-haiku-5-5-20",
@@ -80702,14 +80636,6 @@
   "score_after": 5476
  },
  {
-  "function": "func_80202424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; session effort budget nearly used. Saved best 9978 (rev 101669f9889ba3e99574 per earlier notes; claim revision 8ac528fdc1a71fe3b363). Frame: target 0xC0 (ra at 0x14, a0 at 0xC0, a1 at 0xC4, args above frame), ours 0xD0-0xD8. Open: ordering of sp30/sp34/sp38 and sp3C matrix placement. Next step: verify D_80256DE4 and D_802526B4 declarations with get_data_unit, then shrink the spB8..sp84 f32 locals to reach frame 0xC0 before fixing offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041532.0276558,
-  "score_before": 9690,
-  "score_after": 9690
- },
- {
   "function": "mtxToFixedPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for session budget. Do not start from the draft shown here: its `*(s8 *)1 = 0;` / `*(s8 *)2 = 0;` lines (after the func_80231A24 calls) fail to compile, and the func_80231A24 argument lists are wrong in the Lo branches. Start from the saved best (rev 8cd6a70aed2f077383a2, score 13222). Next step: delete those invalid stores, fix the func_80231A24 argument order, then judge the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -81636,14 +81562,6 @@
   "created_at": 1797043193.2798111,
   "score_before": 5476,
   "score_after": 5476
- },
- {
-  "function": "func_80202424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used; no compile). Saved best rev 101669f9889ba3e99574 (9978; claim rev 8ac528fdc1a71fe3b363). Frame: target 0xC0 (ra at 0x14, a0 at 0xC0, a1 at 0xC4, args above frame), ours 0xD0-0xD8. Open: ordering of sp30/sp34/sp38 and the sp3C matrix placement. Next step: from the best, shrink the float locals (spB8..spA0 block) by one slot and re-judge the frame before any register work.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043200.313646,
-  "score_before": 9690,
-  "score_after": 9690
  },
  {
   "function": "mtxToFixedPoint",
@@ -101259,14 +101177,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
  },
  {
-  "function": "func_80202424",
-  "text": "Not compiled this claim; I only mapped the target. Facts from the assembly: frame 0xC0, ra at 0x14, a0 spilled to 0xC0, a1 to 0xC4. obj = gObjXformTable + (u16)arg1*0x50 (a1 at the copy_matrix call). Emitter = gEmitterPool + (u8)arg0*0xB4, and its word at +0x98 is the flags word (tested with &0x8, &0x2, &0x1, &0x4). copy_matrix dest is sp+0x3C as f32 m[16] (m[12..14] at 0x6C..0x74). The body is about 340 instructions with several float branches, two calls to snoweffects_uso_func_00000000 and one to func_80234C30, and stores to emitter +0x9C, +0xA4, +0xAE, +0xAF. The stub candidate covers only the first lines.\nStub candidate only: copy_matrix call, scored 31023.\nNo compile yet; the candidate needs the full body.",
-  "by": "claude-haiku-61",
-  "created_at": 1797285682.939643,
-  "score_before": 8960,
-  "score_after": 8960
- },
- {
   "function": "mtxToFixedPoint",
   "text": "Compiled once. The saved draft did not compile (void derefs `*(s8*)1`, `*(s8*)2`, and swapped func_80231A24 args); I removed those and made the three overflow calls func_80231A24(Fmt, (f64)f). That version scores 15344, worse than the saved best 9443. The target frame is 0xE8 and saves s0/s1/ra (sw $s1,0x50; sw $s0,0x4c; sw $ra,0x54), with arg1 kept in $s1. Mine uses a 0xE0 frame and keeps arg1 in $a1. Target has the elem-12 block computing `sra` with a 0x7FFF clamp and extra `srl $at,$zero,8`/`sb $at,1($zero)` writes, which look like the void-deref lines were actually stray codegen. I did not verify that.\nRebuilt the draft without the void derefs: 15344.\nFrame 0xE0 vs 0xE8; arg1 in a1 instead of s1; mtc1 register choice off.",
   "by": "claude-haiku-61",
@@ -109092,15 +109002,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
  },
  {
-  "function": "func_80202424",
-  "text": "Releasing: it can't get closer this session. The draft is goto/loop-hacked with uninitialised locals and measures at 8960 saved best. A clean rebuild of 322 instructions needs many compiles, and the current candidate is a 17-instruction stub (31022). Structure from the assembly: frame 0xC0, ra at 0x14, a0 spilled at 0xC0, a1 at 0xC4. obj = gObjXformTable + (u16)arg1*0x50 is the copy_matrix source; emitter = gEmitterPool + (u8)arg0*0xB4, with its word at +0x98 as the flags word (tested with &8, &2, &1, &4). The target's first block computes the emitter/flag values into 0x30..0x3C, then branches on flag &8 and &2. Next step: rebuild from the target's first 60 instructions (prologue, copy_matrix(sp+0x3C, obj), the sp30/sp34/sp38 loads), compiling after each block.",
-  "by": "claude-haiku-61",
-  "created_at": 1797391300.929005,
-  "score_before": 9690,
-  "score_after": 9690,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
- },
- {
   "function": "mtxToFixedPoint",
   "text": "Not matched. Best revision d48c61163ef888cc532e scores 12969, worse than the saved best 9443 (rev 8cd6a70aed2f077383a2). Changes tried: removed the non-compiling void-deref lines, passed overflow args as (fmt, (f64)f), used a plain 16-iteration copy loop; dst[24]->dst[28] gives the target's 0xe8 frame. Still wrong: target keeps arg1 in $s1 (sw $s1,0x50; sw $s0,0x4c; move $s1,$a1) and the candidate reloads arg1 from the stack. Target also has srl/sb $at,1($zero) and sb $zero,2($zero) pairs, which look like the overflow-flag stores with the shape of the draft lost. Why I'm stopping: the remaining differences need a structural rewrite of the aliasing/copy path, and the three no-improvement compiles here did not move the score. Next step: start from the saved best, make arg1 a live local copy kept across the calls, and check whether the target's copy loop is unrolled.",
   "by": "claude-haiku-61",
@@ -113706,15 +113607,6 @@
   "score_before": 8007,
   "score_after": 8007,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
- },
- {
-  "function": "func_80202424",
-  "text": "Not matched; can't get closer this session. The m2c draft is goto-hacked (loop_goto_1, a dead `if (0) goto`) with uninitialised locals; its best saved score is 8960. My stub (revision 41fc5a097f9023bfa6b4, 31328) emits only 17 of 322 target instructions, so it measures nothing. Facts from the assembly: frame 0xC0, ra at 0x14, a0 spilled at 0xC0, a1 at 0xC4. obj = gObjXformTable + (u16)arg1*0x50 is the copy_matrix source. Emitter = gEmitterPool + (u8)arg0*0xB4; its word at +0x98 holds flags tested with &0x8, &0x2, &0x1, &0x4. copy_matrix writes an f32 m[16] at sp+0x3C. Next step: rewrite the body without goto, starting from the flags&8 branch (the snoweffects_uso_func_00000000 call pair and the func_80234C30 call), then the tail stores at +0x9C and +0xA4.",
-  "by": "claude-haiku-61",
-  "created_at": 1797406704.742246,
-  "score_before": 9690,
-  "score_after": 9690,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
  },
  {
   "function": "mtxToFixedPoint",
@@ -134056,5 +133948,113 @@
   "score_before": 8618,
   "score_after": 11319,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:816668dec21d7ade778e3360a07edbbf011f26bb4f83c4571a40434dce45f037"
+ },
+ {
+  "function": "func_80202424",
+  "text": "Best candidate 7b0a5ffd39c4cb314c21 scores 13186 (59% match; from saved_best 932f0ed with `(u8 *)&D_80256D70` cast). Target frame 0xC0 (saves a0 at 0xC0, a1 at 0xC4), ours 0xD8; sp-offset layout differs (target sp38/sp34/sp30 at 0x38/0x34/0x30, ours at 0x84/0x80/0x7C). Register differences: target computes temp_a1 as a2=(arg1&0xFFFF) then sll 2/addu/sll 4 with lui t7 for D_80256D70; ours uses other temps. Also sp28 stored at 0x28 in target, our sp28 at 0x74. Untested next step: declare the locals in the order the target stores them (sp28/sp24/sp20 low stack, float sp30/34/38 at 0x30-0x38), and take temp_a1 via explicit `u8 *temp_a1 = D_80256D70 + ((arg1 & 0xFFFF) * 0x50)` plus `temp_v0 = D_80256DE4 + temp_v1` with the field reads through typed pointers. Expect many register-level differences after frame fix.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658630.203016,
+  "score_before": 13331,
+  "score_after": 13186,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
+ },
+ {
+  "function": "func_80202424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly spent. Handoff: best candidate 7b0a5ffd39c4cb314c21 scores 13186 (the earlier 9690 note is superseded per the brief). The draft references D_80256DE4 and D_802526B4 as undefined externs (declared at top as s32/f32, check their types against the data). Target frame is 0xC0 (a0 at 0xC0, a1 at 0xC4); ours is 0xD8 and the sp offsets differ (target sp38/sp34/sp30 at 0x38/0x34/0x30). Next step: restore the best candidate, then fix the local declaration order so the frame drops by 0x18 before touching the arithmetic.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796796381.8156679,
+  "score_before": 9690,
+  "score_after": 9690
+ },
+ {
+  "function": "func_80202424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: effort budget is low, so I released it without a build. The draft still has undefined externs D_80256DE4 and D_802526B4 (the compile errors cite them; check their real types and that they are data, not functions). Target frame is 0xC0 (ra/a0 at 0xC0/0xC4); the candidate frame is 0xD8, and the sp38/sp34/sp30 spill slots sit at different offsets. Next step: fix the extern declarations, then compile the best saved candidate (7b0a5ffd39c4cb314c21, 13186) and align the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796821197.677723,
+  "score_before": 9690,
+  "score_after": 9690
+ },
+ {
+  "function": "func_80202424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for effort budget. Undefined externs in the draft: D_80256DE4 (used as an address offset, so it is likely a s32 or pointer-valued data symbol, not a float) and D_802526B4 (used as f32 multiplier). Check their real types with get_data_unit before compiling. Per the handoff the best candidate is 7b0a5ffd39c4cb314c21 (13186). Target frame 0xC0 (ra/a0 at 0xC0/0xC4) vs candidate 0xD8. Next step: fix the two extern types, compile, then rebuild the sp layout from the target offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849185.249863,
+  "score_before": 9690,
+  "score_after": 9690
+ },
+ {
+  "function": "func_80202424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released without compile; out of effort budget). The draft has undefined externs: D_80256DE4 is used as an address offset (declare as s32 or a u8 array base, check with get_data_unit), and D_802526B4 is the f32 multiplier. Target frame 0xC0 (ra/a0 at 0xC0/0xC4); candidate frame 0xD8. Next step: fix the extern types, compile, then shrink the frame by removing unused sp slots (sp24/sp28/sp2C and the Rec_sp2C struct locals).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796865217.538371,
+  "score_before": 9690,
+  "score_after": 9690
+ },
+ {
+  "function": "func_80202424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at my effort budget without a compile. The claimed draft does not compile: D_80256DE4 is undefined (used as an address offset; `temp_v0 = temp_v1 + D_80256DE4`, so declare it as a data address/s32 after get_data_unit check), and D_802526B4 is undefined (f32 multiplier at the mA4 store). Target frame 0xC0 (ra/a0 at 0xC0/0xC4); the draft is 0xD8. Next step: add the two externs, compile, and fix the frame by removing the unused sp-locals (sp40/sp44/sp6C/sp70/sp74 are only used as f32 in the hull path; declare as f32 if the target stores them as floats).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876675.755695,
+  "score_before": 9690,
+  "score_after": 9690
+ },
+ {
+  "function": "func_80202424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim (low effort budget). The draft has undefined externs: D_80256DE4 (used as an address offset in temp_v0 = temp_v1 + D_80256DE4; check with get_data_unit) and D_802526B4 (f32 multiplier at the mA4 store). Target frame 0xC0 (ra/a0 at 0xC0/0xC4), candidate frame 0xD8. Next step: declare the two data symbols, fix the frame by dropping unused spill locals, then judge.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013449.5921469,
+  "score_before": 9690,
+  "score_after": 9690
+ },
+ {
+  "function": "func_80202424",
+  "text": "Draft's undefined externs fixed (gEmitterPool as u8*, gObjXformTable as u8, field loads written as *(f32*)(gEmitterPool+sp24+0x74) etc.). Compiles; best 9978 at rev 101669f9889ba3e99574 (saved historical 9690 is the old draft). Mismatch: frame 0xD0 vs target 0xC0 (target saves ra at 0x14, a0 at 0xC0, a1 at 0xC4 i.e. args above frame); the target's ordering of sp30/sp34/sp38 and the sp3C matrix differs, and register order for the andi/sll address chain (target: a2 holds arg1&0xFFFF, lui of gObjXformTable comes after) differs. try_local_repairs (independent_statement_swap, run_weight_scope, param_in_place_update, reloaded_global_array, lwc1_cvt_int_table_load, parameter_width): none improved on 9978 (best variant 9978 equal; others worse). Next step: rewrite with the temp_a1 address computed as `(arg1 & 0xFFFF) * 0x50` before `arg0` math, and shrink locals by 0x10 (remove the spB8/spA0-range scalars) to get the 0xC0 frame first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033664.428033,
+  "score_before": 9690,
+  "score_after": 9690,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
+ },
+ {
+  "function": "func_80202424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; session effort budget nearly used. Saved best 9978 (rev 101669f9889ba3e99574 per earlier notes; claim revision 8ac528fdc1a71fe3b363). Frame: target 0xC0 (ra at 0x14, a0 at 0xC0, a1 at 0xC4, args above frame), ours 0xD0-0xD8. Open: ordering of sp30/sp34/sp38 and sp3C matrix placement. Next step: verify D_80256DE4 and D_802526B4 declarations with get_data_unit, then shrink the spB8..sp84 f32 locals to reach frame 0xC0 before fixing offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041532.0276558,
+  "score_before": 9690,
+  "score_after": 9690
+ },
+ {
+  "function": "func_80202424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used; no compile). Saved best rev 101669f9889ba3e99574 (9978; claim rev 8ac528fdc1a71fe3b363). Frame: target 0xC0 (ra at 0x14, a0 at 0xC0, a1 at 0xC4, args above frame), ours 0xD0-0xD8. Open: ordering of sp30/sp34/sp38 and the sp3C matrix placement. Next step: from the best, shrink the float locals (spB8..spA0 block) by one slot and re-judge the frame before any register work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043200.313646,
+  "score_before": 9690,
+  "score_after": 9690
+ },
+ {
+  "function": "func_80202424",
+  "text": "Not compiled this claim; I only mapped the target. Facts from the assembly: frame 0xC0, ra at 0x14, a0 spilled to 0xC0, a1 to 0xC4. obj = gObjXformTable + (u16)arg1*0x50 (a1 at the copy_matrix call). Emitter = gEmitterPool + (u8)arg0*0xB4, and its word at +0x98 is the flags word (tested with &0x8, &0x2, &0x1, &0x4). copy_matrix dest is sp+0x3C as f32 m[16] (m[12..14] at 0x6C..0x74). The body is about 340 instructions with several float branches, two calls to snoweffects_uso_func_00000000 and one to func_80234C30, and stores to emitter +0x9C, +0xA4, +0xAE, +0xAF. The stub candidate covers only the first lines.\nStub candidate only: copy_matrix call, scored 31023.\nNo compile yet; the candidate needs the full body.",
+  "by": "claude-haiku-61",
+  "created_at": 1797285682.939643,
+  "score_before": 8960,
+  "score_after": 8960
+ },
+ {
+  "function": "func_80202424",
+  "text": "Releasing: it can't get closer this session. The draft is goto/loop-hacked with uninitialised locals and measures at 8960 saved best. A clean rebuild of 322 instructions needs many compiles, and the current candidate is a 17-instruction stub (31022). Structure from the assembly: frame 0xC0, ra at 0x14, a0 spilled at 0xC0, a1 at 0xC4. obj = gObjXformTable + (u16)arg1*0x50 is the copy_matrix source; emitter = gEmitterPool + (u8)arg0*0xB4, with its word at +0x98 as the flags word (tested with &8, &2, &1, &4). The target's first block computes the emitter/flag values into 0x30..0x3C, then branches on flag &8 and &2. Next step: rebuild from the target's first 60 instructions (prologue, copy_matrix(sp+0x3C, obj), the sp30/sp34/sp38 loads), compiling after each block.",
+  "by": "claude-haiku-61",
+  "created_at": 1797391300.929005,
+  "score_before": 9690,
+  "score_after": 9690,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
+ },
+ {
+  "function": "func_80202424",
+  "text": "Not matched; can't get closer this session. The m2c draft is goto-hacked (loop_goto_1, a dead `if (0) goto`) with uninitialised locals; its best saved score is 8960. My stub (revision 41fc5a097f9023bfa6b4, 31328) emits only 17 of 322 target instructions, so it measures nothing. Facts from the assembly: frame 0xC0, ra at 0x14, a0 spilled at 0xC0, a1 at 0xC4. obj = gObjXformTable + (u16)arg1*0x50 is the copy_matrix source. Emitter = gEmitterPool + (u8)arg0*0xB4; its word at +0x98 holds flags tested with &0x8, &0x2, &0x1, &0x4. copy_matrix writes an f32 m[16] at sp+0x3C. Next step: rewrite the body without goto, starting from the flags&8 branch (the snoweffects_uso_func_00000000 call pair and the func_80234C30 call), then the tail stores at +0x9C and +0xA4.",
+  "by": "claude-haiku-61",
+  "created_at": 1797406704.742246,
+  "score_before": 9690,
+  "score_after": 9690,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
  }
 ]
