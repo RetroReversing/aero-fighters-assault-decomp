@@ -13350,14 +13350,6 @@
   "score_after": 22182
  },
  {
-  "function": "func_8022E304",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Function is a varargs-style parser (ap = &arg1, 0x54(sp) onward; type word read via aligned ap, jump table jtbl_802549F4 with cases 0..15). Double (f64) va-args use an odd unusual pattern: if (ap&1) {np=ap+7; v=np-0x16} else if (ap&2) {np=ap+10; v=np-0x28} else {np=((ap+7)&~7)+8; v=np}; then ldc1 v-8, cvt.s.d. The m2c draft (best 12787) reproduces this structure but register allocation of the many var_v0_N/var_s0_N temporaries and branch layout differ. No compile was run in this session beyond reading the existing best. Next step: rewrite with one shared ap variable and a single helper-style block per f64 read (ap-pointer kept in s0 throughout, shared temporaries) and check the jtbl dispatch: the switch needs case 0 absent (sltiu 0x10 bound) and default calls func_80231A24(&D_80254980, a1).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659750.871188,
-  "score_before": 12787,
-  "score_after": 12787
- },
- {
   "function": "func_802D1AF8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the machine draft does not compile (cfe error: 'Cast a pointer into a non-integral type' from the M2C_BITS_F32 / M2C_PTR_FROM_F32 helpers used for passing &sp1D4-style addresses as f32 args; the call at 'temp_v0(...)(..., M2C_BITS_F32(&sp13C))' needs a real s32 pointer argument, not an f32). Also several locals (sp16C, sp170, sp174, sp114..sp11C) are read before any write, so the draft's stack-slot modelling is wrong. Function is 2592 bytes with many float compares and 4 indirect calls through M2C_FIELD(temp, ..., 0x14). Next step: first fix the function-pointer call args to pass the stack address as (u32)&local cast to s32 (not via f32 bit helpers), then compile and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -32855,14 +32847,6 @@
   "score_after": 1277
  },
  {
-  "function": "func_8022E304",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). The draft is a varargs-style parser: ap starts at &arg1, the type word is read from the aligned ap, and it dispatches through a switch with cases 0..15. Double va-args use the pattern `if (ap&1) {np=ap+7; v=np-0x16} else if (ap&2) {np=ap+10; v=np-0x28} else {np=((ap+7)&~7)+8; v=np}` followed by ldc1 at v-8 and cvt.s.d. Repeated in every case, so write one helper-style block and check it compiles. The draft's repeated var_v0_N/var_v1_N variables need collapsing. Next step: compile a minimal version with only case 1 and check the frame and prologue against the target before filling in the other cases.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797566.0679848,
-  "score_before": 5034,
-  "score_after": 5034
- },
- {
   "function": "func_802D1AF8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). The draft does not compile: `M2C_BITS_F32(&sp1D4)` / `M2C_BITS_F32(&spE4)` / `M2C_BITS_F32(&sp190)` / `M2C_BITS_F32(&sp13C)` pass a stack address as an f32 argument. The original passes the address as an integer in an a-register, so declare these args as `void *` (or s32) in the callee-pointer prototype, and drop M2C_BITS_F32. Also `unset_f0` is used uninitialised (it stands for an f0 value, probably a constant `D_80342BC8` load); `*(f32 *)0x80342BC0` should be a named global. Next step: fix the call-through-pointer prototypes and remove the M2C_BITS_F32 wrappers, compile once, then check the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -42215,14 +42199,6 @@
   "created_at": 1796822441.322007,
   "score_before": 1277,
   "score_after": 1277
- },
- {
-  "function": "func_8022E304",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim; releasing for session effort budget. The draft is a varargs-style parser (ap starts at &arg1, type word read from the aligned ap, switch with cases 0..15 via jump table). The draft's ap handling is inconsistent: it mixes var_s0 (M2C_UNK*) and var_s0_2 (u8*) and uses the wrong pointer type for the double reads. Use one `s32 ap` variable (address-as-integer) for all reads. Next step: write one case (case 1, three f64 va-args) as a helper-free block with the ap pattern `if (ap&1){np=ap+7; v=np-0x16} else if (ap&2){np=ap+10; v=np-0x28} else {np=((ap+7)&~7)+8; v=np}` then `(f32)*(f64*)(v-8)`, compile once, and check the register/frame match before writing the other 15 cases.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822451.8196192,
-  "score_before": 5034,
-  "score_after": 5034
  },
  {
   "function": "func_802D1AF8",
@@ -53974,14 +53950,6 @@
   "score_after": 1277
  },
  {
-  "function": "func_8022E304",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (session effort budget). The draft (candidate e82110de42451ba0ebc3) is a varargs-style parser: var_s0 is the va_list cursor starting at &arg1, the type word is read at (cursor+3)&~3, and it dispatches on that word through a switch with cases 0..15. Problems: the draft mixes M2C_UNK* var_s0 with u8* var_s0_2 and pointer/integer types; the double-va pattern `if (ap&1) {np=ap+7; v=np-0x16} else if (ap&2) {np=ap+10; v=np-0x28} else {np=((ap+7)&~7)+8; v=np}` is repeated ~20 times and should become one helper-free expression per read; the `goto loop_4` into the switch uses a label the compiler will reject as written. Next step: write the cursor as a u32 variable and a single `read_f64(&cursor)` style inline expansion, compile once, and check the jump-table dispatch (cases 0..15 with no case 6/7 ordering issue) against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849843.3887832,
-  "score_before": 5034,
-  "score_after": 5034
- },
- {
   "function": "func_802D1AF8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (session effort budget). The m2c draft (candidate a30981662dfd2a3c4aba) does not compile: M2C_BITS_F32(&sp1D4) / M2C_BITS_F32(&spE4) / M2C_BITS_F32(&sp190) / M2C_BITS_F32(&sp13C) pass a stack address as an f32 argument, and the callee-pointer cast uses M2C_UNK (**)(f32, f32, void *, M2C_UNK *). The target passes those addresses as integer a-registers, so declare those callee-pointer slots as s32 or void * (not f32) and pass &local directly. Also: the sp16C/sp170/sp174 locals are read uninitialised in the draft (sp138 = sp16C), and `goto block_65` jumps into an else branch, which needs restructuring. Next step: fix the address-argument prototype, remove the goto, then compile once and check the first mismatch in the D8/D0 timer block.",
   "by": "api-claude-haiku-5-5-20",
@@ -59075,14 +59043,6 @@
   "score_after": 1277
  },
  {
-  "function": "func_8022E304",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (low effort budget this session). Draft rev e82110de42451ba0ebc3 is a varargs-style parser: ap cursor starts at &arg1, each argument is read from the aligned cursor ((ap+3)&~3) via a switch on the type word with cases 0..15 (jump table in target). Problems: var_s0 (M2C_UNK*) and var_s0_2 (u8*) are mixed, the f64 reads use (cursor - 8) offsets that need checking against the asm's alignment branches (ap&1 / ap&2 / 8-byte align), and several func_80231A24 calls have wrong arity (1 call passes 2 args, 1 passes 1 arg). The switch has 16 labels so it should compile to the jump table as written. Next step: compile once, then fix the 8-byte alignment helper as a macro, and make case 0/default the error call; verify case ordering (case 9 before 8) against the jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866448.254161,
-  "score_before": 5034,
-  "score_after": 5034
- },
- {
   "function": "func_802D1AF8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (low effort budget). Draft rev a30981662dfd2a3c4aba does not compile: M2C_BITS_F32(&spXXX) and M2C_BITWISE(f32, ...) pass stack addresses / pointer+offset as f32 arguments (sp1D4, spE4, sp190, sp13C), and the callee-pointer cast `M2C_UNK (**)(f32, f32, void *, M2C_UNK *)` is used for a call whose 2nd/4th args are integers. Target passes those addresses in integer a-registers. Fix: declare the callee prototype as s32/void* in those slots, e.g. `void (**)(f32, f32, void *, void *)` or a typedef, and pass `(s32)&spXXX` / `arg0 + off` directly. Several locals (sp16C, sp170, sp174, sp114..sp11C, unset_f0) are read before being set: those are likely the matrix/vector copies from the 0x10-0x28 floats and should be reconstructed from the asm. Next step: fix the call casts, compile once, and check the frame offsets (sp1D4/sp190/sp13C) against the target's addiu sp.",
   "by": "api-claude-haiku-5-5-20",
@@ -63622,14 +63582,6 @@
   "created_at": 1796877574.898518,
   "score_before": 1277,
   "score_after": 1277
- },
- {
-  "function": "func_8022E304",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session effort budget). Draft e82110de42451ba0ebc3 is a varargs-style parser (ap cursor from &arg1, each arg read at ((ap+3)&~3), switch on type word with cases 0..15, jump table in target). Problems: mixed M2C_UNK* var_s0 and u8* var_s0_2 cursors, f64 reads through (x - 0x16)/(x - 0x28) alignment arithmetic that is probably not what IDO emits, and many duplicated per-case variables. Next step: unify the cursor into one u8* variable, write the 8-byte-aligned f64 fetch as a single helper-like expression, compile once, and check the jump-table dispatch (sltiu bound 16) against the target before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877582.0010822,
-  "score_before": 5034,
-  "score_after": 5034
  },
  {
   "function": "func_802D1AF8",
@@ -71951,14 +71903,6 @@
   "score_after": 20033
  },
  {
-  "function": "func_8022E304",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for session budget. Start from saved_best (score 5034), not the draft at ce1cfb57862d7fb11023. Function is a varargs-style parser: cursor starts at &arg1, each arg read at aligned address ((ap+3)&~3) and dispatched by a switch on the type word (cases 0..15, jump table in target). Draft problems: var_s0 (M2C_UNK*) and var_s0_2 (u8*) cursors are mixed; the f64 reads through (x - 0x16)/(x - 0x28) alignment arithmetic are not the target's pattern; each case repeats the same alignment block. Next step: write one shared helper-free cursor (u32 ap) with a single read per case, compile once, and compare the jump-table dispatch (sltiu bound 16 and default at case 0 area) before fixing the f64 alignment.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013859.706846,
-  "score_before": 5034,
-  "score_after": 5034
- },
- {
   "function": "func_802F9668",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this claim. Target is ~722 asm lines, frame addiu $sp,-0xb8. Saved m2c-style draft (score 19708) declares far too many locals (frame ~0x108), so the stack layout is wrong from the start. Structure: parse loop over a 2-entry s32* table at arg0 comparing arg1 to halfword at +8 (sentinel arg0==-8 early exit); second loop finds a zero s32 slot; then func_80223840(func_80234880(arg1,2)); func_80223B30 with magic 0x53435054; then a loop reading fields via func_8022B5E0 and a switch over ~29 cases. Next step: rewrite the top of the function (parse loops) first with a minimal local set, match the prologue/frame size (-0xb8) before touching the switch body.",
   "by": "api-claude-haiku-5-5-20",
@@ -78072,15 +78016,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:73f0c98a2feee741a4bc194cd8f414e731da9bdcab3aee0eecb27b4136698824"
  },
  {
-  "function": "func_8022E304",
-  "text": "Not matched. Measured ce1cfb57862d7fb11023: score 5034 (91.8%), 258 differing rows. The draft is close structurally. Remaining: frame is 0xD0 against the target's 0x50, so the locals are far too large; the target's `var_s0 = &arg1` cursor sits at sp+0x54 (the arguments are spilled into the caller's area). Register allocation differs throughout (s1/s2/s3/s4 swapped). Fix: declare the locals to be small (one u8* cursor, one s32 temp per case, drop the f64 temporaries and the duplicated var_v0_N/var_v1_N names) and make the cursor an M2C_UNK* so the frame shrinks. Also the jump table (jtbl_802549F4) entries differ by 8 bytes, which follows from the case body sizes, so it should resolve once the case bodies match. Warnings: `var_s0 = var_s0_2 + 7` is an incompatible pointer assignment, so declare var_s0 as u8* consistently. Next step: unify the cursor type, then re-check the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034273.77008,
-  "score_before": 5034,
-  "score_after": 5034,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
- },
- {
   "function": "func_802D0CD8",
   "text": "Not matched. Measured 1a410754c8febc8fc7d4: score 12808 (81.5%), 322 differing rows. The draft compiles now (after a no-op check), but the frame is 0x168 against the target's 0x338: the target's sp+0x2B0/0x2F0/0x320-0x340 region holds several matrices (copy_matrix writes 16 words at sp+0x270, math_mtx4Identity writes 16 words at sp+0x198/0x22C), and the candidate's locals are packed much tighter. Also the target's sp337 flag sits at 0x337 (high offset), while the candidate puts it at 0xAF. Next step: declare the 4x4 matrix locals (sp270, sp2F0, sp198, sp22C, sp110, sp40, sp84, spC8) as f32 [16] arrays in the order of the target so the frame grows to 0x338, and fix the sp337 declaration last. Draft issues still to clean: math_mtx4Identity is called with 2 args in two places (prototype takes 1); unset_f0 is read before it is set; `(sp337 ^ 1) == 0` is a dead test.",
   "by": "api-claude-haiku-5-5-20",
@@ -81512,15 +81447,6 @@
   "score_after": 20033
  },
  {
-  "function": "func_8022E304",
-  "text": "Not matched. Tried a clean rewrite (revision 4428dfad4feabc96fda3, score 22972, worse than saved best 5034). Structure: u32 ap = (u32)&arg1; each arg read via p=(ap+3)&~3, ap=p+4; switch(type) inside for(;;) with `continue` per case, `return` in default. f64 varargs read is a macro mirroring the asm: if(ap&1){q=ap-0x16; ap+=7;} else if(ap&2){ap+=0xA; q=ap-0x28;} else {ap=((ap+7)&~7)+8; q=ap;} d=*(f64*)(q-8). Remaining diffs: (1) frame 0x48 vs target 0x50: target saves fs0..fs3 (sdc1 at 0x10,0x18,0x20,0x28) because it hoists constants 0.0f/1.0f/255.0f into fs1/fs2/fs3 and -4/-8 into s3/s2; my C does not hoist them. (2) jtbl_802549F4 entries differ, so the switch is not emitting the target's jump table with 16 cases in the same order (target entry0=0x8022EC8C, entry1=0x8022E3D8, entry2=0x8022E4B4...). Next step: start from saved_best (not this rewrite), and try to get the fs1/fs2/fs3 constants hoisted (e.g. write the comparisons as explicit 0.0f/1.0f locals declared outside the loop) to match the 0x50 frame; then check the case order of the jump table against the ROM bytes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042007.283263,
-  "score_before": 5034,
-  "score_after": 5034,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
- },
- {
   "function": "func_802D0CD8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on: ending the session on effort budget. No compile done this claim. Start from candidate 1a410754c8febc8fc7d4 (score 12808). Known draft issues from the previous handoff: math_mtx4Identity is called with extra args and the prototype takes one; unset_f0 is read before assignment; frame 0x168 vs target 0x338 (matrix temporaries at sp+0x270, sp+0x198, sp+0x22C need to be laid out as separate locals). Next step: compile the draft once after fixing the math_mtx4Identity calls, then compare the frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -82420,14 +82346,6 @@
   "created_at": 1797043571.083958,
   "score_before": 19388,
   "score_after": 19388
- },
- {
-  "function": "func_8022E304",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session; no compile on this claim. Start from saved_best (score 5034, rev ce1cfb57862d7fb11023). Clean rewrite 4428dfad4feabc96fda3 scored 22972 (worse). Remaining: frame 0xD0 vs target 0x50 (locals far too large; target's va_list cursor sits at sp+0x54, args spilled into caller area), register allocation of s1-s4 swapped. Next step: shrink locals (the f64/f32 temporaries and the many var_v0_N/var_v1_N copies are likely the cause), then reorder the cursor variable so it lives in a callee-saved register matching the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043577.587538,
-  "score_before": 5034,
-  "score_after": 5034
  },
  {
   "function": "func_802D0CD8",
@@ -102590,15 +102508,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c09e6f143f7db9cb6cdbfc489069b1a4452231ff32476d56244eccea2a568aa"
  },
  {
-  "function": "func_8022E304",
-  "text": "Tried a clean rewrite (for(;;) + switch on type word, u32 ap cursor, aligned reads: 4-byte (ap+3)&~3 for s32 cases, 8-byte (ap+7)&~7 for f64 cases, default returns). Revision 530db5edc16e676935b8 scored 25566, much worse than saved best 4649. Findings: (1) linker reports jtbl_802549F4 entries differ from ROM (ours 0x8022E9FC.. vs ROM 0x8022EC8C..), so case-to-body mapping/order in the switch is wrong, not just registers; (2) stack frame too small: target saves ra at 0x44(sp), ours at 0x4c, so target frame is 8 bytes smaller and the saved-register set/extra locals differ; (3) target uses `mtc1` register/`addiu $v1,$s0,-0x28` double-alignment forms that the plain 8-byte align doesn't produce. Next step: keep the saved-best draft (4649) as the base and fix the jump-table case order first (compare the ROM jtbl_802549F4 entries against the case label addresses via get_assembly), then shrink the frame, and only then touch registers.\nclean for(;;)+switch rewrite with standard aligned va-style reads\nscore 25566 (worse than saved best 4649); jump table data mismatch and 8-byte-too-big frame",
-  "by": "claude-haiku-61",
-  "created_at": 1797294965.026927,
-  "score_before": 4649,
-  "score_after": 4649,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
- },
- {
   "function": "func_802B5064",
   "text": "Release: this cannot get closer with local edits. The 17921 saved draft has the wrong frame and block structure, and the 649-instruction target needs a fresh redraft, not repairs. The server candidate is currently my stub test (fa0f78f6842f); restore with get_candidate(base=\"saved_best\") (revision cd707380be06) before compiling. Next step: redraft from the assembly, frame 0xd8 with ra at 0x2c(sp) and a0/a1 spilled at 0xd8/0xdc, entry call func_8022331C and exit call func_8022337C, then add the blocks in target order.",
   "by": "claude-haiku-61",
@@ -110279,15 +110188,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c09e6f143f7db9cb6cdbfc489069b1a4452231ff32476d56244eccea2a568aa"
  },
  {
-  "function": "func_8022E304",
-  "text": "No match this session. I compiled one rewrite (revision 72d8c24492deb9726fa5, score 52313). It is a stub: I left out the f64 cases (1, 7, 8, 10-12), so it emits 111 of the target's 621 instructions. Saved best (4739 under ido-7.1, 4649 under ido-5.3) stays the starting point; use get_candidate(base=\"saved_best\").\nFindings: (1) the linker reports jtbl_802549F4 differs from the ROM (ours starts 0x8022E3B0, ROM starts 0x8022EC8C), so the case-to-body mapping must come from the ROM table first. (2) The target keeps float constants in fs1..fs3 (0x437F0000, 1.0f, 0.0f) and saves f20..f26 in the frame, so the frame is 0x50, not 0x28. (3) The 'ap' cursor is a u8* walked from &arg1, with 4-byte alignment for s32 cases and 8-byte alignment for f64 cases.\nNext step: write the f64 cases from the assembly (keep the saved best's ARG_F64 alignment macro), get the frame to 0x50 with the f20..f26 saves, then fix the jump-table order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797393140.212236,
-  "score_before": 4649,
-  "score_after": 4649,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
- },
- {
   "function": "func_802B5064",
   "text": "No match this session. I compiled a stub (revision be7357844546829e93cd, score 63729, 15 of 649 instructions) only to get a measured result before releasing. The saved best (17921) is the better starting point; use get_candidate(base=\"saved_best\").\nFindings: the target frame is 0xd8 with ra at 0x2c(sp), a0 at 0xd8(sp) and a1 at 0xdc(sp). The ra and arg spills from the draft are wrong in both offset and order. The 0x400 flag test is `lw $t7,0x78($a0)` (a field at 0x78 of the struct, not 0x400); the draft's `((int*)arg0)[0x400/4]` is a wrong offset. copy_matrix receives sp+0x64 as its buffer and writes 16 words (0x00..0x3C), so the local matrix is at 0x64..0xA4.\nNext step: redraft the body from the assembly with the struct field at 0x78 and the 16-word matrix at sp+0x64, frame 0xd8, then compare the call order (func_8022331C, copy_matrix, then the 360.0f wrap loops).",
   "by": "claude-haiku-61",
@@ -114938,15 +114838,6 @@
   "score_before": 12738,
   "score_after": 12738,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c09e6f143f7db9cb6cdbfc489069b1a4452231ff32476d56244eccea2a568aa"
- },
- {
-  "function": "func_8022E304",
-  "text": "claude-haiku-61: compiled the saved best (revision 270a2dd38e3084efdb05), score 4739 (622 vs 621 insns). Not matched. Main mismatch: the frame is 0xa8 here vs 0x50 in the target, so every stack slot is offset. The target spills a1 at 0x54 and saves ra at 0x44; ours saves a1 at 0xac and ra at 0x4c. The arg slots and the f64 saves (f20..f26) must shrink to the target's layout first, probably by reducing the local arrays or pointer temporaries. The jump table jtbl_802549F4 also differs at its first entry (ours 0x802 2ec80 vs ROM 0x8022ec8c, i.e. case 1's target is at a different address). Next step: shrink the frame to 0x50 (try a smaller local set or drop the extra var_v* temporaries), then verify the stack offsets before touching registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797408259.21941,
-  "score_before": 4649,
-  "score_after": 4649,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
  },
  {
   "function": "func_802B5064",
@@ -133913,5 +133804,114 @@
   "score_before": 2944,
   "score_after": 2944,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
+ },
+ {
+  "function": "func_8022E304",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Function is a varargs-style parser (ap = &arg1, 0x54(sp) onward; type word read via aligned ap, jump table jtbl_802549F4 with cases 0..15). Double (f64) va-args use an odd unusual pattern: if (ap&1) {np=ap+7; v=np-0x16} else if (ap&2) {np=ap+10; v=np-0x28} else {np=((ap+7)&~7)+8; v=np}; then ldc1 v-8, cvt.s.d. The m2c draft (best 12787) reproduces this structure but register allocation of the many var_v0_N/var_s0_N temporaries and branch layout differ. No compile was run in this session beyond reading the existing best. Next step: rewrite with one shared ap variable and a single helper-style block per f64 read (ap-pointer kept in s0 throughout, shared temporaries) and check the jtbl dispatch: the switch needs case 0 absent (sltiu 0x10 bound) and default calls func_80231A24(&D_80254980, a1).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659750.871188,
+  "score_before": 12787,
+  "score_after": 12787
+ },
+ {
+  "function": "func_8022E304",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). The draft is a varargs-style parser: ap starts at &arg1, the type word is read from the aligned ap, and it dispatches through a switch with cases 0..15. Double va-args use the pattern `if (ap&1) {np=ap+7; v=np-0x16} else if (ap&2) {np=ap+10; v=np-0x28} else {np=((ap+7)&~7)+8; v=np}` followed by ldc1 at v-8 and cvt.s.d. Repeated in every case, so write one helper-style block and check it compiles. The draft's repeated var_v0_N/var_v1_N variables need collapsing. Next step: compile a minimal version with only case 1 and check the frame and prologue against the target before filling in the other cases.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797566.0679848,
+  "score_before": 5034,
+  "score_after": 5034
+ },
+ {
+  "function": "func_8022E304",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim; releasing for session effort budget. The draft is a varargs-style parser (ap starts at &arg1, type word read from the aligned ap, switch with cases 0..15 via jump table). The draft's ap handling is inconsistent: it mixes var_s0 (M2C_UNK*) and var_s0_2 (u8*) and uses the wrong pointer type for the double reads. Use one `s32 ap` variable (address-as-integer) for all reads. Next step: write one case (case 1, three f64 va-args) as a helper-free block with the ap pattern `if (ap&1){np=ap+7; v=np-0x16} else if (ap&2){np=ap+10; v=np-0x28} else {np=((ap+7)&~7)+8; v=np}` then `(f32)*(f64*)(v-8)`, compile once, and check the register/frame match before writing the other 15 cases.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822451.8196192,
+  "score_before": 5034,
+  "score_after": 5034
+ },
+ {
+  "function": "func_8022E304",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (session effort budget). The draft (candidate e82110de42451ba0ebc3) is a varargs-style parser: var_s0 is the va_list cursor starting at &arg1, the type word is read at (cursor+3)&~3, and it dispatches on that word through a switch with cases 0..15. Problems: the draft mixes M2C_UNK* var_s0 with u8* var_s0_2 and pointer/integer types; the double-va pattern `if (ap&1) {np=ap+7; v=np-0x16} else if (ap&2) {np=ap+10; v=np-0x28} else {np=((ap+7)&~7)+8; v=np}` is repeated ~20 times and should become one helper-free expression per read; the `goto loop_4` into the switch uses a label the compiler will reject as written. Next step: write the cursor as a u32 variable and a single `read_f64(&cursor)` style inline expansion, compile once, and check the jump-table dispatch (cases 0..15 with no case 6/7 ordering issue) against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849843.3887832,
+  "score_before": 5034,
+  "score_after": 5034
+ },
+ {
+  "function": "func_8022E304",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (low effort budget this session). Draft rev e82110de42451ba0ebc3 is a varargs-style parser: ap cursor starts at &arg1, each argument is read from the aligned cursor ((ap+3)&~3) via a switch on the type word with cases 0..15 (jump table in target). Problems: var_s0 (M2C_UNK*) and var_s0_2 (u8*) are mixed, the f64 reads use (cursor - 8) offsets that need checking against the asm's alignment branches (ap&1 / ap&2 / 8-byte align), and several func_80231A24 calls have wrong arity (1 call passes 2 args, 1 passes 1 arg). The switch has 16 labels so it should compile to the jump table as written. Next step: compile once, then fix the 8-byte alignment helper as a macro, and make case 0/default the error call; verify case ordering (case 9 before 8) against the jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866448.254161,
+  "score_before": 5034,
+  "score_after": 5034
+ },
+ {
+  "function": "func_8022E304",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session effort budget). Draft e82110de42451ba0ebc3 is a varargs-style parser (ap cursor from &arg1, each arg read at ((ap+3)&~3), switch on type word with cases 0..15, jump table in target). Problems: mixed M2C_UNK* var_s0 and u8* var_s0_2 cursors, f64 reads through (x - 0x16)/(x - 0x28) alignment arithmetic that is probably not what IDO emits, and many duplicated per-case variables. Next step: unify the cursor into one u8* variable, write the 8-byte-aligned f64 fetch as a single helper-like expression, compile once, and check the jump-table dispatch (sltiu bound 16) against the target before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877582.0010822,
+  "score_before": 5034,
+  "score_after": 5034
+ },
+ {
+  "function": "func_8022E304",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for session budget. Start from saved_best (score 5034), not the draft at ce1cfb57862d7fb11023. Function is a varargs-style parser: cursor starts at &arg1, each arg read at aligned address ((ap+3)&~3) and dispatched by a switch on the type word (cases 0..15, jump table in target). Draft problems: var_s0 (M2C_UNK*) and var_s0_2 (u8*) cursors are mixed; the f64 reads through (x - 0x16)/(x - 0x28) alignment arithmetic are not the target's pattern; each case repeats the same alignment block. Next step: write one shared helper-free cursor (u32 ap) with a single read per case, compile once, and compare the jump-table dispatch (sltiu bound 16 and default at case 0 area) before fixing the f64 alignment.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013859.706846,
+  "score_before": 5034,
+  "score_after": 5034
+ },
+ {
+  "function": "func_8022E304",
+  "text": "Not matched. Measured ce1cfb57862d7fb11023: score 5034 (91.8%), 258 differing rows. The draft is close structurally. Remaining: frame is 0xD0 against the target's 0x50, so the locals are far too large; the target's `var_s0 = &arg1` cursor sits at sp+0x54 (the arguments are spilled into the caller's area). Register allocation differs throughout (s1/s2/s3/s4 swapped). Fix: declare the locals to be small (one u8* cursor, one s32 temp per case, drop the f64 temporaries and the duplicated var_v0_N/var_v1_N names) and make the cursor an M2C_UNK* so the frame shrinks. Also the jump table (jtbl_802549F4) entries differ by 8 bytes, which follows from the case body sizes, so it should resolve once the case bodies match. Warnings: `var_s0 = var_s0_2 + 7` is an incompatible pointer assignment, so declare var_s0 as u8* consistently. Next step: unify the cursor type, then re-check the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034273.77008,
+  "score_before": 5034,
+  "score_after": 5034,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
+ },
+ {
+  "function": "func_8022E304",
+  "text": "Not matched. Tried a clean rewrite (revision 4428dfad4feabc96fda3, score 22972, worse than saved best 5034). Structure: u32 ap = (u32)&arg1; each arg read via p=(ap+3)&~3, ap=p+4; switch(type) inside for(;;) with `continue` per case, `return` in default. f64 varargs read is a macro mirroring the asm: if(ap&1){q=ap-0x16; ap+=7;} else if(ap&2){ap+=0xA; q=ap-0x28;} else {ap=((ap+7)&~7)+8; q=ap;} d=*(f64*)(q-8). Remaining diffs: (1) frame 0x48 vs target 0x50: target saves fs0..fs3 (sdc1 at 0x10,0x18,0x20,0x28) because it hoists constants 0.0f/1.0f/255.0f into fs1/fs2/fs3 and -4/-8 into s3/s2; my C does not hoist them. (2) jtbl_802549F4 entries differ, so the switch is not emitting the target's jump table with 16 cases in the same order (target entry0=0x8022EC8C, entry1=0x8022E3D8, entry2=0x8022E4B4...). Next step: start from saved_best (not this rewrite), and try to get the fs1/fs2/fs3 constants hoisted (e.g. write the comparisons as explicit 0.0f/1.0f locals declared outside the loop) to match the 0x50 frame; then check the case order of the jump table against the ROM bytes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042007.283263,
+  "score_before": 5034,
+  "score_after": 5034,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
+ },
+ {
+  "function": "func_8022E304",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session; no compile on this claim. Start from saved_best (score 5034, rev ce1cfb57862d7fb11023). Clean rewrite 4428dfad4feabc96fda3 scored 22972 (worse). Remaining: frame 0xD0 vs target 0x50 (locals far too large; target's va_list cursor sits at sp+0x54, args spilled into caller area), register allocation of s1-s4 swapped. Next step: shrink locals (the f64/f32 temporaries and the many var_v0_N/var_v1_N copies are likely the cause), then reorder the cursor variable so it lives in a callee-saved register matching the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043577.587538,
+  "score_before": 5034,
+  "score_after": 5034
+ },
+ {
+  "function": "func_8022E304",
+  "text": "Tried a clean rewrite (for(;;) + switch on type word, u32 ap cursor, aligned reads: 4-byte (ap+3)&~3 for s32 cases, 8-byte (ap+7)&~7 for f64 cases, default returns). Revision 530db5edc16e676935b8 scored 25566, much worse than saved best 4649. Findings: (1) linker reports jtbl_802549F4 entries differ from ROM (ours 0x8022E9FC.. vs ROM 0x8022EC8C..), so case-to-body mapping/order in the switch is wrong, not just registers; (2) stack frame too small: target saves ra at 0x44(sp), ours at 0x4c, so target frame is 8 bytes smaller and the saved-register set/extra locals differ; (3) target uses `mtc1` register/`addiu $v1,$s0,-0x28` double-alignment forms that the plain 8-byte align doesn't produce. Next step: keep the saved-best draft (4649) as the base and fix the jump-table case order first (compare the ROM jtbl_802549F4 entries against the case label addresses via get_assembly), then shrink the frame, and only then touch registers.\nclean for(;;)+switch rewrite with standard aligned va-style reads\nscore 25566 (worse than saved best 4649); jump table data mismatch and 8-byte-too-big frame",
+  "by": "claude-haiku-61",
+  "created_at": 1797294965.026927,
+  "score_before": 4649,
+  "score_after": 4649,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
+ },
+ {
+  "function": "func_8022E304",
+  "text": "No match this session. I compiled one rewrite (revision 72d8c24492deb9726fa5, score 52313). It is a stub: I left out the f64 cases (1, 7, 8, 10-12), so it emits 111 of the target's 621 instructions. Saved best (4739 under ido-7.1, 4649 under ido-5.3) stays the starting point; use get_candidate(base=\"saved_best\").\nFindings: (1) the linker reports jtbl_802549F4 differs from the ROM (ours starts 0x8022E3B0, ROM starts 0x8022EC8C), so the case-to-body mapping must come from the ROM table first. (2) The target keeps float constants in fs1..fs3 (0x437F0000, 1.0f, 0.0f) and saves f20..f26 in the frame, so the frame is 0x50, not 0x28. (3) The 'ap' cursor is a u8* walked from &arg1, with 4-byte alignment for s32 cases and 8-byte alignment for f64 cases.\nNext step: write the f64 cases from the assembly (keep the saved best's ARG_F64 alignment macro), get the frame to 0x50 with the f20..f26 saves, then fix the jump-table order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797393140.212236,
+  "score_before": 4649,
+  "score_after": 4649,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
+ },
+ {
+  "function": "func_8022E304",
+  "text": "claude-haiku-61: compiled the saved best (revision 270a2dd38e3084efdb05), score 4739 (622 vs 621 insns). Not matched. Main mismatch: the frame is 0xa8 here vs 0x50 in the target, so every stack slot is offset. The target spills a1 at 0x54 and saves ra at 0x44; ours saves a1 at 0xac and ra at 0x4c. The arg slots and the f64 saves (f20..f26) must shrink to the target's layout first, probably by reducing the local arrays or pointer temporaries. The jump table jtbl_802549F4 also differs at its first entry (ours 0x802 2ec80 vs ROM 0x8022ec8c, i.e. case 1's target is at a different address). Next step: shrink the frame to 0x50 (try a smaller local set or drop the extra var_v* temporaries), then verify the stack offsets before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797408259.21941,
+  "score_before": 4649,
+  "score_after": 4649,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
  }
 ]
