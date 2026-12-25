@@ -1,6 +1,6 @@
 f32 scaleByLevelGap(void *, s32, f32, f32);
 s32 randomizeVehicleJitter(s32, s32);
-s32 func_80289DF8(s32, f32, s32, f32, f32, f32, f32);
+s32 setVehicleEffectColours(s32, f32, s32, f32, f32, f32, f32);
 s32 vehicleAllocSlot(s32, void *);
 s32 math_mtx4Identity(void *);
 extern s32 gVehicleManager;
@@ -41,7 +41,7 @@ extern f32 D_80341130;
       slot = vehicleAllocSlot(gVehicleManager, mtx);
       randomizeVehicleJitter(slot, 0x41F00000);
       slotCopy = slot;
-      func_80289DF8(slotCopy, D_80341128, 0x3ECCCCCD, 0.0f, D_80341128, D_8034112C, D_80341130);
+      setVehicleEffectColours(slotCopy, D_80341128, 0x3ECCCCCD, 0.0f, D_80341128, D_8034112C, D_80341130);
     }
   }
   return 0;

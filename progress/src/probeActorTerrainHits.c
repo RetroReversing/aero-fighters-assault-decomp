@@ -24,7 +24,8 @@ void mtxRotateAxis(f32 *, f32, u8);
 extern u8 sGameMode;
 extern VehicleManager *gVehicleManager;
 
-void func_802DFB18(Actor *actor, f32 scale, f32 *prev) {
+/* Sweeps the actor's next and far transforms against the terrain and sets its nearHit and farHit flags. Player actors use the wider sweep; other actors use a lower probe. */
+void probeActorTerrainHits(Actor *actor, f32 scale, f32 *prev) {
     f32 unused;
     f32 prevYaw;
     f32 prevPitch;

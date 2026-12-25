@@ -16,11 +16,11 @@ void vehicleGetPosition(Actor *, f32 *, f32 *, f32 *);
 void setObjRadius(Weapon *, f32, f32, f32);
 void math_mtx4Identity(f32 (*)[4]);
 void applyAnimLine(s32, s32, f32);
-s32 func_80213BA8(s32, f32, f32, f32, f32, s32 **, f32 **, Vec3F **);
+s32 querySobjSphere(s32, f32, f32, f32, f32, s32 **, f32 **, Vec3F **);
 void applyEntityProps(s32, s32, s32, s32);
 void uvDobjGetPosm(s32, s32, f32 (*)[4]);
 void randomizeVehicleJitter(Slot *, f32);
-void func_80289DF8(Slot *, f32, f32, f32, f32, f32, f32);
+void setVehicleEffectColours(Slot *, f32, f32, f32, f32, f32, f32);
 Weapon *spawnWeaponIfClear(void *, f32 (*)[4]);
 void setVehicleAlertSound(Actor *, s32);
 void setObjSoundEmitter(Actor *, s32);
@@ -191,7 +191,7 @@ skip:
                     D_8032A9A4 = vehicleAllocSlot(gVehicleManager, sp194);
                     if (D_8032A9A4 != 0) {
                         randomizeVehicleJitter(D_8032A9A4, 50.0f);
-                        func_80289DF8(D_8032A9A4, 1.0f, 0.85f, 0, 0.0f, 0.0f, 0.0f);
+                        setVehicleEffectColours(D_8032A9A4, 1.0f, 0.85f, 0, 0.0f, 0.0f, 0.0f);
                     }
                 }
             }
@@ -365,7 +365,7 @@ skip:
         vehicleGetPosition(vehicle, &posX, &posY, &posZ);
         posZ += 36.0f;
         lastId = getCurStageValue(gVehicleManager);
-        hitCount = func_80213BA8(lastId, posX, posY, posZ, 90.0f, &hitIds, &hitDists, &hitDirs);
+        hitCount = querySobjSphere(lastId, posX, posY, posZ, 90.0f, &hitIds, &hitDists, &hitDirs);
         if (hitCount >= 3) {
             lastId = -1;
             for (hitIdx = 0; hitIdx < hitCount; hitIdx++) {

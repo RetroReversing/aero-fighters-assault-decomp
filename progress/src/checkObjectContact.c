@@ -1,5 +1,5 @@
 s32 func_80213490(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
-s32 func_80213BA8(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
+s32 querySobjSphere(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
 s32 queryEntitySpheres(f32, f32, s32, f32, s32 *, s32 *, s32 *);
 s32 func_802A93AC(void *, s32, s32, s32, f32, s32, s32);
 s32 trySpawnPartEntry(void *, s32, s32, void *, s32, s32);
@@ -25,7 +25,7 @@ s32 checkObjectContact(u8 *obj, void *pos, f32 radius, s32 extra, f32 extraF, s3
     result = 0;
     slot = getStageEntryValue(*(s32 *)(obj + 0x65FC));
     if (slot != -1) {
-        count = func_80213BA8(getStageEntryValue(*(s32 *)(obj + 0x65FC)), *(s32 *)((u8 *)pos + 0x30), *(s32 *)((u8 *)pos + 0x34), *(s32 *)((u8 *)pos + 0x38), radius, &hitIdx, &hitA, &hitB);
+        count = querySobjSphere(getStageEntryValue(*(s32 *)(obj + 0x65FC)), *(s32 *)((u8 *)pos + 0x30), *(s32 *)((u8 *)pos + 0x34), *(s32 *)((u8 *)pos + 0x38), radius, &hitIdx, &hitA, &hitB);
         if (count > 0) {
             result = trySpawnPartEntry(obj, count, hitIdx, pos, kind, (s32) flags);
         }

@@ -27,7 +27,7 @@ s32 setSubObjActive(u8 *, s32);
 s32 jitterObjAngles(u8 *, f32);
 s32 setVehicleEngineSound(u8 *, s32);
 s32 setVehicleSecondEngineSound(u8 *, s32);
-s32 func_802DFB18(u8 *, s32, u8 *);
+s32 probeActorTerrainHits(u8 *, s32, u8 *);
 s32 updateVehicleAimPoint(u8 *, f32 *);
 s32 func_802E7914(u8 *);
 s32 tryQueueSpeakerSentence(u8 *);
@@ -470,7 +470,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
         }
     }
     if (F(arg0, u8, 0x24) == 0) {
-        func_802DFB18(arg0, arg2, self8F4);
+        probeActorTerrainHits(arg0, arg2, self8F4);
         if ((F(arg0, u8, 0x1D) != 0) && (F(arg0, f32, 0x4C) > 1.0f)) {
             if (F(arg0, u8, 0x5F8) != 0) {
                 if (startSoundEmitter(SND, arg0 + 0x788, 0x27, sumVarArgs(0x1388, 0), 0x38) != 0) {

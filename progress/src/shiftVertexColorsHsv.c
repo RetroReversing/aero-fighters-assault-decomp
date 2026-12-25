@@ -8,7 +8,8 @@ typedef struct {
     u8 cn[4];
 } MyVtx;
 
-void func_8020D790(MyVtx *verts, s32 count, f32 hueTarget, f32 satTarget, f32 valTarget, f32 hueScale, f32 satScale, f32 valScale) {
+/* Shifts each vertex colour's hue, saturation and value toward the target, blending by the scale factors; vertices with a nonzero flag use their own blend. */
+void shiftVertexColorsHsv(MyVtx *verts, s32 count, f32 hueTarget, f32 satTarget, f32 valTarget, f32 hueScale, f32 satScale, f32 valScale) {
     s32 idx;
     MyVtx *vert;
     f32 hue;

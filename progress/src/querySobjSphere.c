@@ -25,7 +25,8 @@ extern HitVec *gHitPosArray;
 extern u16 gHitQueryCapacity;
 extern char sDbNQueriesNameStr2[];
 
-s32 func_80213BA8(s32 terraId, f32 x, f32 y, f32 z, f32 radius, s32 **outIds, f32 **outScores, HitVec **outPos) {
+/* Finds every sobj whose bounding sphere overlaps the query sphere across the terra's cells, recording each hit's id, score and direction, and returns the hit count. */
+s32 querySobjSphere(s32 terraId, f32 x, f32 y, f32 z, f32 radius, s32 **outIds, f32 **outScores, HitVec **outPos) {
     s32 i;
     s32 j;
     s32 k;

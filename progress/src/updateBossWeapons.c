@@ -37,7 +37,8 @@ s32 aimTurretAtTarget(void *, f32, f32);
 f32 updateTargetLink(void *);
 Vehicle *getVehicleObj(s32);
 
-void func_8029AE1C(Boss *boss, f32 time, f32 dt) {
+/* Updates the boss's active guns, turrets and rear guns, and once the bay is still healthy launches its four carried vehicles in turn. */
+void updateBossWeapons(Boss *boss, f32 time, f32 dt) {
     f32 mtx[16];
     s32 i;
     void *part;

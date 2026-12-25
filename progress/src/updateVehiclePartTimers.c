@@ -16,7 +16,7 @@ void applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 void getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
 void uvDobjGetPosm(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK randomizeVehicleJitter(void *, f32);             /* extern */
-M2C_UNK func_80289DF8(void *, f32, f32, f32, f32, f32, f32); /* extern */
+M2C_UNK setVehicleEffectColours(void *, f32, f32, f32, f32, f32, f32); /* extern */
 f32 scaleByLevelGap(void *, f32, f32, f32); /* extern */
 extern void *gSlotBase;
 extern s32 gVehicleManager;
@@ -300,7 +300,7 @@ s32 updateVehiclePartTimers(u8 *vehicle, f32 scale, f32 gap, s32 state) {
                 M2C_FIELD(vehicle, void **, 0x2F0) = vehicleAllocSlot(gVehicleManager, (s32) mtx[0]);
                 if (M2C_FIELD(vehicle, void **, 0x2F0) != NULL) {
                     randomizeVehicleJitter(M2C_FIELD(vehicle, void **, 0x2F0), 50.0f);
-                    func_80289DF8(M2C_FIELD(vehicle, void **, 0x2F0), 1.0f, 1.0f, 0.8f, 0.8f, 0.8f, 1.0f);
+                    setVehicleEffectColours(M2C_FIELD(vehicle, void **, 0x2F0), 1.0f, 1.0f, 0.8f, 0.8f, 0.8f, 1.0f);
                 }
             }
             M2C_FIELD(vehicle, f32 *, 0x14CC) = (f32) (baseTime + 30.0f);
@@ -310,7 +310,7 @@ s32 updateVehiclePartTimers(u8 *vehicle, f32 scale, f32 gap, s32 state) {
                 M2C_FIELD(vehicle, void **, 0x2F4) = vehicleAllocSlot(gVehicleManager, (s32) mtx[0]);
                 if (M2C_FIELD(vehicle, void **, 0x2F4) != NULL) {
                     randomizeVehicleJitter(M2C_FIELD(vehicle, void **, 0x2F4), 50.0f);
-                    func_80289DF8(M2C_FIELD(vehicle, void **, 0x2F4), 0.6f, 1.0f, 0.8f, 0.6f, 1.0f, 0.6f);
+                    setVehicleEffectColours(M2C_FIELD(vehicle, void **, 0x2F4), 0.6f, 1.0f, 0.8f, 0.6f, 1.0f, 0.6f);
                 }
                 M2C_FIELD(vehicle, s8 *, 0x14BA) = 1;
             }

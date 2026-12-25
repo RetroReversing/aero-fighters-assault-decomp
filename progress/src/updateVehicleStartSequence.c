@@ -9,7 +9,7 @@ void getEntityPartMatrix(s32, s32, f32 *);
 void uvDobjGetPosm(s32, s32, void *);
 f32 randomUnitFloat(void);
 void randomizeVehicleJitter(void *, f32);
-void func_80289DF8(void *, f32, f32, f32, f32, f32, f32);
+void setVehicleEffectColours(void *, f32, f32, f32, f32, f32, f32);
 void updateVehicleEngineEmitter(void *, u8, void *);
 void *spawnBlastIfClear(void *, void *);
 void mtxRotateAxis(void *, f32, u8);
@@ -73,7 +73,7 @@ extern void *gVehicleManager;
             emitterMtx[14] = 95.0f;
             gVehicleAuxSlot = vehicleAllocSlot(gVehicleManager, emitterMtx);
             randomizeVehicleJitter(gVehicleAuxSlot, 100.0f);
-            func_80289DF8(gVehicleAuxSlot, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.5f);
+            setVehicleEffectColours(gVehicleAuxSlot, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.5f);
         }
     }
 }

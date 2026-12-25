@@ -2,7 +2,7 @@ extern void applyEntityProps(s32, s32, s32, s32);
 extern f32 scaleByLevelGap(s8 *, s32, f32, f32);
 extern s32 vehicleAllocSlot(s32, s32 *);
 extern void randomizeVehicleJitter(s32, s32);
-extern void func_80289DF8(s32, f32, s32, f32, f32, f32, f32);
+extern void setVehicleEffectColours(s32, f32, s32, f32, f32, f32, f32);
 extern s32 gVehicleManager;
 
 typedef struct {
@@ -73,7 +73,7 @@ typedef struct {
         }
         if (veh->mB94 != 0) {
             randomizeVehicleJitter(veh->mB94, 0x42480000);
-            func_80289DF8(veh->mB94, 1.0f, 0x3E800000, 0.0f, 1.0f, 1.0f, 0.75f);
+            setVehicleEffectColours(veh->mB94, 1.0f, 0x3E800000, 0.0f, 1.0f, 1.0f, 0.75f);
         }
         veh->mB98 = 1;
     }
