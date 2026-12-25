@@ -1,4 +1,4 @@
-void clipSegmentToCellBox(f32 *px0, f32 *py0, f32 *pz0, f32 *px1, f32 *py1, f32 *pz1, f32 minX, f32 maxX, f32 minY, f32 maxY) {
+/* Clips the segment (x0,y0,z0)-(x1,y1,z1) to the 2D box [minX,maxX]x[minY,maxY], moving endpoints onto the box edges along the line and interpolating z for the clipped ends. */ void clipSegmentToCellBox(f32 *px0, f32 *py0, f32 *pz0, f32 *px1, f32 *py1, f32 *pz1, f32 minX, f32 maxX, f32 minY, f32 maxY) {
     f32 x0;
     f32 y0;
     f32 x1;

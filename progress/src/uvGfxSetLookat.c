@@ -3,7 +3,7 @@ typedef struct { Light l[2]; } LookAt;
 f32 sqrtf(f32);
 #define MIN(a,b) (((a) < (b)) ? (a) : (b))
 #define FTOFRAC8(x) ((s32) MIN(((x) * (128.0)), 127.0) & 0xff)
-void uvGfxSetLookat(LookAt *l, f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt, f32 zAt, f32 xUp, f32 yUp, f32 zUp)
+/* Builds the view basis from eye, look-at and up vectors and stores the right and up directions as 8-bit fractions in the two directional lights of a LookAt block; the lights' colour fields are zeroed, with the second light set to a fixed grey. */ void uvGfxSetLookat(LookAt *l, f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt, f32 zAt, f32 xUp, f32 yUp, f32 zUp)
 {
     f32 len, xLook, yLook, zLook, xRight, yRight, zRight;
 
