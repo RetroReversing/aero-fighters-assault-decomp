@@ -1,6 +1,6 @@
 void gfxPopMatrix(void);
 void uvGfxStatePush(void);
-s32 func_8021C5AC(u16 *, s32, u8);
+s32 drawModelEntity(u16 *, s32, u8);
 s32 drawEntityModel(u16 *, s32, u8, s32, f32);
 s32 gfxMatrixHandleCreate(s32);
 s32 uvGfxStatePop();
@@ -78,7 +78,7 @@ block_17:
             case 2: {
                 u16 *resIdx = entry->unk14;
                 slot = (TempS0 *)((struct __table_0_s32 *)(*(s32 *)((s8 *)chanState + 0x1C)))->a[*resIdx];
-                func_8021C5AC(resIdx, (s32)slot, entry->unk1);
+                drawModelEntity(resIdx, (s32)slot, entry->unk1);
                 break;
             }
             case 3: {

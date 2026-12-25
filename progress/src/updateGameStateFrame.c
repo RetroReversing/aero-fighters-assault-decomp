@@ -11,7 +11,7 @@ M2C_UNK drawTargetHud(void *, s32, s32, M2C_UNK);
 M2C_UNK drawShockwaveRing(void *);
 M2C_UNK drawSubSlotOverlay(void *);
 s32 getVehicleActive(void *);
-M2C_UNK func_8031A79C(M2C_UNK);
+M2C_UNK drawAllFx(M2C_UNK);
 s32 getSlotFlagByte(void *);
 M2C_UNK math_mtx4Identity(void *);
 extern u8 sGameMode;
@@ -59,7 +59,7 @@ extern u8 sGameMode;
             if (getVehicleActive(state + 0x4E3C) != 0) {
                 drawSubSlotOverlay(state + 0x4E3C);
             }
-            func_8031A79C(1);
+            drawAllFx(1);
         }
     }
     if (M2C_FIELD(state, s32 *, 0x32A4) != 7) {

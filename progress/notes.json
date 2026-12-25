@@ -7255,6 +7255,14 @@
   "score_after": 10713
  },
  {
+  "function": "emitGfxStateDl",
+  "text": "Profile probe: this saved C scores 13786 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 16124 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796474982.547743,
+  "score_before": 16124,
+  "score_after": 13786
+ },
+ {
   "function": "osPfsFreeBlocks",
   "text": "Profile probe: this saved C scores 14326 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 16530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9320,7 +9328,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f77215958ff1041a6d1b823fd02cdcbcb2dfa1f3d2394dadd13877f13aca9d6a"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Stalled. Target is a flat beq chain on a3 (no range check): order of compares is 8,4,2,1,0x2000,0x8000(ori),0x4000,0x10,0x20,0x800,0x400,0x200,0x100, each beq jumps to a block that does lui/addiu of the D_ address then b to a common tail calling func_8021E87C(arg1,arg2,var_s0) if non-NULL. Tried: nested-if form from draft (saved_best 2880, best so far, keep it); else-if chain in target order (7010, worse: IDO emits bne/bnel layout); switch with default (4060, slti range check emitted because switch form). Next step: restore saved_best and try reproducing the target beq chain with nested if(arg3 != K) guards in the target's case order, or a switch with exactly the same 13 cases ordered 8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100 with the var assignments as separate statements.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796645134.622418,
@@ -10669,7 +10677,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3e3eb8a1eb476ae0f366c0b8cc6dead2f9df1047b3e4f1a76417218edcc66c5"
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on yet (session context nearly used). Start from the saved draft: it has to fix the pointer-typed globals (D_803493C8/F0/18/40 declared as arrays or f32 structs, not M2C_UNK pointers), the do-while condition against &D_80349440 (cast to address compare), and func_8031A36C returns a struct pointer (declare as void *). The ido-7.1 profile result (5521) noted by the system is the better starting point.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796652218.409888,
@@ -12265,7 +12273,7 @@
   "score_after": 7397
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile. This is a printf-style formatter (format parsing with width/precision/flags, then func_80230164 for integer conversions, func_802304A0 for %f, and a %s copy loop). The m2c draft has goto-based control flow, a sp[256] buffer and several uninitialised-looking locals (sp74/sp78/sp7C read before assignment), so it does not compile as a reference. Next step: rewrite from the target's first 60 instructions with a structured while loop over the format string, initialise sp74/sp78/sp7C to 0, and check the va_list handling (arg3 address, 8-byte-aligned f64 read) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796657213.138394,
@@ -12584,7 +12592,7 @@
   "score_after": 22747
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session. Saved machine-draft C fails to compile: `*(s32 *)(D_8025C3F4 + (D_8025C3F8 * 4))` dereferences a non-pointer because D_8025C3F4 is declared s32 (declare it as a pointer, e.g. `extern s32 *D_8025C3F4;` or cast via `(s32)`), and the `gRawWords(D_80273B90++, ...)` macro use needs the Gfx type. Also the draft's `temp_v0` callee pointer and `var_v1` u8 vs s32 typing need cleanup. Next step: fix the D_8025C3F4 declaration first, compile, then check the `block_38` goto structure against the target loop.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796658032.196807,
@@ -12989,7 +12997,7 @@
   "score_after": 9542
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Draft is not valid C: `M2C_FIELD(arg0,u8 **,0x14) + 0x8F4` is pointer+offset on a void-ish pointer (cast via (s8 *)); `unset_f0` and spC8/spCC/spD0 are uninitialised m2c leftovers (real values come from func_802AFEF0 / func_802B02B0 outputs); the function-pointer call `M2C_FIELD(temp_s0_4, ... , 0x64)(...)` needs a typed prototype. Next step: make the arg0->0x14 pointer a typed local `u8 *obj = *(u8 **)(arg0+0x14)` first, fix the uninitialised floats, then compile and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796658818.699281,
@@ -13276,6 +13284,23 @@
   "score_before": 2642,
   "score_after": 2642,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Not yet worked (session budget reached). Draft has a syntax error at the var_t1_2 line: `(var_t1 | D_8024E848) D_8024E84C` is missing `&`. Fix that first, then compile. Declared gDP/gRawWords macros are used; check the goto/label block_110/block_111 structure and the sp* stack-slot locals against the target frame. Lesson from func_80297D2C: if callee args are f32 in O32, declare them f32 (not int bit patterns).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659653.5693,
+  "score_before": 15517,
+  "score_after": 15517
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Syntax fix confirmed: the var_t1_2 line compiles fine as written (draft already has the &). Current revision 7553abe67ce143e76fef scores 15517 (70.9%), 534 target insns vs 517 ours. First mismatch: stack frame is 0xf0 in ours vs 0x80 in target, so too many spilled/unused temps and sp* locals inflate the frame; the register allocation then differs throughout (target uses t1 for var_t1 and t7/t8 for the D_8024E848 pair). Next step: rewrite the top part from target assembly with fewer locals (drop unused sp* and temp_v0_* declarations, keep var_t1 / var_t1_2 as the only long-lived values), check the frame reaches 0x80 first, then fix registers. A ido-5.3 profile trial was 13757 (better than 15517 under ido-7.1), so it's worth checking under ido-5.3 too.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659674.988586,
+  "score_before": 16124,
+  "score_after": 15517,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
  },
  {
   "function": "parseCommChunkData",
@@ -14335,7 +14360,7 @@
   "score_after": 2200
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 5521 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 against 5581 under its own settings, so func_8031A79C now builds with it (this function only; score 5521). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796664909.3257039,
@@ -14485,6 +14510,14 @@
   "created_at": 1796666739.700824,
   "score_before": 8381,
   "score_after": 6887
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Profile probe: this saved C scores 13757 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 15517 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796666750.799618,
+  "score_before": 15517,
+  "score_after": 13757
  },
  {
   "function": "func_8020CE90",
@@ -15071,7 +15104,7 @@
   "score_after": 2200
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 5521 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 against 5581 under its own settings, so func_8031A79C now builds with it (this function only; score 5521). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796664909.3257039,
@@ -15221,6 +15254,14 @@
   "created_at": 1796666739.700824,
   "score_before": 8381,
   "score_after": 6887
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Profile probe: this saved C scores 13757 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 15517 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796666750.799618,
+  "score_before": 15517,
+  "score_after": 13757
  },
  {
   "function": "func_8020CE90",
@@ -19832,7 +19873,7 @@
   "score_after": 313
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (context nearly used). Keep the saved best (nested-if form, score 2880) rather than this draft. The target is a flat beq chain on a3 with no range check, in the order 8, 4, 2, 1, 0x2000, 0x8000, 0x4000, 0x10, 0x20, 0x800, 0x400, 0x200, 0x100, each jumping to a block that loads one D_ address and branches to a shared tail that calls func_8021E87C(arg1, arg2, var_s0) when non-NULL. Next step: write the chain as a sequence of `if (arg3 == N) var_s0 = &D_...;` statements in that exact order (no else), then compile_and_diff, since the previous else-if attempt scored worse only because IDO turned it into a switch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796691624.8509572,
@@ -21702,7 +21743,7 @@
   "score_after": 4575
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget reached). Start from the saved draft: type D_803493C8/D_803493F0/D_80349418/D_80349440 as f32 arrays or structs rather than M2C_UNK pointers, replace the do-while compare against D_80349440 with a pointer/address compare, and make func_8031A36C return a void *. Next step: compile the saved best once, then fix those declarations first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796695838.160293,
@@ -24213,7 +24254,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d8da078066ba60a4b88aa64a7f12366128c6ba2e789140c5f80f367257d63d2f"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Tried else-if chain in target compare order (8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100) with s32 types (M2C_UNK is undefined in this build): 7010, much worse than saved best 2880 (nested-if form). Target is a flat beq chain on a3 with an addiu/ori at constant then beq, each block lui/addiu s0 then b to tail; the compiler turns else-if into bnel/bne chains with the branch sense inverted, so a plain else-if does not reproduce it. Next step: start from saved_best (nested-if, 2880) and try reversing the nesting so the innermost test is arg3 == 8 (the first target compare) with the tail shared, or try a switch with the 13 case labels ordered to get IDO's linear dispatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796768140.528148,
@@ -25098,7 +25139,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; I am ending the session on low effort. Keep the saved best (nested-if form, score 2880); the handoff reports the else-if chain at 7010, which is worse. Target is a flat beq chain on a3 in the order 8, 4, 2, 1, 0x2000, 0x8000, 0x4000, 0x10, 0x20, 0x800, 0x400, 0x200, 0x100, each block loading one D_ address. Next step: try a switch with case labels in that exact order, plus a dummy case to force the flat compare chain instead of a jump table.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796771289.6139588,
@@ -28327,7 +28368,7 @@
   "score_after": 640
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing to stop on context budget, no compile run. Keep the saved best (nested-if form, score 2880); the else-if chain in target compare order scored 7010, worse. Target is a flat beq chain on a3 in the order 8, 4, 2, 1, 0x2000, 0x8000, 0x4000, 0x10, 0x20, 0x800, 0x400, 0x200, 0x100, each block loading one D_ address. Next step: write the compare chain as a switch with dummy cases (see jump-table note) or try_local_repairs on the saved nested-if revision.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796782928.088452,
@@ -30163,7 +30204,7 @@
   "score_after": 4575
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session; not worked. The draft needs its pointer-typed globals fixed: D_803493C8/D_803493F0/D_80349418/D_80349440 as f32 arrays (or struct) rather than M2C_UNK, the do-while compare against &D_80349440 is a pointer compare, and func_8031A36C should return a pointer (void *). Next step: type those globals, compile the saved draft once, then compare the loop shape against the target.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796788936.343938,
@@ -31760,7 +31801,7 @@
   "score_after": 7229
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. The machine draft (rev 64d664bd88e13468b6ab) is goto-heavy with uninitialised locals and undefined helper names; it is a printf-style formatter (parses flags/width/precision, calls func_80230164 for integer conversions, func_802304A0 for %f, %s copy loop, then func_8021E87C to emit). Next step: rewrite cleanly from get_assembly as a structured while loop over the format string with a 256-byte buffer, keeping the same counters (s0 = index, s2 = state flag) and checking the va_list handling (s1 advances by 4 for word args and by 8 for %f).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796794350.610848,
@@ -32091,7 +32132,7 @@
   "score_after": 10647
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). The saved m2c draft does not compile: `*(s32 *)(D_8025C3F4 + ...)` dereferences a non-pointer (D_8025C3F4 is declared s32; declare it as a pointer or fix the cast); gRawWords macro use needs the Gfx type. Next step: fix those declarations first, then compile and diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796795430.1338701,
@@ -32486,7 +32527,7 @@
   "score_after": 5763
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on the low effort budget. Draft fails to compile: `M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4` is pointer arithmetic on a void pointer (write `(s8 *)M2C_FIELD(arg0, void **, 0x14) + 0x8F4` or a helper). `unset_f0` and spC8/spCC/spD0 are read uninitialised (m2c leftovers; the real float inputs come from earlier calls). The function-pointer call through `M2C_FIELD(temp_s0_4, ..., 0x64)` needs a proper typedef. Next step: fix those expressions so it compiles, then compile_and_diff and check the spC8 / unset_f0 origin in the target assembly.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796796528.700487,
@@ -32764,6 +32805,15 @@
   "score_before": 149,
   "score_after": 149,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Syntax error from the draft is already fixed in revision 231d7eb7eea1311535f6 (the `&` is present), so it compiles. Score 14792 (369 differing rows). Frame size is wrong: target addiu $sp,-0x80, candidate -0xf0. Target entry is a leaf-ish path with `lwc1 D_8024E870`, `mtc1 $zero`, `c.lt.s`. Local repairs: word_symbol_byte_offset / loop_address_hoist / expanded_field_record_view tried; best variant 14827 (worse). Nothing usable found. Next step: rewrite the function from the target assembly rather than the m2c draft: first match the prologue and frame (-0x80, ra at 0x14), then the D_8024E870 float branch, then the gRawWords sequence. The draft's many goto/block labels and sp* locals are likely wrong; do not use the draft's extra locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797487.234755,
+  "score_before": 14792,
+  "score_after": 14792,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
  },
  {
   "function": "parseCommChunkData",
@@ -37228,7 +37278,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Not matched; context budget nearly used. Declaring D_ externs as s32 and using the nested-if form (revision edff77ffa2f0de564462) scores 3420, saved best is 2880 (nested-if with M2C_UNK types, from the previous agent). Note the shared header lacks the M2C_UNK typedefs, so use s32 declarations. Target branch chain: beq a3 against 8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100, each block loads one D_ address and jumps to a common tail; ours nests the ifs in the reverse order so branch targets differ. Next step: restructure as a flat sequence of separate `if (arg3 == N) { var_s0 = &D_...; } else` blocks in target order (8 first), keeping the switch removed, and compare the first beq offsets (0x90 then +0xC each).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796809346.298484,
@@ -37594,7 +37644,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f76b52b523d2cecaf04a8970cbf5f92d8be3f201bf8898897a280bf5bc2ccf42"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, no compile run. Saved best (nested-if form, 2880) is the starting point. Next step: compile the saved best and try the flat beq chain on arg3 in target order (8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100) with one store per block.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796810347.376597,
@@ -39607,7 +39657,7 @@
   "score_after": 4575
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end. The draft needs its globals typed: D_803493C8/D_803493F0/D_80349418/D_80349440 as f32 arrays or structs instead of M2C_UNK pointers, the do-while compare against &D_80349440 is a pointer compare, and func_8031A36C should return a void *. Also remove the nested do{}while(0) wrappers. Next step: type those globals, compile the saved best once, then read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796815543.317773,
@@ -41116,7 +41166,7 @@
   "score_after": 7229
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). This is the same printf-style formatter as func_8023072C (format parsing, func_80230164 for integer conversions, func_802304A0 for %f, %s copy loop, then func_8021E87C to emit). The draft is goto-heavy, with uninitialised sp74 reads and undefined helper types. Next step: write a clean version with a single state machine, and make it match func_8023072C's C once that one matches, reusing its helper prototypes.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796819248.679892,
@@ -41440,7 +41490,7 @@
   "score_after": 10647
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; stopping early on low effort budget. The saved draft does not compile: line 65 `*(s32 *)(D_8025C3F4 + (D_8025C3F8 * 4))` dereferences a non-pointer. D_8025C3F4 is declared s32 here, so declare it as a pointer (e.g. extern s32 *D_8025C3F4;) or write the address math explicitly. The gRawWords macro needs the Gfx type declared correctly. Next step: fix those two declarations, compile once, then diff. The draft's control flow (a call through the 0x14 function pointer, a 0x18 pointer call at the end, a loop over the 0x24-stride records, and the switch on var_s6) is unverified against the assembly.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796820596.1450062,
@@ -41846,7 +41896,7 @@
   "score_after": 5763
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "Compiles now at revision 036a19fbf9122750f345 (only change: `f32 unset_f0 = 0.0f;`), score 3167 (92%). Remaining diff: frame size 0xc0 vs target 0xf8 (missing 0x38 bytes of locals/spill space, so every stack offset is shifted), then register and order differences (lui $s3 vs $s4, move $a1,$s2 vs $s3, a 0x9c vs 0xe4 out-pointer slot). Draft is m2c-level: sp98 and sp48 typed M2C_UNK, unset_f0/spC8/spCC/spD0 are uninitialised, and the float args (spC8 passed to func_802AFEF0, 0.05f constants) need recovering from the original. Next step: first find the extra ~56 bytes of locals (e.g. a larger array for the mtx or the spE4/spE0 pair plus a float temp) to match the frame, then fix the sp offsets, then the registers. Not attempted further: the one-function effort is high for this budget.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796821482.932606,
@@ -42127,6 +42177,14 @@
   "score_before": 149,
   "score_after": 149,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85dee7c8d76809c2cd1d20f900464d970b5823ee22151a36da5a13e47a02f6c9"
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Draft is a display-list (Gfx) state-update function, 2136 bytes; the saved candidate compiles at 14792 under its own profile and 12987-13757 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (not exact). Known issues: frame is ~0xF0 in candidate vs 0x80 in target (too many spill slots sp74/sp72/sp6C/sp68/sp66/sp60/sp50/sp1C/sp18 are used across the branch; trim to the ones the target actually spills); the target's var_a0_2 switch-like chain on temp_v0_10 must match the jump-free compare chain. Next step: try ido-5.3 first (try_compiler with the saved C) and then reduce the spill-variable set before touching the chain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822337.972853,
+  "score_before": 14792,
+  "score_after": 14792
  },
  {
   "function": "parseCommChunkData",
@@ -44698,7 +44756,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Session ended with this claim unworked by the current agent (context budget). Starting point: saved best 2880 nested-if form (or 3420 edff77ffa2f0de564462). Next step: compile the saved best and rewrite the arg3 dispatch as a flat beq chain in target order (8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100), one store/pointer assignment per block, using s32 declarations for D_ externs (shared header lacks M2C_UNK typedefs).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796830445.224637,
@@ -44706,7 +44764,7 @@
   "score_after": 2880
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "No match. Target layout: prologue `or $s0,$zero,$zero` in delay slot of the first beq (arg3==8); then a flat chain of 13 `addiu $at,const; beq $a3,$at,block` tests in order 8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100, then all 13 bodies (lui/addiu of D_ address, `b` to join; last body 0x100 falls through), then `beqz $s0` -> return, `lw $a1,0x28($sp)`, jal func_8021E87C with a0=arg1 (moved in prologue), a2=s0. Tried this session: else-if chain 7010 (interleaved tests/bodies, wrong layout); plain sequential ifs 7960 (wrong, interleaved); switch with 13 cases 4060 (IDO emits binary tree, not linear chain). Saved nested-if best 2880 remains best. Next step: find a source shape where IDO emits all 13 compares before any body (e.g. tests written as a separate precomputed chain, or bodies as a shared-target pattern); the flat test chain in source order suggests the if-chain was written with bodies that all share one join and the default NULL assignment hoisted. Not yet tried: nested-if form with bodies moved to a common tail via a goto-free table of pointers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796830499.306665,
@@ -47393,7 +47451,7 @@
   "score_after": 2
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Not matched. Tried this session: (1) switch over all 13 cases in target order -> binary-search lowering (slti 0x401), score 4060; plus default: break, same 4060. (2) else-if chain of 13 tests -> interleaved test/body blocks (bne/bnel), score 7010. Target is a flat chain of 13 `addiu $at,const; beq a3,$at,block` tests first, then 13 bodies (each lui/addiu D_ + b join), then beqz s0. Saved best (nested-if, 2880) remains the best. Next step: find a source shape IDO lays out as all tests before all bodies (e.g. a switch with fall-through/merged cases, or a case set where the default leads directly to the join), before trying more register work.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796836391.719809,
@@ -49601,7 +49659,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36caf7b33a8ef2c34a58ac0613792d7121c09066b88d3ced37502254da32b425"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing for session context budget, no compile run on this claim. Inherited handoff: target is a flat chain of 13 addiu/beq tests on arg3 before bodies; nested-if and switch forms scored 3420-7010. Next step: try a flat sequence of 13 if (arg3 == K) var_s0 = &D_...; with `else` on the default path, and a single shared join at the end.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796840484.180937,
@@ -51296,7 +51354,7 @@
   "score_after": 4575
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; the draft does not compile. Type the globals first: D_803493C8, D_803493F0, D_80349418 and D_80349440 are f32 pairs, so use f32 arrays or a struct, not M2C_UNK pointers. The do-while compare against &D_80349440 is a pointer compare, so use the array index. func_8031A36C returns a pointer, so change its return type to void *. Remove the nested do{}while(0) wrappers. Historical best 3269. Next step: type those globals, compile the draft, then compare the loop with the target.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796844403.604933,
@@ -52862,7 +52920,7 @@
   "score_after": 7229
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Same printf-style formatter as func_8023072C (format parsing, func_80230164 for integer conversions, func_802304A0 for %f, %s copy loop, then func_8021E87C to emit). The draft is goto-heavy with uninitialised reads. Next step: write one clean version (shared with func_8023072C) using a plain state machine, fix arg types (arg0 as char* output buffer), compile once, and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796847936.446375,
@@ -53197,7 +53255,7 @@
   "score_after": 10647
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "Fixed the compile error: `extern s32 *D_8025C3F4;` (was s32). The saved draft now compiles; the fixed version (rev 3a7c53484c69c00782fb) scores 5806, worse than saved best 5656. Remaining: 170 differing rows, mainly register allocation (target keeps arg0 in $fp, loop state in $s-regs, uses $t7 for arg1->+8 load), and a much larger frame (target 0x78 vs ours 0xb0), so locals are over-allocated and sp44/sp74 placement differs. Also the loop body structure (switch on var_s6 with 0x6 / 0x4) and the trailing `blez` guard do not match. Next step: rewrite from the target asm with sp-local types and declare the `temp_t9`/`sp74` pointer as the single loop variable; compile_and_diff a fresh version rather than patching the m2c draft.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796848570.500972,
@@ -53601,7 +53659,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d6ce2f2ed2c075143eb3275faedfed2045cf16d61db8cb1c67c14a854d5f71c3"
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released on the low effort budget. The saved candidate (944c1748) does not compile: `M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4` is pointer arithmetic on a typed pointer with an invalid operand (cfe 'Unacceptable operand of +', lines ~181-182). Fix: write `((s8 *)M2C_FIELD(arg0, void **, 0x14) + 0x8F4)` at each occurrence (about 12 uses in the func_80302908/func_803029FC calls), or use a local `void *ctx = M2C_FIELD(arg0, void **, 0x14);` and `(s8 *)ctx + 0x8F4`. Also declare unset_f0/spC8/spCC/spD0 properly (they are read uninitialised; the real float inputs come from the caller's args, so spC8 should be an f32 param-derived value, not garbage). The handoff from an earlier agent reported a compiling version (036a19fbf912...) with score 3167 (frame 0xc0 vs target 0xf8, so stack offsets shifted by 0x38; register differences lui $s3 vs $s4, move $a1,$s2 vs $s3, out-pointer slot 0x9c vs 0xe4). Next step: recover that revision via get_candidate(base=\"last_compiling\") if it exists, then add 0x38 bytes of locals (e.g. more s32 spill slots) to fix the frame size before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796849316.744729,
@@ -53882,6 +53940,14 @@
   "created_at": 1796849744.1435788,
   "score_before": 149,
   "score_after": 149
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; session context nearly exhausted. Nothing compiled. Target: frame 0x80 (candidate draft is 0xF0), leaf-ish entry with lwc1 D_8024E870, mtc1 $zero, c.lt.s. The draft is a Gfx display-list state update (flags from arg0 word 0 OR 0x80020000 if D_8024E870>0, masked by D_8024E84C). Saved candidate 14792 under ido-7.1; ido-5.3 probe 12987 (not exact). Next step: shrink the frame to 0x80 by removing unused sp locals (sp74/sp72/sp66/sp68/sp6C/sp50 are only partly needed), then match the 0x40000 block and the big if-ladder on temp_v0_10 (0x01E00000 & flags).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849753.4766982,
+  "score_before": 14792,
+  "score_after": 14792
  },
  {
   "function": "parseCommChunkData",
@@ -56498,7 +56564,7 @@
   "score_after": 4575
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end, nothing compiled. The draft does not compile: type D_803493C8/D_803493F0/D_80349418/D_80349440 as f32 pairs (arrays or a struct), not M2C_UNK pointers; the do-while compare against &D_80349440 is a pointer compare, so use an index; func_8031A36C should return a pointer; remove the nested do{}while(0) wrappers. Next step: type the globals, compile, then check the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796855914.5964658,
@@ -58005,7 +58071,7 @@
   "score_after": 7229
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget), no compile. Inherited m2c draft is a goto-heavy printf-style formatter with uninitialised reads (sp74, var_a2 etc.) and undefined helper types. Same family as func_8023072C (which holds the best attempt so far, 13793). Structure: parse '%', flags '-' and '0', width digits (func_80230AF4 = atoi-like on &sp88), precision after '.', then conversions x/d/b (func_80230164 with base 16/10/2), f (func_802304A0 with f64 from varargs, 8-byte aligned), s (strcpy-like copy into spF0 at spE4), then func_8021E87C emits spF0. Varargs are read via arg3 address (&arg3, 4-byte-aligned bumps). Next step: write one clean version shared with func_8023072C (a plain while loop over format chars with a state var instead of goto), then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796862687.890354,
@@ -58327,7 +58393,7 @@
   "score_after": 10647
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by me: stopping at the session context budget, no compile. Saved best 5656 (rev 3a7c53484c69c00782fb gives 5806, worse). The draft has __repair_operand and switch artifacts. Target facts from the earlier handoff: frame 0x78 (ours 0xb0), arg0 kept in $fp, loop state in $s-regs, arg1->+8 loaded into $t7. Next step: rewrite the draft by hand from the assembly, drop the __repair_ artifacts and the switch-with-gRawWords block, then fix the frame size first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796864440.439262,
@@ -58718,7 +58784,7 @@
   "score_after": 5763
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this session (low effort budget). The candidate 944c1748e594c6e494a3 does not compile: `M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4` is invalid pointer arithmetic on a typed pointer (cfe lines ~181-182 and the other func_80302908 calls). Fix: write `((s8 *)M2C_FIELD(arg0, void **, 0x14) + 0x8F4)` at each use. The earlier compiling revision 036a19fbf9122750f345 (adds `f32 unset_f0 = 0.0f;`) scores 3167 (92%). Remaining diffs there: frame 0xC0 vs target 0xF8 (missing 0x38 bytes of locals/spill space, so all stack offsets shift), then lui $s3 vs $s4, move $a1,$s2 vs $s3, and the out-pointer slot 0x9C vs 0xE4. Next step: apply the pointer-cast fix on top of 036a19fbf9122750f345 and enlarge the locals (spC8/spCC/spD0/spE4/spE0 and sp98/sp48) to reach frame 0xF8 before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796865458.206215,
@@ -58984,6 +59050,14 @@
   "created_at": 1796866271.9543822,
   "score_before": 149,
   "score_after": 149
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; low-effort session. Checked with try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the saved draft: 12987 (75.7%), still not a match; frame 0xF0 vs target 0x80 (target `sw a0,0x80(sp)`, ours `sw a0,0xf0(sp)`), so the locals are far too large: the sp72/sp74/sp66/sp6C/sp68/sp50/sp1C/sp18/sp60 spill slots and the big var_* set need pruning. Also the saved C in the draft has a syntax error (`var_t1_2 = (var_t1 | D_8024E848) D_8024E84C;` missing `&`); use the saved best (14792) instead. Register diffs: target loads `lw $t1,($a0)` and ORs into t1, ours uses v0. Next step: from saved best under ido-5.3, reduce the local declarations to only those the target spills (sp80 frame: 0x80 bytes) and check the frame with one compile_patch before register tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866288.2910578,
+  "score_before": 14792,
+  "score_after": 14792
  },
  {
   "function": "parseCommChunkData",
@@ -60538,7 +60612,7 @@
   "score_after": 4575
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. The draft does not compile: type D_803493C8, D_803493F0, D_80349418 and D_80349440 as f32 arrays (or a struct of f32 pairs), not M2C_UNK pointers; the do-while end compare against &D_80349440 is a pointer compare, so loop on an index instead; func_8031A36C returns a pointer, so change its prototype. Next step: type the globals, compile, then match the sp7C/sp88 frame and the 0x18-stride loop order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796870868.388986,
@@ -62340,7 +62414,7 @@
   "score_after": 7229
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile was run. Same printf-style formatter family as func_8023072C (format parse, '-'/'0' flags, width via func_80230AF4, precision copy loop, func_80230164 integer conversions, func_802304A0 for %f, %s copy, then func_8021E87C to emit). Inherited draft is goto-heavy with uninitialised reads (sp74, var_a2, temp) and has __repair_ style wrappers. Note its output buffer is spF0[0x50] instead of sp[256]. Next step: write one clean version shared with func_8023072C, first getting the frame size right (target frame vs local buffers), then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796874745.389858,
@@ -62783,7 +62857,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:057a003c36b8121c49db2d3fce683b62c0d3aeedfc866e4e36a870b19674dde5"
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth (low effort budget). Reviewed the work packet only: current draft (rev 774f8c43e189) has a compile error at line 65 (`*(D_8025C3F4 + D_8025C3F8*4)`: D_8025C3F4 is declared s32, must be a pointer: use `extern s32 *D_8025C3F4;` as the saved-best note says). Frame and register allocation are still off (handoff: target frame 0x78, arg0 in $fp, loop state in $s-regs). Next step: fix the D_8025C3F4 declaration, rewrite the loop with plain struct offsets (no M2C_FIELD), and compare the frame size before register tuning. Untested.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796875936.157823,
@@ -63235,7 +63309,7 @@
   "score_after": 5763
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); releasing without a verdict. Candidate 944c1748e594c6e494a3 does not compile: M2C_FIELD(arg0,u8**,0x14)+0x8F4 is invalid pointer arithmetic on a typed pointer. Fix at each use: ((s8 *)M2C_FIELD(arg0, void **, 0x14) + 0x8F4). Also the __repair_store/__repair_cmp hacks and the '{ ... }' inline call block around func_8021ACB0 should be replaced by a plain call func_8021ACB0(temp_v0_2, 0x122). Saved best 3167. Next step: apply the pointer fix, compile, then compare the frame and the D_803409A8 float-table indexing (D_803409A8[0] is used for the 0x5AD0 increment).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796876926.989552,
@@ -63527,6 +63601,14 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:17149c1d4751de9734358929ef8511b211cefd7b8877bfa7dc241721c6fd45c8"
  },
  {
+  "function": "emitGfxStateDl",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Starting point: the draft at revision 231d7eb7eea1311535f6, which has a syntax error on the `var_t1_2 = (var_t1 | D_8024E848) D_8024E84C;` line (missing `&`). Fix that first. Target frame is 0x80 (draft is 0xF0), so most of the sp-locals (sp72/sp74/sp66/sp6C/sp68/sp50/sp1C/sp18/sp60) are too many; many are dead stores kept for the spill pattern. Next step: fix the `&` typo, compile, then cut the sp locals down until the frame reads 0x80, and check the `sw a0,0x80(sp)` spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877476.472446,
+  "score_before": 14792,
+  "score_after": 14792
+ },
+ {
   "function": "parseCommChunkData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session context nearly used). Saved best 17577 at revision a76bd3622ac039455ba4. Main mismatch: stack layout. Target has spBC/spCA/spCC/spCE at 0xbc/0xca/0xcc/0xce; candidate has them at 0xd6/0xe2/0xe4/0xe6 (shift ~0x1a). The shift cascades into register and order diffs. Reordering the u16 group (3 orders) gave 17577 with no change. Next step: shrink the big-frame source by moving the sp48..sp74 pointer locals into one block scope, or declare spF4/spE0/spEC/spE8 after the u16s, and check the frame offset of spBC each time.",
   "by": "api-claude-haiku-5-5-20",
@@ -63778,7 +63860,7 @@
   "score_after": 22963
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Candidate 944c1748e594c6e494a3 does not compile: `M2C_FIELD(arg0, u8 **, 0x14) + 0x8F4` is invalid pointer arithmetic on a typed pointer (cfe errors at the func_80302908 / func_803029FC calls). Fix: write `((s8 *)M2C_FIELD(arg0, void **, 0x14) + 0x8F4)` at every use, and `(s32)` the result of the func_80302900/803029FC casts. Also remove the __repair_store_0/1, __repair_cmp_l/r and __repair_call_arg hacks and the `unset_f0` placeholder (it is used as a float argument to func_802B01E0/func_802B0004/func_802B02B0; the real value should be the caller's arg). Next step: after fixing those, compile_and_diff once and read the frame and the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796877833.5460968,
@@ -64148,7 +64230,7 @@
   "score_after": 6010
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "Fixed the compile error (pointer arithmetic on M2C_FIELD(arg0,u8**,0x14) -> ((s8 *)M2C_FIELD(...) + 0x8F4)); removed the __repair_* hacks. Best compiling candidate: revision fa12e8e031ea89125fc0, score 3082 (of 411 insns, 157 differing rows). Remaining diff is mainly stack layout: target frame is 0xF8 (sw $ra at 0x34, args spill at 0x100), ours is 0xA0. Declaring sp48/sp98 as f32[16] made the frame worse (0x118), so they are probably not 0x40-byte matrices as-is. Next step: find the extra ~0x58 bytes of locals in the target (e.g. spE4/spE0 are used by func_802B02B0 which writes two s32s; target has addiu $a2,$sp,0xe4 and addiu $a3,$sp,0xe0, so spE0/spE4 sit at 0xe0/0xe4, meaning the locals above them occupy ~0x60+ bytes). Try declaring a larger local block (e.g. a 0x40-byte struct/array used by func_8022A0D0 / math_mtx4Identity) before spE0. Also the temp register allocation (s3/s4 for D_80324724, unset_f0 handling) is still off.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796878786.004771,
@@ -64231,7 +64313,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8d127b1c7657174c0dae6fdc05a44ec8e1c7a8e9fc47a832faea7013412d03e9"
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "Progress 3082 -> 3041 (best revision 4b319720f8d29f5c2e8e). Changes: sp98 and sp48 declared as f32 arrays (sp98[8], sp48[16]) instead of M2C_UNK; declaration order (arrays first) gave the small win. Remaining: target frame 0xF8 with saves s0..s5/ra at 0x1C..0x34; ours saves at 0x14..0x2C (8 bytes shifted low), and our scalars spE4/spE0/sp90.. sit at 0xF4..0xE4 vs target 0xE4/0xE0/0x90/0x88. Tried sp98[4], [12], sp48[8]: all worse (3077). Also the body has many register diffs (lui $s3 vs $s4 from D_80324724 pointer, bnez vs bnel with lbu hoisting) and the m2c draft's `__repair_store` hacks should be removed. Next step: remove the __repair_store_0/1 declarations and the spC8 init, then find which local sits at 0x10..0x18 in target (8 bytes below the saved regs) to fix the save-area shift.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796879783.9159732,
@@ -64283,7 +64365,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stalled, low effort. Best stays 3041 (rev 4b319720f8d29f5c2e8e). Target frame 0xF8: saves s0..s5/ra at 0x1C..0x34 (ra 0x34), spills a1 at 0xFC, a2 at 0x100. Ours saves at 0x14..0x2C. Tried reordering declarations of sp48[16]/sp98[8] relative to scalars spE4/spE0/sp90/sp8C/sp88 (3 variants): all 3046, worse. Target scalars sit at 0xE4/0xE0/0x90/0x88 and sp98 presumably at 0x98, consistent with sp48 at 0x48; ours places scalars higher. Remaining large diff is register allocation across the whole body (151 rows). Next step: fix the m2c pointer-arithmetic compile issue first (the candidate uses (s8*) casts and compiles), then test whether sp48 at 0x48 requires a 0x10-0x47 block (an extra 16-byte local, e.g. a pad array) to shift the save area by 8.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796880738.791397,
@@ -64299,7 +64381,7 @@
   "score_after": 142909
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 3041 (rev 4b319720f8d29f5c2e8e). Target frame 0xF8: saves s0..s5/ra at 0x1C..0x34; ours at 0x14..0x2C, so our locals region is 8 bytes larger/shifted. Target scalars spE0/spE4 at 0xE0/0xE4, sp90 at 0x90, sp88 at 0x88; ours spE4 at 0xF4. Prior declaration-order variants all worse (3046). Not yet tried: adding/removing an 8-byte local (e.g. an unused s32 or f64 temp) to shift the save block up by 8, or splitting sp48/sp98 into a struct. Next step: test a dummy 8-byte local between sp98 and the scalars and check whether saves move to 0x1C; then fix register assignment.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796881661.417622,
@@ -65083,7 +65165,7 @@
   "score_after": 9695
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget nearly used). Best remains 3041 at rev 4b319720f8d29f5c2e8e. Still open: target frame 0xF8 with saves at 0x1C..0x34, ours at 0x14..0x2C; the scalars spE0/spE4/sp90/sp8C/sp88 and the arrays sp48[16]/sp98[8] need a layout that moves the save area up by 8. Declaration reordering was already tried (about 3046). Next step: add or remove one 8-byte local (for example a dummy s32 pair, or move spC8 / unset_f0 into the scalar block) and compare the first 's' row.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796954442.722832,
@@ -65820,7 +65902,7 @@
   "score_after": 9695
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this claim. Saved best 3041 at revision 4b319720f8d29f5c2e8e. Target frame is 0xF8 with saves s0..s5/ra at 0x1C..0x34; the candidate's saves sit at 0x14..0x2C, so the locals region is 8 bytes off. Target scalars: spE0 at 0xE0, spE4 at 0xE4, sp90 at 0x90, sp88 at 0x88; candidate has spE4 at 0xF4. Declaration-order variants were all worse (about 3046). Next step: try adding one extra 8-byte local (or a 4-byte pad before the sp98[8] array) so the saves move up by 8, and compile once before touching registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796958019.461319,
@@ -66177,7 +66259,7 @@
   "score_after": 9695
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile on this claim. Saved best 3041 at rev 4b319720f8d29f5c2e8e. Target frame 0xF8 with saves s0..s5/ra at 0x1C..0x34; ours at 0x14..0x2C, so the locals region is 8 bytes off. Target scalars: spE0 at 0xE0, spE4 at 0xE4, sp90 at 0x90, sp88 at 0x88; candidate has spE4 at 0xF4. Next step: move the save area up by 8 by changing the size of the sp98/sp48 arrays' declaration order (one locals reorder at a time), and check the frame via the first diff row before touching the body.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796959045.6519911,
@@ -66543,7 +66625,7 @@
   "score_after": 13366
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget); no compile made on this claim. The inherited m2c draft is a goto-heavy printf-style formatter (flags '-'/'0', width via func_80230AF4, precision loop, func_80230164 integer conversions, func_802304A0 for %f, %s copy, then func_8021E87C to emit). It has uninitialised reads (sp74, var_a2, temp) and broken pieces (`var_s1 = &arg3`, `(&sp + n)` store), so it needs a fresh rewrite. Same family as func_8023072C, which holds a better attempt. Next step: read the target assembly for the '%' dispatch and rewrite it as a single while-loop over the format string with one local per state (flag, width, precision, arg pointer), then compare with func_8023072C's matched pieces.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796960309.656351,
@@ -66728,7 +66810,7 @@
   "score_after": 13366
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: no compile made on this claim, and I am stopping the session on the low effort budget. The inherited m2c draft is a printf-style formatter (flags '-' and '0', width via func_80230AF4, precision loop, func_80230164 for integer conversions, func_802304A0 for %f, %s copy, then func_8021E87C to emit). It is goto-heavy, with uninitialised reads (sp74, var_a2) and a broken spF0/sp88 buffer model. Next step: write a clean structured parser from the target assembly (a while loop over the format string, with the argument pointer kept as s32 and advanced by 4 for each conversion), then compile once to find the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796961247.8260028,
@@ -66780,13 +66862,21 @@
   "score_after": 708
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "Low-effort session. Compiled one from-scratch rewrite (printf-style skeleton: buf[0x50], len, inSpec state, argp=&arg3, flags left/zero/width) but it is a stub (35 of 253 target insns): the real body needs the full flag/width/precision/conversion dispatch (%x %d %b %f %s %c-like branches calling func_80230164 / func_802304A0 / func_80230AF4 / func_8021E87C). Target frame is 0x140 bytes with saved s0-s7, fp, ra; spF0 is the output buffer, spE4 the output length, sp88 the digit buffer, sp74[3] holds left/zero/width saved state. Saved best (7996) is the m2c draft, which has uninitialised reads. Next step: rebuild the full control flow from the target assembly (start at the 0x8021EE20 loop head; the '%' test at 0x8021EE64 region; width digit loop writes sp88 and ends with sb zero at sp88[len]); get the frame size right first by including the 0x140 locals; then fix registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796962176.233595,
   "score_before": 8148,
   "score_after": 8148,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b014eb9bc832916eaa327445d0e033c8eba659ca30240e3459256331e0d9395"
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Not matched. Session was low-effort; I did not reach a fresh measurement of the full draft. Mistake: I accidentally compiled a 5-line placeholder via compile_and_diff, which made the current revision 4942bd4090a40f84fecf a broken stub (undefined D_8024E870/D_8024E848 errors). Recover with get_candidate(base=\"saved_best\") (rev 8d0c733e8626d3cd9607, saved 14688), not with \"current\". Function is 2136 bytes with a long m2c draft; target frame 0x80 vs draft 0xF0 (too many sp locals). Previous closer result: ido-5.3 profile 12987 (see brief). Next step: rebuild from the saved draft by reducing sp-locals to the ones the target stores (sw a0,0x80(sp) etc.), then judge with try_compiler(ido-5.3) first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796962366.652339,
+  "score_before": 14688,
+  "score_after": 14688
  },
  {
   "function": "setFadeFog",
@@ -66822,13 +66912,21 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e61dd9c3200ce115852a570f526a40c7d483afb6c69e4d48230ed727cdca2a2"
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "printf-style formatter, target frame 0x140 with a 256-byte local buffer (beql ..,0x100 suggests a bounds check on it), saved s0-s7/fp/ra. My from-scratch rewrite (flags, width via func_80230AF4, %x/%d/%b via func_80230164, %f via func_802304A0, %s copy, final func_8021E87C) compiles but scores 18389, worse than saved best 8712; stack frame (0x130 vs 0x140), register allocation and the float path are all off. The m2c draft's goto structure is hard to reproduce as-is. Next step: restore the saved best (get_candidate base=saved_best), then add the 256-byte buffer local so the frame becomes 0x140 and match the prologue before touching the dispatch logic.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796963094.954975,
   "score_before": 8148,
   "score_after": 8148,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b014eb9bc832916eaa327445d0e033c8eba659ca30240e3459256331e0d9395"
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Not matched. Did not get a fresh full-draft measurement. Warning: my compile this session used a stub without the M2C_FIELD header, so revision 9bfc4eb9dd97346df7bc is broken (syntax error). Use get_candidate(base=\"saved_best\") (rev 8d0c733e8626d3cd9607, saved 14688), not current. The m2c draft has many broken lines to fix first: `sp18[1]`/`sp18[0]` misuse, `*((D_8024E874) + &D_80273BA8) += 1;` should be an indexed u16/s32 array access, the `goto block_110`/`block_111` labels, and `var_t0` handling. Its frame is much larger than the target's 0x80. Next step: rewrite the whole function cleanly with the header macros from the draft and fix the frame layout first, then judge with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796963278.856589,
+  "score_before": 14688,
+  "score_after": 14688
  },
  {
   "function": "setFadeFog",
@@ -66881,12 +66979,20 @@
   "score_after": 486
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Printf-style formatter, 1012 bytes (277 target insns), frame 0x140, saved s0-s7/fp/ra, args spilled to 0x140..0x14C. Saved best 8712 is the m2c draft with broken control flow (goto block_47 into nested blocks, undefined var names); the 7996 variant under ido-7.1 -DNON_MATCHING is not exact. Calls: func_80230164 (integer conv, base 16/10/2), func_802304A0 (f64 %f path, reads va_arg as f64 with 8-byte alignment), func_80230AF4 (string->int width), func_8021E87C (final output). Previous rewrite from scratch (flags/width/precision state machine) scored 18389, worse. Not attempted further this session: the state machine (s2 = inSpec flag, s0 = index, s3/s5/s6 = width/left/zero) needs a full rewrite with consistent structure, and frame 0x140 vs 0x130 was unresolved. Next step: write a clean while(*fmt) loop with explicit inSpec flag and per-conversion blocks, put the 256-byte buffer as the first local so the frame matches, and judge with compile_and_diff before fine-tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796964013.21663,
   "score_before": 7996,
   "score_after": 7996
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Reviewed saved_best (8d0c733e8626d3cd9607, saved 14688) and the ido-5.3 attempt (12987); did not compile a fresh measurement this session (low effort). The m2c draft is far off: 2136 bytes, many dead/broken lines (sp18[1] misuse, `*((D_8024E874) + &D_80273BA8) += 1;` should be a proper indexed u16 increment, sp* spill variables are guesses). Structure to rebuild: (1) D_8024E870 float compare ORs 0x80020000 into flags; (2) flag-mask / func_802209A4 early return; (3) block under 0x40000 that compares D_80274350 fields with temp_a0 = D_80275A28 + idx*0x30; (4) the big if-chain on (var_t1_2 & 0x01E00000) at ~lines 'temp_v0_10' is a switch over 0x000000..0xE00000 step 0x200000 that should be rewritten as a switch with case labels (IDO jump-table vs beq chain: see knowledge 51539607566 about dummy cases). Next step: rewrite the 0x01E00000 selection as a switch(temp_v0_10 >> 21) and verify the first mismatch with compile_and_diff before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796964207.947298,
+  "score_before": 14688,
+  "score_after": 14688
  },
  {
   "function": "pushMatrixDrawCmd",
@@ -66924,7 +67030,7 @@
   "score_after": 486
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "Printf-style formatter, target frame 0x140, saved regs s0-s7/fp/ra, varargs via &arg3 (s1 = sp+0x14C). Tried a clean rewrite (while-loop parser: flags -, 0, width/precision via func_80230AF4, x/d/b via func_80230164, s copy, final func_8021E87C): score 12456, frame 0x130 instead of 0x140, control flow and register allocation differ widely. Reordering the out[0x50]/outlen/numbuf[0x5C] declarations had no effect. Saved best 8712 is an m2c draft with broken control flow (goto into nested blocks). Target also reads uninitialized sp74[0..2] (lw 0x74/0x78/0x7C) at entry and stores them at the end of each iteration, so the original likely carries flag state across loop iterations; this is not represented in the rewrite. Next step: rebuild the state machine from the asm (state var s2, flags s5/s6, precision s3) with the sp74 carry-over, and fix the frame first by declaring the 0x50 out buffer at 0xF0 and the outlen at 0xE4.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796964963.381641,
@@ -71466,7 +71572,7 @@
   "score_after": 10647
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used; no compile). The m2c draft above has a compile error (line 65: gProcessedEntityIndices is declared s32, not a pointer; use extern s32 *gProcessedEntityIndices or index through a cast) and __repair_operand/switch artifacts. Start from get_candidate(base=\"saved_best\") (recorded 5656; rev 3a7c53484c69c00782fb gives 5806). Target facts: frame 0x78 (ours 0xb0), arg0 kept in $fp, loop state in $s-regs, arg1->+8 loaded into $t7. Next step: rewrite from the saved best with a plain pointer-typed gProcessedEntityIndices and drop the switch wrapper for the case-0 check, then fix the frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797013210.0931032,
@@ -71702,7 +71808,7 @@
   "score_after": 6693
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this claim (low effort budget). Saved best 3041 (rev 4b319720f8d29f5c2e8e) compiles. Target frame 0xF8 with saves s0..s5/ra at 0x1C..0x34; the candidate's saves sit at 0x14..0x2C, so the locals region is 8 bytes off. Target scalars: spE0 at 0xE0, spE4 at 0xE4, sp90 at 0x90, sp88 at 0x88; candidate has spE4 at 0xF4. Next step: from the saved best, shrink the sp48/sp98 arrays or adjust declaration order so that spE0/spE4 land at 0xE0/0xE4, then recheck the frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797013569.8559282,
@@ -71854,6 +71960,14 @@
   "score_before": 9000,
   "score_after": 9000,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Measured current draft cd48cc23149ff7804d5c and saved best: score 14688, 373 mismatch rows. Target frame is 0x80 bytes (addiu $sp,-0x80, sw ra at 0x14) while candidate frame is 0xf0 because the m2c draft declares too many spill/temp locals (sp18[2], sp50/sp60/sp66/sp68/sp72/sp74, many temp_v0_N). Local repairs tried: hoisting &gMaterialStateCache into a local (17893, worse); renaming temp_v0_4 chain (no change); temp_t8 -> sp74 in the gDrawBufferAccum tail (no change). Structure of the switch-like chain on temp_v0_10 (0x01E00000 & var_t1_2) with 0x104DD8/0x104E50/0x112D58 etc. targets is recognisable but the draft's pointer-based sp* stores are wrong. Next step: rewrite from scratch with minimal locals (only var_t1_2, var_a0.., temp_v0_10, arg0), drop the sp* variables and let IDO allocate spills, then compare frame size first. Also the ido-5.3 variant (12903) exists in the brief; try it with try_compiler first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013817.119453,
+  "score_before": 14688,
+  "score_after": 14688
  },
  {
   "function": "parseCommChunkData",
@@ -77569,7 +77683,7 @@
   "score_after": 10647
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session: no compile made (low effort budget). The m2c draft does not compile: line 65 dereferences gProcessedEntityIndices, which is declared s32 (declare it as `extern s32 *gProcessedEntityIndices;`, or index through a cast), and it has __repair_operand and switch artifacts. Start from get_candidate(base=\"saved_best\") (recorded 5656). Next step: fix that declaration, compile once, and compare the frame before changing the loop body.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797033316.648774,
@@ -77809,7 +77923,7 @@
   "score_after": 6693
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "Not matched. Saved best 3041 (rev 4b319720f8d29f5c2e8e) restored and compiles. Frame: target 0xF8 with arg spills at 0xFC/0x100, saves at 0x1C..0x34; candidate frame is 0xF0 (saves at 0x14..0x2C), so 8 bytes of locals are missing. Target locals: sp48 array at 0x48 (lowest), sp98 array at 0x98, spE0 at 0xE0, spE4 at 0xE4, sp90/sp8C/sp88 scalars below 0x98. Candidate places sp48 at 0xB8 and spE4/spE0 at 0x94/0x90, so the order is wrong and the total is too small. Tried this session: adding 4 unused s32 locals (3082, worse); reordering the sp48/sp98/spE4/spE0 declarations (3046, worse, twice); declaring spE4/spE0 after sp88 (compile error from duplicate declaration, not retried). Next step: keep sp48[16] and sp98[8] as the first two declarations, then add one s32 pad of about 8 bytes (for example s32 spD0[2]) before spE4/spE0 so that spE4 lands at 0xE4, and check the frame size with the first compile.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797033897.3100102,
@@ -77962,6 +78076,15 @@
   "created_at": 1797034167.9841962,
   "score_before": 149,
   "score_after": 149
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Not matched. Measured cd48cc23149ff7804d5c: score 14688 (72.4%), 373 differing rows. Target frame 0x80 vs candidate 0xF0 (too many spill locals: sp18[2], sp50/sp60/sp66/sp68/sp72/sp74, temp_v0_N). Target has a sequence of `move $t1,$t7` x13 and `sh $ra,0x72($sp)` x7 that the draft does not reproduce. The draft's `temp_v0_5 = gDisplayListPtr` is an incompatible pointer type warning (gDisplayListPtr is Gfx*, use Gfx* for the temps). The ido-5.3 attempt (12903) is closer but unverified. Next step: retype gDisplayListPtr temps as Gfx*, drop the unused spill locals, then reduce the frame to 0x80 before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034205.4013638,
+  "score_before": 14688,
+  "score_after": 14688,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
  },
  {
   "function": "parseCommChunkData",
@@ -81010,7 +81133,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6f9e7402ff85bff636a0364ac8489383baf6e2ed293bbd4b281920f986fb7527"
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile made. The m2c draft fails to compile at the gProcessedEntityIndices line: it is declared s32, but it is dereferenced as a pointer. Declare it as `extern s32 *gProcessedEntityIndices;`. Other draft artifacts: __repair_operand, switch wrapper, and temp names. Next step: fix the declaration, compile the draft, then compare against saved_best.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797041277.2289019,
@@ -81246,7 +81369,7 @@
   "score_after": 6693
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim (low effort budget). Saved best 4b319720f8d29f5c2e8e (3041) compiles. Target frame 0xF8 with saves s0..s5/ra at 0x1C..0x34 and arg spills 0xFC/0x100; candidate frame 0xF0 with saves at 0x14..0x2C, so the locals are 8 bytes off. Target offsets: sp48[16] at 0x48, sp98[8] at 0x98, spE0 at 0xE0, spE4 at 0xE4, sp90/sp8C/sp88 below 0x98. Candidate puts sp48 at 0xB8. Next step: give the locals an explicit block order that places sp48 at 0x48 and sp98 at 0x98 (e.g. declare sp48 first and keep the scalars after the arrays), then check the frame size before matching the body.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797041648.490131,
@@ -81398,6 +81521,14 @@
   "created_at": 1797041883.917923,
   "score_before": 149,
   "score_after": 149
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session (low effort budget). Saved best 14688 at rev cd48cc23149ff7804d5c (373 mismatch rows; under ido-5.3 the same C scored 12903). Target frame is 0x80; candidate is 0xF0 because the draft declares too many spill locals (sp18[2], sp50, sp60, sp66, sp68, sp72, sp74 and many temp_v0_N). Target also has a run of `move $t1,$t7` x13 and `sh $ra,0x72($sp)` x7 that the draft does not reproduce. The `temp_v0_5 = gDisplayListPtr` line is an incompatible pointer warning (gDisplayListPtr is Gfx*, temp is u8*). Next step: retype the display-list temporaries as Gfx * (not u8 *), drop the unused temp_* and var_* declarations, and collapse the sp-spill assignments to only what the asm stores, then compile once to check the frame size before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041890.625698,
+  "score_before": 14688,
+  "score_after": 14688
  },
  {
   "function": "parseCommChunkData",
@@ -82020,7 +82151,7 @@
   "score_after": 10647
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this claim (low effort budget); no compile made. The m2c draft does not compile: line 65 dereferences gProcessedEntityIndices, declared s32. Declare it as `extern s32 *gProcessedEntityIndices;` or index through a cast. Draft artifacts to clean: __repair_operand, the switch wrapper, and temp names. Start from get_candidate(base=\"saved_best\") (saved 5656), not the draft. Next step: fix the declaration, compile once, then take the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797043094.788725,
@@ -82300,6 +82431,14 @@
   "created_at": 1797043511.685415,
   "score_before": 149,
   "score_after": 149
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session allowance nearly used. Saved best 14688 (rev cd48cc23149ff7804d5c, 373 differing rows; the same C scored 12903 under ido-5.3 -O2). Target frame 0x80, candidate 0xF0: the draft declares too many spill locals (sp18[2], sp50, sp60, sp66, sp68, sp72, sp74 and many temp_v0_N). Target also has a run of `move $t1,$t7` x13 and `sh $ra,0x72($sp)` x7 that the draft does not reproduce. Next step: drop the unused spill locals (keep only those the target stores), and fold the material-table block (gMaterialTable + 0x30 * idx) into one expression before compiling once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043518.714462,
+  "score_before": 14688,
+  "score_after": 14688
  },
  {
   "function": "parseCommChunkData",
@@ -84410,7 +84549,7 @@
   "score_after": 330
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Tried the inherited next step: flat sequence of 13 separate `if (arg3 == K) var_s0 = &D_...;` statements in target order (revision cde9323d55031458a5ce). Scored 7960, worse than saved best 2880. Compiler turns it into bne/bnel chains with interleaved test/body blocks, not the target's 13 beq tests followed by 13 bodies. Earlier nested-if (4060/3420) and else-if (7010) and switch (4060) forms also failed. Target shape: 13 `addiu $at,const; beq a3,$at,block` tests in order 8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100, then a `b` to default (s0=NULL), then 13 bodies each `lui/addiu D_; b join`, then beqz s0. Next step: restore saved_best and only try source shapes that place the test chain before bodies (e.g. a goto-free switch with dummy cases or the bodies reached via a shared join), not more if/else variants.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797076213.062314,
@@ -85722,7 +85861,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3b4d1e0301522a74b269ef2d922d2ce9cf41d0c0258b2e983f7b149109f5ab3c"
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "Not matched. Wrote a compiling C rewrite (revision 2a4fbba3531aa3592867, score 4490; saved best 3269 at 855c6b68f802 is still better). Structure matches the asm: spD4 = D_8032AA74 kept to the tail call; arg0 kept in a saved reg for the jalr call; two-loop structure with f32 pointers stepping by 8 bytes. Remaining diffs: (1) the 2.0f multiplier and D_803476A4[0] are hoisted out of the loop in the target (mul.s by $f28/$f30 constants), so `func()*2.0f*D` becomes add.s in mine; hoisting D_803476A4[0] into a local before the loop did not compile as written (needs the declaration in scope; my variant had the decl missing). (2) Register/stack layout: target saves s6 at 0x60 and ra at 0x64 (frame 0xD8), mine uses s7; the first loop's register choices differ. Next step: declare `f32 temp_fs5;` and a hoisted f32 constant for 2.0f before the loop, then re-check the stack layout (target: s0=sp+0x7C, s2=sp+0x88, s6=arg0 copy).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797078209.414349,
@@ -86694,7 +86833,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "Not matched. Printf-style formatter (frame 0x140, varargs spilled at 0x140..0x14C, s1 = sp+0x14C). Inherited m2c-based candidate (saved best 8712) has broken control flow (goto into nested blocks, undefined vars) and a 0x238 frame (big sp[256] array plus spF0 buffer); the target keeps the local buffers within 0xE4..0x13F. Next step: a clean rewrite with the output buffer spF0[0x50] and digit buffer sp88 as the only arrays (no sp[256]), varargs pointer var_s1 = &arg3 with sp74 as spill-only, then fix register allocation. Not attempted in this session due to capacity.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797079467.1164732,
@@ -90014,7 +90153,7 @@
   "score_after": 330
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Not matched; saved best stays 2880 (rev c701daddb993167d0783). Tried this session: a 13-case switch with `var_s0 = &D_...; break;` in target order (rev d9776ed2d8da25b1da5c) scored 4060. IDO turns it into a slti/bnez binary-search tree, not the target's linear chain of 13 `addiu $at,$zero,K; beq $a3,$at` tests (K = 8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100) followed by bodies in the same order. Earlier forms (flat ifs, nested ifs, else-if, switch with dummy break) also failed per prior handoffs. Next step: find a source shape that forces IDO to keep a linear beq chain, e.g. a switch with a `default:` case that holds the NULL assignment, or a dense-looking form that the compiler keeps linear; untested.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797084886.357942,
@@ -90497,7 +90636,7 @@
   "score_after": 330
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget). Prior attempts (per claim history): switch form 4060, nested-if 3420, flat ifs 7960, else-if 7010; best saved 2880 at rev c701daddb993167d0783. Target is a linear chain of 13 beq tests (K=8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100) before bodies, which IDO does not reproduce from if/switch forms. Next step: try a single-pass table-free form such as a static const lookup or a mask loop only if the bodies can be expressed as one array index; otherwise report as compiler-form mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797085794.1991968,
@@ -93987,6 +94126,14 @@
   "score_after": 10552
  },
  {
+  "function": "emitGfxStateDl",
+  "text": "Profile probe: this saved C scores 12903 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 14688 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797108691.952287,
+  "score_before": 14688,
+  "score_after": 12903
+ },
+ {
   "function": "parseCommChunkData",
   "text": "Profile probe: this saved C scores 14097 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 16713 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -94145,6 +94292,14 @@
   "created_at": 1797111612.158217,
   "score_before": 19293,
   "score_after": 1720
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Profile probe: this saved C scores 11377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 13374 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797111613.635267,
+  "score_before": 13374,
+  "score_after": 11377
  },
  {
   "function": "parseCommChunkData",
@@ -96403,7 +96558,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Stalled, cannot get closer with if-chains: the target keeps all 13 beq tests first and places bodies after them, which IDO does not produce from an if/else chain (7010) or a switch (4060, binary-search tree). Saved best 2880 stays. Next step: compiler_experiments on switch lowering to see whether a case-count or ordering change yields a linear beq sequence.",
   "by": "claude-haiku-61",
   "created_at": 1797193100.204733,
@@ -97755,7 +97910,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:75a6023dc1aef5a5ee77186fa8300ffc2ab2e048ad6c5b89f069df790aab4003"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Stalled: the flat switch scores 4060, and the target's 13 beq tests before any body do not come from any switch or if-chain form tried so far. Saved best 2880 (rev c701daddb993167d0783) stands. Next step: a shared-tail form or a compiler_experiments run on switch lowering, as in the handoff above.",
   "by": "claude-haiku-60",
   "created_at": 1797198695.478907,
@@ -99670,7 +99825,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3e3eb8a1eb476ae0f366c0b8cc6dead2f9df1047b3e4f1a76417218edcc66c5"
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "Stalled. Saved best 2789 is better; restore with get_candidate(base=saved_best). Best recent compile 5210 (revision e007573e0b8fe147fe74): a 4-iteration for-loop over the record pairs, with x*2.0f written as `* (f32)2.0f`. Findings: target frame is 0xd8 (mine 0xe8). Target has no loop: the 4 record blocks are straight-line code with 1.0f/2.0f/0.5f constants loaded via lui/mtc1 and the D_803476A4 loads are direct lwc1 %lo(D_803476A4). Its 2.0f multiply is mul.s f4,f0,f28 then mul.s f24,f4,f30, so the constant must be a separate f32 local, not a folded literal. Next step: unroll the loop by hand into 4 blocks (or 2 helper-free blocks) with the constants in locals, then fix the 0xd8 frame by removing sp88 padding (sp88 is 16 floats, check if target uses f32 sp88[12] instead).",
   "by": "claude-haiku-61",
   "created_at": 1797277019.184456,
@@ -101265,7 +101420,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01666bcf151d46f8d6c5b44a30859e93329f98dbdc702c5a3ab291dc492bc7fd"
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "Not matched. My clean rewrite this session was a stub (15 of 253 target insns, score 24907), worse than saved best 7963, so the saved best stays. Target: printf-style formatter, frame 0x140, varargs spilled at 0x140..0x14C, s1 = sp+0x14C, outLen at sp+0xE4, output buffer at sp+0xF0, digit buffer around sp+0x88. Next step: write the full loop (flag, width, precision, length-modifier, conversion dispatch via func_80230164/func_802304A0/func_80230AF4/func_8021E87C) starting from the saved best, not from a stub.",
   "by": "claude-haiku-61",
   "created_at": 1797282988.077869,
@@ -101558,7 +101713,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6f9e7402ff85bff636a0364ac8489383baf6e2ed293bbd4b281920f986fb7527"
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "Not matched; releasing early because this session's effort budget is nearly spent and the draft cannot be tuned from here. The m2c draft does not compile as written (gProcessedEntityIndices is dereferenced as a pointer; needs `extern s32 *gProcessedEntityIndices;`). The two compiles I ran were stubs (40 of 261 target instructions), so there is no real mismatch yet. Next step: rewrite the whole body from the target assembly (0x78 frame, ra/fp/s7..s0 saved at 0x3c..0x18, a2 spilled to 0x80), then compile_and_diff the full body before tuning registers.",
   "by": "claude-haiku-61",
   "created_at": 1797284137.955966,
@@ -102097,7 +102252,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d6ce2f2ed2c075143eb3275faedfed2045cf16d61db8cb1c67c14a854d5f71c3"
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "Not matched. Best still 2871 (rev 82d9b99acee6e6528c11 or 3d4140cfa6a9f77cf58b, which adds `s32 __frame_pad;` after `s32 spC8 = 0;` and ties 2871). Tried: `s32 __frame_pad[2];` gives 0x100 frame and scores 2896 (worse). A single s32 pad leaves saves at 0x2c..0x24 while target has 0x34..0x2c, so the pad moves the local array offsets, not the frame. Current mismatch: target sp48 array offsets are 0xE4/0xE0 for spE4/spE0 scalars and 0x98 for sp98; candidate places them at 0x88/0x8C/0x90. Next step: restore the scalars spE0/spE4 to sit above sp98 (target: sp98 at 0x98, spE0 0xE0, spE4 0xE4, saves 0x34..0x1C) by declaring spE0/spE4 before sp98 in the locals list and checking frame 0xF8 with a 4-byte-bigger local block, rather than adding a pad.",
   "by": "claude-haiku-61",
   "created_at": 1797288129.651777,
@@ -102405,6 +102560,15 @@
   "score_before": 1759,
   "score_after": 1759,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Best under its own profile: 13274 (75.1%); under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 11137 (79.1%). Neither is a match. Main structural problem: the frame is 0xc0 against the target's 0x80, and the spill slots sit at 0xc0 in ours and 0x80 in the target (e.g. sw $a0,0x80($sp) in target, 0xc0 in ours). Extra locals (sp74, sp68, sp60, temp_v1_2, temp_a1/temp_a2, temp_t8) are probably the cause. Next step: remove the locals the target never spills, recompile, then fix the branch ladder on temp_v0_10 (0x01E00000 & var_t1_2) to the target's order. Untested.",
+  "by": "claude-haiku-61",
+  "created_at": 1797291368.897999,
+  "score_before": 14688,
+  "score_after": 13274,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
  },
  {
   "function": "parseCommChunkData",
@@ -104316,7 +104480,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Not matched. Saved best is 2880 (the m2c nested-if draft, rev c701daddb993167d0783); rechecked 2880 this session. Target layout: 13 beq tests on arg3 in ascending order (beq targets 0x90, 0x9c, 0xa8, ... 0x108), bodies placed after the tests in the same order. The nested-if form emits branch targets in descending order (0x144 down), so bodies are reversed. Tried this session: flat switch with the same 13 cases in target order -> 4060 (IDO emits slti/bnez range check plus jump table; no linear beq sequence). Next step: a form where each case's body is reached through a shared test chain with fall-through bodies, e.g. if-chain writing the target var in each arm with a single shared join, to check whether IDO reverses body order; otherwise leave for deeper pass.",
   "by": "claude-haiku-61",
   "created_at": 1797349758.263344,
@@ -105312,7 +105476,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3e3eb8a1eb476ae0f366c0b8cc6dead2f9df1047b3e4f1a76417218edcc66c5"
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "Stalled, unmatched. Start from saved_best (score 2789, revision 4bcc91dc4f75), not the m2c draft (it does not compile) and not candidate 8942def1e1d4 (score 4277; frame 0x100 vs target 0xd8). Tried: hoisting temp_fs5 = D_803476A4[0] out of the loop, using `temp_fs2 = func_8023499C() * temp_fs5 * (f32)2.0f`, and `s32 func_80231A24()`. Result 4277, with the s5/s6 spill layout wrong. Next step: unroll the 4 record blocks as straight-line code (target has no loop) to bring the frame toward 0xd8, then fix register order last.",
   "by": "claude-haiku-61",
   "created_at": 1797355078.982442,
@@ -106827,7 +106991,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Not matched this session. Tried an else-if chain in reverse order (0x100 first): score 7210, worse than saved best 2880. Restored saved_best (rev c701daddb993167d0783). Target emits 13 beq tests on arg3 in ascending target-address order before any body; nested-if, flat switch, and else-if chains in both orders all miss it. Next step: try a shared-tail form where all branches set one pointer and the compiler is forced to test first, or compiler_experiments on switch lowering for the sparse-case switch.",
   "by": "claude-haiku-61",
   "created_at": 1797378658.278659,
@@ -107766,7 +107930,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3e3eb8a1eb476ae0f366c0b8cc6dead2f9df1047b3e4f1a76417218edcc66c5"
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "Not matched; released by claude-haiku-61 with no further compiles this session: this draft needs a structural rewrite (the m2c sp88/sp7C/record_index shape) that I did not get to, so further small patches would not move it closer. Best is revision 1fa06e4587e10ae11f35 (score 2789). Still differs: frame 0xf0 vs target 0xd8; s0..s6 saves at 0x3c..0x54 vs target 0x40..0x60; the 2.0f constant (lui 0x4000) is loaded where ours uses -0.5f (0xbf00). Next step: shrink sp88 (try char sp88[0x40] or a 16-word s32 array) to move the frame to 0xd8, then re-check the constant order at the first loop block.",
   "by": "claude-haiku-61",
   "created_at": 1797382356.188074,
@@ -109167,7 +109331,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0b29223dc34f90e57b383a0ac1ab7ed32120620d089c17618087be38e6d5ea9b"
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed and released without a compile. Inherited draft is a broken m2c-style printf formatter (goto into nested blocks, undefined vars, 0x238 frame from a sp[256] array). Prior notes say clean rewrites scored worse (stub 24907 vs saved best 7963). Next step: write the parser as a while-loop over the format string, with a separate output buffer spF0[0x50] and digit buffer at sp+0x88 inside a 0x140 frame, then compile the flag/width part alone before adding conversions.",
   "by": "claude-haiku-61",
   "created_at": 1797389352.974675,
@@ -109460,7 +109624,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6f9e7402ff85bff636a0364ac8489383baf6e2ed293bbd4b281920f986fb7527"
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "Not matched. Saved best is 4876; restore it with get_candidate(base=\"saved_best\") before editing. My one compile was a stub (only the entry call and the gProcessedEntityIndices store; 38 of 261 target instructions, score 23777), so it says nothing about the real body. Fixes made: the draft's `gProcessedEntityIndices` must be declared `s32 gProcessedEntityIndices[]` (array, not scalar). Target frame is 0x78 with ra/fp/s0-s7 spilled and a2 at 0x80(sp). Next step: start from the saved best, do not use my stub, and rebuild the loops over the 0x24-byte records (sp74 pointer, s6 index, s4 count) before tuning registers.\nclean stub of the entry call and index store (38/261 instructions)\nscore 4876 saved best -> 23777 on stub; stub does not represent the body",
   "by": "claude-haiku-61",
   "created_at": 1797390517.9966779,
@@ -109815,7 +109979,7 @@
   "score_after": 4846
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "Not matched. Best stays 2871 (rev 82d9b99acee6e6528c11 or 3d4140cfa6a9f77cf58b with a `s32 __frame_pad;` after spC8, same score). Measured: frame 0xf8 in the target, saves 8 bytes off (target sw $ra at 0x34($sp), $s5 at 0x30, $s4 at 0x2c; candidate 0x2c, 0x28, 0x24). Local repair families tried: operand/temp renames (2956, worse), goto-based loop (2871, no change), cmp branch orientation (3306, worse), declaration order and signedness (2871, no change). First content difference: the target loads `lw $a1,0xe4($sp)` twice and uses `addiu $a2,$sp,0xe4` / `addiu $a3,$sp,0xe0` for the func_802B02B0 out-pointers, while the candidate uses `move $a1,$s1` and inserts `mtc1 $zero,$f18`, so the spE4/spE0 locals and the unset_f0 zero-float are the likely mismatch. Next step: rewrite the func_802B02B0 call block to pass &spE4/&spE0 with the float zero held in $f0 (not $f18), then re-measure. Remove the __repair_* temporaries in a clean rewrite.",
   "by": "claude-haiku-61",
   "created_at": 1797391920.203047,
@@ -110119,6 +110283,14 @@
   "score_before": 34844,
   "score_after": 34844,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36b36476cfa768e51ae482c02bb708fc79913742b0d813c0c4fdb5e3fd9c7a59"
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Probed the saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler): score 11137 (79.1%), no match. Nothing was saved.\n- Main structural gap: frame is 0xc0 in ours vs target 0x80, and arg0 is spilled at 0x80(sp) in the target but 0xc0(sp) in ours. Target's local block is smaller, so the sp* locals (sp50, sp60, sp66, sp68, sp6C, sp72, sp74, sp18[2]) are probably over-declared; the target keeps sh $ra,0x72($sp) and lhu 0x66($sp), i.e. the 16-bit locals sp72 and sp66 are real stack slots.\n- Register-level differences follow from the frame mismatch (lw $v0 vs $t1 for arg0 load, gMaterialTable register order).\nNext step: shrink the local block to 0x80 first. Keep sp72 and sp66 as u16/s16 slots, drop the unused sp68/sp6C/sp74 aliases (use one void* slot), and compile only up to the first jal func_802209A4 to check the prologue and spill offsets before the rest.",
+  "by": "claude-haiku-61",
+  "created_at": 1797392935.5658329,
+  "score_before": 13274,
+  "score_after": 13274
  },
  {
   "function": "parseCommChunkData",
@@ -111461,7 +111633,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Else-if chain reverse order: 7210. Flat else-if ascending: 7010. Nested-if m2c draft: 2880 (best). Flat switch and nested variants also miss.\nNo improvement over saved best 2880. Not closer: IDO emits the 13 arg3 beq tests in ascending target order with bodies after them; the C forms tried produce bne/bnel chains with bodies interleaved.",
   "by": "claude-haiku-61",
   "created_at": 1797397072.602409,
@@ -112564,7 +112736,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3e3eb8a1eb476ae0f366c0b8cc6dead2f9df1047b3e4f1a76417218edcc66c5"
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best saved 2789 (rev 4bcc91dc4f7548c06f99) is a permuter output of the m2c draft, not a readable source; the current claim draft does not compile (`while (var_s1 != &D_80349440)` pointer compare, incompatible pointer types). Frame 0xf0 vs target 0xd8; saves at 0x48..0x54 (s0..s3) and sdc1 fs0..fs5 at 0x18..0x40 in the target, so it needs 6 callee-saved floats. Setup read from asm: fs5 = D_803476A4[0]; fs4 = 2.0f; fs3 = -0.5f; fs0 = 0.5f; fs1 = 0.0f; s1 = &D_80349418 with loop end &D_80349440 (step 8 bytes, 2 floats), s3 = &D_803493C8, s4 = &D_803493F0; s2 = mtx at sp+0x88 (math_mtx4Identity), s0 = vec at sp+0x7C. Loop body: fs2 = func_8023499C()*2.0f*fs5, then mtx4Identity, func_802D0154(mtx, fs2, 0x7A). Next step: write a clean rewrite from the asm with these names (not the m2c shape) and make the pointer-compare loop use a u32 or byte count; the frame match should follow from the 6 float locals.",
   "by": "claude-haiku-61",
   "created_at": 1797400703.897457,
@@ -113880,7 +114052,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01666bcf151d46f8d6c5b44a30859e93329f98dbdc702c5a3ab291dc492bc7fd"
  },
  {
-  "function": "func_8021EDB0",
+  "function": "drawTextFormatted",
   "text": "Not matched. Measured this session: current candidate (revision 6e617b69cb71dc90852f) scores 8712 (65.5%), same as saved best. Mismatch: frame 0x238 vs target 0x140 (sp[256] array and spF0 are far too big; target keeps varargs at 0x140..0x14C, outLen at 0xE4, buffer at 0xF0, digit buffer near 0x88). Also the draft's control flow is goto-based and does not match the target's loop shape. Next step: shrink the sp array and fix the frame size first (see the frame note above), then re-check; do not spend time on register order until the frame matches.",
   "by": "claude-haiku-61",
   "created_at": 1797405097.965287,
@@ -114132,7 +114304,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6f9e7402ff85bff636a0364ac8489383baf6e2ed293bbd4b281920f986fb7527"
  },
  {
-  "function": "func_8021C5AC",
+  "function": "drawModelEntity",
   "text": "Not matched. Compiled once after the declaration fix: revision c286eafa0f004547fdbf, score 5026 (80.7%), which is worse than the saved best 4876 (restore it with get_candidate(base=\"saved_best\") before editing). Still wrong: frame is 0xa0 vs target 0x78; the target keeps the entity pointer in $fp (arg0) while the candidate uses $s7; the sp74/sp44 stack slots sit at 0x74/0x44 in the target but 0x44/0x90 in the candidate; and the target's sll is by 2 (candidate by 4). Only the declaration fix was tested; the rest of the body is unverified. Next step: rewrite the locals so the frame reaches 0x78 (drop the extra temps and the 1 << var_s6 path), then re-run to check the stack offsets.\ndeclared gProcessedEntityIndices as s32 * so the draft compiles\nscore 5026 (from 23777 stub); frame 0xa0 vs target 0x78; saved best 4876 is still better",
   "by": "claude-haiku-61",
   "created_at": 1797405964.085351,
@@ -114490,7 +114662,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d6ce2f2ed2c075143eb3275faedfed2045cf16d61db8cb1c67c14a854d5f71c3"
  },
  {
-  "function": "func_802A0EC0",
+  "function": "updateStageSequence",
   "text": "Not matched. Best stays saved_best rev 82d9b99acee6e6528c11 at 2871 (the m2c-based draft with `s32 __frame_pad;` after spC8 ties it). Tried this session: a hand-written stub with the body cut short (33885, invalid, do not reuse); adding `s32 __frame_pad[16]` after spC8 (2903, frame 0x138); `__frame_pad[8]` (2903, frame 0x118, no change). Target frame is 0xf8 with ra at 0x34, s5 at 0x30, s4 at 0x2c, a2 spill at 0x100, and the array at 0xe4/0xe0. Pad size moves the arrays and spills together, so padding alone does not reach the target frame.\nNext step: build the frame from the locals, not from pads. Size sp48 f32[16], sp98 f32[8], and the s32 temps so that the sum gives 0xf8 with the arrays at 0xe0-0xe4 and the arg spills at 0xfc/0x100. Check the saved-register save slots (s0-s5 at 0x1c-0x30) before touching expressions.",
   "by": "claude-haiku-61",
   "created_at": 1797407064.007253,
@@ -114791,6 +114963,15 @@
   "score_before": 34844,
   "score_after": 34844,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:36b36476cfa768e51ae482c02bb708fc79913742b0d813c0c4fdb5e3fd9c7a59"
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Not matched. Score 13274 (75%). One compile this session: removing the unused sp74 store (revision 19565db94adde29866ae) changed nothing. The frame is still 0xc0 vs the target's 0x80, so arg0 spills at 0xc0 and not 0x80, and the register allocation for the gRenderStateForceOn/or sequence differs. Next step: shrink the local block to 0x80 first (drop sp68/sp6C aliases in favour of one void* slot, keep sp72/sp66 as u16/s16), then recompile and check the prologue and spill offsets before the body.\nremoved the unused sp74 store\nno score change (13274); frame still 0xc0 vs target 0x80",
+  "by": "claude-haiku-61",
+  "created_at": 1797407921.109953,
+  "score_before": 13274,
+  "score_after": 13274,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
  },
  {
   "function": "parseCommChunkData",
@@ -118337,7 +118518,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a43b35b23ef383d021e5e670750baab6abc94d698ed334744be35553a320e974"
  },
  {
-  "function": "func_802CA660",
+  "function": "drawButtonBindingName",
   "text": "Not matched. Saved best 2880 (nested-if, revision c701daddb993167d0783) is still best; restore with get_candidate(base=\"saved_best\"). This session: flat switch on arg3 with cases 8,4,2,1,0x2000,0x8000,0x4000,0x10,0x20,0x800,0x400,0x200,0x100 (each var_s0 = &D_..., default NULL, tail `if (var_s0 != NULL) func_8021E87C(arg1, arg2, var_s0)`): 4060. IDO turns the switch into a binary search (slti/bnez), but the target is a linear beq chain in case order, with the 13 bodies emitted after all tests, each `lui s0; b tail` (case 8 body at 0x..6F0, case 4 at 6FC, ...). Note the first two tests (8, 4) sit before the spill of a0/a2 in the target prologue, and arg1 is moved to a0 via `or $a0,$a1,$zero` before the call.\nNext step: test whether a chain of `if (arg3 == K) var_s0 = ...; else` with the bodies written in target order and a single `break`-style tail matches the 13-test block. Alternatively check if the 0x100 and 0x200 cases (last two) need a separate guard.",
   "by": "claude-haiku-61",
   "created_at": 1797420697.950483,
@@ -119268,7 +119449,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d3e3eb8a1eb476ae0f366c0b8cc6dead2f9df1047b3e4f1a76417218edcc66c5"
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "Not matched. Saved best is still 2789 (rev 1fa06e4587e10ae11f35 / 4bcc91dc4f7548c06f99). My rewrite from the assembly (rev 508c2e7436c905167318, score 3549) gets the frame right at 0xd8. Changes that worked: sp88 as f32[12] (frame 0xe8 -> 0xd8, score 3553 -> 3549); spD4 declared first made no difference. Still differs: (1) the target loads the float constants up front into fs0..fs5 (0.5, -0.5, 2.0, 0.0, D_803476A4[0]); my source uses literals, so the order and registers differ; (2) s-register assignment: target s3/s4/s1/s5 = D_803493C8/D_803493F0/D_80349418/D_80349440, s6 = arg0, mine is one step off; (3) D_8032BCD8 is in $v1 in the target and $v0 in mine. try_local_repairs had no applicable repairs. Next step: write the float constants as locals (f32 c05 = 0.5f, cm05 = -0.5f, c2 = 2.0f, c0 = 0.0f) initialized before the loop to force the fs-register layout, then recheck the frame.",
   "by": "claude-haiku-61",
   "created_at": 1797432412.449866,
@@ -120300,6 +120481,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da274acc83e6f538b058fed869879f45cc9e557af786b3d6c2741acd6c861c53"
  },
  {
+  "function": "emitGfxStateDl",
+  "text": "Profile probe: this saved C scores 11137 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 13274 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553233.28353,
+  "score_before": 13274,
+  "score_after": 11137,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
+ },
+ {
   "function": "func_8022D794",
   "text": "Profile probe: this saved C scores 2571 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 3565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -121187,6 +121377,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1edc615100c9eef0c2df9d9b869cdb526c555246ce45a118a52a1dafade5a88b"
  },
  {
+  "function": "emitGfxStateDl",
+  "text": "Profile probe: this saved C scores 10588 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 13274 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797749014.76643,
+  "score_before": 13274,
+  "score_after": 10588,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
+ },
+ {
   "function": "func_8022D794",
   "text": "Profile probe: this saved C scores 2430 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 3565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -121938,7 +122137,7 @@
   "score_after": 4515
  },
  {
-  "function": "func_8031A79C",
+  "function": "drawAllFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. Saved best 2789 is a permuter output of the m2c draft and does not compile (pointer compare on D_80349440, incompatible pointer types on D_803493F0/D_803493C8). Frame 0xf0 vs target 0xd8. Target loads the float constants into fs0..fs5 up front, saves s0..s3 at 0x48..0x54. Next step: write a clean readable C from the assembly (typed pointer walk over D_80349418/D_803493C8/D_803493F0 with an explicit 2-stride), then match the 0xd8 frame with sp88 as f32[12].",
   "by": "claude-haiku-60",
   "created_at": 1797784722.516143,
@@ -132481,6 +132680,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5ca8d0ad4259b10dae0d99d33bf16c5a760ba60e0a4b91a6e68d5d4ab71b07cd"
  },
  {
+  "function": "emitGfxStateDl",
+  "text": "Profile probe: this saved C scores 10191 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 13274 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015138.403977,
+  "score_before": 13274,
+  "score_after": 10191,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
+ },
+ {
   "function": "func_8022D794",
   "text": "Profile probe: this saved C scores 2430 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 3565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -132998,6 +133206,15 @@
   "score_before": 4723,
   "score_after": 4001,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5ca8d0ad4259b10dae0d99d33bf16c5a760ba60e0a4b91a6e68d5d4ab71b07cd"
+ },
+ {
+  "function": "emitGfxStateDl",
+  "text": "Profile probe: the attempt kept under another profile scores 10191 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), the saved C scores 13274 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798133882.4006028,
+  "score_before": 13274,
+  "score_after": 10191,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
  },
  {
   "function": "func_8022D794",
@@ -133618,220 +133835,83 @@
   "score_after": 1520
  },
  {
-  "function": "emitGfxStateDl",
-  "text": "Profile probe: this saved C scores 13786 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (35 functions of this project were built with it), 16124 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796474982.547743,
-  "score_before": 16124,
-  "score_after": 13786
+  "function": "func_80319E80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: needs a compiler profile that cannot run now; released unworked.",
+  "by": "manual-0e41cc77804c4bfd",
+  "created_at": 1798176880.813723,
+  "score_before": 150,
+  "score_after": 150
  },
  {
-  "function": "emitGfxStateDl",
-  "text": "Not yet worked (session budget reached). Draft has a syntax error at the var_t1_2 line: `(var_t1 | D_8024E848) D_8024E84C` is missing `&`. Fix that first, then compile. Declared gDP/gRawWords macros are used; check the goto/label block_110/block_111 structure and the sp* stack-slot locals against the target frame. Lesson from func_80297D2C: if callee args are f32 in O32, declare them f32 (not int bit patterns).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659653.5693,
-  "score_before": 15517,
-  "score_after": 15517
+  "function": "func_80295D54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not workable by this session (blocked profile/toolchain or reserved); released unworked.",
+  "by": "manual-0e41cc77804c4bfd",
+  "created_at": 1798176890.22558,
+  "score_before": 1520,
+  "score_after": 1520
  },
  {
-  "function": "emitGfxStateDl",
-  "text": "Syntax fix confirmed: the var_t1_2 line compiles fine as written (draft already has the &). Current revision 7553abe67ce143e76fef scores 15517 (70.9%), 534 target insns vs 517 ours. First mismatch: stack frame is 0xf0 in ours vs 0x80 in target, so too many spilled/unused temps and sp* locals inflate the frame; the register allocation then differs throughout (target uses t1 for var_t1 and t7/t8 for the D_8024E848 pair). Next step: rewrite the top part from target assembly with fewer locals (drop unused sp* and temp_v0_* declarations, keep var_t1 / var_t1_2 as the only long-lived values), check the frame reaches 0x80 first, then fix registers. A ido-5.3 profile trial was 13757 (better than 15517 under ido-7.1), so it's worth checking under ido-5.3 too.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659674.988586,
-  "score_before": 16124,
-  "score_after": 15517,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not workable by this session (blocked profile/toolchain or reserved); released unworked.",
+  "by": "manual-0e41cc77804c4bfd",
+  "created_at": 1798176894.833189,
+  "score_before": 1785,
+  "score_after": 1785
  },
  {
-  "function": "emitGfxStateDl",
-  "text": "Profile probe: this saved C scores 13757 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 15517 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796666750.799618,
-  "score_before": 15517,
-  "score_after": 13757
+  "function": "func_802C9108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not workable by this session (blocked profile/toolchain or reserved); released unworked.",
+  "by": "manual-0e41cc77804c4bfd",
+  "created_at": 1798176895.5614011,
+  "score_before": 1785,
+  "score_after": 1785
  },
  {
-  "function": "emitGfxStateDl",
-  "text": "Profile probe: this saved C scores 13757 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 15517 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796666750.799618,
-  "score_before": 15517,
-  "score_after": 13757
+  "function": "func_802FED98",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not workable by this session (blocked profile/toolchain or reserved); released unworked.",
+  "by": "manual-0e41cc77804c4bfd",
+  "created_at": 1798176896.559377,
+  "score_before": 2610,
+  "score_after": 2610
  },
  {
-  "function": "emitGfxStateDl",
-  "text": "Syntax error from the draft is already fixed in revision 231d7eb7eea1311535f6 (the `&` is present), so it compiles. Score 14792 (369 differing rows). Frame size is wrong: target addiu $sp,-0x80, candidate -0xf0. Target entry is a leaf-ish path with `lwc1 D_8024E870`, `mtc1 $zero`, `c.lt.s`. Local repairs: word_symbol_byte_offset / loop_address_hoist / expanded_field_record_view tried; best variant 14827 (worse). Nothing usable found. Next step: rewrite the function from the target assembly rather than the m2c draft: first match the prologue and frame (-0x80, ra at 0x14), then the D_8024E870 float branch, then the gRawWords sequence. The draft's many goto/block labels and sp* locals are likely wrong; do not use the draft's extra locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797487.234755,
-  "score_before": 14792,
-  "score_after": 14792,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
+  "function": "func_80319E80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched: blocked on a toolchain or reserved, nothing new learned.",
+  "by": "manual-b7d5b183c5cf4a53",
+  "created_at": 1798178327.21216,
+  "score_before": 150,
+  "score_after": 150
  },
  {
-  "function": "emitGfxStateDl",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Draft is a display-list (Gfx) state-update function, 2136 bytes; the saved candidate compiles at 14792 under its own profile and 12987-13757 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (not exact). Known issues: frame is ~0xF0 in candidate vs 0x80 in target (too many spill slots sp74/sp72/sp6C/sp68/sp66/sp60/sp50/sp1C/sp18 are used across the branch; trim to the ones the target actually spills); the target's var_a0_2 switch-like chain on temp_v0_10 must match the jump-free compare chain. Next step: try ido-5.3 first (try_compiler with the saved C) and then reduce the spill-variable set before touching the chain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822337.972853,
-  "score_before": 14792,
-  "score_after": 14792
+  "function": "func_80295D54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched: blocked on a toolchain or reserved, nothing new learned.",
+  "by": "manual-b7d5b183c5cf4a53",
+  "created_at": 1798178333.308186,
+  "score_before": 1520,
+  "score_after": 1520
  },
  {
-  "function": "emitGfxStateDl",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; session context nearly exhausted. Nothing compiled. Target: frame 0x80 (candidate draft is 0xF0), leaf-ish entry with lwc1 D_8024E870, mtc1 $zero, c.lt.s. The draft is a Gfx display-list state update (flags from arg0 word 0 OR 0x80020000 if D_8024E870>0, masked by D_8024E84C). Saved candidate 14792 under ido-7.1; ido-5.3 probe 12987 (not exact). Next step: shrink the frame to 0x80 by removing unused sp locals (sp74/sp72/sp66/sp68/sp6C/sp50 are only partly needed), then match the 0x40000 block and the big if-ladder on temp_v0_10 (0x01E00000 & flags).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849753.4766982,
-  "score_before": 14792,
-  "score_after": 14792
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched: blocked on a toolchain or reserved, nothing new learned.",
+  "by": "manual-b7d5b183c5cf4a53",
+  "created_at": 1798178336.213909,
+  "score_before": 1785,
+  "score_after": 1785
  },
  {
-  "function": "emitGfxStateDl",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; low-effort session. Checked with try_compiler(ido-5.3, -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) on the saved draft: 12987 (75.7%), still not a match; frame 0xF0 vs target 0x80 (target `sw a0,0x80(sp)`, ours `sw a0,0xf0(sp)`), so the locals are far too large: the sp72/sp74/sp66/sp6C/sp68/sp50/sp1C/sp18/sp60 spill slots and the big var_* set need pruning. Also the saved C in the draft has a syntax error (`var_t1_2 = (var_t1 | D_8024E848) D_8024E84C;` missing `&`); use the saved best (14792) instead. Register diffs: target loads `lw $t1,($a0)` and ORs into t1, ours uses v0. Next step: from saved best under ido-5.3, reduce the local declarations to only those the target spills (sp80 frame: 0x80 bytes) and check the frame with one compile_patch before register tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866288.2910578,
-  "score_before": 14792,
-  "score_after": 14792
+  "function": "func_802C9108",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched: blocked on a toolchain or reserved, nothing new learned.",
+  "by": "manual-b7d5b183c5cf4a53",
+  "created_at": 1798178337.231227,
+  "score_before": 1785,
+  "score_after": 1785
  },
  {
-  "function": "emitGfxStateDl",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (context budget nearly used). Starting point: the draft at revision 231d7eb7eea1311535f6, which has a syntax error on the `var_t1_2 = (var_t1 | D_8024E848) D_8024E84C;` line (missing `&`). Fix that first. Target frame is 0x80 (draft is 0xF0), so most of the sp-locals (sp72/sp74/sp66/sp6C/sp68/sp50/sp1C/sp18/sp60) are too many; many are dead stores kept for the spill pattern. Next step: fix the `&` typo, compile, then cut the sp locals down until the frame reads 0x80, and check the `sw a0,0x80(sp)` spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877476.472446,
-  "score_before": 14792,
-  "score_after": 14792
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "Not matched. Session was low-effort; I did not reach a fresh measurement of the full draft. Mistake: I accidentally compiled a 5-line placeholder via compile_and_diff, which made the current revision 4942bd4090a40f84fecf a broken stub (undefined D_8024E870/D_8024E848 errors). Recover with get_candidate(base=\"saved_best\") (rev 8d0c733e8626d3cd9607, saved 14688), not with \"current\". Function is 2136 bytes with a long m2c draft; target frame 0x80 vs draft 0xF0 (too many sp locals). Previous closer result: ido-5.3 profile 12987 (see brief). Next step: rebuild from the saved draft by reducing sp-locals to the ones the target stores (sw a0,0x80(sp) etc.), then judge with try_compiler(ido-5.3) first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796962366.652339,
-  "score_before": 14688,
-  "score_after": 14688
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "Not matched. Did not get a fresh full-draft measurement. Warning: my compile this session used a stub without the M2C_FIELD header, so revision 9bfc4eb9dd97346df7bc is broken (syntax error). Use get_candidate(base=\"saved_best\") (rev 8d0c733e8626d3cd9607, saved 14688), not current. The m2c draft has many broken lines to fix first: `sp18[1]`/`sp18[0]` misuse, `*((D_8024E874) + &D_80273BA8) += 1;` should be an indexed u16/s32 array access, the `goto block_110`/`block_111` labels, and `var_t0` handling. Its frame is much larger than the target's 0x80. Next step: rewrite the whole function cleanly with the header macros from the draft and fix the frame layout first, then judge with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796963278.856589,
-  "score_before": 14688,
-  "score_after": 14688
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Reviewed saved_best (8d0c733e8626d3cd9607, saved 14688) and the ido-5.3 attempt (12987); did not compile a fresh measurement this session (low effort). The m2c draft is far off: 2136 bytes, many dead/broken lines (sp18[1] misuse, `*((D_8024E874) + &D_80273BA8) += 1;` should be a proper indexed u16 increment, sp* spill variables are guesses). Structure to rebuild: (1) D_8024E870 float compare ORs 0x80020000 into flags; (2) flag-mask / func_802209A4 early return; (3) block under 0x40000 that compares D_80274350 fields with temp_a0 = D_80275A28 + idx*0x30; (4) the big if-chain on (var_t1_2 & 0x01E00000) at ~lines 'temp_v0_10' is a switch over 0x000000..0xE00000 step 0x200000 that should be rewritten as a switch with case labels (IDO jump-table vs beq chain: see knowledge 51539607566 about dummy cases). Next step: rewrite the 0x01E00000 selection as a switch(temp_v0_10 >> 21) and verify the first mismatch with compile_and_diff before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796964207.947298,
-  "score_before": 14688,
-  "score_after": 14688
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Measured current draft cd48cc23149ff7804d5c and saved best: score 14688, 373 mismatch rows. Target frame is 0x80 bytes (addiu $sp,-0x80, sw ra at 0x14) while candidate frame is 0xf0 because the m2c draft declares too many spill/temp locals (sp18[2], sp50/sp60/sp66/sp68/sp72/sp74, many temp_v0_N). Local repairs tried: hoisting &gMaterialStateCache into a local (17893, worse); renaming temp_v0_4 chain (no change); temp_t8 -> sp74 in the gDrawBufferAccum tail (no change). Structure of the switch-like chain on temp_v0_10 (0x01E00000 & var_t1_2) with 0x104DD8/0x104E50/0x112D58 etc. targets is recognisable but the draft's pointer-based sp* stores are wrong. Next step: rewrite from scratch with minimal locals (only var_t1_2, var_a0.., temp_v0_10, arg0), drop the sp* variables and let IDO allocate spills, then compare frame size first. Also the ido-5.3 variant (12903) exists in the brief; try it with try_compiler first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013817.119453,
-  "score_before": 14688,
-  "score_after": 14688
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "Not matched. Measured cd48cc23149ff7804d5c: score 14688 (72.4%), 373 differing rows. Target frame 0x80 vs candidate 0xF0 (too many spill locals: sp18[2], sp50/sp60/sp66/sp68/sp72/sp74, temp_v0_N). Target has a sequence of `move $t1,$t7` x13 and `sh $ra,0x72($sp)` x7 that the draft does not reproduce. The draft's `temp_v0_5 = gDisplayListPtr` is an incompatible pointer type warning (gDisplayListPtr is Gfx*, use Gfx* for the temps). The ido-5.3 attempt (12903) is closer but unverified. Next step: retype gDisplayListPtr temps as Gfx*, drop the unused spill locals, then reduce the frame to 0x80 before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034205.4013638,
-  "score_before": 14688,
-  "score_after": 14688,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session (low effort budget). Saved best 14688 at rev cd48cc23149ff7804d5c (373 mismatch rows; under ido-5.3 the same C scored 12903). Target frame is 0x80; candidate is 0xF0 because the draft declares too many spill locals (sp18[2], sp50, sp60, sp66, sp68, sp72, sp74 and many temp_v0_N). Target also has a run of `move $t1,$t7` x13 and `sh $ra,0x72($sp)` x7 that the draft does not reproduce. The `temp_v0_5 = gDisplayListPtr` line is an incompatible pointer warning (gDisplayListPtr is Gfx*, temp is u8*). Next step: retype the display-list temporaries as Gfx * (not u8 *), drop the unused temp_* and var_* declarations, and collapse the sp-spill assignments to only what the asm stores, then compile once to check the frame size before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041890.625698,
-  "score_before": 14688,
-  "score_after": 14688
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session allowance nearly used. Saved best 14688 (rev cd48cc23149ff7804d5c, 373 differing rows; the same C scored 12903 under ido-5.3 -O2). Target frame 0x80, candidate 0xF0: the draft declares too many spill locals (sp18[2], sp50, sp60, sp66, sp68, sp72, sp74 and many temp_v0_N). Target also has a run of `move $t1,$t7` x13 and `sh $ra,0x72($sp)` x7 that the draft does not reproduce. Next step: drop the unused spill locals (keep only those the target stores), and fold the material-table block (gMaterialTable + 0x30 * idx) into one expression before compiling once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043518.714462,
-  "score_before": 14688,
-  "score_after": 14688
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "Profile probe: this saved C scores 12903 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 14688 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797108691.952287,
-  "score_before": 14688,
-  "score_after": 12903
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "Profile probe: this saved C scores 11377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 13374 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797111613.635267,
-  "score_before": 13374,
-  "score_after": 11377
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "Best under its own profile: 13274 (75.1%); under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 11137 (79.1%). Neither is a match. Main structural problem: the frame is 0xc0 against the target's 0x80, and the spill slots sit at 0xc0 in ours and 0x80 in the target (e.g. sw $a0,0x80($sp) in target, 0xc0 in ours). Extra locals (sp74, sp68, sp60, temp_v1_2, temp_a1/temp_a2, temp_t8) are probably the cause. Next step: remove the locals the target never spills, recompile, then fix the branch ladder on temp_v0_10 (0x01E00000 & var_t1_2) to the target's order. Untested.",
-  "by": "claude-haiku-61",
-  "created_at": 1797291368.897999,
-  "score_before": 14688,
-  "score_after": 13274,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Probed the saved C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler): score 11137 (79.1%), no match. Nothing was saved.\n- Main structural gap: frame is 0xc0 in ours vs target 0x80, and arg0 is spilled at 0x80(sp) in the target but 0xc0(sp) in ours. Target's local block is smaller, so the sp* locals (sp50, sp60, sp66, sp68, sp6C, sp72, sp74, sp18[2]) are probably over-declared; the target keeps sh $ra,0x72($sp) and lhu 0x66($sp), i.e. the 16-bit locals sp72 and sp66 are real stack slots.\n- Register-level differences follow from the frame mismatch (lw $v0 vs $t1 for arg0 load, gMaterialTable register order).\nNext step: shrink the local block to 0x80 first. Keep sp72 and sp66 as u16/s16 slots, drop the unused sp68/sp6C/sp74 aliases (use one void* slot), and compile only up to the first jal func_802209A4 to check the prologue and spill offsets before the rest.",
-  "by": "claude-haiku-61",
-  "created_at": 1797392935.5658329,
-  "score_before": 13274,
-  "score_after": 13274
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "Not matched. Score 13274 (75%). One compile this session: removing the unused sp74 store (revision 19565db94adde29866ae) changed nothing. The frame is still 0xc0 vs the target's 0x80, so arg0 spills at 0xc0 and not 0x80, and the register allocation for the gRenderStateForceOn/or sequence differs. Next step: shrink the local block to 0x80 first (drop sp68/sp6C aliases in favour of one void* slot, keep sp72/sp66 as u16/s16), then recompile and check the prologue and spill offsets before the body.\nremoved the unused sp74 store\nno score change (13274); frame still 0xc0 vs target 0x80",
-  "by": "claude-haiku-61",
-  "created_at": 1797407921.109953,
-  "score_before": 13274,
-  "score_after": 13274,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "Profile probe: this saved C scores 11137 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 13274 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553233.28353,
-  "score_before": 13274,
-  "score_after": 11137,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "Profile probe: this saved C scores 10588 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 13274 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797749014.76643,
-  "score_before": 13274,
-  "score_after": 10588,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "Profile probe: this saved C scores 10191 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 13274 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798015138.403977,
-  "score_before": 13274,
-  "score_after": 10191,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
- },
- {
-  "function": "emitGfxStateDl",
-  "text": "Profile probe: the attempt kept under another profile scores 10191 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), the saved C scores 13274 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798133882.4006028,
-  "score_before": 13274,
-  "score_after": 10191,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
+  "function": "func_802FED98",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched: blocked on a toolchain or reserved, nothing new learned.",
+  "by": "manual-b7d5b183c5cf4a53",
+  "created_at": 1798178338.259032,
+  "score_before": 2610,
+  "score_after": 2610
  }
 ]

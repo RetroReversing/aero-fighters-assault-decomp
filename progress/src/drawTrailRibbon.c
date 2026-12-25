@@ -73,9 +73,9 @@ s32 isObjFlagSet(s32);
 void crossVec3f(void *, void *, void *);
 extern s32 gSlotBase;
 extern u8 gFxPaused;
-extern f32 D_803493C8[][2];
-extern f32 D_803493F0[][2];
-extern f32 D_80349418[][2];
+extern f32 fxDirTableA[][2];
+extern f32 fxDirTableB[][2];
+extern f32 fxDirTableC[][2];
 
 #define KEY(k) (s16) (obj->keys[idx1 + (k)] * w1 + obj->keys[idx0 + (k)] * w0)
 #define SCALEV(v, s) (v).x *= (s); (v).y *= (s); (v).z *= (s)
@@ -209,19 +209,19 @@ extern f32 D_80349418[][2];
         hideSeg = 0;
         if (obj->varyTex) {
             k = (s16) (i % 5);
-            s0 = (s32) (D_803493C8[k][0] * obj->texSize) << 5;
-            t0 = (s32) (D_803493C8[k][1] * obj->texSize) << 5;
-            s1 = (s32) (D_803493F0[k][0] * obj->texSize) << 5;
-            t1 = (s32) (D_803493F0[k][1] * obj->texSize) << 5;
-            s2 = (s32) (D_80349418[k][0] * obj->texSize) << 5;
-            t2 = (s32) (D_80349418[k][1] * obj->texSize) << 5;
+            s0 = (s32) (fxDirTableA[k][0] * obj->texSize) << 5;
+            t0 = (s32) (fxDirTableA[k][1] * obj->texSize) << 5;
+            s1 = (s32) (fxDirTableB[k][0] * obj->texSize) << 5;
+            t1 = (s32) (fxDirTableB[k][1] * obj->texSize) << 5;
+            s2 = (s32) (fxDirTableC[k][0] * obj->texSize) << 5;
+            t2 = (s32) (fxDirTableC[k][1] * obj->texSize) << 5;
         } else {
-            s0 = (s32) (D_803493C8[0][0] * obj->texSize) << 5;
-            t0 = (s32) (D_803493C8[0][1] * obj->texSize) << 5;
-            s1 = (s32) (D_803493F0[0][0] * obj->texSize) << 5;
-            t1 = (s32) (D_803493F0[0][1] * obj->texSize) << 5;
-            s2 = (s32) (D_80349418[0][0] * obj->texSize) << 5;
-            t2 = (s32) (D_80349418[0][1] * obj->texSize) << 5;
+            s0 = (s32) (fxDirTableA[0][0] * obj->texSize) << 5;
+            t0 = (s32) (fxDirTableA[0][1] * obj->texSize) << 5;
+            s1 = (s32) (fxDirTableB[0][0] * obj->texSize) << 5;
+            t1 = (s32) (fxDirTableB[0][1] * obj->texSize) << 5;
+            s2 = (s32) (fxDirTableC[0][0] * obj->texSize) << 5;
+            t2 = (s32) (fxDirTableC[0][1] * obj->texSize) << 5;
         }
         if (obj->shared == 0) {
             t = (obj->time + obj->spread * i) * obj->rate;

@@ -22,7 +22,7 @@ s32 anyScriptTrackActive(void *);
 void updateScreenFade(void *);
 void drawSquareMarker(void *);
 void func_8030916C(void *, s32, s32);
-void func_8031A79C(s32);
+void drawAllFx(s32);
 extern u8 sGameMode;
 #define VLOOP(arr, cnt) for (i = 0; i < F(cnt, u8); i++) { if (L(arr)[i] != NULL && getSlotFlagByte(L(arr)[i]) != 0) { L(arr)[i]->vt[3].fn((u8 *)L(arr)[i] + L(arr)[i]->vt[3].delta, L(arr)[i]); } }
 #define DLOOP(arr, cnt) for (i = 0; i < F(cnt, u8); i++) { if (L(arr)[i] != NULL && getVehicleActive(L(arr)[i]) != 0) { drawSubSlotOverlay(L(arr)[i]); } }
@@ -58,7 +58,7 @@ extern u8 sGameMode;
     if (getVehicleActive(arg0 + 0x4E3C) != 0) {
         drawSubSlotOverlay(arg0 + 0x4E3C);
     }
-    func_8031A79C(0);
+    drawAllFx(0);
     if (getGameDobjSlotByte60(arg0 + 0x70F8) != 0) {
         func_8030916C(arg0 + 0x70F8, F(0x32A8, s32), F(0x32B0, s32));
         drawSquareMarker(arg0 + 0x70F8);

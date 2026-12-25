@@ -1,7 +1,7 @@
 s32 setTextFontIndex();
 s32 setTextRgba();
 s32 drawTextAt();
-s32 func_802CA660();
+s32 drawButtonBindingName();
 s32 drawMenuBars();
 s32 drawMenuTitleBar();
 extern s32 D_80327130[];
@@ -47,7 +47,7 @@ typedef struct {
         color = (row == cursorRow) ? 0xFF : 0x80;
         setTextRgba(0, color & 0xFF, 0, 0xFF);
         if (row < 14) {
-            func_802CA660(menu, 0x8D, rowY, menu->unk38[row]);
+            drawButtonBindingName(menu, 0x8D, rowY, menu->unk38[row]);
         }
         rowY -= 9;
         row++;

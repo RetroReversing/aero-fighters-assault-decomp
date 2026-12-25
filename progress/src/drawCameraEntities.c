@@ -12,7 +12,7 @@ u8 searchFloatTableBelow(void *, f32);
 void setDisplayModeEnabled(s32);
 void setFrustumMatrix(void *, f32, f32, f32, f32, f32, f32);
 void uploadModelMtx(FMtx *);
-void func_8021C5AC(Entity *, Model *, u8);
+void drawModelEntity(Entity *, Model *, u8);
 void drawEntityModel(Entity *, Model *, u8, f32, f32);
 extern ChanState *chanState;
 extern u16 gActiveEntityCount;
@@ -87,7 +87,7 @@ extern f32 sMinEntityRadiusF;
         if (model->lods[lod].unk5 != 0) {
             drawEntityModel(ent, model, lod, dx, dy);
         } else {
-            func_8021C5AC(ent, model, lod);
+            drawModelEntity(ent, model, lod);
         }
         {
             GfxCmd *g = gDisplayListPtr++; g->w0 = 0xBD000000; g->w1 = 1;

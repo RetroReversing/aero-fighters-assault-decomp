@@ -2,7 +2,7 @@ void func_8020672C(s32, f32, u8 *, s32, f32, f32, s32, f64, f64);
 s32 allPointsAbovePlane(void *, f32, f32, f32, f32);
 void uvModelGetProps(u16, s32, u8 *, s32);
 s32 searchFloatTableBelow(void *, f32);
-void func_8021C5AC(void *, void *, s32);
+void drawModelEntity(void *, void *, s32);
 f32 f32Sqrt(f32);
 s32 debugPrintf(void *, u16, u8 *);
 extern void *chanState;
@@ -65,7 +65,7 @@ void func_8021BE28(u8 *arg0, s32 arg1) {
                     }
                     if (r == 0xFF) goto next;
                     if (arg1 != 0) {
-                        func_8021C5AC(e, s1, r & 0xFF);
+                        drawModelEntity(e, s1, r & 0xFF);
                         goto next;
                     }
                     if (*((u8 *)(*(u8 **)((u8 *)s1 + 8) + r * 8) + 5) != 0) {
