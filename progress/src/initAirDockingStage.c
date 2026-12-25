@@ -11,7 +11,7 @@ extern s32 D_803243C4;
 extern s32 D_803243E0;
 extern s32 D_80324400;
 extern s32 D_8032440C;
-extern s32 sAirDockingName;
+extern s32 sStrAirDockingName;
 /* Sets up the Air Docking stage: stores the stage index, loads its resources, initialises the boss sub-object and creates its model. */ s32 initAirDockingStage(void *stage, s32 stageIndex, s32 unused)
 {
   void *boss;
@@ -24,7 +24,7 @@ extern s32 sAirDockingName;
   loadLevelDs(0x22);
   loadLevelDs(0x20);
   boss = ((unsigned char *) stage) + 0x70;
-  initBossStage(boss, 7, 4, stage, &sAirDockingName, 4);
+  initBossStage(boss, 7, 4, stage, &sStrAirDockingName, 4);
   setObjValueList(boss, 1, 7, &D_803243C4);
   setObjValueList(boss, 2, 8, &D_803243E0);
   setObjValueList(boss, 3, 3, &D_80324400);

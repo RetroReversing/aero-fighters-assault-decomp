@@ -68,10 +68,11 @@ extern char D_80326B94[];
 extern u8 sMusicVolumeLevel;
 struct Volumes { f32 level[7]; };
 extern Volumes D_80326BAC;
-void func_802C8A58(Path *self, s32 arg1, s32 event);
+void runStagePathEvent(Path *self, s32 arg1, s32 event);
 }
 
-void func_802C8A58(Path *self, s32 arg1, s32 event) {
+/* Runs the stage-path state machine step for event 0-5: setup, stage path init, the four lit marker effects, reset and load, the explosion, and cleanup. */
+void runStagePathEvent(Path *self, s32 arg1, s32 event) {
     f32 mtx[4][4];
     void *slot;
     s32 model;

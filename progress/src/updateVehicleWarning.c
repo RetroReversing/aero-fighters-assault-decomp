@@ -19,7 +19,7 @@ typedef struct Unk1A0 {
 } Unk1A0;
 
 extern u8 sWarningPlayed;
-extern f32 sPulseTimer;
+extern f32 sVehiclePulseTimer;
 extern s32 gVehicleManager;
 extern f32 D_8033EA40;
 extern f32 sWarnDistance;
@@ -42,11 +42,11 @@ extern void animQueueEnd(s32);
     *(f32 *)(vehicle + 0xB0) = (*(UnkVT **)(vehicle + 0x27C))->unk44(vehicle + (*(UnkVT **)(vehicle + 0x27C))->unk40 + 0x1A4);
 
     if (2.0f == *(f32 *)(vehicle + 0x4C)) {
-        sPulseTimer = 0.0f;
+        sVehiclePulseTimer = 0.0f;
         *(f32 *)(vehicle + 0x4C) = D_8033EA40;
     } else if (*(f32 *)(vehicle + 0x4C) < 2.0f) {
-        sPulseTimer += dt;
-        if (sPulseTimer > 7.0f) {
+        sVehiclePulseTimer += dt;
+        if (sVehiclePulseTimer > 7.0f) {
             *(f32 *)(vehicle + 0x4C) = 1.0f;
         }
     }

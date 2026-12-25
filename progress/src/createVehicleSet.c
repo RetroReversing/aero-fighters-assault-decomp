@@ -2,13 +2,13 @@ void *systemHeapMalloc(s32);
 void *systemHeapForEachBlock(void *, s32, s32, void *);
 s32 initSpinningPartPool(void *);
 void *allocInitSubObjectHdr(void *);
-extern s32 vehicleSetVtable;
+extern s32 sVehicleSetVtbl;
 void initVehicle();
 
 /* Initializes a vehicle set in the given block, allocating it first if NULL; returns the set. */ void *createVehicleSet(void *vehicleSet) {
     if ((vehicleSet != NULL) || ((vehicleSet = systemHeapMalloc(0x488C)) != NULL)) {
         do { allocInitSubObjectHdr(vehicleSet); } while (0);
-        do { *((s32 **)((char *)vehicleSet + 0x6C)) = &vehicleSetVtable; systemHeapForEachBlock((char *)vehicleSet + 0x70, 3, 0x152C, initVehicle); } while (0);
+        do { *((s32 **)((char *)vehicleSet + 0x6C)) = &sVehicleSetVtbl; systemHeapForEachBlock((char *)vehicleSet + 0x70, 3, 0x152C, initVehicle); } while (0);
         initSpinningPartPool((char *)vehicleSet + 0x4004);
     }
     return vehicleSet;

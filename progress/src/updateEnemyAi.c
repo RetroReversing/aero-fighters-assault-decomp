@@ -64,7 +64,7 @@ void *getObjWordDC(void *);
 void *getObjWordD8(void *);
 s32 getObjWord14(void *);
 void setVehicleWordDC(void *, void *);
-void func_802DF5EC();
+void updateEnemySearchStep();
 void updateEnemyTargeting(void *, f32, s32);
 void updateTargetLock(void *, f32, s32);
 void steerEnemyTowardTarget(void *, f32, s32);
@@ -117,7 +117,7 @@ extern VehMgr *gVehicleManager;
     hasTarget = 0;
     this->pE0 = 0;
     if (this->b5F8 && this->b24 == 0 && this->f4C > 0.0f) {
-        func_802DF5EC();
+        updateEnemySearchStep();
     } else if (this->wF4 != 0) {
         hasTarget = 1;
     } else {

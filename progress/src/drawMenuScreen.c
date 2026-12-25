@@ -11,7 +11,7 @@ s32 drawDeleteSaveScreen(void *);
 s32 drawEraseSaveConfirm(void *);
 s32 drawConfigurationScreen(void *);
 s32 drawGameModeMenu(void *);
-s32 func_802CADF8(void *);
+s32 drawOptionModeMenu(void *);
 s32 drawStageSelectMenu(void *);
 s32 drawPracticeMenu(void *);
 s32 drawBossSelectMenu(void *);
@@ -34,7 +34,7 @@ s32 math_mtx4Identity(s32 *);
         drawGameModeMenu(menu);
         break;
     case 2:
-        func_802CADF8(menu);
+        drawOptionModeMenu(menu);
         break;
     case 3:
         drawControllerConfigMenu(menu);

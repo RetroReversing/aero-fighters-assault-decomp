@@ -2,12 +2,12 @@ void *systemHeapMalloc(s32);
 s32 allocSubObjectBlock(void *);
 s32 initAuxSubObject(void *);
 s32 initSubObjBlock(void *);
-extern s32 sPartObjVtable;
+extern s32 sPartObjVtbl;
 
 /* Allocates an effect object when none is given (0x320 bytes), then sets its sub-structs, default timers and radii. */ void *initEffectObject(void *obj) {
     if ((obj != NULL) || ((obj = systemHeapMalloc(0x320)) != NULL)) {
         initSubObjBlock(obj);
-        *(s32 **)((u8 *)obj + 0x7C) = &sPartObjVtable;
+        *(s32 **)((u8 *)obj + 0x7C) = &sPartObjVtbl;
         allocSubObjectBlock((u8 *)obj + 0x104);
         initAuxSubObject((u8 *)obj + 0x1F4);
         *(s16 *)((u8 *)obj + 0x1A0) = 0x199; *(s16 *)((u8 *)obj + 0x1AA) = 0xE; *(s16 *)((u8 *)obj + 0x1A8) = 1;

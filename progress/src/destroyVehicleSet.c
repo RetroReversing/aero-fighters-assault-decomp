@@ -17,12 +17,12 @@ M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
 M2C_UNK destroyVehicleSetBlocks(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyBaseObj(void *, M2C_UNK);             /* extern */
-extern M2C_UNK vehicleSetVtable;
+extern M2C_UNK sVehicleSetVtbl;
 extern M2C_UNK destroyVehicle;
 
 /* Tears down a vehicle set: resets its vtable, clears its object lists, destroys its vehicle array and sub-object, and frees the block when freeFlags bit 0 is set. */ void destroyVehicleSet(u8 *set, s32 freeFlags) {
     if (set != NULL) {
-        M2C_FIELD(set, M2C_UNK **, 0x6C) = &vehicleSetVtable;
+        M2C_FIELD(set, M2C_UNK **, 0x6C) = &sVehicleSetVtbl;
         clearObjectLists(M2C_FIELD(set, s32 *, 0x14));
         destroyVehicleSetBlocks(set + 0x4004, 2);
         SystemHeap_RunBlockFunc1Reverse(set + 0x70, 3, 0x152C, &destroyVehicle, 0, 0);

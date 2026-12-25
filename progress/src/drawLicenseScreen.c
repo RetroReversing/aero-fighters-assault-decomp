@@ -23,11 +23,11 @@ M2C_UNK uvSprtDraw(s32);
 s32 textCenteredX(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK drawPlayfieldOverlay(M2C_UNK, M2C_UNK, M2C_UNK, s32);
 M2C_UNK setTextRgba(M2C_UNK, M2C_UNK, M2C_UNK, u8);
-extern M2C_UNK sLicensedByNintendo;
-extern M2C_UNK sCopyrightVideoSystem;
-extern M2C_UNK sCopyrightLtd;
-extern M2C_UNK sParadigmEntertainment;
-extern M2C_UNK sIncSuffix;
+extern M2C_UNK sStrLicensedByNintendo;
+extern M2C_UNK sStrCopyrightVideoSystem;
+extern M2C_UNK sStrCopyrightLtd;
+extern M2C_UNK sStrParadigmEntertainment;
+extern M2C_UNK sStrIncSuffix;
 
 #define PRINT(x, y, s) do { drawTextAt(x, y, s); } while (0)
 
@@ -40,13 +40,13 @@ void drawLicenseScreen(void *screen) {
     uvSprtDraw(M2C_FIELD(screen, s32 *, 0x80));
     setTextFontIndex(2);
     setTextRgba(0xFF, 0xFF, 0xFF, M2C_FIELD(screen, u8 *, 0x7B));
-    PRINT(textCenteredX(&sLicensedByNintendo, 0, 0x140), 0x28, &sLicensedByNintendo);
-    PRINT(0x50, 0x1E, &sCopyrightVideoSystem);
-    textX = getCurFontTextWidth(&sCopyrightVideoSystem) + 0x55;
-    PRINT(textX, 0x1E, &sCopyrightLtd);
-    PRINT(0x55, 0x14, &sParadigmEntertainment);
-    textX = getCurFontTextWidth(&sParadigmEntertainment) + 0x55;
-    PRINT(textX, 0x14, &sIncSuffix);
+    PRINT(textCenteredX(&sStrLicensedByNintendo, 0, 0x140), 0x28, &sStrLicensedByNintendo);
+    PRINT(0x50, 0x1E, &sStrCopyrightVideoSystem);
+    textX = getCurFontTextWidth(&sStrCopyrightVideoSystem) + 0x55;
+    PRINT(textX, 0x1E, &sStrCopyrightLtd);
+    PRINT(0x55, 0x14, &sStrParadigmEntertainment);
+    textX = getCurFontTextWidth(&sStrParadigmEntertainment) + 0x55;
+    PRINT(textX, 0x14, &sStrIncSuffix);
     if (M2C_FIELD(screen, f32 *, 0x8C) >= 254.0f) {
         f32 temp = M2C_FIELD(screen, f32 *, 0x84);
         M2C_FIELD(screen, s8 *, 0x9C) = 1;

@@ -4,13 +4,13 @@ void initPoolObject(void *);
 void initCompositeObject(void *);
 void allocInitSubObjectHdr(void *);
 s32 systemHeapForEachBlock(void *, s32, s32, void *);
-extern u8 stageObjectVtable;
+extern u8 sStageObjVtbl;
 extern void allocInitDerivedObj(void);
 
 /* Allocates (or reuses the given) 0x5B54-byte stage object, sets its vtable, initialises its sub-systems at +0x70, +0xE80, +0x152C and +0x2A58, and sets its id at +0x5B44 to -1. */ /* Allocates (or reuses the given) 0x5B54-byte stage object, sets its vtable, initialises its sub-systems at +0x70, +0xE80, +0x152C and +0x2A58, and clears its id at +0x5B44. */ void *allocStageObject(void *stage) {
     if ((stage != NULL) || ((stage = systemHeapMalloc(0x5B54)) != NULL)) {
         allocInitSubObjectHdr(stage);
-        *(s32 *)((u8 *)stage + 0x6C) = (s32)&stageObjectVtable;
+        *(s32 *)((u8 *)stage + 0x6C) = (s32)&sStageObjVtbl;
         initCompositeObject((u8 *)stage + 0x70);
         initPoolObject((u8 *)stage + 0xE80);
         allocGameState((u8 *)stage + 0x152C);

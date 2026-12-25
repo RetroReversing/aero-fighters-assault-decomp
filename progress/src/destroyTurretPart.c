@@ -21,11 +21,11 @@ M2C_UNK destroySubObject(void *, M2C_UNK);             /* extern */
 M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK destroyLinkedObject(void *, M2C_UNK);             /* extern */
 M2C_UNK teardownObjBase(void *, M2C_UNK);             /* extern */
-extern M2C_UNK turretPartVtable;
+extern M2C_UNK sTurretPartVtbl;
 
 /* Tears down one turret part: sets its vtable, frees its display object id, destroys its sub-objects, and frees the block when freeFlags bit 0 is set. */ void destroyTurretPart(u8 *part, s32 freeFlags) {
     if (part != NULL) {
-        M2C_FIELD(part, M2C_UNK **, 0x1A0) = &turretPartVtable;
+        M2C_FIELD(part, M2C_UNK **, 0x1A0) = &sTurretPartVtbl;
         uvDobjFreeId(M2C_FIELD(part, s32 *, 4));
         destroySubObject(part + 0x68C, 2);
         destroySubObject(part + 0x4F8, 2);

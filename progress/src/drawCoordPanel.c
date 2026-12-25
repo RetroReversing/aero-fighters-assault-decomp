@@ -7,11 +7,11 @@ void uvVtxEndPoly(void);
 void uvGfxStateClearFlags(s32);
 void drawRadarPanel(void *);
 s32 textCenteredX(char *, s32, s32);
-extern char *sCoordTitles[];
-extern char *sCoordValuesA[];
-extern char *sCoordValuesB[];
-extern char sLatLabel[];
-extern char sLonLabel[];
+extern char *sCoordModeTitles[];
+extern char *sCoordValuesUpper[];
+extern char *sCoordValuesLower[];
+extern char sCoordLatLabel[];
+extern char sCoordLonLabel[];
 extern u8 sGameMode;
 
 /* Draws the lat/lon coordinate panel for the current game mode: a title, two value rows and a frame, plus a flash overlay when panel+0x30A is set. */ void drawCoordPanel(void *panel) {
@@ -32,14 +32,14 @@ extern u8 sGameMode;
     modeIdx = sGameMode - 0x10;
     setTextFontIndex(0);
     setTextRgba(0, 0, 0, 0xFF);
-    drawTextAt(textCenteredX(sCoordTitles[modeIdx], 0, 0x140), 0xCE, sCoordTitles[modeIdx]);
+    drawTextAt(textCenteredX(sCoordModeTitles[modeIdx], 0, 0x140), 0xCE, sCoordModeTitles[modeIdx]);
     setTextFontIndex(0);
     setTextRgba(0, 0xFF, 0, 0xFF);
-    drawTextAt(0xEB, 0xAA, sLatLabel);
-    drawTextAt(0xEB, 0x8C, sLonLabel);
+    drawTextAt(0xEB, 0xAA, sCoordLatLabel);
+    drawTextAt(0xEB, 0x8C, sCoordLonLabel);
     setTextFontIndex(2);
-    drawTextAt(0xEB, 0xA0, sCoordValuesA[modeIdx]);
-    drawTextAt(0xEB, 0x82, sCoordValuesB[modeIdx]);
+    drawTextAt(0xEB, 0xA0, sCoordValuesUpper[modeIdx]);
+    drawTextAt(0xEB, 0x82, sCoordValuesLower[modeIdx]);
     if ((*(u8 *)((char *)(panel) + 0x30A)) != 0) {
         uvGfxStateClearFlags(0x400000);
         drawRadarPanel(panel);

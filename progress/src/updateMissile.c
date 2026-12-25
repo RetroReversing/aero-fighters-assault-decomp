@@ -70,44 +70,44 @@ extern u8 sGameMode;
 extern u8 *sGameState;
 }
 
-extern "C" u8 func_802D0CD8(Missile *self, f32 now, f32 dt);
+extern "C" u8 updateMissile(Missile *self, f32 now, f32 dt);
 /* The class table in the data holds this method: its address here makes as1 treat the switch as looping to the entry. */
-u8 (*missileTable[])(Missile *, f32, f32) = { func_802D0CD8 };
+u8 (*missileTable[])(Missile *, f32, f32) = { updateMissile };
 /* Updates a missile each frame: places its model and smoke trail, sounds the lock-on beep, launches and steers it, and handles hits, ground impact and lifetime. Returns 0 once it is spent. */
-extern "C" u8 func_802D0CD8(Missile *self, f32 now, f32 dt) {
+extern "C" u8 updateMissile(Missile *self, f32 now, f32 dt) {
     u8 alive = 1;
     s32 hit;
-    Mtx44 pos;
-    Mtx44 prev;
-    Mtx44 trail;
+    Mtx44 curMtx;
+    Mtx44 prevMtx;
+    Mtx44 trailMtx;
 
-    ((Homing *) ((u8 *) self + 0x80))->getMatrix(&prev);
+    ((Homing *) ((u8 *) self + 0x80))->getMatrix(&prevMtx);
     updateHomingObj(&self->homing, now, dt);
-    ((Homing *) ((u8 *) self + 0x80))->getMatrix(&pos);
+    ((Homing *) ((u8 *) self + 0x80))->getMatrix(&curMtx);
     if (self->spinning) {
         Mtx44 rot;
         Mtx44 out;
         f32 x, y, z;
 
-        x = pos.m30;
-        y = pos.m31;
-        z = pos.m32;
+        x = curMtx.m30;
+        y = curMtx.m31;
+        z = curMtx.m32;
         math_mtx4Identity(&rot);
         mtxRotateAxis(&rot, 0.0174533f * self->yaw, 'y');
         self->yaw = self->yaw % 360 + self->yawStep;
         mtxRotateAxis(&rot, 0.26179948f, 'x');
         mtxRotateAxis(&rot, 0.0174533f * self->roll, 'z');
         self->roll = self->roll % 360 + 30;
-        math_mtx4Mult(&out, &pos, &rot);
+        math_mtx4Mult(&out, &curMtx, &rot);
         out.m30 = x;
         out.m31 = y;
         out.m32 = z;
         getEntityPartMatrix(self->entity, 0, &out);
     }
-    updateEmitterMtx(sGameState + 0x8F4, self->emitter, &pos);
-    mtxCopy(&trail, &pos);
-    mtxTranslateBy(&trail, 0.0f, -5.0f, 0.0f);
-    mtxCopy(&self->fx.mtx, &trail);
+    updateEmitterMtx(sGameState + 0x8F4, self->emitter, &curMtx);
+    mtxCopy(&trailMtx, &curMtx);
+    mtxTranslateBy(&trailMtx, 0.0f, -5.0f, 0.0f);
+    mtxCopy(&self->fx.mtx, &trailMtx);
     self->fx.setOn(1);
     if (getObjectSlot(sGameState, 1) == self->target) {
         self->beepTimer--;
@@ -183,18 +183,18 @@ extern "C" u8 func_802D0CD8(Missile *self, f32 now, f32 dt) {
             radius = 10.0f;
         }
         if (radius == 0.0f) {
-            hit = lockOnTarget(sGameState, &prev, &pos, self->damage, self->level, self->team, 1);
+            hit = lockOnTarget(sGameState, &prevMtx, &curMtx, self->damage, self->level, self->team, 1);
         } else {
-            hit = checkObjectContact(sGameState, &pos, radius, self->damage, self->level, self->team, 1);
+            hit = checkObjectContact(sGameState, &curMtx, radius, self->damage, self->level, self->team, 1);
         }
         if (hit != 0 && (hit == 5 && isSlotStateFour() && sGameMode != 7) == 0) {
             removeObjFxRecord(&self->fx, 0.0f);
             updateObjSoundEmitter(self, 0);
-            updateActorShadow(self, hit, &pos);
+            updateActorShadow(self, hit, &curMtx);
             alive = 0;
             switch (self->kind) {
             case 8:
-                spawnEffectAtMtx(self, &prev);
+                spawnEffectAtMtx(self, &prevMtx);
                 break;
             default: {
                 Mtx44 m;
@@ -202,9 +202,9 @@ extern "C" u8 func_802D0CD8(Missile *self, f32 now, f32 dt) {
                 f32 scale;
 
                 math_mtx4Identity(&m);
-                m.m30 = prev.m30;
-                m.m31 = prev.m31;
-                m.m32 = prev.m32;
+                m.m30 = prevMtx.m30;
+                m.m31 = prevMtx.m31;
+                m.m32 = prevMtx.m32;
                 eff = spawnEffectObj(sGameState, &m, 0, 0.9f);
                 if (eff != NULL) {
                     scale = self->damage / 1600.0f * 30.0f;
@@ -228,12 +228,12 @@ extern "C" u8 func_802D0CD8(Missile *self, f32 now, f32 dt) {
 
                 removeObjFxRecord(&self->fx, 0.0f);
                 updateObjSoundEmitter(self, 0);
-                updateActorShadow(self, hit, &pos);
+                updateActorShadow(self, hit, &curMtx);
                 alive = 0;
                 math_mtx4Identity(&m);
-                m.m30 = prev.m30;
-                m.m31 = prev.m31;
-                m.m32 = prev.m32;
+                m.m30 = prevMtx.m30;
+                m.m31 = prevMtx.m31;
+                m.m32 = prevMtx.m32;
                 eff = spawnEffectObj(sGameState, &m, 0, 0.9f);
                 if (eff != NULL) {
                     radius = self->damage / 1600.0f * 30.0f;
@@ -245,17 +245,17 @@ extern "C" u8 func_802D0CD8(Missile *self, f32 now, f32 dt) {
                     setObjScale(eff, radius);
                 }
             }
-            if (pos.m32 <= 0.0f) {
+            if (curMtx.m32 <= 0.0f) {
                 Mtx44 m;
                 void *weapon;
 
                 removeObjFxRecord(&self->fx, 0.0f);
                 alive = 0;
                 updateObjSoundEmitter(self, 0);
-                updateActorShadow(self, hit, &pos);
+                updateActorShadow(self, hit, &curMtx);
                 math_mtx4Identity(&m);
-                m.m30 = pos.m30;
-                m.m31 = pos.m31;
+                m.m30 = curMtx.m30;
+                m.m31 = curMtx.m31;
                 m.m32 = 0.0f;
                 scaleMatrix(&m, 30.0f, 30.0f, 30.0f);
                 weapon = spawnWeaponIfClear(sGameState, &m);
@@ -267,15 +267,15 @@ extern "C" u8 func_802D0CD8(Missile *self, f32 now, f32 dt) {
             removeObjFxRecord(&self->fx, 0.0f);
             switch (self->kind) {
             case 8:
-                spawnEffectAtMtx(self, &prev);
+                spawnEffectAtMtx(self, &prevMtx);
                 alive = 0;
                 break;
             default: {
                 Mtx44 m;
 
                 math_mtx4Identity(&m);
-                m.m30 = pos.m30;
-                m.m31 = pos.m31;
+                m.m30 = curMtx.m30;
+                m.m31 = curMtx.m31;
                 m.m32 = getObjFloat4Copy(&self->homing);
                 scaleMatrix(&m, 30.0f, 30.0f, 30.0f);
                 if (sGameMode == 3) {
@@ -312,7 +312,7 @@ extern "C" u8 func_802D0CD8(Missile *self, f32 now, f32 dt) {
         alive = 0;
         if (!dead) {
             updateObjSoundEmitter(self, 0);
-            updateActorShadow(self, 0, &pos);
+            updateActorShadow(self, 0, &curMtx);
         }
         if (self->target != NULL) {
             setObjWordF4(self->target, NULL);
@@ -320,7 +320,7 @@ extern "C" u8 func_802D0CD8(Missile *self, f32 now, f32 dt) {
         setObjByte100(&self->homing, 0);
         removeObjFxRecord(&self->fx, 0.0f);
         if (self->kind == 8) {
-            spawnEffectAtMtx(self, &prev);
+            spawnEffectAtMtx(self, &prevMtx);
         }
     }
     return alive;

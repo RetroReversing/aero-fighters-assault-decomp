@@ -9,7 +9,7 @@ s32 checkLockDistance(void *, s32, s32, void *);
 s32 getStageEntryValue(s32);
 f32 getStatCurrent(s32);
 s32 getVehicleEntityId(s32);
-extern s8 sRetargetRequested;
+extern s8 sLockOnRetargetRequested;
 extern u8 sGameMode;
 
 /* Locks the player onto the best target near srcPos, reusing the current lock when it is still valid, and sets the lock feedback for mode 1 and 4. */ s32 lockOnTarget(void *state, void *srcActor, void *srcPos, s32 weaponId, f32 range, s32 mode, u8 flags)
@@ -29,7 +29,7 @@ extern u8 sGameMode;
     curTarget = getStageEntryValue(*(s32 *)((u8 *)state + 0x65FC));
     if ((*(u8 *)((u8 *)state + 0x3DED) != 0) || (*(u8 *)((u8 *)state + 0x3DEE) != 0) ||
         (*(u8 *)((u8 *)state + 0x3DEF) != 0) || (*(u8 *)((u8 *)state + 0x3DF0) != 0)) {
-        sRetargetRequested = 1;
+        sLockOnRetargetRequested = 1;
     }
     if ((curTarget != -1) &&
         ((candCount = uvSobjGetSeg(curTarget, *(s32 *)((u8 *)srcActor + 0x30), *(s32 *)((u8 *)srcActor + 0x34), *(s32 *)((u8 *)srcActor + 0x38),

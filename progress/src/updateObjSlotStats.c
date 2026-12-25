@@ -1,5 +1,5 @@
 s32 getObjectSlot(s32, s32);
-s32 func_802EA078(void *, void *, void *, void *, void *, void *, void *, void *, void *, s32);
+s32 calcResultBonusScores(void *, void *, void *, void *, void *, void *, void *, void *, void *, s32);
 s32 getFurthestStageIndex(void);
 extern s32 D_80328AF0;
 extern s32 gSlotBase;
@@ -23,7 +23,7 @@ extern s32 menuCursorFlags[];
         D_80328AF0 = gSlotBase;
     }
     slotIdx = getObjectSlot(D_80328AF0, 1);
-    *(s32 *)(obj + 0x60) = func_802EA078(obj, obj + 0x64, obj + 0x68, obj + 0x6C, obj + 0x70, obj + 0x74, obj + 0x1D4, obj + 0x1D0, obj + 0xB8, slotIdx);
+    *(s32 *)(obj + 0x60) = calcResultBonusScores(obj, obj + 0x64, obj + 0x68, obj + 0x6C, obj + 0x70, obj + 0x74, obj + 0x1D4, obj + 0x1D0, obj + 0xB8, slotIdx);
     *(s32 *)(obj + 0xA8) = *(s32 *)(obj + 0x68) + *(s32 *)(obj + 0x6C) + *(s32 *)(obj + 0x64);
     modeTmp = sGameMode;
     if (modeTmp == 0xC) {
@@ -33,11 +33,11 @@ extern s32 menuCursorFlags[];
     }
     if (slotIdx != 0) {
         sp6C = getObjectSlot(D_80328AF0, 2);
-        *(s32 *)(obj + 0x84) = func_802EA078(obj, obj + 0x88, obj + 0x8C, obj + 0x90, obj + 0x94, obj + 0x98, obj + 0x9C, &sp68, obj + 0xB8, sp6C);
-        func_802EA078(obj, &sp68, &sp64, &sp60, &sp5C, &sp58, obj + 0x9C, obj + 0xB4, &sp68, sp6C);
+        *(s32 *)(obj + 0x84) = calcResultBonusScores(obj, obj + 0x88, obj + 0x8C, obj + 0x90, obj + 0x94, obj + 0x98, obj + 0x9C, &sp68, obj + 0xB8, sp6C);
+        calcResultBonusScores(obj, &sp68, &sp64, &sp60, &sp5C, &sp58, obj + 0x9C, obj + 0xB4, &sp68, sp6C);
         *(s32 *)(obj + 0xAC) = (*(s32 *)(obj + 0x8C) + *(s32 *)(obj + 0x90)) + (*(s32 *)(obj + 0x88));
     }
-    func_802EA078(obj, &sp68, &sp64, &sp60, &sp5C, &sp58, obj + 0x1D4, &sp54, obj + 0xB8, getObjectSlot(D_80328AF0, 1));
+    calcResultBonusScores(obj, &sp68, &sp64, &sp60, &sp5C, &sp58, obj + 0x1D4, &sp54, obj + 0xB8, getObjectSlot(D_80328AF0, 1));
     if (obj[0xBE] == 0 && sGameMode != 7 && getFurthestStageIndex() != 0xA) {
         *(s32 *)(obj + 0x1D4) = 0;
         *(s32 *)(obj + 0x1D0) = 0;

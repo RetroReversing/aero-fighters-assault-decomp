@@ -1,6 +1,6 @@
 s32 isVehicleFlagClear(void *);
 u8 getVehicleActive(void *);
-s32 func_80319E80(void *);
+s32 queueWingmanAnnouncement(void *);
 
 typedef struct {
     u8 pad0[0x32A8];
@@ -31,7 +31,7 @@ typedef struct {
             obj1 = pools->arr1[idx];
             vtbl = *(u8 **)(obj1 + 0x1A0);
             ((void (*)(void *, s32, s32, void *))(*(s32 *)(vtbl + 0x54)))(*(s16 *)(vtbl + 0x50) + obj1, pools->unk_32A8, pools->unk_32B0, obj1);
-            func_80319E80(pools->arr1[idx]);
+            queueWingmanAnnouncement(pools->arr1[idx]);
             obj1 = pools->arr1[idx];
             vtbl = *(u8 **)(obj1 + 0x1A0);
             if ((((s32 (*)(void *, s32, s32, void *))(*(s32 *)(vtbl + 0x9C)))(*(s16 *)(vtbl + 0x98) + obj1, pools->unk_32A8, pools->unk_32B0, obj1) & 0xFF) == 0) {

@@ -20,11 +20,11 @@ M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK destroyPartSubObjAndFree(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyOwnedSubObjAndFree(void *, M2C_UNK);             /* extern */
 M2C_UNK destroySubObjBlockCore(void *, M2C_UNK);             /* extern */
-extern M2C_UNK sPartObjVtable;
+extern M2C_UNK sPartObjVtbl;
 
 /* Destructor for a part object: resets its vtable, destroys its two sub-objects and the base, and frees the object if flags bit 0 is set. */ void destroyPartObject(u8 *obj, s32 flags) {
     if (obj != NULL) {
-        M2C_FIELD(obj, M2C_UNK **, 0x7C) = &sPartObjVtable;
+        M2C_FIELD(obj, M2C_UNK **, 0x7C) = &sPartObjVtbl;
         destroyOwnedSubObjAndFree(obj + 0x1F4, 2);
         destroyPartSubObjAndFree(obj + 0x104, 2);
         destroySubObjBlockCore(obj, 0);

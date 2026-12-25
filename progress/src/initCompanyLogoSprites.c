@@ -17,11 +17,11 @@ M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 s32 uvSprtGetId();                                /* extern */
 M2C_UNK applySpriteProps(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK D_803238A4;
-extern M2C_UNK sSpriteIdExprA;
-extern M2C_UNK sLogoFileA;
+extern M2C_UNK sStrAssertSpriteIdNoSprt;
+extern M2C_UNK sStrLogoSourceFile;
 extern M2C_UNK D_803238E8;
-extern M2C_UNK sSpriteIdExprB;
-extern M2C_UNK sLogoFileB;
+extern M2C_UNK sStrAssertSpriteIdNoSprtB;
+extern M2C_UNK sStrLogoSourceFileB;
 
 /* Sets up the two sprites (texture 0x11 and 0x12) that make up the company logo and resets the logo's draw flags. */ void initCompanyLogoSprites(void *logo) {
     s32 spriteA;
@@ -35,13 +35,13 @@ extern M2C_UNK sLogoFileB;
     spriteA = uvSprtGetId();
     M2C_FIELD(logo, s32 *, 0x7C) = spriteA;
     if (spriteA == -1) {
-        debugPrintf(&D_803238A4, &sSpriteIdExprA, &sLogoFileA, 0xEE);
+        debugPrintf(&D_803238A4, &sStrAssertSpriteIdNoSprt, &sStrLogoSourceFile, 0xEE);
     }
     applySpriteProps(M2C_FIELD(logo, s32 *, 0x7C), 9, 0x11, 2, 0x14, 0x86, 7, 0, 0, 0, 0, 0);
     spriteB = uvSprtGetId();
     M2C_FIELD(logo, s32 *, 0x80) = spriteB;
     if (spriteB == -1) {
-        debugPrintf(&D_803238E8, &sSpriteIdExprB, &sLogoFileB, 0xF8);
+        debugPrintf(&D_803238E8, &sStrAssertSpriteIdNoSprtB, &sStrLogoSourceFileB, 0xF8);
     }
     applySpriteProps(M2C_FIELD(logo, s32 *, 0x80), 9, 0x12, 2, 0x14, 0xD2, 7, 0, 0, 0, 0, 0);
 }

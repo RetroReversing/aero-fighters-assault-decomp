@@ -1,5 +1,5 @@
 /* adapted from similar verified C in allocInitVehiclePart in AERO FIGHTERS ASSAUL (matched), with its names changed by decompdecomp */
-extern s32 gVehicleBaseVtable;
+extern s32 sVehicleBaseVtbl2;
 
 s32 initObjectBase(void *obj);
 void *systemHeapMalloc(s32 size);
@@ -11,7 +11,7 @@ void *allocInitVehicleObject(void *obj)
 {
     if ((obj != NULL) || ((obj = systemHeapMalloc(1696)) != NULL)) {
         initObjectBase(obj);
-        *((s32 **)((s8 *)obj + 0x1A0)) = &gVehicleBaseVtable;
+        *((s32 **)((s8 *)obj + 0x1A0)) = &sVehicleBaseVtbl2;
         initActorSubObject((s8 *)obj + 0x1A4);
         initSubObjectSlot((s8 *)obj + 0x364);
         initSubObjectSlot((s8 *)obj + 0x4F8);

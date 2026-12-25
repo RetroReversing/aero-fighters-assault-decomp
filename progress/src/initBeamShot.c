@@ -1,6 +1,6 @@
-extern s32 sAssertFormat;
-extern s32 sAssertExpr;
-extern s32 sBeamFileName;
+extern s32 sAssertFailFormat;
+extern s32 sAssertExprText;
+extern s32 sBeamSourceFileName;
 extern f32 kBeamParam1;
 extern f32 kBeamParam2;
 extern f32 kBeamParam3;
@@ -49,7 +49,7 @@ void initBeamShot(BeamShot *shot, s32 tag, f32 speed, u8 kind, s32 modelKind, s3
         id = allocEntityId();
         s0->dobjId = id;
         if (id == 0xFFFF) {
-            debugPrintf((s32)&sAssertFormat, (s32)&sAssertExpr, (s32)&sBeamFileName, 0x4A);
+            debugPrintf((s32)&sAssertFailFormat, (s32)&sAssertExprText, (s32)&sBeamSourceFileName, 0x4A);
         }
     }
     s0->tag = tag;

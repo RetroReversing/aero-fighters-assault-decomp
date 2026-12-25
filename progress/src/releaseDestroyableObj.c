@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 s32 systemHeapFree();
 s32 destroyBaseObj();
-extern char gDerivedSubObjVtable[];
+extern char sDerivedSubObjVtbl[];
 
 /* Points the object's handler table at the derived sub-object vtable, destroys its base state, and frees the block when flags bit 0 is set. */ void releaseDestroyableObj(void *obj, s32 flags) {
     if (obj != NULL) {
-        M2C_FIELD(obj, s32 **, 0x6C) = gDerivedSubObjVtable;
+        M2C_FIELD(obj, s32 **, 0x6C) = sDerivedSubObjVtbl;
         destroyBaseObj(obj, 0);
         if (flags & 1) {
             systemHeapFree(obj);

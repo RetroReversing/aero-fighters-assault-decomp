@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-extern char D_80275140[];
+extern char gStateRecordTable[];
 
-/* Returns 1 if any bit in mask is set in the flags word of entry in the 0x1C-byte state table at D_80275140, else 0. */ s32 testStateFlags(s32 entry, s32 mask) {
-    if (*(s32 *)(D_80275140 + (entry * 0x1C)) & mask) {
+/* Returns 1 if any bit in mask is set in the flags word of entry in the 0x1C-byte state table at gStateRecordTable, else 0. */ s32 testStateFlags(s32 entry, s32 mask) {
+    if (*(s32 *)(gStateRecordTable + (entry * 0x1C)) & mask) {
         return 1;
     }
     return 0;

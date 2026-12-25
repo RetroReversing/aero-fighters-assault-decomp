@@ -1,6 +1,6 @@
 void *systemHeapMalloc(s32);
 s32 allocInitSubBlock(s32, void *);
-extern s32 gDobjObjectVtable;
+extern s32 sDobjObjVtbl;
 
 /* Allocates a 0x1E4-byte object if obj is NULL, initialises the sub-block at obj+0x180, and clears the fields at +0xBC, +0x114 and +0xA0. Returns the object. */ void *allocObjWithSubBlock(void *obj)
 {

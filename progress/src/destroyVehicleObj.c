@@ -20,11 +20,11 @@ M2C_UNK freeDobjIdsAndFree(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyObjWithSubs(void *, M2C_UNK);             /* extern */
 M2C_UNK systemHeapFree(void *);                      /* extern */
 M2C_UNK destroyVehicleCore(void *, M2C_UNK);             /* extern */
-extern M2C_UNK gVehicleObjVtable;
+extern M2C_UNK sVehicleObjVtbl;
 
 /* Destroys a vehicle: resets its vtable, tears down its two sub-object groups, and frees it if flags bit 0 is set. */ void destroyVehicleObj(u8 *vehicle, s32 flags) {
     if (vehicle != NULL) {
-        M2C_FIELD(vehicle, M2C_UNK **, 0x6C) = &gVehicleObjVtable;
+        M2C_FIELD(vehicle, M2C_UNK **, 0x6C) = &sVehicleObjVtbl;
         freeDobjIdsAndFree(vehicle + 0xCF0, 2);
         destroyObjWithSubs(vehicle + 0x61C, 2);
         destroyVehicleCore(vehicle, 0);

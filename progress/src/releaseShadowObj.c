@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 s32 systemHeapFree();
 s32 releaseObjHandlers();
-extern char gShadowObjVtable[];
+extern char sShadowObjVtbl[];
 
 /* Points the object's handler table at the shadow-object vtable, releases its handlers, and frees the block when flags bit 0 is set. */ void releaseShadowObj(void *obj, s32 flags) {
     if (obj != NULL) {
-        M2C_FIELD(obj, s32 **, 0xAC) = gShadowObjVtable;
+        M2C_FIELD(obj, s32 **, 0xAC) = sShadowObjVtbl;
         releaseObjHandlers(obj, 0);
         if (flags & 1) {
             systemHeapFree(obj);

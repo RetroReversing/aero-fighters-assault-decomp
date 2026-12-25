@@ -24,7 +24,7 @@ void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK applyAnimLine(s32, M2C_UNK, f32);           /* extern */
 M2C_UNK applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK func_8028B1F8(void *, s32, s32, s32, f32);  /* extern */
+M2C_UNK updateVehicleFxMatrix(void *, s32, s32, s32, f32);  /* extern */
 M2C_UNK setVehicleSoundActive(void *, M2C_UNK);             /* extern */
 M2C_UNK syncVehicleEmitters(void *, M2C_UNK *, f32 *);    /* extern */
 M2C_UNK initVehicleEffectSlots(void *);                      /* extern */
@@ -180,7 +180,7 @@ typedef struct {
     void *temp_a1;
 
     getEntityPartMatrix((((Rec_func_8029A5B0_arg0 *) vehicle)->m1518), 0, partIdx);
-    func_8028B1F8(vehicle, partIdx, arg2, arg3, arg4);
+    updateVehicleFxMatrix(vehicle, partIdx, arg2, arg3, arg4);
     do { temp = (((Rec_func_8029A5B0_arg0 *) vehicle)->m18); } while (0);
     temp_v0 = temp;
     if (temp_v0 == 0x28) {

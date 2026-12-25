@@ -59,14 +59,17 @@ extern u8 sGameMode;
 extern u8 *D_803278B4;
 }
 
-extern "C" void func_802D1AF8(Mover *self, f32 now, f32 dt) {
+/* Per-frame update of a craft in flight. Airborne: applies roll, smoke and debris
+   effects, then integrates speed and pitch. Grounded or crashed: snaps to the
+   ground, starts the end timer, and spawns landing effects once. */
+extern "C" void updateCraftFlight(Mover *self, f32 now, f32 dt) {
     f32 x, y, z;
-    Mtx44 at;
-    s32 mode;
-    Mtx44 start;
+    Mtx44 effMtx;
+    s32 gameMode;
+    Mtx44 prevMtx;
     f32 rate;
 
-    mode = sGameMode;
+    gameMode = sGameMode;
     if (self->onGround == 0) {
         if (self->state == 0) {
             self->velUp = fastSin(self->pitch) * self->speed;
@@ -74,7 +77,7 @@ extern "C" void func_802D1AF8(Mover *self, f32 now, f32 dt) {
         }
         self->ground = getStageMaxValue(D_803278B4, self->mtx.m30, self->mtx.m31);
         self->height = self->mtx.m32 - self->ground;
-        if (mode == 3 || mode == 7 || self->height >= 0.0f) {
+        if (gameMode == 3 || gameMode == 7 || self->height >= 0.0f) {
             if (self->state == 0) {
                 self->state = 1;
             }
@@ -110,11 +113,11 @@ extern "C" void func_802D1AF8(Mover *self, f32 now, f32 dt) {
                 px = m.m30;
                 py = m.m31;
                 pz = m.m32;
-                math_mtx4Identity(&at);
-                at.m30 = px;
-                at.m31 = py;
-                at.m32 = pz;
-                eff = spawnEffectObj(D_803278B4, &at, 0, 1.0f);
+                math_mtx4Identity(&effMtx);
+                effMtx.m30 = px;
+                effMtx.m31 = py;
+                effMtx.m32 = pz;
+                eff = spawnEffectObj(D_803278B4, &effMtx, 0, 1.0f);
                 if (eff != NULL) {
                     setObjScale(eff, scale);
                 }
@@ -132,11 +135,11 @@ extern "C" void func_802D1AF8(Mover *self, f32 now, f32 dt) {
                 px = m.m30;
                 py = m.m31;
                 pz = m.m32;
-                math_mtx4Identity(&at);
-                at.m30 = px;
-                at.m31 = py;
-                at.m32 = pz;
-                eff = spawnEffectObj(D_803278B4, &at, 6, 10.0f);
+                math_mtx4Identity(&effMtx);
+                effMtx.m30 = px;
+                effMtx.m31 = py;
+                effMtx.m32 = pz;
+                eff = spawnEffectObj(D_803278B4, &effMtx, 6, 10.0f);
                 if (eff != NULL) {
                     setObjScale(eff, scale * 2.0f);
                     activateEffectRandomSpeed(eff, 10.0f);
@@ -148,7 +151,7 @@ extern "C" void func_802D1AF8(Mover *self, f32 now, f32 dt) {
             self->speed = f32Sqrt(self->velUp * self->velUp + self->velForward * self->velForward) + 0.01f;
             self->pitch = approxAtan2(self->velUp / self->speed, self->velForward / self->speed);
         }
-        self->getMatrix(&start);
+        self->getMatrix(&prevMtx);
         if (self->speed != 0.0f) {
             x = self->mtx.m30;
             y = self->mtx.m31;
@@ -165,13 +168,13 @@ extern "C" void func_802D1AF8(Mover *self, f32 now, f32 dt) {
         if (!isSlotStateFour()) {
             self->ground = getStageMaxValue(D_803278B4, self->mtx.m30, self->mtx.m31);
             self->height = self->mtx.m32 - self->ground;
-            if (self->mtx.m32 < self->ground && mode != 7) {
+            if (self->mtx.m32 < self->ground && gameMode != 7) {
                 self->mtx.m32 = self->ground;
                 self->height = 0.0f;
             }
-            if (self->speed == 0.0f || mode == 7 || self->height == 0.0f) {
+            if (self->speed == 0.0f || gameMode == 7 || self->height == 0.0f) {
                 if (self->endTime == 0.0f) {
-                    if (mode == 7) {
+                    if (gameMode == 7) {
                         self->endTime = now + 2.0f;
                     } else {
                         self->endTime = now + 5.0f;
@@ -187,28 +190,28 @@ extern "C" void func_802D1AF8(Mover *self, f32 now, f32 dt) {
                     Mtx44 m;
 
                     self->landed = 1;
-                    self->getMatrix(&at);
+                    self->getMatrix(&effMtx);
                     if (isGameplayMode()) {
-                        if (at.m32 < 1.0f) {
-                            weapon = spawnWeaponIfClear(D_803278B4, &at);
+                        if (effMtx.m32 < 1.0f) {
+                            weapon = spawnWeaponIfClear(D_803278B4, &effMtx);
                             if (weapon != NULL) {
                                 setObjRadius(weapon, 30.0f, 30.0f, 30.0f);
                             }
                         }
                     } else if (sGameMode == 1) {
                         if (self->ground >= 15.0f && self->ground <= 20.0f && ABS(self->height < 10.0f)) {
-                            weapon = spawnWeaponIfClear(D_803278B4, &at);
+                            weapon = spawnWeaponIfClear(D_803278B4, &effMtx);
                             if (weapon != NULL) {
                                 setObjRadius(weapon, 30.0f, 30.0f, 30.0f);
                             }
                         } else {
-                            parts = initNamedTwinParts(D_803278B4, &at);
+                            parts = initNamedTwinParts(D_803278B4, &effMtx);
                             if (parts != NULL) {
                                 setObjSizes(parts, 7.5f);
                             }
                         }
                     } else {
-                        parts = initNamedTwinParts(D_803278B4, &at);
+                        parts = initNamedTwinParts(D_803278B4, &effMtx);
                         if (parts != NULL) {
                             setObjSizes(parts, 7.5f);
                         }
@@ -230,7 +233,7 @@ extern "C" void func_802D1AF8(Mover *self, f32 now, f32 dt) {
             s32 hit;
             s32 locked;
 
-            hit = lockOnTarget(D_803278B4, &start, &self->mtx, 0.0f, 2.0f, 0, 1);
+            hit = lockOnTarget(D_803278B4, &prevMtx, &self->mtx, 0.0f, 2.0f, 0, 1);
             if (hit != 0 && hit != 2 && (locked = isSlotStateFour()) && hit != 5) {
                 void *obj;
                 Mtx44 m;

@@ -65,81 +65,82 @@ s32 osPiRawWriteIo(OSPiHandle_ *, u32, u32);
 void func_8024A840(u32);
 void func_8024A8F0(void);
 
-void __osDevMgrMain(void *args) {
-    OSIoMesg_ *mb;
-    OSMesgT em;
-    OSMesgT dummy;
-    s32 ret;
-    OSDevMgr_ *dm;
+/* Device manager thread: takes PI requests from the command queue, runs block transfers or DMA, and replies on each request's return queue. */
+void __osDevMgrMain(void *arg) {
+    OSIoMesg_ *ioMsg;
+    OSMesgT evtMsg;
+    OSMesgT acsMsg;
+    s32 result;
+    OSDevMgr_ *devMgr;
     s32 messageSend;
     OSBlockInfo_ *blockInfo;
     OSTranxInfo_ *info;
 
     messageSend = 0;
-    mb = NULL;
-    ret = 0;
-    dm = (OSDevMgr_ *) args;
+    ioMsg = NULL;
+    result = 0;
+    devMgr = (OSDevMgr_ *) arg;
     while (TRUE) {
-        osRecvMesg(dm->cmdQueue, (OSMesgT *) &mb, 1);
-        if (mb->piHandle != NULL && mb->piHandle->type == 2 &&
-            (mb->piHandle->transferInfo.cmdType == 0 || mb->piHandle->transferInfo.cmdType == 1)) {
-            info = &mb->piHandle->transferInfo;
+        osRecvMesg(devMgr->cmdQueue, (OSMesgT *) &ioMsg, 1);
+        if (ioMsg->piHandle != NULL && ioMsg->piHandle->type == 2 &&
+            (ioMsg->piHandle->transferInfo.cmdType == 0 || ioMsg->piHandle->transferInfo.cmdType == 1)) {
+            info = &ioMsg->piHandle->transferInfo;
             blockInfo = &info->block[info->blockNum];
             info->sectorNum = -1;
             if (info->transferMode != 3) {
                 blockInfo->dramAddr = (void *) ((u32) blockInfo->dramAddr - blockInfo->sectorSize);
             }
-            if (info->transferMode == 2 && mb->piHandle->transferInfo.cmdType == 0) {
+            if (info->transferMode == 2 && ioMsg->piHandle->transferInfo.cmdType == 0) {
                 messageSend = 1;
             } else {
                 messageSend = 0;
             }
-            osRecvMesg(dm->acsQueue, &dummy, 1);
+            osRecvMesg(devMgr->acsQueue, &acsMsg, 1);
             func_8024A840(0x100401);
-            osPiRawWriteIo(mb->piHandle, 0x05000510, info->bmCtlShadow | 0x80000000);
+            osPiRawWriteIo(ioMsg->piHandle, 0x05000510, info->bmCtlShadow | 0x80000000);
             while (TRUE) {
-                osRecvMesg(dm->evtQueue, &em, 1);
-                osSendMesg(mb->hdr.retQueue, mb, 0);
-                if (messageSend == 1 && mb->piHandle->transferInfo.block[0].errStatus == 0) {
+                osRecvMesg(devMgr->evtQueue, &evtMsg, 1);
+                osSendMesg(ioMsg->hdr.retQueue, ioMsg, 0);
+                if (messageSend == 1 && ioMsg->piHandle->transferInfo.block[0].errStatus == 0) {
                     messageSend = 0;
                     continue;
                 }
                 break;
             }
-            osSendMesg(dm->acsQueue, NULL, 0);
-            if (mb->piHandle->transferInfo.blockNum == 1) {
+            osSendMesg(devMgr->acsQueue, NULL, 0);
+            if (ioMsg->piHandle->transferInfo.blockNum == 1) {
                 func_8024A8F0();
             }
         } else {
-            switch (mb->hdr.type) {
+            switch (ioMsg->hdr.type) {
             case 11:
-                osRecvMesg(dm->acsQueue, &dummy, 1);
-                ret = dm->dma(0, mb->devAddr, mb->dramAddr, mb->size);
+                osRecvMesg(devMgr->acsQueue, &acsMsg, 1);
+                result = devMgr->dma(0, ioMsg->devAddr, ioMsg->dramAddr, ioMsg->size);
                 break;
             case 12:
-                osRecvMesg(dm->acsQueue, &dummy, 1);
-                ret = dm->dma(1, mb->devAddr, mb->dramAddr, mb->size);
+                osRecvMesg(devMgr->acsQueue, &acsMsg, 1);
+                result = devMgr->dma(1, ioMsg->devAddr, ioMsg->dramAddr, ioMsg->size);
                 break;
             case 15:
-                osRecvMesg(dm->acsQueue, &dummy, 1);
-                ret = dm->edma(mb->piHandle, 0, mb->devAddr, mb->dramAddr, mb->size);
+                osRecvMesg(devMgr->acsQueue, &acsMsg, 1);
+                result = devMgr->edma(ioMsg->piHandle, 0, ioMsg->devAddr, ioMsg->dramAddr, ioMsg->size);
                 break;
             case 16:
-                osRecvMesg(dm->acsQueue, &dummy, 1);
-                ret = dm->edma(mb->piHandle, 1, mb->devAddr, mb->dramAddr, mb->size);
+                osRecvMesg(devMgr->acsQueue, &acsMsg, 1);
+                result = devMgr->edma(ioMsg->piHandle, 1, ioMsg->devAddr, ioMsg->dramAddr, ioMsg->size);
                 break;
             case 10:
-                osSendMesg(mb->hdr.retQueue, mb, 0);
-                ret = -1;
+                osSendMesg(ioMsg->hdr.retQueue, ioMsg, 0);
+                result = -1;
                 break;
             default:
-                ret = -1;
+                result = -1;
                 break;
             }
-            if (ret == 0) {
-                osRecvMesg(dm->evtQueue, &em, 1);
-                osSendMesg(mb->hdr.retQueue, mb, 0);
-                osSendMesg(dm->acsQueue, NULL, 0);
+            if (result == 0) {
+                osRecvMesg(devMgr->evtQueue, &evtMsg, 1);
+                osSendMesg(ioMsg->hdr.retQueue, ioMsg, 0);
+                osSendMesg(devMgr->acsQueue, NULL, 0);
             }
         }
     }

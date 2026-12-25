@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80275134;
+extern M2C_UNK gSelectorFloatTable;
 
-/* Reads the float at [row][col] of the table at D_80275134 (rows are 0x1C bytes, i.e. seven floats). */ /* Reads the float at [row][col] of the 7-float-row table at D_80275134 (rows are 0x1C bytes, columns 4 bytes). */ f32 getSelectorTableFloat(s32 row, s32 col) {
-    return *((f32 *)((s8 *)&D_80275134 + ((row * 0x1C) + (col * 4))));
+/* Reads the float at [row][col] of the table at gSelectorFloatTable (rows are 0x1C bytes, i.e. seven floats). */ /* Reads the float at [row][col] of the 7-float-row table at gSelectorFloatTable (rows are 0x1C bytes, columns 4 bytes). */ f32 getSelectorTableFloat(s32 row, s32 col) {
+    return *((f32 *)((s8 *)&gSelectorFloatTable + ((row * 0x1C) + (col * 4))));
 }

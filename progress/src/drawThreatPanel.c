@@ -21,14 +21,14 @@ void uvGfxStateSetFlags(s32);
 void uvGfxStateClearFlags(s32);
 void drawCenteredTextPair(void *, char *, s32);
 s32 textCenteredX(void *, s32, s32);
-extern char sThreatLabel[];
+extern char sThreatPanelLabel[];
 extern char D_803235A0[];
 extern char D_803235A4[];
 
 /* Draws the THREAT readout on the HUD: a quad plus the label and two green values whose alpha fades with hud's 0x12C value. */ /* Draws the THREAT panel: a green-outlined box with two fading threat values and the label, using the HUD state in hud. */ void drawThreatPanel(void *hud) {
     s32 alpha;
 
-    drawCenteredTextPair(hud, sThreatLabel, M2C_FIELD(hud, s32 *, 0x10));
+    drawCenteredTextPair(hud, sThreatPanelLabel, M2C_FIELD(hud, s32 *, 0x10));
     uvGfxStateClearFlags(0x400000);
     uvVtxSavePos();
     geomVtxRecAppend(0xE3, 0x1B, 0, 0, 0, 0, 0x30, 0, 0xFF);

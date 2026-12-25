@@ -17,7 +17,7 @@ M2C_UNK startSoundEmitter(s32, s32, M2C_UNK, s32, s32); /* extern */
 M2C_UNK setEmitterVolumeIfValid(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK setMixerChannelGain(s32, s32, M2C_UNK);           /* extern */
 s32 sumVarArgs(M2C_UNK, M2C_UNK);                /* extern */
-extern M2C_UNK sDoorTaxiSoundOnMsg;
+extern M2C_UNK sStrDoorTaxiSoundOn;
 extern s32 gSlotBase;
 
 /* Logs and starts the taxi door sound (id 0x29) on the slot's emitter, with pitch 0.7 and gain 0.6. */ void startDoorTaxiSound(s32 taxi) {
@@ -29,7 +29,7 @@ extern s32 gSlotBase;
     s32 emitterArg;
 
     sp2C = gSlotBase;
-    debugPrintf(&sDoorTaxiSoundOnMsg);
+    debugPrintf(&sStrDoorTaxiSoundOn);
     emitterArg = sumVarArgs(0x1388, 0);
     emitter = sp2C + 0x8F4;
     emitterState = taxi + 0x324;

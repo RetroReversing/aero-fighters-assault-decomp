@@ -27,7 +27,8 @@ s16 func_802344CC(s32 spriteId);
 extern u8 D_8032AA80;
 }
 
-extern "C" void func_802ED694(ResultPanel *self) {
+/* Draws the bonus-tally result panel: the label and value sprites for the current result screen mode, with value sprites hidden or shown by the panel's step and flags. */
+extern "C" void drawResultPanel(ResultPanel *self) {
     applySpriteProps(self->label0, 9, 0x13, 0xB, 1, 2, 0x7D, func_802344CC(self->baseSprite) + 0x5F, 0);
     applySpriteProps(self->label1, 9, 0x13, 0xB, 1, 2, 0x96, func_802344CC(self->baseSprite) + 0x5F, 0);
     applySpriteProps(self->label2, 9, 0x13, 0xB, 1, 2, 0xAF, func_802344CC(self->baseSprite) + 0x5F, 0);

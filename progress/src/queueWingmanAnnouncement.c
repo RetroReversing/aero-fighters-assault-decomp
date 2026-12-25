@@ -1,4 +1,3 @@
-
 s32 getObjectSlot(void *, s32);
 s32 isVehicleFlagClear(void *);
 void queueStartAnims(void *);
@@ -30,44 +29,45 @@ typedef struct Self { u8 pad0[0x14]; s32 f14; u8 pad18[0xD8 - 0x18]; Veh *fD8; u
 s32 updateVehicleShiftState(Mgr *, Self *);
 extern Mgr *gVehicleManager;
 
-s32 func_80319E80(Self *arg0) {
+/* Queues the callout for a wingman that has changed state while the player's target is in view. Returns 1 when one was queued. */
+s32 queueWingmanAnnouncement(Self *self) {
     s32 i;
     s32 j;
     s32 n;
     Veh *v;
-    s32 word; /* the wingman's state, then the wingman itself */
+    s32 wingmanState; /* the wingman's state, then the wingman itself */
     s32 state;
 
-    if ((arg0->f14 == 1) || (arg0->f14 == 3)) {
+    if ((self->f14 == 1) || (self->f14 == 3)) {
         return 0;
     }
-    if (arg0->f19B != 0) {
+    if (self->f19B != 0) {
         return 0;
     }
     for (i = 0; i < gVehicleManager->n1; i++) {
         if ((gVehicleManager->list1[i] != NULL) && (getVehicleActive(gVehicleManager->list1[i]) != 0) && (isVehicleFlagClear(gVehicleManager->list1[i]) != 0)) {
             for (j = 0; j < (n = gVehicleManager->n2); j++) {
                 v = gVehicleManager->list2[j];
-                if (v != arg0->fD8) {
+                if (v != self->fD8) {
                     continue;
                 }
                 if ((v != NULL) && (getVehicleActive(v) != 0) && (isVehicleFlagClear(gVehicleManager->list2[j]) != 0)) {
                     state = getVehicleState(getObjectSlot(gVehicleManager, 1));
-                    word = gVehicleManager->list1[i]->state;
-                    if (state != word) {
-                        switch (word) {
+                    wingmanState = gVehicleManager->list1[i]->state;
+                    if (state != wingmanState) {
+                        switch (wingmanState) {
                         case 3:
                             if (D_8032B724 == 0) {
-                                if (updateVehicleShiftState(gVehicleManager, arg0) != 0) {
+                                if (updateVehicleShiftState(gVehicleManager, self) != 0) {
                                     if (getDefeatedFlag(gVehicleManager->list1[i]) == 0) {
-                                        word = (s32) gVehicleManager->list1[i];
-                                        if (((Veh *) word)->a0 != 0) {
+                                        wingmanState = (s32) gVehicleManager->list1[i];
+                                        if (((Veh *) wingmanState)->a0 != 0) {
                                             queueStartAnims(gVehicleManager->list1[i]);
-                                        } else if (((Veh *) word)->a1 != 0) {
+                                        } else if (((Veh *) wingmanState)->a1 != 0) {
                                             queueStartAnimsOnce(gVehicleManager->list1[i]);
-                                        } else if (((Veh *) word)->a2 != 0) {
+                                        } else if (((Veh *) wingmanState)->a2 != 0) {
                                             queueStartAnimsAlt(gVehicleManager->list1[i]);
-                                        } else if (((Veh *) word)->a3 != 0) {
+                                        } else if (((Veh *) wingmanState)->a3 != 0) {
                                             queueStartAnimsAlt2(gVehicleManager->list1[i]);
                                         }
                                     }
@@ -89,7 +89,7 @@ s32 func_80319E80(Self *arg0) {
                             break;
                         case 1:
                             if (D_8032B72C == 0) {
-                                if (updateVehicleShiftState(gVehicleManager, arg0) != 0) {
+                                if (updateVehicleShiftState(gVehicleManager, self) != 0) {
                                     if (getDefeatedFlag(gVehicleManager->list1[i]) == 0) {
                                         animQueueBegin(gVehicleManager->anim);
                                         queueAnimClip(gVehicleManager->anim, 0x51, 0.05f, 1.0f);

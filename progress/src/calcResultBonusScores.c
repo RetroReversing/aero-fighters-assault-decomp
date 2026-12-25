@@ -128,7 +128,7 @@ typedef struct { s32 v; } One;
 #define r ((Rec_func_802EA078_temp_a0_2 *) temp_a0_2)
 #define r2 ((Rec_func_802EA078_temp_a0_3 *) temp_a0_3)
 #define g2 ((Rec_func_802EA078_temp_a2 *) temp_a2)
-s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8, s32 arg9) {
+/* Works out the end-of-stage bonus scores for each result category, stores them in the output slots, and returns flags for which bonuses were earned. */ s32 calcResultBonusScores(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *totalScore, s32 *extraBonus, s32 *arg8, s32 statIndex) {
     s32 flags;
     s32 pad50;
     s32 mode;
@@ -146,32 +146,32 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
     o->mA0 = 0;
     mode = sGameMode;
     if (mode != 0xE) {
-        *arg7 = 0;
+        *extraBonus = 0;
         o->mE8 = 0U;
-        sp44 = getStatMax(arg9);
-        *arg1 = (s32) ((getStatCurrent(arg9) * 100.0f) / sp44) * 0x1F4;
+        sp44 = getStatMax(statIndex);
+        *arg1 = (s32) ((getStatCurrent(statIndex) * 100.0f) / sp44) * 0x1F4;
         if (*arg1 < 0) {
             *arg1 = 0;
         }
-        sp44 = getStatMax(arg9);
-        if (getStatCurrent(arg9) == sp44) {
-            *arg7 += 0x186A0;
+        sp44 = getStatMax(statIndex);
+        if (getStatCurrent(statIndex) == sp44) {
+            *extraBonus += 0x186A0;
             flags = 1;
         }
-        *arg3 = getObjSubField18C(arg9) * 0x2710;
+        *arg3 = getObjSubField18C(statIndex) * 0x2710;
         if (*arg3 > 0x4E20) {
             *arg3 = 0x4E20;
         }
-        if (getObjSubField18C(arg9) == 2) {
-            *arg7 += 0x9C40;
+        if (getObjSubField18C(statIndex) == 2) {
+            *extraBonus += 0x9C40;
             flags |= 4;
         }
-        *arg2 = readSubObjField18C(arg9) * 0x3E8;
+        *arg2 = readSubObjField18C(statIndex) * 0x3E8;
         if (*arg2 > 0x2710) {
             *arg2 = 0x2710;
         }
-        if (readSubObjField18C(arg9) == 0xA) {
-            *arg7 += 0x4E20;
+        if (readSubObjField18C(statIndex) == 0xA) {
+            *extraBonus += 0x4E20;
             flags |= 2;
         }
         *arg5 = (s32) o->m170 * 0x64;
@@ -198,7 +198,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
         if ((sGameMode != 0xB) && (sGameMode != 8) && (sGameMode != 0xD) && (sGameMode != 0xA) && (sGameMode != 7)) {
             if ((s32) o->mE8 >= 3) {
                 o->mF8 = 0x493E0;
-                *arg7 += 0x493E0;
+                *extraBonus += 0x493E0;
                 flags |= 8;
             }
         } else {
@@ -209,10 +209,10 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
         if ((sGameMode == 0xB) || (sGameMode == 8) || (sGameMode == 0xA) || (sGameMode == 0xD) || (sGameMode == 7)) {
             *arg4 = 0;
         }
-        *arg6 = *arg4 + *arg1 + *arg2 + *arg3 + *arg5;
+        *totalScore = *arg4 + *arg1 + *arg2 + *arg3 + *arg5;
         temp_a0_2 = D_80328244 + 0x8B4;
         if ((r->mC == 3) && (r->m10 == 1)) {
-            *arg7 += 0x3A980;
+            *extraBonus += 0x3A980;
         }
         if ((r->mC == 3) && (r->m10 == 1)) {
             o->mEC = 0x3A980;
@@ -222,19 +222,19 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
         }
         if ((r->m8 >= G->mC) && (r->m4 >= G->m8)) {
             o->mF0 = ((G->m8 * 0x3E8) + (G->mC * 0x2710)) * 2;
-            *arg7 += ((G->m8 * 0x3E8) + (G->mC * 0x2710)) * 2;
+            *extraBonus += ((G->m8 * 0x3E8) + (G->mC * 0x2710)) * 2;
             flags |= 0x200;
         } else {
             o->mF0 = 0;
         }
         if (r->m18 == G->m6C38) {
             o->mF4 = G->m6C38 * 0x186A0;
-            *arg7 += G->m6C38 * 0x186A0;
+            *extraBonus += G->m6C38 * 0x186A0;
             flags |= 0x10;
         }
         if ((o->m1D8 == 0) && (sGameMode == 8)) {
             flags |= 0x80;
-            *arg7 += G->m6C38 * 0x186A0;
+            *extraBonus += G->m6C38 * 0x186A0;
             o->mF4 = (s32) (G->m6C38 * 0x186A0);
         }
         *arg8 = r->m24 * 0x3E8;
@@ -243,7 +243,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             if (getStatCurrent(G->m6F00) == sp44) {
                 flags |= 0x40;
                 o->mFC = 0x186A0;
-                *arg7 += 0x186A0;
+                *extraBonus += 0x186A0;
             } else {
                 o->mFC = 0;
             }
@@ -251,9 +251,9 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             o->mFC = 0;
         }
         if (sGameMode == 9) {
-            *arg6 = o->m134 + o->m138 + o->m13C + o->m140 + o->m144;
+            *totalScore = o->m134 + o->m138 + o->m13C + o->m140 + o->m144;
             o->m1D0 = 0;
-            *arg7 = 0;
+            *extraBonus = 0;
             o->mEC = 0;
             o->mF0 = 0;
             o->mF8 = 0;
@@ -264,25 +264,25 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             o->m104 = 0;
         }
     } else if (o->m1BC == 7) {
-        *arg7 = 0;
-        sp44 = getStatMax(arg9);
-        *arg1 = (s32) ((getStatCurrent(arg9) * 100.0f) / sp44) * 0x1F4;
+        *extraBonus = 0;
+        sp44 = getStatMax(statIndex);
+        *arg1 = (s32) ((getStatCurrent(statIndex) * 100.0f) / sp44) * 0x1F4;
         if (*arg1 < 0) {
             *arg1 = 0;
         }
-        sp44 = getStatMax(arg9);
-        if (getStatCurrent(arg9) == sp44) {
-            *arg7 += 0x186A0;
+        sp44 = getStatMax(statIndex);
+        if (getStatCurrent(statIndex) == sp44) {
+            *extraBonus += 0x186A0;
             flags = 1;
         }
-        *arg3 = getObjSubField18C(arg9) * 0x2710;
-        if (getObjSubField18C(arg9) == 2) {
-            *arg7 += 0x9C40;
+        *arg3 = getObjSubField18C(statIndex) * 0x2710;
+        if (getObjSubField18C(statIndex) == 2) {
+            *extraBonus += 0x9C40;
             flags |= 4;
         }
-        *arg2 = readSubObjField18C(arg9) * 0x3E8;
-        if (readSubObjField18C(arg9) == 0xA) {
-            *arg7 += 0x4E20;
+        *arg2 = readSubObjField18C(statIndex) * 0x3E8;
+        if (readSubObjField18C(statIndex) == 0xA) {
+            *extraBonus += 0x4E20;
             flags |= 2;
         }
         *arg5 = (s32) (G->m32AC - getSlotBaseFloat(D_80328244)) * 0x64;
@@ -291,61 +291,61 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
         }
         o->m1CC = calcRecordScore(arg0, D_80328244 + 0x8B4);
         o->mA0 = o->m1CC;
-        *arg6 = *arg1 + *arg2 + *arg3 + *arg5;
+        *totalScore = *arg1 + *arg2 + *arg3 + *arg5;
         temp_a0_2 = D_80328244 + 0x8B4;
         if ((r->m10 != 0) && (r->mC == 3)) {
-            *arg7 += 0x3A980;
+            *extraBonus += 0x3A980;
         }
         if ((r->m4 + r->m8) == (G->mC + G->m8)) {
-            *arg7 += ((G->m8 * 0x3E8) + (G->mC * 0x2710)) * 2;
+            *extraBonus += ((G->m8 * 0x3E8) + (G->mC * 0x2710)) * 2;
         }
         if (r->m18 == G->m6C38) {
-            *arg7 += G->m6C38 * 0x7D0;
+            *extraBonus += G->m6C38 * 0x7D0;
         }
     } else {
-        *arg7 = 0;
+        *extraBonus = 0;
         *arg5 = (s32) (G->m32AC - getSlotBaseFloat(D_80328244)) * 0x64;
         if (*arg5 < 0) {
             *arg5 = 0;
         }
-        *arg3 = getObjSubField18C(arg9) * 0x2710;
+        *arg3 = getObjSubField18C(statIndex) * 0x2710;
         if (mode == 0xE) {
             if ((o->m1BC != 6) && (o->m1BC != 7)) {
                 *arg5 = 0;
             }
         }
         if (o->m1BC == 6) {
-            if (getObjSubField18C(arg9) == 2) {
-                *arg7 += 0x9C40;
+            if (getObjSubField18C(statIndex) == 2) {
+                *extraBonus += 0x9C40;
                 flags = 4;
             }
-            *arg2 = readSubObjField18C(arg9) * 0x3E8;
-            if (readSubObjField18C(arg9) == 0xA) {
-                *arg7 += 0x4E20;
+            *arg2 = readSubObjField18C(statIndex) * 0x3E8;
+            if (readSubObjField18C(statIndex) == 0xA) {
+                *extraBonus += 0x4E20;
                 flags |= 2;
             }
             o->m1C0 = o->m1C8;
             if (o->m1C8 == 0x32) {
                 flags |= 1;
                 o->m1C4 = 0x186A0;
-                *arg7 += 0x186A0;
+                *extraBonus += 0x186A0;
             } else {
                 o->m1C4 = 0;
             }
-            *arg6 = o->m1C8 * 0x3E8 + V(arg5) + V(arg2) + V(arg3);
+            *totalScore = o->m1C8 * 0x3E8 + V(arg5) + V(arg2) + V(arg3);
             *arg8 = 0;
         } else {
             o->m1D0 = 0;
-            *arg7 = 0;
+            *extraBonus = 0;
             o->m1DC = 0;
             o->m1E0 = 0;
-            *arg3 = getObjSubField18C(arg9) * 0x2710;
-            *arg2 = readSubObjField18C(arg9) * 0x3E8;
-            if (getObjSubField18C(arg9) == 2) {
+            *arg3 = getObjSubField18C(statIndex) * 0x2710;
+            *arg2 = readSubObjField18C(statIndex) * 0x3E8;
+            if (getObjSubField18C(statIndex) == 2) {
                 o->m1D0 = (s32) (o->m1D0 + 0x9C40);
                 flags = 8;
             }
-            if (readSubObjField18C(arg9) == 0xA) {
+            if (readSubObjField18C(statIndex) == 0xA) {
                 o->m1D0 = (s32) (o->m1D0 + 0x4E20);
                 flags |= 4;
             }
@@ -409,7 +409,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             } else {
                 o->m1C0 = G->m8B8 * 0x3E8U;
             }
-            debugPrintf(&D_80328248, *arg6);
+            debugPrintf(&D_80328248, *totalScore);
             debugPrintf(&D_80328254, o->m1E0);
             debugPrintf(&D_80328260, o->m1DC);
             debugPrintf(&D_8032826C, *arg5);
@@ -418,7 +418,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             debugPrintf(&D_80328290, *arg8);
             debugPrintf(&D_803282A0, o->m1D0);
             debugPrintf(&D_803282A8, o->m1C0);
-            *arg6 = o->m1E0 + o->m1DC + V(arg5) + V(arg2) + V(arg3) + V(arg8) + o->m1C0;
+            *totalScore = o->m1E0 + o->m1DC + V(arg5) + V(arg2) + V(arg3) + V(arg8) + o->m1C0;
         }
     }
     return flags;

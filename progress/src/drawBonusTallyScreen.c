@@ -19,7 +19,7 @@ M2C_UNK setTextRgba(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, M2C_UNK, M2C_UNK *);     /* extern */
 s32 strLen(M2C_UNK *);                       /* extern */
 M2C_UNK formatText(M2C_UNK *, M2C_UNK *, s32);   /* extern */
-M2C_UNK func_802ED694(void *);                      /* extern */
+M2C_UNK drawResultPanel(void *);                      /* extern */
 M2C_UNK drawMissionResultPanel(void *);                      /* extern */
 void drawBannerQuad(void);                            /* extern */
 M2C_UNK tickSoundEmitter(void *, s32 *);               /* extern */
@@ -162,5 +162,5 @@ typedef Rec_func_802F2CE4_arg0 R;
     setTextFontIndex(0);
     setTextScale(0.9f, 0.9f);
     drawTextAt(0x28, 0x26, &D_80328760);
-    func_802ED694(tally);
+    drawResultPanel(tally);
 } }

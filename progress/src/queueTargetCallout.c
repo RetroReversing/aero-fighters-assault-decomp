@@ -31,24 +31,25 @@ extern u8 D_8032B71C;
 extern u8 D_8032B720;
 extern VehicleManager *gVehicleManager;
 
-s32 func_80319AA8(Vehicle *arg0) {
+/* Queues a callout for a wingman whose state has changed while it is aimed at the current target. Returns 1 when one was queued. */
+s32 queueTargetCallout(Vehicle *vehicle) {
     s32 i;
     s32 j;
     s32 n; /* the enemy count, then the wingman's state */
     s32 state;
     Vehicle *enemy;
 
-    if ((arg0->kind == 1) || (arg0->kind == 3)) {
+    if ((vehicle->kind == 1) || (vehicle->kind == 3)) {
         return 0;
     }
-    if (arg0->defeated != 0) {
+    if (vehicle->defeated != 0) {
         return 0;
     }
     for (i = 0; i < gVehicleManager->wingmanCount; i++) {
         if ((gVehicleManager->wingmen[i] != NULL) && (getVehicleActive(gVehicleManager->wingmen[i]) != 0) && (isVehicleFlagClear(gVehicleManager->wingmen[i]) != 0)) {
             for (j = 0; j < (n = gVehicleManager->enemyCount); j++) {
                 enemy = gVehicleManager->enemies[j];
-                if (enemy != arg0->target) {
+                if (enemy != vehicle->target) {
                     continue;
                 }
                 if ((enemy != NULL) && (getVehicleActive(enemy) != 0) && (isVehicleFlagClear(gVehicleManager->enemies[j]) != 0)) {

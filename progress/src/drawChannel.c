@@ -66,7 +66,8 @@ extern s32 gPendingEntryCountB;
 #define GFX(a, b) { GfxCmd *g = gDisplayListPtr++; g->w0 = (a); g->w1 = (b); }
 #define ABS_F(x) ((x) > 0.0f ? (x) : -(x))
 
-void func_80205FA0(s32 chanIdx) {
+/* Draws one render channel: sets up the RDP state, draws the terrain and pending entries (split around the fade depth while fading), then the fog strip, sprites and camera entities. */
+void drawChannel(s32 chanIdx) {
     Chan *chan;
     Terra *terra;
  s32 faded;

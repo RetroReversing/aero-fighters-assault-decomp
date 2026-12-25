@@ -2,12 +2,12 @@ void *systemHeapMalloc(s32);
 void *initObjectBase(void *);
 s32 initActorSubObject(void *);
 s32 initSubObjectSlot(void *);
-extern s32 turretPartVtable;
+extern s32 sTurretPartVtbl;
 
 /* Initializes a turret part (allocating it if NULL): object base, turret vtable and its three sub-object slots; returns the part. */ void *createTurretPart(void *part) {
     if ((part != NULL) || ((part = systemHeapMalloc(0x820)) != NULL)) {
         initObjectBase(part);
-        *((s32 **)((char *)part + 0x1A0)) = &turretPartVtable;
+        *((s32 **)((char *)part + 0x1A0)) = &sTurretPartVtbl;
         initActorSubObject((char *)part + 0x1A4);
         initSubObjectSlot((char *)part + 0x364);
         initSubObjectSlot((char *)part + 0x4F8);

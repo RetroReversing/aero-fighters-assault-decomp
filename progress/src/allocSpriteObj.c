@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 s32 allocAligned8(M2C_UNK);                         /* extern */
 M2C_UNK faultAssert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK initSpriteBlock(s32);                         /* extern */
-extern M2C_UNK sAllocAssert2Expr;
-extern M2C_UNK sAllocAssert2File;
+extern M2C_UNK sAllocSpriteAssertExpr;
+extern M2C_UNK sAllocSpriteAssertFile;
 extern s32 gPoolBytesUsed;
 
 /* Allocates a 0x168-byte sprite object into *outObj, asserts on failure, initializes it, and adds its size to gPoolBytesUsed. */ void allocSpriteObj(s32 *outObj) {
@@ -27,7 +27,7 @@ extern s32 gPoolBytesUsed;
     newObj = allocAligned8(0x168);
     *outObj = newObj;
     if (newObj == 0) {
-        faultAssert(&sAllocAssert2Expr, &sAllocAssert2File, 0x2E);
+        faultAssert(&sAllocSpriteAssertExpr, &sAllocSpriteAssertFile, 0x2E);
     }
     obj = *outObj;
     if (obj != 0) {

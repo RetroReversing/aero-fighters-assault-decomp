@@ -32,7 +32,7 @@ f32 getSlotBaseFloat(void *);
 void mtxTranslateBy(f32 *, f32, f32, f32);
 extern void *gSlotBase;
 
-void func_802DF5EC(Enemy *this) {
+void updateEnemySearchStep(Enemy *enemy) {
     f32 mtx[16];
     f32 lowMtx[16];
     f32 speed;
@@ -51,10 +51,10 @@ void func_802DF5EC(Enemy *this) {
     VTable *vt;
 
     now = getSlotBaseFloat(gSlotBase);
-    speed = getObjFloat10(this->actor);
+    speed = getObjFloat10(enemy->actor);
     minSpeed = speed * 3.597f;
-    maxSpeed = getObjFloatA0(this->actor) * 3.597f;
-    maxLoad = getObjFloat94(this->actor);
+    maxSpeed = getObjFloatA0(enemy->actor) * 3.597f;
+    maxLoad = getObjFloat94(enemy->actor);
     if (minSpeed < maxSpeed) {
         load = (minSpeed - 100.0f) / (maxSpeed - 100.0f) * (maxLoad - 1.0f) + 1.0f;
     } else {
@@ -63,86 +63,86 @@ void func_802DF5EC(Enemy *this) {
     radius = f32Sqrt(load * load - 1.0f) * 9.8f;
     scale = speed / radius;
     rangeY = rangeX = 1.0f / scale;
-    actor = this->actor;
+    actor = enemy->actor;
     vt = actor->vtable;
     vt->getMatrix(vt->matrixAdjust + (s32) actor, mtx);
-    actor = this->actor;
+    actor = enemy->actor;
     vt = actor->vtable;
     vt->getMatrix(vt->matrixAdjust + (s32) actor, lowMtx);
     mtxTranslateBy(lowMtx, 0.0f, 30.0f, -30.0f);
-    switch (this->searchStep) {
+    switch (enemy->searchStep) {
     case 1:
         rotX = 0.0f;
         rotY = rangeY;
-        if (checkVehicleVisible(this, mtx, rotX, rotY) && checkVehicleVisible(this, lowMtx, rotX, rotY)) {
-            this->foundPath = 1;
-            this->searchEnd = now + 1.0f;
+        if (checkVehicleVisible(enemy, mtx, rotX, rotY) && checkVehicleVisible(enemy, lowMtx, rotX, rotY)) {
+            enemy->foundPath = 1;
+            enemy->searchEnd = now + 1.0f;
         } else {
             rotY = -rangeY;
-            if (checkVehicleVisible(this, mtx, rotX, rotY) && checkVehicleVisible(this, lowMtx, rotX, rotY)) {
-                this->foundPath = 1;
-                this->searchEnd = now + 1.0f;
+            if (checkVehicleVisible(enemy, mtx, rotX, rotY) && checkVehicleVisible(enemy, lowMtx, rotX, rotY)) {
+                enemy->foundPath = 1;
+                enemy->searchEnd = now + 1.0f;
             }
         }
-        if (!this->foundPath) {
-            this->searchStep++;
+        if (!enemy->foundPath) {
+            enemy->searchStep++;
         }
         break;
     case 2:
         rotY = 0.0f;
         rotX = rangeX;
-        if (checkVehicleVisible(this, mtx, rotX, rotY) && checkVehicleVisible(this, lowMtx, rotX, rotY)) {
-            this->foundPath = 1;
-            this->searchEnd = now + 1.0f;
+        if (checkVehicleVisible(enemy, mtx, rotX, rotY) && checkVehicleVisible(enemy, lowMtx, rotX, rotY)) {
+            enemy->foundPath = 1;
+            enemy->searchEnd = now + 1.0f;
         } else {
             rotX = -rangeX;
-            if (checkVehicleVisible(this, mtx, rotX, rotY) && checkVehicleVisible(this, lowMtx, rotX, rotY)) {
-                this->foundPath = 1;
-                this->searchEnd = now + 1.0f;
+            if (checkVehicleVisible(enemy, mtx, rotX, rotY) && checkVehicleVisible(enemy, lowMtx, rotX, rotY)) {
+                enemy->foundPath = 1;
+                enemy->searchEnd = now + 1.0f;
             }
         }
-        if (!this->foundPath) {
-            this->searchStep++;
+        if (!enemy->foundPath) {
+            enemy->searchStep++;
         }
         break;
     case 3:
         rotX = rangeX;
         rotY = rangeY;
-        if (checkVehicleVisible(this, mtx, rotX, rotY) && checkVehicleVisible(this, lowMtx, rotX, rotY)) {
-            this->foundPath = 1;
-            this->searchEnd = now + 1.0f;
+        if (checkVehicleVisible(enemy, mtx, rotX, rotY) && checkVehicleVisible(enemy, lowMtx, rotX, rotY)) {
+            enemy->foundPath = 1;
+            enemy->searchEnd = now + 1.0f;
         } else {
             rotY = -rangeY;
-            if (checkVehicleVisible(this, mtx, rotX, rotY) && checkVehicleVisible(this, lowMtx, rotX, rotY)) {
-                this->foundPath = 1;
-                this->searchEnd = now + 1.0f;
+            if (checkVehicleVisible(enemy, mtx, rotX, rotY) && checkVehicleVisible(enemy, lowMtx, rotX, rotY)) {
+                enemy->foundPath = 1;
+                enemy->searchEnd = now + 1.0f;
             }
         }
-        if (!this->foundPath) {
-            this->searchStep++;
+        if (!enemy->foundPath) {
+            enemy->searchStep++;
         }
         break;
     case 4:
         rotX = -rangeX;
         rotY = rangeY;
-        if (checkVehicleVisible(this, mtx, rotX, rotY) && checkVehicleVisible(this, lowMtx, rotX, rotY)) {
-            this->foundPath = 1;
-            this->searchEnd = now + 1.0f;
+        if (checkVehicleVisible(enemy, mtx, rotX, rotY) && checkVehicleVisible(enemy, lowMtx, rotX, rotY)) {
+            enemy->foundPath = 1;
+            enemy->searchEnd = now + 1.0f;
         } else {
             rotY = -rangeY;
-            if (checkVehicleVisible(this, mtx, rotX, rotY) && checkVehicleVisible(this, lowMtx, rotX, rotY)) {
-                this->foundPath = 1;
-                this->searchEnd = now + 1.0f;
+            if (checkVehicleVisible(enemy, mtx, rotX, rotY) && checkVehicleVisible(enemy, lowMtx, rotX, rotY)) {
+                enemy->foundPath = 1;
+                enemy->searchEnd = now + 1.0f;
             }
         }
-        if (!this->foundPath) {
-            this->searchStep++;
+        if (!enemy->foundPath) {
+            enemy->searchStep++;
         }
         break;
     }
-    if (this->foundPath) {
-        this->rotX = -rotX * scale;
-        this->rotY = rotY * scale;
-        this->speed = getObjFloat98(this->actor);
+    if (enemy->foundPath) {
+        enemy->rotX = -rotX * scale;
+        enemy->rotY = rotY * scale;
+        enemy->speed = getObjFloat98(enemy->actor);
     }
 }

@@ -6,7 +6,7 @@ s32 getVehicleActive(void *);
 s32 isObjField0F4Set(void *);
 s32 getObjByteF9(void *);
 extern u8 gSubCycleStarted;
-extern u8 gSubCycleDone;
+extern u8 gSubObjectCycleDone;
 
 /* Per-frame update of an actor's two sub-objects (at +0x365C and +0x4E3C): fires the primary one while its timer is below its limit, tracks the shared cycle flags and resets a sub-object that stops keeping its state. */
 void updateSubObjectPair(u8 *actor)
@@ -25,12 +25,12 @@ void updateSubObjectPair(u8 *actor)
     }
     if ((gSubCycleStarted != 0) && (getObjByteF9((actor + 0x365C)) == 1))
     {
-      gSubCycleDone = 1;
+      gSubObjectCycleDone = 1;
     }
-    if ((gSubCycleStarted != 0) && (gSubCycleDone != 0))
+    if ((gSubCycleStarted != 0) && (gSubObjectCycleDone != 0))
     {
       gSubCycleStarted = 0;
-      gSubCycleDone = 0;
+      gSubObjectCycleDone = 0;
     }
     if (!(updateVehicleCombat((actor + 0x365C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0))) & 0xFF))
     {

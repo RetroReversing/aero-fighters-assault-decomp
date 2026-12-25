@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80205FA0();
+s32 drawChannel();
 s32 uvSysPropsCheckCapacity();
 extern char chanCount[];
 
 /* Draws the channel record at chanIndex, but only when the index is within the CHAN_NCHANS capacity. */ void drawChanIfInRange(s32 chanIndex) {
     if (uvSysPropsCheckCapacity(chanIndex, "CHAN_NCHANS", chanCount) == 0) {
-        func_80205FA0(chanIndex);
+        drawChannel(chanIndex);
     }
 }

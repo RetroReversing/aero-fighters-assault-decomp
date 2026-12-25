@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 s32 uvDobjFreeId();
 s32 systemHeapFree();
 s32 destroySubObjBlockCore();
-extern char gDobjObjectVtable[];
+extern char sDobjObjVtbl[];
 
 /* Destroys an object: frees its dobj id when state is 2, resets its vtable, runs the base destroy, and frees the block when freeFlags bit 0 is set. */ void destroyDobjObject(void *obj, s32 freeFlags) {
     s16 state;
 
     if (obj != NULL) {
         state = M2C_FIELD(obj, s16 *, 0x80);
-        M2C_FIELD(obj, s32 **, 0x7C) = gDobjObjectVtable;
+        M2C_FIELD(obj, s32 **, 0x7C) = sDobjObjVtbl;
         if ((state != 1) && (state == 2)) {
             uvDobjFreeId(M2C_FIELD(obj, s32 *, 4));
         }

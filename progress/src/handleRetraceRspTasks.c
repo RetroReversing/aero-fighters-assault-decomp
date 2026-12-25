@@ -31,7 +31,7 @@ extern s32 gRspTaskBusy;
 extern s32 gRspLogRingValid;
 extern char gSysCtx[];
 extern char sSchedIntrQueue[];
-extern char D_80281290[];
+extern char gRspTaskMsgQueue[];
 
 /* Retrace-time RSP task handler: checks for RSP and RDP timeouts, collects finished task messages, then runs or yields the pending gfx or audio task and forwards the message list. */
 void handleRetraceRspTasks(void) {
@@ -74,7 +74,7 @@ void handleRetraceRspTasks(void) {
             advanceRspLog();
             gRspTaskSlotOffset ^= 1;
         }
-        while (osRecvMesg(D_80281290, &taskMsg, 0) != -1) {
+        while (osRecvMesg(gRspTaskMsgQueue, &taskMsg, 0) != -1) {
             if (taskMsg == NULL) {
                 debugPrintf(sUvScReceivedTaskZeroMsg);
                 break;

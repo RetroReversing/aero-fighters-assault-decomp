@@ -2,7 +2,7 @@ void *getAuxSlot(s32, s32);
 s32 setSlotPoolEntry(s32, s32, void *);
 s32 setSubObjectLink(void *);
 void setObjFlags(void *, s32);
-void func_80311B70(void *, s32);
+void initTrainBossVariant(void *, s32);
 
 /* Sets up the aux slot and sub-object of an enemy object: sets its flags, links it and registers it in the slot pool. */
 void initEnemyAuxObjects(void *obj) {
@@ -16,7 +16,7 @@ void initEnemyAuxObjects(void *obj) {
     setSubObjectLink(aux);
     slot = (u8 *)obj + 0x70;
     aux = slot;
-    func_80311B70(slot, *(s32 *)((s8 *)obj + 0x3F8));
+    initTrainBossVariant(slot, *(s32 *)((s8 *)obj + 0x3F8));
     setSlotPoolEntry(*(s32 *)((s8 *)obj + 0x14), 0, slot);
     *(s16 *)((s8 *)obj + 0x400) = 0;
 }

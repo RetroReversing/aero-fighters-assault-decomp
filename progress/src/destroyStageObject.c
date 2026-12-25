@@ -22,12 +22,12 @@ M2C_UNK SystemHeap_RunBlockFunc1Reverse(void *, M2C_UNK, M2C_UNK, M2C_UNK *, s32
 M2C_UNK destroyPoolObject(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyCompositeObject(void *, M2C_UNK);             /* extern */
 M2C_UNK destroyBaseObj(void *, M2C_UNK);             /* extern */
-extern M2C_UNK stageObjectVtable;
+extern M2C_UNK sStageObjVtbl;
 extern M2C_UNK destroyStageObjBlock;
 
 /* Tears down a large stage object: resets its vtable, runs the block destructor over its array, destroys the sub-objects at +0x70, +0x152C and +0xE80, and frees the block when flags bit 0 is set. */ void destroyStageObject(u8 *obj, s32 flags) {
     if (obj != NULL) {
-        M2C_FIELD(obj, M2C_UNK **, 0x6C) = &stageObjectVtable;
+        M2C_FIELD(obj, M2C_UNK **, 0x6C) = &sStageObjVtbl;
         SystemHeap_RunBlockFunc1Reverse(obj + 0x2A58, 8, 0x618, &destroyStageObjBlock, 0, 0);
         destroyObject(obj + 0x152C, 2);
         destroyPoolObject(obj + 0xE80, 2);
