@@ -35,7 +35,7 @@ M2C_UNK func_802B6664(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_802B76F4(void *, f32);                 /* extern */
 void func_802B7B80(void *, s32, s32);            /* extern */
 M2C_UNK drawTargetMarkers(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_802BAE3C(void *, s32);                 /* extern */
+M2C_UNK drawRadarContacts(void *, s32);                 /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK); /* extern */
 s32 readSubObjField18C(void *);                          /* extern */
 s32 getObjSubField18C(void *);                          /* extern */
@@ -79,7 +79,7 @@ M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
         func_802B5A88(hud, targetValue, getVehicleRoll(M2C_FIELD(hud, M2C_UNK **, 4)));
         func_802B76F4(hud, updateTargetLink(M2C_FIELD(hud, M2C_UNK **, 4)) * 2);
         func_802B4848(hud, getVehicleAltitude(M2C_FIELD(hud, M2C_UNK **, 4)));
-        func_802BAE3C(hud, distOffset);
+        drawRadarContacts(hud, distOffset);
     } else {
         stopEmitterSlot(M2C_FIELD(hud, s32 *, 0) + 0x8F4, hud + 0x22C);
     }

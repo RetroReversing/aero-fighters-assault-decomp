@@ -6,7 +6,8 @@ void setObjScale(s8 *arg0, f32 arg1);
 
 s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
     s32 alive;
-    f32 k[2];
+    f32 in;
+    f32 out;
     f32 t;
     f32 x;
     f32 y;
@@ -15,8 +16,8 @@ s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
     f32 b;
     f32 a;
 
-    k[1] = 1.0f;
-    k[0] = 1.0f;
+    in = 1.0f;
+    out = 1.0f;
     alive = 1;
     t = *(f32 *)(arg0 + 0x64) * *(f32 *)(arg0 + 0x68);
     if ((t > 1.0f) | (t < 1.0f) | (t == 1.0f)) {
@@ -25,9 +26,10 @@ s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
         if (t < 0.5f) {
             x = 1.0f;
         } else {
-            x = 2 * (1.0f - t);
+            x = 2;
+            x *= 1.0f - t;
         }
-        k[0] = x;
+        out = x;
     }
     if (*(u8 *)(arg0 + 5) != 0) {
         if (t < 0.25f) {
@@ -35,7 +37,7 @@ s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
         } else {
             y = 1.0f;
         }
-        k[1] = y;
+        in = y;
     }
     if (*(u8 *)(arg0 + 6) != 0) {
         *(s16 *)(arg0 + 0xE2) = (1.0f - t) * 255.0f;
@@ -57,7 +59,7 @@ s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
     if (*(u8 *)(arg0 + 7) != 0) {
         *(s16 *)(arg0 + 0xE8) = *(f32 *)(arg0 + 0xC) * 255.0f;
     } else {
-        *(s16 *)(arg0 + 0xE8) = ((k[1] < k[0]) ? k[1] : k[0]) * 255.0f;
+        *(s16 *)(arg0 + 0xE8) = ((in < out) ? in : out) * 255.0f;
     }
     if (*(u8 *)(arg0 + 8) != 0) {
         *(f32 *)(arg0 + 0x10) = *(f32 *)(arg0 + 0x14) * arg2 + *(f32 *)(arg0 + 0x10);
