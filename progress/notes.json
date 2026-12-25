@@ -10735,15 +10735,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
  },
  {
-  "function": "func_803007C8",
-  "text": "Not matched (score 10483, 42%). Rev 9d2d87ab49a0ebfb0369 compiles. Frame 0x108. Layout worked out: three f32[12] tables: arr1 at sp 0x78..0xA4 (values 600,D58,D58,500,490,490,500,490,490,400,390,390; loop sentinel is &arr2[0]=0xA8), arr2 at 0xA8..0xD4 (0,-250,250,-500,D64,-250,500,250,D68,-250,250,0), arr3 at 0xD8..0x104 (D60,D54,D54,D5C,D50,D50,D5C,D50,D50,D6C,D70,D74). Loop: var_s1 over arr1 (u32*), var_s5 over arr2, var_s4 over arr3, each +4; var_s3 += 0x448, var_s2 += 0x448. Call-site classes: arr1 indices 1,4,7,10 -> func_8028C0CC(s2,1); 2,5,8,11 -> (s2,2). Constants used in calls: func_803096D8(64.0f,5,0), func_80318C08(s2,4.0f), func_80318C1C(s2,270.0f); the call args are lw from the tables (integer loads). Remaining diff: order of constant loads/stores (target hoists all lui/mtc1 constant loads to the top in first-use order: D50 first, then 490, -250, 250, 500, D54, D58, D5C, D60, 600, ...), and the stack save slots (fs0-fs2 via sdc1 at 0x18-0x28; s-regs 0x30-0x50). Frame also has 0x58-0x77 unused. Next step: try reordering the initializer statements to match the target's first-load sequence (D50 group first), and check whether the arrays should be declared in a different order to get 0x78/0xA8/0xD8 bases; the stack bases in the current compile differ (arr1 at 0xA4/0x84 etc.), so declaration order is the first thing to fix.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796652421.8542871,
-  "score_before": 11244,
-  "score_after": 10483,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32d49b087a1b256d69738de7b09783d1395696a35a0776fab65557c2003108ae"
- },
- {
   "function": "setTurretMountMatrix",
   "text": "Near match, not exact (score 363, 98%). Best rev cacba030fcfea553d116 (switch with 9 cases, jump table at D_80347514; func_8022A0D0 / func_802D0154 constant calls; case 5 does func-pointer call + sqrt-like func_803003A4 calls). Fixed so far: sp78[16] and sp38[16] s32 arrays (both passed by address to func_802CF9F8/func_80318350 path), the func-pointer call in case 5 is f(obj, 0, arg2) (a2 is passed through unchanged in target). Remaining differences: (1) frame 0xD0 vs target 0xC0: target arrays sit at 0x38 and 0x78 (sp30/sp34 at 0x30/0x34 directly under sp38), ours at 0x50 and 0x90, so there is an extra 0x18 of locals/spills below; reordering declarations (arrays before/after sp30/sp34) did not change it. (2) Compiler emits `move $a2,$s0` before the case-5 func-ptr call; the target uses a2 directly (no move). (3) Consequently the jump table entry for case 6 (D_80347514+0x14) is 0x80316E94 vs ROM 0x80316E8C (8 bytes too long in case 5 block). Next step: fix the frame first (try sp38/sp78 declared as struct or f32[16] with sp30/sp34 declared after them, or a 0x18 smaller block below), then the a2 move may disappear.",
   "by": "api-claude-haiku-5-5-20",
@@ -21802,14 +21793,6 @@
   "score_after": 804
  },
  {
-  "function": "func_803007C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. The machine draft has a compile error (cfe: \"Unacceptable operand of == or !=\" on comparisons of u32* with &arr1[k]/&sp... addresses, plus a broken __repair_call block), so it cannot be used as is. The table layout in the handoff (three f32[12] tables arr1/arr2/arr3, loop sentinel &arr2[0]) is the best lead. Next step: rewrite the loop cleanly with an integer index i (0..11) instead of pointer comparisons: `for (i = 0; i < 12; i++)` using arr1[i], arr2[i], arr3[i], and call func_8028C0CC(var_s2, 1) when i%3==1, 2 when i%3==2, then compare the frame size (target 0x108 per prior notes) before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695906.558132,
-  "score_before": 9393,
-  "score_after": 9393
- },
- {
   "function": "setTurretMountMatrix",
   "text": "Not matched. Current baseline rev bcbcc12e1d9d scores 363 (rechecked). Six local repair variants (record view struct, signedness, declaration order, call arity, pointer-local merge, unsigned switch) all stayed at 363 or worsened (621); the arity/cast variant (4) changed the frame. The remaining gap is the stack frame: target addiu sp,-0xC0 vs ours -0x58 (sp78 and sp38 should be arrays, per the earlier handoff, e.g. s32 sp78[16] / sp38[16]). Next step: make sp78 and sp38 s32[16] arrays (passed to func_802CF9F8 by address and to the function-pointer call with the array pointer), keep sp30/sp34 as f32, then check the frame and the case-5 operand order.",
   "by": "api-claude-haiku-5-5-20",
@@ -30270,14 +30253,6 @@
   "created_at": 1796789185.535789,
   "score_before": 804,
   "score_after": 804
- },
- {
-  "function": "func_803007C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best so far is 9393 per earlier handoff (rev 9d2d87ab49a0ebfb0369 compiled at 10483 earlier; check get_function history for the current best). The machine draft does not compile (u32* == &arr[k] comparisons). Next step: rewrite the loop as an index loop over i=0..11 with arr1[i], arr2[i], arr3[i] and the per-slot pointer arithmetic (arg0 + i*0x448), and replace the four-way pointer compares with (i % 3) tests; then fix the frame to 0x108 with the three f32[12] tables at 0x78/0xA8/0xD8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796789196.270528,
-  "score_before": 9393,
-  "score_after": 9393
  },
  {
   "function": "setTurretMountMatrix",
@@ -39713,14 +39688,6 @@
   "created_at": 1796815672.230146,
   "score_before": 804,
   "score_after": 804
- },
- {
-  "function": "func_803007C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; stopping for session capacity. The machine draft does not compile (u32* compared with &arr1[k] and __repair_call hack). Next step: rewrite as an index loop over i=0..11 with three f32 tables arr1/arr2/arr3, comparing indices (i%3) instead of pointers, and remove the __repair_call block. Check the arr2 loop sentinel against the target first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796815680.7733572,
-  "score_before": 9393,
-  "score_after": 9393
  },
  {
   "function": "setTurretMountMatrix",
@@ -51412,14 +51379,6 @@
   "score_after": 741
  },
  {
-  "function": "func_803007C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. The machine draft does not compile (pointer == comparisons against &arr1[k] in u32* and __repair_call hacks). Next step: rewrite as an index loop over i=0..11 with f32 arr1/arr2/arr3 tables, branch on i%3 (1 vs 2 mod 3 for func_8028C0CC args 1 and 2), and remove the __repair_call block. Check the arr2 loop sentinel against the original loop bound.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796844517.25405,
-  "score_before": 9393,
-  "score_after": 9393
- },
- {
   "function": "setTurretMountMatrix",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session budget nearly used. Start from the best revision (score 13, cacba030fcfea553d116 via get_candidate(base=\"saved_best\")), not this m2c draft (it has compile errors: 4-arg call to func_8022A0D0 in case 5, M2C field macros, do-while(0) wrapper). Next step: verify case 9's 9-case switch jump table at D_80347514 and the sp78/sp38 arrays passed by address to func_802CF9F8/func_80318350.",
   "by": "api-claude-haiku-5-5-20",
@@ -56621,14 +56580,6 @@
   "score_after": 291
  },
  {
-  "function": "func_803007C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released for session capacity. The machine draft does not compile: u32* pointers compared with &arr1[k], and a __repair_call hack. Best saved score is 9393. Next step: rewrite as an index loop over i=0..11 with three f32 tables arr1/arr2/arr3, branching on i%3 (1 vs 2) for the func_8028C0CC second argument, and drop the __repair_call block. Check the arr2 loop sentinel against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796855962.229835,
-  "score_before": 6977,
-  "score_after": 6977
- },
- {
   "function": "setTurretMountMatrix",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released for session capacity. Start from the saved best (score 13 at rev cacba030fcfea553d116, get_candidate(base=\"saved_best\")), not this m2c draft, which has compile errors (func_8022A0D0 called with 4 args in case 5, M2C field macros, do-while(0) wrapper). Next step: verify case 9's 9-case switch jump table against the target and rewrite the draft as plain C.",
   "by": "api-claude-haiku-5-5-20",
@@ -60670,14 +60621,6 @@
   "score_after": 291
  },
  {
-  "function": "func_803007C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end the session cleanly. The current draft does not compile (pointer == comparisons against &arr1[k] and __repair_call hacks). Next step: rewrite as an index loop i=0..11 over f32 arr1/arr2/arr3 with the 3-way branch on i%3 for the func_8028C0CC second argument (1 for i%3==1, 2 for i%3==2), with no __repair_call block. Then compile and check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871000.671793,
-  "score_before": 6977,
-  "score_after": 6977
- },
- {
   "function": "setTurretMountMatrix",
   "text": "Best current: score 63 at rev 7dd8fe458f54c48cbe90 (sp78/sp38 as s32[16] arrays, floats sp34/sp30 declared before them). Saved-best 13 is the m2c draft and does not compile cleanly; the clean rewrite above (no do-while, typed field access via *(T*)((s8*)p+off)) is the better base. Remaining: frame 0xC8 vs target 0xC0. Target layout: floats sp30/sp34 at 0x30/0x34, arrays at 0x38 and 0x78 (0x40 apart, sp38 lower), ra at 0xBC. Ours: arrays and floats both shifted, with 8 extra bytes. Tried without change: float-first vs array-first order, u8[0x40] / f64[8] / s32[8] arrays, an extra s8 pad[8]; removing case 9 or the case-5 tail makes the frame differ further. Case 5 also has v0/v1 swapped (target lw v1,0xc(a3); lw v0,0xd8(v1)). Next step: pick the register order with the nested-deref CSE trick (declare the second pointer first, with an inline nested dereference, then the first pointer), then re-check the frame with the arrays as u8 sp38[0x40]/sp78[0x40] passed as (s32*) casts.",
   "by": "api-claude-haiku-5-5-20",
@@ -61077,14 +61020,6 @@
   "created_at": 1796871907.394333,
   "score_before": 291,
   "score_after": 291
- },
- {
-  "function": "func_803007C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Current draft does not compile (pointer == comparisons against &arr1[k], __repair_call hack). Next step: rewrite as index loop i=0..11 over f32 arr1/arr2/arr3 with branch on i%3 (i%3==1 -> func_8028C0CC(var_s2,1), i%3==2 -> (var_s2,2)), then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871914.8358881,
-  "score_before": 6977,
-  "score_after": 6977
  },
  {
   "function": "initDebrisParticle",
@@ -85902,14 +85837,6 @@
   "score_after": 236
  },
  {
-  "function": "func_803007C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). No compile made. Starting point: saved best 6977; the current draft does not compile (pointer == comparisons against &arr1[k], __repair_call hack). Next step: rewrite as an index loop i=0..11 over arr1/arr2/arr3 with a 3-way branch on i%3 (i%3==1 calls func_8028C0CC(var_s2,1), i%3==2 calls (var_s2,2)), then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078229.0201359,
-  "score_before": 6977,
-  "score_after": 6977
- },
- {
   "function": "findNearestActiveVehicle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). No compile made. Start from the saved best (score 532), not this m2c draft: the draft does not compile (D_8034761C and D_8032B734 are used before being declared as needed; temp_fv0_3 and var_s0_3 are undeclared). Next step: fix the declarations (D_8032B734 as a struct base with offsets 0x6F94, 0x6FB8, 0x6EEC, 0x6EFC) and compile the saved best.",
   "by": "api-claude-haiku-5-5-20",
@@ -99870,15 +99797,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
  },
  {
-  "function": "func_803007C8",
-  "text": "Not matched. Index-loop rewrite (rev 6e4364cf94bef0df308f) scored 7493, worse than saved best 3566. Target initialises arr1/arr2/arr3 from many float literals loaded with lui/lwc1 from D_80344F50..D_80344F74 and from inline lui constants (0x43f5, 0xc37a, 0x437a, 0x43fa, 0x43c3), in a specific order. My version used D_80344F60 first and reused D_80344F5x for different slots, so the constant-to-slot mapping is wrong. Next step: map each target lui/lwc1 pair to its array slot in order before writing the loop, and check which array sizes give the 0xd8/0xdc/0xf8 stack offsets (arrays likely laid out arr3 then arr2 then arr1 with 12 floats each).",
-  "by": "claude-haiku-61",
-  "created_at": 1797277132.541798,
-  "score_before": 10483,
-  "score_after": 7493,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32d49b087a1b256d69738de7b09783d1395696a35a0776fab65557c2003108ae"
- },
- {
   "function": "findNearestActiveVehicle",
   "text": "Not matched. Best measured this claim: 1080 (revision f21dff1493091f41e168, flag-local form with three do-while loops; ELEM(off,k) macro for D_8032B734 fields). Saved historical best 532 uses the m2c draft structure (not reverified). Remaining diff is control flow/registers: target emits `mtc1 $zero,$f22` (0.0f) in the flag-true branch and in each loop's then-path before a `b` to the join; the candidate does not. Replacing 0.0 with a local `f32 zero = 0.0f` made no difference (same score). Next step: study where the target's 0.0f is first needed (it may be the then-branch storing a float zero), or try the saved m2c structure with the flag local instead of the if-on-compare.\nflag local = (D_8032AA80 == 0xC) ? 1 : 0 plus three do-while loops; local f32 zero = 0.0f for the comparand\nscore 1080 (unchanged by the zero local; saved best 532 unverified)",
   "by": "claude-haiku-61",
@@ -105519,15 +105437,6 @@
   "score_after": 236
  },
  {
-  "function": "func_803007C8",
-  "text": "Verified target layout is in the earlier release notes (frame 0x108, arr1/arr2/arr3 f32[12] at sp+0x78/0xA8/0xD8, the constant table, and the loop body). My rewrite (rev 1767619cf91eef704326) scores 7923, worse than the saved best 3566. The frame is 0x110, not 0x108, and the target keeps 4.0/64.0/270.0 in saved fs0-fs2 registers across calls, which the inline-literal version does not reproduce. Not compiled further this session. Next step: start from the saved best and fix the frame to 0x108 first.\nThree f32[12] arrays with the data table, stores in source order, inline 64.0f/4.0f/270.0f in the loop\nscore 7923; frame 0x110 vs 0x108; constants not held in fs0-fs2",
-  "by": "claude-haiku-61",
-  "created_at": 1797355320.923947,
-  "score_before": 7493,
-  "score_after": 7493,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32d49b087a1b256d69738de7b09783d1395696a35a0776fab65557c2003108ae"
- },
- {
   "function": "findNearestActiveVehicle",
   "text": "Not matched. Saved best stays 532 (m2c-structure draft, rechecked). try_local_repairs (6 trials) gave no gain: best variants stay 532 or 792. A hand rewrite using a single loop body per block (flag local, s32 i/n, id local) scored 14407 (rev 44162581f45e3f70211f): it is worse because (a) the 0x6FB8 and 0x6EFC counts are read as u8 via lbu, and my rewrite used lw and also mistyped the third count as 0x6FFC; (b) the target frame is 0x40 with only fs0/fs1 spilled, while every candidate uses 0x70-0x88, so the target keeps far fewer values live across the loops.\nNext step: start from the saved 532 draft, not the rewrite. Read the count as u8 (lbu) in all three loops, keep the three loop bodies in m2c form, and fix the frame first (target saves s0-s4, ra, fs0/fs1 only; so drop the per-loop temp_fv/var copies that IDO keeps live). Then align branch orientation of the flag-true path (target does mtc1 $zero,$fs1 before the join branch).",
   "by": "claude-haiku-61",
@@ -107972,14 +107881,6 @@
   "score_before": 236,
   "score_after": 236,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
- },
- {
-  "function": "func_803007C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile made by me this claim. The inherited candidate (rev 56273f233bae7d6218a2) does not compile: IDO rejects `var_s1 == &sp7C`-style comparisons, and the m2c draft has hacks (phantom_wide, __repair_call_arg). Saved best 3566 stands. Per prior notes, the target initialises arr1/arr2/arr3 from float literals D_80344F50..D_80344F74 and inline lui constants (0x43f5, 0xc37a, 0x437a, 0x43fa, 0x43c3) in a specific order, and keeps 4.0/64.0/270.0 in saved fs0-fs2 across calls. Frame is 0x110 vs target 0x108 in the earlier attempt. Next step: derive the exact per-slot constant order from get_assembly, then write the init block with a single loop, not hand-written sequences.",
-  "by": "claude-haiku-61",
-  "created_at": 1797382488.209147,
-  "score_before": 3566,
-  "score_after": 3566
  },
  {
   "function": "findNearestActiveVehicle",
@@ -112777,15 +112678,6 @@
   "score_before": 236,
   "score_after": 236,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
- },
- {
-  "function": "func_803007C8",
-  "text": "Compiled a stub (I dropped the if/else-if block on var_s1 by mistake). Score 12914 is not the saved best. Saved best 3566 is the draft that IDO rejects (pointer-equality comparisons).\nStub is wrong: frame 0x0b8 vs target 0x108, and the float constant loads are missing. Not a valid baseline. No match, and I am not continuing this claim at this effort level.",
-  "by": "claude-haiku-61",
-  "created_at": 1797400815.687707,
-  "score_before": 7493,
-  "score_after": 7493,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32d49b087a1b256d69738de7b09783d1395696a35a0776fab65557c2003108ae"
  },
  {
   "function": "findNearestActiveVehicle",
@@ -119491,15 +119383,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3f3011c884fc9b3a91a4682cc9c22da4aa9e9aaf596569cbc7ed9f4d9758d476"
  },
  {
-  "function": "func_803007C8",
-  "text": "Tried a plain index-loop rewrite (for i<12, arrays arr1/arr2/arr3 as f32[12] at frame 0x78/0xa8/0xd8, stride 0x448, calls via i==0/3/6/9 and i==1/4/7/10 checks) at revision a9ab74219e0821a0ed43: score 6180, worse than saved best 3566. Frame is 0x118 vs target 0x108 and the float constants load in a different order (target loads D_80344F50 first, then 0x43f5 etc. immediates). Mismatch shows arr1 constants in the wrong slots: the target keeps arr1 at sp+0x78 with 600.0f as an integer immediate (0x44160000) stored directly, not through a float temp. Next step: rebuild from the saved best's sp-offset layout (arr1 0x78, arr2 0xa8, arr3 0xd8, all u32 bit-patterns) and fix the 0x118->0x108 frame first, then the constant load order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797433250.674802,
-  "score_before": 7493,
-  "score_after": 6180,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32d49b087a1b256d69738de7b09783d1395696a35a0776fab65557c2003108ae"
- },
- {
   "function": "findNearestActiveVehicle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the saved best (532, m2c-structured, revision f15ea60cdca679cb3a26). I did not compile. Its extern D_8032B734 and D_8034761C are not declared in the unit, so the draft's machine check fails until those are declared. Next step: read the prior handoff (single base pointer per loop, frame 0x40 saving s0-s3, ra, fs0/fs1) and compile it once with the extern types fixed.",
   "by": "claude-haiku-61",
@@ -122169,14 +122052,6 @@
   "created_at": 1797784836.411017,
   "score_before": 8908,
   "score_after": 8908
- },
- {
-  "function": "func_803007C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this claim. The saved draft is not valid C (pointer equality on arrays, bogus `{ long long phantom_wide }` and `__repair_call` blocks, undefined arr1 size 1 with arr1_hi aliasing it), so it cannot be used as a baseline. Earlier handoff: an index-loop rewrite (rev a9ab74219e0821a0ed43) scored 6180, worse than saved best 3566. Next step: write a clean version from the target assembly: a 12-iteration loop with stride 0x448, per-iteration calls at i%3 cases, and the float table D_80344F50..D_80344F74 loaded in target order. Frame in target is 0x108.",
-  "by": "claude-haiku-60",
-  "created_at": 1797784856.726507,
-  "score_before": 3566,
-  "score_after": 3566
  },
  {
   "function": "findNearestActiveVehicle",
@@ -133929,5 +133804,130 @@
   "created_at": 1798183520.915003,
   "score_before": 8908,
   "score_after": 8908
+ },
+ {
+  "function": "func_803007C8",
+  "text": "Not matched (score 10483, 42%). Rev 9d2d87ab49a0ebfb0369 compiles. Frame 0x108. Layout worked out: three f32[12] tables: arr1 at sp 0x78..0xA4 (values 600,D58,D58,500,490,490,500,490,490,400,390,390; loop sentinel is &arr2[0]=0xA8), arr2 at 0xA8..0xD4 (0,-250,250,-500,D64,-250,500,250,D68,-250,250,0), arr3 at 0xD8..0x104 (D60,D54,D54,D5C,D50,D50,D5C,D50,D50,D6C,D70,D74). Loop: var_s1 over arr1 (u32*), var_s5 over arr2, var_s4 over arr3, each +4; var_s3 += 0x448, var_s2 += 0x448. Call-site classes: arr1 indices 1,4,7,10 -> func_8028C0CC(s2,1); 2,5,8,11 -> (s2,2). Constants used in calls: func_803096D8(64.0f,5,0), func_80318C08(s2,4.0f), func_80318C1C(s2,270.0f); the call args are lw from the tables (integer loads). Remaining diff: order of constant loads/stores (target hoists all lui/mtc1 constant loads to the top in first-use order: D50 first, then 490, -250, 250, 500, D54, D58, D5C, D60, 600, ...), and the stack save slots (fs0-fs2 via sdc1 at 0x18-0x28; s-regs 0x30-0x50). Frame also has 0x58-0x77 unused. Next step: try reordering the initializer statements to match the target's first-load sequence (D50 group first), and check whether the arrays should be declared in a different order to get 0x78/0xA8/0xD8 bases; the stack bases in the current compile differ (arr1 at 0xA4/0x84 etc.), so declaration order is the first thing to fix.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796652421.8542871,
+  "score_before": 11244,
+  "score_after": 10483,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32d49b087a1b256d69738de7b09783d1395696a35a0776fab65557c2003108ae"
+ },
+ {
+  "function": "func_803007C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. The machine draft has a compile error (cfe: \"Unacceptable operand of == or !=\" on comparisons of u32* with &arr1[k]/&sp... addresses, plus a broken __repair_call block), so it cannot be used as is. The table layout in the handoff (three f32[12] tables arr1/arr2/arr3, loop sentinel &arr2[0]) is the best lead. Next step: rewrite the loop cleanly with an integer index i (0..11) instead of pointer comparisons: `for (i = 0; i < 12; i++)` using arr1[i], arr2[i], arr3[i], and call func_8028C0CC(var_s2, 1) when i%3==1, 2 when i%3==2, then compare the frame size (target 0x108 per prior notes) before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695906.558132,
+  "score_before": 9393,
+  "score_after": 9393
+ },
+ {
+  "function": "func_803007C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Best so far is 9393 per earlier handoff (rev 9d2d87ab49a0ebfb0369 compiled at 10483 earlier; check get_function history for the current best). The machine draft does not compile (u32* == &arr[k] comparisons). Next step: rewrite the loop as an index loop over i=0..11 with arr1[i], arr2[i], arr3[i] and the per-slot pointer arithmetic (arg0 + i*0x448), and replace the four-way pointer compares with (i % 3) tests; then fix the frame to 0x108 with the three f32[12] tables at 0x78/0xA8/0xD8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796789196.270528,
+  "score_before": 9393,
+  "score_after": 9393
+ },
+ {
+  "function": "func_803007C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; stopping for session capacity. The machine draft does not compile (u32* compared with &arr1[k] and __repair_call hack). Next step: rewrite as an index loop over i=0..11 with three f32 tables arr1/arr2/arr3, comparing indices (i%3) instead of pointers, and remove the __repair_call block. Check the arr2 loop sentinel against the target first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796815680.7733572,
+  "score_before": 9393,
+  "score_after": 9393
+ },
+ {
+  "function": "func_803007C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used. The machine draft does not compile (pointer == comparisons against &arr1[k] in u32* and __repair_call hacks). Next step: rewrite as an index loop over i=0..11 with f32 arr1/arr2/arr3 tables, branch on i%3 (1 vs 2 mod 3 for func_8028C0CC args 1 and 2), and remove the __repair_call block. Check the arr2 loop sentinel against the original loop bound.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796844517.25405,
+  "score_before": 9393,
+  "score_after": 9393
+ },
+ {
+  "function": "func_803007C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released for session capacity. The machine draft does not compile: u32* pointers compared with &arr1[k], and a __repair_call hack. Best saved score is 9393. Next step: rewrite as an index loop over i=0..11 with three f32 tables arr1/arr2/arr3, branching on i%3 (1 vs 2) for the func_8028C0CC second argument, and drop the __repair_call block. Check the arr2 loop sentinel against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796855962.229835,
+  "score_before": 6977,
+  "score_after": 6977
+ },
+ {
+  "function": "func_803007C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end the session cleanly. The current draft does not compile (pointer == comparisons against &arr1[k] and __repair_call hacks). Next step: rewrite as an index loop i=0..11 over f32 arr1/arr2/arr3 with the 3-way branch on i%3 for the func_8028C0CC second argument (1 for i%3==1, 2 for i%3==2), with no __repair_call block. Then compile and check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871000.671793,
+  "score_before": 6977,
+  "score_after": 6977
+ },
+ {
+  "function": "func_803007C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Current draft does not compile (pointer == comparisons against &arr1[k], __repair_call hack). Next step: rewrite as index loop i=0..11 over f32 arr1/arr2/arr3 with branch on i%3 (i%3==1 -> func_8028C0CC(var_s2,1), i%3==2 -> (var_s2,2)), then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871914.8358881,
+  "score_before": 6977,
+  "score_after": 6977
+ },
+ {
+  "function": "func_803007C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget nearly used). No compile made. Starting point: saved best 6977; the current draft does not compile (pointer == comparisons against &arr1[k], __repair_call hack). Next step: rewrite as an index loop i=0..11 over arr1/arr2/arr3 with a 3-way branch on i%3 (i%3==1 calls func_8028C0CC(var_s2,1), i%3==2 calls (var_s2,2)), then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078229.0201359,
+  "score_before": 6977,
+  "score_after": 6977
+ },
+ {
+  "function": "func_803007C8",
+  "text": "Not matched. Index-loop rewrite (rev 6e4364cf94bef0df308f) scored 7493, worse than saved best 3566. Target initialises arr1/arr2/arr3 from many float literals loaded with lui/lwc1 from D_80344F50..D_80344F74 and from inline lui constants (0x43f5, 0xc37a, 0x437a, 0x43fa, 0x43c3), in a specific order. My version used D_80344F60 first and reused D_80344F5x for different slots, so the constant-to-slot mapping is wrong. Next step: map each target lui/lwc1 pair to its array slot in order before writing the loop, and check which array sizes give the 0xd8/0xdc/0xf8 stack offsets (arrays likely laid out arr3 then arr2 then arr1 with 12 floats each).",
+  "by": "claude-haiku-61",
+  "created_at": 1797277132.541798,
+  "score_before": 10483,
+  "score_after": 7493,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32d49b087a1b256d69738de7b09783d1395696a35a0776fab65557c2003108ae"
+ },
+ {
+  "function": "func_803007C8",
+  "text": "Verified target layout is in the earlier release notes (frame 0x108, arr1/arr2/arr3 f32[12] at sp+0x78/0xA8/0xD8, the constant table, and the loop body). My rewrite (rev 1767619cf91eef704326) scores 7923, worse than the saved best 3566. The frame is 0x110, not 0x108, and the target keeps 4.0/64.0/270.0 in saved fs0-fs2 registers across calls, which the inline-literal version does not reproduce. Not compiled further this session. Next step: start from the saved best and fix the frame to 0x108 first.\nThree f32[12] arrays with the data table, stores in source order, inline 64.0f/4.0f/270.0f in the loop\nscore 7923; frame 0x110 vs 0x108; constants not held in fs0-fs2",
+  "by": "claude-haiku-61",
+  "created_at": 1797355320.923947,
+  "score_before": 7493,
+  "score_after": 7493,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32d49b087a1b256d69738de7b09783d1395696a35a0776fab65557c2003108ae"
+ },
+ {
+  "function": "func_803007C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile made by me this claim. The inherited candidate (rev 56273f233bae7d6218a2) does not compile: IDO rejects `var_s1 == &sp7C`-style comparisons, and the m2c draft has hacks (phantom_wide, __repair_call_arg). Saved best 3566 stands. Per prior notes, the target initialises arr1/arr2/arr3 from float literals D_80344F50..D_80344F74 and inline lui constants (0x43f5, 0xc37a, 0x437a, 0x43fa, 0x43c3) in a specific order, and keeps 4.0/64.0/270.0 in saved fs0-fs2 across calls. Frame is 0x110 vs target 0x108 in the earlier attempt. Next step: derive the exact per-slot constant order from get_assembly, then write the init block with a single loop, not hand-written sequences.",
+  "by": "claude-haiku-61",
+  "created_at": 1797382488.209147,
+  "score_before": 3566,
+  "score_after": 3566
+ },
+ {
+  "function": "func_803007C8",
+  "text": "Compiled a stub (I dropped the if/else-if block on var_s1 by mistake). Score 12914 is not the saved best. Saved best 3566 is the draft that IDO rejects (pointer-equality comparisons).\nStub is wrong: frame 0x0b8 vs target 0x108, and the float constant loads are missing. Not a valid baseline. No match, and I am not continuing this claim at this effort level.",
+  "by": "claude-haiku-61",
+  "created_at": 1797400815.687707,
+  "score_before": 7493,
+  "score_after": 7493,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32d49b087a1b256d69738de7b09783d1395696a35a0776fab65557c2003108ae"
+ },
+ {
+  "function": "func_803007C8",
+  "text": "Tried a plain index-loop rewrite (for i<12, arrays arr1/arr2/arr3 as f32[12] at frame 0x78/0xa8/0xd8, stride 0x448, calls via i==0/3/6/9 and i==1/4/7/10 checks) at revision a9ab74219e0821a0ed43: score 6180, worse than saved best 3566. Frame is 0x118 vs target 0x108 and the float constants load in a different order (target loads D_80344F50 first, then 0x43f5 etc. immediates). Mismatch shows arr1 constants in the wrong slots: the target keeps arr1 at sp+0x78 with 600.0f as an integer immediate (0x44160000) stored directly, not through a float temp. Next step: rebuild from the saved best's sp-offset layout (arr1 0x78, arr2 0xa8, arr3 0xd8, all u32 bit-patterns) and fix the 0x118->0x108 frame first, then the constant load order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797433250.674802,
+  "score_before": 7493,
+  "score_after": 6180,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:32d49b087a1b256d69738de7b09783d1395696a35a0776fab65557c2003108ae"
+ },
+ {
+  "function": "func_803007C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this claim. The saved draft is not valid C (pointer equality on arrays, bogus `{ long long phantom_wide }` and `__repair_call` blocks, undefined arr1 size 1 with arr1_hi aliasing it), so it cannot be used as a baseline. Earlier handoff: an index-loop rewrite (rev a9ab74219e0821a0ed43) scored 6180, worse than saved best 3566. Next step: write a clean version from the target assembly: a 12-iteration loop with stride 0x448, per-iteration calls at i%3 cases, and the float table D_80344F50..D_80344F74 loaded in target order. Frame in target is 0x108.",
+  "by": "claude-haiku-60",
+  "created_at": 1797784856.726507,
+  "score_before": 3566,
+  "score_after": 3566
  }
 ]
