@@ -4,7 +4,7 @@ extern u8 D_80348B9B;
 extern s32 sStageGoneMsg;
 f32 getFrameTime(void);
 s16 getCraftModelId();
-void *func_802A8C48(void *);
+void *allocObjForGameMode(void *);
 void resetPlayerState(void *);
 void loadLevelDs(s32);
 void seedGameStateOnce(void);
@@ -43,7 +43,7 @@ void debugPrintf(void *);
         *(s16 *)(state + 0x362A) = getCraftModelId();
     }
     if (*(void **)(state + 0x65FC) == NULL) {
-        *(void **)(state + 0x65FC) = func_802A8C48(state);
+        *(void **)(state + 0x65FC) = allocObjForGameMode(state);
     }
     ((void (*)(void *, void *, f32))(*(s32 **)((s8 *)*(void **)(state + 0x65FC) + 0x6C))[9])((s8 *)*(void **)(state + 0x65FC) + *(s16 *)((s8 *)*(void **)((s8 *)*(void **)(state + 0x65FC) + 0x6C) + 0x20), state, *(f32 *)(state + 0x32A8));
     seedGameStateOnce();

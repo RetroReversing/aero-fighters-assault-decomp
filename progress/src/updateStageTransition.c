@@ -5,7 +5,7 @@ extern s16 gStageProgressFlags;
 s32 stopAllPortRumble(void);
 s32 setSubSlotState(void *, s32);
 s32 selectNextGameMode(void *);
-void *func_802A8C48(void *);
+void *allocObjForGameMode(void *);
 s32 teardownStageState(void *);
 s32 initGameState(void *);
 s32 initGameplayState(void *);
@@ -56,7 +56,7 @@ void updateStageTransition(u8 *gameState)
                     initGameState(gameState);
                     selectNextGameMode(gameState);
                     *(s32 *)(gameState + 0x32A4) = 3;
-                    *(s32 **)(gameState + 0x65FC) = func_802A8C48(gameState);
+                    *(s32 **)(gameState + 0x65FC) = allocObjForGameMode(gameState);
                     if (sGameMode == 0xC || sGameMode == 0xD || sGameMode == 0xE || sGameMode == 0x22) {
                         if (sGameMode == 0x22) {
                             gStageProgressFlags = 0;

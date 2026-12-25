@@ -5,7 +5,7 @@ s16 getObjHalf54(void *); /* matched callee */
 s32 getStatusFlagCode(void); /* matched callee */
 s32 getFurthestStageIndex(void); /* matched callee */
 void setCraftSelectCodeFromKey(s32); /* matched callee */
-void *func_802A8C48(u8 *);                          /* extern */
+void *allocObjForGameMode(u8 *);                          /* extern */
 void initGameState(u8 *);                        /* extern */
 void initGameplayState(u8 *);                        /* extern */
 void fillTileMap(s32, s32, s32);   /* extern */
@@ -93,7 +93,7 @@ typedef struct {
         initGameState(obj);
         menuCursorFlags.m4C = (u8) menuCursorFlags.m4A;
         menuCursorFlags.m4D = (u8) menuCursorFlags.m4B;
-        (((Rec_func_802B1468_arg0 *) obj)->m65FC) = func_802A8C48(obj);
+        (((Rec_func_802B1468_arg0 *) obj)->m65FC) = allocObjForGameMode(obj);
         if ((sGameMode == 0xF) || (sGameMode == 0xB)) {
             setSubSlotState(obj + 0x78, 2U);
         } else {
@@ -131,7 +131,7 @@ typedef struct {
         (((Rec_func_802B1468_arg0 *) obj)->m32A4) = 3;
         (((Rec_func_802B1468_arg0 *) obj)->m3343) = 0;
         initGameState(obj);
-        (((Rec_func_802B1468_arg0 *) obj)->m65FC) = func_802A8C48(obj);
+        (((Rec_func_802B1468_arg0 *) obj)->m65FC) = allocObjForGameMode(obj);
         setSubSlotState(obj + 0x78, 1U);
     }
 }

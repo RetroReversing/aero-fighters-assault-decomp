@@ -25,7 +25,7 @@ s32 resetPhaseTimer(void *);                      /* extern */
 s32 setObjectPosition(void *, s32, s32, s32); /* extern */
 extern f32 D_80345C64;
 
-void func_80303A74(u8 *arg0_in, f32 arg1) {
+/* Steps the entry-phase state machine for a stage object (move in, wait, hand off to the next phase), advancing its phase timer by dt each call. */ void updateEntryPhase(u8 *arg0_in, f32 dt) {
     f32 __repair_fzero = 0.0f;
 
   u8 * arg0;
@@ -81,5 +81,5 @@ void func_80303A74(u8 *arg0_in, f32 arg1) {
         }
         break;
     }
-    (*(f32 *)((s8 *)arg0 + 0x1408)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x1408)) + arg1);
+    (*(f32 *)((s8 *)arg0 + 0x1408)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x1408)) + dt);
 }

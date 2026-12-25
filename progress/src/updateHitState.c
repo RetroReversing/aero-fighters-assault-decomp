@@ -25,7 +25,7 @@ struct Obj {
 extern "C" {
 #endif
 s32 updateHitSequence(void *, f32);
-s32 func_80303A74(void *, f32);
+s32 updateEntryPhase(void *, f32);
 void accumulateFadeTimer(f32);
 extern f32 D_80345C68;
 /* Hit/death state machine: dispatches to the active sub-state handler; in state 0 applies damage and picks the next state. */ s32 updateHitState(Obj *arg0, f32 arg1, f32 arg2) {
@@ -33,7 +33,7 @@ extern f32 D_80345C68;
   if (hitState == 2) {
     updateHitSequence(arg0, arg2);
   } else if ((hitState ^ 0) == 1) {
-    func_80303A74(arg0, arg2);
+    updateEntryPhase(arg0, arg2);
   } else if (hitState == 0) {
     if (arg0->unkE2B != 0) {
       accumulateFadeTimer(arg1);

@@ -54,9 +54,9 @@ M2C_UNK setPoolObjFlag(s32, M2C_UNK);                /* extern */
 M2C_UNK setObjWord3F8(s32, s32);                    /* extern */
 extern u8 sGameMode;
 
-s32 func_802A8C48(u8 *arg0) {
+/* Allocates the object for the current game mode from its pool, flags it, and returns it; some modes also set the next game mode. */ s32 allocObjForGameMode(u8 *gameState) {
     s32 spBC;
-    s32 temp_v0;
+    s32 subMode;
     s32 spB4;
     s32 var_a0;
     u8 *var_v1;
@@ -70,8 +70,8 @@ s32 func_802A8C48(u8 *arg0) {
     s32 sp34; s32 sp30; s32 sp2C; s32 sp28; s32 sp24;
 
     {
-        u8 mode = sGameMode;
-        switch (mode) {
+        u8 curMode = sGameMode;
+        switch (curMode) {
         case 31:                                    /* switch 1 */
             allocPoolObj(&spA8);
             spBC = spA8;
@@ -214,15 +214,15 @@ s32 func_802A8C48(u8 *arg0) {
             break;
         case 12:                                    /* switch 1 */
             allocSmallPoolObj(&sp38);
-            setObjField70(sp38, getObjByte85(arg0 + 0x32BC));
+            setObjField70(sp38, getObjByte85(gameState + 0x32BC));
             spBC = sp38;
             setPoolObjFlag((s32) sp38, 0);
             break;
         case 13:                                    /* switch 1 */
-            temp_v0 = getObjByte84(arg0 + 0x32BC);
-            for (var_a0 = 0; var_a0 < 10; var_a0++) { ((s32 *)arg0)[0x8B4 / 4 + var_a0] = 0; }
+            subMode = getObjByte84(gameState + 0x32BC);
+            for (var_a0 = 0; var_a0 < 10; var_a0++) { ((s32 *)gameState)[0x8B4 / 4 + var_a0] = 0; }
 
-            switch (temp_v0) {                      /* switch 2 */
+            switch (subMode) {                      /* switch 2 */
             case 1:                                 /* switch 2 */
                 allocAuxPool(&sp34);
                 spBC = sp34;
@@ -249,7 +249,7 @@ s32 func_802A8C48(u8 *arg0) {
             break;
         case 14:                                    /* switch 1 */
             allocParticlePoolMem(&sp24);
-            setObjWord3F8(sp24, getObjByte86(arg0 + 0x32BC));
+            setObjWord3F8(sp24, getObjByte86(gameState + 0x32BC));
             spBC = sp24;
             break;
         }

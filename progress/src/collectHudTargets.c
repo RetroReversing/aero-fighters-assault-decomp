@@ -18,32 +18,32 @@ void func_8028C240(void *, f32 *, f32 *, f32 *);
 s32 func_8028C3D0(void *);
 void func_8022970C(Mtx4 *);
 s32 collectHudTargets(World *w, void *m, Obj **objs, void **objs2, s32 *types, s32 n, f32 range, f32 scale, s32 mode) {
-s32 i; s32 j; f32 x0; f32 x1; f32 x2; f32 x3; f32 d; f32 lim; Mtx4 mtx; f32 dist[10]; f32 best; s32 bi; Obj *obj; s32 pad; s32 pad2; f32 px; f32 py; f32 pz;
+s32 i; s32 j; f32 x0; f32 x1; f32 x2; f32 x3; f32 d; f32 lim; Mtx4 mtx; f32 dist[10]; f32 best; s32 bi; Obj *p;
 bi = 0;
 for (i = 0; i < n; i++) { dist[i] = 10000.0f; types[i] = 0; }
 i = 0;
 func_802CF148(m, &x0, &x0, &x0, &x1, &x2, &x3);
 if (mode == 2 || mode == 4) {
-obj = &w->craft;
-if (func_8031877C(obj) == 3) {
-((void (*)(void *, Mtx4 *)) ((&w->craft))->vt[12].f)((void *)(((&w->craft))->vt[12].d + (s32) ((&w->craft))), &mtx);
+
+if (func_8031877C(&w->craft) == 3) {
+p = (Obj *) ((&w->craft))->vt; ((void (*)(void *, Mtx4 *)) ((Mptr *) p)[12].f)((void *)(((Mptr *) p)[12].d + (s32) ((&w->craft))), &mtx);
 d = func_802CF8D4(m, &mtx);
-if (d < (func_80319218(obj) ? 500.0f : range)) {
+if (d < (func_80319218(&w->craft) ? 500.0f : range)) {
 d = func_802CF698(m, &mtx);
-if (d < 0.0174533f * scale) { objs[0] = obj; dist[0] = d; types[0] = 1; }
+if (d < 0.0174533f * scale) { objs[0] = &w->craft; dist[0] = d; types[0] = 1; }
 }
 }
 best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = dist[i]; bi = i; } }
 for (j = 0; j < w->f6FB8; j++) {
 if (w->f6F94[j] != 0 && func_80317D90(w->f6F94[j])) {
-((void (*)(void *, Mtx4 *)) (w->f6F94[j])->vt[12].f)((void *)((w->f6F94[j])->vt[12].d + (s32) (w->f6F94[j])), &mtx);
+p = (Obj *) (w->f6F94[j])->vt; ((void (*)(void *, Mtx4 *)) ((Mptr *) p)[12].f)((void *)(((Mptr *) p)[12].d + (s32) (w->f6F94[j])), &mtx);
 d = func_802CF8D4(m, &mtx);
 if (d < (func_80319218(w->f6F94[j]) ? 500.0f : range)) {
 lim = 0.0174533f * scale;
 d = func_802CF698(m, &mtx);
 if (d < lim) {
 if (d < best) {
-objs[bi] = w->f6F94[j];
+p = w->f6F94[j]; objs[bi] = p;
 dist[bi] = d;
 types[bi] = 1;
 best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = dist[i]; bi = i; } }
@@ -54,7 +54,7 @@ best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = d
 }
 for (j = 0; j < 40; j++) {
 if (w->f7050[j] != 0) {
-((void (*)(void *, Mtx4 *)) (w->f7050[j])->vt[12].f)((void *)((w->f7050[j])->vt[12].d + (s32) (w->f7050[j])), &mtx);
+p = (Obj *) (w->f7050[j])->vt; ((void (*)(void *, Mtx4 *)) ((Mptr *) p)[12].f)((void *)(((Mptr *) p)[12].d + (s32) (w->f7050[j])), &mtx);
 d = func_802CF8D4(m, &mtx);
 if (d < (func_80319218(w->f7050[j]) ? 500.0f : range)) {
 lim = 0.0174533f * scale;
@@ -70,16 +70,16 @@ best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = d
 }
 }
 }
-obj = &w->base;
-if (func_80317D90(obj)) {
-((void (*)(void *, Mtx4 *)) ((&w->base))->vt[12].f)((void *)(((&w->base))->vt[12].d + (s32) ((&w->base))), &mtx);
+
+if (func_80317D90(&w->base)) {
+p = (Obj *) ((&w->base))->vt; ((void (*)(void *, Mtx4 *)) ((Mptr *) p)[12].f)((void *)(((Mptr *) p)[12].d + (s32) ((&w->base))), &mtx);
 d = func_802CF8D4(m, &mtx);
-if (d < (func_80319218(obj) ? 500.0f : range)) {
+if (d < (func_80319218(&w->base) ? 500.0f : range)) {
 lim = 0.0174533f * scale;
 d = func_802CF698(m, &mtx);
 if (d < lim) {
 if (d < best) {
-objs[bi] = obj;
+objs[bi] = &w->base;
 dist[bi] = d;
 types[bi] = 1;
 best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = dist[i]; bi = i; } }
@@ -89,6 +89,7 @@ best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = d
 }
 for (j = 0; j < w->f704C; j++) {
 if (w->f6FC0[j] != 0 && func_8028C238(w->f6FC0[j])) {
+f32 px; f32 py; f32 pz;
 func_8028C240(w->f6FC0[j], &px, &py, &pz);
 func_8022970C(&mtx);
 mtx.m[3][0] = px; mtx.m[3][1] = py; mtx.m[3][2] = pz;
@@ -110,7 +111,7 @@ best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = d
 }
 if (mode == 1 || mode == 3) {
 if (w->f6F00 != 0) {
-((void (*)(void *, Mtx4 *)) (w->f6F00)->vt[12].f)((void *)((w->f6F00)->vt[12].d + (s32) (w->f6F00)), &mtx);
+p = (Obj *) (w->f6F00)->vt; ((void (*)(void *, Mtx4 *)) ((Mptr *) p)[12].f)((void *)(((Mptr *) p)[12].d + (s32) (w->f6F00)), &mtx);
 d = func_802CF8D4(m, &mtx);
 if (d < range) {
 lim = 0.0174533f * scale;
@@ -119,16 +120,16 @@ if (d < lim) { objs[i] = w->f6F00; dist[i] = d; types[i] = 1; }
 }
 }
 best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = dist[i]; bi = i; } }
-obj = &w->craft;
-if (func_8031877C(obj) == 4) {
-((void (*)(void *, Mtx4 *)) ((&w->craft))->vt[12].f)((void *)(((&w->craft))->vt[12].d + (s32) ((&w->craft))), &mtx);
+
+if (func_8031877C(&w->craft) == 4) {
+p = (Obj *) ((&w->craft))->vt; ((void (*)(void *, Mtx4 *)) ((Mptr *) p)[12].f)((void *)(((Mptr *) p)[12].d + (s32) ((&w->craft))), &mtx);
 d = func_802CF8D4(m, &mtx);
-if (d < (func_80319218(obj) ? 500.0f : range)) {
+if (d < (func_80319218(&w->craft) ? 500.0f : range)) {
 lim = 0.0174533f * scale;
 d = func_802CF698(m, &mtx);
 if (d < lim) {
 if (d < best) {
-objs[bi] = obj;
+objs[bi] = &w->craft;
 dist[bi] = d;
 types[bi] = 1;
 best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = dist[i]; bi = i; } }
@@ -138,14 +139,14 @@ best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = d
 }
 for (j = 0; j < w->f6EFC; j++) {
 if (w->f6EEC[j] != 0 && func_80317D90(w->f6EEC[j])) {
-((void (*)(void *, Mtx4 *)) (w->f6EEC[j])->vt[12].f)((void *)((w->f6EEC[j])->vt[12].d + (s32) (w->f6EEC[j])), &mtx);
+p = (Obj *) (w->f6EEC[j])->vt; ((void (*)(void *, Mtx4 *)) ((Mptr *) p)[12].f)((void *)(((Mptr *) p)[12].d + (s32) (w->f6EEC[j])), &mtx);
 d = func_802CF8D4(m, &mtx);
 if (d < (func_80319218(w->f6EEC[j]) ? 500.0f : range)) {
 lim = 0.0174533f * scale;
 d = func_802CF698(m, &mtx);
 if (d < lim) {
 if (d < best) {
-objs[bi] = w->f6EEC[j];
+p = w->f6EEC[j]; objs[bi] = p;
 dist[bi] = d;
 types[bi] = 1;
 best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = dist[i]; bi = i; } }
@@ -156,26 +157,26 @@ best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = d
 }
 }
 if (mode == 5) {
-obj = &w->craft;
-if (func_8031877C(obj) == 4) {
-((void (*)(void *, Mtx4 *)) ((&w->craft))->vt[12].f)((void *)(((&w->craft))->vt[12].d + (s32) ((&w->craft))), &mtx);
+
+if (func_8031877C(&w->craft) == 4) {
+p = (Obj *) ((&w->craft))->vt; ((void (*)(void *, Mtx4 *)) ((Mptr *) p)[12].f)((void *)(((Mptr *) p)[12].d + (s32) ((&w->craft))), &mtx);
 d = func_802CF8D4(m, &mtx);
-if (d < (func_80319218(obj) ? 500.0f : range)) {
+if (d < (func_80319218(&w->craft) ? 500.0f : range)) {
 lim = 0.0174533f * scale;
 d = func_802CF698(m, &mtx);
-if (d < lim) { objs[i] = obj; dist[i] = d; types[i] = 1; }
+if (d < lim) { objs[i] = &w->craft; dist[i] = d; types[i] = 1; }
 }
 }
 for (j = 0; j < w->f6EFC; j++) {
 if (w->f6EEC[j] != 0 && func_80317D90(w->f6EEC[j])) {
-((void (*)(void *, Mtx4 *)) (w->f6EEC[j])->vt[12].f)((void *)((w->f6EEC[j])->vt[12].d + (s32) (w->f6EEC[j])), &mtx);
+p = (Obj *) (w->f6EEC[j])->vt; ((void (*)(void *, Mtx4 *)) ((Mptr *) p)[12].f)((void *)(((Mptr *) p)[12].d + (s32) (w->f6EEC[j])), &mtx);
 d = func_802CF8D4(m, &mtx);
 if (d < (func_80319218(w->f6EEC[j]) ? 500.0f : range)) {
 lim = 0.0174533f * scale;
 d = func_802CF698(m, &mtx);
 if (d < lim) {
 if (d < best) {
-objs[bi] = w->f6EEC[j];
+p = w->f6EEC[j]; objs[bi] = p;
 dist[bi] = d;
 types[bi] = 1;
 best = dist[0]; bi = 0; for (i = 1; i < n; i++) { if (dist[i] > best) { best = dist[i]; bi = i; } }

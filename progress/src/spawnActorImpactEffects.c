@@ -13,7 +13,7 @@ void scaleChildObjIfKind1(void *, f32);
 void *spawnEffectDobj(s32, void *, s32, f32, f32, f32, s32, s32, s32);
 s32 getObjWord14(void *);
 void setObjEffectKind(void *, s32, s32);
-void func_802AB668(s32, s32);
+void flagTeamVehicles(s32, s32);
 void *getObjectSlot(s32, s32);
 void getActorWorldMatrix(void *, f32 *);
 extern f32 D_80341AE8;
@@ -42,7 +42,7 @@ extern f32 D_80341AE8;
         setObjFloatC8(effectB, 3.0f);
         setObjFloatC8(effectC, 4.0f);
     }
-    func_802AB668(M2C_FIELD(actor, s32 *, 0), M2C_FIELD(actor, s32 *, 0x8C));
+    flagTeamVehicles(M2C_FIELD(actor, s32 *, 0), M2C_FIELD(actor, s32 *, 0x8C));
     if ((getObjectSlot(M2C_FIELD(actor, s32 *, 0), 1) != NULL) && (getObjWord14(getObjectSlot(M2C_FIELD(actor, s32 *, 0), 1)) == M2C_FIELD(actor, s32 *, 0x8C))) {
         M2C_FIELD(getObjectSlot(M2C_FIELD(actor, s32 *, 0), 1), s8 *, 0xF9) = 1;
     }
