@@ -13209,14 +13209,6 @@
   "score_after": 20566
  },
  {
-  "function": "func_80219B84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has several `goto block_N` labels with dangling bodies, `(&sp54)[var_v1]` indexing into separate locals, and a stray `if (1 == 2)`. Next step: rewrite the draft to plain sequential tests, then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659258.376944,
-  "score_before": 16062,
-  "score_after": 16062
- },
- {
   "function": "func_8030E8CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has a broken declaration (uninitialised spC8/spCC/spD0 used as float coordinates) and mixed f64/f32 comparisons. Next step: fix the argument types, then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -32726,14 +32718,6 @@
   "score_after": 14038
  },
  {
-  "function": "func_80219B84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Looks like a box-clipping/plane-intersection routine: args are two f32 ranges (min/max on x,y,z-ish pairs), a pointer to 6 f32 bounds in arg6 (offsets 0,4,8 = mins, 0xC,0x10,0x14 = maxes), out-array arg7 (f32 t values) and s16 out-flags arg9 with count returned (0..2, 3 for fully inside). The draft's goto/block_N labels and (&sp54)[var_v1] indexing are artefacts; rewrite as sequential if-blocks with a loop over up to 2 hits (e.g. a 'for each of 6 face tests' with a shared hit counter), keeping the divide-by-zero guard (t = (bound - a)/(b - a), 0 if b==a). Next step: compile a clean rewrite once and read the first mismatch in the prologue (the register-allocated f32 temporaries).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797346.99407,
-  "score_before": 16062,
-  "score_after": 16062
- },
- {
   "function": "func_8030E8CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Draft notes: a 2180-byte per-frame update that first calls func_80223FC4(0, flag) for 11 flag bits (func_8030F364(arg0, flag) on hit), then a float-driven branch ladder on arg1 (thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14), calling func_802D0154, func_802E7838, func_803021B8 and func_8030DD50, and finally four func_80318D84 calls at arg0+0x80/0x720/0xDC0/0x1460. The draft uses uninitialised spC8/spCC/spD0 (these should be parameters or locals loaded from the stack, check the assembly) and mixes f64 with f32 comparisons (the 5.0 compare is likely an f32 compare). Next step: read the prologue of the target assembly to fix the spXX locals and the float constants, compile once, then read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -42088,14 +42072,6 @@
   "created_at": 1796822244.427192,
   "score_before": 14038,
   "score_after": 14038
- },
- {
-  "function": "func_80219B84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released at the end of my context budget. The draft is a segment-vs-AABB clip (box bounds at arg6 offsets 0/4/8 = mins, 0xC/0x10/0x14 = maxes; arg7 out t-values; arg9 out s16 flags; returns count, 3 for fully inside). Its control flow is mostly right: an early-out chain of six plane tests that each set *arg9 to -1/1/-2/2/-3/3 and return 0, then an inside test that returns 3, then six edge-intersection blocks guarded by `goto block_N`. Those gotos need to become plain sequential `if` blocks, and `(&sp54)[var_v1]` indexing should become `if (var_v1 == 0) ... else ...` writes. The `if (1 == 2)` and the nested do{}while(0) wrappers are junk from the draft and should go. Next step: rewrite the six intersection blocks as plain sequential code with a single `s32 n` counter, compile once, and read the first mismatch in the early-out compare order (the arg0/arg3 min/max ordering is the first thing to check).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822251.25826,
-  "score_before": 16062,
-  "score_after": 16062
  },
  {
   "function": "func_8030E8CC",
@@ -53840,15 +53816,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
  },
  {
-  "function": "func_80219B84",
-  "text": "Not attempted in depth; session context budget is nearly used. A 2028-byte segment-vs-AABB clip (target 507 insns, frame 0x68, args f32 in f12/f14 and stack). Compiled only a stub (score 50395, ignore). Saved draft (score 16062) keeps the early-out plane chain structure: six tests against box bounds arg6 offsets 0/4/8 (mins) and 0xC/0x10/0x14 (maxes), each setting *arg9 and returning 0, then the in/out cases and the per-plane t = (bound - start)/(end - start) with a zero-divide guard. Next step: build the full control flow from the target asm, starting with the prologue argument spill layout (swc1 f12 at 0x68(sp), sw a3 at 0x74(sp)).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849624.640383,
-  "score_before": 25913,
-  "score_after": 25913,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:468f5b7bbdfa4430120a4b7ac292ae66870d7864032a3277b4ab94e3cade7c59"
- },
- {
   "function": "func_8030E8CC",
   "text": "Not attempted in depth; session context budget is nearly used. 2180-byte per-frame update (target 545 insns, frame 0xD8, s0 = arg0 saved). Compiled only a stub (ignore score). Saved draft (score 12696 / saved 11814) has the structure: 11 calls func_80223FC4(0, flag) each followed by func_8030F364(arg0, flag) on hit; then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14 calling func_802D0154, func_802E7838, func_8030DD50, func_803021B8; ends with four func_80318D84 calls. Next step: write the full control flow from the target asm, starting with the prologue (sw s0 at 0x20, arg spills at 0xDC/0xE0) and the 11 flag tests.",
   "by": "api-claude-haiku-5-5-20",
@@ -58946,14 +58913,6 @@
   "score_after": 14038
  },
  {
-  "function": "func_80219B84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The current C (rev 26a70d934aaaed952260) is the m2c draft of a segment-vs-AABB clip (2028 bytes, target ~507 instructions, frame 0x68). It has leftover `goto block_NN` into empty labels, nested do{}while(0) wrappers, `(&sp54)[var_v1]` array-of-address tricks, and a dead `if (1 == 2)`. Saved best is 16062 per the handoff, and the draft's early-out plane chain (six tests against box mins at arg6 +0/+4/+8 and maxes at +0xC/+0x10/+0x14, each setting *arg9 and returning 0) is the right shape. Next step: rewrite each of the six slab blocks as a plain if with no goto or empty labels, use one shared lerp expression, compile once, and check that the f32 arguments arrive in f12/f14 as in the target before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866089.470379,
-  "score_before": 16062,
-  "score_after": 16062
- },
- {
   "function": "func_8030E8CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The current C (rev 1c025ef40271c33a8f84) is the m2c draft of a 2180-byte per-frame update. Its structure looks right: 11 calls func_80223FC4(0, flag), each followed by func_8030F364(arg0, flag) on a hit; then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14. Problems: the draft is not compilable as written (`M2C_PTR_FROM_F32` used on f32 values, `(M2C_UNK *)0x78` casts for the func_802D0154 angle args, spC8/spCC/spD0 read before being set, `M2C_FIELD(arg0, s8 *, 0x1BAC) = 1` type mismatch). The target frame is 0xD8 with s0 = arg0 saved. Next step: replace the M2C_PTR_FROM_F32 and float-as-pointer tricks with plain f32 locals, make spC8/spCC/spD0 real f32 parameters or locals, compile once, then check the frame and the first ladder branch in the diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -63466,14 +63425,6 @@
   "created_at": 1796877205.525358,
   "score_before": 14038,
   "score_after": 14038
- },
- {
-  "function": "func_80219B84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. The current C (rev 26a70d934aaaed952260) is an m2c draft of a 2028-byte segment-vs-AABB clip (target ~507 insns, frame 0x68). It has leftover `goto block_NN` into empty labels, nested do{}while(0) wrappers, `(&sp54)[var_v1]` array-of-address tricks, and a dead `if (1 == 2)`. Next step: clean the draft by removing the empty block_NN labels and gotos and the do-while(0) wrappers, keep the six-plane early-out chain and the two-hit output loop, then compile once to find the first frame or register mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877211.143048,
-  "score_before": 16062,
-  "score_after": 16062
  },
  {
   "function": "func_8030E8CC",
@@ -87131,14 +87082,6 @@
   "score_after": 15095
  },
  {
-  "function": "func_80219B84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (low effort budget). Saved best 16062 at 26a70d934aaaed952260. The draft is a segment-vs-AABB clip (target about 507 insns, frame 0x68) with leftover goto block_37/47/57/67/77/87 into empty labels, nested do{}while(0) wrappers (around var_v1 += 1), a dead 'if (1 == 2)', and '(&sp5C)[var_v1]' / '(&sp54)[var_v1]' array-of-address tricks. The six clip sections repeat one pattern: t = (plane - a)/(b - a) with a zero-divisor guard, then two range checks, then store t and an index. Next step: write one static helper for that pattern (or a macro), then emit the six sections as plain if-blocks with no gotos, fixing var_v1 as a single counter, and judge the frame against 0x68 before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080082.537065,
-  "score_before": 16062,
-  "score_after": 16062
- },
- {
   "function": "setupFighterPanelSprites",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (low effort budget). Saved best 5882 at cbac74104fa5f9ab1441. The draft uses M2C_FIELD and goto labels into switch cases (switch_1_12..17 and block_8/block_9), so it does not compile as shown. Target: 526 insns, frame 0x60, a0 saved at 0x60. Structure: a switch on func_80318784(func_802AEDD4(D_8032AA74,1)) with cases 1..4,10,11 mapping to a bitmask value (4,2,1,8,0x10,0x20) that then goes to a shared block, then a switch on arg1 (0..5) whose cases share bodies with the first switch. Next step: split the two switches into separate static helpers or put each case body in its own block with no gotos, then judge the frame before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -102409,15 +102352,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
  },
  {
-  "function": "func_80219B84",
-  "text": "Not solved. Saved best 16062 at rev 26a70d934aaaed952260 (m2c draft, 507-insn target, frame 0x68). A clean rewrite I tried (rev ca0bfad2b044f69d4bf4, score 51086) emits only 127 of 507 instructions: it has the box-min/max tests and early-out returns but not the plane-clip loop. Stub is far worse, so do not start from it. Next step: restore the saved best (get_candidate base=saved_best) and rebuild the missing control flow (the four t-parameter edge blocks, each with a zero-divisor guard) from the target assembly before touching registers or stack offsets.\nclean rewrite with only the bounding-box early-outs and the inside test (127 of 507 insns emitted)\nscore 51086, worse than saved best 16062; frame 0x38 instead of 0x68",
-  "by": "claude-haiku-61",
-  "created_at": 1797289947.506361,
-  "score_before": 25913,
-  "score_after": 25913,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:468f5b7bbdfa4430120a4b7ac292ae66870d7864032a3277b4ab94e3cade7c59"
- },
- {
   "function": "func_8030E8CC",
   "text": "Not matched. The m2c draft compiles with its M2C header and reaches 78.3% (11814). Remaining issues: (1) frame size 0xd8 vs 0xb0 and spill offsets; (2) the first vtable call takes &sp98 (target addiu 0x98) and copy_matrix takes sp3C; (3) the trailing func_80318D84 calls read uninitialised spC8/spCC/spD0, which the target loads from the stack (lwc1 0xdc($sp) x3), so those are probably f32 locals filled from arg1/arg2 or a struct; (4) the m2c_fbits macro needs a real float-to-int-bits form (M2C_PTR_FROM_F32) that the linker can resolve; the warning says m2c_fbits is an unknown symbol. Next step: fix the frame size and the spill layout (see handoff), then the trailing calls, then registers.\ncompile_and_diff of the saved m2c draft with the M2C header kept (4 compiles, no improvement)\nCompiles now. Score 11814 (78.3% match). Target 545 insns, mine 566. Frame 0xd8 in target vs 0xb0 here; s0 spill at 0x20 vs 0x28; sp98 is at 0x98 in target vs 0xa0 here. Target has a 0x98 local block passed as the first arg to the vtable call.",
   "by": "claude-haiku-61",
@@ -110133,15 +110067,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
  },
  {
-  "function": "func_80219B84",
-  "text": "claude-haiku-61: Compiled the saved best (rev 26a70d934aaaed952260, rechecked score 20497; historical 16062). Frame is 0xe8 vs target 0x68, and arg spills land at 0xf4/0xe8 instead of 0x74/0x68, so every stack offset differs. The draft still has goto block_N labels and do-while(0) wrappers, and the plane-clip order does not match the target. Not closable this session: needs a rebuild of the clip body from get_assembly. Current patched candidate 5533c8330d1641f0100b (only int->s32 on sp60) scores the same.\ncompiled saved best and one type-only patch; no change in score\nrechecked score 20497; frame 0xe8 vs target 0x68; arg spill slots wrong",
-  "by": "claude-haiku-61",
-  "created_at": 1797392633.449625,
-  "score_before": 25913,
-  "score_after": 20497,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:468f5b7bbdfa4430120a4b7ac292ae66870d7864032a3277b4ab94e3cade7c59"
- },
- {
   "function": "func_8030E8CC",
   "text": "Not matched. Measured this session: the saved m2c draft (1c025ef40271c33a8f84, 11814) is the start to use. My stripped-down rewrite (44c7df19b5df25dc1864, 37192) was a stub that dropped most of the control flow, so ignore it. Remaining problems in the saved draft: (1) frame 0xd8 in the target vs 0xc0 in my test, with spills sw $s0 at 0x20 and sw $a1/$a2 at 0xdc/0xe0; the saved draft has the wrong frame layout; (2) the first vtable call takes &sp98 (addiu 0x98), and copy_matrix takes sp3C; (3) the trailing func_80318D84 calls read uninitialised spC8/spCC/spD0, which the target loads from the stack (lwc1 0xdc($sp) x15); (4) the float ladder and the sp74/sp70 handling are unverified. Next step: rebuild the target's full control flow from get_assembly (about 545 instructions, with 24 jal func_802D0154 and 12 lw $a0,0x14($s0)) keeping the saved draft's branches, then fix the frame size and spill offsets before tuning registers.",
   "by": "claude-haiku-61",
@@ -114799,15 +114724,6 @@
   "created_at": 1797407711.500972,
   "score_before": 13307,
   "score_after": 13307
- },
- {
-  "function": "func_80219B84",
-  "text": "claude-haiku-61: Cannot get closer in this session. The saved best (16062) is an m2c draft with goto block_N labels and do{}while(0) wrappers. Its frame is 0xe8 against the target's 0x68, and every arg spill is off by 0x80. The plane-clip order also differs. A clean rewrite emits only 127 of 507 instructions and lacks the plane-clip loop, so do not start from it. Next step: restore get_candidate(base=\"saved_best\"), rebuild the plane-clip body from the target, and fix the frame first by declaring the arg spill slots so the sp offsets land at 0x68/0x74 before touching registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407722.54861,
-  "score_before": 20497,
-  "score_after": 20497,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:468f5b7bbdfa4430120a4b7ac292ae66870d7864032a3277b4ab94e3cade7c59"
  },
  {
   "function": "func_8030E8CC",
@@ -134047,5 +133963,89 @@
   "created_at": 1798191990.600773,
   "score_before": 4870,
   "score_after": 4870
+ },
+ {
+  "function": "func_80219B84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has several `goto block_N` labels with dangling bodies, `(&sp54)[var_v1]` indexing into separate locals, and a stray `if (1 == 2)`. Next step: rewrite the draft to plain sequential tests, then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659258.376944,
+  "score_before": 16062,
+  "score_after": 16062
+ },
+ {
+  "function": "func_80219B84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Looks like a box-clipping/plane-intersection routine: args are two f32 ranges (min/max on x,y,z-ish pairs), a pointer to 6 f32 bounds in arg6 (offsets 0,4,8 = mins, 0xC,0x10,0x14 = maxes), out-array arg7 (f32 t values) and s16 out-flags arg9 with count returned (0..2, 3 for fully inside). The draft's goto/block_N labels and (&sp54)[var_v1] indexing are artefacts; rewrite as sequential if-blocks with a loop over up to 2 hits (e.g. a 'for each of 6 face tests' with a shared hit counter), keeping the divide-by-zero guard (t = (bound - a)/(b - a), 0 if b==a). Next step: compile a clean rewrite once and read the first mismatch in the prologue (the register-allocated f32 temporaries).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797346.99407,
+  "score_before": 16062,
+  "score_after": 16062
+ },
+ {
+  "function": "func_80219B84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released at the end of my context budget. The draft is a segment-vs-AABB clip (box bounds at arg6 offsets 0/4/8 = mins, 0xC/0x10/0x14 = maxes; arg7 out t-values; arg9 out s16 flags; returns count, 3 for fully inside). Its control flow is mostly right: an early-out chain of six plane tests that each set *arg9 to -1/1/-2/2/-3/3 and return 0, then an inside test that returns 3, then six edge-intersection blocks guarded by `goto block_N`. Those gotos need to become plain sequential `if` blocks, and `(&sp54)[var_v1]` indexing should become `if (var_v1 == 0) ... else ...` writes. The `if (1 == 2)` and the nested do{}while(0) wrappers are junk from the draft and should go. Next step: rewrite the six intersection blocks as plain sequential code with a single `s32 n` counter, compile once, and read the first mismatch in the early-out compare order (the arg0/arg3 min/max ordering is the first thing to check).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822251.25826,
+  "score_before": 16062,
+  "score_after": 16062
+ },
+ {
+  "function": "func_80219B84",
+  "text": "Not attempted in depth; session context budget is nearly used. A 2028-byte segment-vs-AABB clip (target 507 insns, frame 0x68, args f32 in f12/f14 and stack). Compiled only a stub (score 50395, ignore). Saved draft (score 16062) keeps the early-out plane chain structure: six tests against box bounds arg6 offsets 0/4/8 (mins) and 0xC/0x10/0x14 (maxes), each setting *arg9 and returning 0, then the in/out cases and the per-plane t = (bound - start)/(end - start) with a zero-divide guard. Next step: build the full control flow from the target asm, starting with the prologue argument spill layout (swc1 f12 at 0x68(sp), sw a3 at 0x74(sp)).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849624.640383,
+  "score_before": 25913,
+  "score_after": 25913,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:468f5b7bbdfa4430120a4b7ac292ae66870d7864032a3277b4ab94e3cade7c59"
+ },
+ {
+  "function": "func_80219B84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The current C (rev 26a70d934aaaed952260) is the m2c draft of a segment-vs-AABB clip (2028 bytes, target ~507 instructions, frame 0x68). It has leftover `goto block_NN` into empty labels, nested do{}while(0) wrappers, `(&sp54)[var_v1]` array-of-address tricks, and a dead `if (1 == 2)`. Saved best is 16062 per the handoff, and the draft's early-out plane chain (six tests against box mins at arg6 +0/+4/+8 and maxes at +0xC/+0x10/+0x14, each setting *arg9 and returning 0) is the right shape. Next step: rewrite each of the six slab blocks as a plain if with no goto or empty labels, use one shared lerp expression, compile once, and check that the f32 arguments arrive in f12/f14 as in the target before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866089.470379,
+  "score_before": 16062,
+  "score_after": 16062
+ },
+ {
+  "function": "func_80219B84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. The current C (rev 26a70d934aaaed952260) is an m2c draft of a 2028-byte segment-vs-AABB clip (target ~507 insns, frame 0x68). It has leftover `goto block_NN` into empty labels, nested do{}while(0) wrappers, `(&sp54)[var_v1]` array-of-address tricks, and a dead `if (1 == 2)`. Next step: clean the draft by removing the empty block_NN labels and gotos and the do-while(0) wrappers, keep the six-plane early-out chain and the two-hit output loop, then compile once to find the first frame or register mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877211.143048,
+  "score_before": 16062,
+  "score_after": 16062
+ },
+ {
+  "function": "func_80219B84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (low effort budget). Saved best 16062 at 26a70d934aaaed952260. The draft is a segment-vs-AABB clip (target about 507 insns, frame 0x68) with leftover goto block_37/47/57/67/77/87 into empty labels, nested do{}while(0) wrappers (around var_v1 += 1), a dead 'if (1 == 2)', and '(&sp5C)[var_v1]' / '(&sp54)[var_v1]' array-of-address tricks. The six clip sections repeat one pattern: t = (plane - a)/(b - a) with a zero-divisor guard, then two range checks, then store t and an index. Next step: write one static helper for that pattern (or a macro), then emit the six sections as plain if-blocks with no gotos, fixing var_v1 as a single counter, and judge the frame against 0x68 before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080082.537065,
+  "score_before": 16062,
+  "score_after": 16062
+ },
+ {
+  "function": "func_80219B84",
+  "text": "Not solved. Saved best 16062 at rev 26a70d934aaaed952260 (m2c draft, 507-insn target, frame 0x68). A clean rewrite I tried (rev ca0bfad2b044f69d4bf4, score 51086) emits only 127 of 507 instructions: it has the box-min/max tests and early-out returns but not the plane-clip loop. Stub is far worse, so do not start from it. Next step: restore the saved best (get_candidate base=saved_best) and rebuild the missing control flow (the four t-parameter edge blocks, each with a zero-divisor guard) from the target assembly before touching registers or stack offsets.\nclean rewrite with only the bounding-box early-outs and the inside test (127 of 507 insns emitted)\nscore 51086, worse than saved best 16062; frame 0x38 instead of 0x68",
+  "by": "claude-haiku-61",
+  "created_at": 1797289947.506361,
+  "score_before": 25913,
+  "score_after": 25913,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:468f5b7bbdfa4430120a4b7ac292ae66870d7864032a3277b4ab94e3cade7c59"
+ },
+ {
+  "function": "func_80219B84",
+  "text": "claude-haiku-61: Compiled the saved best (rev 26a70d934aaaed952260, rechecked score 20497; historical 16062). Frame is 0xe8 vs target 0x68, and arg spills land at 0xf4/0xe8 instead of 0x74/0x68, so every stack offset differs. The draft still has goto block_N labels and do-while(0) wrappers, and the plane-clip order does not match the target. Not closable this session: needs a rebuild of the clip body from get_assembly. Current patched candidate 5533c8330d1641f0100b (only int->s32 on sp60) scores the same.\ncompiled saved best and one type-only patch; no change in score\nrechecked score 20497; frame 0xe8 vs target 0x68; arg spill slots wrong",
+  "by": "claude-haiku-61",
+  "created_at": 1797392633.449625,
+  "score_before": 25913,
+  "score_after": 20497,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:468f5b7bbdfa4430120a4b7ac292ae66870d7864032a3277b4ab94e3cade7c59"
+ },
+ {
+  "function": "func_80219B84",
+  "text": "claude-haiku-61: Cannot get closer in this session. The saved best (16062) is an m2c draft with goto block_N labels and do{}while(0) wrappers. Its frame is 0xe8 against the target's 0x68, and every arg spill is off by 0x80. The plane-clip order also differs. A clean rewrite emits only 127 of 507 instructions and lacks the plane-clip loop, so do not start from it. Next step: restore get_candidate(base=\"saved_best\"), rebuild the plane-clip body from the target, and fix the frame first by declaring the arg spill slots so the sp offsets land at 0x68/0x74 before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407722.54861,
+  "score_before": 20497,
+  "score_after": 20497,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:468f5b7bbdfa4430120a4b7ac292ae66870d7864032a3277b4ab94e3cade7c59"
  }
 ]
