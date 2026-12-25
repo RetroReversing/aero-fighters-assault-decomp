@@ -22,7 +22,7 @@ typedef struct Chan {
     u8 pad254[0x84];
 } Chan;
 
-void func_8020672C(s32 kind, f32 dist, Bill *bill, s32 chan, f32 x, f32 y);
+void uvSortAdd(s32 kind, f32 dist, Bill *bill, s32 chan, f32 x, f32 y);
 s32 allPointsAbovePlane(f32 (*points)[3], f32 x, f32 y, f32 z, f32 offset);
 void copyRotation3x3(f32 (*dst)[4], f32 (*src)[4]);
 f32 f32Sqrt(f32 x);
@@ -30,7 +30,7 @@ extern Bill *gEntryPool;
 extern Chan *chanRecords;
 extern u16 gEntryPoolCount;
 
-/* For each visible bill within range of the channel and inside its frustum, orient the billboard (type 3 copies the view rotation, type 2 faces the camera around Z) and hand it to func_8020672C. */ void updateBillsForChan(Chan *chan) {
+/* For each visible bill within range of the channel and inside its frustum, orient the billboard (type 3 copies the view rotation, type 2 faces the camera around Z) and hand it to uvSortAdd. */ void updateBillsForChan(Chan *chan) {
     s32 i;
     s32 chanIndex;
     Bill *bill;
@@ -80,6 +80,6 @@ extern u16 gEntryPoolCount;
             bill->mtx[2][1] = 0.0f;
             bill->mtx[2][2] = 1.0f;
         }
-        func_8020672C(5, dist, bill, chanIndex, bill->mtx[3][0], bill->mtx[3][1]);
+        uvSortAdd(5, dist, bill, chanIndex, bill->mtx[3][0], bill->mtx[3][1]);
     }
 }

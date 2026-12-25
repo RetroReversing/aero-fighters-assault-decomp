@@ -60,7 +60,7 @@ extern char sStrChanCountKeyDLDObjs[];
 void debugPrintf(char *, ...);
 s32 uvSysPropsCheckCapacity(s32, char *, u16 *);
 
-void func_8020672C(s32 kind, f32 dist, void *object, s32 chanId, f32 x, f32 y, ...) {
+/* Queues one entry (kind, distance, object, cell and per-kind args) in pending list A for kind > 0, or list B with kind negated otherwise. */ /* Queues one entry (kind, distance, object, cell and optional per-kind args) in the A or B pending list, or in the sort list for kinds <= 0. */ void uvSortAdd(s32 kind, f32 dist, void *object, s32 chanId, f32 x, f32 y, ...) {
     Chan *chan;
     PendingEntry *entry;
     Terra *terra;

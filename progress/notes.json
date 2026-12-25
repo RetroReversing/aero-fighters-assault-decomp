@@ -12575,7 +12575,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:816668dec21d7ade778e3360a07edbbf011f26bb4f83c4571a40434dce45f037"
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "Not matched. Best source is the saved draft (score 12433, 51.6%, revision 3fd9917ea726b5cc084c; 257 target insns vs 253). Remaining diffs: frame 0x118 vs target 0x100 (24 bytes too big, so some spill/local slot is extra, likely the spD8/spDC/spE0 f32 locals or the spA8[3] array plus the __repair_pin_0 temp); s-register assignment differs (fp/s7/s6 order: target loads D_8024E710 via t6 and keeps arg6 pointer in a different reg); sp8C/sp88/sp84 loads use different stack offsets (0x8c/0x88 expected vs 0xdc/0xd8 here, which implies the frame is inflated by 0x50 at those slots). Next step: shrink the frame first (try declaring spA8 and the sp8C/sp88/sp84 f32 locals in a different order, or removing __repair_pin_0), then fix the s-register order with declaration_order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796658024.7802722,
@@ -12639,6 +12639,15 @@
   "created_at": 1796658068.827272,
   "score_before": 27891,
   "score_after": 27891
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "Best saved 9493 (68.5%, revision 14f2531a1c1c5d4d6848, m2c draft with arg6/arg7/arg8 address-taken). Target looks variadic: prologue spills a0..a3 to 0x20..0x2c($sp) (caller home area), frame 0x20, ra at 0x14, and the body walks the stack arg area via &arg6 / &arg7 / &arg8 with va-style (x+7)&~7 +8 rounding (a printf-like arg reader, returns the advanced pointer). Tried: a stub (scored 29700, wrong, lost the body); a variadic signature `(s32 arg0, f32 arg1, s32 arg2, s32 arg3, ...)` fails to compile because arg4..arg8 are referenced by name, so the body must be rewritten to take addresses from a va pointer first. Next step: rewrite body with the variadic pointer (&arg2 + 0x10 style) and check the prologue (frame 0x20, sw a0..a3 to home) before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658106.509269,
+  "score_before": 9493,
+  "score_after": 9493,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f909a22fc616851265af90f9b2eeef73b3a503683f76579094b274f363c98d70"
  },
  {
   "function": "func_80226790",
@@ -13232,7 +13241,7 @@
   "score_after": 26942
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "Stalled at 13296 (76%). Compiled the m2c draft once (rev 7975a18dec15072bf92d): frame is 0xe8 vs target 0xd8, so the local set is too large/misordered, and the register allocation of the first call chain differs (target uses a3 for the vtable pointer, lw $a3,0xd8($v1); we use a2). The float-constant block at the top (D_80343E20..E34 with lui/mtc1 constant loads) is scheduled differently. Next step: first fix the stack frame by removing unused temporaries (temp_fv0_2/temp_a3_* locals) so frame becomes 0xd8, then retune the arg0 chain declarations (temp_v1/temp_a3 order) before touching the float expression order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796659352.1191978,
@@ -32107,7 +32116,7 @@
   "score_after": 9396
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Handoff from the previous claim: best source is the saved draft (score 12433, revision 3fd9917ea726b5cc084c). Remaining diffs: frame 0x118 vs target 0x100 (24 bytes extra; suspect spD8/spDC/spE0 f32 locals or the spA8[3] array plus __repair_pin_0); s-register order differs (fp/s7/s6). Next step: start from revision 3fd9917ea726b5cc084c and drop the extra 24 bytes of locals first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796795414.803336,
@@ -32171,6 +32180,14 @@
   "created_at": 1796795543.4782872,
   "score_before": 12092,
   "score_after": 12092
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session stopped at low effort budget. The saved draft does not compile: `*((s32) &arg6 & ~3)` dereferences a non-pointer (cast to s32 * first), and the `int *__repair_home2 = &arg2;` hack is unneeded. Target appears to be a printf-style variadic arg reader (prologue spills a0..a3 to the caller home area, walks the stack arg area from &arg6 with (x+7)&~7 rounding, returns the advanced pointer). Next step: fix the non-pointer dereferences (cast the address to a pointer type, e.g. `*(s32 *)(((s32)&arg6) & ~3)`), compile once, then check the frame and the prologue spill order with get_assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795548.997115,
+  "score_before": 3955,
+  "score_after": 3955
  },
  {
   "function": "func_80226790",
@@ -32749,7 +32766,7 @@
   "score_after": 26942
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Best known (saved 11307 per history) is the starting point; use get_candidate(base=saved_best). Known from the earlier handoff: frame 0xe8 vs target 0xd8 (local set too large or misordered) and the vtable pointer register differs (target uses a3 for lw $a3,0xd8($v1); candidate uses a2). Current draft has bugs: unset_f0 and spC4/spC8 are read before being set (they should be the f32 args or locals loaded from the stack), and the do{...}while(0) block with temp_t7 used before assignment is wrong. Next step: from saved_best, fix the frame-size locals first (compile once, read the stack-offset rows), then the register assignment for the vtable call chain.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796797384.242919,
@@ -41457,7 +41474,7 @@
   "score_after": 9396
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; I did not compile in this session. The saved best (11745) is a machine-draft-derived mess with many __repair_ artifacts. Target facts from assembly: frame 0x100; args arg0..arg5 spilled to 0x100..0x10C; arg6 (u16*) is a stack arg at 0x118 (lhu via 0x118). fs0 = 1.0f; var_fs1..3 are f32 values from sp84[0..2] (lwc1 0x84/0x88/0x8C); spA8[3] at 0xA8 is the copy_matrix dest; spD8 at 0xD8 (f32 products stored by swc1 0xD8/0xDC/0xE0). Loop uses s3 (idx), s2 (count), s4 = idx*36 (sll 3 + add + sll 2), s7=&D_8025C394, s5=&spA8. Next step: rewrite from assembly rather than tuning the draft: a clean C with the loop structure, the three 3-term squared sums, and float locals spD8 as f32[3]; check frame size first (0x100 vs the draft's 0x118).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796820569.312362,
@@ -41523,6 +41540,15 @@
   "score_before": 12107,
   "score_after": 12107,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "Not matched. Saved best 3955 (historical; the draft in the brief does not compile as shown, so the saved 3955 is from the repaired form). Target prologue: addiu sp,-0x20; sw ra,0x14; sw a0..a3 to 0x20..0x2c(sp) (all four arg regs spilled, so the function is variadic-style or takes its stack args via &arg6 = caller 0x10(sp)). A simple fixed-arg stub (no va access) gives frame 0x18 and wrong slots (24060), so the signature is the first thing to fix: try declaring it variadic (`s32 func(s32 arg0, f32 arg1, s32 arg2, s32 arg3, ...)`) so IDO spills a0..a3 to the home area and frame becomes 0x20. Next step: check that prologue with a variadic signature, then restore the va-list walk (x+7)&~7 +8 rounding from the saved draft.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820796.234098,
+  "score_before": 4250,
+  "score_after": 4250,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f909a22fc616851265af90f9b2eeef73b3a503683f76579094b274f363c98d70"
  },
  {
   "function": "func_80226790",
@@ -42112,7 +42138,7 @@
   "score_after": 26942
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released at the end of my context budget. Start from saved_best (11307), not this draft. The draft has undeclared/uninitialised locals (unset_f0, spC4, spC8 used before set), a do{...}while(0) wrapper around the flag block, and `spC8 = temp_t7 == 0` inside a condition. Known target facts from the earlier handoff: frame 0xD8 against the candidate's 0xE8, so the locals are too large or misordered; the vtable pointer load `lw $a3,0xD8($v1)` must use a3, not a2. The float constant block at the top (D_80343E20..E34, lui/mtc1 constant loads) is scheduled differently. Next step: from saved_best, shrink the locals to the 0xD8 frame first, then fix the a3 vtable register by declaring the pointer temp before the first call.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796822278.161272,
@@ -53213,7 +53239,7 @@
   "score_after": 9396
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly spent. Saved draft contains many __repair_ artifacts. Target frame 0x100; ours 0x118 (24 bytes extra, suspect spD8/spDC/spE0 f32 locals or spA8[3] plus __repair_pin_0). Args arg0..arg5 spill to 0x100..0x10C; arg6 (u16*) is a stack arg at 0x118. Next step: rebuild from the saved draft without the __repair_ pieces and fix the frame size first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796848541.130694,
@@ -53278,6 +53304,14 @@
   "score_before": 12107,
   "score_after": 12097,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Start from the saved best (a8e966731cba24eb7413, historical 3955). The shown draft does not compile: `*((s32) &arg6 & ~3)` dereferences a non-pointer, so cast the address to s32 * first. The target prologue spills a0..a3 to the caller home area (0x20..0x2c), which looks like a variadic argument reader (walks a va_list-like pointer with the 8-byte alignment arithmetic). Next step: rewrite the arg walk with a plain `s32 *ap = (s32 *)(((u32)&arg6) & ~3);` and check the frame (target frame 0x20, ra at 0x14) before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848668.353975,
+  "score_before": 3955,
+  "score_after": 3955
  },
  {
   "function": "func_80226790",
@@ -53865,7 +53899,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:046c1c0c8a2c664dcfdfd4596776551131d9be8df9871ff1214f86cfbecd1108"
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "Not matched; session context nearly used. Only a stub was compiled (ignore score 55872; saved best 11307 remains the starting point, use get_candidate(base=saved_best)). Target is 562 insns, frame 0xD8, saves s0 (arg0 copy at 0x18), ra at 0x1C, args a1/a2 spilled at 0xDC/0xE0. Saved draft has a do{...}while(0) flag block with undeclared locals (unset_f0, spC4, spC8 used before set) and `spC8 = temp_t7 == 0` inside a condition; the frame in saved draft is 0xE8 vs target 0xD8. Next step: fix undeclared locals and frame size first, then the vtable-call register (target uses a3 for lw $a3,0xd8($v1)).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796849679.738186,
@@ -58343,7 +58377,7 @@
   "score_after": 9396
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by me: released at session context budget without a compile. Start from the saved best (11745), not the m2c draft, which is full of __repair_ artifacts. Target facts: frame 0x100; args arg0..arg5 spill to 0x100..0x10C; arg6 (u16*) is a stack arg at 0x118. Next step: rebuild from the saved draft without the __repair_ artifacts (pin, phantom_wide, addr), then fix the 24-byte extra frame (suspect spD8/spDC/spE0 f32 locals or spA8[3]).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796864404.547355,
@@ -58406,6 +58440,14 @@
   "score_before": 12097,
   "score_after": 12092,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with a compile this session (time-boxed after reading the target). Observations: prologue is addiu sp,-0x20; sw ra,0x14; sw a0,a1,a2 to 0x20/0x24/0x28; a3 stored to 0x2C only on the bltz path. All four integer arg regs are spilled to the caller home area and the body reads stack args via &arg6 (caller 0x10(sp)+). This looks like a variadic function (IDO va_start style: `s32 func(s32, s32, s32, s32, ...)` with va_arg reads of 0x4-byte slots, and the case 1..5 switch consumes a variable number of words). The current draft declares arg1 as f32 and arg4/arg5 as f32, which would not spill a1 as an integer; that signature is probably wrong. Also the draft's `*((s32) &arg6 & ~3)` does not compile (cast the address to s32 * first). Next step: try the variadic signature `s32 func_8020672C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, ...)` with a va_list (or manual &arg3+4 walk) and confirm the frame is 0x20 and ra is at 0x14 before tuning the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864660.4330409,
+  "score_before": 3955,
+  "score_after": 3955
  },
  {
   "function": "func_80226790",
@@ -58968,7 +59010,7 @@
   "score_after": 26236
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I did not compile this draft, so there is no measured diff. The draft has known problems: unset_f0, spC4 and spC8 are used before they are set; the do{...}while(0) flag block assigns spC8 inside a condition; and the target has 562 insns with frame 0xD8. Start from get_candidate(base=saved_best), score 11307, not from this draft. Structure: spD7 = func_802D26F0(obj+0xC); a flag block for D_8032AA80 == 3 / 0xD; a do{...}while(0) block that calls func_802AEE00 and func_80319220 under D_80327BB4 == 1; a vtable-call tail; and a final branch to func_802E327C when obj+0x1D != 0. Next step: from saved_best, declare spC4/spC8/unset_f0 properly, then compile_and_diff and look at the first mismatch in the flag block.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796866153.8295581,
@@ -62771,7 +62813,7 @@
   "score_after": 9396
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Do not start from this m2c draft (it is full of __repair_ artifacts and the goto structure does not compile cleanly). Start from get_candidate(base=\"saved_best\") (recorded score 11745). Target facts: frame 0x100; args arg0..arg5 spill to 0x100..0x10C; arg6 (u16*) is a stack arg at 0x118. Ours is 0x118, 24 bytes extra, suspected in spD8/spDC/spE0 f32 locals or spA8[3] plus __repair_pin_0. Next step: rebuild from the saved draft without the __repair_ artifacts, then fix the frame size first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796875573.372152,
@@ -62894,6 +62936,14 @@
   "score_before": 12092,
   "score_after": 12092,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: read the target and the brief only. Key observations: this is a variadic-style function. Prologue spills a0..a3 to 0x20..0x2C of its own frame (a3 only on the bltz path), and the body reads its stack arguments through the address of the last named parameter (the draft's &arg6 pattern). The reads follow va_arg shapes: word reads at aligned ap, and f64 reads at ((ap+7)&~7)+8 with the -8 load (the double-aligned pattern in the draft's cases 3 and 4). The draft's int/f32 typing of arg1, arg4 and arg5 is unverified. The saved best (3955) is the m2c-draft form with `&arg6` and does not compile cleanly as is: `*((s32) &arg6 & ~3)` needs a cast to s32 * before the dereference. Next step: write the function with a single explicit stack cursor, e.g. `s32 *ap = (s32 *)&arg3 + 1;` (first vararg word after the a3 home slot), and implement the word and double reads as explicit pointer arithmetic on ap. Then check the a3 spill order against the bltz path, and re-run the case-1 and case-2 returns, which must return ap+4 and ap+8 cursor values. Context.h has no stdarg.h, so do not use va_list.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876079.2901871,
+  "score_before": 3955,
+  "score_after": 3955
  },
  {
   "function": "drawResultsBonusPanel",
@@ -63490,7 +63540,7 @@
   "score_after": 26236
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. The current C (rev 89f799236e1ca4f7d616) is an m2c draft with known errors. unset_f0, spC4 and spC8 are used before they are set. The do{...}while(0) flag block assigns spC8 inside a condition. The target is 562 insns, frame 0xD8, with ra at 0x1C and s0 (arg0 copy) at 0x18. Start from the saved best (get_candidate base=saved_best, score 11307), not this revision. Next step: declare the locals (unset_f0, spC4, spC8) before use and split the do-while(0) block into plain ifs, then compile once to find the frame mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796877233.221809,
@@ -63943,7 +63993,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9efc8954d1f3a09f31d3f37608ccf3394b2fa3208121e06e38f1d67a2631cd57"
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached); no compile run. Start from get_candidate(base=\"saved_best\") (score 11307), not the m2c draft. Known draft problems: unset_f0, spC4, spC8 are read before being set; the do{...}while(0) block assigns spC8 inside a condition; the target is 562 insns with frame 0xD8 and ra at 0x1C. Next step: fix the uninitialised reads first, then check the frame layout against the target prologue.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796878153.723496,
@@ -64206,7 +64256,7 @@
   "score_after": 4915
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session (effort budget low). The current candidate (rev 89f799236e1ca4f7d616) is the raw m2c draft with errors: unset_f0 is read before any assignment (it should be the f0 value carried in from func_8022AA40 / a prior call, so the compare against 4000.0f needs a real source), spC4 and spC8 are read before set, and the do{...}while(0) block assigns spC8 inside a condition ((spC8 = temp_t7 == 0)). Target is 562 insns, frame 0xD8, ra at 0x1C, s0 holds arg0. Structure is clear: branch on D_8032AA80 (==3 or ==0xD with D_8032B734+0x7168==4) for float bounds, then a flag block, several vtable calls via arg0+0xC / +0xD8, and an end section that calls func_802E327C when arg0+0x1D is nonzero. Next step: start from get_candidate(base=\"saved_best\") (score 11307), rewrite the flag block as plain if/else with locals instead of the do-while, and give spC4/spC8/unset_f0 real local sources before compiling.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796879075.838869,
@@ -65180,7 +65230,7 @@
   "score_after": 4915
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no progress this session (low effort budget). Start from get_candidate(base=\"saved_best\") (score 11307), not the m2c draft. Draft problems: unset_f0, spC4, spC8 read before being set; a do{...}while(0) block assigns spC8 inside a condition; M2C_FIELD macros must be replaced with s8* casts; target is 562 insns, frame 0xD8, ra at 0x1C. Next step: fix the frame layout first with locals declared to match the saved stack offsets, then compile and diff the first call-sequence block.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796954714.8591008,
@@ -65876,7 +65926,7 @@
   "score_after": 4915
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this claim. Start from get_candidate(base=\"saved_best\") (score 11307), not the m2c draft. The draft has unset locals read before being set: unset_f0 (should be the f0 result of func_8022AA40, which returns void in the stub, so check the signature), spC4 and spC8 (read in the compare before any store; spC8 is also assigned inside a do-while condition). M2C_FIELD casts on function-pointer slots (0x14, 0x1C, 0x3C, 0x44, 0x4C, 0x6C) must become direct s32 indirect calls. Next step: fix the unset locals first (make spC4/spC8 the float args arg1/arg2 or their proper source), compile once, then check the 0x? frame against the target before touching registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796958047.0170822,
@@ -66290,7 +66340,7 @@
   "score_after": 2715
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, no compile. Start from get_candidate(base=\"saved_best\") (score 11307), not the m2c draft. Draft problems: unset_f0, spC4 and spC8 are read before being set; a do{...}while(0) block assigns spC8 inside a condition; M2C_FIELD macros must be replaced with s8* casts; the target is 562 insns with a much larger frame. Next step: from saved_best, replace the M2C_FIELD uses with plain s8* casts, then fix the unset locals by tracing their first store in the target assembly.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796959194.668791,
@@ -71506,7 +71556,7 @@
   "score_after": 87
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used; no compile). Do not start from the m2c draft above: it is full of __repair_ artifacts and its goto structure does not compile cleanly. Start from get_candidate(base=\"saved_best\") (recorded 11745). Target facts: frame 0x100; args arg0..arg5 spill to 0x100..0x10C; arg6 (u16*) is a stack arg at 0x118. Next step: rebuild from the saved best without the __repair_ artifacts, keeping the loop over the 0x24-byte records with the func_80228D9C tail loop, then fix the frame size.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797013193.035368,
@@ -71561,6 +71611,14 @@
   "score_before": 12092,
   "score_after": 12092,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "Not attempted to a match this session. My only compile was a stub that failed (I used M2C_UNK without the header's typedefs, so it was a syntax error, not a judgement of the function). Best saved candidate 313607c3628506bad531 (score 3955) remains. Target layout: prologue spills a0..a3 to the caller home area (a3 only on the bltz path), then reads stack varargs via &arg6 with the 1/2/3/4 case switch (jtbl_80252AA0). Next step: recompile the saved best with the full header to get the first real mismatch, then decide whether the &arg6 variadic reads (the __repair_home2 pattern) or the entry-count/list branch is the first difference.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013281.998541,
+  "score_before": 3955,
+  "score_after": 3955
  },
  {
   "function": "func_80226790",
@@ -77609,7 +77667,7 @@
   "score_after": 87
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget; no compile this claim. The m2c draft above is not usable as-is (__repair_ artifacts, goto structure). Start from get_candidate(base=\"saved_best\") (recorded 11745). Target facts from the previous handoff: frame 0x100; args arg0..arg5 spill to 0x100..0x10C; arg6 (u16*) is a stack argument. Next step: compile the saved best once, then compare the frame with the target before touching the loop body.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797033301.31343,
@@ -77666,6 +77724,14 @@
   "created_at": 1797033432.450975,
   "score_before": 12092,
   "score_after": 12092
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Saved best 313607c3628506bad531 (historical 3955). The function is variadic-style: it spills a0..a3 to its own frame and reads stack args via &arg6 with a 1/2/3/4 switch and unaligned va-list arithmetic (the `(s32)&arg6 & ~3` and `& 1 / & 2` alignment branches). The draft's `__repair_home2` and `do{do{}while(0)}` artifacts should be removed. Next step: rewrite the switch cases with one shared `s32 *ap = (s32 *)((s32)&arg6 & ~3)` pointer and compile once to check the frame size before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033438.734933,
+  "score_before": 3955,
+  "score_after": 3955
  },
  {
   "function": "func_80226790",
@@ -81050,7 +81116,7 @@
   "score_after": 87
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget nearly used; no compile). Do not start from the m2c draft above: it has __repair_ artifacts, a goto structure and phantom locals that do not compile cleanly. Start from get_candidate(base=\"saved_best\") (recorded 11745). Target facts: frame 0x100; args arg0..arg5 spill to 0x100..0x10C; arg6 (u16*) is a stack argument. Next step: rewrite the loop as structured C from the assembly, with the frame locals sized to 0x100 and the arg6 record read through a u16* field.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797041239.039505,
@@ -81106,6 +81172,14 @@
   "created_at": 1797041352.223063,
   "score_before": 12092,
   "score_after": 12092
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; I stopped before any compile because my session effort budget is nearly used. Saved best is rev 313607c3628506bad531 (score 3955). The function reads stack varargs via &arg6 with a 1/2/3/4 switch and unaligned va_list arithmetic, so the m2c draft's do{do{}while(0)} wrappers and the __repair_home2 hack should be replaced with plain expressions. Next step: rebuild the case 1 and case 2 paths first (the simplest ones) against the target and check that the prologue spills a0..a3 to the home area before any varargs read.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041370.842229,
+  "score_before": 3955,
+  "score_after": 3955
  },
  {
   "function": "func_80226790",
@@ -82061,7 +82135,7 @@
   "score_after": 9284
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile on this claim. Do not start from the m2c draft above: it has __repair_ artifacts, a goto structure and phantom locals. Start from get_candidate(base=\"saved_best\") (recorded 11745). Target facts: frame 0x100; args arg0..arg5 spill to 0x100..0x10C; arg6 (u16*) is a stack argument. Next step: compile the saved best once, then remove the goto structure in favour of a plain while loop.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797043081.366566,
@@ -82108,6 +82182,14 @@
   "created_at": 1797043158.2868228,
   "score_before": 12092,
   "score_after": 12092
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget nearly used; no compile). Saved best 313607c3628506bad531 (historical 3955). Variadic-style function: spills a0..a3 to its frame and reads stack varargs via &arg6 with a 1/2/3/4 switch plus unaligned va_list arithmetic. Next step: rewrite the case 3/4 va-list arithmetic as one shared helper-style pointer walk (no do{do{}while(0)} wrappers, no __repair_home2 hack) and check the frame size against the target first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043162.439178,
+  "score_before": 3955,
+  "score_after": 3955
  },
  {
   "function": "func_80226790",
@@ -87123,7 +87205,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:046c1c0c8a2c664dcfdfd4596776551131d9be8df9871ff1214f86cfbecd1108"
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim, no compile run. Start from saved_best (score 11307), not the m2c draft. The draft has unset reads: unset_f0 (f0 result of func_8022AA40, a void stub, so check its real signature), spC4 and spC8 read before being set; a do{...}while(0) block assigns spC8 inside a condition. Replace M2C_FIELD with s8* casts and fix the locals before judging. Next step: compile saved_best once, then fix the frame size and the float-compare order at the top (D_80343E20..E58 constants) before touching the call sequence.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797080113.0637052,
@@ -101613,7 +101695,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "Compiled saved_best revision f85efefaa5decd2fe750 once: score 11565 (55% match, 257 target insns vs 260). No match. Frame mismatch dominates: target frame 0x100 with saved regs at 0x74..0x50 and sp84 at 0x8c; ours 0x128 with saved regs at 0x84+ and sp84 at 0xf4. Target spills arg0..arg5 at 0x100..0x10C. The m2c draft has __repair_ artifacts, goto structure, and phantom locals; a clean rewrite (no goto, no __repair_pin, no phantom_wide, no typedef hack, fewer locals) is the better start. Next step: rewrite the loop as a plain for/while over var_s3 with spA8[3] declared at function scope, then use try_local_repairs(spill_normalization, stack_padding) to fix the frame size before touching registers.",
   "by": "claude-haiku-61",
   "created_at": 1797284085.780396,
@@ -101674,6 +101756,15 @@
   "score_before": 12092,
   "score_after": 12052,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "Not matched. try_local_repairs (6 families) on candidate 1ce647c9eeff59160a51: best stays 3660 (baseline); variants 3-5 worse (3960 to 6632). Remaining diff is structural: target frame is 0x20 with ra@0x14 and a0 spill at 0x20; candidate frame 0x18. Draft has goto/do-while fragments and a __repair_home2 hack; the variadic arg-walking (&arg6 with alignment switch) is the real logic and is not expressed cleanly yet. Next step: rewrite the case 1-4 va_list arithmetic as one shared helper with a single s32 cursor (untested); fix the frame size first (add one 8-byte-aligned local or the arg8 spill).",
+  "by": "claude-haiku-61",
+  "created_at": 1797284306.468964,
+  "score_before": 3955,
+  "score_after": 3660,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f909a22fc616851265af90f9b2eeef73b3a503683f76579094b274f363c98d70"
  },
  {
   "function": "func_80226790",
@@ -102445,7 +102536,7 @@
   "score_after": 26236
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "Not compiled this session. The inherited candidate (4b18287ac3877f533572) does not compile as written: spC4, unset_f0, spC8 and temp_t7 are read before being set, and the do{...}while(0) wrapper around the flag block should be removed. Start from get_candidate(base=\"saved_best\") (score 10979 historically), not from this draft. Frame must be reduced from 0xe8 to 0xd8. Vtable call register differs (target uses a3 for lw $a3,0xd8($v1)).",
   "by": "claude-haiku-61",
   "created_at": 1797290498.761611,
@@ -109515,7 +109606,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "Not matched. Compiled saved_best once (revision f85efefaa5decd2fe750): score 11565, 55% match, 260 vs 257 insns. Frame is the first mismatch: target 0x100 with saved regs at 0x74..0x50 and sp84 float array at 0x8c; ours 0x128 with saved regs at 0x84+ and sp84 at 0xf4, so the locals block is about 0x40 too large. Draft is messy (__repair_ artifacts, goto, phantom locals), so it's not a good base. Next step: write a clean version without the repair hacks, shrink the spA8/spD8/spC0.. locals so the frame comes out 0x100, then recompile.",
   "by": "claude-haiku-61",
   "created_at": 1797390459.498579,
@@ -109574,6 +109665,15 @@
   "created_at": 1797390583.735887,
   "score_before": 11942,
   "score_after": 11942
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "claude-haiku-61, low effort. Not matched. Saved best 3660 (historical) is the one to start from. One rewrite (single vargs pointer, dropping the goto/do-while and __repair_home2 hack) scored 14928, worse: frame 0x18 vs target 0x20, and the rewrite lost the 0x20 frame's a0..a3 home layout plus the unaligned va_list switch for cases 3/4. Next step: start from saved best 3660, keep the m2c va_list switch for cases 3/4, and change only the frame: add a 0x8 pad local so the frame becomes 0x20 with ra at 0x14 and a0 spill at 0x20, then compile once.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390608.966014,
+  "score_before": 3660,
+  "score_after": 3660,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f909a22fc616851265af90f9b2eeef73b3a503683f76579094b274f363c98d70"
  },
  {
   "function": "func_80226790",
@@ -110168,7 +110268,7 @@
   "score_after": 25801
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "claude-haiku-61: Not matched. My rewrite (revision e7f9eab1c508a1b1b1c4) did not compile: I left a placeholder line in the else-if branch. Assembly facts gathered: frame 0xd8; arg1 spilled to 0xdc and arg2 to 0xe0; the vtable call at obj+0xd8 slot 0x14 (this = obj + s16@0x10) writes an output block at sp+0x94, and the floats at sp+0xc4 (spC4) and sp+0xc8 (spC8) come from it. func_8022AA40 is likely the source of unset_f0 (f32 return in $f0). The m2c draft's do{...}while(0) wrapper and the uninitialised reads (spC4, spC8, unset_f0, temp_t7) are wrong. Next step: rebuild from the asm, one branch at a time, starting with the first 60 instructions (up to .L802E45D8) and a correct spC4/spC8 declaration via a 12-float block.\nRewrote the body from the m2c shape with declared locals (sp94[12], spC4, spC8) and removed the do-while wrapper; the else-if branch had a placeholder and did not compile.\nCompile error at a placeholder line; no measured score.",
   "by": "claude-haiku-61",
   "created_at": 1797392869.328181,
@@ -114187,7 +114287,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
  },
  {
-  "function": "func_802171F0",
+  "function": "hitTestInstance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best (rev f85efefaa5decd2fe750) scores 11565 (55%, 260 vs 257 insns); frame mismatch dominates (target 0x100 with saved regs at 0x74..0x50 and sp84 float array at 0x8c; ours 0x128). Target uses stack slots 0xA8..0xD0 and 0xD8..0xE0 as float scratch (mul.s results stored back into spD8-like slots) and spills a2/a3/f12/f14 at 0x100..0x10C. The m2c draft is messy (__repair_ artifacts, goto, phantom locals); a clean rewrite is needed rather than tuning it. Next step: rewrite from the assembly with the spA8[3] copy_matrix buffer at sp+0xA8 and the sp84[3] accumulator at sp+0x84, then recompile to get the frame first.",
   "by": "claude-haiku-61",
   "created_at": 1797405912.840808,
@@ -114245,6 +114345,14 @@
   "score_before": 12052,
   "score_after": 12052,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "uvSortAdd",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-61): not attempted in this session beyond reading the inherited notes. Saved best 3660 remains the base. The variadic arg-walking (alignment switch on &arg6 for cases 3/4, va_list-style reads) is the real logic and the m2c draft expresses it poorly. Next step: rewrite the va walk as one explicit pointer per case, keep the 0x20 frame with ra@0x14 and the a0 spill at 0x20, then compile.",
+  "by": "claude-haiku-61",
+  "created_at": 1797406074.755481,
+  "score_before": 3660,
+  "score_after": 3660
  },
  {
   "function": "func_80226790",
@@ -114839,7 +114947,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:046c1c0c8a2c664dcfdfd4596776551131d9be8df9871ff1214f86cfbecd1108"
  },
  {
-  "function": "func_802E455C",
+  "function": "updateVehicleBounds",
   "text": "Not matched. Draft revision fcaab6c3eb74e2bdd680 measures 17060, worse than the saved best of 10979, so restore saved_best first. Blocked: the frame is 0xe8 against the target's 0xd8, and the draft's local layout (spD7 at 0xd2 vs 0xd7, sp94 block at 0xc0 vs 0x94) must be fixed before any register work. Several float locals and the do{}while(0) flag block are inferred rather than typed, so each change needs a full re-measure. This needs a longer session than this one; I can't get it closer now. Next step: restore saved_best, make spD7 and sp94 land at 0xd7 and 0x94 by reordering locals, then compile once.",
   "by": "claude-haiku-61",
   "created_at": 1797407876.005495,
@@ -133821,113 +133929,5 @@
   "created_at": 1798183520.915003,
   "score_before": 8908,
   "score_after": 8908
- },
- {
-  "function": "func_8020672C",
-  "text": "Best saved 9493 (68.5%, revision 14f2531a1c1c5d4d6848, m2c draft with arg6/arg7/arg8 address-taken). Target looks variadic: prologue spills a0..a3 to 0x20..0x2c($sp) (caller home area), frame 0x20, ra at 0x14, and the body walks the stack arg area via &arg6 / &arg7 / &arg8 with va-style (x+7)&~7 +8 rounding (a printf-like arg reader, returns the advanced pointer). Tried: a stub (scored 29700, wrong, lost the body); a variadic signature `(s32 arg0, f32 arg1, s32 arg2, s32 arg3, ...)` fails to compile because arg4..arg8 are referenced by name, so the body must be rewritten to take addresses from a va pointer first. Next step: rewrite body with the variadic pointer (&arg2 + 0x10 style) and check the prologue (frame 0x20, sw a0..a3 to home) before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658106.509269,
-  "score_before": 9493,
-  "score_after": 9493,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f909a22fc616851265af90f9b2eeef73b3a503683f76579094b274f363c98d70"
- },
- {
-  "function": "func_8020672C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session stopped at low effort budget. The saved draft does not compile: `*((s32) &arg6 & ~3)` dereferences a non-pointer (cast to s32 * first), and the `int *__repair_home2 = &arg2;` hack is unneeded. Target appears to be a printf-style variadic arg reader (prologue spills a0..a3 to the caller home area, walks the stack arg area from &arg6 with (x+7)&~7 rounding, returns the advanced pointer). Next step: fix the non-pointer dereferences (cast the address to a pointer type, e.g. `*(s32 *)(((s32)&arg6) & ~3)`), compile once, then check the frame and the prologue spill order with get_assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795548.997115,
-  "score_before": 3955,
-  "score_after": 3955
- },
- {
-  "function": "func_8020672C",
-  "text": "Not matched. Saved best 3955 (historical; the draft in the brief does not compile as shown, so the saved 3955 is from the repaired form). Target prologue: addiu sp,-0x20; sw ra,0x14; sw a0..a3 to 0x20..0x2c(sp) (all four arg regs spilled, so the function is variadic-style or takes its stack args via &arg6 = caller 0x10(sp)). A simple fixed-arg stub (no va access) gives frame 0x18 and wrong slots (24060), so the signature is the first thing to fix: try declaring it variadic (`s32 func(s32 arg0, f32 arg1, s32 arg2, s32 arg3, ...)`) so IDO spills a0..a3 to the home area and frame becomes 0x20. Next step: check that prologue with a variadic signature, then restore the va-list walk (x+7)&~7 +8 rounding from the saved draft.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820796.234098,
-  "score_before": 4250,
-  "score_after": 4250,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f909a22fc616851265af90f9b2eeef73b3a503683f76579094b274f363c98d70"
- },
- {
-  "function": "func_8020672C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Start from the saved best (a8e966731cba24eb7413, historical 3955). The shown draft does not compile: `*((s32) &arg6 & ~3)` dereferences a non-pointer, so cast the address to s32 * first. The target prologue spills a0..a3 to the caller home area (0x20..0x2c), which looks like a variadic argument reader (walks a va_list-like pointer with the 8-byte alignment arithmetic). Next step: rewrite the arg walk with a plain `s32 *ap = (s32 *)(((u32)&arg6) & ~3);` and check the frame (target frame 0x20, ra at 0x14) before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848668.353975,
-  "score_before": 3955,
-  "score_after": 3955
- },
- {
-  "function": "func_8020672C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with a compile this session (time-boxed after reading the target). Observations: prologue is addiu sp,-0x20; sw ra,0x14; sw a0,a1,a2 to 0x20/0x24/0x28; a3 stored to 0x2C only on the bltz path. All four integer arg regs are spilled to the caller home area and the body reads stack args via &arg6 (caller 0x10(sp)+). This looks like a variadic function (IDO va_start style: `s32 func(s32, s32, s32, s32, ...)` with va_arg reads of 0x4-byte slots, and the case 1..5 switch consumes a variable number of words). The current draft declares arg1 as f32 and arg4/arg5 as f32, which would not spill a1 as an integer; that signature is probably wrong. Also the draft's `*((s32) &arg6 & ~3)` does not compile (cast the address to s32 * first). Next step: try the variadic signature `s32 func_8020672C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, ...)` with a va_list (or manual &arg3+4 walk) and confirm the frame is 0x20 and ra is at 0x14 before tuning the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864660.4330409,
-  "score_before": 3955,
-  "score_after": 3955
- },
- {
-  "function": "func_8020672C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: read the target and the brief only. Key observations: this is a variadic-style function. Prologue spills a0..a3 to 0x20..0x2C of its own frame (a3 only on the bltz path), and the body reads its stack arguments through the address of the last named parameter (the draft's &arg6 pattern). The reads follow va_arg shapes: word reads at aligned ap, and f64 reads at ((ap+7)&~7)+8 with the -8 load (the double-aligned pattern in the draft's cases 3 and 4). The draft's int/f32 typing of arg1, arg4 and arg5 is unverified. The saved best (3955) is the m2c-draft form with `&arg6` and does not compile cleanly as is: `*((s32) &arg6 & ~3)` needs a cast to s32 * before the dereference. Next step: write the function with a single explicit stack cursor, e.g. `s32 *ap = (s32 *)&arg3 + 1;` (first vararg word after the a3 home slot), and implement the word and double reads as explicit pointer arithmetic on ap. Then check the a3 spill order against the bltz path, and re-run the case-1 and case-2 returns, which must return ap+4 and ap+8 cursor values. Context.h has no stdarg.h, so do not use va_list.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876079.2901871,
-  "score_before": 3955,
-  "score_after": 3955
- },
- {
-  "function": "func_8020672C",
-  "text": "Not attempted to a match this session. My only compile was a stub that failed (I used M2C_UNK without the header's typedefs, so it was a syntax error, not a judgement of the function). Best saved candidate 313607c3628506bad531 (score 3955) remains. Target layout: prologue spills a0..a3 to the caller home area (a3 only on the bltz path), then reads stack varargs via &arg6 with the 1/2/3/4 case switch (jtbl_80252AA0). Next step: recompile the saved best with the full header to get the first real mismatch, then decide whether the &arg6 variadic reads (the __repair_home2 pattern) or the entry-count/list branch is the first difference.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013281.998541,
-  "score_before": 3955,
-  "score_after": 3955
- },
- {
-  "function": "func_8020672C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Saved best 313607c3628506bad531 (historical 3955). The function is variadic-style: it spills a0..a3 to its own frame and reads stack args via &arg6 with a 1/2/3/4 switch and unaligned va-list arithmetic (the `(s32)&arg6 & ~3` and `& 1 / & 2` alignment branches). The draft's `__repair_home2` and `do{do{}while(0)}` artifacts should be removed. Next step: rewrite the switch cases with one shared `s32 *ap = (s32 *)((s32)&arg6 & ~3)` pointer and compile once to check the frame size before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033438.734933,
-  "score_before": 3955,
-  "score_after": 3955
- },
- {
-  "function": "func_8020672C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; I stopped before any compile because my session effort budget is nearly used. Saved best is rev 313607c3628506bad531 (score 3955). The function reads stack varargs via &arg6 with a 1/2/3/4 switch and unaligned va_list arithmetic, so the m2c draft's do{do{}while(0)} wrappers and the __repair_home2 hack should be replaced with plain expressions. Next step: rebuild the case 1 and case 2 paths first (the simplest ones) against the target and check that the prologue spills a0..a3 to the home area before any varargs read.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041370.842229,
-  "score_before": 3955,
-  "score_after": 3955
- },
- {
-  "function": "func_8020672C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget nearly used; no compile). Saved best 313607c3628506bad531 (historical 3955). Variadic-style function: spills a0..a3 to its frame and reads stack varargs via &arg6 with a 1/2/3/4 switch plus unaligned va_list arithmetic. Next step: rewrite the case 3/4 va-list arithmetic as one shared helper-style pointer walk (no do{do{}while(0)} wrappers, no __repair_home2 hack) and check the frame size against the target first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043162.439178,
-  "score_before": 3955,
-  "score_after": 3955
- },
- {
-  "function": "func_8020672C",
-  "text": "Not matched. try_local_repairs (6 families) on candidate 1ce647c9eeff59160a51: best stays 3660 (baseline); variants 3-5 worse (3960 to 6632). Remaining diff is structural: target frame is 0x20 with ra@0x14 and a0 spill at 0x20; candidate frame 0x18. Draft has goto/do-while fragments and a __repair_home2 hack; the variadic arg-walking (&arg6 with alignment switch) is the real logic and is not expressed cleanly yet. Next step: rewrite the case 1-4 va_list arithmetic as one shared helper with a single s32 cursor (untested); fix the frame size first (add one 8-byte-aligned local or the arg8 spill).",
-  "by": "claude-haiku-61",
-  "created_at": 1797284306.468964,
-  "score_before": 3955,
-  "score_after": 3660,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f909a22fc616851265af90f9b2eeef73b3a503683f76579094b274f363c98d70"
- },
- {
-  "function": "func_8020672C",
-  "text": "claude-haiku-61, low effort. Not matched. Saved best 3660 (historical) is the one to start from. One rewrite (single vargs pointer, dropping the goto/do-while and __repair_home2 hack) scored 14928, worse: frame 0x18 vs target 0x20, and the rewrite lost the 0x20 frame's a0..a3 home layout plus the unaligned va_list switch for cases 3/4. Next step: start from saved best 3660, keep the m2c va_list switch for cases 3/4, and change only the frame: add a 0x8 pad local so the frame becomes 0x20 with ra at 0x14 and a0 spill at 0x20, then compile once.",
-  "by": "claude-haiku-61",
-  "created_at": 1797390608.966014,
-  "score_before": 3660,
-  "score_after": 3660,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f909a22fc616851265af90f9b2eeef73b3a503683f76579094b274f363c98d70"
- },
- {
-  "function": "func_8020672C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-61): not attempted in this session beyond reading the inherited notes. Saved best 3660 remains the base. The variadic arg-walking (alignment switch on &arg6 for cases 3/4, va_list-style reads) is the real logic and the m2c draft expresses it poorly. Next step: rewrite the va walk as one explicit pointer per case, keep the 0x20 frame with ra@0x14 and the a0 spill at 0x20, then compile.",
-  "by": "claude-haiku-61",
-  "created_at": 1797406074.755481,
-  "score_before": 3660,
-  "score_after": 3660
  }
 ]

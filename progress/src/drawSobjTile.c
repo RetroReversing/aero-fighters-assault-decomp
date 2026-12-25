@@ -8,7 +8,7 @@ typedef struct { Mtx4 mtx; SobjSet *set; u8 pad44[4]; u8 quarterTurns; u8 pad49;
 typedef struct { u8 pad0[0x108]; f32 x; f32 y; f32 z; u8 pad114[0x24]; f32 lodScale; u8 pad13C[0xDC]; Vec3 planes[5]; u8 pad254[0x84]; } Chan;
 typedef struct { u8 pad0[0x1C]; SobjModel **models; } ChanState;
 
-void func_8020672C(s32, f32, Sobj *, s32, f32, f32, ...);
+void uvSortAdd(s32, f32, Sobj *, s32, f32, f32, ...);
 s32 allPointsAbovePlane(Vec3 *, f32, f32, f32, f32);
 void rotateVec2ByQuarterTurns(s16, f32 *, f32 *);
 f32 f32Sqrt(f32);
@@ -107,7 +107,7 @@ extern s32 gUvSobjDrawCount;
             gUvSobjDrawCount++;
         }
         if (model->flags & 1) {
-            func_8020672C(4, dist, sobj, chanIdx, tile->mtx.m[3][0], tile->mtx.m[3][1], dx, dy, tile, extraArg, lod, scale);
+            uvSortAdd(4, dist, sobj, chanIdx, tile->mtx.m[3][0], tile->mtx.m[3][1], dx, dy, tile, extraArg, lod, scale);
         } else if (model->lods[lod].unk5) {
             drawModelRotated(sobj, model, lod, dx, dy, scale);
         } else {

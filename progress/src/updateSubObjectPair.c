@@ -1,4 +1,4 @@
-s32 func_802E455C(void *, f32, s32);
+s32 updateVehicleBounds(void *, f32, s32);
 s32 func_802E557C(void *, f32, s32);
 s32 updateSubObjectFire(void *, f32, s32);
 s32 releaseObjectResources(void *, s32);
@@ -16,7 +16,7 @@ void updateSubObjectPair(u8 *actor)
   {
     if ((*(f32 *)((s8 *)actor + 0x32B4)) < ((*(f32 *)((s8 *)actor + 0x32A8))))
     {
-      func_802E455C((actor + 0x365C), ((*(f32 *)((s8 *)actor + 0x32A8))), (*(s32 *)((s8 *)actor + 0x32B0)));
+      updateVehicleBounds((actor + 0x365C), ((*(f32 *)((s8 *)actor + 0x32A8))), (*(s32 *)((s8 *)actor + 0x32B0)));
     }
     updateSubObjectFire((actor + 0x365C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0)));
     if (isObjField0F4Set((actor + 0x365C)) == 1)
@@ -42,7 +42,7 @@ void updateSubObjectPair(u8 *actor)
     keepSecondary = 1;
     if ((*(s32 *)((s8 *)actor + 0x65B4)) != 0xD)
     {
-      func_802E455C((actor + 0x4E3C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0)));
+      updateVehicleBounds((actor + 0x4E3C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0)));
       keepSecondary = func_802E557C((actor + 0x4E3C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0))) & 0xFF;
     }
     if (keepSecondary == 0)

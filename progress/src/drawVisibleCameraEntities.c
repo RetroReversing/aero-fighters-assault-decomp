@@ -12,7 +12,7 @@ f32 f32Sqrt(f32);
 s32 allPointsAbovePlane(Vec3 *, f32, f32, f32, f32);
 u8 searchFloatTableBelow(void *, f32);
 void drawModelEntity(Entity *, Model *, u8);
-void func_8020672C(s32, f32, Entity *, s32, f32, f32, s32, ...);
+void uvSortAdd(s32, f32, Entity *, s32, f32, f32, s32, ...);
 extern char sDobjsDrawModelNotInDatasetMsg[];
 extern ChanState *chanState;
 extern Camera *chanRecords;
@@ -93,9 +93,9 @@ void drawVisibleCameraEntities(Camera *camera, s32 drawPass) {
                 continue;
             }
             if (model->lods[lodLevel].unk5 != 0) {
-                func_8020672C((model->flags & 1) ? 3 : -3, dist, entity, camIndex, originX, originY, lodLevel, dX, dY);
+                uvSortAdd((model->flags & 1) ? 3 : -3, dist, entity, camIndex, originX, originY, lodLevel, dX, dY);
             } else {
-                func_8020672C((model->flags & 1) ? 2 : -2, dist, entity, camIndex, originX, originY, lodLevel);
+                uvSortAdd((model->flags & 1) ? 2 : -2, dist, entity, camIndex, originX, originY, lodLevel);
             }
         }
     }

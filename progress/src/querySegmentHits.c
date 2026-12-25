@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x1C]; HitChan **chans; } HitState;
 
 void uvDbSortHits(void);
 s32 findEntityContainingPoint(f32, f32, f32);
-s32 func_802171F0(f32, f32, f32, f32, f32, f32, HitEnt *);
+s32 hitTestInstance(f32, f32, f32, f32, f32, f32, HitEnt *);
 u8 segmentHitsSphere(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *);
 void calcDirToLerpedPoint(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, HitVec *);
 s32 uvSysPropsCheckCapacity(s32, char *, u16 *);
@@ -70,7 +70,7 @@ extern u16 gEntityCount;
                 }
             } else {
                 gLastHitPacked = i;
-                func_802171F0(ax, ay, az, bx, by, bz, ent);
+                hitTestInstance(ax, ay, az, bx, by, bz, ent);
             }
         }
     }
