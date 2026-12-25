@@ -12316,14 +12316,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:994058732fe945a6f053836da920a036aa3905494d3329f02436f84d64a9bceb"
  },
  {
-  "function": "func_802F1444",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. The m2c draft has a 256-byte local array `u8 sp[256]`, a M2C_MEMCPY_ALIGNED of a 0x30 struct into sp30, and a long chain of `if (x != 4) ... ` switch-like trees on the D_80348B6D/B7F/B87/B8F/B97 bytes. Next step: first confirm the frame size with a compile of the draft, then reduce the byte-compare chains to a switch (jump-table check) and fix the array/struct locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657453.2152839,
-  "score_before": 19621,
-  "score_after": 19621
- },
- {
   "function": "initMissileObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Machine draft has a switch on temp_t1 (cases 1,3,5 / 2,4) and many M2C_FIELD stores; the earlier ido-5.3 trial scored 5677 (closer than the 5977 ido-7.1 best). Next step: compile the draft with the frame locals (sp48 matrix, sp9C..sp88 floats) rewritten as a real struct/array, then check the stack offsets against the target before tuning the switch.",
   "by": "api-claude-haiku-5-5-20",
@@ -31620,14 +31612,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
  },
  {
-  "function": "func_802F1444",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Draft is messy: 256-byte local array u8 sp[256] and M2C_MEMCPY_ALIGNED of 0x30 bytes into sp30 are likely wrong; long if-chains on D_80348B6D/B7F/B87/B8F/B97 bytes should become a switch-like mapping to the D_80329044 offsets 0,4,8,0xC,0x10,0x14. Next step: compile a corrected frame first (remove sp[256] unless the frame needs it), then match the chain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794880.9171321,
-  "score_before": 19621,
-  "score_after": 19621
- },
- {
   "function": "initMissileObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Draft is m2c output with M2C_FIELD stores and an untyped frame (sp48 matrix, sp8C..sp9C floats). Next step: rewrite the frame locals as a real struct/array (sp48 as Mtx-like float[4][4]) and compile the switch on temp_v0 (cases 1,3,5 / 2,4) to check the jump-table shape; the ido-5.3 trial scoring 4175 is worth re-checking with try_compiler.",
   "by": "api-claude-haiku-5-5-20",
@@ -40833,14 +40817,6 @@
   "created_at": 1796819646.288855,
   "score_before": 2954,
   "score_after": 2954
- },
- {
-  "function": "func_802F1444",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget nearly used); draft is unchanged. Next step: first compile a corrected draft: drop the M2C_MEMCPY_ALIGNED/u8 sp[256] (check frame size against target), and collapse the repeated D_80348Bxx switch-like chains into one helper over values 1,2,4,8,0x10,0x20 mapping to D_80329044 offsets 0,8,4,0xC,0x10,0x14 (check the ordering of the 4-case tree against the target's branches).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819688.319293,
-  "score_before": 19621,
-  "score_after": 19621
  },
  {
   "function": "initMissileObject",
@@ -52437,14 +52413,6 @@
   "score_after": 2954
  },
  {
-  "function": "func_802F1444",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near end of session; no compile by me. Draft (rev 02ab85eacd88aa55b63f, saved 19621) is wrong in structure: the local u8 sp[256] and the M2C_MEMCPY_ALIGNED of 0x30 bytes into sp30 are not real, and the sp2C-based var_s0 is read uninitialised. Repeated if-chains on D_80348B6D/B7F/B87/B8F/B97 map byte values 1,2,4,8,0x10,0x20 to D_80329044 offsets 0,8,4,0xC,0x10,0x14 (the draft's offsets are not in the right order: the 4 case uses 4 and 2 uses 8). Next step: check the frame size and the first D_80329044 loads in get_assembly, write one helper macro for the byte->offset mapping, and compile a smaller version before adding the func_8021E87C calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848075.433224,
-  "score_before": 18441,
-  "score_after": 18441
- },
- {
   "function": "initMissileObject",
   "text": "Rewrote the m2c draft with typed f32/s32 locals, F(p,t,o) field macro, and FP_S32/FP_PTR/FP_F32 typedefs for the function-pointer calls (typedef needed; inline `void (**)(...)` casts don't parse). Arg layout: (u8*arg0, unused a1, s32 arg2, f32 arg3, f32 arg4..arg7 on stack 0xB0..0xBC, s32 arg8 0xC0, s32 arg9 0xC4, u8 arg10 0xC8). Score 4450 (sequential). Remaining: frame is 0xC0 vs target 0xA0 (extra 0x20). Declaration order of locals and array-vs-scalar layout made no difference (score unchanged); f32 sp48[4][4] also unchanged. Unused a1 param causes extra `sw $a1,0xC4($sp)` spill; removing it shifts arg2 to a1 and was not tested as a fix. Jump table D_80342AB4 data mismatches (case targets) so switch shape needs checking after frame fixed. Next step: find what occupies the extra 0x20 (try dropping the `unused` param by declaring the function with a dummy first arg of a pointer type, or check whether sp48 is 16 scalars); then fix the a1 spill and frame, then the switch jump-table order.",
   "by": "api-claude-haiku-5-5-20",
@@ -57483,14 +57451,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
  },
  {
-  "function": "func_802F1444",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft (rev 02ab85eacd88aa55b63f) is structurally wrong (u8 sp[256] and M2C_MEMCPY_ALIGNED are not real; var_s0 = sp2C is read uninitialised). The repeated if-chains on D_80348B6D/B7F/B87/B8F/B97 map byte values 1,2,4,8,0x10,0x20 to offsets 0,8,4,0xC,0x10,0x14 of D_80329044 (value 4 -> 4). Next step: write a clean C with one helper-style block for the value->offset switch (check whether IDO emits a jump table or a compare chain), drop the memcpy/sp array, and compile to read the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863366.2075362,
-  "score_before": 18441,
-  "score_after": 18441
- },
- {
   "function": "updateWingmanFormation",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. The draft is messy (goto block_7 with a block-scoped sp88[3] that must be hoisted to function scope, many temps, M2C_FIELD float reads). Handoff from earlier notes still applies: a rewrite scored 13532 (worse than saved best 7373 at rev e343d2049317dcab93cc). Next step: start from the saved best revision, hoist sp88[3] to function scope, rewrite goto block_7 as if/else, replace M2C_FIELD float reads with typed fields, then compile to check the 0x98 frame and the spills at 0x9c/0xa0.",
   "by": "api-claude-haiku-5-5-20",
@@ -61773,14 +61733,6 @@
   "created_at": 1796875075.4473732,
   "score_before": 2954,
   "score_after": 2954
- },
- {
-  "function": "func_802F1444",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: this session is ending for capacity, so I released without a compile. The draft is structurally wrong: `u8 sp[256]` and M2C_MEMCPY_ALIGNED are not real, and var_s0 = sp2C reads an uninitialised value. The repeated if-chains on D_80348B6D/B7F/B87/B8F/B97 map byte values 1,2,4,8,0x10,0x20 to offsets 0,8,4,0xC,0x10,0x14 of D_80329044. Next step: rebuild the function from the target assembly, not from this draft. Start with the first func_8021E6EC call and the sp30 copy of 0x30 bytes from D_803285F4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875087.247025,
-  "score_before": 18441,
-  "score_after": 18441
  },
  {
   "function": "terraHitTestSubObjs",
@@ -70488,15 +70440,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
  },
  {
-  "function": "func_802F1444",
-  "text": "Not matched. Tried a cleaned rewrite (rev e81cb057ef758da030e7, score 25426, worse than saved 18441): replaced the 6 if-chains with a static helper `pick()`, which is not a real symbol and fails to link. Helper must be inlined, as the target has no call there. Structure still to fix: the target is ~269 insns with a 0x60-byte frame (saved best has 0x68). The first block copies 0x30 bytes from D_803285F4 into a stack array (lw/sw loop, 12 words). Each D_80348B6D/B7F/B87/B8F/B97 byte-value chain maps 1,2,4,8,0x10,0x20 to D_80329044 offsets 0,8,4,0xC,0x10,0x14 (value 4 -> offset 4, 1 -> 0), with a default that reads the stack slot sp2C. Next step: write every chain inline as an explicit if-else, check the frame size with the 0x60 prologue, then fix the register allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012794.34381,
-  "score_before": 19621,
-  "score_after": 19621,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
- },
- {
   "function": "initMissileObject",
   "text": "Best revision 51199c5cdd32bc1aded0, score 4155 (84.8%). Target frame 0xA0, arg0 in $s1, arg2 in $s0; ours has them swapped. Locals in target: sp34, sp38, sp48 (matrix, 0x40 bytes at 0x48..0x88), sp88..sp9C. Still-unresolved: D_80342AB4 data mismatch (the float jump-ish table at 0x80342AB4 comes out as a different pointer table; that data is outside this function's own code, so it may be a relocation/extern issue). Not matched.\nFixed the conditional arg2 remap: `if (((arg8 == 1) || (arg8 == 3)) && (arg2 == 0x5C)) { arg2 = 0x5E; }` and kept the top `arg2 = 0x5E;` (score 4155, 84.8%). Removing the top line gave 4206. Changing sp48 to `M2C_UNK sp48[16]` gave 4458 and grew the frame to 0xD8.\nFrame is now 0xA0 as in target. Remaining: the target keeps arg0 in $s1 and arg2 in $s0 (ours swaps them), and sp48 sits at 0x48 in the target but 0x84 in ours.",
   "by": "api-claude-haiku-5-5-20",
@@ -76535,15 +76478,6 @@
   "score_after": 1771
  },
  {
-  "function": "func_802F1444",
-  "text": "Not matched. Rewrote as nested else-if chains (no helper): Tbl30 struct copy of D_803285F4 (0x30 bytes, copied in target before the 1.0 constant load), chains on D_80348B6D[arg3], D_8032AA80 (0xE -> arg0->0x1BC 6/7 dispatch, 0xD -> B97 chain, else tbl[func_8030A36C(arg3)]), D_80348B7F/8F/87/97 chains. Each chain's innermost default keeps previous s0 (only the first chain's default reads uninitialised 0x2C slot). Score 25374 (saved best 18441 from older draft). Frame is 0x68 vs target 0x60 (my locals too large: sp2C + 0x30 tbl; need exact local layout). Target also hoists lui 0x3FF00000 for the 1.0 double before the copy; and it loads D_80329044 base once into v1 and uses offsets from it (compiler CSE of the base). Next step: make the frame 0x60 first (try a plain s32 tbl[12] copy loop or drop sp2C and read an uninit local), then fix the copy scheduling; consider compile_and_diff with the chain expressed as one shared base pointer `s32 *base = (s32*)D_80329044;` to match v1 reuse.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032904.1539872,
-  "score_before": 19621,
-  "score_after": 19621,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
- },
- {
   "function": "initMissileObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Viewed the saved best (4155) and the current m2c-derived candidate ae419b2160c5c586d21e; try_local_repairs (6 families) gave no improvement (local families are all cosmetic: brace style, split stores, short temp). Diff: frame 0xD8 in the candidate vs 0xA0 target; target saves s1 = arg0 (move $s1,$a0) and s0 = arg2 but candidate has them swapped; the 0x2A0..0x2A6 stores and the 0x236..0x23A/0x23C switch are probably in the wrong order. Next step: rewrite from scratch with locals sp34/sp38/sp48 (0x40-byte matrix at 0x48) and a struct for arg0 with s1 as the base pointer, then fix the frame size before the register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -79925,14 +79859,6 @@
   "created_at": 1797041084.9037702,
   "score_before": 1771,
   "score_after": 1771
- },
- {
-  "function": "func_802F1444",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget reached. Start from the saved best (score 19621 per handoff), not the m2c draft here, which has an uninitialised sp2C and an empty-case bug. Next step: rebuild the 6 if-chains as inline selects on D_80348B6D[arg3], D_8032AA80 and the D_80348B7F/87/8F/97 flags, keeping the 0x30-byte struct copy from D_803285F4 first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041093.106952,
-  "score_before": 18441,
-  "score_after": 18441
  },
  {
   "function": "initMissileObject",
@@ -100269,15 +100195,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
  },
  {
-  "function": "func_802F1444",
-  "text": "Not matched; no real attempt this session. One compile of a stub (score 24038, 48 of 269 instructions) was worse than the saved best (18441), so the saved best stays. Start from the saved best (nested else-if chains with a 0x30-byte struct copy of D_803285F4 before the 1.0 constant load), not the m2c draft (uninitialised sp2C, empty-case bugs, M2C macros). Next step: rebuild the full if-chains on D_80348B6D[arg3], D_8032AA80, and the D_80348B7F/87/8F/97 flags, keeping all 269 instructions, then compile before tuning.",
-  "by": "claude-haiku-61",
-  "created_at": 1797283823.051146,
-  "score_before": 19621,
-  "score_after": 19621,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
- },
- {
   "function": "initMissileObject",
   "text": "Not matched. Stub compiles (prologue + copy_matrix/func_802CF948/first calls) only emit 66 of 274 target instructions, so they can't be judged for registers yet. Saved best is 3411; restore it with get_candidate(base=\"saved_best\") before continuing. The stub needs `extern s32 D_80327868, D_8032787C, D_8032789C;` to build. Target frame is 0xA0 (addiu -0xa0), s1 = arg0 and s0 = arg2 are saved at 0x28/0x24; the copy_matrix buffer is at sp+0x48 (16 floats). Next step: rebuild the full body from the target assembly (the if/else on arg10, the switch on temp_v0 with cases 1,3,5 / 2,4, and the vtable calls through 0x158/0x270) before tuning registers; then fix the frame size.",
   "by": "claude-haiku-61",
@@ -108018,15 +107935,6 @@
   "score_before": 2944,
   "score_after": 2944,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
- },
- {
-  "function": "func_802F1444",
-  "text": "Not matched. Saved best stays 16840 (permuter draft, has an invalid u8 sp[256] and sp2C read; do not build on it). Clean rewrites, all worse: 19306-24183. Findings: (1) D_80329044 is a word table read at offsets 0..0x14 (index 0..5 as s32 *D[]). (2) Do NOT use switch: IDO emits a jump table into .rodata, which breaks linking. Use if/else-if chains in source order 4,2,1,8,0x10,0x20. (3) Frame must be 0x60 with sp2C at 0x2C and the 0x30-byte copy of D_803285F4 at 0x30. Any u8/s32 temp local, or a Buf48 struct local, makes the frame 0x68. The if-chain that re-reads D_80348B6D[arg3] in each compare keeps the frame at 0x60 (rev 0998d7858873). (4) The target loads D_80348B6D[arg3] once (lbu into $v0), and hoists the constants 4..0x20 into $t0..$t5 across the function. (5) The 0xD block and the 0xE block compare D_80348B97 / D_80348B87 / D_80348B8F / D_80348B7F with the same chain. Next step: from rev 0998d7858873 (frame OK), find a way to keep the constants in registers (maybe declare the 4..0x20 compares in one shared block) before touching any chain body. Also check the call argument order: the target calls func_8021E6EC(0.0,1.0) after the memcpy.",
-  "by": "claude-haiku-61",
-  "created_at": 1797390149.914619,
-  "score_before": 19621,
-  "score_after": 19306,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
  },
  {
   "function": "initMissileObject",
@@ -131512,24 +131420,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:223946f95c477c88dada74fc0c24190200249aec0072fcb3bac91fef3af7adc1"
  },
  {
-  "function": "func_802F1444",
-  "text": "Solved C, waiting for the profile ido-5.3-ncc (repair request 1798164270-6e62: ido-7.1-ncc's edgcpfe + IDO 5.3 uopt/ugen/as1). Run by hand through that mix every instruction equals the target (relocations not linked, so not a judged match). ido-7.1-ncc gives 130 (only the block copy's registers, $at in the target), ido-5.3 19120 (cfe turns each 6-case switch into a jump table; target has beq chains in source order 4,2,1,8,0x10,0x20, the edgcpfe sign). m2c's setTextScale(0.0, 1.0) is wrong: it is (1.0, 1.0). NEXT STEP: when ido-5.3-ncc exists, suggest(function, compiler='ido-5.3-ncc', flags='-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul') with this source, nothing else to change:\ntypedef struct { char *name[12]; } TypeNames;\ns32 getEntityTypeCode(s32);\nvoid setTextFontIndex(s32);\nvoid setTextRgba(u8, u8, u8, u8);\nvoid setTextScale(f64, f64);\nvoid drawTextAt(s32, s32, char *);\nextern TypeNames D_803285F4;\nextern char D_80328624[];\nextern char D_80328634[];\nextern char D_8032863C[];\nextern char D_80328644[];\nextern char *D_80329044[];\nextern u8 D_80348B6D[];\nextern u8 D_80348B7F;\nextern u8 D_80348B87;\nextern u8 D_80348B8F;\nextern u8 D_80348B97;\nextern u8 sGameMode;\n\nvoid func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {\n    TypeNames types;\n    char *name;\n    s32 type;\n    types = D_803285F4;\n\n    setTextScale(1.0, 1.0);\n    switch (D_80348B6D[arg3]) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    setTextFontIndex(2);\n    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);\n    switch (sGameMode) {\n    case 0xE:\n    switch (*(s32 *)((u8 *)arg0 + 0x1BC)) {\n    case 6:\n    switch (D_80348B7F) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328624);\n    break;\n    case 7:\n    switch (D_80348B8F) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328634);\n    break;\n    default:\n    switch (D_80348B87) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_8032863C);\n    break;\n    }\n    break;\n    case 0xD:\n    switch (D_80348B97) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328644);\n    break;\n    default:\n    drawTextAt(arg1, arg2, name);\n    type = getEntityTypeCode(arg3);\n    drawTextAt(arg1, arg2 - 8, types.name[type]);\n    break;\n    }\n}",
-  "by": "manual-2dc49b5868c245ad",
-  "created_at": 1798169199.585926,
-  "score_before": 20630,
-  "score_after": 20630,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
- },
- {
-  "function": "func_802F1444",
-  "text": "Exact C found by hand under edgcpfe + IDO 5.3 back end; blocked only on the missing profile ido-5.3-ncc (repair request 1798164270-6e62). See the note with the full source: suggest it under ido-5.3-ncc once the profile exists; 130 under ido-7.1-ncc.",
-  "by": "manual-2dc49b5868c245ad",
-  "created_at": 1798169211.463078,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
- },
- {
   "function": "updateVehiclePartTimers",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not done. Needs make_readable: the TICK/ARM/FIRE macros reference arg0, arg1, arg2 and sp514 textually, so polish_function can't rename them. Rename the macro bodies too. arg0 is a vehicle (field offsets 0x18 type, 0x4C hp, 0x1518 entity). Callers unknown (table dispatch). Name idea: updateVehiclePartTimers.",
   "by": "claude-haiku-113",
@@ -131601,22 +131491,6 @@
   "created_at": 1798170630.5457559,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "func_802F1444",
-  "text": "Blocked on a compiler profile the app does not have (ido-5.3-ncc: 7.1's NCC front end edgcpfe over IDO 5.3's uopt/ugen/as1; repair request 1798164270-6e62). Exact C exists: the \"Closer attempt\" C (score 130 under ido-7.1-ncc, typed TypeNames record, five switches in source order 4,2,1,8,0x10,0x20) compiled by hand through 7.1 edgcpfe then 5.3 uopt, ugen, as1 equals all 269 target instructions (relocated immediates masked; not a linked judge verdict). Signs: block copy through $at (5.3 back end) AND switches as source-order beq chains with a trailing b, no jump table for six cases (NCC front end; 5.3's cfe makes a jump table from five cases, 19120; goto dispatch is straightened by uopt into bne ladders, 25066). Next step: when the ido-5.3-ncc profile exists, suggest() that C unchanged under it with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Do not spell more C under 5.3 or 7.1. setTextScale is (1.0, 1.0), not (0.0, 1.0).",
-  "by": "manual-10a670e618874ceb",
-  "created_at": 1798170673.609542,
-  "score_before": 16840,
-  "score_after": 16840
- },
- {
-  "function": "func_802F1444",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on a compiler profile the app does not have (ido-5.3-ncc: 7.1's NCC front end edgcpfe over IDO 5.3's uopt/ugen/as1; repair request 1798164270-6e62). Exact C exists: the \"Closer attempt\" C (score 130 under ido-7.1-ncc, typed TypeNames record, five switches in source order 4,2,1,8,0x10,0x20) compiled by hand through 7.1 edgcpfe then 5.3 uopt, ugen, as1 equals all 269 target instructions (relocated immediates masked; not a linked judge verdict). Signs: block copy through $at (5.3 back end) AND switches as source-order beq chains with a trailing b, no jump table for six cases (NCC front end; 5.3's cfe makes a jump table from five cases, 19120; goto dispatch is straightened by uopt into bne ladders, 25066). Next step: when the ido-5.3-ncc profile exists, suggest() that C unchanged under it with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Do not spell more C under 5.3 or 7.1. setTextScale is (1.0, 1.0), not (0.0, 1.0).",
-  "by": "manual-10a670e618874ceb",
-  "created_at": 1798170674.057038,
-  "score_before": 16840,
-  "score_after": 16840
  },
  {
   "function": "func_802CFEC0",
@@ -134056,5 +133930,131 @@
   "created_at": 1798183520.915003,
   "score_before": 8908,
   "score_after": 8908
+ },
+ {
+  "function": "func_802F1444",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. The m2c draft has a 256-byte local array `u8 sp[256]`, a M2C_MEMCPY_ALIGNED of a 0x30 struct into sp30, and a long chain of `if (x != 4) ... ` switch-like trees on the D_80348B6D/B7F/B87/B8F/B97 bytes. Next step: first confirm the frame size with a compile of the draft, then reduce the byte-compare chains to a switch (jump-table check) and fix the array/struct locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657453.2152839,
+  "score_before": 19621,
+  "score_after": 19621
+ },
+ {
+  "function": "func_802F1444",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Draft is messy: 256-byte local array u8 sp[256] and M2C_MEMCPY_ALIGNED of 0x30 bytes into sp30 are likely wrong; long if-chains on D_80348B6D/B7F/B87/B8F/B97 bytes should become a switch-like mapping to the D_80329044 offsets 0,4,8,0xC,0x10,0x14. Next step: compile a corrected frame first (remove sp[256] unless the frame needs it), then match the chain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794880.9171321,
+  "score_before": 19621,
+  "score_after": 19621
+ },
+ {
+  "function": "func_802F1444",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget nearly used); draft is unchanged. Next step: first compile a corrected draft: drop the M2C_MEMCPY_ALIGNED/u8 sp[256] (check frame size against target), and collapse the repeated D_80348Bxx switch-like chains into one helper over values 1,2,4,8,0x10,0x20 mapping to D_80329044 offsets 0,8,4,0xC,0x10,0x14 (check the ordering of the 4-case tree against the target's branches).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819688.319293,
+  "score_before": 19621,
+  "score_after": 19621
+ },
+ {
+  "function": "func_802F1444",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near end of session; no compile by me. Draft (rev 02ab85eacd88aa55b63f, saved 19621) is wrong in structure: the local u8 sp[256] and the M2C_MEMCPY_ALIGNED of 0x30 bytes into sp30 are not real, and the sp2C-based var_s0 is read uninitialised. Repeated if-chains on D_80348B6D/B7F/B87/B8F/B97 map byte values 1,2,4,8,0x10,0x20 to D_80329044 offsets 0,8,4,0xC,0x10,0x14 (the draft's offsets are not in the right order: the 4 case uses 4 and 2 uses 8). Next step: check the frame size and the first D_80329044 loads in get_assembly, write one helper macro for the byte->offset mapping, and compile a smaller version before adding the func_8021E87C calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848075.433224,
+  "score_before": 18441,
+  "score_after": 18441
+ },
+ {
+  "function": "func_802F1444",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft (rev 02ab85eacd88aa55b63f) is structurally wrong (u8 sp[256] and M2C_MEMCPY_ALIGNED are not real; var_s0 = sp2C is read uninitialised). The repeated if-chains on D_80348B6D/B7F/B87/B8F/B97 map byte values 1,2,4,8,0x10,0x20 to offsets 0,8,4,0xC,0x10,0x14 of D_80329044 (value 4 -> 4). Next step: write a clean C with one helper-style block for the value->offset switch (check whether IDO emits a jump table or a compare chain), drop the memcpy/sp array, and compile to read the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863366.2075362,
+  "score_before": 18441,
+  "score_after": 18441
+ },
+ {
+  "function": "func_802F1444",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: this session is ending for capacity, so I released without a compile. The draft is structurally wrong: `u8 sp[256]` and M2C_MEMCPY_ALIGNED are not real, and var_s0 = sp2C reads an uninitialised value. The repeated if-chains on D_80348B6D/B7F/B87/B8F/B97 map byte values 1,2,4,8,0x10,0x20 to offsets 0,8,4,0xC,0x10,0x14 of D_80329044. Next step: rebuild the function from the target assembly, not from this draft. Start with the first func_8021E6EC call and the sp30 copy of 0x30 bytes from D_803285F4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875087.247025,
+  "score_before": 18441,
+  "score_after": 18441
+ },
+ {
+  "function": "func_802F1444",
+  "text": "Not matched. Tried a cleaned rewrite (rev e81cb057ef758da030e7, score 25426, worse than saved 18441): replaced the 6 if-chains with a static helper `pick()`, which is not a real symbol and fails to link. Helper must be inlined, as the target has no call there. Structure still to fix: the target is ~269 insns with a 0x60-byte frame (saved best has 0x68). The first block copies 0x30 bytes from D_803285F4 into a stack array (lw/sw loop, 12 words). Each D_80348B6D/B7F/B87/B8F/B97 byte-value chain maps 1,2,4,8,0x10,0x20 to D_80329044 offsets 0,8,4,0xC,0x10,0x14 (value 4 -> offset 4, 1 -> 0), with a default that reads the stack slot sp2C. Next step: write every chain inline as an explicit if-else, check the frame size with the 0x60 prologue, then fix the register allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012794.34381,
+  "score_before": 19621,
+  "score_after": 19621,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
+ },
+ {
+  "function": "func_802F1444",
+  "text": "Not matched. Rewrote as nested else-if chains (no helper): Tbl30 struct copy of D_803285F4 (0x30 bytes, copied in target before the 1.0 constant load), chains on D_80348B6D[arg3], D_8032AA80 (0xE -> arg0->0x1BC 6/7 dispatch, 0xD -> B97 chain, else tbl[func_8030A36C(arg3)]), D_80348B7F/8F/87/97 chains. Each chain's innermost default keeps previous s0 (only the first chain's default reads uninitialised 0x2C slot). Score 25374 (saved best 18441 from older draft). Frame is 0x68 vs target 0x60 (my locals too large: sp2C + 0x30 tbl; need exact local layout). Target also hoists lui 0x3FF00000 for the 1.0 double before the copy; and it loads D_80329044 base once into v1 and uses offsets from it (compiler CSE of the base). Next step: make the frame 0x60 first (try a plain s32 tbl[12] copy loop or drop sp2C and read an uninit local), then fix the copy scheduling; consider compile_and_diff with the chain expressed as one shared base pointer `s32 *base = (s32*)D_80329044;` to match v1 reuse.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032904.1539872,
+  "score_before": 19621,
+  "score_after": 19621,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
+ },
+ {
+  "function": "func_802F1444",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget reached. Start from the saved best (score 19621 per handoff), not the m2c draft here, which has an uninitialised sp2C and an empty-case bug. Next step: rebuild the 6 if-chains as inline selects on D_80348B6D[arg3], D_8032AA80 and the D_80348B7F/87/8F/97 flags, keeping the 0x30-byte struct copy from D_803285F4 first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041093.106952,
+  "score_before": 18441,
+  "score_after": 18441
+ },
+ {
+  "function": "func_802F1444",
+  "text": "Not matched; no real attempt this session. One compile of a stub (score 24038, 48 of 269 instructions) was worse than the saved best (18441), so the saved best stays. Start from the saved best (nested else-if chains with a 0x30-byte struct copy of D_803285F4 before the 1.0 constant load), not the m2c draft (uninitialised sp2C, empty-case bugs, M2C macros). Next step: rebuild the full if-chains on D_80348B6D[arg3], D_8032AA80, and the D_80348B7F/87/8F/97 flags, keeping all 269 instructions, then compile before tuning.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283823.051146,
+  "score_before": 19621,
+  "score_after": 19621,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
+ },
+ {
+  "function": "func_802F1444",
+  "text": "Not matched. Saved best stays 16840 (permuter draft, has an invalid u8 sp[256] and sp2C read; do not build on it). Clean rewrites, all worse: 19306-24183. Findings: (1) D_80329044 is a word table read at offsets 0..0x14 (index 0..5 as s32 *D[]). (2) Do NOT use switch: IDO emits a jump table into .rodata, which breaks linking. Use if/else-if chains in source order 4,2,1,8,0x10,0x20. (3) Frame must be 0x60 with sp2C at 0x2C and the 0x30-byte copy of D_803285F4 at 0x30. Any u8/s32 temp local, or a Buf48 struct local, makes the frame 0x68. The if-chain that re-reads D_80348B6D[arg3] in each compare keeps the frame at 0x60 (rev 0998d7858873). (4) The target loads D_80348B6D[arg3] once (lbu into $v0), and hoists the constants 4..0x20 into $t0..$t5 across the function. (5) The 0xD block and the 0xE block compare D_80348B97 / D_80348B87 / D_80348B8F / D_80348B7F with the same chain. Next step: from rev 0998d7858873 (frame OK), find a way to keep the constants in registers (maybe declare the 4..0x20 compares in one shared block) before touching any chain body. Also check the call argument order: the target calls func_8021E6EC(0.0,1.0) after the memcpy.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390149.914619,
+  "score_before": 19621,
+  "score_after": 19306,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
+ },
+ {
+  "function": "func_802F1444",
+  "text": "Solved C, waiting for the profile ido-5.3-ncc (repair request 1798164270-6e62: ido-7.1-ncc's edgcpfe + IDO 5.3 uopt/ugen/as1). Run by hand through that mix every instruction equals the target (relocations not linked, so not a judged match). ido-7.1-ncc gives 130 (only the block copy's registers, $at in the target), ido-5.3 19120 (cfe turns each 6-case switch into a jump table; target has beq chains in source order 4,2,1,8,0x10,0x20, the edgcpfe sign). m2c's setTextScale(0.0, 1.0) is wrong: it is (1.0, 1.0). NEXT STEP: when ido-5.3-ncc exists, suggest(function, compiler='ido-5.3-ncc', flags='-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul') with this source, nothing else to change:\ntypedef struct { char *name[12]; } TypeNames;\ns32 getEntityTypeCode(s32);\nvoid setTextFontIndex(s32);\nvoid setTextRgba(u8, u8, u8, u8);\nvoid setTextScale(f64, f64);\nvoid drawTextAt(s32, s32, char *);\nextern TypeNames D_803285F4;\nextern char D_80328624[];\nextern char D_80328634[];\nextern char D_8032863C[];\nextern char D_80328644[];\nextern char *D_80329044[];\nextern u8 D_80348B6D[];\nextern u8 D_80348B7F;\nextern u8 D_80348B87;\nextern u8 D_80348B8F;\nextern u8 D_80348B97;\nextern u8 sGameMode;\n\nvoid func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {\n    TypeNames types;\n    char *name;\n    s32 type;\n    types = D_803285F4;\n\n    setTextScale(1.0, 1.0);\n    switch (D_80348B6D[arg3]) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    setTextFontIndex(2);\n    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);\n    switch (sGameMode) {\n    case 0xE:\n    switch (*(s32 *)((u8 *)arg0 + 0x1BC)) {\n    case 6:\n    switch (D_80348B7F) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328624);\n    break;\n    case 7:\n    switch (D_80348B8F) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328634);\n    break;\n    default:\n    switch (D_80348B87) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_8032863C);\n    break;\n    }\n    break;\n    case 0xD:\n    switch (D_80348B97) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328644);\n    break;\n    default:\n    drawTextAt(arg1, arg2, name);\n    type = getEntityTypeCode(arg3);\n    drawTextAt(arg1, arg2 - 8, types.name[type]);\n    break;\n    }\n}",
+  "by": "manual-2dc49b5868c245ad",
+  "created_at": 1798169199.585926,
+  "score_before": 20630,
+  "score_after": 20630,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
+ },
+ {
+  "function": "func_802F1444",
+  "text": "Exact C found by hand under edgcpfe + IDO 5.3 back end; blocked only on the missing profile ido-5.3-ncc (repair request 1798164270-6e62). See the note with the full source: suggest it under ido-5.3-ncc once the profile exists; 130 under ido-7.1-ncc.",
+  "by": "manual-2dc49b5868c245ad",
+  "created_at": 1798169211.463078,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
+ },
+ {
+  "function": "func_802F1444",
+  "text": "Blocked on a compiler profile the app does not have (ido-5.3-ncc: 7.1's NCC front end edgcpfe over IDO 5.3's uopt/ugen/as1; repair request 1798164270-6e62). Exact C exists: the \"Closer attempt\" C (score 130 under ido-7.1-ncc, typed TypeNames record, five switches in source order 4,2,1,8,0x10,0x20) compiled by hand through 7.1 edgcpfe then 5.3 uopt, ugen, as1 equals all 269 target instructions (relocated immediates masked; not a linked judge verdict). Signs: block copy through $at (5.3 back end) AND switches as source-order beq chains with a trailing b, no jump table for six cases (NCC front end; 5.3's cfe makes a jump table from five cases, 19120; goto dispatch is straightened by uopt into bne ladders, 25066). Next step: when the ido-5.3-ncc profile exists, suggest() that C unchanged under it with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Do not spell more C under 5.3 or 7.1. setTextScale is (1.0, 1.0), not (0.0, 1.0).",
+  "by": "manual-10a670e618874ceb",
+  "created_at": 1798170673.609542,
+  "score_before": 16840,
+  "score_after": 16840
+ },
+ {
+  "function": "func_802F1444",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on a compiler profile the app does not have (ido-5.3-ncc: 7.1's NCC front end edgcpfe over IDO 5.3's uopt/ugen/as1; repair request 1798164270-6e62). Exact C exists: the \"Closer attempt\" C (score 130 under ido-7.1-ncc, typed TypeNames record, five switches in source order 4,2,1,8,0x10,0x20) compiled by hand through 7.1 edgcpfe then 5.3 uopt, ugen, as1 equals all 269 target instructions (relocated immediates masked; not a linked judge verdict). Signs: block copy through $at (5.3 back end) AND switches as source-order beq chains with a trailing b, no jump table for six cases (NCC front end; 5.3's cfe makes a jump table from five cases, 19120; goto dispatch is straightened by uopt into bne ladders, 25066). Next step: when the ido-5.3-ncc profile exists, suggest() that C unchanged under it with -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Do not spell more C under 5.3 or 7.1. setTextScale is (1.0, 1.0), not (0.0, 1.0).",
+  "by": "manual-10a670e618874ceb",
+  "created_at": 1798170674.057038,
+  "score_before": 16840,
+  "score_after": 16840
  }
 ]
