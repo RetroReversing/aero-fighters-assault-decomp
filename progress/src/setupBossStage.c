@@ -46,7 +46,7 @@ extern f32 D_80341EB4;
 extern f32 D_80341EB8;
 extern f32 D_80341EBC;
 
-s32 func_802C6EA8(Stage *stage, s32 arg1, s32 arg2, Actor *player) {
+/* Sets up the boss stage: boss object, player start pose, three weapon mounts, inner/outer gun turrets, and the actor paths. */ s32 setupBossStage(Stage *stage, s32 arg1, s32 arg2, Actor *player) {
     s32 i;
     f32 mtx[16];
     AuxSlot *aux;
