@@ -13285,14 +13285,6 @@
   "score_after": 41243
  },
  {
-  "function": "func_8031E8EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim from lapsing. Draft is large (3124 bytes, recorded best 37680 under ido-7.1, 34071 under ido-5.3). Draft issues: lots of f32 temporaries and sp80[] reuse as scratch that m2c mixes up; the (s16) (s32) casts on the sp164..sp174 stores and the `(s32) ... << 5` func_8021F35C args are probably wrong; `__repair_pin_0` is an m2c artifact and should be removed. Next step: try_compiler(ido-5.3) on the saved best, then fix the f32 scratch temporaries (sp80/sp190) one block at a time, starting from the first loop body.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796660013.147151,
-  "score_before": 37680,
-  "score_after": 37680
- },
- {
   "function": "func_802C0174",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to avoid lapsing. Recorded best 20677 under ido-7.1 -O2; 19032 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler on the saved best first). Draft problems: the sp1CC/sp178/spD0/sp124 matrix blocks use an m2c copy-in/copy-out pattern (sp1C8=sp1FC ... math_mtx4Identity ... sp1FC=sp1C8) that is probably a struct copy of a Mtx-like 4x4 array, so declare them as one f32 array and copy with a loop or a struct assign; the M2C_FIELD(..., M2C_UNK (**)(void*,f32*), 0x64) indirect calls should be declared as proper function pointer typedefs. Next step: try -O3 profile, then replace the matrix copy-in/out with a single f32 mtx[16]-style local.",
   "by": "api-claude-haiku-5-5-20",
@@ -32533,14 +32525,6 @@
   "score_after": 36452
  },
  {
-  "function": "func_8031E8EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (no compile; session budget nearly used). Draft is far off (best 37680 under ido-7.1; 26422 under ido-5.3 recorded). Known problems: sp14C[3] is declared in an inner block but used in the outer scope (sp14C is read before it is written, so the first func_8020664C call's output is never stored into the right local); several f32 values are stored into s16 casts (sp164..sp174) and the `(s32) ... << 5` func_8021F35C args; the goto block_20 / 'do {} while' decode is an m2c artefact. Next step: first fix the uninitialised sp14C/sp11C pair (the call func_8020664C(arg1,1,&sp11C) should write the struct the subtraction reads), then compile and check the frame size before any float work.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797711.0004969,
-  "score_before": 30075,
-  "score_after": 30075
- },
- {
   "function": "func_802C0174",
   "text": "Not matched; best 18810 (b1b5e1e1c013f39831c6). Measured on 7319c116 (no gain): target frame is addiu sp,-0x220 with sw $zero,0x218(sp) and sp21C at 0x21c; ours is -0x160, so the locals block is much smaller than the target's (the target has large matrix locals sp1CC/sp178/sp124/spD0 plus sp100[3] etc.). Stack offsets cascade from this, so fix the locals/frame first. Also the linker reports D_80341A7C (jump table data) differs: target table entries 0x80022C50-style, ours differ, so the switch structure (case 1-4 / 5-8 / case 0 dummy) likely needs fixing before the table can match. The chain_0 goto/do-while hack in the candidate is a m2c artifact and should be removed in a clean rewrite. Next step: rewrite the function cleanly from the assembly with the matrix locals declared as one f32 mtx[16]-style array per block so the frame becomes 0x220, then re-check the jump table.",
   "by": "api-claude-haiku-5-5-20",
@@ -41722,14 +41706,6 @@
   "created_at": 1796822591.6895092,
   "score_before": 36452,
   "score_after": 36452
- },
- {
-  "function": "func_8031E8EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Draft is 3124 bytes with a best of 30075 under ido-7.1 and 26422 under ido-5.3 (recorded, not applied). Known problems: the draft has an inner-block `s32 sp14C[3]` that is read in the outer scope before it is written, so the func_8020664C output never reaches the rig, which is a real bug to fix first. Many f32 scratch values are mixed through sp80[] and sp190[], and the (s16)(s32) casts on the sp164..sp174 stores need checking. Next step: fix the sp14C scoping, confirm the stack frame matches the 0x?? target, then work through the float-store order with compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822598.605962,
-  "score_before": 30075,
-  "score_after": 30075
  },
  {
   "function": "func_802C0174",
@@ -53294,14 +53270,6 @@
   "score_after": 36452
  },
  {
-  "function": "func_8031E8EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Best saved 30075 under ido-7.1 (historical, revision b2f5c5f5500a95e5b908 is the saved draft); ido-5.3 variant recorded at 26422 (unverified). Known problems: `s32 sp14C[3]` is declared in the inner if-block but read in the outer scope (sp14C is read before any write, so the func_8020664C output never reaches the rig); float results stored into s32 slots (`*(s32*)... = 1.0f;`); a goto block_20 with an empty label; a `__repair_pin_0 = 1.0f` pin pattern that should be removed. Next step: make sp14C a function-scope local and pass its address to func_8020664C, then fix the float-to-s32 stores, then compare the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850003.727947,
-  "score_before": 30075,
-  "score_after": 30075
- },
- {
   "function": "func_802C0174",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Reviewed work packet only. Target frame is addiu sp,-0x220 (sw zero,0x218; swc1 0x21C), while the saved best (18810) has a much smaller locals block (-0x160), so every stack offset cascades. The saved best also contains non-real hacks (chain_once_0 do-while goto, arg0_in copy, record_index/unused_choice) and uses sp100[3] inconsistently (the m2c draft's sp100 as scalar is also wrong). Callee 8022A0D0 is declared inconsistently (caller sees f32*,?,?,? but matched definition is void(void*,f32,f32,f32)); fix that prototype first. Next step: rebuild from the m2c draft with a clean if/else structure (no goto/do-while), a frame-matching local set (large matrix locals sp1CC/sp178/sp124/spD0 plus sp100[3]), and compare the first mismatch only after the frame size matches.",
   "by": "api-claude-haiku-5-5-20",
@@ -58258,15 +58226,6 @@
   "score_after": 36452
  },
  {
-  "function": "func_8031E8EC",
-  "text": "Compiled once under ido-7.1. Baseline b2f5c5f5500a95e5b908 scores 30075 (61% match, 781 insns both sides). Tried sp11C->sp14C in the func_8020664C call: that was wrong (target passes &sp11C at 0x11c), and the score stayed 30075 with a different frame size (0x218 vs target 0x1f8). Real problems: the draft's stack frame is too large (locals need to shrink by 0x20), the inner-block `s32 sp14C[3]` is read in the outer scope, and the draft has many m2c artifacts (__repair_pin, goto block_20, temp_* chains) that need cleaning. Register allocation differs throughout (lbu/lh/lwc1 register choice). Next step: fix the declaration scope/stack layout first (make sp11C the M2C_UNK at 0x11c and remove the inner sp14C), then recompile and read the first stack mismatch before touching registers. Large function; low expected yield in a short session.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866658.821436,
-  "score_before": 30704,
-  "score_after": 30075,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:872efed85093e47937a5245d6b4924d4da566ce6d76c7c2a8c96578551184e69"
- },
- {
   "function": "func_802C0174",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); reviewed the work packet only. The target frame is addiu sp,-0x220 (sw zero,0x218; swc1 0x21C). The saved best (18810, revision b1b5e1e1c013f39831c6) has a much smaller locals block (-0x160), so all stack offsets cascade. Its C also contains non-real scaffolding (chain_once_0 do-while goto, arg0_in copy, record_index/unused_choice), which should be removed before any further tuning. Next step: rewrite the function cleanly from the target assembly with locals sized to reach 0x220 (sp218 at 0x218, sp21C at 0x21C), with the switch on arg3 as in the 0xE18 branch, then check the first stack-offset mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -62683,14 +62642,6 @@
   "created_at": 1796877669.683251,
   "score_before": 36452,
   "score_after": 36452
- },
- {
-  "function": "func_8031E8EC",
-  "text": "Low-effort session; no real work on this function. By mistake I submitted a placeholder compile, which replaced the current candidate revision with a 1-line stub (revision 782eab3ce0800173762b). The real best is saved_best b2f5c5f5500a95e5b908 (score 30075, ido-7.1); recover it with get_candidate(base=saved_best) before any further work. Function is 3124 bytes with a messy m2c draft (__repair_pin hacks, wrong stack frame: locals need to shrink by 0x20, sp14C declared in inner block but read outside). Next step: restore saved_best, then fix the frame/declaration scope first before register-level tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877700.913909,
-  "score_before": 30075,
-  "score_after": 30075
  },
  {
   "function": "sampleAnimLinePose",
@@ -70846,14 +70797,6 @@
   "score_after": 35397
  },
  {
-  "function": "func_8031E8EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on effort budget. Start from saved_best b2f5c5f5500a95e5b908 (ido-7.1, 30075, 781 insns both sides), not the m2c draft and not a stub revision (782eab3ce080 is a one-line placeholder; do not use). Known gaps: frame too large (the draft locals need to shrink by about 0x20: target frame 0x1f8, candidate 0x218); the inner-block `s32 sp14C[3]` must be placed so the func_8020664C call passes &sp11C at 0x11c; the `goto block_20` / `__repair_pin_0` constructs are speculative. ido-5.3 variant scored 26422 on an earlier compile. Next step: remove the unused temp_* declarations, then fix the sp14C/sp11C declaration so the frame reaches 0x1f8, then check the register order of the loop body.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014006.643299,
-  "score_before": 30075,
-  "score_after": 30075
- },
- {
   "function": "updateActorSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); reviewed the packet only. func_802BEAD0 is a 3212-byte m28E state machine (states 0..4, float thresholds, many func_8021B240/8021BAE0/803029xx calls). The candidate is still raw m2c output (Rec_* per-temp typedefs, dead_count_0..4 scaffolding, do{}while(0) wrappers, repair_tail_label, block_90 goto). Prior best 4491 (revision c5d2991896cc1b27650d) came from stripping that scaffolding. Next step: start from the c5d2991896cc1b27650d revision, remove the Rec_* typedefs and dead_count scaffolding, then split the function into per-state blocks and compile each state separately to localise the mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -76884,15 +76827,6 @@
   "score_after": 35397
  },
  {
-  "function": "func_8031E8EC",
-  "text": "Still far from matched: score 28874 (best so far) at revision 09cdf6bceb95a58c88f5 (saved_best b2f5c5f5500a95e5b908 = 30075 with the m2c-style draft). Frame mismatch: target addiu $sp,-0x1f8, candidate -0x220 (about 0x28 too large; locals sp1D8[6], sp1C0[6], sp190[9], sp14C[3] etc. in the draft are inflated and inner-block sp14C is uninitialised-use, so the draft is semantically wrong too: sp14C should be the second func_8020664C output). Local repair nested_test_switch (switch on mA4 with case 1 / case 2 replacing the nested != chain) gave the 28874 gain; the goto-loop variant (do-while -> goto) was worse (31992) and the sp172 temp variant worse (31044). Next step: rewrite the function from scratch with clean locals (drop the sp14C block-scope hack, shrink arrays to match the 0x1f8 frame), then re-run the switch repair. Low priority: 698 mismatched rows, consider a different agent with more budget.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034429.201728,
-  "score_before": 30075,
-  "score_after": 28874,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:872efed85093e47937a5245d6b4924d4da566ce6d76c7c2a8c96578551184e69"
- },
- {
   "function": "func_802C0174",
   "text": "Not matched; no improvement this claim. Saved best b1b5e1e1c013f39831c6 = 18810 (490 mismatched rows). Target frame addiu sp,-0x220 vs candidate -0x160, so every stack offset cascades. Linked diagnostics also show the jump-table data at D_80341A7C differs from the ROM (our switch/jump table entries don't match the original's case layout), so the switch on arg3 (cases 1-4, 5-8, and the E18 switch) needs restructuring to produce the target's jump table. Local repairs (scalar_storage_reuse, explicit_loop_backedge) gave no gain. Next step: first rebuild the switch shapes to get the D_80341A7C jump table matching (check the target's dispatch sltiu immediate), then fix the frame by shrinking/adding the sp locals.",
   "by": "api-claude-haiku-5-5-20",
@@ -80235,14 +80169,6 @@
   "score_after": 35397
  },
  {
-  "function": "func_8031E8EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on effort budget. Start from saved_best b2f5c5f5500a95e5b908 (ido-7.1, 30075) or revision 09cdf6bceb95a58c88f5 (28874, best per history), not the m2c draft. Known gaps: target frame is addiu sp,-0x1f8 but the candidate is -0x220 (about 0x28 too large). The draft's locals sp1D8[6], sp1C0[6], sp190[9], sp14C[3] are inflated, and the inner-block sp14C is used before it is set (the draft is semantically wrong there too). Next step: shrink the locals by 0x28 (try dropping sp14C and sp80[2]), then compile and check the first 's' row before touching registers. The ido-5.3 variant (25081) is closer under that profile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042155.403796,
-  "score_before": 28874,
-  "score_after": 28874
- },
- {
   "function": "func_802C0174",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on context budget. Start from saved_best b1b5e1e1c013f39831c6 (18810; 490 mismatched rows). The ido-7.1 -O3 variant scored 18737, slightly better under that profile. Do not reuse the chain_0/chain_once_0 goto scaffolding or the arg0_in copy; those are not real structure. Known gaps: the target frame is addiu sp,-0x220 (sw zero,0x218; swc1 0x21C), but the candidate is -0x160, so every stack offset cascades. The switch on arg3 has 4-case and 5-8-case jump tables (D_80341A7C), and our case layout does not match. Next step: rebuild the locals block (sp218/sp21C at the top, then the sp1xx f32 pairs) to reach frame 0x220, then fix the switch layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -81069,14 +80995,6 @@
   "created_at": 1797043624.343467,
   "score_before": 35397,
   "score_after": 35397
- },
- {
-  "function": "func_8031E8EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best saved C is revision 09cdf6bceb95a58c88f5 (score 28874). I reviewed the packet only and did not compile this claim. Known gaps: the target frame is addiu sp,-0x1f8, the candidate is -0x220 (about 0x28 too large). The m2c draft's locals (sp1D8[6], sp1C0[6], sp190[9], sp14C[3] inside an inner block, and sp80/temp_* aliases) are inflated, and sp14C is read before it is set, so the draft is semantically wrong as well as oversized. Sub-claim: the ido-5.3 variant scores 25081, which is closer under that profile. Next step: start from the ido-5.3 variant with try_compiler, then rewrite the sp14C/sp11C block as a single local that matches the target's frame size before touching register choices. Also check the record struct offsets (m70, mD4, mDC, mB8) against the callers using guess_struct(arg0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043631.706583,
-  "score_before": 28874,
-  "score_after": 28874
  },
  {
   "function": "func_802C0174",
@@ -92579,14 +92497,6 @@
   "score_after": 1720
  },
  {
-  "function": "func_8031E8EC",
-  "text": "Profile probe: this saved C scores 25081 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 28874 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797108958.171956,
-  "score_before": 28874,
-  "score_after": 25081
- },
- {
   "function": "ddPollSectorTransfer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7447 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 34735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -100964,15 +100874,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07d4f4f12366709c9ecc2926516abcf21607630c22e8274d773afa5f8beddd4f"
  },
  {
-  "function": "func_8031E8EC",
-  "text": "Compiled this session: saved candidate b8b32eb27fe87fd1b839 rechecks at 23371 (70% match), target 781 insns, ours 789. First mismatch is the frame size (target addiu sp,-0x1f8, ours -0x220) and the saved-register spills (target sw ra at 0x7c, s6 at 0x78). Six local-repair variants were all worse than 23371 (best 23376, variant 5 at 23591); none kept. Next step: shrink the locals (sp1D8/sp190/sp1C0 and the sp14C/sp11C pair) to reach frame 0x1f8 before touching register order; also try the C under ido-5.3 via try_compiler, as the earlier note suggests.",
-  "by": "claude-haiku-61",
-  "created_at": 1797295657.282936,
-  "score_before": 28874,
-  "score_after": 23371,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:872efed85093e47937a5245d6b4924d4da566ce6d76c7c2a8c96578551184e69"
- },
- {
   "function": "initVehicleHud",
   "text": "Releasing at 990 (98.7%, revision b5cf42bc876d2aece0ee). Reason I'm stopping: two frame-size experiments left the score unchanged (removing the sp58/sp54 loop assignments, and the earlier cast fix). The remaining 24-byte frame gap (ours 0x80, target 0x68) and the loop register swap (a1 vs a2) need a different local structure, which I did not find this session. Next step: identify which local or call result holds the extra 0x18 bytes (compare with get_assembly focus=mismatch) before editing the loop.",
   "by": "claude-haiku-61",
@@ -108471,15 +108372,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07d4f4f12366709c9ecc2926516abcf21607630c22e8274d773afa5f8beddd4f"
  },
  {
-  "function": "func_8031E8EC",
-  "text": "Cannot get closer in this pass: the function is 781 insns and every candidate I can build cheaply is a stub. The saved best (23371, revision b8b32eb27fe87fd1b839) is the start, not the m2c draft. First mismatch: frame (target addiu sp,-0x1f8, saved best -0x220), ra at 0x7c, s6 at 0x78. It has __repair_pin_0 and temp hacks. Next step: try the ido-5.3 profile probe (try_compiler with the saved best C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), then fix the frame size before register work. My stub compile (3f1261e0ee9fe4239996, 77880) is not a real candidate.",
-  "by": "claude-haiku-61",
-  "created_at": 1797393319.635157,
-  "score_before": 23371,
-  "score_after": 23371,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:872efed85093e47937a5245d6b4924d4da566ce6d76c7c2a8c96578551184e69"
- },
- {
   "function": "initVehicleHud",
   "text": "Compiled the candidate once this claim. My rewrite (rev 446f17fb1275eb90e5d6) scores 6196, far worse than the saved best (795, rev 179def257be1059f702e). Its first mismatch is the frame: target addiu -0x68 with ra at 0x4c, mine -0x78 with ra at 0x5c. The saved best is the better starting point. Budget ran out with 3/3 no-improvement compiles, so I stopped here.\nRewrote the loops as do-while and removed the sp58/sp54/sp5C locals; scored 6196 (worse than saved 795), frame grew to -0x78.\nCompiled once: 6196. Frame -0x78 vs target -0x68, s2 used as base instead of s0, extra sw of s1/s0 spills.",
   "by": "claude-haiku-61",
@@ -112961,14 +112853,6 @@
   "score_before": 36452,
   "score_after": 33424,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:07d4f4f12366709c9ecc2926516abcf21607630c22e8274d773afa5f8beddd4f"
- },
- {
-  "function": "func_8031E8EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session. 781 insns with heavy float and s16 field code; the saved best (23371, rev b8b32eb27fe87fd1b839) is an m2c draft full of __repair_* hacks. Known mismatch: frame size (target addiu sp,-0x1f8 vs ours -0x220), with ra at 0x7c and s6 at 0x78. Needs a clean rewrite from get_assembly with the struct layout kept as-is. Next step: shrink the locals (sp1D8/sp190/sp1C0 and sp14C) to match the 0x1f8 frame before touching control flow.",
-  "by": "claude-haiku-61",
-  "created_at": 1797408500.124204,
-  "score_before": 23371,
-  "score_after": 23371
  },
  {
   "function": "initVehicleHud",
@@ -134056,5 +133940,121 @@
   "score_before": 23400,
   "score_after": 23400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6481f8d51998667ab971c72c6038384670d8da711442372cd8f7e9f8fd5a279"
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim from lapsing. Draft is large (3124 bytes, recorded best 37680 under ido-7.1, 34071 under ido-5.3). Draft issues: lots of f32 temporaries and sp80[] reuse as scratch that m2c mixes up; the (s16) (s32) casts on the sp164..sp174 stores and the `(s32) ... << 5` func_8021F35C args are probably wrong; `__repair_pin_0` is an m2c artifact and should be removed. Next step: try_compiler(ido-5.3) on the saved best, then fix the f32 scratch temporaries (sp80/sp190) one block at a time, starting from the first loop body.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796660013.147151,
+  "score_before": 37680,
+  "score_after": 37680
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (no compile; session budget nearly used). Draft is far off (best 37680 under ido-7.1; 26422 under ido-5.3 recorded). Known problems: sp14C[3] is declared in an inner block but used in the outer scope (sp14C is read before it is written, so the first func_8020664C call's output is never stored into the right local); several f32 values are stored into s16 casts (sp164..sp174) and the `(s32) ... << 5` func_8021F35C args; the goto block_20 / 'do {} while' decode is an m2c artefact. Next step: first fix the uninitialised sp14C/sp11C pair (the call func_8020664C(arg1,1,&sp11C) should write the struct the subtraction reads), then compile and check the frame size before any float work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797711.0004969,
+  "score_before": 30075,
+  "score_after": 30075
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Draft is 3124 bytes with a best of 30075 under ido-7.1 and 26422 under ido-5.3 (recorded, not applied). Known problems: the draft has an inner-block `s32 sp14C[3]` that is read in the outer scope before it is written, so the func_8020664C output never reaches the rig, which is a real bug to fix first. Many f32 scratch values are mixed through sp80[] and sp190[], and the (s16)(s32) casts on the sp164..sp174 stores need checking. Next step: fix the sp14C scoping, confirm the stack frame matches the 0x?? target, then work through the float-store order with compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822598.605962,
+  "score_before": 30075,
+  "score_after": 30075
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Best saved 30075 under ido-7.1 (historical, revision b2f5c5f5500a95e5b908 is the saved draft); ido-5.3 variant recorded at 26422 (unverified). Known problems: `s32 sp14C[3]` is declared in the inner if-block but read in the outer scope (sp14C is read before any write, so the func_8020664C output never reaches the rig); float results stored into s32 slots (`*(s32*)... = 1.0f;`); a goto block_20 with an empty label; a `__repair_pin_0 = 1.0f` pin pattern that should be removed. Next step: make sp14C a function-scope local and pass its address to func_8020664C, then fix the float-to-s32 stores, then compare the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850003.727947,
+  "score_before": 30075,
+  "score_after": 30075
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "Compiled once under ido-7.1. Baseline b2f5c5f5500a95e5b908 scores 30075 (61% match, 781 insns both sides). Tried sp11C->sp14C in the func_8020664C call: that was wrong (target passes &sp11C at 0x11c), and the score stayed 30075 with a different frame size (0x218 vs target 0x1f8). Real problems: the draft's stack frame is too large (locals need to shrink by 0x20), the inner-block `s32 sp14C[3]` is read in the outer scope, and the draft has many m2c artifacts (__repair_pin, goto block_20, temp_* chains) that need cleaning. Register allocation differs throughout (lbu/lh/lwc1 register choice). Next step: fix the declaration scope/stack layout first (make sp11C the M2C_UNK at 0x11c and remove the inner sp14C), then recompile and read the first stack mismatch before touching registers. Large function; low expected yield in a short session.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866658.821436,
+  "score_before": 30704,
+  "score_after": 30075,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:872efed85093e47937a5245d6b4924d4da566ce6d76c7c2a8c96578551184e69"
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "Low-effort session; no real work on this function. By mistake I submitted a placeholder compile, which replaced the current candidate revision with a 1-line stub (revision 782eab3ce0800173762b). The real best is saved_best b2f5c5f5500a95e5b908 (score 30075, ido-7.1); recover it with get_candidate(base=saved_best) before any further work. Function is 3124 bytes with a messy m2c draft (__repair_pin hacks, wrong stack frame: locals need to shrink by 0x20, sp14C declared in inner block but read outside). Next step: restore saved_best, then fix the frame/declaration scope first before register-level tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877700.913909,
+  "score_before": 30075,
+  "score_after": 30075
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on effort budget. Start from saved_best b2f5c5f5500a95e5b908 (ido-7.1, 30075, 781 insns both sides), not the m2c draft and not a stub revision (782eab3ce080 is a one-line placeholder; do not use). Known gaps: frame too large (the draft locals need to shrink by about 0x20: target frame 0x1f8, candidate 0x218); the inner-block `s32 sp14C[3]` must be placed so the func_8020664C call passes &sp11C at 0x11c; the `goto block_20` / `__repair_pin_0` constructs are speculative. ido-5.3 variant scored 26422 on an earlier compile. Next step: remove the unused temp_* declarations, then fix the sp14C/sp11C declaration so the frame reaches 0x1f8, then check the register order of the loop body.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014006.643299,
+  "score_before": 30075,
+  "score_after": 30075
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "Still far from matched: score 28874 (best so far) at revision 09cdf6bceb95a58c88f5 (saved_best b2f5c5f5500a95e5b908 = 30075 with the m2c-style draft). Frame mismatch: target addiu $sp,-0x1f8, candidate -0x220 (about 0x28 too large; locals sp1D8[6], sp1C0[6], sp190[9], sp14C[3] etc. in the draft are inflated and inner-block sp14C is uninitialised-use, so the draft is semantically wrong too: sp14C should be the second func_8020664C output). Local repair nested_test_switch (switch on mA4 with case 1 / case 2 replacing the nested != chain) gave the 28874 gain; the goto-loop variant (do-while -> goto) was worse (31992) and the sp172 temp variant worse (31044). Next step: rewrite the function from scratch with clean locals (drop the sp14C block-scope hack, shrink arrays to match the 0x1f8 frame), then re-run the switch repair. Low priority: 698 mismatched rows, consider a different agent with more budget.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034429.201728,
+  "score_before": 30075,
+  "score_after": 28874,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:872efed85093e47937a5245d6b4924d4da566ce6d76c7c2a8c96578551184e69"
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on effort budget. Start from saved_best b2f5c5f5500a95e5b908 (ido-7.1, 30075) or revision 09cdf6bceb95a58c88f5 (28874, best per history), not the m2c draft. Known gaps: target frame is addiu sp,-0x1f8 but the candidate is -0x220 (about 0x28 too large). The draft's locals sp1D8[6], sp1C0[6], sp190[9], sp14C[3] are inflated, and the inner-block sp14C is used before it is set (the draft is semantically wrong there too). Next step: shrink the locals by 0x28 (try dropping sp14C and sp80[2]), then compile and check the first 's' row before touching registers. The ido-5.3 variant (25081) is closer under that profile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042155.403796,
+  "score_before": 28874,
+  "score_after": 28874
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best saved C is revision 09cdf6bceb95a58c88f5 (score 28874). I reviewed the packet only and did not compile this claim. Known gaps: the target frame is addiu sp,-0x1f8, the candidate is -0x220 (about 0x28 too large). The m2c draft's locals (sp1D8[6], sp1C0[6], sp190[9], sp14C[3] inside an inner block, and sp80/temp_* aliases) are inflated, and sp14C is read before it is set, so the draft is semantically wrong as well as oversized. Sub-claim: the ido-5.3 variant scores 25081, which is closer under that profile. Next step: start from the ido-5.3 variant with try_compiler, then rewrite the sp14C/sp11C block as a single local that matches the target's frame size before touching register choices. Also check the record struct offsets (m70, mD4, mDC, mB8) against the callers using guess_struct(arg0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043631.706583,
+  "score_before": 28874,
+  "score_after": 28874
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "Profile probe: this saved C scores 25081 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 28874 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797108958.171956,
+  "score_before": 28874,
+  "score_after": 25081
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "Compiled this session: saved candidate b8b32eb27fe87fd1b839 rechecks at 23371 (70% match), target 781 insns, ours 789. First mismatch is the frame size (target addiu sp,-0x1f8, ours -0x220) and the saved-register spills (target sw ra at 0x7c, s6 at 0x78). Six local-repair variants were all worse than 23371 (best 23376, variant 5 at 23591); none kept. Next step: shrink the locals (sp1D8/sp190/sp1C0 and the sp14C/sp11C pair) to reach frame 0x1f8 before touching register order; also try the C under ido-5.3 via try_compiler, as the earlier note suggests.",
+  "by": "claude-haiku-61",
+  "created_at": 1797295657.282936,
+  "score_before": 28874,
+  "score_after": 23371,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:872efed85093e47937a5245d6b4924d4da566ce6d76c7c2a8c96578551184e69"
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "Cannot get closer in this pass: the function is 781 insns and every candidate I can build cheaply is a stub. The saved best (23371, revision b8b32eb27fe87fd1b839) is the start, not the m2c draft. First mismatch: frame (target addiu sp,-0x1f8, saved best -0x220), ra at 0x7c, s6 at 0x78. It has __repair_pin_0 and temp hacks. Next step: try the ido-5.3 profile probe (try_compiler with the saved best C under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), then fix the frame size before register work. My stub compile (3f1261e0ee9fe4239996, 77880) is not a real candidate.",
+  "by": "claude-haiku-61",
+  "created_at": 1797393319.635157,
+  "score_before": 23371,
+  "score_after": 23371,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:872efed85093e47937a5245d6b4924d4da566ce6d76c7c2a8c96578551184e69"
+ },
+ {
+  "function": "func_8031E8EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session. 781 insns with heavy float and s16 field code; the saved best (23371, rev b8b32eb27fe87fd1b839) is an m2c draft full of __repair_* hacks. Known mismatch: frame size (target addiu sp,-0x1f8 vs ours -0x220), with ra at 0x7c and s6 at 0x78. Needs a clean rewrite from get_assembly with the struct layout kept as-is. Next step: shrink the locals (sp1D8/sp190/sp1C0 and sp14C) to match the 0x1f8 frame before touching control flow.",
+  "by": "claude-haiku-61",
+  "created_at": 1797408500.124204,
+  "score_before": 23371,
+  "score_after": 23371
  }
 ]
