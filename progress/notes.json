@@ -13375,15 +13375,6 @@
   "score_after": null
  },
  {
-  "function": "func_802C6EA8",
-  "text": "Best candidate 6266 (revision 1caf02cd70034f79804b; 90.4%). Measured: target frame is 0xA8 (matrix f32[16] at sp+0x64, spills sp34..sp50 at 0x34..0x50, ra/s0-s2 at 0x20..0x2c, arg1/arg2 homes at 0xAC/0xB0); candidate frame is 0x170 with the matrix placed at 0x130, so the candidate has ~0xCC extra scalar stack slots. Likely cause: too many temporaries spilled across calls, or the sp34..sp50 pointer locals/temp_* set being live across calls differently. Also tried: hoisting D_8032AA74 load into tmp_d (6743->6266, helped); changing sp64 to f32[16] and passing sp64 directly (no score change, frame still 0x170). Register allocation still wrong (target lui t6 for D_8032AA74, candidate v0; s0/s1/s2 vs arg0 in s2). Next step: reduce scalar live-across-call temps (e.g. inline the temp_s0_N / temp_a0_N chains so each address is recomputed from arg0 as the target does: addiu $a0,$s2,0x2E5C before each call) and check whether the frame drops to 0xA8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659828.708852,
-  "score_before": 6743,
-  "score_after": 6266,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
- },
- {
   "function": "func_802D0CD8",
   "text": "Not attempted in earnest: my one compile was a placeholder (no function defined, so no score). The machine draft does not compile as is: `math_mtx4Identity(&sp198, 0x1F4)` and `math_mtx4Identity(&sp110)` mismatch the prototype, `unset_f0` is read uninitialised, and many sp locals (sp1E8..sp1E0 read before written) are used as call-argument addresses. Needs a clean rewrite from the assembly with the stack layout measured first (get_assembly + frame size). Next step: fix the prototypes/locals so the draft compiles, then check the frame size (addiu sp) before matching register allocation.",
   "by": "api-claude-haiku-5-5-20",
@@ -32889,14 +32880,6 @@
   "score_after": null
  },
  {
-  "function": "func_802C6EA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). The current draft is not a good base: it declares `arg0_in` / `arg0` as a copy and adds `tmp_d`, and `var_s0 = 0` is written inside a call argument. The earlier handoff reported a best of 3877 under another revision, which I did not verify. Per that handoff the target frame is 0xA8 and the candidate frame is 0x170, so most of the extra stack slots come from temporaries. Next step: recover the best-scoring candidate with get_candidate(base=\"saved_best\"), then reduce the temp_* variables to one per callee result and check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797575.347549,
-  "score_before": 3877,
-  "score_after": 3877
- },
- {
   "function": "func_802D0CD8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). The draft does not compile as is: `math_mtx4Identity(&sp198, 0x1F4)` and `math_mtx4Identity(&sp110)` disagree with the prototype (take one arg); `unset_f0` is read uninitialised; `sp1E8..sp1E0` are read before they are written; the `Rec_*` struct casts are noisy. Also `sp337 = 0; if ((sp337 ^ 1) == 0)` is a dead branch the original won't have. Next step: rewrite from the assembly with a clean local set (one arg-address local per callee), fix the math_mtx4Identity calls, and compile once for the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -42257,14 +42240,6 @@
   "created_at": 1796822462.594323,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_802C6EA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim; releasing for session effort budget. The current draft is not a good base: it declares `arg0_in`/`arg0` as a copy, adds a `tmp_d` local, and writes `var_s0 = 0` inside a call argument. The saved best (3877, from an earlier revision) is the better starting point; use get_function(section=\"work\") to recover it. Earlier notes measured the target frame as 0xA8 (matrix f32[16] at sp+0x64, spills sp34..sp50, ra/s0-s2 at 0x20..0x2c, arg1/arg2 homes at 0xAC/0xB0), while the candidate frame is 0x170, so the candidate carries roughly 0xCC extra scalar stack slots. Next step: rewrite with the 0xA8 frame in mind: keep only the 10 sp34..sp50 pointer temps and sp64 matrix as locals, and reuse the s0/s1 temps instead of one temp per call. Compile once and check the frame line before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822471.341397,
-  "score_before": 3877,
-  "score_after": 3877
  },
  {
   "function": "func_802D0CD8",
@@ -54022,15 +53997,6 @@
   "created_at": 1796849848.60321,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_802C6EA8",
-  "text": "Rebuilt the full body as clean C (all ~60 call groups, two pointer loops at arg0+0x2634 and arg0+0x15E4 with 0x414 stride, 13 vtable-dispatch blocks using vt at arg0+0x404C.. with slot 0xB4/0xB0, arg3 = s0, arg0 = s2). Score 3483 at revision 2053d92c3a77bc3dd904 (94.6%, compiles, 655 vs 654 insns); the saved best 3243 is still better. Remaining diffs: (1) frame 0xA8 in target vs 0xB0-0xC8 for candidates; target has sp64 float[16] at 0x64 and 4 spilled pointers at 0x50/0x48/0x44/0x40 (the arg0+0x2E5C, +0x3270, +0x3684, +0x3A98 values are stored and reloaded later, as sp50..sp34 locals in that order); the extra spills I added (sp4C..sp34) grew the frame. (2) Prologue: target loads D_8032AA74 into t6 first and uses t7 for the 0xE store (candidate uses v0/t6). Next step: keep only the sp50 (0x2E5C) spill and try one more spill set (sp4C,sp48,sp44,sp40 in that order) to get the 0xA8 frame, then try_local_repairs for the register differences in the prologue.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849938.187614,
-  "score_before": 3243,
-  "score_after": 3243,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
  },
  {
   "function": "func_802D0CD8",
@@ -87253,14 +87219,6 @@
   "score_after": null
  },
  {
-  "function": "func_802C6EA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session budget nearly used). Start from get_candidate(base=saved_best) (score 3243, the best so far), not this m2c draft. The draft is wrong in several places: it declares arg0_in/arg0 as a copy, adds a tmp_d local, writes `var_s0 = 0` inside a call argument, and has a loop with a `goto loop_1` form. The target frame is 0xA8, while the candidates use 0xB0-0xC8. Next step: compile saved_best once, then fix the frame size (local declarations) before the call sequence. The other remaining diffs are the pointer loops at arg0+0x2634 and arg0+0x15E4 (0x414 stride) and the 13 vtable-dispatch blocks through arg0+0x404C with slots 0xB4/0xB0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080142.804773,
-  "score_before": 3243,
-  "score_after": 3243
- },
- {
   "function": "initVehicleHud",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session budget nearly used). The current candidate (rev bc327c8293c0c4b8dd41, saved 990) does not compile: `M2C_FIELD(arg0, s8 **, 4) + 0x1204` is pointer-to-pointer arithmetic (cfe \"Unacceptable operand of '+'\") at the func_802C5348/5330/5338 calls. Fix: `(void *)((s8 *)M2C_FIELD(arg0, void **, 4) + 0x1204)`. Also remove the goto/__repair_* scaffolding (loop_goto_1, __repair_rows, __fence_temp) and rewrite the two loops as plain for-loops over the 0x50-stride records at arg0+0x7C and the 4-record loop at 0x210/0x20C. Next step: apply the cast fix, compile once, then check the first mismatch in the 0x414-style record setup before the calls.",
   "by": "api-claude-haiku-5-5-20",
@@ -102693,15 +102651,6 @@
   "score_after": null
  },
  {
-  "function": "func_802C6EA8",
-  "text": "Not matched. Best current C: revision 7efb182acc11dd9a71ef scores 4063 (93.7%, 655 vs 654 insns) from my clean rewrite: two pointer/counter loops (arg0+0x2634 step 0x414 x6, arg0+0x15E4 step 0x414 x4), DISPATCH macro on obj+0xB4 with s16 obj+0xB0 offset, mtx[16] local. address_temporary variant 2 gives 3928 (revision 90cc9d7527dc19319417), still worse than the historical saved best 3243 (m2c draft, wrong structure). Why it can't get closer this session: the remaining diffs are all frame/register layout, not calls. The target saves s0/s1/s2/ra at 0x20/0x24/0x28/0x2c and stores args at 0xac..0xb0, so it has a much larger locals area than my candidate; the target also loads D_8032AA74 into t6 before the 0x24=0xE store; loop pointer and counter registers are swapped (target s1=pointer, s0=counter).\nNext step: declare the pointer loop variable before the counter (or use a single pointer with the count computed from it), move the D_8032AA74 load to the top, then add locals to reach the 0xA8 frame with the saves at 0x20..0x2c.",
-  "by": "claude-haiku-61",
-  "created_at": 1797295218.790355,
-  "score_before": 3243,
-  "score_after": 3243,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
- },
- {
   "function": "func_802D0CD8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the candidate needs a redraft before any score means anything. Fix first: math_mtx4Identity takes 1 arg (drop the 0x1F4 / 0x1F4-style second args at the sp198 call); unset_f0 is read before any write (it should come from the func_802297A8 return, only set inside the m1B0 block); sp1E8..sp1E0 read before written; the `sp337 = 0; if ((sp337 ^ 1) == 0)` dead test should become a plain branch. Stack frame and the callee prototypes are unverified. Next step: redraft with m2c after fixing those, then compile the function once to get a real baseline score before any local repairs.",
   "by": "claude-haiku-61",
@@ -110391,15 +110340,6 @@
   "score_after": null
  },
  {
-  "function": "func_802C6EA8",
-  "text": "Not matched. Compiled the current candidate once: removing `arg0_in = 0;` made it worse (revision 1216adb896d13fff8ac4, score 5535, vs saved best 3243). Do not keep that edit. Measured gaps: the target frame is 0xa8 with ra at 0x2c(sp), s2 holds arg0, and the sa0 copy is moved in before the D_8032AA74 load; the candidate frame is 0x140. Target 654 insns, candidate 655. Next step: start from get_candidate(base=\"saved_best\"), then reduce the frame to 0xa8 by dropping the extra temporaries, and keep arg0 in $s2 (move $s2,$a0 on entry) before the D_8032AA74 load.",
-  "by": "claude-haiku-61",
-  "created_at": 1797393199.197714,
-  "score_before": 3243,
-  "score_after": 3243,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
- },
- {
   "function": "func_802D0CD8",
   "text": "Compiled once. Current candidate revision fd6e8dcb18b557761586 scores 10518 (84.8%, 669 vs 696 insns). Only edit kept: `math_mtx4Identity(&sp198, 0x1F4);` -> `math_mtx4Identity(&sp198);` (the prototype takes one arg). The main mismatch is structural: the target frame is 0x338 and the candidate's is 0xf0, so the candidate's locals are far too small. The target's big locals (sp1E8..sp1E0 stored from f4 at 0x320, and sp2F0/sp2B0 used as matrix buffers) are not modelled. Also the m1B0 block's argument order differs (target passes &sp22C, then sp1EC). Next step: give the function one large local matrix buffer block (for example Mtx-sized arrays at 0x40, 0x90, 0xa0, 0x2b0, 0x2f0) that reproduces frame 0x338, then recompare the first diff rows (stack offsets at [0] and [4]). Do not tune registers until the frame matches.",
   "by": "claude-haiku-61",
@@ -115057,15 +114997,6 @@
   "created_at": 1797408287.122088,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_802C6EA8",
-  "text": "Releasing: this function cannot get closer in this session. The one compile was a truncated stub (35 of 654 insns), so no measured signal is available from it. Rebuilding the 654-instruction body needs several full-body compiles, beyond this session's allowance at low effort. Saved best (3243) remains the start. Target frame 0xa8 (ra at 0x2c, s0/s1/s2 at 0x20/0x24/0x28, a1/a2 homes at 0xac/0xb0). Structure: init (store 0xE at +0x24, D_8032AA74 into +0x14, func_802BF998(+0x70), func_802AA418), then a 6-iteration loop over +0x2634 stepping 0x414 calling func_80292D74 and func_802AB22C, then ~10 func_80318D84 + func_80318C1C pairs with temps spilled at sp34..sp50, then ten repeated 0x68-byte object blocks (func_802B3EE4, func_802B43FC, func_802B4490, func_80318C1C, vtable call at +0xB4, func_802AB22C). The m2c draft's second loop (var_s1_2 uninitialised) is wrong. Next step: write the ten-object tail as one compile, then fill the head and the loop, and check the frame size before any register work.",
-  "by": "claude-haiku-61",
-  "created_at": 1797408320.398825,
-  "score_before": 3243,
-  "score_after": 3243,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
  },
  {
   "function": "func_802D0CD8",
@@ -133929,5 +133860,74 @@
   "created_at": 1798183520.915003,
   "score_before": 8908,
   "score_after": 8908
+ },
+ {
+  "function": "func_802C6EA8",
+  "text": "Best candidate 6266 (revision 1caf02cd70034f79804b; 90.4%). Measured: target frame is 0xA8 (matrix f32[16] at sp+0x64, spills sp34..sp50 at 0x34..0x50, ra/s0-s2 at 0x20..0x2c, arg1/arg2 homes at 0xAC/0xB0); candidate frame is 0x170 with the matrix placed at 0x130, so the candidate has ~0xCC extra scalar stack slots. Likely cause: too many temporaries spilled across calls, or the sp34..sp50 pointer locals/temp_* set being live across calls differently. Also tried: hoisting D_8032AA74 load into tmp_d (6743->6266, helped); changing sp64 to f32[16] and passing sp64 directly (no score change, frame still 0x170). Register allocation still wrong (target lui t6 for D_8032AA74, candidate v0; s0/s1/s2 vs arg0 in s2). Next step: reduce scalar live-across-call temps (e.g. inline the temp_s0_N / temp_a0_N chains so each address is recomputed from arg0 as the target does: addiu $a0,$s2,0x2E5C before each call) and check whether the frame drops to 0xA8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659828.708852,
+  "score_before": 6743,
+  "score_after": 6266,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
+ },
+ {
+  "function": "func_802C6EA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). The current draft is not a good base: it declares `arg0_in` / `arg0` as a copy and adds `tmp_d`, and `var_s0 = 0` is written inside a call argument. The earlier handoff reported a best of 3877 under another revision, which I did not verify. Per that handoff the target frame is 0xA8 and the candidate frame is 0x170, so most of the extra stack slots come from temporaries. Next step: recover the best-scoring candidate with get_candidate(base=\"saved_best\"), then reduce the temp_* variables to one per callee result and check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797575.347549,
+  "score_before": 3877,
+  "score_after": 3877
+ },
+ {
+  "function": "func_802C6EA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim; releasing for session effort budget. The current draft is not a good base: it declares `arg0_in`/`arg0` as a copy, adds a `tmp_d` local, and writes `var_s0 = 0` inside a call argument. The saved best (3877, from an earlier revision) is the better starting point; use get_function(section=\"work\") to recover it. Earlier notes measured the target frame as 0xA8 (matrix f32[16] at sp+0x64, spills sp34..sp50, ra/s0-s2 at 0x20..0x2c, arg1/arg2 homes at 0xAC/0xB0), while the candidate frame is 0x170, so the candidate carries roughly 0xCC extra scalar stack slots. Next step: rewrite with the 0xA8 frame in mind: keep only the 10 sp34..sp50 pointer temps and sp64 matrix as locals, and reuse the s0/s1 temps instead of one temp per call. Compile once and check the frame line before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822471.341397,
+  "score_before": 3877,
+  "score_after": 3877
+ },
+ {
+  "function": "func_802C6EA8",
+  "text": "Rebuilt the full body as clean C (all ~60 call groups, two pointer loops at arg0+0x2634 and arg0+0x15E4 with 0x414 stride, 13 vtable-dispatch blocks using vt at arg0+0x404C.. with slot 0xB4/0xB0, arg3 = s0, arg0 = s2). Score 3483 at revision 2053d92c3a77bc3dd904 (94.6%, compiles, 655 vs 654 insns); the saved best 3243 is still better. Remaining diffs: (1) frame 0xA8 in target vs 0xB0-0xC8 for candidates; target has sp64 float[16] at 0x64 and 4 spilled pointers at 0x50/0x48/0x44/0x40 (the arg0+0x2E5C, +0x3270, +0x3684, +0x3A98 values are stored and reloaded later, as sp50..sp34 locals in that order); the extra spills I added (sp4C..sp34) grew the frame. (2) Prologue: target loads D_8032AA74 into t6 first and uses t7 for the 0xE store (candidate uses v0/t6). Next step: keep only the sp50 (0x2E5C) spill and try one more spill set (sp4C,sp48,sp44,sp40 in that order) to get the 0xA8 frame, then try_local_repairs for the register differences in the prologue.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849938.187614,
+  "score_before": 3243,
+  "score_after": 3243,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
+ },
+ {
+  "function": "func_802C6EA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session budget nearly used). Start from get_candidate(base=saved_best) (score 3243, the best so far), not this m2c draft. The draft is wrong in several places: it declares arg0_in/arg0 as a copy, adds a tmp_d local, writes `var_s0 = 0` inside a call argument, and has a loop with a `goto loop_1` form. The target frame is 0xA8, while the candidates use 0xB0-0xC8. Next step: compile saved_best once, then fix the frame size (local declarations) before the call sequence. The other remaining diffs are the pointer loops at arg0+0x2634 and arg0+0x15E4 (0x414 stride) and the 13 vtable-dispatch blocks through arg0+0x404C with slots 0xB4/0xB0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080142.804773,
+  "score_before": 3243,
+  "score_after": 3243
+ },
+ {
+  "function": "func_802C6EA8",
+  "text": "Not matched. Best current C: revision 7efb182acc11dd9a71ef scores 4063 (93.7%, 655 vs 654 insns) from my clean rewrite: two pointer/counter loops (arg0+0x2634 step 0x414 x6, arg0+0x15E4 step 0x414 x4), DISPATCH macro on obj+0xB4 with s16 obj+0xB0 offset, mtx[16] local. address_temporary variant 2 gives 3928 (revision 90cc9d7527dc19319417), still worse than the historical saved best 3243 (m2c draft, wrong structure). Why it can't get closer this session: the remaining diffs are all frame/register layout, not calls. The target saves s0/s1/s2/ra at 0x20/0x24/0x28/0x2c and stores args at 0xac..0xb0, so it has a much larger locals area than my candidate; the target also loads D_8032AA74 into t6 before the 0x24=0xE store; loop pointer and counter registers are swapped (target s1=pointer, s0=counter).\nNext step: declare the pointer loop variable before the counter (or use a single pointer with the count computed from it), move the D_8032AA74 load to the top, then add locals to reach the 0xA8 frame with the saves at 0x20..0x2c.",
+  "by": "claude-haiku-61",
+  "created_at": 1797295218.790355,
+  "score_before": 3243,
+  "score_after": 3243,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
+ },
+ {
+  "function": "func_802C6EA8",
+  "text": "Not matched. Compiled the current candidate once: removing `arg0_in = 0;` made it worse (revision 1216adb896d13fff8ac4, score 5535, vs saved best 3243). Do not keep that edit. Measured gaps: the target frame is 0xa8 with ra at 0x2c(sp), s2 holds arg0, and the sa0 copy is moved in before the D_8032AA74 load; the candidate frame is 0x140. Target 654 insns, candidate 655. Next step: start from get_candidate(base=\"saved_best\"), then reduce the frame to 0xa8 by dropping the extra temporaries, and keep arg0 in $s2 (move $s2,$a0 on entry) before the D_8032AA74 load.",
+  "by": "claude-haiku-61",
+  "created_at": 1797393199.197714,
+  "score_before": 3243,
+  "score_after": 3243,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
+ },
+ {
+  "function": "func_802C6EA8",
+  "text": "Releasing: this function cannot get closer in this session. The one compile was a truncated stub (35 of 654 insns), so no measured signal is available from it. Rebuilding the 654-instruction body needs several full-body compiles, beyond this session's allowance at low effort. Saved best (3243) remains the start. Target frame 0xa8 (ra at 0x2c, s0/s1/s2 at 0x20/0x24/0x28, a1/a2 homes at 0xac/0xb0). Structure: init (store 0xE at +0x24, D_8032AA74 into +0x14, func_802BF998(+0x70), func_802AA418), then a 6-iteration loop over +0x2634 stepping 0x414 calling func_80292D74 and func_802AB22C, then ~10 func_80318D84 + func_80318C1C pairs with temps spilled at sp34..sp50, then ten repeated 0x68-byte object blocks (func_802B3EE4, func_802B43FC, func_802B4490, func_80318C1C, vtable call at +0xB4, func_802AB22C). The m2c draft's second loop (var_s1_2 uninitialised) is wrong. Next step: write the ten-object tail as one compile, then fill the head and the loop, and check the frame size before any register work.",
+  "by": "claude-haiku-61",
+  "created_at": 1797408320.398825,
+  "score_before": 3243,
+  "score_after": 3243,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
  }
 ]
