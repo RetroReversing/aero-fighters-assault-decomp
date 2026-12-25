@@ -39,7 +39,7 @@ extern s32 gSlotBase;
         setObjScale(eff, size); \
     }
 
-s32 func_802C0174(Boss *self, f32 amount, f32 level, s32 part) {
+/* Applies damage to a boss from a hit on part id (ids are matched to its sub-parts). Destroyed sub-parts spawn explosions; when total health runs out the boss goes inactive and its explosion and sound play once. */ s32 applyBossDamage(Boss *self, f32 amount, f32 level, s32 part) {
     f32 damage = 0.0f;
     s32 ret = 0;
     s32 pad[2];

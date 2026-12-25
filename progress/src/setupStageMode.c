@@ -18,7 +18,7 @@ struct Stage {
 };
 
 void loadLevelDs(s32);
-void func_8030758C(void *);
+void initBossVehicle(void *);
 void initMetgovVehicle(void *);
 void setObjField280(void *, void *);
 void setSlotPoolEntry(void *, void *, void *);
@@ -56,7 +56,7 @@ Unit *spawnRandomVehiclePart(void *, u8, u8);
     loadLevelDs(0x28);
     switch (stage->mode) {
     case 4:
-        path = stage->path; func_8030758C(path);
+        path = stage->path; initBossVehicle(path);
         metgov = stage->metgov; initMetgovVehicle(metgov);
         setObjField280(metgov, path);
         setSlotPoolEntry(stage->pool, metgov, path);

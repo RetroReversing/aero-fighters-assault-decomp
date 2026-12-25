@@ -83,7 +83,7 @@ extern u8 D_8032A9C0[], D_8032A9D4[], D_8032A9F4[];
 extern s32 gVehicleManager;
 }
 
-extern "C" void func_8030758C(Boss *p) {
+/* Initialises a boss vehicle: allocates its entity and model, sets health, radius and alert state, spawns its weapon parts and mounts, then selects its default weapon. */ extern "C" void initBossVehicle(Boss *p) {
     s32 part;
     V3 v;
     Mat m1;

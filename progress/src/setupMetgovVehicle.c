@@ -22,7 +22,7 @@ void setVehicleSubObjectValue(void *, f32); /* matched callee */
 void setActorFloat378(void *, f32); /* matched callee */
 void storeMetgovPathPoint(void *, s32, f32, f32, f32); /* matched callee */
 M2C_UNK initMetgovVehicle(void *);                      /* extern */
-M2C_UNK func_8030758C(void *);                      /* extern */
+M2C_UNK initBossVehicle(void *);                      /* extern */
 
 /* Sets up a metgov vehicle and its pod: attaches the vehicle to the owner, then places the pod's five mount offsets. */ s32 setupMetgovVehicle(u8 *owner) {
     void *vehicle;
@@ -33,7 +33,7 @@ M2C_UNK func_8030758C(void *);                      /* extern */
     if (M2C_FIELD(owner, u8 *, 0x28) != 0) {
         M2C_FIELD(owner, s8 *, 0x1528) = 1;
         pod = owner + 0x71C;
-        func_8030758C(pod);
+        initBossVehicle(pod);
         vehicle = owner + 0x70;
         initMetgovVehicle(vehicle);
         setObjField280(vehicle, (s32) pod);
@@ -41,7 +41,7 @@ M2C_UNK func_8030758C(void *);                      /* extern */
         storeMetgovPathPoint(pod, 0, 4058.0f, -662.0f, 0.0f);
         setActorFloat378(pod, 0.0f);
     } else {
-        func_8030758C(pod);
+        initBossVehicle(pod);
         vehicle2 = owner + 0x70;
         initMetgovVehicle(vehicle2);
         setObjField280(vehicle2, (s32) pod);

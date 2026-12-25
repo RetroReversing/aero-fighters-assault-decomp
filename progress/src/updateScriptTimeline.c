@@ -20,7 +20,7 @@ s32 testStateFlags(s32, s32);
 void debugPrintf(s32 *);
 s32 getObjActiveFlag(s32);
 s32 getObjStateS16(s32);
-void func_8028FC18(s32, f32, f32);
+void updatePulseObj(s32, f32, f32);
 s32 getObjFlagByte2(s32);
 void advanceSpathFollower(s32);
 s32 getObjFlagByteC(s32);
@@ -54,7 +54,7 @@ s32 runScriptCommand(void *, void *);
     sub = base + 0x78;
     if (getObjStateS16(sub) == 1)
     {
-      func_8028FC18(sub, now, elapsed);
+      updatePulseObj(sub, now, elapsed);
     }
     else
     {
