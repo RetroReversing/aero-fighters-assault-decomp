@@ -3,39 +3,39 @@ s32 allocSpriteEffectObj();
 extern char D_80324B20[];
 extern char D_80324B40[];
 
-s32 allocFxSlot(s32 *slots, u8 *slotCount, u8 maxSlots, u8 *failCount, s32 ownerTag) {
-    s32 handle;
+/* Returns a free effect object from slotList, allocating one with allocSpriteEffectObj when none is free; counts a failure when the list is full. */ s32 allocFxSlot(s32 *slotList, u8 *slotUsed, u8 slotMax, u8 *failures, s32 owner) {
+    s32 obj;
     s32 result;
-    u8 foundIndex;
-    u8 found;
-    u8 i;
-    s32 h2;
+    u8 freeIndex;
+    u8 hasFree;
+    u8 idx;
+    s32 newObj;
 
     result = 0;
-    found = 0;
-    for (i = 0; i < *slotCount; i++) {
-        handle = slots[i];
-        if (handle != 0) { if (slots[i]) {} if (*(u8 *)(handle + 0xF1) == 0) {
-            foundIndex = i;
-            found = 1;
+    hasFree = 0;
+    for (idx = 0; idx < *slotUsed; idx++) {
+        obj = slotList[idx];
+        if (obj != 0) { if (slotList[idx]) {} if (*(u8 *)(obj + 0xF1) == 0) {
+            freeIndex = idx;
+            hasFree = 1;
             break;
         }
         }
     }
-    if (found != 0) {
-        result = slots[foundIndex];
-    } else if ((s32) i >= (s32) maxSlots) {
-        debugPrintf(D_80324B20, ownerTag, *slotCount + 1, maxSlots);
-        *failCount += 1;
+    if (hasFree != 0) {
+        result = slotList[freeIndex];
+    } else if ((s32) idx >= (s32) slotMax) {
+        debugPrintf(D_80324B20, owner, *slotUsed + 1, slotMax);
+        *failures += 1;
     } else {
-        foundIndex = allocSpriteEffectObj((s32 *)((u32)slots + (u32)i * 4));
-        h2 = *(s32 *)((u32)slots + (u32)i * 4);
-        result = h2;
-        if (h2 == 0) {
-            if (foundIndex) {}
-            debugPrintf(D_80324B40, 4, ownerTag);
+        freeIndex = allocSpriteEffectObj((s32 *)((u32)slotList + (u32)idx * 4));
+        newObj = *(s32 *)((u32)slotList + (u32)idx * 4);
+        result = newObj;
+        if (newObj == 0) {
+            if (freeIndex) {}
+            debugPrintf(D_80324B40, 4, owner);
         } else {
-            *slotCount += 1;
+            *slotUsed += 1;
         }
     }
     return result;

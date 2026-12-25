@@ -1,4 +1,4 @@
-void *func_802A3610(void *, void *, s32, void *, void *);
+void *acquireUniqueWeaponSlot(void *, void *, s32, void *, void *);
 void updateStatFade(void *, s32);
 extern s32 sWeaponNameTable;
 
@@ -23,7 +23,7 @@ extern s32 sWeaponNameTable;
             break;
         }
     }
-    obj = func_802A3610((s8 *)state + 0x67AC, (s8 *)state + 0x67BC, 4, (s8 *)state + 0x67BD, &sWeaponNameTable);
+    obj = acquireUniqueWeaponSlot((s8 *)state + 0x67AC, (s8 *)state + 0x67BC, 4, (s8 *)state + 0x67BD, &sWeaponNameTable);
     if (obj != NULL) {
         updateStatFade(obj, weaponId);
         *(u8 *)((s8 *)obj + 4) = 1;

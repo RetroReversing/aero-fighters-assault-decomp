@@ -6,7 +6,7 @@ s32 getObjectSlot(u8 *, s32);
 s32 setupDefaultStageSlot(u8 *, s32);
 s32 updateNearbyItems(s32);
 s32 checkStageTriggers(u8 *, s32);
-s32 func_802F71A0(u8 *, s32);
+s32 updateObjSlotStats(u8 *, s32);
 extern u8 sGameMode;
 
 /* Runs the vehicle setup once none of the four vehicle slots (at obj+0x3FF4) is active. progress is stored into the vehicle's timer. Always returns 1. */
@@ -39,7 +39,7 @@ s32 updateIdleVehicleSetup(u8 *obj, f32 progress, s32 unk2)
       f32 f = *((f32 *) ((*((u8 **) (obj + 0x14))) + 0x32AC));
       *((f32 *) (v1 + 0x170)) = f - progress;
     }
-    func_802F71A0((*((u8 **) (obj + 0x14))) + 0x6D0, 1);
+    updateObjSlotStats((*((u8 **) (obj + 0x14))) + 0x6D0, 1);
     checkStageTriggers((*((u8 **) (obj + 0x14))) + 0x6D0, (*((s32 *) ((*((u8 **) (obj + 0x14))) + 0x89C))) + ((*((s32 *) ((*((u8 **) (obj + 0x14))) + 0x8A0))) + (*((s32 *) ((*((u8 **) (obj + 0x14))) + 0x8A4)))));
     {
       u8 t = sGameMode;

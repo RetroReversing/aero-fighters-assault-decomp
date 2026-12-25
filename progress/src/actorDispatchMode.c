@@ -1,12 +1,12 @@
 typedef struct { unsigned char pad_0[4]; unsigned int field_4; unsigned char pad_8[220]; int field_E4; int field_E8; int field_EC; unsigned char pad_F0[4]; float field_F4; int field_F8; unsigned char pad_FC[84]; float field_150; unsigned char pad_154[56]; int field_18C; } __repair_record_arg0;
-s32 func_802C1660(void *, f32, f32);
+s32 actorSpawnHitEffects(void *, f32, f32);
 s32 spawnTwinEffectPair(void *, f32, f32);
 s32 spawnActorImpactEffects(void *, f32, f32);
 s32 spawnActorBurstEffects(void *, f32, f32);
 s32 fireSabre(void *, f32, f32);
 s32 updateActorEmitter(void *, f32, f32);
 s32 fireHomingMissiles(void *, f32, f32);
-s32 func_802C26D0(void *, f32, f32);
+s32 fireMissileVolley(void *, f32, f32);
 s32 func_802C2AE8(void *, f32, f32);
 u8 fireActorProjectile(void *, f32, f32);
 u8 dropOverheadBomb(void *, f32, f32);
@@ -40,7 +40,7 @@ s32 setObjFloatF4(void *, f32);
       case 0x2:
         spawnTwinEffectPair(actor, time, dt);
         ((__repair_record_arg0*)actor)->field_18C = (s32) ((((__repair_record_arg0*)actor)->field_18C) + 1);
-        func_802C1660(actor, time, dt);
+        actorSpawnHitEffects(actor, time, dt);
         break;
       case 0x3:
         spawnTwinEffectPair(actor, time, dt);
@@ -80,7 +80,7 @@ s32 setObjFloatF4(void *, f32);
         ((__repair_record_arg0*)actor)->field_E8 = 4;
         break;
       case 0x1F:
-        func_802C26D0(actor, time, dt);
+        fireMissileVolley(actor, time, dt);
         break;
       case 0x20:
         func_802C2AE8(actor, time, dt);

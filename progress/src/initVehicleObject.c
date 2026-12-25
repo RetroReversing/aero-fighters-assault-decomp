@@ -1,4 +1,4 @@
-s32 func_802921A4(void *);
+s32 initBossEntity(void *);
 s32 spawnPresetVehicleParts(void *);
 s32 func_802A05EC(void *);
 s32 spawnExtraVehicleParts(void *);
@@ -16,7 +16,7 @@ s32 setObjectPosition(void *, s32, s32, s32);
 
     *(s32 *)(vehicle + 0x14) = vehicleId;
     *(s32 *)(vehicle + 0x24) = 0xF;
-    func_802921A4(vehicle + 0x70);
+    initBossEntity(vehicle + 0x70);
     setSlotPoolEntry(*(s32 *)(vehicle + 0x14), 0, vehicle + 0x70);
     spawnPresetVehicleParts(vehicle);
     spawnExtraVehicleParts(vehicle);

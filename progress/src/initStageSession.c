@@ -1,7 +1,7 @@
 s32 setChanRecordState(s32, s32);
 s32 setChanEnvId(s32, s32);
 s32 setChanTerraId(s32, s32);
-s32 func_8021CEF8(s32, ...);
+s32 applyUvEnvPropList(s32, ...);
 s32 loadLevelDs(s32);
 s32 setObjFloat32AC(void *, s32);
 s32 func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
@@ -35,7 +35,7 @@ extern void *gSlotBase;
   temp = *((void **) (((char *) game) + 0x14));
   *((s32 *) (((char *) temp) + 0x7168)) = 6;
   setChanEnvId(0, 6);
-  func_8021CEF8(6, 3, 0.995, 0);
+  applyUvEnvPropList(6, 3, 0.995, 0);
   setObjFloat32AC(*((void **) (((char *) game) + 0x14)), 0x45610000);
   temp = *((void **) (((char *) game) + 0x14));
   *((s8 *) (((char *) temp) + 0x716C)) = 1;

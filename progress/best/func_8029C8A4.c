@@ -13,8 +13,8 @@ void setObjSizes(void *, f32); /* matched callee */
 void vehicleGetPosition(void *, s32, s32, s32); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 void applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
-M2C_UNK uvDobjGetPosm(s32, M2C_UNK, M2C_UNK *);     /* extern */
+void getEntityPartMatrix(s32, M2C_UNK, f32 *);         /* extern */
+void uvDobjGetPosm(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK randomizeVehicleJitter(void *, f32);             /* extern */
 M2C_UNK func_80289DF8(void *, f32, f32, f32, f32, f32, f32); /* extern */
 f32 scaleByLevelGap(void *, f32, f32, f32); /* extern */
@@ -25,36 +25,30 @@ extern f32 D_80340584;
 extern f32 D_80340588;
 
 #define TICK(off, K) \
-    t = scaleByLevelGap(arg0, K, arg2, arg1); \
-    sp514 = t; \
-    M2C_FIELD(arg0, f32 *, off) = (f32) (M2C_FIELD(arg0, f32 *, off) - t);
+    sp514 = scaleByLevelGap(arg0, K, arg2, arg1); \
+    M2C_FIELD(arg0, f32 *, off) = (f32) (M2C_FIELD(arg0, f32 *, off) - sp514);
 #define ARM(off) if (M2C_FIELD(arg0, f32 *, off) > 0.0f) { TICK(off, K_TICK) }
 #define FIRE(idx) { \
     uvDobjGetPosm(M2C_FIELD(arg0, s32 *, 4), idx, sp490); \
-    vt = M2C_FIELD(arg0, void **, 0x1A0); \
-    M2C_FIELD(vt, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(vt, s16 *, 0x60) + arg0, sp4D0); \
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A0), M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A0), s16 *, 0x60) + arg0, sp4D0); \
     math_mtx4Mult(sp4D0, sp4D0, sp490); \
-    p = initNamedTwinParts(gVehicleManager, (s32) sp4D0); \
-    M2C_FIELD(arg0, void **, 0x1528) = p; \
-    if (p != NULL) { \
-        setObjSizes(p, 10.0f); \
+    M2C_FIELD(arg0, void **, 0x1528) = initNamedTwinParts(gVehicleManager, (s32) sp4D0); \
+    if (M2C_FIELD(arg0, void **, 0x1528) != NULL) { \
+        setObjSizes(M2C_FIELD(arg0, void **, 0x1528), 10.0f); \
     } \
 }
 
 s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
-    f32 sp48C;
-    f32 sp44;
     f32 sp514;
     s32 sp510;
     s32 sp4D0[16];
     s32 sp490[16];
+    f32 sp48C;
+    s32 pad488;
+    f32 m[17][16];
+    f32 sp44;
     f32 sp40;
     f32 sp3C;
-    f32 m[17][16];
-    f32 t;
-    void *vt;
-    void *p;
-    s32 var_v0;
 
     sp510 = 0;
     sp514 = 0.0f;
@@ -283,11 +277,7 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
         break;
     }
     M2C_FIELD(arg0, f32 *, 0x4C) = (f32) (M2C_FIELD(arg0, f32 *, 0x4C) - sp514);
-    var_v0 = ((0.5f * M2C_FIELD(arg0, f32 *, 0x48)) != 0.0f) ? 1 : 0;
-    if (var_v0 != 0) {
-        var_v0 = (M2C_FIELD(arg0, u8 *, 0x14C0) != 0) == 0;
-    }
-    if (M2C_FIELD(arg0, f32 *, 0x4C) <= (f32) var_v0) {
+    if (M2C_FIELD(arg0, f32 *, 0x4C) <= (f32) (((0.5f * M2C_FIELD(arg0, f32 *, 0x48)) != 0.0f) && !(M2C_FIELD(arg0, u8 *, 0x14C0) != 0))) {
         M2C_FIELD(arg0, u8 *, 0x14C0) = 1U;
         M2C_FIELD(arg0, f32 *, 0x14C4) = sp48C;
     }
@@ -298,15 +288,15 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
         m[0][13] = sp40;
         m[0][14] = sp3C;
         if (M2C_FIELD(arg0, s32 *, 0x18) == 0x28) {
+            { s32 id = M2C_FIELD(arg0, s32 *, 0x14C8);
             M2C_FIELD(arg0, f32 *, 0x4C) = 0.0f;
-            setSlotPoolEntry((void *) gVehicleManager, (s32) arg0, M2C_FIELD(arg0, s32 *, 0x14C8));
+            setSlotPoolEntry((void *) gVehicleManager, (s32) arg0, id); }
             M2C_FIELD(arg0, s32 *, 0x2F8) = 0;
             M2C_FIELD(arg0, s32 *, 0x2FC) = 0;
             if (M2C_FIELD(arg0, void **, 0x2F0) == NULL) {
-                p = vehicleAllocSlot(gVehicleManager, (s32) m[0]);
-                M2C_FIELD(arg0, void **, 0x2F0) = p;
-                if (p != NULL) {
-                    randomizeVehicleJitter(p, 50.0f);
+                M2C_FIELD(arg0, void **, 0x2F0) = vehicleAllocSlot(gVehicleManager, (s32) m[0]);
+                if (M2C_FIELD(arg0, void **, 0x2F0) != NULL) {
+                    randomizeVehicleJitter(M2C_FIELD(arg0, void **, 0x2F0), 50.0f);
                     func_80289DF8(M2C_FIELD(arg0, void **, 0x2F0), 1.0f, 1.0f, 0.8f, 0.8f, 0.8f, 1.0f);
                 }
             }
@@ -314,13 +304,10 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
         } else if (M2C_FIELD(arg0, s32 *, 0x18) == 0x29) {
             M2C_FIELD(arg0, f32 *, 0x4C) = 2.0f;
             if (M2C_FIELD(arg0, void **, 0x2F4) == NULL) {
-                p = vehicleAllocSlot(gVehicleManager, (s32) m[0]);
-                { void *m1 = p;
-                M2C_FIELD(arg0, void **, 0x2F4) = m1;
-                if (p != NULL) {
-                    randomizeVehicleJitter(p, 50.0f);
-                    func_80289DF8(m1, 0.6f, 1.0f, 0.8f, 0.6f, 1.0f, 0.6f);
-                }
+                M2C_FIELD(arg0, void **, 0x2F4) = vehicleAllocSlot(gVehicleManager, (s32) m[0]);
+                if (M2C_FIELD(arg0, void **, 0x2F4) != NULL) {
+                    randomizeVehicleJitter(M2C_FIELD(arg0, void **, 0x2F4), 50.0f);
+                    func_80289DF8(M2C_FIELD(arg0, void **, 0x2F4), 0.6f, 1.0f, 0.8f, 0.6f, 1.0f, 0.6f);
                 }
                 M2C_FIELD(arg0, s8 *, 0x14BA) = 1;
             }

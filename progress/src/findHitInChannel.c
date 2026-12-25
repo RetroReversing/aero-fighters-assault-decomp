@@ -15,7 +15,7 @@ typedef struct { u8 pad0[0x1C]; Uvmd **models; } GfxState;
 extern GfxState *chanState;
 typedef struct { u16 modelId; u16 *unk4; u8 pad8[4]; f32 unkC; s32 unk10; } Rec;
 
-s32 findHitInChannel(f32 arg0, f32 arg1, f32 arg2, Rec *arg3) {
+/* Walks the model's parts from root to leaf, pushing each part's matrix, and returns the first part whose zone box contains the point (x, y, z); returns -1 if none does. */ s32 findHitInChannel(f32 arg0, f32 arg1, f32 arg2, Rec *arg3) {
     s32 count;
     Lod *lod;
     f32 scale;

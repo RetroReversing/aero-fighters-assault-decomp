@@ -1,7 +1,7 @@
 s32 func_80213020(f32, f32, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 s32 spheresOverlap(f32, f32, f32, f32, s32, s32, s32, s32);
 s32 rotateVec2ByQuarterTurns();
-s32 func_80218D34(f32, f32, f32, s32, s32, s32, s32);
+s32 getBoxCellMask(f32, f32, f32, s32, s32, s32, s32);
 s32 debugPrintf();
 s32 uvSysPropsCheckCapacity();
 extern void *chanState;
@@ -172,7 +172,7 @@ s32 func_80213490(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 *arg5, s
                 }
                 while (0);
               }
-              var_s1 = func_80218D34(sp104, sp100, arg4, (s32) spBC[3], spBC[2], spBC[0], spBC[1]) & 0xFFFF;
+              var_s1 = getBoxCellMask(sp104, sp100, arg4, (s32) spBC[3], spBC[2], spBC[0], spBC[1]) & 0xFFFF;
               temp_fs1_2 = temp_fv0_2 * sp104;
               temp_fv0_2 = *((f32 *) (((char *) temp_s5) + 0x2C));
               var_v0_2 = 0;

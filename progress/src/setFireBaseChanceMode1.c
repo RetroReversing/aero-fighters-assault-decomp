@@ -4,13 +4,13 @@ f32 getStatMax(s32);
 extern s32 gSlotBase;
 extern f32 gFireBaseChanceMode1;
 extern u8 sGameMode;
-extern f32 D_803465C0;
-extern f32 D_803465C4;
-extern f32 D_803465C8;
+extern f32 fireBaseModeStep;
+extern f32 fireBaseHealthOffset;
+extern f32 fireBaseHealthScale;
 extern u8 gCoinPresetIndex;
 
-void setFireBaseChanceMode1(void) {
-    s32 clamped;
+/* Recomputes gFireBaseChanceMode1 from the game mode, the coin preset index and the first base slot's health fraction. */ void setFireBaseChanceMode1(void) {
+    s32 modeIndex;
     f32 coinTerm;
     f32 healthTerm;
     f32 limit;
@@ -18,20 +18,20 @@ void setFireBaseChanceMode1(void) {
     s32 slot;
     s32 pad1;
     s32 pad2;
-    f32 max;
+    f32 maxHealth;
     s32 pad3;
     f32 modeTerm;
     s32 pad4;
 
-    clamped = sGameMode;
-    if (clamped >= 7) {
-        clamped = 6;
+    modeIndex = sGameMode;
+    if (modeIndex >= 7) {
+        modeIndex = 6;
     }
-    modeTerm = (f32)(clamped - 1) * D_803465C0;
+    modeTerm = (f32)(modeIndex - 1) * fireBaseModeStep;
     coinTerm = (f32)(gCoinPresetIndex - 1) * 0.5f;
     if (sGameMode < 15) {
-        slot = getObjectSlot(gSlotBase, 1); max = getStatMax(getObjectSlot(gSlotBase, 1));
-        healthTerm = ((getStatCurrent(slot) / max) - D_803465C4) * D_803465C8;
+        slot = getObjectSlot(gSlotBase, 1); maxHealth = getStatMax(getObjectSlot(gSlotBase, 1));
+        healthTerm = ((getStatCurrent(slot) / maxHealth) - fireBaseHealthOffset) * fireBaseHealthScale;
     } else {
         healthTerm = 1.0f;
     }

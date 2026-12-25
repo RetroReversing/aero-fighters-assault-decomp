@@ -39,7 +39,7 @@ extern OSPifRam gContMotorStartDmaBuffers[4];
 extern u8 gContPakStatusTable[32];
 extern u8 gContPakSetupFlags[32];
 
-static void func_8024A940(int channel, u16 address, u8 *buffer, OSPifRam *mdata)
+static void buildMotorPakCmd(int channel, u16 address, u8 *buffer, OSPifRam *mdata)
 {
     u8 *ptr = (u8 *)mdata->ramarray;
     __OSContRamReadFormat ramreadformat;
@@ -65,11 +65,11 @@ static void func_8024A940(int channel, u16 address, u8 *buffer, OSPifRam *mdata)
     ptr[0] = 0xFE;
 }
 
-s32 initMotorPak(void *mq, OSPfs *pfs, int channel)
+/* Initializes a controller pak for rumble: writes and verifies the status block at 0x400, then prepares the motor and status DMA command buffers for the channel. */ s32 initMotorPak(void *mq, OSPfs *pfs, int channel)
 {
     int i;
     s32 ret;
-    u8 temp[32];
+    u8 blockBuf[32];
 
     pfs->queue = mq;
     pfs->channel = channel;
@@ -77,27 +77,27 @@ s32 initMotorPak(void *mq, OSPfs *pfs, int channel)
     pfs->activebank = 0x80;
 
     for (i = 0; i < 32; i++)
-        temp[i] = 0x80;
+        blockBuf[i] = 0x80;
 
-    ret = pfsWriteBlock(mq, channel, 0x400, temp, 0);
+    ret = pfsWriteBlock(mq, channel, 0x400, blockBuf, 0);
     if (ret == 2)
-        ret = pfsWriteBlock(mq, channel, 0x400, temp, 0);
+        ret = pfsWriteBlock(mq, channel, 0x400, blockBuf, 0);
     if (ret != 0)
         return ret;
 
-    ret = pfsReadBlock(mq, channel, 0x400, temp);
+    ret = pfsReadBlock(mq, channel, 0x400, blockBuf);
     if (ret == 2)
         ret = 4;
     if (ret != 0)
         return ret;
-    if (temp[31] != 0x80)
+    if (blockBuf[31] != 0x80)
         return 0xB;
 
     for (i = 0; i < 32; i++) {
         gContPakSetupFlags[i] = 1;
         gContPakStatusTable[i] = 0;
     }
-    func_8024A940(channel, 0x600, gContPakSetupFlags, &gContMotorStartDmaBuffers[channel]);
-    func_8024A940(channel, 0x600, gContPakStatusTable, &gContChannelDmaBuffers[channel]);
+    buildMotorPakCmd(channel, 0x600, gContPakSetupFlags, &gContMotorStartDmaBuffers[channel]);
+    buildMotorPakCmd(channel, 0x600, gContPakStatusTable, &gContChannelDmaBuffers[channel]);
     return 0;
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802A3740(void *, void *, M2C_UNK, void *, M2C_UNK *); /* extern */
+void *acquireWeaponEffectSlot(void *, void *, M2C_UNK, void *, M2C_UNK *); /* extern */
 f32 approxPosDistance(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK copyObjMatrixFrom8(void *, M2C_UNK *);           /* extern */
 M2C_UNK initTintedEffect(void *, s32, M2C_UNK, s32);   /* extern */
@@ -58,7 +58,7 @@ block_8:
         return NULL;
     }
     weaponNames = &sWeaponNames;
-    effect = func_802A3740(vehicle + 0x67C0, vehicle + 0x67FC, 0xF, vehicle + 0x67FD, weaponNames);
+    effect = acquireWeaponEffectSlot(vehicle + 0x67C0, vehicle + 0x67FC, 0xF, vehicle + 0x67FD, weaponNames);
     if (effect != NULL) {
         initTintedEffect(effect, owner, target, effectArg);
         M2C_FIELD(effect, s16 *, 0x274) = 1;

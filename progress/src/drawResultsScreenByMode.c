@@ -15,7 +15,7 @@ s32 drawBonusTallyScreen(void *);
 s32 drawResultsBonusPanel(void *);
 s32 drawBestFighterRanking(void *);
 s32 func_802F45CC(void *);
-s32 func_802F5FF0(void *);
+s32 drawBonusTallyPanel(void *);
 s32 drawPlayfieldOverlay(s32, s32, s32, s32);
 extern u8 sGameMode;
 
@@ -79,7 +79,7 @@ extern u8 sGameMode;
         }
         break;
     case 6:
-        func_802F5FF0(screen);
+        drawBonusTallyPanel(screen);
         break;
     case 9:
         switch (*(s32 *)((s8 *)screen + 0x1BC)) {

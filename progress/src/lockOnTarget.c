@@ -1,6 +1,6 @@
 s32 func_80211DA4(s32, s32, s32, s32, f32, f32, f32, s32 *, s32 *);
 short func_802141C8(s32, s32, s32, s32, f32, f32, f32, s32 *, s32 *, s32 *);
-s32 func_802151B8(f32, f32, s32, s32, f32, f32, s32 *, s32 *, s32 *);
+s32 querySegmentHits(f32, f32, s32, s32, f32, f32, s32 *, s32 *, s32 *);
 s32 uvDobjSetFlags(s32, s32);
 s32 clearEntityFlags(s32, s32);
 s32 func_802A93AC(void *, s32, s32, s32, f32, s32, s32);
@@ -44,7 +44,7 @@ extern u8 sGameMode;
                 clearEntityFlags(getVehicleEntityId(*(s32 *)((u8 *)state + 0x6FBC)), 1);
             }
         }
-        nextTarget = func_802151B8(*(f32 *)((u8 *)srcActor + 0x30), *(f32 *)((u8 *)srcActor + 0x34), *(s32 *)((u8 *)srcActor + 0x38),
+        nextTarget = querySegmentHits(*(f32 *)((u8 *)srcActor + 0x30), *(f32 *)((u8 *)srcActor + 0x34), *(s32 *)((u8 *)srcActor + 0x38),
                              *(s32 *)((u8 *)srcPos + 0x30), *(f32 *)((u8 *)srcPos + 0x34), *(f32 *)((u8 *)srcPos + 0x38),
                              &hitInfo0, &hitInfo1, &hitInfo2);
         if (mode == 1) {

@@ -17,7 +17,7 @@ s32 mtxTranslateBy(s32 *, s32, s32, s32); /* extern */
 s32 setSubSlotState(s32, s32);        /* extern */
 s32 setupStageSlot(s32, s32, s32 *);     /* extern */
 s32 mtxRotateAxis(s32 *, s32, s32); /* extern */
-s32 func_802F71A0(s32, s32);                /* extern */
+s32 updateObjSlotStats(s32, s32);                /* extern */
 s32 resetSlotPair(s32);                         /* extern */
 s32 fillTileMap(s32, s32, s32); /* extern */
 extern s32 gSlotBase;
@@ -40,7 +40,7 @@ int *__repair_home1 = &arg1;
         mtxRotateAxis(mtx, 0x3F8B1161, 0x7A);
         mtxRotateAxis(mtx, 0xBDDEAFF6, 0x78);
         setupStageSlot(base, 2, mtx);
-        func_802F71A0(base + 0x6D0, 0);
+        updateObjSlotStats(base + 0x6D0, 0);
         return;
     case 1:
         fillTileMap(0, 0, 0);

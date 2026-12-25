@@ -18,8 +18,8 @@ s32 terraLocateCell(void *, f32, f32, f32, f32 *, f32 *, M2C_UNK *, u16 *, u16 *
 M2C_UNK func_802175F4(f32, f32, f32, f32, f32, f32, void *, f32); /* extern */
 M2C_UNK clipLineToRect(f32, f32, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
 M2C_UNK func_80218884(f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
-u16 func_80218EAC(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
-s32 func_80219210(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *); /* extern */
+u16 getRectSampleMask(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
+s32 segmentHitsSphere(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *); /* extern */
 M2C_UNK calcDirToLerpedPoint(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
 M2C_UNK uvSysPropsCheckCapacity(s32, M2C_UNK *, M2C_UNK *);   /* extern */
@@ -312,7 +312,7 @@ block_34:
                         if ((spF4 != spF0) || (spEC != spE8) || (spE4 != spE0)) {
                             var_s3 = 0;
                             if (spB2 == 0) {
-                                sp138 = func_80218EAC(spF4, spEC, spF0, spE8, sp154, sp150, sp148, sp144, temp_fs4_2, temp_fs5, var_ft4_2, var_ft5_2, temp_s2);
+                                sp138 = getRectSampleMask(spF4, spEC, spF0, spE8, sp154, sp150, sp148, sp144, temp_fs4_2, temp_fs5, var_ft4_2, var_ft5_2, temp_s2);
                             }
                             var_v1_2 = M2C_FIELD((((Rec_func_802141C8_temp_s2 *) temp_s2)->m40), u16 *, 0x14);
                             if ((s32) var_v1_2 > 0) {
@@ -320,7 +320,7 @@ block_34:
                                     temp_s0_2 = M2C_FIELD((((Rec_func_802141C8_temp_s2 *) temp_s2)->m40), s32 *, 0x10) + (var_s3 << 5);
                                     if (sp138 & (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m18)) {
                                         temp_s1 = *(s32 *)((((Rec_func_802141C8_D_8024E710 *) chanState)->m1C) + ((((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m0) * 4));
-                                        if (func_80219210(temp_fs0_2, temp_fs2_2, spE4, temp_fs1_2, temp_fs3, spE0, (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->mC), (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m10), (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m14), (((Rec_func_802141C8_temp_s1 *) temp_s1)->m1C), &sp108) != 0) {
+                                        if (segmentHitsSphere(temp_fs0_2, temp_fs2_2, spE4, temp_fs1_2, temp_fs3, spE0, (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->mC), (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m10), (((Rec_func_802141C8_temp_s0_2 *) temp_s0_2)->m14), (((Rec_func_802141C8_temp_s1 *) temp_s1)->m1C), &sp108) != 0) {
                                             gLastHitPacked = ((((Rec_func_802141C8_temp_s2 *) temp_s2)->m4A) << 0xC) | var_s3;
                                             if (!((((Rec_func_802141C8_temp_s1 *) temp_s1)->m11) & 6)) {
                                                 gHitIdArray[gHitCount] = gLastHitPacked;

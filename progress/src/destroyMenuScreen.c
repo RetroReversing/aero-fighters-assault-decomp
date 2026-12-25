@@ -1,4 +1,4 @@
-void func_8021CEF8(s32, s32, f32, f32, s32);
+void applyUvEnvPropList(s32, s32, f32, f32, s32);
 extern void *gSlotBase;
 extern void *D_80327724;
 extern void *D_80327764;
@@ -26,5 +26,5 @@ extern void *D_80327794;
     state = *(void **)(menu + 8);
     *(s32 *)((s8 *)state + 0x7168) = 9;
     setChanEnvId(0, 9);
-    func_8021CEF8(9, 3, 0.0f, 0, 0);
+    applyUvEnvPropList(9, 3, 0.0f, 0, 0);
 }

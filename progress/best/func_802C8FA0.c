@@ -1,54 +1,45 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 m[4][4]; } M4;
+typedef struct { f32 v[6]; } P6;
+typedef struct { P6 e[18]; } Tab;
+typedef struct {
+    u8 pad0[0x94CC];
+    s32 f94CC;
+    s32 f94D0;
+    f32 f94D4[4][4];
+    u8 pad9514[6];
+    s8 f951A;
+    f32 f951C;
+    f32 f9520;
+    s32 f9524;
+} Rec;
+void uvDobjSetModel(s32, s32);
+void getEntityPartMatrix(s32, s32, f32 (*)[4]);
+void uvDobjSetFlags(s32, s32);
+void mtxRotateAxis(f32 (*)[4], f32, u8);
+s32 claimFreeSlot(void);
+void spathAddPoint(s32, void *);
+void math_mtx4Identity(f32 (*)[4]);
+extern Tab D_80326BC8;
+extern f32 D_80341FBC, D_80341FC0, D_80341FC4, D_80341FC8;
 
-M2C_UNK uvDobjSetModel(s32, s32);                    /* extern */
-M2C_UNK getEntityPartMatrix(s32, M2C_UNK, void *);        /* extern */
-M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
-M2C_UNK mtxRotateAxis(void *, M2C_UNK, M2C_UNK);    /* extern */
-s32 claimFreeSlot();                                /* extern */
-M2C_UNK spathAddPoint(s32, M2C_UNK *);              /* extern */
-M2C_UNK math_mtx4Identity(void *);                  /* extern */
-extern M2C_UNK D_80326BC8;
-extern f32 D_80341FBC;
-extern f32 D_80341FC0;
-extern f32 D_80341FC4;
-extern f32 D_80341FC8;
+void func_802C8FA0(Rec *arg0) {
+    s32 i;
+    Tab sp34 = D_80326BC8;
 
-void func_802C8FA0(void *arg0) {
-    M2C_UNK sp1E4;
-    M2C_UNK sp34;
-    M2C_UNK *var_s0;
-    void *temp_s3;
-
-    M2C_MEMCPY_ALIGNED(&sp34, &D_80326BC8, 0x1B0);
-    M2C_FIELD(arg0, s8 *, 0x951A) = 1;
-    M2C_FIELD(arg0, f32 *, 0x951C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x9520) = (f32) D_80341FBC;
-    uvDobjSetModel(M2C_FIELD(arg0, s32 *, 0x94CC), M2C_FIELD(arg0, s32 *, 0x94D0));
-    uvDobjSetFlags(M2C_FIELD(arg0, s32 *, 0x94CC), 2);
-    temp_s3 = (unsigned char *) arg0 + 0x94D4;
-    math_mtx4Identity(temp_s3);
-    mtxRotateAxis(temp_s3, 0xBF32B8C7, 0x7A);
-    mtxRotateAxis(temp_s3, 0xC1197C58, 0x78);
-    M2C_FIELD(arg0, f32 *, 0x9504) = (f32) D_80341FC0;
-    M2C_FIELD(arg0, f32 *, 0x9508) = (f32) D_80341FC4;
-    M2C_FIELD(arg0, f32 *, 0x950C) = (f32) D_80341FC8;
-    M2C_FIELD(arg0, s32 *, 0x9524) = claimFreeSlot();
-    var_s0 = &sp34;
-    do {
-        spathAddPoint(M2C_FIELD(arg0, s32 *, 0x9524), var_s0);
-        var_s0 += 0x18;
-    } while (var_s0 != &sp1E4);
-    getEntityPartMatrix(M2C_FIELD(arg0, s32 *, 0x94CC), 0, temp_s3);
+    arg0->f951A = 1;
+    arg0->f951C = 0.0f;
+    arg0->f9520 = D_80341FBC;
+    uvDobjSetModel(arg0->f94CC, arg0->f94D0);
+    uvDobjSetFlags(arg0->f94CC, 2);
+    math_mtx4Identity(arg0->f94D4);
+    mtxRotateAxis(arg0->f94D4, -0.698132f, 'z');
+    mtxRotateAxis(arg0->f94D4, -9.5928574f, 'x');
+    arg0->f94D4[3][0] = D_80341FC0;
+    arg0->f94D4[3][1] = D_80341FC4;
+    arg0->f94D4[3][2] = D_80341FC8;
+    arg0->f9524 = claimFreeSlot();
+    for (i = 0; i < 18; i++) {
+        spathAddPoint(arg0->f9524, &sp34.e[i]);
+    }
+    getEntityPartMatrix(arg0->f94CC, 0, arg0->f94D4);
 }

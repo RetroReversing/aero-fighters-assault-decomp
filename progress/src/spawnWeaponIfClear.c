@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802A2750(void *, void *, M2C_UNK, void *, M2C_UNK *); /* extern */
+void *acquireWeaponSlot(void *, void *, M2C_UNK, void *, M2C_UNK *); /* extern */
 f32 approxPosDistance(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK initObjTransform(void *, M2C_UNK);             /* extern */
 M2C_UNK copyObjMatrixToF4(void *, M2C_UNK *);           /* extern */
@@ -38,7 +38,7 @@ loop_1:
     slotOff += 4;
     slotPtr += 4;
     if (slotOff == 0x1C) {
-        newObj = func_802A2750(owner + 0x6834, owner + 0x6850, 7, owner + 0x6851, &D_80326198);
+        newObj = acquireWeaponSlot(owner + 0x6834, owner + 0x6850, 7, owner + 0x6851, &D_80326198);
         if (newObj != NULL) {
             initObjTransform(newObj, pos);
             M2C_FIELD(newObj, s16 *, 0x30C) = 1;

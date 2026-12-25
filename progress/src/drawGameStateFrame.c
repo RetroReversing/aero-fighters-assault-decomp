@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802ACB2C(s32);                         /* extern */
+M2C_UNK drawPlayerHudOverlays(s32);                         /* extern */
 extern s32 gSlotBase;
 
 /* Draws one frame of the game state held in gSlotBase. */ void drawGameStateFrame(void) {
-    func_802ACB2C(gSlotBase);
+    drawPlayerHudOverlays(gSlotBase);
 }

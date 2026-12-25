@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern s32 gOsViNextContext;
 
-/* Returns the next framebuffer context queued for the VI manager (gOsViNextContext), read by gl_viMgrMain. */ s32 getOsViNextContext(void) {
+/* Returns the next framebuffer context queued for the VI manager (gOsViNextContext), read by viMgrThreadMain. */ s32 getOsViNextContext(void) {
     return gOsViNextContext;
 }

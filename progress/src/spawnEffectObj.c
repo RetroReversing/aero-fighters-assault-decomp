@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK initEffectObj(s32, s32, s32, s32, f32);     /* extern */
 M2C_UNK setObjActiveState(s32, M2C_UNK);                /* extern */
-s32 func_802A1A30(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+s32 acquireSpriteSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326064;
 
 /* Takes a free effect from the pool, initializes it with the pool's level and the given kind and duration, marks it active, and returns it (or NULL when the pool is full). */ s32 spawnEffectObj(u8 *effectPool, s32 srcMtx, s32 kind, f32 duration) {
     s32 effect;
     s32 savedEffect;
 
-    do { effect = func_802A1A30(effectPool + 0x6678, effectPool + 0x6768, 0x3C, effectPool + 0x6769, &D_80326064); } while (0);
+    do { effect = acquireSpriteSlot(effectPool + 0x6678, effectPool + 0x6768, 0x3C, effectPool + 0x6769, &D_80326064); } while (0);
     savedEffect = effect;
     if (effect != 0) {
         initEffectObj(effect, srcMtx, M2C_FIELD(effectPool, s32 *, 0x32A8), kind, duration);

@@ -22,7 +22,7 @@ void drawPendingRecords(s32, void *, f32); /* matched callee */
 void drawPendingRecordsBelowDepth(s32, s32, f32); /* matched callee */
 void drawRotatedViewMatrix(void *); /* matched callee */
 void drawSpritePool(void); /* matched callee */
-void func_802073D8(void *); /* matched callee */
+void objBuildFootprint(void *); /* matched callee */
 void memsetBytes(u8 *, u8, u32); /* matched callee */
 void resetRdpDisplayState(void); /* matched callee */
 void setChanRegion(s32, f32, f32, f32, f32, f32, f32); /* matched callee */
@@ -84,7 +84,7 @@ void func_80205FA0(s32 arg0) {
 
     temp_s0 = (arg0 * 0x2D8) + chanRecords;
     if (M2C_FIELD(temp_s0, u8 *, 0) != 0) {
-        func_802073D8(temp_s0);
+        objBuildFootprint(temp_s0);
         temp_v0 = M2C_FIELD(temp_s0, M2C_UNK (**)(), 0x2D0);
         if (temp_v0 != NULL) {
             temp_v0();

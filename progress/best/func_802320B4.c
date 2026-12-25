@@ -22,7 +22,7 @@ s32 computeVertexBounds();
 s32 rotateVec2ByQuarterTurns();
 f32 f32Sqrt(f32, f32);                        /* extern */
 s32 debugPrintf();
-s32 func_802326D0();
+s32 getWrappedCellNeighbor();
 s32 func_8023288C(s16 *, s16 *, u16 *, f32, f32, f32, f32, f32, f32, f32, s32, f32, f32); /* extern */
 extern void *chanState;
 extern char sUvTerraDrawNqsAssertMsg[];
@@ -232,8 +232,8 @@ void func_802320B4(u8 *arg0, u8 arg1) {
 loop_38:
                                         func_8023288C(&spCE, &spCC, &spDE, temp_fs2_2, temp_fs3, temp_fs4, temp_fs5, *(f32 *)var_s5_2, *(f32 *)var_s3_2, *(f32 *)var_s4_2, (s32) *(u8 *)var_s1_2, 15.0f / sp168, 15.0f / sp164);
                                         if (spCE >= 0) {
-                                            temp_s0_2 = func_802326D0(M2C_FIELD(temp_s2, u8 *, 0x48), spCE, spCC, 0) & 0xFFFF;
-                                            temp_v0_5 = func_802326D0(M2C_FIELD(temp_s2, u8 *, 0x48), spCE, spCC, 1);
+                                            temp_s0_2 = getWrappedCellNeighbor(M2C_FIELD(temp_s2, u8 *, 0x48), spCE, spCC, 0) & 0xFFFF;
+                                            temp_v0_5 = getWrappedCellNeighbor(M2C_FIELD(temp_s2, u8 *, 0x48), spCE, spCC, 1);
                                             var_s6 = (var_s6 | (temp_s0_2 & temp_v0_5)) & 0xFFFF;
                                             if (*(u8 *)var_s1_2 != 0) {
                                                 spDE &= temp_v0_5;

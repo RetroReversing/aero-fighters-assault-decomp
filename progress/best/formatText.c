@@ -88,17 +88,17 @@ do {
                 n = *(s32 *)((ap + 3) & ~3);
                 ap = ((ap + 3) & ~3) + 4;
                 spec = 0;
-                func_80230164(n, 0x10, (s32 *)&idx, arg0, w, l, z);
+                formatIntField(n, 0x10, (s32 *)&idx, arg0, w, l, z);
             } else if (c == 'd') {
                 n = *(s32 *)((ap + 3) & ~3);
                 ap = ((ap + 3) & ~3) + 4;
                 spec = 0;
-                func_80230164(n, 0xA, (s32 *)&idx, arg0, w, l, z);
+                formatIntField(n, 0xA, (s32 *)&idx, arg0, w, l, z);
             } else if (c == 'b') {
                 n = *(s32 *)((ap + 3) & ~3);
                 ap = ((ap + 3) & ~3) + 4;
                 spec = 0;
-                func_80230164(n, 2, (s32 *)&idx, arg0, w, l, z);
+                formatIntField(n, 2, (s32 *)&idx, arg0, w, l, z);
             } else if (c == 'f') {
                 spec = 0;
                 if (ap & 1) {
@@ -108,7 +108,7 @@ do {
                 } else {
                     ap = ((ap + 7) & ~7) + 8;
                 }
-                func_802304A0((f32)*(f64 *)(ap - 8), (s32 *)&idx, arg0);
+                formatFloatTwoDec((f32)*(f64 *)(ap - 8), (s32 *)&idx, arg0);
             } else if (c == 's') {
                 s = *(s32 **)((ap + 3) & ~3);
                 ap = ((ap + 3) & ~3) + 4;

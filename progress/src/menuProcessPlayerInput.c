@@ -3,7 +3,7 @@ void playMenuClickSound(s32);
 void initPadButtonMasks(void *);
 void initMusicMenuState(void *);
 void updateMenuNavigation(u8 *, u8);
-s32 func_802CCF54(void *);
+s32 menuHandleButtonSwap(void *);
 void func_8030BFA0(s32);
 extern s32 gMenuButtonMasksP1[];
 extern s32 gMenuButtonMasksP2[];
@@ -55,6 +55,6 @@ extern "C" s32 menuProcessPlayerInput(Menu_802CC190 *menu) {
     if (cursor == 0xD || cursor == 0xE || cursor == 0xF) {
         return 1;
     }
-    func_802CCF54(menu);
+    menuHandleButtonSwap(menu);
     return 1;
 }

@@ -34,7 +34,7 @@ void *getAuxSlot(s32, M2C_UNK);                  /* extern */
 void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK setupStageSlot(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_802F71A0(s32, M2C_UNK);                /* extern */
+M2C_UNK updateObjSlotStats(s32, M2C_UNK);                /* extern */
 M2C_UNK func_802F9668(s32, M2C_UNK);                /* extern */
 M2C_UNK processScriptById(s32, M2C_UNK);                /* extern */
 s32 anyScriptTrackActive(s32);                             /* extern */
@@ -248,7 +248,7 @@ var_v1 += 1;
             }
         } else if (isSubObjFloatAbove30(arg0 + 0x70) != 0) {
       u8 sp2C[0x60];
-            func_802F71A0((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x6D0, 1);
+            updateObjSlotStats((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x6D0, 1);
             setModeFlagBit(sGameMode);
             math_mtx4Identity(sp2C);
             mtxTranslateBy(sp2C, 0xC53C8000, 0x43FDB5C3, 0x435787AE);

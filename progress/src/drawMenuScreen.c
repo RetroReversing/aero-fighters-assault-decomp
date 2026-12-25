@@ -10,7 +10,7 @@ s32 drawControllerConfigMenu(void *);
 s32 drawDeleteSaveScreen(void *);
 s32 drawEraseSaveConfirm(void *);
 s32 drawConfigurationScreen(void *);
-s32 func_802CAC54(void *);
+s32 drawGameModeMenu(void *);
 s32 func_802CADF8(void *);
 s32 drawStageSelectMenu(void *);
 s32 drawPracticeMenu(void *);
@@ -31,7 +31,7 @@ s32 math_mtx4Identity(s32 *);
     uvGfxStateSetFlags(0xC20000);
     switch (((*(u8 *)((s8 *)menu + 0x18)))) {
     case 1:
-        func_802CAC54(menu);
+        drawGameModeMenu(menu);
         break;
     case 2:
         func_802CADF8(menu);

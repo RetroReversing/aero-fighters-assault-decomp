@@ -1,5 +1,5 @@
 s32 __osPfsGetStatus();
-s32 func_802450E8();
+s32 pfsLoadPakId();
 void osSiGetAccess();
 void osSiRelAccess();
 s32 osPfsChecker();
@@ -19,7 +19,7 @@ s32 osPfsChecker();
     ((s32 *)pfs)[2] = channel;
     ((s32 *)pfs)[0] = 0;
     *((u8 *)pfs + 0x65) = 0xFF;
-    err = func_802450E8(pfs);
+    err = pfsLoadPakId(pfs);
     if (err != 0) {
         return err;
     }

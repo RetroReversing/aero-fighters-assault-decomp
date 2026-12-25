@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 s32 debugPrintf(char *, ...);
 s32 initStageObject(void *, void *);
 void setObjStatus(void *, char);
-s32 func_802F71A0(void *, s32);
+s32 updateObjSlotStats(void *, s32);
 void animQueueBegin(void *);
 void queueAnimClip(void *, s32, f32, f32);
 void animQueueEnd(void *);
@@ -43,7 +43,7 @@ extern u8 sGameMode;
             ((carrierB = M2C_FIELD(game, u8 **, 0x6F00)) != NULL &&
              M2C_FIELD(M2C_FIELD(carrierB, void **, 0x1A0), s32 (**)(void *), 0xFC)(M2C_FIELD(M2C_FIELD(carrierB, void **, 0x1A0), s16 *, 0xF8) + carrierB) == 0)) {
             debugPrintf(D_80325F48);
-            func_802F71A0(game + 0x6D0, 0);
+            updateObjSlotStats(game + 0x6D0, 0);
             initStageObject(game + 0x3570, game + 0x4DD4);
             M2C_FIELD(game, u8 *, 0x3624) = 2;
             setObjStatus(game + 0x3570, 1);
@@ -55,7 +55,7 @@ extern u8 sGameMode;
     if (getVehicleActive(vehicleBase) == 0) {
         if (gameMode == 6 || gameMode == 0xE || gameMode == 0xD) {
             debugPrintf(D_80325F7C);
-            func_802F71A0(game + 0x6D0, 0);
+            updateObjSlotStats(game + 0x6D0, 0);
             initStageObject(game + 0x3570, game + 0x4DD4);
             M2C_FIELD(game, u8 *, 0x3624) = 2;
             setObjStatus(game + 0x3570, 1);
@@ -75,7 +75,7 @@ extern u8 sGameMode;
                 M2C_FIELD(game, u8 *, 0x3624) = 2;
                 M2C_FIELD(game, u8 *, 0x3628) = 5;
             }
-            func_802F71A0(game + 0x6D0, 0);
+            updateObjSlotStats(game + 0x6D0, 0);
             initStageObject(game + 0x3570, game + 0x4DD4);
             setObjStatus(game + 0x3570, 1);
             return 1;

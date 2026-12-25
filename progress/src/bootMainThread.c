@@ -184,7 +184,7 @@ s32 uvGfxStateClearFlags();
 s32 math_mtx4Identity();
 s32 math_mtx4Ortho(void *, f32, f32, f32, f32);
 extern u32 gDebugBitWord;
-void func_80231268(void)
+void drawDebugBitGrid(void)
 {
     u8 r, g, b;
     s16 i;
@@ -263,7 +263,7 @@ void func_80231584(s32 arg0) {
     gDebugBitWord = M2C_FIELD(getFaultedThread(), s32 *, 0x11C);
 loop_1:
     gfxBegin();
-    func_80231268();
+    drawDebugBitGrid();
     gfxEndFrame();
     goto loop_1;
 }

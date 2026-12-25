@@ -8,7 +8,7 @@ f32 getApproxActorDistance(void *, s32);
 void math_mtx4Identity(float *);
 void applyAnimLine(s32, s32, f32);
 s32 uvSobjGetIds(s32, s32, s32 **);
-s32 func_8022FCDC(s32, s32, s32 *);
+s32 getSobjMatrix(s32, s32, s32 *);
 s32 setVehicleMoveTarget(void *, void *, s32, s32, f32);
 f32 angleDelta(f32, f32);
 extern void *gSlotBase;
@@ -50,10 +50,10 @@ void func_802CDC88(u8 *arg0, s32 arg1, f32 arg2) {
         mtxCopy(arg0 + 0x5C0, sp74);
         *(s8 *)(arg0 + 0x668) = 1;
         uvSobjGetIds(getCurStageValue(spC4), 0x23, &sp70);
-        func_8022FCDC(*sp70, 0, &sp30);
+        getSobjMatrix(*sp70, 0, &sp30);
         trySpawnPart(spC4, *sp70, 0, (s32) &sp30, *(s32 *)(arg0 + 0x14), 1);
         uvSobjGetIds(getCurStageValue(spC4), 0x39, &sp70);
-        func_8022FCDC(*sp70, 0, &sp30);
+        getSobjMatrix(*sp70, 0, &sp30);
         trySpawnPart(spC4, *sp70, 0, (s32) &sp30, *(s32 *)(arg0 + 0x14), 1);
         setVehicleMoveTarget(spC4, arg0, 0xC4D88000, 0xC2380000, 672.0f);
     }

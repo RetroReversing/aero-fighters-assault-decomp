@@ -24,7 +24,7 @@ f32 getStatMax(void *);
 void math_mtx4Identity(float *);
 s32 setupStageViewport(s8 *);
 s32 mtxRotateAxis(s8 *, s32, s32);
-s32 func_802F71A0(s8 *, s32);
+s32 updateObjSlotStats(s8 *, s32);
 
 /* Updates a twin mount each frame: starts whichever side is not yet active, or once the timer is in range, picks the animation for the side with the smaller ratio. */ s32 updateTwinMountState(Outer *mount, f32 time, s32 arg2) {
     Outer *mountCopy;
@@ -36,7 +36,7 @@ s32 func_802F71A0(s8 *, s32);
     mountCopy = mount;
     timeCopy = time;
     if (getVehicleActive(mountCopy->unk74) == 0) {
-        func_802F71A0((s8 *)mountCopy->unk14 + 0x6D0, 0);
+        updateObjSlotStats((s8 *)mountCopy->unk14 + 0x6D0, 0);
         math_mtx4Identity(mountCopy->unk14->mtx2);
         mtxRotateAxis((s8 *)mountCopy->unk14->mtx2, 0x4096CBE8, 0x7A);
         mountCopy->unk14->mtx2[12] = -1000.0f;
@@ -46,7 +46,7 @@ s32 func_802F71A0(s8 *, s32);
         setChanRecordState(1, 0);
         setupStageViewport((s8 *)mountCopy->unk14);
     } else if (getVehicleActive(mountCopy->unk78) == 0) {
-        func_802F71A0((s8 *)mountCopy->unk14 + 0x6D0, 0);
+        updateObjSlotStats((s8 *)mountCopy->unk14 + 0x6D0, 0);
         math_mtx4Identity(mountCopy->unk14->mtx1);
         mtxRotateAxis((s8 *)mountCopy->unk14->mtx1, 0x4096CBE8, 0x7A);
         mountCopy->unk14->mtx1[12] = -1000.0f;
@@ -62,7 +62,7 @@ s32 func_802F71A0(s8 *, s32);
             ratioA = getStatCurrent(mountCopy->unk74) / denom;
             denom = getStatMax(mountCopy->unk78);
             ratioB = getStatCurrent(mountCopy->unk78) / denom;
-            func_802F71A0((s8 *)mountCopy->unk14 + 0x6D0, 0);
+            updateObjSlotStats((s8 *)mountCopy->unk14 + 0x6D0, 0);
             if (ratioB < ratioA) {
                 setupStageSlot((s8 *)mountCopy->unk14, 7, (s32)mountCopy->unk14->mtx1);
                 setChanRecordState(1, 0);

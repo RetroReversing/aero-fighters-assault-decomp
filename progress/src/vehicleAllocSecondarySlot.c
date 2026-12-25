@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8028A9D0(void *, s32);                 /* extern */
-void *func_802A24F0(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK initExplosionParticles(void *, s32);                 /* extern */
+void *acquireSubsystemStateSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326180;
 
 /* Allocates a secondary weapon slot for the vehicle from its table at 0x6810, initialises it, marks it active (field 0x1304) and returns it, or NULL if none is free. */ void *vehicleAllocSecondarySlot(s32 vehicle, s32 partKind) {
@@ -21,11 +21,11 @@ extern M2C_UNK D_80326180;
     void *result;
     void *slotCopy;
 
-    slot = func_802A24F0(vehicle + 0x6810, vehicle + 0x6824, 5, vehicle + 0x6825, &D_80326180);
+    slot = acquireSubsystemStateSlot(vehicle + 0x6810, vehicle + 0x6824, 5, vehicle + 0x6825, &D_80326180);
     result = slot;
     if (slot != NULL) {
         slotCopy = slot;
-        func_8028A9D0(result, partKind);
+        initExplosionParticles(result, partKind);
         result = slotCopy;
         M2C_FIELD(result, s16 *, 0x1304) = 1;
     }

@@ -984,7 +984,7 @@ typedef struct {
 
 /* File System status */
 #define PFS_INITIALIZED		0x1
-#define PFS_CORRUPTED		0x2		/* File system was corrupted */
+#define PFS_CORRUPTED		0x2		/* File system was checkInodePageDuplicates */
 
 /* File System error number */
 

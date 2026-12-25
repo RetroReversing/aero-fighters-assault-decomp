@@ -3,7 +3,7 @@ s32 setVehicleMoveTarget(void *, void *, s32, s32, f32);
 s32 setupDefaultStageSlot(void *, s32);
 s32 initMirroredPodPair(void *);
 s32 checkStageTriggers(void *, s32);
-s32 func_802F71A0(void *, s32);
+s32 updateObjSlotStats(void *, s32);
 s32 setModeFlagBit(s32);
 extern u8 sGameMode;
 
@@ -21,7 +21,7 @@ void func_802B26B0(u8 *arg0, f32 arg1) {
         break;
     case 0xC:
         if (((R *)arg0)->timer > 20.0f) {
-            func_802F71A0(*(u8 **)(arg0 + 0x14) + 0x6D0, 1);
+            updateObjSlotStats(*(u8 **)(arg0 + 0x14) + 0x6D0, 1);
             s = *(u8 **)(arg0 + 0x14);
             checkStageTriggers(s + 0x6D0, *(s32 *)(s + 0x8A4) + *(s32 *)(s + 0x8A0) + *(s32 *)(s + 0x89C));
             if (sGameMode) {}

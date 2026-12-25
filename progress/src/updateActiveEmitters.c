@@ -31,39 +31,39 @@ extern Emitter *gEmitterPool;
 extern s16 *gSfxSndHandles;
 extern char sFileNameAobjC[];
 extern char sAssertSndpTargetExpr[];
-void updateActiveEmitters(void) {
-    s32 i;
-    s32 j;
+/* Steps every active emitter through its voice state machine: grabs a free voice slot for new emitters, restarts or applies their voice, and moves emitters whose sound has finished to the done state. */ void updateActiveEmitters(void) {
+    s32 activeIdx;
+    s32 voiceSlot;
 
     debugPrint(sFmtUvPlayVoicesBusy, gActiveEmitterCount);
-    for (i = 0; i < gActiveEmitterCount; i++) {
-        debugPrint(sFmtPlayingObject, gActiveEmitterIds[i]);
-        dumpEmitterDebug(gActiveEmitterIds[i]);
-        if (gEmitterPool[gActiveEmitterIds[i]].state == 0) {
-            j = 0;
- while (gVoiceSlotEmitterMap[j] != 0xFF && j != 0xF) { j++; }
-            debugPrint(sFmtObjectGettingNewVoice, gActiveEmitterIds[i], gVoiceSlotEmitterMap[j], j);
-            gVoiceSlotEmitterMap[j] = gActiveEmitterIds[i];
-            gEmitterPool[gActiveEmitterIds[i]].voiceIdx = j;
-            startEmitterVoice(gActiveEmitterIds[i]);
+    for (activeIdx = 0; activeIdx < gActiveEmitterCount; activeIdx++) {
+        debugPrint(sFmtPlayingObject, gActiveEmitterIds[activeIdx]);
+        dumpEmitterDebug(gActiveEmitterIds[activeIdx]);
+        if (gEmitterPool[gActiveEmitterIds[activeIdx]].state == 0) {
+            voiceSlot = 0;
+ while (gVoiceSlotEmitterMap[voiceSlot] != 0xFF && voiceSlot != 0xF) { voiceSlot++; }
+            debugPrint(sFmtObjectGettingNewVoice, gActiveEmitterIds[activeIdx], gVoiceSlotEmitterMap[voiceSlot], voiceSlot);
+            gVoiceSlotEmitterMap[voiceSlot] = gActiveEmitterIds[activeIdx];
+            gEmitterPool[gActiveEmitterIds[activeIdx]].voiceIdx = voiceSlot;
+            startEmitterVoice(gActiveEmitterIds[activeIdx]);
         }
-        if (gEmitterPool[gActiveEmitterIds[i]].state == 1) {
-            startEmitterVoice(gActiveEmitterIds[i]);
+        if (gEmitterPool[gActiveEmitterIds[activeIdx]].state == 1) {
+            startEmitterVoice(gActiveEmitterIds[activeIdx]);
         }
-        if (gEmitterPool[gActiveEmitterIds[i]].state == 2) {
-            debugPrint(sFmtCheckingObjectPlaying, gActiveEmitterIds[i]);
-            setSfxPlayerIndex(gSfxPlayer, gSfxSndHandles[gEmitterPool[gActiveEmitterIds[i]].voiceIdx]);
+        if (gEmitterPool[gActiveEmitterIds[activeIdx]].state == 2) {
+            debugPrint(sFmtCheckingObjectPlaying, gActiveEmitterIds[activeIdx]);
+            setSfxPlayerIndex(gSfxPlayer, gSfxSndHandles[gEmitterPool[gActiveEmitterIds[activeIdx]].voiceIdx]);
             if (*(s32 *) (gSfxPlayer + 0x3C) == -1) {
                 faultAssert(sAssertSndpTargetExpr, sFileNameAobjC, 0x411);
             }
             if (alSndpGetState(gSfxPlayer) == 1) {
-                debugPrint(sFmtObjectIsPlaying, gActiveEmitterIds[i]);
-                gEmitterPool[gActiveEmitterIds[i]].state = 8;
-                gEmitterPool[gActiveEmitterIds[i]].unkB0 = 0;
+                debugPrint(sFmtObjectIsPlaying, gActiveEmitterIds[activeIdx]);
+                gEmitterPool[gActiveEmitterIds[activeIdx]].state = 8;
+                gEmitterPool[gActiveEmitterIds[activeIdx]].unkB0 = 0;
             }
         }
-        if (gEmitterPool[gActiveEmitterIds[i]].state == 8) {
-            applyEmitterVoice(gActiveEmitterIds[i]);
+        if (gEmitterPool[gActiveEmitterIds[activeIdx]].state == 8) {
+            applyEmitterVoice(gActiveEmitterIds[activeIdx]);
         }
     }
 }

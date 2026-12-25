@@ -4,7 +4,7 @@ s32 applyEntityProps(s32, s32, s32, s32);
 s32 getEntityPartMatrix(s32, s32, s32 *);
 s32 uvDobjSetFlags(s32, s32);
 s32 allocEntityId();
-s32 func_8022FCDC(s32, s32, s32 *);
+s32 getSobjMatrix(s32, s32, s32 *);
 s32 getSobjHalfwordOrNone(s32);
 s32 setSobjModel(s32, s32);
 s32 setPartSlotDobj(s32, s32, s32);
@@ -27,7 +27,7 @@ s32 getModelBounds(s32, s32 *, u32 *, s32 *, f32 *, u32 *, f32 *);
     f32 sp34;
 
     if (partId != 0xFFFF) {
-        func_8022FCDC(partId, 0, matrix);
+        getSobjMatrix(partId, 0, matrix);
         uvTileGetOffs(getCurStageValue(owner), *(s32 *)((char *)tile + 0x30), *(s32 *)((char *)tile + 0x34), &offX, &offY);
         pos[0] += offX;
         pos[1] += offY;

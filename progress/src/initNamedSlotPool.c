@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initSlotPool(void *, s32);                 /* extern */
-void *func_802A23C0(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+void *acquirePoolBlockSlotB(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326170;
 
 /* Gets a free slot-pool block from the named table at obj+0x6888, initializes it with templateMtx, marks it active at +0x1390, and returns it. */ void *initNamedSlotPool(s32 obj, s32 templateMtx) {
@@ -21,7 +21,7 @@ extern M2C_UNK D_80326170;
     void *ret;
     void *savedBlock;
 
-    block = func_802A23C0(obj + 0x6888, obj + 0x6898, 4, obj + 0x6899, &D_80326170);
+    block = acquirePoolBlockSlotB(obj + 0x6888, obj + 0x6898, 4, obj + 0x6899, &D_80326170);
     ret = block;
     if (block != NULL) {
         savedBlock = block;

@@ -3,7 +3,7 @@
 typedef s32 M2C_UNK;
 #endif
 
-void func_8021CEF8(s32, ...);
+void applyUvEnvPropList(s32, ...);
 void setTextFontIndex(s32);
 void setTextRgba(s32, s32, s32, s32);
 s32 getCurFontTextWidth(void *);
@@ -50,7 +50,7 @@ extern u8 gCoinCount;
 
     gameMode = sGameMode;
     if (isSlotStateFour() != 0) {
-        func_8021CEF8(4, 3, 0.0, 0);
+        applyUvEnvPropList(4, 3, 0.0, 0);
     }
     uvGfxStatePush();
     math_mtx4Ortho(&sp88, 16.0f, 304.0f, 16.0f, 224.0f);
@@ -120,6 +120,6 @@ extern u8 gCoinCount;
     uvGfxStatePop();
     flushSpriteDrawRequests();
     if (isSlotStateFour() != 0) {
-        func_8021CEF8(4, 3, 0.9959, 0);
+        applyUvEnvPropList(4, 3, 0.9959, 0);
     }
 }

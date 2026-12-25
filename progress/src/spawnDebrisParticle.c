@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initDebrisParticle(s8 *, s32, s32, s32, f32, f32); /* extern */
-s8 *func_802A2B00(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+s8 *acquireDebrisSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326118;
 
 /* Takes a free debris particle slot from the owner's pool, initialises it, marks it active, and returns it (NULL if the pool is full). */ s8 *spawnDebrisParticle(s32 owner, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
@@ -21,7 +21,7 @@ extern M2C_UNK D_80326118;
     s8 *result;
     s8 *savedParticle;
 
-    particle = func_802A2B00(owner + 0x676C, owner + 0x6790, 9, owner + 0x6791, &D_80326118);
+    particle = acquireDebrisSlot(owner + 0x676C, owner + 0x6790, 9, owner + 0x6791, &D_80326118);
     result = particle;
     if (particle != NULL) {
         savedParticle = particle;

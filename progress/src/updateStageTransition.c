@@ -10,7 +10,7 @@ s32 teardownStageState(void *);
 s32 initGameState(void *);
 s32 initGameplayState(void *);
 s32 initMenuState(void *, void *, void *, void *);
-s32 func_802F7444(void *, s32);
+s32 initStageObjState(void *, s32);
 s32 resetStageState(void *);
 s32 func_802F7A50(void *, s32, s32);
 s32 func_8030BFA0(s32);
@@ -89,7 +89,7 @@ void updateStageTransition(u8 *gameState)
                     loaderOrScreen = 2;
                     break;
             }
-            func_802F7444(gameState + 0x6D0, loaderOrScreen);
+            initStageObjState(gameState + 0x6D0, loaderOrScreen);
             gameState[0x78C] = 1;
         }
     }

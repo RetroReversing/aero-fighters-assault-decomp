@@ -593,10 +593,10 @@ _ldexpf(f64 in, s32 ex)
     }
     return ( in );
 }
-static
+/* Fixed-point per-sample gain for ramping volume to targetVol over count samples; returns the integer part and stores the 16-bit fraction in rateLow. */ /* Fixed-point per-sample gain for ramping volume to targetVol over count samples. */ static
 s16 calcEnvRamp(f64 vol, f64 tgt, s32 count, u16* ratel)
 {
-    s16         s;
+    s16         ampInt;
     f64         invn = 1.0/count, eps, a, fs, mant;
     s32         i_invn, ex, indx;
     if (count == 0){
@@ -630,8 +630,8 @@ s16 calcEnvRamp(f64 vol, f64 tgt, s32 count, u16* ratel)
 	}
     }
     a *= (a *= (a *= a));
-    s = (s16) a;
-    *ratel = (s16)(0xffff * (a - (f32) s));
+    ampInt = (s16) a;
+    *ratel = (s16)(0xffff * (a - (f32) ampInt));
     return (s16)a;
 }
 static

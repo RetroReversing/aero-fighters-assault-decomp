@@ -1,683 +1,439 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Obj {
+    /* 0x000 */ u8 pad0[0x14];
+    /* 0x014 */ s32 w14;
+    /* 0x018 */ s32 w18;
+    /* 0x01C */ u8 pad1C[8];
+    /* 0x024 */ u8 b24;
+    /* 0x028 */ s32 w28;
+    /* 0x02C */ u8 pad2C[0x20];
+    /* 0x04C */ f32 f4C;
+    /* 0x050 */ u8 pad50[0x84];
+    /* 0x0D4 */ void *pD4;
+    /* 0x0D8 */ void *pD8;
+    /* 0x0DC */ void *pDC;
+    /* 0x0E0 */ void *pE0;
+    /* 0x0E4 */ void *pE4;
+    /* 0x0E8 */ u8 padE8[0xC];
+    /* 0x0F4 */ s32 wF4;
+    /* 0x0F8 */ u8 padF8[0x18];
+    /* 0x110 */ f32 f110;
+    /* 0x114 */ u8 pad114[8];
+    /* 0x11C */ s32 aimPlayer;
+    /* 0x120 */ s32 aimB[10];
+    /* 0x148 */ s32 aimA[9];
+    /* 0x16C */ u8 pad16C[0x29C - 0x16C];
+    /* 0x29C */ s32 w29C;
+    /* 0x2A0 */ u8 pad2A0[0x5F8 - 0x2A0];
+    /* 0x5F8 */ u8 b5F8;
+    /* 0x5F9 */ u8 b5F9;
+    /* 0x5FA */ u8 b5FA;
+    /* 0x5FC */ s16 h5FC;
+    /* 0x5FE */ u8 pad5FE[0x7C8 - 0x5FE];
+    /* 0x7C8 */ f32 f7C8;
+    /* 0x7CC */ f32 f7CC;
+    /* 0x7D0 */ u8 pad7D0[0x934 - 0x7D0];
+    /* 0x934 */ u8 b934;
+} Obj;
 
-s32 getObjField6F00(void *); /* matched callee */
-s32 getObjectSlot(s32, s32); /* matched callee */
-s32 getObjField6FBC(void *); /* matched callee */
-void updateSwayTarget(void *, s32, s32); /* matched callee */
-s32 tryQueueSpeakerSixthSentence(u8 *); /* matched callee */
-s32 setAnimSetIfChanged(u8 *, s32); /* matched callee */
-void calcTargetAspect(void *, s32); /* matched callee */
-void actorDistanceToObject(void *, s32); /* matched callee */
-void calcTargetAngle(s32, s32, s32); /* matched callee */
-u8 getVehicleActive(void *); /* matched callee */
-f32 getStatCurrent(void *); /* matched callee */
-void getApproxActorDistance(void *, s32); /* matched callee */
-void vehicleGetRange(s32, s32, s32); /* matched callee */
-s32 getObjWordDC(void *); /* matched callee */
-s32 getObjWordD8(void *); /* matched callee */
-s32 getObjWord14(void *); /* matched callee */
-void setVehicleWordDC(void *, s32); /* matched callee */
-M2C_UNK func_802DF5EC();                            /* extern */
-M2C_UNK updateEnemyTargeting(u8 *, f32, s32);              /* extern */
-M2C_UNK updateTargetLock(u8 *, f32, s32);              /* extern */
-M2C_UNK steerEnemyTowardTarget(u8 *, f32, s32);              /* extern */
-M2C_UNK updateEnemyPathFollow(u8 *, f32, s32);              /* extern */
-M2C_UNK func_802E2D28(u8 *, f32, s32, void *, u8 *); /* extern */
-s32 isVehicleFlagClear(s32);                             /* extern */
-M2C_UNK updateEnemyAimAndFire(u8 *, f32, s32);      /* extern */
+typedef struct VehMgr {
+    /* 0x0000 */ u8 pad0[0x365C];
+    /* 0x365C */ u8 player[0x6EEC - 0x365C];
+    /* 0x6EEC */ void *listB[4];
+    /* 0x6EFC */ u8 countB;
+    /* 0x6F00 */ s32 unk6F00;
+    /* 0x6F04 */ u8 pad6F04[0x6F94 - 0x6F04];
+    /* 0x6F94 */ void *listA[9];
+    /* 0x6FB8 */ u8 countA;
+    /* 0x6FBC */ s32 unk6FBC;
+} VehMgr;
+
+void *getObjField6F00(void *);
+void *getObjectSlot(void *, s32);
+void *getObjField6FBC(void *);
+void updateSwayTarget(void *, f32, s32);
+s32 tryQueueSpeakerSixthSentence(void *);
+s32 setAnimSetIfChanged(void *, void *);
+f32 calcTargetAspect(void *, void *);
+f32 actorDistanceToObject(void *, void *);
+f32 calcTargetAngle(void *, void *, void *);
+u8 getVehicleActive(void *);
+f32 getStatCurrent(void *);
+f32 getApproxActorDistance(void *, void *);
+f32 vehicleGetRange(void *, void *, void *);
+void *getObjWordDC(void *);
+void *getObjWordD8(void *);
+s32 getObjWord14(void *);
+void setVehicleWordDC(void *, void *);
+void func_802DF5EC();
+void updateEnemyTargeting(void *, f32, s32);
+void updateTargetLock(void *, f32, s32);
+void steerEnemyTowardTarget(void *, f32, s32);
+void updateEnemyPathFollow(void *, f32, s32);
+void updateFireBaseAim(void *, f32, s32, void *, void *);
+s32 isVehicleFlagClear(void *);
+void updateEnemyAimAndFire(void *, f32, s32);
 extern u8 sGameMode;
-extern s32 gVehicleManager;
-extern f32 D_80343CD8;
-extern f32 D_80343CDC;
-extern f32 D_80343CE0;
-extern f32 D_80343D00;
-extern f32 D_80343D04;
-extern f32 D_80343D08;
-extern f32 D_80343D0C;
-extern f32 D_80343D10;
-extern f32 D_80343D14;
+extern VehMgr *gVehicleManager;
 
-void func_802E07A0(u8 *arg0, f32 arg1, s32 arg2) {
-    f32 unset_f0;
-    void *sp8C;
-    f32 sp80;
-    f32 sp7C;
-    f32 sp6C;
-    f32 sp68;
-    f32 sp64;
-    f32 sp5C;
-    s32 sp4C;
-    f32 temp_fa0;
-    f32 temp_fa0_2;
-    f32 temp_fa0_3;
-    f32 temp_fa0_4;
-    f32 temp_fa1;
-    f32 temp_fa1_2;
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fs0_3;
-    f32 temp_fs0_4;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1_3;
-    f32 temp_fv1_4;
-    f32 var_fs0;
-    f32 var_fs0_2;
-    s32 temp_a0;
-    s32 temp_a0_10;
-    s32 temp_a0_11;
-    s32 temp_a0_12;
-    s32 temp_a0_14;
-    s32 temp_a0_15;
-    s32 temp_a0_16;
-    s32 temp_a0_17;
-    s32 temp_a0_19;
-    s32 temp_a0_20;
-    s32 temp_a0_21;
-    s32 temp_a0_22;
-    s32 temp_a0_23;
-    s32 temp_a0_24;
-    s32 temp_a0_26;
-    s32 temp_a0_27;
-    s32 temp_a0_29;
-    s32 temp_a0_2;
-    s32 temp_a0_30;
-    s32 temp_a0_31;
-    s32 temp_a0_4;
-    s32 temp_a0_5;
-    s32 temp_a0_6;
-    s32 temp_a0_7;
-    s32 temp_a0_9;
-    s32 temp_a1;
-    s32 temp_t1;
-    s32 temp_v0;
-    s32 temp_v0_10;
-    s32 temp_v0_11;
-    s32 temp_v0_12;
-    s32 temp_v0_13;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    s32 temp_v0_7;
-    s32 temp_v0_8;
-    s32 temp_v0_9;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_s1_3;
-    s32 var_s1_4;
-    s32 var_s1_5;
-    s32 var_s1_6;
-    s32 var_s1_7;
-    s32 var_s1_8;
-    s32 var_s3;
-    s32 var_s3_2;
-    s32 var_s3_3;
-    s32 var_s3_4;
-    s32 var_s3_5;
-    s32 var_s3_6;
-    s32 var_v0;
-    s32 var_v1_2;
-    s32 var_v1_3;
-    u32 temp_t4;
-    u8 var_v1;
-    void *temp_a0_13;
-    void *temp_a0_18;
-    void *temp_a0_25;
-    void *temp_a0_28;
-    void *temp_a0_32;
-    void *temp_a0_33;
-    void *temp_a0_3;
-    void *temp_a0_8;
+#define MGR gVehicleManager
+#define PLAYER (MGR->player)
+#define SQ(x) ((x) * (x))
 
-    var_v1 = M2C_FIELD(arg0, u8 *, 0x5F8);
-    var_s1 = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    if ((var_v1 != 0) && (M2C_FIELD(arg0, u8 *, 0x24) == 0) && (M2C_FIELD(arg0, f32 *, 0x4C) > 0.0f)) {
+#define TAKE(expr) \
+    this->w29C = 6; \
+    if (this->pD8 != NULL) { \
+        setVehicleWordDC(this->pD8, 0); \
+    } \
+    this->pD8 = (expr); \
+    setVehicleWordDC(this->pD8, this);
+
+void func_802E07A0(Obj *this, f32 arg1, s32 arg2) {
+    s32 i;
+    s32 found;
+    s32 pad94;
+    s32 pad90;
+    void *prev;
+    f32 pad88;
+    f32 c;
+    f32 b;
+    f32 a;
+    f32 pad78;
+    f32 pad74;
+    f32 pad70;
+    f32 d;
+    f32 best;
+    f32 dist;
+    f32 bestDist;
+    f32 hp;
+    f32 bestHp;
+    VehMgr *mgr;
+
+    found = 0;
+    this->pE0 = 0;
+    if (this->b5F8 != 0 && this->b24 == 0 && this->f4C > 0.0f) {
         func_802DF5EC();
-        goto block_21;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0xF4) != 0) {
-        var_s1 = 1;
+    } else if (this->wF4 != 0) {
+        found = 1;
     } else {
-        temp_a1 = M2C_FIELD(arg0, s32 *, 0xDC);
-        if (temp_a1 != 0) {
-            getApproxActorDistance(arg0, temp_a1);
-            if (unset_f0 < 500.0f) {
-                calcTargetAspect(arg0, M2C_FIELD(arg0, s32 *, 0xDC));
-                if (D_80343CD8 < unset_f0) {
-                    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDC);
-                    var_s1 = 1;
-                    M2C_FIELD(arg0, s32 *, 0xE0) = temp_a0;
-                    setAnimSetIfChanged((u8 *) temp_a0, (s32) arg0);
-                }
+        if (this->pDC != NULL && getApproxActorDistance(this, this->pDC) < 500.0f &&
+            calcTargetAspect(this, this->pDC) > 2.9670610427856445f) {
+            found = 1;
+            this->pE0 = this->pDC;
+            setAnimSetIfChanged(this->pE0, this);
+        }
+        if (this->w14 == 2) {
+            if (getObjWord14(getObjectSlot(gVehicleManager, 1)) == 3 &&
+                getApproxActorDistance(this, getObjectSlot(gVehicleManager, 1)) < 500.0f &&
+                calcTargetAspect(this, getObjectSlot(gVehicleManager, 1)) > 2.9670610427856445f) {
+                found = 1;
+                this->pE0 = getObjectSlot(gVehicleManager, 1);
+                tryQueueSpeakerSixthSentence(this);
+            }
+        } else if (this->w14 == 1) {
+            if (getObjWord14(getObjectSlot(gVehicleManager, 1)) == 4 &&
+                getApproxActorDistance(this, getObjectSlot(gVehicleManager, 1)) < 500.0f &&
+                calcTargetAspect(this, getObjectSlot(gVehicleManager, 1)) > 2.9670610427856445f) {
+                found = 1;
+                this->pE0 = getObjectSlot(gVehicleManager, 1);
+                tryQueueSpeakerSixthSentence(this);
             }
         }
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
-        if (temp_v0 == 2) {
-            if (getObjWord14(getObjectSlot(gVehicleManager, 1)) == 3) {
-                getApproxActorDistance(arg0, getObjectSlot(gVehicleManager, 1));
-                if (unset_f0 < 500.0f) {
-                    calcTargetAspect(arg0, getObjectSlot(gVehicleManager, 1));
-                    if (D_80343CDC < unset_f0) {
-                        var_s1 = 1;
-                        M2C_FIELD(arg0, s32 *, 0xE0) = getObjectSlot(gVehicleManager, 1);
-                        tryQueueSpeakerSixthSentence(arg0);
-                    }
-                }
-            }
-        } else if ((temp_v0 == 1) && (getObjWord14(getObjectSlot(gVehicleManager, 1)) == 4)) {
-            getApproxActorDistance(arg0, getObjectSlot(gVehicleManager, 1));
-            if (unset_f0 < 500.0f) {
-                calcTargetAspect(arg0, getObjectSlot(gVehicleManager, 1));
-                if (D_80343CE0 < unset_f0) {
-                    var_s1 = 1;
-                    M2C_FIELD(arg0, s32 *, 0xE0) = getObjectSlot(gVehicleManager, 1);
-                    tryQueueSpeakerSixthSentence(arg0);
-                }
-            }
-        }
-block_21:
-        var_v1 = M2C_FIELD(arg0, u8 *, 0x5F8);
+pad94 = 0;
     }
-    if (var_v1 == 0) {
-        M2C_FIELD(arg0, s16 *, 0x5FC) = 1;
-        M2C_FIELD(arg0, u8 *, 0x5FA) = 0U;
-        var_v1 = M2C_FIELD(arg0, u8 *, 0x5F8);
+    if (this->b5F8 == 0) {
+        this->h5FC = 1;
+        this->b5FA = 0;
     }
-    if ((var_v1 == 0) || (M2C_FIELD(arg0, u8 *, 0x5FA) == 0) || (M2C_FIELD(arg0, u32 *, 0x28) == 0)) {
-        if ((var_s1 != 0) && (M2C_FIELD(arg0, u32 *, 0x28) != 0)) {
-            M2C_FIELD(arg0, s32 *, 0x29C) = 4;
-            goto block_214;
-        }
-        temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x18);
-        if ((temp_v0_2 == 0xE) || (temp_v0_2 == 0xF) || (temp_v0_2 == 0x10) || (temp_v0_2 == 0x11)) {
-            M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-            var_v1 = M2C_FIELD(arg0, u8 *, 0x5F8);
-            M2C_FIELD(arg0, s32 *, 0xD8) = (s32) (gVehicleManager + 0x365C);
-        } else if ((M2C_FIELD(arg0, f32 *, 0x7C8) < arg1) || (((temp_v0_3 = M2C_FIELD(arg0, s32 *, 0x29C), (temp_v0_3 == 0)) || (temp_v0_3 == 5) || (temp_v0_3 == 6)) && (M2C_FIELD(arg0, s32 *, 0xD8) == 0))) {
-            temp_t4 = M2C_FIELD(arg0, u32 *, 0x28);
-            M2C_FIELD(arg0, f32 *, 0x7C8) = (f32) (arg1 + 5.0f + M2C_FIELD(arg0, f32 *, 0x7CC));
-            switch (temp_t4) {                      /* switch 1 */
-            case 0:                                 /* switch 1 */
-                M2C_FIELD(arg0, s32 *, 0x29C) = 1;
+    if (this->b5F8 == 0 || this->b5FA == 0 || this->w28 == 0) {
+        if (found && this->w28 != 0) {
+            this->w29C = 4;
+        } else if (this->w18 == 0xE || this->w18 == 0xF || this->w18 == 0x10 || this->w18 == 0x11) {
+            this->w29C = 6;
+            mgr = (VehMgr *) gVehicleManager->player; this->pD8 = mgr;
+        } else if (this->f7C8 < arg1 ||
+                   ((this->w29C == 0 || this->w29C == 5 || this->w29C == 6) && this->pD8 == NULL)) {
+            this->f7C8 = arg1 + 5.0f + this->f7CC;
+            switch (this->w28) {
+            case 0:
+                this->w29C = 1;
                 break;
-            case 2:                                 /* switch 1 */
-                if (M2C_FIELD(arg0, s32 *, 0x14) == 2) {
-                    var_v0 = getObjField6FBC((void *) gVehicleManager);
+            case 2:
+                if (this->w14 == 2) {
+                    this->pD8 = getObjField6FBC(MGR);
                 } else {
-                    var_v0 = getObjField6F00((void *) gVehicleManager);
+                    this->pD8 = getObjField6F00(MGR);
                 }
-                M2C_FIELD(arg0, s32 *, 0xD8) = var_v0;
-                M2C_FIELD(arg0, s32 *, 0x29C) = 5;
+                this->w29C = 5;
                 break;
-            case 3:                                 /* switch 1 */
-                temp_a0_2 = M2C_FIELD(arg0, s32 *, 0xD8);
-                sp8C = (void *) temp_a0_2;
-                sp68 = 10.0f;
-                M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                if (temp_a0_2 == 0) {
-                    temp_v0_4 = M2C_FIELD(arg0, s32 *, 0x14);
-                    M2C_FIELD(arg0, s32 *, 0x29C) = 3;
-                    M2C_FIELD(arg0, s32 *, 0xE4) = (s32) M2C_FIELD(arg0, s32 *, 0xD4);
-                    if (temp_v0_4 == 2) {
-                        var_s3 = 0;
-                        var_s1_2 = 0;
-                        if ((s32) M2C_FIELD(gVehicleManager, u8 *, 0x6FB8) > 0) {
-                            temp_fs0 = D_80343D00;
-                            do {
-                                temp_a0_3 = M2C_FIELD((gVehicleManager + var_s1_2), M2C_UNK **, 0x6F94);
-                                if ((temp_a0_3 != NULL) && (getVehicleActive(temp_a0_3) != 0)) {
-                                    temp_v0_5 = M2C_FIELD(arg0, s32 *, 0x18);
-                                    if ((temp_v0_5 != 0xE) && (temp_v0_5 != 0xF) && (temp_v0_5 != 0x10)) {
-                                        vehicleGetRange((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94), M2C_FIELD(arg0, s32 *, 0xD4));
-                                        if ((unset_f0 < 1000.0f) && (getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_2), M2C_UNK **, 0x6F94)) > 0.0f) && (getObjWordDC(M2C_FIELD((gVehicleManager + var_s1_2), M2C_UNK **, 0x6F94)) == 0) && (getObjWordD8(M2C_FIELD((gVehicleManager + var_s1_2), M2C_UNK **, 0x6F94)) == M2C_FIELD(arg0, s32 *, 0xD4))) {
-                                            actorDistanceToObject(arg0, M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94));
-                                            sp7C = unset_f0;
-                                            calcTargetAspect(arg0, M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94));
-                                            sp80 = unset_f0;
-                                            calcTargetAngle((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94), M2C_FIELD(arg0, s32 *, 0xD4));
-                                            temp_fa0 = unset_f0 / temp_fs0;
-                                            temp_fv1 = (sp7C / temp_fs0) + (sp80 / temp_fs0);
-                                            temp_fa1 = (temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0);
-                                            sp6C = temp_fa1;
-                                            if (temp_fa1 < sp68) {
-                                                temp_a0_4 = M2C_FIELD(arg0, s32 *, 0xD8);
-                                                M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                                                if (temp_a0_4 != 0) {
-                                                    setVehicleWordDC((void *) temp_a0_4, 0);
-                                                }
-                                                temp_a0_5 = M2C_FIELD((gVehicleManager + var_s1_2), s32 *, 0x6F94);
-                                                M2C_FIELD(arg0, s32 *, 0xD8) = temp_a0_5;
-                                                setVehicleWordDC((void *) temp_a0_5, (s32) arg0);
-                                                sp68 = sp6C;
-                                            }
+            case 3:
+                prev = this->pD8;
+                best = 10.0f;
+                this->w29C = 6;
+                if (this->pD8 == NULL) {
+                    this->w29C = 3;
+                    this->pE4 = this->pD4;
+                    if (this->w14 == 2) {
+                        for (i = 0; i < MGR->countA; i++) {
+                            if (MGR->listA[i] != NULL && getVehicleActive(MGR->listA[i])) {
+                                if (this->w18 != 0xE && this->w18 != 0xF && this->w18 != 0x10) {
+                                    if (vehicleGetRange(this, MGR->listA[i], this->pD4) < 1000.0f &&
+                                        getStatCurrent(MGR->listA[i]) > 0.0f &&
+                                        getObjWordDC(MGR->listA[i]) == 0 &&
+                                        getObjWordD8(MGR->listA[i]) == this->pD4) {
+                                        a = actorDistanceToObject(this, MGR->listA[i]);
+                                        b = calcTargetAspect(this, MGR->listA[i]);
+                                        c = calcTargetAngle(this, MGR->listA[i], this->pD4);
+                                        d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
+                                        if (d < best) {
+                                            TAKE(MGR->listA[i])
+                                            best = d;
                                         }
                                     }
-                                }
-                                var_s3 += 1;
-                                var_s1_2 += 4;
-                            } while (var_s3 < (s32) M2C_FIELD(gVehicleManager, u8 *, 0x6FB8));
-                        }
-                        temp_fs0_2 = D_80343D04;
-                        if (getObjWord14(gVehicleManager + 0x365C) == 3) {
-                            vehicleGetRange((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
-                            if ((unset_f0 < 1000.0f) && (getStatCurrent(gVehicleManager + 0x365C) > 0.0f) && (getObjWordDC(gVehicleManager + 0x365C) == 0)) {
-                                actorDistanceToObject(arg0, gVehicleManager + 0x365C);
-                                sp7C = unset_f0;
-                                calcTargetAspect(arg0, gVehicleManager + 0x365C);
-                                sp80 = unset_f0;
-                                calcTargetAngle((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
-                                temp_fa0_2 = unset_f0 / temp_fs0_2;
-                                temp_fv1_2 = (sp7C / temp_fs0_2) + (sp80 / temp_fs0_2);
-                                if (((temp_fv1_2 * temp_fv1_2) + (temp_fa0_2 * temp_fa0_2)) < sp68) {
-                                    temp_a0_6 = M2C_FIELD(arg0, s32 *, 0xD8);
-                                    M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                                    if (temp_a0_6 != 0) {
-                                        setVehicleWordDC((void *) temp_a0_6, 0);
-                                    }
-                                    temp_a0_7 = gVehicleManager + 0x365C;
-                                    M2C_FIELD(arg0, s32 *, 0xD8) = temp_a0_7;
-                                    setVehicleWordDC((void *) temp_a0_7, (s32) arg0);
                                 }
                             }
                         }
-                    } else if (temp_v0_4 == 1) {
-                        var_s3_2 = 0;
-                        var_s1_3 = 0;
-                        if ((s32) M2C_FIELD(gVehicleManager, u8 *, 0x6EFC) > 0) {
-                            temp_fs0_3 = D_80343D08;
-                            do {
-                                temp_a0_8 = M2C_FIELD((gVehicleManager + var_s1_3), M2C_UNK **, 0x6EEC);
-                                if ((temp_a0_8 != NULL) && (getVehicleActive(temp_a0_8) != 0)) {
-                                    vehicleGetRange((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC), M2C_FIELD(arg0, s32 *, 0xD4));
-                                    if ((unset_f0 < 1000.0f) && (getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_3), M2C_UNK **, 0x6EEC)) > 0.0f) && (getObjWordDC(M2C_FIELD((gVehicleManager + var_s1_3), M2C_UNK **, 0x6EEC)) == 0) && (getObjWordD8(M2C_FIELD((gVehicleManager + var_s1_3), M2C_UNK **, 0x6EEC)) == M2C_FIELD(arg0, s32 *, 0xD4))) {
-                                        actorDistanceToObject(arg0, M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC));
-                                        sp7C = unset_f0;
-                                        calcTargetAspect(arg0, M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC));
-                                        sp80 = unset_f0;
-                                        calcTargetAngle((s32) arg0, M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC), M2C_FIELD(arg0, s32 *, 0xD4));
-                                        temp_fa0_3 = unset_f0 / temp_fs0_3;
-                                        temp_fv1_3 = (sp7C / temp_fs0_3) + (sp80 / temp_fs0_3);
-                                        temp_fa1_2 = (temp_fv1_3 * temp_fv1_3) + (temp_fa0_3 * temp_fa0_3);
-                                        sp6C = temp_fa1_2;
-                                        if (temp_fa1_2 < sp68) {
-                                            temp_a0_9 = M2C_FIELD(arg0, s32 *, 0xD8);
-                                            M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                                            if (temp_a0_9 != 0) {
-                                                setVehicleWordDC((void *) temp_a0_9, 0);
-                                            }
-                                            temp_a0_10 = M2C_FIELD((gVehicleManager + var_s1_3), s32 *, 0x6EEC);
-                                            M2C_FIELD(arg0, s32 *, 0xD8) = temp_a0_10;
-                                            setVehicleWordDC((void *) temp_a0_10, (s32) arg0);
-                                            sp68 = sp6C;
-                                        }
+                        if (getObjWord14(PLAYER) == 3) {
+                            if (vehicleGetRange(this, (mgr = gVehicleManager)->player, this->pD4) < 1000.0f &&
+                                getStatCurrent(PLAYER) > 0.0f && getObjWordDC(PLAYER) == 0) {
+                                a = actorDistanceToObject(this, (mgr = gVehicleManager)->player);
+                                b = calcTargetAspect(this, (mgr = gVehicleManager)->player);
+                                c = calcTargetAngle(this, (mgr = gVehicleManager)->player, this->pD4);
+                                d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
+                                if (d < best) {
+                                    TAKE((mgr = gVehicleManager)->player)
+                                }
+                            }
+                        }
+                    } else if (this->w14 == 1) {
+                        for (i = 0; i < MGR->countB; i++) {
+                            if (MGR->listB[i] != NULL && getVehicleActive(MGR->listB[i])) {
+                                if (vehicleGetRange(this, MGR->listB[i], this->pD4) < 1000.0f &&
+                                    getStatCurrent(MGR->listB[i]) > 0.0f &&
+                                    getObjWordDC(MGR->listB[i]) == 0 &&
+                                    getObjWordD8(MGR->listB[i]) == this->pD4) {
+                                    a = actorDistanceToObject(this, MGR->listB[i]);
+                                    b = calcTargetAspect(this, MGR->listB[i]);
+                                    c = calcTargetAngle(this, MGR->listB[i], this->pD4);
+                                    d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
+                                    if (d < best) {
+                                        TAKE(MGR->listB[i])
+                                        best = d;
                                     }
                                 }
-                                var_s3_2 += 1;
-                                var_s1_3 += 4;
-                            } while (var_s3_2 < (s32) M2C_FIELD(gVehicleManager, u8 *, 0x6EFC));
+                            }
                         }
-                        temp_fs0_4 = D_80343D0C;
-                        if (getObjWord14(gVehicleManager + 0x365C) == 4) {
-                            vehicleGetRange((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
-                            if ((unset_f0 < 1000.0f) && (getStatCurrent(gVehicleManager + 0x365C) > 0.0f) && (getObjWordDC(gVehicleManager + 0x365C) == 0)) {
-                                actorDistanceToObject(arg0, gVehicleManager + 0x365C);
-                                sp7C = unset_f0;
-                                calcTargetAspect(arg0, gVehicleManager + 0x365C);
-                                sp80 = unset_f0;
-                                calcTargetAngle((s32) arg0, gVehicleManager + 0x365C, M2C_FIELD(arg0, s32 *, 0xD4));
-                                temp_fa0_4 = unset_f0 / temp_fs0_4;
-                                temp_fv1_4 = (sp7C / temp_fs0_4) + (sp80 / temp_fs0_4);
-                                if (((temp_fv1_4 * temp_fv1_4) + (temp_fa0_4 * temp_fa0_4)) < sp68) {
-                                    temp_a0_11 = M2C_FIELD(arg0, s32 *, 0xD8);
-                                    M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                                    if (temp_a0_11 != 0) {
-                                        setVehicleWordDC((void *) temp_a0_11, 0);
-                                    }
-                                    temp_a0_12 = gVehicleManager + 0x365C;
-                                    M2C_FIELD(arg0, s32 *, 0xD8) = temp_a0_12;
-                                    setVehicleWordDC((void *) temp_a0_12, (s32) arg0);
+                        if (getObjWord14(PLAYER) == 4) {
+                            if (vehicleGetRange(this, (mgr = gVehicleManager)->player, this->pD4) < 1000.0f &&
+                                getStatCurrent(PLAYER) > 0.0f && getObjWordDC(PLAYER) == 0) {
+                                a = actorDistanceToObject(this, (mgr = gVehicleManager)->player);
+                                b = calcTargetAspect(this, (mgr = gVehicleManager)->player);
+                                c = calcTargetAngle(this, (mgr = gVehicleManager)->player, this->pD4);
+                                d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
+                                if (d < best) {
+                                    TAKE((mgr = gVehicleManager)->player)
                                 }
                             }
                         }
                     }
+pad94 = 0;
                 }
-                if ((s32)sp8C != (s32)M2C_FIELD(arg0, s32 *, 0xD8)) {
-                    M2C_FIELD(arg0, f32 *, 0x110) = 0.0f;
+                if (prev != this->pD8) {
+                    this->f110 = 0.0f;
                 }
                 break;
-            case 4:                                 /* switch 1 */
-                var_fs0 = D_80343D10;
-                if (M2C_FIELD(arg0, s32 *, 0x14) == 2) {
-                    if (getObjField6FBC((void *) gVehicleManager) != M2C_FIELD(arg0, s32 *, 0xD8)) {
-                        goto block_101;
-                    }
-                    goto block_103;
-                }
-block_101:
-                if ((M2C_FIELD(arg0, s32 *, 0x14) == 1) && (getObjField6F00((void *) gVehicleManager) == M2C_FIELD(arg0, s32 *, 0xD8))) {
-block_103:
-                    M2C_FIELD(arg0, s32 *, 0x29C) = 5;
+            case 4:
+                bestDist = 10000000.0f;
+                if ((this->w14 == 2 && getObjField6FBC(MGR) == this->pD8) ||
+                    (this->w14 == 1 && getObjField6F00(MGR) == this->pD8)) {
+                    this->w29C = 5;
                 } else {
-                    M2C_FIELD(arg0, s32 *, 0x29C) = 6;
+                    this->w29C = 6;
                 }
-                if ((M2C_FIELD(arg0, s32 *, 0xD8) == 0) || (getObjField6FBC((void *) gVehicleManager) == M2C_FIELD(arg0, s32 *, 0xD8)) || (getObjField6F00((void *) gVehicleManager) == M2C_FIELD(arg0, s32 *, 0xD8))) {
-                    temp_v0_6 = M2C_FIELD(arg0, s32 *, 0x14);
-                    if (temp_v0_6 == 2) {
-                        var_s3_3 = 0;
-                        var_s1_4 = 0;
-                        if ((s32) M2C_FIELD(gVehicleManager, u8 *, 0x6FB8) > 0) {
-                            do {
-                                temp_a0_13 = M2C_FIELD((gVehicleManager + var_s1_4), M2C_UNK **, 0x6F94);
-                                if ((temp_a0_13 != NULL) && (getVehicleActive(temp_a0_13) != 0) && (isVehicleFlagClear(M2C_FIELD((gVehicleManager + var_s1_4), s32 *, 0x6F94)) != 0)) {
-                                    temp_v0_7 = M2C_FIELD(arg0, s32 *, 0x18);
-                                    if ((temp_v0_7 != 0xE) && (temp_v0_7 != 0xF) && (temp_v0_7 != 0x10) && (getObjWordDC(M2C_FIELD((gVehicleManager + var_s1_4), M2C_UNK **, 0x6F94)) == 0) && (getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_4), M2C_UNK **, 0x6F94)) > 0.0f)) {
-                                        getApproxActorDistance(arg0, M2C_FIELD((gVehicleManager + var_s1_4), s32 *, 0x6F94));
-                                        sp64 = unset_f0;
-                                        if (unset_f0 < var_fs0) {
-                                            temp_a0_14 = M2C_FIELD(arg0, s32 *, 0xD8);
-                                            M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                                            if (temp_a0_14 != 0) {
-                                                setVehicleWordDC((void *) temp_a0_14, 0);
-                                            }
-                                            temp_a0_15 = M2C_FIELD((gVehicleManager + var_s1_4), s32 *, 0x6F94);
-                                            M2C_FIELD(arg0, s32 *, 0xD8) = temp_a0_15;
-                                            setVehicleWordDC((void *) temp_a0_15, (s32) arg0);
-                                            var_fs0 = sp64;
+                if (this->pD8 == NULL || getObjField6FBC(MGR) == this->pD8 ||
+                    getObjField6F00(MGR) == this->pD8) {
+                    if (this->w14 == 2) {
+                        for (i = 0; i < MGR->countA; i++) {
+                            if (MGR->listA[i] != NULL && getVehicleActive(MGR->listA[i]) &&
+                                isVehicleFlagClear(MGR->listA[i])) {
+                                if (this->w18 != 0xE && this->w18 != 0xF && this->w18 != 0x10) {
+                                    if (getObjWordDC(MGR->listA[i]) == 0 &&
+                                        getStatCurrent(MGR->listA[i]) > 0.0f) {
+                                        dist = getApproxActorDistance(this, MGR->listA[i]);
+                                        if (dist < bestDist) {
+                                            TAKE(MGR->listA[i])
+                                            bestDist = dist;
                                         }
                                     }
                                 }
-                                var_s3_3 += 1;
-                                var_s1_4 += 4;
-                            } while (var_s3_3 < (s32) M2C_FIELD(gVehicleManager, u8 *, 0x6FB8));
-                        }
-                        if ((getObjWord14(gVehicleManager + 0x365C) == 3) && (getObjWordDC(gVehicleManager + 0x365C) == 0) && (getStatCurrent(gVehicleManager + 0x365C) > 0.0f)) {
-                            getApproxActorDistance(arg0, gVehicleManager + 0x365C);
-                            if (unset_f0 < var_fs0) {
-                                temp_a0_16 = M2C_FIELD(arg0, s32 *, 0xD8);
-                                M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                                if (temp_a0_16 != 0) {
-                                    setVehicleWordDC((void *) temp_a0_16, 0);
-                                }
-                                temp_a0_17 = gVehicleManager + 0x365C;
-                                M2C_FIELD(arg0, s32 *, 0xD8) = temp_a0_17;
-                                setVehicleWordDC((void *) temp_a0_17, (s32) arg0);
                             }
                         }
-                    } else if (temp_v0_6 == 1) {
-                        var_s3_4 = 0;
-                        var_s1_5 = 0;
-                        if ((s32) M2C_FIELD(gVehicleManager, u8 *, 0x6EFC) > 0) {
-                            do {
-                                temp_a0_18 = M2C_FIELD((gVehicleManager + var_s1_5), M2C_UNK **, 0x6EEC);
-                                if ((temp_a0_18 != NULL) && (getVehicleActive(temp_a0_18) != 0) && (isVehicleFlagClear(M2C_FIELD((gVehicleManager + var_s1_5), s32 *, 0x6EEC)) != 0) && (getObjWordDC(M2C_FIELD((gVehicleManager + var_s1_5), M2C_UNK **, 0x6EEC)) == 0) && (getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_5), M2C_UNK **, 0x6EEC)) > 0.0f)) {
-                                    getApproxActorDistance(arg0, M2C_FIELD((gVehicleManager + var_s1_5), s32 *, 0x6EEC));
-                                    sp64 = unset_f0;
-                                    if (unset_f0 < var_fs0) {
-                                        temp_a0_19 = M2C_FIELD(arg0, s32 *, 0xD8);
-                                        M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                                        if (temp_a0_19 != 0) {
-                                            setVehicleWordDC((void *) temp_a0_19, 0);
-                                        }
-                                        temp_a0_20 = M2C_FIELD((gVehicleManager + var_s1_5), s32 *, 0x6EEC);
-                                        M2C_FIELD(arg0, s32 *, 0xD8) = temp_a0_20;
-                                        setVehicleWordDC((void *) temp_a0_20, (s32) arg0);
-                                        var_fs0 = sp64;
+                        if (getObjWord14(PLAYER) == 3 && getObjWordDC(PLAYER) == 0 && getStatCurrent(PLAYER) > 0.0f) {
+                            dist = getApproxActorDistance(this, (mgr = gVehicleManager)->player);
+                            if (dist < bestDist) {
+                                TAKE((mgr = gVehicleManager)->player)
+                            }
+                        }
+                    } else if (this->w14 == 1) {
+                        for (i = 0; i < MGR->countB; i++) {
+                            if (MGR->listB[i] != NULL && getVehicleActive(MGR->listB[i]) &&
+                                isVehicleFlagClear(MGR->listB[i])) {
+                                if (getObjWordDC(MGR->listB[i]) == 0 &&
+                                    getStatCurrent(MGR->listB[i]) > 0.0f) {
+                                    dist = getApproxActorDistance(this, MGR->listB[i]);
+                                    if (dist < bestDist) {
+                                        TAKE(MGR->listB[i])
+                                        bestDist = dist;
                                     }
                                 }
-                                var_s3_4 += 1;
-                                var_s1_5 += 4;
-                            } while (var_s3_4 < (s32) M2C_FIELD(gVehicleManager, u8 *, 0x6EFC));
+                            }
                         }
-                        if ((getObjWord14(gVehicleManager + 0x365C) == 4) && (getObjWordDC(gVehicleManager + 0x365C) == 0) && (getStatCurrent(gVehicleManager + 0x365C) > 0.0f)) {
-                            getApproxActorDistance(arg0, gVehicleManager + 0x365C);
-                            if (unset_f0 < var_fs0) {
-                                temp_a0_21 = M2C_FIELD(arg0, s32 *, 0xD8);
-                                M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                                if (temp_a0_21 != 0) {
-                                    setVehicleWordDC((void *) temp_a0_21, 0);
-                                }
-                                temp_a0_22 = gVehicleManager + 0x365C;
-                                M2C_FIELD(arg0, s32 *, 0xD8) = temp_a0_22;
-                                setVehicleWordDC((void *) temp_a0_22, (s32) arg0);
+                        if (getObjWord14(PLAYER) == 4 && getObjWordDC(PLAYER) == 0 && getStatCurrent(PLAYER) > 0.0f) {
+                            dist = getApproxActorDistance(this, (mgr = gVehicleManager)->player);
+                            if (dist < bestDist) {
+                                TAKE((mgr = gVehicleManager)->player)
                             }
                         }
                     }
+pad94 = 0;
                 }
-                if (M2C_FIELD(arg0, s32 *, 0xD8) == 0) {
-                    if ((M2C_FIELD(arg0, s32 *, 0x14) == 2) && (getObjField6FBC((void *) gVehicleManager) != 0)) {
-                        M2C_FIELD(arg0, s32 *, 0xD8) = getObjField6FBC((void *) gVehicleManager);
-                        M2C_FIELD(arg0, s32 *, 0x29C) = 5;
+                if (this->pD8 == NULL) {
+                    if (this->w14 == 2 && getObjField6FBC(MGR) != 0) {
+                        this->pD8 = getObjField6FBC(MGR);
+                        this->w29C = 5;
                     }
-                    if ((M2C_FIELD(arg0, s32 *, 0x14) == 1) && (getObjField6F00((void *) gVehicleManager) != 0)) {
-                        M2C_FIELD(arg0, s32 *, 0xD8) = getObjField6F00((void *) gVehicleManager);
-                        M2C_FIELD(arg0, s32 *, 0x29C) = 5;
+                    if (this->w14 == 1 && getObjField6F00(MGR) != 0) {
+                        this->pD8 = getObjField6F00(MGR);
+                        this->w29C = 5;
                     } else {
-                        M2C_FIELD(arg0, s32 *, 0x29C) = 3;
-                        M2C_FIELD(arg0, s32 *, 0xE4) = (s32) (gVehicleManager + 0x365C);
+                        this->w29C = 3;
+                        mgr = (VehMgr *) gVehicleManager->player; this->pE4 = mgr;
                     }
                 }
-                if ((s32)sp8C != (s32)M2C_FIELD(arg0, s32 *, 0xD8)) {
-                    M2C_FIELD(arg0, f32 *, 0x110) = 0.0f;
+                if (prev != this->pD8) {
+                    this->f110 = 0.0f;
                 }
                 break;
-            case 5:                                 /* switch 1 */
-                temp_a0_23 = M2C_FIELD(arg0, s32 *, 0xD8);
-                if (temp_a0_23 != 0) {
-                    setVehicleWordDC((void *) temp_a0_23, 0);
-                    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
+            case 5:
+                if (this->pD8 != NULL) {
+                    setVehicleWordDC(this->pD8, 0);
+                    this->pD8 = NULL;
                 }
-                if (getObjWordDC(gVehicleManager + 0x365C) != 0) {
-                    if (getObjWordDC(getObjWordDC(gVehicleManager + 0x365C)) == 0) {
-                        temp_v0_8 = getObjWordDC(gVehicleManager + 0x365C);
-                        M2C_FIELD(arg0, s32 *, 0xD8) = temp_v0_8;
-                        setVehicleWordDC((void *) temp_v0_8, (s32) arg0);
-                        M2C_FIELD(arg0, s32 *, 0x29C) = 6;
+                if (getObjWordDC(PLAYER) != 0) {
+                    if (getObjWordDC(getObjWordDC(PLAYER)) == 0) {
+                        this->pD8 = getObjWordDC(PLAYER);
+                        setVehicleWordDC(this->pD8, this);
+                        this->w29C = 6;
                     } else {
-                        M2C_FIELD(arg0, s32 *, 0x29C) = 3;
-                        var_s0 = gVehicleManager + 0x365C;
-                        goto block_213;
+                        this->w29C = 3;
+                        mgr = (VehMgr *) gVehicleManager->player; this->pE4 = mgr;
                     }
                 } else {
-                    M2C_FIELD(arg0, s32 *, 0x29C) = 3;
-                    var_s0 = gVehicleManager + 0x365C;
-block_213:
-                    M2C_FIELD(arg0, s32 *, 0xE4) = var_s0;
+                    this->w29C = 3;
+                    mgr = (VehMgr *) gVehicleManager->player; this->pE4 = mgr;
                 }
                 break;
-            case 6:                                 /* switch 1 */
-                temp_a0_24 = M2C_FIELD(arg0, s32 *, 0xD8);
-                var_fs0_2 = D_80343D14;
-                if (temp_a0_24 != 0) {
-                    setVehicleWordDC((void *) temp_a0_24, 0);
-                    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
+            case 6:
+                bestHp = 10000000.0f;
+                if (this->pD8 != NULL) {
+                    setVehicleWordDC(this->pD8, 0);
+                    this->pD8 = NULL;
                 }
-                temp_v0_9 = M2C_FIELD(arg0, s32 *, 0x14);
-                if (temp_v0_9 == 2) {
-                    var_s3_5 = 0;
-                    var_s1_6 = 0;
-                    if ((s32) M2C_FIELD(gVehicleManager, u8 *, 0x6EFC) > 0) {
-                        do {
-                            temp_a0_25 = M2C_FIELD((gVehicleManager + var_s1_6), M2C_UNK **, 0x6EEC);
-                            if ((temp_a0_25 != NULL) && (getVehicleActive(temp_a0_25) != 0) && (getObjWordDC(M2C_FIELD((gVehicleManager + var_s1_6), M2C_UNK **, 0x6EEC)) != 0) && (getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_6), M2C_UNK **, 0x6EEC)) > 0.0f) && (getObjWordDC(getObjWordDC(M2C_FIELD((gVehicleManager + var_s1_6), M2C_UNK **, 0x6EEC))) == 0)) {
-                                temp_fv0 = getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_6), M2C_UNK **, 0x6EEC));
-                                sp5C = temp_fv0;
-                                if (temp_fv0 < var_fs0_2) {
-                                    temp_a0_26 = M2C_FIELD(arg0, s32 *, 0xD8);
-                                    M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                                    if (temp_a0_26 != 0) {
-                                        setVehicleWordDC((void *) temp_a0_26, 0);
-                                    }
-                                    temp_v0_10 = getObjWordDC(M2C_FIELD((gVehicleManager + var_s1_6), M2C_UNK **, 0x6EEC));
-                                    M2C_FIELD(arg0, s32 *, 0xD8) = temp_v0_10;
-                                    setVehicleWordDC((void *) temp_v0_10, (s32) arg0);
-                                    var_fs0_2 = sp5C;
-                                }
+                if (this->w14 == 2) {
+                    for (i = 0; i < MGR->countB; i++) {
+                        if (MGR->listB[i] != NULL && getVehicleActive(MGR->listB[i]) &&
+                            getObjWordDC(MGR->listB[i]) != 0 &&
+                            getStatCurrent(MGR->listB[i]) > 0.0f &&
+                            getObjWordDC(getObjWordDC(MGR->listB[i])) == 0) {
+                            hp = getStatCurrent(MGR->listB[i]);
+                            if (hp < bestHp) {
+                                TAKE(getObjWordDC(MGR->listB[i]))
+                                bestHp = hp;
                             }
-                            var_s3_5 += 1;
-                            var_s1_6 += 4;
-                        } while (var_s3_5 < (s32) M2C_FIELD(gVehicleManager, u8 *, 0x6EFC));
-                    }
-                    if ((getObjWord14(gVehicleManager + 0x365C) == 4) && (getObjWordDC(gVehicleManager + 0x365C) != 0) && (getStatCurrent(gVehicleManager + 0x365C) > 0.0f) && (getObjWordDC(getObjWordDC(gVehicleManager + 0x365C)) == 0) && (getStatCurrent(gVehicleManager + 0x365C) < var_fs0_2)) {
-                        temp_a0_27 = M2C_FIELD(arg0, s32 *, 0xD8);
-                        M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                        if (temp_a0_27 != 0) {
-                            setVehicleWordDC((void *) temp_a0_27, 0);
                         }
-                        temp_v0_11 = getObjWordDC(gVehicleManager + 0x365C);
-                        M2C_FIELD(arg0, s32 *, 0xD8) = temp_v0_11;
-                        setVehicleWordDC((void *) temp_v0_11, (s32) arg0);
                     }
-                } else if (temp_v0_9 == 1) {
-                    var_s3_6 = 0;
-                    var_s1_7 = 0;
-                    if ((s32) M2C_FIELD(gVehicleManager, u8 *, 0x6FB8) > 0) {
-                        do {
-                            temp_a0_28 = M2C_FIELD((gVehicleManager + var_s1_7), M2C_UNK **, 0x6F94);
-                            if ((temp_a0_28 != NULL) && (getVehicleActive(temp_a0_28) != 0) && (getObjWordDC(M2C_FIELD((gVehicleManager + var_s1_7), M2C_UNK **, 0x6F94)) != 0) && (getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_7), M2C_UNK **, 0x6F94)) > 0.0f) && (getObjWordDC(getObjWordDC(M2C_FIELD((gVehicleManager + var_s1_7), M2C_UNK **, 0x6F94))) == 0)) {
-                                temp_fv0_2 = getStatCurrent(M2C_FIELD((gVehicleManager + var_s1_7), M2C_UNK **, 0x6F94));
-                                sp5C = temp_fv0_2;
-                                if (temp_fv0_2 < var_fs0_2) {
-                                    temp_a0_29 = M2C_FIELD(arg0, s32 *, 0xD8);
-                                    M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                                    if (temp_a0_29 != 0) {
-                                        setVehicleWordDC((void *) temp_a0_29, 0);
-                                    }
-                                    temp_v0_12 = getObjWordDC(M2C_FIELD((gVehicleManager + var_s1_7), M2C_UNK **, 0x6F94));
-                                    M2C_FIELD(arg0, s32 *, 0xD8) = temp_v0_12;
-                                    setVehicleWordDC((void *) temp_v0_12, (s32) arg0);
-                                    var_fs0_2 = sp5C;
-                                }
+                    if (getObjWord14(PLAYER) == 4 && getObjWordDC(PLAYER) != 0 && getStatCurrent(PLAYER) > 0.0f &&
+                        getObjWordDC(getObjWordDC(PLAYER)) == 0 && getStatCurrent(PLAYER) < bestHp) {
+                        TAKE(getObjWordDC(PLAYER))
+                    }
+                } else if (this->w14 == 1) {
+                    for (i = 0; i < MGR->countA; i++) {
+                        if (MGR->listA[i] != NULL && getVehicleActive(MGR->listA[i]) &&
+                            getObjWordDC(MGR->listA[i]) != 0 &&
+                            getStatCurrent(MGR->listA[i]) > 0.0f &&
+                            getObjWordDC(getObjWordDC(MGR->listA[i])) == 0) {
+                            hp = getStatCurrent(MGR->listA[i]);
+                            if (hp < bestHp) {
+                                TAKE(getObjWordDC(MGR->listA[i]))
+                                bestHp = hp;
                             }
-                            var_s3_6 += 1;
-                            var_s1_7 += 4;
-                        } while (var_s3_6 < (s32) M2C_FIELD(gVehicleManager, u8 *, 0x6FB8));
-                    }
-                    if ((getObjWord14(gVehicleManager + 0x365C) == 3) && (getObjWordDC(gVehicleManager + 0x365C) != 0) && (getStatCurrent(gVehicleManager + 0x365C) > 0.0f) && (getObjWordDC(getObjWordDC(gVehicleManager + 0x365C)) == 0) && (getStatCurrent(gVehicleManager + 0x365C) < var_fs0_2)) {
-                        temp_a0_30 = M2C_FIELD(arg0, s32 *, 0xD8);
-                        M2C_FIELD(arg0, s32 *, 0x29C) = 6;
-                        if (temp_a0_30 != 0) {
-                            setVehicleWordDC((void *) temp_a0_30, 0);
                         }
-                        temp_v0_13 = getObjWordDC(gVehicleManager + 0x365C);
-                        M2C_FIELD(arg0, s32 *, 0xD8) = temp_v0_13;
-                        setVehicleWordDC((void *) temp_v0_13, (s32) arg0);
+                    }
+                    if (getObjWord14(PLAYER) == 3 && getObjWordDC(PLAYER) != 0 && getStatCurrent(PLAYER) > 0.0f &&
+                        getObjWordDC(getObjWordDC(PLAYER)) == 0 && getStatCurrent(PLAYER) < bestHp) {
+                        TAKE(getObjWordDC(PLAYER))
                     }
                 }
-                if (M2C_FIELD(arg0, s32 *, 0xD8) == 0) {
-                    M2C_FIELD(arg0, s32 *, 0x29C) = 3;
-                    var_s0 = gVehicleManager + 0x365C;
-                    goto block_213;
+pad94 = 0;
+                if (this->pD8 == NULL) {
+                    this->w29C = 3;
+                    mgr = (VehMgr *) gVehicleManager->player; this->pE4 = mgr;
                 }
                 break;
             }
-block_214:
-            var_v1 = M2C_FIELD(arg0, u8 *, 0x5F8);
         }
     }
-    var_s0_2 = var_v1 != 0;
-    if (var_s0_2 != 0) {
-        var_s0_2 = M2C_FIELD(arg0, u8 *, 0x5FA) != 0;
-    }
-    if ((var_s0_2 == 0) || (M2C_FIELD(arg0, s32 *, 0x29C) == 1)) {
-        if (M2C_FIELD(arg0, s32 *, 0xD8) == 0) {
-            M2C_FIELD(arg0, u8 *, 0x934) = 0U;
+    mgr = (VehMgr *) (this->b5F8 && this->b5FA);
+    if (!mgr || this->w29C == 1) {
+        if (this->pD8 == NULL) {
+            this->b934 = 0;
         }
-        if (M2C_FIELD(arg0, u8 *, 0x934) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x29C) = 7;
+        if (this->b934 != 0) {
+            this->w29C = 7;
         }
-        temp_t1 = M2C_FIELD(arg0, s32 *, 0x29C);
-        switch (temp_t1) {                          /* switch 2 */
-        case 1:                                     /* switch 2 */
-            updateEnemyPathFollow(arg0, arg1, arg2);
+        switch (this->w29C) {
+        case 1:
+            updateEnemyPathFollow(this, arg1, arg2);
             break;
-        case 7:                                     /* switch 2 */
-            if (M2C_FIELD(arg0, s32 *, 0xD8) != 0) {
-                updateTargetLock(arg0, arg1, arg2);
+        case 7:
+            if (this->pD8 != NULL) {
+                updateTargetLock(this, arg1, arg2);
             }
             break;
-        case 3:                                     /* switch 2 */
-            if (getVehicleActive((void *) M2C_FIELD(arg0, s32 *, 0xE4)) != 0) {
-                updateSwayTarget(arg0, M2C_BITWISE(s32, arg1), arg2);
-            } else {
-                temp_a0_31 = M2C_FIELD(arg0, s32 *, 0xD4);
-                if ((temp_a0_31 != 0) && (getVehicleActive((void *) temp_a0_31) != 0)) {
-                    M2C_FIELD(arg0, s32 *, 0xE4) = (s32) M2C_FIELD(arg0, s32 *, 0xD4);
-                    updateSwayTarget(arg0, M2C_BITWISE(s32, arg1), arg2);
-                }
+        case 3:
+            if (getVehicleActive(this->pE4)) {
+                updateSwayTarget(this, arg1, arg2);
+            } else if (this->pD4 != NULL && getVehicleActive(this->pD4)) {
+                this->pE4 = this->pD4;
+                updateSwayTarget(this, arg1, arg2);
             }
             break;
-        case 4:                                     /* switch 2 */
-            updateEnemyTargeting(arg0, arg1, arg2);
+        case 4:
+            updateEnemyTargeting(this, arg1, arg2);
             break;
-        case 5:                                     /* switch 2 */
-            if (M2C_FIELD(arg0, s32 *, 0xD8) != 0) {
-                steerEnemyTowardTarget(arg0, arg1, arg2);
+        case 5:
+            if (this->pD8 != NULL) {
+                steerEnemyTowardTarget(this, arg1, arg2);
             }
             break;
-        case 6:                                     /* switch 2 */
-            if (M2C_FIELD(arg0, s32 *, 0xD8) != 0) {
-                updateEnemyAimAndFire(arg0, arg1, arg2);
+        case 6:
+            if (this->pD8 != NULL) {
+                updateEnemyAimAndFire(this, arg1, arg2);
             }
             break;
         }
         if (sGameMode != 0x20) {
-            if (getVehicleActive(gVehicleManager + 0x365C) != 0) {
-                func_802E2D28(arg0, arg1, arg2, gVehicleManager + 0x365C, arg0 + 0x11C);
+            if (getVehicleActive(PLAYER)) {
+                updateFireBaseAim(this, arg1, arg2, (mgr = gVehicleManager)->player, &this->aimPlayer);
             }
-            var_s1_8 = 0;
-            var_v1_2 = 0;
-            if ((s32) M2C_FIELD(gVehicleManager, u8 *, 0x6EFC) > 0) {
-                do {
-                    temp_a0_32 = M2C_FIELD((gVehicleManager + var_v1_2), M2C_UNK **, 0x6EEC);
-                    if (temp_a0_32 != NULL) {
-                        sp4C = var_v1_2;
-                        if (getVehicleActive(temp_a0_32) != 0) {
-                            sp4C = var_v1_2;
-                            func_802E2D28(arg0, arg1, arg2, M2C_FIELD((gVehicleManager + var_v1_2), M2C_UNK **, 0x6EEC), &arg0[var_v1_2] + 0x120);
-                        }
-                    }
-                    var_s1_8 += 1;
-                    var_v1_2 += 4;
-                } while (var_s1_8 < (s32) M2C_FIELD(gVehicleManager, u8 *, 0x6EFC));
-                var_s1_8 = 0;
+            for (i = 0; i < MGR->countB; i++) {
+                if (MGR->listB[i] != NULL && getVehicleActive(MGR->listB[i])) {
+                    updateFireBaseAim(this, arg1, arg2, MGR->listB[i], &this->aimB[i]);
+                }
             }
-            var_v1_3 = 0;
-            if ((s32) M2C_FIELD((void *) gVehicleManager, u8 *, 0x6FB8) > 0) {
-                do {
-                    temp_a0_33 = M2C_FIELD((gVehicleManager + var_v1_3), M2C_UNK **, 0x6F94);
-                    if (temp_a0_33 != NULL) {
-                        sp4C = var_v1_3;
-                        if (getVehicleActive(temp_a0_33) != 0) {
-                            sp4C = var_v1_3;
-                            func_802E2D28(arg0, arg1, arg2, M2C_FIELD((gVehicleManager + var_v1_3), M2C_UNK **, 0x6F94), &arg0[var_v1_3] + 0x148);
-                        }
-                    }
-                    var_s1_8 += 1;
-                    var_v1_3 += 4;
-                } while (var_s1_8 < (s32) M2C_FIELD(gVehicleManager, u8 *, 0x6FB8));
+            for (i = 0; i < MGR->countA; i++) {
+                if (MGR->listA[i] != NULL && getVehicleActive(MGR->listA[i])) {
+                    updateFireBaseAim(this, arg1, arg2, MGR->listA[i], &this->aimA[i]);
+                }
             }
         }
     }

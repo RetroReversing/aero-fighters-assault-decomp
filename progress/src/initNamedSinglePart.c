@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802A2030(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
-M2C_UNK func_802B361C(void *, s32);                 /* extern */
+void *acquirePoolBlockSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK initNamedSubParts(void *, s32);                 /* extern */
 extern M2C_UNK D_803261A4;
 
 /* Gets a free single-part block from the named table at obj+0x68A4, initializes it with templateMtx, marks it active at +0x1590, and returns it. */ void *initNamedSinglePart(s32 obj, s32 templateMtx) {
@@ -21,11 +21,11 @@ extern M2C_UNK D_803261A4;
     void *ret;
     void *savedBlock;
 
-    block = func_802A2030(obj + 0x68A4, obj + 0x68A8, 1, obj + 0x68A9, &D_803261A4);
+    block = acquirePoolBlockSlot(obj + 0x68A4, obj + 0x68A8, 1, obj + 0x68A9, &D_803261A4);
     ret = block;
     if (block != NULL) {
         savedBlock = block;
-        func_802B361C(ret, templateMtx);
+        initNamedSubParts(ret, templateMtx);
         ret = savedBlock;
         M2C_FIELD(ret, s16 *, 0x1590) = 1;
     }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 testFieldCompare(void *, s32, s32, s32); /* matched callee */
-s32 func_802086CC(void *, void *, s32, s32, s32);   /* extern */
+s32 listHasAddrMatch(void *, void *, s32, s32, s32);   /* extern */
 s32 hasMatchingEntry(void *, void *, s32, s32, s32);   /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern void *chanState;
@@ -195,7 +195,7 @@ sp5C = var_v0 * 4; sp48 = var_v1 + 1;
                             do {
                                 temp_s0_6 = *var_s5_2;
                                 if (temp_s0_6 & 0x600) {
-                                    var_s3_c + = func_802086CC(temp_s7_2, temp_s6_2, temp_s0_6, *var_s1_2, *var_s2_2);
+                                    var_s3_c + = listHasAddrMatch(temp_s7_2, temp_s6_2, temp_s0_6, *var_s1_2, *var_s2_2);
                                 } else {
                                     var_s3_c + = testFieldCompare(temp_s6_2, temp_s0_6, *var_s1_2, *var_s2_2);
                                 }

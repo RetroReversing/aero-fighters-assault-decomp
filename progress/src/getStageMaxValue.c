@@ -1,10 +1,10 @@
-s32 func_80211B08(s32, f32, f32, void *);
-s32 func_802129F4(s32, s32, f32, f32, void *, void *);
+s32 queryTerraTrianglesAtPoint(s32, f32, f32, void *);
+s32 uvTerraGetPlane(s32, s32, f32, f32, void *, void *);
 s32 debugPrintf();
 s32 getStageEntryValue();
 extern char D_803265D0[];
 
-/* Returns the largest value reported for the current stage at (xPos, zPos): the stage index is looked up from obj+0x65FC, each entry is queried with func_802129F4, and 0 is returned when there is no current stage or an invalid stage index. */ f32 getStageMaxValue(void *obj, f32 xPos, f32 zPos) {
+/* Returns the largest value reported for the current stage at (xPos, zPos): the stage index is looked up from obj+0x65FC, each entry is queried with uvTerraGetPlane, and 0 is returned when there is no current stage or an invalid stage index. */ f32 getStageMaxValue(void *obj, f32 xPos, f32 zPos) {
     u8 count;
     s32 stageIdx;
     f32 value;
@@ -23,10 +23,10 @@ extern char D_803265D0[];
     }
     stageIdx = getStageEntryValue(curStage);
     if (stageIdx != -1) {
-        count = func_80211B08(stageIdx, xPos, zPos, &list);
+        count = queryTerraTrianglesAtPoint(stageIdx, xPos, zPos, &list);
         if (count != 0) {
             for (i = 0; i < count; i++) {
-                func_802129F4(stageIdx, list[i], xPos, zPos, &value, &extra);
+                uvTerraGetPlane(stageIdx, list[i], xPos, zPos, &value, &extra);
                 if (maxValue < value) {
                     maxValue = value;
                 }

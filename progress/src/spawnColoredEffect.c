@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802A34E0(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+void *acquireColoredEffectSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK initColoredEffect(void *, s32, s32);            /* extern */
 extern M2C_UNK D_803261EC;
 
@@ -21,7 +21,7 @@ void *spawnColoredEffect(s32 owner, s32 color1, s32 color2) {
     void *result;
     void *saved;
 
-    effect = func_802A34E0(owner + 0x664C, owner + 0x6674, 0xA, owner + 0x6675, &D_803261EC);
+    effect = acquireColoredEffectSlot(owner + 0x664C, owner + 0x6674, 0xA, owner + 0x6675, &D_803261EC);
     result = effect;
     if (effect != NULL) {
         saved = effect;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK resetSubBlockState(s32);                         /* extern */
 M2C_UNK initDobjObject(void *, s32, s32, s32, f32, f32, s32, s32, s32); /* extern */
-s32 func_802A1A30(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+s32 acquireSpriteSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 void *acquireTertiaryPoolSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326128;
 extern M2C_UNK D_80326138;
@@ -30,7 +30,7 @@ extern M2C_UNK D_80326138;
     u8 *dobj;
 
     dobj = NULL;
-    allocIdx = func_802A1A30(arg0 + 0x6678, arg0 + 0x6768, 0x3C, arg0 + 0x6769, &D_80326128);
+    allocIdx = acquireSpriteSlot(arg0 + 0x6678, arg0 + 0x6768, 0x3C, arg0 + 0x6769, &D_80326128);
     if (allocIdx != 0) {
         resetSubBlockState(allocIdx);
         slot = acquireTertiaryPoolSlot(arg0 + 0x6E64, arg0 + 0x6EDC, 0x1E, arg0 + 0x6EDD, &D_80326138);

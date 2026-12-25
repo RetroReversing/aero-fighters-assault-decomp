@@ -36,7 +36,7 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 s32 __osPfsSelectBank(OSPfs *pfs);
 s32 pfsReadBlock(void *mq, s32 channel, u16 address, u8 *buffer);
 s32 pfsWriteBlock(void *mq, s32 channel, u16 address, u8 *buffer, s32 force);
-s32 osPfsDeleteFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name) {
+/* Deletes a controller pak file: walks its inode page chain freeing each page, then clears the directory entry and writes it back. */ s32 osPfsDeleteFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name) {
     s32 file_no;
     int k;
     s32 ret;

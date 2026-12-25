@@ -37,13 +37,13 @@ s32 __osPfsSelectBank(OSPfs *pfs);
 s32 pfsReadBlock(void *mq, s32 channel, u16 address, u8 *buffer);
 s32 pfsWriteBlock(void *mq, s32 channel, u16 address, u8 *buffer, s32 force);
 typedef struct { __OSInode inode; u8 bank; u8 map[256]; } __OSInodeCache;
-s32 func_802450E8(OSPfs *pfs);
+s32 pfsLoadPakId(OSPfs *pfs);
 s32 osPfsRebuildInodeCache(OSPfs *pfs, __OSInodeCache *cache);
-s32 corrupted(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
+s32 checkInodePageDuplicates(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
 #define CHECK_IPAGE(p) (((p).ipage >= pfs->inode_start_page) && ((p).inode_t.bank < pfs->banks) && ((p).inode_t.page >= 0x01) && ((p).inode_t.page < 0x80))
 #define ERRCK(fn) ret = fn; if (ret != 0) return ret
 #define SET_ACTIVEBANK_TO_ZERO() if (pfs->activebank != 0) { pfs->activebank = 0; ERRCK(__osPfsSelectBank(pfs)); }
-/* Checks the PFS directory and inode table, clears corrupted directory entries, rebuilds the inode chains, and updates the PFS status flag. */ s32 osPfsChecker(OSPfs *pfs) {
+/* Checks the PFS directory and inode table, clears checkInodePageDuplicates directory entries, rebuilds the inode chains, and updates the PFS status flag. */ s32 osPfsChecker(OSPfs *pfs) {
     int j;
     s32 ret;
     __OSInodeUnit curPage;
@@ -59,7 +59,7 @@ s32 corrupted(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
     int reservedCount;
 
     ret = __osCheckId(pfs);
-    if (ret == 2) ret = func_802450E8(pfs);
+    if (ret == 2) ret = pfsLoadPakId(pfs);
     if (ret != 0) return ret;
     ERRCK(osPfsRebuildInodeCache(pfs, &cache));
     for (j = 0; j < pfs->dir_size; j++) {
@@ -74,7 +74,7 @@ s32 corrupted(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
                     ret = __osPfsRWInode(pfs, &tmp_inode, 0, bank);
                     if (ret != 0 && ret != 3) return ret;
                 }
-                if ((corruptFlag = corrupted(pfs, curPage, &cache) - prevFound) != 0) break;
+                if ((corruptFlag = checkInodePageDuplicates(pfs, curPage, &cache) - prevFound) != 0) break;
                 prevFound = 1;
                 curPage = tmp_inode.inode_page[curPage.inode_t.page];
             }

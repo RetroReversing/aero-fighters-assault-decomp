@@ -26,7 +26,7 @@ f64 getTimerSeconds(M2C_UNK);                         /* extern */
 M2C_UNK gfxBegin();                            /* extern */
 M2C_UNK gfxEndFrame();                            /* extern */
 s32 updateControllerChannels();                                /* extern */
-M2C_UNK func_802A5EC8(u8 *);                        /* extern */
+M2C_UNK tickStageSlots(u8 *);                        /* extern */
 M2C_UNK updateBriefingPhase(u8 *);                        /* extern */
 M2C_UNK updateSkippableTimer(u8 *);                        /* extern */
 M2C_UNK updateStageEndState(u8 *);                        /* extern */
@@ -36,7 +36,7 @@ M2C_UNK updatePauseMenu(u8 *);                        /* extern */
 M2C_UNK updateSubObjectPair(u8 *);                        /* extern */
 M2C_UNK updateFacingMatrices(u8 *);                        /* extern */
 M2C_UNK updateObjectPools(u8 *);                        /* extern */
-M2C_UNK func_802A7C08(u8 *);                        /* extern */
+M2C_UNK tickObjectSlotLists(u8 *);                        /* extern */
 M2C_UNK updateStageTransition(u8 *);                        /* extern */
 M2C_UNK advanceStageGameMode(u8 *);                        /* extern */
 M2C_UNK checkGameOverReset(u8 *);                        /* extern */
@@ -90,11 +90,11 @@ extern u8 sGameMode;
                 if (isObjFlagSet(stage) == 0) {
                     updateBriefingPhase(stage);
                     func_802A6B2C(stage);
-                    func_802A5EC8(stage);
+                    tickStageSlots(stage);
                     updateObjectPools(stage);
                     updateSkippableTimer(stage);
                     updateSubObjectPair(stage);
-                    func_802A7C08(stage);
+                    tickObjectSlotLists(stage);
                     if (M2C_FIELD(stage, M2C_UNK **, 0x65FC) != NULL) {
                         advanceStageGameMode(stage);
                         if (M2C_FIELD(stage, s32 *, 0x4E1C) != 0) {

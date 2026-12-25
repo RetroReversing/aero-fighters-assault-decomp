@@ -1,6 +1,6 @@
 void setChanRecordState(s32, s32);
 void setChanEnvId(s32, s32);
-void func_8021CEF8(s32, s32, f32, f32, s32);
+void applyUvEnvPropList(s32, s32, f32, f32, s32);
 s8 controllerIsConnected(s32);
 void loadLevelDs(s32);
 void mtxCopy(void *, void *);
@@ -31,7 +31,7 @@ extern s32 D_80327074;
     gameObj = *(void **)(menu + 8);
     *(s32 *)((u8 *)gameObj + 0x7168) = 9;
     setChanEnvId(0, 9);
-    func_8021CEF8(9, 3, 0.0f, 0, 0);
+    applyUvEnvPropList(9, 3, 0.0f, 0, 0);
     setChanEnvId(0, 0xFFFF);
     *(s32 *)(menu + 0x14) = -1;
     *(s32 *)(menu + 0x78) = 0xFFFF;

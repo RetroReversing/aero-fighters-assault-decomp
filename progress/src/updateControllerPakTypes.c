@@ -3,8 +3,8 @@ typedef struct {
 } OSPfs;
 
 s32 debugPrintf(char *, ...);
-s32 func_80238B90(OSPfs *);
-s32 func_80238F10(void *, OSPfs *, s32);
+s32 pfsInitFileSystem(OSPfs *);
+s32 osPfsInitPak(void *, OSPfs *, s32);
 s32 osPfsIsPlug(void *, u8 *);
 s32 initMotorPak(void *, OSPfs *, s32);
 
@@ -25,15 +25,15 @@ extern char gSiMesgQueue[];
         if (plugPattern != gControllerPakScanStatus) {
             gControllerPakScanStatus = plugPattern;
             for (port = 0; port < 4; port++) {
-                pakResult = func_80238F10(gSiMesgQueue, &gMotorPfsBlocks[port], port);
+                pakResult = osPfsInitPak(gSiMesgQueue, &gMotorPfsBlocks[port], port);
                 gControllerPakTypes[port] = 0;
                 switch (pakResult) {
                 case 0:
                     gControllerPakTypes[port] = 1;
                     break;
                 case 10:
-                    debugPrintf(sRpackRepairIdDebugMsgB, port, func_80238B90(&gMotorPfsBlocks[port]));
-                    if (func_80238B90(&gMotorPfsBlocks[port]) == 10) {
+                    debugPrintf(sRpackRepairIdDebugMsgB, port, pfsInitFileSystem(&gMotorPfsBlocks[port]));
+                    if (pfsInitFileSystem(&gMotorPfsBlocks[port]) == 10) {
                         gPortRumbleFlags[port] = 1;
                     } else {
                         gControllerPakTypes[port] = 1;

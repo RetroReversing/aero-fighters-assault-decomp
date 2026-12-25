@@ -1,4 +1,4 @@
-void *func_802A2FF0(void *, void *, s32, void *, s32 *);
+void *acquireBlastSlot(void *, void *, s32, void *, s32 *);
 void setObjectMatrices(void *, s32);
 s32 copyObjMatrixFrom4(void *, s32 *);
 f32 approxPosDistance(s32 *, s32);
@@ -31,7 +31,7 @@ extern s32 D_80326154;
         } while (i < count);
     }
     names = &D_80326154;
-    blast = func_802A2FF0(owner + 0x6794, owner + 0x67A8, 5, owner + 0x67A9, names);
+    blast = acquireBlastSlot(owner + 0x6794, owner + 0x67A8, 5, owner + 0x67A9, names);
     if (blast != NULL) {
         setObjectMatrices(blast, target);
         *(s16 *)((u8 *)blast + 0x1E0) = 1;

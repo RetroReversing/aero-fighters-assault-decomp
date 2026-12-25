@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 parseDecimalString(u8 *); /* matched callee */
 M2C_UNK drawTextAt(s32, s32, M2C_UNK *, u8);     /* extern */
-M2C_UNK func_80230164(s32, M2C_UNK, s32 *, M2C_UNK *, s32, s32, s32); /* extern */
-M2C_UNK func_802304A0(f32, s32 *, M2C_UNK *, u8);   /* extern */
+M2C_UNK formatIntField(s32, M2C_UNK, s32 *, M2C_UNK *, s32, s32, s32); /* extern */
+M2C_UNK formatFloatTwoDec(f32, s32 *, M2C_UNK *, u8);   /* extern */
 
 void func_8021EDB0(s32 arg0, s32 arg1, u8 *arg2, M2C_UNK arg3) {
     u8 sp[256];
@@ -156,28 +156,28 @@ loop_25:
                                         temp_a0 = *(s32 *)temp_s1;
                                         var_s1 = temp_s1 + 4;
                                         var_s2 = 0;
-                                        func_80230164(temp_a0, 0x10, &spE4, spF0, var_s3, var_s5, var_s6);
+                                        formatIntField(temp_a0, 0x10, &spE4, spF0, var_s3, var_s5, var_s6);
                                         var_a1 = arg2 + var_s0;
                                     } else if (var_a3 == 0x64) {
                                         temp_s1_2 = (s32) ((s8 *) var_s1 + 3) & ~3;
                                         temp_a0_2 = *(s32 *)temp_s1_2;
                                         var_s1 = temp_s1_2 + 4;
                                         var_s2 = 0;
-                                        func_80230164(temp_a0_2, 0xA, &spE4, spF0, var_s3, var_s5, var_s6);
+                                        formatIntField(temp_a0_2, 0xA, &spE4, spF0, var_s3, var_s5, var_s6);
                                         var_a1 = arg2 + var_s0;
                                     } else if (var_a3 == 0x62) {
                                         temp_s1_3 = (s32) ((s8 *) var_s1 + 3) & ~3;
                                         temp_a0_3 = *(s32 *)temp_s1_3;
                                         var_s1 = temp_s1_3 + 4;
                                         var_s2 = 0;
-                                        func_80230164(temp_a0_3, 2, &spE4, spF0, var_s3, var_s5, var_s6);
+                                        formatIntField(temp_a0_3, 2, &spE4, spF0, var_s3, var_s5, var_s6);
                                         var_a1 = arg2 + var_s0;
                                     } else if (var_a3 == 0x66) {
 
                                         if ((s32) var_s1 & 1) {
                                             var_s1 += 7;
                                             var_v0_3 = var_s1 - 0x16;
-                                          func_802304A0((var_s2 = 0, (f32) M2C_FIELD(var_v0_3, f64 *, -8)), &spE4, spF0, var_a3);
+                                          formatFloatTwoDec((var_s2 = 0, (f32) M2C_FIELD(var_v0_3, f64 *, -8)), &spE4, spF0, var_a3);
                                         } else {
                                             if ((s32) var_s1 & 2) {
                                                 var_s1 += 0xA;
@@ -187,7 +187,7 @@ loop_25:
                                                 var_v1_3 = var_s1;
                                             }
                                             var_v0_3 = var_v1_3;
-                                          func_802304A0((var_s2 = 0, (f32) M2C_FIELD(var_v0_3, f64 *, -8)), &spE4, spF0, var_a3);
+                                          formatFloatTwoDec((var_s2 = 0, (f32) M2C_FIELD(var_v0_3, f64 *, -8)), &spE4, spF0, var_a3);
                                         }
                                         var_a1 = arg2 + var_s0;
                                     } else {

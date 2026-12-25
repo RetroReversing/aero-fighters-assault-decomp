@@ -5389,13 +5389,13 @@ extern u8 __osMaxControllers;
 
 
 s32 osPfsRebuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
-s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+s32 checkInodePageDuplicates(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
 
 
 
 s32 osPfsChecker(OSPfs* pfs);
 
-s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+s32 checkInodePageDuplicates(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
 /* Rebuilds the controller-pak inode cache by scanning each bank's inode pages and marking, per page, the banks that hold inode-referenced pages. */ s32 osPfsRebuildInodeCache(OSPfs* pfs, __OSInodeCache* cache) {
     int i;
     int mapIdx;

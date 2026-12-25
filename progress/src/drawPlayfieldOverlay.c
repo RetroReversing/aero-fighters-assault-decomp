@@ -1,4 +1,4 @@
-s32 func_8021CEF8(s32, s32, f64, s32);
+s32 applyUvEnvPropList(s32, s32, f64, s32);
 s32 uvEnvProps(s32, s32, f32 *, s32);
 s32 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 uvVtxSavePos();
@@ -25,7 +25,7 @@ extern void *gSlotBase;
   if (fadeSlot >= 0)
   {
     uvEnvProps(fadeSlot, 3, &fadeLevel, 0);
-    func_8021CEF8(fadeHandle, 3, 0.0, 0);
+    applyUvEnvPropList(fadeHandle, 3, 0.0, 0);
   }
   uvGfxStatePush();
   math_mtx4Identity(mtx);
@@ -44,6 +44,6 @@ extern void *gSlotBase;
   uvGfxStatePop();
   if (fadeHandle >= 0)
   {
-    func_8021CEF8(fadeHandle, 3, (f64) fadeLevel, 0);
+    applyUvEnvPropList(fadeHandle, 3, (f64) fadeLevel, 0);
   }
 }

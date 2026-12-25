@@ -23,7 +23,7 @@ s32 uvSysPropsCheckCapacity();
 s32 func_80215AA8(f32, f32, s32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *); /* extern */
 s32 terraLocateCell();
 s32 func_80218884(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
-u16 func_80218EAC(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
+u16 getRectSampleMask(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *); /* extern */
 s32 debugPrintf();
 extern void *chanState;
 extern char sUvTerraGetSegTerraUndefinedMsg[];
@@ -323,7 +323,7 @@ s32 func_80211DA4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
                                     }
                                     terraLocateCell(M2C_BITS_F32(sp184), sp10C, *(void **)&sp104, spEC, M2C_BITS_F32(&sp164), M2C_BITS_F32(&sp160), &sp15C, &sp158, &sp154, (u16 *) var_s0_2);
                                     if (sp154 != sp156) {
-                                        sp154 = func_80218EAC(sp110, sp108, sp10C, sp104, sp170, (f32) sp16C, sp164, sp160, sp120, sp11C, sp114, sp118, temp_s1);
+                                        sp154 = getRectSampleMask(sp110, sp108, sp10C, sp104, sp170, (f32) sp16C, sp164, sp160, sp120, sp11C, sp114, sp118, temp_s1);
                                     }
                                     goto block_78;
                                 } else {
@@ -332,7 +332,7 @@ s32 func_80211DA4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
                             } else {
 block_78:
                                 if (spBA == 0) {
-                                    sp154 = func_80218EAC(sp110, sp108, sp10C, sp104, sp170, (f32) sp16C, sp164, sp160, sp120, sp11C, sp114, sp118, temp_s1);
+                                    sp154 = getRectSampleMask(sp110, sp108, sp10C, sp104, sp170, (f32) sp16C, sp164, sp160, sp120, sp11C, sp114, sp118, temp_s1);
                                 }
                                 if (sp154 == 0) {
 

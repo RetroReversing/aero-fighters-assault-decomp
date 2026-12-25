@@ -1,7 +1,7 @@
 s32 spheresOverlap(f32, f32, f32, f32, f32, f32, f32, f32);
 s32 func_802168C4(f32, f32, f32, f32, void *, f32);
 s32 rotateVec2ByQuarterTurns();
-s32 func_80218D34(f32, f32, f32, f32, f32, f32, f32);
+s32 getBoxCellMask(f32, f32, f32, f32, f32, f32, f32);
 f32 f32Sqrt(void);
 s32 debugPrintf();
 s32 uvSysPropsCheckCapacity();
@@ -145,7 +145,7 @@ s32 func_80213BA8(s32 arg0, f32 arg1_in, f32 arg2, f32 arg3, f32 arg4, s32 *arg5
               {
                 rotateVec2ByQuarterTurns((s16) temp_v0, &spD8, &spD4);
               }
-              var_s1 = func_80218D34(spD8, spD4, arg4, temp_fs5, spC8, temp_fs3, temp_fs4) & 0xFFFF;
+              var_s1 = getBoxCellMask(spD8, spD4, arg4, temp_fs5, spC8, temp_fs3, temp_fs4) & 0xFFFF;
               if (((s32) (*((u16 *) (((char *) temp_fp) + 0x14)))) > 0)
               {
                 s32 sp98 = var_s1;

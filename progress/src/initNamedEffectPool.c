@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802A1F00(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+void *acquireAuxObjSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK initEffectBlock(void *, s32);                 /* extern */
 extern M2C_UNK D_803261B8;
 
@@ -21,7 +21,7 @@ extern M2C_UNK D_803261B8;
     void *ret;
     void *savedBlock;
 
-    block = func_802A1F00(obj + 0x6854, obj + 0x6884, 0xC, obj + 0x6885, &D_803261B8);
+    block = acquireAuxObjSlot(obj + 0x6854, obj + 0x6884, 0xC, obj + 0x6885, &D_803261B8);
     ret = block;
     if (block != NULL) {
         savedBlock = block;

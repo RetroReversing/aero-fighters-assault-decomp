@@ -2,7 +2,7 @@ void setChanRecordState();
 void setChanEnvId();
 void setChanTerraId();
 void setObjFloat32AC(void *, f32);
-s32 func_8021CEF8();
+s32 applyUvEnvPropList();
 s32 loadLevelDs();
 s32 debugPrintf();
 s32 uvSprtGetId();
@@ -80,7 +80,7 @@ s32 func_80295D54(void *arg0, void *arg1, s32 arg2) {
         setChanTerraId(0, 2);
         (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x5B34)) + 0x7168)) = 6;
         setChanEnvId(0, 6);
-        func_8021CEF8(6, 3, D_8033FD48, D_8033FD48, 0);
+        applyUvEnvPropList(6, 3, D_8033FD48, D_8033FD48, 0);
         debugPrintf(&D_80324054);
         break;
     case 2:

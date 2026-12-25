@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802A2620(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+void *acquireTwinPartSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK initTwinParts(void *, s32);                 /* extern */
 extern M2C_UNK D_8032618C;
 
@@ -21,7 +21,7 @@ extern M2C_UNK D_8032618C;
     void *ret;
     void *savedBlock;
 
-    block = func_802A2620(obj + 0x6828, obj + 0x6830, 2, obj + 0x6831, &D_8032618C);
+    block = acquireTwinPartSlot(obj + 0x6828, obj + 0x6830, 2, obj + 0x6831, &D_8032618C);
     ret = block;
     if (block != NULL) {
         savedBlock = block;

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initVehicleParts(void *, s32);                 /* extern */
-void *func_802A1CA0(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
+void *acquireLargeObjSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80326164;
 
 /* Allocates a weapon slot for the vehicle from its table at 0x6800, initialises its parts, marks it active (field 0x1890) and returns it, or NULL if none is free. */ void *vehicleAllocSlot(s32 vehicle, s32 partKind) {
@@ -21,7 +21,7 @@ extern M2C_UNK D_80326164;
     void *result;
     void *slotCopy;
 
-    slot = func_802A1CA0(vehicle + 0x6800, vehicle + 0x680C, 3, vehicle + 0x680D, &D_80326164);
+    slot = acquireLargeObjSlot(vehicle + 0x6800, vehicle + 0x680C, 3, vehicle + 0x680D, &D_80326164);
     result = slot;
     if (slot != NULL) {
         slotCopy = slot;

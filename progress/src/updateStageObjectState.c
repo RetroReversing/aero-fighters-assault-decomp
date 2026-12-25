@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void animQueueBegin(s32); /* matched callee */
 void animQueueEnd(s32); /* matched callee */
 int checkSlotHitAndChain(u8 *, s32, u8); /* matched callee */
-void func_802F71A0(u8 *, u8); /* matched callee */
+void updateObjSlotStats(u8 *, u8); /* matched callee */
 u8 getObjByte19B(void *); /* matched callee */
 s32 getObjectSlot(s32, s32); /* matched callee */
 s32 getRecordValue(s32); /* matched callee */
@@ -29,7 +29,7 @@ void mtxSetFromPosAngles(f32, f32, f32, f32, f32, f32, void *);
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void setupDefaultStageSlot(s32, s32); /* matched callee */
 M2C_UNK checkStageTriggers(s32, s32);                    /* extern */
-M2C_UNK func_80312838(u8 *);                        /* extern */
+M2C_UNK spawnStagePlane(u8 *);                        /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *); /* extern */
 extern f32 D_80347198;
 extern f32 D_8034719C[];
@@ -67,7 +67,7 @@ typedef struct {
 } Obj;
 
 #define KILL(o) \
-    func_802F71A0((u8 *)(o)->m14 + 0x6D0, 1); \
+    updateObjSlotStats((u8 *)(o)->m14 + 0x6D0, 1); \
     c = (o)->m14; \
     checkStageTriggers((s32)c + 0x6D0, c->m8A4 + c->m8A0 + c->m89C); \
     setupDefaultStageSlot((s32)(o)->m14, 1);
@@ -122,7 +122,7 @@ typedef struct {
                     KILL(obj)
                 } else {
                     getObjectSlot(gSlotBase, 1);
-                    func_80312838((u8 *)obj);
+                    spawnStagePlane((u8 *)obj);
                 }
             }
         } else if ((obj->m3F8 == 3) || (obj->m3F8 == 1) || (obj->m3F8 == 4) || (obj->m3F8 == 2)) {

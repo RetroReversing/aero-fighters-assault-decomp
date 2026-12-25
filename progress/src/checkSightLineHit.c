@@ -1,7 +1,7 @@
 s32 getStageEntryValue(void *);
 s32 func_802141C8(s32, f32, f32, f32, f32, f32, f32, s32 *, s32 *, s32 *);
 s32 func_80211DA4(s32, f32, f32, f32, f32, f32, f32, s32 *, s32 *);
-s32 func_802151B8(f32, f32, f32, f32, f32, f32, s32 *, s32 *, s32 *);
+s32 querySegmentHits(f32, f32, f32, f32, f32, f32, s32 *, s32 *, s32 *);
 extern u8 sGameMode;
 
 /* Tests the line from one position to another against the world, returning 5 when something blocks it; which extra test runs depends on the game mode. */ s32 checkSightLineHit(u8 *owner, u8 *from, u8 *to) {
@@ -26,7 +26,7 @@ extern u8 sGameMode;
         }
     }
     if (result == 0 && (mode = sGameMode) == 3) {
-        if (func_802151B8(*(f32 *)(from + 0x30), *(f32 *)(from + 0x34), *(f32 *)(from + 0x38), *(f32 *)(to + 0x30), *(f32 *)(to + 0x34), *(f32 *)(to + 0x38), &sp48, &sp44, &sp40) > 0) {
+        if (querySegmentHits(*(f32 *)(from + 0x30), *(f32 *)(from + 0x34), *(f32 *)(from + 0x38), *(f32 *)(to + 0x30), *(f32 *)(to + 0x34), *(f32 *)(to + 0x38), &sp48, &sp44, &sp40) > 0) {
             result = 5;
         }
     }

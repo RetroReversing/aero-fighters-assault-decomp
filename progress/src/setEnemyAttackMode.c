@@ -6,7 +6,7 @@ void *getAuxSlot(s32, s32);
 void *getObjectSlot(s32, s32);
 s32 setFireBaseChanceMode1();
 s32 initEnemyFormation(void *, void *);
-s32 func_80312838(void *, void *);
+s32 spawnStagePlane(void *, void *);
 extern f32 D_803470F8;
 extern f32 D_803470FC;
 extern f32 D_80347100;
@@ -81,7 +81,7 @@ extern f32 D_80347124;
     case 7:
         *(s32 *)((s8 *)entry + 0x78) = *(s32 *)((s8 *)entry + 0x78) & ~0x1000;
         *(s16 *)((s8 *)enemy + 0x3F4) = 0;
-        func_80312838(enemy, entry);
+        spawnStagePlane(enemy, entry);
         break;
     }
     if ((*(s32 *)((s8 *)enemy + 0x3F8) == 7) || (*(s32 *)((s8 *)enemy + 0x3F8) == 2) || (*(s32 *)((s8 *)enemy + 0x3F8) == 4)) {

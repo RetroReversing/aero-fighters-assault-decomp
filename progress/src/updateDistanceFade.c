@@ -1,7 +1,7 @@
 void setObjFloat32AC(void *, f32);
 void accumulateFadeTimer(f32);
 void vehicleGetPosition(void *, s32, s32, s32);
-void func_8021CEF8(s32, s32, f64, s32);
+void applyUvEnvPropList(s32, s32, f64, s32);
 void updateEffectState(void *, f32, s32);
 void updateCutsceneStep(void *, f32, s32);
 extern f32 D_80344FAC;
@@ -40,7 +40,7 @@ extern f32 D_80344FB8;
     fade = 0.0f;
   }
   fade = (fade * fade) * fade;
-  func_8021CEF8(4, 3, (f64) (0.9959f - fade), 0);
+  applyUvEnvPropList(4, 3, (f64) (0.9959f - fade), 0);
   if ((*((u8 *) (((s8 *) self) + 0x70))) != 0)
   {
     updateEffectState(self, dt, mode);
