@@ -13217,14 +13217,6 @@
   "score_after": 6887
  },
  {
-  "function": "func_802DDB80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet by me; released to conserve session budget. The machine draft (saved C, revision c0437df584d609732f72) fails to compile as-is: cfe warnings/errors at the draft's temp_v1_3 (declared u8*, assigned from M2C_FIELD of void-pointer type: use M2C_UNK ** or void*), temp_a0 = arg0 + 0x604 (needs u8 *temp_a0 or f32 *via (f32 *)(arg0 + 0x604)), and line ~270 `func_802CF808(sp24, arg2)` where arg2 is f32 (cast issue: the draft passes arg2 as a pointer-style arg in some places, e.g. *(void **)&arg2). Fix those casts first, then compile_and_diff the whole function. Function is 2184 bytes with a 10+ case switch on var_a3 (cases 0..12, 11 and 12 special). Also the function 'func_802DDB80' has the ido-5.3 variant at 26927 (worse than 26942 own profile is also bad). Next step: fix the compile errors in the draft, then check the first mismatch (likely prologue/frame size and the switch jump table layout) with get_assembly(focus=\"mismatch:1\").",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659317.617488,
-  "score_before": 26942,
-  "score_after": 26942
- },
- {
   "function": "updateVehicleBounds",
   "text": "Stalled at 13296 (76%). Compiled the m2c draft once (rev 7975a18dec15072bf92d): frame is 0xe8 vs target 0xd8, so the local set is too large/misordered, and the register allocation of the first call chain differs (target uses a3 for the vtable pointer, lw $a3,0xd8($v1); we use a2). The float-constant block at the top (D_80343E20..E34 with lui/mtc1 constant loads) is scheduled differently. Next step: first fix the stack frame by removing unused temporaries (temp_fv0_2/temp_a3_* locals) so frame becomes 0xd8, then retune the arg0 chain declarations (temp_v1/temp_a3 order) before touching the float expression order.",
   "by": "api-claude-haiku-5-5-20",
@@ -32726,14 +32718,6 @@
   "score_after": 6742
  },
  {
-  "function": "func_802DDB80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. The draft fails to compile as-is: temp_v1_3 (declared u8*, assigned from a void-pointer field) and temp_a0 = arg0 + 0x604 (needs a u8* or f32* cast), and sp40 = func_802CF808((u8*)sp24, (u8*)arg2) is a cast of a float into a pointer; fix arg2 usage (it is an f32 parameter, pass it directly as f32) and the sp24 pointer type first. The function is a 12-case switch on arg1 (0..12) with calls to func_8022A0D0 (matrix/camera setup with f32 args) and func_802D0154 (f32 + bit-pattern constants M2C_BITS_F32(120/121/122)). Next step: clean up the types, compile once, then read the first mismatch in the switch dispatch (jump table vs compare chain).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797372.752772,
-  "score_before": 26942,
-  "score_after": 26942
- },
- {
   "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Best known (saved 11307 per history) is the starting point; use get_candidate(base=saved_best). Known from the earlier handoff: frame 0xe8 vs target 0xd8 (local set too large or misordered) and the vtable pointer register differs (target uses a3 for lw $a3,0xd8($v1); candidate uses a2). Current draft has bugs: unset_f0 and spC4/spC8 are read before being set (they should be the f32 args or locals loaded from the stack), and the do{...}while(0) block with temp_t7 used before assignment is wrong. Next step: from saved_best, fix the frame-size locals first (compile once, read the stack-offset rows), then the register assignment for the vtable call chain.",
   "by": "api-claude-haiku-5-5-20",
@@ -42080,14 +42064,6 @@
   "created_at": 1796822264.465655,
   "score_before": 6742,
   "score_after": 6742
- },
- {
-  "function": "func_802DDB80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released at the end of my context budget. The draft is a 2184-byte switch(var_a3) over 13 cases (0..12) in unit code_802BBCB4, with the switch driven by a spF4 flag (D_8032AA80 == 0xC) and a D_8032AA80 == 7 pre-remap. The draft's compile errors: `temp_v1_3` declared u8* but assigned from a void*-typed M2C_FIELD, `temp_a0 = arg0 + 0x604` (use u8 *), and `func_802CF808((u8*)sp24, (u8*)arg2)` where arg2 is an f32 (not a pointer). The `*(void **)&arg2` casts are the source of the arg2-as-pointer confusion: the target passes the f32 to func_8022A0D0 as a float, so declare the parameter as f32 and call func_8022A0D0(objptr, ...) with the object pointer as a separate arg. Next step: fix the three compile errors first, compile once, and read the first mismatch in the case 0 prologue (the function-pointer call through *(0x1A0) with 0x64 offset). The saved best under ido-5.3 (26927) is not a match.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822271.946827,
-  "score_before": 26942,
-  "score_after": 26942
  },
  {
   "function": "updateVehicleBounds",
@@ -53826,15 +53802,6 @@
   "score_after": 5882
  },
  {
-  "function": "func_802DDB80",
-  "text": "Not matched; session context nearly used. Only a stub was compiled (ignore score 54290). Target is 546 insns, frame 0x108, switch on D_8032AA80 (7 remapped to 0xC) and on arg1 (cases 0..12). Saved draft (score 26236) has the structure: spF4 = (D_8032AA80 == 0xC) flag, case 0 / 11 / 1..8 / 9 / 10 (math_mtx4Identity + func_802CF768/808 + copy_matrix) / 12 / default. Draft compile errors to fix first: temp_v1_3 typed u8* from a void* field, temp_a0 = arg0 + 0x604 needs f32*/u8* cast, and func_802CF808 is called with arg2 (an f32) where a pointer is needed (arg2 should be passed as a float value). Next step: fix those declarations, then match the prologue frame (0x108) and the switch dispatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849664.4709098,
-  "score_before": 26942,
-  "score_after": 26942,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:046c1c0c8a2c664dcfdfd4596776551131d9be8df9871ff1214f86cfbecd1108"
- },
- {
   "function": "updateVehicleBounds",
   "text": "Not matched; session context nearly used. Only a stub was compiled (ignore score 55872; saved best 11307 remains the starting point, use get_candidate(base=saved_best)). Target is 562 insns, frame 0xD8, saves s0 (arg0 copy at 0x18), ra at 0x1C, args a1/a2 spilled at 0xDC/0xE0. Saved draft has a do{...}while(0) flag block with undeclared locals (unset_f0, spC4, spC8 used before set) and `spC8 = temp_t7 == 0` inside a condition; the frame in saved draft is 0xE8 vs target 0xD8. Next step: fix undeclared locals and frame size first, then the vtable-call register (target uses a3 for lw $a3,0xd8($v1)).",
   "by": "api-claude-haiku-5-5-20",
@@ -58921,14 +58888,6 @@
   "score_after": 5882
  },
  {
-  "function": "func_802DDB80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I did not compile the saved draft, so there is no measured diff. Structure from the draft: spF4 = (D_8032AA80 == 0xC); arg1 is remapped to 0xC when D_8032AA80 == 7; switch(arg1) over 0..12 with a shared tail in case 9 and case 12. Known compile errors to fix before measuring: temp_v1_3 is declared u8* but assigned from an M2C_UNK** field read (declare it void* or s32*); temp_a0 = arg0 + 0x604 needs a u8* (or f32*) cast; and func_802CF808 takes f32* and f32, so pass sp24 and arg2 without the u8* cast. Next step: fix those three type errors with compile_patch, then compile_and_diff, and check the switch(arg1) jump-table shape against the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866141.6657221,
-  "score_before": 26236,
-  "score_after": 26236
- },
- {
   "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I did not compile this draft, so there is no measured diff. The draft has known problems: unset_f0, spC4 and spC8 are used before they are set; the do{...}while(0) flag block assigns spC8 inside a condition; and the target has 562 insns with frame 0xD8. Start from get_candidate(base=saved_best), score 11307, not from this draft. Structure: spD7 = func_802D26F0(obj+0xC); a flag block for D_8032AA80 == 3 / 0xD; a do{...}while(0) block that calls func_802AEE00 and func_80319220 under D_80327BB4 == 1; a vtable-call tail; and a final branch to func_802E327C when obj+0x1D != 0. Next step: from saved_best, declare spC4/spC8/unset_f0 properly, then compile_and_diff and look at the first mismatch in the flag block.",
   "by": "api-claude-haiku-5-5-20",
@@ -63433,14 +63392,6 @@
   "created_at": 1796877222.02962,
   "score_before": 5882,
   "score_after": 5882
- },
- {
-  "function": "func_802DDB80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. The current C (rev 845103d0588e90c93ce0) is an m2c draft: switch on arg1 (cases 0..12, shared tail in case 9/12), target 546 insns, frame 0x108, with D_8032AA80 == 7 remapping arg1 to 0xC. Known compile errors: `temp_v1_3` declared u8* but assigned from a pointer field; `temp_a0 = arg0 + 0x604` pointer type; `func_802CF808((u8 *) sp24, ((u8 *)(arg2)))` casts a float to pointer, so the arg2 float should be passed directly. Next step: fix these three errors, compile once, then check the frame (0x108) and the case 10 matrix stack slots.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877227.942882,
-  "score_before": 26236,
-  "score_after": 26236
  },
  {
   "function": "updateVehicleBounds",
@@ -87032,15 +86983,6 @@
   "score_after": 5882
  },
  {
-  "function": "func_802DDB80",
-  "text": "Not matched. Fixed two compile errors in the m2c draft (temp_v1_3 cast to u8*, func_802CF808(sp24, arg2)); the candidate now compiles at revision 0c60938f0edffa1470cd, score 26236 (target 546 insns, candidate 638). Main differences: frame is 0x108 in target vs 0xE8 in candidate, so the locals/spill area is too small (target spills a2 at 0x110, s0 at 0x18); the switch/case structure is not yet aligned; the float constants D_80343BC0..D_80343BD8 are defined in the unit with different bytes (linker data-diff), so treat them as extern-only and check their real values. Also m2c_bits is not a known symbol; rename or declare it. Next step: enlarge the local frame to 0x108 (add the missing 0x4x-sized locals, e.g. a u8 array or additional spill slots) and recheck the first differing row before touching the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080106.874772,
-  "score_before": 26942,
-  "score_after": 26236,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:046c1c0c8a2c664dcfdfd4596776551131d9be8df9871ff1214f86cfbecd1108"
- },
- {
   "function": "updateVehicleBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim, no compile run. Start from saved_best (score 11307), not the m2c draft. The draft has unset reads: unset_f0 (f0 result of func_8022AA40, a void stub, so check its real signature), spC4 and spC8 read before being set; a do{...}while(0) block assigns spC8 inside a condition. Replace M2C_FIELD with s8* casts and fix the locals before judging. Next step: compile saved_best once, then fix the frame size and the float-compare order at the top (D_80343E20..E58 constants) before touching the call sequence.",
   "by": "api-claude-haiku-5-5-20",
@@ -102346,14 +102288,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b383810382c2a50334cab21002af7c3ee5ce68034ecfb5600a3954b464c9d04f"
  },
  {
-  "function": "func_802DDB80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched, and not worked this claim. The inherited m2c draft compiles after the two fixes in the handoff (score 26236, rev 0c60938f0edf) but is far off: target frame 0x108, candidate 0xE8; the target spills a2 at 0x110 and s0 at 0x18. Next step: fix the frame first by enlarging the local area so the spill slots match (a2 at 0x110, s0 at 0x18), then rebuild the switch on arg1 from get_assembly. Verify the D_8032AA80==7 remap before tuning cases.",
-  "by": "claude-haiku-61",
-  "created_at": 1797290322.439119,
-  "score_before": 26236,
-  "score_after": 26236
- },
- {
   "function": "updateVehicleBounds",
   "text": "Not compiled this session. The inherited candidate (4b18287ac3877f533572) does not compile as written: spC4, unset_f0, spC8 and temp_t7 are read before being set, and the do{...}while(0) wrapper around the flag block should be removed. Start from get_candidate(base=\"saved_best\") (score 10979 historically), not from this draft. Frame must be reduced from 0xe8 to 0xd8. Vtable call register differs (target uses a3 for lw $a3,0xd8($v1)).",
   "by": "claude-haiku-61",
@@ -110061,14 +109995,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b383810382c2a50334cab21002af7c3ee5ce68034ecfb5600a3954b464c9d04f"
  },
  {
-  "function": "func_802DDB80",
-  "text": "Not matched; the draft cannot be made to compile by small patches in this session. Each patch exposes another void*/u8* arithmetic error in the m2c shape (line 250: `M2C_FIELD(temp_v0_7,...)(M2C_FIELD(temp_v0_7, s16*, 0x10) + temp_v1_3, &sp8C)`; temp_a0 is f32* but assigned arg0 + 0x604). Frame 0x108, switch on arg1 0..12 with D_8032AA80 == 7 remapping arg1 to 0xC. Next step: rewrite with real struct types for arg0 (offsets 0xC, 0x10, 0x1A0, 0x27C, 0xE8, 0xF0, 0x604..0x658) before any measured compile; the m2c control flow is usable but its pointer types are not.",
-  "by": "claude-haiku-61",
-  "created_at": 1797392804.485095,
-  "score_before": 25801,
-  "score_after": 25801
- },
- {
   "function": "updateVehicleBounds",
   "text": "claude-haiku-61: Not matched. My rewrite (revision e7f9eab1c508a1b1b1c4) did not compile: I left a placeholder line in the else-if branch. Assembly facts gathered: frame 0xd8; arg1 spilled to 0xdc and arg2 to 0xe0; the vtable call at obj+0xd8 slot 0x14 (this = obj + s16@0x10) writes an output block at sp+0x94, and the floats at sp+0xc4 (spC4) and sp+0xc8 (spC8) come from it. func_8022AA40 is likely the source of unset_f0 (f32 return in $f0). The m2c draft's do{...}while(0) wrapper and the uninitialised reads (spC4, spC8, unset_f0, temp_t7) are wrong. Next step: rebuild from the asm, one branch at a time, starting with the first 60 instructions (up to .L802E45D8) and a correct spC4/spC8 declaration via a 12-float block.\nRewrote the body from the m2c shape with declared locals (sp94[12], spC4, spC8) and removed the do-while wrapper; the else-if branch had a placeholder and did not compile.\nCompile error at a placeholder line; no measured score.",
   "by": "claude-haiku-61",
@@ -114719,15 +114645,6 @@
   "score_before": 6887,
   "score_after": 5291,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b383810382c2a50334cab21002af7c3ee5ce68034ecfb5600a3954b464c9d04f"
- },
- {
-  "function": "func_802DDB80",
-  "text": "Not matched. Best 25751 (about 53%), from rev 444304091631e0b11d4b. Adding `s32 spFF0[6];` brought the frame to the target's 0x108. Still open: the data at D_80343BC0-D80343BDC doesn't match the ROM. Those constants are 0x3F490FDB-style floats in the draft, while the ROM has 0xC22A3D71, 0x3F73 3333, and so on. The `m2c_bits` and `m2c_fbits` helpers are not known symbols, and the M2C_BITS_F32 casts are wrong. The first mismatch is in the D_8032AA80 compare: the target uses $t6 and the candidate uses $v1, and the candidate's switch is laid out differently. Next step: give the float constants their real values, rename the m2c_bits helper to a real symbol, and recompile before changing the register order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407864.070902,
-  "score_before": 26236,
-  "score_after": 25751,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:046c1c0c8a2c664dcfdfd4596776551131d9be8df9871ff1214f86cfbecd1108"
  },
  {
   "function": "updateVehicleBounds",
@@ -134013,5 +133930,88 @@
   "score_before": 6172,
   "score_after": 6172,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
+ },
+ {
+  "function": "func_802DDB80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet by me; released to conserve session budget. The machine draft (saved C, revision c0437df584d609732f72) fails to compile as-is: cfe warnings/errors at the draft's temp_v1_3 (declared u8*, assigned from M2C_FIELD of void-pointer type: use M2C_UNK ** or void*), temp_a0 = arg0 + 0x604 (needs u8 *temp_a0 or f32 *via (f32 *)(arg0 + 0x604)), and line ~270 `func_802CF808(sp24, arg2)` where arg2 is f32 (cast issue: the draft passes arg2 as a pointer-style arg in some places, e.g. *(void **)&arg2). Fix those casts first, then compile_and_diff the whole function. Function is 2184 bytes with a 10+ case switch on var_a3 (cases 0..12, 11 and 12 special). Also the function 'func_802DDB80' has the ido-5.3 variant at 26927 (worse than 26942 own profile is also bad). Next step: fix the compile errors in the draft, then check the first mismatch (likely prologue/frame size and the switch jump table layout) with get_assembly(focus=\"mismatch:1\").",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659317.617488,
+  "score_before": 26942,
+  "score_after": 26942
+ },
+ {
+  "function": "func_802DDB80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. The draft fails to compile as-is: temp_v1_3 (declared u8*, assigned from a void-pointer field) and temp_a0 = arg0 + 0x604 (needs a u8* or f32* cast), and sp40 = func_802CF808((u8*)sp24, (u8*)arg2) is a cast of a float into a pointer; fix arg2 usage (it is an f32 parameter, pass it directly as f32) and the sp24 pointer type first. The function is a 12-case switch on arg1 (0..12) with calls to func_8022A0D0 (matrix/camera setup with f32 args) and func_802D0154 (f32 + bit-pattern constants M2C_BITS_F32(120/121/122)). Next step: clean up the types, compile once, then read the first mismatch in the switch dispatch (jump table vs compare chain).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797372.752772,
+  "score_before": 26942,
+  "score_after": 26942
+ },
+ {
+  "function": "func_802DDB80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released at the end of my context budget. The draft is a 2184-byte switch(var_a3) over 13 cases (0..12) in unit code_802BBCB4, with the switch driven by a spF4 flag (D_8032AA80 == 0xC) and a D_8032AA80 == 7 pre-remap. The draft's compile errors: `temp_v1_3` declared u8* but assigned from a void*-typed M2C_FIELD, `temp_a0 = arg0 + 0x604` (use u8 *), and `func_802CF808((u8*)sp24, (u8*)arg2)` where arg2 is an f32 (not a pointer). The `*(void **)&arg2` casts are the source of the arg2-as-pointer confusion: the target passes the f32 to func_8022A0D0 as a float, so declare the parameter as f32 and call func_8022A0D0(objptr, ...) with the object pointer as a separate arg. Next step: fix the three compile errors first, compile once, and read the first mismatch in the case 0 prologue (the function-pointer call through *(0x1A0) with 0x64 offset). The saved best under ido-5.3 (26927) is not a match.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822271.946827,
+  "score_before": 26942,
+  "score_after": 26942
+ },
+ {
+  "function": "func_802DDB80",
+  "text": "Not matched; session context nearly used. Only a stub was compiled (ignore score 54290). Target is 546 insns, frame 0x108, switch on D_8032AA80 (7 remapped to 0xC) and on arg1 (cases 0..12). Saved draft (score 26236) has the structure: spF4 = (D_8032AA80 == 0xC) flag, case 0 / 11 / 1..8 / 9 / 10 (math_mtx4Identity + func_802CF768/808 + copy_matrix) / 12 / default. Draft compile errors to fix first: temp_v1_3 typed u8* from a void* field, temp_a0 = arg0 + 0x604 needs f32*/u8* cast, and func_802CF808 is called with arg2 (an f32) where a pointer is needed (arg2 should be passed as a float value). Next step: fix those declarations, then match the prologue frame (0x108) and the switch dispatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849664.4709098,
+  "score_before": 26942,
+  "score_after": 26942,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:046c1c0c8a2c664dcfdfd4596776551131d9be8df9871ff1214f86cfbecd1108"
+ },
+ {
+  "function": "func_802DDB80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I did not compile the saved draft, so there is no measured diff. Structure from the draft: spF4 = (D_8032AA80 == 0xC); arg1 is remapped to 0xC when D_8032AA80 == 7; switch(arg1) over 0..12 with a shared tail in case 9 and case 12. Known compile errors to fix before measuring: temp_v1_3 is declared u8* but assigned from an M2C_UNK** field read (declare it void* or s32*); temp_a0 = arg0 + 0x604 needs a u8* (or f32*) cast; and func_802CF808 takes f32* and f32, so pass sp24 and arg2 without the u8* cast. Next step: fix those three type errors with compile_patch, then compile_and_diff, and check the switch(arg1) jump-table shape against the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866141.6657221,
+  "score_before": 26236,
+  "score_after": 26236
+ },
+ {
+  "function": "func_802DDB80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. The current C (rev 845103d0588e90c93ce0) is an m2c draft: switch on arg1 (cases 0..12, shared tail in case 9/12), target 546 insns, frame 0x108, with D_8032AA80 == 7 remapping arg1 to 0xC. Known compile errors: `temp_v1_3` declared u8* but assigned from a pointer field; `temp_a0 = arg0 + 0x604` pointer type; `func_802CF808((u8 *) sp24, ((u8 *)(arg2)))` casts a float to pointer, so the arg2 float should be passed directly. Next step: fix these three errors, compile once, then check the frame (0x108) and the case 10 matrix stack slots.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877227.942882,
+  "score_before": 26236,
+  "score_after": 26236
+ },
+ {
+  "function": "func_802DDB80",
+  "text": "Not matched. Fixed two compile errors in the m2c draft (temp_v1_3 cast to u8*, func_802CF808(sp24, arg2)); the candidate now compiles at revision 0c60938f0edffa1470cd, score 26236 (target 546 insns, candidate 638). Main differences: frame is 0x108 in target vs 0xE8 in candidate, so the locals/spill area is too small (target spills a2 at 0x110, s0 at 0x18); the switch/case structure is not yet aligned; the float constants D_80343BC0..D_80343BD8 are defined in the unit with different bytes (linker data-diff), so treat them as extern-only and check their real values. Also m2c_bits is not a known symbol; rename or declare it. Next step: enlarge the local frame to 0x108 (add the missing 0x4x-sized locals, e.g. a u8 array or additional spill slots) and recheck the first differing row before touching the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080106.874772,
+  "score_before": 26942,
+  "score_after": 26236,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:046c1c0c8a2c664dcfdfd4596776551131d9be8df9871ff1214f86cfbecd1108"
+ },
+ {
+  "function": "func_802DDB80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched, and not worked this claim. The inherited m2c draft compiles after the two fixes in the handoff (score 26236, rev 0c60938f0edf) but is far off: target frame 0x108, candidate 0xE8; the target spills a2 at 0x110 and s0 at 0x18. Next step: fix the frame first by enlarging the local area so the spill slots match (a2 at 0x110, s0 at 0x18), then rebuild the switch on arg1 from get_assembly. Verify the D_8032AA80==7 remap before tuning cases.",
+  "by": "claude-haiku-61",
+  "created_at": 1797290322.439119,
+  "score_before": 26236,
+  "score_after": 26236
+ },
+ {
+  "function": "func_802DDB80",
+  "text": "Not matched; the draft cannot be made to compile by small patches in this session. Each patch exposes another void*/u8* arithmetic error in the m2c shape (line 250: `M2C_FIELD(temp_v0_7,...)(M2C_FIELD(temp_v0_7, s16*, 0x10) + temp_v1_3, &sp8C)`; temp_a0 is f32* but assigned arg0 + 0x604). Frame 0x108, switch on arg1 0..12 with D_8032AA80 == 7 remapping arg1 to 0xC. Next step: rewrite with real struct types for arg0 (offsets 0xC, 0x10, 0x1A0, 0x27C, 0xE8, 0xF0, 0x604..0x658) before any measured compile; the m2c control flow is usable but its pointer types are not.",
+  "by": "claude-haiku-61",
+  "created_at": 1797392804.485095,
+  "score_before": 25801,
+  "score_after": 25801
+ },
+ {
+  "function": "func_802DDB80",
+  "text": "Not matched. Best 25751 (about 53%), from rev 444304091631e0b11d4b. Adding `s32 spFF0[6];` brought the frame to the target's 0x108. Still open: the data at D_80343BC0-D80343BDC doesn't match the ROM. Those constants are 0x3F490FDB-style floats in the draft, while the ROM has 0xC22A3D71, 0x3F73 3333, and so on. The `m2c_bits` and `m2c_fbits` helpers are not known symbols, and the M2C_BITS_F32 casts are wrong. The first mismatch is in the D_8032AA80 compare: the target uses $t6 and the candidate uses $v1, and the candidate's switch is laid out differently. Next step: give the float constants their real values, rename the m2c_bits helper to a real symbol, and recompile before changing the register order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407864.070902,
+  "score_before": 26236,
+  "score_after": 25751,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:046c1c0c8a2c664dcfdfd4596776551131d9be8df9871ff1214f86cfbecd1108"
  }
 ]
