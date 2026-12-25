@@ -7,8 +7,8 @@ s32 uvGfxStatePop();
 s32 uvGfxStateSetFlags(s32);
 s32 uvGfxStateClearFlags(s32);
 s32 func_8022D794(u16 *);
-s32 func_8022F490(u16 *, void *, u8, s32);
-s32 func_8022F7F4(u16 *, void *, u8, s32, f32, f32);
+s32 drawModelLodParts(u16 *, void *, u8, s32);
+s32 drawModelRotated(u16 *, void *, u8, s32, f32, f32);
 
 typedef struct {
     u8 unk0;
@@ -112,9 +112,9 @@ block_17:
                 gfxMatrixHandleCreate(entry->unk20);
                 slotIdx = entry->unk1;
                 if (slot->unk8[slotIdx].unk5 != 0) {
-                    func_8022F7F4(entry->unk14, slot, slotIdx, entry->unk8, entry->unkC, entry->unk10);
+                    drawModelRotated(entry->unk14, slot, slotIdx, entry->unk8, entry->unkC, entry->unk10);
                 } else {
-                    func_8022F490(entry->unk14, slot, slotIdx, entry->unk20);
+                    drawModelLodParts(entry->unk14, slot, slotIdx, entry->unk20);
                 }
                 gfxPopMatrix();
                 break;

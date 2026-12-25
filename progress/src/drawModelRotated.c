@@ -11,7 +11,10 @@ void queueMatrixCmd(Blk, u8);
 void gfxPopMatrix(void);
 f32 f32Sqrt(f32);
 
-void func_8022F7F4(ModelObj *obj, Model *model, u8 lodIndex, f32 dirX, f32 dirY, f32 size) {
+/* Draws a model LOD tree rotated by the direction (dirX, dirY) and scaled by size. Builds a 2x2 rotation
+ * into the object's fixed-point matrix, walks the nodes (skipping hidden ones and popping their children),
+ * queues each node's matrix and state display lists, then restores the four matrix entries it changed. */
+void drawModelRotated(ModelObj *obj, Model *model, u8 lodIndex, f32 dirX, f32 dirY, f32 size) {
     s32 i;
     s32 j;
     s32 depth;

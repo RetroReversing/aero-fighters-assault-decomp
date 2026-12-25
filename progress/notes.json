@@ -12103,7 +12103,7 @@
   "score_after": 9202
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (ending on low effort). Best saved score 11980 (own profile), 11780 under ido-5.3. The saved C fails with 'Unacceptable operand of +' at M2C_MEMCPY_ALIGNED(sp, M2C_FIELD(arg0, M2C_UNK **, 4) + (var_s4 << 6), 0x40): the macro argument is not a pointer expression. Fix: cast the field read to (s8 *) and add the offset explicitly. Also the 'int *__repair_home2 = &arg2;' hack and 'subroutine_arg0..3' locals are m2c artefacts; the call func_80222FE0 takes 5 args. Next step: clean those, compile, then read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796656503.603319,
@@ -12111,7 +12111,7 @@
   "score_after": 11780
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Draft is a sibling of func_8022F7F4 (same loop over 0x24-byte records, same func_802230E4 / func_80220C44 calls) and has the same artefacts: uninitialised var_s2 / spBC / spC0 / spC4, the subroutine_arg0..3 locals passed to func_80222FE0 (fix: pass real values), and an unknown 0x01040040 display-list write. Next step: initialise the float accumulators and var_s2 before use, pass real arguments to func_80222FE0, compile, then read the first mismatch. Compare with func_8022F7F4 once it matches.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796656510.3601768,
@@ -31634,7 +31634,7 @@
   "score_after": 9202
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: ending for context budget. Saved C (own profile 11980) fails to compile at line 147: M2C_MEMCPY_ALIGNED(sp, M2C_FIELD(arg0, M2C_UNK **, 4) + (var_s4 << 6), 0x40) has a non-pointer macro argument. Fix: replace with a typed struct copy, e.g. `*(Blk16 *)sp = *(Blk16 *)(((s8 *)*(void **)((s8 *)arg0 + 4)) + (var_s4 << 6))`, or the func_80228F38 by-value pattern used in func_80216BD8 (typedef struct {s32 w[16];} Blk16). Also drop the `__repair_home2` and `__repair_rows` goto hacks. Next step: compile the cleaned version, then read the first mismatch; the 0x40 block copy and subroutine_arg0..3 args to func_80222FE0 are the likely first differences.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796793743.0328178,
@@ -31642,7 +31642,7 @@
   "score_after": 11780
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "Not matched. Clean rewrite of m2c draft (struct-copy of 0x40-byte blocks via Blk64 typedef, s2/s1/s7 pointer logic) scores 9259 (saved best 8881 from draft). Control flow looks right: outer loop over count (u8 at s7+4) with entries of 0x24 bytes; block for m7&2 with s4<count-1 loops s2=(m6-m2A) times calling func_802230E4 decrementing s3; main path does display-list write or copy+func_80222FE0, then float accumulate (arg3 +0x30/34/38) and func_802219B8. Main blocker: STACK FRAME. Target frame is 0xE8 (ra@0x74, s0-s7/fp@0x50-0x70, a2/a3 spilled at 0xF0/0xF4), candidate is 0x100 with ra at 0x44. Target's 5-arg call stores the 5th arg (1) at 0x40($sp) and loads a0-a3 from 0..0xC, which suggests the 0x40-byte copy buffer sits at sp+0 and is passed as first 4 words; this does not match a plain 5-arg call prototype (IDO would use 0x10). Unresolved how the 0x40 slot arises. Next step: find how other callers of func_80222FE0 pass 5 args (get_callers) to see whether the 5th arg lives at 0x40 (maybe a 5-arg prototype with a struct/array param), then fix frame before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796793848.0484722,
@@ -41013,7 +41013,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fd071526e01e3d08db724911f5762392a808fa7cb3f58810ba438d1d74892527"
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Draft fails at line 147: M2C_MEMCPY_ALIGNED(sp, M2C_FIELD(arg0, M2C_UNK **, 4) + (var_s4 << 6), 0x40) (non-pointer macro arg; M2C_MEMCPY_ALIGNED is also not a known symbol). Fix: replace with an explicit u32 word-copy loop or a typed struct copy from `(s8 *)*(void **)((s8 *)arg0 + 4) + (var_s4 << 6)` into `sp + 8` (note the target's local buffer is at sp+8, 0x40 bytes). Frame target is 0x?? - check against get_assembly prologue after compiling. Also the draft's `int *__repair_home2 = &arg2;` hack should be removed once the function compiles (arg2 is used as a plain s32 `(arg2 & 0xFF)`). Next step: compile the clean version, then fix the stack layout and register order.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796819021.175183,
@@ -41021,7 +41021,7 @@
   "score_after": 11780
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for context budget. Draft still has M2C_MEMCPY_ALIGNED (unknown symbol, non-pointer arg for the first copy) and uninitialised spBC/spC0/spC4 accumulators (should start from the arg3 vector or be zeroed as the original does), plus subroutine_arg0..3 passed to func_80222FE0 without values. Fix the memcpy with a plain 16-word copy loop, then compile and read the first mismatch. Sibling of func_8022F7F4 (same loop shape): solve one, reuse the approach for the other.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796819038.1051252,
@@ -52749,7 +52749,7 @@
   "score_after": 9202
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context nearly used. Handoff: the m2c draft (own-profile score 11980) fails to compile at the M2C_MEMCPY_ALIGNED line (non-pointer macro arg; the symbol is unknown) and has a `__repair_home2` hack. Next step: replace the memcpy with a typed 64-byte copy from `*(s8 **)((s8 *)arg0 + 4) + (var_s4 << 6)` into sp, drop the repair hacks, and compile to read the first mismatch. Its sibling func_80206D04/func_80216BD8 share the same loop-over-0x24-records pattern.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796847663.1219609,
@@ -52757,7 +52757,7 @@
   "score_after": 11780
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session context nearly used. Handoff: the draft (saved 8881; a clean Blk64 rewrite scored 9259 on the other sibling) still has M2C_MEMCPY_ALIGNED (unknown symbol), uninitialised spBC/spC0/spC4 accumulators, and subroutine_arg0..3 passed without values. Next step: replace the memcpy with a typed 64-byte struct copy, initialise the accumulators, and compile to read the first mismatch. Same loop-over-0x24-records shape as func_8022F7F4 and func_802281A4; share fixes between them.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796847670.934978,
@@ -57907,7 +57907,7 @@
   "score_after": 9202
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled. Draft at revision cafabdacd3e3ecc9d53b fails on M2C_MEMCPY_ALIGNED (unknown symbol, non-pointer arg). Next step: replace the memcpy with a typed 16-word u32 copy from `*(s8 **)((s8 *)arg0 + 4) + (var_s4 << 6)` into sp, then remove the __repair_home2 hack and the u8 sp[256] frame (target frame is smaller); then compile and compare.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796861987.5476859,
@@ -57915,7 +57915,7 @@
   "score_after": 11780
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used); nothing compiled. Draft at revision 96026c357277c7c5901c still has M2C_MEMCPY_ALIGNED (unknown symbol), uninitialised spBC/spC0/spC4 accumulators, and subroutine_arg0..3 passed without values. Next step: replace the memcpy with a typed 64-byte copy into sp, initialise the accumulators from the arg3 vector as the original does, then compile and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796862025.9904761,
@@ -62225,7 +62225,7 @@
   "score_after": 1996
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget used up, nothing compiled. The m2c draft fails at M2C_MEMCPY_ALIGNED (unknown symbol, and a non-pointer macro argument). Next step: replace the memcpy with a typed 16-word u32 copy from `*(s8 **)((s8 *)arg0 + 4) + (var_s4 << 6)` into sp, remove the __repair_home2 hack, then compare the frame with the target. The ido-5.3 profile scores 11780 on the same C (try_compiler with the ido-5.3 flags).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796874397.416657,
@@ -62233,7 +62233,7 @@
   "score_after": 11780
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget used up, nothing compiled. The draft still has M2C_MEMCPY_ALIGNED (unknown symbol), uninitialised spBC/spC0/spC4 accumulators, and subroutine_arg0..3 passed without values. Next step: replace the memcpy with a typed 64-byte struct copy into sp, initialise the accumulators, and make the arg setup explicit. The sibling clean Blk64 rewrite scored 9259 (see the earlier handoff).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796874409.636231,
@@ -62732,7 +62732,7 @@
   "score_after": 4786
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used. Start from the saved best (score 8881 per the brief; 9259 in the explicit trials). The draft still has M2C_MEMCPY_ALIGNED, uninitialised spBC/spC0/spC4 accumulators, and subroutine_arg0..3 with no values. Next step: replace the memcpy with a typed 64-byte copy into sp, initialise the accumulators to 0.0f, and make the subroutine_arg setup explicit before compiling once.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796875471.737066,
@@ -63061,7 +63061,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget nearly used, nothing compiled. Start from saved_best (score 8881 per brief; 9259 in explicit trials). The draft still has M2C_MEMCPY_ALIGNED (unknown symbol), uninitialised spBC/spC0/spC4 accumulators, and subroutine_arg0..3 passed without values. Next step: replace the memcpy with a typed 64-byte struct copy into sp, initialise the accumulators to 0, and make the func_80222FE0 argument setup explicit.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796876408.601345,
@@ -65092,7 +65092,7 @@
   "score_after": 9202
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: ending on session capacity. Start from saved best (score 8881 per brief; 9259 in explicit trials). The draft still has M2C_MEMCPY_ALIGNED (unknown symbol), uninitialised spBC/spC0/spC4 accumulators, and subroutine_arg0..3 passed without values. Next step: replace the memcpy with a typed 64-byte copy into sp, initialise the accumulators, and set the frame before the loop structure.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796953998.818763,
@@ -65465,7 +65465,7 @@
   "score_after": 9202
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget is nearly used, so I did not compile. The saved candidate (96026c357277c7c5901c) still contains M2C_MEMCPY_ALIGNED (unknown symbol), uninitialised spBC/spC0/spC4 accumulators and subroutine_arg0..3 passed without values, so it cannot match as-is. The asm is an 868-byte nested loop over a 0x24-stride record array (s7 = arg1->m8 + (arg2&0xFF)*8), with a bitmask test on arg0->m1C, a DMA-like 0x40 copy into sp, and calls to func_802230E4 in loops. Next step: replace the memcpy with a typed 64-byte copy (for example a u8 sp[256] copy loop or two s32 copies), declare the accumulators and the four subroutine args explicitly from the caller's arg2/arg3 values, then compile_and_diff and fix the loop shape using the mismatch view.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796955954.286067,
@@ -65732,7 +65732,7 @@
   "score_after": 9192
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used), no compile. Draft cannot compile as is: M2C_MEMCPY_ALIGNED unknown (replace with a typed 16-word copy), spBC/spC0/spC4 accumulators and subroutine_arg0..3 are uninitialised, and sp8C is untyped. Best known: saved 8881 / explicit trial 9259 (rev 96026c357277c7c5901c). Next step: replace the memcpy with a plain copy, initialise or remove the uninitialised args, and compile_and_diff to find the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796957188.3239832,
@@ -71294,7 +71294,7 @@
   "score_after": 9192
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, ending). The m2c draft fails cfe at M2C_MEMCPY_ALIGNED (unknown macro, non-pointer operand). Saved best scores 11780 under ido-5.3 profile, 11980 under ido-7.1. Next step: replace the memcpy with a typed 16-word u32 copy from `*(s8 **)((s8 *)arg0 + 4) + (var_s4 << 6)` into sp, remove the __repair_home2 hack, then compile once and compare the frame size.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797012456.402909,
@@ -71302,7 +71302,7 @@
   "score_after": 11780
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget, stopping). The draft cannot compile: M2C_MEMCPY_ALIGNED is unknown (replace with a typed 16-word copy), spBC/spC0/spC4 accumulators are uninitialised, and subroutine_arg0..3 are passed without values. Best known: saved 8881, explicit trial 9259 (rev 96026c357277c7c5901c). Next step: replace the memcpy with typed u32 copies, initialise the accumulators and the subroutine args, compile once, then check the frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797012504.9840682,
@@ -75634,7 +75634,7 @@
   "score_after": 9192
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; stopping). The m2c draft fails cfe at M2C_MEMCPY_ALIGNED (unknown macro, non-pointer operand) and the __repair_home2/__repair_rows hacks are not valid C to keep. Saved best 11780 (ido-5.3) / 11980 (ido-7.1). Next step: replace the memcpy with a typed 16-word u32 copy from *(s8 **)((s8 *)arg0 + 4) + (var_s4 << 6) into sp, drop __repair_home2 and the goto-based loop, then compare the frame size and first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797028030.619832,
@@ -75642,7 +75642,7 @@
   "score_after": 11780
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget; stopping). The draft cannot compile: M2C_MEMCPY_ALIGNED is unknown (replace with a typed 16-word copy), spBC/spC0/spC4 accumulators and subroutine_arg0..3 are uninitialised, sp8C is untyped, and var_s2 is read before it is set on one path. Best known: saved 8881, explicit trial 9259 (rev 96026c357277c7c5901c). Next step: replace the memcpy calls with typed u32 copies from arg0->m4 + (var_s4 << 6), initialise the accumulators, then compile for a real score.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797028045.9439812,
@@ -77407,7 +77407,7 @@
   "score_after": 9192
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: low effort budget, ending session. The m2c draft fails cfe at M2C_MEMCPY_ALIGNED and the __repair_home2/__repair_rows hacks are not valid to keep. Saved best 11780 (ido-5.3) / 11980 (ido-7.1). Next step: replace the memcpy with a typed 16-word u32 copy from *(s8 **)((s8 *)arg0 + 4) + (var_s4 << 6) into sp, remove the repair hacks, then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797032693.944719,
@@ -77415,7 +77415,7 @@
   "score_after": 11780
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: low effort budget, ending session. The draft cannot compile: M2C_MEMCPY_ALIGNED is unknown (use a typed 16-word copy), the spBC/spC0/spC4 accumulators are uninitialised, subroutine_arg0..3 have no values, sp8C is untyped, and var_s2 is read before it is set on one path. Best known: saved 8881, explicit trial 9259 (rev 96026c357277c7c5901c). Next step: replace the memcpy with a typed copy, initialise the accumulators from the source, then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797032705.460592,
@@ -82489,7 +82489,7 @@
   "score_after": 12808
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session; no compile on this claim. Start from saved_best (8881; draft at b23d83eccd0d0c8e43bd). Draft issues: M2C_MEMCPY_ALIGNED is an unknown symbol (replace with a typed copy into sp, e.g. a loop of s32 copies of 0x40 bytes), spBC/spC0/spC4 accumulators are used before init, subroutine_arg0..3 are passed without values (the target passes them as a0-a3 of func_80222FE0 from the caller's args), and var_s2 is read in the first condition before assignment. Next step: fix those four issues in order, then compare the frame (draft has u8 sp[256] vs target smaller).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797043593.056471,
@@ -82545,7 +82545,7 @@
   "score_after": 665
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best saved score is 11780 under ido-5.3 (11980 under ido-7.1). The current candidate 285c933aea6c58e2e76f is the raw m2c draft, which fails cfe at M2C_MEMCPY_ALIGNED (unknown macro, non-pointer operand). Its __repair_home2 and __repair_rows hacks are not valid C to keep. I did not compile in this claim. Next step: replace the M2C_MEMCPY_ALIGNED call with a typed copy of 16 u32 words from *(s8 **)((s8 *)arg0 + 4) + (var_s4 << 6) into sp (declare sp as u32 sp[16] if the frame allows), then drop the repair hacks and keep the loops as plain C. Check the frame size against the target before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797043649.2245078,
@@ -82770,7 +82770,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Reviewed the saved draft and target asm (238 lines). The draft is not compilable as-is: M2C_MEMCPY_ALIGNED is unknown (two uses: a 0x40 copy into sp and a 0x3C copy into sp+8), subroutine_arg0..3 are used uninitialised, spBC/spC0/spC4 accumulate before init. The target loop body reads arg0+0x1C as a bitmask with sllv on s4 and branches via bnel, which the draft's goto/var_s2 form only approximates. Next step: replace the memcpy calls with a plain typed copy loop (or sp-indexed s32 stores), set subroutine_arg0..3 from the 0x40-byte record, zero spBC/spC0/spC4 before the loop, then compile once and check the first mismatch with mismatch:0.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797044547.569538,
@@ -82778,7 +82778,7 @@
   "score_after": 8741
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile on this claim. Current candidate 71f18ce4d287 is the raw m2c draft and fails cfe at M2C_MEMCPY_ALIGNED (unknown macro, 'Unacceptable operand of +'). It also carries the invalid __repair_home2 hack and the func_8022AA40 / f32 argument signature, which need checking against the asm. Next step: replace the memcpy with a typed 16-word u32 copy from *(s8 **)((s8 *)arg0 + 4) + (var_s4 << 6) into sp, remove __repair_home2 and use the plain arg2 & 0xFF index, then compile once and read mismatch:0.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797044554.112221,
@@ -82886,7 +82886,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:2c6226e93dfc8bdcc00fdafa582ce43b541b1fd5af9797e028359f4d67714e94"
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: ending this session on capacity. Current candidate 71f18ce4d287 is the raw m2c draft and fails cfe at M2C_MEMCPY_ALIGNED (unknown macro; the operand is an arithmetic expression on a pointer). Also carries invalid __repair_home2 hack. Next step: replace M2C_MEMCPY_ALIGNED(sp, base + (var_s4<<6), 0x40) with a plain memcpy-equivalent (e.g. a loop copy or a struct copy of 0x40 bytes), remove __repair_home2, then compile once to get a real baseline score before deciding.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797045542.087023,
@@ -82894,7 +82894,7 @@
   "score_after": 9670
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: ending this session on capacity, no compile on this claim. The draft needs cleanup before it can compile: M2C_MEMCPY_ALIGNED is unknown (two uses: 0x40 copy into sp, 0x3C copy into sp+8); spBC/spC0/spC4 accumulate before init; subroutine_arg0..3 and sp8C are used uninitialised; var_s2 is read before assignment on one path. Next step: define the two copies as explicit s32 word loops (or a struct copy), initialise the accumulators and the subroutine args from the target, then compile once for a real baseline.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797045546.450125,
@@ -101240,7 +101240,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fd071526e01e3d08db724911f5762392a808fa7cb3f58810ba438d1d74892527"
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "Not matched. Best is rev 80ee0cfc8cb9d3980888 (score 6859, 67.9%). Stopping here: the remaining diff is frame layout (target frame 0xe8, mine 0xf0), and two declaration-order tries gave no change, so I cannot get closer without a new idea. Changes that helped: passing the copied buffer's words to the call, func_80222FE0(sp.w[0], sp.w[1], sp.w[2], sp.w[3], 1), took it from 7429 to 6859. Dead sp78 removal had no effect. The target copies arg0->m4 + (i<<6) into a 0x40 buffer at sp+0, keeps the four s32 saves (sp98/spA0/spB8/spC0) at 0x98..0xC0, and holds arg0's m4 pointer in $fp; mine uses $v0 and puts the buffer high (0xb0..), so spills land at 0xe0..0xec. Next step: find a local order or padding that puts the copy at sp+0 and the saves at 0x98.\nBuf64 copy passed as words to func_80222FE0; buffer declaration moved to end of locals.\n6859 (from 7429); declaration move gave no change, frame still 0xf0 vs 0xe8.",
   "by": "claude-haiku-61",
   "created_at": 1797282379.7811468,
@@ -101249,7 +101249,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85cb8ab9d69205abfe35ebc38ba0d18ba292b3990730bede81a16b8a55e91573"
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "Not matched, and I am stopping this claim now: my clean rewrite (rev 07012d551d2b33ec3010, 12064) is worse than the saved best (8741), and the remaining gap is the frame layout (0x108 vs 0xe8), which I could not close with the local-order changes I tried. Next agent: start from the saved best, apply the Buf64-words call change from func_8022F7F4 (func_80222FE0(sp.w[0], sp.w[1], sp.w[2], sp.w[3], 1)), then fix the 0xe8 frame before registers.\nClean rewrite with Buf64 copy passed as words to func_80222FE0 and f32 spBC/spC0/spC4.\n12064 (worse than saved best 8741); frame 0x108 vs target 0xe8.",
   "by": "claude-haiku-61",
   "created_at": 1797282395.1730518,
@@ -109146,7 +109146,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fd071526e01e3d08db724911f5762392a808fa7cb3f58810ba438d1d74892527"
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best candidate rev 80ee0cfc8cb9d3980888, score 6859 (67.9%), not matched. Passing the copied buffer's words to func_80222FE0(sp.w[0..3], 1) helped (7429 -> 6859). Remaining diff is frame layout: target frame 0xe8, candidate 0xf0. Two declaration-order changes had no effect. Next step: the 64-byte Buf64 copy from the arg0 pointer is probably a plain struct copy rather than word-by-word, so try `sp = *(Buf64 *)...` as a whole struct (see proposal #51539607589) and check whether the frame drops by 8. Also the earlier m2c draft fails to compile at M2C_MEMCPY_ALIGNED, so use plain memcpy only if the symbol resolves.",
   "by": "claude-haiku-61",
   "created_at": 1797388699.457727,
@@ -109154,7 +109154,7 @@
   "score_after": 6859
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "Not matched. Compiled once: the candidate revision dc8307df91f233981fdf is an accidental 21-instruction placeholder stub (score 20936), not a real attempt; ignore it and start from the saved best (8741, rev b23d83eccd0d0c8e43bd). The saved-best draft still does not compile: M2C_MEMCPY_ALIGNED is undefined (0x40-byte copy into sp, 0x3C-byte copy into sp+8), subroutine_arg0..3 are read uninitialised, and spBC/spC0/spC4 accumulate before init. Target frame is 0xe8 (addiu sp,-0xe8; saves ra at 0x74, fp at 0x70, s7 at 0x6c ... s0 at 0x50; a2 spilled at 0xf0, a3 at 0xf4). Next step: fix the compile errors by defining the two copies as explicit word-copy loops over sp, then compile once and read the first mismatch.",
   "by": "claude-haiku-61",
   "created_at": 1797388742.893477,
@@ -113894,7 +113894,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fd071526e01e3d08db724911f5762392a808fa7cb3f58810ba438d1d74892527"
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "Best stays 6859 at rev 80ee0cfc8cb9d3980888. Tried: try_local_repairs (i/i_b loop counter, dropping the func_8022AA40 arg): no gain or worse (7004, 7254). Declaration reorder (f32 sp78 and the four s32 scalars first, then Buf64 sp; rev c46e88f7785c85dfc0f0): still 6859. Layout reading from the target: the Buf64 copy lives at sp+0 (target loads `lw $a0,($sp)`, `lw $a1,4($sp)`, `lw $a2,8($sp)` for the call args), with saves at 0x70..0x78 and the scalars sp98/spA0/spB8 at 0x98/0xA0/0xB8. Ours puts Buf64 at 0x9c and the scalars at 0xdc..0xe8, so the struct and scalars are in the wrong place. Next step: find a declaration or use order that moves Buf64 to the bottom (sp+0). Try making the struct the only big local, and spill the scalars through a named struct or a second Buf64-sized local so IDO places them above, not below.",
   "by": "claude-haiku-61",
   "created_at": 1797404537.885208,
@@ -113903,7 +113903,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:85cb8ab9d69205abfe35ebc38ba0d18ba292b3990730bede81a16b8a55e91573"
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked. The machine draft does not compile (M2C_MEMCPY_ALIGNED undefined, subroutine_arg0..3 uninitialised, u8 sp[256] frame). Start from the saved best (8741, rev b23d83eccd0d0c8e43bd), not the draft. Likely fix, borrowed from func_8022F7F4 and func_802175F4: the 0x40-byte copy into sp is a Buf64 struct assignment, `Buf64 sp; sp = *(Buf64 *)(...)`, and the call passes sp.w[0..3]. Frame layout (0x108 vs 0xe8 in the saved notes) is the main open issue.",
   "by": "claude-haiku-61",
   "created_at": 1797404545.633788,
@@ -116531,7 +116531,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fd071526e01e3d08db724911f5762392a808fa7cb3f58810ba438d1d74892527"
  },
  {
-  "function": "func_8022F7F4",
+  "function": "drawModelRotated",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61, low effort session. Did not compile this claim; carried the handoff's candidate forward. Best stays 6859 at rev 80ee0cfc8cb9d3980888. Cannot get closer this session without a focused frame-layout pass. Remaining blocker is frame size: target 0xe8 vs candidate 0xf0 (0x8 surplus). Next step: shrink the frame by 8 bytes (for example, drop one of the s32 scalars spA0/spB8/spC0/sp98 or merge them into the Buf64 copy), then re-diff the saved-register order before touching register assignment. The draft's M2C_MEMCPY_ALIGNED line is a compile error; use the clean Buf64 copy from the candidate.",
   "by": "claude-haiku-61",
   "created_at": 1797413323.053031,
@@ -116539,7 +116539,7 @@
   "score_after": 6859
  },
  {
-  "function": "func_8022F490",
+  "function": "drawModelLodParts",
   "text": "Not matched. Best so far is the saved 8741 (rev b23d83eccd0d0c8e43bd, the m2c draft that doesn't compile). A full-body rewrite I compiled (rev c23809b38c78caa80ad9, Buf64 sp, struct copies, control flow from the draft) scores 8931 (58.8%). Frame is 0x108 there vs target 0xe8. Shrinking sp8C[12]->[8] made the frame 0xf8, so the frame is not driven by that array. Stub attempts scored 21300 and are useless. Next step: find what sets the 0x20-0xe8 frame difference (the target saves ra at 0x74 and fp at 0x70, so its locals sit lower; try moving the Buf64 copy into a 0x40 local directly, not via sp8C) before touching registers.",
   "by": "claude-haiku-61",
   "created_at": 1797413362.692598,

@@ -21,8 +21,8 @@ s32 allPointsAbovePlane(void *, f32, f32, f32, f32);      /* extern */
 M2C_UNK rotateVec2ByQuarterTurns(s16, f32 *, f32 *);           /* extern */
 f32 f32Sqrt(f32);                             /* extern */
 s32 findThresholdIndex(void *, f32);                     /* extern */
-M2C_UNK func_8022F490(void *, void *, s32, void *); /* extern */
-M2C_UNK func_8022F7F4(void *, void *, s32, f32, f32, f32); /* extern */
+M2C_UNK drawModelLodParts(void *, void *, s32, void *); /* extern */
+M2C_UNK drawModelRotated(void *, void *, s32, f32, f32, f32); /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern void *chanState;
 extern s32 gSobjDrawOverflowWarnPending;
@@ -138,11 +138,11 @@ void func_8022EFE0(u8 *arg0_in, void *arg1, u16 arg2, u16 arg3, s32 arg4) {
                 }
                 else if (M2C_FIELD((M2C_FIELD(temp_s1, s32 *, 8) + (temp_s2 * 8)), u8 *, 5) != 0)
                 {
-                  func_8022F7F4(temp_s0_2, temp_s1, temp_s2 & 0xFF, temp_fs1, temp_fs2, temp_fs3);
+                  drawModelRotated(temp_s0_2, temp_s1, temp_s2 & 0xFF, temp_fs1, temp_fs2, temp_fs3);
                 }
                 else
                 {
-                  func_8022F490(temp_s0_2, temp_s1, temp_s2 & 0xFF, arg1);
+                  drawModelLodParts(temp_s0_2, temp_s1, temp_s2 & 0xFF, arg1);
                 }
               }
             }
