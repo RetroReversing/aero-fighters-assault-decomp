@@ -13,6 +13,7 @@ typedef struct {
     s32 path;
 } StagePath;
 
+extern "C" {
 void uvDobjSetModel(s32, s32);
 void getEntityPartMatrix(s32, s32, f32 *);
 void uvDobjSetFlags(s32, s32);
@@ -21,6 +22,8 @@ s32 claimFreeSlot(void);
 void spathAddPoint(s32, void *);
 void math_mtx4Identity(f32 *);
 extern PathTable D_80326D78;
+void func_802C9108(StagePath *arg0);
+}
 
 void func_802C9108(StagePath *arg0) {
     s32 i;
