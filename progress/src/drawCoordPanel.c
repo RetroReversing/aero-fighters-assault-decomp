@@ -5,7 +5,7 @@ s16 geomVtxRecAppend(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void uvVtxSavePos(void);
 void uvVtxEndPoly(void);
 void uvGfxStateClearFlags(s32);
-void func_8028F368(void *);
+void drawRadarPanel(void *);
 s32 textCenteredX(char *, s32, s32);
 extern char *sCoordTitles[];
 extern char *sCoordValuesA[];
@@ -42,6 +42,6 @@ extern u8 sGameMode;
     drawTextAt(0xEB, 0x82, sCoordValuesB[modeIdx]);
     if ((*(u8 *)((char *)(panel) + 0x30A)) != 0) {
         uvGfxStateClearFlags(0x400000);
-        func_8028F368(panel);
+        drawRadarPanel(panel);
     }
 }

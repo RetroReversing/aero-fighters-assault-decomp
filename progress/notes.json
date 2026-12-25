@@ -13013,7 +13013,7 @@
   "score_after": 7775
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "Best 8126 (81.6%), same source (revision 32df671cb862f694f5b1). Remaining differences: frame is 0xF8 vs target 0x88 (stack layout, 51 stack rows), and float-to-int conversions are reordered: target computes `mul.s $f18,$f0,$f10; trunc.w.s $f4,$f18; mfc1 $v0,$f4` (uses $v0 for var_v0, and bnez on slti) while mine uses $v1. The sp6C[4] float array and the many sp50/sp58/sp5C spill temps inflate the frame; the target likely has far fewer live float temps (try dropping the sp6C array in favour of scalar locals, and reuse temps for the 0x58/0x82 coordinates). Next step: reduce locals to reach frame 0x88 first, then fix the var_v0 register and the bnez/bnel form of the >=0x41 clamp.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796658829.655895,
@@ -32543,7 +32543,7 @@
   "score_after": 4100
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping on the low effort budget. The handoff reports best 7112 (revision 32df671cb862f694f5b1 is the 8126 one; check get_function(section=\"history\") for the 7112 revision). Remaining differences: frame size 0xF8 vs target 0x88 (too many compiler-managed sp locals: sp5C/sp58/sp50/sp4C/sp48 and the __repair_phase_* duplicates should be dropped), and float-to-int conversions reordered: target does mul.s, trunc.w.s, mfc1 into $v0 for var_v0 then bnez on slti, mine uses $v1. Next step: remove the __repair_phase_* declarations and the sp6C[4] array (use plain f32 temps), keep the float-to-int trunc expressions inline, then compile_and_diff and check the stack-layout rows.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796796541.285314,
@@ -41914,7 +41914,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5072d52d116a74f98e576ff3d3d7085ef2b6590532b2c63b973c3ee9fd9d8027"
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: stopping for effort budget. Draft is m2c-level with many `__repair_phase_*` compiler-managed locals and `do {...} while (0)` wrappers that should be removed first. Frame is 0xF8 vs target 0x88, so the spill and local set is wrong. Lots of repeated func_8021F35C(...) calls with float-to-int args. Next step: remove the __repair_phase artifacts and the do-while(0) wrappers, then fit locals to frame 0x88 (sp6C[4] float array is probably too large; check the target for its real stack use), then compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796821506.3787498,
@@ -53675,7 +53675,7 @@
   "score_after": 4100
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released on the low effort budget. Draft is heavily m2c-noisy: remove the `do { __repair_phase_* = ...; } while (0);` wrappers and the `__repair_phase_*` compiler-managed locals and use plain f32/s32 temporaries. Target frame is 0x88, the draft's is 0xF8, so most sp5C/sp58/sp50/sp4C/sp48 locals are spurious. Structure: a sequence of func_8021F35C(x, y, 0, 0, 0, 0xFF, 0, 0, z) calls on a grid of (x,y) pairs from float coords (base 0x58 / 0x82 \u00b124 and \u00b12), separated by func_8021F4E4()/func_8021FCD0() calls, then func_80223468(0x5B/0xFFF) and a final update of arg0 fields 0x30C/0x310 via func_802AED5C. Next step: rewrite the first grid block only (up to the first func_8021FCD0) and check the frame size before the rest.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796849326.935819,
@@ -58800,7 +58800,7 @@
   "score_after": 4100
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); releasing at the budget limit. Saved best 7112 (historical). The draft is m2c-noisy: remove the `do { __repair_phase_* = ...; } while (0);` wrappers and the `__repair_phase_*` compiler-managed locals, and use plain f32/s32 temporaries. Target frame is 0x88 vs the draft's 0xF8, so the sp5C/sp58/sp50/sp4C/sp48 locals are spurious and the spill set is wrong. The function is a long run of func_8021F35C(...) calls with float-to-int args (x/y quads built from 0x58/0x82 +/-24 and +/-2 offsets) plus func_8021F4E4/func_8021FCD0 separators. Next step: rewrite as plain sequential C with one f32 local per base coordinate (x0=0x58, y0=0x82 from the rodata), drop the phase locals, and compile once to measure the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796865510.1938822,
@@ -63325,7 +63325,7 @@
   "score_after": 4100
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); releasing without a verdict. Saved best 7112 (historical). Draft is m2c-noisy: remove the do { __repair_phase_* = ...; } while (0) wrappers and the __repair_phase_* locals, and use plain f32/s32 temporaries. Target frame is 0x88 vs the draft's 0xF8, so most of sp5C/sp58/sp50/sp4C/sp48/sp54/sp44/sp40/sp3C are spurious. Next step: write a clean version with f32 sp6C[4] plus a handful of s32 temporaries, the pattern is a repeated 4-quad func_8021F35C(x,y,0,0,0,0xFF,0,0,a) grid with +/-24 and +/-2 offsets, then compile and compare the frame size first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796876940.5288908,
@@ -71816,7 +71816,7 @@
   "score_after": 3041
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "Low-effort session: did not finish. My single trial was a stub (36 of 442 insns, score 42189), so it tells nothing; the saved-best m2c-based candidate (score 7112) is the right starting point. Target frame is 0x88 (m2c draft 0xF8). Target uses float constants lui 0x437f (255.0f) / 0x4280 (64.0f) mul.s/trunc.w.s pattern and a 0x41 clamp. Next step: start from get_candidate(base=\"saved_best\"), strip the do{__repair_phase_*}while(0) wrappers and __repair_phase_* locals, use plain f32/s32 temps, and fix the frame size with local declaration order (stack_padding family) before touching registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797013590.312336,
@@ -77932,7 +77932,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:953c7d5e2deec463ce2fcd510945a38d86cabc3dc4ec4a6c81d59d8fe7997c5a"
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "Not matched. Target is 447 insns, frame 0x88, a long sequence of ~60 calls to func_8021F35C(x,y,0,0,0,0xFF,0,0,z) with float->int coords (88.0f/130.0f base, +/-24.0f offsets, +2.0f/-2.0f, 0x41C00000=24.0f, 0x40000000=2.0f) and a 0x78(sp) 'z' value (clamped s0 from fv0*255 capped 0xFF, and c from fv0*64 capped 0x40). Second half uses 16.0f*/255.0f* of field 0x30C and calls with -0x400/0x400 args. Ends with func_802AED5C(arg0+0) accumulation into fields 0x30C/0x310 with reset to 0 if >1.0f. My stub (111 insns, 38721) is a partial and not useful. Saved best 7112 (m2c-based) is the right base but is still far. Next step: rebuild the full straight-line sequence from the target asm (page 240+ not yet read), using plain locals per coordinate and no __repair_phase wrappers; frame 0x88 needs sp6C[4] plus several s32/f32 slots; then tune temps.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797033953.449125,
@@ -81377,7 +81377,7 @@
   "score_after": 3041
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "Not matched. A clean from-asm rewrite (revision e7fd7fb3167bbc4efe39, score 13023, worse than saved best 7112) reproduces the call structure: 20 calls to func_8021F35C in first group with (x,y,0,0,0,0xFF,0,0,c), then s0 group, then second half using 16.0f/255.0f * field 0x30C, and 4 calls with +/-0x400. Mismatches: frame 0x88 vs 0x78 (need larger locals/sp64-sp74 float array, sp6C..0x74 slots), coordinate floats are converted from int constants (88 = 0x58, 130 = 0x82 via cvt.s.w), and the arg x/y values are computed as float \u00b124/\u00b122/\u00b120/\u00b12 exprs whose order and registers differ. Next step: start from saved_best and fix the frame size first (add a 4-element f32 array plus s32 locals so that frame = 0x88), then match the first call group's temporaries.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797041692.909176,
@@ -102270,7 +102270,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5072d52d116a74f98e576ff3d3d7085ef2b6590532b2c63b973c3ee9fd9d8027"
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "Not matched. Compiled once: the current candidate (rev 09dcbc646ce41e777413, the draft with the `do { } while (0);` wrapper removed) scores 7204, worse than the saved best 6846. Frame mismatch: target is addiu sp,-0x88 with a0 spilled at 0x88, candidate is -0x100 with the spill at 0x100, so the locals are far too large. Register roles also differ in the float-to-int block (target trunc result in v0, candidate in v1, mul.s into f18 vs f16). Next step: from the saved best (6846), shrink the locals to match a 0x88 frame, then re-check the sp6C/sp5C/sp58 layout before touching the float sequence.",
   "by": "claude-haiku-61",
   "created_at": 1797288161.311431,
@@ -109997,7 +109997,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5072d52d116a74f98e576ff3d3d7085ef2b6590532b2c63b973c3ee9fd9d8027"
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "Releasing now: the blocker is not a small diff. The candidate is a 38-instruction stub against a 447-instruction target, so tuning registers or stack slots cannot help until the full body of about 40 func_8021F35C calls is rebuilt. Doing that in this low-effort session is not feasible. Saved best 6846 is the draft-based source and is the better start. Notes for next agent: target frame addiu sp,-0x88 with ra at 0x34, s0 at 0x30, a0 spill at 0x88, int temp at 0x78. The repeated call is func_8021F35C(x, y, 0, 0, 0, 0xFF, 0, 0, z): stack 0x10=0, 0x14=0xFF, 0x18=0, 0x1C=0, 0x20=z. x and y are trunc of float positions built from 88.0f (0x58) and 130.0f (0x82) plus/minus 24.0f (0x41C00000) and 2.0f (0x40000000). Next step: start from saved_best, and rebuild the body call by call, comparing the first page of get_assembly (lines 0-160) before moving on.",
   "by": "claude-haiku-61",
   "created_at": 1797391966.913744,
@@ -114679,7 +114679,7 @@
   "score_after": 3745
  },
  {
-  "function": "func_8028F368",
+  "function": "drawRadarPanel",
   "text": "Not matched. A stub compile (6 lines, score 42518) confirms the target is 442 instructions with frame addiu sp,-0x88, ra at 0x34, a0 spilled at 0x88, and a repeated func_8021F35C call pattern (0xFF, 0 args, 0x400/-0x400 offsets). The saved best (6846, draft-based) is the better start. Next step: restore saved_best, then rebuild the call sequence from the target assembly in order (func_80223468 / func_8021F4E4 / func_8021FCD0 groups) before touching registers or the frame size.",
   "by": "claude-haiku-61",
   "created_at": 1797407089.542028,

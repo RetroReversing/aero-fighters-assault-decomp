@@ -123,7 +123,7 @@ extern u8 D_80327BFC[];
 extern u8 D_80327C10[];
 extern u8 D_80327C30[];
 extern Manager *gVehicleManager;
-void initVehicleSpawn(Vehicle *vehicle, s32 vehicleType, u8 isPlayer) {
+/* Resets a vehicle's state, assigns its entity id, runs the type-specific init and sets its weapon mount offsets for its model. */ void initVehicleSpawn(Vehicle *vehicle, s32 vehicleType, u8 isPlayer) {
     f32 mountX;
     f32 mountY;
     f32 mountZ;
