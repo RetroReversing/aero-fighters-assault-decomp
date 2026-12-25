@@ -8,7 +8,7 @@ void setupStageViewport(u8 *);
 void initGameplayState(u8 *);
 void vehicleGetPosition(u8 *, s32 *, s32 *, s32 *);
 void resetVehicleSubObjects(u8 *);
-void func_802E4E24(u8 *, s32, s32);
+void initVehicleSpawn(u8 *, s32, s32);
 s32 lookupVehicleStateCode(u8 *, s32);
 void setVehicleControlState(u8 *, u16);
 void setObjWord20(u8 *, s32);
@@ -62,9 +62,9 @@ void setObjStatus(u8 *, s32);
             posY = 450.0f;
             resetVehicleSubObjects(vehicle);
             if (stage[0x3344] != 0) {
-                func_802E4E24(vehicle, menuCursorFlags[0x6C], 1);
+                initVehicleSpawn(vehicle, menuCursorFlags[0x6C], 1);
             } else {
-                func_802E4E24(vehicle, lookupVehicleStateCode(stage + 0x3350, 1), 1);
+                initVehicleSpawn(vehicle, lookupVehicleStateCode(stage + 0x3350, 1), 1);
             }
             { u8 c = menuCursorFlags[0x4B]; setVehicleControlState(vehicle, (u16)(c + 1)); }
             setObjWord20(vehicle, 0);

@@ -32,7 +32,7 @@ void sortPendingEntries(void); /* matched callee */
 void uploadModelMtx(s32); /* matched callee */
 M2C_UNK drawVisibleCameraEntities(void *, M2C_UNK);             /* extern */
 M2C_UNK drawCameraEntities(void *);                      /* extern */
-M2C_UNK func_8021D44C(s32, u16);                    /* extern */
+M2C_UNK drawChannelFogStrip(s32, u16);                    /* extern */
 s32 uvEnvDraw(s32, u16);                        /* extern */
 M2C_UNK updateBillsForChan(void *);                      /* extern */
 M2C_UNK queueTerraTilesForView(void *, u8);                  /* extern */
@@ -228,7 +228,7 @@ void func_80205FA0(s32 arg0) {
             drawPendingEntries((s32) temp_s0, 1, -1.0f, 1e12f);
         }
         if (sp74[0] != 0) {
-            func_8021D44C(arg0, M2C_FIELD(temp_s0, u16 *, 2));
+            drawChannelFogStrip(arg0, M2C_FIELD(temp_s0, u16 *, 2));
         }
         drawVisibleCameraEntities(temp_s0, 1);
         drawSpritePool();

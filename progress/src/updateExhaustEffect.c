@@ -76,73 +76,73 @@ void setObjSoundActive(void *, u8);
 extern void *gSlotBase;
 }
 
-extern "C" s32 updateExhaustEffect(Exhaust *fx, f32 now, f32 dt) {
+/* Per-frame update for an exhaust flame: sets the emitter's intensity and colours from throttle, sweeps it back when swept, and places its matrix on the vehicle. */ extern "C" s32 updateExhaustEffect(Exhaust *exhaust, f32 unusedNow, f32 unusedDt) {
     f32 mtx[16];
     f32 x;
     f32 y;
     f32 z;
-    f32 throttle;
-    f32 weight;
-    f32 tilt;
-    void *slotBase;
+    f32 throttleLevel;
+    f32 sweepWeight;
+    f32 tiltAngle;
+    void *slots;
 
-    throttle = updateTargetLinkAlt(fx->vehicle);
-    tilt = 0.0f;
-    slotBase = gSlotBase;
-    if (throttle > 2.75f) {
-        f32 ramp = calcRampWeight(fx, throttle);
+    throttleLevel = updateTargetLinkAlt(exhaust->vehicle);
+    tiltAngle = 0.0f;
+    slots = gSlotBase;
+    if (throttleLevel > 2.75f) {
+        f32 rampWeight = calcRampWeight(exhaust, throttleLevel);
 
-        fx->emitter.setIntensity(ramp);
-        fx->emitter.setStart(fx->r, fx->g, fx->b, 0.8f);
-        fx->emitter.setEnd(1.0f, 1.0f, 1.0f, 0.8f);
-        if (getObjByte1DDup(fx->vehicle)) {
-            fx->soundOn = 1;
+        exhaust->emitter.setIntensity(rampWeight);
+        exhaust->emitter.setStart(exhaust->r, exhaust->g, exhaust->b, 0.8f);
+        exhaust->emitter.setEnd(1.0f, 1.0f, 1.0f, 0.8f);
+        if (getObjByte1DDup(exhaust->vehicle)) {
+            exhaust->soundOn = 1;
         }
     } else {
-        fx->emitter.setIntensity(1.0f);
-        fx->emitter.setEnd(fx->r, fx->g, fx->b, 0.0f);
-        fx->emitter.setStart(1.0f, 1.0f, 1.0f, 0.0f);
-        if (getObjByte1DDup(fx->vehicle)) {
-            fx->soundOn = 0;
+        exhaust->emitter.setIntensity(1.0f);
+        exhaust->emitter.setEnd(exhaust->r, exhaust->g, exhaust->b, 0.0f);
+        exhaust->emitter.setStart(1.0f, 1.0f, 1.0f, 0.0f);
+        if (getObjByte1DDup(exhaust->vehicle)) {
+            exhaust->soundOn = 0;
         }
     }
-    fx->vehicle->getMtx(mtx);
-    if (fx->vehicle->kind == 0 || fx->vehicle->kind == 1) {
-        f32 roll = getVehicleRoll(fx->vehicle);
-        mtxRotateAxis(mtx, fx->vehicle->getRoll() - roll, 'y');
+    exhaust->vehicle->getMtx(mtx);
+    if (exhaust->vehicle->kind == 0 || exhaust->vehicle->kind == 1) {
+        f32 rollAngle = getVehicleRoll(exhaust->vehicle);
+        mtxRotateAxis(mtx, exhaust->vehicle->getRoll() - rollAngle, 'y');
     }
-    if (fx->actor != 0 && getSubObjState(slotBase, fx->vehicle) != 0xB) {
-        tilt = getObjTiltRadians(fx->actor);
+    if (exhaust->actor != 0 && getSubObjState(slots, exhaust->vehicle) != 0xB) {
+        tiltAngle = getObjTiltRadians(exhaust->actor);
     }
-    x = fx->x;
-    y = fx->y;
-    z = fx->z;
-    if (fx->swept) {
-        f32 mach;
-        s32 side;
+    x = exhaust->x;
+    y = exhaust->y;
+    z = exhaust->z;
+    if (exhaust->swept) {
+        f32 machNumber;
+        s32 sideSign;
 
-        mach = updateTargetLink(fx->vehicle) * 0.003021148;
-        weight = (mach - 0.2f) * 1.4285713f;
-        if (weight < 0.0f) {
-            weight = 0.0f;
-        } else if (weight > 1.0f) {
-            weight = 1.0f;
+        machNumber = updateTargetLink(exhaust->vehicle) * 0.003021148;
+        sweepWeight = (machNumber - 0.2f) * 1.4285713f;
+        if (sweepWeight < 0.0f) {
+            sweepWeight = 0.0f;
+        } else if (sweepWeight > 1.0f) {
+            sweepWeight = 1.0f;
         }
         if (x >= 0.0f) {
-            side = 1;
+            sideSign = 1;
         } else {
-            side = -1;
+            sideSign = -1;
         }
-        x += -side * 6.75f * weight;
-        y += -5.391f * weight;
+        x += -sideSign * 6.75f * sweepWeight;
+        y += -5.391f * sweepWeight;
     }
-    if (tilt != 0.0f) {
-        mtxRotateAxis(mtx, tilt, 'y');
+    if (tiltAngle != 0.0f) {
+        mtxRotateAxis(mtx, tiltAngle, 'y');
     }
     mtxTranslateBy(mtx, x, y, z);
-    fx->emitter.setMatrix(mtx);
-    if (getObjByte1DDup(fx->vehicle) && !getObjByte19B(fx->vehicle)) {
-        setObjSoundActive(fx, fx->soundOn);
+    exhaust->emitter.setMatrix(mtx);
+    if (getObjByte1DDup(exhaust->vehicle) && !getObjByte19B(exhaust->vehicle)) {
+        setObjSoundActive(exhaust, exhaust->soundOn);
     }
     return 1;
 }

@@ -11479,6 +11479,14 @@
   "score_after": 1786
  },
  {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Draft references undeclared symbols D_8024E77C (f32), D_8024E78C (s32), D_802536D4 (char[]); declare them before the first compile. The draft has a stray do-while(0) wrapper and a fence block that are likely artifacts to remove.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655132.463577,
+  "score_before": 6402,
+  "score_after": 6402
+ },
+ {
   "function": "getRectSampleMask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Declare func_802190E8 with its real prototype before compiling. The draft's float/u16 mix in the return expression is suspect; start from the draft's loop structure.",
   "by": "api-claude-haiku-5-5-20",
@@ -12732,6 +12740,14 @@
   "score_after": 509
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "Not matched. Tried a cleaned rewrite (no __repair_home1, goto-free switches, arg1 used directly, second switch as plain switch) but dropped the M2C_FIELD macro defines from the source, so it failed to compile (syntax error on every M2C_FIELD). Next step: re-run with the #ifndef M2C_DEFINES header block from the draft kept at top, then judge; the first switch (arg1-1 < 0x11 with 16 cases) and second switch (case 3/2/10/1/11 on s32 at 0x18) are the remaining structure to verify against assembly. Saved best is still ~14496-14624 (m2c draft).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658276.636933,
+  "score_before": 14624,
+  "score_after": 14624
+ },
+ {
   "function": "func_802D8BC8",
   "text": "Not matched; best 2362 (93.4%) at revision fba74725eb9320900d84. Progress: the m2c draft's u8** field casts compile now. Locals declared as s32 sp34[12]; f32 sp64[3]; f32 sp74[12]; f32 spA4[3]; s32 spBC; s32 spC0[4] (ascending declaration order) give the target frame 0xD0 and sp34/sp64/sp74/spA4 offsets. Still off: spC0/spBC sit 4 bytes low (target spBC 0xBC, spC0 0xC0; candidate spC0[3] stored at 0xC8 vs target 0xCC). Tried and worse: reversed decl order (same 2362), spA4[4] / extra spB0[3] (2521), spBC[2] (2719), spC0[5] (frame 0xD8), spC0[4]+s32 pad (2519), tmp14 temp for the 0x14 store (frame grows to 0xD8, 2387). Remaining order difference: target loads D_8032AA74 (lui/lw t6) before the add.s/swc1 0x1C and stores 0x14 after; candidate loads it later. Next step: find a declaration that shifts spBC/spC0 up by 4 without changing frame size (e.g. a 4-byte f32 local declared before spBC/after spA4 that is actually used), then fix the spC0[] call-argument order (target: jal func_802AEE00 before sw spC0[3]).",
   "by": "api-claude-haiku-5-5-20",
@@ -12892,7 +12908,7 @@
   "score_after": 39712
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "Stalled; no match. Current candidate fb1655aa (score 35795) is a poor reduction: it lost the display-list body. Saved best 13123 (ido-7.1) and 13023 under ido-5.3 are both full unrolled Gfx-builder bodies (about 40 writes of w0/w1 pairs through D_80273B90++, with a 3-iteration sp34[] loop). Target starts with lui/lw D_8024E710 then saves s0..s7/fp/ra; the target's first store uses a register loaded from D_8024E710+0x14 indexed by arg1*4, which the drafts do not reproduce (they load into v1 and store into the ptr). Next step: restore saved_best, rebuild the 0x14-indexed pointer load as a single `s32 *p = ((s32 **)D_8024E710 + ...)` form, and check whether the loop body needs the temp_v0_N sequence as separate pointer increments. Not attempted in depth; the function is about 357 instructions and would need a long session.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796658742.474894,
@@ -30967,6 +30983,14 @@
   "score_after": 1786
  },
  {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Draft's undeclared symbols D_8024E77C, D_8024E78C, D_802536D4 are already declared extern in the candidate, so it should compile. Draft has stray do{}while(0) wrappers and a fence block to remove. Next step: compile once for a baseline, then simplify the temp_v0 / D_802710E0 index arithmetic (0x4C stride struct) and the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791132.060151,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
   "function": "getRectSampleMask",
   "text": "Compiled the handoff candidate (score 1301, 90.9%). Target frame is 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34; candidate has all of these 8 bytes higher (sdc1 f24 at 0x30, sw ra at 0x3c), so the locals block is 8 bytes too big. Target also spills a2/a3 to 0x98/0x9c; candidate spills a2 to 0x98 and a3 to 0x9c too but in a different order. Tried removing the unused-looking sp5A/sp58 locals and their assignments: no change in score (1301). Not tried: changing the temp/var_fv0 spill pattern (candidate has swc1 at 0x58/0x40 vs target 0x50/0x38). Next step: remove the 'temp' local and recompute var_fv0 directly, to see if the spill slots shrink by 8.",
   "by": "api-claude-haiku-5-5-20",
@@ -32248,6 +32272,14 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8518ae60cde5385d4dd8208b950b6b3abf573fc8bcc02b7aa0379a58797f2d21"
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started beyond reading. Target is ~366 insns: prologue/field stores on arg0 (struct offsets 0x4,0xC,0x940,0x7D4,0x7D8,0x5DC,0x29C,0x664,0x24,0xF0,0x77D,0x77C,...), reads byte stack arg at 0x4B(sp) (a 5th arg / caller slot), calls func_802DCD74 and func_802D2730, then a 16-case switch (switch on arg1-1 with 0x11 range) dispatching to func_802DAC90..func_802DCCBC, then a second switch on arg0->m18 with float table stores (D_80343ED0..F08). The draft (m2c) uses M2C_FIELD macros and goto-based switches and does not compile cleanly in plain form; a clean rewrite is needed. Next step: check the 5th-arg byte (0x4B(sp)) in get_callers, then write a plain-C version with u8* field access and two real switch statements, and compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795778.335454,
+  "score_before": 13796,
+  "score_after": 13796
+ },
+ {
   "function": "func_802D8BC8",
   "text": "Not matched. Best from my lineage 2772 (rev 71617022a2f64c5af021); saved_best from earlier autopilot is 1940 (rev fdf25e47a2c47d62fa4a, uses `u8 *obj` local set from D_8032AA74, with spC0[5] frame). Findings: target frame is 0xD0 with sp34[12]/sp64[3]/sp74[12]/spA4[3] (declared in the if-block) and spBC/spC0 above them; sp74 -> 'addiu $a0,$sp,0x74'. Target stores D_8032AA74 into 0x14(arg0) and keeps it in t6 (lui/lw/or s0/swc1/sw t6,0x14(a0) order) and later calls use the register, not a reload from 0x14. Changing arg1 to s32 made it worse (4567); keep f32 arg1. Tried: stack array reorderings (no change, 2772 / 2931), extra pad locals (2931). Next step: from rev 71617022..., replace `*(u8 **)(arg0+0x14)` reloads with a single `obj` local assigned from D_8032AA74 BEFORE the store to arg0+0x14, and declare the spA4/sp74/sp64/sp34 arrays inside the if-block as in the saved_best form.",
   "by": "api-claude-haiku-5-5-20",
@@ -32398,7 +32430,7 @@
   "score_after": 14146
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly spent. Handoff: the draft's first line `*(s32 *)(M2C_FIELD(D_8024E710...)` does not compile (syntax error); use `temp_s0 = ((s32 **)D_8024E710)[5][arg1]` or the M2C_FIELD form with a s32 * cast. Best known: saved best 8840 under ido-7.1, and the earlier 8763 under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul), recorded in the brief. Next step: fix the first line, then check the 0x1E00 sp34 loop with try_compiler(ido-5.3) before rewriting the Gfx body.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796796415.20928,
@@ -40359,6 +40391,15 @@
   "score_after": 1786
  },
  {
+  "function": "drawTextAt",
+  "text": "Not matched. Clean rewrite (revision 2aaaba5aba9ace602230, score 7575) is worse than saved best fc990bd4 (5942). Clean version uses idx=D_8024E78C loaded once, ent=D_802710E0+idx*0x4C, s3 chain from D_8024E710 +0x44 then D_8024E784[0]*4, a loop for(r=0;r!=n;r++) with per-entry s16 stores at +0x14. Target loads D_8024E710 first (lui t6), then D_8024E78C via s4 and reuses the D_802710E0 base in s5; the index multiply is done as ((n*4+n)*4-n)*4. Reordering the s3 line before idx (da96049d...) had no effect. Mismatches are mostly register allocation and ordering plus the loop shape (target blez s7 precedes the loop, uses blezl). Next step: start from saved_best (fc990bd4), keep the D_8024E710 chain first, and compare the loop body against target lines 60-120 with last_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817408.370664,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
   "function": "getRectSampleMask",
   "text": "Not matched. Saved best 1301 (87.6-91% range). My trial (revision eb54138a48e9700f56b5, score 1768) dropped sp5A/sp58 and changed the return to (s32)(u16)(...); it is worse. Target frame is 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, and spills a2 at 0x98, a3 at 0x9c. Candidate is consistently 8 bytes too high in the locals block (sdc1 f24 at 0x30, sw ra at 0x3c), and the swc1 temps at 0x58/0x50/0x40 are off by 8. Register differences: target has var_a0/var_a1 in a0/a1 (move a0,zero) while candidate puts them in a2/a3. Next step: start from saved_best, remove one 8-byte local (likely the sp5A/sp58 pair, but keep the return expression identical to the saved one) and check whether the frame becomes 0x90; then try swapping var_a0/var_a1 declaration order so they land in a0/a1.",
   "by": "api-claude-haiku-5-5-20",
@@ -41592,6 +41633,14 @@
   "score_after": 80
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The draft still has __repair_home1 (int *__repair_home1 = &arg1) and goto-based switches (switch_1_18/19/20/27/28 labels, block_28). Next step: drop the __repair_home1 hack and the M2C_FIELD-based struct casts, keep the M2C_FIELD define block at top, write the first switch (arg1-1 < 0x11, 16 cases) and the second switch on arg0->m18 as plain switch statements with the shared bodies duplicated, then judge. The prior attempt that removed the defines failed to compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820950.533571,
+  "score_before": 13796,
+  "score_after": 13796
+ },
+ {
   "function": "func_802D8BC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. Best saved is 1940 (rev fdf25e47a2c47d62fa4a). Findings from the prior lineage: target frame is 0xD0; the locals sp34[12] (s32), sp64[3] (f32), sp74[12] (f32), spA4[3] (f32) declared in ascending order inside the block, plus spBC and spC0[4] outside, give the right frame offsets; spC0/spBC still sit 4 bytes low. Current draft has compile errors: M2C_FIELD(arg0,...,0x14)+0x8F4 is pointer arithmetic on a u8** (cast to u8* first), and an undefined spC0[5] vs spC0[4] mismatch. Next step: fix those two compile errors in the saved_best source, keep the block-scoped spA4/sp74/sp64/sp34 declarations, and make spC0 4 entries with spBC declared right after it.",
   "by": "api-claude-haiku-5-5-20",
@@ -41738,7 +41787,7 @@
   "score_after": 14146
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The machine draft line `temp_s0 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x14) + (arg1 * 4));` is a syntax error; use `temp_s0 = ((s32 **)D_8024E710)[5][arg1]` or the M2C_FIELD form with a proper cast. The body is a display-list builder: about 40 w0/w1 writes through D_80273B90++ and a 3-iteration sp34[] loop. Earlier best was 8840 under ido-7.1 and 8763 under ido-5.3 (saved C in the brief's history). Next step: fix the syntax line, use a single CursorRec pointer with explicit stores instead of temp_v0_N, and compile under ido-5.3 with -O2 -mips2 -G 0 to compare.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796821258.362769,
@@ -52054,6 +52103,14 @@
   "score_after": 1786
  },
  {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. Start from saved best fc990bd4 (5942), not the inherited candidate. Undeclared symbols (D_8024E77C, D_8024E78C, D_802536D4) are already extern in the candidate. Remove the stray do{}while(0) wrappers and the fence block. Next step: compile the cleaned saved best once, then simplify the D_802710E0 index arithmetic so the base is loaded once and reused.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846489.001996,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
   "function": "getRectSampleMask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. Restore the saved best (1301, 90.9%) rather than the inherited candidate; trial eb54138a (1768) dropped sp5A/sp58 and was worse. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, spills a2/a3 at 0x98/0x9c. The candidate's locals block is 8 bytes too big (sdc1 f24 at 0x30, sw ra at 0x3c). Next step: remove one 8-byte-or-larger local slot (for example the unused-looking f32 temp or one of the var_fv temps) to pull the locals block down by 8, then recheck the spill order.",
   "by": "api-claude-haiku-5-5-20",
@@ -53339,6 +53396,14 @@
   "score_after": 80
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: low effort budget. The draft (rev 84c1016ff86f2ef36702, saved 13796) is not compilable as is: it has the `int *__repair_home1 = &arg1` hack, goto-based switches (switch_1_18/19/20/27/28 and block_28) and a long chain of Rec_func_802E4E24_temp_v0_N typedefs that should be dropped. Next step: remove the __repair_home1 hack (use arg1 directly), turn the two switches into plain switches (case 3 of switch 2 has the label switch_1_20), and compile to read the first mismatch. The Rec struct field offsets look usable.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848822.3642619,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
   "function": "func_802D8BC8",
   "text": "Not matched; saved best 1940 (94.6%, rev fdf25e47a2c47d62fa4a) reverified this claim. Remaining diff: frame size 0xD8 vs target 0xD0 (stack offsets shifted by 8), and the call-order block around spC0/spBC (target loads D_8032AA74 before the func_802AEDD4/func_802AEE00 chain; ours reorders the sp-store of spC0[3] and the func_802B01E0 arg). The first if-block's f32 locals (sp34[12], sp64[3], sp74[12], spA4[3]) must sit in a block with spBC/spC0 declared outside, total frame 0xD0. The machine draft in the claim has compile errors (M2C_FIELD(...)+0x8F4 on u8** pointer arithmetic) so use the saved-best text. Next step: reduce the local frame by 8 bytes (e.g. drop one s32 from spC0 or change spC0 to [4] with the 0x88/0x8F4 chain re-indexed) and re-measure the register/order rows; try_local_repairs spill_normalization, stack_padding.",
   "by": "api-claude-haiku-5-5-20",
@@ -53496,7 +53561,7 @@
   "score_after": 14146
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for effort budget. The first line `temp_s0 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x14) + (arg1 * 4));` is a syntax error. Use `temp_s0 = ((s32 **)D_8024E710)[5][arg1];` or an explicit s32 * cast. Best known: saved 8840 under ido-7.1; 8763 was recorded under ido-5.3 (try_compiler to confirm). Next step: fix that line, then compile and check the display-list write order in the diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796849206.7548218,
@@ -57223,6 +57288,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
+  "function": "drawTextAt",
+  "text": "Not matched. Session effort was low. Tried a clean rewrite (loops for the per-entry s16 stores, idx=D_8024E78C loaded once, s3 chain from D_8024E710+0x44 then D_8024E784[0]*4): score 7335, worse than saved best 5942 (fc990bd4). Swapping s3 before idx changed nothing (7335). Target loads D_8024E710 first (lui t6) and only later reads D_8024E78C via s4, and it keeps the s-register order s7..s1 for the locals. Next step: start from saved best fc990bd4 rather than this rewrite, and try to make the first loads match: D_8024E710 read first, then D_8024E78C, then D_802710E0 base reused in s5, then the 0x4C multiply.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796858451.928873,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
   "function": "getRectSampleMask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget reached before any compile. Start from the saved best (1301), not the inherited candidate. Per the earlier handoff, the target frame is 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, and a2/a3 spills at 0x98/0x9c; the candidate's locals block sits 8 bytes too high. Next step: compile the saved best once, then adjust the local declarations (sp5A/sp58 placement) to pull the locals block down 8 bytes.",
   "by": "api-claude-haiku-5-5-20",
@@ -58458,6 +58532,14 @@
   "score_after": 80
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Draft (rev 84c1016ff86f2ef36702) is not compilable: remove the `int *__repair_home1 = &arg1;` hack (use arg1 directly in the `!= 0x11` and switch tests), drop the Rec_func_802E4E24_temp_v0_N typedefs and M2C_FIELD calls for the indirect calls (use a typed function pointer), and convert the goto-based switches (switch_1_18/19/20/27/28, block_28) into a plain if/else with the two switches. Next step: do these rewrites first, then judge the frame layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864909.146903,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
   "function": "func_802D8BC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: session effort budget reached. Best saved 1940 (rev fdf25e47a2c47d62fa4a, ~94.6%). Remaining: frame 0xD8 vs target 0xD0 (stack offsets shifted by 8); the call-order block around spC0/spBC differs (target loads D_8032AA74 before the func_802AEDD4/func_802AEE00 chain). Note the current draft in the candidate text does not compile (M2C_FIELD(...)+0x8F4 used as an operand in func_80302908/func_803029FC calls; cast to (s32)/(u8*) first). Next step: start from saved_best (not this draft), fix the 0x8F4 pointer arithmetic casts, then reduce the frame by 8 by removing the extra `s32 temp;` local.",
   "by": "api-claude-haiku-5-5-20",
@@ -58604,7 +58686,7 @@
   "score_after": 14146
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "Fixed the syntax error; candidate now scores 9979 (72% match, 356 vs 357 insns). Remaining: frame is 0x48 in candidate vs 0xb8 in target (the target keeps arg0 spilled at 0xb8($sp), so a larger local area is needed; try a bigger local array or an extra spilled local); register order of the w0/w1 pairs (lui $s1 vs $s2, ori/addiu order for -1 and 0x101 values, and temp_v0_7/8 operand order). Saved best 8840 is still better by historical score. Next step: add a 0x70-byte local (e.g., s32 pad[28]) to test the frame size, then reorder the w0/w1 assignments for temp_v0_2 and temp_v0_7/8 to fix the register assignment.\nReplaced the syntax-error temp_s0 line with a cast-indexed load (9979, 72%).\nFrame still 0x48 vs target 0xb8; register assignment differs in the w0/w1 pairs.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796865280.687287,
@@ -61388,6 +61470,15 @@
   "score_after": 1786
  },
  {
+  "function": "drawTextAt",
+  "text": "Not matched. Tried a cleaned rewrite of saved-best (removed do{}while(0) wrappers and fence block, reordered s-regs): score 7426, worse than saved best 5942 (fc990bd4). Target frame is 0x38 with s0-s7 + ra at 0x34; candidate frame 0x40 with extra s4/s6 spills. Target computes D_8024E78C*0x4C via sll/addu/subu chain (x*5*... i.e. (x*4+x)*4-x)*4), not mul. Target loads D_8024E78C through s4 early, before D_8024E710. Next step: start from saved_best, fix frame size first (0x38, ra at 0x34) by reducing live locals across the loop, then match the mul-by-0x4C shift/sub sequence by writing idx*0x4C as a single expression used in each address.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872796.392837,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
   "function": "setEnemyAttackMode",
   "text": "Still score 30 (6 register-only diffs in case 7). Judged this session: try_local_repairs 6 variants (unsigned switch, field-struct cast, temp reuse) all 30 or worse; compile_variants on case-7 orderings (sp28 first, sp20/sp24 swapped, 450 moved before sp2C) gave 40/60/446. Target wants 450.0f->$f16, 270.0f->$f18, 0.0f->$f10. Next step: try declaring case-7 floats as separate locals in a different declaration order (e.g. a float f450 = 450.0f; before the switch) so the constant lifetimes get different virtual register numbers.",
   "by": "api-claude-haiku-5-5-20",
@@ -62945,6 +63036,14 @@
   "score_after": 80
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending at the session budget. Draft (rev 84c1016ff86f2ef36702, saved 13796) is not compilable as is: it has the `int *__repair_home1 = &arg1` hack (use arg1 directly in the `!= 0x11` and switch tests), goto-based switches (switch_1_18/19/20/27/28 and block_28), and a long chain of Rec_func_802E4E24_temp_v0_N typedefs that should be dropped. Next step: remove __repair_home1 and the temp typedefs, rewrite both switches without gotos (switch 2 on arg0->m18 as one block), then compile for the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876358.1591702,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
   "function": "func_802D8BC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending at the session budget. Start from saved best rev fdf25e47a2c47d62fa4a (1940, ~94.6%), not the current draft (which has a compile error: `M2C_FIELD(...)+0x8F4` used as a call argument, and the m2c hacks). Remaining diff: frame 0xD8 vs target 0xD0 (stack offsets shifted by 8). Call order block around spC0/spBC differs: target loads D_8032AA74 before the func_802AEDD4/func_802AEE00 chain. Next step: shrink the f32 local block in the if-block (spA4[3], sp74[12], sp64[3], sp34[12]) so the frame drops by 8, then reorder the spC0 stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -63104,7 +63203,7 @@
   "score_after": 14146
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; stopping for effort budget without a compile this session. Saved best 9979 (candidate d28dfb2a9e3680aa6729, 356 vs 357 insns, 72%). Remaining per prior notes: frame is 0x48 vs target 0xb8 (arg0 spill at 0xb8($sp) needs a larger local area, e.g. an extra spilled local), w0/w1 register pairing (lui $s1 vs $s2), and operand order in temp_v0_7/8. Next step: compile the saved best, add a larger local (e.g. s32 pad[28]) to match the 0xb8 frame, then check register order of the lui/ori pairs. Also the ido-5.3 variant (8763) is worth try_compiler.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796876767.983882,
@@ -65009,6 +65108,14 @@
   "score_after": 5962
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: ending on session capacity. The displayed draft is not compilable: remove the int *__repair_home1 = &arg1 hack (use arg1 directly in the != 0x11 and switch tests), replace the goto-based switch arms and the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer for the indirect calls. Start from the saved best (rev 84c1016ff86f2ef36702, 12779; ido-5.3 profile recorded 12646). Next step: rewrite the switch-2 arms as a plain switch without gotos, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796954073.558872,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
   "function": "func_802D8BC8",
   "text": "Still 1940 at saved best fdf25e47a2c47d62fa4a; frame 0xD8 vs target 0xD0 is the first mismatch. Tried this session, none better: removing block-scope s32 temp (1940, no change); reordering temp_a2/temp_v0 declarations (1940); spBC folded into spC0[4] with spC0[5]->[4] (1941, frame still 0xD8). Earlier attempts (see history) also failed: spC0[5]->[4] alone, sp34/sp74/spA4/sp64 enlargements, spBC->spBC[2]. Target locals: sp34[12] 0x34, sp64[3] 0x64, sp74[12] 0x74, spA4[3] 0xA4, spBC 0xBC, spC0[4] 0xC0..0xCF; gap 0xB0..0xBB unexplained (possibly a 12-byte local not yet modelled). Next step: find a 12-byte local (e.g. an extra s32[3] in the inner block) that fills 0xB0..0xBB, then remove an 8-byte excess elsewhere.",
   "by": "api-claude-haiku-5-5-20",
@@ -65382,6 +65489,14 @@
   "score_after": 5962
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, nothing compiled. The draft in the saved candidate is not compilable as written. Fixes needed first: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; and replace the Rec_func_802E4E24_temp_v0_N typedef chain with one typed function-pointer cast for the indirect calls. The best measured attempt is 12646 under ido-5.3 (recorded earlier, not applied). Next step: make the draft compile under ido-7.1 first, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796955994.8597271,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
   "function": "func_802D8BC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, nothing compiled. Saved best fdf25e47a2c47d62fa4a scores 1940; the first mismatch is the frame size (0xD8 ours vs 0xD0 target). The stack map to match is: sp34 array (0x34..0x63), sp64[3] at 0x64, sp74[12] at 0x74..0xA3, spA4[3] at 0xA4, spBC at 0xBC, spC0 array at 0xC0 with only 4 entries used. The draft also has a nested block that declares sp34/sp74/sp64/spA4 inside braces, which may be what changes the frame. Next step: hoist those four locals to function scope in the order that gives 0xD0 (spC0 first, then spBC, then the 0x34..0xA4 group), compile once, and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -65703,6 +65818,14 @@
   "created_at": 1796957692.074666,
   "score_before": 80,
   "score_after": 80
+ },
+ {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). No compile performed. Saved draft (score 12779) is not compilable: remove the `int *__repair_home1 = &arg1` hack, use arg1 directly; replace goto-based switch arms with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer. Next step: rewrite from the assembly in clean C, then match the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796957706.460913,
+  "score_before": 12779,
+  "score_after": 12779
  },
  {
   "function": "func_802D8BC8",
@@ -66144,7 +66267,7 @@
   "score_after": 3041
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile on this claim. The draft line `do { temp_s0 = *(s32 *)(M2C_FIELD(D_8024E710, s32 *, 0x14) + (arg1 * 4)); } while (0);` is a syntax error; use `temp_s0 = ((s32 **)D_8024E710)[5][arg1];` or an explicit s32 * cast. The body is a display-list builder: about 40 w0/w1 writes through D_80273B90++ with a 3-iteration loop over sp34 (decrementing by 0x1E00 each pass). Saved best 8840 (ido-7.1), 8763 under ido-5.3. Next step: fix the temp_s0 line, compile once, then check the loop's first mismatch before restructuring the write sequence.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796959057.46914,
@@ -66519,7 +66642,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:79ea7baaf1f9f7195eeb418160b661a365c0487b10f62e30df9e63a011fec048"
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "Fixed the draft syntax error: temp_s0 = (void *)((s32 *)(*(s32 **)((s8 *)D_8024E710 + 0x14)))[arg1]; it now compiles. Best: rev 53560fbbad404b7b1deb, score 9806 (72.5%). Frame: target is addiu sp,-0xb8 with arg0 saved at 0xB8; adding s32 sp_pad[28] after the existing locals makes the frame exactly 0xB8, which fixes the stack-offset row. The target's sp34 array is at 0x34/0x38/0x3c (lowest slots), while in my candidate sp34 lands at the top (0x40-0x44 with pad before it, 0x78-0x80 with pad after). Tried order variants: pad before sp34 (9806), pad after sp34 (9811), split pad 13/15 around sp34 (9811); none matched. Remaining diffs: register allocation of the constant-hoisted halves (target lui $s1,0xE700 kept in s1 with the sw of w0; my draft keeps s2), and the w0/w1 operand/ordering of the 0xF2/0xF5/0xB9 pairs. Next step: find the local layout that puts the 3-word array at 0x34 (try a small s32 local before sp34 totalling 0x34 bytes with sp_pad after, or make sp34 a struct of 3 s32 declared as the first local), then fix the lui $s1 register by declaring the 0xE7000000 constant as a separate local.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796960416.0704372,
@@ -70770,6 +70893,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
+  "function": "drawTextAt",
+  "text": "Not matched. This session's clean rewrite (loop-based per-entry stores, width local, base pointer, n/i/j/k counters) scored 8716, worse than saved best 5942 (recover with get_candidate(base=\"saved_best\")). Its frame is 0x60 with extra s4/s6 spills and mul by 0x4C via multu; target frame is 0x38 and uses an sll/addu/subu chain for *0x4C, with s-regs s0-s7 and ra at 0x34. Target loads gChanState first (lui t6), then gCurFontIndex. Next step: start from saved_best, fix the frame size (0x38, no extra s4/s6 spills) before touching register order; express *0x4C as a plain multiply that IDO lowers to the shift chain only if it compiles that way, otherwise keep the explicit (x*5*4 - x)*4 form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011557.303197,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
   "function": "getRectSampleMask",
   "text": "Compiled saved-best-equivalent candidate e86f6d4ca0bd14a75c90 (score 1301). Removing the dead sp5A/sp58 stores (revision 2bc55686f8aa8ed8a19e) changed nothing. Remaining diff is stack layout: target frame 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; candidate puts f24 at 0x30 and swc1 locals 8 bytes high. Also register differences (target var_a0/var_a1 in a0/a1, candidate in a2/a3) and mul.s operand order at line 45. Next step: try reducing or reordering the f32 local temporaries (var_fs0..var_fs2, temp) declarations so the saved-FP area lands at 0x28/0x20/0x18, then fix var_a0/var_a1 register assignment via declaration order.",
   "by": "api-claude-haiku-5-5-20",
@@ -71522,6 +71654,14 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8518ae60cde5385d4dd8208b950b6b3abf573fc8bcc02b7aa0379a58797f2d21"
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; read the saved best only (84c1016ff86f2ef36702, historical 12779). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer. The ido-5.3 variant scored 12646 under its own profile. Next step: fix those compile errors first, then compile once to get the first real mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013361.022542,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
   "function": "initBossEntity",
   "text": "Session effort is nearly spent; no real progress this session. Accidentally compiled a stub (31217, not the saved best; saved best remains rev d6393fd75bb96f4582ea at 5594). Start from saved_best, not the stub. Target is a 327-insn function with a 0x110 frame and many s-register-held struct pointers (arg0 lives in $s5, not $s0). Next step: rebuild the full control flow from the target asm (three call loops of 5/15 iterations over spC0/sp9C/sp60 arrays), then fix the frame size and register assignment.",
   "by": "api-claude-haiku-5-5-20",
@@ -71595,7 +71735,7 @@
   "score_after": 13366
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "Not matched. Display-list builder (~40 gDisplayListPtr++ w0/w1 writes, loop of 0xF0 step 0xC, sp34[3] array of addresses). Best under own profile: saved_best score 8650 (earlier 9806 candidate 53560fbbad404b7b1deb). Tried a full rewrite with temp_v0 reused per write: worse (15388); the frame is target addiu sp,-0xb8 with sw ra at 0x2c, so the candidate needs ~0xb8 frame (sp34 + saved s0-s7,fp,ra). Pointer temp_s0 load ordering gives lw $a2 vs $s0 register mismatch. Next step: start from saved_best, add s32 sp_pad[28] padding after existing locals to get frame 0xb8, then fix register assignment of gDisplayListPtr temp (target uses v0 loaded once per write, t6/t7 addiu of v0+8 suggests pointer kept in v0 and written via ptr+8 each time).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797013506.545783,
@@ -75105,6 +75245,14 @@
   "score_after": 1786
  },
  {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of a low-effort session and released without a compile. Start from the saved best (score 5942, recover with get_candidate(base=\"saved_best\")), not the shown draft. Two earlier rewrites scored worse: a loop-based rewrite at 8716 and a cleaned rewrite at 7426. Target facts: frame 0x38 with s0-s7 and ra at 0x34; D_8024E78C*0x4C is computed as an sll/addu/subu chain, not mul. The target loads gChanState first and loads D_8024E78C through s4 early. Next step: compile the saved best once, then fix the frame size (0x38 vs 0x40 with extra s4/s6 spills) before touching the multiply.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026626.4816651,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
   "function": "getRectSampleMask",
   "text": "Compiled a rewrite (revision 17a04f59e278) scoring 1512, worse than saved best 1301. Dropped the sp5A/sp58 stores and changed the loop structure; the frame became 0x88 instead of 0x90, and a0/a1 were allocated as a2/a3. Target frame 0x90 needs sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, and a2/a3 spills at 0x98/0x9c. Next step: restore saved best (397a91d2fbe8, score 1301) and find a source change that makes the frame 0x90 (for example an extra 8-byte local array or a different local count). Do not spend more compiles on the loop-structure rewrite.",
   "by": "api-claude-haiku-5-5-20",
@@ -76867,6 +77015,14 @@
   "score_after": 1786
  },
  {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released because my session allowance is nearly used. Start from saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Target frame 0x38 with s0-s7 and ra at 0x34; *0x4C is done with sll/subu chain, not multu. Next step: compile saved best once and fix the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031935.783623,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
   "function": "getRectSampleMask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released because my session allowance is nearly used. Start from saved best (score 1301), not the inherited machine draft. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; the candidate locals block sits 8 bytes too high. Next step: compile saved best once and fix the local block offset first.",
   "by": "api-claude-haiku-5-5-20",
@@ -77610,6 +77766,14 @@
   "score_after": 80
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Saved best 84c1016ff86f2ef36702 (historical 12779; ido-5.3 twin 12646). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with one typed function pointer; declare the M2C_UNK function-pointer field calls with real prototypes. Next step: after that cleanup, compile once and read the frame size before tuning the two switch dispatches (the first switch is on arg1-1 with an unsigned range check).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033497.773,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
   "function": "initBossEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. Saved best is rev d6393fd75bb96f4582ea (score 5594); the machine draft and the saved best both use M2C_MEMCPY_ALIGNED, which does not match. Target is 333 insns, 0x110 frame, arg0 kept in $s5 (not $s0), and two loops (over D_80323828-derived 0x24-byte table, then 0x3C-byte D_8032384C table with 0x7E4 stride). Next step: rewrite the prologue and first ~40 insns by hand from get_assembly, replacing the memcpy with explicit field-by-field copies, then check mismatch:1.",
   "by": "api-claude-haiku-5-5-20",
@@ -77684,7 +77848,7 @@
   "score_after": 13366
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further this session; stopping at low effort. The saved best is 8650 under the function's own profile (rev 53560fbbad404b7b1deb has 9806; ido-5.3 variant 8573 per the earlier note). Known: frame must be 0xB8 with arg0 saved at 0xB8 and sp34[3] at 0x34..0x40. Next step: write the display-list writes as a single structured loop body that reuses one temp per write, keep the 0xB8 frame, then check the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797033714.309689,
@@ -80079,6 +80243,14 @@
   "score_after": 1786
  },
  {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Next step: compile the saved best once and fix the frame first (target frame 0x38 with s0-s7 and ra at 0x34), then the *0x4C shift chain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039833.4730282,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
   "function": "getRectSampleMask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (score 1301), not the inherited machine draft. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; the candidate locals block sits 8 bytes too high. Next step: compile the saved best once, then move the f32 locals block so the sdc1 slots land at 0x18/0x20/0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -80652,6 +80824,14 @@
   "score_after": 1786
  },
  {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Next step: compile the saved best once and fix the frame first (target frame 0x38 with s0-s7 and ra at 0x34; *0x4C is done with a sll/subu chain, not multu).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040860.3685791,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
   "function": "getRectSampleMask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (score 1301), not the inherited machine draft. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; the candidate locals block sits 8 bytes too high. Next step: compile the saved best once and fix the frame offsets first.",
   "by": "api-claude-haiku-5-5-20",
@@ -81034,6 +81214,14 @@
   "score_after": 80
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; I stopped before any compile because my session effort budget is nearly used. Saved best is rev 84c1016ff86f2ef36702 (score 12779; ido-5.3 twin 12646). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly. Replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels. Next step: restructure the switch(arg1) dispatch as one if-range check plus a single switch on arg1 that calls the matching func_802DXXXX, then fix the frame and the D_80343xxx float loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041405.277844,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
   "function": "initBossEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; I stopped before any compile because my session effort budget is nearly used. Saved best is rev d6393fd75bb96f4582ea (score 5594). Both the draft and the saved best use M2C_MEMCPY_ALIGNED, which does not match. The target is about 327 instructions with a 0x110 frame, and arg0 lives in $s5, not $s0. It has two loops: one over the 0x24-byte D_80323828 table, and one over the 0x3C-byte D_8032384C table with stride 0x194 up to 0x7E4. Next step: replace M2C_MEMCPY_ALIGNED with explicit word copies, put arg0 in an s5-held local, and rebuild the two loops from the target asm before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -81108,7 +81296,7 @@
   "score_after": 13366
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "Compiled saved best 337925d516620535a59a: score 8650 (75.7%). Frame mismatch: target addiu sp,-0xb8 (sw a0 at 0xb8), candidate -0x48. Many w0/w1 display-list temporaries get wrong register assignment (lui/ori pairs swapped between t8/t9/t6/t7). Previous attempts (full rewrite 15388, 9806 variant) did not improve. Next step: build the 0xB8 frame first (needs sp34[3] plus saved s0-s7, fp, ra), then fix the constant-building order for the w0/w1 pairs using a single helper-free sequence per write.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797041577.342124,
@@ -100386,6 +100574,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
+  "function": "drawTextAt",
+  "text": "Not matched. Compiled a cleaned draft (rev fd817fef56e46f370195, de-fenced, no do-while wrappers): score 8905, worse than saved best 5186. Main diffs: the target frame is 0x38 with ra at 0x34 and s7 at 0x30; the candidate has 0x40 with an extra s3 spill, and it recomputes gPendingDrawCount*0x4C with multu where the target uses sll/addu/subu. The target also loads gChanState into $t6 before the width loop. Next step: restore saved best (5186, or fc990bd4 per the earlier note), write the *0x4C index as (n<<2)+n<<... (sll/subu chain, i.e. n*76 = ((n*4+n)*16)-n*4 style) to match the target, then fix the frame before registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797279796.615177,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
   "function": "getRectSampleMask",
   "text": "Near match, not exact. Best: rev a0377d6085463e68a017, score 567 (saved best 563 from rev ce0a11721592b9ae61a1 under the older source). Inlining the sp38/sp40/sp4C/sp50 locals (rev be7b51177fee121e14c4) brought the frame from 0xa8 to 0x98, still 8 bytes over the target 0x90, with score unchanged at 567. Remaining diffs: frame, `move $a1,$t8` x3 (the 0x8888 bit-or temp should reuse the $t8 register), and `sll/ori` register choice in the second loop. Branch-orientation swaps (if arg4>=arg6 etc.) scored 787-1347, all worse, so don't retry them. Next step: remove one more 8-byte stack slot (try dropping temp_fv0 and computing 2.0f*temp_fa1 inline in the loop condition) and check the frame is 0x90 before touching registers.",
   "by": "claude-haiku-61",
@@ -101736,6 +101933,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4ffeb29b4eed9a3be580c569fa9068de5a6d728e04628059730c0be5a90a77fa"
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "Not matched; releasing early because this session's effort budget is nearly spent and the current candidate cannot get closer without the missing control flow. Candidate score 24714 is worse than saved best 11169 (emits 146 of 355 target instructions). Missing: 17-way switch-1 dispatch on arg1 calling func_802DAC90..func_802DCCBC (cases 1-5,6,7,8,9,10,11,12,13,14,15,16,17) then switch-2 on m18 with f32 table writes D_80343ED0..F08 and the 3 callee-table calls at +0x1C; the final m541=1 path. Target frame is 0x40 (sw a1 at 0x44, sw a2 at 0x48, ra at 0x24, s0 at 0x20); candidate got 0x68 so locals are over-allocated. Next step: restore saved_best (11169), rebuild the switch-1 dispatch as a plain switch with case labels (no goto arms), and fix the 0x40 frame before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797285572.095164,
+  "score_before": 14624,
+  "score_after": 14624,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:59056039c205505eb2e41bf4e252dec1a1bbf804442b838f416a324115fa9cae"
+ },
+ {
   "function": "func_802D8BC8",
   "text": "Not matched. Saved best fdf25e47a2c47d62fa4a re-measured at 1940 (94.6%): frame 0xD8 vs target 0xD0, and the target's sw a1 at 0xD4 vs ours at 0xDC. The spC0/spBC locals are over-allocated by 8 bytes. Also the call order differs at lines 78-83 (func_802AEE00 is called before the func_802B01E0 store, and the target reads f0 via mfc1 after func_802B0004). Earlier attempts: spC0[5]->spC0[4] (2401), spC0[4] minus temp (2337). This exact source has been judged 9 times already, so change the frame layout first. Next step: shrink the spC0/spBC group to make the frame 0xD0, then check the reordered calls at lines 78-83 before touching registers.",
   "by": "claude-haiku-61",
@@ -101789,7 +101995,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da4f51cc25f04e1b8fd84a12b2dd996c13b8371fba49e899cabd1b4fbb64b215"
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "Not matched. Re-read the saved best (8348) and m2c draft; no compile this session. Frame is 0xb8 in the target (ra, fp, s2-s7 saved, sp34/38/3C spills) while every candidate gets 0x48 because the candidate keeps almost nothing live across the loop. Next step: find which values the target keeps in s-registers across the loop (likely the display-list cursor reloaded per command from gDisplayListPtr, with the loop-carried values var_ra/var_s7/sp3C..sp34 kept in regs); try a version where the 40 command writes go through one local CursorRec8 *dl per store group and check the frame before tuning operands.",
   "by": "claude-haiku-61",
   "created_at": 1797285941.453167,
@@ -108310,6 +108516,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
+  "function": "drawTextAt",
+  "text": "claude-haiku-61: Not matched. Best from this session 7676 (rev 72c790c3946805e7c709), vs saved best 5186. Writing `n*0x4C` as `((((n<<2)+n)<<2)-n)*4` removes the multu the earlier draft used (8441 -> 7676). Remaining gap: the target frame is 0x38 with ra at 0x34 and s0..s7 at 0x14..0x30, while the candidate allocates 0x40 with an extra spill. The target also loads gChanState once before the font lookup, and reuses the first-iteration v pointer. Next step: start from saved_best (5186), change only the frame by keeping the loop's pointer in one register, then compile once.\nRewrote the 0x4C index as shift chain, and a fresh loop body\nScore 7676, worse than saved 5186; frame 0x40 vs 0x38",
+  "by": "claude-haiku-61",
+  "created_at": 1797386458.0475788,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
   "function": "getRectSampleMask",
   "text": "Not matched. Saved best is 563 (rev ce0a11721592b9ae61a1). Current best this session: rev 1f78a2f6e6c70dcdf1a5, score 567, frame 0xa0 vs target 0x90. Dropping the sp58/sp5A locals and inlining 2*temp_fa0 / 2*temp_fa1 moved the frame from 0xa8 to 0xa0. Still open: the frame is 0x10 too big, the arg spills (a2/a3 at 0x98/0x9c in target) sit 0x10 too high, and the 0x8888 and 0xF000 loops pick $a1/$t8 and $t9/$t8 differently.\nRemoved sp58/sp5A and inlined the 2*temp factors (score 568->567, frame 0xa8->0xa0). try_local_repairs stack_padding/spill_normalization: no applicable trials left.\nFrame 0xa0 now; 0x10 still over target 0x90; a2/a3 spills at 0xa8/0xac vs target 0x98/0x9c; register choice in both loops still differs.",
   "by": "claude-haiku-61",
@@ -109625,6 +109840,14 @@
   "score_after": 3386
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (no compile). The draft (rev acd6c38b0c04ed4fecc0) is a 355-instruction m2c output with a 17-way switch dispatching to func_802DAC90..func_802DCCBC, goto-based switch arms, and a `__repair_home1 = &arg1` hack. The saved best (84c1016ff86f2ef36702, 12779) is the better starting point. Next step: rewrite from the assembly as plain C, first matching the prologue (func_80316F94, the 0xFFFF check, and the struct zeroing block) before the switch dispatch.",
+  "by": "claude-haiku-61",
+  "created_at": 1797391222.037652,
+  "score_before": 11169,
+  "score_after": 11169
+ },
+ {
   "function": "func_802D8BC8",
   "text": "Releasing without a match; it can't get closer in this session. Best revision fdf25e47a2c47d62fa4a re-measures at 1940 (frame 0xD8 vs target 0xD0). Local repairs did not help: u32 spBC gives 1940, moving the arg1<600 branch gives 2885, s32 prototypes give 1990. Fixing the frame needs several coordinated edits (fold spBC into spC0 and fix every use and the &spBC argument), which compile_patch cannot apply in one edit. Next step: apply the spBC-fold as one full-source compile_and_diff (include the M2C_FIELD header), then check whether the frame drops to 0xD0.",
   "by": "claude-haiku-61",
@@ -109678,7 +109901,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da4f51cc25f04e1b8fd84a12b2dd996c13b8371fba49e899cabd1b4fbb64b215"
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "Local repairs on the saved best (fence_edge_in, member_store_replay, explicit_loop_backedge, store_value_lifetime, signedness, declaration_order): none beat 8348. u32 sp34 gives the same 8348. Goto/loop variants were equal or worse.\nUnchanged at 8348 (76.6% match). Target frame is 0xb8; candidate is 0x48, so the candidate keeps too little live across the loop. Target uses move $s7,$zero x4 and sll/andi per iteration; candidate reloads sp34 from the stack.",
   "by": "claude-haiku-61",
   "created_at": 1797391452.934622,
@@ -113093,6 +113316,14 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile attempt this session; claimed and released to keep the claim clean. The inherited candidate (rev 48bbf77958268db47adf) is a machine draft with leftover macro scaffolding (do/while(0) fences, __base/__index temporaries). Its notes say the best result was 7676 (rev 72c790c3946805e7c709) against a saved best of 5186. Remaining gap: target frame is 0x38 with ra at 0x34 and s0..s7 at 0x14..0x30; candidate uses 0x40 with an extra s3 spill. Target loads gChanState once before the font-width loop. Next step: rebuild from the target assembly with a clean body (no fence macros), then fix the frame size before registers. Use n*0x4C as ((((n<<2)+n)<<2)-n)*4 to avoid multu.",
+  "by": "claude-haiku-61",
+  "created_at": 1797402471.109812,
+  "score_before": 5186,
+  "score_after": 5186
+ },
+ {
   "function": "getRectSampleMask",
   "text": "Not matched. Best candidate this session: rev 051e2bd6ac0b1ddee6e6 (score 567, frame 0x98 vs target 0x90). It drops the sp38/sp40/sp50/sp4C locals and passes temp_ft2/temp_ft0 directly to the callee. Removing the sp40 local as well (rev 989ecac210e9c78dff2c) gave 568 and kept the 0x98 frame. The remaining frame gap is 8 bytes; local stack offsets are still 8 bytes too high. The 0x8888 loop uses $a1 where the target uses $t8, and the 0xF000 loop uses $t8 where the target uses $t9.\nNext step: find the last 8 bytes of frame. The likely cause is one more f32 temporary (temp_fa0/temp_fa1 spilled across the callee). Try reusing the loop-invariant temps, then fix the register choice in the two loops last.\nDropped sp38/sp40/sp50/sp4C f32 locals and passed temp_ft2/temp_ft0 straight to the callee; also tried also removing sp40 (568, worse).\nFrame 0xa8 -> 0x98 (target 0x90); score 567 unchanged on the best revision; 0x8888 and 0xF000 loop registers still differ.",
   "by": "claude-haiku-61",
@@ -114292,6 +114523,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4ffeb29b4eed9a3be580c569fa9068de5a6d728e04628059730c0be5a90a77fa"
  },
  {
+  "function": "initVehicleSpawn",
+  "text": "Why it cannot get closer now: the current draft's control flow (goto-into-switch arms) is structurally wrong, so small register/operand edits cannot reduce the score. The next step needs a full structural rewrite of switch-1 as a plain switch (cases 1..17 with a shared break) and a frame-size fix, which this session did not have budget for. Candidate acd6c38b0c04ed4fecc0 scores 11169 (68.5%), the saved best. Next step: write the plain-switch rewrite of switch-1 (cases 1..17 call func_802DAC90..func_802DCCBC, then switch on m18 with the f32 table constants), compile it once, and check the frame is 0x40 with ra at 0x24.",
+  "by": "claude-haiku-61",
+  "created_at": 1797406655.660912,
+  "score_before": 14624,
+  "score_after": 11169,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:59056039c205505eb2e41bf4e252dec1a1bbf804442b838f416a324115fa9cae"
+ },
+ {
   "function": "func_802D8BC8",
   "text": "Why it cannot get closer this session: the remaining diff is call ordering and stack size inside the spC0/spBC block, and the one declaration-order experiment went backward (2371). Next step for the next agent: restart from the saved best fdf25e47a2c47d62fa4a, change only the spBC/spC0 size pair to remove the 8-byte over-allocation, then move the func_802AEE00 call before the func_802B01E0 store to match the target's call order.",
   "by": "claude-haiku-61",
@@ -114344,7 +114584,7 @@
   "score_after": 13212
  },
  {
-  "function": "func_8021D44C",
+  "function": "drawChannelFogStrip",
   "text": "claude-haiku-61: Added `s32 padLocal[28];` to candidate 03b53718f3f0f714fd6c (compile_patch, revision 7ec60f0b2fce52c3fedd). Score 8348 -> 8345. Frame now matches (addiu -0xb8 / 0xb8). Remaining diff is structural, not frame: (1) target loads the data pointer into $s0 (lw $s0,0($t9)) while candidate uses $t5; (2) the constant-word writes for temp_v0_7/8/9 are in the wrong order (target: ori 0xc008 before lui 0xf200; lui 0x108/0xf570 pairs swapped); (3) target keeps s0/s3/s2 holding constants across the loop, candidate reloads sp34/38/3C from stack. Budget after the patch was 3/3 without improvement. Next step: rewrite the prologue writes so the two gDisplayListPtr words per command are emitted in the target order (temp_v0_7 w1 before w0), and hoist the 0xE44FC000/0x01000000 loop constants into locals so they live in s-registers.",
   "by": "claude-haiku-61",
   "created_at": 1797406839.390163,
@@ -115651,6 +115891,15 @@
   "created_at": 1797411287.350423,
   "score_before": 1786,
   "score_after": 1786
+ },
+ {
+  "function": "drawTextAt",
+  "text": "claude-haiku-61: Not matched. Two clean rewrites this session: byte-offset version scored 7832 (rev 81885efa51c8fdfe6423); reordering to read gChanState/font before the req address gave 7682 (rev 11b2630c70097a0d11eb). Both are well below the saved best 5186, so the saved best source is the better starting point. Remaining differences: target loads gChanState first, then gCurFontIndex, then the font pointer chain, and computes gPendingDrawCount*0x4C with sll/addu/subu (shift-add chain, not multu). Candidates instead emit lui gPendingDrawCount and a separate lui gRgbaRed etc. ordering. Stack: target frame 0x38 with s0..s7 at 0x14..0x30; candidates use 0x40 frame with an extra spill.\nNext step: start from saved best (get_candidate base=saved_best), do not use the rewrites above, and change only the first statement that reads gChanState so that it matches the target's lui $t6,%hi(gChanState) at the top.",
+  "by": "claude-haiku-61",
+  "created_at": 1797411326.352116,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
  },
  {
   "function": "appendGfxWindowSetup",
@@ -122451,6 +122700,14 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session with no compile attempted. The inherited machine draft carries macro scaffolding (do/while(0) fences and __base/__index temporaries) that should be removed before compiling. Saved best per the earlier handoff is 5186 (rev 72c790c3946805e7c709 scored 7676, so start from saved_best, not the draft). Next step: get_candidate(base=\"saved_best\"), then compile once and fix the first mismatch in the gChanState read at the top.",
+  "by": "claude-haiku-60",
+  "created_at": 1797790775.233898,
+  "score_before": 5186,
+  "score_after": 5186
+ },
+ {
   "function": "getRectSampleMask",
   "text": "Not matched. Saved best 563 (rev ce0a11721592b9ae61a1, frame 0x98 vs target 0x90). A fresh rewrite scored 7070 (discard). Dropping the dead sp58 local and the sp5A block gives rev 58350d767ec3e053e520 at 567 with frame 0xa8 vs target 0x90; the arg spills sit at sp+0xa8..0xb4 instead of sp+0x90..0x9c. try_local_repairs (stack_padding, spill_normalization) had no applicable trials. Move on: the frame gap is a structural local-set question, not a register-level one.\nRemoved dead sp58 local and sp5A block; kept sp38/sp40/sp50/sp4C float locals.\nScore 563 -> 567; frame 0xa8 vs 0x90; the 0x18 extra is the remaining stack gap.",
   "by": "claude-haiku-60",
@@ -122965,6 +123222,15 @@
   "score_before": 1015,
   "score_after": 1015,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cedd33f9f132894977d44a946d7002b84eb328b180d0e2b0a665cc216bada38"
+ },
+ {
+  "function": "drawTextAt",
+  "text": "[claude-haiku-60] Second handoff for drawTextAt. The clean rewrite now reaches 7020 (rev be7bd6439c753688d115), still worse than the saved 5186 (rev 5e872d37486d5e03a061). Key fixes so far: the record offset must be built as ((((c<<2)+c)<<2)-c)<<2 (not *0x4C); the gChanState load is first; the per-character loop should be a for-loop with off += 2. The frame is 0x40 (target 0x38) and the s-register save order is still off (target saves s7 at 0x30, ours s6). Next step: from be7bd6439c753688d115, make the gChanState/gCurFontIndex loads in the target order (chanState first, then fontIndex, then the 0x44 load) and fix the frame to 0x38 by dropping the separate roff local (fold it into rec); then check the s7..s0 save order.\nclean C with shift/add record offset and for-loop per char; frame 0x40, scored 7020\n7020 vs saved 5186; load order and save order still differ",
+  "by": "claude-haiku-60",
+  "created_at": 1797808785.5322702,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
  },
  {
   "function": "scaleByLevelGap",
@@ -124846,6 +125112,14 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e281a6d7edaafa6926ebf3a8ce76dcad5c00475f7327f2d3dba76c66c68a2cf"
  },
  {
+  "function": "updateMenuNavigation",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; no compile this claim, released so it is not held. The m2c draft has an undefined local (unset_a1 used in the final if) and gotos into switch cases that need rewriting as a plain switch. The first part is four float-sign threshold checks on func_80223F4C(0/1, 0/1) results writing arg0+0x8C and +0x90. Next step: remove the unset_a1 and goto artefacts, write the two switches plainly on u8 fields at +0x1B/+0x1C, then judge.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658239.312129,
+  "score_before": 12316,
+  "score_after": 12316
+ },
+ {
   "function": "initPlayerVehicle",
   "text": "Profile probe: this saved C scores 920 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -124928,6 +125202,14 @@
   "score_after": 2736
  },
  {
+  "function": "updateMenuNavigation",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Draft (rev 1be1a8ac9d46e883d41d) has an undefined local unset_a1 in the final if, gotos into switch cases (switch_1_6/7/9/10, block_63/64) that need rewriting as plain switches, and u8 temporaries that should be checked against the target. The first part is four float-sign threshold checks on func_80223F4C(0/1, 0/1) results writing arg0+0x8C and +0x90. Next step: remove unset_a1 (decide whether it is a real arg or the 0x90 == 3 path), rewrite the switches without goto, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795652.3564959,
+  "score_before": 7361,
+  "score_after": 7361
+ },
+ {
   "function": "resetMainMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: context budget nearly used, no compile run. The saved candidate (cd86ef1299d134e4c294, score 830 per the previous agent) fails to compile in the current draft form: D_80348B9F is declared as u8 but used via (&sp38[0])[D_80348B9F] and D_8032AA8C/D_80327074 need extern s32 declarations already present. Next step: from the saved best, keep the sp38 f32[7] local and the struct copy, check the frame 0x58, then fix the call-argument index expression and the D_8032AA8C store.",
   "by": "api-claude-haiku-5-5-20",
@@ -124968,6 +125250,14 @@
   "score_before": 6581,
   "score_after": 6581,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e281a6d7edaafa6926ebf3a8ce76dcad5c00475f7327f2d3dba76c66c68a2cf"
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The m2c draft (rev 1be1a8ac9d46e883d41d) is not compilable as-is: unset_a1 is an undefined local used in the final if (it should be a parameter or a value loaded from the caller; check the arg1 use), and the switch on temp_a3 has gotos into switch-2 case labels (switch_1_6/7/9/10, block_63/64) that must be rewritten as plain switch cases or a single switch with shared bodies. The first half is four float-sign threshold checks on func_80223F4C(0/1,0/1) results writing arg0+0x8C and +0x90 (the |x| < threshold reset and the >/< threshold set pattern). Next step: remove the gotos, make the first section compile alone, then match the two switch blocks.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820932.310431,
+  "score_before": 7361,
+  "score_after": 7361
  },
  {
   "function": "resetMainMenu",
@@ -125028,6 +125318,14 @@
   "score_after": 2706
  },
  {
+  "function": "updateMenuNavigation",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: low effort budget. The draft (rev 83d94dd861928b0f97a6, saved 7361) does not compile: unset_a1 is an undefined local in the final `if (unset_a1 != 0)`, which should come from the caller or a real value. The switch on temp_a3 and the switch on var_t0 use gotos into case bodies (switch_1_6/7/9/10, block_63/64) that must become plain cases. The first part (four f80223F4C float sign tests, then the 0x8C and 0x90 state writes) looks right. Next step: remove the gotos and the unset_a1 line, then compile and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848802.981009,
+  "score_before": 6926,
+  "score_after": 6926
+ },
+ {
   "function": "resetMainMenu",
   "text": "Saved best still the 825 draft (rev 98e3b6aadcbf32ce1442, record struct + __repair_blk7 copy). A cleaner rewrite (rev 7692df08fd3cb517a5a9, score 1071) uses s32 temp, f32 sp38[7], Blk7 struct copy from D_803270F0 (word-pair lw/sw, matches target), func calls with s32 prototypes, stores via (u8*)arg0 offsets. Remaining diffs: (1) target keeps constant 6 in $t0 loaded right after `addiu $v0,1` and before the lui of D_80326FE4, then uses `sb $t0,0x19` and `addiu $t1,$t0,-1` for 0x32; our compiler sinks the constant 6 to its use (tried `s32 six=6` at top, after temp, inline block: 1070/1071/1711/1356; none fixed the early placement). (2) sp38 sits at 0x3c instead of 0x38 (extra 4 bytes below it; moving the temp declaration changed nothing). Next step: find a source form that forces `six` live across the first stores (e.g. store 0x19 via a volatile-free temp declared before the 0x14 load), or keep the 825 draft and fix the 0x38 frame offset by removing the stray local.",
   "by": "api-claude-haiku-5-5-20",
@@ -125054,6 +125352,14 @@
   "score_after": 2706
  },
  {
+  "function": "updateMenuNavigation",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Draft is not compilable as-is: unset_a1 is an undefined local in the final `if (unset_a1 != 0)` (should be a real value, e.g. a parameter or flag derived from the caller); the switch on temp_a3 and switch on var_t0 use gotos into case bodies (switch_1_6/7/9/10, block_63/64) that must be restructured. Next step: fix unset_a1 first, then rebuild the two switches from the asm without gotos.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864882.3277922,
+  "score_before": 6926,
+  "score_after": 6926
+ },
+ {
   "function": "initPlayerVehicle",
   "text": "Saved best stays 405 (rev 263b5fa0cf689202aa70). Tried the f32 local wrapping sp44.w[D_80348B9F] in a nested block (rev 6b962998f04bb4daae30): 411, frame 0x70 vs target 0x68, sp44 at 0x4c vs 0x44, so the extra local grows the frame by 8 and shifts the struct slots. Next step: find a way to pass the f32 without a named local that adds stack (e.g. read the float via lwc1 directly in the call expression with a cast to f32 on the Tbl7 member), or reduce pad[2] so the frame drops to 0x68 before judging registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -125069,6 +125375,14 @@
   "created_at": 1796871640.453193,
   "score_before": 2706,
   "score_after": 2706
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending at the session budget. Draft (rev 83d94dd861928b0f97a6, saved 7361) does not compile: unset_a1 is an undefined local in the final `if (unset_a1 != 0)` (should be a real value, e.g. from the caller). The switch on temp_a3 and the switch on var_t0 use gotos into case bodies (switch_1_6/7/9/10, block_63/64) that must be restructured. Next step: rewrite both switches without gotos (one switch per block, shared tail as a helper or duplicated), then compile for the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876343.9233122,
+  "score_before": 6926,
+  "score_after": 6926
  },
  {
   "function": "initPlayerVehicle",
@@ -125126,6 +125440,14 @@
   "created_at": 1797078435.4117289,
   "score_before": 2706,
   "score_after": 2706
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget reached. Draft (rev 83d94dd861928b0f97a6) does not compile: unset_a1 is an undefined local in the final `if (unset_a1 != 0)` (should be a real flag, probably derived from arg1 or a caller value); the switch on temp_a3 and the switch on var_t0 use goto into case bodies (switch_1_6/7/9/10, block_63/64) that must be restructured. Next step: rewrite both switches as plain cases without gotos (duplicate the shared bodies or use if-chains), then compile and read the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079760.819231,
+  "score_before": 6926,
+  "score_after": 6926
  },
  {
   "function": "resetMainMenu",
@@ -125222,6 +125544,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e281a6d7edaafa6926ebf3a8ce76dcad5c00475f7327f2d3dba76c66c68a2cf"
  },
  {
+  "function": "updateMenuNavigation",
+  "text": "Not matched. Compiled a partial stub (rev 7dfa3c3406c623565133, score 28392), so that score does not measure the real function: it emits 90 of 352 target instructions. The saved draft does not compile (undeclared `unset_a1`, gotos into switch case bodies). Target frame is 0x28 (ra at 0x14, a1 at 0x2c, a2 at 0x28, f0 spills at 0x24/0x20); the draft's 0x20 frame is wrong. Structure: four func_80223F4C(\u2026) float reads, abs-value threshold checks writing arg0+0x8C and arg0+0x90, a switch-1 block gated on arg0+0x89 == 1 and (u32)(state-1) < 5, a switch-2 block gated on arg0+0x89 == 2 or arg1 >= 2, then func_802B17F4(arg0+8) when var_t0. Next step: get_assembly for the full 352 lines, then rewrite both switches as if/else chains with no gotos, decide `unset_a1` from the assembly (an extra arg or a loaded byte), and fix the 0x28 frame before judging registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797285537.788519,
+  "score_before": 11131,
+  "score_after": 11131,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e386012afeefa9be3a2d2a48c0186359ce7dc7c24f2b8d23f78ffe547470b21c"
+ },
+ {
   "function": "resetMainMenu",
   "text": "Not matched. Saved best is 820 (rev 035cea327cddebcad280); keep it. Cannot get closer by statement edits: the one new edit (field_32 read back from field_19) scored 930, worse, and two earlier prior agents got 1071 and 3985 from clean rewrites. The target keeps literal 6 in $t0 across the field_19 store and the -1 computation; IDO here re-materializes 6 and reloads field_19 instead. Next step: one compile of the ido-5.3 recorded variant (800) via try_compiler to see if its register use is the profile difference; no suggest unless it is exact under that profile.",
   "by": "claude-haiku-61",
@@ -125267,6 +125598,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e281a6d7edaafa6926ebf3a8ce76dcad5c00475f7327f2d3dba76c66c68a2cf"
  },
  {
+  "function": "updateMenuNavigation",
+  "text": "Not matched. Best candidate 95a04e2623d432bfd996 at 7721 (saved best 6539). The draft compiles. Remaining issues: stack layout (spills at 0x18-0x20 vs target 0x1c-0x24), the literal 0.0f causing a .rodata reference, register allocation for var_t0 and the 0x8C/0x90 state writes, and the switch with goto block_64. The next step is untested because the move-on rule was reached first.\nStack-slot reorder of sp24/sp1C/sp20 (no gain, 7719 -> 7721). Literal 0.0f compares kept.\nNo improvement in 3 compiles. Linker warns the candidate references .rodata+0x0 for literal 0.0f; target instead loads D_803427BC via lui $at twice, so the zero is probably a global float.",
+  "by": "claude-haiku-61",
+  "created_at": 1797391216.381435,
+  "score_before": 11131,
+  "score_after": 7719,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e386012afeefa9be3a2d2a48c0186359ce7dc7c24f2b8d23f78ffe547470b21c"
+ },
+ {
   "function": "resetMainMenu",
   "text": "claude-haiku-61: no match. Best stays 820 (saved); current source 821. Tried `s32 six = 6;` used for field_19 and `six - 1` for field_32: score 821, unchanged diff (IDO still re-materializes 6 into $t6 for the sb and loads 5 into $t0; target keeps 6 in $t0 and does addiu $t1,$t0,-1). Remaining diff is regalloc/order only, plus the 7-store register. Next step: try writing field_32 before field_19 (store order swap) to see if the target's single live $t0=6 emerges; a local-variable form alone does not change it.",
   "by": "claude-haiku-61",
@@ -125292,6 +125632,14 @@
   "score_before": 6581,
   "score_after": 6581,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3e281a6d7edaafa6926ebf3a8ce76dcad5c00475f7327f2d3dba76c66c68a2cf"
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unchanged to leave it for a deeper pass. Saved best (7719 per the earlier handoff, rev 95a04e2623d432bfd996) is the start, not the m2c draft, which has goto-into-case labels that don't compile cleanly. Known issues from the previous handoff: stack layout (spills at 0x18-0x20 vs target 0x1c-0x24), a 0.0f literal pulling in a .rodata reference, register allocation for var_t0, and the switch-1 goto block_64 structure. Next step: start from rev 95a04e2623d432bfd996, fix the frame by reordering sp1C/sp20/sp24 declarations first, then check the literal and var_t0 lifetimes.",
+  "by": "claude-haiku-61",
+  "created_at": 1797406625.08721,
+  "score_before": 6539,
+  "score_after": 6539
  },
  {
   "function": "initRadialEffects",
@@ -133635,351 +133983,35 @@
   "score_after": 0
  },
  {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Draft references undeclared symbols D_8024E77C (f32), D_8024E78C (s32), D_802536D4 (char[]); declare them before the first compile. The draft has a stray do-while(0) wrapper and a fence block that are likely artifacts to remove.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655132.463577,
-  "score_before": 6402,
-  "score_after": 6402
+  "function": "func_8030BFA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: rename_symbol fails with 'Linux compiler runner is not ready'. Next: rename_symbol func_8030BFA0 -> saveGameToEeprom, then polish with arg0->unusedArg, p->buf, sum->checksum, tmp->floatBits.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: rename_symbol fails with 'Linux compiler runner is not ready' (checked again). Plan: rename func_8030BFA0 -> saveGameToEeprom, then polish with arg0->unusedArg, p->buf, sum->checksum, tmp->floatBits.",
+  "by": "claude-haiku-113",
+  "created_at": 1798203426.339371,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Draft's undeclared symbols D_8024E77C, D_8024E78C, D_802536D4 are already declared extern in the candidate, so it should compile. Draft has stray do{}while(0) wrappers and a fence block to remove. Next step: compile once for a baseline, then simplify the temp_v0 / D_802710E0 index arithmetic (0x4C stride struct) and the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791132.060151,
-  "score_before": 5942,
-  "score_after": 5942
+  "function": "func_8030BFA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] rename_symbol (func_8030BFA0 -> saveGameToEeprom) fails with \"The Linux compiler runner is not ready. Choose Prepare Linux runner in Compilers & tools.\" polish_function needs a real name first, so nothing could be applied. Next: after preparing the Linux runner, rename to saveGameToEeprom, then polish with renames arg0->unusedArg, p->buf, sum->checksum, tmp->floatBits, i->idx, c/b->byteVal, and a one-line comment.",
+  "by": "claude-haiku-113",
+  "created_at": 1798203443.010435,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "drawTextAt",
-  "text": "Not matched. Clean rewrite (revision 2aaaba5aba9ace602230, score 7575) is worse than saved best fc990bd4 (5942). Clean version uses idx=D_8024E78C loaded once, ent=D_802710E0+idx*0x4C, s3 chain from D_8024E710 +0x44 then D_8024E784[0]*4, a loop for(r=0;r!=n;r++) with per-entry s16 stores at +0x14. Target loads D_8024E710 first (lui t6), then D_8024E78C via s4 and reuses the D_802710E0 base in s5; the index multiply is done as ((n*4+n)*4-n)*4. Reordering the s3 line before idx (da96049d...) had no effect. Mismatches are mostly register allocation and ordering plus the loop shape (target blez s7 precedes the loop, uses blezl). Next step: start from saved_best (fc990bd4), keep the D_8024E710 chain first, and compare the loop body against target lines 60-120 with last_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817408.370664,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+  "function": "func_8030BFA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: rename_symbol fails with \"The Linux compiler runner is not ready. Choose Prepare Linux runner in Compilers & tools.\" Same blocker as the previous session. Next: prepare the Linux runner, then rename func_8030BFA0 -> saveGameToEeprom, and polish with arg0->unusedArg, p->buf, sum->checksum, tmp->floatBits, i->idx, plus a one-line comment.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed once; claim_readable returned the same function. Still blocked on rename_symbol (Linux compiler runner not ready). No compile was run, so this release does not count against claims.",
+  "by": "claude-haiku-113",
+  "created_at": 1798203472.284559,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. Start from saved best fc990bd4 (5942), not the inherited candidate. Undeclared symbols (D_8024E77C, D_8024E78C, D_802536D4) are already extern in the candidate. Remove the stray do{}while(0) wrappers and the fence block. Next step: compile the cleaned saved best once, then simplify the D_802710E0 index arithmetic so the base is loaded once and reused.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846489.001996,
-  "score_before": 5942,
-  "score_after": 5942
- },
- {
-  "function": "drawTextAt",
-  "text": "Not matched. Session effort was low. Tried a clean rewrite (loops for the per-entry s16 stores, idx=D_8024E78C loaded once, s3 chain from D_8024E710+0x44 then D_8024E784[0]*4): score 7335, worse than saved best 5942 (fc990bd4). Swapping s3 before idx changed nothing (7335). Target loads D_8024E710 first (lui t6) and only later reads D_8024E78C via s4, and it keeps the s-register order s7..s1 for the locals. Next step: start from saved best fc990bd4 rather than this rewrite, and try to make the first loads match: D_8024E710 read first, then D_8024E78C, then D_802710E0 base reused in s5, then the 0x4C multiply.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796858451.928873,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
-  "function": "drawTextAt",
-  "text": "Not matched. Tried a cleaned rewrite of saved-best (removed do{}while(0) wrappers and fence block, reordered s-regs): score 7426, worse than saved best 5942 (fc990bd4). Target frame is 0x38 with s0-s7 + ra at 0x34; candidate frame 0x40 with extra s4/s6 spills. Target computes D_8024E78C*0x4C via sll/addu/subu chain (x*5*... i.e. (x*4+x)*4-x)*4), not mul. Target loads D_8024E78C through s4 early, before D_8024E710. Next step: start from saved_best, fix frame size first (0x38, ra at 0x34) by reducing live locals across the loop, then match the mul-by-0x4C shift/sub sequence by writing idx*0x4C as a single expression used in each address.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872796.392837,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
-  "function": "drawTextAt",
-  "text": "Not matched. This session's clean rewrite (loop-based per-entry stores, width local, base pointer, n/i/j/k counters) scored 8716, worse than saved best 5942 (recover with get_candidate(base=\"saved_best\")). Its frame is 0x60 with extra s4/s6 spills and mul by 0x4C via multu; target frame is 0x38 and uses an sll/addu/subu chain for *0x4C, with s-regs s0-s7 and ra at 0x34. Target loads gChanState first (lui t6), then gCurFontIndex. Next step: start from saved_best, fix the frame size (0x38, no extra s4/s6 spills) before touching register order; express *0x4C as a plain multiply that IDO lowers to the shift chain only if it compiles that way, otherwise keep the explicit (x*5*4 - x)*4 form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011557.303197,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of a low-effort session and released without a compile. Start from the saved best (score 5942, recover with get_candidate(base=\"saved_best\")), not the shown draft. Two earlier rewrites scored worse: a loop-based rewrite at 8716 and a cleaned rewrite at 7426. Target facts: frame 0x38 with s0-s7 and ra at 0x34; D_8024E78C*0x4C is computed as an sll/addu/subu chain, not mul. The target loads gChanState first and loads D_8024E78C through s4 early. Next step: compile the saved best once, then fix the frame size (0x38 vs 0x40 with extra s4/s6 spills) before touching the multiply.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026626.4816651,
-  "score_before": 5942,
-  "score_after": 5942
- },
- {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released because my session allowance is nearly used. Start from saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Target frame 0x38 with s0-s7 and ra at 0x34; *0x4C is done with sll/subu chain, not multu. Next step: compile saved best once and fix the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031935.783623,
-  "score_before": 5942,
-  "score_after": 5942
- },
- {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Next step: compile the saved best once and fix the frame first (target frame 0x38 with s0-s7 and ra at 0x34), then the *0x4C shift chain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039833.4730282,
-  "score_before": 5942,
-  "score_after": 5942
- },
- {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Next step: compile the saved best once and fix the frame first (target frame 0x38 with s0-s7 and ra at 0x34; *0x4C is done with a sll/subu chain, not multu).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040860.3685791,
-  "score_before": 5942,
-  "score_after": 5942
- },
- {
-  "function": "drawTextAt",
-  "text": "Not matched. Compiled a cleaned draft (rev fd817fef56e46f370195, de-fenced, no do-while wrappers): score 8905, worse than saved best 5186. Main diffs: the target frame is 0x38 with ra at 0x34 and s7 at 0x30; the candidate has 0x40 with an extra s3 spill, and it recomputes gPendingDrawCount*0x4C with multu where the target uses sll/addu/subu. The target also loads gChanState into $t6 before the width loop. Next step: restore saved best (5186, or fc990bd4 per the earlier note), write the *0x4C index as (n<<2)+n<<... (sll/subu chain, i.e. n*76 = ((n*4+n)*16)-n*4 style) to match the target, then fix the frame before registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797279796.615177,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
-  "function": "drawTextAt",
-  "text": "claude-haiku-61: Not matched. Best from this session 7676 (rev 72c790c3946805e7c709), vs saved best 5186. Writing `n*0x4C` as `((((n<<2)+n)<<2)-n)*4` removes the multu the earlier draft used (8441 -> 7676). Remaining gap: the target frame is 0x38 with ra at 0x34 and s0..s7 at 0x14..0x30, while the candidate allocates 0x40 with an extra spill. The target also loads gChanState once before the font lookup, and reuses the first-iteration v pointer. Next step: start from saved_best (5186), change only the frame by keeping the loop's pointer in one register, then compile once.\nRewrote the 0x4C index as shift chain, and a fresh loop body\nScore 7676, worse than saved 5186; frame 0x40 vs 0x38",
-  "by": "claude-haiku-61",
-  "created_at": 1797386458.0475788,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile attempt this session; claimed and released to keep the claim clean. The inherited candidate (rev 48bbf77958268db47adf) is a machine draft with leftover macro scaffolding (do/while(0) fences, __base/__index temporaries). Its notes say the best result was 7676 (rev 72c790c3946805e7c709) against a saved best of 5186. Remaining gap: target frame is 0x38 with ra at 0x34 and s0..s7 at 0x14..0x30; candidate uses 0x40 with an extra s3 spill. Target loads gChanState once before the font-width loop. Next step: rebuild from the target assembly with a clean body (no fence macros), then fix the frame size before registers. Use n*0x4C as ((((n<<2)+n)<<2)-n)*4 to avoid multu.",
-  "by": "claude-haiku-61",
-  "created_at": 1797402471.109812,
-  "score_before": 5186,
-  "score_after": 5186
- },
- {
-  "function": "drawTextAt",
-  "text": "claude-haiku-61: Not matched. Two clean rewrites this session: byte-offset version scored 7832 (rev 81885efa51c8fdfe6423); reordering to read gChanState/font before the req address gave 7682 (rev 11b2630c70097a0d11eb). Both are well below the saved best 5186, so the saved best source is the better starting point. Remaining differences: target loads gChanState first, then gCurFontIndex, then the font pointer chain, and computes gPendingDrawCount*0x4C with sll/addu/subu (shift-add chain, not multu). Candidates instead emit lui gPendingDrawCount and a separate lui gRgbaRed etc. ordering. Stack: target frame 0x38 with s0..s7 at 0x14..0x30; candidates use 0x40 frame with an extra spill.\nNext step: start from saved best (get_candidate base=saved_best), do not use the rewrites above, and change only the first statement that reads gChanState so that it matches the target's lui $t6,%hi(gChanState) at the top.",
-  "by": "claude-haiku-61",
-  "created_at": 1797411326.352116,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session with no compile attempted. The inherited machine draft carries macro scaffolding (do/while(0) fences and __base/__index temporaries) that should be removed before compiling. Saved best per the earlier handoff is 5186 (rev 72c790c3946805e7c709 scored 7676, so start from saved_best, not the draft). Next step: get_candidate(base=\"saved_best\"), then compile once and fix the first mismatch in the gChanState read at the top.",
-  "by": "claude-haiku-60",
-  "created_at": 1797790775.233898,
-  "score_before": 5186,
-  "score_after": 5186
- },
- {
-  "function": "drawTextAt",
-  "text": "[claude-haiku-60] Second handoff for drawTextAt. The clean rewrite now reaches 7020 (rev be7bd6439c753688d115), still worse than the saved 5186 (rev 5e872d37486d5e03a061). Key fixes so far: the record offset must be built as ((((c<<2)+c)<<2)-c)<<2 (not *0x4C); the gChanState load is first; the per-character loop should be a for-loop with off += 2. The frame is 0x40 (target 0x38) and the s-register save order is still off (target saves s7 at 0x30, ours s6). Next step: from be7bd6439c753688d115, make the gChanState/gCurFontIndex loads in the target order (chanState first, then fontIndex, then the 0x44 load) and fix the frame to 0x38 by dropping the separate roff local (fold it into rec); then check the s7..s0 save order.\nclean C with shift/add record offset and for-loop per char; frame 0x40, scored 7020\n7020 vs saved 5186; load order and save order still differ",
-  "by": "claude-haiku-60",
-  "created_at": 1797808785.5322702,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; no compile this claim, released so it is not held. The m2c draft has an undefined local (unset_a1 used in the final if) and gotos into switch cases that need rewriting as a plain switch. The first part is four float-sign threshold checks on func_80223F4C(0/1, 0/1) results writing arg0+0x8C and +0x90. Next step: remove the unset_a1 and goto artefacts, write the two switches plainly on u8 fields at +0x1B/+0x1C, then judge.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658239.312129,
-  "score_before": 12316,
-  "score_after": 12316
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Draft (rev 1be1a8ac9d46e883d41d) has an undefined local unset_a1 in the final if, gotos into switch cases (switch_1_6/7/9/10, block_63/64) that need rewriting as plain switches, and u8 temporaries that should be checked against the target. The first part is four float-sign threshold checks on func_80223F4C(0/1, 0/1) results writing arg0+0x8C and +0x90. Next step: remove unset_a1 (decide whether it is a real arg or the 0x90 == 3 path), rewrite the switches without goto, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795652.3564959,
-  "score_before": 7361,
-  "score_after": 7361
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The m2c draft (rev 1be1a8ac9d46e883d41d) is not compilable as-is: unset_a1 is an undefined local used in the final if (it should be a parameter or a value loaded from the caller; check the arg1 use), and the switch on temp_a3 has gotos into switch-2 case labels (switch_1_6/7/9/10, block_63/64) that must be rewritten as plain switch cases or a single switch with shared bodies. The first half is four float-sign threshold checks on func_80223F4C(0/1,0/1) results writing arg0+0x8C and +0x90 (the |x| < threshold reset and the >/< threshold set pattern). Next step: remove the gotos, make the first section compile alone, then match the two switch blocks.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820932.310431,
-  "score_before": 7361,
-  "score_after": 7361
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: low effort budget. The draft (rev 83d94dd861928b0f97a6, saved 7361) does not compile: unset_a1 is an undefined local in the final `if (unset_a1 != 0)`, which should come from the caller or a real value. The switch on temp_a3 and the switch on var_t0 use gotos into case bodies (switch_1_6/7/9/10, block_63/64) that must become plain cases. The first part (four f80223F4C float sign tests, then the 0x8C and 0x90 state writes) looks right. Next step: remove the gotos and the unset_a1 line, then compile and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848802.981009,
-  "score_before": 6926,
-  "score_after": 6926
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Draft is not compilable as-is: unset_a1 is an undefined local in the final `if (unset_a1 != 0)` (should be a real value, e.g. a parameter or flag derived from the caller); the switch on temp_a3 and switch on var_t0 use gotos into case bodies (switch_1_6/7/9/10, block_63/64) that must be restructured. Next step: fix unset_a1 first, then rebuild the two switches from the asm without gotos.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864882.3277922,
-  "score_before": 6926,
-  "score_after": 6926
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending at the session budget. Draft (rev 83d94dd861928b0f97a6, saved 7361) does not compile: unset_a1 is an undefined local in the final `if (unset_a1 != 0)` (should be a real value, e.g. from the caller). The switch on temp_a3 and the switch on var_t0 use gotos into case bodies (switch_1_6/7/9/10, block_63/64) that must be restructured. Next step: rewrite both switches without gotos (one switch per block, shared tail as a helper or duplicated), then compile for the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876343.9233122,
-  "score_before": 6926,
-  "score_after": 6926
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget reached. Draft (rev 83d94dd861928b0f97a6) does not compile: unset_a1 is an undefined local in the final `if (unset_a1 != 0)` (should be a real flag, probably derived from arg1 or a caller value); the switch on temp_a3 and the switch on var_t0 use goto into case bodies (switch_1_6/7/9/10, block_63/64) that must be restructured. Next step: rewrite both switches as plain cases without gotos (duplicate the shared bodies or use if-chains), then compile and read the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079760.819231,
-  "score_before": 6926,
-  "score_after": 6926
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "Not matched. Compiled a partial stub (rev 7dfa3c3406c623565133, score 28392), so that score does not measure the real function: it emits 90 of 352 target instructions. The saved draft does not compile (undeclared `unset_a1`, gotos into switch case bodies). Target frame is 0x28 (ra at 0x14, a1 at 0x2c, a2 at 0x28, f0 spills at 0x24/0x20); the draft's 0x20 frame is wrong. Structure: four func_80223F4C(\u2026) float reads, abs-value threshold checks writing arg0+0x8C and arg0+0x90, a switch-1 block gated on arg0+0x89 == 1 and (u32)(state-1) < 5, a switch-2 block gated on arg0+0x89 == 2 or arg1 >= 2, then func_802B17F4(arg0+8) when var_t0. Next step: get_assembly for the full 352 lines, then rewrite both switches as if/else chains with no gotos, decide `unset_a1` from the assembly (an extra arg or a loaded byte), and fix the 0x28 frame before judging registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797285537.788519,
-  "score_before": 11131,
-  "score_after": 11131,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e386012afeefa9be3a2d2a48c0186359ce7dc7c24f2b8d23f78ffe547470b21c"
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "Not matched. Best candidate 95a04e2623d432bfd996 at 7721 (saved best 6539). The draft compiles. Remaining issues: stack layout (spills at 0x18-0x20 vs target 0x1c-0x24), the literal 0.0f causing a .rodata reference, register allocation for var_t0 and the 0x8C/0x90 state writes, and the switch with goto block_64. The next step is untested because the move-on rule was reached first.\nStack-slot reorder of sp24/sp1C/sp20 (no gain, 7719 -> 7721). Literal 0.0f compares kept.\nNo improvement in 3 compiles. Linker warns the candidate references .rodata+0x0 for literal 0.0f; target instead loads D_803427BC via lui $at twice, so the zero is probably a global float.",
-  "by": "claude-haiku-61",
-  "created_at": 1797391216.381435,
-  "score_before": 11131,
-  "score_after": 7719,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e386012afeefa9be3a2d2a48c0186359ce7dc7c24f2b8d23f78ffe547470b21c"
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unchanged to leave it for a deeper pass. Saved best (7719 per the earlier handoff, rev 95a04e2623d432bfd996) is the start, not the m2c draft, which has goto-into-case labels that don't compile cleanly. Known issues from the previous handoff: stack layout (spills at 0x18-0x20 vs target 0x1c-0x24), a 0.0f literal pulling in a .rodata reference, register allocation for var_t0, and the switch-1 goto block_64 structure. Next step: start from rev 95a04e2623d432bfd996, fix the frame by reordering sp1C/sp20/sp24 declarations first, then check the literal and var_t0 lifetimes.",
-  "by": "claude-haiku-61",
-  "created_at": 1797406625.08721,
-  "score_before": 6539,
-  "score_after": 6539
- },
- {
-  "function": "func_802E4E24",
-  "text": "Not matched. Tried a cleaned rewrite (no __repair_home1, goto-free switches, arg1 used directly, second switch as plain switch) but dropped the M2C_FIELD macro defines from the source, so it failed to compile (syntax error on every M2C_FIELD). Next step: re-run with the #ifndef M2C_DEFINES header block from the draft kept at top, then judge; the first switch (arg1-1 < 0x11 with 16 cases) and second switch (case 3/2/10/1/11 on s32 at 0x18) are the remaining structure to verify against assembly. Saved best is still ~14496-14624 (m2c draft).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658276.636933,
-  "score_before": 14624,
-  "score_after": 14624
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started beyond reading. Target is ~366 insns: prologue/field stores on arg0 (struct offsets 0x4,0xC,0x940,0x7D4,0x7D8,0x5DC,0x29C,0x664,0x24,0xF0,0x77D,0x77C,...), reads byte stack arg at 0x4B(sp) (a 5th arg / caller slot), calls func_802DCD74 and func_802D2730, then a 16-case switch (switch on arg1-1 with 0x11 range) dispatching to func_802DAC90..func_802DCCBC, then a second switch on arg0->m18 with float table stores (D_80343ED0..F08). The draft (m2c) uses M2C_FIELD macros and goto-based switches and does not compile cleanly in plain form; a clean rewrite is needed. Next step: check the 5th-arg byte (0x4B(sp)) in get_callers, then write a plain-C version with u8* field access and two real switch statements, and compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795778.335454,
-  "score_before": 13796,
-  "score_after": 13796
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The draft still has __repair_home1 (int *__repair_home1 = &arg1) and goto-based switches (switch_1_18/19/20/27/28 labels, block_28). Next step: drop the __repair_home1 hack and the M2C_FIELD-based struct casts, keep the M2C_FIELD define block at top, write the first switch (arg1-1 < 0x11, 16 cases) and the second switch on arg0->m18 as plain switch statements with the shared bodies duplicated, then judge. The prior attempt that removed the defines failed to compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820950.533571,
-  "score_before": 13796,
-  "score_after": 13796
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: low effort budget. The draft (rev 84c1016ff86f2ef36702, saved 13796) is not compilable as is: it has the `int *__repair_home1 = &arg1` hack, goto-based switches (switch_1_18/19/20/27/28 and block_28) and a long chain of Rec_func_802E4E24_temp_v0_N typedefs that should be dropped. Next step: remove the __repair_home1 hack (use arg1 directly), turn the two switches into plain switches (case 3 of switch 2 has the label switch_1_20), and compile to read the first mismatch. The Rec struct field offsets look usable.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848822.3642619,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Draft (rev 84c1016ff86f2ef36702) is not compilable: remove the `int *__repair_home1 = &arg1;` hack (use arg1 directly in the `!= 0x11` and switch tests), drop the Rec_func_802E4E24_temp_v0_N typedefs and M2C_FIELD calls for the indirect calls (use a typed function pointer), and convert the goto-based switches (switch_1_18/19/20/27/28, block_28) into a plain if/else with the two switches. Next step: do these rewrites first, then judge the frame layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864909.146903,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending at the session budget. Draft (rev 84c1016ff86f2ef36702, saved 13796) is not compilable as is: it has the `int *__repair_home1 = &arg1` hack (use arg1 directly in the `!= 0x11` and switch tests), goto-based switches (switch_1_18/19/20/27/28 and block_28), and a long chain of Rec_func_802E4E24_temp_v0_N typedefs that should be dropped. Next step: remove __repair_home1 and the temp typedefs, rewrite both switches without gotos (switch 2 on arg0->m18 as one block), then compile for the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876358.1591702,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: ending on session capacity. The displayed draft is not compilable: remove the int *__repair_home1 = &arg1 hack (use arg1 directly in the != 0x11 and switch tests), replace the goto-based switch arms and the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer for the indirect calls. Start from the saved best (rev 84c1016ff86f2ef36702, 12779; ido-5.3 profile recorded 12646). Next step: rewrite the switch-2 arms as a plain switch without gotos, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796954073.558872,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, nothing compiled. The draft in the saved candidate is not compilable as written. Fixes needed first: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; and replace the Rec_func_802E4E24_temp_v0_N typedef chain with one typed function-pointer cast for the indirect calls. The best measured attempt is 12646 under ido-5.3 (recorded earlier, not applied). Next step: make the draft compile under ido-7.1 first, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796955994.8597271,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). No compile performed. Saved draft (score 12779) is not compilable: remove the `int *__repair_home1 = &arg1` hack, use arg1 directly; replace goto-based switch arms with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer. Next step: rewrite from the assembly in clean C, then match the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796957706.460913,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; read the saved best only (84c1016ff86f2ef36702, historical 12779). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer. The ido-5.3 variant scored 12646 under its own profile. Next step: fix those compile errors first, then compile once to get the first real mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013361.022542,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Saved best 84c1016ff86f2ef36702 (historical 12779; ido-5.3 twin 12646). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with one typed function pointer; declare the M2C_UNK function-pointer field calls with real prototypes. Next step: after that cleanup, compile once and read the frame size before tuning the two switch dispatches (the first switch is on arg1-1 with an unsigned range check).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033497.773,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; I stopped before any compile because my session effort budget is nearly used. Saved best is rev 84c1016ff86f2ef36702 (score 12779; ido-5.3 twin 12646). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly. Replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels. Next step: restructure the switch(arg1) dispatch as one if-range check plus a single switch on arg1 that calls the matching func_802DXXXX, then fix the frame and the D_80343xxx float loads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041405.277844,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
-  "function": "func_802E4E24",
-  "text": "Not matched; releasing early because this session's effort budget is nearly spent and the current candidate cannot get closer without the missing control flow. Candidate score 24714 is worse than saved best 11169 (emits 146 of 355 target instructions). Missing: 17-way switch-1 dispatch on arg1 calling func_802DAC90..func_802DCCBC (cases 1-5,6,7,8,9,10,11,12,13,14,15,16,17) then switch-2 on m18 with f32 table writes D_80343ED0..F08 and the 3 callee-table calls at +0x1C; the final m541=1 path. Target frame is 0x40 (sw a1 at 0x44, sw a2 at 0x48, ra at 0x24, s0 at 0x20); candidate got 0x68 so locals are over-allocated. Next step: restore saved_best (11169), rebuild the switch-1 dispatch as a plain switch with case labels (no goto arms), and fix the 0x40 frame before tuning registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797285572.095164,
-  "score_before": 14624,
-  "score_after": 14624,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:59056039c205505eb2e41bf4e252dec1a1bbf804442b838f416a324115fa9cae"
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (no compile). The draft (rev acd6c38b0c04ed4fecc0) is a 355-instruction m2c output with a 17-way switch dispatching to func_802DAC90..func_802DCCBC, goto-based switch arms, and a `__repair_home1 = &arg1` hack. The saved best (84c1016ff86f2ef36702, 12779) is the better starting point. Next step: rewrite from the assembly as plain C, first matching the prologue (func_80316F94, the 0xFFFF check, and the struct zeroing block) before the switch dispatch.",
-  "by": "claude-haiku-61",
-  "created_at": 1797391222.037652,
-  "score_before": 11169,
-  "score_after": 11169
- },
- {
-  "function": "func_802E4E24",
-  "text": "Why it cannot get closer now: the current draft's control flow (goto-into-switch arms) is structurally wrong, so small register/operand edits cannot reduce the score. The next step needs a full structural rewrite of switch-1 as a plain switch (cases 1..17 with a shared break) and a frame-size fix, which this session did not have budget for. Candidate acd6c38b0c04ed4fecc0 scores 11169 (68.5%), the saved best. Next step: write the plain-switch rewrite of switch-1 (cases 1..17 call func_802DAC90..func_802DCCBC, then switch on m18 with the f32 table constants), compile it once, and check the frame is 0x40 with ra at 0x24.",
-  "by": "claude-haiku-61",
-  "created_at": 1797406655.660912,
-  "score_before": 14624,
-  "score_after": 11169,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:59056039c205505eb2e41bf4e252dec1a1bbf804442b838f416a324115fa9cae"
+  "function": "func_8030BFA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] rename_symbol fails with \"The Linux compiler runner is not ready. Choose Prepare Linux runner in Compilers & tools.\" Blocked before any edit. Next: rename func_8030BFA0 -> saveGameToEeprom, then polish with arg0->unusedArg, p->buf, sum->checksum, tmp->floatBits, i->idx, plus a comment. Needs Rec/Menu/Keys typedefs in the shared header first.",
+  "by": "claude-haiku-113",
+  "created_at": 1798203500.660325,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

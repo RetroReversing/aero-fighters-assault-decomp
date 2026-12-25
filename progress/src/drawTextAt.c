@@ -41,6 +41,9 @@ extern f32 gTextScaleX;
 extern f32 gTextScaleY;
 extern u8 sFontTooManyStringsErrMsg[];
 
+/**
+ * Queue a text draw request for the current font, color and scale.
+ */
 void drawTextAt(s32 x, s32 y, u8 *str) {
     Font *font;
     s32 len;

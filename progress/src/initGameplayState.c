@@ -11,7 +11,7 @@ void seedGameStateOnce(void);
 void initWaveTables(void);
 void initVehicleManager(void);
 void initSlotBaseOnce(void);
-void func_802E4E24(void *, s32, s32);
+void initVehicleSpawn(void *, s32, s32);
 s32 lookupVehicleStateCode(void *, s32);
 s32 getObjSlotHandle(void *, s32);
 s32 getSideIndex(void *, s32);
@@ -55,15 +55,15 @@ void debugPrintf(void *);
     loadLevelDs(6);
     if ((s32)sGameMode < 0x10) {
         if (sGameMode == 0xC) {
-            func_802E4E24((state + 0x365C), getObjSlotHandle(state + 0x340C, 1), 1);
+            initVehicleSpawn((state + 0x365C), getObjSlotHandle(state + 0x340C, 1), 1);
             setVehicleControlState((state + 0x365C), getSideIndex(state + 0x340C, 1) & 0xFFFF);
         } else {
             if (*(u8 *)(state + 0x3344) != 0) {
                 *(s16 *)(state + 0x362A) = getCraftModelId();
                 *(s32 *)((s8 *)&menuCursorFlags + 4) = *(s32 *)((s8 *)&menuCursorFlags + 0x54);
-                func_802E4E24((state + 0x365C), *(u8 *)((s8 *)&menuCursorFlags + 0x6C), 1);
+                initVehicleSpawn((state + 0x365C), *(u8 *)((s8 *)&menuCursorFlags + 0x6C), 1);
             } else {
-                func_802E4E24((state + 0x365C), lookupVehicleStateCode(state + 0x3350, 1), 1);
+                initVehicleSpawn((state + 0x365C), lookupVehicleStateCode(state + 0x3350, 1), 1);
             }
             if (D_80348B9B || 1) setVehicleControlState((state + 0x365C), (D_80348B9B + 1) & 0xFFFF);
         }
@@ -79,7 +79,7 @@ void debugPrintf(void *);
         *(void **)(state + 0x4E1C) = (state + 0x365C);
     }
     if (sGameMode == 0xC) {
-        func_802E4E24((state + 0x4E3C), getObjSlotHandle(state + 0x340C, 2), 1);
+        initVehicleSpawn((state + 0x4E3C), getObjSlotHandle(state + 0x340C, 2), 1);
         releaseObjectResources((state + 0x4E3C), 1);
         setVehicleControlState((state + 0x4E3C), getSideIndex(state + 0x340C, 2) & 0xFFFF);
         setObjWord20((state + 0x4E3C), 1);
