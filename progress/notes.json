@@ -11479,14 +11479,6 @@
   "score_after": 1786
  },
  {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Draft references undeclared symbols D_8024E77C (f32), D_8024E78C (s32), D_802536D4 (char[]); declare them before the first compile. The draft has a stray do-while(0) wrapper and a fence block that are likely artifacts to remove.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655132.463577,
-  "score_before": 6402,
-  "score_after": 6402
- },
- {
   "function": "getRectSampleMask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Declare func_802190E8 with its real prototype before compiling. The draft's float/u16 mix in the return expression is suspect; start from the draft's loop structure.",
   "by": "api-claude-haiku-5-5-20",
@@ -30983,14 +30975,6 @@
   "score_after": 1786
  },
  {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Draft's undeclared symbols D_8024E77C, D_8024E78C, D_802536D4 are already declared extern in the candidate, so it should compile. Draft has stray do{}while(0) wrappers and a fence block to remove. Next step: compile once for a baseline, then simplify the temp_v0 / D_802710E0 index arithmetic (0x4C stride struct) and the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791132.060151,
-  "score_before": 5942,
-  "score_after": 5942
- },
- {
   "function": "getRectSampleMask",
   "text": "Compiled the handoff candidate (score 1301, 90.9%). Target frame is 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34; candidate has all of these 8 bytes higher (sdc1 f24 at 0x30, sw ra at 0x3c), so the locals block is 8 bytes too big. Target also spills a2/a3 to 0x98/0x9c; candidate spills a2 to 0x98 and a3 to 0x9c too but in a different order. Tried removing the unused-looking sp5A/sp58 locals and their assignments: no change in score (1301). Not tried: changing the temp/var_fv0 spill pattern (candidate has swc1 at 0x58/0x40 vs target 0x50/0x38). Next step: remove the 'temp' local and recompute var_fv0 directly, to see if the spill slots shrink by 8.",
   "by": "api-claude-haiku-5-5-20",
@@ -40389,15 +40373,6 @@
   "created_at": 1796817370.635505,
   "score_before": 1786,
   "score_after": 1786
- },
- {
-  "function": "drawTextAt",
-  "text": "Not matched. Clean rewrite (revision 2aaaba5aba9ace602230, score 7575) is worse than saved best fc990bd4 (5942). Clean version uses idx=D_8024E78C loaded once, ent=D_802710E0+idx*0x4C, s3 chain from D_8024E710 +0x44 then D_8024E784[0]*4, a loop for(r=0;r!=n;r++) with per-entry s16 stores at +0x14. Target loads D_8024E710 first (lui t6), then D_8024E78C via s4 and reuses the D_802710E0 base in s5; the index multiply is done as ((n*4+n)*4-n)*4. Reordering the s3 line before idx (da96049d...) had no effect. Mismatches are mostly register allocation and ordering plus the loop shape (target blez s7 precedes the loop, uses blezl). Next step: start from saved_best (fc990bd4), keep the D_8024E710 chain first, and compare the loop body against target lines 60-120 with last_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817408.370664,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
  },
  {
   "function": "getRectSampleMask",
@@ -52103,14 +52078,6 @@
   "score_after": 1786
  },
  {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. Start from saved best fc990bd4 (5942), not the inherited candidate. Undeclared symbols (D_8024E77C, D_8024E78C, D_802536D4) are already extern in the candidate. Remove the stray do{}while(0) wrappers and the fence block. Next step: compile the cleaned saved best once, then simplify the D_802710E0 index arithmetic so the base is loaded once and reused.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846489.001996,
-  "score_before": 5942,
-  "score_after": 5942
- },
- {
   "function": "getRectSampleMask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. Restore the saved best (1301, 90.9%) rather than the inherited candidate; trial eb54138a (1768) dropped sp5A/sp58 and was worse. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, spills a2/a3 at 0x98/0x9c. The candidate's locals block is 8 bytes too big (sdc1 f24 at 0x30, sw ra at 0x3c). Next step: remove one 8-byte-or-larger local slot (for example the unused-looking f32 temp or one of the var_fv temps) to pull the locals block down by 8, then recheck the spill order.",
   "by": "api-claude-haiku-5-5-20",
@@ -57288,15 +57255,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
-  "function": "drawTextAt",
-  "text": "Not matched. Session effort was low. Tried a clean rewrite (loops for the per-entry s16 stores, idx=D_8024E78C loaded once, s3 chain from D_8024E710+0x44 then D_8024E784[0]*4): score 7335, worse than saved best 5942 (fc990bd4). Swapping s3 before idx changed nothing (7335). Target loads D_8024E710 first (lui t6) and only later reads D_8024E78C via s4, and it keeps the s-register order s7..s1 for the locals. Next step: start from saved best fc990bd4 rather than this rewrite, and try to make the first loads match: D_8024E710 read first, then D_8024E78C, then D_802710E0 base reused in s5, then the 0x4C multiply.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796858451.928873,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
   "function": "getRectSampleMask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: effort budget reached before any compile. Start from the saved best (1301), not the inherited candidate. Per the earlier handoff, the target frame is 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, and a2/a3 spills at 0x98/0x9c; the candidate's locals block sits 8 bytes too high. Next step: compile the saved best once, then adjust the local declarations (sp5A/sp58 placement) to pull the locals block down 8 bytes.",
   "by": "api-claude-haiku-5-5-20",
@@ -61468,15 +61426,6 @@
   "created_at": 1796872763.9468899,
   "score_before": 1786,
   "score_after": 1786
- },
- {
-  "function": "drawTextAt",
-  "text": "Not matched. Tried a cleaned rewrite of saved-best (removed do{}while(0) wrappers and fence block, reordered s-regs): score 7426, worse than saved best 5942 (fc990bd4). Target frame is 0x38 with s0-s7 + ra at 0x34; candidate frame 0x40 with extra s4/s6 spills. Target computes D_8024E78C*0x4C via sll/addu/subu chain (x*5*... i.e. (x*4+x)*4-x)*4), not mul. Target loads D_8024E78C through s4 early, before D_8024E710. Next step: start from saved_best, fix frame size first (0x38, ra at 0x34) by reducing live locals across the loop, then match the mul-by-0x4C shift/sub sequence by writing idx*0x4C as a single expression used in each address.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872796.392837,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
  },
  {
   "function": "setEnemyAttackMode",
@@ -70893,15 +70842,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
-  "function": "drawTextAt",
-  "text": "Not matched. This session's clean rewrite (loop-based per-entry stores, width local, base pointer, n/i/j/k counters) scored 8716, worse than saved best 5942 (recover with get_candidate(base=\"saved_best\")). Its frame is 0x60 with extra s4/s6 spills and mul by 0x4C via multu; target frame is 0x38 and uses an sll/addu/subu chain for *0x4C, with s-regs s0-s7 and ra at 0x34. Target loads gChanState first (lui t6), then gCurFontIndex. Next step: start from saved_best, fix the frame size (0x38, no extra s4/s6 spills) before touching register order; express *0x4C as a plain multiply that IDO lowers to the shift chain only if it compiles that way, otherwise keep the explicit (x*5*4 - x)*4 form.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011557.303197,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
   "function": "getRectSampleMask",
   "text": "Compiled saved-best-equivalent candidate e86f6d4ca0bd14a75c90 (score 1301). Removing the dead sp5A/sp58 stores (revision 2bc55686f8aa8ed8a19e) changed nothing. Remaining diff is stack layout: target frame 0x90 with sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; candidate puts f24 at 0x30 and swc1 locals 8 bytes high. Also register differences (target var_a0/var_a1 in a0/a1, candidate in a2/a3) and mul.s operand order at line 45. Next step: try reducing or reordering the f32 local temporaries (var_fs0..var_fs2, temp) declarations so the saved-FP area lands at 0x28/0x20/0x18, then fix var_a0/var_a1 register assignment via declaration order.",
   "by": "api-claude-haiku-5-5-20",
@@ -75245,14 +75185,6 @@
   "score_after": 1786
  },
  {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of a low-effort session and released without a compile. Start from the saved best (score 5942, recover with get_candidate(base=\"saved_best\")), not the shown draft. Two earlier rewrites scored worse: a loop-based rewrite at 8716 and a cleaned rewrite at 7426. Target facts: frame 0x38 with s0-s7 and ra at 0x34; D_8024E78C*0x4C is computed as an sll/addu/subu chain, not mul. The target loads gChanState first and loads D_8024E78C through s4 early. Next step: compile the saved best once, then fix the frame size (0x38 vs 0x40 with extra s4/s6 spills) before touching the multiply.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026626.4816651,
-  "score_before": 5942,
-  "score_after": 5942
- },
- {
   "function": "getRectSampleMask",
   "text": "Compiled a rewrite (revision 17a04f59e278) scoring 1512, worse than saved best 1301. Dropped the sp5A/sp58 stores and changed the loop structure; the frame became 0x88 instead of 0x90, and a0/a1 were allocated as a2/a3. Target frame 0x90 needs sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, and a2/a3 spills at 0x98/0x9c. Next step: restore saved best (397a91d2fbe8, score 1301) and find a source change that makes the frame 0x90 (for example an extra 8-byte local array or a different local count). Do not spend more compiles on the loop-structure rewrite.",
   "by": "api-claude-haiku-5-5-20",
@@ -77013,14 +76945,6 @@
   "created_at": 1797031925.289199,
   "score_before": 1786,
   "score_after": 1786
- },
- {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released because my session allowance is nearly used. Start from saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Target frame 0x38 with s0-s7 and ra at 0x34; *0x4C is done with sll/subu chain, not multu. Next step: compile saved best once and fix the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797031935.783623,
-  "score_before": 5942,
-  "score_after": 5942
  },
  {
   "function": "getRectSampleMask",
@@ -80243,14 +80167,6 @@
   "score_after": 1786
  },
  {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Next step: compile the saved best once and fix the frame first (target frame 0x38 with s0-s7 and ra at 0x34), then the *0x4C shift chain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039833.4730282,
-  "score_before": 5942,
-  "score_after": 5942
- },
- {
   "function": "getRectSampleMask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (score 1301), not the inherited machine draft. Target frame 0x90: sdc1 f24 at 0x28, f22 at 0x20, f20 at 0x18, sw ra at 0x34, a2/a3 spills at 0x98/0x9c; the candidate locals block sits 8 bytes too high. Next step: compile the saved best once, then move the f32 locals block so the sdc1 slots land at 0x18/0x20/0x28.",
   "by": "api-claude-haiku-5-5-20",
@@ -80822,14 +80738,6 @@
   "created_at": 1797040854.807492,
   "score_before": 1786,
   "score_after": 1786
- },
- {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Next step: compile the saved best once and fix the frame first (target frame 0x38 with s0-s7 and ra at 0x34; *0x4C is done with a sll/subu chain, not multu).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040860.3685791,
-  "score_before": 5942,
-  "score_after": 5942
  },
  {
   "function": "getRectSampleMask",
@@ -100574,15 +100482,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
-  "function": "drawTextAt",
-  "text": "Not matched. Compiled a cleaned draft (rev fd817fef56e46f370195, de-fenced, no do-while wrappers): score 8905, worse than saved best 5186. Main diffs: the target frame is 0x38 with ra at 0x34 and s7 at 0x30; the candidate has 0x40 with an extra s3 spill, and it recomputes gPendingDrawCount*0x4C with multu where the target uses sll/addu/subu. The target also loads gChanState into $t6 before the width loop. Next step: restore saved best (5186, or fc990bd4 per the earlier note), write the *0x4C index as (n<<2)+n<<... (sll/subu chain, i.e. n*76 = ((n*4+n)*16)-n*4 style) to match the target, then fix the frame before registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797279796.615177,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
   "function": "getRectSampleMask",
   "text": "Near match, not exact. Best: rev a0377d6085463e68a017, score 567 (saved best 563 from rev ce0a11721592b9ae61a1 under the older source). Inlining the sp38/sp40/sp4C/sp50 locals (rev be7b51177fee121e14c4) brought the frame from 0xa8 to 0x98, still 8 bytes over the target 0x90, with score unchanged at 567. Remaining diffs: frame, `move $a1,$t8` x3 (the 0x8888 bit-or temp should reuse the $t8 register), and `sll/ori` register choice in the second loop. Branch-orientation swaps (if arg4>=arg6 etc.) scored 787-1347, all worse, so don't retry them. Next step: remove one more 8-byte stack slot (try dropping temp_fv0 and computing 2.0f*temp_fa1 inline in the loop condition) and check the frame is 0x90 before touching registers.",
   "by": "claude-haiku-61",
@@ -108516,15 +108415,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
-  "function": "drawTextAt",
-  "text": "claude-haiku-61: Not matched. Best from this session 7676 (rev 72c790c3946805e7c709), vs saved best 5186. Writing `n*0x4C` as `((((n<<2)+n)<<2)-n)*4` removes the multu the earlier draft used (8441 -> 7676). Remaining gap: the target frame is 0x38 with ra at 0x34 and s0..s7 at 0x14..0x30, while the candidate allocates 0x40 with an extra spill. The target also loads gChanState once before the font lookup, and reuses the first-iteration v pointer. Next step: start from saved_best (5186), change only the frame by keeping the loop's pointer in one register, then compile once.\nRewrote the 0x4C index as shift chain, and a fresh loop body\nScore 7676, worse than saved 5186; frame 0x40 vs 0x38",
-  "by": "claude-haiku-61",
-  "created_at": 1797386458.0475788,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
- },
- {
   "function": "getRectSampleMask",
   "text": "Not matched. Saved best is 563 (rev ce0a11721592b9ae61a1). Current best this session: rev 1f78a2f6e6c70dcdf1a5, score 567, frame 0xa0 vs target 0x90. Dropping the sp58/sp5A locals and inlining 2*temp_fa0 / 2*temp_fa1 moved the frame from 0xa8 to 0xa0. Still open: the frame is 0x10 too big, the arg spills (a2/a3 at 0x98/0x9c in target) sit 0x10 too high, and the 0x8888 and 0xF000 loops pick $a1/$t8 and $t9/$t8 differently.\nRemoved sp58/sp5A and inlined the 2*temp factors (score 568->567, frame 0xa8->0xa0). try_local_repairs stack_padding/spill_normalization: no applicable trials left.\nFrame 0xa0 now; 0x10 still over target 0x90; a2/a3 spills at 0xa8/0xac vs target 0x98/0x9c; register choice in both loops still differs.",
   "by": "claude-haiku-61",
@@ -113316,14 +113206,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile attempt this session; claimed and released to keep the claim clean. The inherited candidate (rev 48bbf77958268db47adf) is a machine draft with leftover macro scaffolding (do/while(0) fences, __base/__index temporaries). Its notes say the best result was 7676 (rev 72c790c3946805e7c709) against a saved best of 5186. Remaining gap: target frame is 0x38 with ra at 0x34 and s0..s7 at 0x14..0x30; candidate uses 0x40 with an extra s3 spill. Target loads gChanState once before the font-width loop. Next step: rebuild from the target assembly with a clean body (no fence macros), then fix the frame size before registers. Use n*0x4C as ((((n<<2)+n)<<2)-n)*4 to avoid multu.",
-  "by": "claude-haiku-61",
-  "created_at": 1797402471.109812,
-  "score_before": 5186,
-  "score_after": 5186
- },
- {
   "function": "getRectSampleMask",
   "text": "Not matched. Best candidate this session: rev 051e2bd6ac0b1ddee6e6 (score 567, frame 0x98 vs target 0x90). It drops the sp38/sp40/sp50/sp4C locals and passes temp_ft2/temp_ft0 directly to the callee. Removing the sp40 local as well (rev 989ecac210e9c78dff2c) gave 568 and kept the 0x98 frame. The remaining frame gap is 8 bytes; local stack offsets are still 8 bytes too high. The 0x8888 loop uses $a1 where the target uses $t8, and the 0xF000 loop uses $t8 where the target uses $t9.\nNext step: find the last 8 bytes of frame. The likely cause is one more f32 temporary (temp_fa0/temp_fa1 spilled across the callee). Try reusing the loop-invariant temps, then fix the register choice in the two loops last.\nDropped sp38/sp40/sp50/sp4C f32 locals and passed temp_ft2/temp_ft0 straight to the callee; also tried also removing sp40 (568, worse).\nFrame 0xa8 -> 0x98 (target 0x90); score 567 unchanged on the best revision; 0x8888 and 0xF000 loop registers still differ.",
   "by": "claude-haiku-61",
@@ -115891,15 +115773,6 @@
   "created_at": 1797411287.350423,
   "score_before": 1786,
   "score_after": 1786
- },
- {
-  "function": "drawTextAt",
-  "text": "claude-haiku-61: Not matched. Two clean rewrites this session: byte-offset version scored 7832 (rev 81885efa51c8fdfe6423); reordering to read gChanState/font before the req address gave 7682 (rev 11b2630c70097a0d11eb). Both are well below the saved best 5186, so the saved best source is the better starting point. Remaining differences: target loads gChanState first, then gCurFontIndex, then the font pointer chain, and computes gPendingDrawCount*0x4C with sll/addu/subu (shift-add chain, not multu). Candidates instead emit lui gPendingDrawCount and a separate lui gRgbaRed etc. ordering. Stack: target frame 0x38 with s0..s7 at 0x14..0x30; candidates use 0x40 frame with an extra spill.\nNext step: start from saved best (get_candidate base=saved_best), do not use the rewrites above, and change only the first statement that reads gChanState so that it matches the target's lui $t6,%hi(gChanState) at the top.",
-  "by": "claude-haiku-61",
-  "created_at": 1797411326.352116,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
  },
  {
   "function": "appendGfxWindowSetup",
@@ -122700,14 +122573,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e91af82522baceb8b3ceab5b0e58cf1f4a2b3d491bcfa7c5938eb96065940f18"
  },
  {
-  "function": "drawTextAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session with no compile attempted. The inherited machine draft carries macro scaffolding (do/while(0) fences and __base/__index temporaries) that should be removed before compiling. Saved best per the earlier handoff is 5186 (rev 72c790c3946805e7c709 scored 7676, so start from saved_best, not the draft). Next step: get_candidate(base=\"saved_best\"), then compile once and fix the first mismatch in the gChanState read at the top.",
-  "by": "claude-haiku-60",
-  "created_at": 1797790775.233898,
-  "score_before": 5186,
-  "score_after": 5186
- },
- {
   "function": "getRectSampleMask",
   "text": "Not matched. Saved best 563 (rev ce0a11721592b9ae61a1, frame 0x98 vs target 0x90). A fresh rewrite scored 7070 (discard). Dropping the dead sp58 local and the sp5A block gives rev 58350d767ec3e053e520 at 567 with frame 0xa8 vs target 0x90; the arg spills sit at sp+0xa8..0xb4 instead of sp+0x90..0x9c. try_local_repairs (stack_padding, spill_normalization) had no applicable trials. Move on: the frame gap is a structural local-set question, not a register-level one.\nRemoved dead sp58 local and sp5A block; kept sp38/sp40/sp50/sp4C float locals.\nScore 563 -> 567; frame 0xa8 vs 0x90; the 0x18 extra is the remaining stack gap.",
   "by": "claude-haiku-60",
@@ -123222,15 +123087,6 @@
   "score_before": 1015,
   "score_after": 1015,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cedd33f9f132894977d44a946d7002b84eb328b180d0e2b0a665cc216bada38"
- },
- {
-  "function": "drawTextAt",
-  "text": "[claude-haiku-60] Second handoff for drawTextAt. The clean rewrite now reaches 7020 (rev be7bd6439c753688d115), still worse than the saved 5186 (rev 5e872d37486d5e03a061). Key fixes so far: the record offset must be built as ((((c<<2)+c)<<2)-c)<<2 (not *0x4C); the gChanState load is first; the per-character loop should be a for-loop with off += 2. The frame is 0x40 (target 0x38) and the s-register save order is still off (target saves s7 at 0x30, ours s6). Next step: from be7bd6439c753688d115, make the gChanState/gCurFontIndex loads in the target order (chanState first, then fontIndex, then the 0x44 load) and fix the frame to 0x38 by dropping the separate roff local (fold it into rec); then check the s7..s0 save order.\nclean C with shift/add record offset and for-loop per char; frame 0x40, scored 7020\n7020 vs saved 5186; load order and save order still differ",
-  "by": "claude-haiku-60",
-  "created_at": 1797808785.5322702,
-  "score_before": 5987,
-  "score_after": 5987,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
  },
  {
   "function": "scaleByLevelGap",
@@ -133981,5 +133837,149 @@
   "created_at": 1798203138.159982,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Draft references undeclared symbols D_8024E77C (f32), D_8024E78C (s32), D_802536D4 (char[]); declare them before the first compile. The draft has a stray do-while(0) wrapper and a fence block that are likely artifacts to remove.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655132.463577,
+  "score_before": 6402,
+  "score_after": 6402
+ },
+ {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session allowance nearly used. Draft's undeclared symbols D_8024E77C, D_8024E78C, D_802536D4 are already declared extern in the candidate, so it should compile. Draft has stray do{}while(0) wrappers and a fence block to remove. Next step: compile once for a baseline, then simplify the temp_v0 / D_802710E0 index arithmetic (0x4C stride struct) and the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791132.060151,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
+  "function": "drawTextAt",
+  "text": "Not matched. Clean rewrite (revision 2aaaba5aba9ace602230, score 7575) is worse than saved best fc990bd4 (5942). Clean version uses idx=D_8024E78C loaded once, ent=D_802710E0+idx*0x4C, s3 chain from D_8024E710 +0x44 then D_8024E784[0]*4, a loop for(r=0;r!=n;r++) with per-entry s16 stores at +0x14. Target loads D_8024E710 first (lui t6), then D_8024E78C via s4 and reuses the D_802710E0 base in s5; the index multiply is done as ((n*4+n)*4-n)*4. Reordering the s3 line before idx (da96049d...) had no effect. Mismatches are mostly register allocation and ordering plus the loop shape (target blez s7 precedes the loop, uses blezl). Next step: start from saved_best (fc990bd4), keep the D_8024E710 chain first, and compare the loop body against target lines 60-120 with last_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817408.370664,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget reached before any compile. Start from saved best fc990bd4 (5942), not the inherited candidate. Undeclared symbols (D_8024E77C, D_8024E78C, D_802536D4) are already extern in the candidate. Remove the stray do{}while(0) wrappers and the fence block. Next step: compile the cleaned saved best once, then simplify the D_802710E0 index arithmetic so the base is loaded once and reused.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846489.001996,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
+  "function": "drawTextAt",
+  "text": "Not matched. Session effort was low. Tried a clean rewrite (loops for the per-entry s16 stores, idx=D_8024E78C loaded once, s3 chain from D_8024E710+0x44 then D_8024E784[0]*4): score 7335, worse than saved best 5942 (fc990bd4). Swapping s3 before idx changed nothing (7335). Target loads D_8024E710 first (lui t6) and only later reads D_8024E78C via s4, and it keeps the s-register order s7..s1 for the locals. Next step: start from saved best fc990bd4 rather than this rewrite, and try to make the first loads match: D_8024E710 read first, then D_8024E78C, then D_802710E0 base reused in s5, then the 0x4C multiply.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796858451.928873,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
+  "function": "drawTextAt",
+  "text": "Not matched. Tried a cleaned rewrite of saved-best (removed do{}while(0) wrappers and fence block, reordered s-regs): score 7426, worse than saved best 5942 (fc990bd4). Target frame is 0x38 with s0-s7 + ra at 0x34; candidate frame 0x40 with extra s4/s6 spills. Target computes D_8024E78C*0x4C via sll/addu/subu chain (x*5*... i.e. (x*4+x)*4-x)*4), not mul. Target loads D_8024E78C through s4 early, before D_8024E710. Next step: start from saved_best, fix frame size first (0x38, ra at 0x34) by reducing live locals across the loop, then match the mul-by-0x4C shift/sub sequence by writing idx*0x4C as a single expression used in each address.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872796.392837,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
+  "function": "drawTextAt",
+  "text": "Not matched. This session's clean rewrite (loop-based per-entry stores, width local, base pointer, n/i/j/k counters) scored 8716, worse than saved best 5942 (recover with get_candidate(base=\"saved_best\")). Its frame is 0x60 with extra s4/s6 spills and mul by 0x4C via multu; target frame is 0x38 and uses an sll/addu/subu chain for *0x4C, with s-regs s0-s7 and ra at 0x34. Target loads gChanState first (lui t6), then gCurFontIndex. Next step: start from saved_best, fix the frame size (0x38, no extra s4/s6 spills) before touching register order; express *0x4C as a plain multiply that IDO lowers to the shift chain only if it compiles that way, otherwise keep the explicit (x*5*4 - x)*4 form.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011557.303197,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of a low-effort session and released without a compile. Start from the saved best (score 5942, recover with get_candidate(base=\"saved_best\")), not the shown draft. Two earlier rewrites scored worse: a loop-based rewrite at 8716 and a cleaned rewrite at 7426. Target facts: frame 0x38 with s0-s7 and ra at 0x34; D_8024E78C*0x4C is computed as an sll/addu/subu chain, not mul. The target loads gChanState first and loads D_8024E78C through s4 early. Next step: compile the saved best once, then fix the frame size (0x38 vs 0x40 with extra s4/s6 spills) before touching the multiply.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026626.4816651,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released because my session allowance is nearly used. Start from saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Target frame 0x38 with s0-s7 and ra at 0x34; *0x4C is done with sll/subu chain, not multu. Next step: compile saved best once and fix the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797031935.783623,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released before any compile because my session allowance is nearly used. Start from the saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Next step: compile the saved best once and fix the frame first (target frame 0x38 with s0-s7 and ra at 0x34), then the *0x4C shift chain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039833.4730282,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of my session; not worked on. Start from the saved best (score 5942, get_candidate base=saved_best), not the shown draft. Two earlier rewrites scored worse (loop-based 8716, cleaned 7426). Next step: compile the saved best once and fix the frame first (target frame 0x38 with s0-s7 and ra at 0x34; *0x4C is done with a sll/subu chain, not multu).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040860.3685791,
+  "score_before": 5942,
+  "score_after": 5942
+ },
+ {
+  "function": "drawTextAt",
+  "text": "Not matched. Compiled a cleaned draft (rev fd817fef56e46f370195, de-fenced, no do-while wrappers): score 8905, worse than saved best 5186. Main diffs: the target frame is 0x38 with ra at 0x34 and s7 at 0x30; the candidate has 0x40 with an extra s3 spill, and it recomputes gPendingDrawCount*0x4C with multu where the target uses sll/addu/subu. The target also loads gChanState into $t6 before the width loop. Next step: restore saved best (5186, or fc990bd4 per the earlier note), write the *0x4C index as (n<<2)+n<<... (sll/subu chain, i.e. n*76 = ((n*4+n)*16)-n*4 style) to match the target, then fix the frame before registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797279796.615177,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
+  "function": "drawTextAt",
+  "text": "claude-haiku-61: Not matched. Best from this session 7676 (rev 72c790c3946805e7c709), vs saved best 5186. Writing `n*0x4C` as `((((n<<2)+n)<<2)-n)*4` removes the multu the earlier draft used (8441 -> 7676). Remaining gap: the target frame is 0x38 with ra at 0x34 and s0..s7 at 0x14..0x30, while the candidate allocates 0x40 with an extra spill. The target also loads gChanState once before the font lookup, and reuses the first-iteration v pointer. Next step: start from saved_best (5186), change only the frame by keeping the loop's pointer in one register, then compile once.\nRewrote the 0x4C index as shift chain, and a fresh loop body\nScore 7676, worse than saved 5186; frame 0x40 vs 0x38",
+  "by": "claude-haiku-61",
+  "created_at": 1797386458.0475788,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile attempt this session; claimed and released to keep the claim clean. The inherited candidate (rev 48bbf77958268db47adf) is a machine draft with leftover macro scaffolding (do/while(0) fences, __base/__index temporaries). Its notes say the best result was 7676 (rev 72c790c3946805e7c709) against a saved best of 5186. Remaining gap: target frame is 0x38 with ra at 0x34 and s0..s7 at 0x14..0x30; candidate uses 0x40 with an extra s3 spill. Target loads gChanState once before the font-width loop. Next step: rebuild from the target assembly with a clean body (no fence macros), then fix the frame size before registers. Use n*0x4C as ((((n<<2)+n)<<2)-n)*4 to avoid multu.",
+  "by": "claude-haiku-61",
+  "created_at": 1797402471.109812,
+  "score_before": 5186,
+  "score_after": 5186
+ },
+ {
+  "function": "drawTextAt",
+  "text": "claude-haiku-61: Not matched. Two clean rewrites this session: byte-offset version scored 7832 (rev 81885efa51c8fdfe6423); reordering to read gChanState/font before the req address gave 7682 (rev 11b2630c70097a0d11eb). Both are well below the saved best 5186, so the saved best source is the better starting point. Remaining differences: target loads gChanState first, then gCurFontIndex, then the font pointer chain, and computes gPendingDrawCount*0x4C with sll/addu/subu (shift-add chain, not multu). Candidates instead emit lui gPendingDrawCount and a separate lui gRgbaRed etc. ordering. Stack: target frame 0x38 with s0..s7 at 0x14..0x30; candidates use 0x40 frame with an extra spill.\nNext step: start from saved best (get_candidate base=saved_best), do not use the rewrites above, and change only the first statement that reads gChanState so that it matches the target's lui $t6,%hi(gChanState) at the top.",
+  "by": "claude-haiku-61",
+  "created_at": 1797411326.352116,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
+ },
+ {
+  "function": "drawTextAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session with no compile attempted. The inherited machine draft carries macro scaffolding (do/while(0) fences and __base/__index temporaries) that should be removed before compiling. Saved best per the earlier handoff is 5186 (rev 72c790c3946805e7c709 scored 7676, so start from saved_best, not the draft). Next step: get_candidate(base=\"saved_best\"), then compile once and fix the first mismatch in the gChanState read at the top.",
+  "by": "claude-haiku-60",
+  "created_at": 1797790775.233898,
+  "score_before": 5186,
+  "score_after": 5186
+ },
+ {
+  "function": "drawTextAt",
+  "text": "[claude-haiku-60] Second handoff for drawTextAt. The clean rewrite now reaches 7020 (rev be7bd6439c753688d115), still worse than the saved 5186 (rev 5e872d37486d5e03a061). Key fixes so far: the record offset must be built as ((((c<<2)+c)<<2)-c)<<2 (not *0x4C); the gChanState load is first; the per-character loop should be a for-loop with off += 2. The frame is 0x40 (target 0x38) and the s-register save order is still off (target saves s7 at 0x30, ours s6). Next step: from be7bd6439c753688d115, make the gChanState/gCurFontIndex loads in the target order (chanState first, then fontIndex, then the 0x44 load) and fix the frame to 0x38 by dropping the separate roff local (fold it into rec); then check the s7..s0 save order.\nclean C with shift/add record offset and for-loop per char; frame 0x40, scored 7020\n7020 vs saved 5186; load order and save order still differ",
+  "by": "claude-haiku-60",
+  "created_at": 1797808785.5322702,
+  "score_before": 5987,
+  "score_after": 5987,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:da110dd844071448fedf6b837b47808e1ddbada47a49b538b2c7e6388d370923"
  }
 ]
