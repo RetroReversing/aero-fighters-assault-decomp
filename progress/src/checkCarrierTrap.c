@@ -42,9 +42,10 @@ extern u8 sGameMode;
 }
 #define ABSDIFF(x, k) ((x) < (k) ? (k) - (x) : -((k) - (x)))
 
-extern "C" s32 func_80298AB0(Stage *stage, f32 distance, f32 dt) {
-    u8 mode;
+extern "C" s32 checkCarrierTrap(Stage *stage, f32 distance, f32 dt) {
+    u8 modeFlag;
 
+    // Compares the aircraft's pose with the carrier's trap target; inside the tolerance box it logs and triggers the trap. Also advances the stage timer.
     if (stage->unkB75 == 0) {
         f32 mtx[16];
         f32 minY = -360.0f;
@@ -59,40 +60,40 @@ extern "C" s32 func_80298AB0(Stage *stage, f32 distance, f32 dt) {
         f32 tolYaw = 4.0f;
         f32 tolRoll = 10.0f;
         f32 slack = 5.0f;
-        f32 x;
-        f32 y;
-        f32 z;
+        f32 posX;
+        f32 posY;
+        f32 posZ;
         f32 yaw;
         f32 pitch;
         f32 roll;
 
         getObjectSlot(stage->game, 1)->getMtx(mtx);
-        mtxGetPosAndAngles(mtx, &x, &y, &z, &yaw, &pitch, &roll);
-        if (stage->unkB74 != 0 && y > minY) {
-            f32 dx;
-            f32 dz;
+        mtxGetPosAndAngles(mtx, &posX, &posY, &posZ, &yaw, &pitch, &roll);
+        if (stage->unkB74 != 0 && posY > minY) {
+            f32 errX;
+            f32 errZ;
             f32 pitchDeg;
             f32 yawDeg;
             f32 rollDeg;
-            f32 dPitch;
-            f32 dYaw;
-            f32 dRoll;
+            f32 errPitch;
+            f32 errYaw;
+            f32 errRoll;
 
-            dx = ABSDIFF(x, goalX);
-            dz = ABSDIFF(z, goalZ);
+            errX = ABSDIFF(posX, goalX);
+            errZ = ABSDIFF(posZ, goalZ);
             pitchDeg = 57.29578f * pitch;
-            dPitch = ABSDIFF(pitchDeg, goalPitch);
+            errPitch = ABSDIFF(pitchDeg, goalPitch);
             yawDeg = 57.29578f * yaw;
-            dYaw = ABSDIFF(yawDeg, goalYaw);
+            errYaw = ABSDIFF(yawDeg, goalYaw);
             rollDeg = 57.29578f * roll;
-            dRoll = ABSDIFF(rollDeg, goalRoll);
-            if (dx < tolX * slack && dz < tolZ * slack && dPitch < tolPitch * slack && dYaw < tolYaw * slack && dRoll < tolRoll * slack) {
-                debugPrintf(D_80324220, dx, dz);
-                debugPrintf(D_8032425C, dPitch, dYaw);
-                debugPrintf(D_80324290, dRoll);
-                debugPrintf(D_803242AC, z);
+            errRoll = ABSDIFF(rollDeg, goalRoll);
+            if (errX < tolX * slack && errZ < tolZ * slack && errPitch < tolPitch * slack && errYaw < tolYaw * slack && errRoll < tolRoll * slack) {
+                debugPrintf(D_80324220, errX, errZ);
+                debugPrintf(D_8032425C, errPitch, errYaw);
+                debugPrintf(D_80324290, errRoll);
+                debugPrintf(D_803242AC, posZ);
             }
-            if (dx < tolX && dz < tolZ && dPitch < tolPitch && dYaw < tolYaw && dRoll < tolRoll) {
+            if (errX < tolX && errZ < tolZ && errPitch < tolPitch && errYaw < tolYaw && errRoll < tolRoll) {
                 AuxSlot *aux;
 
                 debugPrintf(D_803242C8);
@@ -100,7 +101,7 @@ extern "C" s32 func_80298AB0(Stage *stage, f32 distance, f32 dt) {
                 getObjField6F00(stage->game)->v31(1);
                 accumulateFadeTimer(stage->game->getA());
                 stage->game->setFade(stage->game->getB() - stage->game->getA());
-                setStatGauges(&stage->game->unk6D0, dx, dz, dPitch, dYaw, dRoll);
+                setStatGauges(&stage->game->unk6D0, errX, errZ, errPitch, errYaw, errRoll);
                 updateObjSlotStats(&stage->game->unk6D0, 1);
                 aux = getAuxSlot(stage->game, 1);
                 aux->unk78 = 0;
@@ -125,8 +126,8 @@ extern "C" s32 func_80298AB0(Stage *stage, f32 distance, f32 dt) {
     if (stage->unkC26 != 0) {
         setSubSlotState(stage->game->unk78, 3);
         resetSlotPair(stage->game->scripts);
-        mode = sGameMode;
-        setModeFlagBit(mode);
+        modeFlag = sGameMode;
+        setModeFlagBit(modeFlag);
         setupDefaultStageSlot(stage->game, 1);
     }
     return 1;

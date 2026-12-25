@@ -12541,7 +12541,7 @@
   "score_after": 1749
  },
  {
-  "function": "func_80298AB0",
+  "function": "checkCarrierTrap",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on (session stopping for context budget). The m2c draft does not compile: it passes a double constant as a pointer (func_80231A24 calls with 5.367157323e-315 and (f64)&D_80324290 casts), and it uses M2C_BITS_F32 bit-casts. Rewrite those calls with the real f32/f64 arguments from the target first. The stack frame (0xF0 with spBC/sp88..sp48 locals) is untested.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796657952.514868,
@@ -32083,7 +32083,7 @@
   "score_after": 1324
  },
  {
-  "function": "func_80298AB0",
+  "function": "checkCarrierTrap",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked for turn budget. The m2c draft does not compile. It passes double constants as pointers (func_80231A24 calls with 5.367157323e-315 and (f64)&D_80324290), uses M2C_BITS_F32 bit-casts, and reads spF0 uninitialised. Next step: rewrite the func_80231A24 calls with the real f32/f64 arguments from the target assembly, then fix the spF0 use and the 0xF0 frame before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796795285.8314502,
@@ -41450,7 +41450,7 @@
   "score_after": 1324
  },
  {
-  "function": "func_80298AB0",
+  "function": "checkCarrierTrap",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. The m2c draft does not compile: it passes double constants as pointers (func_80231A24 with 5.367157323e-315 and (f64)&D_80324290), uses M2C_BITS_F32 bit-casts, and reads spF0 uninitialised. Next step: rewrite the func_80231A24 calls with the real f32/f64 arguments from the target, then compile once and check the 0xF0 frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796820532.114677,
@@ -53207,7 +53207,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7991e6029427a69c325b3f33c60f3ab17c0be77e985e87a40819d76757b3231b"
  },
  {
-  "function": "func_80298AB0",
+  "function": "checkCarrierTrap",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly spent. Draft does not compile: func_80231A24 calls pass double constants as pointers and M2C_BITS_F32 casts; spF0 read uninitialised. Next step: rewrite the func_80231A24 calls with real f32 args from the target assembly, compile once, then fix the stack frame.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796848524.154314,
@@ -58344,7 +58344,7 @@
   "score_after": 1324
  },
  {
-  "function": "func_80298AB0",
+  "function": "checkCarrierTrap",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released at the end of this session's context budget. The m2c draft does not compile: func_80231A24 is called with double constants passed as pointers (5.367157323e-315 and (f64)&D_80324290) and with M2C_BITS_F32 casts; spF0 is read uninitialised (sp vs spF0 frame slot). Next step: rewrite the func_80231A24 calls with the real f32/f64 arguments taken from the target assembly, compile once, then fix the frame (sp48..sp88 locals, spBC) against the target's frame size.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796864228.3632262,
@@ -62781,7 +62781,7 @@
   "score_after": 1324
  },
  {
-  "function": "func_80298AB0",
+  "function": "checkCarrierTrap",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. The m2c draft does not compile: func_80231A24 is called with double constants passed as pointers (5.367157323e-315 and (f64)&D_80324290) plus M2C_BITS_F32 casts, and spF0 is read uninitialised (the frame slot it should be is unknown). Next step: rewrite the func_80231A24 calls with real f32 arguments taken from the target assembly, make spF0 a real local, compile once, then fix the frame size.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796875550.9169931,
@@ -86942,7 +86942,7 @@
   "score_after": 2857
  },
  {
-  "function": "func_80298AB0",
+  "function": "checkCarrierTrap",
   "text": "Best so far 8683 (~71% match), revision 306fa4210b2d0d990f3c (u8 spF0[0x30] before spBC). Compiles now. Fixed in C: pointers as u8*, func_80231A24 declared as unprototyped `void func_80231A24();` (calls: (&D_80324220,(f64)sp68,(f64)sp64), (&D_8032425C,(f64)sp54,(f64)sp50), (&D_80324290,(f64)sp48), (&D_803242AC,(f64)sp80), block2 call (&D_803242C8) with no args). Remaining diffs: (1) frame size: target 0x100, ours 0xd0. Target locals sit at 0x74..0xBC (spBC at 0xBC) and there is a 4-byte slot at 0xF0 (orig m2c spF0), so ~0x30 bytes of locals sit at 0xC0..0xEC above spBC: try declaring a 0x30 array above spBC and a s32/f32 at top (declared first) that is actually used (the final `if (spF0 > -360.0f)` in m2c likely reads a value stored earlier). (2) the block-1 abs() expressions: target computes them into different registers/order; the 'var_fa0 = -(x)' form emits extra swc1 at 0x68/0x64. Untested: restructuring abs as `if (x<c) v=c-x; else v=x-c;` (sub.s with operands swapped) and assign spF0 from sp84 at end. Next step: fix frame to 0x100 first (add locals), then recheck the call argument offsets (target: spBC 0xBC, sp88 0x88, sp84 0x84, sp80 0x80, sp7C 0x7C, sp78 0x78, sp74 0x74).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797079671.2491379,
@@ -101580,7 +101580,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
  },
  {
-  "function": "func_80298AB0",
+  "function": "checkCarrierTrap",
   "text": "Not matched. Best saved score 6427 (historical); current candidate 8350 (rev 318b9efc53c5d491ee7a). Target frame is 0x100 and my draft is 0xe8: every local in the target sits 0x18 higher (spBC at 0xbc vs my 0xa4, sp88 at 0x7c vs 0x64), and the arg spills are at 0x104/0x108 vs 0xec/0xf0. Changing spBC from [0x3C] to [0x54] did not move any offset, so the extra 0x18 is not in spBC. Also the target calls func_802AEDD4 before loading arg0+0x14 (lw after jal in my order is reversed) and uses bnel on the B75 test. Next step: find the object that adds 0x18 at the bottom of the frame (outgoing-arg area or an unused-by-name local such as a 6-word array passed by address), then fix the float-abs pattern (target uses sub.s then mfc1/abs-like sequences, not my -(x) form).",
   "by": "claude-haiku-61",
   "created_at": 1797283683.613984,
@@ -109489,7 +109489,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
  },
  {
-  "function": "func_80298AB0",
+  "function": "checkCarrierTrap",
   "text": "Not matched. Best 6272 (79.2%) at revision 21f931d49d63b8c02071: the draft now compiles after dropping the (f64) casts on the func_80231A24 calls (they are plain f32 args on an unprototyped callee). Remaining differences: the entry branch order (target has `bnel` at the top of the if, and the `mtc1 $zero,$f2` zero load), the sign-select pattern for sp64[1]/sp64[0]/sp48[*] (target uses `sub.s` then `neg.s` in the other order), and the call-argument regs for func_802CF148 (target's &sp74..&sp84 pointers are in t1/t2, ours in t0/t1, so the local declaration order is off). Next step: rewrite the if-else sign-select blocks as the target's `neg.s` form and reorder the declarations of sp84/sp80/sp7C/sp78/sp74 so their addresses come out as 0x78/0x74 in the right registers.",
   "by": "claude-haiku-61",
   "created_at": 1797389872.799364,
@@ -114201,7 +114201,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5abf5fd90a5951641a31f9b53586093f9787bfa1850ad7c6f5cb5c503d042d35"
  },
  {
-  "function": "func_80298AB0",
+  "function": "checkCarrierTrap",
   "text": "Not matched. Best saved 6272 (79%) came from a draft that doesn't compile (func_80231A24 f64 args). My recompile with those casts dropped scores 8678 (71%, frame 0xf0 vs target 0x100). Adding a 16-byte pad array (sp38[4]) gave 8693, no gain. Target layout: sp84/sp80/sp7C/sp78/sp74 at 0x84..0x74, sp88[13] at 0x88, spBC[0x3C] at 0xbc, ra at 0x2c, s0 at 0x28. Our locals sit about 8 bytes higher (sp84 at 0x8c, sp88 at 0x90), so an extra 8-byte slot lands below the float block. Next step: find which 8-byte local belongs between sp48/sp64 and sp74, or drop sp38 and try an s32 temp. Then check branch layout (target has bnel at the top of the if, and mtc1 $zero,$f2 before the call).",
   "by": "claude-haiku-61",
   "created_at": 1797405653.187774,
@@ -133913,5 +133913,21 @@
   "created_at": 1798178338.259032,
   "score_before": 2610,
   "score_after": 2610
+ },
+ {
+  "function": "func_8030A56C",
+  "text": "Exact (0) under ido-5.3-ncc, 20 under ido-7.1-ncc, same C++ source (fast_judge, flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712). The app has no ido-5.3-ncc profile yet (repair request 1798164270-6e62), so it can't be applied: when it arrives, apply this source with suggest(function, compiler=ido-5.3-ncc, flags, source).\nThe one difference under 7.1-ncc is a temporary number: lui/lbu/andi of (D_80348BB4 & 2) in $t6/$t6/$t7 where the target has $t7/$t7/$t8. 5.3's back end uses up one temporary for the function's u8 parameters. About 90 spellings tried under 7.1-ncc (parameter types and copies, masks, casts, inline helpers, scopes, locals, switch): none below 20 except ((D_80348BB4 & 0xFF) & 2), 10, which is another wrong register, not a step. Don't grind it under 7.1.\nWhat mattered: C++ (EDG converts a u8 to float as unsigned: bgez, + 2^32), both parameters u8, one function-level f32 for the first bit count (a block-local one goes to the frame: 5247 -> 200), the flag test through a u8 local set by ?: (200 -> 20), 1.2 as a literal double (D_803465F0).\n\nextern \"C\" {\nu8 sumMaskedBits(u8 count, u8 mask);\nextern u8 D_80348BAD;\nextern u8 D_80348BAF;\nextern u8 D_80348BB0;\nextern u8 D_80348BB1;\nextern u8 D_80348BB3;\nextern u8 D_80348BB4;\n}\nextern \"C\" u8 func_8030A56C(u8 kind, u8 count) {\n    f32 lost;\n    f32 score = 0.0f;\n\n    if (kind == 1) {\n        lost = sumMaskedBits(count, D_80348BAF);\n        f32 done = sumMaskedBits(count, D_80348BB3);\n        score = count * (1.0f - lost) * (1.5 + done) * 2.0;\n    } else if (kind == 4) {\n        lost = sumMaskedBits(count, D_80348BB0);\n        f32 done = sumMaskedBits(count, D_80348BB4);\n        f32 extra = (D_80348BB4 & 2) * 1.2;\n        score = count * (1.0f - lost) * (2.0f + done) * 2.0f + extra;\n    } else if (kind == 3) {\n        lost = sumMaskedBits(count, D_80348BAD);\n        f32 done = sumMaskedBits(count, D_80348BB1);\n        score = count * (1.0f - lost) * (3.0f + done) * 2.0f;\n    }\n    u8 r = (score >= 3.0f) ? 1 : 0;\n    return r;\n}",
+  "by": "manual-19706a5f2d3d4d8a",
+  "created_at": 1798183516.488652,
+  "score_before": 8908,
+  "score_after": 8908
+ },
+ {
+  "function": "func_8030A56C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Exact under ido-5.3-ncc (profile missing in the app), 20 under ido-7.1-ncc: C++ source and scores are in the note on this function. Wait for the profile; do not grind under 7.1.",
+  "by": "manual-19706a5f2d3d4d8a",
+  "created_at": 1798183520.915003,
+  "score_before": 8908,
+  "score_after": 8908
  }
 ]
