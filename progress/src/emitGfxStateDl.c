@@ -30,11 +30,11 @@ void setChanTextureScale(s32, s32);
 void debugPrintf(char *, ...);
 void func_80233748(s32);
 
-/* Emits the RDP commands that move the display list from the last drawn render state to the requested GfxState: lights, geometry mode, texture, combiner mode and scroll offsets. */ void emitGfxStateDl(GfxState *state) {
+void emitGfxStateDl(GfxState *arg0) {
     u32 set;
     u32 clr;
-    s32 auxAlpha;
-    u16 texIndex;
+    s32 alpha;
+    u16 texId;
     Texture *tex;
     Material *mat;
     u16 texFlags;
@@ -44,19 +44,19 @@ void func_80233748(s32);
     s32 pad;
     u32 flags;
 
-    flags = state->flags;
+    flags = arg0->flags;
     if (gFadeBlendAmount > 0.0f) {
         flags |= 0x80020000;
     }
     flags |= gRenderStateForceOn;
     flags &= gRenderStateAllow;
     if (flags & 0x02000000) {
-        emitDrawRecordDl(state);
+        emitDrawRecordDl(arg0);
         return;
     }
     if (flags & 0x40000) {
-        if (state->unk8 != 0xFFFF) {
-            mat = &gMaterialTable[state->unk8];
+        if (arg0->unk8 != 0xFFFF) {
+            mat = &gMaterialTable[arg0->unk8];
             if ((gMaterialStateCache.unk2C != mat->unk2C) || (gMaterialStateCache.unk24 != mat->unk24)) {
                 addSceneLight(mat);
                 gMaterialStateCache.unk2C = mat->unk2C;
@@ -116,46 +116,46 @@ void func_80233748(s32);
                 gRawWords(gDisplayListPtr++, 0xB7000000, set);
             }
         }
-        texIndex = flags & 0xFFF;
-        if (texIndex == 0xFFE) {
-            texIndex++;
+        texId = flags & 0xFFF;
+        if (texId == 0xFFE) {
+            texId++;
         }
-        if (texIndex >= 0xFFF) {
+        if (texId >= 0xFFF) {
             texFlags = 0xFFF;
             tex = NULL;
         } else {
-            tex = chanState->unk2C[texIndex];
+            tex = chanState->unk2C[texId];
             if (tex == NULL) {
-                debugPrintf(sGfxStateDrawTexNotInDatasetMsg, texIndex);
+                debugPrintf(sGfxStateDrawTexNotInDatasetMsg, texId);
                 texFlags = 0xFFF;
-                texIndex = 0xFFF;
+                texId = 0xFFF;
             } else {
-                texFlags = (tex->unk12 & 0xF000) | texIndex;
+                texFlags = (tex->unk12 & 0xF000) | texId;
             }
         }
         if (gDisplayStateFlagsShadow != texFlags) {
-            if (texIndex >= 0xFFE) {
+            if (texId >= 0xFFE) {
                 gRawWords(gDisplayListPtr++, 0x06000000, (unsigned int)&gStaticRdpDrawStateDl);
             } else {
-                func_80233748(texIndex);
+                func_80233748(texId);
                 D_80273BA8[gActiveDrawBuf]++;
             }
         }
         if (tex != NULL) {
-            auxAlpha = tex->unk27;
+            alpha = tex->unk27;
         } else {
-            auxAlpha = 0xFF;
+            alpha = 0xFF;
         }
-        if (auxAlpha != gLastChanAuxByte) {
-            if (auxAlpha == 0xFF) {
+        if (alpha != gLastChanAuxByte) {
+            if (alpha == 0xFF) {
                 gRawWords(gDisplayListPtr++, 0xB9000002, 0);
             } else {
                 gRawWords(gDisplayListPtr++, 0xB9000002, 1);
-                gRawWords(gDisplayListPtr++, 0xF9000000, (auxAlpha & 0xFF) | 0xFFFFFF00);
+                gRawWords(gDisplayListPtr++, 0xF9000000, (alpha & 0xFF) | 0xFFFFFF00);
             }
-            gLastChanAuxByte = auxAlpha;
+            gLastChanAuxByte = alpha;
         }
-        setChanTextureScale(texIndex, (flags & 0x01000000) ? 0x10 : 0);
+        setChanTextureScale(texId, (flags & 0x01000000) ? 0x10 : 0);
         mask = 0x01E00000;
         switch (mask & flags) {
         case 0x01C00000:
@@ -175,9 +175,9 @@ void func_80233748(s32);
             mode = 0x112E10;
             break;
         case 0x00E00000:
-            if (texIndex == 0xFFF) {
+            if (texId == 0xFFF) {
                 mode = 0x1045D8;
-            } else if (auxAlpha != 0xFF) {
+            } else if (alpha != 0xFF) {
                 mode = 0x105278;
             } else if ((tex->unk12 & 0x8000) || (tex->unk22 == 1) || (flags & 0x04000000)) {
                 mode = 0x1049D8;
@@ -186,9 +186,9 @@ void func_80233748(s32);
             }
             break;
         case 0x00C00000:
-            if (texIndex == 0xFFF) {
+            if (texId == 0xFFF) {
                 mode = 0x1041C8;
-            } else if (auxAlpha != 0xFF) {
+            } else if (alpha != 0xFF) {
                 mode = 0x105278;
             } else if ((tex->unk12 & 0x8000) || (tex->unk22 == 1) || (flags & 0x04000000)) {
                 mode = 0x1041C8;
@@ -197,7 +197,7 @@ void func_80233748(s32);
             }
             break;
         case 0x00A00000:
-            if (auxAlpha == 0xFF) {
+            if (alpha == 0xFF) {
                 mode = 0x104A50;
             } else {
                 mode = 0x105278;
@@ -213,7 +213,7 @@ void func_80233748(s32);
             mode = 0x102048;
             break;
         case 0x00800000:
-            if (auxAlpha == 0xFF) {
+            if (alpha == 0xFF) {
                 mode = 0x104240;
             } else {
                 mode = 0x105278;
@@ -240,15 +240,15 @@ void func_80233748(s32);
         gGfxStateFlags = flags;
     }
     if ((flags & 0x80000000) && ((mask & flags) == 0xE00000)) {
-        if (texIndex == 0xFFF) {
+        if (texId == 0xFFF) {
             gRawWords(gDisplayListPtr++, 0xFCFFFFFF, 0xFFFE7838);
         } else {
             gRawWords(gDisplayListPtr++, 0xFC127FFF, 0xFFFFF238);
         }
     }
-    if (state->unkC != 0) {
-        gRawWords(gDisplayListPtr++, 0x06000000, state->unkC);
-        gDrawBufferScrollX[gActiveDrawBuf] += state->unk4;
-        gDrawBufferScrollY[gActiveDrawBuf] += state->unk6;
+    if (arg0->unkC != 0) {
+        gRawWords(gDisplayListPtr++, 0x06000000, arg0->unkC);
+        gDrawBufferScrollX[gActiveDrawBuf] += arg0->unk4;
+        gDrawBufferScrollY[gActiveDrawBuf] += arg0->unk6;
     }
 }
