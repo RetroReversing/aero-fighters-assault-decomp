@@ -23,7 +23,7 @@ M2C_UNK setMountYawRange(void *, f32);             /* extern */
 M2C_UNK setMountPitchRange(void *, f32);             /* extern */
 M2C_UNK setMountRollRange(void *, f32);             /* extern */
 M2C_UNK setMountRange(void *, f32);             /* extern */
-M2C_UNK func_802D515C(void *, f32, f32);    /* extern */
+M2C_UNK setVehicleMotionTuning(void *, f32, f32);    /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, f32, M2C_UNK, s32); /* extern */
 
 /* Sets up a turret vehicle: its display object, two weapon mounts with aim limits, and the default tuning values. */ void initTurretMounts(u8 *vehicle) {
@@ -40,7 +40,7 @@ M2C_UNK func_80317114(void *, M2C_UNK, f32, M2C_UNK, s32); /* extern */
     M2C_FIELD(vtable, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(vtable, s16 *, 0xB8) + vehicle, 0xE);
     M2C_FIELD(vehicle, s8 *, 0x5E8) = 0;
     func_80317114(vehicle, 2, 1.0f, 0x21, 0x22);
-    func_802D515C(vehicle + 0x1A4, 45.0f, 45.0f);
+    setVehicleMotionTuning(vehicle + 0x1A4, 45.0f, 45.0f);
     mountMtx = vehicle + 0x6A8;
     turretMount = vehicle + 0x1070;
     mountMtxArg = mountMtx;

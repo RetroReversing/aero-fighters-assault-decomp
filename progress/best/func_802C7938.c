@@ -14,7 +14,7 @@ void *getAuxSlot(void *, s32);
 void *getObjectSlot(void *, s32);
 void updateObjectBursts(f32 *, s32, f32, f32 *, f32);
 void actorDispatchMode(f32 *, s32, f32);
-void func_802C8444(void *);
+void updateVehicleIntroState(void *);
 void mtxRotateAxis(f32 *, s32, s32);
 void playMusicTrack(void *, s32, s32);
 void setSpathPosmtx(f32 *, s32, f32);
@@ -102,7 +102,7 @@ s32 func_802C7938(u8 *arg0, s32 arg1, f32 arg2, f32 unused_parameter) {
             }
         }
     } else {
-        func_802C8444(arg0);
+        updateVehicleIntroState(arg0);
         if (((PtrRec_arg0 *) arg0)->f95B6 == 3) {
             sp7C = gSlotBase;
             mtxCopy(sp80, arg0 + 0x94D4);

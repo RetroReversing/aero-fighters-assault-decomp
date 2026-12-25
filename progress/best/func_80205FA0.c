@@ -30,7 +30,7 @@ void setFadeFog(f32); /* matched callee */
 void setGfxWindowScissor(s32); /* matched callee */
 void sortPendingEntries(void); /* matched callee */
 void uploadModelMtx(s32); /* matched callee */
-M2C_UNK func_8021BE28(void *, M2C_UNK);             /* extern */
+M2C_UNK drawVisibleCameraEntities(void *, M2C_UNK);             /* extern */
 M2C_UNK drawCameraEntities(void *);                      /* extern */
 M2C_UNK func_8021D44C(s32, u16);                    /* extern */
 s32 func_8021D9E0(s32, u16);                        /* extern */
@@ -174,7 +174,7 @@ void func_80205FA0(s32 arg0) {
             spA0 = NULL;
         }
         updateBillsForChan(temp_s0);
-        func_8021BE28(temp_s0, 0);
+        drawVisibleCameraEntities(temp_s0, 0);
         if (gFadeBlendAmount < sFadeBlendThreshold) {
             var_fv1 = sFadeBlendThreshold - gFadeBlendAmount;
         } else {
@@ -230,7 +230,7 @@ void func_80205FA0(s32 arg0) {
         if (sp74[0] != 0) {
             func_8021D44C(arg0, M2C_FIELD(temp_s0, u16 *, 2));
         }
-        func_8021BE28(temp_s0, 1);
+        drawVisibleCameraEntities(temp_s0, 1);
         drawSpritePool();
         drawCameraEntities(temp_s0);
         resetRdpDisplayState();

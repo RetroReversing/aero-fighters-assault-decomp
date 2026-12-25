@@ -15,7 +15,7 @@ M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK mtxTranslateBy(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
-M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK setVehicleMotionTuning(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK setObjFloat88(void *, M2C_UNK);             /* extern */
 M2C_UNK setActorScale(void *, M2C_UNK);             /* extern */
 M2C_UNK setObjFloat90Init(void *, M2C_UNK);             /* extern */
@@ -60,7 +60,7 @@ extern u8 sGameMode;
         M2C_FIELD(tank, s32 *, 0x2B0) = 0x29;
     }
     M2C_FIELD(tank, s8 *, 0x5E8) = 0;
-    func_802D515C(tank + 0x1A4, 0x41700000, 0x41100000);
+    setVehicleMotionTuning(tank + 0x1A4, 0x41700000, 0x41100000);
     mtxLeft = tank + 0x548;
     math_mtx4Identity(mtxLeft);
     mtxRight = tank + 0x588;

@@ -38,33 +38,34 @@ f64 getTimerSeconds(s32);
 s32 getVehicleEntityId(Slot *);
 void uvDobjSetFlags(s32, s32);
 
-void func_802C8444(Ctx *arg0) {
-    f32 sp50[16];
-    Slot *sp4C;
+/* Steps the vehicle intro: fades out and restarts the script, then moves the vehicle into place and clears its hidden flag after a delay. */
+void updateVehicleIntroState(Ctx *ctx) {
+    f32 mtx[16];
+    Slot *slot1;
 
-    switch (arg0->unk95B6) {
+    switch (ctx->unk95B6) {
     case 5:
-        accumulateFadeTimer(arg0->game->getA());
-        arg0->game->setFade(arg0->game->getB() - arg0->game->getA());
-        setSubSlotState(arg0->game->unk78, 6);
-        func_802F9668(arg0->game->scripts, 0xB);
-        processScriptById(arg0->game->scripts, 0xB);
-        arg0->unk95B6 = 6;
+        accumulateFadeTimer(ctx->game->getA());
+        ctx->game->setFade(ctx->game->getB() - ctx->game->getA());
+        setSubSlotState(ctx->game->unk78, 6);
+        func_802F9668(ctx->game->scripts, 0xB);
+        processScriptById(ctx->game->scripts, 0xB);
+        ctx->unk95B6 = 6;
         break;
     case 2:
-        sp4C = getObjectSlot(arg0->game, 1);
-        arg0->getSlot()->v11(sp50);
-        setVehicleMoveTarget(arg0->game, &arg0->unk70, sp50[12], sp50[13] - 1800.0f, sp50[14]);
-        sp4C->v20(0);
-        arg0->unk9514 = getTimerSeconds(0);
-        arg0->unk95B6 = 7;
+        slot1 = getObjectSlot(ctx->game, 1);
+        ctx->getSlot()->v11(mtx);
+        setVehicleMoveTarget(ctx->game, &ctx->unk70, mtx[12], mtx[13] - 1800.0f, mtx[14]);
+        slot1->v20(0);
+        ctx->unk9514 = getTimerSeconds(0);
+        ctx->unk95B6 = 7;
         break;
     case 7:
-        if (getTimerSeconds(0) - arg0->unk9514 > 1.0) {
-            uvDobjSetFlags(getVehicleEntityId(&arg0->unk70), 0);
+        if (getTimerSeconds(0) - ctx->unk9514 > 1.0) {
+            uvDobjSetFlags(getVehicleEntityId(&ctx->unk70), 0);
         }
-        if (getTimerSeconds(0) - arg0->unk9514 > 3.0) {
-            arg0->unk95B6 = 5;
+        if (getTimerSeconds(0) - ctx->unk9514 > 3.0) {
+            ctx->unk95B6 = 5;
         }
         break;
     }

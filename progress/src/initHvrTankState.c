@@ -9,7 +9,7 @@ void math_mtx4Identity(float *);
 s32 uvDobjSetModel(s32, s32);
 s32 uvDobjSetFlags(s32, s32);
 s32 initWeaponMount(void *, s32, void *, s32);
-s32 func_802D515C(void *, f32, f32);
+s32 setVehicleMotionTuning(void *, f32, f32);
 s32 func_80317114(void *, s32, s32, s32, s32);
 extern u8 sGameMode;
 
@@ -47,7 +47,7 @@ extern u8 sGameMode;
         *(s32 *)(tank + 0x2B0) = 0x2B;
     }
     *(s8 *)(tank + 0x5E8) = 0;
-    func_802D515C(tank + 0x1A4, 24.0f, 20.0f);
+    setVehicleMotionTuning(tank + 0x1A4, 24.0f, 20.0f);
     initWeaponMount(tank + 0xEDC, 2, tank + 0x668, *(s32 *)(tank + 0x14));
     initWeaponMount(tank + 0x1070, 0xA, tank + 0x6A8, *(s32 *)(tank + 0x14));
     initWeaponMount(tank + 0x1204, 0x1E, tank + 0x6E8, *(s32 *)(tank + 0x14));

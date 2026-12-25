@@ -22,7 +22,7 @@ M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK mtxTranslateBy(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
 M2C_UNK updateMountTargetFlag(void *, void *, void *);      /* extern */
-M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK setVehicleMotionTuning(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK initHvrTankParts(void *);                      /* extern */
 M2C_UNK setObjFloat88(void *, M2C_UNK);             /* extern */
 M2C_UNK setActorScale(void *, M2C_UNK);             /* extern */
@@ -65,7 +65,7 @@ extern u8 gCraftSideFlag;
     M2C_FIELD(hvrTank, s32 *, 0x2AC) = 0x1D;
     M2C_FIELD(hvrTank, s32 *, 0x2B0) = 0x15;
     M2C_FIELD(hvrTank, s8 *, 0x5E8) = 0;
-    func_802D515C(hvrTank + 0x1A4, 0x41700000, 0x41800000);
+    setVehicleMotionTuning(hvrTank + 0x1A4, 0x41700000, 0x41800000);
     initWeaponMount(hvrTank + 0xEDC, 2, hvrTank + 0x668, M2C_FIELD(hvrTank, s32 *, 0x14));
     initWeaponMount(hvrTank + 0x1070, 0xD, hvrTank + 0x6A8, M2C_FIELD(hvrTank, s32 *, 0x14));
     initWeaponMount(hvrTank + 0x1204, 0x21, hvrTank + 0x6E8, M2C_FIELD(hvrTank, s32 *, 0x14));

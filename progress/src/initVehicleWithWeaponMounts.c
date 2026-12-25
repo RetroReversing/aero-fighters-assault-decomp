@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK uvDobjSetModel(s32, M2C_UNK);                /* extern */
 M2C_UNK uvDobjSetFlags(s32, M2C_UNK);                /* extern */
 M2C_UNK initWeaponMount(void *, M2C_UNK, void *, s32); /* extern */
-M2C_UNK func_802D515C(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK setVehicleMotionTuning(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 
 /* Sets up one weapon-mounted vehicle variant: model and flags, the vtable-driven init call, two weapon mounts, and tuning values (300, 90, 600, 20). */ void initVehicleWithWeaponMounts(u8 *vehicle) {
@@ -31,7 +31,7 @@ M2C_UNK func_80317114(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
     M2C_FIELD(vtbl, M2C_UNK (**)(void *, M2C_UNK), 0xBC)(M2C_FIELD(vtbl, s16 *, 0xB8) + vehicle, 0x11);
     M2C_FIELD(vehicle, s8 *, 0x5E8) = 0;
     func_80317114(vehicle, 2, 0x3F800000, 0x21, 0x22);
-    func_802D515C(vehicle + 0x1A4, 0x3F800000, 0x41000000);
+    setVehicleMotionTuning(vehicle + 0x1A4, 0x3F800000, 0x41000000);
     mtxSlot = vehicle + 0x6A8;
     sp28 = mtxSlot;
     initWeaponMount(vehicle + 0x1070, 0x29, mtxSlot, M2C_FIELD(vehicle, s32 *, 0x14));

@@ -1,3 +1,7 @@
+typedef unsigned char u8;
+typedef signed int s32;
+typedef float f32;
+
 struct MotionTuning {
     u8 pad0[0xC];
     f32 fC;
@@ -19,13 +23,14 @@ void resetObjectTransform(u8 *);
 extern u8 gCoinPresetIndex;
 }
 
-extern "C" void func_802D515C(MotionTuning *obj, f32 arg1, f32 arg2) {
+/* Sets the vehicle's motion tuning from speed and turn values, scaled by the difficulty preset, then resets its transform. */
+extern "C" void setVehicleMotionTuning(MotionTuning *obj, f32 speed, f32 turnRate) {
     f32 scale;
 
-    obj->fC = 210.0f + arg1 * 30.0f;
+    obj->fC = 210.0f + speed * 30.0f;
     obj->f9C = 100.0f;
-    obj->f98 = 110.0f + arg1 * 5.0f;
-    obj->fA0 = 20.0f * arg2 + arg1 * 2.0f;
+    obj->f98 = 110.0f + speed * 5.0f;
+    obj->fA0 = 20.0f * turnRate + speed * 2.0f;
     scale = 1.0f;
     f32 preset = (s32) gCoinPresetIndex;
     if (preset == 2.0f) {
@@ -38,9 +43,9 @@ extern "C" void func_802D515C(MotionTuning *obj, f32 arg1, f32 arg2) {
     obj->f9C = obj->f9C * scale;
     obj->f98 = obj->f98 * scale;
     obj->fA0 = obj->fA0 * scale;
-    obj->f18 = arg1 * 0.667;
-    obj->fE0 = arg2 * 12.0f;
-    obj->f94 = arg2 * 0.5f;
+    obj->f18 = speed * 0.667;
+    obj->fE0 = turnRate * 12.0f;
+    obj->f94 = turnRate * 0.5f;
     obj->fC = obj->fC * 0.278f;
     obj->f9C = obj->f9C * 0.278f;
     obj->f98 = obj->f98 * 0.278f;
