@@ -1,6 +1,6 @@
 typedef f32 Mtx4[4][4];
 typedef union { s32 m[4][4]; long long int force_structure_alignment; } FixedMtx;
-void func_80217940(f32, f32, f32, f32, s32, void *, void *);
+void sphereTestPartHits(f32, f32, f32, f32, s32, void *, void *);
 void resetMstackDepth(void);
 s32 getCurrentMtxSlot(void);
 void mtxFixedToFloat(Mtx4, FixedMtx);
@@ -62,7 +62,7 @@ void hitTestModelParts(f32 x, f32 y, f32 z, f32 radius, Rec *inst, f32 scale) {
         depth++;
         if (active) {
             gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (partIdx << 24);
-            func_80217940(x, y, z, radius, getCurrentMtxSlot(), part, model);
+            sphereTestPartHits(x, y, z, radius, getCurrentMtxSlot(), part, model);
         }
         if (partIdx == numParts - 1) {
             break;

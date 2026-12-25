@@ -15,10 +15,11 @@ u8 getVehicleActive(u8 *);
 f32 computeHeadingDeltaToTarget(u8 *, u8 *);
 extern u8 sGameMode;
 
-void func_802B5064(Hud *hud, f32 yaw);
+void drawHudHeadingBar(Hud *hud, f32 yaw);
 }
 
-void func_802B5064(Hud *hud, f32 yaw) {
+/* Draws the HUD heading strip for the player: the scrolling compass bar with its eight direction markers, plus the pips pointing at the target(s), in the HUD's current view transform. */
+void drawHudHeadingBar(Hud *hud, f32 yaw) {
     f32 heading;
     s32 off;
     s32 idx;

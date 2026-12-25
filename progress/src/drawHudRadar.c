@@ -64,7 +64,8 @@ void applySpriteProps(s32, ...);
 extern u8 sGameMode;
 }
 
-extern "C" void func_802B6664(Hud *hud, void *viewProj) {
+/* Draws the HUD radar: the escort, allied, boss, target and other actor blips around the player's craft (positions relative to its heading and altitude), the target icons, and the versus rival craft, then the zoom/versus sprites. */
+extern "C" void drawHudRadar(Hud *hud, void *viewProj) {
     Mat blipMtx;
     Mat viewMtx;
     s32 i;

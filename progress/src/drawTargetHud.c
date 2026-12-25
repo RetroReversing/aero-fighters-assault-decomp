@@ -29,9 +29,9 @@ M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
 M2C_UNK drawSpeedometerAlt(void *, f32);                 /* extern */
 M2C_UNK drawTargetHudBars(void *);                      /* extern */
 M2C_UNK drawTargetDistanceLabel(void *, s32);                 /* extern */
-M2C_UNK func_802B5064(void *, f32);                 /* extern */
-M2C_UNK func_802B5A88(void *, f32, f32);            /* extern */
-M2C_UNK func_802B6664(void *, M2C_UNK *);           /* extern */
+M2C_UNK drawHudHeadingBar(void *, f32);                 /* extern */
+M2C_UNK drawHudAttitudeDial(void *, f32, f32);            /* extern */
+M2C_UNK drawHudRadar(void *, M2C_UNK *);           /* extern */
 M2C_UNK drawSpeedometer(void *, f32);                 /* extern */
 void drawHudStatus(void *, s32, s32);            /* extern */
 M2C_UNK drawTargetMarkers(void *, M2C_UNK *);           /* extern */
@@ -71,12 +71,12 @@ M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
     drawTargetDistanceLabel(hud, distOffset);
     if (showTargetHud != 0) {
         drawTargetMarkers(hud, targetMtx);
-        func_802B5064(hud, getVehicleHeading(M2C_FIELD(hud, M2C_UNK **, 4)));
-        func_802B6664(hud, targetMtx);
+        drawHudHeadingBar(hud, getVehicleHeading(M2C_FIELD(hud, M2C_UNK **, 4)));
+        drawHudRadar(hud, targetMtx);
         do { screenX = readSubObjField18C(M2C_FIELD(hud, M2C_UNK **, 4)); } while (0);
         drawHudStatus(hud, screenX, getObjSubField18C(M2C_FIELD(hud, M2C_UNK **, 4)));
         targetValue = M2C_FIELD(M2C_FIELD(M2C_FIELD(hud, u8 **, 4), u8 **, 0x1A0), f32 (**)(void *, void *), 0x7C)(M2C_FIELD(hud, u8 **, 4) + M2C_FIELD(M2C_FIELD(M2C_FIELD(hud, u8 **, 4), u8 **, 0x1A0), s16 *, 0x78), M2C_FIELD(M2C_FIELD(hud, u8 **, 4), u8 **, 0x1A0));
-        func_802B5A88(hud, targetValue, getVehicleRoll(M2C_FIELD(hud, M2C_UNK **, 4)));
+        drawHudAttitudeDial(hud, targetValue, getVehicleRoll(M2C_FIELD(hud, M2C_UNK **, 4)));
         drawSpeedometer(hud, updateTargetLink(M2C_FIELD(hud, M2C_UNK **, 4)) * 2);
         drawSpeedometerAlt(hud, getVehicleAltitude(M2C_FIELD(hud, M2C_UNK **, 4)));
         drawRadarContacts(hud, distOffset);

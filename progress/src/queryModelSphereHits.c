@@ -1,5 +1,5 @@
 typedef f32 Mtx4[4][4];
-s32 func_80217940(f32, f32, f32, f32, s32, void *, void *);
+s32 sphereTestPartHits(f32, f32, f32, f32, s32, void *, void *);
 void resetMstackDepth(void);
 s32 getCurrentMtxSlot(void);
 void mtxCopy(Mtx4, Mtx4);
@@ -63,7 +63,7 @@ typedef struct { u16 modelId; u16 *unk4; u8 pad8[4]; f32 unkC; s32 unk10; } Rec;
         stackDepth++;
         if (partActive) {
             gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (partIdx << 24);
-            hitCount += func_80217940(x, y, z, radius, getCurrentMtxSlot(), &lod->partTable[partIdx], model);
+            hitCount += sphereTestPartHits(x, y, z, radius, getCurrentMtxSlot(), &lod->partTable[partIdx], model);
         }
         if (partIdx == numParts - 1) {
             break;

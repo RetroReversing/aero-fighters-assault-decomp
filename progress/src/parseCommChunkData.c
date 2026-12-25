@@ -29,13 +29,13 @@ extern UvChanState *chanState;
 /* Reads a resource's COMM chunk from the stream: vertices, display-list entries, objects with their matrices, and display-list states (registering new materials as needed). Returns the new record. */
 UvComm *parseCommChunkData(s32 streamPos) {
     UvVtx *vtx;
-    s32 l;
+    s32 idx;
     UvCommEntry *entries;
     UvCommState *states;
     UvComm *comm;
     UvCommObject *objects;
     UvCommObject *obj;
-    UvCommState *st;
+    UvCommState *curState;
     UvMtx *mtx;
     GfxWords *dl;
     u16 entryCount;
@@ -53,8 +53,8 @@ UvComm *parseCommChunkData(s32 streamPos) {
     s32 color2;
     UvCommModel *model;
     UvVtx *v;
-    s32 num;
-    s32 first;
+    s32 vtxNum;
+    s32 vtxFirst;
     s32 v0;
     s32 v1;
     s32 v2;
@@ -75,14 +75,14 @@ UvComm *parseCommChunkData(s32 streamPos) {
     objects = uvMemAlloc(objectsSize, 4);
     for (i = 0; i < objectCount; i++) {
         readStreamBytes(&mtxCount, &streamPos, 1);
-        l = 0;
+        idx = 0;
         mtx = uvMemAlloc(mtxCount * sizeof(UvMtx), 4);
         obj = &objects[i];
         obj->mtx = mtx;
         readStreamBytes(obj->mtx, &streamPos, mtxCount * sizeof(UvMtx));
         obj->unk8 = uvMemAlloc(mtxCount * sizeof(s32), 4);
-        for (l = 0; l < mtxCount; l++) {
-            obj->unk8[l] = 0;
+        for (idx = 0; idx < mtxCount; idx++) {
+            obj->unk8[idx] = 0;
         }
         readStreamBytes(&obj->modelId, &streamPos, 2);
         readStreamBytes(&obj->unkC, &streamPos, 4);
@@ -99,21 +99,21 @@ UvComm *parseCommChunkData(s32 streamPos) {
     statesSize = stateCount * sizeof(UvCommState);
     states = uvMemAlloc(statesSize, 4);
     for (i = 0; i < stateCount; i++) {
-        st = &states[i];
-        readStreamBytes(&st->state, &streamPos, 4);
-        l = 0;
-        readStreamBytes(&st->unk4, &streamPos, 2);
-        readStreamBytes(&st->unk6, &streamPos, 2);
+        curState = &states[i];
+        readStreamBytes(&curState->state, &streamPos, 4);
+        idx = 0;
+        readStreamBytes(&curState->unk4, &streamPos, 2);
+        readStreamBytes(&curState->unk6, &streamPos, 2);
         readStreamBytes(&color0, &streamPos, 4);
         readStreamBytes(&color1, &streamPos, 4);
         readStreamBytes(&color2, &streamPos, 4);
-        if (st->state & 0x40000) {
-            for (l = 0; l < gMaterialCount; l++) {
-                if (color0 == gMaterialTable[l].w2C && color1 == gMaterialTable[l].w28 && color2 == gMaterialTable[l].w2C) {
+        if (curState->state & 0x40000) {
+            for (idx = 0; idx < gMaterialCount; idx++) {
+                if (color0 == gMaterialTable[idx].w2C && color1 == gMaterialTable[idx].w28 && color2 == gMaterialTable[idx].w2C) {
                     break;
                 }
             }
-            if (l == gMaterialCount) {
+            if (idx == gMaterialCount) {
                 UvMaterial *mtl = &gMaterialTable[gMaterialCount];
                 mtl->w2C = color0;
                 mtl->w28 = color1;
@@ -132,18 +132,18 @@ UvComm *parseCommChunkData(s32 streamPos) {
                     gMaterialCount--;
                 }
             }
-            st->material = l;
-            l = 0;
+            curState->material = idx;
+            idx = 0;
         } else {
-            st->material = 0xFFFF;
+            curState->material = 0xFFFF;
         }
         readStreamBytes(&dlCount, &streamPos, 2);
         dlSize = (dlCount + 1) * sizeof(GfxWords);
         dl = uvMemAlloc(dlSize, 8);
-        for (; l < dlCount; l++) {
+        for (; idx < dlCount; idx++) {
             readStreamBytes(&cmd, &streamPos, 2);
             if (cmd & 0x4000) {
-                GfxWords *g = &dl[l];
+                GfxWords *g = &dl[idx];
                 g->w0 = 0xBF000000;
                 v0 = (cmd & 0xF00) >> 8;
                 v1 = (cmd & 0xF0) >> 4;
@@ -152,29 +152,29 @@ UvComm *parseCommChunkData(s32 streamPos) {
             } else {
                 readStreamBytes(&vtxLoad, &streamPos, 1);
                 v = &vtx[cmd & 0x3FFF];
-                num = ((vtxLoad & 0xF0) >> 4) + 1;
-                first = vtxLoad & 0xF;
+                vtxNum = ((vtxLoad & 0xF0) >> 4) + 1;
+                vtxFirst = vtxLoad & 0xF;
                 {
-                    GfxWords *g = &dl[l]; g->w0 = 0x04000000 | ((((num - 1) << 4 | first) & 0xFF) << 16) | (num * 16 & 0xFFFF); g->w1 = (u32) v + 0x80000000;
+                    GfxWords *g = &dl[idx]; g->w0 = 0x04000000 | ((((vtxNum - 1) << 4 | vtxFirst) & 0xFF) << 16) | (vtxNum * 16 & 0xFFFF); g->w1 = (u32) v + 0x80000000;
                 }
             }
         }
         {
-            GfxWords *g = &dl[l];
+            GfxWords *g = &dl[idx];
             g->w0 = 0xB8000000;
             g->w1 = 0;
         }
-        st->dl = dl;
+        curState->dl = dl;
         readStreamBytes(&cmd, &streamPos, 2);
-        st->entries = &entries[cmd];
+        curState->entries = &entries[cmd];
         readStreamBytes(&cmd, &streamPos, 2);
-        st->entryCount = cmd;
-        readStreamBytes(&st->unk16, &streamPos, 2);
-        readStreamBytes(&st->unk18, &streamPos, 2);
-        readStreamBytes(&st->unk1C, &streamPos, 4);
-        readStreamBytes(&st->unk20, &streamPos, 4);
-        readStreamBytes(&st->unk24, &streamPos, 4);
-        readStreamBytes(&st->unk28, &streamPos, 4);
+        curState->entryCount = cmd;
+        readStreamBytes(&curState->unk16, &streamPos, 2);
+        readStreamBytes(&curState->unk18, &streamPos, 2);
+        readStreamBytes(&curState->unk1C, &streamPos, 4);
+        readStreamBytes(&curState->unk20, &streamPos, 4);
+        readStreamBytes(&curState->unk24, &streamPos, 4);
+        readStreamBytes(&curState->unk28, &streamPos, 4);
     }
     comm = uvMemAlloc(sizeof(UvComm), 4);
     comm->vtx = vtx;

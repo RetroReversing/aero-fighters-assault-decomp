@@ -41,12 +41,14 @@ void setTextRgba(u8, u8, u8, u8);
 void drawGaugeSlotValue(Hud *, Mat *, s16, s16 *, f32);
 extern u8 sGameMode;
 #ifdef __cplusplus
-void func_802B5A88(Hud *hud, f32 pitch, f32 roll);
+void drawHudAttitudeDial(Hud *hud, f32 pitch, f32 roll);
 }
 #endif
 #define ABS(x) ((x) > 0 ? (x) : -(x))
 #define PI 3.1415927f
-void func_802B5A88(Hud *hud, f32 pitch, f32 roll) {
+
+/* Draws the HUD attitude dial for the player's craft: a rotating roll scale with pitch-tick labels, a flip marker when the craft is past 90 degrees, and the gauge values, in the HUD's current view transform. */
+void drawHudAttitudeDial(Hud *hud, f32 pitch, f32 roll) {
     Mat mtx;
     s32 rollDeg;
     s32 deg;
@@ -62,8 +64,8 @@ void func_802B5A88(Hud *hud, f32 pitch, f32 roll) {
     Mat view;
     f32 objRoll;
     f32 scroll;
-    s32 t0;
-    s32 t1;
+    s32 texTop;
+    s32 texBottom;
 
     if (hud->flags & 1) {
         uvGfxStatePush();
@@ -142,12 +144,12 @@ void func_802B5A88(Hud *hud, f32 pitch, f32 roll) {
         }
         uvVtxSavePos();
         scroll = (f32) angle * 1.0666666666667;
-        t0 = ((s32) scroll - 32) << 5;
-        geomVtxRecAppend(-48, -48, 0, -0x640, t0, 0, 0xFF, 0, 0x91);
-        geomVtxRecAppend(48, -48, 0, 0x640, t0, 0, 0xFF, 0, 0x91);
-        t1 = ((s32) scroll + 64) << 5;
-        geomVtxRecAppend(48, 48, 0, 0x640, t1, 0, 0xFF, 0, 0x91);
-        geomVtxRecAppend(-48, 48, 0, -0x640, t1, 0, 0xFF, 0, 0x91);
+        texTop = ((s32) scroll - 32) << 5;
+        geomVtxRecAppend(-48, -48, 0, -0x640, texTop, 0, 0xFF, 0, 0x91);
+        geomVtxRecAppend(48, -48, 0, 0x640, texTop, 0, 0xFF, 0, 0x91);
+        texBottom = ((s32) scroll + 64) << 5;
+        geomVtxRecAppend(48, 48, 0, 0x640, texBottom, 0, 0xFF, 0, 0x91);
+        geomVtxRecAppend(-48, 48, 0, -0x640, texBottom, 0, 0xFF, 0, 0x91);
         uvVtxEndPoly();
         gfxPopMatrix();
         if (sGameMode == 0xC) {
