@@ -12265,14 +12265,6 @@
   "score_after": 11242
  },
  {
-  "function": "uvGfxSetLookat",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile. The machine draft does not compile: D_80253940 is undefined (it is used as a f64 clamp constant, 255/128-scaled values), and the draft contains broken repair-temp lines with mixed f32/f64 operands. Next step: declare D_80253940 with the right type via set_global_type, then rewrite the routine from the target's first 60 instructions (it normalises a vector with func_8023CE00 and clamps (x*128) into s8 bytes at arg0+8..+0x1A), and compile the first normalisation block alone.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657209.993561,
-  "score_before": 7397,
-  "score_after": 7397
- },
- {
   "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile. This is a printf-style formatter (format parsing with width/precision/flags, then func_80230164 for integer conversions, func_802304A0 for %f, and a %s copy loop). The m2c draft has goto-based control flow, a sp[256] buffer and several uninitialised-looking locals (sp74/sp78/sp7C read before assignment), so it does not compile as a reference. Next step: rewrite from the target's first 60 instructions with a structured while loop over the format string, initialise sp74/sp78/sp7C to 0, and check the va_list handling (arg3 address, 8-byte-aligned f64 read) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -31793,14 +31785,6 @@
   "score_after": 6175
  },
  {
-  "function": "uvGfxSetLookat",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. The inherited candidate (rev 8c08a5fb23691c69aa37) does not compile as-is: D_80253940 is undefined and it is full of __repair_* temps and mixed f32/f64 operands. Next step: declare D_80253940 (a f32/f64 clamp constant, 255/128 scaling) with set_global_type, then rewrite the routine from get_assembly: normalise a direction vector via func_8023CE00 (sqrt-like), compute a cross product, and store 8 clamped bytes (x128, clamped to D_80253940) into arg0+0x8..0x1A, with zeros/0x80 fill at the other offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794345.858612,
-  "score_before": 7229,
-  "score_after": 7229
- },
- {
   "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. The machine draft (rev 64d664bd88e13468b6ab) is goto-heavy with uninitialised locals and undefined helper names; it is a printf-style formatter (parses flags/width/precision, calls func_80230164 for integer conversions, func_802304A0 for %f, %s copy loop, then func_8021E87C to emit). Next step: rewrite cleanly from get_assembly as a structured while loop over the format string with a 256-byte buffer, keeping the same counters (s0 = index, s2 = state flag) and checking the va_list handling (s1 advances by 4 for word args and by 8 for %f).",
   "by": "api-claude-haiku-5-5-20",
@@ -41156,14 +41140,6 @@
   "created_at": 1796819232.8918111,
   "score_before": 6175,
   "score_after": 6175
- },
- {
-  "function": "uvGfxSetLookat",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). The inherited candidate does not compile: D_80253940 is undefined (used as an f64 clamp constant, values scaled by 128). It is also full of __repair_* temps and mixed f32/f64 operands. Next step: declare D_80253940 with set_global_type (f64), then rewrite the routine from get_assembly as clean C: normalise the 3-vector cross products, then the 6 clamped s8 stores at offsets 8, 9, 0xA, 0x18, 0x19, 0x1A. Judge the frame before register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819241.474307,
-  "score_before": 7229,
-  "score_after": 7229
  },
  {
   "function": "drawTextFormatted",
@@ -52912,14 +52888,6 @@
   "score_after": 6175
  },
  {
-  "function": "uvGfxSetLookat",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). The inherited candidate does not compile: D_80253940 is undefined (a clamp constant applied after *128 scaling, so f32 or f64 needs checking against the asm). It is full of __repair_* temps and do{}while(0) wrappers. Next step: set the type of D_80253940 with set_global_type from its bytes, then rewrite cleanly from get_assembly (vector normalize with func_8023CE00 as sqrt, then clamp-to-255 and byte stores at +8,+9,+0xA,+0x18,+0x19,+0x1A) and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847932.8945332,
-  "score_before": 7229,
-  "score_after": 7229
- },
- {
   "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Same printf-style formatter as func_8023072C (format parsing, func_80230164 for integer conversions, func_802304A0 for %f, %s copy loop, then func_8021E87C to emit). The draft is goto-heavy with uninitialised reads. Next step: write one clean version (shared with func_8023072C) using a plain state machine, fix arg types (arg0 as char* output buffer), compile once, and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -58063,14 +58031,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
  },
  {
-  "function": "uvGfxSetLookat",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget), no compile. Inherited candidate does not compile: D_80253940 is undefined and used as an f64 clamp (values scaled by 128.0), mixed f32/f64 operands and many __repair_* temps and do{}while(0) wrappers. Structure is a vector normalise (func_8023CE00 = sqrt-like, reciprocal with 255.0 fallback), then 6 clamped byte stores to arg0+8,+9,+0xA,+0x18,+0x19,+0x1A and zeroing of arg0+0..0x17. Next step: set_global_type(D_80253940, f64) after reading its bytes, then rewrite cleanly from get_assembly with one local per float value, and compile once to read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796862647.133043,
-  "score_before": 7229,
-  "score_after": 7229
- },
- {
   "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget), no compile. Inherited m2c draft is a goto-heavy printf-style formatter with uninitialised reads (sp74, var_a2 etc.) and undefined helper types. Same family as func_8023072C (which holds the best attempt so far, 13793). Structure: parse '%', flags '-' and '0', width digits (func_80230AF4 = atoi-like on &sp88), precision after '.', then conversions x/d/b (func_80230164 with base 16/10/2), f (func_802304A0 with f64 from varargs, 8-byte aligned), s (strcpy-like copy into spF0 at spE4), then func_8021E87C emits spF0. Varargs are read via arg3 address (&arg3, 4-byte-aligned bumps). Next step: write one clean version shared with func_8023072C (a plain while loop over format chars with a state var instead of goto), then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -62404,14 +62364,6 @@
   "created_at": 1796874733.033948,
   "score_before": 6175,
   "score_after": 6175
- },
- {
-  "function": "uvGfxSetLookat",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile was run. Inherited candidate does not compile: D_80253940 is undefined in the header (used as an f64 clamp after *128.0 scaling; set its type from the bytes with set_global_type first). Also full of __repair_* temps, do{}while(0) wrappers, and f32/f64 mixing. Structure: vector normalise via func_8023CE00 (sqrt-like), reciprocal with 255.0 fallback, cross products, then six clamped s8 stores at arg0+0,1,8,9,0xA,0x18,0x19,0x1A plus constant bytes 0x80 at 0x11/0x15. Next step: set the D_80253940 type, rewrite cleanly from the asm with one local per float temp, compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874738.441524,
-  "score_before": 7229,
-  "score_after": 7229
  },
  {
   "function": "drawTextFormatted",
@@ -71407,14 +71359,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fcdb60ac8a19bb6468d929b3cfe3c3c2111c133f3d35040245e97ca81aa67a8"
  },
  {
-  "function": "uvGfxSetLookat",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for session budget. Inherited C does not compile: D_80253940 is undefined (used as an f64 clamp against value*128.0; it is the same clamp as gSByteScaleClampMax in the candidate, so declare one symbol consistently), and the body is full of __repair_* temps and do{}while(0) wrappers. Structure: vector normalise via func_8023CE00 (sqrt-like), reciprocal with 255.0 fallback, cross products, then 6 s8 stores of value*128 clamped to a max, plus 8 zero stores. Next step: rewrite cleanly from the m2c draft with one f64 clamp symbol, then compare the frame and register order with get_assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012699.894464,
-  "score_before": 7229,
-  "score_after": 7229
- },
- {
   "function": "steerEnemyTowardTarget",
   "text": "Not matched. Best stays saved_best 330692ec2c08c0afc19f / 656ee9a30bdc4166988c (score 1771). Tried this session: (0,5.0f)->5.0f (1776, worse); whole-line float literals (sp3C-1.0f, sp34*2.0f-1.0f) scored 4535; mixed (sp3C-1) < (sp34*2.0f-1) scored 2075, all worse than 1771. Remaining diffs: stack slot target 0x3c(sp) vs ours 0x24(sp) for the spill of func_80317E40 result (needs stack padding/local layout change); register allocation throughout; target uses float constants 0x4000 (2.0f) and 0x4348 (200.0f) with mul.s, while the double-promotion (cvt.d.s) appears when the subtraction has a double operand. Next step: from saved_best, change only the 2.0 expression in the sp34 check to a float-typed local (e.g. f32 two = 2.0f; sp34 * two) and try the sp3C spill slot by adding a 4-byte-or-larger local declared before sp34 to move the spill to 0x3c.",
   "by": "api-claude-haiku-5-5-20",
@@ -77512,14 +77456,6 @@
   "score_after": 14494
  },
  {
-  "function": "uvGfxSetLookat",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget used). Nothing tested. The inherited draft does not compile: D_80253940 is undefined (an f64 clamp against value*128.0; the same clamp as gSByteScaleClampMax, so use one symbol). Set its type from the bytes with set_global_type first. The body is full of __repair_* temps and do{}while(0) wrappers. Structure: vector normalise via func_8023CE00 (sqrt-like), cross products, then eight s8 stores of clamped *128.0 values into arg0+0..0x1A. Next step: rewrite cleanly from the target asm with the normalise and clamp as plain expressions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032838.754632,
-  "score_before": 7229,
-  "score_after": 7229
- },
- {
   "function": "steerEnemyTowardTarget",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget used). Nothing new tested. Start from saved best revision 330692ec2c08c0afc19f (score 1771), not this draft. The draft's comma expressions (0, 5.0f), (0, 1.0f) and (2.0f * 1.0f) should be plain f32 literals; the whole-line float-literal variants were worse (4535, 2075). Remaining diff: the stack slot for the func_80317E40 spill is 0x3c(sp) in the target but 0x24(sp) in ours (needs stack padding or local layout). Next step: fix the frame layout first.",
   "by": "api-claude-haiku-5-5-20",
@@ -80962,15 +80898,6 @@
   "score_after": 14494
  },
  {
-  "function": "uvGfxSetLookat",
-  "text": "Best candidate 7183448d655441339102 scores 12757 (49.3%); saved_best historical 7229 is a different source. Rewrote the inherited C as a clean function: normalize dx/dy/dz by 1/len (else -255), cross products for u, v with normalize, then 6 clamped s8 stores (t=f64(x)*128.0; t<gSByteScaleClampMax ? t : max), then 16 zero/0x80 stores. Remaining diffs: target frame is 0x60 (ours 0x80, too many float spill slots); target keeps arg1 in f20 and reloads arg2/arg3 from 0x68/0x6c (sw $a2,0x68 / sw $a3,0x6c), meaning arg2/arg3 are live across func_8023CE00 in the original; our C does not reuse them. Tried: arg-overwrite (arg1=dx etc. after first call) -> 14185, worse. spill_normalization/stack_padding local repairs: nothing applicable. Next step: find which source expression keeps arg2/arg3 live after the first call (e.g. recompute dy/dz from arg2/arg3 later, or the second normalization uses args), and check the target's order of the clamp blocks (target does mov.d $f0,$f12 chains and a c.lt.d with 0x40600000 double constant for 128.0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041077.400535,
-  "score_before": 7284,
-  "score_after": 7284,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01666bcf151d46f8d6c5b44a30859e93329f98dbdc702c5a3ab291dc492bc7fd"
- },
- {
   "function": "steerEnemyTowardTarget",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget reached after func_802215C8). Start from saved_best 330692ec2c08c0afc19f (score 1771), not the inherited draft. Prior handoff: comma expressions (0, 5.0f) etc. should be plain literals, but those edits were worse (1776, 4535, 2075). Remaining diff is the spill slot for the func_80317E40 result (target 0x3c(sp) vs ours 0x24(sp)); next step: try stack-layout changes by declaring sp3C/temp_fa1 in a different order.",
   "by": "api-claude-haiku-5-5-20",
@@ -82117,14 +82044,6 @@
   "created_at": 1797043063.016247,
   "score_before": 14494,
   "score_after": 14494
- },
- {
-  "function": "uvGfxSetLookat",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile on this claim. Start from the best candidate 7183448d655441339102 (score 12757, 49.3%) or saved_best (historical 7229), not this draft: the inherited draft does not compile because D_80253940 is undefined (it is the same f64 clamp as gSByteScaleClampMax; use one symbol). The body is full of __repair_* temps and do{}while(0) wrappers that should be cleaned. Remaining diff per earlier notes: target frame 0x60 vs ours 0x80 (too many float spills). Next step: compile the clean rewrite once, then reduce the number of live f32 temporaries so the frame shrinks to 0x60.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043069.026736,
-  "score_before": 7229,
-  "score_after": 7229
  },
  {
   "function": "func_8028A038",
@@ -101411,15 +101330,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
  },
  {
-  "function": "uvGfxSetLookat",
-  "text": "Compiled twice this session; both attempts were stubs (46 and 87 of 252 target insns), scoring 22696 and 23252, worse than saved best 6659. The inherited candidate does not compile as written (__repair_* temps, do{}while(0) wrappers). Target frame is 0x60 with sdc1 $f20 saved; args at 0x68/0x6C/0x70/0x74 are spilled (a2, a3, stack f32s). Structure read from the candidate's shape: normalize vector (a4-a1, a5-a2, a6-a3) by len = func_8023CE00(sq sum), with inv = (len != 0) ? 1/len : 255.0f; then a cross-product chain writes 8 s8 bytes into arg0 at offsets 8,9,0xA,0x18,0x19,0x1A, each clamped against gSByteScaleClampMax (f64) after *128.0, plus fixed fill bytes 0x80 at 0x11 and 0x15 and zeros at 0..7, 0x10, 0x12-0x14, 0x16, 0x17. Next step: restore saved best (get_candidate base=saved_best), then write the cross-product and clamp block as one explicit sequence from get_assembly lines 0-200, one f32 local per temp, no repair wrappers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797282961.543438,
-  "score_before": 7284,
-  "score_after": 7284,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01666bcf151d46f8d6c5b44a30859e93329f98dbdc702c5a3ab291dc492bc7fd"
- },
- {
   "function": "drawTextFormatted",
   "text": "Not matched. My clean rewrite this session was a stub (15 of 253 target insns, score 24907), worse than saved best 7963, so the saved best stays. Target: printf-style formatter, frame 0x140, varargs spilled at 0x140..0x14C, s1 = sp+0x14C, outLen at sp+0xE4, output buffer at sp+0xF0, digit buffer around sp+0x88. Next step: write the full loop (flag, width, precision, length-modifier, conversion dispatch via func_80230164/func_802304A0/func_80230AF4/func_8021E87C) starting from the saved best, not from a stub.",
   "by": "claude-haiku-61",
@@ -109314,14 +109224,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
  },
  {
-  "function": "uvGfxSetLookat",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Inherited draft does not compile: D_80253940 is undefined (it is the f64 clamp constant gSByteScaleClampMax, so use one symbol and set its type from the bytes first), and the body is full of __repair_* temps, do{}while(0) wrappers and register-declared locals. Its shape (normalise a 3-vector via func_8023CE00 length, cross products, eight s8 stores of clamped x128 values at arg0+0x8..0x1A, then zero/0x80 fill) is plausible, but the 252-insn target was not compared. Next step: write a clean version from get_assembly pages (40 lines each): first the vector-normalise prologue and the 8 clamped byte stores, compile that subset, then add the fill loop.\nnone compiled; inherited draft judged non-compiling\nnot compiled this session",
-  "by": "claude-haiku-61",
-  "created_at": 1797389304.8532732,
-  "score_before": 6659,
-  "score_after": 6659
- },
- {
   "function": "updateCutsceneStep",
   "text": "Not matched. Best rechecked candidate this claim: 126 (rev 78153c56d0af1f0c4329), a cleaned-up C rewrite of the m2c draft (switch on s16 at arg0+0x78, cases 1/2/4/5, final f32 add to +0x74). Remaining diffs: stack-slot operands are off. Target keeps sp34 at 0x34 and the sp38[15] array at 0x38 in an 0x88 frame; ours puts sp34 at 0x30 and the array at 0x48. Adding an s32 pad before sp34 gave 132 with a 0x90 frame, so padding alone does not work. try_local_repairs(spill_normalization, stack_padding) had no applicable repairs. Register diffs (mtc1/lwc1 order around the 120.0f add and the 29.0f compare) likely follow from the frame fix. Next step: find a local arrangement that puts the 15-word array at 0x38 and sp34 at 0x34 in an 0x88 frame, e.g. sp34 as s32 and the array as s32 sp38[16], then recheck.",
   "by": "claude-haiku-61",
@@ -114041,15 +113943,6 @@
   "score_before": 6172,
   "score_after": 6172,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
- },
- {
-  "function": "uvGfxSetLookat",
-  "text": "Not matched; releasing now because my remaining effort budget cannot support the frame/argument reconstruction this needs. Best candidate this session scored 15874 (worse than saved best 6659). Structure is known: normalize (arg4-arg1, arg5-arg2, arg6-arg3) via func_8023CE00 with 1/len or fallback 255; cross product, second normalize; cross again, third normalize; six clamped s8 stores at +8,+9,+10,+0x18,+0x19,+0x1A (scale 128, clamp to gSByteScaleClampMax); bytes 0x11 and 0x15 = 0x80, rest zero. Pitfalls: a separate clamp helper function becomes a real call and fails to link, so inline it. Target frame is 0x60 with sdc1 $f20 saved; my versions get 0xa0 because the stack-passed f32 args (0x70..0x84 range) and extra temps are spilled. Next step: start from saved best, not my candidate, and first fix the frame size by reading the stack-passed args directly in the declaration before touching register order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405084.513548,
-  "score_before": 7284,
-  "score_after": 7284,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01666bcf151d46f8d6c5b44a30859e93329f98dbdc702c5a3ab291dc492bc7fd"
  },
  {
   "function": "drawTextFormatted",
@@ -134013,5 +133906,112 @@
   "created_at": 1798203500.660325,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile. The machine draft does not compile: D_80253940 is undefined (it is used as a f64 clamp constant, 255/128-scaled values), and the draft contains broken repair-temp lines with mixed f32/f64 operands. Next step: declare D_80253940 with the right type via set_global_type, then rewrite the routine from the target's first 60 instructions (it normalises a vector with func_8023CE00 and clamps (x*128) into s8 bytes at arg0+8..+0x1A), and compile the first normalisation block alone.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657209.993561,
+  "score_before": 7397,
+  "score_after": 7397
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. The inherited candidate (rev 8c08a5fb23691c69aa37) does not compile as-is: D_80253940 is undefined and it is full of __repair_* temps and mixed f32/f64 operands. Next step: declare D_80253940 (a f32/f64 clamp constant, 255/128 scaling) with set_global_type, then rewrite the routine from get_assembly: normalise a direction vector via func_8023CE00 (sqrt-like), compute a cross product, and store 8 clamped bytes (x128, clamped to D_80253940) into arg0+0x8..0x1A, with zeros/0x80 fill at the other offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794345.858612,
+  "score_before": 7229,
+  "score_after": 7229
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). The inherited candidate does not compile: D_80253940 is undefined (used as an f64 clamp constant, values scaled by 128). It is also full of __repair_* temps and mixed f32/f64 operands. Next step: declare D_80253940 with set_global_type (f64), then rewrite the routine from get_assembly as clean C: normalise the 3-vector cross products, then the 6 clamped s8 stores at offsets 8, 9, 0xA, 0x18, 0x19, 0x1A. Judge the frame before register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819241.474307,
+  "score_before": 7229,
+  "score_after": 7229
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). The inherited candidate does not compile: D_80253940 is undefined (a clamp constant applied after *128 scaling, so f32 or f64 needs checking against the asm). It is full of __repair_* temps and do{}while(0) wrappers. Next step: set the type of D_80253940 with set_global_type from its bytes, then rewrite cleanly from get_assembly (vector normalize with func_8023CE00 as sqrt, then clamp-to-255 and byte stores at +8,+9,+0xA,+0x18,+0x19,+0x1A) and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847932.8945332,
+  "score_before": 7229,
+  "score_after": 7229
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget), no compile. Inherited candidate does not compile: D_80253940 is undefined and used as an f64 clamp (values scaled by 128.0), mixed f32/f64 operands and many __repair_* temps and do{}while(0) wrappers. Structure is a vector normalise (func_8023CE00 = sqrt-like, reciprocal with 255.0 fallback), then 6 clamped byte stores to arg0+8,+9,+0xA,+0x18,+0x19,+0x1A and zeroing of arg0+0..0x17. Next step: set_global_type(D_80253940, f64) after reading its bytes, then rewrite cleanly from get_assembly with one local per float value, and compile once to read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796862647.133043,
+  "score_before": 7229,
+  "score_after": 7229
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile was run. Inherited candidate does not compile: D_80253940 is undefined in the header (used as an f64 clamp after *128.0 scaling; set its type from the bytes with set_global_type first). Also full of __repair_* temps, do{}while(0) wrappers, and f32/f64 mixing. Structure: vector normalise via func_8023CE00 (sqrt-like), reciprocal with 255.0 fallback, cross products, then six clamped s8 stores at arg0+0,1,8,9,0xA,0x18,0x19,0x1A plus constant bytes 0x80 at 0x11/0x15. Next step: set the D_80253940 type, rewrite cleanly from the asm with one local per float temp, compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874738.441524,
+  "score_before": 7229,
+  "score_after": 7229
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for session budget. Inherited C does not compile: D_80253940 is undefined (used as an f64 clamp against value*128.0; it is the same clamp as gSByteScaleClampMax in the candidate, so declare one symbol consistently), and the body is full of __repair_* temps and do{}while(0) wrappers. Structure: vector normalise via func_8023CE00 (sqrt-like), reciprocal with 255.0 fallback, cross products, then 6 s8 stores of value*128 clamped to a max, plus 8 zero stores. Next step: rewrite cleanly from the m2c draft with one f64 clamp symbol, then compare the frame and register order with get_assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012699.894464,
+  "score_before": 7229,
+  "score_after": 7229
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget used). Nothing tested. The inherited draft does not compile: D_80253940 is undefined (an f64 clamp against value*128.0; the same clamp as gSByteScaleClampMax, so use one symbol). Set its type from the bytes with set_global_type first. The body is full of __repair_* temps and do{}while(0) wrappers. Structure: vector normalise via func_8023CE00 (sqrt-like), cross products, then eight s8 stores of clamped *128.0 values into arg0+0..0x1A. Next step: rewrite cleanly from the target asm with the normalise and clamp as plain expressions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032838.754632,
+  "score_before": 7229,
+  "score_after": 7229
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "Best candidate 7183448d655441339102 scores 12757 (49.3%); saved_best historical 7229 is a different source. Rewrote the inherited C as a clean function: normalize dx/dy/dz by 1/len (else -255), cross products for u, v with normalize, then 6 clamped s8 stores (t=f64(x)*128.0; t<gSByteScaleClampMax ? t : max), then 16 zero/0x80 stores. Remaining diffs: target frame is 0x60 (ours 0x80, too many float spill slots); target keeps arg1 in f20 and reloads arg2/arg3 from 0x68/0x6c (sw $a2,0x68 / sw $a3,0x6c), meaning arg2/arg3 are live across func_8023CE00 in the original; our C does not reuse them. Tried: arg-overwrite (arg1=dx etc. after first call) -> 14185, worse. spill_normalization/stack_padding local repairs: nothing applicable. Next step: find which source expression keeps arg2/arg3 live after the first call (e.g. recompute dy/dz from arg2/arg3 later, or the second normalization uses args), and check the target's order of the clamp blocks (target does mov.d $f0,$f12 chains and a c.lt.d with 0x40600000 double constant for 128.0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041077.400535,
+  "score_before": 7284,
+  "score_after": 7284,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01666bcf151d46f8d6c5b44a30859e93329f98dbdc702c5a3ab291dc492bc7fd"
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile on this claim. Start from the best candidate 7183448d655441339102 (score 12757, 49.3%) or saved_best (historical 7229), not this draft: the inherited draft does not compile because D_80253940 is undefined (it is the same f64 clamp as gSByteScaleClampMax; use one symbol). The body is full of __repair_* temps and do{}while(0) wrappers that should be cleaned. Remaining diff per earlier notes: target frame 0x60 vs ours 0x80 (too many float spills). Next step: compile the clean rewrite once, then reduce the number of live f32 temporaries so the frame shrinks to 0x60.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043069.026736,
+  "score_before": 7229,
+  "score_after": 7229
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "Compiled twice this session; both attempts were stubs (46 and 87 of 252 target insns), scoring 22696 and 23252, worse than saved best 6659. The inherited candidate does not compile as written (__repair_* temps, do{}while(0) wrappers). Target frame is 0x60 with sdc1 $f20 saved; args at 0x68/0x6C/0x70/0x74 are spilled (a2, a3, stack f32s). Structure read from the candidate's shape: normalize vector (a4-a1, a5-a2, a6-a3) by len = func_8023CE00(sq sum), with inv = (len != 0) ? 1/len : 255.0f; then a cross-product chain writes 8 s8 bytes into arg0 at offsets 8,9,0xA,0x18,0x19,0x1A, each clamped against gSByteScaleClampMax (f64) after *128.0, plus fixed fill bytes 0x80 at 0x11 and 0x15 and zeros at 0..7, 0x10, 0x12-0x14, 0x16, 0x17. Next step: restore saved best (get_candidate base=saved_best), then write the cross-product and clamp block as one explicit sequence from get_assembly lines 0-200, one f32 local per temp, no repair wrappers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797282961.543438,
+  "score_before": 7284,
+  "score_after": 7284,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01666bcf151d46f8d6c5b44a30859e93329f98dbdc702c5a3ab291dc492bc7fd"
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Inherited draft does not compile: D_80253940 is undefined (it is the f64 clamp constant gSByteScaleClampMax, so use one symbol and set its type from the bytes first), and the body is full of __repair_* temps, do{}while(0) wrappers and register-declared locals. Its shape (normalise a 3-vector via func_8023CE00 length, cross products, eight s8 stores of clamped x128 values at arg0+0x8..0x1A, then zero/0x80 fill) is plausible, but the 252-insn target was not compared. Next step: write a clean version from get_assembly pages (40 lines each): first the vector-normalise prologue and the 8 clamped byte stores, compile that subset, then add the fill loop.\nnone compiled; inherited draft judged non-compiling\nnot compiled this session",
+  "by": "claude-haiku-61",
+  "created_at": 1797389304.8532732,
+  "score_before": 6659,
+  "score_after": 6659
+ },
+ {
+  "function": "uvGfxSetLookat",
+  "text": "Not matched; releasing now because my remaining effort budget cannot support the frame/argument reconstruction this needs. Best candidate this session scored 15874 (worse than saved best 6659). Structure is known: normalize (arg4-arg1, arg5-arg2, arg6-arg3) via func_8023CE00 with 1/len or fallback 255; cross product, second normalize; cross again, third normalize; six clamped s8 stores at +8,+9,+10,+0x18,+0x19,+0x1A (scale 128, clamp to gSByteScaleClampMax); bytes 0x11 and 0x15 = 0x80, rest zero. Pitfalls: a separate clamp helper function becomes a real call and fails to link, so inline it. Target frame is 0x60 with sdc1 $f20 saved; my versions get 0xa0 because the stack-passed f32 args (0x70..0x84 range) and extra temps are spilled. Next step: start from saved best, not my candidate, and first fix the frame size by reading the stack-passed args directly in the declaration before touching register order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405084.513548,
+  "score_before": 7284,
+  "score_after": 7284,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01666bcf151d46f8d6c5b44a30859e93329f98dbdc702c5a3ab291dc492bc7fd"
  }
 ]
