@@ -12608,14 +12608,6 @@
   "score_after": 46
  },
  {
-  "function": "func_80226D14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session. The saved draft is a repetitive block of 10 identical units (func_80225424(temp+off, &arg0, 2); store D_80275A20 to temp+off'; advance D_80275A20 by len*2 with the overflow check against &D_80275A20 and func_80231A24(&D_8025xxxx); func_8022B460(...); arg0 += len*2). Problems to fix first: `&arg0` passed to func_80225424 as s32 * while arg0 is s32 (the function really takes a pointer to the cursor), and `temp_t0 >= (u32)&D_80275A20` compares a pointer with u32. Next step: write the unit once as a static inline-style block with a helper variable (`u32 cur = D_80275A20; ...`), compile, and check the call-signature mismatch from the diff before duplicating the unit 10 times.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658068.827272,
-  "score_before": 27891,
-  "score_after": 27891
- },
- {
   "function": "uvSortAdd",
   "text": "Best saved 9493 (68.5%, revision 14f2531a1c1c5d4d6848, m2c draft with arg6/arg7/arg8 address-taken). Target looks variadic: prologue spills a0..a3 to 0x20..0x2c($sp) (caller home area), frame 0x20, ra at 0x14, and the body walks the stack arg area via &arg6 / &arg7 / &arg8 with va-style (x+7)&~7 +8 rounding (a printf-like arg reader, returns the advanced pointer). Tried: a stub (scored 29700, wrong, lost the body); a variadic signature `(s32 arg0, f32 arg1, s32 arg2, s32 arg3, ...)` fails to compile because arg4..arg8 are referenced by name, so the body must be rewritten to take addresses from a va pointer first. Next step: rewrite body with the variadic pointer (&arg2 + 0x10 style) and check the prologue (frame 0x20, sw a0..a3 to home) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -32027,14 +32019,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9bfc9cb42a93acd4ce7a76b3ffc98b73fe72279d4aa1458013a8c345d18d125"
  },
  {
-  "function": "func_80226D14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopped at low effort budget. The saved draft is 10 repeated record units (uvConsumeBytes or func_80225424 on temp+off, store D_80275A20 into the record, advance D_80275A20 by len*2 with an overflow check, func_8022B460, arg0 += len*2). Score 12092 under ido-7.1 and 10552 under ido-5.3 (both far off). Note the saved C calls uvConsumeBytes in the first unit and func_80225424 in later units, and the first unit's source is not a plain call; reconcile that first, then compile once. Next step: compile the draft as-is under ido-7.1 and check whether the call target name matches the first unit's instructions.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795543.4782872,
-  "score_before": 12092,
-  "score_after": 12092
- },
- {
   "function": "uvSortAdd",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session stopped at low effort budget. The saved draft does not compile: `*((s32) &arg6 & ~3)` dereferences a non-pointer (cast to s32 * first), and the `int *__repair_home2 = &arg2;` hack is unneeded. Target appears to be a printf-style variadic arg reader (prologue spills a0..a3 to the caller home area, walks the stack arg area from &arg6 with (x+7)&~7 rounding, returns the advanced pointer). Next step: fix the non-pointer dereferences (cast the address to a pointer type, e.g. `*(s32 *)(((s32)&arg6) & ~3)`), compile once, then check the frame and the prologue spill order with get_assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -41310,15 +41294,6 @@
   "score_before": 12,
   "score_after": 12,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9bfc9cb42a93acd4ce7a76b3ffc98b73fe72279d4aa1458013a8c345d18d125"
- },
- {
-  "function": "func_80226D14",
-  "text": "Not matched. Restored saved_best (6406a0705c1314c9bf5f, historical 12092, not reverified this session). Checked the target: frame 0x20, s0=D_80275A24 record ptr saved at 0x14($sp), s1 at 0x18($sp) (holds &D_80275A20 across calls), arg0 address-taken at 0x20($sp) passed to func_80225424(rec+off,&arg0,2). Per unit: record[+0]=D_80275A20; D_80275A20 += lhu(rec+off_len)*2; overflow check vs &D_80275A20 -> func_80231A24(&D_8025xxxx); func_8022B460(rec[0], arg0, len*2); arg0 += len*2. Target reloads the global address via lui/addiu $s1 once per unit, and the 10 units use distinct D_80253C98..D_80253D28 overflow labels. A stripped stub (single unit, no repeats) scored 26772 and gave wrong saved-reg slots (s0 at 0x18 instead of 0x14), so the frame layout is the first thing to fix. Next step: write a 2-unit version first, check the prologue/stack slots (expect s0@0x14, s1@0x18, arg0@0x20), then extend to 10 units. Not tried: declaration-order changes for the arg0 local vs record pointer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820772.804105,
-  "score_before": 12107,
-  "score_after": 12107,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
  },
  {
   "function": "uvSortAdd",
@@ -53003,15 +52978,6 @@
   "score_after": 12
  },
  {
-  "function": "func_80226D14",
-  "text": "Not matched. Best stays saved 6406a0705c1314c9bf5f (12092). Tried this session: try_local_repairs on it (6 families; best variant 12102, no gain). Rewrote with a local `u32 *p = &D_80275A20;` and `Rec *r = D_80275A24` (score 12097). Remaining diff: the target keeps &D_80275A20 in s1 across calls and reloads via `lw $t6,(s1)`; IDO instead rematerializes `lui/addiu D_80275A20` each time (x29 lui). Frame: target spills s0 at 0x14, s1 at 0x18, ra 0x1C, arg0 at 0x20; candidate spills s0 at 0x18 and a1 at 0x24. Next step: find a C form that keeps the global address live across the jal calls (e.g. make p a value that IDO cannot fold to a constant, or derive it from r/D_80275A24 offset), then fix the frame by dropping the extra spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848662.19145,
-  "score_before": 12107,
-  "score_after": 12097,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
- },
- {
   "function": "uvSortAdd",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget nearly used). Start from the saved best (a8e966731cba24eb7413, historical 3955). The shown draft does not compile: `*((s32) &arg6 & ~3)` dereferences a non-pointer, so cast the address to s32 * first. The target prologue spills a0..a3 to the caller home area (0x20..0x2c), which looks like a variadic argument reader (walks a va_list-like pointer with the 8-byte alignment arithmetic). Next step: rewrite the arg walk with a plain `s32 *ap = (s32 *)(((u32)&arg6) & ~3);` and check the frame (target frame 0x20, ra at 0x14) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -58065,15 +58031,6 @@
   "score_after": 12
  },
  {
-  "function": "func_80226D14",
-  "text": "Not matched. Saved best stays 6406a0705c1314c9bf5f (12092). This session: (1) ido-5.3 try_compiler on the 5.3 variant with uvConsumeBytes and direct *(u16*) field access scored 12192 (worse than 7.1's 12092 but the same structure). (2) Local u32* pointer copy (revision b05d2b...) gave 12092 (no change). (3) Dropping the unused f32 parameter (revision 431cb7...) gave 12202, worse. Core remaining issue: target keeps &D_80275A20 in s1 across all calls (saved at 0x18($sp), s0 at 0x14($sp), arg0 at 0x20($sp)); IDO here rematerializes lui/addiu D_80275A20 each time and never spills s1, so the stack layout and register order differ. Next step: find a C shape where the global's address is a live value across the func_80225424/func_8022B460 calls (e.g. a local u32 *p used only in the compare and the loads, declared before temp_s0), and check the s0/s1 save order with compiler_passes(greg).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864622.52579,
-  "score_before": 12097,
-  "score_after": 12092,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
- },
- {
   "function": "uvSortAdd",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with a compile this session (time-boxed after reading the target). Observations: prologue is addiu sp,-0x20; sw ra,0x14; sw a0,a1,a2 to 0x20/0x24/0x28; a3 stored to 0x2C only on the bltz path. All four integer arg regs are spilled to the caller home area and the body reads stack args via &arg6 (caller 0x10(sp)+). This looks like a variadic function (IDO va_start style: `s32 func(s32, s32, s32, s32, ...)` with va_arg reads of 0x4-byte slots, and the case 1..5 switch consumes a variable number of words). The current draft declares arg1 as f32 and arg4/arg5 as f32, which would not spill a1 as an integer; that signature is probably wrong. Also the draft's `*((s32) &arg6 & ~3)` does not compile (cast the address to s32 * first). Next step: try the variadic signature `s32 func_8020672C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, ...)` with a va_list (or manual &arg3+4 walk) and confirm the frame is 0x20 and ra is at 0x14 before tuning the switch.",
   "by": "api-claude-haiku-5-5-20",
@@ -62487,15 +62444,6 @@
   "created_at": 1796875999.030696,
   "score_before": 3251,
   "score_after": 3251
- },
- {
-  "function": "func_80226D14",
-  "text": "Session: saved best 6406a070 (12092) stays. Tried (judged): a rewrite using direct D_80275A20 globals and (u32)&D_80275A20 compare with u16/u32 array-indexing of temp_s0 (revision e21323...): 28565, much worse, lost the arg0 stack spill layout (frame 0x28 vs 0x20). Prior: 5.3 variant 10552 under ido-5.3 profile. Target structure: s0=D_80275A24 kept across calls, s1=&D_80275A20 kept in s1 for the loads/stores (lw t6,0(s1)), but the compare uses a separately materialised lui/addiu t2=&D_80275A20 per block (x10). Next step: keep the best's field-struct C and test a local `u32 *p` used only for the loads/stores while the compare uses a fresh `(u32)&D_80275A20` expression (compile_patch on the best, one anchor at a time); frame must stay 0x20 with arg0 at 0x20(sp).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876047.901067,
-  "score_before": 12092,
-  "score_after": 12092,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
  },
  {
   "function": "uvSortAdd",
@@ -71074,15 +71022,6 @@
   "score_after": 6440
  },
  {
-  "function": "func_80226D14",
-  "text": "Not matched. Current best stays 6bfea1c749b8936cf9ce / 6406a070 (score 12092). Compiled the current C once more: first mismatch is the frame and global access. Target keeps s1 = &gResLoadBufCursor (lui $s1 + addiu $s1, then lw 0($s1)/sw 0($s1)) across calls and saves s0 at 0x14(sp), s1 at 0x18(sp), arg0 at 0x20(sp). Candidate instead re-materialises lui/%lo per access, saves s0 at 0x18 and spills unused_parameter at 0x24. Earlier attempts (direct D_80275A20 globals: 28565; ido-5.3 variant: 10552) did not fix it. Next step: keep a real local pointer `u32 *cur = &gResLoadBufCursor;` used for all loads/stores, and drop the unused f32 parameter only if the frame still lines up (dropping it alone gave 12202).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013253.805669,
-  "score_before": 12092,
-  "score_after": 12092,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
- },
- {
   "function": "uvSortAdd",
   "text": "Not attempted to a match this session. My only compile was a stub that failed (I used M2C_UNK without the header's typedefs, so it was a syntax error, not a judgement of the function). Best saved candidate 313607c3628506bad531 (score 3955) remains. Target layout: prologue spills a0..a3 to the caller home area (a3 only on the bltz path), then reads stack varargs via &arg6 with the 1/2/3/4 case switch (jtbl_80252AA0). Next step: recompile the saved best with the full header to get the first real mismatch, then decide whether the &arg6 variadic reads (the __repair_home2 pattern) or the entry-count/list branch is the first difference.",
   "by": "api-claude-haiku-5-5-20",
@@ -77148,14 +77087,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
  },
  {
-  "function": "func_80226D14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, so I released without a compile. Saved best is 6bfea1c749b8936cf9ce (historical 12092). Open gaps are in the handoff above: target keeps s1=&gResLoadBufCursor live across calls and saves s0/s1/arg0 at fixed slots; the candidate re-materialises lui/%lo per access. Next step: compile the saved best once under the function's own profile, then try a rewrite where gResLoadBufCursor is accessed via a single local pointer `u32 *cur = &gResLoadBufCursor` declared before temp_s0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033432.450975,
-  "score_before": 12092,
-  "score_after": 12092
- },
- {
   "function": "uvSortAdd",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Saved best 313607c3628506bad531 (historical 3955). The function is variadic-style: it spills a0..a3 to its own frame and reads stack args via &arg6 with a 1/2/3/4 switch and unaligned va-list arithmetic (the `(s32)&arg6 & ~3` and `& 1 / & 2` alignment branches). The draft's `__repair_home2` and `do{do{}while(0)}` artifacts should be removed. Next step: rewrite the switch cases with one shared `s32 *ap = (s32 *)((s32)&arg6 & ~3)` pointer and compile once to check the frame size before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -80554,14 +80485,6 @@
   "score_after": 6440
  },
  {
-  "function": "func_80226D14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; session effort budget is nearly used, so I stopped before any compile. Saved best is rev 6bfea1c749b8936cf9ce (score 12092 under ido-7.1). The handoff also has a recorded ido-5.3 trial at 10552, which is better but not exact. Next step: try_compiler(func_80226D14, ido-5.3, \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the saved best. Then fix the gResLoadBufCursor address so it is loaded once into s1 (lui/addiu) and kept live across the calls, and fix the frame slots (s0 at 0x14, s1 at 0x18, arg0 at 0x20).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041352.223063,
-  "score_before": 12092,
-  "score_after": 12092
- },
- {
   "function": "uvSortAdd",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; I stopped before any compile because my session effort budget is nearly used. Saved best is rev 313607c3628506bad531 (score 3955). The function reads stack varargs via &arg6 with a 1/2/3/4 switch and unaligned va_list arithmetic, so the m2c draft's do{do{}while(0)} wrappers and the __repair_home2 hack should be replaced with plain expressions. Next step: rebuild the case 1 and case 2 paths first (the simplest ones) against the target and check that the prologue spills a0..a3 to the home area before any varargs read.",
   "by": "api-claude-haiku-5-5-20",
@@ -81522,14 +81445,6 @@
   "score_before": 6440,
   "score_after": 6440,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
- },
- {
-  "function": "func_80226D14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: session effort budget nearly used, so no compile was run. Saved best 6bfea1c749b8936cf9ce (12092 under ido-7.1); the recorded ido-5.3 trial (10552) is closer. Next step: try_compiler(func_80226D14, ido-5.3, \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\", source=saved best), then fix the per-access lui/%lo re-materialisation of gResLoadBufCursor by keeping one pointer live across calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043158.2868228,
-  "score_before": 12092,
-  "score_after": 12092
  },
  {
   "function": "uvSortAdd",
@@ -93393,14 +93308,6 @@
   "score_after": 7015
  },
  {
-  "function": "func_80226D14",
-  "text": "Profile probe: this saved C scores 10552 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 12092 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797108600.038445,
-  "score_before": 12092,
-  "score_after": 10552
- },
- {
   "function": "emitGfxStateDl",
   "text": "Profile probe: this saved C scores 12903 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 14688 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -93519,14 +93426,6 @@
   "created_at": 1797111603.0775099,
   "score_before": 9871,
   "score_after": 4075
- },
- {
-  "function": "func_80226D14",
-  "text": "Profile probe: this saved C scores 10532 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797111609.489056,
-  "score_before": 11942,
-  "score_after": 10532
  },
  {
   "function": "osEepromRead",
@@ -100981,15 +100880,6 @@
   "score_before": 6440,
   "score_after": 6440,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
- },
- {
-  "function": "func_80226D14",
-  "text": "Stalled, no match. ido-5.3 probe of the saved C scores 10532 (not exact). Dropping the unused f32 param and using u32* local for &gResLoadBufCursor scored 12052 (worse than saved 11942). Target keeps &gResLoadBufCursor in $s1 (lui/addiu once, then lw/sw ($s1)), frame 0x20 with s0@0x14, s1@0x18, ra@0x1c, a0@0x20; ours re-emits lui %hi per access and has an extra a1 spill. Next step: try a single pointer local that is used across all calls (e.g. loop-like helper) so IDO keeps it in s1; untested.\nido-5.3 profile probe; removed unused f32 param with u32* local pointer\nido-5.3 score 10532 (not exact); dropped-param variant 12052 (worse than saved 11942)",
-  "by": "claude-haiku-61",
-  "created_at": 1797284256.847371,
-  "score_before": 12092,
-  "score_after": 12052,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
  },
  {
   "function": "uvSortAdd",
@@ -108814,14 +108704,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
  },
  {
-  "function": "func_80226D14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on; released unchanged at the end of this session. Nothing compiled, so no new evidence. The saved C is a 12-chunk repeated pattern (func_80225424 cursor read, then gResLoadBufCursor bump, bounds check, func_8022B460 copy), so the first target check should be the frame and gResLoadBufCursor address reuse noted in the prior handoff.",
-  "by": "claude-haiku-61",
-  "created_at": 1797390583.735887,
-  "score_before": 11942,
-  "score_after": 11942
- },
- {
   "function": "uvSortAdd",
   "text": "claude-haiku-61, low effort. Not matched. Saved best 3660 (historical) is the one to start from. One rewrite (single vargs pointer, dropping the goto/do-while and __repair_home2 hack) scored 14928, worse: frame 0x18 vs target 0x20, and the rewrite lost the 0x20 frame's a0..a3 home layout plus the unaligned va_list switch for cases 3/4. Next step: start from saved best 3660, keep the m2c va_list switch for cases 3/4, and change only the frame: add a 0x8 pad local so the frame becomes 0x20 with ra at 0x14 and a0 spill at 0x20, then compile once.",
   "by": "claude-haiku-61",
@@ -113412,15 +113294,6 @@
   "created_at": 1797406048.915172,
   "score_before": 5466,
   "score_after": 5466
- },
- {
-  "function": "func_80226D14",
-  "text": "Session (claude-haiku-61): a single-chunk rewrite was a stub (38 insns vs target 300, score 27167) and is not evidence. Saved best 11942 (3c7e7c03f118467ab52b) remains the base; not re-attempted. Next step: rebuild the full 12-chunk body from the target assembly, keeping &gResLoadBufCursor in $s1 as the target does, then tune the frame (0x20, s0@0x14, s1@0x18, ra@0x1c).",
-  "by": "claude-haiku-61",
-  "created_at": 1797406070.190809,
-  "score_before": 12052,
-  "score_after": 12052,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
  },
  {
   "function": "uvSortAdd",
@@ -119424,15 +119297,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:52eef8f21019c08d7ad617884131fefcc2696e5e6e557ec8b29a71a9c167588c"
  },
  {
-  "function": "func_80226D14",
-  "text": "Profile probe: this saved C scores 10532 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553211.347798,
-  "score_before": 11942,
-  "score_after": 10532,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
- },
- {
   "function": "initBriefingScreen",
   "text": "Profile probe: this saved C scores 212 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 282 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -120282,15 +120146,6 @@
   "score_before": 9365,
   "score_after": 8235,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
- },
- {
-  "function": "func_80226D14",
-  "text": "Profile probe: this saved C scores 10532 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748982.643695,
-  "score_before": 11942,
-  "score_after": 10532,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
  },
  {
   "function": "updatePauseMenu",
@@ -131587,15 +131442,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
  },
  {
-  "function": "func_80226D14",
-  "text": "Profile probe: this saved C scores 10532 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798015111.40313,
-  "score_before": 11942,
-  "score_after": 10532,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
- },
- {
   "function": "processHitList",
   "text": "Profile probe: this saved C scores 3551 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 4965 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -132077,15 +131923,6 @@
   "score_before": 9365,
   "score_after": 8235,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
- },
- {
-  "function": "func_80226D14",
-  "text": "Profile probe: this saved C scores 10532 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798133856.9135108,
-  "score_before": 11942,
-  "score_after": 10532,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
  },
  {
   "function": "__osDevMgrMain",
@@ -134056,5 +133893,168 @@
   "score_before": 9690,
   "score_after": 9690,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
+ },
+ {
+  "function": "func_80226D14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session. The saved draft is a repetitive block of 10 identical units (func_80225424(temp+off, &arg0, 2); store D_80275A20 to temp+off'; advance D_80275A20 by len*2 with the overflow check against &D_80275A20 and func_80231A24(&D_8025xxxx); func_8022B460(...); arg0 += len*2). Problems to fix first: `&arg0` passed to func_80225424 as s32 * while arg0 is s32 (the function really takes a pointer to the cursor), and `temp_t0 >= (u32)&D_80275A20` compares a pointer with u32. Next step: write the unit once as a static inline-style block with a helper variable (`u32 cur = D_80275A20; ...`), compile, and check the call-signature mismatch from the diff before duplicating the unit 10 times.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658068.827272,
+  "score_before": 27891,
+  "score_after": 27891
+ },
+ {
+  "function": "func_80226D14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: stopped at low effort budget. The saved draft is 10 repeated record units (uvConsumeBytes or func_80225424 on temp+off, store D_80275A20 into the record, advance D_80275A20 by len*2 with an overflow check, func_8022B460, arg0 += len*2). Score 12092 under ido-7.1 and 10552 under ido-5.3 (both far off). Note the saved C calls uvConsumeBytes in the first unit and func_80225424 in later units, and the first unit's source is not a plain call; reconcile that first, then compile once. Next step: compile the draft as-is under ido-7.1 and check whether the call target name matches the first unit's instructions.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795543.4782872,
+  "score_before": 12092,
+  "score_after": 12092
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Not matched. Restored saved_best (6406a0705c1314c9bf5f, historical 12092, not reverified this session). Checked the target: frame 0x20, s0=D_80275A24 record ptr saved at 0x14($sp), s1 at 0x18($sp) (holds &D_80275A20 across calls), arg0 address-taken at 0x20($sp) passed to func_80225424(rec+off,&arg0,2). Per unit: record[+0]=D_80275A20; D_80275A20 += lhu(rec+off_len)*2; overflow check vs &D_80275A20 -> func_80231A24(&D_8025xxxx); func_8022B460(rec[0], arg0, len*2); arg0 += len*2. Target reloads the global address via lui/addiu $s1 once per unit, and the 10 units use distinct D_80253C98..D_80253D28 overflow labels. A stripped stub (single unit, no repeats) scored 26772 and gave wrong saved-reg slots (s0 at 0x18 instead of 0x14), so the frame layout is the first thing to fix. Next step: write a 2-unit version first, check the prologue/stack slots (expect s0@0x14, s1@0x18, arg0@0x20), then extend to 10 units. Not tried: declaration-order changes for the arg0 local vs record pointer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820772.804105,
+  "score_before": 12107,
+  "score_after": 12107,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Not matched. Best stays saved 6406a0705c1314c9bf5f (12092). Tried this session: try_local_repairs on it (6 families; best variant 12102, no gain). Rewrote with a local `u32 *p = &D_80275A20;` and `Rec *r = D_80275A24` (score 12097). Remaining diff: the target keeps &D_80275A20 in s1 across calls and reloads via `lw $t6,(s1)`; IDO instead rematerializes `lui/addiu D_80275A20` each time (x29 lui). Frame: target spills s0 at 0x14, s1 at 0x18, ra 0x1C, arg0 at 0x20; candidate spills s0 at 0x18 and a1 at 0x24. Next step: find a C form that keeps the global address live across the jal calls (e.g. make p a value that IDO cannot fold to a constant, or derive it from r/D_80275A24 offset), then fix the frame by dropping the extra spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848662.19145,
+  "score_before": 12107,
+  "score_after": 12097,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Not matched. Saved best stays 6406a0705c1314c9bf5f (12092). This session: (1) ido-5.3 try_compiler on the 5.3 variant with uvConsumeBytes and direct *(u16*) field access scored 12192 (worse than 7.1's 12092 but the same structure). (2) Local u32* pointer copy (revision b05d2b...) gave 12092 (no change). (3) Dropping the unused f32 parameter (revision 431cb7...) gave 12202, worse. Core remaining issue: target keeps &D_80275A20 in s1 across all calls (saved at 0x18($sp), s0 at 0x14($sp), arg0 at 0x20($sp)); IDO here rematerializes lui/addiu D_80275A20 each time and never spills s1, so the stack layout and register order differ. Next step: find a C shape where the global's address is a live value across the func_80225424/func_8022B460 calls (e.g. a local u32 *p used only in the compare and the loads, declared before temp_s0), and check the s0/s1 save order with compiler_passes(greg).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864622.52579,
+  "score_before": 12097,
+  "score_after": 12092,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Session: saved best 6406a070 (12092) stays. Tried (judged): a rewrite using direct D_80275A20 globals and (u32)&D_80275A20 compare with u16/u32 array-indexing of temp_s0 (revision e21323...): 28565, much worse, lost the arg0 stack spill layout (frame 0x28 vs 0x20). Prior: 5.3 variant 10552 under ido-5.3 profile. Target structure: s0=D_80275A24 kept across calls, s1=&D_80275A20 kept in s1 for the loads/stores (lw t6,0(s1)), but the compare uses a separately materialised lui/addiu t2=&D_80275A20 per block (x10). Next step: keep the best's field-struct C and test a local `u32 *p` used only for the loads/stores while the compare uses a fresh `(u32)&D_80275A20` expression (compile_patch on the best, one anchor at a time); frame must stay 0x20 with arg0 at 0x20(sp).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876047.901067,
+  "score_before": 12092,
+  "score_after": 12092,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Not matched. Current best stays 6bfea1c749b8936cf9ce / 6406a070 (score 12092). Compiled the current C once more: first mismatch is the frame and global access. Target keeps s1 = &gResLoadBufCursor (lui $s1 + addiu $s1, then lw 0($s1)/sw 0($s1)) across calls and saves s0 at 0x14(sp), s1 at 0x18(sp), arg0 at 0x20(sp). Candidate instead re-materialises lui/%lo per access, saves s0 at 0x18 and spills unused_parameter at 0x24. Earlier attempts (direct D_80275A20 globals: 28565; ido-5.3 variant: 10552) did not fix it. Next step: keep a real local pointer `u32 *cur = &gResLoadBufCursor;` used for all loads/stores, and drop the unused f32 parameter only if the frame still lines up (dropping it alone gave 12202).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013253.805669,
+  "score_before": 12092,
+  "score_after": 12092,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "func_80226D14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, so I released without a compile. Saved best is 6bfea1c749b8936cf9ce (historical 12092). Open gaps are in the handoff above: target keeps s1=&gResLoadBufCursor live across calls and saves s0/s1/arg0 at fixed slots; the candidate re-materialises lui/%lo per access. Next step: compile the saved best once under the function's own profile, then try a rewrite where gResLoadBufCursor is accessed via a single local pointer `u32 *cur = &gResLoadBufCursor` declared before temp_s0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033432.450975,
+  "score_before": 12092,
+  "score_after": 12092
+ },
+ {
+  "function": "func_80226D14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; session effort budget is nearly used, so I stopped before any compile. Saved best is rev 6bfea1c749b8936cf9ce (score 12092 under ido-7.1). The handoff also has a recorded ido-5.3 trial at 10552, which is better but not exact. Next step: try_compiler(func_80226D14, ido-5.3, \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the saved best. Then fix the gResLoadBufCursor address so it is loaded once into s1 (lui/addiu) and kept live across the calls, and fix the frame slots (s0 at 0x14, s1 at 0x18, arg0 at 0x20).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041352.223063,
+  "score_before": 12092,
+  "score_after": 12092
+ },
+ {
+  "function": "func_80226D14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session: session effort budget nearly used, so no compile was run. Saved best 6bfea1c749b8936cf9ce (12092 under ido-7.1); the recorded ido-5.3 trial (10552) is closer. Next step: try_compiler(func_80226D14, ido-5.3, \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\", source=saved best), then fix the per-access lui/%lo re-materialisation of gResLoadBufCursor by keeping one pointer live across calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043158.2868228,
+  "score_before": 12092,
+  "score_after": 12092
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Profile probe: this saved C scores 10552 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 12092 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797108600.038445,
+  "score_before": 12092,
+  "score_after": 10552
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Profile probe: this saved C scores 10532 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797111609.489056,
+  "score_before": 11942,
+  "score_after": 10532
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Stalled, no match. ido-5.3 probe of the saved C scores 10532 (not exact). Dropping the unused f32 param and using u32* local for &gResLoadBufCursor scored 12052 (worse than saved 11942). Target keeps &gResLoadBufCursor in $s1 (lui/addiu once, then lw/sw ($s1)), frame 0x20 with s0@0x14, s1@0x18, ra@0x1c, a0@0x20; ours re-emits lui %hi per access and has an extra a1 spill. Next step: try a single pointer local that is used across all calls (e.g. loop-like helper) so IDO keeps it in s1; untested.\nido-5.3 profile probe; removed unused f32 param with u32* local pointer\nido-5.3 score 10532 (not exact); dropped-param variant 12052 (worse than saved 11942)",
+  "by": "claude-haiku-61",
+  "created_at": 1797284256.847371,
+  "score_before": 12092,
+  "score_after": 12052,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "func_80226D14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on; released unchanged at the end of this session. Nothing compiled, so no new evidence. The saved C is a 12-chunk repeated pattern (func_80225424 cursor read, then gResLoadBufCursor bump, bounds check, func_8022B460 copy), so the first target check should be the frame and gResLoadBufCursor address reuse noted in the prior handoff.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390583.735887,
+  "score_before": 11942,
+  "score_after": 11942
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Session (claude-haiku-61): a single-chunk rewrite was a stub (38 insns vs target 300, score 27167) and is not evidence. Saved best 11942 (3c7e7c03f118467ab52b) remains the base; not re-attempted. Next step: rebuild the full 12-chunk body from the target assembly, keeping &gResLoadBufCursor in $s1 as the target does, then tune the frame (0x20, s0@0x14, s1@0x18, ra@0x1c).",
+  "by": "claude-haiku-61",
+  "created_at": 1797406070.190809,
+  "score_before": 12052,
+  "score_after": 12052,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Profile probe: this saved C scores 10532 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553211.347798,
+  "score_before": 11942,
+  "score_after": 10532,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Profile probe: this saved C scores 10532 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748982.643695,
+  "score_before": 11942,
+  "score_after": 10532,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Profile probe: this saved C scores 10532 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015111.40313,
+  "score_before": 11942,
+  "score_after": 10532,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "func_80226D14",
+  "text": "Profile probe: this saved C scores 10532 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798133856.9135108,
+  "score_before": 11942,
+  "score_after": 10532,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
  }
 ]
