@@ -13169,14 +13169,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2833b28ef7a0a03abfb87cfed3d434bcbe132c2161127dfc46e0135859f71e2"
  },
  {
-  "function": "func_802D2ED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked, so no measurements. The machine draft has uninitialised 'unset_f0' and several float temps; it needs a fresh pass before any compile. Next step: compile the draft once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659242.2329862,
-  "score_before": 26106,
-  "score_after": 26106
- },
- {
   "function": "setupBossObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The machine draft is large (2012 bytes) and uses many externs, with several M2C_UNK types that need proper prototypes. Next step: compile the draft once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -32675,15 +32667,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2833b28ef7a0a03abfb87cfed3d434bcbe132c2161127dfc46e0135859f71e2"
  },
  {
-  "function": "func_802D2ED0",
-  "text": "Draft rev 38bfb4281c231cd84a81 scores 25811 (465 differing rows). Frame is 0xF0 vs target 0x80; sp50[8]/sp74[3]/sp48/sp38 layout is wrong and the many temp_fvN float temporaries need collapsing into a few locals. unset_f0 is uninitialised (it is the divisor in the func_8022AA40 path; the target loads a value after the call, so the first real step is to find what func_8022AA40 returns, likely via mtc1 $zero,$f4 at the start). Untested Next step: rewrite from the target assembly rather than repairing the draft: start from the prologue (addiu sp,-0x80; sw ra 0x2c; mtc1 zero,f4), keep the 3 sp74-style float array slots, and drop the temp_fv1_N names.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797211.181191,
-  "score_before": 26106,
-  "score_after": 25811,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f8167bbc64d92448566b2f9aa967016ad03ec96896e11bfc174cee052b0a7761"
- },
- {
   "function": "setupBossObject",
   "text": "Saved best rev db178ff229a58cac430b scores 483 (24 rows). Frame 0x60 vs target 0x100: the target has far larger locals. Tried: making spC0/sp80/sp40 f32[16] matrix arrays (score 534, worse; in either declaration order). Also u32 temp_v0 (483, equal) and temp_v0_5 folding (534). Next step: the draft's temps need reconciling with the target's frame first: count the target's stack-arg/local slots from get_assembly (sw/lw at 0x10..0xFC) to see how many 0x40 matrices and the temp arrays exist, then declare them as f32[16] in that order. Untested beyond the two orderings above.",
   "by": "api-claude-haiku-5-5-20",
@@ -42031,14 +42014,6 @@
   "score_before": 22,
   "score_after": 21,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f2833b28ef7a0a03abfb87cfed3d434bcbe132c2161127dfc46e0135859f71e2"
- },
- {
-  "function": "func_802D2ED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget is nearly used. No compile was run on this claim. The draft is poor (saved 25811): frame 0xF0 vs target 0x80, sp50[8]/sp74[3]/sp48/sp38 layout is wrong, and many temp_fvN float temporaries should collapse to a few locals. unset_f0 is read uninitialised as the divisor after func_8022AA40(); find what that call returns, or whether the target divides by a value loaded from a field. Next step: compile the draft once, read the first mismatch, then fix the frame size before register work.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822110.490259,
-  "score_before": 25811,
-  "score_after": 25811
  },
  {
   "function": "setupBossObject",
@@ -53774,14 +53749,6 @@
   "score_after": 21
  },
  {
-  "function": "func_802D2ED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked, with no new compile, because the session's effort budget is nearly used. Saved best is 25811 (rev 38bfb4281c231cd84a81). Frame is 0xF0 against the target's 0x80. The sp50[8]/sp74[3]/sp48/sp38 layout is wrong, and the many temp_fvN float temporaries should collapse into a few locals. `unset_f0` is read uninitialised as the divisor after func_8022AA40(). Its return value is unknown, so first check what func_8022AA40 returns (likely f32 in f0), then type it. Also, the `block_37:` label and the `break` placement in case 4 are malformed. Next step: fix unset_f0 via the func_8022AA40 return type, then the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849532.2874088,
-  "score_before": 25366,
-  "score_after": 25366
- },
- {
   "function": "setupBossObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked, with no new compile, because the session's effort budget is nearly used. Saved best is 483 at revision db178ff229a58cac430b. The frame is 0x60 against the target's 0x100, so the locals must be rebuilt from the target's stack offsets before any register work. Making spC0/sp80/sp40 f32[16] scored worse (534), so matrix arrays alone are not the fix. Next step: read the target's sp offsets (get_assembly focus on the math_mtx4Identity calls) to count the local slots, then add padding as on func_8030758C, then check the func_802D0154 and func_8022A0D0 argument order. The D_8032xxxx externs are M2C_UNK, so type them from their uses.",
   "by": "api-claude-haiku-5-5-20",
@@ -58873,14 +58840,6 @@
   "score_after": 21
  },
  {
-  "function": "func_802D2ED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: no compile run. The draft is still the m2c output (saved 25811 at 38bfb4281c231cd84a81; current revision 996be7bc17c053755a84). Problems to fix first: the frame is 0xF0 vs target 0x80; sp50[8]/sp74[3]/sp48/sp38 layout is wrong; unset_f0 is read uninitialised as the divisor after func_8022AA40() (it should be the value that call returns, or a global read); the many temp_fvN float temporaries should collapse to a few locals; the switch's case 4 has a stray break indentation; the block_37 label is unused. Next step: rewrite the function cleanly with one f32 local for the func_8022AA40 result, a 8-entry f32 sp50 array only where the target uses it, and compile once to read the frame lines.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796865996.657343,
-  "score_before": 25366,
-  "score_after": 25366
- },
- {
   "function": "setupBossObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: no compile run. Saved best 483 (rev db178ff229a58cac430b). Frame 0x60 vs target 0x100, so the locals need rebuilding from the target's stack offsets before any register work. Making spC0/sp80/sp40 f32[16] scored 534 (worse). Next step: read the target prologue for the sp offsets used by math_mtx4Identity and func_8022A0D0 (each 4x4 matrix is 0x40 bytes), then declare the matrices as separate locals in the target's order and compile once. The machine draft's many M2C_FIELD(...->0x27C) vtable calls should be rewritten as direct struct-pointer calls once the layout is known.",
   "by": "api-claude-haiku-5-5-20",
@@ -63384,14 +63343,6 @@
   "created_at": 1796877133.7158961,
   "score_before": 21,
   "score_after": 21
- },
- {
-  "function": "func_802D2ED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Saved best 25811 at 38bfb4281c231cd84a81. Frame is 0xF0 vs target 0x80. The sp50[8]/sp74[3]/sp48/sp38 layout is wrong, and the many temp_fvN float temporaries should collapse into a few locals. unset_f0 is read uninitialised as the divisor after func_8022AA40() (its return should give the divisor, or it is a typed local). Next step: fix unset_f0 first (func_8022AA40 returns nothing here, so check its real signature), then shrink the sp50 array and re-measure the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877139.354879,
-  "score_before": 25366,
-  "score_after": 25366
  },
  {
   "function": "setupBossObject",
@@ -87066,14 +87017,6 @@
   "score_after": 21
  },
  {
-  "function": "func_802D2ED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim (low effort budget). Saved best 25811 at 38bfb4281c231cd84a81; current revision 996be7bc17c053755a84. Frame is 0xF0 versus the target's 0x80. Fix first: the sp50[8]/sp74[3]/sp48/sp38 layout (the target's float temporaries are few locals, not sp50 with 8 entries), and unset_f0 is read as the divisor after func_8022AA40() (a void call, so unset_f0 must be a real local or the divisor must come from an out value). Also remove M2C_FIELD and the 'break' indentation issue in case 4, and the block_37 label, before judging. Next step: compile a rewrite with plain struct-offset casts and collapse the temp_fvN temporaries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080071.192539,
-  "score_before": 25366,
-  "score_after": 25366
- },
- {
   "function": "func_80210A44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (low effort budget). Saved best 15095 at 555c0f45a96749d6653b (score 15300 historical). The current draft is a goto/label ladder (block_14, loop_0 with a trailing '} if (var_v0 != arg1) goto loop_0;') and uses M2C_FIELD, so it does not compile as shown. Previous attempts: a clean Elem-struct rewrite with a per-field macro (flag ? a*x : a*a*a*x, stored via (u8)(u32)) scored 25810 when the flag was hoisted and 48380 when it was re-read inline, so the target does NOT hoist the flag: it loads x, converts, then loads the flag per field. Next step: keep the 'if (n&1) { elem0; i=1; if (n==1) return; }' head and write the pair loop as a plain do/while over i, reading the flag from each element right before its multiply, then judge the frame and register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -102316,15 +102259,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4fa3d456f458a28f72e901712d92ba0ac4041d3c31871620228a6a770c4f269a"
  },
  {
-  "function": "func_802D2ED0",
-  "text": "Not matched. Released on low effort budget, not for a measured dead end: my one compile this session was a stub (127 of 493 target instructions) that I wrote by mistake, so it says nothing about the draft, and the saved best 25366 was not re-measured. Known problems in the draft: frame is 0xF0 vs target 0x80; sp50[8]/sp74[3]/sp48 layout is wrong; the temp_fvN float temporaries should collapse into a few locals; unset_f0 is read uninitialised as the divisor after func_8022AA40(). Next step: rebuild the full five-case switch on the 0xC0 state word from get_assembly, then compile once before tuning registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797289523.585452,
-  "score_before": 25811,
-  "score_after": 25811,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f8167bbc64d92448566b2f9aa967016ad03ec96896e11bfc174cee052b0a7761"
- },
- {
   "function": "queryTerraSphereHits",
   "text": "Released early: the current revision does not compile (cfe syntax errors near line 232, inner do/while brace imbalance I introduced), so further compiles cannot get closer until the loop nest is rebuilt. Saved best (12211) also does not build (spBC index, (0, ...) comma, temp_fv0_2 used before assignment). Target: 454 insns, frame 0x130, saves ra/fp/s7..s1 at 0x9c..0x7c. Next step: write a brace-checked skeleton of the three nested loops from the target assembly, compile it, then fill bodies.",
   "by": "claude-haiku-61",
@@ -110033,14 +109967,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4fa3d456f458a28f72e901712d92ba0ac4041d3c31871620228a6a770c4f269a"
  },
  {
-  "function": "func_802D2ED0",
-  "text": "Not matched. The saved draft does not compile as written: `unset_f0` is used without a value, the case-4 call uses M2C_PTR_FROM_F32/M2C_BITS_F32 incorrectly, and func_802CF148 and the sp38/temp_a0 pointers have type mismatches (warnings 709). The frame is 0xF0 against the target's 0x80. Setting func_8022AA40 to return f32 for unset_f0 fails because the prototype is void and the call is a reference of void type (compile at revision 0628994d9c078cda807e). Needs a full rebuild from get_assembly, not tuning. Next step: write the function body from the assembly with real float locals (a few f32 temps, not temp_fvN), sp50/sp74 sized so the frame is 0x80, and a correct func_8022AA40 return type, then compile the whole body in one pass.",
-  "by": "claude-haiku-61",
-  "created_at": 1797392501.001726,
-  "score_before": 25366,
-  "score_after": 25366
- },
- {
   "function": "queryTerraSphereHits",
   "text": "Not matched. Released because this session cannot finish a rebuild of this 454-instruction loop nest. Current candidate (revision 876f48543e9a086ef658) compiles at 13472; saved best 12211 does not build. Frame is 0x1b0 against the target's 0x130, with all sw $ra/$fp/$s* spills 8 bytes too high, so the locals block is oversized (spill/stack-padding family). Next step: shrink the locals so the frame reaches 0x130 (sp12C/spBC/spE4/spE8 and the float temps temp_fv0_2/temp_fs1_2/temp_a1_2), then fix the loop nest structure before touching registers.",
   "by": "claude-haiku-61",
@@ -114689,15 +114615,6 @@
   "score_before": 22800,
   "score_after": 11252,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4fa3d456f458a28f72e901712d92ba0ac4041d3c31871620228a6a770c4f269a"
- },
- {
-  "function": "func_802D2ED0",
-  "text": "Not matched. Measured: with unset_f0 given a value (revision 9bb1dba2f87baad5f006) the score is 25616, worse than the saved best 25366. The target is 493 instructions and this candidate is 569, so the control flow and the case-4 block are wrong. Frame is 0xf0 vs the target's 0x80, and the func_802CF148 call has 4 incompatible-pointer warnings. Link also needs m2c_bits and m2c_fbits named (they are not real symbols). The data at D_80342D04 does not match the ROM, so the float table is wrong. Next step: rebuild the switch on arg0+0xC0 from get_assembly, with the float table D_80342D04 taken from the ROM bytes, then fix the frame size to 0x80.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407607.157698,
-  "score_before": 25811,
-  "score_after": 25616,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f8167bbc64d92448566b2f9aa967016ad03ec96896e11bfc174cee052b0a7761"
  },
  {
   "function": "queryTerraSphereHits",
@@ -134047,5 +133964,97 @@
   "score_before": 20497,
   "score_after": 20497,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:468f5b7bbdfa4430120a4b7ac292ae66870d7864032a3277b4ab94e3cade7c59"
+ },
+ {
+  "function": "func_802D2ED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked, so no measurements. The machine draft has uninitialised 'unset_f0' and several float temps; it needs a fresh pass before any compile. Next step: compile the draft once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659242.2329862,
+  "score_before": 26106,
+  "score_after": 26106
+ },
+ {
+  "function": "func_802D2ED0",
+  "text": "Draft rev 38bfb4281c231cd84a81 scores 25811 (465 differing rows). Frame is 0xF0 vs target 0x80; sp50[8]/sp74[3]/sp48/sp38 layout is wrong and the many temp_fvN float temporaries need collapsing into a few locals. unset_f0 is uninitialised (it is the divisor in the func_8022AA40 path; the target loads a value after the call, so the first real step is to find what func_8022AA40 returns, likely via mtc1 $zero,$f4 at the start). Untested Next step: rewrite from the target assembly rather than repairing the draft: start from the prologue (addiu sp,-0x80; sw ra 0x2c; mtc1 zero,f4), keep the 3 sp74-style float array slots, and drop the temp_fv1_N names.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797211.181191,
+  "score_before": 26106,
+  "score_after": 25811,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f8167bbc64d92448566b2f9aa967016ad03ec96896e11bfc174cee052b0a7761"
+ },
+ {
+  "function": "func_802D2ED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget is nearly used. No compile was run on this claim. The draft is poor (saved 25811): frame 0xF0 vs target 0x80, sp50[8]/sp74[3]/sp48/sp38 layout is wrong, and many temp_fvN float temporaries should collapse to a few locals. unset_f0 is read uninitialised as the divisor after func_8022AA40(); find what that call returns, or whether the target divides by a value loaded from a field. Next step: compile the draft once, read the first mismatch, then fix the frame size before register work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822110.490259,
+  "score_before": 25811,
+  "score_after": 25811
+ },
+ {
+  "function": "func_802D2ED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked, with no new compile, because the session's effort budget is nearly used. Saved best is 25811 (rev 38bfb4281c231cd84a81). Frame is 0xF0 against the target's 0x80. The sp50[8]/sp74[3]/sp48/sp38 layout is wrong, and the many temp_fvN float temporaries should collapse into a few locals. `unset_f0` is read uninitialised as the divisor after func_8022AA40(). Its return value is unknown, so first check what func_8022AA40 returns (likely f32 in f0), then type it. Also, the `block_37:` label and the `break` placement in case 4 are malformed. Next step: fix unset_f0 via the func_8022AA40 return type, then the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849532.2874088,
+  "score_before": 25366,
+  "score_after": 25366
+ },
+ {
+  "function": "func_802D2ED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: no compile run. The draft is still the m2c output (saved 25811 at 38bfb4281c231cd84a81; current revision 996be7bc17c053755a84). Problems to fix first: the frame is 0xF0 vs target 0x80; sp50[8]/sp74[3]/sp48/sp38 layout is wrong; unset_f0 is read uninitialised as the divisor after func_8022AA40() (it should be the value that call returns, or a global read); the many temp_fvN float temporaries should collapse to a few locals; the switch's case 4 has a stray break indentation; the block_37 label is unused. Next step: rewrite the function cleanly with one f32 local for the func_8022AA40 result, a 8-entry f32 sp50 array only where the target uses it, and compile once to read the frame lines.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796865996.657343,
+  "score_before": 25366,
+  "score_after": 25366
+ },
+ {
+  "function": "func_802D2ED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Saved best 25811 at 38bfb4281c231cd84a81. Frame is 0xF0 vs target 0x80. The sp50[8]/sp74[3]/sp48/sp38 layout is wrong, and the many temp_fvN float temporaries should collapse into a few locals. unset_f0 is read uninitialised as the divisor after func_8022AA40() (its return should give the divisor, or it is a typed local). Next step: fix unset_f0 first (func_8022AA40 returns nothing here, so check its real signature), then shrink the sp50 array and re-measure the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877139.354879,
+  "score_before": 25366,
+  "score_after": 25366
+ },
+ {
+  "function": "func_802D2ED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim (low effort budget). Saved best 25811 at 38bfb4281c231cd84a81; current revision 996be7bc17c053755a84. Frame is 0xF0 versus the target's 0x80. Fix first: the sp50[8]/sp74[3]/sp48/sp38 layout (the target's float temporaries are few locals, not sp50 with 8 entries), and unset_f0 is read as the divisor after func_8022AA40() (a void call, so unset_f0 must be a real local or the divisor must come from an out value). Also remove M2C_FIELD and the 'break' indentation issue in case 4, and the block_37 label, before judging. Next step: compile a rewrite with plain struct-offset casts and collapse the temp_fvN temporaries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080071.192539,
+  "score_before": 25366,
+  "score_after": 25366
+ },
+ {
+  "function": "func_802D2ED0",
+  "text": "Not matched. Released on low effort budget, not for a measured dead end: my one compile this session was a stub (127 of 493 target instructions) that I wrote by mistake, so it says nothing about the draft, and the saved best 25366 was not re-measured. Known problems in the draft: frame is 0xF0 vs target 0x80; sp50[8]/sp74[3]/sp48 layout is wrong; the temp_fvN float temporaries should collapse into a few locals; unset_f0 is read uninitialised as the divisor after func_8022AA40(). Next step: rebuild the full five-case switch on the 0xC0 state word from get_assembly, then compile once before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797289523.585452,
+  "score_before": 25811,
+  "score_after": 25811,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f8167bbc64d92448566b2f9aa967016ad03ec96896e11bfc174cee052b0a7761"
+ },
+ {
+  "function": "func_802D2ED0",
+  "text": "Not matched. The saved draft does not compile as written: `unset_f0` is used without a value, the case-4 call uses M2C_PTR_FROM_F32/M2C_BITS_F32 incorrectly, and func_802CF148 and the sp38/temp_a0 pointers have type mismatches (warnings 709). The frame is 0xF0 against the target's 0x80. Setting func_8022AA40 to return f32 for unset_f0 fails because the prototype is void and the call is a reference of void type (compile at revision 0628994d9c078cda807e). Needs a full rebuild from get_assembly, not tuning. Next step: write the function body from the assembly with real float locals (a few f32 temps, not temp_fvN), sp50/sp74 sized so the frame is 0x80, and a correct func_8022AA40 return type, then compile the whole body in one pass.",
+  "by": "claude-haiku-61",
+  "created_at": 1797392501.001726,
+  "score_before": 25366,
+  "score_after": 25366
+ },
+ {
+  "function": "func_802D2ED0",
+  "text": "Not matched. Measured: with unset_f0 given a value (revision 9bb1dba2f87baad5f006) the score is 25616, worse than the saved best 25366. The target is 493 instructions and this candidate is 569, so the control flow and the case-4 block are wrong. Frame is 0xf0 vs the target's 0x80, and the func_802CF148 call has 4 incompatible-pointer warnings. Link also needs m2c_bits and m2c_fbits named (they are not real symbols). The data at D_80342D04 does not match the ROM, so the float table is wrong. Next step: rebuild the switch on arg0+0xC0 from get_assembly, with the float table D_80342D04 taken from the ROM bytes, then fix the frame size to 0x80.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407607.157698,
+  "score_before": 25811,
+  "score_after": 25616,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f8167bbc64d92448566b2f9aa967016ad03ec96896e11bfc174cee052b0a7761"
+ },
+ {
+  "function": "func_802D2ED0",
+  "text": "m2c draft 14350 -> 0 with rules alone (decomp-repair #5893, six new rules). Scaffolding in the matched C: 'z = p->z' at the end of the init block is never read afterwards but gives the inner and outer if a join block each, which keeps p->z in $f0 (1920 without it); the (f32) casts on rollSin/pitchSin keep operand order (715 without); the halfPi local with its cast loads the constant first and fills a frame word (10 without); bobSin is assigned but unused in cases 2 and 3 (the call is real). Member and type names are guesses.",
+  "by": "manual-7c9f2dfad7114493",
+  "created_at": 1798212011.498517,
+  "score_before": 13466,
+  "score_after": 0,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:f8167bbc64d92448566b2f9aa967016ad03ec96896e11bfc174cee052b0a7761"
  }
 ]
