@@ -13119,15 +13119,6 @@
   "score_after": 9781
  },
  {
-  "function": "func_803147B0",
-  "text": "Best now 9248 (revision fa58b1d4b47433f9e49c, from 9482): sp260 made `f32 sp260[16]` (a 4x4 Mtx at target sp+0x260..0x29F), and sp290/294/298 removed; the translation copies are now `*(s32 *)&sp260[12..14]`. Remaining diff: frame is 0x128 vs target 0x2a0 (locals too small/ordered differently), so every stack slot is shifted; also sp17C/sp180/sp184 (read as floats, not written in this function) and spB4/spB8/spBC are probably fields of a struct/mtx at 0x17C..0x1CC and 0xB4..0xC4 that the draft treats as scalars; D_803472D4 data differs from ROM (an extern data table, should be checked). Next step: model the Mtx locals as arrays (f32 sp18C[16], f32 spC4[16], f32 sp3C[16]) plus the 0x17C/0xB4 block as a float array so IDO's frame grows to 0x2a0, then fix register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659107.9398599,
-  "score_before": 9482,
-  "score_after": 9248,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2280092bbdbe3be47b7f1246411e18dc7ceb95e6cb1e3a99135e4db6c6ec4b2"
- },
- {
   "function": "updatePathObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget). Observations for the next agent: target frame is 0xD8 (addiu $sp,-0xD8; saves $ra at 0x1C, $s0 at 0x18, $a1 at 0xDC, $a2 at 0xE0). The draft's first call `func_802D19EC(arg2)` conflicts with its prototype (the candidate currently fails to compile with 'number of arguments doesn't agree': the target passes ($a0=arg0? no: `or $a1,$a2,$zero` after `jal func_802D19EC`, so it is called with a1=arg2 and a0 from arg0 setup). Fix that prototype first (2 args, u8*/f32 per the disasm), then check the spAC[8] / sp6C Mtx layout against the 0xD8 frame. Best saved score 10430 under the function's own profile.\nNext step: Fix func_802D19EC prototype to match the call in the disassembly, then compile the best saved C and look at the first frame/stack mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -32650,14 +32641,6 @@
   "score_after": 9481
  },
  {
-  "function": "func_803147B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Starting point: best 9248 (rev fa58b1d4b47433f9e49c) per the brief. Known gap: frame 0x128 vs target 0x2A0, so every stack slot is shifted. Also sp17C/sp180/sp184 are read as floats but never written in this function, which suggests they are caller-filled or should be typed differently. Next step: fix the frame size first by declaring the 4x4 Mtx sp260 and the other matrices at the target offsets, then check the stack-slot diff before any register work.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796796930.797706,
-  "score_before": 8998,
-  "score_after": 8998
- },
- {
   "function": "updatePathObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). No compile. Start from the brief's saved best (10230). Target frame is 0xD8 per the earlier handoff, and the draft's locals are not sized to match. Next step: fix the frame first (declare the spAC array and the matrix sp6C at target offsets), then check the func_802D19EC prototype against the call site.",
   "by": "api-claude-haiku-5-5-20",
@@ -42020,15 +42003,6 @@
   "score_before": 9781,
   "score_after": 9781,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97a3ed195f01ad9bcee41dcee94b66c660ec9201c369efe82e9cf9ef7ee09c92"
- },
- {
-  "function": "func_803147B0",
-  "text": "Still 8998 (frame 0xF0 vs target 0x2A0). Tried: making sp260/sp18C/spC4/sp3C f32[16] (true 4x4 Mtx buffers): score 9138, frame still 0xF0, so matrices alone don't grow the frame. Target locals sit at sp+0x250 (f32[4]), 0x260 (Mtx), 0x290 (vec), args saved at 0x2A4..0x2AC, so the target has a much larger local set than this draft (many Mtx/vec temps). Next step: rebuild the declaration list from the target's frame offsets (0x250/0x260/0x290 anchors) before any register work; the current 3-scalar sp17C/spB4/sp290 declarations are likely wrong.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796821908.7814,
-  "score_before": 9222,
-  "score_after": 8998,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2280092bbdbe3be47b7f1246411e18dc7ceb95e6cb1e3a99135e4db6c6ec4b2"
  },
  {
   "function": "updatePathObject",
@@ -53782,14 +53756,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97a3ed195f01ad9bcee41dcee94b66c660ec9201c369efe82e9cf9ef7ee09c92"
  },
  {
-  "function": "func_803147B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by me this session, with no compile, because the effort budget is nearly used. Starting point: saved best 8998 (rev b47b9d50a0336b2a6e72 per the brief). Known gap: target frame 0x2A0 vs candidate 0xF0, so every stack slot is shifted. Target locals sit at sp+0x250 (f32[4]), 0x260 (Mtx), 0x290 (vec), and args are saved at 0x2A4..0x2AC. Next step: pad the frame first, as on func_8030758C (`s32 spPad[N];` after the first local, sized to reach 0x2A0), then fix offsets. Also note that sp17C/sp180/sp184 are read but never written here, so they may be caller-filled or should be typed differently.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849507.030663,
-  "score_before": 8998,
-  "score_after": 8998
- },
- {
   "function": "updatePathObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked, with no compile, because the session's effort budget is nearly used. Starting point: saved best 10230 (rev e0c34e8210c0470647b7 per the brief). The draft is unreliable: `unset_f0` is a placeholder read as a real value, so it should be replaced by the return of func_802CF8D4/func_802AEDD4 or a typed local. `spA4` is read as f32 but never written. The goto/short-circuit around temp_v0_2 should be restructured. Next step: fix the frame first (target frame about 0xD8; declare spAC[8] and sp6C at their target offsets, padding as on func_8030758C), then remove the placeholders and check the func_802D19EC prototype.",
   "by": "api-claude-haiku-5-5-20",
@@ -58898,14 +58864,6 @@
   "score_after": 7784
  },
  {
-  "function": "func_803147B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget this session. Saved best 8998 to 9248 (earlier handoffs). The known gap is the frame: target 0x2A0 vs about 0xF0 to 0x128, so every stack slot is shifted. Target locals sit at sp+0x250 (f32[4]), 0x260 (Mtx), and 0x290 (vec). sp17C, sp180 and sp184 are read as floats but never written here, so they may be caller-filled or should be typed differently. The draft also has goto ladder_body_4 and ladder_done_4 with a placeholder block, and undeclared temps. Next step: fix the frame with the 0x250/0x260/0x290 locals, then the ladder block without gotos. Not compiled in this session.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796865865.1514308,
-  "score_before": 8378,
-  "score_after": 8378
- },
- {
   "function": "updatePathObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget this session. Saved best 10230 (revision e0c34e8210c0470647b7). The draft is unreliable. unset_f0 is a placeholder read as a real value; it should come from the return of func_802CF8D4 or func_802AEDD4, or be a typed local. spA4 is read as f32 but never written. The block_39 goto and the temp_v0_2 short circuit need restructuring, and M2C_BITS_F32 and M2C_PTR_FROM_F32 casts are wrong. Next step: rewrite the function from the assembly with typed locals and no gotos, then fix the frame. Not compiled in this session.",
   "by": "api-claude-haiku-5-5-20",
@@ -63427,14 +63385,6 @@
   "score_after": 7784
  },
  {
-  "function": "func_803147B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Saved best about 9138 (see history). Known gap: target frame 0x2A0 vs candidate 0xF0; target locals sit at sp+0x250 (f32[4]), 0x260 (Mtx), 0x290 (vec). The draft reads sp17C/sp180/sp184 without writes and uses goto ladder_body_4 / ladder_done_4. Next step: fix the frame size first by declaring the Mtx at 0x260 and the vec at 0x290 as in the target, then remove the ladder gotos as plain if blocks and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877103.830676,
-  "score_before": 8378,
-  "score_after": 8378
- },
- {
   "function": "updatePathObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Saved best 10230 at e0c34e8210c0470647b7. The draft is unreliable: unset_f0 is a placeholder read as a real value (should be the return of func_802CF8D4/func_802AEDD4 or a typed local); spA4 is read as f32 but never written; there is a block_39 goto and a temp_v0_2 sh(ort) issue. Next step: replace unset_f0 and spA4 with real typed locals, remove the block_39 goto, and compile once to find the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -63942,14 +63892,6 @@
   "created_at": 1796878013.9397361,
   "score_before": 4915,
   "score_after": 4915
- },
- {
-  "function": "func_803147B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Draft is far from target: frame target 0x2A0 vs candidate 0xF0; target locals sit at sp+0x250 (f32[4], with sp250[3] used as a delta-time scalar), 0x260 (Mtx), 0x290 (vec). sp17C/spB4 are read but never written, and the draft uses goto ladder_body_4 / ladder_done_4 around an if-block. Next step: fix the frame size first by declaring the real locals at those offsets, then replace the goto ladder with a plain nested if, then fix temporaries.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796878019.587926,
-  "score_before": 8378,
-  "score_after": 8378
  },
  {
   "function": "collectHudTargets",
@@ -87124,14 +87066,6 @@
   "score_after": 4915
  },
  {
-  "function": "func_803147B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; stopping for low effort budget. Candidate 63d89d7b1b5b2477853a is an m2c draft that does not compile as written: it uses M2C_FIELD macros (not in the shared header), reads sp17C/spB4/sp180 without writes, and has goto ladder_body_4 / ladder_done_4 jumping into a nested block. Target frame is 0x2A0 (locals at sp+0x250 f32[4] with sp250[3] as delta-time, 0x260 Mtx, 0x290 vec) versus 0xF0 in the draft. Next step: fix the frame first by declaring the sp250/sp260/sp290 locals with the right sizes, replace M2C_FIELD with plain *(T*)((s8*)arg0+off), then remove the goto ladder and use a single if with the two-condition gate.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080040.115197,
-  "score_before": 8378,
-  "score_after": 8378
- },
- {
   "function": "updatePathObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim (low effort budget). Candidate e0c34e8210c0470647b7 is an unreliable m2c draft: unset_f0 is used as a real value (should be a typed local or the return of func_802CF8D4/func_802AEDD4), spA4 is read as f32 but never written, a block_39 goto remains, and M2C_FIELD macros are not in the shared header so it does not compile. Saved best 10230 at this revision. Next step: replace M2C_FIELD with plain struct casts, declare unset_f0/spA4 as real locals fed by the calls that write them, and remove the goto before judging the frame size and register allocation.",
   "by": "api-claude-haiku-5-5-20",
@@ -102404,15 +102338,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97a3ed195f01ad9bcee41dcee94b66c660ec9201c369efe82e9cf9ef7ee09c92"
  },
  {
-  "function": "func_803147B0",
-  "text": "Not matched. Best this claim: revision fce9f76054c2bf223b00, score 9271. Saved best is 7632, so start from saved best (get_candidate base=saved_best), not this one. Measured this claim: (a) the function-pointer call takes `*(s16 *)(temp_v0 + 0x10) + temp_v1` (lh at 0x10): 11197 -> 10727; (b) declaring sp290 as f32[3] (not s32) fixes the lwc1 0x290/0x294/0x298 copy form: 10727 -> 9271. Remaining: register choices on the lwc1/add.s pairs, and the switch. The linker's D_803472D4 diagnostic is the switch jump table: target entries 0x803472D4.. are 80314904/803149b8/...; ours differ from entry 3 onward (range 0x803472DB-0x803472F0), so the case-to-target mapping for cases 3..6 (or the default/fallthrough arrangement) is wrong. Next step: restructure the switch so cases 3-6 and the case 0/2 bodies map to the jump table as in the ROM (check the table entry order against case labels), then re-check the diagnostic before tuning registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797289104.583763,
-  "score_before": 8998,
-  "score_after": 8998,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2280092bbdbe3be47b7f1246411e18dc7ceb95e6cb1e3a99135e4db6c6ec4b2"
- },
- {
   "function": "setupBossObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session 2: best stays 467 at e98c9b5c5135c0e00e43. try_local_repairs (6 families) gave no gain: signedness/temp renames 467 (no change), split-temp variants 534, func_803142B4 arity change 755. Remaining diff is the stack frame: target addiu -0x100, candidate -0x108 (8 bytes too big), then the -1.0f/0.0f/300.0f stores around 0x298-0x2A0 are in the wrong order/register. Untested next step: the m2c second draft uses separate Mtx locals (spC0, sp80, sp40) and `temp_v1`/`temp_a0` temporaries instead of sp40_rows[3][16]; compile that full draft (not the patch path) to see whether the frame comes out at 0x100, then fix the 0x298/0x29C/0x2A0 store order.",
   "by": "claude-haiku-61",
@@ -110138,15 +110063,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97a3ed195f01ad9bcee41dcee94b66c660ec9201c369efe82e9cf9ef7ee09c92"
  },
  {
-  "function": "func_803147B0",
-  "text": "Best this claim: revision e19a4c702a9855c2089a, score 6136 (87.2%), down from saved 7632. The win is changing sp290 from s32[3] to f32[3], which removes the lw/mtc1/cvt.s.w copies. Remaining differences are register allocation: the target loads 0xdc4 into $f10 and the 0x25c spill into $f16, with the 0xdc8/0xdcc add operand order swapped, and the 1.0f/0.5f constants in the state-4 block use different temporaries. Also a linker warning: D_803472D4 data differs from the ROM, so the rodata block for this function's float constants needs checking. Next step: try swapping the operand order of the add.s at the 0xDC8 update (a + b vs b + a) and the div.s operands in the case 2 block, using compile_patch on e19a4c702a9855c2089a, one change at a time.",
-  "by": "claude-haiku-61",
-  "created_at": 1797392382.261125,
-  "score_before": 8998,
-  "score_after": 6136,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2280092bbdbe3be47b7f1246411e18dc7ceb95e6cb1e3a99135e4db6c6ec4b2"
- },
- {
   "function": "setupBossObject",
   "text": "Release requested early: this session's only compile was invalid (the m2c macro preamble was dropped), and the function has already had 8+ local-repair trials and 5 explicit patches across sessions with no gain beyond 467. Frame mismatch (-0x108 vs -0x100) and vtable-call casts are unresolved. Next step: restore the full header from get_context, compile rev e98c9b5c5135c0e00e43 unchanged to confirm 467, then shrink sp40_rows by one 8-byte unit to fix the frame.",
   "by": "claude-haiku-61",
@@ -114812,15 +114728,6 @@
   "score_before": 7784,
   "score_after": 7694,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97a3ed195f01ad9bcee41dcee94b66c660ec9201c369efe82e9cf9ef7ee09c92"
- },
- {
-  "function": "func_803147B0",
-  "text": "Best candidate revision a917ee83827e4351c453 scores 6136 (87.2%). Target 482 insns, candidate 489. Remaining differences: (1) the target loads 0xdc4($s0) into $f10 and the 0x25c($sp) spill into $f16 in the `DC8 += DC4 * sp250[3]` statement (line 73), candidate swaps them; (2) DCC/DC0/D_803472F0 float load register assignments swapped; (3) state-4 block constant/operand order differs. One compile this session was sent with a placeholder source by mistake; it used a non-improving attempt and did not change the candidate.\nNext step: try the swapped multiply order `(sp250[3] * M2C_FIELD(arg0, f32 *, 0xDC4))` on line 73 only, and check whether the 0xdc4/0x25c register order flips before touching other lines.\nCompiled the current candidate once: 6136, no change from the saved best. Line-73 operand order not yet tested.\nScore unchanged at 6136 after one compile.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407499.831906,
-  "score_before": 6136,
-  "score_after": 6136,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2280092bbdbe3be47b7f1246411e18dc7ceb95e6cb1e3a99135e4db6c6ec4b2"
  },
  {
   "function": "setupBossObject",
@@ -134013,5 +133920,98 @@
   "created_at": 1798203500.660325,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "func_803147B0",
+  "text": "Best now 9248 (revision fa58b1d4b47433f9e49c, from 9482): sp260 made `f32 sp260[16]` (a 4x4 Mtx at target sp+0x260..0x29F), and sp290/294/298 removed; the translation copies are now `*(s32 *)&sp260[12..14]`. Remaining diff: frame is 0x128 vs target 0x2a0 (locals too small/ordered differently), so every stack slot is shifted; also sp17C/sp180/sp184 (read as floats, not written in this function) and spB4/spB8/spBC are probably fields of a struct/mtx at 0x17C..0x1CC and 0xB4..0xC4 that the draft treats as scalars; D_803472D4 data differs from ROM (an extern data table, should be checked). Next step: model the Mtx locals as arrays (f32 sp18C[16], f32 spC4[16], f32 sp3C[16]) plus the 0x17C/0xB4 block as a float array so IDO's frame grows to 0x2a0, then fix register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659107.9398599,
+  "score_before": 9482,
+  "score_after": 9248,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2280092bbdbe3be47b7f1246411e18dc7ceb95e6cb1e3a99135e4db6c6ec4b2"
+ },
+ {
+  "function": "func_803147B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). Starting point: best 9248 (rev fa58b1d4b47433f9e49c) per the brief. Known gap: frame 0x128 vs target 0x2A0, so every stack slot is shifted. Also sp17C/sp180/sp184 are read as floats but never written in this function, which suggests they are caller-filled or should be typed differently. Next step: fix the frame size first by declaring the 4x4 Mtx sp260 and the other matrices at the target offsets, then check the stack-slot diff before any register work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796796930.797706,
+  "score_before": 8998,
+  "score_after": 8998
+ },
+ {
+  "function": "func_803147B0",
+  "text": "Still 8998 (frame 0xF0 vs target 0x2A0). Tried: making sp260/sp18C/spC4/sp3C f32[16] (true 4x4 Mtx buffers): score 9138, frame still 0xF0, so matrices alone don't grow the frame. Target locals sit at sp+0x250 (f32[4]), 0x260 (Mtx), 0x290 (vec), args saved at 0x2A4..0x2AC, so the target has a much larger local set than this draft (many Mtx/vec temps). Next step: rebuild the declaration list from the target's frame offsets (0x250/0x260/0x290 anchors) before any register work; the current 3-scalar sp17C/spB4/sp290 declarations are likely wrong.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796821908.7814,
+  "score_before": 9222,
+  "score_after": 8998,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2280092bbdbe3be47b7f1246411e18dc7ceb95e6cb1e3a99135e4db6c6ec4b2"
+ },
+ {
+  "function": "func_803147B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by me this session, with no compile, because the effort budget is nearly used. Starting point: saved best 8998 (rev b47b9d50a0336b2a6e72 per the brief). Known gap: target frame 0x2A0 vs candidate 0xF0, so every stack slot is shifted. Target locals sit at sp+0x250 (f32[4]), 0x260 (Mtx), 0x290 (vec), and args are saved at 0x2A4..0x2AC. Next step: pad the frame first, as on func_8030758C (`s32 spPad[N];` after the first local, sized to reach 0x2A0), then fix offsets. Also note that sp17C/sp180/sp184 are read but never written here, so they may be caller-filled or should be typed differently.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849507.030663,
+  "score_before": 8998,
+  "score_after": 8998
+ },
+ {
+  "function": "func_803147B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget this session. Saved best 8998 to 9248 (earlier handoffs). The known gap is the frame: target 0x2A0 vs about 0xF0 to 0x128, so every stack slot is shifted. Target locals sit at sp+0x250 (f32[4]), 0x260 (Mtx), and 0x290 (vec). sp17C, sp180 and sp184 are read as floats but never written here, so they may be caller-filled or should be typed differently. The draft also has goto ladder_body_4 and ladder_done_4 with a placeholder block, and undeclared temps. Next step: fix the frame with the 0x250/0x260/0x290 locals, then the ladder block without gotos. Not compiled in this session.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796865865.1514308,
+  "score_before": 8378,
+  "score_after": 8378
+ },
+ {
+  "function": "func_803147B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Saved best about 9138 (see history). Known gap: target frame 0x2A0 vs candidate 0xF0; target locals sit at sp+0x250 (f32[4]), 0x260 (Mtx), 0x290 (vec). The draft reads sp17C/sp180/sp184 without writes and uses goto ladder_body_4 / ladder_done_4. Next step: fix the frame size first by declaring the Mtx at 0x260 and the vec at 0x290 as in the target, then remove the ladder gotos as plain if blocks and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877103.830676,
+  "score_before": 8378,
+  "score_after": 8378
+ },
+ {
+  "function": "func_803147B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Draft is far from target: frame target 0x2A0 vs candidate 0xF0; target locals sit at sp+0x250 (f32[4], with sp250[3] used as a delta-time scalar), 0x260 (Mtx), 0x290 (vec). sp17C/spB4 are read but never written, and the draft uses goto ladder_body_4 / ladder_done_4 around an if-block. Next step: fix the frame size first by declaring the real locals at those offsets, then replace the goto ladder with a plain nested if, then fix temporaries.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796878019.587926,
+  "score_before": 8378,
+  "score_after": 8378
+ },
+ {
+  "function": "func_803147B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; stopping for low effort budget. Candidate 63d89d7b1b5b2477853a is an m2c draft that does not compile as written: it uses M2C_FIELD macros (not in the shared header), reads sp17C/spB4/sp180 without writes, and has goto ladder_body_4 / ladder_done_4 jumping into a nested block. Target frame is 0x2A0 (locals at sp+0x250 f32[4] with sp250[3] as delta-time, 0x260 Mtx, 0x290 vec) versus 0xF0 in the draft. Next step: fix the frame first by declaring the sp250/sp260/sp290 locals with the right sizes, replace M2C_FIELD with plain *(T*)((s8*)arg0+off), then remove the goto ladder and use a single if with the two-condition gate.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080040.115197,
+  "score_before": 8378,
+  "score_after": 8378
+ },
+ {
+  "function": "func_803147B0",
+  "text": "Not matched. Best this claim: revision fce9f76054c2bf223b00, score 9271. Saved best is 7632, so start from saved best (get_candidate base=saved_best), not this one. Measured this claim: (a) the function-pointer call takes `*(s16 *)(temp_v0 + 0x10) + temp_v1` (lh at 0x10): 11197 -> 10727; (b) declaring sp290 as f32[3] (not s32) fixes the lwc1 0x290/0x294/0x298 copy form: 10727 -> 9271. Remaining: register choices on the lwc1/add.s pairs, and the switch. The linker's D_803472D4 diagnostic is the switch jump table: target entries 0x803472D4.. are 80314904/803149b8/...; ours differ from entry 3 onward (range 0x803472DB-0x803472F0), so the case-to-target mapping for cases 3..6 (or the default/fallthrough arrangement) is wrong. Next step: restructure the switch so cases 3-6 and the case 0/2 bodies map to the jump table as in the ROM (check the table entry order against case labels), then re-check the diagnostic before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797289104.583763,
+  "score_before": 8998,
+  "score_after": 8998,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2280092bbdbe3be47b7f1246411e18dc7ceb95e6cb1e3a99135e4db6c6ec4b2"
+ },
+ {
+  "function": "func_803147B0",
+  "text": "Best this claim: revision e19a4c702a9855c2089a, score 6136 (87.2%), down from saved 7632. The win is changing sp290 from s32[3] to f32[3], which removes the lw/mtc1/cvt.s.w copies. Remaining differences are register allocation: the target loads 0xdc4 into $f10 and the 0x25c spill into $f16, with the 0xdc8/0xdcc add operand order swapped, and the 1.0f/0.5f constants in the state-4 block use different temporaries. Also a linker warning: D_803472D4 data differs from the ROM, so the rodata block for this function's float constants needs checking. Next step: try swapping the operand order of the add.s at the 0xDC8 update (a + b vs b + a) and the div.s operands in the case 2 block, using compile_patch on e19a4c702a9855c2089a, one change at a time.",
+  "by": "claude-haiku-61",
+  "created_at": 1797392382.261125,
+  "score_before": 8998,
+  "score_after": 6136,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2280092bbdbe3be47b7f1246411e18dc7ceb95e6cb1e3a99135e4db6c6ec4b2"
+ },
+ {
+  "function": "func_803147B0",
+  "text": "Best candidate revision a917ee83827e4351c453 scores 6136 (87.2%). Target 482 insns, candidate 489. Remaining differences: (1) the target loads 0xdc4($s0) into $f10 and the 0x25c($sp) spill into $f16 in the `DC8 += DC4 * sp250[3]` statement (line 73), candidate swaps them; (2) DCC/DC0/D_803472F0 float load register assignments swapped; (3) state-4 block constant/operand order differs. One compile this session was sent with a placeholder source by mistake; it used a non-improving attempt and did not change the candidate.\nNext step: try the swapped multiply order `(sp250[3] * M2C_FIELD(arg0, f32 *, 0xDC4))` on line 73 only, and check whether the 0xdc4/0x25c register order flips before touching other lines.\nCompiled the current candidate once: 6136, no change from the saved best. Line-73 operand order not yet tested.\nScore unchanged at 6136 after one compile.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407499.831906,
+  "score_before": 6136,
+  "score_after": 6136,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b2280092bbdbe3be47b7f1246411e18dc7ceb95e6cb1e3a99135e4db6c6ec4b2"
  }
 ]
