@@ -36,7 +36,7 @@ void mtxRotateAxis(void *, f32, u8); /* matched callee */
 void mtxTranslateBy(f32 *, f32, f32, f32); /* matched callee */
 M2C_UNK buildTurretAimMatrix(f32 *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK buildLookAtMtx(f32 *, M2C_UNK *, M2C_UNK *); /* extern */
-void *func_80319298(void *);                        /* extern */
+void *findNearestVehicleTarget(void *);                        /* extern */
 extern f32 D_80343BC0;
 extern f32 D_80343BC4;
 extern f32 D_80343BC8;
@@ -242,7 +242,7 @@ void func_802DDB80(u8 *arg0, u32 arg1, f32 *arg2) {
             M2C_FIELD(spF8, s32 *, 0x78) = (s32) (M2C_FIELD(spF8, s32 *, 0x78) & ~0xFF3);
         }
         if (isSlotFieldInRange(getVehicleObj(M2C_FIELD(arg0, M2C_UNK **, 0xE8))) != 0) {
-            M2C_FIELD(arg0, M2C_UNK **, 0xE8) = func_80319298(arg0);
+            M2C_FIELD(arg0, M2C_UNK **, 0xE8) = findNearestVehicleTarget(arg0);
         }
         temp_v1_3 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
         temp_v0_7 = M2C_FIELD(temp_v1_3, M2C_UNK **, 0xD8);

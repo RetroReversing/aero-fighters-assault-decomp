@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *findPoolObjectByKind();
-s32 func_802AB800();
+s32 updateVehicleShiftState();
 s32 handleTargetDefeat();
 s32 handleVehicleEvent();
 s32 getObjByte1C();
@@ -146,7 +146,7 @@ loop_3:
                             }
                             if (arg5 == 4)
                             {
-                                func_802AB800(arg0, temp_v0_6);
+                                updateVehicleShiftState(arg0, temp_v0_6);
                                 if (var_s1 != 0)
                                 {
                                     temp_v0_7 = (void *) (((var_s1 * 4)) + (s32) arg0);

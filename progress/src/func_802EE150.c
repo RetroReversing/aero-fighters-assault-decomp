@@ -1,4 +1,4 @@
-f32 setTextFontIndex(s32);
+void setTextFontIndex(s32);
 void setTextScale(f64, f64);
 void setupSpriteStack(void *, s32);
 void setTextRgba(u8, u8, u8, u8);
@@ -87,13 +87,14 @@ typedef struct
 } Rec_func_802EE150_arg0;
 void func_802EE150(void *arg0)
 {
-  s32 __repair_phase_sp4C;
+  s32 x;
   s32 temp_a2_90;
   s32 temp_a3;
   s32 sp40;
   drawBannerQuad();
   drawMissionResultPanel(arg0);
-  setTextScale(setTextFontIndex(1), 1.0);
+  setTextFontIndex(1);
+  setTextScale(1.0, 1.0);
   temp_a2_90 = sGameMode;
   if (((((((temp_a2_90 != 9) && (temp_a2_90 != 8)) && (temp_a2_90 != 7)) && (temp_a2_90 != 0xB)) && (temp_a2_90 != 6)) && (temp_a2_90 != 0xA)) && (temp_a2_90 != 2))
   {
@@ -509,28 +510,27 @@ void func_802EE150(void *arg0)
 
   }
   setTextFontIndex(7);
-  if ((((Rec_func_802EE150_arg0 *) arg0)->m1CA == 5) || ((temp_a2_90 = ((Rec_func_802EE150_arg0 *) arg0)->mA0, (temp_a2_90 < (((((((Rec_func_802EE150_arg0 *) arg0)->m1D4 + ((Rec_func_802EE150_arg0 *) arg0)->m1CC) + ((Rec_func_802EE150_arg0 *) arg0)->m100) + ((Rec_func_802EE150_arg0 *) arg0)->m104) + ((Rec_func_802EE150_arg0 *) arg0)->m108) + ((Rec_func_802EE150_arg0 *) arg0)->m10C)) == 0)))
+  if ((((Rec_func_802EE150_arg0 *) arg0)->m1CA == 5) || (((Rec_func_802EE150_arg0 *) arg0)->mA0 >= ((Rec_func_802EE150_arg0 *) arg0)->m1D4 + ((Rec_func_802EE150_arg0 *) arg0)->m1CC + ((Rec_func_802EE150_arg0 *) arg0)->m100 + ((Rec_func_802EE150_arg0 *) arg0)->m104 + ((Rec_func_802EE150_arg0 *) arg0)->m108 + ((Rec_func_802EE150_arg0 *) arg0)->m10C))
   {
-    temp_a2_90 = ((Rec_func_802EE150_arg0 *) arg0)->m1D4; temp_a3 = temp_a2_90 + ((Rec_func_802EE150_arg0 *) arg0)->m1CC;
     if (sGameMode != 9)
     {
-      formatText(&sp40, &D_80328560, ((((temp_a3 ^ 0) + ((Rec_func_802EE150_arg0 *) arg0)->m100) + ((Rec_func_802EE150_arg0 *) arg0)->m104) + ((Rec_func_802EE150_arg0 *) arg0)->m108) + ((Rec_func_802EE150_arg0 *) arg0)->m10C);
+      formatText(&sp40, &D_80328560, ((Rec_func_802EE150_arg0 *) arg0)->m1D4 + ((Rec_func_802EE150_arg0 *) arg0)->m1CC + ((Rec_func_802EE150_arg0 *) arg0)->m100 + ((Rec_func_802EE150_arg0 *) arg0)->m104 + ((Rec_func_802EE150_arg0 *) arg0)->m108 + ((Rec_func_802EE150_arg0 *) arg0)->m10C);
     }
     else
     {
-      formatText(&sp40, &D_80328564, temp_a3);
+      formatText(&sp40, &D_80328564, ((Rec_func_802EE150_arg0 *) arg0)->m1D4 + ((Rec_func_802EE150_arg0 *) arg0)->m1CC);
     }
-    __repair_phase_sp4C = 0xA - (strLen(&sp40) % 10);
+    x = 0xA - (strLen(&sp40) % 10);
     setTextRgba(0U, 0U, 0U, 0xFFU);
-    drawTextAt((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);
+    drawTextAt((x * 8) + 0xBE, 0x26, &sp40);
     ((Rec_func_802EE150_arg0 *) arg0)->mC0 = 0;
   }
   else
   {
-    formatText(&sp40, &D_80328568);
-    __repair_phase_sp4C = 0xA - (strLen(&sp40) % 10);
+    formatText(&sp40, &D_80328568, ((Rec_func_802EE150_arg0 *) arg0)->mA0);
+    x = 0xA - (strLen(&sp40) % 10);
     setTextRgba(0U, 0U, 0U, 0xFFU);
-    drawTextAt((__repair_phase_sp4C * 8) + 0xBE, 0x26, &sp40);
+    drawTextAt((x * 8) + 0xBE, 0x26, &sp40);
   }
   flushSpriteDrawRequests();
   setTextFontIndex(1);

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802AB800(s32, s32);                        /* extern */
+s32 updateVehicleShiftState(s32, s32);                        /* extern */
 M2C_UNK queueSentence3IfEnabled(s32);                         /* extern */
 s32 getObjWordDC(s32);                             /* extern */
 s32 getVehicleState(s32);                             /* extern */
@@ -24,7 +24,7 @@ s32 getVehicleState(s32);                             /* extern */
 /* On event type 4, if the vehicle's target is valid and the owner is not busy, runs the follow-up handler for vehicles in an active state. */ /* On event type 4, if the vehicle's target is valid and the owner is not busy, runs the follow-up handler for vehicles in an active state. */ void handleVehicleEvent(s32 owner, s32 vehicle, s32 eventType) {
     s32 vehicleState;
 
-    if ((eventType == 4) && (getObjWordDC(vehicle) != 0) && (func_802AB800(owner, vehicle) == 0)) {
+    if ((eventType == 4) && (getObjWordDC(vehicle) != 0) && (updateVehicleShiftState(owner, vehicle) == 0)) {
         vehicleState = getVehicleState(getObjWordDC(vehicle));
         switch (vehicleState) {
         case 1:

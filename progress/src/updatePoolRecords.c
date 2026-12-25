@@ -20,7 +20,7 @@ extern s32 gPtrListCount;
 extern PoolRecord **gPtrListArray;
 extern u8 gPoolUpdateEnabled;
 
-void func_802333B0(void) {
+/* Advances every active pool record's two animation phases by the frame time, wrapping, bouncing or deactivating them per their modes. */ void updatePoolRecords(void) {
     f32 dt;
     f32 lo, hi;
     s32 n;

@@ -36,27 +36,28 @@ extern M2C_UNK D_80328730;
 extern M2C_UNK D_80328740;
 extern f64 D_803443A8;
 
-void func_802F26BC(void *arg0_in) {
-  void * arg0;
-    s32 spA8[16];
-    M2C_UNK sp64;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s1;
-    s32 var_s1_2;
-    u8 *var_s3;
-  arg0 = arg0_in;
-  arg0_in = 0;
+typedef struct { M2C_UNK *text[30]; } LetterTable;
 
-    M2C_MEMCPY_ALIGNED(&spA8[0], &D_803286B8, 0x78);
-    M2C_FIELD(arg0, s16 *, 0x12A) = (s16) (M2C_FIELD(arg0, s16 *, 0x110) - 3);
-    drawBannerQuad(arg0);
+/* Draws the results overlay banner: the framed boxes, the CONGRATULATIONS/PRESS START text and the letter row. */ void drawResultsBannerScreen(void *screen) {
+    LetterTable letters;
+    s32 x;
+    M2C_UNK mtx[16];
+    s32 x2;
+    s32 y;
+    s32 i;
+    u8 *slot;
+    s32 unusedZ;
+    s32 unusedY;
+
+    letters = *(LetterTable *) &D_803286B8;
+    M2C_FIELD(screen, s16 *, 0x12A) = (s16) (M2C_FIELD(screen, s16 *, 0x110) - 3);
+    drawBannerQuad(screen);
     uvGfxStatePush();
-    math_mtx4Identity(&sp64);
-    math_mtx4Ortho(&sp64, 16.0f, 304.0f, 16.0f, 224.0f);
-    uploadModelMtx(&sp64);
-    math_mtx4Identity(&sp64);
-    drawRotatedViewMatrix(&sp64);
+    math_mtx4Identity(mtx);
+    math_mtx4Ortho(mtx, 16.0f, 304.0f, 16.0f, 224.0f);
+    uploadModelMtx(mtx);
+    math_mtx4Identity(mtx);
+    drawRotatedViewMatrix(mtx);
     uvGfxStateSetFlags(0x20000);
     uvVtxSavePos();
     geomVtxRecAppend(0x19, 0xC8, 0, 0, 0, 0xFF, 0xCA, 7, 0xFF);
@@ -92,34 +93,34 @@ void func_802F26BC(void *arg0_in) {
     flushSpriteDrawRequests();
     setTextFontIndex(0);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
-    M2C_FIELD(arg0, s16 *, 0x12A) = 0;
-    var_s1 = 0xAA;
+    M2C_FIELD(screen, s16 *, 0x12A) = 0;
+    y = 0xAA;
     do {
-        var_s0 = 0xA0;
+        x = 0xA0;
 loop_2:
-        if (M2C_FIELD(arg0, s16 *, 0x12A) == M2C_FIELD(arg0, s16 *, 0x110)) {
+        if (M2C_FIELD(screen, s16 *, 0x12A) == M2C_FIELD(screen, s16 *, 0x110)) {
             setTextRgba(0xFF, 0xCA, 7, 0xFF);
         }
-        drawTextAt(var_s0, var_s1, (&spA8[0])[M2C_FIELD(arg0, s16 *, 0x12A)]);
-        M2C_FIELD(arg0, s16 *, 0x12A) = (s16) (M2C_FIELD(arg0, s16 *, 0x12A) + 1);
+        drawTextAt(x, y, letters.text[M2C_FIELD(screen, s16 *, 0x12A)]);
+        M2C_FIELD(screen, s16 *, 0x12A) = (s16) (M2C_FIELD(screen, s16 *, 0x12A) + 1);
         setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
-        var_s0 += 0x14;
-        if (var_s0 != 0x118) {
+        x += 0x14;
+        if (x != 0x118) {
             goto loop_2;
         }
         flushSpriteDrawRequests();
-        var_s1 -= 0x14;
-    } while (var_s1 >= 0x47);
-    var_s0_2 = 0xBE;
-    var_s1_2 = 0;
-    var_s3 = arg0;
+        y -= 0x14;
+    } while (y >= 0x47);
+    x2 = 0xBE;
+    i = 0;
+    slot = screen;
     do {
         setTextRgba(0xFF, 0xCA, 7, 0xFF);
-        drawTextAt(var_s0_2, 0x42, M2C_FIELD(var_s3, M2C_UNK **, 0x118));
-        var_s1_2 += 4;
-        var_s0_2 += 0xF;
-        var_s3 += 4;
-    } while (var_s1_2 != 0x10);
-    uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x5C));
-    func_802F1444(arg0, 0x23, 0x4B, M2C_FIELD(arg0, s32 *, 0x114));
+        drawTextAt(x2, 0x42, M2C_FIELD(slot, M2C_UNK **, 0x118));
+        i += 4;
+        x2 += 0xF;
+        slot += 4;
+    } while (i != 0x10);
+    uvSprtDraw(M2C_FIELD(screen, s32 *, 0x5C));
+    func_802F1444(screen, 0x23, 0x4B, M2C_FIELD(screen, s32 *, 0x114));
 }

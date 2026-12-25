@@ -27,20 +27,22 @@ void applySpriteProps(); /* extern */
 extern s32 gSlotBase;
 extern u8 sGameMode;
 
+typedef struct Node802BBE70 {
+    f32 x;
+    f32 y;
+    f32 m[16];
+    struct Node802BBE70 *next;
+    struct Node802BBE70 *prev;
+} Node802BBE70;
+typedef struct {
+    u8 pad0[0x7C];
+    Node802BBE70 e[5];
+    Node802BBE70 *p[5];
+} Obj802BBE70;
+
 void func_802BBE70(u8 *arg0, s32 arg1, void *arg2, s32 arg3) {
-    void *sp5C;
-    s32 sp58;
-    f32 *sp54;
-    s32 temp_t3;
-    s32 var_a1;
+    s32 i;
     s32 var_v0;
-    
-    
-    void *temp_v0_26;
-    u8 *var_v0_3;
-    u8 *var_v0_2;
-    s32 *temp;
-    f32 *var_v1;
 
     (*(s32 *)((s8 *)arg0 + 0)) = (s32) gSlotBase; (*(s8 *)((s8 *)arg0 + 8)) = 0; (*(s32 **)((s8 *)arg0 + 4)) = arg2;
     (*(s32 *)((s8 *)arg0 + 0xC)) = arg3;
@@ -104,48 +106,24 @@ void func_802BBE70(u8 *arg0, s32 arg1, void *arg2, s32 arg3) {
     applySpriteProps((*(s32 *)((s8 *)arg0 + 0x3C)), 9, 0x2C, 7, 0x9B, 0x28, 0, 0x96, 0xA, 0, 0xB, 1, 0);
     (*(s32 *)((s8 *)arg0 + 0x40)) = uvSprtGetId();
     applySpriteProps((*(s32 *)((s8 *)arg0 + 0x40)), 9, 0x36, 7, 0x9B, 0x28, 0, 0x96, 0xA, 0, 0xB, 1, 0);
-    var_v0_2 = arg0;
-    /*__repair_loop_weight*/var_a1 = 0;
-    var_v1 = arg0 + 0x7C;
-    loop_goto_1:
-    {
-        (*(f32 **)((s8 *)var_v0_2 + 0x20C)) = var_v1;
-        *var_v1 = 0.0f;
-        (*(f32 *)((s8 *)(*(f32 **)((s8 *)var_v0_2 + 0x20C)) + 4)) = 0.0f;
-        sp58 = var_a1;
-        sp54 = var_v1;
-        sp5C = var_v0_2;
-        math_mtx4Identity((*(s8 **)((s8 *)var_v0_2 + 0x20C)) + 8);
-        var_a1 += 0x50;
-        var_v0_2 += 4;
-        var_v1 += 20;
+    for (i = 0; i < 5; i++) {
+        ((Obj802BBE70 *) arg0)->p[i] = &((Obj802BBE70 *) arg0)->e[i];
+        ((Obj802BBE70 *) arg0)->p[i]->x = 0.0f;
+        ((Obj802BBE70 *) arg0)->p[i]->y = 0.0f;
+        math_mtx4Identity(((Obj802BBE70 *) arg0)->p[i]->m);
     }
-    if (var_a1 < 0x190)
-    {
-        goto loop_goto_1;
+    for (i = 0; i < 4; i++) {
+        ((Obj802BBE70 *) arg0)->p[i]->next = ((Obj802BBE70 *) arg0)->p[i + 1];
     }
-    var_a1 = 0;
-    var_v0_3 = arg0;
-    __repair_rows: {
-        temp_t3 = (*(s32 *)((s8 *)var_v0_3 + 0x210));
-        sp5C = (*(s32 **)((s8 *)var_v0_3 + 0x20C));
-        var_a1 += 1;
-        var_v0_3 += 4;
-        { void *__fence_temp_t4; do { __fence_temp_t4 = sp5C; } while (0); (*(s32 *)((s8 *)__fence_temp_t4 + 0x48)) = temp_t3; }
+    ((Obj802BBE70 *) arg0)->p[i]->next = ((Obj802BBE70 *) arg0)->p[0];
+    for (i = 1; i < 5; i++) {
+        ((Obj802BBE70 *) arg0)->p[i]->prev = ((Obj802BBE70 *) arg0)->p[i - 1];
     }
-if (var_a1 < 4) { do { goto __repair_rows; } while (0); }
-    do { do { temp_v0_26 = arg0 + 4; } while (0); } while (0);
-    do { (*(s32 **)((s8 *)(*(s32 **)((s8 *)var_v0_3 + 0x20C)) + 0x48)) = (void *) (*(s32 **)((s8 *)arg0 + 0x20C)); } while (0);
-    temp = (*(s32 **)((s8 *)temp_v0_26 + 0x20C));
-    (*(s32 *)((s8 *)temp + 0x4C)) = (s32) (*(s32 *)((s8 *)temp_v0_26 + 0x208));
-    (*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_v0_26 + 0x210)) + 0x4C)) = (void *) (*(s32 **)((s8 *)temp_v0_26 + 0x20C));
-    (*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_v0_26 + 0x214)) + 0x4C)) = (void *) (*(s32 **)((s8 *)temp_v0_26 + 0x210));
-    (*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_v0_26 + 0x218)) + 0x4C)) = (void *) (*(s32 **)((s8 *)temp_v0_26 + 0x214));
-    (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x20C)) + 0x4C)) = (s32) (*(s32 *)((s8 *)(arg0 + (5 * 4)) + 0x208));
+    ((Obj802BBE70 *) arg0)->p[0]->prev = ((Obj802BBE70 *) arg0)->p[i - 1];
     (*(s8 *)((s8 *)arg0 + 0x235)) = 0;
+    (*(s32 **)((s8 *)arg0 + 0x220)) = (void *) (*(s32 **)((s8 *)arg0 + 0x20C));
     (*(s32 *)((s8 *)arg0 + 0x238)) = 0x11DF;
     (*(s8 *)((s8 *)arg0 + 0x74)) = 0;
-    (*(s32 **)((s8 *)arg0 + 0x220)) = (void *) (*(s32 **)((s8 *)arg0 + 0x20C));
     (*(s32 *)((s8 *)arg0 + 0x244)) = getTargetMode((*(s8 **)((s8 *)arg0 + 4)) + 0x1204);
     (*(f32 *)((s8 *)arg0 + 0x23C)) = getObjFloat154((*(s8 **)((s8 *)arg0 + 4)) + 0x1204);
     (*(f32 *)((s8 *)arg0 + 0x240)) = getObjFloat158((*(s8 **)((s8 *)arg0 + 4)) + 0x1204);

@@ -15,7 +15,7 @@ void swapGeomVtxBuffer(s32);
 void resetRdpDisplayState(void);
 void pushMatrixDrawCmd(Blk);
 void debugPrintf(void *);
-void func_802333B0(void);
+void updatePoolRecords(void);
 s32 osVirtualToPhysical(s32);
 extern s32 gCurFrameBufferAddr;
 extern s32 gGfxBeginFlag;
@@ -61,7 +61,7 @@ void gfxBegin(void)
     }
     resetRdpDisplayState();
     advanceActiveKeyframeSeqs();
-    func_802333B0();
+    updatePoolRecords();
     swapGeomVtxBuffer(1);
     resetLightCounts();
     *(s32 *)((s8 *)&gDrawBufferScrollX + gActiveDrawBuf * 4) = 0;

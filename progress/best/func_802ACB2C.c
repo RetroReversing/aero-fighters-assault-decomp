@@ -24,7 +24,7 @@ u8 getVehicleActive(void *); /* matched callee */
 u8 getSlotFlagByte(u8 *); /* matched callee */
 void func_8021CEF8(s32, s32, f64, s32); /* extern */
 M2C_UNK uvEnvProps(s32, M2C_UNK, f32 *, M2C_UNK); /* extern */
-M2C_UNK func_8029DF08(void *);                      /* extern */
+M2C_UNK drawResultsOverlayByState(void *);                      /* extern */
 M2C_UNK drawPauseMenu(void *, M2C_UNK);             /* extern */
 M2C_UNK drawScreenFrame(void *, M2C_UNK);             /* extern */
 s32 isObjFlagSet(void *);                          /* extern */
@@ -290,7 +290,7 @@ void func_802ACB2C(u8 *arg0) {
     }
     else if (M2C_FIELD(arg0, u8 *, 0x35E0) != 0)
     {
-        func_8029DF08(arg0 + 0x3570);
+        drawResultsOverlayByState(arg0 + 0x3570);
     }
     temp_s0_5 = arg0 + 0x10;
     if (anyScriptTrackActive(temp_s0_5) != 0)

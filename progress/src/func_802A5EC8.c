@@ -12,7 +12,7 @@ struct Obj {
 void debugPrintf();
 s32 initStageObject(void *, void *);
 s32 setObjStatus(void *, s32);
-s32 func_802F6BA4(void *, s32);
+s32 checkStageTriggers(void *, s32);
 void func_802F71A0(void *, s32);
 s32 getFurthestStageIndex();
 s32 setModeFlagBit(s32);
@@ -59,7 +59,7 @@ void func_802A5EC8(u8 *arg0) {
                 if (sGameMode || 1) { mode = sGameMode; setModeFlagBit(mode); }
                 func_802F71A0(arg0 + 0x6D0, 1);
                 if (sGameMode == 0xD || (sGameMode == 7 && getFurthestStageIndex() != 0xA) || sGameMode == 0xB) {
-                    func_802F6BA4(arg0 + 0x6D0, *(s32 *)(arg0 + 0x89C) + (*(s32 *)(arg0 + 0x8A0) + *(s32 *)(arg0 + 0x8A4)));
+                    checkStageTriggers(arg0 + 0x6D0, *(s32 *)(arg0 + 0x89C) + (*(s32 *)(arg0 + 0x8A0) + *(s32 *)(arg0 + 0x8A4)));
                 }
                 initStageObject(stage2, arg0 + 0x4DD4);
                 *(s8 *)(arg0 + 0x3624) = 1;

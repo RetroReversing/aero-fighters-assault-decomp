@@ -43,20 +43,20 @@ s32 corrupted(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
 #define CHECK_IPAGE(p) (((p).ipage >= pfs->inode_start_page) && ((p).inode_t.bank < pfs->banks) && ((p).inode_t.page >= 0x01) && ((p).inode_t.page < 0x80))
 #define ERRCK(fn) ret = fn; if (ret != 0) return ret
 #define SET_ACTIVEBANK_TO_ZERO() if (pfs->activebank != 0) { pfs->activebank = 0; ERRCK(__osPfsSelectBank(pfs)); }
-s32 osPfsChecker(OSPfs *pfs) {
+/* Checks the PFS directory and inode table, clears corrupted directory entries, rebuilds the inode chains, and updates the PFS status flag. */ s32 osPfsChecker(OSPfs *pfs) {
     int j;
     s32 ret;
-    __OSInodeUnit next_page;
+    __OSInodeUnit curPage;
     __OSInode checked_inode;
     __OSInode tmp_inode;
     __OSDir tmp_dir;
     __OSInodeUnit file_next_node[16];
     __OSInodeCache cache;
-    int fixed = 0;
+    int fixedCount = 0;
     u8 bank;
-    s32 cc;
-    s32 cl;
-    int offset;
+    s32 corruptFlag;
+    s32 prevFound;
+    int reservedCount;
 
     ret = __osCheckId(pfs);
     if (ret == 2) ret = func_802450E8(pfs);
@@ -65,20 +65,20 @@ s32 osPfsChecker(OSPfs *pfs) {
     for (j = 0; j < pfs->dir_size; j++) {
         ERRCK(pfsReadBlock(pfs->queue, pfs->channel, pfs->dir_table + j, (u8 *)&tmp_dir));
         if (tmp_dir.company_code != 0 && tmp_dir.game_code != 0) {
-            next_page = tmp_dir.start_page;
-            cl = cc = 0;
+            curPage = tmp_dir.start_page;
+            prevFound = corruptFlag = 0;
             bank = 255;
-            while (CHECK_IPAGE(next_page)) {
-                if (bank != next_page.inode_t.bank) {
-                    bank = next_page.inode_t.bank;
+            while (CHECK_IPAGE(curPage)) {
+                if (bank != curPage.inode_t.bank) {
+                    bank = curPage.inode_t.bank;
                     ret = __osPfsRWInode(pfs, &tmp_inode, 0, bank);
                     if (ret != 0 && ret != 3) return ret;
                 }
-                if ((cc = corrupted(pfs, next_page, &cache) - cl) != 0) break;
-                cl = 1;
-                next_page = tmp_inode.inode_page[next_page.inode_t.page];
+                if ((corruptFlag = corrupted(pfs, curPage, &cache) - prevFound) != 0) break;
+                prevFound = 1;
+                curPage = tmp_inode.inode_page[curPage.inode_t.page];
             }
-            if (cc != 0 || next_page.ipage != 1) {
+            if (corruptFlag != 0 || curPage.ipage != 1) {
                 tmp_dir.company_code = 0;
                 tmp_dir.game_code = 0;
                 tmp_dir.start_page.ipage = 0;
@@ -86,7 +86,7 @@ s32 osPfsChecker(OSPfs *pfs) {
                 tmp_dir.data_sum = 0;
                 SET_ACTIVEBANK_TO_ZERO();
                 ERRCK(pfsWriteBlock(pfs->queue, pfs->channel, pfs->dir_table + j, (u8 *)&tmp_dir, 0));
-                fixed++;
+                fixedCount++;
             }
         } else {
             if (tmp_dir.company_code != 0 || tmp_dir.game_code != 0) {
@@ -97,7 +97,7 @@ s32 osPfsChecker(OSPfs *pfs) {
                 tmp_dir.data_sum = 0;
                 SET_ACTIVEBANK_TO_ZERO();
                 ERRCK(pfsWriteBlock(pfs->queue, pfs->channel, pfs->dir_table + j, (u8 *)&tmp_dir, 0));
-                fixed++;
+                fixedCount++;
             }
         }
     }
@@ -112,8 +112,8 @@ s32 osPfsChecker(OSPfs *pfs) {
     for (bank = 0; bank < pfs->banks; bank++) {
         ret = __osPfsRWInode(pfs, &tmp_inode, 0, bank);
         if (ret != 0 && ret != 3) return ret;
-        offset = (bank > 0) ? 1 : pfs->inode_start_page;
-        for (j = 0; j < offset; j++) {
+        reservedCount = (bank > 0) ? 1 : pfs->inode_start_page;
+        for (j = 0; j < reservedCount; j++) {
             checked_inode.inode_page[j].ipage = tmp_inode.inode_page[j].ipage;
         }
         for (; j < 128; j++) {
@@ -121,13 +121,13 @@ s32 osPfsChecker(OSPfs *pfs) {
         }
         for (j = 0; j < pfs->dir_size; j++) {
             while (file_next_node[j].inode_t.bank == bank && file_next_node[j].ipage >= (u16)pfs->inode_start_page) {
-                u8 pp = file_next_node[j].inode_t.page;
-                file_next_node[j] = checked_inode.inode_page[pp] = tmp_inode.inode_page[pp];
+                u8 pageIdx = file_next_node[j].inode_t.page;
+                file_next_node[j] = checked_inode.inode_page[pageIdx] = tmp_inode.inode_page[pageIdx];
             }
         }
         ERRCK(__osPfsRWInode(pfs, &checked_inode, 1, bank));
     }
-    if (fixed) {
+    if (fixedCount) {
         pfs->status |= 2;
     } else {
         pfs->status &= ~2;

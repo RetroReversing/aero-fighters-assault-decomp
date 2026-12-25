@@ -57,110 +57,110 @@ typedef struct {
 } Rec_func_802F2CE4_arg0;
 
 typedef Rec_func_802F2CE4_arg0 R;
-void func_802F2CE4(R *p) {
-    s32 sp3C;
+/* Draws the EXTRA BONUS and TOTAL tally on the results screen, counting the displayed values up over time. */ void drawBonusTallyScreen(R *tally) {
+    s32 textX;
     char sp30[0xC];
 
     drawBannerQuad();
-    drawMissionResultPanel(p);
-    if (p->mBD == 0) {
-        p->mA4 = 1;
-        p->mC4 = (f32) getTimerSeconds(0);
-        p->m164 = p->m1D0 - p->mEC - p->mF0 - p->mF4 - p->mFC;
-        D_80348238 = p->m1CC + p->m1D4 + p->m164;
-        p->mBD = 1;
+    drawMissionResultPanel(tally);
+    if (tally->mBD == 0) {
+        tally->mA4 = 1;
+        tally->mC4 = (f32) getTimerSeconds(0);
+        tally->m164 = tally->m1D0 - tally->mEC - tally->mF0 - tally->mF4 - tally->mFC;
+        D_80348238 = tally->m1CC + tally->m1D4 + tally->m164;
+        tally->mBD = 1;
     }
     setTextScale(1.3f, 1.3f);
     setTextFontIndex(1);
-    switch (p->mA4) {
+    switch (tally->mA4) {
     case 5:
         break;
     case 1:
         if (sGameMode != 8) {
-            p->m15C = p->mEC;
-            p->m158 = 0x2710;
+            tally->m15C = tally->mEC;
+            tally->m158 = 0x2710;
         } else {
-            p->m15C = p->mF0;
-            p->m158 = 0x3E8;
+            tally->m15C = tally->mF0;
+            tally->m158 = 0x3E8;
         }
         break;
     case 2:
         if (sGameMode == 8) {
-            p->m15C = p->mFC;
-            p->m158 = 0x3E8;
+            tally->m15C = tally->mFC;
+            tally->m158 = 0x3E8;
         } else if (sGameMode == 6) {
-            p->m15C = p->mF8;
-            p->m158 = 0x2710;
+            tally->m15C = tally->mF8;
+            tally->m158 = 0x2710;
         } else {
-            p->m15C = p->mF0;
-            p->m158 = 0x3E8;
+            tally->m15C = tally->mF0;
+            tally->m158 = 0x3E8;
         }
         break;
     case 3:
         if (sGameMode == 8) {
-            p->m15C = p->mF4;
-            p->m158 = 0x3E8;
-            p->m1D0 = p->m1D0;
+            tally->m15C = tally->mF4;
+            tally->m158 = 0x3E8;
+            tally->m1D0 = tally->m1D0;
         }
         if (sGameMode == 1) {
-            p->m15C = p->mF4;
-            p->m158 = 0x3E8;
+            tally->m15C = tally->mF4;
+            tally->m158 = 0x3E8;
         }
         break;
     case 4:
         if (sGameMode == 1) {
-            p->m15C = p->mFC;
-            p->m158 = 0x3E8;
+            tally->m15C = tally->mFC;
+            tally->m158 = 0x3E8;
         }
         if (sGameMode == 8) {
-            p->m15C = 0;
-            p->m158 = 0x3E8;
+            tally->m15C = 0;
+            tally->m158 = 0x3E8;
         }
         break;
     }
-    if ((s32) p->mA4 >= 9) {
-        p->mA4 = 8;
+    if ((s32) tally->mA4 >= 9) {
+        tally->mA4 = 8;
     }
-    if ((getTimerSeconds(0) - (f64) p->mC4) > 1.0) {
-        if (((s32) p->mA4 < 5) && (p->m160 < p->m15C) && (p->m15C != 0)) {
-            p->m160 += p->m158;
-            p->m164 += p->m158;
-            D_80348238 += p->m158;
-            tickSoundEmitter((u8 *) p + 0x180, &D_80348238);
+    if ((getTimerSeconds(0) - (f64) tally->mC4) > 1.0) {
+        if (((s32) tally->mA4 < 5) && (tally->m160 < tally->m15C) && (tally->m15C != 0)) {
+            tally->m160 += tally->m158;
+            tally->m164 += tally->m158;
+            D_80348238 += tally->m158;
+            tickSoundEmitter((u8 *) tally + 0x180, &D_80348238);
         } else {
-            p->mA4 = p->mA4 + 1;
-            p->m160 = 0;
-            p->mC4 = (f32) getTimerSeconds(0);
+            tally->mA4 = tally->mA4 + 1;
+            tally->m160 = 0;
+            tally->mC4 = (f32) getTimerSeconds(0);
         }
     }
-    if (p->m15C == 0) {
-        p->m160 = 0;
-        p->mA4 = p->mA4 + 1;
-        p->mC4 = (f32) getTimerSeconds(0);
+    if (tally->m15C == 0) {
+        tally->m160 = 0;
+        tally->mA4 = tally->mA4 + 1;
+        tally->mC4 = (f32) getTimerSeconds(0);
     }
     setTextFontIndex(7);
     setTextScale(1.0, 1.0);
-    if (p->m1D0 < p->m164) {
-        p->m164 = p->m1D0;
+    if (tally->m1D0 < tally->m164) {
+        tally->m164 = tally->m1D0;
     }
-    formatText(sp30, &D_8032874C, p->m164);
-    { sp3C = 8 - (strLen(sp30) % 8);
+    formatText(sp30, &D_8032874C, tally->m164);
+    { textX = 8 - (strLen(sp30) % 8);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
-    drawTextAt((sp3C * 8) + 0xBE, 0x7A, sp30);
+    drawTextAt((textX * 8) + 0xBE, 0x7A, sp30);
     setTextFontIndex(1);
     setTextRgba(0x58, 0x80, 0xF8, 0xFF);
     drawTextAt(0x30, 0x7A, &D_80328750);
     setTextRgba(0, 0, 0, 0xFF);
     setTextFontIndex(7);
     setTextScale(1.0, 1.0);
-    if (p->m1D4 + p->m1CC + p->m1D0 < D_80348238) {
-        D_80348238 = p->m1D4 + p->m1CC + p->m1D0;
+    if (tally->m1D4 + tally->m1CC + tally->m1D0 < D_80348238) {
+        D_80348238 = tally->m1D4 + tally->m1CC + tally->m1D0;
     }
     formatText(sp30, &D_8032875C, D_80348238);
-    sp3C = 10;
-    drawTextAt(((sp3C - (strLen(sp30) % sp3C)) * 8) + 0xBE, 0x26, sp30);
+    textX = 10;
+    drawTextAt(((textX - (strLen(sp30) % textX)) * 8) + 0xBE, 0x26, sp30);
     setTextFontIndex(0);
     setTextScale(0.9f, 0.9f);
     drawTextAt(0x28, 0x26, &D_80328760);
-    func_802ED694(p);
+    func_802ED694(tally);
 } }

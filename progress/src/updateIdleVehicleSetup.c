@@ -5,7 +5,7 @@ u8 getVehicleActive(void *);
 s32 getObjectSlot(u8 *, s32);
 s32 setupDefaultStageSlot(u8 *, s32);
 s32 updateNearbyItems(s32);
-s32 func_802F6BA4(u8 *, s32);
+s32 checkStageTriggers(u8 *, s32);
 s32 func_802F71A0(u8 *, s32);
 extern u8 sGameMode;
 
@@ -40,7 +40,7 @@ s32 updateIdleVehicleSetup(u8 *obj, f32 progress, s32 unk2)
       *((f32 *) (v1 + 0x170)) = f - progress;
     }
     func_802F71A0((*((u8 **) (obj + 0x14))) + 0x6D0, 1);
-    func_802F6BA4((*((u8 **) (obj + 0x14))) + 0x6D0, (*((s32 *) ((*((u8 **) (obj + 0x14))) + 0x89C))) + ((*((s32 *) ((*((u8 **) (obj + 0x14))) + 0x8A0))) + (*((s32 *) ((*((u8 **) (obj + 0x14))) + 0x8A4)))));
+    checkStageTriggers((*((u8 **) (obj + 0x14))) + 0x6D0, (*((s32 *) ((*((u8 **) (obj + 0x14))) + 0x89C))) + ((*((s32 *) ((*((u8 **) (obj + 0x14))) + 0x8A0))) + (*((s32 *) ((*((u8 **) (obj + 0x14))) + 0x8A4)))));
     {
       u8 t = sGameMode;
       setModeFlagBit((s32) t);

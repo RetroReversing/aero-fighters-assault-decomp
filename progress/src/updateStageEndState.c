@@ -6,7 +6,7 @@ s32 updateStageEndPrompt(void *, s32, s32, void *);
 void respawnPlayerAfterLoss(void *);
 void setupStageViewport(void *);
 void initMenuState(void *, void *, void *, void *);
-void func_802F6BA4(void *, s32);
+void checkStageTriggers(void *, s32);
 void func_8030BFA0(s32);
 extern u8 D_80325D70;
 extern u8 D_80325D88;
@@ -59,7 +59,7 @@ extern u8 menuCursorFlags;
                         *(s32 *)(&menuCursorFlags + 4) = *(s32 *)(&menuCursorFlags + 4) + 1;
                     }
                     if ((s32)*(u8 *)(&menuCursorFlags + 0x48) <= 0) {
-                        func_802F6BA4(arg0 + 0x6D0, *(s32 *)(arg0 + 0x8A0) + *(s32 *)(arg0 + 0x8A4));
+                        checkStageTriggers(arg0 + 0x6D0, *(s32 *)(arg0 + 0x8A0) + *(s32 *)(arg0 + 0x8A4));
                     } else {
                         func_8030BFA0(0);
                         teardownStageState(arg0);

@@ -31,14 +31,14 @@ s32 func_803106A8(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     setupMetgovVehicle(arg0);
     slot1 = *(s32 *)((s8 *)arg0 + 0x14);
     queueStageResourceList(slot1);
-    if (*(u8 *)((s8 *)arg0 + 0x28) == 0) {
+    if (!*(u8 *)((s8 *)arg0 + 0x28)) {
         spawnVehicleAltPartSet(arg0);
         spawnVehicleExtraParts(arg0);
         initVehicleMotionPaths(arg0);
     }
     actorOps = *(void **)((s8 *)arg3 + 0x1A0);
     ((void (*)(s8 *, s32))(*(s32 *)((s8 *)actorOps + 0xB4)))((s8 *)(*(s16 *)((s8 *)actorOps + 0xB0)) + (s32)arg3, 4);
-    if (*(u8 *)((s8 *)arg0 + 0x28) != 0) {
+    if (*(u8 *)((s8 *)arg0 + 0x28)) {
         setObjectPosition(arg3, 350.0f, -450.0f, 300.0f);
         setObjectAngle(arg3, -90.0f);
         *(Blk7 *)curve = *(Blk7 *)&D_8032AC00;

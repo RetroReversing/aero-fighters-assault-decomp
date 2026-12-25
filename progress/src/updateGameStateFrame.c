@@ -2,7 +2,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 M2C_UNK func_8021CEF8(s32, M2C_UNK, f64, s32);
 M2C_UNK uvEnvProps(s32, M2C_UNK, f32 *, M2C_UNK);
-M2C_UNK func_8029DF08(void *);
+M2C_UNK drawResultsOverlayByState(void *);
 M2C_UNK drawPauseMenu(void *, M2C_UNK);
 M2C_UNK drawScreenFrame(void *, M2C_UNK);
 s32 isObjFlagSet(void *);
@@ -87,6 +87,6 @@ extern u8 sGameMode;
         func_8021CEF8(activeSlot, 3, (f64) slotParam, 0);
     }
     if (M2C_FIELD(state, s32 *, 0x32A4) == 7) {
-        func_8029DF08(state + 0x3570);
+        drawResultsOverlayByState(state + 0x3570);
     }
 }

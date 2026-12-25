@@ -40,15 +40,15 @@ extern s32 D_803246C0;
 extern u8 sGameMode;
 extern u8 gCoinCount;
 
-void func_8029DF08(u8 *arg0) {
+/* Draws the results-screen overlay (mission accomplished, stage lost, game over or credits text) for the current results state. */ void drawResultsOverlayByState(u8 *results) {
     s32 sp88[16];
     s32 sp48[16];
-    u8 sp47;
-    s32 x;
+    u8 gameMode;
+    s32 textX;
     s32 __repair_step_y;
     char sp24[24];
 
-    sp47 = sGameMode;
+    gameMode = sGameMode;
     if (isSlotStateFour() != 0) {
         func_8021CEF8(4, 3, 0.0, 0);
     }
@@ -60,34 +60,34 @@ void func_8029DF08(u8 *arg0) {
     uvGfxStateSetFlags(0x04C20000);
     setTextFontIndex(0);
 
-    switch (arg0[0xB4]) {
+    switch (results[0xB4]) {
     case 1:
         drawLabelBox(&D_80324618, 0xFF, 0xFF, 0xFF, 0xFF);
         drawTitleBanner(D_80324614, 0, 0xFF, 0, 0xFF);
         drawPlayfieldOverlay(0, 0, 0, 0x80);
         break;
     case 2:
-        if ((sp47 == 3) || (sp47 == 0xB)) {
+        if ((gameMode == 3) || (gameMode == 0xB)) {
             drawPlayfieldOverlay(0xFF, 0xFF, 0xFF, 0xFF);
         }
         drawLabelBox(&D_80324630, 0xFF, 0xFF, 0xFF, 0xFF);
-        if ((*(f32 *)(arg0 + 0x1C) < 11.0f) && ((s32) gCoinCount > 0)) {
+        if ((*(f32 *)(results + 0x1C) < 11.0f) && ((s32) gCoinCount > 0)) {
             drawOverlayPanel();
             setTextRgba(0, 0xFF, 0, 0xFF);
             __repair_step_y = 0x7D;
-            x = textCenteredX(&D_8032463C, 0, 0x140);
-            drawTextAt(x, __repair_step_y, &D_8032463C);
-            formatText(&sp24, &D_80324648, 0xA - (s32) *(f32 *)(arg0 + 0x1C));
-            x = textCenteredX(&sp24, 0, 0x140);
+            textX = textCenteredX(&D_8032463C, 0, 0x140);
+            drawTextAt(textX, __repair_step_y, &D_8032463C);
+            formatText(&sp24, &D_80324648, 0xA - (s32) *(f32 *)(results + 0x1C));
+            textX = textCenteredX(&sp24, 0, 0x140);
             __repair_step_y -= 0xD;
-            drawTextAt(x, __repair_step_y, &sp24);
+            drawTextAt(textX, __repair_step_y, &sp24);
             setTextRgba(0, 0x80, 0, 0xFF);
-            arg0[0xB6] = gCoinCount;
-            formatText(&sp24, &D_8032464C, arg0[0xB6]);
-            x = getCurFontTextWidth(&sp24);
-            drawTextAt(0x121 - x, 0x41, &sp24);
+            results[0xB6] = gCoinCount;
+            formatText(&sp24, &D_8032464C, results[0xB6]);
+            textX = getCurFontTextWidth(&sp24);
+            drawTextAt(0x121 - textX, 0x41, &sp24);
         } else {
-            arg0[0xB4] = 5;
+            results[0xB4] = 5;
         }
         drawTitleBanner(D_80324614, 0, 0xFF, 0, 0xFF);
         break;
@@ -96,7 +96,7 @@ void func_8029DF08(u8 *arg0) {
         drawTitleBanner(D_80324614, 0, 0xFF, 0, 0xFF);
         break;
     case 5:
-        if ((sp47 == 3) || (sp47 == 0xB)) {
+        if ((gameMode == 3) || (gameMode == 0xB)) {
             drawPlayfieldOverlay(0xFF, 0xFF, 0xFF, 0xFF);
         } else {
             drawPlayfieldOverlay(0, 0, 0, 0x80);

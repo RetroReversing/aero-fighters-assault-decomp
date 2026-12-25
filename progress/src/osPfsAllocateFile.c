@@ -38,7 +38,7 @@ s32 func_8005F050(void *mq, s32 channel, u16 address, u8 *buffer);
 s32 pfsWriteBlock(void *mq, s32 channel, u16 address, u8 *buffer, s32 force);
 s32 osPfsFreeBlocks(OSPfs *pfs, s32 *bytes_not_used);
 s32 __osPfsDeclearPage(OSPfs *pfs, __OSInode *inode, int size_in_pages, int *first_page, u8 bank, int *decleared, int *last_page);
-s32 osPfsAllocateFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, int file_size_in_bytes, s32 *file_no) {
+/* Allocates a new save file in the controller pak: finds free pages across the banks, links them into inode chains and writes the directory entry. */ s32 osPfsAllocateFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, int file_size_in_bytes, s32 *file_no) {
     int start_page;
     int decleared;
     int last_page;

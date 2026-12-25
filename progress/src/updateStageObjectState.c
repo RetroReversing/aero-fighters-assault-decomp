@@ -28,7 +28,7 @@ f32 getStatCurrent(void *); /* matched callee */
 void mtxSetFromPosAngles(f32, f32, f32, f32, f32, f32, void *);
 void queueAnimClip(void *, s32, f32, f32); /* matched callee */
 void setupDefaultStageSlot(s32, s32); /* matched callee */
-M2C_UNK func_802F6BA4(s32, s32);                    /* extern */
+M2C_UNK checkStageTriggers(s32, s32);                    /* extern */
 M2C_UNK func_80312838(u8 *);                        /* extern */
 M2C_UNK getEntityPartMatrix(s32, M2C_UNK, M2C_UNK *); /* extern */
 extern f32 D_80347198;
@@ -69,76 +69,76 @@ typedef struct {
 #define KILL(o) \
     func_802F71A0((u8 *)(o)->m14 + 0x6D0, 1); \
     c = (o)->m14; \
-    func_802F6BA4((s32)c + 0x6D0, c->m8A4 + c->m8A0 + c->m89C); \
+    checkStageTriggers((s32)c + 0x6D0, c->m8A4 + c->m8A0 + c->m89C); \
     setupDefaultStageSlot((s32)(o)->m14, 1);
 
-s32 func_80313950(Obj *arg0, f32 arg1, f32 arg2) {
-    Holder *sp38;
+/* Runs one frame of a stage object's state machine: animations, timed state changes, and kill/respawn checks against the scroll position. */ s32 updateStageObjectState(Obj *obj, f32 scrollPos, f32 dt) {
+    Holder *posHolder;
     Ctx *c;
     f32 sp40[20];
 
-    arg0->m1C = arg0->m1C + arg2;
-    switch (arg0->m618) {
+    obj->m1C = obj->m1C + dt;
+    switch (obj->m618) {
     case 1:
     case 2:
     case 4:
         break;
     case 0:
-        if (arg0->m548 == 0) {
-            animQueueBegin((s32)arg0->m14 + 0x8F4);
-            queueAnimClip((void *)((s32)arg0->m14 + 0x8F4), 0x3B, 0.05f, 1.0f);
-            queueAnimClip((void *)((s32)arg0->m14 + 0x8F4), 0xCB, 0.05f, 1.0f);
-            queueAnimClip((void *)((s32)arg0->m14 + 0x8F4), 0xC8, 0.05f, 1.0f);
-            animQueueEnd((s32)arg0->m14 + 0x8F4);
-            arg0->m548 = 1;
+        if (obj->m548 == 0) {
+            animQueueBegin((s32)obj->m14 + 0x8F4);
+            queueAnimClip((void *)((s32)obj->m14 + 0x8F4), 0x3B, 0.05f, 1.0f);
+            queueAnimClip((void *)((s32)obj->m14 + 0x8F4), 0xCB, 0.05f, 1.0f);
+            queueAnimClip((void *)((s32)obj->m14 + 0x8F4), 0xC8, 0.05f, 1.0f);
+            animQueueEnd((s32)obj->m14 + 0x8F4);
+            obj->m548 = 1;
         }
-        if (arg0->m1C > 2.0f) {
-            arg0->m618 = 6;
-            arg0->m1C = 0.0f;
+        if (obj->m1C > 2.0f) {
+            obj->m618 = 6;
+            obj->m1C = 0.0f;
         }
         break;
     case 6:
-        if (arg0->m549 == 0) {
-            arg0->m549 = 1;
+        if (obj->m549 == 0) {
+            obj->m549 = 1;
         }
-        if (D_80347198 < arg0->m1C) {
-            arg0->m618 = 5;
-            arg0->m1C = 0.0f;
+        if (D_80347198 < obj->m1C) {
+            obj->m618 = 5;
+            obj->m1C = 0.0f;
         }
         break;
     case 3:
-        if (arg0->m1C > 4.0f) {
-            setupDefaultStageSlot((s32)arg0->m14, 2);
+        if (obj->m1C > 4.0f) {
+            setupDefaultStageSlot((s32)obj->m14, 2);
         }
-        if ((arg0->m1C > 2.0f) && (getRecordValue(0) != 0)) {
-            setupDefaultStageSlot((s32)arg0->m14, 2);
+        if ((obj->m1C > 2.0f) && (getRecordValue(0) != 0)) {
+            setupDefaultStageSlot((s32)obj->m14, 2);
         }
         break;
     case 5:
-        if (arg0->m3F8 == 7) {
-            if ((getObjByte19B(arg0->m3F0) != 0) && (getStatCurrent(arg0->m3F0) <= 0.0f)) {
-                arg0->m3F4 = arg0->m3F4 + 1;
-                if (arg0->m3F4 == 6) {
-                    KILL(arg0)
+        if (obj->m3F8 == 7) {
+            if ((getObjByte19B(obj->m3F0) != 0) && (getStatCurrent(obj->m3F0) <= 0.0f)) {
+                obj->m3F4 = obj->m3F4 + 1;
+                if (obj->m3F4 == 6) {
+                    KILL(obj)
                 } else {
                     getObjectSlot(gSlotBase, 1);
-                    func_80312838((u8 *)arg0);
+                    func_80312838((u8 *)obj);
                 }
             }
-        } else if ((arg0->m3F8 == 3) || (arg0->m3F8 == 1) || (arg0->m3F8 == 4) || (arg0->m3F8 == 2)) {
-            if (arg0->m3EB == 0) {
-                KILL(arg0)
+        } else if ((obj->m3F8 == 3) || (obj->m3F8 == 1) || (obj->m3F8 == 4) || (obj->m3F8 == 2)) {
+            if (obj->m3EB == 0) {
+                KILL(obj)
             }
-            c = arg0->m14;
-            if (((c->m32AC - arg1) < 1.0f) && (getStatCurrent((u8 *)arg0 + 0x70) < 2.0f)) {
-                KILL(arg0)
+            c = obj->m14;
+            if (((c->m32AC - scrollPos) < 1.0f) && (getStatCurrent((u8 *)obj + 0x70) < 2.0f)) {
+                KILL(obj)
             }
         } else {
-            sp38 = (Holder *)((u8 *)arg0 + 0xC4);
-            do { mtxSetFromPosAngles(sp38->m550->x, sp38->m550->y, sp38->m550->z, D_8034719C[0] * sp38->m550->a, D_8034719C[0] * sp38->m550->b, getSlotBaseFloat(arg0->m14), sp40); } while (0);
-            getEntityPartMatrix(M2C_FIELD(sp38->m550, s32 *, 0x1C), 0, sp40);
-            if ((checkSlotHitAndChain((u8 *)arg0, arg0->m400, 1) + 1) == arg0->m400) {
-                KILL(arg0)
+            posHolder = (Holder *)((u8 *)obj + 0xC4);
+            do { mtxSetFromPosAngles(posHolder->m550->x, posHolder->m550->y, posHolder->m550->z, D_8034719C[0] * posHolder->m550->a, D_8034719C[0] * posHolder->m550->b, getSlotBaseFloat(obj->m14), sp40); } while (0);
+            getEntityPartMatrix(M2C_FIELD(posHolder->m550, s32 *, 0x1C), 0, sp40);
+            if ((checkSlotHitAndChain((u8 *)obj, obj->m400, 1) + 1) == obj->m400) {
+                KILL(obj)
             }
         }
         break;

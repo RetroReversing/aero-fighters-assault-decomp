@@ -36,7 +36,7 @@ void setVehicleWordDC(void *, s32); /* matched callee */
 M2C_UNK func_802DF5EC();                            /* extern */
 M2C_UNK updateEnemyTargeting(u8 *, f32, s32);              /* extern */
 M2C_UNK updateTargetLock(u8 *, f32, s32);              /* extern */
-M2C_UNK func_802E2164(u8 *, f32, s32);              /* extern */
+M2C_UNK steerEnemyTowardTarget(u8 *, f32, s32);              /* extern */
 M2C_UNK updateEnemyPathFollow(u8 *, f32, s32);              /* extern */
 M2C_UNK func_802E2D28(u8 *, f32, s32, void *, u8 *); /* extern */
 s32 isVehicleFlagClear(s32);                             /* extern */
@@ -634,7 +634,7 @@ block_214:
             break;
         case 5:                                     /* switch 2 */
             if (M2C_FIELD(arg0, s32 *, 0xD8) != 0) {
-                func_802E2164(arg0, arg1, arg2);
+                steerEnemyTowardTarget(arg0, arg1, arg2);
             }
             break;
         case 6:                                     /* switch 2 */

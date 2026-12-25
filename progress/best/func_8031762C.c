@@ -23,7 +23,7 @@ void *getActiveVehicle(s32);                           /* extern */
 s32 getObjField6FBC(s32);                             /* extern */
 M2C_UNK mtxGetPosAndAngles(s32, s32 *, s32 *, s32 *, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK mtxRotateAxis(s32, s32, M2C_UNK);           /* extern */
-s32 func_80319298(void);            /* extern */
+s32 findNearestVehicleTarget(void);            /* extern */
 s32 findNearestActiveVehicle(void *);                          /* extern */
 s32 findNearestVehicle(void *);                          /* extern */
 M2C_UNK math_mtx4Identity(s32);                     /* extern */
@@ -164,7 +164,7 @@ block_27:
             if (((*arg2) == 5) || ((*arg2) == 0xB)) {
                 *arg2 = 9;
                 if ((M2C_FIELD(arg0, u8 *, 0xEC) != 0) || (var_v1 = M2C_FIELD(arg0, s32 *, 0xE8), (var_v1 == 0))) {
-                    temp_v0_4 = func_80319298();
+                    temp_v0_4 = findNearestVehicleTarget();
                     var_v1 = temp_v0_4;
                     M2C_FIELD(arg0, s32 *, 0xE8) = temp_v0_4;
                 }
