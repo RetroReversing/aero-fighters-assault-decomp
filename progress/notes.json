@@ -3616,7 +3616,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9298ca1e7d17fafaf06166638ad65345b996ff0b95a7488754f1b4814175d827"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Not matched (best under own profile 2330 historical; my re-tries worse: 3125-4790). Target: arg0 is andi'd to $t6 then moved to $a0 before jal func_8030CEA8 (u8 arg0 copy); after call, lbu arg1 from 0x1F($sp) into $t7; jump table on arg1-1 with sltiu 4 (cases 1..4, default out of range), each case `lui/lbu D_8034 8BBn; and $v1,reg,$v0; andi 0xff into temp; move $v1,temp`; the 4 cases fall to shared return with andi $v0,$v1,0xff. Tried: u8 ret with 4 cases (switch becomes compare chain, 3630); int ret with case 0 + default (table range 0..4 -> sltiu 5, 3125); 4 cases no case 0 (compare chain, 4790). ido-5.3 profile 2220 is not exact either. Next step: find a source form giving a 4-entry jump table with a range 1..4 (e.g. ret declared u8 with (u8) casts on each case plus a case-0 comment-free default), and a u8 copy of arg0 passed to the call.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796588189.8192132,
@@ -6983,7 +6983,7 @@
   "score_after": 1260
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4192 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5265 under its own settings (the saved C: 2330); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796474258.932965,
@@ -7047,7 +7047,7 @@
   "score_after": 2685
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4192 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5265 under its own settings (the saved C: 2330); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796474329.490526,
@@ -13063,6 +13063,14 @@
   "score_after": 4442
  },
  {
+  "function": "raycastTriangle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Measured the current candidate under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 14279 (64%). The main gap is the frame: target frame is 0xE8 (float args stored at 0xE8/0xEC/0xF0, a3 at 0xF4, ra at 0x44), draft frame is 0x1A0 because the m2c_initial_frame union of 30+ padded views makes the compiler keep every float in its own stack slot. Fix idea: delete the union and use plain f32 locals (about 15 scalars, the stack-resident ones are the sp88/sp8C/sp90 vectors), then add the 16-bit loads from arg6/arg7/arg8/arg9 as they appear in the target (lhu at 0x106/0x10a/0x10e sp slots). Also the draft's __repair_guard_body goto and the odd `(temp_fa0_2 < 0.0f) * 0` return should be rewritten as plain control flow. Next step: rewrite with plain locals and re-measure the frame size before touching registers. Not worked further this session.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659038.599039,
+  "score_before": 14229,
+  "score_after": 14229
+ },
+ {
   "function": "getBoxEdgeCellSpan",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Measured under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 2783 (93%). The ido-7.1 own-profile score is 5213. Main structural gap: target frame is 0x18 (no real locals, only the arg spill slots at 0x24..0x44 in the caller area) but the candidate's frame is 0x78 because of the `f32 sp0` local and many temporaries that are spilled. Also the C itself is garbled in places (the `else if` after `if (arg8 == 0.0f)` and `if (temp_fa0_3 >= 0)` with int compare, and `temp_ft2` used before assignment via sp0), so the control flow should be rewritten cleanly from the asm first. Target uses 0x24/0x28..0x38 for the args and 0x43 for arg10 (lbu). Next step: remove sp0 and every spill local (use the float temps inline in each branch), keep the 2 branch structures (c.eq.s on arg8 against D_80255180 first), then re-measure the frame size under ido-5.3 before touching registers. Not worked further this session.",
   "by": "api-claude-haiku-5-5-20",
@@ -13177,7 +13185,7 @@
   "score_after": 1138
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has syntax errors (line 185 and 194: a stray `)` in `*(u16 *)(...) spB0` and `(0, ...)` comma expressions) and messy register-variable declarations. Next step: clean the draft's syntax, then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796659247.5038662,
@@ -13384,7 +13392,7 @@
   "score_after": 15985
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Draft compiles with undefined-symbol errors: D_80328D34, D_80328D70, D_80328D90 are not declared as extern char arrays in the header (they are declared but the compiler reports them undefined in the function's scope; check the extern list). Structure is a switch over 29 cases (0..28) with a loop reading bitstream via func_8022B5E0; many unset_t3/unset_f16 locals read uninitialised (need removing). Not attempted beyond one compile. Next step: fix undefined data references, remove unset_* locals, then compare the switch jump-table layout. ido-5.3 profile noted as closer (20943 vs 21300) per the saved record.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796659839.668677,
@@ -13560,7 +13568,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:968f1b417a04fc2804068a56d726cb68fce8dc2aeb0a3fb28e04abb10849b7b8"
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "Machine draft did not compile at first (pointer-vs-int compares in the do-while loops; fixed by the (s32) casts already in the candidate), and it scores 121133 (0% match): target 1159 insns vs 702 here. The target has a 0x30-byte frame, and the body is byte-wise checksum/unpacking from D_80348950 into D_80348B50/D_8032AA94/D_8032AAC8 (lbu/shift/or sequences, lui %hi D_80348950 used 132 times). The draft's M2C_FIELD(&D_80348B50, s32*, 0x28) << 8 style read-modify-write chains are not what the target does; the function needs a full hand rewrite as a byte-loop over D_80348950 with u8 locals, not incremental tuning. Next step: rewrite the header section (sum loop over D_80348950..D_80348A4E with lbu, then the three copy loops) from the target's first 60 instructions and match that prefix before touching the tail.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796660346.356701,
@@ -13888,7 +13896,7 @@
   "score_after": 65
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Profile probe: this saved C scores 1925 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796661453.201605,
@@ -13896,7 +13904,7 @@
   "score_after": 1925
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Profile probe: this saved C scores 1925 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796661453.463076,
@@ -14632,7 +14640,7 @@
   "score_after": 65
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Profile probe: this saved C scores 1925 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796661453.201605,
@@ -14640,7 +14648,7 @@
   "score_after": 1925
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Profile probe: this saved C scores 1925 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796661453.463076,
@@ -15320,7 +15328,7 @@
   "score_after": 4377
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Profile probe: this saved C scores 750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796667396.7114398,
@@ -15369,7 +15377,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:902483692ebae7840c9f7a5d7f3b4202d1af4d49a7f182bdb720b6b400cf0a1a"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Profile probe: this saved C scores 750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 1835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796667604.472012,
@@ -15873,7 +15881,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8d127b1c7657174c0dae6fdc05a44ec8e1c7a8e9fc47a832faea7013412d03e9"
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Target: arg1 spilled to 0x1C and reloaded as lbu 0x1F(sp); `addiu t8,t7,-1; sltiu at,t8,4; beqz; sll; lui at,%hi(D_803465DC); addu; lw; jr` = a 4-entry jump table over cases 1..4 with default ret=0 (v1=0), and the table in ROM holds 4 words (A088,A070,A058,A0A0). Best 1760 (switch(arg1&0xFF){default: break; case 1..4 ..., case 5: break;}); that gives 5 table entries (sltiu 5), so the data mismatch remains. Tried: switch(arg1-1) with cases 0..3 (3670, beq chain, no jump table); cases 1..4 on plain arg1 (3825, beq chain); adding `default:` only (no table). Next step: find a label set that yields a 4-entry table with addiu -1 (e.g. switch on (arg1 - 1) with cases 0..3 plus a default label, or case 0 with default), and check that the ret=0 store is hoisted to v1 before the lbu.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796671401.014318,
@@ -15882,7 +15890,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:544d132f757c20a648d24382d8c9b7e1473885d18b5ed6b98dc30a2656587fa6"
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "Best 270 (rev b749049d93acf5406df1: cases 1..4 + case 5 + case 6 removed => case 5 version, sltiu 5 vs target 4). Target: `lbu t6,0x1b(sp); addiu t7,t6,-1; sltiu at,t7,4; beqz; sll; lui D_80346608; addu; lw; jr` = 4-entry jump table; `move $v1,$v0` (m=v kept in v1) before the lbu. Tried: default-label instead of case 5 (2715, beq chain); cases 0..3 on arg0-1 (420/450); 6 case labels (sltiu 6, 270). Sibling func_8030C934 (same shape, 270) and func_8030A010 (1760) have the same problem: the target's jump table has 4 entries, while any case set giving a jump table gives a 5+ entry table. Next step: investigate whether the table in ROM at D_80346608 is 4 words plus a shared default word (sltiu 4 with a 5th default-slot entry), e.g. a switch over arg0 with cases 1..4 and a separate case that shares the default target; or compare with an ido-5.3 build.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796671551.072232,
@@ -16017,7 +16025,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:cc9a075c10cfdcd36d6d9129e6c95723f23d3462ace05fef8c3a62b6e21ffa58"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Not matched. Target: switch(arg1&0xFF) jump table with 4 entries (cases 1..4 only): addiu idx,a,-1; sltiu at,idx,4; beqz at,default; table jtbl_803465CC has 4 words (80309fd0,80309fb8,80309fa0,80309fe8). Case 0 must NOT be a label (with case 0 the table is 0..4, sltiu 5 \u2014 score 1835 version). Without case 0 (4 cases + default) IDO emits a beq chain (5265). Adding a dummy 'case 5: break;' gives a jump table (1575) but table has 5 entries, sltiu 5, so still wrong. Also the target has `andi $t6,$a0,0xff; move $a0,$t6` (arg0 masked before the call) and the result is `andi $v0,$v1,0xff`. Next step: find how to get a 4-entry jump table from 4 labels (maybe ret/val typed differently, or a default-only path), try cases 1..4 with `default` merged into case 0-less form via `if (arg1 == 0) ...` pre-check.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796673207.352631,
@@ -16905,7 +16913,7 @@
   "score_after": 115
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). Saved best 1575 kept. Next step: the `case 5: break;` dummy version reaches the jump-table form per the shared switch tip; try it on the saved best and then tune the sltiu immediate. The ido-5.3 profile probe (750) is worth a try_compiler run first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796676266.0989308,
@@ -17459,7 +17467,7 @@
   "score_after": 115
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending to stay within the turn allowance. Best saved 1575 under the function's profile. Next step: try_compiler on the saved best with ido-5.3 (score 750 there), then tune the dummy case count so the sltiu immediate matches the 4-entry jump table.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796677926.247905,
@@ -17862,7 +17870,7 @@
   "score_after": 115
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Not matched. Target uses a 4-entry jump table (sltiu $at,$t8,4), so the dummy case 5 tip gives sltiu 5 and a jtbl mismatch (ours 80309f9c.. vs ROM 80309fd0..). Tried: dummy case 5 break (1730, worse than saved 1575). Target order: andi t6,a0,0xff then move a0,t6 before the jal to func_8030CEA8; the table case bodies load lbu from D_80348BB1..4 with t9/t1/t3/t5 regs; case 4 is lbu (unsigned) in target but our build emits lb. Next step: keep the 4-case switch (no dummy), make case 4 read u8 (D_80348BB4 declared u8[]) and check the register order of the lui/lbu pairs.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796679741.4890728,
@@ -25564,7 +25572,7 @@
   "handoff_inputs": "10c2dca1085b1cab14979c9aa70d907e64b3566a505e849900e6c76757ebdce6:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:430af24c26b5ccf09138ce243ed700081633b620e9ba998cc5838ef92d8cf43b"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Not matched. Target: 4-way jump table (sltiu $t8,4 on arg1-1), arg0 masked andi and passed in a0 (andi t6,a0,0xff; move a0,t6) before jal func_8030CEA8, arg1 spilled as u8 at 0x1f($sp), frame 0x18 with ra at 0x14. Jump table in ROM has 5 entries (9fd0,9fb8,9fa0,9fe8,a088) which does not fit a simple 4-case switch; our tables differ in the entries. Tried: u8 types with D_80348BB4 as u8 (2930); arg1&0xFF switch with arg0&0xFF pre-masked (3743, frame 0x20, wrong). Best saved remains 1575 (ido-5.3 gives 750 in an earlier trial). Next step: decide the switch shape first (case count/default placement) from the jump-table entries, then fix the frame size (0x18) by removing the extra temp; try the arg0 andi-then-move form via `u8 t = arg0; val = func_8030CEA8(t);`.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796773244.835951,
@@ -26026,7 +26034,7 @@
   "score_after": 686
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to end cleanly. Start from saved best 1575 (rev 2bc4882dd3f365ef5844). Carry-over: target uses a 4-entry jump table (sltiu on arg1-1); dummy case 5 gave 1730 (worse). Next step: match the table entries and the lbu/andi order in the case bodies.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796774566.949069,
@@ -26498,7 +26506,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Own profile (ido-7.1 -O2): saved best 1575 (rev 2bc4882) stays best. Findings: ido-5.3 -O2 with the 4 case labels and no `case 0`/`case 5` gives the right sltiu-4 jump table shape (addiu t8,t7,-1; sltiu 4), score 750 under 5.3 (not applied). Under 7.1, removing `case 0:` and dropping case 5 gave 3630 (worse); adding `case 5: break;` gives 2890 but its jump table data (9c,b0,c4,d8,e8) differs from ROM (9fd0,9fb8,9fa0,9fe8), so the case-body/table layout is still wrong. Target masks arg0 into t6 (`andi t6,a0,0xff; move a0,t6`) before jal func_8030CEA8 and the lbu of arg1 is from 0x1f($sp) into t7; our C never reproduces the separate t6 mask. Next step: keep the 4-case switch (no case 5), write arg0 as an explicit u8 temp passed to func_8030CEA8 (e.g. `u8 t = arg0; func_8030CEA8(t)` or `(u8)(arg0 & 0xFF)` with a local), and check the table entries order in the case bodies (target blocks: BB1 at table entry 0 = +0x78).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796775719.1988869,
@@ -32568,6 +32576,14 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6a34751147a375a61f0add5fd79a9c84f6378794422809337eb9e6eb57734e3"
  },
  {
+  "function": "raycastTriangle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled in this session beyond reading. Starting candidate (2229c5e1da9aa225ec9a) scores ~14279 (64%). Main gap: frame. Target frame 0xE8 (float args stored at 0xE8/0xEC/0xF0, a3 at 0xF4, ra at 0x44), draft frame 0x1A0 because the m2c_initial_frame union of 232 bytes with many view_spXX fields forces a large layout. Target loads 16-bit fields via lh with cvt.s.w and mtc1 pairs, stores them to sp+0xB4..0xC0 and reloads lwc1 0x110($sp). Next step: replace the m2c_initial_frame union with plain f32 locals (ordinary scalar declarations) and check the frame size first; then fix the lh/cvt.s.w load order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796796599.71972,
+  "score_before": 13843,
+  "score_after": 13843
+ },
+ {
   "function": "getBoxEdgeCellSpan",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled in this session. The saved best C is garbled (lost newlines, mixed/unreachable branches, uses temp_ft2 before assignment, 'do {...} while(0)' wrapper, `if (temp_fa0_3 >= 0)` int compare on float), so its 4963/2783 scores are not a good base. Function is ~405 insns, float-heavy with many s16 stores and 0.5f round-to-nearest pattern ((x*y)>=0 ? x+0.5f : x-0.5f) then (s16)(s32). Next step: write a clean C rewrite from the assembly with the arithmetic order preserved (the rounding helper pattern repeats many times; consider a static inline-free helper macro), starting with the first branch arm (arg8 == D_80255180 block) and compile it alone before the rest.",
   "by": "api-claude-haiku-5-5-20",
@@ -32693,7 +32709,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:74e68fd4d8e88c89e0678370e92c458460629e1385f0c3016874a6eeab5e19f0"
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me: the draft has syntax errors (line 185 and 194: `(*(u16*)(...)) spB0` is missing `&`, and `(0, *((s16*)...))` comma expression at the func_80213020 call). Its loops are a nested do/while with many register-forced temps, so a clean rewrite from target assembly is needed. Untested Next step: fix the two `&` operators, compile once, then read the first mismatch in the prologue (frame size and sp-slot order), before any register work.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796797255.020061,
@@ -32889,7 +32905,7 @@
   "score_after": 12898
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Compile errors: D_80328D34, D_80328D70 and D_80328D90 are used as `char[]` externs but the compiler reports them undefined; declare them in the shared header or pass them as `(char *)` casts. `unset_t3` / `unset_f16` are read uninitialised in case 12 and should be the real temporaries. The 29-case switch is a bitstream reader: each case reads fields with func_8022B5E0(sp9C, n) and advances sp9C. The loop structure (`var_s3 += 0x24`, `var_s3 == var_s6`) is a stride of 0x24 per entry. Next step: fix the externs, compile, then compare the first switch-case prologue to find the first stack/offset mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796797595.268188,
@@ -33062,7 +33078,7 @@
   "score_after": 10594
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile made (session budget nearly used). The saved draft does not compile: do-while loops compare pointers with `!=` (cfe error at 'Unacceptable operand of ==' for `var_v0 != &D_80348A4E`), and the code uses undeclared temp_t8_3 etc. Target is 1159 insns vs 702 in the draft: it is a byte-wise checksum/unpack from D_80348950 into D_80348B50, D_8032AA94, D_8032AAC8 (lbu / shift-left-8 / or sequences) with a 0x30-byte frame. Rewrite it from the asm, not from the draft. Next step: write the unpack as explicit per-field statements over u8 D_803489xx globals, with a single u8 *src walking the table, and compile to get the first real diff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796798082.8069649,
@@ -33195,7 +33211,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8d127b1c7657174c0dae6fdc05a44ec8e1c7a8e9fc47a832faea7013412d03e9"
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Best stays rev e8b8b9b01400dca432a7 (1760). Findings: the target jump table at D_803465DC has exactly 4 words (A088 for case1, A070 case2, A058 case3, A0A0 case4) so the switch covers 1..4 with a range of 4 (sltiu 4); blocks are emitted in reverse order (case3 before case2 before case1), case 4 last. With case 5 present (current best) IDO builds sltiu 5 and 5 table words (wrong count). Removing case 5 (switch(arg1)) or using switch(arg1-1) with cases 0..3 gives a beq chain (3670 / 3825), not a table. Also the target loads arg1 via lbu 0x1F(sp) and does `andi $t6,$a0,0xff; move $a0,$t6` before jal func_8030CEA8; C variants (u8)arg0, arg0&0xFF, and u8 temp all still gave andi into $a0 directly (1760/2100). Next step: find a 4-case-range jump table shape (e.g. a dummy default/ case 0 with `break` placed so the range is 1..4 while still a table), and fix the arg0 cast so the andi goes to $t6 then move to $a0.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796798523.38331,
@@ -33204,7 +33220,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:544d132f757c20a648d24382d8c9b7e1473885d18b5ed6b98dc30a2656587fa6"
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not re-judged this session (saved best 270, 5-label switch). Target: jump table at D_80346608 with exactly 4 entries (sltiu $at,t7,4 after addiu t7,arg0,-1), so switch range 1..4; the saved 5-label version emits sltiu 5. Labels-count trick: 4 labels + default gives beq chain; 5 labels gives 5-entry table. Target blocks emitted with the case value order 1,2,3,4 (lbu D_80348BAD first). Also target keeps v=func_8030CEA8(D_8032AA80) result in $v1 across the switch ('m' kept in v1). Next step: find a source form giving a 4-entry table (e.g. a case with a side-effect-free body that merges with another label, or switch over (u8)(arg0-1) with cases 0..3 plus a default that is not counted), and check the `v < 0x21` guard really is an if (not a switch) by compiling the saved C with compile_patch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796798540.822928,
@@ -33574,7 +33590,7 @@
   "score_after": 686
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Saved best 1575 (rev 2bc4882dd3f365ef5844, ido-7.1 -O2). Next step: match the 4-entry jump table and the lbu/andi order in the case bodies; ido-5.3 gives the right sltiu shape (score 750, via try_compiler).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796799202.2755032,
@@ -33955,7 +33971,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: ending on turn/context allowance. Inherited state: saved best 1575 under ido-7.1 -O2; ido-5.3 try_compiler reported 750 (not verified). Next step: compile the ido-5.3 candidate from the brief and check the sltiu-4 jump table shape.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796800455.055962,
@@ -34355,7 +34371,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Not matched. Saved best 1575 (rev 2bc4882dd3f365ef5844) stays. Findings this session: target is a 4-entry jump table (addiu t8,t7,-1; sltiu $at,$t8,4; min case 1, max case 4, no case 0 label) with arg1 reloaded as u8 from 0x1f(sp); target masks arg0 before the call (andi t6,a0,0xff; move a0,t6); each case does lbu D_..., and v1, andi 0xff, move v1 (ret = (u8)(x & val)). ido-5.3 with 4 cases gives a beq chain (3335). ido-7.1 with 4 cases and default: break gives 3630 (no jump table). Adding case 5 (ido-5.3 on the previous C) gave 750 with sltiu 5 (wrong immediate). Next step: find a switch shape with exactly 4 real cases that still produces the jump table (try arg1 spilled to a u8 local, or `switch (arg1 & 0xFF)` with `case 0:` merged into default), and mask the call argument (u8)arg0 by declaring arg0 as s32 for the call.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796801418.739977,
@@ -41930,6 +41946,14 @@
   "score_after": 4253
  },
  {
+  "function": "raycastTriangle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: stopping for effort budget. The draft's `m2c_initial_frame` union (232 bytes, many view_spXX fields) forces a 0x1A0 frame vs target 0xE8. Replace the union with plain locals (f32 scratch at 0xE8/0xEC/0xF0, a3 at 0xF4) so the frame shrinks. Also remove the `goto __repair_guard_body` and the `(temp_fa0_2 < 0.0f) * 0` return. Current score 14279 (64%) under ido-7.1; best saved 13843. Next step: rewrite the body with plain named f32 locals and compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796821531.4819431,
+  "score_before": 13843,
+  "score_after": 13843
+ },
+ {
   "function": "getBoxEdgeCellSpan",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: stopping for effort budget. The candidate C is garbled (lost newlines, `do { ... } while (0)` wrappers, unreachable/mixed branches, `temp_ft2` read before assignment, and `temp_fa0_3 >= 0` int compare on a float). Its 'D_80255180' undefined error needs `extern f32 D_80255180;` in the shared header or a file-level declaration. Best known: 2388 (saved); the 2783 probe was under ido-5.3. Next step: rewrite cleanly from the target assembly (three branches by sign of arg8 and position of temp_fa0_3 vs arg6/arg5), then try_compiler under ido-5.3 first.",
   "by": "api-claude-haiku-5-5-20",
@@ -42057,7 +42081,7 @@
   "score_after": 483
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used, no compile run on this claim. The draft does not compile as written: at the `(*(u16 *)(...)) spB0` tests (around lines 185 and 194) the `&` is missing, and `(0, *((s16 *)...))` is a comma expression to remove. The loops are a nested do/while with many register-forced temps and a `spBC[...]` index written as a long chain of `& 0xFFu`, which should be simplified to `spBC[0]`. Next step: fix the two `&` operators and the comma expression, compile once, then read the first mismatch and check the frame size (1816-byte function, several f32 spBC/sp locals).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796822131.152268,
@@ -42251,7 +42275,7 @@
   "score_after": 12898
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim; releasing for session effort budget. Compile blockers in the draft: D_80328D34, D_80328D70 and D_80328D90 are used as extern char[] but the compiler reports them undefined; declare them in the shared header (or cast the string-table addresses as (char *)0x80328D34 style). unset_t3 / unset_f16 are read uninitialised in case 12 and must be replaced by the real temporaries (the case-12 tail should use the value read from func_8022B5E0). Structure: loop_15 reads a 2-byte type word, then switch over 0..28 (case 2 returns, default errors); the per-case bitstream reads use func_8022B5E0(sp9C, n) with sp9C advancing by 2 or 4 per read. Next step: fix the three extern declarations and the case-12 temporaries, compile once, then check the first mismatch in the switch dispatch (cases 0,3,4,5,6,7,8,9,10,11 etc. may need dummy cases to get a jump table).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796822485.803482,
@@ -42430,7 +42454,7 @@
   "score_after": 10594
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: no compile this session; session budget nearly used. The draft does not compile (do-while pointer comparisons at lines ~376 and ~833 `var_v0 != &D_80348A4E`, `var_v1_5 != &D_80348956`; undeclared temp_t8_3, temp_t8_4, temp_t8_5 etc.). Target is ~1159 insns vs 702 in the draft: the body is byte-wise unpacking/checksum from D_80348950 into D_80348B50, D_8032AA94, D_8032AAC8 (lbu, shift left 8, or sequences), with a 0x30-byte frame. Next step: rewrite the byte-unpacking as a plain loop over a u8 array (declare the source as u8 array), compare the frame against the asm, then fix the store order before touching registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796822957.176851,
@@ -42557,7 +42581,7 @@
   "score_after": 669
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Not matched. Best is saved_best 9f4b08dae1f31ad62af2 (score 1575, uses case 5 and arg1 & 0xFF). Target (ido-7.1): frame 0x18; sw ra 0x14, sw a0 0x18, sw a1 0x1C; andi t6,a0,0xff; move a0,t6; jal func_8030CEA8; lbu t7,0x1F(sp); a 4-entry jump table at D_803465DC via sltiu 4 on (arg1-1). Tried this claim: (1) switch(arg1) cases 1-4 with no case 5 (rev a846bf, 3825, comparison chain, no jump table); (2) same plus default (rev 736e8d, 3825, unchanged); (3) variant with `default` removed and an extra case 6 (5355, worse); (4) arg1&0xFF, s32 ret, (u8)arg0 cast (3825, no change). Observations: with 4 case labels IDO emits a beq chain; the table only appears with 5 labels (case 5 adds an entry, sltiu 5, which is wrong). The target's entry 5 isn't in the table, so the source probably has a different case structure (maybe a case-0 or one case value folded). Also the target spills a0 with sw a0,0x18(sp) before the and/move, which the candidate lacks. Next step: find a 5-label switch whose table has only 4 slots (for example, cases 1-4 plus a label that shares an existing body or the default); check the sw a0 spill by keeping arg0 live across a second use.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796823647.7924428,
@@ -42566,7 +42590,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:544d132f757c20a648d24382d8c9b7e1473885d18b5ed6b98dc30a2656587fa6"
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "Not matched. Best is rev 2834cba9fdd18a976594 (score 270): 5 labels (cases 1..5, case 5 empty). Remaining diffs: (a) jump table sltiu 5 vs target sltiu 4 (the ROM table at D_80346608 has 4 entries, 0x8030CA68/50/38/80, while ours has 5); (b) the target has `move $v1,$v0` after the call and uses v1 for the `and` operands, while ours uses v0. I did not get past 270 this claim. Tried earlier by others: default instead of case 5 gives a beq chain (2715); 6 labels gives sltiu 6 (270). Next step: the same unsolved 4-entry-table problem as func_8030A010 \u2014 find a way to get IDO's table with exactly 4 slots (it appears when the switch expression is a u8 local loaded from the stack, e.g. `u8 m = arg0;` then switch(m)), then fix the v1 temp by declaring the mask as `s32 m = v;` before the switch, which this variant already does.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796823663.654618,
@@ -43114,7 +43138,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Best stays 1575 under ido-7.1. The ido-5.3 candidate in the brief (score 750) fails to compile as written: D_80348BB2..4 are undeclared in that profile's build, so the extern declarations need checking before judging. Next step: try_compiler with ido-5.3 flags on the brief's C, fix the extern/undefined errors, then compare the jump-table shape (4 cases plus dummy case for the sltiu immediate).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796826674.191539,
@@ -45475,7 +45499,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending on turn allowance). Best stays 1575 at 2bc4882dd3f365ef5844 under ido-7.1. Next step: fix the ido-5.3 candidate's undeclared D_80348BB2..4 (extern declarations are missing in that profile build), then judge with try_compiler on ido-5.3 flags; the jump-table dispatch with 4 cases needs the dummy-case trick from the shared knowledge (add a trailing `case 5: break;`, already in the 5.3 candidate).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796832192.5096729,
@@ -46041,7 +46065,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1b6033da004bb9ad13d535c9ea70baf6bb1849a338287636bc293aa79379193d"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Best 1575 (rev 2bc4882dd3f365ef5844) stands; 65.7%. Key structure: target switch has sltiu $at,$t8,4 (4 case values 1..4), so the dummy `case 5: break;` in the current C is wrong for this build; removing it (compile_variants) gave 5265, so the removal needs the arg1 switch restructured too, not just deleting the label. Also the jtbl_803465CC data differs (linker diagnostic), so the jump table entries must come from the case set matching the target. Target calls func_8030CEA8 with (arg0 & 0xFF) via andi t6 + move a0,t6, and keeps arg0 in a spill at 0x18; ours uses the u8 parameter directly. Untested next step: pass `(u8)(arg0)` through a temp like `u8 t = arg0;` before the call, and rebuild the switch with cases 1-4 plus default only.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796833448.403015,
@@ -53683,6 +53707,14 @@
   "score_after": 4253
  },
  {
+  "function": "raycastTriangle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released on the low effort budget. Main gap is frame: target frame 0xE8 (f32 scratch at 0xE8/0xEC/0xF0, a3 spilled at 0xF4, ra at 0x44) vs the draft's 0x1A0 caused by the 232-byte m2c_initial_frame union with view_spXX fields. Replace the union with plain f32 locals (about 30 floats, reused where the draft reuses slots) so the frame shrinks. Also remove `goto __repair_guard_body` / the label block and the `(temp_fa0_2 < 0.0f) * 0` oddity (should be `return 0;`), and `.0f` in `== .0f` must be `0.0f`. Next step: rewrite the function with plain locals, compile, and fix the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849345.060728,
+  "score_before": 13843,
+  "score_after": 13843
+ },
+ {
   "function": "getBoxEdgeCellSpan",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released on the low effort budget. Current saved C (candidate d8a7c24e) is a broken m2c draft (text is mangled: several statements run together on one line, `sp0 = temp_ft2;` uses an uninitialised temp, `if (temp_fa0_3 >= 0)` compares a float with an int, `goto`-free but a broken else-if chain, and `D_80255180` is referenced but undeclared in the header of the other revision). Profile probe: under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 2783 (ido-7.1 own profile 4963). Structure: a 2-axis clip of a segment (arg3..arg8 = endpoints, arg6/arg5 = bounds, arg11/arg12 = scale factors) writing three s16 outputs arg0 (*arg0 = clipped start, -1 for none), arg1 (end), arg2 (flag). Rewrite it cleanly from the target: 3 branches on the sign of (arg8*arg3+arg7) relative to arg6 and arg5, with a 0.5-round-to-nearest helper pattern ((x>=0)? x+0.5 : x-0.5) repeated. Next step: rebuild with clean if/else from the target asm, then match the frame size (0x... ) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -53806,7 +53838,7 @@
   "score_after": 483
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked, with no new compile, because the session's effort budget is nearly used. The draft has syntax errors that stop it compiling: at `(*(u16 *)(...)) spB0` (about lines 185 and 194) the `&` operator is missing. The `(0, *((s16 *)...))` comma expression in the func_80213020 call should be removed. The spBC index expression `((((0 & 0xFF)...)))` is noise and should be `spBC[0]`. The loops are nested do/while with many register-forced temps, so a clean rewrite from the target assembly is needed. Next step: fix the two `&` operators and the comma expression, compile once for a baseline, then check the frame (target 0x1816-byte function) against the candidate.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796849540.68714,
@@ -54009,7 +54041,7 @@
   "score_after": 12808
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget low); releasing unworked. Compile blockers: D_80328D34, D_80328D70, D_80328D90 are undefined as extern char[] (declare them in the shared header or cast the addresses). unset_t3 and unset_f16 are read uninitialised in case 12 and must be the real temporaries. The ido-5.3 profile trial scored 19609 (vs 19708 under ido-7.1). Next step: fix the compile errors, then work the switch on the record type (cases 0..28) against the target jump table.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796849948.1504629,
@@ -54181,7 +54213,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:968f1b417a04fc2804068a56d726cb68fce8dc2aeb0a3fb28e04abb10849b7b8"
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low-effort budget). Saved draft does not compile: do-while loops compare pointers with != (cfe error at the `while (var_v0 != &D_80348A4E)` and `while (var_v1_5 != &D_80348956)` lines; cast both sides to (s32) or use u32 compare), and temp_t8_3/4/5 etc. are used without declaration consistency. Target is ~1159 insns vs ~702 in the draft: it is a byte-wise checksum/unpack of a header at D_80348950 followed by many shifted-OR table writes. Next step: fix the compile errors first (declare the temps, compare pointers as u32), then compare the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796850221.2535942,
@@ -54311,7 +54343,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8d127b1c7657174c0dae6fdc05a44ec8e1c7a8e9fc47a832faea7013412d03e9"
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Not matched. Tried this claim (all judged on the function's profile): plain switch(arg1) with cases 1-4 and ret as u8 (rev a846bf, 3825: compiler builds a comparison chain, not the jump table; the target has the andi/move a0 prologue and lbu arg1 from 0x1F(sp) feeding addiu t8,t7,-1; sltiu 4; beqz; sll; lui D_803465DC; lw; jr). Adding case 5 (rev e8b8b9b, 1760) gives the jump-table but a 5-word table, so the ROM's 4-word table (A088, A070, A058, A0A0) is not matched; the linked data differs by 0x8 bytes. Also 'switch (arg1 & 0xFF)' with case 1-5 and default (saved 9f4b, 1575) is the best. Next step: the 4-entry table implies exactly 4 case labels with values 1..4 and no default case that changes the range; try `switch (arg1)` with cases 1-4 PLUS a `default: break;` (default may be emitted outside the table range) and check the sltiu immediate; also keep arg1 live across the call so it spills to 0x1C and reloads via lbu from 0x1F(sp) (make arg1 a u8 used after the call).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796850471.9633112,
@@ -54320,7 +54352,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:544d132f757c20a648d24382d8c9b7e1473885d18b5ed6b98dc30a2656587fa6"
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; session context nearly used. Same jump-table issue as func_8030A010/saved notes: target jump table at D_80346608 has 4 entries (sltiu 4 after addiu -1), saved 5-label version emits sltiu 5. Next step: try 4 labels (cases 1-4) with the dispatch on arg0 and an explicit default that changes nothing, then check sltiu immediate; also the v1-vs-v0 operand register ordering (move $v1,$v0 after the call). Note: the saved-best source references D_80348BAD etc. without the extern-array form; the compile error output is from a non-extern draft.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796850476.7103329,
@@ -58802,6 +58834,14 @@
   "score_after": 4253
  },
  {
+  "function": "raycastTriangle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Reviewed target (425 asm lines, 1604 bytes, frame 0xE8). Saved best 2229c5e1da9a scores 13843 and still uses the 232-byte m2c_initial_frame union, which forces a 0x1A0 frame. The function is a large float-heavy routine (segment overlap test, then divide/normalise, then 1-3 helper calls). Next step: rewrite with plain f32 locals (about 30 floats, reused where lifetimes allow) instead of the union, remove the goto __repair_guard_body and the (temp_fa0_2 < 0.0f) * 0 return. Then fix the frame size to 0xE8 before touching registers. Not compiled in this session.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796865687.000659,
+  "score_before": 13843,
+  "score_after": 13843
+ },
+ {
   "function": "getBoxEdgeCellSpan",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: low effort budget this session. The saved C is a broken m2c draft (it does not compile: the `sp0 = temp_ft2;` line uses an undefined temp, the `if (temp_fa0_3 >= 0)` compares float to int, several statements run together, and `D_80255180` is undeclared). Rewrite from the assembly with clean if/else chains and a plain f32 temp set. Then compile and fix the frame and register differences. Not compiled in this session.",
   "by": "api-claude-haiku-5-5-20",
@@ -58914,7 +58954,7 @@
   "score_after": 483
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The saved candidate (score 12211) is the m2c draft and does not build: syntax errors at the `(*(u16 *)(...)) spB0` tests (around lines 185 and 194; the `&` is missing), and `(0, *((s16 *)...))` is a comma expression to remove. The spBC index expression is a nonsense chain of `& 0xFFu`; replace it with spBC[0]. The loops are nested do/while with register-forced temps and a stray `do { ... } while (0)` around func_80218C74. Next step: fix the syntax errors and the spBC index, compile once, then read the frame and register lines in the diff. The stack layout and loop structure should be rebuilt from the target's assembly.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796866019.002712,
@@ -59102,7 +59142,7 @@
   "score_after": 12808
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; the saved draft (score 19708) is a messy m2c draft, not near a match. Target frame is addiu $sp,-0xb8 vs candidate -0x108, so the locals are far too many. Structure is a parse loop over a 2-entry table (arg0), a call to func_80223B30 with magic 0x53435054, then a switch over 29 cases reading fields via func_8022B5E0(ptr, size). Several draft variables (unset_t3, unset_f16, D_80328D34/D70/D90 extern char[]) are placeholders and need real temps and declarations before it compiles cleanly. Next step: rewrite from the assembly with a small set of locals (sp9C cursor, sp94 value, s3 offset, s6 limit, s1 dest pointer) and check the frame size first, then fix the switch with a jump table.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796866520.6834939,
@@ -59264,7 +59304,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:968f1b417a04fc2804068a56d726cb68fce8dc2aeb0a3fb28e04abb10849b7b8"
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: low-effort session, no compile made. The saved draft does not compile: do-while/while loop conditions compare pointers with != (cfe \"Unacceptable operand of ==\" at the `var_v0 != &D_80348A4E` and `var_v1_5 != &D_80348956` loops; cast both sides to s32 or use u32), and temp_t8_3/4/5, temp_t3_3, temp_t9_2 etc. are used without declarations in the draft's shape. Target is ~1159 insns vs ~700 in the draft: the body is byte-wise unpacking/checksum over D_80348950.. with shifts and ORs (the draft's `temp << 8 | byte` pattern). Next step: first make the draft compile (fix the pointer compares and declare the temps), then compare the instruction count and loop structure against the target before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796866908.753637,
@@ -59396,7 +59436,7 @@
   "score_after": 177
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Compiled 9f4b08da once: score 1575 (saved best). First mismatch: target does andi $t6,$a0,0xff then move $a0,$t6 before jal func_8030CEA8; ours does andi $a0,$a0,0xff in place and drops the move. Local masked_value_reuse variant (u8 temp = (u8)ret) gave no change. Also the jump table: ROM D_803465DC holds 4 entries (0x803 0A088/0A070/0A058/0A0A0 pattern) while ours emits a 5-entry table, so case 5 (empty) is what yields the jump table but adds an entry. Next step: write the arg0 masking as a separate local `u8 t = arg0;` passed as `func_8030CEA8(t)` so IDO allocates t6 for the masked value, then tune the arg1 dispatch (lbu from 0x1F(sp)) with the same case-5 trick.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796867392.105696,
@@ -59405,7 +59445,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:544d132f757c20a648d24382d8c9b7e1473885d18b5ed6b98dc30a2656587fa6"
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "Compiled 30a3cbfc once: score 270 (best). Remaining: (a) jump table sltiu 5 vs target sltiu 4 (ROM D_80346608 has 4 entries 0x8030CA68/50/38/80; ours 5 entries because of case 5); (b) target does move $v1,$v0 after the call and uses v1 for the and operands. Local signedness variant (u32 v) scored 470, worse. Next step: keep 5 labels for the table, but make the call result copied into a second temp (s32 m = func_8030CEA8(...)) so IDO emits the move into v1; or try cases 1-4 plus `default: break;` to see if the table shape changes. Note: the target's arg0 dispatch byte is loaded from 0x1B(sp) (lbu), i.e. arg0 is a u8 spilled to the stack.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796867407.43251,
@@ -63319,6 +63359,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6a34751147a375a61f0add5fd79a9c84f6378794422809337eb9e6eb57734e3"
  },
  {
+  "function": "raycastTriangle",
+  "text": "Not matched. Score 13843 (65.4%), frame 0x1a0 vs target 0xe8. Root cause: the 232-byte m2c_initial_frame union forces the huge frame, and the loads/stores take wrong slots as a result. Target also reads the s16 vertex fields directly via lhu/lh at 0x106/0x10a (stack-resident shorts, not f32). Next step: replace the union with ~30 plain f32 locals (reused across the two blocks) and make the s16 reads plain temps, then compile and tune the register order. Not attempted this session (low effort budget).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876997.057547,
+  "score_before": 13871,
+  "score_after": 13843,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
+ },
+ {
   "function": "getBoxEdgeCellSpan",
   "text": "Not matched. Compiles now at revision d39fd55dcb267424286c (score 945, 97.6%): removed the stray `sp0 = temp_ft2;` line that referenced an undefined temp. Remaining gap: frame 0x50 vs target 0x18 (the target has almost no stack locals; the only spills are a3 at 0x24 and the f32 temps), so the unused/extra locals (sp0, arg12_late, the many temp_* f32s) are the stack-size source. Removing arg12_late gives a compile error (it is still used in one branch: replacing it with arg12 scored 1647, worse). Next step: drop the `sp0` locals by rewriting the two `sp0 = ...; var_fv0 = sp0 - 0.5f` branches as inline expressions, and remove the extra declarations, then check the frame is 0x18 before tuning registers.\nRemoved the sp0 = temp_ft2 line; removed arg12_late (compile error) and replaced its use with arg12 (score 1647, worse).\nCompiles at 945 (97.6%); frame 0x50 vs target 0x18.",
   "by": "api-claude-haiku-5-5-20",
@@ -63435,7 +63484,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:74e68fd4d8e88c89e0678370e92c458460629e1385f0c3016874a6eeab5e19f0"
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. Start by fixing the draft's syntax errors: lines ~185 and ~194 `(*(u16 *)(...)) spB0` need `&`, and the `(0, *((s16 *)...))` comma expression in the func_80213020 call should be just `*((s16 *)...)`. The spBC index chain of `& 0xFFu` should be replaced by a plain index (spBC[0]). Then compile once to get a real score and first mismatch. Next step: compile the repaired draft and check the frame size against the target prologue first.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796877188.544926,
@@ -63650,7 +63699,7 @@
   "score_after": 12808
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; session effort budget is low. Target is 722 asm lines with frame addiu $sp,-0xb8 while the saved C uses ~0x108 of locals, so the m2c draft's local set is far too large. Structure: parse loop over a 2-entry s32* table (arg0) comparing arg1 to halfword at +8; then func_80223840(func_80234880(arg1,2)) and func_80223B30 with magic 0x53435054; then a 29-case switch on a halfword read via func_8022B5E0. Compile blockers: D_80328D34, D_80328D70, D_80328D90 must be declared (or addresses cast). unset_t3/unset_f16 in case 12 are read uninitialised and must be real temporaries. Next step: rewrite from the asm with a much smaller local set (only sp7E, spB0, spA4, sp9C, sp94 and loop vars), then fix the frame size first, using the ido-5.3 profile (score 19609) as the start.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796877619.315318,
@@ -63854,7 +63903,7 @@
   "score_after": 10594
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: low-effort session, no compile made. The saved draft (candidate 55d9871bff7267cafaf9, score 114718) does not compile. Fix first: the do-while / loop conditions compare pointers with != (cfe \"Unacceptable operand of ==\" at `} while (var_v0 != &D_80348A4E);` and `} while (var_v1_5 != &D_80348956);`). Cast both sides to (s32) or use u32. Then temp_t8_3/4/5, temp_t3_3, temp_t9_2 etc. are used without consistent declarations. The body is a long run of byte-shuffle assignments (`x = (x << 8) | D_...`) on globals, so expect many repeated expression patterns. Next step: make the draft compile with a clean pointer compare, then compile_and_diff to get the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796877920.7073212,
@@ -64051,7 +64100,7 @@
   "score_after": 10647
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Not matched. Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 150 (96.7%), only diff is sltiu $at,$t8,4 (target) vs 5 (ours). Source: extern u8 D_80348BAD[], D_80348BAE[], D_80348BAF[], D_80348BB0[] (all u8[]); extern s32 func_8030CEA8(u8); u8 func_8030A010(u8 arg0, u8 arg1) { s32 val = func_8030CEA8(arg0); s32 ret = 0; switch (arg1) { case 1: ret = (u8)(D_80348BAD[0] & val); break; case 2: ret = (u8)(D_80348BAE[0] & val); break; case 3: ret = (u8)(D_80348BAF[0] & val); break; case 4: ret = (u8)(D_80348BB0[0] & val); break; case 5: break; } return (u8) ret; }. The per-case (u8) cast gives the target's and/andi/move pattern. Under 7.1 (the function's own profile) the best is 1575, so the 5.3 result is the one to chase. Findings: the target jump table has exactly 4 entries (sltiu 4), but with 4 case labels ido-5.3 emits a compare chain and with a 5th label (case 5 or default) it emits a 5-entry table. Removing case 5 and adding default both give chains (2750). Next step: find a way to get a 4-entry jump table with the same register shape, e.g. a 4-case switch where the cast or ret type changes the label count, or a switch on (arg1 - 1) with case 0..3 and the other range shift. Also: the 7.1 version has the arg0 andi/move a0 prologue; apply the (u8) cast on the func_8030CEA8 argument.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796878534.63988,
@@ -64060,7 +64109,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:544d132f757c20a648d24382d8c9b7e1473885d18b5ed6b98dc30a2656587fa6"
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context nearly used). Same switch shape as func_8030A010: target jump table has 4 entries (sltiu 4 after addiu -1), and a 5-label switch gives sltiu 5. Use the ido-5.3 form that gave 150 on func_8030A010 (per-case (u8) casts on s32 temps, return (u8) ret) as the starting point, and check the table size first. Next step: compile the 5.3 variant of this switch and look at whether the switch-on-arg0 with 4 labels gives the table.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1796878541.665107,
@@ -71864,7 +71913,7 @@
   "score_after": 483
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). The saved candidate (score 12211) is the raw m2c draft and does not build: the `(*(u16 *)(...)) spB0` tests need `&` on the operand, the `(0, *((s16 *)...))` comma expression in the func_80213020 call should be just `*((s16 *)...)`, and the spBC index is a nonsense chain of `& 0xFFu`, to be replaced by spBC[0]. Next step: fix those three syntax problems and the duplicated declarations, compile once, then read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797013697.918464,
@@ -71961,7 +72010,7 @@
   "score_after": 5034
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this claim. Target is ~722 asm lines, frame addiu $sp,-0xb8. Saved m2c-style draft (score 19708) declares far too many locals (frame ~0x108), so the stack layout is wrong from the start. Structure: parse loop over a 2-entry s32* table at arg0 comparing arg1 to halfword at +8 (sentinel arg0==-8 early exit); second loop finds a zero s32 slot; then func_80223840(func_80234880(arg1,2)); func_80223B30 with magic 0x53435054; then a loop reading fields via func_8022B5E0 and a switch over ~29 cases. Next step: rewrite the top of the function (parse loops) first with a minimal local set, match the prologue/frame size (-0xb8) before touching the switch body.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797013888.753501,
@@ -77981,7 +78030,7 @@
   "score_after": 483
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used; no compile). The saved candidate (12211) is the raw m2c draft and does not build: lines with `(*(u16 *)(...)) spB0` need `&` on the operand, the `(0, *((s16 *)...))` comma expression in the func_80213020 call should be just `*((s16 *)...)`, and the spBC index chain of `& 0xFFu` should be replaced by a plain spBC[0] store. Next step: fix those syntax errors, rewrite the loops with the M2C_FIELD style, then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797034106.813897,
@@ -78092,7 +78141,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8bbcd0be15aba938ee6de3cf662f7f189d211625831cb859aea969bd1386cc0"
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim; session effort budget is low. Reviewed saved m2c draft (rev a0af3729...). It is far from the target: it declares ~40 locals and a 28-case switch over a per-entry record parser, so the frame and register assignment are wrong from the start (target frame addiu $sp,-0xb8, ~722 asm lines). Structure: arg0 is a 2-entry s32* table (sentinel -8 early exit), loop compares arg1 to halfword at +8 of each entry; then func_80223840(func_80234880(arg1,2)) -> func_80223B30(..., 0x53435054 magic) -> func_802F9538 alloc; then a loop over temp_s7 records of 0x24 bytes, each reading a type code via func_8022B5E0 and dispatching a switch with cases 0..28 (default error print D_80328D70). Suggested next step: rebuild from the assembly with a clean hand-written C skeleton (only the parse loop and the first switch case first), instead of tuning the draft; the cases that use multiple var_s1 cursors likely need the explicit do/while forms already in the draft.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797034315.811616,
@@ -81426,7 +81475,7 @@
   "score_after": 483
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved candidate (12211) is raw m2c and does not build: the (*(u16 *)(...)) spB0 tests need & on the operand, the (0, *((s16 *)...)) comma in the func_80213020 call should be just *((s16 *)...), and the spBC index is a nonsense chain of & 0xFFu that should be spBC[0]. Next step: fix those three build errors, compile once, then match the frame size.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797041796.964864,
@@ -81531,7 +81580,7 @@
   "score_after": 12808
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed, not worked on: ending the session on effort budget, no compile this claim. The target is about 722 asm lines with frame addiu $sp,-0xb8. The saved draft (score 19708) declares too many locals, so the frame is wrong from the start. Next step: write a clean parser for the 2-entry s32* table (the sentinel check on arg0==-8 and the halfword compare at +8), then compile once and fix the frame size before the 28-case switch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797042022.204167,
@@ -82352,7 +82401,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97a3ed195f01ad9bcee41dcee94b66c660ec9201c369efe82e9cf9ef7ee09c92"
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session allowance nearly used. Saved candidate 12211 is raw m2c and does not build. Fix before scoring: (a) (*(u16 *)(...)) spB0/spB4 tests need & on operand; (b) the (0, *((s16 *)...)) comma inside the func_80213020 call should be *((s16 *)...); (c) spBC index is an & 0xFFu chain of 0 \u2014 use spBC[0]; (d) remove the \"register\" storage classes and the do{}while(0) wrappers; (e) the early-return NULL check uses func_80231A24 with sUvTerraGetSphNotDefinedMsg. Next step: make it build, then check frame size (target prologue) and the func_80218D34 call args order (spBC[3], spBC[2], spBC[0], spBC[1]).",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797043478.575666,
@@ -82448,7 +82497,7 @@
   "score_after": 8881
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session; no compile on this claim. Saved best 19708 (own profile); ido-5.3 gives 19489. Draft declares too many locals and a 28-case switch over a per-entry parser, so frame and registers are wrong from the start (target frame addiu $sp,-0xb8, ~722 asm lines). Next step: rewrite as a clean parser: arg0 is a 2-entry s32* table with sentinel checks (arg0==-8, entry==0), read helper func_8022B5E0(ptr,size) advances sp9C; keep only the locals the target needs (sp9C cursor, sp94 value, spB0 handle, spA4) and write each case as a plain block so the frame shrinks to 0xB8.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797043600.7927701,
@@ -83194,7 +83243,7 @@
   "score_after": 20
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending on turn budget. Best 1575 at rev 2bc4882dd3f365ef5844 (ido-7.1). Next step: remove the dummy case 5 and restructure so the switch emits 4 cases (sltiu 4); the ido-5.3 profile needs the D_80348BB2..4 externs declared (they are undefined in that build). The 750 ido-5.3 source in the record is the starting point for try_compiler.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797074267.545011,
@@ -87059,6 +87108,14 @@
   "score_after": 4100
  },
  {
+  "function": "raycastTriangle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); releasing so it is not held. Prior handoffs agree: saved best 2229c5e1da9a (13843) uses the 232-byte m2c union, which forces a 0x1A0 frame vs target 0xE8. Next step: replace the union with about 30 plain f32 locals reused across the two blocks, read the s16 vertex fields directly (lh at 0x106/0x10a per prior note), then compile and check the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080014.0485198,
+  "score_before": 13843,
+  "score_after": 13843
+ },
+ {
   "function": "updateStageAnnouncer",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no successful compile on this claim. The saved candidate bda0e0a522afd84a9261 is m2c draft with undeclared/unset locals (unset_f0, sp144/sp148/sp14C used as call args), a goto into a nested block (loop_24), and M2C_FIELD macros that are not in the shared header, so it does not compile. Target: 1880 bytes, frame 0x170, s0-s6 and f20/f22 saved, a 0x6FB8-byte object list loop that calls a vtable slot 0x8C via 0x1A0, and a 0x6A0-stride loop ending at 0x3500. Several calls use D_8032ABF4/F8/FC/AC38 global flags. Next step: rewrite the whole function from the assembly with plain struct-offset casts (no M2C_FIELD), declare every local, and restructure the two loops with real for/while constructs before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -87248,7 +87305,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:968f1b417a04fc2804068a56d726cb68fce8dc2aeb0a3fb28e04abb10849b7b8"
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; releasing at low effort. Saved draft 55d9871bff7267cafaf9 does not compile: var_v0 / var_v1_5 pointer != loop conditions are already partly cast, but many temp_* variables (temp_t8_3, temp_t3_3, temp_t9_2, temp_t8_13, temp_t1_12, etc.) are used without declarations, and the byte-wise checksum/init block is an m2c artifact. The function is a 0x200-byte table copy plus checksum that writes many D_8034xxxx bytes; a clean rewrite (loops over D_80348950 with explicit u8 reads and shifts into D_8032AA94..D_8032AAF0) is needed before any register tuning. Next step: declare all temps as s32 / u8 / s16 and rewrite the 4-byte shift-or groups as one helper-free expression per destination, then compile_and_diff and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797080271.361269,
@@ -87298,7 +87355,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8d127b1c7657174c0dae6fdc05a44ec8e1c7a8e9fc47a832faea7013412d03e9"
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Not matched under the project profile (ido-7.1 best 1575, from candidate 9f4b08dae1f31ad62af2). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the 5-case source scored 150 with only `sltiu $at,$t8,4` (target) vs 5 (ours): the target has a 4-entry jump table (jr $t8 with addiu t8,t7,-1 / sltiu t8,4), while ours emits 5 entries. Tried this session: dropping the `case 5: break;` label under ido-7.1 (candidate 1bbea709b3ecfdb7404d) gave score 4790, a beq-chain instead of a jump table, so it is worse. Next step: under ido-5.3, keep the 4 real cases and see whether the `andi $t6,$a0,0xff; move $a0,$t6` before the jal to func_8030CEA8 can be produced by a `(u8) arg0` temp passed to the call (the candidate has andi in place). Do not add dummy cases to the ido-7.1 build; that proposal (#51539607566) is for the 4-case beq chain, and here the target already has 4 cases in a jump table.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797080388.4248729,
@@ -87307,7 +87364,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:544d132f757c20a648d24382d8c9b7e1473885d18b5ed6b98dc30a2656587fa6"
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not worked further this session (effort budget). Same switch shape as func_8030A010: the target's jump table has 4 entries (addiu -1, sltiu 4) while the 5-label switch here emits sltiu 5. Saved best 270 (candidate 30a3cbfc0c8d08654123). Next step: compare with func_8030A010's ido-5.3 result (150, 5 labels but only the sltiu immediate differs there), then check whether the target's `move $v1,$v0` after the call needs the call result in a second temp before the `&=`. Do not add more dummy cases; the jump table already comes from case values 1..4 in the ROM.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797080394.923997,
@@ -87644,7 +87701,7 @@
   "score_after": 20
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Not matched. Best stays 1575 (rev 2bc4882dd3f365ef5844, dummy case 5 + default). Target: arg1 loaded from stack (lbu 0x1F), addiu -1, sltiu $at,4, jump table with 5 ROM entries (9fd0,9fb8,9fa0,9fe8,a088 at jtbl_803465CC) with default path zeroing v1 at function start. Without a dummy case, IDO emits a beq chain (score 5265); removing case 5 but keeping default and switch(arg1) also gave 5265; switch(arg1) with default gave 1745 (jtbl data mismatch). Next step: find a switch shape where min case=1 and jump table has 5 entries (try case 0 label plus cases 1..4 with switch on arg1 as u8 and a default that does not write v1, or restructure with an explicit table-like form), then compare the jtbl diagnostic.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797080949.708261,
@@ -88290,7 +88347,7 @@
   "score_after": 20
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget nearly used). Inherited state: best 1575 under ido-7.1 at rev 2bc4882dd3f365ef5844; ido-5.3 profile gives 750 with the D_80348BB* externs declared. Next step: under ido-7.1, drop the dummy case 5 and restructure so the switch emits a 4-entry jump table (sltiu 4), per the handoff.",
   "by": "api-claude-haiku-5-5-20",
   "created_at": 1797081955.5633001,
@@ -93685,7 +93742,7 @@
   "score_after": 8916
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Profile probe: this saved C scores 750 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797105241.0635378,
@@ -93693,7 +93750,7 @@
   "score_after": 750
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Profile probe: this saved C scores 150 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797105242.841399,
@@ -94480,7 +94537,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33686551733448bde87a8240fefc4d92eaf1a50489039f70ed7658d6655796a8"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 555 with extern u8 D_80348BB4[] (not s8), case 1..4 plus `case 0: default: break;`, ret as u8 (no case 5). Target needs a 4-entry jump table (addiu t8,a,-1; sltiu 4; jtbl_803465CC), but the variant with case 0 emits sltiu 5 and dropping case 0 gives a compare chain (3330). Next step: find a source shape that makes IDO use arg1-1 with range 4, e.g. switch on (arg1-1) or make ret the s32 accumulator with final (u8) cast.",
   "by": "claude-haiku-61",
   "created_at": 1797178529.012189,
@@ -95004,7 +95061,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33686551733448bde87a8240fefc4d92eaf1a50489039f70ed7658d6655796a8"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "claude-haiku-5-5 session: no match. Under ido-5.3 -O2 the 0..4 switch with `case 0: default:` is best (555). Target jump table is 4 entries indexed by arg1-1: `addiu t8,t7,-1; sltiu $at,t8,4; sll; lui jtbl_803465CC`. Tried: cases 1..4 + default with switch(arg1) (if-chain, 3335); saved candidate recompiled under function profile (3025, the `andi $t6,$a0,0xff` / `move $a0,$t6` prologue differs). Jump-table data also differs from ROM (ROM 80309fd0,80309fb8,80309fa0,80309fe8,...). Next step: find a spelling where IDO emits a 4-entry table at base 1 (the table ROM words point at 0x80309FA0..0x80309FE8 which suggests the case bodies are in a different order than cases 1..4 in source).",
   "by": "claude-haiku-60",
   "created_at": 1797180668.084063,
@@ -102276,6 +102333,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6a34751147a375a61f0add5fd79a9c84f6378794422809337eb9e6eb57734e3"
  },
  {
+  "function": "raycastTriangle",
+  "text": "Not matched. Tried a plain-f32-locals stub (no control flow yet): compiled at 39772, far worse than saved best 13254 (rev 4df5059341dee8eb720d). A stub cannot be judged; the body (~400 insns: segment overlap test, normalise, call to func_80234C78/func_80234D30, then func_80215578/func_802156FC/func_80215880 helpers) must be written out first. Next step: call get_candidate(base=\"saved_best\") to restore 13254, then replace the 232-byte union with plain f32 locals while keeping the full control flow, and aim for target frame 0xE8 (sw $ra at 0x44, args spilled at 0xe8..0xf4).\nplain f32 locals stub without control flow\nscored 39772, worse than saved best 13254",
+  "by": "claude-haiku-61",
+  "created_at": 1797288534.204138,
+  "score_before": 13843,
+  "score_after": 13843,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
+ },
+ {
   "function": "getBoxEdgeCellSpan",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so it isn't held. The inherited draft is syntactically broken (stray `sp0 = temp_ft2;` with temp_ft2 undeclared, unbalanced braces, `arg12_late` used before a clean definition, and a `do{}while(0)` wrapper). Saved best d39fd55dcb267424286c compiles at 945 with frame 0x50 vs target 0x18. Next step: rewrite cleanly with no wrappers, declare all temporaries once, compile once, then fix the stack frame size first.",
   "by": "claude-haiku-61",
@@ -102390,7 +102456,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f8167bbc64d92448566b2f9aa967016ad03ec96896e11bfc174cee052b0a7761"
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "Released early: the current revision does not compile (cfe syntax errors near line 232, inner do/while brace imbalance I introduced), so further compiles cannot get closer until the loop nest is rebuilt. Saved best (12211) also does not build (spBC index, (0, ...) comma, temp_fv0_2 used before assignment). Target: 454 insns, frame 0x130, saves ra/fp/s7..s1 at 0x9c..0x7c. Next step: write a brace-checked skeleton of the three nested loops from the target assembly, compile it, then fill bodies.",
   "by": "claude-haiku-61",
   "created_at": 1797289629.6548328,
@@ -102644,7 +102710,7 @@
   "score_after": 11287
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The m2c draft is structurally wrong: it declares about 40 locals and a 28-case switch, so the frame and register assignment are off from the start (target frame addiu $sp,-0xb8, about 722 asm lines). Known problems: unset_t3 and unset_f16 are read before any write; the case 12 and 13 bodies are not straight-line. Next step: rewrite from the assembly as a clean per-entry record parser. arg0 is a 2-entry s32 table, and each entry is walked with a 0x24-byte stride. Check the case jump table in get_assembly before writing the switch. Saved best 19708 (own profile) and 19159 (ido-5.3 -O2) are from the draft and do not reflect the target structure.",
   "by": "claude-haiku-61",
   "created_at": 1797295291.0913448,
@@ -102811,7 +102877,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:968f1b417a04fc2804068a56d726cb68fce8dc2aeb0a3fb28e04abb10849b7b8"
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released at low effort without a rewrite. The saved m2c draft (rev ed06e3312da5f39bf224) does not compile: the do/while loop conditions compare pointers with != (cfe \"Unacceptable operand of ==\" at the var_v0 and var_v1_5 loops). Cast both sides to s32 or use u32. Many temp_* variables are used without declarations. The draft also has junk like `*var_v0_2 = ...` repeated stores and `do { } while (0)` wrappers, so it is not a usable structure. Likely structure, unverified: memset(&D_80348950, 0, 0x200) via func_80230C78; a checksum loop over 0x52..0x4E; compare of D_80348A4C/4D/4E against 0x6C/0x68/checksum, which on mismatch calls func_8030BF18, func_8030BEE8, clears fields and returns 0; otherwise byte-packing of D_80348950+ bytes into 32-bit fields (shift-left-8 then OR the next byte) and a switch-like if-chain on D_80348B50+0x51 setting D_8032AA88 and +0x6C. Next step: rewrite from get_assembly by blocks (memset, checksum loop, packing, if-chain), compile each block separately, and fix the pointer compares first.",
   "by": "claude-haiku-61",
   "created_at": 1797297139.508158,
@@ -102844,7 +102910,7 @@
   "score_after": 54459
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler, not saved), best is score 350 with: `u8 func_8030A010(u8 arg0, u8 arg1) { s32 val = func_8030CEA8(arg0); u8 ret = 0; switch (arg1) { case 1: ret = (u8)(D_80348BAD[0] & val); break; case 2: ...BAE...; case 3: ...BAF...; case 4: ...BB0...; case 5: break; } return ret; }`. It gives the jump-table shape; the only remaining rows are `sltiu $at,$t8,5` (target 4) and `move $v0,$v1` (target `andi $v0,$v1,0xff`) at return. Tried and worse: 4 cases with no case 5 (3335, no table); `default: break` instead of case 5 (3335); `return (u8) ret` with s32 ret plus case 5 (2575); s32 ret with 5 cases and u8 casts (2750, no table). Next step: find a way to get a 4-entry table (range 1..4) without the extra case, e.g. a case-5 body that is not a break, or a volatile/shared return path, then try the `andi` return cast.",
   "by": "claude-haiku-61",
   "created_at": 1797297484.776267,
@@ -102975,7 +103041,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b1ee73b422402772c22fac29c63407076d9d6d0c3a6d9ccb90c244135870e8fe"
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "Not matched this session. Current 5-case switch form scores 2715 (worse than saved 270); the target does addiu t7,t6,-1 then sltiu 4 (a 4-entry jump table, cases 1..4 with no default case in the table), and the candidate emits if-chains (beq per case) instead of a jump table. Saved best 270 (candidate 30a3cbfc0c8d) is the start. Next step: write the switch as a 4-case switch on (arg0 - 1) with the same per-case body, as the func_8030A010 ido-5.3 form that scored 150 suggests, and compare the jump table size.",
   "by": "claude-haiku-61",
   "created_at": 1797299041.727625,
@@ -103081,7 +103147,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0291f08889736957edf48a1e2451d616d8af17aa3eeaa90badb31795abbe5bfc"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Saved best 1575 (ido-7.1) still best. This session: the jump-table shape is reached with the 4-case switch on arg1 (`ret = D_x & val` with u8 ret, `return ret;`) and no case 5 (score 3630 with default: break; 2930 with case 5 + default). Target does `andi $t6,a0,0xff; move a0,t6` before the call (arg0 cast), keeps ret in $v1 (`move $v1,$zero`), and its table has 4 entries (sltiu 4). Ours still uses sltiu 5 when case 5 is present and differs in register and branch order when absent. Next step: start from the 1575 saved C; try the cast form `func_8030CEA8((u8)arg0)` in a separate statement and the `and`/`andi` pairing before storing to ret.",
   "by": "claude-haiku-61",
   "created_at": 1797329061.057873,
@@ -103186,7 +103252,7 @@
   "score_after": 180
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; the handoff's ido-5.3 candidate (555) was not recompiled. Saved best 1575 stands. Next step: compile the ido-5.3 candidate with try_compiler, and try a 4-entry switch on arg1-1 to match the sltiu 4 jump table.",
   "by": "claude-haiku-61",
   "created_at": 1797331047.186907,
@@ -105868,7 +105934,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0c9d90bacb2d40a9473d5f6741370cdb1917d781bcb4f812dcc18281b352c341"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "claude-haiku-61, this session: no match. Under ido-7.1 (own profile): switch on (arg1-1) with s32 ret -> 5025 (if-chain, no jump table); switch on arg1 cases 1..4 with (u8)arg0 call cast and u8 ret -> 3630 (still if-chain). Handoff's ido-5.3 candidate recompiled -> 5245, not a match. Target's jtbl has 4 entries with range check `addiu t8,t7,-1; sltiu at,t8,4`, but these 4-case switches compile to beq chains. Saved best 1575 stands. Next step: try a switch with an explicit jump-table-triggering shape (e.g. extra dense case 0 folded to default) or accept as blocked on compiler lowering.",
   "by": "claude-haiku-61",
   "created_at": 1797367805.658749,
@@ -109994,6 +110060,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6a34751147a375a61f0add5fd79a9c84f6378794422809337eb9e6eb57734e3"
  },
  {
+  "function": "raycastTriangle",
+  "text": "claude-haiku-61: One compile (99968806c984c344048f, 13274, worse than saved best 13254). Target frame is 0xe8, candidate 0x1a0: the m2c union is the cause. Not attempted further this run. Next step: restore saved best via get_candidate(base=\"saved_best\"), replace the 232-byte union with about 30 plain f32 locals reused across the two blocks, read the s16 vertex fields directly, and compile once to confirm the frame reads 0xe8 before changing control flow.\nreturn 0 in place of (temp_fa0_2 < 0.0f)*0 in the guard block; the rest of the m2c union frame kept\nscore 13274 (saved best 13254); frame 0x1a0 vs target 0xe8 unchanged",
+  "by": "claude-haiku-61",
+  "created_at": 1797392137.527172,
+  "score_before": 13843,
+  "score_after": 13274,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
+ },
+ {
   "function": "getBoxEdgeCellSpan",
   "text": "claude-haiku-61: Cannot get closer in this run. The fix needs a full body rewrite (only sp0 and var_fv0 as f32 locals, other temps inlined, nested {{{ }}} and do{}while(0) stripped), and the tooling found no local repairs for the stack. Score 945 at 81b4d2d1f8e4581af678 (removed the undeclared sp0 = temp_ft2 line, which compiles). Target frame 0x18 vs candidate 0x50; the 0x38 gap equals 14 declared f32 locals. Next step: rewrite the body with only sp0 and var_fv0 as f32 locals and compile once to check the frame reads 0x18 before changing control flow.\ntry_local_repairs compare with stack_padding and spill_normalization: no applicable repairs\nscore 945 unchanged; frame 0x50 vs target 0x18",
   "by": "claude-haiku-61",
@@ -110115,7 +110190,7 @@
   "score_after": 25366
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "Not matched. Released because this session cannot finish a rebuild of this 454-instruction loop nest. Current candidate (revision 876f48543e9a086ef658) compiles at 13472; saved best 12211 does not build. Frame is 0x1b0 against the target's 0x130, with all sw $ra/$fp/$s* spills 8 bytes too high, so the locals block is oversized (spill/stack-padding family). Next step: shrink the locals so the frame reaches 0x130 (sp12C/spBC/spE4/spE8 and the float temps temp_fv0_2/temp_fs1_2/temp_a1_2), then fix the loop nest structure before touching registers.",
   "by": "claude-haiku-61",
   "created_at": 1797392510.906826,
@@ -110334,7 +110409,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8bbcd0be15aba938ee6de3cf662f7f189d211625831cb859aea969bd1386cc0"
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "Stopping here on low effort: the draft is structurally wrong (frame -0x108 vs target -0xb8; a 28-case switch over the parser where the target is a clean loop). Linked data D_803445FC differs from the ROM (0x803445FF-0x80344670), so the dispatch table must be checked first. cfe warning 709 at `var_v0_2 = arg0;`. Next step: check the D_803445FC table contents against the ROM, then redraft as one loop with a per-entry struct and compare the frame size before any register work.",
   "by": "claude-haiku-61",
   "created_at": 1797393233.104713,
@@ -110494,7 +110569,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:968f1b417a04fc2804068a56d726cb68fce8dc2aeb0a3fb28e04abb10849b7b8"
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without a compile. 4636 bytes is far too large to hand-match at this effort level. The saved m2c draft (rev ed06e3312da5f39bf224) does not compile: pointer != loop conditions (var_v0 / var_v1_5) need casts, and many temp_* variables are undeclared. It is a byte-wise checksum/init routine with many repeated `x = (x << 8) | byte` sequences, so the draft is mostly noise. Next step: split the function at its natural blocks (checksum loop, copy loops, the mode switch on D_80348B50+0x51) and match each piece separately with split_function, rather than rewriting the whole thing.",
   "by": "claude-haiku-61",
   "created_at": 1797393777.309577,
@@ -110510,7 +110585,7 @@
   "score_after": 12362
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Not matched. Best result: ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, score 150 (96.7%), with `switch (arg1)` having cases 1..4 and an empty `case 5: break;`, `s32 val = func_8030CEA8(arg0)`, `s32 ret = 0`, and `return (u8) ret`. The only remaining difference there is `sltiu $at,$t8,4` (target) vs `sltiu ...,5` (ours). Dropping `case 5` gives 2750 under ido-5.3 and 4790 under the function's own ido-7.1 profile, so the case-5 label is needed in some form and the 5 stays. Own-profile (ido-7.1) best remains 1575. Next step: keep the ido-5.3 150 version and try to get the bound to 4 while keeping the empty case-5 body, e.g. put `default: break;` in place of `case 5:`, or use `if (arg1 == 5)`-free forms. Do not use the 2750 variant as a base.",
   "by": "claude-haiku-61",
   "created_at": 1797393805.9995258,
@@ -110631,7 +110706,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3353ff874fefe796c7db3bdaac61ec320be334fa2ef8e96debae4d7a39c3aa47"
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "Not matched; releasing early on purpose. Target: arg0 is a u8 spilled at 0x18($sp) and read as lbu 0x1B($sp); addiu -1 and sltiu 4 select a 4-entry jump table at D_80346608 (cases 1..4, out-of-range to end). Tried: (a) switch((u8)arg0 - 1), cases 0..3: 2380, IDO emits if-chains; (b) switch((u8)arg0), cases 1..4: 2715, also if-chains. Saved best 270 (rev 30a3cbfc0c8d) is the start. Next step: test whether IDO emits the jump table for this shape only with a 5th label plus default (the 270 form), or compile the same source under try_compiler to rule out the compiler profile.",
   "by": "claude-haiku-61",
   "created_at": 1797394157.283169,
@@ -114667,6 +114742,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6a34751147a375a61f0add5fd79a9c84f6378794422809337eb9e6eb57734e3"
  },
  {
+  "function": "raycastTriangle",
+  "text": "Releasing early: this 1604-byte function needs a full rebuild (the m2c union frame of 0x1a0 vs target 0xe8), and I could not get a better candidate than the saved best 13254 within this session's effort. Fix `.0f` -> `0.0f` tried: 13971, worse. Next step: get_candidate(base=\"saved_best\"), replace the 232-byte union with about 30 plain f32 locals reused across the two blocks, read the s16 vertex fields directly, and compile once to check the frame size before changing control flow.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407237.962605,
+  "score_before": 13274,
+  "score_after": 13274,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
+ },
+ {
   "function": "getBoxEdgeCellSpan",
   "text": "Releasing early, with reason: this session's effort budget is spent. Not matched. Revision 81b4d2d1f8e4581af678 (removed the broken `sp0 = temp_ft2;` line so it compiles) scores 945 (97.6%). The remaining gap is the frame: the target is 0x18, the candidate 0x50, and the 0x38 difference matches about 14 declared f32 temp locals. Next step: remove the temp_* f32 declarations (inline temporaries into expressions, keeping only sp0 and var_fv0), recompile once to see whether the frame drops to 0x18, then change control flow. Also strip the nested { { { } } } and do{}while(0) wrappers.",
   "by": "claude-haiku-61",
@@ -114783,7 +114867,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f8167bbc64d92448566b2f9aa967016ad03ec96896e11bfc174cee052b0a7761"
  },
  {
-  "function": "func_80213490",
+  "function": "queryTerraSphereHits",
   "text": "Not matched; released unfinished. My last compile was a stub I wrote by mistake (revision 7e00445799deb6f84899, score 43451, 25 of 454 insns), so do not start from it. The earlier candidate 12c2b4b71971bf7a995a does not compile (invalid spBC index expression, (0, x) comma expression in the func_80213020 call, and a do/while(0) wrapper). The saved best 12211 does not build either. Target: 454 insns, frame 0x130, saves ra/fp/s7..s1 at 0x9c..0x7c, spills f30 at 0x70. Next step: rebuild the full loop nest from get_assembly as clean C with no comma expressions, using these loops: outer over cells (sp12C/var_a0), inner over columns (spA4/sp110), object loop bounded by u16 at +0xC of temp_s5, hit loop bounded by u16 at +0x14 of temp_s4. Compile that full body before tuning frame size.",
   "by": "claude-haiku-61",
   "created_at": 1797407635.199154,
@@ -114993,7 +115077,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8bbcd0be15aba938ee6de3cf662f7f189d211625831cb859aea969bd1386cc0"
  },
  {
-  "function": "func_802F9668",
+  "function": "loadScriptIntoList",
   "text": "Not matched (score 19233 on candidate c21503fd3074a9535cae; a compile was run via try_local_repairs compare, which gave the same baseline). The first mismatch is the frame: target addiu $sp,-0xb8, candidate -0x108 with an extra sw $s0,0x20($sp). Read the first 40 target lines: prologue saves s1-s5 and stores a1 at 0xBC(sp); arg0 == -8 check calls func_80231A24(D_80328CE4, arg1); the two 2-iteration scans (lh at +8 vs arg1, then lw at +0 for a free slot) match the draft's shape. Variant 3 (a second loop counter) made it worse (19393). The 28-case switch on the parser type field is the bulk of the 722 target lines and is untested. Next step: shrink the frame by moving the many temp_v1_N / temp_t* locals out of the candidate, which should bring the frame to 0xb8 before any register work.",
   "by": "claude-haiku-61",
   "created_at": 1797408374.904062,
@@ -115147,7 +115231,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:968f1b417a04fc2804068a56d726cb68fce8dc2aeb0a3fb28e04abb10849b7b8"
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted with a compile. The m2c draft does not compile (cfe: pointer != comparisons at the do/while loops over &D_80348A4E and &D_80348956; cast both sides to s32). It is a 4.6KB init/checksum routine that reads and writes dozens of globals byte-by-byte (x = (x << 8) | byte patterns), and the draft's temp_* declarations are incomplete. Expect a long rewrite. Next step: cast the loop conditions to s32, declare the temps, then compare the first 200 instructions.",
   "by": "claude-haiku-61",
   "created_at": 1797408985.517507,
@@ -115277,7 +115361,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3353ff874fefe796c7db3bdaac61ec320be334fa2ef8e96debae4d7a39c3aa47"
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Not matched. Best under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 150 (96.7%) with `switch ((s32) arg1)` cases 1..4 plus `case 5: break;`, `s32 ret = 0`, `return (u8) ret`. The only remaining diff is the jump-table bound: target `sltiu $at,$t8,4` (table of 4 entries, cases 1..4, addiu t8,arg1,-1) vs ours `sltiu ...,5`. Without `case 5` IDO emits an if-chain (score 2750), with `default: break;` also an if-chain. Under the function's own ido-7.1 profile the 4-case version scores 4790. Next step: find a construct that yields a 4-entry jump table for cases 1..4 under ido-5.3 (e.g. compiler_experiments on the switch jump-table threshold).",
   "by": "claude-haiku-61",
   "created_at": 1797409488.311139,
@@ -115286,7 +115370,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:544d132f757c20a648d24382d8c9b7e1473885d18b5ed6b98dc30a2656587fa6"
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile made this claim. Same blocker as func_8030A010 (claimed and released this session): the target's 4-entry jump table (addiu -1, sltiu 4) is not produced by IDO for a 4-case switch under ido-5.3 -O2; adding `case 5` gives sltiu 5 (score 150 in the sibling). This saved best (270) uses a v < 0x21 guard and an if-chain shape. Next step: solve the jump-table bound once for the pair (func_8030A010, func_8030C9EC), e.g. with compiler_experiments on the switch threshold.",
   "by": "claude-haiku-61",
   "created_at": 1797409495.891167,
@@ -116613,7 +116697,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:05974a489b70875eceb4f582ced3dedd4847100285be5fe92773ece7fcb17ba6"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "claude-haiku-61: no match. Target: arg0 and arg1 are both spilled to 0x18/0x1c (s32 params), andi t6=arg0&0xff moved to a0 for the call, then lbu of the arg1 spill at 0x1f (u8 view) drives a jump table on arg1-1 with sltiu 4 (cases 1..4, no case 5). Best candidates: u8 params 4790; s32 params with (u8) casts and switch(arg1&0xFF) with case 5 reached 3165 but still uses the chain not the table (jtbl_803465CC data differs). Note the jtbl data at 0x803465CC does not match the ROM, so table entries (case targets) are likely wrong in the data, not the C. Next step: keep the s32 params and switch((u8)arg1) form, and check the spill order sw a0 before the call.",
   "by": "claude-haiku-61",
   "created_at": 1797413944.762081,
@@ -119677,7 +119761,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Profile probe: this saved C scores 555 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797553025.023985,
@@ -119713,7 +119797,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:03eccdee8d0b8e01e4a5dad3c4de5199a3e78db0997e110cb8af80a645a6d585"
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Profile probe: this saved C scores 150 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797553025.270876,
@@ -120549,7 +120633,7 @@
   "score_after": 200
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "Blocked on 4-case IDO jump table (addiu $t7,$t6,-1; sltiu $at,$t7,4; jr via 4-entry D_80346608), identical twin of func_8030C934. Requires ido-6.0-tables4, which is unavailable on this macOS host (Linux compiler runner not ready). Note: saved best (score 270) has wrong case order (1..4 -> BAD..BB0) and fake case 5; faithful 4-case C from ROM jtbl/m2c is case 3: D_80348BAD &= v; case 2: D_80348BAE &= v; case 1: D_80348BAF &= v; case 4: D_80348BB0 &= v; with u8 func_8030CEA8(u8). Retry with ido-6.0-tables4 once the Linux compiler runner is ready.",
   "by": "manual-3c65b460138343b7",
   "created_at": 1797572387.855975,
@@ -120557,7 +120641,7 @@
   "score_after": 270
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on 4-case IDO jump table (sltiu $at,$t7,4 via D_80346608), identical twin of func_8030C934; requires ido-6.0-tables4 (Linux compiler runner unavailable on macOS). Faithful 4-case mapping (3->BAD, 2->BAE, 1->BAF, 4->BB0, u8 func_8030CEA8) recorded in note.",
   "by": "manual-3c65b460138343b7",
   "created_at": 1797572392.519407,
@@ -120654,7 +120738,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a86cb1cdbd36e33b8dabd41705207c698b4157e3114776e370ea2a0ee1df02e4"
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Profile probe: this saved C scores 150 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797748868.804468,
@@ -120663,7 +120747,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:544d132f757c20a648d24382d8c9b7e1473885d18b5ed6b98dc30a2656587fa6"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Profile probe: this saved C scores 555 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797748868.810376,
@@ -131508,7 +131592,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Blocked on guest VM ENOSPC for ido-6.0-tables4. func_80309F58 has a 4-entry jump table (jtbl_803465CC: +0x78/+0x60/+0x48/+0x90 => case 3: D_80348BB1, case 2: D_80348BB2, case 1: D_80348BB3, case 4: D_80348BB4), matching the exact pattern of matched neighbours maskFlagByMode and func_8030C9EC (both matched under ido-6.0-tables4 -O2 -mips2 -G 0 -32 -non_shared -Xcpluscomm -woff 649,838,712). Verified under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul with dummy `case 5: break;` (trial_id=167fb1c3dc8bbbfee920, score 150): 45/46 instructions and all 4 real jump-table entries are byte-identical, with only `sltiu $at, $t8, 4` vs `5` differing. Once ido-6.0-tables4 is available, drop `case 5: break;` from trial 167fb1c3dc8bbbfee920 (using `u8 mask; s32 ret;` and `ret = (u8)(D_80348BBx & mask);`) and run compiler_experiments + suggest on ido-6.0-tables4 for an immediate score 0.",
   "by": "manual-e3670556d9b943fd",
   "created_at": 1797904517.656457,
@@ -131516,7 +131600,7 @@
   "score_after": 1575
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on guest VM ENOSPC for ido-6.0-tables4. func_80309F58 has a 4-entry jump table (jtbl_803465CC: +0x78/+0x60/+0x48/+0x90 => case 3: D_80348BB1, case 2: D_80348BB2, case 1: D_80348BB3, case 4: D_80348BB4), matching the exact pattern of matched neighbours maskFlagByMode and func_8030C9EC (both matched under ido-6.0-tables4 -O2 -mips2 -G 0 -32 -non_shared -Xcpluscomm -woff 649,838,712). Verified under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul with dummy `case 5: break;` (trial_id=167fb1c3dc8bbbfee920, score 150): 45/46 instructions and all 4 real jump-table entries are byte-identical, with only `sltiu $at, $t8, 4` vs `5` differing. Once ido-6.0-tables4 is available, drop `case 5: break;` from trial 167fb1c3dc8bbbfee920 (using `u8 mask; s32 ret;` and `ret = (u8)(D_80348BBx & mask);`) and run compiler_experiments + suggest on ido-6.0-tables4 for an immediate score 0.",
   "by": "manual-e3670556d9b943fd",
   "created_at": 1797904517.774924,
@@ -131524,7 +131608,7 @@
   "score_after": 1575
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Blocked on host guest-VM ENOSPC for ido-6.0-tables4. func_8030A010 is a 4-case switch (sltiu $at, $t8, 4, jump table D_803465DC in same .rodata block as matched siblings func_8030C9EC and maskFlagByMode, both matched under ido-6.0-tables4 -O2 -mips2 -G 0 -32 -non_shared -Xcpluscomm -woff 649,838,712). Note: saved best had cases 1 and 3 swapped and wrong types. Jump table D_803465DC maps case 3 -> D_80348BAD, case 2 -> D_80348BAE, case 1 -> D_80348BAF, case 4 -> D_80348BB0. Verified locally on ido-5.3 with a temporary case 5 sanity check that 45/46 insns and all 4 jump-table words match byte-for-byte (only sltiu 4 vs 5 differs). Ready-to-match C once ido-6.0-tables4 is available: extern u8 D_80348BAD, D_80348BAE, D_80348BAF, D_80348BB0; extern u8 getModeMask(u8); u8 func_8030A010(u8 arg0, u8 arg1) { u8 mask = getModeMask(arg0); s32 ret = 0; switch (arg1) { case 3: ret = (u8)(D_80348BAD & mask); break; case 2: ret = (u8)(D_80348BAE & mask); break; case 1: ret = (u8)(D_80348BAF & mask); break; case 4: ret = (u8)(D_80348BB0 & mask); break; } return ret; }",
   "by": "manual-ebebfe16834d4712",
   "created_at": 1797904534.561164,
@@ -131532,7 +131616,7 @@
   "score_after": 1575
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by ido-6.0-tables4 guest VM ENOSPC; exact 4-case switch C verified via ido-5.3 sanity check (45/46 insns + all 4 jump-table entries match) and recorded in function note.",
   "by": "manual-ebebfe16834d4712",
   "created_at": 1797904534.878575,
@@ -131638,7 +131722,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "Blocked by disk space, not by this function: rename_symbol fails with \"No space left on device\" while unpacking the IDO 6.0 compiler cache. Plan once disk is free: rename D_80348BAD->sModeMaskSlot3, D_80348BAE->sModeMaskSlot2, D_80348BAF->sModeMaskSlot1, D_80348BB0->sModeMaskSlot4, func_8030C9EC->applyModeMaskToSlot. Then polish_function with renames {\"arg0\":\"slot\",\"v\":\"mask\"} and comment \"Clears bits in the slot's mask byte using the current mode's mask, if that mask is below 0x21.\" Caller func_802E557C passes slot from 0x1B(s2). No source edits made.",
   "by": "claude-haiku-112",
   "created_at": 1797911657.856586,
@@ -131646,7 +131730,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked: the IDO 6.0 compiler cache cannot unpack (Errno 28 No space left on device), so every rename_symbol fails. polish_function also requires the function to be renamed first. Plan for next attempt: rename func_8030C9EC -> applyModeMaskToSlot; D_80348BAD..B0 -> sModeMaskSlot1..4; polish_function with renames {\"arg0\":\"slot\",\"v\":\"modeMask\"} and the comment \"Ands one of the four mode-mask bytes with the current mode's mask, when that mask is below 0x21.\" Caller: func_802E557C at 0x802E6D64 passes lbu 0x1B(s2).\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked by the full disk (IDO 6.0 cache unpack: Errno 28). Same plan as the previous note.",
   "by": "claude-haiku-112",
   "created_at": 1797911713.807362,
@@ -131654,7 +131738,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: rename_symbol fails on every call (5 attempts) with OSError Errno 28 No space left on device while unpacking the IDO 6.0 compiler cache. Nothing renamed, no source edited. Plan once disk is freed: rename func_8030C9EC -> applyModeMaskToSlot; globals D_80348BAF->sModeMaskSlot1 (case 1), D_80348BAE->sModeMaskSlot2, D_80348BAD->sModeMaskSlot3, D_80348BB0->sModeMaskSlot4 (named by switch case, not address order); getModeMask already has a matched candidate (returns modeMaskTable[mode] for 1..6, else 0x63); sGameMode is already named. Then polish_function with renames {\"arg0\":\"slot\",\"v\":\"modeMask\"} and comment \"Ands one of the four mode-mask bytes with the current mode's mask, when that mask is below 0x21.\" Only caller: func_802E557C at 0x802E6D64 passes lbu 0x1B(s2).",
   "by": "claude-haiku-112",
   "created_at": 1797911849.598009,
@@ -131662,7 +131746,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by environment: rename_symbol and compile fail with 'No space left on device' while the IDO 6.0 guest compiler cache unpacks. Plan once disk space is free: rename_symbol func_8030C9EC -> clearModeMaskSlot, then polish_function renames {\"arg0\":\"slot\",\"v\":\"modeMask\"} with comment 'Clears the bits in mode-mask slot 1-4 (ANDed with the current game mode's mask) if that mask is below 0x21.' Globals D_80348BAD..D_80348BB0 are left unnamed (purpose unknown).",
   "by": "claude-haiku-113",
   "created_at": 1797911932.371289,
@@ -131670,7 +131754,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: rename_symbol and polish_function both fail because the IDO 6.0 guest compiler cache cannot unpack (OSError ENOSPC, disk full). Nothing was changed. Once disk space is free: rename_symbol func_8030C9EC -> clearModeMaskSlot, then polish_function with renames {\"arg0\":\"slot\",\"v\":\"modeMask\"} and the comment \"Clears the bits in mode-mask slot 1-4 (ANDed with the current game mode's mask) if that mask is below 0x21.\" Leave the four D_80348BAD..B0 globals unnamed unless read_data shows what they hold.",
   "by": "claude-haiku-113",
   "created_at": 1797911979.2343931,
@@ -131678,7 +131762,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not renamed. rename_symbol fails while the IDO 6.0 compiler cache unpacks (OSError Errno 28, No space left on device); retried twice this session. Needs disk space on the machine before any rename. Plan once there is room: (1) rename_symbol func_8030C9EC -> clearModeMaskSlot; (2) polish_function with renames {\"arg0\":\"slot\",\"v\":\"modeMask\"} and comment \"Clears the bits in mode-mask slot 1-4 (ANDed with the current game mode's mask) if that mask is below 0x21.\" Context: sole caller func_802E557C; callee getModeMask returns the mode 1-6 mask from modeMaskTable at 0x8032AB23, else 0x63. The four globals D_80348BAD..D_80348BB0 are byte tables of unknown purpose; left unnamed.",
   "by": "claude-haiku-113",
   "created_at": 1797912043.102067,
@@ -131686,7 +131770,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "Blocked: IDO 6.0 compiler cache can't unpack (Errno 28, no space left on device). rename_symbol failed 3 times. Plan once disk has room: rename to clearModeMaskSlot; polish_function arg0->slot, v->modeMask, comment \"Clears bits in one of the four per-slot mode masks using the current game mode's mask; slots 1-4 only.\" Globals D_80348BAD (slot 3), D_80348BAE (slot 2), D_80348BAF (slot 1), D_80348BB0 (slot 4) are ANDed with the mask; candidates sModeMaskSlot1-4. Caller func_802E557C passes actor byte 0x1B when byte 0x1D is zero.",
   "by": "claude-haiku-113",
   "created_at": 1797912127.944582,
@@ -131694,7 +131778,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not renamed: rename_symbol fails with ENOSPC while the IDO 6.0 compiler cache unpacks (disk full). Plan once disk has room: rename to clearModeMaskSlot, then polish_function with arg0->slot, v->modeMask. Globals D_80348BAF/BAE/BAD/BB0 are slots 1-4 (sModeMaskSlot1..4 proposed).",
   "by": "claude-haiku-113",
   "created_at": 1797912183.137711,
@@ -131702,7 +131786,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8030C9EC",
+  "function": "applyModeMaskToSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Readable pass blocked: rename_symbol fails with ENOSPC while unpacking the IDO 6.0 compiler cache (disk full, twice more this session). Plan once space is free: rename to clearModeMaskSlot; polish arg0->slot, v->modeMask; comment \"Clears a mode-mask bit in one of four slots, ANDed with getModeMask(sGameMode) when that is below 0x21\". Slot mapping from the switch: case 1 -> D_80348BAF, 2 -> D_80348BAE, 3 -> D_80348BAD, 4 -> D_80348BB0; name them sModeMaskSlot1..4. getModeMask(mode) returns modeMaskTable[mode] for modes 1-6, else 0x63.",
   "by": "claude-haiku-113",
   "created_at": 1797912236.008127,
@@ -132079,7 +132163,7 @@
   "score_after": 100
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] needs a 4-entry jump table (sltiu 4); only ido-6.0-tables4 can (VM, ENOSPC) per docs/learnings/finding/ido-four-case-switch-never-a-jump-table.md. Skipped.",
   "by": "manual-8fc38f4824d64ec5",
   "created_at": 1797992685.144034,
@@ -132135,7 +132219,7 @@
   "score_after": 150
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] aero-s29: target has sltiu $at,$t8,4 (4-entry jump table, ido-6.0-tables4 blocked); skipped",
   "by": "manual-0b14dcf2d4574933",
   "created_at": 1797993747.209183,
@@ -132299,7 +132383,7 @@
   "handoff_inputs": "ce836bab2d7265d78becdf1bea22208ddd8a31c60b4f38187257baff3884ead5:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:cc86c090f9c317ab60bbac79460ee21d81320215e304ddf9d327581e120c84b3"
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "Profile probe: this saved C scores 150 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798015065.12537,
@@ -132308,7 +132392,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "Profile probe: this saved C scores 150 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798015065.398251,
@@ -132667,7 +132751,7 @@
   "score_after": 160
  },
  {
-  "function": "func_80309F58",
+  "function": "getSlotModeFlags",
   "text": "aero-s41: EXACT (0, byte-identical incl. jump table) under ido-5.3-tables4 (PR #8572, not merged/installed in the app yet) flags -O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul, judged locally with fast_judge in a scratch toolchains root. Source: u8 getModeMask(u8) extern; s32 val = getModeMask(arg0); s32 ret = 0; switch (arg1) { case 3: ret = D_80348BB1[0] & val; ret = (u8)ret; break; case 2: BB2 same; case 1: BB3 same; case 4: BB4 same; } return (u8)ret; (source case order 3,2,1,4 gives the jump table order; u8 externs). Apply with suggest(trial_id) once ido-5.3-tables4 is available. Not recorded in the app.",
   "by": "manual-f4e889d70a4e4fac",
   "created_at": 1798025784.080566,
@@ -132676,7 +132760,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:5c5ba5b00f90ab9d4ea861a9ea2b063ac33140e9f9f16a00d709821d82dd9706"
  },
  {
-  "function": "func_8030A010",
+  "function": "getSlotFlags",
   "text": "aero-s41: EXACT (0, byte-identical incl. jump table) under ido-5.3-tables4 (PR #8572, not yet in the app) -O2 -mips2 -G0 -non_shared -Xcpluscomm -Wab,-r4300_mul, judged locally in a scratch toolchains root. Same shape as func_80309F58: u8 externs D_80348BAD/BAE/BAF/BB0, u8 getModeMask(u8), s32 val, s32 ret=0, switch (arg1) { case 3: ret = BAD[0]&val; ret=(u8)ret; break; case 2: BAE; case 1: BAF; case 4: BB0 } return (u8)ret.",
   "by": "manual-f4e889d70a4e4fac",
   "created_at": 1798025825.494997,
@@ -133569,7 +133653,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "The saved best (13910 under ido-7.1) is BYTE-IDENTICAL, .data included, in the standalone judge when built with IDO 7.1 NCC's front end (edgcpfe) over IDO 5.3's uopt, ugen and as1 (a scratch copy of the ido-7.1 folder with those three programs from ido-5.3, toolchain ido-7.1-ncc, project flags). Do not change the C to chase the installed compilers: the same source scores 6535 (ido-7.1-ncc), 7460 (ido-5.3), 13910 (ido-7.1). It needs a per-function profile the app does not have yet (repair request 1798164270-6e62). Evidence for the mix: the switch is a beq chain in source order (NCC only) while the byte-sum temporaries are IDO 5.3's. What mattered: (1) u8 *p = sb set after eepromFileRead and p[K] instead of sb[K]: direct %lo stores with lw/sw off(base) for the <<= (about 150000 -> 64695); (2) an own counter for the checksum loop so it unrolls; (3) Menu G; u8 sb[0x200]; defined in the unit, not extern: one lui $at per 8 bytes (61195 -> 18284 on ido-5.3); (4) the two button-mask tables defined with their ROM values after one word of data, so they sit at 4 mod 16: one lui $at per 16 bytes (10720 -> 2780 on ncc); (5) four Rec members instead of Rec rec[4]; one statement per line in the score loop; (6) sum = sum & 0xFF; chk = sum; with u8 chk gives both andi and the sixth local.",
   "by": "manual-daef4ffa18bc424b",
   "created_at": 1798170941.407087,
@@ -133718,7 +133802,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8030ACCC",
+  "function": "loadSaveFromEeprom",
   "text": "This source (revision e9d9877fbb82a787f276) is byte-identical in scratch under IDO 7.1's front end over IDO 5.3's uopt/ugen/as1 (profile ido-5.3-ncc, in main since PR 9457; the running app needs a pull and restart to have it). Once it is there: suggest(function, compiler=ido-5.3-ncc, same flags, source).",
   "by": "manual-65c2e0e972a1494c",
   "created_at": 1798175723.433468,
@@ -133963,89 +134047,5 @@
   "score_before": 25441,
   "score_after": 5541,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
- },
- {
-  "function": "func_80215AA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Measured the current candidate under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 14279 (64%). The main gap is the frame: target frame is 0xE8 (float args stored at 0xE8/0xEC/0xF0, a3 at 0xF4, ra at 0x44), draft frame is 0x1A0 because the m2c_initial_frame union of 30+ padded views makes the compiler keep every float in its own stack slot. Fix idea: delete the union and use plain f32 locals (about 15 scalars, the stack-resident ones are the sp88/sp8C/sp90 vectors), then add the 16-bit loads from arg6/arg7/arg8/arg9 as they appear in the target (lhu at 0x106/0x10a/0x10e sp slots). Also the draft's __repair_guard_body goto and the odd `(temp_fa0_2 < 0.0f) * 0` return should be rewritten as plain control flow. Next step: rewrite with plain locals and re-measure the frame size before touching registers. Not worked further this session.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659038.599039,
-  "score_before": 14229,
-  "score_after": 14229
- },
- {
-  "function": "func_80215AA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled in this session beyond reading. Starting candidate (2229c5e1da9aa225ec9a) scores ~14279 (64%). Main gap: frame. Target frame 0xE8 (float args stored at 0xE8/0xEC/0xF0, a3 at 0xF4, ra at 0x44), draft frame 0x1A0 because the m2c_initial_frame union of 232 bytes with many view_spXX fields forces a large layout. Target loads 16-bit fields via lh with cvt.s.w and mtc1 pairs, stores them to sp+0xB4..0xC0 and reloads lwc1 0x110($sp). Next step: replace the m2c_initial_frame union with plain f32 locals (ordinary scalar declarations) and check the frame size first; then fix the lh/cvt.s.w load order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796796599.71972,
-  "score_before": 13843,
-  "score_after": 13843
- },
- {
-  "function": "func_80215AA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: stopping for effort budget. The draft's `m2c_initial_frame` union (232 bytes, many view_spXX fields) forces a 0x1A0 frame vs target 0xE8. Replace the union with plain locals (f32 scratch at 0xE8/0xEC/0xF0, a3 at 0xF4) so the frame shrinks. Also remove the `goto __repair_guard_body` and the `(temp_fa0_2 < 0.0f) * 0` return. Current score 14279 (64%) under ido-7.1; best saved 13843. Next step: rewrite the body with plain named f32 locals and compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796821531.4819431,
-  "score_before": 13843,
-  "score_after": 13843
- },
- {
-  "function": "func_80215AA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released on the low effort budget. Main gap is frame: target frame 0xE8 (f32 scratch at 0xE8/0xEC/0xF0, a3 spilled at 0xF4, ra at 0x44) vs the draft's 0x1A0 caused by the 232-byte m2c_initial_frame union with view_spXX fields. Replace the union with plain f32 locals (about 30 floats, reused where the draft reuses slots) so the frame shrinks. Also remove `goto __repair_guard_body` / the label block and the `(temp_fa0_2 < 0.0f) * 0` oddity (should be `return 0;`), and `.0f` in `== .0f` must be `0.0f`. Next step: rewrite the function with plain locals, compile, and fix the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849345.060728,
-  "score_before": 13843,
-  "score_after": 13843
- },
- {
-  "function": "func_80215AA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Reviewed target (425 asm lines, 1604 bytes, frame 0xE8). Saved best 2229c5e1da9a scores 13843 and still uses the 232-byte m2c_initial_frame union, which forces a 0x1A0 frame. The function is a large float-heavy routine (segment overlap test, then divide/normalise, then 1-3 helper calls). Next step: rewrite with plain f32 locals (about 30 floats, reused where lifetimes allow) instead of the union, remove the goto __repair_guard_body and the (temp_fa0_2 < 0.0f) * 0 return. Then fix the frame size to 0xE8 before touching registers. Not compiled in this session.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796865687.000659,
-  "score_before": 13843,
-  "score_after": 13843
- },
- {
-  "function": "func_80215AA8",
-  "text": "Not matched. Score 13843 (65.4%), frame 0x1a0 vs target 0xe8. Root cause: the 232-byte m2c_initial_frame union forces the huge frame, and the loads/stores take wrong slots as a result. Target also reads the s16 vertex fields directly via lhu/lh at 0x106/0x10a (stack-resident shorts, not f32). Next step: replace the union with ~30 plain f32 locals (reused across the two blocks) and make the s16 reads plain temps, then compile and tune the register order. Not attempted this session (low effort budget).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876997.057547,
-  "score_before": 13871,
-  "score_after": 13843,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
- },
- {
-  "function": "func_80215AA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); releasing so it is not held. Prior handoffs agree: saved best 2229c5e1da9a (13843) uses the 232-byte m2c union, which forces a 0x1A0 frame vs target 0xE8. Next step: replace the union with about 30 plain f32 locals reused across the two blocks, read the s16 vertex fields directly (lh at 0x106/0x10a per prior note), then compile and check the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080014.0485198,
-  "score_before": 13843,
-  "score_after": 13843
- },
- {
-  "function": "func_80215AA8",
-  "text": "Not matched. Tried a plain-f32-locals stub (no control flow yet): compiled at 39772, far worse than saved best 13254 (rev 4df5059341dee8eb720d). A stub cannot be judged; the body (~400 insns: segment overlap test, normalise, call to func_80234C78/func_80234D30, then func_80215578/func_802156FC/func_80215880 helpers) must be written out first. Next step: call get_candidate(base=\"saved_best\") to restore 13254, then replace the 232-byte union with plain f32 locals while keeping the full control flow, and aim for target frame 0xE8 (sw $ra at 0x44, args spilled at 0xe8..0xf4).\nplain f32 locals stub without control flow\nscored 39772, worse than saved best 13254",
-  "by": "claude-haiku-61",
-  "created_at": 1797288534.204138,
-  "score_before": 13843,
-  "score_after": 13843,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
- },
- {
-  "function": "func_80215AA8",
-  "text": "claude-haiku-61: One compile (99968806c984c344048f, 13274, worse than saved best 13254). Target frame is 0xe8, candidate 0x1a0: the m2c union is the cause. Not attempted further this run. Next step: restore saved best via get_candidate(base=\"saved_best\"), replace the 232-byte union with about 30 plain f32 locals reused across the two blocks, read the s16 vertex fields directly, and compile once to confirm the frame reads 0xe8 before changing control flow.\nreturn 0 in place of (temp_fa0_2 < 0.0f)*0 in the guard block; the rest of the m2c union frame kept\nscore 13274 (saved best 13254); frame 0x1a0 vs target 0xe8 unchanged",
-  "by": "claude-haiku-61",
-  "created_at": 1797392137.527172,
-  "score_before": 13843,
-  "score_after": 13274,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
- },
- {
-  "function": "func_80215AA8",
-  "text": "Releasing early: this 1604-byte function needs a full rebuild (the m2c union frame of 0x1a0 vs target 0xe8), and I could not get a better candidate than the saved best 13254 within this session's effort. Fix `.0f` -> `0.0f` tried: 13971, worse. Next step: get_candidate(base=\"saved_best\"), replace the 232-byte union with about 30 plain f32 locals reused across the two blocks, read the s16 vertex fields directly, and compile once to check the frame size before changing control flow.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407237.962605,
-  "score_before": 13274,
-  "score_after": 13274,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54ab6e96838e8cc0d82323ee193742476e0b1d3920b9c35fa68bfdee60a87b97"
  }
 ]

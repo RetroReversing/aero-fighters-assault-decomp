@@ -19,7 +19,7 @@ extern s32 gMaterialCount;
 extern u16 gObjNdPartsLimit;
 extern u16 gMaterialTotalCount;
 
-UvModel *parseModelCommChunk(s32 streamPos) {
+/* Reads a model's communication chunk from the stream: vertices, LOD and part tables, display-list states (registering new materials as needed), and the matrix table. Returns the new model. */ UvModel *parseModelCommChunk(s32 streamPos) {
     UvVtx *vtx;
     s32 l;
     UvModelLod *lods;

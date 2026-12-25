@@ -1,4 +1,4 @@
-s32 func_80213490(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
+s32 queryTerraSphereHits(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
 s32 querySobjSphere(s32, s32, s32, s32, f32, s32 *, s32 *, s32 *);
 s32 queryEntitySpheres(f32, f32, s32, f32, s32 *, s32 *, s32 *);
 s32 processHitList(void *, s32, s32, s32, f32, s32, s32);
@@ -37,7 +37,7 @@ s32 checkObjectContact(u8 *obj, void *pos, f32 radius, s32 extra, f32 extraF, s3
     if (result == 0) {
         u8 mode = sGameMode;
         if (mode == 7) {
-            result = func_80213490(slot, *(s32 *)((u8 *)pos + 0x30), *(s32 *)((u8 *)pos + 0x34), *(s32 *)((u8 *)pos + 0x38), radius, &hitIdx, &hitA, &hitB);
+            result = queryTerraSphereHits(slot, *(s32 *)((u8 *)pos + 0x30), *(s32 *)((u8 *)pos + 0x34), *(s32 *)((u8 *)pos + 0x38), radius, &hitIdx, &hitA, &hitB);
         }
     }
     if ((kind == 4) && (result != 0) && (result != 1) && (result != 5)) {

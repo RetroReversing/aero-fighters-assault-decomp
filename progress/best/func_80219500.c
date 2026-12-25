@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK uvSurfGetNorm(s32, s32, s32, s32, s32);
-s32 func_80215AA8(f32, f32, M2C_UNK *, M2C_UNK32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *);
+s32 raycastTriangle(f32, f32, M2C_UNK *, M2C_UNK32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *);
 u8 func_80219B84(f32, f32, M2C_UNK32, f32, f32, f32, s32, f32 *, f32 *, s16 *, s16 *);
 M2C_UNK copyActorVector(M2C_UNK *, s16, s32);
 M2C_UNK mtxInvertRigid(M2C_UNK *, M2C_UNK *);
@@ -145,7 +145,7 @@ s16 func_80219500(f32 arg0, f32 arg1, M2C_UNK32 arg2, f32 arg3, f32 arg4, f32 ar
                     temp_s1 = (&sp98[0])[(s32) (temp_t0 & 0xFF0000) / 655360];
                     temp_s2 = (&sp98[0])[(s32) (temp_t0 & 0xFF00) / 2560];
                     temp_s3 = (&sp98[0])[(s32) (temp_t0 & 0xFF) / 10];
-                    if (func_80215AA8(sp104, sp108, var_a0, sp10C, spF8, spFC, sp100, temp_t1, temp_s1, temp_s2, temp_s3, M2C_FIELD(arg8, f32 *, 0x20), &spF0) != 0) {
+                    if (raycastTriangle(sp104, sp108, var_a0, sp10C, spF8, spFC, sp100, temp_t1, temp_s1, temp_s2, temp_s3, M2C_FIELD(arg8, f32 *, 0x20), &spF0) != 0) {
                         *(s32 *)(gHitIdArray + (gHitCount * 4)) = gLastHitPacked;
                         *(s32 *)(gHitScoreArray + (gHitCount * 4)) = spF0;
                         uvSurfGetNorm(M2C_FIELD(arg8, s32 *, 0), temp_s1, temp_s2, temp_s3, (gHitCount * 0xC) + gHitPosArray);

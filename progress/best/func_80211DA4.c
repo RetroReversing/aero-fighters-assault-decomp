@@ -22,7 +22,7 @@ u16 getRectSampleMask(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32
 s32 terraLocateCell(void *, f32, f32, f32, f32 *, f32 *, f32 *, u16 *, s16 *, u8); /* matched callee */
 s32 uvSysPropsCheckCapacity(s32, s32, u16 *); /* matched callee */
 M2C_UNK debugPrintf(M2C_UNK *, s32);                /* extern */
-s32 func_80215AA8(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *); /* extern */
+s32 raycastTriangle(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *); /* extern */
 M2C_UNK clipSegmentToCellBox(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
 extern void *chanState;
 extern s32 gHitCount;
@@ -294,7 +294,7 @@ block_78:
                                                     do {
                                                         temp_v0_2 = M2C_FIELD(temp_s1_2, s32 *, 0x10) + (var_s0_3 * 8);
                                                         if (M2C_FIELD(temp_v0_2, u16 *, 6) & sp154) {
-                                                            if (func_80215AA8(sp170, sp16C, sp168, sp164, sp160, sp15C, M2C_FIELD(temp_s4, s32 *, 0), (s32) M2C_FIELD(temp_v0_2, u16 *, 0), (s32) M2C_FIELD(temp_v0_2, u16 *, 2), (s32) M2C_FIELD(temp_v0_2, u16 *, 4), 1.0f, sp124) == 0) {
+                                                            if (raycastTriangle(sp170, sp16C, sp168, sp164, sp160, sp15C, M2C_FIELD(temp_s4, s32 *, 0), (s32) M2C_FIELD(temp_v0_2, u16 *, 0), (s32) M2C_FIELD(temp_v0_2, u16 *, 2), (s32) M2C_FIELD(temp_v0_2, u16 *, 4), 1.0f, sp124) == 0) {
 
                                                             } else {
                                                                 if (temp_fs2 != 0.0f) {

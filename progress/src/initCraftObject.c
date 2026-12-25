@@ -49,7 +49,7 @@ typedef struct {
 } Craft;
 typedef struct { u8 pad0[0x10]; u8 u10[0x715D]; u8 u716D; } Manager;
 void loadLevelDs(s32);
-void func_802F9668(void *, s32);
+void loadScriptIntoList(void *, s32);
 void processScriptById(u8 *, s16);
 void math_mtx4Identity(f32 *);
 s32 allocEntityId(void);
@@ -79,7 +79,7 @@ extern Manager *gSlotBase;
     craft->uC = 0.0f;
     loadLevelDs(0x33);
     loadLevelDs(8);
-    func_802F9668(manager->u10, 6);
+    loadScriptIntoList(manager->u10, 6);
     processScriptById(manager->u10, 6);
     math_mtx4Identity(craft->mtx13C);
     craft->u308 = -1;

@@ -30,7 +30,7 @@ struct Game { u8 pad0[0x10]; u8 scripts[0x68]; u8 unk78[0x658]; Fade unk6D0; u8 
 struct Ctx { u8 pad0[0x14]; Game *game; u8 pad18[0x58]; Slot unk70; u8 pad214[0x9514 - 0x214]; f32 unk9514; u8 pad9518[0x95B6 - 0x9518]; s16 unk95B6; Slot *getSlot() { return &unk70; } };
 void accumulateFadeTimer(f32);
 void setSubSlotState(void *, unsigned short);
-void func_802F9668(u8 *, s32);
+void loadScriptIntoList(u8 *, s32);
 void processScriptById(u8 *, s16);
 Slot *getObjectSlot(Game *, s32);
 void setVehicleMoveTarget(Game *, Slot *, f32, f32, f32);
@@ -48,7 +48,7 @@ void updateVehicleIntroState(Ctx *ctx) {
         accumulateFadeTimer(ctx->game->getA());
         ctx->game->setFade(ctx->game->getB() - ctx->game->getA());
         setSubSlotState(ctx->game->unk78, 6);
-        func_802F9668(ctx->game->scripts, 0xB);
+        loadScriptIntoList(ctx->game->scripts, 0xB);
         processScriptById(ctx->game->scripts, 0xB);
         ctx->unk95B6 = 6;
         break;

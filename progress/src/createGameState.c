@@ -6,7 +6,7 @@ s32 formatText();
 s32 debugPrintf();
 s32 initGameplayState();
 s32 setupStageViewport();
-s32 func_8030ACCC();
+s32 loadSaveFromEeprom();
 s32 setMenuCursorDefaults();
 extern char D_80326518[];
 extern char D_80326548[];
@@ -32,5 +32,5 @@ extern s8 gCraftSideExtraFlags;
     (*(s32 *)((char *)(game) + 0x32A4)) = 1;
     (*(f32 *)((char *)(game) + 0x32B0)) = 1.0f;
     gCraftSideExtraFlags = 0;
-    func_8030ACCC(0);
+    loadSaveFromEeprom(0);
 }

@@ -6,11 +6,13 @@ s32 isPointInTriangle3D(f32 px, f32 py, f32 pz, f32 nx, f32 ny, f32 nz, f32 ax, 
 void vec3Cross(f32 *dst, f32 *a, f32 *b);
 s32 vec3Normalize(f32 *out, f32 *v);
 
-s32 func_80215AA8(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, HitVertex *verts, u16 index0, u16 index1, u16 index2, f32 scale, f32 *hitT) {
+/* Tests the segment from (startX, startY, startZ) to (endX, endY, endZ) against the hit triangle
+ * made of verts[index0..2] (scaled by scale). Returns 1 on a hit and stores the hit fraction in hitT. */
+s32 raycastTriangle(f32 startX, f32 startY, f32 startZ, f32 endX, f32 endY, f32 endZ, HitVertex *verts, u16 index0, u16 index1, u16 index2, f32 scale, f32 *hitT) {
     f32 t;
     f32 denom;
     f32 numer;
-    f32 u, dx, dy;
+    f32 side, dirX, dirY;
     f32 ax, ay, az;
     f32 bx, by, bz;
     f32 cx, cy, cz;
@@ -41,23 +43,23 @@ s32 func_80215AA8(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, HitVertex *ver
         cy *= t;
         cz *= t;
     }
-    minX = maxX = x0;
-    minY = maxY = y0;
-    minZ = maxZ = z0;
-    if (x1 < x0) {
-        minX = x1;
+    minX = maxX = startX;
+    minY = maxY = startY;
+    minZ = maxZ = startZ;
+    if (endX < startX) {
+        minX = endX;
     } else {
-        maxX = x1;
+        maxX = endX;
     }
-    if (y1 < y0) {
-        minY = y1;
+    if (endY < startY) {
+        minY = endY;
     } else {
-        maxY = y1;
+        maxY = endY;
     }
-    if (z1 < z0) {
-        minZ = z1;
+    if (endZ < startZ) {
+        minZ = endZ;
     } else {
-        maxZ = z1;
+        maxZ = endZ;
     }
     if ((az < minZ && bz < minZ && cz < minZ) || (az > maxZ && bz > maxZ && cz > maxZ) ||
         (ay < minY && by < minY && cy < minY) || (ay > maxY && by > maxY && cy > maxY) ||
@@ -72,37 +74,37 @@ s32 func_80215AA8(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, HitVertex *ver
     edge2[2] = cz - az;
     vec3Cross((f32 *) &normal, edge1, edge2);
     vec3Normalize((f32 *) &normal, (f32 *) &normal);
-    numer = (ax - x0) * normal.x + (ay - y0) * normal.y + (az - z0) * normal.z;
-    dx = x1 - x0;
-    dy = y1 - y0;
-    u = numer;
-    denom = dx * normal.x + dy * normal.y + (z1 - z0) * normal.z;
+    numer = (ax - startX) * normal.x + (ay - startY) * normal.y + (az - startZ) * normal.z;
+    dirX = endX - startX;
+    dirY = endY - startY;
+    side = numer;
+    denom = dirX * normal.x + dirY * normal.y + (endZ - startZ) * normal.z;
     if (denom != 0.0f) {
-        t = u / denom;
+        t = side / denom;
     } else {
         return 0;
     }
     if (t < 0.0f || t > 1.0f) {
         return 0;
     }
-    u = normal.z;
-    if (u == 0.0f) {
-        if (isPointInTriangle3D(dx * t + x0, dy * t + y0, (z1 - z0) * t + z0, normal.x, normal.y, normal.z, ax, ay, az, bx, by, bz, cx, cy, cz)) {
+    side = normal.z;
+    if (side == 0.0f) {
+        if (isPointInTriangle3D(dirX * t + startX, dirY * t + startY, (endZ - startZ) * t + startZ, normal.x, normal.y, normal.z, ax, ay, az, bx, by, bz, cx, cy, cz)) {
             *hitT = numer / denom;
             return 1;
         }
         *hitT = 0.0f;
         return 0;
     }
-    if (u > 0.0f) {
-        if (isPointInTriangle(dx * t + x0, dy * t + y0, verts, index0, index1, index2, scale)) {
+    if (side > 0.0f) {
+        if (isPointInTriangle(dirX * t + startX, dirY * t + startY, verts, index0, index1, index2, scale)) {
             *hitT = numer / denom;
             return 1;
         }
         *hitT = 0.0f;
         return 0;
     }
-    if (isPointInVertexTriangle(dx * t + x0, dy * t + y0, verts, index0, index1, index2, scale)) {
+    if (isPointInVertexTriangle(dirX * t + startX, dirY * t + startY, verts, index0, index1, index2, scale)) {
         *hitT = numer / denom;
         return 1;
     }

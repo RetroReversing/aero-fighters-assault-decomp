@@ -26,17 +26,17 @@ extern PoolConfig gPoolConfig;
 extern char sDbNQueriesNameStr[];
 
 /* Finds every terra triangle the query sphere touches, recording each hit's id, score and normal, and returns the hit count. */
-s32 func_80213490(s32 terraId, f32 x, f32 y, f32 z, f32 radius, s32 **outIds, f32 **outScores, HitVec **outPos) {
-    s32 i;
-    s32 j;
-    s32 k;
-    s32 l;
+s32 queryTerraSphereHits(s32 terraId, f32 x, f32 y, f32 z, f32 radius, s32 **outIds, f32 **outScores, HitVec **outPos) {
+    s32 cellX;
+    s32 cellY;
+    s32 partIndex;
+    s32 triIndex;
     s32 xStart;
     s32 xEnd;
     s32 yStart;
     s32 yEnd;
     s32 cellIndex;
-    u16 mask;
+    u16 cellMask;
     f32 relX;
     f32 relY;
     f32 relZ;
@@ -99,11 +99,11 @@ s32 func_80213490(s32 terraId, f32 x, f32 y, f32 z, f32 radius, s32 **outIds, f3
     gHitCount = 0;
     boxX0 = terra->minX;
     boxX1 = boxX0 + terra->cellW;
-    for (i = xStart; i <= xEnd; i++) {
+    for (cellX = xStart; cellX <= xEnd; cellX++) {
         boxY0 = terra->minY;
         boxY1 = boxY0 + terra->cellH;
-        for (j = yStart; j <= yEnd; j++) {
-            cellIndex = j * terra->numX + i;
+        for (cellY = yStart; cellY <= yEnd; cellY++) {
+            cellIndex = cellY * terra->numX + cellX;
             tile = &terra->tiles[cellIndex];
             if (tile == NULL) {
                 continue;
@@ -119,21 +119,21 @@ s32 func_80213490(s32 terraId, f32 x, f32 y, f32 z, f32 radius, s32 **outIds, f3
             if (tile->quarterTurns != 0) {
                 rotateVec2ByQuarterTurns(tile->quarterTurns, &relX, &relY);
             }
-            mask = getBoxCellMask(relX, relY, radius, boxX0, boxX1, boxY0, boxY1);
+            cellMask = getBoxCellMask(relX, relY, radius, boxX0, boxX1, boxY0, boxY1);
             scaledX = relX * model->scale;
             scaledY = relY * model->scale;
             scaledZ = relZ * model->scale;
-            for (k = 0; k < model->numParts; k++) {
-                part = &model->parts[k];
-                if (!(part->mask & mask)) {
+            for (partIndex = 0; partIndex < model->numParts; partIndex++) {
+                part = &model->parts[partIndex];
+                if (!(part->mask & cellMask)) {
                     continue;
                 }
                 if (!spheresOverlap(relX, relY, relZ, radius, part->x, part->y, part->z, part->radius)) {
                     continue;
                 }
-                for (l = 0; l < part->numTris; l++) {
-                    tri = &part->tris[l];
-                    if (!(tri->mask & mask)) {
+                for (triIndex = 0; triIndex < part->numTris; triIndex++) {
+                    tri = &part->tris[triIndex];
+                    if (!(tri->mask & cellMask)) {
                         continue;
                     }
                     a = &model->vtxs[tri->v0];
@@ -146,7 +146,7 @@ s32 func_80213490(s32 terraId, f32 x, f32 y, f32 z, f32 radius, s32 **outIds, f3
                         rotateVec2ByQuarterTurns(-tile->quarterTurns, &gHitPosArray[gHitCount].x, &gHitPosArray[gHitCount].y);
                     }
                     gHitScoreArray[gHitCount] /= -radius * model->scale;
-                    gHitIdArray[gHitCount] = ((cellIndex & 0x3FF) << 22) + ((k & 0x3FF) << 12) + (l & 0xFFF);
+                    gHitIdArray[gHitCount] = ((cellIndex & 0x3FF) << 22) + ((partIndex & 0x3FF) << 12) + (triIndex & 0xFFF);
                     gHitCount++;
                     if (gHitCount >= gPoolConfig.maxHits) {
                         uvSysPropsCheckCapacity(gHitCount, sDbNQueriesNameStr, &gHitQueryCapacity);

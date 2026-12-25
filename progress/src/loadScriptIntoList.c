@@ -23,7 +23,7 @@ extern u8 D_80328D34[];
 extern u8 D_80328D70[];
 extern u8 D_80328D90[];
 
-void func_802F9668(ScriptList *list, s16 scriptId) {
+/* Loads script scriptId from its user file into a free slot of the list: parses the SCPT chunk's entries into a new Script. Logs and returns on a duplicate id, a full list, or an unknown opcode. */ void loadScriptIntoList(ScriptList *list, s16 scriptId) {
     s32 i;
     s32 fileSlot;
     s32 k;

@@ -1,5 +1,5 @@
 s32 setSubSlotState(s32, s32);
-s32 func_802F9668(s32, s32);
+s32 loadScriptIntoList(s32, s32);
 s32 processScriptById(s32, s32);
 extern u8 sGameMode;
 
@@ -12,11 +12,11 @@ extern u8 sGameMode;
     }
     goto blockB;
 blockA:
-    func_802F9668(*stagePtr + 0x10, 9);
+    loadScriptIntoList(*stagePtr + 0x10, 9);
     processScriptById(*stagePtr + 0x10, 9);
     goto end;
 blockB:
-    func_802F9668(*stagePtr + 0x10, 7);
+    loadScriptIntoList(*stagePtr + 0x10, 7);
     processScriptById(*stagePtr + 0x10, 7);
 end:
     setSubSlotState(*stagePtr + 0x78, 2);

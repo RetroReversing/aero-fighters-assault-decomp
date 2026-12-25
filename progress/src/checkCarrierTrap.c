@@ -25,7 +25,7 @@ void setStatGauges(Fade *, f32, f32, f32, f32, f32);
 void updateObjSlotStats(Fade *, s32);
 void setSubObjectLink(AuxSlot *);
 void initItemPickup(Stage *);
-void func_802F9668(u8 *, s32);
+void loadScriptIntoList(u8 *, s32);
 void processScriptById(u8 *, s16);
 void setSubSlotState(u8 *, unsigned short);
 void fillTileMap(s32, s32, s32);
@@ -107,7 +107,7 @@ extern "C" s32 checkCarrierTrap(Stage *stage, f32 distance, f32 dt) {
                 aux->unk78 = 0;
                 setSubObjectLink(aux);
                 initItemPickup(stage);
-                func_802F9668(stage->game->scripts, 8);
+                loadScriptIntoList(stage->game->scripts, 8);
                 processScriptById(stage->game->scripts, 8);
                 setSubSlotState(stage->game->unk78, 2);
                 fillTileMap(0, 0, 0);

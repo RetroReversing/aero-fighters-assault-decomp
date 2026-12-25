@@ -17,7 +17,7 @@ s32 resetMenuCursorState(void);
 s32 setMenuCursorDefaults(void);
 void initPadButtonMasks(void *);
 void func_8030BFA0(s32);
-s32 func_8030ACCC(s32 arg0) {
+/* Reads the 512-byte save block from EEPROM and checks the byte sum and the 'lh' magic at 0xFC. On failure it resets the menu state to defaults and returns 0; otherwise it unpacks scores, names, button masks and settings into the menu state and returns 1. */ s32 loadSaveFromEeprom(s32 arg0) {
 u8 *p; s32 j; s32 i; u8 chk; s32 sum; s32 tmp;
 eepromFileRead(sb, 0, 0x200); p = sb; sum = 0; for (j = 0; j < 0xFE; j++) { sum += sb[j]; } sum = sum & 0xFF; chk = sum; 
 if (p[0xFC] != 0x6C || p[0xFD] != 0x68 || chk != p[0xFE]) {

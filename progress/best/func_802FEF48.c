@@ -35,7 +35,7 @@ void *getObjectSlot(s32, M2C_UNK);                  /* extern */
 M2C_UNK setupStageSlot(s32, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK updateObjSlotStats(s32, M2C_UNK);                /* extern */
-M2C_UNK func_802F9668(s32, M2C_UNK);                /* extern */
+M2C_UNK loadScriptIntoList(s32, M2C_UNK);                /* extern */
 M2C_UNK processScriptById(s32, M2C_UNK);                /* extern */
 s32 anyScriptTrackActive(s32);                             /* extern */
 M2C_UNK updateSpawnZones(u8 *);                        /* extern */
@@ -149,7 +149,7 @@ s32 func_802FEF48(u8 *arg0, f32 arg1, f32 arg2) {
         if ((((Rec_func_802FEF48_arg0 *) arg0)->m9B29) == 0) {
             temp_s0 = getObjectSlot((((Rec_func_802FEF48_arg0 *) arg0)->m14), 1);
             (((Rec_func_802FEF48_arg0 *) arg0)->m9B2C) = initNamedSinglePart((((Rec_func_802FEF48_arg0 *) arg0)->m14), (s32) spCC);
-            func_802F9668((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10, 0xA);
+            loadScriptIntoList((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10, 0xA);
             processScriptById((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x10, 0xA);
             setSubSlotState((((Rec_func_802FEF48_arg0 *) arg0)->m14) + 0x78, 6U);
             applyEntityProps(getVehicleEntityId(arg0 + 0x70), 3, 0, 0);

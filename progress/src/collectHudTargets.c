@@ -17,7 +17,7 @@ s32 func_8028C238(void *);
 void func_8028C240(void *, f32 *, f32 *, f32 *);
 s32 func_8028C3D0(void *);
 void func_8022970C(Mtx4 *);
-s32 collectHudTargets(World *w, void *m, Obj **objs, void **objs2, s32 *types, s32 n, f32 range, f32 scale, s32 mode) {
+/* Collects up to n targets (the player craft, bases, enemies and objects) within range and a scale-based angle of the view matrix, keeping the nearest ones in objs/objs2. The set of candidates depends on mode. Returns how many distances are under 9000. */ s32 collectHudTargets(World *w, void *m, Obj **objs, void **objs2, s32 *types, s32 n, f32 range, f32 scale, s32 mode) {
 s32 i; s32 j; f32 x0; f32 x1; f32 x2; f32 x3; f32 d; f32 lim; Mtx4 mtx; f32 dist[10]; f32 best; s32 bi; Obj *p;
 bi = 0;
 for (i = 0; i < n; i++) { dist[i] = 10000.0f; types[i] = 0; }
