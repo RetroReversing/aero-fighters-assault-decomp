@@ -11653,14 +11653,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71caefd536dbdf5ededfa492d5bab935b227ff55212741fa9119cf22771d9cf"
  },
  {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to keep the claim from lapsing. The machine draft is not compilable as is (undefined D_8025C3E4 and D_8025C394, __repair_rows goto, if(1) blocks). It is a 756-byte loop over a per-record table (arg4 record fields 0, 4, 0xC, 0x10; D_8024E710 chain at 0x1C/0x20) calling func_80228CE0, copy_matrix, func_8022A210, func_80228D0C, func_80228D9C and func_80217940, with a spilled 0x30 matrix local. Next step: declare D_8025C3E4 and D_8025C394 as extern data (check their types with get_data_unit), remove the repair scaffolding, and rebuild the loop with the bit-test on arg4->field_10 and the 0x24-byte record stride from the target assembly, then compile once to read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655433.210479,
-  "score_before": 3078,
-  "score_after": 3078
- },
- {
   "function": "findHitInChannel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released to avoid a lapsed claim. Near-twin of func_802165D0 (same record walk over D_8024E710 chain, copy_matrix into a 0x30 matrix local, D_8025C3E4 / D_8025C394 externs, func_80216534 call). Draft is not compilable as is (undefined externs, repair scaffolding, goto block labels). Next step: first match func_802165D0's body, then port the working C here, changing the arg3-based fields and the (<<5)<<1 stride to match the target. Check whether temp_s4 is set before use in the loop (the draft reads it before writing).",
   "by": "api-claude-haiku-5-5-20",
@@ -31157,14 +31149,6 @@
   "score_after": 2513
  },
  {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending session on context budget. Draft is not compilable: D_8025C3E4 and D_8025C394 need extern declarations (s32 data), the __repair_rows goto, `if (1) {}` blocks and the __repair_record_arg4 struct cast are m2c junk to remove. Next step: strip the junk, declare the two data symbols, and compile_and_diff; the loop body is over 0x24-byte records at temp_s5->+0 with a per-record count at temp_s5->+4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791616.126931,
-  "score_before": 3018,
-  "score_after": 3018
- },
- {
   "function": "findHitInChannel",
   "text": "Clean rewrite (rev 6e3ecf7b4dc825a71a4a, score 2101) built from assembly; logic verified: record = D_8024E710->0x1C[arg3->field_0]; field_4 is u16* (lhu, <<6 copy_matrix index); local matrix is f32[16] at sp+0x6C (0x40 bytes, translation mat[12..14] = the 0x9C/A0/A4 floats scaled by fs0=1/(rec+0x20 * (rec+0x1C / field_C)^2)); entry struct stride 0x24; loop exits via s3+1==fp -> s3=0; return via func_80216534 result if >=0. Remaining diff is structural: target frame 0xC8 with mat at 0x6C and rec at 0xB0, args spilled at 0xC8/0xCC/0xD0; ours is 0xD8 and spills arg3 (sw $a3) because it is live across func_80228CE0, whereas target does `or s7,a3` before that call and keeps s5/fp/s7 as the struct-pointer/count/arg3 regs. Next step: try removing the separate d/sq/inv locals (compute fs0 inline) and/or make the s7 copy the very first statement with a separate struct pointer var so the copy happens before the func_80228CE0 call; then check stack offsets (rec should be at 0xB0, not 0x94).",
   "by": "api-claude-haiku-5-5-20",
@@ -40562,14 +40546,6 @@
   "score_before": 2611,
   "score_after": 2611,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71caefd536dbdf5ededfa492d5bab935b227ff55212741fa9119cf22771d9cf"
- },
- {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session because of effort budget. The machine draft does not compile as is: undefined D_8025C3E4 and D_8025C394 need extern s32 declarations, and it has m2c junk (the __repair_rows goto, if (1) {} blocks, do/while(0), the __repair_record_arg4 cast, if (0) goto). Structure: 756-byte loop over a per-record table; arg4 is a record with fields at 0 (u16), 4, 0xC (float), 0x10 (bitmask); D_8024E710 chain at 0x1C/0x20; calls func_80228CE0, copy_matrix, func_8022A210, func_80228D0C, func_80228D9C, func_80217940. Next step: strip the junk, declare the two data symbols, compile_and_diff, then fix the loop structure against the asm.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817710.1695812,
-  "score_before": 3018,
-  "score_after": 3018
  },
  {
   "function": "findHitInChannel",
@@ -52275,14 +52251,6 @@
   "score_after": 2513
  },
  {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget). Draft is not compilable: declare D_8025C3E4 and D_8025C394 as extern s32; remove the __repair_rows goto, if (1) {} / if (0) blocks, do{}while(0) wrappers and the __repair_record_arg4 struct cast. Next step: strip the junk, compile_and_diff, then fix the loop over the per-record table (756 bytes, copy_matrix into a 0x30 local sp80, func_80228D9C loop).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846856.277042,
-  "score_before": 3018,
-  "score_after": 3018
- },
- {
   "function": "findHitInChannel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget). Use the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101) as the start, not this draft. Draft needs D_8025C3E4 and D_8025C394 declared as extern s32, and the goto/do-while(0)/__repair_record cast junk removed. Sibling of func_802165D0 (same record loop, the other branch). Next step: start from rev 6e3ecf7b4dc825a71a4a, compile_and_diff, and fix the register/frame diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -57444,14 +57412,6 @@
   "score_after": 2513
  },
  {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Draft does not compile: declare D_8025C3E4 and D_8025C394 as extern s32 (the header lacks them), and remove the __repair_rows goto, if (1) {} / if (0) blocks, do{}while(0) wrappers, and the __repair_record_arg4 struct cast. Structure: 756-byte loop over a per-record table (records of 0x24 bytes at *(s32*)(D_8024E710+0x1C)-based table), with copy_matrix into a 0x30 local array and func_80217940 calls. Next step: strip the junk, compile once, and fix the loop-record indexing against the target's lw/sll sequence.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796859224.225854,
-  "score_before": 3018,
-  "score_after": 3018
- },
- {
   "function": "findHitInChannel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Near-twin of func_802165D0 (same per-record loop, the other branch). Draft does not compile: declare D_8025C3E4 and D_8025C394 as extern s32 (currently undefined), and remove the goto/do-while(0)/__repair_record cast junk. Start from the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101) per the earlier handoff, not this draft. Next step: compile that clean rewrite once, then align the loop record indexing with the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -61652,14 +61612,6 @@
   "score_before": 2611,
   "score_after": 2611,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71caefd536dbdf5ededfa492d5bab935b227ff55212741fa9119cf22771d9cf"
- },
- {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. 756-byte loop over a per-record table (D_8024E710 record -> s7, s5 table of 0x24-byte entries, count u8 at +4 of s5). Draft is not compilable as is: needs extern D_8025C3E4/D_8025C394 declared (they are in the header per saved C), remove the __repair_rows goto, if(1){} / if(0){} blocks, do{}while(0) wrappers, and the __repair_record_arg4 cast struct. Use copy_matrix(&sp80,...) with sp80 as a 0x30-byte local. Frame is 0xE8. Next step: strip the junk from the m2c draft, compile_and_diff, then fix frame layout (spB0/spB4/spB8 f32 locals) before register work.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796873178.982042,
-  "score_before": 3018,
-  "score_after": 3018
  },
  {
   "function": "findHitInChannel",
@@ -71034,14 +70986,6 @@
   "score_after": 2732
  },
  {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Draft cleanup first: declare D_8025C3E4 and D_8025C394 as extern s32; remove the __repair_rows goto, the if (1) {} and if (0) {} blocks, the do{}while(0) wrappers and the __repair_record_arg4 struct cast (use arg4 as a plain pointer with field offsets). Next step: compile the cleaned draft and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011993.280735,
-  "score_before": 3018,
-  "score_after": 3018
- },
- {
   "function": "findHitInChannel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Start from the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101, per the earlier handoff) rather than this draft. Draft cleanup if needed: declare D_8025C3E4 and D_8025C394 as extern s32; remove the goto/do-while(0) wrappers and the __repair_record_arg3 cast. Next step: compile the clean rewrite and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -75376,14 +75320,6 @@
   "score_after": 2732
  },
  {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 756-byte loop over per-record table. Not compiled this session (effort budget). Draft is not compilable as is: remove the __repair_rows goto, the if (1) {} / if (0) {} blocks, the do{}while(0) wrappers, and the __repair_record_arg4 struct cast (use arg4 as a plain pointer with field offsets). Declare D_8025C3E4 and D_8025C394 as extern s32. Next step: clean the draft, compile once, then look at the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026982.0287738,
-  "score_before": 3018,
-  "score_after": 3018
- },
- {
   "function": "findHitInChannel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Sibling of func_802165D0 (same per-record loop). Not compiled this session (effort budget). The draft here is not compilable as is. Start from the clean rewrite at revision 6e3ecf7b4dc825a71a4a (score 2101) rather than this draft. Next step: compile that rewrite and check the first mismatch; reuse the fixes made in func_802165D0.",
   "by": "api-claude-haiku-5-5-20",
@@ -77152,14 +77088,6 @@
   "score_before": 7310,
   "score_after": 7205,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d160958828f780914482c79d68a16bd0059ce148f4b019732f9f9e5c409fdf37"
- },
- {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget nearly used. Draft is not compilable: remove the __repair_rows goto and if(0)/if(1){} blocks, the do{}while(0) wrappers and the __repair_record_arg4 struct cast (use arg4 as a plain pointer with field offsets). Declare D_8025C3E4 and D_8025C394 as extern s32. Next step: clean the draft, compile once with compile_and_diff, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032234.326886,
-  "score_before": 3018,
-  "score_after": 3018
  },
  {
   "function": "findHitInChannel",
@@ -80510,15 +80438,6 @@
   "score_after": 4087
  },
  {
-  "function": "func_802165D0",
-  "text": "Cleaned the draft (no goto/if(0)/if(1)/do-while(0)/struct cast; arg4 read via char* offsets: s16 at +0, s32 at +4 table, s32 at +0x10 mask, f32 at +0xC). It compiles, but scores 7577 (worse than saved best 3018). Mismatches: target frame 0xe8, ours 0x108; target keeps arg4 in $a0 (ours moves it to $fp, extra 'sw $fp,0x78($sp)' spill); target reads gChanState via $t6 and loads s5 into $s5 and fp into $fp, ours uses $s6/$s0. Also the target's 'spB0/spB4/spB8' else-branch is likely not three separate float scales (the original probably has 5 unused spB-stores; unresolved). Next step: make the local set match the target: keep arg4 as a plain void* parameter used directly (no copy into a fp-held local), drop the var_s0 two-step flag into the single-expression form used by the target's bnel/bne sequence, and try_local_repairs(spill_normalization, stack_padding) on that revision.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040246.4784489,
-  "score_before": 3018,
-  "score_after": 3018,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
- },
- {
   "function": "osEepromWrite",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the -O1 profile (try_compiler, ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712) with a cleaned draft: score 2745 (74.6%), better than the -O2 best 8139 under the function's own profile but not exact. Remaining diffs: frame 0x38 in target vs 0x40 ours; the status struct is split as lhu 0x1c (u16 status) and lbu 0x1e (flag byte) in the target, so declare sp1C as u16 at 0x1c and read the flag as u8 at 0x1e (not s32 sp1E); the 0x10-iteration fill loop writes gEepPifCmdBuffer at byte stride (target uses sw $t4 at %lo with stride 4 per element, need pointer-of-u32 style); argument order of the w/ __osPackEepWriteData spills (arg1 in lbu $a0 0x3f, arg2 reloaded from 0x40). Next step: retype locals to match the 0x1c/0x1e layout and rerun try_compiler at -O1 with the same flags; then suggest() if exact.",
   "by": "api-claude-haiku-5-5-20",
@@ -81906,14 +81825,6 @@
   "created_at": 1797042669.445728,
   "score_before": 1830,
   "score_after": 1830
- },
- {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget reached. The draft at rev 8e26de47ea638dc6d734 is not clean. Remove the __repair_rows goto, the if(0)/if(1) blocks and the do-while(0) wrappers, and the __repair_record_arg4 cast (use arg4 as a plain pointer with field offsets). Declare D_8025C3E4 and D_8025C394 as extern s32. Saved best is 3018 (per the handoff), and a cleaned copy scored 7577 (worse). Next step: the frame is 0xE8 in the target vs 0x108 in the draft. Keep arg4 in $a0 to avoid the extra fp spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042677.673337,
-  "score_before": 3018,
-  "score_after": 3018
  },
  {
   "function": "findHitInChannel",
@@ -100744,15 +100655,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71caefd536dbdf5ededfa492d5bab935b227ff55212741fa9119cf22771d9cf"
  },
  {
-  "function": "func_802165D0",
-  "text": "Not matched, releasing at low effort budget. Clean rewrite (arg4 read as byte offsets, s32 sp80[12], goto-free loop) scored 7943 vs saved best 3017, so saved best is still the start point. Main mismatch is frame/spill layout: target frame 0xe8 with arg0/arg1 spilled at 0xe8/0xec and ra at 0x6c; ours 0x100 with extra s7 spills. Target keeps arg4 in $a0 and reads gChanState via $t6. Next step: start from saved best (get_candidate base=saved_best), fix the frame size and spill order before touching the math. Untested.",
-  "by": "claude-haiku-61",
-  "created_at": 1797280434.534028,
-  "score_before": 3018,
-  "score_after": 3018,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
- },
- {
   "function": "findHitInChannel",
   "text": "Not matched. Cleaned rewrite (no goto/do-while wrappers, sp6C as s32[12], arg3 via byte offsets) compiled at 7480 vs saved best 2016. Measured mismatch: frame 0xe8 vs target 0xc8, and every spill is 0x18 too high (ra at 0x6c vs 0x54), so the stack layout is off before the math. gChanState is loaded into $t8 (target $t6). Untested next step: start from saved best, shrink the sp6C array or the float locals to bring the frame to 0xc8, then fix the spill order. Sibling func_802165D0 has the same frame gap (0x100 vs 0xe8), so fix both with the same change.",
   "by": "claude-haiku-61",
@@ -108687,14 +108589,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71caefd536dbdf5ededfa492d5bab935b227ff55212741fa9119cf22771d9cf"
  },
  {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released unworked at this session's effort budget. Current draft (rev 6fb95ca...) is not clean: it has `if (1) {}` / `if (0)` blocks, a goto into a __repair_rows label, do-while(0) wrappers, and an uninitialised spB0/spB4/spB8 use. Saved best (3017-3018) is the start point; a clean rewrite earlier scored 7943. Target frame is 0xe8 with arg0/arg1 spilled at 0xe8/0xec and ra at 0x6c; keep arg4 in $a0 and read gChanState via $t6. Next step: from saved best, fix the frame size and spill layout first, then the loop over the 0x24-byte records (flag bits at +7, mask from arg4+0x10).",
-  "by": "claude-haiku-61",
-  "created_at": 1797387101.507618,
-  "score_before": 3017,
-  "score_after": 3017
- },
- {
   "function": "findHitInChannel",
   "text": "Not matched. Fresh clean rewrite scored 11214 vs saved best 2016 (worse). Measured: target frame 0xc8 with ra at 0x54; rewrite frame 0xe0 with ra at 0x5c; gChanState loads go to $t8 not $t6; rewrite adds an extra lw $s6,8($fp) and lbu count spill the target lacks. Next step: start from saved best (get_candidate base=saved_best) and fix the frame size first (0xc8), then the ra/fp spill offsets, before touching the loop body. Released at low effort budget with no further compile.",
   "by": "claude-haiku-61",
@@ -113472,15 +113366,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71caefd536dbdf5ededfa492d5bab935b227ff55212741fa9119cf22771d9cf"
  },
  {
-  "function": "func_802165D0",
-  "text": "Not matched. Saved best (3017) is the start point. A clean stub rewrite (13 insns, arg2/arg3 as f32, goto-free) scored 18362, so it is worse and was discarded. Target is 189 insns with a 0xe8 frame: ra at 0x6c, fp/s7..s2 saved, sdc1 fs0..fs3 at 0x28..0x40, arg0/arg1 spilled at 0xe8/0xec. Entry moves $a2/$a3 into $fs2/$fs3 with mtc1, which may mean arg2/arg3 are read as raw bits (unverified). Next step: rebuild the full control flow from the target assembly before tuning registers or the frame; the saved best's loop structure is the closest existing shape.\n(The best attempt is now C that does what the game does, score 3017: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-61",
-  "created_at": 1797402998.187723,
-  "score_before": 3018,
-  "score_after": 3017,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
- },
- {
   "function": "findHitInChannel",
   "text": "Not matched. Saved best is 2016 (start point). Working candidate rev e03a60bb scores 2215 (88% match, 193 vs 189 insns). Measured: target frame 0xc8 with ra at 0x54, and gChanState loaded via $t6; our frame is 0xb8 and the float-arg spills sit at 0xb8..0xbc instead of 0xc8..0xcc. Trying sp6C as s32[5] made it slightly worse (2221). Also the candidate loads the record pointer into $t1 where the target uses $v0. Next step: add 0x10 to the frame (e.g. a 4-word local), then fix the float spill offsets, then the register choice for the record pointer.",
   "by": "claude-haiku-61",
@@ -116042,15 +115927,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71caefd536dbdf5ededfa492d5bab935b227ff55212741fa9119cf22771d9cf"
  },
  {
-  "function": "func_802165D0",
-  "text": "Not matched. My stub rewrite (13 insns, prologue + one call) scored 18362 vs saved best 3017, so it was discarded and the candidate is restored to saved_best (rev 7302e73...). Target: 189 insns, 0xe8 frame, ra at 0x6c, fp/s7..s2 saved, sdc1 fs0..fs3 at 0x28..0x40, arg0/arg1 spilled at 0xe8/0xec. The saved best is a degenerate draft (`if (1) {}`, goto into a label, do-while(0)) and still has uninitialised spB0/spB4/spB8 uses. Next step: rebuild the loop body from the target assembly (0x24-byte record stride at s3*0x24, flag bits at +7, copy_matrix of 0x40-byte blocks, func_8022A210 on s3==0) with clean control flow, then fix the frame.",
-  "by": "claude-haiku-61",
-  "created_at": 1797411790.051548,
-  "score_before": 3017,
-  "score_after": 3017,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
- },
- {
   "function": "findHitInChannel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match; released without compiling at this session's effort budget. Its candidate is a degenerate draft (nested do{}while(0), goto into block labels, uninitialised temp_s4 read before assignment in loop_2). Sibling of func_802165D0 (same record/copy_matrix loop, same gChanState walk). Saved best 2016 is the start point; a working candidate at 2215 (193 vs 189 insns, frame 0xb8 vs target 0xc8, ra at 0x54) and a clean rewrite at 11214 were tried by the previous agent. Next step: fix the frame first (0xc8, with float-arg spills at 0xc8..0xcc), then the ra/fp spill offsets, then the gChanState load register ($t6 not $t8).",
   "by": "claude-haiku-61",
@@ -116320,15 +116196,6 @@
   "score_before": 1032,
   "score_after": 1032,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:dcbaa94fae12792cdb82b86139f36422ce4b70d549255df8b256e19fccf7e31f"
- },
- {
-  "function": "func_802165D0",
-  "text": "Not matched. Saved best (3017, rev 7302e73...) restored as the baseline. This session tried a clean full rewrite with f32 arg2/arg3, a flat loop and a 0x30 sp80 buffer: it scored 11701 (worse), and the target's 0xe8 frame / ra at 0x6c did not come out. Target is 189 insns: entry does mtc1 $a2/$a3 into fs2/fs3 (so arg2/arg3 are read as raw bits, unverified), sdc1 fs0..fs3 at 0x28..0x40, arg0/arg1 spilled at 0xe8/0xec. Next step: get the frame first (0xe8 with ra at 0x6c and the s-register save slots at 0x48..0x64) by adjusting locals, then fix the arg2/arg3 typing from the entry mtc1s.",
-  "by": "claude-haiku-61",
-  "created_at": 1797412715.749753,
-  "score_before": 3017,
-  "score_after": 3017,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
  },
  {
   "function": "pfsReadBlock",
@@ -122849,14 +122716,6 @@
   "score_before": 2611,
   "score_after": 2611,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d71caefd536dbdf5ededfa492d5bab935b227ff55212741fa9119cf22771d9cf"
- },
- {
-  "function": "func_802165D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The saved best (3017) is a degenerate draft with goto/do-while(0) scaffolding and uninitialised spB0. Prior clean rewrites scored 11701 and 18362. Target: 189 insns, 0xe8 frame, ra at 0x6c, sdc1 fs0..fs3 at 0x28..0x40, arg0/arg1 spilled at 0xe8/0xec. Next step: rebuild the control flow from get_assembly, starting with the prologue and the frame size, before tuning any registers.",
-  "by": "claude-haiku-60",
-  "created_at": 1797791590.275044,
-  "score_before": 3017,
-  "score_after": 3017
  },
  {
   "function": "findHitInChannel",
@@ -133929,5 +133788,146 @@
   "created_at": 1798183520.915003,
   "score_before": 8908,
   "score_after": 8908
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to keep the claim from lapsing. The machine draft is not compilable as is (undefined D_8025C3E4 and D_8025C394, __repair_rows goto, if(1) blocks). It is a 756-byte loop over a per-record table (arg4 record fields 0, 4, 0xC, 0x10; D_8024E710 chain at 0x1C/0x20) calling func_80228CE0, copy_matrix, func_8022A210, func_80228D0C, func_80228D9C and func_80217940, with a spilled 0x30 matrix local. Next step: declare D_8025C3E4 and D_8025C394 as extern data (check their types with get_data_unit), remove the repair scaffolding, and rebuild the loop with the bit-test on arg4->field_10 and the 0x24-byte record stride from the target assembly, then compile once to read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655433.210479,
+  "score_before": 3078,
+  "score_after": 3078
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending session on context budget. Draft is not compilable: D_8025C3E4 and D_8025C394 need extern declarations (s32 data), the __repair_rows goto, `if (1) {}` blocks and the __repair_record_arg4 struct cast are m2c junk to remove. Next step: strip the junk, declare the two data symbols, and compile_and_diff; the loop body is over 0x24-byte records at temp_s5->+0 with a per-record count at temp_s5->+4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791616.126931,
+  "score_before": 3018,
+  "score_after": 3018
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session because of effort budget. The machine draft does not compile as is: undefined D_8025C3E4 and D_8025C394 need extern s32 declarations, and it has m2c junk (the __repair_rows goto, if (1) {} blocks, do/while(0), the __repair_record_arg4 cast, if (0) goto). Structure: 756-byte loop over a per-record table; arg4 is a record with fields at 0 (u16), 4, 0xC (float), 0x10 (bitmask); D_8024E710 chain at 0x1C/0x20; calls func_80228CE0, copy_matrix, func_8022A210, func_80228D0C, func_80228D9C, func_80217940. Next step: strip the junk, declare the two data symbols, compile_and_diff, then fix the loop structure against the asm.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817710.1695812,
+  "score_before": 3018,
+  "score_after": 3018
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget). Draft is not compilable: declare D_8025C3E4 and D_8025C394 as extern s32; remove the __repair_rows goto, if (1) {} / if (0) blocks, do{}while(0) wrappers and the __repair_record_arg4 struct cast. Next step: strip the junk, compile_and_diff, then fix the loop over the per-record table (756 bytes, copy_matrix into a 0x30 local sp80, func_80228D9C loop).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846856.277042,
+  "score_before": 3018,
+  "score_after": 3018
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. Draft does not compile: declare D_8025C3E4 and D_8025C394 as extern s32 (the header lacks them), and remove the __repair_rows goto, if (1) {} / if (0) blocks, do{}while(0) wrappers, and the __repair_record_arg4 struct cast. Structure: 756-byte loop over a per-record table (records of 0x24 bytes at *(s32*)(D_8024E710+0x1C)-based table), with copy_matrix into a 0x30 local array and func_80217940 calls. Next step: strip the junk, compile once, and fix the loop-record indexing against the target's lw/sll sequence.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796859224.225854,
+  "score_before": 3018,
+  "score_after": 3018
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for context budget. 756-byte loop over a per-record table (D_8024E710 record -> s7, s5 table of 0x24-byte entries, count u8 at +4 of s5). Draft is not compilable as is: needs extern D_8025C3E4/D_8025C394 declared (they are in the header per saved C), remove the __repair_rows goto, if(1){} / if(0){} blocks, do{}while(0) wrappers, and the __repair_record_arg4 cast struct. Use copy_matrix(&sp80,...) with sp80 as a 0x30-byte local. Frame is 0xE8. Next step: strip the junk from the m2c draft, compile_and_diff, then fix frame layout (spB0/spB4/spB8 f32 locals) before register work.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796873178.982042,
+  "score_before": 3018,
+  "score_after": 3018
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session context budget nearly used, released unworked. Draft cleanup first: declare D_8025C3E4 and D_8025C394 as extern s32; remove the __repair_rows goto, the if (1) {} and if (0) {} blocks, the do{}while(0) wrappers and the __repair_record_arg4 struct cast (use arg4 as a plain pointer with field offsets). Next step: compile the cleaned draft and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011993.280735,
+  "score_before": 3018,
+  "score_after": 3018
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 756-byte loop over per-record table. Not compiled this session (effort budget). Draft is not compilable as is: remove the __repair_rows goto, the if (1) {} / if (0) {} blocks, the do{}while(0) wrappers, and the __repair_record_arg4 struct cast (use arg4 as a plain pointer with field offsets). Declare D_8025C3E4 and D_8025C394 as extern s32. Next step: clean the draft, compile once, then look at the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026982.0287738,
+  "score_before": 3018,
+  "score_after": 3018
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; effort budget nearly used. Draft is not compilable: remove the __repair_rows goto and if(0)/if(1){} blocks, the do{}while(0) wrappers and the __repair_record_arg4 struct cast (use arg4 as a plain pointer with field offsets). Declare D_8025C3E4 and D_8025C394 as extern s32. Next step: clean the draft, compile once with compile_and_diff, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032234.326886,
+  "score_before": 3018,
+  "score_after": 3018
+ },
+ {
+  "function": "func_802165D0",
+  "text": "Cleaned the draft (no goto/if(0)/if(1)/do-while(0)/struct cast; arg4 read via char* offsets: s16 at +0, s32 at +4 table, s32 at +0x10 mask, f32 at +0xC). It compiles, but scores 7577 (worse than saved best 3018). Mismatches: target frame 0xe8, ours 0x108; target keeps arg4 in $a0 (ours moves it to $fp, extra 'sw $fp,0x78($sp)' spill); target reads gChanState via $t6 and loads s5 into $s5 and fp into $fp, ours uses $s6/$s0. Also the target's 'spB0/spB4/spB8' else-branch is likely not three separate float scales (the original probably has 5 unused spB-stores; unresolved). Next step: make the local set match the target: keep arg4 as a plain void* parameter used directly (no copy into a fp-held local), drop the var_s0 two-step flag into the single-expression form used by the target's bnel/bne sequence, and try_local_repairs(spill_normalization, stack_padding) on that revision.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040246.4784489,
+  "score_before": 3018,
+  "score_after": 3018,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session effort budget reached. The draft at rev 8e26de47ea638dc6d734 is not clean. Remove the __repair_rows goto, the if(0)/if(1) blocks and the do-while(0) wrappers, and the __repair_record_arg4 cast (use arg4 as a plain pointer with field offsets). Declare D_8025C3E4 and D_8025C394 as extern s32. Saved best is 3018 (per the handoff), and a cleaned copy scored 7577 (worse). Next step: the frame is 0xE8 in the target vs 0x108 in the draft. Keep arg4 in $a0 to avoid the extra fp spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042677.673337,
+  "score_before": 3018,
+  "score_after": 3018
+ },
+ {
+  "function": "func_802165D0",
+  "text": "Not matched, releasing at low effort budget. Clean rewrite (arg4 read as byte offsets, s32 sp80[12], goto-free loop) scored 7943 vs saved best 3017, so saved best is still the start point. Main mismatch is frame/spill layout: target frame 0xe8 with arg0/arg1 spilled at 0xe8/0xec and ra at 0x6c; ours 0x100 with extra s7 spills. Target keeps arg4 in $a0 and reads gChanState via $t6. Next step: start from saved best (get_candidate base=saved_best), fix the frame size and spill order before touching the math. Untested.",
+  "by": "claude-haiku-61",
+  "created_at": 1797280434.534028,
+  "score_before": 3018,
+  "score_after": 3018,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released unworked at this session's effort budget. Current draft (rev 6fb95ca...) is not clean: it has `if (1) {}` / `if (0)` blocks, a goto into a __repair_rows label, do-while(0) wrappers, and an uninitialised spB0/spB4/spB8 use. Saved best (3017-3018) is the start point; a clean rewrite earlier scored 7943. Target frame is 0xe8 with arg0/arg1 spilled at 0xe8/0xec and ra at 0x6c; keep arg4 in $a0 and read gChanState via $t6. Next step: from saved best, fix the frame size and spill layout first, then the loop over the 0x24-byte records (flag bits at +7, mask from arg4+0x10).",
+  "by": "claude-haiku-61",
+  "created_at": 1797387101.507618,
+  "score_before": 3017,
+  "score_after": 3017
+ },
+ {
+  "function": "func_802165D0",
+  "text": "Not matched. Saved best (3017) is the start point. A clean stub rewrite (13 insns, arg2/arg3 as f32, goto-free) scored 18362, so it is worse and was discarded. Target is 189 insns with a 0xe8 frame: ra at 0x6c, fp/s7..s2 saved, sdc1 fs0..fs3 at 0x28..0x40, arg0/arg1 spilled at 0xe8/0xec. Entry moves $a2/$a3 into $fs2/$fs3 with mtc1, which may mean arg2/arg3 are read as raw bits (unverified). Next step: rebuild the full control flow from the target assembly before tuning registers or the frame; the saved best's loop structure is the closest existing shape.\n(The best attempt is now C that does what the game does, score 3017: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-61",
+  "created_at": 1797402998.187723,
+  "score_before": 3018,
+  "score_after": 3017,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
+ },
+ {
+  "function": "func_802165D0",
+  "text": "Not matched. My stub rewrite (13 insns, prologue + one call) scored 18362 vs saved best 3017, so it was discarded and the candidate is restored to saved_best (rev 7302e73...). Target: 189 insns, 0xe8 frame, ra at 0x6c, fp/s7..s2 saved, sdc1 fs0..fs3 at 0x28..0x40, arg0/arg1 spilled at 0xe8/0xec. The saved best is a degenerate draft (`if (1) {}`, goto into a label, do-while(0)) and still has uninitialised spB0/spB4/spB8 uses. Next step: rebuild the loop body from the target assembly (0x24-byte record stride at s3*0x24, flag bits at +7, copy_matrix of 0x40-byte blocks, func_8022A210 on s3==0) with clean control flow, then fix the frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797411790.051548,
+  "score_before": 3017,
+  "score_after": 3017,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
+ },
+ {
+  "function": "func_802165D0",
+  "text": "Not matched. Saved best (3017, rev 7302e73...) restored as the baseline. This session tried a clean full rewrite with f32 arg2/arg3, a flat loop and a 0x30 sp80 buffer: it scored 11701 (worse), and the target's 0xe8 frame / ra at 0x6c did not come out. Target is 189 insns: entry does mtc1 $a2/$a3 into fs2/fs3 (so arg2/arg3 are read as raw bits, unverified), sdc1 fs0..fs3 at 0x28..0x40, arg0/arg1 spilled at 0xe8/0xec. Next step: get the frame first (0xe8 with ra at 0x6c and the s-register save slots at 0x48..0x64) by adjusting locals, then fix the arg2/arg3 typing from the entry mtc1s.",
+  "by": "claude-haiku-61",
+  "created_at": 1797412715.749753,
+  "score_before": 3017,
+  "score_after": 3017,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ef40995c0dc77d7deef403b82db3c3334bfd97499e2697bd147202a7e4b6cb2a"
+ },
+ {
+  "function": "func_802165D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The saved best (3017) is a degenerate draft with goto/do-while(0) scaffolding and uninitialised spB0. Prior clean rewrites scored 11701 and 18362. Target: 189 insns, 0xe8 frame, ra at 0x6c, sdc1 fs0..fs3 at 0x28..0x40, arg0/arg1 spilled at 0xe8/0xec. Next step: rebuild the control flow from get_assembly, starting with the prologue and the frame size, before tuning any registers.",
+  "by": "claude-haiku-60",
+  "created_at": 1797791590.275044,
+  "score_before": 3017,
+  "score_after": 3017
  }
 ]
