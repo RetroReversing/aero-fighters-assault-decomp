@@ -12540,14 +12540,6 @@
   "score_after": null
  },
  {
-  "function": "func_8029AE1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; stopping for context budget, not worked on this session. Recorded best: ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 4681 (vs 6938 under the default ido-7.1 profile). The m2c draft's per-slot pattern (M2C_FIELD(arg0, ..., 0x14D0..0x14DC) passed to func_80318350, and the 0x194/0x1A0 stride arrays) is a plausible structure. Next step: rerun try_compiler with ido-5.3 on the best source, then check the frame size (target 0x1236 bytes unit: sp170, sp164, sp120, spDC, sp9C, sp5C) and the sp-offset ordering before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657963.738668,
-  "score_before": 6938,
-  "score_after": 6938
- },
- {
   "function": "updateBriefingPhase",
   "text": "Not matched. Best so far: revision 507b82d54ba95623aa52 (saved best 2726 -> 817) from try_local_repairs variant 4 = switch_offset_table: `switch (temp_v0 - 1)` with cases 0,1,3,5 plus `case 2: case 4: break;`. This produces the jump-table dispatch (sltiu 6). Remaining mismatch: frame size 0x98 vs target 0x38 (too many spilled/live temps; m2c temp_a3_N/temp_v1_N locals are likely the cause), and register assignment (v1 vs v0 for arg0+0x65FC load, a3/a2 order). Variant 3 (moving D_8032AA80 -= 0xF) made it worse (3041). Next step: rewrite the case bodies with fewer named temps (inline M2C_FIELD chains, one temp per pointer) so the frame shrinks to 0x38; then fix register order with try_local_repairs(declaration_order).",
   "by": "api-claude-haiku-5-5-20",
@@ -14430,14 +14422,6 @@
   "score_after": 10577
  },
  {
-  "function": "func_8029AE1C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4681 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 6938 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796666173.044013,
-  "score_before": 6938,
-  "score_after": 4681
- },
- {
   "function": "func_802A8C48",
   "text": "Profile probe: this saved C scores 2479 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2779 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15172,14 +15156,6 @@
   "created_at": 1796666143.8024461,
   "score_before": 15020,
   "score_after": 10577
- },
- {
-  "function": "func_8029AE1C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4681 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 6938 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796666173.044013,
-  "score_before": 6938,
-  "score_after": 4681
  },
  {
   "function": "func_802A8C48",
@@ -32057,14 +32033,6 @@
   "score_after": null
  },
  {
-  "function": "func_8029AE1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked for turn budget. Best saved C scores 6938 under ido-7.1; the same C scores 4681 under ido-5.3 -O2 and the draft scores 4681 under ido-7.1 -O3. The m2c draft's per-slot pattern (M2C_FIELD offsets 0x14D0..0x14DC passed to func_80318350, the 0x194/0x1A0 stride arrays) needs a struct type before anything else. Next step: try_compiler with ido-5.3 on the saved C, then type the stride arrays as a struct with 0x194 and 0x1A0 element sizes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795290.7091808,
-  "score_before": 3318,
-  "score_after": 3318
- },
- {
   "function": "updateBriefingPhase",
   "text": "Not matched. Key findings: (1) The jump table at D_80340D30 is 4 bytes off in all entries until the target's extra instruction is matched; the missing instruction is the f32 bit-load: target does `lwc1 $f0,0x32a8(s0)` then `mfc1 $a2,$f0` for the f32 arg. Fix that with a local: `fl = *(f32 *)(arg0 + 0x32A8);` declared at function scope, then pass `fl` as the f32 argument (score 537 -> 87, all instructions present). (2) Remaining diff at saved best 87 (rev 249f5afca75d45c2a7fb): frame 0x50 vs target 0x38 (only stack diffs plus register-allocation diffs in case 1 temps). Extra frame comes from locals temp_v1_5_copy/upd1/temp/fl. (3) Rewriting with sp24 kept as local and inline (s32*)(arg0+0x10) casts gives frame 0x40 (rev 59c2b7977b5ae691cfc8, score 207, the same instruction order); dropping fl there breaks the lwc1/mfc1 pair (657). Next step: on rev 59c2b7977b5ae691cfc8 remove the remaining 8 bytes of frame (e.g. drop the `temp` local in case 1 via inline D_8032AA74 read, or drop upd1 by writing D_8032AA80 directly), keeping fl; then fix register order (lui/lbu at case 1 and temp reg numbering).\nLocal repairs spill_normalization/stack_padding/declaration_order on the 87 candidate; rewrite with inline casts (rev 4d3fed 219, 59c2b7 207).\nNo local repair improved 87. Rewrite with inline casts gives frame 0x40 (207) vs target 0x38; removing fl drops the lwc1/mfc1 pair (657).",
   "by": "api-claude-haiku-5-5-20",
@@ -41396,14 +41364,6 @@
   "created_at": 1796820532.114677,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_8029AE1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. The saved best scores 6938 under ido-7.1 and 4681 under ido-5.3 -O2; the machine draft scores 4681 under ido-7.1 -O3. Next step: try_compiler with the -O3 flags on the draft, then check the per-slot M2C_FIELD offsets 0x14D0..0x14DC (passed to func_80318350) and the 0x194/0x1A0 stride arrays, which need a struct type.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820538.289149,
-  "score_before": 3318,
-  "score_after": 3318
  },
  {
   "function": "findAimTargets",
@@ -53131,14 +53091,6 @@
   "score_after": null
  },
  {
-  "function": "func_8029AE1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly spent. Draft scores 4681 under ido-7.1 -O3 per the earlier handoff. Next step: try_compiler with -O3 on the draft, then give the per-slot arrays at 0x14D0..0x14DC and the 0x194/0x1A0 stride a struct type.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848529.424255,
-  "score_before": 3318,
-  "score_after": 3318
- },
- {
   "function": "updateBriefingPhase",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further: session context nearly spent. Best recorded is 52 under ido-5.3 -O2 (see the earlier handoff text). Next step: try_compiler with ido-5.3 on the switch_offset_table revision 507b82d54ba95623aa52, then prune the duplicate temp locals (temp_v1_5_copy, temp, upd1) to bring the frame from 0x98 toward 0x38.",
   "by": "api-claude-haiku-5-5-20",
@@ -58243,15 +58195,6 @@
   "score_after": null
  },
  {
-  "function": "func_8029AE1C",
-  "text": "Not matched. Best stays 3318 (rev 2c120edba15489aae924, m2c draft with M2C_FIELD offsets). Frame: target 0x1b0, candidate 0xd8; target saves ra at 0x4c and s0-s4 at 0x38-0x48, sdc1 f20/f22/f24 at 0x20-0x30, so the target holds about 0xd8 more bytes of locals. Tried this session: typing sp120[17], spDC[17], sp9C[16], sp5C[16], sp170[4] as arrays: score unchanged at 3318, frame still 0xd8, so the array sizes alone do not move the frame. Next step: the target's frame needs locals roughly 0xd8 larger. Find which locals are big (likely Mtx-sized 0x40-byte blocks passed to func_802C5364 / func_80318194 and the 0x14D0-0x14DC per-slot fields) and declare them with those exact sizes, then check whether ido-5.3 -O2 gives the 0x1b0 frame layout. Also the variable names in the draft (sp170 used as &sp170 at offset 0x170, sp120 at 0x120) suggest sp170 sits above a 0x44-byte block at 0x120 that is split by sp164.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864317.218545,
-  "score_before": 3428,
-  "score_after": 3318,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5f66eb5d25560eb5e39d30e5f9f711dab907e4f8988f5606b0cac8301fe5e56"
- },
- {
   "function": "updateBriefingPhase",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best is 52 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, on revision 61443f218c580c748f24 (the m2c-based switch C). Under the function's own ido-7.1 profile the best is 87. Judged this session under ido-5.3: removing the upd1 temp: 102 (worse); removing the u8 temp in case 1 does not compile; replacing temp_v1_5_copy with temp_v1: 52 (unchanged); removing the fl local and passing *(f32*)(arg0+0x32A8) directly: 502 (much worse, keep fl). Remaining mismatch: frame 0x50 vs target 0x38 (target spills sp24 at 0x24 and sp28 at 0x28), plus regalloc on the lbu/lui/sb sequences around D_8032AA80 (target uses t6/t7/v1 where ours uses v0/t5). Next step: under ido-5.3, try a version that keeps sp24 and sp28 as the only spilled locals (drop temp_a0_2 in case 0 and case 1 and inline arg0+0x10 into the calls), and reorder the D_8032AA80 read/-=15 so the address is computed into v1 first.",
   "by": "api-claude-haiku-5-5-20",
@@ -62654,14 +62597,6 @@
   "created_at": 1796875550.9169931,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_8029AE1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Inherited best 3318 (revision 2c120edba15489aae924). The frame is the main problem: target 0x1b0 vs candidate 0xd8. Target saves ra at 0x4c, s0-s4 at 0x38-0x48, and sdc1 f20/f22/f24 at 0x20-0x30, so the target holds about 0xd8 more bytes of locals. Typing sp120[17], spDC[17], sp9C[16], sp5C[16] and sp170[4] as arrays left the score at 3318 with the frame unchanged. Next step: find the real large local (probably a struct or matrix array shared by the func_802C5364 calls) and give the per-slot arrays at 0x14D0..0x14DC and the 0x194/0x1A0 stride a struct type; try_compiler with ido-7.1 -O3 was 4681 in an earlier handoff, so do not switch compiler without evidence.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875557.2135,
-  "score_before": 3318,
-  "score_after": 3318
  },
  {
   "function": "updateBriefingPhase",
@@ -86735,15 +86670,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:06d541c520c0e7093c8353708c9e2f0f9a6009eb4a2f1c8632c6d4a2ade3de03"
  },
  {
-  "function": "func_8029AE1C",
-  "text": "Not matched. Current revision d068ac768246616a29c2 compiles (score 6962; inherited saved best 3318 at 2c120edb is still better by score, but its frame is wrong). Frame now matches target 0x1b0 via arrays: sp170[16], sp164 (s32), sp120[17], spDC[17], sp9C[16], sp5C[16] (declared in that order). Remaining diffs: (1) sp164 lands at 0x16c vs target 0x164 (target: sp120 at 0x120, sp164 at 0x164, sp170 at 0x170, 8 bytes between sp164 and sp170 unexplained); adding s32 spPad[2] between sp170 and sp164 grew the frame to 0x1b8 (bad), so the 8-byte gap must come from a different local type (try f64 or a 2-element array declared differently). (2) target saves ra at 0x4c, s4 0x48, s3 0x44, s2 0x40, s1 0x3c, s0 0x38, sdc1 f24 0x30, f22 0x28, f20 0x20: our saves go lower (ra at 0x44, s5 extra) since our draft uses s5 and f22; target uses only s0-s4 and f20/f22/f24. (3) the loop uses s1 as walking pointer and c.lt.s on f24 (0.0 held in f24, mtc1 $zero,$f24), so write the loop with a float zero held across calls; the m2c draft's var_s1 pointer walk is not in the target (target indexes via s0 with sll/subu x*0x194). Next step: fix the 8-byte gap in the local layout first (frame/offset match), then the saved-register set. Notes: the function declares 'u8 *temp_s2' etc. and uses (u8*)arithmetic; vtable calls need u8* temps (M2C_FIELD on void* fails to compile).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079728.828161,
-  "score_before": 3318,
-  "score_after": 3318,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5f66eb5d25560eb5e39d30e5f9f711dab907e4f8988f5606b0cac8301fe5e56"
- },
- {
   "function": "findAimTargets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly exhausted after two earlier claims. Do not start from the m2c draft (stray __repair_literal, goto/labels, undeclared temps; it does not compile). Per earlier handoffs start from get_candidate(base=\"saved_best\") (recorded 9396). Target frame 0x128; f26/f24/f22 double spills; f32 args arg6..arg9 live across calls. Next step: compile saved_best first, then fix the frame size with a local array sized like spB4 (s32[23]) and check spill slots.",
   "by": "api-claude-haiku-5-5-20",
@@ -101356,14 +101282,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:06d541c520c0e7093c8353708c9e2f0f9a6009eb4a2f1c8632c6d4a2ade3de03"
  },
  {
-  "function": "func_8029AE1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the handoff; not compiled. Draft is still m2c output using M2C_FIELD macros, so it needs rewriting into plain typed C before any compile. Frame problem noted by the previous agent: target 0x1b0 vs candidate 0xd8, with s0-s4 at 0x38-0x48 and sdc1 f20/f22/f24 at 0x20-0x30. Array-typed locals (sp120/spDC/sp9C/sp5C as [16]/[17]) did not change the frame. Next step: first map the target's saved-register and float-save area with get_assembly, then find which extra locals account for the ~0xd8 bytes (likely a struct on the stack, not more scalars).",
-  "by": "claude-haiku-61",
-  "created_at": 1797283690.739524,
-  "score_before": 3178,
-  "score_after": 3178
- },
- {
   "function": "findAimTargets",
   "text": "Not matched. Measured this session: my stub rewrite (rev 7f4c6465e296) scores 29382 and emits only 30 of 314 target insns, so it's useless as a base. The saved_best m2c draft (historical 8423, rev 596c8488abf4) is the only fuller version, but it doesn't compile as written (undeclared __repair_literal, goto into if/else blocks, M2C_FIELD on array-typed locals). Target: 0x128 frame, saved s0-s4 and f22/f24/f26 double spills, f32 args arg6..arg9 live across calls, and a loop over arg0 fields at 0x6EFC/0x6EEC with a vtable call at 0x1A0[12]. Next step: rebuild the full control flow from the asm (the first && chain plus the loop_22 body), with arg0 as a struct pointer whose field offsets are 0x6EEC, 0x6EFC, 0x6F00, 0x1A0, 0x37FC, 0x365C, and pin the frame size before tuning registers.",
   "by": "claude-haiku-61",
@@ -109239,15 +109157,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:06d541c520c0e7093c8353708c9e2f0f9a6009eb4a2f1c8632c6d4a2ade3de03"
  },
  {
-  "function": "func_8029AE1C",
-  "text": "Releasing now: this session cannot get closer within its budget. My plain-C rewrite (rev e242356913c95be90909) scores 20667, far worse than saved best 3178, and the frame/float-constant issues need a deeper pass than this session has. Next step for the next agent: restore saved_best (get_candidate base=\"saved_best\"), then type the five locals as the real struct/Mtx objects to reach frame 0x1b0 (target saves s0-s4 at 0x38-0x48, ra at 0x4c, sdc1 f20/f22/f24 at 0x20-0x30). Next step: check whether 0.0f/60.0f/40.0f comparisons should be float literals or ints via the constant pool, by compiling one `> 0.0f` block alone and reading whether .rodata refs appear.",
-  "by": "claude-haiku-61",
-  "created_at": 1797389914.351988,
-  "score_before": 3318,
-  "score_after": 3318,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5f66eb5d25560eb5e39d30e5f9f711dab907e4f8988f5606b0cac8301fe5e56"
- },
- {
   "function": "findAimTargets",
   "text": "Not matched. Compiled the saved best (rev 596c8488abf46b303b82, score 8423, 73%). It still has the undeclared __repair_literal and goto blocks, so it is not a clean base. Frame is 0x158 vs target 0x128, and the stack slots are shifted by 0x10 to 0x30 from the spill order; the local spB4[23] (0x5c bytes) is most likely too large for the target, as the 0x30 excess suggests. Next step: remove __repair_literal and the gotos (rewrite as structured if/else), then shrink spB4 to a 0x30-byte area and recheck the frame before any register work.",
   "by": "claude-haiku-61",
@@ -113922,14 +113831,6 @@
   "score_before": 6272,
   "score_after": 6272,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:06d541c520c0e7093c8353708c9e2f0f9a6009eb4a2f1c8632c6d4a2ade3de03"
- },
- {
-  "function": "func_8029AE1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the handoff. The draft is m2c output with M2C_FIELD macros and does not compile as written. Frame problem: target 0x1b0 vs draft 0xd8, with s0-s4 at 0x38-0x48 and sdc1 f20/f22/f24 at 0x20-0x30, so the locals need real types (the 6-entry loops over 0x1A0-stride objects, Mtx/struct-typed sp120/spDC/sp9C/sp5C arrays) before any compile. Next step: rewrite the draft into plain typed C with the struct sizes from guess_struct on arg0, then compile once and check the frame.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405658.222049,
-  "score_before": 3178,
-  "score_after": 3178
  },
  {
   "function": "findAimTargets",
@@ -133913,5 +133814,104 @@
   "score_before": 5781,
   "score_after": 5781,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; stopping for context budget, not worked on this session. Recorded best: ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul scores 4681 (vs 6938 under the default ido-7.1 profile). The m2c draft's per-slot pattern (M2C_FIELD(arg0, ..., 0x14D0..0x14DC) passed to func_80318350, and the 0x194/0x1A0 stride arrays) is a plausible structure. Next step: rerun try_compiler with ido-5.3 on the best source, then check the frame size (target 0x1236 bytes unit: sp170, sp164, sp120, spDC, sp9C, sp5C) and the sp-offset ordering before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657963.738668,
+  "score_before": 6938,
+  "score_after": 6938
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4681 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 6938 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796666173.044013,
+  "score_before": 6938,
+  "score_after": 4681
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4681 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 6938 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796666173.044013,
+  "score_before": 6938,
+  "score_after": 4681
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked for turn budget. Best saved C scores 6938 under ido-7.1; the same C scores 4681 under ido-5.3 -O2 and the draft scores 4681 under ido-7.1 -O3. The m2c draft's per-slot pattern (M2C_FIELD offsets 0x14D0..0x14DC passed to func_80318350, the 0x194/0x1A0 stride arrays) needs a struct type before anything else. Next step: try_compiler with ido-5.3 on the saved C, then type the stride arrays as a struct with 0x194 and 0x1A0 element sizes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795290.7091808,
+  "score_before": 3318,
+  "score_after": 3318
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session budget end. The saved best scores 6938 under ido-7.1 and 4681 under ido-5.3 -O2; the machine draft scores 4681 under ido-7.1 -O3. Next step: try_compiler with the -O3 flags on the draft, then check the per-slot M2C_FIELD offsets 0x14D0..0x14DC (passed to func_80318350) and the 0x194/0x1A0 stride arrays, which need a struct type.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820538.289149,
+  "score_before": 3318,
+  "score_after": 3318
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly spent. Draft scores 4681 under ido-7.1 -O3 per the earlier handoff. Next step: try_compiler with -O3 on the draft, then give the per-slot arrays at 0x14D0..0x14DC and the 0x194/0x1A0 stride a struct type.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848529.424255,
+  "score_before": 3318,
+  "score_after": 3318
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "Not matched. Best stays 3318 (rev 2c120edba15489aae924, m2c draft with M2C_FIELD offsets). Frame: target 0x1b0, candidate 0xd8; target saves ra at 0x4c and s0-s4 at 0x38-0x48, sdc1 f20/f22/f24 at 0x20-0x30, so the target holds about 0xd8 more bytes of locals. Tried this session: typing sp120[17], spDC[17], sp9C[16], sp5C[16], sp170[4] as arrays: score unchanged at 3318, frame still 0xd8, so the array sizes alone do not move the frame. Next step: the target's frame needs locals roughly 0xd8 larger. Find which locals are big (likely Mtx-sized 0x40-byte blocks passed to func_802C5364 / func_80318194 and the 0x14D0-0x14DC per-slot fields) and declare them with those exact sizes, then check whether ido-5.3 -O2 gives the 0x1b0 frame layout. Also the variable names in the draft (sp170 used as &sp170 at offset 0x170, sp120 at 0x120) suggest sp170 sits above a 0x44-byte block at 0x120 that is split by sp164.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864317.218545,
+  "score_before": 3428,
+  "score_after": 3318,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5f66eb5d25560eb5e39d30e5f9f711dab907e4f8988f5606b0cac8301fe5e56"
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; context budget nearly used. Inherited best 3318 (revision 2c120edba15489aae924). The frame is the main problem: target 0x1b0 vs candidate 0xd8. Target saves ra at 0x4c, s0-s4 at 0x38-0x48, and sdc1 f20/f22/f24 at 0x20-0x30, so the target holds about 0xd8 more bytes of locals. Typing sp120[17], spDC[17], sp9C[16], sp5C[16] and sp170[4] as arrays left the score at 3318 with the frame unchanged. Next step: find the real large local (probably a struct or matrix array shared by the func_802C5364 calls) and give the per-slot arrays at 0x14D0..0x14DC and the 0x194/0x1A0 stride a struct type; try_compiler with ido-7.1 -O3 was 4681 in an earlier handoff, so do not switch compiler without evidence.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875557.2135,
+  "score_before": 3318,
+  "score_after": 3318
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "Not matched. Current revision d068ac768246616a29c2 compiles (score 6962; inherited saved best 3318 at 2c120edb is still better by score, but its frame is wrong). Frame now matches target 0x1b0 via arrays: sp170[16], sp164 (s32), sp120[17], spDC[17], sp9C[16], sp5C[16] (declared in that order). Remaining diffs: (1) sp164 lands at 0x16c vs target 0x164 (target: sp120 at 0x120, sp164 at 0x164, sp170 at 0x170, 8 bytes between sp164 and sp170 unexplained); adding s32 spPad[2] between sp170 and sp164 grew the frame to 0x1b8 (bad), so the 8-byte gap must come from a different local type (try f64 or a 2-element array declared differently). (2) target saves ra at 0x4c, s4 0x48, s3 0x44, s2 0x40, s1 0x3c, s0 0x38, sdc1 f24 0x30, f22 0x28, f20 0x20: our saves go lower (ra at 0x44, s5 extra) since our draft uses s5 and f22; target uses only s0-s4 and f20/f22/f24. (3) the loop uses s1 as walking pointer and c.lt.s on f24 (0.0 held in f24, mtc1 $zero,$f24), so write the loop with a float zero held across calls; the m2c draft's var_s1 pointer walk is not in the target (target indexes via s0 with sll/subu x*0x194). Next step: fix the 8-byte gap in the local layout first (frame/offset match), then the saved-register set. Notes: the function declares 'u8 *temp_s2' etc. and uses (u8*)arithmetic; vtable calls need u8* temps (M2C_FIELD on void* fails to compile).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079728.828161,
+  "score_before": 3318,
+  "score_after": 3318,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5f66eb5d25560eb5e39d30e5f9f711dab907e4f8988f5606b0cac8301fe5e56"
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the handoff; not compiled. Draft is still m2c output using M2C_FIELD macros, so it needs rewriting into plain typed C before any compile. Frame problem noted by the previous agent: target 0x1b0 vs candidate 0xd8, with s0-s4 at 0x38-0x48 and sdc1 f20/f22/f24 at 0x20-0x30. Array-typed locals (sp120/spDC/sp9C/sp5C as [16]/[17]) did not change the frame. Next step: first map the target's saved-register and float-save area with get_assembly, then find which extra locals account for the ~0xd8 bytes (likely a struct on the stack, not more scalars).",
+  "by": "claude-haiku-61",
+  "created_at": 1797283690.739524,
+  "score_before": 3178,
+  "score_after": 3178
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "Releasing now: this session cannot get closer within its budget. My plain-C rewrite (rev e242356913c95be90909) scores 20667, far worse than saved best 3178, and the frame/float-constant issues need a deeper pass than this session has. Next step for the next agent: restore saved_best (get_candidate base=\"saved_best\"), then type the five locals as the real struct/Mtx objects to reach frame 0x1b0 (target saves s0-s4 at 0x38-0x48, ra at 0x4c, sdc1 f20/f22/f24 at 0x20-0x30). Next step: check whether 0.0f/60.0f/40.0f comparisons should be float literals or ints via the constant pool, by compiling one `> 0.0f` block alone and reading whether .rodata refs appear.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389914.351988,
+  "score_before": 3318,
+  "score_after": 3318,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b5f66eb5d25560eb5e39d30e5f9f711dab907e4f8988f5606b0cac8301fe5e56"
+ },
+ {
+  "function": "func_8029AE1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the handoff. The draft is m2c output with M2C_FIELD macros and does not compile as written. Frame problem: target 0x1b0 vs draft 0xd8, with s0-s4 at 0x38-0x48 and sdc1 f20/f22/f24 at 0x20-0x30, so the locals need real types (the 6-entry loops over 0x1A0-stride objects, Mtx/struct-typed sp120/spDC/sp9C/sp5C arrays) before any compile. Next step: rewrite the draft into plain typed C with the struct sizes from guess_struct on arg0, then compile once and check the frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405658.222049,
+  "score_before": 3178,
+  "score_after": 3178
  }
 ]
