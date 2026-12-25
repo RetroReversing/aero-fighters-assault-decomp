@@ -13309,14 +13309,6 @@
   "score_after": 21300
  },
  {
-  "function": "func_802B5064",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the machine draft has a compile error (line 120: copy_matrix(&sp64, M2C_FIELD(arg0,...,0) + 0x7174) \u2014 the pointer-plus-offset needs a char/void cast) and several inconsistent uses of arg0 vs var_a0. Also copy_matrix is declared as returning M2C_UNK with (M2C_UNK*, s32) which conflicts with the matched callee copy_matrix(void *, void *) used in func_802D0CD8. Next step: fix the copy_matrix prototype to (void *, void *), make arg0 a proper struct pointer, and compile to read the stack frame first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659843.207011,
-  "score_before": 23079,
-  "score_after": 23079
- },
- {
   "function": "func_8029B2F0",
   "text": "Score 14628 -> 13271 (81.8%) on revision 6c1069f23840d24486d3. Fixed call signatures: the 3-word local struct at sp+0x40 (0.0f, 0.0f, 15.0f) is now `f32 sp40[3]`, and the three func_8028C384 calls pass `*(s32 *)&sp40[0..2]` as args 2-4, matching the target's lw a1/a2/a3 from the struct. The `subroutine_arg1` placeholder is gone. Remaining diff: frame is 0xa8 vs target 0x90; target puts sp40 at 0x40 and sp50 (matrix) at 0x50, ours at 0x94/0xa0. Also the target's `move $a0,$v0`/register allocation for the func_802AA424 results differs (target loads a1 via 4($sp) reload, ours via v1). Tried: swapping sp50 and sp40 declaration order (sp50[16] as array) gave 13308 with frame 0xe0, worse; discarded. Still open: sp50 should be M2C_UNK[16]-like matrix (the Mtx pointer warnings are from using M2C_UNK sp50 as a non-matrix type), temp_a0 / temp_v0 typing, and the M2C_UNK ** pointer-store warnings at 0x14D0..0x14DC. Next step: restore saved_best (6c1069f23840d24486d3), then fix the sp50 type to a 16-float matrix so math_mtx4Identity/func_8022A0D0 get proper pointers, and check whether frame 0x90 follows (sp40 at 0x40 needs sp50 above it at 0x50).",
   "by": "api-claude-haiku-5-5-20",
@@ -32683,14 +32675,6 @@
   "score_after": 19828
  },
  {
-  "function": "func_802B5064",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Compile error at `copy_matrix(&sp64, M2C_FIELD(arg0, M2C_UNK **, 0) + 0x7174)`: pointer arithmetic on a pointer-to-pointer. Use `(u8 *)M2C_FIELD(...) + 0x7174`, as in func_802B5A88 (same copy_matrix call, same offset). The draft also has `__repair_phase_temp_v0`, a `func_8021F35C()` with no prototype, and calls passing float constants as s32 (`0x43B40000`, `(void *)0x43B40000`) that need a real prototype. Several `var_v0_N` / `var_a0` aliases are inconsistent. Next step: apply the copy_matrix cast, drop the repair temporaries, and compile once to see the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797614.814039,
-  "score_before": 18381,
-  "score_after": 18381
- },
- {
   "function": "func_8029B2F0",
   "text": "Not solved. Warning for the next agent: I accidentally ran compile_and_diff with a placeholder source, which overwrote the working candidate; the current revision d86f664b63053c7ec299 is the placeholder and does NOT contain the C. Recover the real C from base saved_best (revision f2f038213ad2afaba815, historical 10508) before editing. Function is 2924 bytes: an if-block on arg0+0x151C with func_8021BA90 and a 0x28/0x29 switch-like branch (sp40 f32[3] passed as s32 args), then ~14 repeated math_mtx4Identity/func_8022A0D0/func_802D0154/func_802C49A0 setup blocks, then a second 0x28/0x29 branch, then a series of M2C_FIELD f32 stores from func_803096D8. Next step: measure the saved_best revision first (compile_patch with a trivial unique anchor such as the 'func_802C57CC(sp34, 20.0f);' line, or try_local_repairs on f2f0...) and read the first mismatch before any rewrite; frame size is still wrong (0xa8 vs target).",
   "by": "api-claude-haiku-5-5-20",
@@ -41961,15 +41945,6 @@
   "created_at": 1796822485.803482,
   "score_before": 19828,
   "score_after": 19828
- },
- {
-  "function": "func_802B5064",
-  "text": "Fixed the compile error (cast copy_matrix arg to (u8 *)) -> score 17921 (72%), candidate revision cd707380be06fde35a29. Remaining diff is structural and large: target frame is 0xd8 (ours 0x120, extra stack spills like sdc1 $f20), target uses ~18 'mtc1 $at,$f12' / lui 0x43b4 constant loads, and the draft has many phantom var_* temps and duplicated normalization loops (360.0f wrap loops) that IDO orders differently. Register allocation is off throughout (f12/f20/f16). Next step: rewrite the body from the asm rather than patching the m2c draft; start with the prologue/frame (sdc1 f20 spill suggests a float local live across calls, e.g. the 0x43B40000 constant as a float param) and the wrap loops for var_fv1/var_fa1/var_fv0 at asm lines ~52-110.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822508.635367,
-  "score_before": 23079,
-  "score_after": 17921,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
  },
  {
   "function": "func_8029B2F0",
@@ -53636,14 +53611,6 @@
   "score_after": 19708
  },
  {
-  "function": "func_802B5064",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Candidate cd707380be06fde35a29 compiles (score 17921, the saved best). Reviewed the work packet and the start of the target: prologue spills sp64 via copy_matrix(&sp64, arg0->m0 + 0x7174), then a float wrap loop for var_fv1 = -D_8034168C*arg1 mod 360, then D_8032AA80==0xC branch. The draft is structurally wrong (phantom var_* temps, repeated normalization and the 0x81/-0x80 wrap blocks in the mid section, `__repair_phase_temp_v0` hack, extra sp locals). Target frame is 0xD8 vs our 0x120. Next step: rewrite from the assembly as clean C with a single wrap helper shape per block (verify each block against the target in isolation), then fix the frame size by matching spill locals. Not attempted in this session due to low effort budget.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849971.4607701,
-  "score_before": 17921,
-  "score_after": 17921
- },
- {
   "function": "func_8029B2F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Start from saved_best f2f038213ad2afaba815 (historical 10508), NOT from the placeholder revision d86f664b63053c7ec299 or the failed probe 474a7ea77ef7cd85f6de. Draft reading: the top `if (arg0[0x151C]==0)` block has a block-scoped `f32 sp40[3];` inside the 0x28 branch, which is suspicious; the 0x14D0/0x14D4/0x14D8/0x14DC object setup repeats the same 6-call sequence and could be a helper-shaped loop only if IDO emits identical code (verify). Many repeated math_mtx4Identity/func_8022A0D0/func_802D0154/func_802C49A0 blocks use sp50 with float constants. Next step: check the first block's frame (sp40 vs sp34) with a compile of saved_best, then match the prologue before the repeated blocks.",
   "by": "api-claude-haiku-5-5-20",
@@ -58648,14 +58615,6 @@
   "score_after": 19708
  },
  {
-  "function": "func_802B5064",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; saved candidate cd707380be06fde35a29 (score 17921) is still the m2c draft and not close to matching. Target frame is 0xd8 vs ours 0x120, with extra sdc1 spills. The draft has phantom var_* temps, duplicated 360.0f wrap loops, and a __repair_field_78 cast on arg0 that is not the real struct. Next step: recover the struct layout of arg0 (offsets 0x6F00/0x6FBC/0x7174 and the 0x40-0x68 array of pointers) with guess_struct, then rewrite the wrap loop once as a helper-free form and compare the frame size before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866540.182073,
-  "score_before": 17921,
-  "score_after": 17921
- },
- {
   "function": "func_8029B2F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on effort budget. Start from saved_best f2f038213ad2afaba815 (historical 10508), not the draft. The draft's block-scoped `f32 sp40[3];` inside the 0x28 branch is a bad declaration spot; the target's sp40 is probably a function-scope f32 array. Next step: move sp40 to function scope and compare the frame size, then fix the many M2C_UNK arguments on the func_80318* and func_802C57* calls with real types.",
   "by": "api-claude-haiku-5-5-20",
@@ -63122,14 +63081,6 @@
   "created_at": 1796877626.197603,
   "score_before": 5506,
   "score_after": 5506
- },
- {
-  "function": "func_802B5064",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (low effort budget). The saved C (score 17921) is an m2c draft with phantom temporaries, duplicated 360.0f wrap loops, and a bad cast: copy_matrix(&sp64, (u8*)arg0->m0 + 0x7174) fails with 'Unacceptable operand of +' because m0 is not a valid pointer type there. Target frame is 0xd8 vs ours 0x120, with extra sdc1 spills. Next step: declare arg0 as a struct with a plain u8 pad up to 0x7174 (or take the address as (u8 *)arg0 + 0x7174 directly), factor the repeated wrap loops into one shape, and compile to read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877631.4380958,
-  "score_before": 17921,
-  "score_after": 17921
  },
  {
   "function": "func_8029B2F0",
@@ -71317,14 +71268,6 @@
   "score_after": 19708
  },
  {
-  "function": "func_802B5064",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session effort budget is low). Saved candidate cd707380be06fde35a29 (score 17921) is an m2c draft with phantom var_* temps, duplicated 360.0f wrap loops, and an invalid cast copy_matrix(&sp64, (u8*)M2C_FIELD(arg0,...,0)+0x7174) that fails to compile ('Unacceptable operand of +'); fix that by casting arg0 to a struct pointer with the right offset. Target frame is 0xd8 vs ours 0x120 with extra sdc1 spills, so local set must shrink. Next step: rewrite the top half (the 0x400 flag branch with func_8022331C/copy_matrix/func_8021F35C calls) with a minimal local set and get the compile error gone before tuning the wrap loops.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013902.4735732,
-  "score_before": 17921,
-  "score_after": 17921
- },
- {
   "function": "func_8029B2F0",
   "text": "Not matched. Best remains saved_best f2f038213ad2afaba815 (10508). Tried this session: (1) moving `f32 sp40[3]` out of the 0x28 block to function scope (rev 3d52b52a00b6, 10516, frame 0xa8 vs target 0x90); (2) changing sp50 to `f32 sp50[16]` (rev af0568c4a624, 10553, frame 0xe0, worse). Target layout looks like sp34 (void*) at 0x34, sp40[3] at 0x40, sp50 mtx at 0x50, frame 0x90; the candidate's extra temporaries inflate the frame. Next step: from saved_best keep sp40 at function scope, keep sp50 as M2C_UNK, and try to remove the extra spill/temporary (e.g. the func_802AB4F0 vtable-call block at 0x14D0..0x14DC) to bring frame to 0x90 before touching register order. Also the vtable call M2C_FIELD(temp_v1, M2C_UNK (**)(void*,M2C_UNK), 0xB4) needs a proper struct typedef.",
   "by": "api-claude-haiku-5-5-20",
@@ -77398,15 +77341,6 @@
   "score_after": 19708
  },
  {
-  "function": "func_802B5064",
-  "text": "Fixed the compile error: copy_matrix(&sp64, (s32)((s8 *)*(void **)arg0 + 0x7174)) now compiles (target: lw $a1,0($t9); addiu $a1,0x7174). Score still 17921 (72% match). Remaining big gap is structure, not one call: target frame is 0xd8 (ours 0x120), target has extra sdc1-free layout, and the m2c draft has ~40 phantom var_/temp_ locals and duplicated 360.0f wrap loops (the do/while wrap appears 4 times, target uses different branch shapes, e.g. beql to 0xa18). Target also uses f12/f20 register allocation differently (mtc1 $at,$f12 for the 0x43B40000 constant). Next step: rewrite from the assembly with a clean skeleton (wrap loops, the 8-case func_802344F4 blocks, the if/else on D_8032AA80==0xC) and get the frame size to 0xd8 first before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034345.069818,
-  "score_before": 17921,
-  "score_after": 17921,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
- },
- {
   "function": "func_8029B2F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; I am ending the session here because my effort budget is nearly used. Start from saved_best f2f038213ad2afaba815 (historical 10508), not the m2c draft shown above. The draft's block-scoped sp40[3] inside the 0x28 branch should be function-scope, and the vtable call M2C_FIELD(temp_v1, M2C_UNK (**)(void*, M2C_UNK), 0xB4) needs a proper function-pointer cast. Next step: keep the saved best, make sp40 function-scope, then check the frame size (target 0x90) and the 0x34/0x40/0x50 slot layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -80787,14 +80721,6 @@
   "created_at": 1797042022.204167,
   "score_before": 19708,
   "score_after": 19708
- },
- {
-  "function": "func_802B5064",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed, not worked on: ending the session on effort budget, no compile this claim. Target frame is 0xd8; the saved draft (score 17921) has frame 0x120 with phantom var_* temps and duplicated 360.0f wrap loops. Next step: fix the compile error in copy_matrix(&sp64, ...) (cast arg0 to a u8* first, then add 0x7174), then collapse the four wrap loops into one helper-style pattern and cut the locals to the ones the asm uses before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042029.018303,
-  "score_before": 17921,
-  "score_after": 17921
  },
  {
   "function": "func_8029B2F0",
@@ -101644,15 +101570,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
  },
  {
-  "function": "func_802B5064",
-  "text": "Release: this cannot get closer with local edits. The 17921 saved draft has the wrong frame and block structure, and the 649-instruction target needs a fresh redraft, not repairs. The server candidate is currently my stub test (fa0f78f6842f); restore with get_candidate(base=\"saved_best\") (revision cd707380be06) before compiling. Next step: redraft from the assembly, frame 0xd8 with ra at 0x2c(sp) and a0/a1 spilled at 0xd8/0xdc, entry call func_8022331C and exit call func_8022337C, then add the blocks in target order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797295027.472881,
-  "score_before": 17921,
-  "score_after": 17921,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
- },
- {
   "function": "func_802D1AF8",
   "text": "Not matched; I'm stopping here on this claim, and the draft cannot be measured against the target yet. Draft a30981662dfd2a3c4aba does not compile (1 compile, the error is the measured result). Errors are in the vtable call prototypes at offset 0x14 (M2C_UNK (**)(f32, f32, void *, M2C_UNK *) is called with the wrong argument count) and in the M2C_BITS_F32(&stack) casts that put stack addresses into f32 slots. Next step: redraft from the assembly. Write the 0x14 call with its real prototype, pass stack addresses as (s32) casts, then compile and check the frame size before touching registers.",
   "by": "claude-haiku-61",
@@ -109246,15 +109163,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
  },
  {
-  "function": "func_802B5064",
-  "text": "No match this session. I compiled a stub (revision be7357844546829e93cd, score 63729, 15 of 649 instructions) only to get a measured result before releasing. The saved best (17921) is the better starting point; use get_candidate(base=\"saved_best\").\nFindings: the target frame is 0xd8 with ra at 0x2c(sp), a0 at 0xd8(sp) and a1 at 0xdc(sp). The ra and arg spills from the draft are wrong in both offset and order. The 0x400 flag test is `lw $t7,0x78($a0)` (a field at 0x78 of the struct, not 0x400); the draft's `((int*)arg0)[0x400/4]` is a wrong offset. copy_matrix receives sp+0x64 as its buffer and writes 16 words (0x00..0x3C), so the local matrix is at 0x64..0xA4.\nNext step: redraft the body from the assembly with the struct field at 0x78 and the 16-word matrix at sp+0x64, frame 0xd8, then compare the call order (func_8022331C, copy_matrix, then the 360.0f wrap loops).",
-  "by": "claude-haiku-61",
-  "created_at": 1797393150.228019,
-  "score_before": 17921,
-  "score_after": 17921,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
- },
- {
   "function": "func_802D1AF8",
   "text": "Releasing without reaching a compiling draft: this session's effort budget does not cover a 2592-byte redraft, and the stub I compiled only tested the declarations. Not matched; no candidate beats the baseline. Draft a30981662dfd2a3c4aba does not compile: M2C_BITS_F32(&sp1D4), M2C_BITS_F32(&spE4), M2C_BITS_F32(&sp190) and M2C_BITS_F32(&sp13C) pass stack addresses into f32 casts, and the vtable call at offset 0x14 has the wrong arity for M2C_UNK (**)(f32, f32, void *, M2C_UNK *). Next step: fix those casts and the vtable arity in the draft, compile the whole body once, then check the frame against get_assembly starting with the func_803003A4 / func_802AEE88 setup block.",
   "by": "claude-haiku-61",
@@ -113817,14 +113725,6 @@
   "score_before": 4649,
   "score_after": 4649,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
- },
- {
-  "function": "func_802B5064",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session. Saved best 17921 has wrong frame and block structure; the target is 649 instructions, so this needs a fresh redraft from the assembly (frame 0xd8, ra at 0x2c(sp)), not local repairs. Next step: redraft from get_assembly, starting with the 0x400 flag branch and the copy_matrix call, then the 360.0f wrap loops.",
-  "by": "claude-haiku-61",
-  "created_at": 1797408275.940979,
-  "score_before": 17921,
-  "score_after": 17921
  },
  {
   "function": "func_802D1AF8",
@@ -132629,23 +132529,6 @@
   "score_after": 0
  },
  {
-  "function": "func_802B5064",
-  "text": "EXACT (score 0, isolated judge) under ido-5.3-ncc -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 with the C++ below; the running app does not have that profile yet (started before #9457). Same source: ido-7.1-ncc 535 (every row a temporary after `sll $tN,$a3,16; sra $a3,$tN,16`, which only IDO 5.3's back end writes), ido-5.3 4927, ido-7.1 5541. Once the app runs with ido-5.3-ncc: suggest(function, compiler=\"ido-5.3-ncc\", flags, source) and it is done. What decided it: `off` is ONE variable for the texture coordinate and for every wrapped marker offset, `deltaB` is the working value for both headings (4958 -> 739), `+ 0x10U` keeps the two additions apart (739 -> 121), then the locals in the target's frame order (0). Source:\n\ntypedef struct { f32 m[4][4]; } Mat;\ntypedef struct { u8 *world; u8 pad4[0x24]; s32 bar; s32 pip; s32 pipEdge; u8 pad34[8]; s32 pip2; s32 pip2Edge; u8 pad44[8]; s32 dir[8]; u8 pad6C[0xC]; s32 flags; } Hud;\nextern \"C\" {\nvoid uvGfxStatePush(void);\nvoid uvGfxStatePop(void);\nvoid gfxSetRenderMode(s32);\nvoid mtxCopy(Mat *, void *);\ns16 geomVtxRecAppend(s32, s32, s32, s16, s32, s32, s32, s32, s32);\nvoid uvVtxSavePos(void);\nvoid uvVtxEndPoly(void);\nvoid uvSprtDraw(s32);\nvoid applySpriteProps(s32, ...);\nu8 *getObjectSlot(u8 *, s32);\nu8 getVehicleActive(u8 *);\nf32 computeHeadingDeltaToTarget(u8 *, u8 *);\nextern u8 sGameMode;\n\nvoid func_802B5064(Hud *hud, f32 yaw);\n}\n\nvoid func_802B5064(Hud *hud, f32 yaw) {\n    f32 heading;\n    s32 off;\n    s32 idx;\n    s32 isWide;\n    s32 s0;\n    s32 s1;\n    s32 sprite;\n    f32 deltaA;\n    f32 deltaB;\n    f32 angA;\n    f32 angB;\n    f32 x0;\n    f32 x1;\n    Mat mtx;\n\n    if (hud->flags & 0x400) {\n        uvGfxStatePush();\n        mtxCopy(&mtx, hud->world + 0x7174);\n        heading = 57.29578f * -yaw;\n        while (heading > 360.0f) {\n            heading -= 360.0f;\n        }\n        while (heading < 0.0f) {\n            heading += 360.0f;\n        }\n        if (sGameMode == 0xC) {\n            isWide = 1;\n        } else {\n            isWide = 0;\n        }\n        if (!isWide) {\n            s32 y0;\n            s32 y1;\n            s32 t0;\n            s32 t1;\n            f32 width;\n\n            gfxSetRenderMode(0x6D);\n            uvVtxSavePos();\n            x0 = 120.0f;\n            width = 80.0f;\n            x1 = x0 + width;\n            y0 = 0xC3;\n            y1 = 0xC9;\n            t0 = 0;\n            t1 = 0x100;\n            off = (s32) (heading * 32.0f * 256.0f / 360.0f) + 0x10U;\n            s0 = off + 0x1D00;\n            s1 = off + 0x2700;\n            geomVtxRecAppend(x0, y0, 0, s0, t0, 0, 0xFF, 0, 0xE1);\n            geomVtxRecAppend(x1, y0, 0, s1, t0, 0, 0xFF, 0, 0xE1);\n            geomVtxRecAppend(x1, y1, 0, s1, t1, 0, 0xFF, 0, 0xE1);\n            geomVtxRecAppend(x0, y1, 0, s0, t1, 0, 0xFF, 0, 0xE1);\n            uvVtxEndPoly();\n            uvSprtDraw(hud->bar);\n            if (*(u8 **) (hud->world + 0x6FBC) != 0) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), *(u8 **) (hud->world + 0x6FBC));\n            } else {\n                deltaB = 0.0f;\n            }\n            deltaA = deltaB;\n            if (*(u8 **) (hud->world + 0x6F00) != 0) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), *(u8 **) (hud->world + 0x6F00));\n            } else {\n                deltaB = 0.0f;\n            }\n        } else {\n            if (getVehicleActive(getObjectSlot(hud->world, 1))) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), getObjectSlot(hud->world, 2));\n            } else {\n                deltaB = 0.0f;\n            }\n            deltaA = deltaB;\n            if (getVehicleActive(getObjectSlot(hud->world, 2))) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 2), getObjectSlot(hud->world, 1));\n            } else {\n                deltaB = 0.0f;\n            }\n            off = (s32) (heading * 32.0f * 256.0f / 360.0f) + 0x10U;\n        }",
-  "by": "manual-0bee59d454294861",
-  "created_at": 1798208336.060148,
-  "score_before": 17921,
-  "score_after": 17921
- },
- {
-  "function": "func_802B5064",
-  "text": "Exact (0) under ido-5.3-ncc in the isolated judge, which the running app lacks: the C++ source and per-profile scores are in the previous note. Apply it with suggest once the app knows ido-5.3-ncc; nothing else is open. The saved 5541 is the same function as plain C under ido-7.1.",
-  "by": "manual-0bee59d454294861",
-  "created_at": 1798208382.741482,
-  "score_before": 25441,
-  "score_after": 5541,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
- },
- {
   "function": "func_802EA078",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; no compile made. Draft (rev 27c39baca40cc06006fe) scores 26259 under the function's ido-7.1 profile; the recorded ido-5.3 -O2 -mips2 -G 0 variant scored 25578 (not verified here). Function is 4120 bytes with many m2c artifacts: func_802E6E54/func_802E6DAC are called both with and without arg3/arg2 (extra args in the draft are wrong prototypes, need no-arg extern declarations), the `temp_v0 = M2C_FIELD(...)` assignment inside an if-condition, and a nested switch on 0x1BC with goto block_134 that needs restructuring. Next step: fix the prototypes for func_802E6E54/func_802E6DAC/func_802AED10/func_80318348 (call sites take 1 or 2 args inconsistently: make them the real arity seen in asm), then look at the switch (cases 1,2,3,4 jump table) and the sp4C/sp48/sp24 dead stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -134056,5 +133939,122 @@
   "score_before": 15300,
   "score_after": 15300,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
+ },
+ {
+  "function": "func_802B5064",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the machine draft has a compile error (line 120: copy_matrix(&sp64, M2C_FIELD(arg0,...,0) + 0x7174) \u2014 the pointer-plus-offset needs a char/void cast) and several inconsistent uses of arg0 vs var_a0. Also copy_matrix is declared as returning M2C_UNK with (M2C_UNK*, s32) which conflicts with the matched callee copy_matrix(void *, void *) used in func_802D0CD8. Next step: fix the copy_matrix prototype to (void *, void *), make arg0 a proper struct pointer, and compile to read the stack frame first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659843.207011,
+  "score_before": 23079,
+  "score_after": 23079
+ },
+ {
+  "function": "func_802B5064",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Compile error at `copy_matrix(&sp64, M2C_FIELD(arg0, M2C_UNK **, 0) + 0x7174)`: pointer arithmetic on a pointer-to-pointer. Use `(u8 *)M2C_FIELD(...) + 0x7174`, as in func_802B5A88 (same copy_matrix call, same offset). The draft also has `__repair_phase_temp_v0`, a `func_8021F35C()` with no prototype, and calls passing float constants as s32 (`0x43B40000`, `(void *)0x43B40000`) that need a real prototype. Several `var_v0_N` / `var_a0` aliases are inconsistent. Next step: apply the copy_matrix cast, drop the repair temporaries, and compile once to see the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797614.814039,
+  "score_before": 18381,
+  "score_after": 18381
+ },
+ {
+  "function": "func_802B5064",
+  "text": "Fixed the compile error (cast copy_matrix arg to (u8 *)) -> score 17921 (72%), candidate revision cd707380be06fde35a29. Remaining diff is structural and large: target frame is 0xd8 (ours 0x120, extra stack spills like sdc1 $f20), target uses ~18 'mtc1 $at,$f12' / lui 0x43b4 constant loads, and the draft has many phantom var_* temps and duplicated normalization loops (360.0f wrap loops) that IDO orders differently. Register allocation is off throughout (f12/f20/f16). Next step: rewrite the body from the asm rather than patching the m2c draft; start with the prologue/frame (sdc1 f20 spill suggests a float local live across calls, e.g. the 0x43B40000 constant as a float param) and the wrap loops for var_fv1/var_fa1/var_fv0 at asm lines ~52-110.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822508.635367,
+  "score_before": 23079,
+  "score_after": 17921,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
+ },
+ {
+  "function": "func_802B5064",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Candidate cd707380be06fde35a29 compiles (score 17921, the saved best). Reviewed the work packet and the start of the target: prologue spills sp64 via copy_matrix(&sp64, arg0->m0 + 0x7174), then a float wrap loop for var_fv1 = -D_8034168C*arg1 mod 360, then D_8032AA80==0xC branch. The draft is structurally wrong (phantom var_* temps, repeated normalization and the 0x81/-0x80 wrap blocks in the mid section, `__repair_phase_temp_v0` hack, extra sp locals). Target frame is 0xD8 vs our 0x120. Next step: rewrite from the assembly as clean C with a single wrap helper shape per block (verify each block against the target in isolation), then fix the frame size by matching spill locals. Not attempted in this session due to low effort budget.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849971.4607701,
+  "score_before": 17921,
+  "score_after": 17921
+ },
+ {
+  "function": "func_802B5064",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; saved candidate cd707380be06fde35a29 (score 17921) is still the m2c draft and not close to matching. Target frame is 0xd8 vs ours 0x120, with extra sdc1 spills. The draft has phantom var_* temps, duplicated 360.0f wrap loops, and a __repair_field_78 cast on arg0 that is not the real struct. Next step: recover the struct layout of arg0 (offsets 0x6F00/0x6FBC/0x7174 and the 0x40-0x68 array of pointers) with guess_struct, then rewrite the wrap loop once as a helper-free form and compare the frame size before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866540.182073,
+  "score_before": 17921,
+  "score_after": 17921
+ },
+ {
+  "function": "func_802B5064",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (low effort budget). The saved C (score 17921) is an m2c draft with phantom temporaries, duplicated 360.0f wrap loops, and a bad cast: copy_matrix(&sp64, (u8*)arg0->m0 + 0x7174) fails with 'Unacceptable operand of +' because m0 is not a valid pointer type there. Target frame is 0xd8 vs ours 0x120, with extra sdc1 spills. Next step: declare arg0 as a struct with a plain u8 pad up to 0x7174 (or take the address as (u8 *)arg0 + 0x7174 directly), factor the repeated wrap loops into one shape, and compile to read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877631.4380958,
+  "score_before": 17921,
+  "score_after": 17921
+ },
+ {
+  "function": "func_802B5064",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session effort budget is low). Saved candidate cd707380be06fde35a29 (score 17921) is an m2c draft with phantom var_* temps, duplicated 360.0f wrap loops, and an invalid cast copy_matrix(&sp64, (u8*)M2C_FIELD(arg0,...,0)+0x7174) that fails to compile ('Unacceptable operand of +'); fix that by casting arg0 to a struct pointer with the right offset. Target frame is 0xd8 vs ours 0x120 with extra sdc1 spills, so local set must shrink. Next step: rewrite the top half (the 0x400 flag branch with func_8022331C/copy_matrix/func_8021F35C calls) with a minimal local set and get the compile error gone before tuning the wrap loops.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013902.4735732,
+  "score_before": 17921,
+  "score_after": 17921
+ },
+ {
+  "function": "func_802B5064",
+  "text": "Fixed the compile error: copy_matrix(&sp64, (s32)((s8 *)*(void **)arg0 + 0x7174)) now compiles (target: lw $a1,0($t9); addiu $a1,0x7174). Score still 17921 (72% match). Remaining big gap is structure, not one call: target frame is 0xd8 (ours 0x120), target has extra sdc1-free layout, and the m2c draft has ~40 phantom var_/temp_ locals and duplicated 360.0f wrap loops (the do/while wrap appears 4 times, target uses different branch shapes, e.g. beql to 0xa18). Target also uses f12/f20 register allocation differently (mtc1 $at,$f12 for the 0x43B40000 constant). Next step: rewrite from the assembly with a clean skeleton (wrap loops, the 8-case func_802344F4 blocks, the if/else on D_8032AA80==0xC) and get the frame size to 0xd8 first before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034345.069818,
+  "score_before": 17921,
+  "score_after": 17921,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
+ },
+ {
+  "function": "func_802B5064",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed, not worked on: ending the session on effort budget, no compile this claim. Target frame is 0xd8; the saved draft (score 17921) has frame 0x120 with phantom var_* temps and duplicated 360.0f wrap loops. Next step: fix the compile error in copy_matrix(&sp64, ...) (cast arg0 to a u8* first, then add 0x7174), then collapse the four wrap loops into one helper-style pattern and cut the locals to the ones the asm uses before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042029.018303,
+  "score_before": 17921,
+  "score_after": 17921
+ },
+ {
+  "function": "func_802B5064",
+  "text": "Release: this cannot get closer with local edits. The 17921 saved draft has the wrong frame and block structure, and the 649-instruction target needs a fresh redraft, not repairs. The server candidate is currently my stub test (fa0f78f6842f); restore with get_candidate(base=\"saved_best\") (revision cd707380be06) before compiling. Next step: redraft from the assembly, frame 0xd8 with ra at 0x2c(sp) and a0/a1 spilled at 0xd8/0xdc, entry call func_8022331C and exit call func_8022337C, then add the blocks in target order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797295027.472881,
+  "score_before": 17921,
+  "score_after": 17921,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
+ },
+ {
+  "function": "func_802B5064",
+  "text": "No match this session. I compiled a stub (revision be7357844546829e93cd, score 63729, 15 of 649 instructions) only to get a measured result before releasing. The saved best (17921) is the better starting point; use get_candidate(base=\"saved_best\").\nFindings: the target frame is 0xd8 with ra at 0x2c(sp), a0 at 0xd8(sp) and a1 at 0xdc(sp). The ra and arg spills from the draft are wrong in both offset and order. The 0x400 flag test is `lw $t7,0x78($a0)` (a field at 0x78 of the struct, not 0x400); the draft's `((int*)arg0)[0x400/4]` is a wrong offset. copy_matrix receives sp+0x64 as its buffer and writes 16 words (0x00..0x3C), so the local matrix is at 0x64..0xA4.\nNext step: redraft the body from the assembly with the struct field at 0x78 and the 16-word matrix at sp+0x64, frame 0xd8, then compare the call order (func_8022331C, copy_matrix, then the 360.0f wrap loops).",
+  "by": "claude-haiku-61",
+  "created_at": 1797393150.228019,
+  "score_before": 17921,
+  "score_after": 17921,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
+ },
+ {
+  "function": "func_802B5064",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session. Saved best 17921 has wrong frame and block structure; the target is 649 instructions, so this needs a fresh redraft from the assembly (frame 0xd8, ra at 0x2c(sp)), not local repairs. Next step: redraft from get_assembly, starting with the 0x400 flag branch and the copy_matrix call, then the 360.0f wrap loops.",
+  "by": "claude-haiku-61",
+  "created_at": 1797408275.940979,
+  "score_before": 17921,
+  "score_after": 17921
+ },
+ {
+  "function": "func_802B5064",
+  "text": "EXACT (score 0, isolated judge) under ido-5.3-ncc -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 with the C++ below; the running app does not have that profile yet (started before #9457). Same source: ido-7.1-ncc 535 (every row a temporary after `sll $tN,$a3,16; sra $a3,$tN,16`, which only IDO 5.3's back end writes), ido-5.3 4927, ido-7.1 5541. Once the app runs with ido-5.3-ncc: suggest(function, compiler=\"ido-5.3-ncc\", flags, source) and it is done. What decided it: `off` is ONE variable for the texture coordinate and for every wrapped marker offset, `deltaB` is the working value for both headings (4958 -> 739), `+ 0x10U` keeps the two additions apart (739 -> 121), then the locals in the target's frame order (0). Source:\n\ntypedef struct { f32 m[4][4]; } Mat;\ntypedef struct { u8 *world; u8 pad4[0x24]; s32 bar; s32 pip; s32 pipEdge; u8 pad34[8]; s32 pip2; s32 pip2Edge; u8 pad44[8]; s32 dir[8]; u8 pad6C[0xC]; s32 flags; } Hud;\nextern \"C\" {\nvoid uvGfxStatePush(void);\nvoid uvGfxStatePop(void);\nvoid gfxSetRenderMode(s32);\nvoid mtxCopy(Mat *, void *);\ns16 geomVtxRecAppend(s32, s32, s32, s16, s32, s32, s32, s32, s32);\nvoid uvVtxSavePos(void);\nvoid uvVtxEndPoly(void);\nvoid uvSprtDraw(s32);\nvoid applySpriteProps(s32, ...);\nu8 *getObjectSlot(u8 *, s32);\nu8 getVehicleActive(u8 *);\nf32 computeHeadingDeltaToTarget(u8 *, u8 *);\nextern u8 sGameMode;\n\nvoid func_802B5064(Hud *hud, f32 yaw);\n}\n\nvoid func_802B5064(Hud *hud, f32 yaw) {\n    f32 heading;\n    s32 off;\n    s32 idx;\n    s32 isWide;\n    s32 s0;\n    s32 s1;\n    s32 sprite;\n    f32 deltaA;\n    f32 deltaB;\n    f32 angA;\n    f32 angB;\n    f32 x0;\n    f32 x1;\n    Mat mtx;\n\n    if (hud->flags & 0x400) {\n        uvGfxStatePush();\n        mtxCopy(&mtx, hud->world + 0x7174);\n        heading = 57.29578f * -yaw;\n        while (heading > 360.0f) {\n            heading -= 360.0f;\n        }\n        while (heading < 0.0f) {\n            heading += 360.0f;\n        }\n        if (sGameMode == 0xC) {\n            isWide = 1;\n        } else {\n            isWide = 0;\n        }\n        if (!isWide) {\n            s32 y0;\n            s32 y1;\n            s32 t0;\n            s32 t1;\n            f32 width;\n\n            gfxSetRenderMode(0x6D);\n            uvVtxSavePos();\n            x0 = 120.0f;\n            width = 80.0f;\n            x1 = x0 + width;\n            y0 = 0xC3;\n            y1 = 0xC9;\n            t0 = 0;\n            t1 = 0x100;\n            off = (s32) (heading * 32.0f * 256.0f / 360.0f) + 0x10U;\n            s0 = off + 0x1D00;\n            s1 = off + 0x2700;\n            geomVtxRecAppend(x0, y0, 0, s0, t0, 0, 0xFF, 0, 0xE1);\n            geomVtxRecAppend(x1, y0, 0, s1, t0, 0, 0xFF, 0, 0xE1);\n            geomVtxRecAppend(x1, y1, 0, s1, t1, 0, 0xFF, 0, 0xE1);\n            geomVtxRecAppend(x0, y1, 0, s0, t1, 0, 0xFF, 0, 0xE1);\n            uvVtxEndPoly();\n            uvSprtDraw(hud->bar);\n            if (*(u8 **) (hud->world + 0x6FBC) != 0) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), *(u8 **) (hud->world + 0x6FBC));\n            } else {\n                deltaB = 0.0f;\n            }\n            deltaA = deltaB;\n            if (*(u8 **) (hud->world + 0x6F00) != 0) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), *(u8 **) (hud->world + 0x6F00));\n            } else {\n                deltaB = 0.0f;\n            }\n        } else {\n            if (getVehicleActive(getObjectSlot(hud->world, 1))) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), getObjectSlot(hud->world, 2));\n            } else {\n                deltaB = 0.0f;\n            }\n            deltaA = deltaB;\n            if (getVehicleActive(getObjectSlot(hud->world, 2))) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 2), getObjectSlot(hud->world, 1));\n            } else {\n                deltaB = 0.0f;\n            }\n            off = (s32) (heading * 32.0f * 256.0f / 360.0f) + 0x10U;\n        }",
+  "by": "manual-0bee59d454294861",
+  "created_at": 1798208336.060148,
+  "score_before": 17921,
+  "score_after": 17921
+ },
+ {
+  "function": "func_802B5064",
+  "text": "Exact (0) under ido-5.3-ncc in the isolated judge, which the running app lacks: the C++ source and per-profile scores are in the previous note. Apply it with suggest once the app knows ido-5.3-ncc; nothing else is open. The saved 5541 is the same function as plain C under ido-7.1.",
+  "by": "manual-0bee59d454294861",
+  "created_at": 1798208382.741482,
+  "score_before": 25441,
+  "score_after": 5541,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
  }
 ]

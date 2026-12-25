@@ -1,5 +1,6 @@
 typedef struct { f32 m[4][4]; } Mat;
 typedef struct { u8 *world; u8 pad4[0x24]; s32 bar; s32 pip; s32 pipEdge; u8 pad34[8]; s32 pip2; s32 pip2Edge; u8 pad44[8]; s32 dir[8]; u8 pad6C[0xC]; s32 flags; } Hud;
+extern "C" {
 void uvGfxStatePush(void);
 void uvGfxStatePop(void);
 void gfxSetRenderMode(s32);
@@ -13,6 +14,9 @@ u8 *getObjectSlot(u8 *, s32);
 u8 getVehicleActive(u8 *);
 f32 computeHeadingDeltaToTarget(u8 *, u8 *);
 extern u8 sGameMode;
+
+void func_802B5064(Hud *hud, f32 yaw);
+}
 
 void func_802B5064(Hud *hud, f32 yaw) {
     f32 heading;
