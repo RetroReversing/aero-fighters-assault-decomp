@@ -9389,15 +9389,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:351245727453eeff13ef611ce3f813f226ab5e8390aef63176a480dccbdfbc61"
  },
  {
-  "function": "func_802C8FA0",
-  "text": "Structure found: the 0x1B0-byte copy from D_80326BC8 to the stack is an inline lw/sw loop (3 words per iteration, s0-less, end pointer = t0), not memcpy; typedef struct{s32 w[0x6C];} Blob with *(Blob*)sp34 = D_80326BC8 reproduces it (Elem sp34[18] of 6 s32 words is the right layout, loop steps 0x18 and ends at sp34+0x1B0). Best candidate e31bbe2ec98ae0e8edf0 (score 4235). Remaining diffs: target keeps arg0 in s1 (saved at 0x18) and loop pointer in s0; ours keeps arg0 in s0, and computes arg0+0x8000 into s1 (target folds as addiu at,s1,0x7fff with offsets 0x151B etc.). Also our end pointer s2=sp+0x38 is computed at entry (target computes sp+0x1E4 late). Tried: reordering the sb/sb copy, pointer types for var_s0 (u8* +=0x18 gives 4237), padding local (4840), declaration order (no change). Next step: try making the stack array start at 0x34 (add a leading s32 local or move sp34 declaration) and make arg0 a different name/type (e.g. s32 arg) so IDO assigns it s1; the target's frame is 0x1E8.\nDeclaration order of sp34/var_s0/temp_s3; u8* loop with +=0x18; swapping sb store before copy; pad local\nNo improvement; best stays 4235 (pad 4840, u8* loop 4237)",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796645456.864025,
-  "score_before": 4762,
-  "score_after": 4235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
- },
- {
   "function": "updateSpawnZones",
   "text": "Best candidate 274dfc55f59eda73ba6c (score 1043, 88.6%). Loop over 4 entries (arg0+0x8000 flag byte, struct at arg0+temp_s0+0x9B0C, vtable call, func_8022ADA8 distance check, then func_8022EE60/math_mtx4Identity/func_802AF1D4). Frame in target is 0xC0 with s7=sp+0x7C (sp7C is 0x7C-offset array, 0x68 is sp68 out-pointer), ours is 0xE0-ish with s7=sp+0x78/a2=sp+0xB0. Key fixes that helped: `volatile f32 spAC/spB0` (2040->1043), sp7C[12]. Target keeps arg0+0x8000 as s2 (addu s2,a0,at with ori at,0x8000 before loop) and ours recomputes via fp. Tried: sp7C sizes 8/16 (no better), pad arrays (1325/1045), 'arg0+0x8000+0x1B0C' form (not tested in full). Next step: make the struct pointer offset and var_s2 use a single base (s2) like target, e.g. declare var_s2 as u8* initialised before the loop and index var_s2[0x1B1C]; then tune sp7C size to get s7=sp+0x7C and a2=sp+0x68.",
   "by": "api-claude-haiku-5-5-20",
@@ -19752,15 +19743,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:351245727453eeff13ef611ce3f813f226ab5e8390aef63176a480dccbdfbc61"
  },
  {
-  "function": "func_802C8FA0",
-  "text": "Not matched. Best measured: 4235 (rewrite with typedef Blob{s32 w[0x6C]} and Elem sp34[18] loop; 52.9%), saved best 3922 (machine draft). Key finding from asm: target addresses arg0 fields with split offsets: `addiu $at,$s1,0x7FFF` then `sb 0x151B($at)` for arg0+0x951A, `lw 0x14CD($a0)` after `addiu $a0,$s1,0x7FFF` for arg0+0x94CC, `lui $at,0x1; addu $at,$at,$s1; swc1 -0x6AE4($at)` for 0x9520 (i.e. arg0+0x1_0000-0x6AE4). Our C yields `ori $at,$zero,0x8000; addu` form instead, so every field access diverges. Next step: find a C shape that makes IDO fold the base as arg0+0x7FFF (e.g. make arg0 a struct pointer with a large pad member, or write the offsets as (arg0 + 0x7FFF) + 0x14CD); also the target puts the memcpy loop pointer in t7 with lui/addiu D_80326BC8 before sw s1. Frame is 0x1E8 with sp34 at 0x34 and loop end at sp34+0x1B0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796691816.401325,
-  "score_before": 4235,
-  "score_after": 4235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
- },
- {
   "function": "fireMissileAtTarget",
   "text": "Not matched. Current form (sp68 s32[0x10], decl order sp68,sp64,sp60,sp5C,sp98[3],sp44[3], with record_index/unused_choice) scores 30 (99.6%): code identical, only stack layout differs. Target frame 0xA8 with sp68 at 0x68, sp5C/sp60/sp64 at 0x5C/0x60/0x64, sp98 at 0x98, sp44 at 0x44, arg1 spill at 0xAC; ours frame 0xB0 (everything offset +8). Tried: sp68[0xC] (no change at 30), reorder sp98/sp44 before sp64.. (no change), f32 sp68[0x10] (no change). Next step: make the frame 8 bytes smaller, e.g. drop one 4-byte local (unused_choice or record_index) or change sp64 to f32 / move sp64 after sp5C, then recheck where sp98 lands (target 0x98).",
   "by": "api-claude-haiku-5-5-20",
@@ -24114,14 +24096,6 @@
   "score_after": 1885
  },
  {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: session capacity nearly used. Best measured is 4235 (revision e31bbe2ec98ae0e8edf0; Blob typedef s32 w[0x6C] copy and Elem sp34[18] loop), not this draft. Draft still uses M2C_MEMCPY_ALIGNED and M2C_FIELD, which do not exist in this build: replace with plain casts. Next step: start from the 4235 candidate, replace the remaining M2C_FIELD uses with *(T *)(arg0 + off) forms, then match the split-offset addressing (addiu $at,$s1,0x7FFF for 0x951A/0x94CC) and the store order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796768176.3973289,
-  "score_before": 3922,
-  "score_after": 3922
- },
- {
   "function": "fireMissileAtTarget",
   "text": "Still score 6 (best, revision 4fb0016f6db47c566313). Only residual: sp98 (f32[3]) lands at 0x50 instead of 0x98; sp44 at 0x44 is right, frame must be 0xA8. Judged today: try_local_repairs families (signedness, declaration_order, field_struct_view, pure_temp_inline, relational mirror, stack_array_to_scalar) all 6 or worse; sp68 as char[0x30] = 10, s32[0xC] = 10, sp98 declared first with sp68[0x30] = 24-30, sp98 declared after record_index = 30. Next step: the target frame 0xA8 suggests sp68 is 0x30 bytes ending at 0x98 with sp98 placed above it; try sp98 as a separate struct-wrapped member (e.g. struct {f32 v[3];} sp98) or a f32 sp98[4] to shift the allocation rather than reordering declarations.",
   "by": "api-claude-haiku-5-5-20",
@@ -24988,14 +24962,6 @@
   "created_at": 1796771333.7485042,
   "score_before": 1885,
   "score_after": 1885
- },
- {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session on low effort. This draft uses M2C_MEMCPY_ALIGNED and M2C_FIELD, which do not exist in this build. The best measured is 4235 at revision e31bbe2ec98ae0e8edf0 (Blob typedef s32 w[0x6C] copy and Elem sp34[18] loop, 52.9%). Next step: start from that revision and replace the M2C macros with plain casts; the target addresses arg0 fields with split offsets (addiu $at,$s1,0x7FFF then sb 0x151B($at) for 0x951A).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796771338.090136,
-  "score_before": 3922,
-  "score_after": 3922
  },
  {
   "function": "fireMissileAtTarget",
@@ -28217,14 +28183,6 @@
   "created_at": 1796783074.354937,
   "score_before": 1885,
   "score_after": 1885
- },
- {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; ending the session at low effort. This draft uses M2C_MEMCPY_ALIGNED and M2C_FIELD, which are not defined in this build, so it cannot compile as-is. Best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace M2C macros with plain casts, and keep the 0x1B0-byte copy as a struct assignment (Blob typedef s32 w[0x6C] plus a leftover word) before tuning the loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796783080.4148438,
-  "score_before": 3922,
-  "score_after": 3922
  },
  {
   "function": "fireMissileAtTarget",
@@ -37091,14 +37049,6 @@
   "score_after": 150
  },
  {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort stop). Start from the best measured revision e31bbe2ec98ae0e8edf0 (score 4235). The current draft uses M2C_MEMCPY_ALIGNED, which is undefined in this build; replace it with a plain copy of the 0x1B0-byte block as s32 words. Next step: fix that and the M2C_FIELD uses, then compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796809679.212245,
-  "score_before": 3922,
-  "score_after": 3922
- },
- {
   "function": "fireMissileAtTarget",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort stop). Best stays 6 at 4fb0016f6db47c566313: code matches, only the frame differs (target 0xA8, ours 0xB0; everything offset by 8). Next step: move the sp98 declaration before sp68 or drop one 4-byte int so the frame shrinks by 8.",
   "by": "api-claude-haiku-5-5-20",
@@ -37419,15 +37369,6 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a8cb6d32fe817cac0bd6bfbae718910c2ebde8da90c64c53675b7e659e743d5"
- },
- {
-  "function": "func_802C8FA0",
-  "text": "Score 4235 (best measured, several revisions). Draft rewritten with plain casts (no M2C macros): Elem w[6] x 18 table `Table tbl` copied from D_80326BC8 via struct assign, loop over p with stride 0x18 ending at tbl+0x1B0. Compiles. Mismatches: (1) target copies the 0x1B0 block as a 12-byte-per-iteration loop (lw/addiu/sw x3, src t7 / dst t6 / end t0 = src+0x1B0) and the copy loop is not what struct assignment produces; (2) our loop end pointer (s2 = sp+0x1E4) is hoisted to the prologue, while target computes s2 = sp+0x1E4 after the func_80304978 call; (3) arg0 base is re-materialised as addiu $at,s1,0x7FFF / ori 0x8000 folding differently. Tried: explicit for-loop int copy (score 5952, worse), end-pointer as tbl+0x1B0 (no change), p=&tbl.e[0] (no change), stride-as-byte-add (no change). Next step: try writing the copy as a loop over s32 with a 3-word unroll (or Elem-typed copy of 12-byte chunks) so the copy loop is emitted with t6/t7/t0 pointers, and try declaring the end pointer after the func_80304978 call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796810714.494569,
-  "score_before": 4235,
-  "score_after": 4235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
  },
  {
   "function": "fireMissileAtTarget",
@@ -44391,14 +44332,6 @@
   "score_after": 1885
  },
  {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: context budget nearly used; no compile run. Inherited draft uses M2C_MEMCPY_ALIGNED, which is undefined in this build. Best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain s32-word copy of the 0x1B0-byte block, then fix the M2C_FIELD uses and compare the copy-loop shape (12 bytes per iteration, src t7 / dst t6 / end t0 = src+0x1B0).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796830545.1653209,
-  "score_before": 3922,
-  "score_after": 3922
- },
- {
   "function": "fireMissileAtTarget",
   "text": "Saved best stays 6 at 4fb0016f6db47c566313 (code matches; only the stack frame differs: target frame 0xA8, sp68 at 0x68, sp98 at 0x98, ours 0xB0). Tried this session: moving sp98 before sp68 gave 20 (sp68 moved to 0x50 region, worse). Dropping unused_choice while keeping the sp98-first order failed to build because the `unused_choice = ...` statement is still present. Next step: from 4fb0 only, remove both the unused_choice declaration and its assignment together (dead store), keep sp68[0x38] and the original decl order, then check frame size (want 0xA8).",
   "by": "api-claude-haiku-5-5-20",
@@ -47070,14 +47003,6 @@
   "score_after": 1555
  },
  {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: ending the session on context budget, no compile by me. The inherited draft uses M2C_MEMCPY_ALIGNED, which is undefined in this build. The best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain s32-word copy of the 0x1B0-byte block, then fix the M2C_FIELD uses.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796836429.401485,
-  "score_before": 3922,
-  "score_after": 3922
- },
- {
   "function": "fireMissileAtTarget",
   "text": "Code matches; only stack layout differs (score 6 at 4fb0016f6db47c566313). Target: sp68 0x68..0x98, sp98 (f32[3]) at 0x98, frame 0xA8. Ours puts sp98 at 0x50 and frame 0xB0. Tried this session (all worse or equal): sp68 as char[0x34/0x3C/0x40/0x30], s32[12]/s32[13]/f32[12], sp98[4], unused_choice removed (compile error due to still-present use line), reordering locals (sp98/sp44/sp64.. in several orders): 10-30. Next step: find a declaration arrangement where sp98 lands above sp68 (e.g. make sp68 a struct/Mtx-like type passed to math_mtx4Identity, or drop sp44 and use a single f32 temp array).",
   "by": "api-claude-haiku-5-5-20",
@@ -49267,14 +49192,6 @@
   "created_at": 1796840507.684049,
   "score_before": 1555,
   "score_after": 1555
- },
- {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping on context budget, no compile run on this claim. Inherited draft uses M2C_MEMCPY_ALIGNED, undefined in this build. Best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain s32-word copy of the 0x1B0-byte block, then fix the M2C_FIELD uses.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796840512.722443,
-  "score_before": 3922,
-  "score_after": 3922
  },
  {
   "function": "fireMissileAtTarget",
@@ -83601,14 +83518,6 @@
   "score_after": 1555
  },
  {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing at session budget with no compile on this claim. The inherited draft uses M2C_MEMCPY_ALIGNED, which is undefined in this build. Best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain s32-word copy of the 0x1B0-byte block (sp34 from D_80326BC8), declare the M2C_FIELD uses as plain offset stores, then compile and diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797076269.4734411,
-  "score_before": 3922,
-  "score_after": 3922
- },
- {
   "function": "updateSpawnZones",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing at session budget with no compile on this claim. Saved best 34 at 5272d100242ff70b88f8 (near match). Remaining issue: the target frame has sp68 at 0x68 below sp7C at 0x7C, but ours lands sp68 at 0xB4. Tried sp68 declared as s32 (deref compile error), sp68 moved before/after spAC/spB0 and sp7C reorderings: 178-320, worse. Next step: declare sp68 as s32 array (s32 sp68[1]) and pass &sp68[0], or declare it in the inner if-block, to change the stack slot order; then compile and diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -89282,14 +89191,6 @@
   "score_after": 287
  },
  {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, so no compile on this claim. The inherited draft uses M2C_MEMCPY_ALIGNED, which is undefined in this build. Best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain s32-word copy of the 0x1B0-byte block, then fix the M2C macros.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797085324.01985,
-  "score_before": 3922,
-  "score_after": 3922
- },
- {
   "function": "updateSpawnZones",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, so no compile on this claim. Saved best 34 at rev 5272d100242ff70b88f8 (near match). Remaining issue: the target frame has sp68 at 0x68 below sp7C at 0x7C, but ours puts sp68 at 0xB4. Next step: from the saved best, declare sp68 as a separate s32 array (s32 sp68[1]) and pass &sp68[0], or move the sp68 declaration into the inner if-block, then check the sp68 slot.",
   "by": "api-claude-haiku-5-5-20",
@@ -89828,14 +89729,6 @@
   "score_before": 1280,
   "score_after": 1280,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:326907e7db2e98705ba35788618cf8ad7ff05f293080de43ed2282beecdcd4e9"
- },
- {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile on this claim. Inherited draft calls M2C_MEMCPY_ALIGNED (undefined in this build); best measured is rev e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain word-copy loop of the 0x1B0-byte block from D_80326BC8 into the local, then fix the M2C field casts.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797086233.734071,
-  "score_before": 3922,
-  "score_after": 3922
  },
  {
   "function": "updateSpawnZones",
@@ -95485,15 +95378,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:351245727453eeff13ef611ce3f813f226ab5e8390aef63176a480dccbdfbc61"
  },
  {
-  "function": "func_802C8FA0",
-  "text": "Undefined M2C_MEMCPY replaced with struct copy sp34 = D_80326BC8 (Blk of 108 s32); arg0 offsets written as direct s8 offsets (score 4235); then as b = (s8*)arg0 + 0x8000 with b+0x14CC.. offsets (score 5172, worse, frame 0x1F0 vs 0x1E8).\nBest 4235 (saved 3922 is a different source). Target keeps arg0 offsets as lui/addu bases and a 0x1E8 frame; both forms place the spills and the copy loop differently.",
-  "by": "claude-haiku-61",
-  "created_at": 1797193455.4952,
-  "score_before": 4235,
-  "score_after": 4235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
- },
- {
   "function": "spawnTwinEffectPair",
   "text": "Near match, not exact: best 360 (96.1%; rev 15ec8b608fa9f92e3225 with char sp50[0x40]; the struct Buf64 version rev 27d13b519e89 is also 360). Only remaining mismatch: target computes `addiu $a1,$sp,0x50` for the second func_802AA674 call late, ours computes it early, spills to 0x40($sp) and reloads (sw/lw $a1,0x40). Tried with no change: `(s32)&sp50[0]` in both calls; sp50 as struct Buf64 with `&sp50`; D_80341AE4 -> 1.8f (512); split float literals in the func_802957F8 calls (676). Next step: change the source order of the two func_8022A0D0/func_802AA674 statements or hoist the second func_802AA674's arguments into temporaries computed after func_8022A0D0(sp50,-1.5f,0,-1.5f), so the address is rematerialised rather than CSE'd. Check the first differing row with get_assembly(focus=\"mismatch\") before editing.",
   "by": "claude-haiku-60",
@@ -96799,15 +96683,6 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1e3685d6399aabb1e8605cf2c65d67b8a5832ee21c87cac3ac2c005e3962a852"
- },
- {
-  "function": "func_802C8FA0",
-  "text": "Not matched. Tried the memcpy replacement two ways, both worse than saved best 3922 (rev e31bbe2ec98ae0e8edf0 scored 4235 on the same source family): (a) plain indexed copy loop `for (i<108) sp34[i]=D_80326BC8[i]` with arg0 field writes as *(T*)((u8*)arg0+0x...) scored 5802 (rev d06cd90e44b0ac90a16e; frame 0x1F0 vs 0x1E8, extra `sw $s0,0x14($sp)`); (b) pointer copy `do{*dst++=*src++;}while(src!=end)` scored 7347 (rev 3b2e074f5d31ba34982c; frame 0x1F8, extra s2 save). Target copy uses src=$t7 stepping 0xc per unrolled step and end=$t0=src+0x1B0, with dst $t6=sp+0x34; the target also reads arg0 via `addiu $at,$s1,0x7fff` + negative offsets (-0x6ae4 = 0x951C-0x10000), i.e. arg0 is probably indexed from a +0x8000 base, which none of my forms reproduced. Next step: start from rev e31bbe2ec98ae0e8edf0 (saved 4235), keep its arg0 layout, and try writing arg0 accesses as `u8 *b = (u8*)arg0 + 0x8000;` with offsets b[0x151C]-style so the addiu $at,$s1,0x7fff pattern appears; then fix the copy loop last. Frame target is 0x1E8 = 0x1B0 sp34 array + 0x38 for saves.",
-  "by": "claude-haiku-60",
-  "created_at": 1797198977.748182,
-  "score_before": 4235,
-  "score_after": 4235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
  },
  {
   "function": "updateSpawnZones",
@@ -103265,15 +103140,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:351245727453eeff13ef611ce3f813f226ab5e8390aef63176a480dccbdfbc61"
  },
  {
-  "function": "func_802C8FA0",
-  "text": "Not matched; cannot get closer from the held candidate. Rev 3d7b3c80d7aca1ab34b4 does not link (undefined M2C_MEMCPY_ALIGNED, 5462). The 4235 source described by earlier agents is not in get_candidate, so this session did not reach it. Target facts: frame 0x1E8; 108-word copy from D_80326BC8 into the stack block; arg0 reached through lui/addu bases (0x14CC via $s1). Next step: rebuild the copy as a struct assignment (sp34 = *(Blk*)&D_80326BC8, Blk = s32[108]) with M2C_FIELD arg0 offsets, compile once to get a baseline, then work on the frame.",
-  "by": "claude-haiku-61",
-  "created_at": 1797349970.655106,
-  "score_before": 4235,
-  "score_after": 4235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
- },
- {
   "function": "spawnTwinEffectPair",
   "text": "Still 360 (96.1%) after one more compile of the saved-best candidate (rev 05652c54eaea5947c93d). Only diff: target computes `addiu $a1,$sp,0x50` for the second func_802AA674 call late; ours CSEs it into a 0x44($sp) spill and reload. Prior agents tried about 30 explicit patches and 21 local repairs with no improvement. Not pursued further here. Next step: an address expression IDO cannot CSE across the func_8022A0D0(sp50,-1.5f,0,-1.5f) call, e.g. recomputing sp50 from a fresh pointer local after that call.",
   "by": "claude-haiku-61",
@@ -105763,15 +105629,6 @@
   "created_at": 1797378728.867577,
   "score_before": 1184,
   "score_after": 1184
- },
- {
-  "function": "func_802C8FA0",
-  "text": "Not matched. Two variants tried this session, both worse than saved best 3922: (a) indexed copy loop over s32 sp34[108] with arg0 fields as *(T*)((u8*)arg0+off) scored 5802 (frame 0x1F0, extra `sw $s0,0x14($sp)`); (b) pointer copy do{*var_s0++=*src++}while(!=&sp34[108]) scored 6062 (extra `sw $s2,0x1c`, arg0 not kept in $s1). Target keeps arg0 in $s1 and addresses fields as addiu $at,$s1,0x7FFF plus 0x14CC..0x1524 offsets; my casts do not reproduce that. Target frame 0x1E8 = local block at sp+0x34 of 0x1B0 bytes + ra; my variants get 8 extra bytes from an additional local/spill.\nNext step: express arg0 access through a base biased by 0x7FFF (so fields become small offsets from $s1), keep the 108-word array as the only stack local at 0x34, and check no separate loop counter is spilled.",
-  "by": "claude-haiku-61",
-  "created_at": 1797378762.494064,
-  "score_before": 4235,
-  "score_after": 4235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
  },
  {
   "function": "spawnTwinEffectPair",
@@ -110302,15 +110159,6 @@
   "score_before": 1184,
   "score_after": 1184,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:351245727453eeff13ef611ce3f813f226ab5e8390aef63176a480dccbdfbc61"
- },
- {
-  "function": "func_802C8FA0",
-  "text": "Not matched. Compiled the explicit s32 copy-loop rewrite (rev f26e6b94fd0d82f3c3a5): 5802, worse than saved best 3922. Frame 0x1F0 vs target 0x1E8; the target keeps arg0 in $s1 biased by 0x7FFF (addiu $at,$s1,0x7fff repeated 8x, so field offsets become small), and the copy base is D_80326BC8 with the loop end at sp+0x34+0x1B0, not a separate counter. Next step: rewrite the field accesses through a biased base, e.g. u8 *base = arg0 + 0x7FFF; then *(T*)(base + (off - 0x7FFF)), and keep the 108-word local as the only stack object, so the frame drops to 0x1E8.",
-  "by": "claude-haiku-61",
-  "created_at": 1797397227.120784,
-  "score_before": 4235,
-  "score_after": 4235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
  },
  {
   "function": "updateSlotTrajectories",
@@ -117029,15 +116877,6 @@
   "score_before": 1184,
   "score_after": 1184,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:351245727453eeff13ef611ce3f813f226ab5e8390aef63176a480dccbdfbc61"
- },
- {
-  "function": "func_802C8FA0",
-  "text": "Not matched (claude-haiku-61, low effort). One clean rewrite (s32 sp34[108] copy loop, fields as *(T*)(arg0+off)) scored 5802, worse than saved best 3922 (rev from handoff). Diff: frame 0x1F0 vs target 0x1E8 and an extra sw $s0 spill; the target copies with a 12-byte unrolled loop from D_80326BC8 (t7 base, t0=end, t6=sp+0x34), and every field access goes through `addiu $at,$s1,0x7FFF` then a small offset (0x151B, 0x1504 etc.), so the real C probably uses a struct pointer biased by 0x8000. Next step: write arg0 as `u8 *base = arg0 + 0x7FFF` (or a struct pointer at that bias) and access fields relative to it, and make the copy an unrolled 3-word loop so the frame drops to 0x1E8 without the extra $s0 spill.",
-  "by": "claude-haiku-61",
-  "created_at": 1797420832.144479,
-  "score_before": 4235,
-  "score_after": 4235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
  },
  {
   "function": "spawnTwinEffectPair",
@@ -131724,15 +131563,6 @@
   "score_after": 0
  },
  {
-  "function": "func_802C8FA0",
-  "text": "aero-p26, 2026-12-25. NEXT STEP: judge the C++ source below under ido-5.3-cxx (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) with fast_judge.py --toolchain ido-5.3-cxx, and suggest() it if 0. That profile needs the Linux compiler VM, which was stopped, so it has NOT been judged there.\nWhy: the same body as plain C (the saved best) is 1755 under ido-5.3 and 1785 under 7.1, and the only rows left are how the five s32 member LOADS past 0x8000 are addressed: target `addiu $a0,$s1,0x7fff; lw $a0,0x14cd($a0)` at each, ours one shared `ori $at,0x8000; addu $s2,$s1,$at`. The C front end (cfe, 5.3 and 7.1 alike) writes a member load as LOD p; LDC offset; ADD; ILOD 0, and uopt shares the sum when there are two or more; stores carry the offset in the ISTR and are not shared. Rewriting just those five loads in cfe's ucode as ILOD with the offset and running IDO 5.3's own uopt/ugen/as1 gave all 90 instructions of the target, registers and order included (relocated words apart). So the C is right, the back end is 5.3 (block copy through $at) and the front end is not cfe: a C++ one. 45 spellings in C (member, cast, array, nested, union, volatile, bit-field, comma, pointer locals) never give the direct load; don't search C spellings.\nTwin: func_802C9108 is the same function with another table (5 records of 0x18, D_80326D78) and floats D_80341FCC..FD8. Others with this load sign, probably the same profile: func_802B23C8, func_802B2B64, func_802C7938, func_802C815C, func_802C8444, func_802C8A58, func_802FED98, func_802FEF48.\nSource:\ntypedef struct { f32 m[4][4]; } M4;\ntypedef struct { f32 v[6]; } P6;\ntypedef struct { P6 e[18]; } Tab;\ntypedef struct {\n    u8 pad0[0x94CC];\n    s32 f94CC;\n    s32 f94D0;\n    f32 f94D4[4][4];\n    u8 pad9514[6];\n    s8 f951A;\n    f32 f951C;\n    f32 f9520;\n    s32 f9524;\n} Rec;\nextern \"C\" {\nvoid uvDobjSetModel(s32, s32);\nvoid getEntityPartMatrix(s32, s32, f32 (*)[4]);\nvoid uvDobjSetFlags(s32, s32);\nvoid mtxRotateAxis(f32 (*)[4], f32, u8);\ns32 claimFreeSlot(void);\nvoid spathAddPoint(s32, void *);\nvoid math_mtx4Identity(f32 (*)[4]);\nextern Tab D_80326BC8;\nextern f32 D_80341FBC, D_80341FC0, D_80341FC4, D_80341FC8;\n\nvoid func_802C8FA0(Rec *arg0) {\n    s32 i;\n    Tab sp34 = D_80326BC8;\n\n    arg0->f951A = 1;\n    arg0->f951C = 0.0f;\n    arg0->f9520 = D_80341FBC;\n    uvDobjSetModel(arg0->f94CC, arg0->f94D0);\n    uvDobjSetFlags(arg0->f94CC, 2);\n    math_mtx4Identity(arg0->f94D4);\n    mtxRotateAxis(arg0->f94D4, -0.698132f, 'z');\n    mtxRotateAxis(arg0->f94D4, -9.5928574f, 'x');\n    arg0->f94D4[3][0] = D_80341FC0;\n    arg0->f94D4[3][1] = D_80341FC4;\n    arg0->f94D4[3][2] = D_80341FC8;\n    arg0->f9524 = claimFreeSlot();\n    for (i = 0; i < 18; i++) {\n        spathAddPoint(arg0->f9524, &sp34.e[i]);\n    }\n    getEntityPartMatrix(arg0->f94CC, 0, arg0->f94D4);\n}\n}",
-  "by": "manual-7b1836a661064c5e",
-  "created_at": 1798164568.706612,
-  "score_before": 1785,
-  "score_after": 1785,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
- },
- {
   "function": "func_80315224",
   "text": "[Released without compiling it once; notes not checked by a compile.] Name is needed before polishing. rename_symbol to updateBossDeathState fails with 'The Linux compiler runner is not ready'. Retry after preparing the Linux runner in Compilers & tools. Body: boss death state machine (state 1 turns the boss red and shrinks it, state 2 flags it for removal).\n\n[Released without compiling it once; notes not checked by a compile.] Blocked: rename_symbol fails with 'The Linux compiler runner is not ready. Choose Prepare Linux runner in Compilers & tools.' Planned name: updateBossDeathState (state 1 turns the boss red and shrinks it, state 2 flags it for removal).",
   "by": "claude-haiku-113",
@@ -131772,24 +131602,6 @@
   "score_before": 93946,
   "score_after": 0,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:2cf13c53a1ac7924f33c49e18346465e0ef77bca85378c3ea65d06891b025b54"
- },
- {
-  "function": "func_802C8FA0",
-  "text": "aero-p26 CORRECTION to my note above: the profile to judge under is NOT ido-5.3-cxx (cfront ends in the same C front end) but the EDG front end with the IDO 5.3 back end, repair request 1798164270-6e62 (new app profile ido-5.3-ncc), which measured this function and func_802C9108 exact with edgcpfe itself. NEXT STEP: when that profile exists, judge the C++ source in my note under it and suggest() it. Until then nothing in C closes the last rows (docs/learnings/finding/ido-far-member-loads-unshared-need-edg-front-end.md).",
-  "by": "manual-7b1836a661064c5e",
-  "created_at": 1798165967.800192,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
- },
- {
-  "function": "func_802C8FA0",
-  "text": "Waits for the ido-5.3-ncc profile (repair request 1798164270-6e62); the C is right, see the notes. Next step: judge the noted C++ source under that profile.",
-  "by": "manual-7b1836a661064c5e",
-  "created_at": 1798165968.034581,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
  },
  {
   "function": "scaleTextureChannels",
@@ -132010,14 +131822,6 @@
   "score_after": 1520
  },
  {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed only by the automatic nearest pick; not worked on in this session (reserved or blocked for this pool).",
-  "by": "manual-063b8ff60037469e",
-  "created_at": 1798174554.29279,
-  "score_before": 1785,
-  "score_after": 1785
- },
- {
   "function": "func_80319E80",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed only by the automatic nearest pick; not worked on in this session (reserved or blocked for this pool).",
   "by": "manual-063b8ff60037469e",
@@ -132131,14 +131935,6 @@
   "score_after": 1520
  },
  {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not workable by this session (blocked profile/toolchain or reserved); released unworked.",
-  "by": "manual-0e41cc77804c4bfd",
-  "created_at": 1798176894.833189,
-  "score_before": 1785,
-  "score_after": 1785
- },
- {
   "function": "func_802FED98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not workable by this session (blocked profile/toolchain or reserved); released unworked.",
   "by": "manual-0e41cc77804c4bfd",
@@ -132161,14 +131957,6 @@
   "created_at": 1798178333.308186,
   "score_before": 1520,
   "score_after": 1520
- },
- {
-  "function": "func_802C8FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched: blocked on a toolchain or reserved, nothing new learned.",
-  "by": "manual-b7d5b183c5cf4a53",
-  "created_at": 1798178336.213909,
-  "score_before": 1785,
-  "score_after": 1785
  },
  {
   "function": "func_802FED98",
@@ -134054,6 +133842,218 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched: blocked on a toolchain or reserved, nothing new learned.",
   "by": "manual-b7d5b183c5cf4a53",
   "created_at": 1798178337.231227,
+  "score_before": 1785,
+  "score_after": 1785
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "Structure found: the 0x1B0-byte copy from D_80326BC8 to the stack is an inline lw/sw loop (3 words per iteration, s0-less, end pointer = t0), not memcpy; typedef struct{s32 w[0x6C];} Blob with *(Blob*)sp34 = D_80326BC8 reproduces it (Elem sp34[18] of 6 s32 words is the right layout, loop steps 0x18 and ends at sp34+0x1B0). Best candidate e31bbe2ec98ae0e8edf0 (score 4235). Remaining diffs: target keeps arg0 in s1 (saved at 0x18) and loop pointer in s0; ours keeps arg0 in s0, and computes arg0+0x8000 into s1 (target folds as addiu at,s1,0x7fff with offsets 0x151B etc.). Also our end pointer s2=sp+0x38 is computed at entry (target computes sp+0x1E4 late). Tried: reordering the sb/sb copy, pointer types for var_s0 (u8* +=0x18 gives 4237), padding local (4840), declaration order (no change). Next step: try making the stack array start at 0x34 (add a leading s32 local or move sp34 declaration) and make arg0 a different name/type (e.g. s32 arg) so IDO assigns it s1; the target's frame is 0x1E8.\nDeclaration order of sp34/var_s0/temp_s3; u8* loop with +=0x18; swapping sb store before copy; pad local\nNo improvement; best stays 4235 (pad 4840, u8* loop 4237)",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796645456.864025,
+  "score_before": 4762,
+  "score_after": 4235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "Not matched. Best measured: 4235 (rewrite with typedef Blob{s32 w[0x6C]} and Elem sp34[18] loop; 52.9%), saved best 3922 (machine draft). Key finding from asm: target addresses arg0 fields with split offsets: `addiu $at,$s1,0x7FFF` then `sb 0x151B($at)` for arg0+0x951A, `lw 0x14CD($a0)` after `addiu $a0,$s1,0x7FFF` for arg0+0x94CC, `lui $at,0x1; addu $at,$at,$s1; swc1 -0x6AE4($at)` for 0x9520 (i.e. arg0+0x1_0000-0x6AE4). Our C yields `ori $at,$zero,0x8000; addu` form instead, so every field access diverges. Next step: find a C shape that makes IDO fold the base as arg0+0x7FFF (e.g. make arg0 a struct pointer with a large pad member, or write the offsets as (arg0 + 0x7FFF) + 0x14CD); also the target puts the memcpy loop pointer in t7 with lui/addiu D_80326BC8 before sw s1. Frame is 0x1E8 with sp34 at 0x34 and loop end at sp34+0x1B0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796691816.401325,
+  "score_before": 4235,
+  "score_after": 4235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: session capacity nearly used. Best measured is 4235 (revision e31bbe2ec98ae0e8edf0; Blob typedef s32 w[0x6C] copy and Elem sp34[18] loop), not this draft. Draft still uses M2C_MEMCPY_ALIGNED and M2C_FIELD, which do not exist in this build: replace with plain casts. Next step: start from the 4235 candidate, replace the remaining M2C_FIELD uses with *(T *)(arg0 + off) forms, then match the split-offset addressing (addiu $at,$s1,0x7FFF for 0x951A/0x94CC) and the store order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796768176.3973289,
+  "score_before": 3922,
+  "score_after": 3922
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; ending the session on low effort. This draft uses M2C_MEMCPY_ALIGNED and M2C_FIELD, which do not exist in this build. The best measured is 4235 at revision e31bbe2ec98ae0e8edf0 (Blob typedef s32 w[0x6C] copy and Elem sp34[18] loop, 52.9%). Next step: start from that revision and replace the M2C macros with plain casts; the target addresses arg0 fields with split offsets (addiu $at,$s1,0x7FFF then sb 0x151B($at) for 0x951A).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796771338.090136,
+  "score_before": 3922,
+  "score_after": 3922
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; ending the session at low effort. This draft uses M2C_MEMCPY_ALIGNED and M2C_FIELD, which are not defined in this build, so it cannot compile as-is. Best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace M2C macros with plain casts, and keep the 0x1B0-byte copy as a struct assignment (Blob typedef s32 w[0x6C] plus a leftover word) before tuning the loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796783080.4148438,
+  "score_before": 3922,
+  "score_after": 3922
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low-effort stop). Start from the best measured revision e31bbe2ec98ae0e8edf0 (score 4235). The current draft uses M2C_MEMCPY_ALIGNED, which is undefined in this build; replace it with a plain copy of the 0x1B0-byte block as s32 words. Next step: fix that and the M2C_FIELD uses, then compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796809679.212245,
+  "score_before": 3922,
+  "score_after": 3922
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "Score 4235 (best measured, several revisions). Draft rewritten with plain casts (no M2C macros): Elem w[6] x 18 table `Table tbl` copied from D_80326BC8 via struct assign, loop over p with stride 0x18 ending at tbl+0x1B0. Compiles. Mismatches: (1) target copies the 0x1B0 block as a 12-byte-per-iteration loop (lw/addiu/sw x3, src t7 / dst t6 / end t0 = src+0x1B0) and the copy loop is not what struct assignment produces; (2) our loop end pointer (s2 = sp+0x1E4) is hoisted to the prologue, while target computes s2 = sp+0x1E4 after the func_80304978 call; (3) arg0 base is re-materialised as addiu $at,s1,0x7FFF / ori 0x8000 folding differently. Tried: explicit for-loop int copy (score 5952, worse), end-pointer as tbl+0x1B0 (no change), p=&tbl.e[0] (no change), stride-as-byte-add (no change). Next step: try writing the copy as a loop over s32 with a 3-word unroll (or Elem-typed copy of 12-byte chunks) so the copy loop is emitted with t6/t7/t0 pointers, and try declaring the end pointer after the func_80304978 call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796810714.494569,
+  "score_before": 4235,
+  "score_after": 4235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: context budget nearly used; no compile run. Inherited draft uses M2C_MEMCPY_ALIGNED, which is undefined in this build. Best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain s32-word copy of the 0x1B0-byte block, then fix the M2C_FIELD uses and compare the copy-loop shape (12 bytes per iteration, src t7 / dst t6 / end t0 = src+0x1B0).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796830545.1653209,
+  "score_before": 3922,
+  "score_after": 3922
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: ending the session on context budget, no compile by me. The inherited draft uses M2C_MEMCPY_ALIGNED, which is undefined in this build. The best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain s32-word copy of the 0x1B0-byte block, then fix the M2C_FIELD uses.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796836429.401485,
+  "score_before": 3922,
+  "score_after": 3922
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping on context budget, no compile run on this claim. Inherited draft uses M2C_MEMCPY_ALIGNED, undefined in this build. Best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain s32-word copy of the 0x1B0-byte block, then fix the M2C_FIELD uses.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796840512.722443,
+  "score_before": 3922,
+  "score_after": 3922
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: releasing at session budget with no compile on this claim. The inherited draft uses M2C_MEMCPY_ALIGNED, which is undefined in this build. Best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain s32-word copy of the 0x1B0-byte block (sp34 from D_80326BC8), declare the M2C_FIELD uses as plain offset stores, then compile and diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797076269.4734411,
+  "score_before": 3922,
+  "score_after": 3922
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, so no compile on this claim. The inherited draft uses M2C_MEMCPY_ALIGNED, which is undefined in this build. Best measured is revision e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain s32-word copy of the 0x1B0-byte block, then fix the M2C macros.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797085324.01985,
+  "score_before": 3922,
+  "score_after": 3922
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget nearly used, no compile on this claim. Inherited draft calls M2C_MEMCPY_ALIGNED (undefined in this build); best measured is rev e31bbe2ec98ae0e8edf0 (score 4235). Next step: start from that revision, replace the memcpy with a plain word-copy loop of the 0x1B0-byte block from D_80326BC8 into the local, then fix the M2C field casts.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797086233.734071,
+  "score_before": 3922,
+  "score_after": 3922
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "Undefined M2C_MEMCPY replaced with struct copy sp34 = D_80326BC8 (Blk of 108 s32); arg0 offsets written as direct s8 offsets (score 4235); then as b = (s8*)arg0 + 0x8000 with b+0x14CC.. offsets (score 5172, worse, frame 0x1F0 vs 0x1E8).\nBest 4235 (saved 3922 is a different source). Target keeps arg0 offsets as lui/addu bases and a 0x1E8 frame; both forms place the spills and the copy loop differently.",
+  "by": "claude-haiku-61",
+  "created_at": 1797193455.4952,
+  "score_before": 4235,
+  "score_after": 4235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "Not matched. Tried the memcpy replacement two ways, both worse than saved best 3922 (rev e31bbe2ec98ae0e8edf0 scored 4235 on the same source family): (a) plain indexed copy loop `for (i<108) sp34[i]=D_80326BC8[i]` with arg0 field writes as *(T*)((u8*)arg0+0x...) scored 5802 (rev d06cd90e44b0ac90a16e; frame 0x1F0 vs 0x1E8, extra `sw $s0,0x14($sp)`); (b) pointer copy `do{*dst++=*src++;}while(src!=end)` scored 7347 (rev 3b2e074f5d31ba34982c; frame 0x1F8, extra s2 save). Target copy uses src=$t7 stepping 0xc per unrolled step and end=$t0=src+0x1B0, with dst $t6=sp+0x34; the target also reads arg0 via `addiu $at,$s1,0x7fff` + negative offsets (-0x6ae4 = 0x951C-0x10000), i.e. arg0 is probably indexed from a +0x8000 base, which none of my forms reproduced. Next step: start from rev e31bbe2ec98ae0e8edf0 (saved 4235), keep its arg0 layout, and try writing arg0 accesses as `u8 *b = (u8*)arg0 + 0x8000;` with offsets b[0x151C]-style so the addiu $at,$s1,0x7fff pattern appears; then fix the copy loop last. Frame target is 0x1E8 = 0x1B0 sp34 array + 0x38 for saves.",
+  "by": "claude-haiku-60",
+  "created_at": 1797198977.748182,
+  "score_before": 4235,
+  "score_after": 4235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "Not matched; cannot get closer from the held candidate. Rev 3d7b3c80d7aca1ab34b4 does not link (undefined M2C_MEMCPY_ALIGNED, 5462). The 4235 source described by earlier agents is not in get_candidate, so this session did not reach it. Target facts: frame 0x1E8; 108-word copy from D_80326BC8 into the stack block; arg0 reached through lui/addu bases (0x14CC via $s1). Next step: rebuild the copy as a struct assignment (sp34 = *(Blk*)&D_80326BC8, Blk = s32[108]) with M2C_FIELD arg0 offsets, compile once to get a baseline, then work on the frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797349970.655106,
+  "score_before": 4235,
+  "score_after": 4235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "Not matched. Two variants tried this session, both worse than saved best 3922: (a) indexed copy loop over s32 sp34[108] with arg0 fields as *(T*)((u8*)arg0+off) scored 5802 (frame 0x1F0, extra `sw $s0,0x14($sp)`); (b) pointer copy do{*var_s0++=*src++}while(!=&sp34[108]) scored 6062 (extra `sw $s2,0x1c`, arg0 not kept in $s1). Target keeps arg0 in $s1 and addresses fields as addiu $at,$s1,0x7FFF plus 0x14CC..0x1524 offsets; my casts do not reproduce that. Target frame 0x1E8 = local block at sp+0x34 of 0x1B0 bytes + ra; my variants get 8 extra bytes from an additional local/spill.\nNext step: express arg0 access through a base biased by 0x7FFF (so fields become small offsets from $s1), keep the 108-word array as the only stack local at 0x34, and check no separate loop counter is spilled.",
+  "by": "claude-haiku-61",
+  "created_at": 1797378762.494064,
+  "score_before": 4235,
+  "score_after": 4235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "Not matched. Compiled the explicit s32 copy-loop rewrite (rev f26e6b94fd0d82f3c3a5): 5802, worse than saved best 3922. Frame 0x1F0 vs target 0x1E8; the target keeps arg0 in $s1 biased by 0x7FFF (addiu $at,$s1,0x7fff repeated 8x, so field offsets become small), and the copy base is D_80326BC8 with the loop end at sp+0x34+0x1B0, not a separate counter. Next step: rewrite the field accesses through a biased base, e.g. u8 *base = arg0 + 0x7FFF; then *(T*)(base + (off - 0x7FFF)), and keep the 108-word local as the only stack object, so the frame drops to 0x1E8.",
+  "by": "claude-haiku-61",
+  "created_at": 1797397227.120784,
+  "score_before": 4235,
+  "score_after": 4235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "Not matched (claude-haiku-61, low effort). One clean rewrite (s32 sp34[108] copy loop, fields as *(T*)(arg0+off)) scored 5802, worse than saved best 3922 (rev from handoff). Diff: frame 0x1F0 vs target 0x1E8 and an extra sw $s0 spill; the target copies with a 12-byte unrolled loop from D_80326BC8 (t7 base, t0=end, t6=sp+0x34), and every field access goes through `addiu $at,$s1,0x7FFF` then a small offset (0x151B, 0x1504 etc.), so the real C probably uses a struct pointer biased by 0x8000. Next step: write arg0 as `u8 *base = arg0 + 0x7FFF` (or a struct pointer at that bias) and access fields relative to it, and make the copy an unrolled 3-word loop so the frame drops to 0x1E8 without the extra $s0 spill.",
+  "by": "claude-haiku-61",
+  "created_at": 1797420832.144479,
+  "score_before": 4235,
+  "score_after": 4235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "aero-p26, 2026-12-25. NEXT STEP: judge the C++ source below under ido-5.3-cxx (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) with fast_judge.py --toolchain ido-5.3-cxx, and suggest() it if 0. That profile needs the Linux compiler VM, which was stopped, so it has NOT been judged there.\nWhy: the same body as plain C (the saved best) is 1755 under ido-5.3 and 1785 under 7.1, and the only rows left are how the five s32 member LOADS past 0x8000 are addressed: target `addiu $a0,$s1,0x7fff; lw $a0,0x14cd($a0)` at each, ours one shared `ori $at,0x8000; addu $s2,$s1,$at`. The C front end (cfe, 5.3 and 7.1 alike) writes a member load as LOD p; LDC offset; ADD; ILOD 0, and uopt shares the sum when there are two or more; stores carry the offset in the ISTR and are not shared. Rewriting just those five loads in cfe's ucode as ILOD with the offset and running IDO 5.3's own uopt/ugen/as1 gave all 90 instructions of the target, registers and order included (relocated words apart). So the C is right, the back end is 5.3 (block copy through $at) and the front end is not cfe: a C++ one. 45 spellings in C (member, cast, array, nested, union, volatile, bit-field, comma, pointer locals) never give the direct load; don't search C spellings.\nTwin: func_802C9108 is the same function with another table (5 records of 0x18, D_80326D78) and floats D_80341FCC..FD8. Others with this load sign, probably the same profile: func_802B23C8, func_802B2B64, func_802C7938, func_802C815C, func_802C8444, func_802C8A58, func_802FED98, func_802FEF48.\nSource:\ntypedef struct { f32 m[4][4]; } M4;\ntypedef struct { f32 v[6]; } P6;\ntypedef struct { P6 e[18]; } Tab;\ntypedef struct {\n    u8 pad0[0x94CC];\n    s32 f94CC;\n    s32 f94D0;\n    f32 f94D4[4][4];\n    u8 pad9514[6];\n    s8 f951A;\n    f32 f951C;\n    f32 f9520;\n    s32 f9524;\n} Rec;\nextern \"C\" {\nvoid uvDobjSetModel(s32, s32);\nvoid getEntityPartMatrix(s32, s32, f32 (*)[4]);\nvoid uvDobjSetFlags(s32, s32);\nvoid mtxRotateAxis(f32 (*)[4], f32, u8);\ns32 claimFreeSlot(void);\nvoid spathAddPoint(s32, void *);\nvoid math_mtx4Identity(f32 (*)[4]);\nextern Tab D_80326BC8;\nextern f32 D_80341FBC, D_80341FC0, D_80341FC4, D_80341FC8;\n\nvoid func_802C8FA0(Rec *arg0) {\n    s32 i;\n    Tab sp34 = D_80326BC8;\n\n    arg0->f951A = 1;\n    arg0->f951C = 0.0f;\n    arg0->f9520 = D_80341FBC;\n    uvDobjSetModel(arg0->f94CC, arg0->f94D0);\n    uvDobjSetFlags(arg0->f94CC, 2);\n    math_mtx4Identity(arg0->f94D4);\n    mtxRotateAxis(arg0->f94D4, -0.698132f, 'z');\n    mtxRotateAxis(arg0->f94D4, -9.5928574f, 'x');\n    arg0->f94D4[3][0] = D_80341FC0;\n    arg0->f94D4[3][1] = D_80341FC4;\n    arg0->f94D4[3][2] = D_80341FC8;\n    arg0->f9524 = claimFreeSlot();\n    for (i = 0; i < 18; i++) {\n        spathAddPoint(arg0->f9524, &sp34.e[i]);\n    }\n    getEntityPartMatrix(arg0->f94CC, 0, arg0->f94D4);\n}\n}",
+  "by": "manual-7b1836a661064c5e",
+  "created_at": 1798164568.706612,
+  "score_before": 1785,
+  "score_after": 1785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "aero-p26 CORRECTION to my note above: the profile to judge under is NOT ido-5.3-cxx (cfront ends in the same C front end) but the EDG front end with the IDO 5.3 back end, repair request 1798164270-6e62 (new app profile ido-5.3-ncc), which measured this function and func_802C9108 exact with edgcpfe itself. NEXT STEP: when that profile exists, judge the C++ source in my note under it and suggest() it. Until then nothing in C closes the last rows (docs/learnings/finding/ido-far-member-loads-unshared-need-edg-front-end.md).",
+  "by": "manual-7b1836a661064c5e",
+  "created_at": 1798165967.800192,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "Waits for the ido-5.3-ncc profile (repair request 1798164270-6e62); the C is right, see the notes. Next step: judge the noted C++ source under that profile.",
+  "by": "manual-7b1836a661064c5e",
+  "created_at": 1798165968.034581,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:97f67ba8e6bc9ea297225a8bbfe51c10d3b01e9e5b7e695804ce6b10733101cc"
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed only by the automatic nearest pick; not worked on in this session (reserved or blocked for this pool).",
+  "by": "manual-063b8ff60037469e",
+  "created_at": 1798174554.29279,
+  "score_before": 1785,
+  "score_after": 1785
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not workable by this session (blocked profile/toolchain or reserved); released unworked.",
+  "by": "manual-0e41cc77804c4bfd",
+  "created_at": 1798176894.833189,
+  "score_before": 1785,
+  "score_after": 1785
+ },
+ {
+  "function": "func_802C8FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched: blocked on a toolchain or reserved, nothing new learned.",
+  "by": "manual-b7d5b183c5cf4a53",
+  "created_at": 1798178336.213909,
   "score_before": 1785,
   "score_after": 1785
  }
