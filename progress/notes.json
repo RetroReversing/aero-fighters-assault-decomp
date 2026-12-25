@@ -12198,6 +12198,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
  },
  {
+  "function": "initAudioEngine",
+  "text": "Best now 4565 at rev cb1e349e02d02140753c (m2c source with prototypes as s32/void*, `f32 one = 1.0f` local instead of literal 1.0f to keep the mul.s). Remaining diffs: target saves arg0 in $s4 at 0x2c($sp) and frame is 0x48; ours saves $s3 at 0x28 (one extra saved reg is shifted). Target stores sp40 in $f0 and div.s writes $f0; ours uses $f2. Also target puts the alHeapDBAlloc loop-limit reg as s-reg and uses `blezl` for the 2nd loop. try_local_repairs (6 families) gave no improvement: loop_limit_reassign 4735, join_store_split 5333, global staging 5275. Next step: try getting sp40 into $f0 (e.g. return-value style temp) and check whether the arg0 copy is in the first statement order; the frame/s-reg difference suggests one extra local live across the call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796656982.3997881,
+  "score_before": 6821,
+  "score_after": 4565,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc62e9b9c78b1ec47cc2d60c8fc8647826721cc43d9f07e1042580c290da2a8"
+ },
+ {
   "function": "dumpRspLogSlot",
   "text": "Best 1204 (94.8%) at revision ef5381015cfaac2fe09b. Source: two loops over (count at D_802786C0/D_802786D8 + arg0*4, entries at D_80276140/D_80277400 + arg0*0x3C0, stride 0x10), printf per entry, switch on p[2] with 0x29..0x35 jump table; second loop reads word at +0xC for sp/dp (0->0x20) and st (&0xF). Keys that helped: block-scoped w/sp/dp in loop 2 (5860->1204); keeping a1 as a variable (inlining p[2] into switch gives 5114); keeping n as a variable (removing it gives 5860). Remaining diff: frame is 0x80 vs target 0x60; ours saves an extra s2 (saved regs ra/s0/s1/s2 at 0x44/0x38/0x3C/0x40 vs target 0x3C/0x34/0x38), and i is in a register where target spills it to 0x5C. Jump table jtbl_80254844 entries differ by 4 bytes as a result of the code-size difference. Tried without gain: arg0*4 inline for the second cnt, a1 and s1 block-scoping, try_local_repairs(spill_normalization, stack_padding, declaration_order) at 1330 baseline. Next step: find which local is held in s2 (probably i or n) and force it to the stack, e.g. make i/idx live across a call differently or reorder the loop-1 'i = s1' update.",
   "by": "api-claude-haiku-5-5-20",
@@ -31720,6 +31729,14 @@
   "score_after": 3577
  },
  {
+  "function": "initAudioEngine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Best saved is 4565 (rev cb1e349e02d0) per the handoff. Remaining: target saves arg0 in $s4 at 0x2c($sp) with frame 0x48, ours saves $s3 at 0x28 (extra saved reg shifts the frame); sp40 target in $f0 with div.s writing $f0, ours $f2. Next step: start from rev cb1e349e02d0, fix the saved-register set first (arg0 held in s4), then the f0/f2 division register; note the current draft C above fails to compile on the `do {...} while (var_s0_2 != &D_80257634)` comparison (use (u32) casts).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794251.194199,
+  "score_before": 3530,
+  "score_after": 3530
+ },
+ {
   "function": "dumpRspLogSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Use the saved best (superseded note says best is now 880, not the 1204 in the handoff). The C shown in this brief does not compile (undefined D_80254780/D_80254788 externs), so start from get_candidate(base=\"saved_best\"), not the draft above. Next step: from the saved best, check the second loop's sp/dp block-scoping and the 0x29..0x35 switch jump table against the target's first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -41074,6 +41091,14 @@
   "created_at": 1796819135.127813,
   "score_before": 3577,
   "score_after": 3577
+ },
+ {
+  "function": "initAudioEngine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond the brief. The current C has a compile error: `} while (var_s0_2 != D_80257634);` (an s32 is compared with a pointer, the declared type is wrong; cast &D_80257634 or declare it as a pointer). Best saved 4565 (rev cb1e349e02d02140753c). Open issues: target saves arg0 in $s4 (0x2c($sp)), frame 0x48, ours saves $s3 at 0x28; sp40 must sit in $f0 with div.s writing $f0. Next step: fix the == operand type first, then try a single local for arg0 that is live across the alHeapDBAlloc loop to move the saved register to $s4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819141.196616,
+  "score_before": 3530,
+  "score_after": 3530
  },
  {
   "function": "dumpRspLogSlot",
@@ -52821,6 +52846,14 @@
   "score_after": 3577
  },
  {
+  "function": "initAudioEngine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (no compile); ending session on budget. The current C has a compile error at `} while (var_s0_2 != D_80257634);` (s32 compared with a pointer; cast &D_80257634 or declare it as a pointer). Best saved 4565 (rev cb1e349e02d0); 6095 from an explicit-patch trial. Open issues: target saves arg0 in $s4 at 0x2c($sp), frame 0x48; ours saves $s3 at 0x28 (the extra saved register shifts the frame). sp40 is in $f0 in the target (div.s writes $f0), ours $f2. Next step: from rev cb1e349e02d0, fix the pointer compare, then fix the saved-register choice for arg0 before touching the float registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847794.2580988,
+  "score_before": 3530,
+  "score_after": 3530
+ },
+ {
   "function": "dumpRspLogSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (no compile); ending session on budget. The C shown does not compile (undefined D_80254780/D_80254788 externs, plus a fatal error cascade), so start from get_candidate(base=\"saved_best\") (880, rev 55063419cd51), not this draft. Main mismatch: target frame 0x60 (sw a0 at 0x60), ours 0x78; the extra 0x18 bytes come from the locals/f64 temp in the second loop. Target also keeps i in a different saved register. Next step: from saved best, drop the `u32 w; s32 sp; s32 dp;` block-locals in the second loop and check the frame with compile_and_diff before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -57962,6 +57995,14 @@
   "score_after": 3577
  },
  {
+  "function": "initAudioEngine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to stop on budget. Best saved 6095 from an explicit-patch trial (local repairs best 4565, rev cb1e349e02d0). The current C has a compile error at `} while (var_s0_2 != &D_80257634);`: s32 compared with a pointer. Fix by declaring the loop cursor as a pointer or casting. Open issues: target saves arg0 in $s4 (0x2c($sp)), frame 0x48. Next step: fix the compile error on the saved best first, then match the arg0 spill and frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796862274.600033,
+  "score_before": 3530,
+  "score_after": 3530
+ },
+ {
   "function": "dumpRspLogSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to stop on budget. Start from get_candidate(base=\"saved_best\") (880, rev 55063419cd51), not the shown draft: the draft references undefined D_80254780/D_80254788 and cascades errors. Main mismatch: target frame 0x60 (sw a0 at 0x60), ours 0x78, so the extra 0x18 bytes come from the locals or f64 temp in the second loop. Next step: remove the extra locals in the second loop (keep the saved best's dp block) and check the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -62290,6 +62331,15 @@
   "score_before": 822,
   "score_after": 822,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:86685d799d554fac6af977255c7e6d1eca38b7eff08a177fef512a12883542d4"
+ },
+ {
+  "function": "initAudioEngine",
+  "text": "Best 3530 (84.8%) on revision 7e04d90113ca5ca45224 (the compile error is fixed by casting both sides of the do-while compare to u32). Not matched. Remaining differences: the sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 vs t8/t9 order for the arg0+0x18 loads), and the D_80257634/D_80257628 loop cursors have their roles swapped (target's raw addresses 0x80257634 and 0x80257628 appear at diff rows 165/166, so the do-while compare and the first loop's end pointer use the other symbol). Also D_80280BFC vs D_80280BC0 at row 103: the target uses the array-size symbol at a different offset. Next step: swap the roles of the two loop bounds (use &D_80257630 as the first-loop end and &D_80257634 as the second-loop end) and check the scheduling of the three lw 0x18(arg0) loads with compile_patch on the sp40 block, using f0 by making var_fv0 a function-scope f32 declared before sp40.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874661.920459,
+  "score_before": 3595,
+  "score_after": 3530,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc62e9b9c78b1ec47cc2d60c8fc8647826721cc43d9f07e1042580c290da2a8"
  },
  {
   "function": "func_8021E400",
@@ -71316,6 +71366,14 @@
   "score_after": 3577
  },
  {
+  "function": "initAudioEngine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on budget. Saved best 3530 (84.8%) at revision 7e04d90113ca5ca45224 (the do-while compare is fixed by casting both sides to u32). Remaining differences per the earlier agent: the sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 vs t8/t9 order for the arg0+0x18 loads), and the D_80257634/D_80257628 loop cursors have their roles swapped. Next step: start from revision 7e04d90113ca5ca45224, judge it with compile_and_diff, then fix the cursor roles (the target compares against the raw address 0x80257634) before tuning the sp40 register.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012622.7555609,
+  "score_before": 3530,
+  "score_after": 3530
+ },
+ {
   "function": "dumpRspLogSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on budget. Start from get_candidate(base=\"saved_best\") (score 880, revision 55063419cd51), not the shown draft: the draft has undefined D_80254780/D_80254788 and cascading errors. Main mismatch: target frame 0x60 (sw a0 at 0x60), ours 0x78, so the extra 0x18 bytes come from the locals (the f64 base, s1, a1 and the w/sp/dp block in the second loop). Next step: remove the do{...}while(0) wrappers and the extra w/sp/dp locals, keep only the variables the target spills, then judge with compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -77414,6 +77472,14 @@
   "score_after": 3577
  },
  {
+  "function": "initAudioEngine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used). Nothing tested. Next step: start from the saved best at revision 7e04d90113ca5ca45224 (score 3530, 84.8%), not this draft. Remaining diffs per earlier notes: the sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 order for arg0+0x18 loads), and the D_80257634/D_80257628 loop cursors have roles swapped.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032781.7638311,
+  "score_before": 3530,
+  "score_after": 3530
+ },
+ {
   "function": "dumpRspLogSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used). Nothing tested. Next step: start from get_candidate(base=\"saved_best\") (score 880, revision 55063419cd51), not this draft, which references undefined D_80254780/D_80254788. Main mismatch per earlier notes: target frame 0x60 (sw a0 at 0x60) vs ours 0x78, so the extra 0x18 bytes come from locals.",
   "by": "api-claude-haiku-5-5-20",
@@ -80856,6 +80922,14 @@
   "score_after": 3577
  },
  {
+  "function": "initAudioEngine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping on session budget before any compile. Nothing new tested. Next step: start from the saved best at revision 7e04d90113ca5ca45224 (score 3530), not this draft. Remaining per earlier notes: the sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 order for arg0+0x18 loads), and the D_80257634 loop compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040986.785533,
+  "score_before": 3530,
+  "score_after": 3530
+ },
+ {
   "function": "dumpRspLogSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping on session budget before any compile. Nothing new tested. Next step: start from get_candidate(base=\"saved_best\") (score 880, revision 55063419cd51), not this draft (it references undefined D_80254780/D_80254788). Main mismatch: target frame 0x60 (sw a0 at 0x60) vs ours 0x78, so the extra 0x18 bytes come from the locals.",
   "by": "api-claude-haiku-5-5-20",
@@ -82002,6 +82076,14 @@
   "created_at": 1797042964.850444,
   "score_before": 3577,
   "score_after": 3577
+ },
+ {
+  "function": "initAudioEngine",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session ending; no compile made on this claim. Start from saved best rev 7e04d90113ca5ca45224 (score 3530), not this draft. Remaining per earlier notes: sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 order for arg0+0x18 loads), and D_80257634/D_80257630 loop bounds. Next step: on the saved best, compile_patch the sp40 scale block alone to try `var_fv0` assignment before the if chain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042971.512964,
+  "score_before": 3530,
+  "score_after": 3530
  },
  {
   "function": "dumpRspLogSlot",
@@ -101257,6 +101339,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
  },
  {
+  "function": "initAudioEngine",
+  "text": "Best candidate scores 3315 (85.7% of rows match), well above 0. Compiles now run clean (casts added on alHeapDBAlloc stores). Remaining diffs are structural: (1) the target keeps arg0 in $s4 and spills it at 0x2c($sp), while the candidate uses $s3 at 0x28; (2) sp40 is at 0x40($sp) in the target, 0x44 in the candidate, so one 4-byte stack slot is missing or extra before sp40; (3) var_v0 lives in $v0 in the target and $s0 in the candidate (register allocation follows from the loop shape); (4) the second loop (gPoolConfig-1 do-while, then the alHeapDBAlloc loop over D_80257630) is where the lhu/blezl/sll differences are. Tried: adding a second `s32 *obj` local (no score change, 3315). Next step: restructure the two alHeapDBAlloc loops first (they account for most of the unmapped rows), then the stack slots. Stopping here because the remaining differences need a frame/loop rewrite, not local edits.",
+  "by": "claude-haiku-61",
+  "created_at": 1797282759.929709,
+  "score_before": 3530,
+  "score_after": 3315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc62e9b9c78b1ec47cc2d60c8fc8647826721cc43d9f07e1042580c290da2a8"
+ },
+ {
   "function": "dumpRspLogSlot",
   "text": "Measured the saved-best source (rev 8ad3506b7ef9833f68b4): score 878 (96.2% of rows match), no improvement. The only frame difference: target frame 0x60 (sw $a0 at 0x60($sp)), candidate frame 0x78. Everything else is register allocation that follows from it. The jump-table data (jtbl_80254844) differs by a constant offset because the code layout differs. Also flagged: the linker reported a data mismatch at jtbl_80254844. Next step: shrink the candidate frame by 0x18 (remove the unused s32 locals `sp`/`dp` scope or the extra 0x18 of locals in the `do {}` block, or use a smaller u32 w/dp layout), keep arg0 at the 0x60 slot, then re-check the jump-table addresses.",
   "by": "claude-haiku-61",
@@ -109152,6 +109243,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
  },
  {
+  "function": "initAudioEngine",
+  "text": "Compiled: best revision d077bf4be37c37d6feae scores 3315 (same as saved best; the removed unused decl had no effect). Local-repair variants (matched-integer prototype, loop rewrites, declaration order) gave 3315 to 3330, none better. Measured first mismatch: target frame 0x48, saves arg0 in $s4 at 0x2c($sp); candidate saves $s3 at 0x28($sp); sp40 sits at 0x40 in the target vs 0x44 in the candidate. Next step: change the local-variable set so one 4-byte slot is removed before sp40, then re-check arg0's register.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389120.630621,
+  "score_before": 3315,
+  "score_after": 3315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc62e9b9c78b1ec47cc2d60c8fc8647826721cc43d9f07e1042580c290da2a8"
+ },
+ {
   "function": "dumpRspLogSlot",
   "text": "Stuck at score 878 (96.2% rows match). Last compiling candidate: revision 2dc0f6484221de8f7002 (i/n moved to function scope; same 878, same 0x78 frame). The first measured mismatch is the frame: target 0x60 (sw $a0 at 0x60($sp); s0/s1/ra saved at 0x34-0x3C; f64 base kept in $fs0), ours 0x78. Tried: block-scope vs function-scope i/n (no change). A later patch that deleted the second loop's u32 w/s32 sp/s32 dp declarations without moving them failed to compile (revision 733c414c28af9c2e1eda, discard it). The jump table jtbl_80254844 differs only because case addresses shift with code size. Next step: shrink the local area by 0x18 (for example, hoist w/sp/dp to function scope with sp/dp merged or reused, so the frame becomes 0x60) and check the frame before touching register order.",
   "by": "claude-haiku-61",
@@ -113870,6 +113970,15 @@
   "score_before": 2830,
   "score_after": 2542,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:047b1cbb272092bd9623a073ea9189062cae1707fe21b70b25a87e05c54eaf41"
+ },
+ {
+  "function": "initAudioEngine",
+  "text": "Best 3315 (saved, revision d077bf4be37c37d6feae). Mismatch: target keeps arg0 in $s4 spilled at 0x2c; candidate uses $s3 at 0x28. Frame 0x48 target. Tried: recompile (3315); arg0_home s32 local (3328, worse, undo). Next step: start from 3315 and try a separate s32 for the 0x18 field so arg0 stays in one register; then fix sp40 slot 0x40 vs 0x44 by reordering declarations.",
+  "by": "claude-haiku-61",
+  "created_at": 1797404803.413402,
+  "score_before": 3315,
+  "score_after": 3315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc62e9b9c78b1ec47cc2d60c8fc8647826721cc43d9f07e1042580c290da2a8"
  },
  {
   "function": "dumpRspLogSlot",
@@ -133820,114 +133929,5 @@
   "created_at": 1798183520.915003,
   "score_before": 8908,
   "score_after": 8908
- },
- {
-  "function": "func_802048EC",
-  "text": "Best now 4565 at rev cb1e349e02d02140753c (m2c source with prototypes as s32/void*, `f32 one = 1.0f` local instead of literal 1.0f to keep the mul.s). Remaining diffs: target saves arg0 in $s4 at 0x2c($sp) and frame is 0x48; ours saves $s3 at 0x28 (one extra saved reg is shifted). Target stores sp40 in $f0 and div.s writes $f0; ours uses $f2. Also target puts the alHeapDBAlloc loop-limit reg as s-reg and uses `blezl` for the 2nd loop. try_local_repairs (6 families) gave no improvement: loop_limit_reassign 4735, join_store_split 5333, global staging 5275. Next step: try getting sp40 into $f0 (e.g. return-value style temp) and check whether the arg0 copy is in the first statement order; the frame/s-reg difference suggests one extra local live across the call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796656982.3997881,
-  "score_before": 6821,
-  "score_after": 4565,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc62e9b9c78b1ec47cc2d60c8fc8647826721cc43d9f07e1042580c290da2a8"
- },
- {
-  "function": "func_802048EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. Best saved is 4565 (rev cb1e349e02d0) per the handoff. Remaining: target saves arg0 in $s4 at 0x2c($sp) with frame 0x48, ours saves $s3 at 0x28 (extra saved reg shifts the frame); sp40 target in $f0 with div.s writing $f0, ours $f2. Next step: start from rev cb1e349e02d0, fix the saved-register set first (arg0 held in s4), then the f0/f2 division register; note the current draft C above fails to compile on the `do {...} while (var_s0_2 != &D_80257634)` comparison (use (u32) casts).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794251.194199,
-  "score_before": 3530,
-  "score_after": 3530
- },
- {
-  "function": "func_802048EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond the brief. The current C has a compile error: `} while (var_s0_2 != D_80257634);` (an s32 is compared with a pointer, the declared type is wrong; cast &D_80257634 or declare it as a pointer). Best saved 4565 (rev cb1e349e02d02140753c). Open issues: target saves arg0 in $s4 (0x2c($sp)), frame 0x48, ours saves $s3 at 0x28; sp40 must sit in $f0 with div.s writing $f0. Next step: fix the == operand type first, then try a single local for arg0 that is live across the alHeapDBAlloc loop to move the saved register to $s4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819141.196616,
-  "score_before": 3530,
-  "score_after": 3530
- },
- {
-  "function": "func_802048EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (no compile); ending session on budget. The current C has a compile error at `} while (var_s0_2 != D_80257634);` (s32 compared with a pointer; cast &D_80257634 or declare it as a pointer). Best saved 4565 (rev cb1e349e02d0); 6095 from an explicit-patch trial. Open issues: target saves arg0 in $s4 at 0x2c($sp), frame 0x48; ours saves $s3 at 0x28 (the extra saved register shifts the frame). sp40 is in $f0 in the target (div.s writes $f0), ours $f2. Next step: from rev cb1e349e02d0, fix the pointer compare, then fix the saved-register choice for arg0 before touching the float registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847794.2580988,
-  "score_before": 3530,
-  "score_after": 3530
- },
- {
-  "function": "func_802048EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to stop on budget. Best saved 6095 from an explicit-patch trial (local repairs best 4565, rev cb1e349e02d0). The current C has a compile error at `} while (var_s0_2 != &D_80257634);`: s32 compared with a pointer. Fix by declaring the loop cursor as a pointer or casting. Open issues: target saves arg0 in $s4 (0x2c($sp)), frame 0x48. Next step: fix the compile error on the saved best first, then match the arg0 spill and frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796862274.600033,
-  "score_before": 3530,
-  "score_after": 3530
- },
- {
-  "function": "func_802048EC",
-  "text": "Best 3530 (84.8%) on revision 7e04d90113ca5ca45224 (the compile error is fixed by casting both sides of the do-while compare to u32). Not matched. Remaining differences: the sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 vs t8/t9 order for the arg0+0x18 loads), and the D_80257634/D_80257628 loop cursors have their roles swapped (target's raw addresses 0x80257634 and 0x80257628 appear at diff rows 165/166, so the do-while compare and the first loop's end pointer use the other symbol). Also D_80280BFC vs D_80280BC0 at row 103: the target uses the array-size symbol at a different offset. Next step: swap the roles of the two loop bounds (use &D_80257630 as the first-loop end and &D_80257634 as the second-loop end) and check the scheduling of the three lw 0x18(arg0) loads with compile_patch on the sp40 block, using f0 by making var_fv0 a function-scope f32 declared before sp40.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874661.920459,
-  "score_before": 3595,
-  "score_after": 3530,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc62e9b9c78b1ec47cc2d60c8fc8647826721cc43d9f07e1042580c290da2a8"
- },
- {
-  "function": "func_802048EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; ending the session on budget. Saved best 3530 (84.8%) at revision 7e04d90113ca5ca45224 (the do-while compare is fixed by casting both sides to u32). Remaining differences per the earlier agent: the sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 vs t8/t9 order for the arg0+0x18 loads), and the D_80257634/D_80257628 loop cursors have their roles swapped. Next step: start from revision 7e04d90113ca5ca45224, judge it with compile_and_diff, then fix the cursor roles (the target compares against the raw address 0x80257634) before tuning the sp40 register.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012622.7555609,
-  "score_before": 3530,
-  "score_after": 3530
- },
- {
-  "function": "func_802048EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used). Nothing tested. Next step: start from the saved best at revision 7e04d90113ca5ca45224 (score 3530, 84.8%), not this draft. Remaining diffs per earlier notes: the sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 order for arg0+0x18 loads), and the D_80257634/D_80257628 loop cursors have roles swapped.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032781.7638311,
-  "score_before": 3530,
-  "score_after": 3530
- },
- {
-  "function": "func_802048EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping on session budget before any compile. Nothing new tested. Next step: start from the saved best at revision 7e04d90113ca5ca45224 (score 3530), not this draft. Remaining per earlier notes: the sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 order for arg0+0x18 loads), and the D_80257634 loop compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040986.785533,
-  "score_before": 3530,
-  "score_after": 3530
- },
- {
-  "function": "func_802048EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session ending; no compile made on this claim. Start from saved best rev 7e04d90113ca5ca45224 (score 3530), not this draft. Remaining per earlier notes: sp40 scale block is register-only (f0 vs f2 for the div.s result; t7/t8/t9 order for arg0+0x18 loads), and D_80257634/D_80257630 loop bounds. Next step: on the saved best, compile_patch the sp40 scale block alone to try `var_fv0` assignment before the if chain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042971.512964,
-  "score_before": 3530,
-  "score_after": 3530
- },
- {
-  "function": "func_802048EC",
-  "text": "Best candidate scores 3315 (85.7% of rows match), well above 0. Compiles now run clean (casts added on alHeapDBAlloc stores). Remaining diffs are structural: (1) the target keeps arg0 in $s4 and spills it at 0x2c($sp), while the candidate uses $s3 at 0x28; (2) sp40 is at 0x40($sp) in the target, 0x44 in the candidate, so one 4-byte stack slot is missing or extra before sp40; (3) var_v0 lives in $v0 in the target and $s0 in the candidate (register allocation follows from the loop shape); (4) the second loop (gPoolConfig-1 do-while, then the alHeapDBAlloc loop over D_80257630) is where the lhu/blezl/sll differences are. Tried: adding a second `s32 *obj` local (no score change, 3315). Next step: restructure the two alHeapDBAlloc loops first (they account for most of the unmapped rows), then the stack slots. Stopping here because the remaining differences need a frame/loop rewrite, not local edits.",
-  "by": "claude-haiku-61",
-  "created_at": 1797282759.929709,
-  "score_before": 3530,
-  "score_after": 3315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc62e9b9c78b1ec47cc2d60c8fc8647826721cc43d9f07e1042580c290da2a8"
- },
- {
-  "function": "func_802048EC",
-  "text": "Compiled: best revision d077bf4be37c37d6feae scores 3315 (same as saved best; the removed unused decl had no effect). Local-repair variants (matched-integer prototype, loop rewrites, declaration order) gave 3315 to 3330, none better. Measured first mismatch: target frame 0x48, saves arg0 in $s4 at 0x2c($sp); candidate saves $s3 at 0x28($sp); sp40 sits at 0x40 in the target vs 0x44 in the candidate. Next step: change the local-variable set so one 4-byte slot is removed before sp40, then re-check arg0's register.",
-  "by": "claude-haiku-61",
-  "created_at": 1797389120.630621,
-  "score_before": 3315,
-  "score_after": 3315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc62e9b9c78b1ec47cc2d60c8fc8647826721cc43d9f07e1042580c290da2a8"
- },
- {
-  "function": "func_802048EC",
-  "text": "Best 3315 (saved, revision d077bf4be37c37d6feae). Mismatch: target keeps arg0 in $s4 spilled at 0x2c; candidate uses $s3 at 0x28. Frame 0x48 target. Tried: recompile (3315); arg0_home s32 local (3328, worse, undo). Next step: start from 3315 and try a separate s32 for the 0x18 field so arg0 stays in one register; then fix sp40 slot 0x40 vs 0x44 by reordering declarations.",
-  "by": "claude-haiku-61",
-  "created_at": 1797404803.413402,
-  "score_before": 3315,
-  "score_after": 3315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1cc62e9b9c78b1ec47cc2d60c8fc8647826721cc43d9f07e1042580c290da2a8"
  }
 ]

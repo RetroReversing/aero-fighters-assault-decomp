@@ -20,7 +20,7 @@ extern void *alHeapDBAlloc();
 extern void alHeapInit();
 extern void alSeqFileNew();
 extern void alSndpNew();
-extern void func_802048EC();
+extern void initAudioEngine();
 extern void debugPrintf();
 extern s32 osSendMesg();
 extern s32 gAudioHeapBase;
@@ -76,7 +76,7 @@ extern u16 gAudioDmaSlotCount;
         params = gAudioInitParamTemplate;
         gAudioInitConfig.params = (s32 *) &params;
     }
-    func_802048EC(&gAudioInitConfig, 0x6E);
+    initAudioEngine(&gAudioInitConfig, 0x6E);
     gMusicPlayerConfig.maxVoices = 0x10;
     gMusicPlayerConfig.maxEvents = 0x100;
     gMusicPlayerConfig.maxChannels = 0x10;

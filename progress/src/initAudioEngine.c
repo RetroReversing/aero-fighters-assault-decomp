@@ -36,21 +36,21 @@ extern PoolConfig gPoolConfig;
 
 #define NUM_FIELDS 1
 
-void func_802048EC(AuSynConfig *c, s32 pri) {
+/* Sets up the AL synth from synConfig, sizes the per-frame audio buffers from the TV type, allocates the pools from the heap and starts the audio thread. */ void initAudioEngine(AuSynConfig *synConfig, s32 threadPri) {
     s32 i;
-    f32 fsize;
+    f32 frameSamplesF;
 
-    c->dmaproc = initAudioDmaList;
-    c->outputRate = osAiSetFrequency(22050);
+    synConfig->dmaproc = initAudioDmaList;
+    synConfig->outputRate = osAiSetFrequency(22050);
     if (osTvType == 0) {
-        fsize = ((f32) NUM_FIELDS * c->outputRate) / (f32) 50;
+        frameSamplesF = ((f32) NUM_FIELDS * synConfig->outputRate) / (f32) 50;
     } else if (osTvType == 1) {
-        fsize = ((f32) NUM_FIELDS * c->outputRate) / (f32) 60;
+        frameSamplesF = ((f32) NUM_FIELDS * synConfig->outputRate) / (f32) 60;
     } else if (osTvType == 2) {
-        fsize = ((f32) NUM_FIELDS * c->outputRate) / (f32) 60;
+        frameSamplesF = ((f32) NUM_FIELDS * synConfig->outputRate) / (f32) 60;
     }
-    gAudioSamplesPerFrame = (s32) fsize;
-    if (gAudioSamplesPerFrame < fsize) {
+    gAudioSamplesPerFrame = (s32) frameSamplesF;
+    if (gAudioSamplesPerFrame < frameSamplesF) {
         gAudioSamplesPerFrame++;
     }
     if (gAudioSamplesPerFrame & 0xF) {
@@ -58,27 +58,27 @@ void func_802048EC(AuSynConfig *c, s32 pri) {
     }
     gAudioMinSamplesPerFrame = gAudioSamplesPerFrame - 16;
     gAudioBufEntryCount = gAudioSamplesPerFrame + 100 + 16;
-    alInit(gAudioALGlobals, c);
+    alInit(gAudioALGlobals, synConfig);
     gAudioPoolBase[0].node.prev = NULL;
     gAudioPoolBase[0].node.next = NULL;
     for (i = 0; i < gPoolConfig.blockSize - 1; i++) {
         alLink(&gAudioPoolBase[i + 1], &gAudioPoolBase[i]);
-        gAudioPoolBase[i].ptr = alHeapDBAlloc(0, 0, c->heap, 1, 0x800);
+        gAudioPoolBase[i].ptr = alHeapDBAlloc(0, 0, synConfig->heap, 1, 0x800);
     }
-    gAudioPoolBase[i].ptr = alHeapDBAlloc(0, 0, c->heap, 1, 0x800);
+    gAudioPoolBase[i].ptr = alHeapDBAlloc(0, 0, synConfig->heap, 1, 0x800);
     for (i = 0; i < 2; i++) {
-        gAudioPoolBufs.cmdLists[i] = alHeapDBAlloc(0, 0, c->heap, 1, gPoolConfig.blockCount * 8);
+        gAudioPoolBufs.cmdLists[i] = alHeapDBAlloc(0, 0, synConfig->heap, 1, gPoolConfig.blockCount * 8);
     }
     for (i = 0; i < 3; i++) {
-        gAudioPoolBufs.info[i] = alHeapDBAlloc(0, 0, c->heap, 1, 0x80);
+        gAudioPoolBufs.info[i] = alHeapDBAlloc(0, 0, synConfig->heap, 1, 0x80);
         gAudioPoolBufs.info[i]->msgType = 2;
         gAudioPoolBufs.info[i]->msgInfo = gAudioPoolBufs.info[i];
-        gAudioPoolBufs.info[i]->data = alHeapDBAlloc(0, 0, c->heap, 1, gAudioBufEntryCount * 4);
+        gAudioPoolBufs.info[i]->data = alHeapDBAlloc(0, 0, synConfig->heap, 1, gAudioBufEntryCount * 4);
     }
     osCreateMesgQueue(gAudioMesgQueue, gAudioMesgBuf, 8);
     osCreateMesgQueue(gAudioCmdMesgQueue, gAudioCmdMesgBuf, 8);
     osCreateMesgQueue(gAudioTaskMesgQueue, gAudioTaskMesgBuf, gPoolConfig.blockSize);
     osCreateMesgQueue(gAudioSyncMesgQueue, gAudioSyncMesgBuf, 1);
-    osCreateThread(gAudioThread, 3, audioThreadLoop, 0, gAudioListHead, pri);
+    osCreateThread(gAudioThread, 3, audioThreadLoop, 0, gAudioListHead, threadPri);
     osStartThread(gAudioThread);
 }
