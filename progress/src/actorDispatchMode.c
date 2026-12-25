@@ -7,7 +7,7 @@ s32 fireSabre(void *, f32, f32);
 s32 updateActorEmitter(void *, f32, f32);
 s32 fireHomingMissiles(void *, f32, f32);
 s32 fireMissileVolley(void *, f32, f32);
-s32 func_802C2AE8(void *, f32, f32);
+s32 fireLockedMissiles(void *, f32, f32);
 u8 fireActorProjectile(void *, f32, f32);
 u8 dropOverheadBomb(void *, f32, f32);
 u8 spawnTriColorEffect(void *, f32, f32);
@@ -83,7 +83,7 @@ s32 setObjFloatF4(void *, f32);
         fireMissileVolley(actor, time, dt);
         break;
       case 0x20:
-        func_802C2AE8(actor, time, dt);
+        fireLockedMissiles(actor, time, dt);
         break;
       case 0x21:
         fireHomingMissiles(actor, time, dt);

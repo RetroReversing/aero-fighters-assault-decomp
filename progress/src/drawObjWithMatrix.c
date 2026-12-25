@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK gfxPopMatrix();                            /* extern */
 s32 gfxMatrixHandleCreate(void *);                          /* extern */
-M2C_UNK func_8022EFE0(s32, void *, u16, u16, s32);  /* extern */
+M2C_UNK drawSobjTile(s32, void *, u16, u16, s32);  /* extern */
 M2C_UNK drawVisibleModelParts(s32, u16, void *, s32, s32, s32); /* extern */
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
@@ -41,7 +41,7 @@ extern s32 gPendingRecordList;
         }
         model = M2C_FIELD(obj, M2C_UNK **, 0x40);
         drawVisibleModelParts(gfxCtx, posX, obj, M2C_FIELD(model, s32 *, 8), (s32) M2C_FIELD(model, u16 *, 0xC), (s32) M2C_FIELD(obj, u8 *, 0x48));
-        func_8022EFE0(gfxCtx, obj, posX, posY, flags);
+        drawSobjTile(gfxCtx, obj, posX, posY, flags);
         gfxPopMatrix();
     }
 }

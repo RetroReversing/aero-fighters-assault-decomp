@@ -23,7 +23,7 @@ s32 updatePartTransform(u8 *, s32, s32); /* matched callee */
 s32 updateSlotTrajectories(u8 *, s32, f32); /* matched callee */
 u8 updateTimedEffect(u8 *, s32, f32); /* matched callee */
 s32 updateTumblingPart(void *, s32, f32); /* matched callee */
-s32 func_802879C0(s8 *, s32, f32);                  /* extern */
+s32 updateFadingPoolObj(s8 *, s32, f32);                  /* extern */
 s32 func_8028A038(void *, s32, f32);                /* extern */
 s32 func_80316528(void *, s32, f32);                /* extern */
 s32 isObjEnabled(void *, s32, f32);                 /* extern */
@@ -118,7 +118,7 @@ void expireFinishedPoolObjects(u8 *gameState) {
     }
     for (i = 0; i < *(u8 *)(gameState + 0x6768); i++) {
         obj = ((u8 **)(gameState + 0x6678))[i];
-        if (obj != NULL && *(u8 *)(obj + 0x18) != 0 && (func_802879C0(obj, *(s32 *)(gameState + 0x32A8), *(f32 *)(gameState + 0x32B0)) & 0xFF) == 0) {
+        if (obj != NULL && *(u8 *)(obj + 0x18) != 0 && (updateFadingPoolObj(obj, *(s32 *)(gameState + 0x32A8), *(f32 *)(gameState + 0x32B0)) & 0xFF) == 0) {
             setObjActiveState(((u8 **)(gameState + 0x6678))[i], 0);
         }
     }

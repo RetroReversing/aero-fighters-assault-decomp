@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void copyActorVector();
 void mtxTransformPoint();
-s32 func_80213020(f32, f32, void *, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32); /* extern */
+s32 sphereTriangleCollide(f32, f32, void *, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32); /* extern */
 s32 mtxInvertRigid();
 s32 uvSysPropsCheckCapacity();
 extern s32 D_80000000;
@@ -287,7 +287,7 @@ loop_59:
                     temp_v1_2 = temp_s3 + ((&spA0[0])[(u32) (temp_a1 & 0xFF00) / 2560] * 0x10);
                     temp_v0_3 = temp_s3 + ((&spA0[0])[(u32) (temp_a1 & 0xFF0000) / 655360] * 0x10);
                     temp_a0_2 = temp_s3 + ((&spA0[0])[(u32) (temp_a1 & 0xFF) / 10U] * 0x10);
-                    if (func_80213020(sp134[0], sp134[1], temp_a0_2, temp_a1, sp134[2], temp_fs2, (f32) (*(s16 *)((s8 *)temp_v0_3 + 0)), (f32) (*(s16 *)((s8 *)temp_v0_3 + 2)), (f32) (*(s16 *)((s8 *)temp_v0_3 + 4)), (f32) (*(s16 *)((s8 *)temp_v1_2 + 0)), (f32) (*(s16 *)((s8 *)temp_v1_2 + 2)), (f32) (*(s16 *)((s8 *)temp_v1_2 + 4)), (f32) (*(s16 *)((s8 *)temp_a0_2 + 0)), (f32) (*(s16 *)((s8 *)temp_a0_2 + 2)), (f32) (*(s16 *)((s8 *)temp_a0_2 + 4)), (gHitCount * 0xC) + gHitPosArray, (gHitCount * 4) + gHitScoreArray) != 0) {
+                    if (sphereTriangleCollide(sp134[0], sp134[1], temp_a0_2, temp_a1, sp134[2], temp_fs2, (f32) (*(s16 *)((s8 *)temp_v0_3 + 0)), (f32) (*(s16 *)((s8 *)temp_v0_3 + 2)), (f32) (*(s16 *)((s8 *)temp_v0_3 + 4)), (f32) (*(s16 *)((s8 *)temp_v1_2 + 0)), (f32) (*(s16 *)((s8 *)temp_v1_2 + 2)), (f32) (*(s16 *)((s8 *)temp_v1_2 + 4)), (f32) (*(s16 *)((s8 *)temp_a0_2 + 0)), (f32) (*(s16 *)((s8 *)temp_a0_2 + 2)), (f32) (*(s16 *)((s8 *)temp_a0_2 + 4)), (gHitCount * 0xC) + gHitPosArray, (gHitCount * 4) + gHitScoreArray) != 0) {
                         (*(f32 *)((s8 *)arg4 + 0x30)) = 0.0f;
                         (*(f32 *)((s8 *)arg4 + 0x34)) = 0.0f;
                         (*(f32 *)((s8 *)arg4 + 0x38)) = 0.0f;

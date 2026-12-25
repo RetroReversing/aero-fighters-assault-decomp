@@ -5,7 +5,7 @@ typedef struct { s32 k0,k1,k2,k3,k4,k5,k6,k7,k8,k9,k10,k11,k12; } Keys;
 #define T1 D_8032AA94
 #define T2 D_8032AAC8
 #define G menuCursorFlags
-#define sb D_80348950
+#define sb sSaveBuf
 extern Menu G;
 extern s32 D_80348B58[3];
 extern u8 D_80348B64[3][3];

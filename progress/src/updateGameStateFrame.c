@@ -8,7 +8,7 @@ M2C_UNK drawScreenFrame(void *, M2C_UNK);
 s32 isObjFlagSet(void *);
 s32 getObjByte8(void *);
 M2C_UNK drawTargetHud(void *, s32, s32, M2C_UNK);
-M2C_UNK func_802D7314(void *);
+M2C_UNK drawShockwaveRing(void *);
 M2C_UNK drawSubSlotOverlay(void *);
 s32 getVehicleActive(void *);
 M2C_UNK func_8031A79C(M2C_UNK);
@@ -50,7 +50,7 @@ extern u8 sGameMode;
             }
             for (idx = 0; idx < (s32) M2C_FIELD(state, u8 *, 0x6674); idx++) {
                 if ((((void **)(state + 0x664C))[idx] != NULL) && (M2C_FIELD(((void **)(state + 0x664C))[idx], u8 *, 0x14) != 0)) {
-                    func_802D7314(((void **)(state + 0x664C))[idx]);
+                    drawShockwaveRing(((void **)(state + 0x664C))[idx]);
                 }
             }
             if (getVehicleActive(state + 0x365C) != 0) {

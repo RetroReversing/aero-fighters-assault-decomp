@@ -16,7 +16,7 @@ void drawScreenFrame(void *, u8);
 s32 isObjFlagSet(void *);
 void drawTargetHud(void *, s32, s32, u8);
 void drawMenuScreen(void *);
-s32 func_802D7314(void *);
+s32 drawShockwaveRing(void *);
 void drawResultsScreenByMode(void *);
 s32 anyScriptTrackActive(void *);
 void updateScreenFade(void *);
@@ -47,7 +47,7 @@ extern u8 sGameMode;
     VLOOP(0x6EE0, 0x6EE8)
     for (i = 0; i < F(0x6674, u8); i++) {
         if (L(0x664C)[i] != NULL && L(0x664C)[i]->pad[0x14] != 0) {
-            func_802D7314(L(0x664C)[i]);
+            drawShockwaveRing(L(0x664C)[i]);
         }
     }
     DLOOP(0x6F94, 0x6FB8)
