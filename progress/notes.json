@@ -12366,14 +12366,6 @@
   "score_after": 19621
  },
  {
-  "function": "func_802D0754",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Machine draft has a switch on temp_t1 (cases 1,3,5 / 2,4) and many M2C_FIELD stores; the earlier ido-5.3 trial scored 5677 (closer than the 5977 ido-7.1 best). Next step: compile the draft with the frame locals (sp48 matrix, sp9C..sp88 floats) rewritten as a real struct/array, then check the stack offsets against the target before tuning the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657456.455761,
-  "score_before": 5977,
-  "score_after": 5977
- },
- {
   "function": "func_802D697C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Machine draft has a `goto block_7` and `goto block_19` (m2c control flow that IDO will not emit as-is), a sp88[3] array, and many M2C_FIELD float reads. Next step: first compile the draft as-is to see its frame size, then rewrite the two gotos as if/else blocks and check the sp88 offsets against the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -31901,14 +31893,6 @@
   "score_after": 19621
  },
  {
-  "function": "func_802D0754",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Draft is m2c output with M2C_FIELD stores and an untyped frame (sp48 matrix, sp8C..sp9C floats). Next step: rewrite the frame locals as a real struct/array (sp48 as Mtx-like float[4][4]) and compile the switch on temp_v0 (cases 1,3,5 / 2,4) to check the jump-table shape; the ido-5.3 trial scoring 4175 is worth re-checking with try_compiler.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794886.9586098,
-  "score_before": 4495,
-  "score_after": 4495
- },
- {
   "function": "func_802D697C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Draft has goto block_7 / block_19 and a block-scoped sp88[3] array inside the else branch (should be hoisted to function scope), plus many M2C_FIELD float reads and a `arg0_in = 0` leftover. Next step: hoist sp88 to function scope, rewrite the gotos as an if/else around the `temp_v0_2 == 3` branch, then compile to read the frame size and first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -41255,14 +41239,6 @@
   "created_at": 1796819688.319293,
   "score_before": 19621,
   "score_after": 19621
- },
- {
-  "function": "func_802D0754",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget nearly used); draft unchanged. Next step: rewrite the frame locals (sp48 as a 4x4 float matrix, sp88..sp9C as typed f32/s32) and the arg0 field accesses as a struct, then compile to see the frame size; the switch on temp_v0 (cases 1,3,5 / 2,4) should be checked against the jump table shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819696.441899,
-  "score_before": 4495,
-  "score_after": 4495
  },
  {
   "function": "func_802D697C",
@@ -53015,15 +52991,6 @@
   "created_at": 1796848075.433224,
   "score_before": 18441,
   "score_after": 18441
- },
- {
-  "function": "func_802D0754",
-  "text": "Rewrote the m2c draft with typed f32/s32 locals, F(p,t,o) field macro, and FP_S32/FP_PTR/FP_F32 typedefs for the function-pointer calls (typedef needed; inline `void (**)(...)` casts don't parse). Arg layout: (u8*arg0, unused a1, s32 arg2, f32 arg3, f32 arg4..arg7 on stack 0xB0..0xBC, s32 arg8 0xC0, s32 arg9 0xC4, u8 arg10 0xC8). Score 4450 (sequential). Remaining: frame is 0xC0 vs target 0xA0 (extra 0x20). Declaration order of locals and array-vs-scalar layout made no difference (score unchanged); f32 sp48[4][4] also unchanged. Unused a1 param causes extra `sw $a1,0xC4($sp)` spill; removing it shifts arg2 to a1 and was not tested as a fix. Jump table D_80342AB4 data mismatches (case targets) so switch shape needs checking after frame fixed. Next step: find what occupies the extra 0x20 (try dropping the `unused` param by declaring the function with a dummy first arg of a pointer type, or check whether sp48 is 16 scalars); then fix the a1 spill and frame, then the switch jump-table order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848204.079669,
-  "score_before": 6140,
-  "score_after": 4450,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e09a63baca79eef52f3e17aca1df38905203c5d3a584692eb1beda3d2e4599f8"
  },
  {
   "function": "func_802D697C",
@@ -71433,15 +71400,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
  },
  {
-  "function": "func_802D0754",
-  "text": "Best revision 51199c5cdd32bc1aded0, score 4155 (84.8%). Target frame 0xA0, arg0 in $s1, arg2 in $s0; ours has them swapped. Locals in target: sp34, sp38, sp48 (matrix, 0x40 bytes at 0x48..0x88), sp88..sp9C. Still-unresolved: D_80342AB4 data mismatch (the float jump-ish table at 0x80342AB4 comes out as a different pointer table; that data is outside this function's own code, so it may be a relocation/extern issue). Not matched.\nFixed the conditional arg2 remap: `if (((arg8 == 1) || (arg8 == 3)) && (arg2 == 0x5C)) { arg2 = 0x5E; }` and kept the top `arg2 = 0x5E;` (score 4155, 84.8%). Removing the top line gave 4206. Changing sp48 to `M2C_UNK sp48[16]` gave 4458 and grew the frame to 0xD8.\nFrame is now 0xA0 as in target. Remaining: the target keeps arg0 in $s1 and arg2 in $s0 (ours swaps them), and sp48 sits at 0x48 in the target but 0x84 in ours.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012846.266727,
-  "score_before": 4450,
-  "score_after": 4155,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e09a63baca79eef52f3e17aca1df38905203c5d3a584692eb1beda3d2e4599f8"
- },
- {
   "function": "runScriptCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on: ending the session for capacity. Saved best is 6278 at rev dc9af420b747aa8d82e5. Next step: check the switch jump table D_80344584 targets against the ROM before editing case labels. Prior notes: case 4 falls through into the shared `return 1` block (target uses `b .L434`), and cases 0/1 point at the shared epilogue.",
   "by": "api-claude-haiku-5-5-20",
@@ -77537,14 +77495,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
  },
  {
-  "function": "func_802D0754",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Viewed the saved best (4155) and the current m2c-derived candidate ae419b2160c5c586d21e; try_local_repairs (6 families) gave no improvement (local families are all cosmetic: brace style, split stores, short temp). Diff: frame 0xD8 in the candidate vs 0xA0 target; target saves s1 = arg0 (move $s1,$a0) and s0 = arg2 but candidate has them swapped; the 0x2A0..0x2A6 stores and the 0x236..0x23A/0x23C switch are probably in the wrong order. Next step: rewrite from scratch with locals sp34/sp38/sp48 (0x40-byte matrix at 0x48) and a struct for arg0 with s1 as the base pointer, then fix the frame size before the register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032955.024693,
-  "score_before": 4155,
-  "score_after": 4155
- },
- {
   "function": "runScriptCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for capacity, no compile). Saved best 6278 (~77%). Open issue per prior notes: jump table D_80344584 entries 0/1 should point to the shared return-1 block (target branch 'b .L434'); case 4 must fall through/branch to the shared return, not copy it. Next step: compile the saved best, read the jump-table mismatch rows with get_assembly(focus=mismatch), and adjust only case labels/fallthrough.",
   "by": "api-claude-haiku-5-5-20",
@@ -80985,14 +80935,6 @@
   "created_at": 1797041093.106952,
   "score_before": 18441,
   "score_after": 18441
- },
- {
-  "function": "func_802D0754",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget reached. Start from saved best 51199c5cdd32bc1aded0 (score 4155), not the m2c draft here (its frame is 0xD8 vs target 0xA0 and arg0/arg2 registers are swapped: target keeps arg0 in $s1 and arg2 in $s0). Next step: restructure locals so the 0x40-byte matrix (sp48) and the sp34/sp38 pointers land at the target offsets; D_80342AB4 data mismatch is outside this function's code.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041099.420886,
-  "score_before": 4155,
-  "score_after": 4155
  },
  {
   "function": "runScriptCommand",
@@ -101633,15 +101575,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
  },
  {
-  "function": "func_802D0754",
-  "text": "Not matched. Stub compiles (prologue + copy_matrix/func_802CF948/first calls) only emit 66 of 274 target instructions, so they can't be judged for registers yet. Saved best is 3411; restore it with get_candidate(base=\"saved_best\") before continuing. The stub needs `extern s32 D_80327868, D_8032787C, D_8032789C;` to build. Target frame is 0xA0 (addiu -0xa0), s1 = arg0 and s0 = arg2 are saved at 0x28/0x24; the copy_matrix buffer is at sp+0x48 (16 floats). Next step: rebuild the full body from the target assembly (the if/else on arg10, the switch on temp_v0 with cases 1,3,5 / 2,4, and the vtable calls through 0x158/0x270) before tuning registers; then fix the frame size.",
-  "by": "claude-haiku-61",
-  "created_at": 1797283849.62022,
-  "score_before": 4155,
-  "score_after": 4155,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e09a63baca79eef52f3e17aca1df38905203c5d3a584692eb1beda3d2e4599f8"
- },
- {
   "function": "func_802D697C",
   "text": "Not matched. Compiled only a 19-instruction stub (prologue, the mE0 branch and the mDC/1A0 vtable call at +0x64). That stub is not informative for registers. Saved best is rev 2950bf9eaa58a8e3d8b4 (historical 7056): restore it with get_candidate(base=\"saved_best\") before continuing. Target frame is 0x98 with args spilled at 0x9c/0xa0 (a1, a2) and arg0 in $a3 via move. Next step: full rewrite of the body from the target assembly, keeping the if (mE2==4) / else branch, the mF0/mF4 compare block, and the clamps, then fix the frame size. Note that the m2c repair temporaries (__repair_cmp_*) and goto block_7 should be removed once the control flow matches.",
   "by": "claude-haiku-61",
@@ -109541,15 +109474,6 @@
   "score_before": 19621,
   "score_after": 19306,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5cd5ff3241c44cbc1306080ec3e451d9194f38c248161b18574a91160d5813d7"
- },
- {
-  "function": "func_802D0754",
-  "text": "Not matched. Saved best is 3411 (older m2c stub). My full reconstruction (rev bb8a8154b43d) scores 8853 (67.6%), 301 insns against 274. Structure is now complete: the prologue, the 9 indirect calls through *(arg0+0x158) and *(arg0+0x270), the arg8 switch (jump table: cases 1,3,5 -> 0x2D0B08, cases 2,4 -> 0x2D0B3C, and the default skip) and the stores. Remaining differences: (1) frame is 0xC0 vs 0xA0. sp48 (Mtx, s32[16]) lands at 0x60 and sp34/sp38 at 0x40/0x44; target has sp34 0x34, sp38 0x38, sp48 0x48, sp88..sp9C at 0x88..0x9C. Shrinking the frame needs the locals reordered: the target keeps sp34/sp38 right under the arg area. Try declaring sp34/sp38 first and a 3-word pad after them, or move temp/k/var_fv0 out of the frame (they should be registers). (2) arg8 is read from 0xC0($sp) in the target (the 9th arg is at the caller slot 0x20); the candidate reads 0xE0, so the frame size is what throws the offsets off. (3) The rodata jump table in the target is 0x2D0B08/0x2D0B3C; my switch cases emit different block addresses until the block order matches. Next step: fix the frame first (drop the k, temp and var_fv0 locals so the frame drops to 0xA0), then recheck the arg8 switch block order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797390230.100909,
-  "score_before": 4155,
-  "score_after": 4155,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e09a63baca79eef52f3e17aca1df38905203c5d3a584692eb1beda3d2e4599f8"
  },
  {
   "function": "func_802D697C",
@@ -133929,5 +133853,81 @@
   "created_at": 1798183520.915003,
   "score_before": 8908,
   "score_after": 8908
+ },
+ {
+  "function": "func_802D0754",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Machine draft has a switch on temp_t1 (cases 1,3,5 / 2,4) and many M2C_FIELD stores; the earlier ido-5.3 trial scored 5677 (closer than the 5977 ido-7.1 best). Next step: compile the draft with the frame locals (sp48 matrix, sp9C..sp88 floats) rewritten as a real struct/array, then check the stack offsets against the target before tuning the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657456.455761,
+  "score_before": 5977,
+  "score_after": 5977
+ },
+ {
+  "function": "func_802D0754",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Draft is m2c output with M2C_FIELD stores and an untyped frame (sp48 matrix, sp8C..sp9C floats). Next step: rewrite the frame locals as a real struct/array (sp48 as Mtx-like float[4][4]) and compile the switch on temp_v0 (cases 1,3,5 / 2,4) to check the jump-table shape; the ido-5.3 trial scoring 4175 is worth re-checking with try_compiler.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794886.9586098,
+  "score_before": 4495,
+  "score_after": 4495
+ },
+ {
+  "function": "func_802D0754",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget nearly used); draft unchanged. Next step: rewrite the frame locals (sp48 as a 4x4 float matrix, sp88..sp9C as typed f32/s32) and the arg0 field accesses as a struct, then compile to see the frame size; the switch on temp_v0 (cases 1,3,5 / 2,4) should be checked against the jump table shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819696.441899,
+  "score_before": 4495,
+  "score_after": 4495
+ },
+ {
+  "function": "func_802D0754",
+  "text": "Rewrote the m2c draft with typed f32/s32 locals, F(p,t,o) field macro, and FP_S32/FP_PTR/FP_F32 typedefs for the function-pointer calls (typedef needed; inline `void (**)(...)` casts don't parse). Arg layout: (u8*arg0, unused a1, s32 arg2, f32 arg3, f32 arg4..arg7 on stack 0xB0..0xBC, s32 arg8 0xC0, s32 arg9 0xC4, u8 arg10 0xC8). Score 4450 (sequential). Remaining: frame is 0xC0 vs target 0xA0 (extra 0x20). Declaration order of locals and array-vs-scalar layout made no difference (score unchanged); f32 sp48[4][4] also unchanged. Unused a1 param causes extra `sw $a1,0xC4($sp)` spill; removing it shifts arg2 to a1 and was not tested as a fix. Jump table D_80342AB4 data mismatches (case targets) so switch shape needs checking after frame fixed. Next step: find what occupies the extra 0x20 (try dropping the `unused` param by declaring the function with a dummy first arg of a pointer type, or check whether sp48 is 16 scalars); then fix the a1 spill and frame, then the switch jump-table order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848204.079669,
+  "score_before": 6140,
+  "score_after": 4450,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e09a63baca79eef52f3e17aca1df38905203c5d3a584692eb1beda3d2e4599f8"
+ },
+ {
+  "function": "func_802D0754",
+  "text": "Best revision 51199c5cdd32bc1aded0, score 4155 (84.8%). Target frame 0xA0, arg0 in $s1, arg2 in $s0; ours has them swapped. Locals in target: sp34, sp38, sp48 (matrix, 0x40 bytes at 0x48..0x88), sp88..sp9C. Still-unresolved: D_80342AB4 data mismatch (the float jump-ish table at 0x80342AB4 comes out as a different pointer table; that data is outside this function's own code, so it may be a relocation/extern issue). Not matched.\nFixed the conditional arg2 remap: `if (((arg8 == 1) || (arg8 == 3)) && (arg2 == 0x5C)) { arg2 = 0x5E; }` and kept the top `arg2 = 0x5E;` (score 4155, 84.8%). Removing the top line gave 4206. Changing sp48 to `M2C_UNK sp48[16]` gave 4458 and grew the frame to 0xD8.\nFrame is now 0xA0 as in target. Remaining: the target keeps arg0 in $s1 and arg2 in $s0 (ours swaps them), and sp48 sits at 0x48 in the target but 0x84 in ours.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012846.266727,
+  "score_before": 4450,
+  "score_after": 4155,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e09a63baca79eef52f3e17aca1df38905203c5d3a584692eb1beda3d2e4599f8"
+ },
+ {
+  "function": "func_802D0754",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Viewed the saved best (4155) and the current m2c-derived candidate ae419b2160c5c586d21e; try_local_repairs (6 families) gave no improvement (local families are all cosmetic: brace style, split stores, short temp). Diff: frame 0xD8 in the candidate vs 0xA0 target; target saves s1 = arg0 (move $s1,$a0) and s0 = arg2 but candidate has them swapped; the 0x2A0..0x2A6 stores and the 0x236..0x23A/0x23C switch are probably in the wrong order. Next step: rewrite from scratch with locals sp34/sp38/sp48 (0x40-byte matrix at 0x48) and a struct for arg0 with s1 as the base pointer, then fix the frame size before the register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032955.024693,
+  "score_before": 4155,
+  "score_after": 4155
+ },
+ {
+  "function": "func_802D0754",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget reached. Start from saved best 51199c5cdd32bc1aded0 (score 4155), not the m2c draft here (its frame is 0xD8 vs target 0xA0 and arg0/arg2 registers are swapped: target keeps arg0 in $s1 and arg2 in $s0). Next step: restructure locals so the 0x40-byte matrix (sp48) and the sp34/sp38 pointers land at the target offsets; D_80342AB4 data mismatch is outside this function's code.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041099.420886,
+  "score_before": 4155,
+  "score_after": 4155
+ },
+ {
+  "function": "func_802D0754",
+  "text": "Not matched. Stub compiles (prologue + copy_matrix/func_802CF948/first calls) only emit 66 of 274 target instructions, so they can't be judged for registers yet. Saved best is 3411; restore it with get_candidate(base=\"saved_best\") before continuing. The stub needs `extern s32 D_80327868, D_8032787C, D_8032789C;` to build. Target frame is 0xA0 (addiu -0xa0), s1 = arg0 and s0 = arg2 are saved at 0x28/0x24; the copy_matrix buffer is at sp+0x48 (16 floats). Next step: rebuild the full body from the target assembly (the if/else on arg10, the switch on temp_v0 with cases 1,3,5 / 2,4, and the vtable calls through 0x158/0x270) before tuning registers; then fix the frame size.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283849.62022,
+  "score_before": 4155,
+  "score_after": 4155,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e09a63baca79eef52f3e17aca1df38905203c5d3a584692eb1beda3d2e4599f8"
+ },
+ {
+  "function": "func_802D0754",
+  "text": "Not matched. Saved best is 3411 (older m2c stub). My full reconstruction (rev bb8a8154b43d) scores 8853 (67.6%), 301 insns against 274. Structure is now complete: the prologue, the 9 indirect calls through *(arg0+0x158) and *(arg0+0x270), the arg8 switch (jump table: cases 1,3,5 -> 0x2D0B08, cases 2,4 -> 0x2D0B3C, and the default skip) and the stores. Remaining differences: (1) frame is 0xC0 vs 0xA0. sp48 (Mtx, s32[16]) lands at 0x60 and sp34/sp38 at 0x40/0x44; target has sp34 0x34, sp38 0x38, sp48 0x48, sp88..sp9C at 0x88..0x9C. Shrinking the frame needs the locals reordered: the target keeps sp34/sp38 right under the arg area. Try declaring sp34/sp38 first and a 3-word pad after them, or move temp/k/var_fv0 out of the frame (they should be registers). (2) arg8 is read from 0xC0($sp) in the target (the 9th arg is at the caller slot 0x20); the candidate reads 0xE0, so the frame size is what throws the offsets off. (3) The rodata jump table in the target is 0x2D0B08/0x2D0B3C; my switch cases emit different block addresses until the block order matches. Next step: fix the frame first (drop the k, temp and var_fv0 locals so the frame drops to 0xA0), then recheck the arg8 switch block order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390230.100909,
+  "score_before": 4155,
+  "score_after": 4155,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e09a63baca79eef52f3e17aca1df38905203c5d3a584692eb1beda3d2e4599f8"
  }
 ]
