@@ -12883,15 +12883,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
  },
  {
-  "function": "mtxToFixedPoint",
-  "text": "Clean rewrite works structurally (frame 0xE8 now matches with `s32 dst[24]` + `s16 spA0[32]`, spA0 at 0xA0). Best = revision 8cd6a70aed2f077383a2, score 13222 (58.8%). Structure: the 16 float->fixed (hi/lo s16 pair, hi at index i, lo at index i+16) stores are straight-line; floats 12-14 clamp to 0x7FFF/-0x8000 with calls to func_80231A24 then `*(s8*)1=0; *(s8*)2=0;` (real target code writes to addresses 1 and 2). Tail: if s0==arg1 copy 0x3C bytes spA0->dst and call func_80228EB0(arg0,arg1,dst[2],dst[3]). Remaining diff: target keeps arg1 in s1 (`move $s1,$a1`, saves s1 at 0x50 and s0 at 0x4C; our saves are s0 at 0x28). Tried `src = arg1` copy: it spilled a1 to the stack instead, frame grew to 0xF0, worse (13504). Untested next step: keep arg1 as the only pointer but force a call-surviving use, e.g. read the floats through `f32 *var_s1 = arg1;` declared AFTER spA0/dst so IDO picks s1; or check the order of the first conversion so that `lwc1 ($s1)` appears before the first call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658701.0400882,
-  "score_before": 13364,
-  "score_after": 13222,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e5263df2cb33d9f71ef0bc01dfb5aca26d936d61d4b47c546e0b21d024889"
- },
- {
   "function": "insertEmitterInPlaylist",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). The machine draft is a debug-print-heavy event-queue routine: many func_802011D0 calls with string literal args (D_802520A8..D_802522F8, D_80252308), fault_assert on D_80256DE0 >= 0x11, and an array D_80256DC0 of u8 indices with a 16-entry insertion-shift loop. Draft references undeclared D_802522CC/D_802522F8 (declare as char[]). Next step: declare the string symbols, rewrite the insert-shift loop as a plain for-loop over D_80256DC0, and check frame size vs the target first.",
   "by": "api-claude-haiku-5-5-20",
@@ -32406,14 +32397,6 @@
   "score_after": 9690
  },
  {
-  "function": "mtxToFixedPoint",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly spent. Handoff: best revision 8cd6a70aed2f077383a2 scores 13222 (the 9861 note is superseded per the brief). The frame now matches (s32 dst[24], s16 spA0[32]). The draft has invalid writes `*(s8 *)1 = 0` / `*(s8 *)2`, which are m2c garbage for the lo/hi bytes of a void pointer: remove them, and the func_80231A24 calls have wrong argument lists (compare with the target). Next step: fix those and check the float->fixed store order with get_assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796796388.7916942,
-  "score_before": 9861,
-  "score_after": 9861
- },
- {
   "function": "insertEmitterInPlaylist",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly spent. The draft is an event-queue routine full of debug-print calls (func_802011D0 with string literal args) and fault_assert calls. It does not compile: the string externs D_802522CC, D_802522F8 and others are declared as char[] but several are undeclared, and the `goto block_9` / `loop_15` labels are m2c artifacts. Next step: declare all string literal symbols as char[] and remove the goto labels by restructuring the loop, then compile.",
   "by": "api-claude-haiku-5-5-20",
@@ -41761,14 +41744,6 @@
   "created_at": 1796821197.677723,
   "score_before": 9690,
   "score_after": 9690
- },
- {
-  "function": "mtxToFixedPoint",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Best saved revision 8cd6a70aed2f077383a2 (13222). Still open: the draft's `*(s8 *)1 = 0;` and `*(s8 *)2 = 0;` lines (after the func_80231A24 calls in the clamp branches) are invalid, so remove them or model the lo/hi bytes via a real object. Also `func_80231A24(D_80253E40, 0.0, ...)` argument order is mixed up in the first clamp branch (the other branches pass f first); check against the assembly. Frame layout (spA0[32], dst[24]) already matches. Next step: fix those two invalid-write lines and the argument order, compile, then check the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796821211.340168,
-  "score_before": 9861,
-  "score_after": 9861
  },
  {
   "function": "insertEmitterInPlaylist",
@@ -53537,14 +53512,6 @@
   "score_after": 9690
  },
  {
-  "function": "mtxToFixedPoint",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for effort budget. The draft's `*(s8 *)1 = 0;` and `*(s8 *)2 = 0;` lines (after the func_80231A24 calls in the clamp branches) are invalid m2c output and must be removed or replaced by the real stores. Best saved revision is 8cd6a70aed2f077383a2 (13222); start from it, not this draft. Next step: remove those lines from the best revision and compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849188.259007,
-  "score_before": 9861,
-  "score_after": 9861
- },
- {
   "function": "insertEmitterInPlaylist",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for effort budget. The draft does not compile: the string externs D_802522CC, D_802522F8 and D_80252308 (and others) need `extern char D_xxx[];` declarations, and the goto labels block_9 and loop_15 plus the fault_assert/func_802011D0 debug calls need cleaning. Best saved is 5681. Next step: start from the saved best, not this draft, and declare every string literal symbol used.",
   "by": "api-claude-haiku-5-5-20",
@@ -58662,14 +58629,6 @@
   "score_after": 9690
  },
  {
-  "function": "mtxToFixedPoint",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released without compile; out of effort budget). Start from the saved best rev 8cd6a70aed2f077383a2 (score 13222), not this draft. The draft's `*(s8 *)1 = 0;` and `*(s8 *)2 = 0;` lines are invalid m2c output; remove them or replace them with the real stores. Frame already matches (s32 dst[24], s16 spA0[32]). Next step: compile the saved best with those lines removed, then fix the clamp branch stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796865223.802912,
-  "score_before": 9861,
-  "score_after": 9861
- },
- {
   "function": "insertEmitterInPlaylist",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Draft is a sorted-insert routine over a 0x11-entry table at D_80256DC0 (u8 ids, count D_80256DE0, per-entry 0xB4-byte records at D_80256DE4, field +0xAD = slot index, +0x88/+0xA4 priority values, +0x98 flags, +0xA0 state). Calls include debug prints func_802011D0(string, args) and fault_assert, which must be verified against the target (they may be real calls in this build). Draft issues: goto block_9 / loop_15 labels, undeclared string externs need `extern char D_xxx[];` (the draft has them declared but the first compile failed on D_802522CC/D_802522F8 before the declarations took effect), and the sp50/var_s0/var_a2 loop state needs a clean rewrite. Next step: compile a cleaned version with the goto structure replaced by a while loop, confirm call count against get_assembly, then fix register order.",
   "by": "api-claude-haiku-5-5-20",
@@ -63167,14 +63126,6 @@
   "created_at": 1796876675.755695,
   "score_before": 9690,
   "score_after": 9690
- },
- {
-  "function": "mtxToFixedPoint",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released without a compile to end the session. Start from saved best 8cd6a70aed2f077383a2 (13222), not this draft. The draft's `*(s8 *)1 = 0;` / `*(s8 *)2 = 0;` lines are m2c garbage and fail to compile (void deref); remove them. Also the func_80231A24 calls have wrong argument lists in this draft (f, D_80253E54 order); recheck against the target's calls. Next step: compile the saved best, fix the call argument order/types of func_80231A24 in the clamp branches, then the 0x80 clamp stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876682.088373,
-  "score_before": 9861,
-  "score_after": 9861
  },
  {
   "function": "insertEmitterInPlaylist",
@@ -71711,14 +71662,6 @@
   "score_after": 9690
  },
  {
-  "function": "mtxToFixedPoint",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim (low effort budget). Do not start from this draft: the `*(s8 *)1 = 0;` and `*(s8 *)2 = 0;` lines (after the func_80231A24 calls) are m2c garbage that fails to compile, and the func_80231A24 argument lists are wrong. Start from the saved best (13222, rev 8cd6a70aed2f077383a2). Next step: delete those invalid stores and fix the call argument order to match the target, then judge.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013455.227454,
-  "score_before": 9861,
-  "score_after": 9861
- },
- {
   "function": "insertEmitterInPlaylist",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim (low effort budget). Start from the saved best (5506, rev 7d4894a077a172470f32), not this draft. The draft has goto/label hacks (block_9, loop_15), __repair_literal and __repair_narrow hacks, and a wrong gVoiceSlotEmitterMap store (a u16 cast). Next step: rewrite the sorted-insert loop cleanly over the 0x11-entry u8 table at data_80256DC0 with 0xB4-byte records at gEmitterPool, keeping the debug-print calls in order, then judge.",
   "by": "api-claude-haiku-5-5-20",
@@ -77824,14 +77767,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
  },
  {
-  "function": "mtxToFixedPoint",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released without a compile to end the session at low effort. The draft does not compile: `*(s8 *)1 = 0;` / `*(s8 *)2 = 0;` (void deref) must be deleted, and the func_80231A24 argument lists are wrong (f and the format symbol are swapped in the Lo branches). Saved best (13222 at rev 8cd6a70aed2f077383a2) is the better start. Next step: delete the invalid lines, fix the argument order from the target's call sites, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033673.5636292,
-  "score_before": 9861,
-  "score_after": 9861
- },
- {
   "function": "insertEmitterInPlaylist",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released without a compile to stop at low effort. The draft is a messy m2c version of a sorted-insert over a 0x11-entry u8 table at data_80256DC0 with 0xB4-byte records. It has goto/label hacks (block_9, loop_15), __repair_literal/__repair_narrow hacks, a u16 store into gVoiceSlotEmitterMap, and undeclared extern strings. Saved best 5506 (rev 7d4894a077a172470f32) is the better start. Next step: rewrite the sorted-insert loop cleanly without the goto labels, then compile and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -81272,14 +81207,6 @@
   "score_after": 9690
  },
  {
-  "function": "mtxToFixedPoint",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for session budget. Do not start from the draft shown here: its `*(s8 *)1 = 0;` / `*(s8 *)2 = 0;` lines (after the func_80231A24 calls) fail to compile, and the func_80231A24 argument lists are wrong in the Lo branches. Start from the saved best (rev 8cd6a70aed2f077383a2, score 13222). Next step: delete those invalid stores, fix the func_80231A24 argument order, then judge the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041537.30801,
-  "score_before": 9861,
-  "score_after": 9861
- },
- {
   "function": "insertEmitterInPlaylist",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for session budget. Start from the saved best (5506, rev 7d4894a077a172470f32), not this draft. The draft has goto/label hacks (block_9, loop_15), __repair_literal and __repair_narrow hacks, and a wrong u16 store into gVoiceSlotEmitterMap. Next step: rewrite the sorted-insert loop cleanly over the 0x11-entry u8 table at data_80256DC0 with 0xB4-byte records, without gotos.",
   "by": "api-claude-haiku-5-5-20",
@@ -82230,14 +82157,6 @@
   "created_at": 1797043200.313646,
   "score_before": 9690,
   "score_after": 9690
- },
- {
-  "function": "mtxToFixedPoint",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile). Saved best rev 8cd6a70aed2f077383a2 (13222). The draft does not compile: `*(s8 *)1 = 0;` / `*(s8 *)2 = 0;` (void deref) must be deleted, and the func_80231A24 argument lists in the Lo branches are wrong (the f and the format symbol are swapped). Next step: start from the saved best and fix only those lines, then judge the frame and the dst/spA0 copy loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043209.722663,
-  "score_before": 9861,
-  "score_after": 9861
  },
  {
   "function": "insertEmitterInPlaylist",
@@ -101968,15 +101887,6 @@
   "score_after": 8960
  },
  {
-  "function": "mtxToFixedPoint",
-  "text": "Compiled once. The saved draft did not compile (void derefs `*(s8*)1`, `*(s8*)2`, and swapped func_80231A24 args); I removed those and made the three overflow calls func_80231A24(Fmt, (f64)f). That version scores 15344, worse than the saved best 9443. The target frame is 0xE8 and saves s0/s1/ra (sw $s1,0x50; sw $s0,0x4c; sw $ra,0x54), with arg1 kept in $s1. Mine uses a 0xE0 frame and keeps arg1 in $a1. Target has the elem-12 block computing `sra` with a 0x7FFF clamp and extra `srl $at,$zero,8`/`sb $at,1($zero)` writes, which look like the void-deref lines were actually stray codegen. I did not verify that.\nRebuilt the draft without the void derefs: 15344.\nFrame 0xE0 vs 0xE8; arg1 in a1 instead of s1; mtc1 register choice off.",
-  "by": "claude-haiku-61",
-  "created_at": 1797285702.9283981,
-  "score_before": 10831,
-  "score_after": 10831,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e5263df2cb33d9f71ef0bc01dfb5aca26d936d61d4b47c546e0b21d024889"
- },
- {
   "function": "insertEmitterInPlaylist",
   "text": "Compiled a clean rewrite (no goto/labels, while-loop insert, typed Emitter struct). Score 25222, worse than saved best 4708. Target frame is 0x60 (args spilled at 0x60(sp)), mine 0x40; target keeps the loop counter/n in s-regs and reloads gActiveEmitterCount each iteration. Start from saved best (4708), not this rewrite. Next step: fix the frame size first (add the 0x60-byte local area the target uses), then the loop body order.",
   "by": "claude-haiku-61",
@@ -109874,15 +109784,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
  },
  {
-  "function": "mtxToFixedPoint",
-  "text": "Not matched. Best revision d48c61163ef888cc532e scores 12969, worse than the saved best 9443 (rev 8cd6a70aed2f077383a2). Changes tried: removed the non-compiling void-deref lines, passed overflow args as (fmt, (f64)f), used a plain 16-iteration copy loop; dst[24]->dst[28] gives the target's 0xe8 frame. Still wrong: target keeps arg1 in $s1 (sw $s1,0x50; sw $s0,0x4c; move $s1,$a1) and the candidate reloads arg1 from the stack. Target also has srl/sb $at,1($zero) and sb $zero,2($zero) pairs, which look like the overflow-flag stores with the shape of the draft lost. Why I'm stopping: the remaining differences need a structural rewrite of the aliasing/copy path, and the three no-improvement compiles here did not move the score. Next step: start from the saved best, make arg1 a live local copy kept across the calls, and check whether the target's copy loop is unrolled.",
-  "by": "claude-haiku-61",
-  "created_at": 1797391334.465602,
-  "score_before": 10831,
-  "score_after": 10831,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e5263df2cb33d9f71ef0bc01dfb5aca26d936d61d4b47c546e0b21d024889"
- },
- {
   "function": "insertEmitterInPlaylist",
   "text": "Measured this session: the candidate as submitted scores 4708 (86.1%, revision 53c0beefaeaf59c71253). It is not a match. Remaining diffs: (1) frame is 0x98 vs target 0x60; the extra `sw $fp,0x38($sp)` and `sw $zero,0x88($sp)` come from the extra spilled locals (sp44, sp50, the u8 __repair_narrow block). (2) Target keeps `temp_t7 = arg0*0xB4` live in a register and reloads gEmitterPool, which my candidate recomputes as `sll/subu/sll` chains; the target's chain is `sll t7,t6,2; subu t7,t7,t6; sll t7,t7,2` i.e. arg0*0xB4 = ((arg0*7)<<2)<<2, so write it as a single multiply and let IDO emit the chain. (3) gSfxPlayer is loaded into $s1 in the target, $s2 in mine; the `func_80234E90(gSfxPlayer, ...)` argument order differs (target `addu t9,t8,t7`, `lh` not `lw` for gSfxSndHandles, so declare gSfxSndHandles as an s16/short array). Next step: fix the frame first by removing the `__repair_narrow` block and the `do{}while(0)` wrappers (they add spills), then retry compile_and_diff; do not spend registers until the 0x60 frame and the 0xB4 chain match.",
   "by": "claude-haiku-61",
@@ -114557,15 +114458,6 @@
   "score_before": 9690,
   "score_after": 9690,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5f6adb5a25566260f151b430f1c0b2b66cbbfb3f76c0fbe98780a4c9d77fdfbb"
- },
- {
-  "function": "mtxToFixedPoint",
-  "text": "Not matched. Target is fully unrolled (no loop): 16 float->s16 hi/lo pairs (hi at out[i], lo at out[i+16]), with 65536.0f and 0.5f constants, plus overflow clamps for elems 12-14 calling func_80231A24. Frame 0xE8, arg1 is kept in $s1 across calls (saves s1 at 0x50, s0 at 0x4c, ra at 0x54, arg0 spill at 0xE8), spA0 at sp+0xA0. Tail copies spA0 to sp+0 (16 words, 3-word loop) and calls func_80228EB0(arg0, arg1, dst[2], dst[3]) when out==arg1. Best measured this session: 10781 (revision 03252aae89c70d5aff68, unrolled via a CONV macro, frame 0xC0). Adding a dst[16] tail copy gave 12771 with s0 spill at 0x20 instead of 0x4c. Remaining issues: frame 0xE8 vs 0xC0 (needs the 0xA0 spA0 offset; the 0x40..0x9F gap is unexplained), arg1 must be a local held in s1 (write `f32 *src = arg1;` or similar) so the compiler keeps it in a saved reg.\nUnrolled CONV macro body, hi/lo stores, overflow clamps, tail copy into dst[16]\n10781 with frame 0xC0; tail-copy variant 12771",
-  "by": "claude-haiku-61",
-  "created_at": 1797406770.257476,
-  "score_before": 10831,
-  "score_after": 10781,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e5263df2cb33d9f71ef0bc01dfb5aca26d936d61d4b47c546e0b21d024889"
  },
  {
   "function": "insertEmitterInPlaylist",
@@ -134148,5 +134040,113 @@
   "created_at": 1798223317.449412,
   "score_before": 150,
   "score_after": 150
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "Clean rewrite works structurally (frame 0xE8 now matches with `s32 dst[24]` + `s16 spA0[32]`, spA0 at 0xA0). Best = revision 8cd6a70aed2f077383a2, score 13222 (58.8%). Structure: the 16 float->fixed (hi/lo s16 pair, hi at index i, lo at index i+16) stores are straight-line; floats 12-14 clamp to 0x7FFF/-0x8000 with calls to func_80231A24 then `*(s8*)1=0; *(s8*)2=0;` (real target code writes to addresses 1 and 2). Tail: if s0==arg1 copy 0x3C bytes spA0->dst and call func_80228EB0(arg0,arg1,dst[2],dst[3]). Remaining diff: target keeps arg1 in s1 (`move $s1,$a1`, saves s1 at 0x50 and s0 at 0x4C; our saves are s0 at 0x28). Tried `src = arg1` copy: it spilled a1 to the stack instead, frame grew to 0xF0, worse (13504). Untested next step: keep arg1 as the only pointer but force a call-surviving use, e.g. read the floats through `f32 *var_s1 = arg1;` declared AFTER spA0/dst so IDO picks s1; or check the order of the first conversion so that `lwc1 ($s1)` appears before the first call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658701.0400882,
+  "score_before": 13364,
+  "score_after": 13222,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e5263df2cb33d9f71ef0bc01dfb5aca26d936d61d4b47c546e0b21d024889"
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: effort budget nearly spent. Handoff: best revision 8cd6a70aed2f077383a2 scores 13222 (the 9861 note is superseded per the brief). The frame now matches (s32 dst[24], s16 spA0[32]). The draft has invalid writes `*(s8 *)1 = 0` / `*(s8 *)2`, which are m2c garbage for the lo/hi bytes of a void pointer: remove them, and the func_80231A24 calls have wrong argument lists (compare with the target). Next step: fix those and check the float->fixed store order with get_assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796796388.7916942,
+  "score_before": 9861,
+  "score_after": 9861
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). Best saved revision 8cd6a70aed2f077383a2 (13222). Still open: the draft's `*(s8 *)1 = 0;` and `*(s8 *)2 = 0;` lines (after the func_80231A24 calls in the clamp branches) are invalid, so remove them or model the lo/hi bytes via a real object. Also `func_80231A24(D_80253E40, 0.0, ...)` argument order is mixed up in the first clamp branch (the other branches pass f first); check against the assembly. Frame layout (spA0[32], dst[24]) already matches. Next step: fix those two invalid-write lines and the argument order, compile, then check the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796821211.340168,
+  "score_before": 9861,
+  "score_after": 9861
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping for effort budget. The draft's `*(s8 *)1 = 0;` and `*(s8 *)2 = 0;` lines (after the func_80231A24 calls in the clamp branches) are invalid m2c output and must be removed or replaced by the real stores. Best saved revision is 8cd6a70aed2f077383a2 (13222); start from it, not this draft. Next step: remove those lines from the best revision and compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849188.259007,
+  "score_before": 9861,
+  "score_after": 9861
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released without compile; out of effort budget). Start from the saved best rev 8cd6a70aed2f077383a2 (score 13222), not this draft. The draft's `*(s8 *)1 = 0;` and `*(s8 *)2 = 0;` lines are invalid m2c output; remove them or replace them with the real stores. Frame already matches (s32 dst[24], s16 spA0[32]). Next step: compile the saved best with those lines removed, then fix the clamp branch stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796865223.802912,
+  "score_before": 9861,
+  "score_after": 9861
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released without a compile to end the session. Start from saved best 8cd6a70aed2f077383a2 (13222), not this draft. The draft's `*(s8 *)1 = 0;` / `*(s8 *)2 = 0;` lines are m2c garbage and fail to compile (void deref); remove them. Also the func_80231A24 calls have wrong argument lists in this draft (f, D_80253E54 order); recheck against the target's calls. Next step: compile the saved best, fix the call argument order/types of func_80231A24 in the clamp branches, then the 0x80 clamp stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876682.088373,
+  "score_before": 9861,
+  "score_after": 9861
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim (low effort budget). Do not start from this draft: the `*(s8 *)1 = 0;` and `*(s8 *)2 = 0;` lines (after the func_80231A24 calls) are m2c garbage that fails to compile, and the func_80231A24 argument lists are wrong. Start from the saved best (13222, rev 8cd6a70aed2f077383a2). Next step: delete those invalid stores and fix the call argument order to match the target, then judge.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013455.227454,
+  "score_before": 9861,
+  "score_after": 9861
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released without a compile to end the session at low effort. The draft does not compile: `*(s8 *)1 = 0;` / `*(s8 *)2 = 0;` (void deref) must be deleted, and the func_80231A24 argument lists are wrong (f and the format symbol are swapped in the Lo branches). Saved best (13222 at rev 8cd6a70aed2f077383a2) is the better start. Next step: delete the invalid lines, fix the argument order from the target's call sites, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033673.5636292,
+  "score_before": 9861,
+  "score_after": 9861
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for session budget. Do not start from the draft shown here: its `*(s8 *)1 = 0;` / `*(s8 *)2 = 0;` lines (after the func_80231A24 calls) fail to compile, and the func_80231A24 argument lists are wrong in the Lo branches. Start from the saved best (rev 8cd6a70aed2f077383a2, score 13222). Next step: delete those invalid stores, fix the func_80231A24 argument order, then judge the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041537.30801,
+  "score_before": 9861,
+  "score_after": 9861
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (no compile). Saved best rev 8cd6a70aed2f077383a2 (13222). The draft does not compile: `*(s8 *)1 = 0;` / `*(s8 *)2 = 0;` (void deref) must be deleted, and the func_80231A24 argument lists in the Lo branches are wrong (the f and the format symbol are swapped). Next step: start from the saved best and fix only those lines, then judge the frame and the dst/spA0 copy loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043209.722663,
+  "score_before": 9861,
+  "score_after": 9861
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "Compiled once. The saved draft did not compile (void derefs `*(s8*)1`, `*(s8*)2`, and swapped func_80231A24 args); I removed those and made the three overflow calls func_80231A24(Fmt, (f64)f). That version scores 15344, worse than the saved best 9443. The target frame is 0xE8 and saves s0/s1/ra (sw $s1,0x50; sw $s0,0x4c; sw $ra,0x54), with arg1 kept in $s1. Mine uses a 0xE0 frame and keeps arg1 in $a1. Target has the elem-12 block computing `sra` with a 0x7FFF clamp and extra `srl $at,$zero,8`/`sb $at,1($zero)` writes, which look like the void-deref lines were actually stray codegen. I did not verify that.\nRebuilt the draft without the void derefs: 15344.\nFrame 0xE0 vs 0xE8; arg1 in a1 instead of s1; mtc1 register choice off.",
+  "by": "claude-haiku-61",
+  "created_at": 1797285702.9283981,
+  "score_before": 10831,
+  "score_after": 10831,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e5263df2cb33d9f71ef0bc01dfb5aca26d936d61d4b47c546e0b21d024889"
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "Not matched. Best revision d48c61163ef888cc532e scores 12969, worse than the saved best 9443 (rev 8cd6a70aed2f077383a2). Changes tried: removed the non-compiling void-deref lines, passed overflow args as (fmt, (f64)f), used a plain 16-iteration copy loop; dst[24]->dst[28] gives the target's 0xe8 frame. Still wrong: target keeps arg1 in $s1 (sw $s1,0x50; sw $s0,0x4c; move $s1,$a1) and the candidate reloads arg1 from the stack. Target also has srl/sb $at,1($zero) and sb $zero,2($zero) pairs, which look like the overflow-flag stores with the shape of the draft lost. Why I'm stopping: the remaining differences need a structural rewrite of the aliasing/copy path, and the three no-improvement compiles here did not move the score. Next step: start from the saved best, make arg1 a live local copy kept across the calls, and check whether the target's copy loop is unrolled.",
+  "by": "claude-haiku-61",
+  "created_at": 1797391334.465602,
+  "score_before": 10831,
+  "score_after": 10831,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e5263df2cb33d9f71ef0bc01dfb5aca26d936d61d4b47c546e0b21d024889"
+ },
+ {
+  "function": "mtxToFixedPoint",
+  "text": "Not matched. Target is fully unrolled (no loop): 16 float->s16 hi/lo pairs (hi at out[i], lo at out[i+16]), with 65536.0f and 0.5f constants, plus overflow clamps for elems 12-14 calling func_80231A24. Frame 0xE8, arg1 is kept in $s1 across calls (saves s1 at 0x50, s0 at 0x4c, ra at 0x54, arg0 spill at 0xE8), spA0 at sp+0xA0. Tail copies spA0 to sp+0 (16 words, 3-word loop) and calls func_80228EB0(arg0, arg1, dst[2], dst[3]) when out==arg1. Best measured this session: 10781 (revision 03252aae89c70d5aff68, unrolled via a CONV macro, frame 0xC0). Adding a dst[16] tail copy gave 12771 with s0 spill at 0x20 instead of 0x4c. Remaining issues: frame 0xE8 vs 0xC0 (needs the 0xA0 spA0 offset; the 0x40..0x9F gap is unexplained), arg1 must be a local held in s1 (write `f32 *src = arg1;` or similar) so the compiler keeps it in a saved reg.\nUnrolled CONV macro body, hi/lo stores, overflow clamps, tail copy into dst[16]\n10781 with frame 0xC0; tail-copy variant 12771",
+  "by": "claude-haiku-61",
+  "created_at": 1797406770.257476,
+  "score_before": 10831,
+  "score_after": 10781,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e5263df2cb33d9f71ef0bc01dfb5aca26d936d61d4b47c546e0b21d024889"
  }
 ]
