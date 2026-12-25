@@ -34,7 +34,7 @@ M2C_UNK func_8021BE28(void *, M2C_UNK);             /* extern */
 M2C_UNK drawCameraEntities(void *);                      /* extern */
 M2C_UNK func_8021D44C(s32, u16);                    /* extern */
 s32 func_8021D9E0(s32, u16);                        /* extern */
-M2C_UNK func_8022E044(void *);                      /* extern */
+M2C_UNK updateBillsForChan(void *);                      /* extern */
 M2C_UNK queueTerraTilesForView(void *, u8);                  /* extern */
 extern s32 chanRecords;
 extern void *chanState;
@@ -173,7 +173,7 @@ void func_80205FA0(s32 arg0) {
         } else {
             spA0 = NULL;
         }
-        func_8022E044(temp_s0);
+        updateBillsForChan(temp_s0);
         func_8021BE28(temp_s0, 0);
         if (gFadeBlendAmount < sFadeBlendThreshold) {
             var_fv1 = sFadeBlendThreshold - gFadeBlendAmount;
