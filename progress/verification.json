@@ -204352,6 +204352,98 @@
    "vram": 2150569028,
    "unit": "local_source_51539608906",
    "mode": "rom"
+  },
+  "func_8021F6F8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "6742f67d7d2639072e186d240237be1c662cb25a"
+   },
+   "symbols_sha256": "af2a1636e9887a41f200a48e7c0c26cd21dcb0cfabd7b6b09b7282afd6b87331",
+   "recorded_at": 1798215123.8122041,
+   "attempt_id": 51539718990,
+   "source_sha256": "9b718d6b27cfb8ad5430b3f589514f646f7c1a95cce0d3e8282cd8701d2111d8",
+   "header_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca",
+   "context_version": 810,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "2e32ff086a0cede108ee74684c6cc9303c9917025821305a4220876b3a220267",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-woff",
+      "649,838,712"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "6742f67d7d2639072e186d240237be1c662cb25a",
+     "game_code": "NERE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_51539610011",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca"
+   },
+   "target_sha256": "2d12d524dcb3662386fbc815597182f21db920dcdff496452b41c1cb39994ebf",
+   "relocations_sha256": "6fac56a9e4d6fdae34746c01ecf15633d8e76f4a1c6fc9b53736d2e2f4f14b3f",
+   "vram": 2149709560,
+   "unit": "local_source_51539610011",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -207125,7 +207217,8 @@
   "afbeabfa30d4fc39712f049739fb54cbda458a3e6e58f87e8f9a18bc03f5c71f": "typedef struct { f32 v[6]; } PathPoint;\ntypedef struct { PathPoint p[5]; } PathTable;\ntypedef struct {\n    u8 pad0[0x94CC];\n    s32 dobj;\n    s32 model;\n    f32 mtx[16];\n    u8 pad9514[6];\n    s8 active;\n    u8 pad951B;\n    f32 time;\n    f32 rate;\n    s32 path;\n} StagePath;\n\nextern \"C\" {\nvoid uvDobjSetModel(s32, s32);\nvoid getEntityPartMatrix(s32, s32, f32 *);\nvoid uvDobjSetFlags(s32, s32);\nvoid mtxRotateAxis(void *, f32, u8);\ns32 claimFreeSlot(void);\nvoid spathAddPoint(s32, void *);\nvoid math_mtx4Identity(f32 *);\nextern PathTable D_80326D78;\nvoid func_802C9108(StagePath *arg0);\n}\n\nvoid func_802C9108(StagePath *arg0) {\n    s32 i;\n    PathTable pts;\n\n    pts = D_80326D78;\n\n    arg0->active = 1;\n    arg0->time = 0.0f;\n    arg0->rate = 0.002f;\n    uvDobjSetModel(arg0->dobj, arg0->model);\n    uvDobjSetFlags(arg0->dobj, 2);\n    math_mtx4Identity(arg0->mtx);\n    mtxRotateAxis(arg0->mtx, -0.69813198f, 'z');\n    mtxRotateAxis(arg0->mtx, -9.59285736f, 'x');\n    arg0->mtx[12] = -749.43f;\n    arg0->mtx[13] = -502.35f;\n    arg0->mtx[14] = 1167.57f;\n    arg0->path = claimFreeSlot();\n    for (i = 0; i < 5; i++) {\n        spathAddPoint(arg0->path, &pts.p[i]);\n    }\n    getEntityPartMatrix(arg0->dobj, 0, arg0->mtx);\n}\n",
   "2b1c273c191039eaa7e7d65f707cc735fbc7c7cb5647874ffacb797eb2fd7858": "typedef struct { f32 v[6]; } PathPoint;\ntypedef struct { PathPoint p[18]; } PathTable;\ntypedef struct {\n    u8 pad0[0x94CC];\n    s32 dobj;\n    s32 model;\n    f32 mtx[16];\n    u8 pad9514[6];\n    s8 active;\n    u8 pad951B;\n    f32 time;\n    f32 rate;\n    s32 path;\n} StagePath;\n\nextern \"C\" {\nvoid uvDobjSetModel(s32, s32);\nvoid getEntityPartMatrix(s32, s32, f32 *);\nvoid uvDobjSetFlags(s32, s32);\nvoid mtxRotateAxis(void *, f32, u8);\ns32 claimFreeSlot(void);\nvoid spathAddPoint(s32, void *);\nvoid math_mtx4Identity(f32 *);\nextern PathTable D_80326BC8;\nvoid func_802C8FA0(StagePath *arg0);\n}\n\nvoid func_802C8FA0(StagePath *arg0) {\n    s32 i;\n    PathTable pts;\n\n    pts = D_80326BC8;\n\n    arg0->active = 1;\n    arg0->time = 0.0f;\n    arg0->rate = 0.002f;\n    uvDobjSetModel(arg0->dobj, arg0->model);\n    uvDobjSetFlags(arg0->dobj, 2);\n    math_mtx4Identity(arg0->mtx);\n    mtxRotateAxis(arg0->mtx, -0.69813198f, 'z');\n    mtxRotateAxis(arg0->mtx, -9.59285736f, 'x');\n    arg0->mtx[12] = -749.43f;\n    arg0->mtx[13] = -502.35f;\n    arg0->mtx[14] = 1167.57f;\n    arg0->path = claimFreeSlot();\n    for (i = 0; i < 18; i++) {\n        spathAddPoint(arg0->path, &pts.p[i]);\n    }\n    getEntityPartMatrix(arg0->dobj, 0, arg0->mtx);\n}\n",
   "d8364bc37a88a8ba077f50cd1a8f4fdae1e36e2ced8fb7382cc070b5053a1555": "extern \"C\" {\nu8 sumMaskedBits(u8 count, u8 mask);\nextern u8 D_80348BAD;\nextern u8 D_80348BAF;\nextern u8 D_80348BB0;\nextern u8 D_80348BB1;\nextern u8 D_80348BB3;\nextern u8 D_80348BB4;\n}\nextern \"C\" u8 func_8030A56C(u8 kind, u8 count) {\n    f32 lost;\n    f32 score = 0.0f;\n\n    if (kind == 1) {\n        lost = sumMaskedBits(count, D_80348BAF);\n        f32 done = sumMaskedBits(count, D_80348BB3);\n        score = count * (1.0f - lost) * (1.5 + done) * 2.0;\n    } else if (kind == 4) {\n        lost = sumMaskedBits(count, D_80348BB0);\n        f32 done = sumMaskedBits(count, D_80348BB4);\n        f32 extra = (D_80348BB4 & 2) * 1.2;\n        score = count * (1.0f - lost) * (2.0f + done) * 2.0f + extra;\n    } else if (kind == 3) {\n        lost = sumMaskedBits(count, D_80348BAD);\n        f32 done = sumMaskedBits(count, D_80348BB1);\n        score = count * (1.0f - lost) * (3.0f + done) * 2.0f;\n    }\n    u8 r = (score >= 3.0f) ? 1 : 0;\n    return r;\n}\n",
-  "0601d6722292bb2d761431c1e35f6cc8a65a074e381881323fdceac2a963cc6f": "typedef struct { char *name[12]; } TypeNames;\nextern \"C\" {\ns32 getEntityTypeCode(s32);\nvoid setTextFontIndex(s32);\nvoid setTextRgba(u8, u8, u8, u8);\nvoid setTextScale(f64, f64);\nvoid drawTextAt(s32, s32, char *);\nextern TypeNames D_803285F4;\nextern char D_80328624[];\nextern char D_80328634[];\nextern char D_8032863C[];\nextern char D_80328644[];\nextern char *D_80329044[];\nextern u8 D_80348B6D[];\nextern u8 D_80348B7F;\nextern u8 D_80348B87;\nextern u8 D_80348B8F;\nextern u8 D_80348B97;\nextern u8 sGameMode;\nvoid func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3);\n}\n\nvoid func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {\n    TypeNames types;\n    char *name;\n    s32 type;\n    types = D_803285F4;\n\n    setTextScale(1.0, 1.0);\n    switch (D_80348B6D[arg3]) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    setTextFontIndex(2);\n    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);\n    switch (sGameMode) {\n    case 0xE:\n    switch (*(s32 *)((u8 *)arg0 + 0x1BC)) {\n    case 6:\n    switch (D_80348B7F) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328624);\n    break;\n    case 7:\n    switch (D_80348B8F) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328634);\n    break;\n    default:\n    switch (D_80348B87) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_8032863C);\n    break;\n    }\n    break;\n    case 0xD:\n    switch (D_80348B97) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328644);\n    break;\n    default:\n    drawTextAt(arg1, arg2, name);\n    type = getEntityTypeCode(arg3);\n    drawTextAt(arg1, arg2 - 8, types.name[type]);\n    break;\n    }\n}\n"
+  "0601d6722292bb2d761431c1e35f6cc8a65a074e381881323fdceac2a963cc6f": "typedef struct { char *name[12]; } TypeNames;\nextern \"C\" {\ns32 getEntityTypeCode(s32);\nvoid setTextFontIndex(s32);\nvoid setTextRgba(u8, u8, u8, u8);\nvoid setTextScale(f64, f64);\nvoid drawTextAt(s32, s32, char *);\nextern TypeNames D_803285F4;\nextern char D_80328624[];\nextern char D_80328634[];\nextern char D_8032863C[];\nextern char D_80328644[];\nextern char *D_80329044[];\nextern u8 D_80348B6D[];\nextern u8 D_80348B7F;\nextern u8 D_80348B87;\nextern u8 D_80348B8F;\nextern u8 D_80348B97;\nextern u8 sGameMode;\nvoid func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3);\n}\n\nvoid func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {\n    TypeNames types;\n    char *name;\n    s32 type;\n    types = D_803285F4;\n\n    setTextScale(1.0, 1.0);\n    switch (D_80348B6D[arg3]) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    setTextFontIndex(2);\n    setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);\n    switch (sGameMode) {\n    case 0xE:\n    switch (*(s32 *)((u8 *)arg0 + 0x1BC)) {\n    case 6:\n    switch (D_80348B7F) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328624);\n    break;\n    case 7:\n    switch (D_80348B8F) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328634);\n    break;\n    default:\n    switch (D_80348B87) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_8032863C);\n    break;\n    }\n    break;\n    case 0xD:\n    switch (D_80348B97) {\n    case 4:\n        name = D_80329044[1];\n        break;\n    case 2:\n        name = D_80329044[2];\n        break;\n    case 1:\n        name = D_80329044[0];\n        break;\n    case 8:\n        name = D_80329044[3];\n        break;\n    case 0x10:\n        name = D_80329044[4];\n        break;\n    case 0x20:\n        name = D_80329044[5];\n        break;\n    }\n    drawTextAt(arg1, arg2, name);\n    drawTextAt(arg1, arg2 - 8, D_80328644);\n    break;\n    default:\n    drawTextAt(arg1, arg2, name);\n    type = getEntityTypeCode(arg3);\n    drawTextAt(arg1, arg2 - 8, types.name[type]);\n    break;\n    }\n}\n",
+  "9b718d6b27cfb8ad5430b3f589514f646f7c1a95cce0d3e8282cd8701d2111d8": "typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;\ntypedef struct { u8 pad0[0xA]; u16 width; u16 height; u8 padE[4]; u16 flags; } Texture;\ntypedef struct { u8 pad0[0x2C]; Texture **textures; } Dataset;\nextern Dataset *chanState;\nextern Gfx *gDisplayListPtr;\nextern s32 gGfxStateFlags;\nvoid uvGfxStateSetFlags(s32);\n\n#define MAX(a, b) (((a) > (b)) ? (a) : (b))\n#define MIN(a, b) (((a) < (b)) ? (a) : (b))\n#define SHIFTL(v, s, w) ((unsigned int) (((unsigned int) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *) (pkt); _g->words.w0 = (a); _g->words.w1 = (b); }\n#define gImmp1(pkt, c, p0) { Gfx *_g = (Gfx *) (pkt); _g->words.w0 = SHIFTL((c), 24, 8); _g->words.w1 = (unsigned int) (p0); }\n#define gSPScisTextureRectangle(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) { \\\n    Gfx *_g = (Gfx *) (pkt); \\\n    _g->words.w0 = (SHIFTL(0xE4, 24, 8) | SHIFTL(MAX((s16) (xh), 0), 12, 12) | SHIFTL(MAX((s16) (yh), 0), 0, 12)); \\\n    _g->words.w1 = (SHIFTL((tile), 24, 3) | SHIFTL(MAX((s16) (xl), 0), 12, 12) | SHIFTL(MAX((s16) (yl), 0), 0, 12)); \\\n    gImmp1(pkt, 0xB4, (SHIFTL(((s) - (((s16) (xl) < 0) ? (((s16) (dsdx) < 0) ? (MAX((((s16) (xl) * (s16) (dsdx)) >> 7), 0)) : (MIN((((s16) (xl) * (s16) (dsdx)) >> 7), 0))) : 0)), 16, 16) | SHIFTL(((t) - (((yl) < 0) ? (((s16) (dtdy) < 0) ? (MAX((((s16) (yl) * (s16) (dtdy)) >> 7), 0)) : (MIN((((s16) (yl) * (s16) (dtdy)) >> 7), 0))) : 0)), 0, 16))); \\\n    gImmp1(pkt, 0xB3, (SHIFTL((dsdx), 16, 16) | SHIFTL((dtdy), 0, 16))); }\n\n/* Draws the current texture as a screen rectangle, clipped at the left and top edges. */\nvoid func_8021F6F8(s32 x0, s32 x1, s32 y0, s32 y1, f32 s0, f32 s1, f32 t0, f32 t1)\n{\n    f32 fw;\n    f32 fh;\n    s32 texId;\n    s16 s;\n    s16 t;\n    s16 dsdx;\n    s16 dtdy;\n    f32 texW;\n    f32 texH;\n    Texture *tex;\n\n    texId = gGfxStateFlags & 0xFFF;\n    if (x1 - x0 <= 0) {\n        return;\n    }\n    if (y1 - y0 <= 0) {\n        return;\n    }\n    if (texId < 0xFFE) {\n        tex = chanState->textures[texId];\n        fw = x1 - x0;\n        fh = y1 - y0;\n        texW = chanState->textures[texId]->width;\n        texH = chanState->textures[texId]->height;\n        s = texW * s0 * 32.0f;\n        t = texH * t1 * 32.0f * (fh / (1.0f + fh));\n        dsdx = 1024.0f * texW * (s1 - s0) / (1.0f + fw);\n        dtdy = 1024.0f * texH * (t1 - t0) / (1.0f + fh);\n        if ((chanState->textures[texId]->flags & 0x8000) && !(gGfxStateFlags & 0x04000000)) {\n            uvGfxStateSetFlags(0x04800000);\n        }\n        gRawWords(gDisplayListPtr++, 0xE7000000, 0);\n        if (!(tex->flags & 0x1000)) {\n            gRawWords(gDisplayListPtr++, 0xFC1197FF, 0xFFFFFE38);\n        }\n        gRawWords(gDisplayListPtr++, 0xBA001301, 0);\n    } else {\n        dsdx = dtdy = s = t = 0;\n    }\n    x1 += 1;\n    y0 -= 1;\n    gSPScisTextureRectangle(gDisplayListPtr++, x0 << 2, (0xF0 - y1) << 2, x1 << 2, (0xF0 - y0) << 2, 1, s, t, dsdx, -dtdy);\n}\n"
  },
  "headers": {
   "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c": "/* context.h for AERO FIGHTERS ASSAUL: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n",

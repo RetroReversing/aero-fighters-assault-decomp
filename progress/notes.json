@@ -12541,14 +12541,6 @@
   "score_after": 6499
  },
  {
-  "function": "func_8021F6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session. The saved machine draft fails to compile with \"Unacceptable operand of &\" at `temp_v1 = D_80274348 & 0xFFF;` and at `!(D_80274348 & 0x04000000)`: D_80274348 is declared `extern s32` but the compiler rejects `&` on it, which suggests the shared header declares it differently (check get_context for a conflicting declaration, or a macro shadowing the name). Also temp_t6/temp_t9 have a stray space in their declarations (harmless). Next step: confirm the header declaration of D_80274348, fix the `&` error, then compile and compare the rest of the body (the 0xE7000000/0xFC1197FF/0xBA001301 display-list writes and the 0xB4/0xB3 gSP writes are the main structure).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658042.921144,
-  "score_before": 9914,
-  "score_after": 9914
- },
- {
   "function": "sphereTriangleCollide",
   "text": "Not matched. Best: revision 47c039a15743c51e23a3, score 7544 (73.4%). Remaining: frame 0x98 in target vs 0xb8 here (20 bytes too big: the extra stack is the 0x9C/0xA0 and 0x84-0xA8 scratch slots); target saves $f20 (`sdc1 $f20,0x18($sp)` and `mtc1 $a3,$f20`), i.e. the f32 arg3 is kept live in a callee-saved float reg across calls, whereas this C spills it through `sw $a2,0xc0($sp)`. Also `sw $ra` is at 0x1c here. Next step: make arg3 a local copy taken before the first func_80234C78 call (e.g. `f32 limit = arg3;` declared right at the top) so IDO keeps it in $f20, then shrink the scratch arrays (sp80/sp50 reuse) to get the 0x98 frame. Do not spend compiles on register swaps until the frame size matches.",
   "by": "api-claude-haiku-5-5-20",
@@ -31843,14 +31835,6 @@
   "score_after": 5656
  },
  {
-  "function": "func_8021F6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). The saved draft does not compile: `&D_80274348` style operands fail with \"Unacceptable operand of &\" (D_80274348 declared s32 in the draft, but the header may declare it differently); check get_context. Closer ido-5.3 attempt scores 8694 (not exact). Next step: fix the D_80274348 declaration and the __repair_cmd casts, then compile and diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795436.04525,
-  "score_before": 9515,
-  "score_after": 9515
- },
- {
   "function": "sphereTriangleCollide",
   "text": "Not matched. Saved best is revision 47c039a15743c51e23a3 (historical 5485 on a different source). Latest compile (rev 137c8f591b4ae8bc1cb0, score 6297): the frame is 0xa0 vs target 0x98, and the target keeps arg3 live in $f20 (sdc1 $f20,0x18($sp); mtc1 $a3,$f20) where the C spills it through sw $a2 at 0xa8($sp). Stack slots and the addiu $a0,$sp,N argument producers are wrong throughout, so the sp8C/sp74/sp80/sp68/sp5C/sp50/sp44/sp38 layout does not match yet. Next step: fix the f32 arg3 to be held in a callee-saved float register (try declaring arg3 as a local copy `f32 f20 = arg3;` used after the first call) and then reorder the locals so the frame drops to 0x98 before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -41050,14 +41034,6 @@
   "created_at": 1796820596.1450062,
   "score_before": 5656,
   "score_after": 5656
- },
- {
-  "function": "func_8021F6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; stopping on low effort budget. Saved draft does not compile: \"Unacceptable operand of &\" at `D_80274348 & 0xFFF` and `!(D_80274348 & 0x04000000)`. D_80274348 is declared as a plain extern s32 in the draft. Next step: check get_context for its declaration, make it a plain u32/s32 object defined by the header, and compile once. The ido-5.3 variant (score 8694) is the closer profile to try first via try_compiler. The 0x2C pointer-table lookup, the D_80273B90 display-list writes (gRawWords-style, 0xE7/0xFC/0xBA/0xE4/0xB4/0xB3 words) and the float clamps (+4294967296.0f for unsigned u16 fields) are unverified against the assembly.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820603.2626162,
-  "score_before": 9515,
-  "score_after": 9515
  },
  {
   "function": "sphereTriangleCollide",
@@ -52652,15 +52628,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d7f97892471b5e1df421e040264130d5338a21a54f9e2eb2949f6333c82292"
  },
  {
-  "function": "func_8021F6F8",
-  "text": "Fixed the compile error: `temp_v1 = (s32) ((u32) D_80274348 & 0xFFF);` (the bare `D_80274348 & 0xFFF` was rejected as \"Unacceptable operand of &\"). Still unresolved: the `!(D_80274348 & 0x04000000)` operand at the 0x8000 check probably needs the same `(u32)` cast. The current candidate (rev 72fbb2868841ce90c296) compiles and scores 9515 (65.8%). Remaining diffs: frame 0x98 vs target 0x38 (the m2c draft keeps many sp slots, sp18/sp24-28 plus the Gfx pointer chain), the loop test order (target computes `subu $t1,$a1,$a0` and `subu $a0,$a3,$a2` into fresh registers, ours reuses arg regs), D_8024E710 loaded through $t9 in target, and float conversion of u16 fields (target uses lwc1/cvt-style sequence, ours uses the `lui $at,0x4f80` unsigned-to-float fixup earlier). Closer ido-5.3 attempt recorded at 8694 (not exact). Next step: rewrite the top of the function so the u16 fields are read as local u16 temps with the unsigned-float fixup written explicitly, then fix the `(u32)` casts on D_80274348 in the 0x8000 test and compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848581.9315891,
-  "score_before": 9519,
-  "score_after": 9515,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
- },
- {
   "function": "sphereTriangleCollide",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget used up on func_8021C5AC and func_8021F6F8). No compile was run on the saved draft. Its handoff (saved best rev 09f336c9b94c64786fcc, historical 5485) says the remaining gap is the frame size (0x98 vs target 0x98/0xa0 drift) and arg3 kept live in $f20 instead of spilled through sw $a2. Next step: compile the saved best once, then fix the arg3 spill with the callee-saved float register pattern before touching the stack-slot layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -57673,14 +57640,6 @@
   "score_after": 5656
  },
  {
-  "function": "func_8021F6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by me: stopping at the session context budget, no compile. Saved best 9515 (rev 72fbb2868841ce90c296 compiles). The draft has __repair_cmd and narrow-temp artifacts. Ido-5.3 scores 8694 on the same source. Target frame 0x38 vs ours 0x98. Next step: start from rev 72fbb2868841ce90c296, cast D_80274348 as (u32) before the & (fixes the \"Unacceptable operand of &\" errors on the 0xFFF and 0x04000000 checks), then fix the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864461.315565,
-  "score_before": 9515,
-  "score_after": 9515
- },
- {
   "function": "sphereTriangleCollide",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by me: stopping at the session context budget, no compile. Saved best 5485 (rev 09f336c9b94c64786fcc); the saved best recompiles to 5625 (rev 5da05022aa1a172c1160). Remaining gap per earlier notes: frame 0x98 vs target 0xa0, and the target keeps arg3 live in callee-saved $f20 (sdc1 $f20,0x18($sp); mtc1 $a3,$f20) instead of spilling through sw $a2. Next step: start from rev 09f336c9b94c64786fcc, make arg3 a plain local copy only after the first func_80234D30 call, and check the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -62021,14 +61980,6 @@
   "created_at": 1796875936.157823,
   "score_before": 5656,
   "score_after": 5656
- },
- {
-  "function": "func_8021F6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth (low effort budget); no compile this claim. Reviewed the handoff only. The current draft (rev 73cebc891777) still has the two compile errors the handoff notes: `temp_v1 = D_80274348 & 0xFFF;` and `!(D_80274348 & 0x04000000)` need `(u32)` casts on D_80274348 (the saved-best rev 72fbb2868841ce90c296 compiles at 9515). Frame 0x98 vs target 0x38 is the main structural gap: the sp24..sp2A s16 spill block and sp18 are probably over-allocated. Next step: start from saved-best 72fbb2868841, cast D_80274348 to u32 in both places, then delete the unused sp spills and retest the frame size. Untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875942.811317,
-  "score_before": 9515,
-  "score_after": 9515
  },
  {
   "function": "getSobjMatrix",
@@ -70587,14 +70538,6 @@
   "score_after": 5656
  },
  {
-  "function": "func_8021F6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used; no compile). Start from get_candidate(base=\"saved_best\") (rev 72fbb2868841ce90c296, score 9515, compiles), not the m2c draft (__repair_cmd and narrow-temp artifacts; needs (u32) casts on D_80274348 before the &0xFFF and &0x04000000 tests). ido-5.3 scores 8694 on the same source. Target frame 0x38 vs ours 0x98. Next step: from the saved best, remove the extra s16 locals so the frame shrinks toward 0x38, then judge under ido-5.3 with try_compiler.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013214.734696,
-  "score_before": 9515,
-  "score_after": 9515
- },
- {
   "function": "sphereTriangleCollide",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used; no compile). Saved best 5485 (rev 09f336c9b94c64786fcc) recompiles to 5625 (rev 5da05022aa1a172c1160). Open gaps: frame 0x98 vs target 0xa0; target keeps arg3 live in callee-saved $f20 (sdc1 $f20,0x18($sp); mtc1 $a3,$f20) rather than spilling via sw $a2. Next step: from the saved best, make arg3 a local f32 copied at entry so it lives in $f20, then re-check the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -76632,15 +76575,6 @@
   "score_after": 5656
  },
  {
-  "function": "func_8021F6F8",
-  "text": "Stalled at score 9515 (65.8% match, 221 differing rows). Current compiling revision 78a99145d1c90d6d5bbe ((u32) cast on gDisplayStateFlags; no effect). Main structural problem: the target frame is 0x38 bytes, candidate 0x98, because the m2c draft keeps many dead s16/s32 temps and __repair_cmd/narrow-temp artifacts that spill to the stack. Target also keeps arg0/arg2/arg3 spilled at 0x38/0x40/0x44. Next step: rewrite from scratch with only the live locals (sp18, sp24-sp2A for the func_802233EC call, and the 3 temps the display-list writes need), drop the __repair_cmd hack for plain M2C_FIELD stores, and fix the stack size first before tuning registers. Also the ido-5.3 variant (score 8694) was not re-verified here.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033345.470573,
-  "score_before": 9515,
-  "score_after": 9515,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
- },
- {
   "function": "sphereTriangleCollide",
   "text": "Not matched. Compiled saved candidate c0eb552cba0fb727422c this session: score 6297 (211-212 differing rows). Frame: target 0x98 vs ours 0xa0. Target saves $fs0 (sdc1 $f20,0x18($sp)) and does mtc1 $a3,$f20 so arg3 lives in callee-saved $f20 across the calls, while ours spills arg3 via sw $a2 and saves ra at 0x1c. The m2c draft's extra macros (M2C_FIELD, do{}while(0)) and the sp5C M2C_UNK misuse add noise; a clean rewrite with sp5C as f32/s32[3] arrays and local copy of arg3 (f32 limit3 = arg3, tried earlier at 6442, worse) is the open direction. Next step: rewrite from scratch with clean local names, make arg3 a float local declared before the sp arrays, and check the frame size (0x98) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -80013,14 +79947,6 @@
   "created_at": 1797041277.2289019,
   "score_before": 5656,
   "score_after": 5656
- },
- {
-  "function": "func_8021F6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile. Start from get_candidate(base=\"saved_best\") (score 9515, compiles), not the m2c draft (__repair_cmd and narrow-temp artifacts). Target frame is 0x38 and the candidate's is 0x98. Next step: remove the dead s16/s32 temps, then keep arg0/arg2/arg3 in s-regs or spilled at 0x38/0x40/0x44 as the target does. ido-5.3 scored 8694 on an earlier source.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041282.899932,
-  "score_before": 9515,
-  "score_after": 9515
  },
  {
   "function": "sphereTriangleCollide",
@@ -100284,15 +100210,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d7f97892471b5e1df421e040264130d5338a21a54f9e2eb2949f6333c82292"
  },
  {
-  "function": "func_8021F6F8",
-  "text": "Compiled once (rev 65f64ffd77076a24dd74, a partial stub covering only the first branches, 12 of 279 target insns, score 27530). No match. The m2c draft (rev e5675beac94d2c890635) is not a usable base: it has __repair_cmd/narrow-temp artifacts. Target has a 0x38 frame with sw $ra/$a0/$a2/$a3 spills and 279 insns, so this needs a full rewrite from get_assembly. Next step: write the full control flow (the 0x1F... loop over the display-list writes, with the func_802233EC call under the 0x8000 flag test) from the target assembly; do not tune registers until the body exists.",
-  "by": "claude-haiku-61",
-  "created_at": 1797284167.507665,
-  "score_before": 9515,
-  "score_after": 9515,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
- },
- {
   "function": "sphereTriangleCollide",
   "text": "Released early: session effort budget is nearly spent and this needs a full rewrite. Compiled once with a partial stub (rev 1a00fe3962f713b04661, 70 of 284 target insns, score 23451; not a match). Saved best 5423 is the better base. Target has a 0x98 frame, keeps arg3 in callee-saved $f20 (sdc1 $f20,0x18($sp); mtc1 $a3,$f20), and has about 45 lwc1 reloads from 0xb4+ offsets, so the locals are much larger than the stub's. Next step: start from get_candidate(base=\"saved_best\") and fix the frame size and the $f20 arg3 handling before adding control flow; do not tune registers on the stub.",
   "by": "claude-haiku-61",
@@ -108027,14 +107944,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d7f97892471b5e1df421e040264130d5338a21a54f9e2eb2949f6333c82292"
  },
  {
-  "function": "func_8021F6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by this agent; no compile this claim. Read the handoff only. The m2c draft is a display-list writer (1116 bytes, 279 target insns, frame 0x38) and does not compile as written (`gDisplayListPtr` is declared void* but used as a Gfx pointer; `temp_v0` and `__repair_cmd` artifacts). Start from get_assembly and rewrite the whole body, using `Gfx` words via gRawWords-style writes, before tuning anything. The earlier stub scored 27530 and is not a base.",
-  "by": "claude-haiku-61",
-  "created_at": 1797390524.778587,
-  "score_before": 9365,
-  "score_after": 9365
- },
- {
   "function": "sphereTriangleCollide",
   "text": "Compiled once this claim (rev 593fb198dce09a5e90f0, score 21388, worse than saved best 5423, not a match). The candidate is a stub: 89 of 284 target insns. The target's frame is 0x98, with arg3 kept in callee-saved $f20 (sdc1 $f20,0x18($sp); mtc1 $a3,$f20) and about 42 lwc1 reloads from 0xb4..0xc8($sp), so the locals are a large f32 region. The m2c draft is not valid C as shipped (`unset_f0` is read but never assigned, `(&var_fs0)[0]` is a bogus cast, and there is a stray do/while). Do not start from the draft. Start from saved_best (5423). Next step: rebuild the body as a full rewrite, using one f32 local array that covers offsets 0x6c..0xc8 for the three-vector cross product and the point-in-plane tests, then compile once and check the frame size before tuning registers.",
   "by": "claude-haiku-61",
@@ -112556,14 +112465,6 @@
   "score_before": 5656,
   "score_after": 5026,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d7f97892471b5e1df421e040264130d5338a21a54f9e2eb2949f6333c82292"
- },
- {
-  "function": "func_8021F6F8",
-  "text": "Not matched. Compiled one rewrite (rev 0d7e38e0d144eb3b210c): it failed with syntax errors because it dropped the M2C_FIELD macro preamble from the m2c draft, and it used an undefined gfx_emit helper. The m2c draft (rev e5675beac94d2c890635) is not a usable base: it has __repair_cmd/__repair_narrow_temp artifacts and a do{}while(0) wrapper. Target is a 279-insn display-list writer with a 0x38 frame and float-to-s16 math. Next step: keep the M2C preamble, replace gfx_emit with explicit u32 stores through gDisplayListPtr, and start from the ido-5.3 closer attempt (score 8694, via try_compiler) to fix the frame and spill layout first.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405993.021272,
-  "score_before": 9365,
-  "score_after": 9365
  },
  {
   "function": "sphereTriangleCollide",
@@ -119363,15 +119264,6 @@
   "score_before": 2562,
   "score_after": 1915,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8e814de107a312bdf6b6be08d61a2464c1028366318a948cf93787df4e8311c8"
- },
- {
-  "function": "func_8021F6F8",
-  "text": "Profile probe: this saved C scores 8235 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 9365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748981.261882,
-  "score_before": 9365,
-  "score_after": 8235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
  },
  {
   "function": "updatePauseMenu",
@@ -130651,15 +130543,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:8e814de107a312bdf6b6be08d61a2464c1028366318a948cf93787df4e8311c8"
  },
  {
-  "function": "func_8021F6F8",
-  "text": "Profile probe: this saved C scores 8235 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 9365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798015111.3002508,
-  "score_before": 9365,
-  "score_after": 8235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
- },
- {
   "function": "processHitList",
   "text": "Profile probe: this saved C scores 3551 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 4965 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -131132,15 +131015,6 @@
   "score_before": 2562,
   "score_after": 1915,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:8e814de107a312bdf6b6be08d61a2464c1028366318a948cf93787df4e8311c8"
- },
- {
-  "function": "func_8021F6F8",
-  "text": "Profile probe: the attempt kept under another profile scores 8235 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), the saved C scores 9365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798133855.7516348,
-  "score_before": 9365,
-  "score_after": 8235,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
  },
  {
   "function": "__osDevMgrMain",
@@ -134056,5 +133930,131 @@
   "created_at": 1798170674.057038,
   "score_before": 16840,
   "score_after": 16840
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session. The saved machine draft fails to compile with \"Unacceptable operand of &\" at `temp_v1 = D_80274348 & 0xFFF;` and at `!(D_80274348 & 0x04000000)`: D_80274348 is declared `extern s32` but the compiler rejects `&` on it, which suggests the shared header declares it differently (check get_context for a conflicting declaration, or a macro shadowing the name). Also temp_t6/temp_t9 have a stray space in their declarations (harmless). Next step: confirm the header declaration of D_80274348, fix the `&` error, then compile and compare the rest of the body (the 0xE7000000/0xFC1197FF/0xBA001301 display-list writes and the 0xB4/0xB3 gSP writes are the main structure).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658042.921144,
+  "score_before": 9914,
+  "score_after": 9914
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context budget nearly used). The saved draft does not compile: `&D_80274348` style operands fail with \"Unacceptable operand of &\" (D_80274348 declared s32 in the draft, but the header may declare it differently); check get_context. Closer ido-5.3 attempt scores 8694 (not exact). Next step: fix the D_80274348 declaration and the __repair_cmd casts, then compile and diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795436.04525,
+  "score_before": 9515,
+  "score_after": 9515
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; stopping on low effort budget. Saved draft does not compile: \"Unacceptable operand of &\" at `D_80274348 & 0xFFF` and `!(D_80274348 & 0x04000000)`. D_80274348 is declared as a plain extern s32 in the draft. Next step: check get_context for its declaration, make it a plain u32/s32 object defined by the header, and compile once. The ido-5.3 variant (score 8694) is the closer profile to try first via try_compiler. The 0x2C pointer-table lookup, the D_80273B90 display-list writes (gRawWords-style, 0xE7/0xFC/0xBA/0xE4/0xB4/0xB3 words) and the float clamps (+4294967296.0f for unsigned u16 fields) are unverified against the assembly.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820603.2626162,
+  "score_before": 9515,
+  "score_after": 9515
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "Fixed the compile error: `temp_v1 = (s32) ((u32) D_80274348 & 0xFFF);` (the bare `D_80274348 & 0xFFF` was rejected as \"Unacceptable operand of &\"). Still unresolved: the `!(D_80274348 & 0x04000000)` operand at the 0x8000 check probably needs the same `(u32)` cast. The current candidate (rev 72fbb2868841ce90c296) compiles and scores 9515 (65.8%). Remaining diffs: frame 0x98 vs target 0x38 (the m2c draft keeps many sp slots, sp18/sp24-28 plus the Gfx pointer chain), the loop test order (target computes `subu $t1,$a1,$a0` and `subu $a0,$a3,$a2` into fresh registers, ours reuses arg regs), D_8024E710 loaded through $t9 in target, and float conversion of u16 fields (target uses lwc1/cvt-style sequence, ours uses the `lui $at,0x4f80` unsigned-to-float fixup earlier). Closer ido-5.3 attempt recorded at 8694 (not exact). Next step: rewrite the top of the function so the u16 fields are read as local u16 temps with the unsigned-float fixup written explicitly, then fix the `(u32)` casts on D_80274348 in the 0x8000 test and compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848581.9315891,
+  "score_before": 9519,
+  "score_after": 9515,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by me: stopping at the session context budget, no compile. Saved best 9515 (rev 72fbb2868841ce90c296 compiles). The draft has __repair_cmd and narrow-temp artifacts. Ido-5.3 scores 8694 on the same source. Target frame 0x38 vs ours 0x98. Next step: start from rev 72fbb2868841ce90c296, cast D_80274348 as (u32) before the & (fixes the \"Unacceptable operand of &\" errors on the 0xFFF and 0x04000000 checks), then fix the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864461.315565,
+  "score_before": 9515,
+  "score_after": 9515
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth (low effort budget); no compile this claim. Reviewed the handoff only. The current draft (rev 73cebc891777) still has the two compile errors the handoff notes: `temp_v1 = D_80274348 & 0xFFF;` and `!(D_80274348 & 0x04000000)` need `(u32)` casts on D_80274348 (the saved-best rev 72fbb2868841ce90c296 compiles at 9515). Frame 0x98 vs target 0x38 is the main structural gap: the sp24..sp2A s16 spill block and sp18 are probably over-allocated. Next step: start from saved-best 72fbb2868841, cast D_80274348 to u32 in both places, then delete the unused sp spills and retest the frame size. Untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875942.811317,
+  "score_before": 9515,
+  "score_after": 9515
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used; no compile). Start from get_candidate(base=\"saved_best\") (rev 72fbb2868841ce90c296, score 9515, compiles), not the m2c draft (__repair_cmd and narrow-temp artifacts; needs (u32) casts on D_80274348 before the &0xFFF and &0x04000000 tests). ido-5.3 scores 8694 on the same source. Target frame 0x38 vs ours 0x98. Next step: from the saved best, remove the extra s16 locals so the frame shrinks toward 0x38, then judge under ido-5.3 with try_compiler.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013214.734696,
+  "score_before": 9515,
+  "score_after": 9515
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "Stalled at score 9515 (65.8% match, 221 differing rows). Current compiling revision 78a99145d1c90d6d5bbe ((u32) cast on gDisplayStateFlags; no effect). Main structural problem: the target frame is 0x38 bytes, candidate 0x98, because the m2c draft keeps many dead s16/s32 temps and __repair_cmd/narrow-temp artifacts that spill to the stack. Target also keeps arg0/arg2/arg3 spilled at 0x38/0x40/0x44. Next step: rewrite from scratch with only the live locals (sp18, sp24-sp2A for the func_802233EC call, and the 3 temps the display-list writes need), drop the __repair_cmd hack for plain M2C_FIELD stores, and fix the stack size first before tuning registers. Also the ido-5.3 variant (score 8694) was not re-verified here.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033345.470573,
+  "score_before": 9515,
+  "score_after": 9515,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, no compile. Start from get_candidate(base=\"saved_best\") (score 9515, compiles), not the m2c draft (__repair_cmd and narrow-temp artifacts). Target frame is 0x38 and the candidate's is 0x98. Next step: remove the dead s16/s32 temps, then keep arg0/arg2/arg3 in s-regs or spilled at 0x38/0x40/0x44 as the target does. ido-5.3 scored 8694 on an earlier source.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041282.899932,
+  "score_before": 9515,
+  "score_after": 9515
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "Compiled once (rev 65f64ffd77076a24dd74, a partial stub covering only the first branches, 12 of 279 target insns, score 27530). No match. The m2c draft (rev e5675beac94d2c890635) is not a usable base: it has __repair_cmd/narrow-temp artifacts. Target has a 0x38 frame with sw $ra/$a0/$a2/$a3 spills and 279 insns, so this needs a full rewrite from get_assembly. Next step: write the full control flow (the 0x1F... loop over the display-list writes, with the func_802233EC call under the 0x8000 flag test) from the target assembly; do not tune registers until the body exists.",
+  "by": "claude-haiku-61",
+  "created_at": 1797284167.507665,
+  "score_before": 9515,
+  "score_after": 9515,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by this agent; no compile this claim. Read the handoff only. The m2c draft is a display-list writer (1116 bytes, 279 target insns, frame 0x38) and does not compile as written (`gDisplayListPtr` is declared void* but used as a Gfx pointer; `temp_v0` and `__repair_cmd` artifacts). Start from get_assembly and rewrite the whole body, using `Gfx` words via gRawWords-style writes, before tuning anything. The earlier stub scored 27530 and is not a base.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390524.778587,
+  "score_before": 9365,
+  "score_after": 9365
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "Not matched. Compiled one rewrite (rev 0d7e38e0d144eb3b210c): it failed with syntax errors because it dropped the M2C_FIELD macro preamble from the m2c draft, and it used an undefined gfx_emit helper. The m2c draft (rev e5675beac94d2c890635) is not a usable base: it has __repair_cmd/__repair_narrow_temp artifacts and a do{}while(0) wrapper. Target is a 279-insn display-list writer with a 0x38 frame and float-to-s16 math. Next step: keep the M2C preamble, replace gfx_emit with explicit u32 stores through gDisplayListPtr, and start from the ido-5.3 closer attempt (score 8694, via try_compiler) to fix the frame and spill layout first.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405993.021272,
+  "score_before": 9365,
+  "score_after": 9365
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "Profile probe: this saved C scores 8235 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 9365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748981.261882,
+  "score_before": 9365,
+  "score_after": 8235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "Profile probe: this saved C scores 8235 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 9365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015111.3002508,
+  "score_before": 9365,
+  "score_after": 8235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
+ },
+ {
+  "function": "func_8021F6F8",
+  "text": "Profile probe: the attempt kept under another profile scores 8235 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), the saved C scores 9365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798133855.7516348,
+  "score_before": 9365,
+  "score_after": 8235,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
  }
 ]
