@@ -18,7 +18,7 @@ void setSubStateEnabled(s32, u8);
 void setTableEntryByte(s32, s16, u8);
 void setTableEntryPair(s32, s16, s16, s16);
 void debugPrintf();
-void func_802909F4();
+void handleStageEvent();
 void setObjTotalDuration(s32, f32, s32);
 void setPartActive(s32, f32, u8);
 extern char D_80328C1C[];
@@ -152,7 +152,7 @@ s32 runScriptCommand(Seq *seq, Cmd *cmd) {
             obj = (void *) (slotBase + 0x78);
             switch (getObjStateS16(obj)) {
             case 1:
-                func_802909F4(obj, slotBase, cmd->a.i);
+                handleStageEvent(obj, slotBase, cmd->a.i);
                 break;
             case 2:
                 veh->vt->fn((void *) (veh->vt->adj + (s32) veh), slotBase, cmd->a.i);

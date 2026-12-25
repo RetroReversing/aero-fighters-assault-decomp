@@ -17,7 +17,7 @@ void uvGfxStateSetFlags(s32);
 void math_mtx4Ortho(Mat *, f32, f32, f32, f32);
 s32 getAuxSlot(u8 *, s32);
 s32 getObjectSlot(u8 *, s32);
-void func_802B70F0(s32, Mat *, Mat *, f32 *, s32, s32, s32, s32, s32, u8);
+void drawRadarBlip(s32, Mat *, Mat *, f32 *, s32, s32, s32, s32, s32, u8);
 extern u8 *gVehicleManager;
 
 /* Draws the mission radar: sets up an ortho view over the HUD corner, then for the vehicle's current state draws a blip for each active record in radar that lies within range. */ void drawMissionRadar(Self *radar) {
@@ -54,7 +54,7 @@ extern u8 *gVehicleManager;
                 blipMtx.m[3][0] = radar->recs[i].x;
                 blipMtx.m[3][1] = radar->recs[i].y;
                 blipMtx.m[3][2] = radar->recs[i].z;
-                func_802B70F0(auxSlot, &vehMtx, &blipMtx, &heading, 0xC0, 0, 0xC0, 0, 0, flag);
+                drawRadarBlip(auxSlot, &vehMtx, &blipMtx, &heading, 0xC0, 0, 0xC0, 0, 0, flag);
             }
 continue; }  } while (++i < radar->count); }
     }

@@ -6,7 +6,7 @@ s32 gfxMatrixHandleCreate(s32);
 s32 uvGfxStatePop();
 s32 uvGfxStateSetFlags(s32);
 s32 uvGfxStateClearFlags(s32);
-s32 func_8022D794(u16 *);
+s32 drawSpriteObj(u16 *);
 s32 drawModelLodParts(u16 *, void *, u8, s32);
 s32 drawModelRotated(u16 *, void *, u8, s32, f32, f32);
 
@@ -103,7 +103,7 @@ block_17:
                 uvGfxStatePush();
                 uvGfxStateSetFlags(0x04E20FFF);
                 uvGfxStateClearFlags(0x99140000);
-                func_8022D794(entry->unk14);
+                drawSpriteObj(entry->unk14);
                 uvGfxStatePop();
                 break;
             case 4: {

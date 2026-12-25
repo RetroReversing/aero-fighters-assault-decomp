@@ -1,105 +1,108 @@
-void animQueueBegin(s32);
+typedef struct Vehicle {
+    u8 pad0[0x14];
+    s32 kind;           /* 0x14 */
+    s32 state;          /* 0x18 */
+    u8 pad1C[0xC4];
+    struct Vehicle *target; /* 0xE0 */
+    u8 padE4[0xB7];
+    u8 defeated;        /* 0x19B */
+} Vehicle;
+
+typedef struct VehicleManager {
+    u8 pad0[0x8F4];
+    u8 animQueue[0x65F8];   /* 0x8F4 */
+    Vehicle *wingmen[4];    /* 0x6EEC */
+    u8 wingmanCount;        /* 0x6EFC */
+    u8 pad6EFD[0x97];
+    Vehicle *enemies[9];    /* 0x6F94 */
+    u8 enemyCount;          /* 0x6FB8 */
+} VehicleManager;
+
+void animQueueBegin(void *);
 void queueAnimClip(void *, s32, f32, f32);
-void animQueueEnd(s32);
-u8 getVehicleActive(void *);
-s32 getVehicleState(void *);
-void *getObjectSlot(void *, s32);
-s32 isVehicleFlagClear(s32);
+void animQueueEnd(void *);
+u8 getVehicleActive(Vehicle *);
+u8 isVehicleFlagClear(Vehicle *);
+s32 getVehicleState(Vehicle *);
+Vehicle *getObjectSlot(VehicleManager *, s32);
 extern u8 D_8032B714;
 extern u8 D_8032B718;
 extern u8 D_8032B71C;
 extern u8 D_8032B720;
-extern u8 *gVehicleManager;
+extern VehicleManager *gVehicleManager;
 
-s32 func_80319AA8(u8 *arg0) {
-    s32 temp_v1;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s3;
-    s32 var_s5;
-    void *temp_a0;
-    void *temp_a0_2;
+s32 func_80319AA8(Vehicle *arg0) {
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 n;
+    s32 o;
+    Vehicle *enemy;
 
-    if ((*(s32 *)(arg0 + 0x14) == 1) || (*(s32 *)(arg0 + 0x14) == 3)) {
+    if ((arg0->kind == 1) || (arg0->kind == 3)) {
         return 0;
     }
-    if (*(u8 *)(arg0 + 0x19B) != 0) {
+    if (arg0->defeated != 0) {
         return 0;
     }
-    var_s3 = 0;
-    var_s5 = 0;
-    if ((s32)*(u8 *)(gVehicleManager + 0x6EFC) > 0) {
-        for (;;) {
-            temp_a0 = *(void **)(gVehicleManager + var_s3 + 0x6EEC);
-            if (temp_a0 != NULL && getVehicleActive(temp_a0) != 0 && isVehicleFlagClear(*(s32 *)(gVehicleManager + var_s3 + 0x6EEC)) != 0) {
-                var_s1 = 0;
-                var_s0 = 0;
-                while (var_s1 < (s32)*(u8 *)(gVehicleManager + 0x6FB8)) {
-                    temp_a0_2 = *(void **)(gVehicleManager + var_s0 + 0x6F94);
-                    if ((s32)temp_a0_2 == *(s32 *)(arg0 + 0xE0)) {
-                        if ((temp_a0_2 != NULL) && (getVehicleActive(temp_a0_2) != 0))
-    {
-      temp_v1 = *(s32 *)(*(u8 **)(gVehicleManager + var_s3 + 0x6EEC) + 0x18);
-      if (isVehicleFlagClear(*(s32 *)(gVehicleManager + var_s0 + 0x6F94)) != 0)
-      {
-                            if (getVehicleState(getObjectSlot(gVehicleManager, 1)) != temp_v1) {
-                                switch (temp_v1) {
-                                case 3:
-                                    if (D_8032B714 == 0) {
-                                        animQueueBegin((s32)(gVehicleManager + 0x8F4));
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0x80, 0.05f, 1.0f);
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0xB2, 0.05f, 1.0f);
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0x92, 0.05f, 1.0f);
-                                        animQueueEnd((s32)(gVehicleManager + 0x8F4));
-                                        D_8032B714 = 1;
-                                    }
-                                    return 1;
-                                case 2:
-                                    if (D_8032B718 == 0) {
-                                        animQueueBegin((s32)(gVehicleManager + 0x8F4));
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0xB7, 0.05f, 1.0f);
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0xB5, 0.05f, 1.0f);
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0x92, 0.05f, 1.0f);
-                                        animQueueEnd((s32)(gVehicleManager + 0x8F4));
-                                        D_8032B718 = 1;
-                                    }
-                                    return 1;
-                                case 1:
-                                    if (D_8032B71C == 0) {
-                                        animQueueBegin((s32)(gVehicleManager + 0x8F4));
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0x82, 0.05f, 1.0f);
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0xB4, 0.05f, 1.0f);
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0x92, 0.05f, 1.0f);
-                                        animQueueEnd((s32)(gVehicleManager + 0x8F4));
-                                        D_8032B71C = 1;
-                                    }
-                                    return 1;
-                                case 4:
-                                    if (D_8032B720 == 0) {
-                                        animQueueBegin((s32)(gVehicleManager + 0x8F4));
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0x78, 0.05f, 1.0f);
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0xB1, 0.05f, 1.0f);
-                                        queueAnimClip(gVehicleManager + 0x8F4, 0x92, 0.05f, 1.0f);
-                                        animQueueEnd((s32)(gVehicleManager + 0x8F4));
-                                        D_8032B720 = 1;
-                                    }
-                                    return 1;
-                                default:
-                                    return 1;
-                                case 0:
-                                    return 1;
-                                }
-                            }
-                              }
-    }
-                    }
-                    var_s1 += 1;
-                    var_s0 += 4;
+    for (i = 0, o = 0; i < gVehicleManager->wingmanCount; i++, o += 4) {
+        if (((*(Vehicle **) ((u8 *) gVehicleManager + o + 0x6EEC)) != NULL) && (getVehicleActive((*(Vehicle **) ((u8 *) gVehicleManager + o + 0x6EEC))) != 0) && (isVehicleFlagClear((*(Vehicle **) ((u8 *) gVehicleManager + o + 0x6EEC))) != 0)) {
+            for (j = 0, k = 0; j < (n = gVehicleManager->enemyCount); j++, k += 4) {
+                enemy = (*(Vehicle **) ((u8 *) gVehicleManager + k + 0x6F94));
+                if (enemy != arg0->target) {
+                    continue;
                 }
-            }
-            var_s3 += 4;
-            if ((var_s3 >> 2) >= (s32)*(u8 *)(gVehicleManager + 0x6EFC)) {
-                return 1;
+                if ((enemy != NULL) && (getVehicleActive(enemy) != 0) && (isVehicleFlagClear((*(Vehicle **) ((u8 *) gVehicleManager + k + 0x6F94))) != 0) &&
+                    (getVehicleState(getObjectSlot(gVehicleManager, 1)) != (n = (*(Vehicle **) ((u8 *) gVehicleManager + o + 0x6EEC))->state))) {
+                    switch (n) {
+                    case 3:
+                        if (D_8032B714 == 0) {
+                            animQueueBegin(gVehicleManager->animQueue);
+                            queueAnimClip(gVehicleManager->animQueue, 0x80, 0.05f, 1.0f);
+                            queueAnimClip(gVehicleManager->animQueue, 0xB2, 0.05f, 1.0f);
+                            queueAnimClip(gVehicleManager->animQueue, 0x92, 0.05f, 1.0f);
+                            animQueueEnd(gVehicleManager->animQueue);
+                            D_8032B714 = 1;
+                            return 1;
+                        }
+                        break;
+                    case 2:
+                        if (D_8032B718 == 0) {
+                            animQueueBegin(gVehicleManager->animQueue);
+                            queueAnimClip(gVehicleManager->animQueue, 0xB7, 0.05f, 1.0f);
+                            queueAnimClip(gVehicleManager->animQueue, 0xB5, 0.05f, 1.0f);
+                            queueAnimClip(gVehicleManager->animQueue, 0x92, 0.05f, 1.0f);
+                            animQueueEnd(gVehicleManager->animQueue);
+                            D_8032B718 = 1;
+                            return 1;
+                        }
+                        break;
+                    case 1:
+                        if (D_8032B71C == 0) {
+                            animQueueBegin(gVehicleManager->animQueue);
+                            queueAnimClip(gVehicleManager->animQueue, 0x82, 0.05f, 1.0f);
+                            queueAnimClip(gVehicleManager->animQueue, 0xB4, 0.05f, 1.0f);
+                            queueAnimClip(gVehicleManager->animQueue, 0x92, 0.05f, 1.0f);
+                            animQueueEnd(gVehicleManager->animQueue);
+                            D_8032B71C = 1;
+                            return 1;
+                        }
+                        break;
+                    case 4:
+                        if (D_8032B720 == 0) {
+                            animQueueBegin(gVehicleManager->animQueue);
+                            queueAnimClip(gVehicleManager->animQueue, 0x78, 0.05f, 1.0f);
+                            queueAnimClip(gVehicleManager->animQueue, 0xB1, 0.05f, 1.0f);
+                            queueAnimClip(gVehicleManager->animQueue, 0x92, 0.05f, 1.0f);
+                            animQueueEnd(gVehicleManager->animQueue);
+                            D_8032B720 = 1;
+                        }
+                        break;
+                    case 5:
+                        break;
+                    }
+                    return 1;
+                }
             }
         }
     }

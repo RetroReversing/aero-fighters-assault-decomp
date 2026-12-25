@@ -28,7 +28,7 @@ void emitDrawRecordDl(GfxState *);
 void emitLightsToDisplayList(void);
 void setChanTextureScale(s32, s32);
 void debugPrintf(char *, ...);
-void func_80233748(s32);
+void uvTxtDraw(s32);
 
 /* Emits the RDP commands that move the display list from the last drawn render state to the requested GfxState: lights, geometry mode, texture, combiner mode and scroll offsets. */ void emitGfxStateDl(GfxState *state) {
     u32 set;
@@ -137,7 +137,7 @@ void func_80233748(s32);
             if (texIndex >= 0xFFE) {
                 gRawWords(gDisplayListPtr++, 0x06000000, (unsigned int)&gStaticRdpDrawStateDl);
             } else {
-                func_80233748(texIndex);
+                uvTxtDraw(texIndex);
                 D_80273BA8[gActiveDrawBuf]++;
             }
         }

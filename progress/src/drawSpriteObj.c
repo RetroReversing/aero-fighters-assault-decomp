@@ -56,7 +56,7 @@ extern s32 gPendingListCount;
 extern s16 **gPendingRecordList;
 extern f32 kDegToRad;
 
-void func_8022D794(SpriteObj *obj) {
+/* Draws one sprite object: runs its begin/end hooks, picks the texture (by sequence or texture id), builds the quad corners (rotated or axis-aligned, with optional flips), and appends the vertices and polygon to the display list. */ void drawSpriteObj(SpriteObj *obj) {
     s32 id;
     u16 s0, t0, s1, t1, s2, t2, s3, t3;
     u16 tmp;

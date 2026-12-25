@@ -33,7 +33,7 @@ void uploadModelMtx(s32); /* matched callee */
 M2C_UNK drawVisibleCameraEntities(void *, M2C_UNK);             /* extern */
 M2C_UNK drawCameraEntities(void *);                      /* extern */
 M2C_UNK func_8021D44C(s32, u16);                    /* extern */
-s32 func_8021D9E0(s32, u16);                        /* extern */
+s32 uvEnvDraw(s32, u16);                        /* extern */
 M2C_UNK updateBillsForChan(void *);                      /* extern */
 M2C_UNK queueTerraTilesForView(void *, u8);                  /* extern */
 extern s32 chanRecords;
@@ -117,7 +117,7 @@ void func_80205FA0(s32 arg0) {
         gDisplayListPtr = temp_v0_6 + 8;
         M2C_FIELD(temp_v0_6, s32 *, 4) = 0xFFFF;
         M2C_FIELD(temp_v0_6, s32 *, 0) = 0xBC001C04;
-        sp74[0] = func_8021D9E0(arg0, M2C_FIELD(temp_s0, u16 *, 2));
+        sp74[0] = uvEnvDraw(arg0, M2C_FIELD(temp_s0, u16 *, 2));
         if (!(M2C_FIELD(temp_s0, u8 *, 0) & 8)) {
             temp_v0_7 = gDisplayListPtr;
             gDisplayListPtr = temp_v0_7 + 8;

@@ -26,7 +26,7 @@ M2C_UNK mtxCopy(f32 *, s32);                  /* extern */
 M2C_UNK uvSprtDraw(s32);                         /* extern */
 M2C_UNK applySpriteProps(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 s32 getObjectSlot(void *, M2C_UNK);                 /* extern */
-M2C_UNK func_802B70F0(void *, M2C_UNK *, M2C_UNK *, f32 *, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawRadarBlip(void *, M2C_UNK *, M2C_UNK *, f32 *, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK projectTargetIcon(void *, s32, s32, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 f32 getVehicleAltitude(void *);                          /* extern */
 s32 getVehicleActive(void *);                          /* extern */
@@ -189,7 +189,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                 temp_a3_2 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), M2C_UNK **, 0x6F00);
                 temp_a2_2 = M2C_FIELD(temp_a3_2, M2C_UNK **, 0x1A0);
                 M2C_FIELD(temp_a2_2, M2C_UNK (**)(void *, M2C_UNK *, void *, void *), 0x64)(M2C_FIELD(temp_a2_2, s16 *, 0x60) + temp_a3_2, &sp160, temp_a2_2, temp_a3_2);
-                func_802B70F0(arg0, sp120, &sp160, &sp118, 0x28, 0x80, 0xC0, 0, 1, 1);
+                drawRadarBlip(arg0, sp120, &sp160, &sp118, 0x28, 0x80, 0xC0, 0, 1, 1);
             }
         }
         var_s3 = 0;
@@ -214,7 +214,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                         temp_a3_4 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + (var_s3 * 4)), M2C_UNK **, 0x6EEC);
                         temp_a2_3 = M2C_FIELD(temp_a3_4, M2C_UNK **, 0x1A0);
                         M2C_FIELD(temp_a2_3, M2C_UNK (**)(void *, M2C_UNK *, void *, void *), 0x64)(M2C_FIELD(temp_a2_3, s16 *, 0x60) + temp_a3_4, &sp160, temp_a2_3, temp_a3_4);
-                        func_802B70F0(arg0, sp120, &sp160, &sp118, 0, 0, 0xFF, 0, 0, var_s1);
+                        drawRadarBlip(arg0, sp120, &sp160, &sp118, 0, 0, 0xFF, 0, 0, var_s1);
                     }
                 }
                 var_s3 += 1;
@@ -231,7 +231,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                     temp_a3_6 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), M2C_UNK **, 0x6FBC);
                     temp_a2_4 = M2C_FIELD(temp_a3_6, M2C_UNK **, 0x1A0);
                     M2C_FIELD(temp_a2_4, M2C_UNK (**)(void *, M2C_UNK *, void *, void *), 0x64)(M2C_FIELD(temp_a2_4, s16 *, 0x60) + temp_a3_6, &sp160, temp_a2_4, temp_a3_6);
-                    func_802B70F0(arg0, sp120, &sp160, &sp118, 0xF8, 0x58, 0x58, 0, 1, 1);
+                    drawRadarBlip(arg0, sp120, &sp160, &sp118, 0xF8, 0x58, 0x58, 0, 1, 1);
                 }
             }
         }
@@ -261,7 +261,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                         temp_a3_8 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94);
                         temp_a2_5 = M2C_FIELD(temp_a3_8, M2C_UNK **, 0x1A0);
                         M2C_FIELD(temp_a2_5, M2C_UNK (**)(void *, M2C_UNK *, void *, void *), 0x64)(M2C_FIELD(temp_a2_5, s16 *, 0x60) + temp_a3_8, &sp160, temp_a2_5, temp_a3_8);
-                        func_802B70F0(arg0, sp120, &sp160, &sp118, 0xFF, 0, 0, (s32) M2C_FIELD(arg0, u8 *, 0x74), 0, var_s1_2_c);
+                        drawRadarBlip(arg0, sp120, &sp160, &sp118, 0xFF, 0, 0, (s32) M2C_FIELD(arg0, u8 *, 0x74), 0, var_s1_2_c);
                     }
                 }
                 var_s3 += 1;
@@ -285,7 +285,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                     temp_a3_10 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_3), M2C_UNK **, 0x7050);
                     temp_a2_6 = M2C_FIELD(temp_a3_10, M2C_UNK **, 0x1A0);
                     M2C_FIELD(temp_a2_6, M2C_UNK (**)(void *, M2C_UNK *, void *, void *), 0x64)(M2C_FIELD(temp_a2_6, s16 *, 0x60) + temp_a3_10, &sp160, temp_a2_6, temp_a3_10);
-                    func_802B70F0(arg0, sp120, &sp160, &sp118, 0xC0, 0, 0xC0, 0, 0, var_s1_3);
+                    drawRadarBlip(arg0, sp120, &sp160, &sp118, 0xC0, 0, 0xC0, 0, 0, var_s1_3);
                 }
             }
             var_s0_3 += 4;
@@ -318,7 +318,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                         temp_a2_8 = M2C_FIELD(temp_v0_3, M2C_UNK **, 0x37FC);
                         M2C_FIELD(temp_a2_8, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_a2_8, s16 *, 0x60) + temp_v0_3 + 0x365C, &sp160, temp_a2_8);
                         sp118 = getVehicleHeading(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x4E3C);
-                        func_802B70F0(arg0, sp120, &sp160, &sp118, 0xC0, 0, 0xC0, 0, 1, var_s1_4);
+                        drawRadarBlip(arg0, sp120, &sp160, &sp118, 0xC0, 0, 0xC0, 0, 1, var_s1_4);
                     }
                 }
             }
@@ -344,7 +344,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                         temp_a2_10 = M2C_FIELD(temp_v0_6, M2C_UNK **, 0x4FDC);
                         M2C_FIELD(temp_a2_10, M2C_UNK (**)(void *, M2C_UNK *, void *), 0x64)(M2C_FIELD(temp_a2_10, s16 *, 0x60) + temp_v0_6 + 0x4E3C, &sp160, temp_a2_10);
                         sp118 = getVehicleHeading(M2C_FIELD(arg0, M2C_UNK **, 0) + 0x365C);
-                        func_802B70F0(arg0, sp120, &sp160, &sp118, 0xC0, 0, 0xC0, 0, 1, var_s1_5);
+                        drawRadarBlip(arg0, sp120, &sp160, &sp118, 0xC0, 0, 0xC0, 0, 1, var_s1_5);
                     }
                 }
             }

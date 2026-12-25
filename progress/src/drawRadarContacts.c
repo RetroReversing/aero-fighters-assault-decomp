@@ -17,7 +17,7 @@ void uvSprtDraw(s32);
 void applySpriteProps(s32, ...);
 f32 absFloat(f32);
 void projectPointByMtx(Mtx4 *, f32 *, f32 *, f32 *, f32, f32, f32);
-void func_802B459C(s32, s32, s32, s32, s32, s32, s32, s32);
+void drawThickLine(s32, s32, s32, s32, s32, s32, s32, s32);
 void projectTimedNodePoint(Radar *, f32, Mtx4 *, f32 *, f32 *);
 void mtxGetPosAndAngles(Mtx4 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 f32 calcAngularDistance(Mtx4 *, Mtx4 *);
@@ -216,9 +216,9 @@ D_803267FC = D_80326800 = 0;
         scopeX = cx * F(144.0) + F(144.0);
         scopeY = cy * F(104.0) + F(104.0);
         if (behindFlag) {
-            func_802B459C(0x130 - blipX, blipY, scopeX + 0x10, scopeY, 0xFF, 0, 0x14, 0x91);
+            drawThickLine(0x130 - blipX, blipY, scopeX + 0x10, scopeY, 0xFF, 0, 0x14, 0x91);
         } else {
-            func_802B459C(blipX + 0x10, blipY + 0x10, scopeX + 0x10, scopeY, 0, 0xFF, 0x14, 0x91);
+            drawThickLine(blipX + 0x10, blipY + 0x10, scopeX + 0x10, scopeY, 0, 0xFF, 0x14, 0x91);
         }
         if (VERSUS(t4)) {
             if ((w2 = radar->world, v = radar->self, &w2->veh2 == v)) {
