@@ -71,19 +71,19 @@ extern u8 D_803236A4[];
 extern u8 D_803236B0[];
 extern u8 D_803236BC[];
 extern Manager *gSlotBase;
-void initCraftObject(Craft *craft) {
-    Manager *mgr;
-    Slot *slot;
+/* Sets up a newly spawned craft: loads its assets, allocates its object IDs, and configures its gun and wing parts for its model type. */ void initCraftObject(Craft *craft) {
+    Manager *manager;
+    Slot *vtSlot;
 
-    mgr = gSlotBase;
+    manager = gSlotBase;
     craft->uC = 0.0f;
     loadLevelDs(0x33);
     loadLevelDs(8);
-    func_802F9668(mgr->u10, 6);
-    processScriptById(mgr->u10, 6);
+    func_802F9668(manager->u10, 6);
+    processScriptById(manager->u10, 6);
     math_mtx4Identity(craft->mtx13C);
     craft->u308 = -1;
-    mgr->u716D = 100;
+    manager->u716D = 100;
     craft->u2A = 0;
     craft->u1A0 = 0;
     craft->u4 = 0.0f;
@@ -96,7 +96,7 @@ void initCraftObject(Craft *craft) {
     craft->id638 = allocEntityId();
     uvDobjSetFlags(craft->id638, 2);
     craft->id63C = allocEntityId();
-    craft->model = getObjModelId(mgr);
+    craft->model = getObjModelId(manager);
     uvDobjSetModel(craft->id63C, craft->model);
     uvDobjSetFlags(craft->id63C, 0);
     uvDobjGetPosm(craft->id, 1, craft->mtx418);
@@ -118,10 +118,10 @@ void initCraftObject(Craft *craft) {
         craft->partB.x = -1.525f;
         craft->partB.y = -5.796f;
         craft->partB.z = -0.694f;
-        slot = craft->partA.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partA + slot[3].delta, 0.0f);
-        slot = craft->partB.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partB + slot[3].delta, 0.0f);
+        vtSlot = craft->partA.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partA + vtSlot[3].delta, 0.0f);
+        vtSlot = craft->partB.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partB + vtSlot[3].delta, 0.0f);
         setObjShort84(&craft->gun, 3);
         setObjFloat90Init(&craft->gun, 4.0f);
         setActorSpeed(&craft->gun, 5.5f);
@@ -136,10 +136,10 @@ void initCraftObject(Craft *craft) {
         craft->partB.x = -1.525f;
         craft->partB.y = -5.796f;
         craft->partB.z = -0.694f;
-        slot = craft->partA.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partA + slot[3].delta, 0.0f);
-        slot = craft->partB.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partB + slot[3].delta, 0.0f);
+        vtSlot = craft->partA.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partA + vtSlot[3].delta, 0.0f);
+        vtSlot = craft->partB.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partB + vtSlot[3].delta, 0.0f);
         setObjShort84(&craft->gun, 3);
         setObjFloat90Init(&craft->gun, 4.0f);
         setActorSpeed(&craft->gun, 5.5f);
@@ -159,10 +159,10 @@ void initCraftObject(Craft *craft) {
         craft->partB.x = -1.245f;
         craft->partB.y = -6.387f;
         craft->partB.z = -0.365f;
-        slot = craft->partA.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partA + slot[3].delta, 0.0f);
-        slot = craft->partB.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partB + slot[3].delta, 0.0f);
+        vtSlot = craft->partA.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partA + vtSlot[3].delta, 0.0f);
+        vtSlot = craft->partB.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partB + vtSlot[3].delta, 0.0f);
         uvDobjSetModel(craft->id638, 0x8E);
         break;
     case 0x71:
@@ -177,10 +177,10 @@ void initCraftObject(Craft *craft) {
         craft->partB.x = -1.245f;
         craft->partB.y = -6.387f;
         craft->partB.z = -0.365f;
-        slot = craft->partA.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partA + slot[3].delta, 0.0f);
-        slot = craft->partB.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partB + slot[3].delta, 0.0f);
+        vtSlot = craft->partA.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partA + vtSlot[3].delta, 0.0f);
+        vtSlot = craft->partB.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partB + vtSlot[3].delta, 0.0f);
         uvDobjSetModel(craft->id638, 0x90);
         break;
     case 0x7C:
@@ -190,10 +190,10 @@ void initCraftObject(Craft *craft) {
         craft->partB.x = -0.715f;
         craft->partB.y = -6.213f;
         craft->partB.z = -0.502f;
-        slot = craft->partA.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partA + slot[3].delta, 0.0f);
-        slot = craft->partB.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partB + slot[3].delta, 0.0f);
+        vtSlot = craft->partA.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partA + vtSlot[3].delta, 0.0f);
+        vtSlot = craft->partB.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partB + vtSlot[3].delta, 0.0f);
         setObjShort84(&craft->gun, 10);
         setObjFloat90Init(&craft->gun, 4.0f);
         setActorSpeed(&craft->gun, 5.5f);
@@ -206,8 +206,8 @@ void initCraftObject(Craft *craft) {
         craft->partA.x = 0.0f;
         craft->partA.y = -3.738f;
         craft->partA.z = 0.131f;
-        slot = craft->partA.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partA + slot[3].delta, 0.0f);
+        vtSlot = craft->partA.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partA + vtSlot[3].delta, 0.0f);
         setObjShort84(&craft->gun, 11);
         setObjFloat90Init(&craft->gun, 4.0f);
         setActorSpeed(&craft->gun, 5.5f);
@@ -220,8 +220,8 @@ void initCraftObject(Craft *craft) {
         craft->partA.x = 0.0f;
         craft->partA.y = -4.46f;
         craft->partA.z = 0.0f;
-        slot = craft->partA.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partA + slot[3].delta, 0.0f);
+        vtSlot = craft->partA.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partA + vtSlot[3].delta, 0.0f);
         setObjShort84(&craft->gun, 1);
         setObjFloat90Init(&craft->gun, 4.0f);
         setActorSpeed(&craft->gun, 4.0f);
@@ -234,8 +234,8 @@ void initCraftObject(Craft *craft) {
         craft->partA.x = 0.0f;
         craft->partA.y = -4.46f;
         craft->partA.z = 0.0f;
-        slot = craft->partA.vt;
-        ((void (*)(void *, f32)) slot[3].fn)((u8 *) &craft->partA + slot[3].delta, 0.0f);
+        vtSlot = craft->partA.vt;
+        ((void (*)(void *, f32)) vtSlot[3].fn)((u8 *) &craft->partA + vtSlot[3].delta, 0.0f);
         setObjShort84(&craft->gun, 1);
         setObjFloat90Init(&craft->gun, 4.0f);
         setActorSpeed(&craft->gun, 4.0f);

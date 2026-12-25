@@ -1,340 +1,238 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK geomVtxRecAppend(); /* extern */
-M2C_UNK uvVtxSavePos();                            /* extern */
-M2C_UNK uvVtxEndPoly();                            /* extern */
-M2C_UNK uvGfxStatePush();                            /* extern */
-M2C_UNK uvGfxStatePop();                            /* extern */
-M2C_UNK gfxSetRenderMode(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK mtxCopy(M2C_UNK *, s32);              /* extern */
-M2C_UNK uvSprtDraw(s32);                         /* extern */
-M2C_UNK applySpriteProps(f32, f32, s32, M2C_UNK, s32, M2C_UNK, s32); /* extern */
-s32 getObjectSlot();         /* extern */
-s32 getVehicleActive(s32);                             /* extern */
-f32 computeHeadingDeltaToTarget(s32, s32);                        /* extern */
+typedef struct { f32 m[4][4]; } Mat;
+typedef struct { u8 *world; u8 pad4[0x24]; s32 bar; s32 pip; s32 pipEdge; u8 pad34[8]; s32 pip2; s32 pip2Edge; u8 pad44[8]; s32 dir[8]; u8 pad6C[0xC]; s32 flags; } Hud;
+void uvGfxStatePush(void);
+void uvGfxStatePop(void);
+void gfxSetRenderMode(s32);
+void mtxCopy(Mat *, void *);
+s16 geomVtxRecAppend(s32, s32, s32, s16, s32, s32, s32, s32, s32);
+void uvVtxSavePos(void);
+void uvVtxEndPoly(void);
+void uvSprtDraw(s32);
+void applySpriteProps(s32, ...);
+u8 *getObjectSlot(u8 *, s32);
+u8 getVehicleActive(u8 *);
+f32 computeHeadingDeltaToTarget(u8 *, u8 *);
 extern u8 sGameMode;
-extern f32 D_8034168C;
-extern f32 D_80341690;
-extern f32 D_80341694;
 
-typedef struct { unsigned char pad[120]; int value; } __repair_field_78;
-void func_802B5064(void *arg0, f32 arg1) {
-    f32 spD4;
-    s32 spCC;
-    s32 spBC;
-    f32 spB8;
-    f32 spB0;
-    f32 spAC;
-    M2C_UNK sp64;
-    s32 sp4C;
-    s32 sp44;
-    s32 sp40;
-    s32 sp3C;
-    s32 sp38;
-    s32 sp34;
-    f32 var_fa1;
-    f32 var_ft5;
-    f32 var_ft5_2;
-    f32 var_ft5_3;
-    f32 var_fv0;
-    f32 var_fv1;
-    int temp_a3 ;
-    int temp_a3_2 ;
-    s32 temp_ft1;
-    s32 temp_ft2;
-    s32 temp_ft3;
-    s32 temp_ft3_2;
-    s32 temp_v0;
-s32 __repair_phase_temp_v0;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 temp_v1_5;
-    s32 temp_v1_6;
-    s32 temp_v1_7;
-    s32 var_a0_2;
-    s32 var_a0_3;
-    
-    s32 var_v0_10;
-    s32 var_v0_11;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v0_4;
-    s32 var_v0_5;
-    s32 var_v0_6;
-    s32 var_v0_7;
-    s32 var_v0_8;
-    s32 var_v0_9;
-    s32 var_v1;
-    
-    s32 var_v1_3;
-    s32 var_v1_4;
-    void *var_a0;
+void func_802B5064(Hud *hud, f32 yaw) {
+    f32 heading;
+    s32 off;
+    s32 idx;
+    s32 isWide;
+    s32 s0;
+    s32 s1;
+    s32 sprite;
+    f32 deltaA;
+    f32 deltaB;
+    f32 angA;
+    f32 angB;
+    f32 x0;
+    f32 x1;
+    Mat mtx;
 
-    if (((__repair_field_78 *)arg0)->value & 0x400) {
+    if (hud->flags & 0x400) {
         uvGfxStatePush();
-        mtxCopy(&sp64, (u8 *)M2C_FIELD(arg0, M2C_UNK **, 0) + 0x7174);
-        var_fv1 = D_8034168C * -arg1;
-        if (var_fv1 > 360.0f) {
-            do {
-                var_fv1 -= 360.0f;
-            } while (var_fv1 > 360.0f);
+        mtxCopy(&mtx, hud->world + 0x7174);
+        heading = 57.29578f * -yaw;
+        while (heading > 360.0f) {
+            heading -= 360.0f;
         }
-        if (var_fv1 < 0.0f) {
-            do {
-                var_fv1 += 360.0f;
-            } while (var_fv1 < 0.0f);
+        while (heading < 0.0f) {
+            heading += 360.0f;
         }
-        
         if (sGameMode == 0xC) {
-            var_v1 = 1;
-        } else { var_v1=0; }
-        if (var_v1 == 0) {
-            s32 temp_v0;
-            spD4 = var_fv1;
-            gfxSetRenderMode(0x43B40000, 0x6D);
+            isWide = 1;
+        } else {
+            isWide = 0;
+        }
+        if (!isWide) {
+            s32 y0;
+            s32 y1;
+            s32 t0;
+            s32 t1;
+            f32 width;
+
+            gfxSetRenderMode(0x6D);
             uvVtxSavePos();
-            temp_ft1 = (s32) 120.0f;
-            sp44 = temp_ft1;
-            __repair_phase_temp_v0 = (s32) ((var_fv1 * 32.0f * 256.0f) / 360.0f) + 0x10;
-            temp_a3 = __repair_phase_temp_v0 + 0x1D00;
-            sp3C = (s32) temp_a3;
-            sp40 = __repair_phase_temp_v0;temp_v0=0;
-            geomVtxRecAppend(0x43B40000, temp_ft1, 0xC3, 0, temp_a3, 0, 0, 0xFF, 0, 0xE1);
-            temp_a3_2 = sp40 + 0x2700;
-            temp_ft2 = (s32) (120.0f + 80.0f);
-            sp34 = (s32) temp_a3_2;
-            sp38 = temp_ft2;
-            geomVtxRecAppend(temp_ft2, 0xC3, 0, temp_a3_2, 0, 0, 0xFF, 0, 0xE1);
-            geomVtxRecAppend(temp_ft2, 0xC9, 0, temp_a3_2, 0x100, 0, 0xFF, 0, 0xE1);
-            geomVtxRecAppend(temp_ft1, 0xC9, 0, temp_a3, 0x100, 0, 0xFF, 0, 0xE1);
+            x0 = 120.0f;
+            width = 80.0f;
+            x1 = x0 + width;
+            y0 = 0xC3;
+            y1 = 0xC9;
+            t0 = 0;
+            t1 = 0x100;
+            off = (s32) (heading * 32.0f * 256.0f / 360.0f) + 0x10U;
+            s0 = off + 0x1D00;
+            s1 = off + 0x2700;
+            geomVtxRecAppend(x0, y0, 0, s0, t0, 0, 0xFF, 0, 0xE1);
+            geomVtxRecAppend(x1, y0, 0, s1, t0, 0, 0xFF, 0, 0xE1);
+            geomVtxRecAppend(x1, y1, 0, s1, t1, 0, 0xFF, 0, 0xE1);
+            geomVtxRecAppend(x0, y1, 0, s0, t1, 0, 0xFF, 0, 0xE1);
             uvVtxEndPoly();
-            uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x28));
-            var_a0 = M2C_FIELD(arg0, M2C_UNK **, 0);
-            if (M2C_FIELD(var_a0, s32 *, 0x6FBC) != 0) {
-                var_ft5 = computeHeadingDeltaToTarget(getObjectSlot((void *)0x43B40000, var_a0, 1), M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), s32 *, 0x6FBC));
-                var_a0 = M2C_FIELD(arg0, M2C_UNK **, 0);
+            uvSprtDraw(hud->bar);
+            if (*(u8 **) (hud->world + 0x6FBC) != 0) {
+                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), *(u8 **) (hud->world + 0x6FBC));
             } else {
-                var_ft5 = 0.0f;
+                deltaB = 0.0f;
             }
-            spB8 = var_ft5;
-            if (M2C_FIELD(var_a0, s32 *, 0x6F00) != 0) {
-                var_ft5_2 = computeHeadingDeltaToTarget(getObjectSlot((void *)0x43B40000, var_a0, 1), M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), s32 *, 0x6F00));
+            deltaA = deltaB;
+            if (*(u8 **) (hud->world + 0x6F00) != 0) {
+                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), *(u8 **) (hud->world + 0x6F00));
             } else {
-                var_ft5_2 = 0.0f;
+                deltaB = 0.0f;
             }
         } else {
-            s32 sp4C;
-            spD4 = var_fv1;
-            if (getVehicleActive(getObjectSlot((void *)0x43B40000, M2C_FIELD(arg0, M2C_UNK **, 0), 1)) != 0) {
-                spD4 = var_fv1;
-                sp4C = getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)1);
-                var_ft5_3 = computeHeadingDeltaToTarget(sp4C, getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)2));
+            if (getVehicleActive(getObjectSlot(hud->world, 1))) {
+                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), getObjectSlot(hud->world, 2));
             } else {
-                var_ft5_3 = 0.0f;
+                deltaB = 0.0f;
             }
-            spB8 = var_ft5_3;
-            spD4 = var_fv1;
-            if (getVehicleActive(getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)2)) != 0) {
-                s32 sp4C;
-                spD4 = var_fv1;
-                sp4C = getObjectSlot((void *)0x43B40000, M2C_FIELD(arg0, M2C_UNK **, 0), 2);
-                var_ft5_2 = computeHeadingDeltaToTarget(sp4C, getObjectSlot(M2C_FIELD(arg0, M2C_UNK **, 0), (void *)1));
+            deltaA = deltaB;
+            if (getVehicleActive(getObjectSlot(hud->world, 2))) {
+                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 2), getObjectSlot(hud->world, 1));
             } else {
-                var_ft5_2 = 0.0f;
+                deltaB = 0.0f;
             }
-            sp40 = (s32) ((var_fv1 * 32.0f * 256.0f) / 360.0f) + 0x10;
+            off = (s32) (heading * 32.0f * 256.0f / 360.0f) + 0x10U;
         }
-        var_fa1 = D_80341690 * spB8;
-        spCC = sp40 >> 5;
-        sp40 = 0;
-        if (var_fa1 > 360.0f) {
-            do {
-                var_fa1 -= 360.0f;
-            } while (var_fa1 > 360.0f);
+        idx = off >> 5;
+        angA = 57.29578f * deltaA;
+        while (angA > 360.0f) {
+            angA -= 360.0f;
         }
-        if (var_fa1 < 0.0f) {
-            do {
-                var_fa1 += 360.0f;
-            } while (var_fa1 < 0.0f);
+        while (angA < 0.0f) {
+            angA += 360.0f;
         }
-        var_fv0 = D_80341694 * var_ft5_2;
-        if (var_fv0 > 360.0f) {
-            do {
-                var_fv0 -= 360.0f;
-            } while (var_fv0 > 360.0f);
+        angB = 57.29578f * deltaB;
+        while (angB > 360.0f) {
+            angB -= 360.0f;
         }
-        if (var_fv0 < 0.0f) {
-            do {
-                var_fv0 += 360.0f;
-            } while (var_fv0 < 0.0f);
+        while (angB < 0.0f) {
+            angB += 360.0f;
         }
         if (sGameMode == 0xC) {
-            sp40 = 1;
+            isWide = 1;
+        } else {
+            isWide = 0;
         }
-        if (sp40 == 0) {
-            sp40 = spCC;
-            if (spCC >= 0x81) {
-                sp40 = spCC - 0x100;
+        if (!isWide) {
+            off = idx;
+            if (off > 0x80) {
+                off -= 0x100;
             }
-            if ((sp40 >= -0x27) && (sp40 < 0x28)) {
-                spB0 = var_fa1;
-                spAC = var_fv0;
-                applySpriteProps(360.0f, var_fa1, M2C_FIELD(arg0, s32 *, 0x4C), 2, 0x9C - sp40, 0xCA, 0);
-                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x4C));
+            if (off >= -0x27 && off < 0x28) {
+                applySpriteProps(hud->dir[0], 2, 0x9C - off, 0xCA, 0);
+                uvSprtDraw(hud->dir[0]);
             }
-            temp_v1 = spCC - 0x20;
-            var_v0_2 = temp_v1;
-            if (temp_v1 >= 0x81) {
-                var_v0_2 = temp_v1 - 0x100;
+            off = idx - 0x20;
+            if (off > 0x80) {
+                off -= 0x100;
             }
-            if ((var_v0_2 >= -0x27) && (var_v0_2 < 0x28)) {
-                spB0 = var_fa1;
-                spAC = var_fv0;
-                applySpriteProps(360.0f, var_fa1, M2C_FIELD(arg0, s32 *, 0x50), 2, 0x99 - var_v0_2, 0xCA, 0);
-                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x50));
+            if (off >= -0x27 && off < 0x28) {
+                applySpriteProps(hud->dir[1], 2, 0x99 - off, 0xCA, 0);
+                uvSprtDraw(hud->dir[1]);
             }
-            temp_v1_2 = spCC - 0x40;
-            var_v0_3 = temp_v1_2;
-            if (temp_v1_2 >= 0x81) {
-                var_v0_3 = temp_v1_2 - 0x100;
+            off = idx - 0x40;
+            if (off > 0x80) {
+                off -= 0x100;
             }
-            if ((var_v0_3 >= -0x27) && (var_v0_3 < 0x28)) {
-                spB0 = var_fa1;
-                spAC = var_fv0;
-                applySpriteProps(360.0f, var_fa1, M2C_FIELD(arg0, s32 *, 0x54), 2, 0x9C - var_v0_3, 0xCA, 0);
-                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x54));
+            if (off >= -0x27 && off < 0x28) {
+                applySpriteProps(hud->dir[2], 2, 0x9C - off, 0xCA, 0);
+                uvSprtDraw(hud->dir[2]);
             }
-            temp_v1_3 = spCC - 0x60;
-            var_v0_4 = temp_v1_3;
-            if (temp_v1_3 >= 0x81) {
-                var_v0_4 = temp_v1_3 - 0x100;
+            off = idx - 0x60;
+            if (off > 0x80) {
+                off -= 0x100;
             }
-            if ((var_v0_4 >= -0x27) && (var_v0_4 < 0x28)) {
-                spB0 = var_fa1;
-                spAC = var_fv0;
-                applySpriteProps(360.0f, var_fa1, M2C_FIELD(arg0, s32 *, 0x58), 2, 0x99 - var_v0_4, 0xCA, 0);
-                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x58));
+            if (off >= -0x27 && off < 0x28) {
+                applySpriteProps(hud->dir[3], 2, 0x99 - off, 0xCA, 0);
+                uvSprtDraw(hud->dir[3]);
             }
-            temp_v1_4 = spCC - 0x80;
-            var_v0_5 = temp_v1_4;
-            if (temp_v1_4 < -0x80) {
-                var_v0_5 = temp_v1_4 + 0x100;
+            off = idx - 0x80;
+            if (off < -0x80) {
+                off += 0x100;
             }
-            if ((var_v0_5 >= -0x27) && (var_v0_5 < 0x28)) {
-                spB0 = var_fa1;
-                spAC = var_fv0;
-                applySpriteProps(360.0f, var_fa1, M2C_FIELD(arg0, s32 *, 0x5C), 2, 0x9C - var_v0_5, 0xCA, 0);
-                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x5C));
+            if (off >= -0x27 && off < 0x28) {
+                applySpriteProps(hud->dir[4], 2, 0x9C - off, 0xCA, 0);
+                uvSprtDraw(hud->dir[4]);
             }
-            temp_v1_5 = spCC - 0xA0;
-            var_v0_6 = temp_v1_5;
-            if (temp_v1_5 < -0x80) {
-                var_v0_6 = temp_v1_5 + 0x100;
+            off = idx - 0xA0;
+            if (off < -0x80) {
+                off += 0x100;
             }
-            if ((var_v0_6 >= -0x27) && (var_v0_6 < 0x28)) {
-                spB0 = var_fa1;
-                spAC = var_fv0;
-                applySpriteProps(360.0f, var_fa1, M2C_FIELD(arg0, s32 *, 0x60), 2, 0x99 - var_v0_6, 0xCA, 0);
-                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x60));
+            if (off >= -0x27 && off < 0x28) {
+                applySpriteProps(hud->dir[5], 2, 0x99 - off, 0xCA, 0);
+                uvSprtDraw(hud->dir[5]);
             }
-            temp_v1_6 = spCC - 0xC0;
-            var_v0_7 = temp_v1_6;
-            if (temp_v1_6 < -0x80) {
-                var_v0_7 = temp_v1_6 + 0x100;
+            off = idx - 0xC0;
+            if (off < -0x80) {
+                off += 0x100;
             }
-            if ((var_v0_7 >= -0x27) && (var_v0_7 < 0x28)) {
-                spB0 = var_fa1;
-                spAC = var_fv0;
-                applySpriteProps(360.0f, var_fa1, M2C_FIELD(arg0, s32 *, 0x64), 2, 0x9C - var_v0_7, 0xCA, 0);
-                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x64));
+            if (off >= -0x27 && off < 0x28) {
+                applySpriteProps(hud->dir[6], 2, 0x9C - off, 0xCA, 0);
+                uvSprtDraw(hud->dir[6]);
             }
-            temp_v1_7 = spCC - 0xE0;
-            var_v0_8 = temp_v1_7;
-            if (temp_v1_7 < -0x80) {
-                var_v0_8 = temp_v1_7 + 0x100;
+            off = idx - 0xE0;
+            if (off < -0x80) {
+                off += 0x100;
             }
-            if ((var_v0_8 >= -0x27) && (var_v0_8 < 0x28)) {
-                spB0 = var_fa1;
-                spAC = var_fv0;
-                applySpriteProps(360.0f, var_fa1, M2C_FIELD(arg0, s32 *, 0x68), 2, 0x99 - var_v0_8, 0xCA, 0);
-                uvSprtDraw(M2C_FIELD(arg0, s32 *, 0x68));
+            if (off >= -0x27 && off < 0x28) {
+                applySpriteProps(hud->dir[7], 2, 0x99 - off, 0xCA, 0);
+                uvSprtDraw(hud->dir[7]);
             }
         }
-        var_v0_9 = ((__repair_field_78 *)arg0)->value;
-        if (var_v0_9 & 8) {
-            if (var_v0_9 & 0x2000) {
-                temp_ft3 = (s32) ((var_fv0 * 256.0f) / 360.0f);
-                var_v0_10 = temp_ft3;
-                if (temp_ft3 >= 0x81) {
-                    var_v0_10 = temp_ft3 - 0x100;
+        if (hud->flags & 8) {
+            if (hud->flags & 0x2000) {
+                off = angB * 256.0f / 360.0f;
+                if (off > 0x80) {
+                    off -= 0x100;
                 }
-                var_v1_3 = 0;
-                if (var_v0_10 < -0x28) {
-                    var_v0_10 = -0x28;
-                    var_a0_2 = M2C_FIELD(arg0, s32 *, 0x30);
-                } else if (var_v0_10 >= 0x29) {
-                    var_v0_10 = 0x28;
-                    var_a0_2 = M2C_FIELD(arg0, s32 *, 0x30);
+                if (off < -0x28) {
+                    off = -0x28;
+                    sprite = hud->pipEdge;
+                } else if (off > 0x28) {
+                    off = 0x28;
+                    sprite = hud->pipEdge;
                 } else {
-                    var_a0_2 = M2C_FIELD(arg0, s32 *, 0x2C);
+                    sprite = hud->pip;
                 }
                 if (sGameMode == 0xC) {
-                    var_v1_3 = 1;
-                }
-                if (var_v1_3 != 0) {
-                    spBC = var_a0_2;
-                    spB0 = var_fa1;
-                    applySpriteProps(360.0f, var_fa1, var_a0_2, 2, 0x9A - var_v0_10, 0xDA, 0);
+                    isWide = 1;
                 } else {
-                    spBC = var_a0_2;
-                    spB0 = var_fa1;
-                    applySpriteProps(360.0f, var_fa1, var_a0_2, 2, 0x9A - var_v0_10, 0xD0, 0);
+                    isWide = 0;
                 }
-                uvSprtDraw(var_a0_2);
-                var_fa1 = spB0;
-                var_v0_9 = ((__repair_field_78 *)arg0)->value;
+                if (isWide) {
+                    applySpriteProps(sprite, 2, 0x9A - off, 0xDA, 0);
+                } else {
+                    applySpriteProps(sprite, 2, 0x9A - off, 0xD0, 0);
+                }
+                uvSprtDraw(sprite);
             }
-            if (var_v0_9 & 0x1000) {
-                temp_ft3_2 = (s32) ((var_fa1 * 256.0f) / 360.0f);
-                var_v0_11 = temp_ft3_2;
-                if (temp_ft3_2 >= 0x81) {
-                    var_v0_11 = temp_ft3_2 - 0x100;
+            if (hud->flags & 0x1000) {
+                off = angA * 256.0f / 360.0f;
+                if (off > 0x80) {
+                    off -= 0x100;
                 }
-                var_v1_4 = 0;
-                if (var_v0_11 < -0x28) {
-                    var_v0_11 = -0x28;
-                    var_a0_3 = M2C_FIELD(arg0, s32 *, 0x40);
-                } else if (var_v0_11 >= 0x29) {
-                    var_v0_11 = 0x28;
-                    var_a0_3 = M2C_FIELD(arg0, s32 *, 0x40);
+                if (off < -0x28) {
+                    off = -0x28;
+                    sprite = hud->pip2Edge;
+                } else if (off > 0x28) {
+                    off = 0x28;
+                    sprite = hud->pip2Edge;
                 } else {
-                    var_a0_3 = M2C_FIELD(arg0, s32 *, 0x3C);
+                    sprite = hud->pip2;
                 }
                 if (sGameMode == 0xC) {
-                    var_v1_4 = 1;
-                }
-                if (var_v1_4 != 0) {
-                    spBC = var_a0_3;
-                    applySpriteProps(360.0f, var_fa1, var_a0_3, 2, 0x9A - var_v0_11, 0x72, 0);
+                    isWide = 1;
                 } else {
-                    spBC = var_a0_3;
-                    applySpriteProps(360.0f, var_fa1, var_a0_3, 2, 0x9A - var_v0_11, 0xD0, 0);
+                    isWide = 0;
                 }
-                uvSprtDraw(spBC);
+                if (isWide) {
+                    applySpriteProps(sprite, 2, 0x9A - off, 0x72, 0);
+                } else {
+                    applySpriteProps(sprite, 2, 0x9A - off, 0xD0, 0);
+                }
+                uvSprtDraw(sprite);
             }
         }
         uvGfxStatePop();

@@ -29,7 +29,7 @@ s32 setVehicleEngineSound(u8 *, s32);
 s32 setVehicleSecondEngineSound(u8 *, s32);
 s32 probeActorTerrainHits(u8 *, s32, u8 *);
 s32 updateVehicleAimPoint(u8 *, f32 *);
-s32 func_802E7914(u8 *);
+s32 resetVehicleLayout(u8 *);
 s32 tryQueueSpeakerSentence(u8 *);
 s32 checkAndQueueSentence(u8 *);
 s32 tryQueueSpeakerSecondSentence(u8 *);
@@ -447,7 +447,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
                     F(arg0, f32, 0x4C) -= F(arg0, f32, 0x48) * 0.25f;
                 }
                 if (F(arg0, f32, 0x4C) > 1.0f) {
-                    func_802E7914(arg0);
+                    resetVehicleLayout(arg0);
                     result = 1;
                 } else {
                     result = 0;
@@ -461,7 +461,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
                 F(arg0, f32, 0x4C) -= F(arg0, f32, 0x48) * 0.5f;
             }
             if (F(arg0, f32, 0x4C) > 0.0f) {
-                func_802E7914(arg0);
+                resetVehicleLayout(arg0);
                 result = 1;
             } else {
                 result = 0;

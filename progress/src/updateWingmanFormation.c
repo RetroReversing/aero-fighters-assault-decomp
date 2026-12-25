@@ -33,7 +33,7 @@ f32 fastSin(f32);
 extern void *gSlotBaseCopy;
 }
 static inline f32 absf(f32 v) { return v > 0.0f ? v : -v; }
-extern "C" void func_802D697C(Wingman *w, f32 now, f32 dt) {
+/* Moves a wingman toward its formation slot behind the leader, clamping its position and snapping its height to the ground. */ extern "C" void updateWingmanFormation(Wingman *w, f32 now, f32 dt) {
     f32 m[16]; f32 x; f32 y; f32 z; f32 t; f32 inv; f32 dx; f32 dy; f32 dist; f32 push; f32 side;
     if (w->active) {
         w->leader->getMtx(m);

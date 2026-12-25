@@ -28,32 +28,32 @@ u32 readStreamChunk(s32, u32 *, s32 *, s32);
 void *uvMemAlloc(s32, s32);
 extern s32 *gResStreamPtrTableH;
 
-AnimHeader *func_802003C0(s32 arg0) {
+/* Loads an animation resource from the stream table and builds its header, tracks and per-key frame data. */ AnimHeader *loadAnimResource(s32 resIndex) {
     AnimHeader *anim;
     AnimTrack *track;
     AnimTrack *prev;
-    u32 size;
-    s32 data;
-    s32 stream;
+    u32 chunkSize;
+    s32 chunkData;
+    s32 streamId;
     s32 i;
     s32 j;
     s32 k;
     s32 pos;
     u32 tag;
     u8 flags;
-    s32 hasRot;
-    s32 hasPos;
-    s32 hasScale;
+    s32 keyHasRot;
+    s32 keyHasPos;
+    s32 keyHasScale;
     u16 key;
 
     prev = NULL;
-    stream = allocIffFileSlot(gResStreamPtrTableH[arg0]);
-    tag = readStreamChunk(stream, &size, &data, 1);
+    streamId = allocIffFileSlot(gResStreamPtrTableH[resIndex]);
+    tag = readStreamChunk(streamId, &chunkSize, &chunkData, 1);
     while (tag != 0) {
         switch (tag) {
         case 0x434F4D4D:
             i = 0;
-            pos = data;
+            pos = chunkData;
             anim = uvMemAlloc(sizeof(AnimHeader), 4);
             readStreamBytes(&anim->unk0, &pos, 2);
             readStreamBytes(&anim->frameCount, &pos, 2);
@@ -95,11 +95,11 @@ AnimHeader *func_802003C0(s32 arg0) {
                     if (track->keyFlags != NULL) {
                         track->keyFlags[k] = (key & 0x8000) != 0;
                     }
-                    hasRot = (key & 0x4000) != 0;
-                    hasPos = (key & 0x2000) != 0;
-                    hasScale = (key & 0x1000) != 0;
+                    keyHasRot = (key & 0x4000) != 0;
+                    keyHasPos = (key & 0x2000) != 0;
+                    keyHasScale = (key & 0x1000) != 0;
                     track->keyFrames[k] = key & 0xFFF;
-                    if (hasRot) {
+                    if (keyHasRot) {
                         readStreamBytes(&track->rotations[k].x, &pos, 4);
                         readStreamBytes(&track->rotations[k].y, &pos, 4);
                         readStreamBytes(&track->rotations[k].z, &pos, 4);
@@ -110,7 +110,7 @@ AnimHeader *func_802003C0(s32 arg0) {
                         track->rotations[k].z = 0.0f;
                         track->rotations[k].w = 1.0f;
                     }
-                    if (hasPos) {
+                    if (keyHasPos) {
                         readStreamBytes(&track->positions[k].x, &pos, 4);
                         readStreamBytes(&track->positions[k].y, &pos, 4);
                         readStreamBytes(&track->positions[k].z, &pos, 4);
@@ -119,7 +119,7 @@ AnimHeader *func_802003C0(s32 arg0) {
                         track->positions[k].y = 0.0f;
                         track->positions[k].z = 0.0f;
                     }
-                    if (hasScale) {
+                    if (keyHasScale) {
                         readStreamBytes(&track->scales[k].x, &pos, 4);
                         readStreamBytes(&track->scales[k].y, &pos, 4);
                         readStreamBytes(&track->scales[k].z, &pos, 4);
@@ -143,8 +143,8 @@ AnimHeader *func_802003C0(s32 arg0) {
         default:
             break;
         }
-        tag = readStreamChunk(stream, &size, &data, 1);
+        tag = readStreamChunk(streamId, &chunkSize, &chunkData, 1);
     }
-    freeStreamCursor(stream);
+    freeStreamCursor(streamId);
     return anim;
 }

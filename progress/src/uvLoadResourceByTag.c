@@ -1,4 +1,4 @@
-s32 func_802003C0(s32);
+s32 loadAnimResource(s32);
 s32 func_8021E400(s32);
 s32 findAndLoadCommChunk(s32);
 s32 loadCommResource(s32);
@@ -67,7 +67,7 @@ extern s32 gHeapCurPtr;
         goto block_30;
 
       case 0x5556414E:
-        __repair_phase_sp24 = func_802003C0(resIndex);
+        __repair_phase_sp24 = loadAnimResource(resIndex);
         goto block_30;
 
       case 0x55564654:
