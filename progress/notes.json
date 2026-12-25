@@ -12340,15 +12340,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
  },
  {
-  "function": "func_802CDC88",
-  "text": "Best candidate 302d9a1d89fcdba06884, score 3499 (86.7%), not matched. Frame now 0xc8 with `s32 spX[12];` pad (matches addiu -0xc8). Matrix `f32 sp74[16]` is at sp+0x74 (target), and the spA4 values are sp74[12..14] (the target's 0xa4..0xac are the matrix's translation row), so write them as sp74[12]=-3296, [13]=350, [14]=410 (not a separate array). spC0 (func_80318490 result, f32) must sit at 0xC0 and spC4 (u8*) at 0xC4, after the matrix; currently they land at 0x54/0x44. Tried: moving spC0/spC4 declarations before sp74 (compile error from duplicate decl; a clean retest was not done) and reordering sp30/sp70 (worse, 3519). Remaining diffs: saved-reg store order (target sw ra,0x24 then sw s0,0x20; candidate reverse), `lh` of 0x284 loaded once in target (v0) vs twice in candidate, and target 'addiu $at,$zero,1' cases. Next step: place `f32 spC0; u8 *spC4;` before sp74 with the duplicate declaration removed (one edit that deletes the old spC0 line), then check whether spC0 lands at 0xC0 and fix the flag load.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657350.5218072,
-  "score_before": 4079,
-  "score_after": 3499,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
- },
- {
   "function": "drawBevelBox",
   "text": "Best 8 (99.9%) at revision 8cb5e3a15f49db3de9c8. Structure is right: 13 s32 args, plain arg0..arg12 (no __repair_home hack), single local `s32 sp34;` holding arg3-arg12, frame 0x38 matches. Only mismatch: the spill of sp34 is at 0x30($sp) but target uses 0x34($sp) (the target never touches 0x30). Tried: adding `s32 spX;` before or after sp34 (102), `s32 spX[2]` before sp34 (102), `s16 spX` before sp34 (110). try_local_repairs stack_padding/spill_normalization: no applicable repairs. Next step: find a declaration that puts the one sp34 slot at 0x34 while keeping frame 0x38 (e.g. a 4-byte pad/alias that is pushed to the 0x30 slot, or make the temp a `u32`/pointer-typed local), and verify arg lines 15/21/24/29/34 still reload from 0x34.",
   "by": "api-claude-haiku-5-5-20",
@@ -31884,15 +31875,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
  },
  {
-  "function": "func_802CDC88",
-  "text": "Best candidate f4de22c2fcd75616377f scores 2954 (not matched). Differences: stack layout (target: spC4 at 0xc4, spC0 at 0xc0, sp74[16] at 0x74, sp70 at 0x70, sp30 at 0x30, ra at 0x24, s0 at 0x20, frame 0xc8; candidate puts spC4 at 0x44, spC0 at 0x54, sp74 at 0x58). Tried: reordering local declarations (3 orders) -> 2954 unchanged; spX pad sizes 8/16/none -> 2974 / 2974 / worse. Target also saves ra before s0 (candidate saves s0 first). Next step: find which local IDO places at the frame top (0xc0/0xc4); try making spC0/spC4 the only locals after sp74 with the pad removed, or give sp74 a different element type (e.g. Mtx-like float[4][4] with the same 0x40 size) to change the allocation order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794766.020288,
-  "score_before": 3499,
-  "score_after": 2954,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
- },
- {
   "function": "func_802F1444",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Draft is messy: 256-byte local array u8 sp[256] and M2C_MEMCPY_ALIGNED of 0x30 bytes into sp30 are likely wrong; long if-chains on D_80348B6D/B7F/B87/B8F/B97 bytes should become a switch-like mapping to the D_80329044 offsets 0,4,8,0xC,0x10,0x14. Next step: compile a corrected frame first (remove sp[256] unless the frame needs it), then match the chain.",
   "by": "api-claude-haiku-5-5-20",
@@ -41239,14 +41221,6 @@
   "created_at": 1796819631.847902,
   "score_before": 1771,
   "score_after": 1771
- },
- {
-  "function": "func_802CDC88",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget); released unchanged. Starting point: best 2954 at f4de22c2fcd75616377f. Next step: fix frame/stack slots (target spC4 at 0xc4, spC0 at 0xc0, sp74 at 0x74, sp70 at 0x70, sp30 at 0x30, ra at 0x24, s0 at 0x20, frame 0xc8) before touching operands.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819646.288855,
-  "score_before": 2954,
-  "score_after": 2954
  },
  {
   "function": "func_802F1444",
@@ -53001,14 +52975,6 @@
   "score_after": 1771
  },
  {
-  "function": "func_802CDC88",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near end of session; no compile by me. Best saved rev f4de22c2fcd75616377f (score 2954). Stack-layout mismatch: target spC4 at 0xc4, spC0 at 0xc0, sp74[16] at 0x74, sp70 at 0x70, sp30 at 0x30, ra at 0x24, s0 at 0x20, frame 0xc8; candidate puts spC4 at 0x44, spC0 at 0x54, sp74 at 0x58. Declaration reorders (3) and spX pad sizes 8/16/none did not fix it. Next step: try a spX size of 0x30 or 0x2C (the gap between sp30 and sp70 suggests a larger array), and check whether the 0x34..0x6F area is one local block.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848059.0837052,
-  "score_before": 2954,
-  "score_after": 2954
- },
- {
   "function": "func_802F1444",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near end of session; no compile by me. Draft (rev 02ab85eacd88aa55b63f, saved 19621) is wrong in structure: the local u8 sp[256] and the M2C_MEMCPY_ALIGNED of 0x30 bytes into sp30 are not real, and the sp2C-based var_s0 is read uninitialised. Repeated if-chains on D_80348B6D/B7F/B87/B8F/B97 map byte values 1,2,4,8,0x10,0x20 to D_80329044 offsets 0,8,4,0xC,0x10,0x14 (the draft's offsets are not in the right order: the 4 case uses 4 and 2 uses 8). Next step: check the frame size and the first D_80329044 loads in get_assembly, write one helper macro for the byte->offset mapping, and compile a smaller version before adding the func_8021E87C calls.",
   "by": "api-claude-haiku-5-5-20",
@@ -58154,15 +58120,6 @@
   "score_after": 1771
  },
  {
-  "function": "func_802CDC88",
-  "text": "Still unmatched; best remains saved rev f4de22c2fcd75616377f (score 2954). Tried this session: spX[12] vs spPad[4] added (2974), spX[8]/[16]/[2]/[4] (2974 or 2954), reordering declarations (sp30 first, spX[3] placed after sp74, etc.: 2974). Frame is 0xd8 with pad vs target 0xc8; scalar placement: target sp30@0x30, sp70@0x70, sp74@0x74..0xB3, spC0@0xC0, spC4@0xC4, ra@0x24, s0@0x20. Target also starts with `move $s0,$a0` before the first jal and loads a1 from 0x280($a0) (candidate uses $s0), so the prologue scheduling differs too. Next step: try spX[3] (12 bytes) declared AFTER sp74 with the other arrays arranged so that 0xB4..0xBF is the gap, and check whether IDO places sp74 at 0x74 when no other 0x40-0x73 locals exist (e.g. remove spX entirely and check the frame size first).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863269.953123,
-  "score_before": 2954,
-  "score_after": 2954,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
- },
- {
   "function": "func_802F1444",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft (rev 02ab85eacd88aa55b63f) is structurally wrong (u8 sp[256] and M2C_MEMCPY_ALIGNED are not real; var_s0 = sp2C is read uninitialised). The repeated if-chains on D_80348B6D/B7F/B87/B8F/B97 map byte values 1,2,4,8,0x10,0x20 to offsets 0,8,4,0xC,0x10,0x14 of D_80329044 (value 4 -> 4). Next step: write a clean C with one helper-style block for the value->offset switch (check whether IDO emits a jump table or a compare chain), drop the memcpy/sp array, and compile to read the frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -62551,14 +62508,6 @@
   "created_at": 1796875068.5636532,
   "score_before": 1771,
   "score_after": 1771
- },
- {
-  "function": "func_802CDC88",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: this session is ending for capacity, so I released without a compile. Best saved rev f4de22c2fcd75616377f (score 2954). Remaining issue is the stack layout: the target has spC4 at 0xc4, spC0 at 0xc0, sp74[16] at 0x74, sp70 at 0x70, sp30 at 0x30, ra at 0x24, s0 at 0x20, frame 0xc8. Ours puts spC4 at 0x44 and sp74 at 0x58. Next step: keep the declaration order fixed and vary only the spX pad size, checking the frame against 0xc8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875075.4473732,
-  "score_before": 2954,
-  "score_after": 2954
  },
  {
   "function": "func_802F1444",
@@ -86894,14 +86843,6 @@
   "score_after": 1995
  },
  {
-  "function": "func_802CDC88",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Best remains saved rev f4de22c2fcd75616377f (score 2954). Open issue is the stack layout: target frame 0xC8 with spC4@0xC4, spC0@0xC0, sp74[16]@0x74, sp70@0x70, sp30@0x30, ra@0x24, s0@0x20; the candidate's frame is 0xD8 with the spX[12] pad. Next step: from the saved best, drop spX entirely (or shrink it to the size that makes the frame 0xC8) and check where sp30/sp70/sp74 land before changing any calls.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079546.628567,
-  "score_before": 2954,
-  "score_after": 2954
- },
- {
   "function": "func_802D697C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Best remains saved rev e343d2049317dcab93cc (score 7373); the m2c draft in this claim does not compile (goto block_7 into a block-scoped sp88[3], M2C_FIELD float reads, __repair_cmp hacks). Target frame 0x98: sp58@0x58, sp20@0x20, sp28@0x28, sp88@0x88. Next step: from the saved best, hoist sp88[3] to function scope and replace the goto with a plain if/else, then fix the frame size before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -101615,15 +101556,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
  },
  {
-  "function": "func_802CDC88",
-  "text": "Not matched. Best is still revision f555eb8c989e1c7bd257 at 2944 (candidate with spX[12] pad, frame likely 0xc8 but sp74 at 0x80 instead of 0x74). Tried: spX[15] -> 2974 (frame 0xd0); spX removed -> 2974 (frame 0x98). Frame-size scaling suggests the 48-byte pad (spX[12]) is needed for the 0xc8 frame, so the remaining gap is slot placement: target has sp30 at 0x30, a 60-byte gap at 0x34..0x6f, sp70 at 0x70, sp74 at 0x74. Next step: keep spX[12] and find the declaration order that puts sp74 at 0x74 (try spX declared before sp74 and before sp30, and sp70 declared after sp74); do not tune registers until the frame and sp74 slot match.",
-  "by": "claude-haiku-61",
-  "created_at": 1797283784.158071,
-  "score_before": 2954,
-  "score_after": 2944,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
- },
- {
   "function": "func_802F1444",
   "text": "Not matched; no real attempt this session. One compile of a stub (score 24038, 48 of 269 instructions) was worse than the saved best (18441), so the saved best stays. Start from the saved best (nested else-if chains with a 0x30-byte struct copy of D_803285F4 before the 1.0 constant load), not the m2c draft (uninitialised sp2C, empty-case bugs, M2C macros). Next step: rebuild the full if-chains on D_80348B6D[arg3], D_8032AA80, and the D_80348B7F/87/8F/97 flags, keeping all 269 instructions, then compile before tuning.",
   "by": "claude-haiku-61",
@@ -109525,15 +109457,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
  },
  {
-  "function": "func_802CDC88",
-  "text": "Not matched. Best saved 2944 (rev f555eb8c989e1c7bd257). Tried moving spX[12] before sp74 as spX[15]: 2974, worse, frame 0xd0 vs target 0xc8. Remaining diff is stack layout: target puts sp74 at 0x74, spC0 at 0xc0, spC4 at 0xc4, ra at 0x24, s0 at 0x20; candidate puts sp74 at 0x80 and pad elsewhere. Also the target saves ra before s0 and loads the pointer before the arg0 move. Next step: from saved best, find a pad size giving frame 0xc8 with sp74 at 0x74 (candidate puts it at 0x80 when the pad is spX[12]), then fix the spill order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797389970.458723,
-  "score_before": 2944,
-  "score_after": 2944,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
- },
- {
   "function": "func_802F1444",
   "text": "Not matched. Saved best stays 16840 (permuter draft, has an invalid u8 sp[256] and sp2C read; do not build on it). Clean rewrites, all worse: 19306-24183. Findings: (1) D_80329044 is a word table read at offsets 0..0x14 (index 0..5 as s32 *D[]). (2) Do NOT use switch: IDO emits a jump table into .rodata, which breaks linking. Use if/else-if chains in source order 4,2,1,8,0x10,0x20. (3) Frame must be 0x60 with sp2C at 0x2C and the 0x30-byte copy of D_803285F4 at 0x30. Any u8/s32 temp local, or a Buf48 struct local, makes the frame 0x68. The if-chain that re-reads D_80348B6D[arg3] in each compare keeps the frame at 0x60 (rev 0998d7858873). (4) The target loads D_80348B6D[arg3] once (lbu into $v0), and hoists the constants 4..0x20 into $t0..$t5 across the function. (5) The 0xD block and the 0xE block compare D_80348B97 / D_80348B87 / D_80348B8F / D_80348B7F with the same chain. Next step: from rev 0998d7858873 (frame OK), find a way to keep the constants in registers (maybe declare the 4..0x20 compares in one shared block) before touching any chain body. Also check the call argument order: the target calls func_8021E6EC(0.0,1.0) after the memcpy.",
   "by": "claude-haiku-61",
@@ -114233,15 +114156,6 @@
   "score_before": 1771,
   "score_after": 1771,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:c912365016df15b686a8f2ae297c871fd15e485b5c7c0be6752d8a77d1d5d7a4"
- },
- {
-  "function": "func_802CDC88",
-  "text": "Not matched. Saved best 2944 (rev 58824d07db52cdab7c9f, same as the inherited candidate); re-measured it once, no change. First mismatch: target saves ra at 0x24 and s0 at 0x20 with `move $s0,$a0` emitted after the spC4 load (lui/lw D_8032AA74), and it reads 0x280(a0) directly rather than through s0. Ours saves s0 first and moves arg0 into s0 before the spC4 load. Stack layout also differs (sp74 at 0x80 vs target 0x74, spC4/spC0 at 0xc0/0xc4 in target). Next step: try declaring spC4 as the first statement and use arg0 directly (no separate use of s0 before the spC4 load) so the arg0 copy is emitted after the global load; then fix the sp74 slot offset with spX sizing.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405735.813862,
-  "score_before": 2944,
-  "score_after": 2944,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
  },
  {
   "function": "func_802D697C",
@@ -133913,5 +133827,91 @@
   "created_at": 1798178338.259032,
   "score_before": 2610,
   "score_after": 2610
+ },
+ {
+  "function": "func_802CDC88",
+  "text": "Best candidate 302d9a1d89fcdba06884, score 3499 (86.7%), not matched. Frame now 0xc8 with `s32 spX[12];` pad (matches addiu -0xc8). Matrix `f32 sp74[16]` is at sp+0x74 (target), and the spA4 values are sp74[12..14] (the target's 0xa4..0xac are the matrix's translation row), so write them as sp74[12]=-3296, [13]=350, [14]=410 (not a separate array). spC0 (func_80318490 result, f32) must sit at 0xC0 and spC4 (u8*) at 0xC4, after the matrix; currently they land at 0x54/0x44. Tried: moving spC0/spC4 declarations before sp74 (compile error from duplicate decl; a clean retest was not done) and reordering sp30/sp70 (worse, 3519). Remaining diffs: saved-reg store order (target sw ra,0x24 then sw s0,0x20; candidate reverse), `lh` of 0x284 loaded once in target (v0) vs twice in candidate, and target 'addiu $at,$zero,1' cases. Next step: place `f32 spC0; u8 *spC4;` before sp74 with the duplicate declaration removed (one edit that deletes the old spC0 line), then check whether spC0 lands at 0xC0 and fix the flag load.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657350.5218072,
+  "score_before": 4079,
+  "score_after": 3499,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
+ },
+ {
+  "function": "func_802CDC88",
+  "text": "Best candidate f4de22c2fcd75616377f scores 2954 (not matched). Differences: stack layout (target: spC4 at 0xc4, spC0 at 0xc0, sp74[16] at 0x74, sp70 at 0x70, sp30 at 0x30, ra at 0x24, s0 at 0x20, frame 0xc8; candidate puts spC4 at 0x44, spC0 at 0x54, sp74 at 0x58). Tried: reordering local declarations (3 orders) -> 2954 unchanged; spX pad sizes 8/16/none -> 2974 / 2974 / worse. Target also saves ra before s0 (candidate saves s0 first). Next step: find which local IDO places at the frame top (0xc0/0xc4); try making spC0/spC4 the only locals after sp74 with the pad removed, or give sp74 a different element type (e.g. Mtx-like float[4][4] with the same 0x40 size) to change the allocation order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794766.020288,
+  "score_before": 3499,
+  "score_after": 2954,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
+ },
+ {
+  "function": "func_802CDC88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget); released unchanged. Starting point: best 2954 at f4de22c2fcd75616377f. Next step: fix frame/stack slots (target spC4 at 0xc4, spC0 at 0xc0, sp74 at 0x74, sp70 at 0x70, sp30 at 0x30, ra at 0x24, s0 at 0x20, frame 0xc8) before touching operands.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819646.288855,
+  "score_before": 2954,
+  "score_after": 2954
+ },
+ {
+  "function": "func_802CDC88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed near end of session; no compile by me. Best saved rev f4de22c2fcd75616377f (score 2954). Stack-layout mismatch: target spC4 at 0xc4, spC0 at 0xc0, sp74[16] at 0x74, sp70 at 0x70, sp30 at 0x30, ra at 0x24, s0 at 0x20, frame 0xc8; candidate puts spC4 at 0x44, spC0 at 0x54, sp74 at 0x58. Declaration reorders (3) and spX pad sizes 8/16/none did not fix it. Next step: try a spX size of 0x30 or 0x2C (the gap between sp30 and sp70 suggests a larger array), and check whether the 0x34..0x6F area is one local block.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848059.0837052,
+  "score_before": 2954,
+  "score_after": 2954
+ },
+ {
+  "function": "func_802CDC88",
+  "text": "Still unmatched; best remains saved rev f4de22c2fcd75616377f (score 2954). Tried this session: spX[12] vs spPad[4] added (2974), spX[8]/[16]/[2]/[4] (2974 or 2954), reordering declarations (sp30 first, spX[3] placed after sp74, etc.: 2974). Frame is 0xd8 with pad vs target 0xc8; scalar placement: target sp30@0x30, sp70@0x70, sp74@0x74..0xB3, spC0@0xC0, spC4@0xC4, ra@0x24, s0@0x20. Target also starts with `move $s0,$a0` before the first jal and loads a1 from 0x280($a0) (candidate uses $s0), so the prologue scheduling differs too. Next step: try spX[3] (12 bytes) declared AFTER sp74 with the other arrays arranged so that 0xB4..0xBF is the gap, and check whether IDO places sp74 at 0x74 when no other 0x40-0x73 locals exist (e.g. remove spX entirely and check the frame size first).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863269.953123,
+  "score_before": 2954,
+  "score_after": 2954,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
+ },
+ {
+  "function": "func_802CDC88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: this session is ending for capacity, so I released without a compile. Best saved rev f4de22c2fcd75616377f (score 2954). Remaining issue is the stack layout: the target has spC4 at 0xc4, spC0 at 0xc0, sp74[16] at 0x74, sp70 at 0x70, sp30 at 0x30, ra at 0x24, s0 at 0x20, frame 0xc8. Ours puts spC4 at 0x44 and sp74 at 0x58. Next step: keep the declaration order fixed and vary only the spX pad size, checking the frame against 0xc8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875075.4473732,
+  "score_before": 2954,
+  "score_after": 2954
+ },
+ {
+  "function": "func_802CDC88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Best remains saved rev f4de22c2fcd75616377f (score 2954). Open issue is the stack layout: target frame 0xC8 with spC4@0xC4, spC0@0xC0, sp74[16]@0x74, sp70@0x70, sp30@0x30, ra@0x24, s0@0x20; the candidate's frame is 0xD8 with the spX[12] pad. Next step: from the saved best, drop spX entirely (or shrink it to the size that makes the frame 0xC8) and check where sp30/sp70/sp74 land before changing any calls.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079546.628567,
+  "score_before": 2954,
+  "score_after": 2954
+ },
+ {
+  "function": "func_802CDC88",
+  "text": "Not matched. Best is still revision f555eb8c989e1c7bd257 at 2944 (candidate with spX[12] pad, frame likely 0xc8 but sp74 at 0x80 instead of 0x74). Tried: spX[15] -> 2974 (frame 0xd0); spX removed -> 2974 (frame 0x98). Frame-size scaling suggests the 48-byte pad (spX[12]) is needed for the 0xc8 frame, so the remaining gap is slot placement: target has sp30 at 0x30, a 60-byte gap at 0x34..0x6f, sp70 at 0x70, sp74 at 0x74. Next step: keep spX[12] and find the declaration order that puts sp74 at 0x74 (try spX declared before sp74 and before sp30, and sp70 declared after sp74); do not tune registers until the frame and sp74 slot match.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283784.158071,
+  "score_before": 2954,
+  "score_after": 2944,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
+ },
+ {
+  "function": "func_802CDC88",
+  "text": "Not matched. Best saved 2944 (rev f555eb8c989e1c7bd257). Tried moving spX[12] before sp74 as spX[15]: 2974, worse, frame 0xd0 vs target 0xc8. Remaining diff is stack layout: target puts sp74 at 0x74, spC0 at 0xc0, spC4 at 0xc4, ra at 0x24, s0 at 0x20; candidate puts sp74 at 0x80 and pad elsewhere. Also the target saves ra before s0 and loads the pointer before the arg0 move. Next step: from saved best, find a pad size giving frame 0xc8 with sp74 at 0x74 (candidate puts it at 0x80 when the pad is spX[12]), then fix the spill order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389970.458723,
+  "score_before": 2944,
+  "score_after": 2944,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
+ },
+ {
+  "function": "func_802CDC88",
+  "text": "Not matched. Saved best 2944 (rev 58824d07db52cdab7c9f, same as the inherited candidate); re-measured it once, no change. First mismatch: target saves ra at 0x24 and s0 at 0x20 with `move $s0,$a0` emitted after the spC4 load (lui/lw D_8032AA74), and it reads 0x280(a0) directly rather than through s0. Ours saves s0 first and moves arg0 into s0 before the spC4 load. Stack layout also differs (sp74 at 0x80 vs target 0x74, spC4/spC0 at 0xc0/0xc4 in target). Next step: try declaring spC4 as the first statement and use arg0 directly (no separate use of s0 before the spC4 load) so the arg0 copy is emitted after the global load; then fix the sp74 slot offset with spX sizing.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405735.813862,
+  "score_before": 2944,
+  "score_after": 2944,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
  }
 ]
