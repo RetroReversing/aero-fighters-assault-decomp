@@ -13287,14 +13287,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
  },
  {
-  "function": "parseCommChunkData",
-  "text": "Not worked beyond the claim. The machine draft has a compile error: `temp_v0_8 = (D_80275A2C * 0x30) + D_80275A28;` (\"Unacceptable operand of '+'\") because D_80275A28 is declared as u8* in the draft header while used as a struct base; declare it as `extern u8 D_80275A28[];` or cast. Also my retyped source dropped the M2C_FIELD preamble, so it failed with syntax errors; always submit the full source including the #define block. Function is 2196 bytes with many sp* locals (large frame), so expect the same frame-size mismatch seen in func_80220C44. Next step: fix the declaration of D_80275A28, compile the full draft, then check the frame size against the target first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659694.435497,
-  "score_before": 20965,
-  "score_after": 20965
- },
- {
   "function": "drawSpriteObj",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; released at the end of this session's budget. The draft has an undeclared-type problem: temp_fv0_2 is used in `sp58 = temp_fa1 * temp_fv0_2` before assignment in the else branch (it is assigned from func_8022AC20 earlier, check order), and D_8024E710 / the 0x2C table lookup is the same pattern as func_80220C44. Next step: compile the draft once as-is to see the first real mismatch; the spill/frame layout will show whether the spC* u16 locals are the right size (target uses sh/lh on 0xBC..0xCA).",
   "by": "api-claude-haiku-5-5-20",
@@ -15359,14 +15351,6 @@
   "created_at": 1796667604.472012,
   "score_before": 1835,
   "score_after": 750
- },
- {
-  "function": "parseCommChunkData",
-  "text": "Profile probe: this saved C scores 15913 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 17769 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796667605.446487,
-  "score_before": 17769,
-  "score_after": 15913
  },
  {
   "function": "setObjActiveState",
@@ -32775,14 +32759,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
  },
  {
-  "function": "parseCommChunkData",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; no compile in this claim. Draft notes: the uvConsumeBytes calls are func_80225424 in the current candidate, and the parse loops over spCA/spCC use sp* byte-field pointers. Stack frame and the inner do/while on D_80275A28 (stride 0x30) need checking against the target before tuning. Draft also has a broken `do {` / `break` block inside the spCC loop that should be cleaned up. Next step: compile the candidate once with the func_80225424 spelling and read the first frame-size mismatch; then fix the sp* locals to the target offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797498.688085,
-  "score_before": 17577,
-  "score_after": 17577
- },
- {
   "function": "drawSpriteObj",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim; stopping for session budget. Draft issues to fix first: the draft uses the typed locals and nested blocks with `u8 temp2` and `void *__repair_cached_pointer` in odd places, and has `f32 sp48/sp4C/sp50` declared inside an else block. Declare the draft's stack locals at function scope, check temp_fv0_2 is assigned on every path, and compile once to read the frame-size mismatch. Next step: compile_and_diff with the candidate after moving the declarations to function scope.",
   "by": "api-claude-haiku-5-5-20",
@@ -42120,14 +42096,6 @@
   "created_at": 1796822337.972853,
   "score_before": 14792,
   "score_after": 14792
- },
- {
-  "function": "parseCommChunkData",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). 2196-byte parser (uvConsumeBytes calls are func_80225424 in the current candidate; reads a header of u16 counts spBC/spCE/spCA/spCC, then per-entry loops with byte-field locals spB4/spB0/spAC/spB8/spBA/spBE and sp* pointer locals). Known issues: the draft's uvConsumeBytes/func_80225424 prototype takes s32* for a u16* argument (incompatible-pointer warnings) and the destination of several calls is &arg0 (should be an s32* cursor), the frame size is far from target, and the inner do/while over D_80275A2C (stride 0x30) has a misplaced break. Saved candidate: 17577 under its own profile, 15731 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (not exact). Next step: try_compiler the saved C under ido-5.3 first, then fix the prototype/cursor types so the call args are consistent, then compare frames.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822345.800732,
-  "score_before": 17577,
-  "score_after": 17577
  },
  {
   "function": "drawSpriteObj",
@@ -53860,15 +53828,6 @@
   "score_after": 14792
  },
  {
-  "function": "parseCommChunkData",
-  "text": "Compiled current candidate a76bd3622ac039455ba4: score 17577 (67.9%, 549 target vs 548 insns). Main mismatch is stack layout: target puts spBC/spCA/spCC/spCE at 0xbc/0xca/0xcc/0xce, candidate at 0xd6/0xe2/0xe4/0xe6 (offset shift ~0x1a), which then cascades into register/order diffs. Tried reordering the u16 group spCE/spCC/spCA declarations (3 orders): all 17577, no change. Not tried: moving the pointer locals (spF4/spE0/spEC/spE8) or the byte locals (spBF..spAC) declarations, or a local array-like grouping. Also the ido-5.3 profile variant (15731) was not verified this session. Next step: find the declaration order of the spB*/spA* byte locals and the sp4C..sp74 pointer locals that yields the 0xbc base for spBC, since the frame base is what moves all stack offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849781.082098,
-  "score_before": 17588,
-  "score_after": 17577,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
- },
- {
   "function": "drawSpriteObj",
   "text": "Compiled draft c1852bd3769f6c380f64: score 19388 (65.1%), target 556 insns vs 450. Frame is -0xd0 in target, -0x100 here. Main problems: the draft has stray nested f32 declarations (sp48/sp4C/sp50) inside else, M2C_UNK (*)() function-pointer locals, and an odd __repair_cached_pointer line; the float-to-u16 conversions are wrong (target uses cfc1/ctc1 + cvt.w.s/trunc sequences ~12 times, the draft emits trunc.w.s), so the float-to-unsigned cast pattern needs rewriting (e.g. (u16)(s32) of an f32 with the 0x80000000 bias handling like the other functions). Also the first branch target differs (0x8a0 vs 0x6f8). Next step: rewrite the function from scratch with function-scope locals only, then fix the u16 float conversion idiom before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -58946,14 +58905,6 @@
   "score_after": 14792
  },
  {
-  "function": "parseCommChunkData",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; low-effort session, no new compile this claim. Saved best 17577 (revision a76bd3622ac039455ba4 per the handoff). Main mismatch is stack layout: target puts spBC/spCA/spCC/spCE at 0xbc/0xca/0xcc/0xce, candidate at 0xd6/0xe2/0xe4/0xe6, a ~0x1a shift that cascades into register/order diffs. Reordering the u16 group gave no change. Also the draft's `uvConsumeBytes` calls were renamed to func_80225424 (the callee the target uses), and the saved C has a mis-typed `func_80225424(temp_v0 + 0x20, ...)` pointer warning on the last six calls; cast those to (s8 *) consistently. Next step: from the saved best, drop the unused spF4..sp48 pointer declarations that are assigned later (or move the spBx u16 locals below the sp* pointers) to pull the 0xbc/0xca offsets down by 0x1a, then compile once to read the new frame offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866301.5265841,
-  "score_before": 17577,
-  "score_after": 17577
- },
- {
   "function": "drawSpriteObj",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; low-effort session, no tuning done on this claim. Saved best 19388 (revision c1852bd3769f6c380f64, 65.1%, target 556 insns vs 450). Problems: frame -0xd0 in target vs -0x100 here; the draft's float-to-u16 conversions are wrong (target uses cfc1/ctc1 + cvt.w.s/trunc sequences about 12 times, the draft emits plain (u16)(u32) casts); stray nested f32 sp48/sp4C/sp50 declarations inside the else block; `M2C_UNK (*)()` function-pointer locals should be typed as real callbacks at arg0 +0x70/+0x74; the `__repair_cached_pointer` line is junk. Next step: rewrite the float conversion block first (u16 casts of f32 with the target's ctc1 sequence), then fix the frame via the spC0..spCA group before register work.",
   "by": "api-claude-haiku-5-5-20",
@@ -63471,14 +63422,6 @@
   "score_after": 14792
  },
  {
-  "function": "parseCommChunkData",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session context nearly used). Saved best 17577 at revision a76bd3622ac039455ba4. Main mismatch: stack layout. Target has spBC/spCA/spCC/spCE at 0xbc/0xca/0xcc/0xce; candidate has them at 0xd6/0xe2/0xe4/0xe6 (shift ~0x1a). The shift cascades into register and order diffs. Reordering the u16 group (3 orders) gave 17577 with no change. Next step: shrink the big-frame source by moving the sp48..sp74 pointer locals into one block scope, or declare spF4/spE0/spEC/spE8 after the u16s, and check the frame offset of spBC each time.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877484.825135,
-  "score_before": 17577,
-  "score_after": 17577
- },
- {
   "function": "drawSpriteObj",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session context nearly used). Saved best 19388 at revision c1852bd3769f6c380f64. Problems: frame is -0xd0 in the target and -0x100 here. The float-to-u16 conversions are wrong: the target uses cfc1/ctc1 + cvt.w.s/trunc sequences about 12 times, while the draft emits plain (u16) casts. The draft also has stray nested f32 declarations (sp48/sp4C/sp50) inside the else block, M2C_UNK (*)() function-pointer locals, and a stray __repair_cached_pointer line. Next step: first remove the stray nested declarations and the __repair line, then fix the frame to 0xd0 (sp38/sp58/sp5C/sp60 are candidates for removal), then rewrite the float-to-u16 conversions to match the cvt sequence.",
   "by": "api-claude-haiku-5-5-20",
@@ -66927,15 +66870,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
  },
  {
-  "function": "parseCommChunkData",
-  "text": "Compiled the m2c draft once (rev c461779ee8e80864e7e2): score 17373, 68% match, 549 target vs 547 insns. Main mismatch is stack layout: target puts spBC/spCE/spCA/spCC at 0xbc/0xce/0xca/0xcc, candidate at 0xd6/0xe6/0xe2/0xe4 (+0x1a shift). This cascades into register and order diffs. Fixing the frame offset is the prerequisite. Likely cause: the big frame is taken up by many u16/pointer locals (spF4..spAC, sp48..sp74, temp_* names); the target's u16 group sits lower, so the locals declared after it (or the pointer locals) need to be reordered or resized to pull the group down 0x1a. Also the m2c draft has several 'Incompatible pointer type' warnings on func_80225424((s8*)...) calls; the callee prototype should take void* or s8* to silence them. Next step: try declaring the spBC..spCC u16 locals after the pointer locals (sp74..sp48, spE0..spF4), or try the ido-5.3 variant noted in the brief (score 15731). Not matched.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796966382.77207,
-  "score_before": 17577,
-  "score_after": 17373,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
- },
- {
   "function": "addMatrixCmd",
   "text": "Not matched. Tried a pointer-alias variant (pp = &D_80273B90; temp_a0 = *pp; *pp = temp_a0+2; void return): score 700, worse than saved 675. Target keeps &D_80273B90 in $a3 across the stores and spills var_a2 (sb 0x1f(sp)) across the second jal; ours assigns var to $a1 and the pointer to $a2/$v1 (register-only mismatch, but also an extra lw from the pointer). Best remains the ido-5.3 profile candidate (score 105) noted on the claim. Next step: under ido-5.3, try the pointer-alias form with var_a2 declared as s32 and the if/else changed to a ternary, or try moving the func_80222CBC call after the osVirtualToPhysical computation.",
   "by": "api-claude-haiku-5-5-20",
@@ -66960,14 +66894,6 @@
   "created_at": 1796967080.127775,
   "score_before": 1250,
   "score_after": 1250
- },
- {
-  "function": "parseCommChunkData",
-  "text": "Stalled at 17373 (ido-7.1 own profile; ido-5.3 gives 15663 but same structure). Main blocker: stack layout. Target u16 locals spBC/spCA/spCC/spCE sit at 0xbc/0xca/0xcc/0xce; candidate at 0xd6/0xe2/0xe4/0xe6 (+0x1a shift), relative order identical, so the cascade into register/order diffs comes from frame placement. Tried this claim: swapping spCA/spCE order, moving spC4 above the u16 group, moving spBC after spAC (the last was a duplicate-declaration error): all equal 17373, no change in offsets. Next step: find which 26 bytes of locals sit between sp+0x10 and the u16 group in the target (likely the spBF/spBE/spB8/spB4/spB0/spAC small locals or a pointer-typed local declared with a different size); try changing the types of spB4/spB0/spAC (declared u16 but used as 4-byte words in func_80225424(&spB4,..,4)) to s32 and see if the group shifts to 0xbc.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796967314.162428,
-  "score_before": 17373,
-  "score_after": 17373
  },
  {
   "function": "addMatrixCmd",
@@ -66995,14 +66921,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:bf1054a0743843a7b85449eec2cbd0f825ca257ea033c051be1cad92a7a0afe3"
- },
- {
-  "function": "parseCommChunkData",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 17373 (ido-7.1 own profile; ido-5.3 gives 15663). Target frame is 0xF8 (sw $a0,0xF8($sp) arg spill; s3=sp+0xF8). Target u16 locals spBC/spCE/spCA/spCC at 0xbc/0xce/0xca/0xcc; candidate at 0xd6/0xe6/0xe2/0xe4 (+0x1a). Tried this session: reordering the pointer/u16 declaration block (spF4,spE0,spEC,spE8 vs spC4,spCE,spCA,spCC) -> 17392 and 17373 (no gain). The +0x1a shift is the root of the register/order cascade (445 diff rows). Untested next step: find which 26-byte item (e.g. a sub-0x1a-sized local or extra temp) the candidate allocates above the u16 group that the target does not; try removing or merging the sp48..sp64 pointer locals (or the temp_v0_* pointer temps) to see if the u16 group drops by 0x1a.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796968257.0646331,
-  "score_before": 17373,
-  "score_after": 17373
  },
  {
   "function": "initBootSystem",
@@ -71821,14 +71739,6 @@
   "created_at": 1797013817.119453,
   "score_before": 14688,
   "score_after": 14688
- },
- {
-  "function": "parseCommChunkData",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled again this session; inherited handoff stands (own profile 17373, ido-5.3 15663). Draft structure: three phases (u16 header reads spBC/spCE/spCA/spCC via func_80225424, two func_8022B948 allocations with func_8022B460 copy, per-entry loop writing into temp_s1 stride 0x20, then material loop with gMaterialTable stride 0x30 and func_80231C58 \"MTRL_NMTRLS\" check, then per-sub-entry loop writing display-list words 0xBF000000 / 0xB8000000 with 0x80000000-offset pointer, then a 0x30 result struct). Main blocker is stack placement of the u16 locals (+0x1A shift vs target spBC/spCA/spCC/spCE). Also the draft has malformed lines (e.g. `do {` / `break;` inside the material loop, `(void *) ((((var_s0_2 *= 8)))`, `if (!(...)) break;`) that should be cleaned before judging. Next step: fix those syntax-level spots first, then try declaring the u16 spBC/spCE/spCA/spCC locals as the only block before the pointer group, so the frame offsets match the target's 0xBC/0xCA/0xCC/0xCE.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013829.3114061,
-  "score_before": 17373,
-  "score_after": 17373
  },
  {
   "function": "drawSpriteObj",
@@ -77940,15 +77850,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
  },
  {
-  "function": "parseCommChunkData",
-  "text": "Not matched. Measured 2f87578af60fe37e4d23: score 16713 (69.5%), 455 differing rows. Frame is 0x100 against the target's 0xF8, so the stack layout is off by 8: spBC/spCE/spCA/spCC land at 0xe0/0xee/0xea/0xec instead of 0xbc/0xce/0xca/0xcc. The first thing to fix is the frame size and local order, then the register order. The draft also has a spurious extra `lw $a1,0x100($sp)` before func_8022B460. Next step: drop one 4-byte local (candidates: spE8[2] or the unused sp64..sp74 spill block) and check that the frame becomes 0xF8 before touching anything else. ido-5.3 gives a better score (14097) per the brief; try it with try_compiler first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034231.999657,
-  "score_before": 16713,
-  "score_after": 16713,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
- },
- {
   "function": "drawSpriteObj",
   "text": "Not matched. Measured 5c272bf8b757259014ac: score 19388 (65.1%), 429 differing rows. Frame is 0x100 against the target's 0xD0. The float-to-u16 conversions in the target use cfc1/ctc1 + cvt.w.s sequences (about 12 of them), which the draft emits as plain casts to u16 (trunc.w.s). The draft also has a broken `void *__repair_cached_pointer` inside the else branch. Register allocation is off from the start (lbu into v0 where the target uses t0/t1). Next step: write the float->u16 conversions as explicit (u16)(s32) casts of computed f32 values in the order of the target, and fix the frame to 0xD0 by removing the nested float-local blocks.",
   "by": "api-claude-haiku-5-5-20",
@@ -81384,14 +81285,6 @@
   "score_after": 14688
  },
  {
-  "function": "parseCommChunkData",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session (low effort budget). Saved best 16713 at rev 2f87578af60fe37e4d23 (own profile; 17373 at the later revision; ido-5.3 gives 14097). Frame is 0x100 vs target 0xF8, so the stack layout is off by 8: spBC/spCE/spCA/spCC land at 0xE0/0xEE/0xEA/0xEC instead of 0xBC/0xCE/0xCA/0xCC. Draft also has a spurious extra `lw $a1,0x100($sp)` before func_8022B460. Next step: drop unused declarations (spE0/spE8 ordering, sp74..sp64 pointer temporaries) so the 8-byte-smaller frame appears, then match the spBC/spCE/spCA/spCC order; then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041898.13165,
-  "score_before": 16713,
-  "score_after": 16713
- },
- {
   "function": "drawSpriteObj",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget); stopping for session budget. Start from saved_best (score 19388), not the m2c draft. The draft has a broken `void *__repair_cached_pointer` line inside the else branch and nested float-local blocks; target frame 0xD0 vs draft 0x100. The float-to-u16 conversions in the target use cfc1/ctc1 + cvt.w.s sequences (about 12), which the draft emits as plain (u16)(u32) casts. Next step: from saved_best, replace the (u16)(u32)(s32) casts with a helper pattern matching the cvt sequence, and remove the extra locals to reach the 0xD0 frame, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -82292,14 +82185,6 @@
   "created_at": 1797043518.714462,
   "score_before": 14688,
   "score_after": 14688
- },
- {
-  "function": "parseCommChunkData",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session. Re-measured saved best 16713 at rev 2f87578af60fe37e4d23 (ido-7.1 own profile). Diagnostic: ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul gives 14097 (trial a5cd18faf07e49c670b6); not exact. Frame is 0x100 vs target 0xF8, so locals sit 8 bytes too high (spBC/spCE/spCA/spCC at 0xE0/0xEE/0xEA/0xEC vs 0xBC/0xCE/0xCA/0xCC). Large mismatch (about 69% rows differ), many loops and float conversions. Next step: fix frame size first (try shrinking/reordering the 0x40-ish stack locals spE8/spF4/spE0 and the sp48..sp74 pointer group, or check whether spE8 is a single s32 array), then recheck register order in the material-table loop.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043542.985069,
-  "score_before": 16713,
-  "score_after": 16713
  },
  {
   "function": "updateActorTrajectory",
@@ -93954,14 +93839,6 @@
   "score_after": 12903
  },
  {
-  "function": "parseCommChunkData",
-  "text": "Profile probe: this saved C scores 14097 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 16713 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797108759.696785,
-  "score_before": 16713,
-  "score_after": 14097
- },
- {
   "function": "func_8021E400",
   "text": "Profile probe: this saved C scores 5999 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 17054 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -94112,14 +93989,6 @@
   "created_at": 1797111613.635267,
   "score_before": 13374,
   "score_after": 11377
- },
- {
-  "function": "parseCommChunkData",
-  "text": "Profile probe: this saved C scores 13821 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797111614.47424,
-  "score_before": 15715,
-  "score_after": 13821
  },
  {
   "function": "ddPollSectorTransfer",
@@ -102365,15 +102234,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
  },
  {
-  "function": "parseCommChunkData",
-  "text": "Cannot get closer in this session: 2196-byte function, draft at 15715 (71.3%) with 449 differing rows. Blocking mismatch: the stack layout of the 16-bit header locals. Target places spBC at 0xbc, spCA at 0xca, spCC at 0xcc, spCE at 0xce. Ours places them at 0xd8..0xe6, so the local declaration order is wrong, and every later stack slot follows from that. Next step: reorder the u16/s32 locals (spBC, spCA, spCC, spCE first) and recompile to match the header slots before touching the loop body. Untested.",
-  "by": "claude-haiku-61",
-  "created_at": 1797291466.482623,
-  "score_before": 16713,
-  "score_after": 15715,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
- },
- {
   "function": "drawSpriteObj",
   "text": "Best score 3565 (93.5%), saved as the best attempt. Key finding: the float-to-u16 stores must be `(u16)(u32)(expr)`, not `(u16)(u32)(s32)(expr)`. That change took the score from 17689 to 3945. Making var_a0 s32 (not u16) removed the spurious andi after the calls (3945 to 3665). Declaring sp60 first gave 3565 (sp60 at 0xcc, target 0x60). Declaring sp60 last gave 0x5c and 3665. Declaring it between spB6 and sp5C gave 0xb4. No placement has reached 0x60, so the remaining 4-byte offset is probably caused by another local or temp I have not identified. Remaining differences: sp60 slot, the 0xbc-0xca u16 slots, and the register choice on the first lbu/beql. Next step: find the missing local or temp that sits below sp60 (compare the target's stack-offset rows for the lowest sw/sh), then retry sp60 placement.",
   "by": "claude-haiku-61",
@@ -110061,15 +109921,6 @@
   "score_after": 13274
  },
  {
-  "function": "parseCommChunkData",
-  "text": "Not matched. Saved best is 15715 (own profile), 13821 under ido-5.3 with the project flags (not applied). Tried this session: moving `u16 spBC` to the top of the locals gave 16160 (worse, discarded). Measured mismatch: the frame is 0x100 vs target 0xf8, and the header u16 slots sit at 0xfe/0xea/0xe6/0xe8 where the target has 0xbc/0xce/0xca/0xcc. The frame is 8 bytes too big, so shrinking an unused local/padding by 8 should be tried first. Next step: remove 8 bytes of frame (e.g. drop one of the s32 locals or shrink spE8[2] or the u8 temps) and check that the header slots land on 0xbc/0xca/0xcc/0xce before touching loops.",
-  "by": "claude-haiku-61",
-  "created_at": 1797392960.748312,
-  "score_before": 15715,
-  "score_after": 15715,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
- },
- {
   "function": "drawSpriteObj",
   "text": "Not matched; releasing at session low-effort budget. Saved best 3565 (93.5%) is the starting point. Measured this session: 1 compile, 0 improvement. Remaining diff is register allocation (226 register rows: the target uses $t0 for arg0[0x27], the candidate $t6, and the call-result register shifts after it). Next step for a fresh agent: fix the register order of arg0[0x27] and the func_8021E3D0 result first (declare temp_a0/temp_v0_3 types and order), then try_local_repairs(compare=true) on the register rows.",
   "by": "claude-haiku-61",
@@ -114713,15 +114564,6 @@
   "score_before": 13274,
   "score_after": 13274,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:65729ca2d763a69b2f8c66d1b2e95cb5f19525b50570eb563c5fa87ac588ee0f"
- },
- {
-  "function": "parseCommChunkData",
-  "text": "claude-haiku-61: Not matched; releasing without a match. Results this session: own profile 15726 with the u16 header locals moved to the top (revision 7be2182cb93384f1fbe0; saved best 15715 is better, start from saved_best). ido-5.3 with project flags: original order 13821 (74.8%), top-of-locals order 13832. Every variant has the same root cause: the u16 header slots (spBC/spCE/spCA/spCC) are at 0xf0-0xf6 or 0xd8-0xe6, but the target has them at 0xbc/0xce/0xca/0xcc, and the s32 temp at 0xf4 in the target is at 0xe8 in ours. Next step: find which local declaration order gives the header u16s the lowest offsets (0xbc-0xcc) while the spF4/spE8/spE0 words sit at 0xe0-0xf8, and judge only stack rows (s) before touching registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407990.994651,
-  "score_before": 15715,
-  "score_after": 15715,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
  },
  {
   "function": "drawSpriteObj",
@@ -120231,15 +120073,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:081f5fd7942c69dbeb490a1b708dee608e784416116a5d260d5dd326a278fc70"
  },
  {
-  "function": "parseCommChunkData",
-  "text": "Profile probe: this saved C scores 13821 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553239.7831712,
-  "score_before": 15715,
-  "score_after": 13821,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
- },
- {
   "function": "cspProcessNextEvent",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 12997 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 17341 under its own settings (the saved C: 5534); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -121116,15 +120949,6 @@
   "score_before": 3565,
   "score_after": 2430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:081f5fd7942c69dbeb490a1b708dee608e784416116a5d260d5dd326a278fc70"
- },
- {
-  "function": "parseCommChunkData",
-  "text": "Profile probe: this saved C scores 13811 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797749021.475578,
-  "score_before": 15715,
-  "score_after": 13811,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
  },
  {
   "function": "updateNameEntry",
@@ -132412,15 +132236,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:081f5fd7942c69dbeb490a1b708dee608e784416116a5d260d5dd326a278fc70"
  },
  {
-  "function": "parseCommChunkData",
-  "text": "Profile probe: this saved C scores 13807 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798015142.803062,
-  "score_before": 15715,
-  "score_after": 13807,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
- },
- {
   "function": "updateNameEntry",
   "text": "Profile probe: this saved C scores 1441 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 1759 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -132929,15 +132744,6 @@
   "score_before": 3565,
   "score_after": 2430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:081f5fd7942c69dbeb490a1b708dee608e784416116a5d260d5dd326a278fc70"
- },
- {
-  "function": "parseCommChunkData",
-  "text": "Profile probe: the attempt kept under another profile scores 13807 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), the saved C scores 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798133884.898453,
-  "score_before": 15715,
-  "score_after": 13807,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
  },
  {
   "function": "updateNameEntry",
@@ -134056,5 +133862,199 @@
   "score_before": 13466,
   "score_after": 0,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:f8167bbc64d92448566b2f9aa967016ad03ec96896e11bfc174cee052b0a7761"
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Not worked beyond the claim. The machine draft has a compile error: `temp_v0_8 = (D_80275A2C * 0x30) + D_80275A28;` (\"Unacceptable operand of '+'\") because D_80275A28 is declared as u8* in the draft header while used as a struct base; declare it as `extern u8 D_80275A28[];` or cast. Also my retyped source dropped the M2C_FIELD preamble, so it failed with syntax errors; always submit the full source including the #define block. Function is 2196 bytes with many sp* locals (large frame), so expect the same frame-size mismatch seen in func_80220C44. Next step: fix the declaration of D_80275A28, compile the full draft, then check the frame size against the target first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659694.435497,
+  "score_before": 20965,
+  "score_after": 20965
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Profile probe: this saved C scores 15913 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (65 functions of this project were built with it), 17769 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796667605.446487,
+  "score_before": 17769,
+  "score_after": 15913
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the draft; no compile in this claim. Draft notes: the uvConsumeBytes calls are func_80225424 in the current candidate, and the parse loops over spCA/spCC use sp* byte-field pointers. Stack frame and the inner do/while on D_80275A28 (stride 0x30) need checking against the target before tuning. Draft also has a broken `do {` / `break` block inside the spCC loop that should be cleaned up. Next step: compile the candidate once with the func_80225424 spelling and read the first frame-size mismatch; then fix the sp* locals to the target offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797498.688085,
+  "score_before": 17577,
+  "score_after": 17577
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). 2196-byte parser (uvConsumeBytes calls are func_80225424 in the current candidate; reads a header of u16 counts spBC/spCE/spCA/spCC, then per-entry loops with byte-field locals spB4/spB0/spAC/spB8/spBA/spBE and sp* pointer locals). Known issues: the draft's uvConsumeBytes/func_80225424 prototype takes s32* for a u16* argument (incompatible-pointer warnings) and the destination of several calls is &arg0 (should be an s32* cursor), the frame size is far from target, and the inner do/while over D_80275A2C (stride 0x30) has a misplaced break. Saved candidate: 17577 under its own profile, 15731 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (not exact). Next step: try_compiler the saved C under ido-5.3 first, then fix the prototype/cursor types so the call args are consistent, then compare frames.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822345.800732,
+  "score_before": 17577,
+  "score_after": 17577
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Compiled current candidate a76bd3622ac039455ba4: score 17577 (67.9%, 549 target vs 548 insns). Main mismatch is stack layout: target puts spBC/spCA/spCC/spCE at 0xbc/0xca/0xcc/0xce, candidate at 0xd6/0xe2/0xe4/0xe6 (offset shift ~0x1a), which then cascades into register/order diffs. Tried reordering the u16 group spCE/spCC/spCA declarations (3 orders): all 17577, no change. Not tried: moving the pointer locals (spF4/spE0/spEC/spE8) or the byte locals (spBF..spAC) declarations, or a local array-like grouping. Also the ido-5.3 profile variant (15731) was not verified this session. Next step: find the declaration order of the spB*/spA* byte locals and the sp4C..sp74 pointer locals that yields the 0xbc base for spBC, since the frame base is what moves all stack offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849781.082098,
+  "score_before": 17588,
+  "score_after": 17577,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; low-effort session, no new compile this claim. Saved best 17577 (revision a76bd3622ac039455ba4 per the handoff). Main mismatch is stack layout: target puts spBC/spCA/spCC/spCE at 0xbc/0xca/0xcc/0xce, candidate at 0xd6/0xe2/0xe4/0xe6, a ~0x1a shift that cascades into register/order diffs. Reordering the u16 group gave no change. Also the draft's `uvConsumeBytes` calls were renamed to func_80225424 (the callee the target uses), and the saved C has a mis-typed `func_80225424(temp_v0 + 0x20, ...)` pointer warning on the last six calls; cast those to (s8 *) consistently. Next step: from the saved best, drop the unused spF4..sp48 pointer declarations that are assigned later (or move the spBx u16 locals below the sp* pointers) to pull the 0xbc/0xca offsets down by 0x1a, then compile once to read the new frame offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866301.5265841,
+  "score_before": 17577,
+  "score_after": 17577
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session context nearly used). Saved best 17577 at revision a76bd3622ac039455ba4. Main mismatch: stack layout. Target has spBC/spCA/spCC/spCE at 0xbc/0xca/0xcc/0xce; candidate has them at 0xd6/0xe2/0xe4/0xe6 (shift ~0x1a). The shift cascades into register and order diffs. Reordering the u16 group (3 orders) gave 17577 with no change. Next step: shrink the big-frame source by moving the sp48..sp74 pointer locals into one block scope, or declare spF4/spE0/spEC/spE8 after the u16s, and check the frame offset of spBC each time.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877484.825135,
+  "score_before": 17577,
+  "score_after": 17577
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Compiled the m2c draft once (rev c461779ee8e80864e7e2): score 17373, 68% match, 549 target vs 547 insns. Main mismatch is stack layout: target puts spBC/spCE/spCA/spCC at 0xbc/0xce/0xca/0xcc, candidate at 0xd6/0xe6/0xe2/0xe4 (+0x1a shift). This cascades into register and order diffs. Fixing the frame offset is the prerequisite. Likely cause: the big frame is taken up by many u16/pointer locals (spF4..spAC, sp48..sp74, temp_* names); the target's u16 group sits lower, so the locals declared after it (or the pointer locals) need to be reordered or resized to pull the group down 0x1a. Also the m2c draft has several 'Incompatible pointer type' warnings on func_80225424((s8*)...) calls; the callee prototype should take void* or s8* to silence them. Next step: try declaring the spBC..spCC u16 locals after the pointer locals (sp74..sp48, spE0..spF4), or try the ido-5.3 variant noted in the brief (score 15731). Not matched.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796966382.77207,
+  "score_before": 17577,
+  "score_after": 17373,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Stalled at 17373 (ido-7.1 own profile; ido-5.3 gives 15663 but same structure). Main blocker: stack layout. Target u16 locals spBC/spCA/spCC/spCE sit at 0xbc/0xca/0xcc/0xce; candidate at 0xd6/0xe2/0xe4/0xe6 (+0x1a shift), relative order identical, so the cascade into register/order diffs comes from frame placement. Tried this claim: swapping spCA/spCE order, moving spC4 above the u16 group, moving spBC after spAC (the last was a duplicate-declaration error): all equal 17373, no change in offsets. Next step: find which 26 bytes of locals sit between sp+0x10 and the u16 group in the target (likely the spBF/spBE/spB8/spB4/spB0/spAC small locals or a pointer-typed local declared with a different size); try changing the types of spB4/spB0/spAC (declared u16 but used as 4-byte words in func_80225424(&spB4,..,4)) to s32 and see if the group shifts to 0xbc.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796967314.162428,
+  "score_before": 17373,
+  "score_after": 17373
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 17373 (ido-7.1 own profile; ido-5.3 gives 15663). Target frame is 0xF8 (sw $a0,0xF8($sp) arg spill; s3=sp+0xF8). Target u16 locals spBC/spCE/spCA/spCC at 0xbc/0xce/0xca/0xcc; candidate at 0xd6/0xe6/0xe2/0xe4 (+0x1a). Tried this session: reordering the pointer/u16 declaration block (spF4,spE0,spEC,spE8 vs spC4,spCE,spCA,spCC) -> 17392 and 17373 (no gain). The +0x1a shift is the root of the register/order cascade (445 diff rows). Untested next step: find which 26-byte item (e.g. a sub-0x1a-sized local or extra temp) the candidate allocates above the u16 group that the target does not; try removing or merging the sp48..sp64 pointer locals (or the temp_v0_* pointer temps) to see if the u16 group drops by 0x1a.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796968257.0646331,
+  "score_before": 17373,
+  "score_after": 17373
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled again this session; inherited handoff stands (own profile 17373, ido-5.3 15663). Draft structure: three phases (u16 header reads spBC/spCE/spCA/spCC via func_80225424, two func_8022B948 allocations with func_8022B460 copy, per-entry loop writing into temp_s1 stride 0x20, then material loop with gMaterialTable stride 0x30 and func_80231C58 \"MTRL_NMTRLS\" check, then per-sub-entry loop writing display-list words 0xBF000000 / 0xB8000000 with 0x80000000-offset pointer, then a 0x30 result struct). Main blocker is stack placement of the u16 locals (+0x1A shift vs target spBC/spCA/spCC/spCE). Also the draft has malformed lines (e.g. `do {` / `break;` inside the material loop, `(void *) ((((var_s0_2 *= 8)))`, `if (!(...)) break;`) that should be cleaned before judging. Next step: fix those syntax-level spots first, then try declaring the u16 spBC/spCE/spCA/spCC locals as the only block before the pointer group, so the frame offsets match the target's 0xBC/0xCA/0xCC/0xCE.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013829.3114061,
+  "score_before": 17373,
+  "score_after": 17373
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Not matched. Measured 2f87578af60fe37e4d23: score 16713 (69.5%), 455 differing rows. Frame is 0x100 against the target's 0xF8, so the stack layout is off by 8: spBC/spCE/spCA/spCC land at 0xe0/0xee/0xea/0xec instead of 0xbc/0xce/0xca/0xcc. The first thing to fix is the frame size and local order, then the register order. The draft also has a spurious extra `lw $a1,0x100($sp)` before func_8022B460. Next step: drop one 4-byte local (candidates: spE8[2] or the unused sp64..sp74 spill block) and check that the frame becomes 0xF8 before touching anything else. ido-5.3 gives a better score (14097) per the brief; try it with try_compiler first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034231.999657,
+  "score_before": 16713,
+  "score_after": 16713,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session (low effort budget). Saved best 16713 at rev 2f87578af60fe37e4d23 (own profile; 17373 at the later revision; ido-5.3 gives 14097). Frame is 0x100 vs target 0xF8, so the stack layout is off by 8: spBC/spCE/spCA/spCC land at 0xE0/0xEE/0xEA/0xEC instead of 0xBC/0xCE/0xCA/0xCC. Draft also has a spurious extra `lw $a1,0x100($sp)` before func_8022B460. Next step: drop unused declarations (spE0/spE8 ordering, sp74..sp64 pointer temporaries) so the 8-byte-smaller frame appears, then match the spBC/spCE/spCA/spCC order; then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041898.13165,
+  "score_before": 16713,
+  "score_after": 16713
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session. Re-measured saved best 16713 at rev 2f87578af60fe37e4d23 (ido-7.1 own profile). Diagnostic: ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul gives 14097 (trial a5cd18faf07e49c670b6); not exact. Frame is 0x100 vs target 0xF8, so locals sit 8 bytes too high (spBC/spCE/spCA/spCC at 0xE0/0xEE/0xEA/0xEC vs 0xBC/0xCE/0xCA/0xCC). Large mismatch (about 69% rows differ), many loops and float conversions. Next step: fix frame size first (try shrinking/reordering the 0x40-ish stack locals spE8/spF4/spE0 and the sp48..sp74 pointer group, or check whether spE8 is a single s32 array), then recheck register order in the material-table loop.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043542.985069,
+  "score_before": 16713,
+  "score_after": 16713
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Profile probe: this saved C scores 14097 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 16713 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797108759.696785,
+  "score_before": 16713,
+  "score_after": 14097
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Profile probe: this saved C scores 13821 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797111614.47424,
+  "score_before": 15715,
+  "score_after": 13821
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Cannot get closer in this session: 2196-byte function, draft at 15715 (71.3%) with 449 differing rows. Blocking mismatch: the stack layout of the 16-bit header locals. Target places spBC at 0xbc, spCA at 0xca, spCC at 0xcc, spCE at 0xce. Ours places them at 0xd8..0xe6, so the local declaration order is wrong, and every later stack slot follows from that. Next step: reorder the u16/s32 locals (spBC, spCA, spCC, spCE first) and recompile to match the header slots before touching the loop body. Untested.",
+  "by": "claude-haiku-61",
+  "created_at": 1797291466.482623,
+  "score_before": 16713,
+  "score_after": 15715,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Not matched. Saved best is 15715 (own profile), 13821 under ido-5.3 with the project flags (not applied). Tried this session: moving `u16 spBC` to the top of the locals gave 16160 (worse, discarded). Measured mismatch: the frame is 0x100 vs target 0xf8, and the header u16 slots sit at 0xfe/0xea/0xe6/0xe8 where the target has 0xbc/0xce/0xca/0xcc. The frame is 8 bytes too big, so shrinking an unused local/padding by 8 should be tried first. Next step: remove 8 bytes of frame (e.g. drop one of the s32 locals or shrink spE8[2] or the u8 temps) and check that the header slots land on 0xbc/0xca/0xcc/0xce before touching loops.",
+  "by": "claude-haiku-61",
+  "created_at": 1797392960.748312,
+  "score_before": 15715,
+  "score_after": 15715,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "claude-haiku-61: Not matched; releasing without a match. Results this session: own profile 15726 with the u16 header locals moved to the top (revision 7be2182cb93384f1fbe0; saved best 15715 is better, start from saved_best). ido-5.3 with project flags: original order 13821 (74.8%), top-of-locals order 13832. Every variant has the same root cause: the u16 header slots (spBC/spCE/spCA/spCC) are at 0xf0-0xf6 or 0xd8-0xe6, but the target has them at 0xbc/0xce/0xca/0xcc, and the s32 temp at 0xf4 in the target is at 0xe8 in ours. Next step: find which local declaration order gives the header u16s the lowest offsets (0xbc-0xcc) while the spF4/spE8/spE0 words sit at 0xe0-0xf8, and judge only stack rows (s) before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407990.994651,
+  "score_before": 15715,
+  "score_after": 15715,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Profile probe: this saved C scores 13821 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553239.7831712,
+  "score_before": 15715,
+  "score_after": 13821,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Profile probe: this saved C scores 13811 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797749021.475578,
+  "score_before": 15715,
+  "score_after": 13811,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Profile probe: this saved C scores 13807 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015142.803062,
+  "score_before": 15715,
+  "score_after": 13807,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
+ },
+ {
+  "function": "parseCommChunkData",
+  "text": "Profile probe: the attempt kept under another profile scores 13807 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), the saved C scores 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798133884.898453,
+  "score_before": 15715,
+  "score_after": 13807,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9b7e51e5d4584ca603a393d4369cc2a5bc2395247564c2f15874986a0ca6394c"
  }
 ]
