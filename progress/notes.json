@@ -13268,15 +13268,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
  },
  {
-  "function": "initCraftObject",
-  "text": "Not worked; session budget nearly used. Draft has compile warnings (incompatible pointer types on math_mtx4Identity(arg0 + 0x13C), temp_s0_2 = arg0 + 0x84, temp_s0_3 = arg0 + 0x418, func_80231A24(D_803236A4) with an M2C_UNK* prototype). Fix by declaring those as u8* / f32* consistently and checking the switch-case jump table (cases 0x6D..0x7C) against the target before editing bodies. Next step: make the draft compile, then compare the switch dispatch first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659368.203521,
-  "score_before": 14755,
-  "score_after": 14645,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
- },
- {
   "function": "updateVehicleWeaponFx",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 18; 172 differing rows (2 opcode, 94 register, 13 stack, 1 branch target, 17 operand, 10 reordered, 21 inserted, 14 deleted; advisory).\nTarget: lw $v0, 0x18($s0)\nCandidate: lw $v1, 0x18($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_8028B1F8\n  = swc1 $f4, 0x10($sp)\nr T: lw $v0, 0x18($s0) | C: lw $v1, 0x18($s0)\n  = addiu $at, $zero, 0x28\nr T: bnel $v0, $at, 0x1b4 | C: bnel $v1, $at, 0x1b4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFindings: frame is 0xE0 in target; sp60 is f32[16] matrix at 0x60 (math_mtx4Identity(sp60) / func_8029BFA4(arg0,spA0,sp60)), spA0 is M2C_UNK[13] (spA0[12] gives 0xd8 frame, [13] gives matching sw/lw offsets at start). Remaining diffs at candidate b7a4f6f5b380ceb5da38 (score 5103, worse score than saved 2642 but structurally closer): (1) temp_v0 (0x18 field) gets v1 not v0 and 0x1a0 pointer v0 not v1; declaration reorder did not flip it; (2) sp28 at 0x2c not 0x28 (reordering sp28 decl had no effect); (3) an extra mtc1 $zero,$f6 in the 0x29 branch of `if (x==2.0f) ... else if (x<2.0f)` block and bc1f/branch shift; (4) the 0x14C8 block and 0x2F8/0x2FC float blocks have register/order differences. Next step: fix (3) first (the extra zero-load in the 0x4C/0x1524 block), then registers via temp declaration order.",
   "by": "api-claude-haiku-5-5-20",
@@ -32790,14 +32781,6 @@
   "score_after": 17147
  },
  {
-  "function": "initCraftObject",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Draft is a per-actor init: sets arg0 fields, calls func_80224CA8, func_802F9668/func_802FA148, math_mtx4Identity(arg0+0x13C), then a switch on the s16 at arg0+0x1E with cases 0x6D..0x7C (0x70/0x73 share a body, 0x6D/0x6E/0x6F/0x71/0x72/0x74/0x75/0x7C) that each set f32 fields at 0x4A8..0x4B0 and 0x598..0x5A0 from D_8033EFxx constants and call func_802FD4xx(temp_s0 = arg0+0x364, f32). Compile errors: arg0+0x84 and arg0+0x418 are passed as f32* (declare temp as u8* and cast at the call), D_803236A4/B0/BC are passed to func_80231A24 as addresses (declare as u8 arrays or pass &). Next step: fix those, compile once, then check whether the switch compiles to a jump table (cases 0x6D..0x7C with 0x70/0x73 shared) before tuning bodies.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797406.2021172,
-  "score_before": 9000,
-  "score_after": 9000
- },
- {
   "function": "updateVehicleWeaponFx",
   "text": "Best score 149 (revision 97145347509fac2332b8 / 8ae2e6ad8220beb2b5f9 with a blank line added, same score). Remaining diff is almost entirely stack layout: target puts sp60 (the 4x4 matrix passed to math_mtx4Identity) at 0x60, spA0 (0x30 bytes, passed as a1 to the function pointer call) at 0xA0, spD0[3] at 0xD0; small float temps sp44/sp4C/sp44_a1 at 0x44/0x4c. Candidate puts sp60 at 0x9c and the small temps at 0x34/0x78/0x94. Declaration-order variants tried (sp60/spA0/spD0 in all four orders from the current source): 155, 167, 167, 167 (all worse). try_local_repairs families stack_padding and spill_normalization have no applicable untried steps. Also the candidate has cfe warnings about incompatible function-pointer types for the 0x64 call (M2C_UNK (**)(void*, M2C_UNK*)) and func_802AAB50 returns void* from spA0, which may be affecting arg types. Next step: fix the prototype of the 0x64 indirect call to match its real signature (e.g. void (*)(void*, void*)), then retry declaration order so that a 0x30-byte array sits between a 4x4 float matrix and a 3-float array, or pad with a dummy array before sp60 to push its offset from 0x9c to 0x60.",
   "by": "api-claude-haiku-5-5-20",
@@ -42160,14 +42143,6 @@
   "created_at": 1796822307.880075,
   "score_before": 17147,
   "score_after": 17147
- },
- {
-  "function": "initCraftObject",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); no match attempted. Draft is 2060 bytes, a per-actor init: arg0 field stores, func_80224CA8/func_802F9668/func_802FA148 calls, math_mtx4Identity(arg0+0x13C), then a switch on s16 at arg0+0x1E (cases 0x6D-0x7C). Known draft problems to fix first: arg0 + 0x84 / arg0 + 0x418 / arg0+0x13C assigned to f32* or passed to math_mtx4Identity give incompatible-pointer warnings (use (f32 *)(arg0 + off) or u8* locals consistently); func_80231A24 prototype wants a pointer to D_803236A4 typed as u8*; the switch's jump table should be checked against the target before editing bodies. Next step: compile the draft once, read the first mismatch, and fix the prologue (the func_80224CA8/func_802F9668 call order and the 0x33/8 arguments) before the switch bodies.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822315.716508,
-  "score_before": 9000,
-  "score_after": 9000
  },
  {
   "function": "updateVehicleWeaponFx",
@@ -53926,14 +53901,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
  },
  {
-  "function": "initCraftObject",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; session context nearly exhausted, so I am stopping here. Target 2060 bytes: per-actor init; arg0 field stores; calls func_80224CA8(0x33), func_80224CA8(8), func_802F9668/func_802FA148(sp24+0x10, 6); math_mtx4Identity(arg0+0x13C); switch on s16 at arg0+0x1E (cases 0x6D,0x6E,0x6F,0x70/0x73,0x71,0x72,0x74,0x75,0x7C) each setting f32 fields 0x4A8/0x4AC/0x4B0 from D_8033EFxx constants and func_802FD4xx calls on arg0+0x364. Draft fixes needed: the 'M2C_FIELD(arg0, s16*, 0x1E) = func_802AED98(sp24)' pattern and the temp_s0/temp_v0 pointer typedefs (use void*), and the fallthrough from a switch on s16 with no default. Next step: compile a version with the prologue (arg0->0xC=0, two func_80224CA8 calls, the func_802F9668/func_802FA148 pair) before the switch, then match the switch jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849710.747179,
-  "score_before": 9000,
-  "score_after": 9000
- },
- {
   "function": "updateVehicleWeaponFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still 149 (saved best, revision 97145347509fac2332b8). Remaining diff is stack layout only. Tried this session: try_local_repairs on the saved revision (6 variants: branch_orientation, do-while flattening, goto wrapper, u32 m18, field reorder, pointer arithmetic) gave 149 (no change) or worse (179, 679, 1179). compile_variants moving sp60 to a 4x4 array and reordering spA0/spD0 gave 173-179 (worse). Target wants sp60 at 0x60, spA0 at 0xA0, spD0 at 0xD0; the candidate puts sp60 at 0x9C. Next step: keep the saved source and try declaring sp60 as a 0x40-byte char array in the first slot (before spD0 and spA0) so that it sits at the bottom of the frame, or move the sp44/sp4C floats above the arrays.",
   "by": "api-claude-haiku-5-5-20",
@@ -59035,15 +59002,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
  },
  {
-  "function": "initCraftObject",
-  "text": "Not matched; low-effort session. Best saved score 9000 (82.5%, revision aaf13e891512efc8724e, draft unchanged). Judged: changing the extern prototype func_8021B838 from (s32,f32) to (s32,s32) removes the bogus `lui $a1,0x4000` (target has `addiu $a1,$zero,2` for func_8021B838(temp_v0_2, 2)) but total score rose to 9040, so the prototype change alone is a net loss. Remaining diffs: target uses `lwc1 $f0,%lo(D_8033EFCC)($at)` loads and `mfc1 $a2,$f0` where ours loads through `$v1` pointer arithmetic and `move $a2,$zero`; the D_8033EF7C data (jump table of case addresses) differs from ROM, so the switch lowering is wrong; and 0.0f/0 int args need the right per-callee types. Next step: from saved best, make the switch on arg0 s16 at 0x1E use a jump-table-friendly shape (a case list covering 0x6D..0x75 with the missing default cases) and check D_8033EF7C with get_data_unit before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866258.555903,
-  "score_before": 14645,
-  "score_after": 9000,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
- },
- {
   "function": "updateVehicleWeaponFx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low-effort budget); claimed and released to hand off. Saved best 149 (revision 97145347509fac2332b8) is the starting point, per earlier handoffs; the remaining diff there is stack layout only (target: sp60 at 0x60, spA0[0x30] at 0xA0, spD0[3] at 0xD0, sp44/sp4C near 0x44/0x4C; candidate frame ~0x20 bytes too high). Prior trials: moving sp60 before spA0/spD0 gave 167 (worse). Next step: from saved best, keep the declaration order and try shrinking the spA0/spD0 region (e.g. declare spD0 before spA0 with the dummy __repair_* locals removed) and check the frame size with a single compile_patch before any register work.",
   "by": "api-claude-haiku-5-5-20",
@@ -63572,15 +63530,6 @@
   "created_at": 1796877316.098824,
   "score_before": 1940,
   "score_after": 1940
- },
- {
-  "function": "initCraftObject",
-  "text": "Not matched. Best stays saved_best aaf13e891512efc8724e (9000, 82.5%); restore it with get_candidate(base=saved_best). Tried this session: func_8021B838(temp_v0_2, 2) via a cast function pointer ((void(*)(s32,s32))func_8021B838)(...) gives 9200 (worse; it emits lui/addiu t9 + jalr, not jal). Changing the extern prototype to (s32,s32) was known to be net worse (9040). The 0.0f/0 calls (func_8021B838(x,0.0f) etc.) need integer-zero constants to produce `move $a1,$zero`; the target's 2 arg is an integer literal, so a per-call s32 form is needed without changing the prototype. Also the target uses `lwc1 $f0, %lo(D_8033EFCC)($at)` x8 and `mfc1 $a2,$f0` x4 where we emit lwc1 $f16,(v1) x16, so the float globals are loaded differently (address-of-global register, not lui/addiu per use). Link diagnostic: D_8033EF7C data differs (a table of func pointers at 0x8033EF7C, 0x8033EFBC end), likely a jump table for the switch on arg0->0x1E; the case order / case labels need matching. Next step: restructure the float global loads (use a local f32 copy per field write) and try dummy cases to match the jump table.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877334.537586,
-  "score_before": 9000,
-  "score_after": 9000,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
  },
  {
   "function": "updateVehicleWeaponFx",
@@ -71951,15 +71900,6 @@
   "created_at": 1797013729.722663,
   "score_before": 13140,
   "score_after": 13140
- },
- {
-  "function": "initCraftObject",
-  "text": "Saved best aaf13e891512efc8724e (score 9000) re-verified; try_local_repairs (6 families/variants) gave no improvement: scalar_storage_reuse, declaration_order, sp24 type, temp_s0 cast, func_802FD430 int param (9670, worse). Remaining first mismatch: func_8021B838(temp_v0_2, 2) emits lui $a1,0x4000 (float 2.0) where target has addiu $a1,$zero,2, so that callee's 2nd param must be integer in this call while the 0.0f calls use float; a cast function-pointer costs t9 load (9200). Untested next step: find a second extern name or split the prototype so the integer-argument call sites use an s32 signature while 0.0f sites keep f32 (both calls to same symbol). Structure of the function (switch on s16 at arg0+0x1E with 11 cases, many f32 constants D_8033EFxx) is otherwise plausible but 157 mismatch rows remain.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013771.5880802,
-  "score_before": 9000,
-  "score_after": 9000,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
  },
  {
   "function": "emitGfxStateDl",
@@ -87211,14 +87151,6 @@
   "created_at": 1797080113.0637052,
   "score_before": 11307,
   "score_after": 11307
- },
- {
-  "function": "initCraftObject",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget nearly used); no compile run. Start from get_candidate(base=saved_best), revision aaf13e891512efc8724e, score 9000 (82.5%). Known first mismatch: func_8021B838(temp_v0_2, 2) should pass an integer 2 (target addiu $a1,$zero,2), but the draft emits a float 2.0. Prototype changes and cast-function-pointer forms were already tried and were worse (9040, 9200). Next step: fix the float/int argument typing for the func_8021B838 calls with a distinct helper prototype, then re-measure before touching the switch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080117.661721,
-  "score_before": 9000,
-  "score_after": 9000
  },
  {
   "function": "func_8020CE90",
@@ -102501,15 +102433,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
  },
  {
-  "function": "initCraftObject",
-  "text": "Compiled a compact rewrite (rev 230245ea98727d384be1, score 17575, worse than saved best 8785). Restored saved_best 4ab926b325893a469f04 as the handoff candidate. Findings from the diff: (1) func_8021B838(handle, X) takes f32 as its second argument. The target loads 2.0 as 0x40000000 (lui $a1,0x4000) and 0.0 as `move $a1,$zero`, so write 2.0f and 0.0f, not 2 and 0. (2) The linker reports the data for D_8033EF7C differs from ROM (ROM looks like a table of pointers 0x80286xxx-style, not floats). Check that data region boundary before tuning code. (3) The `func_802FD4xx(temp, n)` calls take integer or float args that differ per case: it is worth fixing the arg types per call. Next step: restore saved_best, fix item 1 and the func_8021B838 float args, then recompile and check the data-region warning.",
-  "by": "claude-haiku-61",
-  "created_at": 1797290176.103816,
-  "score_before": 9000,
-  "score_after": 9000,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
- },
- {
   "function": "updateVehicleWeaponFx",
   "text": "Stopping here on purpose: this session's context is long and the remaining work (stack reordering of spA0/spD0 around the 0x40-byte sp60 matrix) needs several careful compiles. Saved best 149 (rev 97145347509fac2332b8) remains. Tried: sp60 moved first (167); sp60 as f32 sp60[16] (161, rev 94c1a6b8f7744c671442; frame 0x120 vs target 0xe0, sp60 at 0xdc vs target 0x60). Next step: from the saved best, declare sp60 as f32 sp60[16], pass sp60 without &, and reorder spA0/spD0 so the frame becomes 0xe0 with sp60 at 0x60 and spA0 at 0xa0.\nf32 sp60[16] on top of the saved best's local order, and sp60 moved first in the locals list.\n161 (worse than saved 149); frame 0x120 vs target 0xe0.",
   "by": "claude-haiku-61",
@@ -110234,15 +110157,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
  },
  {
-  "function": "initCraftObject",
-  "text": "Not matched. Best measured score 8785 (82.9%), at revision fe5c8c456ecae095de24 (the 0.0f change at the first func_8021B838(M2C_FIELD(arg0,s32*,0x414),0) call). Findings: (1) The integer-literal call func_8021B838(temp_v0_2, 2) still emits `lui $a1,0x4000` (2.0f) because the prototype in this draft declares the second parameter as f32, so the literal 2 is converted to float. The target emits `addiu $a1,$zero,2`, so the prototype's second parameter must be an integer type (s32) for this call. Fix the prototype, not the literal. Same caveat for the func_8021B838 calls with 0: the target's `move $a1,$zero` is the integer form of zero, so check whether they should be s32 as well. This corrects the earlier note that said 2.0f was right; it is not. (2) Remaining diff: the switch arms load the f32 constants D_8033EFCC.. with `lwc1 $f0,%lo(D_8033EFCC)($at)` (x8) and `mfc1 $a2,$f0` (x4) in the target, where ours reloads through `addiu $v1` and uses `move $a2,$zero`. (3) Linker data D_8033EF7C differs over 0x8033EF7F-0x8033EFBC (ROM 80 28 e6 1c..., ours 80 28 e6 14...), so the switch's pointer table / case order is off. Next step: change the func_8021B838(temp_v0_2, ...) prototype to s32 second arg and recompile, then check the D_8033EF7C data diff before editing the switch arms.",
-  "by": "claude-haiku-61",
-  "created_at": 1797392686.121618,
-  "score_before": 9000,
-  "score_after": 8785,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
- },
- {
   "function": "updateVehicleWeaponFx",
   "text": "Releasing with a reason, not a score: this session's allowance is nearly used and a fresh 2156-byte source would need to be pasted in full for each compile. The saved best (rev 97145347509fac2332b8, score 149) stays as the start. Earlier attempts: sp60-first (167), f32 sp60[16] (161, frame 0x120 vs target 0xe0). My one compile this session sent a placeholder instead of the real C, so it measured nothing (3/4 budget left, not a real attempt). Next step: fetch get_candidate(base=\"saved_best\"), compile the complete source once, and fix the stack layout of spD0/spA0/sp60 to match the target frame 0xe0 with sp60 at 0x60.",
   "by": "claude-haiku-61",
@@ -114909,15 +114823,6 @@
   "score_before": 11814,
   "score_after": 11337,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
- },
- {
-  "function": "initCraftObject",
-  "text": "Not matched; best stays at 8785 (revision 4ab926b325893a469f04). Stopping now because the next step is a multi-block switch rebuild, which I cannot finish at this effort level. Measured: (1) func_8021B838's second argument is an integer in the target (`addiu $a1,$zero,2`, `move $a1,$zero`). The s32 prototype plus literal 2 gave 8825 (worse), so keep the f32 form until the rest of the function matches. (2) The linker reports the jump table at D_8033EF7C differs (first entries 0x8028e61c/e9c8/eaf0 in ROM vs mine), so the switch case-to-block mapping is wrong. (3) The target loads the float table with `lwc1 $f0,%lo(D_8033EFCC)($at)` eight times and reuses $f0 through mfc1; my draft reloads per use. Next step: read the jump table with read_data at 0x8033EF7C, map each case label to its target block, then fix the float loads.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407782.803052,
-  "score_before": 8785,
-  "score_after": 8785,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
  },
  {
   "function": "updateVehicleWeaponFx",
@@ -134022,5 +133927,100 @@
   "score_before": 5565,
   "score_after": 0,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:046c1c0c8a2c664dcfdfd4596776551131d9be8df9871ff1214f86cfbecd1108"
+ },
+ {
+  "function": "initCraftObject",
+  "text": "Not worked; session budget nearly used. Draft has compile warnings (incompatible pointer types on math_mtx4Identity(arg0 + 0x13C), temp_s0_2 = arg0 + 0x84, temp_s0_3 = arg0 + 0x418, func_80231A24(D_803236A4) with an M2C_UNK* prototype). Fix by declaring those as u8* / f32* consistently and checking the switch-case jump table (cases 0x6D..0x7C) against the target before editing bodies. Next step: make the draft compile, then compare the switch dispatch first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659368.203521,
+  "score_before": 14755,
+  "score_after": 14645,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
+ },
+ {
+  "function": "initCraftObject",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Draft is a per-actor init: sets arg0 fields, calls func_80224CA8, func_802F9668/func_802FA148, math_mtx4Identity(arg0+0x13C), then a switch on the s16 at arg0+0x1E with cases 0x6D..0x7C (0x70/0x73 share a body, 0x6D/0x6E/0x6F/0x71/0x72/0x74/0x75/0x7C) that each set f32 fields at 0x4A8..0x4B0 and 0x598..0x5A0 from D_8033EFxx constants and call func_802FD4xx(temp_s0 = arg0+0x364, f32). Compile errors: arg0+0x84 and arg0+0x418 are passed as f32* (declare temp as u8* and cast at the call), D_803236A4/B0/BC are passed to func_80231A24 as addresses (declare as u8 arrays or pass &). Next step: fix those, compile once, then check whether the switch compiles to a jump table (cases 0x6D..0x7C with 0x70/0x73 shared) before tuning bodies.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797406.2021172,
+  "score_before": 9000,
+  "score_after": 9000
+ },
+ {
+  "function": "initCraftObject",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget); no match attempted. Draft is 2060 bytes, a per-actor init: arg0 field stores, func_80224CA8/func_802F9668/func_802FA148 calls, math_mtx4Identity(arg0+0x13C), then a switch on s16 at arg0+0x1E (cases 0x6D-0x7C). Known draft problems to fix first: arg0 + 0x84 / arg0 + 0x418 / arg0+0x13C assigned to f32* or passed to math_mtx4Identity give incompatible-pointer warnings (use (f32 *)(arg0 + off) or u8* locals consistently); func_80231A24 prototype wants a pointer to D_803236A4 typed as u8*; the switch's jump table should be checked against the target before editing bodies. Next step: compile the draft once, read the first mismatch, and fix the prologue (the func_80224CA8/func_802F9668 call order and the 0x33/8 arguments) before the switch bodies.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822315.716508,
+  "score_before": 9000,
+  "score_after": 9000
+ },
+ {
+  "function": "initCraftObject",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; session context nearly exhausted, so I am stopping here. Target 2060 bytes: per-actor init; arg0 field stores; calls func_80224CA8(0x33), func_80224CA8(8), func_802F9668/func_802FA148(sp24+0x10, 6); math_mtx4Identity(arg0+0x13C); switch on s16 at arg0+0x1E (cases 0x6D,0x6E,0x6F,0x70/0x73,0x71,0x72,0x74,0x75,0x7C) each setting f32 fields 0x4A8/0x4AC/0x4B0 from D_8033EFxx constants and func_802FD4xx calls on arg0+0x364. Draft fixes needed: the 'M2C_FIELD(arg0, s16*, 0x1E) = func_802AED98(sp24)' pattern and the temp_s0/temp_v0 pointer typedefs (use void*), and the fallthrough from a switch on s16 with no default. Next step: compile a version with the prologue (arg0->0xC=0, two func_80224CA8 calls, the func_802F9668/func_802FA148 pair) before the switch, then match the switch jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849710.747179,
+  "score_before": 9000,
+  "score_after": 9000
+ },
+ {
+  "function": "initCraftObject",
+  "text": "Not matched; low-effort session. Best saved score 9000 (82.5%, revision aaf13e891512efc8724e, draft unchanged). Judged: changing the extern prototype func_8021B838 from (s32,f32) to (s32,s32) removes the bogus `lui $a1,0x4000` (target has `addiu $a1,$zero,2` for func_8021B838(temp_v0_2, 2)) but total score rose to 9040, so the prototype change alone is a net loss. Remaining diffs: target uses `lwc1 $f0,%lo(D_8033EFCC)($at)` loads and `mfc1 $a2,$f0` where ours loads through `$v1` pointer arithmetic and `move $a2,$zero`; the D_8033EF7C data (jump table of case addresses) differs from ROM, so the switch lowering is wrong; and 0.0f/0 int args need the right per-callee types. Next step: from saved best, make the switch on arg0 s16 at 0x1E use a jump-table-friendly shape (a case list covering 0x6D..0x75 with the missing default cases) and check D_8033EF7C with get_data_unit before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866258.555903,
+  "score_before": 14645,
+  "score_after": 9000,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
+ },
+ {
+  "function": "initCraftObject",
+  "text": "Not matched. Best stays saved_best aaf13e891512efc8724e (9000, 82.5%); restore it with get_candidate(base=saved_best). Tried this session: func_8021B838(temp_v0_2, 2) via a cast function pointer ((void(*)(s32,s32))func_8021B838)(...) gives 9200 (worse; it emits lui/addiu t9 + jalr, not jal). Changing the extern prototype to (s32,s32) was known to be net worse (9040). The 0.0f/0 calls (func_8021B838(x,0.0f) etc.) need integer-zero constants to produce `move $a1,$zero`; the target's 2 arg is an integer literal, so a per-call s32 form is needed without changing the prototype. Also the target uses `lwc1 $f0, %lo(D_8033EFCC)($at)` x8 and `mfc1 $a2,$f0` x4 where we emit lwc1 $f16,(v1) x16, so the float globals are loaded differently (address-of-global register, not lui/addiu per use). Link diagnostic: D_8033EF7C data differs (a table of func pointers at 0x8033EF7C, 0x8033EFBC end), likely a jump table for the switch on arg0->0x1E; the case order / case labels need matching. Next step: restructure the float global loads (use a local f32 copy per field write) and try dummy cases to match the jump table.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877334.537586,
+  "score_before": 9000,
+  "score_after": 9000,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
+ },
+ {
+  "function": "initCraftObject",
+  "text": "Saved best aaf13e891512efc8724e (score 9000) re-verified; try_local_repairs (6 families/variants) gave no improvement: scalar_storage_reuse, declaration_order, sp24 type, temp_s0 cast, func_802FD430 int param (9670, worse). Remaining first mismatch: func_8021B838(temp_v0_2, 2) emits lui $a1,0x4000 (float 2.0) where target has addiu $a1,$zero,2, so that callee's 2nd param must be integer in this call while the 0.0f calls use float; a cast function-pointer costs t9 load (9200). Untested next step: find a second extern name or split the prototype so the integer-argument call sites use an s32 signature while 0.0f sites keep f32 (both calls to same symbol). Structure of the function (switch on s16 at arg0+0x1E with 11 cases, many f32 constants D_8033EFxx) is otherwise plausible but 157 mismatch rows remain.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013771.5880802,
+  "score_before": 9000,
+  "score_after": 9000,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
+ },
+ {
+  "function": "initCraftObject",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session budget nearly used); no compile run. Start from get_candidate(base=saved_best), revision aaf13e891512efc8724e, score 9000 (82.5%). Known first mismatch: func_8021B838(temp_v0_2, 2) should pass an integer 2 (target addiu $a1,$zero,2), but the draft emits a float 2.0. Prototype changes and cast-function-pointer forms were already tried and were worse (9040, 9200). Next step: fix the float/int argument typing for the func_8021B838 calls with a distinct helper prototype, then re-measure before touching the switch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080117.661721,
+  "score_before": 9000,
+  "score_after": 9000
+ },
+ {
+  "function": "initCraftObject",
+  "text": "Compiled a compact rewrite (rev 230245ea98727d384be1, score 17575, worse than saved best 8785). Restored saved_best 4ab926b325893a469f04 as the handoff candidate. Findings from the diff: (1) func_8021B838(handle, X) takes f32 as its second argument. The target loads 2.0 as 0x40000000 (lui $a1,0x4000) and 0.0 as `move $a1,$zero`, so write 2.0f and 0.0f, not 2 and 0. (2) The linker reports the data for D_8033EF7C differs from ROM (ROM looks like a table of pointers 0x80286xxx-style, not floats). Check that data region boundary before tuning code. (3) The `func_802FD4xx(temp, n)` calls take integer or float args that differ per case: it is worth fixing the arg types per call. Next step: restore saved_best, fix item 1 and the func_8021B838 float args, then recompile and check the data-region warning.",
+  "by": "claude-haiku-61",
+  "created_at": 1797290176.103816,
+  "score_before": 9000,
+  "score_after": 9000,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
+ },
+ {
+  "function": "initCraftObject",
+  "text": "Not matched. Best measured score 8785 (82.9%), at revision fe5c8c456ecae095de24 (the 0.0f change at the first func_8021B838(M2C_FIELD(arg0,s32*,0x414),0) call). Findings: (1) The integer-literal call func_8021B838(temp_v0_2, 2) still emits `lui $a1,0x4000` (2.0f) because the prototype in this draft declares the second parameter as f32, so the literal 2 is converted to float. The target emits `addiu $a1,$zero,2`, so the prototype's second parameter must be an integer type (s32) for this call. Fix the prototype, not the literal. Same caveat for the func_8021B838 calls with 0: the target's `move $a1,$zero` is the integer form of zero, so check whether they should be s32 as well. This corrects the earlier note that said 2.0f was right; it is not. (2) Remaining diff: the switch arms load the f32 constants D_8033EFCC.. with `lwc1 $f0,%lo(D_8033EFCC)($at)` (x8) and `mfc1 $a2,$f0` (x4) in the target, where ours reloads through `addiu $v1` and uses `move $a2,$zero`. (3) Linker data D_8033EF7C differs over 0x8033EF7F-0x8033EFBC (ROM 80 28 e6 1c..., ours 80 28 e6 14...), so the switch's pointer table / case order is off. Next step: change the func_8021B838(temp_v0_2, ...) prototype to s32 second arg and recompile, then check the D_8033EF7C data diff before editing the switch arms.",
+  "by": "claude-haiku-61",
+  "created_at": 1797392686.121618,
+  "score_before": 9000,
+  "score_after": 8785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
+ },
+ {
+  "function": "initCraftObject",
+  "text": "Not matched; best stays at 8785 (revision 4ab926b325893a469f04). Stopping now because the next step is a multi-block switch rebuild, which I cannot finish at this effort level. Measured: (1) func_8021B838's second argument is an integer in the target (`addiu $a1,$zero,2`, `move $a1,$zero`). The s32 prototype plus literal 2 gave 8825 (worse), so keep the f32 form until the rest of the function matches. (2) The linker reports the jump table at D_8033EF7C differs (first entries 0x8028e61c/e9c8/eaf0 in ROM vs mine), so the switch case-to-block mapping is wrong. (3) The target loads the float table with `lwc1 $f0,%lo(D_8033EFCC)($at)` eight times and reuses $f0 through mfc1; my draft reloads per use. Next step: read the jump table with read_data at 0x8033EF7C, map each case label to its target block, then fix the float loads.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407782.803052,
+  "score_before": 8785,
+  "score_after": 8785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
  }
 ]
