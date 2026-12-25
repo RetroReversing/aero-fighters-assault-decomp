@@ -12374,14 +12374,6 @@
   "score_after": 5977
  },
  {
-  "function": "func_802D697C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Machine draft has a `goto block_7` and `goto block_19` (m2c control flow that IDO will not emit as-is), a sp88[3] array, and many M2C_FIELD float reads. Next step: first compile the draft as-is to see its frame size, then rewrite the two gotos as if/else blocks and check the sp88 offsets against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657459.533267,
-  "score_before": 12465,
-  "score_after": 12465
- },
- {
   "function": "runScriptCommand",
   "text": "Stalled, not near a match. Best C is still the m2c-based 10221-10223 (sp_pad[0xC] local only changes frame to 0xB8, which is the target frame size, but is a fake pad; the real local may be a larger struct). Findings: (1) the linker diff says the jump table D_80344584 contents differ from the ROM (ours 0x802F8D6C/0x802F8D1C..., ROM 0x802F9104 for cases 0/1, 0x802F8D18/24/4C/64 next), so the case-to-block mapping (which cases share code, esp. 0,1,14,28 -> return 1 and 8 falling into 9) is wrong; the table is 29 entries (sltiu 0x1D). (2) Target calls func_80207130 with a0=0 and passes temp_a2 nowhere; the ROM code keeps a2 live across calls (lbu into $a2, sll $t6,$a2,2) while ours reloads into $v0. (3) Several cases (case 3/4/5/6) use a separate return-0/return-1 path in ROM (b .L434 shared exit) instead of per-case return 1. Next step: rebuild the switch from the ROM jump table first (read D_80344584 via read_data, map each index to its label address in the assembly), then add cases in that exact grouping before touching arithmetic.",
   "by": "api-claude-haiku-5-5-20",
@@ -31900,14 +31892,6 @@
   "score_after": 4495
  },
  {
-  "function": "func_802D697C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Draft has goto block_7 / block_19 and a block-scoped sp88[3] array inside the else branch (should be hoisted to function scope), plus many M2C_FIELD float reads and a `arg0_in = 0` leftover. Next step: hoist sp88 to function scope, rewrite the gotos as an if/else around the `temp_v0_2 == 3` branch, then compile to read the frame size and first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794892.9574258,
-  "score_before": 7628,
-  "score_after": 7628
- },
- {
   "function": "runScriptCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). The draft's switch cases (2..28) and the jump table need checking first: the handoff notes say the ROM jump table D_80344584 contents differ from ours, so case labels/ordering must be verified against the target. Next step: compile the draft with sp_pad removed and the M2C_FIELD accesses rewritten as struct fields; compare the frame size (target 0xB8) against the switch's jump-table shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -41246,14 +41230,6 @@
   "created_at": 1796819696.441899,
   "score_before": 4495,
   "score_after": 4495
- },
- {
-  "function": "func_802D697C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget nearly used); draft unchanged. Next step: hoist sp88[3] to function scope, rewrite the goto block_7 / block_19 control flow as if/else, replace M2C_FIELD float reads with typed struct fields, then compile to check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819707.166285,
-  "score_before": 7628,
-  "score_after": 7628
  },
  {
   "function": "runScriptCommand",
@@ -53001,15 +52977,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e09a63baca79eef52f3e17aca1df38905203c5d3a584692eb1beda3d2e4599f8"
  },
  {
-  "function": "func_802D697C",
-  "text": "Not matched. Saved best 7373 (rev e343d2049317dcab93cc). Tried a clean rewrite (sp88[3] at function scope, if/else instead of gotos, typed field reads, fn-pointer cast for the 0x64 call): scored 13532, worse. Target frame is 0x98 (sp58 at 0x58, sp20 at 0x20, sp28 at 0x28, sp88 at 0x88, args spilled at 0x9c/0xa0 with arg2 arriving in $a2 as integer bits and reloaded with lwc1 from 0xA0($sp)). Our frame is 0x78. Target keeps arg0 in $a3 across calls. The E2==3 path copies sp88 into 0xFC/0x100/0x104 without setting sp88 in that path, so sp88 is probably filled by a call or struct copy I have not identified. Next step: check the asm before the first call for where sp88 is written, and try declaring arg2 as s32 with a float view so it is spilled as an integer.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848247.115825,
-  "score_before": 7739,
-  "score_after": 7739,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afd02013b4056088b5be02e21357bfcb020ca92be1258f95e78426591e951101"
- },
- {
   "function": "runScriptCommand",
   "text": "Not matched; best 6278 at rev dc9af420b747aa8d82e5. Fixes so far: arg0[0x60] / arg1[0x1D] / arg1[0x1C] must be cast to u8 via pointer arithmetic (incomplete-type error otherwise); adding a 'void *sp3C; s32 sp_pad[0xC];' local gives the target's frame size 0x98 (addiu -0xb8). Remaining: (1) the switch jump table D_80344584 entries 0 and 1 point to 0x802F9104 (the shared 'return 1' epilogue) in the ROM but to 0x802F8D60 in ours; entry 5 is 0x8D64 in ROM vs 0x8D68 in ours, so case 4's fall-through block is one instruction longer. (2) Target keeps 'return 1' as 'b .L434' to the far epilogue; ours emits 'addiu v0,zero,1' inline. (3) sp6C sits at 0x6c in the target but 0x84 in ours; declaring sp_pad before sp6C did not change the score. Next step: try making the case 4 block end in a fall-through into an explicit shared 'return 1' label (e.g. a goto to a common exit after the switch), so cases 0/1/14/28 and the default share one block, and check whether the table entries 0/1 move to 0x9104.",
   "by": "api-claude-haiku-5-5-20",
@@ -58138,14 +58105,6 @@
   "score_after": 18441
  },
  {
-  "function": "func_802D697C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. The draft is messy (goto block_7 with a block-scoped sp88[3] that must be hoisted to function scope, many temps, M2C_FIELD float reads). Handoff from earlier notes still applies: a rewrite scored 13532 (worse than saved best 7373 at rev e343d2049317dcab93cc). Next step: start from the saved best revision, hoist sp88[3] to function scope, rewrite goto block_7 as if/else, replace M2C_FIELD float reads with typed fields, then compile to check the 0x98 frame and the spills at 0x9c/0xa0.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863394.571448,
-  "score_before": 7373,
-  "score_after": 7373
- },
- {
   "function": "runScriptCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Saved best 6278 at rev dc9af420b747aa8d82e5. Verify the switch jump table D_80344584 targets against the ROM before editing case labels: the draft's fall-through cases (case 4 into 0/1/14/28, case 8 into 9) and the case 0/1 entries pointing at the shared 'return 1' epilogue are unconfirmed. The sp_pad[0xC] local is a frame-size placeholder (target frame 0x98, addiu -0xb8); replace it with the real locals once the table matches. Next step: read the jump table words with read_data, then fix the case list to match them.",
   "by": "api-claude-haiku-5-5-20",
@@ -62533,14 +62492,6 @@
   "created_at": 1796875094.3368928,
   "score_before": 3251,
   "score_after": 3251
- },
- {
-  "function": "func_802D697C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: this session is ending for capacity. Use saved best rev e343d2049317dcab93cc (score 7373). The C shown in this claim is the m2c draft, which is messier and does not compile cleanly. A clean rewrite scored 13532 (worse). Target frame is 0x98: sp58 at 0x58, sp20 at 0x20, sp28 at 0x28, sp88 at 0x88, and the args are spilled at 0x9c/0xa0. arg2 arrives in $a2 as integer bits and is reloaded with lwc1 from 0xA0($sp). Next step: hoist sp88[3] to function scope, then fix the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875102.346909,
-  "score_before": 7373,
-  "score_after": 7373
  },
  {
   "function": "runScriptCommand",
@@ -86842,14 +86793,6 @@
   "score_after": 2954
  },
  {
-  "function": "func_802D697C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Best remains saved rev e343d2049317dcab93cc (score 7373); the m2c draft in this claim does not compile (goto block_7 into a block-scoped sp88[3], M2C_FIELD float reads, __repair_cmp hacks). Target frame 0x98: sp58@0x58, sp20@0x20, sp28@0x28, sp88@0x88. Next step: from the saved best, hoist sp88[3] to function scope and replace the goto with a plain if/else, then fix the frame size before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079560.071182,
-  "score_before": 7373,
-  "score_after": 7373
- },
- {
   "function": "func_802E7914",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Best remains saved rev (about 10532; prior attempt 10562). The m2c draft has arity errors in the vtable slot 0x1C calls (cases 1/3/11 pass 2 args while the declared type takes 3; cases 2/10 pass 3 args) and the sp88/sp4C save-restore around math_mtx4Identity is guessed. Frame target 0x98 with sp58 as a 0x40-byte Mtx. Next step: fix the call arities and the cast types for slot 0x1C first, then recheck the sp4C/sp88 swap around math_mtx4Identity before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -101574,15 +101517,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e09a63baca79eef52f3e17aca1df38905203c5d3a584692eb1beda3d2e4599f8"
  },
  {
-  "function": "func_802D697C",
-  "text": "Not matched. Compiled only a 19-instruction stub (prologue, the mE0 branch and the mDC/1A0 vtable call at +0x64). That stub is not informative for registers. Saved best is rev 2950bf9eaa58a8e3d8b4 (historical 7056): restore it with get_candidate(base=\"saved_best\") before continuing. Target frame is 0x98 with args spilled at 0x9c/0xa0 (a1, a2) and arg0 in $a3 via move. Next step: full rewrite of the body from the target assembly, keeping the if (mE2==4) / else branch, the mF0/mF4 compare block, and the clamps, then fix the frame size. Note that the m2c repair temporaries (__repair_cmp_*) and goto block_7 should be removed once the control flow matches.",
-  "by": "claude-haiku-61",
-  "created_at": 1797283864.53193,
-  "score_before": 7739,
-  "score_after": 7739,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afd02013b4056088b5be02e21357bfcb020ca92be1258f95e78426591e951101"
- },
- {
   "function": "runScriptCommand",
   "text": "Stopped after 2 compiles at low effort. Best compiled candidate is rev 30cfefeca3ed018a75e3, score 5253 (saved 6278 superseded). Needs the externs D_8032AA74, D_803445F8, D_80328C1C, D_80328C40 and the prototypes in the candidate header, or it does not link. Remaining diffs: (1) case 4 ends with the target storing +0, then `b .L434` with the +4 store in the delay slot; ours stores +4 after the branch. Try a shared tail for cases 0/1/14/28 rather than separate return-1 blocks. (2) ROM jump table D_80344584 differs from ours: ROM entries 0/1 point at 0x802F9104, ours at 0x802F8D60. Check which case labels share that block. (3) Frame: target uses addiu $s0,$sp,0x6c, ours 0xb4, so sp_pad/sp3C layout needs shrinking. Next step: fix the jump-table case grouping first, then the case-4 tail, then registers.",
   "by": "claude-haiku-61",
@@ -109475,15 +109409,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e09a63baca79eef52f3e17aca1df38905203c5d3a584692eb1beda3d2e4599f8"
  },
  {
-  "function": "func_802D697C",
-  "text": "Not matched; releasing now. Saved best rev 2950bf9eaa58a8e3d8b4 (historical 7056) is still the best; restore it with get_candidate(base=\"saved_best\"). A flat-float rewrite (rev 3a1733eced2e01bc90a6) scored 15131, worse: it gets a 0x70 frame, but the target is 0x98. Target facts: a1/a2 spill at 0x9c/0xa0, arg0 is spilled to 0x98 and reloaded via lw $a3 before each use, the vtable call at +0x64 on mDC->1A0 writes its out-param to sp+0x58, sp88[3] is an s32 array at 0x88..0x90 (stored into +0xFC/+0x100/+0x104 on the mE2==3 path), ra is spilled at 0x14, and the sp20 slot (arg0+0x2C) is at 0x20. Next step: keep the saved-best structure and fix the frame first: add an s32 sp58 local and an sp88[3] array in the same block as the else branch, then check whether the vtable call (M2C_FIELD cast on a function pointer) is needed to get the 0x98 frame.",
-  "by": "claude-haiku-61",
-  "created_at": 1797390262.732283,
-  "score_before": 7739,
-  "score_after": 7739,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afd02013b4056088b5be02e21357bfcb020ca92be1258f95e78426591e951101"
- },
- {
   "function": "runScriptCommand",
   "text": "Not matched; best is still saved rev 30cfefeca3ed018a75e3 (score 5253). Findings: the switch jump table D_80344584 in the ROM differs from what the candidate's case labels produce. ROM entries [0] and [1] are 0x802F9104 (both), [2] 0x802F8D18, [3] 0x802F8D24, [4] 0x802F8D4C, while the candidate's first entries are 0x802F8D60 (cases 0/1 share one target, not the ROM's). Case 4 in the target stores +0 then `b .L434` with the +4 store in the delay slot; the candidate falls through instead. Tried local repairs (6 variants: operand/temp renames, do-while removal, sp6C as u32, a goto block): none beat 5253. Next step: derive the case-to-label mapping from the ROM jump table (read D_80344584 with read_data) and fix case 0/1 targets before editing any statement order. Also: the decl sp_pad[0xC] is probably wrong; check the frame size against the target first.",
   "by": "claude-haiku-61",
@@ -114156,14 +114081,6 @@
   "score_before": 2944,
   "score_after": 2944,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
- },
- {
-  "function": "func_802D697C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without compiling this session, so no new measurement. Saved best 7739 (rev 2950bf9eaa58a8e3d8b4, historical 7056) is far from a match. It is a messy m2c draft with a goto block and duplicated var_fv* temps. Frame in the target is 0x98 with a1/a2 spilled at 0x9c/0xa0 and arg0 spilled at 0x98, reloaded via lw $a3 before each use. Inherited flat-float rewrite (rev 3a1733eced2e01bc90a6) scored 15131 with a 0x70 frame. Next step: rewrite the body from the assembly with a typed struct for arg0 (mDC at 0xDC, mE0 at 0xE0, the vtable call at +0x64 on mDC->0x1A0) and keep the 0x98 frame by not hoisting the sp88[3] array into a nested block.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405754.959518,
-  "score_before": 7056,
-  "score_after": 7056
  },
  {
   "function": "func_802E7914",
@@ -134022,5 +133939,88 @@
   "score_before": 8785,
   "score_after": 8785,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01d67e2ccd1315f65fdcc55b3846eb2ba30817fb3910a219bd47dbc8f55dbe2a"
+ },
+ {
+  "function": "func_802D697C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session budget nearly used. Machine draft has a `goto block_7` and `goto block_19` (m2c control flow that IDO will not emit as-is), a sp88[3] array, and many M2C_FIELD float reads. Next step: first compile the draft as-is to see its frame size, then rewrite the two gotos as if/else blocks and check the sp88 offsets against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657459.533267,
+  "score_before": 12465,
+  "score_after": 12465
+ },
+ {
+  "function": "func_802D697C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session budget nearly used). Draft has goto block_7 / block_19 and a block-scoped sp88[3] array inside the else branch (should be hoisted to function scope), plus many M2C_FIELD float reads and a `arg0_in = 0` leftover. Next step: hoist sp88 to function scope, rewrite the gotos as an if/else around the `temp_v0_2 == 3` branch, then compile to read the frame size and first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794892.9574258,
+  "score_before": 7628,
+  "score_after": 7628
+ },
+ {
+  "function": "func_802D697C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session context budget nearly used); draft unchanged. Next step: hoist sp88[3] to function scope, rewrite the goto block_7 / block_19 control flow as if/else, replace M2C_FIELD float reads with typed struct fields, then compile to check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819707.166285,
+  "score_before": 7628,
+  "score_after": 7628
+ },
+ {
+  "function": "func_802D697C",
+  "text": "Not matched. Saved best 7373 (rev e343d2049317dcab93cc). Tried a clean rewrite (sp88[3] at function scope, if/else instead of gotos, typed field reads, fn-pointer cast for the 0x64 call): scored 13532, worse. Target frame is 0x98 (sp58 at 0x58, sp20 at 0x20, sp28 at 0x28, sp88 at 0x88, args spilled at 0x9c/0xa0 with arg2 arriving in $a2 as integer bits and reloaded with lwc1 from 0xA0($sp)). Our frame is 0x78. Target keeps arg0 in $a3 across calls. The E2==3 path copies sp88 into 0xFC/0x100/0x104 without setting sp88 in that path, so sp88 is probably filled by a call or struct copy I have not identified. Next step: check the asm before the first call for where sp88 is written, and try declaring arg2 as s32 with a float view so it is spilled as an integer.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848247.115825,
+  "score_before": 7739,
+  "score_after": 7739,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afd02013b4056088b5be02e21357bfcb020ca92be1258f95e78426591e951101"
+ },
+ {
+  "function": "func_802D697C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: context budget nearly used. The draft is messy (goto block_7 with a block-scoped sp88[3] that must be hoisted to function scope, many temps, M2C_FIELD float reads). Handoff from earlier notes still applies: a rewrite scored 13532 (worse than saved best 7373 at rev e343d2049317dcab93cc). Next step: start from the saved best revision, hoist sp88[3] to function scope, rewrite goto block_7 as if/else, replace M2C_FIELD float reads with typed fields, then compile to check the 0x98 frame and the spills at 0x9c/0xa0.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863394.571448,
+  "score_before": 7373,
+  "score_after": 7373
+ },
+ {
+  "function": "func_802D697C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: this session is ending for capacity. Use saved best rev e343d2049317dcab93cc (score 7373). The C shown in this claim is the m2c draft, which is messier and does not compile cleanly. A clean rewrite scored 13532 (worse). Target frame is 0x98: sp58 at 0x58, sp20 at 0x20, sp28 at 0x28, sp88 at 0x88, and the args are spilled at 0x9c/0xa0. arg2 arrives in $a2 as integer bits and is reloaded with lwc1 from 0xA0($sp). Next step: hoist sp88[3] to function scope, then fix the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875102.346909,
+  "score_before": 7373,
+  "score_after": 7373
+ },
+ {
+  "function": "func_802D697C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Best remains saved rev e343d2049317dcab93cc (score 7373); the m2c draft in this claim does not compile (goto block_7 into a block-scoped sp88[3], M2C_FIELD float reads, __repair_cmp hacks). Target frame 0x98: sp58@0x58, sp20@0x20, sp28@0x28, sp88@0x88. Next step: from the saved best, hoist sp88[3] to function scope and replace the goto with a plain if/else, then fix the frame size before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079560.071182,
+  "score_before": 7373,
+  "score_after": 7373
+ },
+ {
+  "function": "func_802D697C",
+  "text": "Not matched. Compiled only a 19-instruction stub (prologue, the mE0 branch and the mDC/1A0 vtable call at +0x64). That stub is not informative for registers. Saved best is rev 2950bf9eaa58a8e3d8b4 (historical 7056): restore it with get_candidate(base=\"saved_best\") before continuing. Target frame is 0x98 with args spilled at 0x9c/0xa0 (a1, a2) and arg0 in $a3 via move. Next step: full rewrite of the body from the target assembly, keeping the if (mE2==4) / else branch, the mF0/mF4 compare block, and the clamps, then fix the frame size. Note that the m2c repair temporaries (__repair_cmp_*) and goto block_7 should be removed once the control flow matches.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283864.53193,
+  "score_before": 7739,
+  "score_after": 7739,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afd02013b4056088b5be02e21357bfcb020ca92be1258f95e78426591e951101"
+ },
+ {
+  "function": "func_802D697C",
+  "text": "Not matched; releasing now. Saved best rev 2950bf9eaa58a8e3d8b4 (historical 7056) is still the best; restore it with get_candidate(base=\"saved_best\"). A flat-float rewrite (rev 3a1733eced2e01bc90a6) scored 15131, worse: it gets a 0x70 frame, but the target is 0x98. Target facts: a1/a2 spill at 0x9c/0xa0, arg0 is spilled to 0x98 and reloaded via lw $a3 before each use, the vtable call at +0x64 on mDC->1A0 writes its out-param to sp+0x58, sp88[3] is an s32 array at 0x88..0x90 (stored into +0xFC/+0x100/+0x104 on the mE2==3 path), ra is spilled at 0x14, and the sp20 slot (arg0+0x2C) is at 0x20. Next step: keep the saved-best structure and fix the frame first: add an s32 sp58 local and an sp88[3] array in the same block as the else branch, then check whether the vtable call (M2C_FIELD cast on a function pointer) is needed to get the 0x98 frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390262.732283,
+  "score_before": 7739,
+  "score_after": 7739,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:afd02013b4056088b5be02e21357bfcb020ca92be1258f95e78426591e951101"
+ },
+ {
+  "function": "func_802D697C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without compiling this session, so no new measurement. Saved best 7739 (rev 2950bf9eaa58a8e3d8b4, historical 7056) is far from a match. It is a messy m2c draft with a goto block and duplicated var_fv* temps. Frame in the target is 0x98 with a1/a2 spilled at 0x9c/0xa0 and arg0 spilled at 0x98, reloaded via lw $a3 before each use. Inherited flat-float rewrite (rev 3a1733eced2e01bc90a6) scored 15131 with a 0x70 frame. Next step: rewrite the body from the assembly with a typed struct for arg0 (mDC at 0xDC, mE0 at 0xE0, the vtable call at +0x64 on mDC->0x1A0) and keep the 0x98 frame by not hoisting the sp88[3] array into a nested block.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405754.959518,
+  "score_before": 7056,
+  "score_after": 7056
  }
 ]
