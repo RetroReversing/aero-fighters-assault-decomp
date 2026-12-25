@@ -12215,14 +12215,6 @@
   "score_after": 3693
  },
  {
-  "function": "func_8021BE28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session stopped for context budget. The m2c draft does not compile at `(*(((Rec_func_8021BE28_temp_s2 *) temp_s2)->m4) << 6)`, which is a void-type reference. temp_s2 needs a struct pointer type, and var_v0/var_v1_2 and temp_v0/temp_v1 need proper types. Next step: redraft with a struct (u16 *+0, u16 **+4, u8 +8, f32 +0xC) for temp_s2, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657172.3683882,
-  "score_before": 14809,
-  "score_after": 14809
- },
- {
   "function": "formatText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session stopped for context budget. This is a vsprintf-style function with a 256-byte local buffer and a `goto` state machine. The m2c draft does not compile: `*(arg0 + spE4) = 0` dereferences a non-pointer, and arg0 should be `char *` (the draft writes `*(s32 *)(arg0 + spE4)`, which needs fixing too). Next step: redraft with `char *out` and an explicit `s32 pos`, then compile and check the stack frame size against the 256-byte buffer.",
   "by": "api-claude-haiku-5-5-20",
@@ -31686,14 +31678,6 @@
   "score_after": 3096
  },
  {
-  "function": "func_8021BE28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. The m2c draft does not compile at `*M2C_FIELD(temp_s2, u16 **, 4)` (temp_s2 is void*). Give temp_s2 a struct pointer type (u16 *+0, u16 **+4, u8 +8, f32 +0xC), then compile. Its loop is a do/while over 0x24-byte records (var_s3 += 0x24, bound var_v1*4), with calls to func_8021C52C/func_8021C5AC/func_8020672C. The 14404 ido-7.1 -O3 variant is recorded. Next step: fix the struct types, compile once, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794279.2677271,
-  "score_before": 14494,
-  "score_after": 14494
- },
- {
   "function": "formatText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. The m2c draft does not compile: `*(arg0 + spE4) = 0` and `*(s32 *)(arg0 + spE4)` dereference a non-pointer. Declare arg0 as `char *` (or `u8 *`) and write the stores as `*((u8 *)arg0 + spE4)` or `((char *)arg0)[spE4]`, then compile once. Also `var_s5`/`var_s6`/`sp74`/`sp78` are read before assignment in the draft. This is a vsprintf-style parser (256-byte local buffer `sp`, goto-based state machine with loop_2/loop_17/loop_25 labels, calls to func_80230164/func_802304A0/func_80230AF4). Next step: fix the types, compile, then match the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -41008,14 +40992,6 @@
   "created_at": 1796819201.548299,
   "score_before": 3096,
   "score_after": 3096
- },
- {
-  "function": "func_8021BE28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for budget. The m2c draft does not compile at `*M2C_FIELD(temp_s2, u16 **, 4)`: temp_s2 is void*. Next step: give temp_s2 a struct pointer type (u16 at +0, u16 ** at +4, u8 at +8, f32 at +0xC), declare D_8025C3E4 with its element type, then compile. Record format: 0x24-byte records, loop bound var_v1*4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819209.4134889,
-  "score_before": 14494,
-  "score_after": 14494
  },
  {
   "function": "formatText",
@@ -52715,14 +52691,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ccf55114f6e21dc43706e280bae638e575669b9b58ef46e073583bcaebfad13"
  },
  {
-  "function": "func_8021BE28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Start from the m2c draft; it does not compile at `*M2C_FIELD(temp_s2, u16 **, 4)` (temp_s2 is void*). Next step: declare temp_s2 as u8 * and read the u16 record index as *(u16 **)(temp_s2 + 4); declare D_8025C3E4 as s32 value (not pointer) and compile, then check the first mismatch. Note the loop steps var_s3 by 0x24 and bounds on var_v1*4.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847916.8068469,
-  "score_before": 14494,
-  "score_after": 14494
- },
- {
   "function": "formatText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. This is a printf-style formatter (format-char loop, width/precision via func_80230AF4, va-args via var_s1 with 8-byte alignment, %s copy loop, %f via f64 load). Start from the m2c draft; it doesn't compile at `*(arg0 + spE4) = 0` (arg0 is s32). Next step: make arg0 a char * (or u8 *) and write stores as ((u8 *)arg0)[spE4]; then fix the sp[256] buffer vs sp88 aliasing (sp88 is the width buffer, not sp[256]) and compile once to read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -57830,14 +57798,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ccf55114f6e21dc43706e280bae638e575669b9b58ef46e073583bcaebfad13"
  },
  {
-  "function": "func_8021BE28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for session budget. The m2c draft does not compile: `temp_s2` is void* and is dereferenced as u16 **; `D_8025C3E4`/`D_8025C3E0` are s32 but used as pointers. Use struct-like casts: temp_s2 as u8*, record fields u16 at +0, u16 ** at +4, u8 at +8, f32 at +0xC; D_8025C3E0 as u8* (record base, stride 0x24 via var_s3); D_8025C3E4 as u8* (record stride 0x40 via <<6); D_8024E710 deref via *(s32*)((u8*)D_8024E710+0x1C). Loop bound is var_s3 < var_v1*4 where var_v1 = D_80280BE6*9 on skip paths. Next step: rewrite that loop with s32 var_s3 and compile, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796862422.3124428,
-  "score_before": 14494,
-  "score_after": 14494
- },
- {
   "function": "formatText",
   "text": "Progress this claim: made arg0 `u8 *` (compiles; the stores are byte stores `sb`, so `*(arg0 + spE4) = x` works), removed the bogus `u8 sp[256]` local (frame was 0x1d8, now 0xd8 vs target 0xf0), and wrote the %s-style store as `(&sp88)[var_a2_2] = 0;`. Revision 6382181547a06e3a2cfe compiles, score 13793 (no better than saved). Remaining: frame is 0x18 bytes short. Target layout: sp88 buffer at 0x88..0xE4, spE4 at 0xE4, va-args area at 0xF4..0xFC (a1..a3 saved there), var_s1=&arg2 at 0xF8. Ours puts a2 at 0xE0 and spE4 at 0xD4, so the buffer is too small/located wrong. Tried `u8 sp88[0x5C];`: fails because `&sp88` is then not an lvalue/pointer in the uses; needs `u8 *` pointer-based indexing (e.g. `var_v1 = sp88` with sp88 as an array decayed) rather than `&sp88[...]`. Next step: declare `u8 sp88[0x5C];`, change `&sp88` uses to `sp88` (array decay) and `(&sp88)[x] = 0` to `sp88[x] = 0`, then check the frame size is 0xf0 and fix the spill order. Also: the sp7C/sp78/sp74 locals are reloaded at entry (`lw $s6,0x78($sp)` etc.), so they are persistent locals across calls, not uninitialised args.",
   "by": "api-claude-haiku-5-5-20",
@@ -62141,14 +62101,6 @@
   "created_at": 1796874687.562305,
   "score_before": 2886,
   "score_after": 2886
- },
- {
-  "function": "func_8021BE28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: released unworked on session budget. Inherited best 14494 (ido-7.1); the -O3 profile gives 14404. The m2c draft does not compile: `temp_s2` is void* and is dereferenced as u16**, and `*(...)->m4 << 6 + D_8025C3E4` is a void-typed reference. Fix: declare temp_s2 as u8*, read the record index as *(u16 **)(temp_s2 + 4), and make D_8025C3E0/D_8025C3E4 u8* record bases (stride 0x24 for the table, 0x2D0 = 728 for the arg0 record). Next step: compile the cleaned version and check the first mismatch; the draft's control flow (the do/while on var_v1*4 and the block_32 label) is probably right.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874693.603243,
-  "score_before": 14494,
-  "score_after": 14494
  },
  {
   "function": "formatText",
@@ -71143,15 +71095,6 @@
   "score_after": 2565
  },
  {
-  "function": "func_8021BE28",
-  "text": "Tried a compilable rewrite (globals declared, u32 cast for the (u16**)+4 << 6 index, s32 prototypes instead of M2C_UNK). It scored 16912, worse than the saved best 14494, so saved best remains. Mismatch: target frame is -0xe0 with saves s0-s6, fp unused; ours is -0xe8 with fp/s7 saves. Target keeps arg0 in s4 and arg1 in s6, with var_s3 in s3, and spA0 at 0xa0-0xa8. Ours puts spA0 at 0xd8-0xe0, so the spill array sits in the wrong place. Next step: restore saved_best, then add spA0 as separate f32 locals (spA0[0..2] declared in that order) or reorder declarations so the 12-byte array lands at 0xa0 and the frame shrinks to 0xe0. Also the -O3 profile closer attempt (14404) has not been checked for exactness.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797012693.0190752,
-  "score_before": 14494,
-  "score_after": 14494,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fcdb60ac8a19bb6468d929b3cfe3c3c2111c133f3d35040245e97ca81aa67a8"
- },
- {
   "function": "uvGfxSetLookat",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for session budget. Inherited C does not compile: D_80253940 is undefined (used as an f64 clamp against value*128.0; it is the same clamp as gSByteScaleClampMax in the candidate, so declare one symbol consistently), and the body is full of __repair_* temps and do{}while(0) wrappers. Structure: vector normalise via func_8023CE00 (sqrt-like), reciprocal with 255.0 fallback, cross products, then 6 s8 stores of value*128 clamped to a max, plus 8 zero stores. Next step: rewrite cleanly from the m2c draft with one f64 clamp symbol, then compare the frame and register order with get_assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -77224,14 +77167,6 @@
   "score_after": 2565
  },
  {
-  "function": "func_8021BE28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget used). Nothing tested. Start from get_candidate(base=\"saved_best\") (score 14494), not the draft: the draft's temp_s2 is void* and is dereferenced as u16**, and the record-index expression is void-typed. Mismatch in the saved best: target frame -0xe0 with s0-s6 saved and fp unused; ours -0xe8 with fp/s7. Target keeps arg0 in s4, arg1 in s6, var_s3 in s3, spA0 at 0xa0-0xa8. Next step: fix the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032833.637772,
-  "score_before": 14494,
-  "score_after": 14494
- },
- {
   "function": "uvGfxSetLookat",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget used). Nothing tested. The inherited draft does not compile: D_80253940 is undefined (an f64 clamp against value*128.0; the same clamp as gSByteScaleClampMax, so use one symbol). Set its type from the bytes with set_global_type first. The body is full of __repair_* temps and do{}while(0) wrappers. Structure: vector normalise via func_8023CE00 (sqrt-like), cross products, then eight s8 stores of clamped *128.0 values into arg0+0..0x1A. Next step: rewrite cleanly from the target asm with the normalise and clamp as plain expressions.",
   "by": "api-claude-haiku-5-5-20",
@@ -80665,14 +80600,6 @@
   "score_after": 2565
  },
  {
-  "function": "func_8021BE28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping on session budget before any compile. Nothing new tested. Start from get_candidate(base=\"saved_best\") (score 14494), not this draft: its temp_s2 is void* and is dereferenced as u16**, and the record-index expression is void-typed. Mismatch in the saved best: target frame -0xe0 with s0-s6 saved and fp unused; ours -0xe8 with fp/s7 saved. Target keeps arg0 in s4, arg1 in s6, var_s3 in s3, and spA0 at 0xa0-0xa8; ours puts spA0 at 0xd8-0xe0. Next step: fix the frame size and spA0 offset first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041028.526164,
-  "score_before": 14494,
-  "score_after": 14494
- },
- {
   "function": "uvGfxSetLookat",
   "text": "Best candidate 7183448d655441339102 scores 12757 (49.3%); saved_best historical 7229 is a different source. Rewrote the inherited C as a clean function: normalize dx/dy/dz by 1/len (else -255), cross products for u, v with normalize, then 6 clamped s8 stores (t=f64(x)*128.0; t<gSByteScaleClampMax ? t : max), then 16 zero/0x80 stores. Remaining diffs: target frame is 0x60 (ours 0x80, too many float spill slots); target keeps arg1 in f20 and reloads arg2/arg3 from 0x68/0x6c (sw $a2,0x68 / sw $a3,0x6c), meaning arg2/arg3 are live across func_8023CE00 in the original; our C does not reuse them. Tried: arg-overwrite (arg1=dx etc. after first call) -> 14185, worse. spill_normalization/stack_padding local repairs: nothing applicable. Next step: find which source expression keeps arg2/arg3 live after the first call (e.g. recompute dy/dz from arg2/arg3 later, or the second normalization uses args), and check the target's order of the clamp blocks (target does mov.d $f0,$f12 chains and a c.lt.d with 0x40600000 double constant for 128.0).",
   "by": "api-claude-haiku-5-5-20",
@@ -81811,14 +81738,6 @@
   "created_at": 1797043056.605757,
   "score_before": 2565,
   "score_after": 2565
- },
- {
-  "function": "func_8021BE28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile on this claim. Start from get_candidate(base=\"saved_best\") (score 14494 historical), not this draft: the draft's temp_s2 is void* and is dereferenced as u16**, and the record-index expression is void-typed. Mismatch in saved best: target frame -0xe0 with s0-s6 saved and fp unused; ours -0xe8 with fp/extra saves. Next step: compile saved best once, then fix the frame size by typing temp_s2 as a struct pointer and reducing the locals that force the extra 8 bytes.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043063.016247,
-  "score_before": 14494,
-  "score_after": 14494
  },
  {
   "function": "uvGfxSetLookat",
@@ -101000,15 +100919,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ccf55114f6e21dc43706e280bae638e575669b9b58ef46e073583bcaebfad13"
  },
  {
-  "function": "func_8021BE28",
-  "text": "No match this session. Saved best (rev 3f7c6cb8fb6d, score 13228) is restored and is the starting point. I compiled a clean while-loop rewrite (rev fb8e3d43f35b, score 24020) but it dropped most of the control flow (84 of 242 insns), so it is discarded. Target facts read from the prologue: frame 0xe0, ra at 0x84, s0-s6 saved, doubles fs0-fs5 at 0x38-0x60, spA0 at 0xa0-0xa8 loaded from arg0+0xB8/0xBC/0xC0, loop stride 0x24 over gEntityTable, and gProcessedEntityCount cleared only when arg1 == 0. The loop body must keep the draft's structure (idx==0xFFFF, flags &2 and &4, model==NULL, spC7 != arg1, distance vs arg0+0x134 + rec+0xC, func_8021C52C, arg1 != 0 branch, func_8020672C). Next step: use try_local_repairs on the saved best for the spill_normalization and stack_padding families, and do not rebuild from scratch.",
-  "by": "claude-haiku-61",
-  "created_at": 1797282885.31236,
-  "score_before": 14494,
-  "score_after": 14494,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fcdb60ac8a19bb6468d929b3cfe3c3c2111c133f3d35040245e97ca81aa67a8"
- },
- {
   "function": "formatText",
   "text": "No match. Saved best (rev 2d0e452f48472192, score 4052) is the start. Two alternatives were judged worse: the rewritten draft (rev 6682419dbed7, 8701) and the same with buf[100] (rev 7b4bc717cca7f1a6, 8502). buf[100] gives the target's 0xf0 frame, so buf size is a valid lever for the frame. Target: the prologue spills a0-a3 at sp+0xf0..0xfc (arg1 at 0xf4, varargs area from 0xf8), and saves ra/fp/s0-s7 at 0x4c..0x28. Remaining difference is register allocation (s2 holds arg0, s1 holds ap) and the 0x78/0x74 reloads in the loop. Next step: on the saved best, try buf[100] and a separate s32 varargs pointer kept in a local rather than recomputed from &arg1, then judge with compile_and_diff.",
   "by": "claude-haiku-61",
@@ -108860,15 +108770,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ccf55114f6e21dc43706e280bae638e575669b9b58ef46e073583bcaebfad13"
  },
  {
-  "function": "func_8021BE28",
-  "text": "Not matched. Saved best is the m2c draft (rev 3f7c6cb8fb6d, score 13228, 45.3% match, 263 insns vs target 242). Measured: frame 0x108 vs target 0xe0, and the draft's spA0 array lives at 0xf8-0x100 where the target has 0xa0-0xa8. The draft keeps the entity index in s7 where the target uses s5 and s4 for arg0/arg1. The clean while-loop rewrite (16912-24020) and the globals/u32 variant were worse, so they were not kept.\nNext step: rewrite the body from the target assembly, keeping the draft's control flow, with spA0 declared as f32 spA0[3] and arg0/arg1 held in s4/s6 (move $s4,$a0; move $s6,$a1). Fix the frame size before tuning registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797389248.861753,
-  "score_before": 14494,
-  "score_after": 13228,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fcdb60ac8a19bb6468d929b3cfe3c3c2111c133f3d35040245e97ca81aa67a8"
- },
- {
   "function": "formatText",
   "text": "Not matched. Best 4052 (83.2%), revision 2d0e452f48472192ba9f, 233 insns vs target 242. Measured: the target saves ra/fp/s7..s0 at 0x4c..0x28 and spills a0-a3 at 0xf0..0xfc. Ours saves the same set in a different order and keeps arg0 in a different register, so the frame mismatch comes from the varargs layout. Earlier alternatives (8502 with buf[100], 8701 rewrite) were worse; buf[100] does give the target's 0xf0 frame.\nWhy I stopped: the remaining gap needs a body rewrite with a variadic-style arg layout, which is beyond this session's effort. Next step: keep the 4052 candidate, declare the varargs as a variadic spill (a0-a3 homes at 0xf0..0xfc) and move arg0 into s2 before the loop, then recheck the frame.",
   "by": "claude-haiku-61",
@@ -113541,15 +113442,6 @@
   "score_before": 2408,
   "score_after": 2408,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:5ccf55114f6e21dc43706e280bae638e575669b9b58ef46e073583bcaebfad13"
- },
- {
-  "function": "func_8021BE28",
-  "text": "Not matched. Best 4238 (82.4%, revision fcdb3d764066e8b9c829). Clean C rewrite from the target asm: do-while loop with goto next, s5 = (arg0-gChanRecords)/728, spA0[3] at function scope, spC7 block-local inside the loop body (stops &spC7 being hoisted into a saved reg), and a second block-local spC7b for the func_80231A24 path (this gained 320 points). Prototypes: func_8020672C is called two ways (9 args with two f64 stack args, and 7 args), so the 9-arg form is reached via a function-pointer cast in the path with the doubles. Remaining: frame 0xe8 vs target 0xe0 (one extra saved reg, s3 spilled at 0x74 as an extra), target's spA0 at 0xa0 and spC7 at 0xc7 while ours sit at 0xdc and 0x9f; loop-init 'move s3,zero' placement. Tried and rejected: id as s32 (4900), spA0 declared before spC7 (no change), spC7 block-local for all uses (same 4558). try_local_repairs found no untried families. Next step: try putting spC7 and spC7b at different block depths or reordering spA0 into the loop-init block, to get the frame to 0xe0 and spA0 to 0xa0.",
-  "by": "claude-haiku-61",
-  "created_at": 1797404996.571647,
-  "score_before": 13228,
-  "score_after": 4238,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fcdb60ac8a19bb6468d929b3cfe3c3c2111c133f3d35040245e97ca81aa67a8"
  },
  {
   "function": "formatText",
@@ -133913,5 +133805,113 @@
   "created_at": 1797788501.080248,
   "score_before": 2974,
   "score_after": 2974
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session stopped for context budget. The m2c draft does not compile at `(*(((Rec_func_8021BE28_temp_s2 *) temp_s2)->m4) << 6)`, which is a void-type reference. temp_s2 needs a struct pointer type, and var_v0/var_v1_2 and temp_v0/temp_v1 need proper types. Next step: redraft with a struct (u16 *+0, u16 **+4, u8 +8, f32 +0xC) for temp_s2, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657172.3683882,
+  "score_before": 14809,
+  "score_after": 14809
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; stopping for budget. The m2c draft does not compile at `*M2C_FIELD(temp_s2, u16 **, 4)` (temp_s2 is void*). Give temp_s2 a struct pointer type (u16 *+0, u16 **+4, u8 +8, f32 +0xC), then compile. Its loop is a do/while over 0x24-byte records (var_s3 += 0x24, bound var_v1*4), with calls to func_8021C52C/func_8021C5AC/func_8020672C. The 14404 ido-7.1 -O3 variant is recorded. Next step: fix the struct types, compile once, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794279.2677271,
+  "score_before": 14494,
+  "score_after": 14494
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: stopping for budget. The m2c draft does not compile at `*M2C_FIELD(temp_s2, u16 **, 4)`: temp_s2 is void*. Next step: give temp_s2 a struct pointer type (u16 at +0, u16 ** at +4, u8 at +8, f32 at +0xC), declare D_8025C3E4 with its element type, then compile. Record format: 0x24-byte records, loop bound var_v1*4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819209.4134889,
+  "score_before": 14494,
+  "score_after": 14494
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Start from the m2c draft; it does not compile at `*M2C_FIELD(temp_s2, u16 **, 4)` (temp_s2 is void*). Next step: declare temp_s2 as u8 * and read the u16 record index as *(u16 **)(temp_s2 + 4); declare D_8025C3E4 as s32 value (not pointer) and compile, then check the first mismatch. Note the loop steps var_s3 by 0x24 and bounds on var_v1*4.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847916.8068469,
+  "score_before": 14494,
+  "score_after": 14494
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; stopping for session budget. The m2c draft does not compile: `temp_s2` is void* and is dereferenced as u16 **; `D_8025C3E4`/`D_8025C3E0` are s32 but used as pointers. Use struct-like casts: temp_s2 as u8*, record fields u16 at +0, u16 ** at +4, u8 at +8, f32 at +0xC; D_8025C3E0 as u8* (record base, stride 0x24 via var_s3); D_8025C3E4 as u8* (record stride 0x40 via <<6); D_8024E710 deref via *(s32*)((u8*)D_8024E710+0x1C). Loop bound is var_s3 < var_v1*4 where var_v1 = D_80280BE6*9 on skip paths. Next step: rewrite that loop with s32 var_s3 and compile, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796862422.3124428,
+  "score_before": 14494,
+  "score_after": 14494
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: released unworked on session budget. Inherited best 14494 (ido-7.1); the -O3 profile gives 14404. The m2c draft does not compile: `temp_s2` is void* and is dereferenced as u16**, and `*(...)->m4 << 6 + D_8025C3E4` is a void-typed reference. Fix: declare temp_s2 as u8*, read the record index as *(u16 **)(temp_s2 + 4), and make D_8025C3E0/D_8025C3E4 u8* record bases (stride 0x24 for the table, 0x2D0 = 728 for the arg0 record). Next step: compile the cleaned version and check the first mismatch; the draft's control flow (the do/while on var_v1*4 and the block_32 label) is probably right.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874693.603243,
+  "score_before": 14494,
+  "score_after": 14494
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "Tried a compilable rewrite (globals declared, u32 cast for the (u16**)+4 << 6 index, s32 prototypes instead of M2C_UNK). It scored 16912, worse than the saved best 14494, so saved best remains. Mismatch: target frame is -0xe0 with saves s0-s6, fp unused; ours is -0xe8 with fp/s7 saves. Target keeps arg0 in s4 and arg1 in s6, with var_s3 in s3, and spA0 at 0xa0-0xa8. Ours puts spA0 at 0xd8-0xe0, so the spill array sits in the wrong place. Next step: restore saved_best, then add spA0 as separate f32 locals (spA0[0..2] declared in that order) or reorder declarations so the 12-byte array lands at 0xa0 and the frame shrinks to 0xe0. Also the -O3 profile closer attempt (14404) has not been checked for exactness.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797012693.0190752,
+  "score_before": 14494,
+  "score_after": 14494,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fcdb60ac8a19bb6468d929b3cfe3c3c2111c133f3d35040245e97ca81aa67a8"
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget used). Nothing tested. Start from get_candidate(base=\"saved_best\") (score 14494), not the draft: the draft's temp_s2 is void* and is dereferenced as u16**, and the record-index expression is void-typed. Mismatch in the saved best: target frame -0xe0 with s0-s6 saved and fp unused; ours -0xe8 with fp/s7. Target keeps arg0 in s4, arg1 in s6, var_s3 in s3, spA0 at 0xa0-0xa8. Next step: fix the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032833.637772,
+  "score_before": 14494,
+  "score_after": 14494
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping on session budget before any compile. Nothing new tested. Start from get_candidate(base=\"saved_best\") (score 14494), not this draft: its temp_s2 is void* and is dereferenced as u16**, and the record-index expression is void-typed. Mismatch in the saved best: target frame -0xe0 with s0-s6 saved and fp unused; ours -0xe8 with fp/s7 saved. Target keeps arg0 in s4, arg1 in s6, var_s3 in s3, and spA0 at 0xa0-0xa8; ours puts spA0 at 0xd8-0xe0. Next step: fix the frame size and spA0 offset first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041028.526164,
+  "score_before": 14494,
+  "score_after": 14494
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile on this claim. Start from get_candidate(base=\"saved_best\") (score 14494 historical), not this draft: the draft's temp_s2 is void* and is dereferenced as u16**, and the record-index expression is void-typed. Mismatch in saved best: target frame -0xe0 with s0-s6 saved and fp unused; ours -0xe8 with fp/extra saves. Next step: compile saved best once, then fix the frame size by typing temp_s2 as a struct pointer and reducing the locals that force the extra 8 bytes.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043063.016247,
+  "score_before": 14494,
+  "score_after": 14494
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "No match this session. Saved best (rev 3f7c6cb8fb6d, score 13228) is restored and is the starting point. I compiled a clean while-loop rewrite (rev fb8e3d43f35b, score 24020) but it dropped most of the control flow (84 of 242 insns), so it is discarded. Target facts read from the prologue: frame 0xe0, ra at 0x84, s0-s6 saved, doubles fs0-fs5 at 0x38-0x60, spA0 at 0xa0-0xa8 loaded from arg0+0xB8/0xBC/0xC0, loop stride 0x24 over gEntityTable, and gProcessedEntityCount cleared only when arg1 == 0. The loop body must keep the draft's structure (idx==0xFFFF, flags &2 and &4, model==NULL, spC7 != arg1, distance vs arg0+0x134 + rec+0xC, func_8021C52C, arg1 != 0 branch, func_8020672C). Next step: use try_local_repairs on the saved best for the spill_normalization and stack_padding families, and do not rebuild from scratch.",
+  "by": "claude-haiku-61",
+  "created_at": 1797282885.31236,
+  "score_before": 14494,
+  "score_after": 14494,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fcdb60ac8a19bb6468d929b3cfe3c3c2111c133f3d35040245e97ca81aa67a8"
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "Not matched. Saved best is the m2c draft (rev 3f7c6cb8fb6d, score 13228, 45.3% match, 263 insns vs target 242). Measured: frame 0x108 vs target 0xe0, and the draft's spA0 array lives at 0xf8-0x100 where the target has 0xa0-0xa8. The draft keeps the entity index in s7 where the target uses s5 and s4 for arg0/arg1. The clean while-loop rewrite (16912-24020) and the globals/u32 variant were worse, so they were not kept.\nNext step: rewrite the body from the target assembly, keeping the draft's control flow, with spA0 declared as f32 spA0[3] and arg0/arg1 held in s4/s6 (move $s4,$a0; move $s6,$a1). Fix the frame size before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389248.861753,
+  "score_before": 14494,
+  "score_after": 13228,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fcdb60ac8a19bb6468d929b3cfe3c3c2111c133f3d35040245e97ca81aa67a8"
+ },
+ {
+  "function": "func_8021BE28",
+  "text": "Not matched. Best 4238 (82.4%, revision fcdb3d764066e8b9c829). Clean C rewrite from the target asm: do-while loop with goto next, s5 = (arg0-gChanRecords)/728, spA0[3] at function scope, spC7 block-local inside the loop body (stops &spC7 being hoisted into a saved reg), and a second block-local spC7b for the func_80231A24 path (this gained 320 points). Prototypes: func_8020672C is called two ways (9 args with two f64 stack args, and 7 args), so the 9-arg form is reached via a function-pointer cast in the path with the doubles. Remaining: frame 0xe8 vs target 0xe0 (one extra saved reg, s3 spilled at 0x74 as an extra), target's spA0 at 0xa0 and spC7 at 0xc7 while ours sit at 0xdc and 0x9f; loop-init 'move s3,zero' placement. Tried and rejected: id as s32 (4900), spA0 declared before spC7 (no change), spC7 block-local for all uses (same 4558). try_local_repairs found no untried families. Next step: try putting spC7 and spC7b at different block depths or reordering spA0 into the loop-init block, to get the frame to 0xe0 and spA0 to 0xa0.",
+  "by": "claude-haiku-61",
+  "created_at": 1797404996.571647,
+  "score_before": 13228,
+  "score_after": 4238,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:3fcdb60ac8a19bb6468d929b3cfe3c3c2111c133f3d35040245e97ca81aa67a8"
  }
 ]
