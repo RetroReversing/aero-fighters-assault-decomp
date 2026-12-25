@@ -21,7 +21,7 @@ extern char sDebugBumpUpNlvEMsgChunk8[];
 extern char sDebugBumpUpNlvEMsgChunk9[];
 extern char sDebugBumpUpNlvEMsgChunk10[];
 
-IdxList *func_80226D14(s32 stream) {
+/* Reads ten index lists from the stream into the chunk record: each is a u16 count followed by u16 entries copied into the resource-load scratch buffer, with a debug warning if the buffer overflows. */ IdxList *readIndexLists(s32 stream) {
     IdxList *lists;
 
     lists = gResLoadChunkRecPtr;

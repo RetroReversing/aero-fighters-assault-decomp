@@ -3,7 +3,7 @@
 s32 allocIffFileSlot();
 s32 freeStreamCursor();
 s32 readStreamChunk();
-s32 func_80227458();
+s32 readTiledImage();
 extern s32 gResStreamPtrTableJ;
 
 /* Opens the stream in a resource slot, builds an image from each 'COMM' chunk, and returns the last image. */ s32 loadResourceImages(s32 resourceSlot) {
@@ -22,7 +22,7 @@ __repair_literal = 4;
     if (chunkId) {
         do {
             if (chunkId == 0x434F4D4D) {
-                image = func_80227458(chunkData);
+                image = readTiledImage(chunkData);
             }
             chunkId = readStreamChunk(stream, &chunkSize, &chunkData, 0);
         } while (chunkId != 0);

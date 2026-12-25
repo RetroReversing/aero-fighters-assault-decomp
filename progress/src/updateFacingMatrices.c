@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK mtxTranslateBy(M2C_UNK *, s32, s32, s32);    /* extern */
 M2C_UNK buildFacingMatrix(void *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_8031762C(void *, void *, void *);      /* extern */
+M2C_UNK updateCameraView(void *, void *, void *);      /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 
 /* Per-frame: rebuilds the facing matrix of each sub-object toward its target, or reads its transform when it is not in mode 0xD. */ void updateFacingMatrices(u8 *obj) {
@@ -47,6 +47,6 @@ M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
         buildFacingMatrix(obj + 0x4DD4, targetXform2, selfMtx2);
     }
     if (M2C_FIELD(obj, s32 *, 0x4E18) != 0xD) {
-        func_8031762C(M2C_FIELD(obj, M2C_UNK **, 0x4E1C), obj + 0x4DD4, obj + 0x4E18);
+        updateCameraView(M2C_FIELD(obj, M2C_UNK **, 0x4E1C), obj + 0x4DD4, obj + 0x4E18);
     }
 }

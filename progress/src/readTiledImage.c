@@ -27,7 +27,7 @@ void *uvMemAlloc(s32 size, s32 align);
 void *allocAligned8(s32 size);
 
 /* Reads a tiled image from a stream: four words of packed halfwords, then the pixels, split into rows of tiles whose last row and column may be partial. */
-TiledImage *func_80227458(s32 streamPos) {
+/* Reads a tiled image from a stream: four words of packed halfwords, then the pixels, split into a grid of tiles whose last row and column may be partial. */ TiledImage *readTiledImage(s32 streamPos) {
     TiledImage *image;
     u16 format;
     u16 depth;
@@ -36,36 +36,36 @@ TiledImage *func_80227458(s32 streamPos) {
     u16 height;
     u16 tileWidth;
     u16 tileHeight;
-    u8 partialRow;
-    u8 partialColumn;
+    u8 hasPartialRow;
+    u8 hasPartialColumn;
     u8 *data;
-    u64 bits;
-    s32 x;
-    s32 y;
-    s32 columns;
-    s32 rows;
+    u64 word;
+    s32 col;
+    s32 row;
+    s32 tileCols;
+    s32 tileRows;
     ImageTile *tile;
 
-    partialRow = 0;
-    partialColumn = 0;
-    copyStreamData(&bits, streamPos, 4);
-    bits >>= 32;
-    format = (u32) (((bits & 0xFFFF0000) >> 16) & 0xFFFF) & 0xFFFF;
-    depth = (u32) bits & 0xFFFF;
+    hasPartialRow = 0;
+    hasPartialColumn = 0;
+    copyStreamData(&word, streamPos, 4);
+    word >>= 32;
+    format = (u32) (((word & 0xFFFF0000) >> 16) & 0xFFFF) & 0xFFFF;
+    depth = (u32) word & 0xFFFF;
     streamPos += 4;
-    copyStreamData(&bits, streamPos, 4);
-    bits >>= 32;
-    width = (u32) (((bits & 0xFFFF0000) >> 16) & 0xFFFF) & 0xFFFF;
-    stride = (u32) bits & 0xFFFF;
+    copyStreamData(&word, streamPos, 4);
+    word >>= 32;
+    width = (u32) (((word & 0xFFFF0000) >> 16) & 0xFFFF) & 0xFFFF;
+    stride = (u32) word & 0xFFFF;
     streamPos += 4;
-    copyStreamData(&bits, streamPos, 4);
-    bits >>= 32;
-    height = (u32) (((bits & 0xFFFF0000) >> 16) & 0xFFFF) & 0xFFFF;
-    tileWidth = (u32) bits & 0xFFFF;
+    copyStreamData(&word, streamPos, 4);
+    word >>= 32;
+    height = (u32) (((word & 0xFFFF0000) >> 16) & 0xFFFF) & 0xFFFF;
+    tileWidth = (u32) word & 0xFFFF;
     streamPos += 4;
-    copyStreamData(&bits, streamPos, 4);
-    bits >>= 32;
-    tileHeight = (u32) (((bits & 0xFFFF0000) >> 16) & 0xFFFF) & 0xFFFF;
+    copyStreamData(&word, streamPos, 4);
+    word >>= 32;
+    tileHeight = (u32) (((word & 0xFFFF0000) >> 16) & 0xFFFF) & 0xFFFF;
     streamPos += 2;
 
     image = uvMemAlloc(sizeof(TiledImage), 4);
@@ -75,33 +75,33 @@ TiledImage *func_80227458(s32 streamPos) {
     image->height = height;
     image->tileWidth = tileWidth;
     image->tileHeight = tileHeight;
-    x = stride * height * depth / 8;
-    image->data = uvMemAlloc(x, 8);
-    readStreamBytes(image->data, &streamPos, x);
+    col = stride * height * depth / 8;
+    image->data = uvMemAlloc(col, 8);
+    readStreamBytes(image->data, &streamPos, col);
 
-    columns = width / tileWidth;
-    rows = height / tileHeight;
+    tileCols = width / tileWidth;
+    tileRows = height / tileHeight;
     if (width % tileWidth) {
-        columns++;
-        partialColumn = 1;
+        tileCols++;
+        hasPartialColumn = 1;
     }
     if (height % tileHeight) {
-        rows++;
-        partialRow = 1;
+        tileRows++;
+        hasPartialRow = 1;
     }
-    image->tileCount = columns * rows;
+    image->tileCount = tileCols * tileRows;
     image->tiles = allocAligned8(image->tileCount * sizeof(ImageTile));
     data = image->data;
-    for (y = 0; y < rows; y++) {
-        for (x = 0; x < columns; x++) {
-            tile = &image->tiles[x + y * columns];
-            if (partialRow && y == rows - 1) {
+    for (row = 0; row < tileRows; row++) {
+        for (col = 0; col < tileCols; col++) {
+            tile = &image->tiles[col + row * tileCols];
+            if (hasPartialRow && row == tileRows - 1) {
                 tile->height = height % tileHeight;
             } else {
                 tile->height = tileHeight;
             }
-            if (partialColumn && x == columns - 1) {
-                tile->width = width - tileWidth * (columns - 1);
+            if (hasPartialColumn && col == tileCols - 1) {
+                tile->width = width - tileWidth * (tileCols - 1);
             } else {
                 tile->width = tileWidth;
             }

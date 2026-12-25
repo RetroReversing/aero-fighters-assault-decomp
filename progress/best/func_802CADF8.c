@@ -24,7 +24,7 @@ void drawMenuTitleBar(s32, s32); /* matched callee */
 void setTextRgba(u8, u8, u8, u8); /* matched callee */
 M2C_UNK setAudioEarProps(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawTextAt(s32, s32, s32);               /* extern */
-M2C_UNK func_8021F6F8(M2C_UNK, s32, M2C_UNK, M2C_UNK, f32, f32, f32, f32); /* extern */
+M2C_UNK drawTextureRect(M2C_UNK, s32, M2C_UNK, M2C_UNK, f32, f32, f32, f32); /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK uvGfxStateClearFlags(M2C_UNK);                     /* extern */
@@ -110,7 +110,7 @@ void func_802CADF8(s32 arg0) {
     }
     sp114 = var_fv0;
     gfxSetRenderMode(0x5C);
-    func_8021F6F8(0x8B, (s32) (139.0f + (85.0f * var_fv0)), 0x6D, 0x77, 0.0f, var_fv0, 0.0f, 1.0f);
+    drawTextureRect(0x8B, (s32) (139.0f + (85.0f * var_fv0)), 0x6D, 0x77, 0.0f, var_fv0, 0.0f, 1.0f);
     uvGfxStatePop();
     setTextFontIndex(0);
     var_s6 = 0xA2;

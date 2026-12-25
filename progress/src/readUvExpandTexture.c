@@ -14,7 +14,7 @@ extern char sUvExpandTextureNotInDatasetMsg[];
 extern ResRemap *gResRemapTable;
 extern u32 *gAuxPoolBuf;
 
-UvTexture *func_80226790(s32 streamPos) {
+/* Reads one UV texture record from a stream: optional scroll settings, the display list to patch, and the texture ids, then patches each display-list command with the image address from the aux pool. */ UvTexture *readUvExpandTexture(s32 streamPos) {
     u32 image;
     GfxWords *dl;
     UvTexture *tex;
@@ -28,8 +28,8 @@ UvTexture *func_80226790(s32 streamPos) {
     UvTxScroll *scroll1;
     f32 speedS;
     f32 speedT;
-    s32 dlSize;
-    u8 cmd;
+    s32 dlBytes;
+    u8 cmdByte;
 
     readStreamBytes(&size, &streamPos, 2);
     if (size > 0x1000) {
@@ -66,8 +66,8 @@ UvTexture *func_80226790(s32 streamPos) {
         scroll1 = NULL;
     }
     streamPos += size;
-    dlSize = dlCount * sizeof(GfxWords);
-    dl = uvMemAlloc(dlSize, 8);
+    dlBytes = dlCount * sizeof(GfxWords);
+    dl = uvMemAlloc(dlBytes, 8);
     readStreamBytes(dl, &streamPos, dlCount * sizeof(GfxWords));
     tex = uvMemAlloc(sizeof(UvTexture), 4);
     readStreamBytes(&tex->unkA, &streamPos, 2);
@@ -106,8 +106,8 @@ UvTexture *func_80226790(s32 streamPos) {
     tex->scroll1 = scroll1;
     count = 0;
     for (i = 0; i < dlCount; i++) {
-        cmd = *(u8 *) &dl[i];
-        if (cmd == 0xFD) {
+        cmdByte = *(u8 *) &dl[i];
+        if (cmdByte == 0xFD) {
             if (count == 0) {
                 ((u32 *) &dl[i])[1] |= image + 0x80000000;
             } else {

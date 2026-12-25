@@ -42,7 +42,8 @@ extern ObjXform gObjXformTable[];
 extern Emitter *gEmitterPool;
 extern f32 sPlayVolumeScale;
 
-void func_80202424(u8 arg0, u16 arg1) {
+/* Recomputes one emitter's pitch, pan, reverb and volume from its object transform: distance attenuation and stereo pan for positional sounds, plain pan otherwise. */
+void updateEmitterMix(u8 emitterIndex, u16 objIndex) {
     f32 pan;
     f32 volume;
     EmVec pos;
@@ -55,16 +56,16 @@ void func_80202424(u8 arg0, u16 arg1) {
     f32 mtx[16];
     f32 objVolume;
     f32 objReverb;
-    f32 mono;
+    f32 monoFlag;
     Emitter *emitter;
     s32 flags;
 
-    objVolume = gObjXformTable[arg1].volume;
-    objReverb = gObjXformTable[arg1].reverb;
-    mono = gObjXformTable[arg1].mono;
-    emitter = &gEmitterPool[arg0];
+    objVolume = gObjXformTable[objIndex].volume;
+    objReverb = gObjXformTable[objIndex].reverb;
+    monoFlag = gObjXformTable[objIndex].mono;
+    emitter = &gEmitterPool[emitterIndex];
     flags = emitter->flags;
-    mtxCopy(mtx, gObjXformTable[arg1].mtx);
+    mtxCopy(mtx, gObjXformTable[objIndex].mtx);
     if (flags & 8) {
         side.x = mtx[0];
         side.y = mtx[1];
@@ -103,17 +104,17 @@ void func_80202424(u8 arg0, u16 arg1) {
             dist = (d.x * d.x) + (d.y * d.y) + (d.z * d.z);
         }
         if (emitter->maxDist < dist) {
-            emitter->curPitch = gEmitterPool[arg0].pitch;
+            emitter->curPitch = gEmitterPool[emitterIndex].pitch;
             emitter->curPan = 0x40;
             emitter->curVolume = 0;
             return;
         }
         if (dist <= emitter->minDist) {
-            volume = gEmitterPool[arg0].volume;
+            volume = gEmitterPool[emitterIndex].volume;
         } else {
             volume = (emitter->volume * (emitter->maxDist - dist)) / (emitter->maxDist - emitter->minDist);
         }
-        if ((mono != 1) && (dist != 0.0f)) {
+        if ((monoFlag != 1) && (dist != 0.0f)) {
             pan = vec3CosAngle(&d, &side);
             if (dist < emitter->minDist) {
                 pan *= dist / emitter->minDist;
@@ -130,7 +131,7 @@ void func_80202424(u8 arg0, u16 arg1) {
         }
     } else {
         volume = emitter->volume;
-        if (mono != 1) {
+        if (monoFlag != 1) {
             curPan = (emitter->pan + 1.0f) * 64.0f;
             if (curPan == 0x80) {
                 curPan = 0x7F;
@@ -144,7 +145,7 @@ void func_80202424(u8 arg0, u16 arg1) {
     } else {
         emitter->curReverb = emitter->reverb * 127.0f;
     }
-    emitter->curPitch = gEmitterPool[arg0].pitch;
+    emitter->curPitch = gEmitterPool[emitterIndex].pitch;
     emitter->curPan = curPan;
     emitter->curVolume = volume * objVolume * sPlayVolumeScale;
 }

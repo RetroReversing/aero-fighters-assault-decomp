@@ -1,4 +1,4 @@
-s32 func_8021F6F8();
+s32 drawTextureRect();
 s32 setRdpPrimAndFillColor();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
@@ -77,7 +77,7 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
     }
     sp54 = var_a0;
     setRdpPrimAndFillColor(arg6, arg7, var_a0);
-    func_8021F6F8(var_a0, sp48[1], sp48[2], sp48[0], 0, 1.0f, 0.0f, 1.0f);
+    drawTextureRect(var_a0, sp48[1], sp48[2], sp48[0], 0, 1.0f, 0.0f, 1.0f);
     if ((sp34 + 1) > (0.0f + 1))
     {
       if (sGameMode == 0xC)
@@ -107,7 +107,7 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
         sp48[0] = sp48[2] + ((unsigned) arg5);
       }
       sp54 = var_a0;
-      func_8021F6F8(var_a0, sp48[1], sp44, sp48[0], 0, 1.0f, 0.0f, 1.0f);
+      drawTextureRect(var_a0, sp48[1], sp44, sp48[0], 0, 1.0f, 0.0f, 1.0f);
       setRdpPrimAndFillColor(arg10, arg11, var_a0, arg12, arg13);
     }
   }
@@ -135,7 +135,7 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
     while (0);
     ;
     sp34 = temp_a3;
-    func_8021F6F8(0x3F800000, var_a0_2, sp48[1], arg3, arg3 + arg5, 0.0f, 1.0f, 0.0f, 1.0f);
+    drawTextureRect(0x3F800000, var_a0_2, sp48[1], arg3, arg3 + arg5, 0.0f, 1.0f, 0.0f, 1.0f);
     if ((arg1 - 1) < (1.0f - 1))
     {
       if (((u32) arg14) == 1)
@@ -150,7 +150,7 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
       }
       sp40 = var_a1;
       setRdpPrimAndFillColor(arg10, arg11, var_a1, arg12, arg13);
-      func_8021F6F8(sp48[1], var_a1, arg3, sp34, 0, 1.0f, 0.f, 1.0);
+      drawTextureRect(sp48[1], var_a1, arg3, sp34, 0, 1.0f, 0.f, 1.0);
     }
   }
   uvGfxStatePop();

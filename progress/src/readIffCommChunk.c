@@ -4,7 +4,7 @@
 s32 allocIffFileSlot(s32);                             /* extern */
 s32 freeStreamCursor(s32);                         /* extern */
 s32 readStreamSegments(s32, s32 *, s32 *, s32, s32, s32); /* extern */
-s32 func_80226D14(s32);                             /* extern */
+s32 readIndexLists(s32);                             /* extern */
 extern s32 *gResStreamPtrTableG;
 
 /* Opens the IFF resource stream, reads its COMM chunk, and returns the value decoded from the chunk's segment (0 when the chunk is missing). */ s32 readIffCommChunk(s32 resId) {
@@ -18,7 +18,7 @@ extern s32 *gResStreamPtrTableG;
     stream = allocIffFileSlot(*gResStreamPtrTableG);
     
     if (readStreamSegments(stream, &sp28, &sp24, 0x434F4D4D, resId, 1) != 0) {
-        result = func_80226D14(sp24);
+        result = readIndexLists(sp24);
     }
     freeStreamCursor(stream);
     return result;

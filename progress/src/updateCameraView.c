@@ -78,20 +78,20 @@ static inline s32 buttonMask(u8 player, s32 button) {
     }
 }
 
-extern "C" void func_8031762C(Obj *obj, f32 *mtx, s32 *view) {
-    u8 up;
-    u8 right;
-    u8 down;
-    u8 left;
-    u8 toggle;
+extern "C" void updateCameraView(Obj *obj, f32 *mtx, s32 *view) {
+    u8 pressedUp;
+    u8 pressedRight;
+    u8 pressedDown;
+    u8 pressedLeft;
+    u8 pressedToggle;
 
     if (*view != 0xA && *view != 0xC) {
-        up = isButtonJustPressed(obj->channel, buttonMask(obj->channel, 8));
-        right = isButtonJustPressed(obj->channel, buttonMask(obj->channel, 11));
-        down = isButtonJustPressed(obj->channel, buttonMask(obj->channel, 9));
-        left = isButtonJustPressed(obj->channel, buttonMask(obj->channel, 10));
-        toggle = isButtonJustPressed(obj->channel, buttonMask(obj->channel, 12));
-        if (up) {
+        pressedUp = isButtonJustPressed(obj->channel, buttonMask(obj->channel, 8));
+        pressedRight = isButtonJustPressed(obj->channel, buttonMask(obj->channel, 11));
+        pressedDown = isButtonJustPressed(obj->channel, buttonMask(obj->channel, 9));
+        pressedLeft = isButtonJustPressed(obj->channel, buttonMask(obj->channel, 10));
+        pressedToggle = isButtonJustPressed(obj->channel, buttonMask(obj->channel, 12));
+        if (pressedUp) {
             if (*view == 9) {
                 if (getObjField6FBC(gVehicleManager) != 0) {
                     obj->target = getObjField6FBC(gVehicleManager);
@@ -103,7 +103,7 @@ extern "C" void func_8031762C(Obj *obj, f32 *mtx, s32 *view) {
             } else {
                 *view = 1;
             }
-        } else if (right) {
+        } else if (pressedRight) {
             if (*view == 9) {
                 s32 found = findNearestActiveVehicle(obj);
                 if (found != 0) {
@@ -112,7 +112,7 @@ extern "C" void func_8031762C(Obj *obj, f32 *mtx, s32 *view) {
             } else {
                 *view = 3;
             }
-        } else if (down) {
+        } else if (pressedDown) {
             if (*view == 5 || *view == 0xB) {
                 *view = 9;
                 if (obj->fEC != 0 || obj->target == 0) {
@@ -132,7 +132,7 @@ extern "C" void func_8031762C(Obj *obj, f32 *mtx, s32 *view) {
                     *view = 0xB;
                 }
             }
-        } else if (left) {
+        } else if (pressedLeft) {
             if (*view == 9) {
                 s32 found = findNearestVehicle(obj);
                 if (found != 0) {
@@ -141,7 +141,7 @@ extern "C" void func_8031762C(Obj *obj, f32 *mtx, s32 *view) {
             } else {
                 *view = 7;
             }
-        } else if (toggle) {
+        } else if (pressedToggle) {
             if (*view != 0) switch (*view) {
             default:
                 *view = 0xB;

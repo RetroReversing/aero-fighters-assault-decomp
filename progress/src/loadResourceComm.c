@@ -3,7 +3,7 @@
 s32 allocIffFileSlot();
 s32 freeStreamCursor();
 s32 readStreamChunk();
-s32 func_80226790();
+s32 readUvExpandTexture();
 extern s32 gResourceSlotTable;
 
 /* Walks a resource stream's chunks and, for each COMM chunk, runs its parser; returns the parser's last result. */ s32 loadResourceComm(s32 slotIndex) {
@@ -22,7 +22,7 @@ __repair_literal = 4;
     if (tag) {
         do {
             if (tag == 0x434F4D4D) {
-                commResult = func_80226790(chunkSize);
+                commResult = readUvExpandTexture(chunkSize);
             }
             tag = readStreamChunk(cursor, &chunkTag, &chunkSize, 1);
         } while (tag != 0);

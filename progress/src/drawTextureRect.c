@@ -19,7 +19,7 @@ void uvGfxStateSetFlags(s32);
     gImmp1(pkt, 0xB3, (SHIFTL((dsdx), 16, 16) | SHIFTL((dtdy), 0, 16))); }
 
 /* Draws the current texture as a screen rectangle, clipped at the left and top edges. */
-void func_8021F6F8(s32 x0, s32 x1, s32 y0, s32 y1, f32 s0, f32 s1, f32 t0, f32 t1)
+/* Draws the current texture as a screen rectangle, clipped at the left and top edges; texture coordinates are scaled from the texture size and the rectangle size. */ void drawTextureRect(s32 x0, s32 x1, s32 y0, s32 y1, f32 s0, f32 s1, f32 t0, f32 t1)
 {
     f32 fw;
     f32 fh;

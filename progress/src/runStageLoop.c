@@ -50,7 +50,7 @@ M2C_UNK copyObjMatrixFrom20(u8 *, u8 *);                  /* extern */
 M2C_UNK updateAudioListener(s32, M2C_UNK, u8 *);          /* extern */
 M2C_UNK updateEmitterSlots(s32);                         /* extern */
 M2C_UNK func_80302E54(s32, f32);                    /* extern */
-M2C_UNK func_8031762C(u8 *, u8 *, u8 *);            /* extern */
+M2C_UNK updateCameraView(u8 *, u8 *, u8 *);            /* extern */
 s32 getVehicleActive(u8 *);                            /* extern */
 f32 getStatCurrent(u8 *);                            /* extern */
 M2C_UNK updateAllFx();                            /* extern */
@@ -130,7 +130,7 @@ block_25:
                             drawChanIfInRange(0);
                             if ((getVehicleActive(stage + 0x4E3C) != 0) && (gameMode == 0xC)) {
                                 if (M2C_FIELD(stage, s32 *, 0x65B4) != 0xD) {
-                                    func_8031762C(stage + 0x4E3C, stage + 0x65B8, stage + 0x65B4);
+                                    updateCameraView(stage + 0x4E3C, stage + 0x65B8, stage + 0x65B4);
                                 }
                                 setChanRecord(1, stage + 0x65B8);
                                 drawChanIfInRange(1);
