@@ -84,29 +84,35 @@ extern VehMgr *gVehicleManager;
     if (this->pD8 != NULL) { \
         setVehicleWordDC(this->pD8, 0); \
     } \
-    this->pD8 = (expr); \
+    mgr = this->pD8 = (expr); \
+    setVehicleWordDC(this->pD8, this);
+#define TAKE4(expr) \
+    this->w29C = 6; \
+    if (this->pD8 != NULL) { \
+        setVehicleWordDC(this->pD8, 0); \
+    } \
+    if (dist) {} \
+    mgr = this->pD8 = (expr); \
     setVehicleWordDC(this->pD8, this);
 
 void func_802E07A0(Obj *this, f32 arg1, s32 arg2) {
     s32 i;
+    s32 j;
     s32 found;
-    s32 pad94;
-    s32 pad90;
+    VehMgr *mgr;
     void *prev;
-    f32 pad88;
+    f32 p1;
     f32 c;
     f32 b;
     f32 a;
-    f32 pad78;
-    f32 pad74;
-    f32 pad70;
+    f32 bestHp;
+    f32 p3;
+    f32 p4;
     f32 d;
     f32 best;
     f32 dist;
     f32 bestDist;
     f32 hp;
-    f32 bestHp;
-    VehMgr *mgr;
 
     found = 0;
     this->pE0 = 0;
@@ -118,27 +124,26 @@ void func_802E07A0(Obj *this, f32 arg1, s32 arg2) {
         if (this->pDC != NULL && getApproxActorDistance(this, this->pDC) < 500.0f &&
             calcTargetAspect(this, this->pDC) > 2.9670610427856445f) {
             found = 1;
-            this->pE0 = this->pDC;
-            setAnimSetIfChanged(this->pE0, this);
+mgr = this->pE0 = this->pDC; setAnimSetIfChanged(this->pE0, this);
         }
         if (this->w14 == 2) {
-            if (getObjWord14(getObjectSlot(gVehicleManager, 1)) == 3 &&
-                getApproxActorDistance(this, getObjectSlot(gVehicleManager, 1)) < 500.0f &&
+            if (getObjWord14(getObjectSlot(gVehicleManager, 1)) == 3)
+                if (getApproxActorDistance(this, getObjectSlot(gVehicleManager, 1)) < 500.0f &&
                 calcTargetAspect(this, getObjectSlot(gVehicleManager, 1)) > 2.9670610427856445f) {
                 found = 1;
                 this->pE0 = getObjectSlot(gVehicleManager, 1);
                 tryQueueSpeakerSixthSentence(this);
             }
         } else if (this->w14 == 1) {
-            if (getObjWord14(getObjectSlot(gVehicleManager, 1)) == 4 &&
-                getApproxActorDistance(this, getObjectSlot(gVehicleManager, 1)) < 500.0f &&
+            if (getObjWord14(getObjectSlot(gVehicleManager, 1)) == 4)
+                if (getApproxActorDistance(this, getObjectSlot(gVehicleManager, 1)) < 500.0f &&
                 calcTargetAspect(this, getObjectSlot(gVehicleManager, 1)) > 2.9670610427856445f) {
                 found = 1;
                 this->pE0 = getObjectSlot(gVehicleManager, 1);
                 tryQueueSpeakerSixthSentence(this);
             }
         }
-pad94 = 0;
+        ;
     }
     if (!this->b5F8) {
         this->h5FC = 1;
@@ -149,7 +154,7 @@ pad94 = 0;
             this->w29C = 4;
         } else if (this->w18 == 0xE || this->w18 == 0xF || this->w18 == 0x10 || this->w18 == 0x11) {
             this->w29C = 6;
-            mgr = (VehMgr *) gVehicleManager->player; this->pD8 = mgr;
+            mgr = this->pD8 = (0, gVehicleManager->player);
         } else if (this->f7C8 < arg1 ||
                    ((this->w29C == 0 || this->w29C == 5 || this->w29C == 6) && this->pD8 == NULL)) {
             this->f7C8 = arg1 + 5.0f + this->f7CC;
@@ -173,19 +178,19 @@ pad94 = 0;
                     this->w29C = 3;
                     this->pE4 = this->pD4;
                     if (this->w14 == 2) {
-                        for (found = 0; found < MGR->countA; found++) {
-                            if (MGR->listA[found] != NULL && getVehicleActive(MGR->listA[found])) {
+                        for (i = 0; i < MGR->countA; i++) {
+                            if (MGR->listA[i] != NULL && getVehicleActive(MGR->listA[i])) {
                                 if (this->w18 != 0xE && this->w18 != 0xF && this->w18 != 0x10) {
-                                    if (vehicleGetRange(this, MGR->listA[found], this->pD4) < 1000.0f &&
-                                        getStatCurrent(MGR->listA[found]) > 0.0f &&
-                                        getObjWordDC(MGR->listA[found]) == 0 &&
-                                        getObjWordD8(MGR->listA[found]) == this->pD4) {
-                                        a = actorDistanceToObject(this, MGR->listA[found]);
-                                        b = calcTargetAspect(this, MGR->listA[found]);
-                                        c = calcTargetAngle(this, MGR->listA[found], this->pD4);
+                                    if (vehicleGetRange(this, (0, MGR->listA[i]), this->pD4) < 1000.0f &&
+                                        getStatCurrent(MGR->listA[i]) > 0.0f &&
+                                        getObjWordDC(MGR->listA[i]) == 0 &&
+                                        getObjWordD8(MGR->listA[i]) == this->pD4) {
+                                        a = actorDistanceToObject(this, (0, MGR->listA[i]));
+                                        b = calcTargetAspect(this, (0, MGR->listA[i]));
+                                        c = calcTargetAngle(this, (0, MGR->listA[i]), this->pD4);
                                         d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
                                         if (d < best) {
-                                            TAKE(MGR->listA[found])
+                                            TAKE(MGR->listA[i])
                                             best = d;
                                         }
                                     }
@@ -193,51 +198,51 @@ pad94 = 0;
                             }
                         }
                         if (getObjWord14(PLAYER) == 3) {
-                            if (vehicleGetRange(this, (mgr = gVehicleManager)->player, this->pD4) < 1000.0f &&
+                            if (vehicleGetRange(this, (0, gVehicleManager->player), this->pD4) < 1000.0f &&
                                 getStatCurrent(PLAYER) > 0.0f && getObjWordDC(PLAYER) == 0) {
-                                a = actorDistanceToObject(this, (mgr = gVehicleManager)->player);
-                                b = calcTargetAspect(this, (mgr = gVehicleManager)->player);
-                                c = calcTargetAngle(this, (mgr = gVehicleManager)->player, this->pD4);
+                                a = actorDistanceToObject(this, (0, gVehicleManager->player));
+                                b = calcTargetAspect(this, (0, gVehicleManager->player));
+                                c = calcTargetAngle(this, (0, gVehicleManager->player), this->pD4);
                                 d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
                                 if (d < best) {
-                                    TAKE((mgr = gVehicleManager)->player)
+                                    TAKE((0, gVehicleManager->player))
 best = d;
                                 }
                             }
                         }
                     } else if (this->w14 == 1) {
-                        for (found = 0; found < MGR->countB; found++) {
-                            if (MGR->listB[found] != NULL && getVehicleActive(MGR->listB[found])) {
-                                if (vehicleGetRange(this, MGR->listB[found], this->pD4) < 1000.0f &&
-                                    getStatCurrent(MGR->listB[found]) > 0.0f &&
-                                    getObjWordDC(MGR->listB[found]) == 0 &&
-                                    getObjWordD8(MGR->listB[found]) == this->pD4) {
-                                    a = actorDistanceToObject(this, MGR->listB[found]);
-                                    b = calcTargetAspect(this, MGR->listB[found]);
-                                    c = calcTargetAngle(this, MGR->listB[found], this->pD4);
+                        for (i = 0; i < MGR->countB; i++) {
+                            if (MGR->listB[i] != NULL && getVehicleActive(MGR->listB[i])) {
+                                if (vehicleGetRange(this, (0, MGR->listB[i]), this->pD4) < 1000.0f &&
+                                    getStatCurrent(MGR->listB[i]) > 0.0f &&
+                                    getObjWordDC(MGR->listB[i]) == 0 &&
+                                    getObjWordD8(MGR->listB[i]) == this->pD4) {
+                                    a = actorDistanceToObject(this, (0, MGR->listB[i]));
+                                    b = calcTargetAspect(this, (0, MGR->listB[i]));
+                                    c = calcTargetAngle(this, (0, MGR->listB[i]), this->pD4);
                                     d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
                                     if (d < best) {
-                                        TAKE(MGR->listB[found])
+                                        TAKE(MGR->listB[i])
                                         best = d;
                                     }
                                 }
                             }
                         }
                         if (getObjWord14(PLAYER) == 4) {
-                            if (vehicleGetRange(this, (mgr = gVehicleManager)->player, this->pD4) < 1000.0f &&
+                            if (vehicleGetRange(this, (0, gVehicleManager->player), this->pD4) < 1000.0f &&
                                 getStatCurrent(PLAYER) > 0.0f && getObjWordDC(PLAYER) == 0) {
-                                a = actorDistanceToObject(this, (mgr = gVehicleManager)->player);
-                                b = calcTargetAspect(this, (mgr = gVehicleManager)->player);
-                                c = calcTargetAngle(this, (mgr = gVehicleManager)->player, this->pD4);
+                                a = actorDistanceToObject(this, (0, gVehicleManager->player));
+                                b = calcTargetAspect(this, (0, gVehicleManager->player));
+                                c = calcTargetAngle(this, (0, gVehicleManager->player), this->pD4);
                                 d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
                                 if (d < best) {
-                                    TAKE((mgr = gVehicleManager)->player)
+                                    TAKE((0, gVehicleManager->player))
 best = d;
                                 }
                             }
                         }
                     }
-pad94 = 0;
+        ;
                 }
                 if (prev != this->pD8) {
                     this->f110 = 0.0f;
@@ -254,15 +259,15 @@ pad94 = 0;
                 if (this->pD8 == NULL || getObjField6FBC(MGR) == this->pD8 ||
                     getObjField6F00(MGR) == this->pD8) {
                     if (this->w14 == 2) {
-                        for (found = 0; found < MGR->countA; found++) {
-                            if (MGR->listA[found] != NULL && getVehicleActive(MGR->listA[found]) &&
-                                isVehicleFlagClear(MGR->listA[found])) {
+                        for (i = 0; i < MGR->countA; i++) {
+                            if (MGR->listA[i] != NULL && getVehicleActive(MGR->listA[i]) &&
+                                isVehicleFlagClear(MGR->listA[i])) {
                                 if (this->w18 != 0xE && this->w18 != 0xF && this->w18 != 0x10) {
-                                    if (getObjWordDC(MGR->listA[found]) == 0 &&
-                                        getStatCurrent(MGR->listA[found]) > 0.0f) {
-                                        dist = getApproxActorDistance(this, MGR->listA[found]);
+                                    if (getObjWordDC(MGR->listA[i]) == 0 &&
+                                        getStatCurrent(MGR->listA[i]) > 0.0f) {
+                                        dist = getApproxActorDistance(this, (0, MGR->listA[i]));
                                         if (dist < bestDist) {
-                                            TAKE(MGR->listA[found])
+                                            TAKE4(MGR->listA[i])
                                             bestDist = dist;
                                         }
                                     }
@@ -270,35 +275,31 @@ pad94 = 0;
                             }
                         }
                         if (getObjWord14(PLAYER) == 3 && getObjWordDC(PLAYER) == 0 && getStatCurrent(PLAYER) > 0.0f) {
-                            dist = getApproxActorDistance(this, (mgr = gVehicleManager)->player);
-                            if (dist < bestDist) {
-                                TAKE((mgr = gVehicleManager)->player)
-bestDist = dist;
+                            if (getApproxActorDistance(this, (0, gVehicleManager->player)) < bestDist) {
+                                TAKE4((0, gVehicleManager->player))
                             }
                         }
-pad94 = 0;
+        ;
                     } else if (this->w14 == 1) {
-                        for (found = 0; found < MGR->countB; found++) {
-                            if (MGR->listB[found] != NULL && getVehicleActive(MGR->listB[found]) &&
-                                isVehicleFlagClear(MGR->listB[found])) {
-                                if (getObjWordDC(MGR->listB[found]) == 0 &&
-                                    getStatCurrent(MGR->listB[found]) > 0.0f) {
-                                    dist = getApproxActorDistance(this, MGR->listB[found]);
+                        for (i = 0; i < MGR->countB; i++) {
+                            if (MGR->listB[i] != NULL && getVehicleActive(MGR->listB[i]) &&
+                                isVehicleFlagClear(MGR->listB[i])) {
+                                if (getObjWordDC(MGR->listB[i]) == 0 &&
+                                    getStatCurrent(MGR->listB[i]) > 0.0f) {
+                                    dist = getApproxActorDistance(this, (0, MGR->listB[i]));
                                     if (dist < bestDist) {
-                                        TAKE(MGR->listB[found])
+                                        TAKE4(MGR->listB[i])
                                         bestDist = dist;
                                     }
                                 }
                             }
                         }
                         if (getObjWord14(PLAYER) == 4 && getObjWordDC(PLAYER) == 0 && getStatCurrent(PLAYER) > 0.0f) {
-                            dist = getApproxActorDistance(this, (mgr = gVehicleManager)->player);
-                            if (dist < bestDist) {
-                                TAKE((mgr = gVehicleManager)->player)
-bestDist = dist;
+                            if (getApproxActorDistance(this, (0, gVehicleManager->player)) < bestDist) {
+                                TAKE4((0, gVehicleManager->player))
                             }
                         }
-pad94 = 0;
+        ;
                     }
 
                 }
@@ -312,9 +313,9 @@ pad94 = 0;
                         this->w29C = 5;
                     } else {
                         this->w29C = 3;
-                        mgr = (VehMgr *) gVehicleManager->player; this->pE4 = mgr;
+                        mgr = this->pE4 = (0, gVehicleManager->player);
                     }
-pad94 = 0;
+        ;
                 }
                 if (prev != this->pD8) {
                     this->f110 = 0.0f;
@@ -332,11 +333,11 @@ pad94 = 0;
                         this->w29C = 6;
                     } else {
                         this->w29C = 3;
-                        mgr = (VehMgr *) gVehicleManager->player; this->pE4 = mgr;
+                        mgr = this->pE4 = (0, gVehicleManager->player);
                     }
                 } else {
                     this->w29C = 3;
-                    mgr = (VehMgr *) gVehicleManager->player; this->pE4 = mgr;
+                    mgr = this->pE4 = (0, gVehicleManager->player);
                 }
                 break;
             case 6:
@@ -346,14 +347,14 @@ pad94 = 0;
                     this->pD8 = NULL;
                 }
                 if (this->w14 == 2) {
-                    for (found = 0; found < MGR->countB; found++) {
-                        if (MGR->listB[found] != NULL && getVehicleActive(MGR->listB[found]) &&
-                            getObjWordDC(MGR->listB[found]) != 0 &&
-                            getStatCurrent(MGR->listB[found]) > 0.0f &&
-                            getObjWordDC(getObjWordDC(MGR->listB[found])) == 0) {
-                            hp = getStatCurrent(MGR->listB[found]);
+                    for (i = 0; i < MGR->countB; i++) {
+                        if (MGR->listB[i] != NULL && getVehicleActive(MGR->listB[i]) &&
+                            getObjWordDC(MGR->listB[i]) != 0 &&
+                            getStatCurrent(MGR->listB[i]) > 0.0f &&
+                            getObjWordDC(getObjWordDC(MGR->listB[i])) == 0) {
+                            hp = getStatCurrent(MGR->listB[i]);
                             if (hp < bestHp) {
-                                TAKE(getObjWordDC(MGR->listB[found]))
+                                TAKE(getObjWordDC(MGR->listB[i]))
                                 bestHp = hp;
                             }
                         }
@@ -363,14 +364,14 @@ pad94 = 0;
                         TAKE(getObjWordDC(PLAYER))
                     }
                 } else if (this->w14 == 1) {
-                    for (found = 0; found < MGR->countA; found++) {
-                        if (MGR->listA[found] != NULL && getVehicleActive(MGR->listA[found]) &&
-                            getObjWordDC(MGR->listA[found]) != 0 &&
-                            getStatCurrent(MGR->listA[found]) > 0.0f &&
-                            getObjWordDC(getObjWordDC(MGR->listA[found])) == 0) {
-                            hp = getStatCurrent(MGR->listA[found]);
+                    for (i = 0; i < MGR->countA; i++) {
+                        if (MGR->listA[i] != NULL && getVehicleActive(MGR->listA[i]) &&
+                            getObjWordDC(MGR->listA[i]) != 0 &&
+                            getStatCurrent(MGR->listA[i]) > 0.0f &&
+                            getObjWordDC(getObjWordDC(MGR->listA[i])) == 0) {
+                            hp = getStatCurrent(MGR->listA[i]);
                             if (hp < bestHp) {
-                                TAKE(getObjWordDC(MGR->listA[found]))
+                                TAKE(getObjWordDC(MGR->listA[i]))
                                 bestHp = hp;
                             }
                         }
@@ -382,15 +383,14 @@ pad94 = 0;
                 }
                 if (this->pD8 == NULL) {
                     this->w29C = 3;
-                    mgr = (VehMgr *) gVehicleManager->player; this->pE4 = mgr;
+                    mgr = this->pE4 = (0, gVehicleManager->player);
                 }
                 break;
             }
-            pad90 = 0;
+            ;
         }
     }
-    mgr = (VehMgr *) (this->b5F8 && this->b5FA);
-    if (!mgr || this->w29C == 1) {
+    if (!(mgr = (VehMgr *) (this->b5F8 && this->b5FA)) || this->w29C == 1) {
         if (this->pD8 == NULL) {
             this->b934 = 0;
         }
@@ -430,16 +430,16 @@ pad94 = 0;
         }
         if (sGameMode != 0x20) {
             if (getVehicleActive(PLAYER)) {
-                updateFireBaseAim(this, arg1, arg2, (mgr = gVehicleManager)->player, &this->aimPlayer);
+                updateFireBaseAim(this, arg1, arg2, (0, gVehicleManager->player), &this->aimPlayer);
             }
-            for (i = 0; i < MGR->countB; i++) {
-                if (MGR->listB[i] != NULL && getVehicleActive(MGR->listB[i])) {
-                    updateFireBaseAim(this, arg1, arg2, MGR->listB[i], &this->aimB[i]);
+            for (j = 0; j < MGR->countB; j++) {
+                if (MGR->listB[j] != NULL && getVehicleActive(MGR->listB[j])) {
+                    updateFireBaseAim(this, arg1, arg2, (0, MGR->listB[j]), &this->aimB[j]);
                 }
             }
-            for (i = 0; i < MGR->countA; i++) {
-                if (MGR->listA[i] != NULL && getVehicleActive(MGR->listA[i])) {
-                    updateFireBaseAim(this, arg1, arg2, MGR->listA[i], &this->aimA[i]);
+            for (j = 0; j < MGR->countA; j++) {
+                if (MGR->listA[j] != NULL && getVehicleActive(MGR->listA[j])) {
+                    updateFireBaseAim(this, arg1, arg2, (0, MGR->listA[j]), &this->aimA[j]);
                 }
             }
         }

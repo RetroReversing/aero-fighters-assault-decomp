@@ -8,13 +8,13 @@ s32 drawBestFighterHud(void *);
 s32 drawBestFighterScreen(void *);
 s32 drawBestFighterPanel(void *);
 s32 drawMissionAccomplishedScreen(void *);
-s32 func_802EE150(void *);
+s32 drawResultsTable(void *);
 s32 func_802F1878(void *);
 s32 drawResultsBannerScreen(void *);
 s32 drawBonusTallyScreen(void *);
 s32 drawResultsBonusPanel(void *);
 s32 drawBestFighterRanking(void *);
-s32 func_802F45CC(void *);
+s32 drawMissionResults(void *);
 s32 drawBonusTallyPanel(void *);
 s32 drawPlayfieldOverlay(s32, s32, s32, s32);
 extern u8 sGameMode;
@@ -41,7 +41,7 @@ extern u8 sGameMode;
         if (inAltMode != 0) {
             func_802F1878(screen);
         } else {
-            func_802EE150(screen);
+            drawResultsTable(screen);
         }
         break;
     case 12:
@@ -68,13 +68,13 @@ extern u8 sGameMode;
     case 2:
         switch (*(s32 *)((s8 *)screen + 0x1BC)) {
         case 6:
-            func_802F45CC(screen);
+            drawMissionResults(screen);
             break;
         case 7:
             drawResultsCounters(screen);
             break;
         default:
-            func_802F45CC(screen);
+            drawMissionResults(screen);
             break;
         }
         break;

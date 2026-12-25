@@ -23,7 +23,7 @@ s32 terraLocateCell(void *, f32, f32, f32, f32 *, f32 *, f32 *, u16 *, s16 *, u8
 s32 uvSysPropsCheckCapacity(s32, s32, u16 *); /* matched callee */
 M2C_UNK debugPrintf(M2C_UNK *, s32);                /* extern */
 s32 func_80215AA8(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, f32, f32 *); /* extern */
-M2C_UNK func_80218884(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
+M2C_UNK clipSegmentToCellBox(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32, f32, f32, f32); /* extern */
 extern void *chanState;
 extern s32 gHitCount;
 extern s32 gHitIdArray;
@@ -244,7 +244,7 @@ block_38:
                             if (boxOverlap2D(sp98[0], sp98[1], arg4, arg5, temp_ft3, temp_ft0, sp110[2], sp110[1]) == 0) {
 
                             } else if (spBB == 0) {
-                                func_80218884(sp110, &sp108, spF0, &sp10C, &sp104, &spEC, sp110[4], sp110[3], sp110[2], sp110[1]);
+                                clipSegmentToCellBox(sp110, &sp108, spF0, &sp10C, &sp104, &spEC, sp110[4], sp110[3], sp110[2], sp110[1]);
                                 if ((sp110[0] == sp10C) && (sp108 == sp104) && (spF0[0] == spEC)) {
 
                                 } else {

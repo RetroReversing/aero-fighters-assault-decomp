@@ -27,7 +27,7 @@ s32 getObjFlagByteC(s32);
 void *getActiveVehicle(s32);
 void checkScriptTimeout(void *);
 void buildTimelineMtx(void *, s32);
-s32 func_802F8CD0(void *, void *);
+s32 runScriptCommand(void *, void *);
 /* Advances a script timeline by the current time: runs the pending actions for each passed entry and stops the track when its entries run out or the game leaves play mode. */ void updateScriptTimeline(void *track, s32 flags)
 {
   Rec *rec = (Rec *) track;
@@ -68,7 +68,7 @@ s32 func_802F8CD0(void *, void *);
   }
   while (rec->field_54[rec->field_8].f0 <= elapsed)
   {
-    if (func_802F8CD0(track, rec->field_54[rec->field_8].pad) == 0)
+    if (runScriptCommand(track, rec->field_54[rec->field_8].pad) == 0)
     {
       rec->field_A = 0;
       return;

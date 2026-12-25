@@ -1,5 +1,5 @@
 s32 func_80211DA4(s32, s32, s32, s32, f32, f32, f32, s32 *, s32 *);
-short func_802141C8(s32, s32, s32, s32, f32, f32, f32, s32 *, s32 *, s32 *);
+short uvSobjGetSeg(s32, s32, s32, s32, f32, f32, f32, s32 *, s32 *, s32 *);
 s32 querySegmentHits(f32, f32, s32, s32, f32, f32, s32 *, s32 *, s32 *);
 s32 uvDobjSetFlags(s32, s32);
 s32 clearEntityFlags(s32, s32);
@@ -32,7 +32,7 @@ extern u8 sGameMode;
         sRetargetRequested = 1;
     }
     if ((curTarget != -1) &&
-        ((candCount = func_802141C8(curTarget, *(s32 *)((u8 *)srcActor + 0x30), *(s32 *)((u8 *)srcActor + 0x34), *(s32 *)((u8 *)srcActor + 0x38),
+        ((candCount = uvSobjGetSeg(curTarget, *(s32 *)((u8 *)srcActor + 0x30), *(s32 *)((u8 *)srcActor + 0x34), *(s32 *)((u8 *)srcActor + 0x38),
                                     *(f32 *)((u8 *)srcPos + 0x30), *(f32 *)((u8 *)srcPos + 0x34), *(f32 *)((u8 *)srcPos + 0x38),
                                     &hitInfo0, &hitInfo1, &hitInfo2)) > 0) &&
         ((candTarget = trySpawnPartEntry(state, candCount, hitInfo0, srcActor, mode, flags), target = candTarget) != 0)) {

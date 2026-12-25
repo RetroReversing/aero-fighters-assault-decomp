@@ -1,4 +1,4 @@
-void func_80218884(f32 *arg0_in, f32 *arg1_in_in, f32 *arg2_in, f32 *arg3_in, f32 * arg4_in, f32 * arg5_in, f32 arg6, f32 arg7_in, f32 arg8, f32 arg9)
+void clipSegmentToCellBox(f32 *arg0_in, f32 *arg1_in_in, f32 *arg2_in, f32 *arg3_in, f32 * arg4_in, f32 * arg5_in, f32 arg6, f32 arg7_in, f32 arg8, f32 arg9)
 {
   f32 * arg3;
   

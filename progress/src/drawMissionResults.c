@@ -96,8 +96,8 @@ typedef struct {
 } Rec_func_802F45CC_arg0;
 
 #define p ((Rec_func_802F45CC_arg0 *) arg0)
-void func_802F45CC(void *arg0) {
-    s32 x;
+/* Draws the mission results screen: the panel, banner, per-mode target/count rows and the score text. */ void drawMissionResults(void *arg0) {
+    s32 textX;
     M2C_UNK sp40[3];
 
 
@@ -207,16 +207,16 @@ void func_802F45CC(void *arg0) {
         if ((p->mA0 >= (p->m1D4 + p->m1D0)) || (p->m1CA == 5)) {
 
             formatText(sp40, &D_803287DC, (p->m1D4 + p->m1D0));
-            x = 8 - (strLen(sp40) % 8);
+            textX = 8 - (strLen(sp40) % 8);
             setTextRgba(0U, 0U, 0U, 0xFFU);
-            drawTextAt((x * 8) + 0xC8, 0x26, sp40);
+            drawTextAt((textX * 8) + 0xC8, 0x26, sp40);
             p->mC0 = 0;
         } else {
 
             formatText(sp40, &D_803287E0, p->mA0);
-            x = 8 - (strLen(sp40) % 8);
+            textX = 8 - (strLen(sp40) % 8);
             setTextRgba(0U, 0U, 0U, 0xFFU);
-            drawTextAt((x * 8) + 0xC8, 0x26, sp40);
+            drawTextAt((textX * 8) + 0xC8, 0x26, sp40);
         }
         flushSpriteDrawRequests();
         updateFighterSelectRows(arg0, 4);
@@ -322,15 +322,15 @@ void func_802F45CC(void *arg0) {
 
         p->mC0 = 0;
         formatText(sp40, &D_80328828, (p->m1D4 + p->m1D0));
-        x = 8 - (strLen(sp40) % 8);
+        textX = 8 - (strLen(sp40) % 8);
         setTextRgba(0U, 0U, 0U, 0xFFU);
-        drawTextAt((x * 8) + 0xC8, 0x26, sp40);
+        drawTextAt((textX * 8) + 0xC8, 0x26, sp40);
     } else {
 
         formatText(sp40, &D_8032882C, p->mA0);
-        x = 8 - (strLen(sp40) % 8);
+        textX = 8 - (strLen(sp40) % 8);
         setTextRgba(0U, 0U, 0U, 0xFFU);
-        drawTextAt((x * 8) + 0xC8, 0x26, sp40);
+        drawTextAt((textX * 8) + 0xC8, 0x26, sp40);
     }
     flushSpriteDrawRequests();
     updateFighterSelectRows(arg0, 3);

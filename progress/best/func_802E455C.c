@@ -32,7 +32,7 @@ s32 classifyAbsDistanceBand(void *, f32);                     /* extern */
 s32 getAngleSectorEntry(void *, M2C_UNK);                 /* extern */
 M2C_UNK classifyOffsetBand(void *, f32, s32 *, s32 *);   /* extern */
 f32 angleDelta(f32, f32);                        /* extern */
-M2C_UNK func_802E327C(void *, f32, f32);            /* extern */
+M2C_UNK updateVehicleControl(void *, f32, f32);            /* extern */
 f32 getVehicleBearingTo(void *, f32, M2C_UNK, M2C_UNK);   /* extern */
 f32 getTargetElevation(s32, s32);                        /* extern */
 f32 getApproxActorDistance(s32, s32);                        /* extern */
@@ -263,7 +263,7 @@ void func_802E455C(u8 *arg0, f32 arg1, f32 arg2) {
         return;
     }
     if (M2C_FIELD(arg0, u8 *, 0x1D) != 0) {
-        func_802E327C(arg0, arg1, arg2);
+        updateVehicleControl(arg0, arg1, arg2);
         return;
     }
     if (M2C_FIELD(arg0, f32 *, 0x7DC) < arg1) {
