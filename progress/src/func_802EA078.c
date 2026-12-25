@@ -1,4 +1,3 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -122,6 +121,8 @@ typedef struct {
     s32 m18;
 } Rec_func_802EA078_temp_a0_3;
 
+typedef struct { s32 v; } One;
+#define V(p) (((One *) (p))->v)
 #define o ((Rec_func_802EA078_arg0 *) arg0)
 #define G ((Rec_func_802EA078_D_80328244 *) D_80328244)
 #define r ((Rec_func_802EA078_temp_a0_2 *) temp_a0_2)
@@ -331,7 +332,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             } else {
                 o->m1C4 = 0;
             }
-            *arg6 = *arg3 + (*arg2 + (*arg5 + (o->m1C8 * 0x3E8)));
+            *arg6 = o->m1C8 * 0x3E8 + V(arg5) + V(arg2) + V(arg3);
             *arg8 = 0;
         } else {
             o->m1D0 = 0;
@@ -398,8 +399,6 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
                 }
                 o->m1C9 = var_t5;
                 break;
-            case 5: /* NOT ORIGINAL: stands in for ido-5.3-tables4 (four-case jump table). Remove it and judge under ido-5.3-tables4. */
-                break;
             }
             if (G->m8B8 >= o->m1C9) {
                 o->m1E0 = o->m1C9 * 0x7D0;
@@ -408,7 +407,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
                 flags |= 1;
                 *arg1 = 0x2710;
             } else {
-                o->m1C0 = G->m8B8 * 0x3E8;
+                o->m1C0 = G->m8B8 * 0x3E8U;
             }
             debugPrintf(&D_80328248, *arg6);
             debugPrintf(&D_80328254, o->m1E0);
@@ -419,7 +418,7 @@ s32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             debugPrintf(&D_80328290, *arg8);
             debugPrintf(&D_803282A0, o->m1D0);
             debugPrintf(&D_803282A8, o->m1C0);
-            *arg6 = o->m1C0 + (*arg8 + (*arg3 + (*arg2 + (*arg5 + (o->m1DC + o->m1E0)))));
+            *arg6 = o->m1E0 + o->m1DC + V(arg5) + V(arg2) + V(arg3) + V(arg8) + o->m1C0;
         }
     }
     return flags;

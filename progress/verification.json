@@ -202899,6 +202899,103 @@
    "vram": 2150773588,
    "unit": "code_802EB090",
    "mode": "rom"
+  },
+  "func_802EA078": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "6742f67d7d2639072e186d240237be1c662cb25a"
+   },
+   "symbols_sha256": "af2a1636e9887a41f200a48e7c0c26cd21dcb0cfabd7b6b09b7282afd6b87331",
+   "recorded_at": 1798210755.25305,
+   "attempt_id": 51539718968,
+   "source_sha256": "5f2de46fbaa9a5f24b15ea36d46da9ebce8fff7ca5a410f568e0326b117de0d0",
+   "header_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca",
+   "context_version": 797,
+   "compiler": {
+    "toolchain": "ido-5.3-tables4",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3-tables4",
+    "registry_sha256": "2a98d4dc2b0c317f0a681bc2e6d233a58ac297ee257c2480a0e05808da41da7e",
+    "install_sha256": "45a78cee34ea3e84532e62ca0d26562f277205737266d88c420d75dca3d8309b",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3-tables4",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-woff",
+      "649,838,712"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "6742f67d7d2639072e186d240237be1c662cb25a",
+     "game_code": "NERE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/usr/bin/env",
+     "LD_LIBRARY_PATH=/tools/f6ff60494c232b8e50adc2c88f7cc789/1",
+     "python3",
+     "/tools/f6ff60494c232b8e50adc2c88f7cc789/2/irix.py",
+     "--root",
+     "/tools/f6ff60494c232b8e50adc2c88f7cc789/0",
+     "--profile",
+     "ido-5.3-tables4",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "language": "c",
+    "context_unit": "local_source_51539608892",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca"
+   },
+   "target_sha256": "f81c73465535b6a972d960cb4d6badf3bce052e16f353e0ce2236be73dfe384b",
+   "relocations_sha256": "76eb3d8e0b16a0b12a47946c84ec278d8c23ba59603a8942bee25b341260343c",
+   "vram": 2150539384,
+   "unit": "local_source_51539608892",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -205656,7 +205753,8 @@
   "152a98d1d4d3293feee0b8a1d06d98c8c21be49d39c1115460bba989c587b539": "s32 tickEnemyState(void *arg0, f32 arg1, f32 arg2);\n\n/* Ticks the enemy state block embedded at offset 0x70 of owner, forwarding the same timing args to tickEnemyState. */\nvoid tickSubEnemyState(s32 owner, f32 param, f32 dt)\n{\n  tickEnemyState((void *)((s32)owner + 0x70), param, dt);\n}",
   "54911d7265b4bb11f61761fe4f8cf9d1dcf6761593e0826d9494a6764bb87905": "/* identical to queueParamTableAnim (matched), with its names changed by decompdecomp */\nf32 getParamTableValue(s32, s32);\nvoid setObjTotalDuration(s32, s32, f32);\nvoid animQueueBegin(s32);\nvoid queueAnimClip(s32, s32, f32, f32);\nvoid animQueueEnd(s32);\n\n/* Queues clips 0x3B and 0x79 on the object's anim block, sets the slot's total duration to their sum, and ends the queue. Same body as queueParamTableAnimSum. */ void queueParamTableAnimSumAlt(void *obj, s32 slot, s32 unused) {\n    f32 clipADuration;\n    f32 clipBDuration;\n\n    clipADuration = getParamTableValue(*(s32 *)((char *)obj + 0x14) + 0x8F4, 0x3B);\n    clipBDuration = getParamTableValue(*(s32 *)((char *)obj + 0x14) + 0x8F4, 0x79);\n    setObjTotalDuration(*(s32 *)((char *)obj + 0x14) + 0x78, slot, clipADuration + clipBDuration);\n    animQueueBegin(*(s32 *)((char *)obj + 0x14) + 0x8F4);\n    queueAnimClip(*(s32 *)((char *)obj + 0x14) + 0x8F4, 0x3B, 0.05f, 1.0f);\n    queueAnimClip(*(s32 *)((char *)obj + 0x14) + 0x8F4, 0x79, 0.05f, 1.0f);\n    animQueueEnd(*(s32 *)((char *)obj + 0x14) + 0x8F4);\n}\n",
   "47663dde9a664e73928a9bfdd4455434a5b30534f2ea752e1a3befdac18a4838": "typedef s32 M2C_UNK;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n\nM2C_UNK setObjTotalDuration(s32, s32, f32);\nM2C_UNK animQueueBegin(s32);\nM2C_UNK queueAnimClip(s32, M2C_UNK, M2C_UNK, M2C_UNK);\nM2C_UNK animQueueEnd(s32);\nf32 getParamTableValue(s32, M2C_UNK);\n\n/* Sets the total duration of the object's animation slot from three clip durations, then queues the clips (0x7C, 0x7D, 0x3B) on the object's animation queue between animQueueBegin and animQueueEnd. */\nvoid queueObjAnimSequenceB(void *obj, s32 animSlot, M2C_UNK unusedArg) {\n    f32 durFirst;\n    f32 durSecond;\n\n    durFirst = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7C);\n    durSecond = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7D);\n    {\n        f32 durThird = getParamTableValue(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x3B);\n        setObjTotalDuration(M2C_FIELD(obj, s32 *, 0x14) + 0x78, animSlot, durFirst + durSecond + durThird);\n    }\n    animQueueBegin(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4);\n    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7C, 0x3D4CCCCD, 0x3F800000);\n    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x7D, 0x3D4CCCCD, 0x3F800000);\n    queueAnimClip(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4, 0x3B, 0x3D4CCCCD, 0x3F800000);\n    animQueueEnd(M2C_FIELD(obj, s32 *, 0x14) + 0x8F4);\n}\n",
-  "aba3f2aff4683829f31bfcbd500241dcba091647375141c3bbc7e7c59aa03017": "/* Destructor for a pool object with a sub-object at +0x70 (same layout as deletePoolObjSubobj, different vtable): frees obj when bit 0 of flags is set. */\nextern s32 D_80347AF0;\n\nvoid func_8028D238(void *arg0, s32 arg1, s32 arg2);\nvoid func_80308654(void *arg0, s32 arg1);\nvoid SystemHeap_Free(s32 arg0);\n\nvoid deletePoolObjSubobjAlt(s32 obj, s32 flags)\n{\n  if (obj != 0)\n  {\n    *(s32 *)((s8 *)obj + 0x6C) = (s32)&D_80347AF0;\n    func_8028D238((void *)((s8 *)obj + 0x70), 2, obj);\n    func_80308654((void *)obj, 0);\n    if (flags & 1)\n    {\n      SystemHeap_Free(obj);\n    }\n  }\n}\n"
+  "aba3f2aff4683829f31bfcbd500241dcba091647375141c3bbc7e7c59aa03017": "/* Destructor for a pool object with a sub-object at +0x70 (same layout as deletePoolObjSubobj, different vtable): frees obj when bit 0 of flags is set. */\nextern s32 D_80347AF0;\n\nvoid func_8028D238(void *arg0, s32 arg1, s32 arg2);\nvoid func_80308654(void *arg0, s32 arg1);\nvoid SystemHeap_Free(s32 arg0);\n\nvoid deletePoolObjSubobjAlt(s32 obj, s32 flags)\n{\n  if (obj != 0)\n  {\n    *(s32 *)((s8 *)obj + 0x6C) = (s32)&D_80347AF0;\n    func_8028D238((void *)((s8 *)obj + 0x70), 2, obj);\n    func_80308654((void *)obj, 0);\n    if (flags & 1)\n    {\n      SystemHeap_Free(obj);\n    }\n  }\n}\n",
+  "5f2de46fbaa9a5f24b15ea36d46da9ebce8fff7ca5a410f568e0326b117de0d0": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */\nf32 getSlotBaseFloat();                      /* extern */\ns32 readSubObjField18C();                  /* extern */\ns32 getObjSubField18C();                  /* extern */\ns32 calcRecordScore();  /* extern */\ns32 getObjByte19B(s32);       /* extern */\nf32 getStatCurrent(s32);                             /* extern */\nf32 getStatMax();       /* extern */\nextern u8 *D_80328244;\nextern M2C_UNK D_80328248;\nextern M2C_UNK D_80328254;\nextern M2C_UNK D_80328260;\nextern M2C_UNK D_8032826C;\nextern M2C_UNK D_80328278;\nextern M2C_UNK D_80328284;\nextern M2C_UNK D_80328290;\nextern M2C_UNK D_803282A0;\nextern M2C_UNK D_803282A8;\nextern void *gSlotBase;\nextern u8 sGameMode;\n\ntypedef struct {\n    char pad0[0xA0];\n    s32 mA0;\n    char padA4[0x1A];\n    s8 mBE;\n    u8 mBF;\n    s8 mC0;\n    char padC1[0x27];\n    u8 mE8;\n    char padE9[0x3];\n    s32 mEC;\n    s32 mF0;\n    s32 mF4;\n    s32 mF8;\n    s32 mFC;\n    s32 m100;\n    s32 m104;\n    s32 m108;\n    s32 m10C;\n    char pad110[0x24];\n    s32 m134;\n    s32 m138;\n    s32 m13C;\n    s32 m140;\n    s32 m144;\n    char pad148[0x28];\n    f32 m170;\n    char pad174[0x48];\n    s32 m1BC;\n    s32 m1C0;\n    s32 m1C4;\n    u8 m1C8;\n    u8 m1C9;\n    char pad1CA[0x2];\n    s32 m1CC;\n    s32 m1D0;\n    char pad1D4[0x4];\n    u8 m1D8;\n    char pad1D9[0x3];\n    s32 m1DC;\n    s32 m1E0;\n} Rec_func_802EA078_arg0;\ntypedef struct {\n    char pad0[0x8];\n    s32 m8;\n    s32 mC;\n    char pad10[0x8A8];\n    s32 m8B8;\n    s32 m8BC;\n    s32 m8C0;\n    char pad8C4[0x29E8];\n    f32 m32AC;\n    char pad32B0[0x3988];\n    s16 m6C38;\n    char pad6C3A[0x2B2];\n    s32 m6EEC[4];\n    u8 m6EFC;\n    char pad6EFD[0x3];\n    s32 m6F00;\n} Rec_func_802EA078_D_80328244;\ntypedef struct {\n    char pad0[0x6EFC];\n    u8 m6EFC;\n} Rec_func_802EA078_temp_a2;\ntypedef struct {\n    char pad0[0x4];\n    s32 m4;\n    s32 m8;\n    s32 mC;\n    s32 m10;\n    char pad14[0x4];\n    s32 m18;\n    char pad1C[0x8];\n    s32 m24;\n} Rec_func_802EA078_temp_a0_2;\ntypedef struct {\n    char pad0[0x4];\n    s32 m4;\n    s32 m8;\n    s32 mC;\n    s32 m10;\n    char pad14[0x4];\n    s32 m18;\n} Rec_func_802EA078_temp_a0_3;\n\ntypedef struct { s32 v; } One;\n#define V(p) (((One *) (p))->v)\n#define o ((Rec_func_802EA078_arg0 *) arg0)\n#define G ((Rec_func_802EA078_D_80328244 *) D_80328244)\n#define r ((Rec_func_802EA078_temp_a0_2 *) temp_a0_2)\n#define r2 ((Rec_func_802EA078_temp_a0_3 *) temp_a0_3)\n#define g2 ((Rec_func_802EA078_temp_a2 *) temp_a2)\ns32 func_802EA078(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8, s32 arg9) {\n    s32 flags;\n    s32 pad50;\n    s32 mode;\n    s32 i;\n    f32 sp44;\n    void *temp_a0_2;\n    u8 var_t5;\n    s32 pad[4];\n\n    flags = 0;\n    o->mC0 = 1;\n    if (D_80328244 == NULL) {\n        D_80328244 = gSlotBase;\n    }\n    o->mA0 = 0;\n    mode = sGameMode;\n    if (mode != 0xE) {\n        *arg7 = 0;\n        o->mE8 = 0U;\n        sp44 = getStatMax(arg9);\n        *arg1 = (s32) ((getStatCurrent(arg9) * 100.0f) / sp44) * 0x1F4;\n        if (*arg1 < 0) {\n            *arg1 = 0;\n        }\n        sp44 = getStatMax(arg9);\n        if (getStatCurrent(arg9) == sp44) {\n            *arg7 += 0x186A0;\n            flags = 1;\n        }\n        *arg3 = getObjSubField18C(arg9) * 0x2710;\n        if (*arg3 > 0x4E20) {\n            *arg3 = 0x4E20;\n        }\n        if (getObjSubField18C(arg9) == 2) {\n            *arg7 += 0x9C40;\n            flags |= 4;\n        }\n        *arg2 = readSubObjField18C(arg9) * 0x3E8;\n        if (*arg2 > 0x2710) {\n            *arg2 = 0x2710;\n        }\n        if (readSubObjField18C(arg9) == 0xA) {\n            *arg7 += 0x4E20;\n            flags |= 2;\n        }\n        *arg5 = (s32) o->m170 * 0x64;\n        if (o->mBF != 0) {\n            *arg5 = 0;\n        }\n        if (*arg5 < 0) {\n            *arg5 = 0;\n        }\n        if (((mode == 5) || (mode == 0xA) || (mode == 7) || (mode == 4)) && (G->m32AC == 3600.0f)) {\n            *arg5 = 0;\n        }\n        if ((mode == 0xD) || (mode == 2) || (mode == 6) || ((mode == 0xE) && (o->m1BC != 6) && (o->m1BC != 7))) {\n            *arg5 = 0;\n        }\n        for (i = 0; i < G->m6EFC; i++) {\n            if (G->m6EEC[i] != 0) {\n                if (getObjByte19B(G->m6EEC[i]) == 0) {\n                    o->mE8++;\n                }\n            }\n        }\n        *arg4 = o->mE8 * 0xC350;\n        if ((sGameMode != 0xB) && (sGameMode != 8) && (sGameMode != 0xD) && (sGameMode != 0xA) && (sGameMode != 7)) {\n            if ((s32) o->mE8 >= 3) {\n                o->mF8 = 0x493E0;\n                *arg7 += 0x493E0;\n                flags |= 8;\n            }\n        } else {\n            o->mF8 = 0;\n        }\n        o->m1CC = calcRecordScore(arg0, D_80328244 + 0x8B4);\n        o->mA0 = o->m1CC;\n        if ((sGameMode == 0xB) || (sGameMode == 8) || (sGameMode == 0xA) || (sGameMode == 0xD) || (sGameMode == 7)) {\n            *arg4 = 0;\n        }\n        *arg6 = *arg4 + *arg1 + *arg2 + *arg3 + *arg5;\n        temp_a0_2 = D_80328244 + 0x8B4;\n        if ((r->mC == 3) && (r->m10 == 1)) {\n            *arg7 += 0x3A980;\n        }\n        if ((r->mC == 3) && (r->m10 == 1)) {\n            o->mEC = 0x3A980;\n            flags |= 0x100;\n        } else {\n            o->mEC = 0;\n        }\n        if ((r->m8 >= G->mC) && (r->m4 >= G->m8)) {\n            o->mF0 = ((G->m8 * 0x3E8) + (G->mC * 0x2710)) * 2;\n            *arg7 += ((G->m8 * 0x3E8) + (G->mC * 0x2710)) * 2;\n            flags |= 0x200;\n        } else {\n            o->mF0 = 0;\n        }\n        if (r->m18 == G->m6C38) {\n            o->mF4 = G->m6C38 * 0x186A0;\n            *arg7 += G->m6C38 * 0x186A0;\n            flags |= 0x10;\n        }\n        if ((o->m1D8 == 0) && (sGameMode == 8)) {\n            flags |= 0x80;\n            *arg7 += G->m6C38 * 0x186A0;\n            o->mF4 = (s32) (G->m6C38 * 0x186A0);\n        }\n        *arg8 = r->m24 * 0x3E8;\n        if ((sGameMode == 1) || (sGameMode == 8)) {\n            sp44 = getStatMax(G->m6F00);\n            if (getStatCurrent(G->m6F00) == sp44) {\n                flags |= 0x40;\n                o->mFC = 0x186A0;\n                *arg7 += 0x186A0;\n            } else {\n                o->mFC = 0;\n            }\n        } else {\n            o->mFC = 0;\n        }\n        if (sGameMode == 9) {\n            *arg6 = o->m134 + o->m138 + o->m13C + o->m140 + o->m144;\n            o->m1D0 = 0;\n            *arg7 = 0;\n            o->mEC = 0;\n            o->mF0 = 0;\n            o->mF8 = 0;\n            o->mFC = 0;\n            o->m108 = 0;\n            o->m10C = 0;\n            o->m100 = 0;\n            o->m104 = 0;\n        }\n    } else if (o->m1BC == 7) {\n        *arg7 = 0;\n        sp44 = getStatMax(arg9);\n        *arg1 = (s32) ((getStatCurrent(arg9) * 100.0f) / sp44) * 0x1F4;\n        if (*arg1 < 0) {\n            *arg1 = 0;\n        }\n        sp44 = getStatMax(arg9);\n        if (getStatCurrent(arg9) == sp44) {\n            *arg7 += 0x186A0;\n            flags = 1;\n        }\n        *arg3 = getObjSubField18C(arg9) * 0x2710;\n        if (getObjSubField18C(arg9) == 2) {\n            *arg7 += 0x9C40;\n            flags |= 4;\n        }\n        *arg2 = readSubObjField18C(arg9) * 0x3E8;\n        if (readSubObjField18C(arg9) == 0xA) {\n            *arg7 += 0x4E20;\n            flags |= 2;\n        }\n        *arg5 = (s32) (G->m32AC - getSlotBaseFloat(D_80328244)) * 0x64;\n        if (*arg5 < 0) {\n            *arg5 = 0;\n        }\n        o->m1CC = calcRecordScore(arg0, D_80328244 + 0x8B4);\n        o->mA0 = o->m1CC;\n        *arg6 = *arg1 + *arg2 + *arg3 + *arg5;\n        temp_a0_2 = D_80328244 + 0x8B4;\n        if ((r->m10 != 0) && (r->mC == 3)) {\n            *arg7 += 0x3A980;\n        }\n        if ((r->m4 + r->m8) == (G->mC + G->m8)) {\n            *arg7 += ((G->m8 * 0x3E8) + (G->mC * 0x2710)) * 2;\n        }\n        if (r->m18 == G->m6C38) {\n            *arg7 += G->m6C38 * 0x7D0;\n        }\n    } else {\n        *arg7 = 0;\n        *arg5 = (s32) (G->m32AC - getSlotBaseFloat(D_80328244)) * 0x64;\n        if (*arg5 < 0) {\n            *arg5 = 0;\n        }\n        *arg3 = getObjSubField18C(arg9) * 0x2710;\n        if (mode == 0xE) {\n            if ((o->m1BC != 6) && (o->m1BC != 7)) {\n                *arg5 = 0;\n            }\n        }\n        if (o->m1BC == 6) {\n            if (getObjSubField18C(arg9) == 2) {\n                *arg7 += 0x9C40;\n                flags = 4;\n            }\n            *arg2 = readSubObjField18C(arg9) * 0x3E8;\n            if (readSubObjField18C(arg9) == 0xA) {\n                *arg7 += 0x4E20;\n                flags |= 2;\n            }\n            o->m1C0 = o->m1C8;\n            if (o->m1C8 == 0x32) {\n                flags |= 1;\n                o->m1C4 = 0x186A0;\n                *arg7 += 0x186A0;\n            } else {\n                o->m1C4 = 0;\n            }\n            *arg6 = o->m1C8 * 0x3E8 + V(arg5) + V(arg2) + V(arg3);\n            *arg8 = 0;\n        } else {\n            o->m1D0 = 0;\n            *arg7 = 0;\n            o->m1DC = 0;\n            o->m1E0 = 0;\n            *arg3 = getObjSubField18C(arg9) * 0x2710;\n            *arg2 = readSubObjField18C(arg9) * 0x3E8;\n            if (getObjSubField18C(arg9) == 2) {\n                o->m1D0 = (s32) (o->m1D0 + 0x9C40);\n                flags = 8;\n            }\n            if (readSubObjField18C(arg9) == 0xA) {\n                o->m1D0 = (s32) (o->m1D0 + 0x4E20);\n                flags |= 4;\n            }\n            *arg8 = G->m8BC * 0x2710;\n            switch (o->m1BC) {\n            case 2:\n                var_t5 = 0x16;\n                if (G->m8BC > 8) {\n                    G->m8BC = 8;\n                }\n                if (G->m8BC == 8) {\n                    flags |= 2;\n                    o->m1DC = 0x27100;\n                    o->mBE = 1;\n                }\n                o->m1C9 = var_t5;\n                break;\n            case 4:\n                var_t5 = 0x1B;\n                if (G->m8BC > 3) {\n                    G->m8BC = 3;\n                }\n                if (G->m8BC == 3) {\n                    flags |= 2;\n                    o->m1DC = 0xEA60;\n                    o->mBE = 1;\n                }\n                o->m1C9 = var_t5;\n                break;\n            case 1:\n                var_t5 = 0x18;\n                if (G->m8BC > 6) {\n                    G->m8BC = 6;\n                }\n                if (G->m8BC == 6) {\n                    flags |= 2;\n                    o->m1DC = 0x1D4C0;\n                    o->mBE = 1;\n                }\n                o->m1C9 = var_t5;\n                break;\n            case 3:\n                var_t5 = 0x18;\n                if (G->m8BC > 6) {\n                    G->m8BC = 6;\n                }\n                if (G->m8BC == 6) {\n                    flags |= 2;\n                    o->m1DC = 0x1D4C0;\n                    o->mBE = 1;\n                }\n                o->m1C9 = var_t5;\n                break;\n            }\n            if (G->m8B8 >= o->m1C9) {\n                o->m1E0 = o->m1C9 * 0x7D0;\n                o->m1C0 = o->m1C9 * 0x3E8;\n                G->m8B8 = o->m1C9;\n                flags |= 1;\n                *arg1 = 0x2710;\n            } else {\n                o->m1C0 = G->m8B8 * 0x3E8U;\n            }\n            debugPrintf(&D_80328248, *arg6);\n            debugPrintf(&D_80328254, o->m1E0);\n            debugPrintf(&D_80328260, o->m1DC);\n            debugPrintf(&D_8032826C, *arg5);\n            debugPrintf(&D_80328278, *arg2);\n            debugPrintf(&D_80328284, *arg3);\n            debugPrintf(&D_80328290, *arg8);\n            debugPrintf(&D_803282A0, o->m1D0);\n            debugPrintf(&D_803282A8, o->m1C0);\n            *arg6 = o->m1E0 + o->m1DC + V(arg5) + V(arg2) + V(arg3) + V(arg8) + o->m1C0;\n        }\n    }\n    return flags;\n}\n"
  },
  "headers": {
   "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c": "/* context.h for AERO FIGHTERS ASSAUL: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n",

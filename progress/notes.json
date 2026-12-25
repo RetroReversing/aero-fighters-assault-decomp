@@ -13535,14 +13535,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
  },
  {
-  "function": "func_802EA078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; no compile made. Draft (rev 27c39baca40cc06006fe) scores 26259 under the function's ido-7.1 profile; the recorded ido-5.3 -O2 -mips2 -G 0 variant scored 25578 (not verified here). Function is 4120 bytes with many m2c artifacts: func_802E6E54/func_802E6DAC are called both with and without arg3/arg2 (extra args in the draft are wrong prototypes, need no-arg extern declarations), the `temp_v0 = M2C_FIELD(...)` assignment inside an if-condition, and a nested switch on 0x1BC with goto block_134 that needs restructuring. Next step: fix the prototypes for func_802E6E54/func_802E6DAC/func_802AED10/func_80318348 (call sites take 1 or 2 args inconsistently: make them the real arity seen in asm), then look at the switch (cases 1,2,3,4 jump table) and the sp4C/sp48/sp24 dead stores.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796660256.937024,
-  "score_before": 26259,
-  "score_after": 26259
- },
- {
   "function": "updateFlightPhysics",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile made, released to keep the session within budget. Draft (rev af4ba5f28e1f5912d82c) is 4164 bytes of float-heavy code with many m2c artifacts: `unset_f0` is used as a real local (it is the f0 return of func_8022AA40, a 0-arg call that returns f32, so it should be a call result, not a variable); func_803003A4 is called with 1 and 2 args inconsistently (needs one arity from asm); temp_fv0_17 is undeclared in the declared list; sp4C is a f32* but used as the matrix pointer arg0+0x2C. Next step: fix func_8022AA40 as `f32 func_8022AA40(void)` and use its return value in place of unset_f0, fix func_803003A4 to a single 1-arg prototype, then check the frame size against the target before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -33046,14 +33038,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
  },
  {
-  "function": "func_802EA078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 the draft scores 26259 (rev 6fe9a4e8d7e3665b3ab7). try_compiler ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the same C scores 6830 (93.4%). First mismatch under 5.3: frame size -0x58 in target vs -0xb8 in ours, so the draft invents about 0x60 bytes of sp locals (the many sp4C/sp48/sp24/sp44/sp54 slots plus struct-temp declarations). Target spills args to 0x5c/0x60/0x64($sp) and keeps the frame small. Next step: under ido-5.3, drop the unused/duplicate stack locals (sp4C is written repeatedly, sp48/sp24 only in the loop) and fold the repeated sp4C = (s32)temp_a1 stores; then fix register order (target loads D_80328244 into v0 then D_8032AA80 into a1). Not worth more compiles until the frame matches.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798023.266725,
-  "score_before": 8686,
-  "score_after": 8686
- },
- {
   "function": "updateFlightPhysics",
   "text": "Not matched; no further work this session. Mistake on my side: a placeholder compile_and_diff (non-function source) replaced the current candidate with revision edec588d61bcda7fb7f9, which is a 1-line placeholder and does not compile. Recover the real C from revision e2a54152ea891d4af6f7 (saved best, score ~37941) via get_candidate(base=\"saved_best\") before any compile. Function is a 4164-byte float-heavy routine (calls func_802D0154, func_803003A4, func_8022AA40 x many returning f32 via unset_f0, D_80343xxx float constants); many m2c artifacts (temp_* / var_* names, unset_f0 should be a call result of func_8022AA40 which returns f32 in f0, not a local). Next step: fix unset_f0 into a proper f32 return-based pattern, and check the 0-arg func_803003A4 signature (likely f32 func(f32) given the arguments the draft passes; the draft's 0-arg declaration is wrong).",
   "by": "api-claude-haiku-5-5-20",
@@ -42419,14 +42403,6 @@
   "created_at": 1796822873.942654,
   "score_before": 23363,
   "score_after": 23363
- },
- {
-  "function": "func_802EA078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Judged only via try_compiler (no compile_and_diff this claim). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved draft (rev 6fe9a4e8d7e3665b3ab7) scores 6830 (93.4%); 395 regalloc, 105 stack, 75 operand rows. Biggest structural issue: the target frame is only 0x58 (addiu $sp,-0x58). Its locals are sparse: f32 at 0x44 (the func_80318348/func_80318340 ratio, stored as swc1 $f0,0x44), temp_a1 (u8) spilled at 0x4C, flag word at 0x54, the saved a1..a3 at 0x5C/0x60/0x64, and caller-area args read at 0x74 and 0x7C (arg9 at 0x7C via lw $a0,0x7C($sp)). The draft instead declares about 15 sp-slots (sp24, sp40, sp48, sp4C, sp54, sp44...) giving frame 0xB8, so most of them must go. Next step: rewrite the top block with only sp44 (f32) and sp4C (s32 temp_a1 copy) plus sp54 flag and use the ratio form from the target (mul.s by 0x42C80000 then div.s then trunc). Also a1/a2/a3 are NOT re-stored by the draft in the target's order (target has `sw $a1,0x5C($sp)` etc. right after the prologue, so the args are live). Check with get_assembly(start=12) before editing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822895.346569,
-  "score_before": 8686,
-  "score_after": 8686
  },
  {
   "function": "updateFlightPhysics",
@@ -54180,14 +54156,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
  },
  {
-  "function": "func_802EA078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Confirmed via try_compiler: ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on rev 6fe9a4e8d7e3665b3ab7 scores 6830 (93.4%); ido-7.1 (function default) scores about 8686 to 26259 (historical). Mismatch is mainly frame size: target addiu $sp,-0x58 (ra 0x1C, s0 0x18, args a1/a2/a3 at 0x5C/0x60/0x64, sw zero 0x54, lw t9 0x74, lwc1 at 0x44), ours -0xB8, so the draft invents about 0x60 bytes of locals (sp4C, sp48, sp44, sp24, sp54 and the struct temporaries). Also the target stores D_80328244 base via lui $v0 then loads (t7) first, and reads D_8032AA80 with lbu into $a1 (register alloc differs). The arg-spill sequence suggests arg1..arg9 are real params and the big frame comes from func_80318348 f32 locals. Next step: under ido-5.3 first shrink the locals to the target's 0x58 frame (remove sp4C/sp48/sp24 temps and make sp44 the only f32 spill, sp54 at 0x54), then fix the register order around D_80328244 (use lui $v0 for the base address).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850176.407866,
-  "score_before": 8686,
-  "score_after": 8686
- },
- {
   "function": "updateFlightPhysics",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim beyond reading the state. Warning: the current candidate revision edec588d61bcda7fb7f9 is a corrupted 1-line placeholder that does not compile. Recover the real C with get_candidate(base=\"saved_best\") (rev e2a54152ea891d4af6f7, score about 37941) before any compile. The function is 4164 bytes of float-heavy code (many f32 temporaries, func_8022AA40 calls setting unset_f0, f64 conversions around D_80343218/D_80343230, and math_mtx4Identity on sp4C). Next step: compile the saved_best C once, then compare the frame size against the target before reshaping any control flow.",
   "by": "api-claude-haiku-5-5-20",
@@ -59271,14 +59239,6 @@
   "score_after": 22963
  },
  {
-  "function": "func_802EA078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: 4120 bytes, far too large for one pass. The saved draft is 8686 under ido-7.1 and 6830 under ido-5.3 (try_compiler), and the main gap is the frame (target addiu $sp,-0x58, args a1-a3 at 0x5C/0x60/0x64). Next step: under ido-5.3, rebuild the stack-local set so the frame is exactly 0x58 (sp54, sp4C, sp48, sp44, sp24 plus the extra arg spill slots), then tune control flow by the first diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866836.1754618,
-  "score_before": 8686,
-  "score_after": 8686
- },
- {
   "function": "updateFlightPhysics",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim. Warning: current candidate edec588d61bcda7fb7f9 is a corrupted 1-line placeholder that does not compile; recover with get_candidate(base=\"saved_best\") (rev e2a54152ea891d4af6f7, ~37941) before any compile. Function is 4164 bytes of float-heavy code with many temporaries and a sp-local layout that needs a full stack pass; too large for one pass. Next step: first get the saved_best compiling, then compare the frame size and the first float-register mismatch with get_assembly(focus=\"mismatch:1\").",
   "by": "api-claude-haiku-5-5-20",
@@ -63866,15 +63826,6 @@
   "created_at": 1796877833.5460968,
   "score_before": 3167,
   "score_after": 3167
- },
- {
-  "function": "func_802EA078",
-  "text": "Compiled once more this claim (no-op patch, revision 8f03837012d9f383ac6d, score 8686, 91.5%). Still unmatched. Main mismatch: frame size. Target addiu $sp,-0x58 with a1-a3 spilled at 0x5C/0x60/0x64 and sp54 at 0x54; draft frame is -0xb8 because of many s32/f32 stack locals and the large arg-dependent branches. The ido-5.3 variant (6830) is closer but still wrong frame. Also D_8034426C linker data differs (a jump-table/function-pointer table region, not C). 4120 bytes; the 1030-instruction body has many register differences that follow from the frame. Next step: under ido-5.3, reduce the stack locals to exactly sp54, sp4C, sp48, sp44 (f32), sp24 so the frame is 0x58, then recheck register order. Give it a fresh look rather than tuning the current draft.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877861.002919,
-  "score_before": 8686,
-  "score_after": 8686,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
  },
  {
   "function": "updateFlightPhysics",
@@ -87278,15 +87229,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33c055613920bb27ed5d83d1d9e544a6f16242cfe26d790a1dc4716b9998d1cd"
  },
  {
-  "function": "func_802EA078",
-  "text": "Compiled the saved draft (no-op patch) at 6fe9a4e8d7e3665b3ab7: score 8686 (91.5%), 702 differing rows, 1037 vs 1030 insns. Frame is -0xb8 vs target -0x58 (sp54 at 0x54 in target; many s32 locals spilled). Linker also reports D_8034426C data mismatch (yours 80 2e ae 74... vs ROM 80 2e ae 58...): a function-pointer/data table at 0x8034426C must be provided or declared correctly, which may affect the layout. Not attempted deeper: the function is ~4 KB with heavy struct access; a clean rewrite with fewer named stack locals (target frame 0x58 with sp54/sp4C/sp48/sp44/sp24 and a0-a3 spill slots at 0x5C-0x64) is the first step. Next step: fix the data table declaration for D_8034426C so the linker diagnostic clears, then tune locals to reach a 0x58 frame before touching the body.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080223.2437592,
-  "score_before": 8686,
-  "score_after": 8686,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
- },
- {
   "function": "updateFlightPhysics",
   "text": "Saved best 37941 (63.5%) at e2a54152ea891d4af6f7; no-op compile confirmed. Target frame 0x190 (a1/a2 spill at 0x194/0x198, local a0 spill at 0x4c); draft frame 0x220 (a1/a2 at 0x224/0x228, spill at 0x40). Too many f32/f64 temporaries and sp-locals, plus cfe warnings for arg0+0x2C as pointer (temp_a0 typed as f32*, struct field access mixed with pointer arithmetic). Not reached for a deeper pass this session. Next step: retype arg0 as a struct pointer, and make the locals spDC[3], sp9C, and f64 slots match the target's 0x190 frame before touching register choice.",
   "by": "api-claude-haiku-5-5-20",
@@ -94110,14 +94052,6 @@
   "score_after": 7015
  },
  {
-  "function": "func_802EA078",
-  "text": "Profile probe: this saved C scores 6830 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 8686 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797108394.600533,
-  "score_before": 8686,
-  "score_after": 6830
- },
- {
   "function": "func_80226D14",
   "text": "Profile probe: this saved C scores 10552 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 12092 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -94252,14 +94186,6 @@
   "created_at": 1797111595.2774909,
   "score_before": 8139,
   "score_after": 2254
- },
- {
-  "function": "func_802EA078",
-  "text": "Profile probe: this saved C scores 6114 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 7265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797111596.176613,
-  "score_before": 7265,
-  "score_after": 6114
  },
  {
   "function": "__osEepStatus",
@@ -102841,15 +102767,6 @@
   "score_after": 22438
  },
  {
-  "function": "func_802EA078",
-  "text": "Compiled once this session (revision 09dfa4c81f7135356cbe, score 7265, 92.9%). Target frame is 0x58; candidate frame is 0xd8. The stack offsets are off by 0x80 (target sp+0x5c for a1 spill, candidate sp+0xdc). The difference comes from the many s32/f32 temporaries in the draft, which the compiler puts in the frame. Next step: cut the unused locals (temp_*, var_*, sp4C, sp48, sp24) and keep only the ones that live across calls, so the frame drops to 0x58. Also check whether D_8034426C (jump table / pointer data) needs a matching declaration: the linker reports a data difference at 0x8034426F-0x80344280. Not tried: try_compiler with ido-5.3 (notes say 6114 under that profile). Patch anchor: \"s32 func_802EA078(void *arg0, ...) {\".",
-  "by": "claude-haiku-61",
-  "created_at": 1797296572.278935,
-  "score_before": 7265,
-  "score_after": 7265,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
- },
- {
   "function": "updateFlightPhysics",
   "text": "Measured score 35367 (66.0%), no better after the compile. Frame mismatch: target addiu sp,-0x190 vs candidate -0x228, and the target has 1041 instructions vs 1036. The float temporaries (temp_fa0_N, temp_fv0_N, var_*) are spilled as separate stack slots, so the frame is too big. local repairs tried: branch flips on the abs blocks (worse), u16->s16 mAA (35907), split sp184/sp188 (equal), u32 mDC (equal, kept). Next step: remove the unused float temporaries and reuse one f32 local per role, then re-check the frame size before touching registers.",
   "by": "claude-haiku-61",
@@ -110533,15 +110450,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
  },
  {
-  "function": "func_802EA078",
-  "text": "Compiled once this claim at revision 6b377207d942b85e2bda (dropped the extra arg3 from the func_802E6E54 call in the middle branch). Score unchanged at 7265 (92.9%). Frame 0xd8 vs target 0x58, a1 spill at sp+0xdc vs 0x5c. Linker diagnostic: data at D_8034426C differs from the ROM (ours 80 2e ae 78 ... vs ROM 80 2e ae 58 ...), range 0x8034426F-0x80344280. That is the switch jump table for `switch ((u32)temp_t9_2)` (cases 2,4,1,3,5), so the case set or order is not what the target uses. The case 0 / default path is missing from the draft. Fixing the jump table shares the frame fix since the switch lives in the else branch. Next step: check the jump-table entries with get_assembly(focus=\"mismatch\") to recover the real case values, then rewrite that switch and the arg count on func_802E6DAC/func_802E6E54 before touching frame. The m2c sp4C dead stores should be removed for the frame.",
-  "by": "claude-haiku-61",
-  "created_at": 1797393668.578807,
-  "score_before": 7265,
-  "score_after": 7265,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
- },
- {
   "function": "updateFlightPhysics",
   "text": "Claim 2 (haiku-61): baseline recompiled at 35367 (revision 42c6b8acc7bd6f2f72c8). try_local_repairs batch of 6 variants, none better: arg-less func_8022AE1C decl/call (35395), u32 mF0 (35367), swapped sp1342 branch (35524), __repair_sp184_2 split (35367), extra s32 temp_v0 (35507), hoisted func_802D0154 (35367). Still 783 differing rows; the dominant mismatch is the frame (0x228 vs target 0x190) and float temporary layout, not local register choices. Next step: rewrite the float temporaries (temp_fa0_N/temp_fv0_N/var_*) as a small set of reused named locals to shrink the frame to 0x190 before any further local repairs. The 4164-byte function is a poor target for a single agent; consider splitting or skipping.",
   "by": "claude-haiku-61",
@@ -115195,15 +115103,6 @@
   "score_before": 22438,
   "score_after": 22438,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
- },
- {
-  "function": "func_802EA078",
-  "text": "Compiled this claim. Best stays at 7265 (92.9%), revision a9843f6dc35bb49797de. The patch that drops the extra arg3 from the first-branch func_802E6E54 call had no effect on the score. Measured mismatch: frame is 0xd8 vs target 0x58, so every stack slot is off by 0x80 (a1 spill sp+0xdc vs 0x5c, sp54 at 0xd0 vs 0x54). That is from the many unused s32/f32 temporaries in the m2c draft. Also a linker diagnostic: the switch jump table at D_8034426C does not match the ROM (ours 80 2e ae 78..., ROM 80 2e ae 58...), so the switch case shape is wrong. Next step: rewrite the function with only the locals the target uses (sp4C, sp44, sp54, and the loop temps), then check the frame size with one compile before tuning registers.\nDropped the extra arg3 from the first-branch func_802E6E54 call (no score change).\nScore unchanged at 7265; frame 0xd8 vs 0x58 and jump-table data at D_8034426C still wrong.",
-  "by": "claude-haiku-61",
-  "created_at": 1797408762.451256,
-  "score_before": 7265,
-  "score_after": 7265,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
  },
  {
   "function": "updateFlightPhysics",
@@ -120517,15 +120416,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:fbc0e5bc6f4ca99d5e2cd9cdacadaf1e9196b4b76fe9d2868607b616bbb0a15c"
  },
  {
-  "function": "func_802EA078",
-  "text": "Profile probe: this saved C scores 6114 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 7265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553251.769546,
-  "score_before": 7265,
-  "score_after": 6114,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
- },
- {
   "function": "drawResultsCounters",
   "text": "Profile probe: this saved C scores 26 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 61 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -121411,15 +121301,6 @@
   "score_before": 1759,
   "score_after": 1454,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
- },
- {
-  "function": "func_802EA078",
-  "text": "Profile probe: this saved C scores 6114 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 7265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797749031.146801,
-  "score_before": 7265,
-  "score_after": 6114,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
  },
  {
   "function": "drawResultsCounters",
@@ -132716,15 +132597,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
  },
  {
-  "function": "func_802EA078",
-  "text": "Profile probe: this saved C scores 6114 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 7265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798015157.57903,
-  "score_before": 7265,
-  "score_after": 6114,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
- },
- {
   "function": "drawMissionResults",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4407 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 6282 under its own settings (the saved C: 3761); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -133244,15 +133116,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:b9e94b210076b8714c1b4dba7ebef72a137e52b68915243b21e82e39e1f35de9"
  },
  {
-  "function": "func_802EA078",
-  "text": "Profile probe: this saved C scores 6114 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), 7265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798133897.71338,
-  "score_before": 7265,
-  "score_after": 6114,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
- },
- {
   "function": "drawMissionResults",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4407 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), 6282 under its own settings (the saved C: 3761); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -133519,15 +133382,6 @@
   "score_before": 29489,
   "score_after": 5191,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:223946f95c477c88dada74fc0c24190200249aec0072fcb3bac91fef3af7adc1"
- },
- {
-  "function": "func_802EA078",
-  "text": "Compiler: this is IDO 5.3, not 7.1 (target `mfc1 $v0; mul $t5,$v0,500; bgez $t5; sw $t5` for `*arg1 = (s32)(f()*100.0f/max) * 0x1F4; if (*arg1 < 0)`; 7.1 always gives `mfc1 $at`), and its switch on o->m1BC has a FOUR-entry jump table (`addiu -1; sltiu 4`), so the profile is ido-5.3-tables4 -O2 -mips2 (as sibling func_80309F58). ncc is wrong here (12281). Could not be judged under ido-5.3-tables4: the Linux compiler runner (Colima `decompdecomp`) was stopped. The saved C has a dummy `case 5: break;` marked NOT ORIGINAL so stock ido-5.3 makes a table: 580 under ido-5.3 (4870 under 7.1). Next worker: remove that case, judge under ido-5.3-tables4.\nWhat got it from 7285 to 580: drop every m2c temp (write `*argN = expr; if (*argN < 0)` directly, re-read fields); natural `for` over G->m6EEC[i]; switch(o->m1BC) cases 2,4,1,3 each with own cap/flags; 4 pad words for frame 0x58; IDO 5.3 emits `==` operands reversed, so write `r->m18 == G->m6C38` and `(r->m4 + r->m8) == (G->mC + G->m8)` (1611 -> 598); sums: uopt moves the last operand first, so `*arg4 + *arg1 + *arg2 + *arg3 + *arg5` and `*arg1 + *arg2 + *arg3 + *arg5`.\nStill differing (all else exact): (1) uopt constants in the mode != 0xE arm: target 8->$t0, 1->$t1, 1000->$t2, ours 8->$t1, 1->$t2, 1000->$t0; (2) the last sum: target (m1E0+m1DC)+*arg5+*arg2+*arg3+*arg8+m1C0, ours starts (*arg5+m1DC)+m1E0; 60 source orders/nestings tried, uopt canonicalises; (3) `*arg6 = K + *arg5 + *arg2 + *arg3` in the mode 0xE arm: order right when written `*arg3 + (*arg2 + (*arg5 + (o->m1C8 * 0x3E8)))` but the byte load takes $t8 for the target's $t5. These may be cfront temporaries (see func_802E557C's note).",
-  "by": "manual-aa811f6f5c2f48f3",
-  "created_at": 1798169178.145541,
-  "score_before": 7265,
-  "score_after": 4870,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
  },
  {
   "function": "func_802F1444",
@@ -133949,14 +133803,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:b9a0a43855ad94e3d39d6aaa33ec820cc194f7bb36c5c9811a830d2fe2c7a7ed"
  },
  {
-  "function": "func_802EA078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: 1030 instructions, over this session's 800 cap. The kept ido-5.3 attempt (580) is the place to start, not the 7.1 best.",
-  "by": "manual-19fe9177be734d05",
-  "created_at": 1798191990.600773,
-  "score_before": 4870,
-  "score_after": 4870
- },
- {
   "function": "drawSpeedometer",
   "text": "Matched (ido-7.1; the isolated judge gives 0 under ido-5.3 too). HUD airspeed gauge (m/s to km/h, scale of numbers every 100). Scaffolding: after uvGfxStateSetFlags(0x400000) the target keeps an empty sGameMode == 0xC test (bne; nop; b; nop), written here as `if (wide) { x = 110; } else { x = 68; }`, two dead stores. The original statement there is unknown; an empty `if` leaves a different branch. The rest is ordinary source.",
   "by": "manual-b265f06c5725450f",
@@ -134047,5 +133893,159 @@
   "score_before": 25441,
   "score_after": 5541,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:ae4b3e17cc9fd1c268cf58432d7fcbd7c21672bcadd6725bba9853d8e47221e9"
+ },
+ {
+  "function": "func_802EA078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; no compile made. Draft (rev 27c39baca40cc06006fe) scores 26259 under the function's ido-7.1 profile; the recorded ido-5.3 -O2 -mips2 -G 0 variant scored 25578 (not verified here). Function is 4120 bytes with many m2c artifacts: func_802E6E54/func_802E6DAC are called both with and without arg3/arg2 (extra args in the draft are wrong prototypes, need no-arg extern declarations), the `temp_v0 = M2C_FIELD(...)` assignment inside an if-condition, and a nested switch on 0x1BC with goto block_134 that needs restructuring. Next step: fix the prototypes for func_802E6E54/func_802E6DAC/func_802AED10/func_80318348 (call sites take 1 or 2 args inconsistently: make them the real arity seen in asm), then look at the switch (cases 1,2,3,4 jump table) and the sp4C/sp48/sp24 dead stores.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796660256.937024,
+  "score_before": 26259,
+  "score_after": 26259
+ },
+ {
+  "function": "func_802EA078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 the draft scores 26259 (rev 6fe9a4e8d7e3665b3ab7). try_compiler ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the same C scores 6830 (93.4%). First mismatch under 5.3: frame size -0x58 in target vs -0xb8 in ours, so the draft invents about 0x60 bytes of sp locals (the many sp4C/sp48/sp24/sp44/sp54 slots plus struct-temp declarations). Target spills args to 0x5c/0x60/0x64($sp) and keeps the frame small. Next step: under ido-5.3, drop the unused/duplicate stack locals (sp4C is written repeatedly, sp48/sp24 only in the loop) and fold the repeated sp4C = (s32)temp_a1 stores; then fix register order (target loads D_80328244 into v0 then D_8032AA80 into a1). Not worth more compiles until the frame matches.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798023.266725,
+  "score_before": 8686,
+  "score_after": 8686
+ },
+ {
+  "function": "func_802EA078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Judged only via try_compiler (no compile_and_diff this claim). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved draft (rev 6fe9a4e8d7e3665b3ab7) scores 6830 (93.4%); 395 regalloc, 105 stack, 75 operand rows. Biggest structural issue: the target frame is only 0x58 (addiu $sp,-0x58). Its locals are sparse: f32 at 0x44 (the func_80318348/func_80318340 ratio, stored as swc1 $f0,0x44), temp_a1 (u8) spilled at 0x4C, flag word at 0x54, the saved a1..a3 at 0x5C/0x60/0x64, and caller-area args read at 0x74 and 0x7C (arg9 at 0x7C via lw $a0,0x7C($sp)). The draft instead declares about 15 sp-slots (sp24, sp40, sp48, sp4C, sp54, sp44...) giving frame 0xB8, so most of them must go. Next step: rewrite the top block with only sp44 (f32) and sp4C (s32 temp_a1 copy) plus sp54 flag and use the ratio form from the target (mul.s by 0x42C80000 then div.s then trunc). Also a1/a2/a3 are NOT re-stored by the draft in the target's order (target has `sw $a1,0x5C($sp)` etc. right after the prologue, so the args are live). Check with get_assembly(start=12) before editing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822895.346569,
+  "score_before": 8686,
+  "score_after": 8686
+ },
+ {
+  "function": "func_802EA078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Confirmed via try_compiler: ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on rev 6fe9a4e8d7e3665b3ab7 scores 6830 (93.4%); ido-7.1 (function default) scores about 8686 to 26259 (historical). Mismatch is mainly frame size: target addiu $sp,-0x58 (ra 0x1C, s0 0x18, args a1/a2/a3 at 0x5C/0x60/0x64, sw zero 0x54, lw t9 0x74, lwc1 at 0x44), ours -0xB8, so the draft invents about 0x60 bytes of locals (sp4C, sp48, sp44, sp24, sp54 and the struct temporaries). Also the target stores D_80328244 base via lui $v0 then loads (t7) first, and reads D_8032AA80 with lbu into $a1 (register alloc differs). The arg-spill sequence suggests arg1..arg9 are real params and the big frame comes from func_80318348 f32 locals. Next step: under ido-5.3 first shrink the locals to the target's 0x58 frame (remove sp4C/sp48/sp24 temps and make sp44 the only f32 spill, sp54 at 0x54), then fix the register order around D_80328244 (use lui $v0 for the base address).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850176.407866,
+  "score_before": 8686,
+  "score_after": 8686
+ },
+ {
+  "function": "func_802EA078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: 4120 bytes, far too large for one pass. The saved draft is 8686 under ido-7.1 and 6830 under ido-5.3 (try_compiler), and the main gap is the frame (target addiu $sp,-0x58, args a1-a3 at 0x5C/0x60/0x64). Next step: under ido-5.3, rebuild the stack-local set so the frame is exactly 0x58 (sp54, sp4C, sp48, sp44, sp24 plus the extra arg spill slots), then tune control flow by the first diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866836.1754618,
+  "score_before": 8686,
+  "score_after": 8686
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Compiled once more this claim (no-op patch, revision 8f03837012d9f383ac6d, score 8686, 91.5%). Still unmatched. Main mismatch: frame size. Target addiu $sp,-0x58 with a1-a3 spilled at 0x5C/0x60/0x64 and sp54 at 0x54; draft frame is -0xb8 because of many s32/f32 stack locals and the large arg-dependent branches. The ido-5.3 variant (6830) is closer but still wrong frame. Also D_8034426C linker data differs (a jump-table/function-pointer table region, not C). 4120 bytes; the 1030-instruction body has many register differences that follow from the frame. Next step: under ido-5.3, reduce the stack locals to exactly sp54, sp4C, sp48, sp44 (f32), sp24 so the frame is 0x58, then recheck register order. Give it a fresh look rather than tuning the current draft.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877861.002919,
+  "score_before": 8686,
+  "score_after": 8686,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Compiled the saved draft (no-op patch) at 6fe9a4e8d7e3665b3ab7: score 8686 (91.5%), 702 differing rows, 1037 vs 1030 insns. Frame is -0xb8 vs target -0x58 (sp54 at 0x54 in target; many s32 locals spilled). Linker also reports D_8034426C data mismatch (yours 80 2e ae 74... vs ROM 80 2e ae 58...): a function-pointer/data table at 0x8034426C must be provided or declared correctly, which may affect the layout. Not attempted deeper: the function is ~4 KB with heavy struct access; a clean rewrite with fewer named stack locals (target frame 0x58 with sp54/sp4C/sp48/sp44/sp24 and a0-a3 spill slots at 0x5C-0x64) is the first step. Next step: fix the data table declaration for D_8034426C so the linker diagnostic clears, then tune locals to reach a 0x58 frame before touching the body.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080223.2437592,
+  "score_before": 8686,
+  "score_after": 8686,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Profile probe: this saved C scores 6830 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 8686 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797108394.600533,
+  "score_before": 8686,
+  "score_after": 6830
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Profile probe: this saved C scores 6114 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 7265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797111596.176613,
+  "score_before": 7265,
+  "score_after": 6114
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Compiled once this session (revision 09dfa4c81f7135356cbe, score 7265, 92.9%). Target frame is 0x58; candidate frame is 0xd8. The stack offsets are off by 0x80 (target sp+0x5c for a1 spill, candidate sp+0xdc). The difference comes from the many s32/f32 temporaries in the draft, which the compiler puts in the frame. Next step: cut the unused locals (temp_*, var_*, sp4C, sp48, sp24) and keep only the ones that live across calls, so the frame drops to 0x58. Also check whether D_8034426C (jump table / pointer data) needs a matching declaration: the linker reports a data difference at 0x8034426F-0x80344280. Not tried: try_compiler with ido-5.3 (notes say 6114 under that profile). Patch anchor: \"s32 func_802EA078(void *arg0, ...) {\".",
+  "by": "claude-haiku-61",
+  "created_at": 1797296572.278935,
+  "score_before": 7265,
+  "score_after": 7265,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Compiled once this claim at revision 6b377207d942b85e2bda (dropped the extra arg3 from the func_802E6E54 call in the middle branch). Score unchanged at 7265 (92.9%). Frame 0xd8 vs target 0x58, a1 spill at sp+0xdc vs 0x5c. Linker diagnostic: data at D_8034426C differs from the ROM (ours 80 2e ae 78 ... vs ROM 80 2e ae 58 ...), range 0x8034426F-0x80344280. That is the switch jump table for `switch ((u32)temp_t9_2)` (cases 2,4,1,3,5), so the case set or order is not what the target uses. The case 0 / default path is missing from the draft. Fixing the jump table shares the frame fix since the switch lives in the else branch. Next step: check the jump-table entries with get_assembly(focus=\"mismatch\") to recover the real case values, then rewrite that switch and the arg count on func_802E6DAC/func_802E6E54 before touching frame. The m2c sp4C dead stores should be removed for the frame.",
+  "by": "claude-haiku-61",
+  "created_at": 1797393668.578807,
+  "score_before": 7265,
+  "score_after": 7265,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Compiled this claim. Best stays at 7265 (92.9%), revision a9843f6dc35bb49797de. The patch that drops the extra arg3 from the first-branch func_802E6E54 call had no effect on the score. Measured mismatch: frame is 0xd8 vs target 0x58, so every stack slot is off by 0x80 (a1 spill sp+0xdc vs 0x5c, sp54 at 0xd0 vs 0x54). That is from the many unused s32/f32 temporaries in the m2c draft. Also a linker diagnostic: the switch jump table at D_8034426C does not match the ROM (ours 80 2e ae 78..., ROM 80 2e ae 58...), so the switch case shape is wrong. Next step: rewrite the function with only the locals the target uses (sp4C, sp44, sp54, and the loop temps), then check the frame size with one compile before tuning registers.\nDropped the extra arg3 from the first-branch func_802E6E54 call (no score change).\nScore unchanged at 7265; frame 0xd8 vs 0x58 and jump-table data at D_8034426C still wrong.",
+  "by": "claude-haiku-61",
+  "created_at": 1797408762.451256,
+  "score_before": 7265,
+  "score_after": 7265,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Profile probe: this saved C scores 6114 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 7265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553251.769546,
+  "score_before": 7265,
+  "score_after": 6114,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Profile probe: this saved C scores 6114 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 7265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797749031.146801,
+  "score_before": 7265,
+  "score_after": 6114,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Profile probe: this saved C scores 6114 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 7265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015157.57903,
+  "score_before": 7265,
+  "score_after": 6114,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Profile probe: this saved C scores 6114 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), 7265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798133897.71338,
+  "score_before": 7265,
+  "score_after": 6114,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
+ },
+ {
+  "function": "func_802EA078",
+  "text": "Compiler: this is IDO 5.3, not 7.1 (target `mfc1 $v0; mul $t5,$v0,500; bgez $t5; sw $t5` for `*arg1 = (s32)(f()*100.0f/max) * 0x1F4; if (*arg1 < 0)`; 7.1 always gives `mfc1 $at`), and its switch on o->m1BC has a FOUR-entry jump table (`addiu -1; sltiu 4`), so the profile is ido-5.3-tables4 -O2 -mips2 (as sibling func_80309F58). ncc is wrong here (12281). Could not be judged under ido-5.3-tables4: the Linux compiler runner (Colima `decompdecomp`) was stopped. The saved C has a dummy `case 5: break;` marked NOT ORIGINAL so stock ido-5.3 makes a table: 580 under ido-5.3 (4870 under 7.1). Next worker: remove that case, judge under ido-5.3-tables4.\nWhat got it from 7285 to 580: drop every m2c temp (write `*argN = expr; if (*argN < 0)` directly, re-read fields); natural `for` over G->m6EEC[i]; switch(o->m1BC) cases 2,4,1,3 each with own cap/flags; 4 pad words for frame 0x58; IDO 5.3 emits `==` operands reversed, so write `r->m18 == G->m6C38` and `(r->m4 + r->m8) == (G->mC + G->m8)` (1611 -> 598); sums: uopt moves the last operand first, so `*arg4 + *arg1 + *arg2 + *arg3 + *arg5` and `*arg1 + *arg2 + *arg3 + *arg5`.\nStill differing (all else exact): (1) uopt constants in the mode != 0xE arm: target 8->$t0, 1->$t1, 1000->$t2, ours 8->$t1, 1->$t2, 1000->$t0; (2) the last sum: target (m1E0+m1DC)+*arg5+*arg2+*arg3+*arg8+m1C0, ours starts (*arg5+m1DC)+m1E0; 60 source orders/nestings tried, uopt canonicalises; (3) `*arg6 = K + *arg5 + *arg2 + *arg3` in the mode 0xE arm: order right when written `*arg3 + (*arg2 + (*arg5 + (o->m1C8 * 0x3E8)))` but the byte load takes $t8 for the target's $t5. These may be cfront temporaries (see func_802E557C's note).",
+  "by": "manual-aa811f6f5c2f48f3",
+  "created_at": 1798169178.145541,
+  "score_before": 7265,
+  "score_after": 4870,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:522469420d1430c0045b38f81568dafee771e63a695507e519c330c08532db3e"
+ },
+ {
+  "function": "func_802EA078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: 1030 instructions, over this session's 800 cap. The kept ido-5.3 attempt (580) is the place to start, not the 7.1 best.",
+  "by": "manual-19fe9177be734d05",
+  "created_at": 1798191990.600773,
+  "score_before": 4870,
+  "score_after": 4870
  }
 ]
