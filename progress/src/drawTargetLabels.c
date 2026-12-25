@@ -17,10 +17,10 @@ extern u8 D_80348B87;
 extern u8 D_80348B8F;
 extern u8 D_80348B97;
 extern u8 sGameMode;
-void func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void drawTargetLabels(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 }
 
-void func_802F1444(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Draws the two-line label for one HUD target at (x, y): the name from its flag bits or type code on top, and a mode-dependent caption (pilot control, VS AI/boss, boss attack, life points, defense) underneath. */ void drawTargetLabels(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     TypeNames types;
     char *name;
     s32 type;

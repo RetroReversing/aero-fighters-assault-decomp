@@ -23,7 +23,7 @@ void uvGfxStateSetFlags(s32);
 void uvSprtDraw(s32);
 void drawTextAt(s32, s32, char *);
 void formatText(char *, char *, s32);
-void func_802B8708(Hud *, f32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, s32);
+void drawHudBar(Hud *, f32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, s32);
 void uvVtxEndPoly(void);
 void uvVtxSavePos(void);
 extern Pair D_80326838;
@@ -220,7 +220,7 @@ extern u8 sGameMode;
             uvSprtDraw(hud->spriteB);
             x0 = 0xED;
         }
-        func_802B8708(hud, yoff, x0, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, 0.39215687f, 0.0f, 0.0f, 0.0f, 0.39215687f, 3);
+        drawHudBar(hud, yoff, x0, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, 0.39215687f, 0.0f, 0.0f, 0.0f, 0.39215687f, 3);
         obj = hud->obj;
         yoff = getPhaseProgress(obj + 0x1070);
         if (sGameMode == 0xC) {
@@ -234,7 +234,7 @@ extern u8 sGameMode;
             uvSprtDraw(hud->spriteA);
             x0 = 0x4E;
         }
-        func_802B8708(hud, yoff, x0, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, 0.39215687f, 0.0f, 0.0f, 0.0f, 0.39215687f, 3);
+        drawHudBar(hud, yoff, x0, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, 0.39215687f, 0.0f, 0.0f, 0.0f, 0.39215687f, 3);
         if (hud->flags & 0x4000) {
             coins = gCoinCount;
  formatText(text, D_80326858, coins);

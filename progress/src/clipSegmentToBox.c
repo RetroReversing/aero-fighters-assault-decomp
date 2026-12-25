@@ -7,11 +7,12 @@ typedef struct {
     f32 maxZ;
 } BoundsBox;
 
-u8 func_80219B84(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, BoundsBox *box, f32 *t0, f32 *t1, s16 *side0, s16 *side1)
+/* Clips the segment (x0,y0,z0)-(x1,y1,z1) against a box. Returns 0 if it misses (side = the face it is beyond), 3 if it starts inside, else the number of entry/exit faces (up to 2), storing their t values and face codes. */
+u8 clipSegmentToBox(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, BoundsBox *box, f32 *hitT0, f32 *hitT1, s16 *side0, s16 *side1)
 {
-    s32 n;
-    f32 *ts[2];
-    s16 *sides[2];
+    s32 hitCount;
+    f32 *hitTs[2];
+    s16 *hitSides[2];
     f32 dx;
     f32 dy;
     f32 dz;
@@ -26,11 +27,11 @@ u8 func_80219B84(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, BoundsBox *box,
     f32 hy;
     f32 hz;
 
-    n = 0;
-    ts[0] = t0;
-    ts[1] = t1;
-    sides[0] = side0;
-    sides[1] = side1;
+    hitCount = 0;
+    hitTs[0] = hitT0;
+    hitTs[1] = hitT1;
+    hitSides[0] = side0;
+    hitSides[1] = side1;
     if (x0 > x1) {
         maxX = x0; minX = x1;
     } else {
@@ -47,31 +48,31 @@ u8 func_80219B84(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, BoundsBox *box,
         maxZ = z1; minZ = z0;
     }
     if (maxX < box->minX) {
-        *sides[n] = -1;
+        *hitSides[hitCount] = -1;
         return 0;
     }
     if (minX > box->maxX) {
-        *sides[n] = 1;
+        *hitSides[hitCount] = 1;
         return 0;
     }
     if (maxY < box->minY) {
-        *sides[n] = -2;
+        *hitSides[hitCount] = -2;
         return 0;
     }
     if (minY > box->maxY) {
-        *sides[n] = 2;
+        *hitSides[hitCount] = 2;
         return 0;
     }
     if (maxZ < box->minZ) {
-        *sides[n] = -3;
+        *hitSides[hitCount] = -3;
         return 0;
     }
     if (minZ > box->maxZ) {
-        *sides[n] = 3;
+        *hitSides[hitCount] = 3;
         return 0;
     }
     if (maxX <= box->maxX && minX >= box->minX && maxY <= box->maxY && minY >= box->minY && maxZ <= box->maxZ && minZ >= box->minZ) {
-        *sides[n] = -1;
+        *hitSides[hitCount] = -1;
         return 3;
     }
     dx = x1 - x0;
@@ -87,10 +88,10 @@ u8 func_80219B84(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, BoundsBox *box,
         if (hx >= box->minX && hx <= box->maxX) {
             hy = t * dy + y0;
             if (hy >= box->minY && hy <= box->maxY) {
-                *ts[n] = t;
-                *sides[n] = -3;
-                n++;
-                if (n == 2) {
+                *hitTs[hitCount] = t;
+                *hitSides[hitCount] = -3;
+                hitCount++;
+                if (hitCount == 2) {
                     return 2;
                 }
             }
@@ -106,10 +107,10 @@ u8 func_80219B84(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, BoundsBox *box,
         if (hx >= box->minX && hx <= box->maxX) {
             hy = t * dy + y0;
             if (hy >= box->minY && hy <= box->maxY) {
-                *ts[n] = t;
-                *sides[n] = 3;
-                n++;
-                if (n == 2) {
+                *hitTs[hitCount] = t;
+                *hitSides[hitCount] = 3;
+                hitCount++;
+                if (hitCount == 2) {
                     return 2;
                 }
             }
@@ -125,10 +126,10 @@ u8 func_80219B84(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, BoundsBox *box,
         if (hx >= box->minX && hx <= box->maxX) {
             hz = t * dz + z0;
             if (hz >= box->minZ && hz <= box->maxZ) {
-                *ts[n] = t;
-                *sides[n] = -2;
-                n++;
-                if (n == 2) {
+                *hitTs[hitCount] = t;
+                *hitSides[hitCount] = -2;
+                hitCount++;
+                if (hitCount == 2) {
                     return 2;
                 }
             }
@@ -144,10 +145,10 @@ u8 func_80219B84(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, BoundsBox *box,
         if (hx >= box->minX && hx <= box->maxX) {
             hz = t * dz + z0;
             if (hz >= box->minZ && hz <= box->maxZ) {
-                *ts[n] = t;
-                *sides[n] = 2;
-                n++;
-                if (n == 2) {
+                *hitTs[hitCount] = t;
+                *hitSides[hitCount] = 2;
+                hitCount++;
+                if (hitCount == 2) {
                     return 2;
                 }
             }
@@ -163,10 +164,10 @@ u8 func_80219B84(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, BoundsBox *box,
         if (hz >= box->minZ && hz <= box->maxZ) {
             hy = t * dy + y0;
             if (hy >= box->minY && hy <= box->maxY) {
-                *ts[n] = t;
-                *sides[n] = -1;
-                n++;
-                if (n == 2) {
+                *hitTs[hitCount] = t;
+                *hitSides[hitCount] = -1;
+                hitCount++;
+                if (hitCount == 2) {
                     return 2;
                 }
             }
@@ -182,14 +183,14 @@ u8 func_80219B84(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, BoundsBox *box,
         if (hz >= box->minZ && hz <= box->maxZ) {
             hy = t * dy + y0;
             if (hy >= box->minY && hy <= box->maxY) {
-                *ts[n] = t;
-                *sides[n] = 1;
-                n++;
-                if (n == 2) {
+                *hitTs[hitCount] = t;
+                *hitSides[hitCount] = 1;
+                hitCount++;
+                if (hitCount == 2) {
                     return 2;
                 }
             }
         }
     }
-    return n;
+    return hitCount;
 }

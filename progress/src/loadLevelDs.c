@@ -71,20 +71,21 @@ extern char sMemLoadDsTooManyBlitsMsg[];
 extern char sMemLoadDsEnvAlreadyLoadedMsg[];
 extern char sMemLoadDsIntoTxtImgDataMsg[];
 
+/* Loads a level's resource lists: warns about pools that are too small, loads the texture images, then each pool's resources not yet loaded, and records the per-pool counts. */
 void loadLevelDs(s32 levelId) {
     IdxList *level;
     s32 i;
     s32 j;
-    s32 id;
+    s32 resId;
     s32 heapStart;
-    s32 newId;
-    IdxList lists[10];
+    s32 remappedId;
+    IdxList chunkLists[10];
 
     flushSubmittedFrame();
     sampleClockRecord(0x68);
     setRspLogEnabled(0);
     gResLoadBufCursor = gResLoadScratchBuf;
-    gResLoadChunkRecPtr = lists;
+    gResLoadChunkRecPtr = chunkLists;
     level = D_80280B68.level = (IdxList *) uvLoadResourceByTag(0x55564C56, levelId);
     if (level == NULL) {
         debugPrintf(sMemLoadDsLevelMissingMsg, levelId);
@@ -116,102 +117,102 @@ void loadLevelDs(s32 levelId) {
     }
     heapStart = gHeapCurPtr;
     for (i = 0; i < level[5].count; i++) {
-        id = level[5].data[i];
-        newId = id;
+        resId = level[5].data[i];
+        remappedId = resId;
         if (gResRemapTable != NULL) {
             for (j = 0; j < gResRemapTable->count; j++) {
-                if (id == gResRemapTable->from[j]) {
-                    newId = gResRemapTable->to[j];
+                if (resId == gResRemapTable->from[j]) {
+                    remappedId = gResRemapTable->to[j];
                     break;
                 }
             }
         }
-        if (gAuxPoolBuf[id] == 0) {
-            if (gAuxPoolBuf[newId] != 0) {
-                gAuxPoolBuf[id] = gAuxPoolBuf[newId];
+        if (gAuxPoolBuf[resId] == 0) {
+            if (gAuxPoolBuf[remappedId] != 0) {
+                gAuxPoolBuf[resId] = gAuxPoolBuf[remappedId];
             } else {
-                gAuxPoolBuf[id] = uvLoadResourceByTag(0x55565449, newId);
+                gAuxPoolBuf[resId] = uvLoadResourceByTag(0x55565449, remappedId);
             }
         }
     }
     recordImgMemBlock(heapStart, gHeapCurPtr);
     for (i = 0; i < level[1].count; i++) {
-        id = level[1].data[i];
-        if (D_80280B68.lights.entries[id] == 0) {
-            D_80280B68.lights.entries[id] = uvLoadResourceByTag(0x55564C54, id);
+        resId = level[1].data[i];
+        if (D_80280B68.lights.entries[resId] == 0) {
+            D_80280B68.lights.entries[resId] = uvLoadResourceByTag(0x55564C54, resId);
         }
     }
     D_80280B68.lights.count = level[1].count;
     for (i = 0; i < level[2].count; i++) {
-        id = level[2].data[i];
-        if (D_80280B68.environments.entries[id] == 0) {
-            D_80280B68.environments.entries[id] = uvLoadResourceByTag(0x5556454E, id);
+        resId = level[2].data[i];
+        if (D_80280B68.environments.entries[resId] == 0) {
+            D_80280B68.environments.entries[resId] = uvLoadResourceByTag(0x5556454E, resId);
         } else {
-            debugPrintf(sMemLoadDsEnvAlreadyLoadedMsg, id, D_80280B68.environments.entries[id]);
+            debugPrintf(sMemLoadDsEnvAlreadyLoadedMsg, resId, D_80280B68.environments.entries[resId]);
         }
     }
     D_80280B68.environments.count = level[2].count;
     for (i = 0; i < level[3].count; i++) {
-        id = level[3].data[i];
-        if (D_80280B68.models.entries[id] == 0) {
-            D_80280B68.models.entries[id] = uvLoadResourceByTag(0x55564D44, id);
+        resId = level[3].data[i];
+        if (D_80280B68.models.entries[resId] == 0) {
+            D_80280B68.models.entries[resId] = uvLoadResourceByTag(0x55564D44, resId);
         }
     }
     D_80280B68.models.count = level[3].count;
     for (i = 0; i < level[4].count; i++) {
-        id = level[4].data[i];
-        if (D_80280B68.contours.entries[id] == 0) {
-            D_80280B68.contours.entries[id] = uvLoadResourceByTag(0x55564354, id);
+        resId = level[4].data[i];
+        if (D_80280B68.contours.entries[resId] == 0) {
+            D_80280B68.contours.entries[resId] = uvLoadResourceByTag(0x55564354, resId);
         }
     }
     D_80280B68.contours.count = level[4].count;
     for (i = 0; i < level[5].count; i++) {
-        id = level[5].data[i];
-        newId = id;
+        resId = level[5].data[i];
+        remappedId = resId;
         if (gResRemapTable != NULL) {
             for (j = 0; j < gResRemapTable->count; j++) {
-                if (id == gResRemapTable->from[j]) {
-                    newId = gResRemapTable->to[j];
+                if (resId == gResRemapTable->from[j]) {
+                    remappedId = gResRemapTable->to[j];
                     break;
                 }
             }
         }
-        if (D_80280B68.textures.entries[id] == 0) {
-            D_80280B68.textures.entries[id] = uvLoadResourceByTag(0x55565458, newId);
-            addObjPtrsToList(D_80280B68.textures.entries[id]);
+        if (D_80280B68.textures.entries[resId] == 0) {
+            D_80280B68.textures.entries[resId] = uvLoadResourceByTag(0x55565458, remappedId);
+            addObjPtrsToList(D_80280B68.textures.entries[resId]);
         }
     }
     D_80280B68.textures.count = level[5].count;
     for (i = 0; i < level[0].count; i++) {
-        id = level[0].data[i];
-        if (D_80280B68.terras.entries[id] == 0) {
-            D_80280B68.terras.entries[id] = uvLoadResourceByTag(0x55565452, id);
+        resId = level[0].data[i];
+        if (D_80280B68.terras.entries[resId] == 0) {
+            D_80280B68.terras.entries[resId] = uvLoadResourceByTag(0x55565452, resId);
         }
     }
     D_80280B68.terras.count = level[0].count;
     for (i = 0; i < level[6].count; i++) {
-        id = level[6].data[i];
-        if (D_80280B68.sequences.entries[id] == 0) {
-            D_80280B68.sequences.entries[id] = uvLoadResourceByTag(0x55565351, id);
+        resId = level[6].data[i];
+        if (D_80280B68.sequences.entries[resId] == 0) {
+            D_80280B68.sequences.entries[resId] = uvLoadResourceByTag(0x55565351, resId);
         }
     }
     D_80280B68.sequences.count = level[6].count;
     for (i = 0; i < level[7].count; i++) {
-        id = level[7].data[i];
-        if (D_80280B68.animations.entries[id] == 0) {
-            D_80280B68.animations.entries[id] = uvLoadResourceByTag(0x5556414E, id);
+        resId = level[7].data[i];
+        if (D_80280B68.animations.entries[resId] == 0) {
+            D_80280B68.animations.entries[resId] = uvLoadResourceByTag(0x5556414E, resId);
         }
     }
     for (i = 0; i < level[8].count; i++) {
-        id = level[8].data[i];
-        if (D_80280B68.fonts.entries[id] == 0) {
-            D_80280B68.fonts.entries[id] = uvLoadResourceByTag(0x55564654, id);
+        resId = level[8].data[i];
+        if (D_80280B68.fonts.entries[resId] == 0) {
+            D_80280B68.fonts.entries[resId] = uvLoadResourceByTag(0x55564654, resId);
         }
     }
     for (i = 0; i < level[9].count; i++) {
-        id = level[9].data[i];
-        if (D_80280B68.blits.entries[id] == 0) {
-            D_80280B68.blits.entries[id] = uvLoadResourceByTag(0x55564254, id);
+        resId = level[9].data[i];
+        if (D_80280B68.blits.entries[resId] == 0) {
+            D_80280B68.blits.entries[resId] = uvLoadResourceByTag(0x55564254, resId);
         }
     }
     if (gHeapOverflowBytes != 0) {

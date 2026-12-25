@@ -4,7 +4,7 @@ typedef struct {
     u8 b[6];
 } Blk;
 
-/* Sums mask AND each of the first count entries of sBitMaskTable (a copy of the table is taken first). */ u8 sumMaskedBits(u8 count, u8 mask)
+/* Sums mask AND each of the first count entries of sBitMaskTable (a copy of the table is taken first). */ u8 sumMaskedTableBits(u8 count, u8 mask)
 {
     u8 bitMasks[6];
     s32 i;

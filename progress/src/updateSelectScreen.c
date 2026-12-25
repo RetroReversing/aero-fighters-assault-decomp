@@ -43,7 +43,7 @@ void setObjectPosition(void *, f32, f32, f32);
 }
 inline void Camera::setMtx(FMtx *m) { mtxCopy(&mtx, m); active = 1; }
 
-extern "C" s32 func_8030E8CC(SelectScreen *s, f32 time, f32 dt) {
+extern "C" s32 updateSelectScreen(SelectScreen *s, f32 time, f32 dt) {
     FMtx mtx;
     f32 y;
 

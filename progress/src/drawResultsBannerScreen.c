@@ -29,7 +29,7 @@ M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
 M2C_UNK math_mtx4Ortho(M2C_UNK *, f32, f32, f32, f32); /* extern */
 M2C_UNK uvSprtDraw(s32);                         /* extern */
 M2C_UNK drawBannerQuad(void *);                      /* extern */
-M2C_UNK func_802F1444(void *, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK drawTargetLabels(void *, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
 extern M2C_UNK D_803286B8;
 extern M2C_UNK D_80328730;
@@ -122,5 +122,5 @@ loop_2:
         slot += 4;
     } while (i != 0x10);
     uvSprtDraw(M2C_FIELD(screen, s32 *, 0x5C));
-    func_802F1444(screen, 0x23, 0x4B, M2C_FIELD(screen, s32 *, 0x114));
+    drawTargetLabels(screen, 0x23, 0x4B, M2C_FIELD(screen, s32 *, 0x114));
 }

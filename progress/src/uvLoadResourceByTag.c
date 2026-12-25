@@ -1,5 +1,5 @@
 s32 loadAnimResource(s32);
-s32 func_8021E400(s32);
+s32 loadFontResource(s32);
 s32 findAndLoadCommChunk(s32);
 s32 loadCommResource(s32);
 s32 readIffCommChunk(s32);
@@ -71,7 +71,7 @@ extern s32 gHeapCurPtr;
         goto block_30;
 
       case 0x55564654:
-        __repair_phase_sp24 = func_8021E400(resIndex);
+        __repair_phase_sp24 = loadFontResource(resIndex);
         goto block_30;
 
       case 0x55564254:

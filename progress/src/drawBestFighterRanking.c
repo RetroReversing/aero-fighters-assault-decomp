@@ -19,7 +19,7 @@ s32 formatText(s32 *, s32 *, s32);
 s32 clearSpriteSlot(s32);
 s32 uvSprtDraw(s32);
 s32 drawBannerQuad(void *);
-s32 func_802F1444(void *, s32, s32, s32);
+s32 drawTargetLabels(void *, s32, s32, s32);
 s32 setupFighterPanelSprites(void *, s32);
 extern s32 D_80328794;
 extern s32 D_803287A4;
@@ -100,7 +100,7 @@ extern u8 D_80348BB7;
   setTextRgba(0xFF, 0xCA, 7, 0xFF);
   copyStreamData(&initials, D_80348B64, 3);
   drawTextAt(0xF0, 0xB1, &initials);
-  func_802F1444(rankTable, 0x52, 0xA8, 0);
+  drawTargetLabels(rankTable, 0x52, 0xA8, 0);
   uvSprtDraw(*((s32 *) (((char *) rankTable) + 0x50)));
   if (((s32) D_80348BB7) >= 2)
   {
@@ -113,7 +113,7 @@ extern u8 D_80348BB7;
     copyStreamData(&initials, D_80348B64 + 3, 3);
     drawTextAt(0xF0, 0x81, &initials);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
-    func_802F1444(rankTable, 0x52, 0x78, 1);
+    drawTargetLabels(rankTable, 0x52, 0x78, 1);
     uvSprtDraw(*((s32 *) (((char *) rankTable) + 0x54)));
   }
   if (((s32) D_80348BB7) >= 3)
@@ -123,7 +123,7 @@ extern u8 D_80348BB7;
     formatText(&D_8034823C, &D_803287CC, D_80348B60);
     drawTextAt(0xD5, 0x40, &D_8034823C);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
-    func_802F1444(rankTable, 0x52, 0x48, 2);
+    drawTargetLabels(rankTable, 0x52, 0x48, 2);
     setTextFontIndex(0);
     setTextRgba(0xFF, 0xCA, 7, 0xFF);
     copyStreamData(&initials, D_80348B6A, 3);

@@ -18,7 +18,7 @@ s32 copyStreamData(s32 *, s32 *, s32);
 s32 formatText(s32 *, s32 *, s32);
 s32 uvSprtDraw(s32);
 s32 drawBannerQuad();
-s32 func_802F1444(void *, s32, s32, s32);
+s32 drawTargetLabels(void *, s32, s32, s32);
 extern s32 *D_8032851C;
 extern s32 D_80328520;
 extern s32 D_80328524;
@@ -82,7 +82,7 @@ void drawMissionAccomplishedScreen(void *state)
     copyStreamData(scoreText, &D_80348B84, 3);
     drawTextAt(0xF0, 0x81, scoreText);
     setTextRgba(0xFF, 0xFF, 0xFF, 0xFF);
-    func_802F1444(arg0, 0x52, 0x78, 0); } while (0);
+    drawTargetLabels(arg0, 0x52, 0x78, 0); } while (0);
     uvSprtDraw(*((s32 *) (((char *) arg0) + 0x50)));
   }
 }

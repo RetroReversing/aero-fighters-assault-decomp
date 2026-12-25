@@ -44,7 +44,7 @@ s32 queueAnimClip(u8 *, s32, f32, f32);
 s32 playMusicTrack(u8 *, s32, f32);
 s32 sumVarArgs(s32, s32);
 s32 isSlotStateFour(void);
-s32 func_8030A56C(u8, u8);
+s32 isKindScoreReached(u8, u8);
 s32 func_8030C9EC(s32);
 s32 setObjSoundActive(u8 *, s32);
 f32 calcTargetAspect(u8 *, u8 *);
@@ -230,7 +230,7 @@ extern "C" s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
     }
     if ((getVehicleActive(objectSlot(1)) != 0) && (F(arg0, u8, 0x968) != 0)) {
         i = getVehicleState(arg0);
-        flag = (u8) func_8030A56C(i, mode);
+        flag = (u8) isKindScoreReached(i, mode);
         if (F(arg0, f32, 0x4C) <= 1.0f) {
             tryQueueSpeakerSentence(arg0);
             flag = 0;

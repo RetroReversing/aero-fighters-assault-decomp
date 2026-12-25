@@ -11,11 +11,11 @@ typedef struct { Part *partTable; u8 partCount; } Lod;
 typedef struct { u8 pad0[8]; Lod *lodTable; u8 padC[0x10]; f32 unk1C; f32 unk20; } Uvmd;
 typedef struct { u8 pad0[0x1C]; Uvmd **models; } GfxState;
 typedef struct { u16 modelId; FixMtx *unk4; u8 pad8[0x14]; s32 unk1C; } Inst;
-s32 func_80219500(f32, f32, f32, f32, f32, f32, s32, Part *, Uvmd *);
+s32 raycastPartHits(f32, f32, f32, f32, f32, f32, s32, Part *, Uvmd *);
 extern s32 gLastHitPacked;
 extern GfxState *chanState;
 
-/* Walks a sobj instance's model parts from root to leaf, pushing each part's matrix, and calls the hit handler func_80219500 for each visible part; always returns -1. */ s32 sobjHitModelParts(f32 segX0, f32 segY0, f32 segZ0, f32 segX1, f32 segY1, f32 segZ1, Inst *inst, f32 hitScale) {
+/* Walks a sobj instance's model parts from root to leaf, pushing each part's matrix, and calls the hit handler raycastPartHits for each visible part; always returns -1. */ s32 sobjHitModelParts(f32 segX0, f32 segY0, f32 segZ0, f32 segX1, f32 segY1, f32 segZ1, Inst *inst, f32 hitScale) {
     s16 count;
     Uvmd *uvmd;
     Part *part;
@@ -61,7 +61,7 @@ extern GfxState *chanState;
         pushed++;
         if (ok) {
             gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (i << 24);
-            func_80219500(segX0, segY0, segZ0, segX1, segY1, segZ1, getCurrentMtxSlot(), part, uvmd);
+            raycastPartHits(segX0, segY0, segZ0, segX1, segY1, segZ1, getCurrentMtxSlot(), part, uvmd);
         }
         if (i == count - 1) {
             break;

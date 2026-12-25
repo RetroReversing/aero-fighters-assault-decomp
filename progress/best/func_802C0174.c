@@ -1,388 +1,178 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s32 getAuxSlot(s32, s32); /* matched callee */
-s32 getObjectSlot(s32, s32); /* matched callee */
-s32 getVehicleObj(void *); /* matched callee */
-void * initNamedEffectPool(s32, s32); /* matched callee */
-void math_mtx4Identity(float *); /* matched callee */
-void mtxCopy(f32 *, f32 *); /* matched callee */
-void mtxTranslateBy(f32 *, f32, f32, f32); /* matched callee */
-f32 randomUnitFloat(void); /* matched callee */
-f32 scaleByLevelGap(s32, f32, f32, f32); /* matched callee */
-void setObjScale(void *, f32); /* matched callee */
-void setSubObjectLink(void *); /* matched callee */
-s32 spawnEffectObj(u8 *, s32, s32, f32); /* matched callee */
-s32 startSoundEmitter(s32, u8 *, s32, s32, s32); /* matched callee */
-s32 sumVarArgs(s32, s32, s32, s32); /* matched callee */
-M2C_UNK applyEntityProps(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+typedef struct { f32 m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33; } Mtx44;
+typedef struct { u8 pad0[0x10]; s16 adj10; s16 p12; void (*fn14)(void *, Mtx44 *); s16 adj18; s16 p1A; void (*fn1C)(void *, f32); u8 pad20[0x40]; s16 adj60; s16 p62; void (*fn64)(void *, Mtx44 *); } VTab;
+typedef struct {
+    s32 active; s32 id; u8 pad8[0x3C]; s32 team; u8 pad48[4]; f32 health; u8 pad50[0x150]; VTab *vt; u8 pad1A4[0xE9];
+    u8 b28D; u8 pad28E[3]; u8 b291; u8 b292; u8 b293; u8 pad294[0x2C]; f32 part2C0[4]; u8 pad2D0[0x10]; u8 emitter[8]; u8 *world;
+    u8 pad2EC[0xB1C]; s32 hitId; s32 idE0C; s32 idE10; s32 idE14; s32 idE18; s32 idE1C; s32 levE20; u8 padE24[4]; u8 subE28[4]; f32 mtxE2C[16]; u8 padE6C[0x68]; u8 bED4; u8 padED5[3]; VTab *vtED8; u8 padEDC[0x3C]; void *effF18; u8 bF1C;
+} Boss;
+s32 getAuxSlot(s32, s32);
+s32 getObjectSlot(s32, s32);
+s32 getVehicleObj(void *);
+void *initNamedEffectPool(s32, Mtx44 *);
+void math_mtx4Identity(Mtx44 *);
+void mtxCopy(f32 *, Mtx44 *);
+void mtxTranslateBy(Mtx44 *, f32, f32, f32);
+f32 randomUnitFloat(void);
+f32 scaleByLevelGap(void *, s32, f32, f32);
+void setObjScale(void *, f32);
+void setSubObjectLink(void *);
+void *spawnEffectObj(void *, Mtx44 *, s32, f32);
+s32 startSoundEmitter(s32, u8 *, s32, s32, s32);
+s32 sumVarArgs(s32, ...);
+void applyEntityProps(s32, ...);
 extern u8 D_803268D0;
 extern s32 gSlotBase;
 
-s32 func_802C0174(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
-    s32 unset_a3;
-    f32 sp21C;
-    s32 sp218;
-    f32 sp204;
-    f32 sp200;
-    f32 sp1FC;
-    f32 sp1CC;
-    f32 sp1C8;
-    f32 sp1C4;
-    f32 sp1C0;
-    f32 sp1BC;
-    f32 sp1B0;
-    f32 sp1AC;
-    f32 sp1A8;
-    f32 sp178;
-    f32 sp174;
-    f32 sp170;
-    f32 sp16C;
-    f32 sp168;
-    f32 sp15C;
-    f32 sp158;
-    f32 sp154;
-    f32 sp124;
-    f32 sp120;
-    f32 sp11C;
-    f32 sp118;
-    f32 sp114;
-    f32 sp100[3];
-    f32 spD0;
-    f32 spCC;
-    f32 spC8;
-    f32 spC4;
-    f32 spC0;
-    s32 spBC;
-    f32 sp7C;
-    M2C_UNK sp30;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0_4;
-    f32 var_fv0;
-    s32 temp_v0;
-    s32 temp_v0_11;
-    s32 temp_v0_13;
-    s32 temp_v0_15;
-    s32 temp_v0_17;
-    s32 temp_v0_19;
-    s32 temp_v0_21;
-    s32 temp_v0_23;
-    s32 temp_v0_25;
-    s32 temp_v0_3;
-    s32 temp_v0_5;
-    s32 temp_v0_7;
-    s32 temp_v0_9;
-    void *temp_v0_10;
-    void *temp_v0_12;
-    void *temp_v0_14;
-    void *temp_v0_16;
-    void *temp_v0_18;
-    void *temp_v0_20;
-    void *temp_v0_22;
-    void *temp_v0_24;
-    void *temp_v0_26;
-    void *temp_v0_27;
-    void *temp_v0_28;
-    u8 *temp_v0_29;
-    void *temp_v0_2;
-    void *temp_v0_4;
-    void *temp_v0_6;
-    void *temp_v0_8;
-    void *temp_v1;
-
-    sp218 = 0;
-    sp21C = 0.0f;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xE08);
-    if ((M2C_FIELD(arg0, s32 *, 0xE0C) == temp_v0) || (M2C_FIELD(arg0, s32 *, 0xE10) == temp_v0)) {
-        var_fv0 = scaleByLevelGap((s32) arg0, M2C_FIELD(arg0, f32 *, 0xE20), arg2, arg1);
-        goto block_43;
+#define BOOM(dx, dy, dz) \
+    size = randomUnitFloat() * 50.0f + 100.0f; \
+    self->vt->fn64(self->vt->adj60 + (u8 *) self, &m); \
+    mtxTranslateBy(&m, dx, dy, dz); \
+    x = m.m30; \
+    y = m.m31; \
+    z = m.m32; \
+    math_mtx4Identity(&m); \
+    m.m30 = x; \
+    m.m31 = y; \
+    m.m32 = z; \
+    eff = spawnEffectObj(self->world, &m, 0, 1.0f); \
+    if (eff != NULL) { \
+        setObjScale(eff, size); \
     }
-    if (M2C_FIELD(arg0, s32 *, 4) == temp_v0) {
-        sp21C = scaleByLevelGap((s32) arg0, M2C_FIELD(arg0, f32 *, 0x44), arg2, arg1);
-        if (arg1 != 0.0f) {
-            M2C_FIELD(arg0, s8 *, 0x28D) = 3;
-            M2C_FIELD(arg0, s8 *, 0x291) = 0;
-            M2C_FIELD(arg0, s8 *, 0x292) = 1;
-            M2C_FIELD(arg0, s8 *, 0x293) = 0;
-        }
-    } else if (M2C_FIELD(arg0, s32 *, 0xE14) == temp_v0) {
-        switch (arg3) {
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-            temp_fv0 = scaleByLevelGap((s32) arg0, M2C_FIELD(arg0, f32 *, 0x44), arg2, arg1);
-            sp21C = temp_fv0;
-            M2C_FIELD(arg0, f32 *, 0x2C0) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C0) - temp_fv0);
-            if (M2C_FIELD(arg0, f32 *, 0x2C0) <= 0.0f) {
-                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 1, 0);
-                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 3, 0);
-                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 4, 0);
-                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 2, 0);
-                sp1BC = (randomUnitFloat() * 50.0f) + 100.0f;
-                temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_2, s16 *, 0x60) + arg0, &sp1CC);
-                mtxTranslateBy(&sp1CC, -100.0f, -20.0f, -20.0f);
-                sp1C8 = sp1FC;
-                sp1C4 = sp200;
-                sp1C0 = sp204;
-                math_mtx4Identity(&sp1CC);
-                sp1FC = sp1C8;
-                sp200 = sp1C4;
-                sp204 = sp1C0;
-                temp_v0_3 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp1CC, 0, 1.0f);
-                if (temp_v0_3 != 0) {
-                    setObjScale((void *) temp_v0_3, sp1BC);
-                }
-                sp1BC = (randomUnitFloat() * 50.0f) + 100.0f;
-                temp_v0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                M2C_FIELD(temp_v0_4, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_4, s16 *, 0x60) + arg0, &sp1CC);
-                mtxTranslateBy(&sp1CC, -200.0f, 20.0f, 0.0f);
-                sp1C8 = sp1FC;
-                sp1C4 = sp200;
-                sp1C0 = sp204;
-                math_mtx4Identity(&sp1CC);
-                sp1FC = sp1C8;
-                sp200 = sp1C4;
-                sp204 = sp1C0;
-                temp_v0_5 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp1CC, 0, 1.0f);
-                if (temp_v0_5 != 0) {
-                    setObjScale((void *) temp_v0_5, sp1BC);
-                }
-                sp1BC = (randomUnitFloat() * 50.0f) + 100.0f;
-                temp_v0_6 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                M2C_FIELD(temp_v0_6, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_6, s16 *, 0x60) + arg0, &sp1CC);
-                mtxTranslateBy(&sp1CC, -300.0f, -10.0f, 10.0f);
-                sp1C8 = sp1FC;
-                sp1C4 = sp200;
-                sp1C0 = sp204;
-                math_mtx4Identity(&sp1CC);
-                sp1FC = sp1C8;
-                sp200 = sp1C4;
-                sp204 = sp1C0;
-                temp_v0_7 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp1CC, 0, 1.0f);
-                if (temp_v0_7 != 0) {
-                    setObjScale((void *) temp_v0_7, sp1BC);
-                }
-            }
-            break;
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-            temp_fv0_2 = scaleByLevelGap((s32) arg0, M2C_FIELD(arg0, f32 *, 0x44), arg2, arg1);
-            sp21C = temp_fv0_2;
-            M2C_FIELD(arg0, f32 *, 0x2C4) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C4) - temp_fv0_2);
-            if (M2C_FIELD(arg0, f32 *, 0x2C4) <= 0.0f) {
-                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 5, 0);
-                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 7, 0);
-                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 8, 0);
-                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE14), 3, 6, 0);
-                sp168 = (randomUnitFloat() * 50.0f) + 100.0f;
-                temp_v0_8 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                M2C_FIELD(temp_v0_8, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_8, s16 *, 0x60) + arg0, &sp178);
-                mtxTranslateBy(&sp178, 100.0f, -20.0f, -20.0f);
-                sp174 = sp1A8;
-                sp170 = sp1AC;
-                sp16C = sp1B0;
-                math_mtx4Identity(&sp178);
-                sp1A8 = sp174;
-                sp1AC = sp170;
-                sp1B0 = sp16C;
-                temp_v0_9 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp178, 0, 1.0f);
-                if (temp_v0_9 != 0) {
-                    setObjScale((void *) temp_v0_9, sp168);
-                }
-                sp168 = (randomUnitFloat() * 50.0f) + 100.0f;
-                temp_v0_10 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                M2C_FIELD(temp_v0_10, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_10, s16 *, 0x60) + arg0, &sp178);
-                mtxTranslateBy(&sp178, 150.0f, 20.0f, 0.0f);
-                sp174 = sp1A8;
-                sp170 = sp1AC;
-                sp16C = sp1B0;
-                math_mtx4Identity(&sp178);
-                sp1A8 = sp174;
-                sp1AC = sp170;
-                sp1B0 = sp16C;
-                temp_v0_11 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp178, 0, 1.0f);
-                if (temp_v0_11 != 0) {
-                    setObjScale((void *) temp_v0_11, sp168);
-                }
-                sp168 = (randomUnitFloat() * 50.0f) + 100.0f;
-                temp_v0_12 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                M2C_FIELD(temp_v0_12, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_12, s16 *, 0x60) + arg0, &sp178);
-                mtxTranslateBy(&sp178, 200.0f, -10.0f, 10.0f);
-                sp174 = sp1A8;
-                sp170 = sp1AC;
-                sp16C = sp1B0;
-                math_mtx4Identity(&sp178);
-                sp1A8 = sp174;
-                sp1AC = sp170;
-                sp1B0 = sp16C;
-                temp_v0_13 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp178, 0, 1.0f);
-                if (temp_v0_13 != 0) {
-                    setObjScale((void *) temp_v0_13, sp168);
-                }
+
+s32 func_802C0174(Boss *self, f32 amount, f32 level, s32 part) {
+    f32 damage = 0.0f;
+    s32 ret = 0;
+
+
+if (level) {}
+ if (self->hitId == self->idE0C || self->hitId == self->idE10) {         damage = scaleByLevelGap(self, self->levE20, level, amount); 
+
+ } else { 
+if ((part * 0) != 0) goto L3; if ((part * 0) != 0) goto L4;
+ if (self->hitId == self->id) { L3:;         damage = scaleByLevelGap(self, self->team, level, amount);
+        if (amount != 0.0f) {
+            self->b28D = 3;
+            self->b291 = 0;
+            self->b292 = 1;
+            self->b293 = 0;
+        } 
+
+ } else { 
+ L4:; 
+ if (self->hitId == self->idE14) { 
+L5:; 
+         switch (part) {
+        case 1: case 2: case 3: case 4: {
+            void *eff;
+            Mtx44 m;
+            f32 x, y, z;
+            f32 size;
+            damage = scaleByLevelGap(self, self->team, level, amount);
+            self->part2C0[0] -= damage;
+            if (self->part2C0[0] <= 0.0f) {
+                applyEntityProps(self->idE14, 3, 1, 0);
+                applyEntityProps(self->idE14, 3, 3, 0);
+                applyEntityProps(self->idE14, 3, 4, 0);
+                applyEntityProps(self->idE14, 3, 2, 0);
+                BOOM(-100.0f, -20.0f, -20.0f)
+                BOOM(-200.0f, 20.0f, 0.0f)
+                BOOM(-300.0f, -10.0f, 10.0f)
             }
             break;
         }
-    } else if (M2C_FIELD(arg0, s32 *, 0xE18) == temp_v0) {
-        if (arg3 != 1) {
-            if (arg3 != 2) {
-
-            } else {
-                temp_fv0_3 = scaleByLevelGap((s32) arg0, M2C_FIELD(arg0, f32 *, 0x44), arg2, arg1);
-                sp21C = temp_fv0_3;
-                M2C_FIELD(arg0, f32 *, 0x2CC) = (f32) (M2C_FIELD(arg0, f32 *, 0x2CC) - temp_fv0_3);
-                if (M2C_FIELD(arg0, f32 *, 0x2CC) <= 0.0f) {
-                    applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE18), 3, 2, 0);
-                    spC0 = (randomUnitFloat() * 50.0f) + 100.0f;
-                    temp_v0_14 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                    M2C_FIELD(temp_v0_14, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_14, s16 *, 0x60) + arg0, &spD0);
-                    mtxTranslateBy(&spD0, 100.0f, 0.0f, 0.0f);
-                    spCC = sp100[0];
-                    spC8 = sp100[1];
-                    spC4 = sp100[2];
-                    math_mtx4Identity(&spD0);
-                    sp100[0] = spCC;
-                    sp100[1] = spC8;
-                    sp100[2] = spC4;
-                    temp_v0_15 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &spD0, 0, 1.0f);
-                    if (temp_v0_15 != 0) {
-                        setObjScale((void *) temp_v0_15, spC0);
-                    }
-                    spC0 = (randomUnitFloat() * 50.0f) + 100.0f;
-                    temp_v0_16 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                    M2C_FIELD(temp_v0_16, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_16, s16 *, 0x60) + arg0, &spD0);
-                    mtxTranslateBy(&spD0, 200.0f, 0.0f, -100.0f);
-                    spCC = sp100[0];
-                    spC8 = sp100[1];
-                    spC4 = sp100[2];
-                    math_mtx4Identity(&spD0);
-                    sp100[0] = spCC;
-                    sp100[1] = spC8;
-                    sp100[2] = spC4;
-                    temp_v0_17 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &spD0, 0, 1.0f);
-                    if (temp_v0_17 != 0) {
-                        setObjScale((void *) temp_v0_17, spC0);
-                    }
-                    spC0 = (randomUnitFloat() * 50.0f) + 100.0f;
-                    temp_v0_18 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                    M2C_FIELD(temp_v0_18, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_18, s16 *, 0x60) + arg0, &spD0);
-                    mtxTranslateBy(&spD0, 200.0f, 0.0f, 100.0f);
-                    spCC = sp100[0];
-                    spC8 = sp100[1];
-                    spC4 = sp100[2];
-                    math_mtx4Identity(&spD0);
-                    sp100[0] = spCC;
-                    sp100[1] = spC8;
-                    sp100[2] = spC4;
-                    temp_v0_19 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &spD0, 0, 1.0f);
-                    if (temp_v0_19 != 0) {
-                        setObjScale((void *) temp_v0_19, spC0);
-                    }
-                }
+        case 5: case 6: case 7: case 8: {
+            void *eff;
+            Mtx44 m;
+            f32 x, y, z;
+            f32 size;
+            damage = scaleByLevelGap(self, self->team, level, amount);
+            self->part2C0[1] -= damage;
+            if (self->part2C0[1] <= 0.0f) {
+                applyEntityProps(self->idE14, 3, 5, 0);
+                applyEntityProps(self->idE14, 3, 7, 0);
+                applyEntityProps(self->idE14, 3, 8, 0);
+                applyEntityProps(self->idE14, 3, 6, 0);
+                BOOM(100.0f, -20.0f, -20.0f)
+                BOOM(150.0f, 20.0f, 0.0f)
+                BOOM(200.0f, -10.0f, 10.0f)
             }
-        } else {
-            temp_fv0_4 = scaleByLevelGap((s32) arg0, M2C_FIELD(arg0, f32 *, 0x44), arg2, arg1);
-            sp21C = temp_fv0_4;
-            M2C_FIELD(arg0, f32 *, 0x2C8) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C8) - temp_fv0_4);
-            if (M2C_FIELD(arg0, f32 *, 0x2C8) <= 0.0f) {
-                applyEntityProps(M2C_FIELD(arg0, s32 *, 0xE18), 3, 1, 0);
-                sp114 = (randomUnitFloat() * 50.0f) + 100.0f;
-                temp_v0_20 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                M2C_FIELD(temp_v0_20, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_20, s16 *, 0x60) + arg0, &sp124);
-                mtxTranslateBy(&sp124, -100.0f, 0.0f, 0.0f);
-                sp120 = sp154;
-                sp11C = sp158;
-                sp118 = sp15C;
-                math_mtx4Identity(&sp124);
-                sp154 = sp120;
-                sp158 = sp11C;
-                sp15C = sp118;
-                temp_v0_21 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp124, 0, 1.0f);
-                if (temp_v0_21 != 0) {
-                    setObjScale((void *) temp_v0_21, sp114);
-                }
-                sp114 = (randomUnitFloat() * 50.0f) + 100.0f;
-                temp_v0_22 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                M2C_FIELD(temp_v0_22, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_22, s16 *, 0x60) + arg0, &sp124);
-                mtxTranslateBy(&sp124, -200.0f, 0.0f, -100.0f);
-                sp120 = sp154;
-                sp11C = sp158;
-                sp118 = sp15C;
-                math_mtx4Identity(&sp124);
-                sp154 = sp120;
-                sp158 = sp11C;
-                sp15C = sp118;
-                temp_v0_23 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp124, 0, 1.0f);
-                if (temp_v0_23 != 0) {
-                    setObjScale((void *) temp_v0_23, sp114);
-                }
-                sp114 = (randomUnitFloat() * 50.0f) + 100.0f;
-                temp_v0_24 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-                M2C_FIELD(temp_v0_24, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_24, s16 *, 0x60) + arg0, &sp124);
-                mtxTranslateBy(&sp124, -200.0f, 0.0f, 100.0f);
-                sp120 = sp154;
-                sp11C = sp158;
-                sp118 = sp15C;
-                math_mtx4Identity(&sp124);
-                sp154 = sp120;
-                sp158 = sp11C;
-                sp15C = sp118;
-                temp_v0_25 = spawnEffectObj(M2C_FIELD(arg0, u8 **, 0x2E8), (s32) &sp124, 0, 1.0f);
-                if (temp_v0_25 != 0) {
-                    setObjScale((void *) temp_v0_25, sp114);
-                }
-            }
+            break;
         }
-    } else if (M2C_FIELD(arg0, s32 *, 0xE1C) == temp_v0) {
-        var_fv0 = scaleByLevelGap((s32) arg0, M2C_FIELD(arg0, f32 *, 0x44), arg2, arg1);
-block_43:
-        sp21C = var_fv0;
-    }
-    M2C_FIELD(arg0, f32 *, 0x4C) = (f32) (M2C_FIELD(arg0, f32 *, 0x4C) - sp21C);
-    if (M2C_FIELD(arg0, f32 *, 0x4C) <= 0.0f) {
-        spBC = gSlotBase;
-        temp_v0_26 = M2C_FIELD(arg0, M2C_UNK **, 0x1A0);
-        M2C_FIELD(temp_v0_26, M2C_UNK (**)(void *, f32 *), 0x64)(M2C_FIELD(temp_v0_26, s16 *, 0x60) + arg0, &sp7C);
-        temp_v0_27 = getAuxSlot(spBC, 1);
-        M2C_FIELD(temp_v0_27, s32 *, 0x78) = 0;
-        setSubObjectLink(temp_v0_27);
-        M2C_FIELD(arg0, M2C_UNK **, 0xF18) = initNamedEffectPool(spBC, (s32) &sp7C);
-        setObjScale(spawnEffectObj((u8 *) spBC, (s32) &sp7C, 2, 3.0f), 600.0f);
-        temp_v0_28 = M2C_FIELD(arg0, M2C_UNK **, 0xED8);
-        M2C_FIELD(temp_v0_28, M2C_UNK (**)(void *, M2C_UNK), 0x1C)(M2C_FIELD(temp_v0_28, s16 *, 0x18) + arg0 + 0xE28, 0);
-        mtxCopy(arg0 + 0xE2C, &sp7C);
-        M2C_FIELD(arg0, s8 *, 0xED4) = 1;
-        M2C_FIELD(arg0, s8 *, 0xF1C) = 1;
-        M2C_FIELD(arg0, f32 *, 0x4C) = 2.0f;
-        sp218 = M2C_FIELD(arg0, s32 *, 0);
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        } 
+
+ } else { 
+ L6:; 
+ if (self->hitId == self->idE18) {         switch (part) {
+        case 1: {
+            void *eff;
+            Mtx44 m;
+            f32 x, y, z;
+            f32 size;
+            damage = scaleByLevelGap(self, self->team, level, amount);
+            self->part2C0[2] -= damage;
+            if (self->part2C0[2] <= 0.0f) {
+                applyEntityProps(self->idE18, 3, 1, 0);
+                BOOM(-100.0f, 0.0f, 0.0f)
+                BOOM(-200.0f, 0.0f, -100.0f)
+                BOOM(-200.0f, 0.0f, 100.0f)
+            }
+            break;
+        }
+        case 2: {
+            void *eff;
+            Mtx44 m;
+            f32 x, y, z;
+            f32 size;
+            damage = scaleByLevelGap(self, self->team, level, amount);
+            self->part2C0[3] -= damage;
+            if (self->part2C0[3] <= 0.0f) {
+                applyEntityProps(self->idE18, 3, 2, 0);
+                BOOM(100.0f, 0.0f, 0.0f)
+                BOOM(200.0f, 0.0f, -100.0f)
+                BOOM(200.0f, 0.0f, 100.0f)
+            }
+            break;
+        }
+        } 
+
+ } else { 
+
+ if (self->hitId == self->idE1C) {         damage = scaleByLevelGap(self, self->team, level, amount);
+     
+
+ } 
+
+ } } } }
+end:
+    self->health -= damage;
+    if (self->health <= 0.0f) {
+        s32 slot;
+        Mtx44 m;
+        void *aux;
+        s32 veh;
+        s32 pad;
+        Mtx44 m2;
+
+        slot = gSlotBase;
+        self->vt->fn64(self->vt->adj60 + (u8 *) self, &m);
+        aux = (void *) getAuxSlot(slot, 1);
+        *(s32 *) ((u8 *) aux + 0x78) = 0;
+        setSubObjectLink(aux);
+        self->effF18 = initNamedEffectPool(slot, &m);
+        setObjScale(spawnEffectObj((void *) slot, &m, 2, 3.0f), 600.0f);
+        self->vtED8->fn1C(self->vtED8->adj18 + (u8 *) self + 0xE28, 0.0f);
+        mtxCopy(self->mtxE2C, &m);
+        self->health = 2.0f;
+        self->bED4 = 1;
+        self->bF1C = 1;
+        ret = self->active;
+        self->active = 0;
         if (D_803268D0 == 0) {
-            temp_v0_29 = getVehicleObj(getObjectSlot(spBC, 1));
-            temp_v1 = M2C_FIELD(temp_v0_29, M2C_UNK **, 0xD8);
-            M2C_FIELD(temp_v1, M2C_UNK (**)(void *, M2C_UNK *), 0x14)(M2C_FIELD(temp_v1, s16 *, 0x10) + temp_v0_29, &sp30);
-            startSoundEmitter(spBC + 0x8F4, arg0 + 0x2E0, 0x31, sumVarArgs(0x1F4, 0xFA, 0, unset_a3), 0x38);
+            veh = getVehicleObj((void *) getObjectSlot(slot, 1));
+            (*(VTab **) (veh + 0xD8))->fn14((void *) ((*(VTab **) (veh + 0xD8))->adj10 + veh), &m2);
+            startSoundEmitter(slot + 0x8F4, self->emitter, 0x31, sumVarArgs(500, 250, 0), 0x38);
             D_803268D0 = 1;
         }
     }
-    return sp218;
+    return ret;
 }

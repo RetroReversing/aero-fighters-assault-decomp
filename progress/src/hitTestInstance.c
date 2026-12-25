@@ -10,7 +10,7 @@ typedef struct { Part *partTable; u8 partCount; } Lod;
 typedef struct { u8 pad0[8]; Lod *lodTable; u8 padC[0x10]; f32 unk1C; f32 scale; } Uvmd;
 typedef struct { u8 pad0[0x1C]; Uvmd **models; } GfxState;
 typedef struct { u16 modelId; u16 *partMatrixIds; u8 pad8[4]; f32 unkC; s32 hiddenMask; } Rec;
-s32 func_80219500(f32, f32, f32, f32, f32, f32, s32, Part *, Uvmd *);
+s32 raycastPartHits(f32, f32, f32, f32, f32, f32, s32, Part *, Uvmd *);
 extern s32 gLastHitPacked;
 extern Mtx4 *gResourceDataBase;
 extern GfxState *chanState;
@@ -75,7 +75,7 @@ s32 hitTestInstance(f32 startX, f32 startY, f32 startZ, f32 endX, f32 endY, f32 
         if (hitEnabled) {
             gLastHitPacked = (gLastHitPacked & 0xFFFFFF) | (i << 24);
             slot = getCurrentMtxSlot();
-            func_80219500(startX, startY, startZ, endX, endY, endZ, slot, &lod->partTable[i], model);
+            raycastPartHits(startX, startY, startZ, endX, endY, endZ, slot, &lod->partTable[i], model);
         }
         if (i == partCount - 1) {
             break;

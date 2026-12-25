@@ -34,8 +34,8 @@ s32 uvDobjFreeId();
 s32 loadLevelDs();
 s32 debugPrintf();
 s32 initExplosionEffect(s32, f32);
-s32 func_802C8FA0();
-s32 func_802C9108();
+s32 initStagePath();
+s32 initShortStagePath();
 s32 mtxRotateAxis(s32, f32, s32);
 s32 playMusicTrack();
 s32 resetObjSubHookF0();
@@ -100,7 +100,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         (*(s8 *)((s8 *)arg0 + 0x9518)) = 0;
         return;
     case 1:
-        func_802C8FA0(arg0);
+        initStagePath(arg0);
         return;
     case 2:
         (*(s8 *)((s8 *)arg0 + 0x9519)) = 1; (*(s8 *)((s8 *)arg0 + 0x9518)) = 1;
@@ -164,7 +164,7 @@ void func_802C8A58(u8 *arg0, s32 arg1, u32 arg2) {
         (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x14)) + 0x7168)) = 5;
         setChanEnvId(0, 5);
         (*(s8 *)((s8 *)arg0 + 0x9528)) = 1;
-        func_802C9108(arg0);
+        initShortStagePath(arg0);
         return;
     case 4:
         math_mtx4Identity(&sp60);

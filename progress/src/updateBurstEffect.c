@@ -43,7 +43,7 @@ struct Burst {
     Manager *manager;
     Sound sounds[2];
 };
-extern "C" s32 func_8028A038(Burst *obj, s32 arg1, f32 dt) {
+/* Advances a burst effect by dt: moves and fades the trails and sparks, plays its two sound emitters while the manager is active, and returns 0 once the body has finished, 1 otherwise. */ extern "C" s32 updateBurstEffect(Burst *obj, s32 arg1, f32 dt) {
     s32 i;
     f32 mtx[16];
 

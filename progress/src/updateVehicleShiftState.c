@@ -5,7 +5,7 @@ f32 approxPosDistance(void *, void *);
 void queueAltSentenceIfEnabled(void *);
 void updateObjPartEntries(void *, s32);
 void queueStartAnims(void *);
-s32 func_8030A56C(s32, u8);
+s32 isKindScoreReached(s32, u8);
 void maskFlagByMode(s32);
 u8 getVehicleActive(void *);
 s32 getVehicleWord28(void *);
@@ -146,7 +146,7 @@ struct Mgr {
                     mgr->unk7170++;
                     if (getDefeatedFlag(vehicle) == 0) {
                         u8 mode = sGameMode; changed = 1;
-                        u8 part = func_8030A56C(4, mode);
+                        u8 part = isKindScoreReached(4, mode);
                         if (part) {}
                         updateObjPartEntries(vehicle, part);
                         debugPrintf(&D_8032635C);
