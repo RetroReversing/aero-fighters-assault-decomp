@@ -13084,14 +13084,6 @@
   "score_after": 20566
  },
  {
-  "function": "func_8030E8CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has a broken declaration (uninitialised spC8/spCC/spD0 used as float coordinates) and mixed f64/f32 comparisons. Next step: fix the argument types, then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659261.160366,
-  "score_before": 12696,
-  "score_after": 12696
- },
- {
   "function": "setupFighterPanelSprites",
   "text": "Not matched. Saved best 5fff1e92d4c1b85a93c4 (score 8381) restored; ido-5.3 profile gives the same 8381, so profile is not the problem. Main structural gap: target frame is 0x60 (sw a0 at 0x60, a1 at 0x64, ra at 0x2C) while the draft frame is 0xd0 (sp54[16] + extra locals). The target's stack use is small (0x4c temp, 0x54..0x5C array of about 3 words, which the draft's sp54[16] over-allocates). Tried: collapsing to sp54[3] with sp58/sp5C replaced by sp54[1]/sp54[2] - compile errors from leftover sp58/sp5C references in a partial patch, not judged. Target has two jump tables: one for (temp-1)<0xB (D_80344450, sll by 2, sltiu 0xb) and one for arg1 with 6 cases (D_8034447C, sltiu 6); draft's switch-1 becomes a 0x11 range check (wrong). Next step: rewrite the outer dispatch first (switch on temp_v0 1..11 with mask assignments via var_v1_2, then switch(arg1) with 6 cases plus default) and get frame size to 0x60 before touching the per-case bodies. Use compile_and_diff with the full source, not partial patches.",
   "by": "api-claude-haiku-5-5-20",
@@ -32354,14 +32346,6 @@
   "score_after": 14038
  },
  {
-  "function": "func_8030E8CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Draft notes: a 2180-byte per-frame update that first calls func_80223FC4(0, flag) for 11 flag bits (func_8030F364(arg0, flag) on hit), then a float-driven branch ladder on arg1 (thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14), calling func_802D0154, func_802E7838, func_803021B8 and func_8030DD50, and finally four func_80318D84 calls at arg0+0x80/0x720/0xDC0/0x1460. The draft uses uninitialised spC8/spCC/spD0 (these should be parameters or locals loaded from the stack, check the assembly) and mixes f64 with f32 comparisons (the 5.0 compare is likely an f32 compare). Next step: read the prologue of the target assembly to fix the spXX locals and the float constants, compile once, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797355.283447,
-  "score_before": 12696,
-  "score_after": 12696
- },
- {
   "function": "setupFighterPanelSprites",
   "text": "[Released without compiling it once; notes not checked by a compile.] Probed the saved best under ido-5.3 (try_compiler): score 6742, not exact; the target frame is 0x60 bytes (sp54 array + locals) while ours is 0xd0, so the local array/temps are declared far too large. Target has a 2-level switch on func_80318784(...) result (cases 1..4,10,11 set var_v1_2, else jump-table on arg1 with cases 0..5), and per-case loops over D_80348B50 bytes (offsets 0x2F/0x37/0x3F/0x47 bitmasks mapping to 0x17..0x1B). Next step: shrink sp54 to the 6-entry size the target uses (check the frame: addiu $sp,$sp,-0x60), remove the extra temporaries, then compile once and read the first stack-offset mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -41551,14 +41535,6 @@
   "created_at": 1796822244.427192,
   "score_before": 14038,
   "score_after": 14038
- },
- {
-  "function": "func_8030E8CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released at the end of my context budget. The draft is a 2180-byte per-frame update in unit code_802EB090. Its structure looks right: 11 calls to func_80223FC4(0, flag) each followed by func_8030F364(arg0, flag) on hit; then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14. The draft's problems are the arguments: spC8/spCC/spD0 are used as coordinates without being set, the `M2C_PTR_FROM_F32` and `M2C_BITS_F32` helpers are not real C, and f64 vs f32 comparisons are mixed (`(f64) arg1 <= 5.0`). Next step: remove the m2c helpers, declare the coordinates as f32 parameters or locals, make every literal an f32 (use `f`), then compile once and read the first mismatch in the flag-call prologue.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822257.349702,
-  "score_before": 12696,
-  "score_after": 12696
  },
  {
   "function": "setupFighterPanelSprites",
@@ -53128,15 +53104,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
  },
  {
-  "function": "func_8030E8CC",
-  "text": "Not attempted in depth; session context budget is nearly used. 2180-byte per-frame update (target 545 insns, frame 0xD8, s0 = arg0 saved). Compiled only a stub (ignore score). Saved draft (score 12696 / saved 11814) has the structure: 11 calls func_80223FC4(0, flag) each followed by func_8030F364(arg0, flag) on hit; then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14 calling func_802D0154, func_802E7838, func_8030DD50, func_803021B8; ends with four func_80318D84 calls. Next step: write the full control flow from the target asm, starting with the prologue (sw s0 at 0x20, arg spills at 0xDC/0xE0) and the 11 flag tests.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849632.2798998,
-  "score_before": 12696,
-  "score_after": 12696,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
- },
- {
   "function": "setupFighterPanelSprites",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; session context nearly used. Target is 526 insns, frame 0x60, args a0 (saved at 0x60($sp)) and a1 (0x64($sp)), with a switch on arg1 (cases 0..5) and a switch on func_80318784(func_802AEDD4(D_8032AA74,1)) returning 1..17. Only a stub was compiled (score 52380, ignore it). The saved draft (saved 5882; the ido-5.3 probe gives 6887) has the right switch structure: case 12..17 chain, case 1..11 block_8/block_9, then a per-case loop over D_80348B50 bit flags writing sp54[] labels and calling func_802344F4. Next step: rebuild the two switches from the target asm with their jump tables, then match the prologue spills (a0 at 0x60, a1 at 0x64).",
   "by": "api-claude-haiku-5-5-20",
@@ -58111,14 +58078,6 @@
   "score_after": 14038
  },
  {
-  "function": "func_8030E8CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The current C (rev 1c025ef40271c33a8f84) is the m2c draft of a 2180-byte per-frame update. Its structure looks right: 11 calls func_80223FC4(0, flag), each followed by func_8030F364(arg0, flag) on a hit; then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14. Problems: the draft is not compilable as written (`M2C_PTR_FROM_F32` used on f32 values, `(M2C_UNK *)0x78` casts for the func_802D0154 angle args, spC8/spCC/spD0 read before being set, `M2C_FIELD(arg0, s8 *, 0x1BAC) = 1` type mismatch). The target frame is 0xD8 with s0 = arg0 saved. Next step: replace the M2C_PTR_FROM_F32 and float-as-pointer tricks with plain f32 locals, make spC8/spCC/spD0 real f32 parameters or locals, compile once, then check the frame and the first ladder branch in the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866102.7534149,
-  "score_before": 11814,
-  "score_after": 11814
- },
- {
   "function": "setupFighterPanelSprites",
   "text": "Not matched. Session effort was low, so I made only one attempt: a skeletal rewrite that failed to compile because I dropped the M2C_FIELD macro from the header. Nothing was measured against the target. The m2c draft in the candidate is a reasonable control-flow starting point, but it has not been compiled cleanly with its macros and still needs its structure checked against the 526-insn target. Structure from the draft: switch(temp_v0) over 1..17 with cases 12..17 jumping into the switch(arg1) cases, and loop_0 over D_80348B6D with six flag tests writing sp54[]. Next step: recompile the saved draft unchanged to get a baseline diff, then fix the switch(temp_v0) jump-table shape (the goto cases) against the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -62509,14 +62468,6 @@
   "created_at": 1796877205.525358,
   "score_before": 14038,
   "score_after": 14038
- },
- {
-  "function": "func_8030E8CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. The current C (rev 1c025ef40271c33a8f84) is an m2c draft of a 2180-byte per-frame update (target 545 insns, frame 0xD8, s0 = arg0 saved). The structure is: 11 calls func_80223FC4(0, flag), each followed by func_8030F364(arg0, flag) on a hit; then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14. The draft has bad casts such as `(M2C_UNK *)0x78` and M2C_PTR_FROM_F32 hacks, and the sp/spC8 locals are not properly typed. Next step: replace the M2C_PTR_FROM_F32 and (M2C_UNK *)0x78 casts with real f32 and pointer arguments, then compile once to find the frame mismatch (target 0xD8).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877216.493417,
-  "score_before": 11814,
-  "score_after": 11814
  },
  {
   "function": "setupFighterPanelSprites",
@@ -70789,14 +70740,6 @@
   "score_after": 13758
  },
  {
-  "function": "func_8030E8CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Current candidate (rev 1c025ef40271c33a8f84, saved 11814) is the m2c draft of a 2180-byte per-frame update (target 545 insns, frame 0xD8, s0 = arg0 saved). Structure looks right: 11 calls func_80223FC4(0, flag) each followed by func_8030F364 on a hit, then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14. Known issues: the draft uses uninitialised spC8/spCC/spD0 (they should be arg-derived locals), the M2C_PTR_FROM_F32 / (M2C_UNK *)0x78 casts are placeholders, and the trailing func_80318D84 calls take spC8/spCC/spD0 without being set. Next step: compile once after fixing those placeholders, then read the first mismatch in the float ladder.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013716.359804,
-  "score_before": 11814,
-  "score_after": 11814
- },
- {
   "function": "drawShockwaveRing",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Start from get_candidate(base=\"saved_best\") (score 34844), not the draft in the brief. Current draft does not build: D_8034822C is used as a bare address (0x8034822C) while declared char[], D_8034348C is undeclared in the call, and `var_s7_2 != &sp1A8` is an unacceptable operand. The arg0_in = 0 / arg0 = arg0_in lines are bogus; arg0 is the real a0 struct pointer, so the 0x58/0x60/0x64 loads must come from it. Target frame is 0x2b0 vs candidate 0x130. Next step: restore arg0 as the parameter, fix the frame by declaring the big spN arrays at the target's offsets, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -76823,14 +76766,6 @@
   "score_after": 13758
  },
  {
-  "function": "func_8030E8CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session (low effort budget); releasing the stale claim so it is not stuck. Saved best stays 11814 at rev 1c025ef40271c33a8f84 (m2c draft, 2180-byte per-frame update, target 545 insns, frame 0xD8, s0 = arg0 saved). Structure: 11 calls func_80223FC4(0, flag), each followed by func_8030F364(arg0, flag) on a hit; then a float ladder on arg1 using D_803469BC/C0/C4 with func_802D0154 calls. Next step: compile the saved draft once with compile_and_diff, then fix the frame size and the float-ladder register order before trying local repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034144.066658,
-  "score_before": 11814,
-  "score_after": 11814
- },
- {
   "function": "drawShockwaveRing",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget); releasing so the claim is not stuck. Saved best is 34485 under ido-5.3 (or 34844 under the function's own profile) at rev 1a63ffaf0c970d15f28a. The brief's draft does not build: D_8034822C is used as a bare address, D_8034348C is undeclared in one call, and `var_s7_2 != &sp1A8` is an invalid operand. The draft also has a bogus `arg0_in = 0; arg0 = arg0_in;` prologue, so the struct loads come out as 0($zero)-based. Frame is 0x130 in the candidate vs 0x2b0 in the target. Next step: start from get_candidate(base=\"saved_best\") and fix the arg0 declaration so it is a real pointer parameter, then compile once to check the frame size before touching the loop body.",
   "by": "api-claude-haiku-5-5-20",
@@ -80186,14 +80121,6 @@
   "score_after": 13758
  },
  {
-  "function": "func_8030E8CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved 11814 m2c draft still has structural problems to fix before any score is meaningful: the trailing func_80318D84 calls read uninitialized spC8/spCC/spD0 (should probably be the f32 args saved from arg1/arg2 or a struct-derived position), sp74/sp70 handling and the float ladder constants need checking against the asm, and the M2C macros/type casts (M2C_PTR_FROM_F32, (M2C_UNK *)0x78 passed as pointers) should be replaced by real prototypes. Next step: get_assembly(focus=\"body\") to check the 0x14 pointer chase and the float ladder, rewrite the 11 func_80223FC4/func_8030F364 pairs as a helper-free sequence, then compile_and_diff once with the rewritten source.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041857.988841,
-  "score_before": 11814,
-  "score_after": 11814
- },
- {
   "function": "drawShockwaveRing",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). The brief draft is a large m2c mess: D_8034822C and D_8034348C are used without proper extern declarations, the inner loops mix do{}while(0) wrappers, and the loop condition compares a pointer to &sp1A8 with a bad operand. Saved best is 34485 (ido-5.3) / 34844 (own profile) at rev 1a63ffaf0c970d15f28a. Next step: start from get_candidate(base=\"saved_best\"), declare the two data symbols as f32/char arrays with correct addresses, replace the do{}while(0) wrappers with plain statements, and fix the loop condition to compare u32 addresses; then compile once under the function's own profile.",
   "by": "api-claude-haiku-5-5-20",
@@ -81054,14 +80981,6 @@
   "created_at": 1797043490.105982,
   "score_before": 13758,
   "score_after": 13758
- },
- {
-  "function": "func_8030E8CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session allowance nearly used. Saved m2c draft (11814) has structural problems: the trailing func_80318D84 calls read uninitialised spC8/spCC/spD0 (probably should be the position args derived from arg0/arg1); sp74/sp70 handling and the float ladder constants are unverified; the M2C_UNK-typed sp98/sp3C need proper struct types (sp98 is a Mtx-like 4x4 float block passed to func_802D0154/func_8022A0D0). Target: 545 insns, frame 0xD8, s0 = arg0 saved, 11 calls to func_80223FC4(0, flag) each followed by func_8030F364(arg0, flag) on a hit. Next step: write the 11-flag block as a table-free sequence, fix the uninitialised position args from the target loads, then compile once and check the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043503.7720718,
-  "score_before": 11814,
-  "score_after": 11814
  },
  {
   "function": "updateVehicleWeaponFx",
@@ -100820,15 +100739,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
  },
  {
-  "function": "func_8030E8CC",
-  "text": "Not matched. The m2c draft compiles with its M2C header and reaches 78.3% (11814). Remaining issues: (1) frame size 0xd8 vs 0xb0 and spill offsets; (2) the first vtable call takes &sp98 (target addiu 0x98) and copy_matrix takes sp3C; (3) the trailing func_80318D84 calls read uninitialised spC8/spCC/spD0, which the target loads from the stack (lwc1 0xdc($sp) x3), so those are probably f32 locals filled from arg1/arg2 or a struct; (4) the m2c_fbits macro needs a real float-to-int-bits form (M2C_PTR_FROM_F32) that the linker can resolve; the warning says m2c_fbits is an unknown symbol. Next step: fix the frame size and the spill layout (see handoff), then the trailing calls, then registers.\ncompile_and_diff of the saved m2c draft with the M2C header kept (4 compiles, no improvement)\nCompiles now. Score 11814 (78.3% match). Target 545 insns, mine 566. Frame 0xd8 in target vs 0xb0 here; s0 spill at 0x20 vs 0x28; sp98 is at 0x98 in target vs 0xa0 here. Target has a 0x98 local block passed as the first arg to the vtable call.",
-  "by": "claude-haiku-61",
-  "created_at": 1797290049.737477,
-  "score_before": 12696,
-  "score_after": 11814,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
- },
- {
   "function": "initCraftObject",
   "text": "Compiled a compact rewrite (rev 230245ea98727d384be1, score 17575, worse than saved best 8785). Restored saved_best 4ab926b325893a469f04 as the handoff candidate. Findings from the diff: (1) func_8021B838(handle, X) takes f32 as its second argument. The target loads 2.0 as 0x40000000 (lui $a1,0x4000) and 0.0 as `move $a1,$zero`, so write 2.0f and 0.0f, not 2 and 0. (2) The linker reports the data for D_8033EF7C differs from ROM (ROM looks like a table of pointers 0x80286xxx-style, not floats). Check that data region boundary before tuning code. (3) The `func_802FD4xx(temp, n)` calls take integer or float args that differ per case: it is worth fixing the arg types per call. Next step: restore saved_best, fix item 1 and the func_8021B838 float args, then recompile and check the data-region warning.",
   "by": "claude-haiku-61",
@@ -108369,15 +108279,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
  },
  {
-  "function": "func_8030E8CC",
-  "text": "Not matched. Measured this session: the saved m2c draft (1c025ef40271c33a8f84, 11814) is the start to use. My stripped-down rewrite (44c7df19b5df25dc1864, 37192) was a stub that dropped most of the control flow, so ignore it. Remaining problems in the saved draft: (1) frame 0xd8 in the target vs 0xc0 in my test, with spills sw $s0 at 0x20 and sw $a1/$a2 at 0xdc/0xe0; the saved draft has the wrong frame layout; (2) the first vtable call takes &sp98 (addiu 0x98), and copy_matrix takes sp3C; (3) the trailing func_80318D84 calls read uninitialised spC8/spCC/spD0, which the target loads from the stack (lwc1 0xdc($sp) x15); (4) the float ladder and the sp74/sp70 handling are unverified. Next step: rebuild the target's full control flow from get_assembly (about 545 instructions, with 24 jal func_802D0154 and 12 lw $a0,0x14($s0)) keeping the saved draft's branches, then fix the frame size and spill offsets before tuning registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797392663.507525,
-  "score_before": 11814,
-  "score_after": 11814,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
- },
- {
   "function": "initCraftObject",
   "text": "Not matched. Best measured score 8785 (82.9%), at revision fe5c8c456ecae095de24 (the 0.0f change at the first func_8021B838(M2C_FIELD(arg0,s32*,0x414),0) call). Findings: (1) The integer-literal call func_8021B838(temp_v0_2, 2) still emits `lui $a1,0x4000` (2.0f) because the prototype in this draft declares the second parameter as f32, so the literal 2 is converted to float. The target emits `addiu $a1,$zero,2`, so the prototype's second parameter must be an integer type (s32) for this call. Fix the prototype, not the literal. Same caveat for the func_8021B838 calls with 0: the target's `move $a1,$zero` is the integer form of zero, so check whether they should be s32 as well. This corrects the earlier note that said 2.0f was right; it is not. (2) Remaining diff: the switch arms load the f32 constants D_8033EFCC.. with `lwc1 $f0,%lo(D_8033EFCC)($at)` (x8) and `mfc1 $a2,$f0` (x4) in the target, where ours reloads through `addiu $v1` and uses `move $a2,$zero`. (3) Linker data D_8033EF7C differs over 0x8033EF7F-0x8033EFBC (ROM 80 28 e6 1c..., ours 80 28 e6 14...), so the switch's pointer table / case order is off. Next step: change the func_8021B838(temp_v0_2, ...) prototype to s32 second arg and recompile, then check the D_8033EF7C data diff before editing the switch arms.",
   "by": "claude-haiku-61",
@@ -112876,15 +112777,6 @@
   "created_at": 1797407711.500972,
   "score_before": 13307,
   "score_after": 13307
- },
- {
-  "function": "func_8030E8CC",
-  "text": "Not matched. Measured this session: the saved m2c-derived source (revision 2868cf2e6ceffe94973c, score 11337, 545 target vs 570 own insns) has frame 0xf0 against the target's 0xd8, and the target spills a1/a2 at 0xdc/0xe0 and s0 at 0x20. Sizing sp98 as s32[16] (Mtx-sized) made the frame 0x110 with the same score, so sp98 is not the frame-size driver; revision 7c886e029c2cb181f689 is not better. Ruled out: sp98 array length alone. Next step: fix the frame first. Derive the local-block layout from the target's `addiu $a1,$sp,0x98` (sp98 at 0x98) and `addiu $a1,$sp,0x3c` (second local at 0x3c), then remove locals until the frame is 0xd8. Also the m2c draft's trailing func_80318D84 calls read uninitialised spC8/spCC/spD0; those need real sources before arithmetic is tuned.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407762.43664,
-  "score_before": 11814,
-  "score_after": 11337,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
  },
  {
   "function": "initCraftObject",
@@ -134056,5 +133948,113 @@
   "score_before": 9284,
   "score_after": 9284,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:345a0057a1c789871c9ae2906310b5374eea0e532e6b5d503069c9c4eadf83e6"
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has a broken declaration (uninitialised spC8/spCC/spD0 used as float coordinates) and mixed f64/f32 comparisons. Next step: fix the argument types, then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659261.160366,
+  "score_before": 12696,
+  "score_after": 12696
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Draft notes: a 2180-byte per-frame update that first calls func_80223FC4(0, flag) for 11 flag bits (func_8030F364(arg0, flag) on hit), then a float-driven branch ladder on arg1 (thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14), calling func_802D0154, func_802E7838, func_803021B8 and func_8030DD50, and finally four func_80318D84 calls at arg0+0x80/0x720/0xDC0/0x1460. The draft uses uninitialised spC8/spCC/spD0 (these should be parameters or locals loaded from the stack, check the assembly) and mixes f64 with f32 comparisons (the 5.0 compare is likely an f32 compare). Next step: read the prologue of the target assembly to fix the spXX locals and the float constants, compile once, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797355.283447,
+  "score_before": 12696,
+  "score_after": 12696
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released at the end of my context budget. The draft is a 2180-byte per-frame update in unit code_802EB090. Its structure looks right: 11 calls to func_80223FC4(0, flag) each followed by func_8030F364(arg0, flag) on hit; then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14. The draft's problems are the arguments: spC8/spCC/spD0 are used as coordinates without being set, the `M2C_PTR_FROM_F32` and `M2C_BITS_F32` helpers are not real C, and f64 vs f32 comparisons are mixed (`(f64) arg1 <= 5.0`). Next step: remove the m2c helpers, declare the coordinates as f32 parameters or locals, make every literal an f32 (use `f`), then compile once and read the first mismatch in the flag-call prologue.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822257.349702,
+  "score_before": 12696,
+  "score_after": 12696
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "Not attempted in depth; session context budget is nearly used. 2180-byte per-frame update (target 545 insns, frame 0xD8, s0 = arg0 saved). Compiled only a stub (ignore score). Saved draft (score 12696 / saved 11814) has the structure: 11 calls func_80223FC4(0, flag) each followed by func_8030F364(arg0, flag) on hit; then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14 calling func_802D0154, func_802E7838, func_8030DD50, func_803021B8; ends with four func_80318D84 calls. Next step: write the full control flow from the target asm, starting with the prologue (sw s0 at 0x20, arg spills at 0xDC/0xE0) and the 11 flag tests.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849632.2798998,
+  "score_before": 12696,
+  "score_after": 12696,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The current C (rev 1c025ef40271c33a8f84) is the m2c draft of a 2180-byte per-frame update. Its structure looks right: 11 calls func_80223FC4(0, flag), each followed by func_8030F364(arg0, flag) on a hit; then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14. Problems: the draft is not compilable as written (`M2C_PTR_FROM_F32` used on f32 values, `(M2C_UNK *)0x78` casts for the func_802D0154 angle args, spC8/spCC/spD0 read before being set, `M2C_FIELD(arg0, s8 *, 0x1BAC) = 1` type mismatch). The target frame is 0xD8 with s0 = arg0 saved. Next step: replace the M2C_PTR_FROM_F32 and float-as-pointer tricks with plain f32 locals, make spC8/spCC/spD0 real f32 parameters or locals, compile once, then check the frame and the first ladder branch in the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866102.7534149,
+  "score_before": 11814,
+  "score_after": 11814
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. The current C (rev 1c025ef40271c33a8f84) is an m2c draft of a 2180-byte per-frame update (target 545 insns, frame 0xD8, s0 = arg0 saved). The structure is: 11 calls func_80223FC4(0, flag), each followed by func_8030F364(arg0, flag) on a hit; then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14. The draft has bad casts such as `(M2C_UNK *)0x78` and M2C_PTR_FROM_F32 hacks, and the sp/spC8 locals are not properly typed. Next step: replace the M2C_PTR_FROM_F32 and (M2C_UNK *)0x78 casts with real f32 and pointer arguments, then compile once to find the frame mismatch (target 0xD8).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877216.493417,
+  "score_before": 11814,
+  "score_after": 11814
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Current candidate (rev 1c025ef40271c33a8f84, saved 11814) is the m2c draft of a 2180-byte per-frame update (target 545 insns, frame 0xD8, s0 = arg0 saved). Structure looks right: 11 calls func_80223FC4(0, flag) each followed by func_8030F364 on a hit, then a float ladder on arg1 with thresholds 9, 10, 11, 11.25, 12, 12.5, 13.5, 14. Known issues: the draft uses uninitialised spC8/spCC/spD0 (they should be arg-derived locals), the M2C_PTR_FROM_F32 / (M2C_UNK *)0x78 casts are placeholders, and the trailing func_80318D84 calls take spC8/spCC/spD0 without being set. Next step: compile once after fixing those placeholders, then read the first mismatch in the float ladder.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013716.359804,
+  "score_before": 11814,
+  "score_after": 11814
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session (low effort budget); releasing the stale claim so it is not stuck. Saved best stays 11814 at rev 1c025ef40271c33a8f84 (m2c draft, 2180-byte per-frame update, target 545 insns, frame 0xD8, s0 = arg0 saved). Structure: 11 calls func_80223FC4(0, flag), each followed by func_8030F364(arg0, flag) on a hit; then a float ladder on arg1 using D_803469BC/C0/C4 with func_802D0154 calls. Next step: compile the saved draft once with compile_and_diff, then fix the frame size and the float-ladder register order before trying local repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034144.066658,
+  "score_before": 11814,
+  "score_after": 11814
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved 11814 m2c draft still has structural problems to fix before any score is meaningful: the trailing func_80318D84 calls read uninitialized spC8/spCC/spD0 (should probably be the f32 args saved from arg1/arg2 or a struct-derived position), sp74/sp70 handling and the float ladder constants need checking against the asm, and the M2C macros/type casts (M2C_PTR_FROM_F32, (M2C_UNK *)0x78 passed as pointers) should be replaced by real prototypes. Next step: get_assembly(focus=\"body\") to check the 0x14 pointer chase and the float ladder, rewrite the 11 func_80223FC4/func_8030F364 pairs as a helper-free sequence, then compile_and_diff once with the rewritten source.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041857.988841,
+  "score_before": 11814,
+  "score_after": 11814
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session allowance nearly used. Saved m2c draft (11814) has structural problems: the trailing func_80318D84 calls read uninitialised spC8/spCC/spD0 (probably should be the position args derived from arg0/arg1); sp74/sp70 handling and the float ladder constants are unverified; the M2C_UNK-typed sp98/sp3C need proper struct types (sp98 is a Mtx-like 4x4 float block passed to func_802D0154/func_8022A0D0). Target: 545 insns, frame 0xD8, s0 = arg0 saved, 11 calls to func_80223FC4(0, flag) each followed by func_8030F364(arg0, flag) on a hit. Next step: write the 11-flag block as a table-free sequence, fix the uninitialised position args from the target loads, then compile once and check the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043503.7720718,
+  "score_before": 11814,
+  "score_after": 11814
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "Not matched. The m2c draft compiles with its M2C header and reaches 78.3% (11814). Remaining issues: (1) frame size 0xd8 vs 0xb0 and spill offsets; (2) the first vtable call takes &sp98 (target addiu 0x98) and copy_matrix takes sp3C; (3) the trailing func_80318D84 calls read uninitialised spC8/spCC/spD0, which the target loads from the stack (lwc1 0xdc($sp) x3), so those are probably f32 locals filled from arg1/arg2 or a struct; (4) the m2c_fbits macro needs a real float-to-int-bits form (M2C_PTR_FROM_F32) that the linker can resolve; the warning says m2c_fbits is an unknown symbol. Next step: fix the frame size and the spill layout (see handoff), then the trailing calls, then registers.\ncompile_and_diff of the saved m2c draft with the M2C header kept (4 compiles, no improvement)\nCompiles now. Score 11814 (78.3% match). Target 545 insns, mine 566. Frame 0xd8 in target vs 0xb0 here; s0 spill at 0x20 vs 0x28; sp98 is at 0x98 in target vs 0xa0 here. Target has a 0x98 local block passed as the first arg to the vtable call.",
+  "by": "claude-haiku-61",
+  "created_at": 1797290049.737477,
+  "score_before": 12696,
+  "score_after": 11814,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "Not matched. Measured this session: the saved m2c draft (1c025ef40271c33a8f84, 11814) is the start to use. My stripped-down rewrite (44c7df19b5df25dc1864, 37192) was a stub that dropped most of the control flow, so ignore it. Remaining problems in the saved draft: (1) frame 0xd8 in the target vs 0xc0 in my test, with spills sw $s0 at 0x20 and sw $a1/$a2 at 0xdc/0xe0; the saved draft has the wrong frame layout; (2) the first vtable call takes &sp98 (addiu 0x98), and copy_matrix takes sp3C; (3) the trailing func_80318D84 calls read uninitialised spC8/spCC/spD0, which the target loads from the stack (lwc1 0xdc($sp) x15); (4) the float ladder and the sp74/sp70 handling are unverified. Next step: rebuild the target's full control flow from get_assembly (about 545 instructions, with 24 jal func_802D0154 and 12 lw $a0,0x14($s0)) keeping the saved draft's branches, then fix the frame size and spill offsets before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797392663.507525,
+  "score_before": 11814,
+  "score_after": 11814,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
+ },
+ {
+  "function": "func_8030E8CC",
+  "text": "Not matched. Measured this session: the saved m2c-derived source (revision 2868cf2e6ceffe94973c, score 11337, 545 target vs 570 own insns) has frame 0xf0 against the target's 0xd8, and the target spills a1/a2 at 0xdc/0xe0 and s0 at 0x20. Sizing sp98 as s32[16] (Mtx-sized) made the frame 0x110 with the same score, so sp98 is not the frame-size driver; revision 7c886e029c2cb181f689 is not better. Ruled out: sp98 array length alone. Next step: fix the frame first. Derive the local-block layout from the target's `addiu $a1,$sp,0x98` (sp98 at 0x98) and `addiu $a1,$sp,0x3c` (second local at 0x3c), then remove locals until the frame is 0xd8. Also the m2c draft's trailing func_80318D84 calls read uninitialised spC8/spCC/spD0; those need real sources before arithmetic is tuned.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407762.43664,
+  "score_before": 11814,
+  "score_after": 11337,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:748141d7a1e0630a93ea798e2c91887aa76b26097cb69dcf2d352839b8c4ed9b"
  }
 ]
