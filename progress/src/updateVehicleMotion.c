@@ -6,7 +6,7 @@ f32 getSubObjectF32(void *);
 f32 getObjFloat98(void *);
 void setObjPosition(void *, f32, f32, f32);
 void setVehicleVelocity(void *, f32);
-void func_802E07A0(void *, s32, s32);
+void updateEnemyAi(void *, s32, s32);
 extern f32 D_80343CD0;
 extern f32 D_80343CD4;
 
@@ -43,7 +43,7 @@ extern f32 D_80343CD4;
         F(arg0, f32, 0x5CC) = 800.0f;
     }
     if (F(arg0, u8, 0x24) == 0 && F(arg0, f32, 0xA8) > 0.0f && F(arg0, f32, 0x4C) > 0.0f) {
-        func_802E07A0(arg0, arg1, arg2);
+        updateEnemyAi(arg0, arg1, arg2);
     }
     if (F(arg0, s32, 0x40) == 0) {
         temp = F(arg0, f32, 0x5CC) - F(arg0, f32, 0xAC);

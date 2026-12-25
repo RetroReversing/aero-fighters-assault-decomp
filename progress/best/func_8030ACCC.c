@@ -1,5 +1,5 @@
 typedef struct { s32 score; u8 name[3]; u8 b7; } Rec;
-typedef struct { u16 f0; s32 f4; s32 f8[3]; u8 f14[3][3]; u8 f1D[3]; s16 f20[3]; Rec rec[4];
+typedef struct { u16 f0; s32 f4; s32 f8[3]; u8 f14[3][3]; u8 f1D[3]; u16 f20[3]; Rec r0; Rec r1; Rec r2; Rec r3;
  u8 f48,f49,f4A,f4B,f4C,f4D,f4E,f4F,f50,f51; u16 f52; s32 f54; f32 f58; u8 f5C,f5D,f5E,f5F,f60,f61,f62,f63,f64,f65,f66,f67,f68,f69,f6A,f6B,f6C; } Menu;
 typedef struct { s32 k0,k1,k2,k3,k4,k5,k6,k7,k8,k9,k10,k11,k12; } Keys;
 #define T1 D_8032AA94
@@ -9,16 +9,18 @@ typedef struct { s32 k0,k1,k2,k3,k4,k5,k6,k7,k8,k9,k10,k11,k12; } Keys;
 Menu G;
 u8 sb[0x200];
 extern u8 gCraftSideFlag;
-Keys T1; Keys T2;
+s32 D_8032AA90 = 0;
+Keys T1 = { 0x8, 0x4, 0x2, 0x1, 0x2000, 0x8000, 0x4000, 0x10, 0x800, 0x400, 0x200, 0x100, 0x20 };
+Keys T2 = { 0x8, 0x4, 0x2, 0x1, 0x2000, 0x8000, 0x4000, 0x10, 0x800, 0x400, 0x200, 0x100, 0x20 };
 s32 eepromFileRead(void *, s32, s32);
 s32 resetMenuCursorState(void);
 s32 setMenuCursorDefaults(void);
 void initPadButtonMasks(void *);
 void func_8030BFA0(s32);
 s32 func_8030ACCC(s32 arg0) {
-u8 *p; u8 (*nm)[3]; u8 *od; s16 *sh; s32 *q; s32 j; s32 i; s32 sum; s32 tmp;
-eepromFileRead(sb, 0, 0x200); p = sb; sum = 0; for (j = 0; j < 0xFE; j++) { sum += sb[j]; } sum = sum & 0xFF; 
-if (p[0xFC] != 0x6C || p[0xFD] != 0x68 || (u8)sum != p[0xFE]) {
+u8 *p; s32 j; s32 i; u8 chk; s32 sum; s32 tmp;
+eepromFileRead(sb, 0, 0x200); p = sb; sum = 0; for (j = 0; j < 0xFE; j++) { sum += sb[j]; } sum = sum & 0xFF; chk = sum; 
+if (p[0xFC] != 0x6C || p[0xFD] != 0x68 || chk != p[0xFE]) {
 resetMenuCursorState();
 setMenuCursorDefaults();
 G.f67 = 0; G.f68 = 0; G.f69 = 0; G.f6A = 0; G.f6B = 0;
@@ -27,42 +29,49 @@ initPadButtonMasks(&T2);
 func_8030BFA0(0);
 return 0;
 }
-q = G.f8; nm = G.f14; od = G.f1D; sh = G.f20; q[0] = 0; q[1] = 0; q[2] = 0;
-for (i = 0; i < 3; i++) { q[i] = p[i * 4 + 0]; q[i] <<= 8; q[i] |= p[i * 4 + 1]; q[i] <<= 8; q[i] |= p[i * 4 + 2]; q[i] <<= 8; q[i] |= p[i * 4 + 3]; }
-for (i = 0; i < 3; i++) { nm[i][0] = sb[i * 3 + 12]; nm[i][1] = sb[i * 3 + 13]; nm[i][2] = sb[i * 3 + 14]; }
-for (i = 0; i < 3; i++) { od[i] = sb[i + 0x15]; }
-G.rec[0].score = p[24];
-G.rec[0].score <<= 8;
-G.rec[0].score |= p[25];
-G.rec[0].score <<= 8;
-G.rec[0].score |= p[26];
-G.rec[0].score <<= 8;
-G.rec[0].score |= p[27];
-G.rec[0].b7 = p[28];
-G.rec[1].score = p[29];
-G.rec[1].score <<= 8;
-G.rec[1].score |= p[30];
-G.rec[1].score <<= 8;
-G.rec[1].score |= p[31];
-G.rec[1].score <<= 8;
-G.rec[1].score |= p[32];
-G.rec[1].b7 = p[33];
-G.rec[2].score = p[34];
-G.rec[2].score <<= 8;
-G.rec[2].score |= p[35];
-G.rec[2].score <<= 8;
-G.rec[2].score |= p[36];
-G.rec[2].score <<= 8;
-G.rec[2].score |= p[37];
-G.rec[2].b7 = p[38];
-G.rec[3].score = p[39];
-G.rec[3].score <<= 8;
-G.rec[3].score |= p[40];
-G.rec[3].score <<= 8;
-G.rec[3].score |= p[41];
-G.rec[3].score <<= 8;
-G.rec[3].score |= p[42];
-G.rec[3].b7 = p[43];
+G.f8[0] = 0; G.f8[1] = 0; G.f8[2] = 0;
+for (i = 0; i < 3; i++) { G.f8[i] = p[i * 4 + 0];
+G.f8[i] <<= 8;
+G.f8[i] |= p[i * 4 + 1];
+G.f8[i] <<= 8;
+G.f8[i] |= p[i * 4 + 2];
+G.f8[i] <<= 8;
+G.f8[i] |= p[i * 4 + 3];
+}
+for (i = 0; i < 3; i++) { G.f14[i][0] = sb[i * 3 + 12]; G.f14[i][1] = sb[i * 3 + 13]; G.f14[i][2] = sb[i * 3 + 14]; }
+for (i = 0; i < 3; i++) { G.f1D[i] = sb[i + 0x15]; }
+G.r0.score = p[24];
+G.r0.score <<= 8;
+G.r0.score |= p[25];
+G.r0.score <<= 8;
+G.r0.score |= p[26];
+G.r0.score <<= 8;
+G.r0.score |= p[27];
+G.r0.b7 = p[28];
+G.r1.score = p[29];
+G.r1.score <<= 8;
+G.r1.score |= p[30];
+G.r1.score <<= 8;
+G.r1.score |= p[31];
+G.r1.score <<= 8;
+G.r1.score |= p[32];
+G.r1.b7 = p[33];
+G.r2.score = p[34];
+G.r2.score <<= 8;
+G.r2.score |= p[35];
+G.r2.score <<= 8;
+G.r2.score |= p[36];
+G.r2.score <<= 8;
+G.r2.score |= p[37];
+G.r2.b7 = p[38];
+G.r3.score = p[39];
+G.r3.score <<= 8;
+G.r3.score |= p[40];
+G.r3.score <<= 8;
+G.r3.score |= p[41];
+G.r3.score <<= 8;
+G.r3.score |= p[42];
+G.r3.b7 = p[43];
 G.f48 = p[44];
 G.f4A = p[45];
 G.f4B = p[46];
@@ -319,22 +328,22 @@ G.f6C = 11;
 break;
 }
 for (i = 0; i < 3; i++) {
-sh[i] = sb[i * 2 + 189];
-sh[i] <<= 8;
-sh[i] |= sb[i * 2 + 190];
+G.f20[i] = sb[i * 2 + 189];
+G.f20[i] <<= 8;
+G.f20[i] |= sb[i * 2 + 190];
 }
-G.rec[0].name[0] = p[191];
-G.rec[0].name[1] = p[192];
-G.rec[0].name[2] = p[193];
-G.rec[1].name[0] = p[194];
-G.rec[1].name[1] = p[195];
-G.rec[1].name[2] = p[196];
-G.rec[2].name[0] = p[197];
-G.rec[2].name[1] = p[198];
-G.rec[2].name[2] = p[199];
-G.rec[3].name[0] = p[200];
-G.rec[3].name[1] = p[201];
-G.rec[3].name[2] = p[202];
+G.r0.name[0] = p[191];
+G.r0.name[1] = p[192];
+G.r0.name[2] = p[193];
+G.r1.name[0] = p[194];
+G.r1.name[1] = p[195];
+G.r1.name[2] = p[196];
+G.r2.name[0] = p[197];
+G.r2.name[1] = p[198];
+G.r2.name[2] = p[199];
+G.r3.name[0] = p[200];
+G.r3.name[1] = p[201];
+G.r3.name[2] = p[202];
 G.f4C = p[203];
 G.f4D = p[204];
 G.f49 = p[205];

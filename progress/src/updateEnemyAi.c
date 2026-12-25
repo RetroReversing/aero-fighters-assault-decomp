@@ -95,42 +95,42 @@ extern VehMgr *gVehicleManager;
     mgr = this->pD8 = (expr); \
     setVehicleWordDC(this->pD8, this);
 
-void func_802E07A0(Obj *this, f32 arg1, s32 arg2) {
-    s32 i;
+/* Per-frame enemy AI: picks a target (aircraft, player or base) when the old one is lost, then runs the current AI state and updates gun aim. */ void updateEnemyAi(Obj *this, f32 dt, s32 aiParam) {
+    s32 idx;
     s32 j;
-    s32 found;
+    s32 hasTarget;
     VehMgr *mgr;
-    void *prev;
+    void *prevTarget;
     f32 p1;
-    f32 c;
-    f32 b;
-    f32 a;
+    f32 angle;
+    f32 aspect;
+    f32 distance;
     f32 bestHp;
     f32 p3;
     f32 p4;
-    f32 d;
-    f32 best;
+    f32 score;
+    f32 bestScore;
     f32 dist;
     f32 bestDist;
     f32 hp;
 
-    found = 0;
+    hasTarget = 0;
     this->pE0 = 0;
     if (this->b5F8 && this->b24 == 0 && this->f4C > 0.0f) {
         func_802DF5EC();
     } else if (this->wF4 != 0) {
-        found = 1;
+        hasTarget = 1;
     } else {
         if (this->pDC != NULL && getApproxActorDistance(this, this->pDC) < 500.0f &&
             calcTargetAspect(this, this->pDC) > 2.9670610427856445f) {
-            found = 1;
+            hasTarget = 1;
 mgr = this->pE0 = this->pDC; setAnimSetIfChanged(this->pE0, this);
         }
         if (this->w14 == 2) {
             if (getObjWord14(getObjectSlot(gVehicleManager, 1)) == 3)
                 if (getApproxActorDistance(this, getObjectSlot(gVehicleManager, 1)) < 500.0f &&
                 calcTargetAspect(this, getObjectSlot(gVehicleManager, 1)) > 2.9670610427856445f) {
-                found = 1;
+                hasTarget = 1;
                 this->pE0 = getObjectSlot(gVehicleManager, 1);
                 tryQueueSpeakerSixthSentence(this);
             }
@@ -138,7 +138,7 @@ mgr = this->pE0 = this->pDC; setAnimSetIfChanged(this->pE0, this);
             if (getObjWord14(getObjectSlot(gVehicleManager, 1)) == 4)
                 if (getApproxActorDistance(this, getObjectSlot(gVehicleManager, 1)) < 500.0f &&
                 calcTargetAspect(this, getObjectSlot(gVehicleManager, 1)) > 2.9670610427856445f) {
-                found = 1;
+                hasTarget = 1;
                 this->pE0 = getObjectSlot(gVehicleManager, 1);
                 tryQueueSpeakerSixthSentence(this);
             }
@@ -150,14 +150,14 @@ mgr = this->pE0 = this->pDC; setAnimSetIfChanged(this->pE0, this);
         this->b5FA = 0;
     }
     if (!this->b5F8 || !this->b5FA || this->w28 == 0) {
-        if (found && this->w28 != 0) {
+        if (hasTarget && this->w28 != 0) {
             this->w29C = 4;
         } else if (this->w18 == 0xE || this->w18 == 0xF || this->w18 == 0x10 || this->w18 == 0x11) {
             this->w29C = 6;
             mgr = this->pD8 = (0, gVehicleManager->player);
-        } else if (this->f7C8 < arg1 ||
+        } else if (this->f7C8 < dt ||
                    ((this->w29C == 0 || this->w29C == 5 || this->w29C == 6) && this->pD8 == NULL)) {
-            this->f7C8 = arg1 + 5.0f + this->f7CC;
+            this->f7C8 = dt + 5.0f + this->f7CC;
             switch (this->w28) {
             case 0:
                 this->w29C = 1;
@@ -171,27 +171,27 @@ mgr = this->pE0 = this->pDC; setAnimSetIfChanged(this->pE0, this);
                 this->w29C = 5;
                 break;
             case 3:
-                prev = this->pD8;
-                best = 10.0f;
+                prevTarget = this->pD8;
+                bestScore = 10.0f;
                 this->w29C = 6;
                 if (this->pD8 == NULL) {
                     this->w29C = 3;
                     this->pE4 = this->pD4;
                     if (this->w14 == 2) {
-                        for (i = 0; i < MGR->countA; i++) {
-                            if (MGR->listA[i] != NULL && getVehicleActive(MGR->listA[i])) {
+                        for (idx = 0; idx < MGR->countA; idx++) {
+                            if (MGR->listA[idx] != NULL && getVehicleActive(MGR->listA[idx])) {
                                 if (this->w18 != 0xE && this->w18 != 0xF && this->w18 != 0x10) {
-                                    if (vehicleGetRange(this, (0, MGR->listA[i]), this->pD4) < 1000.0f &&
-                                        getStatCurrent(MGR->listA[i]) > 0.0f &&
-                                        getObjWordDC(MGR->listA[i]) == 0 &&
-                                        getObjWordD8(MGR->listA[i]) == this->pD4) {
-                                        a = actorDistanceToObject(this, (0, MGR->listA[i]));
-                                        b = calcTargetAspect(this, (0, MGR->listA[i]));
-                                        c = calcTargetAngle(this, (0, MGR->listA[i]), this->pD4);
-                                        d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
-                                        if (d < best) {
-                                            TAKE(MGR->listA[i])
-                                            best = d;
+                                    if (vehicleGetRange(this, (0, MGR->listA[idx]), this->pD4) < 1000.0f &&
+                                        getStatCurrent(MGR->listA[idx]) > 0.0f &&
+                                        getObjWordDC(MGR->listA[idx]) == 0 &&
+                                        getObjWordD8(MGR->listA[idx]) == this->pD4) {
+                                        distance = actorDistanceToObject(this, (0, MGR->listA[idx]));
+                                        aspect = calcTargetAspect(this, (0, MGR->listA[idx]));
+                                        angle = calcTargetAngle(this, (0, MGR->listA[idx]), this->pD4);
+                                        score = SQ(distance / 3.1415927f + aspect / 3.1415927f) + SQ(angle / 3.1415927f);
+                                        if (score < bestScore) {
+                                            TAKE(MGR->listA[idx])
+                                            bestScore = score;
                                         }
                                     }
                                 }
@@ -200,30 +200,30 @@ mgr = this->pE0 = this->pDC; setAnimSetIfChanged(this->pE0, this);
                         if (getObjWord14(PLAYER) == 3) {
                             if (vehicleGetRange(this, (0, gVehicleManager->player), this->pD4) < 1000.0f &&
                                 getStatCurrent(PLAYER) > 0.0f && getObjWordDC(PLAYER) == 0) {
-                                a = actorDistanceToObject(this, (0, gVehicleManager->player));
-                                b = calcTargetAspect(this, (0, gVehicleManager->player));
-                                c = calcTargetAngle(this, (0, gVehicleManager->player), this->pD4);
-                                d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
-                                if (d < best) {
+                                distance = actorDistanceToObject(this, (0, gVehicleManager->player));
+                                aspect = calcTargetAspect(this, (0, gVehicleManager->player));
+                                angle = calcTargetAngle(this, (0, gVehicleManager->player), this->pD4);
+                                score = SQ(distance / 3.1415927f + aspect / 3.1415927f) + SQ(angle / 3.1415927f);
+                                if (score < bestScore) {
                                     TAKE((0, gVehicleManager->player))
-best = d;
+bestScore = score;
                                 }
                             }
                         }
                     } else if (this->w14 == 1) {
-                        for (i = 0; i < MGR->countB; i++) {
-                            if (MGR->listB[i] != NULL && getVehicleActive(MGR->listB[i])) {
-                                if (vehicleGetRange(this, (0, MGR->listB[i]), this->pD4) < 1000.0f &&
-                                    getStatCurrent(MGR->listB[i]) > 0.0f &&
-                                    getObjWordDC(MGR->listB[i]) == 0 &&
-                                    getObjWordD8(MGR->listB[i]) == this->pD4) {
-                                    a = actorDistanceToObject(this, (0, MGR->listB[i]));
-                                    b = calcTargetAspect(this, (0, MGR->listB[i]));
-                                    c = calcTargetAngle(this, (0, MGR->listB[i]), this->pD4);
-                                    d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
-                                    if (d < best) {
-                                        TAKE(MGR->listB[i])
-                                        best = d;
+                        for (idx = 0; idx < MGR->countB; idx++) {
+                            if (MGR->listB[idx] != NULL && getVehicleActive(MGR->listB[idx])) {
+                                if (vehicleGetRange(this, (0, MGR->listB[idx]), this->pD4) < 1000.0f &&
+                                    getStatCurrent(MGR->listB[idx]) > 0.0f &&
+                                    getObjWordDC(MGR->listB[idx]) == 0 &&
+                                    getObjWordD8(MGR->listB[idx]) == this->pD4) {
+                                    distance = actorDistanceToObject(this, (0, MGR->listB[idx]));
+                                    aspect = calcTargetAspect(this, (0, MGR->listB[idx]));
+                                    angle = calcTargetAngle(this, (0, MGR->listB[idx]), this->pD4);
+                                    score = SQ(distance / 3.1415927f + aspect / 3.1415927f) + SQ(angle / 3.1415927f);
+                                    if (score < bestScore) {
+                                        TAKE(MGR->listB[idx])
+                                        bestScore = score;
                                     }
                                 }
                             }
@@ -231,20 +231,20 @@ best = d;
                         if (getObjWord14(PLAYER) == 4) {
                             if (vehicleGetRange(this, (0, gVehicleManager->player), this->pD4) < 1000.0f &&
                                 getStatCurrent(PLAYER) > 0.0f && getObjWordDC(PLAYER) == 0) {
-                                a = actorDistanceToObject(this, (0, gVehicleManager->player));
-                                b = calcTargetAspect(this, (0, gVehicleManager->player));
-                                c = calcTargetAngle(this, (0, gVehicleManager->player), this->pD4);
-                                d = SQ(a / 3.1415927f + b / 3.1415927f) + SQ(c / 3.1415927f);
-                                if (d < best) {
+                                distance = actorDistanceToObject(this, (0, gVehicleManager->player));
+                                aspect = calcTargetAspect(this, (0, gVehicleManager->player));
+                                angle = calcTargetAngle(this, (0, gVehicleManager->player), this->pD4);
+                                score = SQ(distance / 3.1415927f + aspect / 3.1415927f) + SQ(angle / 3.1415927f);
+                                if (score < bestScore) {
                                     TAKE((0, gVehicleManager->player))
-best = d;
+bestScore = score;
                                 }
                             }
                         }
                     }
         ;
                 }
-                if (prev != this->pD8) {
+                if (prevTarget != this->pD8) {
                     this->f110 = 0.0f;
                 }
                 break;
@@ -259,15 +259,15 @@ best = d;
                 if (this->pD8 == NULL || getObjField6FBC(MGR) == this->pD8 ||
                     getObjField6F00(MGR) == this->pD8) {
                     if (this->w14 == 2) {
-                        for (i = 0; i < MGR->countA; i++) {
-                            if (MGR->listA[i] != NULL && getVehicleActive(MGR->listA[i]) &&
-                                isVehicleFlagClear(MGR->listA[i])) {
+                        for (idx = 0; idx < MGR->countA; idx++) {
+                            if (MGR->listA[idx] != NULL && getVehicleActive(MGR->listA[idx]) &&
+                                isVehicleFlagClear(MGR->listA[idx])) {
                                 if (this->w18 != 0xE && this->w18 != 0xF && this->w18 != 0x10) {
-                                    if (getObjWordDC(MGR->listA[i]) == 0 &&
-                                        getStatCurrent(MGR->listA[i]) > 0.0f) {
-                                        dist = getApproxActorDistance(this, (0, MGR->listA[i]));
+                                    if (getObjWordDC(MGR->listA[idx]) == 0 &&
+                                        getStatCurrent(MGR->listA[idx]) > 0.0f) {
+                                        dist = getApproxActorDistance(this, (0, MGR->listA[idx]));
                                         if (dist < bestDist) {
-                                            TAKE4(MGR->listA[i])
+                                            TAKE4(MGR->listA[idx])
                                             bestDist = dist;
                                         }
                                     }
@@ -281,14 +281,14 @@ best = d;
                         }
         ;
                     } else if (this->w14 == 1) {
-                        for (i = 0; i < MGR->countB; i++) {
-                            if (MGR->listB[i] != NULL && getVehicleActive(MGR->listB[i]) &&
-                                isVehicleFlagClear(MGR->listB[i])) {
-                                if (getObjWordDC(MGR->listB[i]) == 0 &&
-                                    getStatCurrent(MGR->listB[i]) > 0.0f) {
-                                    dist = getApproxActorDistance(this, (0, MGR->listB[i]));
+                        for (idx = 0; idx < MGR->countB; idx++) {
+                            if (MGR->listB[idx] != NULL && getVehicleActive(MGR->listB[idx]) &&
+                                isVehicleFlagClear(MGR->listB[idx])) {
+                                if (getObjWordDC(MGR->listB[idx]) == 0 &&
+                                    getStatCurrent(MGR->listB[idx]) > 0.0f) {
+                                    dist = getApproxActorDistance(this, (0, MGR->listB[idx]));
                                     if (dist < bestDist) {
-                                        TAKE4(MGR->listB[i])
+                                        TAKE4(MGR->listB[idx])
                                         bestDist = dist;
                                     }
                                 }
@@ -317,7 +317,7 @@ best = d;
                     }
         ;
                 }
-                if (prev != this->pD8) {
+                if (prevTarget != this->pD8) {
                     this->f110 = 0.0f;
                 }
                 break;
@@ -347,14 +347,14 @@ best = d;
                     this->pD8 = NULL;
                 }
                 if (this->w14 == 2) {
-                    for (i = 0; i < MGR->countB; i++) {
-                        if (MGR->listB[i] != NULL && getVehicleActive(MGR->listB[i]) &&
-                            getObjWordDC(MGR->listB[i]) != 0 &&
-                            getStatCurrent(MGR->listB[i]) > 0.0f &&
-                            getObjWordDC(getObjWordDC(MGR->listB[i])) == 0) {
-                            hp = getStatCurrent(MGR->listB[i]);
+                    for (idx = 0; idx < MGR->countB; idx++) {
+                        if (MGR->listB[idx] != NULL && getVehicleActive(MGR->listB[idx]) &&
+                            getObjWordDC(MGR->listB[idx]) != 0 &&
+                            getStatCurrent(MGR->listB[idx]) > 0.0f &&
+                            getObjWordDC(getObjWordDC(MGR->listB[idx])) == 0) {
+                            hp = getStatCurrent(MGR->listB[idx]);
                             if (hp < bestHp) {
-                                TAKE(getObjWordDC(MGR->listB[i]))
+                                TAKE(getObjWordDC(MGR->listB[idx]))
                                 bestHp = hp;
                             }
                         }
@@ -364,14 +364,14 @@ best = d;
                         TAKE(getObjWordDC(PLAYER))
                     }
                 } else if (this->w14 == 1) {
-                    for (i = 0; i < MGR->countA; i++) {
-                        if (MGR->listA[i] != NULL && getVehicleActive(MGR->listA[i]) &&
-                            getObjWordDC(MGR->listA[i]) != 0 &&
-                            getStatCurrent(MGR->listA[i]) > 0.0f &&
-                            getObjWordDC(getObjWordDC(MGR->listA[i])) == 0) {
-                            hp = getStatCurrent(MGR->listA[i]);
+                    for (idx = 0; idx < MGR->countA; idx++) {
+                        if (MGR->listA[idx] != NULL && getVehicleActive(MGR->listA[idx]) &&
+                            getObjWordDC(MGR->listA[idx]) != 0 &&
+                            getStatCurrent(MGR->listA[idx]) > 0.0f &&
+                            getObjWordDC(getObjWordDC(MGR->listA[idx])) == 0) {
+                            hp = getStatCurrent(MGR->listA[idx]);
                             if (hp < bestHp) {
-                                TAKE(getObjWordDC(MGR->listA[i]))
+                                TAKE(getObjWordDC(MGR->listA[idx]))
                                 bestHp = hp;
                             }
                         }
@@ -399,47 +399,47 @@ best = d;
         }
         switch (this->w29C) {
         case 1:
-            updateEnemyPathFollow(this, arg1, arg2);
+            updateEnemyPathFollow(this, dt, aiParam);
             break;
         case 7:
             if (this->pD8 != NULL) {
-                updateTargetLock(this, arg1, arg2);
+                updateTargetLock(this, dt, aiParam);
             }
             break;
         case 3:
             if (getVehicleActive(this->pE4)) {
-                updateSwayTarget(this, arg1, arg2);
+                updateSwayTarget(this, dt, aiParam);
             } else if (this->pD4 != NULL && getVehicleActive(this->pD4)) {
                 this->pE4 = this->pD4;
-                updateSwayTarget(this, arg1, arg2);
+                updateSwayTarget(this, dt, aiParam);
             }
             break;
         case 4:
-            updateEnemyTargeting(this, arg1, arg2);
+            updateEnemyTargeting(this, dt, aiParam);
             break;
         case 5:
             if (this->pD8 != NULL) {
-                steerEnemyTowardTarget(this, arg1, arg2);
+                steerEnemyTowardTarget(this, dt, aiParam);
             }
             break;
         case 6:
             if (this->pD8 != NULL) {
-                updateEnemyAimAndFire(this, arg1, arg2);
+                updateEnemyAimAndFire(this, dt, aiParam);
             }
             break;
         }
         if (sGameMode != 0x20) {
             if (getVehicleActive(PLAYER)) {
-                updateFireBaseAim(this, arg1, arg2, (0, gVehicleManager->player), &this->aimPlayer);
+                updateFireBaseAim(this, dt, aiParam, (0, gVehicleManager->player), &this->aimPlayer);
             }
             for (j = 0; j < MGR->countB; j++) {
                 if (MGR->listB[j] != NULL && getVehicleActive(MGR->listB[j])) {
-                    updateFireBaseAim(this, arg1, arg2, (0, MGR->listB[j]), &this->aimB[j]);
+                    updateFireBaseAim(this, dt, aiParam, (0, MGR->listB[j]), &this->aimB[j]);
                 }
             }
             for (j = 0; j < MGR->countA; j++) {
                 if (MGR->listA[j] != NULL && getVehicleActive(MGR->listA[j])) {
-                    updateFireBaseAim(this, arg1, arg2, (0, MGR->listA[j]), &this->aimA[j]);
+                    updateFireBaseAim(this, dt, aiParam, (0, MGR->listA[j]), &this->aimA[j]);
                 }
             }
         }
