@@ -13375,14 +13375,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
  },
  {
-  "function": "func_802D0CD8",
-  "text": "Not attempted in earnest: my one compile was a placeholder (no function defined, so no score). The machine draft does not compile as is: `math_mtx4Identity(&sp198, 0x1F4)` and `math_mtx4Identity(&sp110)` mismatch the prototype, `unset_f0` is read uninitialised, and many sp locals (sp1E8..sp1E0 read before written) are used as call-argument addresses. Needs a clean rewrite from the assembly with the stack layout measured first (get_assembly + frame size). Next step: fix the prototypes/locals so the draft compiles, then check the frame size (addiu sp) before matching register allocation.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659835.940306,
-  "score_before": 15985,
-  "score_after": 15985
- },
- {
   "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Draft compiles with undefined-symbol errors: D_80328D34, D_80328D70, D_80328D90 are not declared as extern char arrays in the header (they are declared but the compiler reports them undefined in the function's scope; check the extern list). Structure is a switch over 29 cases (0..28) with a loop reading bitstream via func_8022B5E0; many unset_t3/unset_f16 locals read uninitialised (need removing). Not attempted beyond one compile. Next step: fix undefined data references, remove unset_* locals, then compare the switch jump-table layout. ido-5.3 profile noted as closer (20943 vs 21300) per the saved record.",
   "by": "api-claude-haiku-5-5-20",
@@ -32880,14 +32872,6 @@
   "score_after": 3877
  },
  {
-  "function": "func_802D0CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). The draft does not compile as is: `math_mtx4Identity(&sp198, 0x1F4)` and `math_mtx4Identity(&sp110)` disagree with the prototype (take one arg); `unset_f0` is read uninitialised; `sp1E8..sp1E0` are read before they are written; the `Rec_*` struct casts are noisy. Also `sp337 = 0; if ((sp337 ^ 1) == 0)` is a dead branch the original won't have. Next step: rewrite from the assembly with a clean local set (one arg-address local per callee), fix the math_mtx4Identity calls, and compile once for the frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797587.5464342,
-  "score_before": 12898,
-  "score_after": 12898
- },
- {
   "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). Compile errors: D_80328D34, D_80328D70 and D_80328D90 are used as `char[]` externs but the compiler reports them undefined; declare them in the shared header or pass them as `(char *)` casts. `unset_t3` / `unset_f16` are read uninitialised in case 12 and should be the real temporaries. The 29-case switch is a bitstream reader: each case reads fields with func_8022B5E0(sp9C, n) and advances sp9C. The loop structure (`var_s3 += 0x24`, `var_s3 == var_s6`) is a stride of 0x24 per entry. Next step: fix the externs, compile, then compare the first switch-case prologue to find the first stack/offset mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -42240,14 +42224,6 @@
   "created_at": 1796822471.341397,
   "score_before": 3877,
   "score_after": 3877
- },
- {
-  "function": "func_802D0CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim; releasing for session effort budget. The draft does not compile as is: math_mtx4Identity is called with 2 args and 1 arg in different places (prototype is 1 arg); unset_f0 is read uninitialised; sp1E8..sp1E0 are read before they are written; sp337 is set to 0 then tested as (sp337 ^ 1) == 0, which is a dead branch the target probably does not have; the Rec_* casts are noisy. Next step: write a clean C from the assembly with one struct for arg0 (fields m4, m8, m158, m19C, m1A0, m1A8, m1AC, m1B0, m1B1, m1B4, m1B8, m1BC, m50, m54, m58, m5C, m60), fix the math_mtx4Identity call sites to one argument, and compile once before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822479.4642282,
-  "score_before": 12898,
-  "score_after": 12898
  },
  {
   "function": "loadScriptIntoList",
@@ -54000,14 +53976,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
  },
  {
-  "function": "func_802D0CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget low); releasing unworked so it is not held. Draft known issues from the brief: math_mtx4Identity is called with 1 and 2 args (prototype takes 1); unset_f0 is read before it is set; sp1E8..sp1E0 are read before being written; sp337 is set to 0 and then tested as (sp337 ^ 1) == 0; the Rec_* struct casts are noisy. Next step: fix these compile errors first, then compare the prologue frame size with get_assembly before any register tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849943.5343308,
-  "score_before": 12808,
-  "score_after": 12808
- },
- {
   "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget low); releasing unworked. Compile blockers: D_80328D34, D_80328D70, D_80328D90 are undefined as extern char[] (declare them in the shared header or cast the addresses). unset_t3 and unset_f16 are read uninitialised in case 12 and must be the real temporaries. The ido-5.3 profile trial scored 19609 (vs 19708 under ido-7.1). Next step: fix the compile errors, then work the switch on the record type (cases 0..28) against the target jump table.",
   "by": "api-claude-haiku-5-5-20",
@@ -59093,14 +59061,6 @@
   "score_after": null
  },
  {
-  "function": "func_802D0CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (low effort budget); released unworked. Draft rev 1a410754c8febc8fc7d4 has known compile problems: math_mtx4Identity is called with 1 and 2 args (prototype takes 1), unset_f0 is read before it is set, sp1E8..sp1E0 are read before written, and `sp337 = 0; if ((sp337 ^ 1) == 0)` is a dead test that should be a plain branch. Several Rec_ struct casts (temp_v0 .mAC, .mD8, .m50) need checking against the asm offsets. Next step: fix the math_mtx4Identity arity, compile once, then check the frame (sp1E0..sp1EC, sp2B0, sp2F0) against the target's addiu sp.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866481.259995,
-  "score_before": 12808,
-  "score_after": 12808
- },
- {
   "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; the saved draft (score 19708) is a messy m2c draft, not near a match. Target frame is addiu $sp,-0xb8 vs candidate -0x108, so the locals are far too many. Structure is a parse loop over a 2-entry table (arg0), a call to func_80223B30 with magic 0x53435054, then a switch over 29 cases reading fields via func_8022B5E0(ptr, size). Several draft variables (unset_t3, unset_f16, D_80328D34/D70/D90 extern char[]) are placeholders and need real temps and declarations before it compiles cleanly. Next step: rewrite from the assembly with a small set of locals (sp9C cursor, sp94 value, s3 offset, s6 limit, s1 dest pointer) and check the frame size first, then fix the switch with a jump table.",
   "by": "api-claude-haiku-5-5-20",
@@ -63640,14 +63600,6 @@
   "created_at": 1796877589.9740071,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_802D0CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session effort budget). Draft 1a410754c8febc8fc7d4 has known compile problems: math_mtx4Identity is called with 2 args in two places (sp198, sp84 lines... actually math_mtx4Identity(&sp198, 0x1F4) and math_mtx4Identity(&sp22C) variants; prototype takes 1), unset_f0 is read before it is set, sp1E8..sp1E0 are read before being written (should come from sp320/sp324/sp328 as the draft does), and `sp337 = 0; if ((sp337 ^ 1) == 0)` is a dead test that should compile to a plain branch. Also the switch on (m60 - 30) has cases 0..3 plus default, check the target's jump table. Next step: drop the extra math_mtx4Identity argument, make unset_f0 a real return value of func_802297A8 (its return type is f32), compile once, then review the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877596.78828,
-  "score_before": 12808,
-  "score_after": 12808
  },
  {
   "function": "loadScriptIntoList",
@@ -78067,15 +78019,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
  },
  {
-  "function": "func_802D0CD8",
-  "text": "Not matched. Measured 1a410754c8febc8fc7d4: score 12808 (81.5%), 322 differing rows. The draft compiles now (after a no-op check), but the frame is 0x168 against the target's 0x338: the target's sp+0x2B0/0x2F0/0x320-0x340 region holds several matrices (copy_matrix writes 16 words at sp+0x270, math_mtx4Identity writes 16 words at sp+0x198/0x22C), and the candidate's locals are packed much tighter. Also the target's sp337 flag sits at 0x337 (high offset), while the candidate puts it at 0xAF. Next step: declare the 4x4 matrix locals (sp270, sp2F0, sp198, sp22C, sp110, sp40, sp84, spC8) as f32 [16] arrays in the order of the target so the frame grows to 0x338, and fix the sp337 declaration last. Draft issues still to clean: math_mtx4Identity is called with 2 args in two places (prototype takes 1); unset_f0 is read before it is set; `(sp337 ^ 1) == 0` is a dead test.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034285.767092,
-  "score_before": 15985,
-  "score_after": 12808,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8bbcd0be15aba938ee6de3cf662f7f189d211625831cb859aea969bd1386cc0"
- },
- {
   "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim; session effort budget is low. Reviewed saved m2c draft (rev a0af3729...). It is far from the target: it declares ~40 locals and a 28-case switch over a per-entry record parser, so the frame and register assignment are wrong from the start (target frame addiu $sp,-0xb8, ~722 asm lines). Structure: arg0 is a 2-entry s32* table (sentinel -8 early exit), loop compares arg1 to halfword at +8 of each entry; then func_80223840(func_80234880(arg1,2)) -> func_80223B30(..., 0x53435054 magic) -> func_802F9538 alloc; then a loop over temp_s7 records of 0x24 bytes, each reading a type code via func_8022B5E0 and dispatching a switch with cases 0..28 (default error print D_80328D70). Suggested next step: rebuild from the assembly with a clean hand-written C skeleton (only the parse loop and the first switch case first), instead of tuning the draft; the cases that use multiple var_s1 cursors likely need the explicit do/while forms already in the draft.",
   "by": "api-claude-haiku-5-5-20",
@@ -81499,14 +81442,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d9c0408c9e001b242c416b20ed96dff4821e6851502ce7f1f553ab65fc4dd599"
  },
  {
-  "function": "func_802D0CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on: ending the session on effort budget. No compile done this claim. Start from candidate 1a410754c8febc8fc7d4 (score 12808). Known draft issues from the previous handoff: math_mtx4Identity is called with extra args and the prototype takes one; unset_f0 is read before assignment; frame 0x168 vs target 0x338 (matrix temporaries at sp+0x270, sp+0x198, sp+0x22C need to be laid out as separate locals). Next step: compile the draft once after fixing the math_mtx4Identity calls, then compare the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042014.789672,
-  "score_before": 12808,
-  "score_after": 12808
- },
- {
   "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed, not worked on: ending the session on effort budget, no compile this claim. The target is about 722 asm lines with frame addiu $sp,-0xb8. The saved draft (score 19708) declares too many locals, so the frame is wrong from the start. Next step: write a clean parser for the 2-entry s32* table (the sentinel check on arg0==-8 and the halfword compare at +8), then compile once and fix the frame size before the 28-case switch.",
   "by": "api-claude-haiku-5-5-20",
@@ -82398,14 +82333,6 @@
   "created_at": 1797043577.587538,
   "score_before": 5034,
   "score_after": 5034
- },
- {
-  "function": "func_802D0CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session; no compile on this claim. Start from candidate 1a410754c8febc8fc7d4 (score 12808). Draft problems: math_mtx4Identity is declared with no args but called with 1-2 args (fix the prototype to take (f32 *) or similar); unset_f0 is read before assignment in the m1B0 branch; the m1B0 path writes sp1E8/sp1E4/sp1E0 from sp320/sp324/sp328 that the target keeps at different offsets. Frame 0x168 vs target 0x338: target holds matrices at sp+0x198, sp+0x22C, sp+0x270, sp+0x2B0, sp+0x2F0 and scalars up to 0x330, so the locals are too packed. Next step: give the matrix locals (sp198, sp22C, sp270, sp2B0, sp2F0) their own 0x40-byte array slots in source order and check the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043583.754698,
-  "score_before": 12808,
-  "score_after": 12808
  },
  {
   "function": "drawModelLodParts",
@@ -102612,14 +102539,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
  },
  {
-  "function": "func_802D0CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the candidate needs a redraft before any score means anything. Fix first: math_mtx4Identity takes 1 arg (drop the 0x1F4 / 0x1F4-style second args at the sp198 call); unset_f0 is read before any write (it should come from the func_802297A8 return, only set inside the m1B0 block); sp1E8..sp1E0 read before written; the `sp337 = 0; if ((sp337 ^ 1) == 0)` dead test should become a plain branch. Stack frame and the callee prototypes are unverified. Next step: redraft with m2c after fixing those, then compile the function once to get a real baseline score before any local repairs.",
-  "by": "claude-haiku-61",
-  "created_at": 1797295281.585879,
-  "score_before": 11287,
-  "score_after": 11287
- },
- {
   "function": "loadScriptIntoList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The m2c draft is structurally wrong: it declares about 40 locals and a 28-case switch, so the frame and register assignment are off from the start (target frame addiu $sp,-0xb8, about 722 asm lines). Known problems: unset_t3 and unset_f16 are read before any write; the case 12 and 13 bodies are not straight-line. Next step: rewrite from the assembly as a clean per-entry record parser. arg0 is a 2-entry s32 table, and each entry is walked with a 0x24-byte stride. Check the case jump table in get_assembly before writing the switch. Saved best 19708 (own profile) and 19159 (ido-5.3 -O2) are from the draft and do not reflect the target structure.",
   "by": "claude-haiku-61",
@@ -110301,15 +110220,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
  },
  {
-  "function": "func_802D0CD8",
-  "text": "Compiled once. Current candidate revision fd6e8dcb18b557761586 scores 10518 (84.8%, 669 vs 696 insns). Only edit kept: `math_mtx4Identity(&sp198, 0x1F4);` -> `math_mtx4Identity(&sp198);` (the prototype takes one arg). The main mismatch is structural: the target frame is 0x338 and the candidate's is 0xf0, so the candidate's locals are far too small. The target's big locals (sp1E8..sp1E0 stored from f4 at 0x320, and sp2F0/sp2B0 used as matrix buffers) are not modelled. Also the m1B0 block's argument order differs (target passes &sp22C, then sp1EC). Next step: give the function one large local matrix buffer block (for example Mtx-sized arrays at 0x40, 0x90, 0xa0, 0x2b0, 0x2f0) that reproduces frame 0x338, then recompare the first diff rows (stack offsets at [0] and [4]). Do not tune registers until the frame matches.",
-  "by": "claude-haiku-61",
-  "created_at": 1797393221.805247,
-  "score_before": 12808,
-  "score_after": 10518,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8bbcd0be15aba938ee6de3cf662f7f189d211625831cb859aea969bd1386cc0"
- },
- {
   "function": "loadScriptIntoList",
   "text": "Stopping here on low effort: the draft is structurally wrong (frame -0x108 vs target -0xb8; a 28-case switch over the parser where the target is a clean loop). Linked data D_803445FC differs from the ROM (0x803445FF-0x80344670), so the dispatch table must be checked first. cfe warning 709 at `var_v0_2 = arg0;`. Next step: check the D_803445FC table contents against the ROM, then redraft as one loop with a per-entry struct and compare the frame size before any register work.",
   "by": "claude-haiku-61",
@@ -114958,15 +114868,6 @@
   "score_before": 3243,
   "score_after": 3243,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4076154637f254e4884195e855f5357fce00e4a7f14cfc529663bf56d0528eb3"
- },
- {
-  "function": "func_802D0CD8",
-  "text": "Not matched. Saved best fd6e8dcb18b5 scores 10518 (669 vs 696 insns). My compile of the candidate with `unset_f0 = 0.0f` scored 10743, so I did not keep it. Measured gap is structural: target frame 0x338 (args homed at 0x33c/0x340, sb at 0x337, lwc1 0x320 x16, swc1 0x1e8 x15, addiu a1,sp,0x2f0 x10), candidate frame 0xf0. The candidate's locals are too small, and the callees write 0x40 bytes into sp+0x198 and sp+0x270, so the local buffers need to be sized to match. Next step: redraft the locals from the target stores (find each buffer's base offset: sp2B0, sp2F0, sp270, sp198, sp22C, sp1EC) so that the frame is 0x338, then compile for a measured score before any register work.",
-  "by": "claude-haiku-61",
-  "created_at": 1797408334.228222,
-  "score_before": 10518,
-  "score_after": 10518,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8bbcd0be15aba938ee6de3cf662f7f189d211625831cb859aea969bd1386cc0"
  },
  {
   "function": "loadScriptIntoList",
@@ -133949,14 +133850,6 @@
   "score_after": 0
  },
  {
-  "function": "func_802D0CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: read against the target only. BLOCKED on the compiler profile: 0x802D0EF4 is `addiu $t7,$t6,-0x1E; sltiu $at,$t7,4` and a jump through jtbl_80342AD0, a FOUR-entry table (switch on m60, cases 30..33, default). Every stock IDO front end and -ncc writes a beq chain for four labels; only ido-5.3-tables4 / ido-6.0-tables4 make it, and both run on the Linux compiler runner, which is stopped. Take it when that runs. What the target shows: it is the missile updater (siblings: initMissileObject 0x802D0754, setMissileTarget, setObjState); two 0x40-byte Mat at sp+0x2B0 and sp+0x2F0 (translation row at 0x320/0x324/0x328 is what the draft calls sp320..sp328); other matrices at 0x270, 0x22C, 0x1EC, 0x198, 0x158, 0x110, 0xC8, 0x84, 0x40; three saved floats at 0x1E8/0x1E4/0x1E0 copied from mat 0x2F0's translation and put back into 0x1EC's (0x21C..0x224) after math_mtx4Mult; approxPosDistance returns f32 (times 0.5f into m1A0). Matrices 0x110/0xC8 take the translation of 0x2B0; 0x84/0x40 take x,y of 0x2F0 (0x84's z = 0, 0x40's z = getObjFloat4Copy).",
-  "by": "manual-ea6d0195587a4f5d",
-  "created_at": 1798211033.931542,
-  "score_before": 10518,
-  "score_after": 10518
- },
- {
   "function": "updateDebrisMotion",
   "text": "m2c draft 14350 -> 0 with rules alone (decomp-repair #5893, six new rules). Scaffolding in the matched C: 'z = p->z' at the end of the init block is never read afterwards but gives the inner and outer if a join block each, which keeps p->z in $f0 (1920 without it); the (f32) casts on rollSin/pitchSin keep operand order (715 without); the halfPi local with its cast loads the constant first and fills a frame word (10 without); bobSin is assigned but unused in cases 2 and 3 (the call is real). Member and type names are guesses.",
   "by": "manual-7c9f2dfad7114493",
@@ -134148,5 +134041,112 @@
   "score_before": 10831,
   "score_after": 10781,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:d96e5263df2cb33d9f71ef0bc01dfb5aca26d936d61d4b47c546e0b21d024889"
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "Not attempted in earnest: my one compile was a placeholder (no function defined, so no score). The machine draft does not compile as is: `math_mtx4Identity(&sp198, 0x1F4)` and `math_mtx4Identity(&sp110)` mismatch the prototype, `unset_f0` is read uninitialised, and many sp locals (sp1E8..sp1E0 read before written) are used as call-argument addresses. Needs a clean rewrite from the assembly with the stack layout measured first (get_assembly + frame size). Next step: fix the prototypes/locals so the draft compiles, then check the frame size (addiu sp) before matching register allocation.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659835.940306,
+  "score_before": 15985,
+  "score_after": 15985
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). The draft does not compile as is: `math_mtx4Identity(&sp198, 0x1F4)` and `math_mtx4Identity(&sp110)` disagree with the prototype (take one arg); `unset_f0` is read uninitialised; `sp1E8..sp1E0` are read before they are written; the `Rec_*` struct casts are noisy. Also `sp337 = 0; if ((sp337 ^ 1) == 0)` is a dead branch the original won't have. Next step: rewrite from the assembly with a clean local set (one arg-address local per callee), fix the math_mtx4Identity calls, and compile once for the frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797587.5464342,
+  "score_before": 12898,
+  "score_after": 12898
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this claim; releasing for session effort budget. The draft does not compile as is: math_mtx4Identity is called with 2 args and 1 arg in different places (prototype is 1 arg); unset_f0 is read uninitialised; sp1E8..sp1E0 are read before they are written; sp337 is set to 0 then tested as (sp337 ^ 1) == 0, which is a dead branch the target probably does not have; the Rec_* casts are noisy. Next step: write a clean C from the assembly with one struct for arg0 (fields m4, m8, m158, m19C, m1A0, m1A8, m1AC, m1B0, m1B1, m1B4, m1B8, m1BC, m50, m54, m58, m5C, m60), fix the math_mtx4Identity call sites to one argument, and compile once before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822479.4642282,
+  "score_before": 12898,
+  "score_after": 12898
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session (effort budget low); releasing unworked so it is not held. Draft known issues from the brief: math_mtx4Identity is called with 1 and 2 args (prototype takes 1); unset_f0 is read before it is set; sp1E8..sp1E0 are read before being written; sp337 is set to 0 and then tested as (sp337 ^ 1) == 0; the Rec_* struct casts are noisy. Next step: fix these compile errors first, then compare the prologue frame size with get_assembly before any register tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849943.5343308,
+  "score_before": 12808,
+  "score_after": 12808
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (low effort budget); released unworked. Draft rev 1a410754c8febc8fc7d4 has known compile problems: math_mtx4Identity is called with 1 and 2 args (prototype takes 1), unset_f0 is read before it is set, sp1E8..sp1E0 are read before written, and `sp337 = 0; if ((sp337 ^ 1) == 0)` is a dead test that should be a plain branch. Several Rec_ struct casts (temp_v0 .mAC, .mD8, .m50) need checking against the asm offsets. Next step: fix the math_mtx4Identity arity, compile once, then check the frame (sp1E0..sp1EC, sp2B0, sp2F0) against the target's addiu sp.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866481.259995,
+  "score_before": 12808,
+  "score_after": 12808
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (session effort budget). Draft 1a410754c8febc8fc7d4 has known compile problems: math_mtx4Identity is called with 2 args in two places (sp198, sp84 lines... actually math_mtx4Identity(&sp198, 0x1F4) and math_mtx4Identity(&sp22C) variants; prototype takes 1), unset_f0 is read before it is set, sp1E8..sp1E0 are read before being written (should come from sp320/sp324/sp328 as the draft does), and `sp337 = 0; if ((sp337 ^ 1) == 0)` is a dead test that should compile to a plain branch. Also the switch on (m60 - 30) has cases 0..3 plus default, check the target's jump table. Next step: drop the extra math_mtx4Identity argument, make unset_f0 a real return value of func_802297A8 (its return type is f32), compile once, then review the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877596.78828,
+  "score_before": 12808,
+  "score_after": 12808
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "Not matched. Measured 1a410754c8febc8fc7d4: score 12808 (81.5%), 322 differing rows. The draft compiles now (after a no-op check), but the frame is 0x168 against the target's 0x338: the target's sp+0x2B0/0x2F0/0x320-0x340 region holds several matrices (copy_matrix writes 16 words at sp+0x270, math_mtx4Identity writes 16 words at sp+0x198/0x22C), and the candidate's locals are packed much tighter. Also the target's sp337 flag sits at 0x337 (high offset), while the candidate puts it at 0xAF. Next step: declare the 4x4 matrix locals (sp270, sp2F0, sp198, sp22C, sp110, sp40, sp84, spC8) as f32 [16] arrays in the order of the target so the frame grows to 0x338, and fix the sp337 declaration last. Draft issues still to clean: math_mtx4Identity is called with 2 args in two places (prototype takes 1); unset_f0 is read before it is set; `(sp337 ^ 1) == 0` is a dead test.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034285.767092,
+  "score_before": 15985,
+  "score_after": 12808,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8bbcd0be15aba938ee6de3cf662f7f189d211625831cb859aea969bd1386cc0"
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on: ending the session on effort budget. No compile done this claim. Start from candidate 1a410754c8febc8fc7d4 (score 12808). Known draft issues from the previous handoff: math_mtx4Identity is called with extra args and the prototype takes one; unset_f0 is read before assignment; frame 0x168 vs target 0x338 (matrix temporaries at sp+0x270, sp+0x198, sp+0x22C need to be laid out as separate locals). Next step: compile the draft once after fixing the math_mtx4Identity calls, then compare the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042014.789672,
+  "score_before": 12808,
+  "score_after": 12808
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session; no compile on this claim. Start from candidate 1a410754c8febc8fc7d4 (score 12808). Draft problems: math_mtx4Identity is declared with no args but called with 1-2 args (fix the prototype to take (f32 *) or similar); unset_f0 is read before assignment in the m1B0 branch; the m1B0 path writes sp1E8/sp1E4/sp1E0 from sp320/sp324/sp328 that the target keeps at different offsets. Frame 0x168 vs target 0x338: target holds matrices at sp+0x198, sp+0x22C, sp+0x270, sp+0x2B0, sp+0x2F0 and scalars up to 0x330, so the locals are too packed. Next step: give the matrix locals (sp198, sp22C, sp270, sp2B0, sp2F0) their own 0x40-byte array slots in source order and check the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043583.754698,
+  "score_before": 12808,
+  "score_after": 12808
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the candidate needs a redraft before any score means anything. Fix first: math_mtx4Identity takes 1 arg (drop the 0x1F4 / 0x1F4-style second args at the sp198 call); unset_f0 is read before any write (it should come from the func_802297A8 return, only set inside the m1B0 block); sp1E8..sp1E0 read before written; the `sp337 = 0; if ((sp337 ^ 1) == 0)` dead test should become a plain branch. Stack frame and the callee prototypes are unverified. Next step: redraft with m2c after fixing those, then compile the function once to get a real baseline score before any local repairs.",
+  "by": "claude-haiku-61",
+  "created_at": 1797295281.585879,
+  "score_before": 11287,
+  "score_after": 11287
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "Compiled once. Current candidate revision fd6e8dcb18b557761586 scores 10518 (84.8%, 669 vs 696 insns). Only edit kept: `math_mtx4Identity(&sp198, 0x1F4);` -> `math_mtx4Identity(&sp198);` (the prototype takes one arg). The main mismatch is structural: the target frame is 0x338 and the candidate's is 0xf0, so the candidate's locals are far too small. The target's big locals (sp1E8..sp1E0 stored from f4 at 0x320, and sp2F0/sp2B0 used as matrix buffers) are not modelled. Also the m1B0 block's argument order differs (target passes &sp22C, then sp1EC). Next step: give the function one large local matrix buffer block (for example Mtx-sized arrays at 0x40, 0x90, 0xa0, 0x2b0, 0x2f0) that reproduces frame 0x338, then recompare the first diff rows (stack offsets at [0] and [4]). Do not tune registers until the frame matches.",
+  "by": "claude-haiku-61",
+  "created_at": 1797393221.805247,
+  "score_before": 12808,
+  "score_after": 10518,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8bbcd0be15aba938ee6de3cf662f7f189d211625831cb859aea969bd1386cc0"
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "Not matched. Saved best fd6e8dcb18b5 scores 10518 (669 vs 696 insns). My compile of the candidate with `unset_f0 = 0.0f` scored 10743, so I did not keep it. Measured gap is structural: target frame 0x338 (args homed at 0x33c/0x340, sb at 0x337, lwc1 0x320 x16, swc1 0x1e8 x15, addiu a1,sp,0x2f0 x10), candidate frame 0xf0. The candidate's locals are too small, and the callees write 0x40 bytes into sp+0x198 and sp+0x270, so the local buffers need to be sized to match. Next step: redraft the locals from the target stores (find each buffer's base offset: sp2B0, sp2F0, sp270, sp198, sp22C, sp1EC) so that the frame is 0x338, then compile for a measured score before any register work.",
+  "by": "claude-haiku-61",
+  "created_at": 1797408334.228222,
+  "score_before": 10518,
+  "score_after": 10518,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b8bbcd0be15aba938ee6de3cf662f7f189d211625831cb859aea969bd1386cc0"
+ },
+ {
+  "function": "func_802D0CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: read against the target only. BLOCKED on the compiler profile: 0x802D0EF4 is `addiu $t7,$t6,-0x1E; sltiu $at,$t7,4` and a jump through jtbl_80342AD0, a FOUR-entry table (switch on m60, cases 30..33, default). Every stock IDO front end and -ncc writes a beq chain for four labels; only ido-5.3-tables4 / ido-6.0-tables4 make it, and both run on the Linux compiler runner, which is stopped. Take it when that runs. What the target shows: it is the missile updater (siblings: initMissileObject 0x802D0754, setMissileTarget, setObjState); two 0x40-byte Mat at sp+0x2B0 and sp+0x2F0 (translation row at 0x320/0x324/0x328 is what the draft calls sp320..sp328); other matrices at 0x270, 0x22C, 0x1EC, 0x198, 0x158, 0x110, 0xC8, 0x84, 0x40; three saved floats at 0x1E8/0x1E4/0x1E0 copied from mat 0x2F0's translation and put back into 0x1EC's (0x21C..0x224) after math_mtx4Mult; approxPosDistance returns f32 (times 0.5f into m1A0). Matrices 0x110/0xC8 take the translation of 0x2B0; 0x84/0x40 take x,y of 0x2F0 (0x84's z = 0, 0x40's z = getObjFloat4Copy).",
+  "by": "manual-ea6d0195587a4f5d",
+  "created_at": 1798211033.931542,
+  "score_before": 10518,
+  "score_after": 10518
  }
 ]
