@@ -40,7 +40,7 @@ void updateAimedPartMatrix(Boss *);
 f32 randomUnitFloat(void);
 void *spawnBlastIfClear(u8 *, f32 *);
 
-void func_803147B0(Boss *boss, s32 arg1, s32 arg2, s32 arg3) {
+/* Per-frame update for a boss's spinning, animated and blast-effect parts, selected by its stage and mode. */ void updateBossVisuals(Boss *boss, s32 arg1, s32 arg2, s32 arg3) {
     f32 mtx[16];
     f32 dt;
     f32 x;
