@@ -13201,14 +13201,6 @@
   "score_after": 32580
  },
  {
-  "function": "parseModelCommChunk",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has compile errors, e.g. `(D_80275A2C * 0x30) + D_80275A28` adds an integer to a pointer through an invalid operand, and `temp_s0` is declared as u8* but assigned from a u16*. An older ido-5.3 score of 20267 is recorded, but it is far off. Next step: fix the pointer arithmetic, then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659255.189617,
-  "score_before": 20566,
-  "score_after": 20566
- },
- {
   "function": "func_80219B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has several `goto block_N` labels with dangling bodies, `(&sp54)[var_v1]` indexing into separate locals, and a stray `if (1 == 2)`. Next step: rewrite the draft to plain sequential tests, then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -32726,14 +32718,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
  },
  {
-  "function": "parseModelCommChunk",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. The machine draft is a 1984-byte function that builds OBJ/part/material tables: it calls func_80225424 (a read-from-stream helper taking (dst, &arg0, size)) many times, func_8022B948 (alloc(size, align)) and func_8022B460 (memcpy-like), with a D_80275A28 table of 0x30-byte entries and a 0x10-byte stride per vertex/poly. Draft has compile errors (pointer arithmetic on D_80275A2C, temp_s0 typed u8* vs u16*), so fix the types first (e.g. D_80275A2C as u32 and index via (u8*)D_80275A28 + n*0x30). Next step: fix the compile errors in the draft, compile once, then read the first mismatch in the prologue (sp-stack offsets for the spXX locals).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797334.5266418,
-  "score_before": 14038,
-  "score_after": 14038
- },
- {
   "function": "func_80219B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. Looks like a box-clipping/plane-intersection routine: args are two f32 ranges (min/max on x,y,z-ish pairs), a pointer to 6 f32 bounds in arg6 (offsets 0,4,8 = mins, 0xC,0x10,0x14 = maxes), out-array arg7 (f32 t values) and s16 out-flags arg9 with count returned (0..2, 3 for fully inside). The draft's goto/block_N labels and (&sp54)[var_v1] indexing are artefacts; rewrite as sequential if-blocks with a loop over up to 2 hits (e.g. a 'for each of 6 face tests' with a shared hit counter), keeping the divide-by-zero guard (t = (bound - a)/(b - a), 0 if b==a). Next step: compile a clean rewrite once and read the first mismatch in the prologue (the register-allocated f32 temporaries).",
   "by": "api-claude-haiku-5-5-20",
@@ -42096,14 +42080,6 @@
   "score_before": 15300,
   "score_after": 15300,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
- },
- {
-  "function": "parseModelCommChunk",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released at the end of my context budget. The machine draft is a 1984-byte OBJ/part/material loader. It is not compilable as-is (it uses m2c_bits helpers and mixed M2C_FIELD types, and the sp* locals are a guess). Structure from the draft: three func_80225424(dst, &arg0, size) stream reads (sp8C u16 count, sp92/sp93/sp90 u8), func_8022B948(size, align) allocs, memcpy func_8022B460, then nested loops over parts (stride 0x12 per part, 0x10-byte records) and materials (stride 0x30 table at D_80275A28 with count at +4, float scales from D_80253D38). Next step: first fix the declarations (drop the m2c helpers, use plain u8/u16 struct fields), then compile once and read the first mismatch in the stream-read sequence before the nested loops.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822244.427192,
-  "score_before": 14038,
-  "score_after": 14038
  },
  {
   "function": "func_80219B84",
@@ -53855,15 +53831,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
  },
  {
-  "function": "parseModelCommChunk",
-  "text": "Not attempted in depth; session context budget is nearly used. Compiled only a 3-line stub (score 48793, stub only). Target is a 496-insn OBJ/part/material loader with a 0xF8-byte frame (s3 = sp+0xF8 frame base, args saved at 0xF8($sp)). Draft (m2c) uses undeclared helpers (func_80225424(dst, &arg0, size) = stream read; func_8022B948(size, align) = alloc; func_8022B460 memcpy-like; func_80231C58 is a debug/assert-like call with string args). Next step: write the full control flow from the draft (3 stream reads of u16 count / u8 / u8 / u8, alloc count*0x10, copy, then loop over sp92 entries with nested loops over parts and materials) and match stack layout first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849616.167508,
-  "score_before": 15116,
-  "score_after": 15116,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
- },
- {
   "function": "func_80219B84",
   "text": "Not attempted in depth; session context budget is nearly used. A 2028-byte segment-vs-AABB clip (target 507 insns, frame 0x68, args f32 in f12/f14 and stack). Compiled only a stub (score 50395, ignore). Saved draft (score 16062) keeps the early-out plane chain structure: six tests against box bounds arg6 offsets 0/4/8 (mins) and 0xC/0x10/0x14 (maxes), each setting *arg9 and returning 0, then the in/out cases and the per-plane t = (bound - start)/(end - start) with a zero-divide guard. Next step: build the full control flow from the target asm, starting with the prologue argument spill layout (swc1 f12 at 0x68(sp), sw a3 at 0x74(sp)).",
   "by": "api-claude-haiku-5-5-20",
@@ -58970,14 +58937,6 @@
   "score_after": 15300
  },
  {
-  "function": "parseModelCommChunk",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The current C (rev b31dad5ccaa7fc22c030) is the m2c draft for a 496-instruction OBJ/part/material loader with a 0xF8-byte frame. It does not build as written: stray declarations inside blocks (`u16 *spE8;` inside an if), `goto loop_8` into a block, `(s8 *) (s8 *) temp_s1` casts, a `func_80225424(temp_s0 + 4, &arg0, 1, spEC)` call with 4 args to a 3-arg callee, and an invalid `temp_a0 = (...) * 0x30` char assignment. Helpers: func_80225424(dst, &stream, size) is a stream read; func_8022B948(size, align) is an allocator; func_8022B460 is a memcpy-like; func_80231C58 is a debug/assert-like call with a string. Next step: write the top-level sequence (three u16/u8 stream reads, the allocation of count*0x10, the per-part loop, then the 0x28-byte result struct) as a separate small helper per block, compile one block at a time (e.g. the first 4 stream reads and the alloc) to fix the frame layout before the nested loops.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866076.3846688,
-  "score_before": 14038,
-  "score_after": 14038
- },
- {
   "function": "func_80219B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The current C (rev 26a70d934aaaed952260) is the m2c draft of a segment-vs-AABB clip (2028 bytes, target ~507 instructions, frame 0x68). It has leftover `goto block_NN` into empty labels, nested do{}while(0) wrappers, `(&sp54)[var_v1]` array-of-address tricks, and a dead `if (1 == 2)`. Saved best is 16062 per the handoff, and the draft's early-out plane chain (six tests against box mins at arg6 +0/+4/+8 and maxes at +0xC/+0x10/+0x14, each setting *arg9 and returning 0) is the right shape. Next step: rewrite each of the six slab blocks as a plain if with no goto or empty labels, use one shared lerp expression, compile once, and check that the f32 arguments arrive in f12/f14 as in the target before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -63500,14 +63459,6 @@
   "score_after": 15300
  },
  {
-  "function": "parseModelCommChunk",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. The current C (rev b31dad5ccaa7fc22c030) is an m2c draft for a 496-insn OBJ/part/material loader with a 0xF8-byte frame. It does not build as written: stray declarations inside blocks (`u16 *spE8;` inside an if), `goto loop_8` into a block, `(s8 *) (s8 *) temp_s1` casts, and `func_80225424` called with 4 args. Next step: fix the build errors first (declare helpers func_80225424(void*, void*, s32) and func_8022B948(s32, s32) with proper prototypes; hoist spE8 to the top of the function), compile once, and check the frame size against the target prologue (0xF8).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877205.525358,
-  "score_before": 14038,
-  "score_after": 14038
- },
- {
   "function": "func_80219B84",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. The current C (rev 26a70d934aaaed952260) is an m2c draft of a 2028-byte segment-vs-AABB clip (target ~507 insns, frame 0x68). It has leftover `goto block_NN` into empty labels, nested do{}while(0) wrappers, `(&sp54)[var_v1]` array-of-address tricks, and a dead `if (1 == 2)`. Next step: clean the draft by removing the empty block_NN labels and gotos and the do-while(0) wrappers, keep the six-plane early-out chain and the two-hit output loop, then compile once to find the first frame or register mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -67065,15 +67016,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
  },
  {
-  "function": "parseModelCommChunk",
-  "text": "Not matched. My rewrite (rev 45c9ebec74c9305e015c, score 37249) is a 228-insn stub; target is 496 insns with 0xF8 frame. The rewrite dropped the middle of the loops (material table D_80275A28 lookup with 0x30 entries, flag tests 0x40000/0x08000000, display-list word building with 0xBF000000/0xB8000000 terminator, spF4 + (sp88&0x3FFF)*0x10 + 0x80000000). Saved best is 13758 (historical, from the m2c-derived draft, rev b31dad5ccaa7fc22c030 family). Structure as read from asm: header reads (u16 sp8C, u8 sp92/sp93/sp90) via func_80225424(dst,&arg0,n) which advances arg0; alloc spF4 (sp8C*16, align 8) + copy; spE4 = alloc(sp92*4), spEC = alloc(sp92*8); outer loop over parts (8-byte: +4 count u8, +5 u8, OBJ_NDPARTS assert); element alloc count*0x24; per element reads at +4,+5,+6,+7 (1 byte each), +8 (0x18 bytes), element+0 = alloc(count*0x10,8); inner 16-byte entries; then per-prim loop with sp8A count. Next step: rebuild full control flow from the target asm (get_assembly pages) keeping the m2c draft's structure, then fix stack layout with declaration order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796966107.4935198,
-  "score_before": 15116,
-  "score_after": 15116,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
- },
- {
   "function": "parseCommChunkData",
   "text": "Compiled the m2c draft once (rev c461779ee8e80864e7e2): score 17373, 68% match, 549 target vs 547 insns. Main mismatch is stack layout: target puts spBC/spCE/spCA/spCC at 0xbc/0xce/0xca/0xcc, candidate at 0xd6/0xe6/0xe2/0xe4 (+0x1a shift). This cascades into register and order diffs. Fixing the frame offset is the prerequisite. Likely cause: the big frame is taken up by many u16/pointer locals (spF4..spAC, sp48..sp74, temp_* names); the target's u16 group sits lower, so the locals declared after it (or the pointer locals) need to be reordered or resized to pull the group down 0x1a. Also the m2c draft has several 'Incompatible pointer type' warnings on func_80225424((s8*)...) calls; the callee prototype should take void* or s8* to silence them. Next step: try declaring the spBC..spCC u16 locals after the pointer locals (sp74..sp48, spE0..spF4), or try the ido-5.3 variant noted in the brief (score 15731). Not matched.",
   "by": "api-claude-haiku-5-5-20",
@@ -67090,15 +67032,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
- },
- {
-  "function": "parseModelCommChunk",
-  "text": "Not matched. Target is 496 insns, 0xF8 frame, with 1984-byte extent. Saved-best m2c draft (rev 3e0fefa0ee90c1c89d30, historical 13758) builds only after fixing stray declarations inside blocks; the 'u16 *spE8;' inside an if and goto into a block need cleanup. My rewrite that drops the loops (rev 14ef50a9fd5394f2e4e7, 42741) is a 95-insn stub and does not match the target's structure, so it is not useful as a base. A header-free stub with M2C_FIELD macros undefined (rev a53b10a0b1cb5bc636d8) failed to compile because the macro was not included in my source; include the M2C_DEFINES block. Next step: restore saved_best, fix the block-scope declarations, then rebuild the outer loop (sp98[2] over (u8)sp92 parts, inner loop over M2C_FIELD(sp70,u8*,4) with stride 0x24 structs, material loop at 0x40000 flag against D_80275A28 table with 0x30 entries) and check the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796967038.238013,
-  "score_before": 15116,
-  "score_after": 15116,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
  },
  {
   "function": "initLightPools",
@@ -67124,15 +67057,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8aca0a6a4830511274e453aacda812024b119b2aa5a31be296b2eca3590b9aba"
- },
- {
-  "function": "parseModelCommChunk",
-  "text": "Not matched. Target: 496 insns, 0xF8 frame, 1984-byte extent. Best historical is saved_best 3e0fefa0ee90c1c89d30 (score 13758, m2c draft with stray block-scoped declarations like 'u16 *spE8;' inside an if, and a goto into a loop that needs cleanup). My stub rewrite (rev 5d8a0d966d92e18ab51e, 41680) drops most control flow (150 of 496 insns) and is worse; do not use it. Structure to rebuild: (1) 4 header reads via func_80225424 into sp8C/sp92/sp93/sp90, then func_8022B948 alloc + func_8022B460 copy, arg0 += sp8C*0x10; (2) outer loop over sp92 entries (stride 8) with nested loop over part count at +4 (stride 0x24 allocation) and inner loop over material/primitive counts at +4 (stride 0x10); (3) material table D_80275A28 search (0x30 stride, count at +4, keys at 0x24/0x28/0x2C) with color conversion via D_80253D38; (4) display-list word building with 0xBF000000 / 0xB8000000 terminators and 0x04000000 flag, address spF4 + (sp88&0x3FFF)*0x10 + 0x80000000. Next step: start from saved_best, fix the block-scope declarations, then compare the first mismatch per loop nest; the frame size 0xF8 suggests many more locals than the draft declares.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796967962.371661,
-  "score_before": 15116,
-  "score_after": 15116,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
  },
  {
   "function": "initBootSystem",
@@ -71919,14 +71843,6 @@
   "created_at": 1797013697.918464,
   "score_before": 12211,
   "score_after": 12211
- },
- {
-  "function": "parseModelCommChunk",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). The current candidate is the m2c draft, which does not build as written: the `u16 *spE8;` declaration sits inside an if block, and `goto loop_8` jumps into a loop body. Target: 496 insns, 0xF8 frame, 1984-byte extent. Saved best 13758 (rev 3e0fefa0ee90c1c89d30). Next step: hoist all declarations to function top, replace the goto with a while loop over the material table, then compile once and read the first mismatch in the frame layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013711.5121138,
-  "score_before": 13758,
-  "score_after": 13758
  },
  {
   "function": "func_8030E8CC",
@@ -78038,14 +77954,6 @@
   "score_after": 12211
  },
  {
-  "function": "parseModelCommChunk",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used; no compile). The current candidate does not build as written: the `u16 *spE8;` declaration sits inside an if block, and `goto loop_8` jumps into a loop body. Target: 496 insns, 0xF8 frame, 1984-byte extent. Saved best 13758 (rev 3e0fefa0ee90c1c89d30, m2c draft). Next step: hoist all block-scoped declarations to function top, replace the goto loop_8 with a plain while loop over gMaterialTable entries, then compile once and read the first mismatch. The stub rewrite (rev 5d8a0d966d92e18ab51e, 41680) dropped most control flow and should not be reused.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034122.954327,
-  "score_before": 13758,
-  "score_after": 13758
- },
- {
   "function": "func_8030E8CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session (low effort budget); releasing the stale claim so it is not stuck. Saved best stays 11814 at rev 1c025ef40271c33a8f84 (m2c draft, 2180-byte per-frame update, target 545 insns, frame 0xD8, s0 = arg0 saved). Structure: 11 calls func_80223FC4(0, flag), each followed by func_8030F364(arg0, flag) on a hit; then a float ladder on arg1 using D_803469BC/C0/C4 with func_802D0154 calls. Next step: compile the saved draft once with compile_and_diff, then fix the frame size and the float-ladder register order before trying local repairs.",
   "by": "api-claude-haiku-5-5-20",
@@ -81483,14 +81391,6 @@
   "score_after": 12211
  },
  {
-  "function": "parseModelCommChunk",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved m2c draft does not build: `u16 *spE8;` is declared inside an if block, `goto loop_8` jumps into a loop body, and there are M2C_FIELD/M2C_BITS macros and `(s8 *) (s8 *)` residue. Target: 496 insns, 0xF8 frame, 1984-byte extent. Next step: hoist all declarations to the function top, replace the goto loop with a plain for loop over gMaterialTable entries, drop the M2C macros for direct struct/pointer casts, then compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041829.1428218,
-  "score_before": 13758,
-  "score_after": 13758
- },
- {
   "function": "func_8030E8CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved 11814 m2c draft still has structural problems to fix before any score is meaningful: the trailing func_80318D84 calls read uninitialized spC8/spCC/spD0 (should probably be the f32 args saved from arg1/arg2 or a struct-derived position), sp74/sp70 handling and the float ladder constants need checking against the asm, and the M2C macros/type casts (M2C_PTR_FROM_F32, (M2C_UNK *)0x78 passed as pointers) should be replaced by real prototypes. Next step: get_assembly(focus=\"body\") to check the 0x14 pointer chase and the float ladder, rewrite the 11 func_80223FC4/func_8030F364 pairs as a helper-free sequence, then compile_and_diff once with the rewritten source.",
   "by": "api-claude-haiku-5-5-20",
@@ -82407,14 +82307,6 @@
   "created_at": 1797043478.575666,
   "score_before": 12211,
   "score_after": 12211
- },
- {
-  "function": "parseModelCommChunk",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session allowance nearly used. Current m2c draft does not build: `u16 *spE8;` is declared inside an if block; `goto loop_8` jumps into a loop body; M2C_FIELD / (s8 *)(s8 *) residue; `temp_a0` is a char used for an index (should be s32). Next step: hoist all declarations to the function top, replace the goto loop over gMaterialTable with a plain for loop (count at gMaterialTable+4, entries 0x30 bytes), then compile once. Target: 496 insns, 0xF8 frame, 1984-byte extent.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043490.105982,
-  "score_before": 13758,
-  "score_after": 13758
  },
  {
   "function": "func_8030E8CC",
@@ -102474,15 +102366,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
  },
  {
-  "function": "parseModelCommChunk",
-  "text": "Cannot get closer this session: the stub is 42741 (worse than saved best 13307) and a faithful body needs a full rewrite of ~500 instructions with nested loops, a 0xF8 frame and a material-table search. Restore saved_best (13307) and rebuild control flow from the target assembly before tuning. Next step: hoist all locals of the saved draft to the top and compile once to get the frame size right.",
-  "by": "claude-haiku-61",
-  "created_at": 1797289890.416935,
-  "score_before": 15116,
-  "score_after": 15116,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
- },
- {
   "function": "func_80219B84",
   "text": "Not solved. Saved best 16062 at rev 26a70d934aaaed952260 (m2c draft, 507-insn target, frame 0x68). A clean rewrite I tried (rev ca0bfad2b044f69d4bf4, score 51086) emits only 127 of 507 instructions: it has the box-min/max tests and early-out returns but not the plane-clip loop. Stub is far worse, so do not start from it. Next step: restore the saved best (get_candidate base=saved_best) and rebuild the missing control flow (the four t-parameter edge blocks, each with a zero-divisor guard) from the target assembly before touching registers or stack offsets.\nclean rewrite with only the bounding-box early-outs and the inside test (127 of 507 insns emitted)\nscore 51086, worse than saved best 16062; frame 0x38 instead of 0x68",
   "by": "claude-haiku-61",
@@ -110207,15 +110090,6 @@
   "score_after": 14795
  },
  {
-  "function": "parseModelCommChunk",
-  "text": "claude-haiku-61: Releasing now, and not spending the remaining compiles. The candidate c73e79768adaad51b36e compiles (score 13461; saved best 13307 is a different source). Fixed so far: hoisted spE8, goto loop_8 replaced with a while loop, local M2C_FIELD define. It cannot get closer this session because the material-loop struct cursors in the draft are inconsistent (var_s5 advances by 8 while the poly records use stride 0x10), so the structure needs to be rebuilt from the assembly, not tuned. Frame is 0x110 vs target 0xf8, shifting every sp-relative offset.\ncompiled the hoisted, goto-free draft; measured frame and stack offsets\nscore 13461, frame 0x110 vs target 0xf8, first mismatch is the frame size",
-  "by": "claude-haiku-61",
-  "created_at": 1797392616.9568121,
-  "score_before": 15116,
-  "score_after": 13461,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
- },
- {
   "function": "func_80219B84",
   "text": "claude-haiku-61: Compiled the saved best (rev 26a70d934aaaed952260, rechecked score 20497; historical 16062). Frame is 0xe8 vs target 0x68, and arg spills land at 0xf4/0xe8 instead of 0x74/0x68, so every stack offset differs. The draft still has goto block_N labels and do-while(0) wrappers, and the plane-clip order does not match the target. Not closable this session: needs a rebuild of the clip body from get_assembly. Current patched candidate 5533c8330d1641f0100b (only int->s32 on sp60) scores the same.\ncompiled saved best and one type-only patch; no change in score\nrechecked score 20497; frame 0xe8 vs target 0x68; arg spill slots wrong",
   "by": "claude-haiku-61",
@@ -114883,14 +114757,6 @@
   "score_before": 15300,
   "score_after": 15300,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
- },
- {
-  "function": "parseModelCommChunk",
-  "text": "claude-haiku-61: Cannot get closer in this session. Saved best 13307 compiles; its frame is 0x110 against the target's 0xf8, and the first mismatch is at the stack offsets (line 29 and the sp93 slot). A quick trim of the temp/temp2 locals broke the build (they are still used), so do not repeat that edit. The draft needs a full rewrite of about 500 instructions: nested loops over per-part records (0x24 stride, inner 0x10 stride), and a material-table search that appends to gMaterialTable (0x30 stride). Loop cursors are inconsistent (var_s5 advances by 8, part pointers by 18 halfwords). Next step: start from get_candidate(base=\"saved_best\"), keep all locals, and adjust only the frame size (sp98/sp93/sp92 slots) with one compile before touching the loops.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407711.500972,
-  "score_before": 13307,
-  "score_after": 13307
  },
  {
   "function": "func_80219B84",
@@ -134038,5 +133904,139 @@
   "created_at": 1798208336.060148,
   "score_before": 17921,
   "score_after": 17921
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has compile errors, e.g. `(D_80275A2C * 0x30) + D_80275A28` adds an integer to a pointer through an invalid operand, and `temp_s0` is declared as u8* but assigned from a u16*. An older ido-5.3 score of 20267 is recorded, but it is far off. Next step: fix the pointer arithmetic, then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659255.189617,
+  "score_before": 20566,
+  "score_after": 20566
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. The machine draft is a 1984-byte function that builds OBJ/part/material tables: it calls func_80225424 (a read-from-stream helper taking (dst, &arg0, size)) many times, func_8022B948 (alloc(size, align)) and func_8022B460 (memcpy-like), with a D_80275A28 table of 0x30-byte entries and a 0x10-byte stride per vertex/poly. Draft has compile errors (pointer arithmetic on D_80275A2C, temp_s0 typed u8* vs u16*), so fix the types first (e.g. D_80275A2C as u32 and index via (u8*)D_80275A28 + n*0x30). Next step: fix the compile errors in the draft, compile once, then read the first mismatch in the prologue (sp-stack offsets for the spXX locals).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797334.5266418,
+  "score_before": 14038,
+  "score_after": 14038
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released at the end of my context budget. The machine draft is a 1984-byte OBJ/part/material loader. It is not compilable as-is (it uses m2c_bits helpers and mixed M2C_FIELD types, and the sp* locals are a guess). Structure from the draft: three func_80225424(dst, &arg0, size) stream reads (sp8C u16 count, sp92/sp93/sp90 u8), func_8022B948(size, align) allocs, memcpy func_8022B460, then nested loops over parts (stride 0x12 per part, 0x10-byte records) and materials (stride 0x30 table at D_80275A28 with count at +4, float scales from D_80253D38). Next step: first fix the declarations (drop the m2c helpers, use plain u8/u16 struct fields), then compile once and read the first mismatch in the stream-read sequence before the nested loops.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822244.427192,
+  "score_before": 14038,
+  "score_after": 14038
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "Not attempted in depth; session context budget is nearly used. Compiled only a 3-line stub (score 48793, stub only). Target is a 496-insn OBJ/part/material loader with a 0xF8-byte frame (s3 = sp+0xF8 frame base, args saved at 0xF8($sp)). Draft (m2c) uses undeclared helpers (func_80225424(dst, &arg0, size) = stream read; func_8022B948(size, align) = alloc; func_8022B460 memcpy-like; func_80231C58 is a debug/assert-like call with string args). Next step: write the full control flow from the draft (3 stream reads of u16 count / u8 / u8 / u8, alloc count*0x10, copy, then loop over sp92 entries with nested loops over parts and materials) and match stack layout first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849616.167508,
+  "score_before": 15116,
+  "score_after": 15116,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The current C (rev b31dad5ccaa7fc22c030) is the m2c draft for a 496-instruction OBJ/part/material loader with a 0xF8-byte frame. It does not build as written: stray declarations inside blocks (`u16 *spE8;` inside an if), `goto loop_8` into a block, `(s8 *) (s8 *) temp_s1` casts, a `func_80225424(temp_s0 + 4, &arg0, 1, spEC)` call with 4 args to a 3-arg callee, and an invalid `temp_a0 = (...) * 0x30` char assignment. Helpers: func_80225424(dst, &stream, size) is a stream read; func_8022B948(size, align) is an allocator; func_8022B460 is a memcpy-like; func_80231C58 is a debug/assert-like call with a string. Next step: write the top-level sequence (three u16/u8 stream reads, the allocation of count*0x10, the per-part loop, then the 0x28-byte result struct) as a separate small helper per block, compile one block at a time (e.g. the first 4 stream reads and the alloc) to fix the frame layout before the nested loops.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866076.3846688,
+  "score_before": 14038,
+  "score_after": 14038
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. The current C (rev b31dad5ccaa7fc22c030) is an m2c draft for a 496-insn OBJ/part/material loader with a 0xF8-byte frame. It does not build as written: stray declarations inside blocks (`u16 *spE8;` inside an if), `goto loop_8` into a block, `(s8 *) (s8 *) temp_s1` casts, and `func_80225424` called with 4 args. Next step: fix the build errors first (declare helpers func_80225424(void*, void*, s32) and func_8022B948(s32, s32) with proper prototypes; hoist spE8 to the top of the function), compile once, and check the frame size against the target prologue (0xF8).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877205.525358,
+  "score_before": 14038,
+  "score_after": 14038
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "Not matched. My rewrite (rev 45c9ebec74c9305e015c, score 37249) is a 228-insn stub; target is 496 insns with 0xF8 frame. The rewrite dropped the middle of the loops (material table D_80275A28 lookup with 0x30 entries, flag tests 0x40000/0x08000000, display-list word building with 0xBF000000/0xB8000000 terminator, spF4 + (sp88&0x3FFF)*0x10 + 0x80000000). Saved best is 13758 (historical, from the m2c-derived draft, rev b31dad5ccaa7fc22c030 family). Structure as read from asm: header reads (u16 sp8C, u8 sp92/sp93/sp90) via func_80225424(dst,&arg0,n) which advances arg0; alloc spF4 (sp8C*16, align 8) + copy; spE4 = alloc(sp92*4), spEC = alloc(sp92*8); outer loop over parts (8-byte: +4 count u8, +5 u8, OBJ_NDPARTS assert); element alloc count*0x24; per element reads at +4,+5,+6,+7 (1 byte each), +8 (0x18 bytes), element+0 = alloc(count*0x10,8); inner 16-byte entries; then per-prim loop with sp8A count. Next step: rebuild full control flow from the target asm (get_assembly pages) keeping the m2c draft's structure, then fix stack layout with declaration order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796966107.4935198,
+  "score_before": 15116,
+  "score_after": 15116,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "Not matched. Target is 496 insns, 0xF8 frame, with 1984-byte extent. Saved-best m2c draft (rev 3e0fefa0ee90c1c89d30, historical 13758) builds only after fixing stray declarations inside blocks; the 'u16 *spE8;' inside an if and goto into a block need cleanup. My rewrite that drops the loops (rev 14ef50a9fd5394f2e4e7, 42741) is a 95-insn stub and does not match the target's structure, so it is not useful as a base. A header-free stub with M2C_FIELD macros undefined (rev a53b10a0b1cb5bc636d8) failed to compile because the macro was not included in my source; include the M2C_DEFINES block. Next step: restore saved_best, fix the block-scope declarations, then rebuild the outer loop (sp98[2] over (u8)sp92 parts, inner loop over M2C_FIELD(sp70,u8*,4) with stride 0x24 structs, material loop at 0x40000 flag against D_80275A28 table with 0x30 entries) and check the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796967038.238013,
+  "score_before": 15116,
+  "score_after": 15116,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "Not matched. Target: 496 insns, 0xF8 frame, 1984-byte extent. Best historical is saved_best 3e0fefa0ee90c1c89d30 (score 13758, m2c draft with stray block-scoped declarations like 'u16 *spE8;' inside an if, and a goto into a loop that needs cleanup). My stub rewrite (rev 5d8a0d966d92e18ab51e, 41680) drops most control flow (150 of 496 insns) and is worse; do not use it. Structure to rebuild: (1) 4 header reads via func_80225424 into sp8C/sp92/sp93/sp90, then func_8022B948 alloc + func_8022B460 copy, arg0 += sp8C*0x10; (2) outer loop over sp92 entries (stride 8) with nested loop over part count at +4 (stride 0x24 allocation) and inner loop over material/primitive counts at +4 (stride 0x10); (3) material table D_80275A28 search (0x30 stride, count at +4, keys at 0x24/0x28/0x2C) with color conversion via D_80253D38; (4) display-list word building with 0xBF000000 / 0xB8000000 terminators and 0x04000000 flag, address spF4 + (sp88&0x3FFF)*0x10 + 0x80000000. Next step: start from saved_best, fix the block-scope declarations, then compare the first mismatch per loop nest; the frame size 0xF8 suggests many more locals than the draft declares.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796967962.371661,
+  "score_before": 15116,
+  "score_after": 15116,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). The current candidate is the m2c draft, which does not build as written: the `u16 *spE8;` declaration sits inside an if block, and `goto loop_8` jumps into a loop body. Target: 496 insns, 0xF8 frame, 1984-byte extent. Saved best 13758 (rev 3e0fefa0ee90c1c89d30). Next step: hoist all declarations to function top, replace the goto with a while loop over the material table, then compile once and read the first mismatch in the frame layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013711.5121138,
+  "score_before": 13758,
+  "score_after": 13758
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used; no compile). The current candidate does not build as written: the `u16 *spE8;` declaration sits inside an if block, and `goto loop_8` jumps into a loop body. Target: 496 insns, 0xF8 frame, 1984-byte extent. Saved best 13758 (rev 3e0fefa0ee90c1c89d30, m2c draft). Next step: hoist all block-scoped declarations to function top, replace the goto loop_8 with a plain while loop over gMaterialTable entries, then compile once and read the first mismatch. The stub rewrite (rev 5d8a0d966d92e18ab51e, 41680) dropped most control flow and should not be reused.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034122.954327,
+  "score_before": 13758,
+  "score_after": 13758
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session (low effort budget). Saved m2c draft does not build: `u16 *spE8;` is declared inside an if block, `goto loop_8` jumps into a loop body, and there are M2C_FIELD/M2C_BITS macros and `(s8 *) (s8 *)` residue. Target: 496 insns, 0xF8 frame, 1984-byte extent. Next step: hoist all declarations to the function top, replace the goto loop with a plain for loop over gMaterialTable entries, drop the M2C macros for direct struct/pointer casts, then compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041829.1428218,
+  "score_before": 13758,
+  "score_after": 13758
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; session allowance nearly used. Current m2c draft does not build: `u16 *spE8;` is declared inside an if block; `goto loop_8` jumps into a loop body; M2C_FIELD / (s8 *)(s8 *) residue; `temp_a0` is a char used for an index (should be s32). Next step: hoist all declarations to the function top, replace the goto loop over gMaterialTable with a plain for loop (count at gMaterialTable+4, entries 0x30 bytes), then compile once. Target: 496 insns, 0xF8 frame, 1984-byte extent.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043490.105982,
+  "score_before": 13758,
+  "score_after": 13758
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "Cannot get closer this session: the stub is 42741 (worse than saved best 13307) and a faithful body needs a full rewrite of ~500 instructions with nested loops, a 0xF8 frame and a material-table search. Restore saved_best (13307) and rebuild control flow from the target assembly before tuning. Next step: hoist all locals of the saved draft to the top and compile once to get the frame size right.",
+  "by": "claude-haiku-61",
+  "created_at": 1797289890.416935,
+  "score_before": 15116,
+  "score_after": 15116,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "claude-haiku-61: Releasing now, and not spending the remaining compiles. The candidate c73e79768adaad51b36e compiles (score 13461; saved best 13307 is a different source). Fixed so far: hoisted spE8, goto loop_8 replaced with a while loop, local M2C_FIELD define. It cannot get closer this session because the material-loop struct cursors in the draft are inconsistent (var_s5 advances by 8 while the poly records use stride 0x10), so the structure needs to be rebuilt from the assembly, not tuned. Frame is 0x110 vs target 0xf8, shifting every sp-relative offset.\ncompiled the hoisted, goto-free draft; measured frame and stack offsets\nscore 13461, frame 0x110 vs target 0xf8, first mismatch is the frame size",
+  "by": "claude-haiku-61",
+  "created_at": 1797392616.9568121,
+  "score_before": 15116,
+  "score_after": 13461,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:ba77b08fd5ecf0f6f99c5d932f515c72b45eb34ab909616d931f76850672f149"
+ },
+ {
+  "function": "parseModelCommChunk",
+  "text": "claude-haiku-61: Cannot get closer in this session. Saved best 13307 compiles; its frame is 0x110 against the target's 0xf8, and the first mismatch is at the stack offsets (line 29 and the sp93 slot). A quick trim of the temp/temp2 locals broke the build (they are still used), so do not repeat that edit. The draft needs a full rewrite of about 500 instructions: nested loops over per-part records (0x24 stride, inner 0x10 stride), and a material-table search that appends to gMaterialTable (0x30 stride). Loop cursors are inconsistent (var_s5 advances by 8, part pointers by 18 halfwords). Next step: start from get_candidate(base=\"saved_best\"), keep all locals, and adjust only the frame size (sp98/sp93/sp92 slots) with one compile before touching the loops.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407711.500972,
+  "score_before": 13307,
+  "score_after": 13307
  }
 ]
