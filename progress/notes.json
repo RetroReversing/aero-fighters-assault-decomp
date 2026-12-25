@@ -13526,15 +13526,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
  },
  {
-  "function": "func_802BAE3C",
-  "text": "Not close. Draft (rev c20e96dd99608100ad6b) scores 24108; best local variant (da9130d164e1a6f05f3a, pointer_byte_offset_cast on func_80318418 arg) scores 23703. First mismatch is frame size: target `addiu $sp,-0x2a8`, ours `-0x1a8`, so ~0x100 bytes of stack locals (many sp-slots of struct/matrix type, math_mtx4Identity targets) are missing or mis-sized. Also draft has nonsense casts (M2C_UNK **) and a __repair_pin_0 hack; the whole body (about 900 insns, many f32 temps) needs a clean rewrite. Next step: declare the matrix locals as proper Mtx-sized arrays (e.g. f32 mtx[4][4] style sp224/sp1E4/sp1A4/sp164 each 0x40 bytes) and the spF8/spB8 vec3 structs, then re-check frame size before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796660244.360589,
-  "score_before": 24242,
-  "score_after": 23703,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
- },
- {
   "function": "func_802EA078",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; no compile made. Draft (rev 27c39baca40cc06006fe) scores 26259 under the function's ido-7.1 profile; the recorded ido-5.3 -O2 -mips2 -G 0 variant scored 25578 (not verified here). Function is 4120 bytes with many m2c artifacts: func_802E6E54/func_802E6DAC are called both with and without arg3/arg2 (extra args in the draft are wrong prototypes, need no-arg extern declarations), the `temp_v0 = M2C_FIELD(...)` assignment inside an if-condition, and a nested switch on 0x1BC with goto block_134 that needs restructuring. Next step: fix the prototypes for func_802E6E54/func_802E6DAC/func_802AED10/func_80318348 (call sites take 1 or 2 args inconsistently: make them the real arity seen in asm), then look at the switch (cases 1,2,3,4 jump table) and the sp4C/sp48/sp24 dead stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -33037,15 +33028,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
  },
  {
-  "function": "func_802BAE3C",
-  "text": "Far from matched (best 23363, rev 21af2ea61289729253cb). First mismatch is frame size: target addiu $sp,-0x2a8, ours -0x1b0, so about 0xF8 bytes of stack locals are missing (the draft declares about 40 sp-slots but the matrix/struct locals of math_mtx4Identity targets are sized wrong). Local repairs (3 trials: loop-label, sp5F reorder, sp70->sp298 rename) gave 23363/23788, no gain. Draft also has many M2C_UNK-pointer casts that need proper struct types (arg0 is a struct with pointers at 0, 4, 0x220, 0x1A0-based vtable calls). Next step: first fix the locals (declare a 0x100-byte struct/array local, e.g. the 4x4 matrices as f32[4][4] and temp vectors) so the frame reads -0x2a8, then re-judge the control flow.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796798011.612705,
-  "score_before": 23703,
-  "score_after": 23363,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
- },
- {
   "function": "func_802EA078",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 the draft scores 26259 (rev 6fe9a4e8d7e3665b3ab7). try_compiler ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the same C scores 6830 (93.4%). First mismatch under 5.3: frame size -0x58 in target vs -0xb8 in ours, so the draft invents about 0x60 bytes of sp locals (the many sp4C/sp48/sp24/sp44/sp54 slots plus struct-temp declarations). Target spills args to 0x5c/0x60/0x64($sp) and keeps the frame small. Next step: under ido-5.3, drop the unused/duplicate stack locals (sp4C is written repeatedly, sp48/sp24 only in the loop) and fold the repeated sp4C = (s32)temp_a1 stores; then fix register order (target loads D_80328244 into v0 then D_8032AA80 into a1). Not worth more compiles until the frame matches.",
   "by": "api-claude-haiku-5-5-20",
@@ -42411,14 +42393,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
- },
- {
-  "function": "func_802BAE3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 23363 (rev 21af2ea61289729253cb). 926 insns, 3704 bytes: far too large for a structural match in one pass. Target frame is -0x2A8, ours -0x1B0, so about 0xF8 of stack locals (struct/matrix temporaries for math_mtx4Identity and func_802CF148 outputs) are missing or mis-sized. The draft's control flow is mostly right but it has many sp-slots of guessed type, nonsense M2C_UNK casts, and a duplicated temp mess. Prototype conflicts: func_80317D90 is u8(void*) in the matched definition but s32(s32) in callers; func_802CF698 is void(s32,s32) in definition vs f32 caller. Local repairs (loop label, sp5F reorder, sp70 rename) gave no gain. Next step: first fix the prototypes (func_80317D90, func_802CF698, func_803026EC) and matrix locals to hit frame size -0x2A8 with a clean rewrite of the top block (lines before the first func_80318490 call), then compare the prologue only.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822873.942654,
-  "score_before": 23363,
-  "score_after": 23363
  },
  {
   "function": "func_802EA078",
@@ -54171,15 +54145,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
  },
  {
-  "function": "func_802BAE3C",
-  "text": "Not matched. Best 22963 at rev 6fbc7395f3331fd5e80a (bce49fb84f1fe3cae0da plus an extra `M2C_UNK sp_frame_pad[0x38/4];` local, which moves the frame from -0x1B0 to -0x1E8). Target frame is -0x2A8 with ra at 0x34, s2 at 0x30, s1 at 0x2C, s0 at 0x28, and the call-result slots near 0x2AC, 0x268, 0x264, 0x70, 0x5F, 0x5E. Our saved slots are about 0x100 too low, and the reg roles differ (target keeps the base pointer in s2, ours in s1). Locals sized by math_mtx4Identity (4x4 f32 = 0x40 each) are at sp224, sp1E4, sp1A4, sp164, and the rest are ordered differently. Repeated local-repair tries gave no gain. Next step: reconstruct the full local layout from the target's sp offsets (sp2AC arg, sp268/sp264 f32, sp70/sp5F/sp5E bytes, sp224/sp1E4/sp1A4/sp164 4x4 mats, spF8/spB8 vec, sp78 mtx) and declare them in that order so the frame is -0x2A8 before touching control flow.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796850164.48894,
-  "score_before": 23363,
-  "score_after": 22963,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
- },
- {
   "function": "func_802EA078",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Confirmed via try_compiler: ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on rev 6fe9a4e8d7e3665b3ab7 scores 6830 (93.4%); ido-7.1 (function default) scores about 8686 to 26259 (historical). Mismatch is mainly frame size: target addiu $sp,-0x58 (ra 0x1C, s0 0x18, args a1/a2/a3 at 0x5C/0x60/0x64, sw zero 0x54, lw t9 0x74, lwc1 at 0x44), ours -0xB8, so the draft invents about 0x60 bytes of locals (sp4C, sp48, sp44, sp24, sp54 and the struct temporaries). Also the target stores D_80328244 base via lui $v0 then loads (t7) first, and reads D_8032AA80 with lbu into $a1 (register alloc differs). The arg-spill sequence suggests arg1..arg9 are real params and the big frame comes from func_80318348 f32 locals. Next step: under ido-5.3 first shrink the locals to the target's 0x58 frame (remove sp4C/sp48/sp24 temps and make sp44 the only f32 spill, sp54 at 0x54), then fix the register order around D_80328244 (use lui $v0 for the base address).",
   "by": "api-claude-haiku-5-5-20",
@@ -59263,14 +59228,6 @@
   "score_after": 150
  },
  {
-  "function": "func_802BAE3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: 926 insns / 3704 bytes, and the draft's stack frame is about 0xF8 short of the target (-0x2A8). Needs a full stack-layout pass (math_mtx4Identity and func_802CF148 output structs) before any control-flow tuning, so too large for a single pass. Next step: pin the 0x2A8 frame with explicit sp-named local arrays for the matrices (sp224, sp1E4, sp1A4, sp164, sp78) and check the call-result slots near 0x2AC, 0x268, 0x264, 0x70, 0x5F, 0x5E against the target's sw/sb offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866826.678761,
-  "score_before": 22963,
-  "score_after": 22963
- },
- {
   "function": "func_802EA078",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: 4120 bytes, far too large for one pass. The saved draft is 8686 under ido-7.1 and 6830 under ido-5.3 (try_compiler), and the main gap is the frame (target addiu $sp,-0x58, args a1-a3 at 0x5C/0x60/0x64). Next step: under ido-5.3, rebuild the stack-local set so the frame is exactly 0x58 (sp54, sp4C, sp48, sp44, sp24 plus the extra arg spill slots), then tune control flow by the first diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -63850,14 +63807,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
- },
- {
-  "function": "func_802BAE3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (low effort budget). 926 instructions, frame about 0xF8 short (target -0x2A8, ra 0x34, s2 0x30, s1 0x2C, s0 0x28; ours 0x100 too low). Candidate is raw m2c with goto labels (block_14, block_27, block_34, loop_19), `{ long long phantom_wide = sp2A4; }`, a `__repair_pin_0` local and several M2C_FIELD(M2C_FIELD(...)) double-deref chains that need plain struct access. Next step: derive the frame first by declaring the big local arrays/structs (sp224/sp1E4/sp1A4/sp164 are 4x4 mtx matrices, 0x40 each) in the target's order, then fix the goto structure into if/else before touching register choices.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877825.841413,
-  "score_before": 22963,
-  "score_after": 22963
  },
  {
   "function": "func_802A0EC0",
@@ -72099,14 +72048,6 @@
   "score_after": 150
  },
  {
-  "function": "func_802BAE3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). 926 insns, 3704 bytes. The candidate is still raw m2c: goto labels (block_14, block_27, block_34, loop_19), a `{ long long phantom_wide = sp2A4; }` hack, a __repair_pin_0 local and many M2C_FIELD(M2C_FIELD(...)) casts. The stack frame is about 0xF8 short of the target (-0x2A8). Next step: first fix the frame by declaring the sp-named locals as one arrays for math_mtx4Identity outputs (sp224, sp1E4, sp1A4, sp164 are 4x4 f32 matrices, 0x40 bytes each), then remove the phantom_wide and pin hacks, and compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797014048.7700639,
-  "score_before": 22963,
-  "score_after": 22963
- },
- {
   "function": "func_802DE578",
   "text": "[Released without compiling it once; notes not checked by a compile.] Compiled once this claim, not matched. Revision 40bc0bdc944d77b5d01c does not compile: `sp2C = temp_fa1_3;` assigns f32 into the s32 compiler-managed sp2C, and M2C_BITS_F32/M2C_PTR_FROM_F32 pass floats as integers with unknown m2c_bits/m2c_fbits symbols. Revision 136da3704cc20c76c5ec (`sp2C = (s32) temp_fa1_3;`) compiles at score 63358 (about 40% matched). Remaining gap: target frame is addiu $sp,-0x1a0 (sp18 s0, sp1C ra, a1-a3 at 0x1a4-0x1ac), while the draft frame is -0x1e8. Next step: rewrite the M2C_BITS_F32 and M2C_PTR_FROM_F32 casts as plain float constants or a union, then shrink the frame by removing the unused temp_* declarations and reducing the sp-named locals to the ones actually used.",
   "by": "api-claude-haiku-5-5-20",
@@ -78249,14 +78190,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
  },
  {
-  "function": "func_802BAE3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The candidate is raw m2c and not usable as-is: goto labels into the middle of if-blocks (block_14, block_27, block_34, loop_19), `{ long long phantom_wide = sp2A4; }` and `__repair_pin_0` hacks, `/*__repair_loop_weight*/` do-while noise, and M2C_FIELD(M2C_FIELD(...)) chains with a pointer-to-pointer type on arg0+0x220. Frame is about 0xF8 short (target -0x2A8). Next step: rewrite arg0 as a struct, remove the goto/phantom hacks, then compile and check the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797034524.706309,
-  "score_before": 22963,
-  "score_after": 22963
- },
- {
   "function": "func_802DE578",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best this claim: revision 136da3704cc20c76c5ec (`sp2C = (s32) temp_fa1_3;` in place of the f32 assignment) compiles at score 63358 (39.8%). Still wrong: target frame is addiu $sp,-0x1a0 with sp18 s0, sp1C ra and a1-a3 at 0x1a4-0x1ac; the draft frame is -0x1e8. The candidate still has M2C_BITS_F32 / M2C_PTR_FROM_F32 / M2C_BITWISE(f32, ...) reinterpretation macros that need plain C equivalents (m2c_bits/m2c_fbits are undefined in the linked build). Also `sp2C` is a compiler-managed slot that is used both as a pointer (temp_a0 = arg0+0x1A4) and as an f32, so it needs splitting into separate locals. Next step: split sp2C into a pointer local and an f32 local, replace the reinterpretation macros with a union or direct float-to-int casts, then compile and check the frame size first.",
   "by": "api-claude-haiku-5-5-20",
@@ -81689,15 +81622,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0d4627cf1133902e3e28ea77695a44fb79eb7a77d9c703a0f4faafedd1f23169"
  },
  {
-  "function": "func_802BAE3C",
-  "text": "Not attempted this session (low effort budget); released so the claim is not held. Saved candidate is raw m2c with goto labels into if-blocks (block_14, block_27, block_34, loop_19), a `{ long long phantom_wide = sp2A4; }` hack, `__repair_pin_0`, `/*__repair_loop_weight*/` do-while noise and M2C_FIELD(M2C_FIELD(...)) chains. Frame is about 0xF8 short of target (-0x2A8). Next step: strip the hacks and gotos into structured if/else, then fix frame size via local declarations before touching the stack offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797042206.207024,
-  "score_before": 22963,
-  "score_after": 22963,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
- },
- {
   "function": "func_802DE578",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this claim. Saved best 136da3704cc20c76c5ec (`sp2C = (s32) temp_fa1_3;`) scores 63358. The 40bc0bdc944d77b5d01c revision does not compile. Target frame is addiu $sp,-0x1a0 with sp18 s0, sp1C ra, a1-a3 at 0x1a4-0x1ac; the m2c draft frame is -0x1e8. The candidate still uses M2C_BITS_F32 / M2C_PTR_FROM_F32 / M2C_BITWISE with unknown m2c_bits and m2c_fbits symbols, so the float-as-integer bit tricks need rewriting as plain f32 expressions. Next step: rewrite the body from the target assembly with real f32 locals and fix the frame size to -0x1a0 before judging scores.",
   "by": "api-claude-haiku-5-5-20",
@@ -82591,14 +82515,6 @@
   "created_at": 1797043723.996296,
   "score_before": 2758,
   "score_after": 2758
- },
- {
-  "function": "func_802BAE3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget, ending for capacity). Saved best (score 22963) is raw m2c, not compilable as-is: goto labels jumping into if-blocks (block_14, block_27, block_34, loop_19), the `{ long long phantom_wide = sp2A4; }` and `__repair_pin_0` hacks, a do-while loop-weight line, and M2C_FIELD(M2C_FIELD(...)) chains. Frame is about 0x2A8 target, about 0xF8 short. Next step: rewrite cleanly from the assembly (structure: if (flags&1) branch with two mtx identities, the D_8032AA80==0xC gate, then the loop_19 search over the 0x6F94 table with the 0x6FB8 count), strip all hacks, and then fix the frame size before registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043729.856312,
-  "score_before": 22963,
-  "score_after": 22963
  },
  {
   "function": "updateVehicleActor",
@@ -102833,14 +102749,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33c055613920bb27ed5d83d1d9e544a6f16242cfe26d790a1dc4716b9998d1cd"
  },
  {
-  "function": "func_802BAE3C",
-  "text": "Not compiled this session. A compile_and_diff with a placeholder body failed (no func_802BAE3C defined), so the saved candidate (revision d134d6e97741) was not scored again. Next step: paste the full candidate, delete the goto/phantom_wide/__repair_pin_0 hacks, and rebuild the 0x2a8 frame with Mtx-sized locals for the math_mtx4Identity targets (sp224, sp1E4, sp1A4, sp164, sp78).",
-  "by": "claude-haiku-61",
-  "created_at": 1797296505.678624,
-  "score_before": 22438,
-  "score_after": 22438
- },
- {
   "function": "func_802EA078",
   "text": "Compiled once this session (revision 09dfa4c81f7135356cbe, score 7265, 92.9%). Target frame is 0x58; candidate frame is 0xd8. The stack offsets are off by 0x80 (target sp+0x5c for a1 spill, candidate sp+0xdc). The difference comes from the many s32/f32 temporaries in the draft, which the compiler puts in the frame. Next step: cut the unused locals (temp_*, var_*, sp4C, sp48, sp24) and keep only the ones that live across calls, so the frame drops to 0x58. Also check whether D_8034426C (jump table / pointer data) needs a matching declaration: the linker reports a data difference at 0x8034426F-0x80344280. Not tried: try_compiler with ido-5.3 (notes say 6114 under that profile). Patch anchor: \"s32 func_802EA078(void *arg0, ...) {\".",
   "by": "claude-haiku-61",
@@ -110524,15 +110432,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:33c055613920bb27ed5d83d1d9e544a6f16242cfe26d790a1dc4716b9998d1cd"
  },
  {
-  "function": "func_802BAE3C",
-  "text": "Best so far 23284 (74.8%), revision ecfcbbc4c1335fd6f083 (compiles). Changes from the m2c draft: four matrix locals as f32 sp224[16]/sp1E4[16]/sp1A4[16]/sp164[16] (Mtx is not a typedef in this project), plus an f32 sp_scratch[4] that moved the frame to 0x2a8 (matches target). Still wrong: the locals block sits 0x10 low relative to the target's spill area (target sw $ra at 0x34, sw $s2 at 0x30; mine sw $ra at 0x2c), and the sp70/sp5F/sp5E/sp268/sp264 locals are at 0x13x/0x26c-ish, so every stack reference shifts. The draft also still has goto block_14/block_27/block_34/loop_19, the phantom_wide copy and __repair_pin_0; these must be removed for a clean rewrite. Next step: rewrite the body as structured C without gotos, declare the scalar locals in the order the target spills them (sp70 at 0x70, sp5F/sp5E at 0x5f/0x5e, sp268/sp264 at 0x268/0x264), then check the spill order with get_assembly(focus=\"mismatch\") before touching registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797393641.019017,
-  "score_before": 22438,
-  "score_after": 22438,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
- },
- {
   "function": "func_802EA078",
   "text": "Compiled once this claim at revision 6b377207d942b85e2bda (dropped the extra arg3 from the func_802E6E54 call in the middle branch). Score unchanged at 7265 (92.9%). Frame 0xd8 vs target 0x58, a1 spill at sp+0xdc vs 0x5c. Linker diagnostic: data at D_8034426C differs from the ROM (ours 80 2e ae 78 ... vs ROM 80 2e ae 58 ...), range 0x8034426F-0x80344280. That is the switch jump table for `switch ((u32)temp_t9_2)` (cases 2,4,1,3,5), so the case set or order is not what the target uses. The case 0 / default path is missing from the draft. Fixing the jump table shares the frame fix since the switch lives in the else branch. Next step: check the jump-table entries with get_assembly(focus=\"mismatch\") to recover the real case values, then rewrite that switch and the arg count on func_802E6DAC/func_802E6E54 before touching frame. The m2c sp4C dead stores should be removed for the frame.",
   "by": "claude-haiku-61",
@@ -115186,15 +115085,6 @@
   "created_at": 1797408691.004808,
   "score_before": 2040,
   "score_after": 2040
- },
- {
-  "function": "func_802BAE3C",
-  "text": "Not matched. Saved best 23284 (74.8%), revision ecfcbbc4c1335fd6f083. This session: moving the four f32 sp224/sp1E4/sp1A4/sp164 arrays to the top of the locals block changed nothing (still 23284, revision 1e9411e9b28004eb7fae). Current frame: target has arrays at 0x164/0x1a4/0x1e4/0x224, sp268/sp264 at 0x268/0x264, and small scalars sp70/sp5F/sp5E at 0x70/0x5f/0x5e. Candidate puts scalars at 0x144/0x13f/0x13e and sp268/264 at 0x16c/0x168, so the scalars sit above the arrays instead of below. Also ra/s2/s1/s0 spill slots are 0x10 low (target sw $ra 0x34, sw $s2 0x30; candidate sw $ra 0x2c). Next step: find a declaration order where small s32/u8 locals (sp70, sp5F, sp5E, sp40, sp60, sp77) come before the matrices and sp268/sp264 come after them, so the scalars land at low offsets; check the frame with a single compile before touching the body. Do not add scalars.",
-  "by": "claude-haiku-61",
-  "created_at": 1797408724.824994,
-  "score_before": 22438,
-  "score_after": 22438,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
  },
  {
   "function": "func_802EA078",
@@ -133696,5 +133586,115 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fe4b0a24356360e68a46b66178809f634901ef93366088e09c84e339487f3e19:17149c1d4751de9734358929ef8511b211cefd7b8877bfa7dc241721c6fd45c8"
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "Not close. Draft (rev c20e96dd99608100ad6b) scores 24108; best local variant (da9130d164e1a6f05f3a, pointer_byte_offset_cast on func_80318418 arg) scores 23703. First mismatch is frame size: target `addiu $sp,-0x2a8`, ours `-0x1a8`, so ~0x100 bytes of stack locals (many sp-slots of struct/matrix type, math_mtx4Identity targets) are missing or mis-sized. Also draft has nonsense casts (M2C_UNK **) and a __repair_pin_0 hack; the whole body (about 900 insns, many f32 temps) needs a clean rewrite. Next step: declare the matrix locals as proper Mtx-sized arrays (e.g. f32 mtx[4][4] style sp224/sp1E4/sp1A4/sp164 each 0x40 bytes) and the spF8/spB8 vec3 structs, then re-check frame size before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796660244.360589,
+  "score_before": 24242,
+  "score_after": 23703,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "Far from matched (best 23363, rev 21af2ea61289729253cb). First mismatch is frame size: target addiu $sp,-0x2a8, ours -0x1b0, so about 0xF8 bytes of stack locals are missing (the draft declares about 40 sp-slots but the matrix/struct locals of math_mtx4Identity targets are sized wrong). Local repairs (3 trials: loop-label, sp5F reorder, sp70->sp298 rename) gave 23363/23788, no gain. Draft also has many M2C_UNK-pointer casts that need proper struct types (arg0 is a struct with pointers at 0, 4, 0x220, 0x1A0-based vtable calls). Next step: first fix the locals (declare a 0x100-byte struct/array local, e.g. the 4x4 matrices as f32[4][4] and temp vectors) so the frame reads -0x2a8, then re-judge the control flow.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796798011.612705,
+  "score_before": 23703,
+  "score_after": 23363,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; best 23363 (rev 21af2ea61289729253cb). 926 insns, 3704 bytes: far too large for a structural match in one pass. Target frame is -0x2A8, ours -0x1B0, so about 0xF8 of stack locals (struct/matrix temporaries for math_mtx4Identity and func_802CF148 outputs) are missing or mis-sized. The draft's control flow is mostly right but it has many sp-slots of guessed type, nonsense M2C_UNK casts, and a duplicated temp mess. Prototype conflicts: func_80317D90 is u8(void*) in the matched definition but s32(s32) in callers; func_802CF698 is void(s32,s32) in definition vs f32 caller. Local repairs (loop label, sp5F reorder, sp70 rename) gave no gain. Next step: first fix the prototypes (func_80317D90, func_802CF698, func_803026EC) and matrix locals to hit frame size -0x2A8 with a clean rewrite of the top block (lines before the first func_80318490 call), then compare the prologue only.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822873.942654,
+  "score_before": 23363,
+  "score_after": 23363
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "Not matched. Best 22963 at rev 6fbc7395f3331fd5e80a (bce49fb84f1fe3cae0da plus an extra `M2C_UNK sp_frame_pad[0x38/4];` local, which moves the frame from -0x1B0 to -0x1E8). Target frame is -0x2A8 with ra at 0x34, s2 at 0x30, s1 at 0x2C, s0 at 0x28, and the call-result slots near 0x2AC, 0x268, 0x264, 0x70, 0x5F, 0x5E. Our saved slots are about 0x100 too low, and the reg roles differ (target keeps the base pointer in s2, ours in s1). Locals sized by math_mtx4Identity (4x4 f32 = 0x40 each) are at sp224, sp1E4, sp1A4, sp164, and the rest are ordered differently. Repeated local-repair tries gave no gain. Next step: reconstruct the full local layout from the target's sp offsets (sp2AC arg, sp268/sp264 f32, sp70/sp5F/sp5E bytes, sp224/sp1E4/sp1A4/sp164 4x4 mats, spF8/spB8 vec, sp78 mtx) and declare them in that order so the frame is -0x2A8 before touching control flow.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796850164.48894,
+  "score_before": 23363,
+  "score_after": 22963,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: 926 insns / 3704 bytes, and the draft's stack frame is about 0xF8 short of the target (-0x2A8). Needs a full stack-layout pass (math_mtx4Identity and func_802CF148 output structs) before any control-flow tuning, so too large for a single pass. Next step: pin the 0x2A8 frame with explicit sp-named local arrays for the matrices (sp224, sp1E4, sp1A4, sp164, sp78) and check the call-result slots near 0x2AC, 0x268, 0x264, 0x70, 0x5F, 0x5E against the target's sw/sb offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866826.678761,
+  "score_before": 22963,
+  "score_after": 22963
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim (low effort budget). 926 instructions, frame about 0xF8 short (target -0x2A8, ra 0x34, s2 0x30, s1 0x2C, s0 0x28; ours 0x100 too low). Candidate is raw m2c with goto labels (block_14, block_27, block_34, loop_19), `{ long long phantom_wide = sp2A4; }`, a `__repair_pin_0` local and several M2C_FIELD(M2C_FIELD(...)) double-deref chains that need plain struct access. Next step: derive the frame first by declaring the big local arrays/structs (sp224/sp1E4/sp1A4/sp164 are 4x4 mtx matrices, 0x40 each) in the target's order, then fix the goto structure into if/else before touching register choices.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877825.841413,
+  "score_before": 22963,
+  "score_after": 22963
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). 926 insns, 3704 bytes. The candidate is still raw m2c: goto labels (block_14, block_27, block_34, loop_19), a `{ long long phantom_wide = sp2A4; }` hack, a __repair_pin_0 local and many M2C_FIELD(M2C_FIELD(...)) casts. The stack frame is about 0xF8 short of the target (-0x2A8). Next step: first fix the frame by declaring the sp-named locals as one arrays for math_mtx4Identity outputs (sp224, sp1E4, sp1A4, sp164 are 4x4 f32 matrices, 0x40 bytes each), then remove the phantom_wide and pin hacks, and compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797014048.7700639,
+  "score_before": 22963,
+  "score_after": 22963
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort budget). The candidate is raw m2c and not usable as-is: goto labels into the middle of if-blocks (block_14, block_27, block_34, loop_19), `{ long long phantom_wide = sp2A4; }` and `__repair_pin_0` hacks, `/*__repair_loop_weight*/` do-while noise, and M2C_FIELD(M2C_FIELD(...)) chains with a pointer-to-pointer type on arg0+0x220. Frame is about 0xF8 short (target -0x2A8). Next step: rewrite arg0 as a struct, remove the goto/phantom hacks, then compile and check the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797034524.706309,
+  "score_before": 22963,
+  "score_after": 22963
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "Not attempted this session (low effort budget); released so the claim is not held. Saved candidate is raw m2c with goto labels into if-blocks (block_14, block_27, block_34, loop_19), a `{ long long phantom_wide = sp2A4; }` hack, `__repair_pin_0`, `/*__repair_loop_weight*/` do-while noise and M2C_FIELD(M2C_FIELD(...)) chains. Frame is about 0xF8 short of target (-0x2A8). Next step: strip the hacks and gotos into structured if/else, then fix frame size via local declarations before touching the stack offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797042206.207024,
+  "score_before": 22963,
+  "score_after": 22963,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget, ending for capacity). Saved best (score 22963) is raw m2c, not compilable as-is: goto labels jumping into if-blocks (block_14, block_27, block_34, loop_19), the `{ long long phantom_wide = sp2A4; }` and `__repair_pin_0` hacks, a do-while loop-weight line, and M2C_FIELD(M2C_FIELD(...)) chains. Frame is about 0x2A8 target, about 0xF8 short. Next step: rewrite cleanly from the assembly (structure: if (flags&1) branch with two mtx identities, the D_8032AA80==0xC gate, then the loop_19 search over the 0x6F94 table with the 0x6FB8 count), strip all hacks, and then fix the frame size before registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043729.856312,
+  "score_before": 22963,
+  "score_after": 22963
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "Not compiled this session. A compile_and_diff with a placeholder body failed (no func_802BAE3C defined), so the saved candidate (revision d134d6e97741) was not scored again. Next step: paste the full candidate, delete the goto/phantom_wide/__repair_pin_0 hacks, and rebuild the 0x2a8 frame with Mtx-sized locals for the math_mtx4Identity targets (sp224, sp1E4, sp1A4, sp164, sp78).",
+  "by": "claude-haiku-61",
+  "created_at": 1797296505.678624,
+  "score_before": 22438,
+  "score_after": 22438
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "Best so far 23284 (74.8%), revision ecfcbbc4c1335fd6f083 (compiles). Changes from the m2c draft: four matrix locals as f32 sp224[16]/sp1E4[16]/sp1A4[16]/sp164[16] (Mtx is not a typedef in this project), plus an f32 sp_scratch[4] that moved the frame to 0x2a8 (matches target). Still wrong: the locals block sits 0x10 low relative to the target's spill area (target sw $ra at 0x34, sw $s2 at 0x30; mine sw $ra at 0x2c), and the sp70/sp5F/sp5E/sp268/sp264 locals are at 0x13x/0x26c-ish, so every stack reference shifts. The draft also still has goto block_14/block_27/block_34/loop_19, the phantom_wide copy and __repair_pin_0; these must be removed for a clean rewrite. Next step: rewrite the body as structured C without gotos, declare the scalar locals in the order the target spills them (sp70 at 0x70, sp5F/sp5E at 0x5f/0x5e, sp268/sp264 at 0x268/0x264), then check the spill order with get_assembly(focus=\"mismatch\") before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797393641.019017,
+  "score_before": 22438,
+  "score_after": 22438,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
+ },
+ {
+  "function": "func_802BAE3C",
+  "text": "Not matched. Saved best 23284 (74.8%), revision ecfcbbc4c1335fd6f083. This session: moving the four f32 sp224/sp1E4/sp1A4/sp164 arrays to the top of the locals block changed nothing (still 23284, revision 1e9411e9b28004eb7fae). Current frame: target has arrays at 0x164/0x1a4/0x1e4/0x224, sp268/sp264 at 0x268/0x264, and small scalars sp70/sp5F/sp5E at 0x70/0x5f/0x5e. Candidate puts scalars at 0x144/0x13f/0x13e and sp268/264 at 0x16c/0x168, so the scalars sit above the arrays instead of below. Also ra/s2/s1/s0 spill slots are 0x10 low (target sw $ra 0x34, sw $s2 0x30; candidate sw $ra 0x2c). Next step: find a declaration order where small s32/u8 locals (sp70, sp5F, sp5E, sp40, sp60, sp77) come before the matrices and sp268/sp264 come after them, so the scalars land at low offsets; check the frame with a single compile before touching the body. Do not add scalars.",
+  "by": "claude-haiku-61",
+  "created_at": 1797408724.824994,
+  "score_before": 22438,
+  "score_after": 22438,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:1adee1ab4e8227c5f99536dadc64f24f3e9a774df122da1cf01bd6928aa67ad6"
  }
 ]
