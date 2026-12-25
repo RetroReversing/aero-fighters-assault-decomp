@@ -6,7 +6,7 @@ typedef struct { f32 m[4][4]; } HitMtx;
 typedef struct { f32 x; f32 y; f32 z; } HitVec;
 
 s32 spheresOverlap(f32, f32, f32, f32, f32, f32, f32, f32);
-s32 func_802165D0(f32, f32, f32, f32, Entity *);
+s32 queryModelSphereHits(f32, f32, f32, f32, Entity *);
 f32 f32Sqrt(f32);
 s32 uvSysPropsCheckCapacity(s32, char *, u16 *);
 s32 vec3Normalize(HitVec *, HitVec *);
@@ -47,7 +47,7 @@ extern u16 gHitQueryCapacity;
         if (spheresOverlap(qx, qy, qz, qRadius, mtx->m[3][0], mtx->m[3][1], mtx->m[3][2], ent->scale) != 0) {
         gLastHitPacked = i;
         if (model->flags & 6) {
-            func_802165D0(qx, qy, qz, qRadius, ent);
+            queryModelSphereHits(qx, qy, qz, qRadius, ent);
             if (gHitCount >= gPoolConfig.maxHits) {
                 break;
             }
