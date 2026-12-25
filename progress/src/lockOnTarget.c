@@ -3,7 +3,7 @@ short uvSobjGetSeg(s32, s32, s32, s32, f32, f32, f32, s32 *, s32 *, s32 *);
 s32 querySegmentHits(f32, f32, s32, s32, f32, f32, s32 *, s32 *, s32 *);
 s32 uvDobjSetFlags(s32, s32);
 s32 clearEntityFlags(s32, s32);
-s32 func_802A93AC(void *, s32, s32, s32, f32, s32, s32);
+s32 processHitList(void *, s32, s32, s32, f32, s32, s32);
 s32 trySpawnPartEntry(void *, s32, s32, void *, s32, s32);
 s32 checkLockDistance(void *, s32, s32, void *);
 s32 getStageEntryValue(s32);
@@ -52,7 +52,7 @@ extern u8 sGameMode;
                 uvDobjSetFlags(getVehicleEntityId(*(s32 *)((u8 *)state + 0x6FBC)), 3);
             }
         }
-        if ((nextTarget > 0) && ((target = func_802A93AC(state, nextTarget, hitInfo0, weaponId, range, mode, flags)) != 0)) {
+        if ((nextTarget > 0) && ((target = processHitList(state, nextTarget, hitInfo0, weaponId, range, mode, flags)) != 0)) {
             checkLockDistance(state, target, mode, srcActor);
         } else {
             u8 gameMode = sGameMode;

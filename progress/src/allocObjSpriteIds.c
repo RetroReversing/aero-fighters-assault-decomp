@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 uvSprtGetId();                                /* extern */
 M2C_UNK applySpriteProps(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_802F62C8(void *, M2C_UNK);             /* extern */
+M2C_UNK setupFighterPanelSprites(void *, M2C_UNK);             /* extern */
 extern void *gSlotBase;
 
 /* Allocates the sprite ids an object's parts use, sets up its first sprite and initial state, and sets a default mode unless the slot base flag is 1. */ void allocObjSpriteIds(void *obj) {
@@ -35,7 +35,7 @@ extern void *gSlotBase;
     M2C_FIELD(obj, s32 *, 0x18) = uvSprtGetId();
     M2C_FIELD(obj, s32 *, 0x1C) = uvSprtGetId();
     M2C_FIELD(obj, s32 *, 0x20) = uvSprtGetId();
-    func_802F62C8(obj, 4);
+    setupFighterPanelSprites(obj, 4);
     if (M2C_FIELD(slotBase, u8 *, 0x3624) != 1) {
         M2C_FIELD(obj, s8 *, 4) = 0xA;
     }

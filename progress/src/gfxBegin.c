@@ -27,7 +27,7 @@ extern s32 gPendingEntryCountB;
 extern Gfx *gDisplayListPtr;
 extern s32 gDrawBufferScrollX;
 extern s32 gDrawBufferScrollY;
-extern s32 D_80273BA8;
+extern s32 gDrawBufferFlags;
 extern s32 gDrawItemCount;
 extern s32 gDrawItemCountB;
 extern s32 gDrawSlotCount;
@@ -66,7 +66,7 @@ void gfxBegin(void)
     resetLightCounts();
     *(s32 *)((s8 *)&gDrawBufferScrollX + gActiveDrawBuf * 4) = 0;
     *(s32 *)((s8 *)&gDrawBufferScrollY + gActiveDrawBuf * 4) = 0;
-    *(s32 *)((s8 *)&D_80273BA8 + gActiveDrawBuf * 4) = 0;
+    *(s32 *)((s8 *)&gDrawBufferFlags + gActiveDrawBuf * 4) = 0;
     *(s32 *)((s8 *)&gDrawItemCount + gActiveDrawBuf * 4) = 0;
     *(s32 *)((s8 *)&gDrawItemCountB + gActiveDrawBuf * 4) = 0;
     gfxWindowCount = 0;

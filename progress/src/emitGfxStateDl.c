@@ -11,7 +11,7 @@ extern Gfx *gDisplayListPtr;
 extern u32 gDisplayStateFlagsShadow;
 extern s32 gDrawBufferScrollX[];
 extern s32 gDrawBufferScrollY[];
-extern s32 D_80273BA8[];
+extern s32 gDrawBufferFlags[];
 extern f32 gFadeBlendAmount;
 extern s32 gGfxStateFlags;
 extern u8 gLastChanAuxByte;
@@ -138,7 +138,7 @@ void uvTxtDraw(s32);
                 gRawWords(gDisplayListPtr++, 0x06000000, (unsigned int)&gStaticRdpDrawStateDl);
             } else {
                 uvTxtDraw(texIndex);
-                D_80273BA8[gActiveDrawBuf]++;
+                gDrawBufferFlags[gActiveDrawBuf]++;
             }
         }
         if (tex != NULL) {

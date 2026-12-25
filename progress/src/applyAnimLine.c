@@ -1,6 +1,6 @@
 void *__builtin_alloca(int);
 s32 applyAnimToEntity();
-s32 func_80200C28(void *, s32, f32);
+s32 sampleAnimLinePose(void *, s32, f32);
 s32 debugPrintf(s32);
 extern void *chanState;
 extern char sMsgAnimApplyLineNotDefined[];
@@ -24,6 +24,6 @@ void applyAnimLine(s32 entity, s32 line, f32 time)
   buf.g = lineDef[9];
   buf.e = 0;
   buf.f = 7;
-  func_80200C28(&buf, line, time);
+  sampleAnimLinePose(&buf, line, time);
   applyAnimToEntity(entity, &buf);
 }

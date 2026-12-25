@@ -25,7 +25,7 @@ u8 updateTimedEffect(u8 *, s32, f32); /* matched callee */
 s32 updateTumblingPart(void *, s32, f32); /* matched callee */
 s32 updateFadingPoolObj(s8 *, s32, f32);                  /* extern */
 s32 func_8028A038(void *, s32, f32);                /* extern */
-s32 func_80316528(void *, s32, f32);                /* extern */
+s32 updateExhaustEffect(void *, s32, f32);                /* extern */
 s32 isObjEnabled(void *, s32, f32);                 /* extern */
 s32 isObjEnabled158(void *, s32, f32);              /* extern */
 s32 isObjEnabled6C(void *, s32, f32);               /* extern */
@@ -102,7 +102,7 @@ void expireFinishedPoolObjects(u8 *gameState) {
     }
     for (i = 0; i < *(u8 *)(gameState + 0x6648); i++) {
         obj = ((u8 **)(gameState + 0x6600))[i];
-        if (obj != NULL && *(u8 *)(obj + 0x1B5) != 0 && (func_80316528(obj, *(s32 *)(gameState + 0x32A8), *(f32 *)(gameState + 0x32B0)) & 0xFF) == 0) {
+        if (obj != NULL && *(u8 *)(obj + 0x1B5) != 0 && (updateExhaustEffect(obj, *(s32 *)(gameState + 0x32A8), *(f32 *)(gameState + 0x32B0)) & 0xFF) == 0) {
             slot = ((u8 **)(gameState + 0x6600))[i];
             vtbl = *(u8 **)(slot + 0x100);
             *(s16 *)(slot + 0x1B4) = 0;

@@ -3,7 +3,7 @@
 s32 debugPrintf(s32 *, s32 *, s32 *, s32); /* extern */
 s32 uvSprtGetId();                                /* extern */
 s32 applySpriteProps(s32, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_802F62C8(void *, s32);             /* extern */
+s32 setupFighterPanelSprites(void *, s32);             /* extern */
 extern s32 D_803282B8;
 extern s32 D_803282CC;
 extern s32 D_803282EC;
@@ -77,13 +77,13 @@ extern void *gSlotBase;
     temp_v0 = (*(s32 *)((char *)(arg0) + 0x1BC));
     switch (temp_v0) {                              /* irregular */
     case 6:
-        func_802F62C8(arg0, 1);
+        setupFighterPanelSprites(arg0, 1);
         break;
     case 7:
-        func_802F62C8(arg0, 3);
+        setupFighterPanelSprites(arg0, 3);
         break;
     default:
-        func_802F62C8(arg0, 2);
+        setupFighterPanelSprites(arg0, 2);
         break;
     }
     if ((*(u8 *)((char *)(gameState) + 0x3624)) != 1) {

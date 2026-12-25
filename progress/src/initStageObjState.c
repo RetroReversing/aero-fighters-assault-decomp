@@ -46,7 +46,7 @@ u8 playMusicTrack(void *, s32, f32);
 void fillTileMap(u8, u8, u8);
 void func_802333A0(u8);
 void loadLevelDs(s32);
-void func_802F62C8(void *, s32);
+void setupFighterPanelSprites(void *, s32);
 void allocObjSpriteIds(void *);
 void initPlainSpriteIds(void *);
 void noopCallbackWithOneArgDup(void *);
@@ -79,7 +79,7 @@ s32 initStageObjState(Obj *obj, s32 mode) {
         obj->f174[i] = 1;
         i++;
     }
-    func_802F62C8(obj, 5);
+    setupFighterPanelSprites(obj, 5);
     obj->f8 = 0;
     obj->f1CA = 0;
     switch (obj->f4) {

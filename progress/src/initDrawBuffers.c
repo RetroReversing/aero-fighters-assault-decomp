@@ -30,7 +30,7 @@ extern s32 gPendingListCount;
 extern EntMtx *gEntityMatrixArray;
 extern s32 gDrawBufferScrollX[2];
 extern s32 gDrawBufferScrollY[2];
-extern s32 D_80273BA8[2];
+extern s32 gDrawBufferFlags[2];
 extern s32 gDrawItemCount[2];
 extern s32 gDrawItemCountB[2];
 extern s32 gPerBufferWorkPtrs[2];
@@ -51,7 +51,7 @@ extern u64 D_80271B80[];
 extern u64 *gDrawWorkBufBase;
 extern u64 *gDrawWorkBufEnd;
 
-void func_8021FFB4(void) {
+/* Allocates and clears the display list, draw command, window and entity matrix buffers, resets per-buffer draw state and sets the default viewport rectangle. */ void initDrawBuffers(void) {
     s32 i;
 
     gDisplayListBufs[0] = allocPoolBlock(gPoolConfig.dlCount * sizeof(Gfx));
@@ -71,7 +71,7 @@ void func_8021FFB4(void) {
     memsetBytes(gEntityMatrixArray, 0, gPoolConfig.mtxCount * sizeof(EntMtx));
     gDrawBufferScrollX[0] = gDrawBufferScrollX[1] = 0;
     gDrawBufferScrollY[0] = gDrawBufferScrollY[1] = 0;
-    D_80273BA8[0] = D_80273BA8[1] = 0;
+    gDrawBufferFlags[0] = gDrawBufferFlags[1] = 0;
     gDrawItemCount[0] = gDrawItemCount[1] = 0;
     gDrawItemCountB[0] = gDrawItemCountB[1] = 0;
     gPerBufferWorkPtrs[0] = 0x800DA800;
