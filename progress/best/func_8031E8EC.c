@@ -24,7 +24,7 @@ void uvGfxStatePush(void); /* matched callee */
 f32 normalizeVec3(void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
-M2C_UNK func_80221F44(f32, f32, f32, f32);          /* extern */
+M2C_UNK setRdpPrimAndFillColor(f32, f32, f32, f32);          /* extern */
 M2C_UNK gfxMatrixHandleCreate(f32 *);                       /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
 M2C_UNK uvGfxStateSetFlags(M2C_UNK);                     /* extern */
@@ -258,7 +258,7 @@ s32 __repair_phase_temp_ft0;
             } else {
                 uvGfxStateClearFlags(0x200000);
             }
-            func_80221F44((f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m7E) * D_803478DC, (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m80) * D_803478DC, (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m82) * D_803478DC, (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m84) * D_803478DC);
+            setRdpPrimAndFillColor((f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m7E) * D_803478DC, (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m80) * D_803478DC, (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m82) * D_803478DC, (f32) (((Rec_func_8031E8EC_arg0 *) arg0)->m84) * D_803478DC);
             if (gFxPaused == 0) {
       s16 temp_v0;
                 temp_v0 = (((Rec_func_8031E8EC_arg0 *) arg0)->mA4);

@@ -45,7 +45,7 @@ extern f32 D_80340ED8;
 extern f32 D_80340EDC;
 extern f32 D_80340EE0;
 
-s32 func_802AD9D0(u8 *arg0, void *arg1, void **arg2, s32 arg3, s32 *arg4, s32 arg5, f32 arg6, f32 arg7, s32 arg8) {
+s32 collectHudTargets(u8 *arg0, void *arg1, void **arg2, s32 arg3, s32 *arg4, s32 arg5, f32 arg6, f32 arg7, s32 arg8) {
     f32 spB8[16];
     f32 spE0[16];
     f32 spA4;

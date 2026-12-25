@@ -24,7 +24,7 @@ M2C_UNK setSubObjectLink(void *);                      /* extern */
 M2C_UNK initShuttleStats();                            /* extern */
 M2C_UNK queueObjResources(void *);                      /* extern */
 M2C_UNK initTrackPaths(void *);                      /* extern */
-M2C_UNK func_802FDC3C(void *);                      /* extern */
+M2C_UNK initTankPaths(void *);                      /* extern */
 M2C_UNK setFireBaseChanceMode1();                            /* extern */
 M2C_UNK setFireBaseChanceMode2();                            /* extern */
 M2C_UNK setObjectAngle(void *, M2C_UNK);             /* extern */
@@ -42,7 +42,7 @@ s32 func_802FED98(u8 *arg0_in_in, s32 arg1, M2C_UNK arg2, f32 unused_parameter, 
 
     initShuttleStats();
     initTrackPaths(arg0);
-    func_802FDC3C(arg0);
+    initTankPaths(arg0);
     do { queueObjResources(arg0); } while (0);
     temp_v0 = M2C_FIELD(arg3, M2C_UNK **, 0x1A0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0xB4)(M2C_FIELD(temp_v0, s16 *, 0xB0) + arg3, 4);

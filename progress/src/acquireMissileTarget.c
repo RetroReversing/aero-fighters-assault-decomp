@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_802AD9D0(s32, s32 *, void *, void *, void *, s32, f32, f32, s32); /* extern */
+s16 collectHudTargets(s32, s32 *, void *, void *, void *, s32, f32, f32, s32); /* extern */
 s32 getActorWorldMatrix();
 
-/* Computes the missile's world matrix and stores the target index found by func_802AD9D0 in its +0x10E slot. */ void acquireMissileTarget(u8 *missile) {
+/* Computes the missile's world matrix and stores the target index found by collectHudTargets in its +0x10E slot. */ void acquireMissileTarget(u8 *missile) {
     char worldMtx[0x40];
 
     getActorWorldMatrix(missile, worldMtx);
-    M2C_FIELD(missile, s16 *, 0x10E) = func_802AD9D0(M2C_FIELD(missile, s32 *, 0), worldMtx, missile + 0x128, missile + 0x114, missile + 0x13C, 5, M2C_FIELD(missile, f32 *, 0x154), M2C_FIELD(missile, f32 *, 0x158), M2C_FIELD(missile, s32 *, 0x8C));
+    M2C_FIELD(missile, s16 *, 0x10E) = collectHudTargets(M2C_FIELD(missile, s32 *, 0), worldMtx, missile + 0x128, missile + 0x114, missile + 0x13C, 5, M2C_FIELD(missile, f32 *, 0x154), M2C_FIELD(missile, f32 *, 0x158), M2C_FIELD(missile, s32 *, 0x8C));
 }

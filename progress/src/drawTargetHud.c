@@ -34,7 +34,7 @@ M2C_UNK func_802B5A88(void *, f32, f32);            /* extern */
 M2C_UNK func_802B6664(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_802B76F4(void *, f32);                 /* extern */
 void func_802B7B80(void *, s32, s32);            /* extern */
-M2C_UNK func_802B8B98(void *, M2C_UNK *);           /* extern */
+M2C_UNK drawTargetMarkers(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_802BAE3C(void *, s32);                 /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK); /* extern */
 s32 readSubObjField18C(void *);                          /* extern */
@@ -70,7 +70,7 @@ M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
     drawTargetHudBars(hud);
     drawTargetDistanceLabel(hud, distOffset);
     if (showTargetHud != 0) {
-        func_802B8B98(hud, targetMtx);
+        drawTargetMarkers(hud, targetMtx);
         func_802B5064(hud, getVehicleHeading(M2C_FIELD(hud, M2C_UNK **, 4)));
         func_802B6664(hud, targetMtx);
         do { screenX = readSubObjField18C(M2C_FIELD(hud, M2C_UNK **, 4)); } while (0);

@@ -27,7 +27,7 @@ M2C_UNK uvSprtDraw(s32);                         /* extern */
 M2C_UNK applySpriteProps(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 s32 getObjectSlot(void *, M2C_UNK);                 /* extern */
 M2C_UNK func_802B70F0(void *, M2C_UNK *, M2C_UNK *, f32 *, s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_802BA0B4(void *, s32, s32, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK projectTargetIcon(void *, s32, s32, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 f32 getVehicleAltitude(void *);                          /* extern */
 s32 getVehicleActive(void *);                          /* extern */
 f32 getVehicleHeading(void *);                          /* extern */
@@ -257,7 +257,7 @@ void func_802B6664(void *arg0_in, s32 arg1) {
                     }
                     if (temp_fs0 < (f32) M2C_FIELD(arg0, s32 *, 0x238))
                     {
-                        func_802BA0B4(arg0, arg1, M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), s32 *, 0x6F94), sp88, &sp84, &sp80, &sp7C, &sp78, &sp74);
+                        projectTargetIcon(arg0, arg1, M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), s32 *, 0x6F94), sp88, &sp84, &sp80, &sp7C, &sp78, &sp74);
                         temp_a3_8 = M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 0) + var_s0_2), M2C_UNK **, 0x6F94);
                         temp_a2_5 = M2C_FIELD(temp_a3_8, M2C_UNK **, 0x1A0);
                         M2C_FIELD(temp_a2_5, M2C_UNK (**)(void *, M2C_UNK *, void *, void *), 0x64)(M2C_FIELD(temp_a2_5, s16 *, 0x60) + temp_a3_8, &sp160, temp_a2_5, temp_a3_8);

@@ -2,7 +2,7 @@ typedef f32 Mtx[4][4];
 
 void mtxTranslateBy(void *, f32, f32, f32);
 void *spawnMissile(s32, void *, s32, f32, f32, f32, f32, f32, s32, s32, u8, u8);
-s32 func_802AD9D0(s32, void *, s32 *, s32 *, s32 *, s32, f32, f32, s32);
+s32 collectHudTargets(s32, void *, s32 *, s32 *, s32 *, s32, f32, f32, s32);
 void getActorWorldMatrix(void *, void *);
 void setMarkerMode(void *, s32);
 void setObjActiveValue(void *, s32);
@@ -21,7 +21,7 @@ void setMissileTarget(void *, s32);
     void *newMissile;
 
     getActorWorldMatrix(actor, &spA8);
-    targetCount = func_802AD9D0(
+    targetCount = collectHudTargets(
         *(s32 *)((u8 *)actor + 0),
         &spA8,
         spFC,

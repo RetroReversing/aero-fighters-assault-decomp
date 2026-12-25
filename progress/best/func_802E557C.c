@@ -11,7 +11,7 @@ void setVehicleMoveTarget(u8 *, u8 *, f32, f32, f32);
 s32 classifyAbsDistanceBand(u8 *, f32);
 void setEmitterActive(u8 *, s32);
 f32 getObjFloat10(u8 *);
-s32 resetObjChildSlots(u8 *);
+s32 func_802AB0D4(u8 *);
 s32 spawnUniqueWeapon(u8 *, u8 *);
 s32 triggerVehicleRumble(u8 *, u8 *, f32);
 u8 *getAuxSlot(u8 *, s32);
@@ -85,6 +85,8 @@ extern f32 D_80343F60[];
 extern f32 D_80343F64[];
 extern u8 gCoinPresetIndex;
 extern u8 sMusicVolumeLevel;
+typedef struct { s16 d; s16 i; void *f; } Mptr;
+#define VP(o, off) (*(Mptr **)((u8 *)(o) + (off)))
 #define F(p, T, off) (*(T *)((u8 *)(p) + (off)))
 #define MGR gVehicleManager
 #define SND (gVehicleManager + 0x8F4)
@@ -93,7 +95,6 @@ extern u8 sMusicVolumeLevel;
 
 s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
     s32 result;
-    u8 mode;
     f32 m0[16];
     f32 m1[16];
     f32 m2[16];
@@ -117,13 +118,16 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
     s32 hit3;
     s32 pad21C;
     s32 stage;
-    s32 padE[12];
+    s16 mode;
+    void *pp;
+    s32 padE[9];
     f32 z;
     f32 y;
     f32 x;
     Vols vols;
     f32 mc[16];
     f32 md[16];
+    s32 pad13C;
     f32 me[16];
     f32 mf[16];
     u8 *p;
@@ -136,41 +140,36 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
     s32 mode2;
     s32 alive;
 
+    (void)pad22C; (void)pad21C; (void)padE; (void)y; (void)x; (void)padB; (void)pad13C;
+
+    pp = &alive;
     link = updateTargetLink(arg0);
     ratio = F(arg0, f32, 0x4C) / F(arg0, f32, 0x48);
     mode = sGameMode;
     if (F(arg0, u8, 0x8F1) == 0) {
-        { void *vt1 = F(arg0, void *, 0x1A0);
-        ((void (*)(u8 *, void *))F(vt1, void *, 0x64))(VTHIS(arg0, vt1, 0x64), arg0 + 0x8F4); }
+        do { ((void (*)(u8 *, void *)) VP(arg0, 0x1A0)[12].f)(VP(arg0, 0x1A0)[12].d + (u8 *) (arg0), arg0 + 0x8F4); } while (0);
         F(arg0, u8, 0x8F1) = 1;
     }
     self8F4 = arg0 + 0x8F4;
     result = updateVehicleObject(arg0, arg1, arg2);
-    { void *vt2 = F(arg0, void *, 0x1A0);
-    ((void (*)(u8 *, void *))F(vt2, void *, 0x64))(VTHIS(arg0, vt2, 0x64), m0); }
+    do { ((void (*)(u8 *, void *)) VP(arg0, 0x1A0)[12].f)(VP(arg0, 0x1A0)[12].d + (u8 *) (arg0), m0); } while (0);
     setVehicleSecondEngineSound(arg0, (u8) (F(arg0, s16, 0x60) == 1));
     setVehicleEngineSound(arg0, (u8) (F(arg0, s16, 0x60) == 3));
     F(arg0, f32, 0x8C) = getSubObjectF32(F(arg0, u8 *, 0xC));
-    o = F(arg0, u8 *, 0xC);
-    { void *vt3 = F(o, void *, 0xD8);
-    F(arg0, f32, 0x90) = ((f32 (*)(u8 *))F(vt3, void *, 0x5C))(VTHIS(o, vt3, 0x5C)); }
+    do { F(arg0, f32, 0x90) = ((f32 (*)(u8 *)) VP(F(arg0, u8 *, 0xC), 0xD8)[11].f)(VP(F(arg0, u8 *, 0xC), 0xD8)[11].d + (u8 *) (F(arg0, u8 *, 0xC))); } while (0);
     if (F(arg0, f32, 0x8C) > 0.0f) {
         v = F(arg0, f32, 0x90) / F(arg0, f32, 0x8C);
     } else {
         v = 0.0f;
     }
-    { void *vt4 = F(arg0, void *, 0x1A0);
-    ((void (*)(u8 *, f32, f32 *))F(vt4, void *, 0x44))(VTHIS(arg0, vt4, 0x44), v, m0); }
-    { void *vt5 = F(arg0, void *, 0x1A0);
-    ((void (*)(u8 *, void *))F(vt5, void *, 0x64))(VTHIS(arg0, vt5, 0x64), m3); }
-    { void *vt6 = F(arg0, void *, 0x1A0);
-    ((void (*)(u8 *, void *))F(vt6, void *, 0x64))(VTHIS(arg0, vt6, 0x64), m1); }
-    { void *vt7 = F(arg0, void *, 0x1A0);
-    ((void (*)(u8 *, void *))F(vt7, void *, 0x64))(VTHIS(arg0, vt7, 0x64), m2); }
+    do { ((void (*)(u8 *, f32, f32 *)) VP(arg0, 0x1A0)[8].f)(VP(arg0, 0x1A0)[8].d + (u8 *) (arg0), v, m0); } while (0);
+    do { ((void (*)(u8 *, void *)) VP(arg0, 0x1A0)[12].f)(VP(arg0, 0x1A0)[12].d + (u8 *) (arg0), m3); } while (0);
+    do { ((void (*)(u8 *, void *)) VP(arg0, 0x1A0)[12].f)(VP(arg0, 0x1A0)[12].d + (u8 *) (arg0), m1); } while (0);
+    do { ((void (*)(u8 *, void *)) VP(arg0, 0x1A0)[12].f)(VP(arg0, 0x1A0)[12].d + (u8 *) (arg0), m2); } while (0);
     mtxTranslateBy(m1, 0.0f, -15.0f, 2.0f);
     mtxTranslateBy(m2, 0.0f, 15.0f, -1.0f);
-    a = F(arg0, f32, 0x7BC) * 20.0f * 0.0174533f;
-    b = F(arg0, f32, 0x7C0) * 20.0f * 0.0174533f;
+    a = 0.0174533f * (F(arg0, f32, 0x7BC) * 20.0f);
+    b = 0.0174533f * (F(arg0, f32, 0x7C0) * 20.0f);
     mtxRotateAxis(m3, a, 'z');
     mtxRotateAxis(m3, F(arg0, f32, 0x658) + F(arg0, f32, 0x5E0), 'x');
     mtxRotateAxis(m3, F(arg0, f32, 0x5E4) - a - b, 'y');
@@ -182,13 +181,10 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
     mode2 = mode;
     if (mode == 7) {
         o = getActiveVehicle(MGR);
-        { void *vt8 = F(o, void *, 0x6C);
-        ((void (*)(u8 *, void *))F(vt8, void *, 0xA4))(VTHIS(o, vt8, 0xA4), m0); }
+        do { ((void (*)(u8 *, void *)) VP(o, 0x6C)[20].f)(VP(o, 0x6C)[20].d + (u8 *) (o), m0); } while (0);
         if ((m0[13] < -3500.0f) || ((m0[13] < -2140.0f) && (m0[14] > 250.0f))) {
             F(arg0, u8, 0x24) = 1;
-            o = F(arg0, u8 *, 0xC);
-            { void *vt9 = F(o, void *, 0xD8);
-            ((void (*)(u8 *, f32))F(vt9, void *, 0xC4))(VTHIS(o, vt9, 0xC4), 1.0f); }
+            do { ((void (*)(u8 *, f32)) VP(F(arg0, u8 *, 0xC), 0xD8)[24].f)(VP(F(arg0, u8 *, 0xC), 0xD8)[24].d + (u8 *) (F(arg0, u8 *, 0xC)), 1.0f); } while (0);
             triggerVehicleRumble(MGR, arg0, 0.1f);
             if (F(arg0, f32, 0x50) == 0.0f) {
                 spawnUniqueWeapon(MGR, arg0);
@@ -196,14 +192,14 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
         }
     }
     if ((getVehicleActive(getObjectSlot(MGR, 1)) != 0) && (F(arg0, u8, 0x968) != 0)) {
-        flag = (u8) func_8030A56C((u8) getVehicleState(arg0), mode);
+        mode = (u8) func_8030A56C((u8) getVehicleState(arg0), mode);
         if (F(arg0, f32, 0x4C) <= 1.0f) {
             tryQueueSpeakerSentence(arg0);
             cnt = 0;
             if ((F(arg0, s32, 0x14) == 2) && (result == 0)) {
                 setActorAnimState(arg0, 1);
-                for (i = 0; i != 0xC; i += 4) {
-                    if ((arg0 != F(MGR + i, u8 *, 0x6EEC)) && (getVehicleActive(F(MGR + i, u8 *, 0x6EEC)) == 0)) {
+                for (sector = 0; sector != 0xC; sector += 4) {
+                    if ((arg0 != F(MGR + sector, u8 *, 0x6EEC)) && (getVehicleActive(F(MGR + sector, u8 *, 0x6EEC)) == 0)) {
                         cnt++;
                     }
                 }
@@ -226,7 +222,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
                 if (getVehicleState(arg0) != 2) {
                     checkAndQueueSentence(arg0);
                 }
-                if (flag != 0) {
+                if (mode != 0) {
                     tryQueueSpeakerSecondSentence(arg0);
                 }
                 queueAnimClip(SND, 0x3B, 0.05f, 1.0f);
@@ -285,8 +281,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
                 }
                 if (getObjectSlot(MGR, 1) != arg0) {
                     o = getObjectSlot(MGR, 1);
-                    { void *vt10 = F(o, void *, 0x1A0);
-                    ((void (*)(u8 *, void *))F(vt10, void *, 0x64))(VTHIS(o, vt10, 0x64), md); }
+                    do { ((void (*)(u8 *, void *)) VP(o, 0x1A0)[12].f)(VP(o, 0x1A0)[12].d + (u8 *) (o), md); } while (0);
                     mtxCopy(mc, md);
                     a = mc[12];
                     b = mc[13];
@@ -302,8 +297,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
                 }
                 if (getObjectSlot(MGR, 2) != arg0) {
                     o = getObjectSlot(MGR, 2);
-                    { void *vt11 = F(o, void *, 0x1A0);
-                    ((void (*)(u8 *, void *))F(vt11, void *, 0x64))(VTHIS(o, vt11, 0x64), mf); }
+                    do { ((void (*)(u8 *, void *)) VP(o, 0x1A0)[12].f)(VP(o, 0x1A0)[12].d + (u8 *) (o), mf); } while (0);
                     mtxCopy(me, mf);
                     a = me[12];
                     b = me[13];
@@ -328,9 +322,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
         if (((any1 != 0) || (hit2 != 0) || (hit3 != 0)) && ((isSlotStateFour() == 0) || ((hit1 != 5) && (hit2 != 5) && (hit3 != 5))) && ((mode2 == 3) || ((any1 != 0) && (hit1 != 2)) || ((hit2 != 0) && (hit2 != 2)) || ((hit3 != 0) && (hit3 != 2)))) {
             F(arg0, u8, 0x24) = 1;
             if ((hit3 != 0) && (hit3 != 2)) {
-                o = F(arg0, u8 *, 0xC);
-                { void *vt12 = F(o, void *, 0xD8);
-                ((void (*)(u8 *, f32))F(vt12, void *, 0x9C))(VTHIS(o, vt12, 0x9C), 0.0f); }
+                do { ((void (*)(u8 *, f32)) VP(F(arg0, u8 *, 0xC), 0xD8)[19].f)(VP(F(arg0, u8 *, 0xC), 0xD8)[19].d + (u8 *) (F(arg0, u8 *, 0xC)), 0.0f); } while (0);
             }
         }
         if (F(arg0, u8, 0x24) == 0) {
@@ -345,7 +337,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
             }
         }
         for (i = 0; i < F(MGR, u8, 0x6FB8); i++) {
-            if ((F(MGR + i * 4, u8 *, 0x6F94) != NULL) && (getVehicleActive(F(MGR + i * 4, u8 *, 0x6F94)) != 0)) {
+            if ((F(MGR + i * 4, u8 *, 0x6F94) != 0) && (getVehicleActive(F(MGR + i * 4, u8 *, 0x6F94)) != 0)) {
                 b = getApproxActorDistance(arg0, F(MGR + i * 4, u8 *, 0x6F94));
                 a = updateTargetLink(F(MGR + i * 4, u8 *, 0x6F94));
                 v = updateTargetLinkAlt(F(MGR + i * 4, u8 *, 0x6F94));
@@ -356,7 +348,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
             }
         }
         for (i = 0; i < F(MGR, u8, 0x6EFC); i++) {
-            if ((F(MGR + i * 4, u8 *, 0x6EEC) != NULL) && (getVehicleActive(F(MGR + i * 4, u8 *, 0x6EEC)) != 0)) {
+            if ((F(MGR + i * 4, u8 *, 0x6EEC) != 0) && (getVehicleActive(F(MGR + i * 4, u8 *, 0x6EEC)) != 0)) {
                 b = getApproxActorDistance(arg0, F(MGR + i * 4, u8 *, 0x6EEC));
                 a = updateTargetLink(F(MGR + i * 4, u8 *, 0x6EEC));
                 v = updateTargetLinkAlt(F(MGR + i * 4, u8 *, 0x6EEC));
@@ -367,7 +359,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
             }
         }
         if (arg0 == MGR + 0x365C) {
-            if ((MGR + 0x4E3C != NULL) && (getVehicleActive(MGR + 0x4E3C) != 0)) {
+            if ((MGR + 0x4E3C != 0) && (getVehicleActive(MGR + 0x4E3C) != 0)) {
                 b = getApproxActorDistance(arg0, MGR + 0x4E3C);
                 a = updateTargetLink(MGR + 0x4E3C);
                 v = updateTargetLinkAlt(MGR + 0x4E3C);
@@ -377,7 +369,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
                 }
             }
         } else if (arg0 == MGR + 0x4E3C) {
-            if ((MGR + 0x365C != NULL) && (getVehicleActive(MGR + 0x365C) != 0)) {
+            if ((MGR + 0x365C != 0) && (getVehicleActive(MGR + 0x365C) != 0)) {
                 b = getApproxActorDistance(arg0, MGR + 0x365C);
                 a = updateTargetLink(MGR + 0x365C);
                 v = updateTargetLinkAlt(MGR + 0x365C);
@@ -391,9 +383,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
         hit2 = lockOnTarget(MGR, self8F4, m0, 0.0f, 2.0f, F(arg0, s32, 0x14), 1);
         if ((hit2 != 0) && ((isSlotStateFour() == 0) || (hit2 != 5)) && ((mode2 == 3) || ((hit2 != 0) && (hit2 != 2)))) {
             F(arg0, u8, 0x24) = 1;
-            o = F(arg0, u8 *, 0xC);
-            { void *vt13 = F(o, void *, 0xD8);
-            ((void (*)(u8 *, f32))F(vt13, void *, 0x9C))(VTHIS(o, vt13, 0x9C), 0.0f); }
+            do { ((void (*)(u8 *, f32)) VP(F(arg0, u8 *, 0xC), 0xD8)[19].f)(VP(F(arg0, u8 *, 0xC), 0xD8)[19].d + (u8 *) (F(arg0, u8 *, 0xC)), 0.0f); } while (0);
         }
         if (F(arg0, u8, 0x24) == 0) {
             if ((stage != 4) && (stage != 5) && (mode2 != 7)) {
@@ -410,24 +400,20 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
         if ((getObjFloat10(F(arg0, u8 *, 0xC)) == 0.0f) && (F(arg0, u8, 0x77D) != 0)) {
             clearEntityFlags(F(arg0, s32, 4), 3);
             F(arg0, u8, 0x77D) = 0;
-            { void *vt14 = F(arg0, void *, 0x368);
-            ((void (*)(u8 *, f32))F(vt14, void *, 0x54))(VTHIS(arg0, vt14, 0x54) + 0x2B8, 0.0f); }
-            { void *vt15 = F(arg0, void *, 0x458);
-            ((void (*)(u8 *, f32))F(vt15, void *, 0x54))(VTHIS(arg0, vt15, 0x54) + 0x3A8, 0.0f); }
+            do { ((void (*)(u8 *, f32)) VP((arg0 + 0x2B8), 0xB0)[10].f)(VP((arg0 + 0x2B8), 0xB0)[10].d + (u8 *) ((arg0 + 0x2B8)), 0.0f); } while (0);
+            do { ((void (*)(u8 *, f32)) VP((arg0 + 0x3A8), 0xB0)[10].f)(VP((arg0 + 0x3A8), 0xB0)[10].d + (u8 *) ((arg0 + 0x3A8)), 0.0f); } while (0);
         }
         F(arg0, s8, 0x541) = 0;
         if (F(arg0, u8, 0x1D) != 0) {
-            resetObjChildSlots(MGR);
+            func_802AB0D4(MGR);
             if (F(arg0, u8, 0x790) == 0) {
                 o = F(arg0, u8 *, 0x770);
                 F(o, s16, 0x1B4) = 0;
-                { void *vt16 = F(o, void *, 0x100);
-                ((void (*)(u8 *))F(vt16, void *, 0x7C))(VTHIS(o, vt16, 0x7C) + 0x50); }
+                do { ((void (*)(u8 *)) VP((o + 0x50), 0xB0)[15].f)(VP((o + 0x50), 0xB0)[15].d + (u8 *) ((o + 0x50))); } while (0);
                 setObjSoundActive(F(arg0, u8 *, 0x770), 0);
                 o = F(arg0, u8 *, 0x774);
                 F(o, s16, 0x1B4) = 0;
-                { void *vt17 = F(o, void *, 0x100);
-                ((void (*)(u8 *))F(vt17, void *, 0x7C))(VTHIS(o, vt17, 0x7C) + 0x50); }
+                do { ((void (*)(u8 *)) VP((o + 0x50), 0xB0)[15].f)(VP((o + 0x50), 0xB0)[15].d + (u8 *) ((o + 0x50))); } while (0);
                 setObjSoundActive(F(arg0, u8 *, 0x774), 0);
                 startSoundEmitter(SND, arg0 + 0x780, 0x23, sumVarArgs(0x1388, 0), 0x38);
                 updateEmitterMtx(SND, arg0 + 0x780, m0);
@@ -439,9 +425,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
                 F(arg0, f32, 0x5F0) = arg1 + 7.0f;
                 updateVehicleAimPoint(arg0, m0);
                 mtxTranslateBy(m0, 0.0f, -link * 0.25f, 0.0f);
-                o = F(arg0, u8 *, 0xC);
-                { void *vt18 = F(o, void *, 0xD8);
-                ((void (*)(u8 *, void *))F(vt18, void *, 0xAC))(VTHIS(o, vt18, 0xAC), m0); }
+                do { ((void (*)(u8 *, void *)) VP(F(arg0, u8 *, 0xC), 0xD8)[21].f)(VP(F(arg0, u8 *, 0xC), 0xD8)[21].d + (u8 *) (F(arg0, u8 *, 0xC)), m0); } while (0);
                 setSubObjActive(F(arg0, u8 *, 0xC), 1);
             }
             if (F(arg0, f32, 0x5F4) <= arg1) {
@@ -452,7 +436,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
                 mg[13] = m0[13];
                 mg[14] = m0[14];
                 o = (u8 *) spawnEffectObj(MGR, mg, 2, 0.1f);
-                if (o != NULL) {
+                if (o != 0) {
                     setObjScale(o, F(arg0, f32, 0xA8) * 0.5f);
                 }
             }
@@ -507,7 +491,6 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
     if ((alive == 0) && (F(arg0, s32, 0x14) == 2) && (F(arg0, u8, 0x1D) == 0)) {
         func_8030C9EC(F(arg0, u8, 0x1B));
     }
-    { void *vt19 = F(arg0, void *, 0x1A0);
-    ((void (*)(u8 *, void *))F(vt19, void *, 0x64))(VTHIS(arg0, vt19, 0x64), self8F4); }
+    do { ((void (*)(u8 *, void *)) VP(arg0, 0x1A0)[12].f)(VP(arg0, 0x1A0)[12].d + (u8 *) (arg0), self8F4); } while (0);
     return result;
 }

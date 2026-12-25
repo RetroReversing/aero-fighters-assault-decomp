@@ -3,7 +3,7 @@ s32 setTextRgba();
 s32 getCurFontTextWidth();
 s32 drawTextAt();
 s32 func_8021F6F8();
-s32 func_80221F44();
+s32 setRdpPrimAndFillColor();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop(void);
 s32 uvGfxStateSetFlags();
@@ -132,7 +132,7 @@ void func_802B76F4(void *arg0, f32 arg1)
     m2c_initial_frame.view_spC0.value = 44.0f + temp_fv0;
     m2c_initial_frame.view_spBC.value = temp_ft2;
     gfxSetRenderMode(0x7B);
-    func_80221F44(0, 0x3F800000);
+    setRdpPrimAndFillColor(0, 0x3F800000);
     do
     {
       func_8021F6F8((s32) var_fs0, (s32) (var_fs0 + 8.0f), (s32) var_fs1, (s32) m2c_initial_frame.view_sp64.value, 1.0f * 0.125f, ((0, 9.0f)) * 0.125f, temp_ft2 * 0.125f, m2c_initial_frame.view_spC0.value * 0.125f);

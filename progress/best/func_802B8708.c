@@ -1,5 +1,5 @@
 s32 func_8021F6F8();
-s32 func_80221F44();
+s32 setRdpPrimAndFillColor();
 s32 uvGfxStatePush();
 s32 uvGfxStatePop();
 s32 uvGfxStateSetFlags();
@@ -76,7 +76,7 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
       sp48[0] = arg3 + ((s32) (((f32) arg5) * arg1));
     }
     sp54 = var_a0;
-    func_80221F44(arg6, arg7, var_a0);
+    setRdpPrimAndFillColor(arg6, arg7, var_a0);
     func_8021F6F8(var_a0, sp48[1], sp48[2], sp48[0], 0, 1.0f, 0.0f, 1.0f);
     if ((sp34 + 1) > (0.0f + 1))
     {
@@ -108,7 +108,7 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
       }
       sp54 = var_a0;
       func_8021F6F8(var_a0, sp48[1], sp44, sp48[0], 0, 1.0f, 0.0f, 1.0f);
-      func_80221F44(arg10, arg11, var_a0, arg12, arg13);
+      setRdpPrimAndFillColor(arg10, arg11, var_a0, arg12, arg13);
     }
   }
   else
@@ -130,7 +130,7 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
     sp2C = var_fv0;
     do
     {
-      func_80221F44(arg6, arg7, var_a0_2, arg4, arg8, arg9);
+      setRdpPrimAndFillColor(arg6, arg7, var_a0_2, arg4, arg8, arg9);
     }
     while (0);
     ;
@@ -149,7 +149,7 @@ void func_802B8708(void *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
         var_a1 = arg2 + ((s32) (var_fv0 * sp3C));
       }
       sp40 = var_a1;
-      func_80221F44(arg10, arg11, var_a1, arg12, arg13);
+      setRdpPrimAndFillColor(arg10, arg11, var_a1, arg12, arg13);
       func_8021F6F8(sp48[1], var_a1, arg3, sp34, 0, 1.0f, 0.f, 1.0);
     }
   }

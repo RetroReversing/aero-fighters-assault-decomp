@@ -3,7 +3,7 @@ s32 flushSpriteDrawRequests(void);
 s32 uvGfxStatePop(void);
 s32 uvGfxStateSetFlags(s32);
 s32 uvGfxStateClearFlags(s32);
-s32 func_802EB44C(void *);
+s32 drawResultsCounters(void *);
 s32 drawBestFighterHud(void *);
 s32 drawBestFighterScreen(void *);
 s32 drawBestFighterPanel(void *);
@@ -30,7 +30,7 @@ extern u8 sGameMode;
 
     switch (*(u8 *)((s8 *)screen + 4)) {
     case 3:
-        func_802EB44C(screen);
+        drawResultsCounters(screen);
         break;
     case 4:
         if (sGameMode == 0xC) {
@@ -71,7 +71,7 @@ extern u8 sGameMode;
             func_802F45CC(screen);
             break;
         case 7:
-            func_802EB44C(screen);
+            drawResultsCounters(screen);
             break;
         default:
             func_802F45CC(screen);

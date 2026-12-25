@@ -12,7 +12,7 @@ M2C_UNK setFireBaseChanceMode2();
 M2C_UNK setObjectAngle(void *, M2C_UNK);
 M2C_UNK setObjectPosition(void *, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK spawnBazeelBossParts(void *);
-M2C_UNK func_80320FCC(void *);
+M2C_UNK initBazeelBossPaths(void *);
 M2C_UNK spawnBazeelFixedParts(void *);
 M2C_UNK initBazeelHvrTanks(void *);
 extern u8 D_8032AA04;
@@ -54,7 +54,7 @@ typedef struct { s32 w[7]; } __repair_block7;
         M2C_FIELD(ctl, M2C_UNK (**)(void *, M2C_UNK *), 0x64)(M2C_FIELD(ctl, s16 *, 0x60) + boss + 0x70, &sp24);
         spawnBazeelBossParts(boss);
         spawnBazeelFixedParts(boss);
-        func_80320FCC(boss);
+        initBazeelBossPaths(boss);
         if (D_8032AA04 == 0) {
             initBazeelHvrTanks(boss);
         }

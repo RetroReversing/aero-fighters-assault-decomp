@@ -30,7 +30,7 @@ f32 normalizeVec3(void *); /* matched callee */
 void transformVec3ByMtx(void *, void *, void *); /* matched callee */
 void math_mtx4Identity(float *); /* matched callee */
 M2C_UNK uvVtxEndPoly();                            /* extern */
-M2C_UNK func_80221F44(f32, f32, f32, f32);          /* extern */
+M2C_UNK setRdpPrimAndFillColor(f32, f32, f32, f32);          /* extern */
 M2C_UNK gfxAddMatrixCmd(f32 *, M2C_UNK);              /* extern */
 M2C_UNK gfxMatrixHandleCreate(void *);                      /* extern */
 M2C_UNK uvGfxStatePop();                            /* extern */
@@ -248,7 +248,7 @@ void func_8031B00C(u8 *arg0, s32 arg1) {
             } else {
                 uvGfxStateClearFlags(0x200000);
             }
-            func_80221F44((f32) M2C_FIELD(arg0, s16 *, 0x7E) * D_80347774, (f32) M2C_FIELD(arg0, s16 *, 0x80) * D_80347774, (f32) M2C_FIELD(arg0, s16 *, 0x82) * D_80347774, (f32) M2C_FIELD(arg0, s16 *, 0x84) * D_80347774);
+            setRdpPrimAndFillColor((f32) M2C_FIELD(arg0, s16 *, 0x7E) * D_80347774, (f32) M2C_FIELD(arg0, s16 *, 0x80) * D_80347774, (f32) M2C_FIELD(arg0, s16 *, 0x82) * D_80347774, (f32) M2C_FIELD(arg0, s16 *, 0x84) * D_80347774);
             temp_fv0_2 = M2C_FIELD(arg0, f32 *, 0xE0);
             var_s6 = 0;
             spFC[1] = M2C_FIELD(arg0, f32 *, 0xD4) * temp_fv0_2;

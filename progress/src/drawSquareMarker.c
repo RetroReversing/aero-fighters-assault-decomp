@@ -2,7 +2,7 @@ void uvGfxStatePush(void);
 void uvGfxStateSetFlags(s32);
 void uvGfxStateClearFlags(s32);
 void gfxSetRenderMode(s32);
-void func_80221F44(f32, f32, s32, s32);
+void setRdpPrimAndFillColor(f32, f32, s32, s32);
 void func_8021F6F8(s32, s32, s32, s32, f32, f32, f32, f32);
 void uvGfxStatePop(void);
 
@@ -16,7 +16,7 @@ void uvGfxStatePop(void);
         uvGfxStateSetFlags(0x04C00000);
         uvGfxStateClearFlags(0x320FFF);
         gfxSetRenderMode(0x14D);
-        func_80221F44(1.0f, 1.0f, 0x3E800000, 0x3F000000);
+        setRdpPrimAndFillColor(1.0f, 1.0f, 0x3E800000, 0x3F000000);
         cx = *(f32 *)(marker + 0x50);
         radius = *(f32 *)(marker + 0x5C);
         cy = *(f32 *)(marker + 0x54);

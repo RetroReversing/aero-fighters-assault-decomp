@@ -1,10 +1,84 @@
-extern void *D_8024E6D0[5];
-extern s32 D_8024E6E4[3];
-extern f32 D_80252B08;
-extern f32 D_80252B0C;
+typedef struct { f32 x, y; } HullPoint;
+typedef struct { f32 x, y, z; } HullVec3;
+typedef struct { HullPoint *p[5]; } HullPoints;
 f32 dotVec2(void *, void *);
 s32 vec3Normalize(void *, void *);
+extern HullVec3 gHullDefaultVec3;
+extern HullPoints gHullVertexPtrScratch;
+extern f32 sHullLowestSearchInitial;
+extern f32 sHullNextSearchInitial;
 
-void func_80207C20(void **arg0, u8 *arg1) {
-    void *sp104[5]; s32 pad[2]; f32 spC0[5][3]; f32 spA8[3]; f32 spB4[3]; s32 sp7C[5]; s32 spA4; u8 sp9B; s32 var_fp; s32 i; f32 fmin; f32 fmin2; f32 d; u8 cnt; void *p; for (i = 0; i < 5; i++) { sp104[i] = D_8024E6D0[i]; } for (i = 0; i < 3; i++) { *(s32 *)&spA8[i] = D_8024E6E4[i]; } var_fp = 0; fmin = D_80252B08; cnt = *arg1; for (i = 0; i < 5; i++) { sp7C[i] = 0; } i = 0; for (i = 0; i < cnt; i++) { p = arg0[i]; if (*(f32 *)p < fmin) { fmin = *(f32 *)p; var_fp = i; } } sp104[0] = arg0[var_fp]; sp9B = 1; spB4[0] = 0.0f; spB4[1] = 0.0f; spB4[2] = 1.0f; if ((s32) cnt >= 2) { spA4 = 1; do { fmin2 = D_80252B0C; for (i = 0; i < cnt; i++) { if (sp7C[i] == 0) { p = arg0[i]; spA8[0] = ((f32 *)p)[0] - ((f32 *)sp104[0])[0]; spA8[1] = ((f32 *)p)[1] - ((f32 *)sp104[0])[1]; spA8[2] = 0.0f; if (vec3Normalize(spC0[i], spA8) != 0) { d = dotVec2(spB4, spC0[i]); if (d < fmin2) { fmin2 = d; var_fp = i; } } } } p = arg0[var_fp]; if (p != sp104[0]) { sp104[spA4] = p; sp7C[var_fp] = 1; spB4[0] = -spC0[var_fp][0]; spA4 = spA4 + 1; spB4[1] = 0.0f; sp9B++; spB4[2] = -spC0[var_fp][1]; } } while (spA4 != cnt); } for (i = 0; i < sp9B; i++) { arg0[i] = sp104[i]; } *arg1 = sp9B;
+void func_80207C20(HullPoint **points, u8 *count) {
+    HullPoints hull = gHullVertexPtrScratch;
+    s32 best;
+    HullPoint *cur;
+    HullVec3 dirs[5];
+    HullVec3 dir;
+    HullVec3 d = gHullDefaultVec3;
+    s32 j;
+    s32 i;
+    s32 pad0;
+    u8 hullCount;
+    f32 min;
+    f32 dot;
+    s32 used[5];
+    HullPoint *p;
+    HullPoint *next;
+    s32 pad1[1];
+    u8 n;
+
+    min = sHullLowestSearchInitial;
+    n = *count;
+    best = 0;
+    used[0] = 0;
+    used[1] = 0;
+    used[2] = 0;
+    used[3] = 0;
+    used[4] = 0;
+    for (j = 0; j < n; j++) {
+        cur = points[j];
+        if (cur->x < min) {
+            min = cur->x;
+            best = j;
+        }
+    }
+    hullCount = 1;
+    cur = points[best];
+    hull.p[0] = cur;
+    dir.x = 0.0f;
+    dir.y = 1.0f;
+    dir.z = 0.0f;
+    for (j = 1; j < n; j++) {
+        min = sHullNextSearchInitial;
+        for (i = 0; i < n; i++) {
+            if (used[i] == 0) {
+                p = points[i];
+                d.x = p->x - cur->x;
+                d.y = p->y - cur->y;
+                d.z = 0.0f;
+                if (vec3Normalize(&dirs[i], &d) != 0) {
+                    dot = dotVec2(&dir, &dirs[i]);
+                    if (dot < min) {
+                        min = dot;
+                        best = i;
+                    }
+                }
+            }
+        }
+        next = points[best];
+        if (next == hull.p[0]) {
+            break;
+        }
+        hull.p[j] = next;
+        used[best] = 1;
+        cur = next;
+        dir.x = -dirs[best].x;
+        dir.y = -dirs[best].y;
+        dir.z = 0.0f;
+        hullCount++;
+    }
+    for (j = 0; j < hullCount; j++) {
+        points[j] = hull.p[j];
+    }
+    *count = hullCount;
 }

@@ -26,7 +26,7 @@ u8 getObjByte1CDup(void *); /* matched callee */
 f32 getApproxActorDistance(void *, void *);             /* extern */
 extern f32 D_80341764;
 
-s32 func_802BA0B4(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8) {
+s32 projectTargetIcon(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8) {
     f32 temp_fa0;
     f32 temp_fv1;
     f32 sp54;

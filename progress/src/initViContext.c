@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void __osViSwapContext(void); /* matched callee */
-M2C_UNK func_802481C0(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK zeroMemory(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 osTvType;
 extern s32 D_A4400000;
 extern u32 D_A4400010;
@@ -30,7 +30,7 @@ extern M2C_UNK gOsViModePal;
 extern M2C_UNK *gOsViNextContext;
 
 /* Sets up the VI context buffer from the TV type: picks the PAL, MPAL or NTSC mode and AI clock, resets the VI status register, then swaps the VI context in. */ void initViContext(void) {
-    func_802481C0(&gOsViContextBufA, 0x60);
+    zeroMemory(&gOsViContextBufA, 0x60);
     gOsViNextContext = &gOsViContextBufA;
     __osViCurr = (M2C_UNK *)((s8 *)&gOsViContextBufA + 0x30);
     M2C_FIELD(&gOsViContextBufA, s16 *, 0x32) = 1;
