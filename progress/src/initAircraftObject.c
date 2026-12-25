@@ -1,7 +1,7 @@
 void *getAuxSlot(s32, s32);
 s32 setSubObjectLink(void *);
 s32 spawnDamageParts(void *);
-s32 func_803007C8(void *);
+s32 initCraftParts(void *);
 s32 initAircraftState(void *);
 s32 spawnStandardVehicleParts(void *);
 s32 setFireBaseChanceMode1();
@@ -16,7 +16,7 @@ s32 initAircraftObject(void *aircraft, s32 auxBase, s32 unused2, u8 *obj) {
 
     initAircraftState(aircraft);
     if ((*(u8 *)((s8 *)aircraft + 0x28)) == 0) {
-        func_803007C8(aircraft);
+        initCraftParts(aircraft);
         spawnDamageParts(aircraft);
         spawnStandardVehicleParts(aircraft);
     }
