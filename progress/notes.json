@@ -13126,14 +13126,6 @@
   "score_after": 12211
  },
  {
-  "function": "func_80210A44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft is a 1984-byte loop with unusual float-to-u8 conversions. Next step: compile the draft once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796659252.683126,
-  "score_before": 32580,
-  "score_after": 32580
- },
- {
   "function": "parseModelCommChunk",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft has compile errors, e.g. `(D_80275A2C * 0x30) + D_80275A28` adds an integer to a pointer through an invalid operand, and `temp_s0` is declared as u8* but assigned from a u16*. An older ido-5.3 score of 20267 is recorded, but it is far off. Next step: fix the pointer arithmetic, then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -32520,15 +32512,6 @@
   "score_after": 12211
  },
  {
-  "function": "func_80210A44",
-  "text": "Compiled a hand-written stub (score 36120, worse than saved 15300); the stub was an experiment that did not capture the function, so do not reuse it. Structure from target asm: loop over arg1 elements with stride 0x10 (odd count handled first, then pairs, 'if (var_v0 != arg1) goto loop'). Per element: field at +0xC (u8, scaled by arg2), +0xD (u8, scaled by arg3), +0xE (u8, scaled by arg4); multiplier is arg*x when u16 at +6 != 0, else arg*arg*arg*x. Float-to-u8 uses ctc1/cfc1 rounding-mode juggling (the unsigned conversion of values >= 2^31 via 0x4F000000 subtraction), so the m2c draft's (s32)<0 += 2^32 checks are plausible. Next step: start from the saved best (get_candidate base=saved_best), compile once, and fix the control-flow skeleton (odd-count prologue + paired loop) before tuning the float conversion helpers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796797315.274456,
-  "score_before": 15300,
-  "score_after": 15300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
- },
- {
   "function": "parseModelCommChunk",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session; released at low effort budget. The machine draft is a 1984-byte function that builds OBJ/part/material tables: it calls func_80225424 (a read-from-stream helper taking (dst, &arg0, size)) many times, func_8022B948 (alloc(size, align)) and func_8022B460 (memcpy-like), with a D_80275A28 table of 0x30-byte entries and a 0x10-byte stride per vertex/poly. Draft has compile errors (pointer arithmetic on D_80275A2C, temp_s0 typed u8* vs u16*), so fix the types first (e.g. D_80275A2C as u32 and index via (u8*)D_80275A28 + n*0x30). Next step: fix the compile errors in the draft, compile once, then read the first mismatch in the prologue (sp-stack offsets for the spXX locals).",
   "by": "api-claude-haiku-5-5-20",
@@ -41809,15 +41792,6 @@
   "created_at": 1796822131.152268,
   "score_before": 12211,
   "score_after": 12211
- },
- {
-  "function": "func_80210A44",
-  "text": "No match. Best C is my simple loop (score 78150, worse than the saved 15300). It has the right shape but not the target's structure: the target handles an odd first element (arg1 & 1) before a 2-element unrolled loop (`beqz v1` on arg1&1, then `if (var_v0 != arg1) goto loop`). Each element: byte at +0xC scaled by arg2, +0xD by arg3, +0xE by arg4, where the scale is arg*arg*arg when the halfword at +6 is zero and plain arg otherwise. The u8 conversions go through the unsigned-word path (sign check, +4294967296.0f), so `(u8)(s32)` alone won't reproduce them. Next step: start from the saved-best C, rebuild the odd-element branch first, then the pair loop, and only then look at the float-to-u8 conversion sequence.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796822237.704201,
-  "score_before": 15300,
-  "score_after": 15300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
  },
  {
   "function": "parseModelCommChunk",
@@ -53486,15 +53460,6 @@
   "score_after": 12211
  },
  {
-  "function": "func_80210A44",
-  "text": "No match. Structure is right: arg1<=0 return; if (arg1&1) process element 0 (i=1, return if arg1==1); then do-while over pairs (i, i+1), i+=2, until i==arg1. Element = 0x10 stride; u16 flag at +6; u8 fields at +0xC (scale arg2), +0xD (arg3), +0xE (arg4); each: v=(f32)(u32)byte; t = flag!=0 ? a*v : a*a*a*v; byte=(u8)(u32)t. Best C is a clean struct-based version (score 28260, revision daec86edb26ddb591171; it is worse than the historical 15300 saved). Remaining diffs: first-element block computes andi/beqz on arg1&1 using t6 and the pointer copies (target uses v0/v1 = a0 copies), the e-field load is hoisted early by IDO scheduling, and register allocation of f-temps (target uses f0/f2/f16 chain). Next step: try writing the prefix's pointer as `u8 *v1 = arg0` copies and keep flag load after the first float conversion, or try the saved_best recovery plus try_local_repairs(structured_backedge, guard_forward_jump).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796849605.982215,
-  "score_before": 15300,
-  "score_after": 15300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
- },
- {
   "function": "parseModelCommChunk",
   "text": "Not attempted in depth; session context budget is nearly used. Compiled only a 3-line stub (score 48793, stub only). Target is a 496-insn OBJ/part/material loader with a 0xF8-byte frame (s3 = sp+0xF8 frame base, args saved at 0xF8($sp)). Draft (m2c) uses undeclared helpers (func_80225424(dst, &arg0, size) = stream read; func_8022B948(size, align) = alloc; func_8022B460 memcpy-like; func_80231C58 is a debug/assert-like call with string args). Next step: write the full control flow from the draft (3 stream reads of u16 count / u8 / u8 / u8, alloc count*0x10, copy, then loop over sp92 entries with nested loops over parts and materials) and match stack layout first.",
   "by": "api-claude-haiku-5-5-20",
@@ -58519,14 +58484,6 @@
   "score_after": 12211
  },
  {
-  "function": "func_80210A44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The current C (rev 2d57cf3c7f203741d643) is the broken m2c draft with goto/loop labels; saved best 15300 is an older variant. Per the earlier handoff, the structure is: arg1<=0 returns; if (arg1&1) process element 0 (return if arg1==1); then a do-while over pairs (i, i+1), i+=2, until i==arg1. Each element is 0x10 bytes: u16 flag at +6 selects arg*v (flag!=0) or arg*arg*arg*v (flag==0); u8 fields at +0xC (scale arg2), +0xD (arg3), +0xE (arg4), each stored back as (u8)(u32)t. The u8 fields are read as signed in the draft (the +4294967296.0f adjustments), which is probably wrong. Next step: write the clean struct-based loop with one helper expression per field (no goto), keep the odd-element peel before the paired loop, compile once, and read the diff for the odd-element peel order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796866056.3133938,
-  "score_before": 15300,
-  "score_after": 15300
- },
- {
   "function": "parseModelCommChunk",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The current C (rev b31dad5ccaa7fc22c030) is the m2c draft for a 496-instruction OBJ/part/material loader with a 0xF8-byte frame. It does not build as written: stray declarations inside blocks (`u16 *spE8;` inside an if), `goto loop_8` into a block, `(s8 *) (s8 *) temp_s1` casts, a `func_80225424(temp_s0 + 4, &arg0, 1, spEC)` call with 4 args to a 3-arg callee, and an invalid `temp_a0 = (...) * 0x30` char assignment. Helpers: func_80225424(dst, &stream, size) is a stream read; func_8022B948(size, align) is an allocator; func_8022B460 is a memcpy-like; func_80231C58 is a debug/assert-like call with a string. Next step: write the top-level sequence (three u16/u8 stream reads, the allocation of count*0x10, the per-part loop, then the 0x28-byte result struct) as a separate small helper per block, compile one block at a time (e.g. the first 4 stream reads and the alloc) to fix the frame layout before the nested loops.",
   "by": "api-claude-haiku-5-5-20",
@@ -62968,14 +62925,6 @@
   "score_after": 12211
  },
  {
-  "function": "func_80210A44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, so no compile was run. The current C (rev 2d57cf3c7f203741d643) is a broken m2c draft with goto and loop labels. Structure: arg1<=0 returns; if (arg1&1) process element 0 (return if arg1==1); then a do-while over element pairs (i, i+1), i+=2, until i==arg1. Each element is 0x10 bytes: u16 flag at +6; u8 fields at +0xC (scale arg2), +0xD (arg3), +0xE (arg4). Each field: v=(f32)(u32)byte; t = flag!=0 ? a*v : a*a*a*v; byte=(u8)(u32)t. Next step: start from the clean struct-based version (rev daec86edb26ddb59..., score 28260) and compile it to find the first mismatch, rather than the m2c draft.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796877200.574374,
-  "score_before": 15300,
-  "score_after": 15300
- },
- {
   "function": "parseModelCommChunk",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session effort budget nearly used, so no compile was run. The current C (rev b31dad5ccaa7fc22c030) is an m2c draft for a 496-insn OBJ/part/material loader with a 0xF8-byte frame. It does not build as written: stray declarations inside blocks (`u16 *spE8;` inside an if), `goto loop_8` into a block, `(s8 *) (s8 *) temp_s1` casts, and `func_80225424` called with 4 args. Next step: fix the build errors first (declare helpers func_80225424(void*, void*, s32) and func_8022B948(s32, s32) with proper prototypes; hoist spE8 to the top of the function), compile once, and check the frame size against the target prologue (0xF8).",
   "by": "api-claude-haiku-5-5-20",
@@ -64301,15 +64250,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:e0ba7bdf0bc68e619d7f64fcd430e45fbfb2a88a4dd1b7ce97848d3c92630219"
  },
  {
-  "function": "func_80210A44",
-  "text": "Rewrote as clean C: Elem struct (u16 flag at 6, u8 x/y/z at 0xC/0xD/0xE, stride 0x10). Each element: flag!=0 ? a*(f32)v : a*a*a*(f32)v, stored via (u8)(u32)f; three such per element for arg2/arg3/arg4. Structure: i=0; if(n>0){ if(n&1){elem0; i=1;} if(i!=n) do{ pair(i,i+1); i+=2;}while(i!=n); }. Scores: 55185 (odd path with early return), 54730 (i=0 at top, current best of these: rev a6a3e4540ae12114ced0). Saved best 15095 is the m2c draft with goto and is still far off. First mismatch: target does `move $v0,$zero` before `andi $v1,$a1,1` and the odd element's loads are interleaved; target uses v0/v1 aliased to a0 (move v0,a0; move v1,a0), mine uses t6/t1 registers, and the conversion sequence (cvt.s.w/add 2^32 unsigned path) is ordered differently. Next step: write the odd-element path with separate pointer temps (p = arg0 for element 0 and q = arg0 for the pair loop), e.g. declare two Elem* pointers that both alias arg0 so IDO keeps them in v0/v1; try an unsigned-conversion form (u32 temp = e->x; f=(f32)temp) to match the bgez-on-byte sequence.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796951573.870096,
-  "score_before": 15300,
-  "score_after": 15300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
- },
- {
   "function": "func_8020CE90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this session. Target is 642 insns (2304 bytes): float blend of 4 channel bytes per record (u16 flag at +6 selects blend form; channels at +0xC/+0xD/+0xE, and arg3 record handled separately), with an arg1&1 odd/even split and the loop over records at stride 0x10. Saved m2c draft does not compile (pointer vs s32 comparison `var_v0 != arg1`, and goto into do-body). Earlier clean rewrite compiled but was a stub (152/576 insns) and lacked the float->unsigned-byte cfc1/ctc1 conversion sequences and mtc1 $at constant loads. Next step: write the loop as a plain s32 index i over 0..arg1 with per-record u8 *rec = arg0 + i*0x10, and implement the unsigned-byte conversion (s32 test + 4294967296.0f add) exactly as the draft does, then fix odd/even structure first; check the trailing arg3 record block last.",
   "by": "api-claude-haiku-5-5-20",
@@ -64325,15 +64265,6 @@
   "score_before": 3611,
   "score_after": 2078,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
- },
- {
-  "function": "func_80210A44",
-  "text": "Clean rewrite tried: Elem struct (u16 flag @6, u8 x/y/z @0xC/0xD/0xE, stride 0x10), per-field SC(a,fl,v)=fl!=0 ? a*(f32)(u32)v : a*a*a*(f32)(u32)v, stored (u8)(u32). Structure: if(n>0){ if(n&1){elem0; i=1; if(n==1) return;} do{ elem i; elem i+1; i+=2;}while(i!=n); }. Judged: hoisted fl variant 25810; inline p->flag variant 48380 (worse). Target does not hoist flag: it loads x, converts, then loads the flag per-field (lhu a2,6(v0)) with element 0 base in v0 and a second base in v1; the target's odd path differs in order and register layout far more than the C shape. Saved best 15095 (m2c-derived) remains the best. Next step: write the odd path as target order (lbu x; convert; lhu flag; store x; then y, z) with separate pointers v0/v1 and check the flag-per-field test ordering; or consider the 4-register-cast variants for the signed-u8 conversion.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796952562.670748,
-  "score_before": 15300,
-  "score_after": 15300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
  },
  {
   "function": "func_8020CE90",
@@ -64359,15 +64290,6 @@
   "created_at": 1796953428.833778,
   "score_before": 2078,
   "score_after": 2078
- },
- {
-  "function": "func_80210A44",
-  "text": "Stalled. Saved best 15095 (rev 555c0f45a96749d6653b) remains the machine-draft-based C. Tried a clean rewrite (Elem struct, flag ? a*(f32)v : a*a*a*(f32)v via macro, (u8)(u32)f stores, if(n&1){elem0; i=1; if(n==1)return;} do{pair}while(i!=n)): 48380, much worse. The target's per-element sequence is: load x, convert, load flag, branch, mul, then cfc1/ctc1 u32 conversion, and the flag is re-read per field in a different order than the macro form, so the select-per-field structure does not match. Next step: write each of the three field updates as explicit if/else blocks with the flag re-read from memory before each (as the target does: lhu $a2,6(...) before each branch), and compare; keep the machine draft as fallback.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796953471.677515,
-  "score_before": 15300,
-  "score_after": 15300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
  },
  {
   "function": "initBlockPoolObj",
@@ -86395,14 +86317,6 @@
   "score_after": 21
  },
  {
-  "function": "func_80210A44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (low effort budget). Saved best 15095 at 555c0f45a96749d6653b (score 15300 historical). The current draft is a goto/label ladder (block_14, loop_0 with a trailing '} if (var_v0 != arg1) goto loop_0;') and uses M2C_FIELD, so it does not compile as shown. Previous attempts: a clean Elem-struct rewrite with a per-field macro (flag ? a*x : a*a*a*x, stored via (u8)(u32)) scored 25810 when the flag was hoisted and 48380 when it was re-read inline, so the target does NOT hoist the flag: it loads x, converts, then loads the flag per field. Next step: keep the 'if (n&1) { elem0; i=1; if (n==1) return; }' head and write the pair loop as a plain do/while over i, reading the flag from each element right before its multiply, then judge the frame and register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797080077.176001,
-  "score_before": 15095,
-  "score_after": 15095
- },
- {
   "function": "setupFighterPanelSprites",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (low effort budget). Saved best 5882 at cbac74104fa5f9ab1441. The draft uses M2C_FIELD and goto labels into switch cases (switch_1_12..17 and block_8/block_9), so it does not compile as shown. Target: 526 insns, frame 0x60, a0 saved at 0x60. Structure: a switch on func_80318784(func_802AEDD4(D_8032AA74,1)) with cases 1..4,10,11 mapping to a bitmask value (4,2,1,8,0x10,0x20) that then goes to a shared block, then a switch on arg1 (0..5) whose cases share bodies with the first switch. Next step: split the two switches into separate static helpers or put each case body in its own block with no gotos, then judge the frame before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -101555,15 +101469,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ab2d0e6da5e1f25e3c35708e5a023fe33d1966240506d26b750bf9ee398f43e"
  },
  {
-  "function": "func_80210A44",
-  "text": "Cannot get closer in this session: the clean rewrite is at 48380 after 1 compile (no better than the saved best 14795). The remaining mismatch is the target's per-channel float-to-u8 conversion sequence and block layout, which earlier agents also failed to reproduce. Restore saved_best (14795) for any next attempt.",
-  "by": "claude-haiku-61",
-  "created_at": 1797289866.420572,
-  "score_before": 15300,
-  "score_after": 15300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
- },
- {
   "function": "parseModelCommChunk",
   "text": "Cannot get closer this session: the stub is 42741 (worse than saved best 13307) and a faithful body needs a full rewrite of ~500 instructions with nested loops, a 0xF8 frame and a material-table search. Restore saved_best (13307) and rebuild control flow from the target assembly before tuning. Next step: hoist all locals of the saved draft to the top and compile once to get the frame size right.",
   "by": "claude-haiku-61",
@@ -109201,14 +109106,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ab2d0e6da5e1f25e3c35708e5a023fe33d1966240506d26b750bf9ee398f43e"
  },
  {
-  "function": "func_80210A44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to keep the claim free. The saved best (rev 555c0f45a96749d6653b, score 15095) is the m2c draft and does not build as-is: it has an unparseable goto/label mess around block_14 and loop_0, and a stray arg0_in reassignment. Prior notes: a clean rewrite scored 48380 and local repairs reached 28260 at best. The open problem is the per-channel float-to-u8 conversion sequence (cfc1/ctc1 u32 conversion, sign-fixup add of 2^32 on the u8 reload) and the block layout. Next step: restore saved_best, rewrite the odd-count first element and the do-while pair loop as plain C, then compile before touching conversions.",
-  "by": "claude-haiku-61",
-  "created_at": 1797392546.669127,
-  "score_before": 14795,
-  "score_after": 14795
- },
- {
   "function": "parseModelCommChunk",
   "text": "claude-haiku-61: Releasing now, and not spending the remaining compiles. The candidate c73e79768adaad51b36e compiles (score 13461; saved best 13307 is a different source). Fixed so far: hoisted spE8, goto loop_8 replaced with a while loop, local M2C_FIELD define. It cannot get closer this session because the material-loop struct cursors in the draft are inconsistent (var_s5 advances by 8 while the poly records use stride 0x10), so the structure needs to be rebuilt from the assembly, not tuned. Frame is 0x110 vs target 0xf8, shifting every sp-relative offset.\ncompiled the hoisted, goto-free draft; measured frame and stack offsets\nscore 13461, frame 0x110 vs target 0xf8, first mismatch is the frame size",
   "by": "claude-haiku-61",
@@ -113788,15 +113685,6 @@
   "score_before": 12874,
   "score_after": 12874,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9ab2d0e6da5e1f25e3c35708e5a023fe33d1966240506d26b750bf9ee398f43e"
- },
- {
-  "function": "func_80210A44",
-  "text": "claude-haiku-61: Cannot get closer in this session. A clean loop rewrite builds but scores 39505, worse than the saved best 14795, and the first mismatch is entry block layout (target: `move $v0,$zero` then `andi $v1,$a1,1`, u16 at +6 loaded only inside the odd branch; mine hoists the loads). The saved best is an m2c draft that does not compile (goto into loop_0). Next step: start from get_candidate(base=\"saved_best\"), fix only the goto/label build errors, then compare the first mismatch before touching registers. Eight `mov.s $f2,$f16` in the target suggest the arg2/arg3/arg4 float operands are reused across channels.",
-  "by": "claude-haiku-61",
-  "created_at": 1797407689.730489,
-  "score_before": 15300,
-  "score_after": 15300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
  },
  {
   "function": "parseModelCommChunk",
@@ -134056,5 +133944,117 @@
   "score_before": 11942,
   "score_after": 10532,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:91d07ac8144c847cc963fe127848c40ea2b766212192c5a015338e06cde59415"
+ },
+ {
+  "function": "func_80210A44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and released unworked. The draft is a 1984-byte loop with unusual float-to-u8 conversions. Next step: compile the draft once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796659252.683126,
+  "score_before": 32580,
+  "score_after": 32580
+ },
+ {
+  "function": "func_80210A44",
+  "text": "Compiled a hand-written stub (score 36120, worse than saved 15300); the stub was an experiment that did not capture the function, so do not reuse it. Structure from target asm: loop over arg1 elements with stride 0x10 (odd count handled first, then pairs, 'if (var_v0 != arg1) goto loop'). Per element: field at +0xC (u8, scaled by arg2), +0xD (u8, scaled by arg3), +0xE (u8, scaled by arg4); multiplier is arg*x when u16 at +6 != 0, else arg*arg*arg*x. Float-to-u8 uses ctc1/cfc1 rounding-mode juggling (the unsigned conversion of values >= 2^31 via 0x4F000000 subtraction), so the m2c draft's (s32)<0 += 2^32 checks are plausible. Next step: start from the saved best (get_candidate base=saved_best), compile once, and fix the control-flow skeleton (odd-count prologue + paired loop) before tuning the float conversion helpers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796797315.274456,
+  "score_before": 15300,
+  "score_after": 15300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
+ },
+ {
+  "function": "func_80210A44",
+  "text": "No match. Best C is my simple loop (score 78150, worse than the saved 15300). It has the right shape but not the target's structure: the target handles an odd first element (arg1 & 1) before a 2-element unrolled loop (`beqz v1` on arg1&1, then `if (var_v0 != arg1) goto loop`). Each element: byte at +0xC scaled by arg2, +0xD by arg3, +0xE by arg4, where the scale is arg*arg*arg when the halfword at +6 is zero and plain arg otherwise. The u8 conversions go through the unsigned-word path (sign check, +4294967296.0f), so `(u8)(s32)` alone won't reproduce them. Next step: start from the saved-best C, rebuild the odd-element branch first, then the pair loop, and only then look at the float-to-u8 conversion sequence.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796822237.704201,
+  "score_before": 15300,
+  "score_after": 15300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
+ },
+ {
+  "function": "func_80210A44",
+  "text": "No match. Structure is right: arg1<=0 return; if (arg1&1) process element 0 (i=1, return if arg1==1); then do-while over pairs (i, i+1), i+=2, until i==arg1. Element = 0x10 stride; u16 flag at +6; u8 fields at +0xC (scale arg2), +0xD (arg3), +0xE (arg4); each: v=(f32)(u32)byte; t = flag!=0 ? a*v : a*a*a*v; byte=(u8)(u32)t. Best C is a clean struct-based version (score 28260, revision daec86edb26ddb591171; it is worse than the historical 15300 saved). Remaining diffs: first-element block computes andi/beqz on arg1&1 using t6 and the pointer copies (target uses v0/v1 = a0 copies), the e-field load is hoisted early by IDO scheduling, and register allocation of f-temps (target uses f0/f2/f16 chain). Next step: try writing the prefix's pointer as `u8 *v1 = arg0` copies and keep flag load after the first float conversion, or try the saved_best recovery plus try_local_repairs(structured_backedge, guard_forward_jump).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796849605.982215,
+  "score_before": 15300,
+  "score_after": 15300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
+ },
+ {
+  "function": "func_80210A44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. The current C (rev 2d57cf3c7f203741d643) is the broken m2c draft with goto/loop labels; saved best 15300 is an older variant. Per the earlier handoff, the structure is: arg1<=0 returns; if (arg1&1) process element 0 (return if arg1==1); then a do-while over pairs (i, i+1), i+=2, until i==arg1. Each element is 0x10 bytes: u16 flag at +6 selects arg*v (flag!=0) or arg*arg*arg*v (flag==0); u8 fields at +0xC (scale arg2), +0xD (arg3), +0xE (arg4), each stored back as (u8)(u32)t. The u8 fields are read as signed in the draft (the +4294967296.0f adjustments), which is probably wrong. Next step: write the clean struct-based loop with one helper expression per field (no goto), keep the odd-element peel before the paired loop, compile once, and read the diff for the odd-element peel order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796866056.3133938,
+  "score_before": 15300,
+  "score_after": 15300
+ },
+ {
+  "function": "func_80210A44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, so no compile was run. The current C (rev 2d57cf3c7f203741d643) is a broken m2c draft with goto and loop labels. Structure: arg1<=0 returns; if (arg1&1) process element 0 (return if arg1==1); then a do-while over element pairs (i, i+1), i+=2, until i==arg1. Each element is 0x10 bytes: u16 flag at +6; u8 fields at +0xC (scale arg2), +0xD (arg3), +0xE (arg4). Each field: v=(f32)(u32)byte; t = flag!=0 ? a*v : a*a*a*v; byte=(u8)(u32)t. Next step: start from the clean struct-based version (rev daec86edb26ddb59..., score 28260) and compile it to find the first mismatch, rather than the m2c draft.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796877200.574374,
+  "score_before": 15300,
+  "score_after": 15300
+ },
+ {
+  "function": "func_80210A44",
+  "text": "Rewrote as clean C: Elem struct (u16 flag at 6, u8 x/y/z at 0xC/0xD/0xE, stride 0x10). Each element: flag!=0 ? a*(f32)v : a*a*a*(f32)v, stored via (u8)(u32)f; three such per element for arg2/arg3/arg4. Structure: i=0; if(n>0){ if(n&1){elem0; i=1;} if(i!=n) do{ pair(i,i+1); i+=2;}while(i!=n); }. Scores: 55185 (odd path with early return), 54730 (i=0 at top, current best of these: rev a6a3e4540ae12114ced0). Saved best 15095 is the m2c draft with goto and is still far off. First mismatch: target does `move $v0,$zero` before `andi $v1,$a1,1` and the odd element's loads are interleaved; target uses v0/v1 aliased to a0 (move v0,a0; move v1,a0), mine uses t6/t1 registers, and the conversion sequence (cvt.s.w/add 2^32 unsigned path) is ordered differently. Next step: write the odd-element path with separate pointer temps (p = arg0 for element 0 and q = arg0 for the pair loop), e.g. declare two Elem* pointers that both alias arg0 so IDO keeps them in v0/v1; try an unsigned-conversion form (u32 temp = e->x; f=(f32)temp) to match the bgez-on-byte sequence.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796951573.870096,
+  "score_before": 15300,
+  "score_after": 15300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
+ },
+ {
+  "function": "func_80210A44",
+  "text": "Clean rewrite tried: Elem struct (u16 flag @6, u8 x/y/z @0xC/0xD/0xE, stride 0x10), per-field SC(a,fl,v)=fl!=0 ? a*(f32)(u32)v : a*a*a*(f32)(u32)v, stored (u8)(u32). Structure: if(n>0){ if(n&1){elem0; i=1; if(n==1) return;} do{ elem i; elem i+1; i+=2;}while(i!=n); }. Judged: hoisted fl variant 25810; inline p->flag variant 48380 (worse). Target does not hoist flag: it loads x, converts, then loads the flag per-field (lhu a2,6(v0)) with element 0 base in v0 and a second base in v1; the target's odd path differs in order and register layout far more than the C shape. Saved best 15095 (m2c-derived) remains the best. Next step: write the odd path as target order (lbu x; convert; lhu flag; store x; then y, z) with separate pointers v0/v1 and check the flag-per-field test ordering; or consider the 4-register-cast variants for the signed-u8 conversion.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796952562.670748,
+  "score_before": 15300,
+  "score_after": 15300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
+ },
+ {
+  "function": "func_80210A44",
+  "text": "Stalled. Saved best 15095 (rev 555c0f45a96749d6653b) remains the machine-draft-based C. Tried a clean rewrite (Elem struct, flag ? a*(f32)v : a*a*a*(f32)v via macro, (u8)(u32)f stores, if(n&1){elem0; i=1; if(n==1)return;} do{pair}while(i!=n)): 48380, much worse. The target's per-element sequence is: load x, convert, load flag, branch, mul, then cfc1/ctc1 u32 conversion, and the flag is re-read per field in a different order than the macro form, so the select-per-field structure does not match. Next step: write each of the three field updates as explicit if/else blocks with the flag re-read from memory before each (as the target does: lhu $a2,6(...) before each branch), and compare; keep the machine draft as fallback.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796953471.677515,
+  "score_before": 15300,
+  "score_after": 15300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
+ },
+ {
+  "function": "func_80210A44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (low effort budget). Saved best 15095 at 555c0f45a96749d6653b (score 15300 historical). The current draft is a goto/label ladder (block_14, loop_0 with a trailing '} if (var_v0 != arg1) goto loop_0;') and uses M2C_FIELD, so it does not compile as shown. Previous attempts: a clean Elem-struct rewrite with a per-field macro (flag ? a*x : a*a*a*x, stored via (u8)(u32)) scored 25810 when the flag was hoisted and 48380 when it was re-read inline, so the target does NOT hoist the flag: it loads x, converts, then loads the flag per field. Next step: keep the 'if (n&1) { elem0; i=1; if (n==1) return; }' head and write the pair loop as a plain do/while over i, reading the flag from each element right before its multiply, then judge the frame and register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797080077.176001,
+  "score_before": 15095,
+  "score_after": 15095
+ },
+ {
+  "function": "func_80210A44",
+  "text": "Cannot get closer in this session: the clean rewrite is at 48380 after 1 compile (no better than the saved best 14795). The remaining mismatch is the target's per-channel float-to-u8 conversion sequence and block layout, which earlier agents also failed to reproduce. Restore saved_best (14795) for any next attempt.",
+  "by": "claude-haiku-61",
+  "created_at": 1797289866.420572,
+  "score_before": 15300,
+  "score_after": 15300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
+ },
+ {
+  "function": "func_80210A44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to keep the claim free. The saved best (rev 555c0f45a96749d6653b, score 15095) is the m2c draft and does not build as-is: it has an unparseable goto/label mess around block_14 and loop_0, and a stray arg0_in reassignment. Prior notes: a clean rewrite scored 48380 and local repairs reached 28260 at best. The open problem is the per-channel float-to-u8 conversion sequence (cfc1/ctc1 u32 conversion, sign-fixup add of 2^32 on the u8 reload) and the block layout. Next step: restore saved_best, rewrite the odd-count first element and the do-while pair loop as plain C, then compile before touching conversions.",
+  "by": "claude-haiku-61",
+  "created_at": 1797392546.669127,
+  "score_before": 14795,
+  "score_after": 14795
+ },
+ {
+  "function": "func_80210A44",
+  "text": "claude-haiku-61: Cannot get closer in this session. A clean loop rewrite builds but scores 39505, worse than the saved best 14795, and the first mismatch is entry block layout (target: `move $v0,$zero` then `andi $v1,$a1,1`, u16 at +6 loaded only inside the odd branch; mine hoists the loads). The saved best is an m2c draft that does not compile (goto into loop_0). Next step: start from get_candidate(base=\"saved_best\"), fix only the goto/label build errors, then compare the first mismatch before touching registers. Eight `mov.s $f2,$f16` in the target suggest the arg2/arg3/arg4 float operands are reused across channels.",
+  "by": "claude-haiku-61",
+  "created_at": 1797407689.730489,
+  "score_before": 15300,
+  "score_after": 15300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:10e44c628c21aa359f15cc6cd79e7821665c95141e3fd7d536d84abbeffe7509"
  }
 ]
