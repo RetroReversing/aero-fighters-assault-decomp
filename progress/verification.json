@@ -204168,6 +204168,98 @@
    "vram": 2150404000,
    "unit": "local_source_51539608415",
    "mode": "rom"
+  },
+  "func_8030A56C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "6742f67d7d2639072e186d240237be1c662cb25a"
+   },
+   "symbols_sha256": "af2a1636e9887a41f200a48e7c0c26cd21dcb0cfabd7b6b09b7282afd6b87331",
+   "recorded_at": 1798215032.555139,
+   "attempt_id": 51539718988,
+   "source_sha256": "d8364bc37a88a8ba077f50cd1a8f4fdae1e36e2ced8fb7382cc070b5053a1555",
+   "header_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca",
+   "context_version": 808,
+   "compiler": {
+    "toolchain": "ido-5.3-ncc",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3-ncc",
+    "registry_sha256": "ab59408ce502a67e2582a670ceb4d77e2fe818cb6212a6280f0be6fe4c611e7a",
+    "install_sha256": "0dbfc633478dda2ef511e9f04a078c36b2c616c67136e4ba1045aca34bc719b3",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3-ncc",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-woff",
+      "649,838,712"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "6742f67d7d2639072e186d240237be1c662cb25a",
+     "game_code": "NERE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3-ncc/NCC",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c++",
+    "context_unit": "local_source_51539609280",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "012f82423897b01ea5e3a14238877f76c830c39816bd0197eb67db801767b1ca"
+   },
+   "target_sha256": "42802fe0b68733b255aeb9f4840731163a45c5a4e7a376fb2a6c6a25fccfea90",
+   "relocations_sha256": "e2e290108a35d05a28c30e6a2aaf35198189f402ac06c5799c09456a688aaa6e",
+   "vram": 2150671724,
+   "unit": "local_source_51539609280",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -206939,7 +207031,8 @@
   "437743149ea719a814762d065d3077738de35f2d0dfca9c9b33e39087f250527": "typedef struct {\n    s16 ob[3];\n    u16 flag;\n    s16 tc[2];\n    u8 r, g, b, a;\n} TintVtx;\n\n/* Scales the colours of n vertices in place: by the factors themselves where the vertex's flag is set, by their cubes\n   where it is not. */\nvoid func_80210A44(TintVtx *vtx, s32 n, f32 r, f32 g, f32 b) {\n    s32 i;\n    f32 c;\n    f32 t;\n    TintVtx *p;\n\n    for (i = 0; i < n; i++) {\n        p = &vtx[i];\n        c = p->r;\n        if (p->flag) {\n            t = r * c;\n        } else {\n            t = r * r * r * c;\n        }\n        p->r = t;\n        c = p->g;\n        if (p->flag) {\n            t = g * c;\n        } else {\n            t = g * g * g * c;\n        }\n        p->g = t;\n        c = p->b;\n        if (p->flag) {\n            t = b * c;\n        } else {\n            t = b * b * b * c;\n        }\n        p->b = t;\n    }\n}\n",
   "6c44959c03652eeb497b6663ba966d3c9c102ca5c87c3904c772c26fc876ea96": "typedef struct { f32 m[4][4]; } Mat;\ntypedef struct { u8 *world; u8 pad4[0x24]; s32 bar; s32 pip; s32 pipEdge; u8 pad34[8]; s32 pip2; s32 pip2Edge; u8 pad44[8]; s32 dir[8]; u8 pad6C[0xC]; s32 flags; } Hud;\nextern \"C\" {\nvoid uvGfxStatePush(void);\nvoid uvGfxStatePop(void);\nvoid gfxSetRenderMode(s32);\nvoid mtxCopy(Mat *, void *);\ns16 geomVtxRecAppend(s32, s32, s32, s16, s32, s32, s32, s32, s32);\nvoid uvVtxSavePos(void);\nvoid uvVtxEndPoly(void);\nvoid uvSprtDraw(s32);\nvoid applySpriteProps(s32, ...);\nu8 *getObjectSlot(u8 *, s32);\nu8 getVehicleActive(u8 *);\nf32 computeHeadingDeltaToTarget(u8 *, u8 *);\nextern u8 sGameMode;\n\nvoid func_802B5064(Hud *hud, f32 yaw);\n}\n\nvoid func_802B5064(Hud *hud, f32 yaw) {\n    f32 heading;\n    s32 off;\n    s32 idx;\n    s32 isWide;\n    s32 s0;\n    s32 s1;\n    s32 sprite;\n    f32 deltaA;\n    f32 deltaB;\n    f32 angA;\n    f32 angB;\n    f32 x0;\n    f32 x1;\n    Mat mtx;\n\n    if (hud->flags & 0x400) {\n        uvGfxStatePush();\n        mtxCopy(&mtx, hud->world + 0x7174);\n        heading = 57.29578f * -yaw;\n        while (heading > 360.0f) {\n            heading -= 360.0f;\n        }\n        while (heading < 0.0f) {\n            heading += 360.0f;\n        }\n        if (sGameMode == 0xC) {\n            isWide = 1;\n        } else {\n            isWide = 0;\n        }\n        if (!isWide) {\n            s32 y0;\n            s32 y1;\n            s32 t0;\n            s32 t1;\n            f32 width;\n\n            gfxSetRenderMode(0x6D);\n            uvVtxSavePos();\n            x0 = 120.0f;\n            width = 80.0f;\n            x1 = x0 + width;\n            y0 = 0xC3;\n            y1 = 0xC9;\n            t0 = 0;\n            t1 = 0x100;\n            off = (s32) (heading * 32.0f * 256.0f / 360.0f) + 0x10U;\n            s0 = off + 0x1D00;\n            s1 = off + 0x2700;\n            geomVtxRecAppend(x0, y0, 0, s0, t0, 0, 0xFF, 0, 0xE1);\n            geomVtxRecAppend(x1, y0, 0, s1, t0, 0, 0xFF, 0, 0xE1);\n            geomVtxRecAppend(x1, y1, 0, s1, t1, 0, 0xFF, 0, 0xE1);\n            geomVtxRecAppend(x0, y1, 0, s0, t1, 0, 0xFF, 0, 0xE1);\n            uvVtxEndPoly();\n            uvSprtDraw(hud->bar);\n            if (*(u8 **) (hud->world + 0x6FBC) != 0) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), *(u8 **) (hud->world + 0x6FBC));\n            } else {\n                deltaB = 0.0f;\n            }\n            deltaA = deltaB;\n            if (*(u8 **) (hud->world + 0x6F00) != 0) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), *(u8 **) (hud->world + 0x6F00));\n            } else {\n                deltaB = 0.0f;\n            }\n        } else {\n            if (getVehicleActive(getObjectSlot(hud->world, 1))) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 1), getObjectSlot(hud->world, 2));\n            } else {\n                deltaB = 0.0f;\n            }\n            deltaA = deltaB;\n            if (getVehicleActive(getObjectSlot(hud->world, 2))) {\n                deltaB = computeHeadingDeltaToTarget(getObjectSlot(hud->world, 2), getObjectSlot(hud->world, 1));\n            } else {\n                deltaB = 0.0f;\n            }\n            off = (s32) (heading * 32.0f * 256.0f / 360.0f) + 0x10U;\n        }\n        idx = off >> 5;\n        angA = 57.29578f * deltaA;\n        while (angA > 360.0f) {\n            angA -= 360.0f;\n        }\n        while (angA < 0.0f) {\n            angA += 360.0f;\n        }\n        angB = 57.29578f * deltaB;\n        while (angB > 360.0f) {\n            angB -= 360.0f;\n        }\n        while (angB < 0.0f) {\n            angB += 360.0f;\n        }\n        if (sGameMode == 0xC) {\n            isWide = 1;\n        } else {\n            isWide = 0;\n        }\n        if (!isWide) {\n            off = idx;\n            if (off > 0x80) {\n                off -= 0x100;\n            }\n            if (off >= -0x27 && off < 0x28) {\n                applySpriteProps(hud->dir[0], 2, 0x9C - off, 0xCA, 0);\n                uvSprtDraw(hud->dir[0]);\n            }\n            off = idx - 0x20;\n            if (off > 0x80) {\n                off -= 0x100;\n            }\n            if (off >= -0x27 && off < 0x28) {\n                applySpriteProps(hud->dir[1], 2, 0x99 - off, 0xCA, 0);\n                uvSprtDraw(hud->dir[1]);\n            }\n            off = idx - 0x40;\n            if (off > 0x80) {\n                off -= 0x100;\n            }\n            if (off >= -0x27 && off < 0x28) {\n                applySpriteProps(hud->dir[2], 2, 0x9C - off, 0xCA, 0);\n                uvSprtDraw(hud->dir[2]);\n            }\n            off = idx - 0x60;\n            if (off > 0x80) {\n                off -= 0x100;\n            }\n            if (off >= -0x27 && off < 0x28) {\n                applySpriteProps(hud->dir[3], 2, 0x99 - off, 0xCA, 0);\n                uvSprtDraw(hud->dir[3]);\n            }\n            off = idx - 0x80;\n            if (off < -0x80) {\n                off += 0x100;\n            }\n            if (off >= -0x27 && off < 0x28) {\n                applySpriteProps(hud->dir[4], 2, 0x9C - off, 0xCA, 0);\n                uvSprtDraw(hud->dir[4]);\n            }\n            off = idx - 0xA0;\n            if (off < -0x80) {\n                off += 0x100;\n            }\n            if (off >= -0x27 && off < 0x28) {\n                applySpriteProps(hud->dir[5], 2, 0x99 - off, 0xCA, 0);\n                uvSprtDraw(hud->dir[5]);\n            }\n            off = idx - 0xC0;\n            if (off < -0x80) {\n                off += 0x100;\n            }\n            if (off >= -0x27 && off < 0x28) {\n                applySpriteProps(hud->dir[6], 2, 0x9C - off, 0xCA, 0);\n                uvSprtDraw(hud->dir[6]);\n            }\n            off = idx - 0xE0;\n            if (off < -0x80) {\n                off += 0x100;\n            }\n            if (off >= -0x27 && off < 0x28) {\n                applySpriteProps(hud->dir[7], 2, 0x99 - off, 0xCA, 0);\n                uvSprtDraw(hud->dir[7]);\n            }\n        }\n        if (hud->flags & 8) {\n            if (hud->flags & 0x2000) {\n                off = angB * 256.0f / 360.0f;\n                if (off > 0x80) {\n                    off -= 0x100;\n                }\n                if (off < -0x28) {\n                    off = -0x28;\n                    sprite = hud->pipEdge;\n                } else if (off > 0x28) {\n                    off = 0x28;\n                    sprite = hud->pipEdge;\n                } else {\n                    sprite = hud->pip;\n                }\n                if (sGameMode == 0xC) {\n                    isWide = 1;\n                } else {\n                    isWide = 0;\n                }\n                if (isWide) {\n                    applySpriteProps(sprite, 2, 0x9A - off, 0xDA, 0);\n                } else {\n                    applySpriteProps(sprite, 2, 0x9A - off, 0xD0, 0);\n                }\n                uvSprtDraw(sprite);\n            }\n            if (hud->flags & 0x1000) {\n                off = angA * 256.0f / 360.0f;\n                if (off > 0x80) {\n                    off -= 0x100;\n                }\n                if (off < -0x28) {\n                    off = -0x28;\n                    sprite = hud->pip2Edge;\n                } else if (off > 0x28) {\n                    off = 0x28;\n                    sprite = hud->pip2Edge;\n                } else {\n                    sprite = hud->pip2;\n                }\n                if (sGameMode == 0xC) {\n                    isWide = 1;\n                } else {\n                    isWide = 0;\n                }\n                if (isWide) {\n                    applySpriteProps(sprite, 2, 0x9A - off, 0x72, 0);\n                } else {\n                    applySpriteProps(sprite, 2, 0x9A - off, 0xD0, 0);\n                }\n                uvSprtDraw(sprite);\n            }\n        }\n        uvGfxStatePop();\n    }\n}\n",
   "afbeabfa30d4fc39712f049739fb54cbda458a3e6e58f87e8f9a18bc03f5c71f": "typedef struct { f32 v[6]; } PathPoint;\ntypedef struct { PathPoint p[5]; } PathTable;\ntypedef struct {\n    u8 pad0[0x94CC];\n    s32 dobj;\n    s32 model;\n    f32 mtx[16];\n    u8 pad9514[6];\n    s8 active;\n    u8 pad951B;\n    f32 time;\n    f32 rate;\n    s32 path;\n} StagePath;\n\nextern \"C\" {\nvoid uvDobjSetModel(s32, s32);\nvoid getEntityPartMatrix(s32, s32, f32 *);\nvoid uvDobjSetFlags(s32, s32);\nvoid mtxRotateAxis(void *, f32, u8);\ns32 claimFreeSlot(void);\nvoid spathAddPoint(s32, void *);\nvoid math_mtx4Identity(f32 *);\nextern PathTable D_80326D78;\nvoid func_802C9108(StagePath *arg0);\n}\n\nvoid func_802C9108(StagePath *arg0) {\n    s32 i;\n    PathTable pts;\n\n    pts = D_80326D78;\n\n    arg0->active = 1;\n    arg0->time = 0.0f;\n    arg0->rate = 0.002f;\n    uvDobjSetModel(arg0->dobj, arg0->model);\n    uvDobjSetFlags(arg0->dobj, 2);\n    math_mtx4Identity(arg0->mtx);\n    mtxRotateAxis(arg0->mtx, -0.69813198f, 'z');\n    mtxRotateAxis(arg0->mtx, -9.59285736f, 'x');\n    arg0->mtx[12] = -749.43f;\n    arg0->mtx[13] = -502.35f;\n    arg0->mtx[14] = 1167.57f;\n    arg0->path = claimFreeSlot();\n    for (i = 0; i < 5; i++) {\n        spathAddPoint(arg0->path, &pts.p[i]);\n    }\n    getEntityPartMatrix(arg0->dobj, 0, arg0->mtx);\n}\n",
-  "2b1c273c191039eaa7e7d65f707cc735fbc7c7cb5647874ffacb797eb2fd7858": "typedef struct { f32 v[6]; } PathPoint;\ntypedef struct { PathPoint p[18]; } PathTable;\ntypedef struct {\n    u8 pad0[0x94CC];\n    s32 dobj;\n    s32 model;\n    f32 mtx[16];\n    u8 pad9514[6];\n    s8 active;\n    u8 pad951B;\n    f32 time;\n    f32 rate;\n    s32 path;\n} StagePath;\n\nextern \"C\" {\nvoid uvDobjSetModel(s32, s32);\nvoid getEntityPartMatrix(s32, s32, f32 *);\nvoid uvDobjSetFlags(s32, s32);\nvoid mtxRotateAxis(void *, f32, u8);\ns32 claimFreeSlot(void);\nvoid spathAddPoint(s32, void *);\nvoid math_mtx4Identity(f32 *);\nextern PathTable D_80326BC8;\nvoid func_802C8FA0(StagePath *arg0);\n}\n\nvoid func_802C8FA0(StagePath *arg0) {\n    s32 i;\n    PathTable pts;\n\n    pts = D_80326BC8;\n\n    arg0->active = 1;\n    arg0->time = 0.0f;\n    arg0->rate = 0.002f;\n    uvDobjSetModel(arg0->dobj, arg0->model);\n    uvDobjSetFlags(arg0->dobj, 2);\n    math_mtx4Identity(arg0->mtx);\n    mtxRotateAxis(arg0->mtx, -0.69813198f, 'z');\n    mtxRotateAxis(arg0->mtx, -9.59285736f, 'x');\n    arg0->mtx[12] = -749.43f;\n    arg0->mtx[13] = -502.35f;\n    arg0->mtx[14] = 1167.57f;\n    arg0->path = claimFreeSlot();\n    for (i = 0; i < 18; i++) {\n        spathAddPoint(arg0->path, &pts.p[i]);\n    }\n    getEntityPartMatrix(arg0->dobj, 0, arg0->mtx);\n}\n"
+  "2b1c273c191039eaa7e7d65f707cc735fbc7c7cb5647874ffacb797eb2fd7858": "typedef struct { f32 v[6]; } PathPoint;\ntypedef struct { PathPoint p[18]; } PathTable;\ntypedef struct {\n    u8 pad0[0x94CC];\n    s32 dobj;\n    s32 model;\n    f32 mtx[16];\n    u8 pad9514[6];\n    s8 active;\n    u8 pad951B;\n    f32 time;\n    f32 rate;\n    s32 path;\n} StagePath;\n\nextern \"C\" {\nvoid uvDobjSetModel(s32, s32);\nvoid getEntityPartMatrix(s32, s32, f32 *);\nvoid uvDobjSetFlags(s32, s32);\nvoid mtxRotateAxis(void *, f32, u8);\ns32 claimFreeSlot(void);\nvoid spathAddPoint(s32, void *);\nvoid math_mtx4Identity(f32 *);\nextern PathTable D_80326BC8;\nvoid func_802C8FA0(StagePath *arg0);\n}\n\nvoid func_802C8FA0(StagePath *arg0) {\n    s32 i;\n    PathTable pts;\n\n    pts = D_80326BC8;\n\n    arg0->active = 1;\n    arg0->time = 0.0f;\n    arg0->rate = 0.002f;\n    uvDobjSetModel(arg0->dobj, arg0->model);\n    uvDobjSetFlags(arg0->dobj, 2);\n    math_mtx4Identity(arg0->mtx);\n    mtxRotateAxis(arg0->mtx, -0.69813198f, 'z');\n    mtxRotateAxis(arg0->mtx, -9.59285736f, 'x');\n    arg0->mtx[12] = -749.43f;\n    arg0->mtx[13] = -502.35f;\n    arg0->mtx[14] = 1167.57f;\n    arg0->path = claimFreeSlot();\n    for (i = 0; i < 18; i++) {\n        spathAddPoint(arg0->path, &pts.p[i]);\n    }\n    getEntityPartMatrix(arg0->dobj, 0, arg0->mtx);\n}\n",
+  "d8364bc37a88a8ba077f50cd1a8f4fdae1e36e2ced8fb7382cc070b5053a1555": "extern \"C\" {\nu8 sumMaskedBits(u8 count, u8 mask);\nextern u8 D_80348BAD;\nextern u8 D_80348BAF;\nextern u8 D_80348BB0;\nextern u8 D_80348BB1;\nextern u8 D_80348BB3;\nextern u8 D_80348BB4;\n}\nextern \"C\" u8 func_8030A56C(u8 kind, u8 count) {\n    f32 lost;\n    f32 score = 0.0f;\n\n    if (kind == 1) {\n        lost = sumMaskedBits(count, D_80348BAF);\n        f32 done = sumMaskedBits(count, D_80348BB3);\n        score = count * (1.0f - lost) * (1.5 + done) * 2.0;\n    } else if (kind == 4) {\n        lost = sumMaskedBits(count, D_80348BB0);\n        f32 done = sumMaskedBits(count, D_80348BB4);\n        f32 extra = (D_80348BB4 & 2) * 1.2;\n        score = count * (1.0f - lost) * (2.0f + done) * 2.0f + extra;\n    } else if (kind == 3) {\n        lost = sumMaskedBits(count, D_80348BAD);\n        f32 done = sumMaskedBits(count, D_80348BB1);\n        score = count * (1.0f - lost) * (3.0f + done) * 2.0f;\n    }\n    u8 r = (score >= 3.0f) ? 1 : 0;\n    return r;\n}\n"
  },
  "headers": {
   "9153a7a720d33b53d9fb7628b6884826e49672eaf9ff8939e29ed89a38dca63c": "/* context.h for AERO FIGHTERS ASSAUL: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\ns32 func_8028D9C8(void *arg0, f32 arg1, f32 arg2);\n",
