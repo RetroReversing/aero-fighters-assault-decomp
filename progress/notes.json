@@ -12392,14 +12392,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
  },
  {
-  "function": "func_802E7914",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. The m2c draft has unresolved calls with mismatched arity (e.g. M2C_UNK (**)(void*,void*,M2C_UNK) vs (void*,void*) call at 0x1C; line 194 error) that need fixing before compiling. Next step: fix the prototypes/arity of the vtable calls (case 3 and 2 use 3-arg forms), then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657546.158611,
-  "score_before": 12477,
-  "score_after": 12477
- },
- {
   "function": "initBriefingScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. Draft does not compile: the do/while loop condition `var_s1 != &D_80328F3C` is rejected (Unacceptable operand of ==); declare D_80328F3C as an array/pointer-compatible extern or compare via (s32)var_s1 != (s32)&D_80328F3C. Also the 16-element sp60 and sp88 arrays need checking against the frame size. Next step: fix that comparison and compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -31908,14 +31900,6 @@
   "score_after": 49
  },
  {
-  "function": "func_802E7914",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context nearly used). The m2c draft has arity-mismatched vtable calls (case 2 uses a 3-arg slot-0x1C call with (D_80343FEC, ..., 0); case 3/1/11 use NULL 2-arg forms), plus a sp88[3] and sp4C[2] pair swapped via copies, and gotos-free but heavy M2C_FIELD use. Next step: fix the vtable call arities to match the slots (0x1C with 2 args in cases 3/1/11, 3 args in case 2), then compile_and_diff and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794914.435437,
-  "score_before": 10532,
-  "score_after": 10532
- },
- {
   "function": "initBriefingScreen",
   "text": "Best now 543 (rev aa8619f84246980cbc64: saved_best with sp60[10] instead of sp60[16]). Frame is 0xf0 vs target 0xc8 (extra 0x28); target sp60 sits at sp+0x60 (7-word copy from D_80328F54 at 0x60..0x78) and sp88 at 0x88..0xC8, but candidate puts sp60 at 0xC8 above sp88. sp60[8]/[9]/[7] gave 543/560/560; swapping decl order gave 560; replacing struct copy with 7 element assignments gave 3212. stack_padding/spill_normalization: no untried repairs. Next step: find what adds 0x28 bytes (maybe an extra saved fp reg or temp), e.g. try the 0x88/0xC8 layout by declaring sp88 before sp60 with sp60[8] under compile_and_diff, and check the callee-saved set (target saves fs0,fs1,fs2 at 0x20/0x28/0x30).",
   "by": "api-claude-haiku-5-5-20",
@@ -41247,15 +41231,6 @@
   "score_before": 49,
   "score_after": 49,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
- },
- {
-  "function": "func_802E7914",
-  "text": "Score stuck ~10562 (saved best 10532 from m2c draft). Findings: target frame 0x98; sp58 is a 0x40-byte Mtx at 0x58 (math_mtx4Identity(&sp58) and copy_matrix(arg0+0x8F4,&sp58)); sp88[3] (0x88) and sp4C[2] (0x4C) are a save/restore around the identity call (sp4C[1]=sp88[0], sp4C[0]=sp88[1], then restored, sp88[2]=D_80343FA8). sp57 byte at 0x57, sp44 at 0x44, sp38 at 0x38. Declaring sp58 as f32[16]/s32[16]/u8[0x40] makes the frame 0xe0 (sp88/sp4C placed above, extra 0x40), so the declaration order/size of the matrix needs work. Also m2c's vtable calls need correct arities: 0x1C slot calls take (void*, void*, s32) for case 2/10 and (void*, void*) for 1/11; a second D_80343FAC data mismatch suggests the switch jump table arms differ. Next step: find declaration order that puts sp58 (0x40) at 0x58 with sp88/sp4C below 0x58+, then fix the switch arms.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819877.224533,
-  "score_before": 12477,
-  "score_after": 10562,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f7ed39515679006ee94e43a86207d1a5473783986c7ad18cf741384bd8d5c3"
  },
  {
   "function": "initBriefingScreen",
@@ -52994,14 +52969,6 @@
   "score_after": 49
  },
  {
-  "function": "func_802E7914",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, so I am ending here. Saved best ~10532-10562 from the prior notes. Next step: fix the vtable call arities in the m2c draft: the slot-0x1C calls in cases 1/3/11 take 2 args (ptr, NULL), while case 2/10 take 3 args; and check that the sp88[3] / sp4C[2] save-restore around math_mtx4Identity matches the target's 0x98 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848289.052489,
-  "score_before": 10392,
-  "score_after": 10392
- },
- {
   "function": "initBriefingScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, ending here. Saved best 543 (rev aa8619f84246980cbc64). Next step: the ido-5.3 profile scored 473 earlier (try_compiler with ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the saved C), then fix the frame (target 0xC8, ours 0xF0): the sp60 copy from D_80328F54 must sit at 0x60..0x78 below sp88 at 0x88.",
   "by": "api-claude-haiku-5-5-20",
@@ -58122,14 +58089,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
  },
  {
-  "function": "func_802E7914",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Draft has compile errors: the slot-0x1C calls in cases 1/3/11 pass 2 args (ptr, NULL) while the declared fn-pointer type takes 3; cases 2/10 pass 3. Fix the call arities/casts first. Saved best ~10532 from the m2c draft. Frame is 0x98 with sp58 as a 0x40-byte Mtx (math_mtx4Identity(&sp58), copy_matrix(arg0+0x8F4,&sp58)) and sp88[3] / sp4C[2] as a save/restore around the identity call. Next step: fix the arities, then declare sp58 as a 16-float Mtx and check the frame size against 0x98.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863521.985688,
-  "score_before": 10392,
-  "score_after": 10392
- },
- {
   "function": "initBriefingScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 (-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the saved C scores 473, and this session's trials scored: (a) same C with sp60 as f32[16] and f32 param: 2613 (worse, struct-copy lost); (b) struct copy `*(__repair_block7*)&sp60[0] = *(__repair_block7*)&D_80328F54;` kept, and the call arg `*(f32*)&sp60[D_80348B9F]` with `func_803036F8(s32, s32, f32)`: 490. Target frame 0xc8 with sp60 at 0x60 and sp88 at 0x88, so the sp60 array is smaller than 16 words in the target (the struct copy writes 7 words at 0x60..0x78). Ours (sp60[16] s32) puts sp88 at 0x80 and frame 0x100. Target has lwc1 $f0,($t4); mfc1 $a2,$f0 for the element load, i.e. the arg is an f32 passed by bit pattern. Next step: under ido-5.3 try `s32 sp60[7];` (or sp60 of 7 words) with the same struct copy and the f32-element call, check the frame is 0xc8 and sp88 lands at 0x88; then fix the stack offsets for the sp88 stores (target 0x90..0xc4).",
   "by": "api-claude-haiku-5-5-20",
@@ -62517,14 +62476,6 @@
   "created_at": 1796875151.1190772,
   "score_before": 45,
   "score_after": 45
- },
- {
-  "function": "func_802E7914",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for low effort budget. Draft still has compile errors: vtable slot-0x1C calls in cases 1/3/11 pass 2 args (ptr, NULL) but the cast declares 3 (or the reverse for cases 2/10); fix arities first, then recheck the sp88/sp4C save-restore around math_mtx4Identity. Saved best ~10532 from prior notes. Next step: correct the call arities and compile once.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875157.8262432,
-  "score_before": 10392,
-  "score_after": 10392
  },
  {
   "function": "initBriefingScreen",
@@ -86793,14 +86744,6 @@
   "score_after": 2954
  },
  {
-  "function": "func_802E7914",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Best remains saved rev (about 10532; prior attempt 10562). The m2c draft has arity errors in the vtable slot 0x1C calls (cases 1/3/11 pass 2 args while the declared type takes 3; cases 2/10 pass 3 args) and the sp88/sp4C save-restore around math_mtx4Identity is guessed. Frame target 0x98 with sp58 as a 0x40-byte Mtx. Next step: fix the call arities and the cast types for slot 0x1C first, then recheck the sp4C/sp88 swap around math_mtx4Identity before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079564.2267709,
-  "score_before": 10392,
-  "score_after": 10392
- },
- {
   "function": "setupStageMode",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Inherited drafts: the clean rewrite (s32 sp98[16], frame 0xD8) scores 2612 under ido-7.1; the earlier 1915 result is under ido-5.3 -O2 (recorded, not verified this session). Target saves f24/f26 (sdc1 at 0x30/0x38) and s0-s4/ra at 0x40-0x54; ours saves no fp regs and uses f20/f22 with offsets 16 bytes lower. Target keeps 0.0f in $f26 across calls (mtc1 $zero,$f26 then swc1 $f26,0x10($sp) for the 5th arg of func_80307DDC). Next step: try_compiler with ido-5.3 on the 1915 source to confirm it, then add the f24/f26 saves by keeping 0.0f in a local live across the calls in case 4.",
   "by": "api-claude-haiku-5-5-20",
@@ -101526,14 +101469,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7878f1591546651039a6f474394e7324505538f6d0ac3780c2ef59aa4d3e290"
  },
  {
-  "function": "func_802E7914",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the m2c draft does not compile. Fix the arity of the vtable slot-0x1C calls first (cases 1/3/11 pass 2 args, cases 2/10 pass 3; make them consistent with one prototype), then recheck the sp88/sp4C save-restore around math_mtx4Identity. Saved best ~10532 is from prior notes. Next step: get the draft to compile, then compile_and_diff.",
-  "by": "claude-haiku-61",
-  "created_at": 1797283920.906903,
-  "score_before": 10022,
-  "score_after": 10022
- },
- {
   "function": "initBriefingScreen",
   "text": "Released by request: the three bounded edits from the 318 revision (prototype f32, bit-cast element, sp60[10] as s32) all scored 543, and the no-improvement budget is spent. Best is df55f98868de8a330505 (318, ido-7.1). Remaining diffs: frame 0xf0 vs target 0xc8 (target sp60 block sits at sp+0x60 directly below sp88 at 0x88..0xc8, so the array should be 0x28 bytes); the element arg should be lwc1 + mfc1 into $a2, which the f32 array gives only via trunc.w.s. Next step: test the f32 sp60[10] revision under try_compiler ido-5.3 (flags -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul); the s32 version scored 473 there versus 543 under ido-7.1.",
   "by": "claude-haiku-61",
@@ -109418,15 +109353,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b7878f1591546651039a6f474394e7324505538f6d0ac3780c2ef59aa4d3e290"
  },
  {
-  "function": "func_802E7914",
-  "text": "Tried the matrix-local model: `f32 sp58[16]` at 0x58 (target frame 0x98 = 0x58 + 64 bytes, so the Mtx fills the top of the frame), with sp88 replaced by sp58[12..14] and the calls passing (M2C_UNK*)sp58. Results: 10070 (scalar sp58 draft), 10077 (matrix version, frame 0xc8, mtx at 0x84, sp57 at 0x77, sp44 at 0x78). Both are worse than saved best 9979, and the frame is still 0x30 too large. Every stack-relative row is offset by the same 0x20-0x30, so the cause is extra locals or temps placed above the matrix, not the case bodies. The linker also reports D_80343FAC differs from ROM (ROM values 0x802e7d0c/0x802e7c0c/0x802e7b90/0x802e7d84..., mine 0x802e7d30...), so that data region is probably a jump table or pointer table that the candidate reads wrongly. Next step: read D_80343FAC with read_data and fix the table externs before any frame work. Then declare sp38 (u8*), sp44 (s32), sp57 (u8) below the matrix and remove the unused temp_v0_* locals so the frame drops to 0x98.",
-  "by": "claude-haiku-61",
-  "created_at": 1797390340.750642,
-  "score_before": 10562,
-  "score_after": 10070,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f7ed39515679006ee94e43a86207d1a5473783986c7ad18cf741384bd8d5c3"
- },
- {
   "function": "initBriefingScreen",
   "text": "Compiled the machine draft with the sp60[10] f32 and the arity fixes: score 316 (98.9%), worse than saved best 282. Remaining difference is the frame: mine is 0xe8, target 0xc8. sp88 sits at 0x80 in mine vs 0x88 in target, and sp60 at 0x58 vs 0x60, so there are about 0x28 bytes of extra locals or spill slots above sp88. The target's sp88 is at 0x88..0xc8, so nothing sits above it. Next step: find which of the locals (var_s1, temp, temp_v0_* used across calls) is spilled above sp88, and remove or narrow it. Then fix the lw/sw register choices in the sp60 block copy (target uses $at for the first word). Saved best 282 is still the start to use.",
   "by": "claude-haiku-61",
@@ -114081,15 +114007,6 @@
   "score_before": 2944,
   "score_after": 2944,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:b56f27a3ffa6e06c5355afa23f153e85f004ecc3a66923ab0543e1e3ab2fd9ee"
- },
- {
-  "function": "func_802E7914",
-  "text": "Best candidate revision 6efaefe6d6ffbed96551 scores 9874 (saved was 9979). Fix: the slot-0x1C calls at cases 2/10 use a non-prototyped M2C_UNK (**)() type, which compiles. Remaining: the frame is 0xa0 vs target 0x98, and every stack slot is shifted +0x30 (sp57 at 0x87, sp44 at 0x78, Mtx at 0x88 vs target 0x58). Next step: declare the Mtx as one local f32 sp58[16] (top of frame, so sp58 at 0x58), replace sp88 with sp58[12..14], pass (M2C_UNK *)sp58 to the calls, and keep sp57/sp44/sp4C below it. Compare against 9874.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405790.659895,
-  "score_before": 10070,
-  "score_after": 9874,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f7ed39515679006ee94e43a86207d1a5473783986c7ad18cf741384bd8d5c3"
  },
  {
   "function": "initBriefingScreen",
@@ -134022,5 +133939,88 @@
   "created_at": 1797405754.959518,
   "score_before": 7056,
   "score_after": 7056
+ },
+ {
+  "function": "func_802E7914",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. The m2c draft has unresolved calls with mismatched arity (e.g. M2C_UNK (**)(void*,void*,M2C_UNK) vs (void*,void*) call at 0x1C; line 194 error) that need fixing before compiling. Next step: fix the prototypes/arity of the vtable calls (case 3 and 2 use 3-arg forms), then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657546.158611,
+  "score_before": 12477,
+  "score_after": 12477
+ },
+ {
+  "function": "func_802E7914",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (context nearly used). The m2c draft has arity-mismatched vtable calls (case 2 uses a 3-arg slot-0x1C call with (D_80343FEC, ..., 0); case 3/1/11 use NULL 2-arg forms), plus a sp88[3] and sp4C[2] pair swapped via copies, and gotos-free but heavy M2C_FIELD use. Next step: fix the vtable call arities to match the slots (0x1C with 2 args in cases 3/1/11, 3 args in case 2), then compile_and_diff and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794914.435437,
+  "score_before": 10532,
+  "score_after": 10532
+ },
+ {
+  "function": "func_802E7914",
+  "text": "Score stuck ~10562 (saved best 10532 from m2c draft). Findings: target frame 0x98; sp58 is a 0x40-byte Mtx at 0x58 (math_mtx4Identity(&sp58) and copy_matrix(arg0+0x8F4,&sp58)); sp88[3] (0x88) and sp4C[2] (0x4C) are a save/restore around the identity call (sp4C[1]=sp88[0], sp4C[0]=sp88[1], then restored, sp88[2]=D_80343FA8). sp57 byte at 0x57, sp44 at 0x44, sp38 at 0x38. Declaring sp58 as f32[16]/s32[16]/u8[0x40] makes the frame 0xe0 (sp88/sp4C placed above, extra 0x40), so the declaration order/size of the matrix needs work. Also m2c's vtable calls need correct arities: 0x1C slot calls take (void*, void*, s32) for case 2/10 and (void*, void*) for 1/11; a second D_80343FAC data mismatch suggests the switch jump table arms differ. Next step: find declaration order that puts sp58 (0x40) at 0x58 with sp88/sp4C below 0x58+, then fix the switch arms.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819877.224533,
+  "score_before": 12477,
+  "score_after": 10562,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f7ed39515679006ee94e43a86207d1a5473783986c7ad18cf741384bd8d5c3"
+ },
+ {
+  "function": "func_802E7914",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, so I am ending here. Saved best ~10532-10562 from the prior notes. Next step: fix the vtable call arities in the m2c draft: the slot-0x1C calls in cases 1/3/11 take 2 args (ptr, NULL), while case 2/10 take 3 args; and check that the sp88[3] / sp4C[2] save-restore around math_mtx4Identity matches the target's 0x98 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848289.052489,
+  "score_before": 10392,
+  "score_after": 10392
+ },
+ {
+  "function": "func_802E7914",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context budget nearly used). Draft has compile errors: the slot-0x1C calls in cases 1/3/11 pass 2 args (ptr, NULL) while the declared fn-pointer type takes 3; cases 2/10 pass 3. Fix the call arities/casts first. Saved best ~10532 from the m2c draft. Frame is 0x98 with sp58 as a 0x40-byte Mtx (math_mtx4Identity(&sp58), copy_matrix(arg0+0x8F4,&sp58)) and sp88[3] / sp4C[2] as a save/restore around the identity call. Next step: fix the arities, then declare sp58 as a 16-float Mtx and check the frame size against 0x98.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863521.985688,
+  "score_before": 10392,
+  "score_after": 10392
+ },
+ {
+  "function": "func_802E7914",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending for low effort budget. Draft still has compile errors: vtable slot-0x1C calls in cases 1/3/11 pass 2 args (ptr, NULL) but the cast declares 3 (or the reverse for cases 2/10); fix arities first, then recheck the sp88/sp4C save-restore around math_mtx4Identity. Saved best ~10532 from prior notes. Next step: correct the call arities and compile once.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875157.8262432,
+  "score_before": 10392,
+  "score_after": 10392
+ },
+ {
+  "function": "func_802E7914",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget); no compile. Best remains saved rev (about 10532; prior attempt 10562). The m2c draft has arity errors in the vtable slot 0x1C calls (cases 1/3/11 pass 2 args while the declared type takes 3; cases 2/10 pass 3 args) and the sp88/sp4C save-restore around math_mtx4Identity is guessed. Frame target 0x98 with sp58 as a 0x40-byte Mtx. Next step: fix the call arities and the cast types for slot 0x1C first, then recheck the sp4C/sp88 swap around math_mtx4Identity before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079564.2267709,
+  "score_before": 10392,
+  "score_after": 10392
+ },
+ {
+  "function": "func_802E7914",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the m2c draft does not compile. Fix the arity of the vtable slot-0x1C calls first (cases 1/3/11 pass 2 args, cases 2/10 pass 3; make them consistent with one prototype), then recheck the sp88/sp4C save-restore around math_mtx4Identity. Saved best ~10532 is from prior notes. Next step: get the draft to compile, then compile_and_diff.",
+  "by": "claude-haiku-61",
+  "created_at": 1797283920.906903,
+  "score_before": 10022,
+  "score_after": 10022
+ },
+ {
+  "function": "func_802E7914",
+  "text": "Tried the matrix-local model: `f32 sp58[16]` at 0x58 (target frame 0x98 = 0x58 + 64 bytes, so the Mtx fills the top of the frame), with sp88 replaced by sp58[12..14] and the calls passing (M2C_UNK*)sp58. Results: 10070 (scalar sp58 draft), 10077 (matrix version, frame 0xc8, mtx at 0x84, sp57 at 0x77, sp44 at 0x78). Both are worse than saved best 9979, and the frame is still 0x30 too large. Every stack-relative row is offset by the same 0x20-0x30, so the cause is extra locals or temps placed above the matrix, not the case bodies. The linker also reports D_80343FAC differs from ROM (ROM values 0x802e7d0c/0x802e7c0c/0x802e7b90/0x802e7d84..., mine 0x802e7d30...), so that data region is probably a jump table or pointer table that the candidate reads wrongly. Next step: read D_80343FAC with read_data and fix the table externs before any frame work. Then declare sp38 (u8*), sp44 (s32), sp57 (u8) below the matrix and remove the unused temp_v0_* locals so the frame drops to 0x98.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390340.750642,
+  "score_before": 10562,
+  "score_after": 10070,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f7ed39515679006ee94e43a86207d1a5473783986c7ad18cf741384bd8d5c3"
+ },
+ {
+  "function": "func_802E7914",
+  "text": "Best candidate revision 6efaefe6d6ffbed96551 scores 9874 (saved was 9979). Fix: the slot-0x1C calls at cases 2/10 use a non-prototyped M2C_UNK (**)() type, which compiles. Remaining: the frame is 0xa0 vs target 0x98, and every stack slot is shifted +0x30 (sp57 at 0x87, sp44 at 0x78, Mtx at 0x88 vs target 0x58). Next step: declare the Mtx as one local f32 sp58[16] (top of frame, so sp58 at 0x58), replace sp88 with sp58[12..14], pass (M2C_UNK *)sp58 to the calls, and keep sp57/sp44/sp4C below it. Compare against 9874.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405790.659895,
+  "score_before": 10070,
+  "score_after": 9874,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:78f7ed39515679006ee94e43a86207d1a5473783986c7ad18cf741384bd8d5c3"
  }
 ]
