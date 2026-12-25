@@ -12757,15 +12757,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7754b390c08ce260d44913a192316e7222eaad26126a056c529500a5ed9dd6f8"
  },
  {
-  "function": "func_802DFB18",
-  "text": "Not matched. My hand rewrite (2e44c19c14ff7264abf2, score 11997) is worse than saved best 8787: it used u8 arrays for sp118/spD8/sp98/sp34 (0x40 each) and raw pointer arithmetic for the callback, giving frame 0x1c8 vs target 0x178 and sp118 at 0x144 vs target 0x118. Next step: start from saved_best, not the rewrite. Target layout hints: sp118 at 0x118, sp174..sp150 f32 locals at 0x150-0x174, spD8/sp98/sp34 are 0x40-byte Mtx-like objects, incoming arg2 saved at 0x180, arg1 at 0x17C, ra at 0x24. Function is ~366 insns with many branches; low expected yield for a short session.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658386.092663,
-  "score_before": 8787,
-  "score_after": 8787,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
- },
- {
   "function": "updateVehicleShiftState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort nearly used. Machine draft does not compile: func_80318774/func_803183A8 are used in ==/!= comparisons without casts (wrap them as (s32)); func_80231A24 takes M2C_UNK* but is called with &D_... of u8/M2C_UNK types (declare the extern as u8 or void* to clear the warning). Next step: fix those two casts and compile_and_diff to get the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -32281,15 +32272,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7754b390c08ce260d44913a192316e7222eaad26126a056c529500a5ed9dd6f8"
  },
  {
-  "function": "func_802DFB18",
-  "text": "Not matched; still score 8007 (saved best, same source, verified this session). Frame mismatch: target sp is 0x178 but candidate 0xe8. Target locals: sp118 at 0x118 (passed to copy_matrix-like callee that writes 16 words = 0x40 bytes, so it is a 0x40 matrix buffer 0x118..0x158), f32 locals sp150..sp174 at 0x150-0x174, spD8/sp98/sp34 are also 0x40-byte matrices passed to copy_matrix and the 4-arg func_802B1884 call. Candidate declares them as 4-byte M2C_UNK so the whole frame collapses. Next step: make sp118, spD8, sp98, sp34 real 0x40-byte arrays (e.g. f32 m[16] or u8[0x40]) with sp118 at 0x118 and f32 scalars above it, keeping spD8 ordering to match target offsets (0xd8, 0x98, 0x34); the previous hand rewrite with u8 arrays gave frame 0x1c8 so the array order/placement needs checking against the target's addiu offsets. Also the else branch calls func_802B1884 with 4 args and func_802AEE88 with 4 args in the target; the candidate uses 3 args there, so declarations need fixing.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795900.795298,
-  "score_before": 8076,
-  "score_after": 8007,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
- },
- {
   "function": "updateVehicleShiftState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released unworked because the session's effort budget is nearly used. The machine draft does not compile as-is: func_803183A8 and func_80318774 are used in ==/!= without casts, and func_80231A24 is called with &D_... of u8/M2C_UNK type. Next step: fix those casts and the extern declarations, compile once, then start on the frame and call-argument layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -41630,14 +41612,6 @@
   "created_at": 1796820958.370307,
   "score_before": 1940,
   "score_after": 1940
- },
- {
-  "function": "func_802DFB18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The draft in the claim is not usable: it has phantom_wide locals, undefined sp88/var_v0 shadowing, and mixed uninitialised reads (sp108, sp10C, sp110, spD0, spC8, spCC, sp64, sp68 are read before assignment). Best saved is 8007 (from the earlier lineage); the 11997 hand rewrite with u8 arrays is worse. Frame target is 0x178 with sp118 (0x40 matrix) at 0x118, f32 locals sp150..sp174 at 0x150-0x174, and spD8/sp98/sp34 as 0x40-byte matrices. Next step: start from the saved_best source, keep the s32/f32 scalar locals and 0x40 matrix arrays as M2C_UNK arrays declared in that order, and fix only the frame offsets before touching the logic.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820969.5194418,
-  "score_before": 8007,
-  "score_after": 8007
  },
  {
   "function": "updateVehicleShiftState",
@@ -53388,14 +53362,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7754b390c08ce260d44913a192316e7222eaad26126a056c529500a5ed9dd6f8"
  },
  {
-  "function": "func_802DFB18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this claim. Restart recovery: the claim was live with the new token, and the saved C is far off (score 8007, frame 0xE8 vs target 0x178). Current draft is unusable: phantom_wide locals, duplicate sp88 shadowing, and reads of uninitialised locals (sp108, sp10C, sp110, spD0, spC8, spCC, sp64, sp68). Target has 0x40-byte matrix buffers at sp118, spD8, sp98 and sp34, passed to copy_matrix, plus f32 locals at sp150..sp174. Next step: rebuild the locals block from the target frame layout (0x178), then compile once and read the first stack-offset row before tuning anything else.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848871.57544,
-  "score_before": 8007,
-  "score_after": 8007
- },
- {
   "function": "setVoicePitchAndGain",
   "text": "Not matched. Best remains saved_best 885 (rev ff8c53f46246e51974ab lineage; the permuter result). Tried this session: changing `u = arg2 * (f32)2;` to `u = arg2 * 2.0f;` made it worse (1840, rev 7e53d6a86f18cd1316f2): the compiler then emits add.s instead of mul.s and reorders the frame setup. Do not reuse that patch. Target begins with lui $at,0x4000 / mtc1 $at,$f18 (the 2.0 constant is loaded first and reused for mul.s $f0,$f12,$f18), then mtc1 $a2,$f12, then addiu $sp,-0x28. Next step: keep `(f32)2` (mul form) and try reordering the w expression so the arg4*arg2 product is computed before the clamp on u, or try a single `f32 two = 2.0f;` local used for both u and the c.lt.s comparisons.",
   "by": "api-claude-haiku-5-5-20",
@@ -58515,14 +58481,6 @@
   "score_after": 1940
  },
  {
-  "function": "func_802DFB18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. The claim draft is unusable (phantom_wide locals, duplicate sp88 shadowing, reads of uninitialised locals sp108/sp10C/sp110/spD0/spC8/spCC/sp64/sp68). Best saved 8007 is from an earlier lineage; start from get_candidate(base=saved_best). Target frame is 0x178 vs candidate 0xE8, so many more stack locals are needed (likely several f32 arrays). Next step: rebuild the frame first by declaring the arrays from the asm stack offsets, then fill in the body.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864928.486921,
-  "score_before": 8007,
-  "score_after": 8007
- },
- {
   "function": "updateVehicleShiftState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Best compiling candidate c2c9ab4e926c44b42017 (score 1157, ~96.3%). Remaining: target frame 0x148 vs 0x70 here (locals block too small); target keeps s3 for arg0, s2 for the temp_v0 result, and stores arg1 at 0x14c($sp). The current draft in the claim does NOT compile: `func_803183A8(temp_s0_5) == 2` / `func_80318774(arg1) == ...` need (s32) casts on the call results (the draft mixes (s32) casts and bare calls). Next step: restore c2c9ab4e926c44b42017 and enlarge the locals block to match the 0x148 frame before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -63009,15 +62967,6 @@
   "created_at": 1796876364.396584,
   "score_before": 1940,
   "score_after": 1940
- },
- {
-  "function": "func_802DFB18",
-  "text": "Not matched. Current candidate da5ee0a54aca426acaae is a stub (44 of 366 insns, score 32278, worse than saved_best 8007). Frame is 0x178 (addiu sp,-0x178). Layout read from asm: arg0 saved at 0x178(sp), arg1 f32 at 0x17C, arg2 at 0x180. Three 0x40-byte matrices/structs on stack: sp118 (passed to vcall via arg0+0x1A0 vtable slot 0x64 and to func_802CF148), spD8 (vcall in both branches, func_8022A0D0, func_802D0154), sp98 (copy_matrix dest from spD8), and sp34 (else branch copy_matrix dest). Float temps: sp174,sp170,sp16C,sp168,sp164,sp160,sp15C,sp158, sp2C, sp30. Calls: vcall via *(arg0+0x1A0) with this=arg0+*(s16*)(obj+0x60); func_802CF148 with 7 args (4 stack-passed pointers); func_802D2574(arg0+0xC) result stored to arg0+0xA8; func_802D0154(ptr, f32, s32 id 0x79/0x7A/0x78); func_8022A0D0(ptr, 0, f*2 or *3, 0). Branch on arg0+0x1D. Use m2c draft (saved_best) for control flow, not the stub. Unread: asm after line ~202 (tail of the else branch and return). Next step: restore saved_best (8007), fix the frame to 0x178 by using 0x40-byte s32 arrays at 0x34/0x98/0xD8/0x118 and float locals at 0x158-0x174, then rebuild control flow from the target asm, including the 4-arg func_802B1884 call in the else branch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876400.489964,
-  "score_before": 8007,
-  "score_after": 8007,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
  },
  {
   "function": "drawModelLodParts",
@@ -86911,14 +86860,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7754b390c08ce260d44913a192316e7222eaad26126a056c529500a5ed9dd6f8"
  },
  {
-  "function": "func_802DFB18",
-  "text": "Not matched. Saved best (8007) draft is messy: phantom_wide locals, shadowed sp88, uninitialised reads (sp108/sp10C/spD0/spC8/spCC/sp64/sp68), and var_fv1_2/var_v0 misuse. My one clean-rewrite attempt failed to compile only because M2C_UNK was undefined without the header block; nothing judged. Target: frame 0x178, arg0 spilled at 0x178(sp), arg1 f32 at 0x17C, arg2 at 0x180. Stack arrays: sp118 (64-byte struct filled by vcall slot 0x64 at arg0+0x1A0 with a0=(s16*)(obj+0x60)+arg0, and passed to func_802CF148 and func_802B1884), spD8 (matrix, vcall in both branches), sp98 (copy_matrix target). Next step: rebuild from the asm: the first 50 lines show the two func_802CF148 calls with out-pointer args, then a branch on arg0+0x1D; write the branch bodies from the asm after compile_and_diff with the header defines included, and fix the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079818.9911091,
-  "score_before": 8007,
-  "score_after": 8007
- },
- {
   "function": "updateVehicleShiftState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best compiling is c2c9ab4e926c44b42017 (1157); the claimed draft 3f1446e8 compiles and also scores 1157. Tried: changing the four M2C_UNK locals spFC/spBC/sp7C/sp3C to f32[16] arrays (64-byte, guessing the 0x148 frame is four matrices plus locals). Judged: score unchanged at 1157, frame still 0x70, so the arrays are not what drives the frame (possibly unused or folded). Remaining: target keeps s3 for arg0 and s2 for the temp_v0 result (candidate uses s2 for arg0), and stores arg1 at 0x14c($sp). Next step: find which locals the target keeps live across the calls (check whether arg0 is stored in a 0x14c-slot local and whether there is a 0x100-byte struct local used only through its address in the vcall at 0x64 of temp_s0). Try a single struct-typed local u8 sp[0x100] before the arrays.",
   "by": "api-claude-haiku-5-5-20",
@@ -101845,15 +101786,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7754b390c08ce260d44913a192316e7222eaad26126a056c529500a5ed9dd6f8"
  },
  {
-  "function": "func_802DFB18",
-  "text": "Not matched. I compiled a stub rewrite of my own (revision f6a844a5c7fad6cad989, score 33903). It is only 35 of 366 target instructions, so it tells us nothing about the real function. The inherited m2c draft (ce105c7) is also unusable: it reads uninitialised locals, has a shadowing `s32 sp88`, and uses a `long long phantom_wide` hack. Target frame is 0x178 with arg0 spilled at 0x178(sp), arg1 f32 at 0x17C, arg2 at 0x180. The target calls func_802CF148 21 times and reads arg0+0x1A0 / +0x60 for a vtable-style call at the start. Next step: start from get_candidate(base=\"saved_best\") (score 7877), not from the m2c draft. Then fix the frame size to 0x178 and the first call sequence (lw 0x1A0(a0), lh 0x60, indirect call), and only then the if-branch on arg0+0x1D. Compile once after each structural change.",
-  "by": "claude-haiku-61",
-  "created_at": 1797285617.029401,
-  "score_before": 8007,
-  "score_after": 8007,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
- },
- {
   "function": "func_80202424",
   "text": "Not compiled this claim; I only mapped the target. Facts from the assembly: frame 0xC0, ra at 0x14, a0 spilled to 0xC0, a1 to 0xC4. obj = gObjXformTable + (u16)arg1*0x50 (a1 at the copy_matrix call). Emitter = gEmitterPool + (u8)arg0*0xB4, and its word at +0x98 is the flags word (tested with &0x8, &0x2, &0x1, &0x4). copy_matrix dest is sp+0x3C as f32 m[16] (m[12..14] at 0x6C..0x74). The body is about 340 instructions with several float branches, two calls to snoweffects_uso_func_00000000 and one to func_80234C30, and stores to emitter +0x9C, +0xA4, +0xAE, +0xAF. The stub candidate covers only the first lines.\nStub candidate only: copy_matrix call, scored 31023.\nNo compile yet; the candidate needs the full body.",
   "by": "claude-haiku-61",
@@ -109741,15 +109673,6 @@
   "score_after": 1935
  },
  {
-  "function": "func_802DFB18",
-  "text": "Not matched. A compile of my stub rewrite (revision b7efd8d4afee6b43d612, score 33067) emits 37 of 366 target instructions, so it says nothing about the real body. The inherited draft (saved best 7877) reads uninitialised locals and shadows sp88, so it is not a base. Structure from the assembly: frame 0x178, arg0 spilled at 0x178(sp), arg1 f32 at 0x17C, arg2 at 0x180. The start calls the vtable slot at +0x64 of the object at arg0+0x1A0 into a 64-byte matrix at sp+0x118, then calls func_802CF148 twice with sp+0x174/0x170/0x16C and sp+0x168/0x164/0x160, then computes sp15C=(sp168-sp170)*arg1 and sp158=(sp164-sp16C)*arg1. The rest is a large branch-heavy body (func_802D2574, func_802AEE88, func_802B1884, copy_matrix on sp+0x98 and sp+0x34). Next step: rebuild the frame and the first 40 target instructions with the 0x118 matrix and the 0x174..0x160 scalars, and compile before the branch section.",
-  "by": "claude-haiku-61",
-  "created_at": 1797391287.691222,
-  "score_before": 8007,
-  "score_after": 8007,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
- },
- {
   "function": "func_80202424",
   "text": "Releasing: it can't get closer this session. The draft is goto/loop-hacked with uninitialised locals and measures at 8960 saved best. A clean rebuild of 322 instructions needs many compiles, and the current candidate is a 17-instruction stub (31022). Structure from the assembly: frame 0xC0, ra at 0x14, a0 spilled at 0xC0, a1 at 0xC4. obj = gObjXformTable + (u16)arg1*0x50 is the copy_matrix source; emitter = gEmitterPool + (u8)arg0*0xB4, with its word at +0x98 as the flags word (tested with &8, &2, &1, &4). The target's first block computes the emitter/flag values into 0x30..0x3C, then branches on flag &8 and &2. Next step: rebuild from the target's first 60 instructions (prologue, copy_matrix(sp+0x3C, obj), the sp30/sp34/sp38 loads), compiling after each block.",
   "by": "claude-haiku-61",
@@ -114415,15 +114338,6 @@
   "score_before": 1935,
   "score_after": 1935,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:7754b390c08ce260d44913a192316e7222eaad26126a056c529500a5ed9dd6f8"
- },
- {
-  "function": "func_802DFB18",
-  "text": "Not matched. Current candidate (revision d202a338f5f66512888e, score 32467) is a 45-instruction stub of the 366-instruction target, so it measures nothing about the real body. The m2c draft (ce105c7) does not compile as written (undefined var_fv1_2, shadowed sp88, phantom_wide hacks). Target layout: frame 0x178, arg0 spilled at 0x178(sp), arg1 f32 at 0x17C, arg2 at 0x180. The first block calls the vtable slot +0x64 of the object at arg0+0x1A0 with a sp+0x118 buffer, then two func_802CF148 calls fill f32 temps at 0x158..0x174, then sp15C/sp158 = (diff)*arg1. Next step: write the complete body in one pass from get_assembly pages (start=52 onward), keeping the two arms of the arg0+0x1D branch separate and sizing the 0x118 and 0x98 locals to match copy_matrix's 16-word writes, then fix frame and register order.",
-  "by": "claude-haiku-61",
-  "created_at": 1797406691.063118,
-  "score_before": 8007,
-  "score_after": 8007,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
  },
  {
   "function": "func_80202424",
@@ -133913,5 +133827,91 @@
   "score_before": 3724,
   "score_after": 3724,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f6a34751147a375a61f0add5fd79a9c84f6378794422809337eb9e6eb57734e3"
+ },
+ {
+  "function": "func_802DFB18",
+  "text": "Not matched. My hand rewrite (2e44c19c14ff7264abf2, score 11997) is worse than saved best 8787: it used u8 arrays for sp118/spD8/sp98/sp34 (0x40 each) and raw pointer arithmetic for the callback, giving frame 0x1c8 vs target 0x178 and sp118 at 0x144 vs target 0x118. Next step: start from saved_best, not the rewrite. Target layout hints: sp118 at 0x118, sp174..sp150 f32 locals at 0x150-0x174, spD8/sp98/sp34 are 0x40-byte Mtx-like objects, incoming arg2 saved at 0x180, arg1 at 0x17C, ra at 0x24. Function is ~366 insns with many branches; low expected yield for a short session.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658386.092663,
+  "score_before": 8787,
+  "score_after": 8787,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
+ },
+ {
+  "function": "func_802DFB18",
+  "text": "Not matched; still score 8007 (saved best, same source, verified this session). Frame mismatch: target sp is 0x178 but candidate 0xe8. Target locals: sp118 at 0x118 (passed to copy_matrix-like callee that writes 16 words = 0x40 bytes, so it is a 0x40 matrix buffer 0x118..0x158), f32 locals sp150..sp174 at 0x150-0x174, spD8/sp98/sp34 are also 0x40-byte matrices passed to copy_matrix and the 4-arg func_802B1884 call. Candidate declares them as 4-byte M2C_UNK so the whole frame collapses. Next step: make sp118, spD8, sp98, sp34 real 0x40-byte arrays (e.g. f32 m[16] or u8[0x40]) with sp118 at 0x118 and f32 scalars above it, keeping spD8 ordering to match target offsets (0xd8, 0x98, 0x34); the previous hand rewrite with u8 arrays gave frame 0x1c8 so the array order/placement needs checking against the target's addiu offsets. Also the else branch calls func_802B1884 with 4 args and func_802AEE88 with 4 args in the target; the candidate uses 3 args there, so declarations need fixing.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795900.795298,
+  "score_before": 8076,
+  "score_after": 8007,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
+ },
+ {
+  "function": "func_802DFB18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The draft in the claim is not usable: it has phantom_wide locals, undefined sp88/var_v0 shadowing, and mixed uninitialised reads (sp108, sp10C, sp110, spD0, spC8, spCC, sp64, sp68 are read before assignment). Best saved is 8007 (from the earlier lineage); the 11997 hand rewrite with u8 arrays is worse. Frame target is 0x178 with sp118 (0x40 matrix) at 0x118, f32 locals sp150..sp174 at 0x150-0x174, and spD8/sp98/sp34 as 0x40-byte matrices. Next step: start from the saved_best source, keep the s32/f32 scalar locals and 0x40 matrix arrays as M2C_UNK arrays declared in that order, and fix only the frame offsets before touching the logic.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820969.5194418,
+  "score_before": 8007,
+  "score_after": 8007
+ },
+ {
+  "function": "func_802DFB18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this claim. Restart recovery: the claim was live with the new token, and the saved C is far off (score 8007, frame 0xE8 vs target 0x178). Current draft is unusable: phantom_wide locals, duplicate sp88 shadowing, and reads of uninitialised locals (sp108, sp10C, sp110, spD0, spC8, spCC, sp64, sp68). Target has 0x40-byte matrix buffers at sp118, spD8, sp98 and sp34, passed to copy_matrix, plus f32 locals at sp150..sp174. Next step: rebuild the locals block from the target frame layout (0x178), then compile once and read the first stack-offset row before tuning anything else.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848871.57544,
+  "score_before": 8007,
+  "score_after": 8007
+ },
+ {
+  "function": "func_802DFB18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. The claim draft is unusable (phantom_wide locals, duplicate sp88 shadowing, reads of uninitialised locals sp108/sp10C/sp110/spD0/spC8/spCC/sp64/sp68). Best saved 8007 is from an earlier lineage; start from get_candidate(base=saved_best). Target frame is 0x178 vs candidate 0xE8, so many more stack locals are needed (likely several f32 arrays). Next step: rebuild the frame first by declaring the arrays from the asm stack offsets, then fill in the body.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864928.486921,
+  "score_before": 8007,
+  "score_after": 8007
+ },
+ {
+  "function": "func_802DFB18",
+  "text": "Not matched. Current candidate da5ee0a54aca426acaae is a stub (44 of 366 insns, score 32278, worse than saved_best 8007). Frame is 0x178 (addiu sp,-0x178). Layout read from asm: arg0 saved at 0x178(sp), arg1 f32 at 0x17C, arg2 at 0x180. Three 0x40-byte matrices/structs on stack: sp118 (passed to vcall via arg0+0x1A0 vtable slot 0x64 and to func_802CF148), spD8 (vcall in both branches, func_8022A0D0, func_802D0154), sp98 (copy_matrix dest from spD8), and sp34 (else branch copy_matrix dest). Float temps: sp174,sp170,sp16C,sp168,sp164,sp160,sp15C,sp158, sp2C, sp30. Calls: vcall via *(arg0+0x1A0) with this=arg0+*(s16*)(obj+0x60); func_802CF148 with 7 args (4 stack-passed pointers); func_802D2574(arg0+0xC) result stored to arg0+0xA8; func_802D0154(ptr, f32, s32 id 0x79/0x7A/0x78); func_8022A0D0(ptr, 0, f*2 or *3, 0). Branch on arg0+0x1D. Use m2c draft (saved_best) for control flow, not the stub. Unread: asm after line ~202 (tail of the else branch and return). Next step: restore saved_best (8007), fix the frame to 0x178 by using 0x40-byte s32 arrays at 0x34/0x98/0xD8/0x118 and float locals at 0x158-0x174, then rebuild control flow from the target asm, including the 4-arg func_802B1884 call in the else branch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876400.489964,
+  "score_before": 8007,
+  "score_after": 8007,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
+ },
+ {
+  "function": "func_802DFB18",
+  "text": "Not matched. Saved best (8007) draft is messy: phantom_wide locals, shadowed sp88, uninitialised reads (sp108/sp10C/spD0/spC8/spCC/sp64/sp68), and var_fv1_2/var_v0 misuse. My one clean-rewrite attempt failed to compile only because M2C_UNK was undefined without the header block; nothing judged. Target: frame 0x178, arg0 spilled at 0x178(sp), arg1 f32 at 0x17C, arg2 at 0x180. Stack arrays: sp118 (64-byte struct filled by vcall slot 0x64 at arg0+0x1A0 with a0=(s16*)(obj+0x60)+arg0, and passed to func_802CF148 and func_802B1884), spD8 (matrix, vcall in both branches), sp98 (copy_matrix target). Next step: rebuild from the asm: the first 50 lines show the two func_802CF148 calls with out-pointer args, then a branch on arg0+0x1D; write the branch bodies from the asm after compile_and_diff with the header defines included, and fix the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079818.9911091,
+  "score_before": 8007,
+  "score_after": 8007
+ },
+ {
+  "function": "func_802DFB18",
+  "text": "Not matched. I compiled a stub rewrite of my own (revision f6a844a5c7fad6cad989, score 33903). It is only 35 of 366 target instructions, so it tells us nothing about the real function. The inherited m2c draft (ce105c7) is also unusable: it reads uninitialised locals, has a shadowing `s32 sp88`, and uses a `long long phantom_wide` hack. Target frame is 0x178 with arg0 spilled at 0x178(sp), arg1 f32 at 0x17C, arg2 at 0x180. The target calls func_802CF148 21 times and reads arg0+0x1A0 / +0x60 for a vtable-style call at the start. Next step: start from get_candidate(base=\"saved_best\") (score 7877), not from the m2c draft. Then fix the frame size to 0x178 and the first call sequence (lw 0x1A0(a0), lh 0x60, indirect call), and only then the if-branch on arg0+0x1D. Compile once after each structural change.",
+  "by": "claude-haiku-61",
+  "created_at": 1797285617.029401,
+  "score_before": 8007,
+  "score_after": 8007,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
+ },
+ {
+  "function": "func_802DFB18",
+  "text": "Not matched. A compile of my stub rewrite (revision b7efd8d4afee6b43d612, score 33067) emits 37 of 366 target instructions, so it says nothing about the real body. The inherited draft (saved best 7877) reads uninitialised locals and shadows sp88, so it is not a base. Structure from the assembly: frame 0x178, arg0 spilled at 0x178(sp), arg1 f32 at 0x17C, arg2 at 0x180. The start calls the vtable slot at +0x64 of the object at arg0+0x1A0 into a 64-byte matrix at sp+0x118, then calls func_802CF148 twice with sp+0x174/0x170/0x16C and sp+0x168/0x164/0x160, then computes sp15C=(sp168-sp170)*arg1 and sp158=(sp164-sp16C)*arg1. The rest is a large branch-heavy body (func_802D2574, func_802AEE88, func_802B1884, copy_matrix on sp+0x98 and sp+0x34). Next step: rebuild the frame and the first 40 target instructions with the 0x118 matrix and the 0x174..0x160 scalars, and compile before the branch section.",
+  "by": "claude-haiku-61",
+  "created_at": 1797391287.691222,
+  "score_before": 8007,
+  "score_after": 8007,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
+ },
+ {
+  "function": "func_802DFB18",
+  "text": "Not matched. Current candidate (revision d202a338f5f66512888e, score 32467) is a 45-instruction stub of the 366-instruction target, so it measures nothing about the real body. The m2c draft (ce105c7) does not compile as written (undefined var_fv1_2, shadowed sp88, phantom_wide hacks). Target layout: frame 0x178, arg0 spilled at 0x178(sp), arg1 f32 at 0x17C, arg2 at 0x180. The first block calls the vtable slot +0x64 of the object at arg0+0x1A0 with a sp+0x118 buffer, then two func_802CF148 calls fill f32 temps at 0x158..0x174, then sp15C/sp158 = (diff)*arg1. Next step: write the complete body in one pass from get_assembly pages (start=52 onward), keeping the two arms of the arg0+0x1D branch separate and sizing the 0x118 and 0x98 locals to match copy_matrix's 16-word writes, then fix frame and register order.",
+  "by": "claude-haiku-61",
+  "created_at": 1797406691.063118,
+  "score_before": 8007,
+  "score_after": 8007,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:db5e2df198dbbf53943200c45eaf19ea549dfd22ab4a048e2d78f476a6cd754d"
  }
 ]
