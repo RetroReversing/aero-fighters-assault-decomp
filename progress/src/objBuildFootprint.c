@@ -27,7 +27,7 @@ void mtxCopy(void *, void *);
 void mtxTransformPoint(void *, void *, void *);
 u16 pickNearestOfFour(void *, void *, void *, void *);
 void emitQuadItemsInRange(s32, void *, void *, void *, void *, void *);
-void func_80207C20(void **, u8 *);
+void buildConvexHull2D(void **, u8 *);
 extern ChanState *chanState;
 extern f32 sNearZeroEpsilon;
 
@@ -83,7 +83,7 @@ extern f32 sNearZeroEpsilon;
             pts[4] = &v[5];
             count = 5;
             emitQuadItemsInRange(chanState->tbl[arg0->idx], &v[5], &v[0], &v[1], &v[2], &v[3]);
-            func_80207C20(pts, &count);
+            buildConvexHull2D(pts, &count);
         }
         for (i = 0; i < count; i++) {
             arg0->dst[i].x = ((Vec3f *)pts[i])->x;

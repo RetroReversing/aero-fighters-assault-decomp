@@ -5,77 +5,72 @@ extern f32 D_8033E91C;
 void setObjScale(s8 *arg0, f32 arg1);
 
 s32 func_802879C0(s8 *arg0, s32 arg1, f32 arg2) {
-    f32 sp1C;
-    f32 temp_ft5;
-    f32 var_fa0;
-    f32 var_fa1;
-    f32 var_ft1;
-    f32 var_fv0;
-    f32 var_fv1;
-    s32 temp_ft1;
-    s32 var_v1;
-    u8 temp4;
+    s32 alive;
+    f32 k[2];
+    f32 t;
+    f32 x;
+    f32 y;
+    f32 r;
+    f32 g;
+    f32 b;
+    f32 a;
 
-    sp1C = (1.0f);
-    { f32 sp20; sp20 = (1.0f);
-    var_v1 = 1;
-    temp_ft5 = (*(f32 *)(arg0 + 0x64) * *(f32 *)(arg0 + 0x68));
-    temp4 = *(u8 *)(arg0 + 4);
-    if (temp4 != 0) {
-        if (temp_ft5 < 0.5f) {
-            var_fv1 = 1.0f;
+    k[1] = 1.0f;
+    k[0] = 1.0f;
+    alive = 1;
+    t = *(f32 *)(arg0 + 0x64) * *(f32 *)(arg0 + 0x68);
+    if ((t > 1.0f) | (t < 1.0f) | (t == 1.0f)) {
+    }
+    if (*(u8 *)(arg0 + 4) != 0) {
+        if (t < 0.5f) {
+            x = 1.0f;
         } else {
-            var_fv1 = 2.0f * (1.0f - temp_ft5);
+            x = 2 * (1.0f - t);
         }
-        sp1C = var_fv1;
+        k[0] = x;
     }
     if (*(u8 *)(arg0 + 5) != 0) {
-        if (temp_ft5 < 0.25f) {
-            var_fv1 = temp_ft5 * 4.0f;
+        if (t < 0.25f) {
+            y = t * 4;
         } else {
-            var_fv1 = 1.0f;
+            y = 1.0f;
         }
-        sp20 = var_fv1;
+        k[1] = y;
     }
     if (*(u8 *)(arg0 + 6) != 0) {
+        *(s16 *)(arg0 + 0xE2) = (1.0f - t) * 255.0f;
+        *(s16 *)(arg0 + 0xE4) = (1.0f - t) * 255.0f;
+        *(s16 *)(arg0 + 0xE6) = (1.0f - t) * 255.0f;
         *(s16 *)(arg0 + 0xF6) = 3;
         *(f32 *)(arg0 + 0xF8) = 0.5f;
-        temp_ft1 = (s32)((1.0f - temp_ft5) * 255.0f);
-        *(s16 *)(arg0 + 0xE2) = (s16)temp_ft1;
-        *(s16 *)(arg0 + 0xE4) = (s16)temp_ft1;
-        *(s16 *)(arg0 + 0xE6) = (s16)temp_ft1;
     } else {
-        var_fa0 = *(f32 *)(arg0 + 0x164);
-        var_fa1 = *(f32 *)(arg0 + 0xC);
+        r = *(f32 *)(arg0 + 0x15C);
+        g = *(f32 *)(arg0 + 0x160);
+        b = *(f32 *)(arg0 + 0x164);
+        a = *(f32 *)(arg0 + 0xC);
+        *(s16 *)(arg0 + 0xE2) = r * 255.0f;
+        *(s16 *)(arg0 + 0xE4) = g * 255.0f;
+        *(s16 *)(arg0 + 0xE6) = b * 255.0f;
+        *(s16 *)(arg0 + 0xE8) = a * 255.0f;
         *(s16 *)(arg0 + 0xF6) = 1;
-        *(s16 *)(arg0 + 0xE2) = (s16)(s32)(*(f32 *)(arg0 + 0x15C) * 255.0f);
-        *(s16 *)(arg0 + 0xE4) = (s16)(s32)(*(f32 *)(arg0 + 0x160) * 255.0f);
-        *(s16 *)(arg0 + 0xE6) = (s16)(s32)(var_fa0 * 255.0f);
-        *(s16 *)(arg0 + 0xE8) = (s16)(s32)(var_fa1 * 255.0f);
     }
     if (*(u8 *)(arg0 + 7) != 0) {
-        *(s16 *)(arg0 + 0xE8) = (s16)(s32)(*(f32 *)(arg0 + 0xC) * 255.0f);
+        *(s16 *)(arg0 + 0xE8) = *(f32 *)(arg0 + 0xC) * 255.0f;
     } else {
-        var_fv0 = sp1C;
-        if (sp20 < sp1C) {
-            var_fv0 = sp20;
-        }
-        *(s16 *)(arg0 + 0xE8) = (s16)(s32)(var_fv0 * 255.0f);
+        *(s16 *)(arg0 + 0xE8) = ((k[1] < k[0]) ? k[1] : k[0]) * 255.0f;
     }
     if (*(u8 *)(arg0 + 8) != 0) {
-        *(f32 *)(arg0 + 0x10) = (f32)((*(f32 *)(arg0 + 0x14) * arg2) + *(f32 *)(arg0 + 0x10));
+        *(f32 *)(arg0 + 0x10) = *(f32 *)(arg0 + 0x14) * arg2 + *(f32 *)(arg0 + 0x10);
         setObjScale(arg0, *(f32 *)(arg0 + 0x10));
-        var_v1 = 1;
-        if (*(f32 *)(arg0 + 0x68) <= (*(f32 *)(arg0 + 0x60) * D_8033E914)) {
-            sp1C = 6.0f * temp_ft5;
+        if (*(f32 *)(arg0 + 0x68) <= *(f32 *)(arg0 + 0x60) * D_8033E914) {
+            *(f32 *)(arg0 + 0xC) = 6.0f * t;
         } else {
-            sp1C = D_8033E918[0] * (D_8033E91C - temp_ft5);
+            *(f32 *)(arg0 + 0xC) = D_8033E918[0] * (D_8033E91C - t);
         }
-        *(f32 *)(arg0 + 0xC) = sp1C;
     }
-    *(f32 *)(arg0 + 0x68) = (f32)(*(f32 *)(arg0 + 0x68) + arg2);
+    *(f32 *)(arg0 + 0x68) = *(f32 *)(arg0 + 0x68) + arg2;
     if (*(f32 *)(arg0 + 0x60) <= *(f32 *)(arg0 + 0x68)) {
-        var_v1 = 0;
+        alive = 0;
     }
-    return var_v1;
-} }
+    return alive;
+}
