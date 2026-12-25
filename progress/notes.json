@@ -10773,14 +10773,6 @@
   "score_after": 120
  },
  {
-  "function": "func_80211B08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending the session on context budget. The machine draft does not compile: `M2C_FIELD(temp_s1, u16 *, 0x16) sp76` is missing its `&` operator (the bitwise-and between the u16 field and sp76 was dropped), and the `for (;;)` / goto block_15/block_16 structure is unreadable. Next step: fix the `&` operators, rewrite the inner loop as a plain for-loop over var_s0 with the same two branches, then compile before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796655243.405696,
-  "score_before": 3155,
-  "score_after": 3155
- },
- {
   "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; stopping on context budget. The machine draft is a display-list builder (sequences of 8-byte gfx words written through D_80273B90, osVirtualToPhysical calls). It fails to compile: the D_80273B98 / D_80273BA0 externs are declared as s32 but indexed as arrays (`&(&D_80273B98)[D_8024E874]`), so declare them as arrays (e.g. `extern s32 D_80273B98[];`) and replace the `temp_v1_9 = 0` stray line. Next step: fix those externs, compile, then compare the gfx word constants against the target's lui/ori sequence.",
   "by": "api-claude-haiku-5-5-20",
@@ -28152,14 +28144,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_80211B08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session effort budget reached). The machine draft does not compile: `M2C_FIELD(temp_s1, u16 *, 0x16) sp76` and `M2C_FIELD(temp_v0, u16 *, 6) sp76` lost their `&` operator; the for(;;)/goto block_16 structure needs rewriting as a plain loop. Also the `__repair_home2` and `__base_D_80252DA4` hacks should be removed. Next step: restore the `&` operators, rewrite the inner search loop with a normal for loop, and compile once to get the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796791464.706181,
-  "score_before": 2670,
-  "score_after": 2670
- },
- {
   "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session effort budget reached). The machine draft is a display-list builder: 8-byte gfx words written through D_80273B90, osVirtualToPhysical calls, and D_8024E874-indexed updates at the end. It does not compile: D_80273B98 and D_80273BA0 are declared as scalar s32 but used as arrays (`&(&D_80273B98)[idx]`). Next step: declare them as arrays (e.g. s32 D_80273B98[N]) or as u32 with pointer arithmetic, drop the `register` and stray `temp_v1_9 = 0;` line, then compile once for the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -36444,15 +36428,6 @@
   "created_at": 1796817455.675192,
   "score_before": 1693,
   "score_after": 1693
- },
- {
-  "function": "func_80211B08",
-  "text": "Clean rewrite compiles (score 5412 at rev 0f88c2fdb8f12a9613cb). Key facts from asm: arg1 is f32 (mtc1 $a1->$fs0, mfc1 back to $a1 for func_802160EC, whose 2nd param is float-typed in the call); func_802160EC args: (ptr, f32 arg1, arg2, 0, &sp94,&sp90,&sp8C,&sp6E,&sp76,0); func_80215578(sp94,sp90,*s4,u16 v0[0],u16 v0[2],u16 v0[4],1.0f). Loop: inner loop breaks (s2>=limit) and goes to outer increment; inner s0 continue on func==0. Remaining mismatch is frame/register: target frame 0x98 with saves s0-s7 (no fp); ours saves fp too (9 callee-saved live), so too many live locals; target hoists 0x2C into s7 and &D_80280BC0 into s5, &D_8025C39C into s6 before the loop. Next step: reduce live locals (e.g., drop n1/n2 locals and reload *(u16*)(s4+0xC) / s1+0x14 inline, or declare pointer locals for &D_80280BC0 and &D_8025C39C) to get rid of the fp save and match the 0x98 frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796817551.8181498,
-  "score_before": 3611,
-  "score_after": 3611,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
  },
  {
   "function": "emitDrawRecordDl",
@@ -46907,14 +46882,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_80211B08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used. Start from saved best 5412 (rev 0f88c2fdb8f12a9613cb, clean rewrite). Next step: from the clean rewrite, keep arg1 as f32 (mtc1/mfc1 round-trip into func_802160EC), use plain nested for-loops with the inner break on var_s2 >= limit instead of the draft's for(;;)/goto block_16, and drop the __repair_home2 and __base_D_80252DA4 hacks.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796846686.7809181,
-  "score_before": 2670,
-  "score_after": 2670
- },
- {
   "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used. Start from best 3434 (rev d2ac1b1e74f4de684b1a, compiles). Next step: the target frame is 0x48 but ours is 0x28; declare D_80273B98/D_80273BA0 as s32 arrays (e.g. extern s32 D_80273B98[]) rather than scalars, and index them with D_8024E874 as in the draft, then check the frame.",
   "by": "api-claude-haiku-5-5-20",
@@ -51404,14 +51371,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_80211B08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile in this session; stopping on effort budget. Start from the saved clean rewrite (rev 0f88c2fdb8f12a9613cb, score 5412), not the draft (it has syntax errors at the sp76 tests). Key facts: arg1 is f32 (mtc1/mfc1 round-trip into func_802160EC). Next step: plain nested for-loops with the inner break on var_s2 >= limit.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796858872.107306,
-  "score_before": 2670,
-  "score_after": 2670
- },
- {
   "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile in this session; stopping on effort budget. Start from the saved best (rev d2ac1b1e74f4de684b1a, score 3434), not this draft (it has undeclared D_80273B98/D_80273BA0 and a bad osVirtualToPhysical prototype). Next step: declare D_80273B98 and D_80273BA0 as s32 arrays and check the 0x48 frame (ours 0x28).",
   "by": "api-claude-haiku-5-5-20",
@@ -55139,14 +55098,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_80211B08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget); no compile made. Start from saved clean rewrite (rev 0f88c2fdb8f12a9613cb, 5412), not this draft (syntax errors at the sp76 tests, goto/for(;;) block). Key fact: arg1 is f32 (mtc1/mfc1 round-trip into func_802160EC). Next step: from the clean rewrite, use plain nested for-loops with the inner break on var_s2 >= limit (D_80280BC0+0x18), and drop the __repair_home2 hack.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796872872.645212,
-  "score_before": 2670,
-  "score_after": 2670
- },
- {
   "function": "emitDrawRecordDl",
   "text": "Display-list builder: ~17 gDP-style commands, each `temp=D_80273B90; D_80273B90=temp+2; store two words` (word order varies per command), plus two osVirtualToPhysical calls whose results go into sp+0x24 / sp+0x18 stack slots. Clean rewrite (rev 7692198d570c60b2aa33, score 3812) gets the register/order mostly right but frame is 0x28 vs target 0x48 (ra at 0x14, arg0 home at 0x48, sp18/sp24 spill slots). Unused pad arrays are dropped by IDO; a used buf[8]/buf[10] local made it worse (5245/3921). Also: 0xBA001402 second word is a full s32 store (0x100000), not s16. Note the saved-best 2135 candidate has undeclared D_80273B98/BA0 scalars; use the array form. Next step: find what occupies frame bytes 0x28..0x44 (likely a local struct/array whose address is taken, e.g. passed to osVirtualToPhysical or a memcpy-like helper); try a 0x20-byte local struct whose field is used as the sp24/sp18 slots.",
   "by": "api-claude-haiku-5-5-20",
@@ -58093,15 +58044,6 @@
   "score_after": 53711
  },
  {
-  "function": "func_80211B08",
-  "text": "Best so far 2078 (rev fbf812e891a1c76cc710): clean nested do-while rewrite (inner break on var_s2>=limit, no goto/for(;;)), arg1 typed f32 (mtc1/mfc1 round-trip), and `s32 *__repair_home2 = &arg2;` declared AFTER the sp94/sp90/sp8C/sp76/sp6E locals. Frame size now matches 0x98. Remaining diff: stack slots. Target puts sp6E at 0x6e and sp76 at 0x76 (low), f32 sp94/90/8C at 0x94/90/8C; ours puts u16s at 0x88/0x8a. Tried: adding s32 pad[0x1A] before/after locals (2086/2097, worse); reordering u16s before f32s (2089, worse). Also target has `lw $t5,0xa4($sp)` (arg3 spill) and register differences (addu $v0 vs $t9). Next step: find what occupies 0x10..0x6c in the target frame (maybe a local array not yet modelled) and make u16 locals sit at 0x6e/0x76 below the f32s; or try declaring sp6E/sp76 as separate s32 locals.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796952322.964334,
-  "score_before": 3611,
-  "score_after": 2078,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
- },
- {
   "function": "func_80210A44",
   "text": "Clean rewrite tried: Elem struct (u16 flag @6, u8 x/y/z @0xC/0xD/0xE, stride 0x10), per-field SC(a,fl,v)=fl!=0 ? a*(f32)(u32)v : a*a*a*(f32)(u32)v, stored (u8)(u32). Structure: if(n>0){ if(n&1){elem0; i=1; if(n==1) return;} do{ elem i; elem i+1; i+=2;}while(i!=n); }. Judged: hoisted fl variant 25810; inline p->flag variant 48380 (worse). Target does not hoist flag: it loads x, converts, then loads the flag per-field (lhu a2,6(v0)) with element 0 base in v0 and a second base in v1; the target's odd path differs in order and register layout far more than the C shape. Saved best 15095 (m2c-derived) remains the best. Next step: write the odd path as target order (lbu x; convert; lhu flag; store x; then y, z) with separate pointers v0/v1 and check the flag-per-field test ordering; or consider the 4-register-cast variants for the signed-u8 conversion.",
   "by": "api-claude-haiku-5-5-20",
@@ -58117,23 +58059,6 @@
   "created_at": 1796953097.035685,
   "score_before": 53711,
   "score_after": 53711
- },
- {
-  "function": "func_80211B08",
-  "text": "Best remains 2078 (rev fbf812e891a1c76cc710, the saved clean nested do-while rewrite). Frame 0x98 matches there. Remaining diff: u16 locals sp6E/sp76 land at 0x88/0x8a in ours, but target has them at 0x6e/0x76 with nothing else accessed in 0x58-0x8b (only accesses: sp24, 6E, 76, 8C, 90, 94, A0, A4). Tried: reordering u16 vs f32 declarations (2089/2078/2089). Tried u16 sp6E[5] array aliasing sp76=sp6E[4] (frame grew to 0xa0, score 2136, worse). Next step: try a struct/array local whose extent covers 0x6e..0x8b (e.g. a 0x1C-byte local block declared before the u16s) so the u16s sit at 0x6e/0x76 while the f32s stay at 0x8c-0x94 and frame stays 0x98.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796953321.870165,
-  "score_before": 2078,
-  "score_after": 2078,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
- },
- {
-  "function": "func_80211B08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 2078 at rev fbf812e891a1c76cc710 (frame 0x98 matches). This session tried declaration orders of the u16 locals relative to the f32 locals (u16 first: 2089; u16 after the f32s but before __repair_home2 and the order sp76/sp6E swapped: 2078 each). Remaining diff: u16 sp6E/sp76 land at sp+0x88/0x8a; target has them at 0x6e/0x76, below the f32 slots 0x8c-0x94. Next step: try a u16 array local (e.g. u16 sp6E[7] or a struct with the two u16s at offsets 0 and 8) declared so that the 0x6e/0x76 slots fall where IDO puts them; or accept the stack-only diff as the structural blocker.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796953428.833778,
-  "score_before": 2078,
-  "score_after": 2078
  },
  {
   "function": "func_80210A44",
@@ -63678,14 +63603,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_80211B08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I stopped at my effort limit before any compile. Start from the saved best (rev fbf812e891a1c76cc710, score 2078; frame 0x98 matches), not the draft above. The remaining difference is that the u16 locals sp6E and sp76 land at 0x88/0x8a, while the target has them at 0x6e/0x76. Declaration-order tries gave 2089 or 2078 (see prior notes). Next step: try taking the address of sp6E and sp76 in a different order, or give them a struct local that places them at the target offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797011753.8299,
-  "score_before": 2078,
-  "score_after": 2078
- },
- {
   "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I stopped at my effort limit before any compile. Start from the saved best (rev d2ac1b1e74f4de684b1a, score 3434) or the clean rewrite rev 7692198d570c60b2aa33 (3812), not the draft above, which has undeclared D_80273B98/D_80273BA0 and a bad osVirtualToPhysical prototype. Target frame is 0x48 (ra at 0x14, arg0 home at 0x48, spill slots sp18/sp24); the rewrite gets 0x28. Next step: declare the two accumulators as extern s32 and add locals so the frame reaches 0x48, then compile once.",
   "by": "api-claude-haiku-5-5-20",
@@ -67522,14 +67439,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_80211B08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I ended the session at my effort limit before any compile, so there are no new findings. Start from the saved best (rev fbf812e891a1c76cc710, score 2078; frame 0x98 matches), not the draft above. The remaining difference is that the u16 locals sp6E and sp76 land at 0x88/0x8a, while the target has them at 0x6e/0x76. Declaration-order tries gave 2089 or 2078 (see the history). Next step: try the u16 locals as s16 with the same declaration position, or move them before sp94..sp8C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797026792.0405161,
-  "score_before": 2078,
-  "score_after": 2078
- },
- {
   "function": "emitDrawRecordDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I ended the session at my effort limit before any compile, so there are no new findings. Start from the saved best (rev d2ac1b1e74f4de684b1a, score 3434) or the clean rewrite rev 7692198d570c60b2aa33 (3812), not the m2c draft above. The draft has undeclared D_80273B98/D_80273BA0 and a bad osVirtualToPhysical prototype. Target frame is 0x48 (ra at 0x14, arg0 home at 0x48, spill slots sp18/sp24). Next step: compile the clean rewrite, then add locals so the frame becomes 0x48 before touching registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -69093,14 +69002,6 @@
   "score_before": 1728,
   "score_after": 1693,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
- },
- {
-  "function": "func_80211B08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session. The saved_best revision for this function (817aac4219d17358799f) is the same C as the draft, so the recorded 2078 best (fbf812e891a1c76cc710) is not reachable from this tool. Known remaining difference from the earlier handoff: the u16 locals sp6E and sp76 land at 0x88/0x8a in the candidate, but the target has them at 0x6e/0x76, so the stack slot assignment is off. Declaration-order tries gave 2089 or 2078. Next step: get the fbf812e891a1c76cc710 C through its listed history, then fix the u16 local placement first (declare sp6E and sp76 before the f32 locals) and recheck the frame size of 0x98.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797032102.296507,
-  "score_before": 2078,
-  "score_after": 2078
  },
  {
   "function": "emitDrawRecordDl",
@@ -72011,15 +71912,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_80211B08",
-  "text": "Best this session: rev 9ec4e99c87f609e25af4 (score 2078), which moves u16 locals sp6E/sp76 below the f32 locals. Still wrong: the candidate puts sp6E/sp76 at 0x8a/0x88 while the target has 0x6e/0x76, so the target has a ~0x14-byte gap at 0x78-0x8b. Tried: removing __repair_home2 (2509), reordering u16 before f32 (2078), dropping the u16 locals (2089-ish/worse), adding dummy arrays s32 sp78[5]/[4] or s16 sp78[6] (2097, worse). Next step: find a local of ~0x14 bytes (maybe a struct or s16 array that is used) that sits at 0x78-0x8b in the target, so the u16s fall to 0x6e/0x76.\nReordered u16 locals before f32 locals; added dummy s32/s16 arrays at 0x78\nReorder gives 2078 with sp6E/sp76 at 0x8a/0x88; dummy arrays made it worse (2097)",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797039889.68318,
-  "score_before": 2078,
-  "score_after": 2078,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
- },
- {
   "function": "initCartBoot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping at effort limit. The draft does not compile (__ll_mul/__ull_div prototypes wrong, D_ and func_ symbols used as data). Neighbours use ido-7.1 -O1, so try the -O1 profile first (try_compiler with flags \"-O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\") on a cleaned-up draft. Saved best 6539 (rev 6f368150d0f2) at -O2. Next step: write a fresh C at -O1 with proper prototypes and compare.",
   "by": "api-claude-haiku-5-5-20",
@@ -72492,15 +72384,6 @@
   "created_at": 1797040889.810653,
   "score_before": 1693,
   "score_after": 1693
- },
- {
-  "function": "func_80211B08",
-  "text": "Not matched. Best saved score 2078 (rev not reachable from current tools); current baseline 36702515dd4da0fd52c1 scores 2509. Target frame is 0x98: sp94/sp90/sp8C f32, sp6E/sp76 u16 at 0x6e/0x76, args saved at 0x98/0xa0/0xa4 and a gap 0x78-0x8b. Candidate frame is 0x90 with the u16s at 0x80/0x82. Tried: unused dummy s32 sp78[5]/[4] arrays (no frame change, likely optimised out, 2509). Next step: make the 0x78-0x8b gap a USED local (e.g. an s32 array filled/read in the loop) so the frame grows to 0x98, then check the u16 offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797040928.1488168,
-  "score_before": 2078,
-  "score_after": 2078,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
  },
  {
   "function": "initCartBoot",
@@ -84000,14 +83883,6 @@
   "score_after": 13857
  },
  {
-  "function": "func_80211B08",
-  "text": "Profile probe: this saved C scores 1377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1967 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797107927.331037,
-  "score_before": 1967,
-  "score_after": 1377
- },
- {
   "function": "__osPackReadData",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3677 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 9450 under its own settings (the saved C: 2148); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -89611,14 +89486,6 @@
   "score_before": 1693,
   "score_after": 1668,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
- },
- {
-  "function": "func_80211B08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of this session with no compile of my own. Inherited C (revision 1e55252ade617a4eed76) is the saved 1967 (ido-7.1) source; the prior handoff reports 1377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (not exact), and 21 explicit patches under ido-7.1 stalled at 2078 with u16 sp6E/sp76 at sp+0x88/0x8a versus the target's 0x6e/0x76. Next step: try_compiler(function=\"func_80211B08\", compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the inherited C, then fix the u16 local placement.",
-  "by": "claude-haiku-61",
-  "created_at": 1797280199.485992,
-  "score_before": 1967,
-  "score_after": 1967
  },
  {
   "function": "emitDrawRecordDl",
@@ -96173,15 +96040,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "func_80211B08",
-  "text": "Not matched. Under the function's own profile (ido-7.1 -O2) the best is still the inherited 1967; my local reorder gives 1974 (revision bec55d575c402e46dad4, saved best unchanged). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler) the inherited C scores 1377 (91.8%) and its frame already matches (addiu sp,-0x98), not exact. Remaining target layout: sp6E/sp76 are u16 at 0x6e/0x76 and f32 sp8C/sp90/sp94 at 0x8c/0x90/0x94; func_802160EC's pointer args come from addiu t0..t4 at 0x94,0x90,0x8c,0x76,0x6e. Under ido-7.1 the candidate places them at 0x84..0x90, so the slots still differ.\nNext step: under ido-5.3, run the inherited C with the locals ordered sp6E/sp76 first, then sp8C/sp90/sp94, check the addiu offsets against 0x6e/0x76/0x8c/0x90/0x94, and only then fix the lui/lw gChanState register choice.",
-  "by": "claude-haiku-61",
-  "created_at": 1797386792.598013,
-  "score_before": 2078,
-  "score_after": 1974,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
- },
- {
   "function": "emitDrawRecordDl",
   "text": "Best 1775 (not matched). Display-list writer: each command is DL_CMD(w0,w1) loading gDisplayListPtr, bumping by 8, storing both words. Two osVirtualToPhysical(addr, &gDisplayListPtr) calls, then accumulate arg0[3]/[2]/[3] into gDrawBufferAccumA/B[gActiveBufferIdx]. Frame 0x48 matches via s32 pad[8] (pad[0]=0). Remaining: register allocation (target loads pointer into $v1 once and reuses it for both stores; candidate uses $v0/$a2..$t2), a0 spill at 0x48 placed differently, and store order for the first two commands (target stores w1 at +4 before w0 at +0 for the FCFFFFFF pair). Rejected: s32 **dlp local (9857, changes store order), dropping the second call argument (1809 without pad). Next step: try_local_repairs on this source for spill_normalization and store order of the FCFFFFFF/-0x3C8 command.\n(The best attempt is now C that does what the game does, score 1775: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-61",
@@ -100179,15 +100037,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
  },
  {
-  "function": "func_80211B08",
-  "text": "Not solved. Target frame is 0x98 with u16 sp6E/sp76 at 0x6e/0x76 and f32 sp8C/sp90/sp94 at 0x8c-0x94. Best stays 1967 (inherited C, ido-7.1). Tried: float-first reorder 1974; s32 pad[5] after u16s 2130 (frame 0xb0); s32 pad[4] before u16s 2123 (frame 0xa8). All worse: padding shifts the whole frame rather than filling the gap. ido-5.3 gives 1377 (not exact). Next step: try grouping the u16 pair in a union/struct local (for example union {u16 h[4]; s32 w[2];}) instead of padding, and check the frame reaches 0x98 before tuning registers.\nPadding and reordering the stack locals (1974, 2130, 2123), all worse than saved best 1967\nFrame not 0x98 in any variant; u16s not at 0x6e/0x76",
-  "by": "claude-haiku-61",
-  "created_at": 1797402790.094389,
-  "score_before": 1974,
-  "score_after": 1974,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
- },
- {
   "function": "emitDrawRecordDl",
   "text": "Not matched. Best stays 1775 (revision 2f303fe9bfba8543f201, pad[8] with pad[0]=0). Tried: removing pad[0]=0 gives 1809 with frame 0x20 (target 0x48), so the pad is needed for the frame. Remaining diff is register allocation: target loads gDisplayListPtr into $v1 once per command and keeps arg0 spill at 0x48(sp); candidate uses $v0/$a2/$a3/... for each load. Next step: try a single local s32 *dl captured from gDisplayListPtr across the block, or reorder the two osVirtualToPhysical calls, and check the spill slot first.",
   "by": "claude-haiku-61",
@@ -102426,15 +102275,6 @@
   "created_at": 1797411427.76837,
   "score_before": 3153,
   "score_after": 3153
- },
- {
-  "function": "func_80211B08",
-  "text": "Not solved. Saved best stays 1967 (ido-7.1, revision 1e55252ade617a4eed76); start from it, not from the later candidates. Tried this session, all worse: (1) gChanState used directly in place of the __repair_hdr hack: no gain. (2) u16 pair grouped as `union { u16 h[2]; s32 w; } pair;` (ce38869fe9ca54168b33): frame 0x90, score 2508. (3) same union plus `s32 pad_sp20[5];` (2463aa2538b9fbacd55e): frame 0xa8, score 2505. Padding shifts the whole frame and does not fill the gap, as the earlier handoff found. Target: frame 0x98, u16 sp6E/sp76 at 0x6e/0x76 (below the floats), f32 at 0x8c/0x90/0x94, arg spills at 0x98/0xa0/0xa4. Next step: work out which local in the target sits at 0x18..0x6d and is unused on this path (a struct or array of ~0x50 bytes), declare it in that order, then test the frame size before touching registers. Also re-check the ido-5.3 closer attempt (1377) with try_compiler.",
-  "by": "claude-haiku-61",
-  "created_at": 1797411518.430064,
-  "score_before": 1974,
-  "score_after": 1967,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
  },
  {
   "function": "emitDrawRecordDl",
@@ -105911,15 +105751,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:5a8a6e9395b5e196a70e0556b0d134441e71ce369a5eed092b6775c1ae540ecd:9e34b74e94deccfe12bb2e9a5180b29b21a838392d55358f2c343a831bfb3c81"
  },
  {
-  "function": "func_80211B08",
-  "text": "Profile probe: this saved C scores 1377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1967 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797553177.542743,
-  "score_before": 1967,
-  "score_after": 1377,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
- },
- {
   "function": "func_802B23C8",
   "text": "Profile probe: this saved C scores 3353 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 5542 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -106592,15 +106423,6 @@
   "score_before": 2715,
   "score_after": 2051,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0967726ca2714e24e90476f32edd7b004a16187fd7c256e293beb0bd9e323921"
- },
- {
-  "function": "func_80211B08",
-  "text": "Profile probe: this saved C scores 1377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1967 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797748938.8829062,
-  "score_before": 1967,
-  "score_after": 1377,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
  },
  {
   "function": "initSpriteFromDataset",
@@ -107980,14 +107802,6 @@
   "score_before": 1668,
   "score_after": 1668,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:18c129c345517f14c1efcb5d1af25e423a9ec667d2b6fba03a71e7e73c18ce62"
- },
- {
-  "function": "func_80211B08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 1377 (91.8%), and a reordered-declaration variant scores 1384. Not exact. Remaining diff is stack layout: target has sp6E/sp76 (u16 locals) at 0x6e/0x76 and floats sp8C/sp90/sp94 at 0x8c/0x90/0x94, so there is an unexplained ~0x18-byte gap at 0x58-0x6d that the C doesn't reproduce; ours puts u16s at 0x84-0x92. Next step: find the hidden local(s) occupying 0x58-0x6d (e.g. a small struct or array passed to func_802160EC or func_80215578), then re-check register assignment.",
-  "by": "claude-haiku-60",
-  "created_at": 1797791147.445838,
-  "score_before": 1967,
-  "score_after": 1967
  },
  {
   "function": "emitDrawRecordDl",
@@ -132569,5 +132383,209 @@
   "score_before": 3627,
   "score_after": 3627,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:207282ca7380ca4da82df42e6fb565f8c69068a1abc4e9f6c5a2fc072d5076ca"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; ending the session on context budget. The machine draft does not compile: `M2C_FIELD(temp_s1, u16 *, 0x16) sp76` is missing its `&` operator (the bitwise-and between the u16 field and sp76 was dropped), and the `for (;;)` / goto block_15/block_16 structure is unreadable. Next step: fix the `&` operators, rewrite the inner loop as a plain for-loop over var_s0 with the same two branches, then compile before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796655243.405696,
+  "score_before": 3155,
+  "score_after": 3155
+ },
+ {
+  "function": "func_80211B08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (session effort budget reached). The machine draft does not compile: `M2C_FIELD(temp_s1, u16 *, 0x16) sp76` and `M2C_FIELD(temp_v0, u16 *, 6) sp76` lost their `&` operator; the for(;;)/goto block_16 structure needs rewriting as a plain loop. Also the `__repair_home2` and `__base_D_80252DA4` hacks should be removed. Next step: restore the `&` operators, rewrite the inner search loop with a normal for loop, and compile once to get the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796791464.706181,
+  "score_before": 2670,
+  "score_after": 2670
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Clean rewrite compiles (score 5412 at rev 0f88c2fdb8f12a9613cb). Key facts from asm: arg1 is f32 (mtc1 $a1->$fs0, mfc1 back to $a1 for func_802160EC, whose 2nd param is float-typed in the call); func_802160EC args: (ptr, f32 arg1, arg2, 0, &sp94,&sp90,&sp8C,&sp6E,&sp76,0); func_80215578(sp94,sp90,*s4,u16 v0[0],u16 v0[2],u16 v0[4],1.0f). Loop: inner loop breaks (s2>=limit) and goes to outer increment; inner s0 continue on func==0. Remaining mismatch is frame/register: target frame 0x98 with saves s0-s7 (no fp); ours saves fp too (9 callee-saved live), so too many live locals; target hoists 0x2C into s7 and &D_80280BC0 into s5, &D_8025C39C into s6 before the loop. Next step: reduce live locals (e.g., drop n1/n2 locals and reload *(u16*)(s4+0xC) / s1+0x14 inline, or declare pointer locals for &D_80280BC0 and &D_8025C39C) to get rid of the fp save and match the 0x98 frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796817551.8181498,
+  "score_before": 3611,
+  "score_after": 3611,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session context budget nearly used. Start from saved best 5412 (rev 0f88c2fdb8f12a9613cb, clean rewrite). Next step: from the clean rewrite, keep arg1 as f32 (mtc1/mfc1 round-trip into func_802160EC), use plain nested for-loops with the inner break on var_s2 >= limit instead of the draft's for(;;)/goto block_16, and drop the __repair_home2 and __base_D_80252DA4 hacks.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796846686.7809181,
+  "score_before": 2670,
+  "score_after": 2670
+ },
+ {
+  "function": "func_80211B08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: no compile in this session; stopping on effort budget. Start from the saved clean rewrite (rev 0f88c2fdb8f12a9613cb, score 5412), not the draft (it has syntax errors at the sp76 tests). Key facts: arg1 is f32 (mtc1/mfc1 round-trip into func_802160EC). Next step: plain nested for-loops with the inner break on var_s2 >= limit.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796858872.107306,
+  "score_before": 2670,
+  "score_after": 2670
+ },
+ {
+  "function": "func_80211B08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget); no compile made. Start from saved clean rewrite (rev 0f88c2fdb8f12a9613cb, 5412), not this draft (syntax errors at the sp76 tests, goto/for(;;) block). Key fact: arg1 is f32 (mtc1/mfc1 round-trip into func_802160EC). Next step: from the clean rewrite, use plain nested for-loops with the inner break on var_s2 >= limit (D_80280BC0+0x18), and drop the __repair_home2 hack.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796872872.645212,
+  "score_before": 2670,
+  "score_after": 2670
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Best so far 2078 (rev fbf812e891a1c76cc710): clean nested do-while rewrite (inner break on var_s2>=limit, no goto/for(;;)), arg1 typed f32 (mtc1/mfc1 round-trip), and `s32 *__repair_home2 = &arg2;` declared AFTER the sp94/sp90/sp8C/sp76/sp6E locals. Frame size now matches 0x98. Remaining diff: stack slots. Target puts sp6E at 0x6e and sp76 at 0x76 (low), f32 sp94/90/8C at 0x94/90/8C; ours puts u16s at 0x88/0x8a. Tried: adding s32 pad[0x1A] before/after locals (2086/2097, worse); reordering u16s before f32s (2089, worse). Also target has `lw $t5,0xa4($sp)` (arg3 spill) and register differences (addu $v0 vs $t9). Next step: find what occupies 0x10..0x6c in the target frame (maybe a local array not yet modelled) and make u16 locals sit at 0x6e/0x76 below the f32s; or try declaring sp6E/sp76 as separate s32 locals.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796952322.964334,
+  "score_before": 3611,
+  "score_after": 2078,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Best remains 2078 (rev fbf812e891a1c76cc710, the saved clean nested do-while rewrite). Frame 0x98 matches there. Remaining diff: u16 locals sp6E/sp76 land at 0x88/0x8a in ours, but target has them at 0x6e/0x76 with nothing else accessed in 0x58-0x8b (only accesses: sp24, 6E, 76, 8C, 90, 94, A0, A4). Tried: reordering u16 vs f32 declarations (2089/2078/2089). Tried u16 sp6E[5] array aliasing sp76=sp6E[4] (frame grew to 0xa0, score 2136, worse). Next step: try a struct/array local whose extent covers 0x6e..0x8b (e.g. a 0x1C-byte local block declared before the u16s) so the u16s sit at 0x6e/0x76 while the f32s stay at 0x8c-0x94 and frame stays 0x98.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796953321.870165,
+  "score_before": 2078,
+  "score_after": 2078,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 2078 at rev fbf812e891a1c76cc710 (frame 0x98 matches). This session tried declaration orders of the u16 locals relative to the f32 locals (u16 first: 2089; u16 after the f32s but before __repair_home2 and the order sp76/sp6E swapped: 2078 each). Remaining diff: u16 sp6E/sp76 land at sp+0x88/0x8a; target has them at 0x6e/0x76, below the f32 slots 0x8c-0x94. Next step: try a u16 array local (e.g. u16 sp6E[7] or a struct with the two u16s at offsets 0 and 8) declared so that the 0x6e/0x76 slots fall where IDO puts them; or accept the stack-only diff as the structural blocker.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796953428.833778,
+  "score_before": 2078,
+  "score_after": 2078
+ },
+ {
+  "function": "func_80211B08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I stopped at my effort limit before any compile. Start from the saved best (rev fbf812e891a1c76cc710, score 2078; frame 0x98 matches), not the draft above. The remaining difference is that the u16 locals sp6E and sp76 land at 0x88/0x8a, while the target has them at 0x6e/0x76. Declaration-order tries gave 2089 or 2078 (see prior notes). Next step: try taking the address of sp6E and sp76 in a different order, or give them a struct local that places them at the target offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797011753.8299,
+  "score_before": 2078,
+  "score_after": 2078
+ },
+ {
+  "function": "func_80211B08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: I ended the session at my effort limit before any compile, so there are no new findings. Start from the saved best (rev fbf812e891a1c76cc710, score 2078; frame 0x98 matches), not the draft above. The remaining difference is that the u16 locals sp6E and sp76 land at 0x88/0x8a, while the target has them at 0x6e/0x76. Declaration-order tries gave 2089 or 2078 (see the history). Next step: try the u16 locals as s16 with the same declaration position, or move them before sp94..sp8C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797026792.0405161,
+  "score_before": 2078,
+  "score_after": 2078
+ },
+ {
+  "function": "func_80211B08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session. The saved_best revision for this function (817aac4219d17358799f) is the same C as the draft, so the recorded 2078 best (fbf812e891a1c76cc710) is not reachable from this tool. Known remaining difference from the earlier handoff: the u16 locals sp6E and sp76 land at 0x88/0x8a in the candidate, but the target has them at 0x6e/0x76, so the stack slot assignment is off. Declaration-order tries gave 2089 or 2078. Next step: get the fbf812e891a1c76cc710 C through its listed history, then fix the u16 local placement first (declare sp6E and sp76 before the f32 locals) and recheck the frame size of 0x98.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797032102.296507,
+  "score_before": 2078,
+  "score_after": 2078
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Best this session: rev 9ec4e99c87f609e25af4 (score 2078), which moves u16 locals sp6E/sp76 below the f32 locals. Still wrong: the candidate puts sp6E/sp76 at 0x8a/0x88 while the target has 0x6e/0x76, so the target has a ~0x14-byte gap at 0x78-0x8b. Tried: removing __repair_home2 (2509), reordering u16 before f32 (2078), dropping the u16 locals (2089-ish/worse), adding dummy arrays s32 sp78[5]/[4] or s16 sp78[6] (2097, worse). Next step: find a local of ~0x14 bytes (maybe a struct or s16 array that is used) that sits at 0x78-0x8b in the target, so the u16s fall to 0x6e/0x76.\nReordered u16 locals before f32 locals; added dummy s32/s16 arrays at 0x78\nReorder gives 2078 with sp6E/sp76 at 0x8a/0x88; dummy arrays made it worse (2097)",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797039889.68318,
+  "score_before": 2078,
+  "score_after": 2078,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Not matched. Best saved score 2078 (rev not reachable from current tools); current baseline 36702515dd4da0fd52c1 scores 2509. Target frame is 0x98: sp94/sp90/sp8C f32, sp6E/sp76 u16 at 0x6e/0x76, args saved at 0x98/0xa0/0xa4 and a gap 0x78-0x8b. Candidate frame is 0x90 with the u16s at 0x80/0x82. Tried: unused dummy s32 sp78[5]/[4] arrays (no frame change, likely optimised out, 2509). Next step: make the 0x78-0x8b gap a USED local (e.g. an s32 array filled/read in the loop) so the frame grows to 0x98, then check the u16 offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797040928.1488168,
+  "score_before": 2078,
+  "score_after": 2078,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Profile probe: this saved C scores 1377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (90 functions of this project were built with it), 1967 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797107927.331037,
+  "score_before": 1967,
+  "score_after": 1377
+ },
+ {
+  "function": "func_80211B08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed at the end of this session with no compile of my own. Inherited C (revision 1e55252ade617a4eed76) is the saved 1967 (ido-7.1) source; the prior handoff reports 1377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (not exact), and 21 explicit patches under ido-7.1 stalled at 2078 with u16 sp6E/sp76 at sp+0x88/0x8a versus the target's 0x6e/0x76. Next step: try_compiler(function=\"func_80211B08\", compiler=\"ido-5.3\", flags=\"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the inherited C, then fix the u16 local placement.",
+  "by": "claude-haiku-61",
+  "created_at": 1797280199.485992,
+  "score_before": 1967,
+  "score_after": 1967
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Not matched. Under the function's own profile (ido-7.1 -O2) the best is still the inherited 1967; my local reorder gives 1974 (revision bec55d575c402e46dad4, saved best unchanged). Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler) the inherited C scores 1377 (91.8%) and its frame already matches (addiu sp,-0x98), not exact. Remaining target layout: sp6E/sp76 are u16 at 0x6e/0x76 and f32 sp8C/sp90/sp94 at 0x8c/0x90/0x94; func_802160EC's pointer args come from addiu t0..t4 at 0x94,0x90,0x8c,0x76,0x6e. Under ido-7.1 the candidate places them at 0x84..0x90, so the slots still differ.\nNext step: under ido-5.3, run the inherited C with the locals ordered sp6E/sp76 first, then sp8C/sp90/sp94, check the addiu offsets against 0x6e/0x76/0x8c/0x90/0x94, and only then fix the lui/lw gChanState register choice.",
+  "by": "claude-haiku-61",
+  "created_at": 1797386792.598013,
+  "score_before": 2078,
+  "score_after": 1974,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Not solved. Target frame is 0x98 with u16 sp6E/sp76 at 0x6e/0x76 and f32 sp8C/sp90/sp94 at 0x8c-0x94. Best stays 1967 (inherited C, ido-7.1). Tried: float-first reorder 1974; s32 pad[5] after u16s 2130 (frame 0xb0); s32 pad[4] before u16s 2123 (frame 0xa8). All worse: padding shifts the whole frame rather than filling the gap. ido-5.3 gives 1377 (not exact). Next step: try grouping the u16 pair in a union/struct local (for example union {u16 h[4]; s32 w[2];}) instead of padding, and check the frame reaches 0x98 before tuning registers.\nPadding and reordering the stack locals (1974, 2130, 2123), all worse than saved best 1967\nFrame not 0x98 in any variant; u16s not at 0x6e/0x76",
+  "by": "claude-haiku-61",
+  "created_at": 1797402790.094389,
+  "score_before": 1974,
+  "score_after": 1974,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Not solved. Saved best stays 1967 (ido-7.1, revision 1e55252ade617a4eed76); start from it, not from the later candidates. Tried this session, all worse: (1) gChanState used directly in place of the __repair_hdr hack: no gain. (2) u16 pair grouped as `union { u16 h[2]; s32 w; } pair;` (ce38869fe9ca54168b33): frame 0x90, score 2508. (3) same union plus `s32 pad_sp20[5];` (2463aa2538b9fbacd55e): frame 0xa8, score 2505. Padding shifts the whole frame and does not fill the gap, as the earlier handoff found. Target: frame 0x98, u16 sp6E/sp76 at 0x6e/0x76 (below the floats), f32 at 0x8c/0x90/0x94, arg spills at 0x98/0xa0/0xa4. Next step: work out which local in the target sits at 0x18..0x6d and is unused on this path (a struct or array of ~0x50 bytes), declare it in that order, then test the frame size before touching registers. Also re-check the ido-5.3 closer attempt (1377) with try_compiler.",
+  "by": "claude-haiku-61",
+  "created_at": 1797411518.430064,
+  "score_before": 1974,
+  "score_after": 1967,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Profile probe: this saved C scores 1377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (119 functions of this project were built with it), 1967 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797553177.542743,
+  "score_before": 1967,
+  "score_after": 1377,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Profile probe: this saved C scores 1377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (132 functions of this project were built with it), 1967 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797748938.8829062,
+  "score_before": 1967,
+  "score_after": 1377,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 1377 (91.8%), and a reordered-declaration variant scores 1384. Not exact. Remaining diff is stack layout: target has sp6E/sp76 (u16 locals) at 0x6e/0x76 and floats sp8C/sp90/sp94 at 0x8c/0x90/0x94, so there is an unexplained ~0x18-byte gap at 0x58-0x6d that the C doesn't reproduce; ours puts u16s at 0x84-0x92. Next step: find the hidden local(s) occupying 0x58-0x6d (e.g. a small struct or array passed to func_802160EC or func_80215578), then re-check register assignment.",
+  "by": "claude-haiku-60",
+  "created_at": 1797791147.445838,
+  "score_before": 1967,
+  "score_after": 1967
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Profile probe: this saved C scores 1377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (172 functions of this project were built with it), 1967 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015077.7356539,
+  "score_before": 1967,
+  "score_after": 1377,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
+ },
+ {
+  "function": "func_80211B08",
+  "text": "Profile probe: this saved C scores 1377 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (176 functions of this project were built with it), 1967 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798133823.4917629,
+  "score_before": 1967,
+  "score_after": 1377,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4249d40b39d38ae465517a33ecb18586756876c85afccdc93746eb78cf478a3c"
  }
 ]
