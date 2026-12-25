@@ -12398,14 +12398,6 @@
   "score_after": 2680
  },
  {
-  "function": "func_8028A038",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context nearly used). Current saved best is from local repairs (best 9284; explicit 9674), so the draft is far off. Draft compile errors: `M2C_FIELD(arg0,s32*,0x1894) + 0x8F4` is pointer-arithmetic on an s32 value (cast the base to s8* or use (s8*)ptr+...), and the copy_matrix((var_s2 = 0, var_s4), ...) comma expression is non-standard. Next step: rewrite the two func_803021B8/func_80302558 argument expressions as ((s8 *)func_802AEE00(...)) + 0x8F4 style, then compile_and_diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657569.194195,
-  "score_before": 9284,
-  "score_after": 9284
- },
- {
   "function": "drawShinyTitle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. The draft contains repair junk (__repair_phase_temp_a0, empty braces) and undefined symbols (D_803240E0 and D_8033FD78 need extern declarations with real types). Next step: rewrite cleanly from the m2c shape (a 0x12-iteration loop over var_s0 with an f64 divide, then two update_rgba branches), declare the two data symbols, and compile_and_diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -31688,14 +31680,6 @@
   "score_after": 1915
  },
  {
-  "function": "func_8028A038",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. No compile yet. Draft has compile errors at `M2C_FIELD(arg0,s32*,0x1894) + 0x8F4` (pointer arithmetic on an s32 value; cast the base to s8* or use an s8* pointer), and the copy_matrix((var_s2 = 0, var_s4), ...) comma expression. Next step: rewrite those two spots with (s8 *) arithmetic, compile once, then check the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795147.764524,
-  "score_before": 9284,
-  "score_after": 9284
- },
- {
   "function": "drawShinyTitle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. No compile yet. Draft has repair junk (__repair_phase_temp_a0, empty braces, do{}while(0)) and undefined symbols D_803240E0 and D_8033FD78 (declare with real types: D_803240E0 is a pointer-like base, D_8033FD78 is f64). Next step: rewrite cleanly from the m2c shape (0x12-iteration loop over var_s0 with an f64 divide, then update_rgba branches), compile once, then check the diff.",
   "by": "api-claude-haiku-5-5-20",
@@ -40886,23 +40870,6 @@
   "score_before": 1915,
   "score_after": 1915,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8e814de107a312bdf6b6be08d61a2464c1028366318a948cf93787df4e8311c8"
- },
- {
-  "function": "func_8028A038",
-  "text": "Not yet compiled by the claiming agent (session context nearly used). Draft errors: `M2C_FIELD(arg0, s32*, 0x1894) + 0x8F4` is pointer arithmetic on an s32 value; use `(s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4`. Also `copy_matrix((var_s2 = 0, var_s4), ...)` comma expression should be split into statements. Next step: fix those two spots, compile once, then check the frame (spCC[3] float array and sp9C) against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820192.8212962,
-  "score_before": 9284,
-  "score_after": 9284
- },
- {
-  "function": "func_8028A038",
-  "text": "Compiled the draft. The two compile errors (pointer arithmetic on the s32 field at 0x1894) are fixed by casting: (s32)((s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4). Score is 11499 at revision 0a7e3b24fc500759e4b8 (vs saved best 9284 at c1f85bfac1e4fa4d2b89 with the old draft). Remaining diff is structural: target frame is 0xE0 with sp9C at 0x9C (copy_matrix writes 16 words from sp+0x9C), and the target reloads arg0 from its spill slot 0xE0($sp) inside loops (lw $s7,0xe0($sp) x19), so the pointer walks are not expressed the way the draft has them. Changing sp9C to an array M2C_UNK sp9C[16] made the frame 0x110 and scored worse (11644), so reject that. Also the first loop's var_s0/var_s3/var_s4 setup differs from target (target: s0=arg0 spilled, s3=arg0+0xD98, s4=arg0+0xD9C, s6=1, s5=0x94C). Next step: rewrite the first do-while with per-iteration pointers recomputed from the spilled arg0 and a single s32 loop counter, keep sp9C scalar, and check the frame reaches 0xE0 before tuning registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820236.7835798,
-  "score_before": 9284,
-  "score_after": 9284,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:345a0057a1c789871c9ae2906310b5374eea0e532e6b5d503069c9c4eadf83e6"
  },
  {
   "function": "drawShinyTitle",
@@ -52472,14 +52439,6 @@
   "score_after": 1915
  },
  {
-  "function": "func_8028A038",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, ending here. Best 9284 at c1f85bfac1e4fa4d2b89. Next step: the pointer-arithmetic error on M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 is fixed by (s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4 (earlier agent reports 11499 at 0a7e3b24fc500759e4b8, so the better source is 9284 at c1f85b...). Then fix the frame: target 0xE0 with sp9C at 0x9C (copy_matrix writes 16 words from sp+0x9C) and the spCC[3] float array.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848313.709418,
-  "score_before": 9284,
-  "score_after": 9284
- },
- {
   "function": "drawShinyTitle",
   "text": "Not matched. Best saved is 8196 (older m2c-cleaned draft); my clean rewrite (rev 3bd9ecb9006f26e08452, 9527) is worse. Target frame is 0xC0 and saves ra, s0-s7, fp and f20-f30 (sdc1 fs0-fs5), while C gives 0xA8 and fewer saved regs; the 0x5B4C fixup uses a branch-likely bltzl around the D_803240E0 path. Target loop: var_s0 is u32 converted via bgez fixup (unsigned to float), fs0 = D_8033FD78 / (double)(|x|+1) with a 4.0f cutoff. Next step: first reproduce the saved-register set (add live values across calls such as s4/s5/s6 for the float constants 0x12, 1.0f, 4.0f) so the frame size matches, then fix the D_803240E0 base register (target uses s7, not s6).",
   "by": "api-claude-haiku-5-5-20",
@@ -57493,14 +57452,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8e814de107a312bdf6b6be08d61a2464c1028366318a948cf93787df4e8311c8"
  },
  {
-  "function": "func_8028A038",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the brief; the m2c draft is far from matching (best saved 9284 at c1f85bfac1e4fa4d2b89; earlier agent reports 11499 at 0a7e3b24fc500759e4b8 after fixing compile errors). The two compile errors are pointer arithmetic on M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 at two call sites (lines ~155-156); fix with (s32)((s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4). Target frame is 0xE0 with sp9C at 0x9C (copy_matrix writes 16 words from sp+0x9C); the draft's frame and copy_matrix layout need rework. Next step: apply the cast fix at revision c1f85bfac1e4fa4d2b89, then compare frame size and the copy_matrix/sp9C layout against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796863852.9378471,
-  "score_before": 9284,
-  "score_after": 9284
- },
- {
   "function": "drawShinyTitle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; context budget nearly used. Saved 9043 at 79fa1cb148b1ac3c7e4a, older 8196 draft is best saved; clean rewrite 9527 is worse. Target frame 0xC0 saves ra, s0-s7, fp, f20-f30 (sdc1 fs0-fs5); draft gives 0xB8 with fewer saves. The 0x5B4C fixup in target is a bltzl around the D_803240E0 path. Draft also needs D_803240E0 declared as s32 and D_8033FD78 as f64 and the M2C_DEFINES block included to compile. Next step: fix the declarations, then add the saved fp registers via a f64 temporary live across the loop and compare the frame size.",
   "by": "api-claude-haiku-5-5-20",
@@ -61781,14 +61732,6 @@
   "created_at": 1796875210.650421,
   "score_before": 1915,
   "score_after": 1915
- },
- {
-  "function": "func_8028A038",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for low effort budget. Best 9284 at c1f85bfac1e4fa4d2b89 (earlier 11499 at 0a7e3b24fc500759e4b8). The draft's compile errors are pointer arithmetic on M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 at the two func_803021B8/func_80302558 calls; fix with (s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4. Next step: apply that cast, compile once, then restructure the do-loops (the copy_matrix call with var_s2 = 0 inline assignment is suspicious).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875218.672532,
-  "score_before": 9284,
-  "score_after": 9284
  },
  {
   "function": "drawShinyTitle",
@@ -76471,14 +76414,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:22c7f8f822cf16b11fb77c5d60b30f9239b1c65b32096a2242105aee57186ef2"
  },
  {
-  "function": "func_8028A038",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort budget, no compile). Saved best 9284 at c1f85bfac1e4fa4d2b89 (earlier 11499 at 0a7e3b24fc500759e4b8). Draft has compile errors in the M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 pointer arithmetic at the func_803021B8/func_80302558 calls; fix with (s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4 and the nested func_802AEE00 call. Next step: fix those compile errors first, then compare the frame (spCC[3] + sp9C) against the target's frame size.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033070.6761029,
-  "score_before": 9284,
-  "score_after": 9284
- },
- {
   "function": "drawShinyTitle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget, no compile). Keep the saved best 8196 base (m2c draft); the declared draft scored 9527. Main mismatch is the frame: target addiu sp,-0xC0, ra at 0x74, s0-s7 at 0x54-0x70, f20-f30 via sdc1 at 0x20-0x48; the draft's frame is much smaller. Next step: declare D_803240E0 as s32 and D_8033FD78 as f64 (both compile), make the loop variable f64 temps live across the update_rgba/func_8021E87C calls to force the callee-saved f20-f30 spills, then check the frame size before anything else.",
   "by": "api-claude-haiku-5-5-20",
@@ -79843,14 +79778,6 @@
   "score_after": 2530
  },
  {
-  "function": "func_8028A038",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget reached before compiling. Saved best 9284 at c1f85bfac1e4fa4d2b89 (earlier 11499 at 0a7e3b24fc500759e4b8). Draft compile errors: M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 pointer arithmetic at the func_803021B8/func_80302558 calls. Next step: write those as (s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4, compile the saved best, and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041150.300273,
-  "score_before": 9284,
-  "score_after": 9284
- },
- {
   "function": "drawShinyTitle",
   "text": "Low-effort session; not matched. Saved best is 8196 (m2c draft, rev 5571e88b31107f58e6c5). Declaring D_803240E0 as s32 (one compile, rev 3d67258d8f21d83156b8) scored 8746, worse than the saved best. Remaining mismatch: target has a 0xC0-byte frame with ra at 0x74, s0-s7 saved at 0x54-0x70 and f20-f30 via sdc1; the draft's frame and prologue are far too small. Its loop body also differs (target uses move $a0,$s0 x10, trunc.w.s/mfc1 pairs, and mtc1 0x437f for the 255.0f constant). Next step: rewrite the loop body from the assembly with the save-set of s0-s7 and f20-f30 declared as locals, and keep the 8196 base if the rewrite does not beat it.",
   "by": "api-claude-haiku-5-5-20",
@@ -80869,14 +80796,6 @@
   "created_at": 1797043069.026736,
   "score_before": 7229,
   "score_after": 7229
- },
- {
-  "function": "func_8028A038",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile on this claim. Start from get_candidate(base=\"saved_best\") (saved 9284 at c1f85bfac1e4fa4d2b89; earlier 11499 at 0a7e3b24fc500759e4b8), not this draft. The draft has compile errors in the M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 pointer arithmetic at the func_803021B8/func_80302558 calls; write them as (s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4. Next step: fix those two expressions, compile once, and then match the two loop bodies' stack layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043077.0459268,
-  "score_before": 9284,
-  "score_after": 9284
  },
  {
   "function": "hitTestInstance",
@@ -99997,15 +99916,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8e814de107a312bdf6b6be08d61a2464c1028366318a948cf93787df4e8311c8"
  },
  {
-  "function": "func_8028A038",
-  "text": "Released early: this session's effort budget is low and the remaining gap is structural (frame 0xe0 vs 0xd0, register allocation of arg0 and the copy_matrix base across two loops, 218 differing rows). Saved best 9284 at c1f85bfac1e4fa4d2b89 is the start point, not the 11499 candidate from revision 234d9c8fca1e908e8298 (the pointer-cast fix only). Next step: from saved best, add a local so the frame is 0xe0, and make the first do-loop use a local `s8 *var_s0 = arg0` so arg0 is reloaded from its spill slot as the target does.\nPointer-cast fix on the draft (234d9c8fca1e908e8298), one compile\nscore 11499, worse than saved best 9284",
-  "by": "claude-haiku-61",
-  "created_at": 1797283260.436065,
-  "score_before": 9284,
-  "score_after": 9284,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:345a0057a1c789871c9ae2906310b5374eea0e532e6b5d503069c9c4eadf83e6"
- },
- {
   "function": "drawShinyTitle",
   "text": "Compiled once: cleaned draft (repair hack removed, revision 25e7efd1dc0a1e6ffc74) scored 9043, worse than saved best 8196. Frame is 0xb8 vs target 0xc0; target saves ra at 0x74, s7 at 0x70, s6 at 0x6c, while mine saves ra at 0x6c. The target reads D_803240E0 into s7 and keeps it live, and loads arg0+0x5B44 into s0 after the first call. Not explored further this session (low effort). Next step: start from saved best 8196, add one 8-byte double local to reach 0xc0, and reorder the s-register saves so ra lands at 0x74.\nRemoved the repair hack and cleaned the draft, one compile\nscore 9043 vs saved best 8196 (worse); frame 0xb8 vs 0xc0",
   "by": "claude-haiku-61",
@@ -107731,15 +107641,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8e814de107a312bdf6b6be08d61a2464c1028366318a948cf93787df4e8311c8"
  },
  {
-  "function": "func_8028A038",
-  "text": "claude-haiku-61: released now because this session's effort budget is low and the gap is structural, not a register tweak. Measured on saved rev c1f85bfac1e4fa4d2b89: rechecked 11499 (historical 9284 does not reproduce). Best local variant is copy_register_reuse variant 1 (temp_v0 for the func_803021B8 arg), 11359, rev 5de41e96c22f64d2fc36. Mismatch: target frame 0xe0 vs candidate 0xd0; target saves s7 at 0x4c where candidate saves s5; 218 differing rows. Next step: add a local to grow the frame by 16 bytes (0xd0 to 0xe0), then rework the arg0 copy lifetime across the two loops before any register work. Draft's M2C_FIELD arithmetic on func_802AEE00(...)+0x8F4 caused compile errors earlier; use a typed s8* base.",
-  "by": "claude-haiku-61",
-  "created_at": 1797389607.783318,
-  "score_before": 9284,
-  "score_after": 9284,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:345a0057a1c789871c9ae2906310b5374eea0e532e6b5d503069c9c4eadf83e6"
- },
- {
   "function": "drawShinyTitle",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61: measured current draft rev 5571e88b31107f58e6c5 at 8746 (historical 8196 does not reproduce). Local repairs: no gain; best regional variant 6 (loop-header type change) scores 8956, worse overall. Mismatch: target frame 0xc0 with ra at 0x74, s7 at 0x70, s6 at 0x6c, s5/s4 below; candidate frame 0xb8 with ra at 0x6c. Target keeps D_803240E0 (loaded into s7) live across the loop and reloads arg0+0x5B44 into s0 after the first call. The draft is also not valid C yet (update_rgba/func_8021E87C have no real prototypes, M2C pointer macros, and `f64 var_fs0` path mixes float and double). Next step: write a clean version with explicit prototypes and s32 D_803240E0 kept in a local that lives across the loop, so the callee-saved set grows to s4..s7 and the frame reaches 0xc0; then compare frame before register work.",
   "by": "claude-haiku-61",
@@ -112274,15 +112175,6 @@
   "score_before": 1910,
   "score_after": 1910,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:688524173c732b88f06c8a410676678abefa3e85eb01811e40ecfceb7408c22b"
- },
- {
-  "function": "func_8028A038",
-  "text": "claude-haiku-61: Compiled the saved candidate (rev c1f85bfac1e4fa4d2b89) once: 11499 (55.4%), not the 9284 historical best. First mismatch: target frame 0xe0 vs 0xd0, and the target keeps arg0 in a saved slot at 0xe0($sp) (sw $a0,0xe0; lw $s7,0xe0 reload) with s7 holding arg0+0xcac. The candidate has no such spill, so the whole stack block (0x4c..0x5c) and the loop register roles (s0/s3/s4 vs s5/s1/s2) are shifted. Not attempted further at low effort. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then add a single local (or a second arg0 copy) that forces the 0xe0 frame, and compile before changing register roles.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405347.048436,
-  "score_before": 9284,
-  "score_after": 9284,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:345a0057a1c789871c9ae2906310b5374eea0e532e6b5d503069c9c4eadf83e6"
  },
  {
   "function": "drawShinyTitle",
@@ -134056,5 +133948,113 @@
   "score_before": 9365,
   "score_after": 8235,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9a92a3fd83fef5819ff5b55063012fe0d0edf38784530fc8906640d22a908fab"
+ },
+ {
+  "function": "func_8028A038",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (context nearly used). Current saved best is from local repairs (best 9284; explicit 9674), so the draft is far off. Draft compile errors: `M2C_FIELD(arg0,s32*,0x1894) + 0x8F4` is pointer-arithmetic on an s32 value (cast the base to s8* or use (s8*)ptr+...), and the copy_matrix((var_s2 = 0, var_s4), ...) comma expression is non-standard. Next step: rewrite the two func_803021B8/func_80302558 argument expressions as ((s8 *)func_802AEE00(...)) + 0x8F4 style, then compile_and_diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657569.194195,
+  "score_before": 9284,
+  "score_after": 9284
+ },
+ {
+  "function": "func_8028A038",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session context nearly used. No compile yet. Draft has compile errors at `M2C_FIELD(arg0,s32*,0x1894) + 0x8F4` (pointer arithmetic on an s32 value; cast the base to s8* or use an s8* pointer), and the copy_matrix((var_s2 = 0, var_s4), ...) comma expression. Next step: rewrite those two spots with (s8 *) arithmetic, compile once, then check the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795147.764524,
+  "score_before": 9284,
+  "score_after": 9284
+ },
+ {
+  "function": "func_8028A038",
+  "text": "Not yet compiled by the claiming agent (session context nearly used). Draft errors: `M2C_FIELD(arg0, s32*, 0x1894) + 0x8F4` is pointer arithmetic on an s32 value; use `(s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4`. Also `copy_matrix((var_s2 = 0, var_s4), ...)` comma expression should be split into statements. Next step: fix those two spots, compile once, then check the frame (spCC[3] float array and sp9C) against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820192.8212962,
+  "score_before": 9284,
+  "score_after": 9284
+ },
+ {
+  "function": "func_8028A038",
+  "text": "Compiled the draft. The two compile errors (pointer arithmetic on the s32 field at 0x1894) are fixed by casting: (s32)((s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4). Score is 11499 at revision 0a7e3b24fc500759e4b8 (vs saved best 9284 at c1f85bfac1e4fa4d2b89 with the old draft). Remaining diff is structural: target frame is 0xE0 with sp9C at 0x9C (copy_matrix writes 16 words from sp+0x9C), and the target reloads arg0 from its spill slot 0xE0($sp) inside loops (lw $s7,0xe0($sp) x19), so the pointer walks are not expressed the way the draft has them. Changing sp9C to an array M2C_UNK sp9C[16] made the frame 0x110 and scored worse (11644), so reject that. Also the first loop's var_s0/var_s3/var_s4 setup differs from target (target: s0=arg0 spilled, s3=arg0+0xD98, s4=arg0+0xD9C, s6=1, s5=0x94C). Next step: rewrite the first do-while with per-iteration pointers recomputed from the spilled arg0 and a single s32 loop counter, keep sp9C scalar, and check the frame reaches 0xE0 before tuning registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820236.7835798,
+  "score_before": 9284,
+  "score_after": 9284,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:345a0057a1c789871c9ae2906310b5374eea0e532e6b5d503069c9c4eadf83e6"
+ },
+ {
+  "function": "func_8028A038",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; session context nearly exhausted, ending here. Best 9284 at c1f85bfac1e4fa4d2b89. Next step: the pointer-arithmetic error on M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 is fixed by (s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4 (earlier agent reports 11499 at 0a7e3b24fc500759e4b8, so the better source is 9284 at c1f85b...). Then fix the frame: target 0xE0 with sp9C at 0x9C (copy_matrix writes 16 words from sp+0x9C) and the spCC[3] float array.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848313.709418,
+  "score_before": 9284,
+  "score_after": 9284
+ },
+ {
+  "function": "func_8028A038",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the brief; the m2c draft is far from matching (best saved 9284 at c1f85bfac1e4fa4d2b89; earlier agent reports 11499 at 0a7e3b24fc500759e4b8 after fixing compile errors). The two compile errors are pointer arithmetic on M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 at two call sites (lines ~155-156); fix with (s32)((s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4). Target frame is 0xE0 with sp9C at 0x9C (copy_matrix writes 16 words from sp+0x9C); the draft's frame and copy_matrix layout need rework. Next step: apply the cast fix at revision c1f85bfac1e4fa4d2b89, then compare frame size and the copy_matrix/sp9C layout against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796863852.9378471,
+  "score_before": 9284,
+  "score_after": 9284
+ },
+ {
+  "function": "func_8028A038",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending for low effort budget. Best 9284 at c1f85bfac1e4fa4d2b89 (earlier 11499 at 0a7e3b24fc500759e4b8). The draft's compile errors are pointer arithmetic on M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 at the two func_803021B8/func_80302558 calls; fix with (s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4. Next step: apply that cast, compile once, then restructure the do-loops (the copy_matrix call with var_s2 = 0 inline assignment is suspicious).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875218.672532,
+  "score_before": 9284,
+  "score_after": 9284
+ },
+ {
+  "function": "func_8028A038",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending for low effort budget, no compile). Saved best 9284 at c1f85bfac1e4fa4d2b89 (earlier 11499 at 0a7e3b24fc500759e4b8). Draft has compile errors in the M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 pointer arithmetic at the func_803021B8/func_80302558 calls; fix with (s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4 and the nested func_802AEE00 call. Next step: fix those compile errors first, then compare the frame (spCC[3] + sp9C) against the target's frame size.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033070.6761029,
+  "score_before": 9284,
+  "score_after": 9284
+ },
+ {
+  "function": "func_8028A038",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session budget reached before compiling. Saved best 9284 at c1f85bfac1e4fa4d2b89 (earlier 11499 at 0a7e3b24fc500759e4b8). Draft compile errors: M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 pointer arithmetic at the func_803021B8/func_80302558 calls. Next step: write those as (s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4, compile the saved best, and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041150.300273,
+  "score_before": 9284,
+  "score_after": 9284
+ },
+ {
+  "function": "func_8028A038",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used); no compile on this claim. Start from get_candidate(base=\"saved_best\") (saved 9284 at c1f85bfac1e4fa4d2b89; earlier 11499 at 0a7e3b24fc500759e4b8), not this draft. The draft has compile errors in the M2C_FIELD(arg0, s32 *, 0x1894) + 0x8F4 pointer arithmetic at the func_803021B8/func_80302558 calls; write them as (s8 *)M2C_FIELD(arg0, void **, 0x1894) + 0x8F4. Next step: fix those two expressions, compile once, and then match the two loop bodies' stack layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043077.0459268,
+  "score_before": 9284,
+  "score_after": 9284
+ },
+ {
+  "function": "func_8028A038",
+  "text": "Released early: this session's effort budget is low and the remaining gap is structural (frame 0xe0 vs 0xd0, register allocation of arg0 and the copy_matrix base across two loops, 218 differing rows). Saved best 9284 at c1f85bfac1e4fa4d2b89 is the start point, not the 11499 candidate from revision 234d9c8fca1e908e8298 (the pointer-cast fix only). Next step: from saved best, add a local so the frame is 0xe0, and make the first do-loop use a local `s8 *var_s0 = arg0` so arg0 is reloaded from its spill slot as the target does.\nPointer-cast fix on the draft (234d9c8fca1e908e8298), one compile\nscore 11499, worse than saved best 9284",
+  "by": "claude-haiku-61",
+  "created_at": 1797283260.436065,
+  "score_before": 9284,
+  "score_after": 9284,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:345a0057a1c789871c9ae2906310b5374eea0e532e6b5d503069c9c4eadf83e6"
+ },
+ {
+  "function": "func_8028A038",
+  "text": "claude-haiku-61: released now because this session's effort budget is low and the gap is structural, not a register tweak. Measured on saved rev c1f85bfac1e4fa4d2b89: rechecked 11499 (historical 9284 does not reproduce). Best local variant is copy_register_reuse variant 1 (temp_v0 for the func_803021B8 arg), 11359, rev 5de41e96c22f64d2fc36. Mismatch: target frame 0xe0 vs candidate 0xd0; target saves s7 at 0x4c where candidate saves s5; 218 differing rows. Next step: add a local to grow the frame by 16 bytes (0xd0 to 0xe0), then rework the arg0 copy lifetime across the two loops before any register work. Draft's M2C_FIELD arithmetic on func_802AEE00(...)+0x8F4 caused compile errors earlier; use a typed s8* base.",
+  "by": "claude-haiku-61",
+  "created_at": 1797389607.783318,
+  "score_before": 9284,
+  "score_after": 9284,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:345a0057a1c789871c9ae2906310b5374eea0e532e6b5d503069c9c4eadf83e6"
+ },
+ {
+  "function": "func_8028A038",
+  "text": "claude-haiku-61: Compiled the saved candidate (rev c1f85bfac1e4fa4d2b89) once: 11499 (55.4%), not the 9284 historical best. First mismatch: target frame 0xe0 vs 0xd0, and the target keeps arg0 in a saved slot at 0xe0($sp) (sw $a0,0xe0; lw $s7,0xe0 reload) with s7 holding arg0+0xcac. The candidate has no such spill, so the whole stack block (0x4c..0x5c) and the loop register roles (s0/s3/s4 vs s5/s1/s2) are shifted. Not attempted further at low effort. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then add a single local (or a second arg0 copy) that forces the 0xe0 frame, and compile before changing register roles.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405347.048436,
+  "score_before": 9284,
+  "score_after": 9284,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:345a0057a1c789871c9ae2906310b5374eea0e532e6b5d503069c9c4eadf83e6"
  }
 ]
