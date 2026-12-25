@@ -67,7 +67,7 @@ extern u8 D_80327868[];
 extern u8 D_8032787C[];
 extern u8 D_8032789C[];
 
-void func_802D0754(Gauge *g, f32 *src, s32 model, f32 speed, f32 life, f32 a5, f32 a6, f32 a7, s32 owner, s32 kind, u8 delayed) {
+/* Sets up a missile from a source transform: aims it along srcMtx, applies the model and arc gravity for its flight time, and configures the trail emitter. */ void initMissileObject(Gauge *g, f32 *src, s32 model, f32 speed, f32 flightTime, f32 extraA, f32 extraB, f32 extraC, s32 owner, s32 kind, u8 delayed) {
     f32 x;
     f32 y;
     f32 z;
@@ -108,7 +108,7 @@ void func_802D0754(Gauge *g, f32 *src, s32 model, f32 speed, f32 life, f32 a5, f
     ((VFloat) vt[16].fn)((u8 *) g + vt[16].delta + 0x80, 57.29578f * pitch);
     vt = g->phys.vtable;
     ((VFloat) vt[19].fn)((u8 *) g + vt[19].delta + 0x80, speed);
-    setSubObjectTimer(&g->phys, life);
+    setSubObjectTimer(&g->phys, flightTime);
     setVehicleVelocity(&g->phys, speed);
     setObjFloat18Alt(&g->phys, 150.0f);
     setObjByte1C(&g->phys, 0);
@@ -116,26 +116,26 @@ void func_802D0754(Gauge *g, f32 *src, s32 model, f32 speed, f32 life, f32 a5, f
     if (kind == 0x13) {
         k = 200.0f;
     }
-    setObjFloat6C(&g->phys, f32Sqrt(k * k - 1.0f) * (9.8f / life));
+    setObjFloat6C(&g->phys, f32Sqrt(k * k - 1.0f) * (9.8f / flightTime));
     if (delayed) {
         setObjByte1E(&g->phys, 1);
         g->target = 0;
         g->unk1A0 = 1;
         g->unk1A4 = 0;
-        g->timer = life;
+        g->timer = flightTime;
         g->mode = 1;
         g->unk1B1 = 0;
     } else {
         setObjByte1E(&g->phys, 0);
-        setSubObjectTimer(&g->phys, life);
-        setVehicleVelocity(&g->phys, life);
+        setSubObjectTimer(&g->phys, flightTime);
+        setVehicleVelocity(&g->phys, flightTime);
         g->mode = 2;
         g->unk1B1 = 1;
     }
-    g->f50 = a6;
-    g->f54 = a5;
+    g->f50 = extraB;
+    g->f54 = extraA;
     g->f5C = 0.0f;
-    g->f58 = a7;
+    g->f58 = extraC;
     g->owner = owner;
     g->kind = kind;
     vt = g->trail.vtable;
@@ -146,22 +146,22 @@ void func_802D0754(Gauge *g, f32 *src, s32 model, f32 speed, f32 life, f32 a5, f
     ((VFloat) vt[13].fn)((u8 *) g + vt[13].delta + 0x1C0, 0.0f);
     vt = g->trail.vtable;
     ((VFloat) vt[11].fn)((u8 *) g + vt[11].delta + 0x1C0, 2.0f);
-    life = 1.0f;
-    g->trail.r = (s32) (life * 255.0f);
-    g->trail.g = (s32) (life * 255.0f);
-    g->trail.b = (s32) (life * 255.0f);
-    g->trail.a = (s32) (life * 255.0f);
+    flightTime = 1.0f;
+    g->trail.r = (s32) (flightTime * 255.0f);
+    g->trail.g = (s32) (flightTime * 255.0f);
+    g->trail.b = (s32) (flightTime * 255.0f);
+    g->trail.a = (s32) (flightTime * 255.0f);
     switch (g->owner) {
     case 1:
     case 3:
     case 5:
         k = 0.5f;
-        g->trail.r2 = (s32) (life * 255.0f); g->trail.g2 = (s32) (k * 255.0f); g->trail.b2 = (s32) (k * 255.0f); g->trail.a2 = (s32) (life * 255.0f); g->trail.mode = 1;
+        g->trail.r2 = (s32) (flightTime * 255.0f); g->trail.g2 = (s32) (k * 255.0f); g->trail.b2 = (s32) (k * 255.0f); g->trail.a2 = (s32) (flightTime * 255.0f); g->trail.mode = 1;
         break;
     case 2:
     case 4:
         k = 0.5f;
-        g->trail.r2 = (s32) (k * 255.0f); g->trail.g2 = (s32) (k * 255.0f); g->trail.b2 = (s32) (life * 255.0f); g->trail.a2 = (s32) (life * 255.0f); g->trail.mode = 1;
+        g->trail.r2 = (s32) (k * 255.0f); g->trail.g2 = (s32) (k * 255.0f); g->trail.b2 = (s32) (flightTime * 255.0f); g->trail.a2 = (s32) (flightTime * 255.0f); g->trail.mode = 1;
         break;
     }
     g->unk39C = 1;

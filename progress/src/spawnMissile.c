@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *acquireMissileSlot(s32, s32, M2C_UNK, s32, M2C_UNK *); /* extern */
-M2C_UNK func_802D0754(void *, s32, s32, s32, f32, f32, f32, f32, s32, s32, s32); /* extern */
+M2C_UNK initMissileObject(void *, s32, s32, s32, f32, f32, f32, f32, s32, s32, s32); /* extern */
 M2C_UNK setObjByte39C(void *, u8);                  /* extern */
 extern M2C_UNK D_803261E4;
 
@@ -25,7 +25,7 @@ extern M2C_UNK D_803261E4;
     poolBase = owner + 0x6C3C;
     missile = acquireMissileSlot(poolBase, owner + 0x6CDC, 0x28, owner + 0x6CDD, &D_803261E4);
     if (missile != NULL) {
-        do { func_802D0754(missile, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, (s32) arg11); } while (0);
+        do { initMissileObject(missile, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, (s32) arg11); } while (0);
         missileOps = M2C_FIELD(missile, M2C_UNK **, 0x7C);
         M2C_FIELD(missileOps, M2C_UNK (**)(void *, M2C_UNK), 0x2C)(M2C_FIELD(missileOps, s16 *, 0x28) + missile, 1);
         setObjByte39C(missile, missileFlag);
