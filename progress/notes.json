@@ -10393,15 +10393,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71df21a8dd57d9163df31ad0343b551b3a63cd2a87bfcb689088f10a44babff7"
  },
  {
-  "function": "func_80223C60",
-  "text": "Not matched. Best kept: saved_best 424980381c58618703da (score 3535, messy draft with __base_ pointers). Two clean rewrites tried this session scored much worse (11080, 10535): they fold the constant offsets (e = base+0x38) and hardcode the 0x18/0x34/0x50/0x6C stores, but the target keeps a0 as a variable: a0=2 is set in the delay slot after the bit-2 test, and the bit-4..bit-32 tests use sllv with a0 and a0+1..a0+3 (t0,t4,t8 = a0+1, a0+2, a0+3), while the element base is recomputed as (a0*8 - a0)*4 = a0*28 in each else/then path. So the original is likely a for/while over a0 with a0 in {2..5}, not unrolled constants. Also the target uses two pointers: a1 (outer, end check, stores at a1-0xC/-8) and a2 (inner base, walker v1 starts at a2 and stores at v1+4 and steps 4). Next step: write the bit tests as a loop variable `i` starting at 2 with `(1 << i) & r` and element `base + i*28` recomputed per use, keeping a2 as a separate pointer; check the sb constant reg (target re-materialises `addiu $t8,$zero,1` per store).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796650841.234493,
-  "score_before": 10900,
-  "score_after": 10535,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
- },
- {
   "function": "getWrappedCellNeighbor",
   "text": "Not matched. Clean rewrite reached 2645 (76%) at revision 0ce03584bfe342f0f441. Structure confirmed from asm: x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0); if (arg3&0xFF) branch: d=y-x, reject d in {1,0,-0x3F}, x+=1, y-=1; else: reject d in {-1,0,0x3F}, x-=1, y+=1; both wrap x and y into [0,63] (>=0x40 subtract, <0 add), return *(u16*)(D_8024E8C0 + y*0x80 + x*2). Remaining diff: target spills arg1 to 4(sp) and arg2 to 8(sp) at entry (before the subu's, with move t7,a1 / move t9,a2 copies), and spills arg3 to 0xC(sp) later; candidate spills a3 first and does andi early. Local repairs (declaration_order, mask_to_narrow_cast, etc.) didn't beat 2645. Next step: try copying args into locals first (s32 a1c = arg1; s32 a2c = arg2;) before the subu so the spills and move-copies line up, and keep arg3 test as (arg3 & 0xFF) placed after the t computation.",
   "by": "api-claude-haiku-5-5-20",
@@ -21451,14 +21442,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71df21a8dd57d9163df31ad0343b551b3a63cd2a87bfcb689088f10a44babff7"
  },
  {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this turn beyond reading the brief. Saved best (score 3535) is a messy m2c draft with __base_ pointers and goto loop; the clean rewrites in the brief scored worse (10535-11080). Target structure: a 3-iteration inner loop zeroing f32 at +4 (swc1 $fv0 with $v1 starting at a2), outer loop stride 0x1C with sw $zero at -0xC and -0x8 off a1, then jal func_80231790(3, a1), and a bit-test chain on the result. The target keeps a0=2 set in a delay slot after the bit-2 test, and uses sll-based bit tests. Next step: keep a0 as a plain local (var_a0) assigned 2 in the else-path of the bit-2 test, rather than folding the constants, and check the loop with the goto form before changing the store offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796695437.24444,
-  "score_before": 3535,
-  "score_after": 3535
- },
- {
   "function": "getWrappedCellNeighbor",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this turn; releasing to stop within the session budget. Saved candidate is a messy draft (scores around 2125-2645 per brief). Structure per the brief: x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0); branch on arg3&0xFF; reject d in {1,0,-0x3F} or {-1,0,0x3F}; step x and y by one, wrap both into [0,63]; return *(u16*)(D_8024E8C0 + y*0x80 + x*2). Next step: write the index as (y<<7)+(x<<1) in one expression and keep the wrap as two if/else-if pairs per axis, then check whether the wrap uses the 0x40 compare or the sign test first.",
   "by": "api-claude-haiku-5-5-20",
@@ -29773,14 +29756,6 @@
   "created_at": 1796787993.362915,
   "score_before": 580,
   "score_after": 580
- },
- {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session turn budget nearly used. Saved best (3535, rev 424980381c58618703da) is the messy __base_ draft. Next step: keep a0 as a variable (a0=2 set in the delay slot after the bit-2 test) and test the bit masks with sll rather than hardcoded offsets; the folded-offset rewrites scored 10535-11080.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796787996.985161,
-  "score_before": 3535,
-  "score_after": 3535
  },
  {
   "function": "getWrappedCellNeighbor",
@@ -39268,14 +39243,6 @@
   "created_at": 1796814557.424695,
   "score_before": 580,
   "score_after": 580
- },
- {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The current candidate does not compile: D_80283524 is used but not declared in the header (it is declared extern at the top of this candidate, check the header). Saved best 3535 is a messy __base_ draft; clean rewrites scored 10535-11080. Target: a 3-iteration inner loop zeroing f32 at +4 (swc1 of $fv0, $v1 starting at a2), outer loop with stride 0x1C and sw of 0 at -0xC and -8, then func_80231790(3, ptr) and bit tests on the result (1, 2, 4, 8, 0x10, 0x20) setting flags. Next step: keep a0 as a variable (set to 2 in the delay slot after the bit-2 test) and test the masks with sll rather than hardcoded offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796814571.3838148,
-  "score_before": 3535,
-  "score_after": 3535
  },
  {
   "function": "getWrappedCellNeighbor",
@@ -50912,15 +50879,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71df21a8dd57d9163df31ad0343b551b3a63cd2a87bfcb689088f10a44babff7"
  },
  {
-  "function": "func_80223C60",
-  "text": "Not matched. Clean rewrite (rev 767a233198622de5b343, score 10535; saved best 3535 is still the messy __base_ draft). The clean C is: outer do-while over struct pointer a1 (stride 0x1C) zeroing 3 floats at +4..+C plus words at a1-0xC/a1-8; then r=func_80231790(3,a1); bit tests on r&1,2,4,8,0x10,0x20 writing bytes at D_80275148/D_80275130/D_80275164/D_8027514C and p=&D_80275130+0x38 offsets 0x18,0,0x34,0x1C,0x50,0x38,0x6C,0x54, storing D_80283524=r in true branches, early return on 0x20. Remaining diffs: IDO register allocation of the base pointers (target: lui t6 -> a1=base, a2=a1 copy, a3=&D_802751D8 with a0=3 kept as loop bound; ours puts the base in t0/a2 and a1 as a move) and the tail uses a fresh lui/addiu per block instead of the shared base. Local declaration_order repairs made no change. Next step: rewrite the prologue so the outer pointer is initialised from the lui/addiu of D_80275130 directly into a1 and a2 is the copy (try a3 = &D_802751D8 declared before the loop), and keep the tail's base as a shared s8* not recomputed.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796843174.6546812,
-  "score_before": 10535,
-  "score_after": 10535,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
- },
- {
   "function": "getWrappedCellNeighbor",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context/turn budget nearly used. Claimed and released unworked. Current candidate (rev 449041afd41153c49adb) does not compile: D_8024E8C0 is undefined in the candidate context (declared extern at top; check the header). Next step: declare D_8024E8C0 in the header, then start from the clean version in the brief (x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0), wrap into [0,63], return u16 at D_8024E8C0 + ...), and compare against the saved best 2125.",
   "by": "api-claude-haiku-5-5-20",
@@ -56149,14 +56107,6 @@
   "score_after": 580
  },
  {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session: context budget nearly used. Saved best 3535 is a messy draft; the clean rewrite (rev 767a233198622de5b343) scored 10535. Current draft does not compile because D_80283524 is used but not declared (it is declared extern in the candidate top, so check the header). Next step: restore saved best and compile once with D_80283524 declared as s32 in the header, then judge the zeroing loop (3-iteration inner loop of f32 zeros at +4..+C, two words at a1-0xC/a1-8, stride 0x1C) against the target.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796854776.973449,
-  "score_before": 3535,
-  "score_after": 3535
- },
- {
   "function": "getWrappedCellNeighbor",
   "text": "Not matched. Best compiling candidate: rev 155b50ffffd4ce27050e, score 2540 (saved-best 2125 source does not compile, do not restore it). Structure of the target is clear: x=(s16)(a1-16*a0), y=(s16)(a2-16*a0). If a3!=0: reject d=y-x in {1,0,-0x3F}; x+=1, y-=1; wrap each into [0,64) (>=0x40 subtract, <0 add); return u16 at D+x*128+y*2. Else: reject d in {-1,0,0x3F}; x-=1, y+=1; wrap; return at D+y*128+x*2. Remaining diff is in the prologue: target spills arg1, arg2, arg3 to 4/8/0xC($sp) (sw a1,4; sw a2,8; sw a3,0xC) before copying them into temps (move t7,a1; move t9,a2). My C does not reproduce these stores. Tried: arg3 & 0xFF instead of !=0 (2490); a1/a2 copy locals (2490); variadic f(s32 arg0, ...) with *((s32*)&arg0+k) reads (3775, wrong: target reads regs directly, no stack loads); local repairs families (best still 2540, no gain). Next step: find a matched function in this game with the same prologue spill of a1..a3 (find_similar) to learn what source shape causes IDO to home args; then rebuild the wrap logic on that shape.",
   "by": "api-claude-haiku-5-5-20",
@@ -60142,14 +60092,6 @@
   "created_at": 1796869555.9930189,
   "score_before": 580,
   "score_after": 580
- },
- {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Current draft (rev 424980381c58618703da) does not compile: D_80283524 is used but its extern s32 declaration is not seen by the judge (check the header). Best clean rewrite is rev 767a233198622de5b343 (score 10535, from the earlier claim notes); saved best 3535 is the messy draft. Next step: start from the clean rewrite, declare D_80283524 at the header, and recheck the outer do-while zeroing loop against the target's stride 0x1C.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796869568.49568,
-  "score_before": 3535,
-  "score_after": 3535
  },
  {
   "function": "mathSinf",
@@ -70239,14 +70181,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71df21a8dd57d9163df31ad0343b551b3a63cd2a87bfcb689088f10a44babff7"
  },
  {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget nearly used). Current candidate rev bc6a393f2b0840e23528 does not compile: D_80283524 is used but never declared in the candidate. Saved best 3535 is a messy draft; the clean rewrite (rev 767a233198622de5b343) scored 10535, worse. Next step: restore saved_best, add `extern s32 D_80283524;` (or the correct type) at the top, then compile once and fix the loop structure (a 3-iteration inner clear of 0x1C-stride records, then three conditional flag blocks keyed on bits 1,2,4,8,0x10,0x20 of the func_80231790 result).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797009469.318903,
-  "score_before": 3535,
-  "score_after": 3535
- },
- {
   "function": "getWrappedCellNeighbor",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget nearly used). Candidate rev 494f6cd9b32a6a8f34b3 has undeclared D_8024E8C0 in the judge context and mixed-up temporaries; saved best 2125 source does not compile. Best compiling candidate per earlier notes: rev 155b50ffffd4ce27050e (score 2540). Next step: declare `extern s32 D_8024E8C0;` (or the header's name for the wrapped 64x64 u16 grid) in the header, then restart from the clean structure in the notes: x=(s16)(a1-16*a0), y=(s16)(a2-16*a0); if a3 != 0 reject d=y-x in {1,0,-0x3F} else in {-1,0,0x3F}; step x/y, wrap each into [0,64), return u16 at base + x*128 + y*2 (a3 != 0) or base + y*128 + x*2 (otherwise).",
   "by": "api-claude-haiku-5-5-20",
@@ -73893,14 +73827,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71df21a8dd57d9163df31ad0343b551b3a63cd2a87bfcb689088f10a44babff7"
  },
  {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session budget nearly used. Current candidate fails to compile: D_80283524 undeclared (add `extern s32 D_80283524;` or the matching type to the header, or remove the stray assignments). Saved best 3535 is messy; clean rewrite (rev 767a233198622de5b343) scored 10535. Next step: restore saved_best, declare D_80283524, then fix the mismatch as a fresh loop over the 3-entry records at gChannelRecords (stride 0x1C) before touching the flag logic.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797018952.296433,
-  "score_before": 3535,
-  "score_after": 3535
- },
- {
   "function": "getWrappedCellNeighbor",
   "text": "Not matched. Best compiling candidate this session: rev 0726289c21efedb22e7d, score 2600 (76.5%); the saved-best 2125 source does not compile, so do not restore it. Structure now correct: x=(s16)(arg1-16*arg0), y=(s16)(arg2-16*arg0); arg3!=0 branch: d=y-x, reject d in {1,0,-0x3F}, x+=1,y-=1; arg3==0 branch: reject d in {-1,0,0x3F}, x-=1,y+=1; wrap each into [0,64); return u16 at gWrappedCellGrid + x*128+y*2 (arg3!=0) or y*128+x*2 (arg3==0). Remaining diff: target copies arg1/arg2 to temps and spills them to 4($sp)/8($sp) before the subu (sw a1,4; move t7,a1; sw a2,8; move t9,a2); the arg3 andi t0,a3,0xff comes after the x/y sll/sra and before the arg3 beqz; my version emits andi/bnez first and spill of arg3 at 0xC. Variants that reassign params (arg1=(s16)(arg1-v0)) scored 5355 (worse); s32 temp locals 4920-4930; (arg3&0xFF)==0 gave 2550 (worse). Next step: keep 0726 source, try s32 temps for arg1/arg2 read via copies declared so the spill is emitted before the subu, and move the arg3 &0xFF test after the x/y s16 casts.",
   "by": "api-claude-haiku-5-5-20",
@@ -74377,14 +74303,6 @@
   "score_before": 580,
   "score_after": 580,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71df21a8dd57d9163df31ad0343b551b3a63cd2a87bfcb689088f10a44babff7"
- },
- {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end to avoid holding the claim. Current candidate bc6a393f2b0840e23528 does not compile (D_80283524 undeclared; the earlier handoff's fix is to add extern s32 D_80283524; or remove the stray assignments). Clean rewrite rev 767a233198622de5b343 scored 10535; saved best 3535 is messy. Next step: restore saved_best, add the missing extern, then compile and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797020154.438467,
-  "score_before": 3535,
-  "score_after": 3535
  },
  {
   "function": "getWrappedCellNeighbor",
@@ -76561,15 +76479,6 @@
   "score_before": 1078,
   "score_after": 1078,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9accf3537e50ab7cc668b6f3c403c81c1cda4a1b603368b7963d0d86031f3efd"
- },
- {
-  "function": "func_80223C60",
-  "text": "Not matched. Two rewrites this session both score 10505 (worse than saved best 3535). Rev 06e1b5ecb57dd5c23f3b (unrolled bit tests with rec=base+0x38 constant) and rev 4d9e70ce6a5a015db8f1 (same, record index i=2 as variable) gave identical output, so the compiler folds the index. Findings from the asm: (1) outer clear loop: a1=base(gChannelRecords), a2=base, a3=&D_802751D8 (bound by address, 6 records of 0x1C); inner loop of 3 with a0=3 stores 0.0f at a2+4,+8,+0xC; after the loop a1 (end ptr) is passed as func_80231790(3,a1). (2) bit tests on r=func_80231790 result: bit0/bit1 handled directly; bits 2..5 share a0=2 setup and a record pointer computed as a0*28 via sll3/subu/sll2 (runtime, not folded). (3) The target's a0 is a live register across the bit2..5 blocks and is reused as a loop index; the candidate must keep it runtime-computed (try a volatile-like source, e.g. pass i through a non-constant path or a loop of 4 with the body written once, using s8 *rec = base + i*28). Candidate register order is wrong at the very top (target computes base into t6 then a1, then a2=a1). Next step: restore saved_best (3535), try a 'for (i=2;i<6;i++)' style body with rec=(s8*)&gChannelRecords+i*0x1C at the top of each step, and check the t6/a1/a2 prologue order via try_local_repairs.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797030888.979376,
-  "score_before": 10535,
-  "score_after": 10505,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
  },
  {
   "function": "getWrappedCellNeighbor",
@@ -79679,14 +79588,6 @@
   "score_after": 963
  },
  {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for budget. Current draft (rev bc6a393f2b0840e23528) does not compile: D_80283524 undeclared and stray assignments. Saved best (historical 3535) is messy; clean rewrites score ~10505-10535 per prior notes. Next step: start from the saved best, add 'extern s32 D_80283524;' (or delete the stray lines), and treat the first loop as clearing gChannelRecords records (stride 0x1C, three f32 slots at +4/+8/+C) before the func_80231790(3, ...) call.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797037783.427008,
-  "score_before": 3535,
-  "score_after": 3535
- },
- {
   "function": "getWrappedCellNeighbor",
   "text": "Rewrote from the assembly as clean C (rev ed3518beaa6d42e092cf, score 2795, compiles). Control flow matches the target's semantics: arg3!=0 branch returns 0xFFFF on d==1/0/-0x3F, else a1+=1, a2-=1, wrap both into [0,0x40), index = a2*128 + a1*2 from gWrappedCellGrid. arg3==0 branch: d==-1/0/0x3F (with a1-1 compare), a1-=1, a2+=1, same wrap. Remaining mismatch is structural: target spills arg1/arg2 to 4($sp)/8($sp) and keeps copies in $t7/$t9 (move before the sll), i.e. the original keeps the raw args live across the stack; candidate computes off first and spills a3. Variants tried (score 2930/2940, worse): arg3 as s32 with (arg3&0xFF)!=0, and arg1=arg1 copy. Next step: try declaring the raw args as separate locals (s32 t7 = arg1; s32 t9 = arg2;) before computing off = arg0<<4, and make the arg3 test a u8 (andi then beqz) so the first ops are sll/sw/move as in the target.",
   "by": "api-claude-haiku-5-5-20",
@@ -79876,14 +79777,6 @@
   "created_at": 1797038825.9845529,
   "score_before": 963,
   "score_after": 963
- },
- {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Current draft bc6a393f2b0840e23528 does not compile (undeclared D_80283524 and stray assignments). Start from the saved best (historical 3535; clean rewrites score about 10505), add extern s32 D_80283524 or delete the stray lines. Next step: compile the saved best once and read its first mismatch before rewriting the bit-test section.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797038833.711094,
-  "score_before": 3535,
-  "score_after": 3535
  },
  {
   "function": "getWrappedCellNeighbor",
@@ -85659,14 +85552,6 @@
   "created_at": 1797077793.825983,
   "score_before": 580,
   "score_after": 580
- },
- {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. Current draft bc6a393f2b0840e23528 does not compile (undeclared D_80283524, stray assignments). Start from saved best (historical 3535) or the clean rewrite (~10505). Next step: compile the saved best once, read the first mismatch, and fix the loop shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797077798.2809758,
-  "score_before": 3535,
-  "score_after": 3535
  },
  {
   "function": "getWrappedCellNeighbor",
@@ -92637,14 +92522,6 @@
   "score_after": 388
  },
  {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort kept low; ending). Current draft bc6a393f2b0840e23528 does not compile (undeclared D_80283524, stray assignments). Start from saved best (historical 3535) or the clean rewrite (~10505). Next step: compile the saved best once, read the first mismatch, and fix the loop shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797089185.187704,
-  "score_before": 3535,
-  "score_after": 3535
- },
- {
   "function": "getWrappedCellNeighbor",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort kept low; ending). Current candidate 494f6cd9b32a6a8f34b3 has an undeclared D_8024E8C0 and mixed temporaries. Start from the clean rewrite ed3518beaa6d42e092cf (score 2795, compiles, control flow right) or best compiling 0726289c21efedb22e7d (2600). Next step: fix the arg3-branch wrap logic and the arg1/arg2 spill layout.",
   "by": "api-claude-haiku-5-5-20",
@@ -99412,15 +99289,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71df21a8dd57d9163df31ad0343b551b3a63cd2a87bfcb689088f10a44babff7"
  },
  {
-  "function": "func_80223C60",
-  "text": "Not matched. Best current revision c29a2f0100ab128e89ae scores 10310 (the hoisted-end-pointer variant). The saved best 3535 is still better. Every version I tried has the same semantics: a 3-float clear loop over 0x1C-byte records up to &D_802751D8, then the channel-bit blocks for masks 1, 2, 4, 8, 0x10, 0x20 with channel-2 base at gChannelRecords+0x38. The remaining diff is in the prologue and register allocation: the target loads `lui $t6,%hi(gChannelRecords)` before `addiu $sp,-0x18`, uses `or a2,a1,zero` as the copy pointer, and keeps the `addiu $a0,$zero,3` in the delay slot. Next step: start from the saved best 3535, not the current draft. Then try the loop with the copy pointer assigned from a1 (not from &gChannelRecords) and the bit-test blocks rewritten as `if (r & (1 << k))` with k = a0 to get the sllv/and sequence.\nclean rewrite with hoisted end pointer and channel-record writes via pointer arithmetic\nscore 10505 -> 10310; still far from saved best 3535",
-  "by": "claude-haiku-61",
-  "created_at": 1797273997.546336,
-  "score_before": 10505,
-  "score_after": 10310,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
- },
- {
   "function": "getWrappedCellNeighbor",
   "text": "Not matched. Rewrite 10357bbde83db2c742fd (the saved candidate with the messy `(arg0 & 0xFFFFFFFFu)` chain removed and wrap logic as plain if/else) scores 2720, saved best 2125 is still better. Remaining diff: the target spills a1 and a2 to the caller slots (`sw $a1,4($sp)`, `sw $a2,8($sp)`) and copies them into t7/t9 before the subtractions; and a3 is spilled to 0xc($sp) after the t0 test. My rewrite does not keep the arg spills. Next step: keep arg1/arg2 live across the whole function (e.g. use them in a later expression) so IDO spills them at entry, then fix the register order of the subu/sll pairs.\nplain if/else wrap rewrite of the saved candidate\nscore 2125 saved best -> 2720 this rewrite; arg spills missing",
   "by": "claude-haiku-61",
@@ -105060,14 +104928,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71df21a8dd57d9163df31ad0343b551b3a63cd2a87bfcb689088f10a44babff7"
  },
  {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; the current draft bc6a393f2b0840e23528 does not compile (undeclared D_80283524, stray assignments). Next step: start from the saved best (historical 3535) or the clean rewrite (~10310), compile once, and fix the loop shape of the 3-float clear over 0x1C-byte records.",
-  "by": "claude-haiku-61",
-  "created_at": 1797352317.632793,
-  "score_before": 3535,
-  "score_after": 3535
- },
- {
   "function": "getWrappedCellNeighbor",
   "text": "Not matched; releasing at low effort. Logic derived from the target asm: x=(s16)(arg1-arg0*16), y=(s16)(arg2-arg0*16), d=y-x. If (arg3&0xFF)==0: return 0xFFFF when d in {-1,0,63}, else X=x-1, Y=y+1. If arg3&0xFF!=0: return 0xFFFF when d in {1,0,-63}, else X=x+1, Y=y-1. Then wrap X and Y into [0,64) (>=64: -=64; <0: +=64) and return *(u16*)((s8*)&gWrappedCellGrid + (Y<<7) + (X<<1)).\nTried: clean if/else version (candidate 4f9b5212669285cd2b9a): compiles, score 8900, worse than saved best 2125. Diff: target spills a1/a2 to 4($sp)/8($sp) and copies them to t7/t9 before the subtractions; a3 spilled to 0xC($sp) after the t0 test; target tests the raw a3 byte with beqz, not andi+bnez; my version sign-extends temporaries twice.\nNext step: start from the saved best 2125 (494f6cd9b32a6a8f34b3, which has an undeclared-looking mix of temporaries) and rewrite it to the logic above with the arg spills kept as s32 args; compile once and fix structure before registers.",
   "by": "claude-haiku-61",
@@ -107559,15 +107419,6 @@
   "score_before": 580,
   "score_after": 580,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71df21a8dd57d9163df31ad0343b551b3a63cd2a87bfcb689088f10a44babff7"
- },
- {
-  "function": "func_80223C60",
-  "text": "Unmatched. Saved best 3535 stands; get_candidate(saved_best) should be checked before use (the handoffs disagree on the revision). This session's compile of a clean pointer-loop rewrite (rev 63c57a20) scored 8940 but is a stub: 43 of the target's 111 instructions, so it lacks the channel-bit blocks for masks 1, 2, 4, 8, 0x10, 0x20 (the channel-2 base at gChannelRecords+0x38). Those blocks are where the real work is.\nNext step: from the saved 3535 source, keep its channel-bit blocks and replace only the 3-float clear loop with the pointer loop used here (p += 0x1C, compare with (u32)&D_802751D8); compile once and check the instruction count reaches 111 before any register work.",
-  "by": "claude-haiku-61",
-  "created_at": 1797380299.091756,
-  "score_before": 10310,
-  "score_after": 8940,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
  },
  {
   "function": "getWrappedCellNeighbor",
@@ -112355,14 +112206,6 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8b790aa1d388266cc6e59a4818f55c146f292541bf73f508af901c2916628bfe"
- },
- {
-  "function": "func_80223C60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61 (session 3): not worked beyond reading. get_candidate(saved_best) returns the same messy draft (bc6a393f2b0840e23528) that the previous handoff says does not compile (undeclared D_80283524, stray assignments), so I did not compile it. Next step: rebuild a clean C for the 3-float clear loop over 0x1C-byte records (gChannelRecords, stride 0x1C, stop at (u32)&D_802751D8), compile once, and confirm the instruction count before touching the channel-bit blocks.",
-  "by": "claude-haiku-61",
-  "created_at": 1797399299.045172,
-  "score_before": 3535,
-  "score_after": 3535
  },
  {
   "function": "initSpriteRenderState",
@@ -119069,15 +118912,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71df21a8dd57d9163df31ad0343b551b3a63cd2a87bfcb689088f10a44babff7"
  },
  {
-  "function": "func_80223C60",
-  "text": "claude-haiku-61 (session 4): clean rewrite compiles but scores 8462, worse than saved 3535. Two variants tried. (1) 6-channel loop with `s8 *base` plus `base + 0x1C*k`: frame 0x20 with `sw $s0,0x18($sp)`. (2) Same loop using `&gChannelRecords` directly: still 0x20 and $s0 kept, because the compiler CSEs the gChannelRecords address across the jal. Target has frame 0x18, ra at 0x14, and re-materializes `lui $t6,%hi(gChannelRecords)` in each block (6 times). Structure is right: 6 records of 0x1C, the float loop writes 3 floats at rec+4 and zeros at rec+0x10/0x14, call func_80231790(3, end), then per-bit flags at rec+0 and rec+0x18.\nNext step: keep the 3535 source and only fix the per-channel block. Write the set/clear blocks as explicit, unrolled gChannelRecords accesses with no loop, so the lui/addiu is recomputed per block and the frame drops to 0x18. Then check the instruction count reaches 111 before touching registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797423031.371777,
-  "score_before": 8940,
-  "score_after": 8462,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
- },
- {
   "function": "getWrappedCellNeighbor",
   "text": "claude-haiku-61 (session 4): clean rewrite from the asm logic (x=(s16)(arg1-arg0*16), y=(s16)(arg2-arg0*16); arg3!=0 branch: d=y-x, returns 0xFFFF on d==1/0/-0x3F, index x*128+y*2; arg3==0 branch: d==-1/0/0x3F, x-=1, y+=1, index y*128+x*2; both wrap at 0x40) compiles to 111 insns but scores 3080, worse than saved 2125. Remaining diff is the entry spills: target stores a1,a2,a3 to 4/8/0xC($sp) (sw a1 4(sp), move t7,a1, sw a2 8(sp), move t9,a2) before any arithmetic, and my version uses andi a3 first. Also the 0x3F comparison order differs.\nNext step: start from the saved 2125 source and force the entry spills by keeping args live into the second branch (e.g. read arg1/arg2 again after the branch), then compile once and check the spill order before touching registers.",
   "by": "claude-haiku-61",
@@ -121750,15 +121584,6 @@
   "score_before": 580,
   "score_after": 580,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:71df21a8dd57d9163df31ad0343b551b3a63cd2a87bfcb689088f10a44babff7"
- },
- {
-  "function": "func_80223C60",
-  "text": "Not matched. Best saved 3535 stands; my rewrites scored 10505 (straight-line bit tests) and 10842 (bit tests as a for-loop over i=2..5 with rec = gChannelRecords + i*0x1C, rec[0x18]/rec[0] writes). The loop version makes the frame 0x20 with an s0 spill (target 0x18, no s0 use), so the loop variable is kept in a register the target does not use. Target facts: frame 0x18, ra at 0x14, the 3-float clear loop at the top (a0=3 kept live through the call, the call's delay slot is a nop, so a0 = 3 is set before the loop, not after), then the four bit tests are unrolled, each using sllv with a shift count that steps by one, and offsets 0x18/0x34/0x50/0x6C from rec2 (= gChannelRecords + 2*0x1C). Mine has the a1 and a2 copies in the wrong order (target loads a1 from lui/addiu and copies with or to a2).\nNext step: keep the unrolled straight-line form of the bit tests, make a0 = 3 a shared loop bound (no spill), and only then match the register order. Do not use the loop version; it changes the frame.",
-  "by": "claude-haiku-60",
-  "created_at": 1797781765.926722,
-  "score_before": 8462,
-  "score_after": 8462,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
  },
  {
   "function": "getWrappedCellNeighbor",
@@ -133929,5 +133754,180 @@
   "created_at": 1798183520.915003,
   "score_before": 8908,
   "score_after": 8908
+ },
+ {
+  "function": "func_80223C60",
+  "text": "Not matched. Best kept: saved_best 424980381c58618703da (score 3535, messy draft with __base_ pointers). Two clean rewrites tried this session scored much worse (11080, 10535): they fold the constant offsets (e = base+0x38) and hardcode the 0x18/0x34/0x50/0x6C stores, but the target keeps a0 as a variable: a0=2 is set in the delay slot after the bit-2 test, and the bit-4..bit-32 tests use sllv with a0 and a0+1..a0+3 (t0,t4,t8 = a0+1, a0+2, a0+3), while the element base is recomputed as (a0*8 - a0)*4 = a0*28 in each else/then path. So the original is likely a for/while over a0 with a0 in {2..5}, not unrolled constants. Also the target uses two pointers: a1 (outer, end check, stores at a1-0xC/-8) and a2 (inner base, walker v1 starts at a2 and stores at v1+4 and steps 4). Next step: write the bit tests as a loop variable `i` starting at 2 with `(1 << i) & r` and element `base + i*28` recomputed per use, keeping a2 as a separate pointer; check the sb constant reg (target re-materialises `addiu $t8,$zero,1` per store).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796650841.234493,
+  "score_before": 10900,
+  "score_after": 10535,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this turn beyond reading the brief. Saved best (score 3535) is a messy m2c draft with __base_ pointers and goto loop; the clean rewrites in the brief scored worse (10535-11080). Target structure: a 3-iteration inner loop zeroing f32 at +4 (swc1 $fv0 with $v1 starting at a2), outer loop stride 0x1C with sw $zero at -0xC and -0x8 off a1, then jal func_80231790(3, a1), and a bit-test chain on the result. The target keeps a0=2 set in a delay slot after the bit-2 test, and uses sll-based bit tests. Next step: keep a0 as a plain local (var_a0) assigned 2 in the else-path of the bit-2 test, rather than folding the constants, and check the loop with the goto form before changing the store offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796695437.24444,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked further: session turn budget nearly used. Saved best (3535, rev 424980381c58618703da) is the messy __base_ draft. Next step: keep a0 as a variable (a0=2 set in the delay slot after the bit-2 test) and test the bit masks with sll rather than hardcoded offsets; the folded-offset rewrites scored 10535-11080.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796787996.985161,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (context budget nearly used). The current candidate does not compile: D_80283524 is used but not declared in the header (it is declared extern at the top of this candidate, check the header). Saved best 3535 is a messy __base_ draft; clean rewrites scored 10535-11080. Target: a 3-iteration inner loop zeroing f32 at +4 (swc1 of $fv0, $v1 starting at a2), outer loop with stride 0x1C and sw of 0 at -0xC and -8, then func_80231790(3, ptr) and bit tests on the result (1, 2, 4, 8, 0x10, 0x20) setting flags. Next step: keep a0 as a variable (set to 2 in the delay slot after the bit-2 test) and test the masks with sll rather than hardcoded offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796814571.3838148,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "Not matched. Clean rewrite (rev 767a233198622de5b343, score 10535; saved best 3535 is still the messy __base_ draft). The clean C is: outer do-while over struct pointer a1 (stride 0x1C) zeroing 3 floats at +4..+C plus words at a1-0xC/a1-8; then r=func_80231790(3,a1); bit tests on r&1,2,4,8,0x10,0x20 writing bytes at D_80275148/D_80275130/D_80275164/D_8027514C and p=&D_80275130+0x38 offsets 0x18,0,0x34,0x1C,0x50,0x38,0x6C,0x54, storing D_80283524=r in true branches, early return on 0x20. Remaining diffs: IDO register allocation of the base pointers (target: lui t6 -> a1=base, a2=a1 copy, a3=&D_802751D8 with a0=3 kept as loop bound; ours puts the base in t0/a2 and a1 as a move) and the tail uses a fresh lui/addiu per block instead of the shared base. Local declaration_order repairs made no change. Next step: rewrite the prologue so the outer pointer is initialised from the lui/addiu of D_80275130 directly into a1 and a2 is the copy (try a3 = &D_802751D8 declared before the loop), and keep the tail's base as a shared s8* not recomputed.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796843174.6546812,
+  "score_before": 10535,
+  "score_after": 10535,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session: context budget nearly used. Saved best 3535 is a messy draft; the clean rewrite (rev 767a233198622de5b343) scored 10535. Current draft does not compile because D_80283524 is used but not declared (it is declared extern in the candidate top, so check the header). Next step: restore saved best and compile once with D_80283524 declared as s32 in the header, then judge the zeroing loop (3-iteration inner loop of f32 zeros at +4..+C, two words at a1-0xC/a1-8, stride 0x1C) against the target.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796854776.973449,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session allowance nearly used). Current draft (rev 424980381c58618703da) does not compile: D_80283524 is used but its extern s32 declaration is not seen by the judge (check the header). Best clean rewrite is rev 767a233198622de5b343 (score 10535, from the earlier claim notes); saved best 3535 is the messy draft. Next step: start from the clean rewrite, declare D_80283524 at the header, and recheck the outer do-while zeroing loop against the target's stride 0x1C.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796869568.49568,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session effort budget nearly used). Current candidate rev bc6a393f2b0840e23528 does not compile: D_80283524 is used but never declared in the candidate. Saved best 3535 is a messy draft; the clean rewrite (rev 767a233198622de5b343) scored 10535, worse. Next step: restore saved_best, add `extern s32 D_80283524;` (or the correct type) at the top, then compile once and fix the loop structure (a 3-iteration inner clear of 0x1C-stride records, then three conditional flag blocks keyed on bits 1,2,4,8,0x10,0x20 of the func_80231790 result).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797009469.318903,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; session budget nearly used. Current candidate fails to compile: D_80283524 undeclared (add `extern s32 D_80283524;` or the matching type to the header, or remove the stray assignments). Saved best 3535 is messy; clean rewrite (rev 767a233198622de5b343) scored 10535. Next step: restore saved_best, declare D_80283524, then fix the mismatch as a fresh loop over the 3-entry records at gChannelRecords (stride 0x1C) before touching the flag logic.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797018952.296433,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session end to avoid holding the claim. Current candidate bc6a393f2b0840e23528 does not compile (D_80283524 undeclared; the earlier handoff's fix is to add extern s32 D_80283524; or remove the stray assignments). Clean rewrite rev 767a233198622de5b343 scored 10535; saved best 3535 is messy. Next step: restore saved_best, add the missing extern, then compile and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797020154.438467,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "Not matched. Two rewrites this session both score 10505 (worse than saved best 3535). Rev 06e1b5ecb57dd5c23f3b (unrolled bit tests with rec=base+0x38 constant) and rev 4d9e70ce6a5a015db8f1 (same, record index i=2 as variable) gave identical output, so the compiler folds the index. Findings from the asm: (1) outer clear loop: a1=base(gChannelRecords), a2=base, a3=&D_802751D8 (bound by address, 6 records of 0x1C); inner loop of 3 with a0=3 stores 0.0f at a2+4,+8,+0xC; after the loop a1 (end ptr) is passed as func_80231790(3,a1). (2) bit tests on r=func_80231790 result: bit0/bit1 handled directly; bits 2..5 share a0=2 setup and a record pointer computed as a0*28 via sll3/subu/sll2 (runtime, not folded). (3) The target's a0 is a live register across the bit2..5 blocks and is reused as a loop index; the candidate must keep it runtime-computed (try a volatile-like source, e.g. pass i through a non-constant path or a loop of 4 with the body written once, using s8 *rec = base + i*28). Candidate register order is wrong at the very top (target computes base into t6 then a1, then a2=a1). Next step: restore saved_best (3535), try a 'for (i=2;i<6;i++)' style body with rec=(s8*)&gChannelRecords+i*0x1C at the top of each step, and check the t6/a1/a2 prologue order via try_local_repairs.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797030888.979376,
+  "score_before": 10535,
+  "score_after": 10505,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; ending for budget. Current draft (rev bc6a393f2b0840e23528) does not compile: D_80283524 undeclared and stray assignments. Saved best (historical 3535) is messy; clean rewrites score ~10505-10535 per prior notes. Next step: start from the saved best, add 'extern s32 D_80283524;' (or delete the stray lines), and treat the first loop as clearing gChannelRecords records (stride 0x1C, three f32 slots at +4/+8/+C) before the func_80231790(3, ...) call.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797037783.427008,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session budget nearly used. Current draft bc6a393f2b0840e23528 does not compile (undeclared D_80283524 and stray assignments). Start from the saved best (historical 3535; clean rewrites score about 10505), add extern s32 D_80283524 or delete the stray lines. Next step: compile the saved best once and read its first mismatch before rewriting the bit-test section.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797038833.711094,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. Current draft bc6a393f2b0840e23528 does not compile (undeclared D_80283524, stray assignments). Start from saved best (historical 3535) or the clean rewrite (~10505). Next step: compile the saved best once, read the first mismatch, and fix the loop shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797077798.2809758,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort kept low; ending). Current draft bc6a393f2b0840e23528 does not compile (undeclared D_80283524, stray assignments). Start from saved best (historical 3535) or the clean rewrite (~10505). Next step: compile the saved best once, read the first mismatch, and fix the loop shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797089185.187704,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "Not matched. Best current revision c29a2f0100ab128e89ae scores 10310 (the hoisted-end-pointer variant). The saved best 3535 is still better. Every version I tried has the same semantics: a 3-float clear loop over 0x1C-byte records up to &D_802751D8, then the channel-bit blocks for masks 1, 2, 4, 8, 0x10, 0x20 with channel-2 base at gChannelRecords+0x38. The remaining diff is in the prologue and register allocation: the target loads `lui $t6,%hi(gChannelRecords)` before `addiu $sp,-0x18`, uses `or a2,a1,zero` as the copy pointer, and keeps the `addiu $a0,$zero,3` in the delay slot. Next step: start from the saved best 3535, not the current draft. Then try the loop with the copy pointer assigned from a1 (not from &gChannelRecords) and the bit-test blocks rewritten as `if (r & (1 << k))` with k = a0 to get the sllv/and sequence.\nclean rewrite with hoisted end pointer and channel-record writes via pointer arithmetic\nscore 10505 -> 10310; still far from saved best 3535",
+  "by": "claude-haiku-61",
+  "created_at": 1797273997.546336,
+  "score_before": 10505,
+  "score_after": 10310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; the current draft bc6a393f2b0840e23528 does not compile (undeclared D_80283524, stray assignments). Next step: start from the saved best (historical 3535) or the clean rewrite (~10310), compile once, and fix the loop shape of the 3-float clear over 0x1C-byte records.",
+  "by": "claude-haiku-61",
+  "created_at": 1797352317.632793,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "Unmatched. Saved best 3535 stands; get_candidate(saved_best) should be checked before use (the handoffs disagree on the revision). This session's compile of a clean pointer-loop rewrite (rev 63c57a20) scored 8940 but is a stub: 43 of the target's 111 instructions, so it lacks the channel-bit blocks for masks 1, 2, 4, 8, 0x10, 0x20 (the channel-2 base at gChannelRecords+0x38). Those blocks are where the real work is.\nNext step: from the saved 3535 source, keep its channel-bit blocks and replace only the 3-float clear loop with the pointer loop used here (p += 0x1C, compare with (u32)&D_802751D8); compile once and check the instruction count reaches 111 before any register work.",
+  "by": "claude-haiku-61",
+  "created_at": 1797380299.091756,
+  "score_before": 10310,
+  "score_after": 8940,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
+ },
+ {
+  "function": "func_80223C60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-61 (session 3): not worked beyond reading. get_candidate(saved_best) returns the same messy draft (bc6a393f2b0840e23528) that the previous handoff says does not compile (undeclared D_80283524, stray assignments), so I did not compile it. Next step: rebuild a clean C for the 3-float clear loop over 0x1C-byte records (gChannelRecords, stride 0x1C, stop at (u32)&D_802751D8), compile once, and confirm the instruction count before touching the channel-bit blocks.",
+  "by": "claude-haiku-61",
+  "created_at": 1797399299.045172,
+  "score_before": 3535,
+  "score_after": 3535
+ },
+ {
+  "function": "func_80223C60",
+  "text": "claude-haiku-61 (session 4): clean rewrite compiles but scores 8462, worse than saved 3535. Two variants tried. (1) 6-channel loop with `s8 *base` plus `base + 0x1C*k`: frame 0x20 with `sw $s0,0x18($sp)`. (2) Same loop using `&gChannelRecords` directly: still 0x20 and $s0 kept, because the compiler CSEs the gChannelRecords address across the jal. Target has frame 0x18, ra at 0x14, and re-materializes `lui $t6,%hi(gChannelRecords)` in each block (6 times). Structure is right: 6 records of 0x1C, the float loop writes 3 floats at rec+4 and zeros at rec+0x10/0x14, call func_80231790(3, end), then per-bit flags at rec+0 and rec+0x18.\nNext step: keep the 3535 source and only fix the per-channel block. Write the set/clear blocks as explicit, unrolled gChannelRecords accesses with no loop, so the lui/addiu is recomputed per block and the frame drops to 0x18. Then check the instruction count reaches 111 before touching registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797423031.371777,
+  "score_before": 8940,
+  "score_after": 8462,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
+ },
+ {
+  "function": "func_80223C60",
+  "text": "Not matched. Best saved 3535 stands; my rewrites scored 10505 (straight-line bit tests) and 10842 (bit tests as a for-loop over i=2..5 with rec = gChannelRecords + i*0x1C, rec[0x18]/rec[0] writes). The loop version makes the frame 0x20 with an s0 spill (target 0x18, no s0 use), so the loop variable is kept in a register the target does not use. Target facts: frame 0x18, ra at 0x14, the 3-float clear loop at the top (a0=3 kept live through the call, the call's delay slot is a nop, so a0 = 3 is set before the loop, not after), then the four bit tests are unrolled, each using sllv with a shift count that steps by one, and offsets 0x18/0x34/0x50/0x6C from rec2 (= gChannelRecords + 2*0x1C). Mine has the a1 and a2 copies in the wrong order (target loads a1 from lui/addiu and copies with or to a2).\nNext step: keep the unrolled straight-line form of the bit tests, make a0 = 3 a shared loop bound (no spill), and only then match the register order. Do not use the loop version; it changes the frame.",
+  "by": "claude-haiku-60",
+  "created_at": 1797781765.926722,
+  "score_before": 8462,
+  "score_after": 8462,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:0ec2e715c18e3140c9bbad7711b7c898d990f412793eb3633fd1994cd4e08ce5"
  }
 ]
