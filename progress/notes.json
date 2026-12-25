@@ -12732,14 +12732,6 @@
   "score_after": 509
  },
  {
-  "function": "func_802E4E24",
-  "text": "Not matched. Tried a cleaned rewrite (no __repair_home1, goto-free switches, arg1 used directly, second switch as plain switch) but dropped the M2C_FIELD macro defines from the source, so it failed to compile (syntax error on every M2C_FIELD). Next step: re-run with the #ifndef M2C_DEFINES header block from the draft kept at top, then judge; the first switch (arg1-1 < 0x11 with 16 cases) and second switch (case 3/2/10/1/11 on s32 at 0x18) are the remaining structure to verify against assembly. Saved best is still ~14496-14624 (m2c draft).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658276.636933,
-  "score_before": 14624,
-  "score_after": 14624
- },
- {
   "function": "func_802D8BC8",
   "text": "Not matched; best 2362 (93.4%) at revision fba74725eb9320900d84. Progress: the m2c draft's u8** field casts compile now. Locals declared as s32 sp34[12]; f32 sp64[3]; f32 sp74[12]; f32 spA4[3]; s32 spBC; s32 spC0[4] (ascending declaration order) give the target frame 0xD0 and sp34/sp64/sp74/spA4 offsets. Still off: spC0/spBC sit 4 bytes low (target spBC 0xBC, spC0 0xC0; candidate spC0[3] stored at 0xC8 vs target 0xCC). Tried and worse: reversed decl order (same 2362), spA4[4] / extra spB0[3] (2521), spBC[2] (2719), spC0[5] (frame 0xD8), spC0[4]+s32 pad (2519), tmp14 temp for the 0x14 store (frame grows to 0xD8, 2387). Remaining order difference: target loads D_8032AA74 (lui/lw t6) before the add.s/swc1 0x1C and stores 0x14 after; candidate loads it later. Next step: find a declaration that shifts spBC/spC0 up by 4 without changing frame size (e.g. a 4-byte f32 local declared before spBC/after spA4 that is actually used), then fix the spC0[] call-argument order (target: jal func_802AEE00 before sw spC0[3]).",
   "by": "api-claude-haiku-5-5-20",
@@ -32256,14 +32248,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8518ae60cde5385d4dd8208b950b6b3abf573fc8bcc02b7aa0379a58797f2d21"
  },
  {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started beyond reading. Target is ~366 insns: prologue/field stores on arg0 (struct offsets 0x4,0xC,0x940,0x7D4,0x7D8,0x5DC,0x29C,0x664,0x24,0xF0,0x77D,0x77C,...), reads byte stack arg at 0x4B(sp) (a 5th arg / caller slot), calls func_802DCD74 and func_802D2730, then a 16-case switch (switch on arg1-1 with 0x11 range) dispatching to func_802DAC90..func_802DCCBC, then a second switch on arg0->m18 with float table stores (D_80343ED0..F08). The draft (m2c) uses M2C_FIELD macros and goto-based switches and does not compile cleanly in plain form; a clean rewrite is needed. Next step: check the 5th-arg byte (0x4B(sp)) in get_callers, then write a plain-C version with u8* field access and two real switch statements, and compare.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795778.335454,
-  "score_before": 13796,
-  "score_after": 13796
- },
- {
   "function": "func_802D8BC8",
   "text": "Not matched. Best from my lineage 2772 (rev 71617022a2f64c5af021); saved_best from earlier autopilot is 1940 (rev fdf25e47a2c47d62fa4a, uses `u8 *obj` local set from D_8032AA74, with spC0[5] frame). Findings: target frame is 0xD0 with sp34[12]/sp64[3]/sp74[12]/spA4[3] (declared in the if-block) and spBC/spC0 above them; sp74 -> 'addiu $a0,$sp,0x74'. Target stores D_8032AA74 into 0x14(arg0) and keeps it in t6 (lui/lw/or s0/swc1/sw t6,0x14(a0) order) and later calls use the register, not a reload from 0x14. Changing arg1 to s32 made it worse (4567); keep f32 arg1. Tried: stack array reorderings (no change, 2772 / 2931), extra pad locals (2931). Next step: from rev 71617022..., replace `*(u8 **)(arg0+0x14)` reloads with a single `obj` local assigned from D_8032AA74 BEFORE the store to arg0+0x14, and declare the spA4/sp74/sp64/sp34 arrays inside the if-block as in the saved_best form.",
   "by": "api-claude-haiku-5-5-20",
@@ -41606,14 +41590,6 @@
   "created_at": 1796820941.7384589,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The draft still has __repair_home1 (int *__repair_home1 = &arg1) and goto-based switches (switch_1_18/19/20/27/28 labels, block_28). Next step: drop the __repair_home1 hack and the M2C_FIELD-based struct casts, keep the M2C_FIELD define block at top, write the first switch (arg1-1 < 0x11, 16 cases) and the second switch on arg0->m18 as plain switch statements with the shared bodies duplicated, then judge. The prior attempt that removed the defines failed to compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820950.533571,
-  "score_before": 13796,
-  "score_after": 13796
  },
  {
   "function": "func_802D8BC8",
@@ -53363,14 +53339,6 @@
   "score_after": 80
  },
  {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: low effort budget. The draft (rev 84c1016ff86f2ef36702, saved 13796) is not compilable as is: it has the `int *__repair_home1 = &arg1` hack, goto-based switches (switch_1_18/19/20/27/28 and block_28) and a long chain of Rec_func_802E4E24_temp_v0_N typedefs that should be dropped. Next step: remove the __repair_home1 hack (use arg1 directly), turn the two switches into plain switches (case 3 of switch 2 has the label switch_1_20), and compile to read the first mismatch. The Rec struct field offsets look usable.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848822.3642619,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
   "function": "func_802D8BC8",
   "text": "Not matched; saved best 1940 (94.6%, rev fdf25e47a2c47d62fa4a) reverified this claim. Remaining diff: frame size 0xD8 vs target 0xD0 (stack offsets shifted by 8), and the call-order block around spC0/spBC (target loads D_8032AA74 before the func_802AEDD4/func_802AEE00 chain; ours reorders the sp-store of spC0[3] and the func_802B01E0 arg). The first if-block's f32 locals (sp34[12], sp64[3], sp74[12], spA4[3]) must sit in a block with spBC/spC0 declared outside, total frame 0xD0. The machine draft in the claim has compile errors (M2C_FIELD(...)+0x8F4 on u8** pointer arithmetic) so use the saved-best text. Next step: reduce the local frame by 8 bytes (e.g. drop one s32 from spC0 or change spC0 to [4] with the 0x88/0x8F4 chain re-indexed) and re-measure the register/order rows; try_local_repairs spill_normalization, stack_padding.",
   "by": "api-claude-haiku-5-5-20",
@@ -58490,14 +58458,6 @@
   "score_after": 80
  },
  {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Draft (rev 84c1016ff86f2ef36702) is not compilable: remove the `int *__repair_home1 = &arg1;` hack (use arg1 directly in the `!= 0x11` and switch tests), drop the Rec_func_802E4E24_temp_v0_N typedefs and M2C_FIELD calls for the indirect calls (use a typed function pointer), and convert the goto-based switches (switch_1_18/19/20/27/28, block_28) into a plain if/else with the two switches. Next step: do these rewrites first, then judge the frame layout.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864909.146903,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
   "function": "func_802D8BC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on further: session effort budget reached. Best saved 1940 (rev fdf25e47a2c47d62fa4a, ~94.6%). Remaining: frame 0xD8 vs target 0xD0 (stack offsets shifted by 8); the call-order block around spC0/spBC differs (target loads D_8032AA74 before the func_802AEDD4/func_802AEE00 chain). Note the current draft in the candidate text does not compile (M2C_FIELD(...)+0x8F4 used as an operand in func_80302908/func_803029FC calls; cast to (s32)/(u8*) first). Next step: start from saved_best (not this draft), fix the 0x8F4 pointer arithmetic casts, then reduce the frame by 8 by removing the extra `s32 temp;` local.",
   "by": "api-claude-haiku-5-5-20",
@@ -62985,14 +62945,6 @@
   "score_after": 80
  },
  {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending at the session budget. Draft (rev 84c1016ff86f2ef36702, saved 13796) is not compilable as is: it has the `int *__repair_home1 = &arg1` hack (use arg1 directly in the `!= 0x11` and switch tests), goto-based switches (switch_1_18/19/20/27/28 and block_28), and a long chain of Rec_func_802E4E24_temp_v0_N typedefs that should be dropped. Next step: remove __repair_home1 and the temp typedefs, rewrite both switches without gotos (switch 2 on arg0->m18 as one block), then compile for the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796876358.1591702,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
   "function": "func_802D8BC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending at the session budget. Start from saved best rev fdf25e47a2c47d62fa4a (1940, ~94.6%), not the current draft (which has a compile error: `M2C_FIELD(...)+0x8F4` used as a call argument, and the m2c hacks). Remaining diff: frame 0xD8 vs target 0xD0 (stack offsets shifted by 8). Call order block around spC0/spBC differs: target loads D_8032AA74 before the func_802AEDD4/func_802AEE00 chain. Next step: shrink the f32 local block in the if-block (spA4[3], sp74[12], sp64[3], sp34[12]) so the frame drops by 8, then reorder the spC0 stores.",
   "by": "api-claude-haiku-5-5-20",
@@ -65057,14 +65009,6 @@
   "score_after": 5962
  },
  {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: ending on session capacity. The displayed draft is not compilable: remove the int *__repair_home1 = &arg1 hack (use arg1 directly in the != 0x11 and switch tests), replace the goto-based switch arms and the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer for the indirect calls. Start from the saved best (rev 84c1016ff86f2ef36702, 12779; ido-5.3 profile recorded 12646). Next step: rewrite the switch-2 arms as a plain switch without gotos, then compile.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796954073.558872,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
   "function": "func_802D8BC8",
   "text": "Still 1940 at saved best fdf25e47a2c47d62fa4a; frame 0xD8 vs target 0xD0 is the first mismatch. Tried this session, none better: removing block-scope s32 temp (1940, no change); reordering temp_a2/temp_v0 declarations (1940); spBC folded into spC0[4] with spC0[5]->[4] (1941, frame still 0xD8). Earlier attempts (see history) also failed: spC0[5]->[4] alone, sp34/sp74/spA4/sp64 enlargements, spBC->spBC[2]. Target locals: sp34[12] 0x34, sp64[3] 0x64, sp74[12] 0x74, spA4[3] 0xA4, spBC 0xBC, spC0[4] 0xC0..0xCF; gap 0xB0..0xBB unexplained (possibly a 12-byte local not yet modelled). Next step: find a 12-byte local (e.g. an extra s32[3] in the inner block) that fills 0xB0..0xBB, then remove an 8-byte excess elsewhere.",
   "by": "api-claude-haiku-5-5-20",
@@ -65438,14 +65382,6 @@
   "score_after": 5962
  },
  {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, nothing compiled. The draft in the saved candidate is not compilable as written. Fixes needed first: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; and replace the Rec_func_802E4E24_temp_v0_N typedef chain with one typed function-pointer cast for the indirect calls. The best measured attempt is 12646 under ido-5.3 (recorded earlier, not applied). Next step: make the draft compile under ido-7.1 first, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796955994.8597271,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
   "function": "func_802D8BC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, nothing compiled. Saved best fdf25e47a2c47d62fa4a scores 1940; the first mismatch is the frame size (0xD8 ours vs 0xD0 target). The stack map to match is: sp34 array (0x34..0x63), sp64[3] at 0x64, sp74[12] at 0x74..0xA3, spA4[3] at 0xA4, spBC at 0xBC, spC0 array at 0xC0 with only 4 entries used. The draft also has a nested block that declares sp34/sp74/sp64/spA4 inside braces, which may be what changes the frame. Next step: hoist those four locals to function scope in the order that gives 0xD0 (spC0 first, then spBC, then the 0x34..0xA4 group), compile once, and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -65767,14 +65703,6 @@
   "created_at": 1796957692.074666,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). No compile performed. Saved draft (score 12779) is not compilable: remove the `int *__repair_home1 = &arg1` hack, use arg1 directly; replace goto-based switch arms with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer. Next step: rewrite from the assembly in clean C, then match the frame.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796957706.460913,
-  "score_before": 12779,
-  "score_after": 12779
  },
  {
   "function": "func_802D8BC8",
@@ -71592,14 +71520,6 @@
   "score_before": 80,
   "score_after": 80,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:8518ae60cde5385d4dd8208b950b6b3abf573fc8bcc02b7aa0379a58797f2d21"
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; read the saved best only (84c1016ff86f2ef36702, historical 12779). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer. The ido-5.3 variant scored 12646 under its own profile. Next step: fix those compile errors first, then compile once to get the first real mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013361.022542,
-  "score_before": 12779,
-  "score_after": 12779
  },
  {
   "function": "initBossEntity",
@@ -77690,14 +77610,6 @@
   "score_after": 80
  },
  {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Saved best 84c1016ff86f2ef36702 (historical 12779; ido-5.3 twin 12646). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with one typed function pointer; declare the M2C_UNK function-pointer field calls with real prototypes. Next step: after that cleanup, compile once and read the frame size before tuning the two switch dispatches (the first switch is on arg1-1 with an unsigned range check).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033497.773,
-  "score_before": 12779,
-  "score_after": 12779
- },
- {
   "function": "initBossEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. Saved best is rev d6393fd75bb96f4582ea (score 5594); the machine draft and the saved best both use M2C_MEMCPY_ALIGNED, which does not match. Target is 333 insns, 0x110 frame, arg0 kept in $s5 (not $s0), and two loops (over D_80323828-derived 0x24-byte table, then 0x3C-byte D_8032384C table with 0x7E4 stride). Next step: rewrite the prologue and first ~40 insns by hand from get_assembly, replacing the memcpy with explicit field-by-field copies, then check mismatch:1.",
   "by": "api-claude-haiku-5-5-20",
@@ -81120,14 +81032,6 @@
   "created_at": 1797041399.071815,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; I stopped before any compile because my session effort budget is nearly used. Saved best is rev 84c1016ff86f2ef36702 (score 12779; ido-5.3 twin 12646). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly. Replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels. Next step: restructure the switch(arg1) dispatch as one if-range check plus a single switch on arg1 that calls the matching func_802DXXXX, then fix the frame and the D_80343xxx float loads.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041405.277844,
-  "score_before": 12779,
-  "score_after": 12779
  },
  {
   "function": "initBossEntity",
@@ -101832,15 +101736,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4ffeb29b4eed9a3be580c569fa9068de5a6d728e04628059730c0be5a90a77fa"
  },
  {
-  "function": "func_802E4E24",
-  "text": "Not matched; releasing early because this session's effort budget is nearly spent and the current candidate cannot get closer without the missing control flow. Candidate score 24714 is worse than saved best 11169 (emits 146 of 355 target instructions). Missing: 17-way switch-1 dispatch on arg1 calling func_802DAC90..func_802DCCBC (cases 1-5,6,7,8,9,10,11,12,13,14,15,16,17) then switch-2 on m18 with f32 table writes D_80343ED0..F08 and the 3 callee-table calls at +0x1C; the final m541=1 path. Target frame is 0x40 (sw a1 at 0x44, sw a2 at 0x48, ra at 0x24, s0 at 0x20); candidate got 0x68 so locals are over-allocated. Next step: restore saved_best (11169), rebuild the switch-1 dispatch as a plain switch with case labels (no goto arms), and fix the 0x40 frame before tuning registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797285572.095164,
-  "score_before": 14624,
-  "score_after": 14624,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:59056039c205505eb2e41bf4e252dec1a1bbf804442b838f416a324115fa9cae"
- },
- {
   "function": "func_802D8BC8",
   "text": "Not matched. Saved best fdf25e47a2c47d62fa4a re-measured at 1940 (94.6%): frame 0xD8 vs target 0xD0, and the target's sw a1 at 0xD4 vs ours at 0xDC. The spC0/spBC locals are over-allocated by 8 bytes. Also the call order differs at lines 78-83 (func_802AEE00 is called before the func_802B01E0 store, and the target reads f0 via mfc1 after func_802B0004). Earlier attempts: spC0[5]->spC0[4] (2401), spC0[4] minus temp (2337). This exact source has been judged 9 times already, so change the frame layout first. Next step: shrink the spC0/spBC group to make the frame 0xD0, then check the reordered calls at lines 78-83 before touching registers.",
   "by": "claude-haiku-61",
@@ -109730,14 +109625,6 @@
   "score_after": 3386
  },
  {
-  "function": "func_802E4E24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (no compile). The draft (rev acd6c38b0c04ed4fecc0) is a 355-instruction m2c output with a 17-way switch dispatching to func_802DAC90..func_802DCCBC, goto-based switch arms, and a `__repair_home1 = &arg1` hack. The saved best (84c1016ff86f2ef36702, 12779) is the better starting point. Next step: rewrite from the assembly as plain C, first matching the prologue (func_80316F94, the 0xFFFF check, and the struct zeroing block) before the switch dispatch.",
-  "by": "claude-haiku-61",
-  "created_at": 1797391222.037652,
-  "score_before": 11169,
-  "score_after": 11169
- },
- {
   "function": "func_802D8BC8",
   "text": "Releasing without a match; it can't get closer in this session. Best revision fdf25e47a2c47d62fa4a re-measures at 1940 (frame 0xD8 vs target 0xD0). Local repairs did not help: u32 spBC gives 1940, moving the arg1<600 branch gives 2885, s32 prototypes give 1990. Fixing the frame needs several coordinated edits (fold spBC into spC0 and fix every use and the &spBC argument), which compile_patch cannot apply in one edit. Next step: apply the spBC-fold as one full-source compile_and_diff (include the M2C_FIELD header), then check whether the frame drops to 0xD0.",
   "by": "claude-haiku-61",
@@ -114403,15 +114290,6 @@
   "score_before": 3386,
   "score_after": 3386,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:4ffeb29b4eed9a3be580c569fa9068de5a6d728e04628059730c0be5a90a77fa"
- },
- {
-  "function": "func_802E4E24",
-  "text": "Why it cannot get closer now: the current draft's control flow (goto-into-switch arms) is structurally wrong, so small register/operand edits cannot reduce the score. The next step needs a full structural rewrite of switch-1 as a plain switch (cases 1..17 with a shared break) and a frame-size fix, which this session did not have budget for. Candidate acd6c38b0c04ed4fecc0 scores 11169 (68.5%), the saved best. Next step: write the plain-switch rewrite of switch-1 (cases 1..17 call func_802DAC90..func_802DCCBC, then switch on m18 with the f32 table constants), compile it once, and check the frame is 0x40 with ra at 0x24.",
-  "by": "claude-haiku-61",
-  "created_at": 1797406655.660912,
-  "score_before": 14624,
-  "score_after": 11169,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:59056039c205505eb2e41bf4e252dec1a1bbf804442b838f416a324115fa9cae"
  },
  {
   "function": "func_802D8BC8",
@@ -133981,5 +133859,127 @@
   "created_at": 1797406625.08721,
   "score_before": 6539,
   "score_after": 6539
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "Not matched. Tried a cleaned rewrite (no __repair_home1, goto-free switches, arg1 used directly, second switch as plain switch) but dropped the M2C_FIELD macro defines from the source, so it failed to compile (syntax error on every M2C_FIELD). Next step: re-run with the #ifndef M2C_DEFINES header block from the draft kept at top, then judge; the first switch (arg1-1 < 0x11 with 16 cases) and second switch (case 3/2/10/1/11 on s32 at 0x18) are the remaining structure to verify against assembly. Saved best is still ~14496-14624 (m2c draft).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658276.636933,
+  "score_before": 14624,
+  "score_after": 14624
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started beyond reading. Target is ~366 insns: prologue/field stores on arg0 (struct offsets 0x4,0xC,0x940,0x7D4,0x7D8,0x5DC,0x29C,0x664,0x24,0xF0,0x77D,0x77C,...), reads byte stack arg at 0x4B(sp) (a 5th arg / caller slot), calls func_802DCD74 and func_802D2730, then a 16-case switch (switch on arg1-1 with 0x11 range) dispatching to func_802DAC90..func_802DCCBC, then a second switch on arg0->m18 with float table stores (D_80343ED0..F08). The draft (m2c) uses M2C_FIELD macros and goto-based switches and does not compile cleanly in plain form; a clean rewrite is needed. Next step: check the 5th-arg byte (0x4B(sp)) in get_callers, then write a plain-C version with u8* field access and two real switch statements, and compare.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795778.335454,
+  "score_before": 13796,
+  "score_after": 13796
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; releasing because the session effort budget is nearly used. The draft still has __repair_home1 (int *__repair_home1 = &arg1) and goto-based switches (switch_1_18/19/20/27/28 labels, block_28). Next step: drop the __repair_home1 hack and the M2C_FIELD-based struct casts, keep the M2C_FIELD define block at top, write the first switch (arg1-1 < 0x11, 16 cases) and the second switch on arg0->m18 as plain switch statements with the shared bodies duplicated, then judge. The prior attempt that removed the defines failed to compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820950.533571,
+  "score_before": 13796,
+  "score_after": 13796
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: low effort budget. The draft (rev 84c1016ff86f2ef36702, saved 13796) is not compilable as is: it has the `int *__repair_home1 = &arg1` hack, goto-based switches (switch_1_18/19/20/27/28 and block_28) and a long chain of Rec_func_802E4E24_temp_v0_N typedefs that should be dropped. Next step: remove the __repair_home1 hack (use arg1 directly), turn the two switches into plain switches (case 3 of switch 2 has the label switch_1_20), and compile to read the first mismatch. The Rec struct field offsets look usable.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848822.3642619,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: session effort budget reached. Draft (rev 84c1016ff86f2ef36702) is not compilable: remove the `int *__repair_home1 = &arg1;` hack (use arg1 directly in the `!= 0x11` and switch tests), drop the Rec_func_802E4E24_temp_v0_N typedefs and M2C_FIELD calls for the indirect calls (use a typed function pointer), and convert the goto-based switches (switch_1_18/19/20/27/28, block_28) into a plain if/else with the two switches. Next step: do these rewrites first, then judge the frame layout.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864909.146903,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; ending at the session budget. Draft (rev 84c1016ff86f2ef36702, saved 13796) is not compilable as is: it has the `int *__repair_home1 = &arg1` hack (use arg1 directly in the `!= 0x11` and switch tests), goto-based switches (switch_1_18/19/20/27/28 and block_28), and a long chain of Rec_func_802E4E24_temp_v0_N typedefs that should be dropped. Next step: remove __repair_home1 and the temp typedefs, rewrite both switches without gotos (switch 2 on arg0->m18 as one block), then compile for the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796876358.1591702,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: ending on session capacity. The displayed draft is not compilable: remove the int *__repair_home1 = &arg1 hack (use arg1 directly in the != 0x11 and switch tests), replace the goto-based switch arms and the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer for the indirect calls. Start from the saved best (rev 84c1016ff86f2ef36702, 12779; ido-5.3 profile recorded 12646). Next step: rewrite the switch-2 arms as a plain switch without gotos, then compile.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796954073.558872,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: stopping for session budget, nothing compiled. The draft in the saved candidate is not compilable as written. Fixes needed first: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; and replace the Rec_func_802E4E24_temp_v0_N typedef chain with one typed function-pointer cast for the indirect calls. The best measured attempt is 12646 under ido-5.3 (recorded earlier, not applied). Next step: make the draft compile under ido-7.1 first, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796955994.8597271,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget reached). No compile performed. Saved draft (score 12779) is not compilable: remove the `int *__repair_home1 = &arg1` hack, use arg1 directly; replace goto-based switch arms with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer. Next step: rewrite from the assembly in clean C, then match the frame.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796957706.460913,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; read the saved best only (84c1016ff86f2ef36702, historical 12779). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with a typed function pointer. The ido-5.3 variant scored 12646 under its own profile. Next step: fix those compile errors first, then compile once to get the first real mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013361.022542,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, no compile. Saved best 84c1016ff86f2ef36702 (historical 12779; ido-5.3 twin 12646). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly; replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels; replace the Rec_func_802E4E24_temp_v0_N typedef chain with one typed function pointer; declare the M2C_UNK function-pointer field calls with real prototypes. Next step: after that cleanup, compile once and read the frame size before tuning the two switch dispatches (the first switch is on arg1-1 with an unsigned range check).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033497.773,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; I stopped before any compile because my session effort budget is nearly used. Saved best is rev 84c1016ff86f2ef36702 (score 12779; ido-5.3 twin 12646). The draft does not compile as written: remove the `int *__repair_home1 = &arg1` hack and use arg1 directly. Replace the goto-based switch arms (switch_1_18/19/20/27/28, block_28) with plain case labels. Next step: restructure the switch(arg1) dispatch as one if-range check plus a single switch on arg1 that calls the matching func_802DXXXX, then fix the frame and the D_80343xxx float loads.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041405.277844,
+  "score_before": 12779,
+  "score_after": 12779
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "Not matched; releasing early because this session's effort budget is nearly spent and the current candidate cannot get closer without the missing control flow. Candidate score 24714 is worse than saved best 11169 (emits 146 of 355 target instructions). Missing: 17-way switch-1 dispatch on arg1 calling func_802DAC90..func_802DCCBC (cases 1-5,6,7,8,9,10,11,12,13,14,15,16,17) then switch-2 on m18 with f32 table writes D_80343ED0..F08 and the 3 callee-table calls at +0x1C; the final m541=1 path. Target frame is 0x40 (sw a1 at 0x44, sw a2 at 0x48, ra at 0x24, s0 at 0x20); candidate got 0x68 so locals are over-allocated. Next step: restore saved_best (11169), rebuild the switch-1 dispatch as a plain switch with case labels (no goto arms), and fix the 0x40 frame before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797285572.095164,
+  "score_before": 14624,
+  "score_after": 14624,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:59056039c205505eb2e41bf4e252dec1a1bbf804442b838f416a324115fa9cae"
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (no compile). The draft (rev acd6c38b0c04ed4fecc0) is a 355-instruction m2c output with a 17-way switch dispatching to func_802DAC90..func_802DCCBC, goto-based switch arms, and a `__repair_home1 = &arg1` hack. The saved best (84c1016ff86f2ef36702, 12779) is the better starting point. Next step: rewrite from the assembly as plain C, first matching the prologue (func_80316F94, the 0xFFFF check, and the struct zeroing block) before the switch dispatch.",
+  "by": "claude-haiku-61",
+  "created_at": 1797391222.037652,
+  "score_before": 11169,
+  "score_after": 11169
+ },
+ {
+  "function": "func_802E4E24",
+  "text": "Why it cannot get closer now: the current draft's control flow (goto-into-switch arms) is structurally wrong, so small register/operand edits cannot reduce the score. The next step needs a full structural rewrite of switch-1 as a plain switch (cases 1..17 with a shared break) and a frame-size fix, which this session did not have budget for. Candidate acd6c38b0c04ed4fecc0 scores 11169 (68.5%), the saved best. Next step: write the plain-switch rewrite of switch-1 (cases 1..17 call func_802DAC90..func_802DCCBC, then switch on m18 with the f32 table constants), compile it once, and check the frame is 0x40 with ra at 0x24.",
+  "by": "claude-haiku-61",
+  "created_at": 1797406655.660912,
+  "score_before": 14624,
+  "score_after": 11169,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:59056039c205505eb2e41bf4e252dec1a1bbf804442b838f416a324115fa9cae"
  }
 ]
