@@ -45,8 +45,6 @@ void func_80311B70(u8 *arg0, s32 arg1) {
         initTrainBossObjects(arg0, D_8032B1B8, D_8032B1AC, D_8032B20C, 0xC1);
         height = 20.0f;
         break;
-    case 5:
-        break;
     }
     *(u8 **) (arg0 + 0xC) = arg0 + 0x1A4;
     vt = *(u8 **) (arg0 + 0x27C);

@@ -139,8 +139,6 @@ void func_802DF5EC(Enemy *this) {
             this->searchStep++;
         }
         break;
-    case 5:
-        break;
     }
     if (this->foundPath) {
         this->rotX = -rotX * scale;

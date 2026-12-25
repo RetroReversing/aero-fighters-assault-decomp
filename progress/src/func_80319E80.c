@@ -31,12 +31,12 @@ s32 updateVehicleShiftState(Mgr *, Self *);
 extern Mgr *gVehicleManager;
 
 s32 func_80319E80(Self *arg0) {
-    Mgr *m;
     s32 i;
     s32 j;
+    s32 n;
     Veh *v;
-    Veh *pv;
-    s32 r;
+    s32 word; /* the wingman's state, then the wingman itself */
+    s32 state;
 
     if ((arg0->f14 == 1) || (arg0->f14 == 3)) {
         return 0;
@@ -46,25 +46,28 @@ s32 func_80319E80(Self *arg0) {
     }
     for (i = 0; i < gVehicleManager->n1; i++) {
         if ((gVehicleManager->list1[i] != NULL) && (getVehicleActive(gVehicleManager->list1[i]) != 0) && (isVehicleFlagClear(gVehicleManager->list1[i]) != 0)) {
-j = 0;
-if (gVehicleManager->n2 > 0) { do {
-v = gVehicleManager->list2[j];
-if (v == arg0->fD8) { if (v != NULL && getVehicleActive(v) != 0 && isVehicleFlagClear(gVehicleManager->list2[j]) != 0 && getVehicleState(getObjectSlot(gVehicleManager, 1)) != gVehicleManager->list1[i]->state) {
-                        switch (gVehicleManager->list1[i]->state) {
+            for (j = 0; j < (n = gVehicleManager->n2); j++) {
+                v = gVehicleManager->list2[j];
+                if (v != arg0->fD8) {
+                    continue;
+                }
+                if ((v != NULL) && (getVehicleActive(v) != 0) && (isVehicleFlagClear(gVehicleManager->list2[j]) != 0)) {
+                    state = getVehicleState(getObjectSlot(gVehicleManager, 1));
+                    word = gVehicleManager->list1[i]->state;
+                    if (state != word) {
+                        switch (word) {
                         case 3:
                             if (D_8032B724 == 0) {
                                 if (updateVehicleShiftState(gVehicleManager, arg0) != 0) {
-                                    r = getDefeatedFlag(gVehicleManager->list1[i]);
-if (r == 0) {
-pv = gVehicleManager->list1[i];
-                                        if (r) {}
-if (pv->a0 != 0) {
+                                    if (getDefeatedFlag(gVehicleManager->list1[i]) == 0) {
+                                        word = (s32) gVehicleManager->list1[i];
+                                        if (((Veh *) word)->a0 != 0) {
                                             queueStartAnims(gVehicleManager->list1[i]);
-                                        } else if (pv->a1 != 0) {
+                                        } else if (((Veh *) word)->a1 != 0) {
                                             queueStartAnimsOnce(gVehicleManager->list1[i]);
-                                        } else if (pv->a2 != 0) {
+                                        } else if (((Veh *) word)->a2 != 0) {
                                             queueStartAnimsAlt(gVehicleManager->list1[i]);
-                                        } else if (pv->a3 != 0) {
+                                        } else if (((Veh *) word)->a3 != 0) {
                                             queueStartAnimsAlt2(gVehicleManager->list1[i]);
                                         }
                                     }
@@ -74,20 +77,16 @@ if (pv->a0 != 0) {
                                     animQueueEnd(gVehicleManager->anim);
                                 }
                                 D_8032B724 = 1;
-                                                            } else {
-break;
-}
-return 1;
+                            }
+                            break;
                         case 2:
                             if ((D_8032B728 == 0) && (getDefeatedFlag(gVehicleManager->list1[i]) == 0)) {
                                 animQueueBegin(gVehicleManager->anim);
                                 queueAnimClip(gVehicleManager->anim, 0x62, 0.05f, 1.0f);
                                 animQueueEnd(gVehicleManager->anim);
                                 D_8032B728 = 1;
-                                                            } else {
-break;
-}
-return 1;
+                            }
+                            break;
                         case 1:
                             if (D_8032B72C == 0) {
                                 if (updateVehicleShiftState(gVehicleManager, arg0) != 0) {
@@ -102,10 +101,8 @@ return 1;
                                     animQueueEnd(gVehicleManager->anim);
                                 }
                                 D_8032B72C = 1;
-                                                            } else {
-break;
-}
-return 1;
+                            }
+                            break;
                         case 4:
                             if ((D_8032B730 == 0) && (getDefeatedFlag(gVehicleManager->list1[i]) == 0)) {
                                 animQueueBegin(gVehicleManager->anim);
@@ -113,14 +110,12 @@ return 1;
                                 animQueueEnd(gVehicleManager->anim);
                                 D_8032B730 = 1;
                             }
-case 5:
-default:
-break;
-}
-return 1;
- }
- continue; }
-} while (++j < gVehicleManager->n2); }
+                            break;
+                        }
+                        return 1;
+                    }
+                }
+            }
         }
     }
     return 0;
