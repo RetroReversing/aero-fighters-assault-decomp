@@ -11119,14 +11119,6 @@
   "score_after": 1702
  },
  {
-  "function": "func_80289DF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; session context nearly used. The machine draft is not compilable as-is (goto/__repair labels, dead 'if (0)' blocks, and the arg0 vs var_s0 pointer split). Its shape: 5-iteration loop over arg0 with stride 0x1DC (two stores per row depending on parity of the counter) and a second 5-iteration loop with stride 0x258 calling func_8022AA40 three times and storing s16 values, then tail stores to arg0+0xD1E..0xD34. Next step: rewrite as a clean do/while with the parity test as an if/else, using arg1..arg6 converted via (s16)(x*255.0f), and check the 0x17A/0x17C stores against the loop body.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796654160.736811,
-  "score_before": 3000,
-  "score_after": 3000
- },
- {
   "function": "updateStageTransition",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; session context nearly used. Draft has a multi-branch state machine on arg0+0x32A4 (values 4/8), with calls func_802F7A50, func_8030BFA0, func_802F774C, func_802A9170, func_802CD3F8, a vtable call at +0x65FC/+0x6C (+0xC and +0x24), func_8022C314, func_802A99B8, func_802A8844, func_802A8C48, func_802A9B84, func_8029025C. Draft has an invalid 'do { } while (0)' artifact and a 'return' inside nested blocks; clean these first. Next step: rewrite cleanly with early returns and compare the frame (sp20 is the only stack local).",
   "by": "api-claude-haiku-5-5-20",
@@ -30560,15 +30552,6 @@
   "score_after": 672
  },
  {
-  "function": "func_80289DF8",
-  "text": "Not matched. Saved best is 2990 (rev 260396a7646c). My rewrite as a for-loop (rev 1715c72e11d5, score 13155; with the parity test flipped, 13350) is much worse: the target's first row stores to 0xE0E on the even branch, but the rewrite has the stores' struct offsets and register allocation off, and the 0x1DC-stride loop body is structured differently in the target (it uses a 0x78(sp) float reload and mtc1 $at,$f4 constant loads before the loop). Next step: start from saved_best (260396a7646c) rather than my rewrite, and compare the loop body's store order and float constant reloads with get_assembly(focus=page) before changing the loop shape.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796790283.7822778,
-  "score_before": 7185,
-  "score_after": 7185,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
- },
- {
   "function": "updateStageTransition",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released to keep the session within budget. Draft (saved score 677) is m2c output with M2C_FIELD macros and a do-while(0) wrapper, plus a stray `var_a1 = 2; var_a1 = temp_v1;` in the switch default. Next step: rewrite with plain struct-offset casts, drop the do/while, and check the switch's case order against the assembly before compiling.",
   "by": "api-claude-haiku-5-5-20",
@@ -39951,14 +39934,6 @@
   "score_before": 672,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:9da128a229f28c8c87a5bbc31dd2e6508e08db44fa2832d1eede44bc0fa50e76"
- },
- {
-  "function": "func_80289DF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in depth: the machine draft is goto/label-based and not compilable as is. Target has two loops (5 iterations with 0x1DC stride, parity-split stores, then 5 iterations with 0x258 stride calling func_8022AA40 three times) plus tail stores at arg0+0xD1E..0xD34. Next step: write a clean two-loop C with a for-loop for the parity split (if (i & 1)) and compare the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796816595.340986,
-  "score_before": 2990,
-  "score_after": 2990
  },
  {
   "function": "updateStageTransition",
@@ -51613,14 +51588,6 @@
   "score_after": 1662
  },
  {
-  "function": "func_80289DF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; turn budget nearly used. Saved best 2990 (rev 260396a7646c); the for-loop rewrite (1715c72e11d5, 13155) is much worse. Next step: keep the two-loop structure of the saved best; the first loop (5 iterations, 0x1DC stride) stores on even/odd parity, the second (5 iterations, 0x258 stride) calls func_8022AA40 three times. Fix the stores' struct offsets first, then registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796845696.9319959,
-  "score_before": 2990,
-  "score_after": 2990
- },
- {
   "function": "updateStageTransition",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; turn budget nearly used. Next step: rewrite the draft with plain struct-offset casts (no M2C_FIELD or do-while(0)), remove the stray `var_a1 = temp_v1;` in the switch default, then compare the first branch (state 4/8 check, then func_802F7A50 test) with the assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -56772,14 +56739,6 @@
   "score_after": 1662
  },
  {
-  "function": "func_80289DF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile on this claim. Next step: start from saved best rev 260396a7646c (score 2990), not the for-loop rewrite (1715c72e11d5, 13155). Keep the two-loop structure: first loop 5 iterations at 0x1DC stride with parity-split stores; second loop 5 iterations at 0x258 stride calling func_8022AA40 three times; then tail stores at arg0+0xD1E..0xD34.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796856789.369907,
-  "score_before": 2990,
-  "score_after": 2990
- },
- {
   "function": "updateStageTransition",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile on this claim. Next step: rewrite the draft with plain struct-offset casts (drop M2C_FIELD and the do{}while(0) wrappers), remove the stray `var_a1 = temp_v1;` in the switch default, then compare the first branch (state 4/8 check, then func_802F7A50 test) with the assembly.",
   "by": "api-claude-haiku-5-5-20",
@@ -60835,15 +60794,6 @@
   "score_before": 1663,
   "score_after": 1662,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:168ef5d2a404bd895338271771719011ae974edb200ce5f713489ca184eb1f7b"
- },
- {
-  "function": "func_80289DF8",
-  "text": "Best 2990 at rev 18137ee76a38d41f32db (the two-loop structure: 5 iterations at 0x1DC stride with parity-split stores, then 5 iterations at 0x258 stride calling func_8022AA40). Remaining: the target's float constant loads (lui 0x3f80 / 0x437f via mtc1) come at the top and the trunc.w.s/mfc1 pairs are interleaved, and the loop counter lives in $s1/$s0 rather than $a0; the frame and spill order differ. The for-loop rewrite was far worse (13155). Next step: keep this two-loop form and try moving the 1.0f*255 and 255.0f scale constants into named f32 locals declared before the loop so IDO hoists the lui/mtc1 pairs above the sw $s5 spill.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796871812.9510798,
-  "score_before": 7185,
-  "score_after": 2990,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
  },
  {
   "function": "interpolateSpathPoint",
@@ -85895,14 +85845,6 @@
   "score_after": 1662
  },
  {
-  "function": "func_80289DF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session budget nearly used). Start from saved best rev 260396a7646c (score 2990, two-loop structure: 5 iterations at 0x1DC stride with parity-split stores, then 5 iterations at 0x258 stride calling func_8022AA40). Remaining: float constant loads (lui 0x3f80/0x437f via mtc1) should come first, trunc.w.s/mfc1 pairs interleaved, loop counter in $s1/$s0 rather than $a0; frame and spill order differ. Do not use the for-loop rewrite (1715c72e11d5, 13155).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797078564.517343,
-  "score_before": 2990,
-  "score_after": 2990
- },
- {
   "function": "updateStageTransition",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session budget nearly used). Carry the earlier handoff: best 227 (98.4%) at rev 5a0f24bf1d6f95e2c9c3. Remaining: frame 0x50 vs target 0x38 (ra@0x1C, s0@0x18); the 0x32A8 float load/mfc1 pair into a2 is missing (pass a local f32 `f = *(f32 *)(arg0 + 0x32A8)` to func_802F7A50 as in proposal #51539607572); default case of the switch must give var = temp_v1. Next step: rewrite with plain struct-offset casts (drop M2C_FIELD and do{}while(0) wrappers), remove the stray var_a1 = temp_v1 assignment in the switch default, then compare the first branch.",
   "by": "api-claude-haiku-5-5-20",
@@ -99652,15 +99594,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:168ef5d2a404bd895338271771719011ae974edb200ce5f713489ca184eb1f7b"
  },
  {
-  "function": "func_80289DF8",
-  "text": "Cannot get closer in this session: the from-scratch rewrite (rev d889c748b369b01c8fb8) scored 15985 vs saved best 2990, and the structural mismatch (target front-loads float constants, trunc/mfc1 pairs and an a3 spill to 0x74($sp) before any loop) is not something a single local patch fixes. Next step: start from saved best 260396a7646c; first try a version that computes all six scaled values at function top in the target's order, then re-add the two loops.",
-  "by": "claude-haiku-61",
-  "created_at": 1797277538.223463,
-  "score_before": 2990,
-  "score_after": 2990,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
- },
- {
   "function": "updateObjSlotStats",
   "text": "Progress 87 -> 2 (99.9%, rev 55890cf258819eba7e90, ido-7.1 -O2 -mips2 -G 0). All 169/169 instructions and all registers now match 100%. Two fixes closed all 17 regalloc rows: (1) `*(u8 *)(arg0 + 0xBE) = arg1 & 0xFF;` (or `u16 arg1` with `(u16)(s16)arg1`) burns $t6 in IDO 7.1 ugen before `lui $t7, %hi(D_8032AA74)`, fixing all top-half temps; (2) staging `tmp = D_8032AA80; if (tmp == 0xC)` puts D_8032AA80 in $v1 instead of $t7 (removing `a2` keeps frame 0x70), resyncing the entire rest of the function. Remaining diff is 2 stack-offset rows only: target spills `arg0 + 0x9C` to `0x44($sp)` while candidate spills it to `0x38($sp)` (`arg0 + 0x1D4` at `0x40($sp)` and `arg0 + 0xB8` at `0x3C($sp)` both match). Diagnostic finding: the nested call `func_802EA078(..., func_802AEDD4(D_80328AF0, 1))` creates an implicit 4-byte temp at `0x44($sp)`; splitting Call 4 removes that slot so the 3 CSE spills land at `0x44/0x40/0x3C` (score 7), but in order `(0x1D4, 0xB8, 0x9C)` instead of target `(0x9C, 0x1D4, 0xB8)`. Exhausted: ido-7.1 -O2/-O3, ido-7.1-ncc, ido-5.3, struct arg0, s32[6]/s32[7] locals, p9c locals (copy-propagated by uopt), nested-call splits, declaration/scope orders, and prove_chain stack/spill families. Next step: investigate what uopt CSE spill-slot ordering or C++ cfront pattern places `arg0 + 0x9C` at `0x44($sp)` ahead of `0x1D4` (`0x40`) and `0xB8` (`0x3C`).",
   "by": "manual-9034084a9b6f48ac",
@@ -105257,15 +105190,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:168ef5d2a404bd895338271771719011ae974edb200ce5f713489ca184eb1f7b"
  },
  {
-  "function": "func_80289DF8",
-  "text": "Clean rewrite (rev a8cf5e7b37954ad1f93d, 3365; saved best 2990 stays). Parity loop: `if (i % 2 == 0)` block stores s2/s3/s4 to 0xE0E/E10/E12 (matches target after the swap; the odd block is the 0xE78 set). Second loop stride 0x258 with the 0x17A/0x17C stores before `s0 += 0x258`, and -0xF0 = f2*255, -0xEE = f3*255, -0xF2 = f1*255 \u2014 these match. Remaining: target computes the constant 1.0f*255 at runtime (lui 0x3f80 / mtc1 / mul.s), so `v1 = 255` folds and misses those instructions; the 0.5f/255.0f constants are hoisted in fs0/fs3 in the target. Also the parity branch orientation: target's odd path is the fallthrough. Next step: try `v1 = (s32)(one * 255.0f)` with a volatile-free local `f32 one = 1.0f;` to force the runtime mul, and swap the if/else bodies only if the diff still shows E0E on the odd side.",
-  "by": "claude-haiku-61",
-  "created_at": 1797356042.843129,
-  "score_before": 2990,
-  "score_after": 2990,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
- },
- {
   "function": "updateStageTransition",
   "text": "Clean rewrite with plain casts (rev b40ba08b6633287ed459, 469) and a variant passing *(f32*)(arg0+0x32A8) as the third arg (rev c7f870128d656086cf59, 719) both score worse than saved best 202 (m2c-style draft). Target frame is 0x38 with arg0 spilled at 0x20 and ra at 0x1C, s0 at 0x18; the rewrite's frame is 0x48 (spill at 0x24). The clean form also puts the 0x32A4 load in $a1 and the D_8032AA80 test in $v1 where the target uses $v1 then $v0. Next step: start from saved best 202 and shrink the frame by 0x10 (drop the `sp20` local and the `var_a1` switch temp in favour of a direct call in each case), then fix the 0x32A8/0x32B0 operand order against the target's lw a1/lw a2 pair.",
   "by": "claude-haiku-61",
@@ -107701,15 +107625,6 @@
   "score_before": 818,
   "score_after": 818,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aa9418539bb745a2098551bf5c449a7db89d55d60a76edad71da97d3ce3b6678"
- },
- {
-  "function": "func_80289DF8",
-  "text": "Cannot get closer this session: the saved best (2990, rev 260396a7646c) and my source rewrite (3365, rev 6ccc38f0b5af792b1838) both differ mainly in prologue scheduling: the target computes a1/a2/a3*255 truncs into s2/s3/s4, then 1.0*255 into v1, then a4/a5/a6*255 into a1/a2/a3, with lui/mtc1 constant loads interleaved, and keeps the constant 3 (s6) and 5 (s5) live across both loops. Source-order variants did not reproduce that. Next step: start from saved best 260396a7646c; keep the parity mapping pre-increment even -> E0E block (the saved best has it swapped), use the single arg6 temp in both blocks (saved best recomputes arg6*255 inside the loop), and drop the E7A '& 0xFF' term.",
-  "by": "claude-haiku-61",
-  "created_at": 1797382754.250453,
-  "score_before": 2990,
-  "score_after": 2990,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
  },
  {
   "function": "updateStageTransition",
@@ -112461,15 +112376,6 @@
   "score_before": 818,
   "score_after": 818,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:aa9418539bb745a2098551bf5c449a7db89d55d60a76edad71da97d3ce3b6678"
- },
- {
-  "function": "func_80289DF8",
-  "text": "Compiled saved best (rev 260396a7646c): 2990 (79.2%), confirmed this session. First mismatch is in the prologue: target loads constants via lui $at,0x3f80 / 0x437f and computes the trunc chain before the parity loop; mine stores s5/s6 first. Target's loop counter uses s1/s5 (=5) with `andi $t3,$s1,1` parity on the full-width counter, and the 0x3f80 1.0f*255 constant is materialised at runtime. Not matched. Next step: rewrite the parity loop so the counter is a local 0..4 and the odd/even branch tests `i & 1` directly, then reorder the three arg*255 truncs before the first store; leave register choice for last.",
-  "by": "claude-haiku-61",
-  "created_at": 1797400954.10572,
-  "score_before": 2990,
-  "score_after": 2990,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
  },
  {
   "function": "updateStageTransition",
@@ -119158,15 +119064,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:168ef5d2a404bd895338271771719011ae974edb200ce5f713489ca184eb1f7b"
  },
  {
-  "function": "func_80289DF8",
-  "text": "Session 3 (low effort): recovered the live claim. Saved best rev 260396a7646c stays at 2990 (79.2%), the best known. I tried one structural variant: per-arm lazy (s32)(x*255.0f) with a do-while loop and no hoisted temps (rev 5304d064165109304f85). It scored 19285, much worse, because it dropped the target's goto-style first loop and the lui/mtc1 constant interleaving. Do not repeat it. The target interleaves lui $at + mtc1 constant loads (0x3f800000 for 1.0f, 0x437f0000 for 255.0f) with trunc.w.s/mfc1 across the prologue and saves fs1/fs2 via sdc1 at 0x18/0x20/0x28. Next step: start from saved best 2990, keep its loop shape, and change only the order of the first float-constant loads to match the prologue.",
-  "by": "claude-haiku-61",
-  "created_at": 1797433969.722242,
-  "score_before": 2990,
-  "score_after": 2990,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
- },
- {
   "function": "func_8028CB5C",
   "text": "Session 3 (low effort): one more compile of the 4-case switch shape with default folded in (rev 8b342e15b0c03d44a9a4) scored 2847, worse than saved best 1217 (rev 6b5aefc1eb0f53942c0c). Target uses a jump table on (v-2) with sltiu $at,t7,4 and D_8033EDC0 entries, and a 0x20 frame; the if-chain shape gives a 0x30 frame and a different dispatch. Do not repeat the 4-case-with-default shape. Next step: from saved best 1217, try a switch whose cases are exactly 2..5 with the default body only for out-of-range values, and check whether IDO emits the table only when case 5 has its own body.",
   "by": "claude-haiku-61",
@@ -121836,15 +121733,6 @@
   "score_before": 1084,
   "score_after": 1084,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:168ef5d2a404bd895338271771719011ae974edb200ce5f713489ca184eb1f7b"
- },
- {
-  "function": "func_80289DF8",
-  "text": "Not matched. Saved best 2990 (rev 260396a7646c) stays best. Tried this session: dropping the `if (0) { }` no-op from the saved C scored 3295 (worse, 77.1%), so do not repeat it. Mismatch is in the prologue: target loads the constants with lui $at,0x3f80 / 0x437f and mtc1 before the parity loop, and stores s6/s5 (addiu s6,zero,3; sw s5 0x58) before the loop; ours stores s0 first and computes var_s0 = arg0 early. Next step: from the saved best, reorder the constant materialisation (1.0f*255 and the 0x437f constant) ahead of the first loop before touching the loop body.",
-  "by": "claude-haiku-60",
-  "created_at": 1797785677.280185,
-  "score_before": 2990,
-  "score_after": 2990,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
  },
  {
   "function": "func_8028CB5C",
@@ -133913,5 +133801,117 @@
   "created_at": 1797405658.222049,
   "score_before": 3178,
   "score_after": 3178
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; session context nearly used. The machine draft is not compilable as-is (goto/__repair labels, dead 'if (0)' blocks, and the arg0 vs var_s0 pointer split). Its shape: 5-iteration loop over arg0 with stride 0x1DC (two stores per row depending on parity of the counter) and a second 5-iteration loop with stride 0x258 calling func_8022AA40 three times and storing s16 values, then tail stores to arg0+0xD1E..0xD34. Next step: rewrite as a clean do/while with the parity test as an if/else, using arg1..arg6 converted via (s16)(x*255.0f), and check the 0x17A/0x17C stores against the loop body.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796654160.736811,
+  "score_before": 3000,
+  "score_after": 3000
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "Not matched. Saved best is 2990 (rev 260396a7646c). My rewrite as a for-loop (rev 1715c72e11d5, score 13155; with the parity test flipped, 13350) is much worse: the target's first row stores to 0xE0E on the even branch, but the rewrite has the stores' struct offsets and register allocation off, and the 0x1DC-stride loop body is structured differently in the target (it uses a 0x78(sp) float reload and mtc1 $at,$f4 constant loads before the loop). Next step: start from saved_best (260396a7646c) rather than my rewrite, and compare the loop body's store order and float constant reloads with get_assembly(focus=page) before changing the loop shape.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796790283.7822778,
+  "score_before": 7185,
+  "score_after": 7185,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in depth: the machine draft is goto/label-based and not compilable as is. Target has two loops (5 iterations with 0x1DC stride, parity-split stores, then 5 iterations with 0x258 stride calling func_8022AA40 three times) plus tail stores at arg0+0xD1E..0xD34. Next step: write a clean two-loop C with a for-loop for the parity split (if (i & 1)) and compare the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796816595.340986,
+  "score_before": 2990,
+  "score_after": 2990
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; turn budget nearly used. Saved best 2990 (rev 260396a7646c); the for-loop rewrite (1715c72e11d5, 13155) is much worse. Next step: keep the two-loop structure of the saved best; the first loop (5 iterations, 0x1DC stride) stores on even/odd parity, the second (5 iterations, 0x258 stride) calls func_8022AA40 three times. Fix the stores' struct offsets first, then registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796845696.9319959,
+  "score_before": 2990,
+  "score_after": 2990
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: context budget nearly used; no compile on this claim. Next step: start from saved best rev 260396a7646c (score 2990), not the for-loop rewrite (1715c72e11d5, 13155). Keep the two-loop structure: first loop 5 iterations at 0x1DC stride with parity-split stores; second loop 5 iterations at 0x258 stride calling func_8022AA40 three times; then tail stores at arg0+0xD1E..0xD34.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796856789.369907,
+  "score_before": 2990,
+  "score_after": 2990
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "Best 2990 at rev 18137ee76a38d41f32db (the two-loop structure: 5 iterations at 0x1DC stride with parity-split stores, then 5 iterations at 0x258 stride calling func_8022AA40). Remaining: the target's float constant loads (lui 0x3f80 / 0x437f via mtc1) come at the top and the trunc.w.s/mfc1 pairs are interleaved, and the loop counter lives in $s1/$s0 rather than $a0; the frame and spill order differ. The for-loop rewrite was far worse (13155). Next step: keep this two-loop form and try moving the 1.0f*255 and 255.0f scale constants into named f32 locals declared before the loop so IDO hoists the lui/mtc1 pairs above the sw $s5 spill.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796871812.9510798,
+  "score_before": 7185,
+  "score_after": 2990,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session budget nearly used). Start from saved best rev 260396a7646c (score 2990, two-loop structure: 5 iterations at 0x1DC stride with parity-split stores, then 5 iterations at 0x258 stride calling func_8022AA40). Remaining: float constant loads (lui 0x3f80/0x437f via mtc1) should come first, trunc.w.s/mfc1 pairs interleaved, loop counter in $s1/$s0 rather than $a0; frame and spill order differ. Do not use the for-loop rewrite (1715c72e11d5, 13155).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797078564.517343,
+  "score_before": 2990,
+  "score_after": 2990
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "Cannot get closer in this session: the from-scratch rewrite (rev d889c748b369b01c8fb8) scored 15985 vs saved best 2990, and the structural mismatch (target front-loads float constants, trunc/mfc1 pairs and an a3 spill to 0x74($sp) before any loop) is not something a single local patch fixes. Next step: start from saved best 260396a7646c; first try a version that computes all six scaled values at function top in the target's order, then re-add the two loops.",
+  "by": "claude-haiku-61",
+  "created_at": 1797277538.223463,
+  "score_before": 2990,
+  "score_after": 2990,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "Clean rewrite (rev a8cf5e7b37954ad1f93d, 3365; saved best 2990 stays). Parity loop: `if (i % 2 == 0)` block stores s2/s3/s4 to 0xE0E/E10/E12 (matches target after the swap; the odd block is the 0xE78 set). Second loop stride 0x258 with the 0x17A/0x17C stores before `s0 += 0x258`, and -0xF0 = f2*255, -0xEE = f3*255, -0xF2 = f1*255 \u2014 these match. Remaining: target computes the constant 1.0f*255 at runtime (lui 0x3f80 / mtc1 / mul.s), so `v1 = 255` folds and misses those instructions; the 0.5f/255.0f constants are hoisted in fs0/fs3 in the target. Also the parity branch orientation: target's odd path is the fallthrough. Next step: try `v1 = (s32)(one * 255.0f)` with a volatile-free local `f32 one = 1.0f;` to force the runtime mul, and swap the if/else bodies only if the diff still shows E0E on the odd side.",
+  "by": "claude-haiku-61",
+  "created_at": 1797356042.843129,
+  "score_before": 2990,
+  "score_after": 2990,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "Cannot get closer this session: the saved best (2990, rev 260396a7646c) and my source rewrite (3365, rev 6ccc38f0b5af792b1838) both differ mainly in prologue scheduling: the target computes a1/a2/a3*255 truncs into s2/s3/s4, then 1.0*255 into v1, then a4/a5/a6*255 into a1/a2/a3, with lui/mtc1 constant loads interleaved, and keeps the constant 3 (s6) and 5 (s5) live across both loops. Source-order variants did not reproduce that. Next step: start from saved best 260396a7646c; keep the parity mapping pre-increment even -> E0E block (the saved best has it swapped), use the single arg6 temp in both blocks (saved best recomputes arg6*255 inside the loop), and drop the E7A '& 0xFF' term.",
+  "by": "claude-haiku-61",
+  "created_at": 1797382754.250453,
+  "score_before": 2990,
+  "score_after": 2990,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "Compiled saved best (rev 260396a7646c): 2990 (79.2%), confirmed this session. First mismatch is in the prologue: target loads constants via lui $at,0x3f80 / 0x437f and computes the trunc chain before the parity loop; mine stores s5/s6 first. Target's loop counter uses s1/s5 (=5) with `andi $t3,$s1,1` parity on the full-width counter, and the 0x3f80 1.0f*255 constant is materialised at runtime. Not matched. Next step: rewrite the parity loop so the counter is a local 0..4 and the odd/even branch tests `i & 1` directly, then reorder the three arg*255 truncs before the first store; leave register choice for last.",
+  "by": "claude-haiku-61",
+  "created_at": 1797400954.10572,
+  "score_before": 2990,
+  "score_after": 2990,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "Session 3 (low effort): recovered the live claim. Saved best rev 260396a7646c stays at 2990 (79.2%), the best known. I tried one structural variant: per-arm lazy (s32)(x*255.0f) with a do-while loop and no hoisted temps (rev 5304d064165109304f85). It scored 19285, much worse, because it dropped the target's goto-style first loop and the lui/mtc1 constant interleaving. Do not repeat it. The target interleaves lui $at + mtc1 constant loads (0x3f800000 for 1.0f, 0x437f0000 for 255.0f) with trunc.w.s/mfc1 across the prologue and saves fs1/fs2 via sdc1 at 0x18/0x20/0x28. Next step: start from saved best 2990, keep its loop shape, and change only the order of the first float-constant loads to match the prologue.",
+  "by": "claude-haiku-61",
+  "created_at": 1797433969.722242,
+  "score_before": 2990,
+  "score_after": 2990,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
+ },
+ {
+  "function": "func_80289DF8",
+  "text": "Not matched. Saved best 2990 (rev 260396a7646c) stays best. Tried this session: dropping the `if (0) { }` no-op from the saved C scored 3295 (worse, 77.1%), so do not repeat it. Mismatch is in the prologue: target loads the constants with lui $at,0x3f80 / 0x437f and mtc1 before the parity loop, and stores s6/s5 (addiu s6,zero,3; sw s5 0x58) before the loop; ours stores s0 first and computes var_s0 = arg0 early. Next step: from the saved best, reorder the constant materialisation (1.0f*255 and the 0x437f constant) ahead of the first loop before touching the loop body.",
+  "by": "claude-haiku-60",
+  "created_at": 1797785677.280185,
+  "score_before": 2990,
+  "score_after": 2990,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:543a96f4df0d8ec0e888162addd2e62aff8a63b8a8e306627791525d3aad3136"
  }
 ]
