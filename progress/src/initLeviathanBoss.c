@@ -8,7 +8,7 @@ s32 mtxCopy();
 s32 setObjFloat32AC();
 s32 mtxRotateAxis();
 s32 playMusicTrack(void *, s32, f32);
-s32 func_80309CC8();
+s32 fillFramebuffersRgb5();
 s32 math_mtx4Identity();
 extern Blk7 D_80326ED4;
 extern f32 D_803422F0;
@@ -47,7 +47,7 @@ extern u8 sMusicVolumeLevel;
     sp24 = D_80326ED4;
     fraction = *(f32 *)((s8 *)&sp24 + sMusicVolumeLevel * 4);
     playMusicTrack((s8 *)(*(s32 **)((s8 *)boss + 0x70)) + 0x6B8, 0x17, fraction);
-    func_80309CC8(0, 0, 0);
+    fillFramebuffersRgb5(0, 0, 0);
     updateControllerChannels();
     return 1;
 }

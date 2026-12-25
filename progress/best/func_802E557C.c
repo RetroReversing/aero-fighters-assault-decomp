@@ -11,7 +11,7 @@ void setVehicleMoveTarget(u8 *, u8 *, f32, f32, f32);
 s32 classifyAbsDistanceBand(u8 *, f32);
 void setEmitterActive(u8 *, s32);
 f32 getObjFloat10(u8 *);
-s32 func_802AB0D4(u8 *);
+s32 resetObjChildSlots(u8 *);
 s32 spawnUniqueWeapon(u8 *, u8 *);
 s32 triggerVehicleRumble(u8 *, u8 *, f32);
 u8 *getAuxSlot(u8 *, s32);
@@ -417,7 +417,7 @@ s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
         }
         F(arg0, s8, 0x541) = 0;
         if (F(arg0, u8, 0x1D) != 0) {
-            func_802AB0D4(MGR);
+            resetObjChildSlots(MGR);
             if (F(arg0, u8, 0x790) == 0) {
                 o = F(arg0, u8 *, 0x770);
                 F(o, s16, 0x1B4) = 0;

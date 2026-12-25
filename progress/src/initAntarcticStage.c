@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
 M2C_UNK initBossStage(void *, M2C_UNK, M2C_UNK, void *, M2C_UNK *, s32); /* extern */
-M2C_UNK func_8028DB0C(void *, M2C_UNK *);           /* extern */
+M2C_UNK copyObjPoseRecords(void *, M2C_UNK *);           /* extern */
 M2C_UNK setObjValueList(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK setObjVec3Table(void *, M2C_UNK, M2C_UNK *);  /* extern */
 extern M2C_UNK D_803244C4;
@@ -37,7 +37,7 @@ extern M2C_UNK D_80324598;
     setObjValueList(stageObjs, 1, 5, &D_803244C4);
     setObjValueList(stageObjs, 2, 4, &D_803244D8);
     setObjValueList(stageObjs, 3, 3, &D_803244E8);
-    func_8028DB0C(stageObjs, &D_803244F4);
+    copyObjPoseRecords(stageObjs, &D_803244F4);
     setObjVec3Table(stageObjs, 7, &D_80324544);
     return 1;
 }

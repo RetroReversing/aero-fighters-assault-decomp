@@ -17,8 +17,8 @@ s32 getObjSlotHandle(void *, s32);
 s32 getSideIndex(void *, s32);
 void setObjWord20(void *, s32);
 void setVehicleControlState(void *, s32);
-void func_802E756C(void *, s32);
-void func_802BBE70(void *, void *, void *, s32);
+void releaseObjectResources(void *, s32);
+void initVehicleHud(void *, void *, void *, s32);
 void setEmitterActive(void *, s32);
 s32 readIndexedByte(void *, s32);
 s32 readObjByteTable(void *, s32);
@@ -68,11 +68,11 @@ void debugPrintf(void *);
             if (D_80348B9B || 1) setVehicleControlState((state + 0x365C), (D_80348B9B + 1) & 0xFFFF);
         }
         setObjWord20((state + 0x365C), 0);
-        func_802E756C((state + 0x365C), 1);
+        releaseObjectResources((state + 0x365C), 1);
         if (sGameMode == 0xC) {
-            func_802BBE70(state + 0x4B88, state, (state + 0x365C), 0);
+            initVehicleHud(state + 0x4B88, state, (state + 0x365C), 0);
         } else {
-            func_802BBE70(state + 0x4B88, state, (state + 0x365C), 0);
+            initVehicleHud(state + 0x4B88, state, (state + 0x365C), 0);
         }
         setEmitterActive(state + 0x4B88, 1);
         *(s32 *)(state + 0x4E18) = 5;
@@ -80,10 +80,10 @@ void debugPrintf(void *);
     }
     if (sGameMode == 0xC) {
         func_802E4E24((state + 0x4E3C), getObjSlotHandle(state + 0x340C, 2), 1);
-        func_802E756C((state + 0x4E3C), 1);
+        releaseObjectResources((state + 0x4E3C), 1);
         setVehicleControlState((state + 0x4E3C), getSideIndex(state + 0x340C, 2) & 0xFFFF);
         setObjWord20((state + 0x4E3C), 1);
-        func_802BBE70(state + 0x6368, state, (state + 0x4E3C), 1);
+        initVehicleHud(state + 0x6368, state, (state + 0x4E3C), 1);
         setEmitterActive(state + 0x6368, 1);
         *(s32 *)(state + 0x65B4) = 5;
         *(void **)(state + 0x4E1C) = (state + 0x365C);

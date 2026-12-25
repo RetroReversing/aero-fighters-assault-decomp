@@ -20,7 +20,7 @@ void setObjFloat32AC(void *, f32); /* matched callee */
 void accumulateFadeTimer(f32); /* matched callee */
 u8 getVehicleActive(void *); /* matched callee */
 M2C_UNK func_802B23C8();                            /* extern */
-M2C_UNK func_802B26B0(void *, f32);                 /* extern */
+M2C_UNK updateSlideEndState(void *, f32);                 /* extern */
 M2C_UNK advanceSlideTimer(void *, f32);                 /* extern */
 extern f32 D_80341220;
 
@@ -136,7 +136,7 @@ block_16:
     } else if (var_v0_2 == 1) {
         advanceSlideTimer(arg0, arg2);
     } else if (var_v0_2 == 2) {
-        func_802B26B0(arg0, arg2);
+        updateSlideEndState(arg0, arg2);
     }
     return 1;
 }

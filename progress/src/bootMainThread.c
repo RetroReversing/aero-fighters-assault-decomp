@@ -253,7 +253,7 @@ extern M2C_UNK gFaultMesgQueue;
 extern M2C_UNK gFaultMesgBuf;
 extern u32 gDebugBitWord;
 
-void func_80231584(s32 arg0) {
+void faultDebugLoop(s32 arg0) {
     s32 sp1C;
 
     sp1C = 0;
@@ -332,15 +332,15 @@ extern char gBootThread[];
 
 
 
-void bootMainThread(s32 arg0) {
+/* Boot thread body: creates the PI manager and DMA message queues, starts the high-priority boot thread, initialises video, then creates the game thread with gameArg and starts it unless the alt-mode flag is set. Loops forever at the end. */ void bootMainThread(s32 gameArg) {
     s32 *__base_func_80231584;
     osCreatePiManager(0x96, gPiManagerMesgQueue, gPiManagerMsgBuf, 8);
     osCreateMesgQueue(((char (*)) &gPiDmaMesgQueue), gPiDmaMesgBuf, 1);
-    __base_func_80231584 = &func_80231584;
+    __base_func_80231584 = &faultDebugLoop;
     osCreateThread(gBootThread, 0, __base_func_80231584, 0, gHighPriThreadStack, 0xFA);
     osStartThread(gBootThread);
     initVideoSystem();
-    osCreateThread(gGameThread, 6, &gameThreadEntry, arg0, gGameThreadStackTop, 0xA);
+    osCreateThread(gGameThread, 6, &gameThreadEntry, gameArg, gGameThreadStackTop, 0xA);
     if (gBootAltModeFlag == 0) {
         osStartThread(gGameThread);
     }

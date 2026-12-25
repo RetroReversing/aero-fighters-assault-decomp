@@ -30,7 +30,7 @@ M2C_UNK tickStageSlots(u8 *);                        /* extern */
 M2C_UNK updateBriefingPhase(u8 *);                        /* extern */
 M2C_UNK updateSkippableTimer(u8 *);                        /* extern */
 M2C_UNK updateStageEndState(u8 *);                        /* extern */
-M2C_UNK func_802A6B2C(u8 *);                        /* extern */
+M2C_UNK expireFinishedPoolObjects(u8 *);                        /* extern */
 M2C_UNK menuUpdateState(u8 *);                        /* extern */
 M2C_UNK updatePauseMenu(u8 *);                        /* extern */
 M2C_UNK updateSubObjectPair(u8 *);                        /* extern */
@@ -89,7 +89,7 @@ extern u8 sGameMode;
             if (M2C_FIELD(stage, M2C_UNK **, 0x65FC) != NULL) {
                 if (isObjFlagSet(stage) == 0) {
                     updateBriefingPhase(stage);
-                    func_802A6B2C(stage);
+                    expireFinishedPoolObjects(stage);
                     tickStageSlots(stage);
                     updateObjectPools(stage);
                     updateSkippableTimer(stage);

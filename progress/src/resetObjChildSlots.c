@@ -20,22 +20,22 @@ static __inline u8 *getVtable(u8 *obj) {
     return *(u8 **) (obj + 0xB8);
 }
 
-void func_802AB0D4(void *arg0) {
-    s32 var_s1;
-    u8 *temp_a1;
-    u8 *var_s0;
+/* Walks the object's child slot array (count at +0x67BC) and, for each live child, clears its flag byte and calls its vtable handler. */ void resetObjChildSlots(void *arg0) {
+    s32 idx;
+    u8 *child;
+    u8 *slotPtr;
 
-    var_s0 = arg0;
-    var_s1 = 0;
-    if (var_s1 < (s32) M2C_FIELD(arg0, u8 *, 0x67BC)) {
+    slotPtr = arg0;
+    idx = 0;
+    if (idx < (s32) M2C_FIELD(arg0, u8 *, 0x67BC)) {
         do {
-            temp_a1 = M2C_FIELD(var_s0, M2C_UNK **, 0x67AC);
-            if (temp_a1 != NULL) {
-                M2C_FIELD(temp_a1, s8 *, 4) = 0;
-                M2C_FIELD(getVtable(temp_a1), void (**)(void *, void *), 0x4C)(M2C_FIELD(getVtable(temp_a1), s16 *, 0x48) + temp_a1 + 8, temp_a1);
+            child = M2C_FIELD(slotPtr, M2C_UNK **, 0x67AC);
+            if (child != NULL) {
+                M2C_FIELD(child, s8 *, 4) = 0;
+                M2C_FIELD(getVtable(child), void (**)(void *, void *), 0x4C)(M2C_FIELD(getVtable(child), s16 *, 0x48) + child + 8, child);
             }
-            var_s1 += 1;
-            var_s0 += 4;
-        } while (var_s1 < (s32) M2C_FIELD(arg0, u8 *, 0x67BC));
+            idx += 1;
+            slotPtr += 4;
+        } while (idx < (s32) M2C_FIELD(arg0, u8 *, 0x67BC));
     }
 }

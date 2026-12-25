@@ -22,7 +22,7 @@ M2C_UNK gfxEndFrame();                            /* extern */
 M2C_UNK updateControllerChannels();                            /* extern */
 s32 isButtonJustPressed(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK loadLevelDs(M2C_UNK);                     /* extern */
-M2C_UNK func_80309CC8(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK fillFramebuffersRgb5(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
 /* Shows a text message centred near the top of the screen, redrawing each frame until player 1 presses Start. */ void showMessageUntilStart(s32 text) {
     s32 textX;
@@ -31,7 +31,7 @@ M2C_UNK func_80309CC8(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
     setTextFontIndex(1);
     updateControllerChannels();
     setTextRgba(0xFF, 0xFF, 0, 0xFF);
-    func_80309CC8(0, 0, 0);
+    fillFramebuffersRgb5(0, 0, 0);
     textX = 0xA0 - (getCurFontTextWidth(text) / 2);
     if (isButtonJustPressed(0, 0x1000) == 0) {
         do {

@@ -1,5 +1,5 @@
 s32 stopMusicSequence();
-u8 func_8030361C();
+u8 setMusicTrackId();
 void updateMusicVolume(s32 *a0, f32 a1);
 void setMusicFadeMode(s32 *a0, f32 a1, f32 a2, s32 a3);
 extern char sMusicTrackTable[];
@@ -24,7 +24,7 @@ extern s32 gCurrentMusicTrack;
     return 2;
   }
   updateMusicVolume(state, *(f32 *)h2);
-  started = func_8030361C(state, sMusicTrackTable[trackId * 12], trackId);
+  started = setMusicTrackId(state, sMusicTrackTable[trackId * 12], trackId);
   if (started != 0)
   {
     gCurrentMusicTrack = *state;

@@ -253,13 +253,13 @@ extern M2C_UNK gFaultMesgQueue;
 extern M2C_UNK gFaultMesgBuf;
 extern u32 gDebugBitWord;
 
-void func_80231584(s32 arg0) {
-    s32 sp1C;
+/* Debug thread that waits for a CPU fault event, records the faulted thread's debug word, then redraws the debug bit grid forever. */ void faultDebugLoop(s32 unusedArg) {
+    s32 faultMsg;
 
-    sp1C = 0;
+    faultMsg = 0;
     osCreateMesgQueue(&gFaultMesgQueue, &gFaultMesgBuf, 1);
     osSetEventMesg(0xC, &gFaultMesgQueue, 0x10);
-    osRecvMesg(&gFaultMesgQueue, &sp1C, 1);
+    osRecvMesg(&gFaultMesgQueue, &faultMsg, 1);
     gDebugBitWord = M2C_FIELD(getFaultedThread(), s32 *, 0x11C);
 loop_1:
     gfxBegin();

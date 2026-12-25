@@ -10,7 +10,7 @@ void setChanEnvId(s32, s32);
 void setObjFloat32AC(void *, f32);
 u8 playMusicTrack(void *, s32, f32);
 void func_8030888C(void *, s32, s32, s32, s32, s32, f32, s32);
-void func_80309CC8(s32, s32, s32);
+void fillFramebuffersRgb5(s32, s32, s32);
 extern Copy7 D_803266B4;
 extern u8 sMusicVolumeLevel;
 typedef struct 
@@ -69,6 +69,6 @@ typedef struct
   ((Rec_func_802B28E4 *) actor)->mEDB4 = 0;
   ((Rec_func_802B28E4 *) actor)->mEDB5 = 0;
   ((Rec_func_802B28E4 *) actor)->mEDB8 = 0.0f;
-  func_80309CC8(0, 0, 0);
+  fillFramebuffersRgb5(0, 0, 0);
   return 1;
 }

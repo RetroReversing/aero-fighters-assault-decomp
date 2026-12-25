@@ -1,6 +1,6 @@
-s32 func_803140D8(void *, s32);
+s32 playEntryMarkAnim(void *, s32);
 
-/* For each active entry, marks it selected (via func_803140D8 with 1) when it is the selected index and the gap to the next entry is over 5.0; otherwise calls func_803140D8 with 0. */ void updateEntryMarks(u8 *base, s32 selIdx) {
+/* For each active entry, marks it selected (via playEntryMarkAnim with 1) when it is the selected index and the gap to the next entry is over 5.0; otherwise calls playEntryMarkAnim with 0. */ void updateEntryMarks(u8 *base, s32 selIdx) {
     s32 idx;
     s32 count;
     s32 prevIdx;
@@ -15,12 +15,12 @@ s32 func_803140D8(void *, s32);
             if (*(f32 *)(entry + 0x484) != 0.0f) {
                 if ((*(f32 *)(base + idx * 4 + 0x480) - *(f32 *)(entry + 0x480)) > 5.0f) {
                     if (idx == selIdx) {
-                        func_803140D8(base, 1);
+                        playEntryMarkAnim(base, 1);
                     } else {
-                        func_803140D8(base, 0);
+                        playEntryMarkAnim(base, 0);
                     }
                 } else {
-                    func_803140D8(base, 0);
+                    playEntryMarkAnim(base, 0);
                 }
                 count = *(s16 *)(base + 0x400);
                 count -= 1;

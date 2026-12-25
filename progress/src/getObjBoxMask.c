@@ -1,5 +1,5 @@
 s32 getWrappedCellNeighbor(u8, s16, s16, s32);
-s32 func_8023288C(s16 *, s16 *, u16 *, f32, f32, f32, f32, f32, f32, f32, s32, f32, f32);
+s32 getBoxEdgeCellSpan(s16 *, s16 *, u16 *, f32, f32, f32, f32, f32, f32, f32, s32, f32, f32);
 /* Builds the object's box (centre at obj+0x30/0x34, half sizes halfW/halfH) and returns the mask of clip flags it leaves visible. */ u16 getObjBoxMask(f32 halfW, f32 halfH, void *obj, f32 scale, f32 bias)
 {
   f32 centerX;
@@ -19,7 +19,7 @@ s32 func_8023288C(s16 *, s16 *, u16 *, f32, f32, f32, f32, f32, f32, f32, s32, f
   half = 0.5f * halfH;
   edges[1] = centerY + half;
   edges[0] = centerY - half;
-  func_8023288C(&tileX, &tileY, &mask, edges[3], edges[2], edges[1], edges[0], bias, scale, 1.0f / scale, 0, 15.0f / halfW, 15.0f / halfH);
+  getBoxEdgeCellSpan(&tileX, &tileY, &mask, edges[3], edges[2], edges[1], edges[0], bias, scale, 1.0f / scale, 0, 15.0f / halfW, 15.0f / halfH);
   if (tileX >= 0)
   {
     mask &= getWrappedCellNeighbor(*(u8 *)((s8 *)obj + 0x48), tileX, tileY, 0);

@@ -18,29 +18,30 @@ struct Spr {
   inline void anim(s16 a, s16 n) { s9C = a; sA6 = n; }
   inline void size(s16 a, s16 n) { w = a; h = n; }
 };
-extern "C" void *func_8031E3DC(void *sprite)
+/* Allocates a 0xF0-byte sprite if none is passed in, then sets it up as a type 0x14 sprite: 32x32 size, brown tint, default animation. Returns it. */
+extern "C" void *initSpriteObject(void *sprite)
 {
   if ((sprite != NULL) || ((sprite = systemHeapMalloc(0xF0)) != NULL))
   {
-    Spr *s = (Spr *)sprite;
+    Spr *spr = (Spr *)sprite;
     initSubObjectBlock(sprite);
-    s->type = 0x14;
-    s->iB4 = 0;
-    s->sE4 = 1;
-    s->sE6 = 0x14;
-    s->fD4 = 12.0f;
-    s->f64 = 12.0f;
-    s->fE0 = 0.41666666f;
-    s->pB8 = &D_8032C6C0;
-    s->anim(0x18D, 0xC);
-    s->size(0x20, 0x20);
-    s->sA4 = 1;
-    s->scale(1.0f,1.0f,1.0f);
-    s->fA0 = 15.0f;
-    s->color(0.5f, 0.4f, 0.3f);
-    s->s8A = 3;
-    s->b74 = 1;
-    s->f8C = 0.5f;
+    spr->type = 0x14;
+    spr->iB4 = 0;
+    spr->sE4 = 1;
+    spr->sE6 = 0x14;
+    spr->fD4 = 12.0f;
+    spr->f64 = 12.0f;
+    spr->fE0 = 0.41666666f;
+    spr->pB8 = &D_8032C6C0;
+    spr->anim(0x18D, 0xC);
+    spr->size(0x20, 0x20);
+    spr->sA4 = 1;
+    spr->scale(1.0f,1.0f,1.0f);
+    spr->fA0 = 15.0f;
+    spr->color(0.5f, 0.4f, 0.3f);
+    spr->s8A = 3;
+    spr->b74 = 1;
+    spr->f8C = 0.5f;
   }
   return sprite;
 }

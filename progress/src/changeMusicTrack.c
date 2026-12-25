@@ -1,4 +1,4 @@
-u8 func_8030361C(s32, u8);
+u8 setMusicTrackId(s32, u8);
 s32 updateMusicVolume(s32, s32);
 s32 setMusicFadeMode(s32, f32, f32, s32);
 extern s32 gCurrentMusicTrack;
@@ -9,7 +9,7 @@ extern s32 gCurrentMusicTrack;
 u8 changeMusicTrack(s32 player, u8 track, s32 volume) {
     u8 changed;
 
-    changed = func_8030361C(player, track);
+    changed = setMusicTrackId(player, track);
     if (changed != 0) {
         gCurrentMusicTrack = track;
         setMusicFadeMode(player, 0.0f, 0.0f, 0);

@@ -21,7 +21,7 @@ extern s32 gCartBootStarted;
 extern s32 D_A4600010;
 extern s32 D_A5000508;
 extern s32 func_802417E0;
-extern s32 func_802482B0;
+extern s32 ddPollSectorTransfer;
 void initCartBoot(void)
 {
   s32 *__base_D_80251690;
@@ -113,7 +113,7 @@ void initCartBoot(void)
   {
     __base_D_80251690 = &gDdDetected;
     *__base_D_80251690 = 1;
-    func_80248260(1, &func_802482B0);
+    func_80248260(1, &ddPollSectorTransfer);
     return;
   }
   *__base_D_80251690 = 0;

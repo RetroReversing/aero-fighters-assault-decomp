@@ -1,6 +1,6 @@
 s32 initBossEntity(void *);
 s32 spawnPresetVehicleParts(void *);
-s32 func_802A05EC(void *);
+s32 initVehicleComponents(void *);
 s32 spawnExtraVehicleParts(void *);
 s32 setSlotPoolEntry(s32, s32, void *);
 void *getAuxSlot(s32, s32);
@@ -20,7 +20,7 @@ s32 setObjectPosition(void *, s32, s32, s32);
     setSlotPoolEntry(*(s32 *)(vehicle + 0x14), 0, vehicle + 0x70);
     spawnPresetVehicleParts(vehicle);
     spawnExtraVehicleParts(vehicle);
-    func_802A05EC(vehicle);
+    initVehicleComponents(vehicle);
     playerCtrl = *(void **)(playerObj + 0x1A0);
     (*(s32 (**)(void *, s32))((s8 *)playerCtrl + 0xB4))(*(s16 *)((s8 *)playerCtrl + 0xB0) + playerObj, 4);
     setObjectPosition(playerObj, 0x457A0000, 0x451C4000, 0x443B8000);

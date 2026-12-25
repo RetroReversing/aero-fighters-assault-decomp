@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern s32 __osFaultedThread;
 
-/* Returns the thread recorded as faulted by the OS exception handler (__osFaultedThread); called from func_80231584. */ s32 getFaultedThread(void) {
+/* Returns the thread recorded as faulted by the OS exception handler (__osFaultedThread); called from faultDebugLoop. */ s32 getFaultedThread(void) {
     return __osFaultedThread;
 }

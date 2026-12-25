@@ -38,6 +38,7 @@ extern f32 D_80340588;
     } \
 }
 
+typedef struct { u8 pad0[0x48]; f32 max; f32 hp; u8 pad50[0x14C0 - 0x50]; u8 flag; } VehHp;
 s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
     f32 sp514;
     s32 sp510;
@@ -277,7 +278,7 @@ s32 func_8029C8A4(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
         break;
     }
     M2C_FIELD(arg0, f32 *, 0x4C) = (f32) (M2C_FIELD(arg0, f32 *, 0x4C) - sp514);
-    if (M2C_FIELD(arg0, f32 *, 0x4C) <= (f32) (((0.5f * M2C_FIELD(arg0, f32 *, 0x48)) != 0.0f) && !(M2C_FIELD(arg0, u8 *, 0x14C0) != 0))) {
+    if (M2C_FIELD(arg0, f32 *, 0x4C) <= (f32) ((((0, 0.5f) * ((VehHp *) arg0)->max) != 0.0f) && !(M2C_FIELD(arg0, u8 *, 0x14C0) != 0))) {
         M2C_FIELD(arg0, u8 *, 0x14C0) = 1U;
         M2C_FIELD(arg0, f32 *, 0x14C4) = sp48C;
     }

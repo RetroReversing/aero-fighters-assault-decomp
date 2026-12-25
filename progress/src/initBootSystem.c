@@ -1,4 +1,4 @@
-s32 func_8020455C();
+s32 initAudioSystem();
 s32 initChanPool();
 s32 timerResetSample();
 s32 initHitQueryBuffers();
@@ -78,7 +78,7 @@ extern char tickActorBursts[];
   initSpritePool();
   initEntryPools();
   initLightPools();
-  func_8020455C();
+  initAudioSystem();
   resetGameMemory();
   gEepromPresent = osEepromProbe(gSiMesgQueue);
   if (gEepromPresent == 0)

@@ -4,24 +4,26 @@ s32 func_80200C28(void *, s32, f32);
 s32 debugPrintf(s32);
 extern void *chanState;
 extern char sMsgAnimApplyLineNotDefined[];
-typedef struct { void *a; void *b; void *c; void *d; s8 e; s8 f; u16 g; } Blk;
-void applyAnimLine(s32 arg0, s32 arg1, f32 arg2)
+typedef struct { void *a; void *b; void *c; void *d; s8 e; s8 f; u16 g; } AnimLineBuf;
+
+/* Applies animation line `line` of the current channel to entity: allocates the per-key work buffers for its keyframe count, then runs the update. Prints a debug message and returns if the line is not defined. */
+void applyAnimLine(s32 entity, s32 line, f32 time)
 {
-  Blk sp;
-  u8 *temp_v0;
-  temp_v0 = ((u8 **) *((s32 *) (((char *) chanState) + 0x3C)))[arg1];
-  if (temp_v0 == NULL)
+  AnimLineBuf buf;
+  u8 *lineDef;
+  lineDef = ((u8 **) *((s32 *) (((char *) chanState) + 0x3C)))[line];
+  if (lineDef == NULL)
   {
     debugPrintf(sMsgAnimApplyLineNotDefined);
     return;
   }
-  sp.a = __builtin_alloca(temp_v0[9] * 16);
-  sp.b = __builtin_alloca(temp_v0[9] * 12);
-  sp.c = __builtin_alloca(temp_v0[9] * 12);
-  sp.d = __builtin_alloca(temp_v0[9]);
-  sp.g = temp_v0[9];
-  sp.e = 0;
-  sp.f = 7;
-  func_80200C28(&sp, arg1, arg2);
-  applyAnimToEntity(arg0, &sp);
+  buf.a = __builtin_alloca(lineDef[9] * 16);
+  buf.b = __builtin_alloca(lineDef[9] * 12);
+  buf.c = __builtin_alloca(lineDef[9] * 12);
+  buf.d = __builtin_alloca(lineDef[9]);
+  buf.g = lineDef[9];
+  buf.e = 0;
+  buf.f = 7;
+  func_80200C28(&buf, line, time);
+  applyAnimToEntity(entity, &buf);
 }

@@ -14,7 +14,7 @@ M2C_UNK updateItemBob(void *);
 M2C_UNK updateHoverState(void *);
 M2C_UNK updateSpinningPart(void *);
 M2C_UNK buildItemMatrix(void *);
-M2C_UNK func_802D9FC8(void *);
+M2C_UNK setItemActiveFlag(void *);
 M2C_UNK maybeStartHoverMode(void *);
 M2C_UNK math_mtx4Identity(void *);
 extern M2C_UNK D_80327B44;
@@ -38,7 +38,7 @@ extern M2C_UNK D_80327B44;
             updateItemBob(item);
             break;
         case 3:
-            func_802D9FC8(item);
+            setItemActiveFlag(item);
             break;
         case 4:
             updateHoverState(item);

@@ -34,7 +34,7 @@ M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 M2C_UNK func_802F9668(void *, M2C_UNK);             /* extern */
 M2C_UNK processScriptById(void *, M2C_UNK);             /* extern */
 M2C_UNK fillTileMap(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_80309CC8(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK fillFramebuffersRgb5(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern M2C_UNK D_803236A4;
 extern M2C_UNK D_803236B0;
 extern M2C_UNK D_803236BC;
@@ -301,6 +301,6 @@ void initCraftObject(u8 *arg0) {
     M2C_FIELD(arg0, f32 *, 0x118) = (f32) D_8033F028;
     M2C_FIELD(arg0, f32 *, 0x11C) = (f32) D_8033F02C;
     M2C_FIELD(arg0, f32 *, 0x120) = (f32) D_8033F030;
-    func_80309CC8(0, 0, 0);
+    fillFramebuffersRgb5(0, 0, 0);
     fillTileMap(0, 0, 0);
 }

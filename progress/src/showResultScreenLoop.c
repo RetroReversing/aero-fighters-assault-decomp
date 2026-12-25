@@ -13,7 +13,7 @@ void math_mtx4Identity(f32 *);
 s32 dumpControllerPakTypes();
 unsigned char getResultScreenEntry(s32);
 s32 updateRumbleTimers(s32);
-s32 func_80309CC8(s32, s32, s32);
+s32 fillFramebuffersRgb5(s32, s32, s32);
 extern f32 D_80340D60;
 extern f32 D_80340D64;
 extern f32 D_80340D68;
@@ -47,7 +47,7 @@ extern s32 drawSlotBasePakWarning;
         setChanRegion(0, -0x3F800000, 0x40800000, -0x3FC00000, 3.0f, 10.0f, D_80340D6C);
         setChanRect(0, 0x10, 0x130, 0x10, 0xE0);
         setChanEnvId(0, 2);
-        func_80309CC8(0, 0, 0);
+        fillFramebuffersRgb5(0, 0, 0);
         setChanCallback(0, 1, &drawSlotBasePakWarning);
         for (;;) {
             gfxBegin();

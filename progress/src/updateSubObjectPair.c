@@ -1,7 +1,7 @@
 s32 func_802E455C(void *, f32, s32);
 s32 func_802E557C(void *, f32, s32);
 s32 updateSubObjectFire(void *, f32, s32);
-s32 func_802E756C(void *, s32);
+s32 releaseObjectResources(void *, s32);
 s32 getVehicleActive(void *);
 s32 isObjField0F4Set(void *);
 s32 getObjByteF9(void *);
@@ -34,7 +34,7 @@ void updateSubObjectPair(u8 *actor)
     }
     if (!(func_802E557C((actor + 0x365C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0))) & 0xFF))
     {
-      func_802E756C((actor + 0x365C), 0);
+      releaseObjectResources((actor + 0x365C), 0);
     }
   }
   if (getVehicleActive((actor + 0x4E3C)) != 0)
@@ -47,7 +47,7 @@ void updateSubObjectPair(u8 *actor)
     }
     if (keepSecondary == 0)
     {
-      func_802E756C((actor + 0x4E3C), 0);
+      releaseObjectResources((actor + 0x4E3C), 0);
     }
   }
 }

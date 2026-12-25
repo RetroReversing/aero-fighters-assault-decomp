@@ -35,7 +35,7 @@ M2C_UNK func_8021C1F0(void *);                      /* extern */
 M2C_UNK func_8021D44C(s32, u16);                    /* extern */
 s32 func_8021D9E0(s32, u16);                        /* extern */
 M2C_UNK func_8022E044(void *);                      /* extern */
-M2C_UNK func_802320B4(void *, u8);                  /* extern */
+M2C_UNK queueTerraTilesForView(void *, u8);                  /* extern */
 extern s32 chanRecords;
 extern void *chanState;
 extern void *gDisplayListPtr;
@@ -164,7 +164,7 @@ void func_80205FA0(s32 arg0) {
             M2C_FIELD(temp_v0_16, s32 *, 4) = 0x0C192078;
         }
         if (M2C_FIELD(temp_s0, u8 *, 0) & 2) {
-            func_802320B4(temp_s0, M2C_FIELD(temp_s0, u8 *, 5));
+            queueTerraTilesForView(temp_s0, M2C_FIELD(temp_s0, u8 *, 5));
             temp_t4 = *(s32 *)(M2C_FIELD(chanState, s32 *, 4) + (M2C_FIELD(temp_s0, u16 *, 4) * 4));
             spA0 = temp_t4;
             if (temp_t4 != NULL) {
