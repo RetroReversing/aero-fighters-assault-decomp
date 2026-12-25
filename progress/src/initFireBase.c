@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void *getAuxSlot(s32, s32);                  /* extern */
 s32 initFireBaseGoliath(void *arg0);                            /* extern */
-s32 func_802B23C8(void *);                      /* extern */
+s32 initBossPodGroup(void *);                      /* extern */
 s32 setSubObjectLink(void *);                      /* extern */
 s32 setFireBaseChanceMode1();                            /* extern */
 s32 setFireBaseChanceMode2();                            /* extern */
@@ -35,7 +35,7 @@ s32 initFireBase(void *stage, s32 auxIdx, s32 arg2, u8 *fireBase) {
     initFireBaseGoliath(stage);
     (*activeFlag) = 0;
     (*(f32 *)((s8 *)stage + 0xEDB0)) = 0.0f;
-    do { func_802B23C8(stage); } while (0);
+    do { initBossPodGroup(stage); } while (0);
     baseVtbl = (*(s32 **)((s8 *)fireBase + 0x1A0));
     (*(s32 (**)(void *, s32))((s8 *)baseVtbl + 0xB4))((*(s16 *)((s8 *)baseVtbl + 0xB0)) + fireBase, 4);
     setObjectPosition(fireBase, 0x452BE000, 0xC52BE000, 0x42C80000);

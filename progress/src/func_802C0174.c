@@ -42,26 +42,27 @@ extern s32 gSlotBase;
 s32 func_802C0174(Boss *self, f32 amount, f32 level, s32 part) {
     f32 damage = 0.0f;
     s32 ret = 0;
+    s32 pad[2];
 
-
-if (level) {}
- if (self->hitId == self->idE0C || self->hitId == self->idE10) {         damage = scaleByLevelGap(self, self->levE20, level, amount); 
-
- } else { 
-if ((part * 0) != 0) goto L3; if ((part * 0) != 0) goto L4;
- if (self->hitId == self->id) { L3:;         damage = scaleByLevelGap(self, self->team, level, amount);
+    if (level) {}
+    if (self->hitId == self->idE0C || self->hitId == self->idE10) {
+        damage = scaleByLevelGap(self, self->levE20, level, amount);
+    } else {
+    L_c3: do { if (ret) while (self->hitId) {} if (ret) break; 
+    if (self->hitId == self->id) {
+    L_arm3: do { if (ret) break; } while (part ? 0 : 0); 
+        damage = scaleByLevelGap(self, self->team, level, amount);
         if (amount != 0.0f) {
             self->b28D = 3;
             self->b291 = 0;
             self->b292 = 1;
             self->b293 = 0;
-        } 
-
- } else { 
- L4:; 
- if (self->hitId == self->idE14) { 
-L5:; 
-         switch (part) {
+        }
+    goto L_end;
+    }
+    if (self->hitId != self->idE14) goto L_c5; } while (part ? 0 : 0);
+    { {
+        switch (part) {
         case 1: case 2: case 3: case 4: {
             void *eff;
             Mtx44 m;
@@ -98,11 +99,14 @@ L5:;
             }
             break;
         }
-        } 
-
- } else { 
- L6:; 
- if (self->hitId == self->idE18) {         switch (part) {
+        }
+ L_arm4e: goto L_end;
+    }
+    {
+ L_c5: 
+    if (self->hitId == self->idE18) {
+ L_arm5: 
+        switch (part) {
         case 1: {
             void *eff;
             Mtx44 m;
@@ -133,17 +137,15 @@ L5:;
             }
             break;
         }
-        } 
-
- } else { 
-
- if (self->hitId == self->idE1C) {         damage = scaleByLevelGap(self, self->team, level, amount);
-     
-
- } 
-
- } } } }
-end:
+        }
+    } else { L_c6:  if (self->hitId == self->idE1C) {
+        damage = scaleByLevelGap(self, self->team, level, amount);
+    }
+    }
+    }
+    }
+    }
+    L_end: 
     self->health -= damage;
     if (self->health <= 0.0f) {
         s32 slot;

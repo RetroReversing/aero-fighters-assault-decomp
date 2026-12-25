@@ -68,7 +68,7 @@ extern u8 gFxPaused;
 extern Vec3 sRandomVecs[];
 }
 
-extern "C" void func_8031E8EC(Trail *obj, s32 camChan) {
+/* Draws one trail as a ribbon of triangles along its points: sizes and colours fade toward the tail, the blink colour replaces the tail near the head, and each segment is oriented to face the camera. */ extern "C" void drawTrailRibbonSegments(Trail *obj, s32 camChan) {
     f32 size;
     s16 i;
     s16 animFrame = 0;

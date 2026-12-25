@@ -152,3 +152,13 @@ s32 func_80295D54(void *arg0, void *arg1, M2C_UNK arg2) {
     fillTileMap(0, 0, 0);
     return 1;
 }
+
+/* The game's virtual table for the stage object (ROM 0x110544) holds this function's address.
+ * The table has to be in this file: as1 gives the switch's `jr` an edge to every label whose address is taken, so with it
+ * the function's entry is one of the targets, which decides what is hoisted across the blocks. */
+typedef struct {
+    s16 delta;
+    s16 index;
+    s32 (*fn)();
+} StageVirtual;
+static StageVirtual sStageVirtuals[] = { { 0, 0, (s32 (*)()) func_80295D54 } };

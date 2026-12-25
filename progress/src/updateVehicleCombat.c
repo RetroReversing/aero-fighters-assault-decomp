@@ -132,7 +132,7 @@ struct Mgr2 {
     f32 calcA(u8 *self) { return calcTargetAspect(self, (u8 *) this + 0x365C); }
     f32 calcB(u8 *self) { return calcTargetAspect(self, (u8 *) this + 0x4E3C); }
 };
-extern "C" s32 func_802E557C(u8 *arg0, f32 arg1, s32 arg2) {
+/* Per-frame update for one vehicle in combat: updates its movement and damage, queues its speech and engine sounds, locks on to targets, applies collision jitter from nearby vehicles, and returns 1 while it is still active. */ extern "C" s32 updateVehicleCombat(u8 *arg0, f32 arg1, s32 arg2) {
     s32 result;
     f32 m0[16];
     f32 m1[16];

@@ -1,6 +1,6 @@
 s32 getStageEntryValue(void *);
 s32 uvSobjGetSeg(s32, f32, f32, f32, f32, f32, f32, s32 *, s32 *, s32 *);
-s32 func_80211DA4(s32, f32, f32, f32, f32, f32, f32, s32 *, s32 *);
+s32 raycastTerrainSegment(s32, f32, f32, f32, f32, f32, f32, s32 *, s32 *);
 s32 querySegmentHits(f32, f32, f32, f32, f32, f32, s32 *, s32 *, s32 *);
 extern u8 sGameMode;
 
@@ -20,7 +20,7 @@ extern u8 sGameMode;
         result = 5;
     }
     if (result == 0 && ((mode = sGameMode) == 7 || *(s32 *)(owner + 0x7168) == 5)) {
-        result = func_80211DA4(world, *(f32 *)(from + 0x30), *(f32 *)(from + 0x34), *(f32 *)(from + 0x38), *(f32 *)(to + 0x30), *(f32 *)(to + 0x34), *(f32 *)(to + 0x38), &sp48, &sp44);
+        result = raycastTerrainSegment(world, *(f32 *)(from + 0x30), *(f32 *)(from + 0x34), *(f32 *)(from + 0x38), *(f32 *)(to + 0x30), *(f32 *)(to + 0x34), *(f32 *)(to + 0x38), &sp48, &sp44);
         if (hitCount > 0) {
             result = 5;
         }

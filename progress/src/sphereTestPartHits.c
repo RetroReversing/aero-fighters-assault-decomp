@@ -30,7 +30,7 @@ extern char sDbNQueriesNameStr12[];
 extern char sDbNQueriesNameStr13[];
 #define ABS(x) (((x) > 0) ? (x) : -(x))
 
-s16 sphereTestPartHits(f32 x, f32 y, f32 z, f32 radius, Mtx4 mtx, Part *part, Uvmd *model) {
+/* Tests a sphere against a part: a box check for flagged parts, then either the part's 6 box faces or the triangles of its display list, recording each hit's position, score and id in the hit arrays. */ s16 sphereTestPartHits(f32 x, f32 y, f32 z, f32 radius, Mtx4 mtx, Part *part, Uvmd *model) {
     Mtx4 inv;
     f32 pos[3];
     s32 i;

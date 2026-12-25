@@ -40,7 +40,7 @@ s32 getObjectSlot(u8 *, M2C_UNK);                   /* extern */
 s32 lockOnTarget(u8 *, M2C_UNK *, M2C_UNK *, f32, f32, s32, s32); /* extern */
 s32 checkObjectContact(u8 *, M2C_UNK *, f32, f32, f32, s32, s32); /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK);     /* extern */
-M2C_UNK func_802D405C(u8 *, void *, s32, f32);            /* extern */
+M2C_UNK updateHomingObj(u8 *, void *, s32, f32);            /* extern */
 s32 startSoundEmitter(u8 *, void *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK updateEmitterMtx(u8 *, void *, M2C_UNK *);     /* extern */
 M2C_UNK setEmitterVolumeIfValid(u8 *, void *, f32);       /* extern */
@@ -160,7 +160,7 @@ u8 func_802D0CD8(u8 *arg0, s32 arg1, f32 arg2) {
     sp337 = 1;
     M2C_FIELD((((Rec_func_802D0CD8_arg0 *) arg0)->m158), M2C_UNK (**)(void *, M2C_UNK *), 0x14)((((Rec_func_802D0CD8_temp_v1 *) (((Rec_func_802D0CD8_arg0 *) arg0)->m158))->m10) + arg0 + 0x80, &sp2B0);
     sp38 = (arg0 + 0x80);
-    func_802D405C(arg0, (arg0 + 0x80), arg1, arg2);
+    updateHomingObj(arg0, (arg0 + 0x80), arg1, arg2);
     M2C_FIELD((((Rec_func_802D0CD8_arg0 *) arg0)->m158), M2C_UNK (**)(void *, M2C_UNK *), 0x14)((((Rec_func_802D0CD8_temp_v1_2 *) (((Rec_func_802D0CD8_arg0 *) arg0)->m158))->m10) + arg0 + 0x80, &sp2F0);
     if ((((Rec_func_802D0CD8_arg0 *) arg0)->m1B0) != 0) {
         math_mtx4Identity(&sp22C);

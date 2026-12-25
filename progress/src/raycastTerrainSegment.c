@@ -38,7 +38,7 @@ extern PoolConfig gPoolConfig;
 extern char sDbNQueriesLabelMsg[];
 extern char sUvTerraGetSegTerraUndefinedMsg[];
 
-s32 func_80211DA4(s32 terraId, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, s32 **outIds, f32 **outScores) {
+/* Casts a segment through a terrain's grid cells, testing each cell's surface triangles, and records the hit ids and distances (0 to 1 along the segment) in the global hit arrays; returns the hit count. */ s32 raycastTerrainSegment(s32 terraId, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, s32 **outIds, f32 **outScores) {
     Terra *terra;
     TerraCell *cell;
     SurfMesh *mesh;

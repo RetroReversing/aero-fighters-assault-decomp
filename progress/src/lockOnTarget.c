@@ -1,4 +1,4 @@
-s32 func_80211DA4(s32, s32, s32, s32, f32, f32, f32, s32 *, s32 *);
+s32 raycastTerrainSegment(s32, s32, s32, s32, f32, f32, f32, s32 *, s32 *);
 short uvSobjGetSeg(s32, s32, s32, s32, f32, f32, f32, s32 *, s32 *, s32 *);
 s32 querySegmentHits(f32, f32, s32, s32, f32, f32, s32 *, s32 *, s32 *);
 s32 uvDobjSetFlags(s32, s32);
@@ -57,7 +57,7 @@ extern u8 sGameMode;
         } else {
             u8 gameMode = sGameMode;
             if ((target == 0) && ((gameMode == 7) || (*(s32 *)((u8 *)state + 0x7168) == 5))) {
-                target = func_80211DA4(curTarget, *(s32 *)((u8 *)srcActor + 0x30), *(s32 *)((u8 *)srcActor + 0x34), *(s32 *)((u8 *)srcActor + 0x38),
+                target = raycastTerrainSegment(curTarget, *(s32 *)((u8 *)srcActor + 0x30), *(s32 *)((u8 *)srcActor + 0x34), *(s32 *)((u8 *)srcActor + 0x38),
                                      *(f32 *)((u8 *)srcPos + 0x30), *(f32 *)((u8 *)srcPos + 0x34), *(f32 *)((u8 *)srcPos + 0x38),
                                      &hitInfo0, &hitInfo1);
             }

@@ -22,7 +22,7 @@ typedef struct {
 extern "C" void setObjFloat32AC(void *, f32);
 extern "C" void accumulateFadeTimer(f32);
 extern "C" u8 getVehicleActive(void *);
-extern "C" void func_802B23C8(Boss *);
+extern "C" void initBossPodGroup(Boss *);
 extern "C" void updateSlideEndState(Boss *, f32);
 extern "C" void advanceSlideTimer(Boss *, f32);
 extern "C" f32 D_80341220;
@@ -33,7 +33,7 @@ extern "C" s32 updateBossSequence(Boss *self, f32 arg1, f32 dt) {
         if (self->timer >= 30.0f) {
             self->count++;
             self->timer = 0.0f;
-            func_802B23C8(self);
+            initBossPodGroup(self);
             if (self->count == 6) {
                 self->started = 1;
             }

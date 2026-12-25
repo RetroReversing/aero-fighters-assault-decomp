@@ -1,5 +1,5 @@
 s32 updateVehicleBounds(void *, f32, s32);
-s32 func_802E557C(void *, f32, s32);
+s32 updateVehicleCombat(void *, f32, s32);
 s32 updateSubObjectFire(void *, f32, s32);
 s32 releaseObjectResources(void *, s32);
 s32 getVehicleActive(void *);
@@ -32,7 +32,7 @@ void updateSubObjectPair(u8 *actor)
       gSubCycleStarted = 0;
       gSubCycleDone = 0;
     }
-    if (!(func_802E557C((actor + 0x365C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0))) & 0xFF))
+    if (!(updateVehicleCombat((actor + 0x365C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0))) & 0xFF))
     {
       releaseObjectResources((actor + 0x365C), 0);
     }
@@ -43,7 +43,7 @@ void updateSubObjectPair(u8 *actor)
     if ((*(s32 *)((s8 *)actor + 0x65B4)) != 0xD)
     {
       updateVehicleBounds((actor + 0x4E3C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0)));
-      keepSecondary = func_802E557C((actor + 0x4E3C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0))) & 0xFF;
+      keepSecondary = updateVehicleCombat((actor + 0x4E3C), (*(f32 *)((s8 *)actor + 0x32A8)), (*(s32 *)((s8 *)actor + 0x32B0))) & 0xFF;
     }
     if (keepSecondary == 0)
     {
