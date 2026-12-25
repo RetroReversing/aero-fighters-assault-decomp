@@ -27,10 +27,10 @@ void debugPrintf(char *, ...);
 s32 vec3Normalize(LightVec *out, LightVec *v);
 void computeActiveRecordCentroid(void);
 
-void func_80228950(s32 lightId, ...) {
+/* Applies a zero-terminated list of (type, value) light property tokens to a light: active flag, direction, or color. */ void setLightProps(s32 lightId, ...) {
     Light *light;
     va_list ap;
-    s32 prop;
+    s32 propType;
     s32 active;
 
     if (lightId < 0 || lightId > gLightPoolCapacity) {
@@ -40,8 +40,8 @@ void func_80228950(s32 lightId, ...) {
     light = &gLightPool[lightId];
     va_start(ap, lightId);
     while (1) {
-        prop = va_arg_word(ap, s32);
-        switch (prop) {
+        propType = va_arg_word(ap, s32);
+        switch (propType) {
         case 0:
             return;
         case 1:
@@ -71,7 +71,7 @@ void func_80228950(s32 lightId, ...) {
             computeActiveRecordCentroid();
             break;
         default:
-            debugPrintf(sLightPropsUnknownTokenFmt, prop);
+            debugPrintf(sLightPropsUnknownTokenFmt, propType);
             break;
         }
     }

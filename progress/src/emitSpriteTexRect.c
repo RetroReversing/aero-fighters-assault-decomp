@@ -485,8 +485,8 @@ static s32 scissor_ymax;
 static s32 scissor_xmin;
 static s32 scissor_ymin;
 static int *prev_bmbuf = 0;
-static void
-func_8023A7B4 (Gfx **glp, Sprite *s, Bitmap *b,
+/* Clips a sprite's texture rectangle to the scissor box, emits the RDP texture load and texture-rectangle commands for its bitmap format, and advances the display-list pointer. */ static void
+emitSpriteTexRect (Gfx **glp, Sprite *s, Bitmap *b,
      s32 x, s32 y, s32 xx, s32 yy, s32 fs, s32 ft, s32 sx, s32 sy)
 {
     s32 rs, rt;
@@ -788,7 +788,7 @@ spDraw ( Sprite *s )
      if( (s->attr & 0x00000020) && (s->bmfmt != 1) )
   tx2--;
      if( b->buf != 0 )
-  func_8023A7B4 ( &gl, s, b, tx, ty, tx2, ty2, fs, ft, isx, isy);
+  emitSpriteTexRect ( &gl, s, b, tx, ty, tx2, ty2, fs, ft, isx, isy);
      x += b->width;
      ex += s->expx;
  }

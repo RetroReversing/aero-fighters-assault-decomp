@@ -33,7 +33,7 @@ M2C_UNK func_802B5064(void *, f32);                 /* extern */
 M2C_UNK func_802B5A88(void *, f32, f32);            /* extern */
 M2C_UNK func_802B6664(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_802B76F4(void *, f32);                 /* extern */
-void func_802B7B80(void *, s32, s32);            /* extern */
+void drawHudStatus(void *, s32, s32);            /* extern */
 M2C_UNK drawTargetMarkers(void *, M2C_UNK *);           /* extern */
 M2C_UNK drawRadarContacts(void *, s32);                 /* extern */
 M2C_UNK mtxRotateAxis(M2C_UNK *, f32, M2C_UNK); /* extern */
@@ -74,7 +74,7 @@ M2C_UNK math_mtx4Identity(M2C_UNK *);               /* extern */
         func_802B5064(hud, getVehicleHeading(M2C_FIELD(hud, M2C_UNK **, 4)));
         func_802B6664(hud, targetMtx);
         do { screenX = readSubObjField18C(M2C_FIELD(hud, M2C_UNK **, 4)); } while (0);
-        func_802B7B80(hud, screenX, getObjSubField18C(M2C_FIELD(hud, M2C_UNK **, 4)));
+        drawHudStatus(hud, screenX, getObjSubField18C(M2C_FIELD(hud, M2C_UNK **, 4)));
         targetValue = M2C_FIELD(M2C_FIELD(M2C_FIELD(hud, u8 **, 4), u8 **, 0x1A0), f32 (**)(void *, void *), 0x7C)(M2C_FIELD(hud, u8 **, 4) + M2C_FIELD(M2C_FIELD(M2C_FIELD(hud, u8 **, 4), u8 **, 0x1A0), s16 *, 0x78), M2C_FIELD(M2C_FIELD(hud, u8 **, 4), u8 **, 0x1A0));
         func_802B5A88(hud, targetValue, getVehicleRoll(M2C_FIELD(hud, M2C_UNK **, 4)));
         func_802B76F4(hud, updateTargetLink(M2C_FIELD(hud, M2C_UNK **, 4)) * 2);

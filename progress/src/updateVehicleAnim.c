@@ -41,7 +41,7 @@ void updateEffectRamp(void *);
 f32 updateTargetLinkAlt(void *);
 void math_mtx4Identity(void *);
 
-void func_802DE578(Veh *this, void *arg1, f32 arg2, f32 arg3) {
+/* Updates a vehicle's animated parts for one frame: drives its wheel, tilt and steering lines from speed and steer input, then writes the part matrices and the model's transform. */ void updateVehicleAnim(Veh *this, void *baseMtx, f32 arg2, f32 steer) {
     Mtx4 m;
     f32 A[1];
     f32 pad158;
@@ -79,10 +79,10 @@ void func_802DE578(Veh *this, void *arg1, f32 arg2, f32 arg3) {
 
     dt = getVehicleFrameTime(gVehicleManager);
     mode = sGameMode;
-    mtxCopy(m, arg1);
+    mtxCopy(m, baseMtx);
     v154 = getObjFloat10(this->sub1A4);
     if (v154 == 0.0f) {
-        mtxCopy(m, arg1);
+        mtxCopy(m, baseMtx);
         getEntityPartMatrix(this->w4, 0, m);
     } else {
         alt = (updateTargetLinkAlt(this) - 1.0f) * 0.03f;
@@ -195,7 +195,7 @@ if (1) {}
                 applyAnimLine(this->w4, this->w2A0, a);
             }
             two = 2.0f;
-            t = 1.0f - (arg3 + 1.0f) * 0.5f;
+            t = 1.0f - (steer + 1.0f) * 0.5f;
             if (arg2 > 0.0f) d = arg2;
             else d = -arg2;
             t += d / two;
@@ -339,7 +339,7 @@ if (1) {}
     this->b454 = 1;
     if (this->w18 == 0x11) {
         ang = gVehicleManager->f32A8 * -2.0f;
-        mtxCopy(m2, arg1);
+        mtxCopy(m2, baseMtx);
         mtxRotateAxis(m2, -0.174533f, 'x');
         getEntityPartMatrix(this->w4, 0, m2);
         uvDobjGetPosm(this->w4, 1, m2);

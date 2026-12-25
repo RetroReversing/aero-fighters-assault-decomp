@@ -36,7 +36,7 @@ extern u8 gCoinCount;
 extern u8 sGameMode;
 #define WIDE() (sGameMode == 0xC ? 1 : 0)
 
-void func_802B7B80(Hud *arg0, s32 arg1, s32 arg2) {
+/* Draws the player's HUD status panel: the health/fuel gauge bar, the pip row, the optional count meter, phase gauges, and coin and score text when enabled. */ void drawHudStatus(Hud *hud, s32 arg1, s32 pipCount) {
     f32 max;
     f32 cur;
     f32 frac;
@@ -61,18 +61,18 @@ void func_802B7B80(Hud *arg0, s32 arg1, s32 arg2) {
     char text[0x2C];
 
 
-    if (arg0->flags & 2) {
+    if (hud->flags & 2) {
         uvGfxStatePush();
         math_mtx4Ortho(&spC8, 16.0f, 304.0f, 16.0f, 224.0f);
         uploadModelMtx(&spC8);
         uvGfxStateClearFlags(0x400000);
         uvGfxStateSetFlags(0x800000);
-        mtxCopy(&sp174, arg0->world + 0x7174);
+        mtxCopy(&sp174, hud->world + 0x7174);
         math_mtx4Identity(&sp134);
         sp134.m[0][0] = sp174.m[0][0];
         addMatrixCmd(&sp134, 1);
-        max = getStatMax(arg0->obj);
-        cur = getStatCurrent(arg0->obj);
+        max = getStatMax(hud->obj);
+        cur = getStatCurrent(hud->obj);
         frac = cur / max;
         if (frac < 0.0f) {
             frac = 0.0f;
@@ -82,7 +82,7 @@ void func_802B7B80(Hud *arg0, s32 arg1, s32 arg2) {
         if ((frac <= 0.02f) && (cur > 0.0f)) {
             frac = 0.02f;
         }
-        if (getObjectSlot(arg0->world, 1) == arg0->obj) {
+        if (getObjectSlot(hud->world, 1) == hud->obj) {
             if (sGameMode == 0xC) {
                 yoff = 0.0f;
             } else {
@@ -129,7 +129,7 @@ void func_802B7B80(Hud *arg0, s32 arg1, s32 arg2) {
         spA8 = D_80326850;
         gfxSetRenderMode(0x8A);
         for (i = 0; i < 2; i++) {
-            if (i < arg2) {
+            if (i < pipCount) {
  n = 0xFF;
  } else {
  n = 0;
@@ -153,7 +153,7 @@ void func_802B7B80(Hud *arg0, s32 arg1, s32 arg2) {
             geomVtxRecAppend(x0, spA8.v[i] - yoff, 0, 0, 0x2A0, 0, n, 0, 0x64);
             uvVtxEndPoly();
         }
-        if (arg0->flags & 0x800) {
+        if (hud->flags & 0x800) {
             if (arg1 > 10) {
                 arg1 = 10;
             }
@@ -170,7 +170,7 @@ void func_802B7B80(Hud *arg0, s32 arg1, s32 arg2) {
                 x0 = 0x1C;
             }
             sp120 = x0 + 8;
-            if (getObjectSlot(arg0->world, 1) == arg0->obj) {
+            if (getObjectSlot(hud->world, 1) == hud->obj) {
                 if (sGameMode == 0xC) {
                     yoff = 10.0f;
                 } else {
@@ -207,7 +207,7 @@ void func_802B7B80(Hud *arg0, s32 arg1, s32 arg2) {
             }
             do { } while (0);
         }
-        obj = arg0->obj;
+        obj = hud->obj;
         yoff = getPhaseProgress(obj + 0x1204);
         if (sGameMode == 0xC) {
             wide = 1;
@@ -217,11 +217,11 @@ void func_802B7B80(Hud *arg0, s32 arg1, s32 arg2) {
         if (wide) {
             x0 = 0x189;
         } else {
-            uvSprtDraw(arg0->spriteB);
+            uvSprtDraw(hud->spriteB);
             x0 = 0xED;
         }
-        func_802B8708(arg0, yoff, x0, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, 0.39215687f, 0.0f, 0.0f, 0.0f, 0.39215687f, 3);
-        obj = arg0->obj;
+        func_802B8708(hud, yoff, x0, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, 0.39215687f, 0.0f, 0.0f, 0.0f, 0.39215687f, 3);
+        obj = hud->obj;
         yoff = getPhaseProgress(obj + 0x1070);
         if (sGameMode == 0xC) {
             wide = 1;
@@ -231,17 +231,17 @@ void func_802B7B80(Hud *arg0, s32 arg1, s32 arg2) {
         if (wide) {
             x0 = 0xF0;
         } else {
-            uvSprtDraw(arg0->spriteA);
+            uvSprtDraw(hud->spriteA);
             x0 = 0x4E;
         }
-        func_802B8708(arg0, yoff, x0, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, 0.39215687f, 0.0f, 0.0f, 0.0f, 0.39215687f, 3);
-        if (arg0->flags & 0x4000) {
+        func_802B8708(hud, yoff, x0, 0x54, 5, 0x50, 0.0f, 1.0f, 0.0f, 0.39215687f, 0.0f, 0.0f, 0.0f, 0.39215687f, 3);
+        if (hud->flags & 0x4000) {
             coins = gCoinCount;
  formatText(text, D_80326858, coins);
             setTextRgba(0, 0xFF, 0, 0x64);
             setTextFontIndex(7);
             drawTextAt(0x16, 0x45, text);
-            coins = getResultScore(arg0->world, 1);
+            coins = getResultScore(hud->world, 1);
             formatText(text, D_80326860, coins);
             setTextRgba(0xFF, 0xFF, 0xFF, 0x64);
             setTextFontIndex(4);

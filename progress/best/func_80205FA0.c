@@ -31,7 +31,7 @@ void setGfxWindowScissor(s32); /* matched callee */
 void sortPendingEntries(void); /* matched callee */
 void uploadModelMtx(s32); /* matched callee */
 M2C_UNK func_8021BE28(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8021C1F0(void *);                      /* extern */
+M2C_UNK drawCameraEntities(void *);                      /* extern */
 M2C_UNK func_8021D44C(s32, u16);                    /* extern */
 s32 func_8021D9E0(s32, u16);                        /* extern */
 M2C_UNK func_8022E044(void *);                      /* extern */
@@ -232,7 +232,7 @@ void func_80205FA0(s32 arg0) {
         }
         func_8021BE28(temp_s0, 1);
         drawSpritePool();
-        func_8021C1F0(temp_s0);
+        drawCameraEntities(temp_s0);
         resetRdpDisplayState();
         temp_v0_17 = M2C_FIELD(temp_s0, M2C_UNK (**)(), 0x2D4);
         if (temp_v0_17 != NULL) {
