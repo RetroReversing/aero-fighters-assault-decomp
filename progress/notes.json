@@ -12257,14 +12257,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
  },
  {
-  "function": "clipSegmentToCellBox",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; I did not compile. The inherited best (score 11242) and the candidate are clip/interpolation code with about 250 instructions. The candidate reads locals before assignment (__repair_var_fs1_2 in the early return, __repair_var_fs0_1 in a compare, __repair_temp_fv0_2_arg7 in an else branch), so it is not a valid C reference and should be rewritten from the assembly rather than tuned. Next step: derive a fresh clip routine from the target's first 40 instructions (argument loads a0..a3 and stack args at 0x78/0x7C), with every local initialised before use, then compile the early-return branch alone.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796657206.4224792,
-  "score_before": 11242,
-  "score_after": 11242
- },
- {
   "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile. This is a printf-style formatter (format parsing with width/precision/flags, then func_80230164 for integer conversions, func_802304A0 for %f, and a %s copy loop). The m2c draft has goto-based control flow, a sp[256] buffer and several uninitialised-looking locals (sp74/sp78/sp7C read before assignment), so it does not compile as a reference. Next step: rewrite from the target's first 60 instructions with a structured while loop over the format string, initialise sp74/sp78/sp7C to 0, and check the va_list handling (arg3 address, 8-byte-aligned f64 read) before tuning registers.",
   "by": "api-claude-haiku-5-5-20",
@@ -31777,14 +31769,6 @@
   "score_after": 5777
  },
  {
-  "function": "clipSegmentToCellBox",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match this session. The inherited candidate (rev 5367fa757c9098ecd028) is unreliable: it is full of __repair_* artifacts and reads locals before assignment (e.g. __repair_var_fs1_2, __repair_var_fs0_1, __repair_temp_fv0_2_arg7), and it compares arg7 with itself. Next step: discard it and write a clean C version from get_assembly, using the saved best (rev with score 6175) only as a reference for the clip/interpolation structure: the function loads 6 f32 values through pointer args, does a divide by (arg7 - *arg3), clamps against arg6/arg8/arg9, then stores back through all six pointers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796794340.725226,
-  "score_before": 6175,
-  "score_after": 6175
- },
- {
   "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. The machine draft (rev 64d664bd88e13468b6ab) is goto-heavy with uninitialised locals and undefined helper names; it is a printf-style formatter (parses flags/width/precision, calls func_80230164 for integer conversions, func_802304A0 for %f, %s copy loop, then func_8021E87C to emit). Next step: rewrite cleanly from get_assembly as a structured while loop over the format string with a 256-byte buffer, keeping the same counters (s0 = index, s2 = state flag) and checking the va_list handling (s1 advances by 4 for word args and by 8 for %f).",
   "by": "api-claude-haiku-5-5-20",
@@ -41132,14 +41116,6 @@
   "created_at": 1796819223.7512891,
   "score_before": 5777,
   "score_after": 5777
- },
- {
-  "function": "clipSegmentToCellBox",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). The inherited candidate reads locals before assignment (__repair_var_fs1_2, __repair_var_fs0_1, __repair_temp_fv0_2_arg7) and compares arg7 with itself, so it is not a valid C baseline. Next step: discard it and write a clean clip/interpolation version from the assembly: one local per float temp, parameters renamed to their real roles, and the four-way clamp branches (lo/hi against arg6/arg8/arg9) written as if/else chains. Judge the frame size first, then register order.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796819232.8918111,
-  "score_before": 6175,
-  "score_after": 6175
  },
  {
   "function": "drawTextFormatted",
@@ -52880,14 +52856,6 @@
   "score_after": 5777
  },
  {
-  "function": "clipSegmentToCellBox",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). The inherited candidate is unusable: __repair_* artifacts, locals read before assignment, arg7 compared with itself. Next step: discard it and write a clean clip/interpolation version from the target asm, one local per float temp, then compile once and read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796847929.117007,
-  "score_before": 6175,
-  "score_after": 6175
- },
- {
   "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). Same printf-style formatter as func_8023072C (format parsing, func_80230164 for integer conversions, func_802304A0 for %f, %s copy loop, then func_8021E87C to emit). The draft is goto-heavy with uninitialised reads. Next step: write one clean version (shared with func_8023072C) using a plain state machine, fix arg types (arg0 as char* output buffer), compile once, and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -58022,15 +57990,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
  },
  {
-  "function": "clipSegmentToCellBox",
-  "text": "Wrote a clean rewrite (one local per load, ternary-style clamps) from the inherited candidate's logic and compiled it once: revision 291618a96e5618836c19, score 24153. It is a stub (99 of 252 insns): I dropped the second clamp/division block (c.eq.s on t0==v0 branch, the (arg8 - temp)/temp_fv0_2 updates, and the sp4C/sp48 correction branches). The target has a 0x68 frame with sdc1 of $f20/$f22/$f24/$f26 at 0x8..0x20, and its first loads are lwc1 $f4,($a3), lwc1 $f0,($a2), lwc1 $f24,($a1), lwc1 $f16,($a0), with *arg4 read from 0x78($sp) (stack arg). Inherited candidate (saved best 6175) has __repair_* artifacts and reads uninitialised locals, so it is not a valid base; the rewrite needs the full control flow rebuilt from the assembly. Next step: rebuild the complete function from the target asm (the f32 clip of 6 values by arg6..arg9, division s0=d1/d0, then the two correction branches that store sp4C/sp48 to arg2/arg5), with the 4 callee-saved float locals, and compile once to read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796862607.335284,
-  "score_before": 6406,
-  "score_after": 6406,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
- },
- {
   "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget), no compile. Inherited m2c draft is a goto-heavy printf-style formatter with uninitialised reads (sp74, var_a2 etc.) and undefined helper types. Same family as func_8023072C (which holds the best attempt so far, 13793). Structure: parse '%', flags '-' and '0', width digits (func_80230AF4 = atoi-like on &sp88), precision after '.', then conversions x/d/b (func_80230164 with base 16/10/2), f (func_802304A0 with f64 from varargs, 8-byte aligned), s (strcpy-like copy into spF0 at spE4), then func_8021E87C emits spF0. Varargs are read via arg3 address (&arg3, 4-byte-aligned bumps). Next step: write one clean version shared with func_8023072C (a plain while loop over format chars with a state var instead of goto), then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -62358,14 +62317,6 @@
   "score_after": 5777
  },
  {
-  "function": "clipSegmentToCellBox",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile was run. The inherited candidate is unusable (__repair_* artifacts, locals read before assignment, arg7 compared with itself, arg3_in/arg1_in zeroed after copy). Next step: discard it and write a clean clip/interpolation function from the target asm: one local per float temp, parameters in the original order, then compile once and read the first mismatch (frame 0x68 with sdc1 of $f20/$f22/$f24 etc.).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796874733.033948,
-  "score_before": 6175,
-  "score_after": 6175
- },
- {
   "function": "drawTextFormatted",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; no compile was run. Same printf-style formatter family as func_8023072C (format parse, '-'/'0' flags, width via func_80230AF4, precision copy loop, func_80230164 integer conversions, func_802304A0 for %f, %s copy, then func_8021E87C to emit). Inherited draft is goto-heavy with uninitialised reads (sp74, var_a2, temp) and has __repair_ style wrappers. Note its output buffer is spF0[0x50] instead of sp[256]. Next step: write one clean version shared with func_8023072C, first getting the frame size right (target frame vs local buffers), then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -65540,14 +65491,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:53f067a4360467958e286cc0f93f4098cc9d8f918a039bbb168d6fa34217214b"
  },
  {
-  "function": "clipSegmentToCellBox",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: the inherited candidate is unusable (__repair_* artifacts, locals read before assignment, arg7 compared with itself, arg3_in/arg1_in zeroed after copy). Session budget nearly used. Next step: discard it and write a clean clip/interpolation function from the target asm, one local per float temp, compile once, then read the first mismatch.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796956612.575477,
-  "score_before": 6175,
-  "score_after": 6175
- },
- {
   "function": "drawShinyTitle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session budget nearly used. The current draft does not compile (undefined D_803240E0 and D_8033FD78 in the draft; declare them as s32 and f64). Per earlier handoffs, the target frame is 0xC0 and saves f20-f30 (sdc1 fs0-fs5); the saved 8196 draft is the best so far. Next step: start from the saved 8196 draft, fix the frame to 0xC0 (add the missing 0x20 of saves/locals), then compile once and read the first mismatch.",
   "by": "api-claude-haiku-5-5-20",
@@ -65794,15 +65737,6 @@
   "created_at": 1796957737.974459,
   "score_before": 3120,
   "score_after": 3120
- },
- {
-  "function": "clipSegmentToCellBox",
-  "text": "Not matched. Tried a clean rewrite of the m2c draft (f32 params arg0..arg9, one local per float temp): score 18779, worse than saved best 6172. Target frame is 0x68 with sdc1 of $f26/$f24/$f22/$f20 at 0x20/0x18/0x10/0x8 (four saved double regs), and the target loads *arg2, *arg1, *arg0, *arg3, *arg4, *arg5 in a different order than the draft (arg2 into $f24 first, then arg1, arg0). The draft uses only 0x60 frame, so the saved-register set is wrong: the early callee-saved pressure needs more live float temps (about 6 values kept across the clipping branches). The inherited saved best has __repair_* artifacts and is not a valid C basis. Next step: start from the m2c draft, keep sp4C/sp48/sp3C/sp40/sp44 as locals in the order the target spills them (sp30 at 0x30, sp2C at 0x2C, sp34 at 0x34, sp38 at 0x38, sp3C at 0x3C, sp40 at 0x40, sp44 at 0x44, sp48 at 0x48), and make the four stored result floats (var_fs0..var_fs3, sp48) so that the frame grows to 0x68 before attempting branch-level tuning.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796957780.116483,
-  "score_before": 6406,
-  "score_after": 6406,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
  },
  {
   "function": "drawPauseMenu",
@@ -66103,14 +66037,6 @@
   "created_at": 1796958752.213661,
   "score_before": 7636,
   "score_after": 7636
- },
- {
-  "function": "clipSegmentToCellBox",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (capacity nearly used). Inherited candidate is unusable (__repair_* artifacts, locals used before assignment, arg params zeroed). Saved best 6172 from earlier agents; a clean rewrite scored 18779 (worse). Next step: write a clean clip/interpolation function from get_assembly, one local per float temp, frame 0x68 with saved doubles $f20-$f26 at 0x8-0x20, load order *arg2, *arg1, *arg0, *arg3, *arg4, *arg5 as in the target; compile once and read the diff.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796958813.7595022,
-  "score_before": 6172,
-  "score_after": 6172
  },
  {
   "function": "initSelectScreenObjects",
@@ -86743,15 +86669,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
  },
  {
-  "function": "clipSegmentToCellBox",
-  "text": "Not matched; session capacity nearly used, so releasing unworked-beyond-one-compile. Inherited candidate (cee24f45da5325879a36, score 6172) is still full of __repair_* artifacts and wrong frame: candidate frame 0x98 vs target 0x68. Target saves sdc1 $f26 @0x20, $f24 @0x18 (and $f22/$f20/$f30 style pairs), loads *arg2 via $f0 and *arg1 via $f24 first, *arg0 into $f16. Next step: write a clean version with only the real locals (no repair temps, no reassigned parameters), use 4 double-width saved FP locals so the frame reaches 0x68, then reorder the arg loads to match target line 1-8.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797079460.2024179,
-  "score_before": 6406,
-  "score_after": 6172,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
- },
- {
   "function": "drawTextFormatted",
   "text": "Not matched. Printf-style formatter (frame 0x140, varargs spilled at 0x140..0x14C, s1 = sp+0x14C). Inherited m2c-based candidate (saved best 8712) has broken control flow (goto into nested blocks, undefined vars) and a 0x238 frame (big sp[256] array plus spF0 buffer); the target keeps the local buffers within 0xE4..0x13F. Next step: a clean rewrite with the output buffer spF0[0x50] and digit buffer sp88 as the only arrays (no sp[256]), varargs pointer var_s1 = &arg3 with sp74 as spill-only, then fix register allocation. Not attempted in this session due to capacity.",
   "by": "api-claude-haiku-5-5-20",
@@ -101321,15 +101238,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
  },
  {
-  "function": "clipSegmentToCellBox",
-  "text": "Compiled once: clean stub scored 23252 (87 of 252 target insns), worse than saved best 6125, so the saved best is the start. Diff shows the target frame is 0x68 with callee-saved sdc1 $f20/$f22/$f24/$f26 at 0x8..0x20; my stub frame was 0x40 and had no saves. Stack args: 0x78 = a4 pointer, 0x7C = a5 pointer, 0x80..0x8C = f32 a6..a9. Loads: *a0 -> ft4, *a1 -> fs2, *a2 -> fv0, *a3 -> fs3, *a4 -> fs1, *a5 -> fv1, all spilled to 0x2C..0x48. Structure is a 252-insn clip/interpolation with a div.s slope when p3 != p0, and a straight-clamp branch when equal. Next step: write the whole control flow from get_assembly lines 0-284 with every branch (bc1f/bc1fl/bc1t) as its own if-chain, keep one f32 local per spilled float, then compile once and read the stack rows first.",
-  "by": "claude-haiku-61",
-  "created_at": 1797282951.105001,
-  "score_before": 6172,
-  "score_after": 6172,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
- },
- {
   "function": "drawTextFormatted",
   "text": "Not matched. My clean rewrite this session was a stub (15 of 253 target insns, score 24907), worse than saved best 7963, so the saved best stays. Target: printf-style formatter, frame 0x140, varargs spilled at 0x140..0x14C, s1 = sp+0x14C, outLen at sp+0xE4, output buffer at sp+0xF0, digit buffer around sp+0x88. Next step: write the full loop (flag, width, precision, length-modifier, conversion dispatch via func_80230164/func_802304A0/func_80230AF4/func_8021E87C) starting from the saved best, not from a stub.",
   "by": "claude-haiku-61",
@@ -109215,15 +109123,6 @@
   "score_after": 4846
  },
  {
-  "function": "clipSegmentToCellBox",
-  "text": "Not matched. My clean rewrite (clip with slope, 6 f32 loads, chained clamps) compiled to 73 insns vs target 252, score 21221, worse than saved best 6125. The target is a large clip/interpolation routine with heavy branching, callee-saved fs/f20..f26 spills (frame 0x68, sdc1 at 0x8..0x20), and stack args 0x78=a4 ptr, 0x7C=a5 ptr, 0x80..0x8C=f32 a6..a9. The inherited candidate has undeclared __repair_* names and uninitialised uses, so it is not a usable base. Next step: split the 252-insn body into labelled branch blocks using get_assembly pages of 40 lines, write the full control flow before any register tuning.\nclean rewrite of the clip/interpolation logic as a stub\nscored 21221 (73 of 252 insns); worse than saved best 6125",
-  "by": "claude-haiku-61",
-  "created_at": 1797389297.22613,
-  "score_before": 6172,
-  "score_after": 6172,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
- },
- {
   "function": "updateCutsceneStep",
   "text": "Not matched. Best rechecked candidate this claim: 126 (rev 78153c56d0af1f0c4329), a cleaned-up C rewrite of the m2c draft (switch on s16 at arg0+0x78, cases 1/2/4/5, final f32 add to +0x74). Remaining diffs: stack-slot operands are off. Target keeps sp34 at 0x34 and the sp38[15] array at 0x38 in an 0x88 frame; ours puts sp34 at 0x30 and the array at 0x48. Adding an s32 pad before sp34 gave 132 with a 0x90 frame, so padding alone does not work. try_local_repairs(spill_normalization, stack_padding) had no applicable repairs. Register diffs (mtc1/lwc1 order around the 120.0f add and the 29.0f compare) likely follow from the frame fix. Next step: find a local arrangement that puts the 15-word array at 0x38 and sp34 at 0x34 in an 0x88 frame, e.g. sp34 as s32 and the array as s32 sp38[16], then recheck.",
   "by": "claude-haiku-61",
@@ -113934,15 +113833,6 @@
   "score_before": 5781,
   "score_after": 5781,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:a1b02a08f4f08d215867f521f9cbbf1496f4c778995c0ed3e055ca9c0ad165d6"
- },
- {
-  "function": "clipSegmentToCellBox",
-  "text": "claude-haiku-61: released at session effort limit, not matched. Cannot get closer in this session: the stub I compiled (rev 20ab67938430ba258917, 23123, 41 of 252 insns) has no loops or branch structure, and rebuilding the 252-insn clip/interpolation body is more work than this session's budget allows. Target frame 0x68 with sdc1 f26/f24/f22/f20 at 0x20/0x18/0x10/0x8; stack args 0x78=a4 ptr, 0x7c=a5 ptr. The inherited candidate has undeclared __repair_* names and phantom_wide/arg3_in reassignments, so start from get_candidate(base=saved_best) and not from the stub. Next step: rebuild the block structure from the target assembly (slope, then clamp branches on a6..a9) before any register work.",
-  "by": "claude-haiku-61",
-  "created_at": 1797405053.410787,
-  "score_before": 6172,
-  "score_after": 6172,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
  },
  {
   "function": "drawTextFormatted",
@@ -134013,5 +133903,115 @@
   "score_before": 7284,
   "score_after": 7284,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:01666bcf151d46f8d6c5b44a30859e93329f98dbdc702c5a3ab291dc492bc7fd"
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; I did not compile. The inherited best (score 11242) and the candidate are clip/interpolation code with about 250 instructions. The candidate reads locals before assignment (__repair_var_fs1_2 in the early return, __repair_var_fs0_1 in a compare, __repair_temp_fv0_2_arg7 in an else branch), so it is not a valid C reference and should be rewritten from the assembly rather than tuned. Next step: derive a fresh clip routine from the target's first 40 instructions (argument loads a0..a3 and stack args at 0x78/0x7C), with every local initialised before use, then compile the early-return branch alone.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796657206.4224792,
+  "score_before": 11242,
+  "score_after": 11242
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match this session. The inherited candidate (rev 5367fa757c9098ecd028) is unreliable: it is full of __repair_* artifacts and reads locals before assignment (e.g. __repair_var_fs1_2, __repair_var_fs0_1, __repair_temp_fv0_2_arg7), and it compares arg7 with itself. Next step: discard it and write a clean C version from get_assembly, using the saved best (rev with score 6175) only as a reference for the clip/interpolation structure: the function loads 6 f32 values through pointer args, does a divide by (arg7 - *arg3), clamps against arg6/arg8/arg9, then stores back through all six pointers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796794340.725226,
+  "score_before": 6175,
+  "score_after": 6175
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (budget). The inherited candidate reads locals before assignment (__repair_var_fs1_2, __repair_var_fs0_1, __repair_temp_fv0_2_arg7) and compares arg7 with itself, so it is not a valid C baseline. Next step: discard it and write a clean clip/interpolation version from the assembly: one local per float temp, parameters renamed to their real roles, and the four-way clamp branches (lo/hi against arg6/arg8/arg9) written as if/else chains. Judge the frame size first, then register order.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796819232.8918111,
+  "score_before": 6175,
+  "score_after": 6175
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (budget). The inherited candidate is unusable: __repair_* artifacts, locals read before assignment, arg7 compared with itself. Next step: discard it and write a clean clip/interpolation version from the target asm, one local per float temp, then compile once and read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796847929.117007,
+  "score_before": 6175,
+  "score_after": 6175
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "Wrote a clean rewrite (one local per load, ternary-style clamps) from the inherited candidate's logic and compiled it once: revision 291618a96e5618836c19, score 24153. It is a stub (99 of 252 insns): I dropped the second clamp/division block (c.eq.s on t0==v0 branch, the (arg8 - temp)/temp_fv0_2 updates, and the sp4C/sp48 correction branches). The target has a 0x68 frame with sdc1 of $f20/$f22/$f24/$f26 at 0x8..0x20, and its first loads are lwc1 $f4,($a3), lwc1 $f0,($a2), lwc1 $f24,($a1), lwc1 $f16,($a0), with *arg4 read from 0x78($sp) (stack arg). Inherited candidate (saved best 6175) has __repair_* artifacts and reads uninitialised locals, so it is not a valid base; the rewrite needs the full control flow rebuilt from the assembly. Next step: rebuild the complete function from the target asm (the f32 clip of 6 values by arg6..arg9, division s0=d1/d0, then the two correction branches that store sp4C/sp48 to arg2/arg5), with the 4 callee-saved float locals, and compile once to read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796862607.335284,
+  "score_before": 6406,
+  "score_after": 6406,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile was run. The inherited candidate is unusable (__repair_* artifacts, locals read before assignment, arg7 compared with itself, arg3_in/arg1_in zeroed after copy). Next step: discard it and write a clean clip/interpolation function from the target asm: one local per float temp, parameters in the original order, then compile once and read the first mismatch (frame 0x68 with sdc1 of $f20/$f22/$f24 etc.).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796874733.033948,
+  "score_before": 6175,
+  "score_after": 6175
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: the inherited candidate is unusable (__repair_* artifacts, locals read before assignment, arg7 compared with itself, arg3_in/arg1_in zeroed after copy). Session budget nearly used. Next step: discard it and write a clean clip/interpolation function from the target asm, one local per float temp, compile once, then read the first mismatch.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796956612.575477,
+  "score_before": 6175,
+  "score_after": 6175
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "Not matched. Tried a clean rewrite of the m2c draft (f32 params arg0..arg9, one local per float temp): score 18779, worse than saved best 6172. Target frame is 0x68 with sdc1 of $f26/$f24/$f22/$f20 at 0x20/0x18/0x10/0x8 (four saved double regs), and the target loads *arg2, *arg1, *arg0, *arg3, *arg4, *arg5 in a different order than the draft (arg2 into $f24 first, then arg1, arg0). The draft uses only 0x60 frame, so the saved-register set is wrong: the early callee-saved pressure needs more live float temps (about 6 values kept across the clipping branches). The inherited saved best has __repair_* artifacts and is not a valid C basis. Next step: start from the m2c draft, keep sp4C/sp48/sp3C/sp40/sp44 as locals in the order the target spills them (sp30 at 0x30, sp2C at 0x2C, sp34 at 0x34, sp38 at 0x38, sp3C at 0x3C, sp40 at 0x40, sp44 at 0x44, sp48 at 0x48), and make the four stored result floats (var_fs0..var_fs3, sp48) so that the frame grows to 0x68 before attempting branch-level tuning.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796957780.116483,
+  "score_before": 6406,
+  "score_after": 6406,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (capacity nearly used). Inherited candidate is unusable (__repair_* artifacts, locals used before assignment, arg params zeroed). Saved best 6172 from earlier agents; a clean rewrite scored 18779 (worse). Next step: write a clean clip/interpolation function from get_assembly, one local per float temp, frame 0x68 with saved doubles $f20-$f26 at 0x8-0x20, load order *arg2, *arg1, *arg0, *arg3, *arg4, *arg5 as in the target; compile once and read the diff.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796958813.7595022,
+  "score_before": 6172,
+  "score_after": 6172
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "Not matched; session capacity nearly used, so releasing unworked-beyond-one-compile. Inherited candidate (cee24f45da5325879a36, score 6172) is still full of __repair_* artifacts and wrong frame: candidate frame 0x98 vs target 0x68. Target saves sdc1 $f26 @0x20, $f24 @0x18 (and $f22/$f20/$f30 style pairs), loads *arg2 via $f0 and *arg1 via $f24 first, *arg0 into $f16. Next step: write a clean version with only the real locals (no repair temps, no reassigned parameters), use 4 double-width saved FP locals so the frame reaches 0x68, then reorder the arg loads to match target line 1-8.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797079460.2024179,
+  "score_before": 6406,
+  "score_after": 6172,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "Compiled once: clean stub scored 23252 (87 of 252 target insns), worse than saved best 6125, so the saved best is the start. Diff shows the target frame is 0x68 with callee-saved sdc1 $f20/$f22/$f24/$f26 at 0x8..0x20; my stub frame was 0x40 and had no saves. Stack args: 0x78 = a4 pointer, 0x7C = a5 pointer, 0x80..0x8C = f32 a6..a9. Loads: *a0 -> ft4, *a1 -> fs2, *a2 -> fv0, *a3 -> fs3, *a4 -> fs1, *a5 -> fv1, all spilled to 0x2C..0x48. Structure is a 252-insn clip/interpolation with a div.s slope when p3 != p0, and a straight-clamp branch when equal. Next step: write the whole control flow from get_assembly lines 0-284 with every branch (bc1f/bc1fl/bc1t) as its own if-chain, keep one f32 local per spilled float, then compile once and read the stack rows first.",
+  "by": "claude-haiku-61",
+  "created_at": 1797282951.105001,
+  "score_before": 6172,
+  "score_after": 6172,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "Not matched. My clean rewrite (clip with slope, 6 f32 loads, chained clamps) compiled to 73 insns vs target 252, score 21221, worse than saved best 6125. The target is a large clip/interpolation routine with heavy branching, callee-saved fs/f20..f26 spills (frame 0x68, sdc1 at 0x8..0x20), and stack args 0x78=a4 ptr, 0x7C=a5 ptr, 0x80..0x8C=f32 a6..a9. The inherited candidate has undeclared __repair_* names and uninitialised uses, so it is not a usable base. Next step: split the 252-insn body into labelled branch blocks using get_assembly pages of 40 lines, write the full control flow before any register tuning.\nclean rewrite of the clip/interpolation logic as a stub\nscored 21221 (73 of 252 insns); worse than saved best 6125",
+  "by": "claude-haiku-61",
+  "created_at": 1797389297.22613,
+  "score_before": 6172,
+  "score_after": 6172,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
+ },
+ {
+  "function": "clipSegmentToCellBox",
+  "text": "claude-haiku-61: released at session effort limit, not matched. Cannot get closer in this session: the stub I compiled (rev 20ab67938430ba258917, 23123, 41 of 252 insns) has no loops or branch structure, and rebuilding the 252-insn clip/interpolation body is more work than this session's budget allows. Target frame 0x68 with sdc1 f26/f24/f22/f20 at 0x20/0x18/0x10/0x8; stack args 0x78=a4 ptr, 0x7c=a5 ptr. The inherited candidate has undeclared __repair_* names and phantom_wide/arg3_in reassignments, so start from get_candidate(base=saved_best) and not from the stub. Next step: rebuild the block structure from the target assembly (slope, then clamp branches on a6..a9) before any register work.",
+  "by": "claude-haiku-61",
+  "created_at": 1797405053.410787,
+  "score_before": 6172,
+  "score_after": 6172,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:54cc1284c015e6e1b74786ca12044edc8be67be6015de23ec22017d7a2f5e516"
  }
 ]
